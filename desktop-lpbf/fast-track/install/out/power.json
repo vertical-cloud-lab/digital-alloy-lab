@@ -2,6 +2,12 @@
  "f1": {
   "load_a": 16.67,
   "zone_a": 8.33,
+  "held_a": 3.62,
+  "cabinet_c": 45.4,
+  "warmup_min": [
+   10,
+   15
+  ],
   "psu_limit_a": [
    28.4,
    36.5
@@ -11,46 +17,71 @@
     "fuse_a": 15.0,
     "load_a": 16.67,
     "ratio": 1.111,
-    "derated_ok": false,
+    "capacity_at_cabinet_a": 14.68,
+    "warmup_share_at_cabinet": 1.136,
+    "carries_warmup": false,
+    "continuous_ok": true,
+    "old_fuse_rule_ok": false,
     "min_awg": 14
    },
    {
     "fuse_a": 20.0,
     "load_a": 16.67,
     "ratio": 0.833,
-    "derated_ok": false,
+    "capacity_at_cabinet_a": 19.57,
+    "warmup_share_at_cabinet": 0.852,
+    "carries_warmup": true,
+    "continuous_ok": true,
+    "old_fuse_rule_ok": false,
     "min_awg": 12
    },
    {
     "fuse_a": 25.0,
     "load_a": 16.67,
     "ratio": 0.667,
-    "derated_ok": true,
+    "capacity_at_cabinet_a": 24.46,
+    "warmup_share_at_cabinet": 0.681,
+    "carries_warmup": true,
+    "continuous_ok": true,
+    "old_fuse_rule_ok": true,
     "min_awg": 10
    },
    {
     "fuse_a": 30.0,
     "load_a": 16.67,
     "ratio": 0.556,
-    "derated_ok": true,
+    "capacity_at_cabinet_a": 29.35,
+    "warmup_share_at_cabinet": 0.568,
+    "carries_warmup": true,
+    "continuous_ok": true,
+    "old_fuse_rule_ok": true,
     "min_awg": 10
    }
   ],
   "chosen": {
-   "F1": 25.0,
-   "F1_part": "Eaton FAZ-C25-1-NA",
-   "F1_awg": 10,
-   "F1a_F1b": 13.0,
-   "F1a_F1b_part": "2 x Eaton FAZ-C13-1-NA",
-   "dc_rating": "48 VDC a pole, 10 kAIC at 48 VDC (source: AutomationDirect's FAZ-NA spec sheet, eatonfazna.pdf, read 2026-12-17)",
-   "zone_awg": 14,
+   "F1": 20.0,
+   "F1_part": "Eaton FAZ-C20-1-NA-L-SP",
+   "F1_lead_awg": 10,
+   "bus_awg": 12,
+   "F1_warmup_share": 0.833,
+   "F1_warmup_share_at_cabinet": 0.852,
+   "F1_held_share": 0.181,
+   "dc_rating": "48 VDC a pole, 10 kAIC (source: AutomationDirect's FAZ-NA spec sheet, eatonfazna.pdf, read 2026-12-17)",
+   "zone_wiring": "12 AWG, each zone through its own pole of K1 and K2, both on F1's load terminal (two wires of 18-10 AWG a terminal: source)",
+   "legs_16awg_protected": false,
+   "upgrade": {
+    "F1": 25.0,
+    "F1a_F1b": 13.0,
+    "parts": "FAZ-C25-1-NA-L-SP + 2 x FAZ-C13-1-NA-L-SP",
+    "cost_usd": 87.0
+   },
    "k_pole_use": 0.46,
    "k_pole_use_if_one_pole": 0.93,
    "ssr_use": 0.42,
    "bus_10awg_ampacity_90c_a": 40,
    "dv_bus_v": 0.136,
-   "dv_zone_v": 0.258,
-   "heater_power_loss_pct": 3.25
+   "dv_zone_v": 0.162,
+   "heater_power_loss_pct": 2.47
   },
   "basis": [
    "source: parts.csv H1 (24 V 50 W cartridges), README FT-1T3: 4 in the platen, 4 in the block, one SOLO + D1D20 per zone (H2b, H5)",
@@ -59,8 +90,14 @@
    "source: parts.csv H2 (Crydom D1D20, 20 A DC)",
    "source: NEC 240.4(D)",
    "source: NEC Ch. 9 Table 8",
-   "estimate: fuses run at <= 75 % of rating at 25 C (makers' usual application rule), and about 0.9 more at the cabinet's 40-45 C (it runs +20.4 K over the room with every heater on: cad/out/electrical.md, FT-1)",
-   "source: NEC Table 310.16, 10 AWG copper 90 C column 40 A (the bus must carry the supply's current limit, 36.5 A at most, while F1 takes its time)"
+   "source: AutomationDirect's FAZ-NA catalog (eatonfazna.pdf, read 2026-12-17 09:05 UTC), 'Influence of Ambient Temperature T on Load Carrying Capacity'; UL 489 calibration 40 C; two wires of 18-10 AWG a terminal",
+   "estimate: CB 154 at up to 25 C",
+   "model: cad/out/electrical.md, FT-1 with every heater on (the warm-up)",
+   "model: cad/out/electrical.md: the warm-up lasts 10-15 min",
+   "model: analysis/out/fea/thermal_t3.md via cad/out/electrical.md: T3 bed held, 24.1 + 62.7 W at the end of the first hour",
+   "NEC 210.20(A)-style check: 125 % of the continuous (held) load within the rating",
+   "estimate (superseded by FAZ_TEMP): fuses run at <= 75 % of rating at 25 C (makers' usual application rule), and about 0.9 more at the cabinet's 40-45 C",
+   "source: NEC Table 310.16, 10 AWG copper 90 C column 40 A (the lead to F1 must carry the supply's current limit, 36.5 A at most, while F1 takes its time)"
   ]
  },
  "mains": {
@@ -131,6 +168,24 @@
   },
   {
    "breaker": "Q1",
+   "In": 15.0,
+   "curve": "C",
+   "what": "main, every supply at once",
+   "units": [
+    "all of the above"
+   ],
+   "peak_sum_a": 168.0,
+   "release_a": [
+    75.0,
+    150.0
+   ],
+   "peak_over_release_low": 2.24,
+   "i2t_inrush": 2.83,
+   "i2t_release": 46.9,
+   "margin_i2t": 16.6
+  },
+  {
+   "breaker": "Q1 (C20, as first drawn)",
    "In": 20.0,
    "curve": "C",
    "what": "main, every supply at once",
@@ -293,7 +348,7 @@
     "branch_awg": 14,
     "at_q1_max_a": 202,
     "at_q1_min_a": 169,
-    "q1_magnetic_sure": false
+    "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
@@ -357,7 +412,7 @@
     "branch_awg": 14,
     "at_q1_max_a": 215,
     "at_q1_min_a": 178,
-    "q1_magnetic_sure": false
+    "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
@@ -421,7 +476,7 @@
     "branch_awg": 14,
     "at_q1_max_a": 220,
     "at_q1_min_a": 182,
-    "q1_magnetic_sure": false
+    "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
@@ -485,7 +540,7 @@
     "branch_awg": 14,
     "at_q1_max_a": 223,
     "at_q1_min_a": 183,
-    "q1_magnetic_sure": false
+    "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,

@@ -7,28 +7,43 @@ can give. Nothing here has been reviewed by an electrician. The numbers come fro
 [`power_calc.py`](power_calc.py) → [`out/power.json`](out/power.json). Each one is labeled: **source** (a datasheet
 or code table), **model** (another calculation in the repo) or **estimate**.
 
+**Under the $35,000 cap ([`../budget-35k/`](../budget-35k/README.md)):** F1 (20 A), its 10 AWG lead and Q1–Q4 on
+Eaton's 240 VAC FAZ-NA-L are booked now (`adds.csv` A23–A27). The FAZ-NA-L is the same breaker family rated for
+240 VAC in place of 480 VAC, $11–20 less a breaker, which pays for part of F1 and the chiller's hookup. Room circuit C
+(the chiller's own 20 A circuit) is needed now, because the chiller is in the now build. Circuit F (the loop's pump)
+waits with the loop. The first pass of this note had F1 at 25 A with a 13 A breaker a zone. That is now the
+upgrade, for $87 later (§1).
+
 ## Short answer
 
-- **F1 goes from 15 A to 25 A, and the heater bus splits into two fused zones.** On FT-1 the 24 V bus carries
-  16.7 A (source: 8 × 50 W at 24 V). That is 111 % of FT-0's 15 A fuse. Use an Eaton **FAZ-C25-1-NA** on 10 AWG,
-  then a **FAZ-C13-1-NA** for each zone (F1a, F1b, 8.3 A each) on 14 AWG. Run each zone through its own pole of K1
-  and of K2, so each pole carries 8.3 A of its 18 A DC-1 rating (46 %) instead of 16.7 A (93 %).
+- **F1 goes from 15 A to 20 A: an Eaton FAZ-C20-1-NA-L-SP** (booked, $29). On FT-1 the 24 V bus carries 16.7 A
+  with every heater on (source: 8 × 50 W at 24 V), 111 % of FT-0's 15 A. That is only for the 10–15 min warm-up;
+  held, the T3 bed takes 3.6 A (model). Eaton calibrates the FAZ at 40 °C and tabulates 19.6 A for the 20 A size at
+  the cabinet's 45 °C (source). So the warm-up is 85 % of what F1 carries there, and 125 % of the held load is
+  4.5 A. Feed F1 on 10 AWG, and run the zones on 12 AWG, each through its own pole of K1 and of K2: each pole then
+  carries 8.3 A of its 18 A DC-1 rating (46 %) instead of 16.7 A (93 %). Both zone leads fit F1's load terminal,
+  which takes two wires of 18–10 AWG (source).
+- **The heater legs need a look.** bom-full's are 16 AWG (B0207, B0208), and a 20 A F1 protects 12 AWG, not 16 AWG
+  (10 A, NEC 240.4(D)). The first pass's 13 A zone breakers didn't protect them either. Run the zones in 12 AWG up
+  to the bed's terminal strip (PSC stock, like the cabinet's other 12 AWG), or put each zone behind a 10 A breaker
+  (+$58). The wiring run (PR 506) decides.
 - **The outlet: build the cabinet for a 15 A plug, so it runs on either circuit.** FT-1 draws 14.0 A at its warm-up
   peak and 10.8 A held (model). Both fit a 15 A receptacle's limits: 15 A, and 12 A for a continuous load. Change
-  Q1 from 20 A to an Eaton **FAZ-C15-2-NA** to match the 14 AWG cord and the NEMA 5-15P plug. Which CB 154 circuit
-  carries B stays open with Facilities.
+  Q1 from 20 A to an Eaton **FAZ-C15-2-NA-L** (booked, $59) to match the 14 AWG cord and the NEMA 5-15P plug. Which
+  CB 154 circuit carries B stays open with Facilities. The chiller needs circuit C, its own 120 V 20 A receptacle
+  (up to 17.4 A at 110 V; source: TEYU), now.
 - **Inrush: no breaker should trip, but power up in steps and measure.** Every cabinet breaker's instantaneous
   release needs 6–34 times more I²t than the supplies' inrush delivers (estimate). The peaks behind the two C6
   breakers, though, are twice their lowest release current. So close Q1 first, then Q4, Q3 and Q2 one at a time,
-  with a peak-hold clamp meter on the line. If a C6 trips, fit the D-curve FAZ-D6-1-NA. The laser's inrush isn't
-  published: measure it at first power-up.
+  with a peak-hold clamp meter on the line. If a C6 trips, fit the D-curve FAZ-D6-1-NA-L-SP. The laser's inrush
+  isn't published: measure it at first power-up.
 - **Earth leakage: about 2.4 mA on circuit B (estimate).** That is under the 3.5 mA single-fault touch-current limit
   of IEC 61010-1. It is also 59 % of the 4 mA at which a GFCI may trip. The controls' UPS adds about 0.5 mA, which
   makes 2.85 mA, or 71 % ([`ups.md`](ups.md) §8). If circuit B's receptacle has a GFCI, measure
   the protective-conductor current on day 1. The laser's leakage is unknown.
 - **Available fault current at the cabinet: 2.2 kA at most (estimate).** That bound takes a 22 kA panel and a 10 ft
-  branch of 12 AWG. The FAZ-NA breakers interrupt 10 kA (14 kA for the C 15–25 A sizes; source). On the 24 V side,
-  the supply limits its own current to 36.5 A at most. Facilities' panel data turns the bound into a number.
+  branch of 12 AWG. The FAZ-NA-L breakers interrupt 10 kA a pole at 240 VAC (source). On the 24 V side, the supply
+  limits its own current to 36.5 A at most. Facilities' panel data turns the bound into a number.
 
 ## 1. F1 and the 24 V heater bus
 
@@ -40,45 +55,59 @@ or code table), **model** (another calculation in the repo) or **estimate**.
 | K1, K2 | WEG CWBS12, 18 A DC-1 a pole, three poles | source: `control/io-list.csv` T-02, `cad/ft_electrical.py` |
 | SSRs | Crydom D1D20, 20 A DC | source: `parts.csv` H2 |
 | Largest protective device on a wire | 14 AWG 15 A, 12 AWG 20 A, 10 AWG 30 A | source: NEC 240.4(D) |
-| How hard to run a protective device | at most 75 % of its rating at 25 °C, and about 0.9 of that in the cabinet's 40–45 °C | estimate: makers' usual rule; the cabinet runs +20.4 K over the room with every heater on (model: `cad/out/electrical.md`) |
+| The heaters' duty | every heater on for the 10–15 min warm-up; held, the T3 bed takes 86.8 W, **3.6 A** | model: `cad/out/electrical.md`; `analysis/out/fea/thermal_t3.md` (24.1 + 62.7 W at the end of the first hour) |
+| The cabinet in the warm-up | 25 °C room + 20.4 K = **45.4 °C** | estimate (room) + model (`cad/out/electrical.md`, every heater on) |
+| What a FAZ carries when hot | UL 489 calibration at 40 °C. Above that Eaton tabulates the load-carrying capacity: 20 A → 19.2 A at 50 °C, 15 A → 14.4 A (19.6 A and 14.7 A at 45.4 °C, interpolated) | source: AutomationDirect's FAZ-NA catalog (eatonfazna.pdf, read 2026-12-17), "Influence of Ambient Temperature" |
 
-| F1 | Load ÷ rating | Within 0.75 × 0.9 | Smallest wire it protects (NEC 240.4(D)) |
-|---|---|---|---|
-| 15 A (FT-0's, as drawn) | 1.11 | no: over its rating | 14 AWG |
-| 20 A | 0.83 | no | 12 AWG |
-| **25 A** | **0.67** | **yes** | **10 AWG** |
-| 30 A | 0.56 | yes | 10 AWG |
+| F1 | Load ÷ rating | What it carries at 45.4 °C (warm-up share) | 125 % of the held 3.6 A within the rating | Smallest wire it protects (NEC 240.4(D)) |
+|---|---|---|---|---|
+| 15 A (FT-0's, as drawn) | 1.11 | 14.7 A (114 %): no | yes | 14 AWG |
+| **20 A (booked)** | **0.83** | **19.6 A (85 %): yes** | **yes** | **12 AWG** |
+| 25 A (the upgrade's main) | 0.67 | 24.5 A (68 %): yes | yes | 10 AWG |
+| 30 A | 0.56 | 29.4 A (57 %): yes | yes | 10 AWG |
+
+The first pass used a fuse rule instead (at most 75 % of the rating at 25 °C, and 0.9 of that in the cabinet; an
+estimate), which only 25 A passed. A FAZ is a breaker calibrated at 40 °C, and Eaton's own table is the better
+basis. The warm-up is a short peak, not a continuous load (3 h or more), so the 80 % continuous rule applies to the
+held 3.6 A.
 
 **The design (FT-1 and FT-1V; FT-0 keeps its 15 A F1 for 4 heaters at 8.3 A):**
 
 ```
-HRP-600-24 +V ── 10 AWG ── F1 (FAZ-C25-1-NA) ── 10 AWG ── distribution block ─┬─ F1a (FAZ-C13-1-NA) ── 14 AWG ── K1 pole 1 ── K2 pole 1 ── SSR1 ── platen's 4 heaters
-                                                                              └─ F1b (FAZ-C13-1-NA) ── 14 AWG ── K1 pole 2 ── K2 pole 2 ── SSR2 ── block's 4 heaters
-HRP-600-24 −V ── 10 AWG ── 0 V distribution block ── 14 AWG returns, one a zone
+HRP-600-24 +V ── 10 AWG ── F1 (FAZ-C20-1-NA-L-SP) ─┬─ 12 AWG ── K1 pole 1 ── K2 pole 1 ── SSR1 ── platen's 4 heaters
+                                                   └─ 12 AWG ── K1 pole 2 ── K2 pole 2 ── SSR2 ── block's 4 heaters
+HRP-600-24 −V ── 10 AWG ── 0 V terminal ── 12 AWG returns, one a zone
 ```
 
-- **The breakers: why FAZ, not fuses.** The cabinet's Q1–Q4 are already Eaton FAZ-NA (UL 489). The family is rated
-  **48 VDC a pole and interrupts 10 kA at 48 VDC** (source: AutomationDirect's FAZ-NA spec sheet,
-  [eatonfazna.pdf](https://cdn.automationdirect.com/static/specs/eatonfazna.pdf), read 2026-12-17). The same sheet
-  lists the 13 A and 25 A single-pole C-curve sizes at $36–40 each (its catalog prices; check the live ones). They
-  are resettable, and they fit the DIN rail beside Q1–Q4.
+Both zone leads go under F1's load terminal, which takes two wires of 18–10 AWG (source: the catalog; Eaton doesn't
+recommend ferrules on these terminals). The upgrade, later: a 25 A main (FAZ-C25-1-NA-L-SP) with a 13 A breaker a
+zone (F1a, F1b: FAZ-C13-1-NA-L-SP), $87, so that a fault in one zone leaves the other heating.
+
+- **The breakers: why FAZ, not fuses.** The cabinet's Q1–Q4 are Eaton FAZ breakers (UL 489). Both the FAZ-NA
+  (480Y/277 VAC) and the FAZ-NA-L (240 VAC) are rated **48 VDC a pole and interrupt 10 kA** (source:
+  AutomationDirect's FAZ-NA spec sheet, [eatonfazna.pdf](https://cdn.automationdirect.com/static/specs/eatonfazna.pdf),
+  read 2026-12-17). The same sheet lists every single-pole C-curve FAZ-NA-L size at $29, and the 2-pole ones at $59
+  (its catalog prices; check the live ones). They are resettable, and they fit the DIN rail beside Q1–Q4. PR 506 calls
+  F1 a fuse on rail C; a fuse holder and a 20 A fuse rated for 32 VDC or more would do the same job.
 - **The wire between the supply and F1 must carry the supply's limit.** At a fault the HRP-600-24 holds up to
   36.5 A. F1 is a breaker at 1.46 × its rating, so it trips thermally and may take minutes. Use 10 AWG with 90 °C or
   105 °C insulation (UL 1015 or MTW): it is good for 40 A (source: NEC Table 310.16, copper, 90 °C column). Keep the
   supply-to-F1 leads under 0.3 m.
-- **The zones.** A short in a zone draws up to 36.5 A through its C13, about 2.8 × its rating: a thermal trip in
-  seconds (C-curve, estimate), well inside what 14 AWG takes for that long. A single fault can't take out both zones.
+- **A short in a zone** draws up to 36.5 A through F1, 1.8 × its rating: a thermal trip within about 2 min (a UL 489
+  breaker of 30 A or less must trip at 200 % within 2 min; our reading of the standard's calibration test). 12 AWG
+  with 105 °C insulation takes that. Both zones go off together, which stops the build either way.
 - **K1 and K2, one pole a zone.** As drawn, one pole of each carries the whole bus. At 16.7 A that is 93 % of the
   18 A DC-1 rating, and K1 opens it under load whenever the E-stop is pressed. With a pole a zone it is 46 %. The
   third pole stays spare.
-- **Voltage drop** (estimate: 1 m of 10 AWG and 1.5 m of 14 AWG each way, at 75 °C): 0.14 V on the bus and 0.26 V
-  in a zone, so the heaters lose 3.3 % of their power at 24 V. The PIDs make it up. Setting the HRP-600-24 to 24.4 V
+- **Voltage drop** (estimate: 1 m of 10 AWG and 1.5 m of 12 AWG each way, at 75 °C): 0.14 V to F1 and 0.16 V in a
+  zone, so the heaters lose 2.5 % of their power at 24 V. The PIDs make it up. Setting the HRP-600-24 to 24.3 V
   (it adjusts) would cancel it.
 - **The ladder** ([`../control/diagrams/interlock-ladder.png`](../control/diagrams/interlock-ladder.png), drawn by
-  `draw.py`) now shows the two zones, and the power single-line shows circuit B and the heater supply as here. The
-  cabinet's point-to-point wire list belongs to the wiring run (issue 476's follow-up 6, PR 506). Its first pass
-  runs the heater bus on 12 AWG through one pole of K1 and of K2, and leaves F1's size to this note. Its next pass
-  needs these values: 10 AWG up to the zones' block, and 14 AWG and a pole of each contactor per zone.
+  `draw.py`) shows F1 at 20 A and the two zones, each on a pole of K1 and K2, and the power single-line shows circuit
+  B and the heater supply as here. The cabinet's point-to-point wire list belongs to the wiring run (issue 476's
+  follow-up 6, PR 506). Its first pass runs the heater bus on 12 AWG through one pole of K1 and of K2, and leaves F1's
+  size to this note. Its next pass needs these values: F1 at 20 A, 10 AWG from the supply to F1, 12 AWG and a pole of
+  each contactor per zone, and the heater legs (above).
 
 ## 2. The outlet: circuit B, the cord, the plug and Q1
 
@@ -91,20 +120,26 @@ HRP-600-24 −V ── 10 AWG ── 0 V distribution block ── 14 AWG return
 
 | Circuit B | Held 10.8 A against the continuous limit (80 %, NEC 210.19(A), 210.20(A)) | Peak 14.0 A against the rating | What the machine needs |
 |---|---|---|---|
-| a 15 A receptacle (5-15R) | 10.8 of 12 A: passes | 14.0 of 15 A: passes, with nothing else on the circuit | the cord and plug as drawn (14/3 SJOOW, 5-15P); **Q1 → FAZ-C15-2-NA** |
+| a 15 A receptacle (5-15R) | 10.8 of 12 A: passes | 14.0 of 15 A: passes, with nothing else on the circuit | the cord and plug as drawn (14/3 SJOOW, 5-15P); **Q1 → FAZ-C15-2-NA-L** |
 | a 20 A circuit (5-20R) | 10.8 of 16 A: passes | 14.0 of 20 A: passes | the same build works: a 5-15P fits a 5-20R |
 
 - **Q1's 20 A against 14 AWG** (the video's "ask the electrician"). A 20 A main breaker doesn't protect a 15 A plug
-  or 14 AWG wiring on the cabinet's line side (NEC 240.4(D)). Swap it for the 15 A 2-pole FAZ-C15-2-NA
-  ($79 in AutomationDirect's catalog PDF). With FT-1 at 14.0 A peak, that is 93 % of 15 A, but only for the
-  warm-up. The cabinet runs at about 40 °C, the FAZ-NA's UL calibration temperature (source: the spec sheet), and a
-  UL 489 breaker carries its rating there. Held, the load is 72 %.
+  or 14 AWG wiring on the cabinet's line side (NEC 240.4(D)). Swap it for the 15 A 2-pole FAZ-C15-2-NA-L
+  ($59 in AutomationDirect's catalog PDF; booked as `adds.csv` A24). With FT-1 at 14.0 A peak, that is 93 % of 15 A,
+  but only for the warm-up. The cabinet runs at about 40 °C, the FAZ's UL calibration temperature (source: the spec
+  sheet), and a UL 489 breaker carries its rating there. Held, the load is 72 %.
+- **t3.md's 15.2 A.** The budget's T3 note says circuit B "reaches 15.2 A of its 16 A". That is
+  `control/power-budget.csv`'s estimate, with the heater supply at its rated input, against a 20 A circuit's
+  continuous limit. The model's 14.0 A is for the T3 bed's 400 W of heaters on a 600 W supply, and is the figure to
+  hold against a 15 A receptacle. On a 20 A circuit both pass.
 - **Only build for 20 A if loads are added.** That means a 12/3 SJOOW cord, a 5-20P plug, Q1 back at C20 and 12 AWG
   on the line side. With the loop option's canned blower (`control/power-budget.csv` row L) the budget reaches
   16.6 A, past a 15 A plug.
 - **The cord.** 14/3 SJOOW with two current-carrying conductors is rated 18 A (NEC Table 400.5(A)(1), column B), so
   it is protected by the branch breaker either way.
-- **The loop's pump and a chiller stay off circuit B.** They need their own receptacles (chapter 5's table).
+- **The chiller stays off circuit B.** It goes on circuit C, its own 120 V 20 A receptacle (up to 17.4 A at 110 V;
+  source: TEYU), needed now. At up to 17.4 A its plug must be a 20 A one; check the plug when it arrives. The loop's
+  pump (circuit F) waits with the loop.
 - **Which CB 154 circuit carries B** (all six NEMA 5-20 circuits are assigned) **stays open with Facilities.** This
   note doesn't assume an answer.
 
@@ -121,8 +156,8 @@ over about a half-cycle. So the comparison that matters is the pulse's I²t agai
 | Q2 (C6) | 2 × HDR-150-15 (±15 V for the head) | 70 A | 30–60 A | 2.33 | 1.2 / 8 | 6 |
 | Q3 (C6) | SDR-240-24 (24 V control), HDR-60-5 (the Pi's 5 V) | 63 A | 30–60 A | 2.10 | 1.0 / 8 | 8 |
 | Q4 (C10) | HRP-600-24 (heaters) | 35 A | 50–100 A | 0.70 | 0.6 / 21 | 34 |
-| Q1 (C20 as drawn) | all of them at once | 168 A | 100–200 A | 1.68 | 2.8 / 83 | 29 |
-| Q1 (C15, proposed) | all of them at once | 168 A | 75–150 A | 2.24 | 2.8 / 47 | 17 |
+| Q1 (C20, as first drawn) | all of them at once | 168 A | 100–200 A | 1.68 | 2.8 / 83 | 29 |
+| Q1 (C15, booked) | all of them at once | 168 A | 75–150 A | 2.24 | 2.8 / 47 | 17 |
 | panel breaker, 15 A (Facilities) | the cabinet | 168 A | 150–300 A (thermal-magnetic, 10–20 ×: estimate) | 1.12 | 2.8 / 188 | 66 |
 | panel breaker, 20 A (Facilities) | the cabinet | 168 A | 200–400 A (estimate) | 0.84 | 2.8 / 333 | 118 |
 
@@ -131,7 +166,7 @@ What to do:
 1. **Power up in steps on day 1.** Open Q2–Q4, close Q1, then close Q4, Q3 and Q2 one at a time. Hold a peak-hold
    clamp meter on the cabinet's line conductor; the video's step 6.0015 already calls for one. It costs nothing,
    and it removes the summed 168 A from Q1 and the panel breaker.
-2. **If Q2 or Q3 trips on switch-on,** fit the D-curve FAZ-D6-1-NA ($40 in the same catalog). Its release starts
+2. **If Q2 or Q3 trips on switch-on,** fit the D-curve FAZ-D6-1-NA-L-SP ($29 in the same catalog). Its release starts
    at 60 A. Its thermal trip is the C6's, so it protects the supplies' input wiring as well.
 3. **The laser (circuit A).** IPG doesn't publish its inrush. Measure it on the first no-emission power-up. Compare it
    with the 2-pole breaker Facilities installs: its type and its instantaneous setting are Facilities' data.
@@ -180,9 +215,9 @@ the most current, at 75 °C for the least. The machine's cord is 1 m of 14 AWG.
 
 (All 32 combinations are in [`out/power.json`](out/power.json).)
 
-- **Interrupting duty: covered.** At most about 2.2 kA reaches Q1. The FAZ-NA interrupts 10 kA a pole, and 14 kA
-  for the C-curve 15–25 A sizes (source: the spec sheet).
-- **Clearing a short: the least current still trips Q1 instantly** if Q1 is the proposed C15 (75–150 A). With the
+- **Interrupting duty: covered.** At most about 2.2 kA reaches Q1. The FAZ-NA-L interrupts 10 kA a pole at 240 VAC
+  (source: the spec sheet).
+- **Clearing a short: the least current still trips Q1 instantly** with Q1 at C15 (75–150 A), as booked. With the
   drawn C20 (100–200 A), a 100 ft branch of 14 AWG gives 169–183 A, inside the release band: that's not a sure
   instantaneous trip, though the panel's 15 A breaker would still clear it. One more reason for C15.
 - **The 24 V side:** the HRP-600-24 limits to 36.5 A, so a fault there draws no more than that (source). The FAZ
@@ -195,21 +230,24 @@ the most current, at 75 °C for the least. The machine's cord is 1 m of 14 AWG.
 | Item | Why it's needed | Where it goes |
 |---|---|---|
 | Which circuit carries B; 15 A or 20 A; its receptacle | the build above works on either; the continuous limit | §2 |
+| Circuit C for the chiller, now: a dedicated 120 V 20 A receptacle within the chiller's cord | up to 17.4 A at 110 V (TEYU) | §2, [`chilled-water.md`](chilled-water.md) §0.4 |
 | Whether that receptacle is GFCI-protected | the 2.35 mA of leakage against a 4 mA trip | §4 |
 | The panel's available fault current (NEC 110.24 label or their short-circuit study), and the branch's length and gauge | §5's sweep becomes one number | §5 |
 | The branch breakers' make and type (circuit B, and circuit A's 2-pole) | their instantaneous trip, against §3's inrush | §3 |
 | Circuit A's own data: the same three, and its receptacle | the laser's inrush and leakage, measured on day 1 | §3, §4 |
-| An electrician's review of the cabinet: F1/F1a/F1b, Q1's change, the SCCR | not done | §1, §2, §5 |
+| An electrician's review of the cabinet: F1, the heater legs, Q1's change, the SCCR | not done | §1, §2, §5 |
 
 ## 7. Parts this changes
 
-These are rows for [`bom-rows.csv`](bom-rows.csv). PR 473's `bom-full/` can take them in; it hasn't merged into the
-base yet.
+These are rows for [`bom-rows.csv`](bom-rows.csv), each with its phase. The now rows are booked in
+`../budget-35k/adds.csv`.
 
-| Ref | Part | Qty | Price (each) | Basis |
-|---|---|---|---|---|
-| F1 | Eaton FAZ-C25-1-NA (25 A, C, 1-pole, 48 VDC) | 1 | $36.00 | source: AutomationDirect catalog PDF, read 2026-12-17 |
-| F1a, F1b | Eaton FAZ-C13-1-NA (13 A, C, 1-pole, 48 VDC) | 2 | $40.00 | source: the same |
-| Q1 | Eaton FAZ-C15-2-NA in place of FAZ-C20-2-NA | 1 (swap) | $79.00 | source: the same |
-| Q2, Q3 (only if they trip on inrush) | Eaton FAZ-D6-1-NA | 0–2 | $40.00 | source: the same |
-| — | 10 AWG UL 1015 (red, black), 2 m each; 14 AWG UL 1015, 4 m; two DIN distribution blocks | 1 lot | $40–70 | estimate |
+| Ref | Part | Qty | Price (each) | Phase | Basis |
+|---|---|---|---|---|---|
+| F1 | Eaton FAZ-C20-1-NA-L-SP (20 A, C, 1-pole, 48 VDC) | 1 | $29.00 | now (A26) | source: AutomationDirect catalog PDF, read 2026-12-17 |
+| — | 10 AWG UL 1015 or MTW, red and black, about 1 m each (the supply to F1) | 1 lot | $15 | now (A27) | estimate; PSC stock if it has 10 AWG |
+| Q1 | Eaton FAZ-C15-2-NA-L in place of FAZ-C20-2-NA | 1 (swap) | $59.00 | now (A24) | source: the same |
+| Q2, Q3 | Eaton FAZ-C6-1-NA-L-SP in place of FAZ-C6-1-NA-SP | 2 (swap) | $29.00 | now (A25) | source: the same |
+| Q4 | Eaton FAZ-C10-1-NA-L-SP in place of FAZ-C10-1-NA-SP | 1 (swap) | $29.00 | now (A23) | source: the same |
+| Q2, Q3 (only if they trip on inrush) | Eaton FAZ-D6-1-NA-L-SP | 0–2 | $29.00 | option | source: the same |
+| F1 upgrade | Eaton FAZ-C25-1-NA-L-SP, and FAZ-C13-1-NA-L-SP for F1a and F1b | 1 + 2 | $29.00 | later ($87) | source: the same |

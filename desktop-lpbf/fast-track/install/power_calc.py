@@ -33,9 +33,22 @@ NEC_2404D = {18: 7, 16: 10, 14: 15, 12: 20, 10: 30}
 R75 = {18: 8.08, 16: 5.08, 14: 3.14, 12: 1.98, 10: 1.24, 8: 0.778}
 R20 = {k: v * (234.5 + 20.0) / (234.5 + 75.0) for k, v in R75.items()}
 FT_PER_M = 3.28084
-DERATE = dict(fuse_load=0.75, cabinet_40c=0.9, basis="estimate: fuses run at <= 75 % of rating at 25 C (makers' usual "
-              "application rule), and about 0.9 more at the cabinet's 40-45 C (it runs +20.4 K over the room with every "
-              "heater on: cad/out/electrical.md, FT-1)")
+# Superseded (kept for the record): the first pass used a fuse rule, <= 75 % of rating at 25 C and 0.9 more in the
+# cabinet, which gave 25 A. The FAZ is a breaker calibrated at 40 C (UL 489), and Eaton tabulates its capacity hotter.
+DERATE = dict(fuse_load=0.75, cabinet_40c=0.9, basis="estimate (superseded by FAZ_TEMP): fuses run at <= 75 % of rating "
+              "at 25 C (makers' usual application rule), and about 0.9 more at the cabinet's 40-45 C")
+# Eaton FAZ-NA / FAZ-NA-L: load-carrying capacity at higher ambient (A), UL 489 calibration at 40 C
+FAZ_TEMP = {  # In: {ambient C: A}
+    10.0: {40: 10.0, 50: 9.6, 55: 9.4}, 13.0: {40: 13.0, 50: 12.5, 55: 12.5}, 15.0: {40: 15.0, 50: 14.4, 55: 14.1},
+    20.0: {40: 20.0, 50: 19.2, 55: 18.8}, 25.0: {40: 25.0, 50: 24.0, 55: 23.3}, 30.0: {40: 30.0, 50: 28.8, 55: 28.2}}
+FAZ_TEMP_BASIS = ("source: AutomationDirect's FAZ-NA catalog (eatonfazna.pdf, read 2026-12-17 09:05 UTC), 'Influence of "
+                  "Ambient Temperature T on Load Carrying Capacity'; UL 489 calibration 40 C; two wires of 18-10 AWG a "
+                  "terminal")
+ROOM_C = (25.0, "estimate: CB 154 at up to 25 C")
+CABINET_RISE_K = (20.4, "model: cad/out/electrical.md, FT-1 with every heater on (the warm-up)")
+WARMUP_MIN = ((10, 15), "model: cad/out/electrical.md: the warm-up lasts 10-15 min")
+HELD_W = (24.1 + 62.7, "model: analysis/out/fea/thermal_t3.md via cad/out/electrical.md: T3 bed held, 24.1 + 62.7 W at "
+          "the end of the first hour")
 
 # The mains loads on circuit B (cad/out/electrical.md, FT-1, at 115 VAC): warm-up peak and held
 MAINS = dict(peak=14.0, held=10.8, basis="model: cad/out/electrical.md (ft_electrical.py check), FT-1 at 115 VAC: "
@@ -51,10 +64,10 @@ INRUSH = [  # (unit, n, peak A, behind, basis)
     ("HDR-150-15 (+-15 V for the head)", 2, 35.0, "Q2", "source: Mean Well HDR-150-SPEC"),
 ]
 BREAKERS = {  # name: (In, curve, what, basis)
-    "Q1": (20.0, "C", "main, 2-pole", "source: cad/ft_electrical.py (Eaton FAZ-C20-2-NA)"),
-    "Q2": (6.0, "C", "+-15 V supplies", "source: cad/ft_electrical.py (FAZ-C6-1-NA)"),
-    "Q3": (6.0, "C", "24 V control supply", "source: cad/ft_electrical.py (FAZ-C6-1-NA)"),
-    "Q4": (10.0, "C", "heater supply", "source: cad/ft_electrical.py (FAZ-C10-1-NA)"),
+    "Q1": (15.0, "C", "main, 2-pole", "budget-35k adds.csv A24: Eaton FAZ-C15-2-NA-L (was FAZ-C20-2-NA, cad/ft_electrical.py)"),
+    "Q2": (6.0, "C", "+-15 V supplies", "budget-35k adds.csv A25: FAZ-C6-1-NA-L-SP (was FAZ-C6-1-NA)"),
+    "Q3": (6.0, "C", "24 V control supply", "budget-35k adds.csv A25: FAZ-C6-1-NA-L-SP (was FAZ-C6-1-NA)"),
+    "Q4": (10.0, "C", "heater supply", "budget-35k adds.csv A23: FAZ-C10-1-NA-L-SP (was FAZ-C10-1-NA)"),
 }
 CURVE = {"B": (3, 5), "C": (5, 10), "D": (10, 20)}   # instantaneous release, multiples of In (IEC 60898-1)
 # A capacitive inrush pulse: the bulk capacitor charging through the NTC, about a millisecond (estimate). A magnetic
@@ -80,32 +93,60 @@ BRANCH_FT = [10.0, 25.0, 50.0, 100.0]             # Facilities: one-way length p
 CORD_M = (1.0, "source: cad/out/electrical.md: 0.86 m needed, 3 m stock; 1 m used here")
 
 
+def faz_capacity(In, t_c):
+    """Eaton's tabulated capacity at t_c, linear between the table's 40, 50 and 55 C columns (40 C or cooler: In)."""
+    tab = FAZ_TEMP[In]
+    if t_c <= 40:
+        return In
+    pts = sorted(tab.items())
+    for (t0, a0), (t1, a1) in zip(pts, pts[1:]):
+        if t_c <= t1:
+            return a0 + (a1 - a0) * (t_c - t0) / (t1 - t0)
+    return pts[-1][1]
+
+
 def f1_design():
     I = HEATERS["n"] * HEATERS["w"] / V_BUS
     Iz = I / HEATERS["zones"]
+    held = HELD_W[0] / V_BUS
     lim = (PSU["rated_a"] * PSU["limit"][0], PSU["rated_a"] * PSU["limit"][1])
     eff = DERATE["fuse_load"] * DERATE["cabinet_40c"]
+    t_cab = ROOM_C[0] + CABINET_RISE_K[0]
     rows = []
     for rating in (15.0, 20.0, 25.0, 30.0):
+        cap = faz_capacity(rating, t_cab)
         rows.append(dict(fuse_a=rating, load_a=round(I, 2), ratio=round(I / rating, 3),
-                         derated_ok=I <= rating * eff + 1e-9, min_awg=max(k for k, v in NEC_2404D.items() if v >= rating)
-                         if rating <= 30 else None))
-    zone_fuse = 13.0          # FAZ-C13-1-NA: the 13 A size protects 14 AWG (15 A) and carries 8.33 A at 64 %
-    # voltage drop: 1 m of 10 AWG bus each way, 1.5 m of 14 AWG per zone each way, at 75 C
+                         capacity_at_cabinet_a=round(cap, 2), warmup_share_at_cabinet=round(I / cap, 3),
+                         carries_warmup=I <= cap + 1e-9, continuous_ok=1.25 * held <= rating,
+                         old_fuse_rule_ok=I <= rating * eff + 1e-9,
+                         min_awg=max(k for k, v in NEC_2404D.items() if v >= rating) if rating <= 30 else None))
+    chosen = min(r["fuse_a"] for r in rows if r["carries_warmup"] and r["continuous_ok"])
+    zone_brk = 13.0           # the upgrade: FAZ-C13-1-NA-L-SP a zone under a 25 A main
+    # voltage drop: 1 m of 10 AWG from the supply to F1 each way, 1.5 m of 12 AWG per zone each way, at 75 C
     dv_bus = I * 2 * 1.0 * FT_PER_M * R75[10] / 1000
-    dv_zone = Iz * 2 * 1.5 * FT_PER_M * R75[14] / 1000
-    return dict(load_a=round(I, 2), zone_a=round(Iz, 2), psu_limit_a=[round(x, 1) for x in lim], table=rows,
-                chosen=dict(F1=25.0, F1_part="Eaton FAZ-C25-1-NA", F1_awg=10, F1a_F1b=zone_fuse,
-                            F1a_F1b_part="2 x Eaton FAZ-C13-1-NA", dc_rating="48 VDC a pole, 10 kAIC at 48 VDC "
-                            "(source: AutomationDirect's FAZ-NA spec sheet, eatonfazna.pdf, read 2026-12-17)", zone_awg=14,
+    dv_zone = Iz * 2 * 1.5 * FT_PER_M * R75[12] / 1000
+    return dict(load_a=round(I, 2), zone_a=round(Iz, 2), held_a=round(held, 2), cabinet_c=round(t_cab, 1),
+                warmup_min=WARMUP_MIN[0], psu_limit_a=[round(x, 1) for x in lim], table=rows,
+                chosen=dict(F1=chosen, F1_part="Eaton FAZ-C20-1-NA-L-SP", F1_lead_awg=10, bus_awg=12,
+                            F1_warmup_share=round(I / chosen, 3),
+                            F1_warmup_share_at_cabinet=round(I / faz_capacity(chosen, t_cab), 3),
+                            F1_held_share=round(held / chosen, 3),
+                            dc_rating="48 VDC a pole, 10 kAIC (source: AutomationDirect's FAZ-NA spec sheet, "
+                            "eatonfazna.pdf, read 2026-12-17)", zone_wiring="12 AWG, each zone through its own pole "
+                            "of K1 and K2, both on F1's load terminal (two wires of 18-10 AWG a terminal: source)",
+                            legs_16awg_protected=NEC_2404D[16] >= chosen,
+                            upgrade=dict(F1=25.0, F1a_F1b=zone_brk, parts="FAZ-C25-1-NA-L-SP + 2 x FAZ-C13-1-NA-L-SP",
+                                         cost_usd=87.0),
                             k_pole_use=round(Iz / K_POLE_DC1[0], 2), k_pole_use_if_one_pole=round(I / K_POLE_DC1[0], 2),
                             ssr_use=round(Iz / SSR_A[0], 2), bus_10awg_ampacity_90c_a=40,
                             dv_bus_v=round(dv_bus, 3), dv_zone_v=round(dv_zone, 3),
                             heater_power_loss_pct=round(100 * (1 - ((V_BUS - dv_bus - dv_zone) / V_BUS) ** 2), 2)),
                 basis=[HEATERS["basis"], PSU["basis"], K_POLE_DC1[1], SSR_A[1], "source: NEC 240.4(D)",
-                       "source: NEC Ch. 9 Table 8", DERATE["basis"],
-                       "source: NEC Table 310.16, 10 AWG copper 90 C column 40 A (the bus must carry the supply's "
-                       "current limit, 36.5 A at most, while F1 takes its time)"])
+                       "source: NEC Ch. 9 Table 8", FAZ_TEMP_BASIS, ROOM_C[1], CABINET_RISE_K[1], WARMUP_MIN[1],
+                       HELD_W[1], "NEC 210.20(A)-style check: 125 % of the continuous (held) load within the rating",
+                       DERATE["basis"],
+                       "source: NEC Table 310.16, 10 AWG copper 90 C column 40 A (the lead to F1 must carry the "
+                       "supply's current limit, 36.5 A at most, while F1 takes its time)"])
 
 
 def inrush():
@@ -123,14 +164,14 @@ def inrush():
                         peak_sum_a=peak, release_a=[lo * In, hi * In], peak_over_release_low=round(peak / (lo * In), 2),
                         i2t_inrush=round(i2t_in, 2), i2t_release=round(i2t_trip, 1),
                         margin_i2t=round(i2t_trip / i2t_in, 1)))
-    In, cv, _, _ = BREAKERS["Q1"]
-    lo, hi = CURVE[cv]
     peak = sum(n * pk for _, n, pk, _, _ in INRUSH)
     i2t_in = sum(n * pk ** 2 * TAU_S / 2 for _, n, pk, _, _ in INRUSH)
-    out.append(dict(breaker="Q1", In=In, curve=cv, what="main, every supply at once", units=["all of the above"],
-                    peak_sum_a=peak, release_a=[lo * In, hi * In], peak_over_release_low=round(peak / (lo * In), 2),
-                    i2t_inrush=round(i2t_in, 2), i2t_release=round((lo * In) ** 2 * HALF_CYCLE_S, 1),
-                    margin_i2t=round((lo * In) ** 2 * HALF_CYCLE_S / i2t_in, 1)))
+    for label, In in (("Q1", BREAKERS["Q1"][0]), ("Q1 (C20, as first drawn)", 20.0)):
+        lo, hi = CURVE["C"]
+        out.append(dict(breaker=label, In=In, curve="C", what="main, every supply at once", units=["all of the above"],
+                        peak_sum_a=peak, release_a=[lo * In, hi * In], peak_over_release_low=round(peak / (lo * In), 2),
+                        i2t_inrush=round(i2t_in, 2), i2t_release=round((lo * In) ** 2 * HALF_CYCLE_S, 1),
+                        margin_i2t=round((lo * In) ** 2 * HALF_CYCLE_S / i2t_in, 1)))
     # the branch breaker in the panel (15 or 20 A, thermal-magnetic; instantaneous typically 10-20 x: estimate)
     for br in (15.0, 20.0):
         out.append(dict(breaker=f"panel {br:.0f} A (Facilities)", In=br, curve="thermal-magnetic, est. 10-20 x",
@@ -178,10 +219,12 @@ def main():
     (OUT / "power.json").write_text(json.dumps(R, indent=1))
     f = R["f1"]
     print(f"Heater bus: {f['load_a']} A ({f['zone_a']} A a zone); supply limits at {f['psu_limit_a']} A")
-    print("| F1 | Load / rating | Within the 0.75 x 0.9 derating | Smallest wire (NEC 240.4(D)) |")
-    print("|---|---|---|---|")
+    print(f"held {f['held_a']} A; cabinet {f['cabinet_c']} C in the warm-up ({f['warmup_min']} min)")
+    print("| F1 | Load / rating | Capacity at the cabinet (A) | Carries the warm-up | 125 % of held | Smallest wire |")
+    print("|---|---|---|---|---|---|")
     for r in f["table"]:
-        print(f"| {r['fuse_a']:.0f} A | {r['ratio']:.2f} | {'yes' if r['derated_ok'] else 'no'} | {r['min_awg']} AWG |")
+        print(f"| {r['fuse_a']:.0f} A | {r['ratio']:.2f} | {r['capacity_at_cabinet_a']:.1f} ({r['warmup_share_at_cabinet']:.0%}) | "
+              f"{'yes' if r['carries_warmup'] else 'no'} | {'yes' if r['continuous_ok'] else 'no'} | {r['min_awg']} AWG |")
     print("chosen:", f["chosen"])
     print("\n| Breaker | Units | Inrush peak sum (A) | Instantaneous release (A) | Peak / release | I2t inrush / release (A2s) | Margin |")
     print("|---|---|---|---|---|---|---|")
@@ -192,7 +235,7 @@ def main():
     L = R["leakage"]
     print(f"\nLeakage at 120 V: {L['total_ma']} mA; GFCI trips 4-6 mA: {L['share_of_gfci_low']:.0%} of its low end")
     F = R["fault"]
-    print("\n| Panel AFC (kA) | Branch (ft, AWG) | At Q1, cold (A) | At Q1, hot (A) | Q1 trips magnetically (>= 200 A) |")
+    print("\n| Panel AFC (kA) | Branch (ft, AWG) | At Q1, cold (A) | At Q1, hot (A) | Q1 trips magnetically (>= 150 A) |")
     print("|---|---|---|---|---|")
     for r in F["rows"]:
         print(f"| {r['panel_ka']:g} | {r['branch_ft']:.0f}, {r['branch_awg']} | {r['at_q1_max_a']:,} | {r['at_q1_min_a']:,} | "
