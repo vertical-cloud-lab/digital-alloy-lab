@@ -213,8 +213,12 @@ def report(comments: list[dict], timelines: dict, youtube_read: list[str]) -> st
     for q in D.QMAP:
         dec, ping, change = D.QMAP[q]
         t = qtime[q]
+        # QMAP's decision cell is either "4 (...)" or "none ...; ..." (Q6, Q7): say the second as prose.
+        settles = (f"Settles decision {dec}" if not dec.startswith("none") else
+                   "Settles no decision directly; it bears on " + dec.split("; ", 1)[1] if dec.startswith("none directly; ")
+                   else f"Settles no decision{dec[4:]}")
         md += [f"## {q} ([{D.stamp(t)}](https://www.youtube.com/watch?v={V2}&t={int(t)}s)): {qtext[q]}", "",
-               f"Settles decision {dec}. Feeds {ping[0].lower() + ping[1:]}.", ""]
+               f"{settles}. Feeds {ping[0].lower() + ping[1:]}.", ""]
         rows = by_q[q]
         if not rows:
             md += ["No answers yet.", ""]

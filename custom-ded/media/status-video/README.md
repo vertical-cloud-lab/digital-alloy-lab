@@ -64,7 +64,7 @@ redrawn from the study's numbers (each one a fact in `onscreen.py`), and the CAD
 | [`answers.py`](answers.py) | collects the answers: reads the comments on issue 524 and PR 527 (and on both uploads when `YOUTUBE_API_KEY` is set), sorts each under its question by its number or by the question on screen at its timestamp (rounded down, as viewers see times), lists everything else as unsorted so nothing is dropped, and drafts a comment for each ping issue the question feeds. Quote-replies, bots and the channel's own comments don't count. Writes `/tmp/cuv/answers.md`; posts nothing. `--selftest` checks the sorting offline (39 cases) |
 | [`contact-sheet.jpg`](contact-sheet.jpg), [`sheet.py`](sheet.py) | one frame from the middle of each scene of the uploaded cut, with its time and title, to see the whole video at a glance |
 | [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness; a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up; and frames that show each scene's own slide, with the animation at the right moment in the clip scenes. Result: `out/cut_check.json` |
-| [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail |
+| [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail; `status` records a later look (privacy, processing, captions, views, comments) as `latest_check` |
 | [`captions.en.srt`](captions.en.srt), [`chapters.txt`](chapters.txt), [`description.md`](description.md) | the captions, chapters and description as uploaded |
 | [`cuded-status-v2.mp4`](cuded-status-v2.mp4) | the cut as uploaded (v2), 1920 x 1080, 30 fps, 7:59, -16 LUFS |
 | `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload; v1's is `youtube_v1.json`, and its timeline `timeline_v1.json`, for timestamps on v1), `check_all.md` (`custom-ded/check_all.py` on this branch) |
@@ -95,6 +95,7 @@ python ../../../youtube/yt_service.py upload /tmp/cuv/cuded-status.mp4 --title "
 /tmp/venv312/bin/python publish.py record <video-id>     # out/youtube.json
 /tmp/venv312/bin/python publish.py captions <video-id>   # refused by the upload-only token (see publish.py)
 /tmp/venv312/bin/python publish.py thumbnail <video-id>  # the title card
+/tmp/venv312/bin/python publish.py status <video-id>     # later: still unlisted and processed? captions, views, comments
 python3 describe.py                            # again, so questions.md links each question to its time
 /tmp/venv312/bin/python sheet.py               # contact-sheet.jpg, from the committed cut
 GH_TOKEN=$DEFAULT_WORKFLOW_TOKEN python3 answers.py   # later: the answers so far, sorted, with drafts for the ping issues

@@ -28,5 +28,15 @@
   "ok": true,
   "source": "the title card (slides.py, scene intro)",
   "tried_utc": "2026-12-17T06:19:47Z"
+ },
+ "latest_check": {
+  "checked_utc": "2026-12-17T06:56:32Z",
+  "privacyStatus": "unlisted",
+  "uploadStatus": "processed",
+  "duration": "PT7M59S",
+  "definition": "hd",
+  "captions_attached": false,
+  "views": 0,
+  "comments": 0
  }
 }

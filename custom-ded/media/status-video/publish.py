@@ -10,6 +10,7 @@ Then, with the video id it prints:
     python publish.py record <video-id>      # out/youtube.json: id, link, privacy, the file's size and sha256
     python publish.py captions <video-id>    # captions.en.srt as the English track
     python publish.py thumbnail <video-id>   # the title card, 1280 x 720 JPEG
+    python publish.py status <video-id>      # later: privacy, processing, captions, views and comments now
 
 The upload token (YOUTUBE_UPLOAD_TOKEN_PICKLE_B64) has the youtube.upload and youtube.readonly scopes only.
 YouTube's captions.insert asks for youtube.force-ssl, so the captions step is expected to be refused with it;
@@ -141,13 +142,29 @@ def thumbnail(video_id):
     print(json.dumps(result))
 
 
+def status(video_id):
+    """A later look at the upload, kept apart from the check made right after it (channel_check)."""
+    items = service().videos().list(part="status,contentDetails,statistics", id=video_id).execute().get("items", [])
+    rec = load()
+    if not items:
+        result = {"checked_utc": now(), "error": "not found (deleted, or private to another channel)"}
+    else:
+        st, cd, n = items[0]["status"], items[0]["contentDetails"], items[0].get("statistics", {})
+        result = {"checked_utc": now(), "privacyStatus": st.get("privacyStatus"), "uploadStatus": st.get("uploadStatus"),
+                  "duration": cd.get("duration"), "definition": cd.get("definition"),
+                  "captions_attached": cd.get("caption") == "true",
+                  "views": int(n.get("viewCount", 0)), "comments": int(n.get("commentCount", 0))}
+    rec["latest_check"] = result
+    save(rec)
+    print(json.dumps(result))
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--full"]
     if "--full" in sys.argv:
         ACCESS = "full"
-    if len(args) != 2 or args[0] not in {"record", "captions", "thumbnail"}:
+    if len(args) != 2 or args[0] not in {"record", "captions", "thumbnail", "status"}:
         raise SystemExit(__doc__)
     var = "YOUTUBE_TOKEN_PICKLE_B64" if ACCESS == "full" else "YOUTUBE_UPLOAD_TOKEN_PICKLE_B64"
     if not os.environ.get(var):
         raise SystemExit(f"{var} is not set")
-    {"record": record, "captions": captions, "thumbnail": thumbnail}[args[0]](args[1])
+    {"record": record, "captions": captions, "thumbnail": thumbnail, "status": status}[args[0]](args[1])
