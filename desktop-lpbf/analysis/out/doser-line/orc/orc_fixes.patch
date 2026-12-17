@@ -1,0 +1,614 @@
+--- a/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
++++ b/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
+@@ -1,7 +1,8 @@
+ """GPU DEM (Chrono DEM-Engine) for the doser line (issue #347): the cases the 4-vCPU runner can't hold.
+ 
+-Written for BYU's ORC L40S nodes (see README.md here). NOT yet run: the GitHub runner has no GPU, and DEM-Engine has no
+-CPU backend (powder-doser's sim/dem/engines/gpu_engines_on_cpu.md). Start every case with --smoke, which runs 1 % of it.
++Written for BYU's ORC GPUs (see README.md here). First run on ORC's P100s on 12 December 2026, with --E 1e6 and, for
++strip and push4, --jkr and DEME_ROLL_CAP=0.15: see ../../out/doser-line/orc/README.md. Start every case with --smoke,
++which runs 1 % of it.
+ 
+ Cases
+   strip     real-size AlSi10Mg (20-63 um, three bins) in a 4 mm wide strip, the WHOLE 112 mm FT-1T3 stroke: the cord
+@@ -33,7 +34,18 @@
+ 
+ RHO = 2680.0
+ NU = 0.3
+-E_GPU = 1.0e7
++E_GPU = 1.0e7          # default; --E overrides (the ORC runs of 2026-12-12 used 1 MPa, see README)
++CRR = 0.1                       # DEME 3.2 rolling resistance (constant couple, see README); --crr
++SAFE, RR_MODEL = False, "deme"  # --safe, --rr
++EXT_FLOOR = False               # --ext-floor
++SYNC = False                    # --sync
++DT_FRAC = 0.15                  # --dt-frac: dt as a fraction of the smallest particle's Rayleigh time
++CD_FREQ = 15                    # --cd-freq: steps between contact detections (without --safe)
++JKR = False                     # --jkr: #346's contact model (deme_common.JKR_MODEL) at zero adhesion, not DEME's Hertz
++MU_R_JKR = 0.1                  # its SDS rolling friction coefficient (the runner's rolling_friction epsd2 analogue)
++_JKR_MATS = []                  # (material, its constants, is powder) as loaded, for the pair values
++LIKE346 = False                 # --like346: set up as #346's runs (powder family 2, one template per clump, no box BCs)
++BISECT = set()                  # --bisect no-cord,one-size,floor-wall,settle-only: push4 diagnostics (README)
+ D50, SIG = 36.0e-6, 0.36
+ EDGES = (20e-6, 30e-6, 43e-6, 63e-6)
+ 
+@@ -65,37 +77,199 @@
+                 f.write(f"v {x0 + r * math.cos(t):.7e} {y:.7e} {z0 + r * math.sin(t):.7e}\n")
+         f.write(f"v {x0:.7e} {ylo:.7e} {z0:.7e}\nv {x0:.7e} {yhi:.7e} {z0:.7e}\n")
+         c0, c1 = 2 * n + 1, 2 * n + 2
++        # faces wound so their normals point out of the cord, as DEME takes a triangle's normal for the outside (first
++        # written the other way round, every normal pointed inward, and spheres touching the cord heated up: ORC,
++        # 2026-12-12, digital-alloy-lab PR 355's branch)
+         for i in range(n):
+             a, b = i + 1, (i + 1) % n + 1
+-            f.write(f"f {a} {b} {b + n}\nf {a} {b + n} {a + n}\n")
+-            f.write(f"f {c0} {b} {a}\nf {c1} {a + n} {b + n}\n")
++            f.write(f"f {a} {b + n} {b}\nf {a} {a + n} {b + n}\n")
++            f.write(f"f {c0} {a} {b}\nf {c1} {b + n} {a + n}\n")
++
++
++def deposit_modules():
++    """#346's dem.py and gpu/deme_common.py (DAL_DEPOSIT: its powder/deposit folder, default this checkout's)."""
++    import sys
++    dep = os.environ.get("DAL_DEPOSIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "powder", "deposit")
++    for d in (dep, os.path.join(dep, "gpu")):
++        if d not in sys.path:
++            sys.path.insert(0, d)
++    import dem
++    import deme_common as dc
++    return dem, dc
++
++
++def material(S, props, cg=1.0, powder=False, Rw=0.0):
++    """S.LoadMaterial(props), or with --jkr the same friction in #346's JKR/Mindlin/SDS model at zero adhesion."""
++    if not JKR:
++        return S.LoadMaterial(props)
++    dem, dc = deposit_modules()
++    mu = float(props.get("mu", 0.5))
++    t = dc.lammps_terms(dem.model(E=props["E"], gamma_w=0.0, mu=mu, mu_r=(MU_R_JKR if mu > 0 else 0.0), l=cg,
++                                  cohesive=False))
++    t["p_Rw"] = float(Rw)
++    m = S.LoadMaterial({k: float(v) for k, v in t.items()})
++    _JKR_MATS.append((m, t, powder))
++    return m
++
++
++def jkr_pairs(S):
++    """Pair values with the powder set explicitly, as deme_common.load_materials does (call before Initialize)."""
++    if not JKR:
++        return
++    dem, dc = deposit_modules()
++    pm, _, _ = next(x for x in _JKR_MATS if x[2])
++    for m, t, is_powder in _JKR_MATS:
++        if m is not pm:
++            for k in dc.PAIR_PROPS:
++                S.SetMaterialPropertyPair(k, pm, m, float(t[k]))
+ 
+ 
+ def solver_common(DEME, out, dt):
+-    S = DEME.DEMSolver()
++    if JKR:
++        dem, dc = deposit_modules()
++        S = dc.make_solver([0])          # the custom model, and DEME 3.2's jitify switches off, as #346's runs
++    else:
++        S = DEME.DEMSolver()
+     S.SetVerbosity("INFO")
++    # DEME 3.2: with mass properties and clump templates compiled into the kernels, real-size spheres (1e-11 kg) get
++    # non-finite velocities as soon as contacts form (found on ORC, 2026-12-12, digital-alloy-lab PR 355's branch)
++    S.DisableJitifyMassProperties()
++    S.DisableJitifyClumpTemplates()
+     S.SetOutputFormat("CSV")
+     S.SetOutputContent(["ABSV"])
+     S.SetMeshOutputFormat("VTK")
+     S.SetGravitationalAcceleration([0, 0, -9.81])
+     S.SetInitTimeStep(dt)
+-    S.SetCDUpdateFreq(15)
++    if SAFE:
++        # as PR 355's hopper and spread runs: contact detection as often as the speeds need, with headroom for the
++        # cord and the walls, and an abort on runaway speeds rather than a quiet blow-up
++        S.SetMaxVelocity(2.0)
++        S.SetExpandSafetyType("auto")
++        S.SetExpandSafetyAdder(0.2)
++        S.SetErrorOutVelocity(50.0)
++    else:
++        S.SetCDUpdateFreq(CD_FREQ)
++    if RR_MODEL == "capped":
++        m = S.DefineContactForceModel(HERTZ_CAPPED_RR)
++        m.SetMustHaveMatProp({"E", "nu", "CoR", "mu", "Crr"})
++        m.SetMustPairwiseMatProp({"CoR", "mu", "Crr"})
++        m.SetPerContactWildcards({"delta_tan_x", "delta_tan_y", "delta_tan_z"})
+     os.makedirs(out, exist_ok=True)
+     return S
+ 
+ 
++# DEME 3.2's FullHertzianForceModel.cu with one change: its rolling resistance is the constant couple Crr F_n L with a
++# 1e-3 rad/s regularization, which an explicit step can overshoot (reverse the relative roll) for small spheres under
++# load. Here the couple is also capped at half of what stops the relative roll within one step (I: the pair's reduced
++# moment of inertia, 0.4 m r^2 per sphere, infinite for a wall), so it can only slow the roll. No spin resistance.
++HERTZ_CAPPED_RR = r"""
++if (overlapDepth > 0) {
++    float E_cnt, G_cnt, CoR_cnt, mu_cnt, Crr_cnt;
++    {
++        float E_A = E[bodyAMatType];
++        float nu_A = nu[bodyAMatType];
++        float E_B = E[bodyBMatType];
++        float nu_B = nu[bodyBMatType];
++        matProxy2ContactParam<float>(E_cnt, G_cnt, E_A, nu_A, E_B, nu_B);
++        CoR_cnt = CoR[bodyAMatType][bodyBMatType];
++        mu_cnt = mu[bodyAMatType][bodyBMatType];
++        Crr_cnt = Crr[bodyAMatType][bodyBMatType];
++    }
++    float3 rotVelCPA = cross(ARotVel, locCPA);
++    float3 rotVelCPB = cross(BRotVel, locCPB);
++    applyOriQToVector3(rotVelCPA, AOriQ);
++    applyOriQToVector3(rotVelCPB, BOriQ);
++    float mass_eff, beta, cnt_rad;
++    float3 vrel_tan;
++    float3 delta_tan = make_float3(delta_tan_x, delta_tan_y, delta_tan_z);
++    {
++        const float3 velB2A = (ALinVel + rotVelCPA) - (BLinVel + rotVelCPB);
++        const float projection = dot(velB2A, B2A);
++        vrel_tan = velB2A - projection * B2A;
++        {
++            delta_tan += ts * vrel_tan;
++            const float disp_proj = dot(delta_tan, B2A);
++            delta_tan -= disp_proj * B2A;
++        }
++        mass_eff = (AOwnerMass * BOwnerMass) / (AOwnerMass + BOwnerMass);
++        cnt_rad = sqrtf(fmaxf((float)overlapArea, 0.f) / deme::PI);
++        const float Sn = 2.f * E_cnt * cnt_rad;
++        const float loge = (CoR_cnt < DEME_TINY_FLOAT) ? log(DEME_TINY_FLOAT) : log(CoR_cnt);
++        beta = loge / sqrt(loge * loge + deme::PI_SQUARED);
++        const float k_n = (2.f / 3.f) * Sn;
++        const float gamma_n = (2.f * sqrtf(5.f / 6.f)) * beta * sqrtf(Sn * mass_eff);
++        force += (k_n * overlapDepth + gamma_n * projection) * B2A;
++    }
++    if (Crr_cnt > 0.f) {
++        float3 omegaA = ARotVel, omegaB = BRotVel;
++        applyOriQToVector3(omegaA, AOriQ);
++        applyOriQToVector3(omegaB, BOriQ);
++        const float3 relw = omegaA - omegaB;
++        const float3 roll = relw - dot(relw, B2A) * B2A;
++        const float wr = length(roll);
++        const float Fn = fmaxf(dot(force, B2A), 0.f);
++        if (wr > 1e-12f && Fn > 0.f) {
++            const float invI = ((ARadius < 1e14f) ? 2.5f / (AOwnerMass * ARadius * ARadius) : 0.f) +
++                               ((BRadius < 1e14f) ? 2.5f / (BOwnerMass * BRadius * BRadius) : 0.f);
++            const float rad = (ARadius < 1e14f && BRadius < 1e14f) ? ARadius * BRadius / (ARadius + BRadius)
++                                                                   : fminf(ARadius, BRadius);
++            float M = Crr_cnt * Fn * rad;
++            if (invI > 0.f) M = fminf(M, 0.5f * wr / (invI * ts));
++            const float3 tq = (-M / wr) * roll;
++            A_only_torque += tq;
++            B_only_torque -= tq;
++        }
++    }
++    if (mu_cnt > 0.f) {
++        const float kt = 8.f * G_cnt * cnt_rad;
++        const float gt = -2.f * sqrtf(5.f / 3.f) * beta * sqrtf(mass_eff * kt);
++        float3 tangent_force = -kt * delta_tan - gt * vrel_tan;
++        const float ft = length(tangent_force);
++        if (ft > DEME_TINY_FLOAT) {
++            const float ft_max = length(force) * mu_cnt;
++            if (ft > ft_max) {
++                tangent_force = (ft_max / ft) * tangent_force;
++                delta_tan = (tangent_force + gt * vrel_tan) / (-kt);
++            }
++        } else {
++            tangent_force = make_float3(0, 0, 0);
++        }
++        force += tangent_force;
++    }
++    delta_tan_x = delta_tan.x;
++    delta_tan_y = delta_tan.y;
++    delta_tan_z = delta_tan.z;
++} else {
++    delta_tan_x = 0;
++    delta_tan_y = 0;
++    delta_tan_z = 0;
++}
++"""
++
++
+ def sample_box(DEME, center, half, spacing):
+     smp = DEME.HCPSampler(spacing)
+     return smp.SampleBox(list(center), list(half))
+ 
+ 
++def advance(S, t):
++    """DoDynamics(t), or with --sync in steps of 0.1 ms that each end synchronized, as PR 355's hopper and spread
++    runs do: that bounds how far DEME's dynamics thread can run ahead of its contact detection."""
++    if not SYNC:
++        S.DoDynamics(t)
++        return
++    n = max(1, int(round(t / 1.0e-4)))
++    for _ in range(n):
++        S.DoDynamicsThenSync(t / n)
++
++
+ def run_frames(S, out, t_total, n_frames, tag):
+     dtf = t_total / n_frames
+     t0 = time.time()
+     for k in range(n_frames + 1):
+         S.WriteSphereFile(os.path.join(out, f"{tag}_{k:04d}.csv"))
+         if k < n_frames:
+-            S.DoDynamics(dtf)
++            advance(S, dtf)
+     return time.time() - t0
+ 
+ 
+@@ -103,22 +277,30 @@
+     """Real size, 4 mm wide (frictionless side walls), 112 mm stroke of the cord at v over a rough substrate."""
+     fr, d = psd_bins()
+     r = d / 2
+-    W = 4.0e-3
++    W = a.width_mm * 1e-3
+     stroke = (0.004 if a.smoke else 0.112)
+     gap = a.gap_um * 1e-6
+     mg_per_mm = a.mg_per_mm
+     heap_mass = mg_per_mm * 1e-6 * W * 1e3                      # kg: the line's mass over this 4 mm of blade
+     if a.smoke:
+         heap_mass *= stroke / 0.112
+-    dt = 0.15 * rayleigh(r.min(), E_GPU)
++    dt = DT_FRAC * rayleigh(r.min(), E_GPU)
+     S = solver_common(DEME, a.out, dt)
+-    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
+-    mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": 0.1})     # silicone cord
++    mp = material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": CRR}, powder=True)
++    mc = material(S, {"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": CRR}, Rw=1.5e-3)     # silicone cord
+     L = stroke + 0.02
+     S.InstructBoxDomainDimension((-0.006, L), (0.0, W), (-0.0002, 0.006))
+-    S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)                     # the last layer (smooth; bumps below)
+-    S.AddBCPlane([0, 0, 0], [0, 1, 0], S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}))
+-    S.AddBCPlane([0, W, 0], [0, -1, 0], S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}))
++    if LIKE346:
++        S.InstructBoxDomainBoundingBC("none", S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}) if not JKR else material(S, {"E": E_GPU, "mu": 0.0}))
++    # the floor and the side walls in a family of their own (5): the fixed bumps sit 10 um into the floor, and DEME 3.2
++    # aborts on contacts that overlap at the start, so bumps and planes must not meet
++    ms = material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0})
++    planes = S.AddExternalObject()
++    planes.AddPlane([0, 0, 0], [0, 0, 1], mp)                  # the last layer (smooth; bumps below)
++    planes.AddPlane([0, 0, 0], [0, 1, 0], ms)
++    planes.AddPlane([0, W, 0], [0, -1, 0], ms)
++    planes.SetFamily(5)
++    S.SetFamilyFixed(5)
+     # fixed 30 um bumps at 35 % cover, as dem_spread.py's substrate
+     rng = np.random.default_rng(1)
+     nb = int(0.35 * L * W / (math.pi * (13.2e-6) ** 2))
+@@ -128,6 +310,7 @@
+     bumps.SetFamily(1)
+     S.SetFamilyFixed(1)
+     S.DisableContactBetweenFamilies(1, 1)
++    S.DisableContactBetweenFamilies(1, 5)
+     # the heap in front of the cord: loose HCP fill of the three sizes, as many layers as the mass needs
+     types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
+     spacing = 2.05 * r.max()
+@@ -135,30 +318,42 @@
+     n_total = int(heap_mass / RHO / np.sum(fr * 1.0) / np.average(vol_each, weights=fr / vol_each))
+     hx = 1.5e-3
+     hz = max(0.6e-3, n_total * spacing ** 3 / 0.74 / (2 * hx * W) / 2)
+-    xyz = np.array(sample_box(DEME, (0.0035, W / 2, gap + hz + 0.1e-3), (hx, W / 2 - spacing, hz), spacing))
++    # heap center 0.15 mm further from the cord than first written: nothing may touch the cord at the start
++    xyz = np.array(sample_box(DEME, (0.0037, W / 2, gap + hz + 0.1e-3), (hx, W / 2 - spacing, hz), spacing))
+     xyz = xyz[:n_total]
+     pn = fr / vol_each
+     pn /= pn.sum()
+     pick = rng.choice(3, size=len(xyz), p=pn)
+-    for k in range(3):
+-        S.AddClumps(types[k], xyz[pick == k].tolist())
++    if LIKE346:      # one template per clump, in a family of its own, as #346's runs add their powder
++        S.AddClumps([types[k] for k in pick], xyz.tolist()).SetFamily(2)
++    else:
++        for k in range(3):
++            if (pick == k).any():
++                S.AddClumps(types[k], xyz[pick == k].tolist())
+     write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), 0.0005, gap + 1.5e-3, 1.5e-3, -0.0005, W + 0.0005)
+     cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
+     cord.SetFamily(10)
+     S.SetFamilyFixed(10)
++    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
++    S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
++    for f in (1, 5):
++        S.DisableContactBetweenFamilies(f, 10)
++        S.DisableContactBetweenFamilies(f, 11)
++    jkr_pairs(S)
+     S.Initialize()
+-    S.DoDynamics(0.01)                                          # settle
++    advance(S, 0.01)                                            # settle
+     S.ChangeFamily(10, 11)
+-    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
+     wall = run_frames(S, a.out, stroke / (a.v * 1e-3), 40, "strip")
+     json.dump(dict(case="strip", gap_um=a.gap_um, v_mm_s=a.v, mg_per_mm=mg_per_mm, n_particles=int(len(xyz)),
+-                   dt=dt, wall_s=wall, smoke=a.smoke), open(os.path.join(a.out, "meta.json"), "w"), indent=1)
++                   n_bumps=int(nb), width_mm=a.width_mm, E=E_GPU, dt=dt, wall_s=wall, smoke=a.smoke), open(os.path.join(a.out, "meta.json"), "w"), indent=1)
+ 
+ 
+ def push4(a, DEME):
+     """Coarse-grained (CG 4) heap push of a measured line profile over the 112 mm stroke, gap 0."""
+     fr, d = psd_bins()
+     cg = 4.0
++    if "one-size" in BISECT:
++        d = np.full(3, d[1])
+     r = d * cg / 2
+     z = np.load(a.profile)
+     if "y_mm" in z:                                              # line_figures.py's <case>_profile.npz (1 mm bins)
+@@ -166,41 +361,79 @@
+     else:                                                        # a raw line_profile.npz from a doser_dem.py work dir
+         e, mg = z["edges"], z["mg"]
+         yc = 0.5 * (e[:-1] + e[1:])
+-    yc = yc - 0.5 * (yc[mg > 0.3 * mg.max()].min() + yc[mg > 0.3 * mg.max()].max())
++    if "y_start" in z:
++        # one FT-1T3 line (52 mm), cut as heap_push.line_from_case does: from the start of a primed run, else the
++        # last 52 mm with the run-out. (As first written the whole 80 mm the twin laid was pushed, past both ends of
++        # the 57 mm cord and out of the box.)
++        ys, ye = float(z["y_start"]), float(z["y_stop"])
++        lo, hi = (ys - 52.0, ys + 3.0) if "primed" in os.path.basename(a.profile) else (ye - 3.0, ye + 52.0)
++        keep = (yc >= lo) & (yc <= hi)
++        yc, mg = yc[keep] - 0.5 * (lo + hi), mg[keep]
++    else:
++        yc = yc - 0.5 * (yc[mg > 0.3 * mg.max()].min() + yc[mg > 0.3 * mg.max()].max())
+     stroke = 0.006 if a.smoke else 0.120     # the line at x -62 to the overflow slot at +58, as heap_push.py
+-    dt = 0.15 * rayleigh(r.min(), E_GPU)
++    dt = DT_FRAC * rayleigh(r.min(), E_GPU)
+     S = solver_common(DEME, a.out, dt)
+-    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
+-    mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": 0.1})
++    mp = material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": CRR}, cg, powder=True)
++    mc = material(S, {"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": CRR}, cg, Rw=1.5e-3)
+     S.InstructBoxDomainDimension((-0.01, stroke + 0.03), (-0.048, 0.048), (-0.0005, 0.012))
+-    S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)
++    if LIKE346:
++        S.InstructBoxDomainBoundingBC("none", S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}) if not JKR else material(S, {"E": E_GPU, "mu": 0.0}))
++    if EXT_FLOOR:      # the floor as a massive external object (the strip's), not an AddBCPlane
++        fl = S.AddExternalObject()
++        fl.AddPlane([0, 0, 0], [0, 0, 1], mp)
++        fl.SetMass(1.0e3)
++        fl.SetMOI([1.0e3, 1.0e3, 1.0e3])
++        fl.SetFamily(5)
++        S.SetFamilyFixed(5)
++    else:
++        S.AddBCPlane([0, 0, 0], [0, 0, 1], material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": CRR}, cg)
++                     if "floor-wall" in BISECT else mp)
+     types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
+     vol_each = 4 / 3 * math.pi * r ** 3
+     pn = fr / vol_each
+     pn /= pn.sum()
+     m_avg = RHO * float(np.sum(pn * vol_each))
+     rng = np.random.default_rng(2)
++    # Each 1 mm bin's parcels on an HCP lattice (spacing 2.05 r_max) over the line's 8 mm footprint, lowest first: a
++    # loose column that the 0.05 s settle slumps into a heap. (As first written, parcels were dropped at random into a
++    # triangular heap and overlapped; DEME 3.2 aborts on parcels that overlap at the start.)
++    sp = 2.05 * r.max()
++    lat = np.array(DEME.HCPSampler(sp).SampleBox([0.0, 0.0, 0.0125], [4.0e-3 - sp, 0.5e-3 - sp / 2, 0.0125 - sp]))
++    lat = lat[np.lexsort((lat[:, 0], lat[:, 2]))]
+     pts, kinds = [], []
+     for y, m in zip(yc, mg):                                     # 1 mm bins of the measured line
+-        n = int(round(m * 1e-6 / m_avg))
+-        for _ in range(n):
+-            h = rng.triangular(0, 0, 1) * 2.5e-3
+-            x = rng.uniform(-1, 1) * (2.5e-3 - h) * 1.6
+-            pts.append((x, y * 1e-3 + rng.uniform(-0.5e-3, 0.5e-3), h + r.max()))
+-            kinds.append(rng.choice(3, p=pn))
+-    pts, kinds = np.array(pts), np.array(kinds)
+-    for k in range(3):
+-        S.AddClumps(types[k], pts[kinds == k].tolist())
+-    write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), -0.0065, 1.5e-3, 1.5e-3, -0.0285, 0.0285)
+-    cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
+-    cord.SetFamily(10)
+-    S.SetFamilyFixed(10)
++        n = min(int(round(m * 1e-6 / m_avg)), len(lat))
++        if n:
++            q = lat[:n].copy()
++            q[:, 1] += y * 1e-3
++            pts.append(q)
++            kinds.append(rng.choice(3, size=n, p=pn))
++    pts, kinds = np.vstack(pts), np.concatenate(kinds)
++    if LIKE346:
++        S.AddClumps([types[k] for k in kinds], pts.tolist()).SetFamily(2)
++    else:
++        for k in range(3):
++            if (kinds == k).any():
++                S.AddClumps(types[k], pts[kinds == k].tolist())
++    if "no-cord" not in BISECT:
++        write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), -0.0065, 1.5e-3, 1.5e-3, -0.0285, 0.0285)
++        cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
++        cord.SetFamily(10)
++        S.SetFamilyFixed(10)
++        S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
++        S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
++    jkr_pairs(S)
+     S.Initialize()
+-    S.DoDynamics(0.05)
++    if "settle-only" in BISECT:     # the settle in 5 ms pieces, a frame after each: where the heating starts
++        for k in range(10):
++            advance(S, 0.005)
++            S.WriteSphereFile(os.path.join(a.out, f"settle_{k:04d}.csv"))
++        return
++    advance(S, 0.05)
+     S.ChangeFamily(10, 11)
+-    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
+     wall = run_frames(S, a.out, stroke / (a.v * 1e-3), 24, "push")
+-    json.dump(dict(case="push4", n_particles=len(pts), cg=cg, dt=dt, wall_s=wall, smoke=a.smoke),
++    json.dump(dict(case="push4", n_particles=len(pts), cg=cg, E=E_GPU, dt=dt, wall_s=wall, smoke=a.smoke),
+               open(os.path.join(a.out, "meta.json"), "w"), indent=1)
+ 
+ 
+@@ -209,16 +442,31 @@
+     fr, d = psd_bins()
+     cg = 4.0
+     r = d * cg / 2
+-    dt = 0.15 * rayleigh(r.min(), E_GPU)
++    dt = DT_FRAC * rayleigh(r.min(), E_GPU)
+     S = solver_common(DEME, a.out, dt)
+-    mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
+-    mw = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": 0.1})
++    mp = material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": CRR}, cg, powder=True)
++    mw = material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": CRR}, cg)
+     v = a.v * 1e-3
+     T = (0.5 if a.smoke else 62e-3 / v)
+-    S.InstructBoxDomainDimension((-0.03, 0.03), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
++    # x to 0.05 m: the 6-turn tube, tilted 22.5 deg, reaches x = 0.040 (first written as +-0.03, which cut it off)
++    S.InstructBoxDomainDimension((-0.03, 0.05), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
++    if LIKE346:
++        S.InstructBoxDomainBoundingBC("none", S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}) if not JKR else material(S, {"E": E_GPU, "mu": 0.0}))
+     tilt = math.radians(22.5)
+-    S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
++    if EXT_FLOOR:
++        fl = S.AddExternalObject()
++        fl.AddPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)      # the deck, world frame (tube tilted, gravity -z)
++        fl.SetMass(1.0e3)
++        fl.SetMOI([1.0e3, 1.0e3, 1.0e3])
++        fl.SetFamily(5)
++        S.SetFamilyFixed(5)
++    else:
++        S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
+     auger = S.AddWavefrontMeshObject(a.tube_obj, mw)           # tube in world coordinates, exit center at the origin
++    # DEME 3.2 resolves mesh contacts per patch and expects convex patches; the whole tube as one patch gave a
++    # non-finite force at the first step
++    auger.SplitIntoConvexPatches()
++    print("tube patches:", auger.GetNumPatches(), flush=True)
+     auger.SetFamily(10)
+     w = 2 * math.pi * a.rpm / 60
+     ax = (math.cos(tilt), 0.0, math.sin(tilt))
+@@ -232,10 +480,12 @@
+     pn /= pn.sum()
+     pick = rng.choice(3, size=len(fill), p=pn)
+     for k in range(3):
+-        S.AddClumps(types[k], fill[pick == k].tolist())
++        if (pick == k).any():
++            S.AddClumps(types[k], fill[pick == k].tolist())
++    jkr_pairs(S)
+     S.Initialize()
+     wall = run_frames(S, a.out, T, 60, "doser")
+-    json.dump(dict(case="doser4", cg=cg, dt=dt, wall_s=wall, smoke=a.smoke, rpm=a.rpm, v_mm_s=a.v),
++    json.dump(dict(case="doser4", cg=cg, E=E_GPU, n_particles=int(len(fill)), dt=dt, wall_s=wall, smoke=a.smoke, rpm=a.rpm, v_mm_s=a.v),
+               open(os.path.join(a.out, "meta.json"), "w"), indent=1)
+ 
+ 
+@@ -253,7 +503,30 @@
+     ap.add_argument("--fill", help="npy of pre-fill points, meters (doser4)")
+     ap.add_argument("--rpm", type=float, default=120.0)
+     ap.add_argument("--deck-mm", type=float, default=5.0)
++    ap.add_argument("--E", type=float, default=None, help="Young's modulus, Pa (default 1e7)")
++    ap.add_argument("--width-mm", type=float, default=4.0, help="strip width (strip)")
++    ap.add_argument("--crr", type=float, default=None, help="DEME rolling resistance coefficient (default 0.1)")
++    ap.add_argument("--sync", action="store_true", help="advance in synchronized 0.1 ms steps (PR 355's runs)")
++    ap.add_argument("--ext-floor", action="store_true", help="floor/deck as a massive external object, not AddBCPlane")
++    ap.add_argument("--safe", action="store_true", help="adaptive contact detection with headroom, as PR 355's runs")
++    ap.add_argument("--dt-frac", type=float, default=0.15, help="dt as a fraction of the smallest Rayleigh time")
++    ap.add_argument("--jkr", action="store_true", help="#346's JKR/Mindlin/SDS model at zero adhesion (implies --safe)")
++    ap.add_argument("--like346", action="store_true", help="powder in family 2, one template per clump, no box BCs")
++    ap.add_argument("--bisect", default="", help="push4 diagnostics: no-cord,one-size,floor-wall,settle-only")
++    ap.add_argument("--cd-freq", type=int, default=15, help="steps between contact detections (without --safe)")
++    ap.add_argument("--rr", choices=["deme", "capped"], default="deme",
++                    help="rolling resistance: DEME 3.2's built-in couple, or the same capped per step")
+     a = ap.parse_args()
++    if a.E:
++        E_GPU = a.E
++    if a.crr is not None:
++        CRR = a.crr
++    SAFE, RR_MODEL, EXT_FLOOR, SYNC = a.safe, a.rr, a.ext_floor, a.sync
++    DT_FRAC, CD_FREQ = a.dt_frac, a.cd_freq
++    JKR = a.jkr
++    LIKE346 = a.like346
++    BISECT = set(filter(None, a.bisect.split(",")))
++    SAFE = SAFE or JKR
+     if a.v is None:
+         a.v = 20.0 if a.case == "doser4" else 40.0
+     import DEME  # noqa: E402  (pip install "DEME[cuda12]"; fails on a machine with no NVIDIA driver)
+--- a/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh
++++ b/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh
+@@ -2,7 +2,8 @@
+ # The doser line's GPU DEM on BYU's ORC (issue #347), following byu-vcl's hpc/byu_rc/orc.sh. Run on the login node over
+ # the claude-orc session's connection:  ssh orc 'bash -lc "bash ~/digital-alloy-lab/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh <cmd>"'
+ #   setup              conda env dal-deme: python 3.11, numpy, DEME[cuda12] (DEM-Engine's wheels); makes doser4's inputs
+-#   smoke              the three cases at --smoke size, one GPU job each
++#   smoke              the three cases at --smoke size, one GPU job each (EXTRA_ARGS: more deme_doser.py options)
++# Slurm's SBATCH_* variables override the job file, e.g. SBATCH_PARTITION=m9g SBATCH_GPUS=1 for a P100
+ #   submit CASE [ARGS] one case at full size (strip | push4 | doser4)
+ #   status             the queue and the newest results
+ #   pack               tarball of ~/dal_hpc/doser-line for scp back to the runner
+@@ -26,7 +27,7 @@
+       extra=""
+       [ "$c" = push4 ] && extra="--profile $HERE/../out/dem/L3_micro_primed_profile.npz"
+       [ "$c" = doser4 ] && extra="--tube-obj $HERE/../out/dem/micro_tube_world.obj --fill $HERE/../out/dem/micro_fill_cg4.npy"
+-      (cd ~/dal_hpc && CASE=$c OUT="$ROOT/smoke_$c" HERE="$HERE" ARGS="--smoke $extra" \
++      (cd ~/dal_hpc && CASE=$c OUT="$ROOT/smoke_$c" HERE="$HERE" ARGS="--smoke $extra ${EXTRA_ARGS:-}" \
+          sbatch --export=ALL "$HERE/deme_doser.sbatch")
+     done
+     ;;
+--- a/desktop-lpbf/analysis/doser-line/orc/make_inputs.py
++++ b/desktop-lpbf/analysis/doser-line/orc/make_inputs.py
+@@ -14,18 +14,71 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "dem")))
+ import doser_dem as dd  # noqa: E402
+-from auger_geometry import AugerParams, auger_triangles  # noqa: E402
++from auger_geometry import AugerParams, _r_in, _r_out, auger_triangles  # noqa: E402
+ 
+ OUT = os.path.normpath(os.path.join(HERE, "..", "out", "dem"))
+ MICRO = dict(bore_r=5.0, core_r=2.0, pitch=5.0, flight_t=1.2, n_turns=6, feed_h=4, funnel_h=6.0, funnel_top_r=4.3,
+              exit_r=1.25, n_theta=40, dr=1.0, starts=2)
+ 
+ 
++def _in_flight(P, pts):
++    """True where a point (twin frame, mm) lies inside a flight, as _helical_flight builds it."""
++    x, y, z = pts.T
++    r, ang = np.hypot(x, y), np.arctan2(y, x)
++    lead = P.pitch * P.starts
++    z_start = max(P.flight_z0, P.tip_z0) if P.flight_into_funnel else P.funnel_h
++    phi0, phi1 = -2 * np.pi * (P.funnel_h - z_start) / lead, 2 * np.pi * P.n_turns / P.starts
++    inside = np.zeros(len(pts), bool)
++    for k in range(P.starts):
++        phi = ang - 2 * np.pi * k / P.starts
++        m = np.floor((2 * np.pi * (z - P.funnel_h) / lead - phi) / (2 * np.pi))
++        phi = phi + 2 * np.pi * m                            # the turn whose bottom face lies just below the point
++        dz = z - (P.funnel_h + lead * phi / (2 * np.pi))
++        inside |= (dz >= 0) & (dz <= P.flight_t) & (phi >= phi0) & (phi <= phi1)
++    rin, rout = _r_in(P, z), _r_out(P, z)
++    return inside & (r >= rin) & (r <= rout)
++
++
++def _solid(P, pts):
++    """True where a point (twin frame, mm) is in the tube wall or a flight, not in the space the powder fills."""
++    r, z = np.hypot(pts[:, 0], pts[:, 1]), pts[:, 2]
++    return (r > _r_out(P, z)) | _in_flight(P, pts)
++
++
++def face_the_powder(P, tris, eps=0.1):
++    """Wind every triangle so its normal points into the powder. DEME takes a triangle's normal for the outside of
++    the wall and treats a sphere on the other side as deep inside it (LIGGGHTS takes walls as two-sided, so the
++    generator never cared): auger_triangles winds the bore, shelf, cone, throat and inner flight edge with their
++    normals out of the powder, and both flight faces upward (ORC, 2026-12-12, digital-alloy-lab PR 355's branch)."""
++    tris = np.array(tris, float)
++    c = tris.mean(axis=1)
++    n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
++    n /= np.linalg.norm(n, axis=1, keepdims=True)
++    flip, unsure = np.zeros(len(tris), bool), np.ones(len(tris), bool)
++    # probe each side at eps, then closer for the faces still unsure: where the first flight leaves the shelf, the
++    # wedge between them is thinner than eps, and a shelf or flight face left wound the wrong way there threw spheres
++    # out of the funnel (ORC smoke, 2026-12-12)
++    for e in (eps, eps / 3, eps / 10, eps / 30, eps / 100):
++        front, back = _solid(P, c + e * n), _solid(P, c - e * n)
++        flip |= unsure & front & ~back
++        unsure &= front == back
++    # both sides solid or both open (bore faces where a flight meets the wall, the open ends): point the outer
++    # wall inward and leave the rest
++    r = np.hypot(c[:, 0], c[:, 1])
++    wall = unsure & (r >= _r_out(P, c[:, 2]) - 2 * eps)
++    radial = (n[:, 0] * c[:, 0] + n[:, 1] * c[:, 1]) / np.maximum(r, 1e-12)
++    flip |= wall & (radial > 0)
++    tris[flip] = tris[flip][:, [0, 2, 1]]
++    print(json.dumps(dict(faces=len(tris), flipped=int(flip.sum()), unsure=int(unsure.sum()),
++                          unsure_wall=int(wall.sum()))))
++    return tris
++
++
+ def main():
+     os.makedirs(OUT, exist_ok=True)
+     P = AugerParams(**MICRO)
+     a = math.radians(22.5)
+-    tris = auger_triangles(P)                            # twin frame, mm
++    tris = face_the_powder(P, auger_triangles(P))        # twin frame, mm, normals into the powder
+     W = dd.to_world(tris.reshape(-1, 3), a).reshape(tris.shape) * 1e-3
+     with open(os.path.join(OUT, "micro_tube_world.obj"), "w") as f:
+         for t in W:
