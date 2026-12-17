@@ -23,7 +23,8 @@ or code table), **model** (another calculation in the repo) or **estimate**.
   with a peak-hold clamp meter on the line. If a C6 trips, fit the D-curve FAZ-D6-1-NA. The laser's inrush isn't
   published: measure it at first power-up.
 - **Earth leakage: about 2.4 mA on circuit B (estimate).** That is under the 3.5 mA single-fault touch-current limit
-  of IEC 61010-1. It is also 59 % of the 4 mA at which a GFCI may trip. If circuit B's receptacle has a GFCI, measure
+  of IEC 61010-1. It is also 59 % of the 4 mA at which a GFCI may trip. The controls' UPS adds about 0.5 mA, which
+  makes 2.85 mA, or 71 % ([`ups.md`](ups.md) §8). If circuit B's receptacle has a GFCI, measure
   the protective-conductor current on day 1. The laser's leakage is unknown.
 - **Available fault current at the cabinet: 2.2 kA at most (estimate).** That bound takes a 22 kA panel and a 10 ft
   branch of 12 AWG. The FAZ-NA breakers interrupt 10 kA (14 kA for the C 15–25 A sizes; source). On the 24 V side,
@@ -73,8 +74,11 @@ HRP-600-24 −V ── 10 AWG ── 0 V distribution block ── 14 AWG return
 - **Voltage drop** (estimate: 1 m of 10 AWG and 1.5 m of 14 AWG each way, at 75 °C): 0.14 V on the bus and 0.26 V
   in a zone, so the heaters lose 3.3 % of their power at 24 V. The PIDs make it up. Setting the HRP-600-24 to 24.4 V
   (it adjusts) would cancel it.
-- **The ladder** (`control/diagrams/draw.py`) still shows FT-0's "F1 15 A" on the heater rung. The cabinet's
-  point-to-point wire list belongs to the wiring run (issue 476's follow-up 6). These are the values it needs.
+- **The ladder** ([`../control/diagrams/interlock-ladder.png`](../control/diagrams/interlock-ladder.png), drawn by
+  `draw.py`) now shows the two zones, and the power single-line shows circuit B and the heater supply as here. The
+  cabinet's point-to-point wire list belongs to the wiring run (issue 476's follow-up 6, PR 506). Its first pass
+  runs the heater bus on 12 AWG through one pole of K1 and of K2, and leaves F1's size to this note. Its next pass
+  needs these values: 10 AWG up to the zones' block, and 14 AWG and a pole of each contactor per zone.
 
 ## 2. The outlet: circuit B, the cord, the plug and Q1
 
