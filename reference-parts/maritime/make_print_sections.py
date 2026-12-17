@@ -72,6 +72,12 @@ SECTIONS = {
          "an 11 mm slab through the horizontal gallery at full size: port bosses cut through their bores and the branch "
          "tubes to the gallery, the free-form hydraulic routing that LPBF makes possible"),
     ],
+    "fmd-hunt-valve-subsafe-level-i-cuni-tailpiece": [
+        ("flange-land-spigot-slab", "box", dict(x0=-88, x1=-24, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
+         "an 11 mm slab on the spigot's axis at full size, from the flange edge to the bore: the square flange's full "
+         "thickness, the raised land and the spigot wall down to the 2-inch bore, the thick stepped sections a CuNi "
+         "coupon program would test first"),
+    ],
     "hii-nns-316l-am-pipefittings": [
         ("cone-wall-slab", "box", dict(x0=10.2, x1=57.2, y0=-5.5, y1=5.5, z0=25, z1=133), 1.0,
          "one wall of the NPS 4 x 3 reducer through its axis at full size: both straight bands and the S-shaped cone, "
