@@ -139,6 +139,20 @@ class Occupancy:
 
 
 GROUNDS = {"GND", "GND_H", "GND_L", "0V_F"}
+
+
+def _nc_names():
+    """(ref, pin) -> KiCad's name for an open pin's net ("unconnected-(U1-PGOOD-Pad6)"), from gen_sch.py's netlist."""
+    f = OUT / "scan-controller.net"
+    out = {}
+    if f.exists():
+        for name, body in re.findall(r'\(net \(code "?\d+"?\) \(name "(unconnected-[^"]*)"\)(.*?)\)\s*\)', f.read_text(), re.S):
+            for ref, pin in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"', body):
+                out[(ref, pin)] = name
+    return out
+
+
+NC_NAMES = _nc_names()
 NETS = D.nets()
 INDEX = {p.ref: i for i, p in enumerate(D.PARTS)}
 
@@ -407,9 +421,15 @@ def build():
     fps = {}
     placed = []
     deferred = []
+    sym_paths = json.loads((OUT / "symbol_paths.json").read_text()) if (OUT / "symbol_paths.json").exists() else {}
     for p in D.PARTS:
         fp = load_fp(p.footprint)
         fp.SetReference(p.ref)
+        sp = sym_paths.get(p.ref)
+        if sp:      # link the footprint to its schematic symbol (gen_sch.py), so DRC can check parity
+            fp.SetPath(pcbnew.KIID_PATH(sp["path"]))
+            fp.SetSheetfile(sp["sheetfile"])
+            fp.SetSheetname(sp["sheetname"])
         fp.SetValue(p.value)
         fp.Reference().SetTextSize(V(0.8, 0.8))
         fp.Reference().SetTextThickness(mm(0.12))
@@ -424,10 +444,17 @@ def build():
         if p.dnp:
             fp.SetDNP(True)
             fp.SetExcludedFromPosFiles(True)
+            fp.SetExcludedFromBOM(True)
         for pad in fp.Pads():
             n = p.pins.get(pad.GetNumber())
             if n:
                 pad.SetNet(netinfo[n])
+            elif n == "":       # a symbol pin left open: KiCad's netlist names it, so the board must too
+                nc = NC_NAMES.get((p.ref, pad.GetNumber()), f"unconnected-({p.ref}-Pad{pad.GetNumber()})")
+                if nc not in netinfo:
+                    netinfo[nc] = pcbnew.NETINFO_ITEM(board, nc)
+                    board.Add(netinfo[nc])
+                pad.SetNet(netinfo[nc])
         board.Add(fp)
         fps[p.ref] = fp
         if p.pos is None:
@@ -547,8 +574,15 @@ def build():
     print("barrier slivers:", [(r, round(a, 2), round(b, 2), round(h, 2)) for (a, b, h, r) in cuts])
     for k, x in D.BAR_X.items():
         keepout(x - hw, D.BAR_H + hw, x + hw, H, f"Isolation barrier {k}")
+    # board-edge keep-outs for the router (it ignores the 0.5 mm edge clearance otherwise), and the boss notch
+    e = RULES["edge"] + 0.15
+    keepout(0, 0, W, e, "Edge")
+    keepout(0, H - e, W, H, "Edge")
+    keepout(0, 0, e, H, "Edge")
+    keepout(W - e, 0, W, H, "Edge")
+    keepout(nx - nr - e, ny - nr - e, nx + nr + e, H, "Notch")
 
-    silkscreen(board)
+    silkscreen(board, occ, fps)
     return board, fps, misses
 
 
@@ -563,8 +597,9 @@ def text(board, s, x, y, size=1.2, layer=pcbnew.F_SilkS, angle=0, bold=False):
     board.Add(t)
 
 
-def silkscreen(board):
-    hw = D.BAR_HW
+def silkscreen(board, occ, fps):
+    """Barrier lines, domain and block names, connector pin names: each label goes in the free spot nearest where it
+    reads best (labels never sit on a part, so nothing is hidden under a body)."""
     def line(a, b, layer=pcbnew.F_SilkS, w=0.15):
         s = pcbnew.PCB_SHAPE(board)
         s.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -573,28 +608,76 @@ def silkscreen(board):
         s.SetStart(V(*a))
         s.SetEnd(V(*b))
         board.Add(s)
-    # dashed barrier lines on the silkscreen
+
     def dashed(a, b):
         L = math.dist(a, b)
         n = int(L / 2.0)
         for i in range(0, n, 2):
             t0, t1 = i / n, min(1.0, (i + 1) / n)
-            line((a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0), (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1))
+            line((a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0),
+                 (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1))
+
     dashed((30.0, D.BAR_H), (D.BAR_X["B3"], D.BAR_H))
     for x in D.BAR_X.values():
         dashed((x, D.BAR_H), (x, 99.5))
-    text(board, "FT-1 SCAN CONTROLLER  rev A (draft)", 56.0, 2.6, 1.5, bold=True)
-    text(board, "issue 551  BYU Vertical Cloud Lab  2026-12", 56.0, 5.0, 1.0)
-    text(board, "LOGIC", 12.0, 46.3, 1.3, bold=True)
-    text(board, "ISOLATION BARRIER  3.5 mm", 13.5, D.BAR_H, 0.9)
-    text(board, "HEAD (isolated)", 12.0, 53.8, 1.2, bold=True)
-    text(board, "LASER (isolated)", 99.0, 89.0, 1.0, bold=True)
-    text(board, "FIELD 24V IN", 128.5, 88.0, 1.0, bold=True)
-    text(board, "XY2-100 to hurrySCAN 25", 30.0, 81.5, 1.0)
-    text(board, "GATE GND AOUT GND", 99.0, 90.6, 0.8)
-    text(board, "IN1 IN2 IN3 IN4 0V", 128.5, 89.6, 0.8)
-    text(board, "24V + -", 150.5, 85.5, 1.0, bold=True)
-    text(board, "USB", 162.5, 30.0, 1.0, angle=90)
+    text(board, "ISOLATION BARRIER  3.5 mm", 14.0, D.BAR_H, 0.9)
+    text(board, "USB", 163.0, 31.0, 1.0, angle=90)
+
+    def center(refs):
+        xs = [to_mm(fps[r].GetPosition().x) for r in refs]
+        ys = [to_mm(fps[r].GetPosition().y) for r in refs]
+        return sum(xs) / len(xs), sum(ys) / len(ys)
+
+    def label(s, pref, size=1.0, bold=False, dom=None, reach=14.0):
+        w = len(s) * size * 0.78 + 0.6
+        h = size * 1.5 + 0.4
+        rects = domain_rects(dom) if dom else [(0.6, 0.6, D.BOARD_W - 0.6, D.BOARD_H - 0.6)]
+        best = None
+        for dy in np.arange(-reach, reach + 0.01, 0.5):
+            for dx in np.arange(-reach, reach + 0.01, 0.5):
+                cx, cy = pref[0] + dx, pref[1] + dy
+                box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                if not inside_any(box, rects) or not occ.free(box):
+                    continue
+                d = math.hypot(dx, 1.6 * dy)
+                if best is None or d < best[0]:
+                    best = (d, cx, cy, box)
+        if best is None:
+            print("label skipped (no room):", s)
+            return
+        _, cx, cy, box = best
+        occ.mark(box)
+        text(board, s, float(cx), float(cy), size, bold=bold)
+
+    label("FT-1 SCAN CONTROLLER   rev A (draft)", (50.0, 3.2), 1.5, bold=True, dom="LOGIC")
+    label("issue 551   BYU Vertical Cloud Lab   2026-12", (50.0, 6.2), 1.0, dom="LOGIC")
+    label("LOGIC", (12.0, 46.0), 1.3, bold=True, dom="LOGIC")
+    label("HEAD (isolated)", (13.0, 54.5), 1.2, bold=True, dom="HEAD")
+    label("LASER (isolated)", (95.0, 88.0), 1.1, bold=True, dom="LASER")
+    label("FIELD (isolated)", (128.5, 86.5), 1.1, bold=True, dom="FIELD")
+    label("XY2-100 to the hurrySCAN 25", (35.0, 83.5), 1.0, dom="HEAD")
+    label("24 V IN", (150.5, 85.0), 1.1, bold=True, dom="LOGIC")
+    label("24 V to 5 V buck", center(["U1", "L1"]), 1.0, dom="LOGIC")
+    label("Pico 2", (139.2, 28.5), 1.1, bold=True, dom="LOGIC")
+    label("WATCHDOG AND GATE LOGIC", center(["U10", "U12", "U11", "U13"]), 1.0, dom="LOGIC")
+    label("W5500 (option)", center(["J6", "U2"]), 1.0, dom="LOGIC")
+    label("RS-422 DRIVERS", center(["U33", "U34", "U35", "U36", "U37", "U38"]), 1.0, dom="HEAD")
+    label("0-10 V DAC", center(["U24", "U26"]), 1.0, dom="LASER")
+    label("GATE DRIVER", center(["U27"]), 0.9, dom="LASER")
+    label("STATUS INPUTS", center(["U41", "U42", "U43", "U44"]), 0.9, dom="FIELD")
+    # the gate-permit section gets a frame of its own: it is logic only, and the RP2350 can only read it
+    refs = [p.ref for p in D.PARTS if p.block == "PERMIT" and not p.ref.startswith(("TP", "JP", "J9"))]
+    ics = [r for r in refs if r.startswith(("U", "SW"))]
+    bx = [bbox_mm(fps[r]) for r in ics]
+    x0, y0 = min(b[0] for b in bx) - 3.0, min(b[1] for b in bx) - 3.2
+    x1, y1 = max(b[2] for b in bx) + 3.0, max(b[3] for b in bx) + 2.2
+    for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        line(a, b, w=0.2)
+    label("GATE PERMIT  (logic only, no code)", ((x0 + x1) / 2, y0 - 1.3), 1.0, bold=True, dom="LOGIC", reach=8.0)
+    for ref, names in (("J3", "GATE GND AOUT GND"), ("J4", "IN1 IN2 IN3 IN4 0V"), ("J1", "+24V  GND")):
+        x, y = center([ref])
+        label(names, (x + {"J3": 5.7, "J4": 7.6, "J1": 2.5}[ref], y - 3.6), 0.8,
+              dom={"J3": "LASER", "J4": "FIELD", "J1": "LOGIC"}[ref], reach=5.0)
 
 
 def check_domains(board):

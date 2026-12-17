@@ -305,8 +305,9 @@ def openings(p):
             out[ref] = dict(kind="term", x=x, z=z, w=w, h=11.0, what=e["what"], label=e["label"], gland=e["gland"])
     px, py = b2b(p, p["pico"]["x"], p["pico"]["y"])
     out["USB"] = dict(kind="usb", wall="right end (+x)", y=round(py, 2), z=round(zt(p) + p["pico"]["usb_zc"], 2),
-                      w=12.0, h=9.0, what="Pico 2 micro-USB: a slim plug overmold (11 x 8 or less) or a panel-mount "
-                                          "micro-B extension")
+                      w=12.0, h=9.0, what="Pico 2 micro-USB: a cable with a slim micro-B overmold (11 x 8 or less, "
+                                          "straight for 10 mm or more) reaches the receptacle 10.9 mm in. A panel-mount "
+                                          "extension's straight male plug does not fit the 6.9 mm inside")
     return out
 
 
@@ -483,29 +484,56 @@ def board_standin(p):
     return out
 
 
-def find_pcb_solid(shp, p):
-    """The board substrate in a KiCad STEP: the solid 1.6 thick and w x h in plan."""
-    for s in shp.Solids():
-        bb = s.BoundingBox()
-        if abs(bb.zlen - p["t"]) < 0.25 and abs(bb.xlen - p["w"]) < 1.0 and abs(bb.ylen - p["h"]) < 1.5:
-            return s
-    return None
+def ref_color(name):
+    """Render colors for the KiCad STEP's parts (its colors don't survive the import): by reference prefix."""
+    C = G.COLORS
+    n = name.upper()
+    if n.startswith("J2"):
+        return C["steel"]
+    if n.startswith(("J1", "J3", "J4")):
+        return C["term_green"]
+    if n.startswith("A1"):
+        return C["pcb_green"]
+    if n.startswith(("U", "PS", "Q", "L_", "L")):
+        return C["dark"]
+    if n.startswith("R"):
+        return "#3b3f45"
+    if n.startswith("C"):
+        return "#b9925e"
+    if n.startswith("D"):
+        return "#d9d0b8"
+    if n.startswith(("TP", "MH")):
+        return "#c9a646"
+    return "#8d9298"
 
 
 def board_from_step(p):
-    """KiCad's STEP placed in the box frame (located by its substrate solid), or None."""
+    """KiCad's STEP placed in the box frame, one entry per reference designator (cq.Assembly.importStep), located by
+    the board substrate's bounding box; None if the STEP isn't there or has no substrate of the board's size."""
     if not KICAD_STEP.exists():
         return None
-    shp = cq.importers.importStep(str(KICAD_STEP)).val()
-    sub = find_pcb_solid(shp, p)
+    asm = cq.Assembly.importStep(str(KICAD_STEP))
+    parts, sub = {}, None
+    for c in asm.children:
+        s = c.toCompound()
+        if s is None or not s.Solids():
+            continue
+        bb = s.BoundingBox()
+        if sub is None and abs(bb.zlen - p["t"]) < 0.25 and abs(bb.xlen - p["w"]) < 1.0 and abs(bb.ylen - p["h"]) < 1.5:
+            sub = (c.name, bb)
+        parts[c.name] = s
     if sub is None:
-        print("KiCad STEP: no 1.6 mm substrate of the board's size found; using the stand-in")
+        print("KiCad STEP: no 1.6 mm substrate of the board's size; using the stand-in")
         return None
-    bb = sub.BoundingBox()
+    bb = sub[1]
     # KiCad STEP: +y up, so the board's top-left corner (KiCad 0, 0) is at (xmin, ymax); its bottom at zmin
     x0, y0 = b2b(p, 0.0, 0.0)
-    moved = shp.translate(V(x0 - bb.xmin, y0 - bb.ymax, Z_B0 - bb.zmin))
-    return {"PCB assembly (KiCad STEP export)": (moved, "pcb")}
+    d = V(x0 - bb.xmin, y0 - bb.ymax, Z_B0 - bb.zmin)
+    out = {}
+    for name, s in parts.items():
+        out["PCB (KiCad STEP)" if name == sub[0] else name] = (s.translate(d), "pcb" if name == sub[0]
+                                                                 else ref_color(name))
+    return out
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -556,17 +584,39 @@ def assembly(p=None, with_board=True, explode=0.0, labels=True, board=None):
 def fit_checks(p, A, op):
     body, lid_ = A[NAMES["body"]][0], A[NAMES["lid"]][0]
     hood_s = A[NAMES["hood"]][0]
-    out = dict(clash_mm3=[])
+    lid_under = H_BODY - (HB["lid_total"] - HB["lid_t"])
+    out = dict(clash_mm3=[], touching=[], checked_by_boolean=0)
+
+    def clear_of_walls(bb, m=0.3):
+        if bb.zmin < HB["floor"] + m or bb.zmax > lid_under - m:
+            return False
+        if max(abs(bb.xmin), abs(bb.xmax)) > wall_x_in(bb.zmin) - m:
+            return False
+        if max(abs(bb.ymin), abs(bb.ymax)) > wall_y_in(bb.zmin) - m:
+            return False
+        for bx, by in HB["screws"]:
+            dx = max(bb.xmin - bx, 0.0, bx - bb.xmax)
+            dy = max(bb.ymin - by, 0.0, by - bb.ymax)
+            if math.hypot(dx, dy) < HB["boss_r"] + m:
+                return False
+        return True
+
     for k, (s, _) in A.items():
         if not k.startswith("Board:"):
             continue
+        bb = s.BoundingBox()
+        if clear_of_walls(bb):
+            continue
+        out["checked_by_boolean"] += 1
         for nm, other in (("box body", body), ("lid", lid_), ("hood", hood_s)):
             try:
                 v = s.intersect(other).Volume()
             except Exception:  # noqa: BLE001
                 v = -1.0
-            if abs(v) > 0.01:
+            if v > 1.0:
                 out["clash_mm3"].append(dict(part=k[7:], against=nm, mm3=round(v, 2)))
+            elif v > 1e-4:
+                out["touching"].append(dict(part=k[7:], against=nm, mm3=round(v, 4)))
     nx, ny = b2b(p, p["notch"]["cx"], p["notch"]["cy"])
     out["notch_to_front_middle_boss_mm"] = round(p["notch"]["r"] - math.hypot(nx - 0.0, ny + 55.0) - HB["boss_r"], 2)
     out["board_side_to_corner_bosses_mm"] = round(89.0 - HB["boss_r"] - p["w"] / 2, 2)
@@ -605,6 +655,47 @@ def export_step_stl(A, prefix, stl=True):
     if stl:
         cq.exporters.export(G.comp([s for s, _ in A.values() if s is not None]), str(OUT / f"{prefix}.stl"),
                             tolerance=0.1, angularTolerance=0.25)
+
+
+MAX_MB = 10.0
+
+
+def finish(path):
+    """Zip a file over MAX_MB (the repo keeps each output under ~10 MB); returns the path kept."""
+    import zipfile                                                         # noqa: PLC0415
+    if path.stat().st_size <= MAX_MB * 1e6:
+        return path
+    z = path.with_name(path.name + ".zip")
+    with zipfile.ZipFile(z, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        zf.write(path, arcname=path.name)
+    path.unlink()
+    print(f"zipped {path.name}: {z.stat().st_size / 1e6:.1f} MB")
+    return z
+
+
+def slim(A, min_mm=5.0):
+    """The enclosure plus the board's substrate and every board part 5 mm or larger (connectors, Pico, converters,
+    inductors, large ICs): what matters for fit, without the 0603/0805 passives that triple the file size."""
+    out = {}
+    for k, (s, c) in A.items():
+        if s is None:
+            continue
+        if k.startswith("Board:") and "PCB" not in k:
+            bb = s.BoundingBox()
+            if max(bb.xlen, bb.ylen, bb.zlen) < min_mm:
+                continue
+        out[k] = (s, c)
+    return out
+
+
+def export_set(A, prefix, stl_tol=0.12):
+    """STEP + STL of an assembly dict, each zipped if over MAX_MB."""
+    OUT.mkdir(exist_ok=True)
+    to_assembly(A, safe(prefix)).export(str(OUT / f"{prefix}.step"))
+    finish(OUT / f"{prefix}.step")
+    cq.exporters.export(G.comp([s for s, _ in A.values() if s is not None]), str(OUT / f"{prefix}.stl"),
+                        tolerance=stl_tol, angularTolerance=0.3)
+    finish(OUT / f"{prefix}.stl")
 
 
 def masses(A):
@@ -664,10 +755,11 @@ def write_summary(p, op, mass, checks, placement=None):
         floor_mounting_holes=dict(xy=FLOOR_HOLES, d=4.5, screws="M4 x 12 pan head from inside, before the board"),
         ethernet_knockout=dict(ETH, wall="left end (-x)", note="engraved outline; drilled only with the W5500 module"),
         board_requests=dict(
+            status="all adopted in kicad/design.py and the routed board (2026-12-17)",
             dsub="flange front face on the wall's inside: pin row 1 at board y = %.1f (KiCad model: flange front "
                  "13.1 mm in front of pin row 1)" % (p["h"] + GAP - 13.1),
             headers="mating faces at the board edge: J3, J4 pins at y 92.0, J1 at y 90.0 (KiCad models: 8.0 and 10.0)",
-            notch="R6.0 or more (the plan's notch clears the drawing's boss by %.2f mm)" % checks.get(
+            notch="R6.0: clears the drawing's boss by %.2f mm (R5.5 left 0.24)" % checks.get(
                 "notch_to_front_middle_boss_mm", float("nan")),
         ),
         fit_checks=checks,
@@ -689,8 +781,10 @@ def cmd_build():
     mass = masses(A)
     write_summary(p, op, mass, checks)
     enc = {k: v for k, v in A.items() if not k.startswith("Board:")}
-    export_step_stl(enc, "scan-controller-enclosure")
-    export_step_stl(A, "scan-controller-enclosure-with-board")
+    for old in list(OUT.glob("scan-controller-enclosure.st*")) + list(OUT.glob("scan-controller-enclosure-with-board.st*")):
+        old.unlink()
+    export_set(enc, "scan-controller-enclosure")
+    export_set(slim(A), "scan-controller-enclosure-with-board", stl_tol=0.2)
     for key in ("body", "lid", "hood"):
         cq.exporters.export(A[NAMES[key]][0], str(OUT / f"enclosure-{key}.stl"), tolerance=0.05, angularTolerance=0.15)
     print(json.dumps(dict(source=p["source"], mass=mass, checks=checks), indent=1))

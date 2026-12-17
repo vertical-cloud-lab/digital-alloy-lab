@@ -86,7 +86,7 @@
   "top_z": 12.1,
   "gap_to_front_wall": 1.0,
   "kicad_to_box": "box_x = x - 83.0;  box_y = -55.12 + (100.0 - y)",
-  "source": "stand-in: KiCad 9 library models placed per kicad/design.py + kicad/out/placement.json"
+  "source": "KiCad STEP kicad/out/scan-controller.step"
  },
  "openings": {
   "J2": {
@@ -212,6 +212,8 @@
  },
  "fit_checks": {
   "clash_mm3": [],
+  "touching": [],
+  "checked_by_boolean": 3,
   "notch_to_front_middle_boss_mm": 0.73,
   "board_side_to_corner_bosses_mm": 1.06,
   "board_side_to_end_walls_mm": 6.77,
@@ -222,5 +224,122 @@
   "dsub_wall_at_spot_face_mm": 1.42,
   "front_wall_at_hood_screws_mm": 2.68,
   "front_wall_at_ground_stud_mm": 2.71
+ },
+ "placement": {
+  "recommended": "P3",
+  "positions": {
+   "P1": {
+    "label": "P1: in the cabinet, rail B's free right end (beside the Pi node)",
+    "placed": true,
+    "origin": [
+     448.0,
+     270.0,
+     445.0
+    ],
+    "box_x_in_world": [
+     0,
+     1,
+     0
+    ],
+    "box_z_in_world": [
+     1,
+     0,
+     0
+    ],
+    "clashes": 28,
+    "nearest": [
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Wiring duct, between rails B and C",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Wiring duct, vertical (field cables)",
+      "clearance_mm": 0.0
+     }
+    ]
+   },
+   "P2": {
+    "label": "P2: in the cabinet, back panel low right (by the mains terminals, rail D)",
+    "placed": false,
+    "origin": null,
+    "box_x_in_world": null,
+    "box_z_in_world": null,
+    "clashes": 0,
+    "nearest": []
+   },
+   "P3": {
+    "label": "P3: on the bench where the PC tower stood (under the cabinet, outside it)",
+    "placed": true,
+    "origin": [
+     547.0,
+     154.0,
+     -272.6
+    ],
+    "box_x_in_world": [
+     -1,
+     0,
+     0
+    ],
+    "box_z_in_world": [
+     0,
+     0,
+     1
+    ],
+    "clashes": 0,
+    "nearest": [
+     {
+      "part": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "clearance_mm": 49.4
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "clearance_mm": 55.0
+     }
+    ]
+   },
+   "P4": {
+    "label": "P4: on the gantry's back cross-beam, by the scan head (shortest DB-25)",
+    "placed": true,
+    "origin": [
+     -60.0,
+     193.0,
+     470.0
+    ],
+    "box_x_in_world": [
+     -1,
+     0,
+     0
+    ],
+    "box_z_in_world": [
+     0,
+     1,
+     0
+    ],
+    "clashes": 2,
+    "nearest": [
+     {
+      "part": "Gantry cross-beam (clamped at the head height)",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "clearance_mm": 0.0
+     }
+    ]
+   }
+  },
+  "detail": "out/placement.json"
  }
 }

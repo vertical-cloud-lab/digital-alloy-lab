@@ -1,0 +1,554 @@
+{
+ "label": "C_io and CMTI: data sheet or estimate as marked; plane-edge capacitance simulated (fieldsolve2d); gaps measured on the routed board",
+ "edge_C_fF_per_mm": 29.80451192923728,
+ "barriers": {
+  "LOGIC|HEAD": {
+   "length_mm": 71.25,
+   "C_total_pF": 25.123571474958155,
+   "bridges": [
+    {
+     "ref": "PS1",
+     "what": "B0505S-1WR3 module",
+     "C_pF": 20.0,
+     "C_source": "data sheet, 20 pF typ",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "n/a (power)",
+     "share": 0.7960651621500128
+    },
+    {
+     "ref": "U31",
+     "what": "CA-IS3741 isolator",
+     "C_pF": 1.5,
+     "C_source": "est. (capacitive isolators 1-2 pF)",
+     "CMTI_kV_per_us": 150.0,
+     "CMTI_source": "data sheet, +-150 kV/us typ",
+     "share": 0.05970488716125097
+    },
+    {
+     "ref": "U32",
+     "what": "CA-IS3721 isolator",
+     "C_pF": 1.5,
+     "C_source": "est. (capacitive isolators 1-2 pF)",
+     "CMTI_kV_per_us": 150.0,
+     "CMTI_source": "data sheet, +-150 kV/us typ",
+     "share": 0.05970488716125097
+    },
+    {
+     "ref": "planes",
+     "what": "copper edges facing across the band, 71 mm x 29.8 fF/mm",
+     "C_pF": 2.123571474958156,
+     "C_source": "simulated (fieldsolve2d)",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "",
+     "share": 0.08452506352748532
+    }
+   ],
+   "currents": {
+    "1 kV/us": {
+     "I_total_mA": 25.123571474958155,
+     "by_part_mA": {
+      "PS1": 20.0,
+      "U31": 1.5,
+      "U32": 1.5,
+      "planes": 2.123571474958156
+     }
+    },
+    "5 kV/us": {
+     "I_total_mA": 125.61785737479079,
+     "by_part_mA": {
+      "PS1": 99.99999999999999,
+      "U31": 7.500000000000001,
+      "U32": 7.500000000000001,
+      "planes": 10.61785737479078
+     }
+    },
+    "10 kV/us": {
+     "I_total_mA": 251.23571474958158,
+     "by_part_mA": {
+      "PS1": 199.99999999999997,
+      "U31": 15.000000000000002,
+      "U32": 15.000000000000002,
+      "planes": 21.23571474958156
+     }
+    }
+   },
+   "lowest_CMTI_kV_per_us": 150.0,
+   "min_copper_gap_mm": 0.948,
+   "closest_across_layers": {
+    "a_layer": "F.Cu",
+    "b_layer": "In1.Cu",
+    "lateral_gap_mm": 0.948,
+    "overlap_mm2": 0.0
+   }
+  },
+  "LOGIC|LASER": {
+   "length_mm": 38.25,
+   "C_total_pF": 23.840022581293326,
+   "bridges": [
+    {
+     "ref": "PS2",
+     "what": "B0512S-1WR3 module",
+     "C_pF": 20.0,
+     "C_source": "data sheet, 20 pF typ",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "n/a (power)",
+     "share": 0.8389253798649294
+    },
+    {
+     "ref": "U23",
+     "what": "CA-IS3742 isolator",
+     "C_pF": 1.5,
+     "C_source": "est. (capacitive isolators 1-2 pF)",
+     "CMTI_kV_per_us": 150.0,
+     "CMTI_source": "data sheet, +-150 kV/us typ",
+     "share": 0.06291940348986971
+    },
+    {
+     "ref": "U20",
+     "what": "6N137 gate opto",
+     "C_pF": 0.6,
+     "C_source": "data sheet class, 0.6 pF typ",
+     "CMTI_kV_per_us": 5.0,
+     "CMTI_source": "data sheet: 5 kV/us min in Everlight's 2009 sheet, no minimum for the plain 6N137 in the 2013 one (EL2611: 10 kV/us min)",
+     "share": 0.025167761395947882
+    },
+    {
+     "ref": "U21",
+     "what": "6N137 arm opto",
+     "C_pF": 0.6,
+     "C_source": "data sheet class, 0.6 pF typ",
+     "CMTI_kV_per_us": 5.0,
+     "CMTI_source": "as U20",
+     "share": 0.025167761395947882
+    },
+    {
+     "ref": "planes",
+     "what": "copper edges facing across the band, 38 mm x 29.8 fF/mm",
+     "C_pF": 1.140022581293326,
+     "C_source": "simulated (fieldsolve2d)",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "",
+     "share": 0.04781969385330505
+    }
+   ],
+   "currents": {
+    "1 kV/us": {
+     "I_total_mA": 23.840022581293326,
+     "by_part_mA": {
+      "PS2": 20.0,
+      "U23": 1.5,
+      "U20": 0.6,
+      "U21": 0.6,
+      "planes": 1.1400225812933258
+     }
+    },
+    "5 kV/us": {
+     "I_total_mA": 119.20011290646661,
+     "by_part_mA": {
+      "PS2": 99.99999999999999,
+      "U23": 7.500000000000001,
+      "U20": 2.9999999999999996,
+      "U21": 2.9999999999999996,
+      "planes": 5.70011290646663
+     }
+    },
+    "10 kV/us": {
+     "I_total_mA": 238.40022581293323,
+     "by_part_mA": {
+      "PS2": 199.99999999999997,
+      "U23": 15.000000000000002,
+      "U20": 5.999999999999999,
+      "U21": 5.999999999999999,
+      "planes": 11.40022581293326
+     }
+    }
+   },
+   "lowest_CMTI_kV_per_us": 5.0,
+   "min_copper_gap_mm": 0.948,
+   "closest_across_layers": {
+    "a_layer": "F.Cu",
+    "b_layer": "In1.Cu",
+    "lateral_gap_mm": 0.948,
+    "overlap_mm2": 0.0
+   }
+  },
+  "LOGIC|FIELD": {
+   "length_mm": 72.25,
+   "C_total_pF": 4.553375986887394,
+   "bridges": [
+    {
+     "ref": "U41",
+     "what": "EL357N status opto",
+     "C_pF": 0.6,
+     "C_source": "data sheet class, ~0.5-1 pF",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "not specified (phototransistor)",
+     "share": 0.13177036153567218
+    },
+    {
+     "ref": "U42",
+     "what": "EL357N status opto",
+     "C_pF": 0.6,
+     "C_source": "data sheet class, ~0.5-1 pF",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "not specified (phototransistor)",
+     "share": 0.13177036153567218
+    },
+    {
+     "ref": "U43",
+     "what": "EL357N status opto",
+     "C_pF": 0.6,
+     "C_source": "data sheet class, ~0.5-1 pF",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "not specified (phototransistor)",
+     "share": 0.13177036153567218
+    },
+    {
+     "ref": "U44",
+     "what": "EL357N status opto",
+     "C_pF": 0.6,
+     "C_source": "data sheet class, ~0.5-1 pF",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "not specified (phototransistor)",
+     "share": 0.13177036153567218
+    },
+    {
+     "ref": "planes",
+     "what": "copper edges facing across the band, 72 mm x 29.8 fF/mm",
+     "C_pF": 2.1533759868873936,
+     "C_source": "simulated (fieldsolve2d)",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "",
+     "share": 0.4729185538573112
+    }
+   ],
+   "currents": {
+    "1 kV/us": {
+     "I_total_mA": 4.553375986887394,
+     "by_part_mA": {
+      "U41": 0.6,
+      "U42": 0.6,
+      "U43": 0.6,
+      "U44": 0.6,
+      "planes": 2.1533759868873936
+     }
+    },
+    "5 kV/us": {
+     "I_total_mA": 22.76687993443697,
+     "by_part_mA": {
+      "U41": 2.9999999999999996,
+      "U42": 2.9999999999999996,
+      "U43": 2.9999999999999996,
+      "U44": 2.9999999999999996,
+      "planes": 10.766879934436966
+     }
+    },
+    "10 kV/us": {
+     "I_total_mA": 45.53375986887394,
+     "by_part_mA": {
+      "U41": 5.999999999999999,
+      "U42": 5.999999999999999,
+      "U43": 5.999999999999999,
+      "U44": 5.999999999999999,
+      "planes": 21.533759868873933
+     }
+    }
+   },
+   "lowest_CMTI_kV_per_us": null,
+   "min_copper_gap_mm": 3.5,
+   "closest_across_layers": {
+    "a_layer": "F.Cu",
+    "b_layer": "In1.Cu",
+    "lateral_gap_mm": 3.5,
+    "overlap_mm2": 0.0
+   }
+  },
+  "HEAD|LASER": {
+   "length_mm": 48.25,
+   "C_total_pF": 1.4380677005856988,
+   "bridges": [
+    {
+     "ref": "planes",
+     "what": "copper edges facing across the band, 48 mm x 29.8 fF/mm",
+     "C_pF": 1.4380677005856988,
+     "C_source": "simulated (fieldsolve2d)",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "",
+     "share": 1.0
+    }
+   ],
+   "currents": {
+    "1 kV/us": {
+     "I_total_mA": 1.4380677005856988,
+     "by_part_mA": {
+      "planes": 1.4380677005856988
+     }
+    },
+    "5 kV/us": {
+     "I_total_mA": 7.190338502928494,
+     "by_part_mA": {
+      "planes": 7.190338502928494
+     }
+    },
+    "10 kV/us": {
+     "I_total_mA": 14.380677005856988,
+     "by_part_mA": {
+      "planes": 14.380677005856988
+     }
+    }
+   },
+   "lowest_CMTI_kV_per_us": null,
+   "min_copper_gap_mm": 3.5,
+   "closest_across_layers": {
+    "a_layer": "F.Cu",
+    "b_layer": "In1.Cu",
+    "lateral_gap_mm": 3.5,
+    "overlap_mm2": 0.0
+   }
+  },
+  "LASER|FIELD": {
+   "length_mm": 48.25,
+   "C_total_pF": 1.4380677005856988,
+   "bridges": [
+    {
+     "ref": "planes",
+     "what": "copper edges facing across the band, 48 mm x 29.8 fF/mm",
+     "C_pF": 1.4380677005856988,
+     "C_source": "simulated (fieldsolve2d)",
+     "CMTI_kV_per_us": null,
+     "CMTI_source": "",
+     "share": 1.0
+    }
+   ],
+   "currents": {
+    "1 kV/us": {
+     "I_total_mA": 1.4380677005856988,
+     "by_part_mA": {
+      "planes": 1.4380677005856988
+     }
+    },
+    "5 kV/us": {
+     "I_total_mA": 7.190338502928494,
+     "by_part_mA": {
+      "planes": 7.190338502928494
+     }
+    },
+    "10 kV/us": {
+     "I_total_mA": 14.380677005856988,
+     "by_part_mA": {
+      "planes": 14.380677005856988
+     }
+    }
+   },
+   "lowest_CMTI_kV_per_us": null,
+   "min_copper_gap_mm": 3.5,
+   "closest_across_layers": {
+    "a_layer": "F.Cu",
+    "b_layer": "In1.Cu",
+    "lateral_gap_mm": 3.5,
+    "overlap_mm2": 0.0
+   }
+  }
+ },
+ "chassis_ties": {
+  "LOGIC": "R37 0 ohm, GND to CHASSIS_E at MH3 by the 24 V entry (DC bond)",
+  "HEAD": "C32 4.7 nF 1 kV || R23 1 M, GND_H to CHASSIS at MH2 by the DB-25",
+  "LASER": "none on the board (GND_L reaches the laser through J3)",
+  "FIELD": "none on the board (0V_F reaches the field supply through J4)"
+ },
+ "step_division": {
+  "HEAD": {
+   "plane_area_mm2": 3437.8125,
+   "C_to_box_pF": 4.5677628388946525,
+   "C_to_LOGIC_pF": 25.123571474958155,
+   "chassis_capacitor": "C32 4.7 nF to CHASSIS (fitted)",
+   "share_of_step_across_barrier": 0.005311883947412582,
+   "share_with_4n7_to_chassis": 0.005311883947412582,
+   "barrier_dVdt_for_5kV_per_us_step_kV_per_us": 0.02655941973706291,
+   "with_4n7_kV_per_us": 0.02655941973706291
+  },
+  "LASER": {
+   "plane_area_mm2": 1845.5625,
+   "C_to_box_pF": 2.4521674187750238,
+   "C_to_LOGIC_pF": 23.840022581293326,
+   "chassis_capacitor": "none",
+   "share_of_step_across_barrier": 0.9067339990024168,
+   "share_with_4n7_to_chassis": 0.005044127959700473,
+   "barrier_dVdt_for_5kV_per_us_step_kV_per_us": 4.533669995012084,
+   "with_4n7_kV_per_us": 0.025220639798502368
+  },
+  "FIELD": {
+   "plane_area_mm2": 1158.0,
+   "C_to_box_pF": 1.5386148509960933,
+   "C_to_LOGIC_pF": 4.553375986887394,
+   "chassis_capacitor": "none",
+   "share_of_step_across_barrier": 0.7474364469775455,
+   "share_with_4n7_to_chassis": 0.0009675492947762588,
+   "barrier_dVdt_for_5kV_per_us_step_kV_per_us": 3.7371822348877277,
+   "with_4n7_kV_per_us": 0.004837746473881294
+  }
+ },
+ "checks": {
+  "nets_in_two_domains": {},
+  "copper_in_bands_not_pads": [],
+  "pads_in_bands": [
+   [
+    "+3V3",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.1"
+    ]
+   ],
+   [
+    "+3V3_H",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.8"
+    ]
+   ],
+   [
+    "+5V",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.2",
+     "PS2.2"
+    ]
+   ],
+   [
+    "+5V",
+    "In2.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.2",
+     "PS2.2"
+    ]
+   ],
+   [
+    "+5V",
+    "In1.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.2",
+     "PS2.2"
+    ]
+   ],
+   [
+    "+5V",
+    "B.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.2",
+     "PS2.2"
+    ]
+   ],
+   [
+    "GND",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.4"
+    ]
+   ],
+   [
+    "GND_H",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.3",
+     "U32.5"
+    ]
+   ],
+   [
+    "GND_H",
+    "In1.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.3"
+    ]
+   ],
+   [
+    "GND_H",
+    "In2.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.3"
+    ]
+   ],
+   [
+    "GND_H",
+    "B.Cu",
+    "H (y = 50.0)",
+    [
+     "PS1.3"
+    ]
+   ],
+   [
+    "GND_L",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "PS2.3"
+    ]
+   ],
+   [
+    "GND_L",
+    "In1.Cu",
+    "H (y = 50.0)",
+    [
+     "PS2.3"
+    ]
+   ],
+   [
+    "GND_L",
+    "In2.Cu",
+    "H (y = 50.0)",
+    [
+     "PS2.3"
+    ]
+   ],
+   [
+    "GND_L",
+    "B.Cu",
+    "H (y = 50.0)",
+    [
+     "PS2.3"
+    ]
+   ],
+   [
+    "H_STATUS",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.7"
+    ]
+   ],
+   [
+    "H_Z",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.6"
+    ]
+   ],
+   [
+    "XY_STATUS",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.2"
+    ]
+   ],
+   [
+    "XY_Z",
+    "F.Cu",
+    "H (y = 50.0)",
+    [
+     "U32.3"
+    ]
+   ]
+  ]
+ }
+}

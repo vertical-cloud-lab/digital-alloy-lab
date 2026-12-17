@@ -34,6 +34,7 @@ REGIONS = {
     "WD": (40.0, 2.0, 100.0, 30.0),
     "ETH": (2.0, 9.0, 40.0, 30.0),
     "LOGIC_ISO": (2.0, 31.0, 120.0, 47.5),
+    "PERMIT": (55.0, 27.0, 104.0, 44.0),
     "HEAD": (2.0, 52.5, 70.5, 86.0),
     "LASER": (75.5, 52.5, 112.5, 92.0),
     "FIELD": (117.0, 52.5, 140.0, 86.0),
@@ -135,10 +136,10 @@ TP("TP3", "GND", "LOGIC", "BUCK", "GND")
 add("D3", "B5819W", "Device:D_Schottky", "Diode_SMD:D_SOD-123", {"2": "+5V", "1": "VSYS"}, "LOGIC", "MCU",
     lcsc="C8598")
 C("C10", "10uF", "VSYS", "GND", "LOGIC", "MCU", size="0805")
-pico = {"1": "UART_TX", "2": "UART_RX", "3": "GND", "4": "XY_CLK", "5": "XY_SYNC", "6": "XY_X", "7": "XY_Y",
+pico = {"1": "PERMIT_RB", "2": "SERVICE", "3": "GND", "4": "XY_CLK", "5": "XY_SYNC", "6": "XY_X", "7": "XY_Y",
         "8": "GND", "9": "XY_Z", "10": "XY_STATUS", "11": "GATE_REQ", "12": "WD_HB", "13": "GND", "14": "DAC_SCLK",
         "15": "DAC_MOSI", "16": "LASER_PG", "17": "DAC_CS", "18": "GND", "19": "ARM", "20": "AUX1_RAW",
-        "21": "ETH_MISO", "22": "ETH_CS", "23": "GND", "24": "ETH_SCK", "25": "ETH_MOSI", "26": "ETH_INT",
+        "21": "ETH_MISO", "22": "ETH_CS", "23": "GND", "24": "ETH_SCK", "25": "ETH_MOSI", "26": "HOST_RB",
         "27": "ETH_RST", "28": "GND", "29": "IN1", "30": "", "31": "IN2", "32": "IN3", "33": "GND", "34": "IN4",
         "35": "", "36": "+3V3", "37": "", "38": "GND", "39": "VSYS", "40": ""}
 add("A1", "Raspberry Pi Pico 2", "MCU_Module:RaspberryPi_Pico", "Module:RaspberryPi_Pico_SMD", pico, "LOGIC", "MCU",
@@ -146,8 +147,6 @@ add("A1", "Raspberry Pi Pico 2", "MCU_Module:RaspberryPi_Pico", "Module:Raspberr
     note="Pico 2 W fits the same footprint; Wi-Fi unused (issue 549)")
 R("R8", "100k", "GATE_REQ", "GND", "LOGIC", "WD", note="gate request pull-down")
 R("R9", "100k", "WD_HB", "GND", "LOGIC", "WD", note="heartbeat pull-down")
-add("J8", "UART", "Connector_Generic:Conn_01x03", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-    {"1": "UART_TX", "2": "UART_RX", "3": "GND"}, "LOGIC", "MCU", dnp=True, note="debug header, not fitted")
 
 # watchdogs and gate logic (3.3 V, from the Pico's 3V3)
 R("R11", "10k", "+3V3", "WD_CLR", "LOGIC", "WD")
@@ -174,14 +173,14 @@ add("U13", "74LVC1G08", "74xGxx:74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5",
     {"1": "GATE_REQ", "2": "ARM", "3": "GND", "4": "GATE_DRV", "5": "+3V3"}, "LOGIC", "WD", lcsc="C7666",
     note="GATE_DRV = GATE_REQ AND ARM", pos=(88.0, 18.0, 0))
 C("C54", "100nF", "+3V3", "GND", "LOGIC", "WD")
-R("R12", "150R", "GATE_DRV", "OPTO_G_A", "LOGIC", "LOGIC_ISO", note="gate opto LED, ~10 mA")
+R("R12", "150R", "GATE_FINAL", "OPTO_G_A", "LOGIC", "LOGIC_ISO", note="gate opto LED, ~10 mA")
 R("R13", "150R", "ARM", "OPTO_A_A", "LOGIC", "LOGIC_ISO", note="arm opto LED, ~10 mA")
 R("R14", "1k", "ARM", "LED_ARM", "LOGIC", "WD")
 LED("D6", "yellow", "LED_ARM", "GND", "LOGIC", "WD", note="ARMED")
-R("R15", "1k", "GATE_DRV", "LED_GATE", "LOGIC", "WD")
+R("R15", "1k", "GATE_FINAL", "LED_GATE", "LOGIC", "WD")
 LED("D5", "red", "LED_GATE", "GND", "LOGIC", "WD", note="GATE")
 R("R16", "47R", "AUX1_RAW", "AUX1", "LOGIC", "WD")
-R("R17", "47R", "GATE_DRV", "AUX2", "LOGIC", "WD")
+R("R17", "47R", "GATE_FINAL", "AUX2", "LOGIC", "WD")
 add("J7", "AUX", "Connector_Generic:Conn_01x04", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
     {"1": "AUX1", "2": "AUX2", "3": "GND", "4": "GND"}, "LOGIC", "WD", dnp=True,
     note="layer marker and LASERON copy for the recorder; not fitted")
@@ -197,7 +196,7 @@ C("C12", "10uF", "+5V", "GND", "LOGIC", "ETH", size="0805", dnp=True)
 C("C13", "22uF", "+3V3_AUX", "GND", "LOGIC", "ETH", size="1206", dnp=True)
 add("J6", "W5500 module", "Connector_Generic:Conn_02x05_Odd_Even",
     "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
-    {"1": "+3V3_AUX", "2": "GND", "3": "ETH_SCK", "4": "ETH_MOSI", "5": "ETH_MISO", "6": "ETH_CS", "7": "ETH_INT",
+    {"1": "+3V3_AUX", "2": "GND", "3": "ETH_SCK", "4": "ETH_MOSI", "5": "ETH_MISO", "6": "ETH_CS", "7": "",
      "8": "ETH_RST", "9": "+5V", "10": "GND"}, "LOGIC", "ETH", dnp=True, note="optional W5500 Ethernet module",
     pos=(14.0, 15.0, 0))
 
@@ -348,14 +347,98 @@ add("J4", "Status in", "Connector_Generic:Conn_01x05",
     {"1": "FIN1", "2": "FIN2", "3": "FIN3", "4": "FIN4", "5": "0V_F"}, "FIELD", "FIELD", lcsc="C441185",
     mpn="KF2EDGR-3.81-5P", pos=(128.5, 95.0, 0))
 xs = [119.5, 125.0, 130.5, 136.0]
+FIELD_USE = {1: "O2 OK: the trace analyzer's alarm relay (energized below the set point), 24 V",
+             2: "TRACE_SAMPLE valve coil sense (open = energized), 24 V",
+             3: "SAFETY_OK from the G9SE chain (auxiliary contact), 24 V",
+             4: "host heartbeat, 3.3-5 V logic toggling at 10 Hz or more (USB GPIO adapter on the Pi)"}
 for i in range(1, 5):
-    R(f"R4{i}", "4.7k", f"FIN{i}", f"FA{i}", "FIELD", "FIELD", size="1206")
-    LED(f"D4{i}", "green", f"FA{i}", f"FL{i}", "FIELD", "FIELD", note=f"IN{i}")
-    add(f"D5{i}", "1N4148W", "Diode:1N4148W", "Diode_SMD:D_SOD-123", {"1": f"FA{i}", "2": "0V_F"}, "FIELD",
-        "FIELD", lcsc="C81598", note="reverse protection")
+    if i < 4:
+        R(f"R4{i}", "4.7k", f"FIN{i}", f"FA{i}", "FIELD", "FIELD", size="1206")
+        LED(f"D4{i}", "green", f"FA{i}", f"FL{i}", "FIELD", "FIELD", note=f"IN{i}")
+        add(f"D5{i}", "1N4148W", "Diode:1N4148W", "Diode_SMD:D_SOD-123", {"1": f"FA{i}", "2": "0V_F"}, "FIELD",
+            "FIELD", lcsc="C81598", note="reverse protection")
+    else:   # logic-level heartbeat: no series LED (it would eat 1.8 V of a 3.3 V signal)
+        R(f"R4{i}", "470R", f"FIN{i}", f"FL{i}", "FIELD", "FIELD", size="1206", note="3.3-5 V heartbeat in")
+        add(f"D5{i}", "1N4148W", "Diode:1N4148W", "Diode_SMD:D_SOD-123", {"1": f"FL{i}", "2": "0V_F"}, "FIELD",
+            "FIELD", lcsc="C81598", note="reverse protection")
     add(f"U4{i}", "EL357N(A)", "Isolator:LTV-357T", "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
         {"1": f"FL{i}", "2": "0V_F", "3": "GND", "4": f"IN{i}"}, "FIELD", "LOGIC_ISO", lcsc="C359074",
         mpn="EL357N(A)(TA)-VG", pos=(xs[i - 1], BAR_H, "led_down"))
+
+
+# ================================================================================================
+# GATE PERMIT (issue 550's gate-permit board, stage 1): pure logic, no code. The laser sees the gate only while
+#   P1 (O2 below the trip AND the sample valve open) AND P2 (host heartbeat alive) AND P3 (gate high for less than
+#   T_max) hold, and a person has pressed RESET since the last drop. The RP2350 drives only GATE_REQ into it (via
+#   GATE_DRV) and reads PERMIT and HOST_OK through 1k resistors; nothing from the MCU can set the latch or T_max.
+# ================================================================================================
+add("U50", "74LVC1G02", "74xGxx:74LVC1G02", "Package_TO_SOT_SMD:SOT-23-5",
+    {"1": "IN1", "2": "IN2", "3": "GND", "4": "P1_OK", "5": "+3V3"}, "LOGIC", "PERMIT",
+    note="P1_OK = NOT IN1 AND NOT IN2 (both optos lit: O2 OK and valve open)", pos=(66.0, 31.0, 0))
+C("C65", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+add("U51", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    {"1": "GND", "2": "IN4", "3": "WD_CLR", "4": "GND", "5": "P2_OK", "6": "HBP_C", "7": "HBP_RC", "8": "+3V3"},
+    "LOGIC", "PERMIT", lcsc="C77273", mpn="74LVC1G123DC,125",
+    note="P2: host heartbeat one-shot, tw ~250 ms; a line stuck high or low drops P2_OK", pos=(74.0, 31.0, 0))
+R("R60", "249k 1%", "+3V3", "HBP_RC", "LOGIC", "PERMIT")
+C("C60", "1uF 50V X7R", "HBP_C", "HBP_RC", "LOGIC", "PERMIT", size="1206")
+C("C66", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+add("U52", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    {"1": "GND", "2": "GATE_DRV", "3": "GATE_DRV", "4": "GND", "5": "DWELL_WIN", "6": "DW_C", "7": "DW_RC",
+     "8": "+3V3"}, "LOGIC", "PERMIT", lcsc="C77273", mpn="74LVC1G123DC,125",
+    note="P3: dwell window, starts on the gate's rising edge, cleared when it falls; T_max ~100 ms, ~430 ms with JP2",
+    pos=(84.0, 31.0, 0))
+R("R61", "100k 1%", "+3V3", "DW_RC", "LOGIC", "PERMIT")
+C("C61", "1uF 50V X7R", "DW_C", "DW_RC", "LOGIC", "PERMIT", size="1206")
+C("C62", "3.3uF 50V X7R", "DW_C", "DW_JP", "LOGIC", "PERMIT", size="1206", note="in with JP2: T_max ~430 ms (T3)")
+add("JP2", "T_MAX 430 ms", "Connector_Generic:Conn_01x02", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    {"1": "DW_JP", "2": "DW_RC"}, "LOGIC", "PERMIT", note="open: 100 ms (Ø40 bed); shunt: 430 ms (T3 bars)")
+C("C67", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+add("U53", "74LVC3G14", "74xGxx:74LVC3G14", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    {"1": "DWELL_WIN", "7": "NDWELL", "3": "BTN_RC", "5": "BTN", "6": "FAULT_F", "2": "NFAULT", "4": "GND",
+     "8": "+3V3"}, "LOGIC", "PERMIT", note="Schmitt inverters: dwell window, RESET button, filtered dwell fault",
+    pos=(92.0, 31.0, 0))
+C("C68", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+add("U54", "74LVC1G08", "74xGxx:74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5",
+    {"1": "GATE_DRV", "2": "NDWELL", "3": "GND", "4": "FAULT_RAW", "5": "+3V3"}, "LOGIC", "PERMIT", lcsc="C7666",
+    note="dwell fault: the gate is still high after the window ran out", pos=(88.0, 38.5, 0))
+C("C69", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+R("R62", "1k", "FAULT_RAW", "FAULT_F", "LOGIC", "PERMIT", note="1 us filter: ignores the ns race at each gate edge")
+C("C63", "1nF C0G", "FAULT_F", "GND", "LOGIC", "PERMIT")
+add("U55", "74LVC1G11", "74xGxx:74LVC1G11", "Package_TO_SOT_SMD:SOT-23-6",
+    {"1": "P1_OK", "2": "GND", "3": "P2_OK", "4": "PERMITS_OK", "5": "+3V3", "6": "NFAULT"}, "LOGIC", "PERMIT",
+    note="PERMITS_OK = P1 AND P2 AND no dwell fault; low clears the latch", pos=(70.0, 38.5, 0))
+C("C70", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+add("U56", "74LVC1G175", "74xGxx:74LVC1G175", "Package_TO_SOT_SMD:SOT-23-6",
+    {"1": "BTN", "2": "GND", "3": "PERMITS_OK", "4": "PERMIT", "5": "+3V3", "6": "PERMITS_OK"}, "LOGIC", "PERMIT",
+    note="the latch: set only by RESET with every permit true, cleared at once when one drops", pos=(78.0, 38.5, 0))
+C("C71", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+add("U57", "74LVC1G11", "74xGxx:74LVC1G11", "Package_TO_SOT_SMD:SOT-23-6",
+    {"1": "GATE_DRV", "2": "GND", "3": "DWELL_WIN", "4": "GATE_FINAL", "5": "+3V3", "6": "PERMIT"}, "LOGIC",
+    "PERMIT", note="GATE_FINAL = GATE_DRV AND DWELL_WIN AND PERMIT: the last decision before the gate opto",
+    pos=(96.0, 38.5, 0))
+C("C72", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
+R("R63", "10k", "+3V3", "BTN_RC", "LOGIC", "PERMIT")
+C("C64", "100nF", "BTN_RC", "GND", "LOGIC", "PERMIT", note="debounce")
+add("SW2", "RESET", "Switch:SW_Push", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", {"1": "BTN_RC", "2": "GND"},
+    "LOGIC", "PERMIT", lcsc="C318884", mpn="TS-1187A-B-A-B", note="permit reset (on the board)", pos=(60.0, 35.0, 0))
+add("J9", "RESET (panel)", "Connector_Generic:Conn_01x02",
+    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", {"1": "BTN_RC", "2": "GND"}, "LOGIC", "PERMIT",
+    note="to a panel push button on the box, in parallel with SW2")
+R("R64", "1k", "PERMIT", "PERMIT_RB", "LOGIC", "PERMIT", note="read-back only (GP0)")
+R("R65", "1k", "P2_OK", "HOST_RB", "LOGIC", "PERMIT", note="read-back only (GP20)")
+R("R66", "10k", "+3V3", "SERVICE", "LOGIC", "PERMIT")
+add("JP1", "SERVICE", "Connector_Generic:Conn_01x02", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    {"1": "SERVICE", "2": "GND"}, "LOGIC", "PERMIT",
+    note="shunt = service mode (FW-8: the firmware's limits block can be rewritten only with it fitted)")
+R("R67", "1k", "P1_OK", "LED_P1", "LOGIC", "PERMIT")
+LED("D60", "green", "LED_P1", "GND", "LOGIC", "PERMIT", note="O2 + VALVE OK")
+R("R68", "1k", "P2_OK", "LED_P2", "LOGIC", "PERMIT")
+LED("D61", "green", "LED_P2", "GND", "LOGIC", "PERMIT", note="HOST OK")
+R("R69", "1k", "PERMIT", "LED_PERMIT", "LOGIC", "PERMIT")
+LED("D62", "green", "LED_PERMIT", "GND", "LOGIC", "PERMIT", note="PERMIT")
+for i, (n, lab) in enumerate([("GATE_FINAL", "GOUT"), ("PERMIT", "PRMT"), ("DWELL_WIN", "DWL"), ("P2_OK", "HOST")]):
+    TP(f"TP{19 + i}", n, "LOGIC", "PERMIT", lab)
 
 # mounting holes: all four touch the box through metal standoffs. Two carry a chassis tie: MH2 by the DB-25 (CHASSIS,
 # with the DB-25 shell and GND_H's 1M || 4.7nF) and MH3 by the 24 V entry (CHASSIS_E, with GND's 0R). The box joins

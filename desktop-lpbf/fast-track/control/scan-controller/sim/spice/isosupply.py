@@ -1,0 +1,245 @@
+"""Sim 5: the isolated supplies (design/spec.md §4, §5).
+
+PS1 B0505S-1WR3 (5 V -> 5 V, 1 W) -> +5V_H (1 k bleeder) -> U30 AMS1117-3.3 -> +3V3_H: 5 SP3485 drivers into the head's
+~120 ohm terminations, the STATUS receiver, CA-IS3741 + CA-IS3721 side 2.
+PS2 B0512S-1WR3 (5 V -> 12 V, 1 W) -> +12V_L (OPA197, UCC27517 and the laser gate) -> U22 78L05 -> +5V_L (6N137 output
+sides, CA-IS3742 side 2, DAC8551, REF3025).
+
+Module model: an unregulated push-pull converter, center-tapped primary and secondary, coupling 0.998, 270 kHz
+(data sheet: 5 V input, full load), 100 ns dead time, Schottky rectifiers; the turns ratio and the secondary
+resistance are tuned so the output is nominal at full load and 10 % (B0505S) / 7 % (B0512S) higher at 10 % load (data
+sheet: typical load regulation, 5 V input); no-load input current 8 mA / 12 mA (data sheet).
+LDO models: AMS1117-3.3 (dropout 1.1 V typ at 0.8 A, ~1.0 V at 0.1 A estimate; quiescent 5 mA typ, minimum load 5 mA
+typ / 10 mA max, data sheet); 78L05 (dropout 1.7 V, quiescent 4 mA: estimates within the data-sheet range).
+Loads (estimates from the parts' data sheets):
+- +3V3_H: 95 mA with the head cable plugged and running (5 drivers into ~120 ohm, about 18 mA each, plus isolators
+  and quiescent currents); 15 mA unplugged.
+- +5V_L: 6N137 output sides 7 mA each (LED off, ICCH typ) or 9 mA (LED on, ICCL typ), their 1 k pull-ups 5 mA each when
+  low, Q2's 10 k pull-up 0.5 mA when unarmed, CA-IS3742 side 2 3 mA, DAC + REF 0.25 mA, LASER LED 2 mA:
+  19.75 mA unarmed, 33.25 mA armed with the gate on.
+- +12V_L: OPA197 1 mA + 1.1 mA output at 10 V, UCC27517 0.2 mA + 8 mA gate (laser input + 10 k), GATE_L LED 2 mA:
+  1.2 mA idle, 12.3 mA armed, gate on at full power.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+import common as C
+
+F_SW = 270e3
+
+PP = """
+.subckt pp vi vo gi go params: n=1.18 rs=1.0 lm=100u inl=8m fsw=270k tdead=100n
+Iq vi gi {inl}
+Lp1 pa vi {lm}
+Lp2 vi pb {lm}
+Ls1 sa go {lm*n*n}
+Ls2 go sb {lm*n*n}
+K12 Lp1 Lp2 0.998
+K13 Lp1 Ls1 0.998
+K14 Lp1 Ls2 0.998
+K23 Lp2 Ls1 0.998
+K24 Lp2 Ls2 0.998
+K34 Ls1 Ls2 0.998
+S1 pa gi c1 gi sws
+S2 pb gi c2 gi sws
+.model sws sw vt=0.5 vh=0.05 ron=0.15 roff=1e6
+Dba gi pa dbd
+Dbb gi pb dbd
+.model dbd d is=1e-12 n=1.5 rs=0.1
+Rsna pa sna 22
+Csna sna gi 470p
+Rsnb pb snb 22
+Csnb snb gi 470p
+Vc1 c1 gi PULSE(0 1 0 5n 5n {0.5/fsw - 10n - tdead} {1/fsw})
+Vc2 c2 gi PULSE(0 1 {0.5/fsw} 5n 5n {0.5/fsw - 10n - tdead} {1/fsw})
+Rsa sa sa2 {rs}
+Rsb sb sb2 {rs}
+Da sa2 vo dsch
+Db sb2 vo dsch
+.model dsch d is=2e-6 n=1.2 rs=0.05 cjo=50p
+Co vo go 1u
+.ends
+"""
+
+LDO = """
+.subckt ldo in out gnd params: vset=3.3 vdo=1.0 rdo=0.5 iq=5m
+Vsen o2 out 0
+Bo o1 gnd V = min({vset}, max(0, V(in,gnd) - {vdo} - {rdo}*abs(I(Vsen))))
+Ro o1 o2 0.02
+Fin in gnd Vsen 1
+Iq in gnd {iq}
+.ends
+"""
+
+MODULES = {
+    # name: (nominal Vout, full-load current, 10 % load regulation, no-load input current)
+    "B0505S": (5.0, 0.200, 0.10, 8e-3),
+    "B0512S": (12.0, 0.084, 0.07, 12e-3),
+}
+
+
+def cal_deck(name, mod, n, rs, iload, vin=5.0):
+    vnom, ifl, reg, inl = MODULES[mod]
+    return "\n".join([f"* {mod} calibration {name}", PP, f"Vin vi 0 {vin}", "Cin vi 0 4.7u",
+                      f"X1 vi vo 0 0 pp n={n:.5f} rs={rs:.5f} inl={inl}",
+                      f"Co vo 0 {10e-6 if vnom < 6 else 2.2e-6}", f"Iload vo 0 {iload}",
+                      ".options method=gear reltol=1e-4",
+                      C.ctrl(f"tran 10n 1.5e-3 0 50n uic\nwrdata out/{name}.txt v(vo) i(Vin)")])
+
+
+def calibrate(mod):
+    """Tune n and rs so Vout(100 % load) = nominal and Vout(10 % load) = nominal x (1 + reg)."""
+    vnom, ifl, reg, _ = MODULES[mod]
+    targets = [(0.1 * ifl, vnom * (1 + reg)), (ifl, vnom)]
+    n, rs = (vnom * (1 + reg) + 0.4) / 5.0, 1.0
+    hist = []
+    for it in range(4):
+        vs = []
+        for k, (il, _) in enumerate(targets):
+            nm = f"iso_cal_{mod}_{k}"
+            C.run(nm, cal_deck(nm, mod, n, rs, il))
+            d = C.read_wrdata(f"{nm}.txt")
+            m = d["time"] > 1.2e-3
+            vs.append(float(np.mean(d["v(vo)"][m])))
+        hist.append(dict(n=round(n, 5), rs=round(rs, 4), v10=round(vs[0], 4), v100=round(vs[1], 4)))
+        e10, e100 = targets[0][1] - vs[0], targets[1][1] - vs[1]
+        if abs(e10) < 0.002 * vnom and abs(e100) < 0.002 * vnom:
+            break
+        # two-point model: Vout(I) = A - I x (R0 + rs), A ~ 5 n - const
+        i10, i100 = targets[0][0], targets[1][0]
+        slope = (vs[0] - vs[1]) / (i100 - i10)
+        slope_want = (targets[0][1] - targets[1][1]) / (i100 - i10)
+        r0 = slope - rs
+        rs = max(0.01, slope_want - r0)
+        a_now = vs[0] + slope * i10
+        a_want = targets[0][1] + (r0 + rs) * i10
+        n = n + (a_want - a_now) / 5.0
+    return n, rs, hist
+
+
+def sys_deck(name, mod, n, rs, vin_final, loads, tstop=9e-3):
+    vnom, ifl, reg, inl = MODULES[mod]
+    lines = [f"* isolated supply {mod}: {name} (issue 551, sim 5; generated by isosupply.py)", PP, LDO,
+             # +5V from the LM5164: soft-start ramp over 3 ms (data sheet: 3 ms typ)
+             f"Vin vin 0 PWL(0 0 3m {vin_final})", "Rvin vin vi 10m", "Cin vi 0 4.7u",
+             f"X1 vi vo 0 0 pp n={n:.5f} rs={rs:.5f} inl={inl}"]
+    if mod == "B0505S":
+        lines += ["Co vo 0 10u", "Rbleed vo 0 1k",
+                  "XU30 vo v33 0 ldo vset=3.3 vdo=1.0 rdo=0.5 iq=5m", "C33 v33 0 22u",
+                  f"Ih v33 0 PWL({loads['head']})"]
+        probes = "v(vo) v(v33) i(Vin)"
+    else:
+        lines += ["Co vo 0 2.2u",
+                  "XU22 vo v5l 0 ldo vset=5.0 vdo=1.7 rdo=1.0 iq=4m", "C5l v5l 0 1u",
+                  f"I5l v5l 0 PWL({loads['l5']})", f"I12 vo 0 PWL({loads['l12']})"]
+        probes = "v(vo) v(v5l) i(Vin)"
+    lines.append(".options method=gear reltol=1e-4")
+    lines.append(C.ctrl(f"tran 10n {tstop:.6e} 0 50n uic\nwrdata out/{name}.txt {probes}"))
+    return "\n".join(lines)
+
+
+def cycle_avg(t, v, t0, t1):
+    m = (t >= t0) & (t <= t1)
+    return float(np.trapezoid(v[m], t[m]) / (t[m][-1] - t[m][0]))
+
+
+def ripple(t, v, t0, t1):
+    m = (t >= t0) & (t <= t1)
+    return float(np.max(v[m]) - np.min(v[m]))
+
+
+def main():
+    res, keep = {}, {}
+    cal = {}
+    for mod in MODULES:
+        n, rs, hist = calibrate(mod)
+        cal[mod] = dict(n=round(n, 5), rs_ohm=round(rs, 4), iterations=hist,
+                        label="model tuned to the data sheet's typical load regulation")
+        print(mod, cal[mod], flush=True)
+    res["calibration"] = cal
+    # step loads: plugged/unplugged head cable; laser side unarmed -> armed with the gate on -> unarmed
+    head = "0 0.015 5m 0.015 5.01m 0.095 7m 0.095 7.01m 0.015"
+    l5 = "0 0.01975 5m 0.01975 5.01m 0.03325 7m 0.03325 7.01m 0.01975"
+    l12 = "0 0.0012 5m 0.0012 5.01m 0.0123 7m 0.0123 7.01m 0.0012"
+    for mod in MODULES:
+        n, rs = cal[mod]["n"], cal[mod]["rs_ohm"]
+        for vin in (4.875, 5.0, 5.125):
+            nm = f"iso_{mod}_{vin:g}V"
+            C.run(nm, sys_deck(nm, mod, n, rs, vin, dict(head=head, l5=l5, l12=l12)))
+            d = C.read_wrdata(f"{nm}.txt")
+            t = d["time"]
+            vo = d["v(vo)"]
+            vl = d["v(v33)"] if mod == "B0505S" else d["v(v5l)"]
+            iin = -d["i(Vin)"]
+            r = dict(vin_V=vin)
+            for tag, (a, b) in dict(light=(4.5e-3, 4.95e-3), heavy=(6.5e-3, 6.95e-3)).items():
+                vmod = cycle_avg(t, vo, a, b)
+                vldo = cycle_avg(t, vl, a, b)
+                ii = cycle_avg(t, iin, a, b)
+                if mod == "B0505S":
+                    iload = 0.015 if tag == "light" else 0.095
+                    iout_mod = iload + 0.005 + vmod / 1e3
+                    vreg, pd = 3.3, (vmod - vldo) * iload
+                else:
+                    i5 = 0.01975 if tag == "light" else 0.03325
+                    i12 = 0.0012 if tag == "light" else 0.0123
+                    iout_mod = i5 + 0.004 + i12
+                    vreg, pd = 5.0, (vmod - vldo) * (i5)
+                pout = vmod * iout_mod
+                r[tag] = dict(module_out_V=round(vmod, 3), ldo_out_V=round(vldo, 4), ldo_headroom_V=round(vmod - vreg, 3),
+                              ldo_dissipation_W=round(pd, 3), module_load_mA=round(iout_mod * 1e3, 1),
+                              module_load_pct=round(iout_mod / MODULES[mod][1] * 100, 1),
+                              input_current_mA=round(ii * 1e3, 1), efficiency_pct=round(pout / (vin * ii) * 100, 1),
+                              module_ripple_mVpp=round(ripple(t, vo, b - 0.1e-3, b) * 1e3, 2),
+                              ldo_ripple_mVpp=round(ripple(t, vl, b - 0.1e-3, b) * 1e3, 3))
+            # start-up: time for the LDO output to reach 90 % of its setting
+            vset = 3.3 if mod == "B0505S" else 5.0
+            k = np.argmax(vl > 0.9 * vset)
+            r["ldo_90pct_ms"] = round(float(t[k]) * 1e3, 3)
+            r["module_out_max_V"] = round(float(np.max(vo)), 3)
+            r["label"] = "simulated (module model tuned to the data sheet; loads estimated)"
+            res[nm] = r
+            keep[nm] = {k_: v[::4] for k_, v in d.items()}
+            print(nm, r, flush=True)
+    C.save_json("isosupply", dict(label="simulated (ngspice 45, push-pull model tuned to the Mornsun data sheet)",
+                                  results=res))
+    plots(keep, res)
+    for p in C.OUT.glob("iso_*.txt"):
+        p.unlink()
+    return res
+
+
+def plots(keep, res):
+    def fn(st):
+        fig, axes = C.figure(st, 1, 2)
+        for ax, (mod, ldo, lab_mod, lab_ldo, ttl) in zip(axes, (
+                ("B0505S", "v(v33)", "+5V_H, B0505S output", "+3V3_H, AMS1117 output", "HEAD domain (V)"),
+                ("B0512S", "v(v5l)", "+12V_L, B0512S output", "+5V_L, 78L05 output", "LASER domain (V)"))):
+            C.style_axes(ax, st)
+            d = keep[f"iso_{mod}_5V"]
+            t = d["time"] * 1e3
+            ax.plot(t, d["v(vo)"], color=C.SERIES[0], lw=st["lw"] * 0.75, label=lab_mod)
+            ax.plot(t, d[ldo], color=C.SERIES[1], lw=st["lw"], label=lab_ldo)
+            ax.axvspan(5, 7, color=C.GRID, alpha=0.6, lw=0)
+            ax.set_xlabel("time (ms)")
+            ax.set_title(ttl, loc="left", fontsize=st["label"], color=C.INK2)
+            ax.legend(fontsize=st["legend"], frameon=False, loc="lower right")
+        axes[0].text(6, 0.6, "cable plugged:\n95 mA", ha="center", va="bottom", fontsize=st["note"], color=C.INK2)
+        axes[1].text(6, 1.2, "armed,\ngate on", ha="center", va="bottom", fontsize=st["note"], color=C.INK2)
+        axes[0].set_ylim(0, 6.2)
+        axes[1].set_ylim(0, 14.5)
+        h = res["iso_B0505S_5V"]["heavy"]
+        l = res["iso_B0512S_5V"]["heavy"]
+        C.title(fig, st, f"Isolated supplies: AMS1117 keeps {h['ldo_headroom_V']:.1f} V of headroom, 78L05 "
+                         f"{l['ldo_headroom_V']:.1f} V (simulated)",
+                "+5V ramps in 3 ms; module model tuned to the B0505S/B0512S load-regulation data; loads estimated "
+                "from the parts' data sheets")
+        fig.subplots_adjust(left=0.06, right=0.98, bottom=0.14 if st["tick"] < 20 else 0.15, top=0.80, wspace=0.18)
+        return fig
+
+    C.save_both("isosupply", fn)
+
+
+if __name__ == "__main__":
+    main()

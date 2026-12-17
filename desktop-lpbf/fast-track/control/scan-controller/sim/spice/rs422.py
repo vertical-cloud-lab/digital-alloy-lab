@@ -1,7 +1,7 @@
 """Sim 1: the isolated RS-422 link to the hurrySCAN 25 (XY2-100), eye diagrams and setup/hold margins.
 
 Path per signal (design/spec.md §5): Pico 2 PIO pin -> CA-IS3741 isolator -> SP3485 driver (3.3 V) -> PSM712 ESD
-(capacitance) -> DB-25 -> shielded twisted pair (lossy line, ngspice LTRA) -> the head's termination (~120 ohm,
+(capacitance) -> DB-25 -> shielded twisted pair (lossy line, RLGC ladder) -> the head's termination (~120 ohm,
 estimate: the hurrySCAN's receiver circuit is not published) and RS-422 receivers (+/-200 mV thresholds, 12 kohm).
 
 XY2-100 (SCANLAB; issue 549 Q1): 2 MHz CLOCK; 20-bit frames at 100 kHz: 3 control bits (0 0 1), 16 data bits MSB
@@ -252,7 +252,7 @@ def main():
                   hold_margin_5m_worst_after_skew_ns=round(w5["hold_margin_ns"] - wc, 1),
                   setup_margin_5m_typ_after_skew_ns=round(summary["rs422_5m_typ"]["setup_margin_ns"] - ty, 1),
                   hold_margin_5m_typ_after_skew_ns=round(summary["rs422_5m_typ"]["hold_margin_ns"] - ty, 1))
-    C.save_json("rs422", dict(label="simulated (ngspice LTRA); skews: data sheet maxima and estimates as listed",
+    C.save_json("rs422", dict(label="simulated (ngspice 45, RLGC ladder line); skews: data sheet maxima and estimates as listed",
                               cases=summary, budget=budget))
     figs = C.save_both("rs422_eyes", plot_eye(res, CASES[:4]))
     figs += C.save_both("rs422_eye_5m_unterminated", plot_eye(res, CASES[4:]))

@@ -35,6 +35,10 @@
     [
       "f5e759c5-c48e-5d1b-8863-1d95e5394f27",
       "Field"
+    ],
+    [
+      "8c56c768-e5f0-56e9-b8c0-94bab07ab1b9",
+      "Permit"
     ]
   ],
   "text_variables": {},
@@ -308,9 +312,20 @@
     }
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_to_pin|1270000|1295400|83b6e1df-5b1e-56ed-8e10-6f3437d3345d|c824061b-e788-5561-b503-5fc6072857b7|/16fe047b-2960-5115-ab73-c4f81d59b81e/e625255d-27b8-5fed-b705-9deaf6af7e40|/16fe047b-2960-5115-ab73-c4f81d59b81e/e625255d-27b8-5fed-b705-9deaf6af7e40|/16fe047b-2960-5115-ab73-c4f81d59b81e/e625255d-27b8-5fed-b705-9deaf6af7e40",
+        "The stock RaspberryPi_Pico symbol types GND and AGND as power outputs; design.py ties AGND to GND as the Pico datasheet allows when the ADC needs no separate ground, so this is not a short (issue 551)."
+      ]
+    ],
     "meta": {
       "version": 0
+    }
+  },
+  "schematic": {
+    "drawing": {
+      "label_size_ratio": 0.2,
+      "text_offset_ratio": 0.08
     }
   }
 }

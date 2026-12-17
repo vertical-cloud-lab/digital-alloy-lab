@@ -250,7 +250,8 @@ SHEETS = {
     "mcu": ("MCU", "mcu.kicad_sch", "LOGIC: Pico 2, watchdogs, gate logic, LEDs and headers"),
     "head": ("Head", "head.kicad_sch", "HEAD: isolated XY2-100 (RS-422) to the hurrySCAN 25"),
     "laser": ("Laser", "laser.kicad_sch", "LASER: isolated 0-10 V power set point and laser gate"),
-    "field": ("Field", "field.kicad_sch", "FIELD: four isolated 24 V status inputs"),
+    "field": ("Field", "field.kicad_sch", "FIELD: isolated inputs: O2 OK, sample valve, SAFETY_OK, host heartbeat"),
+    "permit": ("Permit", "permit.kicad_sch", "GATE PERMIT: O2, host heartbeat and dwell permits, latched (no code)"),
 }
 SHEET_DESC = {
     "power": "J1 24 V in, fuse, reverse-polarity diode, TVS; LM5164 buck to +5V; GND to chassis (CHASSIS_E); "
@@ -261,7 +262,10 @@ SHEET_DESC = {
             "DB-25 to the scan head.",
     "laser": "B0512S isolated 12 V, SPI isolator, DAC8551 + REF3025, 0-10 V op-amp stage with arm clamp, gate optos "
              "and UCC27517 driver, laser connector.",
-    "field": "Four 24 V status inputs through EL357N optos, with LEDs and reverse protection (read only).",
+    "field": "Four inputs through EL357N optos (read only, never in the safety chain): IN1 O2 OK relay and IN2 "
+             "sample valve (both feed permit P1), IN3 SAFETY_OK (G9SE auxiliary), IN4 host heartbeat (3.3-5 V, P2).",
+    "permit": "Issue 550's gate-permit board, stage 1, as a separate section: GATE_FINAL = GATE_DRV AND DWELL_WIN AND "
+              "PERMIT. The latch sets only from RESET with P1, P2 and no dwell fault; the RP2350 only reads it.",
 }
 
 
@@ -285,8 +289,10 @@ GROUPS = [
     ("power", "Mounting holes and chassis", "@chassis", lambda p: p.block == "MECH"),
     ("mcu", "Pico 2",
      "Raspberry Pi Pico 2 (RP2350). PIO drives XY2-100 (CLK, SYNC, X, Y, Z) and reads STATUS; SPI to the DAC "
-     "through U23; GATE_REQ and the heartbeat WD_HB go to the watchdogs; IN1-IN4 read the status inputs. Powered "
-     "from +5V through D3 (VSYS); its 3V3 output feeds the logic side. J8: debug UART, not fitted.",
+     "through U23; GATE_REQ goes to the gate logic and the heartbeat WD_HB to the firmware watchdog; IN1-IN4 read "
+     "the status inputs. Powered "
+     "from +5V through D3 (VSYS); its 3V3 output feeds the logic side. GP0 and GP20 read PERMIT and HOST_OK back "
+     "through 1k; GP1 reads the SERVICE jumper (JP1).",
      lambda p: p.block == "MCU"),
     ("mcu", "Frame watchdog (U10)",
      "Frame watchdog: one-shot retriggered by SYNC every 10 us (one edge per XY2-100 frame). SYNC_OK stays high "
@@ -297,17 +303,40 @@ GROUPS = [
      "after the last pulse. R9 holds WD_HB low while the Pico boots.", _refs("U12", "R38", "C52", "C53", "R9")),
     ("mcu", "Gate logic (U11, U13)",
      "ARM = SYNC_OK AND HB_OK (U11); GATE_DRV = GATE_REQ AND ARM (U13). R8 holds GATE_REQ low while the Pico "
-     "boots. ARM and GATE_DRV reach the LASER side only through the optos U21 and U20.",
+     "boots. GATE_DRV goes to the gate-permit section (sheet Permit), whose GATE_FINAL drives the gate opto U20; "
+     "ARM reaches the LASER side through U21.",
      _refs("U11", "C17", "U13", "C54", "R8")),
     ("mcu", "Status LEDs and AUX header",
-     "ARMED (D6) and GATE (D5) indicators. J7 (not fitted) brings out AUX1 (layer marker) and a copy of GATE_DRV "
-     "(LASERON) for a recorder.", _refs("R14", "D6", "R15", "D5", "R16", "R17", "J7")),
+     "ARMED (D6) and GATE (D5, on GATE_FINAL) indicators. J7 (not fitted) brings out AUX1 (layer marker) and a "
+     "copy of GATE_FINAL (LASERON) for a recorder.", _refs("R14", "D6", "R15", "D5", "R16", "R17", "J7")),
     ("mcu", "Logic test points", "", lambda p: p.block == "WD" and p.ref.startswith("TP")),
     ("mcu", "Other watchdog parts", "", lambda p: p.block == "WD"),
     ("mcu", "Ethernet option (not fitted)",
      "Optional W5500 Ethernet module on J6, with its own 3.3 V regulator (U2). Not fitted.",
      lambda p: p.block == "ETH"),
     ("mcu", "Other logic parts", "", lambda p: p.domain == "LOGIC" and p.block in ("MCU", "WD", "ETH")),
+    ("permit", "P1: O2 and sample valve (U50)",
+     "P1_OK = NOT IN1 AND NOT IN2: true only while the trace analyzer's alarm relay holds (O2 under the trip) and "
+     "the TRACE_SAMPLE valve's coil is energized (a cell sealed in argon reads low, so the valve is ANDed in). D60 "
+     "shows it.", _refs("U50", "C65", "R67", "D60")),
+    ("permit", "P2: host heartbeat (U51)",
+     "One-shot retriggered by the host's heartbeat on IN4 (a USB GPIO adapter on the Pi, 10 Hz or more). P2_OK "
+     "falls about 250 ms (R60, C60) after the last edge, so a line stuck high or low drops it. D61 shows it.",
+     _refs("U51", "R60", "C60", "C66", "R68", "D61")),
+    ("permit", "P3: dwell timer (U52, U53, U54)",
+     "Window one-shot started by the gate's rising edge and cleared when it falls. T_max is about 100 ms (R61, C61), "
+     "or about 430 ms with JP2 fitted (C62 added, T3 bars). If the gate is still high when the window ends, "
+     "FAULT_RAW rises; R62/C63 ignore the nanosecond race at each gate edge, and U53 squares it up.",
+     _refs("U52", "R61", "C61", "C62", "JP2", "C67", "U53", "C68", "U54", "C69", "R62", "C63")),
+    ("permit", "Latch, RESET and the final AND (U55, U56, U57)",
+     "PERMITS_OK = P1 AND P2 AND no dwell fault (U55) clears the latch (U56) the moment one drops; RESET (SW2, or a "
+     "panel button on J9) sets it again only while all hold. GATE_FINAL = GATE_DRV AND DWELL_WIN AND PERMIT (U57) "
+     "feeds the gate opto. D62 shows PERMIT.",
+     _refs("U55", "C70", "U56", "C71", "R63", "C64", "SW2", "J9", "U57", "C72", "R69", "D62")),
+    ("permit", "Read-backs and SERVICE jumper",
+     "The RP2350 reads PERMIT (GP0) and P2_OK (GP20) through 1k resistors and the SERVICE jumper (GP1, JP1); it "
+     "has no output into this section.", _refs("R64", "R65", "R66", "JP1", "TP19", "TP20", "TP21", "TP22")),
+    ("permit", "Other permit parts", "", lambda p: p.block == "PERMIT"),
     ("head", "Isolated 5 V and 3.3 V (HEAD side)",
      "PS1 (B0505S-1WR3): 5 V to isolated 5 V, 1 W, 1.5 kVDC. U30 makes +3V3_H. R18 is the module's minimum load; "
      "D7 shows HEAD power.", _refs("PS1", "C18", "C19", "R18", "U30", "C20", "R19", "D7", "TP30", "TP31")),
@@ -336,7 +365,7 @@ GROUPS = [
      "op-amp input to 0 V unless the board is armed (NARM low). R29 and D10 protect AOUT; R30 holds it at 0 V.",
      _refs("R26", "C43", "Q1", "U26", "R27", "R28", "C44", "C45", "C46", "R29", "D10", "R30")),
     ("laser", "Laser gate",
-     "R12/R13 drive the opto LEDs from GATE_DRV and ARM. U20 (gate) and U21 (arm) are 6N137 optos; Q2 turns NARM "
+     "R12/R13 drive the opto LEDs from GATE_FINAL and ARM. U20 (gate) and U21 (arm) are 6N137 optos; Q2 turns NARM "
      "into ARM_L. U27 (UCC27517) drives GATE_DRV_L = ARM_L AND NOT NGATE, so GATE_OUT is high only while the "
      "board is armed and gated, and low whenever either opto is dark. R34, D11 protect GATE_OUT; R35 holds it low; "
      "D9 shows it.",
@@ -536,7 +565,9 @@ def build():
         net_sheets[f.pins["1"]].add(flag_sheet[f.ref])
 
     def is_global(net):
-        return len(net_sheets.get(net, ())) > 1
+        # every named net is a global label, so the netlist names match design.py (and the board) exactly:
+        # a sheet-local label would become "/Sheet/NET" and fail the board's schematic-parity check
+        return True
 
     groups = []
     for gi, (sheet, title, note, pred) in enumerate(GROUPS):
@@ -578,11 +609,12 @@ def layout_sheet(groups):
         return pos
 
     best = None                            # (paper index, aspect, order, positions)
-    for aspect in (1.8, 1.2, 2.6, 0.8):
+    for aspect in (1.8, 1.2, 2.6, 0.8, 1.5, 2.2, 1.0, 3.2):
         for g in groups:
             g.layout(aspect)
         n = len(groups)
-        for order in (list(range(n)), sorted(range(n), key=lambda i: -groups[i].h)):
+        for order in (list(range(n)), sorted(range(n), key=lambda i: -groups[i].h),
+                      sorted(range(n), key=lambda i: -groups[i].w)):
             for pi, (name, pw, ph) in enumerate(PAPERS):
                 if best is not None and pi >= best[0]:
                     break
@@ -640,7 +672,7 @@ def symbol_item(c, path):
     lprops = {str(q[1]): str(q[2]) for q in findall(lsym, "property")}
     is_power = find(lsym, "power") is not None
     node = ["symbol", ["lib_id", Q(c.lib_id)], ["at", ox, oy, rot], ["unit", c.unit], ["exclude_from_sim", "no"],
-            ["in_bom", "no" if (dnp or is_power) else "yes"], ["on_board", "no" if is_power else "yes"],
+            ["in_bom", "no" if (dnp or is_power or p.ref.startswith(("TP", "MH"))) else "yes"], ["on_board", "no" if is_power else "yes"],
             ["dnp", "yes" if dnp else "no"], ["uuid", uid("sym", p.ref, c.unit)]]
 
     def prop(name, value, at=None, hide=True):
@@ -829,6 +861,9 @@ def write_project(pages):
     data.setdefault("meta", {})["filename"] = f"{PROJECT}.kicad_pro"
     data["meta"].setdefault("version", 3)
     data["sheets"] = [[str(ROOT_UUID), "Root"]] + [[str(sheet_uuid(k)), SHEETS[k][0]] for k in SHEETS]
+    # tighter global-label boxes and local-label offsets, so labels on adjacent 2.54 mm pins don't overlap
+    data.setdefault("schematic", {}).setdefault("drawing", {}).update({"label_size_ratio": 0.2,
+                                                                       "text_offset_ratio": 0.08})
     pro.write_text(json.dumps(data, indent=2) + "\n")
 
 

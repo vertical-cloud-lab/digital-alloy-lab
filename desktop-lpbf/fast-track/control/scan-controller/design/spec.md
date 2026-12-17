@@ -12,10 +12,10 @@ them. No copper crosses a barrier.
 
 | Domain | Ground | Supply | What is on it |
 |---|---|---|---|
-| LOGIC | `GND` (= the 24 V return = the Pi's ground through USB) | 24 V → `+5V` buck → Pico 2's own 3.3 V (`+3V3`) | Pico 2, the 24 V entry, the buck, the watchdog, the AND gate, the LED drivers of the optos, status LEDs, AUX header, W5500 header |
+| LOGIC | `GND` (= the 24 V return = the Pi's ground through USB) | 24 V → `+5V` buck → Pico 2's own 3.3 V (`+3V3`) | Pico 2, the 24 V entry, the buck, the watchdogs, the gate-permit section (§3a), the LED drivers of the optos, status LEDs, AUX header, W5500 header |
 | HEAD | `GND_H` (floating; referenced to the head through its RS-422 receivers) | B0505S-1WR3 isolated 5 V (`+5V_H`) → AMS1117-3.3 (`+3V3_H`) | 6 × SP3485 (5 drivers, 1 receiver), ESD, the DB-25 |
 | LASER | `GND_L` (the laser's analog/signal common) | B0512S-1WR3 isolated 12 V (`+12V_L`) → 78L05 (`+5V_L`) | DAC8551 + REF3025, OPA197 (0-10 V), analog clamp FET, 2 × 6N137 output side, UCC27517 gate driver, laser terminal block |
-| FIELD | `0V_F` (the cabinet's 24 V return, at the terminal) | none: the 24 V status signals drive the opto LEDs | 4 × EL357N LED side, input resistors, LEDs, interlock terminal block |
+| FIELD | `0V_F` (the cabinet's 24 V return, at the terminal) | none: the input signals drive the opto LEDs | 4 × EL357N LED side, input resistors, LEDs, the status terminal block (O₂ relay, sample valve, SAFETY_OK, host heartbeat) |
 
 ## 1. 24 V entry (LOGIC)
 
@@ -46,22 +46,24 @@ off, per issue 549). GPIO map:
 
 | GPIO | Signal | Dir | Note |
 |---|---|---|---|
-| GP0, GP1 | UART0 TX, RX (J8 debug) | | |
+| GP0 | PERMIT read-back | in | from the gate-permit latch through 1 kΩ (§3a); the RP2350 can read it, never drive it |
+| GP1 | SERVICE jumper (JP1) | in | 10 kΩ pull-up; a shunt = service mode, the only state in which firmware may rewrite its limits block (FW-8) |
 | GP2 | XY2_CLK | out | PIO; 2 MHz |
 | GP3 | XY2_SYNC | out | PIO |
 | GP4 | XY2_X (CHAN1) | out | PIO |
 | GP5 | XY2_Y (CHAN2) | out | PIO |
 | GP6 | XY2_Z (CHAN3) | out | not used by the hurrySCAN 25 |
 | GP7 | XY2_STATUS | in | from the head |
-| GP8 | GATE_REQ | out | PIO-timed laser on/off; 100 k pull-down |
+| GP8 | GATE_REQ | out | PIO-timed laser on/off; **active high, fixed in hardware** (no polarity setting anywhere: FW-15); 100 k pull-down |
 | GP9 | WD_HB (firmware heartbeat) | out | toggled every 1 ms by the firmware's main loop; 100 k pull-down |
 | GP10, GP11, GP13 | DAC SCLK, MOSI, /SYNC (SPI1) | out | through the LASER isolator |
 | GP12 | LASER_PG | in | LASER domain powered (isolator reverse channel) |
 | GP14 | ARM readback | in | |
 | GP15 | AUX1 (layer marker) | out | J7 |
 | GP16-19 | SPI0 to the W5500 header (MISO, CS, SCK, MOSI) | | J6, optional |
-| GP20, GP21 | W5500 INT, RST | | J6 |
-| GP22, GP26, GP27, GP28 | IN1-IN4 (status inputs, active low) | in | EL357N collectors, 10 k pull-ups |
+| GP20 | HOST_OK read-back | in | P2 (host heartbeat) through 1 kΩ (§3a) |
+| GP21 | W5500 RST | out | J6 (the W5500 runs without its INT line, polled) |
+| GP22, GP26, GP27, GP28 | IN1-IN4 (O₂ OK, sample valve, SAFETY_OK, host heartbeat; active low) | in | EL357N collectors, 10 k pull-ups; IN1, IN2 and IN4 also feed the permit section |
 
 ## 3. Watchdogs and gate (LOGIC side)
 
@@ -74,8 +76,9 @@ themselves, the other the firmware.
 - **U12, 74LVC1G123**, the **firmware watchdog**: B = WD_HB (the firmware toggles it every 1 ms: a rising edge every
   2 ms), R = 49.9 kΩ 1 %, C = 100 nF X7R 10 % → **tw ≈ 5 ms**. Q = **HB_OK**.
 - **U11, 74LVC1G08**: ARM = SYNC_OK AND HB_OK. **U13, 74LVC1G08**: GATE_DRV = GATE_REQ AND ARM.
-- GATE_DRV drives the gate opto's LED (U20) through 150 Ω (~10 mA), the red GATE LED, and AUX2 (LASERON copy) through
-  47 Ω. ARM drives the arm opto's LED (U21) through 150 Ω, the yellow ARMED LED, and GP14 (readback).
+- GATE_DRV goes to the gate-permit section (§3a). Its output GATE_FINAL drives the gate opto's LED (U20) through
+  150 Ω (~10 mA), the red GATE LED, and AUX2 (LASERON copy) through 47 Ω. ARM drives the arm opto's LED (U21) through
+  150 Ω, the yellow ARMED LED, and GP14 (readback).
 - **Fail-safe rule:** an opto LED that is **on** is the permission. With the logic side unpowered, in reset, hung, or
   with the frames stopped, both LEDs go dark, the gate output goes low and the analog output is clamped to 0 V.
 - The RP2350's own watchdog (firmware, ~100 ms) resets the chip on a hang; its GPIOs then float to the pull-downs.
@@ -83,6 +86,60 @@ themselves, the other the firmware.
 **Worst-case lost-stream → gate-low time (to be simulated):** up to one frame (10 µs) since the last SYNC edge + tw
 (30 µs, with the R, C and K tolerances) + U11/U13 + 6N137 (≤ 75 ns) + UCC27517 (~13 ns) ≈ **35-45 µs**, then the
 laser's own 20 µs. A firmware hang with the frames still running drops the gate within the 5 ms heartbeat window.
+
+
+## 3a. Gate permit (LOGIC side; issue 550's gate-permit board, stage 1, as a separate section)
+
+Added at Sterling's follow-up of 08:45 UTC (issue 551), from issue 550's
+[`gate-permit-board.md`](../../custom-control/gate-permit-board.md) and
+[`firmware-requirements.md`](../../custom-control/firmware-requirements.md). It is logic only: no code runs in it.
+The watchdogs of §3 catch frames that **stop**; this section catches what keeps the frames **running** while the beam
+should be off (a long delay, a units bug, a firmware bug past the list checks), and it adds the O₂ and host permits.
+It protects the laser, the optics and the build. **It is not a safety function for people:** nothing from the G9SE
+chain or the interlocks passes through it, and it doesn't count in PR 500's performance-level calculation.
+
+| Permit | Input | Logic | True when |
+|---|---|---|---|
+| P1, O₂ | IN1: the Series 3000 trace analyzer's alarm relay, fail-safe (energized below the set point), switching 24 V into the EL357N; IN2: the TRACE_SAMPLE valve's coil (24 V when open) | U50 74LVC1G02: P1_OK = NOT IN1 AND NOT IN2 (the optos pull IN1/IN2 low when lit) | O₂ is under the trip **and** the sample valve is open (a cell sealed in argon reads low, so the valve is ANDed in). A cut wire or a dead analyzer reads "not OK" |
+| P2, host | IN4: a heartbeat from the host's control program (a USB GPIO adapter on the Pi, 3.3-5 V logic, 10 Hz or more), through a 470 Ω input and an EL357N | U51 74LVC1G123 retriggered by IN4's edges: R60 249 kΩ, C60 1 µF → **tw ≈ 250 ms** | the host program is alive; a line stuck high or low drops P2 after ~250 ms |
+| P3, dwell | the gate itself (GATE_DRV = GATE_REQ AND ARM) | U52 74LVC1G123, B and CLR both on GATE_DRV: a window that opens on each rising edge and closes when the gate falls. R61 100 kΩ, C61 1 µF → **T_max ≈ 100 ms** (Ø40 bed; no good program holds the gate past 50.2 ms); JP2 adds C62 3.3 µF → **≈ 430 ms** (the T3 bars' contours run 293 ms) | the gate has been high for less than T_max without a break |
+
+- **The latch.** U55 (74LVC1G11): PERMITS_OK = P1_OK AND P2_OK AND no dwell fault. PERMITS_OK drives both D and CLR of
+  U56 (74LVC1G175), so the latch **clears the moment any permit drops** and **sets only on RESET while every permit
+  holds**. RESET is SW2 on the board or a panel button on J9, debounced by R63/C64 and a Schmitt inverter (U53). At
+  power-up P2 starts false (the one-shot is cleared), so the latch starts off and a person must press RESET.
+- **The dwell fault.** U54: FAULT_RAW = GATE_DRV AND NOT DWELL_WIN, through R62 1 kΩ / C63 1 nF (1 µs) and a Schmitt
+  inverter (U53). The filter ignores the few-nanosecond race at every gate rising edge, when GATE_DRV rises before the
+  window's Q does; a real fault is a gate held high, which the filter passes in about 1 µs.
+- **The final AND.** U57 (74LVC1G11): **GATE_FINAL = GATE_DRV AND DWELL_WIN AND PERMIT**. It is the last decision
+  before the gate opto U20; after it come only the opto, the UCC27517 buffer and the 10 kΩ pull-down at J3. No power,
+  no gate: with +3V3 gone, U20's LED is dark and GATE_OUT is held low.
+- **What the RP2350 can do:** drive GATE_REQ (into U13, then here) and read PERMIT (GP0) and P2_OK (GP20) through
+  1 kΩ resistors. It has no output into the latch, the timers or T_max (JP2 is a physical shunt). The firmware logs
+  which permit dropped from PERMIT, HOST_OK, IN1 and IN2.
+- **LEDs:** D60 O₂+VALVE (P1), D61 HOST (P2), D62 PERMIT (the latch).
+- **Not on this board:** stage 2's motion permit (P4, a separate small MCU tapping the RS-422 lines). It waits for
+  the `later` list, as issue 550 has it.
+
+**Gate polarity is hardware.** GATE_OUT at J3 is active high (12 V = laser on), set by the parts: GATE_REQ high →
+GATE_DRV high → GATE_FINAL high → U20 lit → NGATE low → UCC27517 out high. There is no jumper and no CONFIG field
+that inverts it, so "gate off" on the wire never depends on a setting (FW-15). The IPG's modulation input is active
+high, so no inversion is needed; a laser with an active-low gate would need a different board build, not a setting.
+
+**Firmware contract (for issue 549's `ftctl` firmware on this board; issue 550's FW rows):**
+- **FW-15, polarity:** drop the `gate_active_high` CONFIG field; GP8 high always means "gate on". CONFIG, CORR_* and
+  the limits are refused while armed or busy.
+- **FW-5, FW-6, FW-7, FW-14, list contents:** at LIST_END, refuse out-of-limit MARK_SPEED (the floor, in bits per
+  tick, and runs of marks whose travel over gate-on time averages under it), zero- and near-zero-length marks,
+  POWER codes above the ceiling, points outside the bed's box, correction entries over the bound, and laser-off,
+  laser-on and polygon delays outside their bounds. NAK, don't clamp.
+- **FW-8, limits in flash:** the limits block lives in flash, is reported with its hash in PONG and STATUS, and can be
+  rewritten only with the SERVICE jumper (JP1, GP1) fitted, disarmed, and logged. The host and the optimizer can read
+  it, never write it.
+- **Power ramp:** a ramp record along a mark (start power, end power, or a short table indexed by the mark's
+  fraction), so a per-vector ramp costs one record instead of one POWER record per segment. Its endpoints are checked
+  against the ceiling at LIST_END like any POWER code.
+- **FW-12:** report PERMIT drops (which permit, from GP0, GP20, IN1, IN2) with the list's report.
 
 ## 4. LASER domain (isolated)
 
@@ -126,19 +183,25 @@ STATUS 6−/19+, all other pins not connected. SP3485 A (non-inverting) → "+" 
 **XY2-100 timing:** 2 MHz clock, 20-bit frames (3 control bits, 16 data bits, parity) → 100 kHz position rate per
 axis. Drivers see ~100-120 Ω terminations in the head.
 
-## 6. FIELD domain (read-only status inputs, never in the safety chain)
+## 6. FIELD domain (read-only inputs, never in the safety chain)
 
-4 × EL357N(A) (C359074): 24 V → 4.7 kΩ 1206 → green 0603 LED → opto LED → `0V_F`; 1N4148W reverse across the opto
-LED. ~4.4 mA at 24 V. Collector to the Pico with a 10 k pull-up to `+3V3`; emitter to `GND`. **J4** KF2EDGR-3.81-5P:
-IN1-IN4, 0V_F. Suggested signals: SAFETY_OK (the G9SE's auxiliary output), LID_CLOSED, LASER_READY, EMISSION_ON.
+J4 (KF2EDGR-3.81-5P): IN1-IN4 and 0V_F. Each input lights an EL357N (CTR ≥ 50 %) whose collector pulls IN1-IN4 low
+on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED takes a reversed input.
+
+| Input | Signal | Input network | Also used by |
+|---|---|---|---|
+| IN1 | O₂ OK: the trace analyzer's alarm relay contact (energized below the set point) switching 24 V | 4.7 kΩ 1206 + green LED (~4 mA at 24 V) | permit P1 |
+| IN2 | TRACE_SAMPLE valve coil sense (24 V across the coil when open; wire FIN2 to the coil's switched + side) | 4.7 kΩ + LED | permit P1 |
+| IN3 | SAFETY_OK: the G9SE chain's auxiliary output (FW-10: stops the list, refuses ARM) | 4.7 kΩ + LED | firmware only |
+| IN4 | host heartbeat, 3.3-5 V logic, ≥ 10 Hz (from a USB GPIO adapter on the Pi; its ground on 0V_F) | **470 Ω, no series LED** (3.3 V: ~4.5 mA; 5 V: ~8 mA) | permit P2 |
 
 ## 7. Other
 
 - **J6** 2 × 5 header, optional W5500 module (3V3, GND, SCK, MOSI, MISO, CS, INT, RST, 5V, GND); `+3V3_AUX` from U2
   (AMS1117-3.3, C6186). Not fitted by default.
 - **J7** 1 × 4 header: AUX1 (layer marker), AUX2 (LASERON copy), GND, GND (for the PicoScope later).
-- **J8** 1 × 3 header: UART TX, RX, GND.
-- **LEDs:** PWR (+5V), HEAD (+3V3_H), LASER (+5V_L), ARMED (WD_OK), GATE (GATE_DRV), GATE_L (laser-side output), IN1-IN4.
+- **JP1** SERVICE and **JP2** T_MAX shunts, **J9** panel RESET button (2 × 1 headers, 2.54 mm).
+- **LEDs:** PWR (+5V), HEAD (+3V3_H), LASER (+5V_L), ARMED (ARM), GATE (GATE_FINAL), GATE_L (laser-side output), IN1-IN3, O₂+VALVE, HOST, PERMIT.
 - **Test points** (1.5 mm pads, labeled): 24V, 5V, 3V3, GND; CLK, SYNC, X, Y, HB, WD_OK, GATE_REQ, GATE_DRV; 3V3_H,
   GND_H; 12V_L, 5V_L, DAC, AOUT, GATE_OUT, GND_L.
 - **Chassis:** the DB-25's shell and board locks and all four mounting holes are `CHASSIS` (the box, through metal

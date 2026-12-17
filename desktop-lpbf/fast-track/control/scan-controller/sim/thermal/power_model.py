@@ -3,9 +3,9 @@
 Every number here is an ESTIMATE built from data-sheet typical values (supply currents, module efficiencies,
 regulator ground currents) and the board's loads in ../../design/spec.md. Two cases:
 
-- typical: scanning, 24.0 V in, all four status inputs on, the gate on half the time, DAC at mid-scale,
+- typical: scanning, 24.0 V in, the three 24 V status inputs on and the 3.3 V heartbeat toggling, the gate on half the time, DAC at mid-scale,
   the head's RS-422 receivers terminated in 120 ohm, no Ethernet module;
-- max: 28.8 V on the status inputs (24 V + 20 %), the gate on all the time, DAC at full scale, 100 ohm terminations,
+- max: 28.8 V on the three 24 V status inputs (24 V + 20 %), a 5 V heartbeat, the gate on all the time, DAC at full scale, 100 ohm terminations,
   the W5500 module fitted, the modules at the low end of their efficiency.
 
     python3 power_model.py      # prints the table, writes out/power.json
@@ -122,15 +122,22 @@ def model(case="typical"):
     put("F1", 0.12 * i_in ** 2, "fuse")
 
     # ---- FIELD: the status inputs --------------------------------------------------------------------------------------
+    # IN1-IN3: 24 V signals through 4.7 k + a green LED; IN4: the host's 3.3-5 V heartbeat through 470 ohm, no LED,
+    # toggling (on half the time)
     vf = 28.8 if mx else 24.0
     i_f = (vf - 1.2 - 2.0) / 4700
-    for k in (1, 2, 3, 4):
+    for k in (1, 2, 3):
         put(f"R4{k}", i_f ** 2 * 4700, f"4.7 k 1206 at {vf:.1f} V, {i_f * 1e3:.1f} mA")
         put(f"D4{k}", 2.0 * i_f, "input LED")
         put(f"U4{k}", 1.2 * i_f + 3.3 * 0.00033 * 0.2, "EL357N LED + transistor")
+    vh = 5.0 if mx else 3.3
+    i_h = (vh - 1.2) / 470
+    put("R44", 0.5 * i_h ** 2 * 470, f"470 ohm 1206, heartbeat at {vh:.1f} V, {i_h * 1e3:.1f} mA half the time")
+    put("U44", 0.5 * 1.2 * i_h + 3.3 * 0.00033 * 0.2, "EL357N LED + transistor (heartbeat)")
     total = sum(P.values())
     rails = dict(v5h=v5h, i_ps1=i_ps1, v12l=v12, i12=i12, i5vl=i5vl, i3v3h=i3v3h, i3v3=i3v3, p5_W=p5, i5_A=i5,
-                 i_in_A=i_in, buck_loss_W=loss_b, field_W=sum(P[f"R4{k}"] + P[f"D4{k}"] + P[f"U4{k}"] for k in (1, 2, 3, 4)))
+                 i_in_A=i_in, buck_loss_W=loss_b,
+                 field_W=sum(v for k, v in P.items() if k[:2] in ("R4", "D4", "U4") and len(k) == 3))
     return dict(case=case, total_W=total, parts_W=P, notes=note, rails=rails,
                 label="estimate (load model from data-sheet typical values)")
 

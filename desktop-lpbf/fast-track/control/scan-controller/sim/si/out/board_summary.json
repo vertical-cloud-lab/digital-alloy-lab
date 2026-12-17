@@ -1,0 +1,42 @@
+{
+ "board": "scan-controller.kicad_pcb",
+ "n_tracks": 1115,
+ "n_arcs": 0,
+ "n_vias": 343,
+ "n_pads": 780,
+ "n_zone_layers": 16,
+ "track_length_mm": 4826.5,
+ "copper_fraction_by_domain": {
+  "LOGIC": {
+   "F.Cu": 0.888,
+   "In1.Cu": 0.957,
+   "In2.Cu": 0.859,
+   "B.Cu": 0.907
+  },
+  "HEAD": {
+   "F.Cu": 0.899,
+   "In1.Cu": 0.947,
+   "In2.Cu": 0.873,
+   "B.Cu": 0.939
+  },
+  "LASER": {
+   "F.Cu": 0.834,
+   "In1.Cu": 0.92,
+   "In2.Cu": 0.872,
+   "B.Cu": 0.914
+  },
+  "FIELD": {
+   "F.Cu": 0.936,
+   "In1.Cu": 0.966,
+   "In2.Cu": 0.916,
+   "B.Cu": 0.966
+  }
+ },
+ "copper_fraction_board": {
+  "F.Cu": 0.839,
+  "In1.Cu": 0.899,
+  "In2.Cu": 0.821,
+  "B.Cu": 0.869
+ },
+ "label": "measured from the routed board (pcbnew), rasterized at 0.0625 mm"
+}

@@ -61,25 +61,26 @@ Co out gndo 15p
 # UCC27517 single-channel gate driver (TI SLUSB59): OUT = IN+ AND NOT IN-; input thresholds 2.2 V high, 1.2 V low
 # (TTL, independent of VDD), hysteresis 1 V; tD1/tD2 13 ns typ, 23 ns max at 12 V; rise 8 ns, fall 7 ns (1.8 nF);
 # UVLO 4.2 V rising, 3.9 V falling; output held low below UVLO; IN+ has a pull-down and IN- a pull-up inside.
+# (The ground pin is called vss: ngspice treats a node named gnd as global ground, even inside a subcircuit.)
 UCC = """
-.subckt ucc vdd gnd inp inn out params: td=13n
-Rpd inp gnd 200k
+.subckt ucc vdd vss inp inn out params: td=13n
+Rpd inp vss 200k
 Rpu inn vdd 200k
-Bhp hp 0 V = V(inp,gnd) > 2.2 ? 1 : (V(inp,gnd) < 1.2 ? 0 : V(hpm))
+Bhp hp 0 V = V(inp,vss) > 2.2 ? 1 : (V(inp,vss) < 1.2 ? 0 : V(hpm))
 Rhp hp hpm 1k
 Chp hpm 0 1p IC=0
-Bhn hn 0 V = V(inn,gnd) > 2.2 ? 1 : (V(inn,gnd) < 1.2 ? 0 : V(hnm))
+Bhn hn 0 V = V(inn,vss) > 2.2 ? 1 : (V(inn,vss) < 1.2 ? 0 : V(hnm))
 Rhn hn hnm 1k
 Chn hnm 0 1p IC=1
-Buv uv 0 V = V(vdd,gnd) > 4.2 ? 1 : (V(vdd,gnd) < 3.9 ? 0 : V(uvm))
+Buv uv 0 V = V(vdd,vss) > 4.2 ? 1 : (V(vdd,vss) < 3.9 ? 0 : V(uvm))
 Ruv uv uvm 1k
 Cuv uvm 0 1p IC=0
 Blg lg 0 V = (V(uvm) > 0.5 && V(hpm) > 0.5 && V(hnm) < 0.5) ? 1 : 0
 Tl lg 0 lgd 0 Z0=50 TD={td}
 Rtl lgd 0 50
-Bo oi gnd V = V(lgd) > 0.5 ? V(vdd,gnd) : 0
+Bo oi vss V = V(lgd) > 0.5 ? V(vdd,vss) : 0
 Ro oi oo 2
-Co oo gnd 10p
+Co oo vss 10p
 Ro2 oo out 0.5
 .ends
 """
@@ -101,4 +102,5 @@ def nmos_params(corner="typ"):
 def nmos_inst(name, d, g, s, corner="typ"):
     p = nmos_params(corner)
     return (f"M{name} {d} {g} {s} {s} n7002_{name}\n.model n7002_{name} nmos level=1 vto={p['vto']} kp={p['kp']:.4f}\n"
-            f"C{name}gs {g} {s} 30p\nC{name}gd {g} {d} 5p\n")
+            f"C{name}gs {g} {s} 30p\nC{name}gd {g} {d} 5p\n"
+            f"D{name}b {s} {d} dbody_{name}\n.model dbody_{name} d is=1e-12 n=1.5\n")

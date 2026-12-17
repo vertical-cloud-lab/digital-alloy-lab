@@ -5,11 +5,15 @@ Logic side (3.3 V): U10 74LVC1G123 frame watchdog (B = XY_SYNC, one rising edge 
 U11 AND -> ARM; U13 AND (GATE_REQ, ARM) -> GATE_DRV. GATE_DRV and ARM each light a 6N137's LED through 150 ohm.
 Laser side: U20 (gate opto) output with 1 k pull-up to +5V_L = /GATE -> UCC27517 IN-; U21 (arm opto) output with 1 k
 pull-up = /ARM -> Q2 2N7002 (10 k pull-up) -> ARM_L -> UCC27517 IN+. UCC27517 at 12 V -> 100 ohm -> the laser's
-MODULATION input (model: an opto LED, 1.2 V + 1.5 kohm, ~6.8 mA at 12 V, estimate from "5-24 V, 6 mA sink") with
-470 pF of BNC cable and the board's 10 k pull-down.
+MODULATION input (model, estimate: an opto LED, 1.2 V + 1.5 kohm, ~6.8 mA at 12 V, from "5-24 V, 6 mA sink") with
+470 pF of cable (estimate) and the board's 10 k pull-down.
+
+K factor of the 74LVC1G123 at VCC = 3.3 V, read from the data-sheet plots (REXT = 10 k): Nexperia 74LVC1G123 rev. 8
+Fig. 14: K = 1.06 at 1000 pF, 1.00 at 0.1 uF; TI SCES586E Fig. 5-6: K = 1.12 at 1000 pF, 0.98 at 0.1 uF. Maximum
+tw is typ + 10 % at 0.01 uF (both makers) and + 5 % (Nexperia) / + 10 % (TI) at 0.1 uF; no minimum is given.
 
 Cases: normal gate edges; frames stop (PIO underrun: SYNC stalls high, or low) with GATE_REQ stuck high; a firmware
-hang with frames still running (heartbeat stalls); logic-side power-up; each at typical and worst-case corners.
+hang with frames still running (heartbeat stalls high, or low); logic-side and laser-side power-up.
 """
 from __future__ import annotations
 
@@ -22,90 +26,87 @@ VCC = 3.3
 F_PERIOD = 10e-6          # XY2-100 frame (20 bits at 2 MHz)
 HB_HALF = 1e-3            # firmware toggles WD_HB every 1 ms
 
+# (Rext, Cext, K) corners. Frame watchdog: K 1.06 typ (Nexperia Fig. 14), 0.95-1.17 (estimate: -10 %, +10 % as the
+# data sheets' tw max at 0.01 uF; TI's typical 1.12 falls inside); R 1 %; C0G 5 %.
+# Heartbeat watchdog: K 1.00 typ, 0.90-1.10 (estimate); R 1 %; X7R 10 % plus temperature (0-60 C, about +/-5 %) and
+# DC bias at 3.3 V (about -10 %): -25 % / +10 % (estimate).
+FR = dict(short=(30.1e3 * 0.99, 1.0e-9 * 0.95, 0.95), typ=(30.1e3, 1.0e-9, 1.06),
+          long=(30.1e3 * 1.01, 1.0e-9 * 1.05, 1.17))
+HB = dict(short=(49.9e3 * 0.99, 100e-9 * 0.75, 0.90), typ=(49.9e3, 100e-9, 1.00),
+          long=(49.9e3 * 1.01, 100e-9 * 1.10, 1.10))
+# propagation-delay corners: 6N137 (Everlight: 35-40 ns typ, 75 ns max; 20 ns 'fast' is an estimate), UCC27517
+# (13 typ, 23 max; 4 ns min from the data sheet), 74LVC1G08 (1-4 ns at 3.3 V), 2N7002 (typ / worst threshold)
+DLY = dict(short=(20e-9, 4e-9, 1e-9, "typ"), typ=(40e-9, 13e-9, 3e-9, "typ"), long=(75e-9, 23e-9, 4e-9, "worst"))
 
-def corners():
-    """tw corners for both one-shots: K (TI Fig. 5-6 ~1.2 at 1 nF, ~1.0 at 100 nF; +/-10 % estimate), R 1 %,
-    C 5 % (C0G, frame) or -20/+10 % (X7R 10 % plus temperature and DC bias at 3.3 V, estimate, heartbeat)."""
-    fr = dict(typ=(30.1e3, 1.0e-9, 1.20), short=(30.1e3 * 0.99, 1.0e-9 * 0.95, 1.08),
-              long=(30.1e3 * 1.01, 1.0e-9 * 1.05, 1.32))
-    hb = dict(typ=(49.9e3, 100e-9, 1.00), short=(49.9e3 * 0.99, 100e-9 * 0.80, 0.90),
-              long=(49.9e3 * 1.01, 100e-9 * 1.10, 1.10))
-    return fr, hb
 
-
-def deck(name, fr, hb, *, t_stop_sync=None, sync_stuck="low", t_stop_hb=None, hb_stuck="low", gate="on",
-         tstop=150e-6, opto_td=40e-9, ucc_td=13e-9, and_td=3e-9, q_corner="typ", power_up=False, tmax="20n"):
-    """Write one deck. gate: 'on' = GATE_REQ held high from 2 us; 'pulses' = 20 us on / 20 us off."""
-    lines = [f"* gate and watchdogs: {name}", M.MONO, M.AND2, M.OPTO, M.UCC]
-    # supplies
-    if power_up:
-        lines += ["VCC vcc 0 PWL(0 0 1m 3.3)"]                      # logic rail ramps 0 -> 3.3 V in 1 ms
-    else:
-        lines += ["VCC vcc 0 3.3"]
-    lines += ["V5L v5l gl 5", "V12L v12l gl 12", "RGL gl 0 1G"]    # laser side, floating on 1 Gohm
-    # power-on clear for both one-shots (10 k, 100 nF)
-    lines += ["RCLR vcc clr 10k", "CCLR clr 0 100n IC=0"]
-    # XY2-100 SYNC: high for bits 0-18 (9.5 us), low for bit 19 (0.5 us); starts at 1 us
-    nfr = int(tstop / F_PERIOD) + 2
+def sync_pwl(t_start, t_end, t_stall=None, stall="low"):
+    """XY2-100 SYNC: rises at the start of each frame (bit 0), high for bits 0-18 (9.5 us), low for bit 19.
+    A PIO stall after t_stall leaves it low (stalled between frames) or high (stalled inside a frame)."""
     pts = [(0.0, 0.0)]
-    t0 = 1e-6
-    for i in range(nfr):
-        ts = t0 + i * F_PERIOD
-        if t_stop_sync is not None and ts > t_stop_sync:
-            if sync_stuck == "high":
-                pts += [(ts + 1e-9, 0.0), (ts + 2e-9, VCC)]  # one last rise that never falls? no: stall high
-                pts = pts[:-2]
-                pts += [(ts - 0.5e-6, 0.0), (ts - 0.5e-6 + 1e-9, 0.0)]
+    ts = t_start
+    while ts < t_end:
+        if t_stall is not None and ts > t_stall:
             break
-        pts += [(ts, 0.0), (ts + 1e-9, VCC), (ts + 9.5e-6, VCC), (ts + 9.5e-6 + 1e-9, 0.0)]
-    if t_stop_sync is not None and sync_stuck == "high":
-        # SYNC stays high from the start of the next frame's bit 0 onward, with no further rising edge... the PIO
-        # stalls mid-frame: hold whatever level the last bit left (high during bits 0-18)
-        last = max(p for p in range(len(pts)) if pts[p][1] == VCC)
-        pts = pts[:last + 1]
-    pts = sorted(set(pts))
-    lines.append("VSYNC sync 0 PWL(" + " ".join(f"{t:.6e} {v:.3f}" for t, v in pts) + ")")
-    # heartbeat: toggles every 1 ms from 0.5 ms
-    hpts = [(0.0, 0.0)]
-    nhb = int(tstop / HB_HALF) + 2
-    lvl = 0.0
-    for i in range(nhb):
-        th = 0.5e-3 + i * HB_HALF
-        if t_stop_hb is not None and th > t_stop_hb:
+        pts += [(ts, 0.0), (ts + 2e-9, VCC)]
+        if t_stall is not None and stall == "high" and ts + F_PERIOD > t_stall:
             break
-        hpts += [(th, lvl), (th + 1e-9, VCC - lvl)]
-        lvl = VCC - lvl
-    if t_stop_hb is not None and hb_stuck == "high" and hpts[-1][1] < 1:
-        th = hpts[-1][0] + HB_HALF
-        hpts += [(th, 0.0), (th + 1e-9, VCC)]
-    if t_stop_hb is None:
-        pass
-    lines.append("VHB hb 0 PWL(" + " ".join(f"{t:.6e} {v:.3f}" for t, v in hpts) + ")")
-    # before the firmware starts (power-up case), the heartbeat and SYNC are idle low; the first HB edge is at 0.5 ms
-    # GATE_REQ
-    if gate == "on":
-        lines.append("VGREQ greq 0 PWL(0 0 2u 0 2.001u 3.3)")
-    elif gate == "pulses":
-        lines.append("VGREQ greq 0 PULSE(0 3.3 20u 1n 1n 20u 40u)")
-    else:
-        lines.append("VGREQ greq 0 0")
+        pts += [(ts + 9.5e-6, VCC), (ts + 9.5e-6 + 2e-9, 0.0)]
+        ts += F_PERIOD
+    return pts
+
+
+def hb_pwl(t_start, t_end, t_stall=None, stall="low"):
+    """WD_HB toggled every 1 ms; after t_stall it stops at the requested level."""
+    pts = [(0.0, 0.0)]
+    lvl, th = 0.0, t_start
+    while th < t_end:
+        if t_stall is not None and th > t_stall:
+            break
+        new = VCC - lvl
+        pts += [(th, lvl), (th + 2e-9, new)]
+        lvl, th = new, th + HB_HALF
+    if t_stall is not None:
+        want = VCC if stall == "high" else 0.0
+        if lvl != want:
+            pts += [(th, lvl), (th + 2e-9, want)]
+    return pts
+
+
+def pwl(name, node, pts):
+    body = " ".join(f"{t:.9e} {v:.3f}" for t, v in pts)
+    return f"{name} {node} 0 PWL({body})"
+
+
+def deck(name, fr, hb, dly, *, sync, hbp, greq, tstop, vcc="VCC vcc 0 3.3", laser="V12L v12l gl 12", tmax="20n"):
+    otd, utd, atd, qc = dly
     rf, cf, kf = fr
     rh, ch, kh = hb
-    lines += [f"XU10 sync clr syncok vcc mono rext={rf:.5g} cext={cf:.5g} k={kf:.4g} tdis=30n",
-              f"XU12 hb clr hbok vcc mono rext={rh:.5g} cext={ch:.5g} k={kh:.4g} tdis=500n",
-              f"XU11 syncok hbok arm vcc and2 td={and_td:.3g}",
-              f"XU13 greq arm gdrv vcc and2 td={and_td:.3g}",
-              "R20 gdrv a20 150", f"XU20 a20 0 ngate gl opto td={opto_td:.3g}",
-              "R21 arm a21 150", f"XU21 a21 0 narm gl opto td={opto_td:.3g}",
-              "R20p v5l ngate 1k", "R21p v5l narm 1k",
-              "R2p v5l arml 10k", M.nmos_inst("Q2", "arml", "narm", "gl", q_corner),
-              f"XU27 v12l gl arml ngate gout ucc td={ucc_td:.3g}",
-              "R13 gout gpin 100", "R13pd gpin gl 10k", "Ccab gpin gl 470p",
-              "Dlas gpin las dlas", ".model dlas d is=1e-18 n=1.6", "Rlas las gl 1.5k"]
-    lines.append(".options method=gear reltol=1e-4 abstol=1e-10")
-    lines.append(C.ctrl(f"tran 1n {tstop:.6e} 0 {tmax} uic\n"
+    lines = [f"* gate and watchdogs: {name} (issue 551, sim 3; generated by gate.py)",
+             M.MONO, M.AND2, M.OPTO, M.UCC,
+             vcc, laser,
+             # +5V_L from a 78L05 (behavioral: follows 12 V minus 1.7 V dropout up to 5 V)
+             "B5L v5l gl V = min(5, max(0, V(v12l,gl) - 1.7))",
+             # GND_L tied to node 0: the optocouplers are the only link between the domains, so this changes
+             # nothing (a 1 Gohm float made the time step collapse)
+             "VGL gl 0 0",
+             "RCLR vcc clr 10k", "CCLR clr 0 100n",            # power-on clear for both one-shots
+             pwl("VSYNC", "sync", sync), pwl("VHB", "hb", hbp), greq,
+             "RGRQ greq 0 100k", "RHBP hb 0 100k",             # the board's 100 k pull-downs
+             f"XU10 sync clr syncok vcc mono rext={rf:.6g} cext={cf:.6g} k={kf:.4g} tdis=30n",
+             f"XU12 hb clr hbok vcc mono rext={rh:.6g} cext={ch:.6g} k={kh:.4g} tdis=500n",
+             f"XU11 syncok hbok arm vcc and2 td={atd:.3g}",
+             f"XU13 greq arm gdrv vcc and2 td={atd:.3g}",
+             "R20 gdrv a20 150", f"XU20 a20 0 ngate gl opto td={otd:.3g}",
+             "R21 arm a21 150", f"XU21 a21 0 narm gl opto td={otd:.3g}",
+             "R20p v5l ngate 1k", "R21p v5l narm 1k",
+             "R2p v5l arml 10k", M.nmos_inst("Q2", "arml", "narm", "gl", qc),
+             f"XU27 v12l gl arml ngate gout ucc td={utd:.3g}",
+             "R13 gout gpin 100", "R13pd gpin gl 10k", "Ccab gpin gl 470p",
+             "Dlas gpin las dlas", ".model dlas d is=1e-18 n=1.6", "Rlas las gl 1.5k",
+             ".options method=gear reltol=1e-4 abstol=1e-10 vntol=1e-5"]
+    lines.append(C.ctrl(f"tran 1n {tstop:.6e} 0 {tmax}\n"
                         f"wrdata out/{name}.txt v(sync) v(hb) v(greq) v(syncok) v(hbok) v(arm) v(gdrv) "
-                        f"v(ngate,gl) v(narm,gl) v(arml,gl) v(gpin,gl) v(clr) v(vcc)"))
+                        f"v(ngate,gl) v(narm,gl) v(arml,gl) v(gpin,gl) v(vcc) v(v12l,gl)"))
     return "\n".join(lines)
 
 
@@ -122,169 +123,225 @@ def crossing(t, v, level, direction, after=0.0):
     return float(tt[k] + (tt[k + 1] - tt[k]) * (vv[k] - level) / (vv[k] - vv[k + 1]))
 
 
-def last_rise_before(t, v, tlim, level=1.65):
-    k = np.where((v[:-1] < level) & (v[1:] >= level) & (t[1:] <= tlim))[0]
+def last_rise(t, v, level=1.65):
+    k = np.where((v[:-1] < level) & (v[1:] >= level))[0]
     return float(t[k[-1] + 1]) if len(k) else None
 
 
 def main():
-    fr, hb = corners()
-    res = {}
-    runs = []
-    # 1. normal gate edges (typ, and max opto/driver delays)
-    for corner, (otd, utd, atd) in dict(typ=(40e-9, 13e-9, 3e-9), max=(75e-9, 23e-9, 4e-9)).items():
+    res, keep = {}, {}
+    # 1. normal gate edges: GATE_REQ 20 us on / 20 us off, frames and heartbeat running
+    for corner in ("typ", "long"):
         nm = f"gate_edges_{corner}"
-        C.run(nm, deck(nm, fr["typ"], hb["typ"], gate="pulses", tstop=130e-6, opto_td=otd, ucc_td=utd, and_td=atd,
-                       tmax="2n"))
+        C.run(nm, deck(nm, FR["typ"], HB["typ"], DLY[corner], sync=sync_pwl(1e-6, 135e-6),
+                       hbp=hb_pwl(0.5e-6, 135e-6), greq="VGREQ greq 0 PULSE(0 3.3 20u 2n 2n 20u 40u)",
+                       tstop=130e-6, tmax="2n"))
         d = C.read_wrdata(f"{nm}.txt")
         t = d["time"]
         ons, offs = [], []
         for k in range(3):
             tr = 20e-6 + k * 40e-6
-            t_req_on = crossing(t, d["v(greq)"], 1.65, +1, tr - 1e-6)
-            t_out_on = crossing(t, d["v(gpin,gl)"], 6.0, +1, tr - 1e-6)
-            t_req_off = crossing(t, d["v(greq)"], 1.65, -1, tr + 1e-6)
-            t_out_off = crossing(t, d["v(gpin,gl)"], 6.0, -1, tr + 1e-6)
-            if None not in (t_req_on, t_out_on, t_req_off, t_out_off):
-                ons.append(t_out_on - t_req_on)
-                offs.append(t_out_off - t_req_off)
-        v_on = float(np.max(d["v(gpin,gl)"]))
-        res[nm] = dict(on_delay_ns=round(np.mean(ons) * 1e9, 1), off_delay_ns=round(np.mean(offs) * 1e9, 1),
-                       on_minus_off_ns=round((np.mean(ons) - np.mean(offs)) * 1e9, 1), gate_high_V=round(v_on, 2))
-        runs.append((nm, d))
-        print(nm, res[nm])
-    # 2. frames stop (SYNC stalls low or high) with GATE_REQ stuck high, at the corners
-    for stuck in ("low", "high"):
+            a = crossing(t, d["v(greq)"], 1.65, +1, tr - 1e-6)
+            b = crossing(t, d["v(gpin,gl)"], 6.0, +1, tr - 1e-6)
+            c = crossing(t, d["v(greq)"], 1.65, -1, tr + 1e-6)
+            e = crossing(t, d["v(gpin,gl)"], 6.0, -1, tr + 1e-6)
+            ons.append(b - a)
+            offs.append(e - c)
+        res[nm] = dict(on_delay_ns=round(float(np.mean(ons)) * 1e9, 1),
+                       off_delay_ns=round(float(np.mean(offs)) * 1e9, 1),
+                       pulse_width_change_ns=round(float(np.mean(offs) - np.mean(ons)) * 1e9, 1),
+                       gate_high_at_laser_V=round(float(np.max(d["v(gpin,gl)"])), 2),
+                       label="simulated; delays to 6 V (half of 12 V) at the laser input")
+        keep[nm] = d
+        print(nm, res[nm], flush=True)
+    # 2. frames stop with GATE_REQ stuck high (firmware still requesting the laser)
+    for stall in ("low", "high"):
         for corner in ("short", "typ", "long"):
-            otd, utd = (75e-9, 23e-9) if corner == "long" else ((40e-9, 13e-9) if corner == "typ" else (20e-9, 4e-9))
-            nm = f"gate_sync_stop_{stuck}_{corner}"
-            C.run(nm, deck(nm, fr[corner], hb["typ"], t_stop_sync=60e-6, sync_stuck=stuck, gate="on", tstop=130e-6,
-                           opto_td=otd, ucc_td=utd, tmax="5n"))
+            nm = f"gate_sync_stop_{stall}_{corner}"
+            C.run(nm, deck(nm, FR[corner], HB["typ"], DLY[corner],
+                           sync=sync_pwl(1e-6, 150e-6, t_stall=60e-6, stall=stall),
+                           hbp=hb_pwl(0.5e-6, 150e-6), greq="VGREQ greq 0 PWL(0 0 2u 0 2.002u 3.3)",
+                           tstop=120e-6, tmax="5n"))
             d = C.read_wrdata(f"{nm}.txt")
             t = d["time"]
-            t_last = last_rise_before(t, d["v(sync)"], 200e-6)
-            t_off = crossing(t, d["v(gpin,gl)"], 1.0, -1, 20e-6)
-            t_syncok = crossing(t, d["v(syncok)"], 1.65, -1, 20e-6)
-            r, c, k = fr[corner]
-            res[nm] = dict(tw_model_us=round(k * r * c * 1e6, 2),
-                           last_sync_edge_us=round(t_last * 1e6, 3),
-                           syncok_low_after_last_edge_us=round((t_syncok - t_last) * 1e6, 3),
-                           gate_below_1V_after_last_edge_us=round((t_off - t_last) * 1e6, 3),
-                           gate_below_1V_after_syncok_ns=round((t_off - t_syncok) * 1e9, 1))
-            runs.append((nm, d))
-            print(nm, res[nm])
-    # 3. firmware hang: heartbeat stops (low or high), frames keep running
-    for stuck in ("low", "high"):
+            t_last = last_rise(t, d["v(sync)"])
+            t_ok = crossing(t, d["v(syncok)"], 1.65, -1, t_last)
+            t_off = crossing(t, d["v(gpin,gl)"], 1.0, -1, t_last)
+            r, c, k = FR[corner]
+            res[nm] = dict(tw_K_R_C_us=round(k * r * c * 1e6, 2),
+                           syncok_low_after_last_sync_edge_us=round((t_ok - t_last) * 1e6, 3),
+                           gate_below_1V_after_last_sync_edge_us=round((t_off - t_last) * 1e6, 3),
+                           opto_and_driver_delay_ns=round((t_off - t_ok) * 1e9, 1),
+                           label="simulated")
+            keep[nm] = d
+            print(nm, res[nm], flush=True)
+    # 3. firmware hang with the frames still running: the heartbeat stalls (high or low) after 3 ms
+    for stall in ("low", "high"):
         for corner in ("short", "typ", "long"):
-            nm = f"gate_hb_stop_{stuck}_{corner}"
-            C.run(nm, deck(nm, fr["typ"], hb[corner], t_stop_hb=3.0e-3, hb_stuck=stuck, gate="on", tstop=11e-3,
-                           tmax="200n"))
+            nm = f"gate_hb_stop_{stall}_{corner}"
+            C.run(nm, deck(nm, FR["typ"], HB[corner], DLY[corner], sync=sync_pwl(1e-6, 10.5e-3),
+                           hbp=hb_pwl(0.5e-6, 10.5e-3, t_stall=3.0e-3, stall=stall),
+                           greq="VGREQ greq 0 PWL(0 0 2u 0 2.002u 3.3)", tstop=10e-3, tmax="200n"))
             d = C.read_wrdata(f"{nm}.txt")
             t = d["time"]
-            t_last = last_rise_before(t, d["v(hb)"], 20e-3)
-            t_off = crossing(t, d["v(gpin,gl)"], 1.0, -1, 1e-3)
-            r, c, k = hb[corner]
-            res[nm] = dict(tw_model_ms=round(k * r * c * 1e3, 3), last_hb_edge_ms=round(t_last * 1e3, 3),
-                           gate_below_1V_after_last_edge_ms=round((t_off - t_last) * 1e3, 3) if t_off else None,
-                           frames_running=True)
-            runs.append((nm, d))
-            print(nm, res[nm])
+            t_last = last_rise(t, d["v(hb)"])
+            t_off = crossing(t, d["v(gpin,gl)"], 1.0, -1, t_last)
+            r, c, k = HB[corner]
+            res[nm] = dict(tw_K_R_C_ms=round(k * r * c * 1e3, 3),
+                           last_heartbeat_edge_ms=round(t_last * 1e3, 4),
+                           gate_below_1V_after_last_heartbeat_edge_ms=round((t_off - t_last) * 1e3, 3),
+                           gate_on_before_hang=bool(np.max(d["v(gpin,gl)"][t < 2.9e-3]) > 10.0),
+                           label="simulated; frames keep running")
+            keep[nm] = {k_: v[::5] for k_, v in d.items()}        # thinned copy for plotting
+            print(nm, res[nm], flush=True)
             (C.OUT / f"{nm}.txt").unlink()
-    # 4. logic-side power-up: 3.3 V ramps in 1 ms; GATE_REQ held high by a fault (worst case); SYNC and HB idle
-    nm = "gate_power_up"
-    C.run(nm, deck(nm, fr["typ"], hb["typ"], gate="on", tstop=3e-3, t_stop_sync=0.0, sync_stuck="low",
-                   t_stop_hb=0.0, hb_stuck="low", power_up=True, tmax="200n"))
+    # 4a. logic-side power-up: 3.3 V ramps over 1 ms, GATE_REQ high from the start (fault), firmware starts the
+    # frames and the heartbeat at 2 ms; laser side already on
+    nm = "gate_power_up_logic"
+    C.run(nm, deck(nm, FR["typ"], HB["typ"], DLY["typ"], sync=sync_pwl(2.0e-3, 2.3e-3), hbp=hb_pwl(2.0e-3, 2.3e-3),
+                   greq="BGREQ greq 0 V = V(vcc)", vcc="VCC vcc 0 PWL(0 0 1m 3.3)", tstop=2.2e-3, tmax="200n"))
     d = C.read_wrdata(f"{nm}.txt")
-    res[nm] = dict(gate_max_V=round(float(np.max(d["v(gpin,gl)"])), 3), arm_max_V=round(float(np.max(d["v(arm)"])), 3),
-                   note="SYNC and the heartbeat idle (firmware not started): ARM and the gate stay low")
-    runs.append((nm, d))
-    print(nm, res[nm])
-    # Monte Carlo on tw (analytic: tw = K R C) + delays
+    t = d["time"]
+    pre = t < 2.0e-3
+    t_on = crossing(t, d["v(gpin,gl)"], 6.0, +1, 1.9e-3)
+    res[nm] = dict(gate_max_before_firmware_V=round(float(np.max(d["v(gpin,gl)"][pre])), 4),
+                   arm_max_before_firmware_V=round(float(np.max(d["v(arm)"][pre])), 4),
+                   gate_on_after_first_edges_us=round((t_on - 2.0e-3) * 1e6, 3) if t_on else None,
+                   label="simulated")
+    keep[nm] = d
+    print(nm, res[nm], flush=True)
+    # 4b. laser-side power-up with the logic side unpowered: 12 V ramps over 2 ms
+    nm = "gate_power_up_laser"
+    C.run(nm, deck(nm, FR["typ"], HB["typ"], DLY["typ"], sync=[(0.0, 0.0), (1e-3, 0.0)],
+                   hbp=[(0.0, 0.0), (1e-3, 0.0)], greq="VGREQ greq 0 0", vcc="VCC vcc 0 0",
+                   laser="V12L v12l gl PWL(0 0 2m 12)", tstop=3e-3, tmax="1u"))
+    d = C.read_wrdata(f"{nm}.txt")
+    res[nm] = dict(gate_max_V=round(float(np.max(d["v(gpin,gl)"])), 4), label="simulated")
+    print(nm, res[nm], flush=True)
+    # 5. Monte Carlo on tw = K R C plus the chain's delays (uniform over the corner ranges above)
     rng = np.random.default_rng(551)
-    n = 20000
-    kf = rng.uniform(1.08, 1.32, n)
-    rf = 30.1e3 * (1 + rng.uniform(-0.01, 0.01, n))
-    cf = 1.0e-9 * (1 + rng.uniform(-0.05, 0.05, n))
-    dly = rng.uniform(20e-9, 75e-9, n) + rng.uniform(4e-9, 23e-9, n) + rng.uniform(1e-9, 4e-9, n) * 2 + 20e-9
-    twf = kf * rf * cf + dly
-    kh = rng.uniform(0.90, 1.10, n)
-    rh = 49.9e3 * (1 + rng.uniform(-0.01, 0.01, n))
-    chh = 100e-9 * (1 + rng.uniform(-0.20, 0.10, n))
-    twh = kh * rh * chh
-    mc = dict(n=n, frame_tw_us=dict(min=round(twf.min() * 1e6, 2), p50=round(np.median(twf) * 1e6, 2),
-                                     max=round(twf.max() * 1e6, 2)),
-              heartbeat_tw_ms=dict(min=round(twh.min() * 1e3, 3), p50=round(np.median(twh) * 1e3, 3),
-                                   max=round(twh.max() * 1e3, 3)),
-              frame_false_trip_margin=round(twf.min() / F_PERIOD, 2),
-              heartbeat_false_trip_margin=round(twh.min() / (2 * HB_HALF), 2),
-              assumptions="uniform: K 1.08-1.32 (1 nF) and 0.90-1.10 (100 nF), R +/-1 %, C +/-5 % (C0G) and "
-                          "-20/+10 % (X7R incl. temperature and DC bias), delays 6N137 20-75 ns, UCC27517 4-23 ns")
-    res["monte_carlo"] = mc
-    print(mc)
-    C.save_json("gate", dict(label="simulated (ngspice, behavioral models from the data sheets) and Monte Carlo on "
-                                   "the data-sheet tolerances", results=res))
-    plots(runs, res)
-    for nm, _ in runs:
-        p = C.OUT / f"{nm}.txt"
-        if p.exists():
-            p.unlink()
+    n = 100000
+    twf = (rng.uniform(0.95, 1.17, n) * 30.1e3 * (1 + rng.uniform(-0.01, 0.01, n))
+           * 1.0e-9 * (1 + rng.uniform(-0.05, 0.05, n)))
+    dly = (rng.uniform(20e-9, 75e-9, n) + rng.uniform(4e-9, 23e-9, n) + 2 * rng.uniform(1e-9, 4e-9, n)
+           + 60e-9)                                      # + ~60 ns pull-up and cable RC (simulated, typ)
+    gf = twf + dly
+    twh = (rng.uniform(0.90, 1.10, n) * 49.9e3 * (1 + rng.uniform(-0.01, 0.01, n))
+           * 100e-9 * (1 + rng.uniform(-0.25, 0.10, n)))
+
+    def stats(x, scale, nd):
+        return dict(min=round(float(x.min()) * scale, nd), p1=round(float(np.percentile(x, 1)) * scale, nd),
+                    median=round(float(np.median(x)) * scale, nd), p99=round(float(np.percentile(x, 99)) * scale, nd),
+                    max=round(float(x.max()) * scale, nd))
+
+    res["monte_carlo"] = dict(
+        n=n, label="Monte Carlo (uniform over the data-sheet tolerances and the estimates above)",
+        frame_gate_low_after_last_sync_edge_us=stats(gf, 1e6, 2),
+        heartbeat_tw_ms=stats(twh, 1e3, 3),
+        frame_false_trip_margin_x=round(float(twf.min() / F_PERIOD), 2),
+        heartbeat_false_trip_margin_x=round(float(twh.min() / (2 * HB_HALF)), 2))
+    print(res["monte_carlo"], flush=True)
+    C.save_json("gate", dict(label="simulated (ngspice 45, behavioral models from the data sheets) and Monte Carlo",
+                             k_factor=dict(nexperia_fig14_3v3=dict(c1nF=1.06, c100nF=1.00),
+                                           ti_fig5_6_3v3=dict(c1nF=1.12, c100nF=0.98), label="data sheet (plot)"),
+                             corners=dict(frame=FR, heartbeat=HB, delays=DLY), results=res))
+    plots(keep, res)
+    for p in C.OUT.glob("gate_*.txt"):
+        p.unlink()
     return res
 
 
-def plots(runs, res):
-    d_stop = dict(runs)["gate_sync_stop_low_long"]
-    d_edge = dict(runs)["gate_edges_max"]
+def plots(keep, res):
+    d = keep["gate_sync_stop_low_long"]
+    r = res["gate_sync_stop_low_long"]
 
     def fn_stop(st):
         fig, axes = C.figure(st, 3, 1, sharex=True)
-        t = d_stop["time"] * 1e6
-        rows = [("v(sync)", "XY2-100 SYNC (3.3 V logic)", C.SERIES[0]),
-                ("v(syncok)", "frame watchdog SYNC_OK", C.SERIES[1]),
-                ("v(gpin,gl)", "gate at the laser input (V)", C.SERIES[2])]
-        for ax, (key, lab, col) in zip(axes, rows):
+        t = d["time"] * 1e6
+        rows = [("v(sync)", "XY2-100 SYNC at U10's B input (V)"), ("v(syncok)", "SYNC_OK, U10's Q (V)"),
+                ("v(gpin,gl)", "gate at the laser's input (V)")]
+        tl = float(t[np.where((d["v(sync)"][:-1] < 1.65) & (d["v(sync)"][1:] >= 1.65))[0][-1] + 1])
+        t_off = tl + r["gate_below_1V_after_last_sync_edge_us"]
+        for ax, (key, lab) in zip(axes, rows):
             C.style_axes(ax, st)
-            ax.plot(t, d_stop[key], color=col, lw=st["lw"])
-            ax.set_ylabel(lab, rotation=0, ha="left", va="bottom", fontsize=st["label"])
-            ax.yaxis.set_label_coords(0.0, 1.02)
-        r = res["gate_sync_stop_low_long"]
-        t_last = r["last_sync_edge_us"]
-        t_off = t_last + r["gate_below_1V_after_last_edge_us"]
-        for ax in axes:
-            ax.axvline(t_last, color=C.INK2, lw=st["ref_lw"], ls=(0, (6, 4)))
+            ax.plot(t, d[key], color=C.SERIES[0], lw=st["lw"])
+            ax.set_title(lab, loc="left", fontsize=st["label"], color=C.INK2, pad=4)
+            ax.axvline(tl, color=C.INK2, lw=st["ref_lw"], ls=(0, (6, 4)))
             ax.axvline(t_off, color=C.INK2, lw=st["ref_lw"], ls=(0, (6, 4)))
-        axes[2].annotate("", xy=(t_off, 6), xytext=(t_last, 6),
+        axes[0].set_ylim(-0.4, 4.2)
+        axes[1].set_ylim(-0.4, 4.2)
+        axes[2].set_ylim(-1, 15)
+        axes[2].annotate("", xy=(t_off, 7.5), xytext=(tl, 7.5),
                          arrowprops=dict(arrowstyle="<->", color=C.INK, lw=st["ref_lw"]))
-        axes[2].text((t_last + t_off) / 2, 7.0, f"{r['gate_below_1V_after_last_edge_us']:.1f} µs (worst corner)",
-                     ha="center", va="bottom", fontsize=st["note"], color=C.INK)
+        axes[2].text(tl + 1, 9.0, f"{r['gate_below_1V_after_last_sync_edge_us']:.1f} µs from the last SYNC edge",
+                     ha="left", va="bottom", fontsize=st["note"], color=C.INK)
         axes[2].set_xlabel("time (µs)")
-        axes[2].set_ylim(-1, 14.5)
-        axes[0].set_xlim(30, 120)
-        C.title(fig, st, "Frames stop: the gate drops in ~42 µs (simulated, worst-case corner)",
-                "GATE_REQ held high (hung firmware); the PIO stalls at 60 µs; K, R, C at their long limits, "
-                "slowest optocoupler and driver")
-        fig.subplots_adjust(left=0.07, right=0.98, bottom=0.10, top=0.82, hspace=0.55)
+        axes[2].set_xlim(20, t[-1])
+        C.title(fig, st, f"Frames stop: the gate drops {r['gate_below_1V_after_last_sync_edge_us']:.0f} µs after "
+                         "the last SYNC edge (simulated, slowest corner)",
+                "GATE_REQ stuck high; SYNC stalls low at 60 µs; K, R and C at their long limits; slowest opto, driver")
+        fig.subplots_adjust(left=0.07, right=0.98, bottom=0.11 if st["tick"] < 20 else 0.12, top=0.80,
+                            hspace=0.6 if st["tick"] < 20 else 0.75)
         return fig
 
+    de = keep["gate_edges_long"]
+    re_ = res["gate_edges_long"]
+
     def fn_edges(st):
-        fig, ax = C.figure(st)
-        C.style_axes(ax, st)
-        t = d_edge["time"] * 1e6
-        m = (t > 59.85) & (t < 60.35)
-        ax.plot((t[m] - 60) * 1e3, d_edge["v(greq)"][m], color=C.SERIES[0], lw=st["lw"], label="GATE_REQ (Pico, 3.3 V)")
-        ax.plot((t[m] - 60) * 1e3, d_edge["v(gpin,gl)"][m], color=C.SERIES[1], lw=st["lw"],
-                label="gate at the laser (12 V)")
-        ax.set_xlabel("time from GATE_REQ falling (ns)")
-        ax.set_ylabel("V")
-        ax.legend(fontsize=st["legend"], frameon=False, loc="center right")
-        r = res["gate_edges_max"]
-        C.title(fig, st, f"Gate off delay {r['off_delay_ns']:.0f} ns, on delay {r['on_delay_ns']:.0f} ns "
+        fig, axes = C.figure(st, 1, 2, sharey=True)
+        t = de["time"] * 1e9
+        for ax, (t0, lab) in zip(axes, ((60e3, "GATE_REQ rises at 0"), (80e3, "GATE_REQ falls at 0"))):
+            C.style_axes(ax, st)
+            m = (t > t0 - 50) & (t < t0 + 250)
+            ax.plot(t[m] - t0, de["v(greq)"][m], color=C.SERIES[0], lw=st["lw"], label="GATE_REQ from the Pico (V)")
+            ax.plot(t[m] - t0, de["v(gpin,gl)"][m], color=C.SERIES[1], lw=st["lw"], label="gate at the laser (V)")
+            ax.set_title(lab, loc="left", fontsize=st["label"], color=C.INK2)
+            ax.set_xlabel("time (ns)")
+        axes[0].legend(fontsize=st["legend"], frameon=False, loc="center right")
+        C.title(fig, st, f"Gate on in {re_['on_delay_ns']:.0f} ns, off in {re_['off_delay_ns']:.0f} ns "
                          "(simulated, slowest parts)",
-                "AND gate, 6N137 optocoupler (75 ns max), UCC27517 driver (23 ns max), 100 ohm, 470 pF of cable")
-        fig.subplots_adjust(left=0.08, right=0.98, bottom=0.14, top=0.82)
+                "74LVC1G08, 6N137 at its 75 ns maximum, UCC27517 at 23 ns, 100 ohm into 470 pF of cable")
+        fig.subplots_adjust(left=0.06, right=0.98, bottom=0.15 if st["tick"] < 20 else 0.16, top=0.80, wspace=0.08)
+        return fig
+
+    mc = res["monte_carlo"]
+
+    def fn_summary(st):
+        fig, axes = C.figure(st, 1, 2)
+        y = np.arange(6)[::-1]
+        panels = [
+            (axes[0], "gate_sync_stop_{s}_{c}", "gate_below_1V_after_last_sync_edge_us", "SYNC", 52, 10,
+             "frame period 10 µs", "after the last SYNC edge (µs)", "Frame watchdog U10: SYNC stalls", "{:.1f}", 1.0),
+            (axes[1], "gate_hb_stop_{s}_{c}", "gate_below_1V_after_last_heartbeat_edge_ms", "heartbeat", 8, 2,
+             "heartbeat period 2 ms", "after the last heartbeat edge (ms)", "Firmware watchdog U12: heartbeat stalls",
+             "{:.2f}", 0.15)]
+        for ax, key, field, sig, xmax, period, plab, xlab, ttl, fmt, dx in panels:
+            C.style_axes(ax, st)
+            vals = [res[key.format(s=s, c=c)][field] for s in ("low", "high") for c in ("short", "typ", "long")]
+            names = [f"{s}, {c} tw" for s in ("low", "high") for c in ("short", "typ", "long")]
+            ax.hlines(y, 0, vals, color=C.SERIES[0], lw=st["lw"] * 2)
+            ax.plot(vals, y, "o", color=C.SERIES[0], ms=st["marker"])
+            for yy, v in zip(y, vals):
+                ax.text(v + dx, yy, fmt.format(v), va="center", fontsize=st["note"], color=C.INK)
+            ax.set_yticks(y, names)
+            ax.set_xlim(0, xmax)
+            ax.axvline(period, color=C.INK2, lw=st["ref_lw"], ls=(0, (6, 4)))
+            ax.text(period + dx, y[-1] - 0.8, plab, fontsize=st["note"], color=C.INK2, va="center")
+            ax.set_ylim(y[-1] - 1.3, y[0] + 0.6)
+            ax.set_xlabel(xlab)
+            ax.set_title(ttl, loc="left", fontsize=st["label"], color=C.INK2)
+        C.title(fig, st, "Gate low time: both watchdogs drop the gate, neither trips in normal running (simulated)",
+                f"Monte Carlo (estimate): frame {mc['frame_gate_low_after_last_sync_edge_us']['min']:.1f}-"
+                f"{mc['frame_gate_low_after_last_sync_edge_us']['max']:.1f} µs, heartbeat "
+                f"{mc['heartbeat_tw_ms']['min']:.2f}-{mc['heartbeat_tw_ms']['max']:.2f} ms")
+        fig.subplots_adjust(left=0.12 if st["tick"] < 20 else 0.15, right=0.97,
+                            bottom=0.14 if st["tick"] < 20 else 0.15, top=0.80,
+                            wspace=0.42 if st["tick"] < 20 else 0.5)
         return fig
 
     C.save_both("gate_frames_stop", fn_stop)
     C.save_both("gate_edges", fn_edges)
+    C.save_both("gate_watchdog_summary", fn_summary)
 
 
 if __name__ == "__main__":

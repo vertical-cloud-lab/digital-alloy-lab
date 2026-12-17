@@ -132,5 +132,48 @@
    }
   },
   "atlc_line": "/tmp/atlc_7a7wsmdr/pair.bmp 3 Er_odd=   2.663 Er_even=   3.232 Zodd=  51.154 Zeven=  70.147 Zo=  59.903 Zdiff= 102.308 Zcomm=  35.073 Ohms VERSION=4.6.1"
+ },
+ "atlc_finer": {
+  "note": "one-off atlc run on the same geometry at -b 9 (4x finer pixels than -b 7; ~13 min per mode, so validate.py does not repeat it): atlc moves toward fieldsolve2d as its grid is refined",
+  "atlc_b9": {
+   "Er_odd": 2.675,
+   "Er_even": 3.244,
+   "Zodd": 50.362,
+   "Zeven": 69.4,
+   "Zdiff": 100.723
+  },
+  "compare": {
+   "Er_odd": {
+    "atlc_b7": 2.663,
+    "atlc_b9": 2.675,
+    "fieldsolve2d": 2.681823353638319,
+    "diff_b9_pct": 0.255078640684836
+   },
+   "Er_even": {
+    "atlc_b7": 3.232,
+    "atlc_b9": 3.244,
+    "fieldsolve2d": 3.306403487747045,
+    "diff_b9_pct": 1.9236586851740123
+   },
+   "Zodd": {
+    "atlc_b7": 51.154,
+    "atlc_b9": 50.362,
+    "fieldsolve2d": 50.12800808324052,
+    "diff_b9_pct": -0.46461998482879574
+   },
+   "Zeven": {
+    "atlc_b7": 70.147,
+    "atlc_b9": 69.4,
+    "fieldsolve2d": 70.41747542717027,
+    "diff_b9_pct": 1.4661029209946275
+   },
+   "Zdiff": {
+    "atlc_b7": 102.308,
+    "atlc_b9": 100.723,
+    "fieldsolve2d": 100.25601616648105,
+    "diff_b9_pct": -0.4636317757800601
+   }
+  },
+  "atlc_line": "pair.bmp 3 Er_odd=   2.675 Er_even=   3.244 Zodd=  50.362 Zeven=  69.400 Zo=  59.119 Zdiff= 100.723 Zcomm=  34.700 Ohms VERSION=4.6.1"
  }
 }

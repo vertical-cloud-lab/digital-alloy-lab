@@ -59,6 +59,9 @@ T_CU = {"F.Cu": 35e-6, "In1.Cu": 15.2e-6, "In2.Cu": 15.2e-6, "B.Cu": 35e-6}
 # F/In2/B = that domain's pour around the parts and tracks)
 CU_FRACTION_EST = {"F.Cu": 0.55, "In1.Cu": 0.90, "In2.Cu": 0.75, "B.Cu": 0.65}
 EPS_BOARD = 0.9                                       # solder mask (published 0.85-0.95)
+# natural die-cast aluminum: roughened or lightly oxidized aluminum is 0.1-0.3 in IR thermometer makers' emissivity
+# tables (published); 0.1, the low end and the value in enclosure/out/enclosure.json (est.), so the box runs warmest
+EPS_NAT = 0.1
 
 # ---- the enclosure: Hammond 1590D (Hammond drawing, via ../../enclosure/scan_enclosure.py; enclosure.json wins) ------
 BOX = dict(model="Hammond 1590D", L=187.75, W=119.5, H=56.0, in_L=181.0, in_W=113.3, in_H=51.0, floor=2.5,
@@ -71,12 +74,12 @@ G_PANEL = 0.5            # W/K, the 1590D's floor bolted flat to the cabinet's s
 AMBIENTS = (25.0, 35.0, 44.0)
 CASES = ("typical", "max")
 CONFIGS = {
-    "1590D_panel": dict(label="1590D, natural finish, bolted to the cabinet's back panel", kind="box", orient="vertical",
-                        eps_in=0.25, eps_out=0.25, k_wall=96.0, mount="panel"),
-    "1590D_shelf": dict(label="1590D, natural finish, on a shelf (floor insulated)", kind="box", orient="horizontal",
-                        eps_in=0.25, eps_out=0.25, k_wall=96.0, mount="shelf"),
-    "1590D_painted_shelf": dict(label="1590D, painted outside, on a shelf", kind="box", orient="horizontal",
-                                eps_in=0.25, eps_out=0.90, k_wall=96.0, mount="shelf"),
+    "1590D_panel": dict(label="1590D, natural finish, bolted by its floor to a vertical steel panel (in the cabinet)", kind="box", orient="vertical",
+                        eps_in=EPS_NAT, eps_out=EPS_NAT, k_wall=96.0, mount="panel"),
+    "1590D_shelf": dict(label="1590D, natural finish, lying on a bench or shelf, lid up (P3; floor insulated)", kind="box", orient="horizontal",
+                        eps_in=EPS_NAT, eps_out=EPS_NAT, k_wall=96.0, mount="shelf"),
+    "1590D_painted_shelf": dict(label="1590D, painted outside, lying on a bench, lid up", kind="box", orient="horizontal",
+                                eps_in=EPS_NAT, eps_out=0.90, k_wall=96.0, mount="shelf"),
     "plastic_din": dict(label="Plastic DIN-rail housing, same size", kind="box", orient="vertical", eps_in=0.9,
                         eps_out=0.9, k_wall=0.2, mount="din"),
     "open_panel": dict(label="Open board on standoffs on the back panel", kind="open", orient="vertical"),
@@ -203,7 +206,12 @@ def load_enclosure():
         b["in_H"] = i.get("H", b["in_H"])
         b["standoff"] = e.get("board", {}).get("standoff", b["standoff"])
         b["floor"] = e.get("wall_mm", {}).get("floor", b["floor"])
-        b["source"] = "enclosure/out/enclosure.json (CAD sub-agent), " + e.get("source", "")
+        b["source"] = "enclosure/out/enclosure.json (Hammond drawing and the enclosure CAD)"
+        th, bd = e.get("thermal", {}), e.get("board", {})
+        if "lid_underside_z" in th and "top_z" in bd:
+            b["gap_top"] = th["lid_underside_z"] - bd["top_z"]          # board top to the lid's underside
+            b["gap_bot"] = bd["bottom_z"] - b["floor"]                  # board bottom to the floor's top
+            return b
     b["gap_top"] = b["in_H"] - b["standoff"] - T_BOARD * 1e3
     b["gap_bot"] = b["standoff"]
     return b
@@ -235,8 +243,10 @@ class Board:
         routed = SC / "kicad" / "scan-controller.kicad_pcb"
         if ras.exists() and routed.exists() and ras.stat().st_mtime >= routed.stat().st_mtime:
             z = np.load(ras)
-            if z["grid"] == self.dx and z["F.Cu"].shape == self.X.shape:
-                return {k: z[k] for k in T_CU}, f"routed board ({routed.name}), rasterized at {self.dx} mm"
+            f = int(round(self.dx / float(z["grid"])))
+            if f >= 1 and z["F.Cu"].shape == (self.ny * f, self.nx * f):
+                cu = {k: (z[k].astype(float) / 255.0).reshape(self.ny, f, self.nx, f).mean(axis=(1, 3)) for k in T_CU}
+                return cu, f"routed board ({routed.name}), copper rasterized at {float(z['grid'])} mm"
         m = self.domain_mask()
         cu = {k: np.where(m, f, 0.0) for k, f in CU_FRACTION_EST.items()}
         for (hx, hy) in D.HOLES:                       # chassis pads: not part of any domain's copper
@@ -265,11 +275,18 @@ class Board:
 
 
 def placement():
-    p = SC / "kicad" / "out" / "placement.json"
-    if p.exists():
-        d = json.load(open(p))
-        return {q["ref"]: q for q in d["parts"]}, "kicad/out/placement.json (main agent's placement)"
-    raise SystemExit("no kicad/out/placement.json yet")
+    """Part positions and courtyards: design/board_spec.json (exported from the routed board), else the placer's
+    kicad/out/placement.json."""
+    cands = [(SC / "design" / "board_spec.json", "design/board_spec.json (from the routed board)"),
+             (SC / "kicad" / "out" / "placement.json", "kicad/out/placement.json (the placer's output)")]
+    cands = sorted([c for c in cands if c[0].exists()], key=lambda c: -c[0].stat().st_mtime)   # the newer first
+    for p, label in cands:
+        if p.exists():
+            d = json.load(open(p))
+            parts = {q["ref"]: q for q in d.get("parts", []) if "bbox" in q}
+            if parts:
+                return parts, label
+    raise SystemExit("no part placement yet")
 
 
 # parts that straddle the horizontal barrier put their heat into their pads on each side, never into the barrier:
@@ -535,6 +552,9 @@ def validate():
 # =====================================================================================================================
 # Main
 # =====================================================================================================================
+FIELDS = {}
+
+
 def sweep(grid, B, parts):
     board = Board(grid)
     Lmat, idx = laplacian(board)
@@ -551,6 +571,8 @@ def sweep(grid, B, parts):
                 worst = min(rated.items(), key=lambda kv: kv[1]["margin_K"])
                 results.setdefault(key, {}).setdefault(case, {})[f"{Ta:.0f}C"] = dict(
                     **info, parts=pt, worst_part=worst[0], worst_margin_K=worst[1]["margin_K"])
+                if Ta == 44.0:
+                    FIELDS[f"{key}__{case}"] = f.astype(np.float32)
                 print(f"{case:8s} {key:20s} {Ta:4.0f} C: board max {info['T_board_max_C']:5.1f}, mean "
                       f"{info['T_board_mean_C']:5.1f}, wall {info['T_wall_C']:5.1f} C; worst {worst[0]} "
                       f"{worst[1]['T_C']:5.1f} C (limit {worst[1]['limit_C']:.0f}); it {info['iterations']}, "
@@ -574,8 +596,8 @@ def sensitivities(board, Lmat, idx, B, parts):
     rec("convection x1.3", base_cfg, h_scale=1.3)
     rec("no standoff path", base_cfg, holes=False)
     rec("standoff path x2", base_cfg, g_hole=2 * G_HOLE)
-    rec("walls eps 0.1", dict(base_cfg, eps_in=0.1, eps_out=0.1))
-    rec("walls eps 0.4", dict(base_cfg, eps_in=0.4, eps_out=0.4))
+    rec("walls eps 0.2", dict(base_cfg, eps_in=0.2, eps_out=0.2))
+    rec("walls eps 0.3", dict(base_cfg, eps_in=0.3, eps_out=0.3))
     rec("painted inside and out (eps 0.9)", dict(base_cfg, eps_in=0.9, eps_out=0.9))
     rec("1590D on the panel, contact 0 W/K", CONFIGS["1590D_panel"], g_panel=0.0)
     rec("1590D on the panel, contact 0.5 W/K (baseline)", CONFIGS["1590D_panel"])
@@ -586,29 +608,26 @@ def sensitivities(board, Lmat, idx, B, parts):
 def run():
     B = load_enclosure()
     parts, place_src = placement()
-    board, Lmat, idx, results = sweep(1.0, B, parts)               # the sweep on a 1 mm grid
+    board, Lmat, idx, results = sweep(GRID, B, parts)              # the sweep on the 0.5 mm grid
     sens = sensitivities(board, Lmat, idx, B, parts)
     print(json.dumps(sens, indent=1))
-    # the maps, and a grid check, on the 0.5 mm grid at 44 C
-    fine = Board(0.5)
+    # the maps at 44 C, and a grid check against a 1 mm grid
+    fine = Board(1.0)
     Lf, idf = laplacian(fine)
-    fields, maps, gridcheck = {}, {}, {}
+    fields, gridcheck = FIELDS, {}
     for key in ("1590D_panel", "1590D_shelf"):
         for case in CASES:
             q, m, _ = power_map(fine, case, parts)
             f, info = solve(fine, Lf, idf, q, CONFIGS[key], 44.0, B)
             pt = part_temps(fine, f, m, parts, CONFIGS[key])
-            fields[f"{key}__{case}"] = f.astype(np.float32)
-            maps[f"{key}__{case}"] = dict(T_board_max_C=info["T_board_max_C"], T_board_mean_C=info["T_board_mean_C"],
-                                          T_wall_C=info["T_wall_C"], parts={k: v["T_C"] for k, v in pt.items()})
             c = results[key][case]["44C"]
             gridcheck[f"{key}__{case}"] = dict(
-                board_max_1mm=c["T_board_max_C"], board_max_05mm=info["T_board_max_C"],
-                U22_1mm=c["parts"]["U22"]["T_C"], U22_05mm=pt["U22"]["T_C"])
+                board_max_1mm=info["T_board_max_C"], board_max_05mm=c["T_board_max_C"],
+                U22_1mm=pt["U22"]["T_C"], U22_05mm=c["parts"]["U22"]["T_C"])
     print(json.dumps(gridcheck, indent=1))
     out = dict(
         label="simulated (2D finite-volume board + lumped enclosure network); inputs labeled in board_thermal.py",
-        enclosure=B, placement=place_src, copper=board.cu_source, grid_mm=dict(sweep=1.0, maps=0.5),
+        enclosure=B, placement=place_src, copper=board.cu_source, grid_mm=dict(sweep_and_maps=GRID, check=1.0),
         ambient_sources=dict(
             upper_44C=["desktop-lpbf/analysis/optics/back-reflection/README.md, Short answer and section 10.5: box air "
                        "up to 44 C with the fan if all the stray light heats it (an upper bound)",
@@ -616,11 +635,11 @@ def run():
                        "with every heater on (IEC 60890-style 5.5 W/m2K, no fan): 44 C at a 23.6 C room"],
             also=[25.0, 35.0]),
         configs={k: v["label"] for k, v in CONFIGS.items()}, results=results, sensitivity_44C_max=sens,
-        maps_44C_05mm=maps, grid_check=gridcheck, power={c: power_model(c)["total_W"] for c in CASES},
+        grid_check_1mm_vs_05mm=gridcheck, power={c: power_model(c)["total_W"] for c in CASES},
     )
     OUT.mkdir(exist_ok=True)
     (OUT / "thermal.json").write_text(json.dumps(out, indent=1, default=float))
-    np.savez_compressed(OUT / "fields_44C.npz", grid=0.5, **fields)
+    np.savez_compressed(OUT / "fields_44C.npz", grid=GRID, **fields)
     return out
 
 

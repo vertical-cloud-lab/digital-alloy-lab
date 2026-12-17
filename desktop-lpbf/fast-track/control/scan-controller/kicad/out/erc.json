@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-17T08:39:26+0000",
+    "date": "2026-12-17T08:59:17+0000",
     "included_severities": [
         "error",
         "warning",
@@ -31,16 +31,16 @@
                         {
                             "description": "Symbol A1 Pin 3 [GND, Power output, Line]",
                             "pos": {
-                                "x": 0.5842,
-                                "y": 1.4732
+                                "x": 1.27,
+                                "y": 1.2954
                             },
                             "uuid": "83b6e1df-5b1e-56ed-8e10-6f3437d3345d"
                         },
                         {
                             "description": "Symbol A1 Pin 33 [AGND, Power output, Line]",
                             "pos": {
-                                "x": 0.8128,
-                                "y": 1.3462
+                                "x": 1.4986,
+                                "y": 1.1684
                             },
                             "uuid": "c824061b-e788-5561-b503-5fc6072857b7"
                         }
@@ -63,6 +63,11 @@
         {
             "path": "/Field/",
             "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/f5e759c5-c48e-5d1b-8863-1d95e5394f27",
+            "violations": []
+        },
+        {
+            "path": "/Permit/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/8c56c768-e5f0-56e9-b8c0-94bab07ab1b9",
             "violations": []
         }
     ],

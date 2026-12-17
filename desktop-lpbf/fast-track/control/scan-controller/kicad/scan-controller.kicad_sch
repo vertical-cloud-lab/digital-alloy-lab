@@ -74,17 +74,29 @@
 		(effects (font (size 1.27 1.27)) (justify left top))
 		(uuid "639ac53f-60d0-5e2f-8087-abd6a152f13d")
 	)
-	(text "FIELD: four isolated 24 V status\ninputs"
+	(text "FIELD: isolated inputs: O2 OK,\nsample valve, SAFETY_OK, host\nheartbeat"
 		(exclude_from_sim no)
 		(at 331.47 58.42 0)
 		(effects (font (size 1.524 1.524) (thickness 0.3048) (bold yes)) (justify left top))
 		(uuid "774548b4-9f6b-547b-85a7-3eb6585c6dee")
 	)
-	(text "Four 24 V status inputs through EL357N\noptos, with LEDs and reverse protection\n(read only)."
+	(text "Four inputs through EL357N optos (read\nonly, never in the safety chain): IN1 O2\nOK relay and IN2 sample valve (both feed\npermit P1), IN3 SAFETY_OK (G9SE\nauxiliary), IN4 host heartbeat (3.3-5 V,\nP2)."
 		(exclude_from_sim no)
 		(at 330.2 90.17 0)
 		(effects (font (size 1.27 1.27)) (justify left top))
 		(uuid "6a5a9981-1d71-5ce3-8df2-f3046ae5ac5f")
+	)
+	(text "GATE PERMIT: O2, host heartbeat\nand dwell permits, latched (no\ncode)"
+		(exclude_from_sim no)
+		(at 410.21 58.42 0)
+		(effects (font (size 1.524 1.524) (thickness 0.3048) (bold yes)) (justify left top))
+		(uuid "beaf300d-d3d9-5ef8-afc1-a4786da4dfc4")
+	)
+	(text "Issue 550's gate-permit board, stage 1,\nas a separate section: GATE_FINAL =\nGATE_DRV AND DWELL_WIN AND PERMIT. The\nlatch sets only from RESET with P1, P2\nand no dwell fault; the RP2350 only\nreads it."
+		(exclude_from_sim no)
+		(at 408.94 90.17 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+		(uuid "68b24e4e-7b8a-515b-a303-a04f7b699496")
 	)
 	(rectangle
 		(start 15.24 115.57)
@@ -216,6 +228,26 @@
 			(effects (font (size 1.27 1.27)) (justify left top))
 		)
 		(instances (project "scan-controller" (path "/16fe047b-2960-5115-ab73-c4f81d59b81e" (page "6"))))
+	)
+	(sheet
+		(at 408.94 55.88)
+		(size 63.5 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "8c56c768-e5f0-56e9-b8c0-94bab07ab1b9")
+		(property "Sheetname" "Permit"
+			(at 408.94 55.1688 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Sheetfile" "permit.kicad_sch"
+			(at 408.94 86.9528 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances (project "scan-controller" (path "/16fe047b-2960-5115-ab73-c4f81d59b81e" (page "7"))))
 	)
 	(sheet_instances (path "/" (page "1")))
 	(embedded_fonts no)

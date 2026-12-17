@@ -65,9 +65,11 @@ POSITIONS = {
                axes={"box +x": "world +y", "box +y": "world +z", "box +z (lid)": "world +x (toward the door)"},
                connector_faces="world -z (down, toward the gland row)", connector_face_mm=[476.0, 270.0, 329.0],
                mount="DIN clip on rail B (or M4 into the back panel), floor ~11 mm off the panel",
-               xy2=[[476.0, 270.0, 329.0], [480.0, 405.0, 329.0], [480.0, 405.0, 150.0], [530.0, 405.0, 110.0],
+               # down its own path at y = 250 (>= 95 mm from the mains and heater drops, crossing the heater's
+               # rail-C run at 90 degrees) to a bottom gland, then the PC-era routes
+               xy2=[[476.0, 270.0, 329.0], [476.0, 250.0, 329.0], [476.0, 250.0, 150.0], [530.0, 250.0, 110.0],
                     [539.0, 420.0, 20.0]] + XY2_CAD[2:],
-               laser=[[476.0, 270.0, 329.0], [480.0, 405.0, 329.0], [480.0, 405.0, 150.0], [583.0, 445.0, 110.0],
+               laser=[[476.0, 270.0, 329.0], [476.0, 250.0, 329.0], [476.0, 250.0, 150.0], [583.0, 250.0, 110.0],
                       [583.0, 445.0, -161.0]] + LASER_CAD[2:]),
     "P2": dict(label="P2: in the cabinet, back panel low right (by the mains terminals, rail D)",
                center=[530.0, 250.0, 160.0], half=[94.0, 60.0, 30.0], inside_cabinet=True,
@@ -125,8 +127,8 @@ def mains_components(i_rms, f=60.0, h3=0.5):
 SOURCES = [
     dict(key="mains_cabinet", label="Cabinet mains wiring, gland up the ducts to Q1 (inside)", kind="pair",
          routes=[MAINS_INSIDE], s_mm=10.0, inside=True,
-         comps=mains_components(15.2), basis="15.2 A peak load on circuit B (control README section 3); 3rd harmonic "
-         "50 % (estimate: the HDR-150s have no PFC); internal route estimated (not drawn in the CAD)"),
+         comps=mains_components(15.2), basis="15.2 A, circuit B's peak load (control README), taken as rms; 3rd "
+         "harmonic 50 % (estimate: the HDR-150s have no PFC); internal route estimated (not drawn in the CAD)"),
     dict(key="mains_cord", label="Cabinet mains cord, gland to the outlet (outside)", kind="pair",
          routes=[cables("mains_cab")[0]["pts"]], s_mm=4.0, inside=False,
          comps=mains_components(15.2), basis="as above; SJOOW 14 AWG cord, conductors ~4 mm apart (estimate)"),
@@ -289,22 +291,76 @@ BOARD_LOOPS = {      # loop areas on the 4-layer board (estimates from the plann
     "rs422_board": dict(label="RS-422 pair on the board (driver to DB-25)", A_mm2=18.0, thr_V=0.2,
                         thr_basis="RS-422 receiver threshold +-200 mV (TIA/EIA-422)"),
     "analog_board": dict(label="0-10 V output (op-amp to J3)", A_mm2=40.0, thr_V=0.1,
-                         thr_basis="0.1 V = 1 % of laser power (1-10 V = 10-100 %)"),
+                         thr_basis="0.1 V = 1 % of the 0-10 V command (the laser reads 1-10 V as 10-100 %, spec.md)"),
     "gate_board": dict(label="Gate output (UCC27517 to J3)", A_mm2=40.0, thr_V=2.5,
-                       thr_basis="the laser's gate input threshold, ~2.5 V (estimate; 5-24 V CMOS input)"),
-    "wd_rc": dict(label="Watchdog RC timing node (74LVC1G123)", A_mm2=5.0, thr_V=0.033,
-                  thr_basis="1 % of the 0.5 ms timeout: ~33 mV on the 3.3 V timing ramp (estimate)"),
-    "heartbeat": dict(label="Heartbeat line (Pico to 74LVC1G123 B input)", A_mm2=15.0, thr_V=0.4,
-                      thr_basis="Schmitt-input hysteresis ~0.4 V at 3.3 V (data sheet, typical)"),
+                       thr_basis="the laser's gate is a 5-24 V CMOS input (spec.md); ~2.5 V threshold assumed "
+                                 "(estimate)"),
+    "wd_rc": dict(label="Watchdog RC timing nodes (74LVC1G123: U10 frame, U12 firmware)", A_mm2=5.0, thr_V=0.013,
+                  thr_basis="a 1 % shift of the trip time: ~13 mV on the RC ramp (tw 30 us and 5 ms, spec.md "
+                            "section 3; estimate)"),
+    "heartbeat": dict(label="Heartbeat line WD_HB (Pico to U12's B input)", A_mm2=15.0, thr_V=0.4,
+                      thr_basis="Schmitt-input hysteresis, ~0.4 V at 3.3 V (estimate)"),
 }
 CABLE_VICTIMS = {
     "xy2_dm": dict(label="XY2-100 cable, one pair (differential, at the head)", width_m=1.2e-3, twisted_dB=20.0,
-                   thr_V=0.2, thr_basis="RS-422 receiver threshold +-200 mV"),
+                   thr_V=0.2, thr_basis="RS-422 receiver threshold +-200 mV (TIA/EIA-422)"),
     "xy2_cm": dict(label="XY2-100 cable, common mode (cable over the frame, 30 mm)", width_m=30e-3, twisted_dB=0.0,
-                   thr_V=7.0, thr_basis="RS-422 common-mode range -7 to +12 V (TIA/EIA-422)"),
+                   thr_V=7.0, thr_basis="common-mode range -7..+12 V of RS-485-class receivers such as "
+                   "the SP3485; TIA/EIA-422 itself asks for +-7 V"),
     "laser_analog_dm": dict(label="Laser cable, AOUT/AGND pair", width_m=1.5e-3, twisted_dB=0.0, thr_V=0.1,
-                            thr_basis="0.1 V = 1 % of laser power"),
+                            thr_basis="0.1 V = 1 % of the 0-10 V command"),
 }
+# Loop areas from the routed board (kicad/scan-controller.kicad_pcb, 71df1afe): every layer carries its domain's
+# ground pour, so a trace's loop is its routed length times the ~0.25 mm to the pour beside it (7628 prepreg 0.21 mm
+# plus copper, JLC04161H-7628). Replaces the estimates above when the board file is present.
+PCB = HERE.parents[1] / "kicad" / "scan-controller.kicad_pcb"
+H_REF_MM = 0.25
+
+
+def routed_lengths():
+    import collections  # noqa: PLC0415
+    import re  # noqa: PLC0415
+    s = PCB.read_text()
+    nets = {int(a): b for a, b in re.findall(r'\(net (\d+) "([^"]*)"\)', s)}
+    L = collections.defaultdict(float)
+    for x1, y1, x2, y2, _w, _lay, n in re.findall(
+            r'\(segment\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)\s*\(width ([\d.]+)\)\s*'
+            r'\(layer "([^"]+)"\)\s*\(net (\d+)\)', s):
+        L[nets[int(n)]] += math.hypot(float(x2) - float(x1), float(y2) - float(y1))
+    return L
+
+
+def apply_routed_loops():
+    if not PCB.exists():
+        return None
+    L = routed_lengths()
+    h = H_REF_MM
+    pairs = ["CLK", "SYNC", "X", "Y", "Z", "ST"]
+    worst = max(pairs, key=lambda q: max(L[q + "_P"], L[q + "_N"]))
+    rs = max(L[worst + "_P"], L[worst + "_N"])
+    out_path = L["AOUT"] + L["OPA_OUT"]
+    in_path = L["DAC_OUT"] + L["OPA_IN"] + L["OPA_FB"]
+    gate = L["GATE_OUT"] + L["GATE_DRV"] + L["GATE_DRV_L"]
+    wd = max(L["WDH_RC"] + L["WDH_C"], L["WDS_RC"] + L["WDS_C"])
+    upd = {
+        "rs422_board": (rs * h, f"{worst}_P/N, the longest RS-422 trace ({rs:.1f} mm) x {h} mm"),
+        "analog_board": ((out_path + 4 * in_path) * h,
+                         f"AOUT + OPA_OUT ({out_path:.1f} mm) plus 4 x the gain stage's input side (DAC_OUT, OPA_IN, "
+                         f"OPA_FB: {in_path:.1f} mm; the OPA197 stage has a gain of 4), x {h} mm"),
+        "gate_board": (gate * h, f"GATE_DRV + GATE_DRV_L + GATE_OUT ({gate:.1f} mm) x {h} mm"),
+        "wd_rc": (wd * h, f"the larger watchdog RC node, WDH_RC + WDH_C or WDS_RC + WDS_C ({wd:.1f} mm) x {h} mm"),
+        "heartbeat": (L["WD_HB"] * h, f"WD_HB ({L['WD_HB']:.1f} mm) x {h} mm"),
+    }
+    import hashlib  # noqa: PLC0415
+    sha = hashlib.sha256(PCB.read_bytes()).hexdigest()[:12]
+    for k, (a, basis) in upd.items():
+        BOARD_LOOPS[k]["A_mm2_estimate_before_routing"] = BOARD_LOOPS[k]["A_mm2"]
+        BOARD_LOOPS[k]["A_mm2"] = round(a, 2)
+        BOARD_LOOPS[k]["A_basis"] = f"routed board (model; kicad_pcb sha256 {sha}...): " + basis
+    return dict({k: round(v[0], 2) for k, v in upd.items()}, kicad_pcb_sha256_prefix=sha)
+
+
+ROUTED = apply_routed_loops()
 R_SHIELD = 0.015       # ohm/m, braid DC resistance (estimate, typical 24-28 AWG multi-pair braid)
 L_SHIELD = 0.8e-6      # H/m, the shield-over-frame loop (estimate)
 
@@ -374,7 +430,8 @@ def evaluate():
             tot = {k: sum(x[k] for x in lst) for k in ("V_open", "V_al", "V_steel", "V_print")}
             top = max(lst, key=lambda x: x["V_open"])
             b = BOARD_LOOPS[bk]
-            rows["board"][bk] = dict(label=b["label"], A_mm2=b["A_mm2"], thr_V=b["thr_V"], thr_basis=b["thr_basis"],
+            rows["board"][bk] = dict(label=b["label"], A_mm2=b["A_mm2"], A_basis=b.get("A_basis", "estimate"),
+                                     thr_V=b["thr_V"], thr_basis=b["thr_basis"],
                                      **{k: float(f"{v:.3g}") for k, v in tot.items()},
                                      margin_dB_open=round(20 * math.log10(b["thr_V"] / max(tot["V_open"], 1e-15)), 1),
                                      margin_dB_al=round(20 * math.log10(b["thr_V"] / max(tot["V_al"], 1e-15)), 1),
@@ -403,15 +460,17 @@ def evaluate():
 
 PRACTICAL = {   # what the field model does not score (engineering judgment, labeled as such in the JSON)
     "P1": ["short USB (~0.3 m) to the Pi node, 24 V and the status inputs local to the cabinet",
-           "shares the cabinet with K1/K2, the SSRs and five switching supplies; the box sits ~50 mm from the right-hand "
-           "mains duct and ~90 mm above the heater's rail-C wiring (routes estimated, not drawn in the CAD)",
+           "shares the cabinet with K1/K2, the SSRs and five switching supplies; the box sits ~60 mm from the three HDR "
+           "supplies (CAD), ~50 mm from the right-hand mains duct and ~90 mm above the heater's rail-C wiring (those "
+           "two routes estimated, not drawn in the CAD)",
            "uses rail B's last free length"],
     "P2": ["no free space by rail D for a 1590D without moving terminals",
            "on the heater's 16.7 A DC loop and the mains terminals: the worst board-level field of the four"],
     "P3": ["the PC tower's place: the XY2-100 and laser cables keep the routes already drawn for the PC (+~0.4 m)",
            "outside the steel cabinet, so the box carries its own PE bond (strap to the cabinet's PE stud)",
            "USB (~1.1 m), 24 V and the status/interlock pair enter the cabinet through the bottom gland the PC's cord used",
-           "the heater harness runs on the bench ~100 mm from the box's -x end: keep it there or farther"],
+           "the heater harness runs on the bench ~100 mm from the box's left end (world x = 453; CAD): keep it there or farther",
+           "the nearest switching part, the HRP-600-24, is ~0.4 m away (CAD)"],
     "P4": ["lowest fields and the shortest DB-25 (0.43 m)",
            "on the machine: powder and spatter near the build chamber, the chamber's heat, an operator's elbow",
            "24 V, USB (~2.5 m, unisolated) and the status pair would all run 2-3 m from the cabinet, a larger ground "
@@ -439,6 +498,10 @@ def placement(res):
                       laser_analog_margin_dB_simulated=r["cables"]["laser_analog_dm"]["margin_dB_unshielded"],
                       laser_analog_pickup_mV_simulated=round(r["cables"]["laser_analog_dm"]["V_unshielded"] * 1e3, 4),
                       practical_notes_judgment=PRACTICAL[k])
+    worst_k, worst_b = min(((k, b) for k, r in res["positions"].items() for b in r["board"].values()),
+                           key=lambda kb: kb[1]["margin_dB_open"])
+    worst_ck, worst_c = min(((k, c) for k, r in res["positions"].items() for c in r["cables"].values()),
+                            key=lambda kc: kc[1]["margin_dB_unshielded"])
     return dict(
         what="Where the scan controller's box should go in FT-1, from the near-field interference model "
              "(interference.py) plus practical notes (judgment). Issue 551.",
@@ -446,9 +509,13 @@ def placement(res):
               "+y toward the back, +z up; the bench top is z = -272.6, the cabinet's inside is x 437-640, "
               "y -180-430, z 140-750",
         box=BOX, recommended="P3", ranking=RANK,
-        why=("Magnetic pickup is far below every threshold at all four positions (worst: P2's board loops, ~76 dB "
-             "under 0.1 V; simulated), so the ranking rests on the field each position sits in and on the electric/"
-             "transient exposure: P3 sits in 30-130x less 60-180 Hz field than the cabinet positions (0.24 vs 7.7-31 uT, simulated) and keeps the box "
+        why=(f"Magnetic pickup is far below every threshold at all four positions (worst board net: {worst_k}'s "
+             f"{worst_b['label']}, {worst_b['margin_dB_open']} dB under its threshold with no enclosure, loop areas "
+             f"from the routed board; worst cable: {worst_ck}'s {worst_c['label']}, "
+             f"{worst_c['margin_dB_unshielded']} dB, unshielded; simulated), so the ranking rests on the field each "
+             "position sits in and on the "
+             "electric/transient exposure: P3 sits in 30-130x less 60-180 Hz field than the cabinet positions (0.24 "
+             "vs 7.7-31 uT, simulated) and keeps the box "
              "away from the contactors, SSRs and five switching supplies, while reusing the PC's cable routes. P4 is "
              "quieter still but puts the box on the machine and stretches the USB, 24 V and status wiring. "
              "P2 sits on the heater's 16.7 A loop."),
@@ -468,6 +535,14 @@ def placement(res):
             "the ground loop they form encloses almost no area",
             "never route the XY2-100 or laser cable inside the cabinet's mains/heater ducts",
         ],
+        bundles=dict(
+            signal="XY2-100 cable (may share the gantry run with the +-15 V head cable, as the CAD routes it); the "
+                   "laser cable on its own path to the laser",
+            box_supply="24 V pair, USB, the PE strap and the status-input cable, together, into the cabinet's bottom "
+                       "gland (the status inputs come from the cabinet's relays and carry their contact transients)",
+            keep_away_from_signal=">= 100 mm: the cabinet's mains cord, the laser's and the chiller's mains cords, "
+                                  "the heater harness, the cabinet's mains and heater ducts, the box-supply bundle "
+                                  "beyond its first 0.3 m; >= 50 mm: the Zaber 48 V cord; crossings at 90 degrees"),
         grounding=[
             "the box (die-cast Al) is chassis: bond it to the cabinet's PE stud with a short braid or 2.5 mm2 "
             "green/yellow wire (<= 0.5 m at P3) from the box's ground stud",
@@ -480,6 +555,7 @@ def placement(res):
             "GND_L has no chassis tie on the board; the laser cable's shield bonds at the box's EMC gland and at the "
             "laser; GND_L is referenced at the laser end",
         ],
+        board_loops_mm2=ROUTED or "estimates (routed board not found)",
         status="refined with the final model run; numbers are simulated or estimates as labeled",
     )
 

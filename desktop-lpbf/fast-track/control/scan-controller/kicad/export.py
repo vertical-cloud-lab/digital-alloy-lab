@@ -39,14 +39,15 @@ def run(*args, timeout=900):
 
 def drc():
     rep = OUT / "drc.json"
-    run("pcb", "drc", "--format", "json", "--severity-all", "-o", rep, PCB)
+    run("pcb", "drc", "--schematic-parity", "--format", "json", "--severity-all", "-o", rep, PCB)
     d = json.loads(rep.read_text())
     counts = {}
     for v in d["violations"]:
         counts.setdefault(f'{v["severity"]}: {v["type"]}', 0)
         counts[f'{v["severity"]}: {v["type"]}'] += 1
     summary = dict(errors=sum(c for k, c in counts.items() if k.startswith("error")), by_type=counts,
-                   unconnected=len(d.get("unconnected_items", [])), kicad=d.get("kicad_version"), date=d.get("date"))
+                   unconnected=len(d.get("unconnected_items", [])), schematic_parity=len(d.get("schematic_parity", [])),
+                   kicad=d.get("kicad_version"), date=d.get("date"))
     (OUT / "drc-summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print("DRC:", summary)
     return summary
@@ -145,7 +146,7 @@ def renders():
               "logic": (75.0, 22.0, 1.9), "power": (150.0, 55.0, 2.6), "barrier": (70.0, 50.0, 2.4)}
     for name, (bx, by, z) in blocks.items():
         jobs.append((f"block-{name}", dict(side="top", zoom=str(z), quality="high",
-                                           pan=f"{(bx - D.BOARD_W / 2) / 10:.2f},{-(by - D.BOARD_H / 2) / 10:.2f},0")))
+                                           pan=f"{(bx - D.BOARD_W / 2) / 10:.2f},{(by - D.BOARD_H / 2) / 10:.2f},0")))
     for name, o in jobs:
         args = ["pcb", "render", "-w", "1920", "-h", "1080", "--background", "opaque", "--side", o["side"],
                 "--quality", o.get("quality", "basic"), "-o", REN / f"{name}.png"]

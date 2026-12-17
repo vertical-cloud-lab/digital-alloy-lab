@@ -1,0 +1,353 @@
+{
+ "label": "simulated cross-sections (fieldsolve2d) on lengths measured on the routed board",
+ "width_mm": 0.25,
+ "single_ended": {
+  "B.Cu": {
+   "Z0": 58.665731673169745,
+   "eps_eff": 3.363508368561538,
+   "tpd_ps_per_mm": 6.1175221885820505
+  },
+  "F.Cu": {
+   "Z0": 58.42539531111599,
+   "eps_eff": 3.3445884941146993,
+   "tpd_ps_per_mm": 6.100292266299237
+  },
+  "In2.Cu": {
+   "Z0": 51.259687646512496,
+   "eps_eff": 4.46582870154547,
+   "tpd_ps_per_mm": 7.049045717255108
+  }
+ },
+ "single_ended_without_adjacent_pour": {
+  "B.Cu": {
+   "Z0": 125.29265585434754,
+   "eps_eff": 3.3000444801807176
+  },
+  "In2.Cu": {
+   "Z0": 107.92638207561232,
+   "eps_eff": 4.024757399578229
+  }
+ },
+ "critical_length_mm_on_In2": {
+  "SP3485 driver, fastest (data sheet, 10-90 %)": 118.21931177059136,
+  "SP3485 driver, slowest (data sheet)": 472.87724708236544
+ },
+ "pairs": {
+  "CLK_P/CLK_N": {
+   "legs_mm": {
+    "CLK_P": {
+     "In2.Cu": 20.24,
+     "total": 20.24
+    },
+    "CLK_N": {
+     "F.Cu": 4.08,
+     "In2.Cu": 17.32,
+     "total": 21.4
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 3.75,
+     "median_gap_mm": 0.47,
+     "Zdiff": 95.15329884076945,
+     "Zodd": 47.576649420384726,
+     "kC": 0.07193966750852517,
+     "kL": 0.0700272290957468
+    }
+   },
+   "coupled_share": 0.1752336448598131,
+   "delay_ps": {
+    "CLK_P": 142.67268531724338,
+    "CLK_N": 146.97866426935937
+   },
+   "skew_ps": 4.305978952115993,
+   "one_way_delay_ps": 146.97866426935937,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 34.01854292835854,
+    "SP3485 driver, slowest (data sheet)": 136.07417171343417
+   },
+   "layer_changes": {
+    "CLK_P": 1,
+    "CLK_N": 2
+   }
+  },
+  "SYNC_P/SYNC_N": {
+   "legs_mm": {
+    "SYNC_P": {
+     "In2.Cu": 18.65,
+     "total": 18.65
+    },
+    "SYNC_N": {
+     "F.Cu": 4.8,
+     "In2.Cu": 15.41,
+     "total": 20.21
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 9.25,
+     "median_gap_mm": 0.648,
+     "Zdiff": 98.27274826395524,
+     "Zodd": 49.13637413197762,
+     "kC": 0.041929938792302925,
+     "kL": 0.040559176616326305
+    }
+   },
+   "coupled_share": 0.4576942107867392,
+   "delay_ps": {
+    "SYNC_P": 131.46470262680776,
+    "SYNC_N": 137.90719738113756
+   },
+   "skew_ps": 6.4424947543298,
+   "one_way_delay_ps": 137.90719738113756,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 36.256265771114,
+    "SP3485 driver, slowest (data sheet)": 145.025063084456
+   },
+   "layer_changes": {
+    "SYNC_P": 1,
+    "SYNC_N": 2
+   }
+  },
+  "X_P/X_N": {
+   "legs_mm": {
+    "X_P": {
+     "In2.Cu": 18.56,
+     "total": 18.56
+    },
+    "X_N": {
+     "B.Cu": 7.08,
+     "In2.Cu": 13.65,
+     "total": 20.74
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.665731673169745
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    117.33146334633949
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 3.25,
+     "median_gap_mm": 0.744,
+     "Zdiff": 99.29768646303157,
+     "Zodd": 49.648843231515784,
+     "kC": 0.0319131218401069,
+     "kL": 0.03078069051221329
+    }
+   },
+   "coupled_share": 0.15670202507232403,
+   "delay_ps": {
+    "X_P": 130.8302885122548,
+    "X_N": 139.53153113569314
+   },
+   "skew_ps": 8.701242623438333,
+   "one_way_delay_ps": 139.53153113569314,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 35.834194316534415,
+    "SP3485 driver, slowest (data sheet)": 143.33677726613766
+   },
+   "layer_changes": {
+    "X_P": 1,
+    "X_N": 2
+   }
+  },
+  "Y_P/Y_N": {
+   "legs_mm": {
+    "Y_P": {
+     "F.Cu": 7.77,
+     "B.Cu": 2.08,
+     "In2.Cu": 15.66,
+     "total": 25.51
+    },
+    "Y_N": {
+     "F.Cu": 6.49,
+     "In2.Cu": 15.28,
+     "total": 21.77
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.665731673169745
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    117.33146334633949
+   ],
+   "coupled_sections": {
+    "F.Cu": {
+     "coupled_mm": 2.25,
+     "median_gap_mm": 0.505,
+     "Zdiff": 109.41064068094674,
+     "Zodd": 54.70532034047337,
+     "kC": 0.035576687933185525,
+     "kL": 0.08928078815219236
+    },
+    "B.Cu": {
+     "coupled_mm": 0.5,
+     "median_gap_mm": 0.767,
+     "Zdiff": 113.04974993302955,
+     "Zodd": 56.52487496651477,
+     "kC": 0.015528704452089629,
+     "kL": 0.05613724442274443
+    },
+    "In2.Cu": {
+     "coupled_mm": 5.0,
+     "median_gap_mm": 0.494,
+     "Zdiff": 95.72062133467028,
+     "Zodd": 47.86031066733514,
+     "kC": 0.06663027372580052,
+     "kL": 0.06479754535492287
+    }
+   },
+   "coupled_share": 0.3038024304194433,
+   "delay_ps": {
+    "Y_P": 170.51177299361075,
+    "Y_N": 147.3003153679401
+   },
+   "skew_ps": 23.211457625670647,
+   "one_way_delay_ps": 170.51177299361075,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 29.32348841500437,
+    "SP3485 driver, slowest (data sheet)": 117.29395366001748
+   },
+   "layer_changes": {
+    "Y_P": 3,
+    "Y_N": 2
+   }
+  },
+  "Z_P/Z_N": {
+   "legs_mm": {
+    "Z_P": {
+     "F.Cu": 12.98,
+     "In2.Cu": 11.17,
+     "total": 24.15
+    },
+    "Z_N": {
+     "F.Cu": 8.24,
+     "In2.Cu": 18.18,
+     "total": 26.42
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "coupled_sections": {
+    "F.Cu": {
+     "coupled_mm": 3.5,
+     "median_gap_mm": 0.448,
+     "Zdiff": 108.02083545638033,
+     "Zodd": 54.01041772819016,
+     "kC": 0.044898196174182906,
+     "kL": 0.10320554705716556
+    },
+    "In2.Cu": {
+     "coupled_mm": 4.75,
+     "median_gap_mm": 0.464,
+     "Zdiff": 95.01332404235319,
+     "Zodd": 47.506662021176595,
+     "kC": 0.07331275054212616,
+     "kL": 0.07138013409439106
+    }
+   },
+   "coupled_share": 0.3122634367903104,
+   "delay_ps": {
+    "Z_P": 157.91963427830365,
+    "Z_N": 178.41805941400358
+   },
+   "skew_ps": 20.498425135699932,
+   "one_way_delay_ps": 178.41805941400358,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 28.02406895592298,
+    "SP3485 driver, slowest (data sheet)": 112.09627582369193
+   },
+   "layer_changes": {
+    "Z_P": 2,
+    "Z_N": 2
+   }
+  },
+  "ST_P/ST_N": {
+   "legs_mm": {
+    "ST_P": {
+     "F.Cu": 7.02,
+     "In2.Cu": 32.75,
+     "total": 39.77
+    },
+    "ST_N": {
+     "F.Cu": 5.44,
+     "In2.Cu": 22.01,
+     "total": 27.45
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "coupled_sections": {
+    "F.Cu": {
+     "coupled_mm": 3.25,
+     "median_gap_mm": 0.775,
+     "Zdiff": 113.10105933901761,
+     "Zodd": 56.550529669508805,
+     "kC": 0.014059314332262873,
+     "kL": 0.04945192047591009
+    },
+    "In2.Cu": {
+     "coupled_mm": 6.5,
+     "median_gap_mm": 0.393,
+     "Zdiff": 92.98085261915276,
+     "Zodd": 46.49042630957638,
+     "kC": 0.0925458771802447,
+     "kL": 0.09036962731041479
+    }
+   },
+   "coupled_share": 0.24515966809152626,
+   "delay_ps": {
+    "ST_P": 273.6802989495254,
+    "ST_N": 188.33508616545282
+   },
+   "skew_ps": 85.3452127840726,
+   "one_way_delay_ps": 273.6802989495254,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 18.269491882286143,
+    "SP3485 driver, slowest (data sheet)": 73.07796752914457
+   },
+   "layer_changes": {
+    "ST_P": 2,
+    "ST_N": 2
+   }
+  }
+ },
+ "xy2_100": {
+  "clock_MHz": 2.0,
+  "note": "one-way delays of 130-300 ps against 5-20 ns edges and a 250 ns half-period: the board legs are lumped wires"
+ }
+}

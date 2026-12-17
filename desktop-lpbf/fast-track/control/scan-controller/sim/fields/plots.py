@@ -13,6 +13,7 @@ import math
 import pathlib
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -94,10 +95,11 @@ def fig_shielding(video):
     fig, axs = plt.subplots(1, 3, figsize=s["fig"], sharey=True)
     titles = {"H": "Magnetic near field", "E": "Electric near field (0.1 m)", "plane": "Plane wave"}
     for ax, fld in zip(axs, ("H", "E", "plane")):
-        for lo, hi, lab in BANDS:
+        for b_i, (lo, hi, lab) in enumerate(BANDS):
             ax.axvspan(lo, hi, color=BAND, zorder=0, lw=0)
-            ax.text(math.sqrt(lo * hi), 121, lab, ha="center", va="bottom", color=TEXT2, fontsize=s["base"],
-                    rotation=90 if video else 0)
+            yl = 121 + (11 if (video and b_i % 2) else 0)        # staggered in the video variant
+            ax.text(math.sqrt(lo * hi), yl, lab, ha="center", va="bottom", color=TEXT2, fontsize=s["base"],
+                    clip_on=False)
         for i, (key, lab) in enumerate(SE_OPTIONS):
             y = np.clip(np.array(sw[key][fld]), 0, 120)
             ax.plot(f, y, color=SLOTS[i], lw=s["lw"], label=lab, zorder=3)
@@ -106,14 +108,15 @@ def fig_shielding(video):
         ax.set_ylim(0, 120)
         ax.set_xticks([1e2, 1e4, 1e6, 1e8])
         ax.set_xticklabels(["100 Hz", "10 kHz", "1 MHz", "100 MHz"])
-        ax.set_title(titles[fld], pad=(70 if video else 22))
+        ax.set_title(titles[fld], pad=(88 if video else 22))
         ax.set_xlabel("Frequency")
     axs[0].set_ylabel("Shielding effectiveness, dB (model)")
     h, lab = axs[0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=2.0, columnspacing=2.0)
+    fig.legend(h, lab, loc="lower center", ncol=2 if video else 3, bbox_to_anchor=(0.5, 0.0), handlelength=2.0,
+               columnspacing=2.0)
     fig.suptitle("Enclosure options: shielding with the connector cutouts and seams as open slots (model; capped at "
                  "120 dB)" if not video else "Enclosure shielding (model)", x=0.01, ha="left")
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.80 if video else 0.82, bottom=0.30 if video else 0.24,
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.78 if video else 0.82, bottom=0.36 if video else 0.24,
                         wspace=0.08)
     save(fig, "shielding_se_vs_frequency", video)
 
@@ -136,11 +139,13 @@ def fig_margins(video):
              "P4": "P4 gantry, by the head"}
     fig, ax = plt.subplots(figsize=s["fig"])
     yy = np.arange(len(VICTIMS))[::-1]
+    allv = []
     for i, (grp, vk, lab) in enumerate(VICTIMS):
         vals = []
         for pk in keys:
             r = res[pk][grp][vk]
             vals.append(r["margin_dB_open"] if grp == "board" else r["margin_dB_unshielded"])
+        allv += vals
         ax.plot([min(vals), max(vals)], [yy[i]] * 2, color=GRID, lw=s["lw"] * 2.5, zorder=1, solid_capstyle="round")
         for j, v in enumerate(vals):
             ax.plot(v, yy[i], marker=MARKERS[j], color=SLOTS[j], ms=s["ms"], ls="none", zorder=3,
@@ -148,16 +153,18 @@ def fig_margins(video):
     ax.set_yticks(yy)
     ax.set_yticklabels([v[2] for v in VICTIMS], color=TEXT)
     ax.grid(axis="y", visible=False)
-    ax.set_xlim(0, 145)
-    ax.set_xlabel("Margin below the victim's threshold, dB (simulated; board: no enclosure, cables: unshielded)")
+    ax.set_xlim(0, 5 * math.ceil(max(allv) / 5) + 5)
+    ax.set_xlabel("Margin below threshold, dB (simulated)" if video else
+                  "Margin below the victim's threshold, dB (simulated; board: no enclosure, cables: unshielded)")
     ref_line(ax, x=0, text="threshold", s=s)
     hl = [Line2D([], [], marker=MARKERS[j], color=SLOTS[j], ls="none", ms=s["ms"], label=names[k])
           for j, k in enumerate(keys)]
-    ax.legend(handles=hl, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, handletextpad=0.3,
+    ax.legend(handles=hl, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2 if video else 4, handletextpad=0.3,
               columnspacing=1.6)
-    fig.suptitle("Magnetic pickup is 50-140 dB under every threshold at every position (simulated)" if not video
+    lo, hi = 5 * math.floor(min(allv) / 5), 5 * math.ceil(max(allv) / 5)
+    fig.suptitle(f"Magnetic pickup is {lo}-{hi} dB under every threshold at every position (simulated)" if not video
                  else "Magnetic pickup vs threshold (simulated)", x=0.01, ha="left")
-    fig.subplots_adjust(left=0.30 if video else 0.24, right=0.98, top=0.80 if video else 0.84,
+    fig.subplots_adjust(left=0.30 if video else 0.24, right=0.97, top=0.76 if video else 0.84,
                         bottom=0.12 if video else 0.11)
     save(fig, "interference_margins", video)
 
@@ -189,6 +196,9 @@ def fig_transient(video):
                         markeredgecolor="white", markeredgewidth=0.8 if not video else 1.4)
             ax.set_yscale("log")
             ax.set_ylim(1e-4, 3e3)
+            ax.set_yticks([1e-4, 1e-2, 1, 1e2])
+            ax.set_yticklabels(["0.1 mV", "10 mV", "1 V", "100 V"])     # no superscripts (video text >= 24 pt)
+            ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
             ax.set_xticks([0, 20, 50, 100])
             if c_i == 0:
                 ref_line(ax, y=7.0, text="RS-422 common-mode limit, 7 V", s=s, where="right")
@@ -199,11 +209,11 @@ def fig_transient(video):
                 ax.set_xlabel("Gap to the aggressor cable, mm" if video else
                               "Gap between the XY2-100 cable and the aggressor cable, mm")
             if c_i == 0:
-                ax.set_ylabel("Peak common mode, V" if video else "Peak common mode, V (model; floor 0.1 mV)")
+                ax.set_ylabel("Peak common mode, V")
     h, lab = axs[0][0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0), columnspacing=2.0)
     fig.suptitle("XY2-100 cable beside a line carrying a fast transient, 1 m side by side (2D field solve + lumped "
-                 "model)" if not video else "EFT burst onto the XY2-100 cable (model)", x=0.01, ha="left")
+                 "model; floor 0.1 mV)" if not video else "EFT burst onto the XY2-100 cable (model)", x=0.01, ha="left")
     fig.subplots_adjust(left=0.09 if video else 0.08, right=0.985, top=0.83 if video else 0.88,
                         bottom=0.30 if video else 0.17, hspace=0.32, wspace=0.06)
     save(fig, "transient_common_mode", video)
@@ -267,15 +277,16 @@ def fig_fieldmap(video, cache={}):
         ax.set_xlim(ys[0], ys[-1])
         ax.set_ylim(zs[0], zs[-1])
     axs[0].set_ylabel("z, mm")
-    cb = fig.colorbar(im, ax=axs, shrink=0.85, pad=0.02, extend="both")
-    cb.set_label("Peak |B|, uT (simulated, sum of sources)")
+    top, bottom = (0.86, 0.12) if video else (0.88, 0.10)
+    fig.subplots_adjust(left=0.08, right=0.80, top=top, bottom=bottom, wspace=0.10)
+    cax = fig.add_axes([0.83, bottom + 0.06, 0.018, (top - bottom) * 0.8])
+    cb = fig.colorbar(im, cax=cax, extend="both")
+    cb.set_label("Peak |B|, µT (simulated, sum of sources)")
     cb.set_ticks(levels)
     cb.set_ticklabels([f"{v:g}" for v in levels])
     cb.outline.set_edgecolor(BASE)
     fig.suptitle("Magnetic field in a vertical slice through the cabinet and the bench, x = 490 mm (simulated; P4 is "
                  "off this slice)" if not video else "Magnetic field at x = 490 mm (simulated)", x=0.01, ha="left")
-    if video:
-        fig.subplots_adjust(left=0.07, right=0.86, top=0.88, bottom=0.12, wspace=0.05)
     save(fig, "field_map_x490", video)
 
 

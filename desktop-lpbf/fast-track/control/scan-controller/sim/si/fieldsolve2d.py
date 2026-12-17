@@ -308,3 +308,62 @@ def stripline_exact(w, b, er):
     k = 1 / math.cosh(math.pi * w / (2 * b))
     kp = math.sqrt(1 - k * k)
     return 30 * math.pi / math.sqrt(er) * ellipk(k * k) / ellipk(kp * kp)
+
+
+# --------------------------------------------------------------------------------------------------
+# The whole 4-layer stack, for traces on any layer (y = 0 at the bottom face of L4's copper is NOT used; y = 0 is the
+# top surface of L4 copper, so L4 copper is [-t_out, 0]).
+# --------------------------------------------------------------------------------------------------
+def stack_y(stack=STACK):
+    """Copper extents (y0, y1) per layer, mm: L4 (B.Cu) on the bottom, L1 (F.Cu) on top."""
+    s = stack
+    y = {}
+    a = s["pp"]
+    b = a + s["t_in"]
+    c = b + s["core"]
+    d = c + s["t_in"]
+    e = d + s["pp"]
+    y["B.Cu"] = (-s["t_out"], 0.0)
+    y["In2.Cu"] = (a, b)                 # the dielectric heights are JLC's: copper-to-copper 0.2104 / 1.065 / 0.2104
+    y["In1.Cu"] = (c, d)
+    y["F.Cu"] = (e, e + s["t_out"])
+    return y
+
+
+def stack_section(traces, planes, half=None, soldermask=True, stack=STACK, air=2.0):
+    """traces: [(name, layer, x_center, width)]; planes: {layer: [(x0, x1), ...]} copper held at 0 V (use
+    (-1e9, 1e9) for a full plane). Dielectrics: prepreg / core / prepreg, solder mask on both faces, air outside;
+    the box's top and bottom edges are far grounds (air mm away)."""
+    s = stack
+    Y = stack_y(s)
+    xs = [xc for _, _, xc, _ in traces]
+    ws = [w for _, _, _, w in traces]
+    xmid = 0.5 * (max(xs) + min(xs))
+    half = half or max(3.0, 0.5 * (max(xs) - min(xs)) + max(ws) + 2.5)
+    x0, x1 = xmid - half, xmid + half
+    yb, yt = Y["B.Cu"][0], Y["F.Cu"][1]
+    S = Section(x0, x1, yb - s["sm_sub"] - air, yt + s["sm_sub"] + air)
+    S.side_bc = "neumann"
+    S.add_diel(x0, x1, 0.0, Y["In2.Cu"][1], s["er_pp"])               # prepreg, and the resin between L3's traces
+    S.add_diel(x0, x1, Y["In2.Cu"][1], Y["In1.Cu"][0], s["er_core"])
+    S.add_diel(x0, x1, Y["In1.Cu"][0], Y["F.Cu"][0], s["er_pp"])
+    if soldermask:
+        S.add_diel(x0, x1, Y["F.Cu"][0], Y["F.Cu"][0] + s["sm_sub"], s["er_sm"])
+        S.add_diel(x0, x1, Y["B.Cu"][1] - s["sm_sub"], Y["B.Cu"][1], s["er_sm"])
+        for _, lay, xc, w in traces:
+            if lay == "F.Cu":
+                S.add_diel(xc - w / 2 - s["sm_trace"], xc + w / 2 + s["sm_trace"], Y["F.Cu"][0],
+                           Y["F.Cu"][1] + s["sm_trace"], s["er_sm"])
+            if lay == "B.Cu":
+                S.add_diel(xc - w / 2 - s["sm_trace"], xc + w / 2 + s["sm_trace"], Y["B.Cu"][0] - s["sm_trace"],
+                           Y["B.Cu"][1], s["er_sm"])
+    for lay, spans in planes.items():
+        y0, y1 = Y[lay]
+        for (a, b) in spans:
+            a, b = max(a, x0), min(b, x1)
+            if b > a:
+                S.add_gnd(a, b, y0, y1)
+    for name, lay, xc, w in traces:
+        y0, y1 = Y[lay]
+        S.add_cond(name, xc - w / 2, xc + w / 2, y0, y1)
+    return S

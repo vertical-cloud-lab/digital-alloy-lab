@@ -1,0 +1,779 @@
+{
+ "what": "Enclosure options for the FT-1 scan controller (issue 551): fit, shielding (fields sub-agent's model, plus this design's hood variants computed with the same functions), grounding, cost, lead time, machining, thermal path. Labels: model, published, est.",
+ "chosen": "a",
+ "rows": {
+  "a": {
+   "name": "(a) Die-cast aluminum box: Hammond 1590D + connector hood (chosen)",
+   "fit": "the 166 x 100 board fits with R6 notch for the front-middle boss; 27 mm over the tallest part (model)",
+   "shielding_dB_model": {
+    "as_built_with_hood_and_lid_gasket": {
+     "60 Hz (mains)": {
+      "H": 0.2,
+      "E": 149.1,
+      "plane": 133.0
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 31.9,
+      "E": 98.7,
+      "plane": 98.6
+     },
+     "100 kHz (SMPS)": {
+      "H": 34.5,
+      "E": 84.7,
+      "plane": 84.7
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 34.5,
+      "E": 58.7,
+      "plane": 58.7
+     },
+     "30 MHz": {
+      "H": 32.3,
+      "E": 35.2,
+      "plane": 35.2
+     },
+     "300 MHz": {
+      "H": 15.2,
+      "E": 15.2,
+      "plane": 15.2
+     }
+    },
+    "as_built_lid_on_screws": {
+     "60 Hz (mains)": {
+      "H": 0.2,
+      "E": 143.5,
+      "plane": 131.8
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 31.9,
+      "E": 93.1,
+      "plane": 93.0
+     },
+     "100 kHz (SMPS)": {
+      "H": 34.5,
+      "E": 79.1,
+      "plane": 79.1
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 34.0,
+      "E": 53.1,
+      "plane": 53.1
+     },
+     "30 MHz": {
+      "H": 27.9,
+      "E": 29.6,
+      "plane": 29.6
+     },
+     "300 MHz": {
+      "H": 9.6,
+      "E": 9.6,
+      "plane": 9.6
+     }
+    },
+    "fields_agent_open_cutouts_gasketed": {
+     "60 Hz (mains)": {
+      "H": 0.2,
+      "E": 146.7,
+      "plane": 132.6
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 29.8,
+      "E": 96.3,
+      "plane": 96.2
+     },
+     "100 kHz (SMPS)": {
+      "H": 31.8,
+      "E": 82.3,
+      "plane": 82.3
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 31.8,
+      "E": 56.3,
+      "plane": 56.3
+     },
+     "30 MHz": {
+      "H": 30.6,
+      "E": 32.8,
+      "plane": 32.8
+     },
+     "300 MHz": {
+      "H": 12.8,
+      "E": 12.8,
+      "plane": 12.8
+     }
+    }
+   },
+   "grounding": "the box is chassis: M5 stud + 4 mm2 to PE, floor screws to the panel; DB-25 shell to the wall through its jack posts; cable shields 360 degrees in the EMC glands on the hood",
+   "cost": "box ~$20-50 (distributor listings in search results, 2026-12-17; no live quote: Digi-Key's API returned 401); hood, 3 glands, standoffs ~$40-70 (est.)",
+   "lead_time": "stock item at distributors (est. 2-5 days shipped); hood bent in-house (est. 1 h)",
+   "machining": "CNC or drill and file: D cutout + spot-face, 3 rectangular cutouts, USB slot, 8 holes, 4 tapped M3 (est. 2-3 h by hand, under 1 h on a CNC mill)",
+   "thermal": "board -> 4 brass standoffs -> 2.5 mm aluminum floor -> bench or back panel; 1 340 cm2 of outside surface (model)"
+  },
+  "b": {
+   "name": "(b) Plastic DIN-rail housing + tinplate shield can",
+   "fit": "does not fit: the 12-module housing takes a 208 x 86.5 board (CamdenBoss data); ours is 166 x 100 and would be redrawn long and narrow",
+   "shielding_dB_model": {
+    "can_over_logic": {
+     "60 Hz (mains)": {
+      "H": 4.9,
+      "E": 142.2,
+      "plane": 108.8
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 20.6,
+      "E": 91.7,
+      "plane": 91.0
+     },
+     "100 kHz (SMPS)": {
+      "H": 44.7,
+      "E": 77.7,
+      "plane": 77.7
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 50.0,
+      "E": 51.7,
+      "plane": 51.7
+     },
+     "30 MHz": {
+      "H": 28.2,
+      "E": 28.2,
+      "plane": 28.2
+     },
+     "300 MHz": {
+      "H": 8.2,
+      "E": 8.2,
+      "plane": 8.2
+     }
+    }
+   },
+   "grounding": "the can is the logic ground, the DIN clip is plastic: the box can't bond to PE; cable shields need a separate clamp bar",
+   "cost": "housing ~$20-40, can ~$10-30 (est.), plus a board redesign",
+   "lead_time": "housing stock (est.); board redesign 1-2 weeks (est.)",
+   "machining": "terminal windows cut in plastic; the can soldered to the board",
+   "thermal": "PC/ABS (k ~0.2 W/m K, published typical): the board heats the air inside the cabinet"
+  },
+  "c": {
+   "name": "(c) Conductive 3D-printed box (same inside as the 1590D)",
+   "fit": "fits (designed around the board); 185 x 118 x 57 outside (model)",
+   "shielding_dB_model": {
+    "print_protopasta": {
+     "60 Hz (mains)": {
+      "H": 0.0,
+      "E": 135.0,
+      "plane": 9.2
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 0.0,
+      "E": 84.6,
+      "plane": 9.2
+     },
+     "100 kHz (SMPS)": {
+      "H": 0.0,
+      "E": 70.6,
+      "plane": 9.2
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 0.0,
+      "E": 44.6,
+      "plane": 9.1
+     },
+     "30 MHz": {
+      "H": 0.0,
+      "E": 21.2,
+      "plane": 7.9
+     },
+     "300 MHz": {
+      "H": 0.0,
+      "E": 1.9,
+      "plane": 0.9
+     }
+    },
+    "print_graphene": {
+     "60 Hz (mains)": {
+      "H": 0.0,
+      "E": 139.1,
+      "plane": 39.6
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 0.0,
+      "E": 88.6,
+      "plane": 39.5
+     },
+     "100 kHz (SMPS)": {
+      "H": 0.0,
+      "E": 74.6,
+      "plane": 39.4
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 0.0,
+      "E": 48.6,
+      "plane": 37.0
+     },
+     "30 MHz": {
+      "H": 8.1,
+      "E": 25.1,
+      "plane": 23.7
+     },
+     "300 MHz": {
+      "H": 4.7,
+      "E": 5.1,
+      "plane": 5.0
+     }
+    },
+    "print_electrifi": {
+     "60 Hz (mains)": {
+      "H": 0.0,
+      "E": 139.2,
+      "plane": 79.5
+     },
+     "20 kHz (PWM, SSR edges)": {
+      "H": 0.0,
+      "E": 88.7,
+      "plane": 76.9
+     },
+     "100 kHz (SMPS)": {
+      "H": 2.5,
+      "E": 74.7,
+      "plane": 70.8
+     },
+     "2 MHz (XY2-100 clock)": {
+      "H": 22.1,
+      "E": 48.7,
+      "plane": 48.5
+     },
+     "30 MHz": {
+      "H": 24.1,
+      "E": 25.2,
+      "plane": 25.2
+     },
+     "300 MHz": {
+      "H": 5.2,
+      "E": 5.2,
+      "plane": 5.2
+     }
+    }
+   },
+   "conductivity": {
+    "pla_protopasta": {
+     "label": "Conductive PLA (Proto-pasta), 3 mm print",
+     "sigma_S_per_m": 3.3333333333333335,
+     "surface_resistance_ohm_sq": 100.0,
+     "skin_depth_mm_at_100kHz": 871.728,
+     "skin_depth_mm_at_100MHz": 27.5664,
+     "plane_wave_wall_SE_dB_at_100MHz": 9.2,
+     "magnetic_wall_SE_dB_at_100kHz": 0.0,
+     "magnetic_wall_SE_dB_at_60Hz": 0.0
+    },
+    "pla_graphene": {
+     "label": "Graphene PLA (Black Magic 3D), 3 mm print",
+     "sigma_S_per_m": 166.66666666666666,
+     "surface_resistance_ohm_sq": 2.0,
+     "skin_depth_mm_at_100kHz": 123.281,
+     "skin_depth_mm_at_100MHz": 3.8985,
+     "plane_wave_wall_SE_dB_at_100MHz": 39.6,
+     "magnetic_wall_SE_dB_at_100kHz": 0.0,
+     "magnetic_wall_SE_dB_at_60Hz": 0.0
+    },
+    "electrifi": {
+     "label": "Electrifi (copper-polyester), 3 mm print",
+     "sigma_S_per_m": 16666.666666666668,
+     "surface_resistance_ohm_sq": 0.019999999999999997,
+     "skin_depth_mm_at_100kHz": 12.328,
+     "skin_depth_mm_at_100MHz": 0.3898,
+     "plane_wave_wall_SE_dB_at_100MHz": 119.6,
+     "magnetic_wall_SE_dB_at_100kHz": 2.8,
+     "magnetic_wall_SE_dB_at_60Hz": 0.0
+    },
+    "petg_esd": {
+     "label": "ESD-safe PETG (3DXSTAT), 3 mm print",
+     "sigma_S_per_m": 3.3333333333333333e-06,
+     "surface_resistance_ohm_sq": 100000000.0,
+     "skin_depth_mm_at_100kHz": 871727.525,
+     "skin_depth_mm_at_100MHz": 27566.4448,
+     "plane_wave_wall_SE_dB_at_100MHz": 0.0,
+     "magnetic_wall_SE_dB_at_100kHz": -0.0,
+     "magnetic_wall_SE_dB_at_60Hz": 0.0
+    },
+    "al_diecast": {
+     "label": "Die-cast aluminum (Hammond 1590), 2.0 mm",
+     "sigma_S_per_m": 14000000.0,
+     "surface_resistance_ohm_sq": 3.571428571428572e-05,
+     "skin_depth_mm_at_100kHz": 0.425,
+     "skin_depth_mm_at_100MHz": 0.0135,
+     "plane_wave_wall_SE_dB_at_100MHz": 300.0,
+     "magnetic_wall_SE_dB_at_100kHz": 72.6,
+     "magnetic_wall_SE_dB_at_60Hz": 0.41
+    }
+   },
+   "grounding": "poor: carbon-black PLA ~30 ohm cm (published), so a stud or insert makes a contact of tens to hundreds of ohms (est.); Electrifi better but hard to print and not in stock",
+   "cost": "filament ~$15-25 for conductive PLA, ~$150+ for Electrifi (est.)",
+   "lead_time": "a 10-14 h print (est.)",
+   "machining": "none: printed with the openings; brass heat-set inserts",
+   "thermal": "PLA softens near 55-60 C (published Tg); k ~0.2-0.5 W/m K (est.)"
+  }
+ },
+ "hood_variants": {
+  "al_hood_gasket": {
+   "label": "1a + hood: 1590D, hood with EMC glands, conductive gasket in the lid",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws (spot-faced wall)",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout 12 x 9 with the plug in it",
+     "L_mm": 12.0,
+     "D_mm": 9.0,
+     "count": 1
+    },
+    {
+     "name": "24 V nylon M16 gland hole in the hood (16.3 mm)",
+     "L_mm": 16.299999999999997,
+     "D_mm": 16.299999999999997,
+     "count": 1
+    },
+    {
+     "name": "hood rear seam on a conductive gasket",
+     "L_mm": 10.0,
+     "D_mm": 0.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam with a conductive gasket",
+     "L_mm": 10.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.4,
+      "with_openings_dB": 0.2
+     },
+     "E": {
+      "wall_dB": 272.5,
+      "with_openings_dB": 149.1
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 133.0
+     }
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 2.8,
+      "with_openings_dB": 2.5
+     },
+     "E": {
+      "wall_dB": 262.9,
+      "with_openings_dB": 139.6
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 130.6
+     }
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 14.5,
+      "with_openings_dB": 13.7
+     },
+     "E": {
+      "wall_dB": 248.0,
+      "with_openings_dB": 124.7
+     },
+     "plane": {
+      "wall_dB": 134.5,
+      "with_openings_dB": 122.2
+     }
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 43.2,
+      "with_openings_dB": 31.9
+     },
+     "E": {
+      "wall_dB": 224.8,
+      "with_openings_dB": 98.7
+     },
+     "plane": {
+      "wall_dB": 137.3,
+      "with_openings_dB": 98.6
+     }
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 62.8,
+      "with_openings_dB": 34.3
+     },
+     "E": {
+      "wall_dB": 224.1,
+      "with_openings_dB": 88.4
+     },
+     "plane": {
+      "wall_dB": 146.8,
+      "with_openings_dB": 88.4
+     }
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 72.6,
+      "with_openings_dB": 34.5
+     },
+     "E": {
+      "wall_dB": 226.4,
+      "with_openings_dB": 84.7
+     },
+     "plane": {
+      "wall_dB": 152.8,
+      "with_openings_dB": 84.7
+     }
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 83.5,
+      "with_openings_dB": 34.6
+     },
+     "E": {
+      "wall_dB": 230.3,
+      "with_openings_dB": 81.2
+     },
+     "plane": {
+      "wall_dB": 160.2,
+      "with_openings_dB": 81.2
+     }
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 227.3,
+      "with_openings_dB": 34.5
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 58.7
+     },
+     "plane": {
+      "wall_dB": 281.6,
+      "with_openings_dB": 58.7
+     }
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 34.3
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 49.1
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 49.1
+     }
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 34.0
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 44.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 44.7
+     }
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 32.3
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 35.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 35.2
+     }
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 24.7
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 24.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 24.7
+     }
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 15.2
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 15.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 15.2
+     }
+    }
+   }
+  },
+  "al_hood_screws": {
+   "label": "1a + hood: 1590D, hood with EMC glands, lid on its 6 screws (no gasket)",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws (spot-faced wall)",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout 12 x 9 with the plug in it",
+     "L_mm": 12.0,
+     "D_mm": 9.0,
+     "count": 1
+    },
+    {
+     "name": "24 V nylon M16 gland hole in the hood (16.3 mm)",
+     "L_mm": 16.299999999999997,
+     "D_mm": 16.299999999999997,
+     "count": 1
+    },
+    {
+     "name": "hood rear seam on a conductive gasket",
+     "L_mm": 10.0,
+     "D_mm": 0.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam between screws (89 mm)",
+     "L_mm": 89.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.4,
+      "with_openings_dB": 0.2
+     },
+     "E": {
+      "wall_dB": 272.5,
+      "with_openings_dB": 143.5
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 131.8
+     }
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 2.8,
+      "with_openings_dB": 2.5
+     },
+     "E": {
+      "wall_dB": 262.9,
+      "with_openings_dB": 134.0
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 128.2
+     }
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 14.5,
+      "with_openings_dB": 13.7
+     },
+     "E": {
+      "wall_dB": 248.0,
+      "with_openings_dB": 119.1
+     },
+     "plane": {
+      "wall_dB": 134.5,
+      "with_openings_dB": 117.7
+     }
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 43.2,
+      "with_openings_dB": 31.9
+     },
+     "E": {
+      "wall_dB": 224.8,
+      "with_openings_dB": 93.1
+     },
+     "plane": {
+      "wall_dB": 137.3,
+      "with_openings_dB": 93.0
+     }
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 62.8,
+      "with_openings_dB": 34.3
+     },
+     "E": {
+      "wall_dB": 224.1,
+      "with_openings_dB": 82.8
+     },
+     "plane": {
+      "wall_dB": 146.8,
+      "with_openings_dB": 82.8
+     }
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 72.6,
+      "with_openings_dB": 34.5
+     },
+     "E": {
+      "wall_dB": 226.4,
+      "with_openings_dB": 79.1
+     },
+     "plane": {
+      "wall_dB": 152.8,
+      "with_openings_dB": 79.1
+     }
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 83.5,
+      "with_openings_dB": 34.6
+     },
+     "E": {
+      "wall_dB": 230.3,
+      "with_openings_dB": 75.6
+     },
+     "plane": {
+      "wall_dB": 160.2,
+      "with_openings_dB": 75.6
+     }
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 227.3,
+      "with_openings_dB": 34.0
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 53.1
+     },
+     "plane": {
+      "wall_dB": 281.6,
+      "with_openings_dB": 53.1
+     }
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 33.0
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 43.5
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 43.5
+     }
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 32.0
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 39.1
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 39.1
+     }
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 27.9
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 29.6
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 29.6
+     }
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 19.1
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 19.1
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 19.1
+     }
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 9.6
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 9.6
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 9.6
+     }
+    }
+   }
+  }
+ },
+ "din": {
+  "model": "CamdenBoss CNMB/12 class DIN-rail modular housing, 12 modules",
+  "L": 212.1,
+  "H": 90.0,
+  "D": 58.0,
+  "front_w": 45.0,
+  "shoulder_z": 44.0,
+  "pcb_max": [
+   208.0,
+   86.5
+  ],
+  "basis": "CamdenBoss CNMB series data (12-module size: 212.1 x 90 x 58, horizontal PCB 208 x 86.5), read 2026-12-17 from search results; est. where not stated"
+ },
+ "printed": {
+  "wall": 3.0,
+  "floor": 3.0,
+  "lid": 3.0,
+  "inside": [
+   179.0,
+   112.0,
+   51.0
+  ],
+  "r": 4.0
+ }
+}

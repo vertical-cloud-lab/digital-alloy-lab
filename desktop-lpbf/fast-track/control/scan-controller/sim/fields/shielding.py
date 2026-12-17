@@ -74,11 +74,13 @@ MATERIALS = {
 # Enclosure options: the wall material, the volume-equivalent radius, and the openings.
 # Openings: (name, longest side L [m], equivalent diameter D [m] for the magnetic leakage, count)
 # ------------------------------------------------------------------------------------------------
-CUTOUTS = [("DB-25 shell, flange held at its two jack screws", 0.039, 0.024, 1),
-           ("laser I/O terminal block cutout", 0.022, 0.017, 1),
-           ("status-input terminal block cutout", 0.022, 0.017, 1),
-           ("24 V terminal block cutout", 0.013, 0.013, 1),
-           ("micro-USB cutout", 0.009, 0.005, 1)]
+CUTOUTS = [   # the 1590D's openings as the enclosure CAD has them (../../enclosure/out/enclosure.json), worst case
+    ("DB-25 cutout 39.5 x 11 mm, as an open slot (a mated plug with a metal backshell closes most of it)",
+     0.0395, 0.0235, 1),
+    ("hood: nylon M16 gland for the 24 V cable, 16.3 mm hole", 0.0163, 0.0163, 1),
+    ("hood: EMC M16 glands with the cable shields clamped (est. 4 mm effective)", 0.004, 0.004, 2),
+    ("hood's rear edges, conductive fabric-over-foam gasket (contact every ~10 mm)", 0.010, 0.0, 1),
+    ("micro-USB cutout 12 x 9 mm, right end", 0.012, 0.0117, 1)]
 SEAM_SCREWED = ("lid seam, 4 corner screws, no gasket (slot between screws)", 0.17, 0.0, 1)
 SEAM_GASKETED = ("lid seam with a conductive gasket (contact every ~10 mm)", 0.010, 0.0, 1)
 
