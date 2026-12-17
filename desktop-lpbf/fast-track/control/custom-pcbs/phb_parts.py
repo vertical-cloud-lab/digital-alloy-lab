@@ -85,7 +85,7 @@ DK_MPN = {
     "PZ254-1-20-Z-8.5": "PPTC201LFBN-RC",
     "74HCT125PW,118": "SN74HCT125PWR",
     "SS34": "SS34-E3/57T",
-    "B5819W SL": "B5819W-7-F",
+    "B5819W SL": "B5819W-TP",  # MCC; the Diodes Inc. -7-F is not listed
     "SMBJ33A": "SMBJ33A-13-F",
     "SMBJ15A": "SMBJ15A-13-F",
     "mSMD110-33V": "1812L110/33MR",
@@ -167,9 +167,13 @@ def digikey(mpn, cid, tok):
                 dk_status=(d.get("ProductStatus") or {}).get("Status"), dk_url=d.get("ProductUrl"))
 
 
+# JLC's keyword search misses part numbers with a space in them; search those by their LCSC code instead
+JLC_CODE = {"B5819W SL": "C8598"}
+
+
 def jlc(mpn):
     url = "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList"
-    req = urllib.request.Request(url, data=json.dumps({"keyword": mpn, "currentPage": 1, "pageSize": 5}).encode(),
+    req = urllib.request.Request(url, data=json.dumps({"keyword": JLC_CODE.get(mpn, mpn), "currentPage": 1, "pageSize": 5}).encode(),
                                  headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}, method="POST")
     for attempt in range(3):
         try:
@@ -182,7 +186,7 @@ def jlc(mpn):
             time.sleep(3)
     model = lambda c: (c.get("componentModelEn") or "").upper()  # noqa: E731
     stocked = lambda c: (c.get("stockCount") or 0) > 0  # noqa: E731
-    exact = [c for c in lst if model(c) == mpn.upper()]
+    exact = [c for c in lst if model(c) == mpn.upper() or c.get("componentCode") == JLC_CODE.get(mpn)]
     # prefer an exact match in stock, then a stocked variant of the same part (JLC lists placeholders with none)
     pool = ([c for c in exact if stocked(c)] or [c for c in lst if model(c).startswith(mpn.upper()) and stocked(c)]
             or exact)
@@ -284,7 +288,7 @@ def write_md(rows, e, e2):
          f"| US duty and fees ({int(j['duty_frac'][0] * 100)}-{int(j['duty_frac'][1] * 100)} %, estimate) "
          f"| {rng(*e['duty'])} | {rng(*e2['duty'])} |",
          f"| Half of one DHL shipment with issue 551's board (estimate) | {rng(*j['ship_share_usd'])} | {rng(*j['ship_share_usd'])} |",
-         f"| Bought loose: a Pico 2 a board (Digi-Key, live); the through-hole parts and plugs (LCSC, shipped with the JLC order; live) "
+         f"| Bought loose: one Pico 2 per board (Digi-Key, live); the through-hole parts and plugs (LCSC, shipped with the JLC order; live) "
          f"| ${e['loose']:.2f} | ${e2['loose']:.2f} |",
          f"| Off the board: {', '.join(n for n, _, _ in OFF_BOARD)} | ${e['off_board']:.2f} | ${e2['off_board']:.2f} |",
          f"| **Total** | **{rng(*e['total'])}** | **{rng(*e2['total'])}** |",

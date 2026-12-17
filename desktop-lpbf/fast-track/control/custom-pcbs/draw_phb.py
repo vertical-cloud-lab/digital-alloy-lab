@@ -8,6 +8,7 @@ The schematic needs schemdraw (as control/diagrams/draw.py).
 from __future__ import annotations
 
 import pathlib
+import re
 import shutil
 import subprocess
 
@@ -151,8 +152,11 @@ def schematic():
     """Draws img/phb-schematic-<n>.{svg,png} from phb_netlist.PARTS: each IC and connector with its pins, a net label
     at every pin (colored by domain), and the two-terminal parts in a grid with their nets at each end. A net-label
     schematic: parts with the same net label are connected."""
+    import matplotlib
     import schemdraw
     import schemdraw.elements as elm
+
+    matplotlib.rcParams["svg.hashsalt"] = "phb-schematic"  # fixed clip-path ids, so re-runs diff cleanly
 
     import phb_netlist as nl
     col = {nl.L: "#1d4ed8", nl.F24: "#b45309", nl.F12: "#15803d", nl.F48: "#be123c"}
@@ -230,6 +234,9 @@ def schematic():
             stem = "phb-schematic-" + sheet.split()[0]
             d.save(str(IMG / f"{stem}.svg"))
             d.save(str(IMG / f"{stem}.png"), dpi=110)
+            # drop the timestamp so a re-run with no change leaves the SVG unchanged in git
+            svg = IMG / f"{stem}.svg"
+            svg.write_text(re.sub(r"\s*<dc:date>[^<]*</dc:date>", "", svg.read_text()))
 
 
 if __name__ == "__main__":
