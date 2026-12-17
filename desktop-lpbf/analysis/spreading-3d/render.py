@@ -179,10 +179,11 @@ def anim(out, cases, layer, window, every, fps, width_px=1100):
     print("wrote", out, n // every, "frames")
 
 
-def tops(out, cases, layer, px=5e-6):
-    """Top views of the measured zone after layer `layer`: the diameter of the topmost particle per pixel."""
+def tops(out, cases, layer, px=5e-6, fresh=False):
+    """Top views of the measured zone after layer `layer`: the diameter of the topmost particle per pixel. fresh: color
+    only the particles laid in this layer (its dose); older powder on top shows light gray, bare plate dark gray."""
     rows = len(cases)
-    fig, axes = plt.subplots(rows, 1, figsize=(11, 1.15 * rows + 0.8), squeeze=False)
+    fig, axes = plt.subplots(rows, 1, figsize=(11, 1.15 * rows + 1.3), squeeze=False)
     norm = Normalize(20, 70)
     for ax, (d, lab) in zip(axes[:, 0], cases):
         m = load_meta(d)
@@ -203,7 +204,7 @@ def tops(out, cases, layer, px=5e-6):
         xs = x0 + (np.arange(nx) + 0.5) * px
         ys = (np.arange(ny) + 0.5) * px
         sel = (x + r > x0) & (x - r < x1) & ~((fam == 60) & (np.abs(2 * r - 30e-6) < 1e-7))
-        for xi, yi, zi, ri in zip(x[sel], y[sel], z[sel], r[sel]):
+        for xi, yi, zi, ri, fi in zip(x[sel], y[sel], z[sel], r[sel], fam[sel]):
             ix0, ix1 = max(0, int((xi - ri - x0) / px)), min(nx, int((xi + ri - x0) / px) + 2)
             iy0, iy1 = max(0, int((yi - ri) / px)), min(ny, int((yi + ri) / px) + 2)
             if ix1 <= ix0 or iy1 <= iy0:
@@ -215,9 +216,15 @@ def tops(out, cases, layer, px=5e-6):
             blk = hm[iy0:iy1, ix0:ix1]
             upd = top > blk
             blk[upd] = top[upd]
-            dm[iy0:iy1, ix0:ix1][upd] = 2 * ri * 1e6
-        img = np.ma.masked_invalid(dm)
-        ax.set_facecolor("#d9d9d9")
+            dm[iy0:iy1, ix0:ix1][upd] = 2 * ri * 1e6 if (not fresh or fi == layer) else -1.0
+        img = np.ma.masked_invalid(np.where(dm < 0, np.nan, dm))
+        ax.set_facecolor("#9e9e9e")
+        if fresh:
+            old = np.ma.masked_where(~(dm < 0), np.ones_like(dm))
+            ax.imshow(old, cmap=LinearSegmentedColormap.from_list("old", ["#dcdcdc", "#dcdcdc"]), origin="lower",
+                      extent=(x0 * 1e3, x1 * 1e3, 0, W * 1e3), interpolation="nearest", aspect="equal")
+            cov = float(np.mean(dm > 0))
+            lab = f"{lab}: this layer's powder is on top over {cov:.0%} of the plate"
         ax.imshow(img, cmap=CMAP, norm=norm, origin="lower", extent=(x0 * 1e3, x1 * 1e3, 0, W * 1e3),
                   interpolation="nearest", aspect="equal")
         ax.set_yticks([])
@@ -226,11 +233,12 @@ def tops(out, cases, layer, px=5e-6):
             sp.set_visible(False)
         ax.set_title(lab, loc="left", fontsize=9.5, color=INK, pad=3)
     axes[-1, 0].set_xlabel("x along the stroke (mm)", fontsize=9, color=INK2)
-    cax = fig.add_axes([0.70, 0.015, 0.25, 0.012])
+    cax = fig.add_axes([0.55, 0.06, 0.4, 0.014])
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=CMAP), cax=cax, orientation="horizontal")
-    cb.set_label("diameter of the top particle (µm); gray: bare", fontsize=8, color=INK2)
+    cb.set_label("diameter of the top particle (µm); " + ("light gray: older powder on top; dark gray: bare plate"
+                 if fresh else "gray: bare"), fontsize=8, color=INK2)
     cb.ax.tick_params(labelsize=7, colors=INK2)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(out, dpi=130)
     plt.close(fig)
     print("wrote", out)
@@ -242,6 +250,7 @@ if __name__ == "__main__":
     ap.add_argument("out")
     ap.add_argument("cases", nargs="+")
     ap.add_argument("--layer", type=int, default=0)
+    ap.add_argument("--fresh", action="store_true", help="tops: color only this layer's powder")
     ap.add_argument("--window", type=float, default=5.0, help="mm of strip in view (anim)")
     ap.add_argument("--every", type=int, default=1)
     ap.add_argument("--fps", type=int, default=12)
@@ -250,4 +259,4 @@ if __name__ == "__main__":
     if a.cmd == "anim":
         anim(a.out, cs, a.layer, a.window, a.every, a.fps)
     else:
-        tops(a.out, cs, a.layer)
+        tops(a.out, cs, a.layer, fresh=a.fresh)
