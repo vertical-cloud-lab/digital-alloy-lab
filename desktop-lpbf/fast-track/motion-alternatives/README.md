@@ -29,10 +29,28 @@ fit checks for A and B come later today.
     the stage always pulls, giving 0.71 µm RMS and a worst layer of 2.4 µm (model).
   - The spring costs about $10-20 and goes on with the bridge pieces next week. The worst-case load on the stage
     stays about 25 N, against the 35 N gate.
+- **First coupons: about Tue Jan 26 - Wed Jan 27, against about Thu Feb 4 for the requisition.** The requisition's
+  date is Tue Feb 9 at the high end of the lead, and Tue Feb 16 if it takes 3 weeks to reach Zaber.
+- **It costs less, too:** about $5,500 for both stages and the bridge's pieces, against about $6,000 for the two
+  Zabers (both before tax).
+- **Why the recoater gets the card money:**
+  - It lives inside the argon box, at 37-39 °C and in powder.
+  - Its deck (MK-01), blade arm, shield and cordset gland are all drawn around the X-LSM150B.
+  - The piston sits outside, under the box floor, at about 27 °C, with room around it and a drawn alternative.
+  - A cheap or bridged piston is far easier to fit, measure and swap later than a cheap recoater.
+- **The bridge's limits:**
+  - **44 N:** enough for the Ø40 bed with one O-ring in the gland, not for the T3 bed's stack with two.
+  - **Moment:** Thorlabs doesn't rate the moment on the stage, so ftctl caps the recoater's thrust at a few N. The
+    stroke needs about 1.9 N.
+  - **Reversal:** the stage repeats to 15 µm when it reverses, but the piston only steps down while building.
+  - **The T3 bed later:** after first coupons, add the X-VSR20A-E01 (on its own, about $3,000) or issue 435's
+    BYU-built ball-screw piston (about $300).
 - **If BYU can pay eBay, option H is cheaper and keeps the drawn piston.**
-  - A used X-LSM150A (the older generation of the drawn recoater) is on eBay: item 257294464067. It costs $999 or
-    best offer, plus $199 expedited shipping and an import fee due at delivery. The seller is a business with 4,098
-    feedback (99.9 %), the item ships from Israel, returns are accepted for 30 days, and it's the last unit.
+  - A used X-LSM150A is on eBay: item 257294464067. It's the drawn recoater's body without the encoder, and with a
+    finer lead.
+  - It costs $999 or best offer, plus $199 expedited shipping and an import fee due at delivery. The seller is a
+    business with 4,098 feedback (99.9 %), the item ships from Israel, returns are accepted for 30 days, and it's the
+    last unit.
   - Pair it with a new X-VSR20A-E01 on the Zaber card order. Both axes are then Zabers on one chain, and the piston,
     gland and brackets stay as drawn. That's about $4,500 plus tax and the import fee, with first coupons still about
     Jan 27.
@@ -55,22 +73,6 @@ fit checks for A and B come later today.
       new parts.
     - If H's used stage fails its bench test, the X-LSM150B-E03 has to go through a requisition, not a second Zaber
       card order, and first coupons slip to February.
-- **First coupons: about Tue Jan 26 - Wed Jan 27, against about Thu Feb 4 for the requisition.** The requisition's
-  date is Tue Feb 9 at the high end of the lead, and Tue Feb 16 if it takes 3 weeks to reach Zaber.
-- **It costs less, too:** about $5,500 for both stages and the bridge's pieces, against about $6,000 for the two
-  Zabers (both before tax).
-- **Why the recoater gets the card money:**
-  - It lives inside the argon box, at 37-39 °C and in powder.
-  - Its deck (MK-01), blade arm, shield and cordset gland are all drawn around the X-LSM150B.
-  - The piston sits outside, under the box floor, at about 27 °C, with room around it and a drawn alternative.
-  - A cheap or bridged piston is far easier to fit, measure and swap later than a cheap recoater.
-- **The bridge's limits:**
-  - **44 N:** enough for the Ø40 bed with one O-ring in the gland, not for the T3 bed's stack with two.
-  - **Moment:** Thorlabs doesn't rate the moment on the stage, so ftctl caps the recoater's thrust at a few N. The
-    stroke needs about 1.9 N.
-  - **Reversal:** the stage repeats to 15 µm when it reverses, but the piston only steps down while building.
-  - **The T3 bed later:** after first coupons, add the X-VSR20A-E01 (on its own, about $3,000) or issue 435's
-    BYU-built ball-screw piston (about $300).
 
 ### Thursday, in this order
 
