@@ -144,6 +144,50 @@ def main():
         print(text)
         print(f"\n{len(text)} characters; study links pinned to {S.STUDY[:12]}, this folder to {sha[:12]}")
     write_questions(tl, study)
+    write_transcript(tl)
+
+
+def srt_cues(path):
+    """(start, end, text) for each cue of an SRT file, text on one line."""
+    def secs(t):
+        h, m, rest = t.split(":")
+        return int(h) * 3600 + int(m) * 60 + float(rest.replace(",", "."))
+    cues = []
+    for block in path.read_text().strip().split("\n\n"):
+        lines = block.strip().splitlines()
+        a, b = lines[1].split(" --> ")
+        cues.append((secs(a), secs(b), " ".join(lines[2:])))
+    return cues
+
+
+def write_transcript(tl):
+    """transcript.md: the narration as the captions show it (numerals, not spoken numbers), one paragraph per scene,
+    each headed by its time in the cut, for anyone who would rather read than watch."""
+    yt = HERE / "out" / "youtube.json"
+    vid = json.loads(yt.read_text()).get("video_id") if yt.exists() else None
+    cues = srt_cues(HERE / "captions.en.srt")
+    md = ["# Transcript: Copper DED or aluminum LPBF first?", "",
+          "The narration as the captions show it ([`captions.en.srt`](captions.en.srt)), one paragraph per scene, "
+          "each headed by its time in the cut" + (f" ([on YouTube](https://www.youtube.com/watch?v={vid}))" if vid
+                                                   else "") + ". The script with each scene's on-screen notes and "
+          "sources is [`script.md`](script.md); the questions, with where each answer goes, are "
+          "[`questions.md`](questions.md). Written by `describe.py`.", ""]
+    used, chapter = 0, None
+    for sc in tl["scenes"]:
+        a, b = sc["start"], sc["start"] + sc["seconds"]
+        mine = [c for c in cues if a - 0.05 <= c[0] < b]
+        used += len(mine)
+        if sc["chapter"] != chapter:
+            chapter = sc["chapter"]
+            md += [f"## {chapter}", ""]
+        at = stamp(a)
+        if vid:
+            at = f"[{at}](https://www.youtube.com/watch?v={vid}&t={int(a)}s)"
+        head = sc["title"] if sc["title"][-1] in ".?!" else sc["title"] + "."
+        md += [f"**{at} {head}** " + " ".join(c[2] for c in mine), ""]
+    assert used == len(cues), (used, len(cues))
+    (HERE / "transcript.md").write_text("\n".join(md))
+    print(f"wrote transcript.md ({len(cues)} cues in {len(tl['scenes'])} scenes)")
 
 
 def write_questions(tl, study):

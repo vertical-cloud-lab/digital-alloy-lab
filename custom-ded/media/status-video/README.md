@@ -13,7 +13,7 @@ PR 471 are changing the design in parallel; none of their work is in this cut.
 
 **On YouTube:** https://www.youtube.com/watch?v=R2FNKfitGIg (v2, 7:59; unlisted, a preliminary cut, subscribers
 not notified; uploaded 2026-12-17). The questions start at [6:41](https://www.youtube.com/watch?v=R2FNKfitGIg&t=401s);
-[`questions.md`](questions.md) links each one. The same cut is committed here as
+[`questions.md`](questions.md) links each one, [`transcript.md`](transcript.md) is the narration to read instead, and [`contact-sheet.jpg`](contact-sheet.jpg) shows every scene at a glance. The same cut is committed here as
 [`cuded-status-v2.mp4`](cuded-status-v2.mp4) (32 MB). The captions ([`captions.en.srt`](captions.en.srt)) are not
 attached on YouTube yet: the upload token lacks the captions scope (`out/youtube.json`), so they need the
 full-control token or YouTube Studio. v1 is superseded; see [Versions](#versions-and-errata-for-v1).
@@ -55,6 +55,8 @@ numbers, as committed.
 | [`captions.py`](captions.py) | writes `captions.en.srt`, timed by Whisper's word times and the narration's pauses |
 | [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits), and `questions.md` |
 | [`questions.md`](questions.md) | Q1–Q7 as asked, each with the decision it settles, the ping it feeds and a link to its time in the video |
+| [`transcript.md`](transcript.md) | the narration as the captions show it, one paragraph per scene, each linked to its time in the video (written by `describe.py`) |
+| [`contact-sheet.jpg`](contact-sheet.jpg), [`sheet.py`](sheet.py) | one frame from the middle of each scene of the uploaded cut, with its time and title, to see the whole video at a glance |
 | [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness; a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up; and frames that show each scene's own slide, with the animation at the right moment in the clip scenes. Result: `out/cut_check.json` |
 | [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail |
 | [`captions.en.srt`](captions.en.srt), [`chapters.txt`](chapters.txt), [`description.md`](description.md) | the captions, chapters and description as uploaded |
@@ -88,6 +90,7 @@ python ../../../youtube/yt_service.py upload /tmp/cuv/cuded-status.mp4 --title "
 /tmp/venv312/bin/python publish.py captions <video-id>   # refused by the upload-only token (see publish.py)
 /tmp/venv312/bin/python publish.py thumbnail <video-id>  # the title card
 python3 describe.py                            # again, so questions.md links each question to its time
+/tmp/venv312/bin/python sheet.py               # contact-sheet.jpg, from the committed cut
 ```
 
 ## Look and sound
