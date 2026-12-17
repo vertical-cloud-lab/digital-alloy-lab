@@ -1,0 +1,559 @@
+# Letter-of-intent targets, part by part (DAL issue 573, part of issue 568).
+# Source of market/loi_targets.csv: edit here, then run `python market/build_loi_targets.py`.
+# Public repo: no e-mail addresses, phone numbers or street addresses; names only for people who
+# spoke in public on the part (with the link), never at government labs or existing partners.
+
+parts:
+  P1-injector:
+    name: NASA 1.2K LOX/GH2 shear-coax injector PC020 (Inconel 625)
+    catalog_folder: nasa-1-2k-shear-coax-injector-pc020
+    ft1_piece: face core, 36 mm, D40 plate (PRINT_FIRST #5)
+    letter_part: >-
+      Printed Inconel 625 main-injector cores for LOX/hydrogen and LOX/methane engines, with NASA MSFC's
+      1.2K lbf PC020 shear-coax injector (32 elements, 2.25 in face, hot-fired over 7,000 s) as the public
+      reference; first article the 36 mm face core with 12 coax elements and 0.35 mm annular fuel gaps.
+    qualification_route: >-
+      NASA-STD-6030 (additive parts for spaceflight) with NASA-STD-6033 machine and facility controls; IN625
+      powder-bed specification ASTM F3056; CT and flow checks on the face core, then cold flow and hot fire
+      on the customer's stand (full test list: qualification/test_matrix.csv, DAL issue 572).
+    they_provide: >-
+      Element requirements or a releasable reference geometry, acceptance criteria (flow coefficient, CT
+      flaw limits), cold-flow or hot-fire test time, and in-kind cost share.
+  P2-tank:
+    name: SDL / Velo3D / ATI half-ESPA Ti-6Al-4V propellant tank with printed vane PMD
+    catalog_folder: sdl-velo3d-half-espa-titanium-propellant-tank
+    ft1_piece: wall and vane coupon, T3 plate (PRINT_FIRST #6)
+    letter_part: >-
+      Printed Ti-6Al-4V conformal propellant tanks with integral vane propellant-management devices for
+      ESPA-class spacecraft, with the SDL/Velo3D/ATI half-ESPA tank (qualified 2024: 600 psi proof, 1,875 psi
+      burst, 1,005 cycles, 14.1 Grms) as the reference; first article the 3.2 mm wall-and-vane coupon at the
+      fillet where the qualified tank yielded first.
+    qualification_route: >-
+      AIAA S-080 metallic pressure vessels, NASA-STD-6030 and NASA-STD-5019 fracture control, range safety
+      (AFSPCMAN 91-710 Vol. 3); Ti-6Al-4V powder-bed specification ASTM F2924; coupon tensile, fatigue,
+      toughness and crack growth, then proof, burst, pressure cycling and GEVS random vibration.
+    they_provide: >-
+      Tank requirements (MEOP, propellant, envelope), the vane-to-wall load cases, proof, burst and
+      vibration test time, and in-kind engineering.
+  P3-fuelnozzle:
+    name: GE LEAP fuel nozzle tip (CoCr), printed via the Delavan nozzle tip exit end
+    catalog_folder: ge-leap-fuel-nozzle-tip (print proxy delavan-am-nozzle-tip-us20140367494/print/)
+    ft1_piece: 0.395x on D40, or the Delavan exit end (15 mm)
+    letter_part: >-
+      Printed cobalt-chrome fuel-nozzle tips for gas-turbine combustors (the LEAP tip class), with the
+      Delavan/Collins patent nozzle tip (US 2014/0367494) exit end as the public print proxy: swirl vanes,
+      0.6 mm ports and a fuel prefilmer.
+    qualification_route: >-
+      The engine maker's process specification under the type certificate (14 CFR Part 33); SAE AMS7003
+      for the laser powder-bed process; CoCr powder-bed specification ASTM F3213; flow number and spray
+      pattern, CT of internal passages, then rig and engine test.
+    they_provide: >-
+      Flow-number and spray requirements for a nozzle-tip class, a releasable test geometry, flow-bench and
+      spray-rig time, and cost share.
+  P4-pylonbracket:
+    name: Arconic A350 XWB pylon bracket (Ti-6Al-4V)
+    catalog_folder: a350-xwb-pylon-bracket-arconic
+    ft1_piece: 0.292x on D40, or a full-size section
+    letter_part: >-
+      Printed Ti-6Al-4V airframe and pylon brackets (the Arconic A350 XWB pylon bracket class), printed as
+      a full-size section or at 0.292x on FT-1's 40 mm plate.
+    qualification_route: >-
+      Airframer process qualification under 14 CFR Part 25 or EASA CS-25; SAE AMS7003 (laser powder-bed
+      process) and ASTM F2924 (Ti-6Al-4V); static and fatigue coupons, CT, and a part-level static test;
+      for a replacement part, FAA Parts Manufacturer Approval (14 CFR Part 21 subpart K).
+    they_provide: >-
+      A bracket drawing and load cases, allowables targets, static and fatigue test support, and cost
+      share.
+  P5-kickbracket:
+    name: F-22 cockpit kick-panel bracket (titanium, replaced aluminum)
+    catalog_folder: f22-cockpit-kick-panel-bracket
+    ft1_piece: whole part at 0.6x, T3 plate (PRINT_FIRST #10)
+    letter_part: >-
+      Printed titanium F-22 cockpit kick-panel bracket (the part Hill AFB's 574th Aircraft Maintenance
+      Squadron installed in December 2018) and similar small titanium or aluminum sustainment spares; FT-1
+      prints the whole bracket at 0.6x on the T3 plate.
+    qualification_route: >-
+      USAF airworthiness (MIL-HDBK-516C) with the depot engineering authority's disposition for secondary,
+      non-safety-of-flight structure: stress analysis, Ti-6Al-4V coupons (ASTM F2924, E8, E466), fit check,
+      then install and inspect at the next depot visit, as in 2018.
+    they_provide: >-
+      The legacy drawing or a reverse-engineering data package, loads, fit-check and installation support
+      at depot, and a signed customer memorandum where the solicitation asks for one.
+  P6-horn:
+    name: PolarCube 118.75 GHz corrugated feed horn (AlSi10Mg)
+    catalog_folder: polarcube-corrugated-feed-horn-118ghz
+    ft1_piece: aperture end, D40 plate (PRINT_FIRST #1)
+    letter_part: >-
+      Printed aluminum (AlSi10Mg, then new space aluminum alloys) corrugated feed horns and waveguide parts
+      for smallsat microwave radiometers and links, with the PolarCube 118.75 GHz horn (CU Boulder and
+      NIST, 2017) as the reference; first article the aperture end with 0.28 mm corrugation teeth.
+    qualification_route: >-
+      RF acceptance on an antenna range (gain, pattern, return loss), dimensional and surface-roughness
+      checks, GEVS random vibration and thermal vacuum; AlSi10Mg powder-bed specification ASTM F3318;
+      NASA-STD-6030 for spaceflight additive parts.
+    they_provide: >-
+      RF requirements (band, gain, sidelobes, VSWR), a horn design to print, antenna-range time, and
+      in-kind engineering.
+
+targets:
+  # ---------------------------------------------------------------- P1-injector
+  - part_id: P1-injector
+    target: Agile Space Industries
+    unit_or_program: in-space thrusters and test site
+    location: Durango, Colorado
+    region: intermountain-west
+    target_type: in-space-propulsion
+    relation_to_part: makes printed bipropellant thrusters and their injectors, and hot-fires them itself
+    role_to_approach: head of additive manufacturing or VP of engineering
+    gain: Faster injector-face iteration and small-lot alloy data without tying up its production printers.
+    likelihood: 4
+    likelihood_reason: regional, small and AM-centric; a letter costs it little
+    value: 4
+    value_reason: makes the injector family and owns hot-fire stands
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/nasa-1-2k-shear-coax-injector-pc020]
+  - part_id: P1-injector
+    target: Ursa Major
+    unit_or_program: engine production
+    location: Berthoud, Colorado
+    region: intermountain-west
+    target_type: launch-propulsion
+    relation_to_part: prints its engines, injectors included
+    role_to_approach: head of additive manufacturing or propulsion manufacturing lead
+    gain: Injector-face feature limits and new nickel-alloy options from small powder lots.
+    likelihood: 3
+    likelihood_reason: regional and AM-heavy, but a fast-moving company with its own printers
+    value: 4
+    value_reason: makes the injector family in volume
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/nasa-1-2k-shear-coax-injector-pc020]
+  - part_id: P1-injector
+    target: United Launch Alliance
+    unit_or_program: propulsion engineering
+    location: Centennial, Colorado
+    region: intermountain-west
+    target_type: launch-propulsion
+    relation_to_part: buys RL10 and BE-4 engines, whose makers print injector parts
+    role_to_approach: propulsion engineering lead
+    gain: A second, data-rich source of injector qualification data for its engine suppliers.
+    likelihood: 2
+    likelihood_reason: buys engines rather than injectors; large company
+    value: 3
+    value_reason: a credible end user, little direct volume
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/nasa-1-2k-shear-coax-injector-pc020]
+  - part_id: P1-injector
+    target: L3Harris Aerojet Rocketdyne
+    unit_or_program: RL10 and RS-25 programs
+    location: national
+    region: national
+    target_type: launch-propulsion
+    relation_to_part: makes RL10 and RS-25, both with printed injector or chamber parts
+    role_to_approach: additive manufacturing engineering lead
+    gain: Feature-limit and alloy data for printed injector faces.
+    likelihood: 2
+    likelihood_reason: large prime that prints in-house
+    value: 5
+    value_reason: makes the market family's anchor engines
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/nasa-1-2k-shear-coax-injector-pc020]
+  - part_id: P1-injector
+    target: NASA Marshall Space Flight Center
+    unit_or_program: additive propulsion development (originator of PC020)
+    location: Huntsville, Alabama
+    region: national
+    target_type: gov-lab
+    relation_to_part: designed, printed and hot-fired the PC020 injectors
+    role_to_approach: additive manufacturing propulsion technology lead (role only)
+    gain: An independent small-scale printer that reproduces its public injector geometry.
+    likelihood: 2
+    likelihood_reason: civil servants rarely sign letters for outside proposals
+    value: 5
+    value_reason: owns the anchor part and the hot-fire stands
+    confidence: draft
+    sources: [https://ntrs.nasa.gov/citations/20180006344]
+
+  # ---------------------------------------------------------------- P2-tank
+  - part_id: P2-tank
+    target: Space Dynamics Laboratory
+    unit_or_program: propulsion tank design and qualification
+    location: North Logan, Utah
+    region: utah
+    target_type: spacecraft-instrument
+    relation_to_part: designed, analyzed and qualified the half-ESPA tank
+    role_to_approach: lead engineer for the printed tank program
+    gain: Low-cost coupon data on the vane-to-wall fillet and alloy options for the next tank.
+    likelihood: 4
+    likelihood_reason: Utah, published the part openly, and works with universities
+    value: 5
+    value_reason: owns the anchor part and its qualification campaign
+    confidence: draft
+    sources: [https://digitalcommons.usu.edu/smallsat/2024/all2024/128]
+  - part_id: P2-tank
+    target: Blue Canyon Technologies
+    unit_or_program: smallsat buses
+    location: Colorado
+    region: intermountain-west
+    target_type: smallsat-bus
+    relation_to_part: builds ESPA-class buses that carry propellant tanks
+    role_to_approach: propulsion subsystem lead
+    gain: Conformal tanks that add delta-V in the same bus envelope.
+    likelihood: 3
+    likelihood_reason: regional; part of a large corporation
+    value: 4
+    value_reason: buys tanks for many buses
+    confidence: draft
+    sources: [https://digitalcommons.usu.edu/smallsat/2024/all2024/128]
+  - part_id: P2-tank
+    target: York Space Systems
+    unit_or_program: smallsat buses
+    location: Denver, Colorado
+    region: intermountain-west
+    target_type: smallsat-bus
+    relation_to_part: builds ESPA-class buses in volume
+    role_to_approach: propulsion or structures lead
+    gain: Conformal tanks and a faster tank supply.
+    likelihood: 3
+    likelihood_reason: regional, production-focused
+    value: 4
+    value_reason: buys tanks in volume
+    confidence: draft
+    sources: [https://digitalcommons.usu.edu/smallsat/2024/all2024/128]
+  - part_id: P2-tank
+    target: AFRL Space Vehicles Directorate
+    unit_or_program: small spacecraft experiments
+    location: Kirtland AFB, New Mexico
+    region: intermountain-west
+    target_type: gov-lab
+    relation_to_part: flies ESPA-class experiments that need compact propulsion
+    role_to_approach: small spacecraft propulsion program manager (role only)
+    gain: Conformal tank options for its ESPA experiments.
+    likelihood: 2
+    likelihood_reason: government lab; letters go through an approval chain
+    value: 3
+    value_reason: an end user with requirements, little volume
+    confidence: draft
+    sources: [https://digitalcommons.usu.edu/smallsat/2024/all2024/128]
+  - part_id: P2-tank
+    target: Velo3D
+    unit_or_program: aerospace applications
+    location: California
+    region: national
+    target_type: am-service-bureau
+    relation_to_part: printed the half-ESPA tank
+    role_to_approach: aerospace applications lead
+    gain: Alloy and feature data that widen what its machines can qualify.
+    likelihood: 3
+    likelihood_reason: co-author of the part; check its current status
+    value: 3
+    value_reason: maker rather than buyer
+    confidence: draft
+    sources: [https://digitalcommons.usu.edu/smallsat/2024/all2024/128]
+
+  # ---------------------------------------------------------------- P3-fuelnozzle
+  - part_id: P3-fuelnozzle
+    target: Woodward
+    unit_or_program: aerospace fuel nozzles
+    location: Fort Collins, Colorado (headquarters)
+    region: intermountain-west
+    target_type: engine-component-supplier
+    relation_to_part: makes fuel nozzles for aircraft and industrial gas turbines
+    role_to_approach: fuel-nozzle manufacturing engineering lead
+    gain: Small-feature and alloy data for printed nozzle tips.
+    likelihood: 3
+    likelihood_reason: headquartered in the region; large supplier
+    value: 5
+    value_reason: makes the part family in volume
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/ge-leap-fuel-nozzle-tip]
+  - part_id: P3-fuelnozzle
+    target: Williams International
+    unit_or_program: Utah manufacturing site
+    location: Ogden, Utah
+    region: utah
+    target_type: engine-oem
+    relation_to_part: builds small turbofan engines
+    role_to_approach: manufacturing engineering lead
+    gain: Printed hot-section and fuel-system detail parts with short lead times.
+    likelihood: 3
+    likelihood_reason: Utah site, but its fuel system may not use nozzle tips of this type
+    value: 3
+    value_reason: an engine maker, uncertain fit to this part
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/ge-leap-fuel-nozzle-tip]
+  - part_id: P3-fuelnozzle
+    target: Honeywell Aerospace
+    unit_or_program: engines and APUs
+    location: Phoenix, Arizona
+    region: intermountain-west
+    target_type: engine-oem
+    relation_to_part: builds engines and APUs with fuel nozzles
+    role_to_approach: additive manufacturing engineering lead
+    gain: Small-feature data for nozzle and combustor parts.
+    likelihood: 2
+    likelihood_reason: large OEM with in-house AM
+    value: 4
+    value_reason: buys or makes the part family
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/ge-leap-fuel-nozzle-tip]
+  - part_id: P3-fuelnozzle
+    target: Collins Engine Nozzles
+    unit_or_program: ex-Delavan fuel nozzles
+    location: West Des Moines, Iowa
+    region: national
+    target_type: engine-component-supplier
+    relation_to_part: filed the patent used as the print proxy, makes printed fuel nozzles
+    role_to_approach: additive manufacturing engineering lead
+    gain: Feature-limit data on its own public nozzle-tip geometry.
+    likelihood: 2
+    likelihood_reason: large supplier with in-house AM
+    value: 5
+    value_reason: makes the part family and owns the proxy's patent
+    confidence: draft
+    sources: [https://patents.google.com/patent/US20140367494A1/en]
+  - part_id: P3-fuelnozzle
+    target: GE Aerospace
+    unit_or_program: Auburn, Alabama additive plant
+    location: Auburn, Alabama
+    region: national
+    target_type: engine-oem
+    relation_to_part: makes the LEAP fuel nozzle tip
+    role_to_approach: additive engineering lead
+    gain: Alloy and feature data for the next nozzle generation.
+    likelihood: 1
+    likelihood_reason: makes the part itself at scale
+    value: 5
+    value_reason: owns the anchor part
+    confidence: draft
+    sources: [https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines]
+
+  # ---------------------------------------------------------------- P4-pylonbracket
+  - part_id: P4-pylonbracket
+    target: Klune Industries
+    unit_or_program: aerostructure components
+    location: Spanish Fork, Utah
+    region: utah
+    target_type: aerostructure-supplier
+    relation_to_part: machines and forms titanium aerostructure parts for airframers
+    role_to_approach: engineering or new-technology manager
+    gain: A printed near-net-shape route for small titanium brackets that cuts machining waste.
+    likelihood: 4
+    likelihood_reason: near BYU and makes titanium airframe parts
+    value: 3
+    value_reason: a supplier, not the airframer
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/a350-xwb-pylon-bracket-arconic]
+  - part_id: P4-pylonbracket
+    target: Wencor (HEICO)
+    unit_or_program: aftermarket and PMA parts
+    location: Utah
+    region: utah
+    target_type: aftermarket-pma
+    relation_to_part: makes and sells replacement airframe parts, including PMA parts
+    role_to_approach: PMA engineering lead
+    gain: Printed replacement brackets with a PMA route and short lead times.
+    likelihood: 3
+    likelihood_reason: Utah roots; check its current Utah presence
+    value: 3
+    value_reason: replacement-part volume, not the A350 part itself
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/a350-xwb-pylon-bracket-arconic]
+  - part_id: P4-pylonbracket
+    target: Boeing
+    unit_or_program: Salt Lake City fabrication site
+    location: Salt Lake City, Utah
+    region: utah
+    target_type: airframe-oem
+    relation_to_part: builds airframe parts for Boeing aircraft
+    role_to_approach: site manufacturing technology lead
+    gain: Printed small brackets near its Utah line.
+    likelihood: 2
+    likelihood_reason: large OEM; site builds composite structure
+    value: 3
+    value_reason: an airframer, uncertain fit to titanium brackets at this site
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/a350-xwb-pylon-bracket-arconic]
+  - part_id: P4-pylonbracket
+    target: Howmet Aerospace
+    unit_or_program: successor to Arconic's aerospace business
+    location: national
+    region: national
+    target_type: aerostructure-supplier
+    relation_to_part: inherited Arconic's aerospace parts business, which printed the bracket
+    role_to_approach: additive manufacturing or titanium products lead
+    gain: Alloy and feature data for titanium brackets.
+    likelihood: 2
+    likelihood_reason: large supplier; check whether its AM work continues
+    value: 4
+    value_reason: maker of the anchor part's lineage
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/a350-xwb-pylon-bracket-arconic]
+  - part_id: P4-pylonbracket
+    target: Airbus
+    unit_or_program: Airbus Americas
+    location: Mobile, Alabama
+    region: national
+    target_type: airframe-oem
+    relation_to_part: owns the A350 pylon bracket
+    role_to_approach: additive manufacturing lead
+    gain: More suppliers able to qualify small titanium brackets.
+    likelihood: 1
+    likelihood_reason: large foreign-owned OEM; unlikely to sign quickly
+    value: 5
+    value_reason: owns the anchor part
+    confidence: draft
+    sources: [https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production]
+
+  # ---------------------------------------------------------------- P5-kickbracket
+  - part_id: P5-kickbracket
+    target: Ogden Air Logistics Complex
+    unit_or_program: 309th Maintenance Wing, 574th Aircraft Maintenance Squadron (F-22 depot)
+    location: Hill AFB, Utah
+    region: utah
+    target_type: defense-depot
+    relation_to_part: installed the printed bracket on an F-22 in December 2018 and maintains the fleet
+    role_to_approach: F-22 depot sustainment engineering lead
+    gain: A local source and data package for small titanium spares with short lead times.
+    likelihood: 4
+    likelihood_reason: next door, and the depot already uses printed spares
+    value: 5
+    value_reason: end user of the anchor part
+    confidence: draft
+    sources: [https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/]
+  - part_id: P5-kickbracket
+    target: Ogden Air Logistics Complex
+    unit_or_program: engineering directorate, reverse-engineering and AM lab
+    location: Hill AFB, Utah
+    region: utah
+    target_type: defense-depot
+    relation_to_part: the engineering authority for depot part substitutions
+    role_to_approach: additive manufacturing program lead in the engineering directorate
+    gain: Coupon and process data for its reverse-engineered printed parts.
+    likelihood: 4
+    likelihood_reason: has education partnership agreements with Utah universities
+    value: 4
+    value_reason: decides whether printed spares can fly
+    confidence: draft
+    sources: [https://engineering.usu.edu/news/main-feed/2023/hill-air-force-base-and-usu-sign-historic-agreement]
+  - part_id: P5-kickbracket
+    target: Utah Advanced Materials and Manufacturing Initiative (UAMMI)
+    unit_or_program: Utah AM and sustainment programs
+    location: Utah
+    region: utah
+    target_type: industry-consortium
+    relation_to_part: runs Utah programs that link manufacturers to Hill AFB sustainment needs
+    role_to_approach: executive director or program manager
+    gain: A Utah university capability to point depot problems at.
+    likelihood: 5
+    likelihood_reason: Utah consortium whose job is this kind of link
+    value: 2
+    value_reason: indirect; not a buyer
+    confidence: draft
+    sources: [https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/]
+  - part_id: P5-kickbracket
+    target: Lockheed Martin
+    unit_or_program: F-22 sustainment
+    location: national
+    region: national
+    target_type: airframe-oem
+    relation_to_part: partnered with the depot on the 2018 bracket
+    role_to_approach: F-22 sustainment engineering lead
+    gain: Faster substitution of corroding aluminum parts.
+    likelihood: 2
+    likelihood_reason: large prime
+    value: 4
+    value_reason: holds the F-22 design data
+    confidence: draft
+    sources: [https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/]
+  - part_id: P5-kickbracket
+    target: Air Force Rapid Sustainment Office
+    unit_or_program: advanced manufacturing
+    location: Wright-Patterson AFB, Ohio
+    region: national
+    target_type: defense-program-office
+    relation_to_part: funds printed spares for aging aircraft
+    role_to_approach: advanced manufacturing program manager
+    gain: Another qualified small-part source for sustainment.
+    likelihood: 3
+    likelihood_reason: funds this work; signs customer memoranda
+    value: 4
+    value_reason: a funding customer for sustainment AM
+    confidence: draft
+    sources: [https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/]
+
+  # ---------------------------------------------------------------- P6-horn
+  - part_id: P6-horn
+    target: Optisys
+    unit_or_program: printed metal antennas
+    location: Utah
+    region: utah
+    target_type: rf-component-maker
+    relation_to_part: makes printed aluminum antennas, feeds and waveguides
+    role_to_approach: head of engineering
+    gain: New aluminum alloys and fine-feature data for higher-band RF parts.
+    likelihood: 3
+    likelihood_reason: Utah, and RF printing is its business; could see the lab as a competitor
+    value: 4
+    value_reason: makes the part family in volume
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/polarcube-corrugated-feed-horn-118ghz]
+  - part_id: P6-horn
+    target: University of Colorado Boulder
+    unit_or_program: PolarCube team
+    location: Boulder, Colorado
+    region: intermountain-west
+    target_type: university
+    relation_to_part: designed the PolarCube radiometer that uses this horn
+    role_to_approach: PolarCube principal investigator or radiometer lab lead
+    gain: Reprints and new alloys for its next radiometer horns.
+    likelihood: 4
+    likelihood_reason: academic and regional
+    value: 3
+    value_reason: co-owner of the anchor part; small volume
+    confidence: draft
+    sources: [https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz]
+  - part_id: P6-horn
+    target: Space Dynamics Laboratory
+    unit_or_program: space instruments
+    location: North Logan, Utah
+    region: utah
+    target_type: spacecraft-instrument
+    relation_to_part: builds space instruments and small satellites
+    role_to_approach: instrument mechanical engineering lead
+    gain: Fast printed RF and optical housings in aluminum.
+    likelihood: 4
+    likelihood_reason: Utah, works with universities
+    value: 3
+    value_reason: an integrator; RF horn fit to confirm
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/polarcube-corrugated-feed-horn-118ghz]
+  - part_id: P6-horn
+    target: BAE Systems Space & Mission Systems
+    unit_or_program: microwave radiometers (ex-Ball Aerospace)
+    location: Boulder, Colorado
+    region: intermountain-west
+    target_type: spacecraft-instrument
+    relation_to_part: builds microwave radiometers with feed horns
+    role_to_approach: RF payload manufacturing lead
+    gain: Lighter one-piece feed horns.
+    likelihood: 2
+    likelihood_reason: large prime
+    value: 4
+    value_reason: buys the part family
+    confidence: draft
+    sources: [https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/main/polarcube-corrugated-feed-horn-118ghz]
+  - part_id: P6-horn
+    target: NIST
+    unit_or_program: antenna metrology (Boulder)
+    location: Boulder, Colorado
+    region: intermountain-west
+    target_type: gov-lab
+    relation_to_part: measured the printed PolarCube horn on its antenna range
+    role_to_approach: antenna metrology group lead (role only)
+    gain: More printed-horn data sets for its measurement work.
+    likelihood: 2
+    likelihood_reason: federal lab; letters need approval
+    value: 3
+    value_reason: test support, not volume
+    confidence: draft
+    sources: [https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz]

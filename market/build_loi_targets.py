@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Build market/loi_targets.csv from market/loi_targets.yaml (DAL issue 573, part of issue 568).
+
+Ranks letter-of-intent (LOI) targets by likelihood x value, fills each row's volume from
+market/part_volumes.csv (thread 1, DAL issue 570) when that file exists, writes the top
+targets per part into market/LOI_README.md between its BEGIN/END markers, and checks the
+output for things a public repo must not hold (e-mail addresses, phone numbers, names at
+government labs).
+
+Usage:
+    python market/build_loi_targets.py            # write loi_targets.csv and the README table
+    python market/build_loi_targets.py --check    # validate only, write nothing
+
+Ranking: score = likelihood x value (1-25). Ties go to the regional target (Utah, then the
+rest of the Intermountain West, then national), then to the higher value, then to the
+higher likelihood, then alphabetically.
+"""
+
+import argparse
+import csv
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "loi_targets.yaml"
+OUT_CSV = HERE / "loi_targets.csv"
+VOLUMES = HERE / "part_volumes.csv"  # written by thread 1 (DAL issue 570) on its own branch
+README = HERE / "LOI_README.md"
+
+PART_IDS = [
+    "P1-injector",
+    "P2-tank",
+    "P3-fuelnozzle",
+    "P4-pylonbracket",
+    "P5-kickbracket",
+    "P6-horn",
+]
+REGIONS = {"utah": 0, "intermountain-west": 1, "national": 2}
+TARGET_TYPES = {
+    "launch-propulsion",
+    "in-space-propulsion",
+    "smallsat-bus",
+    "spacecraft-instrument",
+    "engine-oem",
+    "engine-component-supplier",
+    "aerostructure-supplier",
+    "airframe-oem",
+    "aftermarket-pma",
+    "defense-depot",
+    "defense-program-office",
+    "gov-lab",
+    "university",
+    "industry-consortium",
+    "am-service-bureau",
+    "rf-component-maker",
+}
+# Government labs and agency research centers: role only, never a person's name (CLAUDE.md).
+ROLE_ONLY_TYPES = {"gov-lab"}
+CONFIDENCE = {"verified", "partly verified", "unverified", "draft"}
+
+COLUMNS = [
+    "rank",
+    "score",
+    "part_id",
+    "part_rank",
+    "target",
+    "unit_or_program",
+    "location",
+    "region",
+    "target_type",
+    "relation_to_part",
+    "role_to_approach",
+    "public_speaker",
+    "public_speaker_source",
+    "gain",
+    "letter_part",
+    "letter_volume",
+    "letter_qualification_route",
+    "letter_they_provide",
+    "likelihood",
+    "likelihood_reason",
+    "value",
+    "value_reason",
+    "confidence",
+    "sources",
+    "notes",
+]
+
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+PHONE_RE = re.compile(r"(\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
+BANNED_WORDS = re.compile(r"\b(halite|investor|investors|term sheet|valuation)\b", re.IGNORECASE)
+
+VOLUME_PLACEHOLDER = (
+    "[VOLUME PENDING: {part} units per year from market/part_volumes.csv "
+    "(thread 1, DAL issue 570), not yet merged]"
+)
+
+
+def load_source():
+    with open(SOURCE, encoding="utf-8") as fh:
+        data = yaml.safe_load(fh)
+    return data["parts"], data["targets"]
+
+
+def load_volumes():
+    """Return {part_id: one-line volume statement} from thread 1's part_volumes.csv, if present.
+
+    Thread 1's column names were not fixed when this was written, so the reader looks for a
+    part-id column and a few likely volume columns, and joins whatever it finds.
+    """
+    if not VOLUMES.exists():
+        return {}
+    with open(VOLUMES, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    if not rows:
+        return {}
+    id_col = next((c for c in ("part_id", "id", "part") if c in rows[0]), None)
+    if id_col is None:
+        return {}
+    wanted = [
+        c
+        for c in rows[0]
+        if any(k in c.lower() for k in ("unit", "volume", "per_year", "annual", "quantity", "demand"))
+        and "source" not in c.lower()
+    ]
+    out = {}
+    for row in rows:
+        pid = (row.get(id_col) or "").strip()
+        if pid not in PART_IDS:
+            continue
+        bits = [f"{c}: {row[c].strip()}" for c in wanted if (row.get(c) or "").strip()]
+        if bits:
+            out.setdefault(pid, []).append("; ".join(bits))
+    return {k: " | ".join(v) + " (market/part_volumes.csv, DAL issue 570)" for k, v in out.items()}
+
+
+def row_for(target, parts, volumes):
+    pid = target["part_id"]
+    part = parts[pid]
+    volume = volumes.get(pid) or VOLUME_PLACEHOLDER.format(part=pid)
+    hint = (target.get("letter_volume_hint") or "").strip()
+    if hint:
+        volume = f"{volume}. Target-specific: {hint}"
+    row = {
+        "part_id": pid,
+        "target": target["target"],
+        "unit_or_program": target.get("unit_or_program", ""),
+        "location": target.get("location", ""),
+        "region": target["region"],
+        "target_type": target["target_type"],
+        "relation_to_part": target["relation_to_part"],
+        "role_to_approach": target["role_to_approach"],
+        "public_speaker": target.get("public_speaker", "") or "",
+        "public_speaker_source": target.get("public_speaker_source", "") or "",
+        "gain": target["gain"],
+        "letter_part": target.get("letter_part") or part["letter_part"],
+        "letter_volume": volume,
+        "letter_qualification_route": target.get("letter_qualification_route")
+        or part["qualification_route"],
+        "letter_they_provide": target.get("letter_they_provide") or part["they_provide"],
+        "likelihood": int(target["likelihood"]),
+        "likelihood_reason": target["likelihood_reason"],
+        "value": int(target["value"]),
+        "value_reason": target["value_reason"],
+        "confidence": target.get("confidence", "draft"),
+        "sources": " | ".join(target.get("sources") or []),
+        "notes": target.get("notes", "") or "",
+    }
+    row["score"] = row["likelihood"] * row["value"]
+    return {k: (" ".join(v.split()) if isinstance(v, str) else v) for k, v in row.items()}
+
+
+def rank(rows):
+    rows.sort(
+        key=lambda r: (
+            -r["score"],
+            REGIONS[r["region"]],
+            -r["value"],
+            -r["likelihood"],
+            r["part_id"],
+            r["target"].lower(),
+        )
+    )
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    per_part = {}
+    for r in rows:
+        per_part[r["part_id"]] = per_part.get(r["part_id"], 0) + 1
+        r["part_rank"] = per_part[r["part_id"]]
+    return rows
+
+
+def validate(rows, parts):
+    errors = []
+    for pid in PART_IDS:
+        if pid not in parts:
+            errors.append(f"part {pid} missing from 'parts'")
+        n = sum(r["part_id"] == pid for r in rows)
+        if n < 5:
+            errors.append(f"{pid}: {n} targets (need at least 5)")
+    seen = set()
+    for r in rows:
+        tag = f"{r['part_id']} / {r['target']} / {r['unit_or_program']}"
+        if (r["part_id"], r["target"], r["unit_or_program"]) in seen:
+            errors.append(f"{tag}: duplicate row")
+        seen.add((r["part_id"], r["target"], r["unit_or_program"]))
+        if r["part_id"] not in PART_IDS:
+            errors.append(f"{tag}: unknown part_id")
+        if r["region"] not in REGIONS:
+            errors.append(f"{tag}: bad region {r['region']!r}")
+        if r["target_type"] not in TARGET_TYPES:
+            errors.append(f"{tag}: bad target_type {r['target_type']!r}")
+        if r["confidence"] not in CONFIDENCE:
+            errors.append(f"{tag}: bad confidence {r['confidence']!r}")
+        for k in ("likelihood", "value"):
+            if not 1 <= r[k] <= 5:
+                errors.append(f"{tag}: {k} {r[k]} outside 1-5")
+            if not r[f"{k}_reason"].strip():
+                errors.append(f"{tag}: {k}_reason empty")
+        for k in ("relation_to_part", "role_to_approach", "gain", "letter_part", "letter_they_provide"):
+            if not str(r[k]).strip():
+                errors.append(f"{tag}: {k} empty")
+        if not r["sources"].strip():
+            errors.append(f"{tag}: no sources")
+        if r["public_speaker"] and not r["public_speaker_source"].startswith("http"):
+            errors.append(f"{tag}: public_speaker without a source link")
+        if r["public_speaker"] and r["target_type"] in ROLE_ONLY_TYPES:
+            errors.append(f"{tag}: a person is named at a government lab (role only, per CLAUDE.md)")
+        text = " ".join(str(v) for v in r.values())
+        if EMAIL_RE.search(text):
+            errors.append(f"{tag}: looks like an e-mail address")
+        if PHONE_RE.search(text):
+            errors.append(f"{tag}: looks like a phone number")
+        if BANNED_WORDS.search(text):
+            errors.append(f"{tag}: mentions {BANNED_WORDS.search(text).group(0)!r}")
+    return errors
+
+
+def readme_table(rows, parts):
+    lines = []
+    for pid in PART_IDS:
+        sub = [r for r in rows if r["part_id"] == pid]
+        lines.append(f"**`{pid}`: {parts[pid]['name']}** ({len(sub)} targets)")
+        lines.append("")
+        lines.append("| # | Target | Where | Role to approach | L | V | L x V |")
+        lines.append("|---|---|---|---|---|---|---|")
+        for r in sub[:5]:
+            where = r["location"] or r["region"]
+            unit = f" ({r['unit_or_program']})" if r["unit_or_program"] else ""
+            lines.append(
+                f"| {r['part_rank']} | {r['target']}{unit} | {where} | {r['role_to_approach']} | "
+                f"{r['likelihood']} | {r['value']} | {r['score']} |"
+            )
+        lines.append("")
+    n_named = sum(bool(r["public_speaker"]) for r in rows)
+    n_regional = sum(r["region"] != "national" for r in rows)
+    vol = "filled from `part_volumes.csv`" if VOLUMES.exists() else "placeholders until thread 1's `part_volumes.csv` lands"
+    lines.insert(
+        0,
+        f"{len(rows)} targets across six parts; {n_regional} in Utah or the Intermountain West; "
+        f"{n_named} with a named public speaker; volumes are {vol}.\n",
+    )
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def update_readme(table):
+    if not README.exists():
+        return False
+    text = README.read_text(encoding="utf-8")
+    begin, end = "<!-- BEGIN:top -->", "<!-- END:top -->"
+    if begin not in text or end not in text:
+        return False
+    pre, rest = text.split(begin, 1)
+    _, post = rest.split(end, 1)
+    README.write_text(f"{pre}{begin}\n{table}{end}{post}", encoding="utf-8")
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    args = ap.parse_args()
+
+    parts, targets = load_source()
+    volumes = load_volumes()
+    rows = rank([row_for(t, parts, volumes) for t in targets])
+    errors = validate(rows, parts)
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        sys.exit(1)
+    counts = {pid: sum(r["part_id"] == pid for r in rows) for pid in PART_IDS}
+    print(f"{len(rows)} targets: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    print(f"volumes: {'from part_volumes.csv' if volumes else 'placeholders'}")
+    if args.check:
+        return
+    with open(OUT_CSV, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"wrote {OUT_CSV.relative_to(HERE.parent)}")
+    if update_readme(readme_table(rows, parts)):
+        print(f"updated {README.relative_to(HERE.parent)}")
+
+
+if __name__ == "__main__":
+    main()
