@@ -15,11 +15,10 @@ Where the pass marks live:
   are named in each check, and `commission.Marks` holds every threshold. The existing functions are unchanged. Tests:
   [`../control/tests/test_commission_marks.py`](../control/tests/test_commission_marks.py).
 - **The fast-track README:** its commissioning list (§3.11) points here.
-- **BOM:** the dose calibration's milligram balance is parts.csv P4, which PR 517 adds; this folder adds no other.
-  [`bom-rows.csv`](bom-rows.csv) holds the coupons' 0.1 mg analytical balance and its density kit as rows in PR 473's
-  `bom-full/lines/` format, for PR 473 to take in if the lab must buy them. PR 473 hadn't merged when this was
-  written. [`parts-row.csv`](parts-row.csv) is the same pair as one proposed parts.csv row (P7), not yet added (check
-  16 says why).
+- **BOM:** three lines in [`../bom-full/lines/monitoring-safety.csv`](../bom-full/lines/monitoring-safety.csv) (PR 473
+  merged on 2026-12-17): the dose calibration's milligram balance (P4, the item PR 517 adds to parts.csv), and the
+  coupons' 0.1 mg analytical balance and its density kit (P7). [`parts-row.csv`](parts-row.csv) is P7 as one proposed
+  parts.csv row, not yet added (check 16 says why).
 
 ## Summary
 
@@ -798,9 +797,9 @@ leaves in the overflow cup: 0.100 g at its target of two layers on the Ø40, and
 a layer (model: `layer_mass_g`, 0.050 g a layer). The 20-cycle test (`dose_spread_test`) asks for a CV under 15 %
 (source). Nothing in parts.csv on this branch weighs to a milligram.
 
-**The balance is parts.csv P4, from PR 517.** PR 517 (issue 495) adds P4, an Ohaus Scout STX223, with its line in
-PR 473's format (`supply/bom-lines.csv` on its branch). Its specifications (source: Ohaus's datasheet and Fisher's
-listing, as summarized by search, 2026-12-17):
+**The balance is parts.csv P4, from PR 517.** PR 517 (issue 495) adds P4, an Ohaus Scout STX223. Its specifications
+(source: TEquipment's page, read 2026-12-17; the hook and the cells from Ohaus's datasheet and Transcat's page, as
+summarized by search and in PR 517):
 
 - 220 g capacity, 0.001 g readability;
 - repeatability 0.002 g (1σ), linearity ±0.003 g;
@@ -838,13 +837,30 @@ balance with a density kit:
 
   A bridge and basket made in house does the kit's job for about $50 (estimate).
 
-The analytical balance and its kit are in [`bom-rows.csv`](bom-rows.csv), in the columns of PR 473's `bom-full/lines/`
-(area monitoring-safety, sub-assembly Monitoring), for PR 473 to take in if the lab must buy them. PR 473's lines leave
-out borrowed items: they have no row for P1's glovebox. [`parts-row.csv`](parts-row.csv) gives the pair as one proposed
-parts.csv row, P7 in Powder handling, $0 to about $4,500, with the low end for a borrowed balance as P1 does for the
-glovebox. P7 follows PR 517's P2–P6; renumber it if another row takes P7 first. It is not in parts.csv yet:
-parts.csv feeds the fast-track README's totals and the order lists, which other threads are editing now, so it goes in
-with the next run of `fast_track.py`.
+**In the BOM.** PR 473's `bom-full/` merged into the fast-track branch while this was written, so the balances are
+three lines in [`../bom-full/lines/monitoring-safety.csv`](../bom-full/lines/monitoring-safety.csv), under Lab safety
+equipment beside P1's glovebox. Like the glovebox's line, each carries the bought price, with "$0 if borrowed" in its
+notes.
+
+| Line | Item | FT-0 / FT-1 / FT-1V | Price (source, 2026-12-17) |
+|---|---|---|---|
+| P4 | Ohaus Scout STX223 (catalog 30253006), the dose's balance | 1 / 1 / 1 | $784.13 at TEquipment (list $1,318.00) |
+| P7 | Ohaus Pioneer PX124 AM (catalog 30429838), the coupons' balance | 0 / 1 / 1 | about $3,000 at TEquipment |
+| P7 | Rice Lake 191877, its density kit | 0 / 1 / 1 | about $1,500 (list) |
+
+- **P4 is PR 517's pick, entered once.** TEquipment's page was read here; PR 517's parts.csv row prices it at
+  $889.99–1,337.00 from search results. When PR 517 merges, don't add a second P4 line. PR 517's own line
+  (`supply/bom-lines.csv` on its branch) names the sub-assembly "Powder handling", which `bom-full/lines.py` doesn't
+  accept.
+- **The generated BOM isn't re-run here.** A new line renumbers every later row's B-number, about 650 generated lines,
+  which would conflict with every other PR that touches the BOM. Re-run it once the parallel PRs have merged:
+  `python bom_full.py && python reconcile.py && python orders.py && python report.py` in `bom-full/`. That run moves
+  FT-1's shop-route total from $72,000 to $77,000 (about +$5,000), and FT-0's by +$784 (model: a trial run of the
+  same scripts).
+- **parts.csv:** [`parts-row.csv`](parts-row.csv) gives P7 as one proposed row, $0 to about $4,500, with the low end
+  for a borrowed balance as P1 does for the glovebox. P7 follows PR 517's P2–P6; renumber it if another row takes P7
+  first. It is not in parts.csv yet: parts.csv feeds the fast-track README's totals and the order lists, which other
+  threads are editing now, so it goes in with the next run of `fast_track.py`.
 
 ## 17. Rung 4: the coupons' acceptance (6.0082)
 
@@ -901,7 +917,7 @@ build if the nominal fails.
 
 ## Instruments
 
-Borrow first. Only the balances are BOM rows (check 16): P4 from PR 517, and the analytical balance if none can be
+Borrow first. Only the balances are BOM lines (check 16): P4 for the dose, and P7, the analytical balance, $0 if
 borrowed. The rest are standard lab or electrician's kit, and the build team should line them up before the stage that
 needs them.
 
@@ -920,8 +936,8 @@ needs them.
 | Ice Dewar, distilled water, barometer; type K simulator (optional) | 11, 12 | — |
 | Clamp meter | 12 | the peak-hold meter from first power-up |
 | Precision saw, mounting press or cold epoxy, polisher, Keller's reagent, colloidal silica | 14, 15, 17 | BYU metallography |
-| Milligram balance (parts.csv P4, PR 517) and a 100 mg check weight, class F1 | 16 | the dose; P4's row is PR 517's |
-| Analytical balance, 0.1 mg, with density kit | 17 | borrow; else the rows in `bom-rows.csv` |
+| Milligram balance (P4) and a 100 mg check weight, class F1 | 16 | the dose; bom-full's P4 line, PR 517's parts.csv row |
+| Analytical balance, 0.1 mg, with density kit | 17 | borrow; else bom-full's P7 lines |
 
 ## Not settled here
 
