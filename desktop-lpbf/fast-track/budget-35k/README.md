@@ -286,7 +286,7 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
     ($252.00) and 17 at RS ($280.80). The FB3W-413Z: 17 at RS, formerly Allied ($54.61), and none at Newark, Mouser,
     Sager or Master. The plan now prices them at $217.00 and $54.61. The distributors' own pages refused the rig, so
     confirm the count at checkout. Every listing calls the FB3W-413Z a 4-hole box, which fits the station's four
-    operators (E-stop, key switch, RESET, EMISSION lamp); `bom-full` row B0426 calls it 3-hole.
+    operators (E-stop, key switch, RESET, EMISSION lamp). `bom-full` row B0426 said 3 holes; its text now says 4.
   - **The chiller:** $999 at Cloudray (above), against the $2,000 estimate.
   - **The piston and the PC:** StepperOnline, AutomationDirect and Reebelo confirmed their prices and stock.
   - **Blocked, not retried:** eBay answered with a 403 error page (Sterling's read of the used Zaber stands), and
