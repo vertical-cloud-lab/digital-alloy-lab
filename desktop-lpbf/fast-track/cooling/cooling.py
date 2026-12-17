@@ -3,8 +3,9 @@
 Sterling (issue 411): "We have building chilled water for the atomizer and might be able to divert some of that instead
 of buying a chiller." This script backs the numbers in README.md:
 
-1. Heat loads: what needs water in each configuration (FT-0, FT-1 at 300 W, FT-1T3, FT-1V, the 400-500 W water-cooled
-   lasers), with each maker's heat load, flow, inlet temperature, pressure limit and water quality.
+1. Heat loads: what needs water in each configuration (FT-0, FT-1, FT-1T3 and FT-1V with L1, as parts.csv lists them;
+   the 120 V air-cooled option L1v1; the 400-500 W water-cooled lasers), with each maker's heat load, flow, inlet
+   temperature, pressure limit and water quality.
 2. The secondary loop's sizing: the brazed-plate heat exchanger (chevron-plate correlations, e-NTU), the primary flow it
    draws from the building and the control valve's Kv, the secondary pump against the loop's pressure drops, the dew
    point margin, insulation on the cold lines, and how long the loop rides through a loss of building water.
@@ -154,16 +155,21 @@ DEVICES = {
 
 # Configurations and what each needs water for. 'occasional' loads run only during power checks.
 CONFIGS = [
+    # #493: FT-1, FT-1T3 and FT-1V carry FT-0's L1, as parts.csv lists them (L1 in FT0, FT1 and FT1V; L1v1 at 0).
+    # The air-cooled YLR-300-AC was the 120 V plan of 2026-12-11; it stays here as an option, not counted.
     dict(key="FT-0", laser="ylr400smeos", loads=["hurryscan25"], occasional=["dump"],
-         note="as parts.csv lists FT-0 today: L1, the water-cooled YLR-400-SM-EOS; S2's and FT-0's power check "
+         note="as parts.csv lists FT-0: L1, the water-cooled YLR-400-SM-EOS; S2's and FT-0's power check "
               "puts the full beam into the dump"),
-    dict(key="FT-1 (300 W)", laser="ylr300ac", loads=["hurryscan25"], occasional=["dump"],
-         note="the 120 V plan (sourcing/2026-12-11-120v-lasers.md): YLR-300-AC, air-cooled"),
-    dict(key="FT-1T3", laser="ylr300ac", loads=["hurryscan25"], occasional=["dump"],
+    dict(key="FT-1", laser="ylr400smeos", loads=["hurryscan25"], occasional=["dump"],
+         note="as parts.csv lists FT-1: the same L1, kept from FT-0"),
+    dict(key="FT-1T3", laser="ylr400smeos", loads=["hurryscan25"], occasional=["dump"],
          note="FT-1's default bed; its heaters and argon add no water load (section 3.5); a water-cooled deck "
               "would add 0.15-0.2 kW"),
-    dict(key="FT-1V", laser="ylr300ac", loads=["hurryscan25"], occasional=["dump"],
+    dict(key="FT-1V", laser="ylr400smeos", loads=["hurryscan25"], occasional=["dump"],
          note="the same optics in the vacuum cube; its rotary-vane or scroll pump is air-cooled"),
+    dict(key="120 V option (L1v1)", laser="ylr300ac", loads=["hurryscan25"], occasional=["dump"],
+         note="the 120 V plan (sourcing/2026-12-11-120v-lasers.md): YLR-300-AC, air-cooled, in place of L1 in any "
+              "configuration; parts.csv doesn't count it"),
     dict(key="400-500 W water-cooled", laser="ylr500wc", loads=["hurryscan25"], occasional=["dump"],
          note="L1, L1d, L1g, L1h, L1i (IPG) and L1f, L1j (SPI), in any of FT-0, FT-1, FT-1T3 or FT-1V"),
 ]

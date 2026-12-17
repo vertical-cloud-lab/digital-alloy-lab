@@ -18,32 +18,35 @@ Prices are rounded to the nearest $500 in the text. [`parts-loop.csv`](parts-loo
   the closed loop inside its heat-exchanger cabinet are left alone. A control valve holds the loop at 22 °C, inside
   IPG's 21–25 °C window and above the room's dew point. Two flow switches, a low-level switch, the controller's high
   and low alarms and a leak sensor are wired in series into the laser's hardware interlock.
-- **Whether it's worth doing depends on the laser:**
-  - **Air-cooled 300 W laser (YLR-300-AC: FT-1, FT-1T3, FT-1V, and FT-0 if it takes the same laser): buy a small
-    recirculator.** Only the scan head needs water, 60–190 W, or 0.7 kW while the dump takes the beam during a power
-    check. A TEYU CW-5000DI (about $500, ships in days, plugs into any outlet with 6 A to spare) covers it. The
-    building loop would cost $4,000–5,500 to move 0.2 kW. Its pump's 325 W also puts as much heat into the room as
-    the chiller does.
-  - **Water-cooled 400–500 W laser (FT-0's L1 as `parts.csv` lists it today, and L1d, L1f–L1j): use building water
-    if Facilities agrees.** These lasers need 1.1–1.8 kW of cooling, or 2.3 kW with the dump running. The loop needs
-    about 3 L/min of 7 °C water (7 L/min if the heat exchanger does only half as well as the correlation predicts),
-    and Facilities must agree to a tie-in within the schedule. Otherwise buy a TEYU CW-6000DN on a new dedicated
-    20 A circuit.
+- **Every configuration as `parts.csv` lists it needs water.** FT-0, FT-1, FT-1T3 and FT-1V all carry L1, the
+  water-cooled YLR-400-SM-EOS (issue 493: this README had sized FT-1 to FT-1V for the air-cooled 300 W laser, the
+  120 V option L1v1, which `parts.csv` doesn't count). L1 and the 400–500 W water-cooled spares (L1d, L1f–L1j) need
+  1.1–1.8 kW of cooling, or 2.3 kW with the dump running.
+  - **Use building water, if Facilities agrees.** This is the plan: Sterling dropped the chiller (L10) for the loop
+    (L10w) on 2026-12-16 ([`../shop/order-now.md`](../shop/order-now.md) §4), and `parts.csv` counts L10w. The loop
+    needs about 3 L/min of 7 °C water (7 L/min if the heat exchanger does only half as well as the correlation
+    predicts), and Facilities must agree to a tie-in within the schedule.
+  - **If Facilities says no, buy a TEYU CW-6000DN on a new dedicated 120 V 20 A circuit** (up to 17.4 A at 110 V;
+    circuit C in [`../control/power-budget.csv`](../control/power-budget.csv)).
     - **Cost:** the loop is about $1,500 more ($4,000–5,500 against $2,000–4,500; both include the Facilities work
       each needs).
     - **What the extra buys:** about 1.6–2.2 kW of heat and a compressor kept out of the room, no new circuit, and
       room to grow.
+  - **The air-cooled 300 W laser (YLR-300-AC, the 120 V option L1v1) would need only a small recirculator.** Only
+    the scan head needs water then, 60–190 W, or 0.7 kW while the dump takes the beam during a power check. A TEYU
+    CW-5000DI (about $500, ships in days, plugs into any outlet with 6 A to spare) covers it; the building loop would
+    cost $4,000–5,500 to move 0.2 kW.
 - **Either water-cooled route needs Facilities:** a plumbing tie-in for the loop, or a new circuit for the chiller,
-  which `day0/README.md` already counts as a third circuit. So send the questions now, whichever laser comes.
+  which `day0/README.md` counts as a third circuit. So send the questions now.
 
-| | Air-cooled 300 W (FT-1, FT-1T3, FT-1V) | Water-cooled 400–500 W |
+| | Water-cooled: L1 in FT-0 to FT-1V (and L1d, L1f–L1j) | Air-cooled 300 W (the 120 V option L1v1, not counted) |
 |---|---|---|
-| Water load (typical / with the dump) | 0.06–0.19 / 0.69 kW | 1.1–1.8 / 1.9–2.3 kW |
-| **Recommendation** | **CW-5000DI recirculator** | **Building loop if Facilities agrees; else CW-6000DN** |
-| Cost, with the Facilities work it needs | $500 (loop: $4,000–5,500) | loop $4,000–5,500; CW-6000DN $2,000–4,500 |
-| New circuit | none (a receptacle with 6 A to spare) | loop: none; chiller: a dedicated 20 A circuit |
-| Heat into the room | about 1.0 kW either way (0.7 kW is the laser's own) | loop 0.3 kW; chiller 1.9–2.5 kW (2.6–3.2 kW peak) |
-| Lead time | 3–5 days | loop: parts in days (one valve made to order) plus Facilities; chiller: days, plus Facilities for the circuit |
+| Water load (typical / with the dump) | 1.1–1.8 / 1.9–2.3 kW | 0.06–0.19 / 0.69 kW |
+| **Recommendation** | **Building loop (L10w) if Facilities agrees; else CW-6000DN** | **CW-5000DI recirculator** |
+| Cost, with the Facilities work it needs | loop $4,000–5,500; CW-6000DN $2,000–4,500 | $500 (loop: $4,000–5,500) |
+| New circuit | loop: none; chiller: a dedicated 20 A circuit | none (a receptacle with 6 A to spare) |
+| Heat into the room | loop 0.3 kW; chiller 1.9–2.5 kW (2.6–3.2 kW peak) | about 1.0 kW either way (0.7 kW is the laser's own) |
+| Lead time | loop: parts in days (one valve made to order) plus Facilities; chiller: days, plus Facilities for the circuit | 3–5 days |
 
 ## 1. What needs water, by configuration
 
@@ -54,8 +57,8 @@ scan head, and the beam dump during power checks.
 
 | Configuration | Laser | Heat to water, W (typical / high) | Peak with the dump, W | Flow, L/min (with the dump) | Tightest inlet window, °C | Pressure limit, bar | Laser heat to the room, W |
 |---|---|---|---|---|---|---|---|
-| FT-0 as listed today | IPG YLR-400-SM-EOS (L1), water-cooled | 1,060 / 1,790 | 2,290 | 8.5 (10.5) | 21–25 | 1.5–3.5 | 0 |
-| FT-1 (300 W), FT-1T3, FT-1V | IPG YLR-300-AC (L1v1), air-cooled | 60 / 190 (scan head) | 690 | 5 (7) | 15–35 | under 4 | about 700 |
+| FT-0, FT-1, FT-1T3, FT-1V, as `parts.csv` lists them | IPG YLR-400-SM-EOS (L1), water-cooled | 1,060 / 1,790 | 2,290 | 8.5 (10.5) | 21–25 | 1.5–3.5 | 0 |
+| The 120 V option in any of them (not counted) | IPG YLR-300-AC (L1v1), air-cooled | 60 / 190 (scan head) | 690 | 5 (7) | 15–35 | under 4 | about 700 |
 | 400–500 W water-cooled | IPG YLR-500-WC (L1g; the YLR-400-WC, L1h and L1i, plan the same) | 1,260 / 1,390 | 1,890 | 8.5 (10.5) | 21–25 | 1.5–3.5 | 0 |
 
 Each device, from its maker's documents where they could be read (the full quotes are in `cooling.py`'s `DEVICES`):
@@ -242,14 +245,14 @@ The chiller candidates and their fit to each configuration are in [`out/sizing.m
 | Chiller | Cooling | Pump | Power | Price as read | Fits |
 |---|---|---|---|---|---|
 | [TEYU CW-3000DG](https://www.sign-in-global.com/products/1925/s) (radiator, no compressor) | 50 W/K above the room | 1 bar, 6 L/min | 0.4–0.9 A, 110 V | $169 | the air-cooled laser's scan head (water 1–4 K above the room); not a water-cooled laser |
-| [TEYU CW-5000DI](https://www.sign-in-global.com/products/17563/s) | 0.75–0.89 kW | 2.5 bar, 10 L/min | 0.4–5.6 A, 110 V | $550 | **the air-cooled configurations**, with the dump |
+| [TEYU CW-5000DI](https://www.sign-in-global.com/products/17563/s) | 0.75–0.89 kW | 2.5 bar, 10 L/min | 0.4–5.6 A, 110 V | $550 | **the air-cooled 120 V option (L1v1)**, with the dump |
 | [TEYU CW-5200DHTY](https://www.sign-in-global.com/products/21643/s) | 1.43 kW | 1.2 bar, 8 L/min | 0.5–8.9 A, 110 V | $699 | air-cooled only: its 1.2 bar is under IPG's 1.5 bar minimum, and 1.43 kW is under 1.8 kW |
 | [TEYU CW-6000DN](https://www.teyuchiller.com/industrial-chiller-system-cw-6000-3kw-cooling-capacity_in1) | 3.14 kW | up to 4 bar in the family (set a bypass under 3.5) | 7.5–17.4 A, 110 V: a dedicated 20 A circuit | $1,700–2,333 (eBay snippets) | **the water-cooled lasers**, with the dump |
 | [TEYU CWFL-500BN](https://www.sign-in-global.com/products/26126/s) | 1.8 kW (page title) | two loops | 3.9–12 A at 220–240 V | $1,380 | water-cooled lasers, but CB 154's panel 1PA is most likely 208 V, under its range |
 | [TEYU CWFL-500DN](https://www.teyuchiller.com/dual-channel-closed-loop-chiller-system-cwfl-500-for-fiber-laser_fl3) | 1.8 kW | two loops | 8.8–25.1 A at 110 V: a 30 A circuit | not read (L10p1: $1,269–1,380) | no: 25.1 A |
 | [ThermoFlex 1400, used](https://surplusrecord.com/listing/thermo-neslab-thermoflex-1400-recirculating-chiller-1138189/) | 1.4 kW at 20 °C | P1: 4.1 bar (set its relief under 3.5) | 14.6 A, 115 V: a dedicated 20 A circuit | $1,535–2,000 | under the water-cooled lasers' 1.8 kW |
 
-### 3.1 Water-cooled 400–500 W lasers (FT-0 as listed; L1d, L1f–L1j in any configuration)
+### 3.1 Water-cooled 400–500 W lasers (L1 in FT-0 to FT-1V, as listed; L1d, L1f–L1j in place of it)
 
 | | Building loop | CW-6000DN |
 |---|---|---|
@@ -265,7 +268,7 @@ The chiller candidates and their fit to each configuration are in [`out/sizing.m
 | Facilities | a plumbing tie-in to the chilled-water system: approval and work order (question 7) | an electrical work order, a revision to R4939 |
 | Headroom | the 40-plate exchanger holds 22 °C at 2.5 kW up to a 14.7 °C supply with 8 L/min, and covers 3 kW (3.6 L/min at 7 °C; 11 L/min with half the heat transfer). A 1 kW laser (about 4 kW) would need a larger exchanger and pump | 3.14 kW |
 
-### 3.2 Air-cooled 300 W laser (FT-1, FT-1T3, FT-1V; FT-0 if it takes the same laser)
+### 3.2 Air-cooled 300 W laser (the 120 V option L1v1 in place of L1; not counted)
 
 | | Building loop | CW-5000DI |
 |---|---|---|
@@ -280,14 +283,11 @@ The chiller candidates and their fit to each configuration are in [`out/sizing.m
 
 | Configuration | Laser | Recommendation | Cost, $ (with Facilities work) | What decides it |
 |---|---|---|---|---|
-| FT-0 as listed today | YLR-400-SM-EOS (L1), water-cooled | **Building loop** if Facilities confirms questions 1–7; else **CW-6000DN** on a dedicated 20 A circuit | 4,000–5,500 (or 2,000–4,500) | spare flow at the atomizer's branch, its supply temperature, and how soon Facilities can make the tie-in |
-| FT-0 with the 300 W laser, FT-1 (300 W) | YLR-300-AC, air-cooled | **CW-5000DI** for the scan head and the dump; no building water | 500 | nothing: buy it with the laser |
-| FT-1T3 | YLR-300-AC | **CW-5000DI** (the T3 bed and box need no water) | 500 | as FT-1 |
-| FT-1V | YLR-300-AC | **CW-5000DI** (the vacuum pump is air-cooled) | 500 | as FT-1 |
-| A 400–500 W water-cooled laser in any configuration (L1d, L1f–L1j) | water-cooled | **Building loop** if Facilities agrees; else **CW-6000DN** | 4,000–5,500 (or 2,000–4,500) | as FT-0. Check SPI's water rules first (L1f, L1j) |
+| FT-0, FT-1, FT-1T3, FT-1V, as `parts.csv` lists them (the T3 bed, the box and FT-1V's vacuum pump need no water) | YLR-400-SM-EOS (L1), water-cooled | **Building loop (L10w, counted in `parts.csv`)** if Facilities confirms questions 1–7; else **CW-6000DN** (L10, at 0) on a dedicated 20 A circuit | 4,000–5,500 (or 2,000–4,500) | spare flow at the atomizer's branch, its supply temperature, and how soon Facilities can make the tie-in |
+| A 400–500 W water-cooled laser in place of L1 (L1d, L1f–L1j) | water-cooled | **Building loop** if Facilities agrees; else **CW-6000DN** | 4,000–5,500 (or 2,000–4,500) | as L1. Check SPI's water rules first (L1f, L1j) |
+| The 120 V option in place of L1 (L1v1, not counted) | YLR-300-AC, air-cooled | **CW-5000DI** for the scan head and the dump; no building water | 500 | nothing: buy it with the laser |
 
-If the tie-in happens anyway (for a water-cooled laser), the same skid also cools the scan head and the dump, so an
-air-cooled configuration added later needs no chiller.
+The skid also cools the scan head and the dump, so an air-cooled laser fitted later needs no chiller.
 
 ## 5. Questions for Facilities
 
@@ -316,6 +316,8 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_co
 **Done**
 - Heat loads for FT-0, FT-1, FT-1T3, FT-1V and the 400–500 W water-cooled options, from IPG's and SCANLAB's sheets
   and the Raycus guide, with each source linked.
+- Issue 493: FT-1, FT-1T3 and FT-1V sized for L1, as `parts.csv` lists them (they had been sized for the air-cooled
+  YLR-300-AC, now the 120 V option), and `parts.csv` counts the loop L10w in place of the chiller L10.
 - The loop: parts with links and prices, sizing (heat exchanger, valve, lines, pump, relief, ride-through,
   insulation, dew point), interlock wiring into the G9SE through K5, water quality, commissioning.
 - CAD of the skid and its route from the atomizer's chilled-water valves; a STEP file and two renders.
