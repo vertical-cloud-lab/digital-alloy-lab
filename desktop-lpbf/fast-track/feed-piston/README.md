@@ -222,6 +222,7 @@ from section 3.1's columns.
 | d_tapped | 1 | 120 | 0.1019 | 0.1179 | 0.316 | 1.16 | 0.0314 | 0.0112 | -18.7, 34.5 |
 | d_tapped | 2 | 120 | 0.0928 | 0.0949 | 0.254 | 1.02 | 0.0193 | 0.0097 | -23.3, 37.0 |
 | d_tapped | 3 | 120 | 0.0882 | 0.0952 | 0.255 | 1.08 | 0.0240 | 0.0051 | -29.0, 31.2 |
+| pl_df1 | 1 | 60 | 0.0767 | 0.0979 | 0.262 | 1.28 | 0.0328 | 0.0152 | -22.1, 34.7 |
 | pl_df2 | 1 | 120 | 0.1528 | 0.1832 | 0.491 | 1.20 | 0.0510 | 0.0145 | -29.2, 38.6 |
 | pt_df2 | 1 | 120 | 0.1540 | 0.1885 | 0.505 | 1.22 | 0.0520 | 0.0157 | -24.2, 37.4 |
 
@@ -229,7 +230,7 @@ from section 3.1's columns.
   on average, with Sa 39 µm. Over a quarter of what it delivers (0.051 of 0.183 mm² a mm) comes from below the lip, so the
   next step starts from a dug surface. The dose per step is set by the step plus how deep the cord digs, not by the step alone.
 - **Layer to layer, the dose settles to the step's volume.** Three doses in a row on one chamber (1.6 mm long, no plate; cases d_loose and d_tapped). The first dose delivered 1.11 times the nominal dose from the loose fill and 1.14 times from the tapped fill; the nominal is the step's volume at the fill's packing. The next two delivered 0.92–1.00 times. The first sweep digs into a flat top. Later sweeps start from the dug surface, 15–29 µm below the lip, so less of each step sticks up. By the third dose both fills deliver 0.095 mm² a mm. So the dose factor is about what the step sets, and tapping the chamber doesn't add powder to the dose.
-- The DF 1 cases (pl_df1 and h_df1) are still running.
+- **Dose factor 1 starves the layer for either feed.** Coverage falls to 24 % (chamber) and 18 % (hopper), and holes rise to 40–49 %. The chamber again delivers more than its step raises (1.28 times), so its layer is a little fuller: packing 0.116 ± 0.014 against 0.092 ± 0.017, about one standard error apart. Machines run 1.5–2.5 (section 2.2). The layout model's steady state needs 1.65 on the T3 and 1.21 on the Ø40 (section 4), before any margin.
 
 ### 3.3 The spread layer on the plate: chamber against hopper
 
@@ -239,7 +240,9 @@ is PR 425's `pile_local`, the shape PR 355 gave the hopper's heap.
 
 | Case | Feed | Fill | DF | delta (um) | Dose delivered (mg/mm) | Pickup | Layer packing | Solid laid (um) | Coverage | Holes > D50 | Sa (um) | CV in zone | First mm / zone | Far edge / zone | Heap packing on the plate | Wall (min) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| h_df1 | hopper | loose | 1 | 60 | 0.202 | pile | 0.092 | 4.6 | 18% | 49% | 11.3 | 0.62 | 1.02 | 3.78 | 0.42 | 7 |
 | h_df2 | hopper | loose | 2 | 120 | 0.403 | pile | 0.157 | 8.8 | 32% | 26% | 18.9 | 0.42 | 0.96 | 2.79 | 0.42 | 15 |
+| pl_df1 | piston | loose | 1 | 60 | 0.262 | 1.28 | 0.116 | 6.5 | 24% | 40% | 15.6 | 0.65 | 1.01 | 3.00 | 0.41 | 27 |
 | pl_df2 | piston | loose | 2 | 120 | 0.491 | 1.20 | 0.159 | 9.2 | 33% | 25% | 19.8 | 0.37 | 0.45 | 2.77 | 0.42 | 46 |
 | pt_df2 | piston | tapped | 2 | 120 | 0.505 | 1.22 | 0.188 | 10.3 | 37% | 20% | 20.1 | 0.43 | 0.46 | 2.37 | 0.42 | 35 |
 
@@ -249,7 +252,9 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 
 | Case | Packing | Coverage | Holes > D50 | Solid laid (um) |
 |---|---:|---:|---:|---:|
+| h_df1 | 0.092 ± 0.017 | 18% ± 3% | 49% ± 8% | 4.6 ± 0.8 |
 | h_df2 | 0.157 ± 0.010 | 32% ± 2% | 26% ± 3% | 8.8 ± 0.7 |
+| pl_df1 | 0.116 ± 0.014 | 24% ± 3% | 40% ± 5% | 6.5 ± 0.9 |
 | pl_df2 | 0.159 ± 0.006 | 33% ± 1% | 25% ± 2% | 9.2 ± 0.4 |
 | pt_df2 | 0.188 ± 0.016 | 37% ± 2% | 20% ± 3% | 10.3 ± 0.7 |
 
