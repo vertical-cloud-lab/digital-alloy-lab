@@ -4,9 +4,10 @@
     python desktop-lpbf/fast-track/fasteners/apply_procedure.py           # rewrites ../video/v4/procedure.yaml
     python desktop-lpbf/fast-track/fasteners/apply_procedure.py --check   # writes nothing; exit 1 if it would change
 
-It always starts from v4's own procedure.yaml as committed at V4_REF (read with git), so it can be re-run after a
-change to schedule.py. If another run has since edited procedure.yaml, it stops and names the steps that would
-change; --force writes anyway.
+It always starts from v4's procedure.yaml as committed at V4_REF (read with git), so it can be re-run after a change
+to schedule.py. V4_REF is v4's own copy with PR 509's front-post feet steps (issue 493), the last edit another run
+made to it. If another run has since edited procedure.yaml, it stops and names the steps that would change; --force
+writes anyway. To take in such an edit, point V4_REF at its commit and re-run.
 
 Why patch rather than regenerate: procedure4.py numbers its steps as it goes, and the assembly model has changed
 since v4 was cut (its signature was 9b14865ba323; #408, #409, #426 and others have changed it since), so a fresh run
@@ -21,10 +22,11 @@ What it does, from schedule.py's JOINTS:
     by where they sit (13129 or 13117; 13049 or 13025), the bracket screws' lengths, the box screws' and banjos'
     counts;
   * fixes the order where v4 drives a screw before the part it goes into (MOVES below);
-  * adds a step for each joint v4 doesn't have (#409's B2, B3, B4, B8, B9, B10, C6b; the screws of the parts that
-    float in the model; the cassette's, stages' and ports' screws). New steps get a letter after the step they
-    follow (S1-041a), no model units ('drawn: false'), and the joint's ID.
-S1-031, S1-181 and S1-182 (v4's round-3 L feet and their wood screws) are the self-inconsistency run's: left alone.
+  * adds a step for each joint v4 doesn't have (#409's B2 brackets' post legs, B3, B4, B8, B9, B10, C6b; the screws
+    of the parts that float in the model; the cassette's, stages' and ports' screws). New steps get a letter after the
+    step they follow (S1-181a), no model units ('drawn: false'), and the joint's ID.
+B2's plates, M12 flat heads, plate-leg screws, T-nuts and through-bolts are PR 509's rewrite of v4's feet steps
+(S1-031 to S1-041, S1-181, S1-182; issue 493): this script sets their torques and screw lengths only.
 Every change is listed in out/procedure-changes.csv.
 """
 from __future__ import annotations
@@ -46,9 +48,10 @@ spec = importlib.util.spec_from_file_location("schedule", HERE / "schedule.py")
 S = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(S)
 
-# the last commit that wrote v4's procedure.yaml before this script (PR 294's safety kit, 2026-12-13)
-V4_REF = "132be95b586d8d776326b5752eda0b5340f0eabb"
-LEAVE = {"S1-031", "S1-181", "S1-182"}
+# the last commit that wrote v4's procedure.yaml before this script: PR 509's B2 feet steps (issue 493, 2026-12-17);
+# before it, 132be95b (PR 294's safety kit, 2026-12-13)
+V4_REF = "c19d190c29d158d88dec07c286de63f75327f335"
+LEAVE = set()   # step ids left alone (was S1-031, S1-181, S1-182 until PR 509 settled them)
 # joints whose v4 type named the wrong part: their steps' 'what' changes too
 WRONG_PART = {"WINDOW", "LATCH", "RIVET", "HINGE", "E4-PIVOT-M6", "E4-TNUT", "E4-PIVOT-TNUT", "E4-KNEE-TNUT", "V-KF",
               "V-WINDOW"}
@@ -210,7 +213,7 @@ def main(argv=None):
             used[n["after"]] = used.get(n["after"], 0) + 1
             sid = "%s%s" % (n["after"], "abcdefghijklmnopqrstuvwxyz"[used[n["after"]] - 1])
             new = dict(kind="module-fasten" if anc["kind"].startswith("module") else "fasten",
-                       section=anc["section"], title=n["title"], units=[], device=j["area"], tool=j["drive"],
+                       section=n.get("section") or anc["section"], title=n["title"], units=[], device=j["area"], tool=j["drive"],
                        fasteners=dict(type=norm_type(j["screw"]) if j["screw"] not in ("", "-") else j["nut"], count=n["n"], tool=j["drive"], torque=S.torque_text(j["cid"]),
                                       source=c.get("url") or "fasteners/torques.csv " + j["cid"]),
                        prereq=[n["after"]], support=[], what=j["joint"],

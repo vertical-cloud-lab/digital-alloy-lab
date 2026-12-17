@@ -15,20 +15,22 @@ S1-028,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-T
 S1-030,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
 S1-030,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
 S1-030,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
-S1-032,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-LFOOT-M6
-S1-032,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8, into a 13129 T-nut",E4-LFOOT-M6
-S1-032,title,"2 x M6 button head (ISO 7380): Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into…","2 x M6 x 16 button head: Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into…",E4-LFOOT-M6
-S1-033,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
-S1-035,torque,snug (no torque given: estimate),48 N·m (model: fasteners/torques.csv ET-M12-FH),E4-LFOOT-M12
-S1-035,type,M12 flat head (ISO 10642),"M12 x 35 flat head (ISO 10642), 18-8",E4-LFOOT-M12
-S1-035,title,1 x M12 flat head (ISO 10642): Bench top,1 x M12 x 35 flat head: Bench top,E4-LFOOT-M12
-S1-038,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-LFOOT-M6
-S1-038,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8, into a 13129 T-nut",E4-LFOOT-M6
-S1-038,title,"2 x M6 button head (ISO 7380): Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into…","2 x M6 x 16 button head: Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into…",E4-LFOOT-M6
-S1-039,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
-S1-041,torque,snug (no torque given: estimate),48 N·m (model: fasteners/torques.csv ET-M12-FH),E4-LFOOT-M12
-S1-041,type,M12 flat head (ISO 10642),"M12 x 35 flat head (ISO 10642), 18-8",E4-LFOOT-M12
-S1-041,title,1 x M12 flat head (ISO 10642): Bench top,1 x M12 x 35 flat head: Bench top,E4-LFOOT-M12
+S1-032,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv AL-M6-BH),B2-BRK-PLATE
+S1-032,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",B2-BRK-PLATE
+S1-032,title,"2 x M6 button head (ISO 7380): Front-post brackets (B2), 80/20 30-4302, to the foot plate [1/2]","2 x M6 x 12 button head: Front-post brackets (B2), 80/20 30-4302, to the foot plate [1/2]",B2-BRK-PLATE
+S1-033,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),B2-TNUT
+S1-033,source,parts.csv B2 and E4 (13129 in the 45 posts),https://8020.net/13129.html,B2-TNUT
+S1-035,torque,snug (no torque given: estimate),48 N·m (model: fasteners/torques.csv ET-M12-FH),B2-M12
+S1-035,type,M12 flat head (ISO 10642),"M12 x 35 flat head (ISO 10642), 18-8",B2-M12
+S1-035,title,1 x M12 flat head (ISO 10642): Front-post foot plate (B2) into the post's end tap [1/2],1 x M12 x 35 flat head: Front-post foot plate (B2) into the post's end tap [1/2],B2-M12
+S1-038,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv AL-M6-BH),B2-BRK-PLATE
+S1-038,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",B2-BRK-PLATE
+S1-038,title,"2 x M6 button head (ISO 7380): Front-post brackets (B2), 80/20 30-4302, to the foot plate [2/2]","2 x M6 x 12 button head: Front-post brackets (B2), 80/20 30-4302, to the foot plate [2/2]",B2-BRK-PLATE
+S1-039,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),B2-TNUT
+S1-039,source,parts.csv B2 and E4 (13129 in the 45 posts),https://8020.net/13129.html,B2-TNUT
+S1-041,torque,snug (no torque given: estimate),48 N·m (model: fasteners/torques.csv ET-M12-FH),B2-M12
+S1-041,type,M12 flat head (ISO 10642),"M12 x 35 flat head (ISO 10642), 18-8",B2-M12
+S1-041,title,1 x M12 flat head (ISO 10642): Front-post foot plate (B2) into the post's end tap [2/2],1 x M12 x 35 flat head: Front-post foot plate (B2) into the post's end tap [2/2],B2-M12
 S1-043,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
 S1-045,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
 S1-045,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
@@ -232,6 +234,16 @@ S1-179,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torque
 S1-179,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
 S1-179,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
 S1-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-181,torque,snug (no torque given: estimate),"3.5 N·m above the nut's running torque (the nylon insert's drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv MP-M8-HEX)",B2-BOLT
+S1-181,type,"M8 hex bolt, class 8.8","M8 x 80 hex bolt, class 8.8, zinc",B2-BOLT
+S1-181,washer,,M8 fender washer 8.4 x 24 x 2 under the top,B2-BOLT
+S1-181,into,,M8 nylon-insert lock nut,B2-BOLT
+S1-181,title,4 x M8 x 80 hex bolt (class 8.8): Front-post foot plate (B2) through the bench top [1/2],4 x M8 x 80 hex bolt: Front-post foot plate (B2) through the bench top [1/2],B2-BOLT
+S1-182,torque,snug (no torque given: estimate),"3.5 N·m above the nut's running torque (the nylon insert's drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv MP-M8-HEX)",B2-BOLT
+S1-182,type,"M8 hex bolt, class 8.8","M8 x 80 hex bolt, class 8.8, zinc",B2-BOLT
+S1-182,washer,,M8 fender washer 8.4 x 24 x 2 under the top,B2-BOLT
+S1-182,into,,M8 nylon-insert lock nut,B2-BOLT
+S1-182,title,4 x M8 x 80 hex bolt (class 8.8): Front-post foot plate (B2) through the bench top [2/2],4 x M8 x 80 hex bolt: Front-post foot plate (B2) through the bench top [2/2],B2-BOLT
 S1-259,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 S1-261,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 S1-261,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
@@ -574,8 +586,6 @@ FT-1V-412,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L
 FT-1V-414,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 FT-1V-414,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 FT-1V-414,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],L12-BRK
-S1-033,type,80/20 drop-in T-nut 13117 (30 series),80/20 drop-in T-nut 13129 (45 series),E4-TNUT
-S1-039,type,80/20 drop-in T-nut 13117 (30 series),80/20 drop-in T-nut 13129 (45 series),E4-TNUT
 S1-084,type,80/20 drop-in T-nut 13117 (30 series),80/20 drop-in T-nut 13129 (45 series),E4-TNUT
 S1-086,type,80/20 drop-in T-nut 13117 (30 series),80/20 drop-in T-nut 13129 (45 series),E4-TNUT
 S1-285,moved,,after S1-283: the SM1L15 goes into the cube's top port before the ST1XY-S closes it (its Ø26.4 bore won't pass the tube),
@@ -608,13 +618,11 @@ FT-1V-267,prereq dropped,FT-1V-266,v4 guessed it rested on it,
 FT-1V-266,prereq added,,FT-1V-267,
 FT-1-031,moved,,after FT-1-040: the bracket plate's screws go into the base rails' T-nuts: after the module is on the machine,
 FT-1-031,prereq added,,FT-1-040,
-S1-041a,new step,,Front-post foot plates (B2): M12 x 35 flat heads up into the posts' end taps,B2-M12
-S1-041b,new step,,"Foot-plate brackets (B2): 4 x 30-4302, M6 x 16 button heads into 13129 T-nuts in the posts",B2-BRK-POST
-S1-041c,new step,,Foot-plate brackets (B2): M6 x 12 button heads into the plates' taps,B2-BRK-PLATE
-S1-180a,new step,,"Foot-plate through-bolts (B2): 8 x M8 x 80 through the maple, fender washers and lock nuts under the top",B2-BOLT
+S1-181a,new step,,"Foot-plate brackets (B2): each bracket's second screw, M6 x 16 button head into its 13129 T-nut in the post [1/2]",B2-BRK-POST
+S1-182a,new step,,"Foot-plate brackets (B2): each bracket's second screw, M6 x 16 button head into its 13129 T-nut in the post [2/2]",B2-BRK-POST
 S1-014a,new step,,"Hold-down T-nuts (B3): 6 x 13117 into the base rails' bottom slots, slid over the holes",B3-TNUT
-S1-180b,new step,,Base-frame hold-downs (B3): 6 x M6 x 55 up through the maple on 30 mm fender washers,B3
-S1-180c,new step,,Chock inserts (B8): 12 x E-Z Lok knife inserts into the maple at the chocks' marks,B8
+S1-182b,new step,,Base-frame hold-downs (B3): 6 x M6 x 55 up through the maple on 30 mm fender washers,B3
+S1-182c,new step,,Chock inserts (B8): 12 x E-Z Lok knife inserts into the maple at the chocks' marks,B8
 S1-183a,new step,,"Laser chocks (B4): 4 x 2 x 2 x 1/4 in. angles, 2 mm off the chassis, 1/4-20 x 3/4 button heads into the inserts",B4-1/4
 S1-183b,new step,,"Laser chocks (B4): 2 x 1 x 1 x 1/8 in. angles, #10-24 x 5/8 button heads",B4-10
 S1-083a,new step,,"Base-frame knee braces (B10): 8 x 30-2565, two at each support post, M8 x 16 into 13025 T-nuts slid in from the open ends",B10

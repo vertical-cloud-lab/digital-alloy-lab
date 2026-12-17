@@ -445,8 +445,9 @@ def J(jid, area, joint, screw, washer, nut, n, cid, drive, bom="", holes=(), pro
                        new=list(new), note=note, stage=stage, fix=list(fix), leave=leave))
 
 
-def N(after, n, title, why=""):
-    return dict(after=after, n=n, title=title, why=why)
+def N(after, n, title, why="", section=None):
+    """A step to add after `after`; it takes that step's section unless `section` says otherwise."""
+    return dict(after=after, n=n, title=title, why=why, section=section)
 
 
 T13117 = ("80/20 drop-in T-nut 13117 (30 series)", "https://8020.net/13117.html")
@@ -458,24 +459,13 @@ UPR = r"Gantry uprights"
 # ---- S1: the scan-head frame (E4)
 J("E4-TNUT", "Scan-head frame (E4)", "the 26 corner brackets' T-nuts", "-", "-",
   "80/20 13117 (42); 13129 in the 45 posts (10)", 52, "TN-DROP", "hand (drop in, turn 90°)", bom="B0017 B0041",
-  proc=[(r"^Drop-in T-nuts, 80/20 13117", None, None)],
+  proc=[(r"^Drop-in T-nuts, 80/20 13117", None, None, r"!B2's brackets")],
   fix=[(UPR, dict(type=T13129[0], source=T13129[1])), (None, dict(type=T13117[0], source=T13117[1]))])
 J("E4-BRK", "Scan-head frame (E4)", "30-4302 corner brackets to the rails, posts and beams",
   "M6 x 12 button head, 18-8 (42); M6 x 16 into the 45 posts (10)", "-", "the T-nuts above", 52, "TS-M6-BH",
   "4 mm hex key", bom="B0015 B0038 B0003", proc=[(r"^Bracket screws, M6 button heads", None, None)],
   fix=[(UPR, dict(type="M6 x 16 button head (ISO 7380), 18-8")),
        (None, dict(type="M6 x 12 button head (ISO 7380), 18-8"))])
-J("E4-LFOOT-M6", "Scan-head frame (E4)", "v4's round-3 L feet to the front posts (since #409: B2's brackets)",
-  "M6 button head, 18-8", "-", "80/20 13129 in the post", 4, "TS-M6-BH", "4 mm hex key",
-  proc=[(r"^Front-post foot screws", r"M6 button", None)],
-  note="v4's L feet are superseded by #409's foot plates (B2, below); the same screw and torque hold B2's brackets")
-J("E4-LFOOT-M12", "Scan-head frame (E4)", "v4's round-3 L feet: the M12 flat head up into each front post's end tap",
-  "M12 x 35 flat head, 18-8 (ISO 10642)", "-", "the 45-4545's M12 end tap", 2, "ET-M12-FH", "8 mm hex key",
-  proc=[(r"^Front-post foot screws", r"M12 flat", None)], note="B2's plates keep this joint (J B2-M12)")
-J("E4-LFOOT-WOOD", "Scan-head frame (E4)", "v4's round-3 L feet into the maple", "#10 wood screw", "-", "maple", 4,
-  "WS-10", "#2 Phillips driver", proc=[(r"^Front-post foot screws", r"#10 wood", None)], leave=True,
-  note="superseded by #409's through-bolts (B2). S1-031, S1-181 and S1-182 belong to the self-inconsistency run: "
-       "not changed here")
 J("E4-PIVOT-TNUT", "Scan-head frame (E4)", "the brace pivots' T-nuts", "-", "-",
   "80/20 13129 in the 45 posts (6), 13117 in the back beam (2)", 8, "TN-DROP", "hand (drop in, turn 90°)",
   bom="B0041 B0034", proc=[(r"^Brace pivot T-nuts", None, None)],
@@ -506,31 +496,47 @@ J("E4-KNEE-M8", "Scan-head frame (E4)", "the 30-2565 front knee braces to the po
   "6 mm hex key", bom="B0002", proc=[(r"^Front knee brace screws", None, None)])
 
 # ---- S1: #409's bench fixtures (B2, B3, B4, B8, B10) and the stand (B9, C6b)
+# B2: PR 509 (issue 493) rewrote v4's front-post feet steps for B2's plates, keeping their ids: S1-031/S1-037 place
+# the plates, S1-032/S1-038 the brackets' plate legs, S1-033/S1-039 their T-nuts, S1-035/S1-041 the M12 flat heads,
+# S1-181/S1-182 the through-bolts. The joints below set those steps; only the brackets' post legs get steps of their
+# own (PR 509's S1-181 names them but doesn't count them).
+B2FOOT = r"^Front-post foot screws"
 J("B2-M12", "Front-post foot plates (B2)", "each 5/8 in. foot plate up into its front post's M12 end tap",
   "M12 x 35 flat head, 18-8 (ISO 10642)", "-", "the 45-4545's M12 end tap", 2, "ET-M12-FH", "8 mm hex key",
-  bom="B0009", beats=["3.0018", "3.0020", "3.0044"],
-  new=[N("S1-041", 2, "Front-post foot plates (B2): M12 x 35 flat heads up into the posts' end taps",
-         "#409: the 5/8 in. plates replace the L feet of S1-031 to S1-041")])
-J("B2-BRK-POST", "Front-post foot plates (B2)", "2 x 30-4302 a plate: the post legs", "M6 x 16 button head, 18-8",
-  "-", "80/20 13129 in the post", 4, "TS-M6-BH", "4 mm hex key", bom="B0038 B0041 B0003", beats=["3.0044"],
-  new=[N("S1-041", 4, "Foot-plate brackets (B2): 4 x 30-4302, M6 x 16 button heads into 13129 T-nuts in the posts")])
-J("B2-BRK-PLATE", "Front-post foot plates (B2)", "the same brackets' plate legs", "M6 x 12 button head, 18-8", "-",
-  "the plate's M6 taps (15.9 mm 6061-T651)", 4, "AL-M6-BH", "4 mm hex key", bom="B0015", beats=["3.0044"],
-  new=[N("S1-041", 4, "Foot-plate brackets (B2): M6 x 12 button heads into the plates' taps")])
+  bom="B0009", beats=["3.0018", "3.0020", "3.0044"], proc=[(B2FOOT, r"M12( x \d+)? flat head", None)],
+  fix=[(None, dict(type="M12 x 35 flat head (ISO 10642), 18-8"))])
+J("B2-TNUT", "Front-post foot plates (B2)", "the brackets' T-nuts in the front posts' side slots", "-", "-",
+  "80/20 13129 in the post", 4, "TN-DROP", "hand (drop in, turn 90°)", bom="B0041", beats=["3.0044"],
+  proc=[(r"^Drop-in T-nuts, 80/20 13117", None, None, r"B2's brackets")],
+  fix=[(None, dict(type=T13129[0], source=T13129[1]))])
+J("B2-BRK-PLATE", "Front-post foot plates (B2)", "2 x 30-4302 a plate: the plate legs", "M6 x 12 button head, 18-8",
+  "-", "the plate's M6 taps (15.9 mm 6061-T651)", 4, "AL-M6-BH", "4 mm hex key", bom="B0015",
+  beats=["3.0044"], proc=[(B2FOOT, r"M6( x \d+)? button head", None)],
+  fix=[(None, dict(type="M6 x 12 button head (ISO 7380), 18-8"))],
+  note="x 12, not PR 509's x 16 (parts.csv B2's M6 x 16 are the post legs, into 13129 as on E4's 45 posts): through "
+       "the bracket's 4 mm leg it leaves 8 mm of thread in the 15.9 mm plate, which AL-M6-BH is set for; PR 473 orders "
+       "4 x 12 and 4 x 16 for B2")
+J("B2-BRK-POST", "Front-post foot plates (B2)", "the same brackets' post legs", "M6 x 16 button head, 18-8",
+  "-", "80/20 13129 in the post", 4, "TS-M6-BH", "4 mm hex key", bom="B0038 B0003", beats=["3.0044"],
+  new=[N("S1-181", 2, "Foot-plate brackets (B2): each bracket's second screw, M6 x 16 button head into its 13129 "
+                      "T-nut in the post [1/2]", "PR 509's S1-181 names these but doesn't count them"),
+       N("S1-182", 2, "Foot-plate brackets (B2): each bracket's second screw, M6 x 16 button head into its 13129 "
+                      "T-nut in the post [2/2]", "PR 509's S1-182 names these but doesn't count them")])
 J("B2-BOLT", "Front-post foot plates (B2)", "the plates through the maple top", "M8 x 80 hex bolt, class 8.8, zinc",
   "M8 fender washer 8.4 x 24 x 2 under the top", "M8 nylon-insert lock nut", 8, "MP-M8-HEX", "13 mm socket and wrench",
-  bom="B0013 B0019 B0008", beats=["3.0043", "3.0044"],
-  new=[N("S1-180", 8, "Foot-plate through-bolts (B2): 8 x M8 x 80 through the maple, fender washers and lock nuts "
-         "under the top", "#409: in place of the L feet's #10 wood screws (S1-181, S1-182)")])
+  bom="B0013 B0019 B0008", beats=["3.0043", "3.0044"], proc=[(B2FOOT, r"M8( x \d+)? hex bolt", None)],
+  fix=[(None, dict(type="M8 x 80 hex bolt, class 8.8, zinc", washer="M8 fender washer 8.4 x 24 x 2 under the top",
+                   into="M8 nylon-insert lock nut"))])
 J("B3-TNUT", "Base-frame hold-downs (B3)", "T-nuts in the base rails' bottom slots", "-", "-",
   "80/20 drop-in T-nut 13117 (30 series)", 6, "TN-DROP", "hand (drop in, turn 90°)",
   bom="B0017", beats=["3.0045"],
   new=[N("S1-014", 6, "Hold-down T-nuts (B3): 6 x 13117 into the base rails' bottom slots, slid over the holes",
-         "the slots face the bench once the rails are down")])
+         "the slots face the bench once the rails are down", section="frame")])
 J("B3", "Base-frame hold-downs (B3)", "the base rails down to the maple top", "M6 x 55 socket head, 18-8 (ISO 4762)",
   "M6 fender washer, 30 mm OD, under the top", "the 13117 T-nuts", 6, "MP-M6-SH-TNUT", "5 mm hex key",
   bom="B0014 B0412", beats=["3.0045"],
-  new=[N("S1-180", 6, "Base-frame hold-downs (B3): 6 x M6 x 55 up through the maple on 30 mm fender washers")],
+  new=[N("S1-182", 6, "Base-frame hold-downs (B3): 6 x M6 x 55 up through the maple on 30 mm fender washers",
+         "after the foot plates are bolted down, as S1-180 says")],
   note="M6 x 60 vs x 55 settled: x 55. PR 473's hole check: an x 60's tip goes 13.95 mm into the 30-3030's 9.18 mm "
        "slot and bottoms on its core; an x 55 passes through the T-nut and stops 0.2 mm short of the core on a "
        "1.6 mm washer. So the 30 mm washer must be 1.6 mm or thicker, and if the maple measures under 44.5 mm, add a "
@@ -539,7 +545,7 @@ J("B3", "Base-frame hold-downs (B3)", "the base rails down to the maple top", "M
 J("B8", "Laser chocks (B4, B8)", "threaded inserts in the maple for the chocks", "-", "-",
   "E-Z Lok 400-4 (1/4-20, 8) and 400-3 (#10-24, 4), brass", 12, "EZ-INSERT", "E-Z Lok driver or a bolt and jam nut",
   bom="B0006 B0005", beats=["3.0047"],
-  new=[N("S1-180", 12, "Chock inserts (B8): 12 x E-Z Lok knife inserts into the maple at the chocks' marks",
+  new=[N("S1-182", 12, "Chock inserts (B8): 12 x E-Z Lok knife inserts into the maple at the chocks' marks",
          "marked from the chock layout (ef_fixture.laser_chocks) before the laser goes on the bench")])
 J("B4-1/4", "Laser chocks (B4, B8)", "the 4 big chocks (2 x 2 x 1/4 in. 6061 angle)",
   "1/4-20 x 3/4 in. button head, 18-8", "-", "the 400-4 inserts", 8, "IN-1/4-BH", "5/32 in. hex key", bom="B0012",
@@ -995,8 +1001,6 @@ J("V-UCLAMP", "FT-1V cube (E5)", "KF25 bulkhead U-clamps on the bored plates", "
 # full sizes in place of v4's generic types (the video shows the type)
 EXTRA_FIX = {
     "E4-KNEE-M8": "M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",
-    "E4-LFOOT-M12": "M12 x 35 flat head (ISO 10642), 18-8",
-    "E4-LFOOT-M6": "M6 x 16 button head (ISO 7380), 18-8, into a 13129 T-nut",
     "L12-BRK": "M6 x 12 button head (ISO 7380), 18-8",
     "L12-LOOP": "M5 x 10 button head (ISO 7380), 18-8, into a 13115 T-nut",
     "GLAND": "M5 x 25 socket head (ISO 4762), 316, on a bonded seal",
@@ -1031,20 +1035,21 @@ ANSWERS = {
               "M3 0.7; substrate M2 0.15 (fasteners/torques.csv)",
     "3.0007": "Not this run's: the hand-operations check (analysis/ops) still has to run on FT-1",
     "3.0018": "Since #409: a 5/8 in. foot plate (B2) under each front post: M12 x 35 flat head at 48 N·m, two 30-4302 "
-              "on M6 at 4.5, 4 x M8 x 80 through the maple at 3.5 above the nut's drag",
+              "on M6 (4.5 N·m into the plate's taps and the post's T-nuts), 4 x M8 x 80 through the maple at 3.5 "
+              "above the nut's drag",
     "3.0020": "As the first post: B2's plate, its M12 x 35 at 48 N·m, the brackets' M6 at 4.5",
     "3.0033": "Settled: 13049 is 80/20's 45-series M8 slide-in T-nut (the posts), 13025 the 30-series one in the "
               "30-2565 kit (the beam). Both slide in from an open end",
     "3.0034": "Settled: 8 x M8 x 25 into the braces' end taps (13 N·m) and 8 x M6 into T-nuts (6 x M6 x 18, 2 x "
               "75-3595; 4.5 N·m). v4's 16 x M8 is fixed",
     "3.0041": "Added after S1-083: 8 x 30-2565 at the support posts, 16 x M8 x 16 into 13025 T-nuts, 9 N·m",
-    "3.0043": "Since #409 no wood screws: B2's 8 x M8 x 80 through-bolts and B3's 6 x M6 x 55 hold-downs (steps added "
-              "after S1-180)",
-    "3.0044": "Added after S1-041: B2's M12 x 35 (48 N·m), 30-4302s on M6 x 16 into 13129 and M6 x 12 into the plates' "
-              "taps (4.5 N·m)",
+    "3.0043": "Since #409 no wood screws: B2's 8 x M8 x 80 through-bolts (S1-181, S1-182, as PR 509 rewrote them) "
+              "and B3's 6 x M6 x 55 hold-downs (added after S1-182)",
+    "3.0044": "B2 in PR 509's steps: the M12 x 35 (S1-035, S1-041; 48 N·m), the brackets' M6 x 12 into the plates' "
+              "taps (S1-032, S1-038; 4.5 N·m); their M6 x 16 into 13129 added after S1-181 and S1-182 (4.5 N·m)",
     "3.0045": "Settled: M6 x 55 (an x 60 bottoms in the core) on 30 mm fender washers, 4.0 N·m: the maple under the "
               "washer sets it",
-    "3.0047": "Added: 12 E-Z Lok inserts (after S1-180), then 8 x 1/4-20 x 3/4 at 1.7 N·m and 4 x #10-24 x 5/8 at "
+    "3.0047": "Added: 12 E-Z Lok inserts (after S1-182), then 8 x 1/4-20 x 3/4 at 1.7 N·m and 4 x #10-24 x 5/8 at "
               "1.3 N·m (after S1-183)",
     "3.0049": "Added after S1-198: B9's 4 x M8 x 25 flat heads (14 N·m), 30 x M6 x 12 (4.5 N·m) and 12 x M8 x 80 "
               "through the maple",
@@ -1128,13 +1133,18 @@ def steps():
 
 
 def matches(spec, s):
-    """Does a joint's proc spec (device regex, type regex, support regex) match a v4 step?"""
-    dev, typ, sup = spec
+    """Does a joint's proc spec (device regex, type regex, support regex[, title regex]) match a v4 step? A support or
+    title regex starting with '!' must match none."""
+    dev, typ, sup = spec[:3]
     f = s.get("fasteners") or {}
     if not f or not re.search(dev, s.get("device", "")):
         return False
     if typ and not re.search(typ, f.get("type", "")):
         return False
+    if len(spec) > 3 and spec[3]:
+        neg = spec[3].startswith("!")
+        if bool(re.search(spec[3].lstrip("!"), s.get("title", ""))) == neg:
+            return False
     if sup:
         neg = sup.startswith("!")
         hit = any(re.search(sup.lstrip("!"), x) for x in s.get("support", []))
@@ -1396,7 +1406,7 @@ def main():
             "bom_lines_not_in_pr473", "banners_without_an_answer", "answers_for_no_banner"]
     chk["ok"] = not any(chk[k] for k in hard) and n_holes == 183 and len(gaps) == 51
     chk["snug_note"] = ("snug_left_S1_to_FT1 lists v4 steps still marked snug in procedure.yaml: empty once "
-                        "apply_procedure.py has run (S1-181 and S1-182 are left to the self-inconsistency run)")
+                        "apply_procedure.py has run")
     OUT.mkdir(exist_ok=True)
     (OUT / "check.json").write_text(json.dumps(chk, indent=1) + "\n")
     print("joints %d, classes %d, holes %d in %d groups, banners %d; ok=%s" % (len(JOINTS), len(C), n_holes,

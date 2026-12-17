@@ -16,5 +16,5 @@
  "snug_left_S1_to_FT1": [],
  "classes_unused": [],
  "ok": true,
- "snug_note": "snug_left_S1_to_FT1 lists v4 steps still marked snug in procedure.yaml: empty once apply_procedure.py has run (S1-181 and S1-182 are left to the self-inconsistency run)"
+ "snug_note": "snug_left_S1_to_FT1 lists v4 steps still marked snug in procedure.yaml: empty once apply_procedure.py has run"
 }
