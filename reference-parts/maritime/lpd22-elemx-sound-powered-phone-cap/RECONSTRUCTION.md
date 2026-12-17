@@ -2,7 +2,7 @@
 
 Protective cap for a sound-powered telephone jack or outlet (est. from the name).
 
-Catalog row `lpd22-elemx-sound-powered-phone-cap` in [`../catalog.md`](../catalog.md). Process ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1), material Al 5356. **Fidelity C**: the outline and features are read from the sailor's photo (S2); the size is scaled from finger widths (+-15 %); wall and rim height are estimates.
+Catalog row `lpd22-elemx-sound-powered-phone-cap` in [`../catalog.md`](../catalog.md). Process ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1), material AlSi10Mg. **Fidelity C**: the outline and features are read from the sailor's photo (S2); the size is scaled from finger widths (+-15 %); wall and rim height are estimates.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `lpd22-elemx-sound-powered-phone-cap.step` and `lpd22-elemx-sound-powered-phone-cap.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -46,11 +46,11 @@ S2's photo shows the cap held up: a circular dish with a scalloped rim (11 lobes
 - alloy
 - **Plausible, not from evidence:** rim wall 2.5 mm and floor 2.5 mm
 - **Plausible, not from evidence:** rim height 10 mm
-- **Plausible, not from evidence:** Al 5356 as the density key for the printed aluminum (the alloy is not stated; the ship's other ElemX parts are 4008)
+- **Plausible, not from evidence:** AlSi10Mg as the density key: S2 says only aluminum; the ElemX printers aboard other ships use 4008 (Al-Si-Mg) wire, closest to AlSi10Mg in the key list
 
 ## Model and FT-1
 
-- Bounding box 50.1 × 50.5 × 10.0 mm, volume 8.7 cm³ (22.9 g in Al 5356 by handbook density; 23.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 50.1 × 50.5 × 10.0 mm, volume 8.7 cm³ (23.1 g in AlSi10Mg by handbook density; 23.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.939x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.939 (up axis z, height 10.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.702 (up axis z, height 10.0 mm)

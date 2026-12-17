@@ -2,7 +2,7 @@
 
 Test fitting of a low-pressure air system, a copy of an industrial interchange quick-connect plug (S2).
 
-Catalog row `lpd22-elemx-low-pressure-air-test-fitting` in [`../catalog.md`](../catalog.md). Process ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1), material Al 5356. **Fidelity C**: the form is read from the DVIDS bench photo (S2) and the size scaled from the original plug's standard 1/4 in NPT thread beside it (about +-10 %); the bore is an estimate.
+Catalog row `lpd22-elemx-low-pressure-air-test-fitting` in [`../catalog.md`](../catalog.md). Process ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1), material AlSi10Mg. **Fidelity C**: the form is read from the DVIDS bench photo (S2) and the size scaled from the original plug's standard 1/4 in NPT thread beside it (about +-10 %); the bore is an estimate.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `lpd22-elemx-low-pressure-air-test-fitting.step` and `lpd22-elemx-low-pressure-air-test-fitting.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -48,11 +48,11 @@ S2's bench photo shows the printed plug beside the original. A 1/4 in NPT thread
 - alloy
 - **Plausible, not from evidence:** a 6 mm through bore
 - **Plausible, not from evidence:** a plain stub in place of the original's thread
-- **Plausible, not from evidence:** Al 5356 as the density key for the printed aluminum (alloy not stated)
+- **Plausible, not from evidence:** AlSi10Mg as the density key: S2 says only aluminum; the ElemX printers aboard other ships use 4008 (Al-Si-Mg) wire, closest to AlSi10Mg in the key list
 
 ## Model and FT-1
 
-- Bounding box 15.9 × 14.5 × 47.8 mm, volume 5.4 cm³ (14.1 g in Al 5356 by handbook density; 14.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 15.9 × 14.5 × 47.8 mm, volume 5.4 cm³ (14.3 g in AlSi10Mg by handbook density; 14.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.759x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.759 (up axis y, height 14.5 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.723 (up axis y, height 14.5 mm)
