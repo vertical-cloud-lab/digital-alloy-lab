@@ -26,7 +26,7 @@ Where the pass marks live:
 | 1 | S1 | [Guide-laser field](#1-s1-the-guide-laser-field-60018) (6.0018) | axes as configured; ±20 mm square within ±2 % in scale; every point of a 5 × 5 grid within ±0.5 mm of its best fit; lens axis within ±2 mm of (0, −30) | hurrySCAN 25 gain and offset (source) at f = 254.4 (model); reading ±0.25 mm (estimate) | `grid_points`, `field_fit`, `s1_field_verdict` |
 | 2 | S2 | [Protective-earth bonds](#2-s2-protective-earth-bonds-60021) (6.0021) | ≤ 0.1 Ω from the PE bar to every bonded part, 4-wire at ≥ 0.2 A | IEC 61010-1 via test-equipment vendors (source); the electrician's NFPA 79 review governs | `bond_check` |
 | 3 | S2 | [Opening each 75 °C thermostat](#3-s2-opening-each-75-c-thermostat-60024) (6.0024) | bench: opens at 70–80 °C; in place: SAFETY_OK drops before 80 °C, stays down until reset | 67L075 75 ± 5 °C (source) | `thermostat_bench_check`, `thermostat_proof_test` |
-| 4 | S2 | [Calorimetric power check](#4-s2-the-calorimetric-power-check-60032) (6.0032) | zero drift ≤ ±0.03 K over 5 min; flow by timed catch; 100 % setpoint ≥ 360 W; repeats within ±2 % or ±3 W | 0.03 K is 10 % of the 0.29 K rise at 40 W (model); IPG stability (source) | `zero_check`, `calorimetric_power`, `power_uncertainty` |
+| 4 | S2 | [Calorimetric power check](#4-s2-the-calorimetric-power-check-60032) (6.0032) | the two probes in series opposition on one input; raw offset ≤ ±1.0 K; zero drift ≤ ±0.03 K over 5 min; flow by timed catch; 100 % setpoint ≥ 360 W; repeats within ±2 % or ±3 W | 0.03 K is 10 % of the 0.29 K rise at 40 W (model); IPG stability (source) | `pair_rise_K`, `zero_check`, `calorimetric_power`, `power_uncertainty` |
 | 5 | S2 | [Power ladder's steps and holds](#5-s2-the-power-ladders-steps-and-holds-60033) (6.0033) | 10 → 100 % in 10 % steps, then 75, 50, 25 %; hold ≥ max(120 s, 5τ + 60 s), mean of the last 60 s; table monotone | thermal time constant measured at the first step (model); 2 % repeat band (estimate) | `power_ladder`, `ladder_table` |
 | 6 | S2 | [Laser step responses](#6-s2-the-lasers-step-responses-60034) (6.0034) | gate: 10–90 % ≤ 20 µs and ≥ 90 % modulation at 50 kHz; analog: 10–90 % ≤ 100 µs | IPG's 24-pin guide (source, `control/README.md` §5) | `step_response`, `modulation_depth`, `step_response_verdict` |
 | 7 | S2 | [Burned grid](#7-s2-the-burned-grid-and-its-acceptance-60043) (6.0043) | 9 × 9 crosses at 5 mm over ±20 mm (the 8 that would reach into the keep-out left out); after correction, a half-pitch check grid within ±50 µm, RMS ≤ 25 µm | correXion pro's 20 µm at f = 163 → 31 µm here (source, model); a quarter of the 0.10 mm hatch (estimate) | `burned_grid_layer`, `grid_verdict`, `lens_axis_action` |
@@ -170,18 +170,34 @@ Power is P = ṁ c_p ΔT across the water-cooled dump (parts.csv L9: EKSMA 990-0
 probe in a tee on each line). At 2 L/min, ṁ c_p = 139.2 W/K, so 400 W raises the water 2.88 K and 40 W only 0.29 K
 (model, `out/marks.md`).
 
-**The probes' agreement.** The question is what the two probes read with the laser off, and how steady that is. The
-two probes' raw difference doesn't matter: it is zeroed. Its drift over the measurement does.
+**Reading the probes.** The two probes (Omega TC-T-NPT-U-72, type T, ungrounded; `cad/vendor/laser-optics/lo_parts.py`)
+have no input yet. The MCC 134's four inputs are the window ring, the beam tube, the box air and the stage, all type K
+(`control/ftctl/hw/pinode.py`).
 
-1. **Raw offset.** With water flowing and the laser off, the two probes read within **1.0 K** of each other. Two
+- **Wire the pair in series opposition:** the two constantan legs joined, the two copper legs to one input. The pair
+  then gives (outlet − inlet) directly, with no cold-junction term: 40.3 µV/K near 20 °C (model, NIST ITS-90
+  polynomial), 11.6 µV at 40 W and 116 µV at 400 W.
+- **One MCC 134 input reads it** as a voltage: ±78.125 mV at 24 bits, updated once a second (source: MCC 134
+  electrical specification rev 1.0, read 2026-12-17). Its noise isn't specified, so the zero test below is the test.
+- **Borrow the stage's input (ch3)** while the heaters are off: at S2, and for check 13's readings. ftctl only logs
+  the stage, and a connected pair can't raise TC_OPEN. Put the stage's probe back before any heat.
+- **For an input of its own,** a second MCC 134 stacks on the first (parts.csv C3: $153). It would also take the two
+  probes the back-reflection thread proposes (6.0047). That is the wiring thread's call: not added to the BOM here.
+- The inlet water's temperature needs only ±2 K: read it off the chiller. It sets the water's density and heat
+  capacity, and the pair's sensitivity, which moves 0.2 % a kelvin (model).
+
+**The probes' agreement.** The question is what the pair reads with the laser off, and how steady that is. Its raw
+offset doesn't matter: it is zeroed. Its drift over the measurement does.
+
+1. **Raw offset.** With water flowing and the laser off, the pair reads within **±1.0 K** (±40 µV). Two
    standard-class type T probes may each be ±1.0 °C (source: ASTM E230), but probes from one reel agree far better.
-   Past 1.0 K, one probe or its connection is suspect: swap them and see whether the offset follows.
+   Past 1.0 K, one probe or its connection is suspect: swap the probes between the lines and see whether the offset
+   follows.
 2. **Zero drift.** Take 10 s means of (outlet − inlet) for 5 min with the laser off. Every mean stays within
-   **±0.03 K** of their average. Repeat after the measurement, and again mid-ladder: the before and after zeros agree
-   within **±0.03 K**. Basis (model): 0.03 K is 10 % of the 0.29 K rise at 40 W and 1 % of the 2.88 K at 400 W.
-   - If two MCC 134 channels can't hold that, wire the two probes in series opposition into one channel and read its
-     voltage: the copper legs joined, no cold-junction term.
-   - A type T pair gives 40.3 µV/K near 20 °C (model, NIST ITS-90 polynomial): 11.6 µV at 40 W and 116 µV at 400 W.
+   **±0.03 K** (±1.2 µV) of their average. Repeat after the measurement, and again mid-ladder: the before and after
+   zeros agree within **±0.03 K**. Basis (model): 0.03 K is 10 % of the 0.29 K rise at 40 W and 1 % of the 2.88 K at
+   400 W.
+   - If the 10 s means scatter more than that, average over 30 s and hold each step longer.
    - The chiller cycling shows up as a slow ripple in the zero. If it does, average over whole chiller cycles.
 3. **Flow.** Measure the flow by a timed catch at the outlet: about 2 L into a tared bucket, timed over about 60 s,
    weighed on any 1 g scale. That gives ±0.5 % (estimate). The FT-110's ±3 % of reading (source) is too coarse to
@@ -207,11 +223,12 @@ rise: 40 W gives 1.15 K, about ±3 %. Catch the flow again at that setting.
 - Under 360 W at 100 %: measure again with the slide and window out. If they account for the gap, clean or replace
   them.
 - Still under 360 W: the laser is weak. Raise it with the seller inside the 30-day return window (the plan's day ~21).
-  A unit under about 320 W can't reach the process's 355 W top.
+  Under 355 W, the process's top power is out of reach altogether.
 - Unstable or not monotone: read the STA word and the laser's own power monitor before blaming the calorimeter.
 
-**ftctl.** `zero_check(means_K)` scores the zero. `calorimetric_power(dT_K, flow_Lpm, duty)` returns watts from the
-zeroed rise, and `power_uncertainty(P_W, flow_Lpm)` its 1σ.
+**ftctl.** `pair_rise_K(volts_V, zero_V, water_C)` turns the pair's voltage into the rise (ITS-90 type T).
+`zero_check(means_K)` scores the zero. `calorimetric_power(dT_K, flow_Lpm, duty)` returns watts from the zeroed rise,
+and `power_uncertainty(P_W, flow_Lpm)` its 1σ.
 
 ## 5. S2: the power ladder's steps and holds (6.0033)
 
