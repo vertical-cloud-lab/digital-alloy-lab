@@ -7,6 +7,12 @@
 **The four the request named** are EHS-P1 (respirator), EHS-P2 (flame-resistant coat), EHS-P3 (grounding the person) and
 EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 
+**The machine these are asked for** is the `now` machine of the $35,000 plan
+([`budget-35k/README.md`](../budget-35k/README.md)): powder loaded in an argon-flushed glove bag (no glovebox yet), the
+room's Amerex B570 Class D, the lab's Nilfisk vacuum and full-face respirators, one argon cylinder, and no exhaust
+percent-range O₂ transmitter (G6), layer camera or extra thermocouples until after the first coupons. EHS-O4 and
+EHS-O5 come from that plan.
+
 **The LSO's e-mail of 2026-12-16** asked for written alignment procedures, alignment training and its records, an
 emission light and signage, and lockout wherever maintenance has a shock hazard. The drafts that answer it are
 [P-06d](06d-alignment.md), [P-06c](06c-training-records.md)'s level L, [P-06e](06e-emission-light-signs.md) and
@@ -18,11 +24,11 @@ emission light and signage, and lockout wherever maintenance has a shock hazard.
 
 | ID | Question | Where it matters | Meanwhile the drafts assume | Day 0 |
 |---|---|---|---|---|
-| EHS-P1 | **Respirator:** is a respirator required, or voluntary, for opening FT-1 after a build, filling the hopper, depowdering, sieving and the HEPA change with 20–63 µm aluminum powder? Does that need a workplace assessment? Is a P100 half mask (parts.csv S13, S14) enough, or a full facepiece? | [P-07a](07a-hopper-fill.md) §2, [P-07e](07e-depowder.md), [P-08a](08a-hepa-change.md) §4, [P-06c](06c-training-records.md) | worn for every open-powder step, inside BYU's respirator program (medical clearance, training, fit test, yearly) | EHS 2 |
+| EHS-P1 | **Respirator:** is a respirator required, or voluntary, for opening FT-1 after a build, filling the hopper, depowdering, sieving and the HEPA change with 20–63 µm aluminum powder? Does that need a workplace assessment? The lab has two full-face respirators with P3 filters, with two people fit-tested on them (`budget-35k/README.md`); the parts list had a P100 half mask worn with goggles (parts.csv S13, S14). Is the full face piece what you want, and does each new operator need a fit test on it? | [P-07a](07a-hopper-fill.md) §2, [P-07e](07e-depowder.md), [P-08a](08a-hepa-change.md) §4, [P-06c](06c-training-records.md) | the lab's full-face P3 respirator, worn for every open-powder step, inside BYU's respirator program (medical clearance, training, fit test, yearly) | EHS 2 |
 | EHS-P2 | **Flame-resistant coat:** is one required for powder work (parts.csv S15, Nomex IIIA)? | P-07a §2, P-08a §4 | worn for all open powder | EHS 2 |
 | EHS-P3 | **Grounding the person:** is personnel grounding required for powder transfers (a wrist strap or heel grounder, S17's note)? | P-07a, [P-08b](08b-dust-hazard-analysis.md) §5 | not required; bonded cans and tools only | EHS 2 |
-| EHS-P4 | **Second person:** must a second person be in the room while powder is open (the hopper fill, depowdering)? | P-07a §2, P-07i §2.D | required at the machine; not for the glovebox | – |
-| EHS-P5 | **The room's vacuum:** is CB 154's air-powered explosion-proof vacuum listed for Class II, Division 1, Group E (aluminum)? We'll read its nameplate if you'd rather. If not, is McMaster 5572N116 the one you want? | [P-07b](07b-spill-response.md), [P-07e](07e-depowder.md), [P-06a](06a-operating-sop.md) §4.2 | no vacuuming of powder until one is confirmed; damp wipes only | EHS 1 |
+| EHS-P4 | **Second person:** must a second person be in the room while powder is open (the hopper fill, depowdering)? | P-07a §2, P-07i §2.D | required at the machine, and while the glove bag is open or being emptied | – |
+| EHS-P5 | **The room's vacuum:** is the lab's Nilfisk CFM 118EXP, CB 154's explosion-proof vacuum, listed for Class II, Division 1, Group E (aluminum), and will Nilfisk accept AlSi10Mg in writing? We'll read its nameplate and ask Nilfisk if you'd rather. If not, is McMaster 5572N116 the one you want? | [P-07b](07b-spill-response.md), [P-07e](07e-depowder.md), [P-06a](06a-operating-sop.md) §4.2 | no vacuuming of powder until both are confirmed; brushing and damp wipes only | EHS 1 |
 | EHS-P6 | **How much powder:** the most aluminum powder (with fines and waste) FT-1's area and CB 154 may hold, counted with the atomizer's | [P-07f](07f-powder-reuse.md) §4, P-08b §4 | one build's powder plus the recovered lot at the machine; the rest in the cabinet | EHS 3 |
 
 ### Receiving
@@ -30,8 +36,8 @@ emission light and signage, and lockout wherever maintenance has a shock hazard.
 | ID | Question | Where it matters | Meanwhile | Day 0 |
 |---|---|---|---|---|
 | EHS-R1 | Where do argon cylinders and sealed aluminum powder go on the day they arrive, before the room is ready? | [P-01](01-receiving.md) §6 | they wait for your review, strapped and sealed | EHS 1 (partly) |
-| EHS-R2 | Which powder storage do you want: the steel cabinet we found (rated for flammable liquids, S21) or another? | P-01 §6.2 | S21 | EHS 4 |
-| EHS-R3 | Where does the lab's SDS file live, and does it need anything for the Class D agent, the argon and the bump-test gas? | P-01 §6.1, §6.3 | a binder by the strip doors | – |
+| EHS-R2 | Which powder storage do you want: the atomizer's powder storage in CB 154, sealed bottles only (the $35,000 plan's choice), or a cabinet of FT-1's own (the steel cabinet we found, rated for flammable liquids, S21)? | P-01 §6.2 | the atomizer's storage, sealed; spent powder in sealed steel cans (B0500) | EHS 4 |
+| EHS-R3 | Where does the lab's SDS file live, and does it need anything for the Class D agent, the argon, the mineral oil and (when it comes, S23) the bump-test gas? | P-01 §6.1, §6.3 | a binder by the strip doors | – |
 
 ### Spills and waste
 
@@ -49,9 +55,11 @@ emission light and signage, and lockout wherever maintenance has a shock hazard.
 
 | ID | Question | Where it matters | Meanwhile | Day 0 |
 |---|---|---|---|---|
-| EHS-O1 | **O₂ alarm:** who resets the room O₂ monitor's alarm and clears re-entry? Who bump-tests it, and how often? | P-06a §9.2 | the person in charge, after O₂ reads 20.5 % or more | EHS 5 |
+| EHS-O1 | **O₂ alarm:** who resets the room O₂ monitor's alarm and clears re-entry? Who bump-tests it, and how often? FT-1's bump-test kit (S23) waits until the first scheduled test: may we borrow EHS's test gas, or does EHS test the room's monitors? | P-06a §4.1, §9.2 | the person in charge, after O₂ reads 20.5 % or more; the first bump test within the first month | EHS 5 |
 | EHS-O2 | **First aid:** is the posted first-aid text right (burns, powder in the eyes), and what must be posted in CB 154? | P-06a §9 | as drafted | EHS 6 |
 | EHS-O3 | **Changes:** does EHS re-approve the SOP after each change, or only at the yearly review? | P-06a §11 | yearly, and after any change or incident | – |
+| EHS-O4 | **Venting without a percent-range O₂ reading:** until the exhaust's transmitter (G6) is fitted, the lid opens after a timed air purge. Is a set time acceptable, and how long? Should someone read a portable O₂ meter at the lid as it opens? | P-06a §6, §7 | at least the model's 19 min for the first coupon build, then the room monitor guards people | – |
+| EHS-O5 | **One cylinder:** FT-1's Ø40 bed runs on one argon cylinder, changed between builds. A second cylinder on a header (the T3 bed) needs the College's industrial hygienist; FT-1's cylinders count toward the booth's two if they stand there. Where should FT-1's cylinder stand, and who answers for the second? | P-06a §4.1, P-01 | one cylinder, in S22's wall bracket | – |
 | EHS-A1 | **Lone work:** may one trained person run FT-1 alone in CB 154 (outside powder handling)? | [P-07i](07i-attendance.md) §2.D, P-06b §3 | someone knows the operator is there | – |
 | EHS-A2 | **Detection:** does CB 154 have a smoke or heat detector that covers the machine, and does it reach someone after hours? | P-07i §2.C | not known; no overnight builds | – |
 | EHS-A3 | **Overnight:** under what conditions, if any, would EHS accept an unattended or overnight build? | P-07i §2.C | not allowed until EHS and the LSO agree in writing | – |

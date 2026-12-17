@@ -17,7 +17,9 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 - **BYU:** "All BYU employees must complete all requisite safety training" (*source*: the College of Engineering's
   safety page, as `notes/2026-11-20-safety-sources.md` quotes it). Respirator users need medical clearance, training and
   a fit test before use, and every year after; RMS does the fit test (*source*: parts.csv S13's note, after RMS's
-  respiratory protection page). BYU's laser program, with its training, is behind a BYU sign-in and hasn't been read
+  respiratory protection page). The `now` machine uses the lab's two full-face respirators with P3 filters, so an
+  operator is one of the people fit-tested on them, or gets a fit test first (`budget-35k/README.md`; question
+  EHS-P1). BYU's laser program, with its training, is behind a BYU sign-in and hasn't been read
   (*source*: `day0/README.md` §1).
 - **Oregon State's metal AM lab** (*source*: ATAMI MAML lab SOP rev 2, read 2026-12-17): safety courses first, then a lab
   tour, then hands-on training signed off on a checklist for each tool; respirator (PAPR) users need a medical
@@ -48,8 +50,10 @@ the trainer's initials. The checklists are the procedures' own numbered steps, s
 (§5).
 
 **Level B also covers** (each a line on the checklist):
-1. Where the E-stop, the key, the laser's disconnect, the argon cylinders' valves, the Class D extinguisher, the spill
-   kit, the eyewash, the first-aid kit and the fire alarm are.
+1. Where the E-stop, the key, the laser's disconnect, the argon cylinder's valve, the room's Class D extinguisher (the
+   Amerex B570), the spill kit, the nearest plumbed eyewash, the building's first-aid kit and the fire alarm are.
+   Changing the argon cylinder between builds, and checking it holds the build ([P-06a](06a-operating-sop.md) §4.1
+   step 4).
 2. What the room O₂ monitor's alarm sounds like, and what to do ([P-06a](06a-operating-sop.md) §9.2).
 3. The chain's proof test, with the laser off.
 4. What each `ftctl` fault means and what to do ([P-06a](06a-operating-sop.md) §7).

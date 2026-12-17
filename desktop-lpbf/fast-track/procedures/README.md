@@ -120,6 +120,25 @@ Found while drafting; not changed here, because each belongs to another run.
 12. **`ftctl` doesn't check the emission indicator's own signal.** `arm()` waits for the laser's status bit after EMON,
     not for LASER_EMISSION, the opto input on the output that lights the red lamp; waiting for both would catch a
     broken indicator wire before the first layer ([P-06e](06e-emission-light-signs.md) §7). For the supervisor thread.
+13. **`ftctl` expects the thermocouples the $35,000 plan defers** (MON6 and C7, `budget-35k/README.md` cut 19, after
+    the first coupons). `supervisor.py` faults TC_OPEN when the window ring's, the beam tube's or the box air's
+    thermocouple reads open (the MCC 134's channels 0 to 2, `control/io-list.csv` P-02), so as written it won't run
+    without them. Three watches go with them: the window ring's warning at 55 °C and stop at 65 °C (a fouled cover
+    slide), the beam tube's STRAY_BEAM at 60 °C, and the box air's hold at 45 °C and stop at 50 °C, which keep the
+    Zaber stages inside their 50 °C rating (`config.py`). The 75 °C bimetal switches on the tube and the ring (S6)
+    stay in the chain as the backstop (io-list S-12). Either `ftctl` gets a setting for the missing channels and the
+    stages' temperature is watched another way, or the two patches with their plugs, sockets and cable (B0492, B0444,
+    B0445, B0498: $168.64) come back into `now`, which fits the $234 left under the cap; the box-air probe and its
+    union (B0491, B0448) add $120 more, which doesn't. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17),
+    so `later` means months. For the budget thread (issue 544) and the supervisor thread (issue 490, PR 510).
+    [P-06a](06a-operating-sop.md) §5 marks it as a gap.
+14. **What closes the camera and light ports' places until their blocks come?** The $35,000 plan defers the port
+    blocks, windows and seals (MK-19, MK-20, MK-21: "the port places stay clear"; `lean/README.md` "Keep the ports'
+    places clear"). If the box's door and walls are made with the ports' bores, each needs a metal blank with a seal
+    until then: an open bore is a hole in the Class 1 enclosure and in the argon. If they are made without, fitting the
+    ports later means machining a box that has seen powder, which the lean plan set out to avoid. For the CAD and
+    fabrication thread; [P-06e](06e-emission-light-signs.md) §4 #3 labels the blanks, if fitted, in the port
+    windows' place.
 
 ## 5. What these drafts don't settle
 

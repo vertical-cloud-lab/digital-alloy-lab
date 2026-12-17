@@ -78,7 +78,7 @@ sides are inside the cabinet, so any work inside it is E2's lockout and meter te
 | Task (examples) | Lock out | Training level ([P-06c](06c-training-records.md)) |
 |---|---|---|
 | Clean the window's top face, the door gasket, the rod's O-ring gland | the key out only: no circuit is opened | B |
-| Change the window, the window ring, or the camera port's window | E1; E8 | C |
+| Change the window, the window ring, or the camera port's window (once fitted) | E1; E8 | C |
 | Take off the beam tube, the collimator or the scan head; route the fiber | E1; E2; E3 (the RTC4 card); tell the LSO before ([P-06b](06b-service.md) §6) | C, and L for the re-alignment ([P-06d](06d-alignment.md) A16) |
 | Work on the chain: a tongue switch, the G9SE-201, the stray-beam thermostats, the E-stop, the key switch, the emission lamps | E1; E2; tell the LSO before (question LSO-V3) | C |
 | Anything inside the control cabinet | E1; E2; the meter test (§5 step 7) | C, with the qualified person for the test |
