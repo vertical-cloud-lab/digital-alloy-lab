@@ -1,0 +1,8 @@
+enclosure/img/video/assembly/
+enclosure/img/video/cabinet/
+video/build/
+video/out/*.wav
+video/out/*.mp4
+__pycache__/
+*.pyc
+sim/spice/out/*.log

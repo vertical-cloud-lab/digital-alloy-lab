@@ -1,0 +1,388 @@
+{
+  "label": "simulated (ngspice 45, behavioral models of the logic parts from their data sheets); tw corners and EL357N delays are estimates",
+  "corners": {
+    "one_shot_K_R_C_scale": {
+      "short": [
+        0.95,
+        0.99,
+        0.8
+      ],
+      "typ": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "long": [
+        1.15,
+        1.01,
+        1.15
+      ]
+    },
+    "delays": {
+      "fast": {
+        "mono": 3e-09,
+        "sinv": 2.3e-09,
+        "and2": 1e-09,
+        "and3": 1.2e-09,
+        "nor": 1e-09,
+        "ff": 1.4e-09,
+        "opto": 2e-08,
+        "ucc": 4e-09,
+        "el_on": 5e-06,
+        "el_off": 4e-05,
+        "vtp": 1.3,
+        "vtn": 0.6,
+        "fet": "typ"
+      },
+      "slow": {
+        "mono": 1.15e-08,
+        "sinv": 5.4e-09,
+        "and2": 4e-09,
+        "and3": 4.1e-09,
+        "nor": 4e-09,
+        "ff": 4.6e-09,
+        "opto": 7.5e-08,
+        "ucc": 2.3e-08,
+        "el_on": 2e-05,
+        "el_off": 0.0002,
+        "vtp": 2.2,
+        "vtn": 1.3,
+        "fet": "worst"
+      },
+      "race": {
+        "mono": 1.15e-08,
+        "sinv": 5.4e-09,
+        "and2": 4e-09,
+        "and3": 4.1e-09,
+        "nor": 4e-09,
+        "ff": 4.6e-09,
+        "opto": 7.5e-08,
+        "ucc": 2.3e-08,
+        "el_on": 2e-05,
+        "el_off": 0.0002,
+        "vtp": 1.3,
+        "vtn": 0.6,
+        "fet": "worst"
+      }
+    }
+  },
+  "summary": {
+    "p1_field_drop_to_gate_low_us": {
+      "min": 40.94,
+      "max": 201.02,
+      "label": "simulated; EL357N turn-off delay (estimate) dominates"
+    },
+    "p1_input_to_gate_low_ns": {
+      "max": 260.3,
+      "label": "simulated"
+    },
+    "p2_heartbeat_stop_to_gate_low_ms": {
+      "min": 162.38,
+      "max": 332.63,
+      "label": "simulated over the tw corners (estimates)"
+    },
+    "p2_tw_ms": {
+      "min": 187.36,
+      "max": 332.61,
+      "label": "simulated"
+    },
+    "p3_T_max_ms": {
+      "min": 75.25,
+      "max": 133.58,
+      "label": "simulated"
+    },
+    "p3_T_max_jp2_ms": {
+      "min": 323.56,
+      "max": 574.39,
+      "label": "simulated"
+    },
+    "p3_gate_low_after_window_ns": {
+      "max": 223.0,
+      "label": "simulated"
+    },
+    "p3_latch_clear_after_window_us": {
+      "max": 1.153,
+      "label": "simulated"
+    },
+    "race_fault_f_peak_mV": {
+      "value": 65.1,
+      "threshold_V": 1.3,
+      "label": "simulated"
+    },
+    "p2_power_up_no_host": {
+      "p2ok_true_from_ms": null,
+      "gate_max_V": 0.0,
+      "reset_at_ms": 100.0,
+      "label": "simulated; IN4 high (no host), RESET pressed at 100 ms"
+    },
+    "p2_power_up_in4_low": {
+      "p2ok_true_from_ms": 1.18,
+      "p2ok_true_until_ms": 250.2,
+      "gate_on_until_ms": 247.0,
+      "label": "simulated; the host's output stuck at its lit level (IN4 low) from power-up, RESET pressed at 100 ms: WD_CLR's rising edge triggers U51 once"
+    }
+  },
+  "results": {
+    "permit_p1_in1_fast": {
+      "input": "IN1, O2 OK",
+      "corner": "fast",
+      "gate_on_before_drop": true,
+      "field_drop_to_input_high_us": 40.76,
+      "input_high_to_gate_low_ns": 179.3,
+      "field_drop_to_gate_low_us": 40.94,
+      "permit_low_after_input_ns": 35.4,
+      "p1ok_low_after_input_ns": 8.0,
+      "gate_stays_low_after_permit_returns": true,
+      "gate_back_after_reset": true,
+      "label": "simulated (behavioral logic models; EL357N delays are estimates)"
+    },
+    "permit_p1_in1_slow": {
+      "input": "IN1, O2 OK",
+      "corner": "slow",
+      "gate_on_before_drop": true,
+      "field_drop_to_input_high_us": 200.76,
+      "input_high_to_gate_low_ns": 260.3,
+      "field_drop_to_gate_low_us": 201.02,
+      "permit_low_after_input_ns": 38.6,
+      "p1ok_low_after_input_ns": 8.0,
+      "gate_stays_low_after_permit_returns": true,
+      "gate_back_after_reset": true,
+      "label": "simulated (behavioral logic models; EL357N delays are estimates)"
+    },
+    "permit_p1_in2_fast": {
+      "input": "IN2, sample valve",
+      "corner": "fast",
+      "gate_on_before_drop": true,
+      "field_drop_to_input_high_us": 40.76,
+      "input_high_to_gate_low_ns": 179.3,
+      "field_drop_to_gate_low_us": 40.94,
+      "permit_low_after_input_ns": 35.4,
+      "p1ok_low_after_input_ns": 8.0,
+      "gate_stays_low_after_permit_returns": true,
+      "gate_back_after_reset": true,
+      "label": "simulated (behavioral logic models; EL357N delays are estimates)"
+    },
+    "permit_p1_in2_slow": {
+      "input": "IN2, sample valve",
+      "corner": "slow",
+      "gate_on_before_drop": true,
+      "field_drop_to_input_high_us": 200.76,
+      "input_high_to_gate_low_ns": 260.3,
+      "field_drop_to_gate_low_us": 201.02,
+      "permit_low_after_input_ns": 38.6,
+      "p1ok_low_after_input_ns": 8.0,
+      "gate_stays_low_after_permit_returns": true,
+      "gate_back_after_reset": true,
+      "label": "simulated (behavioral logic models; EL357N delays are estimates)"
+    },
+    "permit_p2_high_long": {
+      "stuck": "high",
+      "corner": "long",
+      "tw_K_R_C_ms": 332.6,
+      "p2_held_while_heartbeat_ran": true,
+      "last_in4_falling_edge_ms": 276.021,
+      "host_last_edge_ms": 276.001,
+      "p2ok_low_after_last_trigger_ms": 332.61,
+      "heartbeat_stop_to_gate_low_ms": 332.63,
+      "gate_on_when_p2_dropped": true,
+      "label": "simulated (behavioral logic models); tw corners are estimates"
+    },
+    "permit_p2_high_short": {
+      "stuck": "high",
+      "corner": "short",
+      "tw_K_R_C_ms": 187.3,
+      "p2_held_while_heartbeat_ran": true,
+      "last_in4_falling_edge_ms": 276.021,
+      "host_last_edge_ms": 276.001,
+      "p2ok_low_after_last_trigger_ms": 187.36,
+      "heartbeat_stop_to_gate_low_ms": 187.38,
+      "gate_on_when_p2_dropped": true,
+      "label": "simulated (behavioral logic models); tw corners are estimates"
+    },
+    "permit_p2_high_typ": {
+      "stuck": "high",
+      "corner": "typ",
+      "tw_K_R_C_ms": 249.0,
+      "p2_held_while_heartbeat_ran": true,
+      "last_in4_falling_edge_ms": 276.021,
+      "host_last_edge_ms": 276.001,
+      "p2ok_low_after_last_trigger_ms": 249.01,
+      "heartbeat_stop_to_gate_low_ms": 249.03,
+      "gate_on_when_p2_dropped": true,
+      "label": "simulated (behavioral logic models); tw corners are estimates"
+    },
+    "permit_p2_low_long": {
+      "stuck": "low",
+      "corner": "long",
+      "tw_K_R_C_ms": 332.6,
+      "p2_held_while_heartbeat_ran": true,
+      "last_in4_falling_edge_ms": 226.02,
+      "host_last_edge_ms": 251.001,
+      "p2ok_low_after_last_trigger_ms": 332.61,
+      "heartbeat_stop_to_gate_low_ms": 307.63,
+      "gate_on_when_p2_dropped": true,
+      "label": "simulated (behavioral logic models); tw corners are estimates"
+    },
+    "permit_p2_low_short": {
+      "stuck": "low",
+      "corner": "short",
+      "tw_K_R_C_ms": 187.3,
+      "p2_held_while_heartbeat_ran": true,
+      "last_in4_falling_edge_ms": 226.02,
+      "host_last_edge_ms": 251.001,
+      "p2ok_low_after_last_trigger_ms": 187.36,
+      "heartbeat_stop_to_gate_low_ms": 162.38,
+      "gate_on_when_p2_dropped": true,
+      "label": "simulated (behavioral logic models); tw corners are estimates"
+    },
+    "permit_p2_low_typ": {
+      "stuck": "low",
+      "corner": "typ",
+      "tw_K_R_C_ms": 249.0,
+      "p2_held_while_heartbeat_ran": true,
+      "last_in4_falling_edge_ms": 226.02,
+      "host_last_edge_ms": 251.001,
+      "p2ok_low_after_last_trigger_ms": 249.01,
+      "heartbeat_stop_to_gate_low_ms": 224.03,
+      "gate_on_when_p2_dropped": true,
+      "label": "simulated (behavioral logic models); tw corners are estimates"
+    },
+    "permit_p3_jp2_long": {
+      "corner": "long",
+      "jp2": true,
+      "T_max_K_R_C_ms": 574.4,
+      "good_gate_ms": 293.0,
+      "good_gate_passed": true,
+      "gate_low_after_gate_drv_rise_ms": 574.39,
+      "gate_low_after_window_closes_ns": 222.9,
+      "fault_filter_passes_in_us": 1.137,
+      "latch_clear_after_window_closes_us": 1.152,
+      "next_gate_blocked": true,
+      "gate_back_after_reset": true,
+      "margin_over_good_gate_x": 1.96,
+      "label": "simulated (behavioral logic models); T_max corners are estimates"
+    },
+    "permit_p3_jp2_short": {
+      "corner": "short",
+      "jp2": true,
+      "T_max_K_R_C_ms": 323.5,
+      "good_gate_ms": 293.0,
+      "good_gate_passed": true,
+      "gate_low_after_gate_drv_rise_ms": 323.56,
+      "gate_low_after_window_closes_ns": 222.4,
+      "fault_filter_passes_in_us": 1.136,
+      "latch_clear_after_window_closes_us": 1.151,
+      "next_gate_blocked": true,
+      "gate_back_after_reset": true,
+      "margin_over_good_gate_x": 1.1,
+      "label": "simulated (behavioral logic models); T_max corners are estimates"
+    },
+    "permit_p3_jp2_typ": {
+      "corner": "typ",
+      "jp2": true,
+      "T_max_K_R_C_ms": 430.0,
+      "good_gate_ms": 293.0,
+      "good_gate_passed": true,
+      "gate_low_after_gate_drv_rise_ms": 430.03,
+      "gate_low_after_window_closes_ns": 222.8,
+      "fault_filter_passes_in_us": 1.136,
+      "latch_clear_after_window_closes_us": 1.153,
+      "next_gate_blocked": true,
+      "gate_back_after_reset": true,
+      "margin_over_good_gate_x": 1.47,
+      "label": "simulated (behavioral logic models); T_max corners are estimates"
+    },
+    "permit_p3_long": {
+      "corner": "long",
+      "jp2": false,
+      "T_max_K_R_C_ms": 133.6,
+      "good_gate_ms": 50.2,
+      "good_gate_passed": true,
+      "gate_low_after_gate_drv_rise_ms": 133.58,
+      "gate_low_after_window_closes_ns": 222.7,
+      "fault_filter_passes_in_us": 1.137,
+      "latch_clear_after_window_closes_us": 1.151,
+      "next_gate_blocked": true,
+      "gate_back_after_reset": true,
+      "margin_over_good_gate_x": 2.66,
+      "label": "simulated (behavioral logic models); T_max corners are estimates"
+    },
+    "permit_p3_short": {
+      "corner": "short",
+      "jp2": false,
+      "T_max_K_R_C_ms": 75.2,
+      "good_gate_ms": 50.2,
+      "good_gate_passed": true,
+      "gate_low_after_gate_drv_rise_ms": 75.25,
+      "gate_low_after_window_closes_ns": 222.2,
+      "fault_filter_passes_in_us": 1.137,
+      "latch_clear_after_window_closes_us": 1.152,
+      "next_gate_blocked": true,
+      "gate_back_after_reset": true,
+      "margin_over_good_gate_x": 1.5,
+      "label": "simulated (behavioral logic models); T_max corners are estimates"
+    },
+    "permit_p3_typ": {
+      "corner": "typ",
+      "jp2": false,
+      "T_max_K_R_C_ms": 100.0,
+      "good_gate_ms": 50.2,
+      "good_gate_passed": true,
+      "gate_low_after_gate_drv_rise_ms": 100.01,
+      "gate_low_after_window_closes_ns": 223.0,
+      "fault_filter_passes_in_us": 1.137,
+      "latch_clear_after_window_closes_us": 1.153,
+      "next_gate_blocked": true,
+      "gate_back_after_reset": true,
+      "margin_over_good_gate_x": 1.99,
+      "label": "simulated (behavioral logic models); T_max corners are estimates"
+    },
+    "permit_power_up_lit": {
+      "host": "lit",
+      "reset_at_ms": 100.0,
+      "gate_max_before_reset_V": 0.0,
+      "gate_max_V": 11.2318,
+      "permit_max_before_reset_V": 0.0,
+      "p2ok_true_from_ms": 1.18,
+      "p2ok_true_until_ms": 250.2,
+      "gate_on_after_reset": true,
+      "label": "simulated (behavioral logic models; the latch is forced to power up set)",
+      "gate_on_until_ms": 247.0
+    },
+    "permit_power_up_none": {
+      "host": "none",
+      "reset_at_ms": 100.0,
+      "gate_max_before_reset_V": 0.0,
+      "gate_max_V": 0.0,
+      "permit_max_before_reset_V": 0.0,
+      "p2ok_true_from_ms": null,
+      "p2ok_true_until_ms": null,
+      "gate_on_after_reset": false,
+      "label": "simulated (behavioral logic models; the latch is forced to power up set)",
+      "gate_on_until_ms": null
+    },
+    "permit_power_up_running": {
+      "host": "running",
+      "reset_at_ms": 400.0,
+      "gate_max_before_reset_V": 0.0,
+      "gate_max_V": 11.2318,
+      "permit_max_before_reset_V": 0.0,
+      "p2ok_true_from_ms": 5.02,
+      "p2ok_true_until_ms": null,
+      "gate_on_after_reset": true,
+      "label": "simulated (behavioral logic models; the latch is forced to power up set)"
+    },
+    "permit_race": {
+      "corner": "slow parts, VT+ at its 1.3 V minimum",
+      "edges": 52,
+      "dwell_win_lag_after_gate_drv_ns_max": 13.69,
+      "fault_raw_glitch_ns_max": 20.45,
+      "fault_f_peak_mV": 65.1,
+      "schmitt_vt_plus_min_V": 1.3,
+      "rejection_margin_x": 20.0,
+      "permit_held": true,
+      "gate_on_delay_ns": 150.7,
+      "label": "simulated (behavioral logic models at their data-sheet maximum delays)"
+    }
+  }
+}
