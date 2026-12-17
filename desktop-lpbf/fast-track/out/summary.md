@@ -12,8 +12,8 @@ Build time, argon and powder:
 
 | build_mm | layers | scan_s_per_layer | hours_low | hours_high | nozzle_L_min | argon_m3_low | argon_m3_high | builds_per_cylinder | argon_usd | powder_g |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 28-117 | 30 |
-| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 38-162 | 45 |
+| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 28-117 | 33 |
+| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 38-162 | 50 |
 
 Heat budget at 200 °C (well block + plate on Macor standoffs):
 

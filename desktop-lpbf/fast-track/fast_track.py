@@ -60,13 +60,15 @@ DEWAR = ("180 L", 140.0, 350.0, 1.3)                   # Chart Dura-Cyl 180 MP: 
                                                        # Cylinder Product Manual, P/N 10642912 Rev. P, p. 39, read 2026-12-09).
                                                        # No public fill price found.
 
-# Build: one Ø40 mm plate, 30 µm layers, AlSi10Mg at 50 % bed packing, 1.8x dose (budgets.py's factors).
+# Build: one Ø40 mm plate, 30 µm layers, AlSi10Mg at 50 % bed packing, 2.0x dose (#492: the control's dose,
+# commission.dose_calibration's 2 layers' worth a stroke; was 1.8x, budgets.py's factor, which no control code doses).
 PLATE_D_MM = 40.0
 LAYER_UM = 30.0
 BUILD_H_MM = (10.0, 15.0)
 RHO_ALSI10MG = 2.67     # g/cm3
 PACKING = 0.50
-DOSE_FACTOR = 1.8
+DOSE_FACTOR = 2.0
+DISC_D_MM = 39.8        # the substrate disc (MK-05) the layer covers: commission.layer_mass_g's 0.050 g a layer
 SCAN_FILL = 0.30        # fraction of the plate scanned per layer (a few coupons), estimate
 HATCH_MM = 0.10
 SCAN_V_MM_S = 1000.0
@@ -123,7 +125,7 @@ def build_time_and_gas():
         nozzle_lpm = NOZZLE_W_MM * NOZZLE_H_MM * 1e-6 * NOZZLE_V * 60_000
         purge_L = purge()[-1]["argon_L_high"]
         gas_m3 = [(nozzle_lpm * 60 * t + purge_L) / 1000 for t in t_h]
-        powder_g = area_mm2 * h * 1e-3 * RHO_ALSI10MG * PACKING * DOSE_FACTOR
+        powder_g = math.pi / 4 * DISC_D_MM**2 * h * 1e-3 * RHO_ALSI10MG * PACKING * DOSE_FACTOR   # dosed (#492)
         out.append(dict(build_mm=h, layers=round(layers), scan_s_per_layer=round(scan_s, 1),
                         hours_low=round(t_h[0], 2), hours_high=round(t_h[1], 2), nozzle_L_min=round(nozzle_lpm, 1),
                         argon_m3_low=round(gas_m3[0], 2), argon_m3_high=round(gas_m3[1], 2),
