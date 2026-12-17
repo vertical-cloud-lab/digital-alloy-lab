@@ -104,7 +104,12 @@ P = dict(
     pz_top=5.0, pz_bot=-15.0,    # plate travel: +5 lifted for removal, -15 at the end of a 15 mm build (20 mm)
     # --- recoater: Zaber X-LSM100B-E03 (STEP of the X-LSM100A-E03: 239.2 x 45 x 21.0; 101.6 mm travel, datasheet) ---
     rc_stage="X-LSM100B-E03", rc_travel=101.6, rc_x0=5.0, rc_y=82.0, rc_w=45.0, rc_h=21.0,
-    hopper=(20.0, 46.0, 35.0),   # 20 x 46 mm hopper, ~30 cm3 (this model; the study's was ~30 cm3 too)
+    hopper=(20.0, 46.0, 35.0),   # 20 x 46 mm hopper; z 35 is where its arm ends (the rim until #492: ~30 cm3 outside,
+                                 # 25.9 inside): the arm, the carriage bracket and the motor stay keyed to it
+    hopper_rim=60.0,             # #492: the walls run up to z 60, so one fill (~59 g, 5 mm under the rim) doses a
+                                 # whole 15 mm build: 500 strokes of 0.100 g plus the ~3 g left in the V
+                                 # (process/out/powder_budget.md; 46.4 cm3 inside). The first mode stays above the motor's
+                                 # 159-170 Hz at 12 V at any fill (172-227 Hz, process/out/hopper_modes.md)
     hopper_v=6.0, hopper_slit=1.5, hopper_lip_z=1.0,   # #413: the Ø40's V re-cut to the T3's outlet: a 1.5 mm slit
                                  # (between the lips' inner corners) with the lips' lowest corners 1.0 above the powder
                                  # plane; the wall's flat still ends at the lip's bend, z 6 (fab/parts.py lip_fold()).
@@ -439,7 +444,8 @@ MADE = {
     "MK-05": "Ø40 substrate discs, Ø39.8 x 6 mm 6061, three M2 countersunk screws at r = 17.1 mm",
     "MK-06": "piston rods, 1/2 in. thin-wall 304 tube with a potted lead plug: one for the box, one 21 mm longer for the cube",
     "MK-07": "rod gland plate, two O-rings (rated for rough vacuum so it moves to the cube unchanged), 4 x M5",
-    "MK-08": "Ø40 hopper (bent 304, 46 mm blade, 1.5 mm outlet slit with its lips 1.0 mm up: #413), cord clamp, arm and "
+    "MK-08": "Ø40 hopper (bent 304, 46 mm blade, 1.5 mm outlet slit with its lips 1.0 mm up: #413; walls 60 mm high, "
+             "~46 cm3 inside, one fill for a 15 mm build: #492), cord clamp, arm and "
              "carriage bracket (FT-1V; swapped in with MK-03 on FT-1)",
     "MK-09": "scan-head flange plate, 12 mm 6061: bolts to the head's entrance face, hangs between both cross-beams on "
              "angle brackets, with a top flange on the beams and three gussets; on g3 (the default) also a 10 mm support "
@@ -1734,6 +1740,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         else:                                 # the Ø40's hopper, swapped in with its block (46 mm blade)
             (hl, hw_, hh_), hy, vz, mk = P["hopper"], 0.0, P["hopper_v"], "MK-08"
         arm_z0 = zbed + hh_ - 8
+        if bed != "t3":                       # #492: MK-08's walls run on up to hopper_rim; the arm stays at z 27-35
+            hh_ = P.get("hopper_rim", hh_)
         foot = box(hx - 20, hx + 20, yr - 22, yr + 18, car_top, car_top + 6)
         upr = box(hx - 20, hx + 20, yr - 22, yr - 14, car_top + 6, arm_z0 + 8)
         arm = box(hx - 8, hx + 8, hy + hw_ / 2, yr - 14, arm_z0, arm_z0 + 8)
@@ -1756,7 +1764,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         hop = hop.cut(cq.Workplane("XZ").polyline(vin).close().extrude(hw_ - 1.6).val().translate(V(0, -0.8, 0)))
         hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, vz - 1.0, hh_ + 1))
         hop = hop.translate(V(hx, hy + hw_ / 2, zbed))
-        add(f"Hopper, {hl:g} x {hw_:g}, ~{'125' if bed == 't3' else '30'} cm3 ({mk})", hop, C["ss"], mk, "recoater",
+        add(f"Hopper, {hl:g} x {hw_:g}, ~{'125' if bed == 't3' else '46'} cm3 ({mk})", hop, C["ss"], mk, "recoater",
             "recoater")
         cord = cyl(P["cord_d"] / 2, (hx - hl / 2 - 2.0, hy - hw_ / 2, zbed + P["cord_d"] / 2), "y", hw_)
         add(f"Silicone-cord blade, 3 mm, {hw_:g} long", cord, C["silicone"], "M3", "recoater", "recoater")

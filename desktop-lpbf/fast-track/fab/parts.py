@@ -1274,6 +1274,8 @@ def lip_fold(hl, vz, xs, zsl, t=SHEET_T, r=SHEET_T):
 
 def mk08_hopper():
     hl, hw, hh = P["hopper"]
+    rim = P.get("hopper_rim", hh)   # #492: the walls run up to z 60; the arm's screws and the rivets under it stay at
+    #                                 the old rim's heights (hh 35), so the arm, bracket and motor don't move
     # #413: the V re-cut to the T3's outlet (MK-28's slit): the lips' lowest corners 1.0 above the powder plane, their
     # inner corners 1.5 apart, from the lip's bend at z 6 as before. Until #413 the slot was drawn 3.0 at z 2 and kept
     # flowing after the vibrator stopped (#355's DEM: ~6 g a stroke, 90-120 layers' worth). Only the lip's flat, its
@@ -1296,23 +1298,25 @@ def mk08_hopper():
         def xz_prism(pts, yc, half_len):
             return cq.Workplane("XZ", origin=(0, yc, 0)).polyline(pts).close().extrude(half_len, both=True).val()
 
-        wall_pts = [(s * hl / 2, vz), (s * hl / 2, hh), (s * (hl / 2 - t_), hh), (s * (hl / 2 - t_), vz)]
+        wall_pts = [(s * hl / 2, vz), (s * hl / 2, rim), (s * (hl / 2 - t_), rim), (s * (hl / 2 - t_), vz)]
         lip_pts = [(s * x, z) for x, z in (lf["o0"], lf["i0"], lf["i1"], lf["it"], lf["ot"], lf["o1"])]   # as folded
         sh = xz_prism(wall_pts, 0.0, hw / 2).fuse(xz_prism(lip_pts, 0.0, hw / 2))
         if ends:
-            prof = [(-hl / 2, hh), (hl / 2, hh), (hl / 2, vz), (xs_, zsl), (-xs_, zsl), (-hl / 2, vz)]
+            prof = [(-hl / 2, rim), (hl / 2, rim), (hl / 2, vz), (xs_, zsl), (-xs_, zsl), (-hl / 2, vz)]
             for sy in (-1, 1):
                 sh = sh.fuse(xz_prism(prof, sy * (hw / 2 + t_ / 2), t_ / 2))
         else:
             for sy in (-1, 1):
                 sh = sh.fuse(box(hl / 2 - 5.0, hl / 2, sy * (hw / 2 - t_ / 2) - t_ / 2, sy * (hw / 2 - t_ / 2) + t_ / 2,
-                                 vz + 2.0, hh))
+                                 vz + 2.0, rim))
         sh = sh.clean()
         pc.solid = sh
-        # flat pattern: wall height 29 (6..35), ends 20 x 29 (A) or flanges 5 (B), the lip from lip_fold() (#413: 10.06
-        # below the bend line at 66.0 deg; it was 9.89 at 64.8, which folds to a 1.9 mm slot at z 0.9)
+        # flat pattern: wall height 54 (6..60; #492, was 29: 6..35), ends 20 x 54 (A) or flanges 5 (B), the lip from
+        # lip_fold() (#413: 10.06 below the bend line at 66.0 deg; it was 9.89 at 64.8, which folds to a 1.9 mm slot at
+        # z 0.9)
         lip_ang = lf["angle"]
-        h_wall = hh - vz
+        h_wall = rim - vz
+        h_arm = hh - vz                                   # #492: the arm's end, z 35 (the rim until then)
         bends = [dict(line="lip", angle=round(lip_ang, 1), inside_r=SHEET_T, allowance=round(bend_allowance(lip_ang), 3))]
         if ends:
             bends += [dict(line="end -y", angle=90.0, inside_r=SHEET_T, allowance=round(bend_allowance(90), 3)),
@@ -1352,21 +1356,26 @@ def mk08_hopper():
             # screws r toward A (onto the arm's M3 at x +-4 once bent), the rivets 4.08 from the free edge (over B's
             # flange holes, 2.5 from its bend)
             ue = hwf / 2 + ba90 + e / 2 - r_in
-            holes += [(ue - 4.0, h_wall - 4.0, 3.4), (ue + 4.0, h_wall - 4.0, 3.4)]
+            holes += [(ue - 4.0, h_arm - 4.0, 3.4), (ue + 4.0, h_arm - 4.0, 3.4)]
             for uu in (-(hwf / 2 + ba90 + e - 4.08), hwf / 2 + ba90 + e - 4.08):
-                holes += [(uu, z_riv - vz, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: upper pair 2 lower, under the arm
+                holes += [(uu, z_riv - vz, 2.5), (uu, h_arm - 12.0, 2.5)]   # #349: upper pair 2 lower, under the arm
+                if rim > hh + 10.0:                                            # #492: a third pair 5 under the rim
+                    holes += [(uu, h_wall - 5.0, 2.5)]
             # cord-clamp screws (M2) near the wall's bottom; #349: at +-12 (were +-15), where their heads clear the
             # Ø25 outlet insert (MK-29), whose blocks start at |y| 15. #413: still at z 9, now 4.0 above the bend line
             holes += [(-12.0, z_m2 - vz, 2.4), (12.0, z_m2 - vz, 2.4)]
         else:
             for uu in (-(hwf / 2 + ba90 + 2.5), hwf / 2 + ba90 + 2.5):
-                holes += [(uu, z_riv - vz, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: with A's
+                holes += [(uu, z_riv - vz, 2.5), (uu, h_arm - 12.0, 2.5)]   # #349: with A's
+                if rim > hh + 10.0:                                            # #492: with A's third pair
+                    holes += [(uu, h_wall - 5.0, 2.5)]
         pc.sheet = dict(thickness=SHEET_T, k_factor=K_FACTOR, outline=[[round(a, 3), round(b, 3)] for a, b in pts],
                         holes=[[round(a, 3), round(b, 3), d] for a, b, d in holes], bends=bends,
                         note="end walls with the V's trapezoid in the flat pattern (its slanted edges meet the lips "
                         "inside: seal with RTV); #413" if ends else "flanges riveted to A's end walls")
-        pc.manual.append(("rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the "
-                          "slit to 1.5 with a shim (#413)", 20.0))
+        n_riv = 6 if rim > hh + 10.0 else 4                                   # #492: 6 with the 60 mm walls
+        pc.manual.append(("rivet the two walls: %d x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the "
+                          "slit to 1.5 with a shim (#413)" % n_riv, 20.0 + 2.5 * (n_riv - 4)))
         pc.tol += ["bend angles +-1 deg; slit 1.5 +-0.2 after riveting (shim to set; #413, was slot 3.0 +-0.3)"]
         pc.changes += ["the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B "
                        "with rivet flanges; 4 blind rivets (no welding). #413: A's end walls carry the V's trapezoids "
@@ -1384,6 +1393,12 @@ def mk08_hopper():
                        "flat ignored the bend's arc and folds to a 1.9 mm slot at z 0.9. The DEM: as drawn the slot "
                        "kept flowing after the vibrator stopped (~6 g a stroke); re-cut, a parked pulse doses 0.06-0.14 "
                        "g and the heap under the slit chokes it (issue 388, hopper_fix.py)" % (zsl, lf["flat"], lip_ang)]
+        if rim > hh:
+            pc.changes += ["#492: the walls run up to z %.0f (were %.0f), so one fill holds ~59 g of AlSi10Mg, enough "
+                           "for a 15 mm build (500 strokes of 0.100 g plus ~3 g left in the V; process/out/powder_budget.md)."
+                           " The flat pattern is %.0f taller; the arm's M3 holes and the rivet pair under the arm keep "
+                           "their heights (z %.0f and %.0f), so MK-08c-e and the motor don't change; a third rivet pair "
+                           "sits 5 under the rim (6 rivets, were 4)" % (rim, hh, rim - hh, hh - 4.0, hh - 12.0)]
         pc.finish = "as supplied (2B); deburr the slit edges"
         pcs.append(pc)
     return pcs

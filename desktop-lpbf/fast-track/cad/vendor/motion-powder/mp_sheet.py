@@ -2,7 +2,8 @@
 folded with their real inside radius (r = t = 0.79, K 0.44), so the 3D part is what the press brake gives.
 
 Each hopper is two walls. A: wall, the V's lip, and both end walls (with the V's trapezoid). B: wall, lip, and a rivet
-flange at each end that nests inside A's end walls. 4 x 3/32 in. blind rivets join them.
+flange at each end that nests inside A's end walls. 4 x 3/32 in. blind rivets join them (MK-08: 6 since #492, a
+third pair under its 60 mm rim).
 
 fold(kind, fix=True) returns the two walls, the rivets, and a report. fix=False folds fab's patterns as they were
 before #349: they counted each wall's flat length as the hopper's inside length, so the two inside radii of the end
@@ -76,10 +77,11 @@ def dims(kind):
     if kind == "t3":
         hl, hw, hh = M.T3["hopper"]
         return dict(hl=hl, hw=hw, hh=hh, vz=float(M.T3["hopper_v"]), xs=0.75, zsl=1.0, pid="MK-28")
-    hl, hw, hh = M.P["hopper"]
-    # #413: the 1.5 mm slit with its lips' lowest corners at z 1 (until #413: a 3.0 mm slot at z 2)
-    return dict(hl=hl, hw=hw, hh=hh, vz=float(M.P["hopper_v"]), xs=M.P["hopper_slit"] / 2, zsl=M.P["hopper_lip_z"],
-                pid="MK-08")
+    hl, hw, h_arm = M.P["hopper"]
+    # #413: the 1.5 mm slit with its lips' lowest corners at z 1 (until #413: a 3.0 mm slot at z 2). #492: the walls run
+    # up to hopper_rim (60); the arm's screws and the rivets under the arm stay keyed to h_arm (35, the rim until then)
+    return dict(hl=hl, hw=hw, hh=M.P.get("hopper_rim", h_arm), h_arm=h_arm, vz=float(M.P["hopper_v"]),
+                xs=M.P["hopper_slit"] / 2, zsl=M.P["hopper_lip_z"], pid="MK-08")
 
 
 def lip(d):
@@ -156,21 +158,24 @@ def fold(kind="t3", fix=True):
     xB_flange_hole = (hl / 2 - t - r) - 2.5
     xA_hole = (-(hl / 2) + t + r + e) - (4.08 if fix else 2.5)
     rep["rivet hole x: A end wall / B flange"] = (round(xA_hole, 2), round(xB_flange_hole, 2))
-    hwall = hh - vz
+    h_arm = d.get("h_arm", hh)                         # #492: MK-08's arm end (35) under its 60 mm rim
+    hwall = h_arm - vz
     zr = (vz + 8.0, vz + hwall - (12.0 if (fix and kind != "t3") else 10.0))   # #349: MK-08's upper pair 2 lower,
     #                                                  under its arm (the head stood 0.4 into it)
+    if hh > h_arm + 10.0:                              # #492: a third pair 5 under the taller rim (fab mk08_hopper)
+        zr = zr + (hh - 5.0,)
     ylim = hw / 2 + 3 * t + 2
     cutA, cutB, rivets = [], [], []
     for sy in (-1, 1):
         for z_ in zr:
             cutA.append(cq.Solid.makeCylinder(1.25, 2 * ylim, V(xA_hole, -ylim, z_), V(0, 1, 0)))
             cutB.append(cq.Solid.makeCylinder(1.25, 2 * ylim, V(xB_flange_hole, -ylim, z_), V(0, 1, 0)))
-    # arm screws: Ø3.4 on A's +y end wall at the end wall's middle +-4, z hh - 4
+    # arm screws: Ø3.4 on A's +y end wall at the end wall's middle +-4, z h_arm - 4
     xe_mid = (-(hl / 2) + t + r) + e / 2 - (r if fix else 0.0)
     screws_A = []
     for dx in (-4.0, 4.0):
-        cutA.append(cq.Solid.makeCylinder(1.7, 10.0, V(xe_mid + dx, hw / 2 - 3, hh - 4.0), V(0, 1, 0)))
-        screws_A.append((xe_mid + dx, hh - 4.0))
+        cutA.append(cq.Solid.makeCylinder(1.7, 10.0, V(xe_mid + dx, hw / 2 - 3, h_arm - 4.0), V(0, 1, 0)))
+        screws_A.append((xe_mid + dx, h_arm - 4.0))
     rep["arm screw holes x (A's +y end wall)"] = [round(xe_mid - 4, 2), round(xe_mid + 4, 2)]
     # cord-clamp M2 through wall A
     zcs = vz + 6.0 if kind == "t3" else 6.0 + 3.0

@@ -475,7 +475,8 @@ def travel_needed(state="FT-1V", bed=None):
         r = None
     else:
         hl = P["hopper"][0]
-        z_top = P["hopper"][2] + 13.0                      # vibrator top above the bed
+        z_top = max(P["hopper"][2] + 13.0, P.get("hopper_rim", 0.0))   # vibrator top above the bed, or MK-08's rim
+                                                           # since #492 (60): the envelope narrows upward, so no wider
         r = M.beam_radius(z_top)
         cx = M.beam_centre(z_top)[0]
         left = cx - (r + margin + max(hl / 2, 5.0))

@@ -371,6 +371,8 @@ def _recoater(R, c):
     f = SH.fold(kind, fix=True)
     d = f["dims"]
     hl, hw, hh, mk = d["hl"], d["hw"], d["hh"], d["pid"]
+    ha = d.get("h_arm", hh)                      # #492: MK-08's walls rise to hh (60); the arm, its screws and the
+    #                                              motor stay keyed to h_arm (35, the rim until then)
     hy = T3["c"][1] if kind == "t3" else 0.0
     Th = V(hx, hy, zbed)                         # hopper frame -> world
     c["hopper_report"] = f["report"]
@@ -378,8 +380,9 @@ def _recoater(R, c):
     R.swap("Hopper, ", _comp([f["A"], f["B"]]).translate(Th), "fab's flat patterns folded at r = t (K 0.44): wall A with "
            "both end walls and the V's trapezoids, wall B with rivet flanges; holes for the rivets, arm and clamp screws",
            pid=mk, name=f"Hopper, {hl:g} x {hw:g}: bent 0.79 mm 304, walls A and B ({mk}a/b)")
-    R.add(f"Hopper rivets, 4 x 3/32 in. blind ({mk})", f["rivets"].translate(Th), C["ss_dark"], mk, "recoater",
-          "recoater", why="fab: 4 x 3/32 in. 304 blind rivets join B's flanges to A's end walls")
+    n_riv = len(f["rivets"].Solids())            # 4; MK-08 6 since #492 (a third pair under its 60 mm rim)
+    R.add(f"Hopper rivets, {n_riv} x 3/32 in. blind ({mk})", f["rivets"].translate(Th), C["ss_dark"], mk, "recoater",
+          "recoater", why=f"fab: {n_riv} x 3/32 in. 304 blind rivets join B's flanges to A's end walls")
     # cord clamp and its 2 x M2 button heads from inside the hopper
     if kind == "t3":
         clamp = _piece("mk28", "MK-28c").solid
@@ -398,7 +401,7 @@ def _recoater(R, c):
     else:
         arm = _piece("mk08_arm", "MK-08d" if not c["cube"] else "MK-08f", "box" if not c["cube"] else "cube").solid
     y_end = hy + f["y_end_out"]                  # A's +y end wall, outside face
-    arm = arm.translate(V(hx, 0, zbed + hh - 8.0))
+    arm = arm.translate(V(hx, 0, zbed + ha - 8.0))
     ab = arm.BoundingBox()
     c["arm_overlap"] = round(y_end - ab.ymin, 2)            # 0 since #349 shortened fab's arms by the end wall's t
     if c["arm_overlap"] > 0.01:
@@ -410,7 +413,7 @@ def _recoater(R, c):
     La, Lb = SCREWS["arm_hopper"][2], SCREWS["arm_bracket"][2]
     arm_scr = [MPT.screw("button", "M3", (hx + x_, y_end - SH.T, zbed + z_), (0, 1, 0), La) for x_, z_ in f["screws_A"]]
     y1a = yr - 14.0
-    arm_scr.append(MPT.screw("shcs", "M3", (hx, y1a - 4.0, zbed + hh - 3.4), (0, 0, -1), Lb))   # fab's c'bore 3.4
+    arm_scr.append(MPT.screw("shcs", "M3", (hx, y1a - 4.0, zbed + ha - 3.4), (0, 0, -1), Lb))   # fab's c'bore 3.4
     R.add(f"Arm screws: 2 x M3 x {La:g} button (hopper), M3 x {Lb:g} (bracket) ({mk})", _comp(arm_scr), C["ss_dark"], mk,
           "recoater", "recoater", why="fab hole tables; lengths to end inside the taps' threads (mp_checks)")
     # the bracket's 4 x M3 into the carriage: the fab's c'bores against the carriage's taps in Zaber's STEP
@@ -430,7 +433,7 @@ def _recoater(R, c):
     R.swap("Stage shield (MK-12)", sh.translate(V(0, 0, z0)), "fab's shield")
     # vibration motor on a 4 mm saddle (the weight's R9 would hit the arm's top: the flats give only 7.7 under the
     # axis), held by two 304 cable ties; the weight end toward the hopper
-    arm_top = zbed + hh
+    arm_top = zbed + ha
     sad_h = 4.0
     q = MPT.QFF
     zc = arm_top + sad_h + q["flat"] / 2
