@@ -17,20 +17,22 @@ agreements and correspondence are kept out of this repo.
 
 ## Data package to share
 
-[`al-si-cu-319-data-package.pdf`](al-si-cu-319-data-package.pdf) (6 pages) is the version to send the group. It
+[`al-si-cu-319-data-package.pdf`](al-si-cu-319-data-package.pdf) (7 pages) is the version to send the group. It
 names no one and holds no prices or correspondence. Each number is labeled as a measurement, calculation, literature
 value or estimate, as in this README.
 
 1. The machine, two frames from the lab's run videos, and the runs so far.
 2. SEM images of the bronze lot and two Al lots, and particle roundness.
 3. Size distributions of the bronze lot and the seven Al lots that were counted, and the bronze sieve result.
-4. The 15–63 µm estimate for a 319-type alloy, one pass against re-charging the off-size, and what moves the
-   distribution finer.
-5. Re-charging the off-size: routes, the loop yield, and oxygen per pass.
-6. Rod fit, charge per run and runs, what the lab needs from the group, and timing.
+4. The 15–63 µm estimate for a 319-type alloy, one pass against re-charging the off-size side by side (with the
+   tuned-setup row and the oxygen of each), and what moves the distribution finer.
+5. Re-charging the off-size: routes, the loop yield, and the bar, runs and hands-on hours for 3 kg.
+6. Oxygen per pass and the pass limit of each stream, and the test plan on the lab's own 4047.
+7. Rod fit, charge per run and runs, what the lab needs from the group, and timing.
 
 Page images: [1](figures/pages/page-1.png), [2](figures/pages/page-2.png), [3](figures/pages/page-3.png),
-[4](figures/pages/page-4.png), [5](figures/pages/page-5.png), [6](figures/pages/page-6.png).
+[4](figures/pages/page-4.png), [5](figures/pages/page-5.png), [6](figures/pages/page-6.png),
+[7](figures/pages/page-7.png).
 
 ## Answers
 
@@ -323,8 +325,8 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
 - **Oxygen per pass** (simulation; no lot measured). A re-melt carries the oxide film of what is charged: about
   1,350 ppm O on fines below 15 µm, 150 ppm on the oversize, 54 ppm on shot and 45 ppm on chips, for the 4–5 nm film
   measured on atomized Al powder. Pickup in flight follows the chamber's O₂ during the pour. With the chamber near
-  50 ppm O₂, one pass gives 15–63 µm powder at about 355 ppm, and the pellet loop about 400 ppm, both on average and
-  in its worst full charge (about 440 and 515 ppm if charges of revert alone are used). For comparison, virgin gas-atomized AlSi10Mg is about 500 ppm (Raza 2021,
+  50 ppm O₂, one pass gives 15–63 µm powder at about 355 ppm, and the pellet loop 400 ppm on average and 402 ppm in
+  its worst full charge at mid (441 and 515 ppm if charges of revert alone are used). For comparison, virgin gas-atomized AlSi10Mg is about 500 ppm (Raza 2021,
   [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358), measured), and SAE AMS7018
   allows 1,000 ppm for 20–63 µm AlSi10Mg ([doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018), specification).
 
@@ -351,7 +353,7 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   the Al-Si eutectic, and attacks the crucible). In-crucible degassing and filters don't fit this furnace.
 - **Before the group's bar arrives**, run the lab's own 4047 through three passes (five runs) and measure O, N and H by
   inert gas fusion on each sieve cut, 27 analyses at an outside lab, about 4 lab days ([`recycling.md` §6](recycling.md#6-test-plan-the-labs-own-4047-before-the-bar-arrives)).
-- **Edison** refused all seven queries with HTTP 402 (four times); the literature came from a manual search, cited in
+- **Edison** refused all seven queries with HTTP 402 (five times on Dec 17, the last at 13:28 UTC); the literature came from a manual search, cited in
   [`recycling.md` §7](recycling.md#7-literature-and-edison).
 
 ## Files
@@ -365,7 +367,7 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   `data/recycle_summary.json`, and fills the tables between `<!-- BEGIN … -->` markers in this README and in
   `recycling.md`.
 - `recycling.md`: the re-atomization write-up.
-- `edison/run_edison.py`: the Edison queries, and `edison/_refused_*.json`, the four 402 refusals.
+- `edison/run_edison.py`: the Edison queries, and `edison/_refused_*.json`, the five 402 refusals.
 - `scripts/figures.py`: the eight figures in `figures/`, from `data/`, the particle table and the SEM images. The SEM
   images are read with `git show` from commit `9ae2c34` on PR 288's branch
   (`preliminary-data/sem-eds-atomized-powders/`), which isn't on `main`; if it's missing, run

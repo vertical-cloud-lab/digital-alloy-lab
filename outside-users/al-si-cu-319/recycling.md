@@ -684,8 +684,8 @@ arrive in mid-to-late February, about when the bar does. **Decision rules** (est
 ## 7. Literature, and Edison
 
 **Edison.** All seven queries in [`edison/run_edison.py`](edison/run_edison.py) were refused with **HTTP 402 Payment
-Required**, four times on Dec 17: at 08:37, 09:23, 09:35 and 10:05 UTC (`edison/_refused_2026-12-17_0837.json`,
-`_0923.json`, `_0935.json` and `_1005.json`). No task was created, so there is nothing to fetch. When the account has credit,
+Required**, five times on Dec 17: at 08:37, 09:23, 09:35, 10:05 and 13:28 UTC (`edison/_refused_2026-12-17_0837.json`,
+`_0923.json`, `_0935.json`, `_1005.json` and `_1328.json`). No task was created, so there is nothing to fetch. When the account has credit,
 `python edison/run_edison.py submit`, then `wait` (in the foreground) and `fetch`, will run the same queries:
 recycling in atomization, oxygen per re-melt, chip recycling, induction melting of powder, LPBF Al oxygen limits,
 precedents for re-atomizing off-size powder, and ultrasonic Al setups.

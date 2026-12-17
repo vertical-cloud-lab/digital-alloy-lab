@@ -9,6 +9,7 @@ the README agree.
 """
 from __future__ import annotations
 
+import ast
 import csv
 import json
 from pathlib import Path
@@ -46,6 +47,11 @@ def opp(case: str, stream: str, share: float, col: str) -> str:
         if r["case"] == case and r["stream"] == stream and float(r["share_of_charge"]) == share:
             return r[col]
     raise KeyError((case, stream, share, col))
+
+
+def times(v: str) -> str:
+    """A re-melt count from the oxygen-per-pass table, in words."""
+    return {"0": "never", "1": "once", "2": "twice", ">5": "more than five times"}.get(v, f"{v} times")
 
 # Fonts with full Unicode coverage (µ, ≥, ₂, ³), shipped with matplotlib.
 FD = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
@@ -134,16 +140,24 @@ def build() -> None:
         P(f"<b>1. Rod fit.</b> 1-inch (25.4 mm) bar does not fit the crucible: the limit is 20 mm across. "
           f"<b>Please order 3/4-inch (19.05 mm) bar.</b><br/>"
           f"<b>2. Runs.</b> 300 g per run, so 5 kg of bar takes <b>{runs['300 g']} runs</b>, plus one tuning run.<br/>"
-          f"<b>3. Yield.</b> One pass: <b>5–30 % of the bar</b> as 15–63 µm powder (mid {sc['mid']['yield_15_63_pct_of_bar_charged']:.0f} %), "
+          f"<b>3. Yield.</b> One pass: <b>5–30 % of the bar</b> as 15–63 µm powder (mid {sc['mid']['yield_15_63_pct_of_bar_charged']:.0f} %, "
+          f"tuned setup {sc['tuned']['yield_15_63_pct_of_bar_charged']:.0f} %), "
           f"{sc['low']['in_range_kg_from_5kg']:.2f}–{sc['high']['in_range_kg_from_5kg']:.1f} kg from 5 kg. <b>Re-charging the off-size</b> "
-          f"raises that to {lp('low', 'pellets_kg_from_5kg'):.1f}–{lp('high', 'pellets_kg_from_5kg'):.1f} kg (mid {lp('mid', 'pellets_kg_from_5kg'):.1f} kg) "
-          f"in more runs ({lp('mid', 'pellets_runs'):.0f} at mid instead of {lp('mid', 'one_pass_runs'):.0f}). 3 kg in range needs "
-          f"{lp('high', 'pellets_bar_kg_for_3kg'):.0f}–{lp('low', 'pellets_bar_kg_for_3kg'):.0f} kg of bar with re-charging, "
-          f"{sc['high']['bar_kg_for_3kg']:.0f}–{sc['low']['bar_kg_for_3kg']:.0f} kg without (estimates).<br/>"
+          f"as pressed pellets, with every charge at least half solid metal, gives about {lp('mid', 'pellets_kg_from_5kg'):.1f} kg at mid, "
+          f"{lp('tuned', 'pellets_kg_from_5kg'):.1f} kg with the tuned setup and {lp('high', 'pellets_kg_from_5kg'):.1f} kg at the high estimate, "
+          f"in {min(lp(e, 'pellets_runs') for e in ('mid', 'tuned', 'high')):.0f}–{max(lp(e, 'pellets_runs') for e in ('mid', 'tuned', 'high')):.0f} "
+          f"runs instead of {lp('mid', 'one_pass_runs'):.0f}. 3 kg in range needs about "
+          f"{lp('tuned', 'pellets_bar_kg_for_3kg'):.0f} kg of bar with the tuned setup and re-charging, or "
+          f"{lp('mid', 'pellets_bar_kg_for_3kg'):.0f} kg at mid, against {lp('tuned', 'one_pass_bar_kg_for_3kg'):.0f} and "
+          f"{lp('mid', 'one_pass_bar_kg_for_3kg'):.0f} kg in one pass (estimates).<br/>"
           f"<b>4. Oxygen.</b> Modeled at about {lp('mid', 'one_pass_o_ppm'):.0f} ppm in one pass and {lp('mid', 'pellets_o_ppm'):.0f} ppm "
-          f"on average with re-charging (worst run {lp('mid', 'pellets_max_run_o_ppm'):.0f} ppm) if the chamber stays near 50 ppm O₂ "
-          f"(virgin AlSi10Mg: about 500 ppm; the AlSi10Mg powder spec "
-          f"SAE AMS7018 allows 1,000 ppm for 20–63 µm). Not yet measured (page 5).<br/>"
+          f"with re-charging (worst full charge {lp('mid', 'pellets_max_run_o_ppm'):.0f} ppm) if the chamber stays near 50 ppm O₂ "
+          f"during the pour (virgin AlSi10Mg: about 500 ppm; the AlSi10Mg powder spec "
+          f"SAE AMS7018 allows 1,000 ppm for 20–63 µm). Under 500 ppm, crucible leftovers, shot and chips can be re-melted "
+          f"{times(opp('central', 'dry chips', 1.0, 'remelts_under_500'))}, the oversize "
+          f"{times(opp('central', '63-250 um oversize', 1.0, 'remelts_under_500'))} as a whole charge and "
+          f"{times(opp('central', '63-250 um oversize', 0.5, 'remelts_under_500'))} as half of one, and fines below 15 µm "
+          f"{times(opp('central', '<15 um fines', 0.5, 'remelts_under_500'))}. Not yet measured (page 6).<br/>"
           f"<b>5. Timing.</b> The atomizer should run by mid-February if its collection cup, damaged on Nov 13, "
           f"is repaired or a lab-built one is made in January (late February with AMAZEMET's replacement).", "key"),
         P("The machine", "h"),
@@ -155,14 +169,14 @@ def build() -> None:
           "(about 20 ppm O₂ before the pour) and fall into a collection cup. An Al charge is 250–300 g. A run takes "
           "about an hour of hands-on work, and the pour itself 2–5 minutes."),
     ]
-    photos = Table([[img(str(ROOT / "docs/static/images/run_melt.jpg"), W * 0.25),
-                     img(str(ROOT / "docs/static/images/run_pour.jpg"), W * 0.25)]],
-                   colWidths=[W * 0.27, W * 0.27], hAlign="LEFT")
+    photos = Table([[img(str(ROOT / "docs/static/images/run_melt.jpg"), W * 0.215),
+                     img(str(ROOT / "docs/static/images/run_pour.jpg"), W * 0.215)]],
+                   colWidths=[W * 0.235, W * 0.235], hAlign="LEFT")
     photos.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
     cap = P("Left: looking down into the crucible, molten bronze (1300 °C) around the sealing rod; the solid charge "
             "stands in the ring between the rod and the wall. Right: the stream landing on the vibrating plate. "
             "Frames from the lab's run videos.", "cap")
-    story += [Table([[photos, cap]], colWidths=[W * 0.56, W * 0.44],
+    story += [Table([[photos, cap]], colWidths=[W * 0.49, W * 0.51],
                     style=[("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)])]
     story += [
         P("Runs so far (Oct 2 to Nov 13, 2026)", "h"),
@@ -180,7 +194,8 @@ def build() -> None:
         ], [0.85 * inch, 1.45 * inch, 0.4 * inch, 0.7 * inch, W - 3.4 * inch]),
         Spacer(1, 4),
         P("SEM images, size distributions and shapes (5,937 bronze and 5,252 Al particles counted): pages 2–3. The estimate "
-          "for your alloy: page 4. Re-charging the off-size, and oxygen: page 5. Rod fit and what we need from you: page 6.", "b"),
+          "for your alloy: page 4. Re-charging the off-size: page 5. Oxygen per pass and our test plan: page 6. Rod fit "
+          "and what we need from you: page 7.", "b"),
         PageBreak(),
     ]
 
@@ -276,22 +291,31 @@ def build() -> None:
             style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
         Spacer(1, 3),
         table([
-            ["Estimate", "15–63 µm per pass, % of bar charged", "From 5 kg of bar: one pass",
-             "From 5 kg: re-charging the off-size (foil packets / pressed pellets)", "Bar for 3 kg: one pass / re-charging (pellets)"],
+            ["Estimate", "15–63 µm per pass, % of bar", "From 5 kg of bar: one pass",
+             "From 5 kg: re-charging the off-size, foil packets / <b>pressed pellets</b>",
+             "Pellets, plus charges of revert alone (untested)",
+             "Bar for 3 kg: one pass / foil / pellets", "O in the 15–63 µm powder: one pass / pellets (ppm)"],
             *[[n, f"{sc[e]['yield_15_63_pct_of_bar_charged']:.0f} %",
                f"{lp(e, 'one_pass_kg_from_5kg'):.2f} kg, {lp(e, 'one_pass_runs'):.0f} runs",
-               f"{lp(e, 'foil_kg_from_5kg'):.2f} / <b>{lp(e, 'pellets_kg_from_5kg'):.2f} kg</b>, {lp(e, 'foil_runs'):.0f} / {lp(e, 'pellets_runs'):.0f} runs",
-               f"{lp(e, 'one_pass_bar_kg_for_3kg'):.0f} kg / {lp(e, 'pellets_bar_kg_for_3kg'):.1f} kg"]
+               f"{lp(e, 'foil_kg_from_5kg'):.2f} / <b>{lp(e, 'pellets_kg_from_5kg'):.2f} kg</b>, "
+               f"{lp(e, 'foil_runs'):.0f} / {lp(e, 'pellets_runs'):.0f} runs",
+               f"{lp(e, 'pellets_tail_kg_from_5kg'):.2f} kg, {lp(e, 'pellets_tail_runs'):.0f} runs",
+               f"{lp(e, 'one_pass_bar_kg_for_3kg'):.0f} / {lp(e, 'foil_bar_kg_for_3kg'):.1f} / "
+               f"<b>{lp(e, 'pellets_bar_kg_for_3kg'):.1f} kg</b>",
+               f"{lp(e, 'one_pass_o_ppm'):.0f} / {lp(e, 'pellets_o_ppm'):.0f}"]
               for e, n in (("low", "Low"), ("mid", "Mid"), ("tuned", "Tuned setup"), ("high", "High"))],
-        ], [0.85 * inch, 1.15 * inch, 1.3 * inch, 2.15 * inch, W - 5.45 * inch]),
-        P("All kg columns allow 2 % of the bar for saw cuts. Re-charging puts the oversize, the shot above 250 µm, the "
-          "metal left in the crucible and machining chips back into later runs, until the bar is used up or the oxygen "
-          "cap stops it (estimates; page 5).", "cap"),
+        ], [0.8 * inch, 0.6 * inch, 0.95 * inch, 1.72 * inch, 1.0 * inch, 1.15 * inch, W - 6.22 * inch]),
+        P("Estimates, 300 g per run, 2 % of the bar lost to saw cuts. Re-charging puts the oversize, shot, crucible "
+          "leftovers and chips back into later runs, with at least as much solid metal (bar or leftovers) as loose revert "
+          "in every charge, so the loop stops when the bar runs out (page 5). At the low estimate a third of each charge "
+          "stays in the crucible and counts as solid, so low ends above mid. O: mean, central case (page 6).", "cap"),
         P(f"<b>3 kg of 15–63 µm powder from 5 kg of bar would need 60 % of the bar in range:</b> twice the high estimate "
-          f"for one pass. Re-charging the off-size closes much of the gap: from 5 kg, about {lp('mid', 'pellets_kg_from_5kg'):.1f} kg at mid, "
-          f"{lp('tuned', 'pellets_kg_from_5kg'):.1f} kg with the tuned setup and {lp('high', 'pellets_kg_from_5kg'):.1f} kg at the high estimate. "
+          f"for one pass. Re-charging the off-size closes part of the gap: from 5 kg, about {lp('mid', 'pellets_kg_from_5kg'):.1f} kg at mid, "
+          f"{lp('tuned', 'pellets_kg_from_5kg'):.1f} kg with the tuned setup and {lp('high', 'pellets_kg_from_5kg'):.1f} kg at the high estimate "
+          f"({lp('mid', 'pellets_tail_kg_from_5kg'):.1f} and {lp('tuned', 'pellets_tail_kg_from_5kg'):.1f} kg at mid and tuned if "
+          f"charges of revert alone work). "
           f"The options are to order more bar (about {lp('tuned', 'pellets_bar_kg_for_3kg'):.0f} kg with re-charging if the tuned setup works, "
-          f"{lp('mid', 'pellets_bar_kg_for_3kg'):.0f} kg at mid), to accept less powder, or to widen the cut. A weighed Al run in "
+          f"{lp('mid', 'pellets_bar_kg_for_3kg'):.0f} kg at mid), to accept less powder, or to widen the cut. Weighed Al runs in "
           f"January (page 6) will narrow the range before more bar is ordered.", "key"),
         P("What moves the distribution finer, and what we can change", "h"),
         *bullets([
@@ -301,72 +325,143 @@ def build() -> None:
             "<b>Melt flow rate</b> (nozzle bore, pour pressure) is our main lever. Less flow keeps the film thin; too "
             "much floods the plate. In molten solder, more feed raised the median from 118 to 143 µm (Wisutmethangoon "
             "et al. 2011, literature).",
-            "<b>Amplitude:</b> enough to keep atomizing, but no more. Raising it from 60 to 90 % made the same solder "
-            "coarser, 100 to 116 µm (literature).",
-            "<b>Superheat:</b> a small effect on size (solder at 350 vs 270 °C: 130 vs 143 µm, literature); it mainly "
-            "keeps the nozzle from clogging.",
+            "<b>Amplitude:</b> enough to keep atomizing, but no more: 60 → 90 % made the same solder coarser, 100 → 116 µm. "
+            "<b>Superheat</b> has a small effect (350 vs 270 °C: 130 vs 143 µm) and mainly keeps the nozzle from clogging "
+            "(literature).",
             "<b>Where the stream lands:</b> a stream that misses the plate, or lands on a frozen lump, doesn't atomize "
             "(lab runs Oct 6, 8 and 21). A gauge now sets the plate height the same way every run.",
-            "Lang's relation predicts the count median: 48 µm for bronze (the Oct 27 lot measured 47 µm) and 59 µm "
-            "for this alloy (the 6063 lot measured 60 µm). What keeps most of the mass above 63 µm is a coarse tail, "
-            "with volume D50 about 100 µm. Flooding, dripping and partial atomization make that tail, and the levers "
-            "above act on it: the step from the low to the mid estimate.",
+            "Lang's count median is already reached (bronze 48 µm predicted, 47 µm measured; this alloy 59 µm, the "
+            "6063 lot 60 µm). What keeps most of the mass above 63 µm is a coarse tail (volume D50 about 100 µm) from "
+            "flooding, dripping and partial atomization, which the levers above act on.",
         ]),
         PageBreak(),
     ]
 
-    # ---------------------------------------------------------------- page 5: re-charging the off-size, and oxygen
+    # ---------------------------------------------------------------- page 5: re-charging the off-size
     ox = R["film_ppm_by_class_central"]
     fl = R["inflight_ppm_at_o2"]
+    eta = {k: v["eta"] for k, v in R["routes"].items()}
+    left = {e: ast.literal_eval(LOOP[e]["pellets_left_g"]) for e in LOOP}
     story += [
-        P("Charging the off-size again, and what it does to oxygen", "h"),
+        P("Charging the off-size again", "h"),
         P("Everything outside 15–63 µm except the fines can go back into a later run: the oversize, the shot above 250 µm, "
           "the metal left in the crucible (cut below its oxide cap) and dry machining chips. The crucible is filled before "
           "pump-down, so revert goes in with the bar, on top of the slugs. At 7 kHz, loose powder barely couples to the "
           "field (skin depth 1–3 mm against 15–250 µm particles), so it has to be packed (calculation)."),
         table([
             ["Route", "Share of its metal back in a later pour (estimate)", "Can we do it now?"],
-            ["Leftover metal and shot above 250 µm", "0.92 and 0.85", "Yes"],
-            ["Oversize sealed in thin Al foil packets", "0.60", "Yes"],
-            ["Oversize pressed into pellets, chips into pucks", "0.80 and 0.85 (chip briquettes in the literature: "
-             "83–94 % without flux)", "Needs a press and die"],
-            ["Oversize in cups bored from your bar, chips re-charged", "0.70 and 0.75", "Yes, but each cup uses 65 g of "
-             "bar to carry 16 g of powder, so it adds little"],
+            ["Crucible leftovers and shot above 250 µm", f"{eta['solid']['k']:.2f} and {eta['solid']['s']:.2f}", "Yes"],
+            ["Oversize sealed in thin Al foil packets", f"{eta['foil']['o']:.2f}", "Yes"],
+            ["Oversize pressed into pellets, chips into pucks",
+             f"{eta['pellets']['o']:.2f} and {eta['pellets']['c']:.2f} (chip briquettes in the literature: 83–94 % "
+             "without flux; no data for spherical powder)", "Needs a press and a die under 20 mm"],
+            ["Oversize in cups bored from your bar, chips re-charged", f"{eta['cups']['o']:.2f} and {eta['cups']['c']:.2f}",
+             "Yes, but each cup uses 65 g of bar to carry 16 g of powder, so it adds little"],
             ["Loose powder into the liquid melt", "–", "No: the chamber has no feed port"],
         ], [2.6 * inch, 2.4 * inch, W - 5.0 * inch]),
         Spacer(1, 4),
-        img("fig7_recycle_loop.png", W * 0.64),
-        P("15–63 µm powder from 5 kg of bar: one pass, and re-charging by each route, 300 g per run (estimates). "
-          f"The mid estimate goes from {lp('mid', 'one_pass_kg_from_5kg'):.2f} kg in {lp('mid', 'one_pass_runs'):.0f} runs to "
-          f"{lp('mid', 'pellets_kg_from_5kg'):.2f} kg in {lp('mid', 'pellets_runs'):.0f} runs with pellets.", "cap"),
-        P("Oxygen per pass (simulation; no lot has been measured yet)", "h"),
+        img("fig7_recycle_loop.png", W * 0.74),
+        P("15–63 µm powder from 5 kg of bar: one pass, and re-charging by each route, 300 g per run (estimates). Every "
+          "charge is at least half solid metal; the hatched bars also charge revert on its own once the bar is gone, "
+          "which has not been tried.", "cap"),
+        P("What re-charging gives, and what it costs", "h"),
         *bullets([
-            f"<b>Each re-melt carries the oxide film of what is charged:</b> about {ox['oversize_63_250']} ppm O on the "
-            f"oversize, {ox['shot_gt250']} ppm on shot, {R['chip_film_ppm']} ppm on chips, and {ox['fines_lt15']:,} ppm on fines "
-            f"below 15 µm (calculation, 4 nm film as measured on virgin AlSi10Mg powder, Raza et al. 2021). How much of it "
-            f"reaches the new powder is the main unknown; we assume half.",
-            f"<b>Pickup in flight follows the chamber's O₂ during the pour:</b> about {fl['50']['inventory']} ppm at 50 ppm "
-            f"O₂, and {fl['240']['inventory']}–{fl['240']['bound']} ppm at the 240 ppm we read in one bronze pour.",
-            f"<b>Result:</b> at 50 ppm O₂, shot, leftovers and chips can go round more than five times with the 15–63 µm "
-            f"powder under 500 ppm, and the oversize {opp('central', '63-250 um oversize', 1.0, 'remelts_under_500')} times as a "
-            f"whole charge or more than five as half of one. Fines would push it to "
-            f"{int(opp('central', '<15 um fines', 1.0, 'pass_2_ppm')):,} ppm "
-            f"on their first re-melt, so they never go back. If all the oxide is carried, the oversize as a whole charge "
-            f"reaches {int(opp('conservative', '63-250 um oversize', 1.0, 'pass_2_ppm'))} ppm on its first re-melt. At 240 ppm "
-            f"O₂ with a leak, fresh bar alone gives about {R['o2_240_leak_only_oversize']['share_1.0'][0]:,} ppm, and "
-            f"{int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm with a 5 nm film, all oxide carried "
-            f"and undried revert.",
+            "<b>Half of every charge is solid metal.</b> Each 300 g charge takes the crucible leftovers of earlier runs, "
+            "then loose revert (shot, chips, then the oversize in packets or pellets), never more than the solid metal "
+            "under it, and fresh bar for the rest. Only the route's share of each stream reaches the pour; the rest is "
+            "counted as lost (model; estimates).",
+            f"<b>The bar sets the limit.</b> Each gram of bar carries about a gram of revert. With pellets, the mid estimate "
+            f"goes from {lp('mid', 'one_pass_kg_from_5kg'):.2f} kg in {lp('mid', 'one_pass_runs'):.0f} runs to "
+            f"{lp('mid', 'pellets_kg_from_5kg'):.2f} kg in {lp('mid', 'pellets_runs'):.0f} runs, and the tuned setup from "
+            f"{lp('tuned', 'one_pass_kg_from_5kg'):.2f} to {lp('tuned', 'pellets_kg_from_5kg'):.2f} kg in "
+            f"{lp('tuned', 'pellets_runs'):.0f} runs. The loop then stops with about {left['mid']['o'] / 1000:.1f} kg of "
+            f"oversize unused at mid ({left['tuned']['o'] / 1000:.1f} kg tuned), which could go into a later campaign of the "
+            f"same alloy.",
+            f"<b>Charges of revert alone</b> would use it: {lp('mid', 'pellets_tail_kg_from_5kg'):.2f} kg at mid and "
+            f"{lp('tuned', 'pellets_tail_kg_from_5kg'):.2f} kg tuned, in {lp('mid', 'pellets_tail_runs'):.0f} and "
+            f"{lp('tuned', 'pellets_tail_runs'):.0f} runs. Nobody has tried one in this furnace; run R3 of our test plan "
+            f"(page 6) is one.",
+            f"<b>Re-charging only the leftovers and shot adds little</b> ({lp('mid', 'one_pass_kg_from_5kg'):.2f} → "
+            f"{lp('mid', 'solid_kg_from_5kg'):.2f} kg at mid), because most of the off-size is powder.",
         ]),
-        img("fig8_oxygen_per_pass.png", W * 0.56),
-        P("<b>What we will do:</b> hold the chamber under 50 ppm O₂ during the pour and log it every second, dry all "
-          "revert, charge at most half revert while bar remains, and never re-charge fines or the oxide cap. Before your "
-          "bar arrives, our own 4047 alloy goes through three passes in five runs (atomize, sieve, re-charge the off-size, atomize again) with O, N "
-          "and H measured by inert gas fusion on each sieve cut of each pass. That measures the tuned setup's yield and "
-          "the oxygen each pass adds.", "key"),
+        Spacer(1, 3),
+        table([
+            ["For 3 kg in range: bar, runs, hands-on hours", "One pass", "Oversize in foil packets",
+             "Oversize pressed into pellets", "Pellets, plus charges of revert alone (untested)"],
+            *[[n, *[f"{lp(e, r + '_bar_kg_for_3kg'):.{0 if r == 'one_pass' else 1}f} kg, "
+                    f"{lp(e, r + '_runs_for_3kg'):.0f} runs, {lp(e, r + '_hands_on_h_for_3kg'):.0f} h"
+                    for r in ("one_pass", "foil", "pellets", "pellets_tail")]]
+              for e, n in (("low", "Low"), ("mid", "Mid"), ("tuned", "Tuned setup"), ("high", "High"))],
+        ], [1.3 * inch, 1.3 * inch, 1.45 * inch, 1.45 * inch, W - 5.5 * inch]),
+        P("Hands-on time: 1.75 h a run for the run itself, sieving and weighing, plus cutting the leftovers and preparing "
+          "the revert (estimates).", "cap"),
         PageBreak(),
     ]
 
-    # ---------------------------------------------------------------- page 6: rod fit and what we need
+    # ---------------------------------------------------------------- page 6: oxygen per pass, and the 4047 test plan
+    story += [
+        P("Oxygen per pass (simulation; no lot has been measured yet)", "h"),
+        *bullets([
+            f"<b>Each re-melt carries the oxide film of what is charged:</b> about {ox['oversize_63_250']} ppm O on the "
+            f"oversize, {ox['shot_gt250']} ppm on shot, {R['chip_film_ppm']} ppm on chips, and {ox['fines_lt15']:,} ppm on "
+            f"fines below 15 µm (calculation, 4 nm film as measured on virgin AlSi10Mg powder, Raza et al. 2021). How much "
+            f"of it reaches the new powder is the main unknown; we assume half.",
+            f"<b>Pickup in flight follows the chamber's O₂ during the pour:</b> about {fl['50']['inventory']} ppm at 50 ppm "
+            f"O₂, and {fl['240']['inventory']}–{fl['240']['bound']} ppm at the 240 ppm we read in one bronze pour.",
+        ]),
+        Spacer(1, 2),
+        table([
+            ["Stream charged again (central case)", "Share of each charge",
+             "O in the 15–63 µm powder, melts 1 / 2 / 3 / 6 (ppm)", "Re-melts under 500 ppm", "Re-melts under 1,000 ppm"],
+            *[[name, f"{share * 100:.0f} %",
+               " / ".join(f"{int(opp('central', stream, share, f'pass_{i}_ppm')):,}" for i in (1, 2, 3, 6)),
+               opp('central', stream, share, 'remelts_under_500'), opp('central', stream, share, 'remelts_under_1000')]
+              for name, stream, share in (("63–250 µm oversize", "63-250 um oversize", 1.0),
+                                          ("63–250 µm oversize", "63-250 um oversize", 0.5),
+                                          ("Shot above 250 µm", ">250 um shot", 1.0),
+                                          ("Crucible leftovers, oxide cap cut off", "skull (dross cap cut off)", 1.0),
+                                          ("Dry chips", "dry chips", 1.0),
+                                          ("Fines below 15 µm", "<15 um fines", 1.0),
+                                          ("Fines below 15 µm", "<15 um fines", 0.5))],
+        ], [2.2 * inch, 0.95 * inch, 1.95 * inch, 1.0 * inch, W - 6.1 * inch]),
+        P("Melt 1 is fresh bar. At a 50 % share the other half of each charge is fresh bar. 500 ppm is virgin AlSi10Mg "
+          "(Raza et al. 2021); 1,000 ppm is the SAE AMS7018 limit for 20–63 µm AlSi10Mg.", "cap"),
+        img("fig8_oxygen_per_pass.png", W * 0.7),
+        *bullets([
+            f"<b>Pass limits:</b> crucible leftovers, shot and chips more than five re-melts under 500 ppm; the oversize "
+            f"{times(opp('central', '63-250 um oversize', 1.0, 'remelts_under_500'))} as a whole charge and "
+            f"{times(opp('central', '63-250 um oversize', 0.5, 'remelts_under_500'))} as half of one; fines below 15 µm "
+            f"never. Over a whole campaign the pellet loop's powder averages {lp('mid', 'pellets_o_ppm'):.0f} ppm at mid and "
+            f"{lp('tuned', 'pellets_o_ppm'):.0f} ppm with the tuned setup (worst full charge "
+            f"{lp('mid', 'pellets_max_run_o_ppm'):.0f} and {lp('tuned', 'pellets_max_run_o_ppm'):.0f} ppm), against "
+            f"{lp('mid', 'one_pass_o_ppm'):.0f} ppm in one pass.",
+            f"<b>The chamber matters more than the number of passes.</b> If all the oxide is carried, the oversize as a "
+            f"whole charge reaches {int(opp('conservative', '63-250 um oversize', 1.0, 'pass_2_ppm'))} ppm on its first "
+            f"re-melt. At 240 ppm O₂ with a leak, fresh bar alone gives about "
+            f"{R['o2_240_leak_only_oversize']['share_1.0'][0]:,} ppm, and "
+            f"{int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm with a 5 nm film, all oxide carried "
+            f"and undried revert.",
+        ]),
+        P("Test plan on our own 4047, before your bar arrives", "h"),
+        table([
+            ["Run", "Charge", "What it measures"],
+            ["R1", "300 g fresh 4047, recommended fine-Al setup", "Pass 1: the split of the charge, the size distribution, "
+             "and O and H by sieve cut"],
+            ["R2", "300 g fresh 4047, lower amplitude if R1 was stable", "Repeatability, and more oversize for R3"],
+            ["R3", "300 g of revert only (R1–R2 oversize, shot, leftovers, chips)", "Pass 2: how much of the charged oxide "
+             "reaches the powder, the route's recovery, and whether a charge of revert alone melts and pours"],
+            ["R4", "150 g revert + 150 g fresh", "Pass 2 at the half-and-half blend we would use"],
+            ["R5", "300 g of the R3 and R4 revert", "Pass 3: does oxygen keep climbing or level off?"],
+        ], [0.45 * inch, 3.0 * inch, W - 3.45 * inch]),
+        P("<b>What we will do:</b> hold the chamber under 50 ppm O₂ during the pour and log it every second, dry all "
+          "revert, keep loose revert to at most half of each charge, on bar slugs or crucible leftovers, and never "
+          "re-charge fines or the oxide cap. The five runs above take about four lab days. 27 O, N and H analyses by "
+          "inert gas fusion at an outside lab cover the bar, the revert and the sieve cuts of each pass. The results would "
+          "arrive about when your bar does, and set how far to take re-charging.", "key"),
+        PageBreak(),
+    ]
+
+    # ---------------------------------------------------------------- page 7: rod fit and what we need
     story += [
         P("Rod fit: please order 3/4-inch bar", "h"),
         Table([[[
