@@ -1,0 +1,202 @@
+slug: manni-telescopic-herbst-full-digital-slm-framework
+part: 'Full-digital Manni Telescopic Herbst: laser-melted upper molar-band / transpalatal-arch frame and lower premolar-band
+  substructure (Boggio et al. 2025)'
+catalog_id: manni-telescopic-herbst-full-digital-slm-framework
+generated_utc: '2026-12-17T22:34:07Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the band shell (0.5 mm), the cement offset (0.05 mm), the transpalatal arch (1.5 mm bar, 1
+    mm off the mucosa) and which teeth carry bands, but has no drawing with a scale: the arches, band heights, occlusal-rest
+    size, vault height and the lower substructure''s outline are estimates. Hinges are bought parts, not drawn.
+    D, with stated cross-sections.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'Full-Digital Manni Telescopic Herbst: structural innovation and digital manufacturing (Front Dent Med
+      6:1639784)'
+    org: Boggio A, Cozzani M, Anelli D, Gastaldi G, Manni A
+    date: '2025'
+    url: https://doi.org/10.3389/fdmed.2025.1639784
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods text: upper bands on the first molars, 0.5 mm shell, 0.05 mm cement offset, extended distally
+      into occlusal rests on the second molars; transpalatal arch a 1.5 mm bar 1 mm from the palatal mucosa; lower
+      bands on the first and second premolars with the same shell and offset, laser-melted CoCr or titanium substructure;
+      hinges (American Orthodontics) 18, 21, 24 or 27 mm, laser-welded on; splint about 1.5 mm in the molar region
+      (acrylic, not metal). Figs. 2-3 show the designs without a scale'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean crown sizes (MAX_TEETH, MAND_TEETH in _lib/dental.py) used to place and size the bands
+dimensions:
+  band_t:
+    value: 0.5
+    unit: mm
+    source: 'S1 text (stated): band shell thickness 0.5 mm'
+    uncertainty: +-0.02 mm
+  bond_gap:
+    value: 0.05
+    unit: mm
+    source: 'S1 text (stated): 0.05 mm cement offset'
+    uncertainty: exact
+  tpa_dia:
+    value: 1.5
+    unit: mm
+    source: 'S1 text (stated): transpalatal arch, a 1.5 mm diameter bar'
+    uncertainty: exact
+  tpa_clear:
+    value: 1.0
+    unit: mm
+    source: 'S1 text (stated): 1 mm clearance from the palatal mucosa'
+    uncertainty: exact
+  vault_z:
+    value: 15.0
+    unit: mm
+    source: 'est.: palatal mucosa at the midline about 15 mm above the occlusal plane at the first molars'
+    uncertainty: +-3 mm
+  up_band_h:
+    value: 4.5
+    unit: mm
+    source: 'est.: occluso-gingival height of an upper molar band'
+    uncertainty: +-1.0 mm
+  up_band_z0:
+    value: 0.5
+    unit: mm
+    source: 'est.: band''s occlusal edge 0.5 mm above the occlusal plane'
+    uncertainty: +-0.5 mm
+  rest_w:
+    value: 2.5
+    unit: mm
+    source: 'est.: width of the occlusal rest on the second molar (S1: ''occlusal rests'', no size)'
+    uncertainty: +-1 mm
+  rest_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: rest thickness (an occlusal rest is thin so as not to raise the bite)'
+    uncertainty: +-0.3 mm
+  lo_band_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: occluso-gingival height of a lower premolar band'
+    uncertainty: +-1.0 mm
+  lo_band_z0:
+    value: 0.5
+    unit: mm
+    source: 'est.: lower band''s occlusal edge 0.5 mm from the occlusal plane'
+    uncertainty: +-0.5 mm
+  lo_bar_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: lower lingual substructure bar width; the splint is about 1.5 mm in the molar region (S1) and
+      the metal sits inside it'
+    uncertainty: +-0.4 mm
+  lo_bar_gap:
+    value: 1.0
+    unit: mm
+    source: 'est.: lower substructure stands 1 mm off the lingual tooth surfaces'
+    uncertainty: +-0.5 mm
+  up_w:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean adult maxillary arch width (S2)'
+    uncertainty: +-4 mm
+  up_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean adult maxillary arch depth (S2)'
+    uncertainty: +-4 mm
+  lo_w:
+    value: 56.0
+    unit: mm
+    source: 'est.: mean adult mandibular arch width (S2)'
+    uncertainty: +-4 mm
+  lo_d:
+    value: 38.0
+    unit: mm
+    source: 'est.: mean adult mandibular arch depth (S2)'
+    uncertainty: +-4 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent'
+    uncertainty: +-0.3
+  band_clear:
+    value: 0.3
+    unit: mm
+    source: 'est.: each lower premolar band is narrowed so neighboring bands clear each other by 0.3 mm'
+    uncertainty: +-0.2 mm
+  jaw_gap:
+    value: 10.0
+    unit: mm
+    source: 'est.: the lower frame is drawn 10 mm below the upper one so the two do not overlap in the picture (they
+      are separate printed pieces)'
+    uncertainty: n/a
+  hinge_len_range:
+    value: 27.0
+    unit: mm
+    source: 'S1 text (stated): hinges 18, 21, 24, 27 mm (bought, welded on, not drawn)'
+    uncertainty: exact
+plausible_features:
+- occlusal rests as flat 2.5 x 0.8 mm tabs from the molar band to the second molar's center
+- the lower substructure as a 1.5 mm round lingual bar on four premolar bands (the real one is a shaped mesh/plate
+  under the acrylic splint)
+- the transpalatal arch as a smooth arch, with a vault 15 mm above the occlusal plane
+- the two frames drawn 10 mm apart in height, each on its own arch
+pins_down:
+- 0.5 mm band shells with 0.05 mm cement offset, a 1.5 mm transpalatal bar 1 mm off the palate, bands on upper first
+  molars and lower first and second premolars (S1)
+still_guessed:
+- the patient's arches and palatal vault
+- band heights and outlines
+- the lower substructure's true shape, the hinge housings and the splint (acrylic)
+model:
+  bbox_mm:
+  - 63.365
+  - 28.807
+  - 27.5
+  volume_mm3: 522.7
+  valid_solid: true
+  mass_g_in_original_material: 4.3
+  mass_g_in_AlSi10Mg: 1.4
+  stl_triangles: 31399
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 63.37
+      - 28.81
+      height_mm: 27.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5455
+      up_axis: z
+      footprint_dia_mm: 63.37
+      height_mm: 27.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3283
+      up_axis: z
+      footprint_dia_mm: 63.37
+      height_mm: 27.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5455
+  fine_features:
+  - 'smallest wall 0.273 mm at 0.545 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.545x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: manni-telescopic-herbst-full-digital-slm-framework.step
+  stl: manni-telescopic-herbst-full-digital-slm-framework.stl
+  render: render.png
+section_suggestion: one upper first-molar band with its rest and the first 12 mm of the transpalatal bar, at full
+  size on the D40 plate

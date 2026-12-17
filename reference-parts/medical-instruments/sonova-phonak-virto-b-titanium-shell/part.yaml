@@ -1,0 +1,143 @@
+slug: sonova-phonak-virto-b-titanium-shell
+part: Sonova Phonak Virto B-Titanium custom hearing-aid shell (LPBF titanium, 0.2 mm wall; mean-size IIC/CIC-like
+  shell, patient-specific in reality)
+catalog_id: sonova-phonak-virto-b-titanium-shell
+generated_utc: '2026-12-17T22:34:30Z'
+fidelity:
+  grade: D
+  reason: Only the 0.2 mm wall is stated (S1; acrylic 0.4 mm). The shell is made from each patient's ear impression,
+    so there is no single geometry. The outline (18 mm long, 9 x 7 mm at the faceplate, tapering to 5.5 x 4.6 mm,
+    with a 2.5 mm bend) is a typical-size estimate. The alloy is not stated (S1 says medical-grade titanium); Ti-6Al-4V
+    ELI is assumed for the mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: What are the benefits of using titanium in hearing aids? (Ask the Experts)
+    org: AudiologyOnline, answered by a Phonak educational trainer
+    date: '2017-09-19'
+    url: https://www.audiologyonline.com/ask-the-experts/what-benefits-using-titanium-in-21277
+    license: copyrighted, cited only
+    used_for: titanium shell wall 0.2 mm vs 0.4 mm for acrylic; 26 % smaller than the Virto V-Nano; 30 % more interior
+      space; faceplate saves 1.2 mm of height
+  S2:
+    title: Phonak launches titanium additively manufactured hearing aid
+    org: Metal AM magazine
+    date: '2017'
+    url: https://www.metal-am.com/phonak-launches-titanium-additively-manufactured-hearing-aid/
+    license: copyrighted, cited only
+    used_for: 'titanium shell made by selective laser melting (page not opened: 403)'
+  S3:
+    title: 21 CFR 874.3300 Air-conduction hearing aid
+    org: eCFR / US FDA
+    date: '2022'
+    url: https://www.ecfr.gov/current/title-21/section-874.3300
+    license: US-gov public domain
+    used_for: classification (Class I)
+dimensions:
+  wall:
+    value: 0.2
+    unit: mm
+    source: 'S1 (stated): the titanium shell is 0.2 mm thick (acrylic 0.4 mm)'
+    uncertainty: +-0.05 mm
+  length:
+    value: 18.0
+    unit: mm
+    source: 'est.: faceplate to canal tip of an ITC/CIC-size shell, from typical custom hearing aids'
+    uncertainty: +-25 %
+  face_a:
+    value: 9.0
+    unit: mm
+    source: 'est.: faceplate opening 9 mm wide (outer), about the width of a size-10 battery plus walls'
+    uncertainty: +-20 %
+  face_b:
+    value: 7.0
+    unit: mm
+    source: 'est.: faceplate opening 7 mm tall (outer)'
+    uncertainty: +-20 %
+  mid_a:
+    value: 8.0
+    unit: mm
+    source: 'est.: mid-canal section 8 x 6.4 mm (outer)'
+    uncertainty: +-20 %
+  mid_b:
+    value: 6.4
+    unit: mm
+    source: 'est.: mid-canal section 8 x 6.4 mm (outer)'
+    uncertainty: +-20 %
+  tip_a:
+    value: 5.5
+    unit: mm
+    source: 'est.: canal-tip section 5.5 x 4.6 mm (outer)'
+    uncertainty: +-20 %
+  tip_b:
+    value: 4.6
+    unit: mm
+    source: 'est.: canal-tip section 5.5 x 4.6 mm (outer)'
+    uncertainty: +-20 %
+  bend:
+    value: 2.5
+    unit: mm
+    source: 'est.: the canal axis bends 2.5 mm sideways over its length, as ear canals do'
+    uncertainty: +-100 %
+plausible_features:
+- 'the whole outer shape: lofted ellipses of typical size with a gentle bend, not a scanned canal'
+- the open faceplate end with no faceplate rim, vent, receiver port or microphone ports
+- a closed, flat canal tip (real shells have an acoustic port)
+- Ti-6Al-4V ELI as the alloy
+pins_down:
+- wall thickness 0.2 mm in titanium, made by selective laser melting; launched 2017 (S1, S2)
+still_guessed:
+- every outer dimension
+- the faceplate, vents and ports
+- the alloy
+model:
+  bbox_mm:
+  - 9.748
+  - 6.996
+  - 18.0
+  volume_mm3: 77.1
+  valid_solid: true
+  mass_g_in_original_material: 0.3
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 1332
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.5723
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 9.75
+      - 18.0
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.7489
+      up_axis: y
+      footprint_dia_mm: 20.47
+      height_mm: 7.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0975
+      up_axis: x
+      footprint_dia_mm: 18.95
+      height_mm: 9.75
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.2 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: sonova-phonak-virto-b-titanium-shell.step
+  stl: sonova-phonak-virto-b-titanium-shell.stl
+  render: render.png
+section_suggestion: the whole shell at full size (18 x 9 x 7 mm, printed lying on its side on the D25 or D40 plate)

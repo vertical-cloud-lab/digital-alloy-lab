@@ -1,0 +1,133 @@
+slug: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem
+part: Lightweight hollow trial femoral stem, 18 mm size (binder-jet 17-4PH, Politecnico di Milano study)
+catalog_id: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem
+generated_utc: '2026-12-17T22:34:36Z'
+fidelity:
+  grade: D
+  reason: S1 states the 18 mm diameter, the 2 mm hollow wall, three internal ribs, a rounded tip with three openings
+    and a proximal manipulator interface, but gives no length, rib thickness, opening size or interface shape (Fig.
+    5a is a photo and a rendering, not read here). Those, which set most of the part's volume and shape, are estimates,
+    so the grade is D. Not patient specific.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: binder jet
+material: 17-4PH
+sources:
+  S1:
+    title: 'Manufacturing of surgical instruments by Binder Jetting 3D printing: a feasibility study (Prog Addit
+      Manuf)'
+    org: Candidori S, Cocchi L, Mariani M, Bestetti M, Vigano R, Graziosi S, Lecis N (Politecnico di Milano)
+    date: '2025'
+    url: https://doi.org/10.1007/s40964-025-01259-2
+    license: copyrighted, cited only
+    used_for: 'Table 1 and the Trial femoral stem section: 18 mm diameter of a 13-24 mm range, body hollowed to
+      2 mm (Table 1 says 3 mm), three internal ribs, rounded distal tip with three openings, proximal interface
+      for the manipulator, about 43 % lighter than the original (longest sample), printed horizontally'
+dimensions:
+  od:
+    value: 18.0
+    unit: mm
+    source: S1 Table 1 and text (stated)
+    uncertainty: +-0.1 mm
+  wall:
+    value: 2.0
+    unit: mm
+    source: 'S1 text (stated: hollowed to 2 mm; Table 1 says 3 mm, the text is used)'
+    uncertainty: +-0.5 mm
+  rib_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: internal rib thickness (not stated; ribs only support the sinter)'
+    uncertainty: +-0.5 mm
+  rib_n:
+    value: 3
+    unit: count
+    source: 'S1 (stated): three internal ribs'
+    uncertainty: ''
+  tip_open_dia:
+    value: 4.0
+    unit: mm
+    source: 'est.: three powder-escape openings in the distal dome (not dimensioned)'
+    uncertainty: +-1 mm
+  body_len:
+    value: 105.0
+    unit: mm
+    source: 'est.: distal body length; a size-18 trial stem is about 130 mm overall (two lengths printed, neither
+      given)'
+    uncertainty: +-20 mm
+  neck_dia:
+    value: 14.0
+    unit: mm
+    source: 'est.: proximal manipulator boss diameter'
+    uncertainty: +-3 mm
+  neck_len:
+    value: 20.0
+    unit: mm
+    source: 'est.: proximal interface length'
+    uncertainty: +-5 mm
+  slot_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: manipulator slot width in the proximal interface'
+    uncertainty: +-2 mm
+plausible_features:
+- the 105 mm body length plus a 20 mm neck (134 mm overall with the dome)
+- rib thickness and the three-wing web layout
+- the 4 mm powder-escape openings
+- the proximal boss with a transverse slot
+- a straight cylindrical body (real stems taper along their length)
+pins_down:
+- 18 mm OD, 2 mm wall, three internal ribs, rounded tip, three openings (S1)
+- 'about 43 % lighter than a solid stem (S1): this model is about 40 % of a solid cylinder''s mass'
+still_guessed:
+- overall length (two printed, neither given)
+- the proximal interface
+- the rib layout
+- taper and any anatomic curvature of the real stem
+- the separate Live Sinter supports
+model:
+  bbox_mm:
+  - 133.995
+  - 18.0
+  - 18.0
+  volume_mm3: 16695.6
+  valid_solid: true
+  mass_g_in_original_material: 130.2
+  mass_g_in_AlSi10Mg: 44.6
+  stl_triangles: 10294
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 133.99
+      - 18.0
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2666
+      up_axis: y
+      footprint_dia_mm: 134.29
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1549
+      up_axis: y
+      footprint_dia_mm: 134.29
+      height_mm: 18.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6111
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.611x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem.step
+  stl: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem.stl
+  render: render.png
+section_suggestion: the distal 100 mm of the stem lying flat on the T3 plate (18 mm diameter), or a 40 mm hollow
+  slice

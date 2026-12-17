@@ -1,0 +1,166 @@
+slug: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022
+part: Binder-jetted Ti-6Al-4V maxillary removable partial denture framework (Digital Metal P2500; proof-of-concept
+  study)
+catalog_id: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022
+generated_utc: '2026-12-17T22:37:08Z'
+fidelity:
+  grade: D
+  reason: 'S1 states no dimension. It does say which teeth the framework meets (dental strap on 11-13 and 21-24,
+    reciprocal arm on 16-17, an anterior palatal strap, no rests or clasps) and its masses (Ti 7.43 g), which fixes
+    the metal volume near 1.7 cm3. The strap widths, thicknesses, grids and the arch are estimated on a mean-size
+    maxilla, and the strap width is tuned to that mass: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: binder jet
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Additive Manufacturing of a Removable Partial Prosthesis in Titanium Using Binder Jetting Technology:
+      A Brief Research Report (Front Manuf Technol 2:863593)'
+    org: Hagman C, Svanborg P
+    date: '2022-04-25'
+    url: https://doi.org/10.3389/fmtec.2022.863593
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods and Table 2: framework designed in 3Shape on a scanned partially edentulous maxilla, without
+      occlusal rests or active clasps; a dental strap on teeth 11-13 and 21-24, an anterior palatal strap, a reciprocal
+      arm on 16-17, minor connectors; built in Ti by a Digital Metal P2500 (binder jetting) and in CoCr by SLM;
+      masses 7.43 g (Ti) and 15.66 g (CoCr). No dimension is stated'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (mean tooth sizes, via _lib/dental.py)
+    org: Nelson SJ
+    date: '2015'
+    url: https://www.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-1-4557-2848-1
+    license: copyrighted, cited only
+    used_for: mean maxillary tooth widths used to place the teeth
+dimensions:
+  mass_ti:
+    value: 7.43
+    unit: g
+    source: 'S1 (stated): Ti framework 7.43 g'
+    uncertainty: +-0.01 g
+  density_ti:
+    value: 4.43
+    unit: g/cm3
+    source: handbook Ti-6Al-4V density (sintered binder-jet parts are a few percent less dense)
+    uncertainty: +-0.2
+  arch_width:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean maxillary arch width (S2)'
+    uncertainty: +-4 mm
+  arch_depth:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean maxillary arch depth (S2)'
+    uncertainty: +-4 mm
+  arch_exp:
+    value: 2.6
+    unit: ''
+    source: 'est.: arch curve exponent'
+    uncertainty: +-0.4
+  strap_width:
+    value: 18.0
+    unit: mm
+    source: 'est.: dental plus anterior palatal strap width from the teeth into the palate; set so the volume reproduces
+      S1''s 7.43 g'
+    uncertainty: +-3 mm
+  strap_t:
+    value: 1.8
+    unit: mm
+    source: 'est.: strap thickness (binder-jet Ti frameworks are drawn thicker than SLM ones, about 1.5-2 mm, to
+      survive depowdering and sintering)'
+    uncertainty: +-0.2 mm
+  recip_h:
+    value: 3.5
+    unit: mm
+    source: 'est.: reciprocal arm height on the lingual of 16-17'
+    uncertainty: +-1 mm
+  recip_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: reciprocal arm thickness'
+    uncertainty: +-0.2 mm
+  mesh_w:
+    value: 7.0
+    unit: mm
+    source: 'est.: retention grid width over the edentulous ridge'
+    uncertainty: +-1 mm
+  mesh_bar:
+    value: 1.5
+    unit: mm
+    source: 'est.: grid strut width'
+    uncertainty: +-0.3 mm
+  mesh_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: grid strut thickness'
+    uncertainty: +-0.2 mm
+  mesh_pitch:
+    value: 3.5
+    unit: mm
+    source: 'est.: grid rung spacing'
+    uncertainty: +-0.5 mm
+  minor_w:
+    value: 2.0
+    unit: mm
+    source: 'est.: minor connector diameter'
+    uncertainty: +-0.3 mm
+plausible_features:
+- a single horseshoe strap (dental strap plus anterior palatal strap) from 13 to 24, 16 mm wide, 1.5 mm thick
+- the vault curve of the strap and the grid positions over the 14-15 and 25-27 ridges
+- the minor connectors and the reciprocal arm shape and height
+- the framework has no rests or clasps, as S1 says; the real strap outline is not scaled from Fig. 1
+pins_down:
+- the framework meets teeth 11-13, 21-24 and 16-17 with straps and a reciprocal arm, no rests or clasps (S1)
+- a Ti volume near 1677 mm3 from the stated 7.43 g (the model has 956 mm3, 4.24 g at 4.43 g/cm3)
+- built by binder jetting on a Digital Metal P2500 (S1)
+still_guessed:
+- the strap outline and widths
+- the saddle grids
+- sintering shrinkage compensation and build orientation (not reported)
+model:
+  bbox_mm:
+  - 62.362
+  - 35.795
+  - 10.3
+  volume_mm3: 956.4
+  valid_solid: true
+  mass_g_in_original_material: 4.2
+  mass_g_in_AlSi10Mg: 2.6
+  stl_triangles: 183885
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.068
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 62.36
+      - 35.79
+      height_mm: 10.3
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5673
+      up_axis: z
+      footprint_dia_mm: 63.11
+      height_mm: 10.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3335
+      up_axis: y
+      footprint_dia_mm: 62.37
+      height_mm: 35.79
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022.step
+  stl: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022.stl
+  render: render.png
+section_suggestion: the whole framework is about 55 x 35 mm and 10 mm tall, so it fits the T3 plate at full size
