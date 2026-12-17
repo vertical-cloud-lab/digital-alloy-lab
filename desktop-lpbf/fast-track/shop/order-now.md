@@ -9,13 +9,13 @@ budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35
 order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
 
-- **New order-now total: about $15,000** (the Dec 16 list said about $21,500).
+- **New order-now total: about $15,500** (the Dec 16 list said about $21,500).
   Order soon: about $12,500 (was about $17,500). Wait: about
-  $3,000 (was about $16,000).
+  $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $33,765 of hardware, $34,746 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,531, waits for a later budget.
+- **All of it: $33,981 of hardware, $34,931 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,946, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
@@ -28,7 +28,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   - **Already in the lab, don't order:** S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In S21, buy
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
-  - **Substituted:** C1, F1e, G10b, L10w, M1d, M2, P1: see the table.
+  - **Substituted:** F1e, G10b, L10w, M1d, M2, P1: see the table.
   - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
     Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
     - **Order now:** G1b and G10c (the 86 L/min regulator, the RMC-104 flowmeter and its hose) in place of FT-0's G1
@@ -61,9 +61,9 @@ a little from the single prices in the sections below. Prose rounds to the neare
 |---|---:|---:|---:|
 | now | 23 | $22,766 | $14,987 |
 | soon | 59 | $18,925 | $12,564 |
-| wait | 17 | $17,225 | $2,928 |
+| wait | 17 | $17,225 | $2,513 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,916** | **$30,479** |
+| **total** | **100** | **$58,916** | **$30,064** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -149,7 +149,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
 | S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
-| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | substitute now: Refurbished tower PC with two full-height PCIe x; this row dropped | $415 | $0 | never (the refurbished tower stays) |
+| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | later | $0 | $415 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | substitute now: T3 well block MK-24-S from Xometry, 6061, bore 1; this row dropped | $257 | $0 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
 | F1t | FT-1T3 stock | wait | buy now | $187 | $0 |  |
 | G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | buy now | $480 | $0 |  |

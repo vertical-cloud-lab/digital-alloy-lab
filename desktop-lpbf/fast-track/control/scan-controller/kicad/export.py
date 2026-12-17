@@ -78,7 +78,8 @@ def jlc_bom_cpl():
     jp = OUT / "jlc_parts.json"
     if jp.exists():
         raw = json.loads(jp.read_text())
-        for ref, v in (raw.get("parts", raw) if isinstance(raw, dict) else {}).items():
+        # jlc_parts.py writes {"meta", "refs": {ref: {"lcsc": ...}}, "lines", "flags"}; older drafts used "parts"
+        for ref, v in (raw.get("refs", raw.get("parts", raw)) if isinstance(raw, dict) else {}).items():
             if isinstance(v, dict) and v.get("lcsc"):
                 resolved[ref] = v["lcsc"]
             elif isinstance(v, str):
