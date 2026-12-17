@@ -509,5 +509,58 @@
   "overflow_cm3": 12.0
  },
  "rim_now_mm": 35.0,
- "rim_new_mm": 60.0
+ "rim_new_mm": 60.0,
+ "packing_cases": [
+  {
+   "packing": 0.3,
+   "keep_g": 0.049705742814764024,
+   "excess_g": 0.05032006656778273,
+   "to_overflow_g": 25.160033283891362,
+   "to_overflow_cm3": 17.97145234563669,
+   "overflow_used": 1.002910400832437,
+   "overflow_used_after_cal": 1.138474538381082,
+   "overflow_fills_at_layer": 498.5490225098766
+  },
+  {
+   "packing": 0.4,
+   "keep_g": 0.05689432375301871,
+   "excess_g": 0.043131485629528045,
+   "to_overflow_g": 21.56574281476402,
+   "to_overflow_cm3": 15.404102010545731,
+   "overflow_used": 0.859637486427803,
+   "overflow_used_after_cal": 0.9952016239764477,
+   "overflow_fills_at_layer": 581.6405262615227
+  },
+  {
+   "packing": 0.45,
+   "keep_g": 0.06048861422214604,
+   "excess_g": 0.03953719516040071,
+   "to_overflow_g": 19.768597580200357,
+   "to_overflow_cm3": 14.120426843000256,
+   "overflow_used": 0.7880010292254862,
+   "overflow_used_after_cal": 0.9235651667741309,
+   "overflow_fills_at_layer": 634.516937739843
+  },
+  {
+   "packing": 0.5,
+   "keep_g": 0.06408290469127337,
+   "excess_g": 0.035942904691273383,
+   "to_overflow_g": 17.971452345636692,
+   "to_overflow_cm3": 12.836751675454781,
+   "overflow_used": 0.7163645720231695,
+   "overflow_used_after_cal": 0.8519287095718141,
+   "overflow_fills_at_layer": 697.9686315138271
+  },
+  {
+   "packing": 0.55,
+   "keep_g": 0.06767719516040072,
+   "excess_g": 0.032348614222146035,
+   "to_overflow_g": 16.174307111073016,
+   "to_overflow_cm3": 11.553076507909298,
+   "overflow_used": 0.6447281148208522,
+   "overflow_used_after_cal": 0.7802922523694971,
+   "overflow_fills_at_layer": 775.5207016820303
+  }
+ ],
+ "coupons_metal_g": 14.07
 }

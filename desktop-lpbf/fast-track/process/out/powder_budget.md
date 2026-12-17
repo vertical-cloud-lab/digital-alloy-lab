@@ -2,6 +2,14 @@
 
 Made by [`powder_budget.py`](../powder_budget.py). Tags: *source* (a file or datasheet), *model* (arithmetic on those, or the DEM), *estimate* (this script's own choice).
 
+## The answer
+
+- **MK-08's walls run up to 60 mm** above the powder plane (were 35); the arm, its bracket, the motor and the slit don't move. Filled to 5 mm under the rim it holds **59 g**, and a 15 mm first-coupon build (500 layers) runs on one fill: 50 g dosed plus the ~3 g that stays in the V. One fill lasts 561 strokes (527 when a new lot's calibration comes out of the same fill). Model.
+- As drawn (35 mm) it filled to 31 g and lasted 275 strokes: not a 15 mm build, nor a 10 mm one. Model.
+- **The overflow lasts a 15 mm build without a stop:** 18 g (12.8 cm³) of its 25 g (72 %), at the bed's 0.5 packing. Empty the cup before each build: a new lot's calibration leaves 3.4 g in it. If the bed packed as loosely as 0.30 the build would send 25 g and fill it at layer 499 of 500. Model.
+- **Powder per build: 50 g dosed** for 15 mm, 33 g for 10 mm: 2 layers' worth a stroke, the dose ftctl calibrates each lot to (`commission.dose_calibration`). The 45 g figure was `fast_track.py`'s 1.8× dose factor, which no control code uses. Of the 50 g, the coupons keep 14 g as metal, the bed keeps 18 g loose and the overflow takes 18 g. Model.
+- The taller hopper's modes and the CAD checks: [`hopper_modes.md`](hopper_modes.md), [`hopper_rim_checks.md`](hopper_rim_checks.md).
+
 ## Inputs
 
 | Input | Value | Tag | From |
@@ -39,6 +47,20 @@ All model, at 1.40 g/cm³ (tapped, 1.50 g/cm³: × 1.07). The 35 mm row is MK-08
 | Slot through the well block, 7 × 44 × 40 mm | 12.3 | model (CAD) |
 | Cup MK-16 under it, 7 × 47 × 21.7 mm inside | 7.1 | model (CAD) |
 | Both, less the top 5 mm of the slot | 17.9 (25.1 g) | model |
+
+## The overflow against the bed's packing
+
+The 15 mm first-coupon build at the 0.100 g dose. 0.5 is the basis of `commission.layer_mass_g` and the configurations table (the lot's apparent density, 1.40 g/cm³, is 0.52 of solid). PR 474's DEM lays a single first layer at 0.15-0.21 (feed-piston/README.md §3.3); the bed packs closer as layers pile up, but no multilayer run has said how close (its 20-layer ORC job isn't started).
+
+| Bed packing | A layer keeps (g) | To the overflow (g / cm³) | Overflow used | With a calibration's powder left in the cup | Fills at layer |
+|---|---|---|---|---|---|
+| 0.30 | 0.0497 | 25.2 / 18.0 | 100 % | 114 % | 499 |
+| 0.40 | 0.0569 | 21.6 / 15.4 | 86 % | 100 % | - |
+| 0.45 | 0.0605 | 19.8 / 14.1 | 79 % | 92 % | - |
+| 0.50 | 0.0641 | 18.0 / 12.8 | 72 % | 85 % | - |
+| 0.55 | 0.0677 | 16.2 / 11.6 | 64 % | 78 % | - |
+
+All model, the packing an estimate.
 
 ## A new lot's calibration
 

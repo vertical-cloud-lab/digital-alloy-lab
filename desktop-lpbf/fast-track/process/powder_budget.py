@@ -59,7 +59,8 @@ SLOT_TOP_MM = 5.0         # keep the overflow's powder this far under the powder
 DOSE_BIAS = 0.10          # the mean dose a calibrated pulse may run high, a margin (dose_spread_test checks the
                           # spread, CV < 15 %, not the mean against the target)                              estimate
 HEIGHTS_MM = (35.0, 50.0, 55.0, 60.0, 65.0)   # MK-08's rim above the powder plane: as drawn until issue 492, and
-                                              # the candidates this script compares
+                                              # the candidates this script compares (60 chosen: ft_model hopper_rim)
+PACKING_SWEEP = (0.30, 0.40, 0.45, 0.50, 0.55)  # the bed's steady packing, for the overflow's margin      estimate
 
 
 def literal_kwargs(path: pathlib.Path, name: str) -> dict:
@@ -255,7 +256,7 @@ def main():
     a_plate = math.pi / 4 * LAYER["plate_d_mm"] ** 2
     ovf = overflow_cm3()
     hops = {f"{h:g}": hopper_row(h) for h in HEIGHTS_MM}
-    rim_now, rim_new = HEIGHTS_MM[0], P["hopper"][2] if P["hopper"][2] != HEIGHTS_MM[0] else 60.0
+    rim_now, rim_new = P["hopper"][2], P.get("hopper_rim", 60.0)      # 35 (the arm's end, the rim until #492), 60
     keep = bed_keep_g(area)
     keep_range = [bed_keep_g(area, p) for p in PACKING_RANGE]
 
@@ -271,6 +272,18 @@ def main():
         cases.append(dict(rim_mm=rim, **build_case("15 mm, no parts (a bare plate)", 500, 0.0, target, hop, ovf)))
         cases.append(dict(rim_mm=rim, **build_case("15 mm, no parts, the dose 10 % high", 500, 0.0,
                                                    target * (1 + DOSE_BIAS), hop, ovf)))
+    # the overflow against the bed's packing (the 15 mm first-coupon build at the target dose): 0.5 is the
+    # configurations table's and commission.py's basis; PR 474's DEM lays a first layer at 0.15-0.21, so the bed's
+    # steady packing could sit below 0.45 until a multilayer run or the bench says otherwise
+    pack_cases = []
+    for pk in PACKING_SWEEP:
+        kp = bed_keep_g(area, pk)
+        ex = max(target - kp, 0.0)
+        pack_cases.append(dict(packing=pk, keep_g=kp, excess_g=ex, to_overflow_g=500 * ex,
+                               to_overflow_cm3=500 * ex / BULK, overflow_used=500 * ex / ovf["usable_g"],
+                               overflow_used_after_cal=(500 * ex + cal["total_g"]) / ovf["usable_g"],
+                               overflow_fills_at_layer=(ovf["usable_g"] / ex if ex > 0 else math.inf)))
+    metal_g = area * 15.0 * 1e-3 * RHO_SOLID                    # the five coupons, 15 mm tall, full density
     # chapter 7's arithmetic, for the record: 30 cm3 x 1.40; 500 x (0.100 - 0.050) to a 12 cm3 slot
     ch7 = dict(hopper_g=30.0 * BULK, need_g=(45.0, 50.0), excess_g=500 * (target - lg),
                excess_cm3=500 * (target - lg) / BULK, overflow_cm3=12.0)
@@ -283,7 +296,8 @@ def main():
                            cycles=SPREAD["cycles"], cv_limit=SPREAD["cv_limit"]),
                layer_g=lg, target_g=target, parts_mm2=area, plate_mm2=a_plate, parts_fraction=area / a_plate,
                keep_g=keep, keep_g_range=keep_range, dem=dems, calibration=cal, overflow=ovf, hoppers=hops,
-               cases=cases, chapter7=ch7, rim_now_mm=rim_now, rim_new_mm=rim_new)
+               cases=cases, chapter7=ch7, rim_now_mm=rim_now, rim_new_mm=rim_new, packing_cases=pack_cases,
+               coupons_metal_g=metal_g)
     (OUT / "powder_budget.json").write_text(json.dumps(res, indent=1, default=float))
     (OUT / "powder_budget.md").write_text(report(res))
     print(report(res))
@@ -298,9 +312,36 @@ def report(res) -> str:
     now, new = res["hoppers"][f"{res['rim_now_mm']:g}"], res["hoppers"][f"{res['rim_new_mm']:g}"]
     md = ["# Powder for a build on FT-1's Ø40 bed (issue 492)", "",
           "Made by [`powder_budget.py`](../powder_budget.py). Tags: *source* (a file or datasheet), *model* "
-          "(arithmetic on those, or the DEM), *estimate* (this script's own choice).", "",
-          "## Inputs", "",
-          "| Input | Value | Tag | From |", "|---|---|---|---|",
+          "(arithmetic on those, or the DEM), *estimate* (this script's own choice).", ""]
+    b15 = next(c for c in res["cases"] if c["rim_mm"] == res["rim_new_mm"] and c["name"] == "first coupons, 15 mm")
+    b15n = next(c for c in res["cases"] if c["rim_mm"] == res["rim_new_mm"]
+                and c["name"].startswith("first coupons, 15 mm, new lot"))
+    old15 = next(c for c in res["cases"] if c["rim_mm"] == res["rim_now_mm"] and c["name"] == "first coupons, 15 mm")
+    p30 = next(c for c in res["packing_cases"] if abs(c["packing"] - 0.30) < 1e-9)
+    md += ["## The answer", "",
+           f"- **MK-08's walls run up to {res['rim_new_mm']:g} mm** above the powder plane (were "
+           f"{res['rim_now_mm']:g}); the arm, its bracket, the motor and the slit don't move. Filled to "
+           f"{FREEBOARD_MM:g} mm under the rim it holds **{new['fill_g']:.0f} g**, and a 15 mm first-coupon build "
+           f"(500 layers) runs on one fill: {b15['dosed_g']:.0f} g dosed plus the ~{new['heel_g']:.0f} g that stays "
+           f"in the V. One fill lasts {b15['hopper_lasts_layers']:.0f} strokes ({b15n['hopper_lasts_layers']:.0f} "
+           "when a new lot's calibration comes out of the same fill). Model.",
+           f"- As drawn ({res['rim_now_mm']:g} mm) it filled to {now['fill_g']:.0f} g and lasted "
+           f"{old15['hopper_lasts_layers']:.0f} strokes: not a 15 mm build, nor a 10 mm one. Model.",
+           f"- **The overflow lasts a 15 mm build without a stop:** {b15['to_overflow_g']:.0f} g "
+           f"({b15['to_overflow_cm3']:.1f} cm³) of its {ovf['usable_g']:.0f} g ({100 * b15['overflow_used']:.0f} %), "
+           f"at the bed's 0.5 packing. Empty the cup before each build: a new lot's calibration leaves "
+           f"{cal['total_g']:.1f} g in it. If the bed packed as loosely as 0.30 the build would send "
+           f"{p30['to_overflow_g']:.0f} g and fill it at layer {p30['overflow_fills_at_layer']:.0f} of 500. Model.",
+           f"- **Powder per build: {b15['dosed_g']:.0f} g dosed** for 15 mm, {b15['dosed_g'] / 1.5:.0f} g for 10 mm: "
+           f"{CAL['target_layers']:g} layers' worth a stroke, the dose ftctl calibrates each lot to "
+           "(`commission.dose_calibration`). The 45 g figure was `fast_track.py`'s 1.8× dose factor, which no control "
+           f"code uses. Of the {b15['dosed_g']:.0f} g, the coupons keep {res['coupons_metal_g']:.0f} g as metal, the "
+           f"bed keeps {b15['in_bed_g'] - res['coupons_metal_g']:.0f} g loose and the overflow takes "
+           f"{b15['to_overflow_g']:.0f} g. Model.",
+           f"- The taller hopper's modes and the CAD checks: [`hopper_modes.md`](hopper_modes.md), "
+           "[`hopper_rim_checks.md`](hopper_rim_checks.md).", "",
+           "## Inputs", "",
+           "| Input | Value | Tag | From |", "|---|---|---|---|",
           f"| One 30 µm layer on the Ø{res['inputs']['plate_d_mm']:g} plate at 0.5 packing | {lg:.4f} g | model | "
           "`commission.layer_mass_g` |",
           f"| Dose a stroke: {res['inputs']['target_layers']:g} layers' worth | {tg:.3f} g | source | "
@@ -341,6 +382,18 @@ def report(res) -> str:
            f"| Cup MK-16 under it, 7 × 47 × {ovf['cup_h_mm']:.1f} mm inside | {ovf['cup_cm3']:.1f} | model (CAD) |",
            f"| Both, less the top {SLOT_TOP_MM:g} mm of the slot | {ovf['usable_cm3']:.1f} ({ovf['usable_g']:.1f} g) | "
            "model |", "",
+           "## The overflow against the bed's packing", "",
+           "The 15 mm first-coupon build at the 0.100 g dose. 0.5 is the basis of `commission.layer_mass_g` and the "
+           "configurations table (the lot's apparent density, 1.40 g/cm³, is 0.52 of solid). PR 474's DEM lays a single "
+           "first layer at 0.15-0.21 (feed-piston/README.md §3.3); the bed packs closer as layers pile up, but no "
+           "multilayer run has said how close (its 20-layer ORC job isn't started).", "",
+           "| Bed packing | A layer keeps (g) | To the overflow (g / cm³) | Overflow used | With a calibration's "
+           "powder left in the cup | Fills at layer |", "|---|---|---|---|---|---|"]
+    for c in res["packing_cases"]:
+        md.append(f"| {c['packing']:.2f} | {c['keep_g']:.4f} | {c['to_overflow_g']:.1f} / {c['to_overflow_cm3']:.1f} | "
+                  f"{100 * c['overflow_used']:.0f} % | {100 * c['overflow_used_after_cal']:.0f} % | "
+                  f"{'-' if c['overflow_fills_at_layer'] > 500 else f'{c['overflow_fills_at_layer']:.0f}'} |")
+    md += ["", "All model, the packing an estimate.", "",
            "## A new lot's calibration", "",
            f"`dose_calibration` ({len(res['inputs']['pulses'])} pulses × {res['inputs']['repeats']}) takes about "
            f"{cal['calibration_g']:.1f} g and `dose_spread_test` ({res['inputs']['cycles']} cycles) about "
