@@ -114,11 +114,13 @@ def acetabular_shell(od, wall, opening_deg=180.0, n_holes=3, hole_d=6.5, hole_po
 
 def wedge_profile_solid(L, W, h0, h1, axis="x"):
     """A slab whose height varies linearly from h0 at -L/2 to h1 at +L/2 along `axis`, centered on z = 0, spanning W
-    across. Used to intersect an extruded outline to give lordosis or a wedge angle."""
+    across. Used to intersect an extruded outline to give lordosis or a wedge angle. The slab runs 1 mm past each
+    end, with the same slope, so the heights at +-L/2 are exactly h0 and h1."""
+    e = (h1 - h0) / L  # height change per mm of overhang
+    ha, hb = h0 - e, h1 + e
+    pts = [(-L / 2 - 1, -ha / 2), (L / 2 + 1, -hb / 2), (L / 2 + 1, hb / 2), (-L / 2 - 1, ha / 2)]
     if axis == "x":
-        pts = [(-L / 2 - 1, -h0 / 2), (L / 2 + 1, -h1 / 2), (L / 2 + 1, h1 / 2), (-L / 2 - 1, h0 / 2)]
         return cq.Workplane("XZ").polyline(pts).close().extrude(W / 2 + 2, both=True)
-    pts = [(-L / 2 - 1, -h0 / 2), (L / 2 + 1, -h1 / 2), (L / 2 + 1, h1 / 2), (-L / 2 - 1, h0 / 2)]
     return cq.Workplane("YZ").polyline(pts).close().extrude(W / 2 + 2, both=True)
 
 
@@ -188,39 +190,53 @@ def banana_solid(chord, W, H, sweep_deg=None, radius=None):
     return s.translate((0, -radius, 0))
 
 
-def add_teeth(body, L, W, h_top0, h_top1, pitch, depth, axis="x", faces=("top", "bottom"), x_range=None):
-    """Cut transverse saw teeth (V grooves, `depth` deep at `pitch`) across the top and bottom faces of a cage whose
-    height runs from h_top0 at -L/2 to h_top1 at +L/2 along `axis`."""
+def add_teeth(body, L, W, h_top0, h_top1, pitch, depth, axis="x", faces=("top", "bottom"), x_range=None,
+              teeth_axis=None, clearance=0.3):
+    """Cut V grooves (`depth` deep at `pitch`) across the top and bottom faces of a cage whose height runs linearly
+    from h_top0 at -L/2 to h_top1 at +L/2 along `axis` (W is the extent across). The grooves sit at steps along
+    `teeth_axis` (default: `axis`) and run across the other direction. Each groove tool is a ruled prism whose end
+    triangles follow the sloped face, with its top `clearance` mm clear of the face and widened so the groove is
+    `pitch` wide where it meets the face, so the teeth are sharp and every groove is open."""
     if pitch <= 0 or depth <= 0:
         return body
-    x0, x1 = x_range or (-L / 2, L / 2)
+    teeth_axis = teeth_axis or axis
+    ext_t = L if teeth_axis == axis else W        # extent along the teeth axis
+    ext_g = W if teeth_axis == axis else L        # extent along each groove
+    x0, x1 = x_range or (-ext_t / 2, ext_t / 2)
     n = int((x1 - x0) / pitch)
-    slope = math.atan2((h_top1 - h_top0) / 2, L)
+    hw = pitch / 2 * (depth + clearance) / depth
+
+    def h_at(px, py):
+        u = px if axis == "x" else py
+        return h_top0 + (h_top1 - h_top0) * (u + L / 2) / L
+
+    def xy(t, g):  # (along teeth axis, along groove) -> (x, y)
+        return (t, g) if teeth_axis == "x" else (g, t)
+
     for i in range(1, n + 1):
-        x = x0 + i * pitch - pitch / 2
-        if not (x0 + 0.5 < x < x1 - 0.5):
+        t = x0 + i * pitch - pitch / 2
+        if not (x0 + 0.5 < t < x1 - 0.5):
             continue
-        h = h_top0 + (h_top1 - h_top0) * (x + L / 2) / L
         for f in faces:
             sgn = 1 if f == "top" else -1
-            z = sgn * h / 2
-            tri = [(x - pitch / 2, z + sgn * 0.01), (x + pitch / 2, z + sgn * 0.01), (x, z - sgn * depth)]
-            if axis == "x":
-                g = cq.Workplane("XZ").polyline(tri).close().extrude(W / 2 + 2, both=True)
-                g = g.rotate((x, 0, z), (x, 1, z), -sgn * math.degrees(slope))
-            else:
-                tri = [(p[0], p[1]) for p in tri]
-                g = cq.Workplane("YZ").polyline(tri).close().extrude(W / 2 + 2, both=True)
-                g = g.rotate((0, x, z), (1, x, z), sgn * math.degrees(slope))
-            body = body.cut(g)
+            wires = []
+            for g in (-ext_g / 2 - 2, ext_g / 2 + 2):
+                pts = []
+                for dt, off in ((-hw, clearance), (hw, clearance), (0.0, -depth)):
+                    px, py = xy(t + dt, g)
+                    pts.append(cq.Vector(px, py, sgn * (h_at(px, py) / 2 + off)))
+                wires.append(cq.Wire.makePolygon(pts, close=True))
+            body = body.cut(wp(cq.Solid.makeLoft(wires, True)))
     return body
 
 
 def interbody_cage(kind, L, W, h_front, h_back, lord_axis="x", windows=(), side_windows=(), tooth_pitch=1.5,
-                   tooth_depth=0.6, inserter_d=0.0, inserter_side="-x", chamfer=0.5, **kw):
+                   tooth_depth=0.6, inserter_d=0.0, inserter_side="-x", chamfer=0.5, teeth_axis=None, **kw):
     """Interbody cage envelope. kind: rounded-rect | bullet | d-shape | kidney | banana. Heights h_front/h_back are at
     -L/2 and +L/2 along lord_axis. windows: list of (cx, cy, lx, ly, r) vertical through-openings; side_windows:
-    list of (axis 'x'|'y', c_along, lz, l_along, r) horizontal openings through the side walls."""
+    list of (axis 'x'|'y', c_along, lz, l_along, r) horizontal openings through the side walls. The lordosis span
+    is the body's own extent along lord_axis (for a banana that is its full curved depth, not the band width), and
+    the teeth step along teeth_axis (default lord_axis)."""
     H = max(h_front, h_back) + 2
     if kind == "banana":
         body = banana_solid(L, W, H, radius=kw.get("radius"))
@@ -228,8 +244,9 @@ def interbody_cage(kind, L, W, h_front, h_back, lord_axis="x", windows=(), side_
         body = body.translate((-(bb.xmin + bb.xmax) / 2, -(bb.ymin + bb.ymax) / 2, 0))
     else:
         body = outline_solid(kind, L, W, H, **kw)
-    span = L if lord_axis == "x" else W
-    other = W if lord_axis == "x" else L
+    bb = body.val().BoundingBox()
+    span = bb.xlen if lord_axis == "x" else bb.ylen
+    other = bb.ylen if lord_axis == "x" else bb.xlen
     body = body.intersect(wedge_profile_solid(span, other, h_front, h_back, axis=lord_axis))
     for (cx, cy, lx, ly, r) in windows:
         cut = cq.Workplane("XY").box(lx, ly, H + 4).edges("|Z").fillet(min(r, min(lx, ly) / 2 - 0.01)).translate((cx, cy, 0))
@@ -240,7 +257,8 @@ def interbody_cage(kind, L, W, h_front, h_back, lord_axis="x", windows=(), side_
         else:
             cut = cq.Workplane("YZ").rect(la, lz).extrude(span + 10, both=True).edges("|X").fillet(min(r, min(la, lz) / 2 - 0.01)).translate((0, c, 0))
         body = body.cut(cut)
-    body = add_teeth(body, span, other, h_front, h_back, tooth_pitch, tooth_depth, axis=lord_axis)
+    body = add_teeth(body, span, other, h_front, h_back, tooth_pitch, tooth_depth, axis=lord_axis,
+                     teeth_axis=teeth_axis)
     if inserter_d:
         if inserter_side in ("-x", "+x"):
             sgn = -1 if inserter_side == "-x" else 1
@@ -269,8 +287,10 @@ def tibial_baseplate(ML, AP, t_plate, keel_d=0.0, keel_len=0.0, wing_span=0.0, w
     plate = cq.Workplane("XY").polyline(pts).close().extrude(-t_plate)
     if rim_h > 0:
         rim = cq.Workplane("XY").polyline(pts).close().extrude(rim_h)
-        inner = [(x * (1 - 2 * rim_w / ML), y * (1 - 2 * rim_w / AP)) for x, y in pts]
-        rim = rim.cut(cq.Workplane("XY").polyline(inner).close().extrude(rim_h + 1))
+        # the rim's inner edge is the outline offset inward by rim_w, so the wall is rim_w thick all round
+        # (including along the PCL notch, where scaling toward the center would leave a sliver)
+        rim = rim.cut(cq.Workplane("XY").polyline(pts).close().offset2D(-rim_w, kind="intersection")
+                      .extrude(rim_h + 1).translate((0, 0, -0.5)))
         plate = plate.union(rim)
     if keel_d and keel_len:
         keel = cq.Solid.makeCone(keel_d / 2, keel_d * 0.32, keel_len, cq.Vector(0, AP * 0.05, -t_plate), cq.Vector(0, 0, -1))
@@ -293,17 +313,14 @@ def triangle_rod(side, length, cannula_d=0.0, tip_len=None, windows=0, window_le
     pts = [(-side / 2, -h / 3), (side / 2, -h / 3), (0, 2 * h / 3)]
     rod = cq.Workplane("XY").polyline(pts).close().extrude(length).edges("|Z").fillet(side * 0.08)
     tip_len = tip_len if tip_len is not None else side * 0.9
-    # taper the tip with three planes
-    for k in range(3):
-        ang = 90 + 120 * k
-        n = np.array([math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0.0])
-        apothem = h / 3
-        cut = (cq.Workplane("XY").box(side * 3, side * 3, tip_len * 2.2).translate((0, 0, 0))
-               .translate(tuple(n * (apothem + side * 1.5))))
-        cut = cut.rotate((float(n[0] * apothem), float(n[1] * apothem), tip_len),
-                         (float(n[0] * apothem - n[1]), float(n[1] * apothem + n[0]), tip_len),
-                         -math.degrees(math.atan2(apothem * 0.75, tip_len)))
-        rod = rod.cut(cut.translate((0, 0, -tip_len * 1.1)))
+    # taper the tip: keep only what lies inside a loft from the triangle scaled to 30 % at z = 0 (centroid on the
+    # axis) to the full triangle at z = tip_len, so each flat face slopes in over tip_len
+    k = 0.30
+    small = cq.Wire.makePolygon([cq.Vector(x * k, y * k, 0) for x, y in pts], close=True)
+    full = cq.Wire.makePolygon([cq.Vector(x * 1.02, y * 1.02, tip_len) for x, y in pts], close=True)
+    keep = wp(cq.Solid.makeLoft([small, full], True)).union(
+        cq.Workplane("XY").box(side * 3, side * 3, length, centered=(True, True, False)).translate((0, 0, tip_len - 1e-3)))
+    rod = rod.intersect(keep)
     if cannula_d:
         rod = rod.cut(cq.Workplane("XY").circle(cannula_d / 2).extrude(length + 2).translate((0, 0, -1)))
     if windows:
