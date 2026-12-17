@@ -1,0 +1,140 @@
+{
+ "subsystem": "feeders",
+ "fast_track_assumption": {
+  "rows": [
+   "F-POW2CN"
+  ],
+  "cost_expected": 6500,
+  "lead_weeks_expected": 4,
+  "summary": "Two Chinese single-hopper disc feeders (Shenzhen YC-Mech NTO on Alibaba, $3,250 each), 0.5-1 L hoppers, 4 weeks, small_lot fair; a lab-built weighing feeder (BOM H05, about $450 of parts) as the third channel; decision 5: leave room for five, buy two, build one."
+ },
+ "verdict": "partly confirmed",
+ "verdict_why": "The direction holds (bought disc feeders plus lab-built small-lot weighing feeders), but the numbers don't: the NTO listing showed delivery in 10.5 weeks, not 4; duty and freight take two to $8,925 expected; no listing states a hopper volume, heel or rate floor; and with the disc-feeder class's 1 g/min floor, solute masters needing 0.03-2.7 g/min at 6 g/min total can't run on them, so the split flips from buy two, build one to buy one, build four (box coverage 100 % instead of 65 % for buy two, build three, model).",
+ "pick": {
+  "rows": [
+   "F-POW5MIX1",
+   "X-CH5"
+  ],
+  "cost_low": 3722.0,
+  "cost_expected": 8077.5,
+  "cost_high": 22065.0,
+  "lead_weeks_expected": 10.5,
+  "why": "One imported disc feeder carries the first walls and then the Cu base (1.4-5.9 g/min); four lab-built 150 mL weighing feeders (BOM H05's design) carry Monel 400, Al-50Cu, Fe and Cu-30Mn at 0.03-2.7 g/min with an 8 g heel (1.6 % of a 0.5 kg atomizer lot, estimate) that the load cell measures. X-CH5 adds three carrier MFCs, a 5-inlet mixer, I/O and hose. Reaches 100 % of the box (model); five channels working about 12 weeks after the order; the lab-built feeders are built while the import is in transit and are off the first wall's critical path (first_wall_feeder and build_hours_before_first_wall in function_metrics). Cost excludes the five masters' first lots (X-MASTERS5, $3,660.40 expected, BOM P04)."
+ },
+ "runner_up": {
+  "rows": [
+   "F-POW5LAB",
+   "X-CH5"
+  ],
+  "cost_expected": 4065.0,
+  "why": "Build all five: cheapest per channel ($813) and no import, but a second groove size for the Cu base, about 3 weeks more to five channels, and the first wall on a lab-built feeder (the fast track's lab-built CuDED-1: 28.5 weeks, risk 0.46). If money matters less than risk: Powder Motion Labs X3W + 4 X3E (F-POW5PML), quote only, about $58,000 with X-CH5 (estimate)."
+ },
+ "delta_vs_fast_track_expected_usd": 1577.5,
+ "delta_note": "Against the fast track's F-POW2CN ($6,500). Against the audited BOM (H03 + H05 + H04 + H06 + G03, which already held one lab-built feeder) the feeder lines change by +$1,127.50 expected; the P04 change for the masters adds $3,360.40 more.",
+ "replaces_fast_track_rows": {
+  "F-POW2CN": "F-POW5MIX1",
+  "F-POW2LAB": "F-POW5MIX1"
+ },
+ "adds_rows": [
+  "X-CH5",
+  "X-MASTERS5"
+ ],
+ "bom_changes": [
+  {
+   "line": "H03",
+   "action": "replace",
+   "subsystem": "Head and powder",
+   "change": "2 imported disc feeders become 1 (Cu base and first walls), with duty (25 %, as BOM L02) and freight ($400) carried in the line",
+   "old": "2 x Shenzhen YC-Mech NTO at $3,250 = $6,500 (low $1,000, high $24,000)",
+   "new": "1 x NTO-class disc feeder: $3,250 x 1.25 + $400 = $4,462.50 (low $2,000 duty paid, high $7,800 x 1.5 + $800 = $12,500)",
+   "source": "audit's Alibaba listing (2026-12-16); Made-in-China Nistar Pem01 $7,800 (2026-12-17); duty and freight estimate",
+   "new_ext_low_usd": 2000.0,
+   "new_ext_price_usd": 4462.5,
+   "new_ext_high_usd": 12500.0
+  },
+  {
+   "line": "H05",
+   "action": "replace",
+   "subsystem": "Head and powder",
+   "change": "1 lab-built small-lot weighing feeder becomes 4 of the same design (Monel 400, Al-50Cu, Fe, Cu-30Mn)",
+   "old": "1 x $450 (low $300, high $800)",
+   "new": "4 x $450 = $1,800 (low $1,200, high $3,200)",
+   "source": "bought parts read live 2026-12-17 ($111.52 a unit: SparkFun, Adafruit, Pololu); machined parts estimate",
+   "new_ext_low_usd": 1200.0,
+   "new_ext_price_usd": 1800.0,
+   "new_ext_high_usd": 3200.0
+  },
+  {
+   "line": "H04",
+   "action": "replace",
+   "subsystem": "Head and powder",
+   "change": "add a 5-inlet Y-mixer ahead of the 1-to-4 splitter",
+   "old": "$200 (low $100, high $400)",
+   "new": "$500 (low $250, high $1,000)",
+   "source": "estimate (no splitter or mixer listing found on Made-in-China)",
+   "new_ext_low_usd": 250.0,
+   "new_ext_price_usd": 500.0,
+   "new_ext_high_usd": 1000.0
+  },
+  {
+   "line": "G03",
+   "action": "replace",
+   "subsystem": "Gas",
+   "change": "2 carrier MFCs become 5 (one per feeder) plus the shield MFC",
+   "old": "Alicat BASIS 2 x $405 + $461 = $1,271 (low $222, high $5,883)",
+   "new": "Alicat BASIS 5 x $405 + $461 = $2,486 (low $444, high $10,998)",
+   "source": "https://store.alicat.com/products/basis.js (read 2026-12-17 04:18 UTC); low and high scaled from the audit",
+   "new_ext_low_usd": 444.0,
+   "new_ext_price_usd": 2486.0,
+   "new_ext_high_usd": 10998.0
+  },
+  {
+   "line": "H06",
+   "action": "replace",
+   "subsystem": "Head and powder",
+   "change": "hose, push-in fittings and bulkheads for five feeder lines",
+   "old": "$120 (low $80, high $250)",
+   "new": "$220 (low $130, high $500)",
+   "source": "estimate",
+   "new_ext_low_usd": 130.0,
+   "new_ext_price_usd": 220.0,
+   "new_ext_high_usd": 500.0
+  },
+  {
+   "line": "new-X-CH5",
+   "action": "add",
+   "subsystem": "Controls",
+   "change": "I/O for feeder channels 3-5: USB hub and cabling for the lab-built feeders' stepper controllers and load cells, and 0-10 V converters for three more MFCs",
+   "old": "none",
+   "new": "$200 (low $100, high $400)",
+   "source": "estimate",
+   "new_ext_low_usd": 100.0,
+   "new_ext_price_usd": 200.0,
+   "new_ext_high_usd": 400.0
+  },
+  {
+   "line": "P04",
+   "action": "replace",
+   "subsystem": "First month",
+   "change": "elemental Cu, Ni, Al, Fe, Mn powders become the five masters' first lots: Cu 5 kg, Monel 400 10 kg and Fe 2 kg bought; Al-50Cu and Cu-30Mn from one atomizer run each",
+   "old": "$300 (low $150, high $600)",
+   "new": "$3,660.40 (low $974, high $4,730.25)",
+   "source": "feedstocks.csv (AEE CU-115-S, Made-in-China Monel 400 and Fe, MSE Fe, read 2026-12-17); atomizer runs estimate",
+   "new_ext_low_usd": 974.0,
+   "new_ext_price_usd": 3660.4,
+   "new_ext_high_usd": 4730.25
+  }
+ ],
+ "open_questions": [
+  "Sterling: buy one disc feeder and build four, or buy two and build three (redundancy for the first walls, but Monel's 0.5-11 wt% Ni out of reach, 65 % of the box)?",
+  "Sterling: are lab-built feeders acceptable on the solute channels from the first campaign?",
+  "Sterling: blend Fe 1:9 into Cu powder to lift its channel's rate tenfold, or keep pure Fe on a low-floor feeder?",
+  "For the NTO seller (a person asks; nobody was contacted): hopper volume, heel or minimum fill, smallest disc and its rate floor, 0-10 V input, freight to Provo.",
+  "For the Monel 400 seller: gas atomized or not, and which size cut (45-150 um wanted).",
+  "EHS: Al-50Cu and Mn-bearing powders are combustible metal dust (NFPA 484) and Monel is a Ni powder; five hoppers mean more powder loading.",
+  "CAD: room for one disc feeder and four small feeders within about 1.5 m of the head, hoses without sag.",
+  "Controls: four USB or serial stepper controllers and four load-cell channels on the LinuxCNC PC.",
+  "Atmosphere: five carrier flows of 1-3 L/min each join the chamber's argon budget (estimate).",
+  "Lead: pareto.py's POWDER_FEEDS needs the new feed ids; its lab-built-feeder penalty and build hours are first-wall effects, which F-POW5MIX1 keeps off the first wall."
+ ]
+}
