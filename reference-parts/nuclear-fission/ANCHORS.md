@@ -143,8 +143,10 @@ gone. The [Krško fire-pump impeller](siemens-am-fire-pump-impeller-krsko/RECONS
 since 1981 whose maker was "no longer in business", and it has run since 2017. ČEZ printed 4,159 plastic and metal
 parts for its two nuclear plants in its program's first year
 ([ČEZ, Feb. 2023](https://www.cez.cz/en/media/press-releases/cez-uses-modern-3d-technologies-including-metal-3d-printing-in-nuclear-and-hydroelectric-power-plants)).
-KHNP's printed fan impeller ran 18 months at Saeul 1 without defects. The rest are in the catalog's `plant-spare`
-and `plant-pump-valve` systems.
+KHNP's printed fan impeller ran 18 months at Saeul 1 without defects. In the US, ORNL printed 316L lock-ring
+preforms for a non-safety pump motor at Surry, and the material was accepted to ASTM A276 (2026; see
+[its row](ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/RECONSTRUCTION.md)). The rest are in the catalog's
+`plant-spare` and `plant-pump-valve` systems.
 
 **Customers.** Utilities, through their parts suppliers and dedicating entities. There are 417 operating reactors
 worldwide ([IAEA RDS-2, 2025](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf)). The 94 in the US
