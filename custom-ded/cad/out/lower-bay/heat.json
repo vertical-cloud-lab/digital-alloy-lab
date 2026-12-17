@@ -1,0 +1,92 @@
+{
+ "room_C": 26.0,
+ "k_W_m2K": 5.5,
+ "A_eff_bay_m2": 2.39,
+ "A_eff_cab_m2": 0.78,
+ "P_cab_W": [
+  71,
+  149
+ ],
+ "P_bay_W": [
+  281,
+  479
+ ],
+ "T_bay_C": [
+  47.3,
+  62.4
+ ],
+ "T_cab_C": [
+  63.9,
+  97.1
+ ],
+ "fan_m3h_for_dT": {
+  "dT_K": 6.0,
+  "m3h": 238
+ },
+ "T_cab_with_fan_C": 66.7,
+ "losses": [
+  [
+   "cabinet",
+   "24 V supply (120 W out typical, 240 W max, 90 % efficient)",
+   13,
+   27,
+   "estimate (Mean Well NDR-240-24 class efficiency)"
+  ],
+  [
+   "cabinet",
+   "48 V drive supply (120 W out typical, 350 W max, 89 % efficient)",
+   15,
+   43,
+   "estimate (Mean Well LRS-350-48 class efficiency)"
+  ],
+  [
+   "cabinet",
+   "three closed-loop stepper drives",
+   15,
+   30,
+   "estimate"
+  ],
+  [
+   "cabinet",
+   "mini PC and Mesa cards",
+   15,
+   25,
+   "estimate"
+  ],
+  [
+   "cabinet",
+   "contactor and relay coils, safety relays",
+   8,
+   12,
+   "estimate"
+  ],
+  [
+   "cabinet",
+   "breakers, terminals and wiring at load",
+   5,
+   12,
+   "estimate"
+  ],
+  [
+   "bay",
+   "pump motor, 1/3 hp (300 W in, about 55 % efficient)",
+   135,
+   180,
+   "estimate (power_budget.py: 300 W typical, 400 W max input)"
+  ],
+  [
+   "bay",
+   "buck-boost transformer (losses about 3 % of the load it boosts, 0.5 kVA class)",
+   15,
+   30,
+   "estimate"
+  ],
+  [
+   "bay",
+   "laser, heat to air (fans and electronics)",
+   60,
+   120,
+   "estimate: at 4.0 kW in, 1.0 kW out and over 3.0 kW to water (https://RuStan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf, tables 5 and 6) little is left for the air"
+  ]
+ ]
+}
