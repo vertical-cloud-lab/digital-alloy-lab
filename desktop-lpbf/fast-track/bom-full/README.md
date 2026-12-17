@@ -1,19 +1,19 @@
 # FT-1's full bill of materials, down to the screw
 
-**FT-1, with all three of its beds: 417 unique orderable parts, 1,910 pieces (2,209 with spares) and 59 parts bought by length. They cost $68,500 if the lab makes the made parts (the shop route, as parts.csv prices it), or $61,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.**
+**FT-1, with all three of its beds: 417 unique orderable parts, 1,914 pieces (2,213 with spares) and 59 parts bought by length. They cost $68,500 if the lab makes the made parts (the shop route, as parts.csv prices it), or $61,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.**
 
 | | FT-1 | FT-0 | FT-1V |
 |---|---|---|---|
 | unique orderable parts | 417 | 355 | 407 |
-| pieces (parts sold by the piece, pair or set) | 1,910 | 1,755 | 1,893 |
-| pieces with spares | 2,209 | 2,012 | 2,188 |
+| pieces (parts sold by the piece, pair or set) | 1,914 | 1,759 | 1,897 |
+| pieces with spares | 2,213 | 2,016 | 2,192 |
 | parts bought by length (extrusion, tube, wire, stock) | 59 | 51 | 58 |
 | services and charges (shop time, outside EDM, 80/20 cuts and taps) | 7 | 5 | 5 |
-| **cost, shop route** | **$68,334** | $53,468 | $75,039 |
-| cost, outside route | $61,730 | $49,894 | $69,417 |
+| **cost, shop route** | **$68,334** | $53,473 | $75,038 |
+| cost, outside route | $61,729 | $49,899 | $69,416 |
 | parts.csv, low-high | $48,305-$77,851 | $34,814-$57,538 | $54,630-$82,069 |
 
-On the outside route FT-1 has 440 unique parts and 1,951 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
+On the outside route FT-1 has 440 unique parts and 1,955 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
 
 Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), on the model as of this branch's base (`claude/desktop-lpbf-fast-track`, 2026-12-16).
 
@@ -50,18 +50,18 @@ Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-
 1. **The model, in every state.** `collect.py` builds the fast-track CadQuery model (`cad/ft_model.py`) as S1, S2, FT-0, FT-1 with each of its three beds (T3, Ø40, Ø25) and FT-1V, and records every part (754 distinct names), every solid's oriented box, the cable table (`cad/ft_electrical.py`) and fab/parts.py's 79 made pieces with their hole tables. `sizes.py` sizes the solids of the rest.
 2. **Configurations.** `model.py`: FT-1 is S1 + S2 + FT-1 with all three beds (FT-1 orders all three, as parts.csv does: 15 heaters); FT-0 is S1 + S2 + FT-0; FT-1V is S1 + FT-1V plus S2's beam dump. A part in several builds counts once, at its largest count. FT-1 doesn't order FT-0's own parts (its flowmeter regulator, H2's LRS-350 supply, the spreader bar), matching parts.csv's FT1 column.
 3. **Lines.** Seven areas (frame and bench; enclosure and optics; bed and recoater; gas and water; electrical; monitoring and safety; raw stock and services) each wrote `lines/<area>.csv`. A line counts from the model by naming model parts and a count per part (its solids, its summed cut length, or a number read off the part's name), from fab/parts.py's piece table, from the cable table, or is a fixed count with its reasoning. `check.py` checks every line and that **every model part is claimed** by a line: either one that orders it or one that says what it comes with (a supply's case and screws come with the supply; made parts come from stock).
-4. **Merge.** `bom_full.py` merges identical parts across areas by vendor and part number. Of FT-1's 417 parts, 308 are counted from the CAD entirely, 11 partly, and 98 are estimates: safety items, consumables and undrawn hardware, with the reasoning in `count_basis`.
+4. **Merge.** `bom_full.py` merges identical parts across areas by vendor and part number. Of FT-1's 417 parts, 306 are counted from the CAD entirely, 13 partly, and 98 are estimates: safety items, consumables and undrawn hardware, with the reasoning in `count_basis`.
 5. **Spares and packs.** Small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors) gets 10 % spares, at least 2. Packs are the cheaper of the vendor's two ways to buy (each or bag, length or spool) that covers the quantity and the spares.
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 395 vendor pages read through the lab Pi's browser on 2026-12-16 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 468 vendor pages read through the lab Pi's browser on 2026-12-16 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
-| boltdepot.com | 111 | 68 |
+| boltdepot.com | 174 | 88 |
 | mscdirect.com | 82 | 0 |
-| automationdirect.com | 39 | 0 |
+| automationdirect.com | 48 | 0 |
 | speedymetals.com | 38 | 0 |
 | digikey.com | 29 | 0 |
 | 8020.net | 17 | 0 |
@@ -69,9 +69,9 @@ Part numbers and prices come from the repo first (parts.csv and its notes, `cad/
 | zoro.com | 8 | 0 |
 | idealvac.com | 8 | 0 |
 | brennaninc.com | 7 | 0 |
+|  | 6 | 0 |
 | swagelok.com | 5 | 0 |
 | uline.com | 5 | 0 |
-|  | 5 | 0 |
 | machinevisiondirect.com | 3 | 0 |
 | trcelectronics.com | 3 | 0 |
 | idec.com | 3 | 0 |
@@ -104,13 +104,13 @@ Every parts.csv row with a quantity maps to the BOM lines that replace it ([`rec
 
 | | parts.csv FT-1 | BOM FT-1, shop route | BOM FT-1, outside route |
 |---|---|---|---|
-| total | $48,305-$77,851 | $68,334 | $61,730 |
+| total | $48,305-$77,851 | $68,334 | $61,729 |
 
 Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 | id | parts.csv item | parts.csv | BOM | BOM - midpoint |
 |---|---|---|---|---|
-| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | $350-$600 | $2,177 | +$1,702 |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | $350-$600 | $2,176 | +$1,701 |
 | S20 | Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA | $0.00-$3,190 | $3,190 | +$1,595 |
 | P1 | Inert glovebox for powder loading (if the lab has none free) | $0.00-$2,730 | $2,730 | +$1,365 |
 | L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) and the sca | $1,000-$2,500 | $550 | -$1,200 |
@@ -129,5 +129,5 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 ## Holes and fasteners
 
-[`holes.md`](holes.md) has both checks. In the assembled FT-1 model (`holes.py`): 1,090 holes, of which 275 hold a fastener, 215 hold another part (a heater, a thermocouple, a tube) and 600 are empty (183 of them in our made parts); 343 fasteners, of which 218 sit in a hole, 55 in a T-slot and 70 in no hole. Against the made pieces' hole tables (`lines/*-holes.csv`): 245 hole and fastener groups, of which 44 don't match.
+[`holes.md`](holes.md) has both checks. In the assembled FT-1 model (`holes.py`): 1,090 holes, of which 275 hold a fastener, 215 hold another part (a heater, a thermocouple, a tube) and 600 are empty (183 of them in our made parts); 343 fasteners, of which 218 sit in a hole, 55 in a T-slot and 70 in no hole. Against the made pieces' hole tables (`lines/*-holes.csv`): 245 hole and fastener groups, of which 43 don't match.
 

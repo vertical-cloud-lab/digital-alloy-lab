@@ -85,7 +85,7 @@ Mostly holes that are drilled at assembly and not drawn (the bench top, the cabi
 
 ## Semantic check, fab hole tables against the BOM
 
-245 hole groups and fastener groups checked; 44 didn't match.
+245 hole groups and fastener groups checked; 43 didn't match.
 
 | area | piece | hole | size | n | status | callout | note |
 |---|---|---|---|---|---|---|---|
@@ -131,6 +131,5 @@ Mostly holes that are drilled at assembly and not drawn (the bench top, the cabi
 | gas-water | Justrite 35306 stand's panel (bought) | - | - | ? | no fastener | Harris 9103308 header bracket bolted to the stand's panel | 'bracket bolted to the stand's panel' (JOINTS): the bolts aren't drawn or ordered; assumed to come with the bracket, check |
 | gas-water | EKSMA 990-0820 beam dump (bought) | - | M8 x 1.25 | 2 | fastener with no hole | banjo bolts M8 x 1.25 x 20 (Stafford M8x1.25-SBBP) with the Parker 34982-8-4 banjos, 3 copper washers and a spacer each | into the dump's own M8 x 1.25 water ports, the maker's thread (not drawn as a hole): fine |
 | monitoring-safety | MK-22a | A | 6.1 | 4 | no fastener | 6.10 plain through - 30 mm cage rods (6 mm), bonded or held by M3 set screws from the edge | empty in the model: since #407 the ER2 rods stand on the CCM1-P01 cube, and the cube sits flush on MK-22a's -x face with nothing drawn joining the two (no rods in these holes, no SM1 coupler, no set screws; the M3 set-screw holes from the edge are not tabled). The cube-to-plate joint needs a decision |
-| monitoring-safety | MK-22a | B | M4 | 4 | count differs | 4.5 through, c'bore 8.0 x 4.5 (M4 SHCS) - to the mirror block's back face: PATTERN EST. (the block was drawn from listing photos) | 4 c'bores, 2 screws: the model stands MK-22a 17 mm off the mirror block on 2 standoffs in its upper M4 holes (#363's merge); the lower 2 are empty. The block's pattern is estimated (PATTERN EST.) |
 | monitoring-safety | MK-22 (standoffs) | - | M4 | 2 | fastener with no hole | Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror block's back face (est.; MON4) | their M4 ends go into the input mirror block's back face (a laser-optics vendor part drawn from listing photos): the block's holes are estimated, not tabled; measure the block first |
 

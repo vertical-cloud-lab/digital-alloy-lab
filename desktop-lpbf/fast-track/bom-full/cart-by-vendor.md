@@ -6,7 +6,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|
 | BYU shop | 2 | $12,379 |
 | Zaber | 3 | $6,141 |
-| McMaster-Carr | 22 | $5,199 |
+| McMaster-Carr | 21 | $5,190 |
 | Thorlabs | 24 | $5,143 |
 | Pico Technology | 1 | $2,999 |
 | Cleatech | 1 | $2,730 |
@@ -14,7 +14,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Uline | 14 | $1,951 |
 | AutomationDirect | 18 | $1,925 |
 | Digi-Key | 21 | $1,859 |
-| (vendor not chosen) | 84 | $1,782 |
+| (vendor not chosen) | 84 | $1,787 |
 | 80/20 Inc. | 17 | $1,596 |
 | eBay (Leander TX) | 1 | $1,286 |
 | JMAC Supply | 2 | $1,224 |
@@ -51,7 +51,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | SendCutSend | 10 | $180 |
 | Machine Vision Direct | 1 | $164 |
 | Baker's Gas & Welding (Harris) | 1 | $149 |
-| Bolt Depot | 57 | $132 |
+| Bolt Depot | 58 | $136 |
 | Gems Sensors | 1 | $120 |
 | CanaKit | 1 | $110 |
 | DENIOS | 1 | $107 |
@@ -104,7 +104,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | X-LSM150B-E03 | Zaber X-LSM150B-E03 linear stage, 152.4 mm travel, integrated controller, 104 mm/s, 25 N (recoater, box) | 1 x 1 each | $3,004 | $3,004 |  | B0227 | [link](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) |
 | X-VSR20A-E01 | Zaber X-VSR20A-E01 vertical lift stage, 20 mm travel, 100 N (the piston drive, under the floor) | 1 x 1 each | $3,025 | $3,025 |  | B0176 | [link](https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01) |
 
-## McMaster-Carr: $5,199
+## McMaster-Carr: $5,190
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -124,12 +124,11 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 9179K14 | HEPA element, 0.3 um 99.97 %, 2-11/16 in. high, for the 5169K72 (McMaster 9179K14) | 1 x 1 each | $48.73 | $48.73 |  | B0266 | [link](https://www.mcmaster.com/9179K14/) |
 | 92290A113 | Socket head screw, M3 x 0.5 x 8 mm, 316 stainless, fully threaded (X-LSM base to the deck; stage shield foot; Ø25 sleeve flange) | 1 x 50 each | $14.30 | $14.30 |  | B0456 | [link](https://www.mcmaster.com/92290A113/) |
 | 92290A115 | Socket head screw, M3 x 0.5 x 10 mm, 316 stainless, fully threaded (arm to the carriage bracket) | 1 x 50 each | $14.84 | $14.84 |  | B0457 | [link](https://www.mcmaster.com/92290A115/) |
-| 92290A124 | Socket head screw, M3 x 0.5 x 25 mm, 316 stainless, partially threaded (T3 substrate, from below through the heater plate) | 1 x 50 each | $19.97 | $19.97 |  | B0192 | [link](https://www.mcmaster.com/92290A124/) |
+| 92290A124 | Socket head screw, M3 x 0.5 x 25 mm, 316 stainless, partially threaded (T3 substrate, from below through the heater plate) | 1 x 50 each | $19.97 | $19.97 |  | B0193 | [link](https://www.mcmaster.com/92290A124/) |
 | 92290A144 | Socket head screw, M4 x 0.7 x 10, 316 stainless, fully threaded: MK-22a into the standoffs | 1 x 50 each | $17.81 | $17.81 |  | B0458 | [link](https://www.mcmaster.com/92290A144/) |
-| 92290A228 | Socket head screw, M5 x 0.8 x 12 mm, 316 stainless (bracket plate up into the riser) | 1 x 25 each | $11.47 | $11.47 |  | B0193 | [link](https://www.mcmaster.com/92290A228/) |
-| 92290A252 | Socket head screw, M5 x 0.8 x 25 mm, 316 stainless (rod gland plate up into the box deck, on bonded seals) | 1 x 25 each | $15.11 | $15.11 |  | B0194 | [link](https://www.mcmaster.com/92290A252/) |
-| 92290A321 | Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts) | 1 x 25 each | $15.30 | $15.30 |  | B0195 | [link](https://www.mcmaster.com/92290A321/) |
-| 92290A334 | Socket head screw, M6 x 1 x 35 mm, 316 stainless, partially threaded (rod-end block to the X-VSR20A platform) | 1 x 10 each | $9.75 | $9.75 |  | B0196 | [link](https://www.mcmaster.com/92290A334/) |
+| 92290A228 | Socket head screw, M5 x 0.8 x 12 mm, 316 stainless (bracket plate up into the riser) | 1 x 25 each | $11.47 | $11.47 |  | B0194 | [link](https://www.mcmaster.com/92290A228/) |
+| 92290A252 | Socket head screw, M5 x 0.8 x 25 mm, 316 stainless (rod gland plate up into the box deck, on bonded seals) | 1 x 25 each | $15.11 | $15.11 |  | B0195 | [link](https://www.mcmaster.com/92290A252/) |
+| 92290A321 | Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts) | 1 x 25 each | $15.30 | $15.30 |  | B0196 | [link](https://www.mcmaster.com/92290A321/) |
 
 ## Thorlabs: $5,143
 
@@ -246,7 +245,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | XE-3450-001 | Labfacility XE-3450-001 self-adhesive silicone patch thermocouple, type K, IEC, 1 m PFA lead | 2 x 1 each | $52.79 | $106 |  | B0462 | [link](https://www.digikey.com/en/products/detail/labfacility-ltd/XE-3450-001/22162132) |
 | Z4035-ND | Safety door switch, direct opening, 2NC/1NO, G1/2 conduit, Omron D4NS-2CF | 2 x 1 each | $96.91 | $194 |  | B0403 | [link](https://www.digikey.com/en/products/detail/omron-automation-and-safety/D4NS-2CF/4077954) |
 
-## (vendor not chosen): $1,782
+## (vendor not chosen): $1,787
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -311,7 +310,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | Purge diffuser, sintered 316 stainless, 1/4 NPT male, low on one box wall | 1 x 1 each | $35.00 | $35.00 |  | B0267 |  |
 |  | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in. | 2 x 1 each | $5.00 | $10.00 |  | B0301 |  |
 |  | Ring terminal, 16-14 AWG, #10 (M5) stud, insulated | 1 x 100 each | $10.00 | $10.00 |  | B0375 |  |
-|  | Round standoff, M4 x 0.7 male-female, 18-8 stainless, 17 mm body, about Ø6: MK-22a off the mirror block | 4 x 1 each | $2.50 | $10.00 |  | B0466 |  |
+|  | Round standoff, M4 x 0.7 male-female, 18-8 stainless, 17 mm body, about Ø6: MK-22a off the mirror block | 6 x 1 each | $2.50 | $15.00 |  | B0466 |  |
 |  | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', gv_model JOINTS) | 6 x 1 each | $0.30 | $1.80 |  | B0256 |  |
 |  | Set screw M4 x 0.7 x 10 mm, nylon tip, stainless (lens collar onto the lens body) | 4 x 1 each | $1.00 | $4.00 |  | B0077 |  |
 |  | Set screw, M6 x 1.0 x 10, 18-8 stainless, cup point: joins the post's M6 tap to MK-20a's M6 tap | 3 x 1 each | $0.40 | $1.20 |  | B0454 |  |
@@ -652,7 +651,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | 3000540 | Inert-gas cylinder regulator, 0-145 psig delivery, CGA 580 inlet, 3000 psig max inlet, brass (Harris 25GX-145-580) | 1 x 1 each | $149 | $149 |  | B0251 | [link](https://www.bakersgas.com/products/harris-3000540) |
 
-## Bolt Depot: $132
+## Bolt Depot: $136
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -672,11 +671,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 22476 | Socket head cap screw, M3 x 0.5 x 35 mm, 316 stainless (up through the deck and a Macor standoff into the well block) | 10 x 1 each | $0.29 | $2.90 |  | B0184 | [link](https://boltdepot.com/Product-Details?product=22476) |
 | 22491 | Socket head cap screw, M4 x 0.7 x 35 mm, 316 stainless (rod clamp across the rod-end block's slit) | 3 x 1 each | $0.35 | $1.05 |  | B0185 | [link](https://boltdepot.com/Product-Details?product=22491) |
 | 22523 | Socket head cap screw, M6 x 1 x 30 mm, 316 stainless (X-VSR20A base down into the riser) | 6 x 1 each | $0.55 | $3.30 |  | B0187 | [link](https://boltdepot.com/Product-Details?product=22523) |
+| 22525 | Socket head cap screw, M6 x 1.0 x 40 mm, 316 stainless (rod-end block MK-15c to the X-VSR20A platform) | 6 x 1 each | $0.68 | $4.08 |  | B0188 | [link](https://boltdepot.com/Product-Details?product=22525) |
 | 22817 | Socket button head screw, M3 x 0.5 x 6 mm, 316 stainless (hopper end wall to the arm, from inside) | 6 x 1 each | $0.11 | $0.66 |  | B0231 | [link](https://boltdepot.com/Product-Details?product=22817) |
-| 24863 | Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their heater plate) | 7 x 1 each | $0.09 | $0.63 |  | B0188 | [link](https://boltdepot.com/Product-Details?product=24863) |
+| 24863 | Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their heater plate) | 7 x 1 each | $0.09 | $0.63 |  | B0189 | [link](https://boltdepot.com/Product-Details?product=24863) |
 | 24894 | Socket head cap screw, M3 x 0.5 x 14 mm, 316 stainless: MK-11a (slot nozzle) to the well block | 4 x 1 each | $0.12 | $0.48 |  | B0290 | [link](https://boltdepot.com/Product-Details?product=24894) |
 | 2565 | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | 6 x 1 each | $0.18 | $1.08 |  | B0177 | [link](https://boltdepot.com/Product-Details?product=2565) |
-| 25700 | Socket set screw, M3 x 0.5 x 8 mm, dog point, 18-8 stainless (heater plate onto the piston rod's dimple) | 4 x 1 each | $0.11 | $0.44 |  | B0189 | [link](https://boltdepot.com/Product-Details?product=25700) |
+| 25700 | Socket set screw, M3 x 0.5 x 8 mm, dog point, 18-8 stainless (heater plate onto the piston rod's dimple) | 4 x 1 each | $0.11 | $0.44 |  | B0190 | [link](https://boltdepot.com/Product-Details?product=25700) |
 | 391 | 1/2-13 x 1-1/4 in. hex head cap screw, grade 5 steel, zinc plated | 4 x 1 each | $0.73 | $2.92 |  | B0078 | [link](https://boltdepot.com/Product-Details?product=391) |
 | 4396 | #10-24 x 5/8 in. socket button head cap screw, 18-8 stainless | 6 x 1 each | $0.11 | $0.66 |  | B0013 | [link](https://boltdepot.com/Product-Details?product=4396) |
 | 4513 | Flat washer, M3, 18-8 stainless: under the box-side lock nuts | 14 x 1 each | $0.05 | $0.70 |  | B0467 | [link](https://boltdepot.com/Product-Details?product=4513) |
@@ -691,8 +691,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 6363 | Socket head cap screw, M2 x 0.4 x 6 mm, 18-8 stainless: MK-27b (PEEK plate) from below into MK-27a's taps | 4 x 1 each | $0.10 | $0.40 |  | B0291 | [link](https://boltdepot.com/Product-Details?product=6363) |
 | 6367 | Socket head cap screw, M2 x 0.4 x 16 mm, 18-8 stainless: MK-27a and MK-27c through their PEEK base plates into the T3 block | 6 x 1 each | $0.19 | $1.14 |  | B0292 | [link](https://boltdepot.com/Product-Details?product=6367) |
 | 6382 | Socket head cap screw, M3 x 0.5 x 16 mm, 18-8 stainless: MK-11b (exhaust collector) to the well block | 4 x 1 each | $0.06 | $0.24 |  | B0293 | [link](https://boltdepot.com/Product-Details?product=6382) |
-| 6392 | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | 11 x 1 each | $0.08 | $0.88 |  | B0190 | [link](https://boltdepot.com/Product-Details?product=6392) |
-| 6394 | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through the deck) | 14 x 1 each | $0.09 | $1.26 |  | B0191 | [link](https://boltdepot.com/Product-Details?product=6394) |
+| 6392 | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | 11 x 1 each | $0.08 | $0.88 |  | B0191 | [link](https://boltdepot.com/Product-Details?product=6392) |
+| 6394 | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through the deck) | 14 x 1 each | $0.09 | $1.26 |  | B0192 | [link](https://boltdepot.com/Product-Details?product=6394) |
 | 6401 | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless | 12 x 1 each | $0.18 | $2.16 |  | B0097 | [link](https://boltdepot.com/Product-Details?product=6401) |
 | 6402 | Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless | 4 x 1 each | $0.20 | $0.80 |  | B0408 | [link](https://boltdepot.com/Product-Details?product=6402) |
 | 6407 | Socket cap screw M5 x 0.8 x 10 mm, 18-8 stainless | 10 x 1 each | $0.12 | $1.20 |  | B0035 | [link](https://boltdepot.com/Product-Details?product=6407) |
