@@ -99,7 +99,7 @@ If RMS has the LPBF's request (PR 294), these are the changes:
 | What it melts | an aluminum powder bed | copper alloys: a 97 % mirror return off polished copper |
 | Beam steering | a galvo head behind a window in the lid | a fixed head moving in Z; the part moves |
 | Enclosure | a 1.9 mm stainless box with no viewing window; a camera | a 2–3 mm steel chamber whose door is opened every build; a window or a camera; optional glove ports |
-| Fiber | the collimator bolted to the scan head | an armored fiber of 1–2 m running outside the chamber to the head on its roof |
+| Fiber | the collimator bolted to the scan head | an armored cable outside the chamber, from the laser in the frame's lower bay to the head on the roof: 1–2 m of route, but the cable is 10 m in the design (`../design/parts-for-cad.md`, P1) and 15 or 20 m as the RFL-C1000 ships, so the rest is coiled in the frame |
 | Fume | aluminum | nickel-bearing (NIOSH REL 0.015 mg/m³) |
 
 ## 2. What the LSO must review
@@ -114,7 +114,7 @@ ISO 13849-1 (control-system performance levels) are paywalled.
 |---|---|---|---|
 | R1 | **Classification and the hazard evaluation.** Is the machine a Class 1 laser system with an embedded Class 4 laser in operation, and Class 4 whenever a guard is open? Is the lab its "manufacturer" under 21 CFR 1040? FDA's Laser Notice 14 says a laser product built for one-time use by the people who built it is not manufacturing, unless it is made on a continuing basis or used by others. Is it registered as a Class 4 laser? | Class 1 in operation; Class 4 in service; registered with RMS; not a manufactured product while only its builders use it | ANSI Z136.1 via university manuals; 21 CFR 1040.10(b); Laser Notice 14 as quoted in [FDA's 2012 letter to DOE](https://www.energy.gov/sites/default/files/2014/04/f15/FDA_Exemption_DOE_Made_Lasers.pdf) |
 | R2 | **The chamber as a guard.** Can the 2–3 mm steel skins, the door and the roof hold the worst foreseeable exposure: the mirror return off copper, a beam parked on a wall by a fault, and the time before someone notices? For a machine left running unattended, IEC 60825-4 sets the inspection interval at no less than 8 h | The head points down only; thermal switches on any skin the mirror return can reach, wired into the chain, with a warning and a manual reset (an active guard); a guard test to IEC 60825-4 if the LSO wants one | IEC 60825-4:2022 4.3 ([preview](https://cdn.standards.iteh.ai/samples/22956/8708e03156404cdbaa4802f6628708f9/IEC-60825-4-2022.pdf)); ISO 11553-1 |
-| R3 | **The head and the fiber.** Covers on the head held by tools and labeled; the QBH's interlock loop in the chain; the fiber routed in a covered tray from the laser (in its rack) to the roof | as proposed; the fiber route is not drawn yet | 21 CFR 1040.10(f)(1) and (g); the fiber NHZ in `lso-numbers.md` |
+| R3 | **The head and the fiber.** Covers on the head held by tools and labeled; the QBH's interlock loop in the chain; the fiber routed in a covered tray from the laser (in its rack) to the roof | as proposed; the route and the coil of spare cable (8–18 m) are not drawn yet. The coil stays inside the frame, no tighter than the guide's 30 cm working bend radius ([user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf), pp. 13 and 19) | 21 CFR 1040.10(f)(1) and (g); the fiber NHZ in `lso-numbers.md` |
 | R4 | **Seams, gaskets and feedthroughs.** No line of sight out through the door seal, the bellows, cable, gas, water and powder feedthroughs, or the exhaust duct and its HEPA housing, even with a flat mirror held at the opening | labyrinths or covers where needed; checked in the Class 1 measurement (R8) | Class 1 definition; 21 CFR 1040.10(b)(15), under which radiation reflected out by "any single introduced flat surface" counts as access |
 | R5 | **The window, or a camera.** The window offered ([Laservision P5P21](https://lasersafety.com/product/p5p21-window/)) is OD 7+ at 1,075–1,081 nm and OD 6+ at 1,081–1,090 nm: more than the OD 1.7–2.5 needed for diffuse light and pool glints (5.5 if the mirror return can reach it). But neither its maker nor Newport gives a damage threshold or an IEC 60825-4 protective exposure limit, and a window the mirror return can reach sees about 1,700 W/cm² | a camera behind a small rated window, or a window placed outside every specular path, with a steel shutter; ask Laservision for the window's protective exposure limit | `lso-numbers.md`; `../safety/README.md` §1.3 |
 | R6 | **Interlocks and controls.** Two door switches on separate channels, key, E-stop, emission indicator, manual reset, remote interlock. Does the door need guard locking (held shut until emission is off)? The usual test (ISO 14119) is whether the machine takes longer to stop than a person takes to reach the hazard; the laser's own stop time isn't documented. What performance level must the chain reach? | guard-locking door switches, as the safety study and its budget have; the relay is PL e / Category 4, and the chain's level to come from an ISO 13849-1 risk assessment (the study's earlier PL d was set for a robot cell, and CuDED-1 has no robot) | For a Class I product, 21 CFR 1040.10(f)(1), (f)(2) (multiple interlocks or a means to keep a guard in place) and (f)(8) bind; (f)(3)–(f)(7) and (f)(10) bind the Class 4 module and serve as a yardstick; ISO 14119; ISO 13849-1; `../safety/README.md` §1.4 |
@@ -142,7 +142,7 @@ ISO 13849-1 (control-system performance levels) are paywalled.
    channels if the measured stop time allows it?
 6. **Glove ports (R7).** Interlocked port covers, or no glove ports on a laser chamber?
 7. **The fiber (R3).** What protection must the fiber's route outside the chamber have: a covered tray, an armored
-   jacket, or both?
+   jacket, or both? And its coil of spare cable (8–18 m of a 10–20 m cable) inside the frame?
 8. **Service (R9).** Is "guide laser only with the door open" enough that no curtain or barrier is needed? What
    procedure for first light before the Class 1 check?
 9. **Eyewear (R10).** Which filter, rated through 1,090 nm for a 1,080 ± 5 nm laser? Is LG1 acceptable if the unit's
@@ -181,7 +181,7 @@ ISO 13849-1 (control-system performance levels) are paywalled.
 >    the walls are an acceptable backstop;
 > 5. whether the door needs guard locking, and what performance level the interlock chain must meet;
 > 6. whether glove ports are acceptable with interlocked covers;
-> 7. how the fiber's route outside the chamber must be protected;
+> 7. how the fiber's route outside the chamber, and the coil of spare cable in the frame, must be protected;
 > 8. whether "guide laser only with the door open" is enough for service, and how first light should run;
 > 9. which eyewear you require: this laser is 1,080 ± 5 nm, and the powder-bed machine's (OD 7+) is rated only to
 >    1,080 nm;

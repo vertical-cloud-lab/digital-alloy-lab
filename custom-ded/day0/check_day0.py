@@ -5,8 +5,10 @@
    one. A difference means a model, a price or a table changed without a rerun. out/one-line.png needs headless
    Chrome, so it isn't rebuilt: instead the SVG's sha256 must match the one `one_line.py --png` recorded when it
    rendered the PNG (out/one-line.png.svg-sha256).
-2. **Numbers in prose.** Each figure typed by hand in the Facilities message, the README and the questions is found by
-   a pattern and compared with the model, rounded the way the prose rounds it (prices with routes.py's `money`).
+2. **Numbers in prose.** Each figure typed by hand in the Facilities request, the README and the questions is found by
+   a pattern and compared with the model, rounded the way the prose rounds it (prices with routes.py's `money`); the
+   LSO request's headline hazard numbers are compared with lso-numbers.md. Plan costs follow FACILITY's answers:
+   once A9 says 1PA-12 isn't free, the prose must quote the new-circuit costs.
 
 Writes nothing in the repo. Exit 0 if everything matches, 1 if not.
 
@@ -102,6 +104,7 @@ def prose_checks():
     kva = CI.kva_at_most()
     rows = CI.plan_rows()
     by = {(r["plan"], r["b"]): r for r in rows}
+    B0 = CI.applicable()["b"][0]     # where the rest of FT-1 goes: 1PA-12 unless A9 says it isn't free
     heat_lo = sum(h[1] for h in CI.HEAT)
     heat_hi = sum(h[2] for h in CI.HEAT)
     tie_lo, tie_hi = CI.HEAT[-1][1], CI.HEAT[-1][2]
@@ -110,13 +113,26 @@ def prose_checks():
     ray = next(la for la in PB.LASERS if la["key"] == "L1000r")
     bpp, cpp = route_total("b''"), route_total("c''")
     cpp_lead = route("c''")["lead_wk"]
-    shares_1pa12 = [r["lpbf_share"][1] for r in rows if r["b"] == "1PA-12"]
+    shares_1pa12 = [r["lpbf_share"][1] for r in rows if r["b"] == B0]
     shares_all = [r["lpbf_share"][1] for r in rows]
     spaces = [r["spaces"] for r in rows]
     need = CI.NEED
     b3ph_kw = f"{PB.largest_draw(CI.SCEN['b3ph'], 'strict') / 1e3:.1f}"
     saves = {money(by[(p, "new")]["together"][1] - by[(p, "1PA-12")]["together"][1]) for p in ("I", "II", "III", "IV")}
     saves_1pa12 = saves.pop() if len(saves) == 1 else "varies by plan"
+    S = CI.SCEN
+    lasers = {la["key"]: la for la in PB.LASERS}
+    ray, ray15 = lasers["L1000r"], lasers["L1500w"]
+    worst = lambda sk, lk, mode="strict": PB.check(S[sk], lasers[lk], mode)
+    two_pole_for = lambda la: next(b for b in (40, 50, 60) if PB.check(S[f"b{b}"], la, "strict")["fits"])
+    ch = CI.chiller_on_ded_amps()
+    fla_p = PB.fact("xfmr_kva") * 1000 / (3 ** 0.5 * 480)
+    pri_on_sec = PB.fact("xfmr_primary_breaker_amps") * 480 / PB.fact("xfmr_secondary_volts")
+    atom, hx = PB.fact("atomizer_amps"), 10.0      # the heat exchanger's 10 A at 230 V (E1.0, via cb154-facility.md)
+    cpp_hx = (60 - (atom - hx) - 1.25 * hx) / 1.25  # (c'')'s 60 A fuses with the heat exchanger counted continuous
+    v_both = next(v for v in RT.voltage_rows() if "both running" in v["supply"])   # rounded to 0.1 V
+    v_lo, v_hi = RT.sec_231(PB.fact("atomizer_amps") + RT.load("c60p60", RT.LASER_1KW))   # unrounded, for the tap
+    tap = 0.975                                    # a tap that lowers the secondary 2.5 %
 
     # (file, pattern with groups, expected strings for the groups, what it is)
     C = [
@@ -135,17 +151,17 @@ def prose_checks():
                                                                           f"{round(both_ch[1] / 1e3):d}"],
          "heat with the DED's own chiller, kW"),
         ("facilities-request.md", r"Plans II–IV \(about (\$[\d,]+)–([\d,]+) for both machines",
-         [money(min(by[(p, "1PA-12")]["together"][1] for p in ("II", "III", "IV"))),
-          money(max(by[(p, "1PA-12")]["together"][1] for p in ("II", "III", "IV")))[1:]],
+         [money(min(by[(p, B0)]["together"][1] for p in ("II", "III", "IV"))),
+          money(max(by[(p, B0)]["together"][1] for p in ("II", "III", "IV")))[1:]],
          "plans II-IV, both machines (PF's $5,000 approval line)"),
-        ("facilities-request.md", r"plan I \(about (\$[\d,]+)\) is at the line", [money(by[("I", "1PA-12")]["together"][1])],
+        ("facilities-request.md", r"plan I \(about (\$[\d,]+)\) is at the line", [money(by[("I", B0)]["together"][1])],
          "plan I, both machines (PF's $5,000 approval line)"),
         ("README.md", r"leave only ([\d.]+) A for the DED", [one(PB.LIM["c40"][0])], "c40 per-phase limit, A"),
-        ("README.md", r"about (\$[\d,]+) with one new breaker space", [money(by[("I", "1PA-12")]["together"][1])],
+        ("README.md", r"about (\$[\d,]+) with one new breaker space", [money(by[("I", B0)]["together"][1])],
          "plan I, both machines"),
-        ("README.md", r"up to about (\$[\d,]+)\s+and five spaces", [money(by[("IV", "1PA-12")]["together"][1])],
+        ("README.md", r"up to about (\$[\d,]+)\s+and five spaces", [money(by[("IV", B0)]["together"][1])],
          "plan IV, both machines"),
-        ("README.md", r"and (\w+) spaces if both are no", ["five" if by[("IV", "1PA-12")]["spaces"] == 5 else "?"],
+        ("README.md", r"and (\w+) spaces if both are no", ["five" if by[("IV", B0)]["spaces"] == 5 else "?"],
          "plan IV new spaces"),
         ("README.md", r"FT-1's share is about (\$[\d,]+)–([\d,]+), or up to (\$[\d,]+) if 1PA-12",
          [money(min(shares_1pa12)), money(max(shares_1pa12))[1:], money(max(shares_all))], "FT-1's share"),
@@ -157,8 +173,37 @@ def prose_checks():
         ("README.md", r"It costs about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\)",
          [money(bpp[1]), money(bpp[0]), money(bpp[2])[1:]], "route b'' cost"),
         ("README.md", r"which draws ([\d.]+) kW\.", [f"{ray['wall'] / 1e3:.1f}"], "Raycus RFL-C1000 wall draw, kW"),
-        ("README.md", r"at 40 A \(b'\), about (\$[\d,]+), or 60 A \(b'60\), about (\$[\d,]+)\.",
-         [money(route_total("b'")[1]), money(route_total("b'60")[1])], "routes b' and b'60"),
+        ("README.md", r"40 A \(b'\) for a JPT- or IPG-class laser, about (\$[\d,]+); 50 A \(b'50\) for the BOM's "
+         r"RFL-C1000, about (\$[\d,]+); or 60 A \(b'60\) for a 1\.5 kW laser, about (\$[\d,]+)\.",
+         [money(route_total("b'")[1]), money(route_total("b'50")[1]), money(route_total("b'60")[1])],
+         "routes b', b'50 and b'60"),
+        ("README.md", r"of (\d+) A with a JPT- or IPG-class laser \((\d+) A with the BOM's Raycus\)",
+         [f"{max(ch['L1000w'], ch['L1000ipg'])}", f"{ch['L1000r']}"], "the DED's circuit with its own chiller"),
+        ("facilities-questions.md", r"(\d+) A with a JPT- or IPG-class laser, (\d+) A with the BOM's Raycus",
+         [f"{max(ch['L1000w'], ch['L1000ipg'])}", f"{ch['L1000r']}"], "the DED's circuit with its own chiller"),
+        ("facilities-request.md", r"two-pole 40 A with a neutral for CuDED-1 \((\d+) A for the laser in our parts list, "
+         r"(\d+) A for a 1\.5 kW one\)", [f"{two_pole_for(ray)}", f"{two_pole_for(ray15)}"],
+         "two-pole circuit for the Raycus and a 1.5 kW laser"),
+        ("facilities-questions.md", r"for about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) with the run into the enclosure",
+         [money(bpp[1]), money(bpp[0]), money(bpp[2])[1:]], "A7: route b'' cost"),
+        ("facilities-questions.md", r"doesn't \(([\d.]+) of (\d+) A on its worst line\)",
+         [one(worst("b3ph", "L1000r")["worst_a"]), f"{worst('b3ph', 'L1000r')['limit_a']:g}"], "A7: Raycus on b''"),
+        ("facilities-questions.md", r"\(([\d.]+) A strict, ([\d.]+) A capped, against (\d+) A\)",
+         [one(worst("b40", "L1000r")["worst_a"]), one(worst("b40", "L1000r", "managed")["worst_a"]),
+          f"{worst('b40', 'L1000r')['limit_a']:g}"], "A10: Raycus on b', strict and capped"),
+        ("facilities-questions.md", r"hold power, about (\d+) W of its", [f"{round(PB.HOLD_W * 1.15, -1):.0f}"],
+         "A10: capped heater, W"),
+        ("facilities-questions.md", r"draws ([\d.]+) A at 480 V", [one(fla_p)], "B1: transformer primary FLA"),
+        ("facilities-questions.md", r"holds the secondary to about (\d+) A in all", [f"{pri_on_sec:.0f}"],
+         "B1: 40 A primary breaker on the secondary"),
+        ("facilities-questions.md", r"takes route \(c''\)'s ([\d.]+) A for the DED down to ([\d.]+) A",
+         [one(PB.LIM["c60p60"][0]), one(cpp_hx)], "B4: c'' with the heat exchanger continuous"),
+        ("facilities-questions.md", r"it can reach (\d+) V\s+with no load", [f"{v_both['v_max']:.0f}"],
+         "231 V secondary, no load"),
+        ("facilities-questions.md", r"dip to about (\d+) V with both machines running", [f"{v_both['v_min']:.0f}"],
+         "231 V secondary, both running"),
+        ("facilities-questions.md", r"bring the top to about (\d+) V but the floor with both running to\s+about (\d+) V",
+         [f"{v_hi * tap:.0f}", f"{v_lo * tap:.0f}"], "231 V secondary on a tap 2.5 % lower"),
         ("README.md", r"\(c'1\), about (\$[\d,]+) plus", [money(route_total("c'1")[1])], "route c'1"),
         ("README.md", r"\(c''\), about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) and (\d+)–(\d+) weeks",
          [money(cpp[1]), money(cpp[0]), money(cpp[2])[1:], f"{cpp_lead[0]:g}", f"{cpp_lead[1]:g}"], "route c''"),
@@ -181,6 +226,39 @@ def prose_checks():
         ("facilities-questions.md", r"([\d.]+)–([\d.]+) kW if the DED has a chiller too",
          [one(both_ch[0] / 1e3), one(both_ch[1] / 1e3)], "heat, both machines, DED chiller"),
     ]
+    hz = {}
+    for line in (HERE / "lso-numbers.md").read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 3:
+            hz[cells[0]] = [c.replace("–", "-") for c in cells[1:3]]
+    row = lambda start: next(v for k, v in hz.items() if k.startswith(start))
+    num = lambda cell: re.sub(r"[^\d.,-]", "", cell).strip("-")
+    lo_hi_int = lambda cell: "-".join(f"{round(float(x))}" for x in num(cell).split("-"))
+    relay_ms = int(re.search(r"(\d+) ms maximum", next(k for k in hz if "safety relay" in k)).group(1))
+    relay_row = row("Energy on a stationary spot before the beam stops: the safety relay")
+    C += [
+        ("lso-request.md", r"Direct beam past the focus:\*\* above the eye MPE for ([\d–]+) m \(([\d–]+) m\)",
+         [num(x) for x in row("NHZ, direct beam past the focus")], "LSO: NHZ, direct beam"),
+        ("lso-request.md", r"Mirror return off flat polished copper:\*\* the same, ([\d–]+) m",
+         [num(row("NHZ, mirror return off flat polished copper")[0])], "LSO: NHZ, mirror return"),
+        ("lso-request.md", r"Glints off the melt pool:\*\* ([\d.–]+) m", [num(row("NHZ, glints off the convex")[0])],
+         "LSO: NHZ, glints"),
+        ("lso-request.md", r"open QBH outside the chamber:\*\* ([\d–]+) m", [num(row("NHZ, a broken fiber")[0])],
+         "LSO: NHZ, broken fiber"),
+        ("lso-request.md", r"Skin, direct beam:\*\* ([\d–]+) m", [lo_hi_int(row("Skin NHZ, direct beam")[0])],
+         "LSO: skin NHZ (whole meters)"),
+        ("lso-request.md", r"OD ≥ ([\d.]+) \(([\d.]+)\) for the full beam",
+         [num(x) for x in row("Eyewear OD, the full beam")], "LSO: eyewear OD"),
+        ("lso-request.md", r"damage scale D (LB\d) \(D (LB\d)\)",
+         [x.split()[-1] for x in row("EN 207 damage scale, the collimated beam")], "LSO: EN 207 scale"),
+        ("lso-request.md", r"about ([\d,]+) W/cm² at 0\.3 m",
+         [f"{round(float(num(row('Irradiance on a window 0.3 m away')[0]).replace(',', '')), -2):,.0f}"],
+         "LSO: window irradiance (to 100 W/cm²)"),
+        ("lso-request.md", r"(\d+) J through the safety relay alone \((\d+) ms at most\)",
+         [f"{round(1000 * relay_ms / 1000)}", f"{relay_ms}"], "LSO: energy through the relay alone, 1 kW (J = W x s)"),
+        ("lso-request.md", r"about (\d+) J\s+\((\d+) J\) with the laser's own interlock-to-off time",
+         [num(x) for x in relay_row], "LSO: energy with the laser's interlock"),
+    ]
     out = []
     for fname, pat, want, what in C:
         text = re.sub(r"\s+", " ", re.sub(r"\n>[ \t]?", "\n", (HERE / fname).read_text()))
@@ -188,7 +266,7 @@ def prose_checks():
         if len(hits) != 1:
             out.append((fname, what, f"pattern found {len(hits)} times", "/".join(want), False))
             continue
-        got = hits[0] if isinstance(hits[0], tuple) else (hits[0],)
+        got = [g.replace("–", "-") for g in (hits[0] if isinstance(hits[0], tuple) else (hits[0],))]
         ok = list(got) == want
         out.append((fname, what, "/".join(got), "/".join(want), ok))
     return out

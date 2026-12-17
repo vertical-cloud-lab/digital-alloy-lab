@@ -6,8 +6,9 @@ For [issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/5
 
 | Route | What Facilities would do | Carries, strict (JPT-class / Raycus-class) | Both at once? | Facilities' cost, low-high (expected) | Lead time | What the DED needs | Limits |
 |---|---|---|---|---|---|---|---|
-| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the enclosure (about 9 m) to an L21-30R at the DED; blank the sink's receptacle so the circuit serves the DED only | 1,200 W / 900 W | yes | $600-3,000 ($1,500) | 0.5-3 weeks | an L21-30P plug and cord; the laser across two phases, the heater across another pair; a 208 to 230 V buck-boost (BOM C08) unless the circuit holds its voltage (A6), as for (b') | if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only |
-| (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED | 1,050 W / 800 W | yes | $1,500-8,500 ($4,500) | 2-8 weeks | a 14-50P cord; a 208 to 230 V buck-boost (BOM C08) unless the panel holds its voltage (A6) | JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 only with the heater managed (31.1 of 32 A) |
+| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the enclosure (about 9 m) to an L21-30R at the DED; blank the sink's receptacle so the circuit serves the DED only | 1,200 W / 900 W | yes | $600-3,000 ($1,500) | 0.5-3 weeks | an L21-30P plug and cord; the laser across two phases, the heater across another pair; a 208 to 230 V buck-boost (BOM C08) unless the circuit holds its voltage (A6), as for (b') | if the circuit is free; JPT or IPG class 1 kW only: not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); a GFCI breaker, if the sink requires one (A7), may trip on the laser's leakage |
+| (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED | 1,050 W / 800 W | yes | $1,500-9,000 ($4,500) | 2-8 weeks | a 14-50P cord; a 208 to 230 V buck-boost (BOM C08) unless the panel holds its voltage (A6) | JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 draws 35.7 of 32 A, so it needs 50 A (b'50), or the heater capped while the laser is on (31.2 of 32 A) if Facilities accepts that (A10) |
+| (b'50) A new 208 V 50 A two-pole circuit (for the BOM's Raycus) | As (b') with a 50 A breaker: #8 copper (75 C terminations; #6 on a long run, for voltage drop), the same disconnect and 50 A receptacle | 1,600 W / 1,200 W | yes | $1,500-9,000 ($4,500) | 2-8 weeks | a 14-50P cord; the buck-boost as for (b') | the BOM's Raycus RFL-C1000 with every load at its maximum (35.7 of 40 A); not a 1.5 kW laser (42.8 of 40 A) |
 | (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | As (b') with a 60 A breaker, #6 copper and a 60 A pin-and-sleeve receptacle (a 50 A one can't go on a 60 A circuit), or the DED hardwired to the disconnect | 2,100 W / 1,600 W | yes | $2,000-10,000 ($5,000) | 2-8 weeks | a hardwired feed or a 60 A pin-and-sleeve plug; the buck-boost as for (b') | 1.5 kW lasers; needs more of panel 1PA's capacity |
 | (c'1) One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | Confirm the receptacle's rating (B3: a 30 A listing on 40 A fuses doesn't meet NEC 210.21(B)(1) for either machine) and that it may serve either machine; label it; nothing installed | 1,750 W / 1,300 W | no: interlocked | $150-1,000 ($600) | 0.5-2 weeks | an IEC 60309 32 A 3P+N+PE (380-415 V) plug and a five-wire cord; a 231 to 120 V control transformer for the feeders | never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs; held to 24 A per phase if the receptacle is listed at 30 A (B3) |
 | (c'2) A double-throw safety switch after the VH362, and a second receptacle | A 60 A 600 V three-pole double-throw switch fed from the VH362, the atomizer's feed re-terminated, and a 63 A (UL 60 A) IEC 60309 receptacle for the DED about 8 m away (it sits behind the 40 A fuses) | 2,300 W / 1,750 W | no: interlocked | $3,500-12,000 ($7,500) | 3-10 weeks | a 63 A IEC 60309 plug and cord | never both at once; both stay plugged in |
@@ -21,7 +22,8 @@ Cost = (material x (1 + markup) + labor + design + permit) x (1 + contingency), 
 | Route | Material | Labor, hours | Labor | Design | Permit | Total, low / expected / high |
 |---|---|---|---|---|---|---|
 | (b'') | $484 | 6.4 | $642 | $136 | $125 | $590 / $1,678 / $3,248 |
-| (b') | $1,308 | 15.7 | $1,575 | $543 | $125 | $1,559 / $4,308 / $8,491 |
+| (b') | $1,308 | 15.7 | $1,575 | $543 | $125 | $1,559 / $4,308 / $9,059 |
+| (b'50) | $1,320 | 15.7 | $1,575 | $543 | $125 | $1,559 / $4,325 / $9,093 |
 | (b'60) | $1,862 | 16.4 | $1,643 | $543 | $125 | $2,014 / $5,119 / $9,820 |
 | (c'1) | $125 | 2.5 | $250 | $136 | $0 | $161 / $609 / $1,180 |
 | (c'2) | $3,347 | 11.7 | $1,174 | $1,289 | $125 | $3,736 / $7,403 / $11,795 |
@@ -49,6 +51,16 @@ Line items, at the expected run lengths (the low total takes the low prices at t
 | (b') | labels and an updated panel directory | 1 lot | $50 | $200 | `estimate` |
 | (b') | design, at $135.68/h | 0-8 h | $0 | $1,085 | `cub estimate` |
 | (b') | permit and inspection | 1 | $0 | $250 | `provo estimate` |
+| (b'50) | 2-pole 50 A breaker to match panel 1PA: the same families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP 429) on 2026-12-17, so this is an estimate | 1 each | $30 | $300 | `br240 qob240 dk estimate` |
+| (b'50) | #8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %) | 270.7 ft | $165 | $230 | `nedes23 thhn8` |
+| (b'50) | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 90.2 ft | $35 | $52 | `thhn10 nedes23` |
+| (b'50) | 3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings) | 90.2 ft | $98 | $168 | `emt34 nedes23` |
+| (b'50) | boxes, connectors, straps, a pull box | 1 lot | $60 | $200 | `estimate` |
+| (b'50) | 60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key) | 1 each | $353 | $484 | `du222rb dg222ugb dk` |
+| (b'50) | NEMA 14-50R or 6-50R and its box (box estimate) | 1 each | $65 | $150 | `hbl9367 estimate` |
+| (b'50) | labels and an updated panel directory | 1 lot | $50 | $200 | `estimate` |
+| (b'50) | design, at $135.68/h | 0-8 h | $0 | $1,085 | `cub estimate` |
+| (b'50) | permit and inspection | 1 | $0 | $250 | `provo estimate` |
 | (b'60) | 2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; NEDES's material $185; the range is an estimate, up to a high-interrupting version) | 1 each | $60 | $300 | `nedes23 dk estimate` |
 | (b'60) | #6 THHN copper (estimate: about 1.6x #8) | 270.7 ft | $271 | $392 | `estimate` |
 | (b'60) | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 90.2 ft | $35 | $52 | `thhn10 nedes23` |
@@ -118,6 +130,14 @@ Labor hours, at the expected run lengths:
 | (b') | disc | 1 each | 0.8 | 1.5 | `nedes23 estimate` |
 | (b') | rcpt | 1 each | 0.5 | 1.0 | `estimate` |
 | (b') | test | 1 job | 1.0 | 3.0 | `estimate` |
+| (b'50) | mobilize | 1 job | 2.0 | 4.0 | `estimate` |
+| (b'50) | emt34 | 90.2 ft | 4.5 | 5.9 | `neca nedes23 ecm` |
+| (b'50) | wire8 | 270.7 ft per conductor | 2.4 | 2.7 | `nedes23b nedes23` |
+| (b'50) | wire10 | 90.2 ft per conductor | 0.7 | 0.7 | `nedes23` |
+| (b'50) | brk2p | 1 each | 0.3 | 0.4 | `nedes23b nedes23` |
+| (b'50) | disc | 1 each | 0.8 | 1.5 | `nedes23 estimate` |
+| (b'50) | rcpt | 1 each | 0.5 | 1.0 | `estimate` |
+| (b'50) | test | 1 job | 1.0 | 3.0 | `estimate` |
 | (b'60) | mobilize | 1 job | 2.0 | 4.0 | `estimate` |
 | (b'60) | emt34 | 90.2 ft | 4.5 | 5.9 | `neca nedes23 ecm` |
 | (b'60) | wire6 | 270.7 ft per conductor | 3.0 | 3.5 | `estimate` |
@@ -160,10 +180,11 @@ Labor hours, at the expected run lengths:
 
 | Route | Case | Load, A | Breaker or fuse, A | Conductor | Ground | Voltage drop | Note |
 |---|---|---|---|---|---|---|---|
-| b' | 1 kW, run 15 m (low) | 30.6 | 40 | #8 Cu | #10 Cu | 1.1 % | 1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A |
-| b' | 1 kW, run 25 m (expected) | 30.6 | 40 | #8 Cu | #10 Cu | 1.9 % | 1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A |
-| b' | 1 kW, run 40 m (high) | 30.6 | 40 | #8 Cu | #10 Cu | 3.0 % | 1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A |
-| b'60 | 1.5 kW Raycus, run 25 m | 42.7 | 60 | #6 Cu | #10 Cu | 1.7 % | 42.7 A x 1.25 = 53.4 A: a 1.5 kW laser needs a 60 A two-pole circuit (it does not fit b') |
+| b' | 1 kW, run 15 m (low) | 30.7 | 40 | #8 Cu | #10 Cu | 1.1 % | 1 kW JPT-class laser and every other load at its maximum: 30.7 A at 208 V; the breaker must be at least 125 % of it, 38.3 A |
+| b' | 1 kW, run 25 m (expected) | 30.7 | 40 | #8 Cu | #10 Cu | 1.9 % | 1 kW JPT-class laser and every other load at its maximum: 30.7 A at 208 V; the breaker must be at least 125 % of it, 38.3 A |
+| b' | 1 kW, run 40 m (high) | 30.7 | 40 | #6 Cu | #10 Cu | 1.9 % | 1 kW JPT-class laser and every other load at its maximum: 30.7 A at 208 V; the breaker must be at least 125 % of it, 38.3 A |
+| b'50 | 1 kW Raycus RFL-C1000, run 25 m | 35.7 | 50 | #8 Cu | #10 Cu | 2.2 % | the BOM's laser and every other load at its maximum: 35.7 A x 1.25 = 44.7 A, so 45 A is the smallest standard breaker (NEC 240.6(A)) and 50 A matches the 14-50R; it does not fit b' (35.7 A against 32 A) |
+| b'60 | 1.5 kW Raycus, run 25 m | 42.8 | 60 | #6 Cu | #10 Cu | 1.7 % | 42.8 A x 1.25 = 53.5 A: a 1.5 kW laser needs a 60 A two-pole circuit (it does not fit b') |
 | c'2 | 1 kW on the 400Y/231 V secondary, a 60 A receptacle | 13.7 | 40 | #8 Cu (3 phases, neutral, ground) | #10 Cu | 0.2 % | worst phase 13.7 A (the laser's) against 32.0 A continuous on the existing 40 A fuses; conductors sized for the fuses, 8 m (estimate) |
 | c'2 | 1.5 kW on the 400Y/231 V secondary | 24.6 | 40 | #8 Cu (as above) | #10 Cu | 0.4 % | worst phase 24.6 A against 32.0 A: a 1.5 kW laser fits too |
 | c'1, c'3 | 1 kW behind a 30 A device | 13.7 | 30 | existing (c'1); #10 Cu (c'3) | #10 Cu | nan % | worst phase 13.7 A against 24.0 A: 80 % of the shared receptacle's 30 A listing (c'1, assumed, question B3) or of the DED's 30 A breaker (c'3) |

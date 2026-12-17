@@ -35,20 +35,20 @@ Two answers decide which applies: whether 1PA-3,5 is live (question A2) and whet
 
 | Plan | When | FT-1's laser | FT-1's chiller | The DED | The rest of FT-1 | New spaces in 1PA | Together, low-high (expected) | Apart, expected | FT-1's share / the DED's, expected | Lead time | DED's largest laser, strict (JPT-class / Raycus-class) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | 1PA-12 | 1 | $2,000-10,000 ($5,000) | $6,000 | $3,500 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
-| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | new | 2 | $2,500-13,500 ($6,500) | $7,500 | $5,000 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
-| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 1PA-12 | 3 | $2,500-15,000 ($7,500) | $8,500 | $3,500 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
-| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | new | 4 | $3,000-18,500 ($9,000) | $10,500 | $5,000 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
-| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | 1PA-12 | 3 | $2,000-13,000 ($6,500) | $7,500 | $5,000 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
-| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | new | 4 | $2,500-16,500 ($8,000) | $9,000 | $6,500 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
-| IV | neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 1PA-12 | 5 | $3,000-18,000 ($8,500) | $10,000 | $4,500 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
-| IV | neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | new | 6 | $3,500-21,500 ($10,500) | $11,500 | $6,000 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | 1PA-12 | 1 | $2,000-10,000 ($5,000) | $6,000 | $3,500 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | new | 2 | $2,500-13,500 ($6,500) | $7,500 | $5,000 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 1PA-12 | 3 | $2,500-15,500 ($7,500) | $8,500 | $3,500 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | new | 4 | $3,000-19,000 ($9,000) | $10,500 | $5,000 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | 1PA-12 | 3 | $2,000-13,000 ($6,500) | $7,500 | $5,000 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | new | 4 | $2,500-16,500 ($8,000) | $9,000 | $6,500 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| IV | neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 1PA-12 | 5 | $3,000-18,500 ($8,500) | $10,000 | $4,500 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| IV | neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | new | 6 | $3,500-22,000 ($10,500) | $11,500 | $6,000 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
 
 Alternatives:
-- Plan II: the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser; or the DED on the atomizer's receptacle instead (c'1, never both at once, if B3 allows it): two spaces fewer and about $3,500 less in one visit ($4,000 instead of $7,500).
-- Plan IV: the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser; or the DED on the atomizer's receptacle instead (c'1, never both at once, if B3 allows it): two spaces fewer and about $3,500 less in one visit ($5,500 instead of $8,500).
+- Plan II: the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser; or the DED on the atomizer's receptacle instead (c'1, never both at once, if B3 allows it): two spaces fewer and about $3,500 less in one visit ($4,000 instead of $7,500).
+- Plan IV: the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser; or the DED on the atomizer's receptacle instead (c'1, never both at once, if B3 allows it): two spaces fewer and about $3,500 less in one visit ($5,500 instead of $8,500).
 - In every plan, a new run from 1PA could carry the new circuits for both machines in one conduit; that saves labor but derates the conductors (NEC 310.15(C)(1)), so it is Facilities' call.
-- **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces and a two-pole 20 A circuit, about $2,500 on its own (estimate), or rides on the DED's circuit, which then has to be 60 A on a 208 V route ([`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7).
+- **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces and a two-pole 20 A circuit, about $2,500 on its own (estimate), or rides on the DED's circuit, which then has to be 60 A with a JPT- or IPG-class laser and 70 A with the BOM's Raycus on a 208 V route ([`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7).
 
 ## 4. Load on panel 1PA
 
@@ -56,10 +56,10 @@ Both machines' loads on panel 1PA, spread over its three phases, largest first, 
 
 | Plan | The DED | Per phase, A (A / B / C) | Busiest phase, A | If the twist-lock isn't fed from 1PA |
 |---|---|---|---|---|
-| I | the twist-lock, route (b'') | 30.5 / 35.0 / 40.7 | 40.7 | 17.4 / 25.2 / 10.0 (busiest 25.2) |
-| II | new 208 V 40 A two-pole, route (b') | 40.6 / 40.6 / 32.6 | 40.6 | the same |
-| III | the twist-lock, route (b'') | 30.5 / 35.0 / 40.7 | 40.7 | 17.4 / 25.2 / 10.0 (busiest 25.2) |
-| IV | new 208 V 40 A two-pole, route (b') | 40.6 / 40.6 / 32.6 | 40.6 | the same |
+| I | the twist-lock, route (b''): a JPT- or IPG-class laser | 30.5 / 35.0 / 40.7 | 40.7 | 17.4 / 25.2 / 10.0 (busiest 25.2) |
+| II | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 40.7 / 39.4 / 32.6 | 40.7 | the same |
+| III | the twist-lock, route (b''): a JPT- or IPG-class laser | 30.5 / 35.0 / 40.7 | 40.7 | 17.4 / 25.2 / 10.0 (busiest 25.2) |
+| IV | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 40.7 / 39.4 / 32.6 | 40.7 | the same |
 
 1PA-3,5 and 1PA-12 are in E1.0's design already (the heat exchanger's 10 A and the printer), so on plan I with 1PA-12 the only load E1.0 didn't plan for is FT-1's chiller and the DED; the twist-lock's panel is not known.
 
@@ -95,6 +95,6 @@ Each job alone, expected (`routes.py`'s prices and hours; sources in [`routes.md
 | the rest of FT-1 on 1PA-12, if the printer it was drawn for isn't there: confirm and label | $150-750 ($350) | 0.5-2 weeks |
 | the DED's own chiller on a new two-pole 20 A circuit (only if the tie-in is refused) | $750-5,000 ($2,500) | 2-8 weeks |
 | the DED, route (b''): the existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | $600-3,000 ($1,500) | 0.5-3 weeks |
-| the DED, route (b'): a new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | $1,500-8,500 ($4,500) | 2-8 weeks |
+| the DED, route (b'): a new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | $1,500-9,000 ($4,500) | 2-8 weeks |
 | the DED, route (c'1): one receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | $150-1,000 ($600) | 0.5-2 weeks |
 

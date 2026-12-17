@@ -70,9 +70,10 @@ def main() -> None:
         "same")
     row("MPE, skin, 10 s", f"{skin10:.2f} W/cm²", "same", "ICNIRP 2013 Table 7; Z136.1-2000 Table B via NIU "
         "(C_A = 5 above 1,050 nm)")
+    ael_iec = 3.9e-4 * 5 * 1           # W: IEC 60825-1, 1,050-1,400 nm, from 10 s on; C4 = 5, C7 = 1 (1,050-1,150 nm)
     row("Class 1 accessible emission limit (from 10 s on; 100 s is the Class 1 time base here)",
-        f"{ael * 1e3:.2f} mW", "same", "MPE(30,000 s) x 7 mm pupil (0.385 cm²); IEC 60825-1's 3.9e-4 C4 C7 W, with "
-        "C4 = 5 and C7 = 1, gives 1.95 mW: use 1.95 mW to classify")
+        f"{ael_iec * 1e3:.2f} mW", "same", "IEC 60825-1's 3.9e-4 C4 C7 W, with C4 = 5 and C7 = 1; use it to classify. "
+        f"`safety/laser_hazard.py`'s MPE(30,000 s) x 7 mm pupil (0.385 cm²), {ael * 1e3:.2f} mW, is a little lower")
     row("Collimated beam inside the head (if a head cover came off)",
         f"Ø {d_col[0]:.0f}-{d_col[1]:.0f} mm, {div_col * 1e3:.1f} mrad", "same",
         f"2 x f_col x NA, NA {NA_BEAM[0]}-{NA_BEAM[1]} (estimate); core / f_col")

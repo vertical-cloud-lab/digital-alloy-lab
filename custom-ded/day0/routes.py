@@ -8,6 +8,7 @@ The loads and the CB 154 facts come from `../design/power_budget.py` (imported, 
 entered in its FACILITY table flows through to the sizing here. The routes:
 
 - (b')   a new 208 V 40 A two-pole circuit from panel 1PA (or another 208Y/120 V panel) to a lockable disconnect;
+- (b'50) the same at 50 A, which the BOM's Raycus RFL-C1000 needs with every load at its maximum;
 - (b'60) the same at 60 A, which a 1.5 kW Raycus-class laser needs (decision 3);
 - (c'1)  the atomizer's 400Y/231 V receptacle shared: the DED gets the same IEC 60309 plug, so only one machine can be
          plugged in (one receptacle, two plugs);
@@ -27,7 +28,7 @@ Table values used: 310.16 (copper, 60 and 75 C columns), 250.122 (equipment grou
 ratings), Chapter 9 Table 8 (DC resistance of stranded uncoated copper), 450.3(B) (transformers, 1,000 V and less).
 
 Costs and lead times are estimates built from public electrical-contractor, wage and distributor data; every input has
-its URL and read date in SOURCES. They are not quotes. Facilities' own estimate replaces them (question F1).
+its URL and read date in SOURCES. They are not quotes. Facilities' own estimate replaces them (question E1).
 """
 from __future__ import annotations
 
@@ -105,7 +106,6 @@ RUN_PRIMARY_M = dict(low=20, expected=30, high=45)  # estimate: panel 1LH to the
 # question A5). Each gets 10 % for bends and slack, as the other runs do.
 RUN_TL_M = dict(low=7.0, expected=9.0, high=13.0)
 SCEN = {s["key"]: s for s in PB.SCEN}
-SCEN["b60"] = dict(key="b60", label="(b'60) new 208 V 60 A two-pole circuit", v=PB.V1PA, breaker=60, kind="1ph")
 V1PA = PB.fact("panel_1pa_volts")
 
 
@@ -123,6 +123,14 @@ def sizing() -> list[dict]:
                          conductor=f"#{c['size']} Cu", egc=f"#{egc_for(ocpd)} Cu", vd_pct=c["vd_pct"],
                          note=f"1 kW JPT-class laser and every other load at its maximum: {i1:.1f} A at {V1PA} V; "
                               f"the breaker must be at least 125 % of it, {1.25 * i1:.1f} A"))
+    lr = next(la for la in PB.LASERS if la["key"] == "L1000r")
+    ir = load("b50", lr)
+    c50 = conductor_for(50, ir, V1PA, RUN_M["expected"], 1)
+    rows.append(dict(route="b'50", case="1 kW Raycus RFL-C1000, run 25 m", load_a=ir, ocpd_a=50,
+                     conductor=f"#{c50['size']} Cu", egc=f"#{egc_for(50)} Cu", vd_pct=c50["vd_pct"],
+                     note=f"the BOM's laser and every other load at its maximum: {ir:.1f} A x 1.25 = {1.25 * ir:.1f} A, "
+                          f"so {next_ocpd(1.25 * ir)} A is the smallest standard breaker (NEC 240.6(A)) and 50 A matches "
+                          f"the 14-50R; it does not fit b' ({ir:.1f} A against 32 A)"))
     i15 = load("b60", LASER_15KW)
     o15 = next_ocpd(1.25 * i15)
     c15 = conductor_for(o15, i15, V1PA, RUN_M["expected"], 1)
@@ -399,6 +407,10 @@ SOURCES: dict[str, tuple[str, str]] = {
 PRICES: dict[str, tuple[float, float, str, str, str]] = {
     "brk_2p40": (30.34, 274.65, "each", "br240 qob240 qob240h dk", "2-pole 40 A breaker to match panel 1PA, whose make "
                  "is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H"),
+    "brk_2p50": (30.34, 300.0, "each", "br240 qob240 dk estimate", "2-pole 50 A breaker to match panel 1PA: the same "
+                 "families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at "
+                 "Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP "
+                 "429) on 2026-12-17, so this is an estimate"),
     "brk_2p60": (60.0, 300.0, "each", "nedes23 dk estimate", "2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; "
                  "NEDES's material $185; the range is an estimate, up to a high-interrupting version)"),
     "thhn8": (0.61, 0.85, "ft", "nedes23 thhn8", "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)"),
@@ -485,6 +497,12 @@ def ft(m: float) -> float:
     return m / 0.3048
 
 
+def _worst(scen_key: str, laser_key: str, mode: str = "strict") -> str:
+    """'25.3 of 24 A': the worst line's current against the scenario's limit, for the routes' limits text."""
+    r = PB.check(SCEN[scen_key], next(la for la in PB.LASERS if la["key"] == laser_key), mode)
+    return f"{r['worst_a']:.1f} of {r['limit_a']:g} A"
+
+
 def _route_defs(case: str = "expected") -> list[dict]:
     """The routes with quantities at the low, expected or high run lengths (each with 10 % for bends and slack)."""
     run = RUN_M["expected"]
@@ -492,6 +510,16 @@ def _route_defs(case: str = "expected") -> list[dict]:
     rc = ft(RUN_C_M[case]) * 1.1
     rp = ft(RUN_PRIMARY_M[case]) * 1.1
     rt = ft(RUN_TL_M[case]) * 1.1
+
+    def wire(scen_key, laser_key, ocpd):
+        """#8 or #6: the conductor routes.py's sizing picks at this case's run (voltage drop under 3 %)."""
+        la = next(x for x in PB.LASERS if x["key"] == laser_key)
+        size = conductor_for(ocpd, PB.check(SCEN[scen_key], la, "strict")["worst_a"], V1PA, RUN_M[case], 1)["size"]
+        if size not in ("8", "6"):
+            raise ValueError(f"{scen_key}: #{size} has no price")
+        return size
+
+    w40, w50 = wire("b40", LASER_1KW["key"], 40), wire("b50", "L1000r", 50)
     return [
         dict(key="b''", scen="b3ph", name="The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free",
              facility="Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the "
@@ -504,20 +532,34 @@ def _route_defs(case: str = "expected") -> list[dict]:
              design_h=(0, 2), permit=(0, 250), lead_wk=(0.5, 3),
              ded="an L21-30P plug and cord; the laser across two phases, the heater across another pair; a 208 to "
                  "230 V buck-boost (BOM C08) unless the circuit holds its voltage (A6), as for (b')",
-             limits="if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG "
-                    "class 1 kW only"),
+             limits=f"if the circuit is free; JPT or IPG class 1 kW only: not the Raycus RFL-C1000 "
+                    f"({_worst('b3ph', 'L1000r')} on its worst line); a GFCI breaker, if the sink requires one "
+                    "(A7), may trip on the laser's leakage"),
         dict(key="b'", scen="b40", name=f"A new {V1PA} V 40 A two-pole circuit (with a neutral) from panel 1PA",
              facility="A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, "
                       f"about {run:.0f} m, to a lockable 60 A disconnect and a 50 A receptacle at the DED",
-             material=[("brk_2p40", 1), ("thhn8", lambda: 3 * rb), ("thhn10", lambda: rb),
+             material=[("brk_2p40", 1), (f"thhn{w40}", lambda: 3 * rb), ("thhn10", lambda: rb),
                        ("emt34", lambda: rb), ("fittings", 1), ("disc_2p60", 1), ("rcpt_50", 1),
                        ("labels", 1)],
-             labor=[("mobilize", 1), ("emt34", lambda: rb), ("wire8", lambda: 3 * rb),
+             labor=[("mobilize", 1), ("emt34", lambda: rb), (f"wire{w40}", lambda: 3 * rb),
                     ("wire10", lambda: rb), ("brk2p", 1), ("disc", 1), ("rcpt", 1), ("test", 1)],
              design_h=(0, 8), permit=(0, 250), lead_wk=(2, 8),
              ded="a 14-50P cord; a 208 to 230 V buck-boost (BOM C08) unless the panel holds its voltage (A6)",
-             limits="JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 only with the heater "
-                    "managed (31.1 of 32 A)"),
+             limits=f"JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 draws "
+                    f"{_worst('b40', 'L1000r')}, so it needs 50 A (b'50), or the heater capped while the laser is on "
+                    f"({_worst('b40', 'L1000r', 'managed')}) if Facilities accepts that (A10)"),
+        dict(key="b'50", scen="b50", name=f"A new {V1PA} V 50 A two-pole circuit (for the BOM's Raycus)",
+             facility="As (b') with a 50 A breaker: #8 copper (75 C terminations; #6 on a long run, for voltage "
+                      "drop), the same disconnect and 50 A receptacle",
+             material=[("brk_2p50", 1), (f"thhn{w50}", lambda: 3 * rb), ("thhn10", lambda: rb),
+                       ("emt34", lambda: rb), ("fittings", 1), ("disc_2p60", 1), ("rcpt_50", 1),
+                       ("labels", 1)],
+             labor=[("mobilize", 1), ("emt34", lambda: rb), (f"wire{w50}", lambda: 3 * rb),
+                    ("wire10", lambda: rb), ("brk2p", 1), ("disc", 1), ("rcpt", 1), ("test", 1)],
+             design_h=(0, 8), permit=(0, 250), lead_wk=(2, 8),
+             ded="a 14-50P cord; the buck-boost as for (b')",
+             limits=f"the BOM's Raycus RFL-C1000 with every load at its maximum ({_worst('b50', 'L1000r')}); not a "
+                    f"1.5 kW laser ({_worst('b50', 'L1500w')})"),
         dict(key="b'60", scen="b60", name=f"A new {V1PA} V 60 A two-pole circuit (for a 1.5 kW laser)",
              facility="As (b') with a 60 A breaker, #6 copper and a 60 A pin-and-sleeve receptacle (a 50 A one "
                       "can't go on a 60 A circuit), or the DED hardwired to the disconnect",
@@ -649,7 +691,7 @@ def _yn(ok: bool, managed_ok: bool | None = None) -> str:
     if ok:
         return "yes"
     if managed_ok:
-        return "heater managed"
+        return "only with the heater capped (A10)"
     return "no"
 
 
@@ -658,8 +700,10 @@ def fits_table(routes: list[dict]) -> list[str]:
     L = ["| Route | What Facilities would do | JPT-class 1 kW | BOM's Raycus 1 kW | Raycus 1.5 kW (the highest draw) | Largest laser, strict "
          "(JPT-class / Raycus-class) |", "|---|---|---|---|---|---|"]
     a = capacity("a208")
+    a_ipg = PB.largest_laser(SCEN["a208"], "managed", PB.WALL_PER_W_IPG)
     L.append(f"| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; FT-1's laser is planned on it (`circuits.py`) | no | no | no | "
-             f"{a['strict'] or 'none'} / {a['strict_raycus'] or 'none'} (300 W with the heater managed) |")
+             f"{a['strict'] or 'none'} / {a['strict_raycus'] or 'none'} ({a['managed']:,} W JPT-class or {a_ipg:,} W "
+             "IPG-class with the heater capped, A10) |")
     for r in routes:
         c = r["cap"]
         L.append(f"| ({r['key']}) {r['name']} | {r['facility']} | {_yn(c['fits_1kw'])} | "

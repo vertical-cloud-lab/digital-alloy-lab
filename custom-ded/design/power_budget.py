@@ -118,15 +118,15 @@ LOADS = [
                                               "in this file", managed=True),
     dict(key="motion", label="Motion: 3 closed-loop NEMA 23 drives on a 48 V 350 W supply", max_w=400, typ_w=120,
          pf=0.95, status="estimate (supply rating / 0.88 efficiency; typical from steppers' holding current)"),
-    dict(key="feeders", label="Powder feeders x 2 (PML X3W class)", max_w=240, typ_w=60, pf=0.95,
+    dict(key="feeders", label="Powder feeders x 2 (PML X3W class)", max_w=240, typ_w=60, pf=0.95, v120=True,
          status="max: Powder Motion Labs X3W rated input 120 VAC x 1 A each (powdermotionlabs.com, read 2026-12-16); "
                 "typical estimate"),
     dict(key="controls", label="Controls: PC, Mesa 7i96S, 24 V I/O, solenoids, O2 analyzer, camera, lights",
-         max_w=200, typ_w=120, pf=0.95, status="estimate"),
+         max_w=200, typ_w=120, pf=0.95, v120=True, status="estimate (120 V: the PC and the 24 V supplies)"),
     dict(key="pump", label="Cooling loop pump (Procon rotary-vane, 330 gph on a 1/3 hp 230 V motor; BOM W02)",
          max_w=400, typ_w=300, pf=0.8, status="cooling.md and BOM W02: 300-400 W"),
     dict(key="extract", label="HEPA extractor for door opening and powder handling", max_w=250, typ_w=250, pf=0.8,
-         status="estimate (small 100-150 CFM HEPA units draw 150-300 W)"),
+         v120=True, status="estimate (small 100-150 CFM HEPA units draw 150-300 W at 120 V)"),
 ]
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -274,9 +274,12 @@ SCEN = [
          kind="1ph", note="only if the panel is 240 V; checks the voltage sensitivity"),
     dict(key="b30", label=f"(b) new {V1PA} V 30 A two-pole circuit", v=V1PA, breaker=30, kind="1ph",
          note="needs breaker space and capacity in panel 1PA (Facilities question A3)"),
-    dict(key="b40", label=f"(b') new {V1PA} V 40 A two-pole circuit", v=V1PA, breaker=40, kind="1ph",
+    dict(key="b40", label=f"(b') new {V1PA} V 40 A two-pole circuit", v=V1PA, breaker=40, kind="1ph", neutral=True,
          note="#8 Cu, 2-pole 40 A breaker, lockable disconnect (custom-ded/day0/out/routes.md)"),
-    dict(key="b60", label=f"(b'60) new {V1PA} V 60 A two-pole circuit", v=V1PA, breaker=60, kind="1ph",
+    dict(key="b50", label=f"(b'50) new {V1PA} V 50 A two-pole circuit", v=V1PA, breaker=50, kind="1ph", neutral=True,
+         note="as (b') with a 50 A breaker: #8 Cu at 75 C and the same 14-50R; what the BOM's Raycus RFL-C1000 "
+              "needs with every load at its maximum"),
+    dict(key="b60", label=f"(b'60) new {V1PA} V 60 A two-pole circuit", v=V1PA, breaker=60, kind="1ph", neutral=True,
          note="#6 Cu; what a 1.5 kW laser needs on 208 V single-phase (decision 3)"),
     dict(key="b3ph", label=f"(b'') a 208Y/120 V three-phase {fact('twistlock_amps')} A circuit: the twist-lock "
                            "already in the sink backsplash if it is free, or a new one", v=V1PA,
@@ -331,29 +334,47 @@ def _slots(laser, mode, loads=None):
     return lw, heat, rest, other
 
 
+def _legs_1ph(scen, lw, heat, rest, other, loads):
+    """The two legs of a two-pole circuit (A). The 208 V loads draw the same current in both. With a neutral
+    (scen['neutral']: the new circuits b', b'50, b'60), the 120 V loads (v120) go line to neutral, the largest first
+    onto the lighter leg; their current is added to the 208 V current arithmetically, which slightly overstates the
+    phasor sum (30 degrees apart at unity power factor). Without one (1PA-3,5's two-pole outlet), every load takes
+    208 V."""
+    if not scen.get("neutral"):
+        i = (lw + heat + rest) / scen["v"]
+        return (i, i)
+    ln = sorted((va for ld in (LOADS if loads is None else loads) if ld.get("v120")
+                 for va in [other[ld["key"]]]), reverse=True)
+    base = (lw + heat + rest - sum(ln)) / scen["v"]
+    leg = [0.0, 0.0]
+    for va in ln:
+        leg[leg.index(min(leg))] += va
+    v_ln = scen["v"] / math.sqrt(3)
+    return (base + leg[0] / v_ln, base + leg[1] / v_ln)
+
+
 def line_currents(scen, laser, mode, loads=None):
     """Current in each line conductor (A) of the DED's supply in a scenario: two for a two-pole circuit, three for the
     three-phase ones. custom-ded/day0/circuits.py adds these to panel 1PA's phases."""
-    lw, heat, rest, _ = _slots(laser, mode, loads)
+    lw, heat, rest, other = _slots(laser, mode, loads)
     if scen["kind"] == "1ph":
-        i = (lw + heat + rest) / scen["v"]
-        return (i, i)
+        return _legs_1ph(scen, lw, heat, rest, other, loads)
     if scen["kind"] == "3ph_ll":
         return phasor_leg_currents(lw / scen["v"], heat / scen["v"], rest / scen["v"])
     return (lw / scen["v"], heat / scen["v"], rest / scen["v"])
 
 
 def check(scen, laser, mode, loads=None):
-    """mode 'strict': every load at its maximum. 'managed': the controller caps the heater at its hold power while the
-    laser is on (warm-up only with the laser off): NEC 670.4(A) (NFPA 79) sizes a machine's supply from the loads "in
-    operation at the same time", which needs a hardwired interlock Facilities accepts. `loads` replaces
-    LOADS (section 7 uses it for a DED with a chiller of its own)."""
+    """mode 'strict': every load at its maximum. 'managed': the heater capped at its hold power while the laser is on
+    (warm-up only with the laser off). NEC 670.4(A) counts resistance heating at 125 % of its full-load rating,
+    whatever else runs, so 'managed' counts only if Facilities accepts a hardwired cap as the heater's rating
+    (question A10). `loads` replaces LOADS (section 7 uses it for a DED with a chiller of its own)."""
     lw, heat, rest, other = _slots(laser, mode, loads)
     total_va = lw + sum(other.values())
     if scen["kind"] == "1ph":
-        cap = scen["v"] * scen["breaker"] * 0.8
-        amps = total_va / scen["v"]
-        return dict(total_va=total_va, cap_va=cap, worst_a=amps, limit_a=scen["breaker"] * 0.8, fits=total_va <= cap)
+        legs = _legs_1ph(scen, lw, heat, rest, other, loads)
+        lim = scen["breaker"] * 0.8
+        return dict(total_va=total_va, cap_va=scen["v"] * lim, worst_a=max(legs), limit_a=lim, fits=max(legs) <= lim)
     if scen["kind"] == "3ph_ll":
         legs = phasor_leg_currents(lw / scen["v"], heat / scen["v"], rest / scen["v"])
         lim = scen["breaker"] * 0.8
@@ -449,12 +470,13 @@ def run():
     L = []
     L.append("# CuDED-1 power budget (generated by `power_budget.py`; do not edit by hand)\n")
     L.append("Wall power of every load, then each CB 154 scenario against each laser. Continuous loads use 80 % of "
-             "the breaker (NEC 210.19/210.20). **strict** = every load at its maximum; **managed** = the controller "
-             "holds the heater at its 400 C hold power while the laser is on and warms the plate only with the laser "
-             "off, which NEC 670.4(A) (NFPA 79) allows when the supply is sized from the loads \"in operation at the "
-             "same time\" and a hardwired interlock enforces it; Facilities must accept that (question A6). Power factor "
-             "0.95 for the laser and electronics, 0.8 for "
-             "motors (estimates).\n")
+             "the breaker (NEC 210.19/210.20). **strict** = every load at its maximum; **managed** = the heater held "
+             "at its 400 C hold power while the laser is on, warming the plate only with the laser off. NEC 670.4(A) "
+             "counts resistance heating at 125 % of its full-load rating whatever else runs, so **managed** counts "
+             "only if Facilities accepts a hardwired cap (a contactor that drops cartridges while the laser is "
+             "enabled) as the heater's rating (question A10); the routes are chosen on **strict**. On a new two-pole "
+             "circuit with a neutral, the 120 V loads (feeders, controls, extractor) go line to neutral, split across "
+             "the two legs. Power factor 0.95 for the laser and electronics, 0.8 for motors (estimates).\n")
     L.append("## 1. Loads\n")
     L.append("| Load | Max, W | Typical while depositing, W | Source or status |")
     L.append("|---|---|---|---|")

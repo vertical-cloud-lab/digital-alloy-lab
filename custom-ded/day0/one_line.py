@@ -166,11 +166,12 @@ def draw() -> str:
     # ---- Panel 1PA and its branches ------------------------------------------------------------------------
     lo, hi = spaces_range()
     p_top, p_bot = ROWS[0] - 24, ROWS[-1] + 24
-    s.add(f'<g><title>Panel 1PA, 208Y/120 V: on E1.0, not seen in the videos. Its rating, load and free spaces '
-          f'are question A3</title><rect x="{PANEL_X0}" y="{p_top}" width="{PANEL_X1 - PANEL_X0}" '
+    s.add(f'<g><title>Panel 1PA, 208Y/120 V assumed (question A1): on E1.0, not seen in the videos. Its rating, '
+          f'load and free spaces are question A3</title><rect x="{PANEL_X0}" y="{p_top}" width="{PANEL_X1 - PANEL_X0}" '
           f'height="{p_bot - p_top}" rx="4" fill="#ffffff" stroke="{V208}" stroke-width="2"/></g>')
-    for i, (t, sz, c, wgt) in enumerate([("Panel 1PA", 12.5, INK, "bold"), ("208Y/120 V", 11, INK, "normal"),
-                                         ("on E1.0; not seen", 10.5, INK2, "normal"),
+    for i, (t, sz, c, wgt) in enumerate([("Panel 1PA", 12.5, INK, "bold"), ("208Y/120 V?", 11, INK, "normal"),
+                                         ("assumed (A1); on", 10.5, INK2, "normal"),
+                                         ("E1.0, not seen", 10.5, INK2, "normal"),
                                          ("rating, load and", 10.5, INK2, "normal"),
                                          ("free spaces: A3", 10.5, INK2, "normal"),
                                          ("", 6, INK2, "normal"),
@@ -195,7 +196,7 @@ def draw() -> str:
         (5, "1PA-4, 10, 14, 16, 18, 20", "(E1.0)", False, "5-20R receptacles, GFCI", "in use", "", "", None),
         (6, "new 2P 20 A", "25 A for a CWFL-1500", True, "buck-boost to 230 V", "and its receptacle",
          "only if the tie-in is refused", "", "ded_chiller"),
-        (7, "new 2P 40 A", "60 A for route b'60", True, "lockable disconnect", "at the DED",
+        (7, "new 2P 40 A", "50 A Raycus, 60 A 1.5 kW", True, "lockable disconnect", "at the DED",
          "route b': plans II, IV", "", "ded_machine"),
     ]
     for row, bm, bs, new, dm, ds, plan, note, to in branches:

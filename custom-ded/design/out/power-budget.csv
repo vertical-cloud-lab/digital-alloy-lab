@@ -41,34 +41,48 @@ b30,(b) new 208 V 30 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500
 b30,(b) new 208 V 30 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,31.1,24.0,no
 b30,(b) new 208 V 30 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,42.7,24.0,no
 b30,(b) new 208 V 30 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,38.2,24.0,no
-b40,(b') new 208 V 40 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,29.5,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,25.0,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,34.3,32.0,no
-b40,(b') new 208 V 40 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,29.8,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,30.6,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,26.0,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,28.0,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,23.5,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",strict,7.41,35.6,32.0,no
-b40,(b') new 208 V 40 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",managed,6.46,31.1,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,35.6,32.0,no
-b40,(b') new 208 V 40 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,31.1,32.0,yes
-b40,(b') new 208 V 40 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,42.7,32.0,no
-b40,(b') new 208 V 40 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,38.2,32.0,no
-b60,(b'60) new 208 V 60 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,29.5,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,25.0,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,34.3,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,29.8,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,30.6,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,26.0,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,28.0,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,23.5,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",strict,7.41,35.6,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",managed,6.46,31.1,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,35.6,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,31.1,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,42.7,48.0,yes
-b60,(b'60) new 208 V 60 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,38.2,48.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,29.7,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,25.1,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,34.5,32.0,no
+b40,(b') new 208 V 40 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,29.9,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,30.7,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,26.1,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,28.1,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,23.6,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",strict,7.41,35.7,32.0,no
+b40,(b') new 208 V 40 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",managed,6.46,31.2,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,35.7,32.0,no
+b40,(b') new 208 V 40 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,31.2,32.0,yes
+b40,(b') new 208 V 40 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,42.8,32.0,no
+b40,(b') new 208 V 40 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,38.3,32.0,no
+b50,(b'50) new 208 V 50 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,29.7,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,25.1,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,34.5,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,29.9,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,30.7,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,26.1,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,28.1,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,23.6,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",strict,7.41,35.7,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",managed,6.46,31.2,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,35.7,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,31.2,40.0,yes
+b50,(b'50) new 208 V 50 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,42.8,40.0,no
+b50,(b'50) new 208 V 50 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,38.3,40.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,29.7,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,25.1,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,34.5,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,29.9,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,30.7,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,26.1,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,28.1,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,23.6,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",strict,7.41,35.7,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1000r,"1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",managed,6.46,31.2,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,35.7,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,31.2,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,42.8,48.0,yes
+b60,(b'60) new 208 V 60 A two-pole circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,38.3,48.0,yes
 b3ph,"(b'') a 208Y/120 V three-phase 30 A circuit: the twist-lock already in the sink backsplash if it is free, or a new one",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,19.6,24.0,yes
 b3ph,"(b'') a 208Y/120 V three-phase 30 A circuit: the twist-lock already in the sink backsplash if it is free, or a new one",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,19.6,24.0,yes
 b3ph,"(b'') a 208Y/120 V three-phase 30 A circuit: the twist-lock already in the sink backsplash if it is free, or a new one",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,24.1,24.0,no

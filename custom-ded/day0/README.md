@@ -12,7 +12,7 @@ is labeled an estimate. Prices over $1,000 are rounded to the nearest $500 in pr
 
 **Two circuits already in CB 154 may serve both machines, and one Facilities visit can settle them.** The aluminum
 LPBF (FT-1, PR 294) needs circuits in the same room, and BYU Facilities (a staff member and an electrician) visited on
-the morning of 2026-12-17, so the request now covers both machines and starts with what the visit found. Every cost
+the morning of 2026-12-17, so the request now covers both machines and starts by asking what the visit found. Every cost
 below is an estimate from public contractor, wage and distributor data ([`out/routes.md`](out/routes.md),
 [`out/circuits.md`](out/circuits.md)), not a quote.
 
@@ -32,16 +32,18 @@ below is an estimate from public contractor, wage and distributor data ([`out/ro
 - **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.7 kW from the wall with
   every load at its maximum: a JPT or IPG laser (3.0 or 2.5 kW) fits. It costs about $1,500 ($600–3,000) and takes a
   few weeks, including a run of about 9 m into the enclosure. It doesn't carry the BOM's Raycus RFL-C1000, which draws
-  4.0 kW.
+  4.0 kW. Being at a sink, the twist-lock may be on a GFCI breaker, which can trip on a laser's leakage; moved into the
+  enclosure, it needs none (question A7).
 - **If the twist-lock is taken,** the DED needs one of these:
-  - a new 208 V circuit at 40 A (b'), about $4,500, or 60 A (b'60), about $5,000. The 60 A one carries the RFL-C1000
-    and a 1.5 kW laser.
+  - a new 208 V two-pole circuit: 40 A (b') for a JPT- or IPG-class laser, about $4,500; 50 A (b'50) for the BOM's
+    RFL-C1000, about $4,500; or 60 A (b'60) for a 1.5 kW laser, about $5,000.
   - a share of the atomizer's receptacle, never running at the same time (c'1), about $600 plus the DED's plug, if
     question B3 allows it. At the receptacle's likely 30 A listing it carries a 1 kW laser but not a 1.5 kW Raycus.
   - both machines at once on the 45 kVA transformer (c''), about $16,000 ($9,500–24,500) and 4–12 weeks.
 - **Cooling now bears on power.** FT-1 has moved to a chiller of its own, so the chilled-water tie-in is the DED's
   request alone. If Facilities refuses it, TEYU's CWFL-1000BNP (3.25 kW and 15.6 A at most, 220–240 V) needs a
-  two-pole 20 A circuit of its own (about $2,500), or a 60 A circuit for the whole DED. The room would then take
+  two-pole 20 A circuit of its own (about $2,500), or a circuit for the whole DED of 60 A with a JPT- or IPG-class
+  laser (70 A with the BOM's Raycus). The room would then take
   4.6–5.8 kW from the DED instead of 1.5–1.6 kW, since everything the DED and its chiller draw stays in the room
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
 - **How Facilities takes it on** (PF's work-order pages, read through the lab's BYU network link because they refuse
@@ -63,7 +65,7 @@ The one-page message to Facilities is [`facilities-request.md`](facilities-reque
 | [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities, for both machines, following up the Dec 17 visit: the message to send |
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in four plans set by the answers to A2 and A7: new spaces in panel 1PA, load per phase, one-visit cost and FT-1's share, heat into the room |
 | [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, and the circuits each plan adds for FT-1 and the DED |
-| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 32 numbers typed in the request, this README and the questions against the models (a row in `../check_all.py`) |
+| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 55 numbers typed in the requests, this README and the questions against the models (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
 | [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
@@ -103,10 +105,17 @@ Found here, but in files this ping doesn't own:
   `../compare/twin.py`. The transformer is 45 kVA, and the limits are now its fuses and breaker
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §6).
 - **BOM line F02** keeps $2,500 ($1,000–8,000), since several documents quote the BOM's totals. If the route is
-  (b') or (b'60), it becomes about $4,500 or $5,000, and the with-facility totals rise by about $2,000–2,500.
+  (b') or (b'50), it becomes about $4,500, or about $5,000 for (b'60), and the with-facility totals rise by about
+  $2,000–2,500.
 - **The laser and the twist-lock:** route (b'') carries a laser drawing up to about 3.7 kW from the wall, so a JPT or
-  an IPG laser (3.0 or 2.5 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't. The PI's decision 3
-  (1 vs 1.5 kW) should weigh this. (The last run's README said 3.2 kW here, the draw it gave MAX's MFSC-1000X without a source, not the
+  an IPG laser (3.0 or 2.5 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't: it needs a new 50 A
+  circuit (b'50). The PI's decision 3 (1 vs 1.5 kW, and which maker) should weigh this.
+- **The fiber's bend radius (`../cad/`, `../design/parts-for-cad.md` P1):** the parts list estimates 200 mm, and the
+  CAD's laser fit leaves room for 150 mm and coils the spare cable on a Ø400 mm coil in the lower bay
+  (`../cad/out/checks.md`). The RFL-C1000's
+  [user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf) (p. 19) allows
+  20 cm idle but 30 cm while the laser runs, so the bend sweep should use 300 mm and the coil grow to Ø600 mm. Its
+  delivery cable is 15 or 20 m (p. 13), not the 10 m the parts list assumes, unless a custom length is ordered. (The last run's README said 3.2 kW here, the draw it gave MAX's MFSC-1000X without a source, not the
   route's limit.)
 - **BOM line C08's note** says the Raycus asks for 230 V ±10 %. The RFL-C1000's own user guide (Table 5) says
   220 V ±10 % (198–242 V).

@@ -36,17 +36,18 @@
 <text x="1430" y="239.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;2 a double-throw switch after the VH362</text>
 <text x="1430" y="254.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;3 a panel with key-interlocked breakers</text>
 <text x="1430" y="268.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;&#x27; both at once: 60 A fuses, 60 A primary breaker, a panel</text>
-<g><title>Panel 1PA, 208Y/120 V: on E1.0, not seen in the videos. Its rating, load and free spaces are question A3</title><rect x="40" y="296" width="130" height="482" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/></g>
+<g><title>Panel 1PA, 208Y/120 V assumed (question A1): on E1.0, not seen in the videos. Its rating, load and free spaces are question A3</title><rect x="40" y="296" width="130" height="482" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/></g>
 <text x="105.0" y="318" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">Panel 1PA</text>
-<text x="105.0" y="333" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">208Y/120 V</text>
-<text x="105.0" y="348" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">on E1.0; not seen</text>
-<text x="105.0" y="363" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">rating, load and</text>
-<text x="105.0" y="378" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">free spaces: A3</text>
-<text x="105.0" y="393" font-size="6" fill="#666666" text-anchor="middle" font-weight="normal"></text>
-<text x="105.0" y="408" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">the plans need</text>
-<text x="105.0" y="423" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="bold">1 to 6 new spaces</text>
-<text x="105.0" y="438" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">(2 more for the</text>
-<text x="105.0" y="453" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">DED&#x27;s own chiller)</text>
+<text x="105.0" y="333" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">208Y/120 V?</text>
+<text x="105.0" y="348" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">assumed (A1); on</text>
+<text x="105.0" y="363" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">E1.0, not seen</text>
+<text x="105.0" y="378" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">rating, load and</text>
+<text x="105.0" y="393" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">free spaces: A3</text>
+<text x="105.0" y="408" font-size="6" fill="#666666" text-anchor="middle" font-weight="normal"></text>
+<text x="105.0" y="423" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">the plans need</text>
+<text x="105.0" y="438" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="bold">1 to 6 new spaces</text>
+<text x="105.0" y="453" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">(2 more for the</text>
+<text x="105.0" y="468" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">DED&#x27;s own chiller)</text>
 <line x1="170" y1="320" x2="210" y2="320" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
 <g><rect x="210" y="300.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
 <text x="300.0" y="317" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">1PA-3,5</text>
@@ -120,7 +121,7 @@
 <line x1="170" y1="754" x2="210" y2="754" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
 <g><rect x="210" y="734.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
 <text x="300.0" y="751" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">new 2P 40 A</text>
-<text x="300.0" y="766" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">60 A for route b&#x27;60</text>
+<text x="300.0" y="766" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">50 A Raycus, 60 A 1.5 kW</text>
 <line x1="390" y1="754" x2="450" y2="754" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
 <g><rect x="450" y="734.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
 <text x="580.0" y="751" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">lockable disconnect</text>

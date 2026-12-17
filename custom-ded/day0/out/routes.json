@@ -27,7 +27,7 @@
     3
    ],
    "ded": "an L21-30P plug and cord; the laser across two phases, the heater across another pair; a 208 to 230 V buck-boost (BOM C08) unless the circuit holds its voltage (A6), as for (b')",
-   "limits": "if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only",
+   "limits": "if the circuit is free; JPT or IPG class 1 kW only: not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); a GFCI breaker, if the sink requires one (A7), may trip on the laser's leakage",
    "cost": {
     "material": [
      241.79790026246718,
@@ -177,22 +177,22 @@
     8
    ],
    "ded": "a 14-50P cord; a 208 to 230 V buck-boost (BOM C08) unless the panel holds its voltage (A6)",
-   "limits": "JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 only with the heater managed (31.1 of 32 A)",
+   "limits": "JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 draws 35.7 of 32 A, so it needs 50 A (b'50), or the heater capped while the laser is on (31.2 of 32 A) if Facilities accepts that (A10)",
    "cost": {
     "material": [
      737.1030708661417,
      1307.5908530183729,
-     2028.7512073490814
+     2288.5937270341205
     ],
     "hours": [
      9.239377952755905,
      15.749971128608925,
-     24.768766404199475
+     26.06797900262467
     ],
     "labor": [
      508.1657874015748,
      1574.9971128608925,
-     3715.314960629921
+     3910.1968503937005
     ],
     "design": [
      0.0,
@@ -207,7 +207,7 @@
     "total": [
      1559.2094667322833,
      4308.413582906824,
-     8491.391676443569
+     9059.14758195538
     ],
     "lines": [
      {
@@ -356,6 +356,207 @@
     "strict_raycus": 800,
     "fits_1kw": true,
     "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   }
+  },
+  {
+   "key": "b'50",
+   "scen": "b50",
+   "name": "A new 208 V 50 A two-pole circuit (for the BOM's Raycus)",
+   "facility": "As (b') with a 50 A breaker: #8 copper (75 C terminations; #6 on a long run, for voltage drop), the same disconnect and 50 A receptacle",
+   "design_h": [
+    0,
+    8
+   ],
+   "permit": [
+    0,
+    250
+   ],
+   "lead_wk": [
+    2,
+    8
+   ],
+   "ded": "a 14-50P cord; the buck-boost as for (b')",
+   "limits": "the BOM's Raycus RFL-C1000 with every load at its maximum (35.7 of 40 A); not a 1.5 kW laser (42.8 of 40 A)",
+   "cost": {
+    "material": [
+     737.1030708661417,
+     1320.2658530183726,
+     2313.943727034121
+    ],
+    "hours": [
+     9.239377952755905,
+     15.749971128608925,
+     26.06797900262467
+    ],
+    "labor": [
+     508.1657874015748,
+     1574.9971128608925,
+     3910.1968503937005
+    ],
+    "design": [
+     0.0,
+     542.72,
+     1085.44
+    ],
+    "permit": [
+     0,
+     125.0,
+     250
+    ],
+    "total": [
+     1559.2094667322833,
+     4325.176270406824,
+     9092.672956955379
+    ],
+    "lines": [
+     {
+      "item": "brk_2p50",
+      "note": "2-pole 50 A breaker to match panel 1PA: the same families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP 429) on 2026-12-17, so this is an estimate",
+      "qty": 1,
+      "unit": "each",
+      "low": 30.34,
+      "high": 300.0,
+      "src": "br240 qob240 dk estimate"
+     },
+     {
+      "item": "thhn8",
+      "note": "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)",
+      "qty": 270.7,
+      "unit": "ft",
+      "low": 165.10826771653544,
+      "high": 230.0688976377953,
+      "src": "nedes23 thhn8"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 90.2,
+      "unit": "ft",
+      "low": 35.18700787401575,
+      "high": 52.32939632545932,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 90.2,
+      "unit": "ft",
+      "low": 98.34317585301838,
+      "high": 167.81496062992127,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 1,
+      "unit": "lot",
+      "low": 60.0,
+      "high": 200.0,
+      "src": "estimate"
+     },
+     {
+      "item": "disc_2p60",
+      "note": "60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key)",
+      "qty": 1,
+      "unit": "each",
+      "low": 353.0,
+      "high": 483.76,
+      "src": "du222rb dg222ugb dk"
+     },
+     {
+      "item": "rcpt_50",
+      "note": "NEMA 14-50R or 6-50R and its box (box estimate)",
+      "qty": 1,
+      "unit": "each",
+      "low": 64.58,
+      "high": 150.0,
+      "src": "hbl9367 estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 1,
+      "per": "job",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 90.2,
+      "per": "ft",
+      "h_low": 4.511154855643045,
+      "h_high": 5.864501312335959,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire8",
+      "qty": 270.7,
+      "per": "ft per conductor",
+      "h_low": 2.436023622047244,
+      "h_high": 2.706692913385827,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "wire10",
+      "qty": 90.2,
+      "per": "ft per conductor",
+      "h_low": 0.7217847769028872,
+      "h_high": 0.7217847769028872,
+      "src": "nedes23"
+     },
+     {
+      "item": "brk2p",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.288,
+      "h_high": 0.4,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "disc",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.85,
+      "h_high": 1.5,
+      "src": "nedes23 estimate"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 1,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 3.0,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 1600,
+    "managed": 1900,
+    "strict_raycus": 1200,
+    "fits_1kw": true,
+    "fits_raycus": true,
     "fits_raycus_managed": true,
     "fits_15kw": false
    }
@@ -1355,42 +1556,52 @@
   {
    "route": "b'",
    "case": "1 kW, run 15 m (low)",
-   "load_a": 30.550986842105264,
+   "load_a": 30.678655644384143,
    "ocpd_a": 40,
    "conductor": "#8 Cu",
    "egc": "#10 Cu",
-   "vd_pct": 1.1247287516636648,
-   "note": "1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A"
+   "vd_pct": 1.1294288542611894,
+   "note": "1 kW JPT-class laser and every other load at its maximum: 30.7 A at 208 V; the breaker must be at least 125 % of it, 38.3 A"
   },
   {
    "route": "b'",
    "case": "1 kW, run 25 m (expected)",
-   "load_a": 30.550986842105264,
+   "load_a": 30.678655644384143,
    "ocpd_a": 40,
    "conductor": "#8 Cu",
    "egc": "#10 Cu",
-   "vd_pct": 1.8745479194394412,
-   "note": "1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A"
+   "vd_pct": 1.882381423768649,
+   "note": "1 kW JPT-class laser and every other load at its maximum: 30.7 A at 208 V; the breaker must be at least 125 % of it, 38.3 A"
   },
   {
    "route": "b'",
    "case": "1 kW, run 40 m (high)",
-   "load_a": 30.550986842105264,
+   "load_a": 30.678655644384143,
    "ocpd_a": 40,
+   "conductor": "#6 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 1.9007697255946665,
+   "note": "1 kW JPT-class laser and every other load at its maximum: 30.7 A at 208 V; the breaker must be at least 125 % of it, 38.3 A"
+  },
+  {
+   "route": "b'50",
+   "case": "1 kW Raycus RFL-C1000, run 25 m",
+   "load_a": 35.73938438932341,
+   "ocpd_a": 50,
    "conductor": "#8 Cu",
    "egc": "#10 Cu",
-   "vd_pct": 2.9992766711031065,
-   "note": "1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A"
+   "vd_pct": 2.1928976957536475,
+   "note": "the BOM's laser and every other load at its maximum: 35.7 A x 1.25 = 44.7 A, so 45 A is the smallest standard breaker (NEC 240.6(A)) and 50 A matches the 14-50R; it does not fit b' (35.7 A against 32 A)"
   },
   {
    "route": "b'60",
    "case": "1.5 kW Raycus, run 25 m",
-   "load_a": 42.69673582995952,
+   "load_a": 42.8244046322384,
    "ocpd_a": 60,
    "conductor": "#6 Cu",
    "egc": "#10 Cu",
-   "vd_pct": 1.6533617009664379,
-   "note": "42.7 A x 1.25 = 53.4 A: a 1.5 kW laser needs a 60 A two-pole circuit (it does not fit b')"
+   "vd_pct": 1.6583054678374416,
+   "note": "42.8 A x 1.25 = 53.5 A: a 1.5 kW laser needs a 60 A two-pole circuit (it does not fit b')"
   },
   {
    "route": "c'2",
@@ -1826,6 +2037,13 @@
    "each",
    "br240 qob240 qob240h dk",
    "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H"
+  ],
+  "brk_2p50": [
+   30.34,
+   300.0,
+   "each",
+   "br240 qob240 dk estimate",
+   "2-pole 50 A breaker to match panel 1PA: the same families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP 429) on 2026-12-17, so this is an estimate"
   ],
   "brk_2p60": [
    60.0,

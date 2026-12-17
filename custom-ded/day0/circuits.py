@@ -179,18 +179,18 @@ SCEN = {s["key"]: s for s in PB.SCEN}
 PLANS = [
     dict(key="I", when="1PA-3,5 is live, and the twist-lock is free",
          assign=[("L-A", "1PA-3,5", "lpbf_a_reuse"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
-                 ("D-1", "the twist-lock, route (b'')", "b''")]),
+                 ("D-1", "the twist-lock, route (b''): a JPT- or IPG-class laser", "b''")]),
     dict(key="II", when="1PA-3,5 is live; the twist-lock is taken",
          assign=[("L-A", "1PA-3,5", "lpbf_a_reuse"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
-                 ("D-1", "new 208 V 40 A two-pole, route (b')", "b'")],
-         alt="the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser"),
+                 ("D-1", "new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus", "b'")],
+         alt="the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser"),
     dict(key="III", when="1PA-3,5 isn't there or is taken; the twist-lock is free",
          assign=[("L-A", "new 208 V 15 A two-pole", "lpbf_a_new"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
-                 ("D-1", "the twist-lock, route (b'')", "b''")]),
+                 ("D-1", "the twist-lock, route (b''): a JPT- or IPG-class laser", "b''")]),
     dict(key="IV", when="neither",
          assign=[("L-A", "new 208 V 15 A two-pole", "lpbf_a_new"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
-                 ("D-1", "new 208 V 40 A two-pole, route (b')", "b'")],
-         alt="the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser"),
+                 ("D-1", "new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus", "b'")],
+         alt="the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser"),
 ]
 PLAN_ANSWERS = {"I": (True, True), "II": (True, False), "III": (False, True), "IV": (False, False)}
 
@@ -214,10 +214,11 @@ def applicable() -> dict:
 
 DED_LINE = {"b''": lambda: PB.line_currents(SCEN["b3ph"], JPT, "strict"),
             "b'": lambda: PB.line_currents(SCEN["b40"], JPT, "strict"),
+            "b'50": lambda: PB.line_currents(SCEN["b50"], JPT, "strict"),
             "b'60": lambda: PB.line_currents(SCEN["b60"], JPT, "strict"),
             "c'1": lambda: ()}
 NEW_SPACES = {"lpbf_a_reuse": 0, "lpbf_a_new": 2, "lpbf_c_new": 1, "lpbf_b_new": 1, "lpbf_b_1pa12": 0,
-              "ded_chiller": 2, "b''": 0, "b'": 2, "b'60": 2, "c'1": 0}
+              "ded_chiller": 2, "b''": 0, "b'": 2, "b'50": 2, "b'60": 2, "c'1": 0}
 
 
 def phase_loads(items: list[tuple[str, tuple[float, ...]]]) -> list[float]:
@@ -361,7 +362,7 @@ def write_md(rows: list[dict]) -> str:
           "saves labor but derates the conductors (NEC 310.15(C)(1)), so it is Facilities' call.",
           "- **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces "
           f"and a two-pole 20 A circuit, about {money(cost3(lambda c: lpbf_jobs(c)['ded_chiller'])[1])} on its own "
-          "(estimate), or rides on the DED's circuit, which then has to be 60 A on a 208 V route "
+          f"(estimate), or rides on the DED's circuit, which then has to be {chiller_on_ded_text()} on a 208 V route "
           "([`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7).", ""]
     L += ["## 4. Load on panel 1PA", "",
           "Both machines' loads on panel 1PA, spread over its three phases, largest first, each on the least-loaded "
@@ -425,22 +426,46 @@ def write_md(rows: list[dict]) -> str:
     return "\n".join(L) + "\n"
 
 
+def chiller_on_ded_amps() -> dict[str, int]:
+    """The two-pole breaker the DED needs at 208 V if its own chiller rides on its circuit: 125 % of the worst leg
+    with every load at its maximum, to the next standard size (NEC 210.19(A), 240.6(A))."""
+    out = {}
+    for key in ("L1000w", "L1000ipg", "L1000r"):
+        la = next(x for x in PB.LASERS if x["key"] == key)
+        worst = PB.check(SCEN["b60"], la, "strict", PB.LOADS_OWN_CHILLER)["worst_a"]
+        out[key] = RT.next_ocpd(1.25 * worst)
+    return out
+
+
+def chiller_on_ded_text() -> str:
+    a = chiller_on_ded_amps()
+    jpt_ipg = max(a["L1000w"], a["L1000ipg"])
+    return (f"{jpt_ipg} A with a JPT- or IPG-class laser and {a['L1000r']} A with the BOM's Raycus"
+            if a["L1000r"] != jpt_ipg else f"{jpt_ipg} A")
+
+
 def request_table(rows: list[dict]) -> str:
     L = ["| If Facilities finds | FT-1's laser | FT-1's chiller | The DED | New spaces in 1PA | Both, one visit, "
          "estimate (expected) |", "|---|---|---|---|---|---|"]
     ap = applicable()
     verb = "applies" if len(ap["plans"]) == 1 else "apply"
+    both_b = len(ap["b"]) == 2          # A9 not answered: 1PA-12's rows, the new circuit's in brackets
     for r in rows:
-        if r["b"] != "1PA-12" or r["plan"] not in ap["plans"]:
+        if r["b"] != ap["b"][0] or r["plan"] not in ap["plans"]:
             continue
         a = {n: sup for n, sup, _ in r["assign"]}
         t = r["together"]
-        new_b = next(x for x in rows if x["plan"] == r["plan"] and x["b"] == "new")
-        L.append(f"| {r['when']} | {a['L-A']} | {a['L-C']} | {a['D-1']} | {r['spaces']} ({new_b['spaces']}) | "
-                 f"{RT.money_range(t[0], t[2])} ({money(t[1])}; {money(new_b['together'][1])}) |")
+        spaces, cost = f"{r['spaces']}", f"{RT.money_range(t[0], t[2])} ({money(t[1])})"
+        if both_b:
+            new_b = next(x for x in rows if x["plan"] == r["plan"] and x["b"] == "new")
+            spaces += f" ({new_b['spaces']})"
+            cost = f"{RT.money_range(t[0], t[2])} ({money(t[1])}; {money(new_b['together'][1])})"
+        L.append(f"| {r['when']} | {a['L-A']} | {a['L-C']} | {a['D-1']} | {spaces} | {cost} |")
     L.append("")
-    L.append("In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free. Estimates from "
-             "public data (`circuits.py`), not quotes; Facilities' own figures replace them."
+    where = {True: "In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free.",
+             False: ("With the rest of FT-1 on 1PA-12 (A9)." if ap["b"] == ["1PA-12"]
+                     else "With the rest of FT-1 on a new 120 V circuit, since 1PA-12 isn't free (A9).")}[both_b]
+    L.append(where + " Estimates from public data (`circuits.py`), not quotes; Facilities' own figures replace them."
              + ("" if len(ap["plans"]) == 4 else f" Only {ap['plans_text']} still {verb} (`FACILITY`); the others "
                                                  "are left out."))
     return "\n".join(L)

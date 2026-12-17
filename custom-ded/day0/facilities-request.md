@@ -11,9 +11,9 @@ The aluminum LPBF (FT-1, PR 294) and the copper DED (CuDED-1) both need circuits
 plan both in one work order and one visit. FT-1's part is Facilities' work, outside FT-1's $35,000 hardware cap (PR 294's
 `budget-35k/README.md`, "Cooling"), so the message asks for the two machines' costs to be split.
 
-**To:** BYU Physical Facilities, as a follow-up to the visit (it went through the college's facility manager, as
-R4939 did). Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. PF's pages refuse the runner,
-so they were read on 2026-12-17 through the lab's BYU network link (read-only):
+**To:** BYU Physical Facilities, as a follow-up to the visit, through the college's representative (below).
+Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. PF's pages refuse the runner, so they were
+read on 2026-12-17 through the lab's BYU network link (read-only):
 - **The route is a work order** ([pf.byu.edu/wo](https://pf.byu.edu/wo), [FAQ](https://pf.byu.edu/wo/faq)). The
   college's representative files an online request, PF assigns a project administrator, and PF's designers and
   engineers prepare a preliminary design and a cost estimate. **Estimates are free**, and work over $800 typically
@@ -63,12 +63,14 @@ twist-lock is free (question 3). The visit may already have answered both (quest
 >    load; 1PA-3,5's breaker and where it ends; the twist-lock's panel and breaker.
 > 2. **1PA-3,5 for FT-1's laser:** if it's live on a 15 or 20 A two-pole breaker, could it get the laser's receptacle
 >    and a lockable disconnect at the blank box?
-> 3. **The twist-lock for CuDED-1:** is its circuit free and dedicated, and what was it installed for? Could it be
->    extended about 9 m into the enclosure to an L21-30R at our machine, with the sink's receptacle blanked off?
+> 3. **The twist-lock for CuDED-1** (with a JPT- or IPG-class laser; it can't carry the one in our parts list): is
+>    its circuit free and dedicated, what was it installed for, and is it on a GFCI breaker? Could it be extended
+>    about 9 m into the enclosure to an L21-30R at our machine, on a standard breaker, with the sink's receptacle
+>    blanked off?
 > 4. **New circuits from 1PA,** or from whichever panel can take them: 120 V 20 A for FT-1's chiller; 1PA-12 (if the
 >    printer it was drawn for isn't there) or a new 120 V 20 A circuit for the rest of FT-1; and whatever 1PA-3,5 and
->    the twist-lock can't cover: two-pole 15 A for FT-1's laser, or two-pole 40 A with a neutral for CuDED-1 (60 A
->    for the laser in our parts list or a 1.5 kW one).
+>    the twist-lock can't cover: two-pole 15 A for FT-1's laser, or two-pole 40 A with a neutral for CuDED-1 (50 A
+>    for the laser in our parts list, 60 A for a 1.5 kW one).
 > 5. **Or the transformer, for CuDED-1:** could it share the atomizer's supply, interlocked so only one runs (a shared
 >    receptacle, a double-throw switch, or key-interlocked breakers)? Or could the fuses and the primary breaker go
 >    from 40 to 60 A, with a small panel on the secondary, so both run at once?
@@ -91,10 +93,10 @@ three-phase circuit. Written by [`circuits.py`](circuits.py):
 <!-- allocation-table:start -->
 | If Facilities finds | FT-1's laser | FT-1's chiller | The DED | New spaces in 1PA | Both, one visit, estimate (expected) |
 |---|---|---|---|---|---|
-| 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | 1 (2) | $2,000-10,000 ($5,000; $6,500) |
-| 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 3 (4) | $2,500-15,000 ($7,500; $9,000) |
-| 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | 3 (4) | $2,000-13,000 ($6,500; $8,000) |
-| neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 5 (6) | $3,000-18,000 ($8,500; $10,500) |
+| 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | 1 (2) | $2,000-10,000 ($5,000; $6,500) |
+| 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 3 (4) | $2,500-15,500 ($7,500; $9,000) |
+| 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | 3 (4) | $2,000-13,000 ($6,500; $8,000) |
+| neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 5 (6) | $3,000-18,500 ($8,500; $10,500) |
 
 In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free. Estimates from public data (`circuits.py`), not quotes; Facilities' own figures replace them.
 <!-- allocation-table:end -->
@@ -109,7 +111,8 @@ RFL-C1000 does. Written by [`routes.py`](routes.py):
 | Route | Carries (strict) | Both machines at once? | Facilities' cost, estimate (expected) | Lead time, estimate |
 |---|---|---|---|---|
 | (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | to 1,200 W JPT-class, 900 W Raycus-class | yes | $600-3,000 ($1,500) | 0.5-3 weeks |
-| (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | to 1,050 W JPT-class, 800 W Raycus-class | yes | $1,500-8,500 ($4,500) | 2-8 weeks |
+| (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | to 1,050 W JPT-class, 800 W Raycus-class | yes | $1,500-9,000 ($4,500) | 2-8 weeks |
+| (b'50) A new 208 V 50 A two-pole circuit (for the BOM's Raycus) | to 1,600 W JPT-class, 1,200 W Raycus-class | yes | $1,500-9,000 ($4,500) | 2-8 weeks |
 | (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | to 2,100 W JPT-class, 1,600 W Raycus-class | yes | $2,000-10,000 ($5,000) | 2-8 weeks |
 | (c'1) One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | to 1,750 W JPT-class, 1,300 W Raycus-class | no: interlocked | $150-1,000 ($600) | 0.5-2 weeks |
 | (c'2) A double-throw safety switch after the VH362, and a second receptacle | to 2,300 W JPT-class, 1,750 W Raycus-class | no: interlocked | $3,500-12,000 ($7,500) | 3-10 weeks |

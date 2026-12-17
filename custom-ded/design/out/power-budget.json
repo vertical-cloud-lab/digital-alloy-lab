@@ -41,6 +41,14 @@
    "draw_strict": 3250,
    "draw_managed": 4150
   },
+  "b50": {
+   "strict": 1600,
+   "managed": 1900,
+   "managed_ipg": 2250,
+   "strict_raycus": 1200,
+   "draw_strict": 4800,
+   "draw_managed": 5700
+  },
   "b60": {
    "strict": 2100,
    "managed": 2400,
@@ -576,7 +584,7 @@
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "strict",
    "total_kva": 6.14,
-   "worst_amps": 29.5,
+   "worst_amps": 29.7,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -587,7 +595,7 @@
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "managed",
    "total_kva": 5.2,
-   "worst_amps": 25.0,
+   "worst_amps": 25.1,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -598,7 +606,7 @@
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "strict",
    "total_kva": 7.14,
-   "worst_amps": 34.3,
+   "worst_amps": 34.5,
    "limit_amps": 32.0,
    "fits": "no"
   },
@@ -609,7 +617,7 @@
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "managed",
    "total_kva": 6.2,
-   "worst_amps": 29.8,
+   "worst_amps": 29.9,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -620,7 +628,7 @@
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "strict",
    "total_kva": 6.35,
-   "worst_amps": 30.6,
+   "worst_amps": 30.7,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -631,7 +639,7 @@
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "managed",
    "total_kva": 5.41,
-   "worst_amps": 26.0,
+   "worst_amps": 26.1,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -642,7 +650,7 @@
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "strict",
    "total_kva": 5.83,
-   "worst_amps": 28.0,
+   "worst_amps": 28.1,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -653,7 +661,7 @@
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "managed",
    "total_kva": 4.89,
-   "worst_amps": 23.5,
+   "worst_amps": 23.6,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -664,7 +672,7 @@
    "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
    "mode": "strict",
    "total_kva": 7.41,
-   "worst_amps": 35.6,
+   "worst_amps": 35.7,
    "limit_amps": 32.0,
    "fits": "no"
   },
@@ -675,7 +683,7 @@
    "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
    "mode": "managed",
    "total_kva": 6.46,
-   "worst_amps": 31.1,
+   "worst_amps": 31.2,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -686,7 +694,7 @@
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "strict",
    "total_kva": 7.41,
-   "worst_amps": 35.6,
+   "worst_amps": 35.7,
    "limit_amps": 32.0,
    "fits": "no"
   },
@@ -697,7 +705,7 @@
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "managed",
    "total_kva": 6.46,
-   "worst_amps": 31.1,
+   "worst_amps": 31.2,
    "limit_amps": 32.0,
    "fits": "yes"
   },
@@ -708,7 +716,7 @@
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "strict",
    "total_kva": 8.88,
-   "worst_amps": 42.7,
+   "worst_amps": 42.8,
    "limit_amps": 32.0,
    "fits": "no"
   },
@@ -719,9 +727,163 @@
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "managed",
    "total_kva": 7.94,
-   "worst_amps": 38.2,
+   "worst_amps": 38.3,
    "limit_amps": 32.0,
    "fits": "no"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "strict",
+   "total_kva": 6.14,
+   "worst_amps": 29.7,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "managed",
+   "total_kva": 5.2,
+   "worst_amps": 25.1,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "strict",
+   "total_kva": 7.14,
+   "worst_amps": 34.5,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "managed",
+   "total_kva": 6.2,
+   "worst_amps": 29.9,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "strict",
+   "total_kva": 6.35,
+   "worst_amps": 30.7,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "managed",
+   "total_kva": 5.41,
+   "worst_amps": 26.1,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "strict",
+   "total_kva": 5.83,
+   "worst_amps": 28.1,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "managed",
+   "total_kva": 4.89,
+   "worst_amps": 23.6,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1000r",
+   "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
+   "mode": "strict",
+   "total_kva": 7.41,
+   "worst_amps": 35.7,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1000r",
+   "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
+   "mode": "managed",
+   "total_kva": 6.46,
+   "worst_amps": 31.2,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "strict",
+   "total_kva": 7.41,
+   "worst_amps": 35.7,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "managed",
+   "total_kva": 6.46,
+   "worst_amps": 31.2,
+   "limit_amps": 40.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "strict",
+   "total_kva": 8.88,
+   "worst_amps": 42.8,
+   "limit_amps": 40.0,
+   "fits": "no"
+  },
+  {
+   "scenario": "b50",
+   "scenario_label": "(b'50) new 208 V 50 A two-pole circuit",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "managed",
+   "total_kva": 7.94,
+   "worst_amps": 38.3,
+   "limit_amps": 40.0,
+   "fits": "yes"
   },
   {
    "scenario": "b60",
@@ -730,7 +892,7 @@
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "strict",
    "total_kva": 6.14,
-   "worst_amps": 29.5,
+   "worst_amps": 29.7,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -741,7 +903,7 @@
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "managed",
    "total_kva": 5.2,
-   "worst_amps": 25.0,
+   "worst_amps": 25.1,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -752,7 +914,7 @@
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "strict",
    "total_kva": 7.14,
-   "worst_amps": 34.3,
+   "worst_amps": 34.5,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -763,7 +925,7 @@
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "managed",
    "total_kva": 6.2,
-   "worst_amps": 29.8,
+   "worst_amps": 29.9,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -774,7 +936,7 @@
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "strict",
    "total_kva": 6.35,
-   "worst_amps": 30.6,
+   "worst_amps": 30.7,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -785,7 +947,7 @@
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "managed",
    "total_kva": 5.41,
-   "worst_amps": 26.0,
+   "worst_amps": 26.1,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -796,7 +958,7 @@
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "strict",
    "total_kva": 5.83,
-   "worst_amps": 28.0,
+   "worst_amps": 28.1,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -807,7 +969,7 @@
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "managed",
    "total_kva": 4.89,
-   "worst_amps": 23.5,
+   "worst_amps": 23.6,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -818,7 +980,7 @@
    "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
    "mode": "strict",
    "total_kva": 7.41,
-   "worst_amps": 35.6,
+   "worst_amps": 35.7,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -829,7 +991,7 @@
    "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
    "mode": "managed",
    "total_kva": 6.46,
-   "worst_amps": 31.1,
+   "worst_amps": 31.2,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -840,7 +1002,7 @@
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "strict",
    "total_kva": 7.41,
-   "worst_amps": 35.6,
+   "worst_amps": 35.7,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -851,7 +1013,7 @@
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "managed",
    "total_kva": 6.46,
-   "worst_amps": 31.1,
+   "worst_amps": 31.2,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -862,7 +1024,7 @@
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "strict",
    "total_kva": 8.88,
-   "worst_amps": 42.7,
+   "worst_amps": 42.8,
    "limit_amps": 48.0,
    "fits": "yes"
   },
@@ -873,7 +1035,7 @@
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "managed",
    "total_kva": 7.94,
-   "worst_amps": 38.2,
+   "worst_amps": 38.3,
    "limit_amps": 48.0,
    "fits": "yes"
   },
