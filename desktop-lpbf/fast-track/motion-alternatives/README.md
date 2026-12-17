@@ -50,7 +50,7 @@ fit checks for A and B come later today.
     finer lead.
   - It costs $999 or best offer, plus $199 expedited shipping and an import fee due at delivery. The seller is a
     business with 4,098 feedback (99.9 %), the item ships from Israel, returns are accepted for 30 days, and it's the
-    last unit.
+    last unit. It was still listed, on the same terms, at 04:37 UTC.
   - Pair it with a new X-VSR20A-E01 on the Zaber card order. Both axes are then Zabers on one chain, and the piston,
     gland and brackets stay as drawn. That's about $4,500 plus tax and the import fee, with first coupons still about
     Jan 27.
