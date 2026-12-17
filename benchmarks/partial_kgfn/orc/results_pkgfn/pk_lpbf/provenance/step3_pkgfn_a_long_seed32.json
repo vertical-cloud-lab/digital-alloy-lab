@@ -1,11 +1,11 @@
 {
  "slurm": {
-  "SLURM_JOB_ID": "16440279",
-  "SLURM_ARRAY_JOB_ID": "16440246",
+  "SLURM_JOB_ID": "16444643",
+  "SLURM_ARRAY_JOB_ID": "16444610",
   "SLURM_ARRAY_TASK_ID": "32",
   "SLURM_JOB_PARTITION": "m12",
   "SLURM_CPUS_PER_TASK": "2",
-  "SLURM_MEM_PER_NODE": "10240",
+  "SLURM_MEM_PER_NODE": "32768",
   "SLURM_JOB_QOS": "normal",
   "SLURM_JOB_NAME": "dal343-pkgfn"
  },
@@ -14,16 +14,16 @@
   "cpu_model": "AMD EPYC 7763 64-Core Processor",
   "cpus_on_node": 128
  },
- "utc_start": "2026-12-16T04:35:58Z",
- "utc_end": "2026-12-16T06:55:14Z",
+ "utc_start": "2026-12-16T08:55:49Z",
+ "utc_end": "2026-12-17T00:23:14Z",
  "commit": "dca04b537bda2ab18a2e69cbd4cad8cce2594fdc",
  "code_snapshot": "code/dca04b537bda",
  "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
  "commands": [
-  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 32 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds 46800"
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 32 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
  ],
  "exit_codes": [
-  137
+  0
  ],
  "environment_lock": {
   "module_list.txt": {
@@ -48,12 +48,18 @@
    "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
   }
  ],
- "outputs": [],
+ "outputs": [
+  {
+   "path": "out/pk_lpbf/pkgfn/q1/pending_long_seed32.json",
+   "bytes": 561564,
+   "sha256": "2da59715bc23231835ab78a942409d0fb248d1b180fdab24bdcff71db4c1e7af"
+  }
+ ],
  "logs": [
   {
    "path": "out/pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed32.log",
-   "bytes": 13308,
-   "sha256": "6d0459982d886d30f8c87b3555eeefd7387545ca67367f821e193df06cf6dc31"
+   "bytes": 43999,
+   "sha256": "b9a26adea68e58cf4c160bc8cb5b6383b68ca2c75eb2b665f3e4ad71df1265b1"
   }
  ]
 }

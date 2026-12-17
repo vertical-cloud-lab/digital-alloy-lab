@@ -7,6 +7,9 @@
 #   RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
 # A follow-up session can rerun it at any time: it copies whatever has finished (a run writes its
 # JSON only when it ends; the job ids are in slurm/jobs.txt).
+# It writes no file on ORC (since 2026-12-17, when ORC's home sat at its 2,000,000-file quota and
+# the old pack.tgz/.packx/sums.txt step could not run): ORC hashes the files in place and streams
+# the tarball, and the runner checks every file it unpacks against those hashes.
 # The initial fits and optimum.json staged on ORC are copies of committed files (C's
 # orc/results_followup/c_lpbf/ for pk_lpbf and pk_smoke, results/mcmc_batch/ for the Manu
 # reproduction), so they are not copied again; MANIFEST.csv checks their sha256 against the
@@ -18,15 +21,37 @@ DEST="$HERE/results_pkgfn"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# first put back numbers that a job's log scrub took for the user id (unscrub_logs.py's docstring)
-ssh orc "cd ~/$RUN_REMOTE && venv/bin/python -" < "$HERE/unscrub_logs.py" 2>&1 | grep -E '^unscrub:' || {
-    echo "unscrub_logs.py did not run on ORC" >&2; exit 1; }
-ssh orc "bash -lc 'cd ~/$RUN_REMOTE && rm -rf .packx && tar -czf pack.tgz --exclude=\"*.tmp\" out env && mkdir .packx && tar -xzf pack.tgz -C .packx && (cd .packx && find out env -type f -print0 | sort -z | xargs -0 sha256sum) > sums.txt && rm -rf .packx'" > /dev/null 2>&1
-scp -q "orc:$RUN_REMOTE/pack.tgz" "orc:$RUN_REMOTE/sums.txt" "$TMP/"
+# first put back numbers that a job's log scrub took for the user id (unscrub_logs.py's docstring).
+# When ORC's home quota refuses every write (Disk quota exceeded, as on 2026-12-17, when even
+# rewriting an existing file failed), the same script runs on the runner's copy after the transfer
+# instead, and MANIFEST.csv lists the files it changed with ORC's sha256 next to the repo's
+UNSCRUB_HERE=0
+out_u="$(ssh orc "cd ~/$RUN_REMOTE && venv/bin/python -" < "$HERE/unscrub_logs.py" 2>&1 || true)"
+if grep -qE '^unscrub:' <<< "$out_u"; then
+    grep -E '^unscrub:' <<< "$out_u"
+elif grep -q 'Disk quota exceeded' <<< "$out_u"; then
+    echo "unscrub on ORC: refused by the home quota; it runs on the runner's copy instead"
+    UNSCRUB_HERE=1
+else
+    echo "unscrub_logs.py did not run on ORC" >&2; exit 1
+fi
+ssh orc "cd ~/$RUN_REMOTE && find out env -type f ! -name '*.tmp' -print0 | sort -z | xargs -0 sha256sum" > "$TMP/sums.txt"
+ssh orc "cd ~/$RUN_REMOTE && tar -czf - --exclude='*.tmp' out env" > "$TMP/pack.tgz"
 mkdir -p "$TMP/x"
 tar -xzf "$TMP/pack.tgz" -C "$TMP/x"
 cp "$TMP/sums.txt" "$TMP/x/sums.txt"
 (cd "$TMP/x" && sha256sum -c --quiet sums.txt) || { echo "sha256 mismatch after transfer" >&2; exit 1; }
+n_orc=$(wc -l < "$TMP/sums.txt"); n_tar=$(cd "$TMP/x" && find out env -type f | wc -l)
+echo "transfer: $n_orc files hashed on ORC, $n_tar unpacked, every sha256 matched"
+[ "$n_orc" -eq "$n_tar" ] || { echo "file counts differ" >&2; exit 1; }
+: > "$TMP/restored.txt"
+if [ "$UNSCRUB_HERE" -eq 1 ]; then
+    (cd "$TMP/x" && python3 "$OLDPWD/$HERE/unscrub_logs.py")
+    (cd "$TMP/x" && find out env -type f -print0 | sort -z | xargs -0 sha256sum) > "$TMP/sums_after.txt"
+    # the files it changed: their ORC copies keep the scrub marks until a fetch can unscrub there
+    diff <(sort "$TMP/sums.txt") <(sort "$TMP/sums_after.txt") | sed -n 's/^> [0-9a-f]\{64\}  //p' > "$TMP/restored.txt" || true
+    echo "unscrub on the runner: $(wc -l < "$TMP/restored.txt") files changed"
+fi
 
 mkdir -p "$DEST"
 for item in "$TMP/x/out/"*/; do
@@ -77,7 +102,7 @@ ign=$(git ls-files --others --ignored --exclude-standard -- "$DEST" | wc -l)
 echo "ignore check: $ign files under $DEST are ignored by .gitignore"
 [ "$ign" -eq 0 ] || { git ls-files --others --ignored --exclude-standard -- "$DEST" | head; exit 1; }
 
-python3 - "$TMP/x/sums.txt" "$DEST" "$RUN_REMOTE" <<'PY'
+python3 - "$TMP/x/sums.txt" "$DEST" "$RUN_REMOTE" "$TMP/restored.txt" <<'PY'
 import csv, gzip, hashlib, re, sys
 from pathlib import Path
 sums = {}
@@ -85,6 +110,7 @@ for ln in Path(sys.argv[1]).read_text().splitlines():
     h, p = ln.split(maxsplit=1)
     sums[p.strip()] = h
 dest, remote = Path(sys.argv[2]), sys.argv[3]
+restored = set(Path(sys.argv[4]).read_text().split()) if len(sys.argv) > 4 else set()
 c_lpbf = Path("benchmarks/partial_kgfn/orc/results_followup/c_lpbf")
 hosted = Path("benchmarks/partial_kgfn/results/mcmc_batch")
 
@@ -121,6 +147,13 @@ for p, h in sorted(sums.items()):
         copies, h_row = "ORC; repo (this branch; gzip -n, the sha256 is the decompressed file's)", h
     elif h_repo == h:
         copies, h_row = "ORC; repo (this branch)", h
+    elif p in restored and rp.exists():
+        # unscrub_logs.py put back numbers on the runner's copy (ORC's quota refused the write):
+        # listed with the repo copy's sha256, and ORC's (still scrubbed) in the note
+        sub = gzip.decompress(data) if rp.suffix == ".gz" else data
+        copies = (f"ORC (scrubbed numbers; sha256 {h}); repo (this branch; numbers put back by "
+                  f"unscrub_logs.py on the runner on {today}, ORC's home quota refused the write)")
+        h_row = hashlib.sha256(sub).hexdigest()
     elif b" ON (node) CANCELLED" in data:
         # the Slurm message of a cancelled task, with its compute-node name scrubbed: the repo
         # copy is listed with its own sha256, the ORC original's in the note

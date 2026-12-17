@@ -1,11 +1,11 @@
 {
  "slurm": {
-  "SLURM_JOB_ID": "16440246",
-  "SLURM_ARRAY_JOB_ID": "16440246",
+  "SLURM_JOB_ID": "16444610",
+  "SLURM_ARRAY_JOB_ID": "16444610",
   "SLURM_ARRAY_TASK_ID": "47",
   "SLURM_JOB_PARTITION": "m12",
   "SLURM_CPUS_PER_TASK": "2",
-  "SLURM_MEM_PER_NODE": "10240",
+  "SLURM_MEM_PER_NODE": "32768",
   "SLURM_JOB_QOS": "normal",
   "SLURM_JOB_NAME": "dal343-pkgfn"
  },
@@ -14,16 +14,16 @@
   "cpu_model": "AMD EPYC 7763 64-Core Processor",
   "cpus_on_node": 128
  },
- "utc_start": "2026-12-16T04:35:54Z",
- "utc_end": "2026-12-16T06:47:35Z",
+ "utc_start": "2026-12-16T08:55:48Z",
+ "utc_end": "2026-12-17T03:02:56Z",
  "commit": "dca04b537bda2ab18a2e69cbd4cad8cce2594fdc",
  "code_snapshot": "code/dca04b537bda",
  "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
  "commands": [
-  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 47 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds 46800"
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 47 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
  ],
  "exit_codes": [
-  137
+  0
  ],
  "environment_lock": {
   "module_list.txt": {
@@ -48,12 +48,18 @@
    "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
   }
  ],
- "outputs": [],
+ "outputs": [
+  {
+   "path": "out/pk_lpbf/pkgfn/q1/pending_long_seed47.json",
+   "bytes": 596219,
+   "sha256": "0c636261842da979fb21bbfec1166d9cbc4198eee28a49aeffd9c06b4fa5cb0c"
+  }
+ ],
  "logs": [
   {
    "path": "out/pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed47.log",
-   "bytes": 15582,
-   "sha256": "83f9e338bb9e9cbd6e4b2dfe707a3e2bffcf387b349fdb3e07ca61cf83c440b7"
+   "bytes": 48455,
+   "sha256": "48d898d204d0806a43b3dfcd77ed8c321b3b2cf6c6107c6745bd0d624a90703a"
   }
  ]
 }

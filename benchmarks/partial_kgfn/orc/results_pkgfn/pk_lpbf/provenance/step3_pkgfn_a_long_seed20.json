@@ -1,11 +1,11 @@
 {
  "slurm": {
-  "SLURM_JOB_ID": "16440267",
-  "SLURM_ARRAY_JOB_ID": "16440246",
+  "SLURM_JOB_ID": "16444631",
+  "SLURM_ARRAY_JOB_ID": "16444610",
   "SLURM_ARRAY_TASK_ID": "20",
   "SLURM_JOB_PARTITION": "m12",
   "SLURM_CPUS_PER_TASK": "2",
-  "SLURM_MEM_PER_NODE": "10240",
+  "SLURM_MEM_PER_NODE": "32768",
   "SLURM_JOB_QOS": "normal",
   "SLURM_JOB_NAME": "dal343-pkgfn"
  },
@@ -14,16 +14,16 @@
   "cpu_model": "AMD EPYC 7763 64-Core Processor",
   "cpus_on_node": 128
  },
- "utc_start": "2026-12-16T04:35:54Z",
- "utc_end": "2026-12-16T07:09:42Z",
+ "utc_start": "2026-12-16T08:55:50Z",
+ "utc_end": "2026-12-17T02:53:56Z",
  "commit": "dca04b537bda2ab18a2e69cbd4cad8cce2594fdc",
  "code_snapshot": "code/dca04b537bda",
  "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
  "commands": [
-  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 20 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds 46800"
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 20 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
  ],
  "exit_codes": [
-  137
+  0
  ],
  "environment_lock": {
   "module_list.txt": {
@@ -48,12 +48,18 @@
    "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
   }
  ],
- "outputs": [],
+ "outputs": [
+  {
+   "path": "out/pk_lpbf/pkgfn/q1/pending_long_seed20.json",
+   "bytes": 541537,
+   "sha256": "2b64036216325843b953e9a22812f42187cf693d9cd34657997448d41ca4ee5a"
+  }
+ ],
  "logs": [
   {
    "path": "out/pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed20.log",
-   "bytes": 13011,
-   "sha256": "6fc08c19108f205555907b03317717f6c65802b85b5c6f32e5ec37cd8406bae4"
+   "bytes": 43786,
+   "sha256": "11a22fd97146afd13caa5473efe8cb9ab61213fcc05f7731e2e4704b291034a7"
   }
  ]
 }

@@ -14,10 +14,15 @@ and updates the log's size and sha256 in the task's provenance record, so that O
 the repository's stay the same files. A run killed before writing its JSON (out of memory) has
 its costs rebuilt from the log itself: each step's cost is the previous one plus its group's.
 Any other match stays scrubbed. It prints counts only, never the value.
+
+Each file is rewritten through a temporary file next to it. If the home file quota refuses that
+new file (``EDQUOT``: ORC's home sat at its 2,000,000-file limit on 2026-12-17), the file is
+rewritten in place instead, which needs no new file.
 """
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import re
@@ -78,6 +83,21 @@ def restore_from_log(text: str, atomization: float, n_init: int = 16) -> tuple[s
     return "\n".join(out), n
 
 
+def write(path: Path, text: str, suffix: str) -> None:
+    """Replace ``path``'s contents: through ``path`` + ``suffix`` and a rename, or in place when
+    the file quota refuses the temporary file."""
+    tmp = path.with_suffix(suffix)
+    try:
+        tmp.write_text(text)
+    except OSError as e:
+        if e.errno != errno.EDQUOT:
+            raise
+        tmp.unlink(missing_ok=True)
+        path.write_text(text)
+        return
+    tmp.replace(path)
+
+
 def main(root: Path = Path(".")) -> None:
     fixed: dict[str, tuple[int, str]] = {}
     numbers = left = waiting = 0
@@ -95,9 +115,7 @@ def main(root: Path = Path(".")) -> None:
             continue
         left += new.count("<uid>")
         if n:
-            tmp = log.with_suffix(".log.tmp")
-            tmp.write_text(new)
-            tmp.replace(log)
+            write(log, new, ".log.tmp")
             data = log.read_bytes()
             fixed[str(log.relative_to(root))] = (len(data), hashlib.sha256(data).hexdigest())
             numbers += n
@@ -110,9 +128,7 @@ def main(root: Path = Path(".")) -> None:
                 entry["bytes"], entry["sha256"] = fixed[entry["path"]]
                 hit = True
         if hit:
-            tmp = prov.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(rec, indent=1))  # provenance.py's format
-            tmp.replace(prov)
+            write(prov, json.dumps(rec, indent=1), ".json.tmp")  # provenance.py's format
             records += 1
     print(f"unscrub: {numbers} numbers restored in {len(fixed)} logs, {records} provenance records updated, "
           f"{left} other scrub marks kept, {waiting} logs of running tasks skipped")

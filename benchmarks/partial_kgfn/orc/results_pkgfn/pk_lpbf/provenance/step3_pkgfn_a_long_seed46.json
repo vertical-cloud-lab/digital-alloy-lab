@@ -1,11 +1,11 @@
 {
  "slurm": {
-  "SLURM_JOB_ID": "16440293",
-  "SLURM_ARRAY_JOB_ID": "16440246",
+  "SLURM_JOB_ID": "16444657",
+  "SLURM_ARRAY_JOB_ID": "16444610",
   "SLURM_ARRAY_TASK_ID": "46",
   "SLURM_JOB_PARTITION": "m12",
   "SLURM_CPUS_PER_TASK": "2",
-  "SLURM_MEM_PER_NODE": "10240",
+  "SLURM_MEM_PER_NODE": "32768",
   "SLURM_JOB_QOS": "normal",
   "SLURM_JOB_NAME": "dal343-pkgfn"
  },
@@ -14,16 +14,16 @@
   "cpu_model": "AMD EPYC 7763 64-Core Processor",
   "cpus_on_node": 128
  },
- "utc_start": "2026-12-16T04:35:52Z",
- "utc_end": "2026-12-16T06:42:57Z",
+ "utc_start": "2026-12-16T08:55:50Z",
+ "utc_end": "2026-12-17T01:38:43Z",
  "commit": "dca04b537bda2ab18a2e69cbd4cad8cce2594fdc",
  "code_snapshot": "code/dca04b537bda",
  "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
  "commands": [
-  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 46 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds 46800"
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 46 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
  ],
  "exit_codes": [
-  137
+  0
  ],
  "environment_lock": {
   "module_list.txt": {
@@ -48,12 +48,18 @@
    "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
   }
  ],
- "outputs": [],
+ "outputs": [
+  {
+   "path": "out/pk_lpbf/pkgfn/q1/pending_long_seed46.json",
+   "bytes": 570324,
+   "sha256": "da5610ea75ae3a6ea30af71fffbb42106989434946e852180370cb7e45e0941f"
+  }
+ ],
  "logs": [
   {
    "path": "out/pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed46.log",
-   "bytes": 15288,
-   "sha256": "109669f8bddee90ed8ad4d381f9af3419175468f9895a266bb302ee6d7b115d7"
+   "bytes": 45470,
+   "sha256": "3cbe59442969ed24a245037239ab49bc2deec3436ca8860ab511aad19f329db7"
   }
  ]
 }
