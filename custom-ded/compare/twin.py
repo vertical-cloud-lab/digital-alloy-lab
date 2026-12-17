@@ -224,8 +224,8 @@ P = dict(
     char_consumables_usd=(11.0, "mount and polish $5, plus ICP on one in ten at $60: estimate"),
     # calendar mode: first part, working weeks from the order
     weeks_lpbf=((4.7, 6.7, 15.1), "PR 294's Pareto pick, first E8 bars (desktop-lpbf/pareto/README.md)"),
-    weeks_ded=((18.7, 27.9, 48.4), "the DED fast track's powder-gradient pick (goal 3), one student at 20 h a week "
-                                   "(custom-ded/fast-track/out/summary.json, read 2026-12-16 22:10 UTC)"),
+    weeks_ded=((13.8, 21.3, 38.0), "the DED fast track's final powder-gradient pick (goal 3, 800 W), one student at "
+                                   "20 h a week (custom-ded/fast-track/out/summary.json, read 2026-12-17 00:04 UTC)"),
 )
 
 

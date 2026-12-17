@@ -10,8 +10,8 @@ and for both.
 **Status: nothing here has been bought, built, quoted by a person, or reviewed by BYU's Laser Safety Officer (LSO),
 EHS or the Fire Marshal.** Every number links to its source, comes from a model in this repo ([`twin.py`](twin.py) or
 the two studies' scripts), or is labeled "estimate". Prices over $1,000 are rounded to the nearest $500 in prose. The
-other folders of this study were still being written while this one was; numbers from them were read between 21:50
-and 23:40 UTC on 2026-12-16 (section 8).
+other folders of this study were still being written while this one was; numbers from them were read between 21:50 UTC
+on 2026-12-16 and 00:04 UTC on 2026-12-17 (section 8).
 
 | File | What it is |
 |---|---|
@@ -29,20 +29,21 @@ and 23:40 UTC on 2026-12-16 (section 8).
 after the LPBF is running.** The LPBF is ready to order and fits the room as it is: PR 294's pick makes its first
 tensile bars about 7 working weeks after the order (4.7-15.1) for about $75,500 all-in ($60,500-92,000), runs on an
 existing circuit (1PA-3,5, if Facilities confirms it is free), has EHS approval for the aluminum work, and is what the
-PI chose to build first ([decisions][dec], items 1 and 5). The DED is a one-day design: its first dense wall is about
-28 weeks out (18.7-48.4), at about $58,500 expected but anywhere from $28,000 to $184,500, and its 1 kW laser needs
-new power: a 208 V 40 A circuit, a bigger transformer, or a panel on the atomizer's transformer interlocked with it.
-The LPBF also fills the bigger gap: the lab has no working LPBF today (Utah's Aconity is down and BYU's M2 is broken,
-[200 W study][p200w]), while it already uses copper DED time at Utah and Mines, which is how the submitted ONR YIP
-plans its DED work. The twin, though, says the DED is by far the better discovery machine: with the same 40 hours a
-week of people it screens about 540 compositions a year to the LPBF's 33, at about $53 against $769 of consumables and
-3.5 against 28 people-hours a composition, because every LPBF composition needs its own successful aluminum atomizer
-run while one copper run feeds about 20 DED pads. So ask Facilities now for one new 208 V 40 A two-pole circuit (or
-the 45 kVA transformer), keep proving copper lots on the atomizer, and start building the DED when the LPBF prints its
-first bars or the ONR YIP is funded, whichever comes first. Built in that order the two share the atomizer, argon and
-O₂ monitoring, eyewear, glovebox, robots, controls patterns, the LSO program and the people; the atomizer becomes
-their common bottleneck, so the LPBF needs a second powder route (blended feed lifts it to about 160 compositions a
-year in the twin) before the DED arrives.
+PI chose to build first ([decisions][dec], items 1 and 5). The DED is a one-day design: the fast track's cheapest
+powder-fed pick makes its first dense wall about 21 weeks after the order (13.8-38.0) for about $68,000
+($37,500-148,000), CuDED-1 as designed costs about $60,500 expected after its price audit ($27,500-184,500), and
+either needs new power: a 208 V 40 A circuit, a bigger transformer, or a panel on the atomizer's transformer
+interlocked with it. The LPBF also fills the bigger gap: the lab has no working LPBF today (Utah's Aconity is down and
+BYU's M2 is broken, [200 W study][p200w]), while it already uses copper DED time at Utah and Mines, which is how the
+submitted ONR YIP plans its DED work. The twin, though, says the DED is by far the better discovery machine: with the
+same 40 hours a week of people it screens about 540 compositions a year to the LPBF's 33, at about $53 against $769 of
+consumables and 3.5 against 28 people-hours a composition, because every LPBF composition needs its own successful
+aluminum atomizer run while one copper run feeds about 20 DED pads. So ask Facilities now for one new 208 V 40 A
+two-pole circuit (or the 45 kVA transformer), keep proving copper lots on the atomizer, and start building the DED
+when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first. Built in that order the two share
+the atomizer, argon and O₂ monitoring, eyewear, glovebox, robots, controls patterns, the LSO program and the people;
+the atomizer becomes their common bottleneck, so the LPBF needs a second powder route (blended feed lifts it to about
+160 compositions a year in the twin) before the DED arrives.
 
 ## 2. The comparison
 
@@ -51,10 +52,10 @@ with P10-P90.
 
 | | Al LPBF (PR 294's pick, FT-1 class) | Cu DED (CuDED-1, this study) | Favors |
 |---|---|---|---|
-| **Machine** | used IPG 400 W single-mode 1070 nm fiber laser, galvo, argon purge box ([pareto][p294pareto]) | 1 kW 1080 nm fiber laser, coaxial 4-jet head, two disc feeders and a small-lot feeder, 300 x 300 x 200 mm gantry in a 0.38 m³ steel argon chamber, 400 °C plate heater ([architecture](../design/architecture.md)); the fast track's powder pick uses 1.5 kW ([fast track](../fast-track/README.md)) | |
-| **Capital cost**, low / expected / high | $60,500 / $75,500 / $92,000 all-in, $85,000 expected with CB 154 facility work ([pareto][p294pareto]); FT-1 alone $48,500-78,000 ([summary][p294ftsum]) | machine with 10 % contingency $26,000 / $53,000 / $171,500; with facility work $28,000 / $58,500 / $184,500 ([BOM totals](../design/out/bom-totals.md), 54 of 75 lines estimates); the design's live-price audit of 14 of those lines, not yet applied to the BOM, gives $25,500 / $55,500 / $171,500 ($60,500 expected with facility work), with about $4,000 of duty on the Chinese parts not yet carried (estimate) ([audit](../design/audit/README.md)); the fast track's powder pick (1.5 kW, lab-built feeder, on a panel on the atomizer's transformer) $35,500 / $69,500 / $146,000 with facility work and approvals, and CuDED-1 itself in the fast track's model, with commercial feeders, $42,000 / $79,500 / $162,000 ([fast track](../fast-track/README.md)) | tie on the expected cost; LPBF on certainty |
-| **Time to first part** | first sub-size E8 bars 6.7 working weeks from the order (4.7-15.1) ([pareto][p294pareto]) | first dense wall 27.9 weeks (18.7-48.4) with one student at 20 h a week, 18.6 (11.6-34.8) with two, the fast track's closest basis to the LPBF's; CuDED-1 with commercial feeders 22.3 (14.7-39.5) ([fast track](../fast-track/README.md)) | LPBF, 3-4 times sooner |
-| **Build labor** | FT-1's made pieces take 81-164 shop hours, 44-90 more for FT-1T3; the Pareto pick outsources the machining and assembles with two people ([fast track][p294ft], [pareto][p294pareto]) | 378 build hours for the fast track's powder pick, at 20 h a week of one student ([fast track](../fast-track/README.md)); labor is not costed in CuDED-1's BOM | LPBF |
+| **Machine** | used IPG 400 W single-mode 1070 nm fiber laser, galvo, argon purge box ([pareto][p294pareto]) | 1 kW 1080 nm fiber laser, coaxial 4-jet head, two disc feeders and a small-lot feeder, 300 x 300 x 200 mm gantry in a 0.38 m³ steel argon chamber, 400 °C plate heater ([architecture](../design/architecture.md)); the fast track's cheapest powder-fed pick uses an 800 W air-cooled laser, two Chinese disc feeders and a 400 °C plate ([fast track](../fast-track/README.md)) | |
+| **Capital cost**, low / expected / high | $60,500 / $75,500 / $92,000 all-in, $85,000 expected with CB 154 facility work ([pareto][p294pareto]); FT-1 alone $48,500-78,000 ([summary][p294ftsum]) | CuDED-1, machine with 10 % contingency: $26,000 / $53,000 / $171,500, with facility work $28,000 / $58,500 / $184,500 ([BOM totals](../design/out/bom-totals.md), 54 of 75 lines estimates); after the design's live-price audit of 14 lines (not yet applied to the BOM) $25,500 / $55,500 / $171,500, with facility work $27,500 / $60,500 / $184,500, with about $4,000 of duty on the Chinese parts not yet carried (estimate) ([audit](../design/audit/README.md)); CuDED-1 in the fast track's model $41,500 / $73,500 / $153,500, which prices the Class 1 laser kit and the facility work and approvals higher (both estimates); the fast track's cheapest powder-fed pick (800 W) $37,500 / $68,000 / $148,000, with the laser's price an estimate ([fast track](../fast-track/README.md)) | tie on the expected cost; LPBF on certainty |
+| **Time to first part** | first sub-size E8 bars 6.7 working weeks from the order (4.7-15.1) ([pareto][p294pareto]) | the fast track's cheapest powder-fed pick: first dense wall 21.3 weeks (13.8-38.0) with one student at 20 h a week, 15.0 with two, the fast track's closest basis to the LPBF's; CuDED-1 22.3 (14.7-39.5) ([fast track](../fast-track/README.md)) | LPBF, 2-3 times sooner |
+| **Build labor** | FT-1's made pieces take 81-164 shop hours, 44-90 more for FT-1T3; the Pareto pick outsources the machining and assembles with two people ([fast track][p294ft], [pareto][p294pareto]) | 266 build hours for the fast track's powder-fed pick and 286 for CuDED-1, at 20 h a week of one student ([fast track](../fast-track/README.md)); labor is not costed in CuDED-1's BOM | LPBF |
 | **Density** | FLAIME's density-cube gate is 99.5 % ([project page](../../docs/index.html)); not yet shown on FT-1 | 99.5 % expected for Cu-alloy walls from the published record ([fast track](../fast-track/README.md)) | tie |
 | **Resolution, surface** | 30 µm layers (10 mm in 333 layers, [summary][p294ftsum]); LPBF surface, Ra about 5-15 µm (estimate) | bead about 1-2 mm wide; surface needs machining (estimate) | LPBF |
 | **Size** | Ø40 coupons 10 mm tall; T3 plate 112 x 51 mm with three 104 x 13 mm blanks for sub-size E8 bars ([fast track][p294ft]) | 300 x 300 x 200 mm travel; 15 x 15 x 8 mm pads, walls, repair coupons ([architecture](../design/architecture.md), [throughput](../lab-fit/library_throughput_out.md)) | DED |
@@ -71,12 +72,12 @@ with P10-P90.
 | **Safety: fume, powder** | 15-63 µm Al powder is combustible: glovebox, bonded parts, Class D; no nickel; EHS approved the aluminum work ([decisions][dec] item 5) | nickel fume (NIOSH REL 0.015 mg/m³) needs 99.6-99.9 % capture for CuNi 70/30: sealed chamber, HEPA, duct out; coarser powder ([safety](../safety/README.md)) | LPBF |
 | **Safety: argon** | about 3.1-4.5 std m³ per Ø40 build with its purge; about 15 per T3 build ([summary][p294ftsum]) | 25 L/min while depositing, about one size-300 cylinder per 4 h build day, about 10 a month ([gas budget](../design/out/gas-budget.md)); one cylinder released leaves 20.0 % O₂ in CB 154, a 180 L liquid cylinder 12.3 % ([safety](../safety/README.md)) | LPBF |
 | **Room: footprint** | bench-top, on a 72 x 36 in. bench, 614 lb loaded ([fixturing][p294fix]) | 1320 x 871 mm, 2142 mm tall, about 625 kg (estimate); the door swings 800 mm; the welded frame is 850 mm at its narrowest, and CB 154's door widths are not recorded ([CAD checks](../cad/out/checks.md)) | LPBF |
-| **Room: power** | laser on a 208/240 V 15 A two-pole circuit: plan C re-uses 1PA-3,5, no new circuit ([CB 154][p294cb154], [pareto][p294pareto]) | 1PA-3,5 carries only a 300-400 W laser; 1 kW needs a new 208 V 40 A two-pole circuit (about $2,500, estimate), a panel on the atomizer's transformer interlocked with the atomizer (up to 2.5 kW), or the 45 kVA transformer (2.4 kW) ([power budget](../design/out/power-budget.md)); the fast track's powder pick is costed on that panel ([fast track](../fast-track/README.md)) | LPBF |
+| **Room: power** | laser on a 208/240 V 15 A two-pole circuit: plan C re-uses 1PA-3,5, no new circuit ([CB 154][p294cb154], [pareto][p294pareto]) | 1PA-3,5 carries only a 300-400 W laser; 1 kW needs a new 208 V 40 A two-pole circuit (about $2,500, estimate), a panel on the atomizer's transformer interlocked with the atomizer (up to 2.5 kW), or the 45 kVA transformer (2.4 kW) ([power budget](../design/out/power-budget.md)); the fast track's powder-fed pick needs the new circuit (2.7 kW for its laser plus 2.7 kW for the rest, [fast track](../fast-track/README.md)); PR 294 asks for 1PA-3,5 for its own laser, so if both are built the DED needs the new circuit or the panel regardless | LPBF |
 | **Room: chilled water** | about 3 L/min of 7 °C water at full load, through a closed loop ([cooling][p294cool]) | 3.8 L/min design, 2.0 L/min typical, about 13 % of the atomizer's flow ([architecture](../design/architecture.md)) | tie; the building's spare capacity is unknown for both |
 | **Room: exhaust, gas** | building exhaust close by; cylinders on the existing racks ([CB 154][p294cb154]) | HEPA exhaust ducted to the building exhaust (about $1,500, estimate); a two-cylinder argon manifold ([BOM](../design/bom.csv) F03, G08) | LPBF |
 | **Shared if both are built** | atomizer; argon supply, manifold and O₂ monitor; Class D, lit sign, 1070 nm eyewear; chilled-water tie-in at the atomizer's branch; glovebox and combustible-dust vacuum; UR12e on MiR250 for powder moves ([decisions][dec] item 17); safety-relay and controls patterns; the LSO program; people and the characterization bench | about $4,500 ($2,500-9,000) of the DED's BOM is already bought if the LPBF comes first (lines S05, S07, S08, S09, G08, P08, F01 of the [BOM](../design/bom.csv)); lasers, optics, motion and powder delivery are not shared; the atomizer becomes the bottleneck (twin, section 3) | both |
 | **Availability, first year** | 59 % (49-68 %) as designed, 84 % (77-91 %) with $9,500-24,000 of changes ([reliability][p294rel]) | 54 % (42-65 %) as designed, 82 % (76-89 %) with the same changes (twin: FT-1's causes with estimated multipliers, [reliability check](out/reliability_check.md)) | tie |
-| **Risk** | used laser chain with no spares; Al powder from the atomizer not yet shown; the gantry rings at 33.7 Hz on the bench against 60 Hz wanted ([reliability][p294rel], [200 W study][p200w], [fixturing][p294fix]) | one-day design, 54 of 75 BOM lines estimates; risk score 0.40 ([fast track](../fast-track/README.md)); IR back reflection; lab-built feeder; new circuit or an interlocked panel; LSO review and field evaluation | LPBF |
+| **Risk** | used laser chain with no spares; Al powder from the atomizer not yet shown; the gantry rings at 33.7 Hz on the bench against 60 Hz wanted ([reliability][p294rel], [200 W study][p200w], [fixturing][p294fix]) | one-day design, 54 of 75 BOM lines estimates; risk score 0.36 ([fast track](../fast-track/README.md)); IR back reflection; feeders from overseas sellers; new circuit or an interlocked panel; LSO review and field evaluation | LPBF |
 | **What it does for the science** | the lab's only LPBF; the route FLAIME proposes for aluminum: tracks, cubes, sub-size E8 bars in the process the alloys are meant for ([project page](../../docs/index.html)) | the route the ONR YIP proposes for Cu-Ni-Al-Fe-Mn; with five feeders it reaches the whole design box, which a 4-feeder machine like Mines' X2 can't (40 % at best) ([alloy discovery](../lab-fit/alloy-discovery.md)); graded walls and repair coupons | both; each serves one alloy family and neither prints the other's |
 
 **Feeders.** The twin's DED numbers assume the five-feeder set that reaches the whole box (Cu, Monel 400, Al-50Cu, Fe
@@ -108,7 +109,7 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
   multipliers: no galvo, recoater or piston; more filter loading at 50 % catchment, three times FT-1's back-reflection
   damage on copper, more leaks in a 0.38 m³ chamber, and nozzle-tip clogs (all estimates, listed with their reasons in
   the check). The atomizer is down about 60 working days a year (6 faults of about 10 days, estimate).
-- **Calendar rows:** each machine starts on its sampled first-part date (LPBF 4.7-6.7-15.1 weeks, DED 18.7-27.9-48.4,
+- **Calendar rows:** each machine starts on its sampled first-part date (LPBF 4.7-6.7-15.1 weeks, DED 13.8-21.3-38.0,
   triangular), and the second machine of a pair starts after the first is done.
 
 | Scenario | Compositions a year | on the DED | on the LPBF | Good atomizer lots a week | Powder used, kg | $ a composition | of which argon | People-hours a composition |
@@ -124,10 +125,10 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 | Af. Cu DED alone, half the characterization hours (sensitivity) | 790 (588-938) | 790 |  | 0.55 | 47.0 | 50 (42-62) | 20 | 2.2 (1.9-2.5) |
 | C40. Both, 40 h a week of people (sensitivity) | 319 (261-374) | 290 | 26 (12-40) | 0.91 | 21.0 | 123 (96-153) | 52 | 6.0 (5.2-6.8) |
 | C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (338-541) | 399 | 46 (24-68) | 1.41 | 28.4 | 129 (100-174) | 57 | 6.1 (5.2-7.2) |
-| First year from the order: DED alone | 183 (78-275) | 183 |  | 0.17 | 11.8 | 70 (53-95) | 24 | 3.6 (3.3-4.2) |
+| First year from the order: DED alone | 257 (168-347) | 257 |  | 0.22 | 16.6 | 61 (50-76) | 23 | 3.6 (3.3-4.0) |
 | First year from the order: LPBF alone | 27 (14-40) |  | 27 (14-40) | 0.65 | 2.2 | 781 (530-1,389) | 382 | 28.4 (20.9-48.7) |
-| First year from the order: LPBF, then DED | 114 (29-208) | 87 | 25 (12-38) | 0.70 | 8.2 | 243 (143-755) | 108 | 9.4 (6.4-25.4) |
-| First year from the order: DED, then LPBF | 184 (81-294) | 179 | 5 (0-13) | 0.30 | 12.1 | 91 (71-124) | 33 | 4.3 (3.7-5.1) |
+| First year from the order: LPBF, then DED | 183 (91-275) | 160 | 24 (12-38) | 0.73 | 12.5 | 162 (117-269) | 71 | 7.0 (5.6-10.6) |
+| First year from the order: DED, then LPBF | 266 (169-364) | 257 | 8 (3-19) | 0.44 | 17.0 | 86 (69-112) | 34 | 4.4 (3.9-5.1) |
 
 Full table with availability, atomizer runs, charge and days to 40 compositions:
 [`out/twin_summary.md`](out/twin_summary.md). Powder used is the DED's feed or the LPBF's beds, kg a year (mean).
@@ -160,9 +161,9 @@ What the twin says:
    both), adding the LPBF costs the DED almost half its output (290 against 539) for 26 aluminum compositions; more
    atomizer runs move people from DED pads to aluminum lots (C5: LPBF 46, DED 399). The third person is what adds
    the second machine's output.
-5. **In the first year from the order, DED first screens the most** (184 against 114 for LPBF first), because the
-   DED's compositions are cheap once it runs, even though it starts about five months later. That is the throughput
-   case for the DED; section 4 weighs it against everything else.
+5. **In the first year from the order, DED first screens the most** (266 against 183 for LPBF first), because the
+   DED's compositions are cheap once it runs, even though it starts about three and a half months later. That is the
+   throughput case for the DED; section 4 weighs it against everything else.
 
 **Limits of the twin.** It counts a DED pad and an LPBF coupon the same, though they answer different questions
 (composition screening in one alloy family, against printability and properties in the process the other family is
@@ -200,9 +201,9 @@ median total.
   leads in section 6.
 - With five feeders it reaches the whole Cu-Ni-Al-Fe-Mn box, which the 4-feeder machine at Mines can't
   ([alloy discovery](../lab-fit/alloy-discovery.md)).
-- Its weaknesses are schedule and facility: about 28 weeks to the first wall (18.7-48.4) from a one-day design whose
+- Its weaknesses are schedule and facility: about 21 weeks to the first wall (13.8-38.0) from a one-day design whose
   cost range runs past $180,000, new power (a circuit or an interlocked panel), a Class 1 box for a 1 kW beam that
-  reflects off copper, and nickel fume. The first year from the order still favors it on throughput (twin: 183 alone,
+  reflects off copper, and nickel fume. The first year from the order still favors it on throughput (twin: 257 alone,
   against 27 for the LPBF alone).
 
 ## 5. What would change the answer
@@ -227,7 +228,7 @@ median total.
   funding.
 - **Aluminum powder from the atomizer stays out of reach.** Then the LPBF has no discovery role beyond bought alloys
   until a blended feed works (twin Bb: 158 a year); if that also fails, build the DED first.
-- **Year-one throughput is the only goal.** Then DED first (twin: 184 against 114 compositions in the first year from
+- **Year-one throughput is the only goal.** Then DED first (twin: 266 against 183 compositions in the first year from
   the order), accepting the later first part, the new power and a less mature design.
 - **Copper parts or repairs, not composition screening.** Then a wire-arc machine (pulsed MIG, about $36,000 and 11.5
   weeks, the fast track's goal 1) beats both; it can't grade compositions.
@@ -282,11 +283,12 @@ TWIN_RUNS=20 /tmp/venv312/bin/python custom-ded/compare/twin.py   # quick check,
 
 Needs numpy, pandas and matplotlib. It writes `out/` and `img/twin.png`. Numbers read from the other folders of this
 study, and when: the CuDED-1 BOM, power, gas and cooling (design, read 21:58 UTC) and its price audit (23:31 UTC); the
-fast track's picks and weeks (read 23:30 UTC; `weeks_ded` in `twin.py`, unchanged since 22:10); the CAD footprint and
-mass (re-read 23:32 UTC); safety, lab-fit, routes and melt-pool files from branch `claude/custom-ded-cu-20261216`
-(22:15 UTC); the chamber purge model (`../sim/stream-gas/`, 23:01 UTC). The chart colors are the dataviz reference
-palette's first three categorical slots, checked for color-vision deficiency (worst adjacent ΔE 12.6); two of them are
-below 3:1 contrast on white, so every series is labeled in text and the table above carries the same numbers.
+fast track's final picks and weeks (read 00:04 UTC on 2026-12-17, which set `weeks_ded` in `twin.py`); the CAD
+footprint and mass (re-read 23:32 UTC); safety, lab-fit, routes and melt-pool files from branch
+`claude/custom-ded-cu-20261216` (22:15 UTC); the chamber purge model (`../sim/stream-gas/`, 23:01 UTC). The chart
+colors are the dataviz reference palette's first three categorical slots, checked for color-vision deficiency (worst
+adjacent ΔE 12.6); two of them are below 3:1 contrast on white, so every series is labeled in text and the table above
+carries the same numbers.
 
 [p294]: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294
 [p294pareto]: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/pareto/README.md
