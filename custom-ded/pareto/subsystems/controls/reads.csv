@@ -46,3 +46,6 @@ utc,url,method,what,result
 2026-12-17 04:34 UTC,https://www.steinerelectric.com/Product/SIMATIC-6ES7214-1AG40-0XB0-CPU-Module20-4-28-8-VDC2-A14-Inputs10-Outputs-821939,pi-browser,"Siemens S7-1200 CPU 1214C DC/DC/DC (6ES7214-1AG40-0XB0): 'Your Cost: $931.25/ea', 'Currently Out of Stock' (Steiner Electric)",ok (plain curl got a script page)
 2026-12-17 04:35 UTC,https://www.digikey.com/en/products/result?keywords=G12180-010A,pi-browser,Hamamatsu G12180-010A InGaAs photodiode at Digi-Key,no match
 2026-12-17 04:35 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=FGA21,pi-browser,"Thorlabs FGA21 InGaAs photodiode, 25 ns rise, 2 mm: $283.44, Available Today",ok
+2026-12-17 05:04 UTC,http://store.mesanet.com/index.php?route=product/product&product_id=374,curl,Mesa 7I96S re-read,"US$149.00, 'Availability: Out Of Stock' (still)"
+2026-12-17 05:04 UTC,http://store.mesanet.com/index.php?route=product/product&product_id=410,curl,Mesa 7I84U re-read,"US$79.00, 'Availability: Out Of Stock' (still)"
+2026-12-17 05:04 UTC,http://store.mesanet.com/index.php?route=product/product&product_id=399,curl,Mesa 7I76EU re-read,"US$219.00, 'Availability: 51' (still in stock)"
