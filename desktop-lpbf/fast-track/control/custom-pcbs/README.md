@@ -175,7 +175,7 @@ standoffs, so the logic ground meets the frame only through the Pi.
 the package is fixed) and the net it goes to, in four domains. It writes [`out/phb-netlist.csv`](out/phb-netlist.csv) for
 the layout run and checks the design ([`out/phb-erc.txt`](out/phb-erc.txt)): no net touches two domains, every net
 has at least two pins, every IC's supply has a capacitor to its own domain's ground, OUT_EN has its 4.7 kΩ pull-down,
-and the vibrator's inputs default to brake. `python draw_phb.py` draws the sheets from the same data, so the drawing
+WDI its 1 kΩ pull-down, and the vibrator's inputs default to brake. `python draw_phb.py` draws the sheets from the same data, so the drawing
 and the netlist can't disagree. It is a net-label schematic: pins with the same label are connected, colored by
 domain.
 
