@@ -29,9 +29,10 @@ below is an estimate from public contractor, wage and distributor data ([`out/ro
   Two answers pick one of four plans: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free (A7).
   Both machines together cost **about $5,000 with one new breaker space if both answers are yes, up to about $8,500
   and five spaces if both are no**, in one visit. FT-1's share is about $3,500–5,000, or up to $6,500 if 1PA-12 isn't free.
-- **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.2 kW from the wall (JPT, IPG
-  or MAX class) with every load at its maximum. It costs about $1,500 ($600–3,000) and takes a few weeks, including a
-  run of about 9 m into the enclosure. It doesn't carry the BOM's Raycus RFL-C1000, which draws 4.0 kW.
+- **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.7 kW from the wall with
+  every load at its maximum: a JPT, IPG or MAX laser (2.5–3.2 kW) fits. It costs about $1,500 ($600–3,000) and takes a
+  few weeks, including a run of about 9 m into the enclosure. It doesn't carry the BOM's Raycus RFL-C1000, which draws
+  4.0 kW.
 - **If the twist-lock is taken,** the DED needs one of these:
   - a new 208 V circuit at 40 or 60 A (b' or b'60), about $4,500 either way. The 60 A one carries the RFL-C1000 and a
     1.5 kW laser.
@@ -54,6 +55,7 @@ The one-page message to Facilities is [`facilities-request.md`](facilities-reque
 | [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities, for both machines, following up the Dec 17 visit: the message to send |
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in four plans set by the answers to A2 and A7: new spaces in panel 1PA, load per phase, one-visit cost and FT-1's share, heat into the room |
 | [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, and the circuits each plan adds for FT-1 and the DED |
+| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs, and checks 30 numbers typed in the request, this README and the questions against the models (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
 | [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
@@ -72,6 +74,7 @@ python custom-ded/day0/circuits.py         # < 1 s: both machines' circuits, fou
                                            #        allocation table
 python custom-ded/day0/lso_numbers.py      # < 1 s: the LSO's hazard numbers
 python custom-ded/day0/one_line.py         # < 1 s: out/one-line.svg (PNG: headless Chrome, see its docstring)
+python custom-ded/day0/check_day0.py       # < 1 s: outputs current? prose numbers = models? (writes nothing)
 ```
 
 ## Open items for the rest of the study
@@ -93,9 +96,10 @@ Found here, but in files this ping doesn't own:
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §6).
 - **BOM line F02** keeps $2,500 ($1,000–8,000), since several documents quote the BOM's totals. If the route is
   (b') or (b'60), it becomes about $4,500, and the with-facility totals rise by about $2,000.
-- **The laser and the twist-lock:** route (b'') needs a laser drawing no more than about 3.2 kW from the wall (JPT,
-  IPG, or MAX's MFSC-1000X at 3.2 kW). BOM line L01 is the Raycus RFL-C1000 at 4.0 kW. The PI's decision 3 (1 vs
-  1.5 kW) should weigh this.
+- **The laser and the twist-lock:** route (b'') carries a laser drawing up to about 3.7 kW from the wall, so a JPT,
+  an IPG or MAX's MFSC-1000X (3.2 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't. The PI's decision 3
+  (1 vs 1.5 kW) should weigh this. (The last run's README said 3.2 kW here; that was the MAX laser's draw, not the
+  route's limit.)
 - **BOM line C08's note** says the Raycus asks for 230 V ±10 %. The RFL-C1000's own user guide (Table 5) says
   220 V ±10 % (198–242 V).
 - **`../design/architecture.md` §6** asks for a window "rated OD 8+ at 1,080 nm". The study's own numbers need at most
