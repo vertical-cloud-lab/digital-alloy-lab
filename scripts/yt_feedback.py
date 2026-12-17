@@ -11,8 +11,9 @@ An issue rather than a file, so runs on any branch and the scheduled job share i
     python scripts/yt_feedback.py list [--status open,needs-sterling] [--topic door]
     python scripts/yt_feedback.py set <id> [<id> ...] status=addressed note="v4 (abc123): rails cut"
 
-Reads YouTube with YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 (upload + read; read is all this
-uses) and GitHub with gh. Needs PyYAML and youtube/requirements.txt.
+Reads YouTube with YOUTUBE_API_KEY, a read-only Data API key: listing comments with
+OAuth needs the youtube.force-ssl scope, which the upload token doesn't have (and which
+could also delete comments). GitHub through gh. Needs PyYAML and youtube/requirements.txt.
 """
 
 from __future__ import annotations
@@ -61,9 +62,12 @@ def write_log(entries: list[dict]) -> None:
 
 def fetch() -> list[dict]:
     """Every comment and reply on every video in the playlists, oldest first."""
+    from googleapiclient.discovery import build
     from googleapiclient.errors import HttpError
-    from yt_service import get_youtube_service
-    yt = get_youtube_service("upload")
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not key:
+        sys.exit("YOUTUBE_API_KEY is not set (a read-only YouTube Data API key; see the docstring).")
+    yt = build("youtube", "v3", developerKey=key, cache_discovery=False)
     vids = []
     for pl in PLAYLISTS:
         req = yt.playlistItems().list(part="contentDetails", playlistId=pl, maxResults=50)
@@ -87,7 +91,11 @@ def fetch() -> list[dict]:
                                                      textFormat="plainText").execute()["items"]
                     out += [_row(vid, c, top["id"]) for c in replies]
                 req = yt.commentThreads().list_next(req, r)
-        except HttpError as e:  # comments off, or a video that is gone
+        except HttpError as e:
+            # Comments turned off, or a video that is gone or private: skip it.
+            # Anything else (bad key, quota, scopes) must fail the job, not look like "no new comments".
+            if not any(r in str(e.content) for r in ("commentsDisabled", "videoNotFound", "forbidden")):
+                sys.exit(f"YouTube refused the request for {vid}: {e.reason}")
             print(f"skipped {vid}: {e.reason}", file=sys.stderr)
     return sorted(out, key=lambda c: c["posted"])
 
