@@ -2,7 +2,7 @@ slug: w7x-lpbf-cucrzr-target-module-heat-sink
 part: 'W7-X tungsten divertor: single-piece LPBF CuCrZr target-module heat sink with integrated manifold (280 mm
   mock-up)'
 catalog_id: w7x-lpbf-cucrzr-target-module-heat-sink
-generated_utc: '2026-12-17T22:03:45Z'
+generated_utc: '2026-12-17T22:33:12Z'
 fidelity:
   grade: D
   reason: the 280 x 280 mm mock-up size, the ~50 mm module thickness and the one-inlet/one-outlet integrated manifold
@@ -17,7 +17,7 @@ sources:
       (IAEA FEC 2025 synopsis)
     org: CEA IRFM, IPP, FZJ, F4E and partners
     date: '2025'
-    url: https://conferences.iaea.org/event/392/contributions/35734/attachments/19767/33819/RICHOU_TECH.pdf
+    url: https://conferences.iaea.org/event/392/contributions/35734/
     license: copyrighted, cited only
     used_for: single CuCrZr heat sink with integrated manifold, one inlet and one outlet; ~1 mm Cu interlayer; 10
       MW/m2; fig. 2 AM mock-up

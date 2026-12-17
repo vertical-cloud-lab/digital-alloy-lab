@@ -52,7 +52,7 @@ DENSITY = {  # g/cm3, handbook values used only for mass estimates
     "Mar-M-247": 8.54, "Invar 36": 8.05, "Ti-6242": 4.54, "Ta": 16.6, "W": 19.3, "Mo": 10.2, "GRX-810": 8.4,
     "IN939": 8.15, "Stellite 6": 8.44,
     # fusion additions (handbook values, mass estimates only)
-    "Eurofer97": 7.75, "F82H": 7.87, "P92": 7.85, "316LMn": 7.95, "Nitronic 50": 7.88, "Cu": 8.94,
+    "Eurofer97": 7.75, "F82H": 7.87, "P92": 7.85, "P91": 7.76, "316LMn": 7.95, "Nitronic 50": 7.88, "Cu": 8.94,
     "W-Cu (lattice, ~50 % W)": 14.1, "V-4Cr-4Ti": 6.05, "WNiFe": 18.0,
 }
 

@@ -1,0 +1,117 @@
+slug: step-divertor-cassette-section-am-demonstrator
+part: STEP divertor-cassette section demonstrator, deposited in grade 91 steel (Eurofer97 surrogate)
+catalog_id: step-divertor-cassette-section-am-demonstrator
+generated_utc: '2026-12-17T22:34:48Z'
+fidelity:
+  grade: C
+  reason: the 1.1 m x 0.762 m footprint is dimensioned and the chamber layout drawn in S1 fig. 8; height, walls
+    and holes are estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED (est.)
+material: P91
+sources:
+  S1:
+    title: 'STEP exhaust system: architecture and technology development overview (IAEA FEC 2025)'
+    org: UKAEA
+    date: '2025'
+    url: https://conferences.iaea.org/event/392/contributions/35630/
+    license: copyrighted, cited only
+    used_for: 'sec. 3.3 and fig. 8: modified cassette section 1.1 m x 0.762 m; grade 91 deposition, PWHT, NDT, PAUT'
+dimensions:
+  len:
+    value: 1100.0
+    unit: mm
+    source: 'S1 fig. 8: 1.1 m'
+    uncertainty: +-0
+  wid:
+    value: 762.0
+    unit: mm
+    source: 'S1 fig. 8: 0.762 m'
+    uncertainty: +-0
+  height:
+    value: 180.0
+    unit: mm
+    source: 'est.: from the proportions of the CAD and the photo'
+    uncertainty: +-60
+  base_t:
+    value: 30.0
+    unit: mm
+    source: 'est.: base plate'
+    uncertainty: +-15
+  wall_t:
+    value: 25.0
+    unit: mm
+    source: 'est.: deposited walls'
+    uncertainty: +-10
+  n_x:
+    value: 3
+    unit: count
+    source: 'S1 fig. 8: three chambers along the length'
+    uncertainty: +-0
+  n_y:
+    value: 2
+    unit: count
+    source: 'S1 fig. 8: two chambers across'
+    uncertainty: +-0
+  hole_d:
+    value: 70.0
+    unit: mm
+    source: 'est.: flow holes through the walls (S1 fig. 8 shows rows of round holes)'
+    uncertainty: +-25
+plausible_features:
+- 180 mm height
+- 25 mm walls on a 30 mm base
+- 70 mm flow holes
+pins_down:
+- modified cassette section 1.1 m x 0.762 m, three by two chambers (S1 fig. 8)
+- grade 91 deposition, PWHT, dimensional check, NDT, metallography, mechanical tests and PAUT (S1)
+still_guessed:
+- the height and every thickness
+- the hole pattern
+- the deposition process
+model:
+  bbox_mm:
+  - 1100.0
+  - 762.0
+  - 180.0
+  volume_mm3: 47056309.8
+  valid_solid: true
+  mass_g_in_original_material: 365157.0
+  mass_g_in_AlSi10Mg: 125640.3
+  stl_triangles: 2156
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0611
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1100.0
+      - 762.0
+      height_mm: 180.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0268
+      up_axis: z
+      footprint_dia_mm: 1338.15
+      height_mm: 180.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0187
+      up_axis: y
+      footprint_dia_mm: 1114.63
+      height_mm: 762.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0611
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0611x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: step-divertor-cassette-section-am-demonstrator.step
+  stl: step-divertor-cassette-section-am-demonstrator.stl
+  render: render.png
+section_suggestion: none (deposition-scale part)

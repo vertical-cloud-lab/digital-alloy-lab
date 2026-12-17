@@ -2,7 +2,7 @@ slug: jt60sa-lpbf-cucrzr-flat-tile-heat-sink
 part: 'JT-60SA alternative W divertor target: LPBF CuCrZr flat-tile heat sink with finned rectangular channel (98
   mm mock-up)'
 catalog_id: jt60sa-lpbf-cucrzr-flat-tile-heat-sink
-generated_utc: '2026-12-17T22:02:57Z'
+generated_utc: '2026-12-17T22:33:13Z'
 fidelity:
   grade: D
   reason: the 98 x 98 mm footprint, the 3 mm W / 1 mm interlayer stack and the channel-width variants are on S2's
@@ -17,7 +17,7 @@ sources:
       (IAEA FEC 2025 synopsis)
     org: CEA IRFM and partners
     date: '2025'
-    url: https://conferences.iaea.org/event/392/contributions/35734/attachments/19767/33819/RICHOU_TECH.pdf
+    url: https://conferences.iaea.org/event/392/contributions/35734/
     license: copyrighted, cited only
     used_for: flat-tile alternative for > 15 MW/m2, AM heat sink; fig. 2 right (98 mm mock-up)
   S2:

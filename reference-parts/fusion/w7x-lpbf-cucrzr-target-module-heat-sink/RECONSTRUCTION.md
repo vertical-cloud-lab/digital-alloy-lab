@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor (IAEA FEC 2025 synopsis)](https://conferences.iaea.org/event/392/contributions/35734/attachments/19767/33819/RICHOU_TECH.pdf) (CEA IRFM, IPP, FZJ, F4E and partners, 2025) | copyrighted, cited only | single CuCrZr heat sink with integrated manifold, one inlet and one outlet; ~1 mm Cu interlayer; 10 MW/m2; fig. 2 AM mock-up |
+| S1 | [Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor (IAEA FEC 2025 synopsis)](https://conferences.iaea.org/event/392/contributions/35734/) (CEA IRFM, IPP, FZJ, F4E and partners, 2025) | copyrighted, cited only | single CuCrZr heat sink with integrated manifold, one inlet and one outlet; ~1 mm Cu interlayer; 10 MW/m2; fig. 2 AM mock-up |
 | S2 | [Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (slides)](https://conferences.iaea.org/event/381/contributions/32162/attachments/18250/30759/2024_10_IAEA%20LONG%20pulse_WPDIV_final_share.pdf) (CEA IRFM for EUROfusion WPDIV, 2024-10-15) | copyrighted, cited only | module about 0.4 x 0.6 m x 50 mm; mock-up CuCrZr part 280 x 280 mm; 99.8 % dense |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

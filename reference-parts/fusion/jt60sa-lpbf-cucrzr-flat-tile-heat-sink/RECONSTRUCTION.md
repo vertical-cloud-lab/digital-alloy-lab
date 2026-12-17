@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor (IAEA FEC 2025 synopsis)](https://conferences.iaea.org/event/392/contributions/35734/attachments/19767/33819/RICHOU_TECH.pdf) (CEA IRFM and partners, 2025) | copyrighted, cited only | flat-tile alternative for > 15 MW/m2, AM heat sink; fig. 2 right (98 mm mock-up) |
+| S1 | [Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor (IAEA FEC 2025 synopsis)](https://conferences.iaea.org/event/392/contributions/35734/) (CEA IRFM and partners, 2025) | copyrighted, cited only | flat-tile alternative for > 15 MW/m2, AM heat sink; fig. 2 right (98 mm mock-up) |
 | S2 | [Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (slides)](https://conferences.iaea.org/event/381/contributions/32162/attachments/18250/30759/2024_10_IAEA%20LONG%20pulse_WPDIV_final_share.pdf) (CEA IRFM for EUROfusion WPDIV, 2024-10-15) | copyrighted, cited only | 98 x 98 mm mock-up; flat tile with rectangular + fin channel; W 3 mm; interlayer 1 mm; channel widths 27/40/50 mm (HV27/HV40/HV50); 98.2 % dense; 20 bar, 7 m/s, 40 C |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

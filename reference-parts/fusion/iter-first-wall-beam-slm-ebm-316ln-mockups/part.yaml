@@ -1,0 +1,123 @@
+slug: iter-first-wall-beam-slm-ebm-316ln-mockups
+part: ITER first-wall beam corner mock-up, SLM and EBM in 316L(N)-IG (grade D)
+catalog_id: iter-first-wall-beam-slm-ebm-316ln-mockups
+generated_utc: '2026-12-17T22:34:25Z'
+fidelity:
+  grade: D
+  reason: only the mock-up size (about 20 x 20 x 30 cm) and the beam's role (panel attachment with internal cooling
+    channels) are published in what was read (S2); the shape is a plausible beam corner.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF and EB-PBF
+material: 316L
+sources:
+  S1:
+    title: 'Additive manufacturing of ITER first wall panel parts by two approaches: selective laser melting and
+      electron beam melting (Fusion Eng. Des. 116)'
+    org: Stockholm University, Mid Sweden University and partners
+    date: '2017'
+    url: https://doi.org/10.1016/j.fusengdes.2017.01.032
+    license: copyrighted, cited only (not read)
+    used_for: the study
+  S2:
+    title: F4E's collaboration for 3D printing develops technology and stimulates industry
+    org: Fusion for Energy
+    date: '2018-01-03'
+    url: https://fusionforenergy.europa.eu/news/f4es-collaboration-for-3d-printing-develops-technology-and-stimulates-industry
+    license: copyrighted, cited only
+    used_for: mock-ups about 20 cm long, 20 cm wide, 30 cm high; EBM corner mock-up photo
+dimensions:
+  len:
+    value: 200.0
+    unit: mm
+    source: 'S2: about 20 cm long'
+    uncertainty: +-20 %
+  wid:
+    value: 200.0
+    unit: mm
+    source: 'S2: about 20 cm wide'
+    uncertainty: +-20 %
+  height:
+    value: 300.0
+    unit: mm
+    source: 'S2: about 30 cm high'
+    uncertainty: +-20 %
+  wall:
+    value: 20.0
+    unit: mm
+    source: 'est.: box-section wall'
+    uncertainty: +-8
+  man_d:
+    value: 30.0
+    unit: mm
+    source: 'est.: supply manifold bore along the beam'
+    uncertainty: +-10
+  branch_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: branch channels to the finger seats'
+    uncertainty: +-4
+  n_branch:
+    value: 4
+    unit: count
+    source: est.
+    uncertainty: +-2
+  seat_w:
+    value: 40.0
+    unit: mm
+    source: 'est.: finger seats (ribs) on top'
+    uncertainty: +-15
+plausible_features:
+- the box section
+- two manifolds with branches to transverse finger seats
+- all channel sizes
+pins_down:
+- 316L(N) ITER-grade powder printed by SLM (99.9 % dense) and EBM (99.8 % dense) (S2)
+- mock-ups about 20 x 20 x 30 cm (S2)
+still_guessed:
+- the whole internal layout
+model:
+  bbox_mm:
+  - 200.0
+  - 200.0
+  - 315.0
+  volume_mm3: 5542665.6
+  valid_solid: true
+  mass_g_in_original_material: 44064.2
+  mass_g_in_AlSi10Mg: 14798.9
+  stl_triangles: 2936
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.055
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 200.0
+      - 315.0
+      height_mm: 200.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.075
+      up_axis: x
+      footprint_dia_mm: 368.05
+      height_mm: 200.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0569
+      up_axis: y
+      footprint_dia_mm: 365.72
+      height_mm: 200.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.075
+  fine_features:
+  - 'smallest channel/hole 0.75 mm at 0.075 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.075x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: iter-first-wall-beam-slm-ebm-316ln-mockups.step
+  stl: iter-first-wall-beam-slm-ebm-316ln-mockups.stl
+  render: render.png
+section_suggestion: a 50 x 45 x 11 mm slice through one finger seat and its branches, full size

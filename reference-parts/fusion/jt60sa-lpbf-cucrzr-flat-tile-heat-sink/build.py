@@ -14,7 +14,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 S = [
     Source("S1", "Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor "
            "(IAEA FEC 2025 synopsis)", "CEA IRFM and partners", "2025",
-           "https://conferences.iaea.org/event/392/contributions/35734/attachments/19767/33819/RICHOU_TECH.pdf",
+           "https://conferences.iaea.org/event/392/contributions/35734/",
            "copyrighted, cited only", "flat-tile alternative for > 15 MW/m2, AM heat sink; fig. 2 right (98 mm mock-up)"),
     Source("S2", "Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (slides)",
            "CEA IRFM for EUROfusion WPDIV", "2024-10-15",
