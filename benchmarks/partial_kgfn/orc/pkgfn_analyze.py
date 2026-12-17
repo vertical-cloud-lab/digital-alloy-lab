@@ -30,7 +30,7 @@ The same goes for the 23 tasks of the long (a) array (16444610) that died when O
 its file quota on 2026-12-17 (``results_pkgfn/died_16444610.json``): every write failed, so their
 logs stop at the last step they completed, without /usr/bin/time's report. They are read from
 their logs up to that step. Once their reruns (16494002, tag ``_long2``, fetched into
-``results_pkgfn/rerun/``) have written their results, each replaces its seed's log.
+``results_pkgfn/followup/``) have written their results, each replaces its seed's log.
 
 Run from the repo root::
 
@@ -57,7 +57,7 @@ RES = HERE / "results_pkgfn"
 PK = RES / "pk_lpbf"
 C_EIFN = HERE / "results_followup" / "c_lpbf" / "eifn" / "q1"
 DIED = RES / "died_16444610.json"  # the long (a) tasks that died at ORC's home file quota
-RERUN = RES / "rerun" / "pk_lpbf"  # their reruns (16494002), when fetched
+RERUN = RES / "followup" / "pk_lpbf"  # their reruns (16494002), when fetched (fetch_pkgfn.sh, DEST)
 FIG = HERE / "figures"
 FULL = {"file": 1051.0, "atom20": 871.0}
 N_INIT, EVALS = 16, 24
