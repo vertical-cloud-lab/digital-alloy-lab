@@ -1,0 +1,222 @@
+"""Hold and resume (issue 490): a fault in Config.hold.codes during the layer loop holds the build instead of ending
+it; a person clears it and asks for the resume, and the interrupted layer is redone from its spread after a purge, a
+heat-up, a hot re-home and arming by hand. And the state file, for a resume in a new process."""
+import json
+
+from ftctl.config import Config
+from ftctl.states import S
+
+
+def held_cfg(**kw):
+    cfg = Config()
+    cfg.hold.enabled = True
+    for k, v in kw.items():
+        setattr(cfg.hold, k, v)
+    return cfg
+
+
+def watch_piston(r):
+    """Record every piston target after the first hold starts."""
+    seen = []
+    orig = r.m.piston.move_abs
+
+    def move_abs(pos, *a, **kw):
+        if r.sup.holds:
+            seen.append(pos)
+        return orig(pos, *a, **kw)
+
+    r.m.piston.move_abs = move_abs
+    return seen
+
+
+def ended_safely(r, code):
+    w, m, s = r.w, r.m, r.summary
+    assert s["result"] == "fault" and s["fault"]["code"] == code
+    assert s["final_state"] == "STOPPED"
+    assert not w.emission and not w.list_busy
+    assert not m.piston.busy() and not m.recoater.busy()
+    assert not m.io.out["VIBRATOR"] and not m.io.out["HEAT_EN"]
+    assert not m.plate.running and not m.block.running
+
+
+def test_lid_opened_mid_scan_is_held_then_resumed(rig):
+    r = rig(held_cfg())
+    seen = watch_piston(r)
+
+    def open_lid(w):
+        w.lid_closed = False
+        t = w.clock.now()
+        w.at(t + 60.0, lambda w2: setattr(w2, "lid_closed", True))
+        w.at(t + 90.0, lambda w2: r.sup.request_resume())
+
+    r.w.on_layer(3, open_lid)
+    s = r.run(6, finish=False)
+    assert s["result"] == "complete" and s["layers_done"] == 6, s["fault"]
+    assert [h["code"] for h in s["holds"]] == ["INTERLOCK_OPEN"] and s["holds"][0]["layer"] == 3
+    assert "the lid is open" in s["holds"][0]["message"]
+    assert 85.0 < s["holds"][0]["s"] < 100.0 and s["holds"][0]["resume_s"] > 0
+    rows = [x for x in r.log.layers if x["layer"] == 3]
+    assert rows[0]["complete"] == 0.0 and rows[0]["held"] == 1.0
+    assert rows[1]["complete"] == 1.0 and rows[1]["redo"] == 1.0
+    vis = s["states"]
+    assert S.HELD.value in vis
+    i = r.sup.sm.visited().index(S.HELD)
+    assert [x.value for x in r.sup.sm.visited()[i:i + 5]] == ["HELD", "PURGE", "HEAT", "HOME", "READY"]
+    # the heaters stayed on through the hold (the box stayed inert), and the piston never went above layer 3's height
+    assert not [e for e in r.log.events if e["kind"] == "heaters" and e["code"] == "OFF"]
+    z3 = r.sup.layer_z(3)
+    assert seen and all(p <= z3 + 1e-9 for p in seen) and 0.0 in seen       # homed, then up to layer 3 only
+    # SAFETY RESET and LASER START by hand again
+    prompts = [e["code"] for e in r.log.events if e["kind"] == "prompt"]
+    assert prompts.count("safety_reset") == 2 and prompts.count("laser_start") == 2 and "HOLD" in prompts
+
+
+def test_hold_is_off_by_default(rig):
+    r = rig()
+    r.w.on_layer(3, lambda w: setattr(w, "lid_closed", False))
+    s = r.run(6, finish=False)
+    r.assert_safe()
+    assert s["holds"] == [] and S.HELD.value not in s["states"]
+
+
+def test_hold_times_out(rig):
+    r = rig(held_cfg(timeout_s=900.0))
+    r.w.on_layer(2, lambda w: setattr(w, "lid_closed", False))       # nobody comes
+    r.run(5, finish=False)
+    ended_safely(r, "HOLD_TIMEOUT")
+    st = json.loads(r.sup.state_path.read_text())
+    assert st["status"] == "ended" and st["next_layer"] == 2 and st["layers"] == [2, 3, 4]
+
+
+def test_stop_in_a_hold(rig):
+    r = rig(held_cfg())
+    def trip(w):
+        w.lid_closed = False
+        w.at(w.clock.now() + 30.0, lambda w2: r.sup.request_stop())
+    r.w.on_layer(2, trip)
+    r.run(5, finish=False)
+    ended_safely(r, "OPERATOR_STOP")
+
+
+def test_a_fault_not_in_the_list_still_ends_the_build(rig):
+    r = rig(held_cfg())
+    r.w.on_layer(2, lambda w: setattr(w, "laser_bits", 1 << 3))        # back reflection: never held
+    r.run(5, finish=False)
+    ended_safely(r, "BACK_REFLECTION")
+    assert r.summary["holds"] == []
+
+
+def test_third_hold_on_a_layer_ends_the_build(rig):
+    r = rig(held_cfg())
+    r.w.resume_hooks.append(r.sup.request_resume)
+    r.w.auto_resume_s = 60.0
+    r.w.on_layer(1, lambda w: setattr(w, "spread_defect", ("bump", 10)))   # layer 2's spreads all show a bump
+    r.run(5, finish=False)
+    ended_safely(r, "SPREAD_CHECK")
+    assert [h["layer"] for h in r.summary["holds"]] == [2, 2]
+    assert any(e["code"] == "HOLD_LIMIT" for e in r.log.events)
+
+
+def test_air_in_the_hold_turns_the_heaters_off_and_the_resume_purges(rig):
+    r = rig(held_cfg())
+
+    def trip(w):
+        w.lid_closed = False
+        w.extra_leak_Lpm = 30.0                          # the lid lifted: air in
+        t = w.clock.now()
+        w.at(t + 400.0, lambda w2: (setattr(w2, "lid_closed", True), setattr(w2, "extra_leak_Lpm", 0.0)))
+        w.at(t + 450.0, lambda w2: r.sup.request_resume())
+
+    r.w.on_layer(2, trip)
+    s = r.run(5, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    codes = [e["code"] for e in r.log.events if e["kind"] == "hold"]
+    assert "HEAT_OFF" in codes and codes.index("HEAT_OFF") < codes.index("RESUME")
+    assert r.m.plate.running
+
+
+def test_operator_hold_and_the_request_file(rig):
+    r = rig(held_cfg())
+
+    def ask(w):
+        r.sup.request_hold("a person wants a look at the plate")
+        w.at(w.clock.now() + 40.0, lambda w2: r.sup.request_path.write_text("resume\n"))
+
+    r.w.on_layer(2, ask)
+    s = r.run(4, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert [h["code"] for h in s["holds"]] == ["OPERATOR_HOLD"]
+    assert not r.sup.request_path.exists()
+
+
+def test_operator_hold_ignored_when_holds_are_off(rig):
+    r = rig()
+    r.w.on_layer(1, lambda w: r.sup.request_hold())
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete" and any(e["code"] == "HOLD_OFF" for e in r.log.events)
+
+
+def test_power_cut_on_the_ups_is_held_and_resumed(rig):
+    cfg = held_cfg()
+    cfg.ups.fitted = True
+    r = rig(cfg)
+    r.w.resume_hooks.append(r.sup.request_resume)
+    r.w.auto_resume_s = 240.0
+
+    def cut(w):
+        w.mains = False
+        w.at(w.clock.now() + 180.0, lambda w2: setattr(w2, "mains", True))
+
+    r.w.on_layer(2, cut)
+    s = r.run(5, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert [h["code"] for h in s["holds"]] == ["POWER_LOST"]
+    ev = [e["code"] for e in r.log.events]
+    assert "ON_BATTERY" in ev and "MAINS_BACK" in ev
+    # the pump's contactor stays out after the cut until START (sealed in): the resume asked for it
+    assert any(e["kind"] == "prompt" and e["code"] == "pump_start" for e in r.log.events)
+
+
+def test_power_cut_past_the_ups_time_ends_the_build_with_a_state_file(rig):
+    cfg = held_cfg()
+    cfg.ups.fitted = True
+    cfg.ups.shutdown_after_s = 300.0
+    r = rig(cfg)
+    r.w.on_layer(2, lambda w: setattr(w, "mains", False))
+    r.run(5, finish=False)
+    ended_safely(r, "POWER_LOST")
+    st = json.loads(r.sup.state_path.read_text())
+    assert st["status"] == "ended" and st["next_layer"] == 2 and st["fault"]["code"] == "POWER_LOST"
+
+
+def test_power_cut_without_holds_is_power_lost(rig):
+    cfg = Config()
+    cfg.ups.fitted = True
+    r = rig(cfg)
+    r.w.on_layer(2, lambda w: setattr(w, "mains", False))
+    r.run(5, finish=False)
+    ended_safely(r, "POWER_LOST")
+
+
+def test_resume_from_the_state_file_in_a_new_supervisor(rig):
+    r = rig()
+    r.w.on_layer(3, lambda w: setattr(w, "estop_ok", False))
+    r.run(6, finish=False)
+    st = json.loads(r.sup.state_path.read_text())
+    assert st["status"] == "ended" and st["layers"] == [3, 4, 5] and st["layers_done"] == 3
+    r2 = rig()
+    seen = []
+    orig = r2.m.piston.move_abs
+    r2.m.piston.move_abs = lambda pos, *a, **kw: (seen.append(pos), orig(pos, *a, **kw))[1]
+    s2 = r2.sup.run(st["layers"], resume_layer=st["next_layer"], finish=False)
+    assert s2["result"] == "complete" and s2["layers_done"] == 3
+    assert max(seen) <= r2.sup.layer_z(3) + 1e-9          # never up to the build start: a part is on the plate
+    assert r2.log.layers[0]["redo"] == 1.0
+    assert json.loads(r2.sup.state_path.read_text())["status"] == "done"
+
+
+def test_state_file_follows_the_build(rig):
+    r = rig()
+    r.run(3, finish=False)
+    st = json.loads(r.sup.state_path.read_text())
+    assert st["status"] == "done" and st["layers"] == [] and st["layers_done"] == 3
