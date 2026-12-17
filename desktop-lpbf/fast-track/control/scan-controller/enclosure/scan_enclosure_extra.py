@@ -151,11 +151,11 @@ def cmd_options():
                                        fields_agent_open_cutouts_gasketed=pick(so["metal_al"])),
                grounding="the box is chassis: M5 stud + 4 mm2 to PE, floor screws to the panel; DB-25 shell to the "
                          "wall through its jack posts; cable shields 360 degrees in the EMC glands on the hood",
-               cost="box ~$20-50 (distributor listings in search results, 2026-12-17; no live quote: Digi-Key's API "
-                    "returned 401); hood, 3 glands, standoffs ~$40-70 (est.)",
-               lead_time="stock item at distributors (est. 2-5 days shipped); hood bent in-house (est. 1 h)",
+               cost="box $27.07 (quoted: Newark's price on findchips.com, 2026-12-17 09:34 UTC); all the enclosure's "
+                    "parts $97.93 (out/enclosure_bom.csv: $77.44 quoted, $20.49 est.), shop time not priced",
+               lead_time="stock item at distributors (est. 2-5 days shipped); hood bent in-house (est. 1.5 h)",
                machining="CNC or drill and file: D cutout + spot-face, 3 rectangular cutouts, USB slot, 8 holes, "
-                         "4 tapped M3 (est. 2-3 h by hand, under 1 h on a CNC mill)",
+                         "3 tapped M3 (est. 2-3 h by hand, under 1 h on a CNC mill)",
                thermal="board -> 4 brass standoffs -> 2.5 mm aluminum floor -> bench or back panel; 793 cm2 of "
                        "outside surface (model)"),
         b=dict(name="(b) Plastic DIN-rail housing + tinplate shield can",
@@ -328,19 +328,24 @@ def check_position(key, pos, idx, solids, zones):
     lo = np.min([a for a, _ in allbb], axis=0)
     hi = np.max([b for _, b in allbb], axis=0)
     hits, near = [], []
+    n_region, n_bool, bool_parts, contacts, failed = 0, 0, set(), [], []
     for row in idx:
         b = np.array(row["bbox"])
         if not (np.all(b[:3] < hi + 60.0) and np.all(b[3:] > lo - 60.0)):
             continue
+        n_region += 1
         try:
             shp = cq.Shape.importBrep(str(NEAR / row["file"]))
         except Exception:  # noqa: BLE001
+            failed.append(row["name"])
             continue
         cat = category(row["name"], key)
         for nm, s in list(W.items()) + list(Z.items()):
             a, c = bbox_of(s)
             if not (np.all(b[:3] < c) and np.all(b[3:] > a)):
                 continue
+            n_bool += 1
+            bool_parts.add(row["name"])
             try:
                 v = s.intersect(shp).Volume()
             except Exception:  # noqa: BLE001
@@ -348,6 +353,8 @@ def check_position(key, pos, idx, solids, zones):
             if v > 0.5 or v != v:
                 hits.append(dict(part=row["name"], against=nm, mm3=round(v, 1), category=cat,
                                  zone=nm in Z))
+            elif cat == "clash":
+                contacts.append(dict(part=row["name"], against=nm, mm3=round(v, 3)))
         if cat == "clash":
             try:
                 d = min(W["box"].distance(shp), W["hood"].distance(shp), W["glands"].distance(shp))
@@ -357,7 +364,10 @@ def check_position(key, pos, idx, solids, zones):
     near.sort(key=lambda r: (r["clearance_mm"] if r["clearance_mm"] == r["clearance_mm"] else 1e9))
     real = [h for h in hits if h["category"] == "clash"]
     return dict(clashes=real, resolved_by_the_swap=[h for h in hits if h["category"] != "clash"],
-                nearest=near[:10], world_bbox=[round(v, 1) for v in list(lo) + list(hi)])
+                nearest=near[:10], world_bbox=[round(v, 1) for v in list(lo) + list(hi)],
+                tested=dict(ft1_parts=len(idx), parts_within_60mm_of_the_envelope=n_region,
+                            parts_tested_by_boolean=len(bool_parts), boolean_operations=n_bool,
+                            bbox_overlap_no_solid_overlap=contacts, unreadable=failed))
 
 
 def cmd_place(args=()):
@@ -389,11 +399,24 @@ def cmd_place(args=()):
                               "Ethernet; the XY2-100 and laser cables now start at the box; the PicoScope and Zaber "
                               "USB cables move to the Pi")
     json.dump(out, open(OUT / "placement.json", "w"), indent=1)
+    # two fixes the README discusses: P4 on a 3 mm spacer (box +z is world +y there), P1 moved out onto rail B
+    variants = {}
+    for key, shift, label in (("P4", (0.0, 3.0, 0.0), "P4 on a 3 mm spacer"),
+                              ("P1", (37.0, 0.0, 0.0), "P1 moved out onto rail B (floor at x = 485)")):
+        pos = pos_all.get(key)
+        if pos and pos.get("placed"):
+            q = dict(pos, origin=tuple(a + b for a, b in zip(pos["origin"], shift)))
+            r = check_position(key, q, idx, solids, zones)
+            variants[label] = dict(origin_world_mm=[round(v, 2) for v in q["origin"]], clashes=len(r["clashes"]),
+                                   clash_detail=[dict(part=h["part"], against=h["against"], mm3=h["mm3"])
+                                                 for h in r["clashes"]], nearest=r["nearest"][:4])
+            print(f"{label}: {len(r['clashes'])} clashes")
+    write_clash(res, rec, solids, zones, variants)
     # the placed subassembly (box + hood + glands + board) at the recommended position and at P1
     A, _ = E.assembly(p)
     pos = pos_all.get(rec)
     if pos and pos.get("placed"):
-        placed = {n: (place_shape(s, pos), c) for n, (s, c) in E.slim(A).items()}
+        placed = {n: (place_shape(s, pos), c) for n, (s, c) in E.slim(A, p).items()}
         E.export_set(placed, f"scan-controller-enclosure-placed-{rec}", stl_tol=0.2)
     # enclosure.json gets the placement summary
     summ = {k: dict(label=v["label"], placed=v.get("placed"), origin=v.get("origin"),
@@ -404,6 +427,46 @@ def cmd_place(args=()):
     d["placement"] = dict(recommended=rec, positions=summ, detail="out/placement.json")
     json.dump(d, open(path, "w"), indent=1)
     print("wrote out/placement.json")
+
+
+def write_clash(res, rec, solids, zones, variants=None):
+    """out/clash.json: what the clash check tests, against what, and what it found (model)."""
+    def short(r):
+        if not r.get("placed"):
+            return dict(label=r["label"], placed=False, note=r.get("note", ""))
+        t = r["tested"]
+        return dict(label=r["label"], origin_world_mm=r["origin"], box_x_in_world=r["box_x_in_world"],
+                    box_z_in_world=r["box_z_in_world"], clashes=len(r["clashes"]),
+                    clash_detail=[dict(part=h["part"], against=h["against"], mm3=h["mm3"]) for h in r["clashes"]],
+                    overlaps_with_parts_the_box_replaces=[dict(part=h["part"], against=h["against"], mm3=h["mm3"])
+                                                          for h in r["resolved_by_the_swap"]],
+                    bbox_overlap_no_solid_overlap=t["bbox_overlap_no_solid_overlap"], ft1_parts=t["ft1_parts"],
+                    parts_within_60mm=t["parts_within_60mm_of_the_envelope"],
+                    parts_tested_by_boolean=t["parts_tested_by_boolean"], boolean_operations=t["boolean_operations"],
+                    unreadable=t["unreadable"], nearest=r["nearest"][:6])
+    out = dict(
+        what="Clash check of the scan controller enclosure in FT-1's model (issue 551), model results.",
+        against="FT-1 as ft_model.build('FT-1') builds it (frame, bench, cabinet and its stand, chamber, gantry, PC, "
+                "harnesses; vendor CAD off), cached as BREP files in $SCX_SCRATCH/near",
+        method="A real solid test: OCCT's BRep boolean common (cadquery Shape.intersect) between each envelope solid "
+               "below and every FT-1 part whose bounding box overlaps it (parts more than 60 mm from the envelope's "
+               "bounding box are skipped). A part clashes when the common volume is over 0.5 mm3 or the boolean "
+               "fails. bbox_overlap_no_solid_overlap lists the pairs whose bounding boxes overlap but whose solids "
+               "don't (common volume 0). Clearances are BRep distances (BRepExtrema) from the box, hood and glands "
+               "to each part within 60 mm; the bench top under the floor is at 0.0 (it sits on it) with no overlap.",
+        envelope=dict(solids=sorted(solids), zones=sorted(zones),
+                      note="the closed box as its outside block with the lid screws (56 + 2.4 mm), the hood as a "
+                           "solid block, the glands as 22 mm cylinders 23.5 long, the mated DB-25 with a 55 x 17 x 60 "
+                           "metal backshell (est.), a USB plug 11 x 8 x 25 (est.), 30 mm pull zones beyond every plug "
+                           "and gland, and the XY2-100 cable's bend zone (r 64 = 7.5 x its 8.5 mm OD)"),
+        removed_at_P3=list(REMOVED),
+        recommended=rec,
+        result=f"{rec}: {len(res[rec]['clashes'])} clashes" if rec in res and res[rec].get("placed") else "",
+        positions={k: short(v) for k, v in res.items()},
+        variants=variants or {},
+    )
+    json.dump(out, open(OUT / "clash.json", "w"), indent=1)
+    print("wrote out/clash.json")
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -593,7 +656,7 @@ def cmd_render(args=()):
         S = enclosure_scene(A, (1600, 1000), hide=("Lid",))
         S.cam(orbit((0, -10, 20), 470, -18, 58), (0, -10, 20))
         save(band(S.shot(), "Lid off: the 166 x 100 board on four M3 x 8 standoffs",
-                  "board: " + ("KiCad STEP export" if E.KICAD_STEP.exists() else
+                  "board: " + ("the routed board's KiCad STEP" if E.kicad_step() is not None else
                                "stand-in from KiCad 9's own models of the edge parts and the Pico 2, at the placed "
                                "positions") + " (model)"), IMG / "enclosure-inside.png")
         S.close()
@@ -671,7 +734,9 @@ def render_placement(p, A, size=(1600, 1000), frames=None, only_rec=False):
             continue
         c = to_world(pos, (0, -30, 28))
         S = Scene(size)
-        skip = REMOVED if k == "P3" else ()
+        # at P3 the PC goes, and the cables FT-1's model draws to it (XY2-100 and laser to the RTC4's bracket, the
+        # PicoScope's and the Zaber's USB) would end in mid-air above and beside the box: hidden, as they get re-run
+        skip = (REMOVED + REROUTED_BOX + REROUTED_PI) if k == "P3" else ()
         t0 = time.time()
         n = context_scene(S, idx, c, 1100.0, skip=skip)
         for nm, (s, col) in A.items():
@@ -681,7 +746,8 @@ def render_placement(p, A, size=(1600, 1000), frames=None, only_rec=False):
         if k == "P3":
             S.cam((c[0] + 1500, c[1] - 1700, c[2] + 1100), (c[0] - 150, c[1] + 60, c[2] + 300))
             save(band(S.shot(), "P3: the box on the bench where the PC tower stood (recommended)",
-                      "FT-1 model, vendor CAD off; the PC, its RTC4 and their cords removed (model)"),
+                      "FT-1 model, vendor CAD off; the PC, its RTC4 and cords removed, and the cables drawn to the PC "
+                      "hidden: they now end at the box or the Pi (model)"),
                  IMG / "placement-P3-wide.png")
             S.cam((c[0] - 20, c[1] + 470, c[2] + 330), (c[0], c[1] - 10, c[2]))
             save(band(S.shot(), "P3 close: the connector side faces the back, where the PC's cables left",
@@ -703,8 +769,8 @@ def ease(t):
 
 
 def cmd_video(args=()):
-    """Frames for ../video (clips.py globs): img/video/assembly/NNN.png (a turntable of the closed box, then the
-    exploded assembly), img/video/cabinet/NNN.png (a fly-in to P3), img/video/options.png (the three options)."""
+    """Frames for ../video (clips.py globs): img/video/assembly/NNN.png (exploded to assembled, then a turntable of
+    the closed box), img/video/cabinet/NNN.png (a fly-in to P3), img/video/options.png (the three options)."""
     from PIL import Image                                     # noqa: PLC0415
     p = E.plan()
     size = (1920, 1080)
@@ -724,18 +790,21 @@ def cmd_video(args=()):
         for f in asm_dir.glob("*.png"):
             f.unlink()
         S = enclosure_scene(A, size)
-        for k in list(S.actors):
-            if k.startswith("Board:") or k.startswith("Standoff"):
-                S.show(k, False)
-        for i in range(n_turn):
-            S.cam(orbit((0, -30, 26), 620, -30 + 360.0 * i / n_turn, 22), (0, -30, 26))
+        # exploded -> assembled (n_expl frames; the parts close up over the first 70 %), the camera easing from the
+        # exploded view to the turntable's start, then a turntable of the closed box (n_turn frames)
+        f0, f1 = np.array((0.0, -50.0, 60.0)), np.array((0.0, -30.0, 26.0))
+        for i in range(n_expl):
+            explode(S, 1.0 - ease(i / max(1, int(n_expl * 0.7))))
+            u = ease(i / max(1, n_expl - 1))
+            foc = tuple((1 - u) * f0 + u * f1)
+            S.cam(orbit(foc, 760 - 140 * u, -10 - 20 * u, 24 - 2 * u), foc)
             put(S.shot(), asm_dir / f"{i:03d}.png")
         for k in list(S.actors):
-            S.show(k, True)
-        for i in range(n_expl):
-            explode(S, ease(i / max(1, int(n_expl * 0.7))))
-            S.cam(orbit((0, -50, 60), 760, -30 + 20.0 * i / n_expl, 24), (0, -50, 60))
-            put(S.shot(), asm_dir / f"{n_turn + i:03d}.png")
+            if k.startswith("Board:") or k.startswith("Standoff"):
+                S.show(k, False)                                   # inside the closed box: not seen, faster
+        for i in range(n_turn):
+            S.cam(orbit((0, -30, 26), 620, -30 + 360.0 * (i + 1) / n_turn, 22), (0, -30, 26))
+            put(S.shot(), asm_dir / f"{n_expl + i:03d}.png")
         S.close()
         print("assembly frames:", n_turn + n_expl)
     if not only or "options" in only:

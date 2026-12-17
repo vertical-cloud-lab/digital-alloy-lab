@@ -4,7 +4,7 @@
  "rows": {
   "a": {
    "name": "(a) Die-cast aluminum box: Hammond 1590D + connector hood (chosen)",
-   "fit": "the 166 x 100 board fits with R6 notch for the front-middle boss; 27 mm over the tallest part (model)",
+   "fit": "the 166 x 100 board fits, with an R6 notch for the front-middle boss; 27.4 mm over the tallest part (model)",
    "shielding_dB_model": {
     "as_built_with_hood_and_lid_gasket": {
      "60 Hz (mains)": {
@@ -73,41 +73,41 @@
     "fields_agent_open_cutouts_gasketed": {
      "60 Hz (mains)": {
       "H": 0.2,
-      "E": 146.7,
-      "plane": 132.6
+      "E": 148.3,
+      "plane": 132.8
      },
      "20 kHz (PWM, SSR edges)": {
-      "H": 29.8,
-      "E": 96.3,
-      "plane": 96.2
+      "H": 31.8,
+      "E": 97.9,
+      "plane": 97.8
      },
      "100 kHz (SMPS)": {
-      "H": 31.8,
-      "E": 82.3,
-      "plane": 82.3
+      "H": 34.4,
+      "E": 83.9,
+      "plane": 83.9
      },
      "2 MHz (XY2-100 clock)": {
-      "H": 31.8,
-      "E": 56.3,
-      "plane": 56.3
+      "H": 34.4,
+      "E": 57.9,
+      "plane": 57.9
      },
      "30 MHz": {
-      "H": 30.6,
-      "E": 32.8,
-      "plane": 32.8
+      "H": 32.0,
+      "E": 34.3,
+      "plane": 34.3
      },
      "300 MHz": {
-      "H": 12.8,
-      "E": 12.8,
-      "plane": 12.8
+      "H": 14.3,
+      "E": 14.3,
+      "plane": 14.3
      }
     }
    },
    "grounding": "the box is chassis: M5 stud + 4 mm2 to PE, floor screws to the panel; DB-25 shell to the wall through its jack posts; cable shields 360 degrees in the EMC glands on the hood",
-   "cost": "box ~$20-50 (distributor listings in search results, 2026-12-17; no live quote: Digi-Key's API returned 401); hood, 3 glands, standoffs ~$40-70 (est.)",
-   "lead_time": "stock item at distributors (est. 2-5 days shipped); hood bent in-house (est. 1 h)",
-   "machining": "CNC or drill and file: D cutout + spot-face, 3 rectangular cutouts, USB slot, 8 holes, 4 tapped M3 (est. 2-3 h by hand, under 1 h on a CNC mill)",
-   "thermal": "board -> 4 brass standoffs -> 2.5 mm aluminum floor -> bench or back panel; 1 340 cm2 of outside surface (model)"
+   "cost": "box $27.07 (quoted: Newark's price on findchips.com, 2026-12-17 09:34 UTC); all the enclosure's parts $97.93 (out/enclosure_bom.csv: $77.44 quoted, $20.49 est.), shop time not priced",
+   "lead_time": "stock item at distributors (est. 2-5 days shipped); hood bent in-house (est. 1.5 h)",
+   "machining": "CNC or drill and file: D cutout + spot-face, 3 rectangular cutouts, USB slot, 8 holes, 3 tapped M3 (est. 2-3 h by hand, under 1 h on a CNC mill)",
+   "thermal": "board -> 4 brass standoffs -> 2.5 mm aluminum floor -> bench or back panel; 793 cm2 of outside surface (model)"
   },
   "b": {
    "name": "(b) Plastic DIN-rail housing + tinplate shield can",
@@ -159,97 +159,97 @@
     "print_protopasta": {
      "60 Hz (mains)": {
       "H": 0.0,
-      "E": 135.0,
+      "E": 136.8,
       "plane": 9.2
      },
      "20 kHz (PWM, SSR edges)": {
       "H": 0.0,
-      "E": 84.6,
+      "E": 86.3,
       "plane": 9.2
      },
      "100 kHz (SMPS)": {
       "H": 0.0,
-      "E": 70.6,
+      "E": 72.3,
       "plane": 9.2
      },
      "2 MHz (XY2-100 clock)": {
       "H": 0.0,
-      "E": 44.6,
+      "E": 46.3,
       "plane": 9.1
      },
      "30 MHz": {
       "H": 0.0,
-      "E": 21.2,
-      "plane": 7.9
+      "E": 22.9,
+      "plane": 8.3
      },
      "300 MHz": {
       "H": 0.0,
-      "E": 1.9,
-      "plane": 0.9
+      "E": 3.8,
+      "plane": 2.6
      }
     },
     "print_graphene": {
      "60 Hz (mains)": {
       "H": 0.0,
-      "E": 139.1,
+      "E": 142.0,
       "plane": 39.6
      },
      "20 kHz (PWM, SSR edges)": {
       "H": 0.0,
-      "E": 88.6,
+      "E": 91.5,
       "plane": 39.5
      },
      "100 kHz (SMPS)": {
       "H": 0.0,
-      "E": 74.6,
-      "plane": 39.4
+      "E": 77.5,
+      "plane": 39.5
      },
      "2 MHz (XY2-100 clock)": {
       "H": 0.0,
-      "E": 48.6,
-      "plane": 37.0
+      "E": 51.5,
+      "plane": 37.6
      },
      "30 MHz": {
-      "H": 8.1,
-      "E": 25.1,
-      "plane": 23.7
+      "H": 8.5,
+      "E": 28.0,
+      "plane": 26.1
      },
      "300 MHz": {
-      "H": 4.7,
-      "E": 5.1,
-      "plane": 5.0
+      "H": 7.4,
+      "E": 8.0,
+      "plane": 7.9
      }
     },
     "print_electrifi": {
      "60 Hz (mains)": {
       "H": 0.0,
-      "E": 139.2,
+      "E": 142.1,
       "plane": 79.5
      },
      "20 kHz (PWM, SSR edges)": {
       "H": 0.0,
-      "E": 88.7,
-      "plane": 76.9
+      "E": 91.7,
+      "plane": 77.6
      },
      "100 kHz (SMPS)": {
-      "H": 2.5,
-      "E": 74.7,
-      "plane": 70.8
+      "H": 2.6,
+      "E": 77.7,
+      "plane": 72.5
      },
      "2 MHz (XY2-100 clock)": {
-      "H": 22.1,
-      "E": 48.7,
-      "plane": 48.5
+      "H": 22.9,
+      "E": 51.7,
+      "plane": 51.3
      },
      "30 MHz": {
-      "H": 24.1,
-      "E": 25.2,
-      "plane": 25.2
+      "H": 26.8,
+      "E": 28.1,
+      "plane": 28.1
      },
      "300 MHz": {
-      "H": 5.2,
-      "E": 5.2,
-      "plane": 5.2
+      "H": 8.1,
+      "E": 8.1,
+      "plane": 8.1
      }
     }
    },

@@ -14,7 +14,7 @@ The voltage a source induces in a victim is its flux linkage times the source's 
 Source strengths are estimates (labeled), anchored to data-sheet values where they exist (the HRP-600-24's 16.7 A
 heater load, the hurrySCAN's +-15 V 6 A peak, the 15.2 A branch, the laser's 10 A label).
 
-    python3 interference.py        # out/interference.json, out/placement.json, img/*.png (+ img/video/)
+    python3 interference.py        # out/interference.json, out/placement.json
 """
 from __future__ import annotations
 
@@ -138,11 +138,13 @@ SOURCES = [
                 ("HRP-600 output ripple", 1.0e5, 0.05, 2 * math.pi * 1e5 * 0.05)],
          basis="16.7 A, the T3 bed's 8 cartridges at 24 V (control README); SSR switching time ~100 us and ripple "
                "0.1 A p-p (estimates)"),
-    dict(key="heater_harness", inside=False, label="Heater harness to the bed (2 runs, sleeved pairs)", kind="pair",
+    dict(key="heater_harness", inside=False,
+         label="Heater cables: the bed harness and the well-block cable (H2), as the CAD routes them", kind="pair",
          routes=[c["pts"] for c in cables("heater")], s_mm=5.0,
-         comps=[("SSR edges (~100 us)", 3.2e3, 8.35, 8.35 / 100e-6),
-                ("HRP-600 output ripple", 1.0e5, 0.025, 2 * math.pi * 1e5 * 0.025)],
-         basis="16.7 A split over the two runs (estimate); pairs not twisted, 5 mm apart in the sleeve (estimate)"),
+         comps=[("SSR edges (~100 us)", 3.2e3, 16.7, 16.7 / 100e-6),
+                ("HRP-600 output ripple", 1.0e5, 0.05, 2 * math.pi * 1e5 * 0.05)],
+         basis="the full 16.7 A on each cable (bound: the CAD doesn't say which zone draws what); pairs not "
+               "twisted, 5 mm apart in the sleeve (estimate)"),
     dict(key="pm15", inside=False, label="+-15 V cable to the scan head (galvo current)", kind="pair",
          routes=[c["pts"] for c in cables("pm15")], s_mm=2.5,
          comps=[("galvo current steps (~100 us)", 3.2e3, 6.0, 6.0 / 100e-6)],
@@ -151,6 +153,18 @@ SOURCES = [
          routes=[c["pts"] for c in cables("zaber48")], s_mm=3.0,
          comps=[("chopper ripple", 3.0e4, 0.5, 2 * math.pi * 3e4 * 0.5)],
          basis="PS14S-48V37; 1 A p-p ripple at ~30 kHz on the supply cord (estimate; the drives are inside the stages)"),
+    dict(key="station", inside=False, label="Interlock-station cable (K1's 24 V coil through the E-stop's NC contact)",
+         kind="pair", routes=[c["pts"] for c in cables("station")], s_mm=3.0,
+         comps=[("K1 coil interrupted by the E-stop (~1 us arc)", 1.6e5, 0.25, 0.25 / 1e-6)],
+         basis="K1's coil 24 VDC ~6 W, 0.25 A (ft_electrical.py, WEG CWBS12 est.); the contact breaks it in ~1 us "
+               "if the coil has no suppressor (estimate)"),
+    dict(key="stack", inside=False, label="Stack-light cable (relay-switched 24 V lamps and buzzer)", kind="pair",
+         routes=[c["pts"] for c in cables("stack")], s_mm=3.0,
+         comps=[("relay contact edge (~1 us)", 1.6e5, 0.3, 0.3 / 1e-6)],
+         basis="three LED lamps and a buzzer at 24 V, ~0.3 A together (estimate); relay edge ~1 us (estimate)"),
+    dict(key="zaber_ac", inside=False, label="Zaber PS14S-48V37 AC cord", kind="pair",
+         routes=[c["pts"] for c in cables("zaber_ac")], s_mm=4.0, comps=mains_components(1.5),
+         basis="~150 W supply at 120 V: 1.5 A rms (estimate); 3rd harmonic 50 % (estimate)"),
     dict(key="laser_mains", inside=False, label="Laser mains cord (240 V, 10 A label)", kind="pair", routes=[LASER_CORD], s_mm=4.0,
          comps=mains_components(10.0), basis="IPG label 200-240 V 10 A (control README); cord route estimated"),
     dict(key="chiller_cord", inside=False, label="Chiller mains cord (17.4 A max)", kind="pair", routes=[CHILLER_CORD], s_mm=4.0,
@@ -292,14 +306,26 @@ BOARD_LOOPS = {      # loop areas on the 4-layer board (estimates from the plann
                         thr_basis="RS-422 receiver threshold +-200 mV (TIA/EIA-422)"),
     "analog_board": dict(label="0-10 V output (op-amp to J3)", A_mm2=40.0, thr_V=0.1,
                          thr_basis="0.1 V = 1 % of the 0-10 V command (the laser reads 1-10 V as 10-100 %, spec.md)"),
-    "gate_board": dict(label="Gate output (UCC27517 to J3)", A_mm2=40.0, thr_V=2.5,
-                       thr_basis="the laser's gate is a 5-24 V CMOS input (spec.md); ~2.5 V threshold assumed "
+    "gate_board": dict(label="Gate, laser side (6N137 out NGATE, UCC27517 out, GATE_OUT to J3)", A_mm2=40.0,
+                       thr_V=1.0,
+                       thr_basis="the UCC27517's input thresholds (1.0-2.4 V, data sheet) against the 6N137's 0.4 V "
+                                 "low level; the laser's own gate input is 5-24 V CMOS (spec.md); 1.0 V used "
                                  "(estimate)"),
+    "gate_logic": dict(label="Gate, logic side (GATE_REQ, GATE_DRV, GATE_FINAL)", A_mm2=20.0, thr_V=0.4,
+                       thr_basis="LVC logic at 3.3 V: 0.8 V input-low limit less a 0.4 V output-low level (data "
+                                 "sheet; estimate)"),
+    "clock": dict(label="XY2-100 clock, single-ended legs (XY_CLK Pico to U31, H_CLK U31 to U33)", A_mm2=15.0,
+                  thr_V=0.4, thr_basis="as the logic-side gate: 0.4 V (data sheet; estimate)"),
     "wd_rc": dict(label="Watchdog RC timing nodes (74LVC1G123: U10 frame, U12 firmware)", A_mm2=5.0, thr_V=0.013,
                   thr_basis="a 1 % shift of the trip time: ~13 mV on the RC ramp (tw 30 us and 5 ms, spec.md "
                             "section 3; estimate)"),
     "heartbeat": dict(label="Heartbeat line WD_HB (Pico to U12's B input)", A_mm2=15.0, thr_V=0.4,
                       thr_basis="Schmitt-input hysteresis, ~0.4 V at 3.3 V (estimate)"),
+    "permit_rc": dict(label="Permit one-shot RC nodes (U51 host 250 ms, U52 dwell 100 ms)", A_mm2=5.0, thr_V=0.013,
+                      thr_basis="as the watchdog nodes: ~13 mV, a 1 % shift of the trip time (estimate)"),
+    "dwell_filter": dict(label="Dwell-fault filter node FAULT_F (R62 1 k, C63 1 nF)", A_mm2=2.0, thr_V=1.0,
+                         thr_basis="the 74LVC1G14's lowest positive-going threshold, ~1 V at 3.3 V (data sheet; "
+                                   "estimate); a false fault only clears the permit latch (fail-safe)"),
 }
 CABLE_VICTIMS = {
     "xy2_dm": dict(label="XY2-100 cable, one pair (differential, at the head)", width_m=1.2e-3, twisted_dB=20.0,
@@ -340,14 +366,23 @@ def apply_routed_loops():
     rs = max(L[worst + "_P"], L[worst + "_N"])
     out_path = L["AOUT"] + L["OPA_OUT"]
     in_path = L["DAC_OUT"] + L["OPA_IN"] + L["OPA_FB"]
-    gate = L["GATE_OUT"] + L["GATE_DRV"] + L["GATE_DRV_L"]
+    gate = L["NGATE"] + L["GATE_DRV_L"] + L["GATE_OUT"]
+    gate_logic = L["GATE_REQ"] + L["GATE_DRV"] + L["GATE_FINAL"]
+    clk = L["XY_CLK"] + L["H_CLK"]
     wd = max(L["WDH_RC"] + L["WDH_C"], L["WDS_RC"] + L["WDS_C"])
+    prc = max(L["HBP_RC"] + L["HBP_C"], L["DW_RC"] + L["DW_C"] + L["DW_JP"])
+    dwf = L["FAULT_RAW"] + L["FAULT_F"]
     upd = {
         "rs422_board": (rs * h, f"{worst}_P/N, the longest RS-422 trace ({rs:.1f} mm) x {h} mm"),
         "analog_board": ((out_path + 4 * in_path) * h,
                          f"AOUT + OPA_OUT ({out_path:.1f} mm) plus 4 x the gain stage's input side (DAC_OUT, OPA_IN, "
                          f"OPA_FB: {in_path:.1f} mm; the OPA197 stage has a gain of 4), x {h} mm"),
-        "gate_board": (gate * h, f"GATE_DRV + GATE_DRV_L + GATE_OUT ({gate:.1f} mm) x {h} mm"),
+        "gate_board": (gate * h, f"NGATE + GATE_DRV_L + GATE_OUT ({gate:.1f} mm) x {h} mm"),
+        "gate_logic": (gate_logic * h, f"GATE_REQ + GATE_DRV + GATE_FINAL ({gate_logic:.1f} mm) x {h} mm"),
+        "clock": (clk * h, f"XY_CLK + H_CLK ({clk:.1f} mm) x {h} mm"),
+        "permit_rc": (prc * h, f"the larger permit RC node, HBP_RC + HBP_C or DW_RC + DW_C + DW_JP ({prc:.1f} mm) "
+                               f"x {h} mm"),
+        "dwell_filter": (dwf * h, f"FAULT_RAW + FAULT_F ({dwf:.1f} mm) x {h} mm"),
         "wd_rc": (wd * h, f"the larger watchdog RC node, WDH_RC + WDH_C or WDS_RC + WDS_C ({wd:.1f} mm) x {h} mm"),
         "heartbeat": (L["WD_HB"] * h, f"WD_HB ({L['WD_HB']:.1f} mm) x {h} mm"),
     }
@@ -418,7 +453,7 @@ def evaluate():
                 for bk, b in BOARD_LOOPS.items():
                     emf = b["A_mm2"] * 1e-6 * bmax * rate / cab_att
                     board_emf[bk].append(dict(source=s["key"], comp=cl, f_Hz=f, V_open=emf,
-                                              V_al=emf / 10 ** (se_H("metal_al", f) / 20),
+                                              V_al=emf / 10 ** (se_H("metal_al_nogasket", f) / 20),
                                               V_steel=emf / 10 ** (se_H("metal_steel", f) / 20),
                                               V_print=emf / 10 ** (se_H("print_electrifi", f) / 20)))
                 for vk, v in CABLE_VICTIMS.items():
@@ -534,6 +569,13 @@ def placement(res):
             "24 V, USB and the PE strap from the cabinet to the box run together (same gland, tied every 150 mm) so "
             "the ground loop they form encloses almost no area",
             "never route the XY2-100 or laser cable inside the cabinet's mains/heater ducts",
+            "at P3 the CAD's PC-era XY2-100 route passes 52 mm (axis to axis) from the cabinet's mains cord for "
+            "~0.1 m, 15 mm from the well-block heater cable (H2) and 56-100 mm from the stack-light cable for ~1 m (neighbors.json): "
+            "move the first two stretches to >= 100 mm or cross at 90 degrees; with the braid bonded 360 degrees "
+            "even a 2 kV EFT on that cord gives ~24 mV of common mode at the head (model)",
+            "K1's 24 V coil runs through the E-stop's contact in the station cable, 94 mm from the box at P3: an "
+            "unsuppressed DC coil broken there is the fastest transient near the box; fit a TVS or varistor across "
+            "K1 and K2's coils (not a plain diode, which slows their release) unless the contactors have one built in",
         ],
         bundles=dict(
             signal="XY2-100 cable (may share the gantry run with the +-15 V head cable, as the CAD routes it); the "
@@ -544,8 +586,8 @@ def placement(res):
                                   "the heater harness, the cabinet's mains and heater ducts, the box-supply bundle "
                                   "beyond its first 0.3 m; >= 50 mm: the Zaber 48 V cord; crossings at 90 degrees"),
         grounding=[
-            "the box (die-cast Al) is chassis: bond it to the cabinet's PE stud with a short braid or 2.5 mm2 "
-            "green/yellow wire (<= 0.5 m at P3) from the box's ground stud",
+            "the box (die-cast Al) is chassis: bond its M5 ground stud to the cabinet's PE stud with 4 mm2 "
+            "green/yellow wire, <= 0.5 m at P3 (the enclosure CAD's stud)",
             "the DB-25 shell and board locks go to the box wall (metal standoffs; flange screwed to the wall, paint-"
             "free contact); the XY2-100 braid bonds 360 degrees in the backshell at the box and at the head",
             "GND_H to chassis through 1 MOhm || 4.7 nF beside the DB-25 (spec.md): keep it; it is what holds the HEAD "

@@ -13,7 +13,7 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,931), with tax and shipping where known.** That leaves $69 under the cap.
+- **Now: about $35,000 of hardware ($34,953), with tax and shipping where known.** That leaves $47 under the cap.
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
@@ -26,21 +26,21 @@ the tables give each sum to the dollar.
   - **Board (A30):** 5 boards assembled by JLCPCB, $554.69 delivered: $388.98 for the boards, the parts and the
     assembly, $29.57 of UPS shipping and JLC's 35 % tariff. It is an estimate built from live reads: JLC's checkout
     total needs a sign-in. The board is the PCB form of issue 549's Pico 2 XY2-100 controller.
-  - **Enclosure (A31):** a Hammond 1590D die-cast aluminum box with a hood, EMC glands and a ground stud, about $76
-    (estimate). BYU cuts its openings (labor).
+  - **Enclosure (A31):** a Hammond 1590D die-cast aluminum box with a hood, EMC glands and a ground stud: $97.93
+    ($77.44 quoted, $20.49 estimated). BYU cuts its openings and bends the hood (labor).
   - **Windows PC (C1):** moves to later, as in issue 549's plan. The refurbished OptiPlex ($415) or CAEDM's PC ($0)
     is bought only if the controller misses its Jan 12 bench gate. The RTC4 card stays on the now list as the
     fallback.
-  - **Effect:** now rises by $185, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
+  - **Effect:** now rises by $207, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
     bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
-    these rows; each of its `now` totals is $185 higher with them.
+    these rows; each of its `now` totals is $207 higher with them.
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
   - An outside shop's wire EDM is a purchase, not shop time ($800). Xometry's T3 block, bore included ($257),
     replaces it.
 
-  The Ø40-only plan, corrected, is about $33,500 ($33,476 with the scan controller board).
+  The Ø40-only plan, corrected, is about $33,500 ($33,498 with the scan controller board).
 - **Later: about $25,000 more** ($24,946), for about $59,000 of hardware in the eventual machine. That's:
   - the monitoring and the chilled-water loop;
   - the two new Zaber stages and a glovebox;
@@ -48,8 +48,8 @@ the tables give each sum to the dollar.
 
   About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
   - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $3,000
-    over ($3,121). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over
-    ($1,666).
+    over ($3,143). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over
+    ($1,688).
     [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
     - an existing bench;
     - 2 assembled scan controller boards in place of 5 (about $140);
@@ -85,16 +85,16 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$33,981** | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,003** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,246; ME Orders and POs are exempt) | $540 | |
-| **Now, total against the $35,000 cap** | **$34,931** | |
-| Headroom under the cap | $69 | |
-| Now, if tax were charged on everything | $36,923 | |
+| **Now, total against the $35,000 cap** | **$34,953** | |
+| Headroom under the cap | $47 | |
+| Now, if tax were charged on everything | $36,946 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$24,946** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,855-21,345 | |
-| **Full machine, now + later** | **$58,927** | |
+| **Full machine, now + later** | **$58,949** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -138,9 +138,9 @@ in the BOM, marked with its phase.
 | 18 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
 | 19 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
 | 20 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
-| 21 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $379 | 2 | $190 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
+| 21 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $357 | 2 | $179 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$28,231** | | | |
+| | **all cuts** | | **$28,210** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -166,7 +166,7 @@ What each cut gives up:
 18. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
 19. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
 20. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
-21. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($379, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
+21. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($357, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
 22. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
 <!-- END gives-up -->
 
@@ -316,8 +316,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $3,961 | $0 |
-| **total** | **$62,213** | **$33,981** | **$24,946** |
+| Added lines (substitutes) | $0 | $3,983 | $0 |
+| **total** | **$62,213** | **$34,003** | **$24,946** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

@@ -72,6 +72,52 @@ def main():
         md.append("### Sources (estimates unless the basis says otherwise)\n\n" + table(
             ["source", "model", "components (peak)", "basis"], rows))
 
+    # the P3 answer: every victim, magnetic (simulated) and electric (model), without and with the box / braid
+    sm = load("summary.json")
+    nb = load("neighbors.json")
+    if sm:
+        rows = []
+        for k, r in sm["board_nets_P3"].items():
+            m, e = r["magnetic_simulated"], r.get("electric_model", {})
+            rows.append([r["label"], r["threshold_V"], fmt_v(m["no_box_V"]), fmt_v(m["in_1590D_V"]),
+                         fmt_v(e.get("no_box_V", 0)), fmt_v(e.get("in_1590D_V", 0)),
+                         f"{r['worst_margin_dB']['no_box']} / {r['worst_margin_dB']['in_1590D']}",
+                         f"{m['worst_source'].split(' (')[0]}; {e.get('worst_source', '')}"])
+        x = sm["db25_xy2_cable_P3"]
+        for part, lab in (("differential", "DB-25 cable at the head, differential"),
+                          ("common_mode", "DB-25 cable at the head, common mode")):
+            m, e = x[part]["magnetic_simulated"], x[part]["electric_model"]
+            un = e.get("unshielded_held_by_4n7_V", e.get("unshielded_V"))
+            rows.append([lab, x[part]["threshold_V"], fmt_v(m["unshielded_V"]), fmt_v(m["braid_360_V"]),
+                         f"{fmt_v(un)} to {fmt_v(e['unshielded_local_bound_V'])}", fmt_v(e["braid_360_V"]),
+                         f"{min(m['margin_unshielded_dB'], e['margin_unshielded_local_bound_dB'])} / "
+                         f"{min(m['margin_braid_360_dB'], e['margin_braid_360_dB'])}",
+                         f"{m['worst_source'].split(' (')[0]}; {e['worst_source']}"])
+        md.append("### At P3: worst induced noise against each threshold (magnetic simulated, electric model)\n\n"
+                  "Board nets: no box, then in the 1590D as built. The DB-25 cable: unshielded, then braided with "
+                  "360-degree bonds.\n\n" + table(
+                      ["victim", "threshold, V", "magnetic, no box / unshielded", "magnetic, in box / braid",
+                       "electric, no box / unshielded", "electric, in box / braid", "worst margin, dB (without / with)",
+                       "worst sources (magnetic; electric)"], rows))
+    if nb:
+        rows = [[g["cable"], g["source"], g["length_m"], g["to_box_mm"], g["to_xy2_cable_min_mm"],
+                 g["xy2_cable_within_100mm_m"], g["to_laser_cable_min_mm"], g["laser_cable_within_100mm_m"]]
+                for g in nb["geometry_P3"]]
+        md.append("### Neighbors at P3: distances from FT-1's CAD (axis to axis)\n\n" + table(
+            ["cable", "route", "length, m", "to the box, mm", "to the XY2-100 cable, mm", "XY2-100 run within 100 mm, m",
+             "to the laser cable, mm", "laser run within 100 mm, m"], rows))
+        rows = []
+        for a in nb["aggressors"]:
+            xx = a["xy2_cable"]
+            rows.append([a["label"], f"{a['dV_V']:g} V / {a['rise_s'] * 1e9:g} ns", a["distance_to_box_mm"],
+                         a["board"]["E_at_box_V_per_m"], xx["min_gap_mm"], xx["C_to_cable_pF"],
+                         f"{fmt_v(xx['Vcm_unshielded_V'])} to {fmt_v(xx['Vcm_unshielded_bound_V'])}",
+                         fmt_v(xx["Vcm_braid_pigtail_V"]), fmt_v(xx["Vcm_braid_360_V"]), a["basis"]])
+        md.append("### Electric coupling from each neighbor at P3 (model; transients are estimates)\n\n" + table(
+            ["aggressor", "transient", "to the box, mm", "E at the box, V/m", "gap to the XY2-100 cable, mm",
+             "C to the cable, pF", "XY2-100 CM, no braid", "braid, pigtail", "braid, 360 degrees", "transient basis"],
+            rows))
+
     # shielding
     if sh:
         cols = ["60 Hz (mains)", "1 kHz", "20 kHz (PWM, SSR edges)", "100 kHz (SMPS)", "2 MHz (XY2-100 clock)",

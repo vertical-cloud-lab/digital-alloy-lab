@@ -6,7 +6,8 @@ regulator ground currents) and the board's loads in ../../design/spec.md. Two ca
 - typical: scanning, 24.0 V in, the three 24 V status inputs on and the 3.3 V heartbeat toggling, the gate on half the time, DAC at mid-scale,
   the head's RS-422 receivers terminated in 120 ohm, no Ethernet module;
 - max: 28.8 V on the three 24 V status inputs (24 V + 20 %), a 5 V heartbeat, the gate on all the time, DAC at full scale, 100 ohm terminations,
-  the W5500 module fitted, the modules at the low end of their efficiency.
+  the W5500 module fitted, the modules at the low end of their efficiency;
+- max_noeth: the same without the W5500 module (the default build: J6 not fitted).
 
     python3 power_model.py      # prints the table, writes out/power.json
 """
@@ -26,7 +27,8 @@ def module_vout(v_nom, i, i_rated, span=0.12):
 
 
 def model(case="typical"):
-    mx = case == "max"
+    mx = case in ("max", "max_noeth")
+    eth = case == "max"                            # the W5500 module on J6 (optional, not fitted by default)
     P, note = {}, {}
 
     def put(ref, w, why):
@@ -52,6 +54,7 @@ def model(case="typical"):
     i_ps1 = i3v3h + i_gnd_ams + i_bleed
     v5h = module_vout(5.0, i_ps1, 0.200)
     put("U30", (v5h - 3.3) * i3v3h + v5h * i_gnd_ams, f"AMS1117-3.3 from {v5h:.2f} V at {i3v3h * 1e3:.0f} mA")
+    put("U30", 3.3 * i_led_h, "HEAD LED + resistor, lumped at U30 (nearby)")
     put("R18", v5h ** 2 / 1000, "1 k bleeder on +5V_H")
     eta1 = 0.68 if mx else 0.72                    # B0505S-1WR3 ~72-75 % at half load (data-sheet class)
     pout1 = v5h * i_ps1
@@ -75,12 +78,15 @@ def model(case="typical"):
     i12 = i5vl + i_q78 + i_opa + i_gate + i_led_g
     v12 = module_vout(12.0, i12, 0.083)
     put("U22", (v12 - 5.0) * i5vl + v12 * i_q78, f"78L05 from {v12:.1f} V at {i5vl * 1e3:.0f} mA")
-    put("U20", 5.0 * i_6n + 0.5 * (1.5 * 0.010 * duty), "6N137 (gate): output-side supply + its LED")
-    put("U21", 5.0 * i_6n + 0.5 * (1.5 * 0.010), "6N137 (arm): output-side supply + its LED")
+    p_led_opto = 3.3 * 0.010 - 150 * 0.010 ** 2            # LED + the driving gate's drop: 3.3 V x 10 mA less R12/R13
+    put("U20", 5.0 * i_6n + duty * p_led_opto + 5.0 * i_pu_g, "6N137 (gate): output-side supply, its LED, its 1 k pull-up")
+    put("U21", 5.0 * i_6n + p_led_opto + 5.0 * i_pu_a, "6N137 (arm): output-side supply, its LED, its 1 k pull-up")
     put("U23", 5.0 * i_iso_l + 3.3 * 0.004, "CA-IS3742 both sides (est.)")
-    put("U24", 5.0 * 0.0003, "DAC8551")
+    put("U24", 5.0 * 0.0003 + 5.0 * 0.0001, "DAC8551 + REF3025 (lumped)")
+    put("U22", 5.0 * i_led_l, "LASER 5 V LED + resistor, lumped at U22 (nearby)")
     put("U26", v12 * 0.0012 + (v12 - v_out_dac) * (v_out_dac / 9090), "OPA197")
     put("U27", v12 * 0.0002 + 0.002 * duty, "UCC27517 (Iq + switching the gate cable, est.)")
+    put("U27", v12 * i_led_g, "GATE_L LED + 4.7 k, lumped at U27 (nearby)")
     put("R34", duty * (12.0 / 2100) ** 2 * 100, "100 ohm gate series resistor")
     eta2 = 0.68 if mx else 0.72
     pout2 = v12 * i12
@@ -100,8 +106,9 @@ def model(case="typical"):
     p_vsys = 3.3 * i3v3 / eta_pico
     put("A1", 3.3 * i_rp + p_vsys * (1 - eta_pico), "Pico 2: RP2350 + its regulator's loss")
     put("D3", 0.3 * p_vsys / 5.0, "B5819W, +5V to VSYS")
+    put("A1", 3.3 * (i_leds + i_pull), "LOGIC status LEDs and input pull-ups, lumped at A1 (est.)")
     p_eth = 0.0
-    if mx:
+    if eth:
         i_w = 0.132                                # W5500 module at 100 Mbit/s (data sheet ~132 mA)
         put("U2", (5.0 - 3.3) * i_w + 5.0 * 0.005, "AMS1117-3.3 for the W5500 module")
         put("J6", 3.3 * i_w, "W5500 module on its header (heats the box air)")
@@ -135,15 +142,18 @@ def model(case="typical"):
     put("R44", 0.5 * i_h ** 2 * 470, f"470 ohm 1206, heartbeat at {vh:.1f} V, {i_h * 1e3:.1f} mA half the time")
     put("U44", 0.5 * 1.2 * i_h + 3.3 * 0.00033 * 0.2, "EL357N LED + transistor (heartbeat)")
     total = sum(P.values())
+    off_board = 4 * i_drv ** 2 * RL + duty * (12.0 / 2100) ** 2 * 2000 + v_out_dac ** 2 / 9090
     rails = dict(v5h=v5h, i_ps1=i_ps1, v12l=v12, i12=i12, i5vl=i5vl, i3v3h=i3v3h, i3v3=i3v3, p5_W=p5, i5_A=i5,
-                 i_in_A=i_in, buck_loss_W=loss_b,
+                 i_in_A=i_in, p_in_24V_J1_W=vin * i_in, p_off_board_W=off_board, buck_loss_W=loss_b,
+                 balance_W=vin * i_in + sum(v for k, v in P.items() if k[:2] in ("R4", "D4", "U4") and len(k) == 3)
+                 - off_board - total,
                  field_W=sum(v for k, v in P.items() if k[:2] in ("R4", "D4", "U4") and len(k) == 3))
     return dict(case=case, total_W=total, parts_W=P, notes=note, rails=rails,
                 label="estimate (load model from data-sheet typical values)")
 
 
 if __name__ == "__main__":
-    out = {c: model(c) for c in ("typical", "max")}
+    out = {c: model(c) for c in ("typical", "max", "max_noeth")}
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "power.json").write_text(json.dumps(out, indent=1))
     for c, m in out.items():

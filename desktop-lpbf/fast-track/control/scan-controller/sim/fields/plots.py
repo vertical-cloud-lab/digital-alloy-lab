@@ -35,7 +35,7 @@ SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#257de0", "#1b64be", "#1757a
 
 def sizes(video):
     if video:
-        return dict(fig=(19.2, 10.8), dpi=100, base=24, title=32, label=26, lw=3.0, ms=11, ref=2.2, grid=1.0)
+        return dict(fig=(19.2, 10.8), dpi=100, base=24, title=40, label=26, lw=3.0, ms=11, ref=2.2, grid=1.0)
     return dict(fig=(11.0, 6.2), dpi=150, base=10, title=13, label=11, lw=1.6, ms=6, ref=1.1, grid=0.6)
 
 
@@ -82,7 +82,7 @@ def ref_line(ax, y=None, x=None, text="", s=None, where="right", va="bottom"):
 # ------------------------------------------------------------------------------------------------
 # 1. Shielding effectiveness vs frequency, three field types, six enclosure options
 # ------------------------------------------------------------------------------------------------
-SE_OPTIONS = [("metal_al", "1a  Die-cast Al box (1590D), gasketed"), ("metal_steel", "1b  Steel DIN box, 1 mm"),
+SE_OPTIONS = [("metal_al_nogasket", "1a  Hammond 1590D + hood, as built"), ("metal_steel", "1b  Steel DIN box, 1 mm"),
               ("plastic_can", "2   Plastic DIN housing + steel can"), ("print_protopasta", "3a  Proto-pasta PLA print"),
               ("print_graphene", "3b  Graphene PLA print"), ("print_electrifi", "3c  Electrifi print")]
 BANDS = [(50, 200, "60 Hz"), (6.5e4, 1.5e5, "SMPS"), (1.6e6, 6.5e6, "2 MHz"), (3e7, 3e8, "VHF")]
@@ -124,9 +124,9 @@ def fig_shielding(video):
 # ------------------------------------------------------------------------------------------------
 # 2. Margin to each victim's threshold at the four candidate positions
 # ------------------------------------------------------------------------------------------------
-VICTIMS = [("board", "analog_board", "0-10 V output loop (board)"), ("board", "rs422_board", "RS-422 loop (board)"),
-           ("board", "wd_rc", "Watchdog RC node (board)"), ("board", "heartbeat", "Heartbeat line (board)"),
-           ("board", "gate_board", "Gate output loop (board)"),
+VICTIMS = [("board", "analog_board", "0-10 V output loop (board)"), ("board", "permit_rc", "Permit RC nodes (board)"),
+           ("board", "wd_rc", "Watchdog RC node (board)"), ("board", "clock", "Clock legs (board)"),
+           ("board", "gate_logic", "Gate, logic side (board)"), ("board", "gate_board", "Gate, laser side (board)"),
            ("cables", "xy2_dm", "XY2-100 pair, differential"), ("cables", "xy2_cm", "XY2-100, common mode"),
            ("cables", "laser_analog_dm", "Laser AOUT/AGND pair")]
 
@@ -290,9 +290,65 @@ def fig_fieldmap(video, cache={}):
     save(fig, "field_map_x490", video)
 
 
+# ------------------------------------------------------------------------------------------------
+# 5. At P3: the worst induced noise on every victim, magnetic and electric, without and with the box / braid
+# ------------------------------------------------------------------------------------------------
+P3_ROWS = [("analog_board", "0-10 V stage input"), ("heartbeat", "Heartbeat line"), ("gate_logic", "Gate, logic side"),
+           ("gate_board", "Gate, laser side"), ("wd_rc", "Watchdog RC nodes"), ("rs422_board", "RS-422 pairs on board"),
+           ("clock", "Clock legs"), ("dwell_filter", "Dwell-fault filter"), ("permit_rc", "Permit RC nodes"),
+           ("xy2_dm", "DB-25 cable, differential"), ("xy2_cm", "DB-25 cable, common mode")]
+
+
+def fig_noise_p3(video):
+    s = setup(video)
+    sm = json.loads((OUT / "summary.json").read_text())
+    nets, xy2 = sm["board_nets_P3"], sm["db25_xy2_cable_P3"]
+    fig, ax = plt.subplots(figsize=s["fig"])
+    yy = np.arange(len(P3_ROWS))[::-1]
+    lo_all, hi_all = [], []
+    for i, (k, lab) in enumerate(P3_ROWS):
+        if k in nets:
+            off, on, rng = nets[k]["worst_margin_dB"]["no_box"], nets[k]["worst_margin_dB"]["in_1590D"], None
+        else:
+            part = xy2["differential" if k == "xy2_dm" else "common_mode"]
+            m, e = part["magnetic_simulated"], part["electric_model"]
+            held = e.get("margin_unshielded_held_dB", e.get("margin_unshielded_dB"))
+            off = min(m["margin_unshielded_dB"], e["margin_unshielded_local_bound_dB"])
+            rng = (off, min(m["margin_unshielded_dB"], held))
+            on = min(m["margin_braid_360_dB"], e["margin_braid_360_dB"])
+        ax.plot([off, on], [yy[i]] * 2, color=GRID, lw=s["lw"] * 2.0, zorder=1, solid_capstyle="round")
+        if rng:
+            ax.plot(rng, [yy[i]] * 2, color=SLOTS[1], lw=s["lw"] * 2.0, alpha=0.35, zorder=2, solid_capstyle="round")
+        ax.plot(off, yy[i], marker="s", color=SLOTS[1], ms=s["ms"], ls="none", zorder=3, markeredgecolor="white",
+                markeredgewidth=1.6 if video else 1.0)
+        ax.plot(on, yy[i], marker="o", color=SLOTS[0], ms=s["ms"], ls="none", zorder=3, markeredgecolor="white",
+                markeredgewidth=1.6 if video else 1.0)
+        lo_all.append(off)
+        hi_all.append(on)
+    ax.set_yticks(yy)
+    ax.set_yticklabels([r[1] for r in P3_ROWS], color=TEXT)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlim(10 * math.floor(min(lo_all) / 10) - 5, 10 * math.ceil(max(hi_all) / 10) + 5)
+    ax.axvline(0, color=TEXT2, lw=s["ref"], ls=(0, (5, 3)), zorder=2)
+    ax.text(-0.8, 0.99, "threshold ", transform=ax.get_xaxis_transform(), ha="right", va="top", color=TEXT2,
+            fontsize=s["base"])
+    ax.set_xlabel("Margin below threshold, dB (worst of magnetic and electric; model)")
+    hl = [Line2D([], [], marker="s", color=SLOTS[1], ls="none", ms=s["ms"], label="no box, unshielded cable"),
+          Line2D([], [], color=SLOTS[1], lw=s["lw"] * 2.0, alpha=0.35, label="unshielded cable: between its bounds"),
+          Line2D([], [], marker="o", color=SLOTS[0], ls="none", ms=s["ms"], label="in the 1590D, braid bonded 360°")]
+    ax.legend(handles=hl, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2 if video else 3, handletextpad=0.4,
+              columnspacing=1.6)
+    fig.suptitle("At P3 the box and a braided cable keep every net under its threshold (model)" if not video
+                 else "Box and braid keep every net under threshold", x=0.01, ha="left")
+    fig.subplots_adjust(left=0.27 if video else 0.22, right=0.97, top=0.76 if video else 0.84,
+                        bottom=0.12 if video else 0.11)
+    save(fig, "noise_p3", video)
+
+
 if __name__ == "__main__":
     for video in (False, True):
         fig_shielding(video)
         fig_margins(video)
         fig_transient(video)
         fig_fieldmap(video)
+        fig_noise_p3(video)

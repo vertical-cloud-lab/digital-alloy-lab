@@ -40,7 +40,24 @@ OUT = HERE / "out"
 IMG = HERE / "img"
 SCRATCH = pathlib.Path(os.environ.get("SCX_SCRATCH", "/tmp/scx"))
 KICAD_STEP = SC / "kicad" / "out" / "scan-controller.step"
+KICAD_STEP_ZIP = SC / "kicad" / "out" / "scan-controller.step.zip"      # what the repo keeps (16.7 MB unzipped)
+BOARD_SPEC = SC / "design" / "board_spec.json"
 KICAD3D = pathlib.Path(os.environ.get("KICAD9_3DMODEL_DIR", "/usr/share/kicad/3dmodels"))
+
+
+def kicad_step():
+    """The routed board's STEP: kicad/out/scan-controller.step, or the zip the repo keeps, unzipped into SCRATCH."""
+    if KICAD_STEP.exists():
+        return KICAD_STEP
+    if not KICAD_STEP_ZIP.exists():
+        return None
+    import zipfile                                                         # noqa: PLC0415
+    dst = SCRATCH / "kicad_step" / "scan-controller.step"
+    if not dst.exists() or dst.stat().st_mtime < KICAD_STEP_ZIP.stat().st_mtime:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(KICAD_STEP_ZIP) as zf:
+            zf.extract("scan-controller.step", dst.parent)
+    return dst
 AL = "#c3c7cc"                                       # natural die-cast aluminum, for the renders
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -91,10 +108,14 @@ EDGE = {
 PICO = dict(model="Module.3dshapes/RaspberryPi_Pico.step", x=139.2, y=15.5, usb_zc=2.2, usb=(7.9, 2.65))
 BOARD = dict(w=166.0, h=100.0, t=1.6, notch=dict(cx=83.0, cy=100.2, r=6.0),
              holes=[(5.0, 5.0), (5.0, 93.0), (161.0, 93.0), (106.0, 5.0)],
-             tall=[dict(ref="PS1", what="B0505S-1WR3 (SIP-4)", x=68.0, y=50.0, w=11.6, d=6.0, h=10.2),
-                   dict(ref="PS2", what="B0512S-1WR3 (SIP-4)", x=110.0, y=50.0, w=11.6, d=6.0, h=10.2),
-                   dict(ref="C1", what="33 uF 100 V electrolytic, 10 x 12.5 (est.)", x=141.1, y=36.4, dia=10.0,
-                        h=12.5)])
+             # parts the routed board's STEP has no solid for (PS1, PS2: their footprint points at a WRL model, which KiCad's
+             # STEP export skips) or that the stand-in needs: SIP-4 body 11.6 x 6.0 x 10.16 (est., the maker's outline)
+             tall=[dict(ref="PS1", what="B0505S-1WR3 (SIP-4, 11.6 x 6.0 x 10.16, est.)", x=63.0, y=50.0, w=11.6, d=6.0,
+                        h=10.16),
+                   dict(ref="PS2", what="B0512S-1WR3 (SIP-4, 11.6 x 6.0 x 10.16, est.)", x=110.7, y=50.0, w=11.6,
+                        d=6.0, h=10.16),
+                   dict(ref="C1", what="33 uF 100 V electrolytic, CP_Elec_10x10 (KiCad model: 10.0 tall)", x=141.1,
+                        y=36.4, dia=10.0, h=10.0)])
 
 
 def plan():
@@ -139,15 +160,33 @@ def plan():
     except Exception:  # noqa: BLE001
         pass
     try:
-        bs = json.load(open(SC / "design" / "board_spec.json"))
-        fin = bs.get("placement") or bs.get("final_placement")
-        if isinstance(fin, dict):
-            for ref, v in fin.items():
-                if ref in p["edge"] and isinstance(v, dict) and "x" in v:
-                    p["edge"][ref]["x"] = float(v["x"])
-            p["source"] += " + board_spec.json placement"
-    except Exception:  # noqa: BLE001
-        pass
+        # design/board_spec.json, written by kicad/export.py from the routed board, has the last word: outline, notch,
+        # holes, and the connectors' footprint origins (pin 1 for the edge parts, the module center for the Pico)
+        bs = json.load(open(BOARD_SPEC))
+        b = bs["board"]
+        p["w"], p["h"], p["t"] = float(b["w"]), float(b["h"]), float(b.get("thickness", p["t"]))
+        p["notch"] = dict(b["notch"])
+        p["holes"] = [(float(h["x"]), float(h["y"])) for h in b["holes"]]
+        rows = {r["ref"]: r for r in bs.get("parts", [])}
+        rows.update(bs.get("connectors", {}))
+        for ref, e in p["edge"].items():
+            r = rows.get(ref)
+            if not r or abs(float(r.get("rot", 0.0))) > 0.1:
+                continue
+            e["pin_y"] = float(r["y"])
+            e["x"] = (float(r["x"]) - e["pin1"]) if e["kind"] == "dsub" else (float(r["x"]) + (e["n"] - 1) * e["pitch"] / 2)
+        if "A1" in rows:
+            p["pico"]["x"], p["pico"]["y"] = float(rows["A1"]["x"]), float(rows["A1"]["y"])
+        for t in p["tall"]:
+            r = rows.get(t["ref"])
+            if r and r.get("bbox"):
+                bb = r["bbox"]
+                t["x"], t["y"] = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+                if "w" in t and ((bb[3] - bb[1]) > (bb[2] - bb[0])) != (t["d"] > t["w"]):   # the SIPs lie along y
+                    t["w"], t["d"] = t["d"], t["w"]
+        p["source"] += " + design/board_spec.json"
+    except Exception as e:  # noqa: BLE001
+        p["source"] += f" (board_spec.json not read: {e.__class__.__name__})"
     return p
 
 
@@ -447,16 +486,21 @@ def mount_screws():
 # --------------------------------------------------------------------------------------------------------------------
 # The board: KiCad's STEP when it exists, else a stand-in built from KiCad's own part models at the planned positions
 # --------------------------------------------------------------------------------------------------------------------
-def board_standin(p):
-    """{name: (shape, color key)} in the box frame."""
+def board_slab(p):
+    """The board's substrate from board_spec.json: outline, notch and the four M3 holes (box frame)."""
     w, h, t = p["w"], p["h"], p["t"]
     x0, y0 = -w / 2, board_y0(p)
     slab = G.box(x0, x0 + w, y0, y0 + h, Z_B0, Z_B0 + t)
     n = p["notch"]
     nx, ny = b2b(p, n["cx"], n["cy"])
     slab = slab.cut(G.cyl(n["r"], (nx, ny, Z_B0 - 1), "z", t + 2))
-    slab = slab.cut(G.comp([G.cyl(1.6, (*b2b(p, hx, hy), Z_B0 - 1), "z", t + 2) for hx, hy in p["holes"]]))
-    out = {"PCB %g x %g x %g (stand-in)" % (w, h, t): (slab, "pcb")}
+    return slab.cut(G.comp([G.cyl(1.6, (*b2b(p, hx, hy), Z_B0 - 1), "z", t + 2) for hx, hy in p["holes"]]))
+
+
+def board_standin(p):
+    """{name: (shape, color key)} in the box frame."""
+    w, h, t = p["w"], p["h"], p["t"]
+    out = {"PCB %g x %g x %g (stand-in)" % (w, h, t): (board_slab(p), "pcb")}
     for ref, e in p["edge"].items():
         m = load_model(e["model"])
         pin1_x = e["x"] + e["pin1"] if e["kind"] == "dsub" else e["x"] - (e["n"] - 1) * e["pitch"] / 2
@@ -507,32 +551,56 @@ def ref_color(name):
     return "#8d9298"
 
 
+COPPER = "PCB copper: tracks, pads and vias (KiCad STEP)"
+
+
 def board_from_step(p):
     """KiCad's STEP placed in the box frame, one entry per reference designator (cq.Assembly.importStep), located by
     the board substrate's bounding box; None if the STEP isn't there or has no substrate of the board's size."""
-    if not KICAD_STEP.exists():
+    path = kicad_step()
+    if path is None:
         return None
-    asm = cq.Assembly.importStep(str(KICAD_STEP))
-    parts, sub = {}, None
+    asm = cq.Assembly.importStep(str(path))
+    parts, cands, empty = {}, [], []
     for c in asm.children:
         s = c.toCompound()
         if s is None or not s.Solids():
+            empty.append(c.name)
             continue
         bb = s.BoundingBox()
-        if sub is None and abs(bb.zlen - p["t"]) < 0.25 and abs(bb.xlen - p["w"]) < 1.0 and abs(bb.ylen - p["h"]) < 1.5:
-            sub = (c.name, bb)
+        if abs(bb.zlen - p["t"]) < 0.25 and abs(bb.xlen - p["w"]) < 1.0 and abs(bb.ylen - p["h"]) < 1.5:
+            cands.append((abs(bb.zlen - p["t"]), c.name, bb))
         parts[c.name] = s
-    if sub is None:
+    if not cands:
         print("KiCad STEP: no 1.6 mm substrate of the board's size; using the stand-in")
         return None
+    # the substrate (166 x 100 x 1.51 in KiCad 9's export) and, unnamed beside it, KiCad's copper: tracks, pads and
+    # vias as ~940 thin solids (163 x 97 x 1.59), which is 29 MB of STEP on its own
+    cands.sort(key=lambda r: r[0])
+    sub = (cands[0][1], cands[0][2])
+    copper = set()
+    for name, s in parts.items():
+        b = s.BoundingBox()
+        if name != sub[0] and name.startswith("=>") and b.zlen < p["t"] + 0.2 and b.xlen > p["w"] / 2:
+            copper.add(name)
     bb = sub[1]
     # KiCad STEP: +y up, so the board's top-left corner (KiCad 0, 0) is at (xmin, ymax); its bottom at zmin
     x0, y0 = b2b(p, 0.0, 0.0)
     d = V(x0 - bb.xmin, y0 - bb.ymax, Z_B0 - bb.zmin)
     out = {}
     for name, s in parts.items():
-        out["PCB (KiCad STEP)" if name == sub[0] else name] = (s.translate(d), "pcb" if name == sub[0]
-                                                                 else ref_color(name))
+        if name == sub[0]:
+            out["PCB (KiCad STEP)"] = (s.translate(d), "pcb")
+        elif name in copper:
+            out[COPPER] = (s.translate(d), "#3f8f5a")
+        else:
+            out[name] = (s.translate(d), ref_color(name))
+    # parts the STEP has no solid for (PS1, PS2: WRL-only footprint models): boxes at their courtyard centers
+    for tp in p["tall"]:
+        if tp["ref"] in empty and "w" in tp:
+            x, y = b2b(p, tp["x"], tp["y"])
+            out[f"{tp['ref']} {tp['what']} (stand-in: no solid in the STEP)"] = (
+                G.box(x - tp["w"] / 2, x + tp["w"] / 2, y - tp["d"] / 2, y + tp["d"] / 2, zt(p), zt(p) + tp["h"]), "dark")
     return out
 
 
@@ -630,6 +698,81 @@ def fit_checks(p, A, op):
     out["dsub_wall_at_spot_face_mm"] = round((HB["W"] / 2 - SPOT["depth"]) - wall_y_in(op["J2"]["z"]), 2)
     out["front_wall_at_hood_screws_mm"] = round(HB["W"] / 2 - wall_y_in(HOOD["z1"] + HOOD["tab"] / 2), 2)
     out["front_wall_at_ground_stud_mm"] = round(HB["W"] / 2 - wall_y_in(STUD["z"]), 2)
+    out["connectors"] = align_checks(p, A, op)
+    return out
+
+
+def _board_part(A, ref):
+    for k, (s, _) in A.items():
+        n = k[7:] if k.startswith("Board: ") else None
+        if n is None:
+            continue
+        if n.split()[0] == ref or (ref == "A1" and n.startswith(("RaspberryPi_Pico", "A1 "))):
+            return n, s
+    return None, None
+
+
+def align_checks(p, A, op):
+    """The cutouts against the board's own connector solids (the routed board's STEP, placed in the box frame):
+    where each part's mating face is, how far it sits from the cutout's edges and from the casting, and whether it
+    touches the casting at all (a real BRep distance and boolean, not the plan's numbers)."""
+    body = A[NAMES["body"]][0]
+    big = 500.0
+    out = {}
+    for ref, g in op.items():
+        if ref == "USB":
+            name, s = _board_part(A, "A1")
+        else:
+            name, s = _board_part(A, ref)
+        if s is None:
+            out[ref] = dict(note="no solid for this part in the board model")
+            continue
+        bb = s.BoundingBox()
+        r = dict(part=name)
+        try:
+            r["distance_to_box_body_mm"] = round(s.distance(body), 2)
+            r["overlap_with_box_body_mm3"] = round(s.intersect(body).Volume(), 3)
+        except Exception as e:  # noqa: BLE001
+            r["distance_to_box_body_mm"] = f"failed: {e.__class__.__name__}"
+        if g["kind"] == "term":
+            top = s.intersect(G.box(-big, big, -big, big, zt(p), big)).BoundingBox()      # the part above the board
+            r.update(mating_face_y=round(bb.ymin, 2), board_edge_y=round(board_y0(p), 2),
+                     face_to_wall_inside_mm=round(bb.ymin + wall_y_in(g["z"]), 2),
+                     part_x=[round(top.xmin, 2), round(top.xmax, 2)], part_z_above_board=[round(top.zmin, 2),
+                                                                                         round(top.zmax, 2)],
+                     cutout_x=[round(g["x"] - g["w"] / 2, 2), round(g["x"] + g["w"] / 2, 2)],
+                     cutout_z=[round(g["z"] - g["h"] / 2, 2), round(g["z"] + g["h"] / 2, 2)],
+                     center_offset_x_mm=round((top.xmin + top.xmax) / 2 - g["x"], 2),
+                     margin_left_right_mm=[round(top.xmin - (g["x"] - g["w"] / 2), 2),
+                                           round((g["x"] + g["w"] / 2) - top.xmax, 2)],
+                     margin_top_mm=round(g["z"] + g["h"] / 2 - top.zmax, 2))
+        elif g["kind"] == "dsub":
+            yin = -wall_y_in(g["z"])
+            shell = s.intersect(G.box(-big, big, -big, yin, -big, big)).BoundingBox()  # through the wall
+            bot = g["top"] - 2 * g["h"] * math.tan(math.radians(10.0))
+            r.update(wall_inside_y_at_center=round(yin, 2), shell_front_y=round(shell.ymin, 2), wall_outside_y=-HB["W"] / 2,
+                     shell_out_of_spot_face_mm=round(-(HB["W"] / 2 - SPOT["depth"]) - shell.ymin, 2),
+                     shell_x=[round(shell.xmin, 2), round(shell.xmax, 2)], shell_z=[round(shell.zmin, 2),
+                                                                                    round(shell.zmax, 2)],
+                     cutout_top_w=g["top"], cutout_bottom_w=round(bot, 2), cutout_z=[round(g["z"] - g["h"] / 2, 2),
+                                                                                    round(g["z"] + g["h"] / 2, 2)],
+                     center_offset_x_mm=round((shell.xmin + shell.xmax) / 2 - g["x"], 2),
+                     center_offset_z_mm=round((shell.zmin + shell.zmax) / 2 - g["z"], 2),
+                     margin_side_at_top_mm=round((g["top"] - (shell.xmax - shell.xmin)) / 2, 2),
+                     margin_top_bottom_mm=[round(g["z"] + g["h"] / 2 - shell.zmax, 2),
+                                           round(shell.zmin - (g["z"] - g["h"] / 2), 2)])
+        else:                                                   # the Pico's micro-USB receptacle, at its +x end
+            rec = s.intersect(G.box(bb.xmax - 2.0, big, -big, big, zt(p) + 1.1, big)).BoundingBox()
+            r.update(receptacle_face_x=round(bb.xmax, 2), wall_outside_x=HB["L"] / 2,
+                     receptacle_to_outside_face_mm=round(HB["L"] / 2 - bb.xmax, 2),
+                     receptacle_to_wall_inside_mm=round(wall_x_in(rec.zmin) - bb.xmax, 2),
+                     receptacle_y=[round(rec.ymin, 2), round(rec.ymax, 2)], receptacle_z=[round(rec.zmin, 2),
+                                                                                          round(rec.zmax, 2)],
+                     cutout_y=[round(g["y"] - g["w"] / 2, 2), round(g["y"] + g["w"] / 2, 2)],
+                     cutout_z=[round(g["z"] - g["h"] / 2, 2), round(g["z"] + g["h"] / 2, 2)],
+                     center_offset_y_mm=round((rec.ymin + rec.ymax) / 2 - g["y"], 2),
+                     center_offset_z_mm=round((rec.zmin + rec.zmax) / 2 - g["z"], 2))
+        out[ref] = r
     return out
 
 
@@ -657,11 +800,11 @@ def export_step_stl(A, prefix, stl=True):
                             tolerance=0.1, angularTolerance=0.25)
 
 
-MAX_MB = 10.0
+MAX_MB = 5.0                                         # the repo keeps each file under ~5 MB
 
 
 def finish(path):
-    """Zip a file over MAX_MB (the repo keeps each output under ~10 MB); returns the path kept."""
+    """Zip a file over MAX_MB; returns the path kept."""
     import zipfile                                                         # noqa: PLC0415
     if path.stat().st_size <= MAX_MB * 1e6:
         return path
@@ -673,9 +816,10 @@ def finish(path):
     return z
 
 
-def slim(A, min_mm=5.0):
+def slim(A, p=None, min_mm=5.0):
     """The enclosure plus the board's substrate and every board part 5 mm or larger (connectors, Pico, converters,
-    inductors, large ICs): what matters for fit, without the 0603/0805 passives that triple the file size."""
+    inductors, large ICs): what matters for fit, without the 0603/0805 passives. With p, the routed substrate (8026
+    faces: every via and pad hole) is swapped for its outline, notch and M3 holes, which keeps the files under 5 MB."""
     out = {}
     for k, (s, c) in A.items():
         if s is None:
@@ -684,6 +828,11 @@ def slim(A, min_mm=5.0):
             bb = s.BoundingBox()
             if max(bb.xlen, bb.ylen, bb.zlen) < min_mm:
                 continue
+        if k == "Board: PCB (KiCad STEP)" and p is not None:
+            out["Board: PCB outline, notch and M3 holes (vias and pads left out)"] = (board_slab(p), c)
+            continue
+        if k == "Board: " + COPPER and p is not None:                     # 29 MB of STEP on its own
+            continue
         out[k] = (s, c)
     return out
 
@@ -744,8 +893,10 @@ def write_summary(p, op, mass, checks, placement=None):
                           "(est. 120 g), not the board"),
         board=dict(w=p["w"], h=p["h"], standoff=STANDOFF, bottom_z=Z_B0, top_z=zt(p), gap_to_front_wall=GAP,
                    kicad_to_box="box_x = x - %.1f;  box_y = %.2f + (%.1f - y)" % (p["w"] / 2, board_y0(p), p["h"]),
-                   source=("KiCad STEP " + str(KICAD_STEP.relative_to(SC))) if KICAD_STEP.exists()
-                   else "stand-in: KiCad 9 library models placed per " + p["source"]),
+                   source=("KiCad STEP of the routed board, " + str(KICAD_STEP_ZIP.relative_to(SC)) + "; PS1 and PS2 "
+                           "as 11.6 x 6.0 x 10.16 boxes (no solid in the STEP; est.)") if kicad_step() is not None
+                   else "stand-in: KiCad 9 library models placed per " + p["source"],
+                   placed_per=p["source"]),
         openings={k: {kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in g.items()} for k, g in op.items()},
         spot_face_dsub=dict(SPOT, note="outside, so the jack posts and the mating plug's shell see a ~1.4 mm wall"),
         hood=dict(HOOD, x=[round(hx0, 2), round(hx1, 2)], screws_x=[round(x, 2) for x in hood_screw_x(op)],
@@ -784,9 +935,14 @@ def cmd_build():
     for old in list(OUT.glob("scan-controller-enclosure.st*")) + list(OUT.glob("scan-controller-enclosure-with-board.st*")):
         old.unlink()
     export_set(enc, "scan-controller-enclosure")
-    export_set(slim(A), "scan-controller-enclosure-with-board", stl_tol=0.2)
+    export_set(slim(A, p), "scan-controller-enclosure-with-board", stl_tol=0.2)
     for key in ("body", "lid", "hood"):
+        for old in OUT.glob(f"enclosure-{key}.st*"):
+            old.unlink()
+        to_assembly({NAMES[key]: A[NAMES[key]]}, f"enclosure_{key}").export(str(OUT / f"enclosure-{key}.step"))
+        finish(OUT / f"enclosure-{key}.step")
         cq.exporters.export(A[NAMES[key]][0], str(OUT / f"enclosure-{key}.stl"), tolerance=0.05, angularTolerance=0.15)
+        finish(OUT / f"enclosure-{key}.stl")
     print(json.dumps(dict(source=p["source"], mass=mass, checks=checks), indent=1))
 
 

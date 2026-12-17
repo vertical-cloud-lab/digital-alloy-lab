@@ -81,16 +81,17 @@ CUTOUTS = [   # the 1590D's openings as the enclosure CAD has them (../../enclos
     ("hood: EMC M16 glands with the cable shields clamped (est. 4 mm effective)", 0.004, 0.004, 2),
     ("hood's rear edges, conductive fabric-over-foam gasket (contact every ~10 mm)", 0.010, 0.0, 1),
     ("micro-USB cutout 12 x 9 mm, right end", 0.012, 0.0117, 1)]
-SEAM_SCREWED = ("lid seam, 4 corner screws, no gasket (slot between screws)", 0.17, 0.0, 1)
+SEAM_SCREWED = ("lid seam on its 6 screws, no gasket: the longest slot is an end wall's 110 mm between its "
+                "corner screws (screws at x 0 and +-89 mm, y +-55 mm: ../../enclosure/scan_enclosure.py)", 0.110, 0.0, 1)
 SEAM_GASKETED = ("lid seam with a conductive gasket (contact every ~10 mm)", 0.010, 0.0, 1)
 
 OPTIONS = {
-    "metal_al": dict(label="1a. Die-cast aluminum box (Hammond 1590), lid gasketed, grounded", wall="al_diecast",
+    "metal_al": dict(label="1a. Hammond 1590D die-cast Al + Al hood, EMC glands, conductive lid gasket (option)", wall="al_diecast",
                      a=0.069, openings=CUTOUTS + [SEAM_GASKETED],
                      note="volume-equivalent radius of a ~188 x 120 x 60 mm box (model)"),
-    "metal_al_nogasket": dict(label="1a'. Same box, lid on its 4 screws only", wall="al_diecast", a=0.069,
+    "metal_al_nogasket": dict(label="1a'. Hammond 1590D + hood as built, lid on its 6 screws", wall="al_diecast", a=0.069,
                               openings=CUTOUTS + [SEAM_SCREWED],
-                              note="the lid's long sides act as 170 mm slots above ~100 MHz"),
+                              note="the end walls' 110 mm between corner screws act as slots above ~100 MHz"),
     "metal_steel": dict(label="1b. Steel DIN-rail enclosure, 1 mm, grounded", wall="steel_din", a=0.069,
                         openings=CUTOUTS + [SEAM_GASKETED], note="same size assumed (model)"),
     "plastic_can": dict(label="2. Plastic DIN housing + tin-plated steel can over the board", wall="can_tinplate",

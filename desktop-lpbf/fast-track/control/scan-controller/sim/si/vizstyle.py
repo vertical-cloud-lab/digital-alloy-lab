@@ -1,6 +1,6 @@
 """Plot style for the scan-controller simulations (issue 551): the dataviz skill's reference palette, thin marks,
 recessive hairline grid, one axis per chart. Every figure is saved twice: img/<name>.png for the README and
-img/video/<name>.png at 1920 x 1080 px with no text under 24 pt."""
+img/video/<name>.png at 1920 x 1080 px with no text under 24 pt and titles at 40 pt."""
 from __future__ import annotations
 
 import pathlib
@@ -28,7 +28,7 @@ def setup(video=False):
     matplotlib.rcParams.update({
         "font.family": "DejaVu Sans",
         "font.size": base,
-        "axes.titlesize": base + (6 if video else 2),
+        "axes.titlesize": 40 if video else base + 2,      # video: titles 40 pt or more
         "axes.labelsize": base,
         "xtick.labelsize": base - (0 if video else 1),
         "ytick.labelsize": base - (0 if video else 1),

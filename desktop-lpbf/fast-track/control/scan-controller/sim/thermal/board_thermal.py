@@ -4,8 +4,8 @@ Model (all of it is a MODEL; inputs are labeled data sheet, published or estimat
 
 - The board is a 2D finite-volume conduction field on a 0.5 mm grid (166 x 100 mm, the front notch removed). Each
   cell's in-plane sheet conductance is the sum over the four copper layers of k_Cu * t * (copper fraction), plus the
-  FR-4. The copper fraction is read from the routed board when it exists (scan-controller.kicad_pcb, rasterized by
-  ../si/extract_board.py) and estimated per domain otherwise. The isolation barriers have no copper on any layer, so
+  FR-4. The copper fraction is read from the routed board (scan-controller.kicad_pcb, rasterized by copper_raster.py
+  with ../si/extract_board.py's extraction) and estimated per domain only if no raster matches the board. The isolation barriers have no copper on any layer, so
   only FR-4 conducts across them. Through-thickness gradients are ignored: t/k_z = 5 mm2K/W is ~2 % of the surface
   resistance 1/h ~ 0.1-0.2 m2K/W.
 - Each part's dissipation (power_model.py, estimates) is spread over its courtyard on the board; a part's junction is
@@ -22,14 +22,16 @@ Model (all of it is a MODEL; inputs are labeled data sheet, published or estimat
 - Comparisons: the same box painted (eps 0.9 outside), a plastic DIN-rail housing of the same size, and the open
   board on standoffs.
 
-    python3 board_thermal.py            # out/thermal.json, img/*.png (+ img/video/), prints the tables
+    python3 board_thermal.py            # out/thermal.json and out/fields_44C.npz, prints the tables (plots.py draws)
     python3 board_thermal.py validate   # the finite-volume solver against the analytic disk-on-a-fin solution
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -237,16 +239,40 @@ class Board:
         return m
 
     def copper(self):
-        """Copper fraction per layer on the grid: rasterized from the routed board if ../si/out/copper_raster.npz
-        exists (made by ../si/extract_board.py), else the per-domain estimate."""
-        ras = HERE.parent / "si" / "out" / "copper_raster.npz"
+        """Copper fraction per layer on the grid, from the routed board: out/copper_raster.npz (copper_raster.py, which
+        stores the board file's sha256 and its track and via counts), else ../si/out/copper_raster.npz (made by
+        ../si/extract_board.py, counts in its board_summary.json). A raster is used when its board hash matches, or
+        when the board's track and via counts still match (a re-save that touched only silkscreen or text; file times
+        are not used, since a git checkout sets them arbitrarily). Otherwise the per-domain estimate, flagged in
+        thermal.json and on the console."""
         routed = SC / "kicad" / "scan-controller.kicad_pcb"
-        if ras.exists() and routed.exists() and ras.stat().st_mtime >= routed.stat().st_mtime:
+        txt = routed.read_bytes() if routed.exists() else b""
+        sha = hashlib.sha256(txt).hexdigest()
+        n_seg = len(re.findall(rb"\n\t\(segment\b", txt)) + len(re.findall(rb"\n\t\(arc\b", txt))
+        n_via = len(re.findall(rb"\n\t\(via\b", txt))
+        for ras in (HERE / "out" / "copper_raster.npz", HERE.parent / "si" / "out" / "copper_raster.npz"):
+            if not (ras.exists() and txt):
+                continue
             z = np.load(ras)
+            if "board_sha256" in z.files:
+                exact = str(z["board_sha256"]) == sha
+                counts = (int(z["n_tracks"]), int(z["n_vias"]))
+            else:
+                bs_p = ras.parent / "board_summary.json"
+                if not bs_p.exists():
+                    continue
+                bs = json.load(open(bs_p))
+                exact, counts = False, (bs["n_tracks"] + bs.get("n_arcs", 0), bs["n_vias"])
+            if not (exact or counts == (n_seg, n_via)):
+                continue
             f = int(round(self.dx / float(z["grid"])))
             if f >= 1 and z["F.Cu"].shape == (self.ny * f, self.nx * f):
                 cu = {k: (z[k].astype(float) / 255.0).reshape(self.ny, f, self.nx, f).mean(axis=(1, 3)) for k in T_CU}
-                return cu, f"routed board ({routed.name}), copper rasterized at {float(z['grid'])} mm"
+                how = "same file (sha256)" if exact else f"same track and via counts ({n_seg}, {n_via})"
+                return cu, (f"routed board ({routed.name}), copper rasterized at {float(z['grid'])} mm by "
+                            f"{ras.relative_to(HERE.parent)}; matched: {how}")
+        print("WARNING: no copper raster matches the routed board; using the per-domain estimate "
+              "(run copper_raster.py with the system python)", flush=True)
         m = self.domain_mask()
         cu = {k: np.where(m, f, 0.0) for k, f in CU_FRACTION_EST.items()}
         for (hx, hy) in D.HOLES:                       # chassis pads: not part of any domain's copper
@@ -585,12 +611,13 @@ def sensitivities(board, Lmat, idx, B, parts):
     base_cfg = CONFIGS["1590D_shelf"]
     q, m, _ = power_map(board, "max", parts)
 
-    def rec(name, cfg, **kw):
-        f, info = solve(board, Lmat, idx, q, cfg, 44.0, B, **kw)
-        pt = part_temps(board, f, m, parts, cfg)
-        sens[name] = dict(T_board_max_C=info["T_board_max_C"], T_board_mean_C=info["T_board_mean_C"],
+    def rec(name, cfg, qm=None, **kw):
+        qq, mm = qm if qm else (q, m)
+        f, info = solve(board, Lmat, idx, qq, cfg, 44.0, B, **kw)
+        pt = part_temps(board, f, mm, parts, cfg)
+        sens[name] = dict(P_W=info["P_W"], T_board_max_C=info["T_board_max_C"], T_board_mean_C=info["T_board_mean_C"],
                           T_wall_C=info["T_wall_C"], T_U22_C=pt["U22"]["T_C"], T_A1_C=pt["A1"]["T_C"],
-                          T_U20_C=pt["U20"]["T_C"])
+                          T_U20_C=pt["U20"]["T_C"], T_PS2_C=pt["PS2"]["T_C"], T_C1_C=pt["C1"]["T_C"])
     rec("baseline (1590D on a shelf)", base_cfg)
     rec("convection x0.7", base_cfg, h_scale=0.7)
     rec("convection x1.3", base_cfg, h_scale=1.3)
@@ -602,6 +629,8 @@ def sensitivities(board, Lmat, idx, B, parts):
     rec("1590D on the panel, contact 0 W/K", CONFIGS["1590D_panel"], g_panel=0.0)
     rec("1590D on the panel, contact 0.5 W/K (baseline)", CONFIGS["1590D_panel"])
     rec("1590D on the panel, contact 1 W/K", CONFIGS["1590D_panel"], g_panel=1.0)
+    q2, m2, _ = power_map(board, "max_noeth", parts)
+    rec("max load without the W5500 option (default build), 1590D on a shelf", base_cfg, qm=(q2, m2))
     return sens
 
 
@@ -635,7 +664,7 @@ def run():
                        "with every heater on (IEC 60890-style 5.5 W/m2K, no fan): 44 C at a 23.6 C room"],
             also=[25.0, 35.0]),
         configs={k: v["label"] for k, v in CONFIGS.items()}, results=results, sensitivity_44C_max=sens,
-        grid_check_1mm_vs_05mm=gridcheck, power={c: power_model(c)["total_W"] for c in CASES},
+        grid_check_1mm_vs_05mm=gridcheck, power={c: power_model(c)["total_W"] for c in CASES + ("max_noeth",)},
     )
     OUT.mkdir(exist_ok=True)
     (OUT / "thermal.json").write_text(json.dumps(out, indent=1, default=float))

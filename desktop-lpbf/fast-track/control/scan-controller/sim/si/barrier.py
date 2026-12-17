@@ -194,7 +194,7 @@ def plot(out):
         ax.set_axisbelow(True)
         ax.set_xlim(0, max(vals) * 1.05)
         ax.set_xlabel("Current through the barrier at 5 kV/us, mA")
-        fig.text(0.02, 0.93, "Common-mode current across each isolation barrier", fontsize=fsz + (4 if video else 3),
+        fig.text(0.02, 0.93, "Common-mode current across each isolation barrier", fontsize=40 if video else fsz + 3,
                  color=vz.INK)
         fig.text(0.02, 0.87 if video else 0.875, "C from data sheets (module, isolators) and the field solver "
                  "(copper edges); I = C dV/dt", fontsize=fsz, color=vz.INK2)

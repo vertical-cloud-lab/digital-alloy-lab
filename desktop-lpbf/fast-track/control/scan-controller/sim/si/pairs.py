@@ -96,7 +96,8 @@ def main():
                     arrowprops=dict(arrowstyle="-", color=vz.INK2, lw=1))
         ax.set_xlabel("gap between the pair's traces (mm)")
         ax.set_ylabel("differential impedance (Ω)")
-        ax.set_title("RS-422 pairs on L1 over the head's ground plane (simulated)")
+        ax.set_title("RS-422 pair impedance vs gap (simulated)" if video else
+                     "RS-422 pairs on L1 over the head's ground plane (simulated)")
         ax.set_xlim(0.1, 1.25)
         vz.save(fig, IMG, "pair_zdiff", video)
 

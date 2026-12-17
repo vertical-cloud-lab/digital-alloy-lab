@@ -86,7 +86,8 @@
   "top_z": 12.1,
   "gap_to_front_wall": 1.0,
   "kicad_to_box": "box_x = x - 83.0;  box_y = -55.12 + (100.0 - y)",
-  "source": "KiCad STEP kicad/out/scan-controller.step"
+  "source": "KiCad STEP of the routed board, kicad/out/scan-controller.step.zip; PS1 and PS2 as 11.6 x 6.0 x 10.16 boxes (no solid in the STEP; est.)",
+  "placed_per": "kicad/design.py + kicad/out/placement.json + design/board_spec.json"
  },
  "openings": {
   "J2": {
@@ -137,7 +138,7 @@
    "z": 14.3,
    "w": 12.0,
    "h": 9.0,
-   "what": "Pico 2 micro-USB: a slim plug overmold (11 x 8 or less) or a panel-mount micro-B extension"
+   "what": "Pico 2 micro-USB: a cable with a slim micro-B overmold (11 x 8 or less, straight for 10 mm or more) reaches the receptacle 10.9 mm in. A panel-mount extension's straight male plug does not fit the 6.9 mm inside"
   }
  },
  "spot_face_dsub": {
@@ -206,9 +207,10 @@
   "note": "engraved outline; drilled only with the W5500 module"
  },
  "board_requests": {
+  "status": "all adopted in kicad/design.py and the routed board (2026-12-17)",
   "dsub": "flange front face on the wall's inside: pin row 1 at board y = 87.9 (KiCad model: flange front 13.1 mm in front of pin row 1)",
   "headers": "mating faces at the board edge: J3, J4 pins at y 92.0, J1 at y 90.0 (KiCad models: 8.0 and 10.0)",
-  "notch": "R6.0 or more (the plan's notch clears the drawing's boss by 0.73 mm)"
+  "notch": "R6.0: clears the drawing's boss by 0.73 mm (R5.5 left 0.24)"
  },
  "fit_checks": {
   "clash_mm3": [],
@@ -223,7 +225,156 @@
   "usb_receptacle_to_outer_face_mm": 10.88,
   "dsub_wall_at_spot_face_mm": 1.42,
   "front_wall_at_hood_screws_mm": 2.68,
-  "front_wall_at_ground_stud_mm": 2.71
+  "front_wall_at_ground_stud_mm": 2.71,
+  "connectors": {
+   "J2": {
+    "part": "J2",
+    "distance_to_box_body_mm": 0.0,
+    "overlap_with_box_body_mm3": 0.0,
+    "wall_inside_y_at_center": -56.33,
+    "shell_front_y": -62.16,
+    "wall_outside_y": -59.75,
+    "shell_out_of_spot_face_mm": 4.41,
+    "shell_x": [
+     -65.06,
+     -26.94
+    ],
+    "shell_z": [
+     14.29,
+     22.4
+    ],
+    "cutout_top_w": 41.0,
+    "cutout_bottom_w": 37.12,
+    "cutout_z": [
+     12.85,
+     23.85
+    ],
+    "center_offset_x_mm": 0.0,
+    "center_offset_z_mm": -0.01,
+    "margin_side_at_top_mm": 1.44,
+    "margin_top_bottom_mm": [
+     1.45,
+     1.44
+    ]
+   },
+   "J3": {
+    "part": "J3",
+    "distance_to_box_body_mm": 1.4,
+    "overlap_with_box_body_mm3": 0.0,
+    "mating_face_y": -55.12,
+    "board_edge_y": -55.12,
+    "face_to_wall_inside_mm": 1.14,
+    "part_x": [
+     7.68,
+     24.32
+    ],
+    "part_z_above_board": [
+     12.1,
+     19.64
+    ],
+    "cutout_x": [
+     6.7,
+     25.3
+    ],
+    "cutout_z": [
+     10.77,
+     21.77
+    ],
+    "center_offset_x_mm": 0.0,
+    "margin_left_right_mm": [
+     0.98,
+     0.98
+    ],
+    "margin_top_mm": 2.13
+   },
+   "J4": {
+    "part": "J4",
+    "distance_to_box_body_mm": 1.4,
+    "overlap_with_box_body_mm3": 0.0,
+    "mating_face_y": -55.12,
+    "board_edge_y": -55.12,
+    "face_to_wall_inside_mm": 1.14,
+    "part_x": [
+     35.28,
+     55.72
+    ],
+    "part_z_above_board": [
+     12.1,
+     19.64
+    ],
+    "cutout_x": [
+     34.3,
+     56.7
+    ],
+    "cutout_z": [
+     10.77,
+     21.77
+    ],
+    "center_offset_x_mm": 0.0,
+    "margin_left_right_mm": [
+     0.98,
+     0.98
+    ],
+    "margin_top_mm": 2.13
+   },
+   "J1": {
+    "part": "J1",
+    "distance_to_box_body_mm": 1.26,
+    "overlap_with_box_body_mm3": 0.0,
+    "mating_face_y": -55.12,
+    "board_edge_y": -55.12,
+    "face_to_wall_inside_mm": 1.15,
+    "part_x": [
+     61.42,
+     73.58
+    ],
+    "part_z_above_board": [
+     12.1,
+     20.7
+    ],
+    "cutout_x": [
+     60.4,
+     74.6
+    ],
+    "cutout_z": [
+     11.3,
+     22.3
+    ],
+    "center_offset_x_mm": 0.0,
+    "margin_left_right_mm": [
+     1.02,
+     1.02
+    ],
+    "margin_top_mm": 1.6
+   },
+   "USB": {
+    "part": "RaspberryPi_Pico",
+    "distance_to_box_body_mm": 7.29,
+    "overlap_with_box_body_mm3": 0.0,
+    "receptacle_face_x": 83.0,
+    "wall_outside_x": 93.875,
+    "receptacle_to_outside_face_mm": 10.88,
+    "receptacle_to_wall_inside_mm": 6.89,
+    "receptacle_y": [
+     25.38,
+     33.38
+    ],
+    "receptacle_z": [
+     13.2,
+     15.8
+    ],
+    "cutout_y": [
+     23.38,
+     35.38
+    ],
+    "cutout_z": [
+     9.8,
+     18.8
+    ],
+    "center_offset_y_mm": -0.0,
+    "center_offset_z_mm": 0.2
+   }
+  }
  },
  "placement": {
   "recommended": "P3",

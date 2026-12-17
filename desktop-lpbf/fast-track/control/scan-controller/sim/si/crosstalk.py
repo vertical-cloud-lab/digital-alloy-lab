@@ -38,12 +38,81 @@ TR_FAST, TR_SLOW = 1.5e-9, 5.0e-9      # RP2350 GPIO 10-90 % rise, fast / slow s
 RS_DRV = 33.0                          # ohm, RP2350 / CA-IS37xx output resistance at 4-8 mA drive (est.)
 C_IN = 4e-12                           # F, a CMOS input plus its pad (CA-IS3741 ~2 pF, 74LVC ~3.5 pF; est.)
 MARGIN_LOGIC = 0.8                     # V, LVCMOS V_IL(max) at 3.3 V (data-sheet class) - what a low-held victim may see
-LIMIT_ANALOG = 0.1                     # V, the analog limit given for AOUT and its chain
+LIMIT_ANALOG = 0.1                     # V, 1 % of the 0-10 V output span at AOUT (estimate)
 ANALOG = {"AOUT", "OPA_OUT", "OPA_IN", "OPA_FB", "DAC_OUT", "VREF_2V5", "BUCK_FB"}
-SAFETY = {"WD_HB", "WD_CLR", "ARM", "GATE_REQ", "GATE_DRV", "HB_OK", "SYNC_OK", "NARM", "NGATE", "ARM_L",
-          "GATE_DRV_L", "GATE_OUT", "WDH_RC", "WDS_RC", "WDH_C", "WDS_C"}
+ANALOG_IN = {"OPA_IN", "OPA_FB", "DAC_OUT", "VREF_2V5"}       # inside the gain of 4: 0.1 V / 4 at AOUT
+# The issue's three groups, plus the timing and permit nodes whose false edges matter
+GATE = {"GATE_REQ", "GATE_DRV", "GATE_FINAL", "OPTO_G_A", "LED_GATE", "NGATE", "GATE_DRV_L", "GATE_OUT", "LED_GATE_L",
+        "ARM", "OPTO_A_A", "NARM", "ARM_L", "LED_ARM"}
+CLOCK = {"XY_CLK", "H_CLK", "CLK_P", "CLK_N", "DAC_SCLK", "L_SCLK", "ETH_SCK"}
+WATCH = {"XY_SYNC", "WD_HB", "WD_CLR", "WDS_RC", "WDS_C", "WDH_RC", "WDH_C", "SYNC_OK", "HB_OK", "HBP_RC", "HBP_C",
+         "DW_RC", "DW_C", "DW_JP", "DWELL_WIN", "NDWELL", "FAULT_RAW", "FAULT_F", "NFAULT", "PERMIT", "PERMITS_OK",
+         "P1_OK", "P2_OK", "BTN", "BTN_RC", "IN1", "IN2", "IN4"}
+SAFETY = GATE | WATCH
+# nets whose edges are slow: the EL357N collectors (10 k pull-ups; microseconds), the button and the RC-filtered nodes,
+# the jumpers, the LED drives and the 1 k read-back legs
+SLOW = {"IN1", "IN2", "IN3", "IN4", "BTN", "BTN_RC", "FAULT_F", "SERVICE", "DW_JP", "PERMIT_RB", "HOST_RB",
+        "LED_PWR", "LED_ARM", "LED_GATE", "LED_P1", "LED_P2", "LED_PERMIT", "LED_HEAD", "LED_LASER", "LED_GATE_L"}
+RC_NODES = {"WDS_RC", "WDS_C", "WDH_RC", "WDH_C", "HBP_RC", "HBP_C", "DW_RC", "DW_C"}
+RS422 = {f"{a}_{b}" for a in ("CLK", "SYNC", "X", "Y", "Z", "ST") for b in ("P", "N")}
 SUPPLIES = {"+3V3", "+5V", "+3V3_H", "+5V_H", "+5V_L", "+12V_L", "+24V", "+24V_F", "+24V_IN", "VSYS", "+3V3_AUX",
             "GND", "GND_H", "GND_L", "0V_F"}
+
+
+def group(net):
+    if net in ANALOG:
+        return "analog"
+    if net in GATE:
+        return "gate/arm"
+    if net in CLOCK:
+        return "clock"
+    if net in WATCH:
+        return "watchdog/permit"
+    if net in RS422:
+        return "RS-422 leg"
+    return "other logic"
+
+
+def aggressor_model(net, dom):
+    """(swing V, 10-90 % edge s, what) of a net as the aggressor (estimates from data-sheet classes)."""
+    if net in ("GATE_DRV_L", "GATE_OUT"):
+        return 12.0, 5e-9, "UCC27517 at 12 V, ~5 ns into a light load (data sheet: 9 ns into 1.8 nF)"
+    if net in SLOW:
+        return LOGIC_V, 2e-6, "opto collector, button, jumper or RC-filtered node: microsecond edges (data-sheet class)"
+    if net in RC_NODES:
+        return LOGIC_V, 20e-9, "one-shot timing node, ~20 ns discharge edge (estimate)"
+    if net in ("NGATE", "NARM", "ARM_L"):
+        return 5.0, 10e-9, "6N137 / 2N7002 pull-down to GND_L, ~10 ns (data-sheet class)"
+    if net in ("AOUT", "OPA_OUT"):
+        return 10.0, 0.4e-6, "OPA197, 20 V/us slew (data sheet)"
+    if net in ANALOG:
+        return 2.5, 0.4e-6, "DAC/reference node, slew-limited (estimate)"
+    if net in RS422:
+        return 3.3, 5e-9, "SP3485 at 3.3 V, fastest 5 ns edge (data sheet)"
+    if dom == "HEAD":
+        return 3.3, 2.5e-9, "CA-IS37xx output at 3.3 V, ~2.5 ns (estimate)"
+    if dom == "LASER":
+        return 5.0, 2.5e-9, "CA-IS3742 side 2 at 5 V, ~2.5 ns (estimate)"
+    if dom == "FIELD":
+        return 24.0, 10e-9, "24 V field input switched by a contact, ~10 ns at the terminal (estimate)"
+    return LOGIC_V, TR_FAST, "RP2350 / 74LVC at 3.3 V, 1.5 ns fast slew (estimate)"
+
+
+def victim_model(net, dom):
+    """(limit V, why, source resistance in ohm holding the victim at its near end)."""
+    rs = {"NGATE": 1e3, "NARM": 1e3, "ARM_L": 10e3, "IN1": 10e3, "IN2": 10e3, "IN3": 10e3, "IN4": 10e3,
+          "PERMIT_RB": 1e3, "HOST_RB": 1e3, "SERVICE": 10e3}.get(net, RS_DRV)
+    if net in ("AOUT", "OPA_OUT"):
+        return LIMIT_ANALOG, "1 % of the 0-10 V span (estimate)", 49.9
+    if net in ANALOG_IN:
+        return LIMIT_ANALOG / 4, "0.1 V at AOUT through the gain of 4 (estimate)", RS_DRV
+    if net == "BUCK_FB":
+        return 0.05, "~4 % of the LM5164's 1.2 V reference (estimate)", 10e3
+    if net in RS422:
+        return 1.3, "SP3485 VOD 1.5 V min less the 0.2 V RS-422 receiver threshold (data sheet, standard)", RS_DRV
+    if dom == "FIELD":
+        return 1.0, "under an opto LED's forward voltage (data-sheet class)", 4.7e3
+    return MARGIN_LOGIC, "LVCMOS V_IL max 0.8 V (data sheet, 74LVC at 3.3 V)", rs
 
 
 def pair_params(kind, d):
@@ -88,15 +157,15 @@ def interp(tab, kind, d):
     return out
 
 
-def estimate(tab, run_list, tr):
+def estimate(tab, run_list, tr, v=LOGIC_V):
     """Weakly coupled, matched-line crosstalk summed over a net pair's runs (each run at its own gap/layer)."""
     nxt = fxt = 0.0
     for r in run_list:
         p = interp(tab, r["layer"], r["gap_mm"] if r["layer"] != "In2.Cu/B.Cu" else r["cc_mm"])
         Td = r["length_mm"] * p["tpd_ps_per_mm"] * 1e-12
         kb = 0.25 * (p["kC"] + p["kL"])
-        nxt += kb * LOGIC_V * min(1.0, 2 * Td / tr)
-        fxt += 0.5 * abs(p["kC"] - p["kL"]) * Td / tr * LOGIC_V
+        nxt += kb * v * min(1.0, 2 * Td / tr)
+        fxt += 0.5 * abs(p["kC"] - p["kL"]) * Td / tr * v
     gs = (RS_DRV - 56.0) / (RS_DRV + 56.0)
     return dict(next_V=nxt, fext_V=fxt, far_open_bound_V=2 * (fxt + abs(gs) * nxt))
 
@@ -104,20 +173,26 @@ def estimate(tab, run_list, tr):
 # --------------------------------------------------------------------------------------------------------------------
 # ngspice: two coupled lines as an LC ladder
 # --------------------------------------------------------------------------------------------------------------------
-def ladder(p, length_mm, tr, n=60, rs=RS_DRV, c_in=C_IN, victim_rs=RS_DRV, tstop=40e-9):
+def ladder(p, length_mm, tr, n=None, rs=RS_DRV, c_in=C_IN, victim_rs=RS_DRV, tstop=40e-9, v=LOGIC_V):
+    if n is None:
+        # sections short against the edge (dz <= edge length / 40), so the ladder's own cutoff sits far above the
+        # edge's bandwidth without forcing ngspice into sub-ps steps; 8 to 60 sections (within ~3 % of 40 sections)
+        edge_mm = tr / (p["tpd_ps_per_mm"] * 1e-12)
+        n = int(min(60, max(8, math.ceil(length_mm / (edge_mm / 40)))))
     dz = length_mm / n
     L1 = p["L11_nH_per_mm"] * dz * 1e-9
     Lm = p["Lm_nH_per_mm"] * dz * 1e-9
     Cg = (p["C11_pF_per_mm"] - p["Cm_pF_per_mm"]) * dz * 1e-12
     Cm = p["Cm_pF_per_mm"] * dz * 1e-12
     k = Lm / L1
-    lines = ["* coupled ladder", f"Va src 0 PULSE(0 {LOGIC_V} 1n {tr / 0.8:.4g} {tr / 0.8:.4g} 100n 200n)",
+    lines = ["* coupled ladder", f"Va src 0 PULSE(0 {v} 1n {tr / 0.8:.4g} {tr / 0.8:.4g} {max(100e-9, 10 * tr):.4g} "
+             f"{2 * (max(100e-9, 10 * tr) + 2 * tr / 0.8):.4g})",
              f"Rsa src a0 {rs}", f"Rsb 0 b0 {victim_rs}"]
     for i in range(n):
         lines += [f"La{i} a{i} a{i + 1} {L1:.6g}", f"Lb{i} b{i} b{i + 1} {L1:.6g}", f"K{i} La{i} Lb{i} {k:.6f}",
                   f"Ca{i} a{i + 1} 0 {Cg:.6g}", f"Cb{i} b{i + 1} 0 {Cg:.6g}", f"Cm{i} a{i + 1} b{i + 1} {Cm:.6g}"]
     lines += [f"Cla a{n} 0 {c_in}", f"Clb b{n} 0 {c_in}",
-              f".tran 10p {tstop}", ".control", "run",
+              f".tran {tr / 100:.4g} {tstop} 0 {tr / 20:.4g}", ".control", "run",
               f"wrdata {{OUT}} v(a{n}) v(b0) v(b{n}) v(a0)", "quit", ".endc", ".end"]
     with tempfile.TemporaryDirectory() as td:
         cir = pathlib.Path(td) / "c.cir"
@@ -132,61 +207,92 @@ def ladder(p, length_mm, tr, n=60, rs=RS_DRV, c_in=C_IN, victim_rs=RS_DRV, tstop
 def main():
     tab = tables()
     geo = json.load(open(OUT / "routed_geometry.json"))
+    dom_of = geo["net_domains"]
     rows = []
     for r in geo["coupled"]:
         a, b = r["a"], r["b"]
-        if r["coupled_mm"] < 2.0 or (a in SUPPLIES and b in SUPPLIES):
+        if r["coupled_mm"] < 2.0 or a in SUPPLIES or b in SUPPLIES:
             continue
-        for agg, vic in ((a, b), (b, a)):
-            if agg in SUPPLIES or vic in SUPPLIES:
-                continue
-            e1 = estimate(tab, r["runs"], TR_FAST)
-            lim = LIMIT_ANALOG if vic in ANALOG else MARGIN_LOGIC
-            rows.append(dict(aggressor=agg, victim=vic, victim_class="analog" if vic in ANALOG else
-                             ("safety logic" if vic in SAFETY else "logic"), domain=r["domain_a"],
-                             coupled_mm=r["coupled_mm"],
-                             min_gap_mm=r["min_gap_mm"], by_layer=r["by_layer"], next_V=e1["next_V"],
-                             fext_V=e1["fext_V"], far_open_bound_V=e1["far_open_bound_V"], limit_V=lim,
-                             ratio=max(e1["next_V"], e1["far_open_bound_V"]) / lim))
-    rows.sort(key=lambda x: -x["ratio"])
-    # ngspice on the worst distinct net pairs, each as one coupled ladder over its total coupled length at the
-    # spacing of its longest run (conservative: every run taken at the closest spacing of that kind)
-    sims, done = {}, set()
-    for r in rows:
-        key = tuple(sorted((r["aggressor"], r["victim"])))
-        if key in done or len(done) >= 4:
-            continue
-        done.add(key)
-        runs = next(c for c in geo["coupled"] if {c["a"], c["b"]} == set(key))["runs"]
-        main_kind = max({x["layer"] for x in runs}, key=lambda k: sum(x["length_mm"] for x in runs if x["layer"] == k))
-        dmin = min((x["cc_mm"] if main_kind == "In2.Cu/B.Cu" else x["gap_mm"]) for x in runs if x["layer"] == main_kind)
+        main_kind = max({x["layer"] for x in r["runs"]},
+                        key=lambda k: sum(x["length_mm"] for x in r["runs"] if x["layer"] == k))
+        dmin = min((x["cc_mm"] if main_kind == "In2.Cu/B.Cu" else x["gap_mm"]) for x in r["runs"]
+                   if x["layer"] == main_kind)
         p = interp(tab, main_kind, dmin)
-        length = r["coupled_mm"]
-        for tr in (TR_FAST, TR_SLOW):
-            s = ladder(p, length, tr)
-            th = LOGIC_V / 2
-            a = s["a_far"]
-            i_cross = int(np.argmax(a > th))
-            recross = bool(np.any(a[i_cross:] < th)) if i_cross > 0 else False
-            sims[f"{r['aggressor']} -> {r['victim']}, tr {tr * 1e9:.1f} ns"] = dict(
-                aggressor=r["aggressor"], victim=r["victim"], tr_ns=tr * 1e9,
-                coupled_mm=length, spacing_mm=dmin, layer=main_kind, victim_near_peak_V=float(np.max(np.abs(s["b_near"]))),
-                victim_far_peak_V=float(np.max(np.abs(s["b_far"]))), aggressor_far_overshoot_V=float(a.max() - LOGIC_V),
-                aggressor_recrosses_threshold=recross,
-                trace=dict(t_ns=(s["t"][::10] * 1e9).round(3).tolist(), a_far=s["a_far"][::10].round(4).tolist(),
-                           b_far=s["b_far"][::10].round(4).tolist(), b_near=s["b_near"][::10].round(4).tolist()))
-    out = dict(label="simulated (fieldsolve2d coupling + weakly coupled line formulas + ngspice ladders); drivers and "
-                     "receivers are estimates", width_mm=W, tables=tab,
-               assumptions=dict(logic_V=LOGIC_V, tr_fast_s=TR_FAST, tr_slow_s=TR_SLOW, rs_driver_ohm=RS_DRV,
-                                c_in_F=C_IN, logic_margin_V=MARGIN_LOGIC, analog_limit_V=LIMIT_ANALOG),
-               pairs=rows, ngspice=sims)
+        for agg, vic in ((a, b), (b, a)):
+            va, tra, what_a = aggressor_model(agg, dom_of.get(agg))
+            lim, why, rsv = victim_model(vic, dom_of.get(vic))
+            e1 = estimate(tab, r["runs"], tra, va)
+            # ngspice: one coupled ladder over the pair's whole coupled length at its closest spacing (conservative),
+            # the aggressor's own swing and edge, the victim held by its real source resistance
+            s = ladder(p, r["coupled_mm"], tra, v=va, victim_rs=rsv, tstop=max(40e-9, 6 * tra))
+            near = float(np.max(np.abs(s["b_near"])))
+            far = float(np.max(np.abs(s["b_far"])))
+            peak = max(near, far)
+            rows.append(dict(aggressor=agg, victim=vic, aggressor_group=group(agg), victim_group=group(vic),
+                             victim_class="analog" if vic in ANALOG else ("safety logic" if vic in SAFETY else
+                                                                         "logic"),
+                             domain=dom_of.get(a), coupled_mm=r["coupled_mm"], min_gap_mm=r["min_gap_mm"],
+                             by_layer=r["by_layer"], sim_layer=main_kind, sim_spacing_mm=dmin,
+                             aggressor_V=va, aggressor_tr_ns=tra * 1e9, aggressor_model=what_a,
+                             victim_source_ohm=rsv, next_V=e1["next_V"], fext_V=e1["fext_V"],
+                             far_open_bound_V=e1["far_open_bound_V"], sim_near_V=near, sim_far_V=far,
+                             sim_peak_V=peak, limit_V=lim, limit_why=why,
+                             ratio=max(e1["next_V"], e1["far_open_bound_V"], peak) / lim,
+                             _trace=dict(t_ns=(s["t"][::10] * 1e9).round(3).tolist(),
+                                         a_far=s["a_far"][::10].round(4).tolist(),
+                                         b_far=s["b_far"][::10].round(4).tolist(),
+                                         b_near=s["b_near"][::10].round(4).tolist())))
+    rows.sort(key=lambda x: -x["ratio"])
+    # the issue's question: gate, analog and clock lines against each other (and the watchdog/permit nodes)
+    groups = ["clock", "gate/arm", "analog", "watchdog/permit", "RS-422 leg", "other logic"]
+    matrix = {}
+    for ga in groups:
+        for gv in groups:
+            rr = [x for x in rows if x["aggressor_group"] == ga and x["victim_group"] == gv]
+            if rr:
+                w = max(rr, key=lambda x: x["ratio"])
+                matrix[f"{ga} -> {gv}"] = dict(n_pairs=len(rr), worst=f"{w['aggressor']} -> {w['victim']}",
+                                               domain=w["domain"], coupled_mm=w["coupled_mm"],
+                                               spacing_mm=w["sim_spacing_mm"], peak_V=max(w["sim_peak_V"],
+                                                                                          w["next_V"],
+                                                                                          w["far_open_bound_V"]),
+                                               limit_V=w["limit_V"], ratio=w["ratio"])
+    # waveforms kept for the worst four pairs and the worst of each group cell the issue names
+    keep = set(range(min(4, len(rows))))
+    for cell in ("clock -> gate/arm", "clock -> analog", "gate/arm -> analog", "clock -> watchdog/permit",
+                 "gate/arm -> watchdog/permit"):
+        if cell in matrix:
+            w = matrix[cell]["worst"]
+            keep |= {i for i, x in enumerate(rows) if f"{x['aggressor']} -> {x['victim']}" == w}
+    sims = {}
+    for i in sorted(keep):
+        x = rows[i]
+        sims[f"{x['aggressor']} -> {x['victim']}"] = dict(
+            aggressor=x["aggressor"], victim=x["victim"], tr_ns=x["aggressor_tr_ns"], swing_V=x["aggressor_V"],
+            coupled_mm=x["coupled_mm"], spacing_mm=x["sim_spacing_mm"], layer=x["sim_layer"],
+            victim_source_ohm=x["victim_source_ohm"], victim_near_peak_V=x["sim_near_V"],
+            victim_far_peak_V=x["sim_far_V"], limit_V=x["limit_V"], trace=x["_trace"])
+    for x in rows:
+        x.pop("_trace")
+    out = dict(label="simulated (fieldsolve2d coupling + weakly coupled line formulas + ngspice ladders); drivers, "
+                     "edges and receivers are estimates from data-sheet classes",
+               board="scan-controller.kicad_pcb as routed (1115 tracks, 343 vias), routed_geometry.json",
+               width_mm=W, tables=tab,
+               assumptions=dict(logic_V=LOGIC_V, tr_fast_s=TR_FAST, rs_driver_ohm=RS_DRV, c_in_F=C_IN,
+                                logic_margin_V=MARGIN_LOGIC, analog_limit_V=LIMIT_ANALOG,
+                                ladder="60 LC sections over the pair's total coupled length at its closest spacing of "
+                                       "the dominant kind; victim held at its near end by its source resistance, "
+                                       "a 4 pF CMOS input at each far end"),
+               group_matrix=matrix, pairs=rows, ngspice=sims)
     (OUT / "crosstalk.json").write_text(json.dumps(out, indent=1))
+    print(f"{len(rows)} aggressor -> victim cases")
     for r in rows[:20]:
         print(f"{r['aggressor']:10s} -> {r['victim']:10s} {r['coupled_mm']:6.1f} mm gap {r['min_gap_mm']:.3f}: NEXT "
-              f"{r['next_V'] * 1e3:6.1f} mV, FEXT {r['fext_V'] * 1e3:5.1f} mV, open-end bound "
-              f"{r['far_open_bound_V'] * 1e3:6.1f} mV vs {r['limit_V']:.2f} V")
-    for k, v in sims.items():
-        print(k, {kk: (round(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items() if kk != "trace"})
+              f"{r['next_V'] * 1e3:6.1f} mV, open-end bound {r['far_open_bound_V'] * 1e3:6.1f} mV, sim "
+              f"{r['sim_peak_V'] * 1e3:6.1f} mV vs {r['limit_V']:.3f} V -> {r['ratio']:.2f}")
+    for k, v in matrix.items():
+        print(f"{k:32s} {v['n_pairs']:3d} pairs, worst {v['worst']:24s} {v['peak_V'] * 1e3:6.0f} mV / "
+              f"{v['limit_V']:.3f} V = {v['ratio']:.2f}")
     for kind, rr in tab.items():
         print(kind, [(round(x["d_mm"], 2), round(x["kC"], 3), round(x["kL"], 3), round(x["Z0"], 1)) for x in rr])
     plots(out)
@@ -210,41 +316,78 @@ def plots(out):
         ax.text(OFFS[-1] + 0.03, bs[-1], "In2.Cu over B.Cu (0.21 mm apart),\nvs lateral offset", color=vz.INK,
                 va="center", fontsize=fsz)
         ax.axvline(0.152, color=vz.AXIS, lw=1.0)
-        ax.text(0.17, 0.6, "router's clearance, 0.15 mm", color=vz.INK2, fontsize=fsz, va="bottom")
-        ax.set_xlim(0, 1.75)
+        ax.text(0.17, 0.4, "0.15 mm clearance", color=vz.INK2, fontsize=fsz, va="bottom")
+        ax.set_xlim(0, 1.75 if not video else 1.9)
         ax.set_ylim(0, 35)
         ax.set_xlabel("Spacing, mm (two 0.2 mm tracks)")
         ax.set_ylabel("Near-end coefficient Kb, % of the edge")
-        ax.set_title("Near-end crosstalk coefficient between two tracks (simulated)", loc="left")
+        ax.set_title("Near-end crosstalk between two tracks (simulated)" if video else
+                     "Near-end crosstalk coefficient between two tracks (simulated)", loc="left")
         vz.save(fig, IMG, "crosstalk_kb", video)
-        # the worst run's waveforms
-        k0 = next(k for k, v in out["ngspice"].items() if abs(v["tr_ns"] - 1.5) < 1e-6)
-        sim0 = out["ngspice"][k0]
+
+        # the worst aggressor -> victim case's waveforms
+        x0 = out["pairs"][0]
+        sim0 = out["ngspice"][f"{x0['aggressor']} -> {x0['victim']}"]
         s = sim0["trace"]
-        agg, vic = sim0["aggressor"], sim0["victim"]
+        agg, vic, lim = sim0["aggressor"], sim0["victim"], sim0["limit_V"]
         fig = vz.figure(video, w=7.6, h=4.4)
         ax = fig.add_subplot(111)
         t = np.array(s["t_ns"])
+        vmax = sim0["swing_V"]
         ax.plot(t, s["a_far"], color=vz.SERIES[0])
         ax.plot(t, s["b_far"], color=vz.SERIES[1])
         ax.plot(t, s["b_near"], color=vz.SERIES[2])
-        ax.axhline(MARGIN_LOGIC, color=vz.CRITICAL, lw=1.0)
-        ax.text(39, MARGIN_LOGIC + 0.08, "logic low margin 0.8 V", color=vz.CRITICAL, ha="right", fontsize=fsz)
-        ax.text(14, 3.45, f"{agg} at its receiver (far end)", color=vz.INK, fontsize=fsz)
+        ax.axhline(lim, color=vz.CRITICAL, lw=1.0)
+        tend = float(t[-1])
+        ax.text(tend * 0.97, lim + 0.03 * vmax, f"victim's limit {lim:.1f} V", color=vz.CRITICAL, ha="right",
+                fontsize=fsz)
+        ax.text(tend * 0.35, vmax * 1.04, f"{agg} at its receiver (far end)", color=vz.INK, fontsize=fsz)
         j = int(np.argmax(np.abs(s["b_far"])))
-        ax.annotate(f"{vic} at its receiver (far end)", (t[j], s["b_far"][j]), (11, 1.45), color=vz.INK,
-                    fontsize=fsz, arrowprops=dict(arrowstyle="-", color=vz.INK2, lw=0.8))
+        ax.annotate(f"{vic}, far end: {sim0['victim_far_peak_V'] * 1e3:.0f} mV", (t[j], s["b_far"][j]),
+                    (tend * 0.30, 0.45 * vmax), color=vz.INK, fontsize=fsz,
+                    arrowprops=dict(arrowstyle="-", color=vz.INK2, lw=0.8))
         k = int(np.argmax(np.abs(s["b_near"])))
-        ax.annotate(f"{vic} at its driver (near end)", (t[k], s["b_near"][k]), (14, 0.35), color=vz.INK,
-                    fontsize=fsz, arrowprops=dict(arrowstyle="-", color=vz.INK2, lw=0.8))
-        ax.set_xlim(0, 40)
-        ax.set_ylim(-0.5, 4.5)
+        ax.annotate(f"{vic}, near end: {sim0['victim_near_peak_V'] * 1e3:.0f} mV", (t[k], s["b_near"][k]),
+                    (tend * 0.42, -0.10 * vmax), color=vz.INK, fontsize=fsz,
+                    arrowprops=dict(arrowstyle="-", color=vz.INK2, lw=0.8))
+        ax.set_xlim(0, tend)
+        ax.set_ylim(-0.2 * vmax, 1.25 * vmax)
         ax.set_xlabel("Time, ns")
         ax.set_ylabel("V")
         where = "under" if sim0["layer"] == "In2.Cu/B.Cu" else "beside"
-        ax.set_title(f"{agg} {where} {vic} for {sim0['coupled_mm']:.0f} mm ({sim0['layer']}), 1.5 ns edges "
-                     "(simulated)", loc="left")
+        ax.set_title(f"Worst crosstalk: {agg} onto {vic} (simulated)" if video else
+                     f"{agg} {where} {vic} for {sim0['coupled_mm']:.0f} mm ({sim0['layer']}), "
+                     f"{sim0['tr_ns']:.1f} ns edges (simulated)", loc="left")
         vz.save(fig, IMG, "crosstalk_worst_pair", video)
+
+        # the issue's cells: worst case of each, as a share of the victim's limit
+        cells = [("clock -> gate/arm", "clock onto gate/arm"), ("clock -> analog", "clock onto analog"),
+                 ("gate/arm -> analog", "gate onto analog"), ("clock -> watchdog/permit", "clock onto watchdog/permit"),
+                 ("gate/arm -> watchdog/permit", "gate onto watchdog/permit")]
+        worst = max(out["group_matrix"].items(), key=lambda kv: kv[1]["ratio"])
+        cells = [c for c in cells if c[0] in out["group_matrix"]]
+        if worst[0] not in [c[0] for c in cells]:
+            cells.append((worst[0], "worst on the board"))
+        fig = vz.figure(video, w=7.8, h=4.0)
+        ax = fig.add_axes([0.31, 0.14, 0.60, 0.68] if video else [0.33, 0.15, 0.6, 0.68])
+        y = np.arange(len(cells))[::-1]
+        vals = [out["group_matrix"][c]["ratio"] * 100 for c, _ in cells]
+        ax.barh(y, vals, color=vz.SERIES[0], height=0.42)
+        for yi, (c, lab), v in zip(y, cells, vals):
+            m = out["group_matrix"][c]
+            ax.text(0.5, yi + 0.25, f"{m['worst'].replace('->', 'onto')}: {m['peak_V'] * 1e3:.0f} mV of "
+                    f"{m['limit_V'] * 1e3:.0f} mV", va="bottom", color=vz.INK, fontsize=fsz)
+        ax.axvline(100, color=vz.CRITICAL, lw=1.2)
+        ax.text(100, len(cells) - 0.45, "limit", color=vz.CRITICAL, ha="center", va="bottom", fontsize=fsz)
+        ax.set_yticks(y)
+        ax.set_yticklabels([lab for _, lab in cells])
+        ax.tick_params(axis="y", length=0)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlim(0, 110)
+        ax.set_xlabel("Worst induced peak, % of the victim's limit")
+        fig.text(0.02, 0.93, "Crosstalk between gate, analog and clock lines (simulated)" if not video else
+                 "Gate, analog and clock crosstalk (simulated)", fontsize=40 if video else 12, color=vz.INK)
+        vz.save(fig, IMG, "crosstalk_groups", video)
 
 
 if __name__ == "__main__":

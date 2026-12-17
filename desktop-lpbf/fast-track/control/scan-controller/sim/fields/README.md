@@ -1,272 +1,299 @@
 # Interference and shielding for the scan controller (issue 551)
 
-This folder answers three questions about the scan controller board:
+Every number is labeled by where it comes from: **simulated** (a solver's output: Biot-Savart sums over FT-1's
+routed cables, 2D finite-difference and FEM solves, FDTD), **model** (a formula or a lumped circuit), **estimate**,
+**data sheet** or **published**. The headline numbers are in [`out/summary.json`](out/summary.json).
 
-- where its box should go in FT-1;
-- how its cables should run and be grounded;
-- which enclosure it should have.
+## Short answer
 
-The answers come from FT-1's CAD and a near-field model of every current-carrying neighbor. A 2D field solve covers
-cable-to-cable coupling, and the enclosure options get shielding models whose formulas are checked against GetDP
-(FEM) and Meep (FDTD). Every number is labeled by where it comes from:
+- **Put the box at P3, flat on the bench where FT-1's PC tower stood**, connector side to the back. Its center is at
+  world (547, 154, −245) mm ([`out/placement.json`](out/placement.json)). It sits in 0.24 µT of 60-180 Hz field
+  there, against 7.7-31 µT at the two cabinet positions (simulated). It is ≥ 0.4 m from the contactors, the SSRs and
+  the five switching supplies (CAD), and it keeps the PC's cable routes: a 2.4 m XY2-100 cable and a 1.35 m laser
+  cable (model).
+- **With the 1590D as built and a braided XY2-100 cable bonded 360° at both ends, every critical net stays about
+  32 dB or more under its threshold at P3, and the DB-25 cable 49 dB or more** (worst of magnetic and electric;
+  model).
+  - The tightest board net is the 0-10 V stage's input: 2.5 mV against a 0.1 V threshold in the box, 28 mV with no
+    box (model). It comes from a 2 kV / 5 ns EFT-level burst on the cabinet's mains cord, 0.29 m away (a test level,
+    estimate). The laser's analog input settles in 100 µs (spec.md), so a 5 ns spike never reaches it anyway.
+  - **The braid is required.** Without one, the same burst puts between 46 mV and 137 V of common mode on the
+    cable at the head (model; the two bounds of the lumped circuit), and the receivers take −7..+12 V. A 50 mm
+    pigtail instead of a 360° bond gives 0.49 V, 23 dB of margin (model).
+- **Magnetic pickup doesn't decide anything.** Every board net and cable is about 50-150 dB under its threshold at
+  every position with no enclosure and no cable shield (simulated); at P3 the board nets are ≥ 88 dB under and the
+  cables ≥ 62 dB under.
+- **No enclosure stops 60 Hz magnetic fields; distance does.** The 1590D as built (lid on its 6 screws, Al hood,
+  EMC glands) gives (model, openings included):
 
-- **simulated**: a solver's output;
-- **model**: a formula or lumped circuit;
-- **estimate**;
-- **data sheet** or **published**.
+  | | 60 Hz | 2 MHz | 100 MHz |
+  |---|---|---|---|
+  | magnetic near field | 0.2 dB | 34 dB | 18 dB |
+  | electric near field (0.1 m) | 142 dB | 52 dB | 18 dB |
+  | plane wave | 131 dB | 52 dB | 18 dB |
 
-## Answers
+  The optional conductive lid gasket adds 6 dB from ~1 MHz up (58 dB at 2 MHz, 24 dB at 100 MHz). The 1 mm steel
+  box matches it from 20 kHz up and gives 9 dB at 60 Hz; the plastic housing with a steel can gives 50 dB magnetic
+  at 2 MHz, but over the logic only.
+- **Conductive filament is not a shield for this machine.** Proto-pasta conductive PLA printed at 30 Ω·cm
+  (published) is a 100 Ω/sq wall at 3 mm: 9 dB against plane waves and 0 dB against magnetic fields at every
+  frequency here (model; Meep agrees within 0.2 dB). Graphene PLA (0.6 Ω·cm, published) gives 40 dB plane wave and
+  0 dB magnetic below 1 MHz; Electrifi (0.006 Ω·cm, published) gives 23 dB magnetic at 2 MHz. With the same
+  openings, every printed box is held to ≤ 18 dB at 100 MHz (model).
 
-### Position: P3, on the bench where the PC tower stood
+**Routing (P3).** A 25-way cable with twisted pairs under an overall braid, clamped 360° in metal backshells at both
+ends. Keep it ≥ 100 mm from mains cords and heater cables, ≥ 50 mm from the Zaber 48 V cord, and cross at 90° where
+it must. The CAD's PC-era route breaks that rule in two places: 52 mm from the cabinet's mains cord for ~0.1 m and
+15 mm from the well-block heater cable (H2), so move those two stretches (CAD). It may share the gantry run with the
+±15 V head cable, 16-20 mm apart in the CAD: the galvo current is its largest magnetic aggressor, 63 dB under the
+common-mode limit unshielded (simulated). Run the laser cable as two twisted pairs (AOUT/AGND, GATE+/GATE−) under one
+shield bonded at the box's EMC gland and at the laser. Run 24 V, USB, the PE strap and the status-input cable
+together through the bottom gland the PC's cord used.
 
-The box (a Hammond 1590D) lies flat on the bench. Its center is at world (547, 154, −245) mm and its connector side
-faces +y (the back), where the PC's cables already leave. [`out/placement.json`](out/placement.json) has its
-bounding box and axes for the enclosure CAD. The ranking is P3 > P1 > P4 > P2.
+**Grounding.** Bond the box's M5 stud to the cabinet's PE stud with ≤ 0.5 m of 4 mm² green/yellow. Keep the board's
+ties as spec.md has them: GND_H to chassis through 1 MΩ ∥ 4.7 nF at the DB-25 (the 4.7 nF is what holds the cable's
+common mode when it has no braid), GND to chassis at 0 Ω at the 24 V entry, and no chassis tie for GND_L (its shield
+bonds at the gland). The on-board study (`../si`, its item 2) adds one AC tie worth fitting: 4.7 nF
+(1 kV) ∥ 1 MΩ from GND_L to the chassis at J3, like C32 on the HEAD side, so that a fast step on the laser cable's
+ground goes to the box instead of across the 6N137s.
 
-- **Magnetic pickup doesn't decide it.** At every position, every board net and cable is 60-145 dB under its
-  threshold, even with no enclosure (simulated). The board nets use the routed board's loop areas.
-- **The surrounding field and exposure to fast transients decide it.**
-  - At P3 the box sits in 0.24 µT of 60-180 Hz field and 0.9 µT of SSR and galvo edges (simulated).
-  - At the two cabinet positions it would sit in 7.7-31 µT and 7.8-24 µT (simulated).
-  - P3 is more than 0.4 m from the contactors, the SSRs and the five switching supplies.
-  - P3 keeps the PC's cable routes: a 2.4 m XY2-100 cable and a 1.35 m laser cable (model).
-  - The heater harness runs along the bench ~100 mm from the box's left end (world x = 453 mm; CAD). Keep it
-    there or farther.
-- **P1, on rail B beside the Pi, is the fallback.**
-  - Its USB and 24 V runs are short.
-  - But the box would sit ~60 mm from the three HDR supplies (CAD), ~50 mm from the right-hand mains duct and
-    ~90 mm above the heater's rail-C wiring. Those two routes are estimated; the CAD doesn't draw them.
-- **P4, on the gantry by the head, is magnetically the quietest.**
-  - It has the shortest DB-25 cable (0.43 m).
-  - But it puts the box beside the build chamber's powder and heat.
-  - USB, 24 V and the status wiring would all stretch 2-3 m from the cabinet.
-- **P2 sits on the heater's 16.7 A DC loop.** The space by rail D is also smaller than the box.
+**One fix outside this board.** K1's 24 V coil runs through the E-stop's contact in the station cable, 94 mm from the
+box at P3 (CAD). Broken with no suppressor, it is the largest fast transient within 0.1 m of the box (~500 V /
+50 ns, estimate). Fit
+a TVS or varistor across K1's and K2's coils (not a plain diode, which slows their release) unless the WEG
+contactors already have one. Unsuppressed, it is 14 dB under the 0-10 V stage's threshold with no box and 55 dB
+under it in the 1590D (model), so this is good practice rather than a must.
 
-### Cable routing
+![At P3, every victim's margin without and with the box and the braid](img/noise_p3.png)
 
-- **XY2-100 cable.** Use a 25-way cable with twisted pairs under an overall braid. Clamp the braid 360° in metal
-  backshells at both ends; a pigtail undoes it. Take a 2 kV / 5 ns EFT burst on a line touching the cable for 1 m
-  (model). The common mode at the head is:
-  - 3-4 V with 360° bonds;
-  - 150-190 V with a 50 mm pigtail;
-  - 11 V to 1.4 kV with no braid.
-
-  The low end of the no-braid range assumes the 4.7 nF holds a short cable; the high end is far from it. The
-  receivers tolerate −7..+12 V. A 500 V / 50 ns contactor arc gives at most 13 mV with 360° bonds (model).
-- **Separation.**
-  - Keep the cable ≥ 100 mm from the mains cords, the heater harness and the cabinet's mains and heater ducts.
-  - Keep it ≥ 50 mm from the Zaber 48 V cord.
-  - Where cables must cross, cross at 90°.
-  - At 100 mm along the frame, even an unshielded cable gets under 40 mV from that EFT burst (model).
-- **Tie cables down along grounded metal: the frame, or a metal bench top or tray.** At 20-100 mm gaps, cables
-  lying on the frame couple 5-120× less than cables 40 mm above it (simulated). Touching, they couple almost the
-  same.
-- **The XY2-100 cable may share the gantry run with the ±15 V head cable.** The CAD keeps them 16-20 mm apart. The
-  galvo current is the largest magnetic aggressor on the XY2-100 cable, and it is still 83 dB under the RS-422
-  threshold at P3 (simulated).
-- **Laser cable.**
-  - Run AOUT/AGND and GATE+/GATE− as twisted pairs under one shield.
-  - Bond the shield at the box's EMC gland and at the laser's connector shell.
-  - The laser's inputs respond in 20 µs (gate) and 100 µs (analog) (spec.md), so nanosecond spikes don't reach
-    them. The fast, exposed inputs are the head's RS-422 receivers.
-- **Run 24 V, USB and the PE strap together** from the cabinet's bottom gland (the one the PC's cord used). The ground
-  loop they make then encloses almost no area.
-- **Bundles.** There are two:
-  - signal: the XY2-100 cable, which may share the gantry run with the ±15 V head cable, plus the laser cable on its
-    own path;
-  - box supply: 24 V, USB, the PE strap and the status-input cable.
-
-  The status inputs come from the cabinet's relays and carry their contact transients. Keep them in the box-supply
-  bundle, ≥ 100 mm from the XY2-100 cable beyond the first 0.3 m.
-
-### Grounding
-
-- Bond the box's M5 ground stud to the cabinet's PE stud with 4 mm² green/yellow wire, ≤ 0.5 m long.
-- Screw the DB-25 flange to the box wall, metal to metal, and clamp the XY2-100 braid 360° at both ends.
-- Keep GND_H to chassis through 1 MΩ ∥ 4.7 nF at the DB-25 (MH2). The 4.7 nF holds the HEAD domain's common mode
-  during a fast edge. Without it, the cable's common mode is set by its capacitances alone (the "bound" column in
-  the tables).
-- Keep GND to chassis at 0 Ω at the 24 V entry (MH3). GND_L has no chassis tie on the board; it is referenced at the
-  laser.
-
-### Enclosure: option 1, the die-cast aluminum Hammond 1590D, grounded, with the lid gasketed
-
-- **No enclosure stops 60 Hz magnetic fields.** The Al box gives 0.2 dB and the 1 mm steel box 9 dB (model; the 2D
-  FEM agrees within 0.4 dB). Distance does that job, which is why the position matters more than the box.
-- **From 20 kHz to 30 MHz the Al box gives 32-35 dB against magnetic fields** (model). The DB-25 cutout and the
-  glands set that number; the wall alone gives 73 dB at 100 kHz.
-- **Against electric fields** it gives 58 dB at 2 MHz, and 24 dB against plane waves at 100 MHz (model). Every
-  opening is counted as an open slot.
-- **The 1 mm steel DIN box** matches it from 20 kHz up and is 9 dB better at 60 Hz, which doesn't matter at these
-  margins. The 1590D fits the board as laid out and is what the enclosure CAD uses.
-- **The plastic DIN housing with a tin-plated steel can** gives 45-50 dB magnetic from 100 kHz to 2 MHz over the
-  board (model). But a can can't span the four isolated domains without bridging them, and the connector edge and
-  cables stay outside it.
-- **Conductive filament, in plain numbers:**
-  - Proto-pasta conductive PLA, printed 3 mm thick at 30 Ω·cm (published), is a 100 Ω/sq wall. It gives 9 dB
-    against plane waves (6 dB at 100 MHz with the openings) and 0 dB against magnetic fields at every frequency
-    in this machine (model; Meep agrees within 0.2 dB).
-  - Graphene PLA (0.6 Ω·cm, published) gives 40 dB against plane waves and 0 dB magnetic below 1 MHz.
-  - Electrifi (0.006 Ω·cm, published) has a 120 dB plane-wave wall, but only 2.6 dB magnetic at 100 kHz and 23 dB at
-    2 MHz.
-  - The openings cap Electrifi and graphene PLA at ~15 dB against plane waves at 100 MHz.
-  - ESD-safe PETG gives 0 dB, except against electric fields below ~1 kHz.
-
-  At best, a printed box is a static and electric-field shield. It does nothing against the 60 Hz-100 kHz magnetic
-  fields in this machine.
+![Magnetic margins at the four positions](img/interference_margins.png)
 
 ![Magnetic field in a vertical slice through the cabinet and the bench](img/field_map_x490.png)
 
-![Margins at the four positions](img/interference_margins.png)
-
-![Transient common mode on the XY2-100 cable](img/transient_common_mode.png)
+![Transient common mode on the XY2-100 cable, 1 m side by side](img/transient_common_mode.png)
 
 ![Shielding effectiveness of the enclosure options](img/shielding_se_vs_frequency.png)
 
-The 1920 × 1080 versions for video, with no text under 24 pt, are in [`img/video/`](img/video/).
+The 1920 × 1080 versions for the video (no text under 24 pt, titles 40 pt) are in [`img/video/`](img/video/).
 
-## How it works
+## Setup
 
-### 1. Geometry
+### Geometry: FT-1's CAD
 
-[`geometry.py`](geometry.py) builds FT-1 from `ft_model.py` ("FT-1", 599 parts) and records every cable's routed
-polyline, as `ft_electrical.py` draws it, in [`out/ft1_layout.json`](out/ft1_layout.json). It also records the
-cabinet's constants and every part's bounding box.
+[`geometry.py`](geometry.py) builds FT-1 from `ft_model.py` (599 parts) and records every cable's routed polyline, as
+`ft_electrical.py` draws it, in [`out/ft1_layout.json`](out/ft1_layout.json). It was re-run on 2026-12-17 against the
+CAD at commit 755ca3e0 (the last change to `ft_electrical.py`) and matched the committed file exactly.
 
-The world frame:
+- World frame: origin at the powder plane's center, +x the recoat direction, +y to the back, +z up. The bench top is
+  at z = −272.6 mm; the cabinet's inside is x 437-640, y −180-430, z 140-750 mm.
+- From the CAD: the XY2-100, ±15 V, laser, interlock, station, stack-light, heater (the bed harness and the
+  well-block cable), fan, Zaber 48 V and Zaber AC cables, the cabinet's mains cord, every supply, the contactors, the
+  laser's 6U chassis and the head.
+- Estimated (not drawn in the CAD): the cabinet's internal mains and heater wiring (`MAINS_INSIDE`, `HEATER_INSIDE`
+  in `interference.py`, along the ducts and rail C), the laser's mains cord, and the chiller, placed in front of the
+  bench's right end where its hoses end.
+- The PC's own mains cord and Ethernet cable leave with the PC and are left out.
 
-- the origin is the powder plane's center, +x is the recoat direction, +y is toward the back and +z is up;
-- the bench top is at z = −272.6 mm;
-- the cabinet's inside is x 437-640, y −180-430, z 140-750 mm.
+### Sources (estimates anchored to data-sheet values)
 
-The cabinet's internal mains and heater wiring isn't drawn in the CAD. It is estimated as runs along the ducts and
-rail C (`MAINS_INSIDE`, `HEATER_INSIDE` in `interference.py`). The CAD has no chiller; it is placed in front of the
-bench's right end, where its hoses end (estimate).
-
-### 2. Magnetic near field
-
-The model is in [`interference.py`](interference.py).
-
-- **Cables.** Every cable is a go/return pair along its routed polyline, with a separation for its type. B comes
-  from the exact finite-segment Biot-Savart law.
-- **Other sources.** Switching supplies, contactor coils, the laser's internal supply, the chiller and the galvos are
-  magnetic dipoles of unknown orientation (the worst-case bound μ0m/2πr³).
-- **Strengths.** Source strengths are estimates anchored to data-sheet values: the bed's 16.7 A, circuit B's
-  15.2 A, the laser's 10 A label, the head's ±15 V at up to 6 A, and the chiller's 17.4 A. The full list is in the
+- **Magnetic** ([`interference.py`](interference.py)): every cable is a go/return pair along its routed polyline
+  (exact finite-segment Biot-Savart); supplies, contactor coils, the laser's internal supply, the chiller and the
+  galvos are dipoles of unknown orientation (the worst-case bound μ0m/2πr³). Strengths: the bed's 16.7 A (bounded
+  by putting all of it on each heater cable), circuit B's 15.2 A, the laser's 10 A label, the head's ±15 V at up to
+  6 A, the chiller's 17.4 A, K1's 0.25 A coil broken in ~1 µs, the stack light's ~0.3 A. The full list is in the
   sources table below.
-- **The cabinet wall.** A source inside the cabinet seen from outside, or the other way round, is attenuated by the
-  cabinet. The cabinet is 14 ga steel, modeled as a Kaden sphere of its volume (σ 6 MS/m, μr 200, estimates)
-  combined with the door seam's leakage (24.6 dB). That gives 6.5 dB at 60 Hz, 11.5 dB at 180 Hz and ~24.5 dB above
-  3 kHz (model).
+- **Electric** ([`neighbors.py`](neighbors.py)): each neighbor's fastest voltage transient. Mains cords: the IEC
+  61000-4-4 level-3 EFT burst (2 kV / 5 ns on both conductors), as a bound for arcs elsewhere on the circuit. The
+  station cable: K1's coil broken by the E-stop (500 V / 50 ns). Relay-switched 24 V lines (stack light, laser
+  interlock): 24 V / 20 ns. Heater cables: the DC SSR's 24 V in ~10 µs. The Zaber 48 V cord and the ±15 V cable are
+  DC (their drives are inside the stages and the head), so they carry only ripple.
+- **The cabinet wall.** Sources inside the cabinet are attenuated by its 14 ga steel when the victim is outside, and
+  the other way round: a Kaden sphere of the cabinet's volume (σ 6 MS/m, μr 200, estimates) plus the door seam's
+  leakage, 6.5 dB at 60 Hz and ~24.5 dB above 3 kHz (model).
 
-### 3. Victims and thresholds
+### Victims and thresholds
 
-- **Board nets.** Each net's loop area comes from the routed board, `../../kicad/scan-controller.kicad_pcb`. Its
-  sha256 prefix is recorded in `out/placement.json`. Every layer carries its domain's ground pour, so a trace's loop
-  is its routed length times 0.25 mm to the pour (7628 prepreg plus copper). The 0-10 V output counts its gain-of-4
-  stage's input side four times.
-- **Induced voltage.** The EMF is the loop area times the worst-orientation peak dB/dt at the worst point of the
-  box's volume.
-- **Cables.** The XY2-100 and laser cables take the worst-orientation flux through each segment of their route from
-  the candidate position:
-  - through a 1.2 mm differential ribbon, with −20 dB for twisting (estimate);
-  - through a 30 mm common-mode ribbon over the frame.
-- **Braid.** A braid bonded at both ends only helps above its ~3 kHz cutoff (model).
-- **Thresholds.**
-  - RS-422 differential: ±200 mV (TIA/EIA-422).
-  - Common mode: −7..+12 V (SP3485 class).
-  - 0-10 V line: 0.1 V (1 %).
-  - Gate: ~2.5 V (estimate).
-  - Watchdog RC nodes: 13 mV, a 1 % trip-time shift (estimate).
-  - Heartbeat: 0.4 V of Schmitt hysteresis (estimate).
+Loop areas and exposed copper come from the routed board, `../../kicad/scan-controller.kicad_pcb` (sha256
+8a6aa00f7875..., the final board with 1115 track segments and 360 vias). Every layer carries its domain's ground pour,
+so a trace's loop is its routed length times 0.25 mm to the pour (7628 prepreg plus copper).
 
-### 4. Electric coupling and fast transients
+| victim | nets | threshold | basis |
+|---|---|---|---|
+| RS-422 pairs on the board | the longest of CLK/SYNC/X/Y/Z/ST _P/_N | 0.2 V | receiver threshold (TIA/EIA-422) |
+| 0-10 V stage | AOUT, OPA_OUT, and 4 × DAC_OUT, OPA_IN, OPA_FB (gain 4) | 0.1 V | 1 % of the command (spec.md) |
+| Gate, laser side | NGATE, GATE_DRV_L, GATE_OUT | 1.0 V | UCC27517 input thresholds 1.0-2.4 V (data sheet) |
+| Gate, logic side | GATE_REQ, GATE_DRV, GATE_FINAL | 0.4 V | LVC at 3.3 V: 0.8 V input-low limit less 0.4 V output-low (data sheet, estimate) |
+| Clock legs | XY_CLK, H_CLK | 0.4 V | as the logic-side gate |
+| Watchdog RC nodes | WDH or WDS RC and C | 13 mV | a 1 % shift of the trip time (estimate) |
+| Heartbeat | WD_HB | 0.4 V | Schmitt hysteresis (estimate) |
+| Permit RC nodes | HBP or DW RC and C | 13 mV | as the watchdog nodes (estimate) |
+| Dwell-fault filter | FAULT_RAW, FAULT_F | 1.0 V | 74LVC1G14 lowest positive threshold (data sheet, estimate); a false fault only clears the latch |
+| DB-25 cable, differential | one pair at the head | 0.2 V | TIA/EIA-422 |
+| DB-25 cable, common mode | the cable over the frame | 7 V | −7..+12 V common-mode range (SP3485 class) |
+| Laser cable, analog pair | AOUT/AGND | 0.1 V | 1 % of the command |
 
-[`capacitance2d.py`](capacitance2d.py) solves Laplace's equation in 2D with finite differences at 0.125 mm. It
-finds the capacitance matrix of the XY2-100 cable beside an aggressor cable:
+### Models
 
-- the XY2-100 cable has 12 conductors on a ring in PE and a PVC jacket, OD 8.5 mm, with or without a braid;
-- the aggressor is a live wire and its return in 7.5 mm PVC;
-- the gap is 0-100 mm, with both cables lying on a grounded frame or 40 mm above it.
+- **Magnetic pickup** (simulated): a board net's EMF is its loop area times the worst-orientation peak dB/dt at the
+  worst point of the box's volume; in the box, divided by the 1590D's magnetic shielding at the source's frequency.
+  The cables take the worst-orientation flux through each 20 mm segment of their route: a 1.2 mm differential ribbon
+  with −20 dB for twisting (estimate) and a 30 mm common-mode ribbon over the frame. A braid bonded at both ends
+  helps only above its ~3 kHz cutoff (model).
+- **Electric pickup on the cables** (model): [`capacitance2d.py`](capacitance2d.py) solves Laplace's equation in 2D
+  at 0.125 mm for the XY2-100 cable (12 conductors on a ring, OD 8.5 mm, with or without a braid) beside an
+  aggressor cable, 0-100 mm apart, lying on grounded metal or 40 mm above it (its coax check is 4.6 % low).
+  `neighbors.py` interpolates those per-meter capacitances at each point's distance to each real neighbor along the
+  real P3 route (40 mm case: the cables lie on the wooden bench top, ~45 mm over the bench's steel frame). The lumped
+  circuit then gives the common mode at the head: without a braid, between the local divider (far from any
+  termination) and the whole cable held by the 4.7 nF GND_H capacitor with the 60 pF barrier and the head's
+  ~1.5 kΩ of receivers; with a braid, the shield current times the braid's transfer impedance (15 mΩ/m, 1 nH/m,
+  over the whole cable) plus a 50 mm pigtail's 50 nH where there is one. 2 % pair imbalance gives the differential
+  (all estimates).
+- **Electric pickup on the board** (model): the aggressor's field at the box's nearest point, E = V / (r ln(2h/a))
+  for a wire 50 mm over grounded metal (no image cancellation: a bound), puts a charge ε0EA on each net's exposed
+  outer-layer copper (track length × (width + 0.5 mm)). Delivered over the rise time into the node's own R ∥ C
+  (design.py values: 1 kΩ and ~15 pF on NGATE, 7.5 kΩ ∥ 27 pF on the 0-10 V stage's input with its gain of 4,
+  1 nF and 1 µF on the timing nodes, ~50 Ω on driven logic), it gives V = (q/C)(τ/tr)(1 − e^(−tr/τ)). In the box, E
+  is divided by the 1590D's electric-field shielding at 0.35/tr.
+- **Shielding** ([`shielding.py`](shielding.py)): Kaden's closed spherical shell at the box's volume-equivalent
+  radius for magnetic fields, Schelkunoff's exact single-sheet formula for electric fields (at 0.1 m) and plane
+  waves, and each opening's leakage: Bethe small-hole polarizability 30 mm inside for magnetic fields, λ/2L for the
+  rest (Ott 2009, section 6.10). Openings add in amplitude (worst case). The openings are the enclosure CAD's
+  (`../../enclosure/out/enclosure.json`): the DB-25 cutout (39.5 × 11 mm, taken as open), the hood's nylon 24 V gland
+  (16.3 mm), its two EMC glands with the shields clamped (4 mm effective, estimate), its gasketed rear edge, the
+  micro-USB cutout (12 × 9 mm) and the lid seam. On its 6 screws (x 0 and ±89 mm, y ±55 mm) the lid's longest gap is
+  an end wall's 110 mm; with the optional gasket, ~10 mm. Wall: 2.0 mm of die-cast Al at 1.4 × 10⁷ S/m (25 % IACS,
+  published range 21-27 %; the drawing's walls are 1.9-4.4 mm).
+- **Solver checks.** GetDP + Gmsh ([`getdp_check.py`](getdp_check.py), 2D magnetodynamics): a circular shell of Al,
+  steel or Electrifi matches Kaden's cylinder formula within 0.37 dB in 9 cases from 60 Hz to 2 MHz; the 1590D's
+  long section matches the equal-area cylinder within −1.9 dB (field along it) to +9.9 dB (field across it), so the
+  equivalent-radius model is up to ~2 dB optimistic in the worst direction (simulated). Meep
+  ([`meep_check.py`](meep_check.py), 1D FDTD, 100 MHz-1 GHz): within 0.19 dB of the sheet formula for Proto-pasta
+  and 0.71 dB for graphene PLA (simulated).
 
-A lumped model then turns that capacitance into the common-mode voltage of a transient on the aggressor
-(estimates):
+## Results
 
-- **No braid:** the bound is the capacitive divider far from any termination. For a short cable, the 4.7 nF GND_H
-  capacitor holds the cable's end, with the 60 pF barrier and the head's 1.5 kΩ receivers.
-- **Braid:** the shield current goes through the braid's transfer impedance (15 mΩ/m, 1 nH/m), plus a 50 mm pigtail
-  (50 nH) where there is one.
-- **Common to differential conversion:** 2 % twisted-pair imbalance.
-- **Scenarios:**
-  - an IEC 61000-4-4 level-3 EFT burst (2 kV, 5 ns, on both conductors of a mains or relay line);
-  - an unsuppressed contactor arc (500 V, 50 ns);
-  - a motor PWM edge (48 V, 20 ns);
-  - SSR switching (24 V, 10 µs).
+### Position
 
-  All four are estimates.
-- **Solver check:** on a coax, the solver comes out 4.6 % low against the analytic capacitance (staircase grid).
+| | position | B 60-180 Hz | B 1-20 kHz edges | worst board margin, no box (magnetic) | XY2-100 CM margin, unshielded (magnetic) |
+|---|---|---|---|---|---|
+| P1 | cabinet, rail B beside the Pi | 31 µT | 7.9 µT | 68 dB | 52 dB |
+| P2 | cabinet, back panel by rail D | 7.7 µT | 24 µT | 70 dB | 62 dB |
+| **P3** | **bench, the PC's place** | **0.24 µT** | **1.8 µT** | **88 dB** | **63 dB** |
+| P4 | gantry, by the head | 0.15 µT | 0.34 µT | 103 dB | 97 dB |
 
-### 5. Shielding effectiveness
+All simulated. The ranking is P3 > P1 > P4 > P2, and it rests on the field each position sits in and on its
+exposure to fast transients, since the magnetic margins are large everywhere:
 
-[`shielding.py`](shielding.py) models each enclosure option against three kinds of field:
+- **P3**: 30-130 × less 60-180 Hz field than the cabinet positions, outside the cabinet's steel, ≥ 0.4 m from the
+  contactors, SSRs and switching supplies, and on the PC's existing cable routes. The bed heater harness passes
+  103 mm from the box's left end and the station cable 94 mm from it (CAD): keep both there or farther.
+- **P1**, on rail B beside the Pi, is the fallback: short USB and 24 V runs, but ~60 mm from the three HDR supplies
+  (CAD), ~50 mm from the right-hand mains duct and ~90 mm above the heater wiring on rail C (those two routes
+  estimated).
+- **P4**, on the gantry, is magnetically the quietest and has the shortest DB-25 cable (0.43 m), but it puts the box
+  beside the build chamber's powder and heat and stretches USB, 24 V and the status wiring 2-3 m.
+- **P2** sits on the heater's 16.7 A DC loop, and the free space by rail D is smaller than the box.
 
-- **Magnetic near field.** Kaden's closed spherical shell at the box's volume-equivalent radius gives the wall's
-  shielding. Bethe small-hole leakage gives each opening's, 30 mm inside it. Near resonance, λ/2L takes over.
-- **Electric near field (at 0.1 m) and plane wave.** Schelkunoff's exact single-sheet formula gives the wall's
-  shielding, and each opening leaks λ/2L (Ott 2009, section 6.10).
-- **Openings.** They come from the enclosure CAD (`../../enclosure/out/enclosure.json`):
-  - the DB-25 cutout, 39.5 × 11 mm, taken as open (a mated plug with a metal backshell closes most of it);
-  - the hood's nylon 24 V gland (16.3 mm);
-  - the two EMC glands with their shields clamped (4 mm effective, estimate);
-  - the hood's gasketed rear edge;
-  - the micro-USB cutout (12 × 9 mm);
-  - the lid seam.
+### Induced noise at P3
 
-  Openings add in amplitude (worst case).
+The full table is below ("At P3: worst induced noise"). In short (model; magnetic parts simulated):
 
-### 6. Solver checks
+- **Board nets, no box:** worst margins 11 dB (0-10 V stage input, 28 mV), 35 dB (heartbeat), 38 dB (logic-side
+  gate), 40 dB (laser-side gate), 44 dB (watchdog RC); the rest ≥ 62 dB. All set by the electric field of the EFT
+  bound on the cabinet's mains cord; the magnetic pickup is ≥ 88 dB under.
+- **Board nets, in the 1590D:** ≥ 32 dB (0-10 V stage input, 2.5 mV); every other net ≥ 55 dB.
+- **DB-25 cable, unshielded:** magnetic 5.1 mV common mode and 21 µV differential (galvo current in the ±15 V cable,
+  simulated); electric, from the EFT bound on the mains cord 45 mm away, 46 mV to 137 V common mode and 0.9 mV to
+  2.7 V differential (model). The high ends exceed the −7..+12 V range and the 200 mV threshold.
+- **DB-25 cable, braid bonded 360°:** 24 mV common mode (49 dB under 7 V) and 0.5 mV differential (52 dB under
+  200 mV) (model). With a 50 mm pigtail: 0.49 V common mode (23 dB).
+- **Laser cable:** 29 µV on the AOUT/AGND pair unshielded, 6.1 µV shielded (simulated; the laser supply's
+  switching), 71 dB under 0.1 V. Electrically, the laser interlock cable 12 mm away gives ≤ 6.1 V of local common mode
+  unshielded and 60 µV shielded (model); after the gate input's 20 µs response, ~3 µV (model).
 
-- **GetDP + Gmsh** ([`getdp_check.py`](getdp_check.py)): 2D magnetodynamics (the a-formulation), with walls meshed in
-  structured quads at ≥ 6 layers per skin depth.
-  - A circular shell of Al, steel and Electrifi from 60 Hz to 2 MHz matches Kaden's cylinder formula within 0.37 dB
-    in all 9 cases.
-  - The 1590D's long section matches the equal-area cylinder from −1.9 dB (field along its length) to +9.9 dB (field
-    across it). The equivalent-radius model is therefore up to ~2 dB optimistic in the worst direction (simulated).
-- **Meep** ([`meep_check.py`](meep_check.py)): 1D FDTD of a plane wave through a 3 mm print from 100 MHz to 1 GHz. It
-  matches the sheet formula within 0.19 dB for Proto-pasta and 0.71 dB for graphene PLA (simulated).
+### Enclosure options
+
+Shielding with every opening (model). H: magnetic near field; E: electric near field at 0.1 m; plane: plane wave.
+
+| option | 60 Hz H / E / plane, dB | 2 MHz H / E / plane, dB | 100 MHz H / E / plane, dB |
+|---|---|---|---|
+| 1a′. Hammond 1590D + hood as built, lid on its 6 screws (**chosen**) | 0.2 / 142 / 131 | 34 / 52 / 52 | 18 / 18 / 18 |
+| 1a. The same with a conductive lid gasket | 0.2 / 148 / 133 | 34 / 58 / 58 | 24 / 24 / 24 |
+| 1b. Steel DIN-rail box, 1 mm | 8.9 / 148 / 121 | 34 / 58 / 58 | 24 / 24 / 24 |
+| 2. Plastic DIN housing + tin-plated steel can over the board | 4.9 / 142 / 109 | 50 / 52 / 52 | 18 / 18 / 18 |
+| 3a. Conductive PLA print (Proto-pasta), 3 mm | 0 / 137 / 9.2 | 0 / 46 / 9.1 | 0 / 13 / 6.4 |
+| 3b. Graphene PLA print, 3 mm | 0 / 142 / 40 | 0 / 52 / 38 | 13 / 18 / 17 |
+| 3c. Electrifi print, 3 mm | 0 / 142 / 80 | 23 / 52 / 51 | 18 / 18 / 18 |
+| 3d. ESD-safe PETG print, 3 mm | 0 / 24 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+- From 20 kHz to a few MHz the 1590D gives 32-34 dB against magnetic fields, falling to 27 dB at 30 MHz as built
+  (32 dB with the lid gasket). The DB-25 cutout and the glands set that, since the wall alone gives 73 dB at
+  100 kHz (model).
+- The plastic housing with a can can't span the four isolated domains without bridging them, and the connector
+  edge and the cables stay outside it.
+- Printed boxes at best stop static and electric fields; they do nothing against the 60 Hz-100 kHz magnetic fields
+  here.
+
+### Conductive filament
+
+| material | resistivity, Ω·cm (published) | 3 mm wall, Ω/sq | wall alone, plane wave at 100 MHz | wall alone, magnetic at 100 kHz |
+|---|---|---|---|---|
+| Proto-pasta conductive PLA | 30 printed along layers (15 molded, 115 across layers) | 100 | 9.2 dB | 0 dB |
+| Black Magic 3D graphene PLA | 0.6 (launch sheet: 1) | 2 | 40 dB | 0 dB |
+| Multi3D Electrifi | 0.006 (0.001-0.1 with print settings) | 0.02 | 120 dB | 2.8 dB |
+| 3DXTech ESD-safe PETG | ~3 × 10⁷ (10⁷-10⁹ Ω surface) | 10⁸ | 0 dB | 0 dB |
+| die-cast Al, for scale | 7.1 × 10⁻⁶ (25 % IACS) | 3.6 × 10⁻⁵ | > 120 dB | 73 dB |
+
+Shielding values are the wall alone (model); the boxes with their openings are in the table above. Proto-pasta's
+30 Ω·cm is about 4 million times aluminum's resistivity.
+
+## Conclusion
+
+The board's position matters more than its box, and its cable matters more than either. At P3 the magnetic field is
+30-130 times weaker than in the cabinet, and every net clears its threshold by ≥ 88 dB magnetically even with no box.
+The real exposure is electric and fast: a contact arc or EFT on a nearby mains or control line. The 1590D as built
+takes the board nets to ≥ 32 dB under their thresholds, and a braided XY2-100 cable bonded 360° at both ends takes the
+head's receivers to ≥ 49 dB under; without the braid the cable's common mode can exceed the receivers' range. So:
+P3, the 1590D grounded to PE, a braided cable with metal backshells, the two re-routed stretches, and suppressors on
+K1 and K2's coils. A printed box would add nothing a metal one doesn't do better.
 
 ## What the models leave out
 
-- **Source strengths and the cabinet's internal routes are estimates.** A near-field probe or clamp-on current probe
-  survey of the running cabinet would pin them down. The ranking is robust to factors of ~10, because the margins
-  are 50 dB or more.
-- **The transient model is 2D cross-sections with a lumped circuit, not a transmission-line solution.** The bound
-  and short-cable columns bracket the answer. An EFT test on the assembled machine (IEC 61000-4-4, 1 kV on the
-  XY2-100 cable's clamp, 2 kV on the mains) is the real proof.
-- **Openings are counted as open slots, so the 1590D's high-frequency numbers are a floor.**
-- **The conductive-filament resistivities are vendor and press figures.** Printed parts are often several times
-  worse across layers; Proto-pasta quotes 115 Ω·cm across.
+- **Source strengths, transients and the cabinet's internal routes are estimates.** The EFT burst is a test level,
+  not a measurement. A clamp-on current probe and near-field probe survey of the running cabinet would pin them down;
+  the magnetic ranking is robust to factors of ~10 (margins ≥ 50 dB), the electric margins at P3 to factors of ~30.
+- **The cable transients are 2D cross-sections with a lumped circuit, not a transmission-line solution.** The two
+  unshielded columns bracket the answer. An IEC 61000-4-4 test on the assembled machine (1 kV on the XY2-100 cable's
+  clamp, 2 kV on the mains) is the real proof.
+- **Conductors through the box (24 V, USB, the status inputs) bypass its shielding.** Their common mode is set by
+  the entry bonds (GND to chassis at the 24 V entry, the PE strap run beside them), not by the walls; that isn't
+  modeled.
+- **Openings are open slots and add in amplitude, so the 1590D's high-frequency numbers are a floor.**
+- **The filament resistivities are vendor and press figures.** Printed parts are often several times worse across
+  layers (Proto-pasta quotes 115 Ω·cm across).
 
 ## How to rerun
 
-Run these from this folder. `geometry.py` needs CadQuery (with shapely and ezdxf) to build FT-1's CAD; everything
-else needs numpy, scipy and matplotlib, plus the Gmsh Python API with the `getdp` binary, and Meep, for the two
-checks.
+From this folder. `geometry.py` needs CadQuery (with shapely and ezdxf); the rest need numpy, scipy and matplotlib,
+plus the Gmsh Python API with the `getdp` binary, and Meep, for the two checks.
 
 ```bash
-nice -n 10 python geometry.py                         # ~3 min: out/ft1_layout.json
+nice -n 10 python geometry.py                         # ~2 min: out/ft1_layout.json
 python3 shielding.py                                  # out/shielding.json, out/shielding_sweep.json
 OMP_NUM_THREADS=2 nice -n 10 python3 getdp_check.py   # ~1 min: out/getdp_check.json
 OMP_NUM_THREADS=1 nice -n 10 python3 meep_check.py    # ~30 s: out/meep_check.json
 python3 shielding.py                                  # again, to fold the checks into shielding.json
-nice -n 10 python3 interference.py                    # out/interference.json, out/placement.json
+python3 interference.py                               # ~5 s: out/interference.json, out/placement.json
 OMP_NUM_THREADS=2 nice -n 10 python3 capacitance2d.py # ~1.5 min: out/capacitance2d.json
+python3 neighbors.py                                  # out/neighbors.json
+python3 summary.py                                    # out/summary.json
 python3 plots.py                                      # img/*.png and img/video/*.png
-python3 tables.py                                     # out/tables.md, and the tables below
+python3 tables.py                                     # out/tables.md and the tables below
 ```
 
-`interference.py` reads the routed board's loop areas whenever `../../kicad/scan-controller.kicad_pcb` exists. If
-the board file is missing, it falls back to the pre-layout estimates.
+`interference.py` and `neighbors.py` read the routed board's nets whenever `../../kicad/scan-controller.kicad_pcb`
+exists; without it, `interference.py` falls back to the pre-layout estimates.
 
 ## Files
 
@@ -274,11 +301,13 @@ the board file is missing, it falls back to the pre-layout estimates.
 |---|---|
 | `geometry.py` → `out/ft1_layout.json` | FT-1's cable routes, constants and part boxes from the CAD |
 | `interference.py` → `out/interference.json`, `out/placement.json` | magnetic near field, pickup on board nets and cables, ranking, routing and grounding rules |
-| `capacitance2d.py` → `out/capacitance2d.json` | 2D electrostatics and transient common mode |
-| `shielding.py` → `out/shielding.json`, `out/shielding_sweep.json` | shielding effectiveness of the enclosure options |
+| `capacitance2d.py` → `out/capacitance2d.json` | 2D electrostatics and the lumped transient circuit |
+| `neighbors.py` → `out/neighbors.json` | electric coupling from each real neighbor at P3, on the board nets and along the real cable routes |
+| `shielding.py` → `out/shielding.json`, `out/shielding_sweep.json` | shielding of the enclosure options |
 | `getdp_check.py` → `out/getdp_check.json` | FEM check of the magnetic shielding formula |
-| `meep_check.py` → `out/meep_check.json` | FDTD check of the plane-wave shielding of the prints |
-| `plots.py` → `img/`, `img/video/` | the four figures, two variants each |
+| `meep_check.py` → `out/meep_check.json` | FDTD check of the prints' plane-wave shielding |
+| `summary.py` → `out/summary.json` | the headline numbers |
+| `plots.py` → `img/`, `img/video/` | five figures, two variants each |
 | `tables.py` → `out/tables.md` | the tables below |
 
 ## Sources
@@ -289,6 +318,7 @@ the board file is missing, it falls back to the pre-layout estimates.
 - Black Magic 3D graphene PLA: 0.6 Ω·cm (company figure in press coverage; the launch sheet says 1 Ω·cm).
 - Multi3D Electrifi: 0.006 Ω·cm (retailer spec sheet); 0.001-0.1 Ω·cm depending on print settings (Filament2Print).
 - 3DXTech 3DXSTAT ESD-safe PETG: 10⁷-10⁹ Ω surface resistance (vendor).
+- Texas Instruments UCC27517 and Nexperia 74LVC1G14 / 74LVC1G123 data sheets (input thresholds).
 - H. Kaden, *Wirbelströme und Schirmung in der Nachrichtentechnik*, Springer, 1959.
 - S. A. Schelkunoff, "The impedance concept and its application to problems of reflection, refraction, shielding and
   power absorption," *Bell System Technical Journal* 17, 17-48 (1938),
@@ -311,20 +341,24 @@ Regenerated by `tables.py` from `out/*.json`.
 
 |  | position | B 60-180 Hz, µT | B 1-20 kHz edges, µT | B ≥ 20 kHz, µT | worst board margin, dB (no enclosure) | XY2-100 pair margin, dB | XY2-100 CM margin, dB | laser AOUT pickup | XY2-100 cable, m | laser cable, m |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P1 | in the cabinet, rail B's free right end (beside the Pi node) | 31 | 7.8 | 0.87 | 72.6 (0-10 V output) | 79.7 | 62.7 | 101 uV | 2.44 | 1.7 |
-| P2 | in the cabinet, back panel low right (by the mains terminals, rail D) | 7.7 | 24 | 0.25 | 74.7 (0-10 V output) | 81.4 | 64.4 | 53.1 uV | 2.26 | 1.53 |
-| P3 | on the bench where the PC tower stood (under the cabinet, outside it) | 0.24 | 0.93 | 0.0053 | 104.6 (0-10 V output) | 83.2 | 66.1 | 16.9 uV | 2.42 | 1.35 |
-| P4 | on the gantry's back cross-beam, by the scan head (shortest DB-25) | 0.15 | 0.3 | 0.0069 | 109.6 (0-10 V output) | 114.3 | 97.2 | 15.8 uV | 0.43 | 0.83 |
+| P1 | in the cabinet, rail B's free right end (beside the Pi node) | 31 | 7.9 | 0.87 | 68.2 (Permit one-shot RC nodes) | 69.4 | 52.3 | 325 uV | 2.44 | 1.7 |
+| P2 | in the cabinet, back panel low right (by the mains terminals, rail D) | 7.7 | 24 | 0.26 | 70.1 (Permit one-shot RC nodes) | 78.7 | 61.6 | 75.9 uV | 2.26 | 1.53 |
+| P3 | on the bench where the PC tower stood (under the cabinet, outside it) | 0.24 | 1.8 | 0.035 | 88.3 (Permit one-shot RC nodes) | 79.8 | 62.7 | 28.5 uV | 2.42 | 1.35 |
+| P4 | on the gantry's back cross-beam, by the scan head (shortest DB-25) | 0.15 | 0.34 | 0.0088 | 102.9 (Permit one-shot RC nodes) | 113.8 | 96.7 | 16.6 uV | 0.43 | 0.83 |
 
 #### Board nets (loop areas from the routed board, model)
 
 | net | loop, mm2 | threshold, V | threshold basis | margin at P1, dB (no box) | margin at P3, dB (no box) | margin at P3, dB (in the 1590D) |
 |---|---|---|---|---|---|---|
-| RS-422 pair on the board (driver to DB-25) | 7.79 | 0.2 | RS-422 receiver threshold +-200 mV (TIA/EIA-422) | 94.1 | 126.1 | 149.1 |
-| 0-10 V output (op-amp to J3) | 46.16 | 0.1 | 0.1 V = 1 % of the 0-10 V command (the laser reads 1-10 V as 10-100 %, spec.md) | 72.6 | 104.6 | 127.6 |
-| Gate output (UCC27517 to J3) | 20.24 | 2.5 | the laser's gate is a 5-24 V CMOS input (spec.md); ~2.5 V threshold assumed (estimate) | 107.7 | 139.8 | 162.7 |
-| Watchdog RC timing nodes (74LVC1G123: U10 frame, U12 firmware) | 2.26 | 0.013 | a 1 % shift of the trip time: ~13 mV on the RC ramp (tw 30 us and 5 ms, spec.md section 3; estimate) | 81.1 | 113.1 | 136.1 |
-| Heartbeat line WD_HB (Pico to U12's B input) | 21.0 | 0.4 | Schmitt-input hysteresis, ~0.4 V at 3.3 V (estimate) | 91.5 | 123.5 | 146.5 |
+| RS-422 pair on the board (driver to DB-25) | 7.69 | 0.2 | RS-422 receiver threshold +-200 mV (TIA/EIA-422) | 94.2 | 114.3 | 141.7 |
+| 0-10 V output (op-amp to J3) | 46.16 | 0.1 | 0.1 V = 1 % of the 0-10 V command (the laser reads 1-10 V as 10-100 %, spec.md) | 72.6 | 92.7 | 120.1 |
+| Gate, laser side (6N137 out NGATE, UCC27517 out, GATE_OUT to J3) | 17.32 | 1.0 | the UCC27517's input thresholds (1.0-2.4 V, data sheet) against the 6N137's 0.4 V low level; the laser's own gate input is 5-24 V CMOS (spec.md); 1.0 V used (estimate) | 101.1 | 121.2 | 148.6 |
+| Gate, logic side (GATE_REQ, GATE_DRV, GATE_FINAL) | 34.56 | 0.4 | LVC logic at 3.3 V: 0.8 V input-low limit less a 0.4 V output-low level (data sheet; estimate) | 87.1 | 107.3 | 134.6 |
+| XY2-100 clock, single-ended legs (XY_CLK Pico to U31, H_CLK U31 to U33) | 42.74 | 0.4 | as the logic-side gate: 0.4 V (data sheet; estimate) | 85.3 | 105.4 | 132.8 |
+| Watchdog RC timing nodes (74LVC1G123: U10 frame, U12 firmware) | 2.26 | 0.013 | a 1 % shift of the trip time: ~13 mV on the RC ramp (tw 30 us and 5 ms, spec.md section 3; estimate) | 81.1 | 101.2 | 128.6 |
+| Heartbeat line WD_HB (Pico to U12's B input) | 21.15 | 0.4 | Schmitt-input hysteresis, ~0.4 V at 3.3 V (estimate) | 91.4 | 111.5 | 138.9 |
+| Permit one-shot RC nodes (U51 host 250 ms, U52 dwell 100 ms) | 10.0 | 0.013 | as the watchdog nodes: ~13 mV, a 1 % shift of the trip time (estimate) | 68.2 | 88.3 | 115.7 |
+| Dwell-fault filter node FAULT_F (R62 1 k, C63 1 nF) | 3.53 | 1.0 | the 74LVC1G14's lowest positive-going threshold, ~1 V at 3.3 V (data sheet; estimate); a false fault only clears the permit latch (fail-safe) | 114.9 | 135.0 | 162.4 |
 
 #### Sources (estimates unless the basis says otherwise)
 
@@ -333,9 +367,12 @@ Regenerated by `tables.py` from `out/*.json`.
 | Cabinet mains wiring, gland up the ducts to Q1 (inside) | pair | 60 Hz 60 Hz, 21.496 A; 180 Hz (rectifier harmonics) 180 Hz, 10.748 A | 15.2 A, circuit B's peak load (control README), taken as rms; 3rd harmonic 50 % (estimate: the HDR-150s have no PFC); internal route estimated (not drawn in the CAD) |
 | Cabinet mains cord, gland to the outlet (outside) | pair | 60 Hz 60 Hz, 21.496 A; 180 Hz (rectifier harmonics) 180 Hz, 10.748 A | as above; SJOOW 14 AWG cord, conductors ~4 mm apart (estimate) |
 | Heater 24 V DC loop in the cabinet (HRP-600-24, K1/K2, SSRs) | pair | SSR edges (~100 us) 3200 Hz, 16.7 A; HRP-600 output ripple 100000 Hz, 0.05 A | 16.7 A, the T3 bed's 8 cartridges at 24 V (control README); SSR switching time ~100 us and ripple 0.1 A p-p (estimates) |
-| Heater harness to the bed (2 runs, sleeved pairs) | pair | SSR edges (~100 us) 3200 Hz, 8.35 A; HRP-600 output ripple 100000 Hz, 0.025 A | 16.7 A split over the two runs (estimate); pairs not twisted, 5 mm apart in the sleeve (estimate) |
+| Heater cables: the bed harness and the well-block cable (H2), as the CAD routes them | pair | SSR edges (~100 us) 3200 Hz, 16.7 A; HRP-600 output ripple 100000 Hz, 0.05 A | the full 16.7 A on each cable (bound: the CAD doesn't say which zone draws what); pairs not twisted, 5 mm apart in the sleeve (estimate) |
 | +-15 V cable to the scan head (galvo current) | pair | galvo current steps (~100 us) 3200 Hz, 6 A | +-(15 + 1.5) V at up to 6 A peak (hurrySCAN 20/30 data sheet, ft_electrical.py); 100 us rise (estimate) |
 | Zaber 48 V cord (stepper chopping ripple) | pair | chopper ripple 30000 Hz, 0.5 A | PS14S-48V37; 1 A p-p ripple at ~30 kHz on the supply cord (estimate; the drives are inside the stages) |
+| Interlock-station cable (K1's 24 V coil through the E-stop's NC contact) | pair | K1 coil interrupted by the E-stop (~1 us arc) 160000 Hz, 0.25 A | K1's coil 24 VDC ~6 W, 0.25 A (ft_electrical.py, WEG CWBS12 est.); the contact breaks it in ~1 us if the coil has no suppressor (estimate) |
+| Stack-light cable (relay-switched 24 V lamps and buzzer) | pair | relay contact edge (~1 us) 160000 Hz, 0.3 A | three LED lamps and a buzzer at 24 V, ~0.3 A together (estimate); relay edge ~1 us (estimate) |
+| Zaber PS14S-48V37 AC cord | pair | 60 Hz 60 Hz, 2.12132 A; 180 Hz (rectifier harmonics) 180 Hz, 1.06066 A | ~150 W supply at 120 V: 1.5 A rms (estimate); 3rd harmonic 50 % (estimate) |
 | Laser mains cord (240 V, 10 A label) | pair | 60 Hz 60 Hz, 14.1421 A; 180 Hz (rectifier harmonics) 180 Hz, 7.07107 A | IPG label 200-240 V 10 A (control README); cord route estimated |
 | Chiller mains cord (17.4 A max) | pair | 60 Hz 60 Hz, 24.6073 A; 180 Hz (rectifier harmonics) 180 Hz, 4.92146 A | TEYU CW-6000DN on circuit C, 17.4 A max (control README); position assumed (the CAD has no chiller; its hoses end in front of the bench's right end) |
 | HRP-600-24 heater supply (stray field) | dipole | switching 100000 Hz, 0.005 A m2 | dipole sized for ~1 uT at 0.1 m at 100 kHz (estimate) |
@@ -348,43 +385,105 @@ Regenerated by `tables.py` from `out/*.json`.
 | Chiller compressor and fan (assumed position) | dipole | 60 Hz 60 Hz, 0.05 A m2 | 0.05 A m^2 (estimate); position assumed |
 | Scan head's galvo motors and drivers | dipole | galvo steps 3200 Hz, 0.005 A m2 | estimate |
 
+#### At P3: worst induced noise against each threshold (magnetic simulated, electric model)
+
+Board nets: no box, then in the 1590D as built. The DB-25 cable: unshielded, then braided with 360-degree bonds.
+
+| victim | threshold, V | magnetic, no box / unshielded | magnetic, in box / braid | electric, no box / unshielded | electric, in box / braid | worst margin, dB (without / with) | worst sources (magnetic; electric) |
+|---|---|---|---|---|---|---|---|
+| RS-422 pair on the board (driver to DB-25) | 0.2 | 0.386 uV | 0.0165 uV | 151 uV | 13.8 uV | 62.4 / 83.2 | heater_harness; mains_cab |
+| 0-10 V output (op-amp to J3) | 0.1 | 2.32 uV | 0.0989 uV | 27.8 mV | 2.54 mV | 11.1 / 31.9 | heater_harness; mains_cab |
+| Gate, laser side (6N137 out NGATE, UCC27517 out, GATE_OUT to J3) | 1.0 | 0.87 uV | 0.0371 uV | 9.89 mV | 904 uV | 40.1 / 60.9 | heater_harness; mains_cab |
+| Gate, logic side (GATE_REQ, GATE_DRV, GATE_FINAL) | 0.4 | 1.74 uV | 0.0741 uV | 5.07 mV | 464 uV | 37.9 / 58.7 | heater_harness; mains_cab |
+| XY2-100 clock, single-ended legs (XY_CLK Pico to U31, H_CLK U31 to U33) | 0.4 | 2.15 uV | 0.0916 uV | 303 uV | 27.7 uV | 62.4 / 83.2 | heater_harness; mains_cab |
+| Watchdog RC timing nodes (74LVC1G123: U10 frame, U12 firmware) | 0.013 | 0.114 uV | 0.00484 uV | 78.5 uV | 7.18 uV | 44.4 / 65.2 | heater_harness; mains_cab |
+| Heartbeat line WD_HB (Pico to U12's B input) | 0.4 | 1.06 uV | 0.0453 uV | 7.34 mV | 671 uV | 34.7 / 55.5 | heater_harness; mains_cab |
+| Permit one-shot RC nodes (U51 host 250 ms, U52 dwell 100 ms) | 0.013 | 0.502 uV | 0.0214 uV | 0.252 uV | 0.0231 uV | 88.3 / 115.0 | heater_harness; mains_cab |
+| Dwell-fault filter node FAULT_F (R62 1 k, C63 1 nF) | 1.0 | 0.177 uV | 0.00756 uV | 122 uV | 11.2 uV | 78.3 / 99.0 | heater_harness; mains_cab |
+| DB-25 cable at the head, differential | 0.2 | 20.5 uV | 10.3 uV | 915 uV to 2.74 V | 486 uV | -22.7 / 52.3 | pm15; mains_cab |
+| DB-25 cable at the head, common mode | 7.0 | 5.12 mV | 2.58 mV | 45.7 mV to 137 V | 24.3 mV | -25.8 / 49.2 | pm15; mains_cab |
+
+#### Neighbors at P3: distances from FT-1's CAD (axis to axis)
+
+| cable | route | length, m | to the box, mm | to the XY2-100 cable, mm | XY2-100 run within 100 mm, m | to the laser cable, mm | laser run within 100 mm, m |
+|---|---|---|---|---|---|---|---|
+| xy2 | CAD | 2.27 | 113.0 | 0.0 | 2.4 | 25.0 | 0.38 |
+| pm15 | CAD | 1.93 | 271.0 | 15.0 | 1.58 | 235.0 | 0.0 |
+| hose #2 | CAD | 1.61 | 395.0 | 105.0 | 0.0 | 546.0 | 0.0 |
+| hose #3 | CAD | 1.57 | 398.0 | 105.0 | 0.0 | 550.0 | 0.0 |
+| hose #4 | CAD | 1.63 | 402.0 | 94.0 | 0.01 | 555.0 | 0.0 |
+| laser | CAD | 1.19 | 108.0 | 25.0 | 0.33 | 0.0 | 1.32 |
+| mains_pc | CAD | 0.4 | 98.0 | 41.0 | 0.29 | 28.0 | 0.38 |
+| mains_cab | CAD | 0.7 | 288.0 | 52.0 | 0.12 | 134.0 | 0.0 |
+| eth | CAD | 0.25 | 147.0 | 79.0 | 0.19 | 63.0 | 0.15 |
+| station | CAD | 1.38 | 94.0 | 153.0 | 0.0 | 152.0 | 0.0 |
+| stack | CAD | 1.1 | 125.0 | 56.0 | 0.96 | 76.0 | 0.12 |
+| interlock | CAD | 1.24 | 184.0 | 80.0 | 0.12 | 20.0 | 0.24 |
+| heater #12 | CAD | 1.34 | 103.0 | 75.0 | 0.26 | 114.0 | 0.0 |
+| heater #13 | CAD | 0.73 | 268.0 | 15.0 | 0.26 | 179.0 | 0.0 |
+| fan | CAD | 0.63 | 269.0 | 25.0 | 0.27 | 182.0 | 0.0 |
+| zaber48 | CAD | 1.23 | 493.0 | 405.0 | 0.0 | 122.0 | 0.0 |
+| zaber_ac | CAD | 0.24 | 908.0 | 833.0 | 0.0 | 619.0 | 0.0 |
+| tc_ext #17 | CAD | 0.46 | 318.0 | 215.0 | 0.0 | 397.0 | 0.0 |
+| tc_ext #18 | CAD | 0.46 | 312.0 | 190.0 | 0.0 | 383.0 | 0.0 |
+| mains_inside | estimate | 1.26 | 371.0 | 110.0 | 0.0 | 252.0 | 0.0 |
+| heater_inside | estimate | 0.89 | 371.0 | 133.0 | 0.0 | 274.0 | 0.0 |
+| laser_mains | estimate | 0.26 | 1099.0 | 867.0 | 0.0 | 382.0 | 0.0 |
+| chiller_cord | estimate | 0.58 | 695.0 | 835.0 | 0.0 | 835.0 | 0.0 |
+
+#### Electric coupling from each neighbor at P3 (model; transients are estimates)
+
+| aggressor | transient | to the box, mm | E at the box, V/m | gap to the XY2-100 cable, mm | C to the cable, pF | XY2-100 CM, no braid | braid, pigtail | braid, 360 degrees | transient basis |
+|---|---|---|---|---|---|---|---|---|---|
+| Cabinet mains cord (CAD) | 2000 V / 5 ns | 288.0 | 1399.1 | 45.3 | 0.1101 | 45.7 mV to 137 V | 491 mV | 24.3 mV | IEC 61000-4-4 level 3 EFT burst, 2 kV / 5 ns, as the bound for contact arcs elsewhere on the circuit (test level, not a measurement) |
+| Interlock-station cable (CAD): K1's coil through the E-stop | 500 V / 50 ns | 94.0 | 1072.0 | 145.2 | 0.0031 | 323 uV to 445 mV | 35.7 uV | 2.79 uV | K1's 24 VDC coil broken by the E-stop's contact with no suppressor: a showering arc, ~500 V / 50 ns (estimate) |
+| Stack-light cable (CAD) | 24 V / 20 ns | 125.0 | 38.8 | 48.3 | 0.6634 | 3.3 mV to 958 mV | 2.24 mV | 133 uV | relay contact closing on the 24 V lamps: 24 V / 20 ns (estimate) |
+| Laser interlock cable (CAD): the G9SE's outputs | 24 V / 20 ns | 184.0 | 26.3 | 72.0 | 0.0897 | 447 uV to 382 mV | 303 uV | 17.9 uV | safety-relay contact edge, 24 V / 20 ns (estimate; it switches rarely) |
+| Bed heater harness (CAD) | 24 V / 10000 ns | 103.0 | 47.0 | 67.0 | 0.101 | 272 uV to 464 mV | 0.0107 uV | 0.00937 uV | the D1D20 DC SSR switching 24 V in ~10 us (estimate) |
+| Well-block heater cable, H2 (CAD) | 24 V / 10000 ns | 268.0 | 18.0 | 7.0 | 0.6135 | 1.66 mV to 8.7 V | 0.0698 uV | 0.0614 uV | as the bed harness |
+| Zaber 48 V cord (CAD) | 1 V / 1000 ns | 493.0 | 0.4 | 397.5 | 0.0 | 3.09e-05 uV to 0.0409 uV | 1.47e-08 uV | 6.42e-09 uV | DC; the stepper drives are inside the stages, so the cord carries only ~1 V of ripple edges (estimate) |
+| +-15 V head cable (CAD) | 0.5 V / 1000 ns | 271.0 | 0.4 | 7.0 | 9.1734 | 890 uV to 181 mV | 0.472 uV | 0.206 uV | DC from the HDR-150-15s; ~0.5 V of load steps when the galvos accelerate (estimate) |
+| Zaber AC cord (CAD) | 2000 V / 5 ns | 908.0 | 444.1 | 825.6 | 0.0 | 3.35e-09 uV to 5.6e-06 uV | 3.51e-08 uV | 1.73e-09 uV | EFT bound as the cabinet's cord |
+| Laser mains cord (route estimated) | 2000 V / 5 ns | 1099.0 | 366.8 | 859.1 | 0.0 | 1.12e-09 uV to 1.48e-06 uV | 1.17e-08 uV | 5.79e-10 uV | EFT bound as the cabinet's cord |
+| Chiller mains cord (position estimated) | 2000 V / 5 ns | 695.0 | 579.7 | 828.9 | 0.0 | 7.6e-10 uV to 4.91e-06 uV | 7.95e-09 uV | 3.93e-10 uV | EFT bound; the compressor's own relay is the likeliest real source |
+
 #### Shielding effectiveness, magnetic near field, dB (model, openings included)
 
 | option | 60 Hz | 1 kHz | 20 kHz | 100 kHz | 2 MHz | 6 MHz | 30 MHz | 100 MHz | 300 MHz |
 |---|---|---|---|---|---|---|---|---|---|
-| 1a. Die-cast aluminum box (Hammond 1590), lid gasketed, grounded | 0.2 | 13.7 | 31.8 | 34.4 | 34.4 | 34.1 | 32 | 23.9 | 14.3 |
-| 1a'. Same box, lid on its 4 screws only | 0.2 | 13.7 | 31.8 | 34.4 | 33.5 | 31.7 | 24.9 | 15.4 | 5.8 |
+| 1a. Hammond 1590D die-cast Al + Al hood, EMC glands, conductive lid gasket (option) | 0.2 | 13.7 | 31.8 | 34.4 | 34.4 | 34.1 | 32 | 23.9 | 14.3 |
+| 1a'. Hammond 1590D + hood as built, lid on its 6 screws | 0.2 | 13.7 | 31.8 | 34.4 | 33.8 | 32.5 | 26.9 | 17.7 | 8.1 |
 | 1b. Steel DIN-rail enclosure, 1 mm, grounded | 8.9 | 16.3 | 34.5 | 34.6 | 34.4 | 34.1 | 32 | 23.9 | 14.3 |
 | 2. Plastic DIN housing + tin-plated steel can over the board | 4.9 | 5.1 | 20.6 | 44.7 | 50 | 42.2 | 28.2 | 17.7 | 8.2 |
 | 3a. Conductive PLA print (Proto-pasta), 3 mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 3b. Graphene PLA print, 3 mm | 0 | 0 | 0 | 0 | 0 | 1 | 8.2 | 11.2 | 5.3 |
-| 3c. Electrifi print, 3 mm | 0 | 0 | 0 | 2.6 | 22.8 | 27.9 | 24.8 | 15.4 | 5.8 |
+| 3b. Graphene PLA print, 3 mm | 0 | 0 | 0 | 0 | 0 | 1 | 8.5 | 12.6 | 7.4 |
+| 3c. Electrifi print, 3 mm | 0 | 0 | 0 | 2.6 | 22.9 | 28.5 | 26.8 | 17.7 | 8.1 |
 | 3d. ESD-safe PETG print, 3 mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 #### Shielding effectiveness, electric near field, 0.1 m, dB (model, openings included)
 
 | option | 60 Hz | 1 kHz | 20 kHz | 100 kHz | 2 MHz | 6 MHz | 30 MHz | 100 MHz | 300 MHz |
 |---|---|---|---|---|---|---|---|---|---|
-| 1a. Die-cast aluminum box (Hammond 1590), lid gasketed, grounded | 148.3 | 123.9 | 97.9 | 83.9 | 57.9 | 48.3 | 34.3 | 23.9 | 14.3 |
-| 1a'. Same box, lid on its 4 screws only | 139.8 | 115.4 | 89.3 | 75.4 | 49.3 | 39.8 | 25.8 | 15.4 | 5.8 |
+| 1a. Hammond 1590D die-cast Al + Al hood, EMC glands, conductive lid gasket (option) | 148.3 | 123.9 | 97.9 | 83.9 | 57.9 | 48.3 | 34.3 | 23.9 | 14.3 |
+| 1a'. Hammond 1590D + hood as built, lid on its 6 screws | 142.1 | 117.7 | 91.7 | 77.7 | 51.7 | 42.1 | 28.1 | 17.7 | 8.1 |
 | 1b. Steel DIN-rail enclosure, 1 mm, grounded | 148.3 | 123.9 | 97.9 | 83.9 | 57.9 | 48.3 | 34.3 | 23.9 | 14.3 |
 | 2. Plastic DIN housing + tin-plated steel can over the board | 142.2 | 117.7 | 91.7 | 77.7 | 51.7 | 42.2 | 28.2 | 17.7 | 8.2 |
-| 3a. Conductive PLA print (Proto-pasta), 3 mm | 135.4 | 111 | 85 | 71 | 45 | 35.5 | 21.6 | 11.3 | 2.4 |
-| 3b. Graphene PLA print, 3 mm | 139.7 | 115.2 | 89.2 | 75.2 | 49.2 | 39.7 | 25.7 | 15.2 | 5.7 |
-| 3c. Electrifi print, 3 mm | 139.8 | 115.4 | 89.3 | 75.4 | 49.3 | 39.8 | 25.8 | 15.4 | 5.8 |
+| 3a. Conductive PLA print (Proto-pasta), 3 mm | 136.8 | 112.3 | 86.3 | 72.3 | 46.3 | 36.8 | 22.9 | 12.7 | 3.8 |
+| 3b. Graphene PLA print, 3 mm | 142 | 117.5 | 91.5 | 77.5 | 51.5 | 42 | 28 | 17.5 | 8 |
+| 3c. Electrifi print, 3 mm | 142.1 | 117.7 | 91.7 | 77.7 | 51.7 | 42.1 | 28.1 | 17.7 | 8.1 |
 | 3d. ESD-safe PETG print, 3 mm | 24.1 | 5.6 | 0.4 | 0.1 | 0 | 0 | 0 | 0 | 0 |
 
 #### Shielding effectiveness, plane wave, dB (model, openings included)
 
 | option | 60 Hz | 1 kHz | 20 kHz | 100 kHz | 2 MHz | 6 MHz | 30 MHz | 100 MHz | 300 MHz |
 |---|---|---|---|---|---|---|---|---|---|
-| 1a. Die-cast aluminum box (Hammond 1590), lid gasketed, grounded | 132.8 | 121.6 | 97.8 | 83.9 | 57.9 | 48.3 | 34.3 | 23.9 | 14.3 |
-| 1a'. Same box, lid on its 4 screws only | 130.7 | 114.4 | 89.3 | 75.4 | 49.3 | 39.8 | 25.8 | 15.4 | 5.8 |
+| 1a. Hammond 1590D die-cast Al + Al hood, EMC glands, conductive lid gasket (option) | 132.8 | 121.6 | 97.8 | 83.9 | 57.9 | 48.3 | 34.3 | 23.9 | 14.3 |
+| 1a'. Hammond 1590D + hood as built, lid on its 6 screws | 131.4 | 116.5 | 91.6 | 77.7 | 51.7 | 42.1 | 28.1 | 17.7 | 8.1 |
 | 1b. Steel DIN-rail enclosure, 1 mm, grounded | 120.7 | 118 | 97.9 | 83.9 | 57.9 | 48.3 | 34.3 | 23.9 | 14.3 |
 | 2. Plastic DIN housing + tin-plated steel can over the board | 108.8 | 106.3 | 91 | 77.7 | 51.7 | 42.2 | 28.2 | 17.7 | 8.2 |
-| 3a. Conductive PLA print (Proto-pasta), 3 mm | 9.2 | 9.2 | 9.2 | 9.2 | 9.1 | 8.9 | 8 | 5.7 | 1.3 |
-| 3b. Graphene PLA print, 3 mm | 39.6 | 39.6 | 39.5 | 39.4 | 37.1 | 33.7 | 24.2 | 14.8 | 5.7 |
-| 3c. Electrifi print, 3 mm | 79.5 | 79.3 | 77.1 | 71.2 | 49.1 | 39.7 | 25.8 | 15.4 | 5.8 |
+| 3a. Conductive PLA print (Proto-pasta), 3 mm | 9.2 | 9.2 | 9.2 | 9.2 | 9.1 | 9 | 8.3 | 6.4 | 2.6 |
+| 3b. Graphene PLA print, 3 mm | 39.6 | 39.6 | 39.5 | 39.5 | 37.6 | 34.7 | 26.1 | 17 | 7.9 |
+| 3c. Electrifi print, 3 mm | 79.5 | 79.4 | 77.6 | 72.5 | 51.3 | 42 | 28.1 | 17.7 | 8.1 |
 | 3d. ESD-safe PETG print, 3 mm | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 #### Wall materials (published resistivity; SE is the wall alone, model)

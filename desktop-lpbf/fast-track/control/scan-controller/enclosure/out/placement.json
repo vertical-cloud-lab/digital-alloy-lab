@@ -258,6 +258,195 @@
     418.9,
     504.8
    ],
+   "tested": {
+    "ft1_parts": 599,
+    "parts_within_60mm_of_the_envelope": 51,
+    "parts_tested_by_boolean": 17,
+    "boolean_operations": 74,
+    "bbox_overlap_no_solid_overlap": [
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     }
+    ],
+    "unreadable": []
+   },
    "label": "P1: in the cabinet, rail B's free right end (beside the Pi node)",
    "rank": 2,
    "placed": true,
@@ -408,6 +597,310 @@
     343.8,
     -186.2
    ],
+   "tested": {
+    "ft1_parts": 599,
+    "parts_within_60mm_of_the_envelope": 34,
+    "parts_tested_by_boolean": 16,
+    "boolean_operations": 76,
+    "bbox_overlap_no_solid_overlap": [
+     {
+      "part": "Cabinet stand: two 30 mm T-slot uprights",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand: two 30 mm T-slot uprights",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet table (#408): two 30 mm T-slot front legs",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet table (#408): two 30 mm T-slot front legs",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet table (#408): two 30 mm T-slot front legs",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet table (#408): two 30 mm T-slot front legs",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+      "against": "hood",
+      "mm3": 0.0
+     }
+    ],
+    "unreadable": []
+   },
    "label": "P3: on the bench where the PC tower stood (under the cabinet, outside it)",
    "rank": 1,
    "placed": true,
@@ -497,6 +990,95 @@
     279.4,
     529.8
    ],
+   "tested": {
+    "ft1_parts": 599,
+    "parts_within_60mm_of_the_envelope": 18,
+    "parts_tested_by_boolean": 8,
+    "boolean_operations": 28,
+    "bbox_overlap_no_solid_overlap": [
+     {
+      "part": "Gantry uprights",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Gantry uprights",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "Gantry braces: a diagonal per side, two knee braces at the back",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "Process fiber",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "Process fiber",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "box",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "hood",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "glands",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "ground stud and lug",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "DB-25 plug + metal backshell (55 x 17 x 60, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "USB plug (11 x 8 x 25, est.)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "DB-25 pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "gland pull zones (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "USB pull zone (30 mm)",
+      "mm3": 0.0
+     },
+     {
+      "part": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+      "against": "XY2-100 cable bend (r 64 = 7.5 x 8.5 mm OD)",
+      "mm3": 0.0
+     }
+    ],
+    "unreadable": []
+   },
    "label": "P4: on the gantry's back cross-beam, by the scan head (shortest DB-25)",
    "rank": 3,
    "placed": true,

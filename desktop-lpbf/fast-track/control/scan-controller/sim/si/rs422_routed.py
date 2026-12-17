@@ -26,6 +26,14 @@ REFS = {"F.Cu": {"In1.Cu": FULL},
         "B.Cu": {"In2.Cu": FULL, "In1.Cu": FULL}}
 REFS_NO_POUR = {"In2.Cu": {"In1.Cu": FULL}, "B.Cu": {"In1.Cu": FULL}}   # if the adjacent pour is cut away there
 EDGES_NS = {"SP3485 driver, fastest (data sheet, 10-90 %)": 5.0, "SP3485 driver, slowest (data sheet)": 20.0}
+POUR_CLEAR = 0.3                           # mm, the ground pours' clearance (every pour zone on the board: 0.3 mm)
+
+
+def with_coplanar(layer, planes):
+    """The same reference planes plus the trace's own layer's ground pour, 0.3 mm from each edge of a lone trace."""
+    q = dict(planes)
+    q[layer] = [(-1e9, -W / 2 - POUR_CLEAR), (W / 2 + POUR_CLEAR, 1e9)]
+    return q
 
 
 def single(layer, planes):
@@ -47,10 +55,11 @@ def main():
     layers = sorted({lay for p in pairs.values() for leg in p["legs"].values() for lay in leg if lay != "total"})
     z = {lay: single(lay, REFS[lay]) for lay in layers}
     z_np = {lay: single(lay, REFS_NO_POUR[lay]) for lay in layers if lay in REFS_NO_POUR}
+    z_cp = {lay: single(lay, with_coplanar(lay, REFS[lay])) for lay in layers}
     for lay in layers:
         print(f"{lay:7s} w {W}: Z0 {z[lay]['Z0']:5.1f} ohm, eps_eff {z[lay]['eps_eff']:.2f}, "
-              f"{z[lay]['tpd_ps_per_mm']:.2f} ps/mm" + (f"; without the adjacent pour {z_np[lay]['Z0']:5.1f} ohm"
-                                                         if lay in z_np else ""))
+              f"{z[lay]['tpd_ps_per_mm']:.2f} ps/mm; with the same layer's pour 0.3 mm away {z_cp[lay]['Z0']:5.1f} ohm"
+              + (f"; without the adjacent pour {z_np[lay]['Z0']:5.1f} ohm" if lay in z_np else ""))
     res = {}
     for name, p in pairs.items():
         a, b = name.split("/")
@@ -63,10 +72,13 @@ def main():
                                 Zodd=q["Zodd"], kC=q["kC"], kL=q["kL"])
         tot = {leg: p["legs"][leg]["total"] for leg in (a, b)}
         zs = [z[lay]["Z0"] for leg in (a, b) for lay in p["legs"][leg] if lay != "total"]
+        zs_cp = [z_cp[lay]["Z0"] for leg in (a, b) for lay in p["legs"][leg] if lay != "total"]
         td = max(delay.values())
         res[name] = dict(
             legs_mm={leg: {k: v for k, v in p["legs"][leg].items()} for leg in (a, b)},
             Z0_range_ohm=[min(zs), max(zs)], Zdiff_uncoupled_ohm=[2 * min(zs), 2 * max(zs)],
+            Z0_range_with_coplanar_pour_ohm=[min(zs_cp), max(zs_cp)],
+            Zdiff_uncoupled_with_coplanar_pour_ohm=[2 * min(zs_cp), 2 * max(zs_cp)],
             coupled_sections=coupled,
             coupled_share=sum(c["coupled_mm"] for c in p["P_to_N_on_same_layer"].values()) / max(tot.values()),
             delay_ps=delay, skew_ps=abs(delay[a] - delay[b]), one_way_delay_ps=td,
@@ -82,6 +94,7 @@ def main():
                width_mm=W, single_ended={k: dict(Z0=v["Z0"], eps_eff=v["eps_eff"], tpd_ps_per_mm=v["tpd_ps_per_mm"])
                                          for k, v in z.items()},
                single_ended_without_adjacent_pour={k: dict(Z0=v["Z0"], eps_eff=v["eps_eff"]) for k, v in z_np.items()},
+               single_ended_with_coplanar_pour_0p3mm={k: dict(Z0=v["Z0"], eps_eff=v["eps_eff"]) for k, v in z_cp.items()},
                critical_length_mm_on_In2=lcrit, pairs=res,
                xy2_100=dict(clock_MHz=2.0, note="one-way delays of 130-300 ps against 5-20 ns edges and a 250 ns "
                                                  "half-period: the board legs are lumped wires"))
