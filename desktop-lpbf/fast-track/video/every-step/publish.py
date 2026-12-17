@@ -236,8 +236,8 @@ here has been built yet; the schedule and arrivals are mock.
 Sections:"""
 
 CH_OUTRO = """
-Every beat of this chapter (on screen, narration, panel), timed in the full video ({start} after this video's \
-times): {blob}/ch{n}/STORYBOARD.md
+Every beat of this chapter (on screen, narration, panel), with its time in the full video (a time in this video \
+plus {start}): {blob}/ch{n}/STORYBOARD.md
 Sources, gaps and estimates: {blob}/ch{n}/README.md
 All eight chapter videos: {repo}/issues/496 · the full video: {repo}/issues/476"""
 
