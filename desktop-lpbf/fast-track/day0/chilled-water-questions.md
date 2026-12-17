@@ -44,7 +44,9 @@ it. Questions 8–12 shape the details.
    may the lab run the line from your valves? Is it a revision to R4939 or a new work order? How long would approval
    and the work take, and what would it cost?
 8. **Materials and codes.** Is PEX acceptable on a chilled-water branch, or must it be copper? Do you require a
-   backflow preventer or a particular check valve? What insulation do you require? Do you pressure-test our side?
+   backflow preventer or a particular check valve? What insulation do you require? Do you pressure-test our side,
+   or set the test we should run? We planned 5 bar for 30 min on the skid's building side, passing with no fall on
+   the gauge and no wet joint.
 9. **Water treatment.** What is in the building loop (glycol, an inhibitor)? Are there limits on what it may touch?
    Ours: 304 stainless and copper braze in the heat exchanger, lead-free brass valves, PEX or copper line. If you
    require 316, the same maker's 316 units are nickel-brazed.

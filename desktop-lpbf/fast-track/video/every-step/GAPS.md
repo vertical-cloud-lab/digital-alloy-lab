@@ -199,7 +199,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:06:27 | 5.0048 | Loop side 2: bypass, relief, gauges | Not checked: the bypass valve's range (it must reach down to 30 psi) |
 | 2:06:52 | 5.0050 | Loop side 4: the manifold and three branches | Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling |
 | 2:07:02 | 5.0051 | The trip string: water faults stop the laser | Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor |
-| 2:07:14 | 5.0052 | Leak check: pressure-test the skid | Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given |
+| 2:07:14 | 5.0052 | Leak check: pressure-test the skid | Open with Facilities: their test of the tie-in, and whether they set ours (question 8) |
 | 2:07:25 | 5.0053 | Fill, bleed and flush | Not designed: a bleed valve at the high points, and a vent on the closed tank |
 | 2:07:59 | 5.0056 | Staying above the dew point | Not in ftctl yet: the dew-point arming check (SHT45) |
 | 2:08:22 | 5.0058 | If the building water stops | Open with Facilities: plant shutdowns, notice and winter operation (question 5) |

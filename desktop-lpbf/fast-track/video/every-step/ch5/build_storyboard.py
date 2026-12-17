@@ -866,19 +866,20 @@ beat(S7, "The trip string: water faults stop the laser",
      "Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor")
 
 beat(S7, "Leak check: pressure-test the skid",
-     (('Pressure-test the skid with water at 5 bar for 30 minutes, the laser and head off the loop. But 5 '
-     'bar is above the relief setting, and no pass figure is given.')),
+     (('Pressure-test the skid with water in two parts, 30 minutes each. The building side goes to 5 bar. '
+     'The loop side, with the laser and head valved off, goes to 2.8 bar, so the relief stays shut. It passes '
+     'if the gauge holds and every joint stays dry.')),
      lst("Pressure test (cooling/README.md §2.7, step 1)", [
          L("Facilities tests its side of the tie-in", "their method", "gap"),
-         L("Laser and head off the loop; ends capped"),
-         L("Skid: water at 5 bar", "30 min", "source"),
+         L("Building side: water at 5 bar", "30 min", "source"),
+         L("Its lowest rating: the rotameter", "6.9 bar", "source"),
+         L("Loop side: laser and head valved off", "2.8 bar, 30 min", "source"),
          L("Relief opens at", f"{SEC['relief_set_bar']} bar", "estimate"),
          L("Laser's limit; head's limit", "3.5; 4 bar", "source"),
-         L("Exchanger's rating", "10 bar", "source"),
-         L("Pass: no leak, no gauge drop", "not stated", "gap")]),
+         L("Pass: no fall on the gauge, every joint dry", "each 30 min", "source")]),
      [F("Tool", "hand test pump and gauge", "estimate"),
-      F("Time", "30 min hold, 1 h in all", "estimate")],
-     "Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given", min_s=8)
+      F("Time", "2 × 30 min holds, 1.5 h in all", "estimate")],
+     "Open with Facilities: their test of the tie-in, and whether they set ours (question 8)", min_s=8)
 
 beat(S7, "Fill, bleed and flush",
      (('Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the bypass'
@@ -1142,7 +1143,7 @@ beat(S10, "Still open with Facilities, EHS and the LSO",
           ["LSO", "Class 1 in operation; sign wording; labels"],
           ["On site", "wall, slab, grade, doorway, atomizer position"],
           ["The design", "dew-point check; cooling relay; pump contactor; bleed"],
-          ["The design", "the 5 bar test vs the relief; laser lift plan"]],
+          ["The design", "laser lift plan"]],
          ["gap"] * 10), min_s=11)
 
 beat(S10, "Chapter 6 picks up from here",

@@ -2706,7 +2706,7 @@
    "id": "5.0052",
    "section": "Chilled water",
    "heading": "Leak check: pressure-test the skid",
-   "say": "Pressure-test the skid with water at 5 bar for 30 minutes, the laser and head off the loop. But 5 bar is above the relief setting, and no pass figure is given.",
+   "say": "Pressure-test the skid with water in two parts, 30 minutes each. The building side goes to 5 bar. The loop side, with the laser and head valved off, goes to 2.8 bar, so the relief stays shut. It passes if the gauge holds and every joint stays dry.",
    "visual": {
     "type": "list",
     "title": "Pressure test (cooling/README.md §2.7, step 1)",
@@ -2717,11 +2717,18 @@
       "tag": "gap"
      },
      {
-      "text": "Laser and head off the loop; ends capped"
+      "text": "Building side: water at 5 bar",
+      "value": "30 min",
+      "tag": "source"
      },
      {
-      "text": "Skid: water at 5 bar",
-      "value": "30 min",
+      "text": "Its lowest rating: the rotameter",
+      "value": "6.9 bar",
+      "tag": "source"
+     },
+     {
+      "text": "Loop side: laser and head valved off",
+      "value": "2.8 bar, 30 min",
       "tag": "source"
      },
      {
@@ -2735,14 +2742,9 @@
       "tag": "source"
      },
      {
-      "text": "Exchanger's rating",
-      "value": "10 bar",
+      "text": "Pass: no fall on the gauge, every joint dry",
+      "value": "each 30 min",
       "tag": "source"
-     },
-     {
-      "text": "Pass: no leak, no gauge drop",
-      "value": "not stated",
-      "tag": "gap"
      }
     ]
    },
@@ -2754,11 +2756,11 @@
     },
     {
      "k": "Time",
-     "v": "30 min hold, 1 h in all",
+     "v": "2 × 30 min holds, 1.5 h in all",
      "tag": "estimate"
     }
    ],
-   "gap": "Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given",
+   "gap": "Open with Facilities: their test of the tie-in, and whether they set ours (question 8)",
    "min_s": 8
   },
   {
@@ -3793,7 +3795,7 @@
      ],
      [
       "The design",
-      "the 5 bar test vs the relief; laser lift plan"
+      "laser lift plan"
      ]
     ],
     "tags": [

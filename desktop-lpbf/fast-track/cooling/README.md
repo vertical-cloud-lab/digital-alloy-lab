@@ -213,7 +213,16 @@ For an air-cooled laser, flow switch 1 is left out and its position jumpered at 
 
 ### 2.7 Commissioning
 
-1. Facilities makes the tie-in and pressure-tests their side. Pressure-test the skid with water at 5 bar for 30 min.
+1. Facilities makes the tie-in and pressure-tests their side. Pressure-test the skid with water in two parts, 30 min
+   each (issue 493: one 5 bar test of the whole skid would lift the loop's 3.1 bar relief):
+   - **The building side** (strainer to check valve, and the PEX run) at 5 bar, the top of the building's 4–5 bar
+     (the atomizer's sheet), unless Facilities sets its own test (question 8, open). Nothing on that side is rated
+     under 6.9 bar: the rotameter with its valve (100 psig, Dwyer), the heat exchanger and the solenoid 10 bar.
+   - **The loop side**, with the laser's and the head's ball valves shut, at 2.8 bar (40 psi): under the relief's
+     3.1 bar, so it stays shut, and under IPG's 3.5 bar and SCANLAB's 4 bar. Never test above 3.1 bar with the
+     laser or the head connected.
+   - **Pass:** no fall you can read on the 0–100 psi gauge over the 30 min, and dry paper at every joint. If it
+     falls, find the joint, remake it and start the 30 min again.
 2. Fill and run the loop on the bypass with the laser and head disconnected. Flush, and change the cartridge.
 3. Connect the loads. Set the needle valves for laser 4.5, head 5 and dump 2 L/min on the rotameters. Set the
    bypass for 2.0 bar at the laser.
