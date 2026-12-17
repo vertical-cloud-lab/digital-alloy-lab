@@ -40,7 +40,7 @@ because its letter would be general, but it is an easy ask and can introduce the
 ## Top targets per part
 
 <!-- BEGIN:top -->
-55 targets; 35 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit 80c27943 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+55 targets; 35 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -100,12 +100,13 @@ regional target, then the higher value.
   lab's existing partners are never named (CLAUDE.md). Titles from 2016-2019 sources may be out of date.
 - **No contact details**: no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Sources**: public pages read on 2026-12-17. `verified` means every fact was read on a source page; `partly
-  verified` means some rest on search summaries, for example where a page refused the runner.
-- **Volumes** are thread 1's estimates ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)):
-  each part's total and exact-part rows from its `market/part_volumes.csv` at commit `80c27943`, plus any figure
-  specific to the target. The file stays on thread 1's branch so the two PRs share no file; until it merges, rebuild
-  with `python market/build_loi_targets.py --volumes <their file> --volumes-ref <commit>`. In the letters the
-  volume is a note for the drafter; the signer states their own need.
+  verified` means some rest on search summaries or a page that could not be opened. Pages that refuse the runner
+  (af.mil, dla.mil, lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
+- **Volumes** are thread 1's estimates ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570),
+  PR #591): each part's total and exact-part rows from its `market/part_volumes.csv` at commit `d9b69bc6`, plus any
+  figure specific to the target. The file stays on thread 1's branch so the two PRs share no file; if it changes,
+  rebuild with `python market/build_loi_targets.py --volumes <their file> --volumes-ref <commit>`. In the letters
+  the volume is a note for the drafter; the signer states their own need.
 - **Qualification routes** name the main standards only, the same ones as thread 3's
   `qualification/test_matrix.csv` ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572)),
   which has the full tests, specimen counts, cost and time.
