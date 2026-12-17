@@ -661,7 +661,8 @@ no downtime figures for any small machine.
 The plan is in [`maintenance-plan.md`](maintenance-plan.md):
 
 - **daily:** room O₂ monitor, cooling on and flowing before the laser, argon stock, the HEPA's pressure
-  drop and the build log; laser and gas off at the end of the day;
+  drop and the build log; the interlock chain's proof test (each device opened alone, laser off); laser and
+  gas off at the end of the day;
 - **every build:** a fresh cover slide; look at the blade cord; vacuum the piston gap; a bead-blasted plate;
   dried powder with the dose set for the lot; argon checked; an interlock self-test, and no arming with the
   laser's back-reflection bit set; a pressure-decay check and an O₂ cross-check at the purge; the HEPA's
@@ -671,7 +672,7 @@ The plan is in [`maintenance-plan.md`](maintenance-plan.md):
   with its normal leaning away from the lens axis, never toward it or sideways (a polished plate tilted 10° toward
   it can return up to 217-225 W into the laser's fiber, and the melt pool on a plate tilted sideways 23 W: issue
   451, [back reflection §10.3](../analysis/optics/back-reflection/README.md#103-power-into-the-fiber-from-the-plate));
-  the room monitor's bump test; interlock and E-stop tests; a slow leak test;
+  the room monitor's bump test; a slow leak test;
 - **every six months:** a span check of the trace analyzer;
 - **every stop:** a row in [`downtime-log.csv`](downtime-log.csv): the cause, hands-on hours, days waiting
   and for whom, and whether the build was lost or held;

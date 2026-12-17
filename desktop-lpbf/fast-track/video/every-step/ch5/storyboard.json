@@ -1281,7 +1281,7 @@
    "id": "5.0023",
    "section": "Held to the bench",
    "heading": "The frame's fixings, as the build reaches them",
-   "say": "These fixings go in during chapter 3. One to catch: version 4's procedure still screws the front posts down with wood screws. Issue 409 replaced those with thick plates.",
+   "say": "These fixings go in during chapter 3. Issue 409 put the front posts on thick plates, bolted through the bench, where version 4 had L feet on wood screws.",
    "visual": {
     "type": "table",
     "title": "Issue 409's fixings (parts.csv B2–B10)",
@@ -1344,7 +1344,7 @@
     ]
    },
    "facts": [],
-   "gap": "Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws",
+   "gap": "",
    "min_s": 9
   },
   {
@@ -2092,18 +2092,18 @@
      "tag": "source"
     },
     {
-     "k": "cooling.py's FT-1",
-     "v": "the air-cooled 300 W laser",
-     "tag": "source"
+     "k": "cooling.py sizes",
+     "v": "FT-0 to FT-1V, all on L1",
+     "tag": "model"
     }
    ],
-   "gap": "Conflict: cooling.py sizes FT-1 for the air-cooled 300 W laser; parts.csv's FT-1 has the water-cooled L1"
+   "gap": ""
   },
   {
    "id": "5.0038",
    "section": "Chilled water",
    "heading": "Loop or chiller: the decision",
-   "say": "A loop on building chilled water costs about $4,000 to $5,500 and needs no new circuit. A chiller costs about $2,000 to $4,500 and needs one. The parts list still counts the chiller.",
+   "say": "A loop on building chilled water costs about $4,000 to $5,500 and needs no new circuit. A chiller costs about $2,000 to $4,500 and needs one. The parts list counts the loop; the chiller is the fallback.",
    "visual": {
     "type": "table",
     "title": "cooling/README.md §3.1 (with the Facilities work each needs)",
@@ -2140,8 +2140,8 @@
      ],
      [
       "In parts.csv for FT-1",
-      "L10w, quantity 0",
-      "L10, $1,000–2,500"
+      "L10w, $3,500–5,500",
+      "L10, at 0 since Dec 16"
      ]
     ],
     "tags": [
@@ -2154,7 +2154,7 @@
     ]
    },
    "facts": [],
-   "gap": "Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0)",
+   "gap": "Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback",
    "min_s": 9
   },
   {
@@ -2384,8 +2384,8 @@
     },
     {
      "k": "In-stock fallback",
-     "v": "ASCO 8210G002, if the tap gives 0.35–0.5 bar",
-     "tag": "source"
+     "v": "ASCO 8210G002, if the tap gives ≥ 0.5 bar",
+     "tag": "model"
     },
     {
      "k": "Sealant",
@@ -2393,7 +2393,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv)"
+   "gap": ""
   },
   {
    "id": "5.0045",
@@ -2455,8 +2455,8 @@
     },
     {
      "k": "Plates",
-     "v": "304 (parts-loop.csv) or 316 (README)?",
-     "tag": "gap"
+     "v": "304 stainless, copper brazed",
+     "tag": "source"
     },
     {
      "k": "Rotameter",
@@ -2474,7 +2474,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter"
+   "gap": ""
   },
   {
    "id": "5.0047",
@@ -2706,7 +2706,7 @@
    "id": "5.0052",
    "section": "Chilled water",
    "heading": "Leak check: pressure-test the skid",
-   "say": "Pressure-test the skid with water at 5 bar for 30 minutes, the laser and head off the loop. But 5 bar is above the relief setting, and no pass figure is given.",
+   "say": "Pressure-test the skid with water in two parts, 30 minutes each. The building side goes to 5 bar. The loop side, with the laser and head valved off, goes to 2.8 bar, so the relief stays shut. It passes if the gauge holds and every joint stays dry.",
    "visual": {
     "type": "list",
     "title": "Pressure test (cooling/README.md §2.7, step 1)",
@@ -2717,11 +2717,18 @@
       "tag": "gap"
      },
      {
-      "text": "Laser and head off the loop; ends capped"
+      "text": "Building side: water at 5 bar",
+      "value": "30 min",
+      "tag": "source"
      },
      {
-      "text": "Skid: water at 5 bar",
-      "value": "30 min",
+      "text": "Its lowest rating: the rotameter",
+      "value": "6.9 bar",
+      "tag": "source"
+     },
+     {
+      "text": "Loop side: laser and head valved off",
+      "value": "2.8 bar, 30 min",
       "tag": "source"
      },
      {
@@ -2735,14 +2742,9 @@
       "tag": "source"
      },
      {
-      "text": "Exchanger's rating",
-      "value": "10 bar",
+      "text": "Pass: no fall on the gauge, every joint dry",
+      "value": "each 30 min",
       "tag": "source"
-     },
-     {
-      "text": "Pass: no leak, no gauge drop",
-      "value": "not stated",
-      "tag": "gap"
      }
     ]
    },
@@ -2754,11 +2756,11 @@
     },
     {
      "k": "Time",
-     "v": "30 min hold, 1 h in all",
+     "v": "2 × 30 min holds, 1.5 h in all",
      "tag": "estimate"
     }
    ],
-   "gap": "Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given",
+   "gap": "Open with Facilities: their test of the tie-in, and whether they set ours (question 8)",
    "min_s": 8
   },
   {
@@ -3088,7 +3090,7 @@
    "id": "5.0059",
    "section": "Chilled water",
    "heading": "If Facilities says no: the chiller",
-   "say": "If the loop isn't possible, a 3 kW chiller goes on the floor, on its own 20 A circuit. The power budget still sizes that circuit for a smaller chiller, too weak here.",
+   "say": "If the loop isn't possible, a 3 kW chiller goes on the floor, on its own 20 A circuit. The power budget lists it as circuit C. A smaller chiller wouldn't keep up.",
    "visual": {
     "type": "list",
     "title": "The fallback (cooling/README.md §3)",
@@ -3119,12 +3121,7 @@
       "tag": "model"
      },
      {
-      "text": "power-budget.csv's circuit C: CW-5200 class",
-      "value": "6.7 A",
-      "tag": "source"
-     },
-     {
-      "text": "CW-5200 for this laser: too weak",
+      "text": "A CW-5200 for this laser: too weak",
       "value": "1.43 < 1.8 kW",
       "tag": "model"
      }
@@ -3140,15 +3137,20 @@
      "k": "Lead time",
      "v": "days, plus the circuit",
      "tag": "estimate"
+    },
+    {
+     "k": "power-budget.csv, circuit C",
+     "v": "17.4 A",
+     "tag": "source"
     }
    ],
-   "gap": "Conflict: power-budget.csv sizes circuit C for a CW-5200 (6.7 A); cooling/ needs a CW-6000DN (17.4 A)"
+   "gap": ""
   },
   {
    "id": "5.0060",
    "section": "Power",
    "heading": "The machine's circuits",
-   "say": "Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, and D only for the lit sign. The loop's pump takes an ordinary outlet.",
+   "say": "Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, if Facilities refuses the loop, and D only for the lit sign. The loop's pump takes an ordinary outlet.",
    "visual": {
     "type": "table",
     "title": "control/power-budget.csv",
@@ -3172,10 +3174,10 @@
       "15.2 A"
      ],
      [
-      "C: 120 V, 15–20 A",
-      "a chiller, if used",
-      "570 W",
-      "6.7 A"
+      "C: 120 V, 20 A, dedicated",
+      "the chiller, if the loop is refused",
+      "825 W",
+      "17.4 A"
      ],
      [
       "D: any 120 V outlet by the doors",
@@ -3184,9 +3186,9 @@
       "0.1 A"
      ],
      [
-      "An outlet, not B",
+      "F: an outlet, not B",
       "the loop's pump (W3)",
-      "250–400 W",
+      "325 W",
       "5.0 A"
      ]
     ],
@@ -3793,7 +3795,7 @@
      ],
      [
       "The design",
-      "the 5 bar test vs the relief; laser lift plan"
+      "laser lift plan"
      ]
     ],
     "tags": [

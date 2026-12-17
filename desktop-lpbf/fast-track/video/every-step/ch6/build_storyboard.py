@@ -61,9 +61,10 @@ def load_inputs(root: Path) -> dict:
     # ftctl: limits and commissioning defaults, read from the code itself
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ft / "control"))
-    from ftctl import commission, config  # noqa: E402
+    from ftctl import commission, config, faults  # noqa: E402
     cfg = config.Config()
     d["cfg"], d["config"], d["commission"] = cfg, config, commission
+    d["n_faults"] = len(faults.Code)          # issue 493: counted from faults.py, not typed in
     d["sig"] = {f.__name__: {k: v.default for k, v in inspect.signature(f).parameters.items()
                              if v.default is not inspect._empty}
                 for f in (commission.focus_ladder, commission.hot_piston_test, commission.dose_calibration,
@@ -350,20 +351,21 @@ def draw_assets(d: dict, out: Path):
     g = cfg.gas
     f = fig()
     ax = f.add_axes([0.12, 0.13, 0.84, 0.72])
-    t = np.linspace(0, 40, 400)
+    t = np.linspace(0, 20, 400)
     C = lambda tt, m: g.air_o2_ppm * np.exp(-g.purge_flow_Lpm * tt / (m * g.box_volume_L))
-    ax.fill_between(t, C(t, 2), C(t, 5), color=C1, alpha=0.28, lw=0, label="expected: 2–5× slower (estimate)")
-    ax.semilogy(t, C(t, 1), color=C1, lw=3.5, label=f"perfect mixing, {fmt(g.box_volume_L)} L at "
+    # issue 493: the CFD through the low diffuser is the expected purge; perfect mixing is the slow end (the 2-5x
+    # band that came before the CFD is gone)
+    ax.semilogy(t, C(t, 1), color=C1, lw=3.5, label=f"the slow end: perfect mixing, {fmt(g.box_volume_L)} L at "
                                                     f"{fmt(g.purge_flow_Lpm, 0)} L/min (model)")
     ax.plot([3.1, 4.9], [1000, 100], "D", ms=15, color=C2, mec=BG, mew=2,
-            label="CFD with the low diffuser (model)")
+            label="expected: the CFD with the low diffuser (model)")
     for y, lab in ((g.o2_start_ppm, "1000 ppm: a layer may start"), (500, "500: a stall here → gasket"),
                    (100, "100 ppm")):
         ax.axhline(y, color=DIM, lw=1.5, ls="--")
-        ax.text(39.5, y * 1.12, lab, ha="right", fontsize=20, color=FG)
+        ax.text(14.7, y * 1.12, lab, ha="right", fontsize=20, color=FG)
     ax.axvline(15, color=WARN, lw=2, ls=":")
-    ax.text(15.6, 2.2e4, "over 15 min:\nsoap-test the seals", fontsize=20, color=FG)
-    ax.set_xlim(0, 40)
+    ax.text(15.3, 2.2e4, "over 15 min:\nsoap-test\nthe seals", fontsize=20, color=FG)
+    ax.set_xlim(0, 20)
     ax.set_ylim(40, 3e5)
     ax.set_xlabel("minutes from the start of the purge", fontsize=21, color=DIM)
     ax.set_ylabel("box O2 (ppm)", fontsize=21, color=DIM)
@@ -1045,12 +1047,12 @@ def build(d: dict) -> dict:
     pr = d["purge"]
     B(sec, "The first purge", f"""The first purge is a measurement. Argon at {fmt(g.purge_flow_Lpm, 0)} L/min
       enters low through a diffuser, with the nozzle off and the plate cold, and leaves by a vent at the top of the
-      door. Perfect mixing would reach 1000 ppm in {pm1000:.1f} minutes, and the plan expects two to five times
-      that. The CFD with the diffuser says about 3.""", img("purge.png"),
+      door. The CFD of that layout reaches 1000 ppm in about 3 minutes, because the heavier argon fills the box from
+      the floor up. Perfect mixing, {pm1000:.1f} minutes, is the slow end.""", img("purge.png"),
       [("Flow", f"{fmt(g.purge_flow_Lpm, 0)} L/min", "source"), ("Box gas", f"{fmt(g.box_volume_L)} L", "source"),
-       ("Perfect mixing to 1000 ppm", f"{pr[1000]['ideal_min']} min", "model"),
-       ("Expected", f"{pr[1000]['real_min_low']}–{pr[1000]['real_min_high']} min", "estimate"),
-       ("CFD, low diffuser", "3.1 min", "model")])
+       ("Expected to 1000 ppm, CFD", f"{pr[1000]['real_min_low']} min", "model"),
+       ("Expected to 100 ppm, CFD", f"≈ {pr[100]['real_min_low']} min", "model"),
+       ("Slow end: perfect mixing", f"{pr[1000]['ideal_min']} min", "model")])
     B(sec, "The purge: pass and fail", """The purge passes when the box is under 1000 ppm, the level a layer may
       start at. Record the times to 500 and 100 ppm too. Over 15 minutes, soap-test the seals. If it stalls above
       about 500, change the gasket first; if it still stalls, the vacuum cube is the fallback.""",
@@ -1289,9 +1291,9 @@ def build(d: dict) -> dict:
                                                                            "source"),
        ("Checked", "before the purge; each layer as released"), ("Stages", "homed hot"),
        ("Arm", "SAFETY RESET, LASER START, then EMON")])
-    B(sec, "What ftctl watches every layer", """During the build, these limits are checked at every poll. Any of
-      the 22 fault codes ends in the same safe stop: the list stopped, emission off, the stages halted where they
-      are, the heaters off, and the argon kept flowing unless the room's O2 is low.""",
+    B(sec, "What ftctl watches every layer", f"""During the build, these limits are checked at every poll. Any of
+      the {d['n_faults']} fault codes ends in the same safe stop: the list stopped, emission off, the stages halted
+      where they are, the heaters off, and the argon kept flowing unless the room's O2 is low.""",
       lst("Checked at every poll (control §1.1, §1.2)",
           [("A layer may start, O2", f"< {fmt(g.o2_start_ppm, 0)} ppm", "source"),
            ("A running layer aborts, O2", f"> {fmt(g.o2_trip_ppm, 0)} ppm", "estimate"),
@@ -1302,13 +1304,13 @@ def build(d: dict) -> dict:
            ("STA word, head status", "5 Hz", "source"), ("Stage position error", "> 0.05 mm", "source"),
            ("Pi link lost", "2 s", "source")], full=True), min_s=9)
     B(sec, "The simulated build: the yardstick", """ftctl's simulation of a 2 mm build gives the first real one a
-      yardstick: purge to 1000 ppm in about 15 minutes, ready at 23, then 67 layers in 32 minutes, cooling and
-      venting. About two hours from start to safe-to-open, and 1.2 cubic meters of argon. Every real number gets
+      yardstick: purge to 1000 ppm in under 4 minutes, ready at 17, then 67 layers in 34 minutes, cooling and
+      venting. About two hours from start to safe-to-open, and one cubic meter of argon. Every real number gets
       logged against these.""",
       img("desktop-lpbf/fast-track/control/img/sim-build-2mm.png", "python -m ftctl plot --height 2 (model)",
           repo=True),
-      [("Purge to 1000 ppm", "14.6 min", "model"), ("Ready", "23.4 min", "model"), ("67 layers", "32 min", "model"),
-       ("Start to safe-to-open", "2.0 h", "model"), ("Argon", "1.2 m³", "model")])
+      [("Purge to 1000 ppm", "3.6 min", "model"), ("Ready", "17.2 min", "model"), ("67 layers", "34 min", "model"),
+       ("Start to safe-to-open", "1.95 h", "model"), ("Argon", "1.0 m³", "model")])
     B(sec, "Judging the coupons: not written yet", f"""How the first coupons pass isn't written down. The reference is
       a published study whose cubes of this size reached under 1.5 percent porosity. Density by Archimedes and CT
       appears only in a later gas test. FT-1's own exit is plain: coupons made, or an O2 log that says move to the

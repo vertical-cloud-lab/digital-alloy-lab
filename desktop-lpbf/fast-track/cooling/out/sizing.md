@@ -7,9 +7,10 @@ Written by `cooling.py`; every input is in the script with its source or marked 
 | Configuration | Laser | Needs water | Occasional (power checks) | Heat to water, W (typ / high) | Peak with the dump, W | Flow, L/min (peak) | Tightest inlet window, °C | Lowest pressure limit, bar | Laser heat to the room, W |
 |---|---|---|---|---|---|---|---|---|---|
 | FT-0 | IPG YLR-400-SM-EOS (400 W, L1 and L1d; 6U, water in/out on the back) | IPG YLR-400-SM-EOS, SCANLAB hurrySCAN 25 | Beam dump for the power check | 1,060 / 1,790 | 2,290 | 8.5 (10.5) | 21–25 | 3.5 | 0 |
-| FT-1 (300 W) | IPG YLR-300-AC (300 W, air-cooled; the 120 V option L1v1) | SCANLAB hurrySCAN 25 | Beam dump for the power check | 60 / 190 | 690 | 5 (7) | 15–35 | 4 | 700 |
-| FT-1T3 | IPG YLR-300-AC (300 W, air-cooled; the 120 V option L1v1) | SCANLAB hurrySCAN 25 | Beam dump for the power check | 60 / 190 | 690 | 5 (7) | 15–35 | 4 | 700 |
-| FT-1V | IPG YLR-300-AC (300 W, air-cooled; the 120 V option L1v1) | SCANLAB hurrySCAN 25 | Beam dump for the power check | 60 / 190 | 690 | 5 (7) | 15–35 | 4 | 700 |
+| FT-1 | IPG YLR-400-SM-EOS (400 W, L1 and L1d; 6U, water in/out on the back) | IPG YLR-400-SM-EOS, SCANLAB hurrySCAN 25 | Beam dump for the power check | 1,060 / 1,790 | 2,290 | 8.5 (10.5) | 21–25 | 3.5 | 0 |
+| FT-1T3 | IPG YLR-400-SM-EOS (400 W, L1 and L1d; 6U, water in/out on the back) | IPG YLR-400-SM-EOS, SCANLAB hurrySCAN 25 | Beam dump for the power check | 1,060 / 1,790 | 2,290 | 8.5 (10.5) | 21–25 | 3.5 | 0 |
+| FT-1V | IPG YLR-400-SM-EOS (400 W, L1 and L1d; 6U, water in/out on the back) | IPG YLR-400-SM-EOS, SCANLAB hurrySCAN 25 | Beam dump for the power check | 1,060 / 1,790 | 2,290 | 8.5 (10.5) | 21–25 | 3.5 | 0 |
+| 120 V option (L1v1) | IPG YLR-300-AC (300 W, air-cooled; the 120 V option L1v1) | SCANLAB hurrySCAN 25 | Beam dump for the power check | 60 / 190 | 690 | 5 (7) | 15–35 | 4 | 700 |
 | 400-500 W water-cooled | IPG YLR-500-WC (500 W, water-cooled) | IPG YLR-500-WC, SCANLAB hurrySCAN 25 | Beam dump for the power check | 1,260 / 1,390 | 1,890 | 8.5 (10.5) | 21–25 | 3.5 | 0 |
 
 Per device (the sources are in `cooling.py`'s `DEVICES` and in README.md §1):
@@ -88,6 +89,8 @@ Route from the atomizer's chilled-water valves to the skid: 8.7 m each way (cad/
 | half U | 0.7 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 0.528 | 0.60 | 87 % | 0.571 |
 | half U | 1.5 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 1.328 | 0.38 | 55 % | 0.571 |
 
+With the in-stock ASCO 8210G002 in place of the Burkert solenoid, which needs 0.34 bar (5 psi) across itself (ASCO's catalog), the lowest tap ΔP that works is 0.43 bar (0.90 bar with half U).
+
 The atomizer takes 15 L/min for 10 kW (a 9.5 K rise). At the design duty the fast track adds 2.82 L/min, 19 % of the atomizer's flow and 25 % of its heat. If both come off the same branch, the branch's own friction loss rises by about 41 % while both run (flow squared). A globe valve on our supply, set once against the rotameter, caps our draw so the atomizer always gets its share.
 
 ## 5. The loop side: pump and pressures
@@ -146,9 +149,10 @@ Chiller: load × (1 + 1/COP), COP 2.5 (estimate). Building loop: the pump's inpu
 | Configuration | Laser to the air, W | Water load, W | Building loop, W | Chiller, W (peak) | Radiator cooler, W | Enclosure rise: building / chiller, K |
 |---|---|---|---|---|---|---|
 | FT-0 | 0 | 1,790 | 325 | 2,506 (3,206) | – | 2 / 15.7 |
-| FT-1 (300 W) | 700 | 190 | 1,025 | 966 (1,666) | 950 | 6.4 / 6 |
-| FT-1T3 | 700 | 190 | 1,025 | 966 (1,666) | 950 | 6.4 / 6 |
-| FT-1V | 700 | 190 | 1,025 | 966 (1,666) | 950 | 6.4 / 6 |
+| FT-1 | 0 | 1,790 | 325 | 2,506 (3,206) | – | 2 / 15.7 |
+| FT-1T3 | 0 | 1,790 | 325 | 2,506 (3,206) | – | 2 / 15.7 |
+| FT-1V | 0 | 1,790 | 325 | 2,506 (3,206) | – | 2 / 15.7 |
+| 120 V option (L1v1) | 700 | 190 | 1,025 | 966 (1,666) | 950 | 6.4 / 6 |
 | 400-500 W water-cooled | 0 | 1,390 | 325 | 1,946 (2,646) | – | 2 / 12.2 |
 
 ## 8. Against buying a chiller
@@ -168,33 +172,46 @@ The loop's parts come to $3,472 (34 lines of `parts-loop.csv`, about $3,500), pl
 | TEYU CWFL-500DN (two loops, 110 V) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a dedicated 120 V 30 A circuit (25.1 A) | 2,506 | not read |
 | Thermo ThermoFlex 1400, used (P1 pump) | no: 1,400 W < 1,790 W; 8 L/min < 8.5 L/min | 2,000-4,000 | a dedicated 120 V 20 A circuit (14.6 A) | 2,506 | used one-offs |
 
-**FT-1 (300 W)**
+**FT-1**
 
 | Option | Covers it? | Cost, $ | Circuit | Room, W | Lead time |
 |---|---|---|---|---|---|
-| building loop (this design) | yes: holds 22 C up to a 19.4 C building supply at 4 L/min | 4,000-5,500 | none new: the pump (5 A) on any 120 V outlet; valve, solenoid and controller on the 24 V supply | 1,025 | parts in stock except the Burkert solenoid (made to order); Facilities' approval and tie-in unknown |
-| TEYU CW-3000DG (radiator and fan, no compressor) | yes: 38 C with the dump running (short power checks only) | under 500 | any 120 V outlet | 950 | Sign-In Global: US or China warehouse, no quantity shown |
-| TEYU CW-5000DI (compressor, 110 V) | yes: covers it | 500 | any 120 V outlet with 6 A spare (inrush 10-15 A) | 966 | '3-5 days stock up time' |
-| TEYU CW-5200DHTY (compressor, 110 V) | yes: covers it | 500 | a 120 V outlet with 9 A spare; best its own 15 A circuit | 966 | US warehouse, ships in 24 h |
-| TEYU CW-6000DN (compressor, 110 V) | yes: covers it | 2,000-4,500 | a dedicated 120 V 20 A circuit (or larger, by its nameplate) | 966 | not read (the 220 V unit is stocked in the US) |
-| TEYU CWFL-500BN (two loops, 220-240 V 60 Hz) | yes: covers it | 2,000-3,500 | a 240 V circuit; panel 1PA is most likely 208 V, under its range | 966 | add-to-cart shown, no quantity |
-| TEYU CWFL-500DN (two loops, 110 V) | yes: covers it | 2,000-3,500 | a dedicated 120 V 30 A circuit (25.1 A) | 966 | not read |
-| Thermo ThermoFlex 1400, used (P1 pump) | yes: covers it | 2,000-4,000 | a dedicated 120 V 20 A circuit (14.6 A) | 966 | used one-offs |
+| building loop (this design) | yes: holds 22 C up to a 10.5 C building supply at 4 L/min | 4,000-5,500 | none new: the pump (5 A) on any 120 V outlet; valve, solenoid and controller on the 24 V supply | 325 | parts in stock except the Burkert solenoid (made to order); Facilities' approval and tie-in unknown |
+| TEYU CW-3000DG (radiator and fan, no compressor) | no: water at 60 C in a 24 C room, over the 25 C limit; 70 C with the dump running (short power checks only); pump 1 bar < 1.5 bar minimum; 6 L/min < 8.5 L/min | under 500 | any 120 V outlet | 1,850 | Sign-In Global: US or China warehouse, no quantity shown |
+| TEYU CW-5000DI (compressor, 110 V) | no: 750 W < 1,790 W | 500 | any 120 V outlet with 6 A spare (inrush 10-15 A) | 2,506 | '3-5 days stock up time' |
+| TEYU CW-5200DHTY (compressor, 110 V) | no: 1,430 W < 1,790 W; pump 1.2 bar < 1.5 bar minimum; 8 L/min < 8.5 L/min | 500 | a 120 V outlet with 9 A spare; best its own 15 A circuit | 2,506 | US warehouse, ships in 24 h |
+| TEYU CW-6000DN (compressor, 110 V) | yes: covers it | 2,000-4,500 | a dedicated 120 V 20 A circuit (or larger, by its nameplate) | 2,506 | not read (the 220 V unit is stocked in the US) |
+| TEYU CWFL-500BN (two loops, 220-240 V 60 Hz) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a 240 V circuit; panel 1PA is most likely 208 V, under its range | 2,506 | add-to-cart shown, no quantity |
+| TEYU CWFL-500DN (two loops, 110 V) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a dedicated 120 V 30 A circuit (25.1 A) | 2,506 | not read |
+| Thermo ThermoFlex 1400, used (P1 pump) | no: 1,400 W < 1,790 W; 8 L/min < 8.5 L/min | 2,000-4,000 | a dedicated 120 V 20 A circuit (14.6 A) | 2,506 | used one-offs |
 
 **FT-1T3**
 
 | Option | Covers it? | Cost, $ | Circuit | Room, W | Lead time |
 |---|---|---|---|---|---|
-| building loop (this design) | yes: holds 22 C up to a 19.4 C building supply at 4 L/min | 4,000-5,500 | none new: the pump (5 A) on any 120 V outlet; valve, solenoid and controller on the 24 V supply | 1,025 | parts in stock except the Burkert solenoid (made to order); Facilities' approval and tie-in unknown |
-| TEYU CW-3000DG (radiator and fan, no compressor) | yes: 38 C with the dump running (short power checks only) | under 500 | any 120 V outlet | 950 | Sign-In Global: US or China warehouse, no quantity shown |
-| TEYU CW-5000DI (compressor, 110 V) | yes: covers it | 500 | any 120 V outlet with 6 A spare (inrush 10-15 A) | 966 | '3-5 days stock up time' |
-| TEYU CW-5200DHTY (compressor, 110 V) | yes: covers it | 500 | a 120 V outlet with 9 A spare; best its own 15 A circuit | 966 | US warehouse, ships in 24 h |
-| TEYU CW-6000DN (compressor, 110 V) | yes: covers it | 2,000-4,500 | a dedicated 120 V 20 A circuit (or larger, by its nameplate) | 966 | not read (the 220 V unit is stocked in the US) |
-| TEYU CWFL-500BN (two loops, 220-240 V 60 Hz) | yes: covers it | 2,000-3,500 | a 240 V circuit; panel 1PA is most likely 208 V, under its range | 966 | add-to-cart shown, no quantity |
-| TEYU CWFL-500DN (two loops, 110 V) | yes: covers it | 2,000-3,500 | a dedicated 120 V 30 A circuit (25.1 A) | 966 | not read |
-| Thermo ThermoFlex 1400, used (P1 pump) | yes: covers it | 2,000-4,000 | a dedicated 120 V 20 A circuit (14.6 A) | 966 | used one-offs |
+| building loop (this design) | yes: holds 22 C up to a 10.5 C building supply at 4 L/min | 4,000-5,500 | none new: the pump (5 A) on any 120 V outlet; valve, solenoid and controller on the 24 V supply | 325 | parts in stock except the Burkert solenoid (made to order); Facilities' approval and tie-in unknown |
+| TEYU CW-3000DG (radiator and fan, no compressor) | no: water at 60 C in a 24 C room, over the 25 C limit; 70 C with the dump running (short power checks only); pump 1 bar < 1.5 bar minimum; 6 L/min < 8.5 L/min | under 500 | any 120 V outlet | 1,850 | Sign-In Global: US or China warehouse, no quantity shown |
+| TEYU CW-5000DI (compressor, 110 V) | no: 750 W < 1,790 W | 500 | any 120 V outlet with 6 A spare (inrush 10-15 A) | 2,506 | '3-5 days stock up time' |
+| TEYU CW-5200DHTY (compressor, 110 V) | no: 1,430 W < 1,790 W; pump 1.2 bar < 1.5 bar minimum; 8 L/min < 8.5 L/min | 500 | a 120 V outlet with 9 A spare; best its own 15 A circuit | 2,506 | US warehouse, ships in 24 h |
+| TEYU CW-6000DN (compressor, 110 V) | yes: covers it | 2,000-4,500 | a dedicated 120 V 20 A circuit (or larger, by its nameplate) | 2,506 | not read (the 220 V unit is stocked in the US) |
+| TEYU CWFL-500BN (two loops, 220-240 V 60 Hz) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a 240 V circuit; panel 1PA is most likely 208 V, under its range | 2,506 | add-to-cart shown, no quantity |
+| TEYU CWFL-500DN (two loops, 110 V) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a dedicated 120 V 30 A circuit (25.1 A) | 2,506 | not read |
+| Thermo ThermoFlex 1400, used (P1 pump) | no: 1,400 W < 1,790 W; 8 L/min < 8.5 L/min | 2,000-4,000 | a dedicated 120 V 20 A circuit (14.6 A) | 2,506 | used one-offs |
 
 **FT-1V**
+
+| Option | Covers it? | Cost, $ | Circuit | Room, W | Lead time |
+|---|---|---|---|---|---|
+| building loop (this design) | yes: holds 22 C up to a 10.5 C building supply at 4 L/min | 4,000-5,500 | none new: the pump (5 A) on any 120 V outlet; valve, solenoid and controller on the 24 V supply | 325 | parts in stock except the Burkert solenoid (made to order); Facilities' approval and tie-in unknown |
+| TEYU CW-3000DG (radiator and fan, no compressor) | no: water at 60 C in a 24 C room, over the 25 C limit; 70 C with the dump running (short power checks only); pump 1 bar < 1.5 bar minimum; 6 L/min < 8.5 L/min | under 500 | any 120 V outlet | 1,850 | Sign-In Global: US or China warehouse, no quantity shown |
+| TEYU CW-5000DI (compressor, 110 V) | no: 750 W < 1,790 W | 500 | any 120 V outlet with 6 A spare (inrush 10-15 A) | 2,506 | '3-5 days stock up time' |
+| TEYU CW-5200DHTY (compressor, 110 V) | no: 1,430 W < 1,790 W; pump 1.2 bar < 1.5 bar minimum; 8 L/min < 8.5 L/min | 500 | a 120 V outlet with 9 A spare; best its own 15 A circuit | 2,506 | US warehouse, ships in 24 h |
+| TEYU CW-6000DN (compressor, 110 V) | yes: covers it | 2,000-4,500 | a dedicated 120 V 20 A circuit (or larger, by its nameplate) | 2,506 | not read (the 220 V unit is stocked in the US) |
+| TEYU CWFL-500BN (two loops, 220-240 V 60 Hz) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a 240 V circuit; panel 1PA is most likely 208 V, under its range | 2,506 | add-to-cart shown, no quantity |
+| TEYU CWFL-500DN (two loops, 110 V) | yes: under the 2,290 W peak with the dump (short checks only) | 2,000-3,500 | a dedicated 120 V 30 A circuit (25.1 A) | 2,506 | not read |
+| Thermo ThermoFlex 1400, used (P1 pump) | no: 1,400 W < 1,790 W; 8 L/min < 8.5 L/min | 2,000-4,000 | a dedicated 120 V 20 A circuit (14.6 A) | 2,506 | used one-offs |
+
+**120 V option (L1v1)**
 
 | Option | Covers it? | Cost, $ | Circuit | Room, W | Lead time |
 |---|---|---|---|---|---|

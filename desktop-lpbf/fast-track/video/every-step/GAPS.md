@@ -83,12 +83,12 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 0:54:42 | 3.0004 | The tools S1 to FT-1 calls for | Not set yet: a torque for any FT-1 joint (all are 'snug', an estimate) |
 | 0:54:56 | 3.0005 | Torque: none given, so every screw is snug | Gap: torque specs for the frame, box, cassette and stages are not written down |
 | 0:55:34 | 3.0007 | The hand-operations check never ran on FT-1 | Not run on FT-1: the hand-operations and interference check (analysis/ops) |
-| 0:58:17 | 3.0018 | First front post on its foot | Superseded since v4: #409 replaced these L feet with 5/8 in. foot plates (B2), shown later |
-| 0:58:49 | 3.0020 | Second front post | Superseded since v4: #409's foot plates (B2) replace these L feet |
+| 0:58:17 | 3.0018 | First front post on its foot plate | v4's render shows round 3's L foot; the procedure has #409's foot plate (B2) |
+| 0:58:49 | 3.0020 | Second front post | v4's render shows round 3's L foot; the procedure has #409's foot plate (B2) |
 | 1:02:15 | 3.0033 | The front cross-beam | Naming open (Edison fix 2): 13049 is an end-loading M8 nut; 30-2565 ships with 13025 slide-in nuts |
 | 1:02:23 | 3.0034 | Brace 1, built on the assembly table | v4 drives 16 M8 pivot screws; parts.csv E4 has 8 × M8 × 25 plus 8 × M6 SHCS into T-nuts |
 | 1:04:38 | 3.0041 | Not in v4: eight base-frame knee braces (B10) | Not in v4's render: #409's B10 braces (parts.csv B10; PR 473 counts their screws) |
-| 1:05:09 | 3.0043 | Feet screwed to the bench (v4) | Superseded: #409 replaced the wood screws with through-bolts (B2) and hold-downs (B3) |
+| 1:05:09 | 3.0043 | Foot plates bolted through the bench | v4's render shows round 3's #10 wood screws; the procedure has #409's through-bolts (B2) |
 | 1:05:18 | 3.0044 | Front-post foot plates (B2), since #409 | Not in v4's render: #409's foot plates (parts.csv B2) |
 | 1:05:34 | 3.0045 | Base-frame hold-downs (B3), since #409 | Size open: M6 × 60 bottoms in the 30-3030's core; PR 473's hole check says × 55 |
 | 1:06:03 | 3.0047 | Laser chocks (B4), since #409 | Not in v4's render: #409's chocks (parts.csv B4, B8) |
@@ -161,7 +161,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 1:50:15 | 4.0073 | Box pressure, from the flow model | Not chosen: the box relief and the flow-cap orifice |
 | 1:50:57 | 4.0075 | Oxygen instruments: power and signal | Not in the cable list: the O2 instruments' power and signal |
 | 1:51:15 | 4.0076 | Valve coils | Not in the cable list: the four valve cables |
-| 1:51:27 | 4.0077 | The purge, by the numbers | Not designed: the purge diffuser and the door-top vent |
+| 1:51:27 | 4.0077 | The purge, by the numbers | Not chosen: the purge diffuser's and the door-top vent's parts (G9) |
 | 1:52:05 | 4.0079 | Leak checks, joint by joint | Not written yet: the box pressure-decay test |
 | 1:53:16 | 4.0084 | Mains current at FT-1 | Open with Facilities: a 15 A outlet or a 20 A circuit (chapter 5) |
 | 1:54:36 | 4.0089 | Move the main valve ahead of the meter | Open: re-plumb the main valve between the regulator and the flowmeter |
@@ -186,26 +186,21 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:01:07 | 5.0017 | Assemble and level the bench | Not in the repo: the bench's assembly sheet and torques, and a level tolerance for its top |
 | 2:01:31 | 5.0019 | B7: four anchor clips into the slab | Open with EHS: confirm the anchoring. Drill size and depth are not in the repo |
 | 2:01:50 | 5.0021 | Anchored, the bench passes | Not checked: whether CB 154 is at grade, and the slab's thickness |
-| 2:02:09 | 5.0023 | The frame's fixings, as the build reaches them | Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws |
 | 2:03:00 | 5.0028 | The laser onto the bench | Not planned: lifting the 50 kg laser onto the bench |
 | 2:03:19 | 5.0030 | Stiffness on this bench: under 60 Hz | Below the 60 Hz minimum on this bench (33.7 Hz). Decision 9's fix isn't priced |
 | 2:03:49 | 5.0033 | B5: the wall tie, the drop tie and the reel disc | Not known: the enclosure wall's material, so the wall anchors aren't chosen |
 | 2:03:58 | 5.0034 | The mast's modes, fixed | Not done: damping the reel or moving it to the wall (33.6 Hz, in the fans' band) |
 | 2:04:10 | 5.0035 | B6: the argon stand anchored | Open with EHS: the stand (B6), wall brackets (S22) or R4939's racks? |
-| 2:04:24 | 5.0037 | Why the laser needs water | Conflict: cooling.py sizes FT-1 for the air-cooled 300 W laser; parts.csv's FT-1 has the water-cooled L1 |
-| 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0) |
+| 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback |
 | 2:05:12 | 5.0041 | Step 1: Facilities' tie-in | Open with Facilities: who makes the tie-in, the work order, time and cost (question 7) |
 | 2:05:23 | 5.0042 | Step 2: the line to the skid | Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen |
-| 2:05:45 | 5.0044 | Building side 1: valve, strainer, solenoid | Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv) |
-| 2:06:08 | 5.0046 | Building side 3: exchanger, rotameter, check valve | Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter |
 | 2:06:27 | 5.0048 | Loop side 2: bypass, relief, gauges | Not checked: the bypass valve's range (it must reach down to 30 psi) |
 | 2:06:52 | 5.0050 | Loop side 4: the manifold and three branches | Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling |
 | 2:07:02 | 5.0051 | The trip string: water faults stop the laser | Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor |
-| 2:07:14 | 5.0052 | Leak check: pressure-test the skid | Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given |
+| 2:07:14 | 5.0052 | Leak check: pressure-test the skid | Open with Facilities: their test of the tie-in, and whether they set ours (question 8) |
 | 2:07:25 | 5.0053 | Fill, bleed and flush | Not designed: a bleed valve at the high points, and a vent on the closed tank |
 | 2:07:59 | 5.0056 | Staying above the dew point | Not in ftctl yet: the dew-point arming check (SHT45) |
 | 2:08:22 | 5.0058 | If the building water stops | Open with Facilities: plant shutdowns, notice and winter operation (question 5) |
-| 2:08:32 | 5.0059 | If Facilities says no: the chiller | Conflict: power-budget.csv sizes circuit C for a CW-5200 (6.7 A); cooling/ needs a CW-6000DN (17.4 A) |
 | 2:08:43 | 5.0060 | The machine's circuits | Open with Facilities: which 120 V 20 A circuit feeds B (all six NEMA 5-20s are assigned) |
 | 2:08:53 | 5.0061 | Circuits A and B at the bench | Not settled: which CB 154 circuit carries B (all six 20 A circuits are assigned) |
 | 2:09:05 | 5.0062 | Bonding to ground | Not identified: the building ground point for the grounding wires |
@@ -275,7 +270,6 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:45:19 | 7.0026 | The rope wiper and the gap | Not written yet: the stroke-current check in ftctl |
 | 2:46:21 | 7.0030 | Choose the dwell: block at set point or 20 K below | Not decided: whether routine builds run the well block 20 K below the plate |
 | 2:46:37 | 7.0031 | A pressure-decay check | Not in the design yet: the box-pressure transmitter |
-| 2:47:10 | 7.0033 | How long a real purge takes | Open: the purge time, 3.1 min (CFD) or 14.6 min (ftctl) |
 | 2:49:59 | 7.0044 | A camera frame of the powder | Not written yet: the check of each frame for bumps and bare patches |
 | 2:52:14 | 7.0052 | What a person watches | Not written: whether a build may run unattended, or overnight |
 | 2:52:49 | 7.0054 | The data each layer leaves | Not written yet: ftctl's acquisition code for the PicoScope |
@@ -288,22 +282,21 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:56:30 | 7.0069 | The used disc: skim, blast, reuse | Not written: the reuse limit for a disc |
 | 2:56:56 | 7.0071 | On the T3 plate, the day differs | Not written: refilling the T3's hopper and emptying its overflow during a build |
 | 2:57:39 | 7.0074 | Waste: fines, oversize, wipes | Open with EHS: how the fines are passivated and who takes them |
-| 2:58:52 | 7.0079 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step; PR 474's study is not merged |
+| 2:58:52 | 7.0079 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step. PR 474's study opened the lid to 21°, not its full 25° |
 
 ## 8. Maintenance and failure recovery
 
 | Time | Beat | Step | Gap |
 |---|---|---|---|
 | 3:01:06 | 8.0005 | This plan assumes the study's changes | Not adopted yet: the changes are proposals in desktop-lpbf/reliability/causes.csv |
-| 3:01:41 | 8.0008 | Daily: shut down, and prove the chain | Open: the chain proof test is daily in control/README.md §2.2, monthly in the maintenance plan |
 | 3:02:14 | 8.0011 | Before each build: clear the piston gap | Not written yet: the stroke-current check in ftctl |
 | 3:02:37 | 8.0013 | Before each build: argon and cooling | Not in the design yet: pressure transducers on the argon manifold |
 | 3:03:03 | 8.0015 | Arming: what the supervisor checks | Not designed yet: an input per contact, so ftctl can name the open one |
-| 3:03:15 | 8.0016 | The purge: a pressure-decay check, then O₂ | Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl) |
+| 3:03:15 | 8.0016 | The purge: a pressure-decay check, then O₂ | Not in the design yet: the box-pressure transmitter |
 | 3:03:30 | 8.0017 | During the build: what stops it | Not written yet: the per-stroke current log and the camera check (the Pi's camera code) |
 | 3:04:05 | 8.0020 | Weekly, or every 10 builds | Not chosen yet: the HEPA element's rated final pressure drop, which sets the change |
 | 3:04:18 | 8.0021 | Monthly: laser power into the dump | Not set yet: how far the measured power may drift before the laser is suspect |
-| 3:04:43 | 8.0023 | Monthly: O₂, interlocks, leaks, heater leads | Not written yet: the monthly checks scripted in ftctl's commissioning module |
+| 3:04:43 | 8.0023 | Monthly: O₂, leaks, heater leads | Not written yet: the monthly checks scripted in ftctl's commissioning module |
 | 3:04:56 | 8.0024 | Every six months, and at a year | Not quoted: the certified span gas and the spare analyzer cell |
 | 3:05:21 | 8.0026 | The filter change: what the procedure must settle | Not written yet: the filter procedure, to be agreed with EHS before the first aluminum build |
 | 3:06:38 | 8.0032 | Today, a fault ends the build | Not written yet: hold and resume in ftctl (today SAFE_STOP → STOPPED, heaters off) |

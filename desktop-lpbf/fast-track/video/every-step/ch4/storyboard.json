@@ -3541,38 +3541,38 @@
    "id": "4.0077",
    "section": "FT-0 · gas",
    "heading": "The purge, by the numbers",
-   "say": "Purging at 20 liters a minute through the nozzle alone, the box reaches 1000 parts per million in 13 to 31 minutes, and 100 in 18 to 45. The flow model says a low diffuser and a high vent would cut that to about 3 minutes, but neither is designed yet.",
+   "say": "Purging at 20 liters a minute through a diffuser low on one wall, out a vent at the top of the door, the flow model reaches 1000 parts per million in about 3 minutes and 100 in about 5. Perfect mixing, the slow end, takes 6 and 9. Through the nozzle alone it would take over half an hour.",
    "visual": {
     "type": "table",
     "title": "Purge at 20 L/min (out/purge.csv)",
     "cols": [
      "Target",
      "Volume changes",
-     "Ideal",
-     "Expected",
+     "Expected (purge CFD)",
+     "Perfect mixing",
      "Argon"
     ],
     "rows": [
      [
       "1000 ppm",
       "5.34",
+      "3.1 min",
       "6.3 min",
-      "12.5-31.3 min",
-      "251-627 L"
+      "62-125 L"
      ],
      [
       "500 ppm",
       "6.04",
+      "3.6 min",
       "7.1 min",
-      "14.2-35.4 min",
-      "283-708 L"
+      "73-142 L"
      ],
      [
       "100 ppm",
       "7.64",
+      "4.9 min",
       "9.0 min",
-      "17.9-44.9 min",
-      "359-897 L"
+      "98-179 L"
      ]
     ],
     "tags": [
@@ -3594,16 +3594,16 @@
     },
     {
      "k": "CFD: diffuser + vent",
-     "v": "2.6 min (R3: 3.1)",
+     "v": "3.1 min (R3.3; v1 2.6)",
      "tag": "model"
     },
     {
      "k": "Diffuser, vent",
-     "v": "not chosen",
+     "v": "G9: part not chosen",
      "tag": "gap"
     }
    ],
-   "gap": "Not designed: the purge diffuser and the door-top vent",
+   "gap": "Not chosen: the purge diffuser's and the door-top vent's parts (G9)",
    "min_s": 7
   },
   {
@@ -4556,7 +4556,7 @@
    "id": "4.0099",
    "section": "Before power",
    "heading": "The power budget",
-   "say": "Here's the power budget. The laser has its own 208 to 240 volt circuit. The cabinet and the PC draw about 560 watts typical on 120 volts. The scan head's chiller needs its own circuit too.",
+   "say": "Here's the power budget. The laser has its own 208 to 240 volt circuit. The cabinet and the PC draw about 560 watts typical on 120 volts. A chiller would need its own circuit too, if Facilities refuses the building water.",
    "visual": {
     "type": "table",
     "title": "Power budget (control/power-budget.csv)",
@@ -4626,10 +4626,10 @@
      ],
      [
       "C",
-      "Recirculating chiller ~1.4 kW cool",
-      "570 W",
-      "790 W",
-      "6.7 A"
+      "Recirculating chiller TEYU CW-6000",
+      "825 W",
+      "1914 W",
+      "17.4 A"
      ],
      [
       "D",

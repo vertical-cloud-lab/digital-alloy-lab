@@ -90,8 +90,9 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Powder, argon and room gear, unchanged:** respirators, a flame-resistant coat, bonding, non-sparking tools, a
     spill kit, storage, cylinder brackets, the O₂ bump test, lockout, first aid and an eyewash. CB 154 may already
     have the Class D extinguisher, the O₂ monitor, a qualifying vacuum, the eyewash and first aid; EHS is asked.
-  - **Cost:** FT-1 now comes to $48,500–78,000, with the trimmed kit and #408's and #409's lines (§3.8). With #412's
-    full kit, before those lines, it was $55,000–89,000.
+  - **Cost:** FT-1 now comes to $51,000–81,000, with the trimmed kit, #408's and #409's lines, and the building-water
+    loop (L10w) counted in place of the chiller (L10; issue 493) (§3.8). With #412's full kit, before those lines, it
+    was $55,000–89,000.
 
 - **Fixturing and stability (#409, 2026-12-12)** ([`fixturing.md`](analysis/out/fea/fixturing.md)).
   - **The bench.** The machine now stands on a real bench, Global Industrial's 606987BL: 72 × 36 in., a 1-3/4 in.
@@ -145,9 +146,9 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
     FreeCAD CAM: **81–164 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost:** **$48,500–78,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
-    digitizer) and FT-1T3's bed, **$41,500–69,000 without the monitoring set** (nearest $500, `out/summary.md`,
-    2026-12-13), against $70.5k–154.1k for PR 266's BOM. The safety kit is $7,500–11,500 of it, trimmed on 2026-12-13
+  - **Cost:** **$51,000–81,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
+    digitizer) and FT-1T3's bed, **$44,000–72,000 without the monitoring set** (nearest $500, `out/summary.md`,
+    2026-12-17, with the building-water loop L10w in place of the chiller L10, issue 493; $48,500–78,000 before), against $70.5k–154.1k for PR 266's BOM. The safety kit is $7,500–11,500 of it, trimmed on 2026-12-13
     from #412's $15,500–25,500 (§3.7a). Before #412's kit, FT-1 came to $42,500–67,500.
     Round 3, before FT-1T3, had $30.6k–49.8k; its rise was the shop time on v2's pieces.
   - **Time:** first tracks at 3.2–9.0 weeks, **first coupons at 4.2–11.0 weeks** and FT-1T3's first bars at
@@ -156,8 +157,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     11 working days, every piece is ready when the build needs it: first coupons at 3.5 weeks at the expected hours,
     4.6 at the high ones** ([`fab/out/plan.md`](fab/out/plan.md)). One person gives 5.5 weeks.
 - **FT-0 is FT-1's first half:** the same optics, box and heated plate without the stages, spread by hand with a 48 mm
-  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $35,000–57,500** ($28,500–50,000
-  without monitoring, with the safety kit as trimmed on 2026-12-13; $41,500–68,500 with #412's full kit), and it is
+  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $37,500–60,500** ($31,000–53,000
+  without monitoring, with the safety kit as trimmed on 2026-12-13 and the loop L10w in place of the chiller; $41,500–68,500 with #412's full kit), and it is
   worth doing even if FT-1 follows, because it checks the used laser chain inside its
   return windows.
 - **What FT-1 gives up**, all of which can come back later:
@@ -367,8 +368,10 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   - 0 clashes and 0 beam hits in all eight runs: S1, S2, FT-0, FT-1 with each of its three beds, FT-1 with the
     Thorlabs piston, and FT-1V.
   - The X-LSM150B's hopper over its whole travel and the plate over its stroke touch nothing.
-  - The door swings free to 26° (25° before #348 drew the head's real input stack: the camera met the old mirror-block
-    envelope), and the beam tube's half-shells slide out sideways with no contact.
+  - The door swings free to 25° on its hinges' L-pins, with the layer camera on it or unclipped; at 26° the door's
+    camera port meets the beam tube's lens collar (`ft_checks.py`, re-run 2026-12-17 for issue 493; the 26° here
+    before was about an estimated axis, and #350's 21° came from an older mirror-block envelope). The bed swap and
+    the renders open it to 21° (`P["door_open_deg"]`). The beam tube's half-shells slide out sideways with no contact.
   - Each plate-and-rod lifts 104 mm out of its bore clear. **The T3 block, with its nozzle and collector, comes out
     only with the cover-slide holder off.**
   - The worst beam margin over the blanks, counted to 2w at the far end of the pivot's range, is 2.1 mm, at the
@@ -440,8 +443,9 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   the X-LSM150B, so it keeps the Ø40 bed, the X-LSM100B and the Ø50.8 window.
 - **2, purge-only O₂:** FT-1T3 runs 86 L/min through a longer nozzle and a two-port collector, so the purge and
   cross-flow numbers in §3.4 are the Ø40's. While lasing, the box's 23.6 L turns over every 16 s (every 52 s at the
-  Ø40's 27 L/min). A purge at 86 L/min would reach 100 ppm in about 4–10 min by §3.4's mixing model (18–45 min at
-  20 L/min). Whether a purge alone is enough is still for FT-0's O₂ log to answer.
+  Ø40's 27 L/min). Through G9's low diffuser at 20 L/min, the Ø40 box's purge CFD reaches 100 ppm in about 4.9 min
+  (§3.4), as fast as the pre-CFD mixing estimate's 4–10 min at 86 L/min; the T3 bed's purge has no CFD of its own.
+  Whether a purge alone is enough is still for FT-0's O₂ log to answer.
 - **4, staffing the shop:** FT-1T3's pieces add 44–90 shop hours (139 at the high allowances), and the block's bore
   goes out for wire EDM (6–16 working days, estimated, not quoted).
 - **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens and a shorter post (MON1b, $170–256); the 16 mm
@@ -464,7 +468,7 @@ rest. Nothing has been measured, bought or sent.
 |---|---|---|---|
 | Nothing bought, built, quoted by a person, or reviewed by the LSO or EHS | [`day0/`](day0/README.md) | every request a person has to send, written out: the LSO, EHS and the Fire Marshal, Physical Facilities, the sellers and makers, BYU Purchasing. FT-1's laser-hazard numbers by PR 266's method: eyewear OD ≥ 5.3 for the direct 400 W, NHZ 162 m for the direct beam through the f-theta ([`lso-numbers.md`](day0/lso-numbers.md)) | still needs a person on day 0. BYU's laser-safety pages need a BYU login, so the forms themselves are not known |
 | The g3 gantry clash-checked only on its new members; renders on the braced frame | [`cad/`](cad/README.md) | g3 is the default. **0 clashes and 0 parts in the beam envelope** in S1, S2, FT-0, FT-1, FT-1V and the Thorlabs variant (29 / 53 / 88 / 106 / 108 / 105 parts); renders, STEP and progression redone. The head comes off with MK-09 once the collimator is out ([`head-service.md`](cad/out/head-service.md)) | none |
-| The gantry FEA's joints bonded | [`struct.md`](analysis/out/fea/struct.md) | **With real bolted joints, g3 is under the 60 Hz minimum.** With each joint a single T-slot bracket (estimated 1–10 kN·m/rad and 10–50 kN/mm, from Huth's bolt-flexibility formula), mode 1 drops from 61.9 Hz bonded to 43.9–54.4 Hz with the feet fixed, 41.1 Hz on a thick foot plate and 34.1 Hz on a bolted plate. The 12 brace ends matter most among the joints, and the feet more than any joint. Options (feet fixed / thick plate / bolted plate): both portals braced with stiff brace ends 72.8 / 64.4 / 57.5 Hz; **a low front diagonal and a back diagonal, brace ends stiffened, 70.7 / 62.0 / 54.8 Hz** (60.1 Hz on the thick plate with the other joints at the soft end). No option passes on plain bolted foot plates | **brace the portals:** a diagonal low in the front portal (the left post's foot to the right post at z 140, about 590 mm, clear of the door's front gap) and one in the back portal over the box (about 480 mm); a second bracket or a doweled end plate at all 16 brace ends; a 12–15 mm plate under each front post, bolted to the bench, and each back post bolted to its base rail through an end plate. Then **tap-test the built frame** against 60 Hz (`struct.md` 4c has the procedure). **In the CAD** (variant g4b, [`cad/README.md`](cad/README.md)): the two diagonals draw clean in S1, S2, FT-0 and FT-1, out of the beam, and leave the lid's front gap and 24° swing as on g3. Make the lower front diagonal removable: it stops FT-1V's cube door at 8° and blocks the box sliding off its rails. In FT-1V the back diagonal runs through the cube, so FT-1V needs its own back brace and its own FEA. g3 stays the model's default; the foot plates and second brackets aren't drawn yet, and the CAD ends the back diagonal 20 mm lower (z 255, clear of a knee brace): re-run as drawn, **70.3 / 61.6 / 54.5 Hz** (feet fixed / thick plate / bolted plate), still over 60 Hz on the thick plates |
+| The gantry FEA's joints bonded | [`struct.md`](analysis/out/fea/struct.md) | **With real bolted joints, g3 is under the 60 Hz minimum.** With each joint a single T-slot bracket (estimated 1–10 kN·m/rad and 10–50 kN/mm, from Huth's bolt-flexibility formula), mode 1 drops from 61.9 Hz bonded to 43.9–54.4 Hz with the feet fixed, 41.1 Hz on a thick foot plate and 34.1 Hz on a bolted plate. The 12 brace ends matter most among the joints, and the feet more than any joint. Options (feet fixed / thick plate / bolted plate): both portals braced with stiff brace ends 72.8 / 64.4 / 57.5 Hz; **a low front diagonal and a back diagonal, brace ends stiffened, 70.7 / 62.0 / 54.8 Hz** (60.1 Hz on the thick plate with the other joints at the soft end). No option passes on plain bolted foot plates | **brace the portals:** a diagonal low in the front portal (the left post's foot to the right post at z 140, about 590 mm, clear of the door's front gap) and one in the back portal over the box (about 480 mm); a second bracket or a doweled end plate at all 16 brace ends; a 12–15 mm plate under each front post, bolted to the bench, and each back post bolted to its base rail through an end plate. Then **tap-test the built frame** against 60 Hz (`struct.md` 4c has the procedure). **In the CAD** (variant g4b, [`cad/README.md`](cad/README.md)): the two diagonals draw clean in S1, S2, FT-0 and FT-1, out of the beam, and leave the lid's front gap and 24° swing as on g3 (25° on the merged model, issue 493). Make the lower front diagonal removable: it stops FT-1V's cube door at 8° and blocks the box sliding off its rails. In FT-1V the back diagonal runs through the cube, so FT-1V needs its own back brace and its own FEA. g3 stays the model's default; the foot plates and second brackets aren't drawn yet, and the CAD ends the back diagonal 20 mm lower (z 255, clear of a knee brace): re-run as drawn, **70.3 / 61.6 / 54.5 Hz** (feet fixed / thick plate / bolted plate), still over 60 Hz on the thick plates |
 | Fabrication on the round-1 model | [`fab/`](fab/) | ported to CAD v2 with g3: **47 pieces** (v1 35), 85 setups and 261 FreeCAD operations (v1 63 / 188), re-posted with no errors after the review's fixes. **81 / 166 / 249 shop hours to FT-1** (low / expected / high; v1 59 / 122 / 189). v2 adds the monitoring hardware, g3's plates and brackets, and the deck clamps | the schedule and the shop-time lines of `parts.csv` use these hours (below) |
 | The shop hours rest on allowances; nobody reviewed the programs | [`fab/review-r3.md`](fab/review-r3.md) | a separate review of round 2's 63 programs. The basics pass in all of them, but **six setups can't run with the tool library as defined, 194 Adaptive links would cut material as a Haas's dogleg rapids, MK-02a_B cuts its soft jaws, and the rod's 304 lead notch (MK-06) runs above the makers' charts**. The allowances' range is credible; its low end leaves out 10–20 h (fixtures, tool setting, sawing), and its expected case counts the CAM as written from scratch. FT-1 (v1): 77–98 h with the CAM fixed and a machinist on the floor, 92–125 h with a student doing half of it | **fixed on v2** ([`fab/README.md`](fab/README.md), round 3): 11,221 Adaptive links now run as feed moves, so no rapid cuts material on a Haas; the holder clears the stock in every setup; helix starts 1 mm up, outlines on flipped pieces split, a 304 cutter with a ramp entry, long-series drills. Two faults the v2 port had added are fixed too: MK-10c's lens bore left a 50 × 34 mm pillar, and its set-screw holes ran across the bore. 85 setups and 261 operations, no errors, with a setup sheet for each ([`setup-sheets.md`](fab/out/setup-sheets.md)). The review's own hours on v2: FT-1 107–137 h with a machinist, 129–178 h with a student, inside the allowances' 81–249 h |
 | Structural FEA on the round-1 model (lid, cube plate, rod) | [`struct.md`](analysis/out/fea/struct.md) | **The Saginaw door, as drawn, doesn't hold its gasket at a +50 mbar fault.** With one latch and two hinges its front corners lift: the seal starts to open at about +22 mbar, and 155 mm of the 1,314 mm line is open at +50 mbar. A 15–20 mm door return, or a toggle clamp near each front corner (~140 N each at +50 mbar), keeps ≥ 0.5 mm of the 1.0 mm squeeze. The cube plate (SF 32), window (SF 74) and rod (Euler 88 kN at 200 °C) still pass | measure the delivered door's return (the CAD draws 5.5 mm, an envelope); if it is under ~15 mm, add the two front clamps; set the purge's relief below +20 mbar (`parts.csv` E6, new) |
@@ -643,8 +647,9 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     backup, L1b (YLR-200-SM-EOS, $2,450), was still listed on 2026-12-10. Its photos show L1's 6U water-cooled chassis
     and connector strip (not the 4RU of IPG's brochure for the standard YLR-200), made in June 2009 for 230 VAC, 10 A;
     `P["laser"] = "L1b"` draws it in L1's place.
-  - **L1 is a 6U (266 mm), water-cooled chassis** with no fans, its water in and out on the back, so the chiller
-    (L10) is needed. Its process fiber leaves from the back through a ribbed bend restrictor and ends in IPG's own
+  - **L1 is a 6U (266 mm), water-cooled chassis** with no fans, its water in and out on the back, so it needs
+    cooling water: the building chilled-water loop L10w (Sterling dropped the chiller, L10, on 2026-12-16; a
+    CW-6000DN is the fallback if Facilities refuses, [`cooling/`](cooling/README.md)). Its process fiber leaves from the back through a ribbed bend restrictor and ends in IPG's own
     collimator, so L2 (a QBH collimator) isn't needed. MK-22b, now an adapter on the scan head's input plate, holds
     the collimator, bored to its measured diameter.
   - **The fiber's minimum bend radius is 100 mm unstressed, 200 mm stressed** (IPG's YLR user guide, p. 92). Its route,
@@ -675,14 +680,15 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     system used a 400 watt laser. We did not test this scanner separately." It comes with an objective of unknown focal
     length (Photonic Devices, marked "5428AO-A"), an adjustable focusing input lens, a goniometer-adjustable input mirror
     and a **water-cooled entrance aperture**, and no cables or manual. So the LINOS lens is only needed if the included
-    objective's focal length is wrong, and the aperture needs water (parts line L10).
+    objective's focal length is wrong, and the aperture needs water (parts line L10w).
   - **RTC5:** "tested using an IPG Photonics YLR-Series Laser System and is in good working condition" (P/N 117540.04,
     0–10 V analog out, 16-bit digital I/O). That is the same laser family as L1. **Round 2 drops it:** its head
     connector speaks only SL2-100, and the hurrySCAN 25 (SCANLAB test sticker dated 24.10.03) is an XY2-100 head. The
     used RTC4 PCIe ($400, eBay 366737163447) drives it natively ([`control/`](control/README.md) §6).
   - **YLR-400-SM-EOS:** "USED - GOOD CONDITION", "Unit in mint condition", "All warranty seals are in place", a 100 lb
     crate. Cooling, supply voltage, hours and the fibre end are not stated. If it is water-cooled it needs a ~1.5–3 kW
-    chiller, which parts line L10 allows for (up to $1.5k, estimate).
+    chiller, which parts line L10 allowed for (up to $1.5k, estimate). It is, and since 2026-12-16 the building
+    chilled-water loop L10w cools it instead (issue 493).
 - **Each of these is under BYU's $3,500 PCard limit** ([finserve.byu.edu](https://finserve.byu.edu/paying-for-goods-and-services)),
   so none waits for a purchase order. Whether a PCard may be used on eBay was not checked.
 - **Check each inside its return window.** On arrival, only what needs no emission: the label, the interface, the
@@ -823,17 +829,25 @@ far blank, at about 2.5 m/s, is the weak spot) and the bed shear is at most 0.15
 ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)); at PR 397's 110 L/min it is 20–24 std m³, so a third
 waits by the manifold. The purge table and the CFD below are the Ø40's.
 
-| O₂ target | Volume changes (perfect mixing) | Ideal time at 20 L/min | Expected (2–5× for dead space and porous powder) | Argon |
+| O₂ target | Volume changes (perfect mixing) | Expected at 20 L/min through G9's low diffuser (purge CFD) | Perfect mixing at 20 L/min (the slow end) | Argon |
 |---|---:|---:|---:|---:|
-| 1000 ppm | 5.3 | 6.3 min | 13–31 min | 0.25–0.63 m³ |
-| 500 ppm | 6.0 | 7.1 min | 14–35 min | 0.28–0.71 m³ |
-| 100 ppm | 7.6 | 9.0 min | 18–45 min | 0.36–0.90 m³ |
+| 1000 ppm | 5.3 | 3.1 min | 6.3 min | 0.06–0.13 m³ |
+| 500 ppm | 6.0 | 3.6 min (interpolated) | 7.1 min | 0.07–0.14 m³ |
+| 100 ppm | 7.6 | ≈ 4.9 min | 9.0 min | 0.10–0.18 m³ |
+
+*Issue 493 settled the purge time on the CFD below (model): through the diffuser low on one wall, with the nozzle
+off and the vent at the top open (`parts.csv` G9), argon fills the box from the floor up, faster than perfect
+mixing. Perfect mixing is the slow end, if the plate's heat or a leak stirs the box. Before the CFD this table
+expected 2–5× perfect mixing (13–31 min to 1000 ppm) for dead space and porous powder; the CFD's leak and powder
+budget (R3.4) puts the hopper's powder at 1.6 ppm after 5 min. `ftctl`'s simulated purge now follows the CFD
+(3.6 min to 1000 ppm, with the trace cell's 90 s of sampling; [`control/`](control/README.md) §1.1). The first
+purge's O₂ log measures it. The T3 bed has no purge CFD, so its argon budget keeps the older allowance.*
 
 - **Round 2's CFD of the purge** ([`analysis/out/cfd/results.md`](analysis/out/cfd/results.md), OpenFOAM, 23.2 L of
   gas meshed, 20 L/min, isothermal and leak-free):
   - **as drawn, purging through the slot nozzle alone is slow:** 33–50 min to 1000 ppm and 47–71 min to 100 ppm (no
-    buoyancy, two meshes), past the 13–31 / 18–45 min above, because the jet runs straight into the collector. An
-    analyzer on the collector's exhaust then reads about 4× under the box;
+    buoyancy, two meshes), past even perfect mixing's 6.3 / 9.0 min, because the jet runs straight into the collector.
+    An analyzer on the collector's exhaust then reads about 4× under the box;
   - **a diffuser low on one wall and a vent under the lid on the opposite wall** let the denser argon fill the box from
     the floor and push the air out: **2.6 min to 1000 ppm and about 5.0 min to 100 ppm** (box average, with buoyancy),
     against 6.2 / 8.9 min for perfect mixing. A high diffuser mixes instead (about 4.7 / 6.8 min); a high diffuser with
@@ -870,7 +884,8 @@ waits by the manifold. The purge table and the CFD below are the Ø40's.
   building exhaust. **Treat the filter as a fire hazard** (PR 266 §3.7): condensate can ignite on contact with air.
 - **Argon use** (round 2, `ftctl`'s simulated builds at the FE conductance): with the cross-flow dropped to a 5 L/min
   hold during dwells, a 15 mm build uses about 1.6–3.0 m³ while building (1.8 m³ with the block 20 K cooler, A 0.45),
-  plus 0.3–0.9 m³ for the purge, so about 2–4 builds per size-300 cylinder. Without the low flow in dwells it is about
+  plus about 0.4 m³ at the build flow while the plate heats and 0.06–0.18 m³ for the purge (the table above; issue
+  493), so about 2–4 builds per size-300 cylinder. Without the low flow in dwells it is about
   three times that ([`control/`](control/README.md) §7).
 - **The recirculating loop (issue 426, [`analysis/argon/`](analysis/argon/README.md)) is the fix once builds are
   routine.** A gas-tight blower moves the gas round through a settling trap, the HEPA, a cooler and a molecular-sieve
@@ -1058,14 +1073,15 @@ the supervisor doesn't read SIGN_LIT.
 
 ### 3.8 Parts and cost
 
-From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-13 with the trimmed safety kit), each line rounded to
+From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-13 with the trimmed safety kit, and 2026-12-17 with
+the building-water loop L10w counted in place of the chiller L10, issue 493), each line rounded to
 the nearest $500 on its own (so the groups need not add up to the total; exact sums in [`out/costs.csv`](out/costs.csv)).
 Since FT-1T3 (2026-12-09), FT-1 carries the three-bar bed, the X-LSM150B, the Ø100 window, the 600 W heater supply and
 the 86 L/min gas line; FT-0 and FT-1V keep the Ø40.
 
 | Group | FT-0 | FT-1 (FT-1T3 bed) | FT-1V |
 |---|---:|---:|---:|
-| Laser and optics (used) | $6,500–9,500 | $6,500–9,500 | $6,000–8,500 |
+| Laser and optics (used; with the cooling loop L10w) | $9,000–12,500 | $9,000–12,500 | $8,500–11,500 |
 | Scan control and computing | $2,500–5,000 | $2,500–5,000 | $2,500–5,000 |
 | Motion | $0–0 | $6,000–6,500 | $6,000–6,000 |
 | Enclosure and chamber | $2,000–2,500 | $2,000–3,000 | $12,000–14,500 |
@@ -1076,8 +1092,9 @@ the 86 L/min gas line; FT-0 and FT-1V keep the Ø40.
 | Glovebox (if the lab has none free) | $0–2,500 | $0–2,500 | $0–2,500 |
 | Monitoring (camera, lights, photodiode, AE, digitizer) | $6,000–7,500 | $7,000–9,000 | $6,500–8,500 |
 | Bench and fixturing (#409) | $1,500–2,000 | $1,500–2,000 | $1,500–2,000 |
-| **Total** | **$35,000–57,500** | **$48,500–78,000** | **$54,500–82,000** |
-| Total without monitoring | $28,500–50,000 | $41,500–69,000 | $48,000–73,500 |
+| **Total** | **$37,500–60,500** | **$51,000–81,000** | **$57,000–85,000** |
+| Total without monitoring | $31,000–53,000 | $44,000–72,000 | $50,500–76,500 |
+| With the chiller L10 counted instead of the loop (2026-12-13, before issue 493) | $35,000–57,500 | $48,500–78,000 | $54,500–82,000 |
 | With #412's full kit (2026-12-12), before #408's and #409's lines | $41,500–68,500 | $55,000–89,000 | $61,500–93,500 |
 | Before #412's safety kit (2026-12-12) | $29,000–46,500 | $42,500–67,500 | $49,000–71,500 |
 | Round 3 (2026-11-28), before FT-1T3 | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
@@ -1352,7 +1369,8 @@ drawings, and took the other workers' findings:
   sensor on the rod-end block, thermocouples and the digitizer.
 - **Checks:** 0 clashes and 0 parts in the scanned-beam envelope in every state and in the Thorlabs variant; the hopper
   over its full 101.6 mm and the plate over its 20 mm stroke without contact (exact booleans and a python-fcl mesh
-  sweep). The box door now opens, but only 24° before the layer camera meets the lens collar: tight for hand-spreading
+  sweep). The box door now opens, but only 24° before the layer camera meets the lens collar (round 2; 25° on the
+  merged model, below): tight for hand-spreading
   and plate changes. Gas: FT-0 24.2 L, FT-1 24.0 L, FT-1V 22.6 L.
 - **Round 3:** full checks, renders, STEP and progression on g3 (0 clashes and 0 beam hits in every state, 29–108
   parts); the cassette into the cube ([`cad/out/cassette.md`](cad/out/cassette.md)): the deck lies in the bottom face's
@@ -1448,7 +1466,8 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
    chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
    about $4.1k–5.5k with freight and a collimator if needed; three of the four are returnable, and every route uses
    them, including PR 266's. **L1's listing ended on 2026-12-06** (#348); the backup L1b was still listed on
-   2026-12-10. Both are water-cooled, so either needs the chiller (L10). SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
+   2026-12-10. Both are water-cooled, so either needs cooling water: the building loop (L10w, Sterling 2026-12-16), or the
+   CW-6000DN chiller if Facilities refuses the tie-in. SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
    driver package comes with it.
 4. **Staff the shop.** FT-1's parts are 81–166 shop hours on CAD v2 ([`fab/`](fab/)). Two people who program and cut
    full time for the first 11 working days keep FT-1's first coupons at 3.5 weeks (4.6 at the high hours); one person

@@ -336,16 +336,16 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 
 | state | method | target_ppm | minutes | argon_L |
 |---|---|---|---|---|
-| FT-0 | flow purge at 20 L/min | 1000 | 6.4 ideal, 13-32 expected | 257-643 |
-| FT-0 | flow purge at 20 L/min | 100 | 9.2 ideal, 18-46 expected | 368-921 |
-| FT-1 | flow purge at 20 L/min | 1000 | 6.3 ideal, 13-31 expected | 252-629 |
-| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-901 |
+| FT-0 | flow purge at 20 L/min | 1000 | 3.1 expected (purge CFD), 6.4 well mixed | 62-129 |
+| FT-0 | flow purge at 20 L/min | 100 | 5.0 expected (purge CFD), 9.2 well mixed | 99-184 |
+| FT-1 | flow purge at 20 L/min | 1000 | 3.0 expected (purge CFD), 6.3 well mixed | 61-126 |
+| FT-1 | flow purge at 20 L/min | 100 | 4.8 expected (purge CFD), 9.0 well mixed | 97-180 |
 | FT-1V | pump to 1 mbar, backfill argon | 100 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 1 mbar, backfill argon | 10 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 5 mbar, backfill argon | 100 | 2 cycles x (2.0 min pump + ~1 min fill) = 6 | 45 |
 | FT-1V | pump to 5 mbar, backfill argon | 10 | 2 cycles x (2.0 min pump + ~1 min fill) = 6 | 45 |
 
-Pump speed (1 L/s effective) and base pressures are estimates; the floor is set by leaks, outgassing and the argon's own O2, which the analyzer measures.
+The flow purge's expected time is the purge CFD's (R3.3, through G9's low diffuser with the nozzle off; model) scaled to each volume, and well mixed is the slow end (issue 493). Pump speed (1 L/s effective) and base pressures are estimates; the floor is set by leaks, outgassing and the argon's own O2, which the analyzer measures.
 
 ## 7. Enclosure air temperature (same load as `fast_track.py`)
 
