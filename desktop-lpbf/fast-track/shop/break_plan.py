@@ -545,12 +545,15 @@ FIXED = [
      "Brandon reviews them", "none (desk)"),
     (D(2026, 12, 29), "Josh", "Pi I/O node bring-up", "Flash the Pi 5's card and install the control software; test "
      "the MCC HATs on the bench as C2 and C3 land (about Dec 23-29). No cabinet needed", "none"),
-    (D(2026, 12, 29), "Josh", "laser check-in", "If the laser (L1) has landed (Dec 28 - Jan 5, through the ELLB freight "
-     "dock): unbox it, photograph the label, and measure the collimator for MK-22b's bore. No power", "none"),
+    # on L1's middle in-hand date, Wed Dec 30 (out/order-now.csv)
+    (D(2026, 12, 30), "Josh", "laser check-in", "If the laser (L1) has landed (Dec 28 - Jan 5, through the ELLB freight "
+     "dock; Dec 30 is its middle date), or the day it lands: unbox it, photograph the label, and measure the collimator "
+     "for MK-22b's bore. No power", "none"),
 ] + [(d, who, "receiving", "Pick up what landed at 350 EB (freight at the ELLB dock); check each box against "
       "out/order-now.csv's in-hand dates; photograph, log and shelve it. Unbox each used one-off the day it lands and "
       "check it inside its return window", "none")
-     for d, who in ((D(2026, 12, 22), "Audrey"), (D(2026, 12, 23), "Audrey"), (D(2026, 12, 28), "Audrey"),
+     for d, who in ((D(2026, 12, 21), "Audrey"), (D(2026, 12, 22), "Audrey"), (D(2026, 12, 23), "Audrey"),
+                    (D(2026, 12, 28), "Audrey"),
                     (D(2026, 12, 29), "Audrey"), (D(2026, 12, 30), "Audrey"), (D(2027, 1, 4), "Audrey"),
                     (D(2027, 1, 5), "Josh"))] + [(d, "Brandon", "video and CAM review (remote)", "Review the previous working day's POV videos (receiving, bench "
       "and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455", "none (remote)")

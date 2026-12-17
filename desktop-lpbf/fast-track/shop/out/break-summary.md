@@ -4,14 +4,14 @@
 | Fri Dec 18 | Chris | - | H2D prints MK-17b, MK-20a, MK-20c; hand-off (Chris) | CAM MK-10c, MK-06a (Chris) |
 | Sat Dec 19 | - | - | - | review (remote) (Brandon); prep (remote) (Audrey) |
 | Sun Dec 20 | - | - | - | CAM review (remote) (Brandon); prep (remote) (Audrey) |
-| Mon Dec 21 | Josh, Audrey | - | bench: MK-17b, MK-20a, MK-20c (Josh); 101 CTB favor session (Josh (if 101 CTB agrees)); CB 154 prep (Audrey) | CAM MK-15c, MK-12 (Audrey); CAM MK-06a, MK-03s, MK-15c (Josh); video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
+| Mon Dec 21 | Josh, Audrey | - | bench: MK-17b, MK-20a, MK-20c (Josh); 101 CTB favor session (Josh (if 101 CTB agrees)); CB 154 prep (Audrey); receiving (Audrey) | CAM MK-15c, MK-12 (Audrey); CAM MK-06a, MK-03s, MK-15c (Josh); video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
 | Tue Dec 22 | Josh, Audrey | - | **assembly: cabinet rails** (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
 | Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
 | Thu Dec 24 | BYU holiday | | | |
 | Fri Dec 25 | BYU holiday | | | |
 | Mon Dec 28 | Audrey | - | receiving (Audrey) | safety paperwork (Audrey); video and CAM review (remote) (Brandon) |
-| Tue Dec 29 | Josh, Audrey | - | Pi I/O node bring-up (Josh); laser check-in (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
-| Wed Dec 30 | Josh, Audrey | - | bench: MK-16, MK-15b (Audrey); bench: MK-09e, MK-18b, MK-22a, MK-02d, MK-11a, MK-11b, MK-16 (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
+| Tue Dec 29 | Josh, Audrey | - | Pi I/O node bring-up (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
+| Wed Dec 30 | Josh, Audrey | - | bench: MK-16, MK-15b (Audrey); bench: MK-09e, MK-18b, MK-22a, MK-02d, MK-11a, MK-11b, MK-16 (Josh); laser check-in (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
 | Thu Dec 31 | BYU holiday | | | |
 | Fri Jan 1 | BYU holiday | | | |
 | Mon Jan 4 | Chris, Josh, Audrey | - | bench: MK-02a, MK-02b, MK-04, MK-03, MK-07 (Chris); **assembly: gas panel** (Chris, Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |

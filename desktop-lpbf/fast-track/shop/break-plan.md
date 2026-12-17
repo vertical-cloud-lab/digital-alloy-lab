@@ -69,7 +69,8 @@ on issue 455 that evening.
   - **Bench work on the bought pieces:** SendCutSend's CNC pieces and OSH Cut's from Tue Dec 22 to Wed Dec 23, and
     SendCutSend's sheet pieces from Mon Dec 28 to Wed Dec 30.
   - **Dec 21, Dec 28 and Dec 29 now hold work that needs nothing new:** CB 154 prep and the safety paperwork the
-    approvals need (Audrey), and the Pi I/O node and the laser check-in (Josh).
+    approvals need (Audrey), and the Pi I/O node (Josh). The laser check-in goes on Wed Dec 30, the laser's middle
+    date.
   - **S1's frame:** from Mon Jan 4 to Tue Jan 5, when the 80/20 lengths are in. The gas panel moves up to Jan 4 in its
     place.
   - **101 CTB's Dec 21 session needs its stock on Sterling's card.** Placed by the office on Friday, McMaster's tubes
@@ -77,17 +78,20 @@ on issue 455 that evening.
   - **First tracks don't move: about Thu Jan 14.** S1's optics stay on Fri Jan 8, and the approvals, the PC and the
     chilled water hold first tracks until about then anyway.
   - **First coupons move from about Tue Jan 26 to about Thu Feb 4.** The Zaber stages (M1d and M2, with C5's 48 V
-    supply, about $6,500) are over the card's $3,500 limit, so they go on a requisition. It reaches Zaber about
+    supply, about $6,000) are over the card's $3,500 limit, so they go on a requisition. It reaches Zaber about
     Thu Jan 14 (Mon Dec 28 at best), and the stages are in hand about Wed Jan 20 - Fri Jan 29. FT-1 waits for them.
 - **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4 and the gas panel
-  until Thu Jan 7. First tracks still come about Thu Jan 14, but the stages slip to about Fri Feb 5
-  ([scenarios](#scenarios)).
+  until Thu Jan 7. At the expected hours nothing else moves: first tracks still come about Thu Jan 14, and the Zaber
+  stages still land Jan 20-29 ([scenarios](#scenarios)).
+- **If the requisition takes 3 weeks to reach Zaber** (15 office days, not 10), it gets there about Fri Jan 22. The
+  stages then land as late as Fri Feb 5, and first coupons slip to about mid-February.
 - **Card candidates** ([`order-now.md` section 0a](order-now.md#0a-card-candidates)). The card is the only route that
   skips the office's queue. It takes up to $3,500 a transaction, and an order can't be split to fit:
   - SendCutSend's two CNC pieces ($627): in hand Tue Dec 22, against Wed Dec 23 through the office, or Mon Dec 28 if
     the office misses Friday's cut-off;
-  - Xometry's six pieces: the same dates for about $550 less (about $1,500 on the card, about $2,000 through the
-    office);
+  - Xometry's six pieces: about $550 less (about $1,500 on the card, about $2,000 through the office), on slower tiers
+    that still make S2's Jan 6 and FT-0's Jan 7. MK-02a then lands about Jan 6, and MK-03 and MK-07 about Jan 7
+    instead of Jan 4. No assembly date moves;
   - 101 CTB's stock: the session can only happen with the card;
   - AutomationDirect's order ($1,000): the cabinet rails' parts a day sooner;
   - the used one-offs and L9: each held a day sooner, with no eBay paperwork in the office's queue;
@@ -101,17 +105,19 @@ on issue 455 that evening.
     CNC pieces loose enough (±.005″) for SendCutSend, which machines from the model alone. MK-09g's three M5 holes are
     tapped by hand at the bench.
   - **Xometry, after a fresh quote: MK-02a, MK-02b, MK-03, MK-04, MK-05 and MK-07, in hand about Jan 4-7.** On the
-    card, paid in the same sitting as the re-quote, they cost about $1,500 at the Dec 11 prices. Placed by the office a
-    day later, the cheaper tiers miss S2's Jan 6 and FT-0's Jan 7, so the same dates cost about $2,000. Each piece is
-    too tight for SendCutSend, and the shop couldn't finish it before assembly needs it. The Dec 16 re-quote stopped at
-    a captcha on Xometry's sign-in, so the re-quote needs Sterling.
+    card, paid in the same sitting as the re-quote, they cost about $1,500 at the Dec 11 prices, on tiers that still
+    land in time: MK-02b and MK-04 about Jan 4, MK-02a about Jan 6, and MK-03, MK-05 and MK-07 about Jan 7. Placed by
+    the office a day later, those tiers miss S2's Jan 6 and FT-0's Jan 7, so the office's order takes faster ones, for
+    about $2,000, in hand about Jan 4 (MK-05 about Jan 7). The day plan below uses the office's dates. Each piece is too
+    tight for SendCutSend, and the shop couldn't finish it before assembly needs it. The Dec 16 re-quote stopped at a
+    captcha on Xometry's sign-in, so the re-quote needs Sterling.
   - **Made in 117 EB from Wed Jan 6: MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a and MK-15c.** That is about
     40 h, CAM and bench work included.
     - MK-22b's bore is cut to the collimator as measured.
     - Xometry has no Macor for MK-03s.
     - The shop finishes each of the others within 2 working days of the date assembly needs it. Buying one of them in
-      time would cost $688 to $2,538. MK-15c is the exception: Xometry's economy tier, $244, is the fallback if
-      January's shop time runs short.
+      time would cost $688 to about $2,500. MK-15c is the exception: Xometry's economy tier, $244, is the fallback
+      if January's shop time runs short.
 - **When each state's pieces are done.** This is at the expected hours, with Chris, Josh and Audrey, plus Ronnie from
   Jan 6:
   - S1: Wed Jan 6;
@@ -129,6 +135,8 @@ on issue 455 that evening.
 - **Earliest first tracks (FT-0): about Thu Jan 14. Earliest first coupons (FT-1): about Thu Feb 4.**
   - Before the shops closed, the plan had Wed Jan 13 and Mon Jan 25. Before the ordering lag, it had Thu Jan 14 and
     Tue Jan 26.
+  - Jan 14 is the earliest. S1's checks and S2's full power share Jan 11-13 with S2's box and FT-0, so at the
+    expected hours Fri Jan 15 is more likely.
   - First tracks hold only if the LSO, EHS and Facilities clear their parts by about Jan 11-13. First coupons hold only
     if the Zaber requisition starts on Thursday. At the high end of the stages' lead, they come about Tue Feb 9. See
     the [critical path](#critical-path-to-first-tracks-and-first-coupons).
@@ -142,7 +150,9 @@ on issue 455 that evening.
   - Make MK-06a, the 304 stainless piston rod. SendCutSend can't make it, and Xometry would cost $688 to have it in
     time.
   - Then do MK-10a's lathe work as far as the day goes.
-  - The session moves no date in the plan, but it takes about 6 hours off January's first week.
+  - At the low and expected hours the session moves no date, but it takes about 4 hours off January's first week
+    (MK-06a's lathe and bench work; about 5 with MK-10a's lathe work). At the high hours it brings S1's optics, S2's
+    box and FT-0 a working day earlier.
   - The [tooling and stock](#101-ctb-on-mon-dec-21-if-the-favor-session-happens) have to be in hand by Fri Dec 18,
     which only Sterling's card can do. Without it, skip the session.
 - **The break goes to [work that needs no shop](#work-that-needs-no-shop):**
@@ -165,10 +175,10 @@ on issue 455 that evening.
 | Person | In person | Remote | In this plan | To confirm |
 |---|---|---|---|---|
 | Chris | Dec 17; Dec 18 until midday; back about Jan 4; classes from Jan 6 | reviews videos now and then | Dec 17-18: CAM, fit-check prints, 117 EB bookings for Jan 6-15, the hand-off video. Jan 4-5: bench and assembly. From Jan 6: 117 EB and assembly | hours on Jan 4-5 and from Jan 6 |
-| Josh | Dec 21-23, and Dec 28 on, outside BYU holidays; classes from Jan 6 | - | the 101 CTB session if it happens (Dec 21); bench work on the bought pieces; the cabinet; the Pi I/O node and the laser check-in (Dec 29); the gas panel and the frame (Jan 4-5); from Jan 6, 117 EB and assembly | Dec 17; TJ's answer about Dec 21; MFGEN 220 or ME EN 382 |
-| Audrey | "a lot" from Sat Dec 19; classes from Jan 6 | yes | Dec 19-20: remote prep and the receiving checklist. Dec 21: CB 154 prep and the safety paperwork. Dec 22-23, Dec 28-30 and Jan 4: receiving, the paperwork (Dec 28) and bench work (Dec 30). Jan 5: cabinet wiring. From Jan 6: 117 EB and assembly | her days and hours; machine sign-offs |
+| Josh | Dec 21-23, and Dec 28 on, outside BYU holidays; classes from Jan 6 | - | the 101 CTB session if it happens (Dec 21); bench work on the bought pieces; the cabinet; the Pi I/O node (Dec 29) and the laser check-in (Dec 30); the gas panel and the frame (Jan 4-5); from Jan 6, 117 EB and assembly | Dec 17; TJ's answer about Dec 21; MFGEN 220 or ME EN 382 |
+| Audrey | "a lot" from Sat Dec 19; classes from Jan 6 | yes | Dec 19-20: remote prep and the receiving checklist. Dec 21: CB 154 prep and the safety paperwork. Dec 21-23, Dec 28-30 and Jan 4: receiving, the paperwork (Dec 28) and bench work (Dec 30). Jan 5: cabinet wiring. From Jan 6: 117 EB and assembly | her days and hours; machine sign-offs |
 | Brandon | - | from Dec 19: videos, drawings, CAM, the order list | the order list and the buy-or-make table (Dec 19), the January CAM (Dec 20), then each working day's video and the next shop day's programs | time of day for reviews |
-| Ronnie | away until classes start; assumed in from Jan 6 | reviews videos | video reviews on Dec 21, 23 and 30, and Jan 5; from Jan 6, 117 EB, bench work and S1's optics | whether he's in from Jan 6, and his hours |
+| Ronnie | away until classes start; assumed in from Jan 6 | reviews videos | video reviews on Dec 21, 23 and 30, and Jan 5; from Jan 6, 117 EB, bench work and S1's optics (Jan 6-7), and S2's box (Jan 11) | whether he's in from Jan 6, and his hours |
 | Michael Keyes | works in 117 EB | - | word of any day 117 EB's lights are on over the break; Haas sign-offs from Jan 6 | - |
 | Jacob, Carl, Gage | unknown | unknown | the open slot in the "+ one more" scenario | availability |
 | Sterling | - | - | Thu Dec 17: the line to the ME office, the Zaber requisition, the card orders (SendCutSend by 1 pm Mountain, Xometry after its re-quote) and everything else through ME Orders; approvals | the ME office's answer |
@@ -209,7 +219,7 @@ These are the expected hours in scenario C:
 This is a copy of [`out/break-summary.md`](out/break-summary.md). [`out/break-days.md`](out/break-days.md) splits each
 day into sessions, with the low, expected and high hours and the supervision. The 101 CTB session shows on Dec 21 as an
 option: if it happens, Josh is there all day, and his bench and CAM work that day moves to Dec 28-29. The scenario
-table shows that this moves no date.
+table shows that this moves no date at the expected hours.
 
 <!-- summary:start (break_plan.py fills this in) -->
 | Date | In person | 117 EB machines (pieces, expected h) | Bench, prints and assembly | Remote and desk |
@@ -218,14 +228,14 @@ table shows that this moves no date.
 | Fri Dec 18 | Chris | - | H2D prints MK-17b, MK-20a, MK-20c; hand-off (Chris) | CAM MK-10c, MK-06a (Chris) |
 | Sat Dec 19 | - | - | - | review (remote) (Brandon); prep (remote) (Audrey) |
 | Sun Dec 20 | - | - | - | CAM review (remote) (Brandon); prep (remote) (Audrey) |
-| Mon Dec 21 | Josh, Audrey | - | bench: MK-17b, MK-20a, MK-20c (Josh); 101 CTB favor session (Josh (if 101 CTB agrees)); CB 154 prep (Audrey) | CAM MK-15c, MK-12 (Audrey); CAM MK-06a, MK-03s, MK-15c (Josh); video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
+| Mon Dec 21 | Josh, Audrey | - | bench: MK-17b, MK-20a, MK-20c (Josh); 101 CTB favor session (Josh (if 101 CTB agrees)); CB 154 prep (Audrey); receiving (Audrey) | CAM MK-15c, MK-12 (Audrey); CAM MK-06a, MK-03s, MK-15c (Josh); video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
 | Tue Dec 22 | Josh, Audrey | - | **assembly: cabinet rails** (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
 | Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
 | Thu Dec 24 | BYU holiday | | | |
 | Fri Dec 25 | BYU holiday | | | |
 | Mon Dec 28 | Audrey | - | receiving (Audrey) | safety paperwork (Audrey); video and CAM review (remote) (Brandon) |
-| Tue Dec 29 | Josh, Audrey | - | Pi I/O node bring-up (Josh); laser check-in (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
-| Wed Dec 30 | Josh, Audrey | - | bench: MK-16, MK-15b (Audrey); bench: MK-09e, MK-18b, MK-22a, MK-02d, MK-11a, MK-11b, MK-16 (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
+| Tue Dec 29 | Josh, Audrey | - | Pi I/O node bring-up (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
+| Wed Dec 30 | Josh, Audrey | - | bench: MK-16, MK-15b (Audrey); bench: MK-09e, MK-18b, MK-22a, MK-02d, MK-11a, MK-11b, MK-16 (Josh); laser check-in (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
 | Thu Dec 31 | BYU holiday | | | |
 | Fri Jan 1 | BYU holiday | | | |
 | Mon Jan 4 | Chris, Josh, Audrey | - | bench: MK-02a, MK-02b, MK-04, MK-03, MK-07 (Chris); **assembly: gas panel** (Chris, Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
@@ -262,7 +272,8 @@ How the plan is filled ([`break_plan.py`](break_plan.py)):
     worst), because its page gives no lead time.
   - The 80/20 lengths arrive about Jan 4-5. The laser (L1, on the card) arrives about Wed Dec 30, through BYU's freight
     dock at the ELLB.
-  - In the "350 EB closed" scenario, everything due between Dec 19 and Jan 3 arrives Mon Jan 4 instead.
+  - In the "350 EB closed" scenario, everything due between Dec 19 and Jan 3 arrives Mon Jan 4 instead, except OSH
+    Cut's pieces: their will-call in Spanish Fork stays Wed Dec 23.
 - **Left out:** the pieces waiting on a decision (MK-08a-e on the feed piston, issue 422; MK-15d on MON5), and FT-1T3's
   and FT-1V's pieces.
 
@@ -275,14 +286,14 @@ How the plan is filled ([`break_plan.py`](break_plan.py)):
 | Receiving checklist | Audrey | Dec 19-20 (remote) | what to measure on each bought piece, from its drawing |
 | CB 154 prep | Audrey | Mon Dec 21 | clear and measure the bench area; mark S1's footprint and the cabinet's place; check the outlets, the network drop and where the chilled-water tap is; set up a receiving shelf with bins labeled by `parts.csv` id. Needs nothing new |
 | Safety paperwork | Audrey, with Brandon's review | Mon Dec 21 and Mon Dec 28 (desk) | drafts of the laser SOP and the authorized-user list (S11) for the LSO, then the powder-handling notes for EHS's review. The LSO's word and EHS's review gate first tracks |
-| Receive and check each delivery | Audrey (Josh on Jan 5) | each working day 350 EB may take in packages: Dec 22-23, Dec 28-30, Jan 4-5 | pick up at 350 EB, and freight over 70 lb (the laser, the bench) at the ELLB freight dock; photos and a POV video of each. Unbox each used one-off (L1, L3, L4, L5b, G5) the day it lands, and check it while it can still be returned |
+| Receive and check each delivery | Audrey (Josh on Jan 5) | each working day 350 EB may take in packages: Dec 21-23, Dec 28-30, Jan 4-5 | pick up at 350 EB, and freight over 70 lb (the laser, the bench) at the ELLB freight dock; photos and a POV video of each. Unbox each used one-off (L1, L3, L4, L5b, G5) the day it lands, and check it while it can still be returned |
 | CAM and simulation for the pieces kept for January | Chris (Dec 17-18), Josh and Audrey (Dec 21), Brandon (Dec 20, then before each shop day) | by Tue Jan 5 | simulate in CAMotics or NC Viewer. The set-up sheets are in [`../fab/out/setup-sheets.md`](../fab/out/setup-sheets.md). Every January program should be proven in simulation before Jan 6 |
 | Fit-check prints | Chris | Thu Dec 17 on 117 EB's printers (its last open day), then the lab's H2D | window stack MK-02a/d/e, beam-tube half-shells MK-10a, T3 block and heater plate MK-24/25, T3 nozzle and collector MK-27a/c. If 101 CTB happens, also two Ø88.8 end plugs for MK-10a |
-| Bench work on the bought pieces | Josh, Audrey and Chris | Wed Dec 23 (SendCutSend CNC and OSH Cut), Wed Dec 30 (SendCutSend sheet), Jan 4-7 (Xometry) | deburr and check each piece, and tap MK-09g's three M5 holes by hand |
+| Bench work on the bought pieces | Josh, Audrey, Chris and Ronnie | Wed Dec 23 (SendCutSend CNC and OSH Cut), Wed Dec 30 (SendCutSend sheet), Jan 4-7 (Xometry) | deburr and check each piece, and tap MK-09g's three M5 holes by hand |
 | Cabinet: DIN rails cut and loaded, labeled and pre-wired | Josh | Tue Dec 22 | AutomationDirect's rail parts (C6), in on Dec 22 through ME Orders (Dec 21 on the card). This needs no enclosure, laser or frame |
 | Pi I/O node bring-up | Josh | Tue Dec 29 | flash the Pi 5's card and install the control software; test the MCC HATs on the bench as C2 and C3 land (about Dec 23-29). No cabinet needed |
-| Laser check-in | Josh | Tue Dec 29, if it has landed | unbox the laser (L1: Dec 28 - Jan 5, through the ELLB freight dock), photograph its label, and measure the collimator for MK-22b's bore. No power |
-| Cabinet: enclosure, supplies, relays and the Pi I/O node (C2-C6, C6b) | Josh and Audrey | Tue Jan 5 | once its parts are in: the supplies (C5) about Jan 4 and the 80/20 table (C6b) about Jan 5 |
+| Laser check-in | Josh | Wed Dec 30 (the laser's middle date), or the day it lands | unbox the laser (L1: Dec 28 - Jan 5, through the ELLB freight dock), photograph its label, and measure the collimator for MK-22b's bore. No power |
+| Cabinet: enclosure, supplies, relays and the Pi I/O node (C2-C6, C6b) | Josh and Audrey | Tue Jan 5 | once its parts are in: C5's 24 V supply about Jan 4 and the 80/20 table (C6b) about Jan 5. C5's 48 V supply rides on the Zaber requisition (Jan 20-29), and only the stages need it |
 | Gas panel (G1, G3, G7, G10, G10d) | Chris and Josh | Mon Jan 4 | G7's valves and G10's hardware have no part chosen yet, so they are assumed in by Jan 4 (Jan 7 at worst). Choosing them on Dec 17, from McMaster, would put them in about Dec 22 and move the panel into the break. No argon until FT-0 |
 | 80/20 frame and bench (B1, B2) | Chris and Josh | Tue Jan 5 | the lengths are ordered cut only, so tap their ends by hand at the bench. The bench (B1) lands about Jan 4, through the ELLB freight dock, and the lengths about Jan 5 |
 | Reviewing the build videos | Brandon (each working day), Ronnie and Chris (Dec 21, 23 and 30), Ronnie (Jan 5) | within a day | comments on issue 455 |
@@ -296,13 +307,14 @@ this schedule:
 - **Thu Dec 17, first thing (Sterling):**
   - the line to the ME office about its break staffing and Thursday's and Friday's order cut-off (it's under
     [Sterling's questions](#open-questions-short-enough-to-paste-into-slack));
-  - the Zaber requisition (M1d, M2 and C5's 48 V supply, about $6,500), the slowest order to place. It reaches Zaber
-    about Thu Jan 14 (Mon Dec 28 at best), and FT-1's first coupons wait for it.
+  - the Zaber requisition (M1d, M2 and C5's 48 V supply, about $6,000), the slowest order to place. It reaches Zaber
+    about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks), and FT-1's first coupons wait for it.
 - **Thu Dec 17, on Sterling's card:**
   - **SendCutSend CNC, by 1 pm Mountain (12:00 PM Pacific):** MK-09c (4 pieces) and MK-09g (2 pieces), $627.36, in
     hand Tue Dec 22 ([`order-now.md` section 5b](order-now.md#5b-cnc-pieces-bought-outside-follow-up-of-dec-16-no-shop-access-dec-18---jan-5)).
   - **Xometry, in the same sitting as a fresh quote:** MK-02a, MK-02b, MK-03, MK-04, MK-05 (10 pieces) and MK-07, about
-    $1,500 at the Dec 11 prices, in hand about Jan 4-7. Section 5b gives each piece's tier and date.
+    $1,500 at the Dec 11 prices, in hand about Jan 4-7 (MK-02a about Jan 6; MK-03, MK-05 and MK-07 about Jan 7).
+    Section 5b gives each piece's tier and date.
   - The used one-offs (L1, L3, L4, L5b, G5) and L9, each its own order under the limit.
   - Only if the 101 CTB session happens: MK-06a's and MK-10a's tubes from McMaster, and whatever of the
     [tooling below](#101-ctb-on-mon-dec-21-if-the-favor-session-happens) can't be borrowed, for Fri Dec 18.
@@ -314,8 +326,9 @@ this schedule:
   - the cabinet's DIN-rail parts from AutomationDirect (C6), in hand Tue Dec 22;
   - the 80/20 lengths, cut only, in hand about Jan 4-5.
 - **If the card isn't used,** SendCutSend's two CNC pieces and the six Xometry pieces go through ME Orders too.
-  SendCutSend's then land Wed Dec 23 if the office places them by 1 pm Mountain on Friday (Mon Dec 28 if not), and
-  Xometry's cost about $2,000 for the same dates.
+  SendCutSend's then land Wed Dec 23 if the office places them by 1 pm Mountain on Friday (Mon Dec 28 if not).
+  Xometry's need faster tiers to stay in time: about $2,000, in hand about Jan 4 (MK-05 about Jan 7). The day plan uses
+  these dates.
 - **These can't arrive before Jan 6:**
   - the Zaber stages (above), about Jan 20-29;
   - G10b, the cylinder stand. S22's wall brackets stand in until it comes;
@@ -355,12 +368,12 @@ from Dec 19 to Jan 3.
 | Orders approved | Thu Dec 17 | Sterling. The ME office places most of them Fri Dec 18 (ask it Thursday morning about break staffing and the cut-off). SendCutSend's cut-off is 12:00 PM Pacific (1 pm Mountain); Xometry needs a fresh quote |
 | Zaber requisition reaches Zaber | about Thu Jan 14 (Mon Dec 28 at best) | the ME office and BYU Purchasing: over $3,500, so a PO; past the $5,000 at which Purchasing recommends bids; Zaber may need setting up as a vendor |
 | Cabinet rails on the bench | Tue Dec 22 (Mon Dec 21 on the card) [Mon Jan 4] | AutomationDirect's rail parts (C6) |
-| SendCutSend CNC and OSH Cut pieces in, then bench work | Wed Dec 23 (SendCutSend Tue Dec 22 on the card) [Mon Jan 4] | the Dec 17 orders; SendCutSend's land Mon Dec 28 if the office misses Friday's cut-off |
+| SendCutSend CNC and OSH Cut pieces in, then bench work | Wed Dec 23 (SendCutSend Tue Dec 22 on the card) [SendCutSend's Mon Jan 4; OSH Cut's will-call stays Wed Dec 23] | the Dec 17 orders; SendCutSend's land Mon Dec 28 if the office misses Friday's cut-off |
 | 80/20 frame lengths in | about Tue Jan 5 (Dec 29 to Jan 7) | ordered cut only on Dec 17, placed Dec 18 |
 | Gas panel | Mon Jan 4 [Thu Jan 7] | G7 and G10 (no part chosen yet, assumed in Jan 4, Jan 7 at worst) |
 | S1: bench, frame and fiber mast | Tue Jan 5 | the frame lengths and the bench (B1, about Jan 4) |
-| Cabinet wired | Tue Jan 5 | the supplies (C5) about Jan 4 and the 80/20 table (C6b) about Jan 5 |
-| Xometry pieces in | about Jan 4-7 | a fresh quote and the order on Dec 17 (on the card; through the office the same dates cost about $550 more) |
+| Cabinet wired | Tue Jan 5 | C5's 24 V supply about Jan 4 and the 80/20 table (C6b) about Jan 5. C5's 48 V supply comes with the Zaber requisition, and only the stages need it |
+| Xometry pieces in | about Jan 4-7 | a fresh quote and the order on Dec 17. The dates here are the office's; on the card it costs about $550 less, on slower tiers that still make S2 and FT-0 (MK-02a about Jan 6, MK-03 and MK-07 about Jan 7) |
 | S1's last shop piece (MK-22b) | Wed Jan 6 | 117 EB's first day; the collimator, which comes with the laser (L1, on the card: about Wed Dec 30 through the ELLB freight dock, Tue Jan 5 at worst) |
 | S1: laser, head and optics on the bench | Fri Jan 8 | MK-22b; the laser, head, lens and card; the cabinet |
 | S1: guide-laser and scanner checks (2 days) | Mon-Tue Jan 11-12 | **a PC with a free PCIe slot (C1: a spare in the lab, or a new one, Mon Jan 11 through ME Orders or Fri Jan 8 on the card); the LSO's word on guide-laser work** |
@@ -368,9 +381,12 @@ from Dec 19 to Jan 3.
 | S2: full power into the dump | about Wed Jan 13 | **the LSO's registration and SOP; the 208/240 V circuit; the chilled-water loop (L10w)**; the PATLITE tower light (about 15 days). L10w takes 12-13 business days from its order, so about Tue Jan 12 if approved Dec 17. If Facilities answers after Fri Dec 18, only the card places it before Jan 4. With the in-stock ASCO 8210G002 in place of the Bürkert valve it takes days, if the tap gives 0.35 bar or more ([`../cooling/README.md`](../cooling/README.md)) |
 | FT-0: in the box, then purge and heat | Tue Jan 12 and Wed Jan 13 | S2's box; FT-0's pieces (Thu Jan 7; MK-03, MK-04, MK-05 and MK-07 from Xometry); argon (G2, a call); the O2 analyzer (G5) |
 | **FT-0: first tracks** | **about Thu Jan 14** | S2 at full power; **EHS's review of the aluminum powder work** |
-| Zaber stages in hand | about Tue Jan 26 (Wed Jan 20 - Fri Jan 29) [Fri Feb 5] | the requisition, then Zaber's 3-10 business days with customs |
-| FT-1: upgrade, re-commission, powder layers (3 days), coupons (2 days) | **about Thu Feb 4** for first coupons (Tue Feb 9 at the high end) | about 7 working days after the stages land; FT-1's pieces (Fri Jan 8); MLK Day (Jan 18) is a BYU holiday |
+| Zaber stages in hand | about Tue Jan 26 (Wed Jan 20 - Fri Jan 29; Fri Feb 5 if the requisition takes 3 weeks) | the requisition, then Zaber's 3-10 business days with customs. 350 EB's break closure doesn't move it |
+| FT-1: upgrade, re-commission, powder layers (3 days), coupons (2 days) | **about Thu Feb 4** for first coupons (Tue Feb 9 at the high end; about mid-February if the requisition takes 3 weeks) | about 7 working days after the stages land; FT-1's pieces (Fri Jan 8); MLK Day (Jan 18) is a BYU holiday |
 
+- **These are the earliest dates.** The plan doesn't place S1's checks (about 14 h) or S2 at full power (about 7 h),
+  because each waits on a gate. On Jan 11-12, S2's box and FT-0 leave about 8 person-hours free, so at the expected
+  hours the checks run into Wed Jan 13, full power into Thu Jan 14, and first tracks come about Fri Jan 15.
 - **Slack.** FT-0 goes into the box on Tue Jan 12, so the Xometry pieces due about Jan 7 have about two working days in
   hand. S1's optics on Jan 8 lead the PC and the LSO by a working day. FT-1's pieces (Jan 8) lead the stages by about
   two weeks.
@@ -395,7 +411,7 @@ prices and dates, and the reason for its call.
 |---|---|---|---|
 | SendCutSend, on Sterling's card Dec 17 by 1 pm Mountain (12:00 PM Pacific) | MK-09c (4), MK-09g (2) | $627.36 (the Dec 16 live price) | Tue Dec 22; through ME Orders, Wed Dec 23 (Mon Dec 28 if the office misses Friday's cut-off) |
 | Xometry, on Sterling's card Dec 17 after a fresh quote | MK-02b, MK-04 (standard); MK-02a, MK-07 (domestic economy); MK-03, MK-05 (10) (economy) | $1,679.22 at the Dec 11 prices. Through ME Orders, placed a day later: $2,232.06 (MK-05 domestic economy, the rest standard) | about Jan 4-7 either way |
-| 117 EB from Wed Jan 6 | MK-22b, MK-10a, MK-10c, MK-06a, MK-03s (4), MK-19b (2), MK-21a (2), MK-15c | about 40 h, CAM and bench work included | Jan 6-11 |
+| 117 EB from Wed Jan 6 | MK-22b, MK-10a, MK-10c, MK-06a, MK-03s (4), MK-19b (2), MK-21a (2), MK-15c | about 40 h, CAM and bench work included | Jan 6-8 |
 
 - **SendCutSend** machines 6061-T6 only, from the model, to ±.005″ overall ("We do not offer specialized or custom
   tolerancing for milled parts"), and doesn't tap unless asked.
@@ -405,12 +421,12 @@ prices and dates, and the reason for its call.
     its default media-blast finish ([`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)).
   - Order from the STEP files in [`../fab/`](../fab/) and keep the default finish.
 - **Xometry** quoted each piece with its drawing, so to its tolerances.
-  - Today's re-quote stopped at a "Verification Required" slider captcha on Xometry's sign-in, and the run stopped there
-    without trying it.
+  - The Dec 16 re-quote stopped at a "Verification Required" slider captcha on Xometry's sign-in, and the run stopped
+    there without trying it.
   - Re-quote from a browser that passes the check, and check each piece's own date before ordering.
   - Its holiday page says CNC orders had to be in by Dec 9 to arrive by Dec 31, so the plan's estimates start at Jan 4.
   - Each estimate counts from the day the order is placed. Placed by the office on Friday, MK-02a, MK-03, MK-05 and
-    MK-07 need a faster tier to make the same dates, which is the $553 between the card and the office.
+    MK-07 need a faster tier to stay in time, which is the $553 between the card and the office.
   - The economy tier is made outside the US, so allow for customs.
 - **MK-22b stays in the shop, whatever the price.** Its bore is cut to the collimator's measured diameter + 0.10, and
   the collimator comes with the laser.
@@ -479,8 +495,9 @@ as "usually on hand", so borrow what the lab has and buy the rest on Dec 17.
 | Shop kit | chip brush, rags, hex keys (inch and metric), adjustable wrench, IPA to degrease the rod, labeled bags, printed drawings | all | 1 |
 | PPE | Z87 safety glasses and closed shoes; no gloves at the spindles | all | each person |
 
-**Stock, in hand by Fri Dec 18, on Sterling's card.** McMaster's pages read "Delivers tomorrow" on Dec 16. Someone has
-to receive it on Friday.
+**Stock, in hand by Fri Dec 18, on Sterling's card.** The McMaster stock pages read on Dec 16 said "Delivers tomorrow",
+but neither tube's page was read (no part number is chosen yet), so check that its page says so before paying. Someone
+has to receive it on Friday.
 
 | Piece | Stock | Bring | Part number |
 |---|---|---|---|
@@ -546,8 +563,9 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
   - purge and heat moves from Thu Jan 14 to Wed Jan 13.
 - **With Chris and Josh alone,** at the expected hours S1's optics wait until Thu Jan 14 and S2's box isn't done by
   Jan 15. FT-1's pieces are done by Tue Jan 12, because assembly waits on parts and leaves them the hours.
-- **The 101 CTB session moves no date.** It frees about 6 hours in January's first week, which is buffer against the
-  high hours.
+- **The 101 CTB session moves no date at the low and expected hours.** It frees about 4 hours in January's first week
+  (about 5 with MK-10a's lathe work), which is buffer against the high hours: there it brings S1's optics, S2's box and
+  FT-0 in the box a working day earlier.
 - **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4 and the gas panel
   until Thu Jan 7. At the expected hours nothing else moves: S1's optics stay Fri Jan 8 and purge and heat Wed Jan 13.
   At the high hours it also moves the gas panel to Mon Jan 11 and FT-1's pieces from Mon Jan 11 to Thu Jan 14, still
@@ -558,10 +576,10 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
 ## Open questions, short enough to paste into Slack
 
 - **Chris:**
-  - Can you book 117 EB's ST-25Y, DM-1 and VF-4 for Jan 6-15 tomorrow? The plan uses Jan 6-8.
+  - Can you book 117 EB's ST-25Y, DM-1 and VF-4 for Jan 6-15 on Thu Dec 17? The plan uses Jan 6-8.
   - Is it OK to anodize MK-19b and MK-21a after first tracks? Otherwise FT-0 waits for an anodizer.
   - When the laser lands (Dec 28 - Jan 5, through the ELLB freight dock), can someone measure the collimator, so
-    MK-22b's bore is set before Jan 6? The plan has Josh check it in on Tue Dec 29 if it's there.
+    MK-22b's bore is set before Jan 6? The plan has Josh check it in on Wed Dec 30, or the day it lands.
   - How many hours a day can you give from Jan 6? The plan assumes 4.
 - **Josh:**
   - Will TJ open 101 CTB on Mon Dec 21 as a favor? We need to know by noon on Thu Dec 17, so the stock and tooling can
@@ -579,7 +597,8 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
   - Can you check `order-now.md` and `out/cnc-compare.md` on Sat Dec 19, and the January CAM on Sun Dec 20?
   - What time of day suits you for reviewing each working day's video?
 - **Ronnie:**
-  - Are you in from Wed Jan 6? The plan has you at 117 EB, the bench and S1's optics on Jan 6-7 and Jan 11.
+  - Are you in from Wed Jan 6? The plan has you at 117 EB, the bench and S1's optics on Jan 6-7, and on S2's box on
+    Jan 11.
   - Do the video reviews on Dec 21, 23 and 30 work for you, and the gas panel's on Jan 5?
 - **Michael Keyes:**
   - If 117 EB's lights are on any day between Dec 18 and Jan 5, could you let Chris or Josh know?
@@ -590,7 +609,7 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
   - **First thing Thursday, send the ME office this line:** "Over the winter break, will the ME office place orders and
     receive packages on Dec 21-23 and Dec 28-30? And what is the latest time on Thu Dec 17 and Fri Dec 18 for an
     approved order to be placed the same day?"
-  - Can the Zaber requisition (M1d, M2 and C5's 48 V supply, about $6,500) start Thursday morning? Is Zaber set up as a
+  - Can the Zaber requisition (M1d, M2 and C5's 48 V supply, about $6,000) start Thursday morning? Is Zaber set up as a
     vendor, and does Purchasing want bids at that size? Each office day it waits moves first coupons about a day.
   - Can SendCutSend's two CNC pieces (by 1 pm Mountain), the six Xometry pieces (in the same sitting as the re-quote),
     the used one-offs and L9 go on your card on Thursday? And 101 CTB's stock, if that session happens?
