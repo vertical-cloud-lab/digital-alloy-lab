@@ -13,8 +13,12 @@ number and rule here; the study's are screening estimates.
 ([risk.byu.edu/ehs/shp/laser-safety](https://risk.byu.edu/ehs/shp/laser-safety); sign-in required). RMS's public
 [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists a program manager for
 laser safety in its Academic and Laboratory Safety office; the public route is RMS's
-[contact page](https://risk.byu.edu/about/contact-us) (LPBF day-0 README §1, read 2026-12-09). On 2026-12-17 every
-risk.byu.edu page returned HTTP 403 to this run, so none of this could be re-checked: confirm it from a BYU account.
+[contact page](https://risk.byu.edu/about/contact-us) (LPBF day-0 README §1, read 2026-12-09). On 2026-12-17
+risk.byu.edu refused the runner (HTTP 403), so both pages were read again through the lab's BYU network link
+(read-only): the contact page lists an Academic and Laboratory Safety office with an academic safety manager and an
+academic safety officer, and the "Who should I contact?" page lists Laser Safety among the academic safety manager's
+programs. The Laser Safety program page itself asks for a BYU sign-in, so its requirements (registration, training,
+SOP form) are still unread: read them from a BYU account before sending.
 
 **Who sends it, and when:** whoever Sterling names, from a BYU account. Send it after the LPBF's request (the DED
 would share its laser program, eyewear, signs and SOP pattern) and **before the DED's laser or enclosure is ordered**:

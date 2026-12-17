@@ -12,8 +12,16 @@ plan both in one work order and one visit. FT-1's part is Facilities' work, outs
 `budget-35k/README.md`, "Cooling"), so the message asks for the two machines' costs to be split.
 
 **To:** BYU Physical Facilities, as a follow-up to the visit (it went through the college's facility manager, as
-R4939 did). Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. Its pages refuse the runner
-(HTTP 403), so this route comes from a search engine's copy, read 2026-12-17.
+R4939 did). Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. PF's pages refuse the runner,
+so they were read on 2026-12-17 through the lab's BYU network link (read-only):
+- **The route is a work order** ([pf.byu.edu/wo](https://pf.byu.edu/wo), [FAQ](https://pf.byu.edu/wo/faq)). The
+  college's representative files an online request, PF assigns a project administrator, and PF's designers and
+  engineers prepare a preliminary design and a cost estimate. **Estimates are free**, and work over $800 typically
+  gets one.
+- **Over $5,000, the work needs approval** as a priority project of the college's dean or director and a vice
+  president. Plans II–IV (about $6,500–8,500 for both machines, estimate) would likely need it, and plan I (about
+  $5,000) is at the line. A request canceled after the estimate is charged 1 %.
+- So ask for the estimate early: it costs nothing, and the approval step adds time to every plan's lead time.
 
 **Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there and
 what each plan adds; byu-vcl PR 441's floor plan

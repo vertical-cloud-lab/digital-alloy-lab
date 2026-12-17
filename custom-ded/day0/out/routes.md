@@ -259,5 +259,5 @@ With any of them the DED can't build while the atomizer melts. The campaign twin
 | `thhn12` | https://www.elliottelectric.com/P/Item/COP/THHN12STBK500/ | #12 THHN copper: $0.26/ft |
 | `emt12` | https://www.elliottelectric.com/P/Item/CON/EMT12/ | 1/2 in. EMT: $0.63/ft ($6.26 per 10 ft) |
 
-Inputs whose source key is `estimate` are the author's estimates. Not found in public data: hours for a 480Y/277 V panelboard, a 3-pole switch or breaker, and a Kirk lock's price; BYU Physical Facilities' rates (pf.byu.edu refused the runner).
+Inputs whose source key is `estimate` are the author's estimates. Not found in public data: hours for a 480Y/277 V panelboard, a 3-pole switch or breaker, and a Kirk lock's price; BYU Physical Facilities' rates. PF's work-order pages ([pf.byu.edu/wo](https://pf.byu.edu/wo) and its FAQ, read 2026-12-17 through the lab's BYU network link because they refuse the runner) publish no shop rates: they say estimates are free, work over $800 typically gets one, and work over $5,000 needs a dean's or director's and a vice president's approval as a priority project.
 
