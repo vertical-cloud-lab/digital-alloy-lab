@@ -142,6 +142,9 @@ so its BOM counterpart is G05, not a new line.
 
 - Done: 20 rows in `options.csv` (12 enclosures, X-GAS, FW-EXHAUST, 2 argon supplies, 4 analyzers), the gas model,
   the front, `pick.json`, the BOM proposals.
+- Done: copies of the stream-gas results the local-shielding rows use are in `out/stream-gas-shield.json` and
+  `out/stream-gas-purge.json` (the sim folder itself is untouched). Lead times for the glovebox and purifier rows stay
+  estimates: MTI's page states none (re-read 05:12 UTC), and Western makers quote only.
 - Not done: E-BOOTH, E-TENT, E-ROBOTCELL and FW-EXHAUST carried from the fast track without a re-read (all gated
   out or facility work). Resume: re-read their `source_url`s with WebFetch, then
   `python3 build_options.py && python3 front.py && python3 make_pick.py`.
@@ -151,7 +154,7 @@ so its BOM counterpart is G05, not a new line.
 
 ## Reads
 
-35 reads logged in [`reads.csv`](reads.csv): 16 plain `curl` reads (store JSON, price lists), 11 `WebFetch`,
+36 reads logged in [`reads.csv`](reads.csv): 16 plain `curl` reads (store JSON, price lists), 11 `WebFetch`,
 5 `WebSearch` queries (4 of them for the O2 literature) and 3 Alibaba searches through the lab Pi. Blocked: Alibaba
 (CAPTCHA on the third search, not retried), DTIC's NAB report (403), Springer's PDF (cookie wall), Meltio's NAB
 datasheet PDF (no text extracted; the survey's 2026-12-16 read used instead), LabX's used-glovebox page (empty).
