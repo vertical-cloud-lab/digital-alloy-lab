@@ -225,13 +225,22 @@ than the 15–63 µm powder's own film.
   AMS7033 (A20X) and AMS7074 follow the same pattern. The closest spec to 319, AMS7063 (Al-12Si-4Cu-0.4Mg), has no
   public O value yet. ASTM F3318 and ISO/ASTM 52907 give test methods, not O limits. NASA's MSFC-SPEC-3717 limits reuse
   of readily oxidizing powders to 500 machine hours, 30 days or 10 builds. No standard sets a moisture or H limit.
+- **Re-atomized powder is held to the virgin limit.** SAE AMS7031 (reuse of used powder) says reprocessed powder "is
+  intended to be conforming in physical and chemical attributes as defined by the originating virgin powder
+  specification" (specification, from its published scope,
+  [online.standard.no](https://online.standard.no/nb/sae-ams7031-2)). Its scope covers solid-state processing only, so
+  re-melted and re-atomized powder probably counts as new powder (our reading; the full text was not checked). Either
+  way it has to meet the same 1,000 ppm, so the cap applies to every pass.
 - **Supplier datasheets** (specification): Carpenter AlSi10Mg 0.10 % O nominal; Höganäs AlSi10Mg 0.02 % typical;
-  Nikon SLM Scalmalloy 0.05 % maximum; Valimet Scalmalloy under 0.10 %
-  ([valimet.com](https://valimet.com/am-series-data/)).
+  Nikon SLM Scalmalloy 0.05 % maximum; Valimet Scalmalloy under 0.10 % O and under 0.05 % H
+  ([valimet.com](https://valimet.com/am-series-data/)). The one moisture number found is Equispheres' Scalmalloy, under
+  60 ppm ([datasheet](https://equispheres.com/wp-content/uploads/equispheres-material-data-sheet-almgsczr-scalmalloy.pdf)).
 - **Measured fresh powder.** Virgin gas-atomized AlSi10Mg: about 500 ppm (Raza 2021). Two commercial AlSi10Mg lots:
   270 and 950 ppm ([Bauer 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/029-Bauer.pdf)). Gas-atomized
   EN AC-46000 (AlSi9Cu3, a 319-type alloy), 20–63 µm: 360 ppm O from scrap and 490 ppm from ingot, with about 5 ppm H
-  (Gobber 2025). The model's one-pass 355 ppm sits in that range.
+  (Gobber 2025). Al alloy gas-atomized at Ames Laboratory with Alcoa, in a chamber evacuated and backfilled with
+  high-purity argon: 800 ppm in the powder under 45 µm (measured,
+  [doi:10.2172/1415042](https://doi.org/10.2172/1415042)). The model's one-pass 355 ppm sits in that range.
 - **What more O does in LPBF parts** (measured):
   - Reused AlSi10Mg going from 0.05 to 0.12 wt % O (and H from 80 to 130 ppm) came with porosity rising from under 1 %
     to about 3 %, UTS from 335 to 285 MPa and yield strength from 222 to 191 MPa (Fiegl 2021). H and satellites changed
@@ -314,7 +323,7 @@ it.
 | **Argon lance or rotary degasser** | Kilogram-scale tools; a lance made dross of 0.46 % of a 5 kg melt in 10 min (Meek 2006) | No: the 225 cm³ crucible is sealed under the bell |
 | **Ti-aided sedimentation** | Dissolving Ti at 800 °C and re-precipitating it at 690 °C sank bifilms (Gyarmati 2022) | Only if the group accepts added Ti |
 | **Ceramic foam filter** | Up to 85 % of inclusions removed at 30 ppi (Damoah 2010, [doi:10.1007/s11663-010-9367-3](https://doi.org/10.1007/s11663-010-9367-3)), but it needs a priming head of 20–80 cm | No: a 0.5–0.7 mm nozzle and 300 g of melt |
-| **Salt flux** (NaCl–KCl with fluoride) | Lets fine chips join the melt (Palimąka 2020) | **Not acceptable here.** It adds Na (1.4 → 31 ppm in pure Al as flux went from 0.3 to 10 %; Huang 2021, [doi:10.3390/met11101591](https://doi.org/10.3390/met11101591), measured), and 30 ppm Na already modifies the Al-Si eutectic. Fluorides attack the crucible (Milani 2023, [doi:10.3390/met13050832](https://doi.org/10.3390/met13050832)), and residues would end up in LPBF powder |
+| **Salt flux** (NaCl–KCl with fluoride) | Lets fine chips join the melt (Palimąka 2020) | **Not acceptable here.** It adds Na (1.4 → 31 ppm in pure Al as flux went from 0.3 to 10 %; Huang 2021, [doi:10.3390/met11101591](https://doi.org/10.3390/met11101591), measured), and 30 ppm Na is already a modifier level: the Aluminum Association's modifier range for Na starts at 0.003 % ([Pink Sheets 2025](https://www.aluminum.org/sites/default/files/2025-10/Pink%20Sheets%202025.pdf), specification). Fluorides attack the crucible (Milani 2023, [doi:10.3390/met13050832](https://doi.org/10.3390/met13050832)), and residues would end up in LPBF powder |
 | **Vacuum over the melt** | Removes Zn: 1.64 → 0.80 wt % in 60 min at 10 mbar (Bao 2026, [doi:10.1007/s11837-026-08782-9](https://doi.org/10.1007/s11837-026-08782-9), measured) | Avoid: 319 can carry up to 1 % Zn. Pump down cold, then melt under argon |
 
 **Hydrogen** follows the same handling. Liquid Al at 700–800 °C dissolves only 0.8–1.4 ppm H (Talbot 1988), so H
@@ -650,6 +659,9 @@ copies, and the checks were not clicked. Sources marked "abstract" were not read
 | Limits | SAE AMS7018, [doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018) | 0.10 % O for 20–63 µm AlSi10Mg (class A), 0.15 % for 15–53 µm (class B) | Specification |
 | | Baroutaji 2023, [doi:10.3390/ma16010430](https://doi.org/10.3390/ma16010430) | LPBF chamber O₂ 100 vs 1,000 ppm: little effect on AlSi10Mg | Measured |
 | | [Bauer 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/029-Bauer.pdf) | Two commercial AlSi10Mg powders at 270 and 950 ppm O | Measured |
+| | Ames Laboratory and Alcoa 2017, [doi:10.2172/1415042](https://doi.org/10.2172/1415042) | Gas-atomized Al alloy, chamber evacuated and backfilled with argon: 800 ppm O under 45 µm | Measured |
+| | SAE AMS7031 ([published scope](https://online.standard.no/nb/sae-ams7031-2)) | Reprocessed powder is to conform to the virgin powder's spec; scope is solid-state processing | Specification |
+| | Aluminum Association, [Pink Sheets 2025](https://www.aluminum.org/sites/default/files/2025-10/Pink%20Sheets%202025.pdf) | Na modifier range from 0.003 %, the level a salt flux reaches | Specification |
 | Hydrogen and drying | Talbot 1988, [doi:10.1179/mst.1988.4.1.1](https://doi.org/10.1179/mst.1988.4.1.1) | H solubility in liquid Al: 0.8–1.4 ppm at 700–800 °C | Assessed data |
 | | Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086); Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896) | Vacuum drying works; argon-oven drying barely does | Measured |
 | Countermeasures | Meek 2006, [doi:10.2172/886703](https://doi.org/10.2172/886703); Damoah 2010, [doi:10.1007/s11663-010-9367-3](https://doi.org/10.1007/s11663-010-9367-3); Huang 2021, [doi:10.3390/met11101591](https://doi.org/10.3390/met11101591); Milani 2023, [doi:10.3390/met13050832](https://doi.org/10.3390/met13050832); Bao 2026, [doi:10.1007/s11837-026-08782-9](https://doi.org/10.1007/s11837-026-08782-9) | Ultrasonic and lance degassing; foam filters; Na from flux; fluoride attack; Zn loss under vacuum | Measured, review |
