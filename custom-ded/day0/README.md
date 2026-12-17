@@ -66,6 +66,7 @@ The one-page message to Facilities is [`facilities-request.md`](facilities-reque
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in four plans set by the answers to A2 and A7: new spaces in panel 1PA, load per phase, one-visit cost and FT-1's share, heat into the room |
 | [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, and the circuits each plan adds for FT-1 and the DED |
 | [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 55 numbers typed in the requests, this README and the questions against the models (a row in `../check_all.py`) |
+| [`check_answers.py`](check_answers.py) | Sets A2, A7 and A9 in `FACILITY` to yes, no or open (27 combinations) in a scratch copy, and checks that the generators run, that the request's table keeps only the plans the answers allow, and that `circuits.py` names the plan; it also lists the hand-typed numbers each answer would make wrong (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
 | [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
@@ -85,6 +86,7 @@ python custom-ded/day0/circuits.py         # < 1 s: both machines' circuits, fou
 python custom-ded/day0/lso_numbers.py      # < 1 s: the LSO's hazard numbers
 python custom-ded/day0/one_line.py --png   # ~2 s: out/one-line.svg, and the PNG with headless Chrome
 python custom-ded/day0/check_day0.py       # < 1 s: outputs current? prose numbers = models? (writes nothing)
+python custom-ded/day0/check_answers.py    # ~25 s: every combination of the answers A2, A7, A9 (writes nothing)
 ```
 
 ## Open items for the rest of the study
