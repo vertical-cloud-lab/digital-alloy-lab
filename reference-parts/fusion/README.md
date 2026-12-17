@@ -18,9 +18,16 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-17, draft):** 19 cataloged parts; reconstructions in progress. Counts by system, process, material
-and status are at the top of [`catalog.md`](catalog.md).
+**Status (2026-12-17, draft):** 25 cataloged parts, each with a reconstruction (3 grade B, 5 C, 17 D). FT-1 pieces are
+cut for 13 of them ([`PRINT_FIRST.md`](PRINT_FIRST.md)), and [`ANCHORS.md`](ANCHORS.md) proposes three anchor part
+families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md).
 <!-- status:end -->
+
+![Printed parts in a sector of DIII-D's lower divertor: the printed tungsten tile pair in a row of ghosted conventional tiles, and the DiMES port with its seven 6 mm sample buttons](context/context.png)
+
+*Context view ([`context/build_context.py`](context/build_context.py)): DIII-D's lower divertor, schematic, with the
+printed tungsten tile pair and the DiMES sample holder in place. Conventional tiles and the floor are ghosted; the
+radii, tile pitch, DiMES position and head size are estimates.*
 
 ## Layout
 
@@ -30,6 +37,8 @@ and status are at the top of [`catalog.md`](catalog.md).
 | `catalog_source.jsonl` | the catalog's source data, one JSON object per part; `build_catalog.py` writes both catalog files from it and from each part's `part.yaml` |
 | `gallery.md` | every render, grouped by system, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
 | `PRINT_FIRST.md` | the parts to print first on FT-1, with the reasons and links to the cut pieces |
+| `ANCHORS.md` | three candidate anchor part families: buyers, volume and price (sourced or estimated), what a new alloy or faster qualification would change, and the fit to the lab |
+| `context/` | the context view above and the script that renders it |
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` (what is known, what was assumed, grade) and `render.png` (an isometric view and a half section, with a scale bar) |
 | `<slug>/print/` | where present: FT-1-sized pieces cut from the reconstruction (preview `.png` and a `.json` with size, bed and fine features) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code and the build runner, copied from the aerospace repo |
@@ -111,6 +120,7 @@ python build_catalog.py                 # catalog.csv and catalog.md
 python build_gallery.py                 # gallery.md
 python make_print_sections.py <slug>    # that part's print/ pieces
 python rank_print_candidates.py         # print-first ranking
+python context/build_context.py         # context/context.png (after diii-d-ebpbf-tungsten-divertor-tiles is built)
 ```
 
 ## Sources and copyright
