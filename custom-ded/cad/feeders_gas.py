@@ -224,7 +224,7 @@ WF = {
     "groove_r": 32.0, "groove_w": 3.5, "groove_d": 0.3,    # Metco's 3.5 x 0.3 mm groove for <= 5 g/min
     "housing_r": 75.0, "wall": 4.0, "housing_top": 200.0, "ring": (71.0, 85.0, 8.0), "lid_t": 8.0,
     "hopper_R": 30.0, "hopper_wall": 1.0, "hopper_r0": 3.0, "hopper_theta": 15.0, "hopper_tube": 12.0,
-    "hopper_cyl": 25.0, "hopper_gap": 0.3,  # outlet 0.3 mm over the disc (Metco spreaders: +0.2 to +0.4 mm)
+    "hopper_cyl": 25.0, "hopper_gap": 0.3,  # outlet 0.3 mm over the disc (Metco units: d = -0.2 to +1.5 mm)
     "collar": (33.0, 40.0), "hopper_flange": (40.0, 3.0), "cap": (35.0, 14.0),
     "stop_gap": 1.0, "stops_at": ((-70.0, -70.0), (-70.0, 70.0)), "stop_r": 6.0,
     "ebox": (95.0, 138.0, -45.0, 45.0, 30.0, 2.0),          # x0, x1, y0, y1, height, wall

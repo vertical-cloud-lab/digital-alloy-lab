@@ -47,6 +47,23 @@ BOUGHT_CASES = [
     ("flat bottom, stirrer with a 2 mm blade gap", dict(theta=90.0, stirrer_gap=2.0)),
     ("flat bottom, no stirrer", dict(theta=90.0)),
 ]
+# Published cabinet sizes the NTO unit could have (W x D x H mm, hoppers per cabinet), all read 2026-12-17:
+CANDIDATES = [
+    ("Raycham RC-PGF-S (the CAD's class proxy)", 351.0, 450.0, 1000.0, 1,
+     "https://www.raycham.com/index.php?c=show&id=57"),
+    ("Raycham RC-PGF-D (70 x 50 x 140 cm)", 500.0, 700.0, 1400.0, 2, "https://www.raycham.com/index.php?c=show&id=27"),
+    ("Guosheng touch-screen PLC feeder (533 x 480 x 1617 mm, 75 kg)", 533.0, 480.0, 1617.0, 1,
+     "https://www.guoshenglaser.com/laser-equipment-accessories/powder-feeder.html"),
+    ("Greenstone dual-hopper feeder (647 x 671 x 1389-1502 mm)", 647.0, 671.0, 1502.0, 2,
+     "https://www.greenstone-tech.com/machinery-equipment/dual-hopper-powder-feeder-for-laser-cladding-and-ded-"
+     "additive-manufacturing/"),
+    ("Oerlikon Metco Twin 150 (645 x 622 x 1733 mm, 110 kg)", 645.0, 622.0, 1733.0, 2,
+     "https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf"),
+]
+# Floor zone for the cabinets (model.py and feeders_gas.LAY): X from the right side skin (1000, +10 mm) to the robot
+# scene (X >= 1700, -10 mm); Y from behind the weighing stand (Y -40, +10 mm) to the gas panel's back line (Y 1066).
+# Anything taller than the O2 analyzer's underside (Z 1250) must start past the mixer (X 1110 + 25 mm radius).
+ZONE = {"x0": 1010.0, "x1": 1690.0, "y0": -30.0, "y1": 1066.0, "tall_z": 1250.0, "tall_x0": 1135.0}
 FEED_G_MIN = 2.0                  # build feed rate for the holdup line (estimate, as in feeders_gas_flow's notes)
 CELL_KG = 5.0                     # TAL220B 5 kg rating (SparkFun SEN-14729)
 LOT_KG = 0.5                      # atomizer lot (feeders_gas_flow SRC_FLOW["lot"])
@@ -184,6 +201,22 @@ def main():
         "plug_room_needed_mm": PLUG_ROOM,
         "free_on_shelf2_mm": round(g["shelf_u"][1] - (g["mfc"][3][1] + a["50"]["W"]), 1),
     }
+
+    # ---------------------------------------------------------------- room for the real NTO size
+    fit = []
+    for lab, wdt, dep, hgt, hop, url in CANDIDATES:
+        n = 2 if hop == 1 else 1                  # two single-hopper cabinets, or one dual-hopper cabinet
+        x0 = ZONE["tall_x0"] if hgt > ZONE["tall_z"] else ZONE["x0"]
+        best = None
+        for along_x, along_y in ((dep, wdt), (wdt, dep)):          # either side may face the machine
+            if x0 + along_x <= ZONE["x1"] and n * along_y <= ZONE["y1"] - ZONE["y0"]:
+                best = (along_x, along_y)
+                break
+        fit.append({"unit": lab, "w": wdt, "d": dep, "h": hgt, "cabinets": n, "x0": x0,
+                    "fits": best is not None, "url": url,
+                    "x_used": None if not best else [x0, x0 + best[0]],
+                    "y_used": None if not best else n * best[1]})
+    res["fit"] = fit
 
     # ---------------------------------------------------------------- footprint, O2 analyzer
     machine = [p for p in parts if p["state"] <= 7]
@@ -323,6 +356,19 @@ def render(r):
           f"{c['w']:.0f} W x {c['d']:.0f} D x {c['h']:.0f} H mm cabinets on casters, on the floor at the right side. "
           f"Hopper lid at Z {c['lid_z']:.0f}, knob at Z {c['knob_z']:.0f}, outlet at Z {c['outlet_z']:.0f}. On the "
           f"old Z 1450 shelf the lid would have been at Z {1450 + c['lid_z']:.0f}.", ""]
+
+    L += ["**Room for the real NTO size.** The listing gives no size, so the floor zone is checked against "
+          "published cabinets (W x D x H; two single-hopper cabinets or one dual-hopper cabinet). Zone: X "
+          f"{ZONE['x0']:.0f}-{ZONE['x1']:.0f} (right side skin to the robot scene), Y {ZONE['y0']:.0f} to "
+          f"{ZONE['y1']:.0f} (behind the weighing stand to the gas panel's back line); a unit taller than Z "
+          f"{ZONE['tall_z']:.0f} must start at X {ZONE['tall_x0']:.0f} or more to clear the O2 analyzer, the mixer "
+          "and the hoses. Arithmetic on boxes, not a CAD check: the hose routes would change with the outlet "
+          "positions.", "",
+          "| Unit | Cabinets | Fits | X used | Y used (mm) |", "|---|---:|---|---|---:|"]
+    for x in r["fit"]:
+        L.append(f"| [{x['unit']}]({x['url']}) | {x['cabinets']} | {'yes' if x['fits'] else 'no'} | "
+                 + (f"{x['x_used'][0]:.0f}-{x['x_used'][1]:.0f} | {x['y_used']:.0f} |" if x["fits"] else "- | - |"))
+    L.append("")
 
     # panel
     L += ["## Gas panel", "",

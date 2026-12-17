@@ -298,6 +298,77 @@
   "plug_room_needed_mm": 20.0,
   "free_on_shelf2_mm": 335.2
  },
+ "fit": [
+  {
+   "unit": "Raycham RC-PGF-S (the CAD's class proxy)",
+   "w": 351.0,
+   "d": 450.0,
+   "h": 1000.0,
+   "cabinets": 2,
+   "x0": 1010.0,
+   "fits": true,
+   "url": "https://www.raycham.com/index.php?c=show&id=57",
+   "x_used": [
+    1010.0,
+    1460.0
+   ],
+   "y_used": 702.0
+  },
+  {
+   "unit": "Raycham RC-PGF-D (70 x 50 x 140 cm)",
+   "w": 500.0,
+   "d": 700.0,
+   "h": 1400.0,
+   "cabinets": 1,
+   "x0": 1135.0,
+   "fits": true,
+   "url": "https://www.raycham.com/index.php?c=show&id=27",
+   "x_used": [
+    1135.0,
+    1635.0
+   ],
+   "y_used": 700.0
+  },
+  {
+   "unit": "Guosheng touch-screen PLC feeder (533 x 480 x 1617 mm, 75 kg)",
+   "w": 533.0,
+   "d": 480.0,
+   "h": 1617.0,
+   "cabinets": 2,
+   "x0": 1135.0,
+   "fits": true,
+   "url": "https://www.guoshenglaser.com/laser-equipment-accessories/powder-feeder.html",
+   "x_used": [
+    1135.0,
+    1615.0
+   ],
+   "y_used": 1066.0
+  },
+  {
+   "unit": "Greenstone dual-hopper feeder (647 x 671 x 1389-1502 mm)",
+   "w": 647.0,
+   "d": 671.0,
+   "h": 1502.0,
+   "cabinets": 1,
+   "x0": 1135.0,
+   "fits": false,
+   "url": "https://www.greenstone-tech.com/machinery-equipment/dual-hopper-powder-feeder-for-laser-cladding-and-ded-additive-manufacturing/",
+   "x_used": null,
+   "y_used": null
+  },
+  {
+   "unit": "Oerlikon Metco Twin 150 (645 x 622 x 1733 mm, 110 kg)",
+   "w": 645.0,
+   "d": 622.0,
+   "h": 1733.0,
+   "cabinets": 1,
+   "x0": 1135.0,
+   "fits": false,
+   "url": "https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf",
+   "x_used": null,
+   "y_used": null
+  }
+ ],
  "footprint": {
   "all": [
    [

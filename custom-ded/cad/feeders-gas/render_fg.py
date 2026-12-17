@@ -68,12 +68,23 @@ def scene(cam, hide=(), ghost_all=True, ghost_op=0.12):
 
 def views():
     out = []
-    # 1. the whole machine from the front right, the feeder and gas parts solid
+    # 1. the whole machine from the front right, the feeder and gas parts solid (same camera before and after)
     out.append(save(scene([(3300, -2600, 2600), (800, 430, 1100), (0, 0, 1)], ghost_op=0.18), "machine"))
-    # 2. the powder path from the feeders to the head, from above the right front
-    out.append(save(scene([(150, -1250, 2550), (850, 450, 1480), (0, 0, 1)], ghost_op=0.10), "powder-path"))
-    # 3. the gas panel and the lower right side
-    out.append(save(scene([(2500, -900, 1100), (1050, 450, 650), (0, 0, 1)], ghost_op=0.12), "gas-panel"))
+    if PREFIX == "before":
+        # 2. the powder path from the shelf feeders to the head, from above the right front
+        out.append(save(scene([(150, -1250, 2550), (850, 450, 1480), (0, 0, 1)], ghost_op=0.10), "powder-path"))
+        # 3. the gas panel box and the lower right side
+        out.append(save(scene([(2500, -900, 1100), (1050, 450, 650), (0, 0, 1)], ghost_op=0.12), "gas-panel"))
+        return out
+    # after (issue 518): the feeders stand on the floor at the right side and the gas panel is on the back face
+    # 2. the powder path: floor feeders and the weighing feeder up to the mixer on the top rail and on to the head
+    out.append(save(scene([(3000, -1900, 2300), (1050, 300, 1000), (0, 0, 1)], ghost_op=0.10), "powder-path"))
+    # 3. the gas panel on the back face, from behind the machine
+    out.append(save(scene([(1500, 2750, 1500), (680, 960, 860), (0, 0, 1)], ghost_op=0.10), "gas-panel"))
+    # 4. the weighing feeder on its stand, from the front right
+    out.append(save(scene([(2050, -1150, 1350), (1360, -190, 860), (0, 0, 1)], ghost_op=0.10), "weighing-feeder"))
+    # 5. the mixer, the clamp and the main hose's bend over the right top rail
+    out.append(save(scene([(1650, -350, 1900), (1050, 425, 1500), (0, 0, 1)], ghost_op=0.10), "mixer"))
     return out
 
 

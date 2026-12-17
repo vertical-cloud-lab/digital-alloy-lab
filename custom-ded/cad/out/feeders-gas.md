@@ -74,6 +74,16 @@ The whole feeder module (plate, stepper, disc, housing, lid, hopper, cap and the
 
 351 W x 450 D x 1000 H mm cabinets on casters, on the floor at the right side. Hopper lid at Z 975, knob at Z 999, outlet at Z 596. On the old Z 1450 shelf the lid would have been at Z 2425.
 
+**Room for the real NTO size.** The listing gives no size, so the floor zone is checked against published cabinets (W x D x H; two single-hopper cabinets or one dual-hopper cabinet). Zone: X 1010-1690 (right side skin to the robot scene), Y -30 to 1066 (behind the weighing stand to the gas panel's back line); a unit taller than Z 1250 must start at X 1135 or more to clear the O2 analyzer, the mixer and the hoses. Arithmetic on boxes, not a CAD check: the hose routes would change with the outlet positions.
+
+| Unit | Cabinets | Fits | X used | Y used (mm) |
+|---|---:|---|---|---:|
+| [Raycham RC-PGF-S (the CAD's class proxy)](https://www.raycham.com/index.php?c=show&id=57) | 2 | yes | 1010-1460 | 702 |
+| [Raycham RC-PGF-D (70 x 50 x 140 cm)](https://www.raycham.com/index.php?c=show&id=27) | 1 | yes | 1135-1635 | 700 |
+| [Guosheng touch-screen PLC feeder (533 x 480 x 1617 mm, 75 kg)](https://www.guoshenglaser.com/laser-equipment-accessories/powder-feeder.html) | 2 | yes | 1135-1615 | 1066 |
+| [Greenstone dual-hopper feeder (647 x 671 x 1389-1502 mm)](https://www.greenstone-tech.com/machinery-equipment/dual-hopper-powder-feeder-for-laser-cladding-and-ded-additive-manufacturing/) | 1 | no | - | - |
+| [Oerlikon Metco Twin 150 (645 x 622 x 1733 mm, 110 kg)](https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf) | 1 | no | - | - |
+
 ## Gas panel
 
 On the back face, 40 mm standoffs off the lower-bay back skin. Room over each MFC's connector: 67.2 mm (shelf 1, under shelf 2) and 78.8 mm (shelf 2, under the bulkhead row), against about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free for two more MFCs.
