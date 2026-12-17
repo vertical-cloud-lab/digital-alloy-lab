@@ -1,0 +1,78 @@
+{
+ "chapter": 0,
+ "title": "How to review this video",
+ "frames": 3028,
+ "seconds": 100.933,
+ "beats": [
+  {
+   "id": "0.0001",
+   "heading": "FT-1, every step",
+   "section": "",
+   "start": 0.0,
+   "dur": 15.133,
+   "frames": 454,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "0.0002",
+   "heading": "What FT-1 is",
+   "section": "What FT-1 is",
+   "start": 15.133,
+   "dur": 15.4,
+   "frames": 462,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0003",
+   "heading": "It is built in four states",
+   "section": "What FT-1 is",
+   "start": 30.533,
+   "dur": 20.0,
+   "frames": 600,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "0.0004",
+   "heading": "Leave a comment at the time you mean",
+   "section": "How to review",
+   "start": 50.533,
+   "dur": 11.433,
+   "frames": 343,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "0.0005",
+   "heading": "Every number says where it comes from",
+   "section": "How to review",
+   "start": 61.967,
+   "dur": 16.333,
+   "frames": 490,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "0.0006",
+   "heading": "Gaps are shown, not skipped",
+   "section": "How to review",
+   "start": 78.3,
+   "dur": 10.033,
+   "frames": 301,
+   "visual": "image",
+   "gap": "Open with Facilities: the laser's own 208/240 V, 15 A two-pole circuit"
+  },
+  {
+   "id": "0.0007",
+   "heading": "Nothing here has been built yet",
+   "section": "How to review",
+   "start": 88.333,
+   "dur": 12.6,
+   "frames": 378,
+   "visual": "list",
+   "gap": ""
+  }
+ ]
+}

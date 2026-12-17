@@ -1,0 +1,1348 @@
+{
+ "chapter": 2,
+ "title": "Making parts",
+ "frames": 51874,
+ "seconds": 1729.133,
+ "beats": [
+  {
+   "id": "2.0001",
+   "heading": "Making parts",
+   "section": "Making parts",
+   "start": 0.0,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0002",
+   "heading": "What this chapter shows",
+   "section": "Making parts",
+   "start": 10.367,
+   "dur": 15.6,
+   "frames": 468,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0003",
+   "heading": "The shop's machines",
+   "section": "Making parts",
+   "start": 25.967,
+   "dur": 16.167,
+   "frames": 485,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0004",
+   "heading": "The printers",
+   "section": "Making parts",
+   "start": 42.133,
+   "dur": 14.167,
+   "frames": 425,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0005",
+   "heading": "Shop hours to FT-1, by machine",
+   "section": "Making parts",
+   "start": 56.3,
+   "dur": 12.4,
+   "frames": 372,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0006",
+   "heading": "Who does the work, and how",
+   "section": "Making parts",
+   "start": 68.7,
+   "dur": 16.433,
+   "frames": 493,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0007",
+   "heading": "Not done before the first cut",
+   "section": "Making parts",
+   "start": 85.133,
+   "dur": 18.1,
+   "frames": 543,
+   "visual": "list",
+   "gap": "Not done: a Haas post, a prove-out, and every ST-25Y program"
+  },
+  {
+   "id": "2.0008",
+   "heading": "How to read a toolpath clip",
+   "section": "Making parts",
+   "start": 103.233,
+   "dur": 20.6,
+   "frames": 618,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0009",
+   "heading": "Thursday, December 17",
+   "section": "Thu Dec 17",
+   "start": 123.833,
+   "dur": 4.1,
+   "frames": 123,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0010",
+   "heading": "The orders go out (chapter 1)",
+   "section": "Thu Dec 17",
+   "start": 127.933,
+   "dur": 16.333,
+   "frames": 490,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0011",
+   "heading": "H2D: the guide-laser target stand",
+   "section": "Thu Dec 17",
+   "start": 144.267,
+   "dur": 18.133,
+   "frames": 544,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0012",
+   "heading": "Fit-check copies on the open printers",
+   "section": "Thu Dec 17",
+   "start": 162.4,
+   "dur": 14.667,
+   "frames": 440,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0013",
+   "heading": "CAM: check Monday's drill-mill programs",
+   "section": "Thu Dec 17",
+   "start": 177.067,
+   "dur": 19.7,
+   "frames": 591,
+   "visual": "list",
+   "gap": "No Haas post yet: the programs can't run on the DM-1 as posted"
+  },
+  {
+   "id": "2.0014",
+   "heading": "Friday, December 18",
+   "section": "Fri Dec 18",
+   "start": 196.767,
+   "dur": 3.0,
+   "frames": 90,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0015",
+   "heading": "Target stand: inserts, check, label",
+   "section": "Fri Dec 18",
+   "start": 199.767,
+   "dur": 14.633,
+   "frames": 439,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0016",
+   "heading": "The DM-1 hand-off video",
+   "section": "Fri Dec 18",
+   "start": 214.4,
+   "dur": 15.2,
+   "frames": 456,
+   "visual": "list",
+   "gap": "The prove-out needs a Haas post first"
+  },
+  {
+   "id": "2.0017",
+   "heading": "The weekend: remote review",
+   "section": "Fri Dec 18",
+   "start": 229.6,
+   "dur": 11.567,
+   "frames": 347,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0018",
+   "heading": "Monday, December 21",
+   "section": "Mon Dec 21",
+   "start": 241.167,
+   "dur": 5.2,
+   "frames": 156,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0019",
+   "heading": "Stock in, blanks sawn",
+   "section": "Mon Dec 21",
+   "start": 246.367,
+   "dur": 10.067,
+   "frames": 302,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0020",
+   "heading": "Angle brackets: four from one length of angle",
+   "section": "Mon Dec 21",
+   "start": 256.433,
+   "dur": 12.4,
+   "frames": 372,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0021",
+   "heading": "Brackets, setup A: two 5.5 mm holes",
+   "section": "Mon Dec 21",
+   "start": 268.833,
+   "dur": 9.467,
+   "frames": 284,
+   "visual": "clip",
+   "gap": "The program cuts one bracket; four in the vise need four work offsets, not posted"
+  },
+  {
+   "id": "2.0022",
+   "heading": "Brackets, setup B: one 6.6 mm hole",
+   "section": "Mon Dec 21",
+   "start": 278.3,
+   "dur": 8.333,
+   "frames": 250,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0023",
+   "heading": "Brackets: deburr and release",
+   "section": "Mon Dec 21",
+   "start": 286.633,
+   "dur": 9.967,
+   "frames": 299,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0024",
+   "heading": "Gussets: two trapezoids from 5/16 in. plate",
+   "section": "Mon Dec 21",
+   "start": 296.6,
+   "dur": 7.4,
+   "frames": 222,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0025",
+   "heading": "Gussets, setup A: the outline",
+   "section": "Mon Dec 21",
+   "start": 304.0,
+   "dur": 11.233,
+   "frames": 337,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0026",
+   "heading": "Gussets, setup B: an M5 tap drill in the plate edge",
+   "section": "Mon Dec 21",
+   "start": 315.233,
+   "dur": 8.333,
+   "frames": 250,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0027",
+   "heading": "Gussets, setup C: two M5 tap drills in the top edge",
+   "section": "Mon Dec 21",
+   "start": 323.567,
+   "dur": 8.333,
+   "frames": 250,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0028",
+   "heading": "Gussets: tap and release",
+   "section": "Mon Dec 21",
+   "start": 331.9,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0029",
+   "heading": "Collimator adapter: from 3-1/2 in. square bar",
+   "section": "Mon Dec 21",
+   "start": 342.267,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0030",
+   "heading": "Measure the collimator before boring",
+   "section": "Mon Dec 21",
+   "start": 354.267,
+   "dur": 16.367,
+   "frames": 491,
+   "visual": "image",
+   "gap": "The collimator's diameter is from photos: measure it before boring"
+  },
+  {
+   "id": "2.0031",
+   "heading": "Adapter, setup A: face, flange outline, beam hole",
+   "section": "Mon Dec 21",
+   "start": 370.633,
+   "dur": 13.033,
+   "frames": 391,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0032",
+   "heading": "Adapter, setup B: sleeve, bore and flange holes",
+   "section": "Mon Dec 21",
+   "start": 383.667,
+   "dur": 16.1,
+   "frames": 483,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0033",
+   "heading": "Adapter, setup C: the clamp-screw hole",
+   "section": "Mon Dec 21",
+   "start": 399.767,
+   "dur": 8.333,
+   "frames": 250,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0034",
+   "heading": "Adapter: slit the sleeve",
+   "section": "Mon Dec 21",
+   "start": 408.1,
+   "dur": 12.8,
+   "frames": 384,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0035",
+   "heading": "Adapter: bore, face and hole circle",
+   "section": "Mon Dec 21",
+   "start": 420.9,
+   "dur": 15.8,
+   "frames": 474,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0036",
+   "heading": "Window ring: turned from round bar",
+   "section": "Mon Dec 21",
+   "start": 436.7,
+   "dur": 12.467,
+   "frames": 374,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0037",
+   "heading": "Window ring on the ST-25Y",
+   "section": "Mon Dec 21",
+   "start": 449.167,
+   "dur": 15.833,
+   "frames": 475,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the window ring"
+  },
+  {
+   "id": "2.0038",
+   "heading": "Fallback: window ring, setup A",
+   "section": "Mon Dec 21",
+   "start": 465.0,
+   "dur": 11.933,
+   "frames": 358,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0039",
+   "heading": "Fallback: window ring, setup B",
+   "section": "Mon Dec 21",
+   "start": 476.933,
+   "dur": 18.5,
+   "frames": 555,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0040",
+   "heading": "Window ring: the seat is the gate",
+   "section": "Mon Dec 21",
+   "start": 495.433,
+   "dur": 14.233,
+   "frames": 427,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0041",
+   "heading": "Window flange: bore, spigot and recess in one chucking",
+   "section": "Mon Dec 21",
+   "start": 509.667,
+   "dur": 17.233,
+   "frames": 517,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the flange"
+  },
+  {
+   "id": "2.0042",
+   "heading": "Fallback: flange, setup A",
+   "section": "Mon Dec 21",
+   "start": 526.9,
+   "dur": 14.1,
+   "frames": 423,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0043",
+   "heading": "Fallback: flange, setup B",
+   "section": "Mon Dec 21",
+   "start": 541.0,
+   "dur": 18.1,
+   "frames": 543,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0044",
+   "heading": "Flange: recess depth and spigot",
+   "section": "Mon Dec 21",
+   "start": 559.1,
+   "dur": 19.567,
+   "frames": 587,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0045",
+   "heading": "Monday at the bench",
+   "section": "Mon Dec 21",
+   "start": 578.667,
+   "dur": 10.533,
+   "frames": 316,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0046",
+   "heading": "Tuesday, December 22",
+   "section": "Tue Dec 22",
+   "start": 589.2,
+   "dur": 3.0,
+   "frames": 90,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0047",
+   "heading": "Lens collar: from 1-3/4 in. plate",
+   "section": "Tue Dec 22",
+   "start": 592.2,
+   "dur": 11.833,
+   "frames": 355,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0048",
+   "heading": "Collar, setup A: face, outline, lens bore",
+   "section": "Tue Dec 22",
+   "start": 604.033,
+   "dur": 17.233,
+   "frames": 517,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0049",
+   "heading": "Collar, setup B: the spigot and the tube bore",
+   "section": "Tue Dec 22",
+   "start": 621.267,
+   "dur": 18.8,
+   "frames": 564,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0050",
+   "heading": "Collar, setup C: the radial holes",
+   "section": "Tue Dec 22",
+   "start": 640.067,
+   "dur": 15.733,
+   "frames": 472,
+   "visual": "clip",
+   "gap": "The shop plan's 4th-axis version of the radial holes isn't programmed"
+  },
+  {
+   "id": "2.0051",
+   "heading": "Collar: lens bore and spigot",
+   "section": "Tue Dec 22",
+   "start": 655.8,
+   "dur": 16.2,
+   "frames": 486,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0052",
+   "heading": "Beam tube: sawn from 3-3/4 in. tube",
+   "section": "Tue Dec 22",
+   "start": 672.0,
+   "dur": 11.133,
+   "frames": 334,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0053",
+   "heading": "Tube ends on the ST-25Y",
+   "section": "Tue Dec 22",
+   "start": 683.133,
+   "dur": 18.7,
+   "frames": 561,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the tube ends"
+  },
+  {
+   "id": "2.0054",
+   "heading": "Fallback: the M3 holes in V-blocks",
+   "section": "Tue Dec 22",
+   "start": 701.833,
+   "dur": 12.333,
+   "frames": 370,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0055",
+   "heading": "Slit both seams on the VF-4's rotary",
+   "section": "Tue Dec 22",
+   "start": 714.167,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "list",
+   "gap": "No slitting program and no fixture for the tube"
+  },
+  {
+   "id": "2.0056",
+   "heading": "Half-shells: baffle and release",
+   "section": "Tue Dec 22",
+   "start": 731.933,
+   "dur": 17.6,
+   "frames": 528,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0057",
+   "heading": "OSH Cut's parts arrive",
+   "section": "Tue Dec 22",
+   "start": 749.533,
+   "dur": 12.267,
+   "frames": 368,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0058",
+   "heading": "Deck plate: counterbores for the panel studs",
+   "section": "Tue Dec 22",
+   "start": 761.8,
+   "dur": 15.833,
+   "frames": 475,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0059",
+   "heading": "Head flange plate: T-nut slots and taps",
+   "section": "Tue Dec 22",
+   "start": 777.633,
+   "dur": 12.567,
+   "frames": 377,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0060",
+   "heading": "Top flange: countersinks only",
+   "section": "Tue Dec 22",
+   "start": 790.2,
+   "dur": 13.933,
+   "frames": 418,
+   "visual": "image",
+   "gap": "Not drawn yet: MK-09d's power-in slot and its notch for the adapter"
+  },
+  {
+   "id": "2.0061",
+   "heading": "Far-side support plate",
+   "section": "Tue Dec 22",
+   "start": 804.133,
+   "dur": 9.733,
+   "frames": 292,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0062",
+   "heading": "Tuesday at the bench",
+   "section": "Tue Dec 22",
+   "start": 813.867,
+   "dur": 9.333,
+   "frames": 280,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0063",
+   "heading": "Wednesday, December 23",
+   "section": "Wed Dec 23",
+   "start": 823.2,
+   "dur": 4.433,
+   "frames": 133,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0064",
+   "heading": "Piston rod: seamless 304 tube",
+   "section": "Wed Dec 23",
+   "start": 827.633,
+   "dur": 11.6,
+   "frames": 348,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0065",
+   "heading": "Rod on the ST-25Y",
+   "section": "Wed Dec 23",
+   "start": 839.233,
+   "dur": 17.9,
+   "frames": 537,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the rod"
+  },
+  {
+   "id": "2.0066",
+   "heading": "Fallback: lead notches on a 5C indexer",
+   "section": "Wed Dec 23",
+   "start": 857.133,
+   "dur": 15.0,
+   "frames": 450,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0067",
+   "heading": "Fallback: the set-screw dimple",
+   "section": "Wed Dec 23",
+   "start": 872.133,
+   "dur": 8.333,
+   "frames": 250,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0068",
+   "heading": "Rod: the gland zone's diameter and finish",
+   "section": "Wed Dec 23",
+   "start": 880.467,
+   "dur": 15.9,
+   "frames": 477,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0069",
+   "heading": "Port blocks: four windows at four tilts",
+   "section": "Wed Dec 23",
+   "start": 896.367,
+   "dur": 10.4,
+   "frames": 312,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0070",
+   "heading": "Port blocks on the ST-25Y",
+   "section": "Wed Dec 23",
+   "start": 906.767,
+   "dur": 10.333,
+   "frames": 310,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the port blocks"
+  },
+  {
+   "id": "2.0071",
+   "heading": "Port blocks on the VF-4: each at its tilt",
+   "section": "Wed Dec 23",
+   "start": 917.1,
+   "dur": 18.1,
+   "frames": 543,
+   "visual": "list",
+   "gap": "No program yet for the tilted flange planes"
+  },
+  {
+   "id": "2.0072",
+   "heading": "Out for black anodizing",
+   "section": "Wed Dec 23",
+   "start": 935.2,
+   "dur": 12.6,
+   "frames": 378,
+   "visual": "list",
+   "gap": "Open: an anodizer, and when the port blocks come back"
+  },
+  {
+   "id": "2.0073",
+   "heading": "Port blocks: seat, face, thread, tilt",
+   "section": "Wed Dec 23",
+   "start": 947.8,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0074",
+   "heading": "H2D: lead bracket and camera foot",
+   "section": "Wed Dec 23",
+   "start": 962.4,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0075",
+   "heading": "H2D: three Scheimpflug wedges, 0.2 mm nozzle",
+   "section": "Wed Dec 23",
+   "start": 975.567,
+   "dur": 17.367,
+   "frames": 521,
+   "visual": "image",
+   "gap": "The wedge angles disagree between fab/parts.py and printed/README.md"
+  },
+  {
+   "id": "2.0076",
+   "heading": "The window stack and beam tube at the bench",
+   "section": "Wed Dec 23",
+   "start": 992.933,
+   "dur": 10.8,
+   "frames": 324,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0077",
+   "heading": "Inner clamp ring",
+   "section": "Wed Dec 23",
+   "start": 1003.733,
+   "dur": 10.967,
+   "frames": 329,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0078",
+   "heading": "Slide-holder cover: its height isn't settled",
+   "section": "Wed Dec 23",
+   "start": 1014.7,
+   "dur": 17.8,
+   "frames": 534,
+   "visual": "image",
+   "gap": "Unresolved: MK-02e is 26.6 mm tall in the model, 10.9 as made"
+  },
+  {
+   "id": "2.0079",
+   "heading": "Monday, December 28",
+   "section": "Mon Dec 28",
+   "start": 1032.5,
+   "dur": 4.133,
+   "frames": 124,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0080",
+   "heading": "SendCutSend's parts arrive",
+   "section": "Mon Dec 28",
+   "start": 1036.633,
+   "dur": 13.667,
+   "frames": 410,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0081",
+   "heading": "Head-plate gusset",
+   "section": "Mon Dec 28",
+   "start": 1050.3,
+   "dur": 8.933,
+   "frames": 268,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0082",
+   "heading": "Target plates",
+   "section": "Mon Dec 28",
+   "start": 1059.233,
+   "dur": 12.967,
+   "frames": 389,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0083",
+   "heading": "Coaxial branch plate",
+   "section": "Mon Dec 28",
+   "start": 1072.2,
+   "dur": 11.1,
+   "frames": 333,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0084",
+   "heading": "Slide-holder base: two layers",
+   "section": "Mon Dec 28",
+   "start": 1083.3,
+   "dur": 10.267,
+   "frames": 308,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0085",
+   "heading": "S1's pieces are complete",
+   "section": "Mon Dec 28",
+   "start": 1093.567,
+   "dur": 15.233,
+   "frames": 457,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0086",
+   "heading": "Heater plate: the bed's hot plate",
+   "section": "Mon Dec 28",
+   "start": 1108.8,
+   "dur": 9.533,
+   "frames": 286,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0087",
+   "heading": "Heater plate on the ST-25Y",
+   "section": "Mon Dec 28",
+   "start": 1118.333,
+   "dur": 18.6,
+   "frames": 558,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the heater plate"
+  },
+  {
+   "id": "2.0088",
+   "heading": "Fallback A: heater holes and lead grooves",
+   "section": "Mon Dec 28",
+   "start": 1136.933,
+   "dur": 11.133,
+   "frames": 334,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0089",
+   "heading": "Fallback B: three M2 for the substrate",
+   "section": "Mon Dec 28",
+   "start": 1148.067,
+   "dur": 10.133,
+   "frames": 304,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0090",
+   "heading": "Fallback C: the set-screw hole",
+   "section": "Mon Dec 28",
+   "start": 1158.2,
+   "dur": 8.333,
+   "frames": 250,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0091",
+   "heading": "Heater plate: diameter, thickness, holes",
+   "section": "Mon Dec 28",
+   "start": 1166.533,
+   "dur": 17.733,
+   "frames": 532,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0092",
+   "heading": "Macor standoffs: ask the shop first",
+   "section": "Mon Dec 28",
+   "start": 1184.267,
+   "dur": 16.0,
+   "frames": 480,
+   "visual": "list",
+   "gap": "Open with the shop: Macor on the ST-25Y"
+  },
+  {
+   "id": "2.0093",
+   "heading": "Standoffs: four alike",
+   "section": "Mon Dec 28",
+   "start": 1200.267,
+   "dur": 11.1,
+   "frames": 333,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0094",
+   "heading": "Monday at the bench, and the rod's last step",
+   "section": "Mon Dec 28",
+   "start": 1211.367,
+   "dur": 6.633,
+   "frames": 199,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0095",
+   "heading": "Tuesday, December 29",
+   "section": "Tue Dec 29",
+   "start": 1218.0,
+   "dur": 3.0,
+   "frames": 90,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0096",
+   "heading": "Substrate discs: ten from one bar",
+   "section": "Tue Dec 29",
+   "start": 1221.0,
+   "dur": 15.433,
+   "frames": 463,
+   "visual": "list",
+   "gap": "No ST-25Y program; the route omits the M2 holes and has no blast cabinet"
+  },
+  {
+   "id": "2.0097",
+   "heading": "Fallback: the screw holes, ten at a time",
+   "section": "Tue Dec 29",
+   "start": 1236.433,
+   "dur": 11.067,
+   "frames": 332,
+   "visual": "clip",
+   "gap": "Not drawn yet: the ten-pocket fixture plate (FX-1)"
+  },
+  {
+   "id": "2.0098",
+   "heading": "Discs: thickness and the top face",
+   "section": "Tue Dec 29",
+   "start": 1247.5,
+   "dur": 11.4,
+   "frames": 342,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0099",
+   "heading": "Rod gland: two seals in series",
+   "section": "Tue Dec 29",
+   "start": 1258.9,
+   "dur": 13.033,
+   "frames": 391,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0100",
+   "heading": "Rod gland on the ST-25Y",
+   "section": "Tue Dec 29",
+   "start": 1271.933,
+   "dur": 15.633,
+   "frames": 469,
+   "visual": "list",
+   "gap": "No ST-25Y program yet for the rod gland"
+  },
+  {
+   "id": "2.0101",
+   "heading": "Fallback A: face, outline, face groove",
+   "section": "Tue Dec 29",
+   "start": 1287.567,
+   "dur": 14.5,
+   "frames": 435,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0102",
+   "heading": "Fallback B: bottom face and counterbores",
+   "section": "Tue Dec 29",
+   "start": 1302.067,
+   "dur": 15.933,
+   "frames": 478,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0103",
+   "heading": "Rod gland: throat, grooves, face",
+   "section": "Tue Dec 29",
+   "start": 1318.0,
+   "dur": 23.767,
+   "frames": 713,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0104",
+   "heading": "Well block: the build well",
+   "section": "Tue Dec 29",
+   "start": 1341.767,
+   "dur": 12.967,
+   "frames": 389,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0105",
+   "heading": "Well block, setup A: the top half",
+   "section": "Tue Dec 29",
+   "start": 1354.733,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0106",
+   "heading": "Well block, setup B: the bottom half",
+   "section": "Tue Dec 29",
+   "start": 1369.467,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0107",
+   "heading": "Well block, setup C: heater and thermocouple holes",
+   "section": "Tue Dec 29",
+   "start": 1384.2,
+   "dur": 10.5,
+   "frames": 315,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0108",
+   "heading": "Well block: finish the bore",
+   "section": "Tue Dec 29",
+   "start": 1394.7,
+   "dur": 16.9,
+   "frames": 507,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0109",
+   "heading": "Well block: the bore gate",
+   "section": "Tue Dec 29",
+   "start": 1411.6,
+   "dur": 17.267,
+   "frames": 518,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0110",
+   "heading": "The plate and rod are potted overnight",
+   "section": "Tue Dec 29",
+   "start": 1428.867,
+   "dur": 16.067,
+   "frames": 482,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0111",
+   "heading": "Wednesday, December 30",
+   "section": "Wed Dec 30",
+   "start": 1444.933,
+   "dur": 3.0,
+   "frames": 90,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0112",
+   "heading": "Rod-end block: started",
+   "section": "Wed Dec 30",
+   "start": 1447.933,
+   "dur": 15.7,
+   "frames": 471,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0113",
+   "heading": "Rod-end block, setup A: face, outline, rod bore",
+   "section": "Wed Dec 30",
+   "start": 1463.633,
+   "dur": 18.633,
+   "frames": 559,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0114",
+   "heading": "Slot nozzle: four laser-cut layers",
+   "section": "Wed Dec 30",
+   "start": 1482.267,
+   "dur": 13.333,
+   "frames": 400,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0115",
+   "heading": "Exhaust collector: four layers",
+   "section": "Wed Dec 30",
+   "start": 1495.6,
+   "dur": 9.767,
+   "frames": 293,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0116",
+   "heading": "Overflow cup: a bottom and four frames",
+   "section": "Wed Dec 30",
+   "start": 1505.367,
+   "dur": 8.667,
+   "frames": 260,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0117",
+   "heading": "FT-0's pieces are done",
+   "section": "Wed Dec 30",
+   "start": 1514.033,
+   "dur": 11.233,
+   "frames": 337,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0118",
+   "heading": "Monday, January 4",
+   "section": "Mon Jan 4",
+   "start": 1525.267,
+   "dur": 3.867,
+   "frames": 116,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0119",
+   "heading": "The box's door: window bore and camera port",
+   "section": "Mon Jan 4",
+   "start": 1529.133,
+   "dur": 13.033,
+   "frames": 391,
+   "visual": "list",
+   "gap": "No program for the box's holes"
+  },
+  {
+   "id": "2.0120",
+   "heading": "The box's walls and floor",
+   "section": "Mon Jan 4",
+   "start": 1542.167,
+   "dur": 17.533,
+   "frames": 526,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0121",
+   "heading": "Rod-end block, setup B: bottom face and outline",
+   "section": "Mon Jan 4",
+   "start": 1559.7,
+   "dur": 11.233,
+   "frames": 337,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0122",
+   "heading": "Rod-end block, setup C: the lead pocket",
+   "section": "Mon Jan 4",
+   "start": 1570.933,
+   "dur": 14.433,
+   "frames": 433,
+   "visual": "clip",
+   "gap": "Needs a 1/4 in. end mill with 1-1/4 in. flutes: not in the tool library"
+  },
+  {
+   "id": "2.0123",
+   "heading": "Rod-end block, setup D: clamp screw and sensor tap",
+   "section": "Mon Jan 4",
+   "start": 1585.367,
+   "dur": 11.9,
+   "frames": 357,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0124",
+   "heading": "Rod-end block: slit and release",
+   "section": "Mon Jan 4",
+   "start": 1597.267,
+   "dur": 19.433,
+   "frames": 583,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0125",
+   "heading": "Tuesday, January 5",
+   "section": "Tue Jan 5",
+   "start": 1616.7,
+   "dur": 3.0,
+   "frames": 90,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0126",
+   "heading": "Stage shield: bent stainless",
+   "section": "Tue Jan 5",
+   "start": 1619.7,
+   "dur": 7.9,
+   "frames": 237,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0127",
+   "heading": "Piston-stage bracket plate",
+   "section": "Tue Jan 5",
+   "start": 1627.6,
+   "dur": 7.067,
+   "frames": 212,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0128",
+   "heading": "Piston-stage riser: a stack",
+   "section": "Tue Jan 5",
+   "start": 1634.667,
+   "dur": 9.933,
+   "frames": 298,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0129",
+   "heading": "FT-1's pieces are done, almost",
+   "section": "Tue Jan 5",
+   "start": 1644.6,
+   "dur": 13.7,
+   "frames": 411,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0130",
+   "heading": "Six pieces wait on a decision",
+   "section": "Waiting on decisions",
+   "start": 1658.3,
+   "dur": 16.733,
+   "frames": 502,
+   "visual": "table",
+   "gap": "Waiting: the feed-piston decision (issue 422) and the monitoring plan"
+  },
+  {
+   "id": "2.0131",
+   "heading": "The bench work behind every piece",
+   "section": "At the bench, every day",
+   "start": 1675.033,
+   "dur": 16.1,
+   "frames": 483,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0132",
+   "heading": "Not in this video: FT-1T3 and FT-1V",
+   "section": "After FT-1",
+   "start": 1691.133,
+   "dur": 16.433,
+   "frames": 493,
+   "visual": "table",
+   "gap": "Not designed yet: the dump stand MK-31"
+  },
+  {
+   "id": "2.0133",
+   "heading": "What is still open",
+   "section": "After FT-1",
+   "start": 1707.567,
+   "dur": 14.567,
+   "frames": 437,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0134",
+   "heading": "Next: chapter 3, assembly",
+   "section": "After FT-1",
+   "start": 1722.133,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

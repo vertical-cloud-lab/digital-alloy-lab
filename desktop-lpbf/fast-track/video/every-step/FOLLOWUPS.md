@@ -10,7 +10,7 @@ show the steps instead of red banners.
 which only Sterling can start):
 
 ```text
-@claude-youtube Add desktop-lpbf/fast-track/video/every-step/out/every-step.srt from branch claude/every-step-video-20261216 to VIDEO_URL as its English captions, and add the video to the design-and-build playlist PLZm3aDUArLXE.
+@claude-youtube Add desktop-lpbf/fast-track/video/every-step/out/every-step.srt from branch claude/every-step-video-20261216 to https://youtu.be/fHOmK-BAYaE as its English captions, and add the video to the design-and-build playlist PLZm3aDUArLXE.
 ```
 
 **2. One video per chapter** (on issue 476, after YouTube's daily upload quota resets at midnight Pacific time):
