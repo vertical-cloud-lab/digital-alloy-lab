@@ -52,6 +52,10 @@ prices are in 2025-2026 US dollars per part.
 
 *Bars run from the low to the high estimate and dots mark the mid estimate. The axes are logarithmic.*
 
+![Qualification time from thread 3, yearly benefit of a qualified new alloy or process, and the value of a 40% faster qualification, per part](figures/part_value_summary.png)
+
+*Qualification times are thread 3's (DAL issue 572); the dot is the geometric mean used in the value formula. The benefit and value bars are mid estimates; see the method below.*
+
 ### What the numbers say
 
 1. **Most of the spend is captive.** The two largest markets by yearly spend are made in-house by their buyers.
