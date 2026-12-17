@@ -91,7 +91,7 @@ weighing anything. It has never measured what a re-melt does to oxygen.
 
 ## 2. Routes for charging the off-size again
 
-The furnace is batch-loaded: the crucible (graphite, BN-coated, about 57 mm bore around a 12.6 mm sealing rod, with a
+The furnace is batch-loaded: the crucible (graphite, BN-coated, about 57 mm bore around a 12.6 mm sealing rod, both scaled from a drawing, not measured, with a
 conical floor down to the pour hole; `atomizer-charge/repowder-reference/` on branch `claude/issue-222-20260925-0343`)
 is filled before pump-down, and the chamber has no feed port. Whatever goes back has to be in the crucible from the
 start, in pieces under 20 mm across, and should sit on top of at least half a charge of solid slugs so that it falls
@@ -99,12 +99,13 @@ into liquid metal.
 
 **How induction couples to loose and pressed powder (calculation).** The skin depth is δ = √(ρ / (π f μ₀)). At the
 furnace's 7 kHz (10 kW; AMAZEMET's furnace manual, as summarized in `atomizer-charge/repowder-reference/`) it is 0.98 mm for pure Al and 1.52 mm for a 319-type alloy at room temperature (about 27 % IACS),
-2.2 mm near 500 °C, 3.2 mm in the liquid, and 21 mm in the graphite crucible. A load couples well when its diameter
+2.2 mm near 500 °C, 3.2 mm in the liquid, and 21 mm in the graphite crucible (taking about 13 µΩ·cm near 500 °C,
+28 µΩ·cm for the liquid and 12 µΩ·m for graphite; estimates). A load couples well when its diameter
 is several skin depths (D/δ above about 3–4; textbook rule, estimate). A 19 mm slug has D/δ of 6–12 and heats
-directly. A particle of 15–250 µm has d/δ of 0.007–0.14 and absorbs almost nothing, because the oxide skin on every
+directly. A particle of 15–250 µm has d/δ of 0.01–0.16 (at room temperature) and absorbs almost nothing, because the oxide skin on every
 particle also breaks the electrical path between them. Loose powder therefore heats only by contact with the
 graphite crucible, which is itself a susceptor at 7 kHz, and with the slugs. A cold-pressed pellet is different:
-pressing cracks the skins and makes metal-to-metal contacts. At 5 times the bulk resistivity, δ is 3.4 mm and a 16 mm
+pressing cracks the skins and makes metal-to-metal contacts. At 5 times the bulk resistivity (estimate), δ is 3.4 mm and a 16 mm
 pellet still couples (D/δ about 5); at 20 times it is 6.8 mm (D/δ about 2.4) and couples weakly. Either way the
 pellet sinks into, or floats in, a pool that is already liquid, and the induction stirring breaks it up. Loose powder
 in a pool tends to stay as a skinned sponge on the surface instead, and powder that reaches the conical floor could
@@ -113,16 +114,16 @@ plug the 0.5–0.7 mm nozzle.
 **The routes** (fraction back = share of the revert's metal that ends up in a later pour; the model's values are
 estimates, bracketed by the literature where there is any):
 
-| Route | How it's done | Equipment and time | Fraction back | O risk | H risk | Lab can do it now? |
+| Route | How it's done | Equipment and time (times are estimates) | Fraction back | O risk | H risk | Lab can do it now? |
 |---|---|---|---|---|---|---|
 | **Skull and shot above 250 µm** (also a failed run's metal) | Saw the skull below its dross cap into pieces under 20 mm, wipe with IPA, dry; sieve out the >250 µm shot and charge it on the slugs | Band saw, 250 µm sieve, IPA, oven; about 10 min a run | Skull 0.92, shot 0.85 (estimates: solid metal with little surface) | Low. Shot carries about 54 ppm of film O (calculation, d₃₂ 300 µm, 4 nm film); the skull's sawn faces add about 30 ppm (estimate). The dross cap holds most of the melt's oxide and never goes back | Low once dry | **Yes** |
 | **Oversize in cups bored from bar, chips charged again** | As on Oct 2: thin cup (0.060 in wall) with a press-fit plug and a #60 vent, oversize tapped in, cups plug-up on the slugs. The bored-out chips, machined dry, go in loose or pressed | Lathe; about 40 min per cup and plug (issue 250's estimate, never timed). A cup uses 65 g of bar and carries 15.9 g of powder (calculation) | Oversize 0.70, chips 0.75 (estimates) | Oversize film about 147 ppm, chips about 45 ppm (calculations, §3). The air inside the cup leaves through the vent during pump-down | Low if machined dry and the powder is dried (80 °C, at least 10 h, SOP) | **Yes** (done Oct 2). But the cups run out when the bar does, so they carry little of the oversize |
-| **Powder pressed into pellets** (uniaxial; CIP) | Oversize pressed dry, with no die lubricant, into 16 mm pellets of about 12 g, kept below about 90 % dense so the pores stay open and vent (estimate); dried before charging. Unlubricated Al powder tends to stick in a die, so a foil liner may be needed (estimate). CIP would press bigger slugs in a rubber bag | Hydraulic press (about 10–20 t) and a hardened 16 mm die; about 1.5 min a pellet. CIP needs a CIP unit | Oversize 0.80 (estimate; chip briquettes without flux recovered 83–94 % in induction, below; no data for spherical powder) | The particles keep their own film (about 147 ppm), but a pellet has far less open surface while it heats than loose powder | A lubricant (stearates, waxes) would add H and C, so press dry. Water or gas sealed in a dense compact can throw melt (byu-vcl issue 104) | **Not yet**: the lab's records show no press or die, and byu-vcl issue 104's vacuum press is still a proposal. BYU Geology's XRF lab presses powder into pucks ([byu-vcl issue 130](https://github.com/vertical-cloud-lab/byu-vcl/issues/130#issuecomment-4985679614)), so a press may be borrowable; the die must be under 20 mm across |
-| **Powder sealed in thin Al foil or a thin can** | 40–50 g of oversize in degreased 1xxx foil, folded and pricked to vent, or in a crimped thin-wall tube of the same alloy's offcut; on top of the slugs | Foil, IPA, oven; about 3 min a packet | 0.60 (estimate; the packet's powder melts in only where the pool wets it) | Film about 147 ppm, plus the foil's own oxide (small: foil is about 1–2 % of a packet's mass) | Low if dried; a crimped can traps air and any moisture | **Yes** |
+| **Powder pressed into pellets** (uniaxial; CIP) | Oversize pressed dry, with no die lubricant, into 16 mm pellets of about 12 g, kept at about 85–90 % of full density: dense enough to sink into the pool, porous enough that the pores stay open and vent (estimates; a narrow window that needs far less than the 8 t sized below); dried before charging. Unlubricated Al powder tends to stick in a die, so a foil liner may be needed (estimate). CIP would press bigger slugs in a rubber bag | Hydraulic press (about 10–20 t) and a hardened 16 mm die; about 1.5 min a pellet. CIP needs a CIP unit | Oversize 0.80 (estimate; chip briquettes without flux recovered 83–94 % in induction, below; no data for spherical powder) | The particles keep their own film (about 147 ppm), but a pellet has far less open surface while it heats than loose powder | A lubricant (stearates, waxes) would add H and C, so press dry. Water or gas sealed in a dense compact can throw melt (byu-vcl issue 104) | **Not yet**: the lab's records show no press or die, and byu-vcl issue 104's vacuum press is still a proposal. BYU Geology's XRF lab presses powder into pucks ([byu-vcl issue 130](https://github.com/vertical-cloud-lab/byu-vcl/issues/130#issuecomment-4985679614)), so a press may be borrowable; the die must be under 20 mm across |
+| **Powder sealed in thin Al foil or a thin can** | 40–50 g of oversize in degreased 1xxx foil, folded and pricked to vent, or in a crimped thin-wall tube of the same alloy's offcut; on top of the slugs | Foil, IPA, oven; about 3 min a packet | 0.60 (estimate; the packet's powder melts in only where the pool wets it) | Film about 147 ppm, plus the foil's own oxide (small: foil is about 1–2 % of a packet's mass, estimate) | Low if dried; a crimped can traps air and any moisture | **Yes** |
 | **Loose powder into a melt that's already liquid** | Not possible here: no feed port, and the bell stays shut under argon from pump-down to pour | – | – | Loose powder floats as dross on Al (below) | – | **No** |
 | **Chips pressed into pucks** | Dry chips from cups or bar ends pressed into 16 mm pucks | Same press; about 1.5 min a puck | 0.85 (estimate; briquettes without flux: 83–94 %, below) | About 45 ppm of film O (calculation, chip 150 µm thick, 5 nm film) | Cutting fluid would add H and C: machine dry | Needs the press; loose dry chips (0.75) can go in now |
 | **Sintered or hot-pressed preforms** | Powder or chips hot-pressed or sintered into slugs before charging | Hot press or vacuum furnace; hours a batch | About 0.9 (estimate) | Heating powder before the melt adds oxide unless it is done under vacuum or argon, and Al skins don't sinter away | Low | **No**, and it would give little more than cold pellets |
-| **Oversize blended with fresh bar** | Any route above at up to half a charge | – | – | Dilution holds the powder's O near the one-pass level (§3) | – | **Yes**: the model blends this way by default |
+| **Oversize blended with fresh bar** | Any route above at up to half a charge | – | – | Dilution holds the powder's O near the one-pass level (§3) | – | **Yes**: the model keeps loose revert to at most half of each charge, on bar or skull pieces |
 | **Consolidation melt** | Melt pellets or packets in the atomizer with the plate off, pour into the catch bowl, then saw the button into slugs | One run per 250–300 g of revert | About 0.9 of what melts (estimate) | One more melt's oxide, but the button couples and charges like bar | Low | **Yes**, but it spends a run |
 
 **What the literature and the rePOWDER community do** (literature unless marked; full list in §7):
@@ -186,11 +187,11 @@ chamber O₂ readings, particle sizes from SEM, and the literature. The test pla
 
 | Source | How it scales | Value used (central; range) | Label |
 |---|---|---|---|
-| **Native oxide film on what is charged.** O = 6·t·ρ_ox·w_O / (d·ρ_metal) ≈ 4,040·t/d ppm (t in nm, d in µm) for a sphere of Sauter diameter d with an Al₂O₃ film t thick (3.95 g/cm³, 47 % O) | 1/d | At t = 4 nm (3–5): fines <15 µm (d₃₂ 12 µm) **1,347 ppm**; 15–63 µm (50 µm) 323; oversize 63–250 µm (110 µm) 147; shot >250 µm (300 µm) 54; dry chips (150 µm thick, 5 nm film) 45; fresh bar 20 (estimate) | Calculation; d₃₂ by class from the lab's SEM counts. Film: 4 nm on virgin gas-atomized AlSi10Mg, which carried about 500 ppm O (Raza 2021, [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358)); 5 nm on atomized Al5Mn2.5Cr (Olefjord 1988, [doi:10.1002/sia.740120707](https://doi.org/10.1002/sia.740120707)), and independent of size from 5 to 50 µm (Nylund 1993, Chalmers thesis) (measured) |
+| **Native oxide film on what is charged.** O = 6·t·ρ_ox·w_O / (d·ρ_metal) ≈ 4,040·t/d ppm (t in nm, d in µm) for a sphere of Sauter diameter d with an Al₂O₃ film t thick (3.95 g/cm³, 47 % O) | 1/d | At t = 4 nm (3–5): fines <15 µm (d₃₂ 12 µm) **1,347 ppm**; 15–63 µm (50 µm) 323; oversize 63–250 µm (110 µm) 147; shot >250 µm (300 µm) 54; dry chips 45 (a flat chip 150 µm thick with a 5 nm film on both faces, which counts like a 450 µm sphere); fresh bar 20 (estimate) | Calculation; d₃₂ by class from the lab's SEM counts. Film: 4 nm on virgin gas-atomized AlSi10Mg, which carried about 500 ppm O (Raza 2021, [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358)); 5 nm on atomized Al5Mn2.5Cr (Olefjord 1988, [doi:10.1002/sia.740120707](https://doi.org/10.1002/sia.740120707)), and independent of size from 5 to 50 µm (Nylund 1993, Chalmers thesis) (measured) |
 | **Share of the charged oxide that reaches the powder (φ).** The rest stays in the dross and skull | – | 0.5 (0.25–1.0) | Estimate. Bronze chips went from 727 to 125 ppm O, which reads as φ below 0.17 if the oxide left with the slag (Müller 2023), but Al₂O₃ films don't float out of liquid Al the same way (3.2) |
-| **Pickup in flight**, until the droplet is solid | Flat in d; ∝ chamber O₂ | At the pour, limited by the O₂ in the chamber (57 L plus about 30 L of argon fed during the pour, over about 270 g atomized): 9 / 21 / 43 / 103 / 151 ppm at 20 / 50 / 100 / 240 / 352 ppm O₂. If a leak keeps refilling the O₂, gas-phase mass transfer bounds it at 1.8 ppm per ppm O₂ (36–634 ppm) | Simulation (`feedstock-mechanisms/` C) on the lab's chamber readings (measured) |
-| **The melt's own surface** in the crucible | – | At most 0.6–4 ppm per 30 min at 18 ppm O₂, 12–84 ppm at 350 ppm, if gas transport limits it; most stays in the surface skin, which the bottom pour leaves in the skull. Not in the model | Estimate (gas-phase mass transfer, 0.5 kg melt) |
-| **Moisture** on the revert | ∝ surface | Each ppm of water that reacts adds 0.89 ppm O and 0.11 ppm H (2Al + 3H₂O → Al₂O₃ + 3H₂): about 9 ppm O if dried (80 °C, at least 10 h, SOP), about 89 ppm as stored | Estimate |
+| **Pickup in flight**, until the droplet is solid | Flat in d; ∝ chamber O₂ | At the pour, limited by the O₂ in the chamber (57 L plus about 30 L of argon fed during the pour, over about 270 g atomized): 9 / 21 / 43 / 103 / 151 ppm at 20 / 50 / 100 / 240 / 352 ppm O₂. If a leak keeps refilling the O₂, gas-phase mass transfer bounds it at 1.8 ppm per ppm O₂ (36–634 ppm) | Calculation: the O₂ inventory of the chamber at the lab's readings (measured), as in `recycle.py`'s `inflight_ppm()`. The 1.8 ppm-per-ppm bound is from the `feedstock-mechanisms/` C simulation (1.7–1.9 for the Al lots) |
+| **The melt's own surface** in the crucible | – | At most 0.6–4 ppm per 30 min at 18 ppm O₂, 12–78 ppm at 350 ppm, if gas transport limits it; most stays in the surface skin, which the bottom pour leaves in the skull. Not in the model | Estimate (gas-phase mass transfer, 0.5 kg melt) |
+| **Moisture** on the revert | ∝ surface | Each ppm of water that reacts adds 0.89 ppm O and 0.11 ppm H (2Al + 3H₂O → Al₂O₃ + 3H₂): about 9 ppm O if dried (80 °C, at least 10 h, SOP), about 89 ppm as stored, taking 10 and 100 ppm of water that reacts | Estimate |
 | **Hydrogen** | – | Liquid Al dissolves only 0.8 ppm H at 700 °C, 1.1 at 750 °C and 1.4 at 800 °C (Talbot 1988, [doi:10.1179/mst.1988.4.1.1](https://doi.org/10.1179/mst.1988.4.1.1)), so the H from water mostly leaves as gas. Fresh powder still carries 5–130 ppm H from its surface (below) | Literature |
 
 The lab's chamber log shows why the pour matters most: of four runs read during the pour, two rose 7–10 times from
@@ -319,16 +320,16 @@ Re-melts counted are those after the first melt while the in-range powder stays 
 - **Fines below 15 µm: never.** One re-melt as the whole charge puts the in-range powder at 1,039 ppm in the central
   case, and even at half a charge it is 697 ppm.
 
-**Per route, over a whole campaign** (central case; 15–63 µm powder O, average / worst run, ppm, and the mean
+**Per route, over a whole campaign** (central case; 15–63 µm powder O, average / worst full charge of 250–300 g, ppm, and the mean
 number of melts each gram has been through; simulated):
 
 <!-- BEGIN loop_o_routes -->
-| Estimate | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | + oversize pressed into pellets |
-|---|---|---|---|---|---|
-| Low | 367, 1 melt | 372 / 406, 1.5 melts | 386 / 445, 1.7 melts | 423 / 526, 2.9 melts | 439 / 547, 4.1 melts |
-| Mid | 355, 1 melt | 357 / 357, 1.1 melts | 369 / 423, 1.2 melts | 418 / 529, 2.1 melts | 441 / 554, 3.2 melts |
-| Tuned setup | 356, 1 melt | 357 / 378, 1.1 melts | 369 / 406, 1.1 melts | 408 / 555, 1.9 melts | 425 / 580, 2.5 melts |
-| High | 359, 1 melt | 362 / 397, 1.2 melts | 375 / 418, 1.3 melts | 395 / 480, 1.8 melts | 404 / 473, 2.1 melts |
+| Estimate | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | + oversize pressed into pellets | Pellets, plus all-revert charges (untested) |
+|---|---|---|---|---|---|---|
+| Low | 367, 1 melt | 372 / 372, 1.5 melts | 398 / 404, 1.8 melts | 422 / 423, 2.9 melts | 437 / 439, 4.1 melts | 439 / 439, 4.1 melts |
+| Mid | 355, 1 melt | 357 / 357, 1.1 melts | 377 / 378, 1.2 melts | 395 / 397, 1.6 melts | 400 / 402, 1.8 melts | 441 / 515, 3.2 melts |
+| Tuned setup | 356, 1 melt | 357 / 356, 1.1 melts | 376 / 377, 1.2 melts | 400 / 401, 1.7 melts | 405 / 407, 1.9 melts | 424 / 506, 2.4 melts |
+| High | 359, 1 melt | 362 / 362, 1.2 melts | 384 / 385, 1.4 melts | 394 / 400, 1.8 melts | 403 / 408, 2.1 melts | 404 / 408, 2.1 melts |
 <!-- END loop_o_routes -->
 
 **What never goes back:** the fines below 15 µm, the skull's dross cap, anything wetted by coolant or stored undried
@@ -342,7 +343,7 @@ it.
 | **Chamber O₂ under 50 ppm during the pour**, pump-and-backfill purges, O₂ logged at 1 Hz | In-flight pickup goes with O₂: about 21 ppm at 50 ppm, 103–432 ppm at 240 ppm (simulation). The trainer's limit is 100 ppm, with 40–50 best | **Yes, and it matters most**: it separates the central case from the pessimistic one |
 | **Argon over the melt** | Raised chip recovery from 60.8 % to 83.3 % (Puga 2009, measured) | Built in: the furnace melts under argon |
 | **Dry the revert**, under vacuum if possible | Vacuum drying removed adsorbed water; an argon oven at 80–200 °C for 1 h barely did, and grew the oxide (Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086), measured). Humid storage adds water that vacuum drying takes back off (Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896)). Too hot, and the water turns to oxide first: in vacuum degassing, fresh Al₂O₃ formed from 117 °C (390 K) on a well-hydrated Al alloy powder and above 177 °C (450 K) on a drier one (Yamasaki 2004, [doi:10.2320/matertrans.45.1335](https://doi.org/10.2320/matertrans.45.1335), measured) | The SOP dries at 80 °C for at least 10 h. The lab's storage note ([issue 155](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/155#issuecomment-6353388944)) gives 80–120 °C for 2–8 h under dynamic vacuum; keep it under about 110 °C (estimate, from Yamasaki). Store revert in single-run portions, sealed under argon in foil bags with desiccant outside the bag (same note) |
-| **Dilute with fresh bar** | Half chips gave a bifilm index of 95 mm against 221.5 mm for all chips (Yuksel 2016); halves the carried oxide in the model | **Yes**: at most half revert per charge while bar remains |
+| **Dilute with fresh bar** | Half chips gave a bifilm index of 95 mm against 221.5 mm for all chips (Yuksel 2016); halves the carried oxide in the model | **Yes**: loose revert at most half of each charge, on bar or skull pieces |
 | **Cut the skull below its dross cap**; never charge dross | The cap holds the melt's surface oxide (estimate) | **Yes** |
 | **Bottom pour** (in place of a skim) | Leaves the floating skin in the crucible, which is what skimming would do; the melt can't be skimmed under the sealed bell | Built in |
 | **Short hold** | Holding alone did not clean the melt (Gyarmati 2022) | Keep the trainer's 2 min hold; no long holds |
@@ -375,94 +376,107 @@ E2792) with the O (§6).
 | High | 30.0 % | 42.0 % | 3.0 % | 2.0 % | 18.0 % | 5.0 % | Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below 63 µm (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate) |
 <!-- END splits -->
 
-2. **Revert goes in first.** Each 300 g charge takes the skull (up to half the charge) and, by the route, oversize
-   and chips up to half the charge (cups: 37 %, the powder share of a cup) while there is still bar; the rest is
-   fresh bar. Once the bar is used up, revert may fill the whole charge (cups can't: they are made from bar). A last
-   short charge runs if at least 90 g is left.
+2. **Revert goes in first, on solid metal.** Each 300 g charge takes the skull pieces (up to half the charge), then
+   the loose revert by the route: shot first, then chips, then oversize, since shot and chips carry less oxide and
+   recover better. Loose revert is at most half the charge and never more than the solid metal under it (bar slugs,
+   skull pieces, cup walls), so it drops into a pool (§2). The rest is fresh bar. Cups have their own room: cup walls
+   plus powder up to 37 % of the charge (about 2.5 cups and 40 g of oversize), with shot and chips loose beside them.
+   The campaign ends when the bar is used up and the skull left can't carry another charge. A last short charge runs
+   if at least 90 g is left. **The untested variant** also lets revert fill a charge on its own once the bar left
+   can't make the solid half; the test plan's R3 is such a charge (§6).
 3. **Recovery.** Only the route's fraction back (§2) of each revert stream reaches the pour. The rest joins the loss.
 4. **Oxygen cap.** The model computes each run's 15–63 µm oxygen (§3, central case). If a charge would put it over
    1,000 ppm, the revert share is halved, and halved again, until it fits. Revert that can't fit is left over.
 5. **Outputs.** Cumulative 15–63 µm from 5 kg of bar (2 % lost to saw cuts), runs, the mass-weighted O of the
-   in-range powder and of its worst run, the mean number of melts per gram, and, by bisection, the bar needed for
-   3 kg. Hands-on time is 1.75 h a run (about 1 h for the run, README §2, and 0.75 h to sieve and weigh every
+   in-range powder and of its worst full charge (250–300 g, the SOP's range; a short last charge picks up more O per
+   gram from the same chamber), the mean number of melts per gram, and, by bisection, the bar needed for 3 kg. Hands-on time is 1.75 h a run (about 1 h for the run, README §2, and 0.75 h to sieve and weigh every
    stream), plus 10 min a run to cut the skull and the route's preparation time (§2).
 
 **From 5 kg of bar** (estimates):
 
 <!-- BEGIN loop_5kg -->
-| Estimate | 15–63 µm per pass | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | + oversize pressed into pellets |
-|---|---|---|---|---|---|---|
-| Low | 5 % | 0.24 kg, 17 runs | 0.37 kg, 26 runs | 0.38 kg, 29 runs | 0.71 kg, 60 runs | **1.02 kg**, 79 runs |
-| Mid | 10 % | 0.49 kg, 17 runs | 0.54 kg, 18 runs | 0.55 kg, 21 runs | 1.08 kg, 48 runs | **1.63 kg**, 64 runs |
-| Tuned setup | 20 % | 0.98 kg, 17 runs | 1.04 kg, 18 runs | 1.06 kg, 20 runs | 1.83 kg, 40 runs | **2.45 kg**, 48 runs |
-| High | 30 % | 1.47 kg, 17 runs | 1.81 kg, 21 runs | 1.83 kg, 23 runs | 2.62 kg, 35 runs | **3.06 kg**, 38 runs |
+| Estimate | 15–63 µm per pass | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | + oversize pressed into pellets | Pellets, plus all-revert charges (untested) |
+|---|---|---|---|---|---|---|---|
+| Low | 5 % | 0.24 kg, 17 runs | 0.37 kg, 26 runs | 0.38 kg, 30 runs | 0.71 kg, 59 runs | **1.01 kg**, 77 runs | 1.02 kg, 79 runs |
+| Mid | 10 % | 0.49 kg, 17 runs | 0.54 kg, 18 runs | 0.54 kg, 21 runs | 0.82 kg, 33 runs | **0.91 kg**, 34 runs | 1.63 kg, 64 runs |
+| Tuned setup | 20 % | 0.98 kg, 17 runs | 1.04 kg, 18 runs | 1.04 kg, 20 runs | 1.67 kg, 35 runs | **1.88 kg**, 35 runs | 2.43 kg, 47 runs |
+| High | 30 % | 1.47 kg, 17 runs | 1.81 kg, 21 runs | 1.83 kg, 24 runs | 2.58 kg, 34 runs | **3.05 kg**, 38 runs | 3.06 kg, 38 runs |
 <!-- END loop_5kg -->
 
 **Bar, runs and hands-on hours for 3 kg in range** (estimates):
 
 <!-- BEGIN loop_3kg -->
-| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | O in the 3 kg: one pass / foil / pellets (ppm) |
-|---|---|---|---|---|---|
-| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 229 runs, 504 h** | 367 / 423 / 438 |
-| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 13.8 kg, 132 runs, 275 h | **9.2 kg, 117 runs, 271 h** | 355 / 419 / 441 |
-| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.2 kg, 65 runs, 135 h | **6.1 kg, 58 runs, 132 h** | 356 / 408 / 425 |
-| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.7 kg, 40 runs, 81 h | **4.9 kg, 38 runs, 81 h** | 359 / 395 / 404 |
+| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | Pellets, plus all-revert charges (untested) | O in the 3 kg: one pass / foil / pellets / all-revert (ppm) |
+|---|---|---|---|---|---|---|
+| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 228 runs, 502 h** | 14.6 kg, 229 runs, 504 h | 367 / 423 / 438 / 438 |
+| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 17.9 kg, 122 runs, 249 h | **16.1 kg, 110 runs, 240 h** | 9.1 kg, 117 runs, 271 h | 355 / 396 / 401 / 441 |
+| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.9 kg, 63 runs, 129 h | **7.9 kg, 56 runs, 124 h** | 6.1 kg, 58 runs, 132 h | 356 / 400 / 406 / 425 |
+| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.8 kg, 40 runs, 81 h | **4.9 kg, 37 runs, 79 h** | 4.9 kg, 38 runs, 81 h | 359 / 394 / 403 / 404 |
 <!-- END loop_3kg -->
 
 **Oxygen in the 15–63 µm powder, ppm** (simulated, central case):
 
 <!-- BEGIN loop_oxygen -->
-| Estimate | One pass | Loop with pellets: average | Loop with pellets: worst run | Mean melts per gram |
-|---|---|---|---|---|
-| Low | 367 | 439 | 547 | 4.1 |
-| Mid | 355 | 441 | 554 | 3.2 |
-| Tuned setup | 356 | 425 | 580 | 2.5 |
-| High | 359 | 404 | 473 | 2.1 |
+| Estimate | One pass | Pellet loop: average / worst full charge | Mean melts per gram | With all-revert charges: average / worst full charge | Mean melts per gram |
+|---|---|---|---|---|---|
+| Low | 367 | 437 / 439 | 4.1 | 439 / 439 | 4.1 |
+| Mid | 355 | 400 / 402 | 1.8 | 441 / 515 | 3.2 |
+| Tuned setup | 356 | 405 / 407 | 1.9 | 424 / 506 | 2.4 |
+| High | 359 | 403 / 408 | 2.1 | 404 / 408 | 2.1 |
 <!-- END loop_oxygen -->
 
 ![Figure 7](figures/fig7_recycle_loop.png)
 
 **What it shows.**
-- **The loop roughly triples the output per kg of bar at the mid estimate** (0.49 → 1.63 kg from 5 kg with pellets)
-  and gives 2.5 times at the tuned setup (0.98 → 2.45 kg). It gets close to the closed-form limit with no oxygen cap
-  and unlimited runs, y / (1 − Σ recycled share × fraction back), which is 33 % of the bar at mid and 49 % at the
-  tuned setup.
-- **The cost is runs and hours.** At mid, 5 kg of bar takes 64 runs instead of 17. For 3 kg in range at mid, the loop
-  needs 9.2 kg of bar instead of 30 kg, but 117 runs and about 270 hands-on hours instead of 100 runs and 175 hours.
-  At the tuned setup it is 6.1 kg of bar, 58 runs and about 130 hours.
+- **With half of every charge solid, the loop gives about 1.9 times the output per kg of bar at mid and tuned**
+  (0.49 → 0.91 kg and 0.98 → 1.88 kg from 5 kg with pellets). Each gram of bar can carry about a gram of loose
+  revert, so the bar sets the limit: at mid the campaign ends after 34 runs with about 2.7 kg of oversize unused
+  (1.5 kg at tuned). That oversize could go into a later campaign of the same alloy.
+- **If charges of revert alone work, the loop gives about 3 times at mid and 2.5 times at tuned** (1.63 and 2.43 kg),
+  close to the closed-form limit with no oxygen cap and unlimited runs, y / (1 − Σ recycled share × fraction back):
+  33 % of the bar at mid and 49 % at tuned. At mid, 29 of those 64 runs have no bar in them and make 0.68 kg. None
+  has been tried, so R3 in the test plan (§6) is one.
+- **Low and high barely depend on that.** At low, the skull is 35 % of each run and counts as solid metal; at high,
+  the off-size is small enough that the bar can carry all of it.
+- **The cost is runs and hours.** For 3 kg in range at mid, the pellet loop needs 16.1 kg of bar instead of 30 kg, in
+  110 runs and about 240 hands-on hours instead of 100 runs and 175 hours. At the tuned setup it is 7.9 kg of bar,
+  56 runs and about 125 hours.
 - **Re-charging only the skull and shot adds little** (0.49 → 0.54 kg at mid), because most of the off-size is
-  powder. Getting the oversize back is what matters, and its fraction back is the most uncertain input: 0.6 or 0.9
-  instead of 0.8 moves the mid result from 1.63 kg to 1.08 or 2.18 kg (below).
-- **In the central case, oxygen limits the loop only at the stricter cap.** The loop's 15–63 µm powder averages 441 ppm
-  at mid (355 ppm in one pass), and its worst run reaches 554 ppm: under the 1,000 ppm of AMS7018 class A, but above
-  the 500 ppm of virgin powder. A 500 ppm cap would bind and cut the mid result from 1.63 to 1.19 kg (45 runs). If all
-  the charged oxide is carried (φ = 1), the worst run reaches 964 ppm and the mid result falls to 1.19 kg. If the
-  chamber O₂ during the pour stays near the 240 ppm read on Oct 27 with a leak feeding it, the powder averages 926 ppm
-  and the yield falls to 0.91 kg.
+  powder. With the bar as the limit, the oversize's fraction back matters less than it did: 0.6 or 0.9 instead of 0.8
+  moves the mid result from 0.91 kg to 0.82 or 0.96 kg (below).
+- **In the central case, oxygen doesn't limit the loop.** The pellet loop's 15–63 µm powder averages 400 ppm at mid
+  (355 ppm in one pass), and its worst full charge 402 ppm: under the 500 ppm of virgin powder and well under the
+  1,000 ppm of AMS7018 class A. A short last charge reaches about 440 ppm. With revert-only charges it is 441 ppm on
+  average and 515 ppm in the worst full charge. If all the charged oxide is carried (φ = 1), the average is 495 ppm and
+  the worst full charge 506 ppm. If the chamber O₂ during the pour stays near the 240 ppm read in the NAB pour with a
+  leak feeding it, the powder averages about 920 ppm, and with a 5 nm film and undried revert as well it reaches the
+  1,000 ppm cap and the mid result falls to 0.56 kg.
 
 **Sensitivity** (pellet route; `data/recycle_sensitivity.csv`):
 
 <!-- BEGIN sensitivity -->
-| Estimate | Change from the central case | 15–63 µm from 5 kg | Runs | O, average / worst run (ppm) | Bar for 3 kg | Runs for 3 kg |
+| Estimate | Change from the central case | 15–63 µm from 5 kg | Runs | O, average / worst full charge (ppm) | Bar for 3 kg | Runs for 3 kg |
 |---|---|---|---|---|---|---|
-| Mid | central | 1.63 kg | 64 | 441 / 554 | 9.2 kg | 117 |
-| Mid | eta_oversize=0.6 | 1.08 kg | 48 | 418 / 529 | 13.8 kg | 132 |
-| Mid | eta_oversize=0.9 | 2.18 kg | 81 | 454 / 586 | 6.9 kg | 110 |
-| Mid | phi=0.25 | 1.63 kg | 64 | 384 / 444 | 9.2 kg | 117 |
-| Mid | phi=1.0 | 1.19 kg | 45 | 577 / 964 | 12.5 kg | 114 |
-| Mid | O2=20 ppm | 1.63 kg | 64 | 419 / 497 | 9.2 kg | 117 |
-| Mid | O2=240 ppm, leak-fed (bound) | 0.91 kg | 34 | 926 / 976 | 16.2 kg | 111 |
-| Mid | O cap 500 ppm | 1.19 kg | 45 | 422 / 499 | 12.7 kg | 114 |
-| Mid | pessimistic O, cap 1000 | 0.56 kg | 19 | 930 / 989 | 26.4 kg | 102 |
-| Tuned setup | central | 2.45 kg | 48 | 425 / 580 | 6.1 kg | 58 |
-| Tuned setup | eta_oversize=0.6 | 1.83 kg | 40 | 408 / 555 | 8.2 kg | 65 |
-| Tuned setup | eta_oversize=0.9 | 2.94 kg | 54 | 435 / 566 | 5.1 kg | 55 |
-| Tuned setup | phi=0.25 | 2.45 kg | 48 | 380 / 471 | 6.1 kg | 58 |
-| Tuned setup | phi=1.0 | 2.22 kg | 42 | 562 / 950 | 6.7 kg | 57 |
-| Tuned setup | O2=20 ppm | 2.45 kg | 48 | 404 / 507 | 6.1 kg | 58 |
-| Tuned setup | O2=240 ppm, leak-fed (bound) | 1.88 kg | 35 | 930 / 968 | 7.9 kg | 56 |
-| Tuned setup | O cap 500 ppm | 2.22 kg | 42 | 418 / 498 | 6.7 kg | 57 |
-| Tuned setup | pessimistic O, cap 1000 | 1.15 kg | 20 | 933 / 990 | 13.0 kg | 52 |
+| Mid | central | 0.91 kg | 34 | 400 / 402 | 16.1 kg | 110 |
+| Mid | eta_oversize=0.6 | 0.82 kg | 33 | 395 / 397 | 17.9 kg | 122 |
+| Mid | eta_oversize=0.9 | 0.96 kg | 34 | 402 / 404 | 15.4 kg | 105 |
+| Mid | phi=0.25 | 0.91 kg | 34 | 370 / 370 | 16.1 kg | 110 |
+| Mid | phi=1.0 | 0.91 kg | 34 | 495 / 506 | 16.1 kg | 110 |
+| Mid | O2=20 ppm | 0.91 kg | 34 | 382 / 384 | 16.1 kg | 110 |
+| Mid | O2=240 ppm, leak-fed (bound) | 0.91 kg | 34 | 923 / 931 | 16.1 kg | 110 |
+| Mid | O cap 500 ppm | 0.91 kg | 34 | 400 / 402 | 16.1 kg | 110 |
+| Mid | pessimistic O (revert as stored), cap 1000 | 0.56 kg | 19 | 934 / 1000 | 26.3 kg | 102 |
+| Mid | all-revert charges once the bar is gone (untested) | 1.63 kg | 64 | 441 / 515 | 9.1 kg | 117 |
+| Tuned setup | central | 1.88 kg | 35 | 405 / 407 | 7.9 kg | 56 |
+| Tuned setup | eta_oversize=0.6 | 1.67 kg | 35 | 400 / 401 | 8.9 kg | 63 |
+| Tuned setup | eta_oversize=0.9 | 1.98 kg | 35 | 407 / 413 | 7.5 kg | 53 |
+| Tuned setup | phi=0.25 | 1.88 kg | 35 | 372 / 373 | 7.9 kg | 56 |
+| Tuned setup | phi=1.0 | 1.88 kg | 35 | 513 / 525 | 7.9 kg | 56 |
+| Tuned setup | O2=20 ppm | 1.88 kg | 35 | 386 / 388 | 7.9 kg | 56 |
+| Tuned setup | O2=240 ppm, leak-fed (bound) | 1.88 kg | 35 | 928 / 936 | 7.9 kg | 56 |
+| Tuned setup | O cap 500 ppm | 1.88 kg | 35 | 405 / 407 | 7.9 kg | 56 |
+| Tuned setup | pessimistic O (revert as stored), cap 1000 | 1.15 kg | 20 | 937 / 941 | 13.0 kg | 52 |
+| Tuned setup | all-revert charges once the bar is gone (untested) | 2.43 kg | 47 | 424 / 506 | 6.1 kg | 58 |
 <!-- END sensitivity -->
 
 
@@ -501,7 +515,7 @@ to 1:1 at 100 % (calculation; it takes the transducer's motion as proportional t
   which the trainer says gives the coarsest powder, on a W-coated carbon-fiber plate. The README's mid estimate
   scales that run's size distribution to Al. It therefore carries the coarse booster with it.
 - **The Al runs were already at low amplitude; the bronze runs were not.** On the reducing booster the Al runs had
-  60–67 % of the 1:1 amplitude at the plate. The four bronze runs on the amplifying booster had 135–150 %, more than
+  60–67 % of the 1:1 amplitude at the plate. The five bronze runs on the amplifying booster had 135–150 %, more than
   twice as much. The trainer's rule is "the lower the amplitude we can achieve, the finer the powder"
   ([group C](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupC.md), video at 31:16). So the mid estimate, scaled from a 135 % bronze run, carries the
   coarse end of the amplitude range with it. The first try below starts at 60 % and steps down to 53 %.
@@ -660,7 +674,10 @@ on the sensor's output would be better, if AMAZEMET confirms one exists.
 arrive in mid-to-late February, about when the bar does. **Decision rules** (estimates):
 - If R1's 45–63 µm oxygen is already over 500 ppm, fix the chamber O₂ before re-charging anything. In the model, the
   chamber O₂ during the pour matters more than any re-charge route.
-- If φ ≤ 0.5 and R3 stays under the O cap, run the campaign as a loop with up to 50 % revert per charge.
+- If φ ≤ 0.5 and R3 stays under the O cap, run the campaign as a loop with loose revert up to half of each charge.
+- R3 is also the first charge of revert alone. If it melts down, pours and atomizes like a normal charge, with the
+  route's recovery, the untested column of §4 applies (mid 1.63 kg from 5 kg instead of 0.91). If it doesn't, keep
+  half of every charge solid and carry the leftover oversize into a later campaign.
 - If φ is near 1, allow one or two re-melts per gram, and always blend with fresh bar.
 - If the route's η is under 0.6, fall back to re-charging only the skull and shot.
 

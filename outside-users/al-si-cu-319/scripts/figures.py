@@ -312,32 +312,38 @@ def fig_recycle_loop() -> None:
     t = pd.read_csv(HERE.parent / "data" / "recycle_loop.csv").set_index("estimate")
     ests = ["low", "mid", "tuned", "high"]
     routes = [("one_pass", "One pass"), ("solid", "Re-charge skull and shot"),
-              ("foil", "+ oversize in foil packets"), ("pellets", "+ oversize pressed into pellets")]
-    fig, a = plt.subplots(figsize=(6.6, 2.7))
-    w = 0.19
+              ("foil", "+ oversize in foil packets"), ("pellets", "+ oversize pressed into pellets"),
+              ("pellets_tail", "pellets, then charges of revert alone (untested)")]
+    fig, a = plt.subplots(figsize=(6.6, 2.9))
+    w = 0.155
     for j, (key, lab) in enumerate(routes):
-        xs = np.arange(len(ests)) + (j - 1.5) * (w + 0.012)
+        xs = np.arange(len(ests)) + (j - 2) * (w + 0.01)
         vals = [t.loc[e, f"{key}_kg_from_5kg"] for e in ests]
-        a.bar(xs, vals, width=w, color=ROUTE_RAMP[j], lw=0, label=lab)
-        if key in ("one_pass", "pellets"):
+        if key == "pellets_tail":  # same route, untested last charges: outlined and hatched
+            a.bar(xs, vals, width=w, facecolor="white", edgecolor=ROUTE_RAMP[3], lw=0.8, hatch="////",
+                  label=lab)
+        else:
+            a.bar(xs, vals, width=w, color=ROUTE_RAMP[j], lw=0, label=lab)
+        if key in ("one_pass", "pellets", "pellets_tail"):
             for x, v in zip(xs, vals):
-                a.text(x, v + 0.05, f"{v:.1f}", ha="center", va="bottom", fontsize=6.4, color=INK)
+                a.text(x, v + 0.05, f"{v:.1f}", ha="center", va="bottom", fontsize=6.0, color=INK)
     a.axhline(3.0, color=INK, lw=0.9, ls="--")
     a.text(1.5, 3.04, "requested: 3 kg", ha="center", va="bottom", fontsize=7, color=INK)
     names = {"low": "low", "mid": "mid", "tuned": "tuned setup", "high": "high"}
     a.set_xticks(np.arange(len(ests)))
     a.set_xticklabels([f"{names[e]}\n{100 * t.loc[e, 'y_15_63']:.0f} % per pass" for e in ests], fontsize=7.5)
     a.set_ylabel("15–63 µm powder from 5 kg (kg)")
-    a.set_ylim(0, 4.3)
+    a.set_ylim(0, 4.6)
     a.set_yticks([0, 1, 2, 3, 4])
     a.grid(True, axis="y", color=GRID, lw=0.5)
     a.set_axisbelow(True)
-    a.legend(frameon=False, fontsize=6.8, loc="upper left", ncol=4, handlelength=1.2, columnspacing=1.0,
-             bbox_to_anchor=(0.0, 1.02))
+    a.legend(frameon=False, fontsize=6.6, loc="upper left", ncol=3, handlelength=1.2, columnspacing=1.0,
+             bbox_to_anchor=(0.0, 1.03))
     a.set_title("Re-charging the off-size: 15–63 µm powder from 5 kg of bar", fontsize=8.5, loc="left")
-    fig.text(0.01, 0.005, "ESTIMATE (scripts/recycle.py): central oxygen case, 300 g runs, 2 % saw loss. "
-             "Numbers on bars: one pass and pellets.", fontsize=6.2, color=INK2, va="bottom")
-    fig.subplots_adjust(left=0.08, right=0.99, top=0.9, bottom=0.2)
+    fig.text(0.01, 0.005, "ESTIMATE (scripts/recycle.py): central oxygen case, 300 g runs, 2 % saw loss; "
+             "loose revert at most half of each charge, on bar or skull pieces.",
+             fontsize=6.0, color=INK2, va="bottom")
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.9, bottom=0.19)
     fig.savefig(FIG / "fig7_recycle_loop.png")
     plt.close(fig)
 

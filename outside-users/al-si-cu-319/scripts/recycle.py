@@ -259,6 +259,8 @@ class Params:
     flight_bound: bool = False
     o_cap_ppm: float = 1000.0  # 15-63 um powder: SAE AMS7018 class A (AlSi10Mg, 20-63 um) allows 0.10 wt % O
     max_runs: int = 400
+    all_revert_tail: bool = False  # once the bar is used up, allow charges of revert alone (untested; test plan R3)
+    moisture: str | None = None    # override the route's revert moisture ("dried" or "as stored")
 
 
 def stream_surface_ppm(stream: str, p: Params, atomized_g: float) -> float:
@@ -278,37 +280,60 @@ def stream_surface_ppm(stream: str, p: Params, atomized_g: float) -> float:
 
 
 MIN_CHARGE_G = 90.0  # the last charge may be short (README §2 rounds 16.3 charges up to 17 runs)
+FULL_CHARGE_G = 250.0  # SOP's lower bound for an Al charge; the "worst run" is taken over charges at least this big
 
 
-def compose(inv: dict, fresh: float, route: Route | None, frac: float) -> dict:
-    """Plan one charge: revert first (scaled by frac, 0..1), then fresh bar. While bar is left, revert is
-    limited (skull to half a charge, powder-like streams to the route's share) so every charge keeps a bar-based
-    pool; once the bar is used up, revert may fill the charge (except cups, which are bored from bar)."""
+def compose(inv: dict, fresh: float, route: Route | None, frac: float, tail_ok: bool = False) -> dict:
+    """Plan one charge: revert first (scaled by frac, 0..1), then fresh bar.
+
+    Solid metal (fresh bar slugs, skull pieces sawn under 20 mm, cup walls) couples to the 7 kHz field; loose or
+    packed revert (shot, chips, oversize in packets or pellets) has to fall into a pool that the solid metal makes.
+    So in every charge the loose revert is at most the route's share of the charge and at most the solid metal
+    under it (recycling.md §2: "at least half a charge of solid slugs"). Shot and chips go in before the oversize:
+    they carry less oxide and recover better. With tail_ok, once the bar is used up, revert may fill a charge on its
+    own once the bar left can't make the solid half (untested; the test plan's R3 is such a charge). Cups are bored
+    from bar, so they stop with the bar."""
     take = {"k": 0.0, "s": 0.0, "o": 0.0, "c": 0.0, "bar": 0.0, "cupmetal": 0.0, "cupbar": 0.0, "chips_made": 0.0}
     room = CHARGE_G
-    no_bar = fresh <= 1.0
+    tail = tail_ok and fresh < 0.5 * CHARGE_G  # the bar can no longer make the solid half of a charge
     if route is not None and frac > 0:
         if "k" in route.streams:
-            take["k"] = min(inv["k"].g, frac * (1.0 if no_bar else 0.5) * CHARGE_G, room)
+            take["k"] = min(inv["k"].g, frac * (1.0 if tail else 0.5) * CHARGE_G, room)
             room -= take["k"]
-        powder_room = (1.0 if no_bar else route.max_share) * CHARGE_G * frac
-        for st in ("o", "s", "c"):
-            if st not in route.streams or inv[st].g <= 0 or room <= 0 or powder_room <= 0:
+        powder_room = (1.0 if tail else route.max_share) * CHARGE_G * frac
+        # cups (wall plus powder) have their own room, the powder share of a cup (2.5 cups, 40 g of oversize, per
+        # charge); loose shot and chips then get the same half-charge room as in the other routes
+        cup_room = route.max_share * CHARGE_G * frac if route.key == "cups" else 0.0
+        if route.key == "cups":
+            powder_room = (1.0 if tail else 0.5) * CHARGE_G * frac
+        order = ("o", "s", "c") if route.key == "cups" else ("s", "c", "o")
+        for st in order:
+            is_cup = route.key == "cups" and st == "o"
+            if st not in route.streams or inv[st].g <= 0 or room <= 0 or (cup_room if is_cup else powder_room) <= 0:
                 continue
-            g = min(inv[st].g, powder_room, room)
-            if route.key == "cups" and st == "o":
-                # oversize rides in thin cups bored from fresh bar; the chips go to the chip stock
+            g = min(inv[st].g, cup_room if is_cup else powder_room, room)
+            if is_cup:
+                # oversize rides in thin cups bored from fresh bar; the cup walls are solid metal, the chips go to
+                # the chip stock
                 per_cup = CUP["metal_g_per_cup"] + CUP["powder_g_per_cup"]
                 cups = min(g / CUP["powder_g_per_cup"], (fresh - take["cupbar"]) / CUP["bar_g_per_cup"],
-                           room / per_cup, powder_room / per_cup)
+                           room / per_cup, cup_room / per_cup)
                 if cups <= 0:
                     continue
                 g = cups * CUP["powder_g_per_cup"]
                 take["cupbar"] += cups * CUP["bar_g_per_cup"]
                 take["cupmetal"] += cups * CUP["metal_g_per_cup"]
                 take["chips_made"] += cups * CUP["chips_g_per_cup"]
-                room -= cups * CUP["metal_g_per_cup"]
-                powder_room -= cups * CUP["metal_g_per_cup"]
+                room -= cups * CUP["metal_g_per_cup"] + g
+                take[st] = g
+                continue
+            else:
+                if not tail:  # loose revert needs at least its own mass of solid metal under it
+                    solid = max(0.0, fresh - take["cupbar"]) + take["k"] + take["cupmetal"]
+                    loose = take["s"] + take["c"] + (take["o"] if route.key != "cups" else 0.0)
+                    g = min(g, max(0.0, solid - loose))
+                if g <= 0:
+                    continue
             take[st] = g
             room -= g
             powder_room -= g
@@ -318,7 +343,7 @@ def compose(inv: dict, fresh: float, route: Route | None, frac: float) -> dict:
 
 def melt_of(take: dict, inv: dict, route: Route | None, p: Params) -> tuple[float, float, int, float]:
     """Melt mass, its oxygen (ppm), the mean number of melts its metal has seen, and the mass lost on charging."""
-    moist = MOISTURE_PPM[route.moisture] if route else 0.0
+    moist = MOISTURE_PPM[p.moisture or route.moisture] if route else 0.0
     melt_g = melt_ox = lost = pass_sum = 0.0
     for st in ("bar", "cupmetal", "k", "s", "o", "c"):
         g = take[st]
@@ -348,7 +373,7 @@ def campaign(split: Split, route: Route | None, p: Params, bar_g: float = BAR_G)
     while len(per_run) < p.max_runs:
         chosen = None
         for frac in (1.0, 0.5, 0.25, 0.125, 0.0):
-            take = compose(inv, fresh, route, frac)
+            take = compose(inv, fresh, route, frac, p.all_revert_tail)
             total = take["bar"] + take["cupmetal"] + sum(take[s] for s in ("k", "s", "o", "c"))
             if total < MIN_CHARGE_G:
                 continue
@@ -369,7 +394,7 @@ def campaign(split: Split, route: Route | None, p: Params, bar_g: float = BAR_G)
         skull_runs += 1 if take["k"] > 0 else 0
         fresh -= take["bar"] + take["cupbar"]
         if take["chips_made"]:
-            inv["c"].add(take["chips_made"], chip_film_ppm(), 0)
+            inv["c"].add(take["chips_made"], chip_film_ppm() + O_BAR_PPM, 0)  # cut from fresh bar
         lost += lost_c
         y_g = split.y * melt_g
         prod_o = (prod_g * prod_o + y_g * o_ir) / (prod_g + y_g)
@@ -386,13 +411,18 @@ def campaign(split: Split, route: Route | None, p: Params, bar_g: float = BAR_G)
                         "o_melt_ppm": round(o_melt, 1), "o_in_range_ppm": round(o_ir, 1), "mean_pass": round(passes, 2),
                         "in_range_g": round(y_g, 1)})
     left = {st: round(inv[st].g, 1) for st in inv}
+    left["bar"] = round(fresh, 1)
     prep_min = prepared_g * (PREP_MIN_PER_G[route.key] if route is not None else 0.0) + skull_runs * SKULL_MIN_PER_RUN
     hands_on_h = len(per_run) * RUN_H + prep_min / 60
     return {"in_range_g": prod_g, "o_in_range_ppm": prod_o, "runs": len(per_run), "left_g": left,
             "hands_on_h": hands_on_h, "prepared_g": prepared_g,
             "lost_g": lost, "per_run": per_run,
             "mean_pass": prod_pass,
-            "max_o_run_ppm": max([r["o_in_range_ppm"] for r in per_run] or [0])}
+            "max_o_run_ppm": max([r["o_in_range_ppm"] for r in per_run if r["charge_g"] >= FULL_CHARGE_G]
+                                 or [r["o_in_range_ppm"] for r in per_run] or [0]),
+            "max_o_short_ppm": max([r["o_in_range_ppm"] for r in per_run if r["charge_g"] < FULL_CHARGE_G] or [0]),
+            "no_bar_runs": sum(1 for r in per_run if r["bar_g"] <= 0.5),
+            "no_bar_in_range_g": sum(r["in_range_g"] for r in per_run if r["bar_g"] <= 0.5)}
 
 
 def bar_for_target(split: Split, route: Route | None, p: Params, target_g: float = TARGET_G) -> tuple[float, dict]:
@@ -409,7 +439,8 @@ def bar_for_target(split: Split, route: Route | None, p: Params, target_g: float
 
 
 def unlimited_loop(split: Split, route: Route) -> float:
-    """Closed-form upper bound with no O cap and no run limit: y / (1 - r), r = sum of recycled shares x eta."""
+    """Closed-form upper bound with no O cap, no run limit and all-revert charges allowed: y / (1 - r), r = sum of
+    recycled shares x eta."""
     r = sum(getattr(split, st) * route.eta[st] for st in ("o", "s", "k") if st in route.streams)
     return split.y / (1 - r)
 
@@ -497,7 +528,9 @@ def sensitivity(split_names=("mid", "tuned"), route_key: str = "pellets") -> pd.
     variants.append(("O2=20 ppm", replace(base, o2_ppm=20.0), None))
     variants.append(("O2=240 ppm, leak-fed (bound)", replace(base, o2_ppm=240.0, flight_bound=True), None))
     variants.append(("O cap 500 ppm", replace(base, o_cap_ppm=500.0), None))
-    variants.append(("pessimistic O, cap 1000", O_CASES["pessimistic"], None))
+    variants.append(("pessimistic O (revert as stored), cap 1000", replace(O_CASES["pessimistic"], moisture="as stored"),
+                     None))
+    variants.append(("all-revert charges once the bar is gone (untested)", replace(base, all_revert_tail=True), None))
     for name in split_names:
         for vname, p, e in variants:
             r = ROUTES[route_key]
@@ -523,50 +556,55 @@ ORDER = ("low", "mid", "tuned", "high")
 def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dict) -> dict[str, str]:
     t = loop.set_index("estimate")
     out = {}
-    rows = ["| Estimate | 15–63 µm per pass | From 5 kg of bar: one pass | From 5 kg: loop, foil packets (lab can do now) | "
-            "From 5 kg: loop, pressed pellets (needs a press) | Bar for 3 kg: one pass / foil / pellets | "
-            "O in the 15–63 µm powder: one pass / pellet loop |", "|---|---|---|---|---|---|---|"]
+    rows = ["| Estimate | 15–63 µm per pass | From 5 kg of bar: one pass | Loop, foil packets (lab can do now) | "
+            "Loop, pressed pellets (needs a press) | Pellets, plus all-revert charges once the bar is gone (untested) | "
+            "Bar for 3 kg: one pass / foil / pellets / all-revert | O in the 15–63 µm powder: one pass / pellet loop |",
+            "|---|---|---|---|---|---|---|---|"]
     for e in ORDER:
         r = t.loc[e]
         rows.append(f"| {NAMES[e]} | **{100 * r.y_15_63:.0f} %** | {r.one_pass_kg_from_5kg:.2f} kg, {r.one_pass_runs:.0f} runs | "
                     f"{r.foil_kg_from_5kg:.2f} kg, {r.foil_runs:.0f} runs | **{r.pellets_kg_from_5kg:.2f} kg**, "
-                    f"{r.pellets_runs:.0f} runs | {r.one_pass_bar_kg_for_3kg:.0f} / {r.foil_bar_kg_for_3kg:.1f} / "
-                    f"{r.pellets_bar_kg_for_3kg:.1f} kg | {r.one_pass_o_ppm:.0f} / {r.pellets_o_ppm:.0f} ppm |")
+                    f"{r.pellets_runs:.0f} runs | {r.pellets_tail_kg_from_5kg:.2f} kg, {r.pellets_tail_runs:.0f} runs | "
+                    f"{r.one_pass_bar_kg_for_3kg:.0f} / {r.foil_bar_kg_for_3kg:.1f} / {r.pellets_bar_kg_for_3kg:.1f} / "
+                    f"{r.pellets_tail_bar_kg_for_3kg:.1f} kg | {r.one_pass_o_ppm:.0f} / {r.pellets_o_ppm:.0f} ppm |")
     out["yield_side"] = "\n".join(rows)
     rows = ["| Estimate | 15–63 µm per pass | One pass | Skull and shot re-charged | + oversize in cups | "
-            "+ oversize in foil packets | + oversize pressed into pellets |", "|---|---|---|---|---|---|---|"]
+            "+ oversize in foil packets | + oversize pressed into pellets | Pellets, plus all-revert charges (untested) |",
+            "|---|---|---|---|---|---|---|---|"]
     for e in ORDER:
         r = t.loc[e]
         cell = lambda k: f"{r[k + '_kg_from_5kg']:.2f} kg, {r[k + '_runs']:.0f} runs"  # noqa: E731
         rows.append(f"| {NAMES[e]} | {100 * r.y_15_63:.0f} % | {r.one_pass_kg_from_5kg:.2f} kg, {r.one_pass_runs:.0f} runs | "
                     f"{cell('solid')} | {cell('cups')} | {cell('foil')} | **{r.pellets_kg_from_5kg:.2f} kg**, "
-                    f"{r.pellets_runs:.0f} runs |")
+                    f"{r.pellets_runs:.0f} runs | {cell('pellets_tail')} |")
     out["loop_5kg"] = "\n".join(rows)
     rows = ["| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | "
-            "O in the 3 kg: one pass / foil / pellets (ppm) |",
-            "|---|---|---|---|---|---|"]
+            "Pellets, plus all-revert charges (untested) | O in the 3 kg: one pass / foil / pellets / all-revert (ppm) |",
+            "|---|---|---|---|---|---|---|"]
     for e in ORDER:
         r = t.loc[e]
         cell = lambda k: (f"{r[k + '_bar_kg_for_3kg']:.1f} kg, {r[k + '_runs_for_3kg']:.0f} runs, "  # noqa: E731
                           f"{r[k + '_hands_on_h_for_3kg']:.0f} h")
         rows.append(f"| {NAMES[e]} | {r.one_pass_bar_kg_for_3kg:.0f} kg, {r.one_pass_runs_for_3kg:.0f} runs, "
                     f"{r.one_pass_hands_on_h_for_3kg:.0f} h | {cell('solid')} | {cell('foil')} | **{cell('pellets')}** | "
-                    f"{r.one_pass_o_ppm:.0f} / {r.foil_o_ppm_for_3kg:.0f} / {r.pellets_o_ppm_for_3kg:.0f} |")
+                    f"{cell('pellets_tail')} | {r.one_pass_o_ppm:.0f} / {r.foil_o_ppm_for_3kg:.0f} / "
+                    f"{r.pellets_o_ppm_for_3kg:.0f} / {r.pellets_tail_o_ppm_for_3kg:.0f} |")
     out["loop_3kg"] = "\n".join(rows)
-    rows = ["| Estimate | One pass | Loop with pellets: average | Loop with pellets: worst run | Mean melts per gram |",
-            "|---|---|---|---|---|"]
+    rows = ["| Estimate | One pass | Pellet loop: average / worst full charge | Mean melts per gram | "
+            "With all-revert charges: average / worst full charge | Mean melts per gram |", "|---|---|---|---|---|---|"]
     for e in ORDER:
         r = t.loc[e]
-        rows.append(f"| {NAMES[e]} | {r.one_pass_o_ppm:.0f} | {r.pellets_o_ppm:.0f} | {r.pellets_max_run_o_ppm:.0f} | "
-                    f"{r.pellets_mean_pass:.1f} |")
+        rows.append(f"| {NAMES[e]} | {r.one_pass_o_ppm:.0f} | {r.pellets_o_ppm:.0f} / {r.pellets_max_run_o_ppm:.0f} | "
+                    f"{r.pellets_mean_pass:.1f} | {r.pellets_tail_o_ppm:.0f} / {r.pellets_tail_max_run_o_ppm:.0f} | "
+                    f"{r.pellets_tail_mean_pass:.1f} |")
     out["loop_oxygen"] = "\n".join(rows)
     rows = ["| Estimate | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | "
-            "+ oversize pressed into pellets |", "|---|---|---|---|---|---|"]
+            "+ oversize pressed into pellets | Pellets, plus all-revert charges (untested) |", "|---|---|---|---|---|---|---|"]
     for e in ORDER:
         r = t.loc[e]
         cell = lambda k: f"{r[k + '_o_ppm']:.0f} / {r[k + '_max_run_o_ppm']:.0f}, {r[k + '_mean_pass']:.1f} melts"  # noqa: E731
         rows.append(f"| {NAMES[e]} | {r.one_pass_o_ppm:.0f}, 1 melt | {cell('solid')} | {cell('cups')} | {cell('foil')} | "
-                    f"{cell('pellets')} |")
+                    f"{cell('pellets')} | {cell('pellets_tail')} |")
     out["loop_o_routes"] = "\n".join(rows)
     rows = ["| Estimate | y: 15–63 µm | o: 63–250 µm | s: >250 µm shot | f: <15 µm | k: skull | L: lost | Basis |",
             "|---|---|---|---|---|---|---|---|"]
@@ -600,7 +638,7 @@ def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dic
         rows.append(f"| {short[st]} | {100 * share:.0f} % | {r.pass_1_ppm} / {r.pass_2_ppm} / {r.pass_3_ppm} / {r.pass_6_ppm} | "
                     f"{r.remelts_under_500} | {r.remelts_under_1000} |")
     out["o_short"] = "\n".join(rows)
-    rows = ["| Estimate | Change from the central case | 15–63 µm from 5 kg | Runs | O, average / worst run (ppm) | "
+    rows = ["| Estimate | Change from the central case | 15–63 µm from 5 kg | Runs | O, average / worst full charge (ppm) | "
             "Bar for 3 kg | Runs for 3 kg |", "|---|---|---|---|---|---|---|"]
     for _, r in sens.iterrows():
         b = f"{r.bar_kg_for_3kg:.1f} kg" if pd.notna(r.bar_kg_for_3kg) else "not reached"
@@ -639,11 +677,16 @@ def main() -> None:
                "one_pass_hands_on_h_for_3kg": round(one_c["hands_on_h"]),
                "one_pass_o_ppm": round(one["o_in_range_ppm"]),
                "one_pass_hands_on_h": round(one["hands_on_h"])}
-        for rk in ("solid", "cups", "foil", "pellets"):
-            r = ROUTES[rk]
-            c = campaign(s, r, base)
-            b, cb = bar_for_target(s, r, base)
+        for rk in ("solid", "cups", "foil", "pellets", "pellets_tail"):
+            r = ROUTES["pellets" if rk == "pellets_tail" else rk]
+            pr = replace(base, all_revert_tail=True) if rk == "pellets_tail" else base
+            c = campaign(s, r, pr)
+            b, cb = bar_for_target(s, r, pr)
             row.update({
+                f"{rk}_no_bar_runs": c["no_bar_runs"],
+                f"{rk}_no_bar_kg": round(c["no_bar_in_range_g"] / 1000, 2),
+                f"{rk}_max_short_run_o_ppm": round(c["max_o_short_ppm"]),
+                f"{rk}_left_g": c["left_g"],
                 f"{rk}_kg_from_5kg": round(c["in_range_g"] / 1000, 2),
                 f"{rk}_pct_of_bar": round(100 * c["in_range_g"] / BAR_G, 1),
                 f"{rk}_runs": c["runs"],

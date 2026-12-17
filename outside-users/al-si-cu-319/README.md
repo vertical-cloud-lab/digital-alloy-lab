@@ -142,19 +142,24 @@ the shot above 250 µm, the 63–250 µm oversize and the machining chips, until
 stops it. All estimates, central oxygen case, 300 g per run:
 
 <!-- BEGIN yield_side -->
-| Estimate | 15–63 µm per pass | From 5 kg of bar: one pass | From 5 kg: loop, foil packets (lab can do now) | From 5 kg: loop, pressed pellets (needs a press) | Bar for 3 kg: one pass / foil / pellets | O in the 15–63 µm powder: one pass / pellet loop |
-|---|---|---|---|---|---|---|
-| Low | **5 %** | 0.24 kg, 17 runs | 0.71 kg, 60 runs | **1.02 kg**, 79 runs | 61 / 20.9 / 14.6 kg | 367 / 439 ppm |
-| Mid | **10 %** | 0.49 kg, 17 runs | 1.08 kg, 48 runs | **1.63 kg**, 64 runs | 30 / 13.8 / 9.2 kg | 355 / 441 ppm |
-| Tuned setup | **20 %** | 0.98 kg, 17 runs | 1.83 kg, 40 runs | **2.45 kg**, 48 runs | 15 / 8.2 / 6.1 kg | 356 / 425 ppm |
-| High | **30 %** | 1.47 kg, 17 runs | 2.62 kg, 35 runs | **3.06 kg**, 38 runs | 10 / 5.7 / 4.9 kg | 359 / 404 ppm |
+| Estimate | 15–63 µm per pass | From 5 kg of bar: one pass | Loop, foil packets (lab can do now) | Loop, pressed pellets (needs a press) | Pellets, plus all-revert charges once the bar is gone (untested) | Bar for 3 kg: one pass / foil / pellets / all-revert | O in the 15–63 µm powder: one pass / pellet loop |
+|---|---|---|---|---|---|---|---|
+| Low | **5 %** | 0.24 kg, 17 runs | 0.71 kg, 59 runs | **1.01 kg**, 77 runs | 1.02 kg, 79 runs | 61 / 20.9 / 14.6 / 14.6 kg | 367 / 437 ppm |
+| Mid | **10 %** | 0.49 kg, 17 runs | 0.82 kg, 33 runs | **0.91 kg**, 34 runs | 1.63 kg, 64 runs | 30 / 17.9 / 16.1 / 9.1 kg | 355 / 400 ppm |
+| Tuned setup | **20 %** | 0.98 kg, 17 runs | 1.67 kg, 35 runs | **1.88 kg**, 35 runs | 2.43 kg, 47 runs | 15 / 8.9 / 7.9 / 6.1 kg | 356 / 405 ppm |
+| High | **30 %** | 1.47 kg, 17 runs | 2.58 kg, 34 runs | **3.05 kg**, 38 runs | 3.06 kg, 38 runs | 10 / 5.8 / 4.9 / 4.9 kg | 359 / 403 ppm |
 <!-- END yield_side -->
 
 The kg columns allow 2 % of the bar for saw cuts. O is the mean oxygen of the 15–63 µm powder, weighted by mass
-(estimate; section 5). *Corrections (Dec 17): an earlier version of this table had two more columns for re-melting
-the oversize in cups (44 / 22 / 7 kg), which left out the metal bored out of each cup. The next version counted that
-metal as lost. It isn't: the chips can be charged again, and cups plus chips give about what re-charging the skull
-and shot alone gives (below).*
+(estimate; section 5). In the two loop columns every charge holds at least as much solid metal (bar slugs or sawn
+skull pieces) as loose revert, so the packets or pellets drop into a pool, and the loop stops when the bar runs out.
+At mid that leaves about 2.7 kg of oversize unused. The next column also charges revert on its own once the bar is
+gone. Nobody has tried such a charge, so it is an upper case until the 4047 test (section 5) runs one.
+*Corrections (Dec 17): an earlier version of this table had two more columns for re-melting the oversize in cups
+(44 / 22 / 7 kg), which left out the metal bored out of each cup. The next version counted that metal as lost. It
+isn't: the chips can be charged again, and cups plus chips give what re-charging the skull and shot alone gives
+(below). The first loop version charged revert on its own once the bar was used up without saying so; those results
+are now the untested column (mid 1.63 kg, tuned 2.43 kg).*
 
 - **Low.** SEM puts 4 % (4047) and 12 % (6063) of the collected Al powder in range, and that method may run high
   (on NAB it put 1.8× the sieve's share below 63 µm). The logs say the Al runs made "little powder". 5 % assumes the restart fixes get most of the charge
@@ -167,7 +172,7 @@ and shot alone gives (below).*
   ([`recycling.md` §5](recycling.md#5-setup-audit-which-runs-show-what-the-machine-can-do)). The Oct 22 4047 lot's
   measured size spread, scaled so its count median sits at Lang's 59 µm, puts 23.5 % of the powder in 15–63 µm
   (calculation). With 90 % of the charge atomized (estimate), that is 21 %, rounded to **20 %**. The 6063 and abc57t
-  spreads, scaled the same way, give 13 % and 29 %. Published Al runs on AMAZEMET induction atomizers at 60 kHz,
+  spreads, scaled the same way, put 13 % and 29 % of the powder in range. Published Al runs on AMAZEMET induction atomizers at 60 kHz,
   scaled to 40 kHz the same way, give 14–21 % of the charge in range for Singh 2026's Al-13Si and pure Al (a Johns
   Hopkins group; [doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51)) and 49–65 % for
   Priyadarshi 2024's slow-poured pure Al (with AMAZEMET co-authors;
@@ -188,21 +193,22 @@ and shot alone gives (below).*
     [rePOWDER page](https://www.amazemet.com/repowder/)).
 
 **The request needs 60 % of the bar in 15–63 µm.** One pass gives at most half of that. Charging the off-size again
-closes much of the gap: from 5 kg of bar, the loop with pressed pellets gives about 1.6 kg (mid), 2.5 kg (tuned setup)
-or 3.1 kg (high), against 0.5, 1.0 and 1.5 kg from one pass. The price is runs: 64, 48 and 38 instead of 17. For 3 kg
-in range, plan on about 6 kg of bar and 58 runs if the tuned setup works, or 9 kg and 117 runs at mid. A first batch
-would measure the real yield before the rest of the bar is ordered.
+closes part of the gap. From 5 kg of bar, the loop with pressed pellets gives about 0.9 kg (mid), 1.9 kg (tuned
+setup) or 3.0 kg (high), against 0.5, 1.0 and 1.5 kg from one pass, in 34, 35 and 38 runs instead of 17. If charges
+of revert alone turn out to work, mid and tuned rise to 1.6 and 2.4 kg, in 64 and 47 runs. For 3 kg in range, plan
+on about 8 kg of bar and 56 runs if the tuned setup works, or 16 kg and 110 runs at mid (6 and 9 kg if revert-only
+charges work). A first batch would measure the real yield before the rest of the bar is ordered.
 
 **Bar, runs and hands-on hours for 3 kg in range** (estimates; hands-on is 1.75 h a run for the run, sieving and
 weighing, plus preparing the revert):
 
 <!-- BEGIN loop_3kg -->
-| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | O in the 3 kg: one pass / foil / pellets (ppm) |
-|---|---|---|---|---|---|
-| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 229 runs, 504 h** | 367 / 423 / 438 |
-| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 13.8 kg, 132 runs, 275 h | **9.2 kg, 117 runs, 271 h** | 355 / 419 / 441 |
-| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.2 kg, 65 runs, 135 h | **6.1 kg, 58 runs, 132 h** | 356 / 408 / 425 |
-| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.7 kg, 40 runs, 81 h | **4.9 kg, 38 runs, 81 h** | 359 / 395 / 404 |
+| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | Pellets, plus all-revert charges (untested) | O in the 3 kg: one pass / foil / pellets / all-revert (ppm) |
+|---|---|---|---|---|---|---|
+| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 228 runs, 502 h** | 14.6 kg, 229 runs, 504 h | 367 / 423 / 438 / 438 |
+| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 17.9 kg, 122 runs, 249 h | **16.1 kg, 110 runs, 240 h** | 9.1 kg, 117 runs, 271 h | 355 / 396 / 401 / 441 |
+| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.9 kg, 63 runs, 129 h | **7.9 kg, 56 runs, 124 h** | 6.1 kg, 58 runs, 132 h | 356 / 400 / 406 / 425 |
+| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.8 kg, 40 runs, 81 h | **4.9 kg, 37 runs, 79 h** | 4.9 kg, 38 runs, 81 h | 359 / 394 / 403 / 404 |
 <!-- END loop_3kg -->
 
 #### What shifts the distribution finer, and what the lab can change
@@ -214,7 +220,7 @@ weighing, plus preparing the revert):
 | **Amplitude** | Too little and the melt freezes on the plate (Oct 8). More than enough makes the drops *coarser* and the spread wider: raising SAC305 from 60 to 90 % took the median from 100 to 116 µm (Wisutmethangoon 2011) | Slider 50–100 %, plus a choice of booster (1:1, 1.5:1 reducing, 1:1.5 amplifying). Use the lowest amplitude that keeps the whole stream atomizing: about 90 % on a Mo plate with the reducing booster |
 | **Superheat** | Hotter melt is a little less viscous and less likely to freeze on the plate or in the nozzle. SAC305 270 → 350 °C: median 143 → 130 µm (Wisutmethangoon 2011). More superheat also means more oxide | The setpoint is 800–840 °C on the wall thermocouple, against a liquidus of about 600–607 °C for 319.0 ([MakeItFrom](https://www.makeitfrom.com/material-properties/319.0-F-Cast-Aluminum), [Total Materia](https://www.totalmateria.com/en-us/material/3250896)). A small lever: mainly against clogging, since 319 freezes over 60–100 K |
 | **Where the stream lands** | The plate's amplitude varies along its length, and a stream that misses the plate or lands on a frozen lump doesn't atomize (lab runs Oct 6, 8 and 21) | A gauge now sets the plate height the same way every run ([issue 164](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/164)). Check where the stream lands before heating (SOP) |
-| **Charging the off-size again** | Puts the skull, shot, >63 µm powder and machining chips back into later runs (section 5) | Raises the 15–63 µm output per kg of bar about 3× (mid: 0.49 → 1.63 kg from 5 kg), at the cost of more runs. The fines below 15 µm never go back (oxygen) |
+| **Charging the off-size again** | Puts the skull, shot, >63 µm powder and machining chips back into later runs (section 5) | Raises the 15–63 µm output per kg of bar about 1.9× at mid and tuned (mid: 0.49 → 0.91 kg from 5 kg), or about 3× if charges of revert alone work, at the cost of more runs. The fines below 15 µm never go back (oxygen) |
 | **Sieving** | Sets the cut, not the yield | The lab has 45, 63, 106, 150 and 250 µm sieves, and nothing finer. The lab's powders put under 0.1 % of their counted mass under 15 µm (counted from about 7–11 µm up), so a 63 µm pass is in effect 15–63 µm. A 15 or 20 µm sieve, or air classification, is needed only if the group wants the fines removed and certified. The 63 µm sieve was used for bronze; Al needs its own (SOP) |
 
 **What the lab can actually change** is flow (nozzle and pressure), amplitude, superheat and where the stream lands,
@@ -250,8 +256,8 @@ carries (calculation, `cup_route()` in `scripts/analysis.py`):
 
 Bar used is the cup and plug stock plus about 3 mm per piece for kerf and facing (`atomizer-charge/` bar budget), at
 2.76 g/cm³. The chips are not lost: machined dry, they go back in like any other revert (section 5). Counted that way,
-cups with their chips charged again give 0.55 kg of 15–63 µm powder from 5 kg (mid), against 0.54 kg for re-charging
-only the skull and shot, and 0.49 kg from one pass (estimates, `scripts/recycle.py`). Each cup carries 16 g of the
+cups with their chips charged again give 0.54 kg of 15–63 µm powder from 5 kg (mid), the same as re-charging only
+the skull and shot, against 0.49 kg from one pass (estimates, `scripts/recycle.py`). Each cup carries 16 g of the
 roughly 230 g of oversize a run makes, and the cups run out when the bar does, so most of the oversize is still left
 over. Foil packets or pressed pellets carry it instead (section 5). *Corrections (Dec 17): the first version of this
 section counted only the cup's own metal and gave ×1.14–1.36 more output; the second counted the chips as lost and
@@ -308,17 +314,17 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
 
   | Route | Share of its metal back in a later pour (estimate) | Lab can do it now? |
   |---|---|---|
-  | Skull and shot | 0.92 and 0.85 | Yes |
+  | Skull and shot (skull pieces count as solid metal) | 0.92 and 0.85 | Yes |
   | Oversize in thin Al-foil packets | 0.60 | Yes |
   | Oversize pressed into pellets, chips into pucks | 0.80 and 0.85 (chip briquettes without flux: 83–94 %, literature) | Needs a press and a die under 20 mm (one may be borrowable on campus) |
   | Oversize in cups bored from the bar, chips charged again | 0.70 and 0.75 | Yes, but adds little (section 3) |
   | Loose powder into a melt that is already liquid | – | No |
 
 - **Oxygen per pass** (simulation; no lot measured). A re-melt carries the oxide film of what is charged: about
-  1,350 ppm O on fines below 15 µm, 150 ppm on the oversize, 55 ppm on shot and 45 ppm on chips, for the 4–5 nm film
+  1,350 ppm O on fines below 15 µm, 150 ppm on the oversize, 54 ppm on shot and 45 ppm on chips, for the 4–5 nm film
   measured on atomized Al powder. Pickup in flight follows the chamber's O₂ during the pour. With the chamber near
-  50 ppm O₂, one pass gives 15–63 µm powder at about 355 ppm, and the pellet loop about 440 ppm on average (worst run
-  about 550). For comparison, virgin gas-atomized AlSi10Mg is about 500 ppm (Raza 2021,
+  50 ppm O₂, one pass gives 15–63 µm powder at about 355 ppm, and the pellet loop about 400 ppm, both on average and
+  in its worst full charge (about 440 and 515 ppm if charges of revert alone are used). For comparison, virgin gas-atomized AlSi10Mg is about 500 ppm (Raza 2021,
   [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358), measured), and SAE AMS7018
   allows 1,000 ppm for 20–63 µm AlSi10Mg ([doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018), specification).
 
@@ -340,8 +346,8 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   chamber O₂ during the pour stays near the 240 ppm read on Oct 27 with a leak feeding it, fresh bar alone gives about
   765 ppm, and about 860 ppm if the film is 5 nm, all its oxide is carried and the revert is undried: **the
   chamber's O₂ during the pour matters more than the number of passes.**
-- **Countermeasures:** O₂ under 50 ppm during the pour, logged at 1 Hz; revert dried (under vacuum if possible) and
-  at most half of a charge while bar remains; the skull's dross cap cut off; no salt flux (it adds Na, which modifies
+- **Countermeasures:** O₂ under 50 ppm during the pour, logged at 1 Hz; revert dried (under vacuum, below about
+  110 °C); loose revert at most half of each charge, on bar slugs or skull pieces; the skull's dross cap cut off; no salt flux (it adds Na, which modifies
   the Al-Si eutectic, and attacks the crucible). In-crucible degassing and filters don't fit this furnace.
 - **Before the group's bar arrives**, run the lab's own 4047 through three passes (five runs) and measure O, N and H by
   inert gas fusion on each sieve cut, 27 analyses at an outside lab, about 4 lab days ([`recycling.md` §6](recycling.md#6-test-plan-the-labs-own-4047-before-the-bar-arrives)).

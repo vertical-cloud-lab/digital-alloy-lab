@@ -1,19 +1,21 @@
 estimate,variant,kg_from_5kg,runs,o_ppm,max_run_o_ppm,bar_kg_for_3kg,runs_for_3kg
-mid,central,1.63,64,441,554,9.2,117
-mid,eta_oversize=0.6,1.08,48,418,529,13.8,132
-mid,eta_oversize=0.9,2.18,81,454,586,6.9,110
-mid,phi=0.25,1.63,64,384,444,9.2,117
-mid,phi=1.0,1.19,45,577,964,12.5,114
-mid,O2=20 ppm,1.63,64,419,497,9.2,117
-mid,"O2=240 ppm, leak-fed (bound)",0.91,34,926,976,16.2,111
-mid,O cap 500 ppm,1.19,45,422,499,12.7,114
-mid,"pessimistic O, cap 1000",0.56,19,930,989,26.4,102
-tuned,central,2.45,48,425,580,6.1,58
-tuned,eta_oversize=0.6,1.83,40,408,555,8.2,65
-tuned,eta_oversize=0.9,2.94,54,435,566,5.1,55
-tuned,phi=0.25,2.45,48,380,471,6.1,58
-tuned,phi=1.0,2.22,42,562,950,6.7,57
-tuned,O2=20 ppm,2.45,48,404,507,6.1,58
-tuned,"O2=240 ppm, leak-fed (bound)",1.88,35,930,968,7.9,56
-tuned,O cap 500 ppm,2.22,42,418,498,6.7,57
-tuned,"pessimistic O, cap 1000",1.15,20,933,990,13.0,52
+mid,central,0.91,34,400,402,16.1,110
+mid,eta_oversize=0.6,0.82,33,395,397,17.9,122
+mid,eta_oversize=0.9,0.96,34,402,404,15.4,105
+mid,phi=0.25,0.91,34,370,370,16.1,110
+mid,phi=1.0,0.91,34,495,506,16.1,110
+mid,O2=20 ppm,0.91,34,382,384,16.1,110
+mid,"O2=240 ppm, leak-fed (bound)",0.91,34,923,931,16.1,110
+mid,O cap 500 ppm,0.91,34,400,402,16.1,110
+mid,"pessimistic O (revert as stored), cap 1000",0.56,19,934,1000,26.3,102
+mid,all-revert charges once the bar is gone (untested),1.63,64,441,515,9.1,117
+tuned,central,1.88,35,405,407,7.9,56
+tuned,eta_oversize=0.6,1.67,35,400,401,8.9,63
+tuned,eta_oversize=0.9,1.98,35,407,413,7.5,53
+tuned,phi=0.25,1.88,35,372,373,7.9,56
+tuned,phi=1.0,1.88,35,513,525,7.9,56
+tuned,O2=20 ppm,1.88,35,386,388,7.9,56
+tuned,"O2=240 ppm, leak-fed (bound)",1.88,35,928,936,7.9,56
+tuned,O cap 500 ppm,1.88,35,405,407,7.9,56
+tuned,"pessimistic O (revert as stored), cap 1000",1.15,20,937,941,13.0,52
+tuned,all-revert charges once the bar is gone (untested),2.43,47,424,506,6.1,58
