@@ -19,7 +19,7 @@ ordered by this script or by the run that wrote it; ME Orders and approvals are 
 
 Writes order-now.md (next to this script) and out/order-now.csv; with --json, also /tmp/order-rows.json for checking.
 out/live-reads-2026-12-16.csv is the input: the reads, curated by hand. out/live-reads-2026-12-17.csv re-reads the
-critical-path rows that a plain request from the runner could reach (no Pi), and its lines replace the Dec 16 ones.
+critical-path rows that could be read without the Pi, and its lines replace the Dec 16 ones.
 Standard library only.
 """
 from __future__ import annotations
@@ -767,6 +767,7 @@ def write_doc(rows, outside, live, T):
     t0, t1 = utc[0], utc[-1]
     re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-17"))
     re17_ids = {x["id"] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-17")}
+    mt17 = lambda t: f"{(int(t[:2]) + 24 - 7) % 24 - 12}:{t[3:]}"   # UTC 19:00-06:59 to Mountain (pm)
     mt = lambda t: f"{int(t[:2]) - 7 - 12}:{t[3:]}"   # UTC to Mountain (pm), for 19:00-23:59 UTC
     partial = [r["id"] for r in rows if any(x["role"] == "rest" for x in r.get("lines", []))]
     cnc = cnc_rows()
@@ -804,8 +805,9 @@ def write_doc(rows, outside, live, T):
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own
 ordering lag to every date. The rows were read live on Wed Dec 16, 2026, between {t0} and {t1} UTC ({mt(t0)}-{mt(t1)} pm
 Mountain), through a lab Pi on BYU's network, and each read was checked by hand against the page. Some rows were read
-only in part; section 9 lists them. The critical-path pages a plain request could reach were read again on Thu Dec 17,
-{re17[0]}-{re17[-1]} UTC, with no Pi: {len(re17)} lines of {len(re17_ids)} rows, none with a new lead time (section 9).
+only in part; section 9 lists them. The critical-path pages that could be read without the Pi were read again at
+{re17[0]}-{re17[-1]} UTC on Dec 17 ({mt17(re17[0])}-{mt17(re17[-1])} pm Mountain on Wed Dec 16): {len(re17)} lines of
+{len(re17_ids)} rows, none with a new lead time (section 9).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
@@ -1078,14 +1080,15 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     over DevTools only, with no typing and no clicks.
   - Mouser's page showed a bot check ("Access to this page has been denied") and Digi-Key showed one once ("Just a
     moment..."). Neither was retried. MKS Ophir's page failed through the Pi ("Privacy error").
-- **Read again on Thu Dec 17, {re17[0]}-{re17[-1]} UTC**
-  ([`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv)): the critical-path pages that a plain request
-  from the runner could reach, with no Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
-  "through the Pi where blocked" of Dec 16 was for that day's reads. Three Digi-Key pages were read through a page
-  fetcher. Each line replaces its Dec 16 line in the tables.
+- **Read again at {re17[0]}-{re17[-1]} UTC on Dec 17 ({mt17(re17[0])}-{mt17(re17[-1])} pm Mountain on Dec 16)**
+  ([`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv)): the critical-path pages that could be read
+  without the Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
+  "through the Pi where blocked" of Dec 16 was for that day's reads. The Digi-Key pages, which refuse a plain request
+  from the runner, were read through a page fetcher. Each line replaces its Dec 16 line in the tables.
   - **No lead time changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
-    same. AutomationDirect still has C6's rail parts and C6b's rail in stock, and Digi-Key still has S1's relay, L6's
-    supply, L7's hood and C5's 24 V supply. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still
+    same. AutomationDirect still has C6's rail parts and C6b's rail in stock. Digi-Key still has S1's relay, S5's and
+    S6's switches, L6's supply, L7's hood, C2's 5 V supply and C5's 24 V supply, and PATLITE's tower light (S1) still
+    ships in about 15 days. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still
     says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1).
   - **What changed:**
     - E1's box now reads "Availability: In Stock", still with no ship time, so it stays at the assumed 3-10 business
