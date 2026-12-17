@@ -1,0 +1,32 @@
+name: YouTube feedback sync
+
+# Adds new comments on the desktop LPBF videos to the feedback log (issue 487) as
+# `open` and lists them there. No Claude run, no commits; about 30 s a run, and
+# a comment only when something is new. Read-only on YouTube.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: yt-feedback
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r youtube/requirements.txt pyyaml
+      - run: python scripts/yt_feedback.py sync --write --notify
+        env:
+          YOUTUBE_UPLOAD_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 }}
+          GH_TOKEN: ${{ github.token }}
