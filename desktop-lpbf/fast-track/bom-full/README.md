@@ -63,22 +63,22 @@ Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-
 
 | FT-1 parts | rows | cost |
 |---|---|---|
-| counted from the CAD entirely | 303 | $38,208 |
+| counted from the CAD entirely | 303 | $38,215 |
 | partly from the CAD (a drawn count plus undrawn extras) | 13 | $714 |
-| estimated (safety items, consumables, undrawn hardware, the cooling loop) | 130 | $19,790 |
+| estimated (safety items, consumables, undrawn hardware, the cooling loop) | 130 | $19,784 |
 | services and charges (shop time, EDM, 80/20 cuts and taps) | | $13,328 |
 
 Every estimated line says how it was counted in `count_basis`. Of the 183 empty holes the every-step video found in our made parts, the screws for 110 are counted (most from fab's hole tables, since the model doesn't draw them); the other 73 take no screw or are flagged ([`gaps.md`](gaps.md)).
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 859 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 881 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
 | boltdepot.com | 185 | 185 |
-| automationdirect.com | 174 | 142 |
-| mscdirect.com | 132 | 132 |
+| automationdirect.com | 182 | 150 |
+| mscdirect.com | 138 | 138 |
 | speedymetals.com | 84 | 45 |
 | fastenal.com | 70 | 70 |
 | digikey.com | 29 | 13 |
@@ -93,15 +93,16 @@ Part numbers and prices come from the repo first (parts.csv and its notes, `cad/
 | idec.com | 6 | 0 |
 | woodcraft.com | 6 | 6 |
 | swagelok.com | 5 | 0 |
+| tameson.com | 5 | 5 |
 | bambulab.com | 5 | 4 |
 | winford.com | 5 | 3 |
+| metalsdepot.com | 5 | 0 |
 | trcelectronics.com | 4 | 3 |
 | solutionsdirectonline.com | 4 | 1 |
+| safetysign.com | 4 | 2 |
 | escooptics.com | 4 | 1 |
 | machinevisiondirect.com | 3 | 1 |
-| tameson.com | 3 | 3 |
 | gemssensors.com | 3 | 2 |
-| safetysign.com | 3 | 2 |
 | beeplastic.com | 3 | 2 |
 | strongtie.com | 3 | 0 |
 | ampcosafetytools.com | 3 | 0 |
@@ -135,7 +136,7 @@ Part numbers and prices come from the repo first (parts.csv and its notes, `cad/
 | misumi-ec.com | 1 | 0 |
 
 - **Blocked:** albanycountyfasteners.com, digikey.com, galco.com, mcmaster.com, mouser.com, newark.com, phoenixcontact.com, wolfautomation.com answered the rig with a block page or a bot check. Each was recorded once and not retried. **McMaster-Carr** was blocked from the first read, so new McMaster part numbers could not be priced; McMaster parts the repo had already read keep those prices and dates. New screws, nuts and washers come from **Bolt Depot**, whose product pages carry exact product numbers and each, bag and bulk prices.
-- **Gaps:** 70 of FT-1's 446 parts carry an estimated price ($3,500 of the $58,500 spent on parts; shop time, services and charges are the other $13,500); 48 have no exact part number yet ($2,000: 5 connector, 4 made part (outside), 4 valve, 4 sensor, 3 raw stock, 3 screw), and 81 have no link. Each says why in `notes`. Made parts carry their piece ID (and Xometry quote number, where there is one) as the part number, and link to their drawing in `fab/drawings/`.
+- **Gaps:** 67 of FT-1's 446 parts carry an estimated price ($3,500 of the $58,500 spent on parts; shop time, services and charges are the other $13,500); 45 have no exact part number yet ($2,000: 5 connector, 4 made part (outside), 4 valve, 4 sensor, 3 raw stock, 3 screw), and 78 have no link. Each says why in `notes`. Made parts carry their piece ID (and Xometry quote number, where there is one) as the part number, and link to their drawing in `fab/drawings/`.
 
 ## Reconciliation with parts.csv
 
@@ -153,7 +154,7 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 | F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | $350-$600 | $2,224 | +$1,749 |
 | S20 | Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA | $0.00-$3,190 | $3,190 | +$1,595 |
 | P1 | Inert glovebox for powder loading (if the lab has none free) | $0.00-$2,730 | $2,730 | +$1,365 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its ba | $1,000-$1,500 | $2,384 | +$1,134 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its ba | $1,000-$1,500 | $2,405 | +$1,155 |
 | H2b | Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Me | $538-$768 | $1,172 | +$519 |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | $0.00-$1,000 | $1,010 | +$510 |
 | MON1 | Layer camera: Raspberry Pi HQ Camera (IMX477), 16 mm C-mount lens, Tho | $320-$340 | $819 | +$489 |
@@ -172,7 +173,7 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 | section | rows | cost |
 |---|---|---|
-| A bought parts | 404 | $57,256 |
+| A bought parts | 404 | $57,257 |
 | B made pieces bought outside | 41 | $2,990 |
 | C stock for pieces made here | 30 | $1,007 |
 | D shop time and services | 2 | $10,261 |
@@ -181,7 +182,7 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 | order list group | rows | cost |
 |---|---|---|
 | now | 116 | $25,519 |
-| soon | 252 | $18,772 |
+| soon | 252 | $18,773 |
 | wait | 100 | $17,341 |
 | not on the order list | 8 | $422 |
 | shop time (not an order) | 1 | $9,461 |
@@ -200,12 +201,12 @@ Shop time follows the plan's hours (112.4 h for the pieces made here, 33.1 h of 
 - **The order rows:** [`order-rows.md`](order-rows.md), 477 rows following PR 466's shop plan and order list, checked against the order list's 100 rows.
 - **The every-step video's gaps (PR 477, chapter 3):** all 183 empty holes resolved one by one, and its 51 gaps answered ([`gaps.md`](gaps.md)). 4 screws were lengthened (MK-15c's M6 x 40) and 2 added with standoffs (MK-22a); the snug joints get a table of all 493 screws by thread size.
 - **An independent recount** of 94 sampled rows agreed on 87; the rest were fixed or explained ([`out/recount.md`](out/recount.md)).
-- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 46 exact parts and 38 substitutes found for the 152 rows that still lacked a part number or link, folded into 83 lines (32 marked `[substitute: ...]` in their description).
+- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 48 exact parts and 39 substitutes found for the 152 rows that still lacked a part number or link, folded into 86 lines (33 marked `[substitute: ...]` in their description).
 - **The base merged in** (shop plan, order list, every-step video), with the order list's choice to cool the laser from the building's water: the cooling loop's 34 bought lines replace the chiller.
 
 ## Not done
 
-- **Part numbers:** 48 of FT-1's parts still have no exact part number ($2,000) and 81 no link; 70 carry an estimated price ($3,500). McMaster-Carr, Digi-Key, Mouser, Galco and Newark block the lab Pi's browser, so their parts keep the prices the repo already had, and new ones from them went to Bolt Depot, AutomationDirect or MSC where those sell the same part.
+- **Part numbers:** 45 of FT-1's parts still have no exact part number ($2,000) and 78 no link; 67 carry an estimated price ($3,500). McMaster-Carr, Digi-Key, Mouser, Galco and Newark block the lab Pi's browser, so their parts keep the prices the repo already had, and new ones from them went to Bolt Depot, AutomationDirect or MSC where those sell the same part.
 - **Torque values** for the joints the video shows as snug: [`gaps.md`](gaps.md) has every screw by thread size and where torque matters most, but no values are set.
 - **Design questions flagged, not changed in the CAD:** MK-22a's 4 cage-rod holes; MK-04 hole D's set screw stops short of the rod; the B5 plate lacks 2 M6 taps and the B9 plate its taps; the reel disc's DXF lacks its holes; the cube-to-plate joint; banjo-bolt access; the E7 fan bracket's feet on the argon-tight wall; MK-10c/d's M3 taps against the interlock switch's M4 screws; and MK-01 hole F, drawn for #10 studs where the model has 3/8-16.
 - **Substitutes to confirm before ordering:** a cup-point set screw for MK-25's dog point, 20 AWG ferrules on the 22 AWG signal wires, Bimed glands for Hummel's, and AutomationDirect's control cables (conductor counts include the ground).

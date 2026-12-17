@@ -21,7 +21,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16 | 1.0 | $815-$965 | $532 | $532 | -$358 | 6 | 6 |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor) | 2.0 | $33.22-$33.22 | $200 | $200 | $167 | 2 | 2 |
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10 A DIN control supply and a 24 to 12 V DI | 1.0 | $212-$356 | $252 | $252 | -$32.26 | 3 | 3 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,384 | $2,384 | $1,134 | 47 | 21 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,405 | $2,405 | $1,155 | 47 | 21 |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $182 | $169 | -$68.09 | 9 | 5 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plug, and type K extension cable  | 1.0 | $45.00-$90.00 | $53.04 | $53.04 | -$14.46 | 2 | 2 |
 | M1c | Recoater stage: 101.6 mm, integrated controller, 104 mm/s, 25 N | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
@@ -43,7 +43,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | H2c | LRS-350-24 shelf (#408): 2 mm 5052-H32, one bend, 195 mm long; a 97 mm leg under the supply (4 M4 holes, 150 x 50, up in | 0.0 | - | $0.00 | $0.00 | $0.00 | 2 | 2 |
 | H5 | Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink | 1.0 | $256-$276 | $266 | $266 | $0.00 | 3 | 3 |
 | H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire | 1.0 | $90.00-$160 | $186 | $186 | $61.42 | 10 | 8 |
-| H4 | Thermal break and wiper: Macor standoffs, radiation shield, fibreglass rope for the plate edge | 1.0 | $60.00-$140 | $86.49 | $86.49 | -$13.51 | 3 | 3 |
+| H4 | Thermal break and wiper: Macor standoffs, radiation shield, fibreglass rope for the plate edge | 1.0 | $60.00-$140 | $72.33 | $72.33 | -$27.67 | 3 | 3 |
 | G1 | Argon regulator / flowmeter (0-70 scfh) | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
 | G1b | Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulator (0-145 psig, CGA-580) + Dwyer RMC-104 rotameter | 1.0 | $390-$467 | $362 | $362 | -$66.90 | 4 | 3 |
 | G2 | Argon cylinder rental and first fill (UHP, size 300) | 1.0 | $100-$300 | $400 | $400 | $200 | 1 | 1 |
@@ -74,9 +74,9 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for the M12 flat head, 4 x M6 tapped), 8 x M8 | 1.0 | $110-$180 | $102 | $102 | -$43.02 | 9 | 9 |
 | B3 | Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender washers, into 6 x 80/20 13117 T-nuts in the bas | 1.0 | $15.00-$30.00 | $17.66 | $17.66 | -$4.84 | 3 | 3 |
 | B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x 1/4-20 x  | 1.0 | $40.00-$80.00 | $19.64 | $2.96 | -$40.36 | 4 | 2 |
-| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x  | 1.0 | $150-$230 | $217 | $207 | $26.68 | 19 | 16 |
-| B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in. base hole | 1.0 | $100-$140 | $96.04 | $96.04 | -$23.96 | 4 | 3 |
-| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot) | 1.0 | $90.00-$140 | $65.66 | $44.06 | -$49.34 | 6 | 4 |
+| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x  | 1.0 | $150-$230 | $215 | $205 | $24.56 | 19 | 16 |
+| B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in. base hole | 1.0 | $100-$140 | $93.92 | $93.92 | -$26.08 | 4 | 3 |
+| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot) | 1.0 | $90.00-$140 | $63.54 | $41.94 | -$51.46 | 6 | 4 |
 | B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and a pack for #10-24 | 1.0 | $15.00-$35.00 | $31.98 | $31.98 | $6.98 | 2 | 2 |
 | B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, countersunk, tapped; the back upright's corne | 1.0 | $200-$340 | $110 | $110 | -$160 | 9 | 9 |
 | B10 | Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at each support post, each with 2 M8 x 16 SHCS, washer | 1.0 | $218-$218 | $136 | $136 | -$81.69 | 1 | 1 |

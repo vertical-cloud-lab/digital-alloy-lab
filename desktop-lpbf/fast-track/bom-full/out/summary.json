@@ -3,20 +3,20 @@
  "lines": 743,
  "totals": {
   "FT-0": {
-   "shop": 55691.69,
-   "outside": 52109.59,
+   "shop": 55691.75,
+   "outside": 52109.65,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 72039.77,
-   "outside": 65426.69,
+   "shop": 72040.25,
+   "outside": 65427.17,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 78726.03,
-   "outside": 73095.25,
+   "shop": 78726.09,
+   "outside": 73095.31,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }

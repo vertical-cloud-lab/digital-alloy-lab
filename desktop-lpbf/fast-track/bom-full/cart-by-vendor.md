@@ -8,7 +8,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Zaber | 3 | $6,141 |
 | McMaster-Carr | 21 | $5,190 |
 | Thorlabs | 24 | $5,143 |
-| AutomationDirect | 50 | $3,758 |
+| AutomationDirect | 51 | $3,785 |
 | Pico Technology | 1 | $2,999 |
 | Cleatech | 1 | $2,730 |
 | eBay: OCO Industrial (El Paso TX) | 1 | $2,400 |
@@ -20,10 +20,10 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | eBay | 2 | $1,190 |
 | Global Industrial | 3 | $1,144 |
 | (not chosen) | 6 | $1,105 |
-| MSC Industrial Supply | 20 | $1,078 |
+| MSC Industrial Supply | 22 | $1,084 |
 | Brennan Industries | 7 | $1,073 |
 | Dell | 1 | $1,010 |
-| (vendor not chosen) | 34 | $998 |
+| (vendor not chosen) | 31 | $965 |
 | Edmund Optics | 1 | $905 |
 | eBay (China) | 1 | $809 |
 | Speedy Metals | 29 | $792 |
@@ -175,7 +175,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | TR50/M | Thorlabs TR50/M Ø12.7 mm optical post, 50 mm, M4 setscrew, M6 tap (camera post) | 1 x 1 each | $6.31 | $6.31 |  | B0482 | [link](https://www.thorlabs.com/item/TR50_M) |
 | WG41010 | Cover slide, Ø25.4 x 1.0 mm UV fused silica, uncoated (under each port window) | 3 x 1 each | $110 | $331 |  | B0472 | [link](https://www.thorlabs.com/item/WG41010) |
 
-## AutomationDirect: $3,758
+## AutomationDirect: $3,785
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -187,7 +187,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | BM-ENX-23-W | HUMMEL HSK-K cable gland M25 x 1.5, polyamide, black, IP68, clamping 11-17 mm [substitute: AutomationDirect BM-ENX-23-W (Bimed BM-EN), Equivalent-spec Bimed gland] | 1 x 5 each | $5.75 | $5.75 |  | B0383 | [link](https://www.automationdirect.com/pn/BM-ENX-23-W) |
 | BMSPX-21-W | HUMMEL HSK-K cable gland M16 x 1.5, polyamide, black, IP68, clamping 5-10 mm (the 4 mm TC and 4.5 mm fan cables need its reducing insert) [substitute: AutomationDirect BMSPX-21-W (Bimed BMSP), Hummel HSK-K itself not on AutomationDirect] | 2 x 5 each | $6.25 | $12.50 |  | B0384 | [link](https://www.automationdirect.com/pn/BMSPX-21-W) |
 | BMSPX-25-W | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall) | 1 x 5 each | $15.50 | $15.50 |  | B0091 | [link](https://www.automationdirect.com/pn/BMSPX-25-W) |
-| C6A-STPBL-S7 | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: AutomationDirect C6A-STPBL-S7, Cat6a with an overall foil shield] | 1 x 1 each | $19.50 | $19.50 |  | B0357 | [link](https://www.automationdirect.com/pn/C6A-STPBL-S7) |
+| C6A-STPBL-S7 | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: AutomationDirect C6A-STPBL-S7, Cat6a with an overall foil shield] | 1 x 1 each | $19.50 | $19.50 |  | B0356 | [link](https://www.automationdirect.com/pn/C6A-STPBL-S7) |
 | CWBS12-33-30C03 | WEG CWBS12-33-30C03 safety contactor, 12 A, 24 VDC coil, 3 NO + 3 NC mirror auxiliaries (K1, K2) | 2 x 1 each | $120 | $240 |  | B0396 | [link](https://www.automationdirect.com/pn/CWBS12-33-30C03) |
 | DN-24J2Y | Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk | 2 x 5 each | $33.00 | $66.00 |  | B0405 | [link](https://www.automationdirect.com/pn/DN-24J2Y) |
 | DN-EB35 | End bracket for 35 mm DIN rail, screw-down (DINnector), 50/pk | 1 x 50 each | $79.00 | $79.00 |  | B0370 | [link](https://www.automationdirect.com/pn/DN-EB35) |
@@ -201,6 +201,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | FAZ-C10-1-NA-SP | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) | 1 x 1 each | $40.00 | $40.00 |  | B0353 | [link](https://www.automationdirect.com/pn/FAZ-C10-1-NA-SP) |
 | FAZ-C20-2-NA | Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main) | 1 x 1 each | $79.00 | $79.00 |  | B0354 | [link](https://www.automationdirect.com/pn/FAZ-C20-2-NA) |
 | FAZ-C6-1-NA-SP | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control) | 2 x 1 each | $40.00 | $80.00 |  | B0355 | [link](https://www.automationdirect.com/pn/FAZ-C6-1-NA-SP) |
+| H11131403-1 | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot | 1 x 20 ft | $27.00 | $27.00 |  | B0357 | [link](https://www.automationdirect.com/pn/H11131403-1) |
 | H62023-1 | Control cable, 5 x 20 AWG (0.5 mm2), PVC jacket (the stack light), by the foot [substitute: AutomationDirect H62023-1 (Helukabel TrayControl 600), 5 conductors incl. green/yellow ground, 20 AWG, PVC jacket, unshielded] | 1 x 20 ft | $23.80 | $23.80 |  | B0424 | [link](https://www.automationdirect.com/pn/H62023-1) |
 | L-8-18-0-C | Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand) | 2 x 100 each | $15.50 | $31.00 |  | B0411 | [link](https://www.automationdirect.com/pn/L-8-18-0-C) |
 | L602012-1 | Control cable, 12 x 20 AWG (0.5 mm2), oil-resistant, PVC/PUR jacket (the interlock station), by the foot [substitute: AutomationDirect L602012-1 (Lapp OLFLEX 190), 12 conductors incl. ground, 20 AWG] | 1 x 20 ft | $71.20 | $71.20 |  | B0425 | [link](https://www.automationdirect.com/pn/L602012-1) |
@@ -352,7 +353,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | Spring check valve, 3/4 in., brass (building return) (cooling loop W16) | 1 x 1 each | $20.00 | $20.00 |  | B0343 |  |
 |  | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | 1 x 1 job | $800 | $800 | shop | B0567 |  |
 
-## MSC Industrial Supply: $1,078
+## MSC Industrial Supply: $1,084
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -365,6 +366,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 22-6-8 | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in. | 2 x 1 each | $5.79 | $11.58 |  | B0307 | [link](https://www.mscdirect.com/product/details/01795442) |
 | 30930200 | High-vacuum silicone grease, Molykote, 100 g tube (the rod gland's O-rings: 'a lightly greased O-ring gland') | 1 x 1 each | $75.16 | $75.16 |  | B0147 | [link](https://www.mscdirect.com/product/details/30930200) |
 | 31940042 | Viton (FKM) rubber sheet, 1/32 in. (0.8 mm) thick, 12 x 12 in., black: the window stacks' knife-cut gaskets | 3 x 1 each | $88.56 | $266 |  | B0100 | [link](https://www.mscdirect.com/product/details/31940042) |
+| 31949993 | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves | 2 x 304.8 mm | $0.42 | $0.84 |  | B0198 | [link](https://www.mscdirect.com/product/details/31949993) |
 | 34982-8-4 | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) [substitute: MSC Industrial Supply 34982-8-4 (Parker), MSC lists the part with Material: Steel] | 2 x 1 each | $23.89 | $47.78 |  | B0308 | [link](https://www.mscdirect.com/product/details/30312367) |
 | 35101690 | Cable tie, 304 stainless, 201 x 4.6 mm (holds the vibration motor on its saddle) | 1 x 100 each | $128 | $128 |  | B0233 | [link](https://www.mscdirect.com/product/details/35101690) |
 | 43243005 | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | 1 x 1 each | $21.28 | $21.28 |  | B0575 | [link](https://www.mscdirect.com/product/details/43243005) |
@@ -375,6 +377,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 68739192 | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | 1 x 1 roll | $137 | $137 |  | B0576 | [link](https://www.mscdirect.com/product/details/68739192) |
 | 92513779 | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves | 1 x 12 bottle | $139 | $139 |  | B0577 | [link](https://www.mscdirect.com/product/details/92513779) |
 | C1LG6 | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | 2 x 1.8288 m | $5.25 | $10.50 |  | B0389 | [link](https://www.mscdirect.com/product/details/36424406) |
+| DW5427 (MSC 00679035) | 3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the Titen HD anchors [substitute: MSC Industrial Supply DW5427 (MSC 00679035) (DeWalt), 4 in. flute, 6 in. overall, not 6 in. usable: deep enough for the 3 in. Titen HD anchors' holes. DeW] | 1 x 1 each | $5.64 | $5.64 |  | B0018 | [link](https://www.mscdirect.com/product/details/00679035) |
 | G1X2LG6 | Panduit G1X2LG6 slotted wiring duct, 1 x 2 in., light gray, 6 ft length (duct only) | 2 x 1.8288 m | $21.76 | $43.52 |  | B0390 | [link](https://www.mscdirect.com/product/details/31046618) |
 
 ## Brennan Industries: $1,073
@@ -395,18 +398,16 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | Dell Pro Tower QCT1250 | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | 1 x 1 each | $1,010 | $1,010 |  | B0359 | [link](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250) |
 
-## (vendor not chosen): $998
+## (vendor not chosen): $965
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-|  | 3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the Titen HD anchors | 1 x 1 each | $12.00 | $12.00 |  | B0018 |  |
 |  | AE 28 V decoupler (phantom power for the sensor's preamp) with its 28 V supply | 1 x 1 each | $75.00 | $75.00 |  | B0449 |  |
 |  | Blanking plug M25 x 1.5, nylon, IP68, for the dump glands from FT-0 on | 4 x 1 each | $2.00 | $8.00 |  | B0099 |  |
 |  | D-sub connector, 25 positions, solder cup, gender to suit each socket (DB-25) | 3 x 1 each | $3.00 | $9.00 |  | B0048 |  |
 |  | D-sub connector, 9 positions, solder cup, gender to suit each socket (DE-9) | 3 x 1 each | $2.00 | $6.00 |  | B0049 |  |
 |  | Draw latch (toggle clamp), small, stainless, latch body and catch each on 2 x M3 at 16 mm pitch, 40 mm apart across the seam | 2 x 1 each | $8.00 | $16.00 |  | B0046 |  |
 |  | Expandable braided PET sleeving, 1/2 in. nominal, black (over the harness and well-block cable) | 1 x 7.62 m | $12.00 | $12.00 |  | B0144 |  |
-|  | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves | 1 x 3048 mm | $15.00 | $15.00 |  | B0197 |  |
 |  | Hex standoff M4 x 35 mm, female-female, 7 mm across flats, stainless | 3 x 1 each | $2.00 | $6.00 |  | B0203 |  |
 |  | Hook-up wire 22 AWG, stranded, 600 V, 105 C (UL 1015 / MTW), multicolor kit (cabinet wiring) | 1 x 30.48 m | $20.00 | $20.00 |  | B0415 |  |
 |  | Hook-up wire M16878/4 type E, 18 AWG, PTFE, 200 C, 600 V, by the foot (the well-block extensions) | 7 x 1 ft | $0.80 | $5.60 |  | B0206 |  |
@@ -419,7 +420,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | Pluggable terminal block, 4 positions, 5.08 mm pitch: screw plug and its header (the heaters' and thermocouple's lead terminal block) | 1 x 1 each | $6.00 | $6.00 |  | B0142 |  |
 |  | Pluggable terminal block, 6 positions, 5.08 mm pitch: screw plug and its header (the heaters' and thermocouple's lead terminal block) | 1 x 1 each | $8.00 | $8.00 |  | B0143 |  |
 |  | Polyurethane tubing, 6 mm OD x 4 mm ID, 20 m coil (the head's cooling water in and out, and its purge air) | 1 x 20 m | $25.00 | $25.00 |  | B0084 |  |
-|  | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot | 4 x 1 ft | $1.50 | $6.00 |  | B0356 |  |
 |  | Purge diffuser, sintered 316 stainless, 1/4 NPT male, low on one box wall | 1 x 1 each | $35.00 | $35.00 |  | B0267 |  |
 |  | Round standoff, M4 x 0.7 male-female, 18-8 stainless, 17 mm body, about Ø6: MK-22a off the mirror block | 6 x 1 each | $2.50 | $15.00 |  | B0496 |  |
 |  | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', gv_model JOINTS) | 6 x 1 each | $0.30 | $1.80 |  | B0256 |  |
@@ -601,7 +601,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 0777616 | Cushioned loop clamp, 1/4 in. ID, MS21919WCH4 (AS21919 class: cadmium-free steel band, chloroprene cushion), M5 mounting hole [substitute: Fastenal 0777616, Not an MS21919/AS21919 part: commercial stainless-band loop clamp with EPDM cushion] | 1 x 25 each | $27.00 | $27.00 |  | B0047 | [link](https://www.fastenal.com/product/details/0777616) |
 | 1133165 | M6 bonded sealing washer, Ø18 x 1.5 mm, stainless with EPDM (under the box's mounting screws) [substitute: Fastenal 1133165, Row wants M6 Ø18 x 1.5 mm stainless with EPDM] | 1 x 200 each | $51.20 | $51.20 |  | B0042 | [link](https://www.fastenal.com/product/details/1133165) |
 | 11511394 (M2-0.4 x 4mm A2-70 button head) | Socket button head screw, M2 x 0.4 x 3 mm, 18-8 stainless (cord clamp, through wall A from inside) [substitute: Fastenal 11511394 (M2-0.4 x 4mm A2-70 button head), 4 mm long, not 3 mm] | 1 x 100 each | $8.00 | $8.00 |  | B0231 | [link](https://www.fastenal.com/product/details/11511394) |
-| 33163 | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) [substitute: Fastenal 33163, Row wants an M5 Dowty washer with an FKM lip] | 1 x 200 each | $44.00 | $44.00 |  | B0198 | [link](https://www.fastenal.com/product/details/33163) |
+| 33163 | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) [substitute: Fastenal 33163, Row wants an M5 Dowty washer with an FKM lip] | 1 x 200 each | $44.00 | $44.00 |  | B0197 | [link](https://www.fastenal.com/product/details/33163) |
 | 58663 | Heat-shrink tubing assortment, polyolefin 2:1 [substitute: Fastenal 58663, Single-size colored kit] | 1 x 1 each | $11.25 | $11.25 |  | B0364 | [link](https://www.fastenal.com/product/details/58663) |
 | 922205827 | Vent ball valve, 3/8 in., 316 stainless, through the top of the door | 1 x 1 each | $40.45 | $40.45 |  | B0299 | [link](https://www.fastenal.com/product/details/922205827) |
 | Fastenal SKU 44989 | 3/16 in. proof coil chain, grade 30, zinc plated steel, cut to length [substitute: Fastenal Fastenal SKU 44989, Row wants 6 ft cut to length. Fastenal's page headline price is $3120.00 for the 1500 ft spool] | 6 x 1 ft | $2.08 | $12.48 |  | B0255 | [link](https://www.fastenal.com/product/details/44989) |

@@ -4,7 +4,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Bench and base frame
 
-23 lines, $1,232 in FT-1.
+23 lines, $1,226 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | B2 B5 B9 | screw | M8 x 1.25 x 80 mm hex head bolt, class 8.8 steel, zinc plated (DIN 931, partly threaded) | Bolt Depot | 6232 | 24 each | 24 | 24 | $16.80 | CAD | B0013 |
 | B3 B5 B9 L12 | t-nut | 80/20 13117 M6 standard drop-in T-nut, 30 series | 80/20 Inc. | 13117 | 35 each | 35 | 35 | $45.50 | CAD | B0017 |
 | B5 L12 C6b | t-nut | 80/20 13117 M6 standard drop-in T-nut, 30 series (for drawn screws whose T-nuts are not drawn) | 80/20 Inc. | 13117 | 8 each | 8 | 8 | $10.40 | CAD | B0017 |
-| B6 B7 B5 | tool | 3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the Titen HD anchors |  |  | 1 each | 1 | 1 | $12.00 | estimate | B0018 |
+| B6 B7 B5 | tool | 3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the Titen HD anchors [substitute: MSC Industrial Supply DW5427 (MSC 00679035) (DeWalt), 4 in. flute, 6 in. overall, not 6 in. usable: deep enough for the 3 in. Titen HD anchors' holes. DeW] | MSC Industrial Supply | DW5427 (MSC 00679035) | 1 each | 1 | 1 | $5.64 | estimate | B0018 |
 | B7 | washer | 3/8 in. SAE flat washer, zinc plated steel (0.406 ID x 0.734 OD x 0.063 in.) | Bolt Depot | 2978 | 20 each | 20 | 20 | $1.20 | CAD | B0020 |
 | B3 B5 L12 | washer | M6 fender washer, 6.4 x 18 x 1.6 mm (DIN 9021), 18-8 stainless | Bolt Depot | 7315 | 12 each | 12 | 12 | $1.44 | CAD | B0021 |
 | B2 B5 B9 | washer | M8 fender washer, 8.4 x 24 x 2 mm (DIN 9021), zinc plated steel | Bolt Depot | 17832 | 24 each | 24 | 24 | $6.72 | CAD | B0019 |
@@ -191,7 +191,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Bed and piston drive
 
-72 lines, $7,824 in FT-1.
+72 lines, $7,822 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -254,8 +254,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-15 | screw | Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts) | McMaster-Carr | 92290A321 | 4 each | 0 | 4 | $2.45 | CAD | B0196 |
 | MK-25 | screw | Socket set screw, M3 x 0.5 x 12 mm, dog point, stainless (T3 heater plate onto its rod) [substitute: Bolt Depot 8710, Cup point instead of dog point: Bolt Depot sells M3 18-8 dog point only up to 10 mm] | Bolt Depot | 8710 | 1 each | 0 | 0 | $0.12 | CAD | B0192 |
 | MK-04 | screw | Socket set screw, M3 x 0.5 x 8 mm, dog point, 18-8 stainless (heater plate onto the piston rod's dimple) | Bolt Depot | 25700 | 2 each | 1 | 1 | $0.22 | CAD | B0189 |
-| MK-07 | seal | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) [substitute: Fastenal 33163, Row wants an M5 Dowty washer with an FKM lip] | Fastenal | 33163 | 4 each | 4 | 4 | $0.88 | CAD | B0198 |
-| H4 | seal | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves |  |  | 493.586 mm | 116.114 | 116.114 | $2.42 | CAD | B0197 |
+| MK-07 | seal | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) [substitute: Fastenal 33163, Row wants an M5 Dowty washer with an FKM lip] | Fastenal | 33163 | 4 each | 4 | 4 | $0.88 | CAD | B0197 |
+| H4 | seal | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves | MSC Industrial Supply | 31949993 | 493.586 mm | 116.114 | 116.114 | $0.69 | CAD | B0198 |
 | MK-07 | seal | O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal) | MSC Industrial Supply | 45289303 | 1 each | 1 | 1 | $0.93 | CAD | B0200 |
 | MK-07 | seal | O-ring AS568-112 (1/2 in. ID x 3/32 in.), FKM (Viton) (rod seals on the Ø12.7 rod) | MSC Industrial Supply | 45289147 | 2 each | 2 | 2 | $0.52 | CAD | B0199 |
 | H3 | sensor | Omega KMTXL-062U-6 type K probe, 1/16 in. sheath, 6 in., ungrounded, molded transition, TT-K-24 lead (well block) | Omega (DwyerOmega) | KMTXL-062U-6 | 1 each | 1 | 1 | $45.00 | CAD | B0202 |
@@ -443,7 +443,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Control cabinet and wiring
 
-79 lines, $4,598 in FT-1.
+79 lines, $4,597 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -454,8 +454,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | H2b | breaker | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) | AutomationDirect | FAZ-C10-1-NA-SP | 1 each | 1 | 1 | $40.00 | CAD | B0353 |
 | C6 | breaker | Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main) | AutomationDirect | FAZ-C20-2-NA | 1 each | 1 | 1 | $79.00 | CAD | B0354 |
 | C6 | breaker | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control) | AutomationDirect | FAZ-C6-1-NA-SP | 2 each | 2 | 2 | $80.00 | CAD | B0355 |
-| C2 | cable | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: AutomationDirect C6A-STPBL-S7, Cat6a with an overall foil shield] | AutomationDirect | C6A-STPBL-S7 | 1 each | 1 | 1 | $19.50 | CAD | B0357 |
-| C6 | cable | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot |  |  | 4 ft | 4 | 4 | $6.00 | CAD | B0356 |
+| C2 | cable | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: AutomationDirect C6A-STPBL-S7, Cat6a with an overall foil shield] | AutomationDirect | C6A-STPBL-S7 | 1 each | 1 | 1 | $19.50 | CAD | B0356 |
+| C6 | cable | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot | AutomationDirect | H11131403-1 | 4 ft | 4 | 4 | $5.40 | CAD | B0357 |
 | C2 | computer | Raspberry Pi 5, 4 GB (board only) | CanaKit | PI5-4GB | 1 each | 1 | 1 | $110 | CAD | B0358 |
 | C3 | computer | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | Waveshare | USB TO RS485 (SKU 17286) | 1 each | 1 | 1 | $12.99 | CAD | B0361 |
 | C1 | computer | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | Dell | Dell Pro Tower QCT1250 | 1 each | 1 | 1 | $1,010 | CAD | B0359 |

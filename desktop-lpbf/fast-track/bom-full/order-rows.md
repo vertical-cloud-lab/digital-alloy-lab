@@ -4,7 +4,7 @@
 
 | section | rows | cost |
 |---|---:|---:|
-| A bought parts | 404 | $57,256 |
+| A bought parts | 404 | $57,257 |
 | B made pieces bought outside | 41 | $2,990 |
 | C stock for pieces made here | 30 | $1,007 |
 | D shop time and services | 2 | $10,261 |
@@ -14,7 +14,7 @@ By the order list's groups (`../shop/out/order-now.md`; a BOM row takes the grou
 | group | rows | cost |
 |---|---:|---:|
 | now | 116 | $25,519 |
-| soon | 252 | $18,772 |
+| soon | 252 | $18,773 |
 | wait | 100 | $17,341 |
 | not on the order list | 8 | $421.75 |
 | shop time (not an order) | 1 | $9,461 |
@@ -64,15 +64,15 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for … | soon | ME Orders | $110.00 | 9 | $80.06 |
 | B3 | Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender washer… | soon | ME Orders | $15.00 | 3 | $27.52 |
 | B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. an… | soon | ME Orders | $40.00 | 4 | $19.64 |
-| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapp… | soon | ME Orders | $150.00 | 17 | $240.10 |
-| B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. e… | soon | ME Orders | $100.00 | 4 | $96.04 |
-| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide,… | soon | ME Orders | $90.00 | 6 | $65.66 |
+| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapp… | soon | ME Orders | $150.00 | 17 | $237.98 |
+| B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. e… | soon | ME Orders | $100.00 | 4 | $93.92 |
+| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide,… | soon | ME Orders | $90.00 | 6 | $63.54 |
 | B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-… | soon | ME Orders | $16.99 | 2 | $31.98 |
 | B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, coun… | soon | ME Orders | $200.00 | 9 | $139.40 |
 | C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O nod… | soon | ME Orders | $110.90 | 5 | $192.11 |
 | C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VT… | soon | ME Orders | $802.18 | 6 | $531.71 |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the… | soon | ME Orders | $33.22 | 2 | $199.88 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel,… | soon | ME Orders | $1,000 | 46 | $2,427 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel,… | soon | ME Orders | $1,000 | 46 | $2,448 |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front … | soon | ME Orders | $321.00 | 8 | $162.72 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's… | soon | ME Orders | $67.50 | 2 | $53.04 |
 | E4 | Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members, supp… | soon | ME Orders | $1,250 | 18 | $763.61 |
@@ -93,7 +93,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 in the w… | soon | ME Orders | $300.00 | 1 | $300.00 |
 | H2c | LRS-350-24 shelf (#408): 2 mm 5052-H32, one bend, 195 mm long; a 97 mm leg unde… | soon | ME Orders | $25.00 |  |  |
 | H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire | soon | ME Orders | $125.00 | 10 | $187.08 |
-| H4 | Thermal break and wiper: Macor standoffs, radiation shield, fiberglass rope for… | soon | ME Orders | $68.59 | 3 | $86.49 |
+| H4 | Thermal break and wiper: Macor standoffs, radiation shield, fiberglass rope for… | soon | ME Orders | $68.59 | 3 | $72.33 |
 | L11 | Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input) | soon | ME Orders | $60.00 | 1 | $60.00 |
 | L12 | Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of… | soon | ME Orders | $200.00 | 12 | $306.87 |
 | L6 | +-15 V supply for the scan head | soon | ME Orders | $75.20 | 2 | $142.36 |
@@ -232,12 +232,10 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | now | Sterling's card | 2026-12-17 | eBay (Leander TX) | [SCANLAB hurrySCAN 25](https://www.ebay.com/itm/358291508540) | 2-axis scan head SCANLAB hurrySCAN 25, 25 mm aperture, 1064 nm, used, with its input stac… | 1 each | 1 | $1,286 | B0072 |
 | now | Sterling's card | 2026-12-17 | eBay (Sacramento CA) | [SCANLAB RTC4 PCIe (eBay 366737163447)](https://www.ebay.com/itm/366737163447) | SCANLAB RTC4 PCIe scan controller card, used (native XY2-100), eBay listing 366737163447 | 1 each | 1 | $400.00 | B0052 |
 | now | Sterling's card | 2026-12-17 | eBay: OCO Industrial (El Paso… | [IPG YLR-400-SM-EOS (M6860)](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) | 400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. cha… | 1 each | 1 | $2,400 | B0073 |
-| soon | ME Orders | 2026-12-17 |  |  | 3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the T… | 1 each | 1 | $12.00 | B0018 |
 | soon | ME Orders | 2026-12-17 |  |  | Blanking plug M25 x 1.5, nylon, IP68, for the dump glands from FT-0 on | 2 each | 4 | $8.00 | B0099 |
 | soon | ME Orders | 2026-12-17 |  |  | D-sub connector, 25 positions, solder cup, gender to suit each socket (DB-25) | 3 each | 3 | $9.00 | B0048 |
 | soon | ME Orders | 2026-12-17 |  |  | D-sub connector, 9 positions, solder cup, gender to suit each socket (DE-9) | 3 each | 3 | $6.00 | B0049 |
 | soon | ME Orders | 2027-01-04 |  |  | Draw latch (toggle clamp), small, stainless, latch body and catch each on 2 x M3 at 16 mm… | 2 each | 2 | $16.00 | B0046 |
-| soon | ME Orders | 2027-01-04 |  |  | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves | 493.586 mm | 1 | $15.00 | B0197 |
 | soon | ME Orders | 2026-12-17 |  |  | Hex standoff M4 x 35 mm, female-female, 7 mm across flats, stainless | 1 each | 3 | $6.00 | B0203 |
 | soon | ME Orders | 2026-12-17 |  |  | Hook-up wire 22 AWG, stranded, 600 V, 105 C (UL 1015 / MTW), multicolor kit (cabinet wiri… | 10 m | 1 | $20.00 | B0415 |
 | soon | ME Orders | 2026-12-17 |  |  | Hook-up wire M16878/4 type E, 18 AWG, PTFE, 200 C, 600 V, by the foot (the well-block ext… | 7 ft | 7 | $5.60 | B0206 |
@@ -246,7 +244,6 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 |  |  | Multi-pair cable, 6 twisted pairs 24 AWG, overall foil and braid shield, by the foot (XY2… | 9 ft | 9 | $22.50 | B0043 |
 | soon | ME Orders | 2026-12-17 |  |  | Passive pressure relief for the box (relief valve or oil bubbler): opens below +20 mbar, … | 1 each | 1 | $100.00 | B0101 |
 | soon | ME Orders | 2026-12-17 |  |  | Polyurethane tubing, 6 mm OD x 4 mm ID, 20 m coil (the head's cooling water in and out, a… | 5.826 m | 1 | $25.00 | B0084 |
-| soon | ME Orders | 2026-12-17 |  |  | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot | 4 ft | 4 | $6.00 | B0356 |
 | soon | ME Orders | 2026-12-17 |  |  | Purge diffuser, sintered 316 stainless, 1/4 NPT male, low on one box wall | 1 each | 1 | $35.00 | B0267 |
 | soon | ME Orders | 2027-01-04 |  |  | Round standoff, M4 x 0.7 male-female, 18-8 stainless, 17 mm body, about Ø6: MK-22a off th… | 4 each | 6 | $15.00 | B0496 |
 | soon | ME Orders | 2027-01-04 |  |  | Set screw M4 x 0.7 x 10 mm, nylon tip, stainless (lens collar onto the lens body) | 2 each | 4 | $4.00 | B0077 |
@@ -279,7 +276,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [BM-ENX-23-W](https://www.automationdirect.com/pn/BM-ENX-23-W) | HUMMEL HSK-K cable gland M25 x 1.5, polyamide, black, IP68, clamping 11-17 mm [substitute… | 1 each | 1 | $5.75 | B0383 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [BMSPX-21-W](https://www.automationdirect.com/pn/BMSPX-21-W) | HUMMEL HSK-K cable gland M16 x 1.5, polyamide, black, IP68, clamping 5-10 mm (the 4 mm TC… | 6 each | 2 | $12.50 | B0384 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [BMSPX-25-W](https://www.automationdirect.com/pn/BMSPX-25-W) | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. w… | 2 each | 1 | $15.50 | B0091 |
-| soon | ME Orders | 2026-12-17 | AutomationDirect | [C6A-STPBL-S7](https://www.automationdirect.com/pn/C6A-STPBL-S7) | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: Automat… | 1 each | 1 | $19.50 | B0357 |
+| soon | ME Orders | 2026-12-17 | AutomationDirect | [C6A-STPBL-S7](https://www.automationdirect.com/pn/C6A-STPBL-S7) | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: Automat… | 1 each | 1 | $19.50 | B0356 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-24J2Y](https://www.automationdirect.com/pn/DN-24J2Y) | Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk | 5 each | 2 | $66.00 | B0405 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-EB35](https://www.automationdirect.com/pn/DN-EB35) | End bracket for 35 mm DIN rail, screw-down (DINnector), 50/pk | 8 each | 1 | $79.00 | B0370 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-EC1210](https://www.automationdirect.com/pn/DN-EC1210) | Terminal block end cover for DN-T12 / DN-T10 blocks, 100/pk | 3 each | 1 | $51.00 | B0406 |
@@ -290,6 +287,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-T12-A](https://www.automationdirect.com/pn/DN-T12-A) | Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk | 72 each | 1 | $75.00 | B0408 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [FAZ-C20-2-NA](https://www.automationdirect.com/pn/FAZ-C20-2-NA) | Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main) | 1 each | 1 | $79.00 | B0354 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [FAZ-C6-1-NA-SP](https://www.automationdirect.com/pn/FAZ-C6-1-NA-SP) | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, … | 2 each | 2 | $80.00 | B0355 |
+| soon | ME Orders | 2026-12-17 | AutomationDirect | [H11131403-1](https://www.automationdirect.com/pn/H11131403-1) | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot | 4 ft | 1 | $27.00 | B0357 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [L-8-18-0-C](https://www.automationdirect.com/pn/L-8-18-0-C) | Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand) | 100 each | 2 | $31.00 | B0411 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [MTW12BK](https://www.automationdirect.com/pn/MTW12BK) | Hook-up wire 12 AWG, stranded, 600 V, 105 C (UL 1015 / MTW), black (cabinet wiring) | 3 m | 1 | $155.00 | B0416 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [MTW12RD](https://www.automationdirect.com/pn/MTW12RD) | Hook-up wire 12 AWG, stranded, 600 V, 105 C (UL 1015 / MTW), red (cabinet wiring) | 3 m | 1 | $155.00 | B0417 |
@@ -384,7 +382,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | Fastenal | [0776773](https://www.fastenal.com/product/details/0776773) | AS21919WCH05 cushioned loop clamp, 5/16 in., stainless band (the well-block leads) [subst… | 1 each | 1 | $35.62 | B0139 |
 | soon | ME Orders | 2026-12-17 | Fastenal | [0777616](https://www.fastenal.com/product/details/0777616) | Cushioned loop clamp, 1/4 in. ID, MS21919WCH4 (AS21919 class: cadmium-free steel band, ch… | 5 each | 1 | $27.00 | B0047 |
 | soon | ME Orders | 2026-12-17 | Fastenal | [1133165](https://www.fastenal.com/product/details/1133165) | M6 bonded sealing washer, Ø18 x 1.5 mm, stainless with EPDM (under the box's mounting scr… | 4 each | 1 | $51.20 | B0042 |
-| soon | ME Orders | 2027-01-04 | Fastenal | [33163](https://www.fastenal.com/product/details/33163) | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' h… | 4 each | 1 | $44.00 | B0198 |
+| soon | ME Orders | 2027-01-04 | Fastenal | [33163](https://www.fastenal.com/product/details/33163) | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' h… | 4 each | 1 | $44.00 | B0197 |
 | soon | ME Orders | 2026-12-17 | Fastenal | [58663](https://www.fastenal.com/product/details/58663) | Heat-shrink tubing assortment, polyolefin 2:1 [substitute: Fastenal 58663, Single-size co… | 1 each | 1 | $11.25 | B0364 |
 | soon | ME Orders | 2026-12-17 | Fastenal | [922205827](https://www.fastenal.com/product/details/922205827) | Vent ball valve, 3/8 in., 316 stainless, through the top of the door | 1 each | 1 | $40.45 | B0299 |
 | soon | ME Orders | 2026-12-17 | Fastenal | [Fastenal SKU 44989](https://www.fastenal.com/product/details/44989) | 3/16 in. proof coil chain, grade 30, zinc plated steel, cut to length [substitute: Fasten… | 6 ft | 6 | $12.48 | B0255 |
@@ -399,11 +397,13 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [216P-12-8](https://www.mscdirect.com/product/details/83295386) | Hex nipple reducer, brass, 3/4 NPT male x 1/2 NPT male (Parker 216P-12-8), CB75 to the HE… | 1 each | 1 | $22.27 | B0273 |
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [30930200](https://www.mscdirect.com/product/details/30930200) | High-vacuum silicone grease, Molykote, 100 g tube (the rod gland's O-rings: 'a lightly gr… | 1 each | 1 | $75.16 | B0147 |
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [31940042](https://www.mscdirect.com/product/details/31940042) | Viton (FKM) rubber sheet, 1/32 in. (0.8 mm) thick, 12 x 12 in., black: the window stacks'… | 1 each | 3 | $265.68 | B0100 |
+| soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [31949993](https://www.mscdirect.com/product/details/31949993) | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves | 493.586 mm | 2 | $0.84 | B0198 |
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [45289147](https://www.mscdirect.com/product/details/45289147) | O-ring AS568-112 (1/2 in. ID x 3/32 in.), FKM (Viton) (rod seals on the Ø12.7 rod) | 2 each | 1 | $6.50 | B0199 |
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [45289303](https://www.mscdirect.com/product/details/45289303) | O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal) | 1 each | 1 | $9.30 | B0200 |
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [45289451](https://www.mscdirect.com/product/details/45289451) | O-ring AS568-026 (1.250 in. ID x 1/16 in.), FKM (Viton): MK-21a's face groove | 2 each | 1 | $11.25 | B0489 |
 | soon | ME Orders | 2027-01-04 | MSC Industrial Supply | [45289519](https://www.mscdirect.com/product/details/45289519) | O-ring AS568-028 (1.380 in. ID x 1/16 in.), FKM (Viton): MK-19b's face groove | 1 each | 1 | $19.25 | B0490 |
 | soon | ME Orders | 2026-12-17 | MSC Industrial Supply | [C1LG6](https://www.mscdirect.com/product/details/36424406) | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | 1.911 m | 2 | $10.50 | B0389 |
+| soon | ME Orders | 2026-12-17 | MSC Industrial Supply | [DW5427 (MSC 00679035)](https://www.mscdirect.com/product/details/00679035) | 3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the T… | 1 each | 1 | $5.64 | B0018 |
 | soon | ME Orders | 2026-12-17 | MSC Industrial Supply | [G1X2LG6](https://www.mscdirect.com/product/details/31046618) | Panduit G1X2LG6 slotted wiring duct, 1 x 2 in., light gray, 6 ft length (duct only) | 1.911 m | 2 | $43.52 | B0390 |
 | soon | ME Orders | 2026-12-17 | McMaster-Carr | [50785K66](https://www.mcmaster.com/50785K66/) | Brass hex bushing, 1/2 NPT male x 3/8 NPT female (in the RMC-104's inlet) | 1 each | 1 | $9.00 | B0241 |
 | soon | ME Orders | 2027-01-04 | McMaster-Carr | [5169K72](https://www.mcmaster.com/5169K72/) | Vacuum-rated intake filter housing, 1/2 NPSC female, 18 scfm, steel (McMaster 5169K72; it… | 1 each | 1 | $107.84 | B0288 |
