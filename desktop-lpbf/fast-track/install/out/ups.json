@@ -1,0 +1,185 @@
+{
+ "ups": {
+  "model": "Eaton 5PX1500RTG2",
+  "va": 1440,
+  "w": 1440,
+  "topology": "line-interactive, pure sine wave on battery",
+  "plug": "NEMA 5-15P, 10 ft cord",
+  "outlets": "8 x 5-15R: 4 primary, 2 in load group 1, 2 in load group 2",
+  "transfer_ms": [
+   1.0,
+   4.0
+  ],
+  "transfer_abnormal_ms": 10.0,
+  "battery": "48 VDC VRLA, internal, hot-swappable",
+  "recharge": "to 90 % in under 3 h",
+  "inverter_isc_a": 56.0,
+  "eff_line": 0.98,
+  "mass_kg": 23.0,
+  "temp_c": [
+   0,
+   40
+  ],
+  "signals": "one programmable relay output (dry contact; default: battery fault) and two optocoupler outputs on the DB9 (pin 8 on battery, pin 1 low battery; 48 VDC, 25 mA max; pin 5 common is tied to the chassis); USB HID",
+  "price_usd": 1137.99,
+  "price_list_usd": 1367.1,
+  "basis": "source: Eaton 5PX G2 datasheet (assets.tripplite.com/product-pdfs/en/5px1500rtg2.pdf) and the 5PX Advanced User Guide 614-40095-00 (transfer time, signal outputs, inverter current limit, recharge), read 2026-12-17; price: CDW $1,137.99 and eaton.com list $1,367.10 (desktop-lpbf/electrical-bom.csv E9-12, read 2026-11-22)"
+ },
+ "loads": [
+  {
+   "load": "PC with the RTC4 (180 W supply)",
+   "group": "primary",
+   "running": 150,
+   "budget": 360,
+   "max": 345,
+   "battery": 100,
+   "basis": "max: model, cad/out/electrical.md (3.0 A at 115 V); running: estimate (control/power-budget.csv gives 200 W typical with the monitor); battery: estimate, the PC near idle with ftctl holding"
+  },
+  {
+   "load": "Monitor",
+   "group": "primary",
+   "running": 25,
+   "budget": 40,
+   "max": 40,
+   "battery": 25,
+   "basis": "estimate (the budget's 400 W for the PC and monitor split 360 + 40)"
+  },
+  {
+   "load": "24 V CTRL, Mean Well SDR-240-24 (G9SE, SOLOs, CN708, K1-K4, AO3000, both OX-6, valves, lamps, box fan, LEDs, vibrator, I/O boards)",
+   "group": "primary",
+   "running": 80,
+   "budget": 159,
+   "max": 87,
+   "battery": 80,
+   "basis": "running and battery: control/power-budget.csv's 70 W typical over 0.88 efficiency (estimate); on battery the LEDs and vibrator are off and K1 drops, the argon's low-flow valve stays open; max: model, cad/out/electrical.md (0.76 A at 115 V)"
+  },
+  {
+   "load": "Zaber stages, PS14S-48V37",
+   "group": "primary",
+   "running": 20,
+   "budget": 70,
+   "max": 288,
+   "battery": 15,
+   "basis": "running: control/power-budget.csv (typical); max: model, cad/out/electrical.md (2.5 A at 115 V, the supply's maximum input); battery: estimate, both stages stopped and holding"
+  },
+  {
+   "load": "Raspberry Pi 5, HATs and camera, HDR-60-5",
+   "group": "primary",
+   "running": 12,
+   "budget": 32,
+   "max": 48,
+   "battery": 12,
+   "basis": "running and battery: control/power-budget.csv 10 W over 0.85 (estimate); max: model, cad/out/electrical.md (0.42 A at 115 V)"
+  },
+  {
+   "load": "Photodiode (LDS12B) and AE decoupler adapters",
+   "group": "load group 1 (shed after 60 s on battery)",
+   "running": 10,
+   "budget": 15,
+   "max": 15,
+   "battery": 0,
+   "basis": "control/power-budget.csv (typical, max); shed on battery: nothing records while the build is held"
+  }
+ ],
+ "totals_w": {
+  "running": 297,
+  "budget": 676,
+  "max": 823,
+  "battery": 232
+ },
+ "runtime_cases": [
+  {
+   "case": "on battery, held (estimate)",
+   "load_w": 232,
+   "typical_min": 60.0,
+   "derated_min": 40.8,
+   "need_min": 12.0,
+   "margin": 3.4
+  },
+  {
+   "case": "on battery, nothing shed and every primary load at its running value",
+   "load_w": 297,
+   "typical_min": 45.5,
+   "derated_min": 30.9,
+   "need_min": 12.0,
+   "margin": 2.58
+  },
+  {
+   "case": "on battery at the power budget's maximum (group 1 shed)",
+   "load_w": 661,
+   "typical_min": 16.6,
+   "derated_min": 11.3,
+   "need_min": 12.0,
+   "margin": 0.94
+  },
+  {
+   "case": "nameplate bound: every supply at its maximum input (can't occur on battery)",
+   "load_w": 823,
+   "typical_min": 12.1,
+   "derated_min": 8.2,
+   "need_min": 12.0,
+   "margin": 0.68
+  }
+ ],
+ "derate": {
+  "tolerance": 0.85,
+  "aged": 0.8,
+  "basis": "estimate: Eaton's -15 % band on its typical runtimes, times 0.80 for a battery at the end of its life (the usual replace-at-80 %-of-capacity rule, as in IEEE Std 1188 for VRLA)"
+ },
+ "need": {
+  "hold": 10.0,
+  "shutdown": 2.0,
+  "basis": "model + estimate: ftctl holds on battery for Ups.shutdown_after_s = 600 s (PR 510's config.py), then writes its state file and shuts the PC down (2 min, estimate)"
+ },
+ "line_mode": {
+  "max_va": 823,
+  "rating_va": 1440,
+  "use": 0.57
+ },
+ "holdup": [
+  {
+   "unit": "Mean Well SDR-240-24",
+   "holdup_ms": 20.0,
+   "basis": "source: SDR-240-SPEC, read 2026-12-17",
+   "margin_over_transfer": 5.0
+  },
+  {
+   "unit": "Mean Well HDR-60-5",
+   "holdup_ms": 12.0,
+   "basis": "source: HDR-60-SPEC, read 2026-12-17",
+   "margin_over_transfer": 3.0
+  },
+  {
+   "unit": "PC's 180 W ATX-type supply",
+   "holdup_ms": 16.0,
+   "basis": "estimate: Intel's ATX design guide asks 16-17 ms at full load; not published for this PC",
+   "margin_over_transfer": 4.0
+  },
+  {
+   "unit": "Zaber PS14S-48V37",
+   "holdup_ms": null,
+   "basis": "not published; at the stages' 15-20 W it runs far below its 180 W rating, so its hold-up is long (estimate)",
+   "margin_over_transfer": null
+  }
+ ],
+ "circuit_b": {
+  "peak_a": 14.05,
+  "peak_recharging_a": [
+   15.02,
+   15.5
+  ],
+  "held_a": 10.85,
+  "held_recharging_a": [
+   11.82,
+   12.3
+  ],
+  "basis": "CIRCUIT_B plus the UPS's loss at 0.98 efficiency and its charger (100-150 W at 0.9, estimate)"
+ },
+ "leakage": {
+  "ups_cord_ma": 2.25,
+  "wall_cord_ma": 0.6,
+  "circuit_b_ma": 2.85,
+  "ups_cord_vs_touch_limit": 0.64,
+  "circuit_b_vs_gfci": 0.71
+ }
+}
