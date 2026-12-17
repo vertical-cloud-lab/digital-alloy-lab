@@ -225,7 +225,8 @@ def material(name, color, metallic=0.0, rough=0.45, emission=None, emission_stre
 
 
 def emissive(name, color, strength=5.0, alpha_edge=False):
-    """Plain emission (plumes, beams, screens); not ghostable."""
+    """Plain emission (plumes, beams, screens). Fades out with the object's ``ghost`` property, so a ghosted
+    instrument panel does not leave its screens behind; it has no highlight."""
     if name in _MATS:
         return _MATS[name]
     m = bpy.data.materials.new(name)
@@ -248,9 +249,20 @@ def emissive(name, color, strength=5.0, alpha_edge=False):
         nt.links.new(inv.outputs[0], mix.inputs[0])
         nt.links.new(tr.outputs[0], mix.inputs[1])
         nt.links.new(em.outputs[0], mix.inputs[2])
-        nt.links.new(mix.outputs[0], out.inputs["Surface"])
+        surf = mix.outputs[0]
     else:
-        nt.links.new(em.outputs[0], out.inputs["Surface"])
+        surf = em.outputs[0]
+    a_g = _attr(nt, "ghost")
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = 0.92
+    nt.links.new(a_g.outputs["Fac"], mul.inputs[0])
+    tr_g = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix_g = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mul.outputs[0], mix_g.inputs[0])
+    nt.links.new(surf, mix_g.inputs[1])
+    nt.links.new(tr_g.outputs[0], mix_g.inputs[2])
+    nt.links.new(mix_g.outputs[0], out.inputs["Surface"])
     _MATS[name] = m
     return m
 

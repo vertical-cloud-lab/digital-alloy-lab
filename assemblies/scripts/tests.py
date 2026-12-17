@@ -45,6 +45,7 @@ def parse():
     p.add_argument("--frames", default=None)
     p.add_argument("--measure", action="store_true")
     p.add_argument("--no-render", action="store_true")
+    p.add_argument("--save-blend", action="store_true", help="save the animated scene as <part>-tests.blend in --out")
     return p.parse_args(argv)
 
 
@@ -727,6 +728,8 @@ def main():
             if os.path.exists(sc.render.filepath):
                 continue
             bpy.ops.render.render(write_still=True)
+    if args.save_blend:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(args.out, f"{pid}-tests.blend"), compress=True)
 
 
 if __name__ == "__main__":

@@ -86,8 +86,9 @@ PARTS = {
         assembly=("Part five is a titanium bracket in the F-22's cockpit kick panel. The aluminum original corroded "
                   "and was replaced at most depot visits. In December 2018, Hill Air Force Base installed a printed "
                   "one, the first metal printed part on an operational F-22."),
-        exploded=("The cockpit is a grade D envelope from public photos: fuselage, canopy, tub, consoles, seat and "
-                  "pedals. The bracket is grade C, scaled from the Air Force photo."),
+        exploded=("The canopy is grade B, from its published size, 140 by 45 by 27 inches. The rest of the cockpit is "
+                  "a grade D envelope from public photos: fuselage, floor, consoles, panel, seat, pedals and kick "
+                  "panels. The bracket is grade C, scaled from the Air Force photo."),
         tests={
             "P5-T01": "First-article inspection, CT and a fit check against the kick panel.",
             "P5-T02": "A static test to limit and ultimate load.",

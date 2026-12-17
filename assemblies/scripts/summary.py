@@ -61,5 +61,22 @@ def main():
               f"**{r['min_visible']:.2f}** | {r['at_frame']} | {r['mean_visible']:.2f} | {r['frames_below_0p5']} |")
 
 
+def fidelity():
+    """Grade counts per scene, from each exploded shot's scene.json."""
+    print("| Part | Anchor (grade) | Components A / B / C / D | Triangles |")
+    print("|---|---|---|---|")
+    for p in ORDER:
+        f = os.path.join(OUT, p, "exploded", "scene.json")
+        if not os.path.exists(f):
+            continue
+        sc = json.load(open(f))
+        comps = sc["components"]
+        anchor = [c for c in comps if c["role"] == "anchor"][0]
+        n = {g: sum(c["grade"] == g for c in comps) for g in "ABCD"}
+        print(f"| `{IDS[p]}` | {anchor['label']} ({anchor['grade']}) | {n['A']} / {n['B']} / {n['C']} / {n['D']} | "
+              f"{sc['triangles']:,} |")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    fidelity() if sys.argv[1:] == ["fidelity"] else main()

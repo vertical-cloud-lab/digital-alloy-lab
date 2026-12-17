@@ -177,6 +177,10 @@ def shot_assembly(mod, asm, args):
         if c.name in spec.get("ghost_final", []) and not g_arrive:
             lib.key_prop(objs, "ghost", 0.0, f_gh0)
             lib.key_prop(objs, "ghost", 1.0, f_gh1)
+        if c.name in spec.get("solid_final", []):
+            # back to solid once the camera is inside and the part sits in front of it
+            lib.key_prop(objs, "ghost", 1.0, f_gh1)
+            lib.key_prop(objs, "ghost", 0.0, f_hl1)
         lib.key_prop(objs, "hl", 0.0, f_hold)
     anchor_objs = asm.anchor_objects()
     lib.key_prop(anchor_objs, "hl", 0.0, f_hl0)
@@ -291,7 +295,7 @@ def main():
     elif args.shot == "export":
         shot_export(mod, asm, args)
     if args.save_blend:
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(args.out, f"{mod.PART_ID}-{args.shot}.blend"))
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(args.out, f"{mod.PART_ID}-{args.shot}.blend"), compress=True)
 
 
 if __name__ == "__main__":
