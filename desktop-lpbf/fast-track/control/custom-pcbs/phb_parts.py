@@ -1,0 +1,257 @@
+"""The piston and hopper board's parts (issue 552): live Digi-Key and JLCPCB reads, and the JLC estimate.
+
+    python phb_parts.py --live     # read Digi-Key (Product Information v4) and JLCPCB's parts library now
+    python phb_parts.py            # rebuild the tables from out/phb-parts-live.csv without reading anything
+
+Writes out/phb-parts-live.csv (one row per part with both reads and the UTC time of each) and out/jlc-estimate.md.
+Digi-Key needs DIGIKEY_CLIENT_ID / DIGIKEY_CLIENT_SECRET in the environment; they are never printed. A stray byte-order
+mark at the start of either (U+FEFF, which the repo's secrets had on 2026-12-17) is stripped. JLCPCB's parts search
+needs no login. Both are read-only: nothing is added to a cart or ordered.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import pathlib
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = HERE / "out"
+LIVE = OUT / "phb-parts-live.csv"
+
+# ref, function, MPN (as ordered), qty a board, where it goes (jlc: JLC places it; hand: BYU solders it; off: bought
+# loose, not on the board), and a note. The board-level choices are in README.md, "The piston and hopper board".
+PARTS = [
+    ("U1", "Raspberry Pi Pico 2 (RP2350), socketed: a field-replaceable module, as issue 551's board", "SC1631", 1, "off",
+     "bought from Digi-Key: JLC has none; plugs into J1/J2"),
+    ("J1,J2", "1 x 20 female headers, 2.54 mm, for the Pico 2", "PZ254-1-20-Z-8.5", 2, "jlc", "through-hole"),
+    ("U2", "quad RS-422 line driver, 5 V: PUL, DIR and ENA to the CL42T's opto inputs, one spare", "AM26C31IDR", 1, "jlc",
+     "differential drive into the driver's 5 V inputs; G/G-bar gated by OUT_EN"),
+    ("U3", "quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK at 5 V", "74HCT125PW,118", 1, "jlc", ""),
+    ("U4,U5", "dual Schmitt buffer, 3.3 V, 5 V-tolerant in: the AS5311's DO, the CL42T's ALM and PEND", "SN74LVC2G17DBVR",
+     2, "jlc", ""),
+    ("U6,U7", "dual isolated 24 V digital input (IEC 61131-2): home, two over-travel, one spare", "ISO1212DBQR", 2, "jlc",
+     "field side powered by the input itself; no isolated supply"),
+    ("U8", "brushed-DC H-bridge, 37 V, 3.5 A, current mirror (IPROPI): the hopper's vibration motor", "DRV8876PWPR", 1,
+     "jlc", "PWM mode; brake = both low-side on, as the relay's NC contact"),
+    ("U9", "current and power monitor, 85 V, 16-bit, I2C: the CL42T's 48 V feed", "INA237AIDGSR", 1, "jlc",
+     "INA228/INA238 are out of stock at JLC (live)"),
+    ("R1", "current shunt, 20 mOhm 1 %, 2512", "CRA2512-FZ-R020ELF", 1, "jlc", "40 mV at 2 A, 80 mW"),
+    ("U10", "supervisor with 1.6 s watchdog: resets the Pico if the firmware stops kicking it", "TPS3823-33DBVR", 1,
+     "jlc", "its reset holds every output off through the pull-downs"),
+    ("U11", "buck regulator, 3.8-32 V in, 5 V 2 A out: the Pico, the line drivers, the AS5311", "AP63205WU-7", 1, "jlc", ""),
+    ("L1", "4.7 uH power inductor for U11", "SWPA4030S4R7MT", 1, "jlc", ""),
+    ("D1", "Schottky, 3 A: 24 V reverse-polarity protection", "SS34", 1, "jlc", "JLC basic part"),
+    ("D2", "Schottky: the 5 V rail into the Pico's VSYS beside USB", "B5819W", 1, "jlc", ""),
+    ("D3", "TVS 33 V: 24 V input", "SMBJ33A", 1, "jlc", ""),
+    ("D4", "TVS 15 V: 12 V input", "SMBJ15A", 1, "jlc", ""),
+    ("D5", "TVS 58 V: 48 V input", "SMBJ58A-13-F", 1, "jlc", ""),
+    ("F1", "fuse 500 mA: 24 V logic input", "0451.500MRL", 1, "jlc", ""),
+    ("F2", "fuse 3 A: the 48 V feed to the CL42T", "0451003.MRL", 1, "jlc", ""),
+    ("F3", "PTC 0.5 A hold, 33 V: the 12 V vibrator input (the motor draws 0.45 A, the shutter 0.3 A more)",
+     "mSMD050-33V", 1, "jlc", "check the motor's start current; a 1.1 A part if it trips"),
+    ("J3-J9", "pluggable terminal headers, 3.81 mm (2, 4, 6, 8 way)", "KF2EDGR-3.81-4P", 9, "jlc",
+     "about 40 ways in all; mixed sizes, priced at the 4-way"),
+    ("P3-P9", "their plugs", "KF2EDGK-3.81-4P", 9, "off", "loose, with the boards"),
+]
+
+# The same part's number at Digi-Key, where JLC's maker differs (generic diodes, terminals, headers).
+DK_MPN = {
+    "PZ254-1-20-Z-8.5": "PPTC201LFBN-RC",
+    "74HCT125PW,118": "SN74HCT125PWR",
+    "SS34": "SS34-E3/57T",
+    "B5819W": "B5819W-7-F",
+    "SMBJ33A": "SMBJ33A-13-F",
+    "SMBJ15A": "SMBJ15A-13-F",
+    "mSMD050-33V": "1812L050/33MR",
+    "KF2EDGR-3.81-4P": "1803293",
+    "KF2EDGK-3.81-4P": "1803581",
+}
+
+# Off-board items the board's order needs (bought, not from JLC).
+OFF_BOARD = [
+    ("UM 72 DIN carrier (as the opto board's, parts.csv C3)", 20.00, "BOM (bom-full)"),
+]
+
+# JLCPCB's published fees, as estimates for the order day (read at checkout).
+JLC = dict(
+    boards=5,
+    pcb_usd=(8.0, 25.0),            # 4-layer, about 100 x 72 mm, 1.6 mm, 5 pieces (estimate)
+    setup_usd=8.0,                  # PCBA setup, a design
+    stencil_usd=1.5,
+    extended_fee_usd=3.0,           # a unique extended part
+    smt_joints=420, smt_usd_joint=0.0017,
+    tht_joints=120, tht_usd_joint=0.0173,
+    passives_usd_board=(2.0, 4.0),  # basic resistors, capacitors and LEDs (estimate)
+    attrition=1.1,
+    duty_frac=(0.25, 0.55),         # US duty and fees on the goods, as JLC's checkout shows (2025-26 range; estimate)
+    ship_share_usd=(10.0, 20.0),    # this design's half of one DHL shipment with issue 551's board (estimate)
+)
+
+
+def _dk_token():
+    cid, sec = (os.environ[k].lstrip("﻿").strip() for k in ("DIGIKEY_CLIENT_ID", "DIGIKEY_CLIENT_SECRET"))
+    req = urllib.request.Request(
+        "https://api.digikey.com/v1/oauth2/token",
+        data=urllib.parse.urlencode({"client_id": cid, "client_secret": sec,
+                                     "grant_type": "client_credentials"}).encode(),
+        headers={"Content-Type": "application/x-www-form-urlencoded"}, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return cid, json.load(r)["access_token"]
+
+
+def digikey(mpn, cid, tok):
+    h = {"Authorization": f"Bearer {tok}", "X-DIGIKEY-Client-Id": cid, "X-DIGIKEY-Locale-Site": "US",
+         "X-DIGIKEY-Locale-Currency": "USD", "Accept": "application/json"}
+    url = "https://api.digikey.com/products/v4/search/" + urllib.parse.quote(mpn, safe="") + "/productdetails"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+            d = json.load(r)["Product"]
+    except Exception:  # noqa: BLE001  (not found by exact number: try the keyword search)
+        try:
+            req = urllib.request.Request("https://api.digikey.com/products/v4/search/keyword",
+                                         data=json.dumps({"Keywords": mpn, "Limit": 10}).encode(),
+                                         headers={**h, "Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                prods = json.load(r).get("Products") or []
+            d = next(p for p in prods if (p.get("ManufacturerProductNumber") or "").upper() == mpn.upper())
+        except Exception as e:  # noqa: BLE001  (report the miss for this part only)
+            return dict(dk_error=str(e)[:80] or "no exact match")
+    stock = sum((v.get("QuantityAvailableforPackageType") or 0) for v in d.get("ProductVariations", []))
+    p1 = p10 = None
+    for v in d.get("ProductVariations", []):
+        br = {b.get("BreakQuantity"): b.get("UnitPrice") for b in v.get("StandardPricing", [])}
+        if br.get(1) is not None:
+            p1, p10 = br.get(1), br.get(10)
+            break
+    return dict(dk_stock=stock, dk_p1=p1, dk_p10=p10, dk_lead_weeks=d.get("ManufacturerLeadWeeks"),
+                dk_status=(d.get("ProductStatus") or {}).get("Status"), dk_url=d.get("ProductUrl"))
+
+
+def jlc(mpn):
+    url = "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList"
+    req = urllib.request.Request(url, data=json.dumps({"keyword": mpn, "currentPage": 1, "pageSize": 5}).encode(),
+                                 headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}, method="POST")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                lst = ((json.load(r).get("data") or {}).get("componentPageInfo") or {}).get("list") or []
+            break
+        except Exception as e:  # noqa: BLE001
+            if attempt == 2:
+                return dict(jlc_error=str(e)[:80])
+            time.sleep(3)
+    hit = next((c for c in lst if (c.get("componentModelEn") or "").upper() == mpn.upper()), None)
+    if hit is None:
+        return dict(jlc_error="no exact match")
+    pr = hit.get("componentPrices") or []
+    at = lambda n: next((p["productPrice"] for p in pr if p["startNumber"] <= n <= (p.get("endNumber") or 1e9)), None)  # noqa: E731
+    return dict(jlc_lcsc=hit.get("componentCode"), jlc_lib=hit.get("componentLibraryType"),
+                jlc_stock=hit.get("stockCount"), jlc_p1=at(1), jlc_p10=at(10))
+
+
+FIELDS = ["ref", "function", "mpn", "qty_board", "placed_by", "note", "dk_mpn", "dk_read_utc", "dk_stock", "dk_p1", "dk_p10",
+          "dk_lead_weeks", "dk_status", "dk_url", "dk_error", "jlc_read_utc", "jlc_lcsc", "jlc_lib", "jlc_stock",
+          "jlc_p1", "jlc_p10", "jlc_error"]
+
+
+def read_live():
+    cid, tok = _dk_token()
+    rows = []
+    for ref, fn, mpn, q, by, note in PARTS:
+        r = dict(ref=ref, function=fn, mpn=mpn, qty_board=q, placed_by=by, note=note)
+        r["dk_mpn"] = DK_MPN.get(mpn, mpn)
+        r["dk_read_utc"] = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
+        r.update(digikey(r["dk_mpn"], cid, tok))
+        r["jlc_read_utc"] = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
+        r.update(jlc(mpn))
+        rows.append(r)
+    OUT.mkdir(exist_ok=True)
+    with open(LIVE, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in FIELDS})
+    return rows
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def estimate(rows):
+    j = JLC
+    n = j["boards"]
+    ext = sorted({r["mpn"] for r in rows if r["placed_by"] == "jlc" and r.get("jlc_lib") == "expand"})
+    parts = 0.0
+    missing = []
+    for r in rows:
+        if r["placed_by"] != "jlc":
+            continue
+        p = num(r.get("jlc_p10")) or num(r.get("jlc_p1"))
+        if p is None:
+            missing.append(r["mpn"])
+            continue
+        parts += p * int(r["qty_board"]) * n * j["attrition"]
+    loose = 0.0
+    for r in rows:
+        if r["placed_by"] == "off":
+            p = num(r.get("dk_p1")) if r["mpn"] == "SC1631" else (num(r.get("jlc_p10")) or num(r.get("jlc_p1")))
+            loose += (p or 0.0) * int(r["qty_board"]) * n
+    off_board = sum(p for _, p, _ in OFF_BOARD)
+    fixed = j["setup_usd"] + j["stencil_usd"] + j["extended_fee_usd"] * len(ext)
+    joints = n * (j["smt_joints"] * j["smt_usd_joint"] + j["tht_joints"] * j["tht_usd_joint"])
+    lo = j["pcb_usd"][0] + fixed + joints + parts + j["passives_usd_board"][0] * n
+    hi = j["pcb_usd"][1] + fixed + joints + parts + j["passives_usd_board"][1] * n
+    goods = (lo, hi)
+    duty = (lo * j["duty_frac"][0], hi * j["duty_frac"][1])
+    total = (lo + duty[0] + j["ship_share_usd"][0] + loose + off_board,
+             hi + duty[1] + j["ship_share_usd"][1] + loose + off_board)
+    return dict(n=n, ext=ext, parts=parts, missing=missing, fixed=fixed, joints=joints, goods=goods, duty=duty,
+                loose=loose, off_board=off_board, total=total)
+
+
+def write_md(rows, e):
+    j = JLC
+    L = ["# The piston and hopper board: JLC estimate", "",
+         f"Written by `phb_parts.py` from `out/phb-parts-live.csv`. Part prices are live reads (the times are in the CSV);",
+         "JLC's fees are its published ones as estimates, and the duty is an estimate: JLC's checkout shows the real one.", "",
+         f"| | {e['n']} boards, assembled |", "|---|---:|",
+         f"| PCB, 4-layer, about 100 x 72 mm (estimate) | ${j['pcb_usd'][0]:.0f}-{j['pcb_usd'][1]:.0f} |",
+         f"| Assembly setup, stencil and {len(e['ext'])} extended-part fees (${j['extended_fee_usd']:.0f} each) | ${e['fixed']:.2f} |",
+         f"| SMT and through-hole joints (estimate: {j['smt_joints']} and {j['tht_joints']} a board) | ${e['joints']:.2f} |",
+         f"| Parts JLC places, at its live prices with {int((j['attrition'] - 1) * 100)} % attrition | ${e['parts']:.2f} |",
+         f"| Basic passives and LEDs (estimate) | ${j['passives_usd_board'][0] * e['n']:.0f}-{j['passives_usd_board'][1] * e['n']:.0f} |",
+         f"| **JLC goods** | **${e['goods'][0]:.0f}-{e['goods'][1]:.0f}** |",
+         f"| US duty and fees ({int(j['duty_frac'][0] * 100)}-{int(j['duty_frac'][1] * 100)} %, estimate) | ${e['duty'][0]:.0f}-{e['duty'][1]:.0f} |",
+         f"| Half of one DHL shipment with issue 551's board (estimate) | ${j['ship_share_usd'][0]:.0f}-{j['ship_share_usd'][1]:.0f} |",
+         f"| Bought loose: {e['n']} Pico 2 (Digi-Key, live) and the terminal plugs (JLC, live) | ${e['loose']:.2f} |",
+         f"| Off the board: {', '.join(n for n, _, _ in OFF_BOARD)} | ${e['off_board']:.2f} |",
+         f"| **Total for {e['n']} boards** | **${e['total'][0]:.0f}-{e['total'][1]:.0f}** |",
+         f"| A board | ${e['total'][0] / e['n']:.0f}-{e['total'][1] / e['n']:.0f} |", ""]
+    if e["missing"]:
+        L += [f"Not priced at JLC (no live price): {', '.join(e['missing'])}.", ""]
+    L += ["Extended parts (JLC charges a loading fee for each): " + ", ".join(e["ext"]) + ".", ""]
+    (OUT / "jlc-estimate.md").write_text("\n".join(L))
+    return "\n".join(L)
+
+
+def main():
+    if "--live" in sys.argv:
+        rows = read_live()
+    else:
+        with open(LIVE) as f:
+            rows = list(csv.DictReader(f))
+    e = estimate(rows)
+    print(write_md(rows, e))
+
+
+if __name__ == "__main__":
+    main()
