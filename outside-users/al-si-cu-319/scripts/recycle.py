@@ -154,7 +154,7 @@ def splits() -> dict[str, Split]:
                            "Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated"),
         "high": Split("high", y=sc["high"]["yield_15_63_pct_of_bar_charged"] / 100, o=0.42, s=0.03, f=0.02, k=0.18,
                       L=0.05,
-                      basis="Published rePOWDER results: 77 % of the charge to powder (Mueller 2023), 40 % of it below "
+                      basis="Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below "
                             "63 um (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"),
     }
     yt = sc["tuned"]["yield_15_63_pct_of_bar_charged"] / 100
@@ -319,7 +319,7 @@ def melt_of(take: dict, inv: dict, route: Route | None, p: Params) -> tuple[floa
         if g <= 0:
             continue
         if st in ("bar", "cupmetal"):
-            eta, ph, o, n = 1.0, 1.0, O_BAR_PPM, 0
+            eta, ph, o, n = 1.0, p.phi, O_BAR_PPM, 0
         else:
             eta, ph, o, n = route.eta[st], p.phi, inv[st].o_ppm, inv[st].passes
             o += moist * 16 / 18 if st in ("s", "o", "c") else 0.0
@@ -422,11 +422,11 @@ def o_after_passes(stream: str, p: Params, n_max: int = 8, blend: float = 1.0, s
     else:
         surf = stream_surface_ppm(stream, p, atomized)
     extra = MOISTURE_PPM[moisture] * 16 / 18 if stream in ("o", "s", "c", "f") else 0.0
-    o_melt = O_BAR_PPM
+    o_melt = p.phi * O_BAR_PPM
     out = [o_ir_surf + o_melt]
     for _ in range(1, n_max):
-        feed = surf + o_melt + extra if stream != "c" else surf + extra  # chips come from fresh bar each time
-        o_melt = blend * p.phi * feed + (1 - blend) * O_BAR_PPM
+        feed = surf + o_melt + extra if stream != "c" else surf + O_BAR_PPM + extra  # chips are cut from fresh bar
+        o_melt = p.phi * (blend * feed + (1 - blend) * O_BAR_PPM)
         out.append(o_ir_surf + o_melt)
     return out
 
@@ -463,11 +463,11 @@ def o_pass_table(n_max: int = 6) -> pd.DataFrame:
                 if st == "k":
                     # skull is solid metal: its oxygen is the melt's, plus a sawn surface
                     series = []
-                    o_melt = O_BAR_PPM
+                    o_melt = p.phi * O_BAR_PPM
                     surf_ir = stream_surface_ppm("y", p, CHARGE_G * 0.9)
                     series.append(surf_ir + o_melt)
                     for _ in range(1, n_max):
-                        o_melt = blend * p.phi * (O_SKULL_EXTRA_PPM + o_melt) + (1 - blend) * O_BAR_PPM
+                        o_melt = p.phi * (blend * (O_SKULL_EXTRA_PPM + o_melt) + (1 - blend) * O_BAR_PPM)
                         series.append(surf_ir + o_melt)
                 else:
                     series = o_after_passes(st, p, n_max, blend, moisture=moist)
@@ -505,6 +505,98 @@ def sensitivity(split_names=("mid", "tuned"), route_key: str = "pellets") -> pd.
                          "bar_kg_for_3kg": round(b / 1000, 1) if math.isfinite(b) else None,
                          "runs_for_3kg": cb.get("runs")})
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------------------------------------
+# 6. Markdown tables for README.md and recycling.md, written between <!-- BEGIN name --> / <!-- END name --> markers
+# ------------------------------------------------------------------------------------------------
+NAMES = {"low": "Low", "mid": "Mid", "tuned": "Tuned setup", "high": "High"}
+ORDER = ("low", "mid", "tuned", "high")
+
+
+def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dict) -> dict[str, str]:
+    t = loop.set_index("estimate")
+    out = {}
+    rows = ["| Estimate | 15–63 µm per pass | From 5 kg of bar: one pass | From 5 kg: loop, foil packets (lab can do now) | "
+            "From 5 kg: loop, pressed pellets (needs a press) | Bar for 3 kg: one pass / foil / pellets | "
+            "O in the 15–63 µm powder: one pass / pellet loop |", "|---|---|---|---|---|---|---|"]
+    for e in ORDER:
+        r = t.loc[e]
+        rows.append(f"| {NAMES[e]} | **{100 * r.y_15_63:.0f} %** | {r.one_pass_kg_from_5kg:.2f} kg, {r.one_pass_runs:.0f} runs | "
+                    f"{r.foil_kg_from_5kg:.2f} kg, {r.foil_runs:.0f} runs | **{r.pellets_kg_from_5kg:.2f} kg**, "
+                    f"{r.pellets_runs:.0f} runs | {r.one_pass_bar_kg_for_3kg:.0f} / {r.foil_bar_kg_for_3kg:.1f} / "
+                    f"{r.pellets_bar_kg_for_3kg:.1f} kg | {r.one_pass_o_ppm:.0f} / {r.pellets_o_ppm:.0f} ppm |")
+    out["yield_side"] = "\n".join(rows)
+    rows = ["| Estimate | 15–63 µm per pass | One pass | Skull and shot re-charged | + oversize in cups | "
+            "+ oversize in foil packets | + oversize pressed into pellets |", "|---|---|---|---|---|---|---|"]
+    for e in ORDER:
+        r = t.loc[e]
+        cell = lambda k: f"{r[k + '_kg_from_5kg']:.2f} kg, {r[k + '_runs']:.0f} runs"  # noqa: E731
+        rows.append(f"| {NAMES[e]} | {100 * r.y_15_63:.0f} % | {r.one_pass_kg_from_5kg:.2f} kg, {r.one_pass_runs:.0f} runs | "
+                    f"{cell('solid')} | {cell('cups')} | {cell('foil')} | **{r.pellets_kg_from_5kg:.2f} kg**, "
+                    f"{r.pellets_runs:.0f} runs |")
+    out["loop_5kg"] = "\n".join(rows)
+    rows = ["| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets |",
+            "|---|---|---|---|---|"]
+    for e in ORDER:
+        r = t.loc[e]
+        cell = lambda k: (f"{r[k + '_bar_kg_for_3kg']:.1f} kg, {r[k + '_runs_for_3kg']:.0f} runs, "  # noqa: E731
+                          f"{r[k + '_hands_on_h_for_3kg']:.0f} h")
+        rows.append(f"| {NAMES[e]} | {r.one_pass_bar_kg_for_3kg:.0f} kg, {r.one_pass_runs_for_3kg:.0f} runs, "
+                    f"{r.one_pass_hands_on_h_for_3kg:.0f} h | {cell('solid')} | {cell('foil')} | **{cell('pellets')}** |")
+    out["loop_3kg"] = "\n".join(rows)
+    rows = ["| Estimate | One pass | Loop with pellets: average | Loop with pellets: worst run | Mean melts per gram |",
+            "|---|---|---|---|---|"]
+    for e in ORDER:
+        r = t.loc[e]
+        rows.append(f"| {NAMES[e]} | {r.one_pass_o_ppm:.0f} | {r.pellets_o_ppm:.0f} | {r.pellets_max_run_o_ppm:.0f} | "
+                    f"{r.pellets_mean_pass:.1f} |")
+    out["loop_oxygen"] = "\n".join(rows)
+    rows = ["| Estimate | y: 15–63 µm | o: 63–250 µm | s: >250 µm shot | f: <15 µm | k: skull | L: lost | Basis |",
+            "|---|---|---|---|---|---|---|---|"]
+    for e in ORDER:
+        s = sp[e]
+        rows.append(f"| {NAMES[e]} | {100 * s.y:.1f} % | {100 * s.o:.1f} % | {100 * s.s:.1f} % | {100 * s.f:.1f} % | "
+                    f"{100 * s.k:.1f} % | {100 * s.L:.1f} % | {s.basis.replace(' um', ' µm')} |")
+    out["splits"] = "\n".join(rows)
+    short = {"63-250 um oversize": "63–250 µm oversize", ">250 um shot": ">250 µm shot",
+             "skull (dross cap cut off)": "Skull, dross cap cut off", "dry chips": "Dry chips",
+             "<15 um fines": "<15 µm fines"}
+    rows = ["| Stream re-charged | Share of each charge | Central: melts 1 / 2 / 3 / 6 (ppm) | Re-melts under 500 / 1,000 | "
+            "All oxide carried: melts 1 / 2 / 3 / 6 | Re-melts under 500 / 1,000 | O₂ 240 ppm leak: melts 1 / 2 | "
+            "Re-melts under 1,000 |", "|---|---|---|---|---|---|---|---|"]
+    for st in short:
+        for share in (1.0, 0.5):
+            g = {c: opt[(opt.case == c) & (opt.stream == st) & (opt.share_of_charge == share)].iloc[0]
+                 for c in ("central", "conservative", "pessimistic")}
+            seq = lambda r: f"{r.pass_1_ppm} / {r.pass_2_ppm} / {r.pass_3_ppm} / {r.pass_6_ppm}"  # noqa: E731
+            rows.append(f"| {short[st]} | {100 * share:.0f} % | {seq(g['central'])} | "
+                        f"{g['central'].remelts_under_500} / {g['central'].remelts_under_1000} | {seq(g['conservative'])} | "
+                        f"{g['conservative'].remelts_under_500} / {g['conservative'].remelts_under_1000} | "
+                        f"{g['pessimistic'].pass_1_ppm} / {g['pessimistic'].pass_2_ppm} | "
+                        f"{g['pessimistic'].remelts_under_1000} |")
+    out["o_passes"] = "\n".join(rows)
+    rows = ["| Estimate | Change from the central case | 15–63 µm from 5 kg | Runs | O, average / worst run (ppm) | "
+            "Bar for 3 kg | Runs for 3 kg |", "|---|---|---|---|---|---|---|"]
+    for _, r in sens.iterrows():
+        b = f"{r.bar_kg_for_3kg:.1f} kg" if pd.notna(r.bar_kg_for_3kg) else "not reached"
+        n3 = f"{r.runs_for_3kg:.0f}" if pd.notna(r.runs_for_3kg) else "–"
+        rows.append(f"| {NAMES[r.estimate]} | {r.variant} | {r.kg_from_5kg:.2f} kg | {r.runs:.0f} | "
+                    f"{r.o_ppm:.0f} / {r.max_run_o_ppm:.0f} | {b} | {n3} |")
+    out["sensitivity"] = "\n".join(rows)
+    return out
+
+
+def write_md(tables: dict[str, str]) -> None:
+    import re
+    for doc in (HERE.parent / "README.md", HERE.parent / "recycling.md"):
+        if not doc.exists():
+            continue
+        txt = doc.read_text()
+        for name, body in tables.items():
+            pat = re.compile(rf"(<!-- BEGIN {name} -->\n)(?:.*?\n)?(<!-- END {name} -->)", re.S)
+            txt = pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), txt)
+        doc.write_text(txt)
 
 
 def main() -> None:
@@ -567,6 +659,7 @@ def main() -> None:
         "example_runs_mid_pellets": campaign(sp["mid"], ROUTES["pellets"], base)["per_run"][:12],
     }
     (OUT / "recycle_summary.json").write_text(json.dumps(summary, indent=2, default=float))
+    write_md(md_tables(loop, opt, sens, sp))
     pd.set_option("display.width", 250, "display.max_columns", 60)
     print(loop.T.to_string())
     print(opt[opt.case.isin(["central", "pessimistic"])].to_string(index=False))
