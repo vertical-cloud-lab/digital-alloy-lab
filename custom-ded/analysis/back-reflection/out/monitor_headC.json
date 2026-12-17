@@ -76,7 +76,11 @@
   "rasters_and_pad": 16.2
  },
  "hazard_tap_min_W": 313.6,
- "trip_fraction": 0.135,
+ "trip_fraction": 0.1,
+ "trip_margin_at_design": {
+  "below": 6.17,
+  "above": 3.14
+ },
  "trip_fraction_with_level_head": 0.135,
  "trip_fraction_rasters_only": 0.071,
  "margin_each_side": {
@@ -126,7 +130,7 @@
    "tap_max": 151.0,
    "fiber_end_max": 141.7,
    "core_max": 0.65,
-   "trips": 1
+   "trips": 3
   },
   {
    "tilt": 6,
@@ -153,7 +157,7 @@
    "tap_max": 327.5,
    "fiber_end_max": 316.5,
    "core_max": 2.74,
-   "trips": 5
+   "trips": 7
   },
   {
    "tilt": 10,
@@ -180,7 +184,7 @@
    "tap_max": 521.2,
    "fiber_end_max": 508.3,
    "core_max": 1.17,
-   "trips": 13
+   "trips": 16
   },
   {
    "tilt": 15,
@@ -198,7 +202,7 @@
    "tap_max": 152.2,
    "fiber_end_max": 142.9,
    "core_max": 0.48,
-   "trips": 1
+   "trips": 3
   },
   {
    "tilt": 15,
@@ -383,34 +387,34 @@
    "trips": true
   },
   {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -10 mm, 4 mm wide, offset -1)",
+   "tilt": 0,
+   "tap": 47.4,
+   "fiber_end": 39.2,
+   "core": 0.0,
+   "volts": 0.141,
+   "trips": false
+  },
+  {
    "case": "smooth cap worst for the core, Cu (Rc -19 mm, 4 mm wide, offset 1)",
    "tilt": 3,
    "tap": 861.4,
    "fiber_end": 845.0,
-   "core": 81.86,
+   "core": 81.41,
    "volts": 2.558,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, Cu (Rc -26 mm, 4 mm wide, offset 0.5)",
    "tilt": 3,
-   "tap": 870.8,
-   "fiber_end": 854.4,
+   "tap": 871.3,
+   "fiber_end": 854.8,
    "core": 0.0,
-   "volts": 2.586,
+   "volts": 2.588,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, NAB (Rc -26 mm, 4 mm wide, offset 0.5)",
-   "tilt": 3,
-   "tap": 852.1,
-   "fiber_end": 835.8,
-   "core": 0.0,
-   "volts": 2.531,
-   "trips": true
-  },
-  {
-   "case": "smooth cap worst for the fiber end, CuNi90 (Rc -26 mm, 4 mm wide, offset 0.5)",
    "tilt": 3,
    "tap": 852.1,
    "fiber_end": 835.9,
@@ -419,115 +423,178 @@
    "trips": true
   },
   {
+   "case": "smooth cap worst for the fiber end, CuNi90 (Rc -26 mm, 4 mm wide, offset 0.5)",
+   "tilt": 3,
+   "tap": 851.5,
+   "fiber_end": 835.2,
+   "core": 0.0,
+   "volts": 2.529,
+   "trips": true
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -35 mm, 4 mm wide, offset -0.5)",
+   "tilt": 3,
+   "tap": 11.8,
+   "fiber_end": 3.9,
+   "core": 0.0,
+   "volts": 0.035,
+   "trips": false
+  },
+  {
    "case": "smooth cap worst for the core, Cu (Rc 15 mm, 4 mm wide, offset -1.5)",
    "tilt": 6,
-   "tap": 756.0,
-   "fiber_end": 740.7,
-   "core": 14.27,
-   "volts": 2.245,
+   "tap": 756.5,
+   "fiber_end": 741.2,
+   "core": 14.79,
+   "volts": 2.247,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, Cu (Rc -17 mm, 4 mm wide, offset 1.5)",
    "tilt": 6,
-   "tap": 778.7,
-   "fiber_end": 763.2,
+   "tap": 780.5,
+   "fiber_end": 764.9,
    "core": 0.0,
-   "volts": 2.313,
+   "volts": 2.318,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, NAB (Rc -17 mm, 4 mm wide, offset 1.5)",
    "tilt": 6,
-   "tap": 763.8,
-   "fiber_end": 748.4,
+   "tap": 762.4,
+   "fiber_end": 747.0,
    "core": 0.0,
-   "volts": 2.268,
+   "volts": 2.264,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, CuNi90 (Rc -17 mm, 4 mm wide, offset 1.5)",
    "tilt": 6,
-   "tap": 763.3,
-   "fiber_end": 747.9,
+   "tap": 762.2,
+   "fiber_end": 746.8,
    "core": 0.0,
-   "volts": 2.267,
+   "volts": 2.264,
    "trips": true
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -60 mm, 2.5 mm wide, offset 1)",
+   "tilt": 6,
+   "tap": 7.9,
+   "fiber_end": 0.1,
+   "core": 0.0,
+   "volts": 0.024,
+   "trips": false
   },
   {
    "case": "smooth cap worst for the core, Cu (Rc -10 mm, 4 mm wide, offset 1.5)",
    "tilt": 10,
-   "tap": 650.3,
-   "fiber_end": 636.0,
+   "tap": 651.9,
+   "fiber_end": 637.7,
    "core": 0.0,
-   "volts": 1.931,
+   "volts": 1.936,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, Cu (Rc -10 mm, 4 mm wide, offset 1.5)",
    "tilt": 10,
-   "tap": 650.9,
-   "fiber_end": 636.6,
+   "tap": 651.1,
+   "fiber_end": 636.9,
    "core": 0.0,
-   "volts": 1.933,
+   "volts": 1.934,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, NAB (Rc -10 mm, 4 mm wide, offset 1.5)",
    "tilt": 10,
-   "tap": 637.2,
-   "fiber_end": 623.1,
+   "tap": 636.8,
+   "fiber_end": 622.7,
    "core": 0.0,
-   "volts": 1.893,
+   "volts": 1.891,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, CuNi90 (Rc -10 mm, 4 mm wide, offset 1.5)",
    "tilt": 10,
-   "tap": 637.6,
-   "fiber_end": 623.5,
+   "tap": 637.5,
+   "fiber_end": 623.4,
    "core": 0.0,
    "volts": 1.894,
    "trips": true
   },
   {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -15 mm, 4 mm wide, offset 1)",
+   "tilt": 10,
+   "tap": 7.9,
+   "fiber_end": 0.1,
+   "core": 0.0,
+   "volts": 0.024,
+   "trips": false
+  },
+  {
    "case": "smooth cap worst for the core, Cu (Rc 5 mm, 4 mm wide, offset -1)",
    "tilt": 15,
-   "tap": 149.9,
-   "fiber_end": 140.6,
-   "core": 0.48,
-   "volts": 0.445,
+   "tap": 150.5,
+   "fiber_end": 141.2,
+   "core": 0.53,
+   "volts": 0.447,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, Cu (Rc 5 mm, 4 mm wide, offset -1)",
    "tilt": 15,
-   "tap": 149.0,
-   "fiber_end": 139.8,
-   "core": 0.53,
-   "volts": 0.443,
+   "tap": 150.7,
+   "fiber_end": 141.4,
+   "core": 0.5,
+   "volts": 0.448,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, NAB (Rc 5 mm, 4 mm wide, offset -1)",
    "tilt": 15,
-   "tap": 146.9,
-   "fiber_end": 137.7,
-   "core": 0.53,
-   "volts": 0.436,
+   "tap": 147.5,
+   "fiber_end": 138.3,
+   "core": 0.57,
+   "volts": 0.438,
    "trips": true
   },
   {
    "case": "smooth cap worst for the fiber end, CuNi90 (Rc 5 mm, 4 mm wide, offset -1)",
    "tilt": 15,
-   "tap": 147.2,
-   "fiber_end": 138.0,
-   "core": 0.47,
-   "volts": 0.437,
+   "tap": 146.2,
+   "fiber_end": 136.9,
+   "core": 0.52,
+   "volts": 0.434,
    "trips": true
   },
   {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -10 mm, 4 mm wide, offset 1.5)",
+   "tilt": 15,
+   "tap": 7.9,
+   "fiber_end": 0.0,
+   "core": 0.0,
+   "volts": 0.023,
+   "trips": false
+  },
+  {
    "case": "bead, beam pointing back at the bead (drag): plate, tall",
+   "tilt": 0,
+   "tap": 58.1,
+   "fiber_end": 49.7,
+   "core": 0.0,
+   "volts": 0.172,
+   "trips": false
+  },
+  {
+   "case": "bead, beam pointing along the travel (push): plate, tall",
+   "tilt": 0,
+   "tap": 57.7,
+   "fiber_end": 49.4,
+   "core": 0.0,
+   "volts": 0.171,
+   "trips": false
+  },
+  {
+   "case": "bead, head leaning across the track: plate, tall",
    "tilt": 0,
    "tap": 57.8,
    "fiber_end": 49.4,
@@ -536,56 +603,38 @@
    "trips": false
   },
   {
-   "case": "bead, beam pointing along the travel (push): plate, tall",
-   "tilt": 0,
-   "tap": 58.2,
-   "fiber_end": 49.8,
-   "core": 0.0,
-   "volts": 0.173,
-   "trips": false
-  },
-  {
-   "case": "bead, head leaning across the track: plate, tall",
-   "tilt": 0,
-   "tap": 57.7,
-   "fiber_end": 49.3,
-   "core": 0.0,
-   "volts": 0.171,
-   "trips": false
-  },
-  {
    "case": "bead, beam pointing back at the bead (drag): plate, low",
    "tilt": 3,
-   "tap": 151.0,
-   "fiber_end": 141.7,
+   "tap": 150.5,
+   "fiber_end": 141.2,
    "core": 0.59,
-   "volts": 0.448,
+   "volts": 0.447,
    "trips": true
   },
   {
    "case": "bead, beam pointing along the travel (push): plate, tall",
    "tilt": 3,
-   "tap": 18.2,
-   "fiber_end": 10.2,
+   "tap": 17.8,
+   "fiber_end": 9.8,
    "core": 0.0,
-   "volts": 0.054,
+   "volts": 0.053,
    "trips": false
   },
   {
    "case": "bead, head leaning across the track: pad, tall",
    "tilt": 3,
-   "tap": 33.1,
-   "fiber_end": 25.0,
-   "core": 0.03,
-   "volts": 0.098,
+   "tap": 32.4,
+   "fiber_end": 24.3,
+   "core": 0.02,
+   "volts": 0.096,
    "trips": false
   },
   {
    "case": "bead, beam pointing back at the bead (drag): plate, low",
    "tilt": 6,
    "tap": 325.2,
-   "fiber_end": 314.1,
-   "core": 2.61,
+   "fiber_end": 314.2,
+   "core": 2.78,
    "volts": 0.966,
    "trips": true
   },
@@ -603,17 +652,17 @@
    "tilt": 6,
    "tap": 25.7,
    "fiber_end": 17.7,
-   "core": 0.01,
+   "core": 0.02,
    "volts": 0.076,
    "trips": false
   },
   {
    "case": "bead, beam pointing back at the bead (drag): plate, low",
    "tilt": 10,
-   "tap": 523.1,
-   "fiber_end": 510.1,
+   "tap": 522.7,
+   "fiber_end": 509.7,
    "core": 0.0,
-   "volts": 1.554,
+   "volts": 1.553,
    "trips": true
   },
   {
@@ -628,19 +677,19 @@
   {
    "case": "bead, head leaning across the track: pad, low",
    "tilt": 10,
-   "tap": 50.2,
-   "fiber_end": 41.9,
-   "core": 0.07,
-   "volts": 0.149,
+   "tap": 50.6,
+   "fiber_end": 42.3,
+   "core": 0.11,
+   "volts": 0.15,
    "trips": false
   },
   {
    "case": "bead, beam pointing back at the bead (drag): plate, nominal",
    "tilt": 15,
-   "tap": 98.3,
-   "fiber_end": 89.5,
-   "core": 0.6,
-   "volts": 0.292,
+   "tap": 99.1,
+   "fiber_end": 90.3,
+   "core": 0.67,
+   "volts": 0.294,
    "trips": false
   },
   {
@@ -655,29 +704,103 @@
   {
    "case": "bead, head leaning across the track: pad, low",
    "tilt": 15,
-   "tap": 151.1,
-   "fiber_end": 141.8,
-   "core": 0.38,
-   "volts": 0.449,
+   "tap": 150.6,
+   "fiber_end": 141.3,
+   "core": 0.41,
+   "volts": 0.447,
    "trips": true
   },
   {
    "case": "powder, 2 layers of Cu on polished Cu",
    "tilt": 0,
-   "tap": 127.5,
-   "fiber_end": 118.4,
-   "core": 1.7,
-   "volts": 0.379,
-   "trips": false
+   "tap": 127.4,
+   "fiber_end": 118.2,
+   "core": 1.49,
+   "volts": 0.378,
+   "trips": true
   },
   {
    "case": "powder, 2 layers of Cu on polished Cu",
    "tilt": 10,
-   "tap": 17.6,
-   "fiber_end": 9.5,
+   "tap": 17.8,
+   "fiber_end": 9.6,
    "core": 0.01,
-   "volts": 0.052,
+   "volts": 0.053,
    "trips": false
+  }
+ ],
+ "unseen_wall_loads": [
+  {
+   "case": "cold plate: polished Cu",
+   "tilt": 6,
+   "walls": 821.6,
+   "walls_below_focus": 821.6,
+   "nozzle": 25.7,
+   "tap": 7.9
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -10 mm, 4 mm wide, offset -1)",
+   "tilt": 0,
+   "walls": 804.6,
+   "walls_below_focus": 804.6,
+   "nozzle": 20.4,
+   "tap": 47.4
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -35 mm, 4 mm wide, offset -0.5)",
+   "tilt": 3,
+   "walls": 876.9,
+   "walls_below_focus": 876.9,
+   "nozzle": 0.1,
+   "tap": 11.8
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -60 mm, 2.5 mm wide, offset 1)",
+   "tilt": 6,
+   "walls": 905.4,
+   "walls_below_focus": 905.4,
+   "nozzle": 1.1,
+   "tap": 7.9
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -15 mm, 4 mm wide, offset 1)",
+   "tilt": 10,
+   "walls": 850.0,
+   "walls_below_focus": 850.0,
+   "nozzle": 14.8,
+   "tap": 7.9
+  },
+  {
+   "case": "smooth cap worst for the head's walls, Cu (Rc -10 mm, 4 mm wide, offset 1.5)",
+   "tilt": 15,
+   "walls": 696.4,
+   "walls_below_focus": 696.4,
+   "nozzle": 37.6,
+   "tap": 7.9
+  },
+  {
+   "case": "bead, head leaning across the track: pad, low",
+   "tilt": 6,
+   "walls": 112.8,
+   "walls_below_focus": 112.8,
+   "nozzle": 99.6,
+   "tap": 25.7
+  },
+  {
+   "case": "bead, head leaning across the track: pad, low",
+   "tilt": 10,
+   "walls": 171.0,
+   "walls_below_focus": 171.0,
+   "nozzle": 87.0,
+   "tap": 50.6
+  },
+  {
+   "case": "bead, beam pointing back at the bead (drag): plate, nominal",
+   "tilt": 15,
+   "walls": 356.0,
+   "walls_below_focus": 356.0,
+   "nozzle": 43.5,
+   "tap": 99.1
   }
  ],
  "timing": {
@@ -721,7 +844,7 @@
  },
  "volts": {
   "floor": 0.0233,
-  "trip": 0.402,
+  "trip": 0.297,
   "full": 2.97,
   "push10_max": 0.0235
  }

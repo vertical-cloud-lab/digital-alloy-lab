@@ -116,15 +116,24 @@ def cases():
         out.append(("cold plate: grit-blasted Cu", 19.0, S.Plane(cu["oxidized"], sigma=0.4, tilt_deg=tilt), tilt))
         out.append(("cold plate: grit-blasted 316 pad", 19.0, S.Plane(st["oxidized"], sigma=0.4, tilt_deg=tilt), tilt))
     pool = json.loads((HERE / "out" / H.out_name("pool_scan", SEL)).read_text())
-    # per tilt, two smooth caps from the scan (pool centers within 1.5 mm of the beam): the one with the most core
-    # power, and the one with the most on the fiber end; the second also in NAB and CuNi 90/10
+    # per tilt, three smooth caps from the scan (pool centers within 1.5 mm of the beam): the one with the most core
+    # power, the one with the most on the fiber end (also in NAB and CuNi 90/10), and the one that leaves the most
+    # inside the head (what the scan didn't put on the fiber end, the nozzle or the chamber: the head's walls and
+    # window), which a photodiode above the focus lens may not see
+    def fe(r):
+        return r["core"] + r["cladding"] + r["ferrule"] + r["qbh_face"]
+
+    def in_head(r):
+        return r["reflected"] - fe(r) - r["chamber"] - r["tip_face"] - r["bore"]
+
     for tilt in TILTS:
         sub = [r for r in pool["rows"] if r["tilt"] == tilt and abs(r["y0"]) <= 1.5]
         picks = [("core", max(sub, key=lambda r: r["core"])),
-                 ("fiber end", max(sub, key=lambda r: r["core"] + r["cladding"] + r["ferrule"] + r["qbh_face"]))]
+                 ("fiber end", max(sub, key=fe)),
+                 ("head's walls", max(sub, key=in_head))]
         for what, w in picks:
             Rc = w["Rc"] if w["Rc"] is not None else math.inf
-            alloys = ("Cu",) if what == "core" else ("Cu", "NAB", "CuNi90")
+            alloys = ("Cu", "NAB", "CuNi90") if what == "fiber end" else ("Cu",)
             for al in alloys:
                 st = M.states(al)
                 out.append((f"smooth cap worst for the {what}, {al} (Rc {Rc:g} mm, {w['w']:g} mm wide, offset "

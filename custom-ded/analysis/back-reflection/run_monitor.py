@@ -41,6 +41,13 @@ P = 1000.0
 LIM_FIBER_END = 250.0   # W onto the fiber end (core + cladding + holder): half a water-cooled QBH's 0.5 kW of
                         # stripped light (Coherent; Lightel < 500 W), which also takes the laser's own cladding light
 LIM_CORE = 10.0         # W into the core (1 % of rated power; estimate, the laser's limit is unpublished)
+LIM_WALLS = 100.0       # W left on the head's walls (tubes, mounts, the nozzle holder's bore) that the photodiode
+                        # may not see: listed so that a thermostat covers them (estimate; not a hard limit)
+
+# ---- the trip the design uses: a fraction of the laser's own output-power signal. The design deposits only with the
+#      head tilted and the beam pushing (README §5, §7), so the trip sits in the gap between rasters plus the start pad
+#      and the smallest hazard: Head B's middle is 9.5 %, rounded to 10 %, and the same 10 % is used on every head.
+TRIP_DESIGN = 0.10
 
 # ---- the detector chain (each an estimate unless a source is given)
 CHAIN = dict(
@@ -112,18 +119,23 @@ def trip_text(out, normal_all, normal_raster, hazard):
     m = out["margin_each_side"]
     if ka is None and kr is None:
         return (f"**No trip level separates normal work from every hazard:** the smallest hazard reads {hazard:.0f} W, "
-                f"rasters and the start pad up to {normal_raster:.0f} W. The tables use 15 %.")
+                f"rasters and the start pad up to {normal_raster:.0f} W. The tables use the design's {out['trip_fraction'] * 100:.0f} %.")
     s = ""
     if ka is not None:
-        s += (f"**Trip at {ka * 100:.0f} % of the laser's output** (the geometric middle of the gap: normal work, "
+        s += (f"With level-head deposition counted as normal work, the middle would be {ka * 100:.1f} % of the laser's "
+              f"output (the geometric middle of the gap: normal work, "
               f"level head included, reads at most {normal_all:.0f} W, the smallest hazard {hazard:.0f} W, "
               f"{m['with_level_head']:.2f}x margin each side). ")
     else:
         s += (f"**A level head can't be told from a hazard** (it reads up to {normal_all:.0f} W, the smallest hazard "
               f"{hazard:.0f} W). ")
     if kr is not None:
-        s += (f"With rasters and the start pad alone (no level-head work) the middle is {kr * 100:.0f} %, "
+        s += (f"With rasters and the start pad alone (no level-head work) the middle is {kr * 100:.1f} %, "
               f"{m['rasters_only']:.2f}x margin each side.")
+    md = out["trip_margin_at_design"]
+    s += (f"\n\n**The design's trip, used in the tables below: {out['trip_fraction'] * 100:.0f} % of output** (deposition "
+          f"only tilted and pushing): {md['below']:.2f}x above rasters and the start pad, {md['above']:.2f}x below the "
+          f"smallest hazard.")
     return s
 
 
@@ -184,16 +196,16 @@ def main():
 
     k_all, m_all = middle(normal_all)
     k_raster, m_raster = middle(normal_raster)
-    k = k_all if k_all is not None else k_raster
+    k = TRIP_DESIGN
     out["normal_tap_max_W"] = dict(with_level_head=round(normal_all, 1), rasters_and_pad=round(normal_raster, 1))
     out["hazard_tap_min_W"] = round(hazard, 1) if hot else None
-    out["trip_fraction"] = None if k is None else round(k, 3)
+    out["trip_fraction"] = k
+    out["trip_margin_at_design"] = dict(below=round(k * P / normal_raster, 2),
+                                        above=round(hazard / (k * P), 2) if hot else None)
     out["trip_fraction_with_level_head"] = None if k_all is None else round(k_all, 3)
     out["trip_fraction_rasters_only"] = None if k_raster is None else round(k_raster, 3)
     out["margin_each_side"] = dict(with_level_head=None if m_all is None else round(m_all, 2),
                                    rasters_only=None if m_raster is None else round(m_raster, 2))
-    if k is None:                                      # no level separates them: tabulate at the sweep's middle
-        k = 0.15
     missed = [r for r in hot if r["tap"] < k * P]
     nuis = [r for r in push10 if r["tap"] >= k * P]
     out["deposition_push_tap_max_W"] = dict(tilt10=round(max_push10, 2), tilt6_10_15=round(max_push, 2))
@@ -226,6 +238,12 @@ def main():
         dz.append(dict(case=r["case"], tilt=r["tilt"], tap=round(tap, 1), fiber_end=round(r["fiber_end"], 1),
                        core=round(r["core"], 2), volts=round(volts(tap), 3), trips=tap >= k * P))
     out["design_cases"] = dz
+    # wall loads the photodiode doesn't see (tap under the trip): the thermostats' job
+    unseen = [dict(case=r["case"], tilt=r["tilt"], walls=round(r["walls_all"], 1),
+                   walls_below_focus=round(r["walls_below_focus"], 1), nozzle=round(r["nozzle"], 1),
+                   tap=round(r["tap"] + floor, 1))
+              for r in design["rows"] if r["walls_all"] > LIM_WALLS and r["tap"] + floor < k * P]
+    out["unseen_wall_loads"] = unseen
 
     # timing
     fast = sum(t for _, t, _ in TIMING)
@@ -264,6 +282,15 @@ def main():
     for r in dz:
         L.append(f"| {r['case']} | {r['tilt']}° | {r['tap']:.1f} | {r['fiber_end']:.1f} | {r['core']:.2f} | "
                  f"{r['volts']:.3f} | {'yes' if r['trips'] else 'no'} |")
+    L += ["", f"Loads over {LIM_WALLS:.0f} W left on the head's walls with the tap under the trip (the photodiode "
+          "doesn't see them; a thermostat has to):", "",
+          "| Design case | Tilt | Head walls, W | of which below the focus lens, W | Nozzle, W | Tap, W |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for r in unseen:
+        L.append(f"| {r['case']} | {r['tilt']}° | {r['walls']:.1f} | {r['walls_below_focus']:.1f} | {r['nozzle']:.1f} "
+                 f"| {r['tap']:.1f} |")
+    if not unseen:
+        L.append("| none | | | | | |")
     L += ["", f"Photodiode (estimate chain): floor {volts(floor):.3f} V, trip {volts(k * P):.3f} V, a full return "
           f"{volts(P):.2f} V (swing {CHAIN['v_max']:.0f} V). Fast path {fast * 1e3:.2f} ms: "
           f"{worst_fe * fast:.2f} J onto the fiber end and {worst_core * fast:.3f} J into the core in the worst case "

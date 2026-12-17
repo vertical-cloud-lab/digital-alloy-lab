@@ -202,3 +202,41 @@ NAB:
 | monolayer 0.6 (coverage 0.60) | polished | 353 (358) | 60 (62) | 222 (228) | 21 (22) | 22 (23) |
 | sprinkle 0.3 (coverage 0.30) | oxidized | 557 (560) | 77 (80) | 380 (383) | 9 (9) | 9 (9) |
 | sprinkle 0.3 (coverage 0.30) | polished | 623 (626) | 85 (89) | 424 (427) | 10 (10) | 10 (10) |
+
+### Powder-covered plates, head C (the CAD child's head (Edinburgh OE CL100, 2 inch))
+
+Spheres of 45-150 µm dropped on the plate (polished particles), 3 random beds each; fiber end, W at 1 kW: mean (largest).
+
+
+Cu:
+
+| Cover | Plate | 0° | 3° | 6° | 10° | 15° |
+|---|---|---:|---:|---:|---:|---:|
+| 2 layers (coverage 0.86) | oxidized | 106 (110) | 51 (52) | 10 (11) | 10 (10) | 9 (10) |
+| 2 layers (coverage 0.86) | polished | 114 (119) | 55 (56) | 10 (11) | 10 (11) | 9 (10) |
+| monolayer 0.6 (coverage 0.60) | oxidized | 328 (331) | 167 (175) | 7 (7) | 8 (8) | 7 (8) |
+| monolayer 0.6 (coverage 0.60) | polished | 355 (358) | 180 (189) | 7 (7) | 8 (9) | 7 (9) |
+| sprinkle 0.3 (coverage 0.30) | oxidized | 595 (597) | 301 (303) | 3 (3) | 4 (5) | 3 (3) |
+| sprinkle 0.3 (coverage 0.30) | polished | 644 (645) | 325 (327) | 3 (4) | 5 (5) | 3 (3) |
+
+CuNi90:
+
+| Cover | Plate | 0° | 3° | 6° | 10° | 15° |
+|---|---|---:|---:|---:|---:|---:|
+| 2 layers (coverage 0.86) | oxidized | 99 (103) | 47 (48) | 8 (9) | 8 (8) | 7 (8) |
+| 2 layers (coverage 0.86) | polished | 109 (114) | 52 (53) | 9 (9) | 9 (9) | 8 (8) |
+| monolayer 0.6 (coverage 0.60) | oxidized | 310 (312) | 157 (165) | 6 (6) | 7 (7) | 6 (7) |
+| monolayer 0.6 (coverage 0.60) | polished | 343 (345) | 174 (182) | 6 (7) | 7 (8) | 7 (8) |
+| sprinkle 0.3 (coverage 0.30) | oxidized | 562 (564) | 284 (286) | 3 (3) | 4 (4) | 3 (3) |
+| sprinkle 0.3 (coverage 0.30) | polished | 622 (623) | 314 (316) | 3 (3) | 4 (5) | 3 (3) |
+
+NAB:
+
+| Cover | Plate | 0° | 3° | 6° | 10° | 15° |
+|---|---|---:|---:|---:|---:|---:|
+| 2 layers (coverage 0.86) | oxidized | 99 (104) | 48 (49) | 9 (9) | 9 (9) | 8 (8) |
+| 2 layers (coverage 0.86) | polished | 110 (115) | 53 (54) | 9 (10) | 9 (9) | 8 (9) |
+| monolayer 0.6 (coverage 0.60) | oxidized | 310 (312) | 157 (165) | 6 (6) | 7 (7) | 6 (7) |
+| monolayer 0.6 (coverage 0.60) | polished | 346 (349) | 176 (184) | 7 (7) | 8 (8) | 7 (8) |
+| sprinkle 0.3 (coverage 0.30) | oxidized | 562 (564) | 284 (286) | 3 (3) | 4 (4) | 3 (3) |
+| sprinkle 0.3 (coverage 0.30) | polished | 628 (630) | 317 (319) | 3 (3) | 5 (5) | 3 (3) |
