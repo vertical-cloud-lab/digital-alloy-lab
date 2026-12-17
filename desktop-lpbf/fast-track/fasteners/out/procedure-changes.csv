@@ -658,7 +658,7 @@ S2-045a,new step,,Dump to its stand (MK-31): the M6 x 30 flat head up into the d
 FT-0-028a,new step,,Well block on its standoffs: 4 x M3 x 35 up through the deck and the Macor,MK03-STANDOFF
 FT-0-055a,new step,,Slot nozzle (MK-11a) to the block: 2 x M3 x 14,MK11A
 FT-0-058a,new step,,Exhaust collector (MK-11b) to the block: 2 x M3 x 16,MK11B
-FT-0-030a,new step,,Heater plate on the rod: the M3 x 12 dog-point set screw into the rod's dimple,DOG40
+FT-0-030a,new step,,Heater plate on the rod: the M3 x 10 dog-point set screw into the rod's dimple,DOG40
 FT-0-033a,new step,,"Substrate disc onto the plate: 3 x M2 x 8 flat heads, cold; don't re-torque hot",SUB40
 FT-0-040a,new step,,Lead terminal bracket (MK-17b) to the gland plate: 2 x M3 x 6 into MK-07's taps,MK17B
 FT-0-065a,new step,,"Light port block (MON2) to the box wall: 4 x M3 x 10, washers and lock nuts inside",LIGHTPORT

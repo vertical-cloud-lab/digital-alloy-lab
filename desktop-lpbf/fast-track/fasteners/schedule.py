@@ -53,7 +53,7 @@ V4 = FT / "video" / "v4"
 CH3 = FT / "video" / "every-step" / "ch3"
 # bom-full as regenerated with fold_bom.py's lines (issue 485, 2026-12-17). Its row ids are positional, so a later
 # regeneration moves them: bump BOM_REF and remap the joints' bom ids by part number (schedule.csv's bom_parts column)
-BOM_REF = "b103bfd601ece3e202af23616321929e77e8feaf"
+BOM_REF = "9f3f781e80ffb1c2ca3b4cce5d92e44308c12e0e"
 BOMF = "desktop-lpbf/fast-track/bom-full"
 STAGES = ("S1", "S2", "FT-0", "FT-1")
 LATER = ("FT-1T3", "FT-1V")
@@ -252,9 +252,11 @@ cls("MS-M8-BANJO", "M8 x 1.25 banjo bolt (Stafford) and its sealing washers into
     label="estimate", basis="no Parker or Stafford value found (read 2026-12-17); a hollow M8 banjo on copper or bonded "
     "washers into a soft body is usually set at 8-10 N m: 8 used, then leak-checked with water on")
 # set screws, plastics and others: estimates
-cls("SS-M3-DOG", "M3 dog-point set screw (18-8) into a piston rod's dimple, through a heater plate (200 °C)",
+cls("SS-M3-DOG", "M3 dog-point set screw (18-8) through a heater plate's tap into its piston rod's Ø2.5 dimple (200 °C)",
     torque=0.5, label="estimate", basis="the dog point locates; the screw only holds it there. Check it after the first "
-    "heat cycle; a thread locker for 200 °C (Loctite 272 class) if it backs out")
+    "heat cycle; a thread locker for 200 °C (Loctite 272 class) if it backs out",
+    note="its shoulder stops on the rod with the dog in the dimple; a cup point would seat on the dimple's edge, about "
+         "0.3 mm in, and stand higher (DOG25, T3-DOG)")
 cls("SS-M4-NYLON", "M4 nylon-tip set screw onto the lens body (MK-10c/d)", torque=0.2, label="estimate",
     basis="snug: the nylon tip only stops the collar turning")
 cls("SS-M6-CUP", "M6 x 10 cup-point set screw (18-8) joining the camera post's tap to MK-20a's", torque=2.0,
@@ -741,11 +743,11 @@ J("MK22-ST1XY", "Photodiode branch (MON4)", "the ST1XY-S's back plate onto the r
   "3/32 in. hex key", bom="B0487", beats=["3.0059"],
   new=[N("S1-284", 4, "ST1XY-S onto the rods: 4 x 4-40 x 1/4 socket heads through its back plate's #4 holes")])
 J("MK22B-FLANGE", "Collimator adapter (MK-22b)", "MK-22b's flange to the hurrySCAN input plate",
-  "M4 x 12 socket head, 18-8", "-", "the input plate's M4 taps", 4, "AL-M4-SH", "3 mm hex key", bom="B0195",
+  "M4 x 12 socket head, 18-8", "-", "the input plate's M4 taps", 4, "AL-M4-SH", "3 mm hex key", bom="B0197",
   holes=[33], beats=["3.0061"], new=[N("S1-287", 4, "MK-22b to the input plate: 4 x M4 x 12")])
 J("MK22B-CLAMP", "Collimator adapter (MK-22b)", "the slit sleeve's clamp on the collimator",
   "M4 x 12 socket head, 18-8", "-", "MK-22b's own M4 tap across the slit (B)", 1, "AL-M4-SLIT", "3 mm hex key",
-  bom="B0195", holes=[34], beats=["3.0061"],
+  bom="B0197", holes=[34], beats=["3.0061"],
   new=[N("S1-288", 1, "Collimator clamp: the M4 x 12 across MK-22b's slit, just until the collimator can't turn")])
 J("MK18-STAND", "Guide-laser target stand (MK-18)", "the stand into the deck's gland taps",
   "M5 x 20 socket head, 18-8", "M5 flat washer, 18-8", "MK-01's M5 gland taps", 4, "AL-M5-SH", "4 mm hex key",
@@ -825,9 +827,9 @@ J("LID-SWITCH", "Safety (S5)", "the lid switch (D4NS) through the box wall", "M4
   bom="B0100 B0096 B0106", stage="S2", note="torque only")
 J("KEYS", "Safety (S5)", "the D4DS-K1 keys onto their brackets (the drawn key and the beam tube's)",
   "M4 x 12 socket head, 18-8", "-", "M4 nylon-insert lock nuts", 4, "OM-D4DS-KEY", "3 mm hex key and 7 mm wrench",
-  bom="B0195 B0096", stage="S2", note="torque only: v4 has no step for them")
+  bom="B0197 B0096", stage="S2", note="torque only: v4 has no step for them")
 J("KEY-BRACKET", "Safety (S5)", "the drawn key's bracket to the door", "M4 x 12 socket head, 18-8", "M4 washer",
-  "M4 nylon-insert lock nut inside", 2, "SH-M4-NUT", "3 mm hex key and 7 mm wrench", bom="B0195 B0096", stage="S2",
+  "M4 nylon-insert lock nut inside", 2, "SH-M4-NUT", "3 mm hex key and 7 mm wrench", bom="B0197 B0096", stage="S2",
   note="torque only")
 J("IDEC-RINGS", "Safety (S1, S2)", "IDEC HW and XW panel units in their holes: key switch, RESET, lamp, E-stop",
   "the unit's locking ring", "its gasket", "-", 4, "IDEC-RING", "IDEC MW9Z-T1 ring wrench", stage="S2",
@@ -849,14 +851,16 @@ J("NOZ-TUBE", "Slot nozzle (MK-11a)", "the 1/4 in. feed tube's socket", "-", "-"
 J("MK11B", "Exhaust collector (MK-11b)", "the collector to the well block", "M3 x 16 socket head, 18-8", "-",
   "MK-03's M3 taps (E)", 2, "AL-M3-SH-HOT", "2.5 mm hex key", bom="B0298", stage="FT-0",
   new=[N("FT-0-058", 2, "Exhaust collector (MK-11b) to the block: 2 x M3 x 16")])
-J("DOG40", "Ø40 cassette (MK-04)", "the heater plate on the piston rod", "M3 x 12 dog-point set screw, 18-8, its "
-  "top 2.5 mm below the OD (once MK-04 D is tapped to the socket)", "-", "MK-04's M3 tap (D) into MK-06's dimple", 1,
-  "SS-M3-DOG", "1.5 mm hex key", bom="B0197", holes=[3, 5], stage="FT-0",
-  new=[N("FT-0-030", 1, "Heater plate on the rod: the M3 x 12 dog-point set screw into the rod's dimple")],
-  note="FLAG for MK-04's drawing (fab/parts.py, hole D): its M3 thread is 9 deep and a dog point is 1.5 mm at most, "
-       "so no set screw reaches the rod's dimple, 13.5 mm in from the OD (PR 473 found the x 8 short). Tap it to the "
-       "socket, as MK-25 E and MK-29c D are (drill 14.4 deep, into the socket): then an x 12 sits 2.5 mm below the OD "
-       "with 1 mm of dog in the dimple. An x 16 would stand 1.5 mm proud and jam the plate in its 40.0 bore")
+J("DOG40", "Ø40 cassette (MK-04)", "the heater plate on the piston rod", "M3 x 10 dog-point set screw, 18-8, its "
+  "top 4.5-5.5 mm below the OD (once MK-04 D is tapped to the socket)", "-", "MK-04's M3 tap (D) into MK-06's dimple", 1,
+  "SS-M3-DOG", "1.5 mm hex key", bom="B0195", holes=[3, 5], stage="FT-0",
+  new=[N("FT-0-030", 1, "Heater plate on the rod: the M3 x 10 dog-point set screw into the rod's dimple")],
+  note="FLAG for MK-04's drawing (fab/parts.py, hole D): its M3 thread is 9 deep and a dog point is 1.75 mm at most, "
+       "so no set screw reaches the rod's dimple, 13.4 mm in from the OD (PR 473 found the x 8 short). Tap it to the "
+       "socket, as MK-25 E and MK-29c D are (drill 14.4 deep, into the socket). Then Bolt Depot's longest M3 dog point, "
+       "the x 10, stops with its shoulder on the rod (pushed 0.25 mm off center: a Ø12.7 tube in the Ø12.95 socket) "
+       "and its dog (ISO 4028: Ø2.0, 0.75-1.75 long) in the dimple, its top 4.5-5.5 mm below the OD with 8-9 mm of "
+       "thread (estimate)")
 J("SUB40", "Ø40 cassette (MK-05)", "the substrate disc onto the heater plate", "M2 x 8 flat head, 316 (ISO 10642)",
   "-", "MK-04's M2 taps (C)", 3, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0193", holes=[2, 4], beats=["3.0131"],
   stage="FT-0", new=[N("FT-0-033", 3, "Substrate disc onto the plate: 3 x M2 x 8 flat heads, cold; don't re-torque hot")],
@@ -955,7 +959,7 @@ J("FAN", "Box fan (E7)", "guard, fan and bracket plate", "M4 x 35 socket head, 1
   stage="FT-1", new=[N("FT-1-066", 4, "Fan and guard onto the bracket: 4 x M4 x 35 and lock nuts")])
 J("FAN-WALL", "Box fan (E7)", "the bracket's two feet to the box's back wall, 2 a foot at +-45 mm",
   "M4 x 8 socket head, 18-8", "M4 flat washer", "closed-end stainless M4 blind rivet nuts in the 1.9 mm wall", 4,
-  "RN-M4", "3 mm hex key; a hand rivet-nut tool", bom="B0194 B0106 B0093", beats=["3.0183"], stage="FT-1",
+  "RN-M4", "3 mm hex key; a hand rivet-nut tool", bom="B0196 B0106 B0093", beats=["3.0183"], stage="FT-1",
   new=[N("FT-1-067", 4, "Fan bracket's feet to the box's back wall: 4 x M4 x 8 into closed-end rivet nuts")],
   note="PROPOSED (estimate): the CAD draws no wall holes (FEA 3 assumes two screws a foot). Closed-end rivet nuts keep "
        "the purge box sealed; through-bolts would need seals inside")
@@ -964,11 +968,14 @@ J("SLEEVE25", "Ø25 bed (MK-29a)", "the Ø25 sleeve's flange up into the well bl
   stage="FT-1", note="Ø25 bed only")
 J("SUB25", "Ø25 bed (MK-29b)", "the Ø25 substrate disc onto its heater plate", "M2 x 8 flat head, 316", "-",
   "MK-29c's M2 taps (C)", 2, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0193", holes=[43, 46], stage="FT-1")
-J("DOG25", "Ø25 bed (MK-29c)", "the Ø25 heater plate on its rod", "M3 x 6 dog-point set screw, 18-8, its top 1 mm "
-  "below the OD", "-", "MK-29c's M3 tap (D), threaded to the socket", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0196",
+J("DOG25", "Ø25 bed (MK-29c)", "the Ø25 heater plate on its rod", "M3 x 5 dog-point set screw, 18-8, its top 2-3 mm "
+  "below the OD", "-", "MK-29c's M3 tap (D), threaded to the socket", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0194",
   holes=[44], stage="FT-1",
-  note="MK-29c's wall is 5.9 mm from the OD to the socket: an x 6 with its top 1 mm below the OD puts 1 mm of dog in "
-       "the rod's dimple. PR 473's x 8 would stand about 1 mm proud and jam the Ø24.8 plate in its Ø25 bore")
+  note="MK-29c's wall is 5.9 mm from the OD to the socket, and the rod's surface 0.25 mm past it once the screw pushes "
+       "the tube over: an x 5 (Bolt Depot 25699) stops with its shoulder on the rod and its dog in the dimple, its top "
+       "2-3 mm below the OD with 3-4 mm of thread (estimate). PR 473's x 8 would stand proud and jam the Ø24.8 plate "
+       "in its Ø25 bore (0.1 mm a side); an x 6 cup point, this run's first pick, seats on the dimple's edge and sits "
+       "only about 0.5 mm below the OD")
 
 # ---- FT-1T3 (the 112 x 51 bed), the gas panel, the beam path's clamp and stand: torque only
 J("T3-NOZ", "T3 nozzle and collector (MK-27)", "the PEEK plates (MK-27b, MK-27d) and the nozzle and collector",
@@ -976,8 +983,14 @@ J("T3-NOZ", "T3 nozzle and collector (MK-27)", "the PEEK plates (MK-27b, MK-27d)
   "AL-M2-SH-PEEK", "1.5 mm hex key", bom="B0296 B0297", holes=[35], stage="FT-1T3")
 J("T3-STANDOFF", "T3 well block (MK-24)", "the block on its Macor standoffs", "M3 x 35 socket head, 316", "-",
   "MK-24's M3 taps (D)", 4, "CE-M3-SH", "2.5 mm hex key", bom="B0188", holes=[36], stage="FT-1T3")
-J("T3-DOG", "T3 heater plate (MK-25)", "the plate on its rod", "M3 x 12 dog-point set screw, 316", "-",
-  "MK-25's M3 tap (E)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0197", holes=[38], stage="FT-1T3")
+J("T3-DOG", "T3 heater plate (MK-25)", "the plate on its rod", "M3 x 10 dog-point set screw, 18-8, its top 1.5-2.5 mm "
+  "below the side face", "-", "MK-25's M3 tap (E), threaded to the socket", 1, "SS-M3-DOG", "1.5 mm hex key",
+  bom="B0195", holes=[38], stage="FT-1T3",
+  note="MK-25 E has 10.5 mm of wall from the side face to the socket (its tap drill is 11.5 deep). An x 10 (Bolt "
+       "Depot 25701) stops with its shoulder on the rod and its dog in the dimple, its top 1.5-2.5 mm below the face "
+       "(estimate). The x 12 that PR 473 listed, as the cup point it ordered, would stand about 0.9 mm proud and jam "
+       "the plate in its 112.20 x 51.20 bore (0.085-0.115 mm a side). FLAG for fab/parts.py: MK-25 E's note says "
+       "M3 x 12")
 J("T3-SUB", "T3 substrate (MK-25, MK-26)", "the substrate onto the T3 heater plate",
   "M3 x 25 socket head, 316, partly threaded", "-", "MK-26's M3 taps (A)", 4, "AL-M3-SH-HOT", "2.5 mm hex key",
   bom="B0198", stage="FT-1T3", proc=[(r"^Substrate screws, M3 x 25", None, None)],
@@ -987,7 +1000,7 @@ J("T3-CARRIAGE", "T3 recoater (MK-28)", "the T3 carriage bracket to the X-LSM ca
 J("GAS-HOLES", "T3 nozzle and collector (MK-27)", "baffle, distributor and feed holes", "-", "-", "gas", 0,
   "NO-SCREW", "-", holes=[40, 41, 42], stage="FT-1T3")
 J("G-BRK", "Gas panel (G)", "the valve brackets and the H3 lead clamp", "M4 x 8 socket head, 18-8", "-",
-  "the panel's and standoff's M4 taps", 9, "AL-M4-SH", "3 mm hex key", bom="B0194 B0144", stage="FT-1",
+  "the panel's and standoff's M4 taps", 9, "AL-M4-SH", "3 mm hex key", bom="B0196 B0144", stage="FT-1",
   note="chapter 4: torque only")
 J("G-M5", "Gas panel (G)", "the panel's feet, the OX-6 stand, the V blocks", "M5 x 12 socket head, 18-8", "-",
   "M5 taps in 6.35 mm plate", 10, "AL-M5-SH", "4 mm hex key", bom="B0263", stage="FT-1", note="chapter 4")
@@ -998,7 +1011,7 @@ J("G-RMC", "Gas panel (G1b)", "the RMC-104 flowmeter on the panel's face", "its 
 J("G-FEET", "Gas panel (G10)", "the panel's two feet into the maple", "#10 x 3/4 in. pan head wood screw, 18-8", "-",
   "maple", 4, "WS-10", "#2 Phillips driver", bom="B0262", stage="FT-1", note="chapter 4")
 J("H3-STANDOFF", "Well-block leads (H3)", "the lead clamp's standoff up from the deck", "M4 x 12 socket head, 18-8",
-  "-", "an M4 x 35 female-female standoff", 1, "AL-M4-SH", "3 mm hex key", bom="B0195 B0208", stage="FT-0",
+  "-", "an M4 x 35 female-female standoff", 1, "AL-M4-SH", "3 mm hex key", bom="B0197 B0208", stage="FT-0",
   note="torque only")
 
 # ---- FT-1V (the vacuum cube): torque only, so no v4 step is left at 'snug'
