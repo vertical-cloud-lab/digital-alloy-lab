@@ -1,0 +1,126 @@
+slug: aiims-dmls-ergonomic-microforceps-microneurosurgery
+part: DMLS ergonomically modified bayonet microforceps for microneurosurgery (AIIMS New Delhi)
+catalog_id: aiims-dmls-ergonomic-microforceps-microneurosurgery
+generated_utc: '2026-12-17T22:46:03Z'
+fidelity:
+  grade: D
+  reason: 'Only the abstract was read: it says the modified and original forceps were CAD-modeled and printed by
+    DMLS and the ergonomic change cut the applied force by 47.5 percent. No dimension, alloy or drawing was available,
+    so the shape is a typical 190 mm bayonet microforceps with a widened grip pad, all estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF)
+material: 316L
+sources:
+  S1:
+    title: Three-Dimensional Printed Ergonomically Improved Microforceps for Microneurosurgery
+    org: Singh R, Suri A (AIIMS New Delhi), World Neurosurgery 141:e271-e277
+    date: 2020-09
+    url: https://doi.org/10.1016/j.wneu.2020.05.105
+    license: copyrighted, cited only
+    used_for: 'abstract only: computer models of existing and modified microforceps, fabricated by direct metal
+      laser sintering; the ergonomic modification cut the applied force by 47.5 percent'
+dimensions:
+  length:
+    value: 190.0
+    unit: mm
+    source: 'est.: standard bayonet microforceps for microneurosurgery are about 190 mm'
+    uncertainty: +-20 mm
+  arm_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: spring arm thickness (typical flat-spring forceps)'
+    uncertainty: +-0.4 mm
+  arm_w_base:
+    value: 7.0
+    unit: mm
+    source: 'est.: arm width at the proximal bridge'
+    uncertainty: +-2 mm
+  arm_w_grip:
+    value: 10.0
+    unit: mm
+    source: 'est.: widened finger-grip pad of the ergonomic modification (S1 gives no numbers)'
+    uncertainty: +-3 mm
+  arm_w_tip:
+    value: 1.0
+    unit: mm
+    source: 'est.: tip width before the 0.5 mm jaw pad'
+    uncertainty: +-0.3 mm
+  tip_gap:
+    value: 0.4
+    unit: mm
+    source: 'est.: open gap between closed tips (spring-open arms)'
+    uncertainty: +-0.2 mm
+  open_spread:
+    value: 8.0
+    unit: mm
+    source: 'est.: arm separation at the grip end, resting'
+    uncertainty: +-3 mm
+  bayonet_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: bayonet offset section near the tip'
+    uncertainty: +-10 mm
+  bayonet_off:
+    value: 4.0
+    unit: mm
+    source: 'est.: lateral bayonet offset in z'
+    uncertainty: +-2 mm
+plausible_features:
+- the 190 mm length
+- arm thickness and widths
+- the widened grip pad as the ergonomic change
+- bayonet offset
+- 316L as the alloy (the abstract does not name it)
+pins_down:
+- a DMLS microneurosurgery forceps with an ergonomic redesign that needs 47.5 percent less applied force (S1)
+still_guessed:
+- every dimension
+- alloy
+- what the ergonomic modification changes (grip width, spring rate, arm length)
+model:
+  bbox_mm:
+  - 190.0
+  - 28.0
+  - 5.2
+  volume_mm3: 3692.0
+  valid_solid: true
+  mass_g_in_original_material: 29.4
+  mass_g_in_AlSi10Mg: 9.9
+  stl_triangles: 128
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5978
+      up_axis: z
+      turn_deg: 21.0
+      footprint_mm:
+      - 180.68
+      - 76.68
+      height_mm: 5.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1884
+      up_axis: y
+      footprint_dia_mm: 190.07
+      height_mm: 28.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1094
+      up_axis: y
+      footprint_dia_mm: 190.07
+      height_mm: 28.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5978
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.598x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: aiims-dmls-ergonomic-microforceps-microneurosurgery.step
+  stl: aiims-dmls-ergonomic-microforceps-microneurosurgery.stl
+  render: render.png
+section_suggestion: 'the distal 100 mm: grip pad, taper and tips (about 100 x 15 x 6 mm), or the whole at 0.55x
+  on T3'

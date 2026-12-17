@@ -1,7 +1,7 @@
 """Binder-jetted Ti-6Al-4V maxillary removable partial denture framework (Digital Metal P2500), from the brief report
 of Hagman and Svanborg 2022. Reconstruction for digital-alloy-lab issue 580 (medical instruments, dental and other
 devices). S1 states which teeth the framework meets and that it has no rests or clasps, and the two framework masses;
-it states no dimension. The strap widths are chosen so the Ti volume matches S1's 7.43 g (a check, not a measurement).
+it states no dimension. The model is sized toward S1's 7.43 g Ti mass but reaches about 4.5 g: the real framework is bulkier than this simplified one.
 Run with the CadQuery env: python build.py
 """
 import math
@@ -32,8 +32,8 @@ d = {
     "arch_width": Dim(60.0, "est.: mean maxillary arch width (S2)", "+-4 mm"),
     "arch_depth": Dim(42.0, "est.: mean maxillary arch depth (S2)", "+-4 mm"),
     "arch_exp": Dim(2.6, "est.: arch curve exponent", "+-0.4", unit=""),
-    "strap_width": Dim(18.0, "est.: dental plus anterior palatal strap width from the teeth into the palate; set so the "
-                             "volume reproduces S1's 7.43 g", "+-3 mm"),
+    "strap_width": Dim(18.0, "est.: dental plus anterior palatal strap width from the teeth into the palate, taken wide to "
+                             "approach S1's 7.43 g Ti mass (the model still reaches only about 4.5 g)", "+-4 mm"),
     "strap_t": Dim(1.8, "est.: strap thickness (binder-jet Ti frameworks are drawn thicker than SLM ones, about 1.5-2 mm, to survive depowdering and sintering)", "+-0.2 mm"),
     "recip_h": Dim(3.5, "est.: reciprocal arm height on the lingual of 16-17", "+-1 mm"),
     "recip_t": Dim(1.0, "est.: reciprocal arm thickness", "+-0.2 mm"),
@@ -90,7 +90,7 @@ for side, ta, tb in saddles:
 
 # reciprocal arm: a lingual plate on 16-17, joined to the right grid
 tR1, tR2 = tt("R first molar"), tt("R second molar")
-rp = D.arch_points(W, DP, n=14, t0=tR2 - 0.01, t1=tR1 + 0.10, inset=4.6, p=P)
+rp = D.arch_points(W, DP, n=14, t0=tR2 - 0.01, t1=tR1 + 0.12, inset=3.8, p=P)
 rh, rt = v("recip_h"), v("recip_t")
 recip = D.sweep_profile_along(rp, [(0, 0), (rt, 0), (rt, rh), (0, rh)], 1.6)
 fw = fw.union(recip)
@@ -110,15 +110,15 @@ part = Part(
     grade_reason="S1 states no dimension. It does say which teeth the framework meets (dental strap on 11-13 and 21-24, "
                  "reciprocal arm on 16-17, an anterior palatal strap, no rests or clasps) and its masses (Ti 7.43 g), "
                  "which fixes the metal volume near 1.7 cm3. The strap widths, thicknesses, grids and the arch are "
-                 "estimated on a mean-size maxilla, and the strap width is tuned to that mass: D.",
+                 "estimated on a mean-size maxilla, and the model's mass (about 4.5 g) falls short of S1's 7.43 g, so it is a lean version of the real framework: D.",
     sources=S, dims=d,
-    plausible=["a single horseshoe strap (dental strap plus anterior palatal strap) from 13 to 24, 16 mm wide, 1.5 mm thick",
+    plausible=["a single horseshoe strap (dental strap plus anterior palatal strap) from 13 to 24, 18 mm wide, 1.8 mm thick",
                "the vault curve of the strap and the grid positions over the 14-15 and 25-27 ridges",
                "the minor connectors and the reciprocal arm shape and height",
                "the framework has no rests or clasps, as S1 says; the real strap outline is not scaled from Fig. 1"],
     pins_down=["the framework meets teeth 11-13, 21-24 and 16-17 with straps and a reciprocal arm, no rests or clasps (S1)",
-               f"a Ti volume near {7.43 / 4.43 * 1000:.0f} mm3 from the stated 7.43 g (the model has {vol:.0f} mm3, "
-               f"{mass_model:.2f} g at 4.43 g/cm3)",
+               f"a Ti volume near {7.43 / 4.43 * 1000:.0f} mm3 from the stated 7.43 g (this model has {vol:.0f} mm3, "
+               f"{mass_model:.2f} g at 4.43 g/cm3, so it is about 40 % light; the real framework is bulkier)",
                "built by binder jetting on a Digital Metal P2500 (S1)"],
     still_guessed=["the strap outline and widths", "the saddle grids", "sintering shrinkage compensation and build "
                    "orientation (not reported)"],
@@ -131,16 +131,16 @@ part = Part(
 1. S1 gives the design in words and photographs only: teeth 11-13 and 21-24 carry a dental strap, 16-17 a reciprocal arm,
    the palate an anterior strap, and there are no rests or clasps. The teeth 14-15 and 25-27 are missing, so they get
    retention grids.
-2. The straps are one 1.5 mm band swept along the arch from the right canine to the left first premolar, rising from
-   the lingual surface of the teeth into the palate. Its width (16 mm) is set so that the whole framework's volume
-   gives S1's 7.43 g in Ti.
+2. The straps are one 1.8 mm band swept along the arch from the right canine to the left first premolar, rising from
+   the lingual surface of the teeth into the palate. Its width (18 mm) is taken wide to approach S1's 7.43 g in Ti; the model reaches about
+   4.5 g, which is stated as a shortfall rather than tuned away.
 3. A 1.5 x 1.0 mm grid of struts covers each edentulous ridge, joined to the strap by a 2 mm minor connector.
-4. A 3.5 mm tall, 1.0 mm thick plate on the lingual of the right molars is the reciprocal arm.
+4. A 3.5 mm tall, 1.0 mm thick plate on the lingual of the right molars (16-17) is the reciprocal arm, joined to the right grid.
 """,
-    section_suggestion="the whole framework is about 55 x 35 mm and 10 mm tall, so it fits the T3 plate at full size",
+    section_suggestion="the whole framework is 62 x 36 x 10 mm, so it fits the T3 plate at full size",
     print_note="""
-The framework is a thin (1.5 mm) horseshoe about 55 mm across and 10 mm tall; it fits the T3 plate (112 x 51 x 11 mm) at
-full size if laid flat. The 1.5 mm straps and 1.0 mm grid struts are above FT-1's 0.40 mm line. S1's Ti part was
+The framework is a thin (1.8 mm) horseshoe 62 mm across and 10 mm tall; it fits the T3 plate (112 x 51 x 11 mm) at
+full size if laid flat. The 1.8 mm straps and 1.0 mm grid struts are above FT-1's 0.40 mm line. S1's Ti part was
 binder jetted, which FT-1 cannot do; print it by LPBF in Ti-6Al-4V (or 316L, 17-4PH as stand-ins).
 """,
 )

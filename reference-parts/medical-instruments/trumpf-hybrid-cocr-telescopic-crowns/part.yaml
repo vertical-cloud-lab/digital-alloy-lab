@@ -1,0 +1,138 @@
+slug: trumpf-hybrid-cocr-telescopic-crowns
+part: Hybrid LPBF + milled CoCr telescopic (secondary) crown, typical upper premolar (TRUMPF TruPrint 1000 hybrid
+  workflow)
+catalog_id: trumpf-hybrid-cocr-telescopic-crowns
+generated_utc: '2026-12-17T22:42:54Z'
+fidelity:
+  grade: D
+  reason: S1 shows telescopic crowns in photos and gives no dimensions; its page was not readable by the runner,
+    so only the maker's claim and the 100 mm x 100 mm build cylinder are known. Tooth size is the S2 mean; the primary
+    crown size, taper, friction gap and wall are typical design values (estimates). Not the maker's design.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF + milling (hybrid)
+material: CoCr
+sources:
+  S1:
+    title: Telescopic crowns produced by hybrid manufacturing (example part) and 'Smart solution for dental technicians'
+      (hybrid LPBF + milling on a pre-referenced platform)
+    org: TRUMPF
+    date: 2020s
+    url: https://trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing
+    license: copyrighted, cited only
+    used_for: that telescopic (secondary) crowns are printed in CoCr on a TruPrint 1000 (100 mm diameter x 100 mm
+      build cylinder) and milled on the fitted areas; the page itself returned 404 to the runner, so this comes
+      from search snippets; no dimensions
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (mean crown sizes)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2
+    license: copyrighted, cited only
+    used_for: mean upper first premolar crown 7.0 x 9.0 mm, 8.5 mm tall
+dimensions:
+  tooth_md:
+    value: 7.0
+    unit: mm
+    source: 'S2 table (mean): maxillary first premolar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  tooth_bl:
+    value: 9.0
+    unit: mm
+    source: 'S2 table (mean): maxillary first premolar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  tooth_h:
+    value: 8.5
+    unit: mm
+    source: 'S2 table (mean): maxillary first premolar crown height'
+    uncertainty: +-0.5 mm
+  primary_md:
+    value: 5.6
+    unit: mm
+    source: 'est.: primary (inner) crown 80 % of the tooth''s mesiodistal width at its base'
+    uncertainty: +-0.7 mm
+  primary_bl:
+    value: 7.2
+    unit: mm
+    source: 'est.: primary crown 80 % of the buccolingual width at its base'
+    uncertainty: +-0.7 mm
+  primary_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: usual 4-6 mm height of a conical primary crown'
+    uncertainty: +-1 mm
+  taper:
+    value: 6.0
+    unit: deg
+    source: 'est.: telescopic primary crowns are milled with a 0-6 deg taper per wall; 6 deg taken'
+    uncertainty: +-3 deg
+  gap:
+    value: 0.01
+    unit: mm
+    source: 'est.: milled friction fit between primary and secondary crown, about 10 um'
+    uncertainty: +-0.01 mm
+  wall:
+    value: 0.5
+    unit: mm
+    source: 'est.: usual minimum metal thickness of a secondary crown''s metal frame'
+    uncertainty: +-0.1 mm
+plausible_features:
+- 'the whole shape: a 6 deg conical secondary crown over a conical primary crown on a mean premolar'
+- primary crown size and height, friction gap, wall thickness
+- the secondary crown is drawn without a veneering retention or occlusal anatomy
+pins_down:
+- a CoCr secondary crown made by LPBF then milled on its fitted inner surface (S1)
+- a premolar-size crown, about 9 mm across (S2)
+still_guessed:
+- every dimension of the maker's example
+- the taper and the friction fit
+- the tooth it was made for
+model:
+  bbox_mm:
+  - 7.62
+  - 9.22
+  - 5.53
+  volume_mm3: 129.2
+  valid_solid: true
+  mass_g_in_original_material: 1.1
+  mass_g_in_AlSi10Mg: 0.3
+  stl_triangles: 28294
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.9891
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 7.62
+      - 9.22
+      height_mm: 5.53
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.7123
+      up_axis: z
+      footprint_dia_mm: 9.22
+      height_mm: 5.53
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 2.256
+      up_axis: z
+      footprint_dia_mm: 9.22
+      height_mm: 5.53
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: trumpf-hybrid-cocr-telescopic-crowns.step
+  stl: trumpf-hybrid-cocr-telescopic-crowns.stl
+  render: render.png
+section_suggestion: the whole secondary crown at full size (about 7.6 x 9.2 mm across and 5.5 mm tall) on the D25
+  sleeve

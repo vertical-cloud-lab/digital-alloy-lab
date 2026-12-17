@@ -1,0 +1,224 @@
+slug: slm-cocr-maxillary-obturator-rpd-framework-saadellaoui-2024
+part: SLM CoCr maxillary obturator removable partial denture framework (clinical case, Aramany class II defect)
+catalog_id: slm-cocr-maxillary-obturator-rpd-framework-saadellaoui-2024
+generated_utc: '2026-12-17T22:46:55Z'
+fidelity:
+  grade: D
+  reason: 'S1 describes the framework in words (palatal plate, clasps, rests, coronal bars, a mesh saddle and a
+    metal tutor to the velar obturator) and names the remaining teeth, but states no framework dimension; the only
+    number, the 8 mm velar bulb extension, is acrylic. Plate, rests, clasps, mesh and tutor are drawn at typical
+    sizes on a mean-size maxilla with the left teeth 23-27 as abutments: D. Patient-specific anatomy is not reproduced.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'Combination of CAD/CAM technologies and conventional processing in the fabrication of a maxillary obturator
+      prosthesis: a clinical report (J Med Life 17(3):375-380)'
+    org: Saadellaoui I, Bekri S, Labidi A, ben Yaala M, Mabrouk Y, Mansour L
+    date: '2024'
+    url: https://doi.org/10.25122/jml-2024-0017
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Text: Aramany class II defect with a divided velum; eight maxillary teeth remain, 11 and 21-27; framework
+      designed in Exocad and printed in CoCr by SLM: a palatal plate, clasps, increased occlusal and cingulum rests
+      and coronal bars, a mesh saddle over the edentulous sector and the palatal defect, and a metal tutor joining
+      the plate to the velar obturator; the velar bulb extends about 8 mm superiorly (acrylic). Figs. 3, 5, 6C show
+      the layout but were not scaled'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (mean tooth sizes, via _lib/dental.py)
+    org: Nelson SJ
+    date: '2015'
+    url: https://www.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-1-4557-2848-1
+    license: copyrighted, cited only
+    used_for: mean maxillary tooth sizes and arch
+dimensions:
+  velar_ext:
+    value: 8.0
+    unit: mm
+    source: 'S1 Discussion (stated, ''around 8 mm''): superior extension of the velar bulb; used for the frame''s
+      rise behind the plate'
+    uncertainty: +-2 mm
+  thickness:
+    value: 1.2
+    unit: mm
+    source: 'est.: plate thickness, as the 1.2 mm of the SLM palatal-plate RPD study (Vergos 2025); S1 gives none'
+    uncertainty: +-0.2 mm
+  arch_width:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean maxillary arch width (S2)'
+    uncertainty: +-4 mm
+  arch_depth:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean maxillary arch depth (S2)'
+    uncertainty: +-4 mm
+  arch_exp:
+    value: 2.6
+    unit: ''
+    source: 'est.: arch curve exponent'
+    uncertainty: +-0.4
+  border_inset:
+    value: 5.5
+    unit: mm
+    source: 'est.: plate border lingual to the tooth centers'
+    uncertainty: +-1.5 mm
+  border_z:
+    value: 6.0
+    unit: mm
+    source: 'est.: plate border at the gingival margin, 6 mm above the occlusal plane'
+    uncertainty: +-1.5 mm
+  vault_a:
+    value: 27.0
+    unit: mm
+    source: 'est.: palatal vault half-width (flat palate per S1, so a shallow vault)'
+    uncertainty: +-3 mm
+  vault_b:
+    value: 36.0
+    unit: mm
+    source: 'est.: palatal vault half-length'
+    uncertainty: +-4 mm
+  vault_c:
+    value: 9.0
+    unit: mm
+    source: 'est.: vault semi-height, lower than a mean palate because S1 notes a flat palate'
+    uncertainty: +-3 mm
+  vault_zc:
+    value: 7.0
+    unit: mm
+    source: 'est.: ellipsoid center height above the occlusal plane (apex 16 mm)'
+    uncertainty: +-2 mm
+  plate_from_t:
+    value: -0.45
+    unit: ''
+    source: 'est.: the plate starts at the right premolar region (t = -0.45); right of that is the defect'
+    uncertainty: +-0.1
+  rest_w:
+    value: 2.6
+    unit: mm
+    source: 'est.: occlusal rest, mesiodistal'
+    uncertainty: +-0.5 mm
+  rest_l:
+    value: 3.4
+    unit: mm
+    source: 'est.: occlusal rest, buccolingual'
+    uncertainty: +-0.5 mm
+  rest_t:
+    value: 1.1
+    unit: mm
+    source: 'est.: rest thickness'
+    uncertainty: +-0.2 mm
+  minor_w:
+    value: 1.8
+    unit: mm
+    source: 'est.: minor connector diameter'
+    uncertainty: +-0.3 mm
+  clasp_w0:
+    value: 1.4
+    unit: mm
+    source: 'est.: clasp arm diameter at the shoulder'
+    uncertainty: +-0.2 mm
+  clasp_w1:
+    value: 0.8
+    unit: mm
+    source: 'est.: clasp arm diameter at the tip'
+    uncertainty: +-0.2 mm
+  mesh_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: retention mesh width over the edentulous ridge and defect margin'
+    uncertainty: +-2 mm
+  mesh_bar:
+    value: 1.5
+    unit: mm
+    source: 'est.: mesh strut width'
+    uncertainty: +-0.3 mm
+  mesh_t:
+    value: 0.9
+    unit: mm
+    source: 'est.: mesh strut thickness'
+    uncertainty: +-0.2 mm
+  mesh_pitch:
+    value: 4.0
+    unit: mm
+    source: 'est.: mesh rung spacing'
+    uncertainty: +-0.5 mm
+  tutor_d:
+    value: 2.5
+    unit: mm
+    source: 'est.: metal tutor rod diameter'
+    uncertainty: +-0.5 mm
+  tutor_len:
+    value: 20.0
+    unit: mm
+    source: 'est.: tutor length behind the plate, to the soft-palate region'
+    uncertainty: +-5 mm
+  ring_r:
+    value: 7.0
+    unit: mm
+    source: 'est.: radius of the wire loop that carries the velar obturator'
+    uncertainty: +-2 mm
+  ring_d:
+    value: 1.8
+    unit: mm
+    source: 'est.: loop wire diameter'
+    uncertainty: +-0.3 mm
+plausible_features:
+- the plate on the left and mid palate, and the open right half where the defect is
+- the abutments (rests on 23, 24, 26, 27, clasps on 23 and 27)
+- the straight tutor rod and the circular wire loop standing in for the velar obturator's frame
+- the mesh saddle over the right ridge
+- coronal bars and cingulum rests are not drawn
+pins_down:
+- a CoCr SLM framework with a palatal plate, rests, clasps, a mesh saddle and a tutor to the velar obturator (S1)
+- eight remaining maxillary teeth, 11 and 21-27 (S1)
+still_guessed:
+- every framework dimension
+- the real plate outline, clasp types and rest sites
+- build orientation and supports (not stated)
+model:
+  bbox_mm:
+  - 71.194
+  - 73.112
+  - 24.399
+  volume_mm3: 2100.9
+  valid_solid: true
+  mass_g_in_original_material: 17.4
+  mass_g_in_AlSi10Mg: 5.6
+  stl_triangles: 39415
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4508
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 71.19
+      - 73.11
+      height_mm: 24.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4762
+      up_axis: z
+      footprint_dia_mm: 75.17
+      height_mm: 24.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2767
+      up_axis: z
+      footprint_dia_mm: 75.17
+      height_mm: 24.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4762
+  fine_features:
+  - 'smallest wall 0.381 mm at 0.476 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.476x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: slm-cocr-maxillary-obturator-rpd-framework-saadellaoui-2024.step
+  stl: slm-cocr-maxillary-obturator-rpd-framework-saadellaoui-2024.stl
+  render: render.png
+section_suggestion: the plate with its left rests and clasps at full size, or the whole frame at about 0.5x

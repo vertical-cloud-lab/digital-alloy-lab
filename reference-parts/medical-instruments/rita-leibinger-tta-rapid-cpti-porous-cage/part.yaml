@@ -1,0 +1,162 @@
+slug: rita-leibinger-tta-rapid-cpti-porous-cage
+part: TTA RAPID cage, size 9/16 (Rita Leibinger Medical; laser-melted porous CP titanium tibial tuberosity advancement
+  cage)
+catalog_id: rita-leibinger-tta-rapid-cpti-porous-cage
+generated_utc: '2026-12-17T22:39:39Z'
+fidelity:
+  grade: D
+  reason: 'stated (S1): the 9 mm width and 16 mm depth of size 9/16, the 2.4 mm screws, a lattice bound on four
+    sides by a rigid shell with screw ears on one side; S2 places the ears on the cranial and caudal sides. Estimated:
+    the 10 mm height, shell and ear thickness, ear count (four) and size, and the lattice cell and strut size. Two
+    of the three envelope dimensions are stated but most of the shape is not, so grade D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'LPBF (retailer: ''SLS'')'
+material: CP-Ti
+sources:
+  S1:
+    title: TTA RAPID implants (size tables and cage description)
+    org: Rita Leibinger Medical
+    date: read 2026-12-17
+    url: https://leibinger.vet/tta-rapid/tta-rapid-implants
+    license: copyrighted, cited only
+    used_for: 'size table ''width/depth in mm'' (standard cage 132-0009-16: 9/16, for 2.4 mm screws); ''a very porous
+      honeycomb titanium lattice'' ''bound on 4 sides by an anatomically shaped, rigid shell of the same material
+      with one side carrying lugs with screw holes in them''; dodecahedron cage structure'
+  S2:
+    title: TTA RAPID surgery instructions
+    org: Rita Leibinger Medical
+    date: read 2026-12-17
+    url: https://leibinger.vet/tta-rapid/surgery-instructions/
+    license: copyrighted, cited only
+    used_for: ears on the caudal (tibia) and cranial (crista tibiae) sides, bent to the bone with a bending iron;
+      2.4 mm screws, inserted from the most cranial, most proximal one, then the caudo-proximal one; cage top about
+      3 mm below the proximal tibia
+  S3:
+    title: TTA Rapid Cage listings (9/16 and 12/19, Titanium)
+    org: Covetrus North America (supplied by Veterinary Instrumentation)
+    date: '2025'
+    url: https://northamerica.covetrus.com/Product?sku=078863
+    license: copyrighted, cited only
+    used_for: commercially pure titanium powder, 'selective laser sintering' (retailer wording for the laser powder-bed
+      process); sizes 6/13, 7.5/13, 9/16, 12/19 sold
+  S4:
+    title: 3D printed titanium implants for man's best friend (reprint of a 3D Systems release)
+    org: Digital Engineering 24/7
+    date: '2015-03-11'
+    url: https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources
+    license: copyrighted, cited only
+    used_for: 'volume: ''improved mobility to over 10,000 dogs'''
+dimensions:
+  width:
+    value: 9.0
+    unit: mm
+    source: 'S1 size table (stated): width 9 mm (the advancement, cranio-caudal) for size 9/16'
+    uncertainty: exact
+    note: size 9/16, product 132-0009-16, chosen as the middle of the four sizes Covetrus sells
+  depth:
+    value: 16.0
+    unit: mm
+    source: 'S1 size table (stated): depth 16 mm (medio-lateral, across the osteotomy)'
+    uncertainty: exact
+  height:
+    value: 10.0
+    unit: mm
+    source: 'est.: proximo-distal height, not stated; about the cage''s width, as in product photos'
+    uncertainty: +-40 %
+  shell_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: the rigid shell around 4 sides (S1 states the shell, not its thickness)'
+    uncertainty: +-0.3 mm
+  cell:
+    value: 1.5
+    unit: mm
+    source: 'est.: lattice pitch; representative cubic strut cells stand in for S1''s dodecahedron cells'
+    uncertainty: +-0.5 mm
+  strut:
+    value: 0.5
+    unit: mm
+    source: 'est.: strut width, leaving 1.0 mm pores, typical of laser-melted ingrowth lattices'
+    uncertainty: +-0.2 mm
+  ear_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: ear plate thin enough to be bent with a bending iron (S2)'
+    uncertainty: +-0.3 mm
+  ear_reach:
+    value: 5.0
+    unit: mm
+    source: 'est.: ear projects past the cage face far enough for a 2.4 mm screw hole with a 1.2 mm rim'
+    uncertainty: +-1.5 mm
+  ear_w:
+    value: 4.5
+    unit: mm
+    source: 'est.: ear width around a 2.4 mm screw'
+    uncertainty: +-1 mm
+  screw_hole:
+    value: 2.5
+    unit: mm
+    source: S1/S2 (stated) 2.4 mm screws; hole 2.5 mm est.
+    uncertainty: +-0.1 mm
+plausible_features:
+- 'the lattice: a representative simple-cubic strut lattice (1.5 mm cells, 0.5 mm struts, 1.0 mm pores) standing
+  in for the maker''s dodecahedron cells, whose size is not published'
+- four ears (cranio- and caudo-proximal, cranio- and caudo-distal), 1 mm thick, on the medial face
+- a rectangular cage; the real shell is 'anatomically shaped' (its taper is not published)
+pins_down:
+- 'size 9/16: 9 mm wide (the advancement) and 16 mm deep, for 2.4 mm screws (S1)'
+- a porous lattice open on the two bone-contact faces and framed by a solid shell on the other four, with bendable
+  screw ears on the cranial and caudal sides of one face (S1, S2)
+still_guessed:
+- the height and the anatomic taper of the shell
+- the dodecahedron cell size and strut diameter
+- the number and exact position of the ears
+model:
+  bbox_mm:
+  - 19.0
+  - 17.0
+  - 10.0
+  volume_mm3: 780.3
+  valid_solid: true
+  mass_g_in_original_material: 3.5
+  mass_g_in_AlSi10Mg: 2.1
+  stl_triangles: 12536
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 19.0
+      - 17.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.5
+      up_axis: z
+      footprint_dia_mm: 22.96
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.9061
+      up_axis: z
+      footprint_dia_mm: 22.96
+      height_mm: 10.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: rita-leibinger-tta-rapid-cpti-porous-cage.step
+  stl: rita-leibinger-tta-rapid-cpti-porous-cage.stl
+  render: render.png
+section_suggestion: 'the whole cage at full size: about 19 x 16 x 10 mm with its ears, on the D25 sleeve or D40
+  plate (or a 6/13 cage for a smaller test)'

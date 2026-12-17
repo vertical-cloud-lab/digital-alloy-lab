@@ -27,7 +27,7 @@ circle, 15 mm tall. Walls under 0.40 mm are near FT-1's resolution, under 0.20 m
 | US regulatory route | Alloy: class II, 510(k)-exempt with limits; EU: MDR Annex I 10.4 cobalt justification | Mostly class I, 510(k)-exempt; ISO 10993 + reprocessing validation | No FDA premarket review of animal devices |
 | Volume (US, per year) | Millions of units [E] | Millions of instruments [E], few printed | Tens of thousands of TTA [E] |
 | Why a new alloy matters | Replace cobalt (EU CMR 1B), Ni- and Be-free, lower cost | Printable hard stainless (420, 440C class) | Faster route to market, stiffness-matched or stronger Ti |
-| Fit on FT-1 | Whole parts fit T3; copings and 3-unit bridges fit D40 | Tips, jaws fit D25; pliers, drills need T3; stems and shells are sections | Whole cages fit D25 or D40 |
+| Fit on FT-1 | Whole parts fit T3; copings and 3-unit bridges fit D40 | Tips, jaws fit D25; pliers, drills need T3; stems and shells are sections | Whole cages fit D40 (small sizes D25) |
 | Atomizer difficulty | Medium (high melting point, W and Mo) | Low (steel) to medium (high-C martensitic) | High (reactive Ti, oxygen) |
 | Biggest risk | Incumbent alloys already exempt and cheap | Instruments are cheap and machined; AM must beat milling | Small market; Ti oxygen control; dogs are not people |
 
@@ -376,10 +376,11 @@ the gap open with a cage (wedge spacer) and a plate or screws. The cage is porou
 
 ### Fit with the lab
 
-- **Plates**: cages 6 to 12 mm wide and 13 to 19 mm long, with a height of order 20 to 30 mm [E; confirm the
-  CAD/mesh] fit D25 (20.8 mm circle) in batches; the bigger sizes fit D40 (35.8 mm). The 15 mm plate height is
-  limiting if the cage's longest axis is vertical; print it lying down. D25 is the natural plate: low powder
-  quantity per build, which suits atomizer small batches.
+- **Plates**: the reconstructions come out at 19 x 17 x 10 mm
+  ([TTA RAPID 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/), ears included) and 15 x 21 x 11 mm
+  ([Fusion TTA](fusion-implants-fusion-tta-printed-titanium-cage/), a mid-range size), so a whole cage fits D40
+  (35.8 mm circle) at full size, several to a plate; the smallest sizes (6/13) should fit D25. Print lying down;
+  the low build height suits the atomizer's small powder batches.
 - **Resolution**: lattice struts in vet cages are typically 0.3 to 0.6 mm [E]; FT-1 needs struts at or above 0.4 mm,
   so a first lattice series is a test of FT-1's resolution limit.
 - **Atomizer**: titanium is the hard case: oxygen and nitrogen pickup in atomization, and in handling, raise
@@ -390,7 +391,7 @@ the gap open with a cage (wedge spacer) and a plate or screws. The cage is porou
 
 ### First twin-campaign sketch
 
-- **Print on FT-1 (D25)**: lattice coupons (cubes 10 mm, strut 0.4, 0.5, 0.6 mm, porosity 60 to 80 %), compression
+- **Print on FT-1 (D40, small coupons on D25)**: lattice coupons (cubes 10 mm, strut 0.4, 0.5, 0.6 mm, porosity 60 to 80 %), compression
   cylinders, the 9/16 cage geometry, the same in CP Ti reference and a candidate Ti alloy.
 - **Measure**: strut-size accuracy and porosity by micro-CT, compressive modulus and yield (ISO 13314), compression
   fatigue to a run-out count at a load derived from canine gait forces [E], oxygen and nitrogen content (inert
@@ -428,7 +429,7 @@ the gap open with a cage (wedge spacer) and a plate or screws. The cage is porou
 | Pull from regulation | Strong in EU (cobalt CMR 1B, MDR 10.4); US none | None (class I exempt) | None (no review); speed is the benefit |
 | Market size | Largest (millions of units [E]) | Large market, small printed share | Smallest (tens of thousands of cases [E]) |
 | Qualification burden | Medium (ISO 22674, 9693, 10993) | Medium (reprocessing, corrosion) | Low (voluntary) |
-| FT-1 plate fit | Full parts fit T3, D40 | Tips fit D25, others in T3 or sections | Whole cages fit D25, D40 |
+| FT-1 plate fit | Full parts fit T3, D40 | Tips fit D25, others in T3 or sections | Whole cages fit D40 (small sizes D25) |
 | Atomizer risk | Medium (Co, W, Mo, dust) | Low to medium | High (Ti oxygen) |
 | Builds on lab work | Ni and Ti, steel | Steel | Titanium |
 | Time to a first LOI | Medium (alloy makers are cautious) | Medium (instrument OEMs slow) | Short (small firms, academic surgeons) |

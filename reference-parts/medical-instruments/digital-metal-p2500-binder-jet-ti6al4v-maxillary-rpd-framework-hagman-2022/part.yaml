@@ -2,13 +2,14 @@ slug: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022
 part: Binder-jetted Ti-6Al-4V maxillary removable partial denture framework (Digital Metal P2500; proof-of-concept
   study)
 catalog_id: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022
-generated_utc: '2026-12-17T22:37:08Z'
+generated_utc: '2026-12-17T22:40:03Z'
 fidelity:
   grade: D
   reason: 'S1 states no dimension. It does say which teeth the framework meets (dental strap on 11-13 and 21-24,
     reciprocal arm on 16-17, an anterior palatal strap, no rests or clasps) and its masses (Ti 7.43 g), which fixes
     the metal volume near 1.7 cm3. The strap widths, thicknesses, grids and the arch are estimated on a mean-size
-    maxilla, and the strap width is tuned to that mass: D.'
+    maxilla, and the model''s mass (about 4.5 g) falls short of S1''s 7.43 g, so it is a lean version of the real
+    framework: D.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: binder jet
@@ -61,9 +62,9 @@ dimensions:
   strap_width:
     value: 18.0
     unit: mm
-    source: 'est.: dental plus anterior palatal strap width from the teeth into the palate; set so the volume reproduces
-      S1''s 7.43 g'
-    uncertainty: +-3 mm
+    source: 'est.: dental plus anterior palatal strap width from the teeth into the palate, taken wide to approach
+      S1''s 7.43 g Ti mass (the model still reaches only about 4.5 g)'
+    uncertainty: +-4 mm
   strap_t:
     value: 1.8
     unit: mm
@@ -106,13 +107,14 @@ dimensions:
     source: 'est.: minor connector diameter'
     uncertainty: +-0.3 mm
 plausible_features:
-- a single horseshoe strap (dental strap plus anterior palatal strap) from 13 to 24, 16 mm wide, 1.5 mm thick
+- a single horseshoe strap (dental strap plus anterior palatal strap) from 13 to 24, 18 mm wide, 1.8 mm thick
 - the vault curve of the strap and the grid positions over the 14-15 and 25-27 ridges
 - the minor connectors and the reciprocal arm shape and height
 - the framework has no rests or clasps, as S1 says; the real strap outline is not scaled from Fig. 1
 pins_down:
 - the framework meets teeth 11-13, 21-24 and 16-17 with straps and a reciprocal arm, no rests or clasps (S1)
-- a Ti volume near 1677 mm3 from the stated 7.43 g (the model has 956 mm3, 4.24 g at 4.43 g/cm3)
+- a Ti volume near 1677 mm3 from the stated 7.43 g (this model has 1014 mm3, 4.49 g at 4.43 g/cm3, so it is about
+  40 % light; the real framework is bulkier)
 - built by binder jetting on a Digital Metal P2500 (S1)
 still_guessed:
 - the strap outline and widths
@@ -120,14 +122,14 @@ still_guessed:
 - sintering shrinkage compensation and build orientation (not reported)
 model:
   bbox_mm:
-  - 62.362
-  - 35.795
+  - 62.358
+  - 35.635
   - 10.3
-  volume_mm3: 956.4
+  volume_mm3: 1013.6
   valid_solid: true
-  mass_g_in_original_material: 4.2
-  mass_g_in_AlSi10Mg: 2.6
-  stl_triangles: 183885
+  mass_g_in_original_material: 4.5
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 183687
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -136,20 +138,20 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 62.36
-      - 35.79
+      - 35.63
       height_mm: 10.3
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.5673
+      scale: 0.5657
       up_axis: z
-      footprint_dia_mm: 63.11
+      footprint_dia_mm: 63.29
       height_mm: 10.3
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.3335
       up_axis: y
       footprint_dia_mm: 62.37
-      height_mm: 35.79
+      height_mm: 35.63
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:
@@ -163,4 +165,4 @@ files:
   step: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022.step
   stl: digital-metal-p2500-binder-jet-ti6al4v-maxillary-rpd-framework-hagman-2022.stl
   render: render.png
-section_suggestion: the whole framework is about 55 x 35 mm and 10 mm tall, so it fits the T3 plate at full size
+section_suggestion: the whole framework is 62 x 36 x 10 mm, so it fits the T3 plate at full size

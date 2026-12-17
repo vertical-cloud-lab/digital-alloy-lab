@@ -115,7 +115,7 @@ def surface_pt(theta, z):
     return np.array([a * math.cos(theta), b * math.sin(theta), z])
 
 
-def arm_path(th0, sign, z_of_f, length, n=26):
+def arm_path(th0, sign, z_of_f, length, n=14):
     """Points on the tooth surface from angle th0 (rad), running in direction sign, with height z_of_f(f) for
     f in [0, 1]; the end angle is found so the 3D length equals `length`."""
     def pts_for(th1):
@@ -134,18 +134,17 @@ def tapered_rod(P, d0, d1):
     """Round rod along 3D points P, tapering from diameter d0 to d1: cones between points, full spheres at the
     joints and ends."""
     n = len(P)
-    solid = None
+    parts_ = []
     for i in range(n - 1):
         r0 = (d0 + (d1 - d0) * i / (n - 1)) / 2
         r1 = (d0 + (d1 - d0) * (i + 1) / (n - 1)) / 2
         a, b = cq.Vector(*P[i]), cq.Vector(*P[i + 1])
         L = (b - a).Length
-        seg = cq.Solid.makeCone(r0, r1, L, a, (b - a).normalized())
-        sph = cq.Solid.makeSphere(r0 * 1.001, a, angleDegrees1=-90, angleDegrees2=90)
-        part_ = cq.Workplane("XY").add(seg).union(cq.Workplane("XY").add(sph))
-        solid = part_ if solid is None else solid.union(part_)
-    end = cq.Solid.makeSphere(d1 / 2 * 1.001, cq.Vector(*P[-1]), angleDegrees1=-90, angleDegrees2=90)
-    return solid.union(cq.Workplane("XY").add(end))
+        parts_.append(cq.Solid.makeCone(r0, r1, L, a, (b - a).normalized()))
+        parts_.append(cq.Solid.makeSphere(r0 * 1.001, a, angleDegrees1=-90, angleDegrees2=90))
+    parts_.append(cq.Solid.makeSphere(d1 / 2 * 1.001, cq.Vector(*P[-1]), angleDegrees1=-90, angleDegrees2=90))
+    fused = parts_[0].fuse(*parts_[1:]).clean()
+    return cq.Workplane("XY").add(fused)
 
 
 # buccal retentive arm: from the shoulder above the survey line, around the buccal surface (-y), descending so the

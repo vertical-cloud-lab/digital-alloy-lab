@@ -60,20 +60,26 @@ p, s = v("cell"), v("strut")
 g = p - s  # pore width
 import math  # noqa: E402
 
-nx, ny, nz = int(math.ceil(W / p)) + 1, int(math.ceil(Dp / p)) + 1, int(math.ceil(H / p)) + 1
-xs = [(i - (nx - 1) / 2) * p for i in range(nx)]
-ys = [Dp / 2 + (j - (ny - 1) / 2) * p for j in range(ny)]
-zs = [(k - (nz - 1) / 2) * p for k in range(nz)]
-ch = []
-for y in ys:  # channels along x (open cranial and caudal faces)
-    for z in zs:
-        ch.append(cq.Solid.makeBox(W + 4, g, g, cq.Vector(-W / 2 - 2, y - g / 2, z - g / 2)))
-for x in xs:  # channels along y and z stay inside the shell
-    for z in zs:
-        ch.append(cq.Solid.makeBox(g, Dp - 2 * t, g, cq.Vector(x - g / 2, t, z - g / 2)))
-    for y in ys:
-        ch.append(cq.Solid.makeBox(g, g, H - 2 * t, cq.Vector(x - g / 2, y - g / 2, -(H - 2 * t) / 2)))
-lattice = core.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(ch)))
+
+def centers(n):
+    return [(i - (n - 1) / 2) * p for i in range(n)]
+
+
+xs = centers(int(W // p))
+ys = [Dp / 2 + y for y in centers(int((Dp - 2 * t) // p))]
+zs = centers(int((H - 2 * t) // p))
+
+
+def cut_all(c, boxes):  # one compound cut per channel direction (fast; per-box cuts are not)
+    return c.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(boxes)))
+
+
+lattice = cut_all(core, [cq.Solid.makeBox(W + 2, g, g, cq.Vector(-W / 2 - 1, y - g / 2, z - g / 2))
+                         for y in ys for z in zs])
+lattice = cut_all(lattice, [cq.Solid.makeBox(g, Dp, g, cq.Vector(x - g / 2, -1, z - g / 2))
+                            for x in xs for z in zs])
+lattice = cut_all(lattice, [cq.Solid.makeBox(g, g, H, cq.Vector(x - g / 2, y - g / 2, -H / 2))
+                            for x in xs for y in ys])
 body = shell.union(lattice)
 # four ears on the medial face: cranial and caudal, proximal and distal (S2 orders the screws cranio-proximal first,
 # then caudo-proximal); each a bendable tab with a screw hole

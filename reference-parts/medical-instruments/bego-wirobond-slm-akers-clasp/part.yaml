@@ -1,0 +1,223 @@
+slug: bego-wirobond-slm-akers-clasp
+part: SLM CoCr Akers clasp with occlusal rest and holding bar, lower first molar (BEGO Wirobond C+, Concept Laser
+  M2 cusing; in-vitro retention and fit study)
+catalog_id: bego-wirobond-slm-akers-clasp
+generated_utc: '2026-12-17T22:40:16Z'
+fidelity:
+  grade: B
+  reason: 'the clasp''s own numbers are stated in S1''s Methods: the half-round tip 0.8 mm thick and 1.6 mm wide,
+    the 15 mm arm (tooth 46), the 0.5 mm undercut engaged by the tip third, the occlusal rest seat (1.5 mm deep,
+    1/3 of the buccolingual and 1/4 of the mesiodistal width) and the 3 x 25 mm holding bar parallel to the insertion
+    path. The abutment is S1''s standard 3Shape molar, not dimensioned: it is drawn as a mean lower first molar
+    (S2) whose surface is the clasp''s inner surface. Estimated: the 2.4 mm shoulder (the taper), the arm''s height
+    profile, the proximal plate, the lingual arm''s course and the tooth''s contour between the tabulated widths.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: Retentive force and fitness accuracy of cobalt-chrome alloy clasps for removable partial denture fabricated
+      with SLM technique (J Prosthodont Res 66(3):459-465)
+    org: Zhang M, Gan N, Qian H, Jiao T
+    date: '2022'
+    url: https://doi.org/10.2186/jpr.JPR_D_21_00017
+    license: copyrighted, cited only (free to read on J-STAGE)
+    used_for: 'Methods 2.1-2.2: standard lower first premolar and first molar from the 3Shape library with a type
+      I survey line and 0.25 or 0.5 mm undercut; occlusal rest seat 1.5 mm deep, 1/3 of the molar''s buccolingual
+      and 1/4 of its mesiodistal dimension; guide planes on the proximal and lingual surfaces; teeth on a 10 mm
+      cube; Akers clasp with the buccal third of the retentive arm in the undercut; clasp tip 0.8 mm thick and 1.6
+      mm wide, semicircular section; arm 15 mm on tooth 46 (11 mm on 44); holding bar 3 mm x 25 mm parallel to the
+      insertion path on the occlusal rest; Wirobond C+, M2 cusing Multilaser, 160 W, 800 mm/s, 30 um layers, built
+      perpendicular to the holding bar. Fig. 2a STL of the SLM clasp'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (mean crown sizes
+      of the permanent mandibular teeth)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2
+    license: copyrighted, cited only
+    used_for: 'mean mandibular first molar crown: 11.0 mm mesiodistal (9.0 at the cervix), 10.5 mm buccolingual
+      (9.0 at the cervix), 7.5 mm tall (also in _lib/dental.py MAND_TEETH)'
+dimensions:
+  tooth_md:
+    value: 11.0
+    unit: mm
+    source: 'S2 table (mean): mandibular first molar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  tooth_bl:
+    value: 10.5
+    unit: mm
+    source: 'S2 table (mean): mandibular first molar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  tooth_md_cervix:
+    value: 9.0
+    unit: mm
+    source: 'S2 table (mean): mesiodistal at the cervix'
+    uncertainty: +-0.5 mm
+  tooth_bl_cervix:
+    value: 9.0
+    unit: mm
+    source: 'S2 table (mean): buccolingual at the cervix'
+    uncertainty: +-0.5 mm
+  tooth_h:
+    value: 7.0
+    unit: mm
+    source: 'S2 table (mean) 7.5 mm crown, less 0.5 mm: the occlusal surface is drawn flat at mid-cusp height (est.)'
+    uncertainty: +-0.5 mm
+  hoc_z:
+    value: 2.4
+    unit: mm
+    source: 'est.: height of contour in the cervical third, as on a lower molar''s buccal surface'
+    uncertainty: +-0.7 mm
+  guide_plane_cut:
+    value: 0.4
+    unit: mm
+    source: 'est.: the mesial guide plane takes 0.4 mm off the proximal contour (S1 states guide planes but not
+      their size)'
+    uncertainty: +-0.2 mm
+  tip_w:
+    value: 1.6
+    unit: mm
+    source: 'S1 2.2 (stated): clasp tip 1.6 mm wide, semicircular section'
+    uncertainty: +-0.05 mm
+  tip_t:
+    value: 0.8
+    unit: mm
+    source: 'S1 2.2 (stated): clasp tip 0.8 mm thick (= half the width: a half-round)'
+    uncertainty: +-0.05 mm
+  shoulder_w:
+    value: 2.4
+    unit: mm
+    source: 'est.: the arm tapers to the tip from 1.5 times its width at the shoulder, a usual cast clasp proportion
+      (S1 gives only the tip)'
+    uncertainty: +-0.4 mm
+  arm_len:
+    value: 15.0
+    unit: mm
+    source: 'S1 2.2 (stated): clasp arm 15 mm on tooth 46 (11 mm on tooth 44)'
+    uncertainty: +-0.5 mm
+  undercut:
+    value: 0.5
+    unit: mm
+    source: 'S1 2.1-2.2 (stated): the tip third engages a 0.5 mm undercut (0.25 mm in the other group)'
+    uncertainty: exact
+  arm_start_deg:
+    value: 200.0
+    unit: deg
+    source: 'est.: the buccal arm leaves the clasp body at the mesiobuccal line angle'
+    uncertainty: +-10 deg
+  shoulder_z:
+    value: 4.2
+    unit: mm
+    source: 'est.: the shoulder sits above the survey line, at the junction of the occlusal and middle thirds'
+    uncertainty: +-0.7 mm
+  lingual_z:
+    value: 3.2
+    unit: mm
+    source: 'est.: the reciprocal (lingual) arm runs just above the survey line on the lingual guide plane; drawn
+      with the same length and taper as the buccal arm'
+    uncertainty: +-0.7 mm
+  rest_depth:
+    value: 1.5
+    unit: mm
+    source: 'S1 2.1 (stated): occlusal rest seat 1.5 mm deep'
+    uncertainty: +-0.1 mm
+  rest_bl_frac:
+    value: 0.3333333333333333
+    unit: ratio
+    source: 'S1 2.1 (stated): rest seat 1/3 of the molar''s buccolingual width'
+    uncertainty: exact
+  rest_md_frac:
+    value: 0.25
+    unit: ratio
+    source: 'S1 2.1 (stated): rest seat 1/4 of the molar''s mesiodistal length'
+    uncertainty: exact
+  plate_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: proximal (guide) plate 1.0 mm thick'
+    uncertainty: +-0.3 mm
+  plate_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: proximal plate 4 mm wide buccolingually'
+    uncertainty: +-1 mm
+  plate_bottom_z:
+    value: 1.5
+    unit: mm
+    source: 'est.: the proximal plate ends 1.5 mm above the cervical line'
+    uncertainty: +-0.5 mm
+  bar_dia:
+    value: 3.0
+    unit: mm
+    source: 'S1 2.2 (stated): holding bar 3 mm in diameter'
+    uncertainty: exact
+  bar_len:
+    value: 25.0
+    unit: mm
+    source: 'S1 2.2 (stated): holding bar 25 mm long, parallel to the insertion path'
+    uncertainty: exact
+plausible_features:
+- the tooth contour (ruled loft of ellipses through the S2 widths, flat occlusal surface)
+- 'the buccal arm''s course: from the mesiobuccal line angle at 4.2 mm, down a cosine to the 0.5 mm undercut'
+- the lingual reciprocal arm at constant height with the buccal arm's length and taper
+- the proximal plate (1.0 x 4 mm) on a flat mesial guide plane
+- the rest drawn as a rounded block filling its seat
+pins_down:
+- 'the arm: 15 mm long, half-round, ending 0.8 mm thick and 1.6 mm wide in a 0.5 mm undercut (S1)'
+- 'the rest seat: 1.5 mm deep, 3.5 x 2.75 mm on an 11 x 10.5 mm molar (S1 ratios on the S2 tooth)'
+- the 3 mm x 25 mm holding bar standing on the rest, parallel to the insertion path (S1)
+- 'the build: M2 cusing Multilaser, 30 um layers, built perpendicular to the holding bar (S1)'
+still_guessed:
+- the 3Shape library tooth's real contour and size
+- the shoulder dimensions (taper)
+- whether S1's lingual arm matches the buccal one (S1 describes only the retentive arm)
+- the guide plate's size
+model:
+  bbox_mm:
+  - 12.602
+  - 12.376
+  - 32.134
+  volume_mm3: 269.1
+  valid_solid: true
+  mass_g_in_original_material: 2.2
+  mass_g_in_AlSi10Mg: 0.7
+  stl_triangles: 38296
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8888
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 12.6
+      - 32.13
+      height_mm: 12.38
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.111
+      up_axis: x
+      footprint_dia_mm: 32.22
+      height_mm: 12.6
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6455
+      up_axis: x
+      footprint_dia_mm: 32.22
+      height_mm: 12.6
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: bego-wirobond-slm-akers-clasp.step
+  stl: bego-wirobond-slm-akers-clasp.stl
+  render: render.png
+section_suggestion: the clasp with a shortened holding bar (about 13 x 12 x 10 mm) at full size on the D25 sleeve,
+  or the whole specimen lying on the D40 plate
