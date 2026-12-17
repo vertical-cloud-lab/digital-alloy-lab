@@ -394,6 +394,8 @@ in the boom's slot: 2 × 20 kN/mm × (18 mm)².
 | **as drawn after #409: plate, the boom's end tied to the wall (two M6: yaw held), drop tie, 1/4 in. disc** | 5 / 4 | 33.5, 42.1, 46.9, 66.3 | reel |
 | as drawn before #409: two brackets, one #10 wood screw each, the reel on a 3 mm disc | 5 / 4 | 2.3, 2.4, 12.3, 18.5 | boom |
 | the same, the tie without yaw (one M6) | 8 / 6 | 16.1, 41.8, 46.0, 60.8 | boom |
+| **the reel moved to the wall (#494): the mast as drawn after #409 without it** | 8 / 6 | 53.8, 68.2, 78.0, 117.1 | drop |
+| **the reel on its own on the wall (#494): the 1/4 in. disc on four 1/4-20 at a 200 mm square, the wall rigid** | 8 / 6 | 293.7, 454.0, 454.1, 513.7 | reel |
 
 (`ft_mast.py tables`.)
 <!-- /mast-table -->
@@ -420,8 +422,13 @@ in the boom's slot: 2 × 20 kN/mm × (18 mm)².
 - Modes 3 and 4 (47.1 and 67.2 Hz) are in the 46–72 Hz band.
 
 The consequence is small. The mast carries the process fiber to the collimator, not the beam, and the fiber from the
-reel to the head is slack and compliant. A reel ringing at 34 Hz shakes the fiber's jacket, not the spot. Not done:
-damping the reel (a sorbothane pad under the disc) or moving the reel to the wall.
+reel to the head is slack and compliant. A reel ringing at 34 Hz shakes the fiber's jacket, not the spot.
+
+**The reel moved to the wall (#494, [`../../install/bench-stiffness.md`](../../install/bench-stiffness.md) §3).** Without
+the reel the mast's first mode is the drop at 53.8 Hz, out of the fans' and pump's band. Its first two modes (53.8 and
+68.2 Hz) sit in the 46–72 Hz band, as 47.1 and 67.2 Hz did with the reel. The reel on its own on the wall (two
+Unistrut channels, four 1/4-20 at a 200 mm square) is at 294 Hz. Damping the reel in place (a sorbothane pad) wasn't
+modeled: a modal model has no damping.
 
 ## 5. Stability: tip, push, sliding, earthquake and the cylinder rules
 
