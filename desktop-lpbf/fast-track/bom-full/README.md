@@ -72,43 +72,43 @@ Every estimated line says how it was counted in `count_basis`. Of the 183 empty 
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 558 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 562 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
-| boltdepot.com | 174 | 88 |
-| automationdirect.com | 126 | 0 |
-| mscdirect.com | 83 | 0 |
-| speedymetals.com | 39 | 0 |
-| digikey.com | 29 | 0 |
-| 8020.net | 17 | 0 |
-| thorlabs.com | 11 | 0 |
+| boltdepot.com | 174 | 174 |
+| automationdirect.com | 126 | 98 |
+| mscdirect.com | 83 | 83 |
+| speedymetals.com | 43 | 25 |
+| digikey.com | 29 | 13 |
+| 8020.net | 17 | 15 |
+| thorlabs.com | 11 | 10 |
 | zoro.com | 9 | 0 |
-| idealvac.com | 8 | 0 |
-| brennaninc.com | 7 | 0 |
-|  | 6 | 0 |
+| idealvac.com | 8 | 8 |
+| brennaninc.com | 7 | 7 |
+| (refused: not on the allowed list) | 6 | 0 |
 | idec.com | 6 | 0 |
 | swagelok.com | 5 | 0 |
-| uline.com | 5 | 0 |
-| trcelectronics.com | 4 | 0 |
-| machinevisiondirect.com | 3 | 0 |
-| solutionsdirectonline.com | 3 | 0 |
-| pishop.us | 2 | 0 |
+| uline.com | 5 | 5 |
+| trcelectronics.com | 4 | 3 |
+| machinevisiondirect.com | 3 | 1 |
+| solutionsdirectonline.com | 3 | 1 |
+| pishop.us | 2 | 2 |
 | grainger.com | 2 | 0 |
 | mcmaster.com | 1 | 0 |
-| safetyemporium.com | 1 | 0 |
+| safetyemporium.com | 1 | 1 |
 | kele.com | 1 | 0 |
 | albanycountyfasteners.com | 1 | 0 |
 | picotech.com | 1 | 0 |
-| tameson.com | 1 | 0 |
+| tameson.com | 1 | 1 |
 | mouser.com | 1 | 0 |
 | onlinemetals.com | 1 | 0 |
 | galco.com | 1 | 0 |
 | homedepot.com | 1 | 0 |
 | omega.com | 1 | 0 |
-| gemssensors.com | 1 | 0 |
-| cleatech.com | 1 | 0 |
-| bambulab.com | 1 | 0 |
+| gemssensors.com | 1 | 1 |
+| cleatech.com | 1 | 1 |
+| bambulab.com | 1 | 1 |
 | airgas.com | 1 | 0 |
 | teyuchiller.com | 1 | 0 |
 | wolfautomation.com | 1 | 0 |

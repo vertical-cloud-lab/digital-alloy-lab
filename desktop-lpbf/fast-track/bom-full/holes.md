@@ -2,6 +2,8 @@
 
 Two checks. The geometric one (`holes.py`) reads the assembled FT-1 model: every cylindrical hole against every screw, pin and rivet on the same axis. The semantic one (`lines/<area>-holes.csv`, one per area) reads fab/parts.py's hole tables, hole group by hole group, against the BOM's fastener lines.
 
+The empty holes in our made parts below are the same 183 that PR 477's every-step video found; [`gaps.md`](gaps.md) resolves them one by one ([`holes-resolved.csv`](holes-resolved.csv)): which take a screw the BOM counts, which take another part or gas, and which are open design questions.
+
 ## Geometric check, FT-1 model
 
 - Holes found: 1090. Fastened: 275. Filled by another part (a heater, a thermocouple, a tube, a rod): 215. Empty: 600, of which 183 are in our made parts and the rest in bought parts (spare mounting holes in stages, the scan head, valves and brackets, which is normal).

@@ -135,6 +135,9 @@ def main() -> None:
              "Two checks. The geometric one (`holes.py`) reads the assembled FT-1 model: every cylindrical hole "
              "against every screw, pin and rivet on the same axis. The semantic one (`lines/<area>-holes.csv`, one "
              "per area) reads fab/parts.py's hole tables, hole group by hole group, against the BOM's fastener lines.", "",
+             "The empty holes in our made parts below are the same 183 that PR 477's every-step video found; "
+             "[`gaps.md`](gaps.md) resolves them one by one ([`holes-resolved.csv`](holes-resolved.csv)): which take a "
+             "screw the BOM counts, which take another part or gas, and which are open design questions.", "",
              "## Geometric check, FT-1 model", ""]
     if hs:
         parts += [f"- Holes found: {hs['holes']}. Fastened: {hs['holes_fastened']}. Filled by another part (a heater, a "
@@ -210,7 +213,8 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
     rstat = defaultdict(lambda: [0, 0])
     for r in reads:
         rstat[r["vendor"]][0] += 1
-        rstat[r["vendor"]][1] += r["status"].startswith("ok") and any(r.get(k) for k in ("each_usd", "pack_usd", "bulk_usd"))
+        rstat[r["vendor"]][1] += r["status"] == "ok" and (any(r.get(k) for k in ("each_usd", "pack_usd", "bulk_usd"))
+                                                          or "$" in (r.get("price_lines") or ""))
     blocked = sorted({r["vendor"] for r in reads if r["status"].startswith("blocked")})
     o1 = f1["outside"]
     os_ = json.loads((OUT / "orders-summary.json").read_text()) if (OUT / "orders-summary.json").exists() else {}
@@ -339,7 +343,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         "|---|---|---|",
     ]
     for v, (n, ok) in sorted(rstat.items(), key=lambda x: -x[1][0]):
-        L_.append(f"| {v} | {n} | {ok} |")
+        L_.append(f"| {v or '(refused: not on the allowed list)'} | {n} | {ok} |")
     L_ += [
         "",
         f"- **Blocked:** {', '.join(blocked) if blocked else 'none'} answered the rig with a block page or a bot check. "
