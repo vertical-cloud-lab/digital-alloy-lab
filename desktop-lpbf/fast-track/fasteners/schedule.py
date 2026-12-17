@@ -48,7 +48,7 @@ ROOT = HERE.parents[2]
 OUT = HERE / "out"
 V4 = FT / "video" / "v4"
 CH3 = FT / "video" / "every-step" / "ch3"
-BOM_REF = "dba6d2eff7906b689075d4c25c2409721f7d846e"   # origin/claude/full-bom-ft1-20261216 (PR 473), 2026-12-17 03:28 UTC
+BOM_REF = "910ca490620a6079f34c9cb803c6d8c7b9f911c8"   # origin/claude/full-bom-ft1-20261216 (PR 473), 2026-12-17 04:26 UTC
 BOMF = "desktop-lpbf/fast-track/bom-full"
 STAGES = ("S1", "S2", "FT-0", "FT-1")
 LATER = ("FT-1T3", "FT-1V")
@@ -484,7 +484,7 @@ J("E4-KNEE-M8", "Scan-head frame (E4)", "the 30-2565 front knee braces to the po
 # ---- S1: #409's bench fixtures (B2, B3, B4, B8, B10) and the stand (B9, C6b)
 J("B2-M12", "Front-post foot plates (B2)", "each 5/8 in. foot plate up into its front post's M12 end tap",
   "M12 x 35 flat head, 18-8 (ISO 10642)", "-", "the 45-4545's M12 end tap", 2, "ET-M12-FH", "8 mm hex key",
-  bom="B0012", beats=["3.0018", "3.0020", "3.0044"],
+  bom="B0009", beats=["3.0018", "3.0020", "3.0044"],
   new=[N("S1-041", 2, "Front-post foot plates (B2): M12 x 35 flat heads up into the posts' end taps",
          "#409: the 5/8 in. plates replace the L feet of S1-031 to S1-041")])
 J("B2-BRK-POST", "Front-post foot plates (B2)", "2 x 30-4302 a plate: the post legs", "M6 x 16 button head, 18-8",
@@ -495,7 +495,7 @@ J("B2-BRK-PLATE", "Front-post foot plates (B2)", "the same brackets' plate legs"
   new=[N("S1-041", 4, "Foot-plate brackets (B2): M6 x 12 button heads into the plates' taps")])
 J("B2-BOLT", "Front-post foot plates (B2)", "the plates through the maple top", "M8 x 80 hex bolt, class 8.8, zinc",
   "M8 fender washer 8.4 x 24 x 2 under the top", "M8 nylon-insert lock nut", 8, "MP-M8-HEX", "13 mm socket and wrench",
-  bom="B0011 B0020 B0008", beats=["3.0043", "3.0044"],
+  bom="B0013 B0019 B0008", beats=["3.0043", "3.0044"],
   new=[N("S1-180", 8, "Foot-plate through-bolts (B2): 8 x M8 x 80 through the maple, fender washers and lock nuts "
          "under the top", "#409: in place of the L feet's #10 wood screws (S1-181, S1-182)")])
 J("B3-TNUT", "Base-frame hold-downs (B3)", "T-nuts in the base rails' bottom slots", "-", "-",
@@ -511,18 +511,18 @@ J("B3", "Base-frame hold-downs (B3)", "the base rails down to the maple top", "M
        "slot and bottoms on its core; an x 55 passes through the T-nut and stops 0.2 mm short of the core on a "
        "1.6 mm washer. So the 30 mm washer must be 1.6 mm or thicker, and if the maple measures under 44.5 mm, add a "
        "second washer. The 18 mm washer first listed lets only 1.3 kN into the wood (1.3 N·m); the 30 mm one (PR 473 "
-       "line B0382's part) carries 4 kN")
+       "line B0412's part) carries 4 kN")
 J("B8", "Laser chocks (B4, B8)", "threaded inserts in the maple for the chocks", "-", "-",
   "E-Z Lok 400-4 (1/4-20, 8) and 400-3 (#10-24, 4), brass", 12, "EZ-INSERT", "E-Z Lok driver or a bolt and jam nut",
-  bom="B0005 B0006", beats=["3.0047"],
+  bom="B0006 B0005", beats=["3.0047"],
   new=[N("S1-180", 12, "Chock inserts (B8): 12 x E-Z Lok knife inserts into the maple at the chocks' marks",
          "marked from the chock layout (ef_fixture.laser_chocks) before the laser goes on the bench")])
 J("B4-1/4", "Laser chocks (B4, B8)", "the 4 big chocks (2 x 2 x 1/4 in. 6061 angle)",
-  "1/4-20 x 3/4 in. button head, 18-8", "-", "the 400-4 inserts", 8, "IN-1/4-BH", "5/32 in. hex key", bom="B0009",
+  "1/4-20 x 3/4 in. button head, 18-8", "-", "the 400-4 inserts", 8, "IN-1/4-BH", "5/32 in. hex key", bom="B0012",
   beats=["3.0047"], new=[N("S1-183", 8, "Laser chocks (B4): 4 x 2 x 2 x 1/4 in. angles, 2 mm off the chassis, "
                                          "1/4-20 x 3/4 button heads into the inserts")])
 J("B4-10", "Laser chocks (B4, B8)", "the 2 small chocks (1 x 1 x 1/8 in. 6061 angle)",
-  "#10-24 x 5/8 in. button head, 18-8", "-", "the 400-3 inserts", 4, "IN-10-BH", "1/8 in. hex key", bom="B0013",
+  "#10-24 x 5/8 in. button head, 18-8", "-", "the 400-3 inserts", 4, "IN-10-BH", "1/8 in. hex key", bom="B0011",
   beats=["3.0047"], new=[N("S1-183", 4, "Laser chocks (B4): 2 x 1 x 1 x 1/8 in. angles, #10-24 x 5/8 button heads")])
 J("B10", "Base-frame knee braces (B10)", "8 x 30-2565 at the base frame's support posts, two a post",
   "M8 x 16 socket head (30-2565 kit)", "the kit's washers", "80/20 13025 slide-in T-nuts (the kit's)", 16,
@@ -535,7 +535,7 @@ J("B9-FH", "Cabinet stand base plates (B9)", "each 1/2 in. plate up into its pos
   new=[N("S1-198", 4, "Stand base plates (B9): M8 x 25 flat heads up into the uprights' and legs' end taps")])
 J("B9-TNUT", "Cabinet stand base plates (B9)", "7 x 30-4302 and 4 x 30-4336: the post legs",
   "M6 x 12 button head, 18-8", "-", "80/20 13117 in the posts", 15, "TS-M6-BH", "4 mm hex key",
-  bom="B0015 B0017 B0003 B0318", beats=["3.0049", "3.0050"],
+  bom="B0015 B0017 B0003 B0351", beats=["3.0049", "3.0050"],
   new=[N("S1-198", 15, "Stand base plates (B9): the brackets' post legs, M6 x 12 button heads into 13117 T-nuts")])
 J("B9-TAP", "Cabinet stand base plates (B9)", "the same brackets' plate legs", "M6 x 12 button head, 18-8", "-",
   "M6 taps in the 1/2 in. plates (not yet on B9's drawing: 4 + 4 + 4 + 3)", 15, "AL-M6-BH", "4 mm hex key",
@@ -544,7 +544,7 @@ J("B9-TAP", "Cabinet stand base plates (B9)", "the same brackets' plate legs", "
   note="FLAG (PR 473): B9's plate drawing lacks these 15 M6 taps")
 J("B9-BOLT", "Cabinet stand base plates (B9)", "the 4 plates through the maple top", "M8 x 80 hex bolt, class 8.8",
   "M8 fender washer 8.4 x 24 x 2", "M8 nylon-insert lock nut", 12, "MP-M8-HEX", "13 mm socket and wrench",
-  bom="B0011 B0020 B0008", beats=["3.0051"],
+  bom="B0013 B0019 B0008", beats=["3.0051"],
   new=[N("S1-198", 12, "Stand base plates (B9): 12 x M8 x 80 through the maple, fender washers and lock nuts")])
 J("C6-TIE", "Cabinet stand (C6)", "the 2 tie bars to the uprights, 4 x 30-4302", "M6 x 12 button head, 18-8", "-",
   "80/20 13117", 8, "TS-M6-BH", "4 mm hex key", bom="B0015 B0017 B0003", beats=["3.0050"],
@@ -555,20 +555,20 @@ J("C6B-BRK", "Cabinet table (C6b)", "legs, cross-bar, rails and stub: 8 x 30-430
   note="PR 473 estimates the table's 8 brackets; the model draws none")
 J("C6B-CAB", "Cabinet table (C6b)", "the cabinet's bottom to the table's cross-bar", "M6 x 12 socket head, 18-8",
   "M6 fender washer, 30 mm OD, inside the cabinet", "80/20 13117 in the cross-bar's top slot", 2, "TS-M6-SH",
-  "5 mm hex key", bom="B0374 B0382 B0017", beats=["3.0053"],
+  "5 mm hex key", bom="B0404 B0412 B0017", beats=["3.0053"],
   new=[N("S1-219", 2, "Cabinet to the table's cross-bar (C6b): 2 x M6 x 12 from inside on 30 mm fender washers")])
 J("C6-FEET", "Cabinet stand (C6)", "the cabinet's 4 keyhole feet to the uprights' front slots",
   "M6 x 12 button head, 18-8", "M6 fender washer 6 x 18", "80/20 13117", 4, "TS-M6-BH", "4 mm hex key",
   bom="B0015 B0021 B0017", beats=["3.0053"],
   new=[N("S1-219", 4, "Cabinet's keyhole feet (C6): M6 x 12 button heads on fender washers into 13117 T-nuts")])
 J("C6-RAIL", "Control cabinet (C6)", "DIN rails A-D to the back panel", "M6 x 12 pan head, 18-8", "DIN 125 M6",
-  "M6 holes tapped in the steel back panel", 22, "SP-M6-PAN", "#3 Phillips driver", bom="B0373 B0384",
+  "M6 holes tapped in the steel back panel", 22, "SP-M6-PAN", "#3 Phillips driver", bom="B0403 B0414",
   note="chapter 4's back panel: torque only, no step added")
 J("C6-DUCT", "Control cabinet (C6)", "wiring duct to the back panel", "M4 x 8 pan head, 18-8", "DIN 125 M4",
-  "M4 holes tapped in the back panel", 16, "SP-M4-PAN", "#2 Phillips driver", bom="B0372 B0383",
+  "M4 holes tapped in the back panel", 16, "SP-M4-PAN", "#2 Phillips driver", bom="B0402 B0413",
   note="chapter 4's back panel: torque only")
 J("C6-PSU", "Control cabinet (H2b)", "the HRP-600-24 hung on its side M4 holes", "M4 x 6 pan head, 18-8", "-",
-  "the supply's M4 holes (3 mm of thread)", 4, "PSU-M4-PAN", "#2 Phillips driver", bom="B0371",
+  "the supply's M4 holes (3 mm of thread)", 4, "PSU-M4-PAN", "#2 Phillips driver", bom="B0401",
   note="chapter 4: torque only")
 
 # ---- S1: fiber supports (L12) and the mast's base (B5)
@@ -588,7 +588,7 @@ J("L12-DROP", "Fiber supports (L12)", "the drop's top: an M6 into its 30-7059 en
   note="parts.csv L12 names an M6 SHCS here; its length is an estimate and PR 473 has no line of its own for it")
 J("B5-BOLT", "Fiber mast base (B5)", "the mast's plate through the maple", "M8 x 80 hex bolt, class 8.8",
   "M8 fender washer 8.4 x 24 x 2", "M8 nylon-insert lock nut", 4, "MP-M8-HEX", "13 mm socket and wrench",
-  bom="B0011 B0020 B0008", beats=["3.0054"], note="chapter 5's (the mast's base and wall tie): torque only")
+  bom="B0013 B0019 B0008", beats=["3.0054"], note="chapter 5's (the mast's base and wall tie): torque only")
 J("B5-FH", "Fiber mast base (B5)", "the plate up into the mast's M8 end tap", "M8 x 25 flat head, 18-8", "-",
   "the 30-3030's end tap", 1, "ET-M8-FH", "5 mm hex key", bom="B0016", beats=["3.0054"])
 J("B5-BRK", "Fiber mast base (B5)", "2 x 30-4302 on the plate and L12's 2 mast-foot brackets",
@@ -606,14 +606,14 @@ J("ANCHOR", "Wall and floor anchors (B5, B6, B7)", "Titen HD screw anchors in co
   "TH-3/8-ANCHOR", "9/16 in. socket", bom="B0001 B0234", note="chapter 5: torque only")
 J("B7", "Bench anchoring (B7)", "the bench's clips to its legs", "3/8-16 x 3-1/2 in. hex cap screw, grade 5",
   "3/8 in. SAE washers (4 as a spacer, 1 under the nut)", "3/8-16 nylon-insert lock nut", 4, "B7-3/8",
-  "9/16 in. wrenches", bom="B0010 B0007 B0019", note="chapter 5: not set here")
+  "9/16 in. wrenches", bom="B0010 B0007 B0020", note="chapter 5: not set here")
 
 # ---- S1: the scan head's support (MK-09), the photodiode branch (MON4, MK-22) and the collimator (MK-22b)
 J("MK09-FAR-M5", "Scan-head support (MK-09)", "the far-side plate's 2 angle brackets (MK-09c) to the plate",
   "M5 x 10 socket head, 18-8", "-", "MK-09f's M5 taps (holes B)", 4, "AL-M5-SH", "4 mm hex key", bom="B0035",
   beats=["3.0057"], new=[N("S1-279", 4, "Far-side brackets (MK-09c) to the far-side plate: M5 x 10 into its taps")])
 J("MK09-FAR-M6", "Scan-head support (MK-09)", "the far-side plate's brackets to the cross-beams' face slots",
-  "M6 x 12 socket head, 18-8", "-", "80/20 13117 drop-in", 2, "TS-M6-SH", "5 mm hex key", bom="B0374 B0017",
+  "M6 x 12 socket head, 18-8", "-", "80/20 13117 drop-in", 2, "TS-M6-SH", "5 mm hex key", bom="B0404 B0017",
   beats=["3.0057"], new=[N("S1-279", 2, "Far-side brackets to the cross-beams: M6 x 12 into 13117 T-nuts")])
 J("MK09D-A", "Scan-head support (MK-09)", "the top flange (MK-09d) to both cross-beams' top slots",
   "M6 x 20 socket head, 18-8", "-", "80/20 13117 drop-in", 4, "TS-M6-SH", "5 mm hex key", bom="B0037 B0017",
@@ -626,7 +626,7 @@ J("MK09A-C", "Scan-head support (MK-09)", "the flange plate into the gussets (MK
   beats=["3.0064"], new=[N("S1-300", 4, "Flange plate into the gussets: 4 x M5 x 20 flat heads, flush")])
 J("MK09A-A", "Scan-head support (MK-09)", "the hurrySCAN's entrance face to the flange plate",
   "M6 x 12 socket head, 18-8", "-", "the head's M6 taps (pattern estimated)", 4, "VN-M6-SH", "5 mm hex key",
-  bom="B0374", beats=["3.0063"],
+  bom="B0404", beats=["3.0063"],
   new=[N("S1-303", 4, "The hurrySCAN to the flange plate (MK-09a): 4 x M6 x 12 into the head's entrance face")],
   note="the pattern is estimated (SCANLAB's drawing gives M6 screws and 6 h6 pins): check it on the head first")
 J("MK09D-BC", "Scan-head support (MK-09)", "the top flange down into the flange plate's top edge (4) and the "
@@ -636,7 +636,7 @@ J("MK09D-BC", "Scan-head support (MK-09)", "the top flange down into the flange 
   note="length: MK-09d's table says M5 x 25 (holes B) and x 20 (C); PR 473 orders x 16. Either gives 6 mm or more "
        "of thread, so the torque is the same; the length is PR 473's to settle against the taps' depth")
 J("MK09-FLANGE-M6", "Scan-head support (MK-09)", "the flange plate's brackets to the cross-beams' face slots",
-  "M6 x 12 socket head, 18-8", "-", "80/20 13117 drop-in", 2, "TS-M6-SH", "5 mm hex key", bom="B0374 B0017",
+  "M6 x 12 socket head, 18-8", "-", "80/20 13117 drop-in", 2, "TS-M6-SH", "5 mm hex key", bom="B0404 B0017",
   beats=["3.0063"], new=[N("S1-312", 2, "Flange-plate brackets to the cross-beams: M6 x 12 into 13117 T-nuts")])
 J("MK09F-A", "Scan-head support (MK-09)", "the far-side plate to the hurrySCAN's far face",
   "M5 x 12 socket head, 18-8", "-", "the head's far face (no holes known there)", 4, "VN-M5-SH", "4 mm hex key",
@@ -645,7 +645,7 @@ J("MK09F-A", "Scan-head support (MK-09)", "the far-side plate to the hurrySCAN's
   note="FLAG (fab MK-09f A): no holes are known on the head's far face; tap the housing or use its cover screws")
 J("MK22-STANDOFF", "Photodiode branch (MON4, MK-22a)", "MK-22a on 4 standoffs off the mirror block's back face",
   "M4 x 10 socket head, 316 (into the standoffs); the standoffs' M4 male ends into the block", "-",
-  "4 x round M4 male-female standoffs, 17 mm, 18-8", 4, "AL-M4-SH", "3 mm hex key", bom="B0458 B0466",
+  "4 x round M4 male-female standoffs, 17 mm, 18-8", 4, "AL-M4-SH", "3 mm hex key", bom="B0488 B0496",
   holes=[28, 29, 30, 31], beats=["3.0058"],
   new=[N("S1-282", 4, "MK-22a onto its 4 standoffs: M4 x 10 through the counterbores (the standoffs by hand first)")],
   note="the block's 4 M4 holes are estimated from photos (fab MK-22a B): check before fitting")
@@ -675,11 +675,11 @@ J("MK22-ST1XY", "Photodiode branch (MON4)", "the ST1XY-S's back plate onto the r
   "3/32 in. hex key", beats=["3.0059"],
   new=[N("S1-284", 4, "ST1XY-S onto the rods: 4 x 4-40 x 1/4 socket heads through its back plate's #4 holes")])
 J("MK22B-FLANGE", "Collimator adapter (MK-22b)", "MK-22b's flange to the hurrySCAN input plate",
-  "M4 x 12 socket head, 18-8", "-", "the input plate's M4 taps", 4, "AL-M4-SH", "3 mm hex key", bom="B0192",
+  "M4 x 12 socket head, 18-8", "-", "the input plate's M4 taps", 4, "AL-M4-SH", "3 mm hex key", bom="B0191",
   holes=[33], beats=["3.0061"], new=[N("S1-287", 4, "MK-22b to the input plate: 4 x M4 x 12")])
 J("MK22B-CLAMP", "Collimator adapter (MK-22b)", "the slit sleeve's clamp on the collimator",
   "M4 x 12 socket head, 18-8", "-", "MK-22b's own M4 tap across the slit (B)", 1, "AL-M4-SLIT", "3 mm hex key",
-  bom="B0192", holes=[34], beats=["3.0061"],
+  bom="B0191", holes=[34], beats=["3.0061"],
   new=[N("S1-288", 1, "Collimator clamp: the M4 x 12 across MK-22b's slit, just until the collimator can't turn")])
 J("MK18-STAND", "Guide-laser target stand (MK-18)", "the stand into the deck's gland taps",
   "M5 x 20 socket head, 18-8", "M5 flat washer, 18-8", "MK-01's M5 gland taps", 4, "AL-M5-SH", "4 mm hex key",
@@ -730,7 +730,7 @@ J("HOLDER", "Cover-slide holder (MK-02d, MK-02e)", "the holder hung under the in
        "after the window stack's screws, and MK-02c (S2-022) no longer waits on the holder")
 J("BANJO", "Beam dump water (L9)", "Parker 34982-8-4 banjos on the dump's M8 ports",
   "M8 x 1.25 x 20 banjo bolt (Stafford)", "the banjo's sealing washers, a 3 mm spacer ring", "the dump's M8 port",
-  2, "MS-M8-BANJO", "13 mm crowfoot on a torque wrench", bom="B0317", beats=["3.0111"], stage="S2",
+  2, "MS-M8-BANJO", "13 mm crowfoot on a torque wrench", bom="B0350", beats=["3.0111"], stage="S2",
   proc=[(r"^Dump banjos", None, None)], fix=[(None, dict(tool="13 mm wrench; a 13 mm crowfoot on TW-1 for the "
                                                             "torque", count=1))],
   note="access (v4 check, Edison fix 13): the bolts' axis runs through the box wall, so a socket can't go on; a "
@@ -740,7 +740,7 @@ J("STUD", "Deck clamp cups (MK-01)", "the deck's clamp cups on the box floor's c
   "Saginaw 3/8-16 collar stud", "the cup", "3/8-16 hex nut, 18-8", 2, "ST-3/8-NUT", "9/16 in. socket",
   bom="B0177", stage="S2", proc=[(r"^Stud nuts", None, None)])
 J("MK31", "Beam dump stand (MK-31)", "the dump up onto its stand", "M6 x 30 flat head, 18-8", "-",
-  "the dump's M6 tap (about 2 mm of thread)", 1, "VN-M6-FH-SHORT", "4 mm hex key", bom="B0312", holes=[48],
+  "the dump's M6 tap (about 2 mm of thread)", 1, "VN-M6-FH-SHORT", "4 mm hex key", bom="B0330", holes=[48],
   stage="S2", new=[N("S2-045", 1, "Dump to its stand (MK-31): the M6 x 30 flat head up into the dump")])
 J("BEAMTUBE-LATCH", "Beam tube (MK-10)", "the split tube's draw latches", "M3 x 6 button head, 18-8", "-",
   "the tube wall's M3 taps (3.2 mm wall)", 8, "AL-M3-BH", "2 mm hex key", bom="B0081 B0046", stage="S2",
@@ -754,12 +754,12 @@ J("D4NS-COLLAR", "Safety (S5)", "the lens collar's D4NS switch", "M4 x 35 socket
   "MK-10c/d's M4 holes", 2, "OM-D4NS", "3 mm hex key", bom="B0097", stage="S2", note="torque only")
 J("LID-SWITCH", "Safety (S5)", "the lid switch (D4NS) through the box wall", "M4 x 40 socket head, 18-8",
   "M4 washers", "M4 nylon-insert lock nut inside", 2, "OM-D4NS", "3 mm hex key and 7 mm wrench",
-  bom="B0408 B0094 B0383", stage="S2", note="torque only")
+  bom="B0438 B0094 B0413", stage="S2", note="torque only")
 J("KEYS", "Safety (S5)", "the D4DS-K1 keys onto their brackets (the drawn key and the beam tube's)",
   "M4 x 12 socket head, 18-8", "-", "M4 nylon-insert lock nuts", 4, "OM-D4DS-KEY", "3 mm hex key and 7 mm wrench",
-  bom="B0192 B0094", stage="S2", note="torque only: v4 has no step for them")
+  bom="B0191 B0094", stage="S2", note="torque only: v4 has no step for them")
 J("KEY-BRACKET", "Safety (S5)", "the drawn key's bracket to the door", "M4 x 12 socket head, 18-8", "M4 washer",
-  "M4 nylon-insert lock nut inside", 2, "SH-M4-NUT", "3 mm hex key and 7 mm wrench", bom="B0192 B0094", stage="S2",
+  "M4 nylon-insert lock nut inside", 2, "SH-M4-NUT", "3 mm hex key and 7 mm wrench", bom="B0191 B0094", stage="S2",
   note="torque only")
 J("IDEC-RINGS", "Safety (S1, S2)", "IDEC HW and XW panel units in their holes: key switch, RESET, lamp, E-stop",
   "the unit's locking ring", "its gasket", "-", 4, "IDEC-RING", "IDEC MW9Z-T1 ring wrench", stage="S2",
@@ -769,7 +769,7 @@ J("IDEC-FB", "Safety (S2)", "the FB3W interlock station's cover", "its 4 captive
 
 # ---- FT-0: the Ø40 cassette, gland, nozzle and collector, light and camera ports
 J("MK03-STANDOFF", "Ø40 cassette (MK-03)", "the well block on 4 Macor standoffs, up through the deck",
-  "M3 x 35 socket head, 316", "-", "MK-03's M3 taps (C)", 4, "CE-M3-SH", "2.5 mm hex key", bom="B0184",
+  "M3 x 35 socket head, 316", "-", "MK-03's M3 taps (C)", 4, "CE-M3-SH", "2.5 mm hex key", bom="B0183",
   holes=[1], beats=["3.0129"], stage="FT-0",
   new=[N("FT-0-028", 4, "Well block on its standoffs: 4 x M3 x 35 up through the deck and the Macor")],
   note="hole group 1 is MK-03's 11 M3 taps: C (4) here, D (2) MK11A, E (2) MK11B, F (3) SLEEVE25")
@@ -782,13 +782,13 @@ J("MK11B", "Exhaust collector (MK-11b)", "the collector to the well block", "M3 
   "MK-03's M3 taps (E)", 2, "AL-M3-SH-HOT", "2.5 mm hex key", bom="B0293", stage="FT-0",
   new=[N("FT-0-058", 2, "Exhaust collector (MK-11b) to the block: 2 x M3 x 16")])
 J("DOG40", "Ø40 cassette (MK-04)", "the heater plate on the piston rod", "M3 x 12 dog-point set screw, 18-8 "
-  "(x 8 on PR 473's line B0190: too short)", "-", "MK-04's M3 tap (D) into MK-06's dimple", 1, "SS-M3-DOG",
-  "1.5 mm hex key", bom="B0190", holes=[3, 5], stage="FT-0",
+  "(PR 473 lists x 8: too short)", "-", "MK-04's M3 tap (D) into MK-06's dimple", 1, "SS-M3-DOG",
+  "1.5 mm hex key", bom="B0189", holes=[3, 5], stage="FT-0",
   new=[N("FT-0-030", 1, "Heater plate on the rod: the M3 x 12 dog-point set screw into the rod's dimple")],
   note="FLAG (PR 473): MK-04's 9 mm thread stops about 4.5 mm short of the rod, so an M3 x 8 can't reach; x 12 as "
        "on MK-25 (E)")
 J("SUB40", "Ø40 cassette (MK-05)", "the substrate disc onto the heater plate", "M2 x 8 flat head, 316 (ISO 10642)",
-  "-", "MK-04's M2 taps (C)", 3, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0189", holes=[2, 4], beats=["3.0131"],
+  "-", "MK-04's M2 taps (C)", 3, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0188", holes=[2, 4], beats=["3.0131"],
   stage="FT-0", new=[N("FT-0-033", 3, "Substrate disc onto the plate: 3 x M2 x 8 flat heads, cold; don't re-torque hot")],
   note="the disc's torque is this run's; its fitting order and the flatness check are the written-procedures run's. "
        "No dowels on the Ø40 (only the T3 plate, MK-25, has them)")
@@ -796,7 +796,7 @@ J("TC", "Beds (MK-24, MK-25, MK-29)", "thermocouple holes", "-", "-", "a 1/16 in
   holes=[37, 39, 45], stage="FT-0")
 J("MK17B", "FT-0 lead terminal bracket (MK-17b)", "the bracket onto the rod gland plate (MK-07)",
   "M3 x 6 socket head, 316", "-", "MK-07's M3 taps (B), 4 mm of thread", 2, "AL-M3-SH-SHORT", "2.5 mm hex key",
-  bom="B0183", holes=[6], beats=["3.0137"], stage="FT-0",
+  bom="B0182", holes=[6], beats=["3.0137"], stage="FT-0",
   new=[N("FT-0-040", 2, "Lead terminal bracket (MK-17b) to the gland plate: 2 x M3 x 6 into MK-07's taps")],
   note="order fix: v4 places the bracket (FT-0-040) before the gland plate it screws to; it moves after the plate's "
        "install (FT-0-048). FT-1 has no MK-17b: the taps stay empty there")
@@ -805,7 +805,7 @@ J("GLAND", "Rod gland plate (MK-07)", "the gland plate up into the deck", "M5 x 
   proc=[(r"^Gland screws M5", None, None)])
 J("LIGHTPORT", "Light ports (MK-21, MON2 and MON3)", "each port block to the box wall, O-ring face seal",
   "M3 x 10 socket head, 316", "M3 flat washer inside", "M3 nylon-insert lock nut inside", 8, "SH-M3-NUT",
-  "2.5 mm hex key and 5.5 mm wrench", bom="B0457 B0431 B0467", holes=[24, 25, 26, 27], beats=["3.0146"],
+  "2.5 mm hex key and 5.5 mm wrench", bom="B0487 B0461 B0497", holes=[24, 25, 26, 27], beats=["3.0146"],
   stage="FT-0", new=[N("FT-0-065", 4, "Light port block (MON2) to the box wall: 4 x M3 x 10, washers and lock nuts "
                                       "inside"),
                      N("FT-0-066", 4, "Light port block (MON3) to the box wall: 4 x M3 x 10, washers and lock nuts "
@@ -818,12 +818,12 @@ J("LED", "Raking lights (MON2, MON3)", "each MCWHL7 LED onto its SM1T2 coupler i
   note="order fix: v4 places each LED (FT-0-067, FT-0-073) before the coupler it threads onto (FT-0-069, FT-0-074); "
        "each LED moves after its coupler")
 J("CAMPORT", "Camera port (MK-19)", "the port block to the door", "M3 x 10 socket head, 316", "M3 flat washer",
-  "M3 nylon-insert lock nut", 4, "SH-M3-NUT", "2.5 mm hex key and 5.5 mm wrench", bom="B0457 B0431 B0467",
+  "M3 nylon-insert lock nut", 4, "SH-M3-NUT", "2.5 mm hex key and 5.5 mm wrench", bom="B0487 B0461 B0497",
   holes=[16, 17], beats=["3.0150"], stage="FT-0",
   new=[N("FT-0-076", 4, "Camera port block (MK-19b) to the door: 4 x M3 x 10, washers and lock nuts inside")],
   note="the door's 4 holes are drilled by hand (PR 473)")
 J("CAMPOST", "Camera mount (MK-20)", "the TR post's bottom tap to MK-20a's", "M6 x 10 cup-point set screw, 18-8",
-  "-", "both M6 taps", 1, "SS-M6-CUP", "3 mm hex key", bom="B0454", holes=[19, 22], stage="FT-0")
+  "-", "both M6 taps", 1, "SS-M6-CUP", "3 mm hex key", bom="B0485", holes=[19, 22], stage="FT-0")
 J("CAMPOST-THOR", "Camera mount (MK-20)", "the SWC/M clamp's post bores, the arm's AP25E6M", "Thorlabs' own", "-",
   "-", 0, "OP-THORLABS", "Thorlabs' key", holes=[18, 20, 21, 23], stage="FT-0")
 J("GAS-HOSE", "Argon supply (G)", "welding-gas hose ends", "5/8-18 and 9/16-18 hose nuts", "-",
@@ -843,26 +843,26 @@ J("MK15-RISER", "Piston module (MK-15)", "the riser (MK-15b) on the bracket plat
   bom="B0194", holes=[9, 10, 11], stage="FT-1",
   new=[N("FT-1-030", 4, "Riser (MK-15b) on the bracket plate: 4 x M5 x 12 up through the plate's counterbores")])
 J("VSR-BASE", "Piston module (MK-15)", "the X-VSR20A's base down into the riser", "M6 x 30 socket head, 316", "-",
-  "MK-15b's M6 taps (B), 10 mm of thread", 4, "AL-M6-SH", "5 mm hex key", bom="B0187", holes=[12],
+  "MK-15b's M6 taps (B), 10 mm of thread", 4, "AL-M6-SH", "5 mm hex key", bom="B0186", holes=[12],
   beats=["3.0167"], stage="FT-1",
   new=[N("FT-1-032", 4, "X-VSR20A onto the riser: 4 x M6 x 30 through its base on Zaber's 50 mm square")])
 J("VSR-BLOCK", "Piston module (MK-15)", "the rod-end block (MK-15c) onto the X-VSR20A's platform",
   "M6 x 40 socket head, 316 (MK-15c's table says x 35)", "-", "the platform's M6 grid (7 mm thick in the model)", 4,
-  "VN-M6-SH", "5 mm hex key", bom="B0188", holes=[13, 14], beats=["3.0168"], stage="FT-1",
+  "VN-M6-SH", "5 mm hex key", bom="B0187", holes=[13, 14], beats=["3.0168"], stage="FT-1",
   new=[N("FT-1-035", 4, "Rod-end block onto the platform: 4 x M6 x 40 through its counterbores")],
   note="M6 x 35 vs x 40 settled: x 40. The 40 mm block less its counterbore leaves 33.4 under the head, so an x 35 "
        "engages 1.6 mm; an x 40 engages 6.6 mm of the platform's 7 (model), its tip 0.4 mm inside. Check the "
        "platform's thickness on the stage before fitting: if it's thinner than 6.6, the tip reaches the carriage")
 J("ROD-CLAMP", "Piston module (MK-15)", "the rod-end block's clamp across its slit", "M4 x 35 socket head, 316", "-",
-  "the far half's hand-tapped M4 (7 mm)", 1, "AL-M4-CLAMP", "3 mm hex key", bom="B0185", stage="FT-1",
+  "the far half's hand-tapped M4 (7 mm)", 1, "AL-M4-CLAMP", "3 mm hex key", bom="B0184", stage="FT-1",
   proc=[(r"^Rod clamp screw M4", None, None)])
 J("AE-TAB", "Piston module (MON5)", "the AE hold-down's tab on the block's AE face", "M3 x 6 socket head, 316", "-",
-  "MK-15c's M3 tap (C)", 1, "AL-M3-SH-SHORT", "2.5 mm hex key", bom="B0183", holes=[15], stage="FT-1",
+  "MK-15c's M3 tap (C)", 1, "AL-M3-SH-SHORT", "2.5 mm hex key", bom="B0182", holes=[15], stage="FT-1",
   new=[N("FT-1-038", 1, "AE hold-down's tab: the M3 x 6 into MK-15c's tap")])
 J("AE-THUMB", "Piston module (MON5)", "the nylon thumb screw on the AE sensor", "M4 nylon thumb screw, about 12 mm",
-  "-", "an M4 nylon nut in the tab", 1, "PL-M4-THUMB", "fingers", bom="B0455 B0430", stage="FT-1")
+  "-", "an M4 nylon nut in the tab", 1, "PL-M4-THUMB", "fingers", bom="B0484 B0460", stage="FT-1")
 J("LSM-DECK", "Recoater (M1d)", "the X-LSM150B's base down onto the deck", "M3 x 8 socket head, 316", "-",
-  "MK-01's M3 taps (D), 5 mm of thread", 8, "ZB-M3-SH", "2.5 mm hex key", bom="B0456", beats=["3.0172"],
+  "MK-01's M3 taps (D), 5 mm of thread", 8, "ZB-M3-SH", "2.5 mm hex key", bom="B0486", beats=["3.0172"],
   stage="FT-1", new=[N("FT-1-043", 8, "Recoater stage to the deck: 8 x M3 x 8 through its base slots")])
 J("RIVET", "Hopper (MK-08)", "the hopper's two bent walls", "3/32 in. blind rivet, 304", "-", "-", 4, "RV-3/32",
   "hand riveter", bom="B0229", beats=["3.0174"], stage="FT-1", proc=[(r"^Hopper rivets", None, None)],
@@ -873,12 +873,12 @@ J("CORD", "Hopper (MK-08)", "the cord clamp through the hopper wall", "M2 x 3 bu
   proc=[(r"^Cord-clamp screws", None, None)])
 J("ARM", "Hopper (MK-08)", "the hopper's end wall to the arm (2, from inside) and the arm to the bracket (1)",
   "M3 x 6 button head, 316 (2); M3 x 10 socket head, 316 (1)", "-", "the arm's M3 taps", 3, "AL-M3-BH",
-  "2 mm hex key (2.5 mm for the x 10)", bom="B0231 B0457", stage="FT-1", proc=[(r"^Arm screws", None, None)])
+  "2 mm hex key (2.5 mm for the x 10)", bom="B0231 B0487", stage="FT-1", proc=[(r"^Arm screws", None, None)])
 J("CARRIAGE", "Recoater (M3)", "the carriage bracket to the X-LSM carriage", "M3 x 6 socket head, 316", "-",
-  "the carriage's M3 threads (4 mm)", 4, "ZB-M3-SH", "2.5 mm hex key", bom="B0183", stage="FT-1",
+  "the carriage's M3 threads (4 mm)", 4, "ZB-M3-SH", "2.5 mm hex key", bom="B0182", stage="FT-1",
   proc=[(r"^Bracket screws to the carriage", None, None)])
 J("SHIELD", "Stage shield (MK-12)", "the shield's foot to the deck", "M3 x 8 socket head, 316", "-",
-  "MK-01's M3 taps (E), 7 mm of thread", 3, "AL-M3-SH", "2.5 mm hex key", bom="B0456", holes=[8],
+  "MK-01's M3 taps (E), 7 mm of thread", 3, "AL-M3-SH", "2.5 mm hex key", bom="B0486", holes=[8],
   beats=["3.0181"], stage="FT-1", new=[N("FT-1-060", 3, "Stage shield to the deck: 3 x M3 x 8")])
 J("FAN", "Box fan (E7)", "guard, fan and bracket plate", "M4 x 35 socket head, 18-8", "-",
   "M4 nylon-insert lock nut", 4, "PL-M4-FAN", "3 mm hex key and 7 mm wrench", bom="B0097 B0094", beats=["3.0183"],
@@ -890,12 +890,12 @@ J("FAN-WALL", "Box fan (E7)", "the bracket's two feet to the box's back wall, 2 
   note="PROPOSED (estimate): the CAD draws no wall holes (FEA 3 assumes two screws a foot). Closed-end rivet nuts keep "
        "the purge box sealed; through-bolts would need seals inside")
 J("SLEEVE25", "Ø25 bed (MK-29a)", "the Ø25 sleeve's flange up into the well block", "M3 x 8 socket head, 316", "-",
-  "MK-03's M3 taps (F), 5 mm of thread", 3, "AL-M3-SH-HOT", "2.5 mm hex key", bom="B0456", holes=[47],
+  "MK-03's M3 taps (F), 5 mm of thread", 3, "AL-M3-SH-HOT", "2.5 mm hex key", bom="B0486", holes=[47],
   stage="FT-1", note="Ø25 bed only")
 J("SUB25", "Ø25 bed (MK-29b)", "the Ø25 substrate disc onto its heater plate", "M2 x 8 flat head, 316", "-",
-  "MK-29c's M2 taps (C)", 2, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0189", holes=[43, 46], stage="FT-1")
+  "MK-29c's M2 taps (C)", 2, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0188", holes=[43, 46], stage="FT-1")
 J("DOG25", "Ø25 bed (MK-29c)", "the Ø25 heater plate on its rod", "M3 x 12 dog-point set screw, 18-8", "-",
-  "MK-29c's M3 tap (D)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0190", holes=[44], stage="FT-1",
+  "MK-29c's M3 tap (D)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0189", holes=[44], stage="FT-1",
   note="MK-29c's D is 'as MK-04', so the same x 12 (see DOG40)")
 
 # ---- FT-1T3 (the 112 x 51 bed), the gas panel, the beam path's clamp and stand: torque only
@@ -903,19 +903,19 @@ J("T3-NOZ", "T3 nozzle and collector (MK-27)", "the PEEK plates (MK-27b, MK-27d)
   "M2 x 16 (4) and M2 x 6 (2) socket heads, 18-8", "-", "MK-24's M2 taps (E, F); MK-27a's M2 taps (E)", 6,
   "AL-M2-SH-PEEK", "1.5 mm hex key", bom="B0291 B0292", holes=[35], stage="FT-1T3")
 J("T3-STANDOFF", "T3 well block (MK-24)", "the block on its Macor standoffs", "M3 x 35 socket head, 316", "-",
-  "MK-24's M3 taps (D)", 4, "CE-M3-SH", "2.5 mm hex key", bom="B0184", holes=[36], stage="FT-1T3")
+  "MK-24's M3 taps (D)", 4, "CE-M3-SH", "2.5 mm hex key", bom="B0183", holes=[36], stage="FT-1T3")
 J("T3-DOG", "T3 heater plate (MK-25)", "the plate on its rod", "M3 x 12 dog-point set screw, 316", "-",
-  "MK-25's M3 tap (E)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0182", holes=[38], stage="FT-1T3")
+  "MK-25's M3 tap (E)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0192", holes=[38], stage="FT-1T3")
 J("T3-SUB", "T3 substrate (MK-25, MK-26)", "the substrate onto the T3 heater plate",
   "M3 x 25 socket head, 316, partly threaded", "-", "MK-26's M3 taps (A)", 4, "AL-M3-SH-HOT", "2.5 mm hex key",
   bom="B0193", stage="FT-1T3", proc=[(r"^Substrate screws, M3 x 25", None, None)],
   fix=[(None, dict(type="M3 x 25 socket head (ISO 4762), 316, partly threaded"))])
 J("T3-CARRIAGE", "T3 recoater (MK-28)", "the T3 carriage bracket to the X-LSM carriage", "M3 x 6 socket head, 316",
-  "-", "the carriage's M3 threads", 4, "ZB-M3-SH", "2.5 mm hex key", bom="B0183", stage="FT-1T3")
+  "-", "the carriage's M3 threads", 4, "ZB-M3-SH", "2.5 mm hex key", bom="B0182", stage="FT-1T3")
 J("GAS-HOLES", "T3 nozzle and collector (MK-27)", "baffle, distributor and feed holes", "-", "-", "gas", 0,
   "NO-SCREW", "-", holes=[40, 41, 42], stage="FT-1T3")
 J("G-BRK", "Gas panel (G)", "the valve brackets and the H3 lead clamp", "M4 x 8 socket head, 18-8", "-",
-  "the panel's and standoff's M4 taps", 9, "AL-M4-SH", "3 mm hex key", bom="B0191 B0139", stage="FT-1",
+  "the panel's and standoff's M4 taps", 9, "AL-M4-SH", "3 mm hex key", bom="B0190 B0139", stage="FT-1",
   note="chapter 4: torque only")
 J("G-M5", "Gas panel (G)", "the panel's feet, the OX-6 stand, the V blocks", "M5 x 12 socket head, 18-8", "-",
   "M5 taps in 6.35 mm plate", 10, "AL-M5-SH", "4 mm hex key", bom="B0258", stage="FT-1", note="chapter 4")
@@ -926,7 +926,7 @@ J("G-RMC", "Gas panel (G1b)", "the RMC-104 flowmeter on the panel's face", "its 
 J("G-FEET", "Gas panel (G10)", "the panel's two feet into the maple", "#10 x 3/4 in. pan head wood screw, 18-8", "-",
   "maple", 4, "WS-10", "#2 Phillips driver", bom="B0257", stage="FT-1", note="chapter 4")
 J("H3-STANDOFF", "Well-block leads (H3)", "the lead clamp's standoff up from the deck", "M4 x 12 socket head, 18-8",
-  "-", "an M4 x 35 female-female standoff", 1, "AL-M4-SH", "3 mm hex key", bom="B0192 B0203", stage="FT-0",
+  "-", "an M4 x 35 female-female standoff", 1, "AL-M4-SH", "3 mm hex key", bom="B0191 B0203", stage="FT-0",
   note="torque only")
 
 # ---- FT-1V (the vacuum cube): torque only, so no v4 step is left at 'snug'

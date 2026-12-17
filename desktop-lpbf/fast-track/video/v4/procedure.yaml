@@ -10746,7 +10746,7 @@ steps:
   device: Ø40 cassette (MK-04)
   tool: 1.5 mm hex key
   fasteners:
-    type: 'M3 x 12 dog-point set screw, 18-8 (x 8 on PR 473''s line B0190: too short)'
+    type: 'M3 x 12 dog-point set screw, 18-8 (PR 473 lists x 8: too short)'
     count: 1
     tool: 1.5 mm hex key
     torque: '0.5 N·m (estimate: fasteners/torques.csv SS-M3-DOG)'
