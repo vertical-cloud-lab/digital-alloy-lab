@@ -6,6 +6,9 @@
 > enters until the hazard analysis and the permit are done". **The DHA is EHS's,** done or led by a qualified person
 > (*source*: NFPA 652 as secondary sources summarize it; see §1). This page is what the lab knows and proposes, laid
 > out the way a DHA asks, so EHS can start from it. Questions EHS-D1 to EHS-D6 in [`questions-ehs-lso.md`](questions-ehs-lso.md).
+> Brought in line with the $35,000 plan's `now` set (`budget-35k/README.md`), 2026-12-17: an argon-flushed glove bag in
+> place of the glovebox, the atomizer's powder storage in place of S21's cabinet, the lab's Nilfisk vacuum only once it
+> passes its checks, and no exhaust percent-O₂ transmitter (G6) yet.
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
 *gap* (not settled anywhere yet).
@@ -57,15 +60,15 @@ fire marshal enforces (question EHS-D2).
 
 | # | Place | What, and how much | In air or inert | Ignition sources near it | Controls (existing or proposed) | Procedure |
 |---:|---|---|---|---|---|---|
-| 1 | Powder cabinet (parts.csv S21) | sealed lots and recovered lots, in steel cans | air, sealed | none | closed, labeled steel cans, away from water, acids and oxidizers | [P-01](01-receiving.md) §6.2, [P-07f](07f-powder-reuse.md) §4 |
-| 2 | Vacuum oven | one build's powder plus about 10 g (*estimate*) while it dries | vacuum, then argon | the oven's heater, at about 200 °C (*source*: beat 7.0006) | backfilled with argon, cooled before it meets air | [P-07a](07a-hopper-fill.md) §3 |
-| 3 | Glovebox (parts.csv P1) | weighing, sieving, depowdering a lifted disc, passivating fines | argon | static from sieving and pouring | bonded sieve stack and cans; closed sieve stack | P-07a, [P-07e](07e-depowder.md), P-07f, [P-07h](07h-fines-waste.md) |
+| 1 | The atomizer's powder storage in CB 154 (S21's own cabinet isn't bought: `budget-35k/README.md` cut 17) | sealed lots and recovered lots, in steel cans (S21's 1 gal cans, bom-full B0500) | air, sealed | none | closed, labeled steel cans, away from water, acids and oxidizers; the storage itself is cabinets and glass jars, not a double-wall sealed cabinet (*source*: `pareto/byu-built/inventory.csv`), and whether it has room for FT-1's cans is a *gap* (question EHS-R2) | [P-01](01-receiving.md) §6.2, [P-07f](07f-powder-reuse.md) §2 step 7 and §4 |
+| 2 | Vacuum oven (none bought: the atomizer's or the ME Project Support Center's, P-07a §1) | one build's powder plus about 10 g (*estimate*) while it dries | vacuum, then argon | the oven's heater, at about 200 °C (*source*: beat 7.0006) | backfilled with argon, cooled before it meets air | [P-07a](07a-hopper-fill.md) §3 |
+| 3 | The glove bag (Sigma-Aldrich AtmosBag Z530212, `budget-35k/adds.csv` A01; the glovebox, P1, is `later`, cut 5) | weighing, sieving, depowdering a lifted disc, passivating fines, opening the HEPA housing | argon, after three fill-and-flatten purges (*estimate*); nothing reads its O₂ (*gap*) | static from sieving and pouring; the bag's polyethylene film, which isn't static-dissipative (*source*: `pareto/safety/options.csv`, SAF-GLOVEBAG) | bonded sieve stack, cans and housing, the cables led out of the bag (*gap*: through the closure); closed sieve stack; whether a plain bag will do is question EHS-H2 | P-07a, [P-07e](07e-depowder.md), P-07f, [P-07h](07h-fines-waste.md), [P-08a](08a-hepa-change.md) |
 | 4 | Transfer cans | one build's powder | air outside, argon inside | static when pouring | bonded to the machine when filled or emptied | P-07a |
 | 5 | FT-1's hopper and bed | the build's powder (*gap*: the hopper's capacity is the hopper thread's) | argon in a build (below 1000 ppm O₂); air with the lid open, cold, for the fill and depowdering | in a build: the laser (the intended heat source), the plate at 200 °C, the vibrator and stage motors; with the lid open: motors idle, plate under 60 °C (*estimate*) | the closed, inert box; vent only below 60 °C; bronze tools; the lid opens only at SAFE TO OPEN | [P-06a](06a-operating-sop.md), P-07a, P-07e |
 | 6 | The overflow and the calibration cup | the excess of each layer | as row 5 | as row 5 | emptied after every build | [P-07c](07c-cup-overflow-refill.md) |
 | 7 | The box's walls, window ring and cover slide | condensate: grams or less a build (*estimate*: P-07h) | argon in a build; slow air in the vent | the plate while hot | the vent lets air in slowly through the inlet filter below 60 °C (control README §1.1); damp wipe-down after each build | P-07e |
 | 8 | The exhaust line and the HEPA (G4) | condensate gathering over builds (*gap*: never weighed) | argon in a build; between builds, open to the box and, past the check valve, to the building exhaust | none in normal use | the check valve; the change procedure | [P-08a](08a-hepa-change.md), §6 below |
-| 9 | CB 154 itself | fugitive dust from open handling | air | the room's equipment; the atomizer's | damp wipes; a vacuum listed for Class II Group E only (question EHS-P5); no compressed air | P-07e, [P-07b](07b-spill-response.md) |
+| 9 | CB 154 itself | fugitive dust from open handling | air | the room's equipment; the atomizer's | damp wipes; no vacuum until the lab's Nilfisk CFM 118EXP (S20) passes both its checks, a nameplate showing Class II Div 1 Group E and Nilfisk's acceptance of AlSi10Mg in writing (`budget-35k/README.md` cut 3; question EHS-P5); no compressed air | P-07e, [P-07b](07b-spill-response.md) |
 | 10 | Waste store | fines in oil, swept powder, wipes, used elements | air, sealed | none | closed, labeled steel cans in the place EHS names | P-07h |
 | 11 | The shop: the bead blaster and the saw | a skimmed disc's 6061 dust; coupon chips | air | the shop's | only depowdered, cleaned discs and parts leave the lab, so no loose powder reaches a shop machine (*estimate*) | [P-07d](07d-substrate-disc.md), [P-07g](07g-coupon-removal.md) |
 
@@ -78,8 +81,8 @@ one count for the room).
 
 22.15 has the DHA set the maximum powder kept in the AM area (*source*: §1). The lab's proposal, for EHS to set
 (question EHS-P6) (*estimate*):
-- **at FT-1, outside the cabinet,** at most one build's powder plus the recovered lot in its closed can;
-- **in the cabinet,** what EHS sets for the room, counted with the atomizer's;
+- **at FT-1, outside the powder storage,** at most one build's powder plus the recovered lot in its closed can;
+- **in the atomizer's powder storage,** what EHS sets for the room, counted with the atomizer's;
 - **waste** collected when a can is half full or monthly ([P-07h](07h-fines-waste.md) §4).
 
 ## 5. Ignition sources
@@ -88,10 +91,10 @@ one count for the room).
 |---|---|---|---|
 | The laser | inside the box only | Class 1 enclosure; the chain; argon below 1000 ppm O₂ before any layer; stray-beam thermostats (README §3.7) | – |
 | Hot surfaces | the plate and block (200 °C, latching limit at 240 °C); the vacuum oven | argon while hot; the lid opens below 60 °C (*estimate*) | – |
-| Electrical equipment in the box | the stage motors, the vibrator, the heater cartridges, thermocouples | inert while running; idle and cold when the lid is open with powder in the box | whether the box's inside, the open box or the glovebox area is a classified location, and what that asks of the equipment (question EHS-D3) |
-| Static | pouring, sieving, the vibrator, brushing, bags and gloves, people | bonding (S17), conductive cans and tools (S18), no synthetic outer layers (`safety.md` §7.3) | personnel grounding (question EHS-P3) |
+| Electrical equipment in the box | the stage motors, the vibrator, the heater cartridges, thermocouples | inert while running; idle and cold when the lid is open with powder in the box | whether the box's inside, the open box or the place the glove bag is used is a classified location, and what that asks of the equipment (question EHS-D3) |
+| Static | pouring, sieving, the vibrator, brushing, bags and gloves, the glove bag's polyethylene film, people | bonding (S17), conductive cans and tools (S18), no synthetic outer layers (`safety.md` §7.3); in the glove bag the bonds are the only static control ([P-07a](07a-hopper-fill.md) §4) | personnel grounding (question EHS-P3); whether a plain bag will do (question EHS-H2) |
 | Friction and impact sparks | steel on steel | bronze scoop and spatula (S18) | – |
-| Air on fresh condensate | the vent; the HEPA change | slow vent below 60 °C; [P-08a](08a-hepa-change.md) | how far the vent passivates the HEPA (*gap*) |
+| Air on fresh condensate | the vent; the HEPA change | slow vent below 60 °C (a timed air purge until G6 is fitted: [P-06a](06a-operating-sop.md) §7 step 3, `budget-35k/README.md` cut 20); [P-08a](08a-hepa-change.md) | how far the vent passivates the HEPA (*gap*); how long the timed purge runs (question EHS-O4) |
 | Water on aluminum | a chiller leak; cleaning; a wrong extinguisher | no water on powder or fines; Class D or sand only; damp wipes, never wet (P-07e) | – |
 | Hot work, grinding in the room | other work in CB 154 | no hot work with powder open (*estimate*) | whether laser melting in a closed machine needs a hot-work permit (`day0/safety-equipment.md` §5, EHS question 8) |
 
@@ -102,7 +105,8 @@ FT-1's HEPA (G4) is a media filter on the box's exhaust, and what it collects is
 metal dust with a KSt over 150. What the lab can say for the DHA:
 - it is under argon in every build and the check valve keeps building air from flowing back (README §3.4);
 - it is small: one housing, grams of condensate a build (*estimate*);
-- its change follows [P-08a](08a-hepa-change.md): closed under argon, opened in the glovebox, into mineral oil;
+- its change follows [P-08a](08a-hepa-change.md): closed under argon, opened in the argon-flushed glove bag, into
+  mineral oil;
 - the recirculating loop's design puts a settling trap ahead of the HEPA (`analysis/argon/`); a trap, or a liquid
   stage, could be added to once-through too (*estimate*: for the gas and filtration thread).
 
@@ -112,17 +116,23 @@ Whether that needs the authority's acceptance, or a different collector, is EHS'
 
 - **FT-1's limits** (*source*: `control/ftctl/config.py`): a layer starts only below 1000 ppm O₂ (EOS M 290's aluminum
   threshold); a running layer is aborted above 1500 ppm (*estimate*); a hold waits 600 s for O₂ to come back (*estimate*);
-  the lid may open at 19.5 % O₂ or more after the vent (NIST AMMT's practice).
+  the lid may open at 19.5 % O₂ or more after the vent (NIST AMMT's practice). That reading is G6's, which is `later`
+  (`budget-35k/README.md` cut 20): until it is fitted, the lid opens after a timed air purge, and `ftctl` has no timed
+  vent yet ([README](README.md) §4, finding 10; [P-06a](06a-operating-sop.md) §7 step 3).
 - **What isn't settled:** the limiting oxygen concentration (LOC) of this powder in argon isn't in the repo (*gap*), so
   NFPA 69's margin below it hasn't been shown in writing. FT-1's limits are in parts per million; published LOCs for
   metal dusts are usually in percent (*estimate*). Question EHS-D5.
-- **The O₂ measurements:** a trace analyzer on the exhaust (G5), a percent-range transmitter (G6), the room monitor (S4).
-  `ftctl` treats a trace cell that never saw the box as a lost signal, not a good one (control README §1.1).
+- **The O₂ measurements:** a trace analyzer on the exhaust (G5); a percent-range transmitter (G6), `later` (cut 20);
+  the room monitor (S4). `ftctl` treats a trace cell that never saw the box as a lost signal, not a good one (control
+  README §1.1). Nothing reads the O₂ inside the glove bag: it is purged by count ([P-07a](07a-hopper-fill.md) §1).
 
 ## 8. Bonding and grounding
 
-- **Bonded to building ground:** the box, the stages' frame, the glovebox, the powder cabinet, the HEPA housing, and
-  every can while powder is poured (*source*: `safety.md` §7.3; parts.csv S17).
+- **Bonded to building ground:** the box, the stages' frame, the HEPA housing, and every can and the sieve while powder
+  is poured, inside the glove bag too, with the cables led out of it (*gap*: through the closure) (*source*:
+  `safety.md` §7.3; parts.csv S17). The bag's film isn't static-dissipative, so in the bag the bonds are the only
+  static control ([P-07a](07a-hopper-fill.md) §4). The glovebox and a cabinet of FT-1's own join the list if they are
+  bought (P1 is `later`, cut 5; S21's cabinet only if EHS asks for one, cut 17).
 - **Targets:** at most 10 Ω to ground; conductive hoses and containers under 1 MΩ (*source*: `safety.md` §7.3, "values
   from NFPA 77 as usually quoted, to be confirmed").
 - **Check:** each bond with an ohmmeter at commissioning and monthly (*estimate*), logged in the service log
@@ -132,10 +142,11 @@ Whether that needs the authority's acceptance, or a different collector, is EHS'
 ## 9. Housekeeping, change and review
 
 - **Housekeeping:** the box wiped damp after every build ([P-07e](07e-depowder.md)); no visible layer of powder on any
-  surface in CB 154 (*estimate*: the accumulation limit is EHS's); a listed vacuum or damp wipes only; never compressed
-  air.
+  surface in CB 154 (*estimate*: the accumulation limit is EHS's); damp wipes only until the lab's Nilfisk (S20) passes
+  its two checks, then it or damp wipes (`budget-35k/README.md` cut 3; question EHS-P5); never compressed air.
 - **Management of change:** before a change to the powder (alloy, size cut, supplier), the quantity kept, the machine's
-  gas path or filter (the loop option, a trap, a new element), or these procedures, the DHA is reviewed for it
+  gas path or filter (the loop option, a trap, a new element), the `now` set's stand-ins (the glove bag replaced by a
+  glovebox, the timed vent by G6), or these procedures, the DHA is reviewed for it
   (*estimate*, after NFPA 652's management of change as secondary sources summarize it). [P-06b](06b-service.md) §6
   sends machine changes here.
 - **Review:** at least every five years (§1, *to confirm*), and after any incident ([P-08c](08c-incident-plan.md)).
