@@ -19,12 +19,12 @@ notes say so.
 <!-- BEGIN generated: totals -->
 | Part | Rows (BYU / BYU + outside / outside) | Calendar time, days: low / mid / high | Cost: low / mid / high | Mid-case cost run by BYU or BYU + outside | Critical path (mid case) |
 |---|---|---|---|---|---|
-| `P1-injector` | 26 (2 / 8 / 16) | 227 / 434 / 641 | $761k / $2.5M / $4.2M | 5% | P1-P01 > P1-P02 > P1-P03 > P1-P04 > P1-T01 > P1-T02 > P1-T03 > P1-T05 > P1-T06 > P1-T07 > P1-T08 > P1-T09 |
-| `P2-tank` | 28 (2 / 7 / 19) | 178 / 360 / 542 | $260k / $733k / $1.2M | 13% | P2-P01 > P2-P02 > P2-P04 > P2-T03 > P2-T04 > P2-T08 > P2-T07 > P2-T06 > P2-T11 > P2-T05 > P2-T09 > P2-T10 |
-| `P3-fuelnozzle` | 23 (0 / 6 / 17) | 365 / 712 / 1,060 | $2.7M / $13.5M / $24.2M | 1% | P3-P01 > P3-P02 > P3-P05 > P3-T03 > P3-T04 > P3-T05 > P3-T07 > P3-T09 > P3-T10 |
-| `P4-pylonbracket` | 17 (0 / 8 / 9) | 157 / 319 / 481 | $131k / $488k / $845k | 34% | P4-P01 > P4-P02 > P4-P03 > P4-T01 > P4-T02 > P4-T03 > P4-T05 > P4-T07 |
-| `P5-kickbracket` | 13 (0 / 7 / 6) | 492 / 1,546 / 2,601 | $58k / $212k / $367k | 35% | P5-P01 > P5-P02 > P5-P03 > P5-T01 > P5-T03 > P5-T04 > P5-T05 > P5-T06 |
-| `P6-horn` | 17 (7 / 4 / 6) | 75 / 184 / 292 | $48k / $138k / $228k | 27% | P6-P01 > P6-P02 > P6-P03 > P6-T01 > P6-T02 > P6-T03 > P6-T04 > P6-T05 > P6-T06 > P6-T07 > P6-T08 > P6-T09 |
+| `P1-injector` | 29 (3 / 8 / 18) | 293 / 552 / 811 | $354k / $1.1M / $1.8M | 14% | P1-P01 > P1-P02 > P1-P03 > P1-M05 > P1-P04 > P1-T01 > P1-T02 > P1-T03 > P1-T05 > P1-T06 > P1-T07 > P1-T08 > P1-T09 |
+| `P2-tank` | 28 (2 / 7 / 19) | 178 / 360 / 542 | $258k / $725k / $1.2M | 13% | P2-P01 > P2-P02 > P2-P04 > P2-T03 > P2-T04 > P2-T08 > P2-T07 > P2-T06 > P2-T11 > P2-T05 > P2-T09 > P2-T10 |
+| `P3-fuelnozzle` | 25 (0 / 6 / 19) | 395 / 768 / 1,140 | $2.9M / $13.6M / $24.3M | 1% | P3-P01 > P3-P02 > P3-P05 > P3-T03 > P3-T04 > P3-T05 > P3-T07 > P3-T09 > P3-T10 |
+| `P4-pylonbracket` | 17 (0 / 8 / 9) | 157 / 319 / 481 | $120k / $482k / $843k | 35% | P4-P01 > P4-P02 > P4-P03 > P4-T01 > P4-T02 > P4-T03 > P4-T05 > P4-T07 |
+| `P5-kickbracket` | 15 (0 / 7 / 8) | 510 / 1,595 / 2,680 | $83k / $290k / $497k | 35% | P5-P04 > P5-P02 > P5-P03 > P5-M03 > P5-T04 > P5-T05 > P5-T06 |
+| `P6-horn` | 17 (7 / 4 / 6) | 75 / 184 / 292 | $51k / $120k / $188k | 32% | P6-P01 > P6-P02 > P6-P03 > P6-T01 > P6-T02 > P6-T03 > P6-T04 > P6-T05 > P6-T06 > P6-T07 > P6-T08 > P6-T09 |
 <!-- END generated: totals -->
 
 Calendar time is the critical path of a forward-pass schedule with unlimited lab capacity: a test starts when every
