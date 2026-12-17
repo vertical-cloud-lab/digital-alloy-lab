@@ -1,0 +1,120 @@
+slug: hii-nns-316l-am-pipefittings
+part: 316L AM pipe fitting (concentric reducer, NPS 4 x 3), Newport News Shipbuilding's NAVSEA-approved family
+catalog_id: hii-nns-316l-am-pipefittings
+generated_utc: '2026-12-17T22:37:00Z'
+fidelity:
+  grade: C
+  reason: the end sizes are standard pipe ODs matched to the photo's ratio (S1); the length and transition are scaled
+    from the photo; walls follow Sch 40S.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM, likely LPBF (process not stated), NAVSEA-approved
+material: 316L
+sources:
+  S1:
+    title: HII Receives Additive Manufacturing Approval from Naval Sea Systems Command
+    org: HII
+    date: '2023-03-07'
+    url: https://hii.com/news/hii-receives-additive-manufacturing-approval-from-naval-sea-systems-command
+    license: copyrighted, cited only
+    used_for: 'NAVSEA approval for 316/316L AM pipefittings for carriers, submarines and other platforms; lead photo
+      DCS_23_22_15 (1000 x 563 px): five printed concentric reducers with an embossed logo, used for the proportions'
+dimensions:
+  od_large:
+    value: 114.3
+    unit: mm
+    source: 'standard: ASME B36.10 NPS 4 OD; S1 photo large end 250 px'
+    uncertainty: exact if NPS 4
+  od_small:
+    value: 88.9
+    unit: mm
+    source: 'standard: ASME B36.10 NPS 3 OD; S1 photo small end 192 px'
+    uncertainty: exact if NPS 3
+  length:
+    value: 169
+    unit: mm
+    source: 'S1 photo: 370 px end to end at 0.457 mm/px (longer than an ASME B16.9 NPS 4 x 3 reducer''s 102 mm)'
+    uncertainty: +-10 %
+  l_large:
+    value: 27
+    unit: mm
+    source: 'S1 photo: straight large-end band about 60 px'
+    uncertainty: +-6 mm
+  l_small:
+    value: 42
+    unit: mm
+    source: 'S1 photo: straight small-end band about 92 px'
+    uncertainty: +-6 mm
+  t_large:
+    value: 6.02
+    unit: mm
+    source: 'standard: ASME B36.19 Sch 40S wall for NPS 4 (est. schedule)'
+    uncertainty: Sch 10S would be 3.05
+  t_small:
+    value: 5.49
+    unit: mm
+    source: 'standard: Sch 40S wall for NPS 3 (est. schedule)'
+    uncertainty: Sch 10S would be 3.05
+  bevel:
+    value: 37.5
+    unit: deg
+    source: 'standard: ASME B16.25 butt-weld bevel (est.: the photo''s ends look square, so it is not drawn)'
+    uncertainty: ''
+plausible_features:
+- Sch 40S walls (schedule not stated)
+- square ends (a weld bevel would be machined)
+- the embossed logo on the cone is not drawn
+pins_down:
+- NAVSEA approval for 316/316L AM pipefittings, 2023 (S1)
+- the fittings shown are concentric reducers, longer than ASME B16.9 reducers, with an S-shaped cone (S1 photo)
+still_guessed:
+- which sizes are approved and used; ships and systems are not named
+- wall schedule
+model:
+  bbox_mm:
+  - 114.229
+  - 114.264
+  - 169.0
+  volume_mm3: 291593.9
+  valid_solid: true
+  mass_g_in_original_material: 2318.2
+  mass_g_in_AlSi10Mg: 778.6
+  stl_triangles: 1608
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0963
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 114.26
+      - 169.0
+      height_mm: 114.23
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1313
+      up_axis: x
+      footprint_dia_mm: 197.73
+      height_mm: 114.23
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1052
+      up_axis: y
+      footprint_dia_mm: 197.72
+      height_mm: 114.26
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1313
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.131x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: hii-nns-316l-am-pipefittings.step
+  stl: hii-nns-316l-am-pipefittings.stl
+  render: render.png
+notes: NNS's first metal AM part (a piping assembly for USS Harry S. Truman, 2019) is a steam-plant part and is
+  screened out of this catalog; this fitting family is not tied to any plant in S1.
+section_suggestion: an 11 mm slab through the axis, trimmed to 108 x 47 mm across the cone, fits T3 at full size;
+  the smaller reducers in the family (NPS 1 and below) fit D40 laid on their side only if under 15 mm

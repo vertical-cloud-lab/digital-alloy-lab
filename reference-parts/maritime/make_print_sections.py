@@ -21,7 +21,46 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
-    # filled in as the maritime parts are printed (see PRINT_FIRST.md)
+    "marotta-ddg102-mv286a-chilled-water-valve": [
+        ("flow-axis-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=-25, z1=22), 1.0,
+         "an 11 mm slab through the flow axis at full size: both bores, the seat tube and partition, and the bowl and "
+         "block walls of the IN625 body that replaced a sand-cast brass one; built flat, the bores print as open channels"),
+    ],
+    "sib-seawolf-pl30-flushing-water-prv-body": [
+        ("port-axes-slab-108x47", "box", dict(x0=-62, x1=46, y0=-5.5, y1=5.5, z0=36, z1=83), 1.0,
+         "an 11 mm slab through the port axes at full size: the seat partition, the outlet port and the lower end of the "
+         "inclined inlet gooseneck, the features that made the casting hard to source"),
+    ],
+    "hii-nns-gdeb-ssn802-cuni-deck-drain": [
+        ("mouth-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=31.2, z1=78.2), 1.0,
+         "an 11 mm slab through the mouth at full size: the tilted lip, the funnel wall and the strainer cup with its "
+         "cross and post"),
+    ],
+    "lhd5-dbac-sprayer-plate": [
+        ("horn-gallery-slice-108x47", "box", dict(x0=-30.5, x1=77.5, y0=0, y1=47, z0=0.5, z1=11.5), 1.0,
+         "one horn and half the bar at full size, 11 mm thick around the 5 mm oil gallery, the 4 mm horn passage and "
+         "the 2 mm jets: tests whether LPBF can make the passages the crew had to drill in stainless aboard"),
+    ],
+    "uscg-wmec911-fin-stabilizer-seal-housing": [
+        ("flange-arc-2-holes", "box", dict(x0=144, x1=190.5, y0=-9, y1=98, z0=0, z1=11), 1.0,
+         "an arc of the flange at full size, 11 mm from the hull-side face, with two countersunk screw holes: flatness "
+         "of a thin wide ring segment and countersink geometry"),
+    ],
+    "man-truck-bus-replique-bronze-cooling-water-manifold": [
+        ("flange-plate-slice", "box", dict(x0=-23.5, x1=23.5, y0=-47.8, y1=47.8, z0=0, z1=11), 1.0,
+         "the mounting flange at full size (both bolt lobes, the 25 mm bore and the root of the boss): a grade B part "
+         "with stated dimensions, so the print can be checked against numbers"),
+    ],
+    "woodside-okha-fpso-seawater-lift-pump-inducer": [
+        ("vane-tip-slice", "box", dict(x0=60, x1=117.5, y0=-23.5, y1=23.5, z0=60, z1=71), 1.0,
+         "an 11 mm slice through the hub wall and a vane out to its tip at full size: thin helical vane sections "
+         "printed flat, with their overhanging faces"),
+    ],
+    "fdrmc-ddg51-vcht-eductor": [
+        ("chamber-throat-slab", "box", dict(x0=177.5, x1=224.5, y0=-5.5, y1=5.5, z0=-38, z1=70), 1.0,
+         "an 11 mm slab through the suction chamber at full size: the 8 mm spherical wall and the motive bore meeting "
+         "the throat, from the stainless eductor that replaced a cast bronze one"),
+    ],
 }
 
 

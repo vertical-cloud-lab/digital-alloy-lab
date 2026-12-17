@@ -1,0 +1,30 @@
+{
+ "slug": "sib-seawolf-pl30-flushing-water-prv-body",
+ "piece": "port-axes-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the port axes at full size: the seat partition, the outlet port and the lower end of the inclined inlet gooseneck, the features that made the casting hard to source",
+ "extent_mm": [
+  99.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 11082.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -62,
+  "x1": 46,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 36,
+  "z1": 83
+ }
+}

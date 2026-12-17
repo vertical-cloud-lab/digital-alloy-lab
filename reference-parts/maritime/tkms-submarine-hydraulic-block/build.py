@@ -39,7 +39,7 @@ d = {
     "link_od": Dim(12.0, "plausible: branch tubes from each boss to the gallery", "+-3 mm"),
     "link_bore": Dim(6.0, "plausible: branch channels", "+-2 mm"),
     "strut_d": Dim(6.0, "S1 photo: thin struts between neighboring bosses, about 18 px", "+-2 mm"),
-    "cart_od": Dim(30.0, "S1 photo: larger boss on top, about 90 px across", "+-8 mm"),
+    "cart_od": Dim(29.4, "S1 photo: larger boss on top, about 90 px across (29.4 rather than 30 avoids a tangency OCC cannot resolve)", "+-8 mm"),
     "cart_h": Dim(40.0, "S1 photo", "+-10 mm"),
     "side_od": Dim(24.0, "S1 photo: a boss facing right behind the largest port", "+-6 mm"),
     "bottom_od": Dim(14.0, "S1 photo: two small ports facing down under the block", "+-4 mm"),

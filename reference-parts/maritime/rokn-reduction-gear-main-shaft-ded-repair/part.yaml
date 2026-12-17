@@ -1,0 +1,158 @@
+slug: rokn-reduction-gear-main-shaft-ded-repair
+part: Reduction gear main shaft of a ROK Navy surface ship, repaired by laser powder DED (KITECH)
+catalog_id: rokn-reduction-gear-main-shaft-ded-repair
+generated_utc: '2026-12-17T22:35:56Z'
+fidelity:
+  grade: D
+  reason: only the 1.8 m length is stated (S1); one end's steps are read from the photo in proportion, with an estimated
+    130 mm diameter as the scale, and the rest is a plausible gear shaft.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser powder DED repair (InssTek DMT, MX-3 shown) of the damaged area, then machined
+material: AISI 4340
+sources:
+  S1:
+    title: KITECH and Navy successfully operate 'gearbox main shaft' repaired by 3D printing for 18 months
+    org: The Asia Business Daily (Asia Economy)
+    date: '2021-08-18'
+    url: https://www.asiae.co.kr/en/article/2021081809525561798
+    license: copyrighted, cited only
+    used_for: 'reduction gear main shaft of the Navy''s main ships, about 1.8 m long; DED repair of the defective
+      area in January 2020; repair in one month at 1/20 of the cost of a new shaft; photo 1 (745 x 419 px): deposition
+      on a stepped section of the shaft; photo 2: an InssTek MX-3 DMT (laser powder DED) machine'
+dimensions:
+  length:
+    value: 1800.0
+    unit: mm
+    source: 'S1 (stated: 1.8 meters in length)'
+    uncertainty: +-50 mm
+  d_repair:
+    value: 130.0
+    unit: mm
+    source: 'est.: the repaired section (160 px), sets the scale of the photo'
+    uncertainty: +-35 mm
+  d_journal:
+    value: 85
+    unit: mm
+    source: 'S1 photo 1: end journal 105 px, in proportion'
+    uncertainty: +-30 %
+  d_thread:
+    value: 98
+    unit: mm
+    source: 'S1 photo 1: threaded section (locknut) 120 px'
+    uncertainty: +-30 %
+  l_thread:
+    value: 45
+    unit: mm
+    source: 'S1 photo 1: 55 px long'
+    uncertainty: +-30 %
+  d_seat:
+    value: 93
+    unit: mm
+    source: 'S1 photo 1: bearing seat 115 px'
+    uncertainty: +-30 %
+  l_seat:
+    value: 57
+    unit: mm
+    source: 'S1 photo 1: 70 px long'
+    uncertainty: +-30 %
+  l_repair:
+    value: 179
+    unit: mm
+    source: 'S1 photo 1: repaired section 220 px long; the deposit is the band at its left shoulder'
+    uncertainty: +-30 %
+  d_step:
+    value: 114
+    unit: mm
+    source: 'S1 photo 1: step 140 px'
+    uncertainty: +-30 %
+  l_step:
+    value: 106
+    unit: mm
+    source: 'S1 photo 1: 130 px long'
+    uncertainty: +-30 %
+  d_hub:
+    value: 167
+    unit: mm
+    source: 'S1 photo 1: larger hub at the right edge, about 205 px'
+    uncertainty: +-30 %
+  l_journal:
+    value: 250.0
+    unit: mm
+    source: 'est.: coupling journal (the photo shows it running into the chuck)'
+    uncertainty: +-80 mm
+  key_w:
+    value: 25.0
+    unit: mm
+    source: 'est.: keyway for an 86 mm coupling journal (DIN 6885 range)'
+    uncertainty: +-5 mm
+  key_d:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  band_w:
+    value: 25.0
+    unit: mm
+    source: 'S1 photo 1: deposit band about 25 px wide at the shoulder'
+    uncertainty: +-10 mm
+plausible_features:
+- 130 mm diameter at the repaired section (sets the scale)
+- a 167 mm gear seat filling the middle; the far end mirroring the near one
+- keyed coupling journal, locknut thread drawn plain
+- 4340-type alloy steel (the shaft's steel is not stated)
+pins_down:
+- about 1.8 m long, the reduction gear's main shaft, damaged by vibration and heavy loads; repaired by DED in one
+  month at 1/20 of a new shaft's cost; 18 months at sea without defects (S1)
+- 'the repaired section and the steps next to it: journal, thread, seat, repaired section, step, hub (S1 photo 1)'
+still_guessed:
+- every diameter's absolute value (+-30 %)
+- 'everything outside photo 1: gear seat, far end, keyways'
+model:
+  bbox_mm:
+  - 1800.0
+  - 166.948
+  - 166.896
+  volume_mm3: 24464657.0
+  valid_solid: true
+  mass_g_in_original_material: 192047.6
+  mass_g_in_AlSi10Mg: 65320.6
+  stl_triangles: 3072
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0631
+      up_axis: y
+      turn_deg: 21.0
+      footprint_mm:
+      - 1710.89
+      - 724.37
+      height_mm: 166.95
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0199
+      up_axis: y
+      footprint_dia_mm: 1802.0
+      height_mm: 166.95
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0115
+      up_axis: y
+      footprint_dia_mm: 1802.0
+      height_mm: 166.95
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0631
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0631x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rokn-reduction-gear-main-shaft-ded-repair.step
+  stl: rokn-reduction-gear-main-shaft-ded-repair.stl
+  render: render.png
+notes: The researchers named in S1 are omitted. The source says the DED process stacks dissimilar materials on the
+  defective area; the deposited alloy is not named.
+section_suggestion: a full-size 11 mm disc cut across the repaired section is 130 mm across, too big for T3; print
+  a 108 x 47 x 11 mm chord slice through the deposit band and the substrate below it

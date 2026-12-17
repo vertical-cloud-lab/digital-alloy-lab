@@ -36,7 +36,7 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
 | `link_od` | 12 mm | plausible: branch tubes from each boss to the gallery | +-3 mm |
 | `link_bore` | 6 mm | plausible: branch channels | +-2 mm |
 | `strut_d` | 6 mm | S1 photo: thin struts between neighboring bosses, about 18 px | +-2 mm |
-| `cart_od` | 30 mm | S1 photo: larger boss on top, about 90 px across | +-8 mm |
+| `cart_od` | 29.4 mm | S1 photo: larger boss on top, about 90 px across (29.4 rather than 30 avoids a tangency OCC cannot resolve) | +-8 mm |
 | `cart_h` | 40 mm | S1 photo | +-10 mm |
 | `side_od` | 24 mm | S1 photo: a boss facing right behind the largest port | +-6 mm |
 | `bottom_od` | 14 mm | S1 photo: two small ports facing down under the block | +-4 mm |
@@ -59,7 +59,7 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
 
 ## Model and FT-1
 
-- Bounding box 153.5 × 62.0 × 134.0 mm, volume 257.8 cm³ (2049.3 g in 316L by handbook density; 688.3 g in AlSi10Mg), valid solid: False.
+- Bounding box 153.5 × 62.0 × 134.0 mm, volume 257.1 cm³ (2044.3 g in 316L by handbook density; 686.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.229x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.177 (up axis y, height 62.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.229 (up axis y, height 62.0 mm)
