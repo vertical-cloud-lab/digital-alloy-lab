@@ -213,11 +213,16 @@ def cl100(**kw):
     """The head the coaxial-head CAD child draws (PR 531, custom-ded/cad/coaxial_head.py on its branch, read
     2026-12-17): the Edinburgh (Nanjing) OE CL100 / FL200, a 2 inch head. From its drawing and listing: f 100 / 200,
     50.8 mm clear aperture, the collimator about 225 mm above the focus lens (scaled), a 7.5 mm bore, a 16 mm tip,
-    powder focus 14 mm below the tip. Estimates: lens clear aperture 46 (90 % of 50.8), center thickness 9.3 and 5.6
-    (2 mm edge plus the sags), the CAD child's D37 x 7 window, the sourced head's cover glass widened to 46."""
+    powder focus 14 mm below the tip. Its nozzle as drawn: a cone from the D16 tip to D60 at 39.5 mm and a D80 flange
+    up to 48.5 mm (here one outer cone, D16 to D80 over 48.5 mm), a light bore opening from 7.5 at the tip to 30 at
+    the flange top (the CAD child's estimate), the holder's 34 mm bore above it, and the window block's lower face
+    133.4 mm above the tip (so an 85 mm drawer). Estimates: lens clear aperture 46 (90 % of 50.8), center
+    thickness 9.3 and 5.6 (2 mm edge plus the sags), the CAD child's D37 x 7 window, the sourced head's cover glass
+    widened to 46."""
     base = dict(lens="biconvex", ca_col=46.0, ca_foc=46.0, ct_col=9.3, ct_foc=5.6, housing_d=52.0, gap_cf=225.0,
-                ucg_t=1.5, ucg_ca=46.0, ucg_gap=15.0, win_t=7.0, win_ca=33.0, drawer_d=40.0, tip_bore=7.5,
-                tip_od=16.0, standoff=14.0, clad_um=360.0, holder_d=22.5, ec_d=7.0, ec_len=10.0)
+                ucg_t=1.5, ucg_ca=46.0, ucg_gap=15.0, win_t=7.0, win_ca=33.0, drawer_d=34.0, drawer_h=85.0,
+                tip_bore=7.5, bore_top=30.0, noz_len=48.5, tip_od=16.0, top_od=80.0, standoff=14.0, clad_um=360.0,
+                holder_d=22.5, ec_d=7.0, ec_len=10.0)
     base.update(kw)
     return Head(**base).layout()
 

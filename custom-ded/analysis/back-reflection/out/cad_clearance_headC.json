@@ -1,0 +1,376 @@
+{
+ "head": "C",
+ "n_rays": 100000,
+ "cad_source": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/96bf6a80/custom-ded/cad/coaxial_head.py",
+ "parts": {
+  "body": [
+   [
+    48.5,
+    71.0,
+    22.0
+   ],
+   [
+    71.0,
+    119.2,
+    26.0
+   ],
+   [
+    119.2,
+    133.4,
+    37.0
+   ],
+   [
+    133.4,
+    160.2,
+    38.0
+   ],
+   [
+    160.2,
+    165.2,
+    38.0
+   ],
+   [
+    165.2,
+    295.5,
+    41.5
+   ],
+   [
+    295.5,
+    619.0,
+    58.0
+   ]
+  ],
+  "collar": [
+   200.0,
+   212.0,
+   64.0
+  ],
+  "boot": [
+   212.0,
+   66.0,
+   262.0,
+   82.0
+  ],
+  "plate": {
+   "s": 262.0,
+   "r": 155.0
+  }
+ },
+ "rows": [
+  {
+   "case": "depositing, pushing (the beam points along the travel)",
+   "tilt": 10,
+   "escaping_W": 869.0,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 542.2,
+    "clear": 326.8
+   },
+   "chamber_in_tracer_W": 869.0,
+   "fiber_end_W": 0.0,
+   "escaping_polar_deg_p1_p50_p99": [
+    23.1,
+    29.1,
+    36.7
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    -49.2,
+    0.0,
+    49.9
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    117.0,
+    148.0,
+    155.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    -38.0,
+    0.0,
+    38.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    29.3,
+    29.6,
+    41.0
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    -61.3,
+    -0.0,
+    63.0
+   ],
+   "peak_W_per_cm2_at_300mm": 55.1
+  },
+  {
+   "case": "depositing, pushing, 15\u00b0",
+   "tilt": 15,
+   "escaping_W": 879.5,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 111.0,
+    "clear": 768.5
+   },
+   "chamber_in_tracer_W": 879.5,
+   "fiber_end_W": 0.0,
+   "escaping_polar_deg_p1_p50_p99": [
+    18.0,
+    33.8,
+    38.2
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    -44.0,
+    -0.0,
+    43.4
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    88.0,
+    134.0,
+    155.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    -43.0,
+    0.0,
+    43.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    29.6,
+    34.0,
+    39.3
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    -44.3,
+    -0.0,
+    43.5
+   ],
+   "peak_W_per_cm2_at_300mm": 65.0
+  },
+  {
+   "case": "depositing, head leaning across the track",
+   "tilt": 10,
+   "escaping_W": 700.4,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 202.9,
+    "clear": 497.4
+   },
+   "chamber_in_tracer_W": 700.4,
+   "fiber_end_W": 1.7,
+   "escaping_polar_deg_p1_p50_p99": [
+    23.9,
+    31.5,
+    38.4
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    3.0,
+    35.2,
+    51.3
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    123.0,
+    143.0,
+    155.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    11.0,
+    43.0,
+    51.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    27.9,
+    33.4,
+    39.1
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    1.1,
+    33.9,
+    51.6
+   ],
+   "peak_W_per_cm2_at_300mm": 87.7
+  },
+  {
+   "case": "depositing, dragging (the wrong way)",
+   "tilt": 10,
+   "escaping_W": 82.6,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 42.6,
+    "clear": 40.0
+   },
+   "chamber_in_tracer_W": 82.6,
+   "fiber_end_W": 508.5,
+   "escaping_polar_deg_p1_p50_p99": [
+    20.0,
+    27.5,
+    45.0
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    -81.3,
+    5.2,
+    81.5
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    107.0,
+    126.0,
+    155.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    -52.0,
+    -7.0,
+    52.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    27.5,
+    31.4,
+    48.3
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    -82.1,
+    5.7,
+    82.3
+   ],
+   "peak_W_per_cm2_at_300mm": 2.6
+  },
+  {
+   "case": "depositing with a level head",
+   "tilt": 0,
+   "escaping_W": 588.1,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 8.1,
+    "clear": 580.0
+   },
+   "chamber_in_tracer_W": 588.1,
+   "fiber_end_W": 24.5,
+   "escaping_polar_deg_p1_p50_p99": [
+    25.7,
+    47.5,
+    53.8
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    -75.3,
+    -0.0,
+    75.3
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    133.0,
+    142.0,
+    154.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    -90.0,
+    -59.0,
+    87.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    37.0,
+    47.6,
+    53.8
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    -74.1,
+    0.0,
+    73.9
+   ],
+   "peak_W_per_cm2_at_300mm": 22.2
+  },
+  {
+   "case": "start pad: grit-blasted 316",
+   "tilt": 10,
+   "escaping_W": 249.4,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 23.4,
+    "clear": 226.0
+   },
+   "chamber_in_tracer_W": 249.4,
+   "fiber_end_W": 5.6,
+   "escaping_polar_deg_p1_p50_p99": [
+    24.0,
+    45.3,
+    83.4
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    -169.6,
+    0.7,
+    169.5
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    103.0,
+    139.0,
+    155.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    -70.0,
+    -1.0,
+    71.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    29.8,
+    47.0,
+    83.8
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    -170.4,
+    1.0,
+    170.4
+   ],
+   "peak_W_per_cm2_at_300mm": 0.3
+  },
+  {
+   "case": "bare polished Cu plate (no start pad)",
+   "tilt": 10,
+   "escaping_W": 811.3,
+   "parts_W": {
+    "head body": 0.0,
+    "boot collar": 0.0,
+    "boot": 0.0,
+    "seal plate": 3.3,
+    "clear": 808.0
+   },
+   "chamber_in_tracer_W": 811.3,
+   "fiber_end_W": 0.0,
+   "escaping_polar_deg_p1_p50_p99": [
+    28.0,
+    30.1,
+    32.7
+   ],
+   "escaping_azimuth_deg_p1_p50_p99": [
+    -5.4,
+    0.0,
+    5.4
+   ],
+   "plate_hit_r_mm_p1_p50_p99": [
+    152.0,
+    155.0,
+    155.0
+   ],
+   "plate_hit_azimuth_deg_p1_p50_p99": [
+    -8.0,
+    0.0,
+    8.0
+   ],
+   "clear_polar_deg_p1_p50_p99": [
+    28.0,
+    30.1,
+    32.7
+   ],
+   "clear_azimuth_deg_p1_p50_p99": [
+    -5.4,
+    0.0,
+    5.3
+   ],
+   "peak_W_per_cm2_at_300mm": 217.0
+  }
+ ]
+}

@@ -165,9 +165,10 @@ R = [
      "estimate", "", "", "weeks",
      "parts, a small PCB and a DIN-rail case (estimate; Digi-Key was not readable: its API returned 401 and its "
      "pages a bot check)", 80.00, 400.00),
-    ("Return monitor", "Bimetal thermostats, normally closed, about 60 C, on the QBH receiver and the focus module, "
+    ("Return monitor", "Bimetal thermostats, normally closed, about 60 C, on the QBH receiver and the nozzle holder, "
      "in the laser-enable chain. Now", "", "", 2, 15.00, "estimate", "", "", "days",
-     "catch slow heating the photodiode cannot see (head walls); estimate", 20.00, 80.00),
+     "catch slow heating the photodiode cannot see: on the CL100-class head a pool dish can put 850 W into the nozzle "
+     "holder's bore (analysis/back-reflection); estimate", 20.00, 80.00),
     ("Return monitor", "Monitor cube for a head without a camera port: 45 deg uncoated fused-silica plate between the "
      "collimator and focus modules, with a port for the same detector. Later", "", "", 1, 0.00, "estimate", "", "",
      "weeks", "only if the head bought has no camera port; 0 in the expected total (estimate $300-800)", 0.00,

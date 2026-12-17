@@ -4,55 +4,55 @@
 
 | Case | Tilt | Fiber end | Core | Cladding | Head walls | Nozzle (absorbed) | Tap | Window | Window ΔT, forward only → with the return (K) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| cold plate: polished Cu | 0° | 932.5 | 3.68 | 163.1 | 0.0 | 0.1 | 941.9 | 952.3 | 126 → 227 |
-| cold plate: grit-blasted Cu | 0° | 84.9 | 0.02 | 1.5 | 8.3 | 33.9 | 87.0 | 95.1 | 126 → 133 |
-| cold plate: grit-blasted 316 pad | 0° | 32.8 | 0.01 | 0.5 | 2.6 | 12.4 | 33.5 | 36.1 | 126 → 129 |
-| cold plate: polished Cu | 3° | 703.6 | 0.03 | 1.2 | 202.2 | 27.2 | 710.6 | 922.2 | 126 → 176 |
-| cold plate: grit-blasted Cu | 3° | 83.4 | 0.03 | 0.7 | 8.8 | 33.4 | 85.5 | 94.0 | 126 → 133 |
-| cold plate: grit-blasted 316 pad | 3° | 32.2 | 0.00 | 0.3 | 3.0 | 12.3 | 33.0 | 36.0 | 126 → 129 |
-| cold plate: polished Cu | 6° | 726.3 | 0.00 | 0.0 | 0.5 | 95.2 | 733.6 | 742.2 | 126 → 201 |
-| cold plate: grit-blasted Cu | 6° | 80.5 | 0.01 | 0.7 | 7.7 | 32.8 | 82.5 | 90.0 | 126 → 133 |
-| cold plate: grit-blasted 316 pad | 6° | 31.3 | 0.00 | 0.3 | 2.5 | 12.1 | 32.0 | 34.4 | 126 → 129 |
-| cold plate: polished Cu | 10° | 0.4 | 0.00 | 0.0 | 21.3 | 95.2 | 11.3 | 22.0 | 126 → 128 |
-| cold plate: grit-blasted Cu | 10° | 69.9 | 0.01 | 0.4 | 7.1 | 30.2 | 71.8 | 78.6 | 126 → 132 |
-| cold plate: grit-blasted 316 pad | 10° | 27.3 | 0.00 | 0.2 | 2.4 | 11.1 | 27.9 | 30.2 | 126 → 128 |
-| cold plate: polished Cu | 15° | 0.0 | 0.00 | 0.0 | 0.0 | 42.0 | 0.0 | 0.0 | 126 → 126 |
-| cold plate: grit-blasted Cu | 15° | 59.3 | 0.02 | 0.6 | 5.8 | 25.2 | 60.7 | 66.4 | 126 → 131 |
-| cold plate: grit-blasted 316 pad | 15° | 23.1 | 0.01 | 0.2 | 1.8 | 9.4 | 23.6 | 25.4 | 126 → 128 |
-| smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0) | 0° | 862.9 | 118.85 | 736.4 | 0.0 | 0.0 | 871.6 | 881.3 | 104 → 194 |
-| smooth cap worst for the fiber end, Cu (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 887.7 | 1.58 | 52.3 | 0.0 | 0.0 | 896.6 | 906.5 | 104 → 217 |
-| smooth cap worst for the fiber end, NAB (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 867.6 | 1.49 | 51.1 | 0.0 | 0.0 | 876.3 | 886.0 | 104 → 214 |
-| smooth cap worst for the fiber end, CuNi90 (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 864.1 | 1.44 | 51.4 | 0.0 | 0.0 | 872.7 | 882.4 | 104 → 214 |
-| smooth cap worst for the core, Cu (Rc 19 mm, 4 mm wide, offset -1) | 3° | 862.9 | 109.24 | 746.1 | 0.0 | 0.0 | 871.6 | 881.3 | 104 → 194 |
-| smooth cap worst for the fiber end, Cu (Rc 21 mm, 4 mm wide, offset -1) | 3° | 862.9 | 8.23 | 829.4 | 0.0 | 0.0 | 871.6 | 881.3 | 104 → 199 |
-| smooth cap worst for the fiber end, NAB (Rc 21 mm, 4 mm wide, offset -1) | 3° | 843.8 | 7.70 | 811.8 | 0.0 | 0.0 | 852.3 | 861.7 | 104 → 197 |
-| smooth cap worst for the fiber end, CuNi90 (Rc 21 mm, 4 mm wide, offset -1) | 3° | 843.8 | 7.53 | 811.9 | 0.0 | 0.0 | 852.2 | 861.7 | 104 → 197 |
-| smooth cap worst for the core, Cu (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 859.9 | 14.27 | 599.2 | 0.0 | 13.5 | 868.3 | 877.9 | 104 → 182 |
-| smooth cap worst for the fiber end, Cu (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 859.9 | 14.63 | 597.9 | 0.0 | 13.6 | 868.3 | 877.9 | 104 → 182 |
-| smooth cap worst for the fiber end, NAB (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 840.6 | 14.47 | 585.8 | 0.0 | 13.1 | 848.8 | 858.2 | 104 → 180 |
-| smooth cap worst for the fiber end, CuNi90 (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 839.4 | 14.48 | 585.5 | 0.0 | 13.0 | 847.6 | 857.0 | 104 → 180 |
-| smooth cap worst for the core, Cu (Rc -10 mm, 4 mm wide, offset 1.5) | 10° | 710.3 | 0.00 | 32.6 | 56.3 | 18.4 | 718.7 | 782.1 | 126 → 183 |
-| smooth cap worst for the fiber end, Cu (Rc -15 mm, 4 mm wide, offset 1) | 10° | 741.8 | 0.01 | 0.8 | 18.9 | 88.2 | 759.3 | 776.6 | 126 → 209 |
-| smooth cap worst for the fiber end, NAB (Rc -15 mm, 4 mm wide, offset 1) | 10° | 725.3 | 0.02 | 0.6 | 18.7 | 86.2 | 742.8 | 759.6 | 126 → 208 |
-| smooth cap worst for the fiber end, CuNi90 (Rc -15 mm, 4 mm wide, offset 1) | 10° | 725.4 | 0.01 | 0.8 | 18.4 | 86.2 | 742.4 | 759.4 | 126 → 208 |
-| smooth cap worst for the core, Cu (Rc 5 mm, 4 mm wide, offset -1) | 15° | 502.1 | 0.48 | 33.2 | 7.2 | 71.3 | 514.2 | 520.0 | 104 → 140 |
-| smooth cap worst for the fiber end, Cu (Rc -10 mm, 4 mm wide, offset 1.5) | 15° | 611.8 | 0.10 | 3.7 | 22.9 | 78.8 | 639.1 | 647.9 | 126 → 195 |
-| smooth cap worst for the fiber end, NAB (Rc -10 mm, 4 mm wide, offset 1.5) | 15° | 599.9 | 0.06 | 3.3 | 21.7 | 77.1 | 626.2 | 634.6 | 126 → 193 |
-| smooth cap worst for the fiber end, CuNi90 (Rc -10 mm, 4 mm wide, offset 1.5) | 15° | 599.0 | 0.09 | 3.3 | 22.7 | 77.1 | 626.3 | 634.7 | 126 → 193 |
-| bead, beam pointing back at the bead (drag): plate, low | 0° | 174.4 | 0.38 | 6.2 | 0.2 | 85.2 | 176.3 | 178.2 | 104 → 117 |
-| bead, beam pointing along the travel (push): plate, low | 0° | 175.8 | 0.36 | 6.6 | 0.1 | 85.1 | 177.7 | 179.7 | 104 → 117 |
-| bead, head leaning across the track: plate, low | 0° | 174.2 | 0.37 | 6.3 | 0.1 | 85.2 | 176.1 | 178.0 | 104 → 117 |
-| bead, beam pointing back at the bead (drag): plate, low | 3° | 661.8 | 0.03 | 1.6 | 5.7 | 82.3 | 668.4 | 681.5 | 126 → 195 |
-| bead, beam pointing along the travel (push): plate, tall | 3° | 42.4 | 0.00 | 0.0 | 4.6 | 5.8 | 43.0 | 48.0 | 126 → 129 |
-| bead, head leaning across the track: plate, low | 3° | 150.5 | 0.00 | 0.0 | 0.4 | 87.9 | 152.4 | 154.1 | 104 → 116 |
-| bead, beam pointing back at the bead (drag): plate, low | 6° | 751.8 | 2.61 | 94.3 | 20.8 | 51.2 | 780.1 | 788.8 | 104 → 156 |
-| bead, beam pointing along the travel (push): plate, tall | 6° | 19.2 | 0.00 | 0.0 | 0.6 | 6.8 | 19.7 | 20.2 | 126 → 128 |
-| bead, head leaning across the track: pad, low | 6° | 131.2 | 0.00 | 0.0 | 14.4 | 87.2 | 146.7 | 148.3 | 104 → 118 |
-| bead, beam pointing back at the bead (drag): plate, low | 10° | 742.3 | 0.81 | 42.7 | 28.0 | 44.0 | 777.7 | 786.3 | 104 → 158 |
-| bead, beam pointing along the travel (push): plate, low | 10° | 0.1 | 0.00 | 0.0 | 0.8 | 3.9 | 0.3 | 0.9 | 126 → 126 |
-| bead, head leaning across the track: pad, low | 10° | 157.7 | 0.07 | 4.0 | 43.0 | 89.8 | 187.0 | 204.4 | 104 → 119 |
-| bead, beam pointing back at the bead (drag): plate, low | 15° | 495.6 | 0.02 | 0.6 | 5.4 | 84.6 | 505.9 | 511.5 | 126 → 181 |
-| bead, beam pointing along the travel (push): plate, low | 15° | 0.0 | 0.00 | 0.0 | 0.0 | 0.5 | 0.0 | 0.0 | 126 → 126 |
-| bead, head leaning across the track: pad, low | 15° | 250.9 | 0.38 | 18.6 | 12.0 | 39.5 | 265.4 | 268.4 | 104 → 123 |
-| powder, 2 layers of Cu on polished Cu | 0° | 152.6 | 1.70 | 17.3 | 5.9 | 19.8 | 155.2 | 161.8 | 126 → 141 |
-| powder, 2 layers of Cu on polished Cu | 10° | 45.8 | 0.01 | 0.4 | 8.4 | 24.9 | 48.3 | 55.2 | 126 → 130 |
+| cold plate: polished Cu | 0° | 932.5 | 3.68 | 163.1 | 0.0 | 0.1 | 941.9 | 952.3 | 93 → 171 |
+| cold plate: grit-blasted Cu | 0° | 21.5 | 0.02 | 1.3 | 79.1 | 37.2 | 21.8 | 23.6 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 0° | 8.1 | 0.01 | 0.5 | 30.0 | 12.9 | 8.2 | 8.9 | 93 → 93 |
+| cold plate: polished Cu | 3° | 467.3 | 0.03 | 1.2 | 471.3 | 0.7 | 472.0 | 551.7 | 93 → 113 |
+| cold plate: grit-blasted Cu | 3° | 18.6 | 0.03 | 0.5 | 81.2 | 36.6 | 18.9 | 20.8 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 3° | 7.3 | 0.00 | 0.2 | 30.7 | 12.7 | 7.4 | 8.2 | 93 → 93 |
+| cold plate: polished Cu | 6° | 0.0 | 0.00 | 0.0 | 821.6 | 25.7 | 0.0 | 0.0 | 93 → 93 |
+| cold plate: grit-blasted Cu | 6° | 15.6 | 0.01 | 0.5 | 80.0 | 35.4 | 15.9 | 17.7 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 6° | 6.1 | 0.00 | 0.2 | 30.4 | 12.4 | 6.2 | 6.8 | 93 → 93 |
+| cold plate: polished Cu | 10° | 0.0 | 0.00 | 0.0 | 22.0 | 95.3 | 0.0 | 0.0 | 93 → 93 |
+| cold plate: grit-blasted Cu | 10° | 14.4 | 0.01 | 0.3 | 68.9 | 32.9 | 14.6 | 16.2 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 10° | 5.6 | 0.00 | 0.2 | 26.5 | 11.4 | 5.6 | 6.2 | 93 → 93 |
+| cold plate: polished Cu | 15° | 0.0 | 0.00 | 0.0 | 0.0 | 91.8 | 0.0 | 0.0 | 93 → 93 |
+| cold plate: grit-blasted Cu | 15° | 12.5 | 0.02 | 0.4 | 57.9 | 27.4 | 12.7 | 13.9 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 15° | 4.6 | 0.00 | 0.2 | 22.4 | 9.7 | 4.7 | 5.1 | 93 → 93 |
+| smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0) | 0° | 862.9 | 118.85 | 736.4 | 0.0 | 0.0 | 871.6 | 881.2 | 80 → 149 |
+| smooth cap worst for the fiber end, Cu (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 887.7 | 1.58 | 52.3 | 0.0 | 0.0 | 896.6 | 906.5 | 80 → 164 |
+| smooth cap worst for the fiber end, NAB (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 867.6 | 1.49 | 51.1 | 0.0 | 0.0 | 876.3 | 886.0 | 80 → 162 |
+| smooth cap worst for the fiber end, CuNi90 (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 864.1 | 1.44 | 51.4 | 0.0 | 0.0 | 872.7 | 882.4 | 80 → 162 |
+| smooth cap worst for the core, Cu (Rc 19 mm, 4 mm wide, offset -1) | 3° | 862.9 | 109.24 | 746.1 | 0.0 | 0.0 | 871.6 | 881.2 | 80 → 149 |
+| smooth cap worst for the fiber end, Cu (Rc 21 mm, 4 mm wide, offset -1) | 3° | 862.9 | 8.23 | 829.4 | 0.1 | 0.0 | 871.6 | 881.2 | 80 → 155 |
+| smooth cap worst for the fiber end, NAB (Rc 21 mm, 4 mm wide, offset -1) | 3° | 843.7 | 7.70 | 811.8 | 0.0 | 0.0 | 852.2 | 861.7 | 80 → 153 |
+| smooth cap worst for the fiber end, CuNi90 (Rc 21 mm, 4 mm wide, offset -1) | 3° | 843.7 | 7.53 | 811.9 | 0.0 | 0.0 | 852.2 | 861.7 | 80 → 153 |
+| smooth cap worst for the core, Cu (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 740.7 | 14.27 | 599.2 | 131.7 | 3.3 | 748.1 | 756.4 | 80 → 126 |
+| smooth cap worst for the fiber end, Cu (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 739.8 | 14.63 | 597.9 | 132.6 | 3.3 | 747.3 | 755.6 | 80 → 126 |
+| smooth cap worst for the fiber end, NAB (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 724.7 | 14.47 | 585.8 | 128.0 | 3.2 | 732.0 | 740.1 | 80 → 125 |
+| smooth cap worst for the fiber end, CuNi90 (Rc 15 mm, 4 mm wide, offset -1.5) | 6° | 724.6 | 14.48 | 585.5 | 126.9 | 3.2 | 731.9 | 740.0 | 80 → 125 |
+| smooth cap worst for the core, Cu (Rc -10 mm, 4 mm wide, offset 1.5) | 10° | 636.0 | 0.00 | 32.5 | 140.7 | 10.4 | 642.4 | 667.4 | 93 → 125 |
+| smooth cap worst for the fiber end, Cu (Rc -15 mm, 4 mm wide, offset 1) | 10° | 0.1 | 0.00 | 0.0 | 850.0 | 14.8 | 0.1 | 0.2 | 93 → 93 |
+| smooth cap worst for the fiber end, NAB (Rc -15 mm, 4 mm wide, offset 1) | 10° | 0.1 | 0.00 | 0.0 | 831.3 | 14.5 | 0.1 | 0.1 | 93 → 93 |
+| smooth cap worst for the fiber end, CuNi90 (Rc -15 mm, 4 mm wide, offset 1) | 10° | 0.1 | 0.00 | 0.0 | 831.2 | 14.4 | 0.1 | 0.2 | 93 → 93 |
+| smooth cap worst for the core, Cu (Rc 5 mm, 4 mm wide, offset -1) | 15° | 140.6 | 0.48 | 33.2 | 413.9 | 35.3 | 142.1 | 151.9 | 80 → 86 |
+| smooth cap worst for the fiber end, Cu (Rc -10 mm, 4 mm wide, offset 1.5) | 15° | 0.0 | 0.00 | 0.0 | 695.6 | 37.5 | 0.0 | 0.0 | 93 → 93 |
+| smooth cap worst for the fiber end, NAB (Rc -10 mm, 4 mm wide, offset 1.5) | 15° | 0.0 | 0.00 | 0.0 | 681.3 | 36.7 | 0.0 | 0.0 | 93 → 93 |
+| smooth cap worst for the fiber end, CuNi90 (Rc -10 mm, 4 mm wide, offset 1.5) | 15° | 0.0 | 0.00 | 0.0 | 681.4 | 36.7 | 0.0 | 0.0 | 93 → 93 |
+| bead, beam pointing back at the bead (drag): plate, low | 0° | 23.3 | 0.38 | 6.2 | 170.1 | 125.1 | 23.6 | 26.1 | 80 → 81 |
+| bead, beam pointing along the travel (push): plate, low | 0° | 23.6 | 0.36 | 6.6 | 171.4 | 124.8 | 23.8 | 26.4 | 80 → 81 |
+| bead, head leaning across the track: plate, low | 0° | 23.1 | 0.37 | 6.3 | 170.2 | 125.1 | 23.3 | 25.7 | 80 → 81 |
+| bead, beam pointing back at the bead (drag): plate, low | 3° | 43.9 | 0.03 | 1.6 | 681.5 | 47.0 | 44.3 | 47.0 | 93 → 95 |
+| bead, beam pointing along the travel (push): plate, tall | 3° | 10.2 | 0.00 | 0.0 | 41.1 | 3.5 | 10.3 | 12.1 | 93 → 94 |
+| bead, head leaning across the track: plate, low | 3° | 0.1 | 0.00 | 0.0 | 169.0 | 116.6 | 0.1 | 0.4 | 80 → 80 |
+| bead, beam pointing back at the bead (drag): plate, low | 6° | 314.1 | 2.61 | 94.3 | 513.7 | 9.1 | 317.3 | 333.6 | 80 → 95 |
+| bead, beam pointing along the travel (push): plate, tall | 6° | 0.0 | 0.00 | 0.0 | 22.2 | 6.6 | 0.0 | 0.0 | 93 → 93 |
+| bead, head leaning across the track: pad, low | 6° | 0.0 | 0.00 | 0.0 | 155.6 | 105.6 | 0.0 | 0.0 | 80 → 80 |
+| bead, beam pointing back at the bead (drag): plate, low | 10° | 381.8 | 0.81 | 42.7 | 431.9 | 10.8 | 385.7 | 404.1 | 80 → 98 |
+| bead, beam pointing along the travel (push): plate, low | 10° | 0.0 | 0.00 | 0.0 | 0.9 | 7.8 | 0.0 | 0.0 | 93 → 93 |
+| bead, head leaning across the track: pad, low | 10° | 41.9 | 0.07 | 4.0 | 170.1 | 87.3 | 42.4 | 45.4 | 80 → 82 |
+| bead, beam pointing back at the bead (drag): plate, low | 15° | 0.0 | 0.00 | 0.0 | 558.6 | 39.3 | 0.0 | 0.0 | 93 → 93 |
+| bead, beam pointing along the travel (push): plate, low | 15° | 0.0 | 0.00 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 93 → 93 |
+| bead, head leaning across the track: pad, low | 15° | 141.8 | 0.38 | 18.6 | 133.3 | 42.5 | 143.2 | 149.2 | 80 → 87 |
+| powder, 2 layers of Cu on polished Cu | 0° | 118.4 | 1.70 | 17.2 | 44.0 | 21.1 | 119.7 | 121.8 | 93 → 102 |
+| powder, 2 layers of Cu on polished Cu | 10° | 9.5 | 0.01 | 0.3 | 49.1 | 26.5 | 9.8 | 11.1 | 93 → 94 |
