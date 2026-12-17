@@ -3837,11 +3837,6 @@
       "tag": "model"
      },
      {
-      "text": "Fault codes: README says 22, faults.py has",
-      "value": "26",
-      "tag": "source"
-     },
-     {
       "text": "Safe stop drops the heaters; the study's hold keeps them on",
       "tag": "gap"
      }

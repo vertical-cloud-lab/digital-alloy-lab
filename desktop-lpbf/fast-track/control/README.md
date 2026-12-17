@@ -45,7 +45,7 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   the two buttons, EMON and LASERON from every reachable state), never emits with a contact open, and none of 16
   single faults (a stuck contact, a welded output) leaves the beam on.
 - **The supervisor runs the whole build** (purge → heat → home → arm → layer loop → cool → vent → safe to open), with
-  22 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
+  26 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
   backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build (500 layers)
   in 13 s.
 - **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 14.6 min, ready at 23.4 min (the
@@ -91,7 +91,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop; the closed-loop release of each layer (§12) |
 | `envelope.py` | the closed-loop envelope (signed, hashed, narrowed never widened), the planner's proposals and their check (§12) |
 | `states.py` | the 18 states and the only transitions allowed between them |
-| `faults.py` | the 22 fault codes with how each is detected, what the supervisor does, and what acts without it |
+| `faults.py` | the 26 fault codes with how each is detected, what the supervisor does, and what acts without it |
 | `config.py` | every parameter with its source or "estimate" |
 | `scanprog.py` | reads the process worker's NPZ; RTC5 list timing (10 µs clock, delays) per layer |
 | `logger.py` | events as JSON lines while running; samples, layers, events, markers and the `/control` record in one HDF5 at the end |

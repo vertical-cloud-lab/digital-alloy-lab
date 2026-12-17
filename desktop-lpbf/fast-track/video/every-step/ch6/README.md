@@ -50,6 +50,7 @@ Files and folders the chapter's scripts name:
 - `desktop-lpbf/fast-track`
 - `schedule.csv`
 - `purge.csv`
+- `faults.py`
 - `process/out`
 - `rung1_bare_plate.npz`
 - `rung2_single_tracks.npz`

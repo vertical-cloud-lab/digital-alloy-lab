@@ -115,7 +115,6 @@ window's argon sweep (not modeled, no CFD).
   (`fast-track/README.md`).
 - `causes.csv` (L2) still says a tilted polished plate could return 320-330 W. The back-reflection
   analysis (§10.3) and the plan give 217-225 W.
-- `control/README.md` says there are 22 fault codes; `faults.py` has 26.
 - `ftctl`'s safe stop turns the heaters off, while the study's hold keeps the plate hot.
 
 ## The estimates that matter most

@@ -141,7 +141,6 @@ Gaps tagged in lists and panels besides the banners: the attendance rule (7.0003
 - Layers with the block 20 K below: about 1.6 h in `control/README.md`, 1.75 h in `build_times_v2.csv` at
   absorptivity 0.45 (1.2-2.3 h over 0.3-0.6). At the set point: 4 h 21 min in `ftctl`'s simulation, 4.4 h in
   the FE at 0.45.
-- `control/README.md` counts 22 fault codes; `faults.py` has 26.
 - The lid: the fast-track README's CAD summary says it opens 24°; `cad/README.md` says 21° since the real
   box's parts were modeled (the lid sits 15.7 mm higher and turns about the hinges' L-pins; 25° with the camera
   unclipped). The chapter uses 21°, as PR 474's reach test does.

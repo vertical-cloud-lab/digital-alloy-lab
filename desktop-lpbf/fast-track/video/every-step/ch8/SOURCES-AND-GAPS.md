@@ -3,7 +3,7 @@
 
 90 beats, 3,007 words of narration, 18.7 min rendered; it starts at 3:00:11 in the full video.
 
-Labels on screen: estimate 143, gap 24, model 99, source 149.
+Labels on screen: estimate 143, gap 24, model 99, source 148.
 
 The beats as a reviewer reads them (on screen, narration, panel, time in the video): [STORYBOARD.md](STORYBOARD.md). Rebuild: `build_storyboard.py` in this folder (see the docstring below), then `../es.py check|tts|render 8`.
 

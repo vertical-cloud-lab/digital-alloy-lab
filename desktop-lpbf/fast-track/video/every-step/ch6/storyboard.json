@@ -3076,7 +3076,7 @@
    "id": "6.0080",
    "section": "FT-1 · rung 4, first coupons",
    "heading": "What ftctl watches every layer",
-   "say": "During the build, these limits are checked at every poll. Any of the 22 fault codes ends in the same safe stop: the list stopped, emission off, the stages halted where they are, the heaters off, and the argon kept flowing unless the room's O2 is low.",
+   "say": "During the build, these limits are checked at every poll. Any of the 26 fault codes ends in the same safe stop: the list stopped, emission off, the stages halted where they are, the heaters off, and the argon kept flowing unless the room's O2 is low.",
    "visual": {
     "type": "list",
     "title": "Checked at every poll (control §1.1, §1.2)",

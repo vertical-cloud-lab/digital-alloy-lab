@@ -1487,7 +1487,6 @@ def build_beats():
              [("Chain proof test: control README daily, plan monthly", "", "gap"),
               ("Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min", "", "model"),
               ("Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W", "", "model"),
-              ("Fault codes: README says 22, faults.py has", f"{N_CODES}", "source"),
               ("Safe stop drops the heaters; the study's hold keeps them on", "", "gap")]),
          [F("For", "the build team")], min_s=8)
     beat("How this chapter gets better",

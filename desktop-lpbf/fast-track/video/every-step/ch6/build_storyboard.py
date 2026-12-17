@@ -61,9 +61,10 @@ def load_inputs(root: Path) -> dict:
     # ftctl: limits and commissioning defaults, read from the code itself
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ft / "control"))
-    from ftctl import commission, config  # noqa: E402
+    from ftctl import commission, config, faults  # noqa: E402
     cfg = config.Config()
     d["cfg"], d["config"], d["commission"] = cfg, config, commission
+    d["n_faults"] = len(faults.Code)          # issue 493: counted from faults.py, not typed in
     d["sig"] = {f.__name__: {k: v.default for k, v in inspect.signature(f).parameters.items()
                              if v.default is not inspect._empty}
                 for f in (commission.focus_ladder, commission.hot_piston_test, commission.dose_calibration,
@@ -1289,9 +1290,9 @@ def build(d: dict) -> dict:
                                                                            "source"),
        ("Checked", "before the purge; each layer as released"), ("Stages", "homed hot"),
        ("Arm", "SAFETY RESET, LASER START, then EMON")])
-    B(sec, "What ftctl watches every layer", """During the build, these limits are checked at every poll. Any of
-      the 22 fault codes ends in the same safe stop: the list stopped, emission off, the stages halted where they
-      are, the heaters off, and the argon kept flowing unless the room's O2 is low.""",
+    B(sec, "What ftctl watches every layer", f"""During the build, these limits are checked at every poll. Any of
+      the {d['n_faults']} fault codes ends in the same safe stop: the list stopped, emission off, the stages halted
+      where they are, the heaters off, and the argon kept flowing unless the room's O2 is low.""",
       lst("Checked at every poll (control §1.1, §1.2)",
           [("A layer may start, O2", f"< {fmt(g.o2_start_ppm, 0)} ppm", "source"),
            ("A running layer aborts, O2", f"> {fmt(g.o2_trip_ppm, 0)} ppm", "estimate"),
