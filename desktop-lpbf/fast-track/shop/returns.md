@@ -3,55 +3,151 @@
 Issue 559, Thu Dec 17, 2026. For every `now` row in [`order-now.md`](order-now.md) over about $150, and every used or
 one-off part, this page gives the seller's return terms in its own words, what a return would cost to ship, how the
 refund comes back, and a short incoming test that fits inside the return window. **Nothing has been ordered. ME Orders
-and approvals are Sterling's.** Terms were read on Dec 17 (times in [Method](#method-and-caveats)); prose rounds
-anything over $1,000 to the nearest $500.
+and approvals are Sterling's.** Every quote was read on Dec 17; [Method](#method-and-caveats) gives the times and
+which pages refused the runner. Prose rounds anything over $1,000 to the nearest $500.
 
-**Status: first push (the top parts).** The rest of the rows and the full schedule follow in the next push.
+- [`returns.csv`](returns.csv) has one line per row, and `order-now.md`'s top table has a `returns` column written from
+  it (by [`../budget-35k/budget.py`](../budget-35k/budget.py)).
+- The test dates use `order-now.md`'s in-hand dates (with BYU's ordering lag) and [`break-plan.md`](break-plan.md)'s
+  people and days.
 
-## Short answer: the parts whose return terms are risky
+## Short answer: the risky parts
 
-1. **L1, the laser (OCO, about $2,000 + LTL freight).** OCO's guarantee runs 30 days from delivery. The laser lands
-   Mon Dec 28 - Tue Jan 5, so the window closes about Wed Jan 27 - Thu Feb 4. Before the window closes it needs a
-   220 V circuit to power on and, to fire, the LSO's sign-off, cooling (the chiller is not in stock) and a dump (EKSMA
-   is out of stock). Return freight is LTL, about $300-600. **Fix: before paying, ask OCO in writing** to start the
-   30 days at first power-on or to extend them to 60 for BYU's closure, to send a video of it firing at power with its
-   error log, and to drain the water circuit for winter freight. Power it on (no emission) as soon as a 220 V outlet
-   is available, and keep the crate.
-2. **M1d, the used Zaber X-LSM150A from Israel (eBay 257294464067).** 30-day returns, buyer pays. A return to
-   Israel costs about $100-250, and the import fee (about $120) is not refunded by the seller; getting duty back takes
-   a customs drawback claim (19 U.S.C. 1313(c)) that isn't worth it at this size. eBay's Money Back Guarantee still
-   makes the seller pay for a return if it isn't as described, and eBay's business-equipment protection doesn't apply
-   (seller outside the US). Its test needs a 24-48 V supply and a Zaber data cable (C5, M1e: Dec 29 - Jan 6), so test
-   it on a lab bench supply the day it lands if there is one.
-3. **L3 + L5b, the scan head and RTC4 card (eBay), tested as a pair.** 30-day returns, buyer pays, from delivery.
-   The pair test needs the PC (C1), the ±15 V supply (L6) and the XY2-100 cable (L7), all in by Mon Dec 28, so it runs
-   Tue Dec 29. The head's window closes Jan 17-21. **The RTC4 needs SCANLAB's driver and DLL**, which a used card may
-   not come with: get the RTC4 software package before Dec 29, or the card can't be tested in its window.
-4. **eBay's clock starts on the estimated delivery date when a package is delivered late.** If 350 EB is closed and
-   the carrier holds a package until Jan 4, the 30 days still count from the listing's estimated date (Dec 22-29).
-   Ask each eBay seller, in eBay messages, for a 45-day window over the break; if BYU's card rules allow, ship the
-   eBay one-offs to someone who is in town.
-5. **eBay's Money Back Guarantee excludes "Industrial equipment and heavy machinery".** Check each listing's category
-   at checkout. In a capital-equipment category only eBay's Business Equipment Purchase Protection applies: items over
-   $1,000 only (so only the scan head), fraud and serious misdescription only, and a claim or a written message to the
-   seller "within 3 days of your receipt of the item".
+1. **L1, the laser: buy it on OCO's eBay listing if it is still there, not in OCO's own store.**
+   - OCO's own store (read through the lab Pi at 09:00 UTC): "The buyer is responsible for return shipping and
+     assumes responsibility for any shipping loss or damage", a 10 % restocking fee for "Change of Mind" returns, and no
+     refund of the original freight for "expedited or international methods". A return would cost about $300-600 of
+     LTL freight each way, plus $210 if it's a change of mind.
+   - The same unit (M6860, $2,099.99) was on OCO's eBay store as [287712672728](https://www.ebay.com/itm/287712672728)
+     with "30 days returns. Seller pays for return shipping." (read through the Pi on Nov 25; eBay refused every item
+     page today). Check at checkout that it is still listed with those terms.
+   - **Either way the window is 30 days from delivery:** the laser lands Dec 28 - Jan 5, so it closes Jan 27 - Feb 4.
+     Firing it needs the LSO's sign-off, a 220 V circuit, cooling and a dump, and none is certain by then. **Before
+     paying, ask OCO** ([message below](#messages-to-send-before-paying)) to start the 30 days at first power-on or make
+     them 60, to power it up and send a video with its error log (its page offers "We can walk out and take a look"),
+     and to drain the water for winter freight.
+2. **L10, the chiller (Cloudray): returns are unclear, and the stock may ship from China.**
+   - Cloudray's refund policy: "For laser machine product and high-value products(value ≥$1000) , we don't offer
+     30-return policy." The CW-6000DN is $999, and its fees are charged on "the total price of goods, including tax and
+     freight".
+   - Its shipping policy: "All products which are not marked as oversea warehouse support will be shipped from China
+     Warehouse". The page says "Not in Stock, Consult before your purchase".
+   - The warranty is the real recourse: 24 months from the order date (Cloudray), 2 years (TEYU).
+   - **Ask Cloudray in writing** ([message below](#messages-to-send-before-paying)) for a US ship date, a US return
+     address and the return terms before ordering. If it won't commit, buy from a US TEYU dealer with stated returns.
+3. **M1d, the used Zaber X-LSM150A from Israel (eBay 257294464067): a remorse return costs about a quarter of the
+   price.** 30-day returns, buyer pays. A return to Israel costs about $90-125 by USPS (Priority Mail International,
+   price group 4, 4-7 lb) or $150-300 by courier, plus insurance. The import fee (about $120) doesn't come back without
+   a customs drawback claim (19 U.S.C. 1313(c)), which isn't worth filing at this size. No Zaber warranty passes to a
+   second-hand buyer. eBay's Money Back Guarantee still makes the seller pay the return if it isn't as described. Test
+   it the day it lands.
+4. **L3 + L5b, the scan head and the RTC4 card (eBay), tested as a pair.** 30-day returns, buyer pays; the head's window
+   closes Jan 17-21. The pair test needs C1, L6 and L7 (all in by Dec 28) and **SCANLAB's RTC4 software** (driver,
+   RTC4DLL, a correction file), which a used card may not include. Get the package before Dec 29, or the card can't be
+   tested in its window. SCANLAB takes repairs only from "direct customers with a SCANLAB customer ID", so a failed
+   used head goes back to the seller, not to SCANLAB.
+5. **SendCutSend's CNC pieces (MK-09c, MK-09g): report problems "within 10 days of receiving your shipment".** They
+   land Dec 22-23, so the deadline falls on Jan 1-2. Josh's bench session with them on Wed Dec 23 is the check: report
+   anything that day.
+6. **eBay counts from the estimated delivery date when a package comes late.** If 350 EB is closed and a carrier holds
+   a package until Jan 4, the 30 days still run from the listing's estimated date (Dec 22-29). Ask each eBay seller for
+   45 days, in eBay messages, and open every box the day it lands.
+7. **eBay's Money Back Guarantee excludes "Industrial equipment and heavy machinery".** Check each listing's category
+   at checkout. In a capital-equipment category only eBay's Business Equipment Purchase Protection applies (US seller,
+   over $1,000, misrepresentation only, written notice "within 3 days of your receipt of the item").
+
+Low risk: L4 (the seller pays returns and gives a 30-day warranty), G5, C1 (Reebelo: free 30-day returns with a prepaid
+label and a 12-month warranty), OSH Cut (30 business days to report; its shop is in Spanish Fork), Xometry (180 days to
+report a non-conforming part) and Edmund (30 days from purchase).
+
+## Messages to send before paying
+
+Ready to paste. Send them from the buying account, so the answers are in writing.
+
+**To OCO (L1), by eBay message or e-mail, before checkout:**
+
+> We'd like to buy SKU M6860, the IPG YLR-400-SM-EOS (also your eBay listing 287712672728). Our university is closed
+> Dec 24 - Jan 1, and the laser's 220 V circuit and chiller are still being installed. (1) Will you confirm in writing
+> that the 30-day warranty runs from first power-up, or for 60 days from delivery? (2) Could you power it up before it
+> ships and send a short video showing it boot without alarms, the guide beam, and the error log and hours, and emission
+> at power if you can? (3) Please drain and blow out the water circuit for winter freight, and crate it on a pallet.
+> (4) If we buy through eBay, do its terms ("Seller pays for return shipping") apply?
+
+**To each eBay seller (L3, L4, L5b, G5, M1d), right after checkout:**
+
+> Our building is closed Dec 24 - Jan 1, so we may not be able to test this part until early January. Could you extend
+> the return window for this order to 45 days from delivery? Please confirm here.
+
+**To Cloudray (L10), before ordering:**
+
+> Before we order the S&A CW-6000DN (110 V 60 Hz): is it in your US warehouse, and when would it ship to Provo, UT? If
+> it arrives damaged or fails on arrival, will you take it back within 30 days to a US address, and who pays the
+> freight? Is $999 a regular or a sale price?
+
+**To SCANLAB (L3, L5b), now:** ask where to download the RTC4 software package for Windows 10/11 64-bit (driver,
+RTC4DLL, demo program and the 1:1 correction file), and whether a used card needs anything from them to run.
 
 ## The table: critical parts
 
-"Window" is the seller's return window and when the clock starts; "closes" uses `order-now.md`'s in-hand dates
-(with BYU's ordering lag). eBay rows: the listing terms are from the lab Pi's reads at 03:14-03:22 UTC on Dec 17 (eBay
-refused every item page at 08:50 UTC, through the Pi too); eBay's own rules were read live at 08:51-08:52 UTC.
+"Window" is the seller's own; "closes" uses `order-now.md`'s in-hand dates. "Who pays" is for a remorse return; a part
+that fails its test is the seller's problem on eBay ("not as described") and usually under the other sellers' defect
+terms. Return shipping is our estimate ([how](#return-shipping-estimates)).
 
-| part | seller | terms (quote, link) | window | who pays return shipping | return shipping (est.) | restocking | warranty | incoming test | test date (who) | risk |
+| part | seller | terms (seller's words, link) | window | who pays return shipping | return shipping (est.) | restocking | warranty | incoming test | test date (who) | risk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **L1** laser, IPG YLR-400-SM-EOS, used, $2,099.99 | [OCO Industrial](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860), El Paso TX | see [L1](#l1-the-laser-oco-industrial) | 30 days from delivery; closes Jan 27 - Feb 4 | see [L1](#l1-the-laser-oco-industrial) | LTL, 150-200 lb crated: $300-600 | see [L1](#l1-the-laser-oco-industrial) | the 30-day guarantee | [T-L1](#t-l1-laser) | unbox Dec 30 (Josh); power-on when 220 V is in; emission at S2, about Jan 13 | **high** |
-| **L3** scan head, SCANLAB hurrySCAN 25, used, $1,286.29 + $53.73 | [eBay 358291508540](https://www.ebay.com/itm/358291508540), CDN Systems LLP, Leander TX | "Used", "Removed from a working system"; 30-day returns, buyer pays (Pi read 03:16 UTC) | 30 days from delivery; in hand Dec 18-22, closes Jan 17-21 | buyer (remorse); seller if not as described | UPS Ground with $1,300 declared: $50-80 | none stated | none stated | [T-L3](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L5b | medium |
-| **L4** f-theta lens, LINOS 4401-288-000-20, used, $539.99 | [eBay 298724791756](https://www.ebay.com/itm/298724791756), Maverick Industrial Sales, Baroda MI | used, "30-day warranty"; 30-day returns, seller pays (Pi read 03:17 UTC) | 30 days from delivery; in hand Dec 21-23, closes Jan 20-22 | seller | $20-40 (seller's label) | none stated | 30 days | [T-L4](#t-l4-lens) | the day it lands (Audrey); thread fit on L3 Dec 29 | low |
-| **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; 30-day returns, buyer pays (Pi read 03:15 UTC) | 30 days from delivery; in hand Dec 21-29, closes Jan 20-28 | buyer (remorse); seller if not as described | $20-35 | none stated | none stated | [T-L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 | medium (driver) |
-| **G5** trace O2 analyzer, Alpha Omega Series 3000, used, $650 + $27.65 | [eBay 327057111430](https://www.ebay.com/itm/327057111430), SURPLUSASSETHOLDINGSINC, Galion OH | used, "LAST ITEM AVAILABLE"; 30-day returns, buyer pays (Pi read 03:17 UTC) | 30 days from delivery; in hand Dec 21-28, closes Jan 20-27 | buyer (remorse); seller if not as described | $30-60 | none stated | none stated | [T-G5](#t-g5-trace-o2-analyzer) | air: the day it lands (Audrey); argon: Jan 7 (G2) | low |
-| **M1d** used Zaber X-LSM150A, $999 + $199 + import fee | [eBay 257294464067](https://www.ebay.com/itm/257294464067), a business seller in Israel | "30-day returns, buyer pays return shipping; last unit" (Sterling's read, Dec 17; the Pi got 403s) | 30 days from delivery; in hand about Dec 28 - Jan 8 (not shown), closes about Jan 27 - Feb 7 | buyer (remorse); seller if not as described | to Israel: $100-250, plus the import fee (about $120) lost | none stated | none | [T-M1d](#t-m1d-zaber-stage) | the day it lands on a bench supply; else Jan 5-6 (Chris, Josh) | **high** |
+| **L1** laser, IPG YLR-400-SM-EOS, used, $2,099.99 + freight | OCO Industrial, El Paso TX: [own store, M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860), or [eBay 287712672728](https://www.ebay.com/itm/287712672728) | store: "30-day guarantee from delivery, with an RMA"; "The buyer is responsible for return shipping" ([returns page](https://ocoindustrial.com/returns-privacy/), Pi, 09:00 UTC). eBay: "30 days returns. Seller pays for return shipping." (Pi, Nov 25) | 30 days from delivery; in hand Dec 28 - Jan 5, closes **Jan 27 - Feb 4** | store: buyer; eBay: seller | LTL, 100 lb, 26 x 30 x 16 in, crated: $300-600 | store: 10 % for change of mind; none for OCO's error | the 30 days: "fix the item ..., refund your money, or replace the item" | [T-L1](#t-l1-laser) | unbox Dec 30 (Josh); power-on when 220 V is in; emission about Jan 13 (with the LSO) | **high** |
+| **L10** chiller, TEYU CW-6000DN 110 V, new, $999 + freight | [Cloudray Laser](https://www.cloudraylaser.com/products/cloudray-s-a-cw-6000-industrial-chiller) | "For laser machine product and high-value products(value ≥$1000) , we don't offer 30-return policy"; "Except for quality problems, you will have to pay for your own shipping costs of item returning" ([refund policy](https://www.cloudraylaser.com/policies/refund-policy)) | accessories: 30 days after receipt (its terms of service say 45); not stated for this order | buyer, except quality problems | box 66 x 48 x 92 cm, 43-62 kg: $200-400 to Cloudray's Portland OR dock | 15 % unopened, 20 % opened, on price + tax + freight | 24 months from the order date (Cloudray); 2 years (TEYU) | [T-L10](#t-l10-chiller) | the day it lands | **high** |
+| **M1d** used Zaber X-LSM150A, $999 + $199 + import fee | [eBay 257294464067](https://www.ebay.com/itm/257294464067), a business seller in Israel | "30-day returns, buyer pays return shipping; last unit" (Sterling's read, Dec 17; the Pi got 403s) | 30 days from delivery; in hand about Dec 28 - Jan 8 (not shown), closes about Jan 27 - Feb 7 | buyer; seller if not as described | to Israel: USPS $90-125, courier $150-300; the ~$120 import fee is lost | none stated | none: Zaber's is "12 months from the date of shipment", to its own buyer | [T-M1d](#t-m1d-zaber-stage) | the day it lands, on a bench supply; else Tue Jan 5 (Chris, Josh) | **high** |
+| **L3** scan head, SCANLAB hurrySCAN 25, used, $1,286.29 + $53.73 | [eBay 358291508540](https://www.ebay.com/itm/358291508540), CDN Systems LLP, Leander TX | "Used", "Removed from a working system"; 30-day returns, buyer pays (Pi, 03:16 UTC) | 30 days from delivery; in hand Dec 18-22, closes **Jan 17-21** | buyer; seller if not as described | UPS Ground, $1,300 declared: $50-80 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L5b; Tue Jan 5 if 350 EB is closed | medium |
+| **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; 30-day returns, buyer pays (Pi, 03:15 UTC) | 30 days from delivery; in hand Dec 21-29, closes Jan 20-28 | buyer; seller if not as described | $20-35 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 | medium (the driver) |
+| **G5** trace O2 analyzer, Alpha Omega Series 3000, used, $650 + $27.65 | [eBay 327057111430](https://www.ebay.com/itm/327057111430), SURPLUSASSETHOLDINGSINC, Galion OH | used, "LAST ITEM AVAILABLE"; 30-day returns, buyer pays (Pi, 03:17 UTC) | 30 days from delivery; in hand Dec 21-28, closes Jan 20-27 | buyer; seller if not as described | $30-60 | none stated | none stated; [Process Insights](https://www.process-insights.com/products-3/oxygen-analyzers/rma-for-oxygen-monitors/) evaluates used units for a fee | [T-G5](#t-g5-trace-o2-analyzer) | air: the day it lands (Audrey); argon: Thu Jan 7 | low |
+| **L4** f-theta lens, LINOS 4401-288-000-20, used, $539.99 | [eBay 298724791756](https://www.ebay.com/itm/298724791756), Maverick Industrial Sales, Baroda MI | used, "30-day warranty"; 30-day returns, seller pays (Pi, 03:17 UTC) | 30 days from delivery; in hand Dec 21-23, closes Jan 20-22 | seller | $20-40, on the seller's label | none stated | 30 days | [T-L4](#t-l4-lens) | the day it lands (Audrey); on L3's thread Dec 29 | low |
+| **C1** refurbished Dell OptiPlex 7060 Tower, $414.99 | [Reebelo](https://reebelo.com/collections/dell-optiplex-7060-tower) (CNB Computers USA, Houston TX) | "you can return your device for free. Please get in touch with our customer service team within 30 days after the delivery date to receive your prepaid return label." ([policy](https://reebelo.com/policies/warranty-and-refund-policy)) | 30 days from delivery; in hand Dec 21-24, closes Jan 20-23; damage within "4 business days following delivery" | Reebelo (prepaid label) | $0 | none stated | "up to 12-Month Vendor Warranty"; void if "opened for repair or diagnosis by anyone other than the vendor" | boots; both PCIe x16 slots; the RTC4 installs | the day it lands (Audrey); Dec 29 with the RTC4 (Josh) | low |
+| **Xometry** CNC: MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 (Q45-2968-7519, about $1,500) and the T3 block MK-24-S (F1e, $256.99) | [Xometry](https://www.xometry.com/service-agreement/), economy ("Least Expensive"), may be made overseas | "Customers may submit a Return Merchandise Authorization (RMA) request for up to 180 days after a part's delivery" ([return policy](https://community.xometry.com/kb/articles/653-xometrys-return-policy)); "YOU MAY NOT CANCEL AN ORDER ONCE IT HAS BEEN PLACED" | custom: no returns; RMA for non-conforming parts within 180 days of delivery | Xometry: "repair or replacement is at Xometry's expense" | Xometry's (not stated) | n/a | "six (6) months from the date of shipment": repair, replace or refund | measure each against its drawing | Mon Jan 4 - Tue Jan 5 (Chris) | medium: a remake from overseas lands after FT-1; 117 EB is the fallback |
+| **SendCutSend** CNC MK-09c, MK-09g ($627.36, card) and laser-cut pieces ($239) | [SendCutSend](https://sendcutsend.com/terms-of-service/) | "if there are problems with your parts, please contact us within 10 days of receiving your shipment." ([terms](https://sendcutsend.com/terms-of-service/)); "If you're not happy with your parts, we'll give you a refund or remake on the spot." ([CNC](https://sendcutsend.com/services/cnc-machining/)) | 10 days from receipt (its [refund policy](https://sendcutsend.com/refund-policy/) says 30); CNC in hand Dec 22-23: **report by Jan 1-2** | "Do not ship your parts back ... unless requested" | usually $0 ("recycle unusable parts") | none stated | remake or refund, case by case | measure against the drawing | Wed Dec 23 (Josh's bench session with MK-09c/g); laser-cut pieces Jan 4-5 | medium (10 days, over the break) |
+| **OSH Cut** laser-cut plates ($674) | [OSH Cut](https://www.oshcut.com/terms-of-service), Spanish Fork UT (will-call) | "notify us in writing of any defects within thirty (30) business days. Failure to do so constitutes acceptance." | 30 business days from receipt; will-call Dec 28, closes about Feb 9 | not stated; drive it back | $0 (about 15 miles) | none stated | "repair, replacement, credit, or refund" | measure against the drawing | the day they're picked up (Audrey) | low |
+| **L8b** chamber window, Edmund #29-606 or #17-561 ($595-905), + cover slide | [Edmund Optics](https://www.edmundoptics.com/return-policy/) | "return a stock product within 30 days of purchase"; "Shipping and handling charges will not be refunded." | 30 days from purchase (placed Fri Dec 18: Jan 17); "accept or reject ... within thirty (30) days after receipt" | buyer (not stated) | $15-25, insured | none stated inside 30 days; "minimum 25%" for 31-120 days | "only products found to be defective are accepted for repair or replacement for a period of one (1) year from invoice date" | [T-L8b](#t-l8b-window) | the day it lands (Audrey) | low |
+| **L9** beam dump, EKSMA 990-0820 ($376, out of stock) | [EKSMA Optics](https://www.eksmaoptics.com/pages/18/terms-conditions), Vilnius | "Standard Products may be returned within 30 (thirty) calendar days from receipt, subject to the Seller's prior written authorisation (RMA)."; damage "no later than ten (10) business days from delivery" | 30 days from receipt; ship date unknown | buyer, "unless the return results from defect" | to Lithuania: $60-150 | "up to twenty percent (20%)" | 12 months from delivery | inspect; flow test on the chiller | the day it lands | medium (no date; import fees are the buyer's) |
 
-## eBay's rules that apply to every eBay buy (L3, L4, L5b, G5, M1d)
+Not ordered now, so not in the table: the JLCPCB scan-controller board (issue 551) isn't on the order list yet (its
+JLC price is due later today). When it is: JLCPCB wants photos with the fault circled ("Circle the location of the
+problem on the picture of the entire board"), assembled boards within "three months from the date of receipt", and its
+refunds can go to "JLC Balance" rather than the card, so ask for the card. Thorlabs is on the list only for S2's glasses
+and F1's mounts ([the rest](#the-rest-of-the-rows-by-seller)).
+
+## The rest of the rows, by seller
+
+Everything else bought now over about $150 comes new from a distributor, through ME Orders unless noted. Their terms
+are routine, but five details matter over the break: who pays the return freight, the deadline to report damage, the
+restocking fee, what can't be returned at all, and whether the refund comes back as a credit only. Quotes read 08:50-09:01
+UTC; a "snippet" is a search engine's copy of the seller's page, not a page read directly.
+
+| seller | rows | window | restocking | damage or shortage: report within | can't be returned | refund | note |
+|---|---|---|---|---|---|---|---|
+| [AutomationDirect](https://cdn.automationdirect.com/static/legal/returnsandwarrantytandc.pdf) | C6, H2b, H5, G7, S1, E1 (part), L6 (part), C2 (part), M2 (part) | "a 45-day money-back period from the date of purchase" | after 45 days, "a graduated scale"; none inside 45 days | "48 hours of receipt" | hazmat goes back at the customer's risk | "credit card or original method of payment" | buyer pays return freight; RMA online |
+| [Digi-Key](https://www.digikey.com/en/help-support/returns-and-order-issues/return-policy) | S1, S5, C4, C3 (part), H2b (part), M2 (part); C5's SDR-240-24, if bought there, is a Marketplace item | "within sixty (60) days of date of invoice"; Marketplace: "within 30 days of date of invoice" | "may be subject to a restocking charge" for customer error | "immediately" (no deadline) | "Non-Cancellable/Non-Returnable" items, custom parts | "a credit to your account with DigiKey" possible | WebFetch read (Digi-Key blocks curl) |
+| [80/20 Inc.](https://8020.net/returns/) | E4, B10, B5 (part), L12 (part), C6 (part), C6b | stock parts "up to 60 days after the date of delivery" | 15 % stock parts, 20 % full-length bars | "cosmetic or shipping concerns within 15 days" | "Products with machining or cuts are not eligible for return" | "original payment method" | everything here is cut to length: check lengths the day they land |
+| [Global Industrial](https://www.globalindustrial.com/returns) (snippet) | B1 workbench ($769, freight), S15, S17 (part) | "within 30 days of receipt" | "15% restocking fee" | "within 5 business days of receipt" | custom and assembled items (summary) | "credit will be issued toward future purchases only" | **B1: inspect the crate at delivery**; the refund is store credit |
+| [Thorlabs](https://media.thorlabs.com/contentassets/dccc49005bd44a67b688dd5fb3acc4e0/thorlabs_terms_and_-agreements.pdf?v=0203022430) | S2 glasses ($652), F1 mounts ($421) | 30 days from purchase, unopened (snippet) | outside 30 days (snippet) | not stated | OEM orders | not stated | opto-mechanics: "Lifetime Warranty"; open S2's box only to fit-check one pair |
+| [Uline](https://img.uline.com/is/content/uline/terms_ENUS_pdf) | S21, S22, S26, S19 (part) | "within 30 days of Customer's receipt" | not stated | freight damage on the delivery receipt; carrier inspection "within 10 business days" | custom and made-to-order | not stated | Uline pays the return if it is at fault |
+| [Brennan Industries](https://brennaninc.com/content/pdf/BI-Terms-of-Sale.pdf) | G3b, G7, G9 | "within one (1) year from date of purchase" | "twenty percent (20%)" minimum | "five (5) business days after receipt" | "Non-stock, special order ... custom items" | credit, within a year | count fittings on arrival |
+| [Safety Emporium](https://www.safetyemporium.com/policies/) | S19 Met-L-X ($484) | "within 30 days of receipt" | "up to 25%" on some items | the same 30 days | custom and "consumable" items | "the same method used to transact the original purchase" | a 50 lb pail: don't open it to check |
+| [Solutions Direct](https://www.solutionsdirectonline.com/return-policy) | E1 stainless box ($694) | "purchased within the last 30 days, unused, in the original carton" | "varies by manufacturer" | not stated | custom orders | not stated | the box is cut on the VF-4 Jan 6: check it before cutting |
+| [Digilent](https://digilent.com/shop/shipping-returns/) | C3's MCC 134 and MCC 128 HATs ($352) | sold through distributors ("Purchase from one of our distributors"), whose terms apply; Digilent's own: "within 30 days of purchase" | Digilent's own: "Opened or used items being returned will be charged a 20% restocking fee." | not stated | not stated | not stated | buy from Digi-Key with the rest of C3, so Digi-Key's 60 days apply |
+| [McMaster-Carr](https://www.mcmaster.com/returns) | G4, F1 (part), G3b (part), G7 (part), F1t (part) | "There is no time limit on returns" | "There are no restocking fees." | not stated | not stated | "Credit will be given to the original purchaser" | the easiest returns on the list |
+| Swagelok (Salt Lake center: no posted terms; [Cleveland's](https://cleveland.swagelok.com/en/resources/terms-and-conditions) as an example) | G10, G3b (part) | "within 60 days of invoice date" | "a minimum 25% restocking charge" | "within 5 days after receipt" | specials, custom assemblies, tubing | not stated | ask the Salt Lake center for its terms |
+| [PartsSource](https://www.partssource.com/policies/termsandconditionofsale) | S18 non-sparking tools ($387) | "within five (5) business days of the original date of receipt" | "a minimum twenty-five percent (25%)" | the same 5 business days | every line "under $250 is non-returnable" | credit in 15 business days | **effectively final sale**: open and check the day it lands |
+| [LulzBot](https://lulzbot.com/sites/5ea1795e2cee8d0001d7d424/assets/695ea1ffe5eda76170e06230/LulzBot_Limited_Warranty_and_Return_Policy.pdf) | H1 heaters ($300) | "within thirty (30) days of purchase" | 15 % | not stated | "Products that have been used or fully/partially installed" | "the original form of payment" | check resistance before fitting (installed heaters can't go back) |
+| [Global Test Supply](https://www.globaltestsupply.com/content/returns), [Baker's Gas](https://bakersgas.com/policies/refund-policy) | G1b flowmeter and regulator | 30 days of receipt; Baker's: "within 14 days of the receipt" | Baker's: "up to 25%" on special orders | Baker's: "within 24 hours" | used items (Baker's) | credit; Baker's: the payment method | test the regulator on the cylinder Jan 7 |
+| [DENIOS US](https://www.denios-us.com/terms-conditions) | S17 bonding cable ($107) | "within 30 days from receipt of delivery" | "a 25% restocking fee" plus both ways' shipping | to the carrier | "Damaged items will not be refunded" | not stated | McMaster's reel ($295) returns more easily |
+| [TRC Electronics](https://www.trcelectronics.com/policies/refund-policy) | H2b's Mean Well HRP-600-24 ($153), L6 ($96), C5 ($140), C2 (part) | "within 60 days of sale" for resellers | "a minimum of 25%" | not stated | **"All orders to end-users are non-cancelable and non-returnable."** | not stated | final sale for the lab: check it powers up on arrival |
+| [CanaKit](https://www.canakit.com/Pages/FAQs.aspx) | C2 Raspberry Pi kit ($110) | "within 15 calendar days of receipt" | 15 % | "within 5 business days" | not stated | not stated | boot it the day it lands |
+| StepperOnline (snippet), Amazon | M2's piston parts (card) | 30 days of receipt; Amazon: holiday buys "can be returned through January 31, 2027" | StepperOnline 10 % | to the carrier | not stated | the card | low value |
+| [Speedy Metals](https://www.speedymetals.com/t-returns.aspx), MSC (snippet) | F1, F1t, G10, G3b, M3 stock | none on cut stock: "does not accept returns on cut pieces of metal" | - | - | cut stock (MSC: "final sale") | replacement if "processed incorrectly" | measure lengths on arrival |
+| JMAC Supply | S4 room O2 monitor ($554) | not read (the site refused every route) | - | - | - | - | ask at order; or Kele's Macurco OX-6 (order-now section 3) |
+| local gas supplier | G2 (cylinder rental and first fill) | a rental: the cylinder goes back when empty | - | leaks or a bad valve: refuse the cylinder at delivery | - | - | check the valve and the fill pressure on arrival |
+
+## eBay's rules that apply to every eBay buy (L3, L4, L5b, G5, M1d, and L1 if bought there)
 
 Read live through the lab Pi at 08:51-08:52 UTC on Dec 17, from eBay's
 [Money Back Guarantee policy](https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210)
@@ -82,6 +178,42 @@ and its [Business Equipment Purchase Protection](https://www.ebay.com/help/buyin
   that should apply, and the Zaber (Israel) can't use the business protection in any case.
 - **Import charges:** not covered when "The buyer didn't pay applicable import charges". Pay M1d's import fee when
   the carrier asks, or the stage goes back to Israel at our loss.
+
+## Return shipping estimates
+
+None of these is a carrier's quote; each is from the part's weight and size and the sender's own charge for the same
+lane where the listing showed one.
+
+| part | basis | estimate |
+|---|---|---|
+| L1 laser | OCO's page: "Weight 100 lbs", "Dimensions 26 × 30 × 16 in". One pallet, about 150 lb crated, class 85-100, Provo to El Paso (about 870 miles), dock to dock, insured for $2,100. A 100 lb box fits UPS's limits, but a fiber laser shouldn't go as a parcel | **LTL $300-600** (the same range `order-now.md` uses for the trip in) |
+| L10 chiller | TEYU: "Package dimension 66 × 48 × 92cm"; 43-62 kg gross; to Cloudray's Portland OR dock. If Cloudray wanted it in China instead, air freight would cost several times more | **LTL or UPS Ground $200-400** |
+| M1d stage | about 4-7 lb boxed. USPS Notice 123 (read Dec 17): Israel is price group 4; Priority Mail International retail $89.15 (4 lb) - $107.35 (7 lb), Priority Mail Express International $102.20-121.55; a courier $150-300. The import fee (about $120) and any carrier brokerage fee are lost | **$90-125 by USPS, plus insurance** |
+| L3 head | the seller charged $53.73 UPS Ground for the trip in; insure for $1,300 | $50-80 |
+| G5 analyzer | the seller charged $27.65 USPS Ground Advantage for the trip in | $30-60 |
+| L5b card | 1-2 lb box, insured for $340 | $20-35 |
+| L4 lens | the seller pays | $0 to us |
+| L8b window | a small box, insured | $15-25 |
+| L9 dump | small box to Lithuania | $60-150 |
+| C1 PC | Reebelo's prepaid label | $0 |
+| Xometry, SendCutSend, OSH Cut pieces | the shops pay or say to recycle; OSH Cut is a 15-mile drive | about $0 |
+
+## Paying, and how refunds come back
+
+- **Sterling's card (one transaction each, under $3,500):** L1, L3, L4, L5b, G5, M1d, C1, SendCutSend's CNC pieces,
+  the piston parts (Amazon, StepperOnline), and L9 if it's bought. Refunds go back to the card: eBay: "For most
+  purchases, buyers are refunded to their original payment method"; Reebelo: "to your original form of payment";
+  SendCutSend: "applied to your credit card or original method of payment". BYU's card agreement (a search engine's
+  copy; the page came back empty through the rig) puts returns on the cardholder and says merchants credit the card, never cash or
+  store credit. So when SendCutSend offers a gift-card code or JLCPCB its "JLC Balance", ask for the card instead.
+- **ME Orders:** Xometry, OSH Cut, Edmund, Cloudray and the distributors. A return there is an RMA against BYU's order
+  and a credit to its account, and the office may not process one until Mon Jan 4. Global Industrial's refund is
+  "credit ... toward future purchases only". Nothing in the window depends on the office, though: report damage and
+  request an RMA from the receiving end (Audrey, with the PO number and photos), and let the office handle the credit.
+- **Requisitions and POs:** none now (the Zaber requisition is off).
+- **Freight on delivery:** for L1, B1 and L10, inspect the crate at the dock and write any damage on the delivery
+  receipt before signing. Uline asks for it; Edmund, OCO and Cloudray put transit risk on the buyer once the goods leave
+  them.
 
 ## Incoming tests
 
@@ -152,11 +284,89 @@ connector. In Zaber Launcher: detect the device and read its firmware and serial
 home again. Put a dial indicator on the carriage and repeat home-then-move-to-100 mm five times. Pass: detected, homes
 without a fault, full 152.4 mm travel, smooth and quiet, and repeats within 0.02 mm on the indicator.
 
-## Per-seller notes
+### T-L10, chiller
 
-### L1, the laser (OCO Industrial)
+The day it lands (about 1 h): inspect the crate before signing (Cloudray: "please contact us immediately"), photograph
+the nameplate (CW-6000DN, 110 V 60 Hz). Fill with distilled water, run it on a 120 V 20 A outlet with the outlet and
+return joined by a hose loop, and set 22 °C. Pass: no leaks, no flow or level alarm, and it holds 22 ± 0.5 °C for 30 min
+after settling.
 
-Read through the lab Pi at 03:14 UTC on Dec 17 ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)):
-'Used - Good Condition'; 'Ships from El Paso, TX. Most orders head out the same day. Big machinery and palletized loads
-go LTL freight.'; a 30-day guarantee from delivery, with an RMA. OCO's own policy pages are being read again now; the
-next push quotes them (who pays return freight, restocking, dead-on-arrival handling).
+### T-L8b, window
+
+The day it lands (Audrey, 10 min): check the label (#29-606 NIR II coated, or #17-561 uncoated) and measure Ø100 x 5 mm
+with calipers, handling it by the edge in gloves. Under a flashlight, look for chips at the edge and scratches or
+coating defects in the clear aperture. Pass: the right part, in size, no damage. Leave it in its box until MK-02a's seat
+is ready, so it stays returnable.
+
+### T-C1, PC
+
+The day it lands (Audrey, 20 min): report shipping damage within Reebelo's 4 business days. Boot it, check Windows
+activates, and note the RAM, the drive's health (SMART) and two full-height PCIe x16 slots. Pass: boots clean, both
+slots present. The RTC4 goes in on Dec 29; fitting a card isn't "opened for repair", but keep the case seals intact
+where there are any.
+
+### T-pieces, made-to-order pieces (Xometry, SendCutSend, OSH Cut)
+
+The day they land: against Audrey's receiving checklist (Dec 19-20), measure each piece's critical dimensions on its
+drawing, check threads and hole counts, and photograph anything out of tolerance with a scale in the frame. Report the
+same day, with photos: SendCutSend within 10 days, OSH Cut within 30 business days, Xometry within 180 days.
+
+## Incoming-test schedule
+
+The people and days are [`break-plan.md`](break-plan.md)'s. BYU holidays: Dec 24-25 and Dec 31 - Jan 1. Dec 28-30 are
+working days if 350 EB takes in packages; the last column is the plan if it doesn't (everything that lands after Dec 23
+is then in hand Mon Jan 4).
+
+| day | who | tests | if 350 EB is closed Dec 24 - Jan 1 |
+|---|---|---|---|
+| Mon Dec 21 - Wed Dec 23 | Audrey (receiving), Josh | open every box the day it lands: T-L3 step 1 (head), T-L4 (lens), T-G5 (air), T-C1 (PC), T-L8b (window), T-pieces for SendCutSend's CNC pieces (**Wed Dec 23, Josh's bench session: report by Jan 1-2**) | same |
+| Mon Dec 28 | Audrey | the first checks on whatever landed over Christmas; OSH Cut's will-call pieces (T-pieces) | nothing lands; OSH Cut's pickup still works |
+| Tue Dec 29 | Josh (after the Pi I/O node), Audrey | **T-L3 + T-L5b as a pair** (2 h), L4 on L3's thread | moves to Tue Jan 5 |
+| Wed Dec 30 | Josh | **T-L1 steps 1-2** (the laser check-in: crate, label, fiber, interlock pins; no power) | moves to Mon Jan 4 or Tue Jan 5 |
+| Mon Jan 4 | Chris, Audrey | T-pieces for Xometry's six pieces; M1d's first look if it has landed | + the first checks on everything held over the break |
+| Tue Jan 5 | Chris, Josh, Audrey | **T-M1d** (C5's 48 V supply and M1e's cable in); SendCutSend's laser-cut pieces | + the L3/L5b pair test and T-L1 steps 1-2 |
+| Wed Jan 6 - Fri Jan 8 | all | T-G5 on G2's argon (Thu Jan 7); T-L1 step 3 once a 220 V outlet exists; T-L10 the day the chiller lands | same |
+| about Wed Jan 13 | Josh, Chris, with the LSO | **T-L1 step 4** (low power into the dump), if the LSO, the circuit, the chiller and L9 are ready | same |
+
+**Last days to ask for a return** (30 days from delivery unless noted; eBay counts from the estimated delivery date if
+the package comes late):
+
+| part | in hand | window closes | test planned | can it be met? |
+|---|---|---|---|---|
+| SendCutSend CNC | Dec 22-23 | Jan 1-2 (10 days) | Wed Dec 23 | yes, if the pieces are measured that day |
+| L3 | Dec 18-22 | Jan 17-21 | Tue Dec 29 (Tue Jan 5) | yes, 12-23 days spare, if the RTC4 software is in hand |
+| L8b | Dec 23-30 | Jan 17 (30 days from purchase) | the day it lands | yes |
+| L4 | Dec 21-23 | Jan 20-22 | the day it lands | yes |
+| C1 | Dec 21-24 | Jan 20-23 | the day it lands; Dec 29 | yes |
+| G5 | Dec 21-28 | Jan 20-27 | the day it lands; argon Jan 7 | yes |
+| L5b | Dec 21-29 | Jan 20-28 | Tue Dec 29 (Tue Jan 5) | yes, if the RTC4 software is in hand |
+| L1 | Dec 28 - Jan 5 | Jan 27 - Feb 4 | steps 1-2 Dec 30; power-on with 220 V; emission about Jan 13 | **at risk:** steps 1-3 yes once 220 V exists; emission only if the LSO, the circuit, the chiller and L9 are ready by about Jan 25. Fix: OCO's written extension or a pre-ship video (messages above), or buy through eBay |
+| M1d | about Dec 28 - Jan 8 | about Jan 27 - Feb 7 | Tue Jan 5, or the day it lands | yes, if C5's 48 V supply and M1e's cable come by about Jan 20 (or a lab supply does) |
+| L10 | not known | not known | the day it lands | **unknown** until Cloudray answers; don't order without a written ship date and return terms |
+| OSH Cut | Dec 28 | about Feb 9 (30 business days) | the day they're picked up | yes |
+| Xometry | Jan 4-5 | 180 days | Jan 4-5 | yes; a remake can't make FT-1 (Jan 11), so 117 EB is the fallback |
+
+## Method and caveats
+
+- **Live reads, Dec 17 (UTC):**
+  - OCO's returns page and the M6860 page, through the lab Pi (headed Chrome over the CubXL Pi's tunnel, which exits
+    through BYU's network), 09:00-09:01. OCO's site refused the runner itself (HTTP 429, a Vercel check).
+  - eBay's Money Back Guarantee and Business Equipment Purchase Protection pages, through the Pi, 08:51-08:52.
+  - Cloudray, Reebelo, Edmund, EKSMA, University Wafer, Esco Optics, Zaber, TEYU, IPG, SCANLAB and Process Insights:
+    08:49-08:55, page text fetched directly; every quote was checked against the fetched text.
+  - Xometry, SendCutSend, OSH Cut, JLCPCB, 80/20, Speedy Metals: 08:50-08:55, the same way. MSC's pages refused every
+    route, so its lines are search snippets.
+  - The distributors: 08:50-09:01. Digi-Key, McMaster, Uline's FAQ and Amazon were read through a page fetcher (their
+    sites refuse plain downloads); Global Industrial, Thorlabs' 30-day rule and StepperOnline are search snippets.
+  - USPS Notice 123 (international prices), 08:58.
+- **eBay item pages refused every read today**, from the runner and through the Pi (HTTP 403 at 08:50; the same since
+  about 06:00). So the eBay listings' terms are the lab Pi's reads of 03:14-03:22 UTC on Dec 17
+  ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)), Sterling's read of the Zaber listing, and
+  the Nov 25 Pi read of OCO's eBay listing ([`../../analysis/robotbuild_data/ebay-recheck.csv`](../../analysis/robotbuild_data/ebay-recheck.csv)).
+  Re-read each listing's returns line at checkout.
+- **Not read:** JMAC Supply (every route refused), the Salt Lake Swagelok center's terms (no page), BYU's card agreement
+  (the page came back empty; a search engine's copy is used), and the category each eBay listing sits in (the item pages
+  refused).
+- **Estimates:** every return-shipping figure above. The in-hand dates and the people are `order-now.md`'s and
+  `break-plan.md`'s, not re-derived.
+- **Terms change.** A seller's page at checkout, and anything it confirms in writing, outrank this page.
