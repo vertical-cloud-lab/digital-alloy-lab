@@ -44,7 +44,7 @@ fallback pressure, the pressure test's criterion, and the relay and `ftctl` code
   A cheaper route is to keep the FS-150, measure its falling point on the loop, and keep it only if it opens at
   3.6 L/min or more. This only matters when a water-cooled laser is on the loop: FT-1's YLR-300-AC is air-cooled,
   and its switch position is jumpered.
-- **Bleeds and vent: three bleed valves and a vented tank, about $60–110 (estimate).** The bleeds go at the loop's
+- **Bleeds and vent: three bleed valves and a vented tank, about $70–110 (estimate).** The bleeds go at the loop's
   three high points: the scan head's return, the laser's water block return, and the heat exchanger's upper
   loop-side port. The tank gets a third bulkhead on top, with a screened breather vent. The returns already drop into
   the tank's headspace, so the tank is where air leaves the loop; the bleeds are for the first fill and after
@@ -176,17 +176,22 @@ bubbles along at the branch speeds: about 1.2 m/s in the 3/8 in. branch hose at 
 outlet, the laser block and the head, in that order, until each runs clear. Repeat after any service that opens the
 loop.
 
-## 4. Parts this changes (rows for `bom-rows.csv` and `parts-loop.csv`)
+## 4. Parts this changes (in `parts-loop.csv` and `bom-rows.csv`)
 
 | Row | Change | Price |
 |---|---|---|
 | W5 | the external bypass with Procon's D spring (30–59 psi), range confirmed in writing; fallbacks as in §1 | $87.32 as listed for the 10820 (2026-12-17); the D version not read |
-| W22 (laser branch) | Gems FS-200 adjustable 26615 + two 1 in. × 1/2 in. bushings, set in place; the head branch keeps its FS-150 | $200–400 (estimate; not read) |
+| W22b (new, quantity 0) | Gems FS-200 adjustable 26615 + two 1 in. × 1/2 in. bushings, set in place, for the laser branch with a water-cooled laser; W22 then drops to 1, and the head branch keeps its FS-150 | $200–400 (estimate; not read) |
 | W37 (new) | three bleeds: head return, laser block return, HX outlet | $45–65 (estimate) |
 | W38 (new) | tank vent: 1/2 in. PP bulkhead + screened breather | $25–45 (estimate) |
 
-The loop's total changes by about $300–500 with a water-cooled laser (estimate), or $70–110 without one (bleeds and
-vent only).
+The loop's total changes by about $130–370 with a water-cooled laser (estimate: the FS-200 less one FS-150 at
+$136.99, plus the bleeds and the vent), or $70–110 without one (the bleeds and the vent only).
+
+These rows are in [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv) (W5 changed; W22b, W37 and W38 added at
+its end) and in [`bom-rows.csv`](bom-rows.csv) for PR 473. With them, `cooling.py`'s sum of the rows the loop buys
+goes from $3,472 (34 lines) to $3,562 (36 lines), still about $3,500. `cooling.py` wasn't rerun here, because the
+consistency run is editing it and its outputs now; its next run picks the rows up.
 
 ## Sources
 
