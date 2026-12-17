@@ -9,6 +9,8 @@ Inputs (all in the repo):
   adds.csv                     the lines bought now in place of the ones a decision takes out
   mcmaster-2026-12-17.csv,     live reads from Sterling's machine on Dec 17 (issue 544 follow-ups), laid over the
   digikey-2026-12-17.csv       order rows' prices
+  reads-2026-12-17.csv         this run's second pass through the lab Pi rig; rows with a bom_id and use_price=yes
+                               (in-stock distributors for parts Digi-Key quotes months out) are laid over last
 
 Outputs:
   out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
@@ -43,6 +45,7 @@ DECISIONS = HERE / "decisions.csv"
 ADDS = HERE / "adds.csv"
 MCMASTER = HERE / "mcmaster-2026-12-17.csv"
 DIGIKEY = HERE / "digikey-2026-12-17.csv"
+READS = HERE / "reads-2026-12-17.csv"
 
 # Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
 # earlier and are marked "re-read pending" until a local or API read lands (Sterling's follow-up, Dec 17).
@@ -104,6 +107,17 @@ def overlay_prices(rows):
                 q = MONEY(r["qty_FT-1"]) + MONEY(r["spares"])
                 r["pack_usd_live"] = float(d["price_usd_qty1"])
                 r["ext_live"] = round(max(q, MONEY(r["packs"])) * float(d["price_usd_qty1"]), 2)
+    for x in read(READS) if READS.exists() else []:
+        if not x["bom_id"] or x["use_price"] != "yes":
+            continue
+        was = notes.get(x["bom_id"], "")
+        notes[x["bom_id"]] = (f"in stock at {x['vendor']}: {x['stock']} at ${float(x['price_usd']):.2f}, read "
+                              f"{x['read_utc']}" + (f"; earlier: {was}" if was else ""))
+        for r in rows:
+            if r["bom_id"] == x["bom_id"]:
+                q = MONEY(r["qty_FT-1"]) + MONEY(r["spares"])
+                r["pack_usd_live"] = float(x["price_usd"])
+                r["ext_live"] = round(max(q, MONEY(r["packs"])) * float(x["price_usd"]), 2)
     return notes
 
 
@@ -353,7 +367,7 @@ def md_summary(t, prow):
         "|---|---:|---:|",
         f"| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | "
         f"{usd(t['before_hardware_order_rows'])} | {usd(t['services_order_rows'])} |",
-        f"| Before, with the Dec 17 McMaster and Digi-Key reads | {usd(t['before_hardware_with_dec17_reads'])} | |",
+        f"| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | {usd(t['before_hardware_with_dec17_reads'])} | |",
         f"| **Now:** bought for the first working FT-1 (Ø40 bed) | **{usd(t['now_hardware'])}** | |",
         f"| + shipping known but not in the prices | {usd(t['now_shipping_known'])} | |",
         f"| + Utah sales tax, 7.45 %, on card and eBay buys ({usd(t['now_taxed_purchases'])}; ME Orders and POs are exempt) "
@@ -521,9 +535,12 @@ a little from the single prices in the sections below. Prose rounds to the neare
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
   - **Substituted:** {subs}: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
-  - **Interlock parts with long Digi-Key leads:** the Omron G9SE-201 safety relay (17 weeks) and the IDEC FB3W-413Z
-    control box (27 weeks), read Dec 17 with no stock figure. Approve them, and find stock elsewhere before the order
-    goes in (the budget README's second pass).
+  - **Interlock parts: buy them where they're in stock, not from Digi-Key** (17 and 27 week leads there). Findchips,
+    Dec 17 06:11 UTC: the Omron G9SE-201 safety relay, 30 at Onlinecomponents.com / Master Electronics ($217.00) or
+    924 at Newark ($300.36); the IDEC FB3W-413Z control box, 17 at RS, formerly Allied ($54.61). It's a 4-hole box,
+    which fits the station's four operators. Confirm the counts at checkout: those pages refused the rig.
+  - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
+    buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
 
 """
     return head + md_order_now(on, adds) + "\n\n" + md_order_rows(on) + "\n"

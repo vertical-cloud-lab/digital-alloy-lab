@@ -11,10 +11,10 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 - **New order-now total: about $13,500** (the Dec 16 list said about $21,500).
   Order soon: about $12,000 (was about $17,500). Wait: about
-  $3,000 (was about $16,000).
+  $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $31,975 of hardware, $32,956 with known shipping and the tax on card and
+- **All of it: $31,122 of hardware, $32,102 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $27,283, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
@@ -30,17 +30,20 @@ a little from the single prices in the sections below. Prose rounds to the neare
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
   - **Substituted:** C1, G10b, L10w, M1d, M2, P1: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
-  - **Interlock parts with long Digi-Key leads:** the Omron G9SE-201 safety relay (17 weeks) and the IDEC FB3W-413Z
-    control box (27 weeks), read Dec 17 with no stock figure. Approve them, and find stock elsewhere before the order
-    goes in (the budget README's second pass).
+  - **Interlock parts: buy them where they're in stock, not from Digi-Key** (17 and 27 week leads there). Findchips,
+    Dec 17 06:11 UTC: the Omron G9SE-201 safety relay, 30 at Onlinecomponents.com / Master Electronics ($217.00) or
+    924 at Newark ($300.36); the IDEC FB3W-413Z control box, 17 at RS, formerly Allied ($54.61). It's a 4-hole box,
+    which fits the station's four operators. Confirm the counts at checkout: those pages refused the rig.
+  - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
+    buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,760 | $13,331 |
+| now | 23 | $22,707 | $13,278 |
 | soon | 59 | $18,925 | $12,168 |
-| wait | 17 | $16,425 | $3,249 |
+| wait | 17 | $16,425 | $2,448 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,110** | **$28,748** |
+| **total** | **100** | **$58,057** | **$27,894** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -64,7 +67,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | MON1 | Layer camera | now | later | $0 | $819 | after first coupons |
 | MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg) | now | later | $0 | $1,428 | after first coupons |
 | MON4 | Coaxial photodiode | now | later | $0 | $1,872 | after first coupons |
-| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now | $971 | $0 |  |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now | $918 | $0 |  |
 | S17 | Grounding and bonding | now | buy now | $222 | $0 |  |
 | S19 | Powder spill kit | now | buy now | $796 | $0 |  |
 | B1 | Workbench | soon | buy now | $769 | $0 |  |
@@ -143,7 +146,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S28 | Eyewash | wait | later | $0 | $250 | if EHS asks |
 | S3 | Class D extinguisher | wait | already in the lab | $0 | $0 | never (unless EHS wants a second unit at the bench) |
 | S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  |
-| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $2,000 | $0 |  |
+| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,199 | $0 |  |
 <!-- END budget-35k -->
 
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own

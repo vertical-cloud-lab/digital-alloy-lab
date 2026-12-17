@@ -1,28 +1,28 @@
 {
   "cap": 35000.0,
   "before_hardware_order_rows": 61254.49,
-  "before_hardware_with_dec17_reads": 61407.0,
+  "before_hardware_with_dec17_reads": 61354.22,
   "services_order_rows": 10260.97,
-  "now_hardware": 31975.33,
+  "now_hardware": 31121.55,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7661.33,
   "now_sales_tax": 570.77,
-  "now_total": 32956.26,
-  "headroom": 2043.74,
-  "now_total_if_tax_on_everything": 34767.65,
+  "now_total": 32102.48,
+  "headroom": 2897.52,
+  "now_total_if_tax_on_everything": 33850.27,
   "later_hardware": 27283.3,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 59258.63,
+  "full_machine_hardware": 58404.85,
   "passes": true,
   "order_list_under_cap_by_group": {
     "soon": 12167.98,
-    "wait": 3249.31,
-    "now": 13330.64
+    "wait": 2448.31,
+    "now": 13277.86
   },
-  "order_now_total": 13330.64,
+  "order_now_total": 13277.86,
   "order_soon_total": 12167.98,
-  "order_wait_total": 3249.31,
-  "order_list_total_now": 28747.93,
+  "order_wait_total": 2448.31,
+  "order_list_total_now": 27894.15,
   "not_on_order_list_now": 3227.4,
   "by_area": {
     "Lab safety equipment": {
@@ -86,8 +86,8 @@
       "later": 0.0
     },
     "Safety chain": {
-      "before": 1215.14,
-      "now": 1215.14,
+      "before": 1162.36,
+      "now": 1162.36,
       "later": 0.0
     },
     "Raw stock for made parts": {
@@ -102,7 +102,7 @@
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 4660.63,
+      "now": 3859.63,
       "later": 0.0
     }
   },
@@ -183,6 +183,14 @@
       ]
     },
     {
+      "cut": "Chilled-water loop (L10w): a TEYU CW-6000DN chiller",
+      "saved_now": 2273.22,
+      "risk": 2,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
       "cut": "Acoustic emission (MON5)",
       "saved_now": 1014.54,
       "risk": 1,
@@ -212,14 +220,6 @@
       "risk": 1,
       "categories": [
         "from PSC stock"
-      ]
-    },
-    {
-      "cut": "Chilled-water loop (L10w): a TEYU CW-6000DN chiller",
-      "saved_now": 1472.22,
-      "risk": 2,
-      "categories": [
-        "substitute"
       ]
     },
     {

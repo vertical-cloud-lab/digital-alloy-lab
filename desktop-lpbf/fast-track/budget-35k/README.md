@@ -12,11 +12,11 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $33,000 of hardware, with tax and shipping where known.** That leaves about $2,000 under the cap.
+- **Now: about $32,000 of hardware, with tax and shipping where known.** That leaves about $3,000 under the cap.
   It buys a working FT-1 on the Ø40 bed: the used laser, scan head, lens and scan card, the sealed Class 1 box and its
   interlocks, eyewear, the room O₂ monitor, the beam dump, FT-0's 27 L/min gas line, the heated Ø40 bed, the control
   cabinet, a used Zaber recoater and a BYU-built screw piston.
-- **Later: about $27,500 more**, for about $59,500 of hardware in the eventual machine. That's the monitoring, the T3
+- **Later: about $27,500 more**, for about $58,500 of hardware in the eventual machine. That's the monitoring, the T3
   and Ø25 beds, the chilled-water loop, the two new Zaber stages, a glovebox and the safety items EHS hasn't asked
   for yet. About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
 - **Before: about $61,500** of hardware in the order rows, or $59,000 in `bom-full`'s shop route, which the issue
@@ -30,7 +30,7 @@ the tables give each sum to the dollar.
   - the two Zaber stages become a used Zaber recoater and a BYU-built screw piston: about $4,500;
   - the T3 and Ø25 beds' parts wait, and the Ø40 bed runs on FT-0's smaller gas line: about $2,500;
   - a glove bag in place of the glovebox: about $2,500;
-  - a chiller in place of the chilled-water loop: about $1,500;
+  - a chiller in place of the chilled-water loop: about $2,500;
   - the rest (PSC's wire, a refurbished PC, the cylinder stand, the bump-test kit, eyewash and first aid, and the
     atomizer's powder storage in place of a new cabinet): about $3,500.
 
@@ -38,20 +38,20 @@ the tables give each sum to the dollar.
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,254 | $10,261 |
-| Before, with the Dec 17 McMaster and Digi-Key reads | $61,407 | |
-| **Now:** bought for the first working FT-1 (Ø40 bed) | **$31,975** | |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,354 | |
+| **Now:** bought for the first working FT-1 (Ø40 bed) | **$31,122** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,661; ME Orders and POs are exempt) | $571 | |
-| **Now, total against the $35,000 cap** | **$32,956** | |
-| Headroom under the cap | $2,044 | |
-| Now, if tax were charged on everything | $34,768 | |
+| **Now, total against the $35,000 cap** | **$32,102** | |
+| Headroom under the cap | $2,898 | |
+| Now, if tax were charged on everything | $33,850 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,283** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
-| **Full machine, now + later** | **$59,259** | |
+| **Full machine, now + later** | **$58,405** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
-**order now about $13,500, order soon about $12,000, wait about $3,000** (each row's status there), plus about
+**order now about $13,500, order soon about $12,000, wait about $2,500** (each row's status there), plus about
 $3,000 of made pieces bought outside and build consumables that sit in its sections 5 and 5b.
 
 ## The cut plan, ranked by dollars saved per unit of risk
@@ -76,11 +76,11 @@ in the BOM, marked with its phase.
 | 4 | NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP | already in the lab | $3,190 | 2 | $1,595 | if the lab's Nilfisk fails either check, buy S20 (McMaster 5572N116, $3,189.78 read Dec 17) |
 | 5 | Raking lights (MON2, MK-21) | defer | $1,440 | 1 | $1,440 | after first coupons |
 | 6 | Glovebox (P1): a glove bag | substitute | $2,600 | 2 | $1,300 | next budget (if EHS or the first loads call for a glovebox) |
-| 7 | Acoustic emission (MON5) | defer | $1,015 | 1 | $1,015 | after first coupons |
-| 8 | Class D extinguisher (S3): the room's Amerex B570 | already in the lab | $920 | 1 | $920 | never (unless EHS wants a second unit at the bench) |
-| 9 | Zaber X-VSR20A piston (M2): the BYU-built screw piston | substitute | $2,681 | 3 | $894 | upgrade, and with the T3 bed (100 N for its two O-rings) |
-| 10 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
-| 11 | Chilled-water loop (L10w): a TEYU CW-6000DN chiller | substitute | $1,472 | 2 | $736 | if Facilities approves the tie-in and a later budget pays for it |
+| 7 | Chilled-water loop (L10w): a TEYU CW-6000DN chiller | substitute | $2,273 | 2 | $1,137 | if Facilities approves the tie-in and a later budget pays for it |
+| 8 | Acoustic emission (MON5) | defer | $1,015 | 1 | $1,015 | after first coupons |
+| 9 | Class D extinguisher (S3): the room's Amerex B570 | already in the lab | $920 | 1 | $920 | never (unless EHS wants a second unit at the bench) |
+| 10 | Zaber X-VSR20A piston (M2): the BYU-built screw piston | substitute | $2,681 | 3 | $894 | upgrade, and with the T3 bed (100 N for its two O-rings) |
+| 11 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
 | 12 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,395 | 2 | $697 | after first coupons |
 | 13 | New Dell PC (C1): a refurbished OptiPlex 7060 | substitute | $595 | 1 | $595 | never (the refurbished tower stays) |
 | 14 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,686 | 3 | $562 | upgrade (encoder, 104 mm/s) |
@@ -92,7 +92,7 @@ in the BOM, marked with its phase.
 | 20 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
 | 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if a second cylinder or the T3 header comes |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$29,432** | | | |
+| | **all cuts** | | **$30,233** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -104,11 +104,11 @@ What each cut gives up:
 4. **NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP** ($3,190, risk 2): Nothing if the Nilfisk passes: its nameplate must show Class II Div 1 Group E and Nilfisk must accept AlSi10Mg in writing.
 5. **Raking lights (MON2, MK-21)** ($1,440, risk 1): No raking lights for layer images. The light port block's hardware.
 6. **Glovebox (P1): a glove bag** ($2,600, risk 2): Powder is loaded in an argon-flushed two-hand glove bag, not a rigid glovebox; slower, single use.
-7. **Acoustic emission (MON5)** ($1,015, risk 1): No acoustic emission; MK-15c keeps its AE face.
-8. **Class D extinguisher (S3): the room's Amerex B570** ($920, risk 1): Nothing: the room's Amerex B570 Class D covers the bench if it is wall-mounted within 75 ft of travel (NFPA 10).
-9. **Zaber X-VSR20A piston (M2): the BYU-built screw piston** ($2,681, risk 3): A BYU-built SFU1204 ball-screw piston with a closed-loop NEMA 17 (issue 435) in place of the Zaber X-VSR20A: new build, new ftctl backend, commissioning time.
-10. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
-11. **Chilled-water loop (L10w): a TEYU CW-6000DN chiller** ($1,472, risk 2): A TEYU CW-6000DN chiller on a dedicated 20 A circuit (Facilities' work, kept apart) puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
+7. **Chilled-water loop (L10w): a TEYU CW-6000DN chiller** ($2,273, risk 2): A TEYU CW-6000DN chiller on a dedicated 20 A circuit (Facilities' work, kept apart) puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
+8. **Acoustic emission (MON5)** ($1,015, risk 1): No acoustic emission; MK-15c keeps its AE face.
+9. **Class D extinguisher (S3): the room's Amerex B570** ($920, risk 1): Nothing: the room's Amerex B570 Class D covers the bench if it is wall-mounted within 75 ft of travel (NFPA 10).
+10. **Zaber X-VSR20A piston (M2): the BYU-built screw piston** ($2,681, risk 3): A BYU-built SFU1204 ball-screw piston with a closed-loop NEMA 17 (issue 435) in place of the Zaber X-VSR20A: new build, new ftctl backend, commissioning time.
+11. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
 12. **Layer camera and its port windows (MON1, MK-19, MK-20)** ($1,395, risk 2): The camera and light port windows and seals (the port places stay clear). No layer camera: spreading is judged by eye through the door after each test layer, not logged.
 13. **New Dell PC (C1): a refurbished OptiPlex 7060** ($595, risk 1): A refurbished tower with a full-height PCIe x16 slot in place of a new Dell Pro Tower.
 14. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,686, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
@@ -161,7 +161,9 @@ Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and th
 - **Piston: the BYU-built screw stage** from issue 435 ([`../../pareto/byu-built/checks.md`](../../pareto/byu-built/checks.md)):
   an SFU1204 C7 ball screw with BK10/BF10 supports, two MGN12H rails, a closed-loop NEMA 17 with a 1000-line encoder,
   inductive home and over-travel switches, and a magnetic linear scale (AS5311 on a 1 mm strip) for step-to-step
-  checks. About $350 in parts, from the Dec 14 reads in `stage_parts.csv`; the live re-read is in the second pass.
+  checks. About $350 in parts. The Dec 17 re-read ([`reads-2026-12-17.csv`](reads-2026-12-17.csv)) found the motor
+  kit, motor cable, switches, sensor cables and screw kit in stock at the Dec 14 prices (the screw kit arrives about
+  Jan 7). Amazon refused the rails' re-read, so their $22.79 is Dec 14's; Sterling can confirm it at checkout.
   - Its closed-loop motor on the 4 mm lead gives about 294 N of usable thrust, 4.8 times the worst T3 load with two
     O-rings, so it also serves the T3 bed later.
   - Its encoder reads 1 µm and alarms on a lost step; C7's lead error is 0.005 µm over a 30 µm layer.
@@ -177,9 +179,11 @@ Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and th
   21-25 °C at the inlet, "always above dew point". Water under the dew point condenses inside the laser, and this
   laser is used, with a 30-day guarantee. Raising the water's temperature takes a heat exchanger and a pump, which is
   the loop again.
-- **The chiller, about $2,000** (TEYU CW-6000DN, an estimate from eBay snippets; the live read is in the second pass),
-  is the `now` choice. It needs a dedicated 120 V 20 A circuit, which is Facilities' work and sits outside the cap, and
-  it puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
+- **The chiller, about $1,000 with freight**, is the `now` choice. Cloudray lists the S&A (TEYU) CW-6000DN, 110 V
+  60 Hz, at $999 (read Dec 17 06:14 UTC), but the listing says it's not in stock and to ask before buying; freight
+  isn't shown, so $200 is assumed. If it can't ship by mid-January, other dealers ran about $1,500-2,500 (eBay
+  snippets in `bom-full`), which still fits under the cap. It needs a dedicated 120 V 20 A circuit, which is
+  Facilities' work and sits outside the cap, and it puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
 - **The chilled-water loop (L10w, about $3,500)** moves to the later list, for when Facilities approves the tie-in.
 
 ## Later: what waits and when
@@ -240,11 +244,11 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Bench and base frame | $1,711 | $1,711 | $0 |
 | Gas nozzle and exhaust | $1,661 | $574 | $1,087 |
 | Scan-head frame | $1,454 | $1,454 | $0 |
-| Safety chain | $1,215 | $1,215 | $0 |
+| Safety chain | $1,162 | $1,162 | $0 |
 | Raw stock for made parts | $865 | $745 | $119 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $4,661 | $0 |
-| **total** | **$61,407** | **$31,975** | **$27,283** |
+| Added lines (substitutes) | $0 | $3,860 | $0 |
+| **total** | **$61,354** | **$31,122** | **$27,283** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull
@@ -274,9 +278,20 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
   read) and the CGA 022 adapter B0243 ($9.00, $7.94). The three sold by length keep their per-foot prices.
 - **Digi-Key**, read live on Sterling's machine (05:55-06:00 UTC): 9 rows in
   [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv). The Weidmüller SSR (B0398) is $35.79 at quantity 1, against
-  $15.84 in the BOM, so eight of them cost $160 more. **Two interlock parts show long leads with no stock figure:**
-  the Omron G9SE-201 safety relay (17 weeks) and the IDEC FB3W-413Z control box (27 weeks). Finding stock or an
-  in-stock substitute is in the second pass.
+  $15.84 in the BOM, so eight of them cost $160 more. Two interlock parts show long leads at Digi-Key with no stock
+  figure: the Omron G9SE-201 safety relay (17 weeks) and the IDEC FB3W-413Z control box (27 weeks).
+- **Second pass, through the lab Pi rig** (06:08-06:14 UTC, [`reads-2026-12-17.csv`](reads-2026-12-17.csv)):
+  - **Both interlock parts are in stock elsewhere** (Findchips, which lists authorized distributors' stock). The
+    G9SE-201: 30 at Onlinecomponents.com / Master Electronics ($217.00), 924 at Newark ($300.36), 12 at Heilind
+    ($252.00) and 17 at RS ($280.80). The FB3W-413Z: 17 at RS, formerly Allied ($54.61), and none at Newark, Mouser,
+    Sager or Master. The plan now prices them at $217.00 and $54.61. The distributors' own pages refused the rig, so
+    confirm the count at checkout. Every listing calls the FB3W-413Z a 4-hole box, which fits the station's four
+    operators (E-stop, key switch, RESET, EMISSION lamp); `bom-full` row B0426 calls it 3-hole.
+  - **The chiller:** $999 at Cloudray (above), against the $2,000 estimate.
+  - **The piston and the PC:** StepperOnline, AutomationDirect and Reebelo confirmed their prices and stock.
+  - **Blocked, not retried:** eBay answered with a 403 error page (Sterling's read of the used Zaber stands), and
+    Amazon answered the second page with a notice that access by an unauthorized AI agent violates its Conditions of
+    Use, so this pass read no more Amazon pages. Newark, RS and Onlinecomponents.com returned 403.
 - **"Re-read pending":** every other row from a vendor that blocks the runner (McMaster, Digi-Key, Mouser, Galco,
   Newark, Phoenix Contact, Wolf Automation) keeps its earlier price and says so in `out/plan-rows.csv`, `parts.csv`
   and `bom-full.csv`. Digi-Key's and Mouser's API reads come later (PR 546).
@@ -291,8 +306,9 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 |---|---|
 | [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub), category, risk, when it's bought later, what it gives up, evidence |
-| [`adds.csv`](adds.csv) | the 20 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
+| [`adds.csv`](adds.csv) | the 21 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine |
+| [`reads-2026-12-17.csv`](reads-2026-12-17.csv) | this run's second pass through the lab Pi rig: in-stock distributors, the chiller, the piston parts, and the pages that refused |
 | [`out/plan-rows.csv`](out/plan-rows.csv) | every order row and added line with its phase (now, later, dropped), source, cost now and later, and price status |
 | [`out/cuts.csv`](out/cuts.csv) | every decision with dollars saved, risk and dollars per unit of risk |
 | [`out/later.csv`](out/later.csv) | what waits, with when |
