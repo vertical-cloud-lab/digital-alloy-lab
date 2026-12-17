@@ -708,6 +708,15 @@ def summary(thr_rows, b, site_rows, totals, times, grad):
                  f"{r['P_fusion_plate']:.0f} | {r['P_band_lo_plate']:.0f}-{r['P_band_hi_plate']:.0f} | "
                  f"{r['P_fusion_wall']:.0f} | {r['P_band_lo_wall']:.0f}-{r['P_band_hi_wall']:.0f} | "
                  f"{r['P_fusion_plate_powderA']:.0f} |")
+    # transfer factors: the CuDED-1 reference thresholds over each machine's, at the same speed (low layer)
+    ref = {(r["alloy"], r["v_mm_s"]): r for r in thr_rows if r["machine"] == "CuDED-1 ref"}
+    L += ["", "## 1b. Transfer factors: CuDED-1 power = factor x the power measured on each machine (model, 25 C)", "",
+          "| Machine | Alloy | v (mm/s) | plate factor | one-bead wall factor |", "|---|---|---|---|---|"]
+    for r in thr_rows:
+        k = (r["alloy"], r["v_mm_s"])
+        if r["machine"] in MACHINES and r["T0_C"] == 25 and k in ref and abs(r["h_mm"] - MACHINES[r["machine"]]["h_levels"][0] * 1e3) < 1e-6:
+            L.append(f"| {r['machine']} | {r['alloy']} | {r['v_mm_s']:g} | "
+                     f"{ref[k]['P_fusion_plate'] / r['P_fusion_plate']:.2f} | {ref[k]['P_fusion_wall'] / r['P_fusion_wall']:.2f} |")
     L += ["", "## 2. 400 C plate (if a heater is available), low layer", "",
           "| Machine | Alloy | v (mm/s) | plate fusion | plate band | ratio to 25 C |", "|---|---|---|---|---|---|"]
     base25 = {(r["machine"], r["alloy"], r["v_mm_s"], r["h_mm"]): r["P_fusion_plate"] for r in thr_rows
@@ -718,10 +727,11 @@ def summary(thr_rows, b, site_rows, totals, times, grad):
             L.append(f"| {r['machine']} | {r['alloy']} | {r['v_mm_s']:g} | {r['P_fusion_plate']:.0f} | "
                      f"{r['P_band_lo_plate']:.0f}-{r['P_band_hi_plate']:.0f} | {r['P_fusion_plate'] / base25[k]:.2f} |")
     L += ["", "## 3. Gradient steps on a cold one-bead wall, X2, 5 mm/s (model; intermediate steps estimated)", "",
-          "| wt% Ni | wall fusion (base) | band | planned power | does 1 kW reach the band? |", "|---|---|---|---|---|"]
+          "| wt% Ni | wall fusion (base) | band | planned power | where 1 kW sits in the band |", "|---|---|---|---|---|"]
     for ni, th, P in grad:
-        L.append(f"| {ni:g} | {th['P_fusion_wall']:.0f} | {th['P_band_lo_wall']:.0f}-{th['P_band_hi_wall']:.0f} | "
-                 f"{P:.0f} | {'yes' if th['P_band_lo_wall'] <= 1000 else 'no'} |")
+        lo, hi = th["P_band_lo_wall"], th["P_band_hi_wall"]
+        pos = "above it" if 1000 >= hi else ("below it" if 1000 < lo else f"{(1000 - lo) / (hi - lo) * 100:.0f} % of the way up")
+        L.append(f"| {ni:g} | {th['P_fusion_wall']:.0f} | {lo:.0f}-{hi:.0f} | {P:.0f} | {pos} |")
     L += ["", "## 4. Matrix by block", "", "| Site | Machine | Feedstock | Block | Plan | Specimens | Beam or arc min | "
           "Machine min (estimate) |", "|---|---|---|---|---|---|---|---|"]
     for t in times:
@@ -751,6 +761,16 @@ def summary(thr_rows, b, site_rows, totals, times, grad):
     for r in totals:
         L.append(f"| {r['feedstock']} | {r['scope']} | {r['on_hand_need_g_ce30']} / {r['on_hand_need_g_ce50']} / "
                  f"{r['on_hand_need_g_ce70']} | {r['lab_has_g']} | {r['shortfall_g_ce50']} | {r['action']} |")
+    # scenario: the X2 runs NAB from a small charge instead of a 2 kg fill
+    nab_x2 = next(r for r in site_rows if r["site"] == "Mines" and r["feedstock"] == "NAB" and r["scope"] == "base")
+    nab_mx = next(r for r in site_rows if r["site"] == "Utah" and r["feedstock"] == "NAB" and r["scope"] == "base")
+    have = next(r for r in totals if r["feedstock"] == "NAB")["lab_has_g"]
+    L += ["", "## 8. NAB if the X2 can run from a small charge (heel 100 g, estimate) instead of a 2 kg fill", "",
+          "| Catchment | X2 used + heel | Utah on hand | Total | Lab has | Covered? |", "|---|---|---|---|---|---|"]
+    for ce in CE_LEVELS:
+        x2 = nab_x2[f"used_g_ce{int(ce * 100)}"] + 100
+        mx = nab_mx[f"on_hand_g_ce{int(ce * 100)}"]
+        L.append(f"| {ce:.0%} | {x2:.0f} | {mx:.0f} | {x2 + mx:.0f} | {have} | {'yes' if x2 + mx <= have else 'no'} |")
     with open(os.path.join(OUT, "plan_summary.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 

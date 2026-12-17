@@ -42,6 +42,19 @@
 | X2 gradient | CuNi_2.5 | 5 | 1.72 | 0.40 | 4485 | 1973-3408 | 1229 | 541-934 | 2332 |
 | X2 gradient | Cu | 5 | 1.72 | 0.40 | 8518 | 3748-6473 | 2048 | 901-1556 | 4259 |
 
+## 1b. Transfer factors: CuDED-1 power = factor x the power measured on each machine (model, 25 C)
+
+| Machine | Alloy | v (mm/s) | plate factor | one-bead wall factor |
+|---|---|---|---|---|
+| X2 | NAB | 5 | 0.83 | 0.86 |
+| X2 | NAB | 10 | 0.83 | 0.88 |
+| X2 | CuNi90 | 5 | 0.83 | 0.87 |
+| X2 | CuNi90 | 10 | 0.83 | 0.88 |
+| MX | NAB | 5 | 2.02 | 2.89 |
+| MX | NAB | 10 | 2.11 | 3.16 |
+| MX | CuNi90 | 5 | 2.04 | 2.94 |
+| MX | CuNi90 | 10 | 2.14 | 3.24 |
+
 ## 2. 400 C plate (if a heater is available), low layer
 
 | Machine | Alloy | v (mm/s) | plate fusion | plate band | ratio to 25 C |
@@ -61,17 +74,17 @@
 
 ## 3. Gradient steps on a cold one-bead wall, X2, 5 mm/s (model; intermediate steps estimated)
 
-| wt% Ni | wall fusion (base) | band | planned power | does 1 kW reach the band? |
+| wt% Ni | wall fusion (base) | band | planned power | where 1 kW sits in the band |
 |---|---|---|---|---|
-| 30 | 471 | 207-358 | 350 | yes |
-| 25 | 474 | 208-360 | 350 | yes |
-| 20 | 504 | 222-383 | 400 | yes |
-| 15 | 554 | 244-421 | 400 | yes |
-| 10 | 556 | 245-423 | 400 | yes |
-| 7.5 | 750 | 330-570 | 550 | yes |
-| 5 | 919 | 404-698 | 700 | yes |
-| 2.5 | 1229 | 541-934 | 950 | yes |
-| 0 | 2048 | 901-1556 | 1000 | yes |
+| 30 | 471 | 207-358 | 350 | above it |
+| 25 | 474 | 208-360 | 350 | above it |
+| 20 | 504 | 222-383 | 400 | above it |
+| 15 | 554 | 244-421 | 400 | above it |
+| 10 | 556 | 245-423 | 400 | above it |
+| 7.5 | 750 | 330-570 | 550 | above it |
+| 5 | 919 | 404-698 | 700 | above it |
+| 2.5 | 1229 | 541-934 | 950 | above it |
+| 0 | 2048 | 901-1556 | 1000 | 15 % of the way up |
 
 ## 4. Matrix by block
 
@@ -191,3 +204,11 @@ Machine hours by site and plan: Mines X2 base 12.3 h; Mines X2 option 2.9 h; Uta
 | ERCuNiAl | with options | 1047 / 1047 / 1047 | 0 | 1047 | buy 2 kg (one spool or more) |
 | Cu9999 | base | 1321 / 1321 / 1321 | 0 | 1321 | buy 2 kg (one spool or more) |
 | Cu9999 | with options | 1321 / 1321 / 1321 | 0 | 1321 | buy 2 kg (one spool or more) |
+
+## 8. NAB if the X2 can run from a small charge (heel 100 g, estimate) instead of a 2 kg fill
+
+| Catchment | X2 used + heel | Utah on hand | Total | Lab has | Covered? |
+|---|---|---|---|---|---|
+| 30% | 855 | 123 | 978 | 703 | no |
+| 50% | 589 | 90 | 679 | 703 | yes |
+| 70% | 475 | 76 | 551 | 703 | yes |
