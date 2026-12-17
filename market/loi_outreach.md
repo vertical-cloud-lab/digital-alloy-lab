@@ -1,0 +1,192 @@
+# Outreach e-mails, one per target type
+
+*DAL issue 573. Drafts only: none has been sent. Each is under 170 words (counted by
+`python market/build_loi_targets.py --check`). The `target_type` column of [`loi_targets.csv`](loi_targets.csv)
+says which draft fits each target. Fill the brackets, keep the public source the e-mail points to, and send from
+a lab or BYU address. Don't send two targets the same paragraph: name what they make.*
+
+| Draft | For `target_type` | Parts |
+|---|---|---|
+| [1. Propulsion makers](#1-propulsion-makers) | `launch-propulsion`, `in-space-propulsion` | P1, P2 |
+| [2. Spacecraft buses](#2-spacecraft-buses) | `smallsat-bus` | P2 |
+| [3. Engine makers and engine-part suppliers](#3-engine-makers-and-engine-part-suppliers) | `engine-oem`, `engine-component-supplier` | P3 |
+| [4. Airframe, aerostructure and replacement-part makers](#4-airframe-aerostructure-and-replacement-part-makers) | `airframe-oem`, `aerostructure-supplier`, `aftermarket-pma` | P4, P5 |
+| [5. Defense depots and program offices](#5-defense-depots-and-program-offices) | `defense-depot`, `defense-program-office` | P5 |
+| [6. RF hardware and instrument makers](#6-rf-hardware-and-instrument-makers) | `rf-component-maker`, `spacecraft-instrument` | P6, P2 |
+| [7. Universities and government labs that made the part](#7-universities-and-government-labs-that-made-the-part) | `university`, `gov-lab` | all |
+| [8. Consortia, institutes and print shops](#8-consortia-institutes-and-print-shops) | `industry-consortium`, `am-service-bureau` | all |
+
+<!-- BEGIN:emails -->
+## 1. Propulsion makers
+
+**Subject:** Printed injector faces: a small study, and a letter of intent?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer and using
+it to find where printed injector faces stop working. Our test piece is the 36 mm core of NASA's public 1.2K lbf
+shear-coax injector (PC020): 12 coax elements with 0.35 mm fuel gaps, in Inconel 625.
+
+[Organization] prints [engine or thruster], so you know which of these features matter. We're applying to
+[program] and would like a short, non-binding letter that names the part, about how many you build a year, how
+you would qualify it, and anything you could offer, such as requirements, test time or a releasable geometry.
+We'd draft it for you to edit.
+
+You'd get our feature-limit and alloy data on that piece.
+
+Could we have 20 minutes in the next two weeks? The proposal is due [date].
+
+Thanks,
+[name]
+
+## 2. Spacecraft buses
+
+**Subject:** Printed titanium tanks: coupon data, and a letter of intent?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
+and process studies. One of our first test pieces is the wall-and-vane joint of the half-ESPA titanium tank that
+Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank yielded first in burst.
+
+[Organization] builds [buses] that carry propellant tanks. We're applying to [program] and would like a short,
+non-binding letter: the tank you'd want, roughly how many a year, how you'd qualify it, and anything you could
+offer, such as requirements, test time or a design to print. We'd draft it for you to edit.
+
+You'd get coupon data on that joint, and alloy options, at no cost to you.
+
+Could we talk for 20 minutes before [date]?
+
+Thanks,
+[name]
+
+## 3. Engine makers and engine-part suppliers
+
+**Subject:** Printed fuel-nozzle tips: small-feature data, and a letter of intent?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer to map how
+fine features print in cobalt-chrome and nickel alloys. Our test piece is the exit end of the dual-fuel nozzle
+tip in Delavan's patent application US 2014/0367494: swirl vanes, 0.6 mm ports and a fuel prefilmer, the same
+class as the printed LEAP tip.
+
+[Organization] makes [fuel nozzles or engines], so you know which features limit a printed tip. We're applying
+to [program] and would like a short, non-binding letter naming the part family, a rough yearly volume, the
+qualification route you'd require, and anything you could offer: requirements, flow-bench time or a releasable
+geometry. We'd draft it for you to edit.
+
+You'd get our feature and alloy data on that piece.
+
+Could we talk for 20 minutes before [date]?
+
+Thanks,
+[name]
+
+## 4. Airframe, aerostructure and replacement-part makers
+
+**Subject:** Printed titanium brackets: a Utah study, and a letter of intent?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
+and process work. One test part is our reconstruction of the titanium A350 XWB pylon bracket that Arconic printed
+for Airbus in 2017, printed in section at full size.
+
+[Organization] [makes, supplies or replaces] titanium airframe parts, so you'd know where a printed bracket saves
+money and what it takes to qualify one. We're applying to [program] and would like a short, non-binding letter
+naming a bracket family, a rough yearly volume, the route you'd use (your customer's process approval or an FAA
+PMA), and anything you could offer: a drawing, load cases or test support. We'd draft it for you to edit.
+
+You'd get coupon and section data on that part.
+
+Could we talk for 20 minutes before [date]?
+
+Thanks,
+[name]
+
+## 5. Defense depots and program offices
+
+**Subject:** Printed titanium spares: a customer memorandum for [program]?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
+and process work. One of our first test parts is our reconstruction of the titanium F-22 cockpit kick-panel
+bracket that the 574th AMXS installed at Hill in December 2018.
+
+We're applying to [program and topic] and would like a short memorandum stating the need: small titanium or
+aluminum spares with long lead times or corrosion problems, how [your office] would accept them, and what you
+could provide, such as a part list, drawings or a reverse-engineering package, and fit checks. It is not a
+commitment to buy, and we'd draft it in the format the topic asks for.
+
+You'd get printed first articles and coupon data on parts you choose, made in Utah.
+
+Could we have 20 minutes before [date]?
+
+Thanks,
+[name]
+
+## 6. RF hardware and instrument makers
+
+**Subject:** Printed aluminum feed horns: corrugation limits, and a letter of intent?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer, first in
+AlSi10Mg, and working on new aluminum alloys for space. Our first print is the aperture end of the PolarCube
+118.75 GHz corrugated feed horn that CU Boulder and NIST measured in 2017: 0.28 mm teeth on a 0.84 mm pitch.
+
+[Organization] builds [antennas, radiometers or payloads], so you know how fine a printed horn has to be. We're
+applying to [program] and would like a short, non-binding letter: the horns or waveguides you'd want, roughly how
+many a year, how you'd accept them (RF range, vibration, thermal vacuum), and what you could offer, such as RF
+requirements, a design to print or range time. We'd draft it for you to edit.
+
+Could we talk for 20 minutes before [date]?
+
+Thanks,
+[name]
+
+## 7. Universities and government labs that made the part
+
+**Subject:** Reprinting your [part] on a desktop printer: a letter for [program]?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
+and process studies, and your [part] is one of our first test pieces, reconstructed from [the public paper or
+release]. It's the best-documented part of its kind we found.
+
+We're applying to [program] and would like a short letter saying the part is a useful reference and what you
+could offer, if anything: a check of our reconstruction, test time ([hot-fire stand, antenna range, or proof and
+burst]), or requirements. If your office can't sign letters for outside proposals, a short technical
+conversation would still help.
+
+You'd get our print and inspection data on your geometry.
+
+Could we talk for 20 minutes before [date]?
+
+Thanks,
+[name]
+
+## 8. Consortia, institutes and print shops
+
+**Subject:** A Utah desktop metal-printing lab: a letter of support for [program]?
+
+Hi [name],
+
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer with
+small-lot alloy powders and in-situ monitoring, and we're testing it on six real aerospace parts, among them the
+titanium F-22 kick-panel bracket installed at Hill AFB in 2018.
+
+We're applying to [program] and would like a short letter saying how this work fits [your members' or your
+programs'] needs, and anything you could offer: introductions to members with the right parts, a seat on a
+project review, or in-kind support. We'd draft it for you to edit.
+
+You'd get early results, and a Utah capability to point members to.
+
+Could we talk for 20 minutes before [date]?
+
+Thanks,
+[name]
+<!-- END:emails -->

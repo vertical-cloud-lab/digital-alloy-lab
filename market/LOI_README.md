@@ -1,16 +1,21 @@
 # Letters of intent, part by part
 
 *DAL issue 573, thread 4 of 5 under [issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568).
-Research only: nobody was contacted. Work in progress.*
+Research only: nobody was contacted, and nothing was sent or signed. Facts checked 2026-12-17.*
 
-Who could write a part-specific letter of intent (LOI) for each of the six anchor parts, and what the letter
-would ask for. Regional targets (Utah, then the rest of the Intermountain West) come first, then national.
+Who could write a part-specific letter of intent (LOI) for each of the six anchor parts, and what each letter would
+ask for. For every part we looked for the organizations that buy, make, sustain or test it or its market family:
+Utah first, then the rest of the Intermountain West (Arizona, Colorado, Idaho, Montana, Nevada, New Mexico,
+Wyoming), then national.
 
 | File | What it is |
 |---|---|
-| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value |
-| [`loi_targets.yaml`](loi_targets.yaml) | the source; edit it, then run `python market/build_loi_targets.py` |
-| [`build_loi_targets.py`](build_loi_targets.py) | ranks, fills volumes from `part_volumes.csv`, checks for e-mail addresses and phone numbers |
+| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value: role to approach, what they'd gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with one-line reasons, sources |
+| [`loi_letters.md`](loi_letters.md) | the letter text for each part, in the signer's voice, with brackets for what only they can fill |
+| [`loi_template.md`](loi_template.md) | the one-page template the part letters follow |
+| [`loi_outreach.md`](loi_outreach.md) | a short first e-mail per target type, each under 170 words |
+| [`loi_targets.yaml`](loi_targets.yaml) | the source of the CSV; edit it, then run `python market/build_loi_targets.py` |
+| [`build_loi_targets.py`](build_loi_targets.py) | ranks the targets, fills volumes from `part_volumes.csv`, rewrites the table below, and fails on e-mail addresses, phone numbers, names at government labs, or an e-mail over 170 words |
 
 ## Top targets per part
 
@@ -77,3 +82,40 @@ would ask for. Regional targets (Utah, then the rest of the Intermountain West) 
 | 4 | BAE Systems Space & Mission Systems (microwave radiometers (ex-Ball Aerospace)) | Boulder, Colorado | RF payload manufacturing lead | 2 | 4 | 8 |
 | 5 | NIST (antenna metrology (Boulder)) | Boulder, Colorado | antenna metrology group lead (role only) | 2 | 3 | 6 |
 <!-- END:top -->
+
+## How the scores work
+
+Both scores run 1 to 5 and are judgment calls, each with a one-line reason in the CSV. The rank is likelihood x
+value (1 to 25); ties go to the regional target, then the higher value.
+
+- **Likelihood** that the organization signs a part-specific, non-binding letter within about three months of a
+  good ask. 5: regional with an existing link to BYU or Utah's AM programs, or it publicly invites outside
+  partners on this part. 4: regional, or publicly keen on outside AM partners for the part family. 3: plausible
+  with a warm introduction. 2: a large OEM that makes the part in-house, or an office with limits on what it can
+  sign. 1: a competitor, or no real link.
+- **Value** of the letter to a proposal and to later work. 5: owns or buys the anchor part itself and could
+  provide drawings, requirements, test support or matching funds. 4: buys or makes the part family in volume, or
+  owns the test that qualifies it. 3: a credible user or integrator. 2: indirect (a consortium or institute).
+  1: minimal.
+
+## Rules this list follows
+
+- **Names** appear only where a public source (a talk, a paper, a company page or an official article) shows that
+  person speaking on that part or its family, with the link in `public_speaker_source`. Everyone else is a role.
+  Staff at government labs and agency research centers (NASA centers, NIST, AFRL, national labs, FFRDCs) and at
+  the lab's existing partners are never named, per CLAUDE.md. Names from 2016 to 2019 sources may be out of date.
+- **No contact details.** The CSV holds no e-mail addresses, phone numbers or street addresses, and the build
+  fails if one appears.
+- **Volumes** come from thread 1's `market/part_volumes.csv` ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)).
+  Until that file is on this branch, each row carries a labeled placeholder plus any public figure specific to
+  that target.
+- **Qualification routes** name the main standard and test campaign only; thread 3's
+  `qualification/test_matrix.csv` ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572))
+  has the full test lists, specimen counts, cost and time.
+
+## Using it
+
+1. Pick a target from the CSV, and the e-mail in `loi_outreach.md` that matches its `target_type`.
+2. Ask for 20 minutes first, then send the part's letter from `loi_letters.md` as a draft for them to edit.
+3. Check the solicitation's rules on letters before drafting (see `loi_template.md`).
+4. A signed letter, and any contact details, go in the proposal's private folder, never in this repo.

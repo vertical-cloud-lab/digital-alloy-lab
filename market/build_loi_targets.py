@@ -239,6 +239,28 @@ def validate(rows, parts):
     return errors
 
 
+def check_outreach(limit=170):
+    """Each outreach e-mail (subject line through sign-off) must stay under `limit` words."""
+    path = HERE / "loi_outreach.md"
+    if not path.exists():
+        return [], {}
+    text = path.read_text(encoding="utf-8")
+    begin, end = "<!-- BEGIN:emails -->", "<!-- END:emails -->"
+    if begin not in text or end not in text:
+        return [f"{path.name}: missing the BEGIN/END:emails markers"], {}
+    body = text.split(begin, 1)[1].split(end, 1)[0]
+    errors, counts = [], {}
+    for block in ("\n" + body).split("\n## ")[1:]:
+        title, _, mail = block.partition("\n")
+        words = len(re.findall(r"[A-Za-z0-9][\w'.,/-]*", mail.replace("**Subject:**", "")))
+        counts[title.strip()] = words
+        if words >= limit:
+            errors.append(f"{path.name}: '{title.strip()}' has {words} words (limit {limit})")
+        if EMAIL_RE.search(mail) or PHONE_RE.search(mail):
+            errors.append(f"{path.name}: '{title.strip()}' holds an e-mail address or phone number")
+    return errors, counts
+
+
 def readme_table(rows, parts):
     lines = []
     for pid in PART_IDS:
@@ -288,6 +310,10 @@ def main():
     volumes = load_volumes()
     rows = rank([row_for(t, parts, volumes) for t in targets])
     errors = validate(rows, parts)
+    mail_errors, mail_counts = check_outreach()
+    errors += mail_errors
+    if mail_counts:
+        print("outreach words: " + ", ".join(f"{k.split('.')[0]}: {v}" for k, v in mail_counts.items()))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
