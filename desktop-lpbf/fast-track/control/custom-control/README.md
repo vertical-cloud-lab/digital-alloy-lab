@@ -55,7 +55,10 @@ The added risk falls on the laser, the optics and the data, not on people, and i
   - A dry run of each new program on the card.
   - A hardware O₂ permit. The trace analyzer has three alarm relays that nothing uses.
   - A small gate-permit board that cuts the gate on a dwell or a silent host
-    ([`gate-permit-board.md`](gate-permit-board.md)).
+    ([`gate-permit-board.md`](gate-permit-board.md)). Today a card stuck early in a layer's list lights one spot until
+    the overrun check, 1 s past the list's planned end: up to about 5 s on the Ø40 bed and 43 s on the T3.
+  - An allow-list on the RTC4 DLL. Commands `ftctl` never declares, such as `laser_signal_on` (on until told off),
+    can be called today (A18, about an hour).
   - The committed programs already carry exposures the current rules can't see.
     - Isolated marks of zero or near-zero length (under 1 µm): 16 in the first-coupon build, each lighting one spot
       for about 250 µs at 255 W.
