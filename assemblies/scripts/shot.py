@@ -174,16 +174,19 @@ def shot_assembly(mod, asm, args):
         rows = lib.measure_visibility(anchor_objs, list(range(1, n + 1)), n=900)
         with open(os.path.join(args.out, "visibility.csv"), "w", newline="") as fh:
             w = csv.writer(fh)
-            w.writerow(["frame", "visible_fraction", "in_frame_fraction", "screen_bbox_fraction"])
+            w.writerow(["frame", "visible_fraction", "in_frame_fraction", "screen_bbox_fraction", "anchor_x", "anchor_y"])
             for r in rows:
-                w.writerow([r[0], f"{r[1]:.3f}", f"{r[2]:.3f}", f"{r[3]:.4f}"])
+                w.writerow([r[0], f"{r[1]:.3f}", f"{r[2]:.3f}", f"{r[3]:.4f}", f"{r[4]:.4f}", f"{r[5]:.4f}"])
         mins = min(rows, key=lambda r: r[1])
         print(f"VISIBILITY {mod.PART_ID} assembly min {mins[1]:.3f} at frame {mins[0]}")
     if not args.no_render:
-        a, b = 1, n
-        if args.frames:
+        frames = list(range(1, n + 1))
+        if args.frames and ":" in args.frames:
             a, b = (int(x) for x in args.frames.split(":"))
-        for f in range(a, b + 1):
+            frames = list(range(a, b + 1))
+        elif args.frames:
+            frames = [int(x) for x in args.frames.split(",")]
+        for f in frames:
             sc.frame_set(f)
             sc.render.filepath = os.path.join(args.out, f"f{f:04d}.png")
             if os.path.exists(sc.render.filepath):

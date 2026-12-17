@@ -105,14 +105,13 @@ def build():
                                (0.055 * math.cos(ang), 0.055 * math.sin(ang), 0.05),
                                (0.052 * math.cos(ang), 0.052 * math.sin(ang), -0.012)], 5 * MM, M("paint_yellow"),
                  parent=c.root)
-    c = a.comp("frame", "Stand columns and deck", role="context", explode=(0, 0, 0), order=0, grade="D")
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            lib.box(f"column_{sx}{sy}", (0.04, 0.04, 0.85), M("paint_yellow"), loc=(0.17 * sx, 0.17 * sy, -0.08),
-                    parent=c.root)
-    lib.box("deck", (0.9, 0.9, 0.03), M("concrete"), loc=(0, 0, -0.52), parent=c.root)
     # MSFC fires these thrusters horizontally: turn the stack so the nozzle points along -X
     a.orient((0, math.radians(90), 0))
+    # floor-mounted support under the (now vertical) thrust plate, built in the world frame
+    c = a.comp("frame", "Stand posts and floor", role="context", explode=(0, 0, 0), order=0, grade="D")
+    for sy in (-1, 1):
+        lib.box(f"post_{sy}", (0.05, 0.05, 0.30), M("paint_yellow"), loc=(0.32, 0.14 * sy, -0.33), parent=c.root)
+    lib.box("floor", (1.6, 0.9, 0.03), M("concrete"), loc=(0.0, 0, -0.495), parent=c.root)
     return a
 
 
@@ -120,7 +119,7 @@ SHOTS = {
     # exploded still: three-quarter view from the cut side, a little above
     "exploded": dict(az=-72, el=16, fill=0.92, lens=50, hide=["frame", "stand"]),
     # assembly animation: start wide on the exploded stack, end on the injector through the chamber cut
-    "assembly": dict(az0=-110, az1=-70, el0=18, el1=22, lens0=45, lens1=70, end_fill=0.75,
+    "assembly": dict(az0=-110, az1=-70, el0=18, el1=22, lens0=45, lens1=60, end_fill=0.6,
                      ghost_final=["stand", "frame", "lox_line", "gh2_line", "igniter", "bolts", "pc_transducer", "manifolds"],
                      ghost_on_arrive=["stand"], end_target_offset=(0, 0, 0.0), ignore_fit=["frame"]),
 }

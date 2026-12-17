@@ -153,6 +153,6 @@ def build():
 SHOTS = {
     "exploded": dict(az=-70, el=22, fill=0.9, lens=50),
     "assembly": dict(az0=-95, az1=-60, el0=20, el1=26, lens0=40, lens1=80, end_fill=0.5,
-                     ghost_final=["case", "liners", "manifold", "inner_case", "ngv"], ghost_on_arrive=[],
+                     ghost_final=["case", "liners", "manifold", "inner_case", "ngv", "dome", "nozzles"], ghost_on_arrive=[],
                      end_az=-35, end_el=18),
 }

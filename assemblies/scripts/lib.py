@@ -200,11 +200,15 @@ def material(name, color, metallic=0.0, rough=0.45, emission=None, emission_stre
     a_h = _attr(nt, "hl")
     lw2 = nt.nodes.new("ShaderNodeLayerWeight")
     lw2.inputs["Blend"].default_value = 0.45
+    sq = nt.nodes.new("ShaderNodeMath")
+    sq.operation = "POWER"
+    sq.inputs[1].default_value = 2.0
+    nt.links.new(lw2.outputs["Facing"], sq.inputs[0])
     rim = nt.nodes.new("ShaderNodeMath")
     rim.operation = "MULTIPLY_ADD"
-    rim.inputs[1].default_value = 3.0
-    rim.inputs[2].default_value = 0.25
-    nt.links.new(lw2.outputs["Facing"], rim.inputs[0])
+    rim.inputs[1].default_value = 2.4
+    rim.inputs[2].default_value = 0.05
+    nt.links.new(sq.outputs[0], rim.inputs[0])
     hs = nt.nodes.new("ShaderNodeMath")
     hs.operation = "MULTIPLY"
     nt.links.new(rim.outputs[0], hs.inputs[0])
@@ -786,7 +790,10 @@ def measure_visibility(anchor_objs, frames, n=1200, every=1):
                     continue
             n_vis += 1
         area = screen_area(anchor_objs, cam_eval, dg)
-        rows.append((f, n_vis / max(n_front, 1), n_in / max(n_front, 1), area))
+        cen = sum((o.evaluated_get(dg).matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8)
+                   for o in anchor_objs), Vector()) / len(anchor_objs)
+        pc = world_to_camera_view(sc, cam_eval, cen)
+        rows.append((f, n_vis / max(n_front, 1), n_in / max(n_front, 1), area, pc.x, 1 - pc.y))
     return rows
 
 

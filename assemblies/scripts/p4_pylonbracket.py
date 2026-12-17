@@ -98,14 +98,14 @@ def build():
 
     # anchor on the flange of rib 6, leg along the rib, carrying a harness clamp
     bx = x0 + 0.05 + 6 * (x1 - x0 - 0.1) / 9 + 0.03
-    c = a.comp("bracket", "Printed Ti-6Al-4V bracket (anchor)", role="anchor", explode=(0, -0.0, 0.55), order=5,
+    c = a.comp("bracket", "Printed Ti-6Al-4V bracket (anchor)", role="anchor", explode=(0, -0.6, 0.45), order=5,
                grade="C", note="catalog reconstruction; position in the pylon est.")
     lib.import_stl(STL, "bracket", M("ti64"), parent=c.root)
     c.root.location = (bx + 0.06, -0.10, PY_Z0 + 0.021)
     c.root.rotation_euler = (0, 0, math.radians(90))
     c.home = c.root.location.copy()
 
-    c = a.comp("harness", "Harness and clamp", role="context", explode=(0, 0, 0.75), order=6, grade="D")
+    c = a.comp("harness", "Harness and clamp", role="context", explode=(0, -0.7, 0.0), order=6, grade="D")
     lib.pipe("harness", [(x0 + 0.3, -0.10, PY_Z0 + 0.075), (bx, -0.10, PY_Z0 + 0.075), (x1 - 0.2, -0.10, PY_Z0 + 0.085)],
              0.012, M("cable"), parent=c.root)
     lib.tube("clamp", 0.017, 0.012, 0.012, M("rubber"), loc=(bx + 0.06, -0.10, PY_Z0 + 0.075),
@@ -115,7 +115,7 @@ def build():
 
 SHOTS = {
     "exploded": dict(az=-118, el=18, fill=0.92, lens=40),
-    "assembly": dict(az0=-135, az1=-105, el0=18, el1=24, lens0=35, lens1=60, end_fill=0.45,
-                     ghost_final=["wing", "fairings", "side_outboard", "nacelle", "mounts", "side_inboard"],
-                     ghost_on_arrive=["side_outboard"], end_az=-115, end_el=32),
+    "assembly": dict(az0=-120, az1=-95, el0=18, el1=24, lens0=35, lens1=60, end_fill=0.45,
+                     ghost_final=["wing", "fairings", "side_outboard", "nacelle", "mounts", "side_inboard", "pylon_box"],
+                     ghost_on_arrive=["fairings", "wing"], always_ghost=["side_outboard"], end_az=-105, end_el=32),
 }
