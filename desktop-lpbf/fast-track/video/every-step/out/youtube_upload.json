@@ -9,5 +9,70 @@
   "file": "every-step.mp4",
   "bytes": 386234826,
   "sha256": "26e7c9917d878afb92f10f9e8253fed92d42708719ff23da36be121648e87234"
+ },
+ "ch1": {
+  "video_id": "FB8Au08WB_A",
+  "url": "https://youtu.be/FB8Au08WB_A",
+  "title": "Desktop LPBF FT-1, every step, chapter 1 of 8: Ordering (review cut)",
+  "privacy": "unlisted",
+  "notify_subscribers": false,
+  "uploaded_utc": "2026-12-17T08:01:02Z",
+  "file": "ch1.mp4",
+  "bytes": 43119099,
+  "sha256": "cc780cd0d544053050f63a81cfa514310b9f314bfbe0e755011ad8d1ac99553e",
+  "length_s": 1389.767,
+  "full_start_s": 100.933
+ },
+ "ch2": {
+  "video_id": "KRh8RKszbUo",
+  "url": "https://youtu.be/KRh8RKszbUo",
+  "title": "Desktop LPBF FT-1, every step, chapter 2 of 8: Making parts (review cut)",
+  "privacy": "unlisted",
+  "notify_subscribers": false,
+  "uploaded_utc": "2026-12-17T08:01:05Z",
+  "file": "ch2.mp4",
+  "bytes": 56478552,
+  "sha256": "68377ef1d66f517d38059ea49042b58f94acc2cb7c232516de5ac5341cdd252a",
+  "length_s": 1729.133,
+  "full_start_s": 1490.7
+ },
+ "ch3": {
+  "video_id": "GeLlwi_VQ54",
+  "url": "https://youtu.be/GeLlwi_VQ54",
+  "title": "Desktop LPBF FT-1, every step, chapter 3 of 8: Assembly, step by step (review cut)",
+  "privacy": "unlisted",
+  "notify_subscribers": false,
+  "uploaded_utc": "2026-12-17T08:01:08Z",
+  "file": "ch3.mp4",
+  "bytes": 67910898,
+  "sha256": "469a46c8ad591b9b4594762753588d0cb4cfccaea651af5d0a5c97be10b424c7",
+  "length_s": 2280.433,
+  "full_start_s": 3219.833
+ },
+ "ch4": {
+  "video_id": "YZkfC2Dk3hQ",
+  "url": "https://youtu.be/YZkfC2Dk3hQ",
+  "title": "Desktop LPBF FT-1, every step, chapter 4 of 8: Wiring and gas (review cut)",
+  "privacy": "unlisted",
+  "notify_subscribers": false,
+  "uploaded_utc": "2026-12-17T08:01:12Z",
+  "file": "ch4.mp4",
+  "bytes": 51290988,
+  "sha256": "178a88cf57c39f7b491c6b70c8a351d85895f51f5898217a980db999336cda72",
+  "length_s": 1573.133,
+  "full_start_s": 5500.266
+ },
+ "ch5": {
+  "video_id": "DMCBY7Cisfc",
+  "url": "https://youtu.be/DMCBY7Cisfc",
+  "title": "Desktop LPBF FT-1, every step, chapter 5 of 8: Installation in CB 154 (review cut)",
+  "privacy": "unlisted",
+  "notify_subscribers": false,
+  "uploaded_utc": "2026-12-17T08:01:15Z",
+  "file": "ch5.mp4",
+  "bytes": 25840973,
+  "sha256": "c2f6b4c96e815c25cd74a8f3774b6b8020dfa4c7efcbdf08628d76e03f63a129",
+  "length_s": 790.667,
+  "full_start_s": 7073.399
  }
 }

@@ -1,0 +1,2006 @@
+1
+00:00:00,350 --> 00:00:02,538
+Chapter 6: testing and commissioning.
+
+2
+00:00:02,758 --> 00:00:07,207
+Every check runs here in the order it
+happens, from the used laser's first
+
+3
+00:00:07,207 --> 00:00:09,191
+power-on to FT-1's first coupons.
+
+4
+00:00:09,411 --> 00:00:13,826
+For each one: what is tested, how, with
+which instrument, the pass mark, and what
+
+5
+00:00:13,826 --> 00:00:14,698
+to do on a fail.
+
+6
+00:00:15,550 --> 00:00:16,818
+The checks climb a ladder.
+
+7
+00:00:17,038 --> 00:00:20,307
+S1 is the optics bench, with the guide
+laser only.
+
+8
+00:00:20,527 --> 00:00:24,740
+S2 closes a box around the beam and fires
+into a water-cooled dump.
+
+9
+00:00:24,960 --> 00:00:30,957
+FT-0 adds gas and heat for single tracks,
+and FT-1 adds the piston and the recoater
+
+10
+00:00:30,957 --> 00:00:31,824
+for coupons.
+
+11
+00:00:32,044 --> 00:00:34,242
+Each rung starts once the one below works.
+
+12
+00:00:35,117 --> 00:00:37,039
+Some of this belongs to other chapters.
+
+13
+00:00:37,259 --> 00:00:42,841
+FT-1T3, the three tensile-bar bed, has its
+own commissioning after the first coupons,
+
+14
+00:00:42,841 --> 00:00:44,483
+and is out of scope here.
+
+15
+00:00:44,703 --> 00:00:50,153
+Wiring is chapter 4, the room's circuits
+and water are chapter 5, and a full build
+
+16
+00:00:50,153 --> 00:00:51,017
+is chapter 7.
+
+17
+00:00:51,237 --> 00:00:52,841
+Here they appear only as gates.
+
+18
+00:00:53,717 --> 00:00:55,692
+Nothing in this chapter has been measured.
+
+19
+00:00:55,912 --> 00:00:59,879
+Nothing is bought, built, or reviewed by
+the LSO or EHS.
+
+20
+00:01:00,099 --> 00:01:05,201
+Each pass mark comes from a file, from a
+model such as the ftctl supervisor's
+
+21
+00:01:05,201 --> 00:01:08,714
+simulation, or from judgment, and its tag
+says which.
+
+22
+00:01:08,934 --> 00:01:11,063
+A red gap means nobody has set it yet.
+
+23
+00:01:11,917 --> 00:01:16,511
+On the schedule model, the bench check of
+the laser and scan head ends between
+
+24
+00:01:16,511 --> 00:01:17,748
+working day 7 and 19.
+
+25
+00:01:17,968 --> 00:01:21,127
+Purge, heat and interlock commissioning
+follow assembly.
+
+26
+00:01:21,347 --> 00:01:27,312
+The first tracks come at day 17 to 46, and
+the first coupons at day 22 to 56.
+
+27
+00:01:27,532 --> 00:01:30,660
+Shop hours and deliveries make that
+spread, not the checks.
+
+28
+00:01:31,517 --> 00:01:33,117
+One rule covers every step.
+
+29
+00:01:33,337 --> 00:01:37,930
+Anything that fires the laser above the
+guide laser runs in the closed,
+
+30
+00:01:37,930 --> 00:01:38,965
+interlocked box.
+
+31
+00:01:39,185 --> 00:01:44,298
+With the box open, only the red guide
+laser may shine, and ftctl has no mode
+
+32
+00:01:44,298 --> 00:01:46,250
+that emits with a guard open.
+
+33
+00:01:46,470 --> 00:01:50,271
+The audit found 15 such laser steps, and
+all now run closed.
+
+34
+00:01:51,150 --> 00:01:56,760
+Edison's review of the assembly asks for
+five sign-offs at each stage: mechanical,
+
+35
+00:01:56,760 --> 00:02:02,506
+dead wiring and bonding, containment with
+gas and cooling, guide-only alignment with
+
+36
+00:02:02,506 --> 00:02:07,774
+the process laser inhibited, and last the
+LSO's and EHS's approval before any
+
+37
+00:02:07,774 --> 00:02:08,732
+process trial.
+
+38
+00:02:08,952 --> 00:02:11,203
+Every swap repeats the sign-offs it
+touched.
+
+39
+00:02:12,083 --> 00:02:14,947
+The first gates are people, and they start
+on day 0.
+
+40
+00:02:15,167 --> 00:02:19,714
+The LSO's office gets the machine's
+description, the beam path, the interlock
+
+41
+00:02:19,714 --> 00:02:21,368
+list and the hazard numbers.
+
+42
+00:02:21,588 --> 00:02:26,680
+It is asked for the registration form, the
+SOP template, the training, the eyewear,
+
+43
+00:02:26,680 --> 00:02:30,607
+and which measurement will accept the
+closed machine as Class 1.
+
+44
+00:02:31,483 --> 00:02:36,714
+EHS has already approved the lab's
+aluminum work, so the request asks them to
+
+45
+00:02:36,714 --> 00:02:42,012
+confirm it covers this machine: the dust
+hazard analysis, the powder plan, the
+
+46
+00:02:42,012 --> 00:02:44,050
+argon and the room O2 monitor.
+
+47
+00:02:44,270 --> 00:02:49,241
+No argon flows until EHS clears the O2
+alarm and the cylinders.
+
+48
+00:02:49,461 --> 00:02:53,424
+No powder enters until the hazard analysis
+and the permit are done.
+
+49
+00:02:54,283 --> 00:03:00,231
+The laser needs its own 208 or 240 volt
+circuit with a lockable disconnect, which
+
+50
+00:03:00,231 --> 00:03:03,755
+Physical Facilities puts in; chapter 5
+shows it.
+
+51
+00:03:03,975 --> 00:03:06,986
+Here it is a gate: no emission check until
+it is in.
+
+52
+00:03:07,206 --> 00:03:10,418
+Ask on day 0, since a work order can take
+three weeks.
+
+53
+00:03:11,283 --> 00:03:15,209
+Before the first emission, the procedures
+exist and the people are trained.
+
+54
+00:03:15,429 --> 00:03:20,609
+By the strip doors, a wall holder carries
+the SOP with its emergency section, the
+
+55
+00:03:20,609 --> 00:03:23,935
+service procedure, and the list of
+authorized users.
+
+56
+00:03:24,155 --> 00:03:28,763
+Respirator users need a fit test, with
+medical clearance and a yearly retest.
+
+57
+00:03:28,983 --> 00:03:31,014
+None of these documents is written yet.
+
+58
+00:03:31,883 --> 00:03:33,488
+Here is every people gate.
+
+59
+00:03:33,708 --> 00:03:38,167
+Purchasing and the laser's seller on day
+0, so the used laser can be bought.
+
+60
+00:03:38,387 --> 00:03:43,075
+The LSO and the laser's circuit by the end
+of week 2, before the first emission.
+
+61
+00:03:43,295 --> 00:03:47,852
+EHS's argon rules by week 3, and the
+powder sign-off by week 4.
+
+62
+00:03:48,717 --> 00:03:53,023
+The used laser is checked inside its
+30-day return window, first with no
+
+63
+00:03:53,023 --> 00:03:53,561
+emission.
+
+64
+00:03:53,781 --> 00:03:58,731
+Power it on, read its status, alarms,
+hours and fault log over the serial port,
+
+65
+00:03:58,731 --> 00:04:02,553
+and confirm the red guide laser shows
+through the collimator.
+
+66
+00:04:02,773 --> 00:04:06,836
+Read the rating label too, for the voltage
+and the country of manufacture.
+
+67
+00:04:07,717 --> 00:04:13,229
+This 2015 unit was built for EOS, with its
+own connector strip, so its pins are
+
+68
+00:04:13,229 --> 00:04:14,764
+measured, not assumed.
+
+69
+00:04:14,984 --> 00:04:19,949
+Unpowered first: which interlock pins pair
+up, that the two loops share no conductor,
+
+70
+00:04:19,949 --> 00:04:21,993
+and their isolation to the chassis.
+
+71
+00:04:22,213 --> 00:04:26,228
+Then powered with the key off: the
+voltages on the interlock and on the
+
+72
+00:04:26,228 --> 00:04:27,077
+status outputs.
+
+73
+00:04:27,950 --> 00:04:32,655
+At the first power-up, a peak-hold clamp
+meter catches the inrush, which IPG
+
+74
+00:04:32,655 --> 00:04:33,646
+doesn't publish.
+
+75
+00:04:33,866 --> 00:04:38,607
+This laser's chassis is water-cooled, so
+its loop runs before it does, and the scan
+
+76
+00:04:38,607 --> 00:04:40,435
+head's aperture needs water too.
+
+77
+00:04:40,655 --> 00:04:44,043
+Chapter 5 plumbs the loop; its trip tests
+come later here.
+
+78
+00:04:44,917 --> 00:04:46,755
+The scan head came with no manual.
+
+79
+00:04:46,975 --> 00:04:51,659
+Check its power pins by continuity against
+the maker's current sheet, then power it
+
+80
+00:04:51,659 --> 00:04:55,947
+from a bench supply limited to half an
+amp, and raise the limit only once it
+
+81
+00:04:55,947 --> 00:04:56,399
+behaves.
+
+82
+00:04:56,619 --> 00:05:01,188
+Before any beam, the scan card must read
+the head's power and temperature flags as
+
+83
+00:05:01,188 --> 00:05:01,467
+good.
+
+84
+00:05:02,350 --> 00:05:08,364
+The used RTC4 scan card goes in the lab PC
+with SCANLAB's 64-bit driver package.
+
+85
+00:05:08,364 --> 00:05:14,304
+ftctl's card driver has only been run
+against a fake library that records every
+
+86
+00:05:14,304 --> 00:05:17,987
+call, so this is its first time on real
+hardware.
+
+87
+00:05:18,207 --> 00:05:22,827
+Pass: the card loads, finds the head, and
+runs a list with the laser locked out.
+
+88
+00:05:23,683 --> 00:05:27,797
+S1 is the optics bench, and it uses the
+red guide laser only.
+
+89
+00:05:28,017 --> 00:05:33,205
+The laser's interlock loops stay open with
+no jumpers, so the main laser cannot emit.
+
+90
+00:05:33,425 --> 00:05:38,020
+The card steers the guide spot over the
+anodized target at the powder plane to
+
+91
+00:05:38,020 --> 00:05:42,497
+check the field's size and distortion, and
+the photodiode branch is aligned.
+
+92
+00:05:43,350 --> 00:05:45,211
+Expect the guide spot to be faint.
+
+93
+00:05:45,431 --> 00:05:50,402
+The scanner's gold-looking mirror reflects
+red poorly, and the photodiode's dichroic
+
+94
+00:05:50,402 --> 00:05:52,651
+sends most visible light out the back.
+
+95
+00:05:52,871 --> 00:05:56,846
+Find it with a camera or a sensitive card,
+never with the main laser.
+
+96
+00:05:57,066 --> 00:06:02,439
+If the guide laser won't light with the
+loops open, stop and ask IPG and the LSO.
+
+97
+00:06:03,317 --> 00:06:06,395
+S1 ends at a hold point with nothing
+energized.
+
+98
+00:06:06,615 --> 00:06:11,017
+The frame is square, level and plumb under
+load, and every joint is reached and
+
+99
+00:06:11,017 --> 00:06:11,351
+tight.
+
+100
+00:06:11,571 --> 00:06:16,930
+Then tap-test the built frame with the
+head on: the model puts its first mode at
+
+101
+00:06:16,930 --> 00:06:20,615
+33.7 Hz on the anchored bench, under the
+60 Hz minimum.
+
+102
+00:06:21,483 --> 00:06:25,158
+S2 starts with protective earth, before
+any mains is landed.
+
+103
+00:06:25,378 --> 00:06:30,240
+Check continuity from the cabinet's earth
+to the frame, the box, its door and every
+
+104
+00:06:30,240 --> 00:06:31,118
+metal assembly.
+
+105
+00:06:31,338 --> 00:06:35,716
+A ground stud is not a bond, and anodized
+joints and hinges don't count.
+
+106
+00:06:35,936 --> 00:06:39,720
+A qualified electrician reviews the
+wiring, which hasn't happened yet.
+
+107
+00:06:40,583 --> 00:06:42,268
+Here is what gets proven next.
+
+108
+00:06:42,488 --> 00:06:47,361
+The E-stop, the lid switch, the beam-tube
+switch, the key and two thermostats sit in
+
+109
+00:06:47,361 --> 00:06:50,320
+series on each of two channels into a
+safety relay.
+
+110
+00:06:50,540 --> 00:06:53,944
+Its two outputs are the laser's two
+hardware interlock loops.
+
+111
+00:06:54,164 --> 00:06:59,191
+Software can only request emission, and an
+opening chain also stops the scan card's
+
+112
+00:06:59,191 --> 00:06:59,494
+list.
+
+113
+00:07:00,350 --> 00:07:05,314
+ftctl's contact-level model checks the
+chain over about a million transitions.
+
+114
+00:07:05,534 --> 00:07:10,345
+It never emits with a contact open, and
+none of 16 single faults leaves the beam
+
+115
+00:07:10,345 --> 00:07:10,525
+on.
+
+116
+00:07:10,745 --> 00:07:15,624
+It also showed why the lid has one switch:
+two in series hide each other's stuck
+
+117
+00:07:15,624 --> 00:07:16,173
+contacts.
+
+118
+00:07:16,393 --> 00:07:18,560
+This checks the design, not the wiring.
+
+119
+00:07:19,417 --> 00:07:22,517
+Now the real chain, with the laser unable
+to emit.
+
+120
+00:07:22,737 --> 00:07:27,821
+Open each device alone, the E-stop, the
+key, the lid and the beam tube, and watch
+
+121
+00:07:27,821 --> 00:07:30,332
+the relay's status input on the Pi drop.
+
+122
+00:07:30,552 --> 00:07:34,238
+Close it again: nothing restarts until
+someone presses the reset.
+
+123
+00:07:34,458 --> 00:07:38,358
+In a series chain, only this shows a stuck
+contact in another device.
+
+124
+00:07:39,217 --> 00:07:40,089
+Then time it.
+
+125
+00:07:40,309 --> 00:07:44,111
+With a scope on the laser's
+power-supply-active output, start the
+
+126
+00:07:44,111 --> 00:07:48,497
+laser's supply but keep emission off, and
+open the lid, then the beam tube.
+
+127
+00:07:48,717 --> 00:07:51,441
+The supply must drop within 500 ms.
+
+128
+00:07:51,661 --> 00:07:56,144
+Don't use ftctl's arm command for this,
+because arm turns emission on.
+
+129
+00:07:57,017 --> 00:08:00,453
+The same day, prove the safe states that
+don't involve the laser.
+
+130
+00:08:00,673 --> 00:08:06,038
+A bump test of the room O2 monitor must
+close both argon valves through its relay,
+
+131
+00:08:06,038 --> 00:08:07,151
+with no software.
+
+132
+00:08:07,371 --> 00:08:09,718
+The E-stop must drop the heater contactor.
+
+133
+00:08:09,938 --> 00:08:15,141
+And if the PC loses the Pi, the Pi's own
+watchdog switches the heaters off within 5
+
+134
+00:08:15,141 --> 00:08:15,642
+seconds.
+
+135
+00:08:16,517 --> 00:08:21,230
+With the key still off, connect the scan
+card's gate and analog power lines to the
+
+136
+00:08:21,230 --> 00:08:22,725
+laser and run a test list.
+
+137
+00:08:22,945 --> 00:08:26,612
+On the scope, check the levels and the
+laser delays against the list.
+
+138
+00:08:26,832 --> 00:08:30,370
+A wrong level here would become a wrong
+power later, with the beam on.
+
+139
+00:08:31,250 --> 00:08:33,767
+From now on this runs before every day's
+work.
+
+140
+00:08:33,987 --> 00:08:38,905
+With the laser off, ftctl prompts the
+operator to open the E-stop, the key, the
+
+141
+00:08:38,905 --> 00:08:43,511
+lid and the beam tube one at a time,
+checks the chain opens each time, and
+
+142
+00:08:43,511 --> 00:08:44,755
+waits for the reset.
+
+143
+00:08:44,975 --> 00:08:48,389
+A few minutes a day catches a stuck
+contact the day it happens.
+
+144
+00:08:49,250 --> 00:08:52,888
+The LSO signs off the chain before any
+process emission.
+
+145
+00:08:53,108 --> 00:08:58,644
+Until the LSO's Class 1 check passes at
+full power, the two operators and the LSO
+
+146
+00:08:58,644 --> 00:09:04,111
+wear the laser eyewear while S2 runs, and
+the NOTICE sign is posted at the strip
+
+147
+00:09:04,111 --> 00:09:04,522
+doors.
+
+148
+00:09:04,742 --> 00:09:09,890
+The eyewear is a backup: it holds the
+collimated beam only up to 98 W, so the
+
+149
+00:09:09,890 --> 00:09:11,628
+beam never leaves the box.
+
+150
+00:09:12,483 --> 00:09:17,153
+S2 is the box closed around the beam, with
+a water-cooled dump under the window at
+
+151
+00:09:17,153 --> 00:09:17,723
+the focus.
+
+152
+00:09:17,943 --> 00:09:22,203
+The scan card is limited to the dump's
+mouth, 62 mm across.
+
+153
+00:09:22,423 --> 00:09:28,067
+At every power-up, ftctl reads the laser's
+STA word and logs it, and won't arm if the
+
+154
+00:09:28,067 --> 00:09:29,860
+back-reflection bit is set.
+
+155
+00:09:30,717 --> 00:09:36,552
+The first emission is S2's first step: low
+power, straight into the dump, box closed.
+
+156
+00:09:36,552 --> 00:09:41,152
+ftctl's lowest setpoint is 10 percent,
+which is 40 W on this laser.
+
+157
+00:09:41,372 --> 00:09:43,775
+Watch the STA word and the dump's water.
+
+158
+00:09:43,995 --> 00:09:49,241
+It must happen inside the laser's 30-day
+return window, which the plan meets at
+
+159
+00:09:49,241 --> 00:09:50,104
+about day 21.
+
+160
+00:09:50,983 --> 00:09:53,365
+Now measure what the laser really
+delivers.
+
+161
+00:09:53,585 --> 00:09:57,795
+Water runs through the dump past a
+flowmeter, with a thermocouple in a tee on
+
+162
+00:09:57,795 --> 00:09:58,342
+each line.
+
+163
+00:09:58,562 --> 00:10:03,185
+Power is the mass flow times water's heat
+capacity times the temperature rise.
+
+164
+00:10:03,405 --> 00:10:11,294
+At 2 L/min, 400 W warms the water by only
+2.9 K, and 40 W by 0.3 K.
+
+165
+00:10:12,150 --> 00:10:15,731
+Step the setpoint up its range, measuring
+each step the same way.
+
+166
+00:10:15,951 --> 00:10:21,937
+The result replaces ftctl's calibration
+table, which until then assumes a straight
+
+167
+00:10:21,937 --> 00:10:25,295
+line from 40 W at 10 percent to 400 W at
+full.
+
+168
+00:10:25,515 --> 00:10:29,639
+Every later power, from the first tracks
+to the coupons, rests on this table.
+
+169
+00:10:30,517 --> 00:10:35,610
+While S2 runs into the dump, a fast
+photodiode aimed at the dump's mouth times
+
+170
+00:10:35,610 --> 00:10:37,765
+how the laser follows its inputs.
+
+171
+00:10:37,985 --> 00:10:43,840
+The gate is pulsed at 1, 10 and 50 kHz,
+and the analog input stepped from 10 to 90
+
+172
+00:10:43,840 --> 00:10:44,411
+percent.
+
+173
+00:10:44,631 --> 00:10:49,097
+This matters for closed-loop control
+later, and shows whether this unit has a
+
+174
+00:10:49,097 --> 00:10:50,257
+usable analog input.
+
+175
+00:10:51,117 --> 00:10:57,072
+With the dump taking full power, set the
+cooling: the loop's controller holds 22 °C
+
+176
+00:10:57,072 --> 00:10:59,726
+with the building flow under 8 L/min.
+
+177
+00:10:59,946 --> 00:11:02,681
+Then trip-test every contact in the
+cooling string.
+
+178
+00:11:02,901 --> 00:11:07,905
+Close each branch until its flow switch
+opens, lift the level float, wet the leak
+
+179
+00:11:07,905 --> 00:11:11,612
+probe, and check the relay drops both
+laser loops each time.
+
+180
+00:11:12,483 --> 00:11:17,544
+Last at S2, the LSO measures every seam
+and window of the closed box with the
+
+181
+00:11:17,544 --> 00:11:18,859
+laser at full power.
+
+182
+00:11:19,079 --> 00:11:23,421
+This check makes the machine Class 1 in
+operation, and ends the eyewear rule.
+
+183
+00:11:23,641 --> 00:11:28,336
+Which meter, which positions and what
+limit are the LSO's to set; the question
+
+184
+00:11:28,336 --> 00:11:29,781
+is written but not sent.
+
+185
+00:11:30,650 --> 00:11:33,539
+Aluminum is shiny at 1070 nm.
+
+186
+00:11:33,759 --> 00:11:39,687
+A polished plate at focus, square to the
+beam, would send about 340 W of 400 back
+
+187
+00:11:39,687 --> 00:11:40,931
+toward the fiber.
+
+188
+00:11:41,151 --> 00:11:47,325
+So the lens axis sits 30 mm off the plate,
+every plate is bead-blasted, and ftctl
+
+189
+00:11:47,325 --> 00:11:48,850
+refuses risky marks.
+
+190
+00:11:49,070 --> 00:11:52,066
+Commissioning checks those protections
+before trusting them.
+
+191
+00:11:52,917 --> 00:11:55,126
+The ladders need a plate at the powder
+plane.
+
+192
+00:11:55,346 --> 00:12:00,053
+With the box open and only the guide laser
+on, swap the dump for the anodized
+
+193
+00:12:00,053 --> 00:12:04,270
+aluminum target plate on metal standoffs,
+with shims for each height.
+
+194
+00:12:04,490 --> 00:12:08,191
+Never the printed target stand: it is for
+the guide laser only.
+
+195
+00:12:09,050 --> 00:12:15,901
+First light is a focus ladder: five 5 mm
+lines at 50 W and 500 mm/s, each at a
+
+196
+00:12:15,901 --> 00:12:20,381
+different plate height, from 1 mm low to 1
+mm high.
+
+197
+00:12:20,601 --> 00:12:25,472
+Each line is marked toward the lens axis's
+side, so the melt pool's front wall leans
+
+198
+00:12:25,472 --> 00:12:26,574
+away from the lens.
+
+199
+00:12:26,794 --> 00:12:28,726
+The narrowest line marks the focus.
+
+200
+00:12:29,583 --> 00:12:33,540
+If the ladder plate is tilted to stretch
+the range, the direction matters.
+
+201
+00:12:33,760 --> 00:12:36,383
+Its normal must lean away from the lens
+axis.
+
+202
+00:12:36,603 --> 00:12:42,610
+Tilted 10 degrees toward the axis, it
+sends over 200 W back into the fiber, and
+
+203
+00:12:42,610 --> 00:12:48,390
+tilted sideways the melt pool still
+returns 23 W. ftctl can't see a tilt, so
+
+204
+00:12:48,390 --> 00:12:50,899
+this rule lives in the procedure.
+
+205
+00:12:51,750 --> 00:12:54,059
+If the back-reflection bit ever trips,
+stop.
+
+206
+00:12:54,279 --> 00:12:58,875
+Write down the plate, the position and the
+power, and work out the geometry with the
+
+207
+00:12:58,875 --> 00:13:01,063
+return model before resetting the laser.
+
+208
+00:13:01,283 --> 00:13:04,354
+Don't reach for the head tilt until its
+direction is checked.
+
+209
+00:13:05,217 --> 00:13:07,842
+Next, measure how the beam leans across
+the field.
+
+210
+00:13:08,062 --> 00:13:13,613
+Burn the same crosses at two plate heights
+2 mm apart, at 10 and 30 mm from the
+
+211
+00:13:13,613 --> 00:13:14,105
+center.
+
+212
+00:13:14,325 --> 00:13:18,638
+The shift over the height change gives the
+lean, and the lean sets the keep-out
+
+213
+00:13:18,638 --> 00:13:19,785
+around the lens axis.
+
+214
+00:13:20,005 --> 00:13:26,095
+At the lowest expected lean the mirror
+rule asks for 15.1 mm, a hair over ftctl's
+
+215
+00:13:26,095 --> 00:13:28,726
+15, so this measurement decides it.
+
+216
+00:13:29,583 --> 00:13:34,049
+Then burn a calibration grid through the
+window and slide, measure it, and let
+
+217
+00:13:34,049 --> 00:13:38,228
+SCANLAB's correction software build this
+head and lens's correction file.
+
+218
+00:13:38,448 --> 00:13:43,567
+The same grid sets which way the axes run
+and where the lens axis really is, and the
+
+219
+00:13:43,567 --> 00:13:45,700
+scan fields are recomputed from it.
+
+220
+00:13:46,550 --> 00:13:48,497
+The galvos date from 2003.
+
+221
+00:13:48,717 --> 00:13:54,396
+Burn a delay test pattern to measure their
+tracking error, which the datasheet puts
+
+222
+00:13:54,396 --> 00:13:59,732
+at half a millisecond; a worn pair at 0.7
+ms makes every layer about 5 percent
+
+223
+00:13:59,732 --> 00:14:00,211
+longer.
+
+224
+00:14:00,431 --> 00:14:04,607
+From now on, a reference cross on the
+plate's margin at the start and end of
+
+225
+00:14:04,607 --> 00:14:06,090
+each build shows any drift.
+
+226
+00:14:06,950 --> 00:14:11,765
+If the proposed 1 degree head tilt is ever
+fitted, check its sign with the guide beam
+
+227
+00:14:11,765 --> 00:14:12,728
+before any power.
+
+228
+00:14:12,948 --> 00:14:18,288
+Hold one galvo command, and mark the spot
+on a card on the plate and on the card
+
+229
+00:14:18,288 --> 00:14:19,156
+raised 50 mm.
+
+230
+00:14:19,376 --> 00:14:24,254
+Tilted the right way, the offset between
+them grows by 0.87 mm.
+
+231
+00:14:24,474 --> 00:14:29,381
+If it shrinks, the sign is wrong, and the
+wrong sign returns 12 W into the core.
+
+232
+00:14:30,250 --> 00:14:33,272
+The head must also turn about the bed, not
+about its seat.
+
+233
+00:14:33,492 --> 00:14:38,527
+At galvo zero, mark the spot on a card on
+the nozzle's top, level and then tilted.
+
+234
+00:14:38,747 --> 00:14:43,392
+Turned about the bed, it moves 0.24 mm
+toward the nozzle side.
+
+235
+00:14:43,612 --> 00:14:48,940
+About 6 mm toward the plate means it
+turned about its seat, which returns 3 W
+
+236
+00:14:48,940 --> 00:14:50,947
+into the core instead of 1.1.
+
+237
+00:14:51,817 --> 00:14:53,726
+Now the test Edison ranked first.
+
+238
+00:14:53,946 --> 00:14:59,268
+Lines at 50 W on a bead-blasted plate,
+away from the field's center, while ftctl
+
+239
+00:14:59,268 --> 00:15:01,397
+watches the back-reflection bit.
+
+240
+00:15:01,617 --> 00:15:07,274
+If it stays clear, ramp the power up step
+by step. ftctl can cap bare-plate layers;
+
+241
+00:15:07,274 --> 00:15:12,113
+the study proposes 50 W for first light,
+and the cap is off by default.
+
+242
+00:15:12,983 --> 00:15:17,926
+These are the limits ftctl enforces, on
+the whole recipe before the purge and
+
+243
+00:15:17,926 --> 00:15:19,981
+again on each layer as it loads.
+
+244
+00:15:20,201 --> 00:15:26,676
+Nothing within 15 mm of the lens axis, no
+mark slower than 100 mm/s, and every hatch
+
+245
+00:15:26,676 --> 00:15:29,374
+line turned to run toward the axis.
+
+246
+00:15:29,594 --> 00:15:34,330
+A recipe that breaks a rule is refused
+before anything moves, heats or flows.
+
+247
+00:15:35,183 --> 00:15:38,698
+FT-0 brings gas and heat, and starts with
+a hold point.
+
+248
+00:15:38,918 --> 00:15:43,900
+The gas lines are leak-checked, both O2
+monitors calibrated, the heater cutout
+
+249
+00:15:43,900 --> 00:15:46,582
+proven, and a hot test run with no powder.
+
+250
+00:15:46,802 --> 00:15:51,367
+EHS approves the exhaust and the powder
+handling before the first tracks.
+
+251
+00:15:52,250 --> 00:15:56,465
+Leak-check the gas panel on the bench
+first, then the assembled box at its
+
+252
+00:15:56,465 --> 00:15:59,370
+working pressure, never at the regulator's
+maximum.
+
+253
+00:15:59,590 --> 00:16:04,617
+The stainless box is not a pressure
+vessel: its door starts lifting off the
+
+254
+00:16:04,617 --> 00:16:09,511
+gasket at about 22 mbar, so a relief valve
+set below 20 mbar protects it.
+
+255
+00:16:09,731 --> 00:16:11,853
+The box runs at 5 to 10 mbar.
+
+256
+00:16:12,717 --> 00:16:14,828
+Two O2 sensors watch the box.
+
+257
+00:16:15,048 --> 00:16:20,875
+The trace analyzer reads up to 10,000 ppm
+and must never sit in air; a percent-range
+
+258
+00:16:20,875 --> 00:16:23,859
+transmitter on the exhaust covers the
+rest.
+
+259
+00:16:24,079 --> 00:16:28,797
+Span both with calibration gas, time the
+trace cell's response with a step from
+
+260
+00:16:28,797 --> 00:16:33,815
+argon, and check its sample flow: the box
+may not push enough gas through it without
+
+261
+00:16:33,815 --> 00:16:34,233
+a pump.
+
+262
+00:16:35,083 --> 00:16:36,720
+The first purge is a measurement.
+
+263
+00:16:36,940 --> 00:16:41,823
+Argon at 20 L/min enters low through a
+diffuser, with the nozzle off and the
+
+264
+00:16:41,823 --> 00:16:45,421
+plate cold, and leaves by a vent at the
+top of the door.
+
+265
+00:16:45,641 --> 00:16:52,132
+Perfect mixing would reach 1000 ppm in 6.3
+minutes, and the plan expects two to five
+
+266
+00:16:52,132 --> 00:16:52,982
+times that.
+
+267
+00:16:53,202 --> 00:16:55,893
+The CFD with the diffuser says about 3.
+
+268
+00:16:56,750 --> 00:17:02,106
+The purge passes when the box is under
+1000 ppm, the level a layer may start at.
+
+269
+00:17:02,326 --> 00:17:06,089
+Record the times to 500 and 100 ppm too.
+
+270
+00:17:06,309 --> 00:17:08,500
+Over 15 minutes, soap-test the seals.
+
+271
+00:17:08,720 --> 00:17:13,741
+If it stalls above about 500, change the
+gasket first; if it still stalls, the
+
+272
+00:17:13,741 --> 00:17:15,544
+vacuum cube is the fallback.
+
+273
+00:17:16,417 --> 00:17:18,473
+One check guards against a false pass.
+
+274
+00:17:18,693 --> 00:17:23,938
+The trace cell's valve opens only once the
+percent sensor reads under 1.5 percent.
+
+275
+00:17:24,158 --> 00:17:28,963
+The purge counts as done only after the
+cell has sampled for 90 seconds and its
+
+276
+00:17:28,963 --> 00:17:31,091
+reading has risen toward its range.
+
+277
+00:17:31,311 --> 00:17:37,027
+A cell that never rises isn't seeing the
+box, and ftctl treats that as high O2.
+
+278
+00:17:37,883 --> 00:17:41,018
+Here are ftctl's O2 limits, from air down.
+
+279
+00:17:41,238 --> 00:17:44,189
+The lid opens only above 19.5 percent.
+
+280
+00:17:44,409 --> 00:17:49,422
+The trace cell opens below 1.5 percent,
+and the heaters may start below 1.
+
+281
+00:17:49,642 --> 00:17:55,111
+A layer starts below 1000 ppm and is
+aborted above 1500.
+
+282
+00:17:55,331 --> 00:17:59,296
+A hold that can't get back under 1000
+within ten minutes is a fault.
+
+283
+00:18:00,150 --> 00:18:03,029
+Commission the end of a build too, on the
+empty box.
+
+284
+00:18:03,249 --> 00:18:09,090
+With the plate under 60 °C, the argon
+stops, the trace cell is isolated, and air
+
+285
+00:18:09,090 --> 00:18:13,397
+comes in slowly through the inlet filter
+at about 10 L/min.
+
+286
+00:18:13,617 --> 00:18:18,391
+Only when the percent sensor reads 19.5
+percent is it safe to open.
+
+287
+00:18:18,611 --> 00:18:22,234
+In ftctl's simulation that takes about 19
+minutes.
+
+288
+00:18:23,117 --> 00:18:29,821
+The cross-flow over the plate is drawn at
+2.5 m/s, about 27 L/min, and the CFD says
+
+289
+00:18:29,821 --> 00:18:33,698
+it carries off nearly all the fume near
+the bed.
+
+290
+00:18:33,918 --> 00:18:37,220
+Nothing in the plan measures it on the 40
+mm bed, though.
+
+291
+00:18:37,440 --> 00:18:41,025
+The three-bar bed gets its gas sheet
+checked; this one doesn't yet.
+
+292
+00:18:41,883 --> 00:18:46,760
+Before the heaters ever run, check every
+thermocouple: plate, block, window ring,
+
+293
+00:18:46,760 --> 00:18:48,085
+beam tube and box air.
+
+294
+00:18:48,305 --> 00:18:53,361
+Each must read room temperature with the
+right polarity, and a pulled lead must
+
+295
+00:18:53,361 --> 00:18:55,793
+raise ftctl's open-thermocouple fault.
+
+296
+00:18:56,013 --> 00:18:59,401
+A reversed one reads the wrong way and can
+run a heater away.
+
+297
+00:18:59,621 --> 00:19:02,459
+No calibration procedure for them is
+written yet.
+
+298
+00:19:03,317 --> 00:19:06,055
+The heaters have a limit that doesn't need
+the PC.
+
+299
+00:19:06,275 --> 00:19:13,446
+A separate limit controller, on its own
+thermocouple, opens a contactor at 240 °C
+
+300
+00:19:13,446 --> 00:19:16,810
+and latches. ftctl stops at 225 first.
+
+301
+00:19:17,030 --> 00:19:21,019
+Prove the cutout and the contactor's
+drop-out before the first hot test.
+
+302
+00:19:21,883 --> 00:19:25,796
+Now the first heat, with no powder,
+logging O2 the whole time.
+
+303
+00:19:26,016 --> 00:19:29,058
+The heaters start once the box is under 1
+percent O2.
+
+304
+00:19:29,278 --> 00:19:34,490
+The plate and block must hold 200 °C,
+within 3 degrees, for a full minute; the
+
+305
+00:19:34,490 --> 00:19:38,767
+thermal model expects about six and a half
+minutes to get there.
+
+306
+00:19:38,987 --> 00:19:44,014
+Watch the box air with the fan on: the
+stages are rated to 50 °C.
+
+307
+00:19:44,883 --> 00:19:47,672
+While it's hot, measure the number the
+build time hangs on.
+
+308
+00:19:47,892 --> 00:19:53,564
+Hold the block at 200 °C, push the plate
+20 degrees above it, and fit how fast it
+
+309
+00:19:53,564 --> 00:19:54,334
+falls back.
+
+310
+00:19:54,554 --> 00:20:00,442
+The time constant gives the conductance
+across the plate's thin argon gap; the
+
+311
+00:20:00,442 --> 00:20:03,386
+models expect about 113 to 150 seconds.
+
+312
+00:20:03,606 --> 00:20:06,911
+The dwell between layers, and so the build
+time, scales with it.
+
+313
+00:20:07,783 --> 00:20:11,134
+Edison's fifth risk is the cover slide
+fouling with fume.
+
+314
+00:20:11,354 --> 00:20:15,593
+Scan a hatch at full power on aluminum
+under argon for five minutes, never
+
+315
+00:20:15,593 --> 00:20:16,567
+parking the beam.
+
+316
+00:20:16,787 --> 00:20:20,772
+Then refit the dump under the window and
+measure what the slide still passes.
+
+317
+00:20:20,992 --> 00:20:26,780
+In every build, the window ring's
+thermocouple warns at 55 °C and stops the
+
+318
+00:20:26,780 --> 00:20:27,706
+build at 65.
+
+319
+00:20:28,583 --> 00:20:33,254
+Rung 1 is the first time the laser, the
+scanner and the interlocks work together
+
+320
+00:20:33,254 --> 00:20:34,072
+on real metal.
+
+321
+00:20:34,292 --> 00:20:40,005
+Tracks go on bare, bead-blasted 6061 discs
+at room temperature, in the closed box
+
+322
+00:20:40,005 --> 00:20:40,851
+under argon.
+
+323
+00:20:41,071 --> 00:20:45,387
+There's no powder yet, so this rung can
+run while the powder approval is still in
+
+324
+00:20:45,387 --> 00:20:45,760
+review.
+
+325
+00:20:46,617 --> 00:20:52,070
+The program has 18 lines, each 10 mm long
+and 1.5 mm apart.
+
+326
+00:20:52,290 --> 00:20:57,736
+It opens with two lines at 50 W as the
+back-reflection check, then steps through
+
+327
+00:20:57,736 --> 00:21:02,228
+100 to 400 W at four speeds, from a
+quarter meter a second to two.
+
+328
+00:21:02,448 --> 00:21:04,772
+The whole list runs in under half a
+second.
+
+329
+00:21:05,650 --> 00:21:12,016
+Measure each line's width under a
+microscope against the model: 70 to 117 µm
+
+330
+00:21:12,016 --> 00:21:14,947
+at 200 W and half a meter a second.
+
+331
+00:21:15,167 --> 00:21:19,199
+The weakest settings may not melt bare
+aluminum at all, since a flat plate
+
+332
+00:21:19,199 --> 00:21:20,180
+absorbs so little.
+
+333
+00:21:20,400 --> 00:21:24,601
+The rung passes when the lines sit where
+the program put them, the bit stayed
+
+334
+00:21:24,601 --> 00:21:26,838
+clear, and the widths trend as predicted.
+
+335
+00:21:27,717 --> 00:21:31,657
+Before rung 2, powder enters the lab, and
+that needs its own sign-off.
+
+336
+00:21:31,877 --> 00:21:36,937
+The dust hazard analysis and the permit
+are approved, the Class D extinguisher is
+
+337
+00:21:36,937 --> 00:21:41,622
+mounted, respirators are fit-tested, and
+powder is handled in the glovebox.
+
+338
+00:21:41,842 --> 00:21:46,155
+FT-1's first lots set the powder
+specification's numbers, so each lot's
+
+339
+00:21:46,155 --> 00:21:47,309
+record starts here.
+
+340
+00:21:48,183 --> 00:21:53,632
+Rung 2 spreads one 50 µm layer by hand
+with the spreader bar on the 40 mm disc,
+
+341
+00:21:53,632 --> 00:21:56,253
+as a published single-track study did.
+
+342
+00:21:56,473 --> 00:22:01,562
+Dry the powder in a vacuum oven first: for
+aluminum, water matters more than O2.
+
+343
+00:22:01,782 --> 00:22:07,649
+The program lays 25 tracks, each 9 mm
+long, at five powers and five speeds.
+
+344
+00:22:08,517 --> 00:22:12,694
+The melt-pool model expects most of the
+grid to give continuous tracks.
+
+345
+00:22:12,914 --> 00:22:17,010
+The low-power, fast corner should give a
+pool too shallow to bond, and the
+
+346
+00:22:17,010 --> 00:22:19,888
+high-power, slow corner should go into
+keyhole mode.
+
+347
+00:22:20,108 --> 00:22:24,516
+Judge each track by its continuity and
+regularity, then take the hatch spacing
+
+348
+00:22:24,516 --> 00:22:25,420
+from the widths.
+
+349
+00:22:26,283 --> 00:22:30,310
+Rung 3 repeats the grid with the plate at
+200 °C.
+
+350
+00:22:30,530 --> 00:22:35,112
+The model expects pools about a quarter
+larger, so only the lowest power at the
+
+351
+00:22:35,112 --> 00:22:36,968
+fastest speed stays too shallow.
+
+352
+00:22:37,188 --> 00:22:42,193
+Rung 3's widths and depths then re-fit the
+model's absorptivity, and the starting set
+
+353
+00:22:42,193 --> 00:22:44,077
+for the coupons moves with them.
+
+354
+00:22:44,950 --> 00:22:49,447
+Widths can be read from above, but depths
+need each track cut, polished and measured
+
+355
+00:22:49,447 --> 00:22:50,036
+in section.
+
+356
+00:22:50,256 --> 00:22:54,283
+The layer camera photographs the bed
+before and after each scan, but its
+
+357
+00:22:54,283 --> 00:22:56,353
+capture code on the Pi isn't written.
+
+358
+00:22:56,573 --> 00:22:59,890
+Neither the sectioning nor the measuring
+method is in the plan.
+
+359
+00:23:00,750 --> 00:23:05,416
+Between single tracks and coupons come
+single-layer pads, hatched areas one layer
+
+360
+00:23:05,416 --> 00:23:05,762
+thick.
+
+361
+00:23:05,982 --> 00:23:10,183
+The schedule gives them three to five
+working days, together with the dose and
+
+362
+00:23:10,183 --> 00:23:10,883
+spread tests.
+
+363
+00:23:11,103 --> 00:23:13,766
+No pad program or pass mark is written
+yet.
+
+364
+00:23:14,617 --> 00:23:19,555
+FT-1 adds the piston stage under the box
+and the hopper-blade on the recoater
+
+365
+00:23:19,555 --> 00:23:19,940
+stage.
+
+366
+00:23:20,160 --> 00:23:24,850
+It starts at a hold point: both stages
+moved with no powder, checking the limits,
+
+367
+00:23:24,850 --> 00:23:29,540
+the home direction and the cable travel
+with the shield on, then a dry run of the
+
+368
+00:23:29,540 --> 00:23:30,698
+dose and the stroke.
+
+369
+00:23:31,550 --> 00:23:37,770
+With the bed at 200 °C, run 10 full 15 mm
+strokes, then repeat the stroke at falling
+
+370
+00:23:37,770 --> 00:23:40,510
+motor current until the stage stalls.
+
+371
+00:23:40,730 --> 00:23:45,439
+Thrust scales with current, so the lowest
+current that still moves gives the hot
+
+372
+00:23:45,439 --> 00:23:47,087
+seal drag, both up and down.
+
+373
+00:23:47,307 --> 00:23:53,299
+In the simulation, a 23 N drag moves at a
+quarter current: a four-times margin on
+
+374
+00:23:53,299 --> 00:23:54,630
+the stage's 100 N.
+
+375
+00:23:55,483 --> 00:23:59,535
+Before any layers, set the dose on the
+bench with the powder lot to be used.
+
+376
+00:23:59,755 --> 00:24:03,936
+The plate sits level with the well top, so
+all a stroke lets out lands in the
+
+377
+00:24:03,936 --> 00:24:05,402
+overflow cup to be weighed.
+
+378
+00:24:05,622 --> 00:24:09,494
+Three strokes at each of six pulse
+lengths, from none to a quarter second.
+
+379
+00:24:09,714 --> 00:24:15,403
+The pulse that gives two layers' worth,
+0.1 g, goes into ftctl's settings.
+
+380
+00:24:16,283 --> 00:24:20,734
+The strokes with no pulse answer a second
+question: does this lot pour through the
+
+381
+00:24:20,734 --> 00:24:21,603
+slit on its own?
+
+382
+00:24:21,823 --> 00:24:26,826
+If they let out more than half a layer's
+worth, 25 mg, the pulse can't control the
+
+383
+00:24:26,826 --> 00:24:29,511
+dose, and the backup shutter must be
+fitted.
+
+384
+00:24:29,731 --> 00:24:34,489
+The model says the base aluminum lot is
+fine and 316L steel runs free.
+
+385
+00:24:35,350 --> 00:24:39,503
+Then confirm it with 20 full
+dose-and-spread cycles, lowering the plate
+
+386
+00:24:39,503 --> 00:24:43,188
+one layer each time and weighing what
+reaches the overflow cup.
+
+387
+00:24:43,408 --> 00:24:47,611
+The spread of those weights, the
+coefficient of variation, must be under 15
+
+388
+00:24:47,611 --> 00:24:48,059
+percent.
+
+389
+00:24:48,279 --> 00:24:52,553
+Each layer is also photographed under
+raking light, to show streaks and bare
+
+390
+00:24:52,553 --> 00:24:53,003
+patches.
+
+391
+00:24:58,650 --> 00:25:05,786
+Rung 4 is the first multi-layer build:
+three 10 mm cubes and two 5 mm cubes on
+
+392
+00:25:05,786 --> 00:25:08,988
+the 40 mm plate, in AlSi10Mg first.
+
+393
+00:25:09,208 --> 00:25:18,144
+The starting set is 255 W at 1.25 m/s with
+a 0.1 mm hatch, turned 67 degrees each
+
+394
+00:25:18,144 --> 00:25:21,453
+layer, and a contour at 150 W.
+
+395
+00:25:21,673 --> 00:25:24,447
+One cube tries a wider hatch, one a slower
+speed.
+
+396
+00:25:25,317 --> 00:25:28,432
+The first coupons are at least 2 to 5 mm
+tall.
+
+397
+00:25:28,652 --> 00:25:33,081
+Single tracks miss what layers add:
+remelting, heat building up, residual
+
+398
+00:25:33,081 --> 00:25:34,537
+stress and hot cracking.
+
+399
+00:25:34,757 --> 00:25:39,599
+A published bed took about ten layers to
+settle, so the bottom of each coupon isn't
+
+400
+00:25:39,599 --> 00:25:40,474
+representative.
+
+401
+00:25:44,817 --> 00:25:49,630
+Before anything moves, ftctl checks the
+whole recipe against the scan field, the
+
+402
+00:25:49,630 --> 00:25:54,203
+bed and the back-reflection rules, and
+turns the hatch toward the lens axis.
+
+403
+00:25:54,423 --> 00:25:59,121
+Then it purges, heats, homes the stages
+hot so the piston's zero is at working
+
+404
+00:25:59,121 --> 00:26:03,940
+temperature, and waits for the operator to
+reset the chain and start the laser's
+
+405
+00:26:03,940 --> 00:26:04,362
+supply.
+
+406
+00:26:05,217 --> 00:26:07,955
+During the build, these limits are checked
+at every poll.
+
+407
+00:26:08,175 --> 00:26:13,696
+Any of the 22 fault codes ends in the same
+safe stop: the list stopped, emission off,
+
+408
+00:26:13,696 --> 00:26:18,698
+the stages halted where they are, the
+heaters off, and the argon kept flowing
+
+409
+00:26:18,698 --> 00:26:20,517
+unless the room's O2 is low.
+
+410
+00:26:21,383 --> 00:26:28,306
+ftctl's simulation of a 2 mm build gives
+the first real one a yardstick: purge to
+
+411
+00:26:28,306 --> 00:26:35,486
+1000 ppm in about 15 minutes, ready at 23,
+then 67 layers in 32 minutes, cooling and
+
+412
+00:26:35,486 --> 00:26:36,170
+venting.
+
+413
+00:26:36,390 --> 00:26:40,778
+About two hours from start to
+safe-to-open, and 1.2 cubic meters of
+
+414
+00:26:40,778 --> 00:26:41,171
+argon.
+
+415
+00:26:41,391 --> 00:26:43,792
+Every real number gets logged against
+these.
+
+416
+00:26:44,650 --> 00:26:47,016
+How the first coupons pass isn't written
+down.
+
+417
+00:26:47,236 --> 00:26:52,141
+The reference is a published study whose
+cubes of this size reached under 1.5
+
+418
+00:26:52,141 --> 00:26:53,224
+percent porosity.
+
+419
+00:26:53,444 --> 00:26:57,860
+Density by Archimedes and CT appears only
+in a later gas test.
+
+420
+00:26:58,080 --> 00:27:03,979
+FT-1's own exit is plain: coupons made, or
+an O2 log that says move to the vacuum
+
+421
+00:27:03,979 --> 00:27:04,343
+cube.
+
+422
+00:27:05,217 --> 00:27:07,389
+These are the biggest gaps this chapter
+found.
+
+423
+00:27:07,609 --> 00:27:11,924
+Most are pass marks nobody has set yet,
+and procedures that are named but not
+
+424
+00:27:11,924 --> 00:27:12,372
+written.
+
+425
+00:27:12,592 --> 00:27:14,232
+Each one is a place to comment.
+
+426
+00:27:15,217 --> 00:27:18,587
+That's commissioning, from the first
+power-on to the first coupons.
+
+427
+00:27:18,807 --> 00:27:24,501
+FT-1T3's three-bar bed comes next on the
+machine, with its own checks, outside this
+
+428
+00:27:24,501 --> 00:27:25,049
+chapter.
+
+429
+00:27:25,269 --> 00:27:29,939
+Chapter 7 runs one full build, from
+loading the powder to removing the part.
+
