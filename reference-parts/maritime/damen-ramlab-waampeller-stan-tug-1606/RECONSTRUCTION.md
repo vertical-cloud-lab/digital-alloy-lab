@@ -2,9 +2,9 @@
 
 Main propeller of a 16 m Damen Stan Tug 1606, turning inside a nozzle; the first printed ship propeller to get class approval (Bureau Veritas, 2017).
 
-Catalog row `ramlab-damen-waampeller` in [`../catalog.md`](../catalog.md). Process WAAM (wire-arc DED), then machined and ground, material NAB (C95800). **Fidelity C**: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2); sections, pitch and thickness are those of a ducted tug propeller.
+Catalog row `damen-ramlab-waampeller-stan-tug-1606` in [`../catalog.md`](../catalog.md). Process WAAM (wire-arc DED), then machined and ground, material NAB (C95800). **Fidelity C**: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2); sections, pitch and thickness are those of a ducted tug propeller.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `ramlab-damen-waampeller.step` and `ramlab-damen-waampeller.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `damen-ramlab-waampeller-stan-tug-1606.step` and `damen-ramlab-waampeller-stan-tug-1606.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

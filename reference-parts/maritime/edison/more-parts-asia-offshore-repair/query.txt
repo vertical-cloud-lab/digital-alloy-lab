@@ -1,0 +1,19 @@
+Context. A university lab is cataloging REAL metal additively manufactured (AM) parts in the maritime field (surface
+ships, the non-nuclear systems of submarines, offshore platforms and commercial shipping) with their role, material,
+process, requirements, qualification and status, to make CAD reconstructions from public information. Find SPECIFIC,
+NAMED parts (not generic coupons) in these areas, with sources (URL or DOI) and every published dimension:
+1. Asian shipbuilders, navies and class societies: China (CSSC, CSIC, China Classification Society approvals, PLA
+   Navy shipboard printing), Japan (ClassNK-certified AM parts, Mitsubishi Heavy Industries, Kawasaki, JMSDF, Japan
+   Coast Guard), South Korea (Korean Register-approved AM parts, HD Hyundai/HD KSOE, Samsung Heavy Industries,
+   Hanwha Ocean), Singapore (Seatrium, Keppel, 3D Metalforge, Republic of Singapore Navy) and India.
+2. Offshore oil and gas operators' printed metal parts installed on platforms or FPSOs: Equinor, Aker BP,
+   ConocoPhillips, Vaar Energi, TotalEnergies, Shell, Petrobras, ADNOC, Woodside, and subsea equipment makers
+   (TechnipFMC, Baker Hughes, OneSubsea, Aker Solutions), with DNV-ST-B203 or other approvals.
+3. DED, laser cladding and cold spray REPAIRS of marine parts that count as additive manufacturing: two-stroke and
+   four-stroke engine parts (exhaust valves, piston crowns, cylinder covers), propeller shafts, rudder stocks, pump
+   shafts, turbocharger parts, and the US Navy's and Royal Australian Navy's cold spray repairs on ships.
+4. Ship engine makers' printed parts: Wartsila, MAN Energy Solutions (Everllence), WinGD, Caterpillar, Rolls-Royce
+   Power Systems (mtu), Hyundai HiMSEN, including printed fuel injector nozzles, prechambers, valve seats and
+   turbocharger parts, and class approval of them.
+Give a table first, then a paragraph per part. Skip anything marked CUI, distribution-limited, ITAR or
+export-controlled, and skip naval nuclear propulsion.

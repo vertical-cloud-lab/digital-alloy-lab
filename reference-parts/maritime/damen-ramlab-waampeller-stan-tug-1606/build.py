@@ -45,9 +45,9 @@ SHAPE = propeller(v("D"), int(v("Z")), v("hub_d"), v("hub_len"), v("pitch_ratio"
                   t_root=v("t_root"), t_tip=v("t_tip"), bore_d=v("bore_d"), hub_taper=0.8, chord="ka")
 
 part = Part(
-    slug="ramlab-damen-waampeller", sources=S, dims=d,
+    slug="damen-ramlab-waampeller-stan-tug-1606", sources=S, dims=d,
     name="WAAMpeller: wire-arc printed NAB propeller for the Damen Stan Tug 1606 (RAMLAB, Promarin, Autodesk, Bureau Veritas)",
-    catalog_id="ramlab-damen-waampeller",
+    catalog_id="damen-ramlab-waampeller-stan-tug-1606",
     material="NAB (C95800)",
     process="WAAM (wire-arc DED), then machined and ground",
     grade="C",

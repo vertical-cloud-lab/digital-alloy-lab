@@ -1,8 +1,8 @@
-slug: ramlab-damen-waampeller
+slug: damen-ramlab-waampeller-stan-tug-1606
 part: 'WAAMpeller: wire-arc printed NAB propeller for the Damen Stan Tug 1606 (RAMLAB, Promarin, Autodesk, Bureau
   Veritas)'
-catalog_id: ramlab-damen-waampeller
-generated_utc: '2026-12-17T21:49:58Z'
+catalog_id: damen-ramlab-waampeller-stan-tug-1606
+generated_utc: '2026-12-17T22:07:53Z'
 fidelity:
   grade: C
   reason: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2);
@@ -157,8 +157,8 @@ ft1:
   - 'smallest wall 0.232 mm at 0.0258 scale: near FT-1''s resolution (< 0.4 mm, est.)'
   verdict: does not fit full size; best is 0.0258x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
-  step: ramlab-damen-waampeller.step
-  stl: ramlab-damen-waampeller.stl
+  step: damen-ramlab-waampeller-stan-tug-1606.step
+  stl: damen-ramlab-waampeller-stan-tug-1606.stl
   render: render.png
 notes: The model weighs about 210 kg in NAB, about half the 400 kg in S1. Earlier reports gave about 180 kg for
   the planned 1,300 mm propeller (S3); the 400 kg figure may be the printed blank before machining, or the hub may

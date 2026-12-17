@@ -78,6 +78,56 @@ def _section_wire(r, c, t, phi, y_shift, x_shift, n=13, wrap=True, z_plane=None)
     return cq.Wire.assembleEdges([back, face])
 
 
+def blade_loft(D, Z, r_root, pitch_ratio=1.0, bar=0.55, skew_deg=15.0, rake_deg=0.0, t_root=None, t_tip=None,
+               r_tip_frac=0.985, chord="b-series", r_hub=None):
+    """One blade (blade axis +Z, shaft axis X), from radius r_root to the tip: the loft used by propeller()."""
+    R = D / 2.0
+    P = pitch_ratio * D
+    t_root = t_root or 0.035 * D
+    t_tip = t_tip or 0.004 * D
+    r_hub = r_hub or r_root
+    stations = [r_root / R] + [x for x in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95) if x * R > r_root * 1.05] + [r_tip_frac]
+    wires = []
+    for s in stations:
+        r = s * R
+        table = KA_TYPE_CHORD if chord == "ka" else B_SERIES_CHORD
+        k = _interp(table, max(s, 0.2))
+        c = max(k * D * bar / Z, 0.22 * 2.187 * D * bar / Z)
+        frac = (max(s, 0.2) - 0.2) / 0.8
+        t = t_root + (t_tip - t_root) * frac
+        phi = math.atan2(P, 2 * math.pi * r)
+        skew = math.radians(skew_deg) * frac ** 2
+        y_shift = r * skew
+        x_shift = -math.tan(math.radians(rake_deg)) * (r - r_hub)
+        if s == stations[0]:
+            wires.append(_section_wire(r, c, t, phi, y_shift, x_shift, wrap=False))
+        elif s == stations[-1]:
+            half = c * math.cos(phi) / 2
+            z_tip = math.sqrt(max(r * r - half * half, (0.9 * r) ** 2))
+            wires.append(_section_wire(r, c, t, phi, y_shift, x_shift, wrap=False, z_plane=z_tip))
+        else:
+            wires.append(_section_wire(r, c, t, phi, y_shift, x_shift))
+    return cq.Solid.makeLoft(wires, False)
+
+
+def cpp_blade(D, Z, hub_d, palm_d, palm_t, n_bolts, bolt_d, bolt_circle, pitch_ratio=1.0, bar=0.8, skew_deg=30.0,
+              t_root=None, t_tip=None, chord="b-series"):
+    """One bolted propeller blade (controllable-pitch or built-up propeller): a disc palm (palm_d across, palm_t
+    thick) sitting on the hub surface at radius hub_d/2, with n_bolts bolt holes on bolt_circle, and the blade from
+    the palm to the tip. Blade axis +Z, shaft axis X."""
+    r_h = hub_d / 2
+    palm = cq.Workplane("XY").workplane(offset=r_h).circle(palm_d / 2).extrude(palm_t)
+    pts = [(bolt_circle / 2 * math.cos(2 * math.pi * (i + 0.5) / n_bolts), bolt_circle / 2 * math.sin(2 * math.pi * (i + 0.5) / n_bolts))
+           for i in range(n_bolts)]
+    palm = palm.cut(cq.Workplane("XY").workplane(offset=r_h - 1).pushPoints(pts).circle(bolt_d / 2).extrude(palm_t + 2))
+    blade = cq.Workplane("XY").add(blade_loft(D, Z, r_h + palm_t * 0.5, pitch_ratio, bar, skew_deg, 0.0, t_root, t_tip,
+                                              chord=chord, r_hub=r_h))
+    out = palm.union(blade)
+    if not out.solids().vals():
+        out = cq.Workplane("XY").add(cq.Compound.makeCompound([palm.val(), blade.val()]))
+    return out
+
+
 def propeller(D, Z, hub_d, hub_len, pitch_ratio=1.0, bar=0.55, skew_deg=15.0, rake_deg=0.0, t_root=None,
               t_tip=None, bore_d=None, hub_taper=0.85, r_tip_frac=0.985, stations=None, chord="b-series"):
     """Fixed-pitch propeller on the X axis. D diameter, Z blades, hub_d (max) and hub_len, pitch P/D, blade area
