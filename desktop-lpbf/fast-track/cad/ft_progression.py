@@ -274,7 +274,8 @@ def sequence_md(M):
     return ["## Order of work at the upgrade steps", "",
             "Both steps start the same way: plate to the top of its stroke, heaters off and cool, substrate off, the "
             "beam tube's two half-shells off sideways (two toggle clamps), and the box door open "
-            f"({deg:g} deg, the free angle with the layer camera on the door).", "",
+            f"({deg:g} deg; it swings free to {P['door_free_deg']:g} deg, camera on or off, before its camera port meets "
+            "the beam tube's lens collar).", "",
             "**FT-0 -> FT-1** (inside the box, it stays on the rails):", "",
             "1. Under the box: the stage, its riser and bracket plate in from the front onto the base rails, the rod-end "
             "block on the stage's platform; the FT-0 lead terminal bracket off.",

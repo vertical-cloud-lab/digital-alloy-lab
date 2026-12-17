@@ -300,7 +300,9 @@ What the real parts changed:
   (148.1 / 150.0 before). The lens is where it was, so the window is 15.7 mm closer to it.
 - **The lid turns about the hinges' L-pins** (y 188.0, z 154.6), not about its back top edge. It swings **21°** in
   FT-1 before the layer camera meets the head's input-mirror block (24° before), and 25° in S2. `P["door_open_deg"]`
-  is now 21.
+  is now 21. (Issue 493: on the merged model, with the mirror block fitted to listing photos, the camera clears it
+  and the lid swings free to 25° in FT-1 too, camera on or unclipped. `P["door_open_deg"]` stays 21, the angle the
+  bed swap, the renders and the robot study open it to; `P["door_free_deg"]` holds the 25.)
 - **Saginaw's one latch would sit under the window stack.** It is 88 mm off the box's centre line, which on this
   layout is 44 mm from the window's centre, inside the door's window bore. Two of the same latch now sit at the door's
   front corners, ±120 mm along the latch edge, each in a cutout we make.
@@ -348,8 +350,9 @@ The checks on the real parts (`out/checks.md`, [`out/ef-checks.md`](out/ef-check
 
   No part is in the scanned beam's envelope, and the recoater's sweep is clear. The first full run on these parts
   caught FT-1V's fan 880 mm³ into the pump's KF-25 hose; the fan now hangs 30 mm higher.
-- **Box lid:** free to 21° in FT-1 on its L-pins, until the layer camera meets the head's input-mirror block. Its
-  front edge is then 105.9 mm up. With the camera unclipped it reaches 25°, until the door's camera port meets the
+- **Box lid:** free to 21° in FT-1 on its L-pins, until the layer camera meets the head's input-mirror block as then
+  drawn (by eye; on the merged model the camera clears it and the lid reaches 25°, issue 493). Its front edge is then
+  105.9 mm up. With the camera unclipped it reaches 25°, until the door's camera port meets the
   lens collar; in S2 it also reaches 25°. With the lid at 21°, FT-0's front gap is 110 mm high (the lid's front edge
   at z 249 mm, over the rim at 139), not 125, and 46 % of the straight lines into it get in clear (0.52 before).
 - **Cube door:** it swings a full 120° on its two P106868 hinges, and its interlock key is out of its head at 5°.
@@ -441,9 +444,10 @@ hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("
   (exact booleans and python-fcl). The first run found the Ø40's arm touching the Ø40 block's leads at the stage's
   left travel end (x −70), past the Ø40's −31 park but where a homing move could go; the leads now run along x −95
   (`P["lead_x"]`), 2.1 mm clear.
-- **Opening the box:** the door swings free to 26° with the camera on it or unclipped (#348: the latch then meets the
-  lens collar; the camera had met the old mirror-block envelope at 26°); the beam tube's half-shells slide out with
-  no contact.
+- **Opening the box:** the door swings free to 26° with the camera on it or unclipped (#348, about an estimated axis:
+  the latch then meets the lens collar; the camera had met the old mirror-block envelope at 26°. On the hinges' L-pins
+  and the merged model it is 25°, the door's camera port meeting the collar at 26°: issue 493); the beam tube's
+  half-shells slide out with no contact.
 - **Swapping the bed by hand** (new, `bed_swap()`): each plate-and-rod lifts 104 mm straight out of its bore with no
   contact. The T3 block, with its nozzle and collector, comes out (60 mm up, forward to the rim's lip, then up past the
   rim) **only with the cover-slide holder off the door**: with it on, the collector hits the holder 176 mm up. The
@@ -505,10 +509,11 @@ to 136 mm so the nozzle's and collector's screws have land. It found three probl
   are the cord clamp at the hopper's park (3.5 mm) and the cover-slide holder (5.6 mm); the tightest apertures keep
   6.2 mm round the beam. g3 changed none of these numbers: its new members sit above and beside the head, outside
   the enclosure and the beam.
-- **The box opens now, but only to 24 degrees.** The beam tube's centre section is two half-shells that slide off
-  sideways (no contact over 60 mm). The door then swings 24 degrees before the layer camera meets the lens collar
-  (26 degrees with the camera unclipped), which lifts its front edge 120 mm: a tight opening for hand-spreading and
-  plate changes.
+- **The box opens now, but only to 25 degrees.** The beam tube's centre section is two half-shells that slide off
+  sideways (no contact over 60 mm). The door then swings 25 degrees on the hinges' L-pins, with the layer camera on it
+  or unclipped, before the door's camera port meets the lens collar at 26 (issue 493; round 3 had 24 / 26 about an
+  estimated axis, #350 21 / 25), which lifts its front edge 124.8 mm: a tight opening for hand-spreading and plate
+  changes.
 - **The gantry is g3, the frame the structural FEA passed** (`P["gantry"] = "four_post_braced_front_g3"`, the
   default since round 3): 45 mm posts, front and back cross-beams carrying the head's flange plate (MK-09), a diagonal
   per side, knee braces at the back and the front, a top flange on both beams with three gussets under the head, and a
@@ -618,7 +623,7 @@ clashes nor as designed contacts (no shared volume).
   above the deck, at the top the rod-end block is 3.0 mm under the gland, and the rope wiper stays in the bore over the
   whole stroke. 21 fcl poses, no contact. Rods: 84.6 mm (box), 105.6 mm (cube). In the cube, 1 atm pushes the rod
   with 12.8 N against the stage's 100 N continuous thrust.
-- **Box door:** with the tube's half-shells off, it swings to **21 degrees** before the layer camera meets the head's input-mirror block (its front edge then 105.9 mm up), or 25 degrees with the camera unclipped, when the door's camera port meets the beam-tube lens collar (124.8 mm). It turns about the hinges' L-pins (y 188.0, z 154.6), from Saginaw's STEP (#350; before, 24 / 26 degrees about an estimated axis at the door's back top edge).
+- **Box door:** with the tube's half-shells off, it swings free to **25 degrees**, with the layer camera on it or unclipped, until the door's camera port meets the beam-tube lens collar at 26 (its front edge then 124.8 mm up; `ft_checks.py`'s door swing on the merged model, re-run 2026-12-17 for issue 493). It turns about the hinges' L-pins (y 188.0, z 154.6), from Saginaw's STEP (#350: 21 degrees with the camera on, when it met the head's input-mirror block as then drawn, and 25 unclipped; before, 24 / 26 degrees about an estimated axis at the door's back top edge). The bed swap, the renders and the robot study open it to 21 (`P["door_open_deg"]`).
 - **Beam tube removal:** FT-1: the 123.5 mm section's half-shells slide out along x, no contact over 60 mm; FT-1V: the 23.7 mm section's half-shells slide out along y, no contact over 60 mm.
 - **Fit:** the deck has 78.8 and 28.0 mm to spare in the box (#350: but it is 3.7 mm too wide to pass the box door's
   241.3 mm collar flat; bare, it passes tilted 15 degrees), 11.5 mm through the cube's 256.54 mm face opening (#350,
@@ -886,7 +891,9 @@ and its ring need; the old flat ring let it pass, and vignetted the T3's corners
 then the -x half turns 180 deg about the tube's axis, through the space the tube itself filled, and leaves the same
 way: 0 contacts. The procedure is therefore +x half first, then the -x half turned and slid out +x.
 
-**Doors:** the box door opens 26 deg before its latch meets the beam tube's lens collar (MK-10); the camera on its post
+**Doors:** the box door opens 26 deg before its latch meets the beam tube's lens collar (MK-10; this run, about an
+estimated axis: on the hinges' L-pins and the merged model it swings free to 25 deg, when the door's camera port meets
+the collar, issue 493); the camera on its post
 no longer touches the hurrySCAN's mirror block, which stopped it at 25 deg. The cube's door opens to 90 deg.
 
 **Sight lines** (the real pupil and LED emitters; hopper at the right park): the camera sees 100 % in every state, as
@@ -914,7 +921,7 @@ The video worker collision-checked assembly paths on round 1's model and found t
    FT-1: the 123.5 mm section's +x half-shell slides out along x with no contact over 60 mm; the -x half meets the
    camera's port block (MK-19b, issue 353) 56 mm out, so it turns 180 deg about the tube's axis and leaves the same
    way, with no contact ([`out/tube_path.json`](vendor/monitoring/out/tube_path.json)). FT-1V: the 23.7 mm section's
-   half-shells slide out along y, no contact over 60 mm. Then the door opens to 21 degrees on the hinges' L-pins (25 with the camera unclipped; #350). `build(..., lid_open=True)` draws it.
+   half-shells slide out along y, no contact over 60 mm. Then the door swings free to 25 degrees on the hinges' L-pins, with the camera on it or unclipped, until its camera port meets the lens collar at 26 (issue 493; #350 had 21 / 25). `build(..., lid_open=True)` draws it at 21 (`P["door_open_deg"]`).
 2. **FT-0's film applicator didn't fit between the nozzle and the collector** (70 mm against 54 mm). FT-0 spreads its
    layers with a 48 mm spreader bar (48 x 12 x 30 mm, ground edge) that rides on the block top between them, with the
    layer depth set by the plate's recess under the block top (shims under the FT-0 collar). parts.csv M4 should
@@ -925,7 +932,7 @@ The video worker collision-checked assembly paths on round 1's model and found t
    | Step | What | Numbers from the model |
    |---|---|---|
    | 1 | plate to the top of its stroke (pz +5), heaters off and cool, substrate off | |
-   | 2 | beam tube half-shells off, door open | free to 24 deg with the camera on the door |
+   | 2 | beam tube half-shells off, door open | free to 25 deg with the camera on the door (issue 493) |
    | 3 | at the rod-end block: the pigtail's 6 wires out of the terminal plug, rod clamp (M4) loose | the rod is 22.0 mm into the block |
    | 4 | lift the heater plate and its rod straight up out of the bore | 103.6 mm lift; the rod (84.6 mm, box) passes the block, the gland's O-rings, the floor and the deck |
    | 5 | deck clamps off (4 stud nuts), recoater M8 and well-block leads unplugged at the glands, cassette lifted out through the door opening | deck 245 x 245 mm in a 402.6 x 301.0 mm box |
@@ -1120,7 +1127,7 @@ back right knee brace. The FEA has not been re-run with 255; the change should b
 | clashes in FT-0, FT-1, S1, S2 (g4b and g4: 89, 107, 30, 54 parts) | 0 | 0 | 0 |
 | clashes in FT-1V | 0 | **5: the back diagonal runs through the cube** (its frame and top, back, left and right plates) | 5, the same |
 | parts in the scanned-beam envelope | 0 | 0 | 0 |
-| box lid's free swing (FT-1), camera on / unclipped | 24 / 26 deg (#350: 21 / 25 on the hinges' L-pins) | 24 / 26 deg (#350: 21 / 25) | 24 / 26 deg |
+| box lid's free swing (FT-1), camera on / unclipped | 24 / 26 deg (#350: 21 / 25 on the hinges' L-pins; the merged model: 25 / 25, issue 493) | 24 / 26 deg (#350: 21 / 25) | 24 / 26 deg |
 | beam-tube half-shells slid off (FT-1, FT-1V) | no contact over 60 mm | the same | the same |
 | cube's door (FT-1V; round 3 on the old hinge along its bottom edge, #350 on two P106868 hinges on its left edge, about a vertical axis) | free to 120 deg (90 on the old hinge) | **8 deg** on the old hinge, then the lower front diagonal; **0** on the new | **2 deg** on the old hinge, then the upper front diagonal; **0** on the new |
 | box lid's front gap (FT-0), clear at the plate's x: horizontal / 30 deg down / 45 deg down | 120 / 109 / 91 mm | the same as g3 | **70 / 50 / 59 mm** |
@@ -1134,7 +1141,8 @@ back right knee brace. The FEA has not been re-run with 255; the change should b
 - in FT-1V its back diagonal runs through the cube as before, and now also through the fan and its strip on the back
   left post (11 clashes);
 - the cube's door, now hinged on its left edge, can't open at all: its quick knobs touch the front diagonal;
-- the box lid opens to 21 degrees, as in g3 (25 with the camera unclipped). With the lid at 21 degrees the front
+- the box lid opens to 21 degrees, as in g3 then (25 with the camera unclipped; g3 on the merged model: 25 either
+  way, issue 493). With the lid at 21 degrees the front
   gap's clear share straight in is 0.46 for g3 and g4b and 0.36 for g4, and the lid's front lower edge is at z 249 mm,
   not 263.
 
@@ -1143,7 +1151,8 @@ g4 and g4b would need their diagonals moved before either could replace g3.
 ![g4b and g4 with the box lid open](../img/cad-gantry-g4.png)
 
 **The box lid's front gap.** The lid is hinged at the back and opens 24 degrees before the layer camera meets the lens
-collar (#350: 21 degrees on the hinges' L-pins, before the camera meets the head's mirror block; see above). Its front lower edge then sits at z 263 mm, 27 mm behind the box's front face, over the rim at z 139 mm:
+collar (#350: 21 degrees on the hinges' L-pins, before the camera met the head's mirror block as then drawn; on the
+merged model 25, issue 493; see above). Its front lower edge then sits at z 263 mm, 27 mm behind the box's front face, over the rim at z 139 mm:
 hand-spreading (FT-0) and plate changes go in through this 125 mm high, 403 mm wide gap. The front portal's plane is
 43 mm in front of the box. `front_gap_access` casts straight lines (a forearm's axis) from the front into the gap,
 horizontal and 30 and 45 degrees down, on a 4 x 2 mm grid. It counts the lines that get in without touching any part,

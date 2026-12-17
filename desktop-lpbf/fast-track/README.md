@@ -367,8 +367,10 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   - 0 clashes and 0 beam hits in all eight runs: S1, S2, FT-0, FT-1 with each of its three beds, FT-1 with the
     Thorlabs piston, and FT-1V.
   - The X-LSM150B's hopper over its whole travel and the plate over its stroke touch nothing.
-  - The door swings free to 26° (25° before #348 drew the head's real input stack: the camera met the old mirror-block
-    envelope), and the beam tube's half-shells slide out sideways with no contact.
+  - The door swings free to 25° on its hinges' L-pins, with the layer camera on it or unclipped; at 26° the door's
+    camera port meets the beam tube's lens collar (`ft_checks.py`, re-run 2026-12-17 for issue 493; the 26° here
+    before was about an estimated axis, and #350's 21° came from an older mirror-block envelope). The bed swap and
+    the renders open it to 21° (`P["door_open_deg"]`). The beam tube's half-shells slide out sideways with no contact.
   - Each plate-and-rod lifts 104 mm out of its bore clear. **The T3 block, with its nozzle and collector, comes out
     only with the cover-slide holder off.**
   - The worst beam margin over the blanks, counted to 2w at the far end of the pivot's range, is 2.1 mm, at the
@@ -1362,7 +1364,8 @@ drawings, and took the other workers' findings:
   sensor on the rod-end block, thermocouples and the digitizer.
 - **Checks:** 0 clashes and 0 parts in the scanned-beam envelope in every state and in the Thorlabs variant; the hopper
   over its full 101.6 mm and the plate over its 20 mm stroke without contact (exact booleans and a python-fcl mesh
-  sweep). The box door now opens, but only 24° before the layer camera meets the lens collar: tight for hand-spreading
+  sweep). The box door now opens, but only 24° before the layer camera meets the lens collar (round 2; 25° on the
+  merged model, below): tight for hand-spreading
   and plate changes. Gas: FT-0 24.2 L, FT-1 24.0 L, FT-1V 22.6 L.
 - **Round 3:** full checks, renders, STEP and progression on g3 (0 clashes and 0 beam hits in every state, 29–108
   parts); the cassette into the cube ([`cad/out/cassette.md`](cad/out/cassette.md)): the deck lies in the bottom face's

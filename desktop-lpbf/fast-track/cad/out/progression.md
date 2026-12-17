@@ -56,7 +56,7 @@ What changes at each step (from the CAD model; moved = the part's bounding box s
 
 ## Order of work at the upgrade steps
 
-Both steps start the same way: plate to the top of its stroke, heaters off and cool, substrate off, the beam tube's two half-shells off sideways (two toggle clamps), and the box door open (21 deg, the free angle with the layer camera on the door).
+Both steps start the same way: plate to the top of its stroke, heaters off and cool, substrate off, the beam tube's two half-shells off sideways (two toggle clamps), and the box door open (21 deg; it swings free to 25 deg, camera on or off, before its camera port meets the beam tube's lens collar).
 
 **FT-0 -> FT-1** (inside the box, it stays on the rails):
 

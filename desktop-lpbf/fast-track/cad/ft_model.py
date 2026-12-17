@@ -192,8 +192,11 @@ P = dict(
     cam_xy_cube=(-100.0, -50.0),  # on the cube's top plate: further out, so its sight lines pass outside the drop tube
     cam_f=(16.0, 25.0),           # C-mount lens focal length in the box, in the cube
     light_el=(15.0, 30.0),        # raking lights: from -x at 15 deg, from -y at 30 deg (over the nozzle)
-    door_open_deg=21.0,           # box door opened this far for build(lid_open=True): free angle with the camera on it
-                                  # (#350: 21 on the hinges' real L-pins, ef_checks.py; 24 about the estimated axis)
+    door_open_deg=21.0,           # box door opened this far for build(lid_open=True), the bed swap, the renders and the
+                                  # robot study: #350's free angle with the camera on it (21 on the hinges' real L-pins,
+                                  # ef_checks.py, against the old mirror-block envelope; 24 about the estimated axis)
+    door_free_deg=25.0,           # #493: its free swing on the merged model, camera on or off (ft_checks door_swing,
+                                  # 2026-12-17); at 26 the door's camera port meets the beam-tube lens collar (MK-10)
 )
 P["bed_floor"] = P["deck_t"] + P["so_l"] + P["well"][2]        # 62.7: powder plane above the enclosure floor
 P["box_in"] = (P["box_out"][0] - 2 * P["box_t"], P["box_out"][1] - 2 * P["box_t"], VEN.SAG["usable"])
