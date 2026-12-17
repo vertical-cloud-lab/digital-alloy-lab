@@ -29,7 +29,7 @@ Where the pass marks live:
 | 2 | S2 | [Protective-earth bonds](#2-s2-protective-earth-bonds-60021) (6.0021) | ≤ 0.1 Ω from the PE bar to every bonded part, 4-wire at ≥ 0.2 A | IEC 61010-1 via test-equipment vendors (source); the electrician's NFPA 79 review governs | `bond_check` |
 | 3 | S2 | [Opening each 75 °C thermostat](#3-s2-opening-each-75-c-thermostat-60024) (6.0024) | bench: opens at 70–80 °C; in place: SAFETY_OK drops before 80 °C, stays down until reset | 67L075 75 ± 5 °C (source) | `thermostat_bench_check`, `thermostat_proof_test` |
 | 4 | S2 | [Calorimetric power check](#4-s2-the-calorimetric-power-check-60032) (6.0032) | the two probes in series opposition on one input; raw offset ≤ ±1.0 K; zero drift ≤ ±0.03 K over 5 min; flow by timed catch; 100 % setpoint ≥ 360 W; repeats within ±2 % or ±3 W | 0.03 K is 10 % of the 0.29 K rise at 40 W (model); IPG stability (source) | `pair_rise_K`, `zero_check`, `calorimetric_power`, `power_uncertainty` |
-| 5 | S2 | [Power ladder's steps and holds](#5-s2-the-power-ladders-steps-and-holds-60033) (6.0033) | 10 → 100 % in 10 % steps, then 75, 50, 25 %; hold ≥ max(120 s, 5τ + 60 s), mean of the last 60 s; table monotone | thermal time constant measured at the first step (model); 2 % repeat band (estimate) | `power_ladder`, `ladder_table` |
+| 5 | S2 | [Power ladder's steps and holds](#5-s2-the-power-ladders-steps-and-holds-60033) (6.0033) | 10 → 100 % in 10 % steps, then 75, 50, 25 %; hold ≥ max(120 s, 5τ + 60 s), mean of the last 60 s; table monotone. Monthly: 300 W within ±5 % of the table; over 10 % off, the laser is suspect | thermal time constant measured at the first step (model); 2 % repeat band (estimate); 5 % is 3σ of the calorimeter at 300 W (model) | `power_ladder`, `ladder_table`, `power_recheck` |
 | 6 | S2 | [Laser step responses](#6-s2-the-lasers-step-responses-60034) (6.0034) | gate: 10–90 % ≤ 20 µs and ≥ 90 % modulation at 50 kHz; analog: 10–90 % ≤ 100 µs | IPG's 24-pin guide (source, `control/README.md` §5) | `step_response`, `modulation_depth`, `step_response_verdict` |
 | 7 | S2 | [Burned grid](#7-s2-the-burned-grid-and-its-acceptance-60043) (6.0043) | 9 × 9 crosses at 5 mm over ±20 mm (the 8 that would reach into the keep-out left out); after correction, a half-pitch check grid within ±50 µm, RMS ≤ 25 µm | correXion pro's 20 µm at f = 163 → 31 µm here (source, model); a quarter of the 0.10 mm hatch (estimate) | `burned_grid_layer`, `grid_verdict`, `lens_axis_action` |
 | 8 | S2 on | [Drift that fails a build](#8-the-drift-that-fails-a-build-60044) (6.0044) | ≤ 0.15 mm passes; 0.15–0.5 mm: build stands, head checked; > 0.5 mm: build fails, head out of service | 0.6 mrad in 8 h (source) = 0.15 mm (model); half the 1 mm between the 15 mm keep-out and the 14 mm large-return radius (source, model) | `drift_check` |
@@ -37,6 +37,7 @@ Where the pass marks live:
 | 10 | FT-0 | [Cross-flow over the Ø40](#10-ft-0-the-cross-flow-over-the-ø40-60057) (6.0057) | mean at 3 mm within 1.75–3.25 m/s (±30 % of the CFD's 2.50); no point under 60 % of the mean; 10 min blow test moves no powder | CFD (model); ±30 % (estimate); the coupled model's open cohesion question (model) | `crossflow_check` |
 | 11 | FT-0 | [Thermocouple calibration and polarity](#11-ft-0-thermocouple-calibration-and-polarity-60058) (6.0058) | each probe within its ASTM E230 class at 0 °C and at the local boiling point (95.3 °C at 85.6 kPa); warm-tip test moves only its own channel the right way; open lead → TC_OPEN; at 200 °C plate, block and limit within ±5 K | ASTM E230, E563 (source); Antoine (source, model) | `warm_tip_check`, `fixed_point_check`, `hot_agreement`, `boiling_point_C` |
 | 12 | FT-0 | [Proving the 240 °C cutout](#12-ft-0-proving-the-240-c-cutout-60059) (6.0059) | CN708 set to 100 °C trips K2 at 100 ± 5 °C on its own probe, latches, needs a manual reset; ftctl's soft limit trips when lowered; 240 °C restored and read back by a second person | the CN708's own setpoint (source); never above 120 °C on the plate (estimate) | `heater_cutout_test` |
+| 12a | FT-0 | [First heat's steps and holds](#12a-ft-0-the-first-heats-setpoint-steps-and-holds-60060) (6.0060) | 100, 150, then 200 °C; hold 10, 10 and 30 min after the ready band (± 3 K for 60 s); at each, plate, block and limit within ±5 K, box air < 45 °C, ring < 55 °C | ftctl's ready band and limits (source); the plate's 113–150 s time constant (model); holds (estimate) | `first_heat_stages` |
 | 13 | FT-0 | [Cover slide's loss that retires it](#13-ft-0-the-cover-slides-loss-that-retires-it-60062) (6.0062) | keep < 1 %; clean and re-measure 1–2 %; retire ≥ 2 %; the 5 min full-power test must show < 1 % | thermal lens: 2 % → 0.61 z_R, −28 % peak irradiance (model); calorimeter resolution (model) | `slide_loss` |
 | 14 | Rung 1 | [Bare-plate widths, and sectioning](#14-rung-1-the-bare-plate-tracks-numeric-acceptance-and-sectioning-60065-60070) (6.0065, 6.0070) | lines where programmed (±0.3 mm); STA bit 3 clear; widths monotone; one absorptivity fits all melted lines, RMS log error ≤ 0.25, A within 0.05–0.6 | Eagar–Tsai on 6061 (model); the model's 10–17 % on published tracks (source) | `rung1_fit`, `table_model` |
 | 15 | Pads | [Single-layer pads](#15-single-layer-pads-60071) (6.0071) | six 5 × 5 mm pads at the cube set and its neighbors; continuous over ≥ 95 % of the area, no balling, bonded; section with Tang ≤ 0.6 | Tang 2017 criterion and the cube set (source, model); 95 % (estimate) | `pad_layer`, `pad_verdict`, `tang_value` |
@@ -270,18 +271,20 @@ reading: P = P_measured / duty.
 - The 100 % point passes check 4.
 - The table goes into `Laser.calibration` as (setpoint %, W) pairs.
 - The backup laser takes the same ladder, stopping at 200 W (the video's beat 6.0033).
-- Re-check one point, 300 W, after any slide or window change, and on the first day of each month: within ±2 % of the
-  table (estimate).
+- **The monthly re-check** (8.0021's gap: how far the power may drift before the laser is suspect). Re-check 300 W
+  after any slide or window change, and once a month, with a fresh zero and flow catch and this check's hold:
+  - within ±5 % of the table: pass. Basis: three times the calorimeter's ±1.5 % at 300 W (model), so a sound laser
+    rarely fails it;
+  - 5–10 % off: measure again. If it holds, re-run the ladder and replace the table;
+  - over 10 % off: the laser is suspect. Check the slide and window (check 13) before blaming it.
 
-**The heaters' first heat** (6.0060) already has its pass: plate and block at 200 °C ±3 K for 60 s (source: ftctl's
-`Thermal.ready_band_K` and `ready_hold_s`). The thermal FEA reaches 199 °C at the substrate in 6.5 min with the four
-block heaters, 9.5 min with two (model: fast-track README, "What else the thermal FEA found"). ftctl allows 45 min
-(`Thermal.heat_timeout_s`, whose note expects 15–20 min). Staging it is optional but cheap: 100, 150, then 200 °C,
-about 10 min at each.
+  PR 510 (issue 490) adds a monthly `laser_power_check` to `commission.py` with the same 10 % band, and 5 % against last
+  month. It fires 30 s at each setting. At the dump's τ of 20–40 s (estimate), 30 s reaches only 53–78 % of the
+  steady rise (model: 1 − e^(−t/τ)). So its reading needs this check's hold, max(120 s, 5τ + 60 s), or a fit of the
+  rise.
 
-- At 150 °C, run the SOLOs' autotune.
-- At each stage, check that the plate, block and limit probes agree (check 11), and that the box air stays under 45 °C
-  and the window ring under 55 °C (ftctl's hold and warning, source).
+**Not the heaters.** The video's gap at 6.0033 is the laser's setpoint steps, set above. The heaters' setpoint steps
+and holds for the first heat are check 12a.
 
 **ftctl.** `power_ladder(sup, read_dT, flow_Lpm)` runs the ladder into the dump, re-starting the circle's list for the
 whole hold. It fits τ on the first step, holds each step until steady, and divides by the laser-on share of the lists
@@ -561,7 +564,7 @@ The probes:
 3. Enter each probe's offset at the ice point as the SOLO's PV offset (plate and block). Note the window and box
    probes' offsets for the record.
 
-**In place, hot.** At the first 200 °C hold (check 5's staging), after 30 min steady:
+**In place, hot.** At the first 200 °C hold (check 12a's step 3), after 30 min steady:
 
 - the plate, block and limit probes agree within **±5 K**;
 - the window ring and box air probes read plausibly against the model.
@@ -612,6 +615,48 @@ sensor type, K2's coil on the wrong output). FT-0 doesn't heat until it passes.
 **ftctl.** `heater_cutout_test(sup, operate, test_C=100)` runs steps 2–6. It heats with the SOLOs 15 K over the test
 setpoint and expects ftctl's LIMIT_TRIPPED (the CN708 opening K2), then PLATE_OVERTEMP with the soft limit under it.
 It restores ftctl's limits, and asks for the CN708 to be set back, even if the test fails.
+
+## 12a. FT-0: the first heat's setpoint steps and holds (6.0060)
+
+The first heat already has its pass (source: ftctl's `Thermal.ready_band_K` and `ready_hold_s`): plate and block at
+200 °C ± 3 K for 60 s. The thermal FEA reaches 199 °C at the substrate in 6.5 min with the four block heaters, 9.5 min
+with two (model: fast-track README, "What else the thermal FEA found"). ftctl allows 45 min
+(`Thermal.heat_timeout_s`, whose note expects 15–20 min). What the video doesn't give is how to get there. Step up
+rather than go straight to 200 °C: each step shows a wrong probe, a hot spot or a seal giving off fumes while there is
+still margin.
+
+**When.** After checks 11 and 12, with no powder, the box closed and purged under 1 % O₂ (ftctl's `Gas.heat_below_ppm`), and
+O₂, box air, window ring and stage logged throughout.
+
+**Steps and holds.** The hold starts when plate and block reach the ready band (± 3 K for 60 s).
+
+| Step | Setpoint | Hold | At the end of the hold |
+|---|---|---|---|
+| 1 | 100 °C | 10 min | plate, block and limit probes within ±5 K of each other; box air under 45 °C; window ring under 55 °C |
+| 2 | 150 °C | 10 min, then the SOLOs' autotune | the same |
+| 3 | 200 °C | 30 min | the same; this is check 11's hot agreement. Then measure the plate's decay (6.0061) while it is hot |
+
+Basis:
+
+- 10 min is four or more of the plate's time constants, which the models put at 113–150 s (model: the video's
+  6.0061). That's long enough for the plate to settle (estimate).
+- 30 min at 200 °C is what check 11's hot agreement asks (estimate).
+- ±5 K: two standard-class type K probes may differ by 4.4 K, plus about 1 K of real gradient (check 11).
+- Box air under 45 °C and ring under 55 °C: ftctl's hold and warning (source: `config.Thermal`). The Zaber stages are
+  rated to 50 °C, and the model puts the stage at 37 °C with the fan on (the video's 6.0060).
+- The whole heat takes about 1 h 10 min (estimate: three holds and the warm-up).
+
+**If it fails.**
+
+- Not in the ready band within 45 min: a heater, an SSR or a SOLO output is wrong. Stop and check them cold.
+- Probes more than 5 K apart: stop, let it cool, and check the probes' seating and polarity (check 11).
+- Box air at 45 °C or the ring at 55 °C: stop at that step. Check the stage fan and the box's insulation before going
+  higher.
+- A smell or visible fumes: stop, cool down, and find the seal or adhesive before going higher (estimate).
+
+**ftctl.** `first_heat_stages(sup)` runs the three steps: it sets each setpoint, waits for the ready band, holds, and
+scores the end of each hold. A person reads the CN708's display for the limit probe (`read_limit_C`). It restores the
+setpoint, and turns the heaters off at the end unless asked to leave them on for the decay test.
 
 ## 13. FT-0: the cover slide's loss that retires it (6.0062)
 
@@ -696,6 +741,11 @@ table. Check 4 pins the power, so the fitted A is the plate's. If A comes out ou
 
 - recheck the power table (check 4), the focus (the focus ladder) and the surface finish before blaming the model;
 - don't fail the machine for it.
+
+**The 400 W lines.** ftctl turns a power into a setpoint through the ladder's table, and clamps at 100 % (source:
+`Laser.setpoint_pct`). If 100 % delivers less than 400 W, the four 400 W lines run at the table's top: give the fit
+that power for them (`delivered_W`), not 400 W. `lasers.power_check` compares a program against the nameplate 400 W,
+not the table, so it won't flag them.
 
 **ftctl.** `rung1_fit(rows, model)` fits A by least squares on log width, and checks the trend, the RMS, the range
 and the continuity. The model's widths come from `process/meltpool.py`, or from `out/marks.json`'s table through
@@ -877,9 +927,10 @@ needs them.
 
 - **The LSO's Class 1 check (6.0036):** the LSO's to set and sign.
 - **The IPG back-reflection question (6.0030):** IPG's answer, with the unit's serial number.
-- **The purge time (6.0052–6.0053):** the self-consistency thread settles it. The plan's 13–31 min (`control/README.md`)
-  and the CFD's 3.1 min to 1000 ppm (fast-track README) still disagree. Checks 9, 10 and 13 start after "the purge",
-  whatever its length.
+- **The purge time (6.0052–6.0053):** the self-consistency thread's (issue 493, PR 509). On this branch the plan's
+  13–31 min (`control/README.md`) and the CFD's 3.1 min to 1000 ppm (fast-track README) still disagree. PR 509
+  settles it on the CFD: 3.1 min in the box, 3.4 min at the exhaust where the trace cell samples (model). It hadn't
+  merged when this was written. Checks 9, 10 and 13 start after "the purge", whatever its length.
 - **The back-reflection ramp's steps (6.0047):** the back-reflection thread's.
 - **Per-build drift** (check 8) needs a witness insert (CAD) and a field exception (ftctl), or the layer camera's
   capture code. Each belongs to its own thread.
