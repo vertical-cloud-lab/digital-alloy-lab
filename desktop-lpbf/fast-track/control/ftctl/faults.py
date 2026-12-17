@@ -37,6 +37,14 @@ class Code(str, Enum):
     FIELD_LIMIT = "FIELD_LIMIT"
     BR_RULE = "BR_RULE"                 # issue 451: a vector breaks a back-reflection rule (backref.py)
     GAS_FLOW_LOST = "GAS_FLOW_LOST"     # #426: the loop's flow over the bed, or the box pressure, lost
+    # issue 490 (the every-step video's chapters 5, 7 and 8): the dew point at arming, the stroke check, the spread
+    # check, the UPS, and hold and resume
+    DEW_POINT = "DEW_POINT"             # the room's dew point too close to the loop's supply, or the SHT45 silent
+    STROKE_LOAD = "STROKE_LOAD"         # a stage's following error (its load angle) over the limit in a stroke
+    SPREAD_CHECK = "SPREAD_CHECK"       # bumps or bare patches in the camera frame of a spread, after a re-spread
+    POWER_LOST = "POWER_LOST"           # the UPS is on battery: mains is gone
+    HOLD_TIMEOUT = "HOLD_TIMEOUT"       # a held build not resumed in Hold.timeout_s
+    OPERATOR_HOLD = "OPERATOR_HOLD"     # a person held the build between layers (an argon cylinder change)
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -137,6 +145,35 @@ TABLE = {
                          "BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar (a hose off, "
                          "the lid open) or a room O2 alarm stops the blower, so it can't pull air in through the box; "
                          "the passive relief caps the box pressure"),
+    # issue 490. Every one of these is holdable when Config.hold.enabled (Hold.codes): the build is held, not ended
+    Code.DEW_POINT: ("at arming (and on resume): the room's dew point from the SHT45 on the Pi (io-list W-03) within "
+                     "Cooling.dew_margin_K (2 K) of the loop's supply temperature (the loop SOLO's PV, else its low "
+                     "trip), or the SHT45 not answering; during a build the same margin is a warning",
+                     "refuse to arm (IPG: the water 'always above dew point'); in a held build, wait",
+                     "- (the loop's SOLO alarm 1, 20.5 C, opens K6 if the supply itself falls)"),
+    Code.STROKE_LOAD: ("a stage's following error in a stroke (Zaber encoder.pos.error = pos - encoder.pos, the "
+                       "stepper's load angle; the Zaber controllers can't read their current) over "
+                       "Stroke.stop_load of the pull-out force: fines in the piston's 0.1 mm gap, or the blade "
+                       "hitting a curled part. A warning at Stroke.warn_load, or on a jump over the build's own "
+                       "baseline",
+                       "stop the stages, stop_execution, EMOFF; hold (Config.hold.enabled), else SAFE_STOP",
+                       "the stage's own stall detection (FS: STAGE_FAULT), which this check comes before"),
+    Code.SPREAD_CHECK: ("the layer camera's frame of a fresh spread (spread.py) shows bumps (curl, spatter: the "
+                        "next stroke can hit them) or bare patches (a short feed) over the limits, after one "
+                        "automatic re-spread",
+                        "nothing scanned on that layer; hold for a person to look at the frame (Config.hold.enabled), "
+                        "else SAFE_STOP", "-"),
+    Code.POWER_LOST: ("the UPS's on-battery contact (Pi input ON_BATTERY, io-list U-01) closed: mains is gone",
+                      "stop_execution, EMOFF, stop stages, argon to the idle flow; hold with the heaters on for "
+                      "Ups.heat_on_battery_s, then off; after Ups.shutdown_after_s on battery, write the state file "
+                      "and SAFE_STOP so the PC shuts down cleanly (resume later: python -m ftctl resume)",
+                      "the laser, the pump and the heater supply are off the UPS: emission and heating stop, and the "
+                      "pump's stop opens K6, so both laser loops open"),
+    Code.HOLD_TIMEOUT: ("a held build not resumed within Hold.timeout_s (10 h: AlSi10Mg paused 1-10 h kept its "
+                        "tensile properties, 16 h did not; reliability/maintenance-plan.md)",
+                        "SAFE_STOP: heaters off, argon on", "-"),
+    Code.OPERATOR_HOLD: ("a person asks for a hold (request_hold: an argon cylinder change, a look at the bed)",
+                         "at the next layer boundary: hold (Config.hold.enabled), else a graceful stop", "-"),
 }
 
 
