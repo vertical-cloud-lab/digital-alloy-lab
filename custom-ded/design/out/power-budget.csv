@@ -59,39 +59,63 @@ b3ph,(b'') new 208Y/120 V three-phase 30 A circuit,L1500a,1.5 kW air-cooled (JPT
 b3ph,(b'') new 208Y/120 V three-phase 30 A circuit,L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,25.3,24.0,no
 b3ph,(b'') new 208Y/120 V three-phase 30 A circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,32.2,24.0,no
 b3ph,(b'') new 208Y/120 V three-phase 30 A circuit,L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,32.2,24.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,11.0,no
-c30,"(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,11.0,no
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,34.6,yes
-c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,34.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,26.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,26.6,yes
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,6.4,no
+c30,"(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,6.4,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,11.3,no
+c30f60,"(c60) the same, with the secondary's fuses raised to 60 A",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,11.3,no
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,32.0,yes
+c30i,"(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,32.0,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,43.3,yes
+c30if60,"(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,43.3,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,33.0,yes
+c45,"(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,33.0,yes

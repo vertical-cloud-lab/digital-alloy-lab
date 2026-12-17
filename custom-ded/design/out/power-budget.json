@@ -45,25 +45,39 @@
    "draw_managed": 3700
   },
   "c30": {
+   "strict": 0,
+   "managed": 0,
+   "managed_ipg": 0,
+   "draw_strict": 0,
+   "draw_managed": 0
+  },
+  "c30f60": {
    "strict": 800,
    "managed": 800,
    "managed_ipg": 950,
-   "draw_strict": 2400,
-   "draw_managed": 2400
+   "draw_strict": 2450,
+   "draw_managed": 2450
   },
   "c30i": {
-   "strict": 2500,
-   "managed": 2500,
-   "managed_ipg": 3000,
-   "draw_strict": 7600,
-   "draw_managed": 7600
+   "strict": 2300,
+   "managed": 2300,
+   "managed_ipg": 2800,
+   "draw_strict": 7000,
+   "draw_managed": 7000
+  },
+  "c30if60": {
+   "strict": 3150,
+   "managed": 3150,
+   "managed_ipg": 3800,
+   "draw_strict": 9500,
+   "draw_managed": 9500
   },
   "c45": {
-   "strict": 1900,
-   "managed": 1900,
-   "managed_ipg": 2300,
-   "draw_strict": 5800,
-   "draw_managed": 5800
+   "strict": 2400,
+   "managed": 2400,
+   "managed_ipg": 2850,
+   "draw_strict": 7200,
+   "draw_managed": 7200
   }
  },
  "rows": [
@@ -729,399 +743,778 @@
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L750a",
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "strict",
    "total_kva": 6.14,
    "worst_amps": 12.8,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L750a",
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "managed",
    "total_kva": 5.2,
    "worst_amps": 12.8,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L750w",
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "strict",
    "total_kva": 7.14,
    "worst_amps": 17.1,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L750w",
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "managed",
    "total_kva": 6.2,
    "worst_amps": 17.1,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1000w",
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "strict",
    "total_kva": 6.35,
    "worst_amps": 13.7,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1000w",
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "managed",
    "total_kva": 5.41,
    "worst_amps": 13.7,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1000ipg",
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "strict",
    "total_kva": 5.83,
    "worst_amps": 11.4,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1000ipg",
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "managed",
    "total_kva": 4.89,
    "worst_amps": 11.4,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1500a",
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "strict",
    "total_kva": 7.41,
    "worst_amps": 18.2,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1500a",
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "managed",
    "total_kva": 6.46,
    "worst_amps": 18.2,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1500w",
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "strict",
    "total_kva": 8.88,
    "worst_amps": 24.6,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
    "scenario": "c30",
-   "scenario_label": "(c) panel on the atomizer's 30 kVA transformer, atomizer at full power",
+   "scenario_label": "(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power",
    "laser": "L1500w",
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "managed",
    "total_kva": 7.94,
    "worst_amps": 24.6,
-   "limit_amps": 11.0,
+   "limit_amps": 6.4,
    "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L750a",
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "strict",
    "total_kva": 6.14,
    "worst_amps": 12.8,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L750a",
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "managed",
    "total_kva": 5.2,
    "worst_amps": 12.8,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L750w",
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "strict",
    "total_kva": 7.14,
    "worst_amps": 17.1,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L750w",
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "managed",
    "total_kva": 6.2,
    "worst_amps": 17.1,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1000w",
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "strict",
    "total_kva": 6.35,
    "worst_amps": 13.7,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1000w",
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "managed",
    "total_kva": 5.41,
    "worst_amps": 13.7,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1000ipg",
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "strict",
    "total_kva": 5.83,
    "worst_amps": 11.4,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1000ipg",
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "managed",
    "total_kva": 4.89,
    "worst_amps": 11.4,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1500a",
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "strict",
    "total_kva": 7.41,
    "worst_amps": 18.2,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1500a",
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "managed",
    "total_kva": 6.46,
    "worst_amps": 18.2,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1500w",
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "strict",
    "total_kva": 8.88,
    "worst_amps": 24.6,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c30i",
-   "scenario_label": "(c') same panel, DED and atomizer interlocked never to run together",
+   "scenario": "c30f60",
+   "scenario_label": "(c60) the same, with the secondary's fuses raised to 60 A",
    "laser": "L1500w",
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "managed",
    "total_kva": 7.94,
    "worst_amps": 24.6,
-   "limit_amps": 34.6,
-   "fits": "yes"
+   "limit_amps": 11.3,
+   "fits": "no"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L750a",
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "strict",
    "total_kva": 6.14,
    "worst_amps": 12.8,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L750a",
    "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
    "mode": "managed",
    "total_kva": 5.2,
    "worst_amps": 12.8,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L750w",
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "strict",
    "total_kva": 7.14,
    "worst_amps": 17.1,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L750w",
    "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
    "mode": "managed",
    "total_kva": 6.2,
    "worst_amps": 17.1,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1000w",
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "strict",
    "total_kva": 6.35,
    "worst_amps": 13.7,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1000w",
    "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
    "mode": "managed",
    "total_kva": 5.41,
    "worst_amps": 13.7,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1000ipg",
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "strict",
    "total_kva": 5.83,
    "worst_amps": 11.4,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1000ipg",
    "laser_label": "1 kW water-cooled (IPG YLR-1000)",
    "mode": "managed",
    "total_kva": 4.89,
    "worst_amps": 11.4,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1500a",
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "strict",
    "total_kva": 7.41,
    "worst_amps": 18.2,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1500a",
    "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
    "mode": "managed",
    "total_kva": 6.46,
    "worst_amps": 18.2,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1500w",
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "strict",
    "total_kva": 8.88,
    "worst_amps": 24.6,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
    "fits": "yes"
   },
   {
-   "scenario": "c45",
-   "scenario_label": "(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)",
+   "scenario": "c30i",
+   "scenario_label": "(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
    "laser": "L1500w",
    "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
    "mode": "managed",
    "total_kva": 7.94,
    "worst_amps": 24.6,
-   "limit_amps": 26.6,
+   "limit_amps": 32.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "strict",
+   "total_kva": 6.14,
+   "worst_amps": 12.8,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "managed",
+   "total_kva": 5.2,
+   "worst_amps": 12.8,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "strict",
+   "total_kva": 7.14,
+   "worst_amps": 17.1,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "managed",
+   "total_kva": 6.2,
+   "worst_amps": 17.1,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "strict",
+   "total_kva": 6.35,
+   "worst_amps": 13.7,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "managed",
+   "total_kva": 5.41,
+   "worst_amps": 13.7,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "strict",
+   "total_kva": 5.83,
+   "worst_amps": 11.4,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "managed",
+   "total_kva": 4.89,
+   "worst_amps": 11.4,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "strict",
+   "total_kva": 7.41,
+   "worst_amps": 18.2,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "managed",
+   "total_kva": 6.46,
+   "worst_amps": 18.2,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "strict",
+   "total_kva": 8.88,
+   "worst_amps": 24.6,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c30if60",
+   "scenario_label": "(c'60) the same, interlocked, with the secondary's fuses raised to 60 A",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "managed",
+   "total_kva": 7.94,
+   "worst_amps": 24.6,
+   "limit_amps": 43.3,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "strict",
+   "total_kva": 6.14,
+   "worst_amps": 12.8,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "managed",
+   "total_kva": 5.2,
+   "worst_amps": 12.8,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "strict",
+   "total_kva": 7.14,
+   "worst_amps": 17.1,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "managed",
+   "total_kva": 6.2,
+   "worst_amps": 17.1,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "strict",
+   "total_kva": 6.35,
+   "worst_amps": 13.7,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "managed",
+   "total_kva": 5.41,
+   "worst_amps": 13.7,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "strict",
+   "total_kva": 5.83,
+   "worst_amps": 11.4,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "managed",
+   "total_kva": 4.89,
+   "worst_amps": 11.4,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "strict",
+   "total_kva": 7.41,
+   "worst_amps": 18.2,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "managed",
+   "total_kva": 6.46,
+   "worst_amps": 18.2,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "strict",
+   "total_kva": 8.88,
+   "worst_amps": 24.6,
+   "limit_amps": 33.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c45",
+   "scenario_label": "(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "managed",
+   "total_kva": 7.94,
+   "worst_amps": 24.6,
+   "limit_amps": 33.0,
    "fits": "yes"
   }
- ]
+ ],
+ "facility": {
+  "panel_1pa_volts": {
+   "value": 208,
+   "status": "assumed",
+   "source": "most likely 208Y/120 V (LPBF cb154-facility.md); not on sheet E1.0",
+   "question": "A1"
+  },
+  "circuit_1pa35_amps": {
+   "value": 20,
+   "status": "assumed",
+   "source": "two-pole circuit 1PA-3,5; breaker size not on sheet E1.0; claimed by PR 294 for the LPBF's laser",
+   "question": "A2"
+  },
+  "xfmr_kva": {
+   "value": 30,
+   "status": "drawing",
+   "source": "sheet E1.0 (the atomizer's maker recommended 45 kVA; which one was installed is not recorded)",
+   "question": "B2"
+  },
+  "xfmr_secondary_volts": {
+   "value": 400,
+   "status": "drawing",
+   "source": "sheet E1.0: 480 V to 400Y/231 V",
+   "question": "B2"
+  },
+  "xfmr_secondary_ocpd_amps": {
+   "value": 40,
+   "status": "drawing",
+   "source": "sheet E1.0: 60 A disconnect fused at 40 A on the secondary",
+   "question": "B3"
+  },
+  "xfmr_primary_breaker_amps": {
+   "value": 40,
+   "status": "drawing",
+   "source": "sheet E1.0: 480 V panel, 40 A breaker, 60 A disconnect",
+   "question": "B1"
+  },
+  "atomizer_amps": {
+   "value": 32,
+   "status": "maker",
+   "source": "atomizer nameplate, 400 V three-phase 32 A (LPBF cb154-facility.md); about 22 kVA",
+   "question": "B4"
+  },
+  "atomizer_continuous": {
+   "value": false,
+   "status": "assumed",
+   "source": "estimate: an atomizer run lasts under 3 h, so it is not a continuous load under NEC 100",
+   "question": "B4"
+  },
+  "xfmr_45kva_secondary_ocpd_amps": {
+   "value": 80,
+   "status": "assumed",
+   "source": "estimate: 45 kVA at 400 V is 65 A; NEC 450.3(B) allows 125 % (81 A); 80 A assumed",
+   "question": "D2"
+  },
+  "panel_1pa_spare_spaces": {
+   "value": null,
+   "status": "unknown",
+   "source": "not on sheet E1.0",
+   "question": "A3"
+  },
+  "panel_480_spare_amps": {
+   "value": null,
+   "status": "unknown",
+   "source": "not on sheet E1.0",
+   "question": "B1"
+  }
+ },
+ "secondary_limits": {
+  "c30": {
+   "amps_per_phase": 6.4,
+   "xfmr_fla": 43.30127018922193,
+   "by_xfmr": 11.301270189221931,
+   "by_ocpd": 6.4,
+   "kva": 30,
+   "ocpd": 40,
+   "atomizer_on": true
+  },
+  "c30f60": {
+   "amps_per_phase": 11.301270189221931,
+   "xfmr_fla": 43.30127018922193,
+   "by_xfmr": 11.301270189221931,
+   "by_ocpd": 22.4,
+   "kva": 30,
+   "ocpd": 60,
+   "atomizer_on": true
+  },
+  "c30i": {
+   "amps_per_phase": 32.0,
+   "xfmr_fla": 43.30127018922193,
+   "by_xfmr": 43.30127018922193,
+   "by_ocpd": 32.0,
+   "kva": 30,
+   "ocpd": 40,
+   "atomizer_on": false
+  },
+  "c30if60": {
+   "amps_per_phase": 43.30127018922193,
+   "xfmr_fla": 43.30127018922193,
+   "by_xfmr": 43.30127018922193,
+   "by_ocpd": 48.0,
+   "kva": 30,
+   "ocpd": 60,
+   "atomizer_on": false
+  },
+  "c45": {
+   "amps_per_phase": 32.9519052838329,
+   "xfmr_fla": 64.9519052838329,
+   "by_xfmr": 32.9519052838329,
+   "by_ocpd": 38.4,
+   "kva": 45,
+   "ocpd": 80,
+   "atomizer_on": true
+  }
+ }
 }

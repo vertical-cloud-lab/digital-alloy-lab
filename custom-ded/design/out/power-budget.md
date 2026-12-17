@@ -26,14 +26,16 @@ Heater model (this file, inputs are estimates): hold at 400 C takes **485 W** (r
 
 | Scenario | Limit | Laser wall draw that fits, strict / managed | Largest laser that fits, strict | Largest, managed | Largest, managed, IPG-class efficiency | Note |
 |---|---|---|---|---|---|---|
-| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | 16 A at 208 V | 0.10 / 1.00 kW | none | 300 W | 400 W | panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V |
+| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | 16 A at 208 V | 0.10 / 1.00 kW | none | 300 W | 400 W | panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V. PR 294 has asked for this circuit |
 | (a') the same circuit if it were 230-240 V | 16 A at 230 V | 0.45 / 1.35 kW | 150 W | 450 W | 500 W | only if the panel is 240 V; checks the voltage sensitivity |
-| (b) new 208 V 30 A two-pole circuit | 24 A at 208 V | 1.70 / 2.60 kW | 550 W | 850 W | 1,000 W | needs breaker space and capacity in panel 1PA (Facilities question) |
-| (b') new 208 V 40 A two-pole circuit | 32 A at 208 V | 3.25 / 4.15 kW | 1,050 W | 1,350 W | 1,650 W |  |
+| (b) new 208 V 30 A two-pole circuit | 24 A at 208 V | 1.70 / 2.60 kW | 550 W | 850 W | 1,000 W | needs breaker space and capacity in panel 1PA (Facilities question A3) |
+| (b') new 208 V 40 A two-pole circuit | 32 A at 208 V | 3.25 / 4.15 kW | 1,050 W | 1,350 W | 1,650 W | #8 Cu, 2-pole 40 A breaker, lockable disconnect (custom-ded/day0/out/routes.md) |
 | (b'') new 208Y/120 V three-phase 30 A circuit | 24 A per line, 208 V 3-phase | 3.70 / 3.70 kW | 1,200 W | 1,200 W | 1,450 W | laser on L1-L2, heater on L2-L3, the rest on L3-L1 |
-| (c) panel on the atomizer's 30 kVA transformer, atomizer at full power | 11.0 A per phase at 231 V | 2.40 / 2.40 kW | 800 W | 800 W | 950 W | 400Y/231 V; atomizer ~22 kVA leaves ~8 kVA, ~11 A per phase; laser on phase A, heater on B, rest on C |
-| (c') same panel, DED and atomizer interlocked never to run together | 34.6 A per phase at 231 V | 7.60 / 7.60 kW | 2,500 W | 2,500 W | 3,000 W | 30 kVA / (3 x 231 V) = 43.3 A per phase; 80 % for a continuous load on the new panel's feeder (estimate) |
-| (c'') panel on a 45 kVA transformer (the atomizer maker's recommendation) | 26.6 A per phase at 231 V | 5.80 / 5.80 kW | 1,900 W | 1,900 W | 2,300 W | 45 kVA - 22 kVA = 23 kVA spare = 33.2 A per phase; 80 % for a continuous load, as in (c') (estimate) |
+| (c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power | 6.4 A per phase at 231 V | 0.00 / 0.00 kW | none | none | none | 400Y/231 V; laser on phase A, heater on B, rest on C; transformer 43.3 A per phase, less the atomizer's 32 A: 11.3 A; the secondary's 40 A fuse or breaker at 125 % of a continuous load: 6.4 A; so 6.4 A per phase at 231 V |
+| (c60) the same, with the secondary's fuses raised to 60 A | 11.3 A per phase at 231 V | 2.45 / 2.45 kW | 800 W | 800 W | 950 W | if the secondary conductors allow 60 A (Facilities question B3); transformer 43.3 A per phase, less the atomizer's 32 A: 11.3 A; the secondary's 60 A fuse or breaker at 125 % of a continuous load: 22.4 A; so 11.3 A per phase at 231 V |
+| (c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together | 32.0 A per phase at 231 V | 7.00 / 7.00 kW | 2,300 W | 2,300 W | 2,800 W | one receptacle and two plugs, a double-throw switch, or a panel with key-interlocked breakers (custom-ded/day0/out/routes.md); transformer 43.3 A per phase with the atomizer off; the secondary's 40 A fuse or breaker at 125 % of a continuous load: 32.0 A; so 32.0 A per phase at 231 V |
+| (c'60) the same, interlocked, with the secondary's fuses raised to 60 A | 43.3 A per phase at 231 V | 9.50 / 9.50 kW | 3,150 W | 3,150 W | 3,800 W | transformer 43.3 A per phase with the atomizer off; the secondary's 60 A fuse or breaker at 125 % of a continuous load: 48.0 A; so 43.3 A per phase at 231 V |
+| (c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running | 33.0 A per phase at 231 V | 7.20 / 7.20 kW | 2,400 W | 2,400 W | 2,850 W | 80 A secondary protection assumed (Facilities question D2); transformer 65.0 A per phase, less the atomizer's 32 A: 33.0 A; the secondary's 80 A fuse or breaker at 125 % of a continuous load: 38.4 A; so 33.0 A per phase at 231 V |
 
 Largest laser = rated power P whose wall draw 3.0 x P (JPT's water-cooled rack family: 1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses 2.5 x P (estimate from IPG's '>40 %').
 
@@ -41,29 +43,29 @@ Largest laser = rated power P whose wall draw 3.0 x P (JPT's water-cooled rack f
 
 ## 3. Each laser in each scenario (worst conductor current against its limit)
 
-Columns: **a208** = (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free); **a230** = (a') the same circuit if it were 230-240 V; **b30** = (b) new 208 V 30 A two-pole circuit; **b40** = (b') new 208 V 40 A two-pole circuit; **b3ph** = (b'') new 208Y/120 V three-phase 30 A circuit; **c30** = (c) panel on the atomizer's 30 kVA transformer, atomizer at full power; **c30i** = (c') same panel, DED and atomizer interlocked never to run together; **c45** = (c'') panel on a 45 kVA transformer (the atomizer maker's recommendation).
+Columns: **a208** = (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free); **a230** = (a') the same circuit if it were 230-240 V; **b30** = (b) new 208 V 30 A two-pole circuit; **b40** = (b') new 208 V 40 A two-pole circuit; **b3ph** = (b'') new 208Y/120 V three-phase 30 A circuit; **c30** = (c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power; **c30f60** = (c60) the same, with the secondary's fuses raised to 60 A; **c30i** = (c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together; **c30if60** = (c'60) the same, interlocked, with the secondary's fuses raised to 60 A; **c45** = (c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running.
 
 **strict**
 
-| Laser | a208 | a230 | b30 | b40 | b3ph | c30 | c30i | c45 |
-|---|---|---|---|---|---|---|---|---|
-| 800 W air-cooled (JPT YDFLC-800-L-A) | no (29.5/16.0 A) | no (26.7/16.0 A) | no (29.5/24.0 A) | fits (29.5/32.0 A) | fits (19.6/24.0 A) | no (12.8/11.0 A) | fits (12.8/34.6 A) | fits (12.8/26.6 A) |
-| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (34.3/16.0 A) | no (31.1/16.0 A) | no (34.3/24.0 A) | no (34.3/32.0 A) | no (24.1/24.0 A) | no (17.1/11.0 A) | fits (17.1/34.6 A) | fits (17.1/26.6 A) |
-| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (30.6/16.0 A) | no (27.6/16.0 A) | no (30.6/24.0 A) | fits (30.6/32.0 A) | fits (20.5/24.0 A) | no (13.7/11.0 A) | fits (13.7/34.6 A) | fits (13.7/26.6 A) |
-| 1 kW water-cooled (IPG YLR-1000) | no (28.0/16.0 A) | no (25.3/16.0 A) | no (28.0/24.0 A) | fits (28.0/32.0 A) | fits (18.2/24.0 A) | no (11.4/11.0 A) | fits (11.4/34.6 A) | fits (11.4/26.6 A) |
-| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (35.6/16.0 A) | no (32.2/16.0 A) | no (35.6/24.0 A) | no (35.6/32.0 A) | no (25.3/24.0 A) | no (18.2/11.0 A) | fits (18.2/34.6 A) | fits (18.2/26.6 A) |
-| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (42.7/16.0 A) | no (38.6/16.0 A) | no (42.7/24.0 A) | no (42.7/32.0 A) | no (32.2/24.0 A) | no (24.6/11.0 A) | fits (24.6/34.6 A) | fits (24.6/26.6 A) |
+| Laser | a208 | a230 | b30 | b40 | b3ph | c30 | c30f60 | c30i | c30if60 | c45 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 800 W air-cooled (JPT YDFLC-800-L-A) | no (29.5/16.0 A) | no (26.7/16.0 A) | no (29.5/24.0 A) | fits (29.5/32.0 A) | fits (19.6/24.0 A) | no (12.8/6.4 A) | no (12.8/11.3 A) | fits (12.8/32.0 A) | fits (12.8/43.3 A) | fits (12.8/33.0 A) |
+| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (34.3/16.0 A) | no (31.1/16.0 A) | no (34.3/24.0 A) | no (34.3/32.0 A) | no (24.1/24.0 A) | no (17.1/6.4 A) | no (17.1/11.3 A) | fits (17.1/32.0 A) | fits (17.1/43.3 A) | fits (17.1/33.0 A) |
+| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (30.6/16.0 A) | no (27.6/16.0 A) | no (30.6/24.0 A) | fits (30.6/32.0 A) | fits (20.5/24.0 A) | no (13.7/6.4 A) | no (13.7/11.3 A) | fits (13.7/32.0 A) | fits (13.7/43.3 A) | fits (13.7/33.0 A) |
+| 1 kW water-cooled (IPG YLR-1000) | no (28.0/16.0 A) | no (25.3/16.0 A) | no (28.0/24.0 A) | fits (28.0/32.0 A) | fits (18.2/24.0 A) | no (11.4/6.4 A) | no (11.4/11.3 A) | fits (11.4/32.0 A) | fits (11.4/43.3 A) | fits (11.4/33.0 A) |
+| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (35.6/16.0 A) | no (32.2/16.0 A) | no (35.6/24.0 A) | no (35.6/32.0 A) | no (25.3/24.0 A) | no (18.2/6.4 A) | no (18.2/11.3 A) | fits (18.2/32.0 A) | fits (18.2/43.3 A) | fits (18.2/33.0 A) |
+| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (42.7/16.0 A) | no (38.6/16.0 A) | no (42.7/24.0 A) | no (42.7/32.0 A) | no (32.2/24.0 A) | no (24.6/6.4 A) | no (24.6/11.3 A) | fits (24.6/32.0 A) | fits (24.6/43.3 A) | fits (24.6/33.0 A) |
 
 **managed**
 
-| Laser | a208 | a230 | b30 | b40 | b3ph | c30 | c30i | c45 |
-|---|---|---|---|---|---|---|---|---|
-| 800 W air-cooled (JPT YDFLC-800-L-A) | no (25.0/16.0 A) | no (22.6/16.0 A) | no (25.0/24.0 A) | fits (25.0/32.0 A) | fits (19.6/24.0 A) | no (12.8/11.0 A) | fits (12.8/34.6 A) | fits (12.8/26.6 A) |
-| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (29.8/16.0 A) | no (27.0/16.0 A) | no (29.8/24.0 A) | fits (29.8/32.0 A) | no (24.1/24.0 A) | no (17.1/11.0 A) | fits (17.1/34.6 A) | fits (17.1/26.6 A) |
-| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (26.0/16.0 A) | no (23.5/16.0 A) | no (26.0/24.0 A) | fits (26.0/32.0 A) | fits (20.5/24.0 A) | no (13.7/11.0 A) | fits (13.7/34.6 A) | fits (13.7/26.6 A) |
-| 1 kW water-cooled (IPG YLR-1000) | no (23.5/16.0 A) | no (21.2/16.0 A) | fits (23.5/24.0 A) | fits (23.5/32.0 A) | fits (18.2/24.0 A) | no (11.4/11.0 A) | fits (11.4/34.6 A) | fits (11.4/26.6 A) |
-| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (31.1/16.0 A) | no (28.1/16.0 A) | no (31.1/24.0 A) | fits (31.1/32.0 A) | no (25.3/24.0 A) | no (18.2/11.0 A) | fits (18.2/34.6 A) | fits (18.2/26.6 A) |
-| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (38.2/16.0 A) | no (34.5/16.0 A) | no (38.2/24.0 A) | no (38.2/32.0 A) | no (32.2/24.0 A) | no (24.6/11.0 A) | fits (24.6/34.6 A) | fits (24.6/26.6 A) |
+| Laser | a208 | a230 | b30 | b40 | b3ph | c30 | c30f60 | c30i | c30if60 | c45 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 800 W air-cooled (JPT YDFLC-800-L-A) | no (25.0/16.0 A) | no (22.6/16.0 A) | no (25.0/24.0 A) | fits (25.0/32.0 A) | fits (19.6/24.0 A) | no (12.8/6.4 A) | no (12.8/11.3 A) | fits (12.8/32.0 A) | fits (12.8/43.3 A) | fits (12.8/33.0 A) |
+| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (29.8/16.0 A) | no (27.0/16.0 A) | no (29.8/24.0 A) | fits (29.8/32.0 A) | no (24.1/24.0 A) | no (17.1/6.4 A) | no (17.1/11.3 A) | fits (17.1/32.0 A) | fits (17.1/43.3 A) | fits (17.1/33.0 A) |
+| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (26.0/16.0 A) | no (23.5/16.0 A) | no (26.0/24.0 A) | fits (26.0/32.0 A) | fits (20.5/24.0 A) | no (13.7/6.4 A) | no (13.7/11.3 A) | fits (13.7/32.0 A) | fits (13.7/43.3 A) | fits (13.7/33.0 A) |
+| 1 kW water-cooled (IPG YLR-1000) | no (23.5/16.0 A) | no (21.2/16.0 A) | fits (23.5/24.0 A) | fits (23.5/32.0 A) | fits (18.2/24.0 A) | no (11.4/6.4 A) | no (11.4/11.3 A) | fits (11.4/32.0 A) | fits (11.4/43.3 A) | fits (11.4/33.0 A) |
+| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (31.1/16.0 A) | no (28.1/16.0 A) | no (31.1/24.0 A) | fits (31.1/32.0 A) | no (25.3/24.0 A) | no (18.2/6.4 A) | no (18.2/11.3 A) | fits (18.2/32.0 A) | fits (18.2/43.3 A) | fits (18.2/33.0 A) |
+| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (38.2/16.0 A) | no (34.5/16.0 A) | no (38.2/24.0 A) | no (38.2/32.0 A) | no (32.2/24.0 A) | no (24.6/6.4 A) | no (24.6/11.3 A) | fits (24.6/32.0 A) | fits (24.6/43.3 A) | fits (24.6/33.0 A) |
 
 ## 4. Heat into the room while depositing (for HVAC)
 
@@ -77,4 +79,42 @@ Air-cooled lasers put their whole loss into the room; water-cooled ones about 10
 | 1 kW water-cooled (IPG YLR-1000) | 120 | 1,335 | 1,455 |
 | 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | 2,000 | 1,335 | 3,335 |
 | 1.5 kW water-cooled (Raycus RFL-C020H-CE) | 312 | 1,335 | 1,647 |
+
+## 5. The CB 154 facts behind the scenarios, and their status
+
+Every scenario above is derived from this table (`FACILITY` in `power_budget.py`). **None has been confirmed by Facilities yet.** The questions are in `custom-ded/day0/facilities-questions.md`; when an answer comes, change the value and its status in `FACILITY` and rerun. "Drawing" means sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch; "maker" means the atomizer's nameplate as recorded there.
+
+| Fact | Value | Status | Source | Question |
+|---|---|---|---|---|
+| `panel_1pa_volts` | 208 | assumed | most likely 208Y/120 V (LPBF cb154-facility.md); not on sheet E1.0 | A1 |
+| `circuit_1pa35_amps` | 20 | assumed | two-pole circuit 1PA-3,5; breaker size not on sheet E1.0; claimed by PR 294 for the LPBF's laser | A2 |
+| `xfmr_kva` | 30 | drawing | sheet E1.0 (the atomizer's maker recommended 45 kVA; which one was installed is not recorded) | B2 |
+| `xfmr_secondary_volts` | 400 | drawing | sheet E1.0: 480 V to 400Y/231 V | B2 |
+| `xfmr_secondary_ocpd_amps` | 40 | drawing | sheet E1.0: 60 A disconnect fused at 40 A on the secondary | B3 |
+| `xfmr_primary_breaker_amps` | 40 | drawing | sheet E1.0: 480 V panel, 40 A breaker, 60 A disconnect | B1 |
+| `atomizer_amps` | 32 | maker | atomizer nameplate, 400 V three-phase 32 A (LPBF cb154-facility.md); about 22 kVA | B4 |
+| `atomizer_continuous` | False | assumed | estimate: an atomizer run lasts under 3 h, so it is not a continuous load under NEC 100 | B4 |
+| `xfmr_45kva_secondary_ocpd_amps` | 80 | assumed | estimate: 45 kVA at 400 V is 65 A; NEC 450.3(B) allows 125 % (81 A); 80 A assumed | D2 |
+| `panel_1pa_spare_spaces` | not known | unknown | not on sheet E1.0 | A3 |
+| `panel_480_spare_amps` | not known | unknown | not on sheet E1.0 | B1 |
+
+**How the transformer scenarios are limited.** A DED load on the atomizer transformer's secondary must stay within two limits on each phase: the transformer's nameplate current (a continuous rating) less the atomizer's 32 A when it runs, and the secondary's fuse, which must carry the non-continuous load plus 125 % of the continuous one (NEC 210.20(A), 215.3). Sheet E1.0 fuses the 30 kVA secondary at 40 A, below the transformer's 43.3 A, so **the fuses, not the transformer, set (c) and (c')**:
+
+- (c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power: transformer 43.3 A per phase, less the atomizer's 32 A: 11.3 A; the secondary's 40 A fuse or breaker at 125 % of a continuous load: 6.4 A; so 6.4 A per phase at 231 V.
+- (c60) the same, with the secondary's fuses raised to 60 A: transformer 43.3 A per phase, less the atomizer's 32 A: 11.3 A; the secondary's 60 A fuse or breaker at 125 % of a continuous load: 22.4 A; so 11.3 A per phase at 231 V.
+- (c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together: transformer 43.3 A per phase with the atomizer off; the secondary's 40 A fuse or breaker at 125 % of a continuous load: 32.0 A; so 32.0 A per phase at 231 V.
+- (c'60) the same, interlocked, with the secondary's fuses raised to 60 A: transformer 43.3 A per phase with the atomizer off; the secondary's 60 A fuse or breaker at 125 % of a continuous load: 48.0 A; so 43.3 A per phase at 231 V.
+- (c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running: transformer 65.0 A per phase, less the atomizer's 32 A: 33.0 A; the secondary's 80 A fuse or breaker at 125 % of a continuous load: 38.4 A; so 33.0 A per phase at 231 V.
+
+## 6. What changed on 2026-12-17 (issue 512)
+
+PR 471's version applied 80 % to the transformer's spare kVA and ignored the 40 A secondary fuses on sheet E1.0. Rederived from the facts in section 5:
+
+| Scenario | PR 471 (2026-12-16) | Now | Why |
+|---|---|---|---|
+| (c) 30 kVA, atomizer running | 11.0 A per phase; 800 W | 6.4 A per phase; none | the 40 A fuses leave 6.4 A for a continuous load after the atomizer's 32 A; with 60 A fuses it is the old 800 W (new row c60) |
+| (c') 30 kVA, interlocked | 34.6 A per phase; 2,500 W | 32.0 A per phase; 2,300 W | 80 % of the 40 A fuses; with 60 A fuses the transformer's 43.3 A (new row c'60: 3,150 W) |
+| (c'') 45 kVA, both running | 26.6 A per phase; 1,900 W | 33.0 A per phase; 2,400 W | the transformer's 65 A less the atomizer's 32 A, both continuous ratings; the 80 % rule applies to the fuse or breaker (80 A assumed), not to the transformer |
+
+README.md, decisions.md (2), architecture.md (section 9), fast-track/inputs.py (FW-ATOMPANEL) and compare/twin.py still quote the PR 471 numbers; they are outside issue 512's files, so the session that merges the children should update them.
 
