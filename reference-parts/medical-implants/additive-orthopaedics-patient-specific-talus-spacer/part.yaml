@@ -1,0 +1,115 @@
+slug: additive-orthopaedics-patient-specific-talus-spacer
+part: Additive Orthopaedics patient-specific talus spacer (generic adult talus envelope, CoCr)
+catalog_id: additive-orthopaedics-patient-specific-talus-spacer
+generated_utc: '2026-12-17T22:18:21Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions (patient specific); the envelope is a typical adult talus and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser powder bed fusion)
+material: CoCrMo
+sources:
+  S1:
+    title: Summary of Safety and Probable Benefit, HDE H200001 Patient Specific Talus Spacer
+    org: FDA
+    date: 2021-02
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/H200001B.pdf
+    license: US-gov public record
+    used_for: 'FDA HDE summary: CoCr, laser sintering, polished replica, 100/90/110 % size set'
+  S2:
+    title: FDA HDE database record H200001
+    org: FDA
+    date: '2021-02-17'
+    url: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001
+    license: US-gov public record
+    used_for: approval record
+dimensions:
+  L:
+    value: 54.0
+    unit: mm
+    source: 'est.: typical adult talus length 50-60 mm (anatomy literature; not in the catalog sources)'
+    uncertainty: +-6
+  W:
+    value: 38.0
+    unit: mm
+    source: 'est.: typical adult talus width about 40 mm'
+    uncertainty: +-5
+  H:
+    value: 29.0
+    unit: mm
+    source: 'est.: typical adult talus height 30-35 mm, taken low because the underside is flattened'
+    uncertainty: +-4
+  dome_r:
+    value: 22.0
+    unit: mm
+    source: 'est.: sagittal radius of the trochlear dome'
+    uncertainty: +-5
+  under_flat:
+    value: 11.0
+    unit: mm
+    source: 'est.: depth below the body axis at which the underside is flattened'
+    uncertainty: +-3
+  size_set:
+    value: 10.0
+    unit: '%'
+    source: 'S1 (stated): three builds per case at 100, 90 and 110 %'
+    uncertainty: exact
+plausible_features:
+- talus-like body, convex trochlear dome, head and neck forward, flattened underside
+pins_down:
+- CoCr (ASTM F75 powder) made by laser powder bed fusion, polished articulating surfaces
+- size steps of about 10 % above and below nominal
+still_guessed:
+- every dimension (a generic adult talus, 54 x 38 x 29 mm +-5), the facet shapes, the porous regions
+model:
+  bbox_mm:
+  - 54.0
+  - 37.931
+  - 29.0
+  volume_mm3: 35804.2
+  valid_solid: true
+  mass_g_in_original_material: 296.8
+  mass_g_in_AlSi10Mg: 95.6
+  stl_triangles: 3506
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3793
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 54.0
+      - 37.93
+      height_mm: 29.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5172
+      up_axis: z
+      footprint_dia_mm: 60.67
+      height_mm: 29.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.363
+      up_axis: y
+      footprint_dia_mm: 57.3
+      height_mm: 37.93
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5172
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.517x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: additive-orthopaedics-patient-specific-talus-spacer.step
+  stl: additive-orthopaedics-patient-specific-talus-spacer.stl
+  render: render.png
+section_suggestion: A 10 mm thick horizontal slab of the lower body, printed flat.
+field:
+  field: medical-implants
+  regulator: FDA HDE H200001 (2021-02-17)
+  site: foot-ankle
+  status: in service; FDA HDE approved 2021-02-17 [S1][S2]

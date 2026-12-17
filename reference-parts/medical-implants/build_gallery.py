@@ -1,4 +1,7 @@
-"""Write gallery.md: every reconstruction's render, grade, FT-1 fit and sources, grouped by system.
+"""Write gallery.md: every reconstruction's render, grade, FT-1 fit and sources, grouped by anatomical site.
+
+Medical implants (issue 579). Copied from vertical-cloud-lab/aerospace-am-reference-parts@561a5fa build_gallery.py;
+changes: the site order, the title, the regulator and the lattice render in each entry, and medical status words.
 
     python build_gallery.py
 
@@ -13,7 +16,8 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-SYSTEM_ORDER = ["engine", "rocket", "spacecraft", "airframe", "cabin", "rotorcraft", "missile", "uav", "hypersonic"]
+SYSTEM_ORDER = ["hip", "knee", "shoulder", "elbow-wrist", "spine", "sacroiliac", "foot-ankle", "trauma", "pelvis-oncology",
+                "limb-salvage", "cmf", "cranial", "thorax", "other"]
 
 
 def short_fit(fit):
@@ -35,7 +39,7 @@ def main():
 
     def s_rank(st):
         st = (st or "").lower()
-        for i, k in enumerate(("flown", "production", "certified", "tested", "development")):
+        for i, k in enumerate(("production", "in service", "cleared", "tested", "development")):
             if k in st:
                 return i
         return 9
@@ -45,8 +49,8 @@ def main():
                               p[1]))
     grades = Counter(p[2]["fidelity"]["grade"] for p in parts)
     full = sum(1 for p in parts if p[2]["ft1"].get("fits_full_size_on"))
-    L = ["# Gallery: CAD reconstructions of real aerospace metal-AM parts", "",
-         f"{len(parts)} reconstructions of the {len(rows)} parts in [`catalog.md`](catalog.md) (issue 430). Each render is "
+    L = ["# Gallery: CAD reconstructions of real metal-AM medical implants", "",
+         f"{len(parts)} reconstructions of the {len(rows)} products in [`catalog.md`](catalog.md) (issue 579). Each render is "
          "our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. "
          "Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and "
          "uncertainty, and how to print it on FT-1.", "",
@@ -73,7 +77,10 @@ def main():
               f"[<img src=\"{folder}/render.png\" width=\"640\" alt=\"render of {folder}\">]({folder}/RECONSTRUCTION.md)", "",
               f"**Grade {d['fidelity']['grade']}** · {proc.split('|')[0].strip()[:60]} · {d.get('material', '')} · "
               f"{m['bbox_mm'][0]:.0f} × {m['bbox_mm'][1]:.0f} × {m['bbox_mm'][2]:.0f} mm · FT-1: {short_fit(d['ft1'])} · "
-              f"status: {(r.get('status') or '').split('|')[0].strip()[:60]} · [`{folder}/`]({folder}/RECONSTRUCTION.md)", "",
+              f"status: {(r.get('status') or '').split('|')[0].strip()[:60]} · {r.get('regulator', '')[:70]} · "
+              f"[`{folder}/`]({folder}/RECONSTRUCTION.md)", "",
+              *([f"[<img src=\"{folder}/lattice.png\" width=\"480\" alt=\"lattice of {folder}\">]({folder}/RECONSTRUCTION.md)", ""]
+                if (HERE / folder / "lattice.png").exists() else []),
               f"Sources: {links}" if links else "Sources: see the part's RECONSTRUCTION.md", ""]
     (HERE / "gallery.md").write_text("\n".join(L) + "\n")
     print(len(parts), "parts in gallery.md;", dict(grades))

@@ -1,0 +1,144 @@
+slug: medacta-mpact-3d-metal-acetabular-shell
+part: Medacta Mpact 3D Metal multi-hole acetabular shell, 58 mm (EBM Ti-6Al-4V, K171966)
+catalog_id: medacta-mpact-3d-metal-acetabular-shell
+generated_utc: '2026-12-17T22:20:17Z'
+fidelity:
+  grade: B
+  reason: OD, wall, lattice thickness, porosity, pore and strut sizes and 17 holes are stated (S3); hole positions
+    are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K171966, Mpact 3D Metal Implants and Augments 3D Metal
+    org: US FDA (510(k) summary)
+    date: '2018-03-27'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171966.pdf
+    license: US-gov public record
+    used_for: EBM Ti-6Al-4V, shells and augments
+  S2:
+    title: 510(k) summary K202568, Mpact 3D Metal Implants - DMLS Technology
+    org: US FDA (510(k) summary)
+    date: '2021-12-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202568.pdf
+    license: US-gov public record
+    used_for: 6.5 mm screws; DMLS line extension
+  S3:
+    title: Comparative analysis of current 3D printed acetabular titanium implants
+    org: Dall'Ava L, Hothi H, Henckel J, Di Laura A, Shearing P, Hart A; 3D Printing in Medicine 5:15
+    date: '2019'
+    url: https://doi.org/10.1186/s41205-019-0052-0
+    license: CC BY 4.0
+    used_for: '58 mm cup: wall 6.424 mm, solid 4.88 mm, lattice 1.468 mm; porosity 76.4 %, pore 1.004 mm, strut
+      648 um, 17 holes'
+dimensions:
+  od:
+    value: 58.0
+    unit: mm
+    source: 'S3 (stated: the 58 mm EBM cup measured)'
+    uncertainty: +-0.1
+  wall:
+    value: 6.424
+    unit: mm
+    source: S3 Table 2 (overall wall)
+    uncertainty: +-0.3
+  dense_wall:
+    value: 4.88
+    unit: mm
+    source: S3 Table 2 (solid wall)
+    uncertainty: +-0.3
+  porous_layer:
+    value: 1.468
+    unit: mm
+    source: S3 Table 2 (lattice thickness)
+    uncertainty: +-0.2
+  n_holes:
+    value: 17
+    unit: count
+    source: 'S3 (stated: 17 screw holes)'
+    uncertainty: exact
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 0.0
+    unit: mm
+    source: 'est.: no apical hole modeled (S3 does not describe one)'
+    uncertainty: n/a
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- 17 holes in rings at 18, 40 and 62 deg from the pole
+- liner taper band
+- the porous layer is drawn solid in the envelope
+pins_down:
+- 58 mm OD, 6.42 mm wall = 4.88 solid + 1.47 lattice (S3)
+- 17 screw holes (S3)
+- 76 % porosity, 1.0 mm pores, 0.65 mm struts (S3)
+still_guessed:
+- hole positions
+- liner locking geometry
+- the exact lattice topology
+model:
+  bbox_mm:
+  - 57.964
+  - 57.982
+  - 29.0
+  volume_mm3: 22607.4
+  valid_solid: true
+  mass_g_in_original_material: 100.2
+  mass_g_in_AlSi10Mg: 60.4
+  stl_triangles: 7832
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3793
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.96
+      - 57.98
+      height_mm: 29.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5172
+      up_axis: z
+      footprint_dia_mm: 58.0
+      height_mm: 29.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3586
+      up_axis: z
+      footprint_dia_mm: 58.0
+      height_mm: 29.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5172
+  fine_features:
+  - 'smallest wall 0.336 mm at 0.517 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.517 mm at 0.517 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.517x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: medacta-mpact-3d-metal-acetabular-shell.step
+  stl: medacta-mpact-3d-metal-acetabular-shell.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size

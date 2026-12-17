@@ -1,0 +1,149 @@
+slug: seaspine-waveform-interbody-family
+part: SeaSpine WaveForm TA curved cage, 36 x 11 mm, 9 mm, 8 deg (AM Ti-6Al-4V ELI)
+catalog_id: seaspine-waveform-interbody-family
+generated_utc: '2026-12-17T22:20:56Z'
+fidelity:
+  grade: D
+  reason: only the GUDID string numbers (order uncertain) and a plausible curved shape; no drawing
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: WaveForm A Interbody System 510(k) summary
+    org: US FDA
+    date: '2021-06-02'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210583.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S2:
+    title: WaveForm C Interbody System 510(k) summary
+    org: US FDA
+    date: '2020-09-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201073.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S3:
+    title: WaveForm Lumbar Systems 510(k) summary
+    org: US FDA
+    date: '2020-12-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201755.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S4:
+    title: GUDID device descriptions, WaveForm (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22WaveForm%22&limit=100
+    license: US-gov public record
+    used_for: size strings
+  S5:
+    title: openFDA 510(k) database record for K201073 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K201073%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  L:
+    value: 36.0
+    unit: mm
+    source: S4 GUDID string (36 mm; which dimension it is, is uncertain)
+    uncertainty: +-2
+  W:
+    value: 11.0
+    unit: mm
+    source: S4 GUDID string (11 mm; order uncertain)
+    uncertainty: +-2
+  H:
+    value: 9.0
+    unit: mm
+    source: S4 GUDID string (9 mm; order uncertain)
+    uncertainty: +-2
+  lordosis:
+    value: 8.0
+    unit: deg
+    source: S4 GUDID string (8 deg)
+    uncertainty: exact
+  window_l:
+    value: 19.8
+    unit: mm
+    source: 'est.: central graft window, about 55 % of the length'
+    uncertainty: +-3
+  window_w:
+    value: 5.0
+    unit: mm
+    source: 'est.: about 45 % of the width'
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- banana curvature
+- graft window
+- teeth
+pins_down:
+- 36 x 11 x 9 mm and 8 deg as GUDID numbers (S4), order uncertain
+still_guessed:
+- which number is which
+- curvature
+- lattice endplates
+- window
+model:
+  bbox_mm:
+  - 38.0
+  - 15.0
+  - 9.0
+  volume_mm3: 1951.6
+  valid_solid: true
+  mass_g_in_original_material: 8.6
+  mass_g_in_AlSi10Mg: 5.2
+  stl_triangles: 2256
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2222
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 38.0
+      - 15.0
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9267
+      up_axis: y
+      footprint_dia_mm: 38.63
+      height_mm: 15.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5384
+      up_axis: y
+      footprint_dia_mm: 38.63
+      height_mm: 15.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: seaspine-waveform-interbody-family.step
+  stl: seaspine-waveform-interbody-family.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K201073 (2020-09); K201755 (2020-12); K210583 (2021-06)
+  site: spine
+  status: production; FDA cleared 2020-09 [S2]

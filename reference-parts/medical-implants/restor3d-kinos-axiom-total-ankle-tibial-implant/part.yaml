@@ -1,0 +1,126 @@
+slug: restor3d-kinos-axiom-total-ankle-tibial-implant
+part: restor3d Kinos Axiom total ankle, tibial implant (tray with stem, AM Ti-6Al-4V)
+catalog_id: restor3d-kinos-axiom-total-ankle-tibial-implant
+generated_utc: '2026-12-17T22:18:59Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the tray is a typical total-ankle tibial component size and the fixation
+    features are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K232595 Kinos Axiom Total Ankle System
+    org: FDA
+    date: '2023-11-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232595.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V F2924, additive manufacturing, modified stem'
+  S2:
+    title: 510(k) summary K241482 Kinos Total Ankle System
+    org: FDA
+    date: '2024-07-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241482.pdf
+    license: US-gov public record
+    used_for: later clearance
+dimensions:
+  ML:
+    value: 38.0
+    unit: mm
+    source: 'est.: tibial component width of a mid-size total ankle (typically 30-45 mm)'
+    uncertainty: +-6
+  AP_back:
+    value: 28.0
+    unit: mm
+    source: 'est.: posterior edge length'
+    uncertainty: +-5
+  AP:
+    value: 33.0
+    unit: mm
+    source: 'est.: anterior-posterior depth of the tray'
+    uncertainty: +-5
+  ML_post:
+    value: 31.0
+    unit: mm
+    source: 'est.: posterior width (the tray is a rounded trapezoid, wider in front)'
+    uncertainty: +-5
+  t:
+    value: 4.0
+    unit: mm
+    source: 'est.: tray thickness'
+    uncertainty: +-1
+  corner_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: corner radius'
+    uncertainty: +-2
+  stem_d:
+    value: 11.0
+    unit: mm
+    source: 'est.: tibial stem root diameter'
+    uncertainty: +-3
+  stem_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: stem length (S1 only says it is a modified stem)'
+    uncertainty: +-8
+plausible_features:
+- rounded-trapezoid tray
+- central tapered stem
+- porous bone-contacting surface left out
+pins_down:
+- Ti-6Al-4V (ASTM F2924), additively manufactured, a modified tibial stem, cemented (S1)
+still_guessed:
+- every dimension (tray size, thickness, stem or peg size and position), and the material grade where marked est.
+model:
+  bbox_mm:
+  - 36.883
+  - 33.0
+  - 34.0
+  volume_mm3: 6413.7
+  valid_solid: true
+  mass_g_in_original_material: 28.4
+  mass_g_in_AlSi10Mg: 17.1
+  stl_triangles: 1160
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3333
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 36.88
+      - 34.0
+      height_mm: 33.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4545
+      up_axis: y
+      footprint_dia_mm: 44.2
+      height_mm: 33.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4545
+      up_axis: y
+      footprint_dia_mm: 44.2
+      height_mm: 33.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4545
+  fine_features:
+  - 'smallest channel/hole 0.455 mm at 0.455 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.455x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: restor3d-kinos-axiom-total-ankle-tibial-implant.step
+  stl: restor3d-kinos-axiom-total-ankle-tibial-implant.stl
+  render: render.png
+section_suggestion: The tray plate with 5 mm of the stem or pegs, printed flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K232595 (2023-11-28); K241482 (2024-07-22)
+  site: foot-ankle
+  status: production; FDA cleared 2023-11-28 [S1]

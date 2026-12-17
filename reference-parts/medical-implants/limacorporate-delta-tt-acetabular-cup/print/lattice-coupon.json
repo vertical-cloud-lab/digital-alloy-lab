@@ -1,0 +1,30 @@
+{
+ "slug": "limacorporate-delta-tt-acetabular-cup",
+ "piece": "lattice-coupon",
+ "scale": 1.0,
+ "tests": "the hexagonal lattice at full scale (1.3 mm cell, 0.438 mm struts) on a 4.626 mm solid base",
+ "extent_mm": [
+  10.0,
+  10.0,
+  5.97
+ ],
+ "volume_mm3": 394.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "lattice coupon",
+  "shape": "cylinder",
+  "dia": 10.0,
+  "height": 5.97,
+  "base": 4.626
+ }
+}

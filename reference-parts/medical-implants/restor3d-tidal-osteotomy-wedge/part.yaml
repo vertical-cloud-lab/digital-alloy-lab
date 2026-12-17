@@ -1,0 +1,112 @@
+slug: restor3d-tidal-osteotomy-wedge
+part: restor3d TiDAL osteotomy wedge (mid-size, round window, strike plate, AM Ti-6Al-4V)
+catalog_id: restor3d-tidal-osteotomy-wedge
+generated_utc: '2026-12-17T22:21:10Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K191047 ADI TiDAL Osteotomy Wedge
+    org: FDA
+    date: '2019-11-05'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191047.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V additive, circular graft window, varied footprints and heights'
+dimensions:
+  L:
+    value: 22.0
+    unit: mm
+    source: 'est.: length along the taper'
+    uncertainty: +-4
+  W:
+    value: 20.0
+    unit: mm
+    source: 'est.: width'
+    uncertainty: +-4
+  t_small:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin edge'
+    uncertainty: +-1
+  t_big:
+    value: 10.0
+    unit: mm
+    source: 'est.: thick edge'
+    uncertainty: +-3
+  win_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: round graft window diameter (S1: circular window)'
+    uncertainty: +-2
+  plate_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: strike plate thickness on the thick end'
+    uncertainty: +-0.5
+plausible_features:
+- strike plate size
+- window position
+- all dimensions
+- porous body drawn solid
+pins_down:
+- single continuous additively manufactured Ti-6Al-4V piece with a circular graft window (S1)
+still_guessed:
+- all dimensions
+model:
+  bbox_mm:
+  - 23.3
+  - 20.0
+  - 9.708
+  volume_mm3: 2620.7
+  valid_solid: true
+  mass_g_in_original_material: 11.6
+  mass_g_in_AlSi10Mg: 7.0
+  stl_triangles: 572
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.133
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 23.3
+      - 20.0
+      height_mm: 9.71
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2748
+      up_axis: z
+      footprint_dia_mm: 28.08
+      height_mm: 9.71
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.75
+      up_axis: y
+      footprint_dia_mm: 23.8
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: restor3d-tidal-osteotomy-wedge.step
+  stl: restor3d-tidal-osteotomy-wedge.stl
+  render: render.png
+section_suggestion: The whole wedge, on its side.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K191047 (2019-11-05)
+  site: foot-ankle
+  status: production; FDA cleared 2019-11-05 [S1]

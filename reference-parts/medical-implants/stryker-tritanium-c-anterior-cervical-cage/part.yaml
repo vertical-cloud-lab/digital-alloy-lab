@@ -1,0 +1,160 @@
+slug: stryker-tritanium-c-anterior-cervical-cage
+part: Stryker Tritanium C cervical cage, 14 x 17 mm, 6 mm, 6 deg (AM Ti-6Al-4V)
+catalog_id: stryker-tritanium-c-anterior-cervical-cage
+generated_utc: '2026-12-17T22:21:18Z'
+fidelity:
+  grade: B
+  reason: footprint, height and lordosis of the representative size are the stated sell-sheet values (S1); the window,
+    teeth and inserter are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Stryker's laser rapid manufacturing)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Tritanium C sell sheet
+    org: Stryker
+    date: '2021'
+    url: https://www.stryker.com/content/dam/stryker/spine/products/tritaniumc/resources/Tritanium%20C%20Sell%20Sheet.pdf
+    license: copyrighted, cited only
+    used_for: 'size table: 14 x 17 mm footprint, 5-9 mm heights, 6 deg; porosity and pore size'
+  S2:
+    title: Tritanium C Anterior Cervical Cage 510(k) summary
+    org: US FDA
+    date: '2017-09-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171496.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S3:
+    title: FDA GUDID device records, brand Tritanium C (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Tritanium%20C%22&limit=100
+    license: US-gov public record
+    used_for: size fields
+  S4:
+    title: Tritanium family 510(k) summary
+    org: US FDA
+    date: '2023-02-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221490.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S5:
+    title: openFDA 510(k) database record for K171496 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K171496%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  L:
+    value: 17.0
+    unit: mm
+    source: S1 sell sheet (stated width)
+    uncertainty: +-0.5
+  W:
+    value: 14.0
+    unit: mm
+    source: S1 sell sheet (stated AP length)
+    uncertainty: +-0.5
+  H:
+    value: 6.0
+    unit: mm
+    source: S1 sell sheet (stated 5-9 mm); taken as the anterior height (est.)
+    uncertainty: exact
+  lordosis:
+    value: 6.0
+    unit: deg
+    source: S1 sell sheet (stated)
+    uncertainty: exact
+  corner_r:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  win_l:
+    value: 8.0
+    unit: mm
+    source: 'est.: central graft window'
+    uncertainty: +-2
+  win_w:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  inserter_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: inserter hole at the anterior face'
+    uncertainty: +-0.5
+  tooth_pitch:
+    value: 1.0
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- corner radius
+- graft window size
+- teeth
+- inserter hole
+- porous body drawn solid in the envelope (see the lattice)
+pins_down:
+- 14 x 17 mm footprint, 6 mm height, 6 deg (S1)
+- pore 400-500 um, porosity 55-65 % (S1)
+still_guessed:
+- window size
+- whether 6 mm is the anterior or the mean height
+- wall thickness
+model:
+  bbox_mm:
+  - 17.0
+  - 14.0
+  - 5.908
+  volume_mm3: 877.1
+  valid_solid: true
+  mass_g_in_original_material: 3.9
+  mass_g_in_AlSi10Mg: 2.3
+  stl_triangles: 1564
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8619
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 17.0
+      - 14.0
+      height_mm: 5.91
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.8264
+      up_axis: z
+      footprint_dia_mm: 19.6
+      height_mm: 5.91
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0714
+      up_axis: y
+      footprint_dia_mm: 17.91
+      height_mm: 14.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: stryker-tritanium-c-anterior-cervical-cage.step
+  stl: stryker-tritanium-c-anterior-cervical-cage.stl
+  render: render.png
+section_suggestion: Full part fits FT-1; print whole.

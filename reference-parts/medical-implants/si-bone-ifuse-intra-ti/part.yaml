@@ -1,0 +1,124 @@
+slug: si-bone-ifuse-intra-ti
+part: SI-BONE iFuse INTRA Ti intra-articular implant, typical size (AM Ti-6Al-4V ELI, K253488)
+catalog_id: si-bone-ifuse-intra-ti
+generated_utc: '2026-12-17T22:20:23Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; only the class (a porous intra-articular block) is known
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named in S1)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: iFuse INTRA Ti Implant System 510(k) summary
+    org: US FDA
+    date: '2026-02-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253488.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S2:
+    title: openFDA 510(k) database record for K253488 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K253488%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  L:
+    value: 25.0
+    unit: mm
+    source: 'est.: the SI joint''s articular part is a few tens of mm long; none stated (S1)'
+    uncertainty: +-8
+  W:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  H:
+    value: 8.0
+    unit: mm
+    source: 'est.: the joint space is narrow, so the implant is thin'
+    uncertainty: +-3
+  window_l:
+    value: 12.0
+    unit: mm
+    source: 'est.: graft window'
+    uncertainty: +-4
+  window_w:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- bullet-shaped block
+- one graft window
+- surface teeth
+- every dimension
+pins_down:
+- Ti-6Al-4V ELI, additively manufactured, intra-articular placement (S1)
+still_guessed:
+- all dimensions
+- shape
+- pore structure
+model:
+  bbox_mm:
+  - 25.0
+  - 12.0
+  - 8.0
+  volume_mm3: 1588.6
+  valid_solid: true
+  mass_g_in_original_material: 7.0
+  mass_g_in_AlSi10Mg: 4.2
+  stl_triangles: 928
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.0
+      - 12.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3427
+      up_axis: z
+      footprint_dia_mm: 26.66
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7924
+      up_axis: y
+      footprint_dia_mm: 26.25
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: si-bone-ifuse-intra-ti.step
+  stl: si-bone-ifuse-intra-ti.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K253488 (2026-02)
+  site: sacroiliac
+  status: production; FDA cleared 2026-02 [S1]
