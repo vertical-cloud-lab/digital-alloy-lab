@@ -67,14 +67,36 @@ The machine's own logs stay where they are: `ftctl`'s build log, and the downtim
 
 ## 3. Parts the procedures need
 
-PR 473 (the fastener-level BOM, `bom-full/`) is still open, so its files aren't edited here. The tools and consumables
-the drafts need that neither parts.csv nor PR 473's lines have are rows in PR 473's line format, for it to take in:
-[`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv). Each row's `area` column says which `lines/` file it belongs in.
-There are 17 rows. They come to about $1,500 for FT-1, at prices read on the vendors' own pages on 2026-12-17 (all
-17; *source*: each row's `price_source`). Two rows are at zero quantity: the glove bag and a vacuum oven, in case
-neither the lab's nor the shop's can be used.
-The remaining-gaps run (issue 495, PR 517, in progress) plans its own picks for the balance, the sieve and the vacuum
-oven: where both exist, its part numbers win, and these rows only say what the procedures need from them.
+The tools and supplies the drafts need that neither parts.csv nor `bom-full/` has are rows in
+[`tools-and-supplies.csv`](tools-and-supplies.csv): 16 of them, in `bom-full/lines/`'s format (each row's `area` says
+which `lines/` file it would go in), with the $35,000 plan's phase columns. Their prices were read on the vendors' own
+pages on 2026-12-17 (*source*: each row's `price_source`).
+
+**None of them adds to the `now` total,** so `bom-full/check.py --cap` still passes at $34,766, $234 under the cap
+(*source*: the check, run 2026-12-17). The one change the procedures made in `bom-full/` itself is a third plug
+lockout for the chiller's plug (S26, B0522, +$20; [P-06f](06f-lockout-tagout.md) §8).
+
+- **Borrowed** (`lab`, 8 rows): the 0.001 g balance; the feeler set, straightedge, micrometer and engraver, from BYU's
+  shops; a small funnel and small closed cans, from the atomizer lab; and a vacuum oven at zero quantity. Bought, they
+  would come to about $750, the balance $410 of it. The balance doesn't fit the $234 left (finding 15). The funnel and
+  the cans would ($89.45 before tax) if nobody can lend them, but they would leave about $140, less than finding 13's
+  thermocouple patches ($169), so the budget thread (issue 544) chooses.
+- **`later`** (8 rows, about $550): the 63 µm sieve with its pan and lid (until then recovered powder isn't reused,
+  [P-07f](07f-powder-reuse.md) §1); goggles, only if EHS wants half masks (EHS-P1); mineral oil, only if EHS accepts
+  it for passivation (EHS-W1); and the HEPA housing's isolation valves, unions and caps, before its first change after
+  an aluminum build ([P-08a](08a-hepa-change.md)).
+- The glove bag the drafts use is the plan's own (`budget-35k/adds.csv` A01).
+
+**Why they aren't lines in `bom-full/` yet.** PR 473 merged on 2026-12-17, but `bom_full.py` numbers its rows
+(B0001, B0002 ...) after sorting them, so a new row renumbers every row sorted after it, and `budget-35k/decisions.csv`
+keys some of its decisions by those numbers (B0501, B0207 and others). Adding rows without moving those keys is for the
+budget thread's tooling; these rows are ready for it to take in.
+
+The remaining-gaps run (issue 495, PR 517, open) plans its own balance, sieve and vacuum oven: where both exist, its
+part numbers win, and these rows only say what the procedures need from them. On its branch (read 09:31 UTC,
+2026-12-17) the balance (P4, an Ohaus Scout STX223, $889.99) and the same Gilson sieve stack (P5, $186.70) are marked
+`now`, and the vacuum oven (P3) `later` (*source*: its `parts.csv`). If it merges that way, the balance and sieve rows
+here drop out, and so does P-07f's "no sieve, no reuse".
 
 ## 4. Findings for other threads
 
@@ -139,6 +161,13 @@ Found while drafting; not changed here, because each belongs to another run.
     ports later means machining a box that has seen powder, which the lean plan set out to avoid. For the CAD and
     fabrication thread; [P-06e](06e-emission-light-signs.md) §4 #3 labels the blanks, if fitted, in the port
     windows' place.
+15. **No 0.001 g balance in the `now` set.** P-07a weighs each build's powder, and P-07c's dose calibration weighs a
+    0.050 g layer and a 0.100 g dose (*model*, beat 7.0019), so both need milligrams (GAPS.md 6.0074 asks for the
+    same). parts.csv's `now` rows and `bom-full/` have no balance. The procedures' pick, an A&D EJ-123, is $410
+    (*source*: Scales Plus, read 2026-12-17); PR 517 marks its own, P4, `now` at $889.99. Neither fits the $234 left
+    under the cap, so the drafts borrow a balance until the budget thread places one
+    ([`tools-and-supplies.csv`](tools-and-supplies.csv)). For the budget thread (issue 544) and the remaining-gaps
+    thread (issue 495, PR 517).
 
 ## 5. What these drafts don't settle
 

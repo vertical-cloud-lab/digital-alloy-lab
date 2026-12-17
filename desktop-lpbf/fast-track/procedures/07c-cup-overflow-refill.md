@@ -41,7 +41,7 @@ and beats 7.0019-7.0022). Nothing inside the box can weigh, so this draft settle
   puts about 3.4 g, roughly 2.4 cm³, into it: 1.4 g for the 18 strokes and 2.0 g for the 20 cycles (*model*: PR 511's
   `process/out/powder_budget.md`, in progress). So one cup takes the whole calibration.
 - **The balance** reads 0.001 g (a 0.050 g layer and a 0.100 g dose, *model* beat 7.0019, need milligrams; GAPS.md
-  6.0074 asks for the same). It isn't in parts.csv: [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv).
+  6.0074 asks for the same). It isn't in parts.csv or the `now` set: borrow one ([`tools-and-supplies.csv`](tools-and-supplies.csv); [README](README.md) §4 finding 15).
 
 **Needs from `ftctl`:** as written, the routines run "from READY" (`Supervisor.spread`'s docstring), which comes after
 the purge and the heat. A cold, lid-open calibration needs them to run from IDLE, pausing after each stroke for the

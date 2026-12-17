@@ -54,7 +54,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 - **In the glove bag,** the same PPE: its film tears more easily than a glovebox's wall, and the powder meets the room
   when the bag is unzipped (*estimate*).
 - **Kit:** the glove bag (§1); the lot's sealed can; a closed transfer can (small, metal, screw lid); the bronze scoop and spatula (S18);
-  the bonding cable with its clamps (S17); a 0.001 g balance (not in parts.csv: [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv));
+  the bonding cable with its clamps (S17); a 0.001 g balance (not in parts.csv or the `now` set: borrowed, [`tools-and-supplies.csv`](tools-and-supplies.csv));
   a metal funnel with a spout under 15 mm (*estimate*, to reach the 20 × 46 mm hopper through the lid's gap); a
   horsehair brush and the bronze dustpan from the spill kit (S19); the powder log ([`forms/powder-log.csv`](forms/powder-log.csv)).
 

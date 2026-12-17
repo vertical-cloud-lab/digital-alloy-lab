@@ -75,7 +75,7 @@ step/direction backend isn't written yet).
    1. Bring the disc's face level with the well top with `ftctl` (its build start, 15.5 mm, is an estimate set at
       commissioning, *source* `control/ftctl/config.py`), **then lower it 0.05 mm** (*estimate*), so every gap falls
       on the feeler set's 0.03-0.10 mm leaves, which step by 0.01 mm (Mitutoyo 184-307S, *source*: Penn Tool's page,
-      read 2026-12-17; a row in [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv)).
+      read 2026-12-17; borrowed from BYU's shops, a row in [`tools-and-supplies.csv`](tools-and-supplies.csv)).
    2. Lay the straightedge across the well top over the disc, along x and then along y.
    3. With the feeler gauges, find the gap at the center and near each edge of the Ø30 build area: the thickest leaf
       that slides in with a light drag. If the straightedge rocks on the disc, the face is proud: lower it another

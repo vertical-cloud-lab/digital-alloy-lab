@@ -31,6 +31,9 @@ What FT-1 adds (*estimate*, this draft):
 - **Each new lot gets its dose calibration** before its first build on a bed, as a virgin lot does (*source*: beat
   7.0019, "each lot's first build, per bed"). That is 40-60 min (*estimate*, beat 7.0019); the commissioning run may
   find that an `-R1` lot doses within a few percent of its parent and cut it to a short check.
+- **No sieve, no reuse.** The sieve, its pan and its lid are `later` under the $35,000 cap
+  ([`tools-and-supplies.csv`](tools-and-supplies.csv)). Until they are bought or lent, recovered powder is logged as
+  `<lot>-R<n>`, kept sealed in an S21 steel can, and not used; every build runs on virgin powder (*estimate*).
 - **Reused powder is for development builds only.** All of FT-1's builds are development builds (*source*: README
   §3.7), so the limit matters for the record and for the reuse study, not for qualified parts.
 - **Scrap it, never reuse it,** if: it got damp or wet; it was spilled outside the box ([P-07b](07b-spill-response.md));
@@ -45,8 +48,8 @@ AtmosBag Z530212: two-hand, zipper-lock, 39 × 48 × 15 in., 280 L (*source*: `b
 default here: sieving makes dust, and NFPA 660 asks that sieves "be designed to control fugitive dust emissions"
 (*source*: PR 266's `powder-spec.md` §6). A covered stack (lid, sieve, pan) closed while it is shaken does that.
 
-- **Its film is polyethylene, not static-dissipative** (*source*: its row in
-  [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv)). The Pareto safety screen marks a polyethylene glove bag
+- **Its film is polyethylene, not static-dissipative** (*source*: Krackeler's page for
+  Z530212, read 2026-12-17: "0.003 in. polyethylene"; no static-dissipative glove bag was found for sale). The Pareto safety screen marks a polyethylene glove bag
   "insulating film, so not for routine sieving" (*source*: `pareto/safety/options.csv`, SAF-GLOVEBAG). So the sieve
   and the cans in it are bonded (step 1), and whether a plain bag will do is EHS's to say (question EHS-H2).
 - **Nothing reads the O₂ in the bag.** It is purged by filling it with argon and flattening it, three times
@@ -58,8 +61,8 @@ default here: sieving makes dust, and NFPA 660 asks that sieves "be designed to 
 - **How many sessions one bag lasts** isn't known: the plan calls it "single use" and buys one (*gap*;
   `budget-35k/README.md` cut 5, `adds.csv` A01).
 
-**Kit:** the glove bag; a 63 µm (No. 230, ASTM E11) stainless test sieve with its pan and lid (not in parts.csv:
-[`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv)); the 0.001 g balance; a clean steel can for the sieved powder;
+**Kit:** the glove bag; a 63 µm (No. 230, ASTM E11) stainless test sieve with its pan and lid (not in parts.csv; `later`,
+[`tools-and-supplies.csv`](tools-and-supplies.csv): until it is bought, recovered powder isn't reused); the 0.001 g balance; a clean steel can for the sieved powder;
 the waste can for the oversize; S17's bonding cable; a soft brush.
 
 1. Put the recovered can and the kit in the bag. Bond the sieve and the cans to ground with S17's cable, led out of
