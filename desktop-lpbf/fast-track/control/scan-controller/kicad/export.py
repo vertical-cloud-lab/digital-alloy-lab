@@ -1,7 +1,7 @@
 """Fabrication and documentation outputs for the scan controller board (issue 551), all from scan-controller.kicad_pcb.
 
     python3 export.py            # DRC, Gerbers + drill (zip), JLC BOM + CPL, STEP, renders, ../design/board_spec.json
-    python3 export.py renders    # just the 3D renders
+    python3 export.py renders    # just the 3D renders (or: renders top block-permit)
 
 Writes into ./out and ./renders. kicad-cli does the work; this script only orders it and reshapes the BOM and CPL into
 JLCPCB's formats.
@@ -144,11 +144,15 @@ def renders():
     ]
     # per-block close-ups: pan to the block's center (board-center-relative, cm in the pivot convention; mm pan)
     blocks = {"head": (36.0, 72.0, 2.2), "laser": (94.0, 72.0, 3.0), "field": (128.5, 70.0, 3.6),
-              "logic": (75.0, 22.0, 1.9), "power": (150.0, 55.0, 2.6), "barrier": (70.0, 50.0, 2.4)}
+              "logic": (75.0, 22.0, 1.9), "power": (150.0, 55.0, 2.6), "barrier": (70.0, 50.0, 2.4),
+              "permit": (94.2, 37.7, 2.6)}
     for name, (bx, by, z) in blocks.items():
         jobs.append((f"block-{name}", dict(side="top", zoom=str(z), quality="high",
                                            pan=f"{(bx - D.BOARD_W / 2) / 10:.2f},{(by - D.BOARD_H / 2) / 10:.2f},0")))
+    only = set(sys.argv[2:]) if len(sys.argv) > 2 and sys.argv[1] == "renders" else None
     for name, o in jobs:
+        if only and name not in only:
+            continue
         args = ["pcb", "render", "-w", "1920", "-h", "1080", "--background", "opaque", "--side", o["side"],
                 "--quality", o.get("quality", "basic"), "-o", REN / f"{name}.png"]
         for k in ("rotate", "zoom", "pan"):
@@ -196,6 +200,8 @@ def board_spec():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     what = sys.argv[1:] or ["drc", "gerbers", "jlc", "spec", "renders", "step"]
+    if what[0] == "renders":  # python3 export.py renders [name ...]: the names pick renders, not steps
+        what = ["renders"]
     for w in what:
         {"drc": drc, "gerbers": gerbers, "jlc": jlc_bom_cpl, "spec": board_spec, "renders": renders,
          "step": step}[w]()

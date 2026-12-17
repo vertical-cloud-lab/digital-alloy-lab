@@ -1,12 +1,12 @@
 G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*
-G04 #@! TF.CreationDate,2026-12-17T09:05:19+00:00*
+G04 #@! TF.CreationDate,2026-12-17T09:38:05+00:00*
 G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*
 G04 #@! TF.SameCoordinates,Original*
 G04 #@! TF.FileFunction,Soldermask,Top*
 G04 #@! TF.FilePolarity,Negative*
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-17 09:05:19*
+G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-17 09:38:05*
 %MOMM*%
 %LPD*%
 G01*

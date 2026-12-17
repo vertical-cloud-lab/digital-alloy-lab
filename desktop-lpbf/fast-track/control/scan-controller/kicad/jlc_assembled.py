@@ -110,6 +110,19 @@ def main():
         economic_alternative=dict(rows=[dict(item=a, usd=b) for a, b in eco_rows], subtotal_usd=eco_sub,
                                   note="Pico 2 left off JLC's BOM and soldered by hand at BYU (5 x ~$5-7 modules, "
                                        "est.); not chosen because the module's castellations then need hand work"),
+        live_quote_with_gerbers=dict(
+            read_utc="2026-12-17T09:35Z",
+            how="headless Chrome on https://cart.jlcpcb.com/quote, no sign-in: uploaded out/scan-controller-gerbers.zip "
+                "(public in this repo), waited for JLC's analysis, switched PCB Assembly on (Economic, top side, 5)",
+            detected="Detected 4 layer board of 100x166mm (JLC's own reading of the Gerbers)",
+            pcb_5_usd_hasl_with_lead=35.30,
+            pcb_lines="Engineering fee $25.00, Board $10.30 (HASL with lead, JLC's default once the Gerbers are read; "
+                      "LeadFree HASL adds $5.40, the $40.70 used here)",
+            pcba_lines="Components, Extended components fee, SMT Assembly, Hand-soldering labor fee and Manual Assembly "
+                       "all read '-' until the BOM and CPL are uploaded",
+            next_step="NEXT did not move on without a sign-in, so JLC's own assembled total was not read",
+            screenshot="out/jlc_live_pcba_2026-12-17.png",
+        ),
         counts=dict(smd_joints_per_board=smd_joints, tht_joints_per_board=tht_joints,
                     unique_smt_parts=len(smt_unique), unique_extended_smt=len(ext_smt_unique)),
         lead_time=dict(
