@@ -72,7 +72,7 @@ For [issue #363](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 | M5 x 12 socket head, 18-8 | 4 | 4 mm hex key |
 | M3 x 8 button head, 18-8 | 4 | 2 mm hex key |
 | M5 x 20 socket head, 18-8 | 4 | 4 mm hex key |
-| M4 x 40 socket head, 316, over 3 DIN 125 washers (length open: MK-02e's height) | 4 | 3 mm hex key |
+| M4 x 40 socket head, 18-8, over 3 DIN 125 washers (length open: MK-02e's height) | 4 | 3 mm hex key |
 | M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer | 4 | 4 mm hex key |
 | #10-32 x 3/8 in. button head Torx, stainless (Saginaw 102483), into a 10-32 nut plate | 4 | T25 Torx driver (estimate) |
 | M3 x 35 socket head, 316 | 4 | 2.5 mm hex key |
@@ -630,7 +630,7 @@ behind the front knee braces and the 8 carriage screws under the shield).
 | S2-030 | place | Beam tube center section, split, long (MK-10) | S2-027 | Surface thermocouples: beam tube, window; Window retaining flange | hand |  | our split beam tube (MK-10): encloses the beam between the lens and the window: a Class 1 path. our part: cad/ft_model.py MADE (positions from the model) |
 | S2-031 | fasten | 1 x M3 x 20 flat head: Beam tube center section, split, long (MK-10) | S2-027, S2-030 | Beam tube center section, split, long; Window retaining flange | 2 mm hex key | 1 x M3 x 20 flat head (ISO 10642), 18-8; 0.6 N·m (model: fasteners/torques.csv AL-M3-FH-SEAL) | M3 x 20 flat head (ISO 10642), 18-8: fastens the parts it passes through.  |
 | S2-008 | place | Cover-slide holder, Ø92 opening (MK-02) | S2-022 |  | hand |  | Cover-slide holder, Ø92 opening (MK-02): . our part: cad/ft_model.py MADE (positions from the model) |
-| S2-008a | fasten | The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5 | S2-008 |  | 3 mm hex key | 4 x M4 x 40 socket head, 316, over 3 DIN 125 washers (length open: MK-02e's height); 1.6 N·m (model: fasteners/torques.csv AL-M4-SH) | the holder hung under the inner clamp ring (MK-02c): issue 485: the fastener schedule's joint HOLDER. fasteners/torques.csv AL-M4-SH |
+| S2-008a | fasten | The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5 | S2-008 |  | 3 mm hex key | 4 x M4 x 40 socket head, 18-8, over 3 DIN 125 washers (length open: MK-02e's height); 1.6 N·m (model: fasteners/torques.csv AL-M4-SH) | the holder hung under the inner clamp ring (MK-02c): issue 485: the fastener schedule's joint HOLDER. fasteners/torques.csv AL-M4-SH |
 | S2-013 | place | Cover slide, Ø101.6 x 1 mm (Ø4 in.) | S2-008 | Cover-slide holder, Ø92 opening | hand |  | Ø101.6 x 1 mm cover slide: a cheap sacrificial glass under the window that takes the spatter. estimate (positions from the model) |
 | S2-032 | place | Beam-tube lens collar, clamped on the lens (MK-10) | S2-030 | Beam tube center section, split, long | hand |  | our lens collar (MK-10): clamps on the lens and starts the beam tube. our part: cad/ft_model.py MADE (positions from the model) |
 | S2-033 | place | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) |  | T-slot base and support rails [2/10]; T-slot base and support rails [4/10] | hand |  | Saginaw 16 x 12 x 8 in. 304 stainless NEMA 4X box (E1): the argon-purged build chamber; it sits on the support rails, under the head. [Saginaw Control & Engineering product pages](https://www.saginawcontrol.com) |

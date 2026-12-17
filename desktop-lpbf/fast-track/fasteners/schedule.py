@@ -2,7 +2,8 @@
 """FT-1's fastener schedule (issue 485): the screw, washer, nut or thread, tool and torque for every joint, S1 to FT-1.
 
     python desktop-lpbf/fast-track/fasteners/schedule.py      # torques.csv, schedule.csv, holes.csv, ch3-banners.csv,
-                                                               # out/check.json; exit 1 if a check fails
+                                                               # bom-changes.csv, bom-rows.csv, out/check.json;
+                                                               # exit 1 if a check fails
 
 It answers chapter 3 of the every-step video (PR 477, ../video/every-step/GAPS.md: 51 banners): no torque was set for
 any joint ("snug" everywhere in v4's procedure), 183 holes in our own parts had no screw in the model, the hinge screws
@@ -514,7 +515,7 @@ J("B3-TNUT", "Base-frame hold-downs (B3)", "T-nuts in the base rails' bottom slo
          "the slots face the bench once the rails are down")])
 J("B3", "Base-frame hold-downs (B3)", "the base rails down to the maple top", "M6 x 55 socket head, 18-8 (ISO 4762)",
   "M6 fender washer, 30 mm OD, under the top", "the 13117 T-nuts", 6, "MP-M6-SH-TNUT", "5 mm hex key",
-  bom="B0014", beats=["3.0045"],
+  bom="B0014 B0412", beats=["3.0045"],
   new=[N("S1-180", 6, "Base-frame hold-downs (B3): 6 x M6 x 55 up through the maple on 30 mm fender washers")],
   note="M6 x 60 vs x 55 settled: x 55. PR 473's hole check: an x 60's tip goes 13.95 mm into the 30-3030's 9.18 mm "
        "slot and bottoms on its core; an x 55 passes through the T-nut and stops 0.2 mm short of the core on a "
@@ -593,8 +594,9 @@ J("L12-REEL", "Fiber supports (L12)", "the spare's reel: its 3 mm 5052 disc to t
   bom="B0038 B0021 B0017", beats=["3.0055"],
   new=[N("S1-265", 4, "The reel's disc to the mast (L12): 4 x M6 x 16 button heads on fender washers into 13117")])
 J("L12-DROP", "Fiber supports (L12)", "the drop's top: an M6 into its 30-7059 end tap", "M6 x 20 socket head, 18-8",
-  "-", "the 30-3030's M6 end tap", 1, "ET-M6-SH", "5 mm hex key",
-  note="parts.csv L12 names an M6 SHCS here; its length is an estimate and PR 473 has no line of its own for it")
+  "-", "the 30-3030's M6 end tap", 1, "ET-M6-SH", "5 mm hex key", bom="B0037",
+  note="parts.csv L12 names an M6 SHCS here; its length is an estimate. PR 473 has no line for it: one more on its "
+       "M6 x 20 line (bom-changes.csv)")
 J("B5-BOLT", "Fiber mast base (B5)", "the mast's plate through the maple", "M8 x 80 hex bolt, class 8.8",
   "M8 fender washer 8.4 x 24 x 2", "M8 nylon-insert lock nut", 4, "MP-M8-HEX", "13 mm socket and wrench",
   bom="B0013 B0019 B0008", beats=["3.0054"], note="chapter 5's (the mast's base and wall tie): torque only")
@@ -729,9 +731,9 @@ J("LATCH", "Box door latches (E1)", "2 x Saginaw SCE-DLSBB quarter-turn latches 
                    source="https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-DLSBB.pdf"))],
   note="label fix: v4 typed the latch bezels 'nut' with a 'wrench' (the device name has 'nut' in it)")
 J("HOLDER", "Cover-slide holder (MK-02d, MK-02e)", "the holder hung under the inner clamp ring (MK-02c)",
-  "M4 x 40 socket head, 316, over 3 DIN 125 washers (length open: MK-02e's height)",
+  "M4 x 40 socket head, 18-8, over 3 DIN 125 washers (length open: MK-02e's height)",
   "3 x DIN 125 M4 under each head, as spacers", "MK-02c's 4 M4 taps (6 mm deep)", 4, "AL-M4-SH",
-  "3 mm hex key", bom="B0097", beats=["3.0087"], stage="S2",
+  "3 mm hex key", bom="B0438 B0413", beats=["3.0087"], stage="S2",
   new=[N("S2-008", 4, "The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5")],
   note="FLAG for the shop-programs run (it owns MK-02e's height): base 5.6 + cover 26.6 = 32.2 under the head, and "
        "MK-02c's taps are 6 deep (the door is above them). PR 473's x 35 gives 2.8 mm of thread (too short); an x 40 "
@@ -894,7 +896,7 @@ J("FAN", "Box fan (E7)", "guard, fan and bracket plate", "M4 x 35 socket head, 1
   stage="FT-1", new=[N("FT-1-066", 4, "Fan and guard onto the bracket: 4 x M4 x 35 and lock nuts")])
 J("FAN-WALL", "Box fan (E7)", "the bracket's two feet to the box's back wall, 2 a foot at +-45 mm",
   "M4 x 8 socket head, 18-8", "M4 flat washer", "closed-end stainless M4 blind rivet nuts in the 1.9 mm wall", 4,
-  "RN-M4", "3 mm hex key; a hand rivet-nut tool", beats=["3.0183"], stage="FT-1",
+  "RN-M4", "3 mm hex key; a hand rivet-nut tool", bom="B0190 B0413", beats=["3.0183"], stage="FT-1",
   new=[N("FT-1-067", 4, "Fan bracket's feet to the box's back wall: 4 x M4 x 8 into closed-end rivet nuts")],
   note="PROPOSED (estimate): the CAD draws no wall holes (FEA 3 assumes two screws a foot). Closed-end rivet nuts keep "
        "the purge box sealed; through-bolts would need seals inside")
@@ -1136,6 +1138,119 @@ def joint_steps(st):
 
 
 # ---------------------------------------------------------------------------------------------------- outputs
+
+# ------------------------------------------------------------------------------------------------ BOM rows for PR 473
+# PR 473 (bom-full/) hasn't merged, so its changes are written here for it to take in: bom-changes.csv (its lines at
+# BOM_REF, by id and part number, with the new quantities) and bom-rows.csv (new lines, in its lines/<area>.csv format,
+# plus the file each belongs in). PR 473's ids are positional and move when it adds lines: match on part number.
+# (id, d_FT-0, d_FT-1, d_FT-1V, new description or "", joints, why)
+BOM_CHANGES = [
+    ("B0021", -6, -6, -6, "", "B3",
+     "B3's 6 hold-downs take the 30 mm washer (B0412's part), not this 18 mm one: on maple (6 MPa allowed) the 18 mm "
+     "washer carries 1.3 kN, the 30 mm one 4 kN (torques.csv MP-M6-SH-TNUT)"),
+    ("B0412", 6, 6, 6, "", "B3", "the 6 washers from B0021; B3's screw length also needs one 1.6 mm or thicker"),
+    ("B0189", 0, 0, 0, "Socket set screw, M3 x 0.5 x 12 mm, dog point, 18-8 stainless (heater plate onto the piston "
+     "rod's dimple)", "DOG40 DOG25",
+     "x 8 can't reach the rod: MK-04's 9 mm thread stops about 4.5 mm short of it (PR 473's own flag); x 12 as on "
+     "MK-25 (B0192). Same for MK-29c (D). The part number changes: Bolt Depot's M3 x 12 dog point, not read (B0192 "
+     "lists 8710, a cup point, as its substitute)"),
+    ("B0097", -4, -4, 0, "", "HOLDER",
+     "the holder's 4 screws: x 35 leaves 2.8 mm in MK-02c's 6 mm taps (base 5.6 + cover 26.6 = 32.2 under the head); "
+     "they become M4 x 40 (B0438) over 3 DIN 125 washers each"),
+    ("B0438", 4, 4, 0, "", "HOLDER", "the holder's 4 screws from B0097"),
+    ("B0413", 12, 16, 0, "", "HOLDER FAN-WALL",
+     "3 under each holder screw as spacers (12, FT-0 and FT-1); one under each fan-foot screw (4, FT-1; proposed)"),
+    ("B0037", 1, 1, 1, "", "L12-DROP", "the fiber drop's M6 into its 30-3030's end tap (parts.csv L12): no line had it"),
+    ("B0190", 0, 4, 0, "", "FAN-WALL", "proposed: the fan bracket's 4 feet screws, into rivet nuts in the box's back wall"),
+]
+
+TOOL_NOTE = ("estimate: distributor prices seen 2026-12-17 (Wera 7441 GBP 69 ex VAT at Rapid; 7442 about EUR 153 at "
+             "Buerklin; Click-Torque A 5 GBP 127-172 ex VAT in the UK, USD 128-258 on eBay US); no US list price read")
+
+
+TOOL_URL = {  # pages read or listed 2026-12-17
+    "TD-1": "https://www.wera.de/en-nz/tools/series-7400-kraftform-adjustable-torque-screwdrivers-01-30-nm-with-"
+            "rapidaptor-quick-release-chuck",
+    "TD-4": "https://www.buerklin.com/en/p/wera/torque-tools-and-accessories/05074702001/06L6244",
+    "TW-1": "https://www.buerklin.com/en/p/wera/torque-tools-and-accessories/05075604001/03L5017",
+    "TW-2": "https://au.rs-online.com/web/p/torque-wrenches/1752370",
+}
+TOOL_URL["TD-2"] = TOOL_URL["TD-3"] = TOOL_URL["TD-1"]
+
+
+def _tool_row(tid, extra=""):
+    t = next(x for x in TOOLS if x[0] == tid)
+    return dict(lines_file="stock-services", area="stock-services", subassembly="Assembly tools", parts_csv_id="",
+                category="tool", description="%s: %s%s" % (tid, t[1], extra), vendor="Wera",
+                part_number=t[4].split()[-1], url=TOOL_URL[tid], count_from="fixed",
+                **{"qty_FT-0": 1, "qty_FT-1": 1, "qty_FT-1V": 1}, unit="each", count_source="estimate",
+                count_basis="one for the build, for fasteners/torques.csv's values in its %g-%g N·m range" % (t[2], t[3]),
+                pack_qty=1, price_source=TOOL_NOTE, joint="(tools)")
+
+
+BOM_ADD = [
+    _tool_row("TD-1", ", 1/4 in. hex bits"), _tool_row("TD-2", ", 1/4 in. hex bits"),
+    _tool_row("TD-3", ", 1/4 in. hex bits"), _tool_row("TD-4", ", 1/4 in. hex bits"),
+    _tool_row("TW-1", ", reversible ratchet"), _tool_row("TW-2", ", reversible ratchet"),
+    dict(lines_file="stock-services", area="stock-services", subassembly="Assembly tools", category="tool",
+         description="1/4 in. hex-shank bits for TD-1 to TD-4: hex 1.27 (0.050 in.), 1.5, 2, 2.5, 3, 4, 5 mm and 3/32, "
+                     "1/8, 5/32, 3/16 in.; Torx T25; Phillips PH2", vendor="", part_number="", url="",
+         count_from="fixed", **{"qty_FT-0": 1, "qty_FT-1": 1, "qty_FT-1V": 1}, unit="set", count_source="estimate",
+         count_basis="the drives in fasteners/schedule.csv", pack_qty=1, pack_usd="60.00",
+         price_source="estimate: a bit set about $40-80", joint="(tools)",
+         notes="M2 flat heads (ISO 10642) take a 1.3 mm key: check the 1.27 mm bit fits"),
+    dict(lines_file="stock-services", area="stock-services", subassembly="Assembly tools", category="tool",
+         description="Sockets for TW-1 and TW-2: 1/4 in. drive hex-bit sockets 4, 5, 6 mm and a 13 mm socket; 3/8 in. "
+                     "drive 8 mm hex-bit socket, 9/16 and 3/4 in. sockets; a 13 mm crowfoot with a 3/8 F to 1/4 M "
+                     "adapter", vendor="", part_number="", url="", count_from="fixed",
+         **{"qty_FT-0": 1, "qty_FT-1": 1, "qty_FT-1V": 1}, unit="set", count_source="estimate",
+         count_basis="M6 and M8 socket heads, the M12 flat heads (8 mm), the 3/8 in. Titen HD heads (9/16 in.), the "
+                     "1/2-13 cap screws (3/4 in.), the banjos (13 mm crowfoot: at 90 deg to the handle it needs no "
+                     "correction)", pack_qty=1, pack_usd="60.00", price_source="estimate", joint="(tools)",
+         notes="skip any the lab has"),
+    dict(lines_file="monitoring-safety", area="monitoring-safety", subassembly="Monitoring", parts_csv_id="MON4",
+         category="screw", description="Socket head cap screw, 4-40 x 1/4 in., 18-8 stainless: the ST1XY-S into the "
+         "cage rods' re-tapped ends", vendor="Bolt Depot", part_number="", url="", count_from="fixed",
+         **{"qty_FT-0": 4, "qty_FT-1": 4, "qty_FT-1V": 4}, unit="each", count_source="estimate",
+         count_basis="4 rods; each ER2 is cut to 41 mm from one end, and the cut end is drilled #43 and tapped 4-40",
+         pack_qty=1, pack_usd="0.20", price_source="estimate", spares=2, joint="MK22-ST1XY"),
+    dict(lines_file="monitoring-safety", area="monitoring-safety", subassembly="Monitoring", parts_csv_id="MON4",
+         category="screw", description="Socket head cap screw, 4-40 x 5/16 in., 18-8 stainless: MK-22a onto the "
+         "CCM1-P01 cube's +x face (PROPOSED: needs MK-22a's holes A changed to Ø3.4 with Ø5.5 x 3.0 c'bores)",
+         vendor="Bolt Depot", part_number="", url="", count_from="fixed",
+         **{"qty_FT-0": 4, "qty_FT-1": 4, "qty_FT-1V": 4}, unit="each", count_source="estimate",
+         count_basis="the cube's 4 cage taps on its +x face (30 mm square), 3 mm deep: 5/16 in. through a 3 mm floor "
+                     "leaves 4.9 mm of screw, about 2.9 in the thread", pack_qty=1, pack_usd="0.20",
+         price_source="estimate", spares=2, joint="MK22-CUBE",
+         notes="since #407 the cage rods stand on the cube, so MK-22a's rod holes carry nothing; the drawing's owner "
+               "decides"),
+    dict(lines_file="monitoring-safety", area="monitoring-safety", subassembly="Monitoring", parts_csv_id="MON4",
+         category="tool", description="#43 jobber drill and a 4-40 UNC plug tap (HSS), for the 4 cut rod ends",
+         vendor="", part_number="", url="", count_from="fixed", **{"qty_FT-0": 1, "qty_FT-1": 1, "qty_FT-1V": 1},
+         unit="set", count_source="estimate", count_basis="4 holes, 6 mm deep, in the stainless ER rods' cut ends",
+         pack_qty=1, pack_usd="12.00", price_source="estimate", joint="MK22-RODS", notes="skip if the shop has them"),
+    dict(lines_file="enclosure-optics", area="enclosure-optics", subassembly="Box enclosure", parts_csv_id="E7",
+         category="nut", description="Blind rivet nut, closed end, M4 x 0.7, 18-8 stainless, flat head, grip "
+         "covering 1.9 mm (PROPOSED: the fan bracket's feet to the box's back wall)", vendor="", part_number="",
+         url="", count_from="fixed", **{"qty_FT-0": 0, "qty_FT-1": 4, "qty_FT-1V": 0}, unit="each",
+         count_source="estimate", count_basis="2 a foot at +-45 mm (FEA 3's assumption); the CAD draws no wall holes",
+         pack_qty=1, pack_usd="1.00", price_source="estimate", spares=4, joint="FAN-WALL",
+         notes="closed end keeps the purged box sealed; set at 1.2 N·m (estimate) after the nut is pulled"),
+    dict(lines_file="enclosure-optics", area="enclosure-optics", subassembly="Box enclosure", parts_csv_id="E7",
+         category="tool", description="Hand rivet-nut tool with an M4 mandrel", vendor="", part_number="", url="",
+         count_from="fixed", **{"qty_FT-0": 0, "qty_FT-1": 1, "qty_FT-1V": 0}, unit="each", count_source="estimate",
+         count_basis="for the 4 fan-foot rivet nuts", pack_qty=1, pack_usd="45.00", price_source="estimate",
+         joint="FAN-WALL", notes="skip if the shop has one"),
+]
+for _t in BOM_ADD[:6]:
+    _t["pack_usd"] = {"TW-1": "200.00", "TW-2": "250.00"}.get(_t["description"][:4], "130.00")
+
+PR473_COLS = ["area", "subassembly", "parts_csv_id", "category", "description", "vendor", "part_number", "url",
+              "count_from", "match", "per", "qty_FT-0", "qty_FT-1", "qty_FT-1V", "unit", "count_source", "count_basis",
+              "pack_qty", "pack_usd", "alt_pack_qty", "alt_pack_usd", "price_source", "price_read_utc", "spares",
+              "route", "notes"]
+
+
 def write_csv(path, rows, cols):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as fh:
@@ -1203,6 +1318,22 @@ def main():
     rows = [dict(beat=b, heading=v["heading"], gap=v["gap"], answer=ANSWERS.get(b, ""),
                  status=STATUS.get(b, "answered"), joint_ids=" ".join(bj.get(b, []))) for b, v in sorted(gaps.items())]
     write_csv(HERE / "ch3-banners.csv", rows, ["beat", "heading", "gap", "answer", "status", "joint_ids"])
+
+    # bom-changes.csv and bom-rows.csv: for PR 473 to take in
+    rows = []
+    for bid, d0, d1, dv, desc, jids, why in BOM_CHANGES:
+        b = bom[bid]
+        q = {c: float(b["qty_" + c] or 0) for c in ("FT-0", "FT-1", "FT-1V")}
+        rows.append({"pr473_id": bid, "bom_ref": BOM_REF[:8], "part_number": b["part_number"], "vendor": b["vendor"],
+                     "description": b["description"], "new_description": desc,
+                     "qty_FT-0": "%g" % q["FT-0"], "new_qty_FT-0": "%g" % (q["FT-0"] + d0),
+                     "qty_FT-1": "%g" % q["FT-1"], "new_qty_FT-1": "%g" % (q["FT-1"] + d1),
+                     "qty_FT-1V": "%g" % q["FT-1V"], "new_qty_FT-1V": "%g" % (q["FT-1V"] + dv),
+                     "joints": jids, "why": why})
+    write_csv(HERE / "bom-changes.csv", rows, ["pr473_id", "bom_ref", "part_number", "vendor", "description",
+                                               "new_description", "qty_FT-0", "new_qty_FT-0", "qty_FT-1",
+                                               "new_qty_FT-1", "qty_FT-1V", "new_qty_FT-1V", "joints", "why"])
+    write_csv(HERE / "bom-rows.csv", BOM_ADD, ["lines_file"] + PR473_COLS + ["joint"])
 
     # checks
     n_holes = sum(int(h["n"]) for h in holes)
