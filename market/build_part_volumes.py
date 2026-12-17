@@ -197,11 +197,11 @@ def update_readme(rows):
             money(r.get("benefit_usd_per_yr_mid")) + "/yr" if r.get("benefit_usd_per_yr_mid") not in (None, "") else "n/a",
             money(r.get("faster_qual_value_usd_mid")),
         ]) + " |")
-    seg = ["| Part | Customer type | Role | Units/yr (mid) | Example buyers | Evidence |", "|---|---|---|---|---|---|"]
+    seg = ["| Part | Scope | Customer type | Role | Units/yr (mid) | Example buyers | Evidence |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["customer_type"] == "all (total)":
             continue
-        seg.append(f"| `{r['part_id']}` | {r['customer_type']} | {r['role']} | {num(r.get('units_mid', ''))} | {r.get('example_buyers', '')} | {r.get('evidence', '')} |")
+        seg.append(f"| `{r['part_id']}` | {r['scope']} | {r['customer_type']} | {r['role']} | {num(r.get('units_mid', ''))} | {r.get('example_buyers', '')} | {r.get('evidence', '')} |")
     nonaero = ["| Sector | Who buys | Example buyers | Typical parts (alloys) | Volume | Price | Conventional route | Qualification | Sources |",
                "|---|---|---|---|---|---|---|---|---|"]
     for r in NONAERO:

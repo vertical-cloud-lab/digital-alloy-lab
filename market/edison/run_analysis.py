@@ -5,6 +5,8 @@
     python run_analysis.py fetch    # save the answer, metadata, trajectory and the index of output files
     python run_analysis.py files    # download every output file (notebook, tables, code, figure)
 
+Set EDISON_ANALYSIS_RUN=v2 to run the shorter re-audit of the final CSV (files go to analysis_v2/).
+
 The API key is read from EDISON_PLATFORM_API_KEY and never printed. E-mail addresses and phone
 numbers are scrubbed from everything saved (scripts/edison_redact.py).
 """
@@ -19,8 +21,9 @@ from edison_client import EdisonClient, JobNames, TaskRequest
 
 HERE = Path(__file__).resolve().parent
 MARKET = HERE.parent
-IDS_FILE = HERE / "_analysis_task_id.json"
-OUT_DIR = HERE / "analysis"
+RUN = os.environ.get("EDISON_ANALYSIS_RUN", "")  # "" = first audit; "v2" = the audit of the final CSV
+IDS_FILE = HERE / f"_analysis{('_' + RUN) if RUN else ''}_task_id.json"
+OUT_DIR = HERE / f"analysis{('_' + RUN) if RUN else ''}"
 TERMINAL = {"success", "fail", "failed", "cancelled", "error"}
 sys.path.insert(0, str(next(p / "scripts" for p in HERE.parents if (p / "scripts" / "edison_redact.py").is_file())))
 from edison_redact import scrub  # noqa: E402
@@ -52,6 +55,24 @@ Please do the following with code, and report results as tables:
 Keep the answer factual and short; do not invent new market data.
 """
 
+QUERY_V2 = """\
+The attached part_volumes.csv is the corrected version of a market table you audited earlier today (six metal
+additive manufacturing anchor parts, P1-injector ... P6-horn; one row per part and customer type plus one
+"all (total)" row per part; sources.csv lists the source keys). Please repeat the same checks with code and
+report them as tables:
+1. Recompute every derived column on the total rows (annual_spend_usd_* = units x price_am_usd at each level;
+   am_savings_vs_conv_usd_per_yr_mid = units_mid x (price_conv_usd_mid - price_am_usd_mid);
+   value_per_month_earlier_usd_mid = benefit_usd_per_yr_mid / 12; faster_qual_value_usd_mid = 0.40 x t_mid x
+   benefit / 12 + 0.20 x c_mid, with t_mid and c_mid the geometric means of qual_time_months_{low,high} and
+   qual_cost_usd_{low,high}) and list any mismatch beyond rounding.
+2. Check that segment rows with counts_in_total = 1 sum to the total row's units at each level.
+3. Re-evaluate every arithmetic expression written in the method, benefit_method and faster_qual_value_method
+   text of the total rows and list any case where the text and the columns disagree beyond rounding to 3
+   significant figures.
+4. Check that every key in each row's "sources" column exists in sources.csv.
+Keep the answer short: say plainly if everything matches, and list only the problems otherwise.
+"""
+
 
 def client():
     return EdisonClient(api_key=os.environ["EDISON_PLATFORM_API_KEY"])
@@ -71,7 +92,8 @@ def submit():
                 time.sleep(45)
     for attempt in range(12):
         try:
-            task_id = str(c.create_task(task_data=TaskRequest(name=JobNames.ANALYSIS, query=QUERY), files=file_ids))
+            query = QUERY_V2 if RUN == "v2" else QUERY
+            task_id = str(c.create_task(task_data=TaskRequest(name=JobNames.ANALYSIS, query=query), files=file_ids))
             break
         except Exception as e:
             print("submit attempt", attempt + 1, "failed:", type(e).__name__, flush=True)
@@ -105,7 +127,8 @@ def fetch():
     meta = scrub({k: data.get(k) for k in ("task_id", "status", "job_name", "created_at", "query",
                                             "has_successful_answer", "total_cost", "total_queries")})
     (OUT_DIR / "analysis.json").write_text(json.dumps(meta, indent=2) + "\n")
-    (OUT_DIR / "analysis.md").write_text(f"# Edison analysis of part_volumes.csv\n\nTask `{task_id}`, status {meta.get('status')}.\n\n{answer}\n")
+    title = "Edison audit of the final part_volumes.csv" if RUN else "Edison analysis of part_volumes.csv"
+    (OUT_DIR / "analysis.md").write_text(f"# {title}\n\nTask `{task_id}`, status {meta.get('status')}.\n\n{answer}\n")
     verbose = scrub(c.get_task(task_id=task_id, verbose=True).model_dump(mode="json"))
     (OUT_DIR / "analysis_trajectory.json").write_text(json.dumps(verbose, indent=1, default=str) + "\n")
     try:
