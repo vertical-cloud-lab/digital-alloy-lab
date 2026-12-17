@@ -133,7 +133,7 @@ keyed to v4's IDs and would have to be mapped by hand.
   - Also fixed: the bracket screws' lengths, and the box screws' and banjos' counts.
 - **PROCEDURE.md's torque note** said every screw was "snug". `procedure_md.py` now says where the torques come from
   whenever the steps carry a joint, and keeps the old note when they don't.
-- **Order (12 moves), where v4 drove a screw before the part it goes into:**
+- **Order (14 moves), where v4 drove a screw before the part it goes into:**
 
   | Steps | Now after | Why |
   |---|---|---|
@@ -141,6 +141,7 @@ keyed to v4's IDs and would have to be mapped by hand.
   | S2-008, S2-013 | S2-031 | The holder and cover slide hang from MK-02c. |
   | FT-0-040, FT-0-041 | FT-0-048 | The lead bracket goes into the gland plate. |
   | FT-0-067, FT-0-073 | FT-0-069, FT-0-074 | Each LED goes onto its coupler. |
+  | FT-1V-259, FT-1V-266 | FT-1V-261, FT-1V-267 | The same, when the LEDs move to the cube. |
   | FT-1-031 | FT-1-040 | The bracket plate's screws go into the base rails. |
   | S1-285 | S1-283 | The tube goes in before the ST1XY-S. |
 
@@ -153,6 +154,22 @@ keyed to v4's IDs and would have to be mapped by hand.
 
   `anim4.py` shows a step with no units as a one-second captioned hold, with the tool, count, type and torque on
   screen.
+
+**v4's render gate passes on the patched procedure.** `render4.py` runs `check_procedure.gate()` before it draws a
+frame. This was run with v4's own model units, rebuilt from the CAD at commit `014ee172`, whose signature
+(`9b14865ba323`) matches v4's. It finds no hard failures, the same as for v4:
+
+- no step before a prerequisite;
+- no unit placed twice or never;
+- no cable or hose before either end;
+- no blocked tool beyond the 19 that v4 already accepted.
+
+The soft findings drop from 24 floats to 18, because the holder, the lead bracket and the four LEDs now come after what
+holds them. Refit (3) and access (19) are unchanged.
+
+The photodiode branch's cage and optics (S1-284, S1-285, FT-1V-420, FT-1V-421) still float: nothing in v4's model is
+within 1 mm of them when they go in. The video will flag them on screen until it is cut from a model that draws them on
+the cube.
 
 ## Flags for other runs and drawings (not changed here)
 
@@ -222,6 +239,7 @@ Done:
 - The size questions: B3, MK-15c, the pivots, the T-nuts, the hinge, the dog points, FT-1V's window flange.
 - #409's B2, B3, B4, B8, B9, B10 and C6b in v4's procedure.
 - v4's label and order errors.
+- v4's render gate passes on the patched procedure (no hard failures; floats 24 → 18).
 - An answer for every one of chapter 3's 51 banners.
 - In `parts.csv`: B3, E4's pivots, and a note on MON4.
 - BOM rows for PR 473.
@@ -229,8 +247,8 @@ Done:
 
 Not done:
 
-- `check_procedure.py` was not re-run on the patched procedure. It needs v4's model units, and the CAD cache holds the
-  current model. The new steps have no units, and every prerequisite was checked to come before its step.
+- The photodiode branch's cage and optics still float in v4's model (see "v4's render gate" above). Drawing them on
+  the cube is a CAD change, not this run's.
 - The hand-operations and interference check on FT-1 (banners 3.0007 and 3.0186) is not this run's.
 - The drawing flags above are left to the drawings' owners: MK-04 D, MK-22a A, MK-15c, MK-09d, B9's taps, MK-09f.
 - These lengths and holes are still open:
