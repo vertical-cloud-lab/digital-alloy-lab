@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real defense, land and munitions metal-AM parts
 
-30 reconstructions of the 59 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+32 reconstructions of the 59 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 1, C 12, D 17.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 1, C 13, D 18.
 
 **FT-1:** 1 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -273,4 +273,25 @@ Sources: [S1](https://www.aftc.af.mil/News/Article/3129652/building-upon-success
 **Grade D** · Metal additive manufacturing (process not stated) [S1] · IN718 · 1200 × 230 × 230 mm · FT-1: 0.048x on T3 · status: tested; ground hot-fire tests in 2024 [S1] · [`purdue-pari-full-scale-am-scramjet/`](purdue-pari-full-scale-am-scramjet/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.purdue.edu/research/features/stories/pari-students-successfully-test-full-scale-additively-manufactured-scramjet/) PARI students successfully test full-scale, additively manufactured scramjet
+
+
+## other
+
+2 parts.
+
+### Tank track wrench, wire-laser DED printed in 17-4PH at the EDA AM Village 2026
+
+[<img src="meltio-eda-am-village-tank-track-wrench-17-4ph/render.png" width="640" alt="render of meltio-eda-am-village-tank-track-wrench-17-4ph">](meltio-eda-am-village-tank-track-wrench-17-4ph/RECONSTRUCTION.md)
+
+**Grade C** · Wire-laser DED (Meltio), shaft, drive and bore machined · 17-4PH · 70 × 38 × 190 mm · FT-1: 0.29x on T3 · status:  · [`meltio-eda-am-village-tank-track-wrench-17-4ph/`](meltio-eda-am-village-tank-track-wrench-17-4ph/RECONSTRUCTION.md)
+
+Sources: [S1](https://meltio3d.com/point-of-need-manufacturing-metal-additive-manufacturing-in-defense/) Point of need manufacturing: Metal Additive Manufacturing in Defense · [S2](https://eda.europa.eu/news-and-events/news/2026/03/18/eda-boosts-defence-capabilities-with-major-3d-printing-workshop-in-spain) EDA boosts defence capabilities with major 3D printing workshop in Spain
+
+### Hinge arm, WAAM printed and machined by BAE Systems Hagglunds (Microfactory spare)
+
+[<img src="bae-hagglunds-microfactory-waam-hinge-arm/render.png" width="640" alt="render of bae-hagglunds-microfactory-waam-hinge-arm">](bae-hagglunds-microfactory-waam-hinge-arm/RECONSTRUCTION.md)
+
+**Grade D** · Wire arc DED (WAAM, six-axis robot and two-axis turntable),  · HSLA steel · 353 × 43 × 89 mm · FT-1: 0.26x on T3 · status:  · [`bae-hagglunds-microfactory-waam-hinge-arm/`](bae-hagglunds-microfactory-waam-hinge-arm/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield) BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefiel · [S2](https://www.edrmagazine.eu/bae-systems-hagglunds-and-saab-additive-manufacturing-the-future-of-spare-parts) BAE Systems Hagglunds and Saab: Additive Manufacturing, the future of spare parts
 

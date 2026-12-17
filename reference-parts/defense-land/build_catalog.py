@@ -240,6 +240,16 @@ def main():
     counts("process_class", "process")
     counts("material_class", "material")
     counts("status_class", "status")
+    built = [o for o, _, _ in out_rows if o["reconstruction"]]
+    gc = Counter(o["fidelity"].split("/")[0] for o in built)
+    nr = [r for o, r, _ in out_rows if not o["reconstruction"] and r.get("not_reconstructed")]
+    weap = [r for r in nr if re.search(r"weapon|munition|warhead|missile|muzzle|propulsion|ramjet|flight test vehicle|"
+                                       r"gun mount|launcher", r["not_reconstructed"], re.I)]
+    todo = [o for o, r, _ in out_rows if not o["reconstruction"] and not r.get("not_reconstructed")]
+    md.append(f"\n**Reconstructions:** {len(built)} built (" + ", ".join(f"{g} {gc.get(g, 0)}" for g in "ABCD") +
+              f"); {len(nr)} catalog-only, {len(weap)} of them under the weapons rule and {len(nr) - len(weap)} because "
+              "the sources name no specific part or give it no size, photo or material (the FT-1 column gives each "
+              "reason)" + (f"; {len(todo)} not yet reconstructed" if todo else "") + ".\n")
     md.append("\n(Status classes use the aerospace catalog's words so the catalogs merge: *production* covers fielded "
               "and approved parts, *tested* covers field trials and demonstrations on a real vehicle, *flown* is used "
               "only for flight tests.)\n")

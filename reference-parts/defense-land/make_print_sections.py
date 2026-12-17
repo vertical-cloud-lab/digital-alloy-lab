@@ -48,7 +48,7 @@ SECTIONS = {
          "arm and the two lugs with their cross holes"),
     ],
     "m113-wheel-bearing-cover-spee3d-australian-army-2021": [
-        ("flange-corner-46x46x11", "box", dict(x0=20, x1=66, y0=20, y1=66, z0=-1, z1=11), 1.0,
+        ("flange-corner-46x46x11", "box", dict(x0=9, x1=56, y0=9, y1=56, z0=-1, z1=11), 1.0,
          "a full-size corner of the cover: the bolted flange with one corner bolt hole and the foot of the raised "
          "boss"),
     ],
