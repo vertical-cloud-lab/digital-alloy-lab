@@ -18,9 +18,9 @@
    "words": 75
   },
   "fails": {
-   "wav": "/tmp/brv/narr/fails_bd20ba0a8160.wav",
-   "seconds": 19.2,
-   "words": 58
+   "wav": "/tmp/brv/narr/fails_97edaf6a2600.wav",
+   "seconds": 31.034,
+   "words": 95
   },
   "tilt": {
    "wav": "/tmp/brv/narr/tilt_c6d847d035b7.wav",
@@ -28,9 +28,9 @@
    "words": 69
   },
   "center": {
-   "wav": "/tmp/brv/narr/center_babd8b3dd01f.wav",
-   "seconds": 30.799,
-   "words": 85
+   "wav": "/tmp/brv/narr/center_2c1a5809b9fe.wav",
+   "seconds": 31.055,
+   "words": 86
   },
   "finish": {
    "wav": "/tmp/brv/narr/finish_b6b142685e40.wav",

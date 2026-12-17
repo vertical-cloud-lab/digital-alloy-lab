@@ -156,7 +156,7 @@ def s_reflectance(path):
 
 def s_fiber_end(path):
     fig = L.new("What breaks is the laser, not the mirrors",
-                "Simulated and published values · README §1.3, §2, §3, §10.7")
+                "Simulated, published and estimated · README §1.3, §2, §3, §10.7")
     ax = L.off(fig.add_axes([0.02, 0.30, 0.58, 0.52]))
     ax.set_xlim(-10, 110)
     ax.set_ylim(-34, 34)
@@ -186,12 +186,16 @@ def s_fiber_end(path):
         y -= 0.07
     # right: the mirrors' margin
     x = 0.66
-    fig.text(x, 0.76, "Scan mirrors", fontsize=L.BODY, weight="semibold", color=INK)
-    fig.text(x, 0.69, "full return 3.5 kW/cm²", fontsize=L.SMALL, color=INK)
-    fig.text(x, 0.645, "simulated", fontsize=L.SMALL, color=INK2)
-    fig.text(x, 0.57, "coatings take 10 MW/cm²", fontsize=L.SMALL, color=INK)
-    fig.text(x, 0.525, "published CW test", fontsize=L.SMALL, color=INK2)
-    fig.text(x, 0.40, "No maker publishes\na returned-power\nlimit.", fontsize=L.BODY, color=INK,
+    fig.text(x, 0.78, "Scan mirrors", fontsize=L.BODY, weight="semibold", color=INK)
+    fig.text(x, 0.715, "full return 3.5 kW/cm²", fontsize=L.SMALL, color=INK)
+    fig.text(x, 0.672, "simulated", fontsize=L.SMALL, color=INK2)
+    fig.text(x, 0.61, "coatings take 10 MW/cm²", fontsize=L.SMALL, color=INK)
+    fig.text(x, 0.567, "published CW test", fontsize=L.SMALL, color=INK2)
+    fig.text(x, 0.48, "Isolator", fontsize=L.BODY, weight="semibold", color=INK)
+    fig.text(x, 0.425, "none in the makers' sheets", fontsize=L.SMALL, color=INK)
+    fig.text(x, 0.37, "free-space: $5,000–15,000", fontsize=L.SMALL, color=INK)
+    fig.text(x, 0.327, "estimate", fontsize=L.SMALL, color=INK2)
+    fig.text(x, 0.25, "No maker publishes a\nreturned-power limit.", fontsize=L.BODY, color=INK,
              weight="semibold", va="top", linespacing=1.3)
     return L.save(fig, path)
 

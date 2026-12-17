@@ -1,6 +1,6 @@
 # Script: back reflection on FT-1 (issue 451)
 
-24 scenes, 1583 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
+24 scenes, 1621 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
 
 ## Why aluminum is the problem
 
@@ -24,7 +24,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, Short an
 
 **4. What breaks is the laser, not the mirrors** (`fails`, visual `fiber_end`)
 
-Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, which is how older lasers burned their polymer parts. Light that misses lands on the collimator housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth of what good coatings survive.
+Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, which is how older lasers burned their polymer parts. Light that misses lands on the collimator housing. No maker publishes a limit, and none of their data sheets mentions an isolator, so don't count on one. A free-space one would cost an estimated 5 to 15 thousand dollars, and with the other measures in place we don't need one. The scan mirrors are fine: a full return is under a thousandth of what good coatings survive.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.3, §2, §3, §10.7`
 
@@ -38,7 +38,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, §10.2`;
 
 **6. The center of the field is the worst place** (`center`, visual `center`)
 
-Our lens isn't telecentric. Away from its axis, the beam lands leaning outward, so a flat mirror sends the light back beside the path. Only near the axis does it come straight down. So FT-1's lens axis sits 30 millimeters toward the front, 13 clear of the plate's edge, and ftctl scans nothing within 15 millimeters of it. Traced through the window and cover slide, a polished plate on the axis returns 276 watts into the core. Over the blanks, a quarter of a watt.
+Our lens isn't telecentric. Away from its axis, the beam lands leaning outward, so a flat mirror sends the light back beside the path. Only near the axis does it come straight down. So FT-1's lens axis sits 30 millimeters toward the front, 13 millimeters clear of the plate's edge, and ftctl scans nothing within 15 millimeters of it. Traced through the window and cover slide, a polished plate on the axis returns 276 watts into the core. Over the blanks, a quarter of a watt.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, §10.3`; `desktop-lpbf/analysis/optics/back-reflection/out/core_maps.npz`; `desktop-lpbf/analysis/optics/back-reflection/out/returns.json`
 
