@@ -50,6 +50,7 @@ READ = "2026-12-17"
 V = cq.Vector
 RAIL_H = 7.5                     # TS35 x 7.5 rail: its top 7.5 off the panel (EN 60715)
 BODY_Z0 = 172.0                  # main session: the cabinet body's bottom at machine Z 172 (feet on the floor pan)
+RACK_BODY_Z0 = 132.0             # rack variant: the 20 in. body on 40 mm tube feet, its top at Z 640 (cross members at 650)
 Z_DEVICES_MIN = 400.0            # IEC 60204-1 11.2.1: maintained/adjusted devices 0.4-2.0 m above the servicing level
 Z_TERMINALS_MIN = 200.0          # IEC 60204-1 11.2.1: terminals at least 0.2 m
 Z_OPERATOR_MIN = 600.0           # IEC 60204-1 10.1.2: operator control devices at least 0.6 m
@@ -348,6 +349,19 @@ def build_channel_feet(depth=8 * IN, xs=(50.0, 514.6)):
         xc = x0 + u["b"] / 2
         c = cut_all(c, [cyl((xc, y, -u["tf"] - 1), (0, 0, 1), 4.5, u["tf"] + 2) for y in (40.0, depth - 40.0)])
         out.append(c)
+    return compound(*out), {}
+
+
+def build_tube_feet(depth=8 * IN, xs=(50.0, 514.6), a=40.0, t=3.0):
+    """Rack variant: two 40 x 40 x 3 steel tubes (the frame's stock, design M1) under the body, front to back, in the
+    cabinet frame: Z -40..0, Y 0..depth, at X xs[0] and xs[1] + 45 - 40, two M8 holes each (est.). The 20 in. body must
+    stay under the rack variant's floor-plate cross members (machine Z 650), so its feet are 40 mm, not 80."""
+    out = []
+    for i, x0 in enumerate(xs):
+        xa = x0 if i == 0 else x0 + 45.0 - a
+        tb = box(xa, xa + a, 0, depth, -a, 0).cut(box(xa + t, xa + a - t, -1, depth + 1, -a + t, -t))
+        tb = cut_all(tb, [cyl((xa + a / 2, y, -t - 1), (0, 0, 1), 4.5, t + 2) for y in (40.0, depth - 40.0)])
+        out.append(tb)
     return compound(*out), {}
 
 
@@ -874,6 +888,12 @@ _reg(_b("cab_feet", "Electrical cabinet feet, 2 x UPN 80 channel", "made (EN 102
         "Made: two UPN 80 channels under the body, front to back, webs outboard; bolted to the body's bottom with two M8 "
         "each through sealed holes (est.). The main session's request: body bottom at machine Z 172 on 80 mm feet.",
         color="#5a5f66", mass=2 * 8.64 * 0.2032, mass_src="UPN 80: 8.64 kg/m (EN 10279)", material="steel"))
+_reg(_b("cab_feet40", "Electrical cabinet feet, 2 x 40 x 40 x 3 steel tube (rack variant)", "made (frame stock)",
+        "40 x 40 x 3 x 203", "M", [], build_tube_feet, dict(a=40, t=3, length=203.2),
+        "Made: the frame's 40 x 40 x 3 tube (design M1), two lengths under the 20 in. body in the rack variant, so the "
+        "body (machine Z 132-640) stays under the floor-plate cross members at Z 650 (issue 521 retry).",
+        color="#5a5f66", mass=2 * 3.45 * 0.2032, mass_src="40 x 40 x 3 tube: 3.45 kg/m (est., EN 10219 table)",
+        material="steel"))
 _reg(_b("disc_22013006", "Main disconnect, Socomec SIRCO M 22013006 (UL 98, 60 A, 3 P)", "Socomec (AutomationDirect)",
         "22013006 + 14070515 shaft", "A", ["sirco", "sirco_dwg", "sirco_cat", "shaft"], build_sirco,
         dict(W=78.8, H=142.7, D=64.0, to_coupling=75.0, mount="2 x M5, 131.4 apart"),
@@ -988,7 +1008,9 @@ def panel_layout(h_in=24, reserve_controls=True):
     zp = s["panel_z"][1]
     px0, py0, pw, ph = s["panel"]
     items, info = [], dict(rows={}, reserved=[], clear=[])
-    yA = H - 44.6 - 62.0                       # row A: the G9SE's top 44.6 under the body's top (inside the collar)
+    # row A: the G9SE's top 44.6 + 17 under the body's top; the 17 mm keep the first breaker off the top-left back-panel
+    # stud's nut (stud at x 60.3, y H - 60.3 - ...; nut dia. 18.9), which it overlapped by 1,160 mm3 (issue 521 retry)
+    yA = H - 44.6 - 62.0 - 17.0
     d1 = (yA - 62.0 - 23.0 - 32.0, yA - 62.0 - 23.0)
     yB = d1[0] - 25.0 - 45.0                   # row B: the P7SA's top 25 under D1
     d2 = (yB - 45.0 - 21.0 - 32.0, yB - 45.0 - 21.0)
@@ -1033,12 +1055,12 @@ def panel_layout(h_in=24, reserve_controls=True):
     stud_top = max(y for _, y in s["studs"])
     yc_disc = min(stud_top - 9.45 - 142.7 / 2 - 3.0, H - 44.6 - 25.0 - 142.7 / 2)
     spacer = 0.0
-    if h_in != 24:      # 20 in.: lift the switch off the top stud nuts on a 10 mm spacer plate (est.), as high as the
-        spacer = 10.0   # top wall leaves room for the line wiring (6 mm under the collar's inner edge)
-        yc_disc = H - 44.6 - 6.0 - 142.7 / 2
+    if h_in != 24:      # 20 in.: the switch on a 10 mm spacer plate (est.) with its top 1.2 mm under the top-right
+        spacer = 10.0   # stud's nut (the higher spot the first attempt used overlapped the nut by 2,700 mm3)
+        yc_disc = stud_top - 9.45 - 1.2 - 142.7 / 2
     shp, ports = build_sirco(shaft_to=s["door"][5] - 22.5 - zp - spacer)
     if spacer:
-        shp = compound(shp, box(-45, 45, -75, 75, -spacer, 0))
+        shp = compound(shp, box(-45, 45, -71.35, 71.35, -spacer, 0))
     s2, p2 = place(shp, ports, (xc_disc, yc_disc, zp + spacer))
     items.append(("Q0", "Q0 main disconnect, Socomec 22013006 (60 A UL 98)", s2, p2, PARTS["disc_22013006"]))
     info["disconnect"] = dict(axis_x=xc_disc, axis_y=yc_disc, spacer=spacer)
@@ -1051,9 +1073,9 @@ def panel_layout(h_in=24, reserve_controls=True):
     info["clear"].append(("NDR-240 air", (481.0, 554.0, y_ndr - 46.35 - 20.0, ndr_top + 40.0)))
     # terminal rail T (vertical) under the NDR's 20 mm bottom clearance, x center 520
     yT1 = y_ndr - 46.35 - 22.0
-    yT0 = 45.0
+    yT0 = 72.0          # above the bottom-right stud's nut (x 549.3, y 60.3, dia. 18.9), which the PE terminals hit
     items.append(_rail("rail_T", yT0, yT1, 520.0, zp, vertical=True))
-    nT = int((yT1 - yT0 - 2 * 9.0 - 2 * 7.0 - 1.5 - 2.0) // 5.0)
+    nT = max(0, int((yT1 - yT0 - 2 * 9.0 - 2 * 7.0 - 1.5 - 2.0) // 5.0))
     seq = [("ES_T1", "End bracket", "dn_eb35")] + [(f"PE{k + 1}", f"PE terminal PE{k + 1}", "dn_g10") for k in range(2)]
     seq += [(f"XT{k + 1}", f"Terminal XT{k + 1} (power and field)", "dn_t12") for k in range(nT)]
     seq += [("XT_end", "Terminal end cover XT", "dn_end"), ("ES_T2", "End bracket", "dn_eb35")]
@@ -1090,15 +1112,18 @@ def panel_layout(h_in=24, reserve_controls=True):
     else:
         # 20 in. / rack variant: a second terminal row along the bottom instead of the reserved block
         yb = py0 + 30.0
-        items.append(_rail("rail_X", xL, xR, yb, zp))
+        x_nut = s["studs"][0][0] + s["nut"][0] / 2 + 2.0     # start right of the bottom-left stud's nut
+        items.append(_rail("rail_X", x_nut, xR, yb, zp))
         seq = [("ES_X1", "End bracket", "dn_eb35", 0.0)] + [(f"XB{k + 1}", f"Terminal XB{k + 1}", "dn_t12", 0.0)
                                                              for k in range(60)]
         seq += [("XB_end", "Terminal end cover XB", "dn_end", 0.0), ("ES_X2", "End bracket", "dn_eb35", 0.0)]
-        out, _ = _din_row(seq, xL + 2.0, yb, zp)
+        out, _ = _din_row(seq, x_nut + 1.0, yb, zp)
         items += out
         info["terminals"]["XB"] = 60
     # door devices: the handle on the disconnect's axis, the PID at the door's upper left
-    info["door"] = dict(handle=(xc_disc, yc_disc), pid=(200.0, H - 180.0))
+    # the PID clear of the door's print pocket (the 20 in. door's pocket spans x 55-259, y 250-415)
+    # (24 in.: its lowest point 0.6 m above the floor with the body at Z 172, IEC 60204-1 10.1; it was 23 mm short)
+    info["door"] = dict(handle=(xc_disc, yc_disc), pid=(200.0, H - 150.0) if h_in == 24 else (330.0, H - 110.0))
     info.update(yA=yA, yB=yB, d1=d1, d2=d2, H=H, D=D)
     return items, info
 
@@ -1125,12 +1150,17 @@ GLANDS = [  # (name, bundle, size, cable OD est. mm, face, (u, v)) on the bottom
 ]
 
 
-def cabinet_assembly(height_in=24, reserve_controls=True, buckboost=True, door_open_deg=0.0):
+def cabinet_assembly(height_in=24, reserve_controls=True, buckboost=True, door_open_deg=0.0, wall_feet=False,
+                     feet="upn80", body_z0=BODY_Z0):
     """The electrical cabinet with everything in it, in the cabinet frame (X right, Y back, Z up; origin at the body's
     front-bottom-left outside corner; door outer face at Y -27.13; channel feet Z -80..0).
 
     height_in=24 (baseline, Saginaw SCE-24H2408LP) or 20 (rack variant, SCE-20H2408LP; use reserve_controls=False).
     buckboost: add the Acme T181051 on the right side wall's outside (X 609.6.. +111).
+    wall_feet: Saginaw's four keyhole wall-mount feet, which reach 31.75 past the body's top and bottom. Off by default:
+    the cabinet stands on its channel feet, and the top feet would hit the frame's floor-plate cross member at Y 260.
+    feet: "upn80" (baseline, two UPN 80 channels) or "tube40" (rack variant, two 40 x 40 tubes).
+    body_z0: the body's bottom in machine Z, for the height notes.
     Returns (items, notes): items [(key, display_name, shape, ports, Bought)]; notes a list of strings."""
     t0 = time.time()
     s = sag_spec(height_in)
@@ -1147,7 +1177,7 @@ def cabinet_assembly(height_in=24, reserve_controls=True, buckboost=True, door_o
     eparts, _ = enclosure_parts(height_in, glands=gl, door_cuts=door_cuts)
     enc_b = PARTS["enc_sce24" if height_in == 24 else "enc_sce20"]
     door_keys = ("door",)
-    body = compound(*[v for k, v in eparts.items() if k not in door_keys])
+    body = compound(*[v for k, v in eparts.items() if k not in door_keys and (wall_feet or k != "feet")])
     door = eparts["door"]
     hshp, hports = build_s0_handle()
     hs, hp = place(hshp, hports, (hx, hy, dz1))
@@ -1179,20 +1209,25 @@ def cabinet_assembly(height_in=24, reserve_controls=True, buckboost=True, door_o
     for key, name, shp, ports, b in items:
         s2, p2 = _to_cab(shp, ports, D)
         out.append((key, name if name.startswith("Electrical cabinet") else name, s2, p2, b))
-    fs, fp = build_channel_feet(D)
-    out.append(("feet", "Electrical cabinet feet, 2 x UPN 80 channel (made)", fs, fp, PARTS["cab_feet"]))
+    if feet == "tube40":
+        fs, fp = build_tube_feet(D)
+        out.append(("feet", "Electrical cabinet feet, 2 x 40 x 40 x 3 tube (made)", fs, fp, PARTS["cab_feet40"]))
+    else:
+        fs, fp = build_channel_feet(D)
+        out.append(("feet", "Electrical cabinet feet, 2 x UPN 80 channel (made)", fs, fp, PARTS["cab_feet"]))
     if buckboost:
         bshp, bports = build_buckboost("T181051")
-        # on the right side wall's outside: mounting face on X = W, body toward +X; x centered at Y 100; Z from 200
+        # on the right side wall's outside: mounting face on X = W, body toward +X; centered at Y 100; its bottom at
+        # Z 300, so it clears the HEPA housing's top (machine Z 450) beside the cabinet by 22 mm (issue 521 retry)
         b2, bp2 = place(bshp, bports, (0, 0, 0), rz_deg=90.0)
-        b2, bp2 = place(b2, bp2, (W, 100.0, 180.0))
+        b2, bp2 = place(b2, bp2, (W, 100.0, 300.0))
         out.append(("T1", "Buck-boost transformer, Acme T181051 (0.5 kVA, boost 208 -> 229 V)", b2, bp2,
                     PARTS["bb_t181051"]))
     seen = {}
     for nm in [o[1] for o in out]:
         seen[nm] = seen.get(nm, 0) + 1
     out = [(k, (n if seen[n] == 1 else f"{n} {k}"), sh, pp, b) for k, n, sh, pp, b in out]
-    notes = _notes(height_in, reserve_controls, info, s, out)
+    notes = _notes(height_in, reserve_controls, info, s, out, body_z0)
     notes.append(f"built in {time.time() - t0:.1f} s")
     return out, notes
 
@@ -1212,10 +1247,10 @@ def door_swing(height_in=24):
                      f"{ax[0] - max(r_door, r_lever):.0f} at 90 deg (it needs the lower bay's front doors open)")
 
 
-def _notes(h_in, reserve, info, s, out):
+def _notes(h_in, reserve, info, s, out, body_z0=BODY_Z0):
     H = s["H"]
     n = []
-    dz = BODY_Z0
+    dz = body_z0
     sw = door_swing(h_in)
     n.append(f"door: hinges {sw['hinge_side']}, axis X {sw['axis_X']}, Y {sw['axis_Y']}; swing radius "
              f"{max(sw['radius_door'], sw['radius_handle']):.0f} mm; {sw['note']}")
@@ -1336,7 +1371,8 @@ def main():
     buckboost_sizing()
     for h, res in ((24, True), (20, False)):
         t0 = time.time()
-        items, notes = cabinet_assembly(h, res)
+        kw = {} if h == 24 else dict(buckboost=False, feet="tube40", body_z0=RACK_BODY_Z0)
+        items, notes = cabinet_assembly(h, res, **kw)
         print(f"\ncabinet_assembly(height_in={h}, reserve_controls={res}): {len(items)} items, {time.time() - t0:.1f} s")
         for n in notes:
             print("  -", n)

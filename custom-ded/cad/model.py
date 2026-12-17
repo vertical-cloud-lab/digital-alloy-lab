@@ -773,7 +773,10 @@ def machine_parts(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
     ps = _machine_parts_base(x, y, z, state, with_wall)
     if VARIANT == "rack":
         ps = rack_variant(ps, z, state)
-    return ps
+    # issue 521: the lower bay's real cooling, power and safety parts replace their envelopes (lower_bay/layout.py)
+    sys.path.insert(0, str(HERE)) if str(HERE) not in sys.path else None
+    from lower_bay import layout as LB
+    return LB.swap(ps, sys.modules[__name__], state)
 
 
 def _machine_parts_base(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
