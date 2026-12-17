@@ -1,0 +1,5 @@
+read_id,line,component,kind,url
+R4-E00,FW-NEW208,Acme T111683 at Crescent,vendor,https://www.crescentelectric.com/product/31021/buck-boost-transformer--single-phase-120-x-240--1224v-1kva
+R4-E00b,FW-NEW208,Acme T111683 at Platt,vendor,https://www.platt.com/p/0001318/acme/transformer-1kva-1p-120x240v-12-24-buck-boost/047503084533/acmt111683
+R4-E00c,FW-NEW208,Acme T111683 at Steiner,vendor,https://www.steinerelectric.com/Catalog/Transformers/DistributionDry-Type-Transformers/Buck-Boost-Transformers/Acme-Electric-T111683-Encapsulated-Buck-Boost-Transformer120-240-VAC-Primary12-24-VAC-Secondary1-kVA60-Hz-4221
+R4-E01,X-CONTROLS,ICT TB250B005C at Crescent,vendor,https://www.crescentelectric.com/product/917986/industrial-control-transformer-250-kva-208230460-primary-volts--115-secondary-volts

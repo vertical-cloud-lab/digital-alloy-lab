@@ -51,6 +51,7 @@ RESEARCH = {
     "B": "research/B_motion_controls_heat_gas.csv",
     "C": "research/C_enclosure_safety_powder.csv",
     "D": "research/D_arc_facility.csv",
+    "E": "research/E_circuit_additions.csv",   # this run: what the circuit check adds (circuit.md)
 }
 COLS = ["line", "component", "qty", "maker", "part_number", "vendor", "url", "unit_price_usd", "price_seen_utc",
         "lead_time_or_stock", "alt_maker_part", "alt_url", "alt_price_usd", "used_search_terms", "spec_check", "notes"]
@@ -224,6 +225,9 @@ CUR = {
     "D35": ("pick", 1, "ea", 1, "Facilities' work"),
     "D36": ("pick", 12, "h", None, "a wage, not a billing rate: billed at about $90-150/h (estimate), see the line note"),
     "D37": ("pick", 1, "ea", 3, "quote only; the model's $6,000 expected (estimate) stands"),
+    # ---- E: added by the circuit check (circuit.md)
+    "E00": ("cond", 1, "ea", 1, "on a 208 V circuit, unless a loaded reading holds above the laser's 200 V floor"),
+    "E01": ("option", 1, "ea", None, "only if the cooler stays on 120 V"),
 }
 
 # A long-lead part that only one build step needs holds back that step, not its whole line (sequence.py reads this
@@ -262,6 +266,12 @@ SYNTH = {
 
 # Fields overridden on a research row (a set split into its parts, so the rig read of one part can be matched).
 OVERRIDE = {
+    "B11": dict(notes="The 8 GB + 256 GB US variant is $299.99 in the page's variant list (rig read, today); the "
+                      "16 GB + 512 GB variant at $459.99 shows as unavailable. Alt price is the audit's read"),
+    "B12": dict(vendor="TRC Electronics", url="https://www.trcelectronics.com/View/Mean-Well/NDR-240-24.shtml",
+                unit_price_usd="59.66", alt_maker_part="Mean Well NDR-240-24 at Digi-Key",
+                alt_url="https://www.digikey.com/en/products/result?keywords=NDR-240-24", alt_price_usd="55.50",
+                notes="Digi-Key blocks the rig, so the pick is TRC's page, read live; Digi-Key's $55.50 is the audit's read"),
     "B13": dict(part_number="SCE-24H2408LP (24 x 24 x 8 in., NEMA 12/4, carbon steel)", unit_price_usd="472.00",
                 component="Electrical enclosure, wall mount (subpanel on the next row)"),
 }
@@ -339,10 +349,41 @@ def amounts(s):
     return out
 
 
-def rig_basis(row, reads):
+VARIANT_PRICE = re.compile(r":\s*\$?([\d,]+\.\d{2})(?:\s*\(unavailable\))?$")
+# Rig reads accepted by hand after looking at the page (a product page whose price the parser took from the text):
+MANUAL_RIG = {
+    "D19": "R3-D19",   # Linde Direct, AMP4604530 AMPCO-TRODE 46 .045 in., 30 lb: '$ 1,290.93', 'In Stock for Delivery'
+}
+
+
+def variant_prices(r):
+    """Prices of the variants a Shopify or WooCommerce page lists (rig_read.py's `extra` column), available ones."""
+    try:
+        extra = json.loads(r.get("extra") or "{}")
+    except ValueError:
+        return []
+    out = []
+    for v in extra.get("variants", []) if isinstance(extra, dict) else []:
+        text = v if isinstance(v, str) else json.dumps(v)
+        if "unavailable" in text:
+            continue
+        m = VARIANT_PRICE.search(text.strip())
+        if m:
+            out.append(money(m.group(1)))
+    return [x for x in out if x]
+
+
+def rig_basis(row, reads, key=None):
     """Return (basis, unit_price, read_utc, read_id, rig_seen, note) for one research row."""
     research_price = money(row.get("unit_price_usd"))
     cands = reads.get(norm_url(row.get("url")), [])
+    if key in MANUAL_RIG:
+        for r in cands:
+            if r["read_id"] == MANUAL_RIG[key]:
+                vals = amounts(r.get("price"))
+                note = (f"rig read shows ${vals[0]:,.2f}" + (f"; research read ${research_price:,.2f}" if research_price else "")
+                        + "; accepted after checking the page")
+                return ("rig-new", vals[0], r["read_utc"], r["read_id"], r.get("price", "")[:80], note)
     ok = [r for r in cands if r["status"].startswith("ok")]
     blocked = [r for r in cands if r["status"].startswith("blocked")]
     best = None
@@ -350,6 +391,8 @@ def rig_basis(row, reads):
         vals = amounts(r.get("price"))
         if research_price and any(abs(v - research_price) <= max(0.015 * research_price, 0.01) for v in vals):
             return ("rig", research_price, r["read_utc"], r["read_id"], r.get("price", "")[:80], "")
+        if research_price and any(abs(v - research_price) <= 0.01 for v in variant_prices(r)):
+            return ("rig", research_price, r["read_utc"], r["read_id"], "variant list", "price matched in the page's variant list")
         if best is None:
             best = (r, vals)
     if best:
@@ -394,7 +437,7 @@ def build_rows(research, reads):
         if key not in CUR:
             raise SystemExit(f"research row {key} ({r['line']}: {r['component'][:60]}) has no entry in CUR")
         role, qty, unit, lead, why = CUR[key]
-        basis, price, read_utc, read_id, rig_seen, rnote = rig_basis(r, reads)
+        basis, price, read_utc, read_id, rig_seen, rnote = rig_basis(r, reads, key)
         if basis is None:
             basis = fallback_basis(r)
             read_utc = r.get("price_seen_utc", "")

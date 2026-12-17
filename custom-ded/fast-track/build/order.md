@@ -25,14 +25,14 @@ Freight, import duty and sales tax are not included unless a row says so.
 | C-RAD | Closed-loop torch cooler with air radiator (no compressor) | $600 ($449-$1,000) | $1,000 |  |  | $1,000 | 1 | 1.0 | 2 / 0 / 0 / 0 |
 | S-LASER | Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, came | $11,000 ($6,500-$15,000) | $13,000 |  |  | $13,000 | 2 | 4.0 | 25 / 9 / 0 / 0 |
 | P-HEAT400 | 400 C heater plate (cartridge heaters, steel plate, PID, insulation) | $1,500 ($400-$2,000) | $651 |  |  | $651 | 2 | 1.0 | 3 / 3 / 1 / 0 |
-| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | $2,000 |  |  | $2,000 | 1 | 1.0 | 6 / 3 / 1 / 0 |
-| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | $5,000 | $791 |  | $5,500 | 1 | 8.0 | 10 / 1 / 0 / 0 |
+| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | $2,000 |  |  | $2,000 | 1 | 1.0 | 8 / 2 / 0 / 0 |
+| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | $5,000 | $791 |  | $5,500 | 1 | 8.0 | 11 / 0 / 0 / 0 |
 | X-CONS-POWDER | Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu- | $1,500 ($800-$3,000) | $1,000 |  |  | $1,000 | 2 | 6.0 | 1 / 2 / 1 / 2 |
 | X-POWDER | Powder handling set (powder-fed only): PAPR, grounding and bonding, se | $6,500 ($3,500-$24,500) | $4,000 | $4,000 |  | $8,500 | 2 | 2.0 | 7 / 1 / 2 / 0 |
-| FW-NEW208 | New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockabl | $4,000 ($2,000-$8,000) | $517 |  | 12 h, $1,000-$2,000 | $2,000 | 8 | 1.0 | 4 / 2 / 0 / 0 |
+| FW-NEW208 | New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockabl | $4,000 ($2,000-$8,000) | $517 | $315 | 12 h, $1,000-$2,000 | $2,500 | 8 | 1.0 | 5 / 2 / 0 / 0 |
 | FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the buildi | $6,000 ($3,000-$12,000) | $870 |  | 12 h, $1,000-$2,000 | $2,500 | 4 | 1.0 | 3 / 2 / 0 / 0 |
 | AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL  | $6,000 ($2,500-$20,000) | $0 |  |  | $6,000 (model) | 3 | 3.0 | 0 / 0 / 0 / 0 |
-| **Total** | | **$63,500** | **$47,500** | **$6,000** | | **$62,000** | | | |
+| **Total** | | **$63,500** | **$47,500** | **$6,000** | | **$62,500** | | | |
 <!-- END lines-goal3 -->
 
 ## Goal 3: the parts
@@ -166,8 +166,8 @@ Freight, import duty and sales tax are not included unless a row says so.
 |---|---|---|---|---|---|---|
 | LinuxCNC Ethernet step/dir + I/O card: 5 step/dir, isolated 0-10 V output, 32 is | 1  | Mesa Electronics 7I76EU | $219.00 | rig, 12-17 04:41 | 1 wk: 51 in stock | [Mesa Electronics (store.mesanet.com)](http://store.mesanet.com/index.php?route=product/product&product_id=399&search=7I76E) |
 | Isolated analog outputs for feeder speeds and MFC set points (in place of PWM-to | 1  | Mesa Electronics 7I83 (remote isolated 6-channel +/-10 V analog output card, 13-bit, sm | $119.00 | rig, 12-17 04:42 | 1 wk: Availability: 60 | [Mesa Electronics store](http://store.mesanet.com/index.php?route=product/product&product_id=122&search=7I83) |
-| Mini PC for LinuxCNC (x86, N100 class) | 1  | GMKtec NucBox G3 (Intel N100), 8 GB RAM + 256 GB SSD, US | $299.99 | study, 12-17 00:16 | 1 wk: available (audit read) | [GMKtec store](https://www.gmktec.com/products/nucbox-g3-most-cost-effective-mini-pc-with-intel-n100-processor) |
-| 24 VDC 240 W DIN-rail supply (I/O, solenoids, relays, brake) | 1  | Mean Well NDR-240-24 | $55.50 | runner, 12-17 04:13 | 1 wk: stock quantity not shown on the search page | [Digi-Key](https://www.digikey.com/en/products/result?keywords=NDR-240-24) |
+| Mini PC for LinuxCNC (x86, N100 class) | 1  | GMKtec NucBox G3 (Intel N100), 8 GB RAM + 256 GB SSD, US | $299.99 | rig, 12-17 04:42 | 1 wk: available (audit read) | [GMKtec store](https://www.gmktec.com/products/nucbox-g3-most-cost-effective-mini-pc-with-intel-n100-processor) |
+| 24 VDC 240 W DIN-rail supply (I/O, solenoids, relays, brake) | 1  | Mean Well NDR-240-24 | $59.66 | rig, 12-17 04:43 | 1 wk: stock quantity not shown on the search page | [TRC Electronics](https://www.trcelectronics.com/View/Mean-Well/NDR-240-24.shtml) |
 | Electrical enclosure, wall mount (subpanel on the next row) | 1  | Saginaw Control & Engineering  SCE-24H2408LP (24 x 24 x 8 in., NEMA 12/4, carbon steel) | $472.00 | rig, 12-17 04:43 | 1 wk: enclosure 5 available; subpanel 156 available | [AutomationDirect](https://www.automationdirect.com/pn/SCE-24H2408LP) |
 | Subpanel for the 24 x 24 in. enclosure (21 x 21 in.) | 1  | Saginaw Control & Engineering SCE-24P24 | $91.00 | rig, 12-17 04:50 | 1 wk: 156 available | [AutomationDirect](https://www.automationdirect.com/pn/SCE-24P24) |
 | DIN terminal blocks, feed-through, 24-12 AWG | 1 box | AutomationDirect (DINnector) DN-T12-A (gray, box of 100) | $75.00 | rig, 12-17 04:43 | 1 wk: 227 available | [AutomationDirect](https://www.automationdirect.com/pn/DN-T12-A) |
@@ -183,7 +183,7 @@ Freight, import duty and sales tax are not included unless a row says so.
 | Two-stage argon cylinder regulator, CGA 580, for purge up to 100-200 L/min | 1  | Victor (ESAB) GT350-60-580, part 0781-4264 (2-60 psig delivery) | $474.10 | rig, 12-17 04:47 | 1 wk: available (store flag, audit) | [Cyberweld](https://store.cyberweld.com/products/victor-gt350-two-stage-inert-gas-regulator-cga-580-0781-4263) |
 | Purge rotameter, 40-400 SCFH air scale | 1  | Dwyer RMC-104 (10 in. scale, 40-400 SCFH air, 1/2 in. FNPT, 100 psi) | $180.54 | rig, 12-17 04:47 | 2 wk: 1 to 2 weeks | [Global Test Supply](https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air) |
 | Carrier-gas mass flow controller, 0-10 L/min, argon | 2  | Alicat Scientific BC-010L (BASIS 2.0 controller, 10 SLPM full scale; store variant 'Cont | $405.00 | rig, 12-17 04:47 | 2 wk: no stock or lead text (Add to Cart) | [Alicat store](https://store.alicat.com/products/basis) |
-| Shield/center-gas mass flow controller, 0-50 L/min, argon (30 L/min duty) | 1  | Alicat Scientific BC-050L (BASIS 2.0 controller, 50 SLPM full scale; store variant 'Cont | $461.00 | runner, 12-17 04:23 | 2 wk: no stock or lead text (Add to Cart) | [Alicat store](https://store.alicat.com/products/basis) |
+| Shield/center-gas mass flow controller, 0-50 L/min, argon (30 L/min duty) | 1  | Alicat Scientific BC-050L (BASIS 2.0 controller, 50 SLPM full scale; store variant 'Cont | $461.00 | rig, 12-17 04:47 | 2 wk: no stock or lead text (Add to Cart) | [Alicat store](https://store.alicat.com/products/basis) |
 | Solenoid valve, 24 VDC, NC, 1/4 NPT, higher flow (main argon and purge) | 2  | ASCO (Emerson) 8262H013DC24/DCD (brass, 1/4 NPT, 7/32 in. orifice, Cv 0.73, 2-way NC, | $109.00 | rig, 12-17 04:48 | 1 wk: Item status: Active (no stock or lead text) | [Emerson (ASCO) online store](https://discreteautomation.emerson.com/product/asco-sku-8262h013dc24dcd) |
 | Solenoid valve, 24 VDC, NC, 1/4 NPT (carrier and shield lines) | 2  | ASCO (Emerson) 8262H022DC24/DCD (brass, 1/4 NPT, 1/8 in. orifice, Cv 0.35, 2-way NC,  | $103.00 | rig, 12-17 04:48 | 1 wk: Item status: Active (no stock or lead text) | [Emerson (ASCO) online store](https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd) |
 | Two-cylinder argon header: coupler tee (two CGA 580 inlets to one regulator) | 1  | Western Enterprises 312-T-92 (T-92 manifold coupler tee, brass, Ar/He/N2, CGA 580, no chec | $41.17 | rig, 12-17 04:49 | 1 wk: no stock text (Add button) | [Baker's Gas & Welding](https://bakersgas.com/products/western-312-t-92) |
@@ -201,7 +201,7 @@ Freight, import duty and sales tax are not included unless a row says so.
 | Gas-atomized CuNi 90/10 powder (if chosen over 70/30) | 2 kg | (none found) no US-listed gas-atomized CuNi 90/10 (C70600) powder found | $80.00 | estimate | 6 wk: Metal Powder Works lists C70600 'In development' | [](https://www.metalpowderworks.com/powders) |
 | 316L powder for first light and shakedown | 5 kg | SaiShu Technology (Guangzhou) spherical 316L powder for 3D printing (size cut to confirm: ask 45-150 | $25.00 | study, 12-17 00:16 | 5 wk: min. order 1 kg; lead time not shown | [Made-in-China](https://www.made-in-china.com/products-search/hot-china-products/316L_Powder.html) |
 | Argon, size-300 cylinder fills, welding grade | 10 fill | Airgas Argon Pure, Industrial, 300 cf cylinder (339 cf), item 6 of the Washin | $17.08 | runner, 12-17 04:21 | 1 wk: cylinder rent $2.871375 a month; inside delivery $12.09 per  | [Airgas (Washington State contract price ](https://apps.des.wa.gov/contracting/Airgas_Price.xlsx) |
-| Substrate: 316 stainless plate 1/4 x 12 x 12 in. (cut to 6 x 6 in.) | 2  | Speedy Metals 1/4 in. 316 stainless hot rolled annealed and pickled plate, 12 x 12 i | $135.04 | rig, 12-17 04:14 | 1 wk: not shown | [Speedy Metals](https://www.speedymetals.com/pc-2597-8264-14-316-stainless-steel-hot-r.aspx) |
+| Substrate: 316 stainless plate 1/4 x 12 x 12 in. (cut to 6 x 6 in.) | 2  | Speedy Metals 1/4 in. 316 stainless hot rolled annealed and pickled plate, 12 x 12 i | $135.04 | rig, 12-17 04:59 | 1 wk: not shown | [Speedy Metals](https://www.speedymetals.com/pc-2597-8264-14-316-stainless-steel-hot-r.aspx) |
 | Substrate: C954 aluminum bronze bar 1/2 x 6 x 12 in. | 1  | Speedy Metals 1/2 x 6 in. CA 954 aluminum bronze flat, 12 in. (product 1962) | $430.01 | runner, 12-17 04:22 | 1 wk: not shown | [Speedy Metals](https://www.speedymetals.com/pc-1962-8381-12-x-6-ca-954-aluminum-bronz.aspx) |
 <!-- END parts-X-CONS-POWDER -->
 
@@ -231,6 +231,7 @@ Freight, import duty and sales tax are not included unless a row says so.
 | 8 AWG THHN stranded copper, cut by the foot (two hots + ground, about 50 ft run) | 150 ft | Southwire THHN 8 STR, by the foot (Elliott THHN8RDPCS red; same in black and gre | $0.73 | rig, 12-17 04:51 | 1 wk: 'In-Stock' (60,938 ft across stores) | [Elliott Electric Supply](https://www.elliottelectric.com/P/Item/COP/THHN8RDPCS/) |
 | 3/4 in. EMT, 10 ft sticks, with set-screw fittings | 5 10 ft | (EMT stock) + Bridgeport EMT34 (3/4 in. EMT); fittings Bridgeport 231DC2 set-screw connectors | $10.90 | rig, 12-17 04:51 | 1 wk: 'In Stock' (4,037,630 ft across stores) | [Elliott Electric Supply](https://www.elliottelectric.com/P/Keyword/List/3%2F4%20EMT) |
 | Electrician labor (estimate) with a public wage reference | 12 h | U.S. Bureau of Labor Statistic SOC 47-2111 Electricians, Provo-Orem MSA 39340 (series OEUM00393400000 | $30.35 | runner, 12-17 04:21 |  | [BLS public API](https://api.bls.gov/publicAPI/v1/timeseries/data/OEUM003934000000047211103) |
+| Buck-boost transformer, single phase, 120x240 V primary, 12/24 V secondary, 1 kV (if needed) | 1  | Acme Electric (Hubbell) T111683 | $315.45 | rig, 12-17 05:02 | 1 wk: not read | [Steiner Electric](https://www.steinerelectric.com/Catalog/Transformers/DistributionDry-Type-Transformers/Buck-Boost-Transformers/Acme-Electric-T111683-Encapsulated-Buck-Boost-Transformer120-240-VAC-Primary12-24-VAC-Secondary1-kVA60-Hz-4221) |
 <!-- END parts-FW-NEW208 -->
 
 ### FW-EXHAUST: the exhaust tie-in (Facilities' work)
@@ -250,17 +251,17 @@ Freight, import duty and sales tax are not included unless a row says so.
 | Line | Item | Model, expected (low-high) | Parts picked | If needed | Labor | Line total | Model lead, wk | Longest part lead, wk | Prices: rig / runner / study / estimate |
 |---|---|---|---|---|---|---|---|---|---|
 | M-LINKIT | Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + contr | $2,500 ($1,500-$5,000) | $2,500 |  |  | $2,500 | 3 | 4.0 | 3 / 1 / 1 / 2 |
-| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | $2,000 |  |  | $2,000 | 1 | 1.0 | 6 / 3 / 1 / 0 |
-| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | $5,000 | $791 |  | $5,500 | 1 | 8.0 | 10 / 1 / 0 / 0 |
-| FW-NEW208 | New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockabl | $4,000 ($2,000-$8,000) | $517 |  | 12 h, $1,000-$2,000 | $2,000 | 8 | 1.0 | 4 / 2 / 0 / 0 |
+| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | $2,000 |  |  | $2,000 | 1 | 1.0 | 8 / 2 / 0 / 0 |
+| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | $5,000 | $791 |  | $5,500 | 1 | 8.0 | 11 / 0 / 0 / 0 |
+| FW-NEW208 | New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockabl | $4,000 ($2,000-$8,000) | $517 | $315 | 12 h, $1,000-$2,000 | $2,500 | 8 | 1.0 | 5 / 2 / 0 / 0 |
 | FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the buildi | $6,000 ($3,000-$12,000) | $870 |  | 12 h, $1,000-$2,000 | $2,500 | 4 | 1.0 | 3 / 2 / 0 / 0 |
 | AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL  | $6,000 ($2,500-$20,000) | $0 |  |  | $6,000 (model) | 3 | 3.0 | 0 / 0 / 0 / 0 |
 | H-MIGP | Pulsed MIG, 200-250 A class, single-phase 208/240 V | $4,500 ($1,500-$5,000) | $4,500 |  |  | $4,500 | 1 | 1.0 | 1 / 0 / 0 / 0 |
 | D-MIG | Machine MIG torch, straight neck, with its mount (pulsed MIG) | $700 ($300-$1,500) | $1,000 |  |  | $1,000 | 1 | 4.0 | 1 / 0 / 0 / 1 |
 | E-BOOTH | Welding-curtain booth + fume arm with HEPA + local shielding (arc only | $5,500 ($3,000-$12,500) | $2,500 |  |  | $2,500 | 2 | 1.0 | 3 / 0 / 0 / 0 |
 | S-ARC | Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut | $5,000 ($3,000-$7,000) | $1,500 | $134 |  | $1,500 | 2 | 7.0 | 5 / 1 / 2 / 0 |
-| X-CONS-WIRE | Consumables to the first wall, wire routes (Cu-alloy wire spools, argo | $800 ($300-$1,500) | $1,500 |  |  | $1,500 | 1 | 2.0 | 1 / 2 / 1 / 0 |
-| **Total** | | **$37,000** | **$21,500** | **$925** | | **$31,500** | | | |
+| X-CONS-WIRE | Consumables to the first wall, wire routes (Cu-alloy wire spools, argo | $800 ($300-$1,500) | $1,500 |  |  | $1,500 | 1 | 2.0 | 2 / 1 / 1 / 0 |
+| **Total** | | **$37,000** | **$22,000** | **$1,000** | | **$32,000** | | | |
 <!-- END lines-goal1 -->
 
 ### H-MIGP: pulsed MIG
@@ -282,7 +283,7 @@ Freight, import duty and sales tax are not included unless a row says so.
 <!-- BEGIN parts-E-BOOTH -->
 | Part | Qty | Maker and part number | Unit price | Basis, read (UTC) | Lead | Vendor |
 |---|---|---|---|---|---|---|
-| Welding screen 6 x 6 ft, frame plus flame-resistant 14 mil vinyl (three sides of | 3  | Black Stallion (Revco) 64-5186 (Saf-Vu orange vinyl screen, QuickFrame 3/4 in. steel tube) | $158.10 | rig-new, 12-17 04:54 | 1 wk: available (store flag) | [Cyberweld](https://store.cyberweld.com/products/black-stallion-welding-screen-6x6-orange-vinyl-64-5186) |
+| Welding screen 6 x 6 ft, frame plus flame-resistant 14 mil vinyl (three sides of | 3  | Black Stallion (Revco) 64-5186 (Saf-Vu orange vinyl screen, QuickFrame 3/4 in. steel tube) | $142.20 | rig, 12-17 04:54 | 1 wk: available (store flag) | [Cyberweld](https://store.cyberweld.com/products/black-stallion-welding-screen-6x6-orange-vinyl-64-5186) |
 | HEPA fume extractor with flexible arm (source capture) | 1  | Ace Industries 73-201-HEPA | $1,978.00 | rig, 12-17 04:54 | 1 wk: available (store flag) | [Cyberweld](https://store.cyberweld.com/products/ace-welding-fume-extractor-73-201-hepa) |
 | Local argon shielding: clip-on trailing shield | 1  | CK Worldwide TS300 (Clip-On Trailing Shield, medium) | $197.48 | rig, 12-17 04:54 | 1 wk: available (store flag) | [Weld-Ready](https://weld-ready.com/products/ck-worldwide-clip-on-trailing-shield) |
 <!-- END parts-E-BOOTH -->
@@ -293,7 +294,7 @@ Freight, import duty and sales tax are not included unless a row says so.
 |---|---|---|---|---|---|---|
 | Auto-darkening welding helmet, shade 8-13 | 2  | Miller Electric 296765 (Digital Elite ClearLight 4x, black) | $343.15 | rig, 12-17 04:54 | 1 wk: available (store flag) | [Cyberweld](https://store.cyberweld.com/products/miller-black-digital-elite-clearlight-4x-welding-helmet-296765) |
 | FR welding jacket, leather sleeves | 2  | Lincoln Electric K3106 (Traditional split leather-sleeved jacket; K3106-M/-L/-XL/-2XL/- | $79.10 | rig, 12-17 04:55 | 1 wk: available, all sizes (store flag) | [Cyberweld](https://store.cyberweld.com/products/lincoln-traditional-split-leather-sleeved-welding-jacket-k3106) |
-| MIG welding gloves | 2 pair | Lincoln Electric K3806 (DynaMIG HD; K3806-M/-L/-XL; 2XL $34.99) | $34.99 | rig-new, 12-17 04:55 | 1 wk: available (store flag) | [Cyberweld](https://store.cyberweld.com/products/lincoln-dynamig-hd-professional-mig-welding-gloves-k3806) |
+| MIG welding gloves | 2 pair | Lincoln Electric K3806 (DynaMIG HD; K3806-M/-L/-XL; 2XL $34.99) | $31.85 | rig, 12-17 04:55 | 1 wk: available (store flag) | [Cyberweld](https://store.cyberweld.com/products/lincoln-dynamig-hd-professional-mig-welding-gloves-k3806) |
 | Arc interlock: door switch (tongue type, 2 NC + 1 NO) | 2  | Omron D4NS-2CF | $96.91 | study, 12-16 21:33 | 1 wk: in stock (at that read) | [Digi-Key](https://www.digikey.com/en/products/result?keywords=D4NS-2CF) |
 | Arc interlock: dual-channel safety relay | 1  | Omron G9SE-201 | $275.29 | study, 12-16 21:29 | 1 wk: 215 in stock (at that read) | [Digi-Key](https://www.digikey.com/en/products/result?keywords=G9SE-201) |
 | CNC trigger relay (closes the torch trigger loop) | 1  | Omron G2RV-SR500 DC24 (slim relay with socket, SPDT 6 A, 24 VDC coil) | $29.07 | runner, 12-17 04:21 | 1 wk: stock not shown on the results page | [Digi-Key](https://www.digikey.com/en/products/result?keywords=G2RV-SR500%20DC24) |
@@ -305,7 +306,7 @@ Freight, import duty and sales tax are not included unless a row says so.
 <!-- BEGIN parts-X-CONS-WIRE -->
 | Part | Qty | Maker and part number | Unit price | Basis, read (UTC) | Lead | Vendor |
 |---|---|---|---|---|---|---|
-| ERCuNiAl (nickel-aluminum bronze) MIG wire, .045 in. | 1 30 lb | AMPCO METAL AMPCO-TRODE 46, 71046045 (.045 in. x 30 lb 12 in. spool, AWS A5.7 ERCu | $1,046.70 | runner (search snippet), 12-17 04:17 | 2 wk: 'Ships in 14 days' (search snippet); page showed a Cloudflar | [Linde Direct](https://www.lindedirect.com/store/product-detail/ampco-trode-ercunial-(46)-wire-0.045-amp4604530/unbamp4604530) |
+| ERCuNiAl (nickel-aluminum bronze) MIG wire, .045 in. | 1 30 lb | AMPCO METAL AMPCO-TRODE 46, 71046045 (.045 in. x 30 lb 12 in. spool, AWS A5.7 ERCu | $1,290.93 | rig-new, 12-17 04:56 | 2 wk: 'Ships in 14 days' (search snippet); page showed a Cloudflar | [Linde Direct](https://www.lindedirect.com/store/product-detail/ampco-trode-ercunial-(46)-wire-0.045-amp4604530/unbamp4604530) |
 | ERCuNi (70/30 copper-nickel) MIG wire, .035 in. | 1 2 lb | Arcos Industries Arcos 813, S813-X-S2-1B (.035 in. x 2 lb 4 in. spool, ERCuNi); Airgas  | $140.58 | rig-new, 12-17 04:56 | 1 wk: 'Item not available for online purchase'; price and stock ne | [Airgas](https://www.airgas.com/product/Welding-Products/Filler-Metal/MIG-Wire-%28GMAW-%26-SAW%29/MIG-Wire---Nickel-Alloy/p/AH2S813XS2) |
 | Argon, size 300 cylinder fill with rent and delivery | 2 fill | Airgas Argon Pure, Industrial, size 300 (339 cf) | $32.04 | study, 12-16 23:59 | 1 wk: state contract list, price column of 2025-02-26 | [Airgas (Washington State contract price ](https://apps.des.wa.gov/contracting/Airgas_Price.xlsx) |
 | Substrate plates: 1/2 x 6 x 12 in. A-36 steel | 4  | Speedy Metals 1/2 in. x 6 in. A-36 hot-rolled steel flat, 12 in. length (product p-4 | $30.60 | runner, 12-17 04:19 | 1 wk: stock not shown (10.2 lb each) | [Speedy Metals](https://www.speedymetals.com/p-4093-12-x-6-a-36-1020-hot-rolled-steel.aspx) |
@@ -350,6 +351,14 @@ Freight, import duty and sales tax are not included unless a row says so.
 | M-LINKIT | LabX | [New Aerotech ATS100 Series 1 and 2 Axis Linear Stage Systems - With Mo](https://www.labx.com/item/aerotech-ats100-series-1-and-2-axis-linear-stage-systems/LV41016860) | $1,272 | New | 2026-12-17 04:16 | check |
 | M-LINKIT | LabX | [New Aerotech ATS100 Series 1 and 2 Axis Linear Stage Systems - With Mo](https://www.labx.com/item/aerotech-ats100-series-1-and-2-axis-linear-stage-systems/DIS-41276-USTAGEAUTO-0039) | $1,272 | New | 2026-12-17 04:16 | check |
 | M-LINKIT | LabX | [Refurbished Newport VP-25XA high precision motorized linear stage with](https://www.labx.com/item/newport-vp-25xa-high-precision-motorized-linear-stage-with/DIS-86979-4967) | $4,450 | Refurbished | 2026-12-17 04:16 | check |
+| M-LINKIT | LabX | [Refurbished NB BG2005A-100H/A0CK linear actuator $400.00 USD](https://www.labx.com/item/nb-bg2005a-100h-a0ck-linear-actuator/DIS-86979-6104) | $400 | Refurbished | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [Used Precise Automation Linear Actuator PF0X-MA-00000 $795.00 USD](https://www.labx.com/item/precise-automation-linear-actuator-pf0x-ma-00000/DIS-50372-A225627) | $795 | Used | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [Refurbished PI Physik Instruments P239.20 HVPZT High Resolution Piezo ](https://www.labx.com/item/pi-physik-instruments-p239-20-hvpzt-high-resolution-piezo/DIS-86979-921) | inquire | Refurbished | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [New HAYDON KERK HSI Size 34 Single Stack Stepper Motor Linear Actuator](https://www.labx.com/item/haydon-kerk-hsi-size-34-single-stack-stepper-motor-linear/DIS-72103-200907) | $115 | New | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [Used LMI Milton Roy Linear Actuator Pump Model E-751, E-731 $2,750.00 ](https://www.labx.com/item/lmi-milton-roy-linear-actuator-pump-model-e-751-e-731/DIS-72103-250529) | $2,750 | Used | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [Refurbished Vacuum Chamber Bell Jar Lift- Rexroth Bosch CKK 20-145 lin](https://www.labx.com/item/vacuum-chamber-bell-jar-lift-rexroth-bosch-ckk-20-145/DIS-86979-6160) | $4,950 | Refurbished | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [Refurbished Newport 850F DC Actuator, 436 Linear Stage, TGN80 Tilt Opt](https://www.labx.com/item/newport-850f-dc-actuator-436-linear-stage-tgn80-tilt-option/DIS-86979-903) | $925 | Refurbished | 2026-12-17 04:58 | check |
+| M-LINKIT | LabX | [Used SP Industries, Inc. S6BW-1272 Rev. E Linear Stage Actuator Set of](https://www.labx.com/item/sp-industries-inc-s6bw-1272-rev-e-linear-stage-actuator-set/87999-3377604) | $175 | Used | 2026-12-17 04:58 | check |
 | E-DIYBOX | LabX | [Dry glove box Coy dry glove box](https://www.labx.com/item/coy-dry-glove-box/DIS-50372-A203029) | $2,000 | used | 2026-12-16 21:25 | maybe |
 | E-DIYBOX | LabX | [Inert glove box with purifier Innovative Technology PurgeLab 1250](https://www.labx.com/item/innovative-technology-purgelab-1250-glove-bo) | $40,000 | used | 2026-12-16 21:25 | no |
 | E-DIYBOX | LabX | [4-port workstation with purifier, O2 and moisture monitors (2018) Iner](https://www.labx.com/search?sw=glove+box+inert) | $29,500 | refurbished | 2026-12-16 21:27 | fallback |
@@ -396,6 +405,16 @@ Freight, import duty and sales tax are not included unless a row says so.
 | C-RAD | LabX | [Used PolyScience 1155 Recirculating Chiller $250.00 USD](https://www.labx.com/item/polyscience-1155-recirculating-chiller/DIS-50372-A204167) | $250 | Used | 2026-12-17 04:17 | check |
 | C-RAD | LabX | [Used Agilent Technologies Recirculating Chiller $2,000.00 USD](https://www.labx.com/item/agilent-technologies-recirculating-chiller/DIS-50372-A207055) | $2,000 | Used | 2026-12-17 04:17 | check |
 | C-RAD | LabX | [New Across C15-3-2L Circulating Chiller / Cooler Please Inquire](https://www.labx.com/item/across-c15-3-2l-circulating-chiller-cooler/DIS-5087-N1746) | inquire | New | 2026-12-17 04:20 | check |
+| C-RAD | LabX | [Used BUCHI WATER RECIRCULATOR B-169 Please Inquire](https://www.labx.com/item/buchi-water-recirculator-b-169/DIS-37993-8295546) | inquire | Used | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Used Caron CRS-101 Water Recirculator, 11 Gallon Tank, Programmable, U](https://www.labx.com/item/caron-crs-101-water-recirculator-11-gallon-tank/DIS-87999-3338242) | $129 | Used | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Refurbished Thermo Scientific Haake A 10 Chilling Water Bath W/ SC100 ](https://www.labx.com/item/thermo-scientific-haake-a-10-chilling-water-bath-w-sc100/DIS-225824-ITEM-61153) | inquire | Refurbished | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Not Specified Thermo Scientific Haake A 10 Chilling Water Bath W/ SC10](https://www.labx.com/item/thermo-scientific-haake-a-10-chilling-water-bath-w-sc100/DIS-225824-ITEM-60189) | inquire |  | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Used Polyscience 3370 Recirculator Please Inquire](https://www.labx.com/item/polyscience-3370-recirculator/DIS-33944-89b58afb9466ddd0c77520b4ba4db1ca) | inquire | Used | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Used Caron Condensate Recirculator Model CRSY102-1 Please Inquire](https://www.labx.com/item/caron-condensate-recirculator-model-crsy102-1/DIS-87816-69918) | inquire | Used | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Refurbished Caron 6540-2 Photostability Chamber with Condensate Recirc](https://www.labx.com/item/caron-6540-2-photostability-chamber-with-condensate/DIS-87816-69149) | inquire | Refurbished | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Used Neslab HX-75 Coolflow Refrigerated Recirculator - Semiconductor C](https://www.labx.com/item/neslab-hx-75-coolflow-refrigerated-recirculator/87999-3320585476) | $375 | Used | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Refurbished Cole Parmer Polystat recirculating chiller -10C to 80C $1,](https://www.labx.com/item/cole-parmer-polystat-recirculating-chiller-10c-to-80c/DIS-86979-3404) | $1,950 | Refurbished | 2026-12-17 04:59 | check |
+| C-RAD | LabX | [Used Rigaku ZSX Primus WD-XRF System w/ Industrial Chiller, PC & Acces](https://www.labx.com/item/rigaku-zsx-primus-wd-xrf-system-w-industrial-chiller-pc/DIS-225824-ITEM-54342) | inquire | Used | 2026-12-17 04:59 | check |
 | C-RAD | GANCXADEBEBI.GE  | [S&A (TEYU) CWFL-1500 water chiller for 1.5 kW fiber laser](https://GANCXADEBEBI.GE/en/classified-ads/Professional-Equipment-15/Industrial-Equipment-121/Laser-water-cooled-system-for-1500W-Fiber-Laser-Machine-GEO1291088) | $1,700 | not stated | 2020-02-03 | check |
 | S-LASER | LabX | [Refurbished Ophir VEGA laser power meter with 2 sensors: L30A-SH-V1 an](https://www.labx.com/item/ophir-vega-laser-power-meter-with-2-sensors-l30a-sh-v1-and/DIS-86979-4164) | $3,450 | Refurbished | 2026-12-17 04:17 | check |
 | S-LASER | LabX | [New Okolab Laser Interlock Lid. Environmental Control Please Inquire](https://www.labx.com/item/okolab-laser-interlock-lid-environmental-control/DIS-226752-OKO-H203-LASERINTERLOCKLID) | inquire | New | 2026-12-17 04:19 | check |
@@ -425,6 +444,20 @@ Freight, import duty and sales tax are not included unless a row says so.
 | P-HEAT400 | LabX | [New Velp AREC 10 Advance Ceramic Hot Plate Stirrer F20510692 $1,742.00](https://www.labx.com/item/velp-arec-10-advance-ceramic-hot-plate-stirrer-f20510692/41276-velp-f20510692) | $1,742 | New | 2026-12-17 04:17 | check |
 | P-HEAT400 | LabX | [New Velp AREC 7 Advance Ceramic Hot Plate Stirrer SC20510682 $1,333.69](https://www.labx.com/item/velp-arec-7-advance-ceramic-hot-plate-stirrer-sc20510682/41276-velp-sc20510682) | $1,334 | New | 2026-12-17 04:17 | check |
 | P-HEAT400 | LabX | [New Velp AREC 7 Advance Ceramic Hot Plate Stirrer SA20510682 $1,274.54](https://www.labx.com/item/velp-arec-7-advance-ceramic-hot-plate-stirrer-sa20510682/41276-velp-sa20510682) | $1,275 | New | 2026-12-17 04:17 | check |
+| P-HEAT400 | LabX | [Used Hot Plate Stirrer Please Inquire](https://www.labx.com/item/hot-plate-stirrer/DIS-87025-260320) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used Thermo Scientific Super-Nuova SP88857190 Hot Plate/Stirring Hot P](https://www.labx.com/item/thermo-scientific-super-nuova-sp88857190-hot-plate-stirring/DIS-86647-29716) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used Hotplate Stirrer, 30x30cm, Analogue, SB302, CB302 12"" x 12"" Hot](https://www.labx.com/item/hotplate-stirrer-30x30cm-analogue-sb302-cb302-12-x-12-hot/DIS-87025-251014) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used ECHOTHERM SINGLE STIRRING POSITION ANALOG STIRRERS, HOT PLATES A](https://www.labx.com/item/echotherm-single-stirring-position-analog-stirrers-hot/DIS-87025-258532) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used ECHOTHERM HP40 AND HS40 FULLY PROGRAMMABLE DIGITAL HOT PLATES AN](https://www.labx.com/item/echotherm-hp40-and-hs40-fully-programmable-digital-hot/DIS-87025-260314) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used ECHOTHERM HP60, HS60, HP61 AND HS61 FULLY PROGRAMMABLE DIGITAL H](https://www.labx.com/item/echotherm-hp60-hs60-hp61-and-hs61-fully-programmable/DIS-87025-258457) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used 5 AND 9 STIRRING POSITION ANALOG STIRRERS AND STIRRING HOT PLATES](https://www.labx.com/item/5-and-9-stirring-position-analog-stirrers-and-stirring-hot/DIS-87025-257475) | inquire | Used | 2026-12-17 04:59 | check |
+| P-HEAT400 | LabX | [Used ECHOTHERMâ¢ HS70 CORROSION-RESISTANT FULLY PROGRAMMABLE DIGITAL ](https://www.labx.com/item/echotherm-hs70-corrosion-resistant-fully-programmable/DIS-87025-257469) | inquire | Used | 2026-12-17 04:59 | check |
+| X-CONTROLS | LabX | [Used VScom TaskRunner NEXCOM NISE 3140 Industrial PC – $499.99 USD](https://www.labx.com/item/vscom-taskrunner-nexcom-nise-3140-industrial-pc/ESS-72774-206753864275) | $500 | Used | 2026-12-17 04:59 | check |
+| X-CONTROLS | LabX | [New Thermo Scientific Omni FTIR CEMS Industrial PC Axi $1,999.99 USD](https://www.labx.com/item/thermo-scientific-omni-ftir-cems-industrial-pc-axi/ESS-72774-202855968435) | $2,000 | New | 2026-12-17 04:59 | check |
+| X-CONTROLS | LabX | [Used ADVANTECH UNO-248G Industrial PC - New, Unused - 1120258434 $980.](https://www.labx.com/item/advantech-uno-248g-industrial-pc-new-unused-1120258434/87999-1120258434) | $980 | Used | 2026-12-17 04:59 | check |
+| X-CONTROLS | LabX | [Used ADVANTECH UNO-248G Industrial PC - New, Unused - 1120258434 $980.](https://www.labx.com/item/advantech-uno-248g-industrial-pc-new-unused-1120258434/79143-1120258434) | $980 | Used | 2026-12-17 04:59 | check |
+| X-CONTROLS | LabX | [Used InoNet Concepion-Cx2 M3701CAW Industrial PC 6–32V $499.99 USD](https://www.labx.com/item/inonet-concepion-cx2-m3701caw-industrial-pc-6-32v/ESS-72774-205799215384) | $500 | Used | 2026-12-17 04:59 | check |
+| X-CONTROLS | LabX | [Used InoNet Mayflower-ID i3-8100W-02 Industrial PC 10-P $499.99 USD](https://www.labx.com/item/inonet-mayflower-id-i3-8100w-02-industrial-pc-10-p/ESS-72774-206631769921) | $500 | Used | 2026-12-17 04:59 | check |
 | X-GAS | LabX | [Refurbished Illinois 830/410 Oxygen Monitor $4,900.00 USD](https://www.labx.com/item/illinois-830-410-oxygen-monitor/DIS-86979-1765) | $4,900 | Refurbished | 2026-12-17 04:17 | check |
 | X-GAS | LabX | [Refurbished Mbraun Combi-Analyzer Oxygen monitor $2,450.00 USD](https://www.labx.com/item/mbraun-combi-analyzer-oxygen-monitor/DIS-86979-2502) | $2,450 | Refurbished | 2026-12-17 04:17 | check |
 | X-GAS | LabX | [Used RESEARCH INSTRUMENTS OXYGEN MONITOR 648 Please Inquire](https://www.labx.com/item/research-instruments-oxygen-monitor-648/DIS-37993-8286822) | inquire | Used | 2026-12-17 04:17 | check |
@@ -473,7 +506,27 @@ Freight, import duty and sales tax are not included unless a row says so.
 | X-POWDER | LabX | [Used 3M Air-Mate HEPA Respirator (PAPR) Unit with Head Cover and Back ](https://www.labx.com/item/3m-air-mate-hepa-respirator-papr-unit-with-head-cover-and/DIS-33944-321b8c39239432b2bd1f0fd2636c2992) | inquire | Used | 2026-12-17 04:21 | check |
 | X-POWDER | LabX | [Used 3M Versaflo TR-600 PAPR Kit with Battery and M-Series Helmet, No ](https://www.labx.com/item/3m-versaflo-tr-600-papr-kit-with-battery-and-m-series/DIS-50372-A214058) | $500 | Used | 2026-12-17 04:21 | check |
 | X-POWDER | LabX | [Used Bullard EVA20TIC PAPRs Complete Respiratory System $1,250.00 USD](https://www.labx.com/item/bullard-eva20tic-paprs-complete-respiratory-system/DIS-248984-3f70b3b83958e80a52cc9a1e1bdf3cce) | $1,250 | Used | 2026-12-17 04:21 | check |
+| X-POWDER | LabX | [Used ULINE Flammable Storage Cabinet Please Inquire](https://www.labx.com/item/uline-flammable-storage-cabinet/DIS-84613-38009) | inquire | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Flammable Storage Cabinet Please Inquire](https://www.labx.com/item/flammable-storage-cabinet/DIS-85958-2693) | inquire | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Securall Flammable Storage Cabinet $250.00 USD](https://www.labx.com/item/securall-flammable-storage-cabinet/DIS-50372-A203716) | $250 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Securall Flammable Storage Cabinet $500.00 USD](https://www.labx.com/item/securall-flammable-storage-cabinet/DIS-101429-1096467) | $500 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Capsacorp Flammable Storage Cabinet $500.00 USD](https://www.labx.com/item/capsacorp-flammable-storage-cabinet/DIS-50372-417439) | $500 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Capsacorp Flammable Storage Cabinet $500.00 USD](https://www.labx.com/item/capsacorp-flammable-storage-cabinet/DIS-50372-417438) | $500 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used 4' Flammable Storage Cabinet(104222) $540.00 USD](https://www.labx.com/item/4-flammable-storage-cabinet-104222/DIS-84552-104222) | $540 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Justrite 25315 Flammable Storage Cabinet $795.00 USD](https://www.labx.com/item/justrite-25315-flammable-storage-cabinet/DIS-88334-BB3374718) | $795 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used ULINE Chemical Waste Flammable Storage Cabinet $500.00 USD](https://www.labx.com/item/uline-chemical-waste-flammable-storage-cabinet/DIS-50372-A221958) | $500 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Justrite Suregrip EX Flammable Storage Cabinet $400.00 USD](https://www.labx.com/item/justrite-suregrip-ex-flammable-storage-cabinet/DIS-248984-f60f44bb91d666a3370d711de419f58c) | $400 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used Kewaunee Scientific G66C352236 Flammable Storage Cabinet 36in $47](https://www.labx.com/item/kewaunee-scientific-g66c352236-flammable-storage-cabinet/DIS-50372-A223454) | $475 | Used | 2026-12-17 04:58 | check |
+| X-POWDER | LabX | [Used SecurAll C360 Flammable Storage Cabinet 60 Gallon $400.00 USD](https://www.labx.com/item/securall-c360-flammable-storage-cabinet-60-gallon/DIS-50372-A208586) | $400 | Used | 2026-12-17 04:58 | check |
 | H-MIGP | LabX | [Used LaserStar 1900 iWeld Industrial Manual Laser Welder €23,000.00 EU](https://www.labx.com/item/laserstar-1900-iweld-industrial-manual-laser-welder/DIS-101429-1057002) | inquire | Used | 2026-12-17 04:57 | check |
+| H-MIGP | LabX | [Used Miller Electric Mfg. Co. SRH-333 Welder $950.00 USD](https://www.labx.com/item/miller-electric-mfg-co-srh-333-welder/DIS-101429-1096514) | $950 | Used | 2026-12-17 04:58 | check |
+| H-MIGP | LabX | [Used Terumo BCT SCDIIB Sterile Tubing Welder $9,750.00 USD](https://www.labx.com/item/terumo-bct-scdiib-sterile-tubing-welder/DIS-49376-e0a7bae6e2c6cf7c8ae22d1a07509417) | $9,750 | Used | 2026-12-17 04:58 | check |
+| H-MIGP | LabX | [Used Terumo BCT SCD 11B Sterile Tubing Welder - NEW IN PCKG. $13,750.0](https://www.labx.com/item/terumo-bct-scd-11b-sterile-tubing-welder-new-in-pckg/DIS-49376-d0786288f2180a1d62bee6eed45a2b11) | $13,750 | Used | 2026-12-17 04:58 | check |
+| H-MIGP | LabX | [Refurbished Sunstone Engineering CD200DP-A and WH2125A parallel gap we](https://www.labx.com/item/sunstone-engineering-cd200dp-a-and-wh2125a-parallel-gap/DIS-86979-4845) | $8,500 | Refurbished | 2026-12-17 04:59 | check |
+| H-MIGP | LabX | [Refurbished Sartorius BioWelder TC Sterile Tubing Welder $6,996.00 USD](https://www.labx.com/item/sartorius-biowelder-tc-sterile-tubing-welder/63231-34549) | $6,996 | Refurbished | 2026-12-17 04:59 | check |
+| H-MIGP | LabX | [Refurbished Terumo TSCD-II Sterile Tube Welder $7,475.00 USD](https://www.labx.com/item/terumo-tscd-ii-sterile-tube-welder/DIS-63231-32892) | $7,475 | Refurbished | 2026-12-17 04:59 | check |
+| H-MIGP | LabX | [Used Sartorius Biowelder TC Sterile Tube Welder $14,000.00 USD](https://www.labx.com/item/sartorius-biowelder-tc-sterile-tube-welder/DIS-248984-a9c82bccd0a1af4da7d59c577ce9113d) | $14,000 | Used | 2026-12-17 04:59 | check |
+| H-MIGP | LabX | [Used Terumo TSCD II Tube Welder Please Inquire](https://www.labx.com/item/terumo-tscd-ii-tube-welder/scp-74380-5808615) | inquire | Used | 2026-12-17 04:59 | check |
 | H-MIGP | eBay / Machinio | Used TIG welder Miller Dynasty 200/210 | $2,650 | used |  | other route |
 | H-MIGP | eBay / Machinio | Used CMT-capable welding power source Fronius TPS/i with CMT | $13,000 | used |  | other route |
 | H-MIGP | CyberWeld | [AC/DC TIG welder package, 120/240 V Miller Syncrowave 212 (907939)](https://store.cyberweld.com/products/miller-syncrowave-212-air-cooled-) | $2,939 | new | 2026-12-16 21:26 | other route |

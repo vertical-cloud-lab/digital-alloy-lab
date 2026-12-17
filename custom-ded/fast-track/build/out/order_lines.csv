@@ -7,16 +7,16 @@ E-DIYBOX,3,"DIY Class 1 steel box with argon flow purge (beam enclosed, window, 
 C-RAD,3,Closed-loop torch cooler with air radiator (no compressor),449,600,1130,1,1142.9,0,0,0,0,0,1142.9,2,1,1,0,0,0,1142.9,0.0,0.0,0.0,1.0
 S-LASER,3,"Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP",6678,10946,15214,2,12763.42,0,0,0,0,0,12763.42,34,25,0,9,0,0,11500.76,1262.66,0.0,0.0,4.0
 P-HEAT400,3,"400 C heater plate (cartridge heaters, steel plate, PID, insulation)",400,1320,2060,2,650.75,0,0,0,0,0,650.75,7,3,0,3,1,0,106.33,204.82,339.6,0.0,1.0
-X-CONTROLS,"1, 3","PC, I/O and wiring between motion, source, feeder and interlocks",500,1200,2500,1,1850.99,0,0,0,0,0,1850.99,10,6,0,3,1,0,1190.0,361.0,299.99,0.0,1.0
-X-GAS,"1, 3","Argon regulators, flowmeters, manifold and hoses",300,700,1500,1,4788.33,791.0,0,0,0,0,5579.33,11,9,1,1,0,0,5118.33,461.0,0.0,0.0,8.0
+X-CONTROLS,"1, 3","PC, I/O and wiring between motion, source, feeder and interlocks",500,1200,2500,1,1855.15,0,0,0,0,0,1855.15,10,8,0,2,0,0,1549.65,305.5,0.0,0.0,1.0
+X-GAS,"1, 3","Argon regulators, flowmeters, manifold and hoses",300,700,1500,1,4788.33,791.0,0,0,0,0,5579.33,11,10,1,0,0,0,5579.33,0.0,0.0,0.0,8.0
 X-CONS-POWDER,3,"Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu-alloy or Cu powder, argon, substrates)",800,1500,3000,2,1235.89,0,0,0,0,0,1235.89,6,1,0,2,1,2,270.08,600.81,125.0,240.0,6.0
 X-POWDER,3,"Powder handling set (powder-fed only): PAPR, grounding and bonding, sealed storage, combustible-dust vacuum and Class D extinguisher if the room's can't be shared",3500,6555,24610,2,4229.72,4038.78,0,0,0,0,8268.5,10,7,0,1,2,0,4298.6,665.0,3304.9,0.0,2.0
-FW-NEW208,"1, 3","New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect",2000,4000,8000,8,516.79,0,12.0,1080,1800,0,1956.79,6,4,0,2,0,0,479.2,37.59,0.0,0.0,1.0
+FW-NEW208,"1, 3","New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect",2000,4000,8000,8,516.79,315.45,12.0,1080,1800,0,2272.24,7,5,0,2,0,0,794.65,37.59,0.0,0.0,1.0
 FW-EXHAUST,"1, 3",Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust,3000,6000,12000,4,870.19,0,12.0,1080,1800,0,2310.19,5,3,0,2,0,0,387.69,482.5,0.0,0.0,1.0
 AP-FIELDEVAL,"1, 3",Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011),2500,6000,20000,3,0.0,0,0,0,0,0,6000.0,1,0,0,0,0,0,0.0,0.0,0.0,0.0,3.0
 H-MIGP,1,"Pulsed MIG, 200-250 A class, single-phase 208/240 V",1649,4391,5134,1,4391.0,0,0,0,0,0,4391.0,1,1,0,0,0,0,4391.0,0.0,0.0,0.0,1.0
 D-MIG,1,"Machine MIG torch, straight neck, with its mount (pulsed MIG)",300,700,1500,1,1210.45,0,0,0,0,0,1210.45,2,1,0,0,0,1,1110.45,0.0,0.0,100.0,4.0
-E-BOOTH,1,Welding-curtain booth + fume arm with HEPA + local shielding (arc only),3220,5700,12600,2,2649.78,0,0,0,0,0,2649.78,3,2,1,0,0,0,2649.78,0.0,0.0,0.0,1.0
-S-ARC,1,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",2834,4884,6934,2,1546.66,134.0,0,0,0,0,1680.66,8,4,1,1,2,0,1182.48,29.07,469.11,0.0,7.0
-X-CONS-WIRE,1,"Consumables to the first wall, wire routes (Cu-alloy wire spools, argon, substrates)",300,800,1500,1,1373.76,0,0,0,0,0,1373.76,4,0,1,2,1,0,140.58,1169.1,64.08,0.0,2.0
+E-BOOTH,1,Welding-curtain booth + fume arm with HEPA + local shielding (arc only),3220,5700,12600,2,2602.08,0,0,0,0,0,2602.08,3,3,0,0,0,0,2602.08,0.0,0.0,0.0,1.0
+S-ARC,1,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",2834,4884,6934,2,1540.38,134.0,0,0,0,0,1674.38,8,5,0,1,2,0,1176.2,29.07,469.11,0.0,7.0
+X-CONS-WIRE,1,"Consumables to the first wall, wire routes (Cu-alloy wire spools, argon, substrates)",300,800,1500,1,1617.99,0,0,0,0,0,1617.99,4,0,2,1,1,0,1431.51,122.4,64.08,0.0,2.0
 FW-ATOMPANEL,route,the atomizer-panel route (circuit.md),,,,,0,0,0,0,0,1726.87,0.0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,
