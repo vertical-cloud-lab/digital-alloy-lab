@@ -22,6 +22,11 @@ a USB hiccup can't starve the galvos mid-vector.
 
   A packet with a bad CRC, a bad length or an unknown type is dropped and counted (`rx_errors` in STATUS); the
   host retries on timeout. Every request gets exactly one reply.
+- **Resends are safe.** The host resends a request whose reply doesn't come, with a new `seq`, so every command must
+  be safe to receive twice:
+  - LIST_DATA rewrites the same records;
+  - a repeated LIST_END or CORR_END, for a list or table already valid with the same count and CRC, gets ACK;
+  - a repeated EXECUTE gets NAK `BUSY`, and the host then checks STATUS for its list running.
 - **Heartbeat:** any valid packet from the host resets the host watchdog (§5). The host sends STATUS at 20 Hz
   whenever the controller is armed.
 
@@ -59,6 +64,7 @@ NAK codes: 1 `BAD_ARG`, 2 `LIST_CRC`, 3 `LIST_INVALID`, 4 `NOT_ARMED`, 5 `BUSY`,
 | `swap_xy`, `flip_x`, `flip_y` | u8 × 3 | 0 | the head's mounting, applied after the correction table |
 | `status_mask` | u32 | 0 | bits of the 20-bit status frame that must be 1 for "head OK"; 0 = not checked (set on the bench) |
 | `gate_active_high` | u8 | 1 | the laser's modulation input polarity |
+| `parity_data_only` | u8 | 0 | 0: even parity over bits 0-18 (the `001` header and the data; sigrok, Tuet, Laseroids, Mesa, OISK); 1: over the 16 data bits only (OPAL, klipper-laser, Luos). Set from the RTC4 capture (§6). Added after the first draft: a controller takes an 11-byte CONFIG (this field 0) or a 12-byte one |
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
 
@@ -84,14 +90,20 @@ Timing rules (the RTC4's, so `scanprog.layer_time` predicts both):
 - a move of length L bits at speed v bits/tick takes `ceil(L / v)` ticks, the last one landing exactly on the end
   point;
 - after a JUMP_ABS, the jump delay; after the last MARK_ABS of a run (the next record is not MARK_ABS), the mark
-  delay; between two MARK_ABS whose directions differ by more than 1°, the polygon delay;
+  delay; at every vertex between two consecutive MARK_ABS, the polygon delay, with the gate on (as the RTC4);
 - the gate goes on `laser_on_delay` after the first MARK_ABS of a run starts moving, and off `laser_off_delay`
   after the last one ends.
+
+The host builds a variable jump delay (the RTC's `set_delay_mode`) as a JUMP_ABS followed by a WAIT, with the
+jump delay in SCANNER_DELAYS set to 0. With sky-writing on, it brackets each run with MOVE_ABS run-in and run-out
+moves along the first and last segments, sets the mark delay to 0, and sets both laser delays to the scanner's lag.
 
 ### 3.1 Field correction
 
 A 65 × 65 grid of `(dx, dy)` corrections in bits, `step_bits` apart (1024 for the 16-bit field), bilinear between
-grid points, applied to every 10 µs point (not only to vector ends, so long vectors come out straight). Made on the
+grid points, applied to every 10 µs point (not only to vector ends, so long vectors come out straight). Point index
+`j × n + i`, with `i` along X and `j` along Y; point `(i, j)` sits at `x = −32768 + i × step_bits`,
+`y = −32768 + j × step_bits`. The corrected position is clamped to −32768..32767. Made on the
 host from a marked grid ([`calibration.md`](calibration.md)) and loaded with CORR_BEGIN, CORR_DATA, CORR_END.
 
 ## 4. STATUS reply
@@ -102,7 +114,7 @@ host from a marked grid ([`calibration.md`](calibration.md)) and loaded with COR
 | `fault` | u16 | 0 none, 1 HOST_TIMEOUT, 2 INTERLOCK, 3 UNDERRUN, 4 WATCHDOG_RESET, 5 HEAD_STATUS, 6 LIST_ERROR, 7 STOPPED |
 | `list` | u8 | the list running (0 none) |
 | `pos` | u32 | records done in the running list |
-| `ticks` | u32 | frames since EXECUTE (list time = 10 µs × ticks) |
+| `ticks` | u32 | frames since EXECUTE, frozen when the list ends (END, STOP or a fault): list time = 10 µs × ticks |
 | `head_status` | u32 | the last 20-bit STATUS frame from the head, raw |
 | `x`, `y` | i16 × 2 | the position commanded in the last frame (before correction) |
 | `frames` | u32 | frames sent since boot (wraps) |
@@ -130,3 +142,5 @@ A latched fault needs RESET_FAULT, then ARM.
 - Which bits of the 20-bit STATUS frame are PowerOK, TempOK and the two PosAcks: watch `head_status` while the head's
   ±15 V supply comes up from 0 and while the head moves; then set `status_mask`.
 - `gate_active_high` and the gate's threshold on the laser's MODULATION INPUT (`../README.md` §5).
+- `parity_data_only` and `offset_binary` together, fastest: capture the RTC4's own frames for a jump to (+1000, 0)
+  with the logic analyzer and compare them bit for bit with the controller's.
