@@ -883,7 +883,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-| Omron G7SA-3A1B + socket | Force-guided relay, 24 VDC, 2 NO + 1 NC (K5: the cooling string into both G9SE channels) (cooling loop W28) | 1 x 1 each | $65.00 | $65.00 |  | B0327 |  |
+| Omron G7SA-3A1B + socket | Force-guided relay, 24 VDC, 3 NO + 1 NC (K6: the cooling string into both G9SE channels) (cooling loop W28) | 1 x 1 each | $65.00 | $65.00 |  | B0327 |  |
 
 ## Simpson Strong-Tie (distributor): $65.00
 

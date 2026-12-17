@@ -461,7 +461,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | wait | ME Orders | 2026-12-17 |  |  | AE 28 V decoupler (phantom power for the sensor's preamp) with its 28 V supply | 1 each | 1 | $75.00 | B0449 |
 | wait | ME Orders | 2026-12-17 |  |  | Pipe coupling, 1/2 NPT female both ends, brass, rated for cylinder pressure (3000 psig), … | 1 each | 1 | $15.00 | B0236 |
 | wait | ME Orders | 2026-12-17 |  |  | Thumb screw, nylon, M4 x 0.7, about 12 mm: presses the AE sensor | 1 each | 3 | $3.00 | B0484 |
-| wait | ME Orders | 2026-12-17 | (Digi-Key) | Omron G7SA-3A1B + socket | Force-guided relay, 24 VDC, 2 NO + 1 NC (K5: the cooling string into both G9SE channels) … | 1 each | 1 | $65.00 | B0327 |
+| wait | ME Orders | 2026-12-17 | (Digi-Key) | Omron G7SA-3A1B + socket | Force-guided relay, 24 VDC, 3 NO + 1 NC (K6: the cooling string into both G9SE channels) … | 1 each | 1 | $65.00 | B0327 |
 | wait | ME Orders | 2026-12-17 | (any) |  | Distilled water, 5 gal (cooling loop W35) | 1 each | 1 | $10.00 | B0301 |
 | wait | ME Orders | 2026-12-17 | (made) |  | Skid base on the tray: HDPE or plywood board with the pump, tank and heat exchanger mount… | 1 each | 1 | $60.00 | B0319 |
 | wait | ME Orders | 2026-12-17 | (not chosen) |  | Globe valve, 1/2 in., brass (caps the building flow at 8 L/min) (cooling loop W14) | 1 each | 1 | $30.00 | B0341 |
