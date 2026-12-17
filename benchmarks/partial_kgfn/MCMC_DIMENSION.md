@@ -14,7 +14,9 @@ conditioned fantasy models at 48 seeds (2026-12-13); and the open questions thos
 nodes, more NUTS draws, and `sample_around_best` at 48 seeds
 ([below](#the-open-questions-on-orc-third-session-2026-12-15)). A fourth session (2026-12-16,
 [issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464)) built pKGFN for
-the lab's LPBF network and ran it against EIFN at equal cost ([open questions](#open-questions)).
+the lab's LPBF network and ran it against EIFN at equal cost, and a follow-up (2026-12-17) brought
+in the runs over the full budget ([recommendation 9](#recommendation), [open
+questions](#open-questions)).
 [`orc/RESULTS.md`](orc/RESULTS.md)
 has the ORC runs in full: every table, the diagnostics, the Slurm jobs and the data. The BoTorch internals
 behind this note, with line citations at `v0.17.2`, are in
@@ -50,7 +52,10 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    cells leaned toward (a) (by up to 1.7 times, no interval excluding 0). On the lab's LPBF
    network, deeper and noisy, it ended 1.6 times higher than (a), an interval excluding 0
    ([C](#c-the-lpbf-network-a-ahead-of-d-and-saas-ahead-of-a-map-gp)). And it saves little:
-   NUTS dominates a run, so (d)'s cheaper acquisitions cut 7-15% of its compute.
+   NUTS dominates a run, so (d)'s cheaper acquisitions cut 7-15% of its compute. pKGFN on the
+   LPBF network is a case where (a)'s acquisition does limit the run. There, (a)'s knowledge
+   gradient made each step about 4 times as long as (d)'s (184 s against 49 s), and (d) ran level
+   with (a) from 4 full evaluations on (issue 464).
 3. **Keep the SAAS prior.** On the 20-input Manu, a MAP GP with the usual priors ended 8 times
    (EIFN) and 16 times (pKGFN) higher than SAAS, and on the LPBF network 4.9 times (EIFN). On these
    problems the regret came mostly from the prior's fit, not from how the draws are carried down
@@ -99,6 +104,19 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
 8. **Greedy batches are fine.** Exact greedy found the best batch in 71 of 72 cases (Wilson et al.
    2018). Where greedy fell short in the loop, its first step had missed a better point: an
    optimizer miss, which better starts address, not a limit of greedy selection.
+9. **On the lab's network, partial evaluations beat full ones at equal cost, most at about two
+   thirds of the budget, but not through staged screening** (issue 464, 48 seeds,
+   [`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)).
+   pKGFN ([`pkgfn_lpbf.py`](pkgfn_lpbf.py)) led EIFN at every budget. Its lead was largest at 16
+   of the 24 full evaluations: 1.9 times lower regret for (a), with p < 0.001 for the refined
+   recommendation and p = 0.001 by C's rule, and 1.7 times for (d). By 24, EIFN had closed part
+   of the gap: (a) was 1.4 times lower on the 25 seeds that finished (refined; interval reaching
+   0) and (d) 1.2 to 1.6 times. Use (d) for it: it matches (a) from 4 full evaluations on at a
+   quarter of the compute, 5 times EIFN's compute per unit of budget against (a)'s 19 times. The
+   gain comes from single tracks and pads on the design powders. 99% of the compositions pKGFN
+   screens stop at CALPHAD, because a $1 screen's one-step knowledge gradient per dollar never
+   pays for a $300 atomization. Screening compositions in stages would need a multi-step or
+   budget-aware rule.
 
 ## Using it
 
@@ -877,37 +895,46 @@ Answered by the third ORC session (2026-12-15; [above](#the-open-questions-on-or
 - **Can `sample_around_best` replace `greedy_batch_local_starts`?** Yes: at 48 seeds it is better
   at q = 1 and 2 and level at q = 4 to 24, at 1.2 to 1.5 times the compute.
 
-Answered (in part) by issue 464's ORC session (2026-12-16;
+Answered by issue 464's ORC sessions (2026-12-16 and 2026-12-17;
 [`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)):
 
-- **Do partial evaluations pay off on the lab's network?** Early on, yes. pKGFN for the LPBF
-  network ([`pkgfn_lpbf.py`](pkgfn_lpbf.py): evaluation groups that return several outputs,
-  downstream candidates built only from jointly observed parent outputs, the atomization cost
-  shared by the three powder measurements, the window in expectation inside the inner maximum)
-  ran against EIFN at equal cost from C's design and fits, 48 seeds. After 2 full evaluations'
-  worth of cost its refined recommendation had 1.7 times lower regret than EIFN's (-0.23 [-0.41,
-  -0.08], p = 0.006), and (d), which got further in the time cap, led both EIFN arms at 16 (1.6 to
-  1.9 times). By C's rule, which recommends only from Sobol points and completed points, EIFN led
-  at 2 and 4, since pKGFN completes almost nothing. But the payoff is not the demo file's staged
-  screening: pKGFN (a) screened 2385 compositions at $1 and atomized none of them, spending three
-  quarters of its budget on single tracks of the design powders (the one-step knowledge gradient
-  per dollar never values a screen's follow-up, so staged screening would need a multi-step or
-  budget-aware rule). A 10 times cheaper atomization
-  ($20) gave more powders (26 instead of 1) and the same regret, so the shared cost does not
-  drive it. The 3 h 10 min arrays reached about 7 of the 24 full evaluations for (a) and 20 for
-  (d); arrays 16444610 and 16443546 carry them to the full budget.
+- **Do partial evaluations pay off on the lab's network?** Yes, at every budget, most at about
+  two thirds of it, and not through staged screening. pKGFN for the LPBF network
+  ([`pkgfn_lpbf.py`](pkgfn_lpbf.py): evaluation groups that return several outputs, downstream
+  candidates built only from jointly observed parent outputs, the atomization cost shared by the
+  three powder measurements, the window in expectation inside the inner maximum) ran against
+  EIFN at equal cost from C's design and fits, 48 seeds, to the full budget of 24 full
+  evaluations. pKGFN (a)'s refined recommendation had 1.7 times lower regret than EIFN's after 2
+  full evaluations' worth of cost (p = 0.006), and its lead was largest at 16: 1.9 times (-0.28
+  [-0.44, -0.13], p < 0.001), and 1.9 times by C's rule (p = 0.001). By C's rule, which
+  recommends only from Sobol points and completed points, EIFN led at 2 and 4, since pKGFN
+  completes almost nothing early. Over the last 8 full evaluations EIFN closed part of the gap.
+  At 24, (a) was 1.4 times lower on the 25 seeds that finished (-0.15 [-0.38, +0.06]). (d) was
+  1.2 times lower refined (-0.09 [-0.24, +0.06]) and 1.6 times by C's rule (-0.20 [-0.35, -0.04],
+  p = 0.02), on 47 seeds. (d) ran level with (a) from 4 on at a quarter of the compute. Over the
+  whole run, 99% of the compositions pKGFN screened stopped at CALPHAD. The 1% it atomized (23 of
+  2829 in (a)'s 25 finished runs; 39 of 4197 for (d)) came mostly after 16 full evaluations, and
+  1 and 7 of them reached a tensile test. The one-step knowledge gradient per dollar rarely values
+  a screen's follow-up, so staged screening would need a multi-step or budget-aware rule. A 10
+  times cheaper atomization ($20) gave more powders early (26 instead of 1) and the same regret,
+  so the shared cost does not drive it.
+- **How far does a pKGFN step's peak memory grow?** With `--chunk 2` and the allocator settings,
+  the full-budget (a) runs peaked at 9.7 to 16.0 GiB (8.9 to 20.4 GiB by Slurm's count), so 32
+  GB was enough; (d) peaked at 4.0 to 10.6 GiB.
 
 Still open:
 
-- **pKGFN on the lab's network over the full budget.** Whether pKGFN (a) keeps its early lead,
-  or (d)'s lead at 16 holds at 24, and whether it ever atomizes a screened composition once single
-  tracks stop paying. Settled by arrays 16444610 ((a), 48 h cap) and 16443546 ((d), 9 h cap),
-  running since 2026-12-16 08:55 and 07:55 UTC; `orc/fetch_pkgfn.sh` and `orc/pkgfn_analyze.py` bring them
-  in. Also open there: how far each step's peak memory grows (about 100 MB a step on ORC, in the
-  knowledge-gradient step, whose batched working set likely grows with the training sets;
-  `--chunk 2` cut it 3.5 times on a runner and 2.3 times on ORC, where all 48 seeds repeat the
-  earlier runs step for step), and whether real CALPHAD results are as little worth per dollar
-  as the demo file's synthetic ones.
+- **The last 8 full evaluations on all 48 (a) seeds.** 23 of the 48 long (a) runs died at about
+  20 h, after 16.5 to 24 full evaluations, when ORC's home reached its file quota. The comparison
+  at 24 covers the 25 that finished, which are the easier seeds for every arm. Settled by their
+  reruns (16494002, started 2026-12-17 22:36 UTC, about 25 to 32 h). `orc/fetch_pkgfn.sh` (with
+  the `RUN_REMOTE` and `DEST` of `orc/RESULTS.md`) and `orc/pkgfn_analyze.py` bring them in.
+- **Staged screening with a less myopic rule, and real CALPHAD data.** Whether a multi-step or
+  budget-aware knowledge gradient atomizes screened compositions and does better, and whether
+  real CALPHAD results are worth as little per dollar as the demo file's synthetic ones.
+- **A higher-fidelity knowledge gradient for pKGFN.** Whether more fantasies and inner points
+  than 8 and 257 change pKGFN's choices or regret (a probe on a few seeds, 16494110-16494112, is
+  in [`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)).
 - **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
   noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
   narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at

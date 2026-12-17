@@ -1,5 +1,16 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-17, issue 464's full budget).** The long arrays took pKGFN to the full budget
+> of 24 full evaluations ([The full budget](#the-full-budget-2026-12-17)). pKGFN (a)'s lead over
+> EIFN holds and is largest at 16 full evaluations: 1.9 times lower regret, both for the refined
+> recommendation (p < 0.001) and by C's rule (p = 0.001). Over the last 8, EIFN closes part of
+> the gap: at 24, pKGFN (a) is 1.4 times lower on the 25 seeds whose runs finished (refined,
+> interval reaching 0), and pKGFN (d) is 1.2 times lower (refined) and 1.6 times by C's rule
+> (p = 0.02). Over the whole run 99% of the compositions pKGFN screened still stopped at CALPHAD,
+> and the 1% it atomized came mostly after 16 full evaluations. 23 of the 48 (a) runs died at
+> about 20 h, after 16.5 to 24 full evaluations, when ORC's home reached its file quota. They
+> count up to their last step, and reruns (16494002) will finish them.
+
 > **Update (2026-12-16, issue 464).** A fourth ORC session built pKGFN for the lab's LPBF network
 > (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum)
 > and ran it against EIFN at equal cost, 48 seeds
@@ -863,14 +874,18 @@ input, knowledge gradient, cost and regret at every step, at `ea77685` (job 1643
 | pKGFN (a), atomization 20 instead of 200 | 16439779 | 871 | 3 h 10 min |
 | EIFN, `sample_around_best` (σ = 0.025), refined recommendation recorded | 16439780 | 1051 | none (24 evaluations) |
 | EIFN, C's runs (default local starts) | the third session's C ([`results_followup/c_lpbf/`](results_followup/c_lpbf/)) | 1051 | none |
-| pKGFN (a), the file's costs, continued | 16444610 | 1051 | 48 h (running) |
-| pKGFN (d), continued | 16443546 | 1051 | 9 h (running) |
+| pKGFN (a), the file's costs, continued | 16444610 (23 seeds rerun as 16494002) | 1051 | 48 h: 25 of 48 finished, 23 died at the file quota |
+| pKGFN (d), continued | 16443546 | 1051 | 9 h: 47 of 48 finished, 1 stopped at 23.7 |
 
 A pKGFN step costs one group (1 for CALPHAD, 100 for single tracks); EIFN spends one full pass
 per evaluation, so the budget, 24 full passes after the design, is 25,224 for pKGFN. That is
 hundreds of steps, each a NUTS refit of the group's nodes and a knowledge gradient over seven
-groups, so the 3 h 10 min arrays measure the first part of the budget and two long arrays carry
-the same runs on (they repeat step for step: 48 of 48 seeds identical over 2474 common steps).
+groups, so the 3 h 10 min arrays measured the first part of the budget and the two long arrays
+carried the same runs to the end. They repeat the 3 h 10 min runs step for step: for each arm,
+47 of 48 seeds log the same group, cost and both regrets at every step both made. In the 48th
+(seed 32 of (a), seed 34 of (d)), one step's refined regret reads 0.0001 in one log and 0.0000
+in the other, and every group, cost and regret by C's rule is the same. The tables below use the
+long arms for (a) and (d).
 
 **Regret against cost.** Geometric-mean regret (×10⁻³) over the 48 seeds after the 16-point design,
 at budgets counted in full evaluations of each run's own cost model (1051; 871 for the
@@ -880,94 +895,125 @@ a blank means fewer than half did. All tables, with intervals, are in
 
 ![Regret against cost on the LPBF network: pKGFN (a), (d) and (a) at atomization 20 against EIFN](figures/pkgfn_lpbf_regret.png)
 
-| arm, refined recommendation | 0 | 2 | 4 | 8 | 12 | 16 | 24 |
-|---|---|---|---|---|---|---|---|
-| pKGFN (a) | 23.8 | 7.7 | 9.0 (45) |  |  |  |  |
-| pKGFN (d) | 32.0 (41) | 13.9 | 9.1 | 6.8 | 5.8 | 5.2 (45) |  |
-| pKGFN (a), atomization 20 | 23.8 | 8.1 | 8.2 (47) |  |  |  |  |
-| EIFN, `sample_around_best` | 23.8 | 13.2 | 12.3 | 9.9 | 8.6 | 8.9 | 5.4 |
+| arm, refined recommendation | 0 | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| pKGFN (a) | 23.8 | 7.7 | 8.2 | 7.5 | 5.5 | 4.7 | 3.7 (43) | 3.2 (25) |
+| pKGFN (d) | 33.3 | 13.9 | 9.1 | 6.9 | 5.8 | 5.4 | 5.5 | 4.5 (47) |
+| pKGFN (a), atomization 20 (3 h 10 min) | 23.8 | 8.1 | 8.2 (47) |  |  |  |  |  |
+| EIFN, `sample_around_best` | 23.8 | 13.2 | 12.3 | 9.9 | 8.6 | 8.9 | 6.6 | 5.4 |
 
-| arm, recommendation by C's rule | 0 | 2 | 4 | 8 | 12 | 16 | 24 |
-|---|---|---|---|---|---|---|---|
-| pKGFN (a) | 24.8 | 15.4 | 15.3 (45) |  |  |  |  |
-| pKGFN (d) | 33.2 (41) | 17.9 | 15.9 | 11.0 | 6.2 | 4.0 (45) |  |
-| pKGFN (a), atomization 20 | 24.8 | 15.8 | 16.2 (47) |  |  |  |  |
-| EIFN, `sample_around_best` | 24.8 | 10.8 | 10.8 | 8.8 | 8.4 | 7.5 | 5.5 |
-| EIFN, C's runs | 24.8 | 9.5 | 8.7 | 6.0 | 5.8 | 6.2 | 4.7 |
+| arm, recommendation by C's rule | 0 | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| pKGFN (a) | 24.8 | 15.4 | 15.2 | 7.8 | 4.7 | 3.9 | 3.7 (43) | 3.3 (25) |
+| pKGFN (d) | 33.2 | 17.9 | 15.9 | 11.0 | 6.2 | 4.3 | 4.5 | 3.7 (47) |
+| pKGFN (a), atomization 20 (3 h 10 min) | 24.8 | 15.8 | 16.2 (47) |  |  |  |  |  |
+| EIFN, `sample_around_best` | 24.8 | 10.8 | 10.8 | 8.8 | 8.4 | 7.5 | 5.4 | 5.5 |
+| EIFN, C's runs | 24.8 | 9.5 | 8.7 | 6.0 | 5.8 | 6.2 | 6.8 | 4.7 |
+
+At 20 and 24 the (a) row covers the runs that got there before the file quota stopped the other
+23 ([The full budget](#the-full-budget-2026-12-17)). The 25 that finished are the easier seeds
+for every arm. On them, at 24, the refined regret is 3.2 for pKGFN (a) and 4.6 for EIFN with
+`sample_around_best`; by C's rule it is 3.3, 5.0 and 4.8 for C's EIFN runs. On the other 23, EIFN
+reached 6.5 (refined) at 24.
 
 Paired differences in log10 regret (negative favors the first arm), [95% interval], p, and the
 seeds each arm did better on:
 
-| first - second | score | at 2 | at 4 | at 12 | at 16 |
-|---|---|---|---|---|---|
-| pKGFN (a) - EIFN `sab` | refined | **-0.23 [-0.41, -0.08]**, p = 0.006, 29/19 | -0.14 [-0.33, +0.03] (45), p = 0.11 | | |
-| pKGFN (a) - EIFN `sab` | C's rule | +0.15 [+0.04, +0.26], p = 0.010, 14/33 | +0.13 [+0.02, +0.24] (45) | | |
-| pKGFN (a) - EIFN, C's runs | C's rule | +0.21 [+0.09, +0.32], p = 0.001 | +0.26 [+0.13, +0.38] (45) | | |
-| pKGFN (d) - EIFN `sab` | refined | +0.02 [-0.13, +0.17] | -0.13 [-0.28, +0.02] | -0.17 [-0.37, -0.01], p = 0.05 | **-0.24 [-0.39, -0.09]** (45), p = 0.004, 28/17 |
-| pKGFN (d) - EIFN `sab` | C's rule | +0.22 [+0.10, +0.33] | +0.17 [+0.06, +0.28] | -0.13 [-0.31, +0.05] | **-0.27 [-0.48, -0.08]** (45), p = 0.009 |
-| pKGFN (d) - EIFN, C's runs | C's rule | +0.28 [+0.17, +0.38] | +0.26 [+0.13, +0.39] | +0.03 [-0.13, +0.19] | -0.20 [-0.38, -0.02] (45), p = 0.03 |
-| pKGFN (a) - pKGFN (d) | refined | -0.26 [-0.42, -0.08], p = 0.006 | -0.02 [-0.16, +0.13] (45) | | |
-| atomization 20 - the file's costs, (a) | refined | +0.02 [-0.09, +0.12], p = 0.68 | -0.03 [-0.12, +0.06] (45) | | |
+| first - second | score | at 2 | at 4 | at 8 | at 12 | at 16 | at 24 |
+|---|---|---|---|---|---|---|---|
+| pKGFN (a) - EIFN `sab` | refined | **-0.23 [-0.41, -0.08]**, p = 0.006, 29/19 | -0.18 [-0.34, -0.02], p = 0.045 | -0.12 [-0.29, +0.05] | -0.19 [-0.32, -0.07], p = 0.004 | **-0.28 [-0.44, -0.13]**, p < 0.001, 31/17 | -0.15 [-0.38, +0.06] (25), p = 0.21, 16/9 |
+| pKGFN (a) - EIFN `sab` | C's rule | +0.15 [+0.04, +0.26], p = 0.010, 14/34 | +0.15 [+0.04, +0.25] | -0.06 [-0.21, +0.09] | -0.25 [-0.42, -0.08], p = 0.004 | **-0.28 [-0.44, -0.12]**, p = 0.001, 33/15 | -0.17 [-0.36, +0.01] (25), p = 0.10 |
+| pKGFN (a) - EIFN, C's runs | C's rule | +0.21 [+0.09, +0.32], p = 0.001 | +0.24 [+0.12, +0.37] | +0.11 [-0.07, +0.29] | -0.09 [-0.26, +0.06] | -0.20 [-0.37, -0.04], p = 0.02 | -0.16 [-0.42, +0.12] (25) |
+| pKGFN (d) - EIFN `sab` | refined | +0.02 [-0.13, +0.17] | -0.13 [-0.28, +0.02] | -0.16 [-0.37, +0.04] | -0.17 [-0.37, -0.01], p = 0.05 | **-0.22 [-0.37, -0.07]**, p = 0.008, 29/19 | -0.09 [-0.24, +0.06] (47), p = 0.23 |
+| pKGFN (d) - EIFN `sab` | C's rule | +0.22 [+0.10, +0.33] | +0.17 [+0.06, +0.28] | +0.09 [-0.05, +0.23] | -0.13 [-0.31, +0.05] | **-0.24 [-0.44, -0.06]**, p = 0.02 | **-0.20 [-0.35, -0.04]** (47), p = 0.02, 31/16 |
+| pKGFN (d) - EIFN, C's runs | C's rule | +0.28 [+0.17, +0.38] | +0.26 [+0.13, +0.39] | +0.26 [+0.11, +0.41] | +0.03 [-0.13, +0.19] | -0.16 [-0.33, +0.01], p = 0.08 | -0.11 [-0.30, +0.09] (47) |
+| pKGFN (a) - pKGFN (d) | refined | -0.26 [-0.42, -0.08], p = 0.006 | -0.04 [-0.19, +0.10] | +0.04 [-0.14, +0.23] | -0.02 [-0.16, +0.14] | -0.06 [-0.23, +0.10] | -0.02 [-0.31, +0.28] (25) |
+| atomization 20 - the file's costs, (a) | refined | +0.02 [-0.09, +0.12], p = 0.68 | -0.03 [-0.12, +0.06] (45) | | | | |
 
-1. **Partial evaluations pay off early.** After 2 full evaluations' worth of cost, pKGFN (a)'s
-   refined recommendation has 1.7 times lower regret than EIFN's (p = 0.006); at 4 the lead is
-   smaller and its interval reaches 0. Scored by C's rule, which recommends only from a fixed
-   1024-point Sobol set and the *completely* evaluated points, EIFN leads instead: pKGFN completes
-   almost no new points (a median of 0 new tensile tests in its runs), so its gains show only in a
-   recommendation free to move off those points. The refined score is the fair one here.
-2. **Further out, pKGFN (d) leads both EIFN arms.** (d)'s steps take half the time of (a)'s
-   (a median 39 s against 69 s), so in the same 3 h 10 min it spent a median of 20 full
-   evaluations' worth (258 steps; at least 15 in every run) where (a) spent 6.6 (117 steps; 2.9 to
-   9.4). At 16 it is ahead of EIFN with
-   `sample_around_best` on both scores (1.7 and 1.9 times lower regret) and of C's EIFN runs by C's
-   rule (1.6 times), on the 45 seeds that got there. It starts behind (a): its median draw makes a
-   worse initial recommendation (32 against 24 ×10⁻³) and it trails (a) at 2 (-0.26), as (d) trailed
-   (a) for EIFN in C. Whether (a) does better still over the full budget is what the long arrays
-   are for.
+1. **The lead holds and is largest at 16 full evaluations; EIFN closes part of it by 24.** pKGFN
+   (a)'s refined recommendation is ahead of EIFN with `sample_around_best` at every budget: 1.7
+   times lower regret at 2 (p = 0.006), 1.5 at 4 (p = 0.045), 1.3 at 8 (interval reaching 0), 1.6
+   at 12 (p = 0.004) and 1.9 at 16 (-0.28 [-0.44, -0.13], p < 0.001, better on 31 of 48 seeds).
+   C's rule recommends only from a fixed 1024-point Sobol set and the *completely* evaluated
+   points. By that rule pKGFN trails at 2 and 4, since it completes almost no points early (a
+   median of 0 new tensile tests in the first 3 h 10 min). It leads from 12 on: 1.9 times at 16
+   (p = 0.001), and 1.6 times ahead of C's EIFN runs at 16 (p = 0.02). The refined score is the
+   fair one for a method that completes few points. Over the last 8 full evaluations EIFN gains
+   more: its refined regret falls from 8.9 to 5.4 ×10⁻³ while pKGFN (a)'s goes from 4.7 to 3.2. On
+   the 25 seeds where (a) finished, the refined lead shrinks from 2.4 times at 16 (-0.38) to 1.4
+   times at 24 (-0.15 [-0.38, +0.06], p = 0.21). By C's rule it goes from 1.7 to 1.5 times (-0.17
+   [-0.36, +0.01], p = 0.10).
+2. **pKGFN (d) runs level with (a) after a slow start.** (d)'s median draw makes a worse initial
+   recommendation (33 against 24 ×10⁻³), it trails (a) at 2 (-0.26 in (a)'s favor, p = 0.006), as
+   (d) trailed (a) for EIFN in C, and it is level with (a) from 4 on (-0.06 to +0.04). Against EIFN
+   it leads at 16 on both scores (1.7 times; p = 0.008 refined, p = 0.02 by C's rule). At 24, on 47
+   seeds, its refined lead is 1.2 times with an interval reaching 0 (-0.09 [-0.24, +0.06]). By
+   C's rule it is 1.6 times (-0.20 [-0.35, -0.04], p = 0.02), the one interval at the full budget
+   that excludes 0. Against C's EIFN runs, by C's rule, (d) is 1.4 times lower at 16 (p = 0.08)
+   and 1.3 times at 24 (interval reaching 0). Its steps take a quarter of (a)'s time (below), so
+   it is the cheaper way to the same regret.
 3. **The shared atomization cost does not drive it.** At $20 instead of $200 a composition, pKGFN
-   (a) atomizes more (26 powders over the 48 runs instead of 1) and ends level with the file's
-   costs (+0.02 [-0.09, +0.12] at 2; -0.03 at 4).
+   (a) atomizes more in its first 3 h 10 min (26 powders over the 48 runs instead of 1) and ends
+   level with the file's costs (+0.02 [-0.09, +0.12] at 2; -0.03 at 4).
+4. **Partial evaluations pay off most in the middle of the budget.** pKGFN's regret falls
+   fastest early, while it spends on single tracks and pads, and flattens after about 16 full
+   evaluations. On the 25 seeds where (a) finished, its refined regret is 3.5, 3.6 and 3.2 ×10⁻³
+   at 16, 20 and 24, while EIFN keeps improving to the end, one complete lineage at a time. So
+   the gain is largest for a campaign that stops at about two thirds of this budget.
 
 **Where pKGFN spends its budget, and how often it stops at CALPHAD.** Share of each run's spend
-and evaluations per run (means over the 48 runs; [`results_pkgfn/tables.md`](results_pkgfn/tables.md)
-has medians and the continuation counts):
+and evaluations per run, over the whole run (means over the 48 runs; the 23 died (a) runs count
+up to their last step) and, for (a), over its first 3 h 10 min.
+[`results_pkgfn/tables.md`](results_pkgfn/tables.md) has medians, the continuation counts and
+the atomization-20 arm.
 
 ![Where pKGFN spends its budget, by evaluation group](figures/pkgfn_lpbf_spend.png)
 
-| group | (a): spend | (a): evaluations | (d): spend | (d): evaluations | (a), atomization 20: spend | evaluations |
+| group | (a), whole run: spend | evaluations | (d), whole run: spend | evaluations | (a), first 3 h 10 min: spend | evaluations |
 |---|---|---|---|---|---|---|
-| calphad | 0.8% | 49.7 | 0.3% | 70.9 | 0.8% | 47.6 |
-| powder | 0.1% | 0.0 | 0.8% | 0.6 | 1.0% | 0.5 |
-| energy (single tracks) | 76.7% | 51.8 | 70.6% | 145.3 | 77.4% | 50.7 |
-| scan | 12.7% | 8.8 | 11.4% | 24.0 | 12.2% | 8.2 |
-| thermal | 1.8% | 2.4 | 1.7% | 7.6 | 1.7% | 2.3 |
-| density | 5.1% | 1.8 | 6.4% | 7.1 | 4.4% | 1.6 |
-| mech (tensile) | 2.9% | 0.8 | 8.7% | 6.5 | 2.6% | 0.7 |
+| calphad | 0.5% | 121.6 | 0.3% | 87.4 | 0.8% | 49.7 |
+| powder | 1.6% | 1.2 | 1.1% | 0.9 | 0.1% | 0.0 |
+| energy (single tracks) | 62.5% | 148.4 | 68.8% | 173.9 | 76.7% | 51.8 |
+| scan | 13.8% | 33.1 | 12.1% | 30.6 | 12.7% | 8.8 |
+| thermal | 2.2% | 10.6 | 1.7% | 8.7 | 1.8% | 2.4 |
+| density | 8.2% | 10.0 | 6.5% | 8.2 | 5.1% | 1.8 |
+| mech (tensile) | 11.2% | 9.1 | 9.4% | 7.9 | 2.9% | 0.8 |
 
-pKGFN screens a composition at almost every other step and never follows it up: **every one of
-the 2385 compositions pKGFN (a) screened stopped at CALPHAD** (its one new powder was of a design
-composition). With atomization at $20, 1748 of the 1754 screened compositions whose fate is known
-stopped there (6 were atomized); for (d), 2998 of 3016. Three quarters of the money goes to
-single tracks on the 16 design powders, then pads (scan), and a few density cubes and tensile
-tests. So partial evaluation pays off here through the process side of the network (energy and
-scan, which decide the window), not through the staged screening of compositions that
-`bofn_expanded_demo.py` assumes.
+pKGFN screens a composition at about every third step and almost never follows it up. Over the
+whole run, **99% of the screened compositions stopped at CALPHAD**. In the 25 (a) runs with
+results files that is 2806 of 2829 new compositions; adding the 5 log-read runs that atomized
+nothing, 3448 of the 3471 whose fate is known; for (d), 4158 of 4197. The few it atomized came
+late. In (a)'s 25 runs, 23 new compositions were atomized in 15 runs (at most 3 in a run), the
+first of them after a median of 17.6 full evaluations (the earliest after 4.1). Of those 23, 4
+went no further than the powder, 9 reached single tracks, 6 pads, 1 thermal monitoring, 2 a
+density cube and 1 a tensile test: one complete lineage from a new composition in 25 runs. (d)
+atomized 39 new compositions in 25 of its 48 runs, and 7 of them reached a tensile test. In the
+first 3 h 10 min, every one of the 2385 compositions (a) screened stopped at CALPHAD (its one new
+powder was of a design composition); with atomization at $20, 1748 of the 1754 whose fate is
+known did. Most of the money goes to single tracks on the 16 design powders (63% over the whole
+run, 77% early), then pads. Late in the run more goes to density cubes and tensile tests (19% of
+the whole run against 8% early), which complete lineages. So partial evaluation pays off here
+through the process side of the network (energy and scan, which decide the window), not through
+the staged screening of compositions that `bofn_expanded_demo.py` assumes.
 
-The knowledge gradient by group says why (median over the steps of the runs with a results file,
-per unit cost; [`results_pkgfn/tables.md`](results_pkgfn/tables.md) has the rest):
+The knowledge gradient by group says why. The table gives medians over the steps of the runs
+with a results file (25 (a) runs, 8369 steps; 48 (d) runs, 15,251 steps), per unit cost, over
+the whole run. [`results_pkgfn/tables.md`](results_pkgfn/tables.md) has the rest and the 3 h
+10 min runs:
 
 | group | (a): KG per unit cost | positive | chosen | (d): KG per unit cost | chosen |
 |---|---|---|---|---|---|
-| calphad | 8.8e-07 | 100% | 41% | 8.4e-08 | 27% |
-| powder | 1.3e-08 | 86% | 0% | 1.2e-09 | 0% |
-| energy | 1.0e-06 | 100% | 45% | 3.6e-07 | 55% |
-| scan | 2.8e-07 | 99% | 8% | 4.0e-08 | 9% |
-| thermal | 1.0e-07 | 99% | 2% | 7.2e-09 | 3% |
-| density | -1.3e-07 | 38% | 2% | -1.1e-10 | 3% |
-| mech | 7.5e-09 | 52% | 1% | 2.9e-09 | 3% |
+| calphad | 1.6e-07 | 100% | 34% | 7.0e-08 | 28% |
+| powder | 7.0e-09 | 87% | 0% | 1.1e-09 | 0% |
+| energy | 2.7e-07 | 99% | 44% | 2.8e-07 | 55% |
+| scan | 8.3e-08 | 99% | 11% | 3.4e-08 | 10% |
+| thermal | 3.6e-08 | 98% | 4% | 4.1e-09 | 3% |
+| density | -7.6e-09 | 44% | 4% | -6.6e-11 | 3% |
+| mech | -9.5e-10 | 49% | 3% | 2.9e-09 | 2% |
 
-A CALPHAD result is worth little (a median knowledge gradient of 9e-07) but costs $1, so per
-dollar it ties single tracks and beats atomization about 70 times over (at $20, 24 times). After
+A CALPHAD result is worth little: its median knowledge gradient is 1.6e-07 over the whole run
+(9e-07 in the first 3 h 10 min). But it costs $1, so per dollar it stays within a factor of 2 of
+single tracks and beats atomization 22 times over (70 times early; 24 times early at $20). After
 a screening the next CALPHAD step is again worth more per dollar than atomizing what was just
 screened, so the composition side never gets past CALPHAD; the screens cost under 1% of the
 budget. This is the one-step ratio rule's myopia: a screened composition pays off only through
@@ -1001,34 +1047,72 @@ chunk 8 (16442796). The killed
 runs' logs carry every step's group, cost and both regrets, so the analysis reads them from
 there; option (a)'s step 0 is EIFN's, identical on all 39 runs with a results file.
 
-**Still running: the full budget.** From 08:55 UTC, array 16444610 runs the same 48 (a) seeds
-with those allocator settings, `--chunk 2`, 32 GB and a 48 h cap (about 425 steps for the median
-seed; if each step keeps slowing as in the 3 h 10 min runs, 40 s at the start and 95 s by step
-100, that is about 22 h for the median seed and 33 h for the 90th percentile), and from 07:55
-UTC 16443546 runs the 48 (d) seeds with 16 GB and a 9 h cap (about 325 steps; about 5 h for the
-median seed, 8 h for the slowest).
-The first long try of (a) (16440246, 10 GB, cancelled at 07:12) repeated the 3 h 10 min runs
-step for step (48 of 48 seeds identical over the 2474 steps both had made); the second
-(16442796, 16 GB) was cancelled at 07:55 near step 40, when its peaks were on course for 16 GB
-near step 160, and the third (16443545, 64 GB) at 08:16 for the chunk-2 run. The fourth
-(16443986, chunk 2, 24 h cap) was cancelled at 08:55, since about half its seeds would have
-reached the cap short of the budget at that pace. Its peaks grew about 25 MB a step (1.28 GB at
-step 34). At 08:49 UTC it and the (d) array still repeated the 3 h 10 min runs: the chunk-2 (a)
-array on 48 of 48 seeds over the 1381 steps both had made, and (d) on 48 of 48 over 4990 (group,
-cost and both regrets, as logged). Fetch and analyze them with
+Over the full budget, a pKGFN (a) step took a median of 184 s. The knowledge gradient's cost grows
+with the groups' training sets: a median of 29 s over a run's first 20 steps and 327 s over its
+last 20, with NUTS at 37 s by then. The 25 (a) runs that finished took 13.0 to 19.7 h (median 17.5
+h). That is about 2400 s of compute per full evaluation's worth of budget, 19 times EIFN's 128 s.
+(d) took 2.8 to 8.6 h (median 4.7 h), 630 s per full evaluation, 5 times EIFN's. With `--chunk 2`
+and the allocator settings, the (a) runs peaked at 9.7 to 16.0 GiB (median 13.1) by their own
+count, and at 8.9 to 20.4 GiB by Slurm's with the died runs included, under their 32 GB. (d)
+peaked at 4.0 to 10.6 GiB of its 16 GB.
+
+### The full budget (2026-12-17)
+
+**What ran.** (d) 16443546 (9 h cap, 16 GB) finished all 48 seeds by 16:57 UTC on Dec 16, after
+2 h 47 min to 9 h 01 min; seed 1 stopped at the 9 h cap at 23.7 full evaluations. (a) 16444610
+(`--chunk 2`, the allocator settings, 32 GB, 48 h cap) started at 08:55 UTC on Dec 16. Its first
+25 seeds finished in 13.0 to 19.7 h. The other 23 failed together between 04:48 and 04:59 UTC on
+Dec 17, after 19 h 53 min to 20 h 04 min.
+
+**Why 23 failed: ORC's home file quota.** ORC's home reached its 2,000,000-file quota on Dec 17,
+and from then on it refused every write, even to an existing file. At 22:28 UTC it still had 0
+files free, and rewriting a log failed with `Disk quota exceeded`. The 23 logs last wrote between
+04:37 and 04:44 UTC, at the end of a step, and stop there without an error line. Their Slurm
+outputs, `/usr/bin/time` reports and provenance records were never written. sacct gives
+`FAILED`, exit code 1, and peaks of 8.9 to 20.4 GiB of 32 GB, so memory did not stop them. They
+had reached 16.5 to 24.0 full evaluations (median 21.5). The analysis reads them from their logs
+up to their last step, like the runs killed for memory. So all 48 seeds count at 16, 43 at 20
+and the 25 that finished at 24.
+[`results_pkgfn/died_16444610.json`](results_pkgfn/died_16444610.json) records each of these
+tasks from sacct (UTC start and end, state, exit code, peak memory), with its log's size and
+sha256 and its last step and cost. It was written on the runner, since ORC refused the writes.
+For 11 of these seeds, `pk_lpbf/provenance/step3_pkgfn_a_long_seed{S}.json` is the record of an
+earlier try (16440246, killed for memory), whose log the later tries overwrote.
+
+**The reruns.** A run writes its records (the inputs it chose) only when it ends, and its log
+keeps only each step's group, cost and regrets, so a died run can't pick up where its log stops.
+16494002 reruns the 23 seeds from the start, with the same snapshot (`dca04b5`) and settings, 64
+GB and a 58 h cap. It writes to a folder under `/nobackup`, since home still refused writes. It
+started at 22:36 UTC on Dec 17 and should finish 25 to 32 h later. Each rerun is deterministic,
+so it repeats its died log step for step before going on, which checks it. To bring them in,
+fetch them and rerun the analysis, which puts each finished rerun in place of its seed's log:
 
 ```bash
-RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
-python -m benchmarks.partial_kgfn.orc.pkgfn_analyze   # the long arms replace (a) and (d) in the figures
+RUN_REMOTE='/nobackup/autodelete/usr/$USER/dal_hpc/runs/468-50122072171' \
+  DEST=benchmarks/partial_kgfn/orc/results_pkgfn/followup bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
+python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
 ```
 
-**Caveats.** (1) The budgets past 4 full evaluations are (d)'s alone until the long arrays are
-back, and a comparison at 16 covers the 45 seeds that got there. (2) (d) against EIFN with (a)
+**Fetching without writing on ORC.** `fetch_pkgfn.sh` used to pack and unpack on ORC to check
+every file (`pack.tgz`, `.packx`, `sums.txt`), which a full home refuses. Now a Python filter on
+ORC hashes every member of the tar stream and passes the stream on gzipped, and the runner checks
+each file it unpacks against those hashes: 1376 files from the first session's folder, every
+sha256 matched. Hashing the stream also keeps the check exact for logs that running tasks are
+still writing. `unscrub_logs.py` couldn't rewrite the 3 logs with a scrubbed number on ORC, so it
+ran on the runner's copy, and `MANIFEST.csv` gives ORC's sha256 for those 6 files (3 logs, 3
+provenance records) next to the repo's.
+
+### Issue 464 caveats
+
+**Caveats.** (1) The budget of 24 covers 25 of the 48 (a) seeds, those that finished before the
+file quota (20 covers 43). They are the easier seeds for every arm (EIFN's refined regret at 24
+is 4.6 ×10⁻³ on them and 6.5 on the other 23), and each paired difference compares the same
+seeds. The reruns (16494002) will complete them. (2) (d) against EIFN with (a)
 changes two things at once; in C, EIFN with (d) ended 1.6 times behind EIFN with (a), so the
 method's own effect is if anything larger. (3) The network's node functions are the demo file's
 synthetic ones, and its costs are the file's; whether real CALPHAD results are as uninformative
 per dollar as these is the question for the lab's data. (4) Runs read from logs have regrets to
-four decimals (5 of the 17,054 values they give read 0.0000 and count as 5e-5). (5) The candidate sets
+four decimals (11 of the 32,384 values they give read 0.0000 and count as 5e-5). (5) The candidate sets
 are discrete (16 per group, half local), and pKGFN is the port's: mixture fantasies, plug-in
 means through the network for the inner value, one step at a time (q = 1).
 
