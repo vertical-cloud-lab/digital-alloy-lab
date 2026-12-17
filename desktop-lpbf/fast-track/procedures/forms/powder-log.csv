@@ -1,0 +1,2 @@
+date,time,event,can_id,lot,stream,mass_g,room_total_after_g,build_id,builds_on_lot,first_filled,machine_h_on_lot,time_in_air_min,drying,location,by,procedure,notes
+2026-12-17,,received,C001,(example) AlSi10Mg-L001,virgin,1000,1000,,0,,0,,,powder cabinet,(initials),P-01 6.2,example row: delete when the first real row is added

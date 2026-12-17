@@ -1,0 +1,2 @@
+date,job_id,task,who,level,lid_open,beam_path_touched,chain_touched,lockout_points,notice_sign_posted,lso_told,checks_after,chain_proof_test,result,downtime_log_row,notes
+2026-12-17,(example) SV001,clean the window's top face,(initials),B,yes,no,no,key out,yes,no,pressure decay at +10 mbar,pass,done,,example row: delete when the first real row is added

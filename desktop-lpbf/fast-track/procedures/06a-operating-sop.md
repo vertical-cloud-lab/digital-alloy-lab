@@ -1,0 +1,225 @@
+# P-06a Operating SOP: running a build on FT-1
+
+> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
+> Closes the SOP part of the every-step video's gap at 2:14:14 (beat 6.0011): "Not written yet: the SOP, the service
+> procedure and the training records". This is the SOP posted in the wall holder by the strip doors (parts.csv S11),
+> with its emergency section (§9), as the College of Engineering's lab safety plan asks (*source*: S11's note).
+> **Template:** BYU's metal-AM lab's Class 4 SOP and the LSO's SOP template were to be asked for on day 0
+> (`day0/README.md` §1 and §5); neither is in the repo yet. Until they are, this draft follows PR 266's SOP outline
+> (`desktop-lpbf/safety.md` §12) cut down to FT-1, and NIH's SOP template for 3D printers with metal powders (*source*:
+> NIH Division of Safety, `3d-printing-sop-for-metal-powders.docx`, read 2026-12-17). Move it into BYU's template
+> when that arrives. Reviewers: the LSO (§2, §4, §9.3, questions LSO-O1 to LSO-O4) and EHS (§3, §6, §9, questions
+> EHS-O1 to EHS-O3) in [`questions-ehs-lso.md`](questions-ehs-lso.md).
+
+Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
+*gap* (not settled anywhere yet).
+
+## 1. Scope
+
+- **Covers:** a build on FT-1 in CB 154, on either bed (the Ø40 heated well or the T3 bed), in aluminum alloy powder
+  (AlSi10Mg first), from the day's checks to the box opened after the build.
+- **Doesn't cover:** commissioning (S1, S2, FT-0's rungs and the LSO's Class 1 check follow the commissioning plan,
+  README §3.11, until the LSO accepts the machine); service with the box open ([P-06b](06b-service.md)); the HEPA change
+  ([P-08a](08a-hepa-change.md)); powder work away from the machine (P-07a to P-07h).
+- **Until the LSO's Class 1 check has passed,** every emission is treated as Class 4: the people in the powder
+  enclosure wear the LG1 eyewear (S2) and the NOTICE sign (S10) is posted at the strip doors (*source*:
+  `day0/safety-equipment.md` §1). §4 marks the steps this changes.
+
+## 2. Who may run it
+
+- **Only people on the authorized-user list** posted in S11, trained to level B ([P-06c](06c-training-records.md);
+  which of BYU's laser courses a user of a Class 1 machine needs is question LSO-O3). A level A user may do the powder
+  steps under a level B user.
+- **One person is responsible for each build** from the purge to safe-to-open, named in the attendance log
+  ([P-07i](07i-attendance.md)).
+- **The key** (the key switch in the chain, README §3.7) stays with the person responsible while a build runs, and
+  otherwise in a place the LSO agrees (question LSO-O1).
+
+## 3. Hazards and what controls them
+
+| Hazard | Where it is | What controls it | Source |
+|---|---|---|---|
+| Laser: a 400 W, 1070 nm fiber laser (Class 4) inside the box | the beam path from the collimator to the plate | the closed 304 stainless box; the lid and beam-tube switches through the G9SE-201 safety relay to the laser's two interlock loops; E-stop; key switch; stray-beam thermostats; `ftctl` has no mode that emits with a guard open | README §3.7; `day0/safety-equipment.md` §1 |
+| Combustible metal dust: the powder, and the condensate (fume) it leaves on the walls, the cover slide and the HEPA | the hopper, the bed, the overflow and cup, the box walls, the HEPA | argon in the box while hot; vent only below 60 °C (*estimate*, `config.py` `open_plate_C`); bonded transfers, no compressed air, damp wipes; small inventory | NFPA 660 ch. 22 as README §3.7 cites it; P-07a to P-07h |
+| Argon (asphyxiant) | the cylinders, the panel, the box's exhaust to the building exhaust | the room O₂ monitor (S4), which closes the argon in hardware and stops `ftctl` (ROOM_O2_LOW); cylinders strapped twice | README §3.7a; control README §1.2 |
+| Hot surfaces | the plate and well block at 200 °C; the box walls near them | heaters only under argon; the 240 °C latching limit controller on its own thermocouple; the lid opens only after the plate is under 60 °C (*estimate*) | `config.py`; README §3.5 |
+| Inhaled powder and fines | any open powder: the hopper fill, depowdering, sieving, cleaning | the glovebox where possible; a respirator with P100 filters for open powder, inside BYU's respirator program (whether it is required is EHS's to say, question EHS-P1) | parts.csv S13, S14 |
+| Electrical | the laser's own 208/240 V circuit; 120 V controls; 24 V heaters | a lockable disconnect for the laser; lockout for service ([P-06b](06b-service.md)) | README §3.10; parts.csv S26 |
+| Moving parts | the recoater and the piston | low force; the lid is shut while they move in a build; a safe stop stops both | control README §1.1 |
+| Water near aluminum | the chiller loop through the box | no water on aluminum powder or fines, ever; leaks stop the laser (flow switch) | control README §1.2 (COOLING_FAULT) |
+
+## 4. Before the build
+
+### 4.1 Once a day, before the first build (*source*: the maintenance plan's daily list, `desktop-lpbf/reliability/maintenance-plan.md`)
+
+1. The room O₂ monitor reads about 20.9 % and its self-test passes. If not, no argon: stop and call EHS (§9.2).
+2. The Class D extinguisher (S3) and the spill kit (S19) are in their places; the eyewash (S28, or the room's) is
+   clear.
+3. The chiller or cooling loop is on, at its setpoint and flowing before the laser is switched on.
+4. Count the full argon cylinders against the day's builds (a Ø40 build: 1.6–3.0 m³ while building plus 0.3–0.9 m³
+   for the purge, *model* README §3.4; a T3 build about 15 std m³, *model* README §3.4). Order more before the last
+   spare is on the manifold.
+5. Read the HEPA's pressure drop and the last build's log; act on anything flagged. (*Gap:* FT-1 has no gauge on the
+   HEPA yet, beat 8.0061; until it has one, log "not read".)
+6. **The chain's proof test, with the laser off:** `ftctl`'s `chain_proof_test` asks you to open the E-stop, the key,
+   the lid and the beam tube one at a time; each must drop SAFETY_OK on its own, and the chain re-arms with SAFETY
+   RESET (*source*: `control/ftctl/commission.py`). Any device that doesn't open the chain: stop, tag the machine
+   "Do not use", and tell the person in charge of the machine. No build until it is fixed and the test passes.
+
+### 4.2 Every build
+
+1. **Fit and check the substrate disc** ([P-07d](07d-substrate-disc.md)): bead-blasted, never polished; screws torqued;
+   level.
+2. **Fit a clean cover slide** under the window; scrap one that is pitted or has burned-in spots (maintenance plan,
+   every build).
+3. **Look along the blade's silicone cord**; cut a new one at any nick (maintenance plan).
+4. **Vacuum the gap around the plate** (only with a vacuum listed for Class II Group E, question EHS-P5; otherwise
+   damp wipes) and check the piston runs its full stroke.
+5. **Fill the hopper** with a dried lot ([P-07a](07a-hopper-fill.md)) and empty the overflow and the calibration cup
+   ([P-07c](07c-cup-overflow-refill.md)). If the lot is new, calibrate the dose ([P-07c](07c-cup-overflow-refill.md)
+   §2).
+6. **Check the build file:** the right bed, the right program, the build start for this disc (P-07d), and its argon
+   need against what is on the manifold plus 30 % (maintenance plan).
+7. **Close the lid,** latch it, and check the beam tube is on.
+8. **Before the Class 1 check has passed only:** post the NOTICE sign (S10) at the strip doors, and everyone inside
+   the strip doors puts on LG1 eyewear (S2) before step 9 (*source*: `day0/safety-equipment.md` §1).
+9. **Start the build in `ftctl`.** It purges, heats, homes and then asks you to arm (*source*:
+   `control/ftctl/supervisor.py`):
+   - "Close the lid, turn the key on, press SAFETY RESET";
+   - "Press LASER START".
+   It won't arm with a contact in the chain open, or with the laser's back-reflection alarm standing (issue 451). The
+   operator's screen and commands are still to be written (*gap*); this SOP names `ftctl`'s states, not buttons.
+10. **Sign the attendance log** ([P-07i](07i-attendance.md)) with the build id and the time.
+
+## 5. During the build
+
+- **Attendance** follows [P-07i](07i-attendance.md): in the room for commissioning builds; otherwise in the building,
+  with a look at the machine at least every 30 minutes (*estimate*).
+- **What to watch:** the layer camera's frames (streaks, bumps from curl, bare patches from short feeds), the O₂ trend,
+  the window ring's temperature, the plate and block temperatures, and the argon gauges by eye.
+- **What `ftctl` does on its own** (*source*: control README §1.1–1.2): holds before a layer above 1000 ppm O₂ or a box
+  air above 45 °C; aborts a layer above 1500 ppm (*estimate*); safe-stops on any fault in its list (the chain, the
+  laser, back reflection, cooling, O₂, room O₂, the stages, thermocouples, over-temperature, the window ring, stray
+  beam and others, control README §1.2).
+- **Never open the lid during a build.** The chain cuts the laser, but the plate is at 200 °C and the box is full of
+  argon and fresh condensate. A planned stop to refill the hopper or empty the overflow is not allowed yet
+  ([P-07c](07c-cup-overflow-refill.md) §4).
+- **A camera frame that looks wrong** (a streak across the bed, a part standing proud, a bare patch two layers running):
+  stop the build gracefully (`request_stop`), let it cool and vent (§6), and log why.
+
+## 6. After the build
+
+1. **`ftctl` ends the build itself** (*source*: control README §1.1): EMOFF, heaters off, argon at the hold flow until
+   the plate and block are under 60 °C (COOLDOWN, *estimate*), then argon off and air in slowly through the inlet
+   filter until the percent-range sensor reads at least 19.5 % O₂ (VENT; NIST AMMT's rule, *source*), then SAFE TO
+   OPEN and the beacon. For the first coupon build that is about 47 min of cooling and 19 min of venting (*model*,
+   beat 7.0059).
+2. **Don't open before SAFE TO OPEN.** If you must (a person or a fire, never for the build), see §9.
+3. **Key off and out** once the build is done.
+4. **Open the lid with the PPE for open powder** (respirator, goggles, FR coat, nitrile gloves, [P-07a](07a-hopper-fill.md)
+   §2) and depowder ([P-07e](07e-depowder.md)). Then the powder goes to reuse or waste
+   ([P-07f](07f-powder-reuse.md), [P-07h](07h-fines-waste.md)), the coupons to the saw ([P-07g](07g-coupon-removal.md)),
+   and the disc to its log ([P-07d](07d-substrate-disc.md)).
+5. **Log:** `ftctl`'s build log is kept with the build's files; note the HEPA's pressure drop, the powder used and
+   recovered (powder log), any stop in the downtime log (`desktop-lpbf/reliability/downtime-log.csv`), and close the
+   attendance log entry.
+
+## 7. After a fault or a safe stop
+
+`ftctl`'s safe stop (*source*: control README §1.1): stops the scan, EMOFF, stops both stages where they are, vibrator
+off, heaters off, argon kept flowing unless the room's O₂ is low. The layer in progress is logged incomplete.
+
+1. **Read the fault code and the log** before touching anything. Note the time and the code in the downtime log.
+2. **Keep the lid shut** while the plate is hot. The box is under argon; let it cool.
+3. **To vent after a safe stop** (*gap*: `ftctl` has no command that runs the cool-down and vent after a safe stop; its
+   safe stop ends in STOPPED. Until one is written, an operator does it by hand): when the plate and block read under
+   60 °C, close the argon at the panel, open the slow vent, and wait for the exhaust's percent-range O₂ transmitter
+   (parts.csv G6) to read at least 19.5 %. Then open as in §6.
+4. **Don't re-arm** until the cause is found:
+   - BACK_REFLECTION: inspect the plate and the layer, and the optics with the box open on the guide laser only
+     ([P-06b](06b-service.md)); then reset the laser's errors (*source*: control README §1.2).
+   - INTERLOCK_OPEN or STRAY_BEAM with nobody at the lid: tag the machine "Do not use" and tell the person in charge of
+     the machine and the LSO (question LSO-O2: which stops the LSO wants to hear about).
+   - ROOM_O2_LOW: §9.2.
+   - Any fault you don't understand: stop and ask; don't retry.
+5. **A held or stopped build's parts** are marked, and kept out of fatigue tests unless the mark is machined away
+   (maintenance plan, "If the build is held").
+
+## 8. End of the day
+
+The laser off and keyed off, the key put away (§2); argon closed at the cylinders; the chiller as its own rules say;
+powder and waste in closed, labeled metal containers in their places (*source*: the maintenance plan's daily list);
+the room's powder inventory updated ([P-07f](07f-powder-reuse.md) §4).
+
+## 9. Emergencies (the posted section)
+
+The full plan, with what happens after each, is [P-08c](08c-incident-plan.md). **The posted copy carries the names
+and phone numbers** of the people in charge of the machine, the LSO's office and EHS; this public draft leaves them
+out. Campus emergencies: **911**.
+
+### 9.1 Fire, smoke or a glow in the box
+
+1. Press the E-stop (it drops the laser, the stages and the heaters).
+2. Leave the lid shut. A fire inside the closed box under argon has little oxygen; opening it feeds it (*estimate*;
+   the safe stop keeps the argon flowing unless the room's O₂ is low, control README §1.1).
+3. If anything burns outside the box, or the box glows or smokes: leave, pull the fire alarm, call 911. Tell the fire
+   department there is aluminum powder, argon cylinders and a Class 4 laser.
+4. **Never water, CO₂, a foam or compressed air on a metal fire.** A small fire may be fought only by a person trained
+   on the Class D extinguisher (S3) or by smothering it with the Class D agent or dry sand (S19); otherwise leave.
+5. Report any use of an extinguisher to Risk Management (*source*: `safety.md` §12 item 9).
+
+### 9.2 Room O₂ alarm
+
+1. Leave the room. Don't go back in to shut anything: the monitor has already closed the argon in hardware and
+   `ftctl` has safe-stopped (*source*: control README §1.2).
+2. Keep others out and call EHS. Nobody enters until the O₂ reads at least 20.5 % at the monitor (*source*:
+   `safety.md` §5.2's reset rule).
+3. Re-entry and restart: as EHS says (question EHS-O1: who resets the alarm).
+
+### 9.3 Laser exposure, or a suspected one
+
+1. E-stop, key off.
+2. Get the eyes or the skin seen the same hour by a doctor (an eye doctor for an eye); tell them it was a 1070 nm,
+   400 W fiber laser (*source*: `safety.md` §12 item 9).
+3. Report to the LSO and Risk Management. Don't touch the machine until the LSO says so.
+
+### 9.4 Powder on a person, in the eyes, or breathed in
+
+- Eyes: the eyewash for 15 minutes (S28 is a 15-minute ANSI Z358.1 station, *source*: parts.csv); then medical care.
+- Skin and clothes: brush off away from any ignition source; wash with soap and water; bag the clothes
+  ([P-07b](07b-spill-response.md) §6).
+- Breathed in, with coughing or shortness of breath: fresh air; medical care.
+
+### 9.5 Burns, cuts, electrical shock
+
+- A burn: brush any powder off first, then cool running water (first-aid practice; the posted first-aid text is
+  EHS's to confirm, question EHS-O2); the burn kit (S27); medical care for anything more than a small one.
+- Electrical shock: don't touch the person until the power is off (the laser's disconnect, the machine's plug); 911.
+
+### 9.6 Water leak, power cut
+
+- A chiller leak: the laser stops on its flow switch; E-stop; don't let water reach powder; damp-wipe only after the
+  powder is safe ([P-07b](07b-spill-response.md)).
+- A power cut: the laser, heaters and stages stop. Leave the lid shut, and treat the box as hot and under argon until
+  the power is back and the plate reads under 60 °C; then vent as in §7.3. (*Gap*: FT-1 has no UPS on its controls,
+  beat 8.0084.)
+
+## 10. Records
+
+`ftctl`'s build log; the attendance log ([`forms/attendance-log.csv`](forms/attendance-log.csv)); the powder log
+([`forms/powder-log.csv`](forms/powder-log.csv)); the disc log ([`forms/disc-log.csv`](forms/disc-log.csv)); the
+downtime log (`desktop-lpbf/reliability/downtime-log.csv`); training records ([P-06c](06c-training-records.md)).
+
+## 11. Approval
+
+| | Role | Date |
+|---|---|---|
+| Written by | the lab (this draft) | 2026-12-17 |
+| Reviewed | EHS | |
+| Reviewed | the LSO | |
+| Approved | the PI | |
+
+The signed copy is kept by the lab, not in this public repo. Who signs it, and whether it must move into BYU's
+template first, is the LSO's to say (question LSO-O4). Review the SOP each year, after any change to the machine or the
+powder, and after any incident (*estimate*; NFPA's management of change, [P-08b](08b-dust-hazard-analysis.md);
+whether EHS re-approves each change is question EHS-O3).

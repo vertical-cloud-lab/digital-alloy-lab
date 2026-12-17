@@ -1,0 +1,2 @@
+disc_id,bed,bar_or_source,alloy,date,event,thickness_mm_a,thickness_mm_b,thickness_mm_c,flatness_mm,bow_mm,reuse_count,build_id,build_start_mm,screw_torque,by,procedure,notes
+D01,d40,(example) 6061 bar,AlSi10Mg,2026-12-17,measured,6.00,6.00,6.00,0.01,0.00,0,,,,(initials),P-07d 2,example row: delete when the first real row is added
