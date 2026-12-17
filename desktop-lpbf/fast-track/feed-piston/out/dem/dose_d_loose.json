@@ -1,0 +1,52 @@
+{
+ "case": "d_loose",
+ "feed": "piston",
+ "fill": "loose",
+ "df": 2.0,
+ "geom": "doses",
+ "doses": [
+  {
+   "stage": "s1",
+   "wall_min": 8.79962461789449,
+   "n_atoms": 8605,
+   "nominal_solid_mm2": 0.10107814199355182,
+   "delivered_solid_mm2": 0.1111894767570112,
+   "delivered_mg_per_mm": 0.29798779770879,
+   "pickup": 1.100034830122861,
+   "from_below_lip_solid_mm2": 0.025350150411107886,
+   "left_above_lip_solid_mm2": 0.011701692830146982,
+   "chamber_top_mean_um": -18.46489625676243,
+   "chamber_top_sa_um": 35.27036440207531,
+   "slab_packing": 0.5264486562164158
+  },
+  {
+   "stage": "s2",
+   "wall_min": 7.651003499825795,
+   "n_atoms": 6316,
+   "nominal_solid_mm2": 0.09431387146149252,
+   "delivered_solid_mm2": 0.09992220731451813,
+   "delivered_mg_per_mm": 0.2677915156029086,
+   "pickup": 1.059464591646155,
+   "from_below_lip_solid_mm2": 0.018732756832320865,
+   "left_above_lip_solid_mm2": 0.01312825095998082,
+   "chamber_top_mean_um": -14.581492927935937,
+   "chamber_top_sa_um": 35.24078675591766,
+   "slab_packing": 0.49121808052860694
+  },
+  {
+   "stage": "s3",
+   "wall_min": 6.6574389656384785,
+   "n_atoms": 4256,
+   "nominal_solid_mm2": 0.0937839603589592,
+   "delivered_solid_mm2": 0.09518915310871712,
+   "delivered_mg_per_mm": 0.2551069303313619,
+   "pickup": 1.0149832950579132,
+   "from_below_lip_solid_mm2": 0.018708285574536323,
+   "left_above_lip_solid_mm2": 0.006517865882355605,
+   "chamber_top_mean_um": -25.1852012579901,
+   "chamber_top_sa_um": 31.868545895780784,
+   "slab_packing": 0.48845812686957923
+  }
+ ],
+ "delta_um": 120.0
+}
