@@ -458,25 +458,31 @@ E2792) with the O (§6).
 
 ## 5. Setup audit: which runs show what the machine can do
 
-Sterling expects better yields once the booster setup and plate are right. Every run used the same 40 kHz sonotrode and transducer (the generator is fixed at 40 kHz), so the booster, the plate and the amplitude are what changed. This is what each run used, from the run log
+Sterling expects better yields once the booster setup and plate are right. The stack is the same on every run: from
+the top, an air-cooled piezo transducer, the booster, a titanium connector rod (M10/M8), a tungsten-alloy sonotrode
+and the plate ([training notes, group B](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupB.md), video 5 at 10:28). The generator is fixed at 40 kHz.
+So the booster, the plate and the amplitude are what changed. This is what each run used, from the run log
 ([PR 286](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286)'s `atomizer-runs/runs.csv`), issues
 [159](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159) and
 [219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219), and the training notes. The booster ratio is
 the stack's gain: 1:1.5 amplifies the amplitude at the plate, and 1.5:1 (the same booster turned round) reduces it.
+The on-screen amplitude is the share of the generator's current sent to the transducer, "not a physical value"
+([group C](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupC.md), video at 23:36). The column "At the plate" multiplies it by the booster's gain, relative
+to 1:1 at 100 % (calculation; it takes the transducer's motion as proportional to its current, an estimate).
 
-| Run | Alloy, charge | Plate | Booster | Amplitude | Outcome | Limited by |
-|---|---|---|---|---|---|---|
-| Sep 29–30 (training) | 4047 bar; AlSi10Mg in a cup | CF, then Mo | 1:1.5, 1:1, then 1.5:1 | 80–90 % | Reduced-booster run "not complete": the stream was too fast and dripped off the plate | Training |
-| Oct 2 (`u23y78`) | 4047 powder in a 6063 cup, not weighed | Mo | 1.5:1 | 90 % | Most not atomized | **Setup**: 0.17 bar "definitely too high", plate too far |
-| Oct 6 (`4yghtr`) | 6063, 180 g | small CF | 1:1 | 50 % (not set on purpose) | Little powder | **Setup**: upper sonotrode in the stream's way, ultrasonics started after the sealing rod opened |
-| Oct 8 (`kj0461`) | Al, three rods | CF | 1.5:1 | 92–100 % | Melt froze on the plate tip | **Setup**: the trainer says CF plates don't work on the 1.5:1 booster |
-| Oct 21 | 4047, 169 g | small Mo | 1.5:1 | 100 % | Very little powder | **Setup**: plate placed by eye, slow corrections |
-| Oct 22 (`c3k0n5`) | 4047, 169 g | small Mo | 1.5:1 | 90→100 % | "A lot better", still below target | **Partly**: plate "still a little low", charge below the SOP's 250–300 g. The closest Al run to the recommended setup |
-| Oct 27 (`k7m2q9`) | NAB, 1,080 g | W-coated CF, new | 1:1.5 | 90 % | 91 % of the charge below 250 µm (sieve weights, split between Oct 27 and 28 by estimate) | **Representative** (for bronze) |
-| Oct 28 | NAB, 858 g | W-coated CF, reused | 1:1.5 | 90→100 % | About 3 % usable | **Setup**: coat worn through on reuse |
-| Nov 5 (`n05oun`) | NAB, 952 g | W-coated CF, new | 1:1.5 | 90 % | Good at first, then the generator tripped and the nozzle froze | **Equipment** |
-| Nov 10 (`834try`) | NAB, 816 g | W-coated CF, new | 1:1.5 | 90 % | About 75 % (operator's estimate), unstable | Mostly representative |
-| Nov 13 | NAB, 816 g | W-coated CF, reused and flipped | 1:1.5 | 90 % | Shot, not powder; the collection cup was damaged | **Setup**: reused plate, no cone shields, O₂ read 1,000 then 352 ppm |
+| Run | Alloy, charge | Plate | Booster | Amplitude (on screen) | At the plate | Outcome | Limited by |
+|---|---|---|---|---|---|---|---|
+| Sep 29–30 (training) | 4047 bar; AlSi10Mg in a cup | CF, then Mo | 1:1.5, 1:1, then 1.5:1 | 80–90 % | 120–135 %, 80–90 %, then 53–60 % | Reduced-booster run "not complete": the stream was too fast and dripped off the plate | Training |
+| Oct 2 (`u23y78`) | 4047 powder in a 6063 cup, not weighed | Mo | 1.5:1 | 90 % | 60 % | Most not atomized | **Setup**: 0.17 bar "definitely too high", plate too far |
+| Oct 6 (`4yghtr`) | 6063, 180 g | small CF | 1:1 | 50 % (not set on purpose) | 50 % | Little powder | **Setup**: upper sonotrode in the stream's way, ultrasonics started after the sealing rod opened |
+| Oct 8 (`kj0461`) | Al, three rods | CF | 1.5:1 | 92–100 % | 61–67 % | Melt froze on the plate tip | **Setup**: the trainer says CF plates don't work on the 1.5:1 booster |
+| Oct 21 | 4047, 169 g | small Mo | 1.5:1 | 100 % | 67 % | Very little powder | **Setup**: plate placed by eye, slow corrections |
+| Oct 22 (`c3k0n5`) | 4047, 169 g | small Mo | 1.5:1 | 90→100 % | 60–67 % | "A lot better", still below target | **Partly**: plate "still a little low", charge below the SOP's 250–300 g. The closest Al run to the recommended setup |
+| Oct 27 (`k7m2q9`) | NAB, 1,080 g | W-coated CF, new | 1:1.5 | 90 % | 135 % | 91 % of the charge below 250 µm (sieve weights, split between Oct 27 and 28 by estimate) | **Representative** (for bronze) |
+| Oct 28 | NAB, 858 g | W-coated CF, reused | 1:1.5 | 90→100 % | 135–150 % | About 3 % usable | **Setup**: coat worn through on reuse |
+| Nov 5 (`n05oun`) | NAB, 952 g | W-coated CF, new | 1:1.5 | 90 % | 135 % | Good at first, then the generator tripped and the nozzle froze | **Equipment** |
+| Nov 10 (`834try`) | NAB, 816 g | W-coated CF, new | 1:1.5 | 90 % | 135 % | About 75 % (operator's estimate), unstable | Mostly representative |
+| Nov 13 | NAB, 816 g | W-coated CF, reused and flipped | 1:1.5 | 90 % | 135 % | Shot, not powder; the collection cup was damaged | **Setup**: reused plate, no cone shields, O₂ read 1,000 then 352 ppm |
 
 - **No aluminum run is representative.** All five Al runs were limited by setup. None of their powder was weighed,
   and the three logged charges were 169–180 g, below the SOP's 250–300 g. The Al lots' 2–12 % in range by SEM (README §3) measures these setups, not the
@@ -484,11 +490,19 @@ the stack's gain: 1:1.5 amplifies the amplitude at the plate, and 1.5:1 (the sam
 - **The one representative run is bronze, and it used the coarsest setup.** Oct 27 used the amplifying 1:1.5 booster,
   which the trainer says gives the coarsest powder, on a W-coated carbon-fiber plate. The README's mid estimate
   scales that run's size distribution to Al. It therefore carries the coarse booster with it.
-- **Booster material.** No source records what the boosters are made of. The Dec 4 inventory
+- **The Al runs were already at low amplitude; the bronze runs were not.** On the reducing booster the Al runs had
+  60–67 % of the 1:1 amplitude at the plate. The four bronze runs on the amplifying booster had 135–150 %, more than
+  twice as much. The trainer's rule is "the lower the amplitude we can achieve, the finer the powder"
+  ([group C](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupC.md), video at 31:16). So the mid estimate, scaled from a 135 % bronze run, carries the
+  coarse end of the amplitude range with it. The first try below starts at 60 % and steps down to 53 %.
+- **Booster material.** No note records what the boosters themselves are made of; the training notes name only the
+  titanium connector rod and the tungsten-alloy sonotrode, which never changed. The Dec 4 inventory
   ([PR 327](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/327)) lists one 1:1 and one 1:1.5 booster,
   while the training notes say the 1.5:1 setup is the 1:1.5 booster turned round. If "material" meant the plate,
-  the Al runs used carbon fiber on Oct 6 and 8 and small Mo plates on Oct 2, 21 and 22. Record the booster's
-  material and its gain marking at the restart.
+  the Al runs used carbon fiber on Oct 6 and 8 and small Mo plates on Oct 2, 21 and 22, and the trainer named Ti-6Al-4V
+  plates (they break above about 800 °C) and niobium plates (for melts that attack Mo, but they crack more at high
+  amplitude) as the other choices ([group C](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupC.md), video at 39:48). Record the booster's material and
+  its gain marking at the restart.
 
 **What AMAZEMET's trainer recommended for aluminum** (training SOP and notes, as transcribed):
 - **Booster.** 1.5:1 (reducing) gives the finest powder and makes plates last longest. It "needs a good slow pour".
@@ -643,8 +657,8 @@ arrive in mid-to-late February, about when the bar does. **Decision rules** (est
 ## 7. Literature, and Edison
 
 **Edison.** All seven queries in [`edison/run_edison.py`](edison/run_edison.py) were refused with **HTTP 402 Payment
-Required**, three times on Dec 17: at 08:37, 09:23 and 09:35 UTC (`edison/_refused_2026-12-17_0843.json`,
-`_0923.json` and `_0935.json`). No task was created, so there is nothing to fetch. When the account has credit,
+Required**, four times on Dec 17: at 08:37, 09:23, 09:35 and 10:05 UTC (`edison/_refused_2026-12-17_0837.json`,
+`_0923.json`, `_0935.json` and `_1005.json`). No task was created, so there is nothing to fetch. When the account has credit,
 `python edison/run_edison.py submit`, then `wait` (in the foreground) and `fetch`, will run the same queries:
 recycling in atomization, oxygen per re-melt, chip recycling, induction melting of powder, LPBF Al oxygen limits,
 precedents for re-atomizing off-size powder, and ultrasonic Al setups.
