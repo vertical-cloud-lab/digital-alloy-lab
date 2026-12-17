@@ -1,0 +1,10 @@
+key,load,max_w,volts,source,part_number
+A00,"Laser: JPT YDFLC-800-L-A, 800 W air-cooled",2800,200-240 V single phase,"2.8 kW max, JPT's English page (https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-air-cooled-800-2000w); 200-240 VAC on the store's table (research row A00)",YDFLC-800-L-A
+B18,"Heater: 6 x 250 W cartridges, 240 V (McMaster 35025K357)",1500,"240 V (1,130 W at 208 V)",research row B18; at 208 V a 240 V heater gives (208/240)^2 = 75 % of its power,"35025K357 (1/2 in. x 3-1/2 in., 250 W, 240 V, 63 W/in2, Incoloy sheath, 12 in. leads)"
+B04,Motion: Mean Well LRS-350-48 (3 closed-loop NEMA 23 drives),398,115/230 V by switch,"350 W out / 0.88 efficiency (estimate, as custom-ded/design/out/power-budget.md)",LRS-350-48
+B12,"24 V supply: Mean Well NDR-240-24 (Mesa cards, relays, valves, MFCs, O2 analyzer, pump)",267,90-264 V universal,240 W out / 0.90 efficiency (estimate),NDR-240-24
+A09,Powder feeders: 2 x disc feeder,240,not stated (ask the seller),"estimate: 2 x 120 VAC x 1 A, as ping 1's power budget takes for a feeder of this class","'NTO powder feeder (touch screen, PLC)' - exact model code unconfirmed"
+B26,Head cooler: Miller Coolmate 1S,84,120 V or 240 V (120 V cord supplied),"120 V x 0.7 A (Miller brochure AY7-2, research row B26)","Coolmate 1S, 301856 (120/240 V, 1 gal)"
+B11,PC: GMKtec NucBox G3 (N100),36,100-240 V adapter,estimate (adapter rating),"NucBox G3 (Intel N100), 8 GB RAM + 256 GB SSD, US"
+C25,Lit sign: Thorlabs LSS10,20,100-240 V,estimate,"LSS10 (LED lightbox for 10 x 14 in. signs, 100-240 VAC, relay contact closed while lit)"
+A20,Power meter: Coherent FieldMaxII-TO,10,100-240 V or battery,estimate,FieldMaxII-TO (1098579)

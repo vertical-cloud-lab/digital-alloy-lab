@@ -53,30 +53,36 @@ each order line.
 | Drawings, wiring diagram, LinuxCNC configuration, SOP | 43 h | not counted separately |
 | Student hours (student and student+robot steps) | 277.5 h, of which the robot helps on 16 h | |
 | Shop hours | 38 h | |
-| Build ends, with the shop in parallel | week 14.7 after the order | week 14.3 |
+| Build ends, with the shop in parallel | week 14.1 after the order | week 14.3 |
 | Build ends, one person doing everything | week 15.8 | |
 | Commissioning ([`commissioning.md`](commissioning.md)) | about 92 h: 4.6 weeks at 20 h/week, 2.3 weeks full time | 4 weeks |
 | Approvals after the build (field evaluation) | 3 weeks, as the model | 3 weeks |
-| **First single tracks** | **about week 22 to 23** at 20 h/week | week 21.3 |
+| **First single tracks** | **about week 21.7** at 20 h/week (14.1 + 4.6 + 3) | week 21.3 |
 
 The model's numbers are the goal 3 pick's in [`../out/summary.json`](../out/summary.json) (`build_end_weeks`,
-`commission_weeks`, `approval_weeks`, `weeks_exp`). Lead times are the study's expected weeks per line until
-[`order_list.csv`](order_list.csv) gives a component's own (the script then uses the longest one in each line). The
+`commission_weeks`, `approval_weeks`, `weeks_exp`). Lead times come from [`order_list.csv`](order_list.csv): each part's
+lead in weeks, an estimate from the stock or lead text read on 2026-12-17 ([`order.md`](order.md)). A step waits for
+the longest part on its lines, except the long-lead parts that only one step needs (the `first_step` column), which
+hold back only that step: the trace-O₂ analyzer and its pump (8 weeks) hold G6.3, the custom roof bellows (5) E2.6,
+the sintered diffuser (4) E2.8, the photodiode's filter and post holder (Thorlabs, 4) S10.6, and the powder splitter
+(6) F9.4. Spares hold back nothing. Held for their whole line, the same leads would end the build at week 16.5. The
 new 208 V circuit (FW-NEW208, 8 weeks expected) is on the critical path only if Facilities takes longer than the
 build; see [`circuit.md`](circuit.md).
 
-![Gantt chart of the build sequence: 13 chapters across about 15 weeks, with the frame and enclosure (shop then
-student) from week 3, motion from week 6.5, the laser and head from week 10, the safety kit at weeks 12.5 to 14, and
-the close-out at week 14.7, just after the model's 14.3 weeks](out/sequence_gantt.png)
+![Gantt chart of the build sequence: 13 chapters across about 14 weeks, with the frame and enclosure (shop then
+student) from week 2, motion from week 5, the laser and head from week 9.3, the feeders at week 11, the safety kit at
+weeks 12 to 13.5, and the close-out at week 14.1, just before the model's 14.3 weeks](out/sequence_gantt.png)
 
-*Each bar is one step, colored by who does it. The dashed lines are the weeks parts arrive. The student's time, not
-the parts, sets the pace after week 5: the 13 weeks of student hours start as soon as the first parts come in.*
+*Each bar is one step, colored by who does it. The dashed lines are the weeks parts arrive (the longest lead per
+line). The student's time, not the parts, sets the pace after week 2: the 14 weeks of student hours start as soon as
+the first parts come in, and the 6-week feeders and head parts arrive while the student is still on the frame and
+motion.*
 
 ## What a second student buys
 
 The model's sensitivity run with two students (`weeks_exp_two_students` in [`../out/summary.json`](../out/summary.json))
 cuts the goal 3 pick from 21.3 to 15.0 weeks. Scheduled on this table (`sequence.py`, each student step to whichever
-of the two can start it first), a second student at 20 h/week ends the build at **week 9.8** instead of 14.7
+of the two can start it first), a second student at 20 h/week ends the build at **week 8.3** instead of 14.1
 (`start_week_two_students` and `end_week_two_students` in [`out/sequence_schedule.csv`](out/sequence_schedule.csv)).
 The new 208 V circuit (8 weeks expected) is then close to the critical path, so Facilities' date matters more.
 
@@ -90,7 +96,7 @@ The table is generated from [`steps.csv`](steps.csv) by `sequence.py`; edit the 
 | **0 Before the parts** | | | | | | |
 | P0.1 | student | Export the build drawings from the CuDED-1 CAD (frame cut list, skin, door, roof and floor DXFs, Z tower, head bracket with the 3-6 deg tilt) and send the sheet parts to be laser cut. *Tools: CadQuery model (custom-ded/cad), CAD viewer.* | - | 8 | drawing set reviewed by a second person; cut list totals match the E-DIYBOX material order | no: design work |
 | P0.2 | student | Draw the wiring diagram and I/O list from architecture.md section 10, changed for the air-cooled source (no laser water) and the torch cooler's flow switch in place of relay K5. *Tools: diagram tool (KiCad or draw.io).* | - | 10 | every input and output in the I/O list has a terminal; both safety chains drawn with their channels | no: design work |
-| P0.3 | student | Write the LinuxCNC 2.9 configuration in simulation: HAL for the 7I96S and 7I84U, the software permissives, the 0-10 V laser command on analog out 0, the gate on digital out 0, feeder and gas outputs. *Tools: LinuxCNC sim on any PC.* | P0.2 | 8 | every permissive in commissioning.md C4.12 blocks the gate in sim; tracks.py's G-code runs in sim with no errors | no: software |
+| P0.3 | student | Write the LinuxCNC 2.9 configuration in simulation: HAL for the Mesa 7I76EU and its 7I83 analog card, the software permissives, the 0-10 V laser command on analog out 0, the gate on digital out 0, feeder and gas outputs. *Tools: LinuxCNC sim on any PC.* | P0.2 | 8 | every permissive in commissioning.md C4.12 blocks the gate in sim; tracks.py's G-code runs in sim with no errors | no: software |
 | P0.4 | student | Draft the SOP and the LSO package: Class 1 enclosure drawings, window rating at 1,080 nm, the interlock chain, key control, labels. *Tools: word processor.* | P0.2 | 6 | package sent to the LSO (hold H2 needs it) | no: documents |
 | P0.5 | student | Mark the footprint in CB 154 (1,320 x 871 mm, or 2,460 x 871 mm with the rack), check the door widths and the floor load (about 625 kg, estimate; footprint and mass from custom-ded/cad/README.md), and the route for the exhaust duct. *Tools: tape measure, floor tape.* | - | 2 | the machine passes every door on its route; space for the cylinder manifold on a wall | no: survey |
 | **1 Receiving and kitting** | | | | | | |
@@ -131,15 +137,15 @@ The table is generated from [`steps.csv`](steps.csv) by `sequence.py`; edit the 
 | T4.5 | student | Substrate clamps that let the plate float (the wall study: a floating plate bows 0.06-0.11 mm, a clamped one up to 0.34 mm). *Tools: hand tools.* | T4.3 | 2 | 152 mm substrate held in X and Y, free to grow | no: fitting |
 | **5 Controls** | | | | | | |
 | X5.1 | student+robot | Cabinet layout: DIN rails, wire duct, 24 V and 48 V supplies, breakers, the laser contactor, safety relays 1 and 2, interposing relays, terminal blocks. *Tools: DIN rail cutter, crimp tools.* | K1.1 | 6 | layout as drawn; 50 mm between duct and terminals | R: snaps DIN-rail parts onto the rail from a fixture (force mode) |
-| X5.2 | student | Mains: disconnect, branch breakers, laser contactor, heater SSR, the 208/120 V control transformer for the 120 V loads; checked by a qualified electrician. *Tools: crimp tools, torque screwdriver.* | X5.1 | 6 | torques to the terminal ratings; checked and signed | no: mains wiring |
-| X5.3 | student | Mesa 7I96S and 7I84U: step/dir to the drives; every input and output in the I/O list. *Tools: crimp tools, ferrules.* | X5.1 | 8 | point-to-point check against the diagram | no: wiring |
-| X5.4 | student | Laser interface: 0-10 V command from the 7I96S isolated output, gate, alarms, and the interlock loop from safety relay 1. *Tools: the source's interface manual.* | X5.3, L8.1 | 3 | pinout checked against the manual twice | no: wiring |
-| X5.5 | student | PC with LinuxCNC 2.9; load the configuration from P0.3; Ethernet to the 7I96S. *Tools: USB stick.* | X5.3, P0.3 | 4 | HAL loads with no errors; every input reads | no: software |
+| X5.2 | student | Mains: disconnect, branch breakers, laser contactor, heater SSR, on a 208 V circuit the 208->230 V buck-boost transformer (Acme T111683) ahead of the machine, so the laser stays above its 200 V floor and the cooler runs on its 240 V setting (circuit.md); checked by a qualified electrician. *Tools: crimp tools, torque screwdriver.* | X5.1 | 6 | torques to the terminal ratings; checked and signed | no: mains wiring |
+| X5.3 | student | Mesa 7I76EU (5 step/dir, 32 inputs, 16 outputs) and the 7I83 on its smart-serial port: step/dir to the drives; every input and output in the I/O list. *Tools: crimp tools, ferrules.* | X5.1 | 8 | point-to-point check against the diagram | no: wiring |
+| X5.4 | student | Laser interface: 0-10 V command from the 7I76EU's isolated analog output, gate, alarms, and the interlock loop from safety relay 1. *Tools: the source's interface manual.* | X5.3, L8.1 | 3 | pinout checked against the manual twice | no: wiring |
+| X5.5 | student | PC with LinuxCNC 2.9; load the configuration from P0.3; Ethernet to the 7I76EU. *Tools: USB stick.* | X5.3, P0.3 | 4 | HAL loads with no errors; every input reads | no: software |
 | X5.6 | student | Point-to-point continuity of every wire against the diagram; label both ends. *Tools: multimeter, label printer.* | X5.2, X5.3, X5.4 | 3 | every wire checked and labeled | no: inspection |
 | **6 Gas** | | | | | | |
 | G6.1 | student | Two-cylinder argon manifold and the CGA 580 regulator on the wall. *Tools: wrenches, leak solution.* | K1.4 | 1.5 | no leaks at 50 psig | no: cylinder work |
 | G6.2 | student | Gas panel on the lower bay: main NC solenoid, purge line with the rotameter, two carrier MFCs, the shield MFC, check valves; 6 mm lines to the bulkheads. *Tools: tube cutter, wrenches.* | E2.9, G6.1 | 3 | every line labeled; MFCs read zero with no flow | no: tube work |
-| G6.3 | student | Chamber ppm O2 analyzer: sample line from the chamber port near the plate, the sample pump, return to the exhaust; alarm relays to the 7I84U. *Tools: wrenches.* | G6.2, X5.3 | 1 | analyzer reads air at 20.9 % | no: fitting |
+| G6.3 | student | Chamber ppm O2 analyzer: sample line from the chamber port near the plate, the sample pump, return to the exhaust; alarm relays to 7I76EU inputs. *Tools: wrenches.* | G6.2, X5.3 | 1 | analyzer reads air at 20.9 % | no: fitting |
 | G6.4 | student | Soap-solution leak check of every fitting at line pressure. *Tools: leak solution.* | G6.2, G6.3 | 0.5 | no bubbles | no: inspection |
 | **7 Cooling** | | | | | | |
 | W7.1 | student | Torch cooler on its shelf; fill with the coolant the head maker names. | E2.9 | 0.5 | level at the mark | no: fluids |
@@ -167,7 +173,7 @@ The table is generated from [`steps.csv`](steps.csv) by `sequence.py`; edit the 
 | S10.2 | student | E-stops (2), key switch, reset button, stack light; the lit sign at the CB 154 door. *Tools: hand tools.* | E2.12, X5.1 | 4 | all mounted and labeled | no: fitting |
 | S10.3 | student | Wire safety relay 1 (laser chain) and relay 2 (motion chain) per the diagram. *Tools: crimp tools.* | S10.1, S10.2, X5.2 | 6 | point-to-point checked; both channels separate | no: wiring |
 | S10.4 | student | Thermal switches on the skin above the head and along the beam path. *Tools: hand tools.* | E2.6, S10.3 | 2 | each in the chain | no: wiring |
-| S10.5 | student | Camera behind the small rated window; confirm the window's OD at 1,080 nm (the listed P5P21 is rated OD 8+ only to 1,075 nm). | E2.12 | 2 | rating confirmed in writing or the window replaced | no: check |
+| S10.5 | student | Camera behind the small rated window; the ordered P5P10 window is OD 8+ across 1,030-2,200 nm (the P5P21 first listed is OD 8+ only to 1,075 nm); check the label against the order. | E2.12 | 2 | rating confirmed in writing or the window replaced | no: check |
 | S10.6 | student | Back-reflection photodiode with its filter and amplifier on the head's return path; comparator and latch; trip into relay 1 or HAL as ping 3 designs. *Tools: oscilloscope.* | H8.5, S10.3 | 5 | signal reads with the guide beam on a mirror (C6.6 later) | no: optics and wiring |
 | S10.7 | student | Fixture for the beam dump and the power meter head under the nozzle. *Tools: hand tools.* | M3.4 | 2 | head centered under the nozzle at the meter's working distance | no: fitting |
 | S10.8 | student | Labels: Class 1 on the outside, Class 4 inside every panel that hides the beam path; key log; SOP on the machine. *Tools: label printer.* | S10.3 | 4 | as the LSO's list | no: documents |

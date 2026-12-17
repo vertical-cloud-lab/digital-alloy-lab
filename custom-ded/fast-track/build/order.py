@@ -226,6 +226,20 @@ CUR = {
     "D37": ("pick", 1, "ea", 3, "quote only; the model's $6,000 expected (estimate) stands"),
 }
 
+# A long-lead part that only one build step needs holds back that step, not its whole line (sequence.py reads this
+# column). "spare" gates no step. Blank: the part gates every step that uses its line.
+FIRST_STEP = {
+    "C16": "E2.6",   # roof bellows (custom, from China)
+    "C13": "E2.8",   # sintered gas diffuser (quote only)
+    "B37": "G6.3",   # trace-O2 analyzer, 'usually ships in 6-8 weeks'
+    "B38": "G6.3",   # its sample pump
+    "A13": "S10.6",  # photodiode bandpass filter, Thorlabs 'in stock overseas'
+    "A17": "S10.6",  # photodiode post holder, Thorlabs 'in stock overseas'
+    "A07": "F9.4",   # 1-to-4 powder splitter
+    "A05": "spare",  # spare cover slides
+    "A06": "spare",  # spare jet inserts
+}
+
 # Rows made from a research row's alternative (the research found the alternative to be the better pick).
 SYNTH = {
     "B13s": dict(base="B13", component="Subpanel for the 24 x 24 in. enclosure (21 x 21 in.)", maker="Saginaw Control "
@@ -394,6 +408,7 @@ def build_rows(research, reads):
             "price_basis": basis, "price_read_utc": read_utc or "", "rig_read_id": read_id, "rig_price_seen": rig_seen,
             "lead_text": r.get("lead_time_or_stock", ""),
             "lead_weeks": "" if (lead is None or role not in ("pick", "cond")) else lead,
+            "first_step": FIRST_STEP.get(key, "") if role in ("pick", "cond") else "",
             "alt_part": r.get("alt_maker_part", ""), "alt_url": r.get("alt_url", ""),
             "alt_price_usd": r.get("alt_price_usd", ""), "used_search_terms": r.get("used_search_terms", ""),
             "spec_check": r.get("spec_check", ""), "notes": notes,
@@ -528,6 +543,95 @@ def md_parts_table(rows, line):
     return "\n".join(out)
 
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# Used alternatives: the study's eBay and other used-market reads (2026-12-16; eBay answers both the runner and the
+# Pi rig with HTTP 403 today), and the LabX searches read through the Pi rig on 2026-12-17.
+# ---------------------------------------------------------------------------------------------------------------
+STUDY_USED = [os.path.join(DED, "design", "used-market.csv"), os.path.join(DED, "survey", "used-market.csv")]
+CAT_LINE = {"fiber_laser": "H-IR800AC", "fiber_laser_new": "H-IR800AC", "laser_welder": "H-IR800AC",
+            "fiber laser IR": "H-IR800AC", "laser welder (complete)": "H-IR800AC", "cladding_head": "D-CNCOAX",
+            "powder_feeder": "F-POW2CN", "glovebox": "E-DIYBOX", "arc_welder": "H-MIGP", "arc welder": "H-MIGP",
+            "o2_analyzer": "X-GAS", "chiller": "C-RAD"}
+LABX_KEYS = {
+    "H-IR800AC": (r"fiber laser|\bYLR|raycus|\bJPT|MFSC", r"diode laser module|particle|scattering|raman"),
+    "D-CNCOAX": (r"cladding|precitec|laser head|powder nozzle|welding head", r"particle"),
+    "F-POW2CN": (r"powder feeder|thermal spray|metco|plasma spray", r"malvern|horiba|mastersizer|particle|scirocco"),
+    "M-LINKIT": (r"linear stage|linear actuator|ball ?screw|linear module|linear motion|\bTHK\b|parker", r"$^"),
+    "E-DIYBOX": (r"glove ?box|purge box|inert atmosphere", r"$^"),
+    "C-RAD": (r"chiller|recirculat", r"$^"),
+    "S-LASER": (r"power meter|thermopile|ophir|coherent|beam dump|laser safety (glasses|eyewear|window)|"
+                r"laser goggles|interlock", r"particle counter|pocket|fiber coupled laser source|multi-channel"),
+    "P-HEAT400": (r"hot ?plate", r"peltier|cold"),
+    "X-GAS": (r"mass flow|oxygen analy|alicat|trace oxygen|o2 analy|oxygen monitor", r"$^"),
+    "X-POWDER": (r"\bPAPR|flammable|explosion.proof vac|versaflo", r"sifter"),
+    "H-MIGP": (r"\bMIG\b|millermatic|miller|lincoln|welder|welding power", r"$^"),
+    "E-BOOTH": (r"fume extract|welding screen|welding curtain", r"metcal|solder"),
+    "X-CONTROLS": (r"industrial pc|industrial computer|linuxcnc|mesa", r"$^"),
+}
+LABX_PRICE = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)\s*USD")
+
+
+def used_alternatives(allreads):
+    out = []
+    for p in STUDY_USED:
+        with open(p, newline="") as f:
+            for r in csv.DictReader(f):
+                line = CAT_LINE.get(r.get("category", ""))
+                if not line:
+                    continue
+                venue = r.get("seller_or_venue") or r.get("platform", "")
+                text = " ".join(x for x in (r.get("item", ""), r.get("model", "")) if x)
+                read = r.get("read_utc") or r.get("listing_date_or_seen", "")
+                fit = r.get("fit_for_cuded1", "") or "check"
+                out.append(dict(line=line, source=f"study ({os.path.relpath(p, DED)})", venue=venue, listing=text,
+                                condition=r.get("condition", ""), price_usd=r.get("price_usd", ""),
+                                shipping_usd=r.get("shipping_usd", ""), read_utc=read, url=r.get("url", ""), fit=fit,
+                                note=(r.get("notes", "") or "")[:200]))
+    seen = set()
+    for r in allreads:
+        if r.get("kind") != "labx_search" or not r.get("listings"):
+            continue
+        try:
+            listings = json.loads(r["listings"])
+        except ValueError:
+            continue
+        for x in listings:
+            text = x.get("text", "")
+            m = LABX_PRICE.search(text)
+            for line, (inc, exc) in LABX_KEYS.items():
+                if re.search(inc, text, re.I) and not re.search(exc, text, re.I):
+                    key = (line, x.get("url"))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    cond = text.split(" ")[0] if text.split(" ")[0] in ("Used", "Refurbished", "New") else ""
+                    out.append(dict(line=line, source=f"Pi rig ({r['_file']}, {r['read_id']}: {r['url'].split('sw=')[-1]})",
+                                    venue="LabX", listing=text[:160], condition=cond,
+                                    price_usd=(m.group(1).replace(",", "") if m else "inquire"), shipping_usd="",
+                                    read_utc=r["read_utc"], url=x.get("url", ""), fit="check", note=""))
+    order = {k: i for i, k in enumerate(LINE_ORDER)}
+    out.sort(key=lambda d: (order.get(d["line"], 99), d["venue"] != "LabX", d["read_utc"]))
+    return out
+
+
+def md_used_table(used):
+    out = ["| Line | Venue | Listing | Price, USD | Condition | Read (UTC) | Fit for this machine |",
+           "|---|---|---|---|---|---|---|"]
+    for u in used:
+        if u["fit"] in ("no",) and u["venue"] != "LabX":
+            continue
+        price = u["price_usd"]
+        try:
+            price = f"${float(price):,.0f}" + (f" + ${float(u['shipping_usd']):,.0f}" if u["shipping_usd"] else "")
+        except ValueError:
+            pass
+        link = f"[{u['listing'][:70]}]({u['url']})" if u["url"] else u["listing"][:70]
+        out.append(f"| {u['line']} | {u['venue'][:16]} | {link} | {price} | {u['condition'][:24]} | "
+                   f"{u['read_utc'][:16].replace('T', ' ')} | {u['fit'][:24]} |")
+    return "\n".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -547,6 +651,8 @@ def main():
                 errs.append(f"{r['key']} {r['line']}: no price")
             if not r["url"]:
                 errs.append(f"{r['key']} {r['line']}: no URL")
+    used = used_alternatives(allreads)
+    write_csv(os.path.join(OUT, "used_alternatives.csv"), used)
     md = os.path.join(HERE, "order.md")
     if os.path.exists(md):
         text = open(md).read()
@@ -554,6 +660,7 @@ def main():
         text = replace_block(text, "lines-goal1", md_lines_table(lines, "1"))
         for line in LINE_ORDER:
             text = replace_block(text, f"parts-{line}", md_parts_table(rows, line))
+        text = replace_block(text, "used", md_used_table(used))
         open(md, "w").write(text)
     counted = [r for r in rows if r["role"] in ("pick", "cond")]
     print(f"{len(rows)} rows, {len(counted)} counted; price basis of counted rows:",

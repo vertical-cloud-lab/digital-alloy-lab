@@ -50,24 +50,43 @@ def load_model():
         return {r["line"]: r for r in csv.DictReader(f)}
 
 
+STEP_LEAD = {}   # (step id, line) -> lead in weeks, for parts that order_list.csv ties to one step (first_step)
+
+
 def lead_weeks(model):
-    """Lead time per line in weeks: order_list.csv's lead_weeks (the longest component of the line) if present."""
+    """Lead time per line in weeks: order_list.csv's lead_weeks (the longest component of the line) if present.
+
+    A part whose `first_step` names one step holds back only that step (STEP_LEAD); "spare" holds back none. The line's
+    lead is the longest of its other parts."""
     lead = {k: float(v["lead_weeks_expected"]) for k, v in model.items()}
     src = {k: "study" for k in lead}
+    STEP_LEAD.clear()
     if os.path.exists(ORDER):
         with open(ORDER, newline="") as f:
             per = defaultdict(list)
             for r in csv.DictReader(f):
                 try:
-                    per[r["line"]].append(float(r["lead_weeks"]))
+                    w = float(r["lead_weeks"])
                 except (KeyError, ValueError):
-                    pass
+                    continue
+                step = r.get("first_step", "")
+                if step == "spare":
+                    continue
+                if step:
+                    key = (step, r["line"])
+                    STEP_LEAD[key] = max(STEP_LEAD.get(key, 0.0), w)
+                else:
+                    per[r["line"]].append(w)
         for k, v in per.items():
-            if v:
+            if v and k in lead:   # goal 3's lines only (order_list.csv also prices goal 1's arc lines)
                 lead[k], src[k] = max(v), "order_list.csv"
     lead[PREP] = 0.0
     src[PREP] = "none"
     return lead, src
+
+
+def step_lead(s, lead):
+    return max([lead[ln] for ln in s["line_list"]] + [STEP_LEAD.get((s["id"], ln), 0.0) for ln in s["line_list"]])
 
 
 def check(steps, model):
@@ -134,7 +153,7 @@ def schedule(steps, lead, one_person=False, students=1):
             if any(d not in done for d in s["deps"]):
                 continue
             pool = names if (one_person or s["who"] != "shop") else ["shop"]
-            ready = max([0.0] + [done[d][1] for d in s["deps"]] + [lead[ln] for ln in s["line_list"]])
+            ready = max([0.0] + [done[d][1] for d in s["deps"]] + [step_lead(s, lead)])
             for res in pool:
                 start = max(ready, free[res])
                 key = (start, order[s["id"]])

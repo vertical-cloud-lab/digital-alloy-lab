@@ -51,21 +51,21 @@ model's 4 weeks some margin for re-work; at 20 h/week the plan runs about half a
 |---|---|---|---|---|
 | C1.1 | Protective bonding | With the machine isolated, measure resistance from each exposed metal part (frame, chamber skins, door, roof, lower-bay skins, cabinet, laser chassis, feeders, cooler) to the PE terminal, with a low-resistance ohmmeter | each path ≤ 0.1 Ω (this plan's limit, estimate; NFPA 79 chapter 18 asks for the continuity test) | `out/c1_electrical.csv` |
 | C1.2 | Insulation | 500 V DC insulation test, mains conductors to PE, with the electronics (drives, PC, Mesa, laser) disconnected | ≥ 1 MΩ at 500 V DC (NFPA 79 chapter 18) | same |
-| C1.3 | Supply voltage, no load and loaded | At the machine's disconnect: L1-L2 with nothing on, then with the heater at full power (1.5 kW) and the drives enabled | stays inside the source's input range (for the JPT-class 800 W source, see [`order.md`](order.md), H-IR800AC); if the loaded 208 V reading falls under the range, fit the buck-boost transformer before C6 | same |
+| C1.3 | Supply voltage, no load and loaded | At the machine's disconnect: L1-L2 with nothing on, then with the heater at full power (1.5 kW) and the drives enabled | stays inside the source's input range (for the JPT-class 800 W source, see [`order.md`](order.md), H-IR800AC); on a 208 V circuit the order fits the 208->230 V buck-boost (Acme T111683, [`circuit.md`](circuit.md)), so read the boosted side too: 200-240 V loaded | same |
 | C1.4 | Breakers and disconnect | Operate the lockable disconnect; check each branch breaker's rating against the power budget ([`circuit.md`](circuit.md)) | ratings as drawn; lockout works with a padlock | same |
-| C1.5 | 120 V loads | Confirm where the 120 V loads (torch cooler, PC, O₂ analyzer, extractor) get their supply: a 208/120 V control transformer in the cabinet or a separate receptacle (a two-pole 208 V circuit has no neutral) | each 120 V load on the planned source | same |
+| C1.5 | 120 V loads | Confirm the torch cooler (Coolmate 1S, 120 or 240 V) is set for the supply it gets: its 240 V connection behind the buck-boost, or 120 V from a 208/120 V control transformer or a separate receptacle (a two-pole 208 V circuit has no neutral). The other supplies are 100-240 V universal ([`circuit.md`](circuit.md)) | each 120 V load on the planned source | same |
 
 ## C2. Controls and motion (laser off)
 
 | # | Test | How | Pass (proposed) |
 |---|---|---|---|
-| C2.1 | Power-up order | 24 V, then the PC and the Mesa 7I96S (Ethernet link, HAL loads with no errors), then the 48 V drive supply through the motion chain | no faults; e-stop must be reset before drives enable |
+| C2.1 | Power-up order | 24 V, then the PC and the Mesa 7I76EU (Ethernet link, HAL loads with no errors), then the 48 V drive supply through the motion chain | no faults; e-stop must be reset before drives enable |
 | C2.2 | Homing and limits | Home X, Y, Z; trip each limit by hand at low speed | all six switches stop motion; soft limits set 2 mm inside the hard limits |
 | C2.3 | Scale | Dial indicator or a 300 mm steel rule with a microscope: command 100 and 250 mm moves on X and Y, 100 and 180 mm on Z | error ≤ 0.05 mm per 100 mm after the steps-per-mm correction (the design's ±0.05 mm, [`../../design/architecture.md`](../../design/architecture.md) section 5) |
 | C2.4 | Backlash and repeatability | 5 approaches from each side to 5 targets per axis (a reduced ISO 230-2 run) | backlash ≤ 0.02 mm (ball screws; estimate); repeatability ≤ 0.02 mm |
 | C2.5 | Speed and following error | Run X and Y at 20 mm/s (above the 5-15 mm/s process range) with 500 mm/s² acceleration; read the closed-loop drives' position-error alarm | no alarm, no lost steps over 20 cycles |
 | C2.6 | Z brake | With the head on the Z axis, cut the 48 V supply at mid-stroke | the brake holds; drift ≤ 0.1 mm |
-| C2.7 | Analog and digital outputs | Command 0, 2.5, 5, 7.5 and 10 V on the 7I96S isolated output (laser), and the feeder and MFC set points; measure with a meter | within ±0.05 V; outputs go to 0 V on e-stop and on LinuxCNC exit |
+| C2.7 | Analog and digital outputs | Command 0, 2.5, 5, 7.5 and 10 V on the 7I76EU's isolated analog output (laser) and the 7I83's outputs, and the feeder and MFC set points; measure with a meter | within ±0.05 V; outputs go to 0 V on e-stop and on LinuxCNC exit |
 | C2.8 | Door-open mode | Open the door: try to enable emission, then jog | emission refused; only hold-to-run jogging at ≤ 10 mm/s (HAL limit, estimate) |
 
 ## C3. Heater (laser off)
