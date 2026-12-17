@@ -101,6 +101,10 @@ class Head:
     # --- where the beam focuses: + above the work (beam diverging at the work), - below it
     defocus: float = 19.0
     focus_trim: float = 0.0     # lens-stack shift that puts the best (rms-minimum) focus at `defocus` (set by trim_focus)
+    # --- upper cover glass between the QBH and the collimator (0 thickness = none); Raytools BC104: D30 x 1.5
+    ucg_t: float = 0.0
+    ucg_ca: float = 27.0
+    ucg_gap: float = 15.0       # its top face below the end cap's front face (estimate)
 
     # derived positions, filled by layout()
     z: dict = field(default_factory=dict, repr=False)
@@ -127,7 +131,26 @@ class Head:
         z["win_b"] = z["ntop"] + self.drawer_h
         z["win_t"] = z["win_b"] + self.win_t
         n = M.N_FS
-        if self.lens == "planoconvex":
+        ucg_shift = self.ucg_t * (1.0 - 1.0 / n)       # the upper cover glass pushes the fiber's image away
+        if self.lens == "biconvex":
+            # equal radii; thick-lens focal length and back focal distance (fused silica at 1,080 nm)
+            Rf = _biconvex_R(self.f_foc, self.ct_foc, n)
+            Rc = _biconvex_R(self.f_col, self.ct_col, n)
+            bfd_f = self.f_foc * (1.0 - (n - 1.0) * self.ct_foc / (n * Rf))
+            bfd_c = self.f_col * (1.0 - (n - 1.0) * self.ct_col / (n * Rc))
+            shift = self.win_t * (1.0 - 1.0 / n)
+            z["foc_b"] = self.defocus + bfd_f + shift + self.focus_trim
+            z["foc_t"] = z["foc_b"] + self.ct_foc
+            z["foc_c"] = z["foc_t"] - Rf               # top face's center (upper cap)
+            z["foc_c2"] = z["foc_b"] + Rf              # bottom face's center (lower cap)
+            z["col_b"] = z["foc_t"] + self.gap_cf
+            z["col_t"] = z["col_b"] + self.ct_col
+            z["col_c"] = z["col_b"] + Rc               # bottom face's center (lower cap)
+            z["col_c2"] = z["col_t"] - Rc              # top face's center (upper cap)
+            z["ec_f"] = z["col_t"] + bfd_c + ucg_shift - self.ec_len / n
+            z["fib"] = z["ec_f"] + self.ec_len
+            self.Rf, self.Rc = Rf, Rc
+        elif self.lens == "planoconvex":
             Rf = (n - 1.0) * self.f_foc
             Rc = (n - 1.0) * self.f_col
             # focus lens, curved side up: back focal distance below the flat face (paraxial)
@@ -140,7 +163,7 @@ class Head:
             z["col_c"] = z["col_b"] + Rc               # sphere center (lower cap)
             z["col_t"] = z["col_b"] + self.ct_col
             bfd_c = self.f_col - self.ct_col / n       # from the flat (top) face to the fiber, in air
-            z["ec_f"] = z["col_t"] + bfd_c - self.ec_len / n
+            z["ec_f"] = z["col_t"] + bfd_c + ucg_shift - self.ec_len / n
             z["fib"] = z["ec_f"] + self.ec_len
             self.Rf, self.Rc = Rf, Rc
         else:
@@ -151,8 +174,13 @@ class Head:
             z["col"] = z["foc_t"] + self.gap_cf + 0.5 * self.ct_col
             z["col_b"] = z["col"] - 0.5 * self.ct_col
             z["col_t"] = z["col"] + 0.5 * self.ct_col
-            z["ec_f"] = z["col"] + self.f_col - self.ec_len / n
+            z["ec_f"] = z["col"] + self.f_col + ucg_shift - self.ec_len / n
             z["fib"] = z["ec_f"] + self.ec_len
+        if self.ucg_t > 0:
+            z["ucg_t"] = z["ec_f"] - self.ucg_gap
+            z["ucg_b"] = z["ucg_t"] - self.ucg_t
+            if z["ucg_b"] < z["col_t"] + 2.0:
+                raise ValueError("upper cover glass runs into the collimator")
         if z["win_t"] > z["foc_b"] - 2.0:
             raise ValueError(f"window ({z['win_t']:.1f}) runs into the focus lens ({z['foc_b']:.1f})")
         self.z = z
@@ -161,6 +189,56 @@ class Head:
     def copy(self, **kw):
         h = replace(self, **kw)
         return h.layout()
+
+
+def _biconvex_R(f, t, n):
+    """Radius of an equi-biconvex lens of focal length f and center thickness t (thick-lens formula)."""
+    return (n - 1.0) * f * (1.0 + math.sqrt(1.0 - t / (n * f)))
+
+
+def sourced(**kw):
+    """The head with the values research found (sources/head-optics.md, 2026-12-17): biconvex D30 lenses (radii
+    derived from f and the thickness: estimate), collimator 4.5 mm and focus lens 4.8 mm thick, an upper cover glass
+    D30 x 1.5, a D38 x 2 lower window (clear aperture 34) in a 38 mm drawer (estimate), a 7.5 mm nozzle bore, 15 mm
+    stand-off, a 50/360 um fiber, the QBH receiver's 22.5 mm output bore, and an end cap 7 mm across and 10 mm long
+    (estimate). Everything else as Head()."""
+    base = dict(lens="biconvex", ct_col=4.5, ct_foc=4.8, ucg_t=1.5, ucg_ca=27.0, ucg_gap=15.0, win_t=2.0,
+                win_ca=34.0, drawer_d=38.0, tip_bore=7.5, standoff=15.0, clad_um=360.0, holder_d=22.5, ec_d=7.0,
+                ec_len=10.0)
+    base.update(kw)
+    return Head(**base).layout()
+
+
+def estimated(**kw):
+    """The first pass's head (every value an estimate; plano-convex lenses), kept as a sensitivity case."""
+    base = dict(lens="planoconvex")
+    base.update(kw)
+    return Head(**base).layout()
+
+
+REAL_LENS = {"A": "planoconvex", "B": "biconvex"}
+
+
+def head_arg(argv=None):
+    """The `--head` choice on a script's command line: B (the default; the sourced head) or A (the estimated one)."""
+    import sys
+    argv = sys.argv if argv is None else argv
+    for i, a in enumerate(argv):
+        if a == "--head" and i + 1 < len(argv):
+            return argv[i + 1].upper()
+        if a.startswith("--head="):
+            return a.split("=", 1)[1].upper()
+    return "B"
+
+
+def make(which, **kw):
+    """Head `which` ('A' or 'B'), laid out; `lens` may override its real lenses (e.g. lens='ideal')."""
+    return {"A": estimated, "B": sourced}[which](**kw)
+
+
+def out_name(stem, which, quick=False, ext=".json"):
+    """Output file name: Head B (the baseline) unsuffixed, Head A as `<stem>_headA`."""
+    return stem + ("_quick" if quick else "") + ("" if which == "B" else "_head" + which) + ext
 
 
 # ---------------------------------------------------------------------------- ray primitives
@@ -269,7 +347,21 @@ def surfaces_top_down(h: Head):
     S = [dict(name="ec_front", kind="plane", z=z["ec_f"], ap=h.ec_d / 2, n_up=n, n_dn=1.0,
               miss="qbh_face", miss_r2=h.holder_d / 2, miss2="collimator_housing", wall_r=h.ec_d / 2,
               wall_bin="ferrule")]
-    if h.lens == "planoconvex":
+    if h.ucg_t > 0:
+        S += [dict(name="ucg_top", kind="plane", z=z["ucg_t"], ap=h.ucg_ca / 2, n_up=1.0, n_dn=n,
+                   miss="collimator_housing", wall_r=h.holder_d / 2, wall_bin="collimator_housing"),
+              dict(name="ucg_bot", kind="plane", z=z["ucg_b"], ap=h.ucg_ca / 2, n_up=n, n_dn=1.0,
+                   miss="collimator_housing", wall_r=h.ucg_ca / 2, wall_bin="collimator_housing")]
+    if h.lens == "biconvex":
+        S += [dict(name="col_top", kind="sphere", z=z["col_t"], c=z["col_c2"], R=h.Rc, cap="upper", ap=h.ca_col / 2,
+                   n_up=1.0, n_dn=n, miss="collimator_mount", wall_r=h.housing_d / 2, wall_bin="collimator_housing"),
+              dict(name="col_bot", kind="sphere", z=z["col_b"], c=z["col_c"], R=h.Rc, cap="lower", ap=h.ca_col / 2,
+                   n_up=n, n_dn=1.0, miss="collimator_mount", wall_r=h.ca_col / 2, wall_bin="collimator_mount"),
+              dict(name="foc_top", kind="sphere", z=z["foc_t"], c=z["foc_c"], R=h.Rf, cap="upper", ap=h.ca_foc / 2,
+                   n_up=1.0, n_dn=n, miss="focus_mount", wall_r=h.housing_d / 2, wall_bin="upper_tube"),
+              dict(name="foc_bot", kind="sphere", z=z["foc_b"], c=z["foc_c2"], R=h.Rf, cap="lower", ap=h.ca_foc / 2,
+                   n_up=n, n_dn=1.0, miss="focus_mount", wall_r=h.ca_foc / 2, wall_bin="focus_mount")]
+    elif h.lens == "planoconvex":
         S += [dict(name="col_top", kind="plane", z=z["col_t"], ap=h.ca_col / 2, n_up=1.0, n_dn=n,
                    miss="collimator_mount", wall_r=h.housing_d / 2, wall_bin="collimator_housing"),
               dict(name="col_bot", kind="sphere", z=z["col_b"], c=z["col_c"], R=h.Rc, cap="lower", ap=h.ca_col / 2,
@@ -499,7 +591,7 @@ def _wall_bin_below(h: Head, s):
 
 
 # ---------------------------------------------------------------------------- below the window: nozzle and work
-def lower_return(rays: Rays, h: Head, work, tally: Tally, max_events=60, wmin=1e-7, start_on_work=True):
+def lower_return(rays: Rays, h: Head, work, tally: Tally, max_events=60, wmin=1e-7, start_on_work=True, esc_rec=None):
     """Non-sequential trace below the window. `rays` leave the work surface (already reflected) or, with
     start_on_work=False, arrive from the tip plane going down. Returns the rays leaving up through the window's
     clear aperture (at the window bottom face)."""
@@ -549,6 +641,8 @@ def lower_return(rays: Rays, h: Head, work, tally: Tally, max_events=60, wmin=1e
         tmin = T[np.arange(n), k]
         esc = ~np.isfinite(tmin)
         tally.add("chamber", w[esc])
+        if esc_rec is not None and esc.any():
+            esc_rec.append(Rays(p[esc].copy(), d[esc].copy(), w[esc].copy()))
         nxt = []
         q = p + np.where(np.isfinite(tmin), tmin, 0.0)[:, None] * d
         # work surface
@@ -604,9 +698,11 @@ def run(h: Head, work, n=400_000, seed=1, ghosts=False, record=False):
     tally.add("on_work", down.w)
     up = work.reflect(q, down.d, down.w, tally)
     tally.add("reflected", up.w)
-    leaving = lower_return(up, h, work, tally)
+    esc = [] if record else None
+    leaving = lower_return(up, h, work, tally, esc_rec=esc)
     tally.add("through_window", leaving.w)
     rec = [] if record else None
     up_train(leaving, h, tally, record=rec)
-    extra = {"ghosts": gh, "record": rec, "leaving": leaving if record else None}
+    extra = {"ghosts": gh, "record": rec, "leaving": leaving if record else None,
+             "escape": Rays.cat(esc) if record else None}
     return tally, extra

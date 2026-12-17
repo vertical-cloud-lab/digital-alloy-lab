@@ -36,6 +36,7 @@ import materials as M  # noqa: E402
 from powder import PowderLayer  # noqa: E402
 
 N = 20_000
+WHICH = H.head_arg()
 TILTS = [0, 3, 6, 10, 15]
 ALLOYS = ["Cu", "NAB", "CuNi90"]
 COVERS = {"sprinkle 0.3": dict(coverage=0.3), "monolayer 0.6": dict(coverage=0.6), "2 layers": dict(mean_layers=2.0)}
@@ -49,7 +50,7 @@ _H = {}
 
 def head():
     if "h" not in _H:
-        _H["h"] = H.trim_focus(H.Head(lens="planoconvex", defocus=19.0))
+        _H["h"] = H.trim_focus(H.make(WHICH, defocus=19.0))
     return _H["h"]
 
 
@@ -90,7 +91,7 @@ def main():
     out = dict(note=__doc__.split("\n\n")[0], n_rays=N, seeds=SEEDS, rows=rows, summary=summ,
                seconds=round(time.time() - t0, 1))
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / "powder.json").write_text(json.dumps(out, indent=1))
+    (HERE / "out" / H.out_name("powder", WHICH)).write_text(json.dumps(out, indent=1))
     for s in summ:
         print(f"{s['alloy']:6s} {s['cover']:14s} plate {s['plate']:8s} tilt {s['tilt']:2d}: cov {s['coverage']:.2f} "
               f"core {s['core_mean']:6.3f} (max {s['core_max']:6.3f}) clad {s['clad_mean']:6.2f} fiber end "

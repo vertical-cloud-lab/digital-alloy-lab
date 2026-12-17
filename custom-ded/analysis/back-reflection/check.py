@@ -54,7 +54,7 @@ def closes(tal, P):
 
 def t_up(h):
     """Transmission of the train from the window bottom to the fiber face, per ray (all at small angles)."""
-    faces = 7                                    # window 2, focus lens 2, collimator 2, end cap 1
+    faces = 7 + (2 if h.ucg_t > 0 else 0)        # window 2, focus lens 2, collimator 2, end cap 1, cover glass 2
     return (1 - h.ar_R) ** faces * (1 - h.win_abs)
 
 
@@ -167,8 +167,12 @@ def paraxial_flat(h, R0, n=400_000, seed=9):
     def ap(p, rad):
         return np.hypot(p[:, 0], p[:, 1]) <= rad
 
-    # down: end cap
+    # down: end cap, cover glass
     p = _prop(p, d, z["ec_f"]); alive &= ap(p, h.ec_d / 2); d = _refract_plane(d, nfs, 1.0); w *= T
+    if h.ucg_t > 0:
+        p = _prop(p, d, z["ucg_t"]); alive &= ap(p, h.ucg_ca / 2) & ap(p, h.holder_d / 2)
+        d = _refract_plane(d, 1.0, nfs); w *= T
+        p = _prop(p, d, z["ucg_b"]); alive &= ap(p, h.ucg_ca / 2); d = _refract_plane(d, nfs, 1.0); w *= T
     for key, f, ca in (("col", h.f_col, h.ca_col), ("foc", h.f_foc, h.ca_foc)):
         p = _prop(p, d, z[key]); alive &= ap(p, ca / 2) & ap(p, h.housing_d / 2); d = _ideal(d, p, f); w *= T * T
     p = _prop(p, d, z["win_t"]); alive &= ap(p, h.win_ca / 2); d = _refract_plane(d, 1.0, nfs); w *= T * (1 - h.win_abs)
@@ -183,6 +187,10 @@ def paraxial_flat(h, R0, n=400_000, seed=9):
     p = _prop(p, d, z["win_t"]); alive &= ap(p, h.win_ca / 2); d = _refract_plane(d, nfs, 1.0); w *= T
     for key, f, ca in (("foc", h.f_foc, h.ca_foc), ("col", h.f_col, h.ca_col)):
         p = _prop(p, d, z[key]); alive &= ap(p, ca / 2) & ap(p, h.housing_d / 2); d = _ideal(d, p, f); w *= T * T
+    if h.ucg_t > 0:
+        p = _prop(p, d, z["ucg_b"]); alive &= ap(p, h.ucg_ca / 2); d = _refract_plane(d, 1.0, nfs); w *= T
+        p = _prop(p, d, z["ucg_t"]); alive &= ap(p, h.ucg_ca / 2); d = _refract_plane(d, nfs, 1.0); w *= T
+        alive &= ap(_prop(p, d, z["ec_f"]), h.holder_d / 2)
     p = _prop(p, d, z["ec_f"]); alive &= ap(p, h.ec_d / 2); d = _refract_plane(d, 1.0, nfs); w *= T
     p = _prop(p, d, z["fib"])
     rr = np.hypot(p[:, 0], p[:, 1]); na = nfs * np.hypot(d[:, 0], d[:, 1])
@@ -200,6 +208,48 @@ def check_paraxial():
         rel_core = tal["core"] / core_p - 1 if core_p > 0 else 0
         rel_clad = tal["cladding"] / clad_p - 1 if clad_p > 0 else 0
         ok(f"flat mirror {dz:+.0f} mm out of focus vs. paraxial trace",
+           abs(rel_core) < 0.12 and abs(rel_clad) < 0.06,
+           f"core {tal['core']:.2f} vs {core_p:.2f} W, cladding {tal['cladding']:.1f} vs {clad_p:.1f} W")
+
+
+# ---------------------------------------------------------------------------- 5b. the sourced head (Head B)
+def check_sourced():
+    """The sourced head: biconvex lenses, a cover glass, a 7.5 mm bore and 15 mm stand-off."""
+    n = H.M.N_FS
+    worst = 0.0
+    for f, t in ((100.0, 4.5), (200.0, 4.8)):
+        R = H._biconvex_R(f, t, n)
+        f_back = 1.0 / ((n - 1.0) * (2.0 / R - (n - 1.0) * t / (n * R * R)))
+        worst = max(worst, abs(f_back / f - 1))
+    ok("biconvex radii give the focal lengths", worst < 1e-12, f"thick-lens formula round trip, worst {worst:.0e}")
+    # With a low-NA fiber the real biconvex train is nearly aberration-free: a mirror at focus must send the closed
+    # form back to the fiber end, almost all of it into the core. (At the real NA the singlets' spherical aberration
+    # spreads the return over the cladding; that is physics, and the scans keep it.)
+    h = H.trim_focus(H.sourced(defocus=0.0, bpp=0.5))
+    tal, _ = H.run(h, S.Plane(Perfect()), n=100_000, seed=3)
+    expect = tal["on_work"] * t_up(h)
+    fib = tal["core"] + tal.get("cladding", 0)
+    ok("sourced head: cat's eye at low NA (real biconvex lenses, cover glass)",
+       abs(fib / expect - 1) < 0.005 and tal["core"] > 0.9 * expect,
+       f"core + cladding {fib:.1f} W against {expect:.1f} W; core alone {tal['core']:.1f} W")
+    cu, nab = M.states("Cu"), M.states("NAB")
+    hb = H.trim_focus(H.sourced(defocus=19.0))
+    cases = [S.Plane(cu["polished"]), S.Plane(cu["oxidized"], sigma=0.4, tilt_deg=10),
+             S.Cap(19.0, 2.5, cu["liquid_hi"], cu["polished"], tilt_deg=6),
+             S.Bead(mat_pool=nab["liquid_hi"], mat_solid=nab["hot"], mat_sub=nab["oxidized"], mode="plate",
+                    tilt_deg=10, azim_deg=90)]
+    worst = 0.0
+    for w in cases:
+        tal, _ = H.run(hb, w, n=40_000, seed=17)
+        worst = max(worst, abs(closes(tal, hb.P)))
+    ok("sourced head: energy closes", worst < 1e-3, f"{len(cases)} cases, worst imbalance {worst:.1e} W")
+    for dz in (19.0, -19.0):
+        h = H.sourced(lens="ideal", defocus=dz, R_noz=0.0)
+        tal, _ = H.run(h, S.Plane(cu["polished"]), n=400_000, seed=21)
+        core_p, clad_p, _ = paraxial_flat(h, cu["polished"].R0)
+        rel_core = tal["core"] / core_p - 1 if core_p > 0 else 0
+        rel_clad = tal["cladding"] / clad_p - 1 if clad_p > 0 else 0
+        ok(f"sourced head (ideal lenses), flat mirror {dz:+.0f} mm out of focus vs. paraxial trace",
            abs(rel_core) < 0.12 and abs(rel_clad) < 0.06,
            f"core {tal['core']:.2f} vs {core_p:.2f} W, cladding {tal['cladding']:.1f} vs {clad_p:.1f} W")
 
@@ -255,6 +305,7 @@ if __name__ == "__main__":
     check_energy()
     check_cats_eyes()
     check_paraxial()
+    check_sourced()
     check_symmetry()
     check_heightfield()
     print("\nall checks pass" if not FAILS else f"\nFAILED: {FAILS}")

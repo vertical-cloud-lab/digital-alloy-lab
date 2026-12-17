@@ -28,6 +28,7 @@ import materials as M  # noqa: E402
 import surfaces as S  # noqa: E402
 
 N = 200_000
+WHICH = H.head_arg()
 TILTS = [0, 3, 6, 10, 15]
 KEYS = ["core", "cladding", "fiber_unguided", "ferrule", "qbh_face", "collimator_housing", "collimator_mount",
         "upper_tube", "focus_mount", "lower_tube", "window_mount", "window_abs", "drawer", "bore", "tip_face",
@@ -49,9 +50,9 @@ def main():
     t0 = time.time()
     rows = []
     seed = 500
-    for lens in ["ideal", "planoconvex"]:
+    for lens in ["ideal", H.REAL_LENS[WHICH]]:
         for dz in [19.0, -19.0]:
-            h = H.trim_focus(H.Head(lens=lens, defocus=dz))
+            h = H.trim_focus(H.make(WHICH, lens=lens, defocus=dz))
             for al, fin, mat, sig in plates():
                 for tilt in TILTS:
                     seed += 1
@@ -61,8 +62,9 @@ def main():
                     rows.append(dict(lens=lens, defocus=dz, alloy=al, finish=fin, R0=round(mat.R0, 4), sigma=sig,
                                      tilt=tilt, **{k: round(tal.get(k, 0.0), 4) for k in KEYS}))
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / "flat.json").write_text(json.dumps(dict(note=__doc__.split("\n\n")[0], n_rays=N, rows=rows,
-                                                             seconds=round(time.time() - t0, 1)), indent=1))
+    (HERE / "out" / H.out_name("flat", WHICH)).write_text(json.dumps(
+        dict(note=__doc__.split("\n\n")[0], n_rays=N, head=WHICH, rows=rows, seconds=round(time.time() - t0, 1)),
+        indent=1))
     for r in rows:
         if r["lens"] == "ideal" and r["alloy"] in ("NAB", "steel"):
             print(f"{r['defocus']:+.0f} {r['alloy']:6s} {r['finish']:8s} tilt {r['tilt']:2d}: core {r['core']:7.3f} "

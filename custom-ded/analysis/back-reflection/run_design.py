@@ -9,14 +9,15 @@ direction, powder) at each head tilt, this re-runs the trace with more rays and 
     center-to-edge temperature rise of an edge-cooled fused-silica disk with a Gaussian absorbed profile,
         dT = P / (4 pi k t) * (ln(2 b^2 / w^2) + 0.5772)       (radial conduction only; an upper bound, gas cooling
                                                                   of the faces is left out)
-    with k 1.38 W/m K (fused silica), t 5 mm, b 15 mm (the window's held edge) and w the 1/e2 radius of each footprint
+    with k 1.38 W/m K (fused silica), t the window's thickness (2 mm in the sourced head, 5 mm in the estimated one),
+    b its held edge (clear aperture / 2 + 2 mm: 19 and 15 mm) and w the 1/e2 radius of each footprint
     (sqrt(2) x its rms radius); for a clean (1e-4 per pass), fumed (3e-3, the model's default) and dirty (2e-2) window;
   - the monitor signals, as watts of returned light at each place a photodiode could look: the tap above the focus lens
     (what leaves the focus lens upward, mon_tap), the light through the window (all the return entering the head) and
     the head's walls below the focus lens.
 
     python run_design.py      # about 2 min; needs out/pool_scan.json and out/bead.json
-Writes out/design.json and out/design.md.
+Writes out/design.json and out/design.md (`--head A`: out/design_headA.*).
 """
 from __future__ import annotations
 
@@ -37,15 +38,18 @@ from run_bead import SHAPES  # noqa: E402
 
 N = 200_000
 TILTS = [0, 3, 6, 10, 15]
-K_FS, T_WIN, B_WIN = 1.38, 5e-3, 15e-3
+K_FS = 1.38
+WHICH = H.head_arg()
 WIN_ABS = {"clean": 1e-4, "fumed": 3e-3, "dirty": 2e-2}
 
 
-def dT_disk(P, w_m):
+def dT_disk(P, w_m, h):
+    """Center-to-edge rise of the window (thickness h.win_t, held at radius b = clear aperture / 2 + 2 mm)."""
+    t_m, b_m = h.win_t * 1e-3, (h.win_ca / 2 + 2.0) * 1e-3
     if P <= 0 or not np.isfinite(w_m) or w_m <= 0:
         return 0.0
-    w_m = min(w_m, B_WIN * 0.9)
-    return P / (4 * math.pi * K_FS * T_WIN) * (math.log(2 * B_WIN ** 2 / w_m ** 2) + 0.5772)
+    w_m = min(w_m, b_m * 0.9)
+    return P / (4 * math.pi * K_FS * t_m) * (math.log(2 * b_m ** 2 / w_m ** 2) + 0.5772)
 
 
 def rms_radius(rays):
@@ -86,14 +90,14 @@ def cases():
         out.append(("cold plate: polished Cu", 19.0, S.Plane(cu["polished"], tilt_deg=tilt), tilt))
         out.append(("cold plate: grit-blasted Cu", 19.0, S.Plane(cu["oxidized"], sigma=0.4, tilt_deg=tilt), tilt))
         out.append(("cold plate: grit-blasted 316 pad", 19.0, S.Plane(st["oxidized"], sigma=0.4, tilt_deg=tilt), tilt))
-    pool = json.loads((HERE / "out" / "pool_scan.json").read_text())
+    pool = json.loads((HERE / "out" / H.out_name("pool_scan", WHICH)).read_text())
     for tilt in TILTS:
         env = [e for e in pool["envelope"] if e["tilt"] == tilt]
         w = max((e["worst"] for e in env), key=lambda r: r["core"] + r["cladding"])
         Rc = w["Rc"] if w["Rc"] is not None else math.inf
         out.append((f"worst smooth cap (Rc {Rc:g} mm, {w['w']:g} mm wide, offset {w['y0']:g})", w["defocus"],
                     S.Cap(Rc, w["w"], cu["liquid_hi"], cu["polished"], y0=w["y0"], tilt_deg=tilt), tilt))
-    bead = json.loads((HERE / "out" / "bead.json").read_text())
+    bead = json.loads((HERE / "out" / H.out_name("bead", WHICH)).read_text())
     for tilt in TILTS:
         for label, azs in (("bead, beam pointing back at the bead (drag)", (90,)),
                            ("bead, beam pointing along the travel (push)", (270,)),
@@ -115,7 +119,7 @@ def main():
     rows = []
     for i, (label, dz, work, tilt) in enumerate(cases()):
         if dz not in heads:
-            heads[dz] = H.trim_focus(H.Head(lens="planoconvex", defocus=dz))
+            heads[dz] = H.trim_focus(H.make(WHICH, defocus=dz))
             fwd_r[dz] = forward_radius(heads[dz])
         h = heads[dz]
         n = N // 4 if isinstance(work, PowderLayer) else N
@@ -123,13 +127,14 @@ def main():
         g = groups(tal)
         r_ret = rms_radius(ex["leaving"]) * 1e-3
         r_fwd = fwd_r[dz] * 1e-3
-        P_fwd_win = h.P * (1 - h.ar_R) ** 6           # the forward beam reaching the window (estimate, AR losses)
+        P_fwd_win = h.P * (1 - h.ar_R) ** (6 + 2 * (h.ucg_t > 0))   # the forward beam at the window (AR losses)
         win = {}
         for k, a in WIN_ABS.items():
             pf, pr = a * P_fwd_win, a * g["through_window"]
             win[k] = dict(P_abs_fwd=round(pf, 2), P_abs_return=round(pr, 2),
-                          dT_fwd_K=round(dT_disk(pf, math.sqrt(2) * r_fwd), 1),
-                          dT_total_K=round(dT_disk(pf, math.sqrt(2) * r_fwd) + dT_disk(pr, math.sqrt(2) * r_ret), 1))
+                          dT_fwd_K=round(dT_disk(pf, math.sqrt(2) * r_fwd, h), 1),
+                          dT_total_K=round(dT_disk(pf, math.sqrt(2) * r_fwd, h) + dT_disk(pr, math.sqrt(2) * r_ret, h),
+                                           1))
         rows.append(dict(case=label, tilt=tilt, defocus=dz, **{k: round(v, 3) for k, v in g.items()},
                          return_rms_radius_at_window_mm=round(r_ret * 1e3, 2),
                          forward_rms_radius_at_window_mm=round(r_fwd * 1e3, 2), window=win,
@@ -139,9 +144,10 @@ def main():
               f"window {g['through_window']:6.1f} | window dT fumed {win['fumed']['dT_total_K']:6.1f} K "
               f"(fwd alone {win['fumed']['dT_fwd_K']:.1f})", flush=True)
     out = dict(note=__doc__.split("\n\n")[0], n_rays=N, rows=rows)
-    (HERE / "out" / "design.json").write_text(json.dumps(out, indent=1))
+    (HERE / "out" / H.out_name("design", WHICH)).write_text(json.dumps(out, indent=1))
     L = ["# Loads and monitor signals for the cases that matter (generated by run_design.py)\n",
-         "1 kW, plano-convex lenses. Watts. 'Fiber end' = core + cladding + the end cap's holder and the QBH face; "
+         f"1 kW, head {WHICH} ({H.REAL_LENS[WHICH]} lenses). Watts. 'Fiber end' = core + cladding + the end cap's "
+         "holder and the QBH face; "
          "'tap' = the return leaving the focus lens upward (what a tap in the collimated space sees); 'window' = all "
          "the return entering the head. Window temperature rise: fumed window (0.3 % absorbed per pass), center to "
          "edge, conduction only (an upper bound; estimate).\n",
@@ -153,7 +159,7 @@ def main():
         L.append(f"| {r['case']} | {r['tilt']}° | {r['fiber_end']:.1f} | {r['core']:.2f} | {r['cladding']:.1f} | "
                  f"{r['walls_all']:.1f} | {r['nozzle']:.1f} | {r['tap']:.1f} | {r['through_window']:.1f} | "
                  f"{w['dT_fwd_K']:.0f} → {w['dT_total_K']:.0f} |")
-    (HERE / "out" / "design.md").write_text("\n".join(L) + "\n")
+    (HERE / "out" / H.out_name("design", WHICH, ext=".md")).write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":

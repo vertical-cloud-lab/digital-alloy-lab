@@ -37,6 +37,7 @@ import materials as M  # noqa: E402
 import surfaces as S  # noqa: E402
 
 QUICK = "--quick" in sys.argv
+WHICH = H.head_arg()
 N = 12_000 if QUICK else 40_000
 TILTS = [0, 3, 6, 10, 15]
 DEFOCUS = [19.0, -19.0]
@@ -53,7 +54,7 @@ _HEADS = {}
 
 def head(dz):
     if dz not in _HEADS:
-        _HEADS[dz] = H.trim_focus(H.Head(lens="planoconvex", defocus=dz))
+        _HEADS[dz] = H.trim_focus(H.make(WHICH, defocus=dz))
     return _HEADS[dz]
 
 
@@ -109,7 +110,7 @@ def main():
     out = dict(note=__doc__.split("\n\n")[0], n_rays=N, shapes=SHAPES, azims=AZIMS, rows=rows, worst_rerun=rows2,
                envelope=env, seconds=round(time.time() - t0, 1))
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out" / ("bead_quick.json" if QUICK else "bead.json")).write_text(json.dumps(out, indent=1))
+    (HERE / "out" / H.out_name("bead", WHICH, QUICK)).write_text(json.dumps(out, indent=1))
     for e in env:
         w = e["worst"]
         print(f"{e['mode']:5s} tilt {e['tilt']:2d}: core max {e['core_max']:7.2f} clad max {e['clad_max']:7.2f} "

@@ -34,6 +34,7 @@ import materials as M  # noqa: E402
 import surfaces as S  # noqa: E402
 
 QUICK = "--quick" in sys.argv
+WHICH = H.head_arg()
 N = 40_000 if QUICK else 100_000
 TILTS = [0, 3, 6, 10, 15]
 DEFOCUS = [19.0, -19.0]
@@ -51,7 +52,7 @@ _HEADS = {}
 def head(lens, dz):
     key = (lens, dz)
     if key not in _HEADS:
-        _HEADS[key] = H.trim_focus(H.Head(lens=lens, defocus=dz))
+        _HEADS[key] = H.trim_focus(H.make(WHICH, lens=lens, defocus=dz))
     return _HEADS[key]
 
 
@@ -94,7 +95,7 @@ def main():
     for (wp, dz, tilt), r in worst.items():
         seed += 1
         jobs2.append(("ideal", dz, tilt, r["Rc"], r["y0"], wp, 4 * N, seed))
-        jobs2.append(("planoconvex", dz, tilt, r["Rc"], r["y0"], wp, 4 * N, seed))
+        jobs2.append((H.REAL_LENS[WHICH], dz, tilt, r["Rc"], r["y0"], wp, 4 * N, seed))
     with ProcessPoolExecutor(max_workers=2) as ex:
         rows2 = list(ex.map(one, jobs2))
     env = []
@@ -112,7 +113,7 @@ def main():
     out = dict(note=__doc__.split("\n\n")[0], n_rays=N, w_pools=W_POOLS, radii=RADII, offsets=OFFSETS,
                rows=rows, worst_rerun=rows2, envelope=env, seconds=round(time.time() - t0, 1))
     (HERE / "out").mkdir(exist_ok=True)
-    name = "pool_scan_quick.json" if QUICK else "pool_scan.json"
+    name = H.out_name("pool_scan", WHICH, QUICK)
     (HERE / "out" / name).write_text(json.dumps(out, indent=1, default=lambda x: None if x != x else x))
     for e in env:
         w = e["worst"]
