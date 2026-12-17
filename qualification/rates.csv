@@ -23,6 +23,7 @@ R-PROOF,unit,1000,4000,,,"hydrostatic proof test with hold, per unit",estimate (
 R-LEAK,unit,500,2500,,,helium mass-spectrometer leak test (ASTM E499/E1603),estimate (draft 1): judgment from typical commercial and university lab prices; being sourced
 R-BURST,unit,3000,12000,,,"hydrostatic burst test, hold at design burst and optionally to failure",estimate (draft 1): judgment from typical commercial and university lab prices; being sourced
 R-CYCLE,unit,8000,30000,,,"pressure cycling, about 1,000 cycles",estimate (draft 1): judgment from typical commercial and university lab prices; being sourced
+R-TCYC,campaign,4000,15000,,,"thermal cycling of a component in an ambient-pressure thermal chamber, about 12 cycles, instrumented",estimate (draft 1): judgment from typical commercial and university lab prices; being sourced
 R-VIB,unit,10000,40000,,,"random vibration on a shaker, three axes, with fixture design and fabrication",estimate (draft 1): judgment from typical commercial and university lab prices; being sourced
 R-TVAC,campaign,15000,60000,,,"thermal vacuum cycling of a component (chamber days, instrumentation)",estimate (draft 1): judgment from typical commercial and university lab prices; being sourced
 R-HOTFIRE,campaign,250000,1500000,,,"hot-fire campaign of a 1,000-2,000 lbf LOX/H2 or LOX/CH4 injector (stand time, propellants, crew); placeholder until sourced",estimate (draft 1): judgment from typical commercial and university lab prices; being sourced

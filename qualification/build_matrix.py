@@ -96,6 +96,8 @@ RATES = {
                     what="hydrostatic burst test, hold at design burst and optionally to failure"),
     "R-CYCLE": dict(unit="unit", out=(8000, 30000), byu=None,
                     what="pressure cycling, about 1,000 cycles"),
+    "R-TCYC": dict(unit="campaign", out=(4000, 15000), byu=None,
+                   what="thermal cycling of a component in an ambient-pressure thermal chamber, about 12 cycles, instrumented"),
     "R-VIB": dict(unit="unit", out=(10000, 40000), byu=None,
                   what="random vibration on a shaker, three axes, with fixture design and fabrication"),
     "R-TVAC": dict(unit="campaign", out=(15000, 60000), byu=None,
@@ -166,6 +168,7 @@ SOURCES = {
     "ASTM-F42": ("ASTM F42 / ISO TC 261 specifications: F3056 (IN625 PBF), F2924 and F3001 (Ti-6Al-4V PBF), F3302 (Ti alloys PBF), F3318 (AlSi10Mg PBF-LB), F3213 (CoCrMo PBF), F3301 (post-processing), ISO/ASTM 52904, 52907, 52941", "https://www.astm.org/products-services/standards-and-publications/standards/additive-manufacturing-technology-standards.html"),
     "ASTM-METHODS": ("ASTM test methods named in the row (E8/E8M, E21, E466, E606, E399, E1820, E647, E139, E1409, E1447, E1941, E2371, E1019, B311, B212, B213, B527, B822, E1570, E1695, E499, E1603)", "https://www.astm.org/"),
     "SDL-TANK": ("Qualification of 3D-Printed Titanium Volume-Optimized Propulsion Tanks for Small Satellites, SSC24-XI-06 (Space Dynamics Laboratory, Velo3D, ATI; SmallSat 2024)", "https://digitalcommons.usu.edu/smallsat/2024/all2024/128"),
+    "SDL-PRES": ("Qualification of Titanium 3D-Printed Volume-Optimized Propulsion Tanks for Small Satellites, SDL/25-3921 (Space Dynamics Laboratory Publications, paper 386, 2025): standards followed, Class A1 and fracture-critical classification, specimen plan (30 tensile, 12 LCF, 12 HCF, 2 KIc, 6 da/dN, 1 density, 1 composition, 4 thin wall), test sequence and results; read through the Edison trajectory in qualification/edison/", "https://digitalcommons.usu.edu/sdl_pubs/386"),
     "NASA-1.2K": ("Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments and Hot-Fire Testing Results, AIAA-2018-4625 (NASA MSFC)", "https://ntrs.nasa.gov/citations/20180006344"),
     "NASA-2013-HOTFIRE": ("Hot-Fire Tests Show 3-D Printed Rocket Parts Rival Traditionally Manufactured Parts (NASA MSFC, 2013)", "https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/hot-fire-tests-show-3-d-printed-rocket-parts-rival-traditionally-manufactured-parts/"),
     "GE-LEAP": ("The transformation: the 3D walnut-sized part that changed how GE builds jet engines (GE, 2018)", "https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines"),
@@ -354,94 +357,115 @@ add(P, "P1-T09", "part", "review", "G5", "", "Qualification review: design value
 
 # =============================================================================================
 # P2-tank: SDL / Velo3D half-ESPA Ti-6Al-4V propellant tank (spacecraft propulsion; qualified 2024)
-# Route: range-safety pressure vessel (AFSPCMAN 91-710 Vol. 3 ch. 12, AIAA S-080), NASA-STD-6030 class,
-# fracture critical (NASA-STD-5019A). Point design: SDL's printed-coupon program.
+# Route: what SDL did and published (SDL-PRES, SDL-TANK): NASA-STD-6030 Class A1 part, fracture critical
+# per NASA-STD-5019, pressure vessel per AFSPCMAN 91-710 Vol. 3 and AIAA S-080, GEVS environments. Material
+# data by a point-design coupon program (68 specimens), not statistically based allowables; SDL lists a
+# full NASA-STD-6030 material property suite as future work. Test tanks: SN1 (full qualification
+# sequence), SN2 (pressure cycling to failure), SN6 (burst to failure).
 # =============================================================================================
 P = "P2-tank"
-add(P, "P2-M01", "material", "test", "G1", "", "Powder lot acceptance (Ti-6Al-4V grade 5 or 23; oxygen is the watch item)",
-    "ASTM F2924 / F3001 chemistry; AMS 7002; ISO/ASTM 52907; ASTM E1409, E1447", 3, "powder lot", route="spec acceptance",
-    rate="R-POWDER", days=(10, 25), where="BYU+outside", lab="BYU: SEM, ICP-MS; outside: O/N/H, PSD, flow", source="ASTM-F42; AMS7002; BYU-EQUIP")
-add(P, "P2-P01", "process", "process", "G2", "", "Machine qualification of a large-format LPBF machine (about 315 mm build circle)",
+S_SDL = "SDL-PRES; SDL-TANK"
+add(P, "P2-M01", "material", "test", "G1", "", "Powder lot acceptance (Ti-6Al-4V grade 5; SDL used a 53/20 um grade 5 powder; oxygen is the watch item)",
+    "ASTM F2924 / F3302 chemistry; AMS 7002; ISO/ASTM 52907; ASTM E1409, E1447", 3, "powder lot", route="spec acceptance",
+    rate="R-POWDER", days=(10, 25), where="BYU+outside", lab="BYU: SEM, ICP-MS; outside: O/N/H, PSD, flow", source="SDL-PRES; ASTM-F42; AMS7002; BYU-EQUIP")
+add(P, "P2-P01", "process", "process", "G2", "", "Machine qualification of a large-format LPBF machine (Velo3D Sapphire class, 315 mm build circle)",
     "NASA-STD-6033; AMS 7032; ISO/ASTM 52941", 1, "machine", route="machine qualification", cost=(20000, 80000),
     method="estimate: calibrations and artifact builds on a large-format machine (judgment)", days=(20, 60), where="outside",
     lab="large-format LPBF service bureau (the tank does not fit FT-1; FT-1 prints the T3 wall-and-vane coupon only)",
-    source="NASA-STD-6033; AMS7032; SDL-TANK")
-add(P, "P2-P02", "process", "build", "G2", "", "QMP builds with coupon blanks across the plate",
-    "NASA-STD-6033 QMP; AMS 7003", 3, "build", route="QMP qualification", rate="R-BUILD", days=(15, 45), where="outside",
-    lab="large-format LPBF service bureau", deps="P2-P01; P2-M01", source="NASA-STD-6033; AMS7003")
-add(P, "P2-P03", "process", "process", "G2", "", "Stress relief (AMS 2801) and HIP of QMP builds",
-    "AMS 2801; ASTM F3001 HIP; ASTM F3301", 2, "furnace or HIP run", route="QMP qualification", rate="R-HIP", days=(15, 40),
-    where="outside", lab="HIP and vacuum heat-treat vendor", deps="P2-P02", source="SDL-TANK; ASTM-F42",
-    notes="SDL: stress relief 593 C for 2 h, HIP 900 C and 100 MPa for 2 h.")
+    source="NASA-STD-6033; AMS7032; SDL-PRES")
+add(P, "P2-P02", "process", "build", "G2", "", "Specimen builds: tensile, fatigue, fracture and thin-wall blanks in Z, XY and 45 deg, machined and net shape",
+    "NASA-STD-6030 (QMP evidence); AMS 7003", 2, "build", route="point design (SDL)", rate="R-BUILD", days=(15, 45), where="outside",
+    lab="large-format LPBF service bureau", deps="P2-P01; P2-M01", source="SDL-PRES; NASA-STD-6030; AMS7003",
+    notes="SDL printed its specimens with the tanks at the same vendor; two builds is an estimate.")
+add(P, "P2-P03", "process", "process", "G2", "", "Vacuum stress relief (593 C, 2 h, argon fan cool) and HIP (899 C, 2 h, 103 MPa) of specimen builds",
+    "AMS 2801 stress relief; ASTM F3302 / F3001 HIP; ASTM F3301", 2, "furnace or HIP run", route="point design (SDL)", rate="R-HIP", days=(15, 40),
+    where="outside", lab="HIP and vacuum heat-treat vendor", deps="P2-P02", source="SDL-PRES; SDL-TANK; ASTM-F42",
+    notes="SDL: vacuum stress relief 1,100 F for 2 h, HIP 1,650 F for 2 h at 15,000 psi.")
 nA, nB, nR = strength_counts(3)
-add(P, "P2-M02", "material", "test", "G3", "", "Room-temperature tensile, XY, Z and 45 deg",
-    "ASTM E8/E8M; MMPDS ch. 9", nR, "specimen", nA, nB, nR, "point design", rate="R-TEN", days=(15, 40),
-    where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P2-P03", source="SDL-TANK; MMPDS; BYU-EQUIP",
-    notes="Point design as SDL did; strength analysis can fall back on MMPDS wrought Ti-6Al-4V A-basis values with a knockdown. Placeholder count until SDL's coupon numbers are read.")
+add(P, "P2-M02", "material", "test", "G3", "", "Room-temperature tensile: 24 E8 (Z, XY, 45 deg; machined and as-printed) + 6 rectangular net-shape",
+    "ASTM E8/E8M", 30, "specimen", nA, nB, 30, "point design (SDL)", rate="R-TEN", days=(15, 40),
+    where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P2-P03", source="SDL-PRES; MMPDS; BYU-EQUIP",
+    notes="SDL's counts. Strength analysis used mean-minus-3-sigma of these data and wrought values; A- and B-basis columns are what statistically based allowables would need.")
 nA, nB, nR = fatigue_counts(2)
-add(P, "P2-M03", "material", "test", "G3", "", "Low-cycle fatigue (pressure cycles 40-400 psi drive it)",
-    "ASTM E606; ASTM E739", nR, "specimen", nA, nB, nR, "point design", rate="R-LCF", days=(25, 60), where="BYU+outside",
-    lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P2-P03", source="SDL-TANK; ASTM-E739; BYU-EQUIP")
-add(P, "P2-M04", "material", "test", "G3", "", "High-cycle fatigue (random vibration drives it)",
-    "ASTM E466; ASTM E739", nR, "specimen", nA, nB, nR, "point design", rate="R-HCF", days=(25, 70), where="BYU+outside",
-    lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P2-P03", source="SDL-TANK; ASTM-E739; BYU-EQUIP")
-add(P, "P2-M05", "material", "test", "G3", "", "Fracture toughness and fatigue crack growth (NASGRO inputs)",
-    "ASTM E399; ASTM E647; NASA-STD-5019A", 12, "specimen", "n/a", "n/a", 12, "point design",
-    cost=(6 * 1200 + 6 * 2500, 6 * 3500 + 6 * 6000), method="estimate: 6 toughness x $1,200-3,500 + 6 crack-growth x $2,500-6,000 (R-KIC, R-FCGR)",
-    days=(30, 75), where="outside", lab=OUT_LAB, deps="P2-P03", source="SDL-TANK; NASA-STD-5019; RATES")
+add(P, "P2-M03", "material", "test", "G3", "", "Low-cycle fatigue, strain controlled, R = 0.1, machined and as-printed Z (pressure cycles drive it)",
+    "ASTM E606; ASTM E739", 12, "specimen", nA, nB, 12, "point design (SDL)", rate="R-LCF", days=(25, 60), where="BYU+outside",
+    lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P2-P03", source="SDL-PRES; ASTM-E739; BYU-EQUIP")
+add(P, "P2-M04", "material", "test", "G3", "", "High-cycle fatigue, stress controlled, R = 0.1, machined and as-printed (random vibration drives it)",
+    "ASTM E466; ASTM E739", 12, "specimen", nA, nB, 12, "point design (SDL)", rate="R-HCF", days=(25, 70), where="BYU+outside",
+    lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P2-P03", source="SDL-PRES; ASTM-E739; BYU-EQUIP")
+add(P, "P2-M05", "material", "test", "G3", "", "Fracture toughness, EDM-notched printed specimens (SDL: KIc 53.6 ksi-in^0.5, used in NASGRO)",
+    "ASTM E399; NASA-STD-5019A", 2, "specimen", "n/a", "n/a", 2, "point design (SDL)", rate="R-KIC",
+    days=(20, 50), where="outside", lab=OUT_LAB, deps="P2-P03", source="SDL-PRES; NASA-STD-5019")
+add(P, "P2-M09", "material", "test", "G3", "", "Fatigue crack growth rate, C(T), full da/dN curve to threshold (SDL: dKth 2.9 ksi-in^0.5)",
+    "ASTM E647; NASA-STD-5019A", 6, "specimen", "n/a", "n/a", 6, "point design (SDL)", rate="R-FCGR",
+    days=(30, 75), where="outside", lab=OUT_LAB, deps="P2-P03", source="SDL-PRES; NASA-STD-5019")
 add(P, "P2-M06", "material", "test", "G3", "", "Chemistry: O, N, H, C and elements",
-    "ASTM E1409, E1447, E1941, E2371", 6, "sample", route="spec acceptance", rate="R-CHEM", days=(10, 25), where="BYU+outside",
-    lab=BYU_CHEM, deps="P2-P03", source="SDL-TANK; ASTM-METHODS; BYU-EQUIP")
-add(P, "P2-M07", "material", "test", "G3", "", "Density and microstructure",
-    "ASTM B311; ASTM E1245; ASTM E3", 6, "specimen", route="process control", rate="R-MET", days=(7, 20), where="BYU",
-    lab=BYU_MET, deps="P2-P03", source="SDL-TANK; BYU-EQUIP")
+    "ASTM E1409, E1447, E1941, E2371", 1, "sample", route="point design (SDL)", rate="R-CHEM", days=(10, 25), where="BYU+outside",
+    lab=BYU_CHEM, deps="P2-P03", source="SDL-PRES; ASTM-METHODS; BYU-EQUIP")
+add(P, "P2-M07", "material", "test", "G3", "", "Density (and a metallographic section from the same blank)",
+    "ASTM B311; ASTM E1245; ASTM E3", 1, "specimen", route="point design (SDL)", rate="R-MET", days=(7, 20), where="BYU",
+    lab=BYU_MET, deps="P2-P03", source="SDL-PRES; BYU-EQUIP")
+add(P, "P2-M10", "material", "test", "G3", "", "Thin-wall specimens: printed wall thickness and soundness at the 0.125 in wall and the vanes",
+    "program-specific (NASA-STD-6030 surface texture and detail resolution)", 4, "specimen", route="point design (SDL)", rate="R-MET",
+    days=(7, 20), where="BYU", lab=f"{BYU_MET}; Keyence VHX-7000 for thickness", deps="P2-P03", source="SDL-PRES; NASA-STD-6030; BYU-EQUIP")
 add(P, "P2-M08", "material", "test", "G3", "", "Propellant compatibility (only for a green monopropellant; hydrazine has Ti-6Al-4V heritage)",
     "NASA-STD-6016; program-specific immersion test", 6, "coupon", route="if needed", cost=(10000, 40000),
     method="estimate: long-term immersion and analysis of 6 printed coupons (judgment)", days=(60, 180), where="outside",
-    lab="propellant compatibility lab", deps="P2-P03", source="NASA-STD-6016; SDL-TANK")
-add(P, "P2-P04", "process", "test", "G2", "", "CT technique qualification and flaw-detection demonstration (0.008-0.012 in flaws)",
+    lab="propellant compatibility lab", deps="P2-P03", source="NASA-STD-6016; SDL-PRES")
+add(P, "P2-P04", "process", "test", "G2", "", "CT technique qualification and flaw-detection demonstration (SDL's printed-properties case assumes a 0.008 in flaw)",
     "NASA-STD-5009B special NDE; ASTM E1570; MIL-HDBK-1823A", 1, "study", route="special NDE", rate="R-POD", days=(60, 150),
-    where="outside", lab="industrial CT lab able to scan a 300 mm titanium tank", deps="P2-P02", source="NASA-STD-5009; SDL-TANK",
-    notes="SDL scanned at 0.004 in pixels and resolved 0.008-0.012 in flaws.")
-add(P, "P2-P05", "process", "analysis", "G3", "", "Fracture-control safe-life and leak-before-burst analysis",
-    "NASA-STD-5019A; AIAA S-080; NASGRO", 1, "package", route="analysis", cost=(20000, 60000),
+    where="outside", lab="industrial CT lab able to scan a 300 mm titanium tank", deps="P2-P02", source="NASA-STD-5009; SDL-PRES; SDL-TANK",
+    notes="SDL ran NASGRO with 0.0875 in (standard NDE) and 0.008 in initial flaws; a flaw that small needs a demonstrated CT detection capability.")
+add(P, "P2-P05", "process", "analysis", "G3", "", "Structural, modal, bolted-joint and fracture (NASGRO SC30, 4 cases) analysis: 80 cycles = 4x mission safe life",
+    "NASA-STD-5019A; AIAA S-080; NASA-STD-5001; NASA-STD-5020", 1, "package", route="analysis", cost=(20000, 60000),
     method="estimate: 130-300 engineering hours at $150-200/h (judgment)", days=(20, 60), where="BYU+outside",
-    lab="BYU or the tank designer; range and customer review", deps="P2-M05; P2-P04", source="NASA-STD-5019; AIAA-S-080; SDL-TANK")
-add(P, "P2-T01", "part", "build", "G4", "", "Build four tanks (pre-production article and three qualification units)",
+    lab="BYU or the tank designer; range and customer review", deps="P2-M05; P2-M09; P2-P04", source="NASA-STD-5019; AIAA-S-080; SDL-PRES")
+add(P, "P2-T01", "part", "build", "G4", "", "Build test tanks: SN1 (qualification), SN2 (cycle to failure), SN6 (burst to failure) and a spare",
     "NASA-STD-6030 part production plan", 4, "tank", route="qualification articles", cost=(40000, 160000),
     method="estimate: 4 large-format builds at $10,000-40,000 each (machine days, about 98 in3 of part plus supports)",
-    days=(20, 60), where="outside", lab="large-format LPBF service bureau", deps="P2-P03", source="SDL-TANK")
-add(P, "P2-T02", "part", "process", "G4", "", "Post-process tanks: powder evacuation, stress relief, HIP, EDM off the plate, port machining, cleaning",
-    "AMS 2801; ASTM F3001; SDL process", 4, "tank", route="qualification articles", cost=(15000, 60000),
+    days=(20, 60), where="outside", lab="large-format LPBF service bureau", deps="P2-P03", source="SDL-PRES; SDL-TANK")
+add(P, "P2-T02", "part", "process", "G4", "", "Post-process tanks: depowder, stress relief, HIP, EDM off the plate, ports machined to 1/4 in, precision clean (Level 100)",
+    "AMS 2801; ASTM F3302; IEST-STD-CC1246 cleanliness", 4, "tank", route="qualification articles", cost=(15000, 60000),
     method="estimate: one HIP lot plus machining, EDM and precision cleaning of 4 tanks (judgment)", days=(20, 45),
-    where="outside", lab="HIP vendor and machine shop", deps="P2-T01", source="SDL-TANK")
-add(P, "P2-T03", "part", "inspection", "G4", 1, "CT, dimensions and internal volume of each tank",
-    "NASA-STD-5009B; ASTM E1570; AS9102", 4, "part", route="every article", rate="R-CT-L", fixed=(1500, 6000), days=(10, 30),
-    where="outside", lab="industrial CT lab", deps="P2-T02; P2-P04", source="SDL-TANK; NASA-STD-5009")
-add(P, "P2-T04", "part", "test", "G4", 2, "Proof test at 1.5x MEOP (600 psi), each tank",
-    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080; NASA-STD-5001", 4, "unit", route="acceptance (every unit)", rate="R-PROOF",
-    days=(3, 10), where="outside", lab="hydrostatic test lab", deps="P2-T03", source="SDL-TANK; AFSPCMAN-91-710; AIAA-S-080")
-add(P, "P2-T05", "part", "test", "G4", 3, "Helium leak test, each tank",
-    "ASTM E499 / E1603; AIAA S-080", 4, "unit", route="acceptance (every unit)", rate="R-LEAK", days=(3, 10), where="outside",
-    lab="leak test lab", deps="P2-T04", source="AIAA-S-080; ASTM-METHODS")
-add(P, "P2-T06", "part", "test", "G4", 4, "Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, 70% water fill at 400 psi",
+    where="outside", lab="HIP vendor, machine shop, precision cleaning", deps="P2-T01", source="SDL-PRES; SDL-TANK",
+    notes="SDL reached better than Level 100 particulate and R5E-2 non-volatile residue.")
+add(P, "P2-T03", "part", "inspection", "G4", 1, "CT before testing: wall thickness, vanes, voids, inclusions, internal volume",
+    "NASA-STD-5009B; ASTM E1570; AS9102", 3, "part", route="every test tank", rate="R-CT-L", fixed=(1500, 6000), days=(10, 30),
+    where="outside", lab="industrial CT lab", deps="P2-T02; P2-P04", source="SDL-PRES; NASA-STD-5009")
+add(P, "P2-T04", "part", "test", "G4", 2, "Proof test at 1.5x MEOP (600 psi)",
+    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080; NASA-STD-5001", 3, "unit", route="acceptance (every unit)", rate="R-PROOF",
+    days=(3, 10), where="outside", lab="hydrostatic test lab", deps="P2-T03", source="SDL-PRES; AFSPCMAN-91-710; AIAA-S-080")
+add(P, "P2-T08", "part", "test", "G4", 3, "Burst pressure hold at 2x MEOP (800 psi) on SN1, no deformation or leak",
+    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080", 1, "unit", route="qualification", rate="R-BURST", days=(3, 10),
+    where="outside", lab="hydrostatic burst cell", deps="P2-T04", source="SDL-PRES; AFSPCMAN-91-710; AIAA-S-080")
+add(P, "P2-T07", "part", "test", "G4", 4, "Pressure cycling 50-400 psi, 80 cycles (4x mission safe life) on SN1",
+    "AIAA S-080 qualification cycling; NASA-STD-5019A safe life", 1, "unit", route="qualification", rate="R-CYCLE", days=(5, 20),
+    where="outside", lab="hydrostatic test lab", deps="P2-T08", source="SDL-PRES; AIAA-S-080; NASA-STD-5019")
+add(P, "P2-T06", "part", "test", "G4", 5, "Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, at MEOP with nitrogen, 70% water fill",
     "GSFC-STD-7000 (GEVS); launch-vehicle environment", 1, "unit", route="qualification", rate="R-VIB", days=(15, 45),
-    where="outside", lab="environmental test lab with a shaker rated for a pressurized, water-filled tank", deps="P2-T05",
-    source="GEVS; SDL-TANK")
-add(P, "P2-T07", "part", "test", "G4", 5, "Pressure cycling 40-400 psi (SDL: 1,005 cycles on SN2)",
-    "AIAA S-080 qualification cycling; AFSPCMAN 91-710", 1, "unit", route="qualification", rate="R-CYCLE", days=(10, 30),
-    where="outside", lab="hydrostatic test lab", deps="P2-T06", source="SDL-TANK; AIAA-S-080")
-add(P, "P2-T08", "part", "test", "G4", 6, "Burst: hold 2x MEOP (800 psi), then to failure (SDL: 1,875 psi, leak before burst)",
-    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080", 2, "unit", route="qualification", rate="R-BURST", days=(5, 20),
-    where="outside", lab="hydrostatic burst cell", deps="P2-T07", source="SDL-TANK; AFSPCMAN-91-710; AIAA-S-080")
-add(P, "P2-T09", "part", "inspection", "G4", 7, "Post-test CT and fractography of the burst origin against the predicted fillet",
-    "NASA-STD-5019A; ASTM E1570", 2, "unit", route="qualification", cost=(3000, 12000),
-    method="estimate: 2 CT scans (R-CT-L) + SEM fractography (R-MET), judgment", days=(10, 30), where="BYU+outside",
-    lab=f"industrial CT; BYU Microscopy Center SEM for fractography", deps="P2-T08", source="SDL-TANK; BYU-EQUIP; RATES")
-add(P, "P2-T10", "part", "review", "G5", "", "Range-safety and qualification data package (pressure system compliance, MSPSP inputs)",
-    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080; NASA-STD-6030", 1, "package", route="certification", rate="R-REVIEW",
-    days=(30, 120), where="outside", lab="launch range safety office and the spacecraft customer, with BYU preparing the package",
-    deps="P2-T09; P2-P05; P2-M02; P2-M03; P2-M04; P2-M06; P2-M07", source="AFSPCMAN-91-710; AIAA-S-080; NASA-STD-6030")
+    where="outside", lab="environmental test lab with a shaker rated for a pressurized, water-filled tank", deps="P2-T07",
+    source="GEVS; SDL-PRES")
+add(P, "P2-T11", "part", "test", "G4", 6, "Thermal cycling, 12 cycles from -20 C to 80 C, at MEOP with nitrogen, 13 thermocouples",
+    "GSFC-STD-7000 (GEVS) thermal; program-specific", 1, "unit", route="qualification", rate="R-TCYC", days=(7, 21),
+    where="outside", lab="environmental test lab (thermal chamber)", deps="P2-T06", source="SDL-PRES; GEVS")
+add(P, "P2-T05", "part", "test", "G4", 7, "Leak tests at MEOP: helium sniffer, helium vacuum leak, nitrogen pressure decay",
+    "ASTM E499 / E1603; AIAA S-080", 1, "unit", route="qualification (and acceptance on flight units)", rate="R-LEAK", days=(3, 10),
+    where="outside", lab="leak test lab", deps="P2-T11", source="SDL-PRES; AIAA-S-080; ASTM-METHODS")
+add(P, "P2-T09", "part", "inspection", "G4", 8, "CT after testing: no deformation or damage against the pre-test scan",
+    "NASA-STD-5009B; ASTM E1570", 1, "unit", route="qualification", rate="R-CT-L", days=(7, 21), where="outside",
+    lab="industrial CT lab", deps="P2-T05", source="SDL-PRES; NASA-STD-5009")
+add(P, "P2-T12", "part", "test", "G4", 9, "Pressure cycling to failure on SN2 (more than 1,000 cycles against the 80 required)",
+    "AIAA S-080 (margin demonstration); NASA-STD-5019A", 1, "unit", route="qualification (to failure)", rate="R-CYCLE", days=(10, 30),
+    where="outside", lab="hydrostatic test lab", deps="P2-T04", source="SDL-PRES")
+add(P, "P2-T13", "part", "test", "G4", 10, "Burst to failure on SN6 (1,875 psi = 4.7x MEOP; crack through the 0.125 in wall, leak before burst) and fractography",
+    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080; NASA-STD-5019A", 1, "unit", route="qualification (to failure)", cost=(5000, 18000),
+    method="estimate: one burst-to-failure test (R-BURST) plus SEM fractography (R-MET)", days=(7, 25), where="BYU+outside",
+    lab="hydrostatic burst cell; BYU Microscopy Center SEM for fractography", deps="P2-T04", source="SDL-PRES; SDL-TANK; BYU-EQUIP; RATES")
+add(P, "P2-T10", "part", "review", "G5", "", "Range-safety and qualification data package (pressure system compliance, MSPSP inputs, launch-provider review)",
+    "AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080; NASA-STD-6030; launch-provider payload requirements", 1, "package", route="certification", rate="R-REVIEW",
+    days=(30, 120), where="outside", lab="launch range safety office, launch provider and the spacecraft customer, with BYU preparing the package",
+    deps="P2-T09; P2-T12; P2-T13; P2-P05; P2-M02; P2-M03; P2-M04; P2-M06; P2-M07; P2-M10", source="AFSPCMAN-91-710; AIAA-S-080; NASA-STD-6030; SDL-PRES",
+    notes="SDL: some launch providers accept AM tanks only by exception.")
 
 # =============================================================================================
 # P3-fuelnozzle: GE LEAP fuel nozzle tip (CoCr LPBF), print proxy the Delavan tip's exit end.

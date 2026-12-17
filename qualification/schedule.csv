@@ -25,29 +25,34 @@ P1-injector,P1-T06,part,"Water cold-flow calibration: flow coefficient per circu
 P1-injector,P1-T07,part,Hot-fire qualification campaign (starts and seconds to 2x or more the duty cycle),122,182,331,511,True,True
 P1-injector,P1-T08,part,"Post-fire CT, flow re-check and sectioning of one unit",182,197,511,551,True,True
 P1-injector,P1-T09,part,"Qualification review: design values, structural and fracture assessment, M&P approval",197,227,551,641,True,True
-P2-tank,P2-M01,material,Powder lot acceptance (Ti-6Al-4V grade 5 or 23; oxygen is the watch item),0,10,0,25,False,False
-P2-tank,P2-P01,process,Machine qualification of a large-format LPBF machine (about 315 mm build circle),0,20,0,60,True,True
-P2-tank,P2-P02,process,QMP builds with coupon blanks across the plate,20,35,60,105,True,True
-P2-tank,P2-P03,process,Stress relief (AMS 2801) and HIP of QMP builds,35,50,105,145,False,False
-P2-tank,P2-M02,material,"Room-temperature tensile, XY, Z and 45 deg",50,65,145,185,False,False
-P2-tank,P2-M03,material,Low-cycle fatigue (pressure cycles 40-400 psi drive it),50,75,145,205,False,False
-P2-tank,P2-M04,material,High-cycle fatigue (random vibration drives it),50,75,145,215,False,False
-P2-tank,P2-M05,material,Fracture toughness and fatigue crack growth (NASGRO inputs),50,80,145,220,False,False
+P2-tank,P2-M01,material,Powder lot acceptance (Ti-6Al-4V grade 5; SDL used a 53/20 um grade 5 powder; oxygen is the watch item),0,10,0,25,False,False
+P2-tank,P2-P01,process,"Machine qualification of a large-format LPBF machine (Velo3D Sapphire class, 315 mm build circle)",0,20,0,60,True,True
+P2-tank,P2-P02,process,"Specimen builds: tensile, fatigue, fracture and thin-wall blanks in Z, XY and 45 deg, machined and net shape",20,35,60,105,True,True
+P2-tank,P2-P03,process,"Vacuum stress relief (593 C, 2 h, argon fan cool) and HIP (899 C, 2 h, 103 MPa) of specimen builds",35,50,105,145,False,False
+P2-tank,P2-M02,material,"Room-temperature tensile: 24 E8 (Z, XY, 45 deg; machined and as-printed) + 6 rectangular net-shape",50,65,145,185,False,False
+P2-tank,P2-M03,material,"Low-cycle fatigue, strain controlled, R = 0.1, machined and as-printed Z (pressure cycles drive it)",50,75,145,205,False,False
+P2-tank,P2-M04,material,"High-cycle fatigue, stress controlled, R = 0.1, machined and as-printed (random vibration drives it)",50,75,145,215,False,False
+P2-tank,P2-M05,material,"Fracture toughness, EDM-notched printed specimens (SDL: KIc 53.6 ksi-in^0.5, used in NASGRO)",50,70,145,195,False,False
+P2-tank,P2-M09,material,"Fatigue crack growth rate, C(T), full da/dN curve to threshold (SDL: dKth 2.9 ksi-in^0.5)",50,80,145,220,False,False
 P2-tank,P2-M06,material,"Chemistry: O, N, H, C and elements",50,60,145,170,False,False
-P2-tank,P2-M07,material,Density and microstructure,50,57,145,165,False,False
+P2-tank,P2-M07,material,Density (and a metallographic section from the same blank),50,57,145,165,False,False
+P2-tank,P2-M10,material,Thin-wall specimens: printed wall thickness and soundness at the 0.125 in wall and the vanes,50,57,145,165,False,False
 P2-tank,P2-M08,material,Propellant compatibility (only for a green monopropellant; hydrazine has Ti-6Al-4V heritage),50,110,145,325,False,False
-P2-tank,P2-P04,process,CT technique qualification and flaw-detection demonstration (0.008-0.012 in flaws),35,95,105,255,True,True
-P2-tank,P2-P05,process,Fracture-control safe-life and leak-before-burst analysis,95,115,255,315,False,False
-P2-tank,P2-T01,part,Build four tanks (pre-production article and three qualification units),50,70,145,205,False,False
-P2-tank,P2-T02,part,"Post-process tanks: powder evacuation, stress relief, HIP, EDM off the plate, port machining, cleaning",70,90,205,250,False,False
-P2-tank,P2-T03,part,"CT, dimensions and internal volume of each tank",95,105,255,285,True,True
-P2-tank,P2-T04,part,"Proof test at 1.5x MEOP (600 psi), each tank",105,108,285,295,True,True
-P2-tank,P2-T05,part,"Helium leak test, each tank",108,111,295,305,True,True
-P2-tank,P2-T06,part,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, 70% water fill at 400 psi",111,126,305,350,True,True
-P2-tank,P2-T07,part,"Pressure cycling 40-400 psi (SDL: 1,005 cycles on SN2)",126,136,350,380,True,True
-P2-tank,P2-T08,part,"Burst: hold 2x MEOP (800 psi), then to failure (SDL: 1,875 psi, leak before burst)",136,141,380,400,True,True
-P2-tank,P2-T09,part,Post-test CT and fractography of the burst origin against the predicted fillet,141,151,400,430,True,True
-P2-tank,P2-T10,part,"Range-safety and qualification data package (pressure system compliance, MSPSP inputs)",151,181,430,550,True,True
+P2-tank,P2-P04,process,CT technique qualification and flaw-detection demonstration (SDL's printed-properties case assumes a 0.008 in flaw),35,95,105,255,True,True
+P2-tank,P2-P05,process,"Structural, modal, bolted-joint and fracture (NASGRO SC30, 4 cases) analysis: 80 cycles = 4x mission safe life",95,115,255,315,False,False
+P2-tank,P2-T01,part,"Build test tanks: SN1 (qualification), SN2 (cycle to failure), SN6 (burst to failure) and a spare",50,70,145,205,False,False
+P2-tank,P2-T02,part,"Post-process tanks: depowder, stress relief, HIP, EDM off the plate, ports machined to 1/4 in, precision clean (Level 100)",70,90,205,250,False,False
+P2-tank,P2-T03,part,"CT before testing: wall thickness, vanes, voids, inclusions, internal volume",95,105,255,285,True,True
+P2-tank,P2-T04,part,Proof test at 1.5x MEOP (600 psi),105,108,285,295,True,True
+P2-tank,P2-T08,part,"Burst pressure hold at 2x MEOP (800 psi) on SN1, no deformation or leak",108,111,295,305,True,True
+P2-tank,P2-T07,part,"Pressure cycling 50-400 psi, 80 cycles (4x mission safe life) on SN1",111,116,305,325,True,True
+P2-tank,P2-T06,part,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, at MEOP with nitrogen, 70% water fill",116,131,325,370,True,True
+P2-tank,P2-T11,part,"Thermal cycling, 12 cycles from -20 C to 80 C, at MEOP with nitrogen, 13 thermocouples",131,138,370,391,True,True
+P2-tank,P2-T05,part,"Leak tests at MEOP: helium sniffer, helium vacuum leak, nitrogen pressure decay",138,141,391,401,True,True
+P2-tank,P2-T09,part,CT after testing: no deformation or damage against the pre-test scan,141,148,401,422,True,True
+P2-tank,P2-T12,part,"Pressure cycling to failure on SN2 (more than 1,000 cycles against the 80 required)",108,118,295,325,False,False
+P2-tank,P2-T13,part,"Burst to failure on SN6 (1,875 psi = 4.7x MEOP; crack through the 0.125 in wall, leak before burst) and fractography",108,115,295,320,False,False
+P2-tank,P2-T10,part,"Range-safety and qualification data package (pressure system compliance, MSPSP inputs, launch-provider review)",148,178,422,542,True,True
 P3-fuelnozzle,P3-M01,material,Powder lot acceptance (Co-28Cr-6Mo),0,10,0,25,False,False
 P3-fuelnozzle,P3-P01,process,Machine qualification,0,20,0,60,True,True
 P3-fuelnozzle,P3-P02,process,"Process qualification builds: key process variables frozen, process control plan",20,40,60,110,True,True
