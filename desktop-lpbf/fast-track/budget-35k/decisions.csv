@@ -39,13 +39,13 @@ Chilled-water loop (L10w): a TEYU CW-6000DN chiller,L10w,id,sub,,substitute,if F
 Zaber X-VSR20A piston (M2): the BYU-built screw piston,B0176,bom,sub,,substitute,"upgrade, and with the T3 bed (100 N for its two O-rings)",3,"a BYU-built SFU1204 ball-screw piston with a closed-loop NEMA 17 (issue 435) in place of the Zaber X-VSR20A: new build, new ftctl backend, commissioning time",Sterling's follow-up of Dec 17 05:51 UTC; pareto/byu-built/research/stage_parts.csv group B; pareto/byu-built/checks.md
 Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay,B0227,bom,sub,,substitute,"upgrade (encoder, 104 mm/s)",3,"a used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns",motion-alternatives/README.md on PR 484 (option H); Sterling's follow-up of Dec 17 05:51 UTC
 New Dell PC (C1): a refurbished OptiPlex 7060,C1,id,sub,,substitute,never (the refurbished tower stays),1,a refurbished tower with a full-height PCIe x16 slot in place of a new Dell Pro Tower,lean/README.md: refurbished OptiPlex 7060 tower; inventory.csv found no spare PC
-"Bulk hookup wire (C6, H2b): PSC stock",B0207,bom,psc,,from PSC stock,never,1,nothing: 16 AWG MTW black from the PSC's spools,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0208,bom,psc,,from PSC stock,never,1,nothing: 16 AWG MTW red,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0415,bom,psc,,from PSC stock,never,1,nothing: 22 AWG hook-up wire in several colors,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0416,bom,psc,,from PSC stock,never,1,nothing: 12 AWG MTW black,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0417,bom,psc,,from PSC stock,never,1,nothing: 12 AWG MTW red,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0418,bom,psc,,from PSC stock,never,1,nothing: 14 AWG MTW black,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0419,bom,psc,,from PSC stock,never,1,nothing: 14 AWG MTW green/yellow,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0420,bom,psc,,from PSC stock,never,1,nothing: 14 AWG MTW white,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0421,bom,psc,,from PSC stock,never,1,nothing: 18 AWG MTW blue,Sterling's follow-up of Dec 17 05:48 UTC
-"Bulk hookup wire (C6, H2b): PSC stock",B0422,bom,psc,,from PSC stock,never,1,nothing: 18 AWG MTW white/blue,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0207,bom,psc,,from PSC stock,,1,nothing: 16 AWG MTW black from the PSC's spools,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0208,bom,psc,,from PSC stock,,1,nothing: 16 AWG MTW red,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0415,bom,psc,,from PSC stock,,1,nothing: 22 AWG hook-up wire in several colors,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0416,bom,psc,,from PSC stock,,1,nothing: 12 AWG MTW black,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0417,bom,psc,,from PSC stock,,1,nothing: 12 AWG MTW red,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0418,bom,psc,,from PSC stock,,1,nothing: 14 AWG MTW black,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0419,bom,psc,,from PSC stock,,1,nothing: 14 AWG MTW green/yellow,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0420,bom,psc,,from PSC stock,,1,nothing: 14 AWG MTW white,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0421,bom,psc,,from PSC stock,,1,nothing: 18 AWG MTW blue,Sterling's follow-up of Dec 17 05:48 UTC
+"Bulk hookup wire (C6, H2b): PSC stock",B0422,bom,psc,,from PSC stock,,1,nothing: 18 AWG MTW white/blue,Sterling's follow-up of Dec 17 05:48 UTC

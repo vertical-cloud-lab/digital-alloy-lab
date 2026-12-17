@@ -316,7 +316,7 @@ def order_now_status(prow, adds):
         elif all(r["source"] == "already in the lab" for r in rs):
             status = "already in the lab"
         elif main["source"] == "already in the lab":
-            status = "already in the lab (small parts bought)"
+            status = "buy now, trimmed (part in the lab)"
         elif later > 0 or any(r["source"] == "already in the lab" for r in rs):
             status = "buy now, trimmed" + (" (part in the lab)" if any(r["source"] == "already in the lab" for r in rs) else " (rest later)")
         elif "from PSC stock" in sources:
@@ -473,6 +473,74 @@ def md_order_rows(on):
     return "\n".join(lines)
 
 
+ORDER_NOW_MD = FT / "shop" / "order-now.md"
+
+
+def order_now_section(t, on, adds):
+    """The 'Under the $35,000 cap' section at the top of shop/order-now.md."""
+    g = t["order_list_under_cap_by_group"]
+    was = defaultdict(float)
+    for o in read(ORDER_NOW):
+        was[o["group"]] += MONEY(o["price_today_usd"])
+    by = {o["id"]: o for o in on}
+    def ids(pred):
+        return ", ".join(o["id"] for o in sorted(on, key=lambda o: o["id"]) if pred(o))
+    later_now = ids(lambda o: o["group_dec16"] == "now" and o["status"].startswith("later"))
+    later_soon = ids(lambda o: o["group_dec16"] == "soon" and o["status"].startswith("later"))
+    lab = ids(lambda o: o["status"] == "already in the lab")
+    part_lab = ids(lambda o: o["status"] == "buy now, trimmed (part in the lab)")
+    subs = ids(lambda o: o["status"].startswith("substitute"))
+    head = f"""## Under the $35,000 cap (issue 544)
+
+**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded).** Every row keeps its line below, and
+the table here says whether it's still bought, bought in part, substituted, already in the lab, or waits for a later
+budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
+order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
+a little from the single prices in the sections below. Prose rounds to the nearest $500.
+
+- **New order-now total: about {usd500(t['order_now_total'])}** (the Dec 16 list said about {usd500(was['now'])}).
+  Order soon: about {usd500(t['order_soon_total'])} (was about {usd500(was['soon'])}). Wait: about
+  {usd500(t['order_wait_total'])} (was about {usd500(was['wait'])}).
+- **Also bought now, outside these rows:** about {usd500(t['not_on_order_list_now'])} of made pieces bought outside
+  (sections 5 and 5b) and build consumables.
+- **All of it: {usd(t['now_hardware'])} of hardware, {usd(t['now_total'])} with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, {usd(t['later_hardware'])}, waits for a later budget.
+- **Thursday morning changes** (section 0):
+  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
+    shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
+    still needed for it. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
+    StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
+  - **Still order now:** the five used one-offs (L1, L3, L4, L5b, G5). Their backups (section 1a, about $5,500) are
+    not under the cap.
+  - **Don't order now; these wait** (the table says until when): {later_now} from "now"; {later_soon} from
+    "soon". Most are the in-situ monitoring; G1b and G10c wait with the T3 bed.
+  - **Already in the lab, don't order:** {lab}. Each has a check first (the Nilfisk's nameplate and Nilfisk's
+    written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In {part_lab}, buy
+    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+  - **Substituted:** {subs}: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
+  - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
+  - **Interlock parts with long Digi-Key leads:** the Omron G9SE-201 safety relay (17 weeks) and the IDEC FB3W-413Z
+    control box (27 weeks), read Dec 17 with no stock figure. Approve them, and find stock elsewhere before the order
+    goes in (the budget README's second pass).
+
+"""
+    return head + md_order_now(on, adds) + "\n\n" + md_order_rows(on) + "\n"
+
+
+def write_order_now_md(t, on, adds):
+    if not ORDER_NOW_MD.exists():
+        return
+    txt = ORDER_NOW_MD.read_text()
+    block = "<!-- BEGIN budget-35k -->\n" + order_now_section(t, on, adds).rstrip() + "\n<!-- END budget-35k -->\n"
+    pat = re.compile(r"<!-- BEGIN budget-35k -->.*?<!-- END budget-35k -->\n", re.S)
+    if pat.search(txt):
+        txt = pat.sub(lambda m: block, txt)
+    else:
+        title, rest = txt.split("\n", 1)
+        txt = title + "\n\n" + block + rest
+    ORDER_NOW_MD.write_text(txt)
+
+
 def replace_block(text, name, body):
     pat = re.compile(rf"(<!-- BEGIN {name} -->\n)(.*?)(<!-- END {name} -->)", re.S)
     if not pat.search(text):
@@ -523,6 +591,7 @@ def main(argv):
         txt = replace_block(txt, "order-now", md_order_now(on, adds))
         txt = replace_block(txt, "order-rows", md_order_rows(on))
         readme.write_text(txt)
+    write_order_now_md(t, on, adds)
     print(f"now: hardware {usd(t['now_hardware'])} + shipping {usd(t['now_shipping_known'])} + tax "
           f"{usd(t['now_sales_tax'])} = {usd(t['now_total'])} against {usd(CAP)} "
           f"({'PASS' if t['passes'] else 'FAIL'}, headroom {usd(t['headroom'])})")

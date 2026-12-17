@@ -26,6 +26,7 @@ Standard library only.
 """
 from __future__ import annotations
 
+import re
 import csv
 import datetime as dt
 import json
@@ -1251,7 +1252,14 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   M4 are McMaster hardware or stock, which delivers in a day or two). G2 and G2b are calls to the gas supplier, F1e
   is a wire-EDM quote, and M3 waits on the feed-piston decision. Their prices are `parts.csv`'s estimates.
 """
-    (HERE / "order-now.md").write_text(md)
+    # Keep the "Under the $35,000 cap" section that budget-35k/budget.py writes (issue 544) when this file is rebuilt.
+    path = HERE / "order-now.md"
+    if path.exists():
+        m = re.search(r"<!-- BEGIN budget-35k -->.*?<!-- END budget-35k -->\n", path.read_text(), re.S)
+        if m:
+            title, rest = md.split("\n", 1)
+            md = title + "\n\n" + m.group(0) + rest
+    path.write_text(md)
 
 
 def main():

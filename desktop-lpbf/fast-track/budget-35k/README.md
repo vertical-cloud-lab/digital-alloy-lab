@@ -79,7 +79,7 @@ in the BOM, marked with its phase.
 | 7 | Acoustic emission (MON5) | defer | $1,015 | 1 | $1,015 | after first coupons |
 | 8 | Class D extinguisher (S3): the room's Amerex B570 | already in the lab | $920 | 1 | $920 | never (unless EHS wants a second unit at the bench) |
 | 9 | Zaber X-VSR20A piston (M2): the BYU-built screw piston | substitute | $2,681 | 3 | $894 | upgrade, and with the T3 bed (100 N for its two O-rings) |
-| 10 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 | never |
+| 10 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
 | 11 | Chilled-water loop (L10w): a TEYU CW-6000DN chiller | substitute | $1,472 | 2 | $736 | if Facilities approves the tie-in and a later budget pays for it |
 | 12 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,395 | 2 | $697 | after first coupons |
 | 13 | New Dell PC (C1): a refurbished OptiPlex 7060 | substitute | $595 | 1 | $595 | never (the refurbished tower stays) |
