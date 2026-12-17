@@ -268,15 +268,17 @@ lane where the listing showed one.
 
 ## Paying, and how refunds come back
 
-- **Sterling's card (one transaction each, under $3,500):** L1, L3, L4, L5b, G5, M1d, SendCutSend's CNC pieces,
-  the piston parts (Amazon, StepperOnline), and L9 if it's bought. Refunds go back to the card: eBay: "For most
-  purchases, buyers are refunded to their original payment method"; SendCutSend: "applied to your credit card or original method of payment". BYU's card agreement (a search engine's
-  copy; the page came back empty through the rig) puts returns on the cardholder and says merchants credit the card,
-  never cash or store credit. So when SendCutSend offers a gift-card code or JLCPCB its "JLC Balance", ask for the card instead.
+- **Sterling's card (one transaction each, under $3,500):** L1, L3, L4, L5b, G5, M1d, SendCutSend's CNC pieces, the
+  piston parts (Amazon, StepperOnline), and L9 if it's bought. Refunds go back to the card: eBay: "For most purchases,
+  buyers are refunded to their original payment method"; SendCutSend: "applied to your credit card or original method
+  of payment". BYU's card agreement (a search engine's copy; the page came back empty through the rig) puts returns on
+  the cardholder and says merchants credit the card, never cash or store credit. So when SendCutSend offers a
+  gift-card code or JLCPCB its "JLC Balance", ask for the card instead.
 - **ME Orders:** Xometry, OSH Cut, Edmund, Cloudray, JLCPCB (A30) and the distributors. A return there is an RMA
-  against BYU's order and a credit to its account, and the office may not process one until Mon Jan 4. Global Industrial's refund is
-  "credit ... toward future purchases only". Nothing in the window depends on the office, though: report damage and
-  request an RMA from the receiving end (Audrey, with the PO number and photos), and let the office handle the credit.
+  against BYU's order and a credit to its account, and the office may not process one until Mon Jan 4. Global
+  Industrial's refund is "credit ... toward future purchases only". Nothing in the window depends on the office,
+  though: report damage and request an RMA from the receiving end (Audrey, with the PO number and photos), and let the
+  office handle the credit.
 - **Requisitions and POs:** none now (the Zaber requisition is off).
 - **Freight on delivery:** for L1, B1 and L10, inspect the crate at the dock and write any damage on the delivery
   receipt before signing. Uline asks for it; Edmund, OCO and Cloudray put transit risk on the buyer once the goods leave
