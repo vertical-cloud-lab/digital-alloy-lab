@@ -1,0 +1,681 @@
+{
+ "loads": [
+  {
+   "key": "laser",
+   "label": "Laser cabinet (1 kW, water-cooled)",
+   "typ": 2000,
+   "design": 3000,
+   "lpm": 10.0,
+   "basis": "typical: JPT YDFLC-1000 maximum draw 3,000 W less 1,000 W of light (en.jptoe.com CW rack page); design: Raycus asks for cooling capability equal to the maximum draw (RFL-C guide table 5: >3,000 W for 3,750 W at 750 W), flow 8 L/min minimum at 750 W (table 5); 10 L/min at 1 kW is an estimate"
+  },
+  {
+   "key": "qbh",
+   "label": "QBH connector (own branch, under 2 bar, DI water)",
+   "typ": 100,
+   "design": 400,
+   "lpm": 0.8,
+   "basis": "design: Raycus 'cooling capability higher than 400 W, minimum flow 0.5 L/min, under 2 bar, de-ionized water' (RFL-C guide p. 18); typical is an estimate"
+  },
+  {
+   "key": "head",
+   "label": "Head optics: collimator, focus lens, protective window holder",
+   "typ": 50,
+   "design": 150,
+   "lpm": 2.0,
+   "basis": "estimate: 0.1-0.5 % absorbed per lens, 1-3 % in a clean window and up to 10 % in a spattered one (100 W at 1 kW)"
+  },
+  {
+   "key": "nozzle",
+   "label": "Powder nozzle (sees the melt pool)",
+   "typ": 150,
+   "design": 400,
+   "lpm": 1.5,
+   "basis": "estimate: a CuNi/NAB pool reflects 50-70 % of the light at 1,070 nm; the nozzle cone intercepts about half of a diffuse return at a 12 mm stand-off, and a copper nozzle absorbs 10-30 % of what it intercepts; plus 50-100 W of thermal radiation from the pool and the hot wall"
+  },
+  {
+   "key": "base",
+   "label": "Water-cooled plate under the heater insulation (protects the XY stage)",
+   "typ": 150,
+   "design": 300,
+   "lpm": 1.0,
+   "basis": "estimate: heater conduction loss (48 W at 400 C, power_budget.py) plus the part's absorbed laser power that conducts down when the heater is off"
+  }
+ ],
+ "dump": {
+  "key": "dump",
+  "label": "Beam dump / power meter during power checks",
+  "design": 1000,
+  "lpm": 3.0,
+  "basis": "a 1 kW dump absorbs the full beam during a power check; while it does, the nozzle and head loads fall to near zero (estimate)"
+ },
+ "typ_w": 2450,
+ "design_w": 4250,
+ "check_w": 4750,
+ "loop_lpm": 15.3,
+ "sizing": [
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 30,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 2.188992555136708,
+    "tp_out": 21.474356483241436,
+    "ts_in": 27.30489198695222,
+    "approach_k": 19.5,
+    "lmtd": 11.322290157284371,
+    "u": 644.0148963908708,
+    "dp_bldg_bar": 0.0004451911067097511,
+    "dp_loop_bar": 0.014645209899003234
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 30,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 2.422306896992214,
+    "tp_out": 21.44733043445253,
+    "ts_in": 27.30489198695222,
+    "approach_k": 18.0,
+    "lmtd": 10.815983935072314,
+    "u": 674.1622051869317,
+    "dp_bldg_bar": 0.0005284511025435015,
+    "dp_loop_bar": 0.014645209899003234
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 30,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 5.777026755939212,
+    "tp_out": 13.057764596385423,
+    "ts_in": 27.30489198695222,
+    "approach_k": 18.0,
+    "lmtd": 16.05050662152817,
+    "u": 908.596883767845,
+    "dp_bldg_bar": 0.002546764120427821,
+    "dp_loop_bar": 0.014645209899003234
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 30,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 3.079420434598442,
+    "tp_out": 21.38273670095115,
+    "ts_in": 27.30489198695222,
+    "approach_k": 15.0,
+    "lmtd": 9.76795303937225,
+    "u": 746.4960002616043,
+    "dp_bldg_bar": 0.0007994794537113046,
+    "dp_loop_bar": 0.014645209899003234
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 40,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 2.0076797375956215,
+    "tp_out": 22.916994732831423,
+    "ts_in": 27.30489198695222,
+    "approach_k": 19.5,
+    "lmtd": 10.131713634152344,
+    "u": 530.3002653918279,
+    "dp_bldg_bar": 0.00031806354990103133,
+    "dp_loop_bar": 0.0132803544971376
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 40,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 2.2072953647244478,
+    "tp_out": 22.854637632000227,
+    "ts_in": 27.30489198695222,
+    "approach_k": 18.0,
+    "lmtd": 9.69632444953975,
+    "u": 554.1123893670864,
+    "dp_bldg_bar": 0.00036752998197905825,
+    "dp_loop_bar": 0.0132803544971376
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 40,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 4.485072664161436,
+    "tp_out": 14.80274273684326,
+    "ts_in": 27.30489198695222,
+    "approach_k": 18.0,
+    "lmtd": 15.084459143785544,
+    "u": 712.3685638402179,
+    "dp_bldg_bar": 0.0013653026546153,
+    "dp_loop_bar": 0.0132803544971376
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 40,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 2.7584598046739233,
+    "tp_out": 22.70717519217436,
+    "ts_in": 27.30489198695222,
+    "approach_k": 15.0,
+    "lmtd": 8.796928474830478,
+    "u": 610.7656006845384,
+    "dp_bldg_bar": 0.0005468781458546684,
+    "dp_loop_bar": 0.0132803544971376
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 60,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 1.8306751103492067,
+    "tp_out": 24.601012089602893,
+    "ts_in": 27.30489198695222,
+    "approach_k": 19.5,
+    "lmtd": 8.501236476589678,
+    "u": 414.0744698026148,
+    "dp_bldg_bar": 0.00023539776626284122,
+    "dp_loop_bar": 0.012325967374656003
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 60,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 1.9972272183070596,
+    "tp_out": 24.522226732000966,
+    "ts_in": 27.30489198695222,
+    "approach_k": 18.0,
+    "lmtd": 8.150851566595318,
+    "u": 431.8747659115415,
+    "dp_bldg_bar": 0.00026946533546281815,
+    "dp_loop_bar": 0.012325967374656003
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 60,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 3.329237251833851,
+    "tp_out": 17.51167745261262,
+    "ts_in": 27.30489198695222,
+    "approach_k": 18.0,
+    "lmtd": 13.482878380089144,
+    "u": 522.1648079559488,
+    "dp_bldg_bar": 0.000663939968593872,
+    "dp_loop_bar": 0.012325967374656003
+   }
+  },
+  {
+   "case": "typical deposition",
+   "q": 2450,
+   "plates": 60,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 2.4455479640810265,
+    "tp_out": 24.333078930935766,
+    "ts_in": 27.30489198695222,
+    "approach_k": 15.0,
+    "lmtd": 7.429952786850637,
+    "u": 473.7785799293549,
+    "dp_bldg_bar": 0.00037514880150065464,
+    "dp_loop_bar": 0.012325967374656003
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 30,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.81679853840656,
+    "tp_out": 18.09308166383692,
+    "ts_in": 28.998282018182426,
+    "approach_k": 19.5,
+    "lmtd": 14.788668095073245,
+    "u": 855.3225624180797,
+    "dp_bldg_bar": 0.0018410840730099022,
+    "dp_loop_bar": 0.014625341193800757
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 30,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 5.439562798794745,
+    "tp_out": 18.160293661954725,
+    "ts_in": 28.998282018182426,
+    "approach_k": 18.0,
+    "lmtd": 14.117502435671732,
+    "u": 895.9871586462813,
+    "dp_bldg_bar": 0.002281189242386975,
+    "dp_loop_bar": 0.014625341193800757
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 30,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 22.691608325244555,
+    "tp_out": 9.67531139076011,
+    "ts_in": 28.998282018182426,
+    "approach_k": 18.0,
+    "lmtd": 18.653666902023687,
+    "u": 1356.2025266183336,
+    "dp_bldg_bar": 0.03325706268918223,
+    "dp_loop_bar": 0.014625341193800757
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 30,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 7.310744959509156,
+    "tp_out": 18.31719511201318,
+    "ts_in": 28.998282018182426,
+    "approach_k": 15.0,
+    "lmtd": 12.718561233300342,
+    "u": 994.5425432937116,
+    "dp_bldg_bar": 0.003874487428881166,
+    "dp_loop_bar": 0.014625341193800757
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 40,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.139094547956822,
+    "tp_out": 20.154977471424722,
+    "ts_in": 28.998282018182426,
+    "approach_k": 19.5,
+    "lmtd": 13.476628120049572,
+    "u": 691.5959977517604,
+    "dp_bldg_bar": 0.00118231678201057,
+    "dp_loop_bar": 0.013263181322729061
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 40,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.621147227455587,
+    "tp_out": 20.136806779605493,
+    "ts_in": 28.998282018182426,
+    "approach_k": 18.0,
+    "lmtd": 12.895526886442221,
+    "u": 722.7619885582462,
+    "dp_bldg_bar": 0.0014436786267169137,
+    "dp_loop_bar": 0.013263181322729061
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 40,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 15.76069183273239,
+    "tp_out": 10.85180542018561,
+    "ts_in": 28.998282018182426,
+    "approach_k": 18.0,
+    "lmtd": 18.07313937055615,
+    "u": 1031.4061107039254,
+    "dp_bldg_bar": 0.014714289154247181,
+    "dp_loop_bar": 0.013263181322729061
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 40,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 6.021779789006309,
+    "tp_out": 20.097495154740344,
+    "ts_in": 28.998282018182426,
+    "approach_k": 15.0,
+    "lmtd": 11.6863196697263,
+    "u": 797.5508035968235,
+    "dp_bldg_bar": 0.0023476120890946897,
+    "dp_loop_bar": 0.013263181322729061
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 60,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 3.4919914043117073,
+    "tp_out": 22.870700648777866,
+    "ts_in": 28.998282018182426,
+    "approach_k": 19.5,
+    "lmtd": 11.551704272019073,
+    "u": 528.6201983417827,
+    "dp_bldg_bar": 0.0007301008878941333,
+    "dp_loop_bar": 0.012313587560679356
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 60,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 3.8464074345510917,
+    "tp_out": 22.782810131313802,
+    "ts_in": 28.998282018182426,
+    "approach_k": 18.0,
+    "lmtd": 11.08266192825148,
+    "u": 550.9934515882105,
+    "dp_bldg_bar": 0.0008750941725986472,
+    "dp_loop_bar": 0.012313587560679356
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 60,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 9.317279400736538,
+    "tp_out": 13.515541245054298,
+    "ts_in": 28.998282018182426,
+    "approach_k": 18.0,
+    "lmtd": 16.709781110906736,
+    "u": 730.883880932577,
+    "dp_bldg_bar": 0.004816024242811705,
+    "dp_loop_bar": 0.012313587560679356
+   }
+  },
+  {
+   "case": "design (every load at its design value)",
+   "q": 4250,
+   "plates": 60,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.834260742780291,
+    "tp_out": 22.57790911117349,
+    "ts_in": 28.998282018182426,
+    "approach_k": 15.0,
+    "lmtd": 10.110641021490888,
+    "u": 603.9675696754072,
+    "dp_bldg_bar": 0.0013480799551361653,
+    "dp_loop_bar": 0.012313587560679356
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 30,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 5.764597774056898,
+    "tp_out": 17.260510445350413,
+    "ts_in": 29.468668137968592,
+    "approach_k": 19.5,
+    "lmtd": 15.570543349135159,
+    "u": 907.9502056947658,
+    "dp_bldg_bar": 0.0025550845312284757,
+    "dp_loop_bar": 0.014619679301250117
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 30,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 6.5495110447634355,
+    "tp_out": 17.35941945475809,
+    "ts_in": 29.468668137968592,
+    "approach_k": 18.0,
+    "lmtd": 14.860539809421248,
+    "u": 951.3318405892539,
+    "dp_bldg_bar": 0.0032059573736765634,
+    "dp_loop_bar": 0.014619679301250117
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 30,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 31.137075633166656,
+    "tp_out": 9.179046386231711,
+    "ts_in": 29.468668137968592,
+    "approach_k": 18.0,
+    "lmtd": 19.121970152708457,
+    "u": 1478.641830921645,
+    "dp_bldg_bar": 0.06156860916978251,
+    "dp_loop_bar": 0.014619679301250117
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 30,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 8.953152469784294,
+    "tp_out": 17.59044472951351,
+    "ts_in": 29.468668137968592,
+    "approach_k": 15.0,
+    "lmtd": 13.378462879260367,
+    "u": 1056.7262196647964,
+    "dp_bldg_bar": 0.005637993878189485,
+    "dp_loop_bar": 0.014619679301250117
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 40,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.8657427740801475,
+    "tp_out": 19.433044857237903,
+    "ts_in": 29.468668137968592,
+    "approach_k": 19.5,
+    "lmtd": 14.247713489154846,
+    "u": 731.1313440574893,
+    "dp_bldg_bar": 0.0015986243767044158,
+    "dp_loop_bar": 0.013260389792076919
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 40,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 5.456867711503266,
+    "tp_out": 19.43371394055366,
+    "ts_in": 29.468668137968592,
+    "approach_k": 18.0,
+    "lmtd": 13.63183649506007,
+    "u": 764.1648216086827,
+    "dp_bldg_bar": 0.0019705956504258776,
+    "dp_loop_bar": 0.013260389792076919
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 40,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 21.6956560667379,
+    "tp_out": 10.127314146553804,
+    "ts_in": 29.468668137968592,
+    "approach_k": 18.0,
+    "lmtd": 18.662643676706974,
+    "u": 1116.3412859194552,
+    "dp_bldg_bar": 0.027185556211457837,
+    "dp_loop_bar": 0.013260389792076919
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 40,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 7.199322931055875,
+    "tp_out": 19.4395555842691,
+    "ts_in": 29.468668137968592,
+    "approach_k": 15.0,
+    "lmtd": 12.348249024582493,
+    "u": 843.6030570804445,
+    "dp_bldg_bar": 0.003287950192645156,
+    "dp_loop_bar": 0.013260389792076919
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 60,
+   "t_bldg": 5.5,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.020241329647277,
+    "tp_out": 22.363319083630227,
+    "ts_in": 29.468668137968592,
+    "approach_k": 19.5,
+    "lmtd": 12.277200162000272,
+    "u": 555.9009724758765,
+    "dp_bldg_bar": 0.0009558447764865358,
+    "dp_loop_bar": 0.012310081206787088
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 60,
+   "t_bldg": 7.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 4.440666452366809,
+    "tp_out": 22.279042653634278,
+    "ts_in": 29.468668137968592,
+    "approach_k": 18.0,
+    "lmtd": 11.779437301517147,
+    "u": 579.3927949070653,
+    "dp_bldg_bar": 0.001152545904849114,
+    "dp_loop_bar": 0.012310081206787088
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 60,
+   "t_bldg": 7.0,
+   "ua_factor": 0.5,
+   "r": {
+    "lpm": 11.960505980808565,
+    "tp_out": 12.672764366753697,
+    "ts_in": 29.468668137968592,
+    "approach_k": 18.0,
+    "lmtd": 17.39100513404414,
+    "u": 784.8765282401416,
+    "dp_bldg_bar": 0.007822442548161997,
+    "dp_loop_bar": 0.012310081206787088
+   }
+  },
+  {
+   "case": "power check into the dump",
+   "q": 4750,
+   "plates": 60,
+   "t_bldg": 10.0,
+   "ua_factor": 1.0,
+   "r": {
+    "lpm": 5.62376715053073,
+    "tp_out": 22.08414345007006,
+    "ts_in": 29.468668137968592,
+    "approach_k": 15.0,
+    "lmtd": 10.746247987532465,
+    "u": 635.1012439732675,
+    "dp_bldg_bar": 0.0018041278077055864,
+    "dp_loop_bar": 0.012310081206787088
+   }
+  }
+ ],
+ "max_supply_40": 12.467455944858342,
+ "max_supply_60": 14.5847270958714,
+ "ipg_22": {
+  "lpm": 3.46765590629686,
+  "tp_out": 20.38745586744392,
+  "ts_in": 25.05398854075436,
+  "approach_k": 15.0,
+  "lmtd": 8.849920820077141,
+  "u": 527.6640777406802,
+  "dp_bldg_bar": 0.0007176808020758976,
+  "dp_loop_bar": 0.01236310844780398
+ }
+}
