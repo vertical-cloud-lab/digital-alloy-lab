@@ -101,8 +101,8 @@ add("F1", "1A 63V fast", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", {"1": "+24V
     "ENTRY", lcsc="C151135", mpn="0466001.NRHF")
 add("D1", "SS210", "Diode:SS210", "Diode_SMD:D_SMA", {"2": "+24V_F", "1": "+24V"}, "LOGIC", "ENTRY", lcsc="C14996",
     note="reverse polarity")
-add("D2", "SMBJ58A", "Device:D_TVS", "Diode_SMD:D_SMB", {"1": "GND", "2": "+24V"}, "LOGIC", "ENTRY",
-    lcsc="C135085", mpn="SMBJ58A-13-F", note="unidirectional TVS: cathode (pin 2 here) to +24V",
+add("D2", "SMBJ58A", "Device:D_Zener", "Diode_SMD:D_SMB", {"1": "+24V", "2": "GND"}, "LOGIC", "ENTRY",
+    lcsc="C135085", mpn="SMBJ58A-13-F", note="unidirectional TVS, drawn as a Zener: pin 1 = cathode = pad 1 (band) on +24V",
     fields={"near": "D1"})
 add("C1", "33uF 100V", "Device:C_Polarized", "Capacitor_SMD:CP_Elec_10x10", {"1": "+24V", "2": "GND"}, "LOGIC",
     "ENTRY", lcsc="C45162", mpn="RVT2A330M1010")
@@ -117,7 +117,8 @@ add("L1", "33uH", "Device:L", "Inductor_SMD:L_Sunlord_SWPA6045S", {"1": "BUCK_SW
 C("C6", "2.2nF", "BUCK_BST", "BUCK_SW", "LOGIC", "BUCK")
 R("R1", "31.6k 1%", "+5V", "BUCK_FB", "LOGIC", "BUCK")
 R("R2", "10k 1%", "BUCK_FB", "GND", "LOGIC", "BUCK")
-R("R3", "100k 1%", "+24V", "BUCK_RON", "LOGIC", "BUCK", note="RON: sets the COT switching frequency")
+R("R3", "31.6k 1%", "GND", "BUCK_RON", "LOGIC", "BUCK",
+  note="RON to GND (data sheet pin 4): F_SW = 5 V x 2500 / 31.6 kohm = 396 kHz")
 R("R4", "100k 1%", "+24V", "BUCK_EN", "LOGIC", "BUCK")
 R("R5", "13.7k 1%", "BUCK_EN", "GND", "LOGIC", "BUCK")
 R("R6", "100k", "BUCK_SW", "BUCK_RR", "LOGIC", "BUCK", note="type-3 ripple injection (Rr)")
@@ -218,23 +219,25 @@ add("U30", "AMS1117-3.3", "Regulator_Linear:AMS1117-3.3", "Package_TO_SOT_SMD:SO
 C("C20", "22uF", "+3V3_H", "GND_H", "HEAD", "HEAD", size="1206")
 R("R19", "1k", "+3V3_H", "LED_HEAD", "HEAD", "HEAD")
 LED("D7", "green", "LED_HEAD", "GND_H", "HEAD", "HEAD", note="HEAD")
-add("U31", "CA-IS3741HW", "Isolator:ADuM1400xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+add("U31", "CA-IS3740HW", "Isolator:ADuM1400xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
     {"1": "+3V3", "2": "GND", "3": "XY_CLK", "4": "XY_SYNC", "5": "XY_X", "6": "XY_Y", "7": "", "8": "GND",
      "9": "GND_H", "10": "+3V3_H", "11": "H_Y", "12": "H_X", "13": "H_SYNC", "14": "H_CLK", "15": "GND_H",
-     "16": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428890", pos=(34.0, BAR_H, "side1_up"),
-    note="pin-compatible with ADuM1400 / ISO7740")
+     "16": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C528653", pos=(34.0, BAR_H, "side1_up"),
+    note="4 forward channels: same pinout as ADuM1400 / ISO7740 (CA-IS3741 is 3 + 1)")
 C("C22", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
 C("C23", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
-add("U32", "CA-IS3721HS", "Isolator:ISO7721D", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+add("U32", "CA-IS3722HS", "Isolator:ISO7721D", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     {"1": "+3V3", "2": "XY_STATUS", "3": "XY_Z", "4": "GND", "5": "GND_H", "6": "H_Z", "7": "H_STATUS",
-     "8": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428884", pos=(50.0, BAR_H, "side1_up"),
-    note="pin-compatible with ISO7721")
+     "8": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428879", pos=(50.0, BAR_H, "side1_up"),
+    note="same channel directions as ISO7721 (CA-IS3721 is the mirror image)")
 C("C24", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
 C("C25", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 for k, (sig, pn) in enumerate([("CLK", "CLK"), ("SYNC", "SYNC"), ("X", "X"), ("Y", "Y"), ("Z", "Z")]):
     add(f"U3{3 + k}", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
         {"1": "", "2": "+3V3_H", "3": "+3V3_H", "4": f"H_{sig}", "5": "GND_H", "6": f"{pn}_P", "7": f"{pn}_N",
-         "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note=f"RS-422 driver, {sig}",
+         "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", dnp=(sig == "Z"),
+        note=f"RS-422 driver, {sig}" + (": DNP, DB-25 pins 5/18 are do-not-connect without the head's z option"
+                                         if sig == "Z" else ""),
         pos=(62.0 - 7.0 * k, 72.0, "side1_up"))
     C(f"C{26 + k}", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 add("U38", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
@@ -242,12 +245,12 @@ add("U38", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P
      "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note="RS-422 receiver, STATUS", pos=(27.0, 72.0, "side1_up"))
 C("C31", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 R("R20", "120R", "ST_P", "ST_N", "HEAD", "HEAD", note="STATUS termination")
-R("R21", "4.7k", "+3V3_H", "ST_P", "HEAD", "HEAD", note="fail-safe bias")
-R("R22", "4.7k", "ST_N", "GND_H", "HEAD", "HEAD", note="fail-safe bias")
+R("R21", "680R", "+3V3_H", "ST_P", "HEAD", "HEAD", note="fail-safe bias: 3.3 V x 120 / 1480 = 268 mV > 200 mV")
+R("R22", "680R", "ST_N", "GND_H", "HEAD", "HEAD", note="fail-safe bias")
 for k, pn in enumerate(["CLK", "SYNC", "X", "Y", "Z", "ST"]):
     add(f"D2{k}", "SM712", "Diode:SM712_SOT23", "Package_TO_SOT_SMD:SOT-23",
         {"1": f"{pn}_N", "2": f"{pn}_P", "3": "GND_H"}, "HEAD", "HEAD", lcsc="C32677", mpn="PSM712-LF-T7",
-        note="-7/+12 V TVS on the pair")
+        dnp=(pn == "Z"), note="-7/+12 V TVS on the pair" + (": DNP with U37" if pn == "Z" else ""))
 db = {"0": "CHASSIS", "1": "CLK_N", "14": "CLK_P", "2": "SYNC_N", "15": "SYNC_P", "3": "X_N", "16": "X_P",
       "4": "Y_N", "17": "Y_P", "5": "Z_N", "18": "Z_P", "6": "ST_N", "19": "ST_P"}
 for n in list(range(7, 14)) + list(range(20, 26)):
@@ -274,11 +277,12 @@ C("C35", "1uF", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
 C("C36", "10uF", "+5V_L", "GND_L", "LASER", "LASER", size="0805")
 R("R24", "2.2k", "+5V_L", "LED_LASER", "LASER", "LASER")
 LED("D8", "green", "LED_LASER", "GND_L", "LASER", "LASER", note="LASER")
-add("U23", "CA-IS3742LW", "Isolator:ADuM1401xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+add("U23", "CA-IS3741LW", "Isolator:ADuM1401xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
     {"1": "+3V3", "2": "GND", "3": "DAC_SCLK", "4": "DAC_MOSI", "5": "DAC_CS", "6": "LASER_PG", "7": "+3V3",
      "8": "GND", "9": "GND_L", "10": "+5V_L", "11": "+5V_L", "12": "L_CS", "13": "L_MOSI", "14": "L_SCLK",
-     "15": "GND_L", "16": "+5V_L"}, "LASER", "LOGIC_ISO", lcsc="C4944981", pos=(91.0, BAR_H, "side1_up"),
-    note="pin-compatible with ADuM1401; VID tied high: LASER_PG reads 1 when the laser side is powered")
+     "15": "GND_L", "16": "+5V_L"}, "LASER", "LOGIC_ISO", lcsc="C428891", pos=(91.0, BAR_H, "side1_up"),
+    note="3 forward + 1 reverse: same pinout as ADuM1401 (CA-IS3742 is 2 + 2); VI4 tied high: LASER_PG reads 1 "
+         "when the laser side is powered, 0 (L = default low) when it isn't")
 C("C37", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
 C("C38", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
 add("U24", "DAC8551IADGKR", "Analog_DAC:DAC8551IxDGK", "Package_SO:VSSOP-8_3x3mm_P0.65mm",
@@ -304,8 +308,8 @@ C("C44", "22pF C0G", "OPA_OUT", "OPA_FB", "LASER", "LASER")
 C("C45", "100nF", "+12V_L", "GND_L", "LASER", "LASER")
 C("C46", "1uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
 R("R29", "49.9R", "OPA_OUT", "AOUT", "LASER", "LASER")
-add("D10", "SMAJ12A", "Device:D_TVS", "Diode_SMD:D_SMA", {"1": "GND_L", "2": "AOUT"}, "LASER", "LASER",
-    lcsc="C113957")
+add("D10", "SMAJ12A", "Device:D_Zener", "Diode_SMD:D_SMA", {"1": "AOUT", "2": "GND_L"}, "LASER", "LASER",
+    lcsc="C113957", note="unidirectional TVS: pin 1 = cathode = pad 1 (band) on AOUT")
 R("R30", "100k", "AOUT", "GND_L", "LASER", "LASER")
 add("U20", "6N137S", "Isolator:6N137", "Package_DIP:SMDIP-8_W9.53mm",
     {"1": "", "2": "OPTO_G_A", "3": "GND", "4": "", "5": "GND_L", "6": "NGATE", "7": "+5V_L", "8": "+5V_L"},
@@ -326,8 +330,8 @@ add("U27", "UCC27517DBVR", "scan_controller:UCC27517", "Package_TO_SOT_SMD:SOT-2
 C("C49", "1uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
 C("C50", "100nF", "+12V_L", "GND_L", "LASER", "LASER")
 R("R34", "100R", "GATE_DRV_L", "GATE_OUT", "LASER", "LASER")
-add("D11", "SMAJ15A", "Device:D_TVS", "Diode_SMD:D_SMA", {"1": "GND_L", "2": "GATE_OUT"}, "LASER", "LASER",
-    lcsc="C113958")
+add("D11", "SMAJ15A", "Device:D_Zener", "Diode_SMD:D_SMA", {"1": "GATE_OUT", "2": "GND_L"}, "LASER", "LASER",
+    lcsc="C113958", note="unidirectional TVS: pin 1 = cathode = pad 1 (band) on GATE_OUT")
 R("R35", "10k", "GATE_OUT", "GND_L", "LASER", "LASER")
 R("R36", "4.7k", "GATE_DRV_L", "LED_GATE_L", "LASER", "LASER")
 LED("D9", "red", "LED_GATE_L", "GND_L", "LASER", "LASER", note="GATE OUT")

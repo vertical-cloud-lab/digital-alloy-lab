@@ -192,9 +192,9 @@
   }
  },
  "routing": {
-  "tracks": 1117,
+  "tracks": 1119,
   "vias": 343,
-  "track_length_mm": 4830.2
+  "track_length_mm": 4834.6
  },
  "parts": [
   {
@@ -259,7 +259,7 @@
    "dnp": false,
    "x": 147.96,
    "y": 70.35,
-   "rot": -90.0,
+   "rot": 90.0,
    "bbox": [
     145.66,
     66.66,
@@ -415,7 +415,7 @@
   },
   {
    "ref": "R3",
-   "value": "100k 1%",
+   "value": "31.6k 1%",
    "domain": "LOGIC",
    "block": "BUCK",
    "dnp": false,
@@ -1639,7 +1639,7 @@
   },
   {
    "ref": "U31",
-   "value": "CA-IS3741HW",
+   "value": "CA-IS3740HW",
    "domain": "HEAD",
    "block": "LOGIC_ISO",
    "dnp": false,
@@ -1693,7 +1693,7 @@
   },
   {
    "ref": "U32",
-   "value": "CA-IS3721HS",
+   "value": "CA-IS3722HS",
    "domain": "HEAD",
    "block": "LOGIC_ISO",
    "dnp": false,
@@ -1894,7 +1894,7 @@
    "value": "SP3485EN",
    "domain": "HEAD",
    "block": "HEAD",
-   "dnp": false,
+   "dnp": true,
    "x": 34.0,
    "y": 72.0,
    "rot": -90.0,
@@ -1981,7 +1981,7 @@
   },
   {
    "ref": "R21",
-   "value": "4.7k",
+   "value": "680R",
    "domain": "HEAD",
    "block": "HEAD",
    "dnp": false,
@@ -1999,7 +1999,7 @@
   },
   {
    "ref": "R22",
-   "value": "4.7k",
+   "value": "680R",
    "domain": "HEAD",
    "block": "HEAD",
    "dnp": false,
@@ -2092,7 +2092,7 @@
    "value": "SM712",
    "domain": "HEAD",
    "block": "HEAD",
-   "dnp": false,
+   "dnp": true,
    "x": 36.155,
    "y": 82.74,
    "rot": 90.0,
@@ -2359,7 +2359,7 @@
   },
   {
    "ref": "U23",
-   "value": "CA-IS3742LW",
+   "value": "CA-IS3741LW",
    "domain": "LASER",
    "block": "LOGIC_ISO",
    "dnp": false,
@@ -2707,7 +2707,7 @@
    "dnp": false,
    "x": 100.905,
    "y": 85.5,
-   "rot": -90.0,
+   "rot": 90.0,
    "bbox": [
     99.11,
     81.95,
@@ -2959,7 +2959,7 @@
    "dnp": false,
    "x": 93.285,
    "y": 85.5,
-   "rot": -90.0,
+   "rot": 90.0,
    "bbox": [
     91.49,
     81.95,

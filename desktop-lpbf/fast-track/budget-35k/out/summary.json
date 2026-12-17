@@ -3,26 +3,26 @@
   "before_hardware_order_rows": 62054.49,
   "before_hardware_with_dec17_reads": 62212.51,
   "services_order_rows": 9460.97,
-  "now_hardware": 34002.97,
+  "now_hardware": 34000.97,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7246.34,
   "now_sales_tax": 539.85,
-  "now_total": 34952.98,
-  "headroom": 47.02,
-  "now_total_if_tax_on_everything": 36946.35,
+  "now_total": 34950.98,
+  "headroom": 49.02,
+  "now_total_if_tax_on_everything": 36944.2,
   "later_hardware": 24946.23,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58949.2,
+  "full_machine_hardware": 58947.2,
   "passes": true,
   "order_list_under_cap_by_group": {
     "soon": 12563.89,
     "wait": 2513.32,
-    "now": 15639.72
+    "now": 15637.72
   },
-  "order_now_total": 15639.72,
+  "order_now_total": 15637.72,
   "order_soon_total": 12563.89,
   "order_wait_total": 2513.32,
-  "order_list_total_now": 30716.93,
+  "order_list_total_now": 30714.93,
   "not_on_order_list_now": 3286.04,
   "byu_later_saves": [
     3601.0,
@@ -119,7 +119,7 @@
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 3982.96,
+      "now": 3980.96,
       "later": 0.0
     }
   },
@@ -312,7 +312,7 @@
     },
     {
       "cut": "Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)",
-      "saved_now": 357.38,
+      "saved_now": 359.38,
       "risk": 2,
       "categories": [
         "defer"

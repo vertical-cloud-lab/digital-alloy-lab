@@ -12,6 +12,11 @@ description's links are pinned to it. The captions ([`captions.en.srt`](captions
 not yet on YouTube: the upload token can't add captions or playlist entries, so that needs YouTube Studio or the
 full-control token.
 
+**Made before the pinout review** (11:00-11:30 UTC the same day, [`../README.md`](../README.md#found-by-the-pinout-review-fixed-on-this-board)).
+The narration names no changed part, but three things in the cut are now out of date: it quotes $389 and $555 (now
+$388 and $553), it says six RS-422 transceivers (five are fitted; the Z driver isn't), and its renders show the three
+surge diodes (D2, D10, D11) the old way round. A rebuild with `build.py` picks all three up from the results.
+
 ## What is simulated and what is an estimate
 
 Nothing on the board has been built or measured. Every number in the video is one of these, and the slide's tag line

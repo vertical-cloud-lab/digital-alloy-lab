@@ -13,7 +13,7 @@ them. No copper crosses a barrier.
 | Domain | Ground | Supply | What is on it |
 |---|---|---|---|
 | LOGIC | `GND` (= the 24 V return = the Pi's ground through USB) | 24 V → `+5V` buck → Pico 2's own 3.3 V (`+3V3`) | Pico 2, the 24 V entry, the buck, the watchdogs, the gate-permit section (§3a), the LED drivers of the optos, status LEDs, AUX header, W5500 header |
-| HEAD | `GND_H` (floating; referenced to the head through its RS-422 receivers) | B0505S-1WR3 isolated 5 V (`+5V_H`) → AMS1117-3.3 (`+3V3_H`) | 6 × SP3485 (5 drivers, 1 receiver), ESD, the DB-25 |
+| HEAD | `GND_H` (floating; referenced to the head through its RS-422 receivers) | B0505S-1WR3 isolated 5 V (`+5V_H`) → AMS1117-3.3 (`+3V3_H`) | 5 × SP3485 fitted (4 drivers, 1 receiver; the Z driver's footprint is left empty), ESD, the DB-25 |
 | LASER | `GND_L` (the laser's analog/signal common) | B0512S-1WR3 isolated 12 V (`+12V_L`) → 78L05 (`+5V_L`) | DAC8551 + REF3025, OPA197 (0-10 V), analog clamp FET, 2 × 6N137 output side, UCC27517 gate driver, laser terminal block |
 | FIELD | `0V_F` (the cabinet's 24 V return, at the terminal) | none: the input signals drive the opto LEDs | 4 × EL357N LED side, input resistors, LEDs, the status terminal block (O₂ relay, sample valve, SAFETY_OK, host heartbeat) |
 
@@ -24,14 +24,14 @@ them. No copper crosses a barrier.
 | J1 | KF2EDGR-5.08-2P (C441204) | 2-pin pluggable, 5.08 mm | 24 V in, 0 V |
 | F1 | Littelfuse 0466001.NRHF (C151135) | 1 A fast, 63 V, 1206 | wiring fault; opens if the TVS shorts |
 | D1 | SS210 (C14996) | 100 V, 2 A Schottky, series | reverse polarity: blocks −24 V (drops ~0.45 V at 0.3 A) |
-| D2 | SMBJ58A (C135085) | standoff 58 V, breakdown 64.4-71.2 V, clamp 93.6 V at 6.4 A | surges; does **not** conduct during a 58 V clamped load dump |
+| D2 | SMBJ58A (C135085) | standoff 58 V, breakdown 64.4-71.2 V, clamp 93.6 V at 6.4 A | surges; does **not** conduct during a 58 V clamped load dump. Unidirectional: the cathode (pad 1, the band) is on +24V |
 | C1 | 33 µF 100 V electrolytic (C45162, RVT2A330M1010) | ESR ~0.3-1 Ω | bulk; its ESR damps the hot-plug ring |
 | C2, C3 | 2.2 µF 100 V X7R 1210 (C55151) | | buck input |
 | U1 | TI LM5164DDAR (C477928) | 6-100 V in, 1 A, COT buck | survives 100 V; above the TVS clamp |
 | L1 | Sunlord SWPA6045S330MT (C83451) | 33 µH, ~1.1 A | |
 | R1/R2 | 31.6 k / 10.0 k | FB → 5.0 V (LM5164 VREF 1.2 V: 1.2 × (1 + 31.6/10) = 4.99 V) | |
-| R3 | RON 100 kΩ (sets ~400-500 kHz COT; checked in `../sim/`) | | |
-| R4/R5 | EN/UVLO divider 100 k / 13.7 k | starts at ~10 V, so a sagging 24 V turns it off cleanly | |
+| R3 | RON 31.6 kΩ 1 % (C25967), from pin 4 to GND | F_SW = 5 V × 2500 / 31.6 kΩ = 396 kHz (data sheet eq. 1); on-time 0.53 µs at 24 V; the type-3 network gives 23-32 mV of ripple at FB from 12.4 V to 30 V (data sheet asks ≥ 20 mV typical, ≥ 12 mV at minimum VIN) | the data sheet puts the RON resistor to GND (pin maximum 5.5 V). The first layout had 100 kΩ from +24 V, which would have put 24 V on the pin (found by the pinout review) |
+| R4/R5 | EN/UVLO divider 100 k / 13.7 k | on at 12.4 V, off at 11.6 V (EN thresholds 1.5 V rising, 1.4 V falling, data sheet) | a sagging 24 V turns it off cleanly |
 | C4, C5 | 22 µF 16 V X5R 1206 ×2 | | 5 V output |
 | D3 | B5819W (C8598) | | `+5V` → Pico VSYS (OR-ed with USB VBUS inside the Pico) |
 
@@ -154,19 +154,19 @@ high, so no inversion is needed; a laser with an active-low gate would need a di
 |---|---|---|---|
 | PS2 | B0512S-1WR3 (C7465188) | 5 V → 12 V isolated, 1 W (83 mA), 1.5 kVDC | unregulated: ~12-14 V at 40 % load (estimate) |
 | U22 | 78L05 SOT-89 (C347258) | `+5V_L` | DAC, REF, 6N137 outputs, isolator side 2 |
-| U23 | CA-IS3742LW (C4944981, pin-compatible with ADuM1401) | 3 forward + 1 reverse, default-low outputs | SCLK, MOSI, /SYNC forward; LASER_PG back |
+| U23 | CA-IS3741LW (C428891, same pinout as ADuM1401) | 3 forward + 1 reverse, default-low outputs | SCLK, MOSI, /SYNC forward; LASER_PG back. The first pick, CA-IS3742, is 2 + 2 and would have fought the Pico on /SYNC |
 | U24 | DAC8551IADGKR (C524800) | 16-bit, power-on reset to zero scale | |
 | U25 | REF3025AIDBZR (C11334) | 2.500 V ±0.2 % | DAC reference |
-| R10, C43 | 1.00 kΩ, 1 nF C0G | DAC out → op-amp + input, a 1 µs filter (R26 and C43 on the board) | the clamp pulls this node |
+| R26, C43 | 1.00 kΩ, 1 nF C0G | DAC out → op-amp + input, a 1 µs filter | the clamp pulls this node |
 | Q1 | 2N7002 (C8545) | analog clamp | gate = /ARM; **on** (input at 0 V) unless armed |
 | U26 | OPA197IDR (C79274) | 36 V RRIO, 10 MHz, 20 V/µs | non-inverting gain 4: Rf 30.1 k, Rg 10.0 k (0.1 %) → 0-10 V |
-| R11, D10 | 49.9 Ω, SMAJ12A (C113957) | | output protection |
-| R12 | 100 kΩ | | output pull-down (0 V when unpowered) |
+| R29, D10 | 49.9 Ω, SMAJ12A (C113957) | | output protection; D10's cathode (pad 1, the band) on AOUT |
+| R30 | 100 kΩ | | output pull-down (0 V when unpowered) |
 | U20 | 6N137S(TA) (C16496) | GATE opto, 10 Mbit/s, open collector, 1 k pull-up | output low = gate requested |
 | U21 | 6N137S(TA) | ARM opto, same | output low = armed (/ARM) |
 | Q2 | 2N7002 | ARM = NOT /ARM, 10 k pull-up to `+5V_L` | |
 | U27 | UCC27517DBVR (C99395) | 12 V gate driver: OUT = IN+ AND NOT IN− | IN+ = ARM, IN− = U20 out (/GATE) |
-| R13, D11 | 100 Ω, SMAJ15A (C113958) | | gate output protection; 10 k pull-down |
+| R34, D11 | 100 Ω, SMAJ15A (C113958) | | gate output protection, D11's cathode (pad 1) on GATE_OUT; 10 k pull-down (R35) |
 | J3 | KF2EDGR-3.81-4P | GATE+, GATE− (GND_L), AOUT, AGND (GND_L) | to the laser's BNC MODULATION INPUT and DA-15 ANALOG CONTROL (issue 549) through a short harness; the cable's shield is bonded at the box's EMC gland, not on the board |
 
 The laser's inputs (issue 549 / `../../README.md` §5): gate "5-24 V CMOS, 6 mA sink, 20 µs, ≤ 50 kHz"; analog
@@ -176,17 +176,18 @@ The laser's inputs (issue 549 / `../../README.md` §5): gate "5-24 V CMOS, 6 mA 
 
 | Ref | Part | Note |
 |---|---|---|
-| PS1 | B0505S-1WR3 (C512048) | 5 V → 5 V isolated, 1 W (200 mA), 1.5 kVDC; 1 kΩ bleeder for minimum load |
+| PS1 | B0505S-1WR3 (C512048) | 5 V → 5 V isolated, 1 W (200 mA), 1 kVDC (its data sheet; PS2's is 1.5 kVDC); 1 kΩ bleeder for minimum load |
 | U30 | AMS1117-3.3 (C6186) | `+3V3_H`; keeps the drivers' supply fixed whatever the module's unregulated output does |
-| U31 | CA-IS3741HW (C428890, pin-compatible with ADuM1400) | CLK, SYNC, X, Y forward |
-| U32 | CA-IS3721HS (C428884, pin-compatible with ISO7721) | Z forward, STATUS back |
-| U33-U37 | SP3485EN (C8963, basic part) | drivers: CLK, SYNC, X, Y, Z (DE = 1, /RE = 1) |
-| U38 | SP3485EN | STATUS receiver (DE = 0, /RE = 0), 120 Ω termination, 4.7 k fail-safe bias |
-| D20-D25 | PSM712 (C32677, basic) | −7/+12 V TVS on each pair |
+| U31 | CA-IS3740HW (C528653, same pinout as ADuM1400) | CLK, SYNC, X, Y forward. The first pick, CA-IS3741, is 3 + 1 and would have left the Y line dead |
+| U32 | CA-IS3722HS (C428879, same channel directions as ISO7721) | Z forward, STATUS back. The first pick, CA-IS3721, is ISO7721's mirror image |
+| U33-U36 | SP3485EN (C8963, basic part) | drivers: CLK, SYNC, X, Y (DE = 1, /RE = 1) |
+| U37 | SP3485EN, **not fitted** | the Z driver. SCANLAB's pin-out sheet marks CHAN3 (5−/18+) do-not-connect unless the head has the optional z-out connector (issue 549's pin table). Fit U37 and D24 only for such a head |
+| U38 | SP3485EN | STATUS receiver (DE = 0, /RE = 0), 120 Ω termination, 680 Ω fail-safe bias (R21, R22): 3.3 V × 120 / 1480 = 268 mV with the cable unplugged, past the receiver's ±200 mV threshold (4.7 kΩ gave 42 mV) |
+| D20-D23, D25 | PSM712 (C32677, basic) | −7/+12 V TVS on each pair; D24 (Z) is not fitted, like U37 |
 | J2 | DS1037-25FNAKT74-0CC (C77838) | DB-25 female, right angle, board locks; shell to chassis |
 
 **XY2-100 pin-out** (SCANLAB, issue 549 Q1): CLOCK 1−/14+, SYNC 2−/15+, CHAN1 3−/16+, CHAN2 4−/17+, CHAN3 5−/18+,
-STATUS 6−/19+, all other pins not connected. SP3485 A (non-inverting) → "+" pin, B → "−" pin.
+STATUS 6−/19+, all other pins not connected. CHAN3 stays unconnected too (U37 and D24 not fitted). SP3485 A (non-inverting) → "+" pin, B → "−" pin.
 **XY2-100 timing:** 2 MHz clock, 20-bit frames (3 control bits, 16 data bits, parity) → 100 kHz position rate per
 axis. Drivers see ~100-120 Ω terminations in the head.
 
@@ -225,6 +226,14 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
 - **Rev A1 change: move `WD_HB` off B.Cu.** It runs 66 mm on B.Cu under `XY_STATUS`, `XY_Z` and `ARM` (measured). Its
   worst pickup is 197 mV against the 2.0 V a false edge into U12 would need (simulated, data sheet), so it can't
   keep the watchdog alive, but it is the noisiest of the safety nets. Route it on In2.Cu or F.Cu.
+- **Left for the bench or rev A1 (independent pinout review, 2026-12-17):**
+  - U50 (74LVC1G02) takes the EL357N outputs directly, whose edges are slow; the input has no hysteresis. Not
+    unsafe (a slow edge can only make P1 chatter, and the latch holds the gate off), but rev A1 should use a
+    Schmitt-input gate or buffer the optos.
+  - U30 and U2 (AMS1117-3.3) have only a 22 µF ceramic on the output; the AMS1117 data sheet asks for 22 µF
+    tantalum. Check `+3V3_H` for ringing on a load step at bring-up; rev A1 can use a ceramic-stable LDO.
+  - The green LEDs on 3.3 V through 1 kΩ (D7 and the permit LEDs D60-D62) run well under 1 mA: the KT-0603G's
+    Vf is 3.1 V at 5 mA (LCSC). They will be dim; use a lower-Vf green or a yellow-green in rev A1.
 
 ## 8. Board
 
@@ -236,10 +245,10 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
   HEAD-LASER barrier runs through it), J3 (LASER), J4 (FIELD), J1 (24 V). The field cables all enter on one side, so
   their currents don't cross the board. The Pico 2's USB (to the Pi, LOGIC ground only) leaves by the right-hand edge.
 - **Isolation gaps** ≥ 3.5 mm on every layer between domains, except at the two DC-DC modules' own pins
-  (functional isolation, SELV everywhere; the modules and isolators set the rating: 1.5 kVDC modules, 5 kVrms
-  isolators). PS1 and PS2 are SIP-4 parts at 2.54 mm pitch, so pin 2 (`+5V`) and pin 3 (`GND_H` or `GND_L`) sit
+  (functional isolation, SELV everywhere; the modules and isolators set the rating: 1 kVDC (PS1) and 1.5 kVDC (PS2)
+  modules, 5 kVrms isolators). PS1 and PS2 are SIP-4 parts at 2.54 mm pitch, so pin 2 (`+5V`) and pin 3 (`GND_H` or `GND_L`) sit
   0.95 mm apart on every layer (measured, `../sim/si/`). That is enough for SELV: IPC-2221B Table 6-1 asks 0.8 mm
-  between uncoated terminations up to 300 V (published). A 1.5 kVDC hipot of the board would test those 0.95 mm of
+  between uncoated terminations up to 300 V (published). A hipot at the modules' rating (1 kVDC for PS1) would test those 0.95 mm of
   surface rather than the module; a milled slot between pins 2 and 3 would restore the creepage if it ever matters.
 
 ## 9. Power dissipation for the thermal model (estimates)

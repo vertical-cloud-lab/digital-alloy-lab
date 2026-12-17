@@ -1318,52 +1318,46 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:D_TVS"
+		(symbol "Device:D_Zener"
 			(pin_numbers (hide yes))
 			(pin_names (offset 1.016) (hide yes))
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-			(property "Value" "D_TVS" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "D_Zener" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
 			(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 			(property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(property "Description" "Bidirectional transient-voltage-suppression diode"
-				(at 0 0 0)
-				(effects (font (size 1.27 1.27)) (hide yes))
-			)
-			(property "ki_keywords" "diode TVS thyrector"
-				(at 0 0 0)
-				(effects (font (size 1.27 1.27)) (hide yes))
-			)
+			(property "Description" "Zener diode" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "ki_keywords" "diode" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
 				(at 0 0 0)
 				(effects (font (size 1.27 1.27)) (hide yes))
 			)
-			(symbol "D_TVS_0_1"
+			(symbol "D_Zener_0_1"
 				(polyline
-					(pts (xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27))
-					(stroke (width 0.254) (type default))
-					(fill (type none))
-				)
-				(polyline
-					(pts (xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27))
+					(pts (xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27))
 					(stroke (width 0.254) (type default))
 					(fill (type none))
 				)
 				(polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none)))
+				(polyline
+					(pts (xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
 			)
-			(symbol "D_TVS_1_1"
+			(symbol "D_Zener_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
-					(name "A1" (effects (font (size 1.27 1.27))))
+					(name "K" (effects (font (size 1.27 1.27))))
 					(number "1" (effects (font (size 1.27 1.27))))
 				)
 				(pin passive line
 					(at 3.81 0 180)
 					(length 2.54)
-					(name "A2" (effects (font (size 1.27 1.27))))
+					(name "A" (effects (font (size 1.27 1.27))))
 					(number "2" (effects (font (size 1.27 1.27))))
 				)
 			)
@@ -2379,7 +2373,7 @@
 		(dnp no)
 		(uuid "131885b1-1e40-50fc-8c0b-47a450b7f187")
 		(property "Reference" "U23" (at 50.8 174.63 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "CA-IS3742LW" (at 50.8 206.37 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "CA-IS3741LW" (at 50.8 206.37 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
 			(at 50.8 191.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -2392,7 +2386,7 @@
 			(at 50.8 191.77 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "LCSC" "C4944981" (at 50.8 191.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C428891" (at 50.8 191.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d68b602b-4b77-58b2-bacc-da5732cc06e9"))
 		(pin "3" (uuid "56a12ec2-301d-5420-8a02-0dd97141aa6e"))
 		(pin "4" (uuid "40602a17-d3f6-560d-b7dd-c4484569c21a"))
@@ -3947,26 +3941,26 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS")
-		(at 335.28 97.79 0)
+		(lib_id "Device:D_Zener")
+		(at 334.01 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "4358f568-9898-5e7e-905a-3e0d2e65b309")
-		(property "Reference" "D10" (at 335.28 94.29 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "SMAJ12A" (at 335.28 101.29 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "D10" (at 334.01 94.29 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SMAJ12A" (at 334.01 101.29 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 335.28 97.79 0)
+			(at 334.01 97.79 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Datasheet" "~" (at 335.28 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Bidirectional transient-voltage-suppression diode"
-			(at 335.28 97.79 0)
+		(property "Datasheet" "~" (at 334.01 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Zener diode"
+			(at 334.01 97.79 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "LCSC" "C113957" (at 335.28 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C113957" (at 334.01 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "8bb0acd7-9e16-53aa-b416-515be3b2d721"))
 		(pin "2" (uuid "3fe9e471-fdee-5d7b-9e28-00859af275e1"))
 		(instances
@@ -3979,32 +3973,32 @@
 		)
 	)
 	(wire
-		(pts (xy 331.47 97.79) (xy 328.93 97.79))
+		(pts (xy 330.2 97.79) (xy 327.66 97.79))
 		(stroke (width 0) (type default))
 		(uuid "817c0f77-3509-5aea-be84-9431a2db0f11")
 	)
-	(global_label "GND_L"
+	(global_label "AOUT"
 		(shape passive)
-		(at 328.93 97.79 180)
+		(at 327.66 97.79 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "45e8e833-7a1c-57c5-af3b-41214d9dcdd2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 328.93 97.79 0)
+			(at 327.66 97.79 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
 	)
 	(wire
-		(pts (xy 339.09 97.79) (xy 341.63 97.79))
+		(pts (xy 337.82 97.79) (xy 340.36 97.79))
 		(stroke (width 0) (type default))
 		(uuid "53917f10-3012-59e2-8718-a3236c0c554f")
 	)
-	(global_label "AOUT"
+	(global_label "GND_L"
 		(shape passive)
-		(at 341.63 97.79 0)
+		(at 340.36 97.79 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "eead5f56-4a76-54e8-a31a-e2e50592165f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 341.63 97.79 0)
+			(at 340.36 97.79 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
 	)
@@ -5151,26 +5145,26 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS")
-		(at 140.97 121.92 0)
+		(lib_id "Device:D_Zener")
+		(at 144.78 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "dd2a1f19-4939-5e18-8c12-0ebe08e06504")
-		(property "Reference" "D11" (at 140.97 118.42 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "SMAJ15A" (at 140.97 125.42 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "D11" (at 144.78 118.42 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SMAJ15A" (at 144.78 125.42 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 140.97 121.92 0)
+			(at 144.78 121.92 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Datasheet" "~" (at 140.97 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Bidirectional transient-voltage-suppression diode"
-			(at 140.97 121.92 0)
+		(property "Datasheet" "~" (at 144.78 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Zener diode"
+			(at 144.78 121.92 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "LCSC" "C113958" (at 140.97 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C113958" (at 144.78 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "7baf25d2-df55-5e18-8c8a-2d18b24c09db"))
 		(pin "2" (uuid "cc98e444-d7a2-58d7-91c7-17ea94aeb073"))
 		(instances
@@ -5183,32 +5177,32 @@
 		)
 	)
 	(wire
-		(pts (xy 137.16 121.92) (xy 134.62 121.92))
+		(pts (xy 140.97 121.92) (xy 138.43 121.92))
 		(stroke (width 0) (type default))
 		(uuid "98a3827f-bdcb-59ed-b642-ab0ba871ad4a")
 	)
-	(global_label "GND_L"
+	(global_label "GATE_OUT"
 		(shape passive)
-		(at 134.62 121.92 180)
+		(at 138.43 121.92 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "e55e8f25-f20c-57f9-b782-22d2a1311d00")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 134.62 121.92 0)
+			(at 138.43 121.92 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
 	)
 	(wire
-		(pts (xy 144.78 121.92) (xy 147.32 121.92))
+		(pts (xy 148.59 121.92) (xy 151.13 121.92))
 		(stroke (width 0) (type default))
 		(uuid "1e05c19c-4469-5979-9327-8952c9b15e91")
 	)
-	(global_label "GATE_OUT"
+	(global_label "GND_L"
 		(shape passive)
-		(at 147.32 121.92 0)
+		(at 151.13 121.92 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "2a2f4b11-579c-50dd-b817-34d7c2ad88a6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 147.32 121.92 0)
+			(at 151.13 121.92 0)
 			(effects (font (size 1.27 1.27)) (justify left) (hide yes))
 		)
 	)

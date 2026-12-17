@@ -7,11 +7,14 @@
 - sets the laser's power with an isolated 0-10 V output.
 
 The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected nets and 0 ERC messages.
+An independent pinout review against the data sheets found five faults that would have stopped the board working: three
+isolators with the wrong channel directions, three surge diodes the wrong way round, and the buck's on-time resistor
+tied to 24 V. All five are fixed on the board ([below](#found-by-the-pinout-review-fixed-on-this-board)).
 
 - **Cost.**
   - 5 bare boards from JLCPCB: **$40.70** (quoted live, 2026-12-17).
-  - 5 assembled boards: about **$389** for the boards, the parts and the assembly. Delivered with UPS and JLC's 35 %
-    US tariff, that is **$555**, about $111 a board (an estimate built from live reads: JLC's own assembled total
+  - 5 assembled boards: about **$388** for the boards, the parts and the assembly. Delivered with UPS and JLC's 35 %
+    US tariff, that is **$553**, about $111 a board (an estimate built from live reads: JLC's own assembled total
     needs a sign-in).
   - The enclosure's parts cost **$97.93** ($77.44 quoted live, the rest estimated).
 - **Lead time:** about 7-10 working days from a paid order (estimate). That is a 3-day board, 4 or more days of
@@ -34,9 +37,11 @@ The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected
 - **Video:** [FT-1's scan controller board: layout, simulations and enclosure](https://youtu.be/XVwDMyWYKVA)
   (9:49, unlisted, Kokoro narration). Chapters: 0:00 What the board does · 0:40 Four isolated islands · 1:19 The
   layout, part by part · 4:18 What the simulations show · 7:14 The enclosure · 8:17 Interference in the cabinet ·
-  9:13 Cost and next steps. Captions: [`video/captions.en.srt`](video/captions.en.srt).
-- **Budget:** the board ($555) and the enclosure ($98) are on `budget-35k`'s now list. The Windows PC moves to later,
-  as in issue 549's plan. Now is **$34,953 against the $35,000 cap, $47 of headroom** (`budget.py --check` passes).
+  9:13 Cost and next steps. Captions: [`video/captions.en.srt`](video/captions.en.srt). The video was made before
+  the pinout review: it quotes $389 and $555 (now $388 and $553), says six RS-422 transceivers (five are fitted now),
+  and its renders show the three surge diodes the old way round.
+- **Budget:** the board ($553) and the enclosure ($98) are on `budget-35k`'s now list. The Windows PC moves to later,
+  as in issue 549's plan. Now is **$34,951 against the $35,000 cap, $49 of headroom** (`budget.py --check` passes).
   Issue 552's piston and hopper board (PR 554) is priced against the same headroom without this board ($148-217 net,
   its estimate), so with both merged, now would be about $35,100-35,170. Ordering 2 assembled scan controller
   boards instead of 5 saves about $140 (estimate) and brings the pair to about $34,960-35,030. Sterling decides.
@@ -55,7 +60,7 @@ copper crosses a barrier (measured). The full circuit, block by block, is in [`d
 | Domain | What is on it |
 |---|---|
 | LOGIC | Pico 2 (RP2350), the protected 24 V entry and buck, both hardware watchdogs, the gate-permit section, USB to the Pi, the optional W5500 header, LEDs and test points |
-| HEAD | B0505S isolated 5 V, 6 × SP3485 RS-422 transceivers with TVS, the DB-25 to the hurrySCAN 25 |
+| HEAD | B0505S isolated 5 V, 5 × SP3485 RS-422 transceivers with TVS (the Z driver's footprint stays empty: the DB-25's Z pins are do-not-connect on this head), the DB-25 to the hurrySCAN 25 |
 | LASER | B0512S isolated 12 V, DAC8551 + REF3025 + OPA197 for 0-10 V, a clamp FET that zeroes the output when ARM drops, the gate optocouplers and the UCC27517 gate driver, the laser's terminal block |
 | FIELD | 4 read-only status inputs (O₂ OK, sample valve, SAFETY_OK, host heartbeat) through EL357N optocouplers; never in the safety chain |
 
@@ -135,19 +140,47 @@ against FT-1 and the enclosure's BOM.
    - 4 layers, 1.6 mm, JLC04161H-7628 stackup;
    - LeadFree HASL, quantity 5.
 2. Turn on PCB Assembly, **Standard**, top side. The Pico 2 module (C41407547) is Standard-only and needs X-ray.
-3. Upload [`kicad/out/jlc/scan-controller-bom.csv`](kicad/out/jlc/scan-controller-bom.csv) (83 lines, every one with
-   its LCSC number) and [`kicad/out/jlc/scan-controller-cpl.csv`](kicad/out/jlc/scan-controller-cpl.csv) (192
+3. Upload [`kicad/out/jlc/scan-controller-bom.csv`](kicad/out/jlc/scan-controller-bom.csv) (84 lines, every one with
+   its LCSC number) and [`kicad/out/jlc/scan-controller-cpl.csv`](kicad/out/jlc/scan-controller-cpl.csv) (190
    placements). The CPL's rotations carry kicad-jlcpcb-tools' default corrections
    (`kicad/out/jlc_rotations.json`), which are a starting point, not verified JLC orientations: check every part in
-   JLC's placement preview.
+   JLC's placement preview. Check the three surge diodes (D2, D10, D11) especially: the band goes on the rail
+   side, at the footprint's marked end.
 4. The price breakdown and its sources are in [`kicad/out/jlc_assembled.json`](kicad/out/jlc_assembled.json).
    - Two assembled boards instead of five would save about $140 with the tariff (estimate).
-   - Leaving the Pico 2 off JLC's BOM and soldering it at BYU allows Economic assembly at $318 before shipping and
+   - Leaving the Pico 2 off JLC's BOM and soldering it at BYU allows Economic assembly at $315 before shipping and
      tariff (estimate).
 5. Order through ME Orders (budget-35k row A30).
 
 The enclosure's parts are in [`enclosure/out/enclosure_bom.csv`](enclosure/out/enclosure_bom.csv) (budget-35k row
 A31). Machining the box and bending the hood are shop time (about 4 h by hand, estimate).
+
+## Found by the pinout review: fixed on this board
+
+A second agent checked every IC's pins against its data sheet without seeing this board's design notes (Dec 17,
+11:00 UTC). It found five faults that would have stopped the board working. Each was checked again against the data
+sheet before the fix, and each fix is on the routed board: DRC 0 errors, 0 unconnected, schematic parity 0, ERC 0.
+
+| Part | Fault | Fix |
+|---|---|---|
+| U31, the clock, sync and position isolator | The CA-IS3741 has 3 forward channels and 1 reverse. The board is wired for 4 forward (ADuM1400 pinout), so channel 4 would have driven back into the Pico's Y line and the Y driver's input would have floated | CA-IS3740HW (C528653), 4 forward, same pinout: a part swap, no copper change |
+| U23, the DAC isolator | The CA-IS3742 is 2 + 2. The board is wired 3 + 1 (ADuM1401), so the DAC's chip select would have floated and the isolator would have fought the Pico | CA-IS3741LW (C428891), 3 + 1, default-low: a part swap |
+| U32, the Z and STATUS isolator | The CA-IS3721 is the mirror image of the ISO7721 directions the board uses | CA-IS3722HS (C428879), the ISO7721 directions: a part swap |
+| D2, D10, D11, the surge diodes on +24 V, the 0-10 V output and the gate output | Unidirectional TVS drawn with the bidirectional symbol, cathode (pad 1, the band) on ground. D2 would have shorted the 24 V input and blown F1; D10 and D11 would have held the laser's power and gate inputs at about 0.7 V | Each footprint turned 180° in place, so the band is on the rail and the tracks still land. The schematic now draws them as Zeners (pin 1 = cathode) |
+| R3, the LM5164's on-time resistor | 100 kΩ from +24 V into RON, a 5.5 V pin: the data sheet puts the resistor from RON to GND | 31.6 kΩ from RON to GND (396 kHz). The +24 V via that sat in R3's pad moved into R4's +24 V pad, and R3 returns to the GND via under R2, keeping the 0.6 mm the 24 V netclass needs |
+
+Smaller items from the same review are on the board now too:
+- The STATUS receiver's fail-safe bias is 680 Ω instead of 4.7 kΩ. With the cable unplugged that gives 268 mV, past
+  the receiver's 200 mV threshold; 4.7 kΩ gave 42 mV.
+- The Z driver (U37) and its surge diode (D24) are not fitted. SCANLAB marks DB-25 pins 5 and 18 do-not-connect on a
+  head without the z-out option (issue 549's pin table). The footprints stay for a head that has it.
+- The changes took the assembled price down $2 (quoted live).
+
+Left for the bench or rev A1 ([`design/spec.md`](design/spec.md) §7): U50 in the permit section has slow opto edges on
+non-Schmitt inputs; the two AMS1117s have only ceramic output capacitors; the green LEDs on 3.3 V will be dim. The
+review also corrected the spec: the buck starts at 12.4 V, not about 10 V, and PS1 is rated 1 kVDC, not 1.5. No
+simulation result changes: the decks already had the surge diodes the right way round, the isolators as buffers with
+their data-sheet delays, and the buck as a power load.
 
 ## Found by the simulations: fixes for this board and for rev A1
 
@@ -158,7 +191,7 @@ A31). Machining the box and bending the hood are shop time (about 4 h by hand, e
   schematic parity 0. Re-simulated after the fix, P2 stays false at power-up with no host, and a RESET leaves the
   gate off. One narrow case remains: a host whose line is already stuck on when the board powers up. The host should
   hold its line off until its program runs ([`design/spec.md`](design/spec.md) §3a).
-- **The JLC BOM had 44 lines with no LCSC number** (a key mismatch in `kicad/export.py`). All 83 lines are filled now.
+- **The JLC BOM had 44 lines with no LCSC number** (a key mismatch in `kicad/export.py`). All 84 lines are filled now.
 - **`kicad/lib/` wasn't in git.** The repository's `lib/` ignore rule caught the DC-DC modules' footprint, their 3D
   model and the symbols. They are added now, so the project opens complete.
 

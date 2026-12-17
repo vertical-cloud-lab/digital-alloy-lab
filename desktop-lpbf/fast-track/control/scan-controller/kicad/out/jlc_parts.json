@@ -2,22 +2,22 @@
  "meta": {
   "what": "JLCPCB parts for the scan controller board (issue 551), read live",
   "boards": 5,
-  "read_utc": "2026-12-17T09:06:10Z",
+  "read_utc": "2026-12-17T11:20:37Z",
   "read_window_utc": [
-   "2026-12-17T09:05:28Z",
-   "2026-12-17T09:06:10Z"
+   "2026-12-17T11:19:16Z",
+   "2026-12-17T11:20:37Z"
   ],
   "api": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
   "api_body": "{\"keyword\": <LCSC>, \"currentPage\": 1, \"pageSize\": 10}",
   "part_pages": "https://jlcpcb.com/partdetail/<urlSuffix>",
   "order_qty_rule": "per LCSC number: max(boards x qty + JLC attrition (lossNumber), JLC minimum (leastPatchNumber)); estimate: JLC shows the exact attrition at BOM matching",
   "unit_price_rule": "JLC's price tier (componentPrices) at that order quantity, USD",
-  "n_lines": 83,
-  "n_parts_per_board": 192,
-  "n_unique_lcsc": 76,
+  "n_lines": 84,
+  "n_parts_per_board": 190,
+  "n_unique_lcsc": 77,
   "n_extended_unique": 45,
-  "n_basic_unique": 31,
-  "parts_usd_for_boards": 187.64,
+  "n_basic_unique": 32,
+  "parts_usd_for_boards": 184.71,
   "not_assembled": [
    {
     "ref": "C51",
@@ -89,6 +89,14 @@
    },
    {
     "ref": "J6",
+    "why": "DNP"
+   },
+   {
+    "ref": "U37",
+    "why": "DNP"
+   },
+   {
+    "ref": "D24",
     "why": "DNP"
    },
    {
@@ -236,18 +244,18 @@
    "value": "31.6k 1%",
    "basic_or_extended": "extended"
   },
+  "R3": {
+   "line": 10,
+   "lcsc": "C25967",
+   "mpn": "0603WAF3162T5E",
+   "value": "31.6k 1%",
+   "basic_or_extended": "extended"
+  },
   "R2": {
    "line": 11,
    "lcsc": "C25804",
    "mpn": "0603WAF1002T5E",
    "value": "10k 1%",
-   "basic_or_extended": "basic"
-  },
-  "R3": {
-   "line": 12,
-   "lcsc": "C25803",
-   "mpn": "0603WAF1003T5E",
-   "value": "100k 1%",
    "basic_or_extended": "basic"
   },
   "R4": {
@@ -994,16 +1002,16 @@
   },
   "U31": {
    "line": 38,
-   "lcsc": "C428890",
-   "mpn": "CA-IS3741HW",
-   "value": "CA-IS3741HW",
+   "lcsc": "C528653",
+   "mpn": "CA-IS3740HW",
+   "value": "CA-IS3740HW",
    "basic_or_extended": "extended"
   },
   "U32": {
    "line": 39,
-   "lcsc": "C428884",
-   "mpn": "CA-IS3721HS",
-   "value": "CA-IS3721HS",
+   "lcsc": "C428879",
+   "mpn": "CA-IS3722HS",
+   "value": "CA-IS3722HS",
    "basic_or_extended": "extended"
   },
   "U33": {
@@ -1034,13 +1042,6 @@
    "value": "SP3485EN",
    "basic_or_extended": "basic"
   },
-  "U37": {
-   "line": 40,
-   "lcsc": "C8963",
-   "mpn": "SP3485EN-L/TR",
-   "value": "SP3485EN",
-   "basic_or_extended": "basic"
-  },
   "U38": {
    "line": 40,
    "lcsc": "C8963",
@@ -1057,23 +1058,16 @@
   },
   "R21": {
    "line": 42,
-   "lcsc": "C23162",
-   "mpn": "0603WAF4701T5E",
-   "value": "4.7k",
+   "lcsc": "C23228",
+   "mpn": "0603WAF6800T5E",
+   "value": "680R",
    "basic_or_extended": "basic"
   },
   "R22": {
    "line": 42,
-   "lcsc": "C23162",
-   "mpn": "0603WAF4701T5E",
-   "value": "4.7k",
-   "basic_or_extended": "basic"
-  },
-  "R36": {
-   "line": 42,
-   "lcsc": "C23162",
-   "mpn": "0603WAF4701T5E",
-   "value": "4.7k",
+   "lcsc": "C23228",
+   "mpn": "0603WAF6800T5E",
+   "value": "680R",
    "basic_or_extended": "basic"
   },
   "D20": {
@@ -1098,13 +1092,6 @@
    "basic_or_extended": "basic"
   },
   "D23": {
-   "line": 43,
-   "lcsc": "C32677",
-   "mpn": "PSM712-LF-T7",
-   "value": "SM712",
-   "basic_or_extended": "basic"
-  },
-  "D24": {
    "line": 43,
    "lcsc": "C32677",
    "mpn": "PSM712-LF-T7",
@@ -1183,9 +1170,9 @@
   },
   "U23": {
    "line": 51,
-   "lcsc": "C4944981",
-   "mpn": "CA-IS3742LW",
-   "value": "CA-IS3742LW",
+   "lcsc": "C428891",
+   "mpn": "CA-IS3741LW",
+   "value": "CA-IS3741LW",
    "basic_or_extended": "extended"
   },
   "U24": {
@@ -1314,190 +1301,197 @@
    "value": "SMAJ15A",
    "basic_or_extended": "extended"
   },
-  "J3": {
+  "R36": {
    "line": 67,
+   "lcsc": "C23162",
+   "mpn": "0603WAF4701T5E",
+   "value": "4.7k",
+   "basic_or_extended": "basic"
+  },
+  "J3": {
+   "line": 68,
    "lcsc": "C441184",
    "mpn": "KF2EDGR-3.81-4P",
    "value": "Laser",
    "basic_or_extended": "extended"
   },
   "J4": {
-   "line": 68,
+   "line": 69,
    "lcsc": "C441185",
    "mpn": "KF2EDGR-3.81-5P",
    "value": "Status in",
    "basic_or_extended": "extended"
   },
   "R41": {
-   "line": 69,
+   "line": 70,
    "lcsc": "C17936",
    "mpn": "1206W4F4701T5E",
    "value": "4.7k",
    "basic_or_extended": "basic"
   },
   "R42": {
-   "line": 69,
+   "line": 70,
    "lcsc": "C17936",
    "mpn": "1206W4F4701T5E",
    "value": "4.7k",
    "basic_or_extended": "basic"
   },
   "R43": {
-   "line": 69,
+   "line": 70,
    "lcsc": "C17936",
    "mpn": "1206W4F4701T5E",
    "value": "4.7k",
    "basic_or_extended": "basic"
   },
   "D51": {
-   "line": 70,
+   "line": 71,
    "lcsc": "C81598",
    "mpn": "1N4148W",
    "value": "1N4148W",
    "basic_or_extended": "basic"
   },
   "D52": {
-   "line": 70,
+   "line": 71,
    "lcsc": "C81598",
    "mpn": "1N4148W",
    "value": "1N4148W",
    "basic_or_extended": "basic"
   },
   "D53": {
-   "line": 70,
+   "line": 71,
    "lcsc": "C81598",
    "mpn": "1N4148W",
    "value": "1N4148W",
    "basic_or_extended": "basic"
   },
   "D54": {
-   "line": 70,
+   "line": 71,
    "lcsc": "C81598",
    "mpn": "1N4148W",
    "value": "1N4148W",
    "basic_or_extended": "basic"
   },
   "U41": {
-   "line": 71,
+   "line": 72,
    "lcsc": "C359074",
    "mpn": "EL357N(A)(TA)-VG",
    "value": "EL357N(A)",
    "basic_or_extended": "extended"
   },
   "U42": {
-   "line": 71,
+   "line": 72,
    "lcsc": "C359074",
    "mpn": "EL357N(A)(TA)-VG",
    "value": "EL357N(A)",
    "basic_or_extended": "extended"
   },
   "U43": {
-   "line": 71,
+   "line": 72,
    "lcsc": "C359074",
    "mpn": "EL357N(A)(TA)-VG",
    "value": "EL357N(A)",
    "basic_or_extended": "extended"
   },
   "U44": {
-   "line": 71,
+   "line": 72,
    "lcsc": "C359074",
    "mpn": "EL357N(A)(TA)-VG",
    "value": "EL357N(A)",
    "basic_or_extended": "extended"
   },
   "R44": {
-   "line": 72,
+   "line": 73,
    "lcsc": "C114945",
    "mpn": "RC1206FR-07470RL",
    "value": "470R",
    "basic_or_extended": "extended"
   },
   "U50": {
-   "line": 73,
+   "line": 74,
    "lcsc": "C16360",
    "mpn": "SN74LVC1G02DBVR",
    "value": "74LVC1G02",
    "basic_or_extended": "extended"
   },
   "R60": {
-   "line": 74,
+   "line": 75,
    "lcsc": "C2933177",
    "mpn": "FRC0603F2493TS",
    "value": "249k 1%",
    "basic_or_extended": "extended"
   },
   "C60": {
-   "line": 75,
+   "line": 76,
    "lcsc": "C1848",
    "mpn": "CL31B105KBHNNNE",
    "value": "1uF 50V X7R",
    "basic_or_extended": "basic"
   },
   "C61": {
-   "line": 75,
+   "line": 76,
    "lcsc": "C1848",
    "mpn": "CL31B105KBHNNNE",
    "value": "1uF 50V X7R",
    "basic_or_extended": "basic"
   },
   "C62": {
-   "line": 76,
+   "line": 77,
    "lcsc": "C342695",
    "mpn": "C3216X7R1H335KT000E",
    "value": "3.3uF 50V X7R",
    "basic_or_extended": "extended"
   },
   "JP2": {
-   "line": 77,
+   "line": 78,
    "lcsc": "C492401",
    "mpn": "PZ254V-11-02P",
    "value": "T_MAX 430 ms",
    "basic_or_extended": "extended"
   },
   "U53": {
-   "line": 78,
+   "line": 79,
    "lcsc": "C98856",
    "mpn": "SN74LVC3G14DCUR",
    "value": "74LVC3G14",
    "basic_or_extended": "extended"
   },
   "U55": {
-   "line": 79,
+   "line": 80,
    "lcsc": "C22046",
    "mpn": "SN74LVC1G11DBVR",
    "value": "74LVC1G11",
    "basic_or_extended": "extended"
   },
   "U57": {
-   "line": 79,
+   "line": 80,
    "lcsc": "C22046",
    "mpn": "SN74LVC1G11DBVR",
    "value": "74LVC1G11",
    "basic_or_extended": "extended"
   },
   "U56": {
-   "line": 80,
+   "line": 81,
    "lcsc": "C128412",
    "mpn": "SN74LVC1G175DBVR",
    "value": "74LVC1G175",
    "basic_or_extended": "extended"
   },
   "SW2": {
-   "line": 81,
+   "line": 82,
    "lcsc": "C318884",
    "mpn": "TS-1187A-B-A-B",
    "value": "RESET",
    "basic_or_extended": "basic"
   },
   "J9": {
-   "line": 82,
+   "line": 83,
    "lcsc": "C492401",
    "mpn": "PZ254V-11-02P",
    "value": "RESET (panel)",
    "basic_or_extended": "extended"
   },
   "JP1": {
-   "line": 83,
+   "line": 84,
    "lcsc": "C492401",
    "mpn": "PZ254V-11-02P",
    "value": "SERVICE",
@@ -1589,6 +1583,16 @@
    "not_assembled": "DNP"
   },
   "J6": {
+   "line": null,
+   "lcsc": null,
+   "not_assembled": "DNP"
+  },
+  "U37": {
+   "line": null,
+   "lcsc": null,
+   "not_assembled": "DNP"
+  },
+  "D24": {
    "line": null,
    "lcsc": null,
    "not_assembled": "DNP"
@@ -1713,7 +1717,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 21512,
+   "stock": 22161,
    "jlc_attrition": 1,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -1792,7 +1796,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 25227,
+   "stock": 25229,
    "jlc_attrition": 2,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -1868,7 +1872,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 614111,
+   "stock": 614566,
    "jlc_attrition": 8,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -2099,7 +2103,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 61345,
+   "stock": 61119,
    "jlc_attrition": 2,
    "jlc_minimum": 5,
    "qty_for_boards": 10,
@@ -2255,7 +2259,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 1885,
+   "stock": 1891,
    "jlc_attrition": 1,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -2313,12 +2317,7 @@
     "tht": 0,
     "found": true
    },
-   "issues": [
-    {
-     "severity": "note",
-     "text": "rated 50V on a 30 V rail (< 2x; DC-bias loss)"
-    }
-   ],
+   "issues": [],
    "mpn": "0603B222K500NT",
    "manufacturer": "FH (Guangdong Fenghua Advanced Tech)",
    "description": "2.2nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
@@ -2332,7 +2331,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 996582,
+   "stock": 996823,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -2377,9 +2376,10 @@
   {
    "line": 10,
    "refs": [
-    "R1"
+    "R1",
+    "R3"
    ],
-   "qty_per_board": 1,
+   "qty_per_board": 2,
    "value": "31.6k 1%",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "lcsc": "C25967",
@@ -2407,10 +2407,10 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 176466,
+   "stock": 176411,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
-   "qty_for_boards": 5,
+   "qty_for_boards": 10,
    "order_qty_part_number": 20,
    "order_qty_line": 20.0,
    "unit_usd": 0.0016,
@@ -2482,7 +2482,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 41707588,
+   "stock": 41592727,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -2527,11 +2527,10 @@
   {
    "line": 12,
    "refs": [
-    "R3",
     "R4",
     "R61"
    ],
-   "qty_per_board": 3,
+   "qty_per_board": 2,
    "value": "100k 1%",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
    "lcsc": "C25803",
@@ -2559,14 +2558,14 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 17340470,
+   "stock": 17310752,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
-   "qty_for_boards": 15,
-   "order_qty_part_number": 45,
-   "order_qty_line": 19.29,
+   "qty_for_boards": 10,
+   "order_qty_part_number": 40,
+   "order_qty_line": 13.33,
    "unit_usd": 0.002,
-   "line_usd": 0.0386,
+   "line_usd": 0.0267,
    "price_tiers": [
     [
      1,
@@ -2634,7 +2633,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 171226,
+   "stock": 171031,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -2712,14 +2711,14 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 17340470,
+   "stock": 17310752,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 20,
-   "order_qty_part_number": 45,
-   "order_qty_line": 25.71,
+   "order_qty_part_number": 40,
+   "order_qty_line": 26.67,
    "unit_usd": 0.002,
-   "line_usd": 0.0514,
+   "line_usd": 0.0533,
    "price_tiers": [
     [
      1,
@@ -2784,7 +2783,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 349376,
+   "stock": 347727,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -2888,7 +2887,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 32781873,
+   "stock": 32598890,
    "jlc_attrition": 15,
    "jlc_minimum": 20,
    "qty_for_boards": 165,
@@ -2962,7 +2961,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 2474150,
+   "stock": 2471743,
    "jlc_attrition": 4,
    "jlc_minimum": 5,
    "qty_for_boards": 15,
@@ -3038,7 +3037,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 5234083,
+   "stock": 5231999,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 10,
@@ -3128,7 +3127,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 406154,
+   "stock": 405828,
    "jlc_attrition": 16,
    "jlc_minimum": 20,
    "qty_for_boards": 45,
@@ -3203,7 +3202,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 4451950,
+   "stock": 4440380,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -3279,7 +3278,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 1615755,
+   "stock": 1611985,
    "jlc_attrition": 8,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -3355,7 +3354,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 5139063,
+   "stock": 5118329,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 25,
@@ -3514,7 +3513,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 41707588,
+   "stock": 41592727,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 45,
@@ -3671,7 +3670,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 347905,
+   "stock": 347435,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -3745,7 +3744,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 1049798,
+   "stock": 1045247,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 15,
@@ -3820,7 +3819,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 850604,
+   "stock": 850016,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -3892,7 +3891,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 32781873,
+   "stock": 32598890,
    "jlc_attrition": 15,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -3977,7 +3976,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 211009,
+   "stock": 210927,
    "jlc_attrition": 4,
    "jlc_minimum": 5,
    "qty_for_boards": 15,
@@ -4053,7 +4052,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 1161444,
+   "stock": 1156772,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 10,
@@ -4139,7 +4138,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 31248198,
+   "stock": 31152104,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 60,
@@ -4221,7 +4220,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 74215,
+   "stock": 73012,
    "jlc_attrition": 14,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -4304,7 +4303,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 9740668,
+   "stock": 9733730,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 10,
@@ -4380,7 +4379,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 720585,
+   "stock": 729382,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 10,
@@ -4466,7 +4465,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 7624,
+   "stock": 7616,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -4546,7 +4545,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 640942,
+   "stock": 642861,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -4594,9 +4593,9 @@
     "U31"
    ],
    "qty_per_board": 1,
-   "value": "CA-IS3741HW",
+   "value": "CA-IS3740HW",
    "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
-   "lcsc": "C428890",
+   "lcsc": "C528653",
    "pick_source": "design.py",
    "pick_note": "",
    "pads_per_part": {
@@ -4605,14 +4604,14 @@
     "found": true
    },
    "issues": [],
-   "mpn": "CA-IS3741HW",
+   "mpn": "CA-IS3740HW",
    "manufacturer": "Chipanalog",
-   "description": "-40℃~+125℃ 1 12ns 150Mbps 150kV/us 2.5V~5.5V 2.5V~5.5V 3 4 5000 Fail-safe output High Level SOIC-16-WB Digital Isolators ROHS",
+   "description": "-40℃~+125℃ 0 12ns 150Mbps 150kV/us 2.5V~5.5V 2.5V~5.5V 4 4 5000 Fail-safe output High Level SOIC-16-WB Digital Isolators ROHS",
    "package": "SOIC-16-WB",
    "category": "Digital Isolators",
    "attributes": {
     "Default Output": "High Level",
-    "Number of Forward Channels": "3",
+    "Number of Forward Channels": "4",
     "Operating Temperature": "-40℃~+125℃",
     "Data Rate(Max)": "150Mbps",
     "Number of Channels": "4",
@@ -4621,39 +4620,39 @@
     "Isolation Voltage(Vrms)": "5000",
     "Propagation Delay(tpd)": "12ns",
     "Features": "Fail-safe output",
-    "Number of Reverse Channels": "1",
+    "Number of Reverse Channels": "0",
     "CMTI(kV/us)": "150kV/us"
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 7781,
+   "stock": 4994,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
    "qty_for_boards": 5,
    "order_qty_part_number": 5,
    "order_qty_line": 5.0,
-   "unit_usd": 1.1856,
-   "line_usd": 5.928,
+   "unit_usd": 1.101,
+   "line_usd": 5.505,
    "price_tiers": [
     [
      1,
-     1.1856
+     1.101
     ],
     [
      10,
-     0.9205
+     0.8701
     ],
     [
      30,
-     0.7872
+     0.7546
     ],
     [
      100,
-     0.6554
+     0.6392
     ],
     [
      500,
-     0.5774
+     0.5709
     ],
     [
      1000,
@@ -4664,9 +4663,9 @@
    "pcba_type": "Economic and Standard",
    "xray_required": false,
    "assembly_mode": "smtWeld",
-   "part_page": "https://jlcpcb.com/partdetail/Chipanalog-CAIS3741HW/C428890",
-   "lcsc_page": "https://www.lcsc.com/product-detail/digital-isolators_chipanalog-ca-is3741hw_C428890.html",
-   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2404021629_Chipanalog-CA-IS3741HW_C428890.pdf"
+   "part_page": "https://jlcpcb.com/partdetail/Chipanalog-CAIS3740HW/C528653",
+   "lcsc_page": "https://www.lcsc.com/product-detail/digital-isolators_chipanalog-ca-is3740hw_C528653.html",
+   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2404021629_Chipanalog-CA-IS3740HW_C528653.pdf"
   },
   {
    "line": 39,
@@ -4674,9 +4673,9 @@
     "U32"
    ],
    "qty_per_board": 1,
-   "value": "CA-IS3721HS",
+   "value": "CA-IS3722HS",
    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-   "lcsc": "C428884",
+   "lcsc": "C428879",
    "pick_source": "design.py",
    "pick_note": "",
    "pads_per_part": {
@@ -4685,7 +4684,7 @@
     "found": true
    },
    "issues": [],
-   "mpn": "CA-IS3721HS",
+   "mpn": "CA-IS3722HS",
    "manufacturer": "Chipanalog",
    "description": "-40℃~+125℃ 1 1 100kV/us 150Mbps 2 2.5V~5.5V 2.5V~5.5V 3750 8ns Fail-safe output High Level SOIC-8 Digital Isolators ROHS",
    "package": "SOIC-8",
@@ -4706,7 +4705,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 20433,
+   "stock": 37497,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
    "qty_for_boards": 5,
@@ -4720,23 +4719,23 @@
      0.4375
     ],
     [
-     50,
+     10,
      0.3302
     ],
     [
-     150,
+     30,
      0.2846
     ],
     [
-     500,
+     100,
      0.2261
     ],
     [
-     2500,
+     500,
      0.2017
     ],
     [
-     5000,
+     1000,
      0.1854
     ]
    ],
@@ -4744,9 +4743,9 @@
    "pcba_type": "Economic and Standard",
    "xray_required": false,
    "assembly_mode": "smtWeld",
-   "part_page": "https://jlcpcb.com/partdetail/Chipanalog-CAIS3721HS/C428884",
-   "lcsc_page": "https://www.lcsc.com/product-detail/digital-isolators_chipanalog-ca-is3721hs_C428884.html",
-   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Chipanalog-CA-IS3721HS_C428884.pdf"
+   "part_page": "https://jlcpcb.com/partdetail/Chipanalog-CAIS3722HS/C428879",
+   "lcsc_page": "https://www.lcsc.com/product-detail/digital-isolators_chipanalog-ca-is3722hs_C428879.html",
+   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Chipanalog-CA-IS3722HS_C428879.pdf"
   },
   {
    "line": 40,
@@ -4755,10 +4754,9 @@
     "U34",
     "U35",
     "U36",
-    "U37",
     "U38"
    ],
-   "qty_per_board": 6,
+   "qty_per_board": 5,
    "value": "SP3485EN",
    "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "lcsc": "C8963",
@@ -4790,14 +4788,14 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 353073,
+   "stock": 353034,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
-   "qty_for_boards": 30,
-   "order_qty_part_number": 30,
-   "order_qty_line": 30.0,
+   "qty_for_boards": 25,
+   "order_qty_part_number": 25,
+   "order_qty_line": 25.0,
    "unit_usd": 0.1744,
-   "line_usd": 5.232,
+   "line_usd": 4.36,
    "price_tiers": [
     [
      1,
@@ -4865,7 +4863,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 2794041,
+   "stock": 2789713,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -4911,13 +4909,12 @@
    "line": 42,
    "refs": [
     "R21",
-    "R22",
-    "R36"
+    "R22"
    ],
-   "qty_per_board": 3,
-   "value": "4.7k",
+   "qty_per_board": 2,
+   "value": "680R",
    "footprint": "Resistor_SMD:R_0603_1608Metric",
-   "lcsc": "C23162",
+   "lcsc": "C23228",
    "pick_source": "jlc_parts.py PICKS",
    "pick_note": "basic",
    "pads_per_part": {
@@ -4926,13 +4923,13 @@
     "found": true
    },
    "issues": [],
-   "mpn": "0603WAF4701T5E",
+   "mpn": "0603WAF6800T5E",
    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
-   "description": "-55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+   "description": "-55℃~+155℃ 100mW 680Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
    "package": "0603",
    "category": "Chip Resistor - Surface Mount",
    "attributes": {
-    "Resistance": "4.7kΩ",
+    "Resistance": "680Ω",
     "Operating Temperature": "-55℃~+155℃",
     "Power(Watts)": "100mW",
     "Type": "Thick Film Resistor",
@@ -4942,47 +4939,47 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 16669312,
+   "stock": 1114106,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
-   "qty_for_boards": 15,
-   "order_qty_part_number": 25,
-   "order_qty_line": 25.0,
-   "unit_usd": 0.0016,
+   "qty_for_boards": 10,
+   "order_qty_part_number": 20,
+   "order_qty_line": 20.0,
+   "unit_usd": 0.002,
    "line_usd": 0.04,
    "price_tiers": [
     [
      1,
-     0.0016
+     0.002
     ],
     [
      1000,
-     0.0013
+     0.0016
     ],
     [
      5000,
-     0.0011
+     0.0014
     ],
     [
      10000,
-     0.0009
+     0.0012
     ],
     [
      50000,
-     0.0008
+     0.0011
     ],
     [
      50200,
-     0.0008
+     0.0011
     ]
    ],
    "assembly_type": "SMT Assembly",
    "pcba_type": "Economic and Standard",
    "xray_required": false,
    "assembly_mode": "smtWeld",
-   "part_page": "https://jlcpcb.com/partdetail/23889-0603WAF4701T5E/C23162",
-   "lcsc_page": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0603waf4701t5e_C23162.html",
-   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF4701T5E_C23162.pdf"
+   "part_page": "https://jlcpcb.com/partdetail/23955-0603WAF6800T5E/C23228",
+   "lcsc_page": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0603waf6800t5e_C23228.html",
+   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF6800T5E_C23228.pdf"
   },
   {
    "line": 43,
@@ -4991,10 +4988,9 @@
     "D21",
     "D22",
     "D23",
-    "D24",
     "D25"
    ],
-   "qty_per_board": 6,
+   "qty_per_board": 5,
    "value": "SM712",
    "footprint": "Package_TO_SOT_SMD:SOT-23",
    "lcsc": "C32677",
@@ -5027,14 +5023,14 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 161438,
+   "stock": 162858,
    "jlc_attrition": 1,
    "jlc_minimum": 5,
-   "qty_for_boards": 30,
-   "order_qty_part_number": 31,
-   "order_qty_line": 31.0,
+   "qty_for_boards": 25,
+   "order_qty_part_number": 26,
+   "order_qty_line": 26.0,
    "unit_usd": 0.33,
-   "line_usd": 10.23,
+   "line_usd": 8.58,
    "price_tiers": [
     [
      1,
@@ -5105,7 +5101,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 717,
+   "stock": 716,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -5180,7 +5176,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 1634590,
+   "stock": 1633105,
    "jlc_attrition": 6,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -5252,7 +5248,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 161317,
+   "stock": 161272,
    "jlc_attrition": 10,
    "jlc_minimum": 15,
    "qty_for_boards": 5,
@@ -5338,7 +5334,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 7669,
+   "stock": 7667,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
    "qty_for_boards": 5,
@@ -5410,7 +5406,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 5139063,
+   "stock": 5118329,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -5490,7 +5486,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 713673,
+   "stock": 713818,
    "jlc_attrition": 5,
    "jlc_minimum": 10,
    "qty_for_boards": 5,
@@ -5564,7 +5560,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 4144203,
+   "stock": 4130714,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 15,
@@ -5612,9 +5608,9 @@
     "U23"
    ],
    "qty_per_board": 1,
-   "value": "CA-IS3742LW",
+   "value": "CA-IS3741LW",
    "footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
-   "lcsc": "C4944981",
+   "lcsc": "C428891",
    "pick_source": "design.py",
    "pick_note": "",
    "pads_per_part": {
@@ -5623,28 +5619,28 @@
     "found": true
    },
    "issues": [],
-   "mpn": "CA-IS3742LW",
+   "mpn": "CA-IS3741LW",
    "manufacturer": "Chipanalog",
-   "description": "-40℃~+125℃ 12ns 150Mbps 150kV/us 2 2 2.5V~5.5V 2.5V~5.5V 4 5000 Fail-safe output Low Level SOIC-16-WB Digital Isolators ROHS",
-   "package": "SOIC-16-WB",
+   "description": "-40℃~+125℃ 1 12ns 150Mbps 150kV/us 2.375V~5.5V 2.375V~5.5V 3 3 5000 Fail-safe output Low Level SOIC-16-300mil Digital Isolators ROHS",
+   "package": "SOIC-16-300mil",
    "category": "Digital Isolators",
    "attributes": {
     "Default Output": "Low Level",
-    "Number of Forward Channels": "2",
+    "Number of Forward Channels": "-",
     "Operating Temperature": "-40℃~+125℃",
     "Data Rate(Max)": "150Mbps",
-    "Number of Channels": "4",
-    "Voltage - Supply(VCCA)": "2.5V~5.5V",
-    "Voltage - Supply(VCCB)": "2.5V~5.5V",
+    "Number of Channels": "-",
+    "Voltage - Supply(VCCA)": "2.375V~5.5V",
+    "Voltage - Supply(VCCB)": "2.375V~5.5V",
     "Isolation Voltage(Vrms)": "5000",
     "Propagation Delay(tpd)": "12ns",
     "Features": "Fail-safe output",
-    "Number of Reverse Channels": "2",
+    "Number of Reverse Channels": "-",
     "CMTI(kV/us)": "150kV/us"
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 2818,
+   "stock": 2685,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
    "qty_for_boards": 5,
@@ -5682,9 +5678,9 @@
    "pcba_type": "Economic and Standard",
    "xray_required": false,
    "assembly_mode": "smtWeld",
-   "part_page": "https://jlcpcb.com/partdetail/Chipanalog-CAIS3742LW/C4944981",
-   "lcsc_page": "https://www.lcsc.com/product-detail/digital-isolators_chipanalog-ca-is3742lw_C4944981.html",
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404021629_Chipanalog-CA-IS3742LW_C4944981.pdf"
+   "part_page": "https://jlcpcb.com/partdetail/Chipanalog-CAIS3741LW/C428891",
+   "lcsc_page": "https://www.lcsc.com/product-detail/digital-isolators_chipanalog-ca-is3741lw_C428891.html",
+   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2404021629_Chipanalog-CA-IS3741LW_C428891.pdf"
   },
   {
    "line": 52,
@@ -5723,7 +5719,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 3163,
+   "stock": 3168,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
    "qty_for_boards": 5,
@@ -5804,7 +5800,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 21122,
+   "stock": 20922,
    "jlc_attrition": 0,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -5879,7 +5875,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 818423,
+   "stock": 816893,
    "jlc_attrition": 8,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -5962,7 +5958,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 4804569,
+   "stock": 4781458,
    "jlc_attrition": 8,
    "jlc_minimum": 10,
    "qty_for_boards": 10,
@@ -6046,7 +6042,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 16635,
+   "stock": 16319,
    "jlc_attrition": 0,
    "jlc_minimum": 0,
    "qty_for_boards": 5,
@@ -6196,7 +6192,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 1806945,
+   "stock": 1812442,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -6268,7 +6264,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 2256041,
+   "stock": 2234242,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -6341,7 +6337,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 4144203,
+   "stock": 4130714,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 10,
@@ -6416,7 +6412,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 1403055,
+   "stock": 1398054,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -6496,7 +6492,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 34795,
+   "stock": 34756,
    "jlc_attrition": 4,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -6616,7 +6612,7 @@
    "assembly_type": "SMT Assembly",
    "pcba_type": "Economic and Standard",
    "xray_required": false,
-   "assembly_mode": "smtWel",
+   "assembly_mode": "smtWeld",
    "part_page": "https://jlcpcb.com/partdetail/EverlightElec-6N137S_TA/C16496",
    "lcsc_page": "https://www.lcsc.com/product-detail/logic-output-optoisolators_everlight-elec-6n137s-ta_C16496.html",
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811091924_Everlight-Elec-6N137S-TA_C16496.pdf"
@@ -6662,7 +6658,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 36131,
+   "stock": 36098,
    "jlc_attrition": 0,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -6737,7 +6733,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 12624108,
+   "stock": 12598009,
    "jlc_attrition": 10,
    "jlc_minimum": 20,
    "qty_for_boards": 5,
@@ -6817,7 +6813,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 81942,
+   "stock": 81933,
    "jlc_attrition": 4,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -6862,6 +6858,81 @@
   {
    "line": 67,
    "refs": [
+    "R36"
+   ],
+   "qty_per_board": 1,
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lcsc": "C23162",
+   "pick_source": "jlc_parts.py PICKS",
+   "pick_note": "basic",
+   "pads_per_part": {
+    "smd": 2,
+    "tht": 0,
+    "found": true
+   },
+   "issues": [],
+   "mpn": "0603WAF4701T5E",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "description": "-55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+   "package": "0603",
+   "category": "Chip Resistor - Surface Mount",
+   "attributes": {
+    "Resistance": "4.7kΩ",
+    "Operating Temperature": "-55℃~+155℃",
+    "Power(Watts)": "100mW",
+    "Type": "Thick Film Resistor",
+    "Voltage-Supply(Max)": "75V",
+    "Tolerance": "±1%",
+    "Temperature Coefficient": "±100ppm/℃"
+   },
+   "library_type": "base",
+   "basic_or_extended": "basic",
+   "stock": 16653289,
+   "jlc_attrition": 10,
+   "jlc_minimum": 20,
+   "qty_for_boards": 5,
+   "order_qty_part_number": 20,
+   "order_qty_line": 20.0,
+   "unit_usd": 0.0016,
+   "line_usd": 0.032,
+   "price_tiers": [
+    [
+     1,
+     0.0016
+    ],
+    [
+     1000,
+     0.0013
+    ],
+    [
+     5000,
+     0.0011
+    ],
+    [
+     10000,
+     0.0009
+    ],
+    [
+     50000,
+     0.0008
+    ],
+    [
+     50200,
+     0.0008
+    ]
+   ],
+   "assembly_type": "SMT Assembly",
+   "pcba_type": "Economic and Standard",
+   "xray_required": false,
+   "assembly_mode": "smtWeld",
+   "part_page": "https://jlcpcb.com/partdetail/23889-0603WAF4701T5E/C23162",
+   "lcsc_page": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0603waf4701t5e_C23162.html",
+   "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF4701T5E_C23162.pdf"
+  },
+  {
+   "line": 68,
+   "refs": [
     "J3"
    ],
    "qty_per_board": 1,
@@ -6897,7 +6968,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 24614,
+   "stock": 24854,
    "jlc_attrition": 1,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -6940,7 +7011,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303311930_Cixi-Kefa-Elec-KF2EDGR-3-81-4P_C441184.pdf"
   },
   {
-   "line": 68,
+   "line": 69,
    "refs": [
     "J4"
    ],
@@ -6977,7 +7048,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 7877,
+   "stock": 7879,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -7020,7 +7091,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303311930_Cixi-Kefa-Elec-KF2EDGR-3-81-5P_C441185.pdf"
   },
   {
-   "line": 69,
+   "line": 70,
    "refs": [
     "R41",
     "R42",
@@ -7054,7 +7125,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 1735738,
+   "stock": 1728983,
    "jlc_attrition": 10,
    "jlc_minimum": 15,
    "qty_for_boards": 15,
@@ -7097,7 +7168,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010145_UNI-ROYAL-Uniroyal-Elec-1206W4F4701T5E_C17936.pdf"
   },
   {
-   "line": 70,
+   "line": 71,
    "refs": [
     "D51",
     "D52",
@@ -7134,7 +7205,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 2985950,
+   "stock": 2968496,
    "jlc_attrition": 14,
    "jlc_minimum": 15,
    "qty_for_boards": 20,
@@ -7177,7 +7248,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf"
   },
   {
-   "line": 71,
+   "line": 72,
    "refs": [
     "U41",
     "U42",
@@ -7265,7 +7336,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_Everlight-Elec-EL357N-A-TA-VG_C359074.pdf"
   },
   {
-   "line": 72,
+   "line": 73,
    "refs": [
     "R44"
    ],
@@ -7297,7 +7368,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 609403,
+   "stock": 608909,
    "jlc_attrition": 10,
    "jlc_minimum": 15,
    "qty_for_boards": 5,
@@ -7340,7 +7411,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-RC1206FR-07470RL_C114945.pdf"
   },
   {
-   "line": 73,
+   "line": 74,
    "refs": [
     "U50"
    ],
@@ -7380,7 +7451,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 219,
+   "stock": 217,
    "jlc_attrition": 4,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -7423,7 +7494,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251740_Texas-Instruments-SN74LVC1G02DBVR_C16360.pdf"
   },
   {
-   "line": 74,
+   "line": 75,
    "refs": [
     "R60"
    ],
@@ -7498,7 +7569,7 @@
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308241103_FOJAN-FRC0603F2493TS_C2933177.pdf"
   },
   {
-   "line": 75,
+   "line": 76,
    "refs": [
     "C60",
     "C61"
@@ -7528,7 +7599,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 696983,
+   "stock": 699157,
    "jlc_attrition": 4,
    "jlc_minimum": 15,
    "qty_for_boards": 10,
@@ -7571,7 +7642,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31B105KBHNNNE_C1848.pdf"
   },
   {
-   "line": 76,
+   "line": 77,
    "refs": [
     "C62"
    ],
@@ -7643,7 +7714,7 @@
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308011513_TDK-C3216X7R1H335KT000E_C342695.pdf"
   },
   {
-   "line": 77,
+   "line": 78,
    "refs": [
     "JP2"
    ],
@@ -7684,7 +7755,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 301551,
+   "stock": 300609,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -7727,7 +7798,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2409302300_XFCN-PZ254V-11-02P_C492401.pdf"
   },
   {
-   "line": 78,
+   "line": 79,
    "refs": [
     "U53"
    ],
@@ -7810,7 +7881,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809131529_Texas-Instruments-SN74LVC3G14DCUR_C98856.pdf"
   },
   {
-   "line": 79,
+   "line": 80,
    "refs": [
     "U55",
     "U57"
@@ -7851,7 +7922,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 33577,
+   "stock": 33549,
    "jlc_attrition": 2,
    "jlc_minimum": 5,
    "qty_for_boards": 10,
@@ -7894,7 +7965,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809051026_Texas-Instruments-SN74LVC1G11DBVR_C22046.pdf"
   },
   {
-   "line": 80,
+   "line": 81,
    "refs": [
     "U56"
    ],
@@ -7980,7 +8051,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809192232_Texas-Instruments-SN74LVC1G175DBVR_C128412.pdf"
   },
   {
-   "line": 81,
+   "line": 82,
    "refs": [
     "SW2"
    ],
@@ -8019,7 +8090,7 @@
    },
    "library_type": "base",
    "basic_or_extended": "basic",
-   "stock": 437777,
+   "stock": 436787,
    "jlc_attrition": 8,
    "jlc_minimum": 5,
    "qty_for_boards": 5,
@@ -8062,7 +8133,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
   },
   {
-   "line": 82,
+   "line": 83,
    "refs": [
     "J9"
    ],
@@ -8103,7 +8174,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 301551,
+   "stock": 300609,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -8146,7 +8217,7 @@
    "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2409302300_XFCN-PZ254V-11-02P_C492401.pdf"
   },
   {
-   "line": 83,
+   "line": 84,
    "refs": [
     "JP1"
    ],
@@ -8187,7 +8258,7 @@
    },
    "library_type": "expand",
    "basic_or_extended": "extended",
-   "stock": 301551,
+   "stock": 300609,
    "jlc_attrition": 0,
    "jlc_minimum": 2,
    "qty_for_boards": 5,
@@ -8231,15 +8302,6 @@
   }
  ],
  "flags": [
-  {
-   "line": 9,
-   "refs": [
-    "C6"
-   ],
-   "lcsc": "C1604",
-   "severity": "note",
-   "text": "rated 50V on a 30 V rail (< 2x; DC-bias loss)"
-  },
   {
    "line": 23,
    "refs": [

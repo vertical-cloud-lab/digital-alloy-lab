@@ -14,8 +14,8 @@
   },
   {
    "item": "Parts for 5 boards (76 LCSC numbers, JLC attrition and minimums)",
-   "usd": 187.64,
-   "source": "quoted live: JLC parts API, 2026-12-17T09:06:10Z"
+   "usd": 184.71,
+   "source": "quoted live: JLC parts API, 2026-12-17T11:20:37Z"
   },
   {
    "item": "Standard PCBA setup, single side",
@@ -28,8 +28,8 @@
    "source": "JLC price page (public)"
   },
   {
-   "item": "SMT joints: 593 per board x 5",
-   "usd": 4.74,
+   "item": "SMT joints: 582 per board x 5",
+   "usd": 4.66,
    "source": "JLC price page: $0.0016/joint (1-50,000)"
   },
   {
@@ -43,8 +43,8 @@
    "source": "JLC price page"
   },
   {
-   "item": "Feeder loading: 69 unique SMT parts x $1.53",
-   "usd": 105.57,
+   "item": "Feeder loading: 70 unique SMT parts x $1.53",
+   "usd": 107.1,
    "source": "JLC price page: Standard PCBA loads every basic and extended part"
   },
   {
@@ -58,13 +58,13 @@
    "source": "JLC price page: $0.50 + $0.00003 x area (cm2)"
   }
  ],
- "standard_pcba_subtotal_usd": 388.98,
+ "standard_pcba_subtotal_usd": 387.5,
  "shipping_usd": 29.57,
  "shipping_note": "UPS Express Saver (DDP), quoted live for 0.55-1.0 kg; weight 0.9 kg is an estimate",
- "tariff_usd": 136.14,
+ "tariff_usd": 135.62,
  "tariff_note": "JLC pre-collects 35 % of the PCB and SMT value on DDP shipments (its public page)",
- "assembled_5_total_usd": 554.69,
- "assembled_5_per_board_usd": 110.94,
+ "assembled_5_total_usd": 552.69,
+ "assembled_5_per_board_usd": 110.54,
  "why_standard": "The Pico 2 module (C41407547) is 'Standard only' at JLC and needs X-ray inspection",
  "economic_alternative": {
   "rows": [
@@ -74,7 +74,7 @@
    },
    {
     "item": "Parts without the Pico 2",
-    "usd": 141.46
+    "usd": 138.53
    },
    {
     "item": "Economic setup",
@@ -86,7 +86,7 @@
    },
    {
     "item": "SMT joints",
-    "usd": 4.35
+    "usd": 4.26
    },
    {
     "item": "Through-hole joints",
@@ -101,7 +101,7 @@
     "usd": 113.59
    }
   ],
-  "subtotal_usd": 317.65,
+  "subtotal_usd": 314.63,
   "note": "Pico 2 left off JLC's BOM and soldered by hand at BYU (5 x ~$5-7 modules, est.); not chosen because the module's castellations then need hand work"
  },
  "live_quote_with_gerbers": {
@@ -115,9 +115,9 @@
   "screenshot": "out/jlc_live_pcba_2026-12-17.png"
  },
  "counts": {
-  "smd_joints_per_board": 593,
+  "smd_joints_per_board": 582,
   "tht_joints_per_board": 52,
-  "unique_smt_parts": 69,
+  "unique_smt_parts": 70,
   "unique_extended_smt": 38
  },
  "lead_time": {
