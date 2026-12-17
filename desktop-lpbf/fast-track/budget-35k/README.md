@@ -13,7 +13,9 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $34,500 of hardware ($34,746), with tax and shipping where known.** That leaves $254 under the cap.
+- **Now: about $35,000 of hardware ($34,968), with tax and shipping where known.** That leaves $32 under the cap
+  (it was $254 before issue 494's run booked the chiller's hookup and the heater breaker F1, both missing;
+  [`../install/README.md`](../install/README.md#under-the-35000-cap)).
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
