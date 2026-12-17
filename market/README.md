@@ -25,7 +25,8 @@ animations), [#572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issu
 | [`sources.csv`](sources.csv) | Every source key with its title, organization, date, link and what it was used for |
 | [`build_part_volumes.py`](build_part_volumes.py) | Writes the three CSVs and the generated tables in this README, and computes every derived column |
 | [`parts_data.py`](parts_data.py), [`market_data.py`](market_data.py) | The typed-in numbers and their sources (edit these, not the CSVs) |
-| [`plot_summary.py`](plot_summary.py), [`figures/`](figures/) | The summary chart below |
+| [`plot_summary.py`](plot_summary.py), [`figures/`](figures/) | The two charts below |
+| [`sensitivity.py`](sensitivity.py), [`sensitivity.csv`](sensitivity.csv) | Monte Carlo ranges (P10, P50, P90) of annual spend and of the value of a faster qualification, and which input moves each value most |
 | [`edison/`](edison/) | The eight Edison literature queries and the Edison analysis of the CSV: scripts, task ids, answers, metadata and full trajectories |
 
 Rebuild with `python market/build_part_volumes.py && python market/plot_summary.py`.
@@ -40,12 +41,12 @@ prices are in 2025-2026 US dollars per part.
 <!-- summary:start -->
 | Part | Units/yr (low / **mid** / high) | Printed price per part | Conventional price | Lead time, printed vs conventional | Annual spend, mid | Qualification difficulty (1-5) | Yearly benefit of a qualified new alloy or process, mid | Value of a 40% faster qualification, mid |
 |---|---|---|---|---|---|---|---|---|
-| `P1-injector` LOX injector<br>*counts main injectors, any route* | 500 / **900** / 1,300 | $20K / **$50K** / $150K | $40K / **$100K** / $300K | 3-12 wk vs 26-78 wk | $45M | 4 | $6.75M/yr | $3.19M |
-| `P2-tank` Ti propellant tank<br>*counts small spacecraft tanks, any route* | 75 / **225** / 600 | $30K / **$40K** / $80K | $100K / **$200K** / $500K | 8-13 wk vs 35-104 wk | $9M | 3 | $5.15M/yr | $1.89M |
+| `P1-injector` LOX injector<br>*counts main injectors, any route* | 500 / **900** / 1,300 | $20K / **$52.5K** / $150K | $40K / **$105K** / $300K | 3-12 wk vs 26-78 wk | $47.2M | 4 | $7.09M/yr | $3.33M |
+| `P2-tank` Ti propellant tank<br>*counts small spacecraft tanks, any route* | 75 / **225** / 600 | $30K / **$40K** / $80K | $100K / **$200K** / $500K | 8-13 wk vs 35-104 wk | $9M | 3 | $5.16M/yr | $1.89M |
 | `P3-fuelnozzle` LEAP fuel nozzle tip<br>*counts the exact part* | 27,000 / **42,000** / 58,000 | $1K / **$2K** / $3K | $1.4K / **$2.9K** / $4.3K | 2-6 wk vs 26-78 wk | $84M | 5 | $8.29M/yr | $7.27M |
-| `P4-pylonbracket` A350 pylon bracket<br>*counts printed Ti brackets on A350 and 787* | 290 / **530** / 1,400 | $800 / **$1.95K** / $3.2K | $400 / **$1.8K** / $3K | 2-8 wk vs 8-39 wk | $1.03M | 4 | $3.08M/yr | $996K |
-| `P5-kickbracket` F-22 kick bracket<br>*counts printed military aircraft spares* | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5K | $500 / **$3K** / $10K | 0.4-3 wk vs 17-104 wk | $7.5M | 2 | $3.28M/yr | $4.1M |
-| `P6-horn` mm-wave feed horn (Al)<br>*counts satellite feed horns, any route* | 1,200 / **2,400** / 4,900 | $1K / **$4K** / $10K | $1.5K / **$6K** / $20K | 2-9 wk vs 4-48 wk | $9.6M | 2 | $864K/yr | $162K |
+| `P4-pylonbracket` A350 pylon bracket<br>*counts printed Ti brackets on A350 and 787* | 291 / **530** / 1,356 | $800 / **$1.95K** / $3.2K | $400 / **$1.8K** / $3K | 2-8 wk vs 8-39 wk | $1.03M | 4 | $3.08M/yr | $996K |
+| `P5-kickbracket` F-22 kick bracket<br>*counts printed military aircraft spares* | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5K | $600 / **$3K** / $10K | 0.4-3 wk vs 17-104 wk | $7.5M | 2 | $3.28M/yr | $4.1M |
+| `P6-horn` mm-wave feed horn (Al)<br>*counts satellite feed horns, any route* | 1,170 / **2,440** / 4,880 | $1K / **$4K** / $10K | $1.5K / **$6K** / $20K | 2-9 wk vs 4-48 wk | $9.76M | 2 | $878K/yr | $164K |
 <!-- summary:end -->
 
 ![Units per year, price per part (printed vs conventional) and annual spend for the six anchor parts](figures/part_market_summary.png)
@@ -60,7 +61,7 @@ prices are in 2025-2026 US dollars per part.
 
 1. **Most of the spend is captive.** The two largest markets by yearly spend are made in-house by their buyers.
    GE prints every LEAP fuel nozzle tip at Auburn, Alabama (P3, about $84M a year at an estimated cost per tip),
-   and the large launch companies print their own injectors (P1, about $45M). A new alloy or a faster
+   and the large launch companies print their own injectors (P1, about $47M). A new alloy or a faster
    qualification reaches these buyers as a qualified material or process for their own machines. It does not
    reach them as part orders. Service bureaus mostly see startups' injectors and development hardware.
 2. **The merchant markets are smaller and more scattered.** Small spacecraft tanks (P2), satellite feed horns (P6)
@@ -279,6 +280,41 @@ Edison figures were checked against primary sources before use, and some were wr
 A350 deliveries of 68 (2023) and 84 (2024), where Airbus reports 64 and 57.
 
 <!-- edison:start -->
+**What the analysis found, and what changed.** The analysis task is `ee8ec8eb`, run on 2026-12-17. The exact CSVs it
+read are saved as `edison/analysis/files/input_*.csv`, and their sha256 matches its README.
+
+- **Derived columns:** every one matched, to the dollar.
+- **Segment sums:** four did not add up to their totals, P4 at low and high and P6 at low and mid. The totals now
+  equal the sums, and `build_part_volumes.py` now refuses to write a CSV whose segments don't add up.
+- **Arithmetic written in the `method` and `benefit_method` text:**
+  - P1's weighted mean price was $52.5K, not the $50K typed. The mid is now $52.5K.
+  - P2's text gave shares that didn't match its counts.
+  - P2's and P4's benefits used rounded intermediate values. Both now use the exact arithmetic.
+  - P5's low conventional price broke its own 2x rule. It is now $600.
+  - A display bug printed $1,950 as "$1.9K". The fix is in `money()`.
+- **Monte Carlo and sensitivity:** Edison's results are below.
+
+**Ranges and sensitivity** ([`sensitivity.py`](sensitivity.py), rerun on the corrected CSV with the same assumptions;
+Edison's own numbers on the earlier CSV agree within a few percent). Units, printed price and yearly benefit are drawn
+independently from triangular distributions, with benefit at 0.5x, 1x and 2x its mid, over 10,000 draws:
+
+| Part | Annual spend, P10 / P50 / P90 | Value of a 40% faster qualification, P10 / P50 / P90 | Ranks first by that value | Input that moves the value most |
+|---|---|---|---|---|
+| P1 injector | $34M / $62M / $106M | $2.7M / $3.7M / $5.1M | 0.5% | yearly benefit |
+| P2 tank | $7.6M / $14M / $24M | $1.5M / $2.1M / $3.0M | 0% | yearly benefit |
+| P3 fuel nozzle tip | $57M / $83M / $114M | $6.0M / $8.0M / $10.7M | 94% | yearly benefit |
+| P4 pylon bracket | $0.8M / $1.3M / $2.2M | $0.8M / $1.1M / $1.6M | 0% | yearly benefit |
+| P5 kick bracket (family) | $6.0M / $16M / $38M | $3.2M / $4.6M / $6.6M | 5% | qualification time |
+| P6 feed horn | $6.4M / $13M / $23M | $0.13M / $0.18M / $0.25M | 0% | yearly benefit |
+
+Two things follow for thread 5:
+
+- **The medians sit above the mid estimates.** For most parts the median spend is above units mid x price mid,
+  because most ranges reach further above the mid than below it. A sweep should use the low and high columns, not
+  only the mid.
+- **The one assumption that reorders the parts is P5's qualification time.** Thread 3 puts it at 16-85 months. P5
+  falls to fourth at 16 months, and it overtakes P3 for first place once it passes about 66 months. For the other
+  five parts the yearly benefit matters most.
 <!-- edison:end -->
 
 ## Open questions

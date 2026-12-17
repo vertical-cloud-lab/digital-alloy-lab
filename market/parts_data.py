@@ -137,17 +137,17 @@ PART_ROWS = [
          example_buyers="SpaceX, Rocket Lab, Blue Origin, L3Harris Aerojet Rocketdyne (for NASA and ULA), Relativity, Firefly, Ursa Major, NASA test programs",
          unit_counted="main injectors built a year (one per engine), Western launch industry, any route; 40-70% printed today (est.)",
          units_low=500, units_mid=900, units_high=1300,
-         price_am_usd_low=20000, price_am_usd_mid=50000, price_am_usd_high=150000,
-         price_conv_usd_low=40000, price_conv_usd_mid=100000, price_conv_usd_high=300000,
+         price_am_usd_low=20000, price_am_usd_mid=52500, price_am_usd_high=150000,
+         price_conv_usd_low=40000, price_conv_usd_mid=105000, price_conv_usd_high=300000,
          lead_am_weeks_low=3, lead_am_weeks_high=12, lead_conv_weeks_low=26, lead_conv_weeks_high=78,
-         benefit_usd_per_yr_mid=6750000,
-         benefit_method="est.: a higher-temperature or longer-life injector alloy (GRX-810 or GRCop-42 class) worth 15% of the annual spend through longer life on reusable engines and fewer scrapped builds: 0.15 x $45.0M = $6.75M/yr",
+         benefit_usd_per_yr_mid=7087500,
+         benefit_method="est.: a higher-temperature or longer-life injector alloy (GRX-810 or GRCop-42 class) worth 15% of the annual spend through longer life on reusable engines and fewer scrapped builds: 0.15 x $47.25M = $7.09M/yr",
          evidence="engine counts from launch counts (primary); injector prices are estimates (no public injector price)",
          status="estimate",
          sources="launch_counts;rocketlab2025;velo3d_10k;oig_rs25;gradl2018;nasa2013_1p2k;nasa2013_20k;launcher_inhouse;nasa_std_6030",
          method=("units est.: Western liquid engines built a year, about 500 (2023), 900 (2025) and 1,300 (2026), one main injector each; 40-70% of them printed today. "
                  "Engine anchors: Electron 21 launches x 10 Rutherfords = 210 (2025); Raptor about 1 a day at peak (NASA official, 2022) -> 250-400 a year; RS-25 24 engines over 2015-2029 -> 2-4 a year; RL10 10-25; BE-4 10-40. "
-                 "Falcon 9: 165 launches in 2025 = 165 vacuum Merlins plus 90-180 booster engines. Price mid est. = weighted mean over the 2025 mix: 210 Rutherford-class x $10K + 260 Merlin-class x $30K + 300 Raptor-class x $30K + 25 BE-4-class x $300K + 15 RL10-class x $500K + 3 RS-25-class x $3M + 85 others x $50K = $47M over about 900 units, about $50K each. "
+                 "Falcon 9: 165 launches in 2025 = 165 vacuum Merlins plus 90-180 booster engines. Price mid est. = weighted mean over the 2025 mix: 210 Rutherford-class x $10K + 260 Merlin-class x $30K + 300 Raptor-class x $30K + 25 BE-4-class x $300K + 15 RL10-class x $500K + 3 RS-25-class x $3M + 85 others x $50K = $47.15M over 898 units = $52.5K each. "
                  "Conventional price = 2x printed (MSFC: AM 'demonstrated a 50% cost savings'). Conventional lead 6 months (1.2K injector, NASA 2013) to 18 months (large injectors, est.); printed 3 weeks (NASA 2013) to 12 weeks (bureau queue of 2-3 months, Launcher)."),
          notes="No public price for a production injector; the engine-level anchors are RS-25 $70.5M manufacturing cost (OIG) and a Raptor target near $250K (secondary). Chinese engines are excluded."),
     dict(P1_COMMON, scope="exact part class", customer_type="government and university test programs", role="end buyer", counts_in_total=1,
@@ -201,12 +201,12 @@ PART_ROWS = [
          price_am_usd_low=30000, price_am_usd_mid=40000, price_am_usd_high=80000,
          price_conv_usd_low=100000, price_conv_usd_mid=200000, price_conv_usd_high=500000,
          lead_am_weeks_low=8, lead_am_weeks_high=13, lead_conv_weeks_low=35, lead_conv_weeks_high=104,
-         benefit_usd_per_yr_mid=5152500,
-         benefit_method="est., two parts: (1) conversion: a qualified printed route moves 10% of the family a year from conventional to printed tanks, 0.10 x 225 x ($200K - $40K) = $3.60M/yr; (2) mass: an alloy with 15% higher specific strength saves 15% of the 7.12 kg tank = 1.07 kg, at $6,500/kg on orbit (SSO rideshare $6,000-7,000/kg) $6.9K a tank x 225 = $1.55M/yr; total $5.15M/yr",
+         benefit_usd_per_yr_mid=5161950,
+         benefit_method="est., two parts: (1) conversion: a qualified printed route moves 10% of the family a year from conventional to printed tanks, 0.10 x 225 x ($200K - $40K) = $3.60M/yr; (2) mass: an alloy with 15% higher specific strength saves 15% of the 7.12 kg tank = 1.068 kg, at $6,500/kg on orbit (SSO rideshare $6,000-7,000/kg) = $6,942 a tank x 225 = $1.56M/yr; total $5.16M/yr",
          evidence="spacecraft counts primary (BryceTech); printed price is SDL's estimate; conventional prices are estimates checked against market-report totals",
          status="estimate",
          sources="bryce_smallsats2026;sdl_ssc24;sdl_brochure;lm_tank2018;launcher_tanks;aero_compendium2024;tank_market_reports;spacex_rideshare",
-         method=("units est.: 955 non-broadband smallsats launched in 2025 (BryceTech) x 10-25% with liquid chemical propulsion x 1-2.5 tanks: low 75 x 1 = 75, mid 150 x 1.5 = 225, high 240 x 2.5 = 600. "
+         method=("units est.: 955 non-broadband smallsats launched in 2025 (BryceTech), of which about 8%, 16% or 25% carry liquid chemical propulsion (75, 150 or 240 spacecraft), x 1, 1.5 or 2.5 tanks: low 75 x 1 = 75, mid 150 x 1.5 = 225, high 240 x 2.5 = 600. "
                  "Printed price: SDL's estimate of under $40K for a half-ESPA tank. Conventional est.: $100K-$500K for a custom forged and welded Ti tank with a PMD, consistent with market reports of $0.46-0.73B a year spread over roughly 600-1,500 tanks of all sizes (= $300K-$1.2M average, GEO tanks included). "
                  "Lead: printed 8-12 weeks (SDL) or three months (Lockheed's printed domes); conventional 8 months to 2 years (typical for custom space tanks) and two years before Lockheed's printed domes."),
          notes="No list price for a conventional small titanium tank was found; the Aerospace Corporation compendium notes 'cost data is very limited'."),
@@ -388,7 +388,7 @@ PART_ROWS += [
          evidence="deliveries and production counts primary (CFM, Safran, GE); tip price an estimate (no public price); nozzle-assembly price from an FAA AD",
          status="sourced (volumes); estimate (prices)",
          sources="leap_deliveries;ge_auburn2014;ge_30000;ge_walnut;ge_playbook;faa_ad_2024_19_07;easa_ad_2024_0175;ge_casting;faa_ac33_15_3;edison_p3",
-         method=("units est., one tip per nozzle, 18-19 nozzles per engine: low = 1,407 engines (2024) x 18.5 x 1.05 spares = 27,300; mid = 2,100 engines (2026: 1,802 in 2025 x 1.15-1.19 guidance) x 18.5 x 1.08 = 42,000; "
+         method=("units est. (rounded to the nearest 1,000), one tip per nozzle, 18-19 nozzles per engine: low = 1,407 engines (2024) x 18.5 x 1.05 spares = 27,300; mid = 2,100 engines (2026: 1,802 in 2025 x 1.15-1.19 guidance) x 18.5 x 1.08 = 42,000; "
                  "high = 2,600 engines (2028) x 19 x 1.17 = 57,800. Spares factor from GE's counts: 70,000 tips shipped Oct 2018-Jul 2021 against about 60,400 needed for new engines = 1.16. Cross-check: 8,000 tips delivered in 2017 against 459 engines x 18.5 = 8,500. "
                  "Price est. (GE's internal cost, not a sale price): 20-40% of a $6,630 nozzle assembly, and 12.8 printer-hours a tip x $100-150 an hour = $1,280-1,920. "
                  "Conventional (brazed 20-part tip) = printed / 0.7, since GE says the printed tip is 30% cheaper. Lead est.: printed lots 2-6 weeks; cast or brazed parts 12-18 months (GE, for comparable cast parts)."),
@@ -417,18 +417,18 @@ PART_ROWS += [
     dict(P4_COMMON, counted_short="printed Ti brackets on A350 and 787", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="Airbus (A350), Boeing (787) and their aerostructure suppliers",
          unit_counted="printed titanium brackets and fittings installed a year on the A350 and 787 (documented part types only)",
-         units_low=290, units_mid=530, units_high=1400,
+         units_low=291, units_mid=530, units_high=1356,
          price_am_usd_low=800, price_am_usd_mid=1950, price_am_usd_high=3200,
          price_conv_usd_low=400, price_conv_usd_mid=1800, price_conv_usd_high=3000,
          lead_am_weeks_low=2, lead_am_weeks_high=8, lead_conv_weeks_low=8, lead_conv_weeks_high=39,
-         benefit_usd_per_yr_mid=3077000,
+         benefit_usd_per_yr_mid=3077700,
          benefit_method=("est., two parts: (1) a cheaper or faster-building printable titanium cuts the printed price 20%: 0.20 x 530 x $1,950 = $0.21M/yr; "
                          "(2) faster qualification converts 10 more bracket types per aircraft a year on 145 aircraft = 1,450 brackets, each 30% lighter than the machined one (Airbus bracket: 0.5 kg x 0.3 = 0.15 kg, est.) at $13,200 of discounted lifetime fuel per kg saved = $1,980 a bracket, $2.87M/yr; total $3.08M/yr"),
          evidence="deliveries primary; parts per aircraft and prices estimates (Laureijs 2017 cost model; Norsk claims)",
          status="estimate",
          sources="aircraft_deliveries;airbus2017_bracket;airbus2026_ti;norsk_fortune2017;laureijs2017;edison_p4;hrushko2026;yusuf2019;bcg2024_forging;arxiv_weight",
          method=("units est.: A350 pylon brackets (1-4 per aircraft) + Norsk parts on the 787 (4 per aircraft) + other A350 printed Ti brackets: low (2024) 57 + 51 x 4 + 30 = 291; mid (2026) 60 x 2 + 90 x 4 + 50 = 530; high (2028, A350 rate 12 a month) 144 x 4 + 120 x 4 + 300 = 1,356. "
-                 "Printed price mid est. = (120 x $800 + 360 x $2,500 + 50 x $800) / 530 = $1,950; $2,500 per Norsk part is a 2017 trade-press figure; the high end is Laureijs' modeled $3,200 for a printed Ti engine bracket at 1,000 a year. "
+                 "Printed price mid est. = (120 x $800 + 360 x $2,500 + 50 x $800) / 530 = $1,955, rounded to $1,950; $2,500 per Norsk part is a 2017 trade-press figure; the high end is Laureijs' modeled $3,200 for a printed Ti engine bracket at 1,000 a year. "
                  "Conventional: Laureijs' forged bracket about $400; machined from plate at buy-to-fly 8-20:1 (est. $300-$3,000). Lead: printed 'a few weeks' (Airbus 2026); conventional 8-20 weeks with stock on hand, about 9 months for titanium (BCG 2024)."),
          notes="Airbus and Edison describe the eligible population as hundreds of titanium brackets per aircraft, so the addressable market is far larger than the documented printed parts. No public sign was found that the 2017 pylon bracket is still in production. Stratasys' 'more than 1,000' A350 parts were polymer."),
     dict(P4_COMMON, scope="exact part", customer_type="airframers", role="end buyer", counts_in_total=1,
@@ -595,7 +595,7 @@ PART_ROWS += [
          unit_counted="printed metal spare parts a year for US military aircraft (est.)",
          units_low=1300, units_mid=5000, units_high=20000,
          price_am_usd_low=300, price_am_usd_mid=1500, price_am_usd_high=5000,
-         price_conv_usd_low=500, price_conv_usd_mid=3000, price_conv_usd_high=10000,
+         price_conv_usd_low=600, price_conv_usd_mid=3000, price_conv_usd_high=10000,
          lead_am_weeks_low=0.4, lead_am_weeks_high=3, lead_conv_weeks_low=17, lead_conv_weeks_high=104,
          benefit_usd_per_yr_mid=3281250,
          benefit_method=("est.: printing on demand removes the stock held to cover an 18-24 month lead time: 5,000 parts x $1,500 x 1.75 years x 25% a year carrying cost = $3.28M/yr. "
@@ -644,13 +644,13 @@ PART_ROWS += [
     dict(P6_COMMON, counted_short="satellite feed horns, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="GEO and smallsat makers, satellite operators through their primes, agencies and university missions",
          unit_counted="feed horns built a year for satellites, any route (Starlink-type phased arrays excluded)",
-         units_low=1200, units_mid=2400, units_high=4900,
+         units_low=1170, units_mid=2440, units_high=4880,
          price_am_usd_low=1000, price_am_usd_mid=4000, price_am_usd_high=10000,
          price_conv_usd_low=1500, price_conv_usd_mid=6000, price_conv_usd_high=20000,
          lead_am_weeks_low=2, lead_am_weeks_high=9, lead_conv_weeks_low=4, lead_conv_weeks_high=48,
-         benefit_usd_per_yr_mid=864000,
-         benefit_method=("est., two parts: (1) conversion: a qualified printed aluminum route moves 10% of horns a year from machined or electroformed to printed, 0.10 x 2,400 x ($6,000 - $4,000) = $0.48M/yr; "
-                         "(2) alloy: a printable aluminum alloy with higher conductivity and finer corrugations saves plating, finishing and scrap worth 20% of the printed price on the 20% of horns printed today, 0.20 x 480 x $4,000 = $0.38M/yr; total $0.86M/yr"),
+         benefit_usd_per_yr_mid=878400,
+         benefit_method=("est., two parts: (1) conversion: a qualified printed aluminum route moves 10% of horns a year from machined or electroformed to printed, 0.10 x 2,440 x ($6,000 - $4,000) = $0.49M/yr; "
+                         "(2) alloy: a printable aluminum alloy with higher conductivity and finer corrugations saves plating, finishing and scrap worth 20% of the printed price on the 20% of horns printed today, 0.20 x 488 x $4,000 = $0.39M/yr; total $0.88M/yr"),
          evidence="satellite counts primary (BryceTech, Satnews); feeds per satellite from published beam counts; prices from a catalog and a 2011 paper, flight prices estimates",
          status="estimate",
          sources="bryce_smallsats2026;satnews_geo2026;ads_3dsys_filter;pasternack_wr8;leech2011;optisys_lfw2017;swissto12_ng;esa_waveguide;nist_polarcube2017;edison_p6",
@@ -678,10 +678,10 @@ PART_ROWS += [
     dict(P6_COMMON, scope="market family", customer_type="startups", role="end buyer", counts_in_total=1,
          example_buyers="smallsat and SAR/EO startups and their RF suppliers (Fleet Space, Kepler, Capella-class SAR, Earth-observation constellations); Optisys and SWISSto12 sell to them",
          unit_counted="horns for non-megaconstellation smallsats a year",
-         units_low=469, units_mid=935, units_high=1880,
+         units_low=469, units_mid=935, units_high=1860,
          evidence="BryceTech counts; horns per satellite estimate", status="estimate",
          sources="bryce_smallsats2026;optisys_lfw2017",
-         method="est.: 940 smallsats a year outside the broadband megaconstellations x 0.5-2 horns"),
+         method="est.: 940 smallsats a year outside the broadband megaconstellations x 0.5, 1 or 2 horns (470, 940, 1,880), less the government and university row (1, 5, 20)"),
     dict(P6_COMMON, scope="adjacent family", customer_type="satellite makers", role="adjacent family (waveguides and filters; not added)", counts_in_total=0,
          example_buyers="the same GEO and smallsat makers; printed by SWISSto12, Airbus with 3D Systems, Thales Alenia Space, Maxar",
          unit_counted="waveguide and RF-filter parts a year (adjacent family, same process)",

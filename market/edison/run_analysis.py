@@ -2,7 +2,8 @@
 
     python run_analysis.py submit   # upload the CSVs, create the task, write _analysis_task_id.json
     python run_analysis.py wait     # block until it finishes (run in the foreground only)
-    python run_analysis.py fetch    # save the answer, metadata, trajectory and any output files
+    python run_analysis.py fetch    # save the answer, metadata, trajectory and the index of output files
+    python run_analysis.py files    # download every output file (notebook, tables, code, figure)
 
 The API key is read from EDISON_PLATFORM_API_KEY and never printed. E-mail addresses and phone
 numbers are scrubbed from everything saved (scripts/edison_redact.py).
@@ -116,5 +117,43 @@ def fetch():
     print("fetched", meta.get("status"), len(answer), "chars", flush=True)
 
 
+def fetch_files():
+    """Download every file the analysis trajectory wrote (notebook, tables, code, figure) into analysis/files/."""
+    import re
+    import shutil
+    c = client()
+    task_id = json.loads(IDS_FILE.read_text())["task_id"]
+    dest = OUT_DIR / "files"
+    dest.mkdir(parents=True, exist_ok=True)
+    index = c.list_files(trajectory_id=task_id)["data"]
+    for it in index:
+        ds = it["data_storage"]
+        if ds.get("is_collection"):
+            continue
+        name = Path(ds["name"]).name
+        got = c.fetch_data_from_storage(data_storage_id=ds["id"])
+        if isinstance(got, Path) and got.is_dir():  # the client unpacks zip archives into a folder
+            shutil.copytree(got, dest / Path(name).stem, dirs_exist_ok=True)
+            print("saved folder", Path(name).stem, flush=True)
+            continue
+        if isinstance(got, Path):
+            shutil.copyfile(got, dest / name)
+        elif isinstance(got, list):
+            for g in got:
+                shutil.copyfile(g, dest / Path(g).name)
+        else:
+            content = getattr(got, "content", got)
+            (dest / name).write_bytes(content if isinstance(content, bytes) else str(content).encode())
+        out = dest / name
+        if out.suffix in {".csv", ".txt", ".py", ".ipynb", ".jsonl", ".json", ".md"}:
+            text = out.read_text(errors="replace")
+            text = re.sub(r'"user_id":\s*"[^"]*"', '"user_id": "[removed]"', scrub(text))
+            out.write_text(text)
+        print("saved", out.name, out.stat().st_size, flush=True)
+    idx = OUT_DIR / "files_index.json"
+    if idx.exists():
+        idx.write_text(re.sub(r'"user_id":\s*"[^"]*"', '"user_id": "[removed]"', idx.read_text()))
+
+
 if __name__ == "__main__":
-    {"submit": submit, "wait": wait, "fetch": fetch}[sys.argv[1]]()
+    {"submit": submit, "wait": wait, "fetch": fetch, "files": fetch_files}[sys.argv[1]]()

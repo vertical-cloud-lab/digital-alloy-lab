@@ -144,6 +144,13 @@ def write():
         w.writeheader()
         for k, s in SOURCES.items():
             w.writerow({"key": k, **s})
+    # Rows with counts_in_total = 1 must add up to the part's total row at every level.
+    for tot in (r for r in rows if r["customer_type"] == "all (total)"):
+        segs = [r for r in rows if r["part_id"] == tot["part_id"] and r.get("counts_in_total") == 1]
+        for lvl in ("low", "mid", "high"):
+            got = sum(r.get(f"units_{lvl}") or 0 for r in segs)
+            if segs and got != tot.get(f"units_{lvl}"):
+                raise SystemExit(f"{tot['part_id']} units_{lvl}: segments sum to {got}, total row says {tot.get(f'units_{lvl}')}")
     used = {k.strip() for r in ROWS + NONAERO for k in r.get("sources", "").split(";") if k.strip()}
     missing = sorted(used - set(SOURCES))
     if missing:
