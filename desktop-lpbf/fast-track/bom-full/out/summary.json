@@ -1,22 +1,22 @@
 {
- "rows": 578,
+ "rows": 577,
  "lines": 743,
  "totals": {
   "FT-0": {
-   "shop": 55778.27,
-   "outside": 52211.04,
+   "shop": 55783.31,
+   "outside": 52225.54,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 72099.8,
-   "outside": 65501.59,
+   "shop": 72118.94,
+   "outside": 65530.19,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 78816.1,
-   "outside": 73200.19,
+   "shop": 78831.74,
+   "outside": 73225.29,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
@@ -37,7 +37,7 @@
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
-  "unique_parts": 384,
+  "unique_parts": 383,
   "pieces": 1788,
   "pieces_with_spares": 2039,
   "length_rows": 53,
@@ -51,7 +51,7 @@
   }
  },
  "FT-1": {
-  "unique_parts": 446,
+  "unique_parts": 445,
   "pieces": 1943,
   "pieces_with_spares": 2236,
   "length_rows": 61,
@@ -65,7 +65,7 @@
   }
  },
  "FT-1V": {
-  "unique_parts": 436,
+  "unique_parts": 435,
   "pieces": 1930,
   "pieces_with_spares": 2219,
   "length_rows": 60,
@@ -115,7 +115,7 @@
    "qty": 80
   },
   {
-   "bom_id": "B0409",
+   "bom_id": "B0408",
    "description": "Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",
    "vendor": "AutomationDirect",
    "part_number": "DN-T12-A",

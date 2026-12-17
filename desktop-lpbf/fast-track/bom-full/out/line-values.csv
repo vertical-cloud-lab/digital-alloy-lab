@@ -63,10 +63,10 @@ electrical.csv,36,B0371,C6,model,,din rail,"DIN rail 35 x 15 mm, slotted steel, 
 electrical.csv,37,B0403,C6,model,,screw,"M6 x 1.0 x 12 mm Phillips pan head machine screw, 18-8 stainless (DIN rails into the back panel)",Control cabinet and wiring,22.0,5.5,5.5,22.0,5.5,5.5,22.0,5.5,5.5
 electrical.csv,38,B0414,C6,model,,washer,"M6 flat washer, DIN 125, 18-8 stainless (under the DIN rail screws, across the rail's slot)",Control cabinet and wiring,22.0,1.5,1.5,22.0,1.5,1.5,22.0,1.5,1.5
 electrical.csv,39,B0370,C6,model,,din rail,"End bracket for 35 mm DIN rail, screw-down (DINnector), 50/pk",Control cabinet and wiring,8.0,79.0,79.0,8.0,79.0,79.0,8.0,79.0,79.0
-electrical.csv,40,B0409,C6,model,,terminal,"Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",Control cabinet and wiring,72.0,75.0,75.0,72.0,75.0,75.0,72.0,75.0,75.0
-electrical.csv,41,B0407,C6,model,,terminal,"Terminal block end cover for DN-T12 / DN-T10 blocks, 100/pk",Control cabinet and wiring,3.0,51.0,51.0,3.0,51.0,51.0,3.0,51.0,51.0
-electrical.csv,42,B0408,C6,model,,terminal,"Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk",Control cabinet and wiring,4.0,46.0,46.0,4.0,46.0,46.0,4.0,46.0,46.0
-electrical.csv,44,B0406,C6,fixed,,terminal,"Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk",Control cabinet and wiring,5.0,66.0,66.0,5.0,66.0,66.0,5.0,66.0,66.0
+electrical.csv,40,B0408,C6,model,,terminal,"Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",Control cabinet and wiring,72.0,75.0,75.0,72.0,75.0,75.0,72.0,75.0,75.0
+electrical.csv,41,B0406,C6,model,,terminal,"Terminal block end cover for DN-T12 / DN-T10 blocks, 100/pk",Control cabinet and wiring,3.0,51.0,51.0,3.0,51.0,51.0,3.0,51.0,51.0
+electrical.csv,42,B0407,C6,model,,terminal,"Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk",Control cabinet and wiring,4.0,46.0,46.0,4.0,46.0,46.0,4.0,46.0,46.0
+electrical.csv,44,B0405,C6,fixed,,terminal,"Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk",Control cabinet and wiring,5.0,66.0,66.0,5.0,66.0,66.0,5.0,66.0,66.0
 electrical.csv,45,B0386,C6,fixed,,label,"Terminal marking tags, numbered 1-100, 5 of each (DINnector)",Control cabinet and wiring,1.0,66.0,66.0,1.0,66.0,66.0,1.0,66.0,66.0
 electrical.csv,46,B0354,C6,model,,breaker,"Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main)",Control cabinet and wiring,1.0,79.0,79.0,1.0,79.0,79.0,1.0,79.0,79.0
 electrical.csv,47,B0355,C6,model,,breaker,"Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control)",Control cabinet and wiring,2.0,80.0,80.0,2.0,80.0,80.0,2.0,80.0,80.0
@@ -107,7 +107,7 @@ electrical.csv,94,B0142,H2b,model,,connector,"Pluggable terminal block, 4 positi
 electrical.csv,95,B0143,H2b,model,,connector,"Pluggable terminal block, 6 positions, 5.08 mm pitch: screw plug and its header (the heaters' and thermocouple's lead terminal block)",Bed and piston drive,1.0,8.0,8.0,1.0,8.0,8.0,1.0,8.0,8.0
 electrical.csv,96,B0141,H2b,model,,connector,"Pluggable terminal block, 10 positions, 5.08 mm pitch: screw plug and its header (the heaters' and thermocouple's lead terminal block)",Bed and piston drive,0.0,0.0,0.0,1.0,12.0,12.0,0.0,0.0,0.0
 electrical.csv,98,B0206,H3,model,,wire,"Hook-up wire M16878/4 type E, 18 AWG, PTFE, 200 C, 600 V, by the foot (the well-block extensions)",Bed and piston drive,0.0,0.0,0.0,7.0,5.6,5.6,5.0,4.0,4.0
-electrical.csv,99,B0205,H3,model,,terminal,"Panduit BS18-C butt splice, 22-18 AWG, non-insulated (under heat-shrink)",Bed and piston drive,0.0,0.0,0.0,8.0,5.9,5.9,8.0,5.9,5.9
+electrical.csv,99,B0205,H3,model,,terminal,"Panduit BS18-C butt splice, 22-18 AWG, non-insulated (under heat-shrink) [substitute: AutomationDirect V70SV004001 (Z+F), Row wants Panduit BS18-C non-insulated]",Bed and piston drive,0.0,0.0,0.0,8.0,20.0,20.0,8.0,20.0,20.0
 electrical.csv,100,B0146,H3,model,,consumable,"Heat-shrink tubing, 3/16 in. (4.8 mm), 2:1, polyolefin, black, 4 ft stick (sleeves over the splices)",Bed and piston drive,0.0,0.0,0.0,0.2,14.0,14.0,0.2,14.0,14.0
 electrical.csv,101,B0145,H3,fixed,,consumable,"Lacing tape, flat braided polyester, waxed, small roll (lacing the well-block leads)",Bed and piston drive,0.0,0.0,0.0,1.0,15.0,15.0,1.0,15.0,15.0
 electrical.csv,102,B0139,H3,model,,clamp,"AS21919WCH05 cushioned loop clamp, 5/16 in., stainless band (the well-block leads)",Bed and piston drive,1.0,1.5,1.5,1.0,1.5,1.5,1.0,1.5,1.5
@@ -150,7 +150,7 @@ electrical.csv,154,B0379,C6,fixed,,ferrule,"Insulated wire ferrules, 18 AWG (Z+F
 electrical.csv,155,B0380,C6,fixed,,ferrule,"Insulated wire ferrules, 14 AWG",Control cabinet and wiring,80.0,13.0,13.0,80.0,13.0,13.0,80.0,13.0,13.0
 electrical.csv,156,B0381,C6,fixed,,ferrule,"Insulated wire ferrules, 12 AWG",Control cabinet and wiring,16.0,19.0,19.0,16.0,19.0,19.0,16.0,19.0,19.0
 electrical.csv,157,B0378,C6,fixed,,ferrule,"Insulated wire ferrules, 22 AWG [substitute: AutomationDirect V30AE000006 (Z+F), AutomationDirect's smallest ferrule is 20 AWG]",Control cabinet and wiring,40.0,10.5,10.5,40.0,10.5,10.5,40.0,10.5,10.5
-electrical.csv,158,B0405,C6,fixed,,terminal,"Ring terminal, 16-14 AWG, #10 (M5) stud, insulated",Control cabinet and wiring,6.0,10.0,10.0,6.0,10.0,10.0,6.0,10.0,10.0
+electrical.csv,158,B0409,C6,fixed,,terminal,"Ring terminal, 16-14 AWG, #10 (M5) stud, insulated",Control cabinet and wiring,6.0,21.0,21.0,6.0,21.0,21.0,6.0,21.0,21.0
 electrical.csv,159,B0385,C6,fixed,,label,"Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG",Control cabinet and wiring,1.0,25.0,25.0,1.0,25.0,25.0,1.0,25.0,25.0
 electrical.csv,160,B0363,C6,fixed,,consumable,"Heat-shrink tubing assortment, polyolefin 2:1",Control cabinet and wiring,1.0,12.0,12.0,1.0,12.0,12.0,1.0,12.0,12.0
 electrical.csv,161,B0411,C6,fixed,,tie,"Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",Control cabinet and wiring,100.0,31.0,31.0,100.0,31.0,31.0,100.0,31.0,31.0
@@ -169,7 +169,7 @@ enclosure-optics.csv,16,B0101,E6,fixed,,valve,"Passive pressure relief for the b
 enclosure-optics.csv,17,B0090,E7,model,,fan,"Fan, 120 x 120 x 25 mm, 24 VDC, 7.4 W, 170 m3/h, ebm-papst 4414 F",Box enclosure,0.0,0.0,0.0,1.0,42.12,42.12,1.0,42.12,42.12
 enclosure-optics.csv,19,B0089,E7,model,,fan,"Finger guard for 120 mm fans, ebm-papst LZ30-4",Box enclosure,0.0,0.0,0.0,1.0,11.58,11.58,1.0,11.58,11.58
 enclosure-optics.csv,20,B0092,E7,model,,made part (outside),"Fan bracket, 2 mm 5052 sheet bent: 130 x 130 plate with a Ø112 hole and 4 x Ø4.4 at 105, two 25 mm legs with 18 mm feet",Box enclosure,0.0,0.0,0.0,1.0,25.0,25.0,1.0,25.0,25.0
-enclosure-optics.csv,22,B0091,E8,model,,gland,"Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall)",Box enclosure,2.0,12.0,12.0,2.0,12.0,12.0,0.0,0.0,0.0
+enclosure-optics.csv,22,B0091,E8,model,,gland,"Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall)",Box enclosure,2.0,15.5,15.5,2.0,15.5,15.5,0.0,0.0,0.0
 enclosure-optics.csv,23,B0099,E8,model,,seal,"Blanking plug M25 x 1.5, nylon, IP68, for the dump glands from FT-0 on",Box enclosure,2.0,8.0,8.0,2.0,8.0,8.0,0.0,0.0,0.0
 enclosure-optics.csv,25,B0433,S5,model,,safety,"Safety door switch, direct opening, 2NC/1NO, G1/2 conduit, Omron D4NS-2CF",Safety chain,2.0,193.82,193.82,2.0,193.82,193.82,2.0,193.82,193.82
 enclosure-optics.csv,26,B0432,S5,model,,safety,"Operation key for the D4NS, straight, Omron D4DS-K1",Safety chain,2.0,27.86,27.86,2.0,27.86,27.86,2.0,27.86,27.86
@@ -268,10 +268,10 @@ frame.csv,31,B0014,B3,model,,screw,"M6 x 1.0 x 55 mm socket head cap screw, 18-8
 frame.csv,32,B0016,B5 B9,model,,screw,"M8 x 1.25 x 25 mm socket flat head cap screw, 18-8 stainless (ISO 10642)",Bench and base frame,5.0,4.9,4.9,5.0,4.9,4.9,5.0,4.9,4.9
 frame.csv,33,B0009,B2,model,,screw,"M12 x 1.75 x 35 mm socket flat head cap screw, 18-8 stainless (ISO 10642)",Bench and base frame,2.0,5.28,5.28,2.0,5.28,5.28,2.0,5.28,5.28
 frame.csv,34,B0080,L12,model,,screw,"M5 x 0.8 x 10 mm socket button head cap screw, 18-8 stainless (ISO 7380): the loop clamps",Laser and beam path,5.0,0.84,0.84,5.0,0.84,0.84,5.0,0.84,0.84
-frame.csv,40,B0564,B4 C6b,fixed,shop,raw stock,"6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer)",Raw stock for made parts,1.0,30.0,0.0,1.0,30.0,0.0,1.0,30.0,0.0
-frame.csv,41,B0563,B4,fixed,shop,raw stock,"6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm)",Raw stock for made parts,1.0,8.0,0.0,1.0,8.0,0.0,1.0,8.0,0.0
-frame.csv,42,B0566,B7,fixed,shop,raw stock,"A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide)",Raw stock for made parts,1.0,15.0,0.0,1.0,15.0,0.0,1.0,15.0,0.0
-frame.csv,43,B0565,B5,fixed,shop,raw stock,"A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide)",Raw stock for made parts,1.0,8.0,0.0,1.0,8.0,0.0,1.0,8.0,0.0
+frame.csv,40,B0542,B4 C6b,fixed,shop,raw stock,"6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer)",Raw stock for made parts,1.0,16.65,0.0,1.0,16.65,0.0,1.0,16.65,0.0
+frame.csv,41,B0539,B4,fixed,shop,raw stock,"6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm)",Raw stock for made parts,1.0,4.19,0.0,1.0,4.19,0.0,1.0,4.19,0.0
+frame.csv,42,B0561,B7,fixed,shop,raw stock,"A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide)",Raw stock for made parts,1.0,21.6,0.0,1.0,21.6,0.0,1.0,21.6,0.0
+frame.csv,43,B0560,B5,fixed,shop,raw stock,"A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide)",Raw stock for made parts,1.0,9.57,0.0,1.0,9.57,0.0,1.0,9.57,0.0
 frame.csv,44,B0053,B5,model,,extrusion,"Unistrut P1000 strut channel, 1-5/8 x 1-5/8 in., 12 ga, pre-galvanized, 10 ft (a 300 mm piece used)",Laser and beam path,1.0,82.0,82.0,1.0,82.0,82.0,1.0,82.0,82.0
 frame.csv,45,B0074,B5,model,,nut,"Unistrut P1010 channel nut with spring, 1/2-13, electro-galvanized",Laser and beam path,2.0,12.0,12.0,2.0,12.0,12.0,2.0,12.0,12.0
 frame.csv,46,B0001,B7 B5,model,,anchor,"Simpson Strong-Tie Titen HD THD37300H screw anchor, 3/8 x 3 in., hex washer head, zinc plated, box of 50",Bench and base frame,6.0,65.0,65.0,6.0,65.0,65.0,6.0,65.0,65.0
@@ -407,9 +407,9 @@ gas-water.csv,125,B0301,L10w,fixed,,consumable,"Distilled water, 5 gal (cooling 
 gas-water.csv,126,B0319,L10w,fixed,,other,"Skid base on the tray: HDPE or plywood board with the pump, tank and heat exchanger mounts (cooling loop W36)",Beam dump and cooling water,1.0,60.0,60.0,1.0,60.0,60.0,1.0,60.0,60.0
 gas-water.csv,127,B0332,L11,fixed,,sensor,Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input),Beam dump and cooling water,1.0,60.0,60.0,1.0,60.0,60.0,1.0,60.0,60.0
 gas-water.csv,129,B0538,G10,fixed,shop,raw stock,"6061-T651 aluminum plate, 1/4 in. x 20 x 20 in.: the gas panel plate (380 x 460), the OX-6 stand's two pieces and the HEPA cradle's base",Raw stock for made parts,1.0,75.0,0.0,1.0,75.0,0.0,1.0,75.0,0.0
-gas-water.csv,130,B0539,G10,fixed,shop,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet",Raw stock for made parts,1.0,15.0,0.0,1.0,15.0,0.0,1.0,15.0,0.0
-gas-water.csv,131,B0540,G10,fixed,shop,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand",Raw stock for made parts,1.0,15.0,0.0,1.0,15.0,0.0,1.0,15.0,0.0
-gas-water.csv,132,B0541,G10,fixed,shop,raw stock,"6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks",Raw stock for made parts,1.0,10.0,0.0,1.0,10.0,0.0,1.0,10.0,0.0
+gas-water.csv,130,B0542,G10,fixed,shop,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet",Raw stock for made parts,1.0,16.65,0.0,1.0,16.65,0.0,1.0,16.65,0.0
+gas-water.csv,131,B0540,G10,fixed,shop,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand",Raw stock for made parts,1.0,13.04,0.0,1.0,13.04,0.0,1.0,13.04,0.0
+gas-water.csv,132,B0545,G10,fixed,shop,raw stock,"6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks",Raw stock for made parts,1.0,9.84,0.0,1.0,9.84,0.0,1.0,9.84,0.0
 gas-water.csv,133,B0258,G10,fixed,,screw,"Socket head cap screw, M5 x 0.8 x 12 mm, 18-8 stainless: the panel's feet into the plate's taps, the OX-6 stand's two pieces, and the HEPA cradle's V blocks",Gas panel and argon supply,10.0,1.37,1.37,10.0,1.37,1.37,10.0,1.37,1.37
 gas-water.csv,134,B0190,G10,fixed,,screw,"Socket head cap screw, M4 x 0.7 x 8 mm, 18-8 stainless: the valve brackets into M4 taps in the panel plate",Gas panel and argon supply,10.0,0.95,0.95,8.0,0.78,0.78,10.0,0.95,0.95
 gas-water.csv,135,B0259,G6,fixed,,screw,"Button head socket screw, M4 x 0.7 x 10 mm, 18-8 stainless: the OX-6s' 4 x 4 boxes to the panel plate (G-07) and to their stand (G-06)",Gas panel and argon supply,4.0,0.48,0.48,4.0,0.48,0.48,4.0,0.48,0.48
@@ -503,24 +503,24 @@ stock-services.csv,2,B0535,F1,fixed,shop,raw stock,"6061-T651 aluminum sheet (ov
 stock-services.csv,3,B0536,F1,fixed,shop,raw stock,"6061-T651 aluminum sheet (oversized plate), 3/4 in. thick x 12 x 24 in., hot rolled",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,1.0,211.96,0.0
 stock-services.csv,4,B0544,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length",Raw stock for made parts,13.0,31.85,0.0,22.0,53.9,0.0,12.0,29.4,0.0
 stock-services.csv,5,B0543,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length",Raw stock for made parts,11.0,17.93,0.0,13.0,21.19,0.0,4.0,6.52,0.0
-stock-services.csv,6,B0549,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,8.0,26.16,0.0,3.0,9.81,0.0
-stock-services.csv,7,B0547,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length",Raw stock for made parts,6.0,49.02,0.0,6.0,49.02,0.0,4.0,32.68,0.0
-stock-services.csv,8,B0550,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length",Raw stock for made parts,4.0,34.84,0.0,10.0,87.1,0.0,4.0,34.84,0.0
-stock-services.csv,9,B0556,F1,fixed,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,13.0,36.79,0.0,6.0,16.98,0.0
-stock-services.csv,10,B0548,F1,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length",Raw stock for made parts,6.0,62.88,0.0,6.0,62.88,0.0,6.0,62.88,0.0
-stock-services.csv,11,B0546,F1,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length",Raw stock for made parts,6.0,6.12,0.0,6.0,6.12,0.0,6.0,6.12,0.0
-stock-services.csv,12,B0545,F1t,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,7.0,6.16,0.0,0.0,0.0,0.0
-stock-services.csv,13,B0542,F1,fab,shop,raw stock,"6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length",Raw stock for made parts,6.0,3.12,0.0,6.0,3.12,0.0,6.0,3.12,0.0
-stock-services.csv,14,B0555,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,4.0,37.72,0.0
-stock-services.csv,15,B0554,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Raw stock for made parts,5.0,24.05,0.0,7.0,33.67,0.0,5.0,24.05,0.0
-stock-services.csv,16,B0553,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Raw stock for made parts,3.0,9.24,0.0,3.0,9.24,0.0,3.0,9.24,0.0
-stock-services.csv,17,B0552,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Raw stock for made parts,8.0,18.88,0.0,8.0,18.88,0.0,8.0,18.88,0.0
-stock-services.csv,18,B0551,F1t,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,6.0,4.8,0.0,0.0,0.0,0.0
-stock-services.csv,19,B0557,F1,fab,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length",Raw stock for made parts,3.0,17.34,0.0,3.0,17.34,0.0,3.0,17.34,0.0
-stock-services.csv,20,B0558,F1,fab,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length",Raw stock for made parts,2.0,22.7,0.0,2.0,22.7,0.0,2.0,22.7,0.0
-stock-services.csv,21,B0560,F1,fab,shop,raw stock,"6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length",Raw stock for made parts,5.0,22.45,0.0,5.0,22.45,0.0,0.0,0.0,0.0
-stock-services.csv,22,B0559,F1,fab,shop,raw stock,"6061-T6 aluminum pipe, 2 in. Sch 40 (2.375 in. OD x 2.067 in. ID), cut to length",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,2.0,1.26,0.0
-stock-services.csv,23,B0561,F1,fixed,shop,raw stock,"304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length",Raw stock for made parts,4.0,2.44,0.0,11.0,6.71,0.0,5.0,3.05,0.0
+stock-services.csv,6,B0550,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,8.0,26.16,0.0,3.0,9.81,0.0
+stock-services.csv,7,B0548,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length",Raw stock for made parts,6.0,49.02,0.0,6.0,49.02,0.0,4.0,32.68,0.0
+stock-services.csv,8,B0551,F1,fixed,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length",Raw stock for made parts,4.0,34.84,0.0,10.0,87.1,0.0,4.0,34.84,0.0
+stock-services.csv,9,B0557,F1,fixed,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,13.0,36.79,0.0,6.0,16.98,0.0
+stock-services.csv,10,B0549,F1,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length",Raw stock for made parts,6.0,62.88,0.0,6.0,62.88,0.0,6.0,62.88,0.0
+stock-services.csv,11,B0547,F1,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length",Raw stock for made parts,6.0,6.12,0.0,6.0,6.12,0.0,6.0,6.12,0.0
+stock-services.csv,12,B0546,F1t,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,7.0,6.16,0.0,0.0,0.0,0.0
+stock-services.csv,13,B0541,F1,fab,shop,raw stock,"6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length",Raw stock for made parts,6.0,3.12,0.0,6.0,3.12,0.0,6.0,3.12,0.0
+stock-services.csv,14,B0556,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,4.0,37.72,0.0
+stock-services.csv,15,B0555,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Raw stock for made parts,5.0,24.05,0.0,7.0,33.67,0.0,5.0,24.05,0.0
+stock-services.csv,16,B0554,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Raw stock for made parts,3.0,9.24,0.0,3.0,9.24,0.0,3.0,9.24,0.0
+stock-services.csv,17,B0553,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Raw stock for made parts,8.0,18.88,0.0,8.0,18.88,0.0,8.0,18.88,0.0
+stock-services.csv,18,B0552,F1t,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,6.0,4.8,0.0,0.0,0.0,0.0
+stock-services.csv,19,B0558,F1,fab,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length",Raw stock for made parts,3.0,17.34,0.0,3.0,17.34,0.0,3.0,17.34,0.0
+stock-services.csv,20,B0559,F1,fab,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length",Raw stock for made parts,2.0,22.7,0.0,2.0,22.7,0.0,2.0,22.7,0.0
+stock-services.csv,21,B0563,F1,fab,shop,raw stock,"6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length",Raw stock for made parts,5.0,22.45,0.0,5.0,22.45,0.0,0.0,0.0,0.0
+stock-services.csv,22,B0562,F1,fab,shop,raw stock,"6061-T6 aluminum pipe, 2 in. Sch 40 (2.375 in. OD x 2.067 in. ID), cut to length",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,2.0,1.26,0.0
+stock-services.csv,23,B0564,F1,fixed,shop,raw stock,"304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length",Raw stock for made parts,4.0,2.44,0.0,11.0,6.71,0.0,5.0,3.05,0.0
 stock-services.csv,24,B0533,F1t,fixed,shop,raw stock,"PEEK sheet, unfilled (virgin), extruded, 2 x 150 x 150 mm",Raw stock for made parts,0.0,0.0,0.0,1.0,50.87,0.0,0.0,0.0,0.0
 stock-services.csv,25,B0537,F1t,fixed,,raw stock,"Woven wire cloth, 304 stainless, 100 x 100 mesh, 0.0045 in. (0.114 mm) wire, 12 x 12 in.",Raw stock for made parts,0.0,0.0,0.0,1.0,15.4,15.4,0.0,0.0,0.0
 stock-services.csv,26,B0531,F1t,fixed,,raw stock,"Woven wire cloth, T304 stainless, 12 x 12 mesh, 0.023 in. wire, 12 x 12 in. piece (sheared)",Raw stock for made parts,0.0,0.0,0.0,1.0,41.9,41.9,0.0,0.0,0.0
@@ -602,17 +602,17 @@ stock-services.csv,101,B0169,MK-29,fab,outside,made part (outside),"MK-29b Ø25 
 stock-services.csv,102,B0170,MK-29,fab,outside,made part (outside),"MK-29c Ø25 heater plate (Ø24.8 x 24, one heater on the axis): CNC at Xometry, economy tier, with the drawing's callouts",Bed and piston drive,0.0,0.0,0.0,1.0,0.0,202.33,0.0,0.0,0.0
 stock-services.csv,103,B0171,MK-29,fab,outside,made part (outside),"MK-29d Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper): CNC at Xometry, economy tier, with the drawing's callouts",Bed and piston drive,0.0,0.0,0.0,1.0,0.0,156.88,0.0,0.0,0.0
 stock-services.csv,104,B0172,MK-30,fab,outside,made part (outside),"MK-30 T3 overflow cup (inside 7.4 x 58 x 20.7): CNC at Xometry, economy tier, with the drawing's callouts",Bed and piston drive,0.0,0.0,0.0,1.0,0.0,161.85,0.0,0.0,0.0
-stock-services.csv,105,B0567,F1e,fixed,shop,service,"Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims",Services,0.0,0.0,0.0,1.0,800.0,0.0,0.0,0.0,0.0
-stock-services.csv,106,B0568,F2a,fixed,shop,service,"BYU shop time for FT-0 (S1 onward), 66-132 h at $65/h",Services,1.0,6448.65,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-stock-services.csv,107,B0569,F2b,fixed,shop,service,"BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h",Services,0.0,0.0,0.0,1.0,8017.42,0.0,0.0,0.0,0.0
-stock-services.csv,108,B0571,F2c,fixed,shop,service,"BYU shop time for FT-1V (S1 onward), 114-228 h at $65/h",Services,0.0,0.0,0.0,0.0,0.0,0.0,1.0,11104.92,0.0
-stock-services.csv,109,B0570,F2d,fixed,shop,service,"BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h",Services,0.0,0.0,0.0,1.0,4361.82,0.0,0.0,0.0,0.0
+stock-services.csv,105,B0566,F1e,fixed,shop,service,"Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims",Services,0.0,0.0,0.0,1.0,800.0,0.0,0.0,0.0,0.0
+stock-services.csv,106,B0567,F2a,fixed,shop,service,"BYU shop time for FT-0 (S1 onward), 66-132 h at $65/h",Services,1.0,6448.65,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+stock-services.csv,107,B0568,F2b,fixed,shop,service,"BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h",Services,0.0,0.0,0.0,1.0,8017.42,0.0,0.0,0.0,0.0
+stock-services.csv,108,B0570,F2c,fixed,shop,service,"BYU shop time for FT-1V (S1 onward), 114-228 h at $65/h",Services,0.0,0.0,0.0,0.0,0.0,0.0,1.0,11104.92,0.0
+stock-services.csv,109,B0569,F2d,fixed,shop,service,"BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h",Services,0.0,0.0,0.0,1.0,4361.82,0.0,0.0,0.0,0.0
 stock-services.csv,110,B0534,F1,fixed,shop,raw stock,"parts.csv kit row F1: 6061 deck plate, well block, plates, rod tube, seals, fasteners (McMaster, various)",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-stock-services.csv,111,B0562,F1t,fixed,shop,raw stock,"parts.csv kit row F1t: FT-1T3 stock (T3 block, platen, substrates, Ø25 sleeve and platen, nozzle and collector bodies, hopper sheet, PEEK, wire cloth, dowel pin)",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-stock-services.csv,112,B0575,none,fixed,,consumable,"Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle",Build consumables,1.0,21.28,21.28,1.0,21.28,21.28,1.0,21.28,21.28
-stock-services.csv,113,B0573,none,fixed,,consumable,"Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot",Build consumables,1.0,48.32,48.32,1.0,48.32,48.32,1.0,48.32,48.32
-stock-services.csv,114,B0572,none,fixed,shop,consumable,"Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle",Build consumables,1.0,14.3,0.0,1.0,14.3,0.0,1.0,14.3,0.0
-stock-services.csv,115,B0577,none,fixed,,consumable,"Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves",Build consumables,1.0,138.96,138.96,1.0,138.96,138.96,1.0,138.96,138.96
-stock-services.csv,116,B0574,none,fixed,,consumable,"Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each)",Build consumables,1.0,25.56,25.56,1.0,25.56,25.56,1.0,25.56,25.56
-stock-services.csv,117,B0578,none,fixed,,consumable,"Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets)",Build consumables,1.0,12.48,12.48,1.0,12.48,12.48,1.0,12.48,12.48
-stock-services.csv,118,B0576,none,fixed,,consumable,"Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil",Build consumables,1.0,136.86,136.86,1.0,136.86,136.86,1.0,136.86,136.86
+stock-services.csv,111,B0565,F1t,fixed,shop,raw stock,"parts.csv kit row F1t: FT-1T3 stock (T3 block, platen, substrates, Ø25 sleeve and platen, nozzle and collector bodies, hopper sheet, PEEK, wire cloth, dowel pin)",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+stock-services.csv,112,B0574,none,fixed,,consumable,"Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle",Build consumables,1.0,21.28,21.28,1.0,21.28,21.28,1.0,21.28,21.28
+stock-services.csv,113,B0572,none,fixed,,consumable,"Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot",Build consumables,1.0,48.32,48.32,1.0,48.32,48.32,1.0,48.32,48.32
+stock-services.csv,114,B0571,none,fixed,shop,consumable,"Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle",Build consumables,1.0,14.3,0.0,1.0,14.3,0.0,1.0,14.3,0.0
+stock-services.csv,115,B0576,none,fixed,,consumable,"Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves",Build consumables,1.0,138.96,138.96,1.0,138.96,138.96,1.0,138.96,138.96
+stock-services.csv,116,B0573,none,fixed,,consumable,"Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each)",Build consumables,1.0,25.56,25.56,1.0,25.56,25.56,1.0,25.56,25.56
+stock-services.csv,117,B0577,none,fixed,,consumable,"Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets)",Build consumables,1.0,12.48,12.48,1.0,12.48,12.48,1.0,12.48,12.48
+stock-services.csv,118,B0575,none,fixed,,consumable,"Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil",Build consumables,1.0,136.86,136.86,1.0,136.86,136.86,1.0,136.86,136.86

@@ -59,6 +59,10 @@ def main() -> None:
     a = ap.parse_args()
     todo = {r["bom_id"]: r for r in csv.DictReader(open(HERE / "out/pass2-todo.csv", newline=""))}
     props = list(csv.DictReader(open(HERE / "out/pass2-proposals.csv", newline="")))
+    if (HERE / "out/pass2-runner.csv").exists():   # rows read straight from the runner (sites that answer it)
+        runner = list(csv.DictReader(open(HERE / "out/pass2-runner.csv", newline="")))
+        ids = {r["bom_id"] for r in runner}
+        props = [p for p in props if p["bom_id"] not in ids] + runner
     by_key = {}
     for p in props:
         t = todo.get(p["bom_id"])

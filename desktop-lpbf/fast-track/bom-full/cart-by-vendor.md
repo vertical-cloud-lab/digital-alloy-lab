@@ -8,14 +8,14 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Zaber | 3 | $6,141 |
 | McMaster-Carr | 21 | $5,190 |
 | Thorlabs | 24 | $5,143 |
-| AutomationDirect | 42 | $3,355 |
+| AutomationDirect | 45 | $3,411 |
 | Pico Technology | 1 | $2,999 |
 | Cleatech | 1 | $2,730 |
 | eBay: OCO Industrial (El Paso TX) | 1 | $2,400 |
 | Uline | 14 | $1,951 |
-| Digi-Key | 21 | $1,859 |
+| Digi-Key | 20 | $1,853 |
 | 80/20 Inc. | 17 | $1,596 |
-| (vendor not chosen) | 56 | $1,340 |
+| (vendor not chosen) | 54 | $1,318 |
 | eBay (Leander TX) | 1 | $1,286 |
 | JMAC Supply | 2 | $1,224 |
 | eBay | 2 | $1,190 |
@@ -27,8 +27,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | MSC Industrial Supply | 13 | $900 |
 | eBay (China) | 1 | $809 |
 | Instrumart (Alpha Omega) | 1 | $791 |
+| Speedy Metals | 28 | $784 |
 | Solutions Direct (Saginaw) | 2 | $734 |
-| Speedy Metals | 25 | $732 |
 | Swagelok | 8 | $643 |
 | JMAC Supply (Macurco) | 1 | $554 |
 | Justrite | 1 | $522 |
@@ -76,7 +76,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | (Digi-Key) | 1 | $65.00 |
 | Simpson Strong-Tie (distributor) | 1 | $65.00 |
 | OSH Cut | 16 | $63.51 |
-| a metals supplier (Metals Depot class) | 4 | $61.00 |
 | (made) | 1 | $60.00 |
 | a plumbing supplier | 1 | $60.00 |
 | L-com | 1 | $57.79 |
@@ -111,8 +110,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-|  | BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h | 1 x 1 job | $8,017 | $8,017 | shop | B0569 |  |
-|  | BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h | 1 x 1 job | $4,362 | $4,362 | shop | B0570 |  |
+|  | BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h | 1 x 1 job | $8,017 | $8,017 | shop | B0568 |  |
+|  | BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h | 1 x 1 job | $4,362 | $4,362 | shop | B0569 |  |
 
 ## Zaber: $6,141
 
@@ -164,7 +163,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | LEDD1B | Thorlabs LEDD1B T-Cube LED driver, 1200 mA (power supply not included) | 2 x 1 each | $380 | $760 |  | B0446 | [link](https://www.thorlabs.com/item/LEDD1B) |
 | LG1 | Laser safety glasses, Universal frame, OD 7+ and EN 207 D LB6 at >950-1080 nm, 59 % VLT | 3 x 1 each | $217 | $652 |  | B0511 | [link](https://www.thorlabs.com/item/LG1) |
 | LSS10N | NOTICE sign, ANSI Z535, 10 x 14 in.: Class 1 laser system with an embedded Class 4 laser | 1 x 1 each | $29.92 | $29.92 |  | B0507 | [link](https://www.thorlabs.com/item/LSS10N) |
-| MC-5 | Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets) | 1 x 1 each | $12.48 | $12.48 |  | B0578 | [link](https://www.thorlabs.com/item/MC-5) |
+| MC-5 | Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets) | 1 x 1 each | $12.48 | $12.48 |  | B0577 | [link](https://www.thorlabs.com/item/MC-5) |
 | MCWHL7 | Thorlabs MCWHL7 cold white (6500 K) mounted LED, SM1-threaded heat sink, cable to the LEDD1B | 2 x 1 each | $253 | $505 |  | B0470 | [link](https://www.thorlabs.com/item/MCWHL7) |
 | P500K | Thorlabs P500K mounted precision pinhole, Ø500 um, Ø1 in. mount | 1 x 1 each | $84.12 | $84.12 |  | B0471 | [link](https://www.thorlabs.com/item/P500K) |
 | PDA36A2 | Thorlabs PDA36A2 Si switchable-gain amplified detector, 350-1100 nm (SM1 adapter included) | 1 x 1 each | $400 | $400 |  | B0494 | [link](https://www.thorlabs.com/item/PDA36A2) |
@@ -177,7 +176,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | TR50/M | Thorlabs TR50/M Ø12.7 mm optical post, 50 mm, M4 setscrew, M6 tap (camera post) | 1 x 1 each | $6.31 | $6.31 |  | B0482 | [link](https://www.thorlabs.com/item/TR50_M) |
 | WG41010 | Cover slide, Ø25.4 x 1.0 mm UV fused silica, uncoated (under each port window) | 3 x 1 each | $110 | $331 |  | B0472 | [link](https://www.thorlabs.com/item/WG41010) |
 
-## AutomationDirect: $3,355
+## AutomationDirect: $3,411
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -188,15 +187,16 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | BM-ENX-22-W | HUMMEL HSK-K cable gland M20 x 1.5, polyamide, black, IP68, clamping 6-12 mm [substitute: AutomationDirect BM-ENX-22-W (Bimed BM-EN), Equivalent-spec Bimed gland] | 2 x 5 each | $4.50 | $9.00 |  | B0382 | [link](https://www.automationdirect.com/pn/BM-ENX-22-W) |
 | BM-ENX-23-W | HUMMEL HSK-K cable gland M25 x 1.5, polyamide, black, IP68, clamping 11-17 mm [substitute: AutomationDirect BM-ENX-23-W (Bimed BM-EN), Equivalent-spec Bimed gland] | 1 x 5 each | $5.75 | $5.75 |  | B0383 | [link](https://www.automationdirect.com/pn/BM-ENX-23-W) |
 | BMSPX-21-W | HUMMEL HSK-K cable gland M16 x 1.5, polyamide, black, IP68, clamping 5-10 mm (the 4 mm TC and 4.5 mm fan cables need its reducing insert) [substitute: AutomationDirect BMSPX-21-W (Bimed BMSP), Hummel HSK-K itself not on AutomationDirect] | 2 x 5 each | $6.25 | $12.50 |  | B0384 | [link](https://www.automationdirect.com/pn/BMSPX-21-W) |
+| BMSPX-25-W | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall) | 1 x 5 each | $15.50 | $15.50 |  | B0091 | [link](https://www.automationdirect.com/pn/BMSPX-25-W) |
 | CWBS12-33-30C03 | WEG CWBS12-33-30C03 safety contactor, 12 A, 24 VDC coil, 3 NO + 3 NC mirror auxiliaries (K1, K2) | 2 x 1 each | $120 | $240 |  | B0396 | [link](https://www.automationdirect.com/pn/CWBS12-33-30C03) |
-| DN-24J2Y | Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk | 2 x 5 each | $33.00 | $66.00 |  | B0406 | [link](https://www.automationdirect.com/pn/DN-24J2Y) |
+| DN-24J2Y | Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk | 2 x 5 each | $33.00 | $66.00 |  | B0405 | [link](https://www.automationdirect.com/pn/DN-24J2Y) |
 | DN-EB35 | End bracket for 35 mm DIN rail, screw-down (DINnector), 50/pk | 1 x 50 each | $79.00 | $79.00 |  | B0370 | [link](https://www.automationdirect.com/pn/DN-EB35) |
-| DN-EC1210 | Terminal block end cover for DN-T12 / DN-T10 blocks, 100/pk | 1 x 100 each | $51.00 | $51.00 |  | B0407 | [link](https://www.automationdirect.com/pn/DN-EC1210) |
-| DN-G10-10 | Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk | 1 x 10 each | $46.00 | $46.00 |  | B0408 | [link](https://www.automationdirect.com/pn/DN-G10-10) |
+| DN-EC1210 | Terminal block end cover for DN-T12 / DN-T10 blocks, 100/pk | 1 x 100 each | $51.00 | $51.00 |  | B0406 | [link](https://www.automationdirect.com/pn/DN-EC1210) |
+| DN-G10-10 | Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk | 1 x 10 each | $46.00 | $46.00 |  | B0407 | [link](https://www.automationdirect.com/pn/DN-G10-10) |
 | DN-LA100 | Terminal marking tags, numbered 1-100, 5 of each (DINnector) | 1 x 1 each | $66.00 | $66.00 |  | B0386 | [link](https://www.automationdirect.com/pn/DN-LA100) |
 | DN-R35HS1 | DIN rail 35 x 15 mm, slotted steel, 1 m lengths (10/pk), cut for rail A (480 mm, the SDR-240's rail) | 1 x 10 m | $71.00 | $71.00 |  | B0371 | [link](https://www.automationdirect.com/pn/DN-R35HS1) |
 | DN-R35S1 | DIN rail 35 x 7.5 mm, slotted steel, 1 m lengths (10/pk), cut for rails B, C (480 mm) and D (212 mm) | 1 x 10 m | $42.50 | $42.50 |  | B0372 | [link](https://www.automationdirect.com/pn/DN-R35S1) |
-| DN-T12-A | Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk | 1 x 100 each | $75.00 | $75.00 |  | B0409 | [link](https://www.automationdirect.com/pn/DN-T12-A) |
+| DN-T12-A | Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk | 1 x 100 each | $75.00 | $75.00 |  | B0408 | [link](https://www.automationdirect.com/pn/DN-T12-A) |
 | FAZ-C10-1-NA-SP | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) | 1 x 1 each | $40.00 | $40.00 |  | B0353 | [link](https://www.automationdirect.com/pn/FAZ-C10-1-NA-SP) |
 | FAZ-C20-2-NA | Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main) | 1 x 1 each | $79.00 | $79.00 |  | B0354 | [link](https://www.automationdirect.com/pn/FAZ-C20-2-NA) |
 | FAZ-C6-1-NA-SP | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control) | 2 x 1 each | $40.00 | $80.00 |  | B0355 | [link](https://www.automationdirect.com/pn/FAZ-C6-1-NA-SP) |
@@ -223,6 +223,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | V30AE000009 | Insulated wire ferrules, 18 AWG (Z+F), 500/pk | 1 x 500 each | $10.50 | $10.50 |  | B0379 | [link](https://www.automationdirect.com/pn/V30AE000009) |
 | V30AE000052 | Insulated wire ferrules, 14 AWG | 1 x 500 each | $13.00 | $13.00 |  | B0380 | [link](https://www.automationdirect.com/pn/V30AE000052) |
 | V30AE000055 | Insulated wire ferrules, 12 AWG | 1 x 500 each | $19.00 | $19.00 |  | B0381 | [link](https://www.automationdirect.com/pn/V30AE000055) |
+| V70RK004012 | Ring terminal, 16-14 AWG, #10 (M5) stud, insulated | 1 x 100 each | $21.00 | $21.00 |  | B0409 | [link](https://www.automationdirect.com/pn/V70RK004012) |
+| V70SV004001 | Panduit BS18-C butt splice, 22-18 AWG, non-insulated (under heat-shrink) [substitute: AutomationDirect V70SV004001 (Z+F), Row wants Panduit BS18-C non-insulated] | 1 x 100 each | $20.00 | $20.00 |  | B0205 | [link](https://www.automationdirect.com/pn/V70SV004001) |
 
 ## Pico Technology: $2,999
 
@@ -261,7 +263,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | S-7342 | Unlined metal paint cans with lids, 1 gal, carton of 34 | 1 x 1 each | $156 | $156 |  | B0500 | [link](https://www.uline.com/Product/Detail/S-7342) |
 | S-9643L | Nitrile gloves, powder-free, 6 mil, blue, large (carton) | 2 x 1 each | $17.00 | $34.00 |  | B0515 | [link](https://www.uline.com/Product/Detail/S-9643L/Nitrile-Gloves/Uline-Industrial-Nitrile-Gloves-Powder-Free-6-Mil-Large) |
 
-## Digi-Key: $1,859
+## Digi-Key: $1,853
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -273,7 +275,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 723-1207-ND | Bimetal thermostat, 75 C, normally closed, TO-220, Sensata-Airpax 67L075 | 4 x 1 each | $8.11 | $32.44 |  | B0439 | [link](https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974) |
 | 8937920000 | Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A output module, 6.1 mm DIN (Pi GPIO to 24 V) | 8 x 1 each | $15.84 | $127 |  | B0398 | [link](https://www.digikey.com/en/products/detail/weidm%C3%BCller/8937920000/2842928) |
 | BNC-C-72 | BNC male to BNC male cable, RG58C/U, 72 in. (Pomona): AE sensor to decoupler, decoupler to PicoScope, PDA36A2 to PicoScope | 3 x 1 each | $42.22 | $127 |  | B0440 | [link](https://www.digikey.com/en/products/detail/pomona-electronics/BNC-C-72/738007) |
-| BS18-C | Panduit BS18-C butt splice, 22-18 AWG, non-insulated (under heat-shrink) | 10 x 1 each | $0.59 | $5.90 |  | B0205 |  |
 | C1LG6 | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | 2 x 1.8288 m | $10.14 | $20.28 |  | B0389 |  |
 | CN708 | DwyerOmega CN708 temperature limit controller, 24 VAC/VDC, latching (K2's limit) | 1 x 1 each | $213 | $213 |  | B0366 | [link](https://www.digikey.com/en/products/detail/omega/CN708/25638178) |
 | D1D20 | Sensata Crydom D1D20 DC solid-state relay, 1-100 VDC 20 A out, 3.5-32 VDC in | 2 x 1 each | $93.36 | $187 |  | B0399 | [link](https://www.digikey.com/en/products/detail/sensata-crydom/D1D20/7525) |
@@ -309,7 +310,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 45-4545 cut charge | 80/20 cut charge, 45-4545 cut to length (one cut a post) | 4 x 1 each | $3.00 | $12.00 |  | B0026 | [link](https://8020.net/45-4545.html) |
 | 75-3595 | 80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-in T-nut (13117 class), bright zinc | 4 x 1 each | $1.89 | $7.56 |  | B0034 | [link](https://8020.net/75-3595.html) |
 
-## (vendor not chosen): $1,340
+## (vendor not chosen): $1,318
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -319,7 +320,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | Blanking plug M25 x 1.5, nylon, IP68, for the dump glands from FT-0 on | 4 x 1 each | $2.00 | $8.00 |  | B0099 |  |
 |  | Blind rivet, 3/32 in. dia, 304 stainless body and mandrel, grip to about 1/8 in. (two 0.79 mm walls) | 1 x 100 each | $15.00 | $15.00 |  | B0229 |  |
 |  | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) | 6 x 1 each | $1.00 | $6.00 |  | B0197 |  |
-|  | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall) | 2 x 1 each | $6.00 | $12.00 |  | B0091 |  |
 |  | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) | 1 x 1 each | $10.00 | $10.00 |  | B0356 |  |
 |  | D-sub connector, 25 positions, solder cup, gender to suit each socket (DB-25) | 3 x 1 each | $3.00 | $9.00 |  | B0048 |  |
 |  | D-sub connector, 9 positions, solder cup, gender to suit each socket (DE-9) | 3 x 1 each | $2.00 | $6.00 |  | B0049 |  |
@@ -348,7 +348,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot | 4 x 1 ft | $1.50 | $6.00 |  | B0357 |  |
 |  | Purge diffuser, sintered 316 stainless, 1/4 NPT male, low on one box wall | 1 x 1 each | $35.00 | $35.00 |  | B0267 |  |
 |  | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in. | 2 x 1 each | $5.00 | $10.00 |  | B0304 |  |
-|  | Ring terminal, 16-14 AWG, #10 (M5) stud, insulated | 1 x 100 each | $10.00 | $10.00 |  | B0405 |  |
 |  | Round standoff, M4 x 0.7 male-female, 18-8 stainless, 17 mm body, about Ø6: MK-22a off the mirror block | 6 x 1 each | $2.50 | $15.00 |  | B0496 |  |
 |  | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', gv_model JOINTS) | 6 x 1 each | $0.30 | $1.80 |  | B0256 |  |
 |  | Set screw M4 x 0.7 x 10 mm, nylon tip, stainless (lens collar onto the lens body) | 4 x 1 each | $1.00 | $4.00 |  | B0077 |  |
@@ -407,7 +406,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | PEX tubing, 3/4 in., 100 ft coil, with fittings (building supply and return from the tap to the skid) (cooling loop W31) | 1 x 1 each | $150 | $150 |  | B0339 |  |
 |  | Pt100 RTD probe, 1/4 in. NPT, in the loop's supply after the heat exchanger (cooling loop W10) | 1 x 1 each | $45.00 | $45.00 |  | B0333 |  |
 |  | Spring check valve, 3/4 in., brass (building return) (cooling loop W16) | 1 x 1 each | $20.00 | $20.00 |  | B0343 |  |
-|  | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | 1 x 1 job | $800 | $800 | shop | B0567 |  |
+|  | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | 1 x 1 job | $800 | $800 | shop | B0566 |  |
 
 ## Brennan Industries: $1,073
 
@@ -437,19 +436,19 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-| 00262352 | Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle | 1 x 1 each | $14.30 | $14.30 | shop | B0572 | [link](https://www.mscdirect.com/product/details/00262352) |
-| 00270207 | Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot | 1 x 1 each | $48.32 | $48.32 |  | B0573 | [link](https://www.mscdirect.com/product/details/00270207) |
-| 13606645 | Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each) | 1 x 1 box | $25.56 | $25.56 |  | B0574 | [link](https://www.mscdirect.com/product/details/13606645) |
+| 00262352 | Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle | 1 x 1 each | $14.30 | $14.30 | shop | B0571 | [link](https://www.mscdirect.com/product/details/00262352) |
+| 00270207 | Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot | 1 x 1 each | $48.32 | $48.32 |  | B0572 | [link](https://www.mscdirect.com/product/details/00270207) |
+| 13606645 | Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each) | 1 x 1 box | $25.56 | $25.56 |  | B0573 | [link](https://www.mscdirect.com/product/details/13606645) |
 | 30930200 | High-vacuum silicone grease, Molykote, 100 g tube (the rod gland's O-rings: 'a lightly greased O-ring gland') | 1 x 1 each | $75.16 | $75.16 |  | B0147 | [link](https://www.mscdirect.com/product/details/30930200) |
 | 31940042 | Viton (FKM) rubber sheet, 1/32 in. (0.8 mm) thick, 12 x 12 in., black: the window stacks' knife-cut gaskets | 3 x 1 each | $88.56 | $266 |  | B0100 | [link](https://www.mscdirect.com/product/details/31940042) |
 | 35101690 | Cable tie, 304 stainless, 201 x 4.6 mm (holds the vibration motor on its saddle) | 1 x 100 each | $128 | $128 |  | B0233 | [link](https://www.mscdirect.com/product/details/35101690) |
-| 43243005 | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | 1 x 1 each | $21.28 | $21.28 |  | B0575 | [link](https://www.mscdirect.com/product/details/43243005) |
+| 43243005 | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | 1 x 1 each | $21.28 | $21.28 |  | B0574 | [link](https://www.mscdirect.com/product/details/43243005) |
 | 45289147 | O-ring AS568-112 (1/2 in. ID x 3/32 in.), FKM (Viton) (rod seals on the Ø12.7 rod) | 1 x 25 each | $6.50 | $6.50 |  | B0199 | [link](https://www.mscdirect.com/product/details/45289147) |
 | 45289303 | O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal) | 1 x 10 each | $9.30 | $9.30 |  | B0200 | [link](https://www.mscdirect.com/product/details/45289303) |
 | 45289451 | O-ring AS568-026 (1.250 in. ID x 1/16 in.), FKM (Viton): MK-21a's face groove | 1 x 25 each | $11.25 | $11.25 |  | B0489 | [link](https://www.mscdirect.com/product/details/45289451) |
 | 45289519 | O-ring AS568-028 (1.380 in. ID x 1/16 in.), FKM (Viton): MK-19b's face groove | 1 x 25 each | $19.25 | $19.25 |  | B0490 | [link](https://www.mscdirect.com/product/details/45289519) |
-| 68739192 | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | 1 x 1 roll | $137 | $137 |  | B0576 | [link](https://www.mscdirect.com/product/details/68739192) |
-| 92513779 | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves | 1 x 12 bottle | $139 | $139 |  | B0577 | [link](https://www.mscdirect.com/product/details/92513779) |
+| 68739192 | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | 1 x 1 roll | $137 | $137 |  | B0575 | [link](https://www.mscdirect.com/product/details/68739192) |
+| 92513779 | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves | 1 x 12 bottle | $139 | $139 |  | B0576 | [link](https://www.mscdirect.com/product/details/92513779) |
 
 ## eBay (China): $809
 
@@ -463,42 +462,45 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | PMP-24 | Sample pump for the trace analyzer, 24 VDC (Alpha Omega PMP-24): only if the box can't push the sample | 1 x 1 each | $791 | $791 |  | B0450 | [link](https://www.instrumart.com/products/45835/aoi-pmp-24-sample-pump) |
 
+## Speedy Metals: $784
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+|  | 6061-T651 aluminum plate, 1/4 in. x 20 x 20 in.: the gas panel plate (380 x 460), the OX-6 stand's two pieces and the HEPA cradle's base | 1 x 1 each | $75.00 | $75.00 | shop | B0538 |  |
+| p-2181 | 6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm) | 1 x 1 each | $4.19 | $4.19 | shop | B0539 | [link](https://www.speedymetals.com/p-2181-1-x-1-x-18-angle-6061-t6-aluminum-extruded.aspx) |
+| p-2186 | 6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand | 1 x 1 each | $13.04 | $13.04 | shop | B0540 | [link](https://www.speedymetals.com/p-2186-2-x-2-x-18-angle-6061-t6-aluminum-extruded.aspx) |
+| p-2189 | 6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length | 6 x 1 in | $0.52 | $3.12 | shop | B0541 | [link](https://www.speedymetals.com/p-2189-1-12-x-15-angle-6061-t6-aluminum-extruded.aspx) |
+| p-2198 | 6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer) | 2 x 1 each | $16.65 | $33.30 | shop | B0542 | [link](https://www.speedymetals.com/p-2198-2-x-2-angle-6061-t6-aluminum-extruded.aspx) |
+| p-2254 | 6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length | 13 x 1 in | $1.63 | $21.19 | shop | B0543 | [link](https://www.speedymetals.com/p-2254-14-x-6-6061-t6511-aluminum-extruded.aspx) |
+| p-2272 | 6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length | 22 x 1 in | $2.45 | $53.90 | shop | B0544 | [link](https://www.speedymetals.com/p-2272-38-x-6-6061-t6511-aluminum-extruded.aspx) |
+| p-2275 | 6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks | 1 x 1 each | $9.84 | $9.84 | shop | B0545 | [link](https://www.speedymetals.com/p-2275-12-x-1-6061-t6511-aluminum-extruded.aspx) |
+| p-2290 | 6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length | 7 x 1 in | $0.88 | $6.16 | shop | B0546 | [link](https://www.speedymetals.com/p-2290-58-x-1-14-6061-t6511-aluminum-extruded.aspx) |
+| p-2299 | 6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length | 6 x 1 in | $1.02 | $6.12 | shop | B0547 | [link](https://www.speedymetals.com/p-2299-34-x-1-14-6061-t6511-aluminum-extruded.aspx) |
+| p-2320 | 6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length | 6 x 1 in | $8.17 | $49.02 | shop | B0548 | [link](https://www.speedymetals.com/p-2320-1-14-x-6-6061-t6511-aluminum-extruded.aspx) |
+| p-2335 | 6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length | 6 x 1 in | $10.48 | $62.88 | shop | B0549 | [link](https://www.speedymetals.com/p-2335-1-34-x-5-12-6061-t6511-aluminum-extruded.aspx) |
+| p-2343 | 6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length | 8 x 1 in | $3.27 | $26.16 | shop | B0550 | [link](https://www.speedymetals.com/p-2343-1-x-3-6061-t6511-aluminum-extruded.aspx) |
+| p-2366 | 6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length | 10 x 1 in | $8.71 | $87.10 | shop | B0551 | [link](https://www.speedymetals.com/p-2366-2-x-4-6061-t6511-aluminum-extruded.aspx) |
+| p-2445 | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | 6 x 1 in | $0.80 | $4.80 | shop | B0552 | [link](https://www.speedymetals.com/p-2445-1-rd-6061-t6511-aluminum-extruded.aspx) |
+| p-2453 | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | 8 x 1 in | $2.36 | $18.88 | shop | B0553 | [link](https://www.speedymetals.com/p-2453-1-34-rd-6061-t6511-aluminum-extruded.aspx) |
+| p-2464 | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | 3 x 1 in | $3.08 | $9.24 | shop | B0554 | [link](https://www.speedymetals.com/p-2464-2-rd-6061-t6511-aluminum-extruded.aspx) |
+| p-2467 | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | 7 x 1 in | $4.81 | $33.67 | shop | B0555 | [link](https://www.speedymetals.com/p-2467-2-12-rd-6061-t6511-aluminum-extruded.aspx) |
+| p-2501 | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | 13 x 1 in | $2.83 | $36.79 | shop | B0557 | [link](https://www.speedymetals.com/p-2501-1-34-sq-6061-t6511-aluminum-extruded.aspx) |
+| p-2505 | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | 3 x 1 in | $5.78 | $17.34 | shop | B0558 | [link](https://www.speedymetals.com/p-2505-2-12-sq-6061-t6511-aluminum-extruded.aspx) |
+| p-2507 | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | 2 x 1 in | $11.35 | $22.70 | shop | B0559 | [link](https://www.speedymetals.com/p-2507-3-12-sq-6061-t6511-aluminum-extruded.aspx) |
+| p-3947 | A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide) | 1 x 1 each | $9.57 | $9.57 | shop | B0560 | [link](https://www.speedymetals.com/p-3947-2-x-2-x-14-angle-a-36-1020-hot-rolled-steel.aspx) |
+| p-3961 | A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide) | 1 x 1 each | $21.60 | $21.60 | shop | B0561 | [link](https://www.speedymetals.com/p-3961-3-x-3-x-38-angle-a-36-1020-hot-rolled-steel.aspx) |
+| p-4630 | 6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length | 5 x 1 in | $4.49 | $22.45 | shop | B0563 | [link](https://www.speedymetals.com/p-4630-4-od-x-250-wall-tube-6061-t6-aluminum.aspx) |
+| pc-4466-8276 | Tube, 304 stainless, annealed, 3/8 in. OD x 0.035 in. wall, cut to 60 in.: feed lines, panel runs, MK-27's feed and port stubs, MK-11b's exhaust | 2 x 60 in | $23.10 | $46.20 |  | B0296 | [link](https://www.speedymetals.com/pc-4466-8276-38-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
+| pc-4469 | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length | 11 x 1 in | $0.61 | $6.71 | shop | B0564 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
+| pc-4469-8276 | Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lines | 2 x 48 in | $26.40 | $52.80 |  | B0297 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
+| pc-4477-8276 | Tube, 304 stainless, annealed, 3/4 in. OD x 0.065 in. wall, cut to 60 in.: the exhaust tee's stub | 1 x 60 in | $30.00 | $30.00 |  | B0298 | [link](https://www.speedymetals.com/pc-4477-8276-34-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) |
+
 ## Solutions Direct (Saginaw): $734
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | SCE-16EL1208SSLP | 304 stainless NEMA 4X wall-mount box, 16 x 12 x 8 in., 0.075 in., concealed hinges, quarter-turn latch, poured-in-place gasket (Saginaw) | 1 x 1 each | $694 | $694 |  | B0093 | [link](https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp) |
 | SCE-DLSBB | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB | 1 x 1 each | $40.00 | $40.00 |  | B0088 |  |
-
-## Speedy Metals: $732
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-|  | 6061-T651 aluminum plate, 1/4 in. x 20 x 20 in.: the gas panel plate (380 x 460), the OX-6 stand's two pieces and the HEPA cradle's base | 1 x 1 each | $75.00 | $75.00 | shop | B0538 |  |
-|  | 6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet | 1 x 1 each | $15.00 | $15.00 | shop | B0539 |  |
-|  | 6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand | 1 x 1 each | $15.00 | $15.00 | shop | B0540 |  |
-|  | 6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks | 1 x 1 each | $10.00 | $10.00 | shop | B0541 |  |
-| p-2189 | 6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length | 6 x 1 in | $0.52 | $3.12 | shop | B0542 | [link](https://www.speedymetals.com/p-2189-1-12-x-15-angle-6061-t6-aluminum-extruded.aspx) |
-| p-2254 | 6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length | 13 x 1 in | $1.63 | $21.19 | shop | B0543 | [link](https://www.speedymetals.com/p-2254-14-x-6-6061-t6511-aluminum-extruded.aspx) |
-| p-2272 | 6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length | 22 x 1 in | $2.45 | $53.90 | shop | B0544 | [link](https://www.speedymetals.com/p-2272-38-x-6-6061-t6511-aluminum-extruded.aspx) |
-| p-2290 | 6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length | 7 x 1 in | $0.88 | $6.16 | shop | B0545 | [link](https://www.speedymetals.com/p-2290-58-x-1-14-6061-t6511-aluminum-extruded.aspx) |
-| p-2299 | 6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length | 6 x 1 in | $1.02 | $6.12 | shop | B0546 | [link](https://www.speedymetals.com/p-2299-34-x-1-14-6061-t6511-aluminum-extruded.aspx) |
-| p-2320 | 6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length | 6 x 1 in | $8.17 | $49.02 | shop | B0547 | [link](https://www.speedymetals.com/p-2320-1-14-x-6-6061-t6511-aluminum-extruded.aspx) |
-| p-2335 | 6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length | 6 x 1 in | $10.48 | $62.88 | shop | B0548 | [link](https://www.speedymetals.com/p-2335-1-34-x-5-12-6061-t6511-aluminum-extruded.aspx) |
-| p-2343 | 6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length | 8 x 1 in | $3.27 | $26.16 | shop | B0549 | [link](https://www.speedymetals.com/p-2343-1-x-3-6061-t6511-aluminum-extruded.aspx) |
-| p-2366 | 6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length | 10 x 1 in | $8.71 | $87.10 | shop | B0550 | [link](https://www.speedymetals.com/p-2366-2-x-4-6061-t6511-aluminum-extruded.aspx) |
-| p-2445 | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | 6 x 1 in | $0.80 | $4.80 | shop | B0551 | [link](https://www.speedymetals.com/p-2445-1-rd-6061-t6511-aluminum-extruded.aspx) |
-| p-2453 | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | 8 x 1 in | $2.36 | $18.88 | shop | B0552 | [link](https://www.speedymetals.com/p-2453-1-34-rd-6061-t6511-aluminum-extruded.aspx) |
-| p-2464 | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | 3 x 1 in | $3.08 | $9.24 | shop | B0553 | [link](https://www.speedymetals.com/p-2464-2-rd-6061-t6511-aluminum-extruded.aspx) |
-| p-2467 | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | 7 x 1 in | $4.81 | $33.67 | shop | B0554 | [link](https://www.speedymetals.com/p-2467-2-12-rd-6061-t6511-aluminum-extruded.aspx) |
-| p-2501 | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | 13 x 1 in | $2.83 | $36.79 | shop | B0556 | [link](https://www.speedymetals.com/p-2501-1-34-sq-6061-t6511-aluminum-extruded.aspx) |
-| p-2505 | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | 3 x 1 in | $5.78 | $17.34 | shop | B0557 | [link](https://www.speedymetals.com/p-2505-2-12-sq-6061-t6511-aluminum-extruded.aspx) |
-| p-2507 | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | 2 x 1 in | $11.35 | $22.70 | shop | B0558 | [link](https://www.speedymetals.com/p-2507-3-12-sq-6061-t6511-aluminum-extruded.aspx) |
-| p-4630 | 6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length | 5 x 1 in | $4.49 | $22.45 | shop | B0560 | [link](https://www.speedymetals.com/p-4630-4-od-x-250-wall-tube-6061-t6-aluminum.aspx) |
-| pc-4466-8276 | Tube, 304 stainless, annealed, 3/8 in. OD x 0.035 in. wall, cut to 60 in.: feed lines, panel runs, MK-27's feed and port stubs, MK-11b's exhaust | 2 x 60 in | $23.10 | $46.20 |  | B0296 | [link](https://www.speedymetals.com/pc-4466-8276-38-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
-| pc-4469 | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length | 11 x 1 in | $0.61 | $6.71 | shop | B0561 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
-| pc-4469-8276 | Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lines | 2 x 48 in | $26.40 | $52.80 |  | B0297 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
-| pc-4477-8276 | Tube, 304 stainless, annealed, 3/4 in. OD x 0.065 in. wall, cut to 60 in.: the exhaust tee's stub | 1 x 60 in | $30.00 | $30.00 |  | B0298 | [link](https://www.speedymetals.com/pc-4477-8276-34-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) |
 
 ## Swagelok: $643
 
@@ -902,15 +904,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | OSH Cut cart 'variant 1', Standard: MK-15b.dxf | MK-15b Piston-stage riser: OSH Cut's flat version (laser-cut, tapped and countersunk as quoted) | 0 x 1 each | $103 | $0.00 | outside | B0152 | [link](../fab/drawings/MK-15b.pdf) |
 | OSH Cut cart 'variant 1', Standard: MK-16.dxf | MK-16 Overflow cup: OSH Cut's flat version (laser-cut, tapped and countersunk as quoted) | 0 x 1 each | $24.27 | $0.00 | outside | B0153 | [link](../fab/drawings/MK-16.pdf) |
 | OSH Cut cart 'variant 1', Standard: MK-18b.dxf | MK-18b Target plate 80 x 80 x 1/8 in., black anodised: OSH Cut's flat version (laser-cut, tapped and countersunk as quoted) | 1 x 1 each | $29.51 | $29.51 |  | B0058 | [link](../fab/drawings/MK-18b.pdf) |
-
-## a metals supplier (Metals Depot class): $61.00
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-|  | 6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm) | 1 x 1 each | $8.00 | $8.00 | shop | B0563 |  |
-|  | 6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer) | 1 x 1 each | $30.00 | $30.00 | shop | B0564 |  |
-|  | A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide) | 1 x 1 each | $8.00 | $8.00 | shop | B0565 |  |
-|  | A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide) | 1 x 1 each | $15.00 | $15.00 | shop | B0566 |  |
 
 ## (made): $60.00
 
