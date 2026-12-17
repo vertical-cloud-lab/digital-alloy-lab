@@ -157,10 +157,17 @@ CHANGES: dict[str, dict[str, str]] = {
                        "against this row's Feb 4; the schedule hasn't been reconciled."),
     "CST-08": dict(why="PR 563 (open, @cffad51, shop/returns.md:26): OCO's eBay listing 366864369774 is $2,099.99 "
                        "plus freight, 30-day returns, seller pays return shipping; the store's own terms are buyer "
-                       "pays LTL $300-600 each way and 10 % restocking. Ask OCO to start the 30 days at power-on."),
+                       "pays LTL $300-600 each way and 10 % restocking. Ask OCO to start the 30 days at power-on. "
+                       "Pi-rig read Dec 17 23:52 UTC: OCO's own page is live at $2,099.99, 1 in stock, 30-day "
+                       "guarantee, 220 V single phase, freight not shown; the row's $2,399.99 is that plus $300 of "
+                       "the $300-600 LTL freight (budget.py SHIPPING adds the other $300). Matches. eBay's page "
+                       "errored twice."),
     "CST-11": dict(why="PR 563 (open): Cloudray gives no 30-day return on items of $1,000 or more (the DN is $999), "
                        "charges 15-20 % fees on returns, may ship from China, and lists it 'Not in Stock, Consult'. "
-                       "Get a ship date and return terms in writing, or buy from a US TEYU dealer."),
+                       "Get a ship date and return terms in writing, or buy from a US TEYU dealer. "
+                       "Pi-rig read Dec 17 23:54 UTC: still $999, 'Not in Stock, Consult before your purchase', "
+                       "freight at checkout; no pump pressure, current or plug shown, and the DN variant's own price "
+                       "couldn't be selected."),
     "THM-16": dict(why="PR 500 (open): 14.0 A warm-up, 10.8 A held by its model; with a UPS on circuit B, 15.0-15.5 A "
                        "at warm-up, over a 15 A receptacle's 12 A continuous and close to 16 A on a 20 A circuit."),
     "EHS-21": dict(why="PR 562 (open) puts the OX-6 room monitor (S4, $553.50) in its now total and asks the "
@@ -168,6 +175,14 @@ CHANGES: dict[str, dict[str, str]] = {
     "EHS-19": dict(why="PR 562 (open) moves the header (G2b) and the second cylinder to later ($680) and builds the "
                        "T3 bars one at a time, 0.6-0.7 cylinder each, which keeps FT-1 to one cylinder under EHS's "
                        "rule."),
+    # --- listings read through the lab's Pi rig, Dec 17 23:52-23:56 UTC (out/listing-reads-2026-12-18.csv) ---
+    "CST-09": dict(why="Pi-rig read Dec 17 23:55 UTC: eBay 358291508540 returned eBay's error page twice (not a bot "
+                       "check), so the listing's state is unknown; last read Dec 17 morning (PR 563)."),
+    "CST-10": dict(why="Pi-rig read Dec 17 23:53 UTC: eBay 257294464067 showed a bot check (not solved, not retried); "
+                       "unread."),
+    "CTL-08": dict(why="Pi-rig read Dec 17 23:56 UTC: the RTC4 card (eBay 366737163447) is live at $340 with free "
+                       "FedEx and 30-day returns (buyer pays), against the plan's $400 + $8.80 (about $69 lower before "
+                       "tax). PR 556's 12-bit DAC would give 0.1 W steps in place of the RTC4's 0.39 W."),
     "THM-14": dict(why="R13 (C48) agrees: TEYU lists 7.5-17.4 A for the DN; ask for the nameplate MCA/MOP, or use "
                        "the 220-240 V BN model (2.8-8.8 A) on a 208/240 V circuit."),
 }
