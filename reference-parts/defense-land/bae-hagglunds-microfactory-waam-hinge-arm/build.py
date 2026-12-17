@@ -26,6 +26,11 @@ S = [
            "https://www.edrmagazine.eu/bae-systems-hagglunds-and-saab-additive-manufacturing-the-future-of-spare-parts",
            "copyrighted, cited only", "program context: generic AM capability for spares, lead time from about 30 "
            "weeks to four weeks"),
+    Source("S3", "3D printing: Sweden wants to produce spare parts close to the front line", "Militaer Aktuell",
+           "2026-02-21", "https://militaeraktuell.at/en/3d-printing-sweden-wants-to-produce-spare-parts-close-to-the-front-line/",
+           "copyrighted, cited only", "program context: the FMV microfactory (four joined containers, a six-axis metal "
+           "printer for objects up to 1 m and 300 kg), an FMV test and trial project handed to the Swedish Armed "
+           "Forces in 2026; no photo of this part"),
 ]
 K = 0.905  # overall scale, set so the finished arm in steel weighs the stated 3.5 kg (see L)
 d = {
