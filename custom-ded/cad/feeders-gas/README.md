@@ -320,7 +320,7 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
   lab Pi at 08:11 UTC on 2026-12-17; the runner gets a 403). The row had a reseller's $247.82 and 15+ weeks. The
   expected total rises by $28 and the rounded totals don't change. H06 and G09 (SMC tubing and fittings) stay
   estimates: the SMC distributor smcpneumatics.com answers "Access Denied" from the runner and through the lab Pi
-  (08:47 UTC), and SMC's own prices need a login.
+  (08:45 UTC), and SMC's own prices need a login.
 
 ## Open questions and hand-offs
 
