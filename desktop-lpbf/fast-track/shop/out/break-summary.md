@@ -1,12 +1,12 @@
 | Date | In person | 117 EB machines (pieces, expected h) | Bench, prints and assembly | Remote and desk |
 |---|---|---|---|---|
-| Thu Dec 17 | Chris, Jacob | - | H2D prints MK-18a; bench: MK-18a (Chris); H2D prints MK-17b, MK-20a, MK-20c; 117 EB read-off (Jacob); fit-check prints (Chris) | CAM MK-22b, MK-10a, MK-10c (Chris); CAM MK-10c, MK-06a (Jacob); orders (Sterling); bookings (Chris); 101 CTB check (Jacob) |
-| Fri Dec 18 | Chris, Jacob | - | bench: MK-17b, MK-20a, MK-20c (Chris); hand-off (Chris); 101 CTB prep (Jacob) | CAM MK-06a, MK-03s, MK-15c (Chris); CAM MK-15c, MK-12 (Jacob) |
+| Thu Dec 17 | Chris, Jacob | - | H2D prints MK-18a; bench: MK-18a (Chris); 117 EB read-off (Jacob); fit-check prints (Chris) | CAM MK-22b, MK-10a, MK-10c (Chris); CAM MK-10c (Jacob); orders (Sterling); bookings (Chris); 101 CTB rating (Jacob) |
+| Fri Dec 18 | Chris, Jacob | - | H2D prints MK-17b, MK-20a, MK-20c; bench: MK-17b, MK-20a, MK-20c (Jacob); hand-off (Chris); 101 CTB prep (Jacob) | CAM MK-10c, MK-06a (Chris); CAM MK-06a, MK-03s, MK-15c, MK-12 (Jacob) |
 | Sat Dec 19 | - | - | - | review (remote) (Brandon); prep (remote) (Audrey) |
 | Sun Dec 20 | - | - | - | CAM review (remote) (Brandon); prep (remote) (Audrey) |
-| Mon Dec 21 | Josh, Audrey, Jacob | - | 101 CTB favor session (Jacob (if 101 CTB agrees; else Josh)); fit-check of the printed copies (Josh, Jacob); CB 154 prep (Audrey); receiving (Audrey) | video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
+| Mon Dec 21 | Josh, Audrey, Jacob | - | 101 CTB favor session (Josh (if 101 CTB agrees)); fit-check of the printed copies (Jacob, Josh); CB 154 prep (Audrey); receiving (Audrey) | video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
 | Tue Dec 22 | Josh, Audrey, Jacob | - | **assembly: cabinet rails** (Josh); January stock check (Jacob); receiving (Audrey) | hand-off (Jacob); video and CAM review (remote) (Brandon) |
-| Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); Haas posts and checks (remote) (Jacob); video and CAM review (remote) (Brandon) |
+| Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); Haas programs and checks (remote) (Jacob); video and CAM review (remote) (Brandon) |
 | Thu Dec 24 | BYU holiday | | | |
 | Fri Dec 25 | BYU holiday | | | |
 | Mon Dec 28 | Audrey | - | receiving (Audrey) | safety paperwork (Audrey); ST-25Y programs (remote) (Jacob); video and CAM review (remote) (Brandon) |

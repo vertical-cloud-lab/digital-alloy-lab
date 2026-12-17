@@ -7,10 +7,11 @@ low / expected / high hours. It is a greedy day-by-day fill, not an optimizer:
 - days: BYU working days only. BYU's HR holiday schedule closes Dec 24-25 and Dec 31 - Jan 1; Winter classes start
   Jan 6, 2027 (academiccalendar.byu.edu). Nobody works weekends.
 - people: the availability windows on issue 455 (2026-12-16 and 17): Chris, Josh and Audrey on the break's working days
-  (7 h), and everyone at a class day (4 h) from Jan 6, Ronnie included (an assumption). Jacob is in person until the
-  evening of Tue Dec 22, then remote Dec 23 - Jan 5: on remote days he gets desk work only (CAM, and his fixed remote
-  tasks), and from Jan 6 he isn't counted until he confirms. Carl and Gage are the open slot, scheduled in the variant
-  that adds one extra person.
+  (7 h), and everyone at a class day (4 h) from Jan 6, Ronnie included (an assumption). Jacob is in person on the
+  hours he gave (issue 455, Dec 17 06:23 UTC): Thu Dec 17 afternoon, Fri Dec 18 and Mon Dec 21 any time, Tue Dec 22
+  11:30-2; then remote Dec 23 - Jan 5, when he gets desk work only (CAM, and his fixed remote tasks). From Jan 6 he
+  expects about 4 h a week (4 h a day at best), not yet on set days, so the plan leaves him out from Jan 6 and the
+  scenarios show both. Carl and Gage are the open slot, scheduled in the variant that adds one extra person.
 - machines: one person per machine at a time, at most 7.0 h of a machine a day (5.5 h on Tuesdays, when 117 EB closes
   10:30-noon). The Haas machines and the router run only on days 117 EB is open: in scenario C (the plan since the
   follow-up of 2026-12-16 23:11 UTC), not from Dec 18 to Jan 5. The H2D prints unattended.
@@ -30,7 +31,8 @@ low / expected / high hours. It is a greedy day-by-day fill, not an optimizer:
 
 Scenarios: C (no shop Dec 18 - Jan 5; 117 EB at semester hours from Jan 6), with the CNC pieces bought as
 out/cnc-compare.md says (the day-by-day plan), all made here, or with 101 CTB's Dec 21 favor session (Josh there all
-day), or if 350 EB takes in no packages Dec 19 - Jan 3; and A (117 EB open all break, everything made there: the plan
+day), or if 350 EB takes in no packages Dec 19 - Jan 3, or with Jacob from Jan 6 at 4 h a week (one block on Wednesdays,
+or on Fridays) or 4 h a day; and A (117 EB open all break, everything made there: the plan
 before the follow-up). Each at the expected hours
 and at the low and high ones (finish dates only), with two, three or four people. Scenario B (117 EB closed Dec 19 -
 Jan 3) is kept in lab_open() for reference.
@@ -87,6 +89,8 @@ VENDOR_IN = {"OSH Cut": O.bd_fwd(O.placed(O.APPROVE, "ME Orders"), 3), "SendCutS
 
 # hours each person can give on each date (issue 455, 2026-12-16): confirmed windows only
 FULL, HALF, CLASS_DAY = 7.0, 3.5, 4.0
+# Jacob's own hours (issue 455, Dec 17): Thu Dec 17 in the afternoon (117 EB closes at 5 pm: 1-5 pm), Tue Dec 22 11:30-2
+AFTERNOON, DEC22_WINDOW = 4.0, 2.5
 
 
 def days():
@@ -115,11 +119,13 @@ PEOPLE = {
     "Audrey": {**{d: FULL for d in BREAK_DAYS}, **{d: CLASS_DAY for d in TERM_DAYS}},
     # issue 455: away from Dec 17 until Winter classes start, so in from Jan 6 (his hours are an assumption)
     "Ronnie": {d: CLASS_DAY for d in TERM_DAYS},
-    # issue 455, 2026-12-17 05:36 UTC: CNC, toolpaths and manual machining; in person until the evening of Tue Dec 22,
-    # then remote work until Jan 5. Dec 17 less the two hours of the 101 CTB check and the 117 EB read-off, Dec 22 less
-    # the hour of his hand-off (FIXED below). His hours are this plan's assumption until he confirms them.
-    "Jacob": {D(2026, 12, 17): FULL - 2.0, D(2026, 12, 18): FULL, D(2026, 12, 21): FULL, D(2026, 12, 22): FULL - 1.0,
-              **{d: FULL for d in BREAK_DAYS if d > D(2026, 12, 22)}},
+    # issue 455, 2026-12-17 05:36 UTC: CNC, toolpaths and manual machining; signed off on all of 117 EB's machines,
+    # CAM in Fusion 360; a volunteer. His hours (issue 455, 2026-12-17 06:23 UTC): Thu Dec 17 afternoon, Fri Dec 18 and
+    # Mon Dec 21 any time, Tue Dec 22 11:30-2, then remote work until Jan 5. Dec 17 less the two hours of the 101 CTB
+    # rating and the 117 EB read-off, Dec 22 less the hour of his hand-off (FIXED below). From Jan 6: about 4 h a week
+    # (4 h a day at best), days not set, so only in the scenarios (JACOB_TERM).
+    "Jacob": {D(2026, 12, 17): AFTERNOON - 2.0, D(2026, 12, 18): FULL, D(2026, 12, 21): FULL,
+              D(2026, 12, 22): DEC22_WINDOW - 1.0, **{d: FULL for d in BREAK_DAYS if d > D(2026, 12, 22)}},
 }
 # person -> the dates they work remotely: desk work only (CAM), no bench, machine or assembly sessions
 REMOTE = {"Jacob": {d for d in BREAK_DAYS if d > D(2026, 12, 22)}}
@@ -511,17 +517,21 @@ FIXED = [
      "happens; everything else through ME Orders, which places it Friday. The six Xometry pieces are on quote "
      "Q45-2968-7519, at the same price either way (set MK-05 to 10 before checkout)", "none"),
     (D(2026, 12, 17), "Chris", "bookings", "Book the ST-25Y, DM-1 and VF-4 at 117 EB for Jan 6-15 at semester hours, "
-     "and settle with Josh and Jacob by noon whether 101 CTB's Dec 21 favor session happens, and who runs it: its stock "
-     "has to go on Sterling's card that day", "none"),
-    # Jacob (issue 455, Dec 17): a machinist's check of the 101 CTB plan before its stock and tooling are bought, and a
-    # read-off of what the January programs must match, on 117 EB's last open day
-    (D(2026, 12, 17), "Jacob", "101 CTB check (desk)", "By noon, before the card orders: check the 101 CTB session's "
-     "steps, hours and tooling list (break-plan.md) as a machinist. Mark what 101 CTB or 117 EB can lend, what to buy on "
-     "Sterling's card and what to drop, and tell Chris and Josh whether you hold MFGEN 220 or ME EN 382", "none (desk)"),
-    (D(2026, 12, 17), "Jacob", "117 EB read-off", "On 117 EB's last open day, with the lab assistant's OK: write down "
-     "what the January programs have to match. That is the DM-1's and VF-4's holders (CT40, per Michael Keyes) and the "
-     "tools the lab stocks, the ST-25Y's turret stations, live-tool holders, jaws and control version, and whether the "
-     "lab has soft jaws for thin tube", "117 EB open; ask the lab assistant first"),
+     "and settle with Josh on Thursday whether 101 CTB's Dec 21 favor session happens: only if TJ agrees and Josh, who "
+     "runs it, holds MFGEN 220 or ME EN 382. Its stock has to go on Sterling's card that day, while McMaster's pages "
+     "still say 'Delivers tomorrow'", "none"),
+    # Jacob (issue 455, Dec 17): a machinist's rating of the 101 CTB plan before its stock and tooling are bought, and a
+    # read-off of what the January programs must match, on 117 EB's last open day. He can't do it by noon: afternoon.
+    (D(2026, 12, 17), "Jacob", "101 CTB rating (desk)", "In the afternoon (not by noon): rate each 101 CTB piece from "
+     "its drawing and STEP file (break-plan.md's table: sure, probably, or not in a day, with your own hours), and mark "
+     "the tooling list: what 101 CTB or 117 EB can lend, what to buy on Sterling's card and what to drop. Josh runs the "
+     "session if he's willing and holds MFGEN 220 or ME EN 382 (ME EN 372 isn't on 101 CTB's list)", "none (desk)"),
+    (D(2026, 12, 17), "Jacob", "117 EB read-off", "In the afternoon, before 117 EB closes at 5 pm on its last open day, "
+     "with the lab assistant's OK: write down what the January programs have to match. That is the DM-1's and VF-4's "
+     "holders (CT40, per Michael Keyes) and the tools the lab stocks, the ST-25Y's turret stations, live-tool holders, "
+     "jaws and control version, whether the lab has soft jaws for thin tube, which Fusion 360 posts the lab uses for "
+     "the three Haas machines, and whether the collet lathe can take MK-03s's 5/16 in. Macor rod",
+     "117 EB open; ask the lab assistant first"),
     (D(2026, 12, 17), "Chris", "fit-check prints", "Start the fit-check copies on 117 EB's last open day: window stack "
      "MK-02a/d/e (A1 or MK4S, PLA), beam-tube half-shells MK-10a (XL), T3 block and heater plate MK-24/25 (MK4S or "
      "A1), T3 nozzle and collector MK-27a/c (Form 4, Clear V5). Collect them by 5 pm; anything longer goes on the "
@@ -529,9 +539,9 @@ FIXED = [
     (D(2026, 12, 18), "Chris", "hand-off", "Record a short POV video walking through the January programs on the "
      "simulator and the set-up sheets, and write the hand-off notes for Josh, Audrey, Ronnie and Jacob. Go through the "
      "CAM with Jacob before midday: he finishes and checks it remotely", "none (desk)"),
-    (D(2026, 12, 18), "Jacob", "101 CTB prep", "Only if the session is on: receive its stock and tooling (on the card "
-     "Thursday, for Friday); mic MK-06a's tube (accept 0.497-0.501 in.); print MK-10a's two Ø88.8 end plugs on the "
-     "lab's H2D; pack the kit from break-plan.md's list", "none"),
+    (D(2026, 12, 18), "Jacob", "101 CTB prep", "Only if the session is on (Josh is away Dec 18-20): receive its stock "
+     "and tooling (on the card Thursday, for Friday); mic MK-06a's tube (accept 0.497-0.501 in.); print MK-10a's two "
+     "Ø88.8 end plugs on the lab's H2D; pack the kit from break-plan.md's list for Josh", "none"),
     (D(2026, 12, 19), "Brandon", "review (remote)", "Check order-now.md and out/cnc-compare.md against parts.csv and "
      "the vendor pages: part numbers, quantities, lead times and order-by dates; comments on issue 455",
      "none (remote)"),
@@ -542,18 +552,18 @@ FIXED = [
      "January (out/cnc-compare.md) and the hand-off notes", "none (remote)"),
     (D(2026, 12, 20), "Audrey", "prep (remote)", "Finish Saturday's reading; write the receiving checklist for the "
      "vendor pieces (what to measure on each, from its drawing)", "none (remote)"),
-    (CTB_DAY, "Jacob (if 101 CTB agrees; else Josh)", "101 CTB favor session", "Only if it happens, and only if its "
+    (CTB_DAY, "Josh (if 101 CTB agrees)", "101 CTB favor session", "Only if it happens, and only if its "
      "stock and tooling went on Sterling's card on Thu Dec 17 (through ME Orders they land Mon Dec 21 at the earliest): "
      "7:30 am - 3:30 pm on the manual machines, with our own tooling (break-plan.md's list): " + ", ".join(CTB_PIECES)
-     + ", then MK-10a's lathe work as far as the day goes. Jacob runs it if he holds MFGEN 220 or ME EN 382 (he has "
-     "manual machining experience, and Dec 22 is his last day in person); otherwise Josh. The other one does the "
-     "fit-check at CB 154", "a 101 CTB staff member opens the lab as a "
+     + ", then MK-10a's lathe work as far as the day goes. Josh runs it if he's willing and holds MFGEN 220 or ME EN "
+     "382 (Jacob's wish: he volunteers, and his ME EN 372 isn't on 101 CTB's list). Otherwise skip it: it moves no "
+     "date. Jacob does the fit-check at CB 154", "a 101 CTB staff member opens the lab as a "
      "personal favor (no paid staff over the break); manual machines need MFGEN 220 or ME EN 382; one person per "
      "project"),
-    (D(2026, 12, 21), "Josh, Jacob", "fit-check of the printed copies", "Fit the Dec 17 prints together and against "
+    (D(2026, 12, 21), "Jacob, Josh", "fit-check of the printed copies", "Fit the Dec 17 prints together and against "
      "their drawings: the window stack MK-02a/d/e, MK-10a's half-shells on it, the T3 block and heater plate MK-24/25, "
-     "the T3 nozzle and collector MK-27a/c. Log what to change before January's metal. Whoever runs the 101 CTB session "
-     "skips this", "none"),
+     "the T3 nozzle and collector MK-27a/c. Log what to change before January's metal. Josh joins if he isn't at "
+     "101 CTB", "none"),
     (D(2026, 12, 21), "Ronnie, Chris", "video review (remote)", "Review the hand-off video and the fit-check photos; "
      "comments on issue 455 within a day", "none (remote)"),
     (D(2026, 12, 23), "Ronnie, Chris", "video review (remote)", "Review the cabinet-rails video (Dec 22) and the first "
@@ -575,22 +585,25 @@ FIXED = [
      "the MCC HATs on the bench as they land (C3's HATs about Dec 23, C2's Pi about Dec 29; C3's opto input board, about "
      "Jan 5, can wait for the cabinet). No cabinet needed", "none"),
     # on L1's middle in-hand date, Wed Dec 30 (out/order-now.csv)
-    (D(2026, 12, 22), "Jacob", "January stock check", "As McMaster's stock lands (due today): check each bar, tube "
-     "and plate for January's pieces against its set-up sheet (alloy, size, length), mark the blanks, and stage each "
-     "piece's stock with its printed set-up sheet for Jan 6. If it lands later, Audrey checks it in", "none"),
-    (D(2026, 12, 22), "Jacob", "hand-off (desk)", "Before leaving that evening: commit the CAM files and notes from "
-     "Dec 17-21, and list on issue 455 what is left for the remote days", "none (desk)"),
+    (D(2026, 12, 22), "Jacob", "January stock check", "11:30 am - 2 pm, if McMaster's stock (due today) is in by "
+     "then: check each bar, tube and plate for January's pieces against its set-up sheet (alloy, size, length), mark "
+     "the blanks, and stage each piece's stock with its printed set-up sheet for Jan 6. If it lands later, Audrey "
+     "checks it in", "none"),
+    (D(2026, 12, 22), "Jacob", "hand-off (desk)", "By 2 pm: commit the CAM files and notes from Dec 17-21, and list "
+     "on issue 455 what is left for the remote days", "none (desk)"),
     # Jacob's remote days (Dec 23 - Jan 5): finish and check the January programs as the machinist. The plan's CAM
     # allowance (the CAM sessions above) covers this work; the remote days are where it lands if Dec 17-18 runs short.
-    (D(2026, 12, 23), "Jacob", "Haas posts and checks (remote)", "By Tue Dec 29: post January's mill setups for the "
-     "DM-1 and VF-4 (MK-22b, MK-10a's mill work, MK-10c, MK-15c, MK-19b, MK-21a and the box, E1) with a Haas post in "
-     "place of today's linuxcnc posts (%, an O number, M30), with G54 at each set-up sheet's stock corner and the "
-     "tools numbered as 117 EB loads them. Simulate each, and check each set-up sheet's holding, stock, tools and "
-     "stick-out", "none (remote)"),
-    (D(2026, 12, 28), "Jacob", "ST-25Y programs (remote)", "By Mon Jan 4: the ST-25Y programs, which don't exist yet, "
-     "for MK-06a, MK-10a, MK-19b and MK-21a: the turned and live-tool operations, the turret's tool list, and how each "
-     "thin wall is held (MK-06a's 0.89 mm, MK-10a's 3.18 mm on its end plugs). Simulate each. MK-03s is Macor, which "
-     "the ST-25Y's jaws would crush (Michael Keyes): say how it is made by hand", "none (remote)"),
+    (D(2026, 12, 23), "Jacob", "Haas programs and checks (remote)", "By Tue Dec 29, in Fusion 360: program January's "
+     "mill setups for the DM-1 and VF-4 (MK-22b, MK-10a's mill work, MK-10c, MK-15c, MK-19b, MK-21a and the box, E1) "
+     "from each piece's STEP file, and post them with the Haas posts 117 EB uses, in place of the repo's FreeCAD "
+     "linuxcnc posts. G54 at each set-up sheet's stock corner, tools numbered as 117 EB loads them. Simulate each, "
+     "check each set-up sheet's holding, stock, tools and stick-out, and commit the posted programs and Fusion's "
+     "set-up sheets beside the old ones", "none (remote)"),
+    (D(2026, 12, 28), "Jacob", "ST-25Y programs (remote)", "By Mon Jan 4, in Fusion 360: the ST-25Y programs, which "
+     "don't exist yet, for MK-06a, MK-10a, MK-19b and MK-21a: the turned and live-tool operations, the turret's tool "
+     "list, and how each thin wall is held (MK-06a's 0.89 mm, MK-10a's 3.18 mm on its end plugs). Simulate each. "
+     "MK-03s is Macor, which the ST-25Y's jaws would crush (Michael Keyes): write how it is made by hand, and where",
+     "none (remote)"),
     (D(2026, 12, 30), "Jacob", "MK-22b's bore (remote)", "Once Josh has measured the collimator at the laser "
      "check-in (Dec 30, or the day the laser lands): set MK-22b's bore to the measured diameter + 0.10, then re-post "
      "and simulate it", "none (remote)"),
@@ -786,6 +799,15 @@ def fill_doc(path, parts):
     path.write_text(doc)
 
 
+# Jacob from Jan 6 (issue 455, Dec 17): "Ideally 4 a day. More likely 4 hours a week", days not set. The weekly case
+# is one 4 h block, put early in the week (Wednesdays: the first shop day, Jan 6) or late (Fridays), to show how much
+# the day matters. The day-by-day plan leaves him out from Jan 6 until he names his hours.
+JACOB_TERM = {
+    "4 h a day (his best case)": {d: CLASS_DAY for d in TERM_DAYS},
+    "4 h a week, on Wednesdays (Jan 6 and 13)": {D(2027, 1, 6): CLASS_DAY, D(2027, 1, 13): CLASS_DAY},
+    "4 h a week, on Fridays (Jan 8 and 15)": {D(2027, 1, 8): CLASS_DAY, D(2027, 1, 15): CLASS_DAY},
+}
+
 PEOPLE_SETS = [("Chris + Josh", ("Chris", "Josh"), False),
                ("+ Audrey, without Jacob", ("Chris", "Josh", "Audrey", "Ronnie"), False),
                ("+ Audrey + Jacob (the plan)", None, False),
@@ -824,23 +846,21 @@ def main():
     write_summary(rows, asm, OUT / "break-summary.md")
     # scenarios
     scen = {}
-    runs = [("C: buy as out/cnc-compare.md says (the plan)", P, "C", PEOPLE_SETS, {}),
-            ("C: make every CNC piece from Jan 6", P_in, "C", PLAN_SET, {}),
-            ("C: buy, plus 101 CTB's Dec 21 session (" + ", ".join(CTB_PIECES) + "; Jacob there all day)", P_ctb, "C",
-             PLAN_SET, {(CTB_DAY, "Jacob"): FULL}),
-            ("C: buy, plus 101 CTB's Dec 21 session (" + ", ".join(CTB_PIECES) + "; Josh there all day instead)",
-             P_ctb, "C", PLAN_SET, {(CTB_DAY, "Josh"): FULL}),
-            ("C: buy, if 350 EB takes in no packages Dec 19 - Jan 3", P, "C-closed", PLAN_SET, {}),
-            ("C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed)", P, "C+jacob", PLAN_SET, {}),
-            ("A: before the follow-up (117 EB open all break, all made here)", P_in, "A", PLAN_SET, {})]
+    runs = [("C: buy as out/cnc-compare.md says (the plan)", P, "C", PEOPLE_SETS, {}, {}),
+            ("C: make every CNC piece from Jan 6", P_in, "C", PLAN_SET, {}, {}),
+            ("C: buy, plus 101 CTB's Dec 21 session (" + ", ".join(CTB_PIECES) + "; Josh there all day)",
+             P_ctb, "C", PLAN_SET, {(CTB_DAY, "Josh"): FULL}, {}),
+            ("C: buy, if 350 EB takes in no packages Dec 19 - Jan 3", P, "C-closed", PLAN_SET, {}, {})]
+    runs += [(f"C: buy, with Jacob in from Jan 6 at {k}", P, "C", PLAN_SET, {}, v) for k, v in JACOB_TERM.items()]
+    runs += [("A: before the follow-up (117 EB open all break, all made here)", P_in, "A", PLAN_SET, {}, {})]
     global CLOSED_350EB
     jacob = dict(PEOPLE["Jacob"])
-    for sc_label, PP, sc, psets, away in runs:
+    for sc_label, PP, sc, psets, away, jterm in runs:
         AWAY.clear()
         AWAY.update(away)
         CLOSED_350EB = sc.endswith("-closed")
-        PEOPLE["Jacob"] = {**jacob, **{d: CLASS_DAY for d in TERM_DAYS}} if sc.endswith("+jacob") else jacob
-        sc = sc.replace("-closed", "").replace("+jacob", "")
+        PEOPLE["Jacob"] = {**jacob, **jterm}
+        sc = sc.replace("-closed", "")
         for label, who, extra in psets:
             for case, cname in ((0, "low"), (1, "expected"), (2, "high")):
                 _, fin, rm, _, dn, wt = plan(PP, sc, case, extra, who)
@@ -876,9 +896,9 @@ def main():
          "When each state's shop pieces are done (made here, printed, and the bench work on the vendor pieces), and "
          "how far the assembly gets, by scenario, through Fri Jan 15. C: no shop access Dec 18 - Jan 5 (the follow-up "
          "of Dec 16), 117 EB at semester hours from Jan 6. A: the plan before that follow-up, with 117 EB open on every "
-         "working day. People: Chris and Josh (the windows on issue 455), plus Audrey, plus Jacob (in person until "
-         "Dec 22, remote to Jan 5: the plan), plus one more person on every working day (Carl or Gage); from Jan 6, "
-         "each at a class day (4 h), Ronnie included. 'after "
+         "working day. People: Chris and Josh (the windows on issue 455), plus Audrey, plus Jacob (in person on his "
+         "hours until Dec 22, remote to Jan 5: the plan), plus one more person on every working day (Carl or Gage); "
+         "from Jan 6, each at a class day (4 h), Ronnie included, and Jacob only in his own rows. 'after "
          "Jan 15' means the state's pieces aren't all done by then; the hours left are in brackets. Assembly steps "
          "behind a gate (the PC, the LSO, Facilities, EHS) aren't placed.", "",
          "| Plan | People | Hours | " + " | ".join(TO_FT1) + " | Assembly done by Jan 15 |",
