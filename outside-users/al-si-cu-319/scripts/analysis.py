@@ -307,6 +307,29 @@ def cup_route(e: float = REMELT_RECOVERY, allowance_mm: float = 3.0, bar_mm: flo
     return out
 
 
+# Tuned setup (PR 481): the recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour, plate height set
+# by the gauge). No Al run has used it cleanly; Oct 22 (4047, c3k0n5) came closest. Its size spread, with the count
+# median brought to Lang's value (as it was in the runs that atomized properly: 6063 at 60 um, NAB at 47 against 48),
+# sets the in-range share of the powder; the share of the charge atomized is the trainer's best reduced-booster run
+# ("about 90 %") and NAB Oct 27 (91 % below 250 um, measured).
+TUNED_POWDER_SHARE = 0.90
+TUNED_SHAPE_LOT = "c3k0n5"
+
+
+def lot_scaled_to_lang(lot: str, lots_csv: Path = PARTICLES) -> dict:
+    """Mass shares of a measured lot (SEM) after scaling its sizes so the count median sits at Lang's 59 um
+    (calculation)."""
+    d = pd.read_csv(lots_csv)
+    g = d[(d.included == True) & (d.lot == lot)]  # noqa: E712
+    x, w = g.ecd_um.to_numpy(), g.weight.to_numpy()
+    n50 = number_quantile(x, w, 0.5)
+    k = lang_d50_um(*LIQ["319-type Al-Si-Cu"], 40e3) / n50
+    xs = x * k
+    return {"lot": lot, "count_d50_um": round(n50, 1), "scale": round(k, 3),
+            "in_range": round(mass_fraction(xs, w, LO, HI), 4), "lt15": round(mass_fraction(xs, w, 0, LO), 5),
+            "gt250": round(mass_fraction(xs, w, 250, 1e9), 4)}
+
+
 def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dict]:
     nab = lots.set_index("lot").loc["k7m2q9"]
     sem_bias = (nab.mass_pct_15_63 / (100 - nab.mass_pct_gt250) * 100) / sieve["lt63_pct_of_lt250_powder"]
@@ -314,8 +337,13 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
     l4047 = lots.set_index("lot").loc["c3k0n5"].mass_pct_15_63
     ratio, keep = lang_scaled_nab_fraction()
     mid = sieve["oct27_lt63_pct_of_charge_est"] / 100 * keep
+    tuned_lots = {lot: lot_scaled_to_lang(lot) for lot in (TUNED_SHAPE_LOT, "4yghtr", "abc57t")}
+    t_share = tuned_lots[TUNED_SHAPE_LOT]["in_range"]
+    tuned = round(TUNED_POWDER_SHARE * t_share / 0.05) * 0.05
     extra = {"lang_ratio_al_over_nab": round(ratio, 3), "nab_in_range_kept_after_scaling": round(keep, 3),
-             "mid_unrounded_pct": round(100 * mid, 1)}
+             "mid_unrounded_pct": round(100 * mid, 1), "tuned_lots_scaled_to_lang": tuned_lots,
+             "tuned_powder_share": TUNED_POWDER_SHARE,
+             "tuned_unrounded_pct": round(100 * TUNED_POWDER_SHARE * t_share, 1)}
     cases = [
         ("low", 0.05,
          f"The lab's Al runs as they are. SEM puts {l4047:.0f} % (4047) and {l6063:.0f} % (6063) of the collected powder in "
@@ -327,6 +355,13 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
          f"The lab's best weighed run, NAB on Oct 27: {sieve['oct27_lt63_pct_of_charge_est']:.0f} % of the charge below 63 um "
          f"by sieve. At 40 kHz an Al-Si-Cu melt makes droplets {ratio:.2f}x larger than NAB (Lang), which keeps "
          f"{100*keep:.0f} % of that: {100*mid:.0f} % of the bar."),
+        ("tuned", round(tuned, 2),
+         f"The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate "
+         f"height set by the gauge. Oct 22 (4047) is the one Al run on that booster and plate; its size spread, with "
+         f"the count median at Lang's 59 um, puts {100*t_share:.0f} % of the powder in 15-63 um (calculation; the 6063 "
+         f"and abc57t spreads give {100*tuned_lots['4yghtr']['in_range']:.0f} and "
+         f"{100*tuned_lots['abc57t']['in_range']:.0f} %). Times {100*TUNED_POWDER_SHARE:.0f} % of the charge atomized "
+         f"(the trainer's best reduced-booster run; NAB Oct 27): {100*TUNED_POWDER_SHARE*t_share:.0f} %, rounded."),
         ("high", 0.30,
          "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 "
          "65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the "

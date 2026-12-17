@@ -312,6 +312,13 @@
       "reasoning": "The lab's best weighed run, NAB on Oct 27: 17 % of the charge below 63 um by sieve. At 40 kHz an Al-Si-Cu melt makes droplets 1.23x larger than NAB (Lang), which keeps 60 % of that: 10 % of the bar."
     },
     {
+      "estimate": "tuned",
+      "yield_15_63_pct_of_bar_charged": 20.0,
+      "in_range_kg_from_5kg": 0.98,
+      "bar_kg_for_3kg": 15.0,
+      "reasoning": "The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate height set by the gauge. Oct 22 (4047) is the one Al run on that booster and plate; its size spread, with the count median at Lang's 59 um, puts 24 % of the powder in 15-63 um (calculation; the 6063 and abc57t spreads give 13 and 29 %). Times 90 % of the charge atomized (the trainer's best reduced-booster run; NAB Oct 27): 21 %, rounded."
+    },
+    {
       "estimate": "high",
       "yield_15_63_pct_of_bar_charged": 30.0,
       "in_range_kg_from_5kg": 1.47,
@@ -322,7 +329,35 @@
   "mid_estimate_working": {
     "lang_ratio_al_over_nab": 1.234,
     "nab_in_range_kept_after_scaling": 0.597,
-    "mid_unrounded_pct": 10.1
+    "mid_unrounded_pct": 10.1,
+    "tuned_lots_scaled_to_lang": {
+      "c3k0n5": {
+        "lot": "c3k0n5",
+        "count_d50_um": 77.7,
+        "scale": 0.765,
+        "in_range": 0.2351,
+        "lt15": 4e-05,
+        "gt250": 0.0
+      },
+      "4yghtr": {
+        "lot": "4yghtr",
+        "count_d50_um": 60.4,
+        "scale": 0.984,
+        "in_range": 0.1288,
+        "lt15": 9e-05,
+        "gt250": 0.0
+      },
+      "abc57t": {
+        "lot": "abc57t",
+        "count_d50_um": 69.0,
+        "scale": 0.861,
+        "in_range": 0.2927,
+        "lt15": 5e-05,
+        "gt250": 0.0
+      }
+    },
+    "tuned_powder_share": 0.9,
+    "tuned_unrounded_pct": 21.2
   },
   "cup_powder_share": {
     "as made (.120 in wall)": 0.185,

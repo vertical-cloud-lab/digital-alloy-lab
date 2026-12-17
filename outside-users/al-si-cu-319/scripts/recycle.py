@@ -128,10 +128,7 @@ def nab_scaled_shares() -> dict:
     return {"lang_ratio": ratio, "share_of_sub250_moved_above_250": float(moved)}
 
 
-TUNED_POWDER_SHARE = 0.90  # share of the charge atomized with the recommended fine-Al setup (estimate from the
-                           # trainer's best reversed-booster run, "about 90 %", and NAB Oct 27, 91.2 % below
-                           # 250 um, measured)
-TUNED_IN_RANGE_OF_POWDER = 0.25  # share of that powder in 15-63 um (estimate; see README "Setup audit")
+TUNED_POWDER_SHARE = S["mid_estimate_working"]["tuned_powder_share"]  # 0.90 (analysis.py, estimate)
 
 
 def splits() -> dict[str, Split]:
@@ -160,12 +157,13 @@ def splits() -> dict[str, Split]:
                       basis="Published rePOWDER results: 77 % of the charge to powder (Mueller 2023), 40 % of it below "
                             "63 um (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"),
     }
-    yt = TUNED_POWDER_SHARE * TUNED_IN_RANGE_OF_POWDER
-    out["tuned"] = Split("tuned", y=round(yt, 4), o=round(TUNED_POWDER_SHARE - yt - 0.01 - 0.02, 4), s=0.02, f=0.01,
-                         k=round(1 - TUNED_POWDER_SHARE - 0.05, 4), L=0.05,
+    yt = sc["tuned"]["yield_15_63_pct_of_bar_charged"] / 100
+    out["tuned"] = Split("tuned", y=round(yt, 4), o=round(TUNED_POWDER_SHARE - yt - 0.005 - 0.02, 4), s=0.02,
+                         f=0.005, k=round(1 - TUNED_POWDER_SHARE - 0.05, 4), L=0.05,
                          basis="Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized "
-                               "(estimate from the trainer's best run and NAB Oct 27), 25 % of the powder in range "
-                               "(estimate, README 'Setup audit')")
+                               "(estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread "
+                               "with its count median at Lang's 59 um puts 24 % of the powder in range (calculation); "
+                               "0.90 x 0.24 = 22 %, rounded to 20 %")
     # normalize rounding so each sums to 1 exactly (put the residue in L)
     for k_, sp in out.items():
         tot = sp.y + sp.o + sp.s + sp.f + sp.k + sp.L
@@ -204,11 +202,25 @@ ROUTES = {
                   bar_per_g=CUP["bar_g_per_cup"] / CUP["metal_g_per_cup"],
                   now="yes: lathe (done Oct 2)",
                   notes="Each cup carries 15.9 g of powder and turns 37.6 g of bar into chips"),
+    "foil": Route("foil", "Oversize sealed in vented Al-foil packets, shot and chips loose", ("k", "s", "o", "c"),
+                  eta={"k": 0.92, "s": 0.85, "o": 0.60, "c": 0.75}, max_share=0.5,
+                  now="yes: degreased 1xxx foil, oven",
+                  notes="Packets go on top of the slugs and drop into the pool; loose powder couples poorly"),
     "pellets": Route("pellets", "Oversize and chips cold-pressed into pellets and pucks", ("k", "s", "o", "c"),
                      eta={"k": 0.92, "s": 0.85, "o": 0.80, "c": 0.85}, max_share=0.5,
                      now="needs a hydraulic press and a 16-19 mm die (not checked at BYU)",
                      notes="Pressed dry, no die lubricant; pellets dried before charging"),
 }
+
+
+# Hands-on time (estimates): an Al run takes about 1 h hands-on (README §2), sieving and weighing every cut about
+# 0.75 h more; preparing revert depends on the route.
+RUN_H = 1.0 + 0.75
+PREP_MIN_PER_G = {"pellets": 1.5 / 12.0,   # one 12 g pellet a 1.5 min press cycle, die filled by hand
+                  "cups": 15.0 / CUP["powder_g_per_cup"],  # about 15 min of lathe work per cup
+                  "foil": 3.0 / 50.0,       # a 50 g vented packet
+                  "solid": 0.0}
+SKULL_MIN_PER_RUN = 10.0  # cut below the dross cap, saw to <20 mm, IPA
 
 
 # ------------------------------------------------------------------------------------------------
@@ -324,6 +336,8 @@ def campaign(split: Split, route: Route | None, p: Params, bar_g: float = BAR_G)
     fresh = bar_g * (1 - CUT_LOSS)
     inv = {s: Lot() for s in ("k", "s", "o", "c")}
     prod_g = prod_o = prod_pass = lost = 0.0
+    prepared_g = 0.0  # oversize, shot and chips put into pellets, cups or packets
+    skull_runs = 0
     per_run = []
     while len(per_run) < p.max_runs:
         chosen = None
@@ -345,6 +359,8 @@ def campaign(split: Split, route: Route | None, p: Params, bar_g: float = BAR_G)
             break
         for st in ("k", "s", "o", "c"):
             inv[st].take(take[st])
+        prepared_g += take["o"] + (take["c"] if route is not None and route.key == "pellets" else 0.0)
+        skull_runs += 1 if take["k"] > 0 else 0
         fresh -= take["bar"] + take["cupbar"]
         if take["chips_made"]:
             inv["c"].add(take["chips_made"], chip_film_ppm(), 0)
@@ -364,7 +380,10 @@ def campaign(split: Split, route: Route | None, p: Params, bar_g: float = BAR_G)
                         "o_melt_ppm": round(o_melt, 1), "o_in_range_ppm": round(o_ir, 1), "mean_pass": round(passes, 2),
                         "in_range_g": round(y_g, 1)})
     left = {st: round(inv[st].g, 1) for st in inv}
+    prep_min = prepared_g * (PREP_MIN_PER_G[route.key] if route is not None else 0.0) + skull_runs * SKULL_MIN_PER_RUN
+    hands_on_h = len(per_run) * RUN_H + prep_min / 60
     return {"in_range_g": prod_g, "o_in_range_ppm": prod_o, "runs": len(per_run), "left_g": left,
+            "hands_on_h": hands_on_h, "prepared_g": prepared_g,
             "lost_g": lost, "per_run": per_run,
             "mean_pass": prod_pass,
             "max_o_run_ppm": max([r["o_in_range_ppm"] for r in per_run] or [0])}
@@ -501,8 +520,10 @@ def main() -> None:
                "one_pass_kg_from_5kg": round(one["in_range_g"] / 1000, 2),
                "one_pass_pct_of_bar": round(100 * one["in_range_g"] / BAR_G, 1), "one_pass_runs": one["runs"],
                "one_pass_bar_kg_for_3kg": round(one_bar / 1000, 1), "one_pass_runs_for_3kg": one_c.get("runs"),
-               "one_pass_o_ppm": round(one["o_in_range_ppm"])}
-        for rk in ("solid", "cups", "pellets"):
+               "one_pass_hands_on_h_for_3kg": round(one_c["hands_on_h"]),
+               "one_pass_o_ppm": round(one["o_in_range_ppm"]),
+               "one_pass_hands_on_h": round(one["hands_on_h"])}
+        for rk in ("solid", "cups", "foil", "pellets"):
             r = ROUTES[rk]
             c = campaign(s, r, base)
             b, cb = bar_for_target(s, r, base)
@@ -516,6 +537,8 @@ def main() -> None:
                 f"{rk}_bar_kg_for_3kg": round(b / 1000, 1) if math.isfinite(b) else None,
                 f"{rk}_runs_for_3kg": cb.get("runs"),
                 f"{rk}_o_ppm_for_3kg": round(cb["o_in_range_ppm"]) if cb else None,
+                f"{rk}_hands_on_h": round(c["hands_on_h"]),
+                f"{rk}_hands_on_h_for_3kg": round(cb["hands_on_h"]) if cb else None,
             })
         row["pellets_unlimited_pct_of_bar"] = round(100 * unlimited_loop(s, ROUTES["pellets"]) * (1 - CUT_LOSS), 1)
         rows.append(row)
@@ -537,6 +560,8 @@ def main() -> None:
                    for k, r in ROUTES.items()},
         "cup_powder_share": round(CUP_POWDER_SHARE, 3),
         "nab_scaled": nab_scaled_shares(),
+        "tuned_scaled_lots": S["mid_estimate_working"]["tuned_lots_scaled_to_lang"],
+        "tuned_powder_share": TUNED_POWDER_SHARE,
         "loop": loop.to_dict(orient="records"),
         "sensitivity": sens.to_dict(orient="records"),
         "example_runs_mid_pellets": campaign(sp["mid"], ROUTES["pellets"], base)["per_run"][:12],

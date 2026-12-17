@@ -295,6 +295,96 @@ def fig_rodfit() -> None:
     plt.close(fig)
 
 
+# Recycle loop (scripts/recycle.py). Routes are ordered by how much off-size they put back, so they take an ordinal
+# blue ramp (validated --ordinal, light mode); oxygen streams take categorical slots 1-5 in fixed order (validated
+# adjacent pairs; contrast WARN relieved by direct labels and the CSV tables).
+ROUTE_RAMP = ["#84b9f3", "#519ced", "#1b64be", "#0e3d7e"]
+STREAM_C = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+
+
+def fig_recycle_loop() -> None:
+    t = pd.read_csv(HERE.parent / "data" / "recycle_loop.csv").set_index("estimate")
+    ests = ["low", "mid", "tuned", "high"]
+    routes = [("one_pass", "One pass"), ("solid", "Re-charge skull and shot"),
+              ("foil", "+ oversize in foil packets"), ("pellets", "+ oversize pressed into pellets")]
+    fig, a = plt.subplots(figsize=(6.6, 2.7))
+    w = 0.19
+    for j, (key, lab) in enumerate(routes):
+        xs = np.arange(len(ests)) + (j - 1.5) * (w + 0.012)
+        vals = [t.loc[e, f"{key}_kg_from_5kg"] for e in ests]
+        a.bar(xs, vals, width=w, color=ROUTE_RAMP[j], lw=0, label=lab)
+        if key in ("one_pass", "pellets"):
+            for x, v in zip(xs, vals):
+                a.text(x, v + 0.05, f"{v:.1f}", ha="center", va="bottom", fontsize=6.4, color=INK)
+    a.axhline(3.0, color=INK, lw=0.9, ls="--")
+    a.text(1.5, 3.04, "requested: 3 kg", ha="center", va="bottom", fontsize=7, color=INK)
+    names = {"low": "low", "mid": "mid", "tuned": "tuned setup", "high": "high"}
+    a.set_xticks(np.arange(len(ests)))
+    a.set_xticklabels([f"{names[e]}\n{100 * t.loc[e, 'y_15_63']:.0f} % per pass" for e in ests], fontsize=7.5)
+    a.set_ylabel("15–63 µm powder from 5 kg (kg)")
+    a.set_ylim(0, 4.3)
+    a.set_yticks([0, 1, 2, 3, 4])
+    a.grid(True, axis="y", color=GRID, lw=0.5)
+    a.set_axisbelow(True)
+    a.legend(frameon=False, fontsize=6.8, loc="upper left", ncol=4, handlelength=1.2, columnspacing=1.0,
+             bbox_to_anchor=(0.0, 1.02))
+    a.set_title("Re-charging the off-size: 15–63 µm powder from 5 kg of bar", fontsize=8.5, loc="left")
+    fig.text(0.01, 0.005, "ESTIMATE (scripts/recycle.py): central oxygen case, 300 g runs, 2 % saw loss. "
+             "Numbers on bars: one pass and pellets.", fontsize=6.2, color=INK2, va="bottom")
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.9, bottom=0.2)
+    fig.savefig(FIG / "fig7_recycle_loop.png")
+    plt.close(fig)
+
+
+def fig_oxygen_passes() -> None:
+    o = pd.read_csv(HERE.parent / "data" / "oxygen_per_pass.csv")
+    passes = [c for c in o.columns if c.startswith("pass_")]
+    n = np.arange(1, len(passes) + 1)
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.25), sharey=True)
+    top = 1600
+    # A: every stream at 100 % of the charge, central case
+    a = axes[0]
+    streams = ["63-250 um oversize", ">250 um shot", "dry chips", "skull (dross cap cut off)", "<15 um fines"]
+    labels = ["63–250 µm oversize", ">250 µm shot", "dry chips", "skull", "<15 µm fines"]
+    for i, (st, lab) in enumerate(zip(streams, labels)):
+        r = o[(o.case == "central") & (o.stream == st) & (o.share_of_charge == 1.0)].iloc[0]
+        a.plot(n, [r[c] for c in passes], color=STREAM_C[i], lw=1.6, marker="o", ms=3.2, label=lab)
+    a.set_title("A. Each stream re-charged as the whole charge\n(central case)", fontsize=8, loc="left")
+    a.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.2), ncol=3,
+             handlelength=1.4, columnspacing=0.9)
+    # B: oversize by oxygen case
+    b = axes[1]
+    cases = [("optimistic", "optimistic"), ("central", "central"), ("conservative", "all oxide carried"),
+             ("pessimistic", "O₂ 240 ppm leak, 4 nm film, undried")]
+    for j, (cs, lab) in enumerate(cases):
+        r = o[(o.case == cs) & (o.stream == "63-250 um oversize") & (o.share_of_charge == 1.0)].iloc[0]
+        ys = np.array([r[c] for c in passes], dtype=float)
+        shown = np.where(ys <= top, ys, np.nan)
+        b.plot(n, shown, color=ROUTE_RAMP[j], lw=1.6, marker="o", ms=3.2, label=lab)
+        if (ys > top).any():
+            k = int(np.argmax(ys > top))
+            b.text(k + 0.12, ys[k - 1], f"melt {k + 1}: {ys[k]:,.0f} ppm,\noff scale", fontsize=6.2, color=INK,
+                   va="center", ha="left")
+    b.set_title("B. 63–250 µm oversize as the whole charge,\nby oxygen case", fontsize=8, loc="left")
+    b.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.2), ncol=2,
+             handlelength=1.4, columnspacing=0.9)
+    for ax in axes:
+        ax.set_xticks(n)
+        ax.set_xlabel("melt (1 = fresh bar)", fontsize=7.5)
+        ax.grid(True, axis="y", color=GRID, lw=0.5)
+        ax.set_axisbelow(True)
+        ax.set_ylim(0, top)
+        for v in (500, 1000):
+            ax.axhline(v, color=INK2, lw=0.7, ls=":")
+    for v, lab in ((500, "500 ppm"), (1000, "1,000 ppm")):
+        b.text(1.01, v, lab, transform=b.get_yaxis_transform(), fontsize=6.4, color=INK2, va="center", ha="left")
+    axes[0].set_ylabel("O in the 15–63 µm powder (ppm)")
+    fig.text(0.01, 0.005, "SIMULATION (scripts/recycle.py): film + in-flight + carried oxide. No lot's oxygen has been "
+             "measured. Dotted: reference levels.", fontsize=6.0, color=INK2, va="bottom")
+    fig.subplots_adjust(left=0.09, right=0.91, top=0.86, bottom=0.36, wspace=0.08)
+    fig.savefig(FIG / "fig8_oxygen_per_pass.png")
+    plt.close(fig)
+
 def main() -> None:
     fig_sem()
     fig_psd()
@@ -302,6 +392,8 @@ def main() -> None:
     fig_sieve()
     fig_yield()
     fig_rodfit()
+    fig_recycle_loop()
+    fig_oxygen_passes()
     for p in sorted(FIG.glob("*.png")):
         print(p.name, Image.open(p).size)
 
