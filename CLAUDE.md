@@ -476,9 +476,10 @@ Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-l
   byu-vcl's `onshape_ui.py` has the techniques that worked.
 - **Keep sessions short.** Do only what the request needs. Onshape's terms forbid automated
   access (§4(a)(ix)), so use the REST API whenever it can do the job.
-- **Only open Onshape in the tunnelled browser,** or Xometry (see the Xometry section). The
-  tunnel relays everything the browser loads, so any other site would reach the Pi's network
-  too.
+- **Only open Onshape, Xometry (see the Xometry section) and read-only vendor pages in the
+  tunnelled browser.** When a vendor or marketplace page (eBay, McMaster, a laser seller, Dell)
+  blocks the runner, read it through the rig rather than skipping it: no sign-in, cart,
+  checkout or form. The tunnel relays everything the browser loads, so open nothing else.
 - **Clean up every time:** sign out from Onshape's user menu (*Sign out*). The redirect
   lags by a few seconds: wait about 5 s before checking that `/documents` sends you to
   `/signin`, or check that `/api/v6/users/sessioninfo` returns 204. Then run `rig.sh stop`,
