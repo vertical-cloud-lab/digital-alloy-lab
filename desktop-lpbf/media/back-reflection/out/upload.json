@@ -1,0 +1,31 @@
+{
+ "video_id": "L8-5Vb9OiUE",
+ "url": "https://youtu.be/L8-5Vb9OiUE",
+ "channel": "BYU Vertical Cloud Lab",
+ "privacy": "unlisted",
+ "notify_subscribers": false,
+ "uploaded_utc": "2026-12-17T00:10Z",
+ "title": "Back reflection on a desktop LPBF printer: where the laser light comes back, and how we keep it out",
+ "description_file": "description.md",
+ "description_links_pinned_to": "b11e4bbf464d",
+ "duration_s": 562.833,
+ "mp4": {
+  "path": "out/back-reflection.mp4",
+  "bytes": 32580242,
+  "sha256": "bf6c37739d9a1deb6c33dc9bc792496a31e474fdb5d344fa7d608eb2ccee4056",
+  "video": "h264 1920x1080 30 fps",
+  "audio": "aac 192k 48 kHz",
+  "loudness_LUFS": -16.0
+ },
+ "captions": "captions.en.srt (174 cues; not uploaded: the run's token is upload-only)",
+ "chapters": [
+  "0:00 Why aluminum is the problem",
+  "1:23 Geometry is everything",
+  "2:40 The melt pool and the keyhole",
+  "4:01 The traps",
+  "5:34 Stray light",
+  "6:56 What we do about it",
+  "8:44 Checklist"
+ ],
+ "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/451#issuecomment-7787985574"
+}

@@ -6,14 +6,31 @@ do about it. It explains the design choices rather than listing results.
 
 Every number comes from issue 451's two studies in
 [`../../analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) (README §1–§10, `sim/`,
-`out/`). All of them are **simulated or estimated; none is measured**. Each slide's tag line says which, and names
-the README section. Where the first study and the full trace (§10) differ, the video uses §10. For example, the
+`out/`). Our own numbers are **simulated or estimated; none is measured**. A few are published values the studies
+cite (reflectances, coating damage thresholds, the O-rings' service limit). Each slide's tag line says which, and
+names the README section. Where the first study and the full trace (§10) differ, the video uses §10. For example, the
 tilted ladder plate puts up to 225 W into the core in §10.3, not the ~330 W the first study and
 `img/tilted_ladder_plate.png` show.
 
-**On YouTube:** VIDEO_LINK (unlisted). Chapters are in [`chapters.txt`](chapters.txt) and captions in
-[`captions.en.srt`](captions.en.srt). A plain run's YouTube token is upload-only, so the captions go up from a
-session with the channel's full token, or by hand in YouTube Studio.
+**On YouTube:** [youtu.be/L8-5Vb9OiUE](https://youtu.be/L8-5Vb9OiUE) (unlisted, 9:23, uploaded 2026-12-17; record
+in [`out/upload.json`](out/upload.json)). The cut itself is [`out/back-reflection.mp4`](out/back-reflection.mp4)
+(32.6 MB). Chapters are in [`chapters.txt`](chapters.txt) and captions in [`captions.en.srt`](captions.en.srt). A
+plain run's YouTube token is upload-only, so the captions go up from a session with the channel's full token, or by
+hand in YouTube Studio.
+
+0:00 Why aluminum is the problem · 1:23 Geometry is everything · 2:40 The melt pool and the keyhole · 4:01 The
+traps · 5:34 Stray light · 6:56 What we do about it · 8:44 Checklist
+
+**Checked before upload.** An independent pass checked every number on screen and in the narration against the
+README and `out/*.json`, and the draft was fixed before the upload:
+- 341 W is the simple model (R 0.90 × T 0.95), and 276 W the full trace through the window and slide.
+- The lens axis sits 30 mm toward the front, 13 mm clear of the plate's edge.
+- A light blast with a sheen bursts to about 10 W, not the machined plate's 22 W.
+- The "already done" scene separates what ftctl and the drawings do, what is procedure (ladder plates) and what is
+  planned (the V-coated slide), and names what is worst after each change.
+- The sign check marks the guide beam with the head level and then tilted.
+- The O-ring line gives the clamp ring's absorbed watts and the rubber's limit (the ring's temperature wasn't
+  computed), and the 44 °C box air is an upper bound.
 
 ## What is simulated and what is an estimate
 
@@ -21,8 +38,11 @@ session with the channel's full token, or by hand in YouTube Studio.
   core and cladding, onto the collimator housing and inside the head; the bed maps; the melt-pool, keyhole, ladder,
   head-tilt and pivot cases; the stray light on each part and the ghost intensities.
 - **Estimates** (labeled on screen): the surface models (machined, blasted, powder, sheen), the rippled pools, the
-  temperature rises, the 100 mm/s speed floor, the costs of the proposed parts, the collimator's Ø10 clear aperture,
-  and the reflectances taken from the literature (the model's inputs, not our measurements).
+  temperature rises, the box air's 44 °C (an upper bound), the 100 mm/s speed floor, the costs of the proposed
+  parts, the collimator's Ø10 clear aperture, and the melt pool's 88 % and the blasted plate's 70 % reflectance.
+- **Published** (cited in the study, labeled on screen): the polished, machined and powder reflectances (the
+  model's inputs), the mirror coatings' 10 MW/cm² CW test, the FKM O-rings' 204 °C service limit and the camera
+  filter's blocking band.
 - **Traced for this video:** the tilt scene's curves (`out/tilt_sweep.json`) come from the study's own
   `specular_case`, with the same call and seed as `run_returns.py`'s checks, on a 0.025° step. Its 0, 0.25, 0.5 and
   1° rows match the README's 341, 156, 15 and 0.001 W.
@@ -33,7 +53,8 @@ session with the channel's full token, or by hand in YouTube Studio.
 
 Python 3.12 with numpy, scipy, matplotlib, pyvista, kokoro-onnx, faster-whisper, soundfile and cadquery-ocp, plus
 ffmpeg and the Inter font. Scratch files (narration, slides, clips, the MP4) go to `$BRV_SCRATCH` (default
-`/tmp/brv`). Only the scripts and the small outputs below are committed.
+`/tmp/brv`). The scripts, the small outputs below, and the final cut (`out/back-reflection.mp4`, under the
+50 MB limit set for this video) are committed.
 
 | Step | Script | Writes |
 |---|---|---|
@@ -44,17 +65,27 @@ ffmpeg and the Inter font. Scratch files (narration, slides, clips, the MP4) go 
 | Tilt, melt-pool, keyhole, ladder and pivot animations, cued to the narration's words | [`anims.py`](anims.py) | MP4s in scratch, `out/tilt_sweep.json` |
 | CAD meshes from `fast-track/cad/out/ft-1.step` (OCP) | [`cad_meshes.py`](cad_meshes.py) | meshes in scratch |
 | 3D renders: the traced beam path in the FT-1 CAD, stray light on the box's parts | [`render3d.py`](render3d.py) | PNGs and MP4s in scratch |
-| The cut: lead-in, narration, tail per scene, −16 LUFS | [`compose.py`](compose.py) | the MP4, `out/timeline.json`, [`chapters.txt`](chapters.txt) |
+| The cut: lead-in, narration, tail per scene, −16 LUFS; a headline and tag burned onto the 3D clips | [`compose.py`](compose.py) | the MP4, `out/timeline.json`, [`chapters.txt`](chapters.txt) |
 | Captions from the written script, timed by the word times | [`captions.py`](captions.py) | [`captions.en.srt`](captions.en.srt) |
 | YouTube title and description, links pinned to the pushed commit | [`describe.py`](describe.py) | `description.md` |
 
 ```bash
 export BRV_SCRATCH=/tmp/brv
 python cad_meshes.py && python scenes.py && python narrate.py tts && python timing.py
-python slides.py && python anims.py && python render3d.py
+python slides.py && python anims.py && xvfb-run -a -s "-screen 0 1920x1080x24" python render3d.py all
 python compose.py && python captions.py && python describe.py
 ```
 
 The 3D renders follow the tracer's geometry where it and the CAD differ: the CAD's collimator lies flat, while the
-tracer's sits upright, 20 mm above the port (an estimate). Text uses US spelling, and narration spells names out for
-the voice ("F T one", "F T control"). The captions show the written form.
+tracer's sits upright, 20 mm above the port (an estimate). The renders show a see-through stand-in there. Other
+differences turned up while rendering. None was checked for its effect on the study's numbers:
+- The tracer's fold mirror is at x −167.6, the −x end of the CAD's mirror block; the CAD's own fold is probably
+  near x −132.
+- The tracer's input axis is at z 381.26, the CAD turret's at z 390.
+- `stray.json` parks the hopper at (−64, 76.5); the CAD has it on the recoater, at x 62–92.
+- In the CAD, the window stack (clamp ring, window, slide holder) is centered near y −6 and the tube near y −10.
+  Only the lens collar sits on the lens axis (y −30).
+- The CAD has no O-rings. The parts slide marks the window's seat.
+
+Text uses US spelling, and narration spells names out for the
+voice ("F T one", "F T control"). The captions show the written form.
