@@ -40,7 +40,7 @@ NAMES = {
     "P2-tank": "SDL / Velo3D half-ESPA propellant tank (Ti-6Al-4V)",
     "P3-fuelnozzle": "GE LEAP fuel nozzle tip (CoCr)",
     "P4-pylonbracket": "Arconic A350 XWB pylon bracket (Ti-6Al-4V)",
-    "P5-kickbracket": "F-22 cockpit kick-panel bracket (Ti-6Al-4V)",
+    "P5-kickbracket": "F-22 cockpit kick-panel bracket (titanium, replacing aluminum)",
     "P6-horn": "PolarCube 118.75 GHz feed horn (AlSi10Mg)",
 }
 GATES = {
@@ -300,7 +300,20 @@ def md_money(x):
     return money(x, tex=False)
 
 
-def readme_blocks(rows, summary):
+def short(text, n=48):
+    """A test name cut at a natural break or a word boundary, lowercased at the start for running text."""
+    for sep in (": ", "; ", " (", ", "):
+        i = text.find(sep)
+        if 0 < i <= n:
+            text = text[:i]
+            break
+    if len(text) > n:
+        text = text[:n].rsplit(" ", 1)[0] + "..."
+    return text[0].lower() + text[1:] if text[:2] != text[:2].upper() else text
+
+
+def readme_blocks(rows, summary, gates_by_part=None):
+    gates_by_part = gates_by_part or {}
     """Markdown blocks that README.md carries between <!-- BEGIN generated: key --> and <!-- END generated: key -->."""
     blocks = {}
     lines = ["| Part | Rows (BYU / BYU + outside / outside) | Calendar time, days: low / mid / high | Cost: low / mid / high | "
@@ -323,6 +336,17 @@ def readme_blocks(rows, summary):
                      f"{r['specimens_a_basis']} | {r['specimens_b_basis']} | {r['specimens_reduced']} | "
                      f"{WHO_LABEL[r['byu_or_outside']]} |")
         blocks[f"specimens {p}"] = "\n".join(t)
+        s = next(x for x in summary if x["part_id"] == p)
+        pr = sorted((r for r in rows if r["part_id"] == p), key=lambda r: -r["cost_mid_usd"])
+        top = "; ".join(f"{r['row_id']} {short(r['test'])} "
+                        f"({md_money(r['cost_mid_usd'])}, {r['cost_mid_usd'] / s['cost_mid']:.0%})" for r in pr[:3])
+        g = {x["gate"]: x for x in gates_by_part.get(p, [])}
+        gate_txt = ", ".join(f"{k} day {g[k]['day_mid']:,.0f}" for k in ("G1", "G2", "G3", "G4", "G5") if k in g)
+        blocks[f"drivers {p}"] = (
+            f"**Mid case: {s['days_mid']:,.0f} days and {md_money(s['cost_mid'])}** (low {s['days_low']:,.0f} days and "
+            f"{md_money(s['cost_low'])}; high {s['days_high']:,.0f} days and {md_money(s['cost_high'])}). "
+            f"Gates in the mid case: {gate_txt}. Largest costs: {top}.\n\n"
+            f"![Gantt chart of {p}](figures/gantt_{p}.png)")
     return blocks
 
 
@@ -400,7 +424,10 @@ def main():
             w.writerow({kk: (round(v) if isinstance(v, float) else v) for kk, v in s.items()})
     overview(summary)
     who_runs_it(rows, parts)
-    inject_readme(readme_blocks(rows, summary))
+    gates_by_part = {}
+    for g in gate_rows:
+        gates_by_part.setdefault(g["part_id"], []).append(g)
+    inject_readme(readme_blocks(rows, summary, gates_by_part))
     for s in summary:
         print(f"{s['part_id']:16s} {s['days_low']:5.0f}/{s['days_mid']:5.0f}/{s['days_high']:5.0f} d  "
               f"{money(s['cost_low'], False)}/{money(s['cost_mid'], False)}/{money(s['cost_high'], False)}  "

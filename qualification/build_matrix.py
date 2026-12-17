@@ -435,7 +435,7 @@ add(P, "P1-T07", "part", "test", "G4", 4, "Hot-fire qualification of two units, 
     method="estimate: low = one Test Stand 115 campaign covering both units ($71,174 for a partner's printed hardware, NASA MSFC SAA8-2339939, 2024); high = two campaigns at $250,000 (R-HOTFIRE upper end, for LOX/H2 and more starts); days = the agreement's install, prep, review, test and wrap-up milestones (8 weeks) up to 20 weeks from signing",
     days=(56, 140), where="outside", lab="NASA MSFC Test Stand 115 class (1,200-2,500 lbf rigs) or a commercial stand",
     deps="P1-T06; P1-M02; P1-M08; P1-M09", source="NASA-STD-5012; NASA-1.2K; NASA-2013-HOTFIRE; NASA-SAA-TS115; RATES",
-    notes="In 2013 two printed 1.2K units ran 11 mainstage tests. The engine-level campaign (6 engines to 2x life for a pump-fed engine) belongs to the engine program and is not counted here.")
+    notes="The printed PC020 injector (built 2012 in IN625) fired in MSFC test programs from June 2013 and passed 7,000 s of hot fire (AIAA-2018-4625). The engine-level campaign (6 engines to 2x life for a pump-fed engine) belongs to the engine program and is not counted here.")
 add(P, "P1-T08", "part", "inspection", "G4", 5, "Post-fire CT, flow re-check and sectioning of one unit",
     "NASA-STD-6030; NASA-STD-5012C", 2, "unit", route="qualification", cost=(5000, 20000),
     method="estimate: 2 CT scans (R-CT-P) + 2 cold-flow checks (R-COLDFLOW) + one cut-up (R-MET)", days=(15, 40),
