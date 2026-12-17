@@ -30,6 +30,10 @@ Torques. Each joint gets a class (CLASSES). A class's torque comes from one of t
     itself a judgment (EST_CAP: the preload chosen, not derived) is labeled estimate too.
 Cross-check: Fastenal's A2/A4-70 table (K = 0.16, 75 % of yield: M3 0.81, M4 1.90, M5 3.83, M6 6.52, M8 15.8,
 M12 54.6 N m, read 2026-12-17) sits 10-15 % above the screw-limited SHCS values here, which use 60 % of proof.
+
+Tools (TOOLS): four Wera torque screwdrivers and two click wrenches; a value goes to the first whose range reaches it.
+A nylon-insert nut's value is "above the nut's running torque", and its tool must reach the value plus the most a new
+nut may drag (DRAG_MAX, ISO 2320): class_tool().
 """
 from __future__ import annotations
 
