@@ -2,8 +2,9 @@
 
 1. **Stale outputs.** Copies `day0/`, `design/` and `safety/` to a temporary folder, reruns the generators there
    (power_budget.py, routes.py, circuits.py, lso_numbers.py, one_line.py) and compares every file with the committed
-   one. A difference means a model, a price or a table changed without a rerun. (out/one-line.png needs headless
-   Chrome, so it isn't rebuilt; see one_line.py.)
+   one. A difference means a model, a price or a table changed without a rerun. out/one-line.png needs headless
+   Chrome, so it isn't rebuilt: instead the SVG's sha256 must match the one `one_line.py --png` recorded when it
+   rendered the PNG (out/one-line.png.svg-sha256).
 2. **Numbers in prose.** Each figure typed by hand in the Facilities message, the README and the questions is found by
    a pattern and compared with the model, rounded the way the prose rounds it (prices with routes.py's `money`).
 
@@ -13,6 +14,7 @@ Writes nothing in the repo. Exit 0 if everything matches, 1 if not.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import re
 import shutil
@@ -59,6 +61,18 @@ def stale_outputs() -> list[str]:
                 elif old.read_bytes() != new.read_bytes():
                     problems.append(f"{old.relative_to(DED)}: out of date; rerun the generators")
     return problems
+
+
+def png_lags_svg() -> list[str]:
+    """out/one-line.png goes to Facilities; it must come from the SVG that is committed now."""
+    out = HERE / "out"
+    record = out / "one-line.png.svg-sha256"
+    fix = "rerun `python custom-ded/day0/one_line.py --png`"
+    if not record.exists():
+        return [f"out/one-line.png: no record of the SVG it was rendered from; {fix}"]
+    if record.read_text().split()[0] != hashlib.sha256((out / "one-line.svg").read_bytes()).hexdigest():
+        return [f"out/one-line.png: rendered from an older out/one-line.svg; {fix}"]
+    return []
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -181,7 +195,7 @@ def prose_checks():
 
 
 def main() -> int:
-    stale = stale_outputs()
+    stale = stale_outputs() + png_lags_svg()
     prose = prose_checks()
     bad = [p for p in prose if not p[4]]
     print("## Stale outputs\n")

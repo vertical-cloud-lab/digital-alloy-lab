@@ -2,11 +2,12 @@
 
 Draws what byu-vcl PR 441's inventory saw (and what sheet E1.0 draws but nobody has seen), and the circuits
 that circuits.py's plans I-IV and routes.py's routes would add for FT-1 (the desktop LPBF) and CuDED-1 (the
-copper DED). Standard library only: it writes out/one-line.svg. To look at it, or to refresh the PNG:
+copper DED). Standard library only: it writes out/one-line.svg. With --png it also renders out/one-line.png with
+headless Chrome or Chromium, the copy sent with the Facilities request, and records the SVG's sha256 in
+out/one-line.png.svg-sha256, so check_day0.py can tell when the PNG lags the SVG:
 
-    python custom-ded/day0/one_line.py
-    google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1480,1010 \\
-        --screenshot=custom-ded/day0/out/one-line.png custom-ded/day0/out/one-line.svg
+    python custom-ded/day0/one_line.py          # the SVG
+    python custom-ded/day0/one_line.py --png    # the SVG and the PNG (about 2 s)
 
 Colors follow the voltage system (blue 208Y/120 V, orange 480 V, aqua 400Y/231 V, in the dataviz skill's
 categorical order; validated with its validate_palette.js). Line style follows the status: solid exists (seen in
@@ -15,13 +16,17 @@ and circuits.md is the table view.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import shutil
+import subprocess
 import sys
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
+PNG_SOURCE = OUT / "one-line.png.svg-sha256"     # sha256 of the SVG the PNG was rendered from (sha256sum format)
 
 
 def _load(name, path):
@@ -277,11 +282,39 @@ def draw() -> str:
     return s.render()
 
 
+def svg_sha256() -> str:
+    return hashlib.sha256((OUT / "one-line.svg").read_bytes()).hexdigest()
+
+
+def render_png() -> None:
+    """out/one-line.png from out/one-line.svg in headless Chrome, and the SVG's sha256 beside it."""
+    chrome = next((c for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
+                   if shutil.which(c)), None)
+    if chrome is None:
+        sys.exit("--png needs google-chrome or chromium on the PATH")
+    png, svg = OUT / "one-line.png", OUT / "one-line.svg"
+    base = [chrome, "--headless", "--disable-gpu", "--hide-scrollbars", f"--window-size={W},{H}",
+            f"--screenshot={png}", svg.as_uri()]
+    before = png.stat().st_mtime_ns if png.exists() else None
+    # Chrome's sandbox fails on some Linux hosts (no unprivileged user namespaces, as on GitHub's runners); the page
+    # is this script's own SVG, so a second try without the sandbox is safe.
+    for extra in ([], ["--no-sandbox"]):
+        r = subprocess.run(base[:1] + extra + base[1:], capture_output=True, text=True, timeout=120)
+        if r.returncode == 0 and png.exists() and png.stat().st_mtime_ns != before:
+            break
+    else:
+        sys.exit(f"Chrome did not write {png}: {(r.stderr or r.stdout).strip()[-300:]}")
+    PNG_SOURCE.write_text(f"{svg_sha256()}  one-line.svg\n")
+    print(f"wrote {png} from that SVG ({PNG_SOURCE.name} records which)")
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     svg = draw()
     (OUT / "one-line.svg").write_text(svg, encoding="utf-8")
     print(f"wrote {OUT / 'one-line.svg'} ({len(svg):,} bytes)")
+    if "--png" in sys.argv[1:]:
+        render_png()
 
 
 if __name__ == "__main__":
