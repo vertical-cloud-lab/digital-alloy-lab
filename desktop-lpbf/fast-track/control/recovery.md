@@ -15,7 +15,7 @@ Nothing here has been done on the machine yet: the PC and the Pi aren't bought. 
 
 | Computer | What it runs | What it keeps |
 |---|---|---|
-| The PC (under the $35,000 cap, a refurbished Dell OptiPlex 7060, `budget-35k/` cut 12) | Windows (SCANLAB's RTC DLL is Windows-only; [issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549) is pricing an XY2-100 controller that would take Windows out), Python and `ftctl`, the scan card's driver, the Zaber and serial drivers, Teensy Loader | every build's log, state file and HDF5 (`ftctl`'s output folder) |
+| The PC (under the $35,000 cap, a refurbished Dell OptiPlex 7060, `budget-35k/` cut 12) | Windows (SCANLAB's RTC DLL is Windows-only; [issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549)'s Pico 2 XY2-100 controller, [PR 556](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556), would take Windows out), Python and `ftctl`, the scan card's driver, the Zaber and serial drivers, Teensy Loader | every build's log, state file and HDF5 (`ftctl`'s output folder) |
 | The Pi 5 I/O node (C2) | Raspberry Pi OS (64-bit), `python -m ftctl.hw.pinode` as a systemd service, MCC's `daqhats`, NUT if a UPS is fitted | nothing: the PC logs everything, so the node can be read-only |
 | The Teensy 4.1 (the screw piston's controller, `budget-35k` add A11) | [`firmware/steppiston/steppiston.ino`](firmware/steppiston/steppiston.ino) | nothing |
 
@@ -156,6 +156,11 @@ m.write_register(0x4000, 3, functioncode=6)
 m = minimalmodbus.Instrument("/dev/ttyUSB0", 3)       # check it answers at 3: its eight inputs
 print(m.read_bits(0, 8, functioncode=2))
 ```
+
+Every device on that bus must use one serial format. `ftctl` opens it at 9600 baud, 8 data bits, no parity and 1 stop
+bit, Modbus RTU (`SoloPid` and `DiModule` in `hw/pinode.py`). The module ships that way; set each SOLO's communication
+menu to match when it is commissioned, and check its manual for its own defaults (controllers of the SOLO's kind often
+ship set to Modbus ASCII, 7 data bits, even parity).
 
 Plug the SOLOs back in and start the Pi node without `--no-di`. With no module (under the cap), start it with
 `--no-di --no-sht45`: WATER_OK and LID_CLOSED are then on GPIO 2 and 3, as before issue 490.
