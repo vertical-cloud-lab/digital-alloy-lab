@@ -16,7 +16,7 @@ YouTube's captions.insert asks for youtube.force-ssl, so the captions step is ex
 the refusal is recorded, and the captions can be attached later with the full-control token (CLAUDE.md, "YouTube
 uploads"), which only the YouTube-admin workflow has:
 
-    python custom-ded/media/status-video/publish.py captions cHQ6MMo9KQU --full
+    python custom-ded/media/status-video/publish.py captions R2FNKfitGIg --full
 
 or by hand in YouTube Studio (Subtitles, then upload captions.en.srt). thumbnails.set accepts youtube.upload. Nothing here prints a token.
 """

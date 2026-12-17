@@ -11,11 +11,12 @@ timestamped comments and become the next pings.
 **It reflects the study as merged in PR 471** (`main` at `920f77c4`). The CAD and Pareto children started after
 PR 471 are changing the design in parallel; none of their work is in this cut.
 
-**On YouTube:** https://www.youtube.com/watch?v=cHQ6MMo9KQU (unlisted, a preliminary cut, subscribers not
-notified; uploaded 2026-12-17). The questions start at [6:31](https://www.youtube.com/watch?v=cHQ6MMo9KQU&t=391s);
-[`questions.md`](questions.md) links each one. The captions ([`captions.en.srt`](captions.en.srt)) are not attached
-on YouTube yet: the upload token lacks the captions scope (`out/youtube.json`), so they need the full-control token
-or YouTube Studio.
+**On YouTube:** https://www.youtube.com/watch?v=R2FNKfitGIg (v2, 7:59; unlisted, a preliminary cut, subscribers
+not notified; uploaded 2026-12-17). The questions start at [6:41](https://www.youtube.com/watch?v=R2FNKfitGIg&t=401s);
+[`questions.md`](questions.md) links each one. The same cut is committed here as
+[`cuded-status-v2.mp4`](cuded-status-v2.mp4) (32 MB). The captions ([`captions.en.srt`](captions.en.srt)) are not
+attached on YouTube yet: the upload token lacks the captions scope (`out/youtube.json`), so they need the
+full-control token or YouTube Studio. v1 is superseded; see [Versions](#versions-and-errata-for-v1).
 
 ## How the numbers are checked
 
@@ -57,9 +58,10 @@ numbers, as committed.
 | [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness; a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up; and frames that show each scene's own slide, with the animation at the right moment in the clip scenes. Result: `out/cut_check.json` |
 | [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail |
 | [`captions.en.srt`](captions.en.srt), [`chapters.txt`](chapters.txt), [`description.md`](description.md) | the captions, chapters and description as uploaded |
-| `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload) |
+| [`cuded-status-v2.mp4`](cuded-status-v2.mp4) | the cut as uploaded (v2), 1920 x 1080, 30 fps, 7:59, -16 LUFS |
+| `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload; v1's is `youtube_v1.json`), `check_all.md` (`custom-ded/check_all.py` on this branch) |
 
-The video, the narration audio and the slides stay out of git: they are written to `/tmp/cuv/`.
+The uploaded cut is committed as `cuded-status-v2.mp4` (32 MB, under the 50 MB limit; its sha256 is in `out/youtube.json`). The narration audio, the slides and working copies of the video stay out of git: they are written to `/tmp/cuv/`.
 
 ## Rebuild
 
@@ -109,8 +111,9 @@ As in the desktop LPBF's $35,000 video (`desktop-lpbf/media/35k-options/` on PR 
 ## Versions, and errata for v1
 
 v1 (https://www.youtube.com/watch?v=cHQ6MMo9KQU, 7:54, uploaded 2026-12-17 05:22 UTC, unlisted) is superseded by
-v2. The upload token can't delete or edit a video, so v1 stays up, unlisted; its record is
-[`out/youtube_v1.json`](out/youtube_v1.json). Before v1 went up, an independent read-only review found eight places
+v2 (https://www.youtube.com/watch?v=R2FNKfitGIg, 7:59, uploaded 2026-12-17 06:19 UTC, unlisted). The upload token
+can't delete or edit a video, so v1 stays up, unlisted; its record is [`out/youtube_v1.json`](out/youtube_v1.json),
+and v2's description links back to it with a one-line note on what changed. Before v1 went up, an independent read-only review found eight places
 where the first draft said more or less than the study, all fixed. After the upload, a second independent review
 found no wrong numbers in v1, but the places below where it left out what the study says. Each was checked against
 the study at `920f77c4` and is fixed in v2. Times are v1's.
@@ -128,6 +131,12 @@ the study at `920f77c4` and is fixed in v2. Times are v1's.
 | 6:00 | a funded ONR YIP "would argue for starting the DED in parallel" | "in parallel with the LPBF if a third student is funded" | `compare/README.md`, section 5 |
 | 6:49 | Q3 asked the PIs to choose the panel or a new circuit | decision 2 suggests asking Facilities for both in one request (ping 1) first; v2 asks which to fund once both are priced | `decisions.md` |
 | 7:33 | Q7: "Which of the six DED subsystems would you take on?", the six not named | the six CAD children: laser and fiber, head, feeders and gas, motion, enclosure, lower bay | `pings/README.md` |
+
+A third, focused check read only the v2 changes before upload. It found no wrong numbers and asked for one
+caption change: the twin slide had said "A DED pad counts as much as an LPBF coupon", which reads as a claim; it now
+uses the study's own words, "It counts a DED pad and an LPBF coupon the same, though they answer different
+questions." Its smaller notes (the safety line's "mirror image off polished copper", Q3's interlock wording on the
+card, the CAD children's link in the description) also went in.
 
 v2 also speaks "eight hundred and ten" (the voice paused inside "eight hundred ten" at the new speed, and the round
 trip heard "800, 10"), and merges a caption shorter than 0.8 s into the next one.
