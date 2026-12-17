@@ -20,6 +20,7 @@ LSO or EHS. Every number has a source link, comes from the model in this folder,
 | `out/robot_poses.json` | UR12e joint angles and link transforms along a raster and a 10-layer wall |
 | `out/cuded1.step` | Assembly STEP, solids only (2.4 MB) |
 | `out/render-*.png` | Four stills: machine, head close-up, lower bay and fiber, robot variant |
+| `out/variant-rack/` | The rack variant (section 8): STLs, `parts.json`, STEP, `render-rack.png`, `checks.md` |
 
 ## Answer first
 
@@ -218,6 +219,45 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
   checked.
 - Glove reach of ~600 mm is an estimate, not an anthropometric study.
 
+## 8. Variant "rack": the laser in a 19-inch rack, 1,992 mm tall
+
+`model.py --variant rack` builds it and `checks.py --variant rack` checks it, writing everything to
+[`out/variant-rack/`](out/variant-rack/checks.md). The baseline above is unchanged: same code path, same exports.
+
+- **What moved.** Four things go into a 19-inch floor cabinet, 600 W x 1000 D x 24U (24 x 44.45 = 1,067 mm of rails,
+  about 1,200 mm tall outside; size and mass are estimates). They are the laser (the Raycus box, 4U), the electrical
+  cabinet's contents (as 8U of rack-mount controls, estimate), the buck-boost transformer and the spare fiber coil.
+  The cabinet stands 140 mm to the left of the frame, its front facing away from the machine, with the laser's front
+  panel toward the machine. What is left in the lower bay is the cooling skid, heat exchanger, drip tray and HEPA
+  housing; the skid is the tallest (top at Z 550). So the lower bay is 150 mm shorter (top rail at Z 650). Everything
+  above it (chamber, motion, head, feeders, enclosure, hood) is the baseline's geometry, 150 mm lower. The exhaust
+  hose's run across the right gap drops with it.
+- **Height 1,992 mm** (target 2,000; baseline 2,142). **Footprint with the rack 2,460 x 871 mm** (the machine alone
+  is still 1,320 x 871). The chamber stays 0.383 m3 and the travel 300 x 300 x 200 mm. **Mass about 687 kg**
+  (estimate), including 79 kg of rack and shelves (estimate).
+- **Clashes: 0 in every build state** (1-7; 331 pairs, 116 designed contacts). The motion results match the
+  baseline:
+  - head over Z: at least 5 mm;
+  - bed over XY: at least 15 mm;
+  - the 40 mm wall is cleared from Z = 30 mm;
+  - door swing: at least 1 mm.
+- **Fiber bend: 200 mm minimum**, which meets the 200 mm estimated for the armored fiber. The fiber leaves the laser
+  heading toward the machine at Z 700 and bends up at 200 mm into the frame's left gap. There it joins the baseline's
+  rolling U-loop (232 mm). The route is 1.95 m, so the 10 m fiber that comes with the laser is long enough, with
+  8.1 m coiled on a rack shelf.
+- **BOM additions (estimates; no prices were read):**
+  - the 24U 600 x 1000 cabinet with three fixed shelves, a brush panel and a power strip, about $1,000-1,500;
+  - rack-mount cases for the controls, about $300;
+  - about 3 m each of laser water hose and power and signal cable between the rack and the machine, about $150.
+
+  No longer fiber is needed. The laser shelf and the electrical cabinet (design P12) leave the lower bay.
+- **Trade-offs.**
+  - The laser's front panel (key switch, emergency stop) faces the machine across the 140 mm gap. It needs remote
+    wiring through its DB25 port (estimate).
+  - The frame is still 850 mm deep, so it still fails the 0.8 m module rule. The rack (600 mm wide) passes.
+  - The glove ports, stand-off and robot results are the baseline's: the parts above the lower bay moved as one
+    rigid body.
+
 ## 7. How to re-run
 
 ```bash
@@ -227,6 +267,9 @@ $PY custom-ded/cad/checks.py    # 2 min 9 s, 0.79 GB peak: out/checks.json, out/
 $PY custom-ded/cad/checks.py robot fit    # one or more checks again, merged into checks.json
 $PY custom-ded/cad/fidelity.py  # < 1 s: FIDELITY.md
 xvfb-run -a $PY custom-ded/cad/render.py   # 6 s: out/render-*.png
+$PY custom-ded/cad/model.py --variant rack     # 2 s: the rack variant, out/variant-rack/
+$PY custom-ded/cad/checks.py --variant rack    # 38 s, 0.78 GB peak: out/variant-rack/checks.md
+xvfb-run -a $PY custom-ded/cad/render.py --variant rack   # out/variant-rack/render-rack.png
 ```
 
 Times are on the shared 4-core GitHub runner, 2026-12-16, with `ulimit -v 3500000`.

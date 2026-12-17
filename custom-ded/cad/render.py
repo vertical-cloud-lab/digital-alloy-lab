@@ -3,18 +3,21 @@
 Reads only the export, the way a video renderer would, so it also tests the export format.
 
 Run:  xvfb-run -a python custom-ded/cad/render.py      # writes out/render-*.png (< 400 KB each, ~20 s)
+      xvfb-run -a python custom-ded/cad/render.py --variant rack   # out/variant-rack/render-rack.png
 """
 from __future__ import annotations
 
 import json
 import pathlib
+import sys
 
 import numpy as np
 import pyvista as pv
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE / "out"
+VARIANT = sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv else None
+OUT = HERE / "out" / "variant-rack" if VARIANT == "rack" else HERE / "out"
 META = json.loads((OUT / "parts.json").read_text())
 
 GHOST = ("Chamber left wall", "Chamber right wall", "Chamber back wall", "Chamber front plate", "Front door",
@@ -103,7 +106,19 @@ def robot():
     return save(pl, "robot", (1400, 1050))
 
 
+def rack():
+    """Rack variant: machine and laser rack from the front left, enclosure and rack skins ghosted."""
+    items = load(lambda p: p["state"] <= 7)
+    pl = pv.Plotter(off_screen=True, window_size=(1400, 1050))
+    pl.set_background("white")
+    add(pl, items, ghost=GHOST + ("19-inch rack cabinet",), ghost_opacity=0.2)
+    pl.camera_position = [(-2600, -3600, 2500), (100, 430, 950), (0, 0, 1)]
+    pl.camera.view_angle = 33
+    pl.enable_anti_aliasing("ssaa")
+    return save(pl, "rack", (1400, 1050))
+
+
 if __name__ == "__main__":
-    for f in (machine, head, lower_bay, robot):
+    for f in ((rack,) if VARIANT == "rack" else (machine, head, lower_bay, robot)):
         path, size = f()
         print(path.name, size)

@@ -1,0 +1,1744 @@
+{
+ "utc": "2026-12-17 01:02",
+ "clash": {
+  "pairs_intersected": 331,
+  "summary": [
+   {
+    "state": 1,
+    "parts": 5,
+    "clashes": 0,
+    "contacts": 6
+   },
+   {
+    "state": 2,
+    "parts": 12,
+    "clashes": 0,
+    "contacts": 15
+   },
+   {
+    "state": 3,
+    "parts": 22,
+    "clashes": 0,
+    "contacts": 28
+   },
+   {
+    "state": 4,
+    "parts": 39,
+    "clashes": 0,
+    "contacts": 50
+   },
+   {
+    "state": 5,
+    "parts": 51,
+    "clashes": 0,
+    "contacts": 67
+   },
+   {
+    "state": 6,
+    "parts": 66,
+    "clashes": 0,
+    "contacts": 82
+   },
+   {
+    "state": 7,
+    "parts": 83,
+    "clashes": 0,
+    "contacts": 116
+   },
+   {
+    "state": 8,
+    "parts": 0,
+    "clashes": 0,
+    "contacts": 0
+   }
+  ],
+  "by_state": {
+   "1": {
+    "parts": 5,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "Leveling feet (4)",
+      "b": "Frame posts (4)",
+      "volume_mm3": 0.0,
+      "state": 1,
+      "why": "foot under the post"
+     },
+     {
+      "a": "Frame posts (4)",
+      "b": "Frame rails",
+      "volume_mm3": 0.0,
+      "state": 1,
+      "why": "welded frame"
+     },
+     {
+      "a": "Frame posts (4)",
+      "b": "Chamber floor plate (10 mm steel)",
+      "volume_mm3": 0.0,
+      "state": 1,
+      "why": "plate notched around the post"
+     },
+     {
+      "a": "Frame posts (4)",
+      "b": "Chamber roof plate (6 mm steel)",
+      "volume_mm3": 0.0,
+      "state": 1,
+      "why": "plate notched around the post"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Chamber floor plate (10 mm steel)",
+      "volume_mm3": 0.0,
+      "state": 1,
+      "why": "plate on its rails"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Chamber roof plate (6 mm steel)",
+      "volume_mm3": 0.0,
+      "state": 1,
+      "why": "plate on its rails"
+     }
+    ],
+    "touching": 1
+   },
+   "2": {
+    "parts": 12,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "XY base plate",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "bolted to the floor"
+     },
+     {
+      "a": "XY base plate",
+      "b": "Y ballscrew module (300 mm stroke)",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "bolted"
+     },
+     {
+      "a": "Y ballscrew module (300 mm stroke)",
+      "b": "Y carriage plate",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "carriage on its module"
+     },
+     {
+      "a": "Y ballscrew module (300 mm stroke)",
+      "b": "Y bellows covers",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "cover on the screw"
+     },
+     {
+      "a": "Y carriage plate",
+      "b": "X ballscrew module (300 mm stroke)",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "upper module on the lower carriage"
+     },
+     {
+      "a": "Y carriage plate",
+      "b": "Y bellows covers",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "cover ends at the carriage"
+     },
+     {
+      "a": "X ballscrew module (300 mm stroke)",
+      "b": "X carriage / table top 250 x 250",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "carriage on its module"
+     },
+     {
+      "a": "X ballscrew module (300 mm stroke)",
+      "b": "X bellows covers",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "cover on the screw"
+     },
+     {
+      "a": "X carriage / table top 250 x 250",
+      "b": "X bellows covers",
+      "volume_mm3": 0.0,
+      "state": 2,
+      "why": "cover ends at the carriage"
+     }
+    ],
+    "touching": 14
+   },
+   "3": {
+    "parts": 22,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "X carriage / table top 250 x 250",
+      "b": "Calcium-silicate insulation board",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "insulation on the table"
+     },
+     {
+      "a": "X carriage / table top 250 x 250",
+      "b": "Ceramic standoffs (4)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "standoff on the table"
+     },
+     {
+      "a": "X carriage / table top 250 x 250",
+      "b": "Power-meter bracket",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "bracket bolted to the table's front face"
+     },
+     {
+      "a": "Calcium-silicate insulation board",
+      "b": "Ceramic standoffs (4)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "standoffs in their holes"
+     },
+     {
+      "a": "Calcium-silicate insulation board",
+      "b": "Heater plate 200 x 200 x 25 (steel)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "plate on the board"
+     },
+     {
+      "a": "Ceramic standoffs (4)",
+      "b": "Heater plate 200 x 200 x 25 (steel)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "heater plate on the standoffs"
+     },
+     {
+      "a": "Heater plate 200 x 200 x 25 (steel)",
+      "b": "Cartridge heaters 6 x 250 W (12.7 x 150)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "heaters in their bores"
+     },
+     {
+      "a": "Heater plate 200 x 200 x 25 (steel)",
+      "b": "Substrate 150 x 150 x 12",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "substrate on the heater"
+     },
+     {
+      "a": "Heater plate 200 x 200 x 25 (steel)",
+      "b": "Low toe clamps (4)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "clamp heel on the heater plate"
+     },
+     {
+      "a": "Heater plate 200 x 200 x 25 (steel)",
+      "b": "Type-K thermocouple",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "probe in its hole"
+     },
+     {
+      "a": "Substrate 150 x 150 x 12",
+      "b": "Low toe clamps (4)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "clamp toe on the substrate edge"
+     },
+     {
+      "a": "Substrate 150 x 150 x 12",
+      "b": "Test wall 60 x 10 x 40 (the build)",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "the build on its substrate"
+     },
+     {
+      "a": "Power-meter head (water-cooled, 1-1.5 kW)",
+      "b": "Power-meter bracket",
+      "volume_mm3": 0.0,
+      "state": 3,
+      "why": "head on its bracket"
+     }
+    ],
+    "touching": 26
+   },
+   "4": {
+    "parts": 39,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Z ballscrew module (200 mm stroke)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "module stands on the roof"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Z column plate (10 mm steel)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "column welded to the roof"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Z column gussets (2)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "gussets welded"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Bellows seat collar (sunk 80 mm)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "collar welded into the roof"
+     },
+     {
+      "a": "Water-cooled 4-jet nozzle",
+      "b": "Protective window cartridge",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "stacked head modules"
+     },
+     {
+      "a": "Water-cooled 4-jet nozzle",
+      "b": "Powder inlet barbs (4)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "barbs screwed into the head"
+     },
+     {
+      "a": "Protective window cartridge",
+      "b": "Focusing module (f 200-300)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "stacked head modules"
+     },
+     {
+      "a": "Focusing module (f 200-300)",
+      "b": "Collimator (f 100)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "stacked head modules"
+     },
+     {
+      "a": "Collimator (f 100)",
+      "b": "QBH receiver",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "stacked head modules"
+     },
+     {
+      "a": "Collimator (f 100)",
+      "b": "Bellows top flange / head clamp plate",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "plate clamps the head"
+     },
+     {
+      "a": "Collimator (f 100)",
+      "b": "Head clamp block",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "block clamps the head"
+     },
+     {
+      "a": "QBH receiver",
+      "b": "QBH connector on the fiber",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "connector in its receiver"
+     },
+     {
+      "a": "QBH receiver",
+      "b": "Head clamp block",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "block around the receiver"
+     },
+     {
+      "a": "Bellows top flange / head clamp plate",
+      "b": "Head clamp block",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "block bolted on the plate"
+     },
+     {
+      "a": "Bellows top flange / head clamp plate",
+      "b": "Fabric bellows (ID 220 / OD 300)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "bellows on the clamp plate"
+     },
+     {
+      "a": "Head clamp block",
+      "b": "Z arm (25 mm aluminum)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "arm bolted to the block"
+     },
+     {
+      "a": "Z arm (25 mm aluminum)",
+      "b": "Z carriage plate",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "arm bolted to the carriage"
+     },
+     {
+      "a": "Z carriage plate",
+      "b": "Z ballscrew module (200 mm stroke)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "carriage on its module"
+     },
+     {
+      "a": "Z ballscrew module (200 mm stroke)",
+      "b": "Z column plate (10 mm steel)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "module bolted to the column"
+     },
+     {
+      "a": "Z column plate (10 mm steel)",
+      "b": "Z column gussets (2)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "gussets welded"
+     },
+     {
+      "a": "Bellows seat collar (sunk 80 mm)",
+      "b": "Bellows lower flange",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "flange bolted to the collar's seat"
+     },
+     {
+      "a": "Bellows lower flange",
+      "b": "Fabric bellows (ID 220 / OD 300)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "bellows on its flange"
+     }
+    ],
+    "touching": 44
+   },
+   "5": {
+    "parts": 51,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "Frame posts (4)",
+      "b": "Feeder shelf (side bracket)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "shelf bolted to the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Feeder shelf (side bracket)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "shelf bolted to the frame"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Feeder shelf (side bracket)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "shelf bracket at the plate edge"
+     },
+     {
+      "a": "Powder inlet barbs (4)",
+      "b": "Powder hoses, ring to jets (4)",
+      "volume_mm3": 995.35,
+      "state": 5,
+      "why": "hose on its barb"
+     },
+     {
+      "a": "Powder hose, plate gland to ring",
+      "b": "Bellows top flange / head clamp plate",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose through the plate's gland hole"
+     },
+     {
+      "a": "Powder hose, plate gland to ring",
+      "b": "Plate gland (powder)",
+      "volume_mm3": 1518.6,
+      "state": 5,
+      "why": "hose through its gland"
+     },
+     {
+      "a": "Powder hose, plate gland to ring",
+      "b": "Plate gland elbow (powder)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose through its gland"
+     },
+     {
+      "a": "Bellows top flange / head clamp plate",
+      "b": "Plate gland (powder)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "gland in the plate"
+     },
+     {
+      "a": "Plate gland (powder)",
+      "b": "Plate gland elbow (powder)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "elbow on the gland"
+     },
+     {
+      "a": "Plate gland elbow (powder)",
+      "b": "Main powder hose (mixer to head)",
+      "volume_mm3": 0.02,
+      "state": 5,
+      "why": "hose on the gland's elbow"
+     },
+     {
+      "a": "Feeder shelf (side bracket)",
+      "b": "Powder feeder 1 (disc, Ar carrier)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "feeder on the shelf"
+     },
+     {
+      "a": "Feeder shelf (side bracket)",
+      "b": "Powder feeder 2 (disc, Ar carrier)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "feeder on the shelf"
+     },
+     {
+      "a": "Powder feeder 1 (disc, Ar carrier)",
+      "b": "Feeder 1 outlet hose",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose on the feeder outlet"
+     },
+     {
+      "a": "Feeder 1 outlet hose",
+      "b": "Y mixer",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose on the mixer inlet"
+     },
+     {
+      "a": "Powder feeder 2 (disc, Ar carrier)",
+      "b": "Feeder 2 outlet hose",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose on the feeder outlet"
+     },
+     {
+      "a": "Feeder 2 outlet hose",
+      "b": "Y mixer",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose on the mixer inlet"
+     },
+     {
+      "a": "Y mixer",
+      "b": "Main powder hose (mixer to head)",
+      "volume_mm3": 0.02,
+      "state": 5,
+      "why": "hose on the mixer outlet"
+     }
+    ],
+    "touching": 26
+   },
+   "6": {
+    "parts": 66,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "Frame posts (4)",
+      "b": "O2 analyzer (outside right side)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "analyzer on the frame side"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Drip tray",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "tray on the floor rails"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "skid footprint on the rails"
+     },
+     {
+      "a": "Frame rails",
+      "b": "HEPA exhaust housing",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "housing on the floor rails"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Gas panel (outside right side)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "panel bolted to the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "O2 analyzer (outside right side)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "analyzer on the frame side"
+     },
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "Exhaust hose 3/4 in. to HEPA",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "hose through its grommet"
+     },
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "Process fiber (armored, laser to QBH)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "fiber through its grommet"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Process fiber (armored, laser to QBH)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "fiber through its grommet"
+     },
+     {
+      "a": "QBH connector on the fiber",
+      "b": "Process fiber (armored, laser to QBH)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "fiber in its connector"
+     },
+     {
+      "a": "Drip tray",
+      "b": "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "skid in its tray"
+     },
+     {
+      "a": "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
+      "b": "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)",
+      "volume_mm3": 2537250.0,
+      "state": 6,
+      "why": "HX inside the skid"
+     },
+     {
+      "a": "HEPA exhaust housing",
+      "b": "Exhaust hose 3/4 in. to HEPA",
+      "volume_mm3": 5308.39,
+      "state": 6,
+      "why": "hose into the housing's inlet"
+     },
+     {
+      "a": "Exhaust elbow at the port",
+      "b": "Exhaust hose 3/4 in. to HEPA",
+      "volume_mm3": 1106.9,
+      "state": 6,
+      "why": "hose on the elbow"
+     },
+     {
+      "a": "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)",
+      "b": "Process fiber (armored, laser to QBH)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "fiber leaves the laser's front panel"
+     }
+    ],
+    "touching": 52
+   },
+   "7": {
+    "parts": 83,
+    "clashes": [],
+    "contacts": [
+     {
+      "a": "Frame posts (4)",
+      "b": "Hood over Z tower and fiber loop (1.5 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hood beside the post"
+     },
+     {
+      "a": "Frame posts (4)",
+      "b": "Lower-bay side and back skins",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "skins on the frame"
+     },
+     {
+      "a": "Frame posts (4)",
+      "b": "Lower-bay front doors (2)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "doors on the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Hood over Z tower and fiber loop (1.5 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hood skirt at the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Lower-bay side and back skins",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "skins on the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Lower-bay front doors (2)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "doors on the frame"
+     },
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "Chamber left wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "wall on the floor (gasketed)"
+     },
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "Chamber right wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "wall on the floor (gasketed)"
+     },
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "Chamber back wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "wall on the floor (gasketed)"
+     },
+     {
+      "a": "Chamber floor plate (10 mm steel)",
+      "b": "Chamber front plate with door opening",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "wall on the floor (gasketed)"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Chamber left wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "roof on the wall (gasketed)"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Chamber right wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "roof on the wall (gasketed)"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Chamber back wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "roof on the wall (gasketed)"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Chamber front plate with door opening",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "roof on the wall (gasketed)"
+     },
+     {
+      "a": "Chamber roof plate (6 mm steel)",
+      "b": "Hood over Z tower and fiber loop (1.5 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hood on the roof"
+     },
+     {
+      "a": "Z column plate (10 mm steel)",
+      "b": "Hood over Z tower and fiber loop (1.5 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hood fixed to the column"
+     },
+     {
+      "a": "Main powder hose (mixer to head)",
+      "b": "Hood over Z tower and fiber loop (1.5 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hose passes the hood's brush slot"
+     },
+     {
+      "a": "Gas panel (outside right side)",
+      "b": "Lower-bay side and back skins",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "panel bolted on the side skin"
+     },
+     {
+      "a": "Exhaust elbow at the port",
+      "b": "Chamber right wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "elbow on the port"
+     },
+     {
+      "a": "Exhaust elbow at the port",
+      "b": "Exhaust port 1 in. (right wall, high)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "elbow on the port"
+     },
+     {
+      "a": "Chamber left wall (3 mm)",
+      "b": "Chamber back wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "corner seam"
+     },
+     {
+      "a": "Chamber left wall (3 mm)",
+      "b": "Chamber front plate with door opening",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "corner seam"
+     },
+     {
+      "a": "Chamber right wall (3 mm)",
+      "b": "Chamber back wall (3 mm)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "corner seam"
+     },
+     {
+      "a": "Chamber right wall (3 mm)",
+      "b": "Chamber front plate with door opening",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "corner seam"
+     },
+     {
+      "a": "Chamber right wall (3 mm)",
+      "b": "Exhaust port 1 in. (right wall, high)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "port through the wall"
+     },
+     {
+      "a": "Chamber back wall (3 mm)",
+      "b": "Ar diffuser plenums (2)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "plenum on the back wall"
+     },
+     {
+      "a": "Chamber back wall (3 mm)",
+      "b": "O2 sample port",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "port through the wall"
+     },
+     {
+      "a": "Chamber front plate with door opening",
+      "b": "Door hinges (2)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hinge leaf on the front plate"
+     },
+     {
+      "a": "Chamber front plate with door opening",
+      "b": "Door interlock switches (2, Omron D4NS class)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "switches on the front plate"
+     },
+     {
+      "a": "Front door (3 mm skin, 25 x 25 frame)",
+      "b": "Laser-safety window frame",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "frame bolted on the door"
+     },
+     {
+      "a": "Front door (3 mm skin, 25 x 25 frame)",
+      "b": "Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "window in the door"
+     },
+     {
+      "a": "Front door (3 mm skin, 25 x 25 frame)",
+      "b": "Glove ports 8 in. (2)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "ports through the door"
+     },
+     {
+      "a": "Front door (3 mm skin, 25 x 25 frame)",
+      "b": "Door hinges (2)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "hinge leaf on the door"
+     },
+     {
+      "a": "Hood over Z tower and fiber loop (1.5 mm)",
+      "b": "Process fiber (armored, laser to QBH)",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "fiber enters the hood through its notch"
+     }
+    ],
+    "touching": 52
+   },
+   "8": {
+    "parts": 0,
+    "clashes": [],
+    "contacts": [],
+    "touching": 0
+   }
+  },
+  "mesh_second_opinion_overrides": 0,
+  "seconds": 3.1
+ },
+ "motion": {
+  "head_vs_static": [
+   {
+    "moving": "Bellows top flange / head clamp plate",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 5.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Bellows top flange / head clamp plate",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 8.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Fabric bellows (ID 220 / OD 300)",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 10.0,
+    "at_z": 180
+   },
+   {
+    "moving": "Process fiber (armored, laser to QBH)",
+    "static": "Frame rails",
+    "min_mm": 10.2,
+    "at_z": 0
+   },
+   {
+    "moving": "Process fiber (armored, laser to QBH)",
+    "static": "Chamber left wall (3 mm)",
+    "min_mm": 10.2,
+    "at_z": 0
+   },
+   {
+    "moving": "Fabric bellows (ID 220 / OD 300)",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 13.0,
+    "at_z": 10
+   },
+   {
+    "moving": "Z arm (25 mm aluminum)",
+    "static": "Z ballscrew module (200 mm stroke)",
+    "min_mm": 15.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Powder hose, plate gland to ring",
+    "static": "Bellows lower flange",
+    "min_mm": 20.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Z carriage plate",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 20.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Powder distributor ring",
+    "static": "Bellows lower flange",
+    "min_mm": 22.6,
+    "at_z": 110
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 24.9,
+    "at_z": 0
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 25.1,
+    "at_z": 0
+   },
+   {
+    "moving": "Powder hoses, ring to jets (4)",
+    "static": "Bellows lower flange",
+    "min_mm": 26.9,
+    "at_z": 110
+   },
+   {
+    "moving": "Z arm (25 mm aluminum)",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 30.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Z arm (25 mm aluminum)",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 30.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Z carriage plate",
+    "static": "Z column gussets (2)",
+    "min_mm": 30.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Process fiber (armored, laser to QBH)",
+    "static": "19-inch rack cabinet 600 W x 1000 D x 24U (estimate)",
+    "min_mm": 34.0,
+    "at_z": 0
+   },
+   {
+    "moving": "Powder hose, plate gland to ring",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 34.9,
+    "at_z": 40
+   },
+   {
+    "moving": "Powder distributor ring",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 37.5,
+    "at_z": 100
+   },
+   {
+    "moving": "Powder hoses, ring to jets (4)",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 41.8,
+    "at_z": 100
+   },
+   {
+    "moving": "Powder inlet barbs (4)",
+    "static": "Bellows lower flange",
+    "min_mm": 42.5,
+    "at_z": 150
+   },
+   {
+    "moving": "Z arm (25 mm aluminum)",
+    "static": "Z column gussets (2)",
+    "min_mm": 42.7,
+    "at_z": 0
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Frame rails",
+    "min_mm": 43.1,
+    "at_z": 200
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Feeder 1 outlet hose",
+    "min_mm": 43.1,
+    "at_z": 0
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Feeder 2 outlet hose",
+    "min_mm": 43.1,
+    "at_z": 0
+   }
+  ],
+  "head_vs_static_contacts": [],
+  "bed_vs_static": [
+   {
+    "moving": "X ballscrew module (300 mm stroke)",
+    "static": "Y ballscrew module (300 mm stroke)",
+    "min_mm": 15.0,
+    "at_xy": [
+     0,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Glove ports 8 in. (2)",
+    "min_mm": 28.0,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Glove ports 8 in. (2)",
+    "min_mm": 28.0,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Chamber front plate with door opening",
+    "min_mm": 35.4,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Front door (3 mm skin, 25 x 25 frame)",
+    "min_mm": 37.9,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Front door (3 mm skin, 25 x 25 frame)",
+    "min_mm": 53.0,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Chamber front plate with door opening",
+    "min_mm": 56.3,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Door hinges (2)",
+    "min_mm": 57.3,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Door hinges (2)",
+    "min_mm": 76.9,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "X ballscrew module (300 mm stroke)",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 85.3,
+    "at_xy": [
+     0,
+     100
+    ]
+   },
+   {
+    "moving": "Y carriage plate",
+    "static": "Frame rails",
+    "min_mm": 95.0,
+    "at_xy": [
+     0,
+     -150
+    ]
+   },
+   {
+    "moving": "X ballscrew module (300 mm stroke)",
+    "static": "Frame rails",
+    "min_mm": 110.0,
+    "at_xy": [
+     0,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Frame posts (4)",
+    "min_mm": 115.4,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Frame posts (4)",
+    "min_mm": 131.2,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 142.9,
+    "at_xy": [
+     -150,
+     150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 151.2,
+    "at_xy": [
+     -150,
+     150
+    ]
+   },
+   {
+    "moving": "Calcium-silicate insulation board",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 163.2,
+    "at_xy": [
+     -150,
+     25
+    ]
+   },
+   {
+    "moving": "X carriage / table top 250 x 250",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 163.7,
+    "at_xy": [
+     -150,
+     25
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Frame rails",
+    "min_mm": 166.0,
+    "at_xy": [
+     -150,
+     -25
+    ]
+   },
+   {
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "static": "Frame rails",
+    "min_mm": 172.0,
+    "at_xy": [
+     -150,
+     -50
+    ]
+   },
+   {
+    "moving": "X carriage / table top 250 x 250",
+    "static": "Frame rails",
+    "min_mm": 175.0,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Heater plate 200 x 200 x 25 (steel)",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 188.2,
+    "at_xy": [
+     -150,
+     50
+    ]
+   },
+   {
+    "moving": "Low toe clamps (4)",
+    "static": "Process fiber (armored, laser to QBH)",
+    "min_mm": 189.2,
+    "at_xy": [
+     -150,
+     125
+    ]
+   },
+   {
+    "moving": "Calcium-silicate insulation board",
+    "static": "Frame rails",
+    "min_mm": 190.0,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Ceramic standoffs (4)",
+    "static": "Frame rails",
+    "min_mm": 190.0,
+    "at_xy": [
+     -150,
+     -75
+    ]
+   }
+  ],
+  "bed_vs_static_contacts": [],
+  "head_vs_bed_by_z": {
+   "0": {
+    "min_mm": 0.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     -15
+    ]
+   },
+   "10": {
+    "min_mm": 0.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     -15
+    ]
+   },
+   "20": {
+    "min_mm": 0.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     0
+    ]
+   },
+   "28": {
+    "min_mm": 0.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     0
+    ]
+   },
+   "30": {
+    "min_mm": 2.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     0
+    ]
+   },
+   "35": {
+    "min_mm": 7.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     0
+    ]
+   },
+   "40": {
+    "min_mm": 12.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     0
+    ]
+   },
+   "50": {
+    "min_mm": 22.0,
+    "worst": [
+     "Water-cooled 4-jet nozzle",
+     "Test wall 60 x 10 x 40 (the build)",
+     -30,
+     0
+    ]
+   }
+  },
+  "lowest_z_clearing_full_xy_with_wall": 30,
+  "door_swing": [
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Chamber front plate with door opening",
+    "min_mm": 1.0,
+    "at_deg": 5
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Chamber left wall (3 mm)",
+    "min_mm": 2.7,
+    "at_deg": 100
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Door interlock switches (2, Omron D4NS class)",
+    "min_mm": 5.0,
+    "at_deg": 0
+   },
+   {
+    "door_part": "Glove ports 8 in. (2)",
+    "other": "Frame posts (4)",
+    "min_mm": 6.8,
+    "at_deg": 100
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "XY base plate",
+    "min_mm": 9.9,
+    "at_deg": 0
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "LED light bar",
+    "min_mm": 13.5,
+    "at_deg": 0
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Frame posts (4)",
+    "min_mm": 17.6,
+    "at_deg": 100
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Y ballscrew module (300 mm stroke)",
+    "min_mm": 23.5,
+    "at_deg": 0
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Frame rails",
+    "min_mm": 24.6,
+    "at_deg": 100
+   },
+   {
+    "door_part": "Front door (3 mm skin, 25 x 25 frame)",
+    "other": "Chamber floor plate (10 mm steel)",
+    "min_mm": 25.0,
+    "at_deg": 0
+   }
+  ],
+  "door_swing_radius_mm": 800,
+  "seconds": 32.3
+ },
+ "bend": {
+  "fiber": [
+   {
+    "z": 0,
+    "min_radius_mm": 200.0,
+    "at": [
+     -97.0,
+     562.0,
+     706.0
+    ],
+    "U_radius": 232.3,
+    "loop_top_Z": 1866.0,
+    "length_mm": 1948.0,
+    "fillet_problems": []
+   },
+   {
+    "z": 50,
+    "min_radius_mm": 200.0,
+    "at": [
+     -97.0,
+     562.0,
+     706.0
+    ],
+    "U_radius": 232.3,
+    "loop_top_Z": 1891.0,
+    "length_mm": 1948.0,
+    "fillet_problems": []
+   },
+   {
+    "z": 100,
+    "min_radius_mm": 200.0,
+    "at": [
+     -97.0,
+     562.0,
+     706.0
+    ],
+    "U_radius": 232.3,
+    "loop_top_Z": 1916.0,
+    "length_mm": 1948.0,
+    "fillet_problems": []
+   },
+   {
+    "z": 150,
+    "min_radius_mm": 200.0,
+    "at": [
+     -97.0,
+     562.0,
+     706.0
+    ],
+    "U_radius": 232.3,
+    "loop_top_Z": 1941.0,
+    "length_mm": 1948.0,
+    "fillet_problems": []
+   },
+   {
+    "z": 200,
+    "min_radius_mm": 200.0,
+    "at": [
+     -97.0,
+     562.0,
+     706.0
+    ],
+    "U_radius": 232.3,
+    "loop_top_Z": 1966.0,
+    "length_mm": 1948.0,
+    "fillet_problems": []
+   }
+  ],
+  "hose": [
+   {
+    "z": 0,
+    "min_radius_mm": 476.6,
+    "at": [
+     864.0,
+     425.0,
+     1526.0
+    ]
+   },
+   {
+    "z": 50,
+    "min_radius_mm": 5354.8,
+    "at": [
+     860.0,
+     425.0,
+     1530.0
+    ]
+   },
+   {
+    "z": 100,
+    "min_radius_mm": 409.3,
+    "at": [
+     866.0,
+     425.0,
+     1534.0
+    ]
+   },
+   {
+    "z": 150,
+    "min_radius_mm": 224.8,
+    "at": [
+     661.0,
+     425.0,
+     1629.0
+    ]
+   },
+   {
+    "z": 200,
+    "min_radius_mm": 159.0,
+    "at": [
+     894.0,
+     425.0,
+     1533.0
+    ]
+   }
+  ],
+  "fiber_min_radius_mm": 200.0,
+  "fiber_ok_150": true,
+  "fiber_ok_200": true,
+  "fiber_route_length_mm": 1948.0,
+  "fiber_spare_mm": 8052.0,
+  "fiber_spare_turns_on_400mm_coil": 6.4,
+  "hose_min_radius_mm": 159.0,
+  "hose_note": "powder hose minimum radius 100 mm (estimate; a tighter bend risks pulsing and clogging)",
+  "hose_ok_100": true,
+  "height_from_fiber_loop_mm": 1992.0,
+  "laser_fit": [
+   {
+    "laser": "Raycus RFL-C1000 (expected)",
+    "depth_mm": 727,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 157,
+    "ok_150": true,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1043
+   },
+   {
+    "laser": "Raycus RFL-C1000 (expected)",
+    "depth_mm": 727,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 67,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1133
+   },
+   {
+    "laser": "RECI FSC 1000",
+    "depth_mm": 754,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 130,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1070
+   },
+   {
+    "laser": "RECI FSC 1000",
+    "depth_mm": 754,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 40,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1160
+   },
+   {
+    "laser": "nLIGHT AFX-1000",
+    "depth_mm": 677,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 207,
+    "ok_150": true,
+    "ok_200": true,
+    "frame_width_for_200_mm": 1000
+   },
+   {
+    "laser": "nLIGHT AFX-1000",
+    "depth_mm": 677,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 117,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1083
+   },
+   {
+    "laser": "Raycus RFL-C 750 W",
+    "depth_mm": 663,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 221,
+    "ok_150": true,
+    "ok_200": true,
+    "frame_width_for_200_mm": 1000
+   },
+   {
+    "laser": "Raycus RFL-C 750 W",
+    "depth_mm": 663,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 131,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1069
+   },
+   {
+    "laser": "design v2 envelope",
+    "depth_mm": 760,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 124,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1076
+   },
+   {
+    "laser": "design v2 envelope",
+    "depth_mm": 760,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 34,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1166
+   }
+  ],
+  "laser_fit_note": "X width inside the frame 920 mm; 20 mm strain relief; the fiber's vertical leg 16 mm inside the frame; rear connectors (water, AC, DB25) need about 90 mm (estimate)"
+ },
+ "fit": {
+  "overall_bbox_mm": {
+   "x": [
+    -1140.0,
+    1320.0
+   ],
+   "y": [
+    -21.0,
+    850.0
+   ],
+   "z": [
+    0.0,
+    1992.0
+   ]
+  },
+  "footprint_mm": [
+   2460.0,
+   871.0
+  ],
+  "height_mm": 1992.0,
+  "frame_mm": [
+   1000,
+   850,
+   1450.0
+  ],
+  "chamber_m3": 0.383,
+  "door_swing_extra_depth_mm": 800,
+  "modules": [
+   {
+    "module": "frame with chamber and lower bay (one welded frame)",
+    "w": 1000,
+    "d": 850,
+    "h": 1450.0,
+    "min_horizontal_mm": 850,
+    "passes_0.8m_rule": false
+   },
+   {
+    "module": "hood with Z tower (bolt-on)",
+    "w": 660,
+    "d": 610,
+    "h": 686.0,
+    "min_horizontal_mm": 610,
+    "passes_0.8m_rule": true
+   },
+   {
+    "module": "feeder shelf with two feeders",
+    "w": 320,
+    "d": 830,
+    "h": 560,
+    "min_horizontal_mm": 320,
+    "passes_0.8m_rule": true
+   },
+   {
+    "module": "19-inch rack cabinet (estimate)",
+    "w": 600.0,
+    "d": 1000.0,
+    "h": 1200.0,
+    "min_horizontal_mm": 600.0,
+    "passes_0.8m_rule": true
+   }
+  ],
+  "mass_by_subsystem_kg": {
+   "bed": 12.8,
+   "build": 0.2,
+   "encl": 121.3,
+   "feed": 71.8,
+   "frame": 174.8,
+   "head": 28.7,
+   "laser": 57.0,
+   "lower": 96.6,
+   "motion": 44.6,
+   "rack": 79.0
+  },
+  "mass_total_kg": 686.9
+ },
+ "seconds": 36.8
+}
