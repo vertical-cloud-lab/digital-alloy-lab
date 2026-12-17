@@ -101,6 +101,13 @@ so the spectra alone cannot tell the two apart.
 
 - **For a 5 kV beam:** the earlier sessions on these powders used 5 kV (3.2 nA on Oct 28, the current Ronnie measured
   on Dec 17), and the edge is the same on all four stubs within 60 V.
+  - Charging varies from particle to particle, and the broad areas include tape (their C Kα/Al Kα is 0.22–0.34, against
+    0.05–0.26 for the clusters). Any part of a field that stayed near ground would add continuum up to 15 keV, yet only
+    17–43 of ~1.1 million counts lie above 5.5 keV. A 15 kV beam would need the particles and the tape in all eight
+    fields, on four stubs and across a vent, to sit at the same −10 kV.
+  - The standards in the report do reach 15 keV, but they were measured apart from the powders (3.95–3.96 nA against
+    3.32 nA, in a DTSA-II session dated Dec 16; the powder spectra are from 9:28–10:20 on Dec 17). They show the
+    column was at 15 kV for the standards, not for the powders.
 - **For charging:** Ronnie saw charging particles in this session.
 - **To decide:** check the HV in the Dec 17 image data bars, or take one spectrum on the bare tape or the stub at the
   same settings. A 15 keV edge there and a 5 keV edge on the powder would mean charging.
