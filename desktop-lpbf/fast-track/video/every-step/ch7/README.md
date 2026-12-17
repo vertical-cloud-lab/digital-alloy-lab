@@ -112,7 +112,6 @@ whether a threshold is tagged `source` or `estimate`.
 - 7.0026: the stroke-current check isn't in `ftctl` yet.
 - 7.0030: whether routine builds run the well block 20 K below the plate isn't decided.
 - 7.0031: the box-pressure transmitter for the decay check isn't in the design.
-- 7.0033: the purge time is open: 3.1 min (CFD with a low diffuser), 14.6 min (`ftctl`), 13-31 min (the study).
 - 7.0044: the check of each camera frame for bumps and bare patches isn't written.
 - 7.0052: whether a build may run unattended, or overnight, isn't written.
 - 7.0054: `ftctl`'s acquisition code for the PicoScope isn't written.
@@ -132,8 +131,6 @@ Gaps tagged in lists and panels besides the banners: the attendance rule (7.0003
 
 ## Where the files disagree
 
-- Purge to 1000 ppm: 3.1 min in round 3's CFD (low diffuser, vent in the door), 33-50 min through the slot nozzle
-  alone, 14.6 min in `ftctl`'s simulation, 13-31 min in the README's mixing estimate.
 - The T3 hopper: the README says its 164 g load fits "without a refill"; `readme_parts/powder.md` says the
   367-layer build needs "One refill, or a larger hopper" (292 strokes a hopper).
 - Powder for this build: 45 g by `fast_track.py`'s 1.8x sizing, 50 g at the 0.100 g dose a stroke.
@@ -147,9 +144,10 @@ Gaps tagged in lists and panels besides the banners: the attendance rule (7.0003
 
 ## The estimates that matter most
 
-- The machine's run, simulated (`model`): purge 14.6 min, heat 8.8 min, ready 23 min after the start, 500 layers
-  in 4 h 21 min (31.3 s a layer: 4.1 s scan, 3.0 s recoat, 24.3 s dwell), cool 47 min, vent 19 min to 19.5 % O₂;
-  5 h 50 min start to safe-to-open, 3.5 m³ of argon, the laser on for 33 min, the plate's peak 206.9 °C.
+- The machine's run, simulated (`model`): purge 3.6 min (through the low diffuser, as the purge CFD; issue 493),
+  heat 13.6 min, ready 17 min after the start, 500 layers in 4 h 21 min (31.3 s a layer: 4.1 s scan, 3.0 s recoat,
+  24.3 s dwell), cool 47 min, vent 19 min to 19.5 % O₂; 5 h 44 min start to safe-to-open, 3.3 m³ of argon, the
+  laser on for 33 min, the plate's peak 206.9 °C.
 - The person's steps, this chapter's estimates (`ch7 estimate` in the script, `estimate` on screen): PPE 3-5 min,
   weighing out 10-20, opening the lid 2-4, filling the hopper 5-10, fitting the disc 5-10, closing up and the decay
   check 3-5, loading the program 2-5; after the build, opening and looking 4-8, lifting the disc out 5-10,

@@ -889,7 +889,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
          [F("Time", "2 min", "estimate"), F("Who", "a person, ftctl to log it")],
          gap="Not in the design yet: the box-pressure transmitter")
     beat("The purge",
-         f"Argon flows at {PURGE_LPM:g} liters a minute. In the simulation, the trace oxygen cell's valve opens once "
+         f"Argon flows in low on one wall at {PURGE_LPM:g} liters a minute, with the nozzle off and the door's vent "
+         f"open. In the simulation, the trace oxygen cell's valve opens once "
          f"the box is under 1.5 percent, at {trace_m:.0f} minutes. The heaters start under 1 percent. The purge ends "
          f"under 1000 ppm, after the cell has sampled for {SETTLE:.0f} seconds: {purge_m:.1f} minutes.",
          rimg("desktop-lpbf/fast-track/control/img/sim-build-2mm.png", caption="ftctl's simulated build: O₂, heat, "
@@ -898,17 +899,16 @@ def build_beats(day_h: float, fp_clip: Path | None):
           F("Heaters on", f"< 1 %, {heat_on_m:.1f} min", "model"), F("Purge done", f"< {O2_START:.0f} ppm, {purge_m:.1f} min", "model"),
           F("Timeout", "60 min", "source")])
     beat("How long a real purge takes",
-         "The files disagree on the purge. The CFD, with a diffuser low on one wall, gets under 1000 ppm in about "
-         "three minutes; ftctl's simulation takes fifteen, the study's estimate 13 to 31. The first real purge "
-         "settles it. If it stalls above 500 ppm, swap the gasket first.",
+         "With the argon coming in low and leaving at the top of the door, the CFD gets the box under 1000 ppm in "
+         "about three minutes, and ftctl's simulation follows it. Through the nozzle alone it would take over half an "
+         "hour. The first real purge measures it. If it stalls above 500 ppm, swap the gasket first.",
          lst("Purge to 1000 ppm",
              [("CFD on CAD v2, low diffuser, vent in the door", "3.1 min", "model"),
               ("CFD, slot nozzle alone (no diffuser)", "33–50 min", "model"),
-              ("ftctl's simulation", f"{purge_m:.1f} min", "model"),
-              ("Study: perfect mixing × 2–5", "13–31 min", "model"),
+              (f"ftctl's simulation, with the cell's {SETTLE:.0f} s", f"{purge_m:.1f} min", "model"),
+              ("Perfect mixing, the slow end", "6.3 min", "model"),
               ("Stalls above", "~500 ppm: gasket, then FT-1V", "estimate")]),
-         [F("Logged", "every build"), F("Settles it", "the first real purge")],
-         gap="Open: the purge time, 3.1 min (CFD) or 14.6 min (ftctl)")
+         [F("Logged", "every build"), F("Measured by", "the first real purge")])
 
     # ---------------------------------------------------------------------------------------------- heat, arm
     sec("Heat, home and arm")
@@ -1386,9 +1386,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
               ("Coupon removal from the disc; disc reuse limit", "", "gap"),
               ("Powder reuse limit; passivation and disposal with EHS", "", "gap"),
               ("Routine dwell mode: block at set point or 20 K below", "", "gap"),
-              ("Purge time: 3.1 min (CFD) or 14.6 min (ftctl)", "", "gap"),
               ("No robot step in FT-1's design", "", "gap")]),
-         [F("Gaps", "9 kinds", "gap")], min_s=10)
+         [F("Gaps", "8 kinds", "gap")], min_s=10)
     beat("Next: maintenance",
          "That's one full build, from the powder lot to the powder back in its can. Chapter eight picks up with "
          "maintenance: the scheduled service, and how to recover from each likely fault.",

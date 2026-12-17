@@ -797,9 +797,9 @@ def build_beats():
               ("Box O₂ before the first layer", f"< {O2_START:.0f} ppm", O2_START_T),
               ("Trace and percent sensors agree", "cross-check", ""),
               ("Purge time, CFD (low diffuser)", "3.1 min", "model"),
-              ("Purge time, ftctl's simulated build", "14.6 min", "model")]),
+              (f"Purge time, ftctl's simulated build (with the cell's {SETTLE:.0f} s)", "3.6 min", "model")]),
          [F("Time", "6–8 min, mostly waiting", "estimate"), F("Guards against", "G4, G3", "source")],
-         gap="Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl)")
+         gap="Not in the design yet: the box-pressure transmitter")
 
     sec("Every build: during and after")
     beat("During the build: what stops it",
@@ -1478,11 +1478,10 @@ def build_beats():
               ("The window's argon sweep: not modeled, no CFD", "", "gap")]),
          [F("Status", "gaps, shown on screen")], gap="Not written or designed yet: the list on the left", min_s=10)
     beat("Where the files disagree",
-         "A few files disagree: the purge takes three minutes or nearly fifteen; and the causes file keeps an "
-         "older plate figure.",
+         "Two things still disagree: the causes file keeps an older plate figure, and the safe stop drops the "
+         "heaters while the study's hold keeps them on.",
          lst("To settle",
-             [("Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min", "", "model"),
-              ("Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W", "", "model"),
+             [("Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W", "", "model"),
               ("Safe stop drops the heaters; the study's hold keeps them on", "", "gap")]),
          [F("For", "the build team")], min_s=8)
     beat("How this chapter gets better",

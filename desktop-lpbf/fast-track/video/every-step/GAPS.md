@@ -275,7 +275,6 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:45:19 | 7.0026 | The rope wiper and the gap | Not written yet: the stroke-current check in ftctl |
 | 2:46:21 | 7.0030 | Choose the dwell: block at set point or 20 K below | Not decided: whether routine builds run the well block 20 K below the plate |
 | 2:46:37 | 7.0031 | A pressure-decay check | Not in the design yet: the box-pressure transmitter |
-| 2:47:10 | 7.0033 | How long a real purge takes | Open: the purge time, 3.1 min (CFD) or 14.6 min (ftctl) |
 | 2:49:59 | 7.0044 | A camera frame of the powder | Not written yet: the check of each frame for bumps and bare patches |
 | 2:52:14 | 7.0052 | What a person watches | Not written: whether a build may run unattended, or overnight |
 | 2:52:49 | 7.0054 | The data each layer leaves | Not written yet: ftctl's acquisition code for the PicoScope |
@@ -298,7 +297,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 3:02:14 | 8.0011 | Before each build: clear the piston gap | Not written yet: the stroke-current check in ftctl |
 | 3:02:37 | 8.0013 | Before each build: argon and cooling | Not in the design yet: pressure transducers on the argon manifold |
 | 3:03:03 | 8.0015 | Arming: what the supervisor checks | Not designed yet: an input per contact, so ftctl can name the open one |
-| 3:03:15 | 8.0016 | The purge: a pressure-decay check, then O₂ | Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl) |
+| 3:03:15 | 8.0016 | The purge: a pressure-decay check, then O₂ | Not in the design yet: the box-pressure transmitter |
 | 3:03:30 | 8.0017 | During the build: what stops it | Not written yet: the per-stroke current log and the camera check (the Pi's camera code) |
 | 3:04:05 | 8.0020 | Weekly, or every 10 builds | Not chosen yet: the HEPA element's rated final pressure drop, which sets the change |
 | 3:04:18 | 8.0021 | Monthly: laser power into the dump | Not set yet: how far the measured power may drift before the laser is suspect |

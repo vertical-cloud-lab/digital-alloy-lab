@@ -700,8 +700,8 @@
       "tag": "model"
      },
      {
-      "text": "Purge time, ftctl's simulated build",
-      "value": "14.6 min",
+      "text": "Purge time, ftctl's simulated build (with the cell's 90 s)",
+      "value": "3.6 min",
       "tag": "model"
      }
     ]
@@ -718,7 +718,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl)"
+   "gap": "Not in the design yet: the box-pressure transmitter"
   },
   {
    "id": "8.0017",
@@ -3821,15 +3821,11 @@
    "id": "8.0089",
    "section": "What the study could not settle",
    "heading": "Where the files disagree",
-   "say": "A few files disagree: the purge takes three minutes or nearly fifteen; and the causes file keeps an older plate figure.",
+   "say": "Two things still disagree: the causes file keeps an older plate figure, and the safe stop drops the heaters while the study's hold keeps them on.",
    "visual": {
     "type": "list",
     "title": "To settle",
     "rows": [
-     {
-      "text": "Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min",
-      "tag": "model"
-     },
      {
       "text": "Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W",
       "tag": "model"

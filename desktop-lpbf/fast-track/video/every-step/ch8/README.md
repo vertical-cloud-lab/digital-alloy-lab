@@ -49,7 +49,7 @@ cause out (G2 with the changes). `STORYBOARD.md` is written by `es.py md 8`.
   `config.py`'s comments call them sourced or estimated, and what gets logged.
 - `desktop-lpbf/fast-track/cooling/README.md`: the chilled-water ride-through (the loop warms 2.2 K/min, the
   laser trips after 1.6-2.9 min) and the dew-point check.
-- `desktop-lpbf/fast-track/README.md`: the purge times (CFD and `ftctl`), the back-reflection commissioning
+- `desktop-lpbf/fast-track/README.md`: the purge times (CFD; `ftctl` follows it since issue 493), the back-reflection commissioning
   step, and the backup shutter.
 - `desktop-lpbf/analysis/optics/back-reflection/README.md` and its figures `surface_finish_16mm.png`
   and `tilted_ladder_plate.png`: the power returned by each plate finish, and the tilt rule.
@@ -81,8 +81,7 @@ Red banners (28 beats, `es.py gaps 8`):
 - No pressure transducers on the argon manifold and no automatic changeover (8.0013, 8.0056).
 - There's only one input for the whole interlock chain (`SAFETY_OK`, plus `LID_CLOSED`), so `ftctl` can't
   name the open contact (8.0015, 8.0072).
-- No box-pressure transmitter. The purge time is also open: 3.1 min in the CFD, 14.6 min in `ftctl`'s
-  simulation (8.0016).
+- No box-pressure transmitter (8.0016).
 - The Pi's camera capture, the spread check and the per-stroke current log are not written (8.0017, 8.0075).
 - The HEPA element's rated final pressure drop, which sets when it's changed, isn't chosen. Nothing measures
   the drop either (8.0020, 8.0061).
@@ -110,8 +109,6 @@ window's argon sweep (not modeled, no CFD).
 
 ## Where the files disagree (8.0089)
 
-- The purge to 1000 ppm takes 3.1 min in the gas CFD and 14.6 min in `ftctl`'s simulation
-  (`fast-track/README.md`).
 - `causes.csv` (L2) still says a tilted polished plate could return 320-330 W. The back-reflection
   analysis (§10.3) and the plan give 217-225 W.
 - `ftctl`'s safe stop turns the heaters off, while the study's hold keeps the plate hot.

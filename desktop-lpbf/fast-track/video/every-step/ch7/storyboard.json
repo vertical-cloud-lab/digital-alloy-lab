@@ -146,7 +146,7 @@
    "id": "7.0004",
    "section": "Chapter 7",
    "heading": "The day at a glance",
-   "say": "Here is the whole day: an hour or more of hands-on work before the start. Then the machine's own run: 23 minutes to purge and heat, about 4.4 hours of layers, and 66 minutes to cool and vent. Then another hour or so to get the parts and the powder out. About 8 hours in all.",
+   "say": "Here is the whole day: an hour or more of hands-on work before the start. Then the machine's own run: 17 minutes to purge and heat, about 4.4 hours of layers, and 66 minutes to cool and vent. Then another hour or so to get the parts and the powder out. About 8 hours in all.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/timeline.png",
@@ -304,7 +304,7 @@
    "id": "7.0008",
    "section": "The day before",
    "heading": "Enough argon for the build",
-   "say": "Check the argon before the day starts. In ftctl's simulation this build uses about 3.5 cubic meters. The plan wants the build's argon plus 30 percent on the manifold, and a full cylinder standing by. Each cylinder is strapped to the wall twice.",
+   "say": "Check the argon before the day starts. In ftctl's simulation this build uses about 3.3 cubic meters. The plan wants the build's argon plus 30 percent on the manifold, and a full cylinder standing by. Each cylinder is strapped to the wall twice.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -316,7 +316,7 @@
    "facts": [
     {
      "k": "This build",
-     "v": "3.5 m³",
+     "v": "3.3 m³",
      "tag": "model"
     },
     {
@@ -370,13 +370,18 @@
       "text": "Read the HEPA's pressure drop and yesterday's build log",
       "value": "5 min",
       "tag": "estimate"
+     },
+     {
+      "text": "Before the day's work, with the laser off: the interlock chain's proof test",
+      "value": "3-5 min",
+      "tag": "estimate"
      }
     ]
    },
    "facts": [
     {
      "k": "Time",
-     "v": "10 min",
+     "v": "13 min",
      "tag": "estimate"
     },
     {
@@ -1382,7 +1387,7 @@
    "id": "7.0032",
    "section": "Start: the recipe and the purge",
    "heading": "The purge",
-   "say": "Argon flows at 20 liters a minute. In the simulation, the trace oxygen cell's valve opens once the box is under 1.5 percent, at 7 minutes. The heaters start under 1 percent. The purge ends under 1000 ppm, after the cell has sampled for 90 seconds: 14.6 minutes.",
+   "say": "Argon flows in low on one wall at 20 liters a minute, with the nozzle off and the door's vent open. In the simulation, the trace oxygen cell's valve opens once the box is under 1.5 percent, at 2 minutes. The heaters start under 1 percent. The purge ends under 1000 ppm, after the cell has sampled for 90 seconds: 3.6 minutes.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/img/sim-build-2mm.png",
@@ -1396,17 +1401,17 @@
     },
     {
      "k": "Trace cell opens",
-     "v": "< 1.5 %, 7.0 min",
+     "v": "< 1.5 %, 1.6 min",
      "tag": "model"
     },
     {
      "k": "Heaters on",
-     "v": "< 1 %, 8.1 min",
+     "v": "< 1 %, 1.9 min",
      "tag": "model"
     },
     {
      "k": "Purge done",
-     "v": "< 1000 ppm, 14.6 min",
+     "v": "< 1000 ppm, 3.6 min",
      "tag": "model"
     },
     {
@@ -1421,7 +1426,7 @@
    "id": "7.0033",
    "section": "Start: the recipe and the purge",
    "heading": "How long a real purge takes",
-   "say": "The files disagree on the purge. The CFD, with a diffuser low on one wall, gets under 1000 ppm in about three minutes; ftctl's simulation takes fifteen, the study's estimate 13 to 31. The first real purge settles it. If it stalls above 500 ppm, swap the gasket first.",
+   "say": "With the argon coming in low and leaving at the top of the door, the CFD gets the box under 1000 ppm in about three minutes, and ftctl's simulation follows it. Through the nozzle alone it would take over half an hour. The first real purge measures it. If it stalls above 500 ppm, swap the gasket first.",
    "visual": {
     "type": "list",
     "title": "Purge to 1000 ppm",
@@ -1437,13 +1442,13 @@
       "tag": "model"
      },
      {
-      "text": "ftctl's simulation",
-      "value": "14.6 min",
+      "text": "ftctl's simulation, with the cell's 90 s",
+      "value": "3.6 min",
       "tag": "model"
      },
      {
-      "text": "Study: perfect mixing × 2–5",
-      "value": "13–31 min",
+      "text": "Perfect mixing, the slow end",
+      "value": "6.3 min",
       "tag": "model"
      },
      {
@@ -1459,17 +1464,17 @@
      "v": "every build"
     },
     {
-     "k": "Settles it",
+     "k": "Measured by",
      "v": "the first real purge"
     }
    ],
-   "gap": "Open: the purge time, 3.1 min (CFD) or 14.6 min (ftctl)"
+   "gap": ""
   },
   {
    "id": "7.0034",
    "section": "Heat, home and arm",
    "heading": "Heat to 200 °C",
-   "say": "The plate and the well block heat together to 200 °C. They are ready when both hold within 3 degrees for a minute. In the simulation that takes 8.8 minutes after the purge, so the machine is ready 23 minutes after the start.",
+   "say": "The plate and the well block heat together to 200 °C. They are ready when both hold within 3 degrees for a minute. In the simulation that takes 13.6 minutes after the purge, so the machine is ready 17 minutes after the start.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -1491,12 +1496,12 @@
     },
     {
      "k": "Heat",
-     "v": "8.8 min",
+     "v": "13.6 min",
      "tag": "model"
     },
     {
      "k": "Ready at",
-     "v": "23.4 min",
+     "v": "17.2 min",
      "tag": "model"
     },
     {
@@ -1593,7 +1598,7 @@
    "id": "7.0037",
    "section": "Heat, home and arm",
    "heading": "Arm: a person at the machine",
-   "say": "About 23 minutes after the start, ftctl asks for a person. Close the lid, turn the key on, press SAFETY RESET. Then press LASER START. ftctl reads the laser's status word, refuses on a standing back-reflection alarm, and sends the emission-on command. The emission lamp lights.",
+   "say": "About 17 minutes after the start, ftctl asks for a person. Close the lid, turn the key on, press SAFETY RESET. Then press LASER START. ftctl reads the laser's status word, refuses on a standing back-reflection alarm, and sends the emission-on command. The emission lamp lights.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -1622,7 +1627,7 @@
     },
     {
      "k": "At",
-     "v": "≈ 23 min from the start",
+     "v": "≈ 17 min from the start",
      "tag": "model"
     }
    ],
@@ -2249,7 +2254,7 @@
    "id": "7.0053",
    "section": "Five hundred layers",
    "heading": "Argon while it builds",
-   "say": "During recoat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5. This build uses about 3.5 cubic meters, so one cylinder covers it. A cylinder change mid-build would be a hold that ftctl can't resume yet.",
+   "say": "During recoat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5. This build uses about 3.3 cubic meters, so one cylinder covers it. A cylinder change mid-build would be a hold that ftctl can't resume yet.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
@@ -2268,7 +2273,7 @@
     },
     {
      "k": "This build",
-     "v": "3.5 m³",
+     "v": "3.3 m³",
      "tag": "model"
     },
     {
@@ -2494,7 +2499,7 @@
    "id": "7.0059",
    "section": "Cool and vent",
    "heading": "Safe to open",
-   "say": "Safe to open: 5 h 50 min after the start, with the plate at 42 °C. The simulated build used 3.5 cubic meters of argon. Opening the lid opens the interlock chain, so the laser can't emit.",
+   "say": "Safe to open: 5 h 44 min after the start, with the plate at 42 °C. The simulated build used 3.3 cubic meters of argon. Opening the lid opens the interlock chain, so the laser can't emit.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/img/sim-build-2mm.png",
@@ -2503,7 +2508,7 @@
    "facts": [
     {
      "k": "Start to safe-to-open",
-     "v": "5 h 50 min",
+     "v": "5 h 44 min",
      "tag": "model"
     },
     {
@@ -2513,7 +2518,7 @@
     },
     {
      "k": "Argon",
-     "v": "3.5 m³",
+     "v": "3.3 m³",
      "tag": "model"
     },
     {
@@ -2909,7 +2914,7 @@
    "id": "7.0070",
    "section": "Part and plate",
    "heading": "Ready for the next build",
-   "say": "The next build starts again at the plate: a fresh blasted disc, a clean slide, the cord, the gap. Unloading and preparing again take about 1.8 to 2.8 hours of hands-on work between two builds.",
+   "say": "The next build starts again at the plate: a fresh blasted disc, a clean slide, the cord, the gap. Unloading and preparing again take about 1.8 to 2.9 hours of hands-on work between two builds.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/timeline.png",
@@ -2923,7 +2928,7 @@
     },
     {
      "k": "Prep",
-     "v": "55–84 min",
+     "v": "58–89 min",
      "tag": "estimate"
     }
    ],
@@ -2965,7 +2970,7 @@
      ],
      [
       "Argon a build",
-      "~3.5 m³ (simulated)",
+      "~3.3 m³ (simulated)",
       "~15 std m³: 2 cylinders + 1"
      ],
      [
@@ -3385,7 +3390,7 @@
    "id": "7.0081",
    "section": "Wrap-up",
    "heading": "The time ledger",
-   "say": "Added up: 55 to 84 minutes of preparation, 5 h 50 min of machine time, and 51 to 85 minutes to unload. A new lot adds the dose calibration. Removing the coupons and reconditioning the disc have no time yet.",
+   "say": "Added up: 58 to 89 minutes of preparation, 5 h 44 min of machine time, and 51 to 85 minutes to unload. A new lot adds the dose calibration. Removing the coupons and reconditioning the disc have no time yet.",
    "visual": {
     "type": "table",
     "title": "One build, by who does it",
@@ -3398,7 +3403,7 @@
      [
       "Preparation, 12 steps",
       "a person",
-      "55–84 min"
+      "58–89 min"
      ],
      [
       "Dose calibration, a new lot only",
@@ -3408,7 +3413,7 @@
      [
       "Purge, heat, home",
       "ftctl",
-      "23 min"
+      "17 min"
      ],
      [
       "Arming",
@@ -3489,10 +3494,6 @@
       "tag": "gap"
      },
      {
-      "text": "Purge time: 3.1 min (CFD) or 14.6 min (ftctl)",
-      "tag": "gap"
-     },
-     {
       "text": "No robot step in FT-1's design",
       "tag": "gap"
      }
@@ -3501,7 +3502,7 @@
    "facts": [
     {
      "k": "Gaps",
-     "v": "9 kinds",
+     "v": "8 kinds",
      "tag": "gap"
     }
    ],
