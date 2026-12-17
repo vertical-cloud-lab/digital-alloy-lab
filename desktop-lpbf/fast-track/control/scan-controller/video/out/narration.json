@@ -3,149 +3,159 @@
  "speed": 1.05,
  "passages": {
   "intro": {
-   "wav": "/tmp/scv/narr/intro_c9b7bfab71b7.wav",
-   "seconds": 24.512,
-   "words": 70
-  },
-  "role": {
-   "wav": "/tmp/scv/narr/role_a460b2f4ce51.wav",
-   "seconds": 29.071,
-   "words": 80
-  },
-  "domains": {
-   "wav": "/tmp/scv/narr/domains_944e514eb343.wav",
-   "seconds": 31.482,
-   "words": 88
-  },
-  "failsafe": {
-   "wav": "/tmp/scv/narr/failsafe_25ca46258215.wav",
-   "seconds": 20.608,
+   "wav": "/tmp/scv/narr/intro_7d89ce57c23d.wav",
+   "seconds": 21.333,
    "words": 53
   },
+  "role": {
+   "wav": "/tmp/scv/narr/role_ec66f5f55eec.wav",
+   "seconds": 16.704,
+   "words": 47
+  },
+  "domains": {
+   "wav": "/tmp/scv/narr/domains_0b11c001fb09.wav",
+   "seconds": 18.133,
+   "words": 48
+  },
+  "failsafe": {
+   "wav": "/tmp/scv/narr/failsafe_179e02385dd6.wav",
+   "seconds": 19.349,
+   "words": 51
+  },
   "edge": {
-   "wav": "/tmp/scv/narr/edge_0c02c5411522.wav",
-   "seconds": 22.976,
-   "words": 67
+   "wav": "/tmp/scv/narr/edge_8021f0ef00e1.wav",
+   "seconds": 15.552,
+   "words": 39
   },
   "barrier": {
-   "wav": "/tmp/scv/narr/barrier_c8eeab582528.wav",
-   "seconds": 12.757,
-   "words": 36
+   "wav": "/tmp/scv/narr/barrier_378c3c2fa544.wav",
+   "seconds": 7.531,
+   "words": 21
   },
   "head": {
-   "wav": "/tmp/scv/narr/head_e59f472cc580.wav",
-   "seconds": 34.447,
-   "words": 87
+   "wav": "/tmp/scv/narr/head_c073670e5e77.wav",
+   "seconds": 18.901,
+   "words": 44
   },
   "laser": {
-   "wav": "/tmp/scv/narr/laser_3709d2f7f030.wav",
-   "seconds": 29.349,
-   "words": 87
-  },
-  "field": {
-   "wav": "/tmp/scv/narr/field_7e77d2230871.wav",
-   "seconds": 15.104,
-   "words": 42
-  },
-  "logic": {
-   "wav": "/tmp/scv/narr/logic_245d9c13a90b.wav",
-   "seconds": 20.395,
+   "wav": "/tmp/scv/narr/laser_c33d2a9c2a91.wav",
+   "seconds": 18.432,
    "words": 58
   },
+  "field": {
+   "wav": "/tmp/scv/narr/field_c958709e6612.wav",
+   "seconds": 14.933,
+   "words": 40
+  },
+  "logic": {
+   "wav": "/tmp/scv/narr/logic_e0350ea8b4dd.wav",
+   "seconds": 18.155,
+   "words": 48
+  },
+  "permit": {
+   "wav": "/tmp/scv/narr/permit_7ae7536e4b7c.wav",
+   "seconds": 40.485,
+   "words": 118
+  },
   "power": {
-   "wav": "/tmp/scv/narr/power_9169cbc262df.wav",
-   "seconds": 20.117,
-   "words": 54
+   "wav": "/tmp/scv/narr/power_d9fcd6065b74.wav",
+   "seconds": 15.723,
+   "words": 43
   },
   "tps": {
-   "wav": "/tmp/scv/narr/tps_62d2a09bcf99.wav",
-   "seconds": 14.379,
-   "words": 42
+   "wav": "/tmp/scv/narr/tps_ce87022f505c.wav",
+   "seconds": 11.349,
+   "words": 36
   },
   "eye": {
-   "wav": "/tmp/scv/narr/eye_02937ffca235.wav",
-   "seconds": 20.523,
-   "words": 50
+   "wav": "/tmp/scv/narr/eye_b27c9f8eb03e.wav",
+   "seconds": 21.077,
+   "words": 49
   },
   "aout": {
-   "wav": "/tmp/scv/narr/aout_eee26fd8f8bc.wav",
-   "seconds": 12.139,
+   "wav": "/tmp/scv/narr/aout_7f1258109c74.wav",
+   "seconds": 12.885,
    "words": 28
   },
   "reset": {
-   "wav": "/tmp/scv/narr/reset_d0b398079a54.wav",
-   "seconds": 16.213,
-   "words": 46
+   "wav": "/tmp/scv/narr/reset_54b765e0fdcd.wav",
+   "seconds": 18.688,
+   "words": 48
   },
   "watchdog": {
-   "wav": "/tmp/scv/narr/watchdog_feaf8d74a154.wav",
-   "seconds": 13.312,
+   "wav": "/tmp/scv/narr/watchdog_3146da01df1d.wav",
+   "seconds": 19.221,
+   "words": 45
+  },
+  "permit_sim": {
+   "wav": "/tmp/scv/narr/permit_sim_1e6b2920777e.wav",
+   "seconds": 10.795,
    "words": 34
   },
   "surge": {
-   "wav": "/tmp/scv/narr/surge_cce27fd8bd77.wav",
-   "seconds": 14.635,
-   "words": 36
+   "wav": "/tmp/scv/narr/surge_4a5bd17a6938.wav",
+   "seconds": 23.915,
+   "words": 61
   },
   "iso": {
-   "wav": "/tmp/scv/narr/iso_0da13eff1cce.wav",
-   "seconds": 12.8,
-   "words": 32
+   "wav": "/tmp/scv/narr/iso_a762ea20f915.wav",
+   "seconds": 11.989,
+   "words": 27
   },
   "si": {
-   "wav": "/tmp/scv/narr/si_a32394c6367c.wav",
-   "seconds": 15.595,
-   "words": 41
+   "wav": "/tmp/scv/narr/si_8dd445c9dbec.wav",
+   "seconds": 19.093,
+   "words": 46
   },
   "thermal": {
-   "wav": "/tmp/scv/narr/thermal_aafb2ad16de3.wav",
-   "seconds": 14.315,
-   "words": 35
+   "wav": "/tmp/scv/narr/thermal_e026245186dc.wav",
+   "seconds": 28.666,
+   "words": 70
   },
   "enc_options": {
-   "wav": "/tmp/scv/narr/enc_options_5bec59da34bb.wav",
-   "seconds": 19.264,
-   "words": 50
+   "wav": "/tmp/scv/narr/enc_options_91a72bcd0521.wav",
+   "seconds": 12.309,
+   "words": 31
   },
   "enc_se": {
-   "wav": "/tmp/scv/narr/enc_se_402f020d64e8.wav",
-   "seconds": 16.917,
-   "words": 42
+   "wav": "/tmp/scv/narr/enc_se_6de692199468.wav",
+   "seconds": 19.349,
+   "words": 51
   },
   "enc_build": {
-   "wav": "/tmp/scv/narr/enc_build_8961ff57053c.wav",
-   "seconds": 16.341,
-   "words": 47
+   "wav": "/tmp/scv/narr/enc_build_8175d20ff990.wav",
+   "seconds": 17.408,
+   "words": 45
   },
   "enc_cab": {
-   "wav": "/tmp/scv/narr/enc_cab_d7c9905491b3.wav",
-   "seconds": 5.611,
-   "words": 17
+   "wav": "/tmp/scv/narr/enc_cab_53ebd68692a4.wav",
+   "seconds": 9.621,
+   "words": 31
   },
   "emi_map": {
-   "wav": "/tmp/scv/narr/emi_map_e47d1c8bf4e0.wav",
-   "seconds": 15.317,
-   "words": 43
+   "wav": "/tmp/scv/narr/emi_map_0e42607a96af.wav",
+   "seconds": 19.776,
+   "words": 45
   },
   "emi_cable": {
-   "wav": "/tmp/scv/narr/emi_cable_5c54d43ebe60.wav",
-   "seconds": 13.845,
-   "words": 34
+   "wav": "/tmp/scv/narr/emi_cable_18702cae19c5.wav",
+   "seconds": 20.117,
+   "words": 56
   },
   "emi_reco": {
-   "wav": "/tmp/scv/narr/emi_reco_e549eb9bc16e.wav",
-   "seconds": 12.565,
-   "words": 43
+   "wav": "/tmp/scv/narr/emi_reco_1ec1ddcf60e0.wav",
+   "seconds": 12.715,
+   "words": 34
   },
   "cost": {
-   "wav": "/tmp/scv/narr/cost_9313f368e227.wav",
-   "seconds": 12.544,
-   "words": 29
+   "wav": "/tmp/scv/narr/cost_0d73fa1f6576.wav",
+   "seconds": 21.675,
+   "words": 47
   },
   "next": {
-   "wav": "/tmp/scv/narr/next_ac1f69d956fc.wav",
-   "seconds": 21.781,
-   "words": 62
+   "wav": "/tmp/scv/narr/next_0a0db45629a6.wav",
+   "seconds": 11.797,
+   "words": 35
   }
  }
 }

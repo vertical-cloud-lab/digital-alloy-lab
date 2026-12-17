@@ -1,20 +1,20 @@
 # Script: FT-1's scan controller board (issue 551)
 
-29 scenes, 1433 words, 27 numbers still marked TODO. Written by [`scenes.py`](scenes.py). Nothing has been built or measured: every number is simulated, from a model, an estimate, or a data-sheet value, and the slides say which.
+31 scenes, 1452 words, 0 numbers still marked TODO. Written by [`scenes.py`](scenes.py) from the results (`results.py`). Nothing has been built or measured: every number is simulated, a model, an estimate, a data-sheet value or a quote, and the slides say which.
 
 ## What the board does
 
 **1. FT-1's scan controller board** (`intro`, visual `hero`)
 
-This is FT-1's scan controller board, for the team building the printer. It replaces SCANLAB's RTC4 card and the Windows PC that card needs. A Raspberry Pi Pico 2 streams positions to the hurrySCAN 25 scan head, switches the laser on and off, and sets its power. Nothing here has been built or measured yet. Every number is simulated, from a model, or an estimate, and each slide says which.
+This is FT-1's scan controller board. It replaces SCANLAB's RTC4 card and its Windows PC: a Pico 2 streams positions to the hurrySCAN 25 scan head, switches the laser and sets its power. Nothing here has been built yet; every number is simulated, a model, an estimate, a data-sheet value or a quote.
 
-Assets: `kicad/renders/*hero*.png`; `kicad/renders/*iso*top*.png`; `kicad/renders/*top*.png`
+Assets: `kicad/renders/hero-iso.png`; `kicad/renders/top.png`
 
 Sources: `design/spec.md`; `issue 549`
 
 **2. Where it sits in FT-1** (`role`, visual `role`)
 
-The Pi 5 sends each layer's vectors over USB. The board turns them into XY2-100, the head's 2 megahertz serial link: 100,000 positions a second for each mirror, 16 bits each. It switches the laser's gate in step with the mirrors, sets its 0 to 10 volt power input, and reads four status lines from the cabinet. It is never part of the safety chain. The interlocks and the safety relay stay hardware, and they cut the laser without it.
+The Pi 5 sends each layer's vectors over USB. The board turns them into XY2-100, the head's 2 megahertz serial link, gates the laser in step with the mirrors, and sets its power. It's never part of the safety chain: the interlocks cut the laser without it.
 
 Assets: drawn in slides.py
 
@@ -24,7 +24,7 @@ Sources: `design/spec.md §2, §5`; `control/README.md §2, §5`
 
 **3. Four islands that share no copper** (`domains`, visual `domains`)
 
-The board is split into four islands. Logic holds the Pico 2, the watchdog and the 24 volt input. Head drives the cable to the scan head. Laser holds the analog output and the gate driver. Field reads the cabinet's status lines. Only isolators, optocouplers and two small isolated power modules cross between them. The laser, the head and the cabinet each have their own ground; join them through one board, and noise from the heater supply, the motors and the laser has a loop to flow around.
+The board is four islands: Logic, with the Pico 2, the watchdogs, the gate permit and the 24 volt input; Head; Laser; and Field, which reads the status lines. Only isolators, optocouplers and two isolated power modules cross between them, so noise has no loop through the board.
 
 Assets: drawn in slides.py
 
@@ -32,7 +32,7 @@ Sources: `design/spec.md (domains)`
 
 **4. A lit LED is the permission** (`failsafe`, visual `failsafe`)
 
-One rule runs through the design: the laser may fire only while an optocoupler's LED is lit. If the logic side loses power, resets, hangs or stops streaming, those LEDs go dark. The gate output drops, and the analog output is clamped to 0 volts. Firmware can't override it: it's in the wiring.
+One rule runs through the design: the laser may fire only while an optocoupler's LED is lit. If the logic side loses power, resets, hangs or stops streaming, the LEDs go dark, the gate drops, and the analog output is clamped to 0 volts. It's in the wiring, not the firmware.
 
 Assets: drawn in slides.py
 
@@ -40,209 +40,225 @@ Sources: `design/spec.md §3, §4`
 
 ## The layout, part by part
 
-**5. Every cable comes in on one edge** (`edge`, visual `board:edge`)
+**5. Every field cable comes in on one edge** (`edge`, visual `board:edge`)
 
-Here's the layout: 4 layers, 170 by 100 millimeters. Every connector sits on one edge. From the left: the DB-25 to the scan head, the laser's terminal block, the status inputs, 24 volts in, and the Pico's USB. With every cable on one side, noise picked up on a cable meets the enclosure wall where it enters, instead of crossing the board on its way to ground.
+Here's the layout: 4 layers, 166 by 100 millimeters. Along the bottom edge, from the left: the DB-25 to the scan head, the laser's terminal block, the status inputs, and 24 volts in; the USB leaves on the right.
 
-Assets: `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
 
-Sources: `design/spec.md §8`; `kicad/`
+Sources: `design/spec.md §8`; `kicad/scan-controller.kicad_pcb`
 
-**6. Gaps on every layer** (`barrier`, visual `board:domains`)
+**6. A gap between the islands on every layer** (`barrier`, visual `board:domains`)
 
-Each island has its own ground plane on layer 2, and a gap of at least 3.5 millimeters on all four layers separates them. The isolators and the power modules straddle the gaps. Nothing else crosses.
+Each island's ground is poured on all four layers, and a gap of 3.5 millimeters separates the islands on every layer. Only the two power modules' own pins sit closer, 0.95 millimeters apart, which is still enough at 24 volts.
 
-Assets: `kicad/renders/*domain*.png`; `kicad/renders/*gnd*.png`; `kicad/renders/*In1*.png`
+Assets: `kicad/renders/top.png`
 
-Sources: `design/spec.md §8`
+Sources: `design/spec.md §8`; `sim/si/out/summary.json (barrier)`
 
 **7. Head: isolated RS-422 to the DB-25** (`head`, visual `board:HEAD`)
 
-Behind the DB-25 is the head block. Two isolators carry the clock, sync and position lines across the gap, and bring the head's status line back. Six SP3485 transceivers drive the differential pairs: five as drivers, one as the status receiver. Each pair gets a surge diode at the connector and runs as a matched pair to SCANLAB's pins: clock on 1 and 14, sync on 2 and 15. A small isolated module and a 3.3 volt regulator power the block, so the drivers' supply stays fixed.
+Above the DB-25 is the head block. Two isolators carry the clock, sync and position lines across the gap. Six SP3485 transceivers drive the pairs, each with a surge diode at the connector. An isolated module and a 3.3 volt regulator power the block.
 
-Assets: `kicad/renders/*head*.png`; `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
 
 Sources: `design/spec.md §5`
 
-**8. Laser: 0-10 V, and a gate that needs two yeses** (`laser`, visual `board:LASER`)
+**8. Laser: 0-10 V, and a gate behind an opto** (`laser`, visual `board:LASER`)
 
-The laser block. A 16-bit DAC with a 2.5 volt reference feeds an op-amp with a gain of 4, for the laser's 0 to 10 volt power input. A small MOSFET holds the op-amp's input at 0 unless the board is armed. Two optocouplers bring the gate request and the arm signal across, and a gate driver puts out 12 volts only when both are on. The DAC starts at 0 on power-up, and a pull-down holds the output at 0 when the block has no power.
+The laser block. Two optocouplers bring the arm signal and the gate across, and an isolator carries the DAC's data. The gate driver puts out 12 volts only while the gate opto is lit. A DAC and an op-amp make the 0 to 10 volts, and a small MOSFET clamps it to 0 unless the board is armed.
 
-Assets: `kicad/renders/*laser*.png`; `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
 
 Sources: `design/spec.md §4`
 
 **9. Field: four status inputs, read only** (`field`, visual `board:FIELD`)
 
-The field block reads four 24 volt status lines from the cabinet, such as the safety relay's output and the lid switch, through four optocouplers, each with its own LED. The board only reads them. The hardware chain acts on its own.
+The field block reads four lines through optocouplers: the oxygen analyzer's relay, the sample valve, the safety relay's OK, and the host program's heartbeat. Three of them also feed the gate permit; the safety chain itself acts on its own.
 
-Assets: `kicad/renders/*field*.png`; `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
 
 Sources: `design/spec.md §6`
 
-**10. Logic: the Pico 2 and the watchdog** (`logic`, visual `board:LOGIC`)
+**10. Logic: the Pico 2 and two watchdogs** (`logic`, visual `board:LOGIC`)
 
-The logic block holds the Pico 2, soldered flat by its edge pads, with its USB at the board's edge. Beside it is the watchdog: a one-shot timer that the firmware's stream has to restart every 100 microseconds. If the restarts stop for half a millisecond, its output drops, and an AND gate takes the gate request away.
+The logic block holds the Pico 2. To its left are two watchdogs: one drops 30 microseconds after the XY2-100 frames stop, the other 5 milliseconds after the firmware's heartbeat stops. Both must hold to arm the laser, and AND gates take the gate away when either drops.
 
-Assets: `kicad/renders/*logic*.png`; `kicad/renders/*pico*.png`; `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
 
 Sources: `design/spec.md §2, §3`
 
-**11. 24 V in: fuse, diode, clamp, 100 V buck** (`power`, visual `board:POWER`)
+**11. The gate permit: logic only, no code** (`permit`, visual `board:PERMIT`)
 
-24 volts comes in through a 1 amp fuse and a Schottky diode that blocks reverse polarity. A surge diode that starts to conduct at 64 volts clamps fast spikes, and a buck converter rated to 100 volts makes the 5 volt rail. So a 58 volt load-dump-style surge passes without touching the clamp.
+Below the watchdogs is the gate-permit section: logic only, no code. P1 needs the oxygen analyzer's relay and an open sample valve; P2, the host program's heartbeat; P3, a dwell timer, drops the gate if it stays on past 100 milliseconds. A latch clears the moment any permit drops and sets only on RESET, and a final AND before the gate's optocoupler needs the gate request, the dwell window and the latch. The Pico can read the permit, never drive it. It protects the laser, the optics and the build; it isn't a safety function for people, and the safety relay and interlocks are separate. And the gate's polarity is fixed in hardware: no setting can invert it.
 
-Assets: `kicad/renders/*power*.png`; `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
+
+Sources: `design/spec.md §3a`; `issue 550`
+
+**12. 24 V in: fuse, diode, clamp, 100 V buck** (`power`, visual `board:POWER`)
+
+24 volts comes in at the bottom right, through a 1 amp fuse and a Schottky diode against reverse polarity. A surge diode clamps fast spikes from 64 volts, and a buck rated to 100 volts, just below the Pico, makes 5 volts.
+
+Assets: `kicad/renders/top.png`
 
 Sources: `design/spec.md §1`
 
-**12. Test points and LEDs on everything** (`tps`, visual `board:TP`)
+**13. Test points and LEDs everywhere** (`tps`, visual `board:TP`)
 
-Test points sit on every rail and every key signal, each one labeled, with a ground point in each island. LEDs show each island's power, armed, the gate, and each status input, so you can read the board's state without a scope.
+Test points sit on every rail and key signal, with a ground in each island, and LEDs show power, armed, the gate, the permits and the inputs, so you can read the board without a scope.
 
-Assets: `kicad/renders/*top*.png`
+Assets: `kicad/renders/top.png`
 
 Sources: `design/spec.md §7`
 
 ## What the simulations show
 
-**13. RS-422 over 5 m: the eye stays open** (`eye`, visual `plot`)
+**14. RS-422 over 5 m: the eye stays open** (`eye`, visual `plot`)
 
-First, the link to the head, simulated in ngspice: the SP3485 drivers, 5 meters of twisted pair and the head's termination, at the 2 megahertz clock. At the far end the eye stays open: TODO volts high against the receiver's 0.2 volt threshold, and TODO nanoseconds wide out of 500.
+First, the link to the head over 5 meters of twisted pair, simulated in ngspice. At the far end the eye stays open: 2.2 volts against a 0.2 volt threshold, 499 nanoseconds wide out of 500. At the worst case the data still settles 156 nanoseconds before it's sampled.
 
-Assets: `sim/spice/img/video/*eye*.png`
+Assets: `sim/spice/img/video/rs422_eyes.png`
 
-Sources: `sim/spice/`
+Sources: `sim/spice/out/rs422.json`
 
-**14. 0-10 V settles well inside the laser's 100 µs** (`aout`, visual `plot`)
+**15. 0-10 V settles long before the laser follows** (`aout`, visual `plot`)
 
-The 0 to 10 volt output settles to within one 16-bit step in TODO microseconds, simulated. The laser itself takes about 100 microseconds to follow, by IPG's guide.
+The 0 to 10 volt output settles to within one 16-bit step in 12.9 microseconds, simulated. The laser itself takes about 100 microseconds to follow, by IPG's data.
 
-Assets: `sim/spice/img/video/*aout*step*.png`; `sim/spice/img/video/*settl*.png`
+Assets: `sim/spice/img/video/analog_steps.png`
 
-Sources: `sim/spice/`; `control/README.md §5`
+Sources: `sim/spice/out/analog.json`; `control/README.md §5`
 
-**15. On a reset or power loss, the output goes to 0** (`reset`, visual `plot`)
+**16. Disarmed, the output nears 0 V in 1.1 µs** (`reset`, visual `plot`)
 
-What matters more is what happens when something goes wrong. When the Pico resets, the DAC on the isolated side would hold its last value. The clamp pulls the output to 0 in TODO microseconds. On power-up and power loss, it never rises above TODO millivolts.
+When the board disarms, the clamp pulls the output below 0.1 volts in 1.1 microseconds and holds it near 26 millivolts, simulated. At the hot worst case it holds 104, just over 1 percent; a 10 kilohm resistor in place of 1 kilohm would bring that to 10.
 
-Assets: `sim/spice/img/video/*reset*.png`; `sim/spice/img/video/*power*.png`
+Assets: `sim/spice/img/video/analog_arm_drop.png`
 
-Sources: `sim/spice/`
+Sources: `sim/spice/out/analog.json`
 
-**16. Lost stream to gate off: TODO ms, worst case** (`watchdog`, visual `plot`)
+**17. Frames stop: gate low within 38 µs** (`watchdog`, visual `plot`)
 
-The watchdog's worst case, with every part at its tolerance limit: from the last heartbeat to the gate output going low takes TODO milliseconds, simulated. The laser's own gate input adds about 20 microseconds.
+The watchdogs, with every part at its tolerance limit: when the frames stop, the gate goes low within 38 microseconds; when the firmware hangs, within 6.1 milliseconds, simulated. In a Monte Carlo run neither trips in normal running, with margins of 2.7 and 1.7 times.
 
-Assets: `sim/spice/img/video/*watchdog*.png`; `sim/spice/img/video/*gate*.png`
+Assets: `sim/spice/img/video/gate_watchdog_summary.png`; `sim/spice/img/video/gate_frames_stop.png`
 
-Sources: `sim/spice/`
+Sources: `sim/spice/out/gate.json`
 
-**17. The 24 V input rides through a 58 V surge** (`surge`, visual `plot`)
+**18. Gate permit: one bug found, and fixed** (`permit_sim`, visual `plot`)
 
-The 24 volt input. In a 58 volt load-dump-style surge, the buck's input peaks at TODO volts, under its 100 volt rating. Reverse polarity is blocked. Plugging in a live cable rings to TODO volts, simulated.
+The simulation found one bug: at power-up the heartbeat permit read true for a quarter second with no host. The board now triggers it on the heartbeat's falling edge, and the gate stays off.
 
-Assets: `sim/spice/img/video/*surge*.png`; `sim/spice/img/video/*dump*.png`; `sim/spice/img/video/*24v*.png`
+Assets: `sim/spice/img/video/permit_power_up_no_host.png`
 
-Sources: `sim/spice/`
+Sources: `sim/spice/out/summary.json (gate_permit)`; `design/spec.md §3a`
 
-**18. The isolated supplies hold, empty or loaded** (`iso`, visual `plot`)
+**19. 24 V input: surges, and one weak spot** (`surge`, visual `plot`)
 
-The two isolated supplies, from no load to full load: the head's 3.3 volts stays regulated, and the laser side's 12 volts stays between TODO and TODO volts, inside every part's rating.
+The 24 volt input. A 58 volt load dump passes without the surge diode conducting. A half-kilovolt surge blows the fuse, and the buck's input stays at or under 100 volts, its rating. A negative surge is the weak spot: 473 volts across the 100 volt reverse diode, so the simulation suggests a two-way surge diode and a 200 volt part.
 
-Assets: `sim/spice/img/video/*iso*.png`; `sim/spice/img/video/*suppl*.png`
+Assets: `sim/spice/img/video/input24_surge.png`
 
-Sources: `sim/spice/`
+Sources: `sim/spice/out/input24.json`
 
-**19. On the board: short traces, small crosstalk** (`si`, visual `plot`)
+**20. The isolated supplies hold, light or loaded** (`iso`, visual `plot`)
 
-On the board, a 2D field solver puts the RS-422 pairs at TODO ohms. At 2 megahertz, traces this short barely act as transmission lines, so that matters little. Crosstalk from the clock onto the analog line is TODO millivolts, simulated.
+The isolated supplies hold from light to full load: the head's 3.3 volts within 2 millivolts, and the laser side's 12 volts between 12.0 and 12.9, simulated.
 
-Assets: `sim/si/img/video/*.png`
+Assets: `sim/spice/img/video/isosupply.png`
 
-Sources: `sim/si/`
+Sources: `sim/spice/out/isosupply.json`
 
-**20. In 44 °C cabinet air, every part stays in rating** (`thermal`, visual `plot`)
+**21. On the board: short traces, small crosstalk** (`si`, visual `plot`)
 
-And heat. The board dissipates about 1.5 watts, an estimate. In its enclosure, in cabinet air at 44 degrees, an upper bound from the back-reflection study, the hottest part reaches TODO degrees, inside its rating.
+On the board, the RS-422 pairs come out at 94 to 117 ohms, but their legs are only 18 to 31 millimeters long, too short to matter. The worst crosstalk, a reset line onto the host heartbeat input, is 374 millivolts against an 800 millivolt limit.
 
-Assets: `sim/thermal/img/video/*.png`
+Assets: `sim/si/img/video/crosstalk_groups.png`; `sim/si/img/video/crosstalk_worst_pair.png`
 
-Sources: `sim/thermal/`; `design/spec.md §9`
+Sources: `sim/si/out/summary.json`
+
+**22. Heat: fine in room air, over at 44 °C full load** (`thermal`, visual `plot`)
+
+And heat: about 2.2 watts, 4.0 at most, estimates. In the closed box in 44 degree air, a bounding case, the hottest part is the laser side's isolated supply: 74 degrees at typical load against an 85 degree rating, simulated. With the Ethernet option at full load it reaches 89, about 4 over; so is the gate's optocoupler. In 25 degree room air, even at full load, every part keeps 13 degrees of margin.
+
+Assets: `sim/thermal/img/video/parts_vs_ratings_44C.png`; `sim/thermal/img/video/board_temperature_44C.png`
+
+Sources: `sim/thermal/out/summary.json`; `design/spec.md §9`
 
 ## The enclosure
 
-**21. Three enclosures, compared** (`enc_options`, visual `image`)
+**23. Three enclosures, compared** (`enc_options`, visual `image`)
 
-Three enclosures were compared: a die-cast aluminum box, a plastic DIN-rail housing with a steel shield can over the board, and a box 3D printed from conductive filament. Their shielding was calculated from mains at 60 hertz, through the supplies' switching near 100 kilohertz, to our own 2 megahertz clock.
+Three enclosures were compared: die-cast aluminum, a plastic DIN-rail housing with a steel can, and a box printed from conductive filament, with their shielding calculated from 60 hertz to 2 megahertz.
 
-Assets: `enclosure/img/video/*option*.png`; `enclosure/img/*option*.png`
+Assets: `enclosure/img/video/options.png`
 
-Sources: `enclosure/`; `sim/fields/`
+Sources: `enclosure/README.md`; `sim/fields/out/summary.json`
 
-**22. Conductive filament barely shields** (`enc_se`, visual `plot`)
+**24. Conductive filament barely shields** (`enc_se`, visual `plot`)
 
-The aluminum box gives TODO decibels at 2 megahertz. Conductive filament is about TODO ohm-centimeters, millions of times more resistive than aluminum, and gives TODO decibels. At 60 hertz, no thin box shields a magnetic field well, so distance does that job.
+The aluminum box, lid on its 6 screws, gives about 52 decibels at 2 megahertz, 58 with a gasket, a model. Conductive PLA is about 4 million times more resistive than aluminum, and gives about 9. At 60 hertz no thin box shields a magnetic field, so distance does that job.
 
-Assets: `sim/fields/img/video/*shield*.png`; `sim/fields/img/video/*SE*.png`
+Assets: `sim/fields/img/video/shielding_se_vs_frequency.png`
 
-Sources: `sim/fields/`
+Sources: `sim/fields/out/summary.json`
 
-**23. TODO: the chosen box, assembled** (`enc_build`, visual `clip:enc_build`)
+**25. The choice: a die-cast aluminum box** (`enc_build`, visual `clip:enc_build`)
 
-The choice: TODO. The board sits on four standoffs. The DB-25's flange screws to the wall, which bonds the cable's shield to the box all the way around. A cable gland takes the laser and status wiring, and a ground stud bonds the box to the cabinet.
+The choice: a Hammond 1590D, die-cast aluminum. The board sits on four brass standoffs with 27 millimeters to spare. The DB-25's flange is clamped to the wall, bonding the cable's shield all the way around, and a stud bonds the box to the cabinet's earth.
 
-Assets: `enclosure/img/video/assembly/*.png`; `enclosure/img/video/*assembl*.png`; `enclosure/img/*assembl*.png`
+Assets: `enclosure/img/video/assembly/*.png`
 
-Sources: `enclosure/`
+Sources: `enclosure/README.md`; `enclosure/out/enclosure.json`
 
-**24. In FT-1's cabinet** (`enc_cab`, visual `clip:enc_cab`)
+**26. At P3: on the bench, where the PC stood** (`enc_cab`, visual `clip:enc_cab`)
 
-Here it is in FT-1's cabinet model, TODO. The model shows no clashes with anything around it.
+It goes at P3, flat on the bench where the PC tower stood, connector side to the back. With the PC gone, the model shows no clashes with anything around it.
 
-Assets: `enclosure/img/video/cabinet/*.png`; `enclosure/img/video/*cabinet*.png`; `enclosure/img/*cabinet*.png`
+Assets: `enclosure/img/video/cabinet/*.png`
 
-Sources: `enclosure/`; `cad/ft_electrical.py`
+Sources: `enclosure/README.md`; `cad/ft_electrical.py`
 
 ## Interference in the cabinet
 
-**25. Which neighbors couple in** (`emi_map`, visual `plot`)
+**27. Why P3: 32 to 130 times less mains field** (`emi_map`, visual `plot`)
 
-Which neighbors matter? A field model of the cabinet, built from FT-1's CAD, puts the heater supply, the heater cables, the solid-state relays, the motor leads and the mains wiring where they actually are. The biggest coupling onto the board comes from TODO.
+Why P3? A field model built from FT-1's CAD places the heaters, relays, motors and mains wiring. At P3 the mains field is 0.24 microtesla, simulated; in the cabinet, 7.7 to 31. In the closed box every net keeps at least 31 decibels of margin.
 
-Assets: `sim/fields/img/video/*field*map*.png`; `sim/fields/img/video/*bfield*.png`; `sim/fields/img/video/*map*.png`
+Assets: `sim/fields/img/video/field_map_x490.png`
 
-Sources: `sim/fields/`; `cad/ft_electrical.py`
+Sources: `sim/fields/out/summary.json`
 
-**26. Noise on the scan head cable** (`emi_cable`, visual `plot`)
+**28. The scan head cable needs its braid** (`emi_cable`, visual `plot`)
 
-On the DB-25 cable, the induced noise is TODO with an unshielded cable, and TODO with a shielded one bonded to the box, simulated. The RS-422 receivers tolerate TODO, so the margin is TODO.
+The scan head cable is the long antenna. A fast burst on the mains cord puts 24 millivolts of common mode on it with the braid clamped all around at both ends, and 0.5 volts with a 50 millimeter pigtail, a model. With no braid, up to 137 volts: far past the receivers' 7 volt limit.
 
-Assets: `sim/fields/img/video/*induced*.png`; `sim/fields/img/video/*cable*.png`
+Assets: `sim/fields/img/video/transient_common_mode.png`
 
-Sources: `sim/fields/`
+Sources: `sim/fields/out/summary.json`
 
-**27. Where to put it, and how to wire it** (`emi_reco`, visual `bullets`)
+**29. Where to put it, and how to wire it** (`emi_reco`, visual `bullets`)
 
-So: TODO. Keep the scan head cable away from the heater and motor cables, and cross them at right angles where they must meet. Bond the box to the cabinet at one stud, and the cable shield to the box at the connector.
+So: the box at P3, its stud bonded to the cabinet's earth; a braided cable, clamped all around at both ends; 100 millimeters from mains and heater wiring, crossing other cables at right angles.
 
 Assets: drawn in slides.py
 
-Sources: `sim/fields/`
+Sources: `sim/fields/README.md`; `sim/fields/out/summary.json`
 
 ## Cost and next steps
 
-**28. 5 assembled boards: TODO from JLC** (`cost`, visual `cost`)
+**30. 5 assembled boards, delivered: about $555** (`cost`, visual `cost`)
 
-From JLC's site, read live: 5 assembled boards cost TODO dollars, and 5 bare boards TODO. With JLC's build time, shipping and BYU's ordering, they arrive in about TODO.
+From JLC's site, read live: 5 bare boards cost $40.70. Five assembled boards with parts come to about $389, or $555 delivered with shipping and the 35 percent tariff, estimates from live reads. They arrive 7 to 10 working days after a paid order, also an estimate.
 
 Assets: drawn in slides.py
 
-Sources: `README.md (JLC quote)`
+Sources: `kicad/out/jlc_assembled.json`; `kicad/out/jlc_live.json`
 
-**29. Next: firmware, then the bench** (`next`, visual `bullets`)
+**31. Next: firmware, then the bench** (`next`, visual `bullets`)
 
-Next is the firmware from issue 549: the Pico's PIO for the frames, DMA to feed it, and the second core for streaming. Then a bench test with the guide beam only and a scope on every test point, before the laser fires. The KiCad files, the simulations and the code behind this video are in issue 551. Questions go there too.
+Next is the firmware from issue 549, then a bench test with the guide beam only and a scope on every test point. The files and the code behind this video are in issue 551.
 
 Assets: drawn in slides.py
 

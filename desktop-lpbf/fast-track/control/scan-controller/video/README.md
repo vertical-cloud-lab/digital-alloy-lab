@@ -2,12 +2,12 @@
 
 A narrated video for the students building FT-1. It walks through the custom scan controller board: what it does in
 place of the RTC4 card and its Windows PC, its four isolated domains and the fail-safe rule, the layout part by part
-(the connector edge, the isolation gaps, the head, laser, field and logic blocks, the 24 V entry, test points and
-LEDs), what the simulations show, the enclosure and its place in the cabinet, the interference picture, and what the
-board costs from JLC.
+(the connector edge, the isolation gaps, the head, laser, field and logic blocks, the gate permit, the 24 V entry,
+test points and LEDs), what the simulations show, the enclosure and its place in the cabinet, the interference
+picture, and what the board costs from JLC.
 
-**Status: pipeline built; draft with placeholders (phase 1).** The final cut waits for the KiCad renders, the
-simulation plots and the enclosure renders, and for the numbers marked TODO in [`scenes.py`](scenes.py).
+**Status: draft (phase 2).** Every scene has its picture and every number is read from the results at build time
+([`results.py`](results.py)); the final cut waits for the simulations' last re-runs.
 
 ## What is simulated and what is an estimate
 
@@ -16,11 +16,11 @@ says which:
 - **Simulated:** ngspice (the RS-422 eye, the 0-10 V output, the watchdog's timing, the 24 V input, the isolated
   supplies), the 2D field solver (on-board signal integrity), the field model of the cabinet (interference), the
   thermal model.
-- **Model / estimate:** the board's dissipation (about 1.5 W), the shielding numbers, the cabinet's air (44 °C, an
-  upper bound from the back-reflection study), the sources' currents and edges in the interference model.
+- **Model / estimate:** the board's dissipation, the shielding numbers, the air around the box (44 °C, a bounding case), the sources' currents and edges in the interference model, the cable
+  transients, JLC's assembled and delivered totals (built from live reads) and the lead time.
 - **Data sheet or protocol:** part ratings, XY2-100's 2 MHz clock and 100 kHz position rate, the laser's 100 µs
   analog response (IPG's guide).
-- **Quoted:** JLC's prices, read live on its site.
+- **Quoted:** JLC's bare-board price and shipping, read live on its site.
 
 ## How it is made
 
@@ -30,7 +30,9 @@ ffmpeg and the Inter font (`fonts-inter`). Scratch files (narration, slides, cli
 
 | Step | Script | Writes |
 |---|---|---|
-| Scene list: 29 scenes in 7 chapters, each with its narration, visual, assets and sources | [`scenes.py`](scenes.py) | [`script.md`](script.md) |
+| The numbers, read at build time from the results (`sim/*/out/*.json`, `enclosure/out/`, `kicad/out/jlc_*.json`); a missing one reads TODO | [`results.py`](results.py) | |
+| Scene list: 31 scenes in 7 chapters, each with its narration, visual, assets and sources | [`scenes.py`](scenes.py) | [`script.md`](script.md) |
+| KiCad 3D renders of the routed board (top, bottom, perspective), cached by the hash of the board and the module model | [`renders.py`](renders.py) | PNGs and `renders.json` in scratch |
 | Narration: Kokoro TTS, voice af_heart, speed 1.05, leveled. Cached by text | [`narrate.py`](narrate.py) | `out/narration.json`, WAVs in scratch |
 | Word times: Whisper base.en hears each passage back | [`timing.py`](timing.py) | `out/words.json` |
 | The board, read from its KiCad file (zones, footprints, pads) | [`board.py`](board.py) | |
@@ -43,15 +45,17 @@ ffmpeg and the Inter font (`fonts-inter`). Scratch files (narration, slides, cli
 ```bash
 export SCV_SCRATCH=/tmp/scv
 /tmp/venv312/bin/python build.py --draft     # placeholders where a picture is missing
-/tmp/venv312/bin/python build.py             # the final cut: refuses to run with a missing picture
+/tmp/venv312/bin/python build.py             # the final cut: refuses a missing picture or a TODO number
 ```
 
 Each scene names its pictures in `scenes.py` as globs under `scan-controller/` (the first match is used):
-`kicad/renders/` for the board, `sim/spice/img/video/`, `sim/si/img/video/`, `sim/fields/img/video/` and
-`sim/thermal/img/video/` for the plots, `enclosure/img/` and `enclosure/img/video/` for the enclosure. A folder of
-two or more PNG frames becomes a clip. The layout scenes draw the board from its KiCad file (`board.py`) and zoom
-into each block, so they don't depend on the renders' framing; a close-up render, where one exists, sits beside the
-drawing.
+`sim/spice/img/video/`, `sim/si/img/video/`, `sim/fields/img/video/` and `sim/thermal/img/video/` for the plots,
+`enclosure/img/video/` for the enclosure. A folder of two or more PNG frames becomes a clip. A plot loses its own
+title band (the slide's headline and tag replace it) and fills the frame below the headline. The layout scenes crop
+`renders.py`'s top render by board coordinates: the block stays bright, the rest is dimmed, and each part the
+narration names gets a box from its KiCad footprint (`board.py`) and a label, with a locator of the whole board
+beside it. The render is made from a copy of the routed board in scratch, with the DC-DC modules' 3D model from
+`kicad/lib/3d/` beside it.
 
 Text uses US spelling, and the narration spells names out for the voice ("F T one", "S P thirty-four eighty-five",
 "X Y two one hundred"). The captions show the written form.

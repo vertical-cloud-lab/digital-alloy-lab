@@ -1,738 +1,697 @@
 1
-00:00:00,400 --> 00:00:04,450
-This is FT-1's scan controller board,
-for the team building the printer.
+00:00:00,400 --> 00:00:03,060
+This is FT-1's scan controller board.
 
 2
-00:00:04,500 --> 00:00:09,660
-It replaces SCANLAB's RTC4 card and
-the Windows PC that card needs.
+00:00:03,110 --> 00:00:07,770
+It replaces SCANLAB's RTC4
+card and its Windows PC:
 
 3
-00:00:09,710 --> 00:00:14,400
-A Raspberry Pi Pico 2 streams positions
-to the hurrySCAN 25 scan head,
+00:00:07,820 --> 00:00:11,910
+a Pico 2 streams positions to
+the hurrySCAN 25 scan head,
 
 4
-00:00:14,450 --> 00:00:17,690
-switches the laser on and
-off, and sets its power.
+00:00:11,960 --> 00:00:14,620
+switches the laser and sets its power.
 
 5
-00:00:17,740 --> 00:00:20,380
-Nothing here has been
-built or measured yet.
+00:00:14,670 --> 00:00:18,140
+Nothing here has been built
+yet; every number is simulated,
 
 6
-00:00:20,430 --> 00:00:25,450
-Every number is simulated, from a model,
-or an estimate, and each slide says which.
+00:00:18,190 --> 00:00:22,283
+a model, an estimate, a
+data-sheet value or a quote.
 
 7
-00:00:25,900 --> 00:00:29,690
+00:00:22,733 --> 00:00:26,443
 The Pi 5 sends each
 layer's vectors over USB.
 
 8
-00:00:29,740 --> 00:00:34,940
+00:00:26,493 --> 00:00:31,533
 The board turns them into XY2-100,
-the head's 2 megahertz serial link:
+the head's 2 megahertz serial link,
 
 9
-00:00:34,990 --> 00:00:39,390
-100,000 positions a second for
-each mirror, 16 bits each.
+00:00:31,583 --> 00:00:35,483
+gates the laser in step with the
+mirrors, and sets its power.
 
 10
-00:00:39,440 --> 00:00:42,330
-It switches the laser's gate
-in step with the mirrors,
+00:00:35,533 --> 00:00:39,983
+It's never part of the safety chain: the
+interlocks cut the laser without it.
 
 11
-00:00:42,380 --> 00:00:47,940
-sets its 0 to 10 volt power input, and
-reads four status lines from the cabinet.
+00:00:40,433 --> 00:00:44,663
+The board is four islands: Logic,
+with the Pico 2, the watchdogs,
 
 12
-00:00:47,990 --> 00:00:50,350
-It is never part of the safety chain.
+00:00:44,713 --> 00:00:48,013
+the gate permit and the
+24 volt input; Head;
 
 13
-00:00:50,400 --> 00:00:53,290
-The interlocks and the
-safety relay stay hardware,
+00:00:48,063 --> 00:00:51,553
+Laser; and Field, which
+reads the status lines.
 
 14
-00:00:53,340 --> 00:00:55,517
-and they cut the laser without it.
+00:00:51,603 --> 00:00:56,663
+Only isolators, optocouplers and two
+isolated power modules cross between them,
 
 15
-00:00:55,967 --> 00:00:58,357
-The board is split into four islands.
+00:00:56,713 --> 00:00:59,116
+so noise has no loop through the board.
 
 16
-00:00:58,407 --> 00:01:03,077
-Logic holds the Pico 2, the
-watchdog and the 24 volt input.
-
-17
-00:01:03,127 --> 00:01:05,507
-Head drives the cable to the scan head.
-
-18
-00:01:05,557 --> 00:01:08,907
-Laser holds the analog
-output and the gate driver.
-
-19
-00:01:08,957 --> 00:01:11,527
-Field reads the cabinet's status lines.
-
-20
-00:01:11,577 --> 00:01:13,697
-Only isolators, optocouplers
-
-21
-00:01:13,747 --> 00:01:17,517
-and two small isolated power
-modules cross between them.
-
-22
-00:01:17,567 --> 00:01:21,077
-The laser, the head and the cabinet
-each have their own ground;
-
-23
-00:01:21,127 --> 00:01:22,377
-join them through one board,
-
-24
-00:01:22,427 --> 00:01:24,137
-and noise from the heater supply,
-
-25
-00:01:24,187 --> 00:01:27,984
-the motors and the laser
-has a loop to flow around.
-
-26
-00:01:28,433 --> 00:01:30,493
+00:00:59,567 --> 00:01:01,677
 One rule runs through the design:
 
-27
-00:01:30,543 --> 00:01:34,823
+17
+00:01:01,727 --> 00:01:06,107
 the laser may fire only while
 an optocoupler's LED is lit.
 
+18
+00:01:06,157 --> 00:01:10,777
+If the logic side loses power,
+resets, hangs or stops streaming,
+
+19
+00:01:10,827 --> 00:01:17,047
+the LEDs go dark, the gate drops, and
+the analog output is clamped to 0 volts.
+
+20
+00:01:17,097 --> 00:01:19,450
+It's in the wiring, not the firmware.
+
+21
+00:01:19,900 --> 00:01:24,850
+Here's the layout: 4 layers,
+166 by 100 millimeters.
+
+22
+00:01:24,900 --> 00:01:29,280
+Along the bottom edge, from the
+left: the DB-25 to the scan head,
+
+23
+00:01:29,330 --> 00:01:31,970
+the laser's terminal
+block, the status inputs,
+
+24
+00:01:32,020 --> 00:01:36,017
+and 24 volts in; the USB
+leaves on the right.
+
+25
+00:01:36,467 --> 00:01:39,567
+Each island's ground is
+poured on all four layers,
+
+26
+00:01:39,617 --> 00:01:44,550
+and a gap of 3.5 millimeters
+separates the islands on every layer.
+
+27
+00:01:45,000 --> 00:01:47,790
+Above the DB-25 is the head block.
+
 28
-00:01:34,873 --> 00:01:37,603
-If the logic side loses power, resets,
+00:01:47,840 --> 00:01:52,630
+Two isolators carry the clock, sync
+and position lines across the gap.
 
 29
-00:01:37,653 --> 00:01:41,773
-hangs or stops streaming,
-those LEDs go dark.
+00:01:52,680 --> 00:01:59,380
+Six SP3485 transceivers drive the pairs,
+each with a surge diode at the connector.
 
 30
-00:01:41,823 --> 00:01:46,373
-The gate output drops, and the
-analog output is clamped to 0 volts.
+00:01:59,430 --> 00:02:04,450
+An isolated module and a 3.3 volt
+regulator power the block.
 
 31
-00:01:46,423 --> 00:01:49,583
-Firmware can't override
-it: it's in the wiring.
-
-32
-00:01:50,033 --> 00:01:54,233
-Here's the layout: 4 layers,
-170 by 100 millimeters.
-
-33
-00:01:54,283 --> 00:01:56,343
-Every connector sits on one edge.
-
-34
-00:01:56,393 --> 00:02:01,013
-From the left: the DB-25 to the scan
-head, the laser's terminal block,
-
-35
-00:02:01,063 --> 00:02:05,373
-the status inputs, 24 volts
-in, and the Pico's USB.
-
-36
-00:02:05,423 --> 00:02:07,043
-With every cable on one side,
-
-37
-00:02:07,093 --> 00:02:10,663
-noise picked up on a cable meets
-the enclosure wall where it enters,
-
-38
-00:02:10,713 --> 00:02:13,550
-instead of crossing the
-board on its way to ground.
-
-39
-00:02:14,000 --> 00:02:17,110
-Each island has its own
-ground plane on layer 2,
-
-40
-00:02:17,160 --> 00:02:22,230
-and a gap of at least 3.5 millimeters
-on all four layers separates them.
-
-41
-00:02:22,280 --> 00:02:25,470
-The isolators and the power
-modules straddle the gaps.
-
-42
-00:02:25,520 --> 00:02:27,317
-Nothing else crosses.
-
-43
-00:02:27,767 --> 00:02:30,617
-Behind the DB-25 is the head block.
-
-44
-00:02:30,667 --> 00:02:35,077
-Two isolators carry the clock, sync
-and position lines across the gap,
-
-45
-00:02:35,127 --> 00:02:37,357
-and bring the head's status line back.
-
-46
-00:02:37,407 --> 00:02:42,207
-Six SP3485 transceivers drive
-the differential pairs:
-
-47
-00:02:42,257 --> 00:02:45,707
-five as drivers, one as
-the status receiver.
-
-48
-00:02:45,757 --> 00:02:47,877
-Each pair gets a surge
-diode at the connector
-
-49
-00:02:47,927 --> 00:02:51,507
-and runs as a matched
-pair to SCANLAB's pins:
-
-50
-00:02:51,557 --> 00:02:54,337
-clock on 1 and 14, sync on 2 and 15.
-
-51
-00:02:54,387 --> 00:02:59,697
-A small isolated module and a
-3.3 volt regulator power the block,
-
-52
-00:02:59,747 --> 00:03:02,750
-so the drivers' supply stays fixed.
-
-53
-00:03:03,200 --> 00:03:04,470
+00:02:04,900 --> 00:02:06,050
 The laser block.
 
+32
+00:02:06,100 --> 00:02:09,430
+Two optocouplers bring the arm
+signal and the gate across,
+
+33
+00:02:09,480 --> 00:02:12,220
+and an isolator carries the DAC's data.
+
+34
+00:02:12,270 --> 00:02:16,640
+The gate driver puts out 12 volts
+only while the gate opto is lit.
+
+35
+00:02:16,690 --> 00:02:19,730
+A DAC and an op-amp
+make the 0 to 10 volts,
+
+36
+00:02:19,780 --> 00:02:23,883
+and a small MOSFET clamps it to
+0 unless the board is armed.
+
+37
+00:02:24,333 --> 00:02:29,673
+The field block reads four lines through
+optocouplers: the oxygen analyzer's relay,
+
+38
+00:02:29,723 --> 00:02:34,603
+the sample valve, the safety relay's
+OK, and the host program's heartbeat.
+
+39
+00:02:34,653 --> 00:02:39,816
+Three of them also feed the gate permit;
+the safety chain itself acts on its own.
+
+40
+00:02:40,267 --> 00:02:42,857
+The logic block holds the Pico 2.
+
+41
+00:02:42,907 --> 00:02:45,017
+To its left are two watchdogs:
+
+42
+00:02:45,067 --> 00:02:49,727
+one drops 30 microseconds
+after the XY2-100 frames stop,
+
+43
+00:02:49,777 --> 00:02:53,497
+the other 5 milliseconds after
+the firmware's heartbeat stops.
+
+44
+00:02:53,547 --> 00:02:55,177
+Both must hold to arm the laser,
+
+45
+00:02:55,227 --> 00:02:58,984
+and AND gates take the gate
+away when either drops.
+
+46
+00:02:59,433 --> 00:03:04,323
+Below the watchdogs is the gate-permit
+section: logic only, no code.
+
+47
+00:03:04,373 --> 00:03:08,763
+P1 needs the oxygen analyzer's
+relay and an open sample valve;
+
+48
+00:03:08,813 --> 00:03:11,263
+P2, the host program's heartbeat;
+
+49
+00:03:11,313 --> 00:03:16,323
+P3, a dwell timer, drops the gate if
+it stays on past 100 milliseconds.
+
+50
+00:03:16,373 --> 00:03:20,083
+A latch clears the moment any permit
+drops and sets only on RESET,
+
+51
+00:03:20,133 --> 00:03:23,653
+and a final AND before the gate's
+optocoupler needs the gate request,
+
+52
+00:03:23,703 --> 00:03:25,663
+the dwell window and the latch.
+
+53
+00:03:25,713 --> 00:03:27,963
+The Pico can read the
+permit, never drive it.
+
 54
-00:03:04,520 --> 00:03:09,350
-A 16-bit DAC with a 2.5 volt reference
-feeds an op-amp with a gain of 4,
+00:03:28,013 --> 00:03:31,263
+It protects the laser,
+the optics and the build;
 
 55
-00:03:09,400 --> 00:03:13,000
-for the laser's 0 to 10 volt power input.
+00:03:31,313 --> 00:03:33,213
+it isn't a safety function for people,
 
 56
-00:03:13,050 --> 00:03:17,940
-A small MOSFET holds the op-amp's
-input at 0 unless the board is armed.
+00:03:33,263 --> 00:03:36,013
+and the safety relay and
+interlocks are separate.
 
 57
-00:03:17,990 --> 00:03:22,220
-Two optocouplers bring the gate
-request and the arm signal across,
+00:03:36,063 --> 00:03:40,483
+And the gate's polarity is fixed in
+hardware: no setting can invert it.
 
 58
-00:03:22,270 --> 00:03:26,230
-and a gate driver puts out
-12 volts only when both are on.
+00:03:40,933 --> 00:03:43,523
+24 volts comes in at the bottom right,
 
 59
-00:03:26,280 --> 00:03:28,640
-The DAC starts at 0 on power-up,
+00:03:43,573 --> 00:03:48,133
+through a 1 amp fuse and a Schottky
+diode against reverse polarity.
 
 60
-00:03:28,690 --> 00:03:33,083
-and a pull-down holds the output
-at 0 when the block has no power.
+00:03:48,183 --> 00:03:51,423
+A surge diode clamps fast
+spikes from 64 volts,
 
 61
-00:03:33,533 --> 00:03:37,723
-The field block reads four 24 volt
-status lines from the cabinet,
+00:03:51,473 --> 00:03:57,216
+and a buck rated to 100 volts, just
+below the Pico, makes 5 volts.
 
 62
-00:03:37,773 --> 00:03:39,613
-such as the safety relay's
-output and the lid switch,
+00:03:57,667 --> 00:04:00,257
+Test points sit on every
+rail and key signal,
 
 63
-00:03:39,663 --> 00:03:44,873
-through four optocouplers,
-each with its own LED.
+00:04:00,307 --> 00:04:04,167
+with a ground in each
+island, and LEDs show power,
 
 64
-00:03:44,923 --> 00:03:46,723
-The board only reads them.
+00:04:04,217 --> 00:04:07,017
+armed, the gate, the
+permits and the inputs,
 
 65
-00:03:46,773 --> 00:03:49,183
-The hardware chain acts on its own.
+00:04:07,067 --> 00:04:09,550
+so you can read the board without a scope.
 
 66
-00:03:49,633 --> 00:03:51,903
-The logic block holds the Pico 2,
+00:04:10,000 --> 00:04:16,020
+First, the link to the head over 5 meters
+of twisted pair, simulated in ngspice.
 
 67
-00:03:51,953 --> 00:03:56,263
-soldered flat by its edge pads,
-with its USB at the board's edge.
-
-68
-00:03:56,313 --> 00:03:58,243
-Beside it is the watchdog:
-
-69
-00:03:58,293 --> 00:04:00,243
-a one-shot timer that
-the firmware's stream
-
-70
-00:04:00,293 --> 00:04:03,763
-has to restart every 100 microseconds.
-
-71
-00:04:03,813 --> 00:04:06,143
-If the restarts stop
-for half a millisecond,
-
-72
-00:04:06,193 --> 00:04:10,583
-its output drops, and an AND gate
-takes the gate request away.
-
-73
-00:04:11,033 --> 00:04:13,303
-24 volts comes in through a 1 amp fuse
-
-74
-00:04:13,353 --> 00:04:17,253
-and a Schottky diode that
-blocks reverse polarity.
-
-75
-00:04:17,303 --> 00:04:21,683
-A surge diode that starts to conduct
-at 64 volts clamps fast spikes,
-
-76
-00:04:21,733 --> 00:04:26,003
-and a buck converter rated to
-100 volts makes the 5 volt rail.
-
-77
-00:04:26,053 --> 00:04:31,716
-So a 58 volt load-dump-style surge
-passes without touching the clamp.
-
-78
-00:04:32,167 --> 00:04:35,147
-Test points sit on every
-rail and every key signal,
-
-79
-00:04:35,197 --> 00:04:38,687
-each one labeled, with a
-ground point in each island.
-
-80
-00:04:38,737 --> 00:04:44,237
-LEDs show each island's power, armed,
-the gate, and each status input,
-
-81
-00:04:44,287 --> 00:04:47,084
-so you can read the board's
-state without a scope.
-
-82
-00:04:47,533 --> 00:04:54,043
-First, the link to the head, simulated
-in ngspice: the SP3485 drivers,
-
-83
-00:04:54,093 --> 00:04:59,153
-5 meters of twisted pair and the head's
-termination, at the 2 megahertz clock.
-
-84
-00:04:59,203 --> 00:05:01,323
+00:04:16,070 --> 00:04:18,360
 At the far end the eye stays open:
 
-85
-00:05:01,373 --> 00:05:05,583
-TODO volts high against the
-receiver's 0.2 volt threshold,
+68
+00:04:18,410 --> 00:04:26,050
+2.2 volts against a 0.2 volt threshold,
+499 nanoseconds wide out of 500.
 
-86
-00:05:05,633 --> 00:05:08,616
-and TODO nanoseconds wide out of 500.
+69
+00:04:26,100 --> 00:04:31,617
+At the worst case the data still settles
+156 nanoseconds before it's sampled.
 
-87
-00:05:09,067 --> 00:05:11,857
+70
+00:04:32,067 --> 00:04:34,937
 The 0 to 10 volt output
 settles to within one
 
-88
-00:05:11,907 --> 00:05:15,977
-16-bit step in TODO
-microseconds, simulated.
+71
+00:04:34,987 --> 00:04:39,857
+16-bit step in
+12.9 microseconds, simulated.
 
-89
-00:05:16,027 --> 00:05:19,177
+72
+00:04:39,907 --> 00:04:45,517
 The laser itself takes about
-100 microseconds to follow,
+100 microseconds to follow, by IPG's data.
 
-90
-00:05:19,227 --> 00:05:21,750
-by IPG's guide.
+73
+00:04:45,967 --> 00:04:47,277
+When the board disarms,
 
-91
-00:05:22,200 --> 00:05:25,510
-What matters more is what happens
-when something goes wrong.
+74
+00:04:47,327 --> 00:04:52,217
+the clamp pulls the output below
+0.1 volts in 1.1 microseconds
 
-92
-00:05:25,560 --> 00:05:30,600
-When the Pico resets, the DAC on the
-isolated side would hold its last value.
+75
+00:04:52,267 --> 00:04:55,917
+and holds it near
+26 millivolts, simulated.
 
-93
-00:05:30,650 --> 00:05:34,270
-The clamp pulls the output
-to 0 in TODO microseconds.
+76
+00:04:55,967 --> 00:05:00,457
+At the hot worst case it holds
+104, just over 1 percent;
 
-94
-00:05:34,320 --> 00:05:38,950
-On power-up and power loss, it
-never rises above TODO millivolts.
+77
+00:05:00,507 --> 00:05:05,217
+a 10 kilohm resistor in place of
+1 kilohm would bring that to 10.
 
-95
-00:05:39,400 --> 00:05:43,400
-The watchdog's worst case, with
-every part at its tolerance limit:
+78
+00:05:05,667 --> 00:05:10,177
+The watchdogs, with every part at its
+tolerance limit: when the frames stop,
 
-96
-00:05:43,450 --> 00:05:45,210
-from the last heartbeat to the gate output
+79
+00:05:10,227 --> 00:05:13,467
+the gate goes low within 38 microseconds;
 
-97
-00:05:45,260 --> 00:05:48,940
-going low takes TODO
-milliseconds, simulated.
+80
+00:05:13,517 --> 00:05:17,997
+when the firmware hangs, within
+6.1 milliseconds, simulated.
 
-98
-00:05:48,990 --> 00:05:53,250
-The laser's own gate input
-adds about 20 microseconds.
+81
+00:05:18,047 --> 00:05:21,157
+In a Monte Carlo run neither
+trips in normal running,
 
-99
-00:05:53,700 --> 00:05:55,570
+82
+00:05:21,207 --> 00:05:25,450
+with margins of 2.7 and 1.7 times.
+
+83
+00:05:25,900 --> 00:05:27,980
+The simulation found one bug:
+
+84
+00:05:28,030 --> 00:05:32,450
+at power-up the heartbeat permit read
+true for a quarter second with no host.
+
+85
+00:05:32,500 --> 00:05:34,970
+The board now triggers it on
+the heartbeat's falling edge,
+
+86
+00:05:35,020 --> 00:05:37,250
+and the gate stays off.
+
+87
+00:05:37,700 --> 00:05:39,450
 The 24 volt input.
 
+88
+00:05:39,500 --> 00:05:43,680
+A 58 volt load dump passes without
+the surge diode conducting.
+
+89
+00:05:43,730 --> 00:05:46,130
+A half-kilovolt surge blows the fuse,
+
+90
+00:05:46,180 --> 00:05:50,600
+and the buck's input stays at
+or under 100 volts, its rating.
+
+91
+00:05:50,650 --> 00:05:52,970
+A negative surge is the weak spot:
+
+92
+00:05:53,020 --> 00:05:56,880
+473 volts across the
+100 volt reverse diode,
+
+93
+00:05:56,930 --> 00:06:02,150
+so the simulation suggests a two-way
+surge diode and a 200 volt part.
+
+94
+00:06:02,600 --> 00:06:05,960
+The isolated supplies hold
+from light to full load:
+
+95
+00:06:06,010 --> 00:06:09,120
+the head's 3.3 volts within 2 millivolts,
+
+96
+00:06:09,170 --> 00:06:15,150
+and the laser side's 12 volts
+between 12.0 and 12.9, simulated.
+
+97
+00:06:15,600 --> 00:06:21,160
+On the board, the RS-422 pairs
+come out at 94 to 117 ohms,
+
+98
+00:06:21,210 --> 00:06:24,820
+but their legs are only
+18 to 31 millimeters long,
+
+99
+00:06:24,870 --> 00:06:26,480
+too short to matter.
+
 100
-00:05:55,620 --> 00:05:58,350
-In a 58 volt load-dump-style surge,
+00:06:26,530 --> 00:06:30,440
+The worst crosstalk, a reset line
+onto the host heartbeat input,
 
 101
-00:05:58,400 --> 00:06:02,690
-the buck's input peaks at TODO
-volts, under its 100 volt rating.
+00:06:30,490 --> 00:06:35,250
+is 374 millivolts against
+an 800 millivolt limit.
 
 102
-00:06:02,740 --> 00:06:04,810
-Reverse polarity is blocked.
+00:06:35,700 --> 00:06:40,600
+And heat: about 2.2 watts,
+4.0 at most, estimates.
 
 103
-00:06:04,860 --> 00:06:08,883
-Plugging in a live cable rings
-to TODO volts, simulated.
+00:06:40,650 --> 00:06:44,370
+In the closed box in 44 degree
+air, a bounding case,
 
 104
-00:06:09,333 --> 00:06:13,093
-The two isolated supplies,
-from no load to full load:
+00:06:44,420 --> 00:06:48,030
+the hottest part is the laser
+side's isolated supply:
 
 105
-00:06:13,143 --> 00:06:16,153
-the head's 3.3 volts stays regulated,
+00:06:48,080 --> 00:06:53,160
+74 degrees at typical load against
+an 85 degree rating, simulated.
 
 106
-00:06:16,203 --> 00:06:20,333
-and the laser side's 12 volts
-stays between TODO and TODO volts,
+00:06:53,210 --> 00:06:56,540
+With the Ethernet option at
+full load it reaches 89,
 
 107
-00:06:20,383 --> 00:06:22,683
-inside every part's rating.
+00:06:56,590 --> 00:07:00,100
+about 4 over; so is the
+gate's optocoupler.
 
 108
-00:06:23,133 --> 00:06:28,433
-On the board, a 2D field solver
-puts the RS-422 pairs at TODO ohms.
+00:07:00,150 --> 00:07:04,917
+In 25 degree room air, every
+part keeps 13 degrees of margin.
 
 109
-00:06:28,483 --> 00:06:32,593
-At 2 megahertz, traces this short
-barely act as transmission lines,
+00:07:05,367 --> 00:07:08,717
+Three enclosures were
+compared: die-cast aluminum,
 
 110
-00:06:32,643 --> 00:06:34,253
-so that matters little.
+00:07:08,767 --> 00:07:11,617
+a plastic DIN-rail
+housing with a steel can,
 
 111
-00:06:34,303 --> 00:06:39,283
-Crosstalk from the clock onto the analog
-line is TODO millivolts, simulated.
+00:07:11,667 --> 00:07:14,217
+and a box printed from
+conductive filament,
 
 112
-00:06:39,733 --> 00:06:40,603
-And heat.
+00:07:14,267 --> 00:07:18,217
+with their shielding calculated
+from 60 hertz to 2 megahertz.
 
 113
-00:06:40,653 --> 00:06:44,583
-The board dissipates about
-1.5 watts, an estimate.
+00:07:18,667 --> 00:07:21,227
+The aluminum box, lid on its 6 screws,
 
 114
-00:06:44,633 --> 00:06:47,523
-In its enclosure, in
-cabinet air at 44 degrees,
+00:07:21,277 --> 00:07:26,597
+gives about 52 decibels at 2 megahertz,
+58 with a gasket, a model.
 
 115
-00:06:47,573 --> 00:06:50,493
-an upper bound from the
-back-reflection study,
+00:07:26,647 --> 00:07:31,267
+Conductive PLA is about 4 million
+times more resistive than aluminum,
 
 116
-00:06:50,543 --> 00:06:54,583
-the hottest part reaches TODO
-degrees, inside its rating.
+00:07:31,317 --> 00:07:32,917
+and gives about 9.
 
 117
-00:06:55,033 --> 00:06:58,823
-Three enclosures were compared:
-a die-cast aluminum box,
+00:07:32,967 --> 00:07:38,550
+At 60 hertz no thin box shields a magnetic
+field, so distance does that job.
 
 118
-00:06:58,873 --> 00:07:02,613
-a plastic DIN-rail housing with a
-steel shield can over the board,
+00:07:39,000 --> 00:07:43,340
+The choice: a Hammond
+1590D, die-cast aluminum.
 
 119
-00:07:02,663 --> 00:07:06,083
-and a box 3D printed from
-conductive filament.
+00:07:43,390 --> 00:07:47,990
+The board sits on four brass standoffs
+with 27 millimeters to spare.
 
 120
-00:07:06,133 --> 00:07:09,183
-Their shielding was calculated
-from mains at 60 hertz,
+00:07:48,040 --> 00:07:51,170
+The DB-25's flange is clamped to the wall,
 
 121
-00:07:09,233 --> 00:07:12,453
-through the supplies'
-switching near 100 kilohertz,
+00:07:51,220 --> 00:07:53,800
+bonding the cable's shield
+all the way around,
 
 122
-00:07:12,503 --> 00:07:14,850
-to our own 2 megahertz clock.
+00:07:53,850 --> 00:07:56,950
+and a stud bonds the box
+to the cabinet's earth.
 
 123
-00:07:15,300 --> 00:07:18,900
-The aluminum box gives TODO
-decibels at 2 megahertz.
+00:07:57,400 --> 00:08:01,330
+It goes at P3, flat on the
+bench where the PC tower stood,
 
 124
-00:07:18,950 --> 00:07:22,100
-Conductive filament is
-about TODO ohm-centimeters,
+00:08:01,380 --> 00:08:03,200
+connector side to the back.
 
 125
-00:07:22,150 --> 00:07:26,750
-millions of times more resistive than
-aluminum, and gives TODO decibels.
+00:08:03,250 --> 00:08:07,583
+With the PC gone, the model shows
+no clashes with anything around it.
 
 126
-00:07:26,800 --> 00:07:30,540
-At 60 hertz, no thin box
-shields a magnetic field well,
+00:08:08,033 --> 00:08:09,233
+Why P3?
 
 127
-00:07:30,590 --> 00:07:32,783
-so distance does that job.
+00:08:09,283 --> 00:08:12,683
+A field model built from
+FT-1's CAD places the heaters,
 
 128
-00:07:33,233 --> 00:07:34,523
-The choice: TODO.
+00:08:12,733 --> 00:08:15,533
+relays, motors and mains wiring.
 
 129
-00:07:34,573 --> 00:07:36,873
-The board sits on four standoffs.
+00:08:15,583 --> 00:08:22,983
+At P3 the mains field is 0.24 microtesla,
+simulated; in the cabinet, 7.7 to 31.
 
 130
-00:07:36,923 --> 00:07:39,923
-The DB-25's flange screws to the wall,
+00:08:23,033 --> 00:08:28,350
+In the closed box every net keeps
+at least 31 decibels of margin.
 
 131
-00:07:39,973 --> 00:07:43,623
-which bonds the cable's shield
-to the box all the way around.
+00:08:28,800 --> 00:08:31,570
+The scan head cable is the long antenna.
 
 132
-00:07:43,673 --> 00:07:46,963
-A cable gland takes the
-laser and status wiring,
+00:08:31,620 --> 00:08:35,920
+A fast burst on the mains cord puts
+24 millivolts of common mode on it
 
 133
-00:07:47,013 --> 00:07:50,116
-and a ground stud bonds
-the box to the cabinet.
+00:08:35,970 --> 00:08:38,050
+with the braid clamped
+all around at both ends,
 
 134
-00:07:50,567 --> 00:07:53,657
-Here it is in FT-1's cabinet model, TODO.
+00:08:38,100 --> 00:08:42,910
+and 0.5 volts with a
+50 millimeter pigtail, a model.
 
 135
-00:07:53,707 --> 00:07:56,717
-The model shows no clashes
-with anything around it.
+00:08:42,960 --> 00:08:49,483
+With no braid, up to 137 volts: far
+past the receivers' 7 volt limit.
 
 136
-00:07:57,167 --> 00:07:58,437
-Which neighbors matter?
+00:08:49,933 --> 00:08:54,313
+So: the box at P3, its stud
+bonded to the cabinet's earth;
 
 137
-00:07:58,487 --> 00:08:02,207
-A field model of the cabinet,
-built from FT-1's CAD,
+00:08:54,363 --> 00:08:57,613
+a braided cable, clamped
+all around at both ends;
 
 138
-00:08:02,257 --> 00:08:04,727
-puts the heater supply, the heater cables,
+00:08:57,663 --> 00:09:00,483
+100 millimeters from
+mains and heater wiring,
 
 139
-00:08:04,777 --> 00:08:06,277
-the solid-state relays,
+00:09:00,533 --> 00:09:03,183
+crossing other cables at right angles.
 
 140
-00:08:06,327 --> 00:08:09,957
-the motor leads and the mains
-wiring where they actually are.
+00:09:03,633 --> 00:09:09,673
+From JLC's site, read live:
+5 bare boards cost $40.70.
 
 141
-00:08:10,007 --> 00:08:13,050
-The biggest coupling onto
-the board comes from TODO.
+00:09:09,723 --> 00:09:14,003
+Five assembled boards with
+parts come to about $389,
 
 142
-00:08:13,500 --> 00:08:18,690
-On the DB-25 cable, the induced noise
-is TODO with an unshielded cable,
+00:09:14,053 --> 00:09:19,123
+or $555 delivered with shipping
+and the 35 percent tariff,
 
 143
-00:08:18,740 --> 00:08:22,710
-and TODO with a shielded one
-bonded to the box, simulated.
+00:09:19,173 --> 00:09:21,053
+estimates from live reads.
 
 144
-00:08:22,760 --> 00:08:27,883
-The RS-422 receivers tolerate
-TODO, so the margin is TODO.
+00:09:21,103 --> 00:09:25,850
+They arrive 7 to 10 working days
+after a paid order, also an estimate.
 
 145
-00:08:28,333 --> 00:08:29,523
-So: TODO.
+00:09:26,300 --> 00:09:29,310
+Next is the firmware from issue 549,
 
 146
-00:08:29,573 --> 00:08:32,343
-Keep the scan head cable away
-from the heater and motor cables,
+00:09:29,360 --> 00:09:34,110
+then a bench test with the guide beam
+only and a scope on every test point.
 
 147
-00:08:32,393 --> 00:08:35,933
-and cross them at right
-angles where they must meet.
-
-148
-00:08:35,983 --> 00:08:37,983
-Bond the box to the cabinet at one stud,
-
-149
-00:08:38,033 --> 00:08:41,450
-and the cable shield to
-the box at the connector.
-
-150
-00:08:41,900 --> 00:08:44,300
-From JLC's site, read live:
-
-151
-00:08:44,350 --> 00:08:48,890
-5 assembled boards cost TODO
-dollars, and 5 bare boards TODO.
-
-152
-00:08:48,940 --> 00:08:54,983
-With JLC's build time, shipping and BYU's
-ordering, they arrive in about TODO.
-
-153
-00:08:55,433 --> 00:09:00,503
-Next is the firmware from issue
-549: the Pico's PIO for the frames,
-
-154
-00:09:00,553 --> 00:09:03,843
-DMA to feed it, and the
-second core for streaming.
-
-155
-00:09:03,893 --> 00:09:08,063
-Then a bench test with the guide beam
-only and a scope on every test point,
-
-156
-00:09:08,113 --> 00:09:09,833
-before the laser fires.
-
-157
-00:09:09,883 --> 00:09:15,793
-The KiCad files, the simulations and the
-code behind this video are in issue 551.
-
-158
-00:09:15,843 --> 00:09:17,750
-Questions go there too.
+00:09:34,160 --> 00:09:38,650
+The files and the code behind
+this video are in issue 551.

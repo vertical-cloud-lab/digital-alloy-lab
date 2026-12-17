@@ -1,7 +1,7 @@
 0:00 What the board does
-0:55 Four isolated islands
-1:49 The layout, part by part
-4:47 What the simulations show
-6:54 The enclosure
-7:56 Interference in the cabinet
-8:41 Cost and next steps
+0:40 Four isolated islands
+1:19 The layout, part by part
+4:09 What the simulations show
+7:04 The enclosure
+8:07 Interference in the cabinet
+9:03 Cost and next steps

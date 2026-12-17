@@ -45,6 +45,9 @@ SAY = {
     "power-up": "power up", "issue 549": "issue five forty-nine", "issue 551": "issue five fifty-one",
     "16-bit": "sixteen bit", "3.3 volt": "three point three volt", "3.3 volts": "three point three volts",
     "0 to 10 volt": "zero to ten volt", "Schottky": "shot-key", "XY": "X Y",
+    "P1": "P one", "P2": "P two", "P3": "P three", "P3?": "P three?", "1590D": "fifteen ninety D",
+    "AND gates": "and-gates", "final AND": "final and", "RESET": "reset", "PLA": "P L A", "UPS": "U P S",
+    "CAD": "cad", "issue 550": "issue five fifty",
 }
 ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
@@ -71,10 +74,18 @@ def num_words(tok: str) -> str:
     return int_words(int(tok))
 
 
+def money(m) -> str:
+    """"$40.70" is "forty dollars and seventy cents", "$389" is "three hundred eighty-nine dollars"."""
+    d, c = int(m.group(1).replace(",", "")), m.group(2)
+    s = int_words(d) + (" dollar" if d == 1 else " dollars")
+    return s + (f" and {int_words(int(c))} cents" if c and int(c) else "")
+
+
 def spoken(t: str) -> str:
     for k in sorted(SAY, key=len, reverse=True):
         t = re.sub(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", SAY[k], t)
-    t = t.replace("°", " degrees").replace("µs", " microseconds")
+    t = t.replace("°", " degrees").replace("µs", " microseconds").replace("%", " percent")
+    t = re.sub(r"\$(\d[\d,]*)(?:\.(\d{2}))?", money, t)
     t = re.sub(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])\d+(?:\.\d+)?", lambda m: num_words(m.group(0)), t)
     return re.sub(r"\s+", " ", t).strip()
 

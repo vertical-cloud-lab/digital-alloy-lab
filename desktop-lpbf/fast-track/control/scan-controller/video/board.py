@@ -55,8 +55,12 @@ def fnum(x) -> float:
 
 # ---------------------------------------------------------------- the board
 def board_file() -> Path | None:
+    """The routed board (kicad/scan-controller.kicad_pcb); any other board file only if that one is missing."""
+    routed = SC / "kicad" / "scan-controller.kicad_pcb"
+    if routed.exists():
+        return routed
     for p in sorted((SC / "kicad").glob("**/*.kicad_pcb")):
-        if "backup" not in p.parts and not p.name.startswith("_"):
+        if "backup" not in p.parts and not p.name.startswith("_") and "unrouted" not in p.name:
             return p
     return None
 
@@ -158,6 +162,18 @@ def fallback() -> dict:
 
 def load() -> dict:
     return parse() or fallback()
+
+
+def refs(b: dict, names) -> list[dict]:
+    """Footprints by reference (a list, or a space-separated string)."""
+    names = set(names.split() if isinstance(names, str) else names)
+    return [f for f in b["footprints"] if f["ref"] in names]
+
+
+def bbox(fps: list[dict], margin: float = 0.0):
+    """The union of the footprints' pad boxes, in board mm (x0, y0, x1, y1)."""
+    return (min(f["bbox"][0] for f in fps) - margin, min(f["bbox"][1] for f in fps) - margin,
+            max(f["bbox"][2] for f in fps) + margin, max(f["bbox"][3] for f in fps) + margin)
 
 
 def match(b: dict, pattern: str) -> list[dict]:

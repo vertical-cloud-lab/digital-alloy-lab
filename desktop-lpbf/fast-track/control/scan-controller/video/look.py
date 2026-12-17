@@ -74,8 +74,26 @@ def check_fonts(fig):
     assert not bad, f"text under {MIN_PT} pt: {bad}"
 
 
+SAFE_X, SAFE_Y = 24, 12      # px: text keeps at least this far from the frame's sides, top and bottom
+
+
+def check_bounds(fig):
+    """Every piece of text lies inside the frame with a small margin (a headline or label that runs off the edge, or
+    touches it, is an error)."""
+    r = fig.canvas.get_renderer()
+    W, H = fig.bbox.width, fig.bbox.height
+    bad = []
+    for t in fig.findobj(mtext.Text):
+        if t.get_text().strip() and t.get_visible():
+            bb = t.get_window_extent(r)
+            if bb.x0 < SAFE_X or bb.y0 < SAFE_Y or bb.x1 > W - SAFE_X or bb.y1 > H - SAFE_Y:
+                bad.append(t.get_text()[:40])
+    assert not bad, f"text off the frame or too close to its edge: {bad}"
+
+
 def save(fig, path):
     check_fonts(fig)
+    check_bounds(fig)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=DPI, facecolor="white")
