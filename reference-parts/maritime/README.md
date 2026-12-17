@@ -110,17 +110,52 @@ submarines and an FPSO.
 | 313 printed deck drain coamings (MARMC, 2022) | material not stated; made to work with composite drain inserts | [DVIDS](https://www.dvidshub.net/news/431713) |
 | Overboard discharge scuppers for five destroyers (NSWC Carderock with MARMC) | polymer | [NAVSEA](https://www.navsea.navy.mil/Media/News/Article/3460793/carderock-designs-3d-printed-overboard-discharge-scupper-technology/) |
 | Impeller photographed at the Navy's AM Center of Excellence (April 2026) | no ship, system or status given | [USNI News](https://news.usni.org/?p=123296) |
-| Polymer and composite parts (scupper plugs, a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts) | not metal | the research notes in the catalog rows |
+| Water pump motor shaft of USS *George H.W. Bush* (CVN 77), cold spray repair at Norfolk Naval Shipyard (2020) | the source does not name the pump's system, and on a nuclear carrier it could be in the propulsion plant | [US Navy](https://www.navy.mil/Press-Office/News-Stories/Article/2283841/first-organically-executed-cold-spray-repair-developed-and-completed-at-nnsy/) |
+| Pressure-regulating valve body for VACCO (Penn United, July 2026) | same maker, copper-nickel and program as the cataloged Seawolf PL-30 PRV body; no hull or part number to tell them apart | trade press |
+| Parts not named: Babcock's Project Tampa parts, the hatch knob printed aboard MV *Asterix* at RIMPAC 2026 (installation not stated), Wärtsilä's "critical engine component", the POSH *Teal* trial (planned), Navantia's ventilation grilles on *Monte Udala* (material not stated), the Spanish Navy's Rota center, ABB Turbocharging's printed spares, the cold spray repairs on USS *Hyman G. Rickover*, USS *North Dakota*, USS *Virginia* (a "deck plate") and USS *San Francisco* (a "seawater component"), the "30+ parts installed" by the Navy's AM Center of Excellence, APL's wire-laser DED part for an amphibious ship, and a sanitation-system valve at Bangor that was only scheduled for installation | no part, ship or status named well enough to catalog or reconstruct | the retry's search notes (issue 574) |
+| Shore-side or onshore parts: 3D Metalforge heat-exchanger tubes at Shell's Jurong Island site, an Equinor/Fieldmade fan, a Shell clamp | not on a ship or offshore installation (or the site is not stated) | the retry's search notes |
+| Lab, trial or process only: Tru-Marine's turbocharger nozzle ring (lab), the Royal Netherlands Navy's Zetamix trial, Kongsberg Ferrotech's subsea repair process (in qualification, no part named), a SPEE3D bronze propeller demonstrator | no part in service, qualified or in qualification testing | the retry's search notes; [Edison wave 3](edison/) |
+| Printers and programs, not parts: HMM's and HD Hyundai's onboard printers, KR's AM process certificate, the hybrid printer on USS *Theodore Roosevelt*, NUWC Keyport's EOS M290 qualification, Norsk Titanium's Navy contract, SPEE3D's shipboard demonstrations, Austal's and AML3D's printers, NPS CAMRE, BlueForge | capability, not a part | the retry's search notes |
+| Petrobras P-58 printed part | not verified in a primary source | — |
+| Polymer and composite parts (scupper plugs, a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts, a pump rotor at SERMC, fuse box covers for USS *Lake Erie*, a Coast Guard bow thruster repair, a Wärtsilä lifting tool, a handwheel on Petrobras P-74) | not metal | the research notes in the catalog rows |
 | Downhole oil and gas tools | belong to the energy thread (issue 578) | — |
 
 ## Search coverage
 
-The web search budget for this run ran out about 30 minutes in. After that, parts were added from pages already
-found, from the Edison literature searches in [`edison/`](edison/) and by fetching known pages directly. Areas a
-follow-up should search: Military Sealift Command, NUWC Keyport and the other warfare centers, the Bath, Ingalls and
-Austal yards, the Royal Navy, Royal Australian Navy and Japan Maritime Self-Defense Force, ClassNK and Korean
-Register approvals, and the 2023 Surface Navy Association slides that reportedly show a printed deck drain on USS
-*Laboon* and an approved bilge strainer for an attack submarine (the copy found was unreadable).
+The first attempt's web search budget ran out about 30 minutes in. It then added parts from pages it had already
+found, from the Edison literature searches in [`edison/`](edison/), and by fetching known pages directly. The retry
+(the same job, after the first attempt ran out of usage credits) searched again:
+
+- **US Navy, Coast Guard and US yards.** About 60 searches covered:
+  - the four public shipyards, the regional maintenance centers, the warfare centers (Carderock, Philadelphia,
+    Keyport, Crane, Port Hueneme), the Navy's AM Center of Excellence in Danville, and the submarine industrial base;
+  - Military Sealift Command, the Coast Guard Yard, Army and Marine Corps watercraft;
+  - Bath, Ingalls, Newport News, Electric Boat, NASSCO and Fincantieri Marinette.
+
+  This added the Fairbanks Morse/Hunt Valve SUBSAFE Level I tailpiece and the three cold spray repairs. Nearly
+  everything else was already cataloged or is screened out above.
+- **Allied navies, class societies and commercial shipping.** This covered:
+  - Royal Navy, Royal Australian Navy, Royal Canadian Navy, Royal Netherlands Navy, Spanish and Indian navies,
+    Japan Maritime Self-Defense Force;
+  - ABS, DNV, Lloyd's Register, BV, ClassNK, KR;
+  - Wilhelmsen, Maersk, Wärtsilä, MAN, Kongsberg, the Singapore and Rotterdam programs, and Petrobras.
+
+  This added the Port of Rotterdam's WAAM bollards.
+- **Direct reads.**
+  - NAVSEA's January 2023 Surface Navy Association slides, read through the lab's browser rig: the SSN metal bilge
+    strainer.
+  - Seapower: the PL114 copper-nickel angle valve, the Danville center's 100th part.
+  - USNI News: the hangar-door bracket's alloy and route.
+- **Edison wave 3** (allied navies and coast guards; class-approved spares 2023-2026; US warfare centers and yards)
+  named no part that was not already cataloged.
+
+Still thin:
+
+- sources not in English (Japanese, Korean, Chinese, Spanish, Italian and Norwegian trade press were reached only
+  through English queries);
+- LinkedIn posts, which were not fetched;
+- paywalled trade press;
+- the unnamed parts above, which may become catalogable when their makers publish more.
 
 ## Rebuilding
 

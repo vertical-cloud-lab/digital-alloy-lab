@@ -24,12 +24,12 @@ builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they 
 | Part | Status | Reconstruction |
 |---|---|---|
 | Deck drain, Virginia-class SSN 802 *Oklahoma* (HII Newport News, GD Electric Boat) | printed 2023, installed by Sept 2025 | [grade C](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md) |
-| Welded CuNi flange, USS *Washington* (SSN 787), Portsmouth Naval Shipyard | installed 18 March 2026 | [model](pnsy-ssn787-cuni-welded-flange/RECONSTRUCTION.md) |
+| Welded CuNi flange, USS *Washington* (SSN 787), Portsmouth Naval Shipyard | installed 18 March 2026 | [grade D](pnsy-ssn787-cuni-welded-flange/RECONSTRUCTION.md) |
 | Flushing-water pressure-reducing valve body, Seawolf class (CuNi LPBF) | installed 2026 | [grade C](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md) |
-| CuNi tailpieces for a Virginia-class boat (AML3D, wire-arc) | prototypes delivered for trials, Jan 2025 | [model](aml3d-virginia-cuni-tailpiece-prototypes/RECONSTRUCTION.md) |
-| CuNi valve assembly (Hunt Valve with Lincoln Electric) | contract to make it for installation, April 2024 | [model](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md) |
-| CuNi angle valve (PL114) for USS *Pennsylvania* (SSBN 735), LPBF on an EOS M400 at the Navy's AM Center of Excellence | printed (the center's 100th part, August 2024), requested by Puget Sound Naval Shipyard | [model](amcoe-ssbn735-cuni-angle-valve-pl114/RECONSTRUCTION.md) |
-| Metal bilge strainer for attack submarines (alloy not published) | approved by NAVSEA (January 2023 briefing) | [model](navsea-ssn-am-metal-bilge-strainer/RECONSTRUCTION.md) |
+| CuNi tailpieces for a Virginia-class boat (AML3D, wire-arc) | prototypes delivered for trials, Jan 2025 | [grade D](aml3d-virginia-cuni-tailpiece-prototypes/RECONSTRUCTION.md) |
+| CuNi valve assembly (Hunt Valve with Lincoln Electric) | contract to make it for installation, April 2024 | [grade C](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md) |
+| CuNi angle valve (PL114) for USS *Pennsylvania* (SSBN 735), LPBF on an EOS M400 at the Navy's AM Center of Excellence | printed (the center's 100th part, August 2024), requested by Puget Sound Naval Shipyard | [grade D](amcoe-ssbn735-cuni-angle-valve-pl114/RECONSTRUCTION.md) |
+| Metal bilge strainer for attack submarines (alloy not published) | approved by NAVSEA (January 2023 briefing) | [grade D](navsea-ssn-am-metal-bilge-strainer/RECONSTRUCTION.md) |
 | CuNi ship service ball valves (wire-arc), trim and drain valve tailpiece, Austal CuNi fluid-control parts | produced or on order, 2025-2026 | see the catalog |
 
 **Customers.** The Navy's Maritime Industrial Base (MIB) and Submarine Industrial Base (SIB) program offices and
@@ -97,8 +97,8 @@ coupons and the deck drain's lip section on FT-1 from atomizer powder; run a twi
 | Marotta MV286A chilled-water solenoid valve body, IN625 LPBF, USS *Sampson* (DDG 102) | installed 2025; three valves aboard; first printed parts with manufacturer part numbers and NSNs | [grade C](marotta-ddg102-mv286a-chilled-water-valve/RECONSTRUCTION.md) |
 | Flushing-water PRV body, Seawolf class (CuNi LPBF) | installed 2026 | [grade C](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md) |
 | Compact double block and bleed valve, Vår Energi (Valland, LPBF) | in service | [grade C](valland-var-energi-pvt-compact-dbb-valve/RECONSTRUCTION.md) |
-| Monoflange DBB valve, Woodside Goodwyn A platform | in service since 2022 | [model](woodside-goodwyn-a-monoflange-dbb-valve/RECONSTRUCTION.md) |
-| Anti-surge valve disk stack, TotalEnergies Denmark (IMI, nickel alloy) | installed 2026 (sour gas) | [model](imi-totalenergies-denmark-anti-surge-valve-disk-stack/RECONSTRUCTION.md) |
+| Monoflange DBB valve, Woodside Goodwyn A platform | in service since 2022 | [grade D](woodside-goodwyn-a-monoflange-dbb-valve/RECONSTRUCTION.md) |
+| Anti-surge valve disk stack, TotalEnergies Denmark (IMI, nickel alloy) | installed 2026 (sour gas) | [grade D](imi-totalenergies-denmark-anti-surge-valve-disk-stack/RECONSTRUCTION.md) |
 
 **Customers.** Navy program offices and fleet maintenance (the Marotta valve was funded through MSTIC, a Navy
 other-transaction consortium), with the Defense Logistics Agency stocking the part now that it has a National Stock
@@ -148,11 +148,11 @@ plan a twin campaign around one body family.
 
 | Part | Status | Reconstruction |
 |---|---|---|
-| Ten printed ventilation diffusers, USS *Nevada* (SSBN 733) (alloy not published) | installed; "the first significant Navy procurement of metal additive parts" | [model](ssbn733-nevada-am-ventilation-diffusers/RECONSTRUCTION.md) |
-| Vent diffuser cover for USS *Kentucky* (SSBN 737), aluminum LPBF (Marine Depot Maintenance Command) | delivered 2023 | [model](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md) |
+| Ten printed ventilation diffusers, USS *Nevada* (SSBN 733) (alloy not published) | installed; "the first significant Navy procurement of metal additive parts" | [grade D](ssbn733-nevada-am-ventilation-diffusers/RECONSTRUCTION.md) |
+| Vent diffuser cover for USS *Kentucky* (SSBN 737), aluminum LPBF (Marine Depot Maintenance Command) | delivered 2023 | [grade D](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md) |
 | Valve handwheel, antenna seal band bracket, light bracket and fire-hose spanner wrench, USS *Essex* (LHD 2), aluminum liquid-metal jetting | printed aboard, RIMPAC 2022 | see the catalog |
 | Sound-powered phone cap and low-pressure air test fitting, USS *San Diego* (LPD 22) | printed aboard, 2024 | see the catalog |
-| Shaft-bearing oil scraper, French Navy frigates, aluminum LPBF (AddUp) | tested aboard; AddUp is now a listed supplier | [model](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md) |
+| Shaft-bearing oil scraper, French Navy frigates, aluminum LPBF (AddUp) | tested aboard; AddUp is now a listed supplier | [grade D](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md) |
 
 **Customers.** Submarine and surface-ship maintenance activities (Trident Refit Facility Bangor received the
 Kentucky cover; NSWC Philadelphia provisioned printed ventilation diffusers in the supply system), the ships themselves (the MIB
