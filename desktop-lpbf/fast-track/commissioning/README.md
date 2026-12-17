@@ -216,6 +216,9 @@ rise: 40 W gives 1.15 K, about ±3 %. Catch the flow again at that setting.
   twice the calorimeter's uncertainty at 200–400 W).
 - **Stability:** at 300 W for 10 min, 30 s means stay within **±1 %**. IPG gives ±0.5 % over 4 h for the YLR series
   (source: datasheet rev 2/26).
+  - A drifting inlet reads as power: the outlet lags the inlet by the dump's time constant, so an inlet ramp of
+    0.2 K/min with τ = 25 s shows as 0.08 K, 4 % at 300 W (model). If the zero shows the chiller's ripple, take the
+    means over whole chiller cycles instead of 30 s.
 - **Monotone:** each step delivers more than the one below it.
 
 **If it fails.**
