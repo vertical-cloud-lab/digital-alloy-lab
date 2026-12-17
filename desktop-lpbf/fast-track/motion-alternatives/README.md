@@ -395,6 +395,7 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
   - Amazon, after one read ("Continued access by an unauthorized AI agent violates Amazon's Conditions of Use");
   - Zoro (a slide check);
   - Arducam (Cloudflare);
+  - Digi-Key's search, when looking for a shorter version of the recoater's cordset (Cloudflare, 04:36 UTC);
   - eBay's search pages.
 - **Modeled:**
   - the dates (`dates.py` on `shop/byu_orders.py`);
