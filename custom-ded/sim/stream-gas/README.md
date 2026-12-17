@@ -45,8 +45,6 @@ meeting 14 mm below the exit.
   4. **Measure before trusting these numbers.** Shoot powder at a slide at a few heights, or film it with a laser
      sheet, to get the lab head's real divergence. It moves the waist from 2.1 to 4.1 mm.
 
-
-
 **Oxygen at the melt pool** ([`shield.py`](shield.py), [`run_shield.py`](run_shield.py),
 [`figures/shield_o2.png`](figures/shield_o2.png)). With the lab's 4-jet head at 14 mm standoff:
 
@@ -182,7 +180,6 @@ The statistical noise is about ±0.01 mm on the waist and ±0.01 on the catchmen
   but changes the nearly ballistic waist little (estimate). The cluster runs in [`../cluster`](../cluster)
   include the coupling.
 - **Use:** the catchment is a geometric upper bound on powder efficiency.
-
 
 ## 2. Shielding gas: method, validation, uncertainty
 
