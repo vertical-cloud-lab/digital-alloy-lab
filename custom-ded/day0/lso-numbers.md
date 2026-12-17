@@ -6,7 +6,7 @@ Inputs: 1000 W (and 1500 W, decision 3) CW at 1080 nm, 50 µm core, collimator f
 
 | Quantity | 1 kW | 1.5 kW | Basis |
 |---|---|---|---|
-| MPE, eye, 10 s (IR aversion basis) | 5.06 mW/cm² | same | ICNIRP 2013 Table 5; ANSI Z136.1-2000 Table A as the NIU manual reproduces it; `safety/laser_hazard.py` |
+| MPE, eye, 10 s (unintentional viewing; no aversion response in the IR) | 5.06 mW/cm² | same | ICNIRP 2013 Table 5; ANSI Z136.1-2000 Table A as the NIU manual reproduces it; `safety/laser_hazard.py` |
 | MPE, eye, 30,000 s (a working day; the basis for a Class 1 window) | 5.00 mW/cm² | same | same |
 | MPE, skin, 10 s | 0.98 W/cm² | same | ICNIRP 2013 Table 7; Z136.1-2000 Table B via NIU (C_A = 5 above 1,050 nm) |
 | Class 1 accessible emission limit (from 10 s on; 100 s is the Class 1 time base here) | 1.92 mW | same | MPE(30,000 s) x 7 mm pupil (0.385 cm²); IEC 60825-1's 3.9e-4 C4 C7 W, with C4 = 5 and C7 = 1, gives 1.95 mW: use 1.95 mW to classify |

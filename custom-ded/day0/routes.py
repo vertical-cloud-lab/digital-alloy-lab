@@ -130,36 +130,55 @@ def sizing() -> list[dict]:
                      egc=f"#{egc_for(o15)} Cu", vd_pct=c15["vd_pct"],
                      note=f"{i15:.1f} A x 1.25 = {1.25 * i15:.1f} A: a 1.5 kW laser needs a {o15} A two-pole circuit "
                           "(it does not fit b')"))
-    lim = PB.LIM["c40i"][0]
+    lim, lim30 = PB.LIM["c40i"][0], PB.LIM["c40i30"][0]
     ia = load("c40i", LASER_1KW)
     ocpd_c = PB.fact("xfmr_secondary_ocpd_amps")
     c = conductor_for(ocpd_c, ia, 231, RUN_C_M["expected"], 1)   # the laser's phase, line to neutral
-    rows.append(dict(route="c'1-c'3", case="1 kW on the 400Y/231 V secondary", load_a=ia, ocpd_a=ocpd_c,
+    rows.append(dict(route="c'2", case="1 kW on the 400Y/231 V secondary, a 60 A receptacle", load_a=ia, ocpd_a=ocpd_c,
                      conductor=f"#{c['size']} Cu (3 phases, neutral, ground)", egc=f"#{egc_for(ocpd_c)} Cu",
                      vd_pct=c["vd_pct"],
                      note=f"worst phase {ia:.1f} A (the laser's) against {lim:.1f} A continuous on the existing "
                           f"{ocpd_c} A fuses; conductors sized for the fuses, {RUN_C_M['expected']:.0f} m (estimate)"))
     ia15 = load("c40i", LASER_15KW)
-    rows.append(dict(route="c'1-c'3", case="1.5 kW on the 400Y/231 V secondary", load_a=ia15, ocpd_a=ocpd_c,
+    rows.append(dict(route="c'2", case="1.5 kW on the 400Y/231 V secondary", load_a=ia15, ocpd_a=ocpd_c,
                      conductor=f"#{c['size']} Cu (as above)", egc=f"#{egc_for(ocpd_c)} Cu", vd_pct=c["vd_pct"] * ia15 / ia,
-                     note=f"worst phase {ia15:.1f} A against {lim:.1f} A: a 1.5 kW laser fits too"))
+                     note=f"worst phase {ia15:.1f} A against {lim:.1f} A: "
+                          + ("a 1.5 kW laser fits too" if ia15 <= lim else "a 1.5 kW laser doesn't fit")))
+    dev = PB.fact("iec60309_listed_amps")
+    rows.append(dict(route="c'1, c'3", case=f"1 kW behind a {dev} A device", load_a=ia, ocpd_a=dev,
+                     conductor="existing (c'1); #10 Cu (c'3)", egc=f"#{egc_for(dev)} Cu", vd_pct=float("nan"),
+                     note=f"worst phase {ia:.1f} A against {lim30:.1f} A: 80 % of the shared receptacle's {dev} A "
+                          f"listing (c'1, assumed, question B3) or of the DED's {dev} A breaker (c'3)"))
+    rows.append(dict(route="c'1, c'3", case=f"1.5 kW behind a {dev} A device", load_a=ia15, ocpd_a=dev,
+                     conductor="(as above)", egc=f"#{egc_for(dev)} Cu", vd_pct=float("nan"),
+                     note=f"worst phase {ia15:.1f} A against {lim30:.1f} A: "
+                          + ("a 1.5 kW laser fits too" if ia15 <= lim30 else "a 1.5 kW laser doesn't fit")))
     kva = PB.fact("xfmr_kva")
     fla_p = kva * 1000 / (math.sqrt(3) * 480)
     fla_s = PB.xfmr_fla(kva)
     p_new, s_new = 60, 60
-    cp = conductor_for(p_new, fla_p, 480, RUN_PRIMARY_M["expected"], 3)
-    rows.append(dict(route="c''", case=f"{kva} kVA primary at {p_new} A, 480 V", load_a=fla_p, ocpd_a=p_new,
+    # The 60 A secondary fuses cap what the transformer carries: the atomizer's 32 A plus the DED's worst phase, which
+    # the route keeps under 80 % of 60 A. Conductors are sized from the 60 A devices and that load (NEC 240.4,
+    # 215.2(A)), not from the transformer's full-load current, which the fuses never let it reach.
+    ia_cpp = load("c60p60", LASER_1KW)
+    atom = PB.fact("atomizer_amps")
+    load_s = atom + ia_cpp
+    load_p = load_s * 400 / 480
+    cp = conductor_for(p_new, load_p, 480, RUN_PRIMARY_M["expected"], 3)
+    rows.append(dict(route="c''", case=f"{kva} kVA primary at {p_new} A, 480 V", load_a=load_p, ocpd_a=p_new,
                      conductor=f"#{cp['size']} Cu", egc=f"#{egc_for(p_new)} Cu", vd_pct=cp["vd_pct"],
-                     note=f"full-load current {fla_p:.1f} A; with secondary protection NEC 450.3(B) allows the primary "
-                          f"breaker up to 250 % ({2.5 * fla_p:.0f} A); {p_new} A suits the 60 A VHU362 disconnect. "
-                          f"Breaker now {PB.fact('xfmr_primary_breaker_amps')} A; conductors must carry {p_new} A; "
-                          f"run {RUN_PRIMARY_M['expected']:.0f} m (estimate)"))
-    cs = conductor_for(s_new, fla_s, 400, 5.0, 3)
-    rows.append(dict(route="c''", case=f"{kva} kVA secondary fused at {s_new} A, 400Y/231 V", load_a=fla_s,
+                     note=f"the load behind the 60 A secondary fuses, {load_s:.1f} A at 400 V (atomizer {atom} A plus the "
+                          f"DED's worst phase {ia_cpp:.1f} A), is {load_p:.1f} A at 480 V, under the transformer's "
+                          f"{fla_p:.1f} A full-load current; NEC 450.3(B) allows the primary breaker up to 250 % of that "
+                          f"({2.5 * fla_p:.0f} A) with secondary protection, so {p_new} A suits it and the 60 A VHU362. "
+                          f"Breaker now {PB.fact('xfmr_primary_breaker_amps')} A; conductors sized for the {p_new} A "
+                          f"breaker; run {RUN_PRIMARY_M['expected']:.0f} m (estimate)"))
+    cs = conductor_for(s_new, load_s, 400, 5.0, 3)
+    rows.append(dict(route="c''", case=f"{kva} kVA secondary fused at {s_new} A, 400Y/231 V", load_a=load_s,
                      ocpd_a=s_new, conductor=f"#{cs['size']} Cu", egc=f"#{egc_for(s_new)} Cu", vd_pct=cs["vd_pct"],
-                     note=f"full-load current {fla_s:.1f} A; secondary protection up to 125 % ({1.25 * fla_s:.0f} A); "
-                          f"{s_new} A fuses (FRS-R-60) fit the 60 A VH362; conductors must carry {s_new} A; 5 m "
-                          "(estimate). The loads: atomizer 32 A plus the DED's worst phase"))
+                     note=f"the atomizer's {atom} A plus the DED's worst phase {ia_cpp:.1f} A; {s_new} A fuses (FRS-R-60) "
+                          f"fit the 60 A VH362 and stay under 125 % of the {fla_s:.1f} A full-load current "
+                          f"({1.25 * fla_s:.0f} A); conductors sized for the {s_new} A fuses; 5 m (estimate)"))
     return rows
 
 
@@ -167,12 +186,23 @@ def sizing() -> list[dict]:
 # 3. The voltage at the laser
 # ----------------------------------------------------------------------------------------------------------------
 # ANSI C84.1 Range A for a 208Y/120 V system, as PacifiCorp's standard 1C.2.1 reproduces it (Tables 1 and 2): service
-# voltage 197-218 V; utilization voltage (at the equipment, after the building's wiring) as low as 187 V. For a 480 V
-# system the service Range A is 456-504 V (+/-5 %), which the transformer passes on to its 231 V secondary unless its
-# taps are reset.
+# voltage 197-218 V; utilization voltage (at the equipment, after the building's wiring) as low as 187 V, which is 90 %
+# of nominal. The 480 V system is judged on the same basis, 90-105 % (432-504 V) at the transformer, so the 231 V
+# secondary's floor is 207.9 V before the drop across the transformer, and its ceiling 242.6 V with no load. The drop
+# is bounded by the nameplate's 4.30 % impedance times the fraction of full-load current drawn (an upper bound: the
+# full impedance, at any power factor). The nameplate's taps (433-504 V) can trim the secondary.
 C84 = "https://www.pacificpower.net/content/dam/pcorp/documents/en/pp-rmp/power-quality-standards/1C_2_1_PF.pdf"
 UTIL_208_RANGE_A = (187.0, 218.0)
-SEC_231_RANGE = (231 * 456 / 480, 231 * 504 / 480)     # the 480 V service range scaled to the secondary, no load
+UTIL_480_RANGE_A = (432.0, 504.0)
+XFMR_Z = 0.043
+
+
+def sec_231(phase_a: float) -> tuple[float, float]:
+    """The 231 V secondary's range at the equipment with phase_a amps on the busiest phase."""
+    fla = PB.xfmr_fla(PB.fact("xfmr_kva"))
+    return (231 * UTIL_480_RANGE_A[0] / 480 * (1 - XFMR_Z * phase_a / fla), 231 * UTIL_480_RANGE_A[1] / 480)
+
+
 BOOST = 1.10      # a 120x240 V primary, 12/24 V secondary buck-boost wired to boost 208 V by 24/240 (BOM line C08)
 LASER_INPUT = [
     # maker, input range (V), source
@@ -188,15 +218,20 @@ SUPPLIES = [
     ("208 V circuit (C84.1 Range A at the equipment)", UTIL_208_RANGE_A, 1.0, "the 208 V circuit"),
     ("208 V circuit with a 10 % boost (buck-boost, BOM C08)", (UTIL_208_RANGE_A[0] * BOOST, UTIL_208_RANGE_A[1] * BOOST),
      BOOST, "the 208 V circuit"),
-    ("231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)", SEC_231_RANGE, 1.0,
+    ("231 V from the transformer, the DED alone (c'1-c'3): 432-504 V on the 480 V side, the drop at the DED's load",
+     None, 1.0, "the 231 V secondary"),
+    ("231 V from the transformer, both running (c''): the drop at the atomizer's 32 A plus the DED's", None, 1.0,
      "the 231 V secondary"),
 ]
 
 
 def voltage_rows() -> list[dict]:
     rows = []
+    ded_alone = load("c40i", LASER_1KW)
+    both = PB.fact("atomizer_amps") + load("c60p60", LASER_1KW)
+    ranges = [s[1] for s in SUPPLIES[:2]] + [sec_231(ded_alone), sec_231(both)]
     for maker, (lo, hi), src in LASER_INPUT:
-        for label, (vmin, vmax), factor, base in SUPPLIES:
+        for (label, _, factor, base), (vmin, vmax) in zip(SUPPLIES, ranges):
             if vmin >= lo and vmax <= hi:
                 verdict = "inside over the whole range"
             elif vmin < lo and vmax > hi:
@@ -374,8 +409,14 @@ PRICES: dict[str, tuple[float, float, str, str, str]] = {
     "disc_2p60": (353.0, 483.76, "each", "du222rb dg222ugb dk", "60 A 2-pole non-fused safety switch, lockable "
                   "(Square D DU222RB $353.00 at se.com and Digi-Key)"),
     "rcpt_50": (64.58, 150.0, "each", "hbl9367 estimate", "NEMA 14-50R or 6-50R and its box (box estimate)"),
+    "rcpt_ps60": (300.0, 700.0, "each", "estimate", "60 A pin-and-sleeve receptacle (UL 60 A, 4 pins: two hots, neutral, "
+                  "ground) and its box: a 50 A receptacle can't go on a 60 A circuit (NEC 210.21(B)(1)); estimate"),
+    "iec_rcpt60": (400.0, 1000.0, "each", "estimate", "IEC 60309 63 A (UL 60 A) 3P+N+PE 380-415 V receptacle, red, for "
+                   "the DED behind the VH362's 40 A fuses: a 32 A (UL 30 A) one would be under its circuit's rating "
+                   "(NEC 210.21(B)(1)); estimate"),
     "rcpt_l2130": (55.0, 150.0, "each", "dk estimate", "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R "
-                   "$30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate)"),
+                   "$30.80 each in 50s to L2130RW $70.29 each in 10s at Digi-Key, which sells neither singly; the box "
+                   "$25-80, estimate)"),
     "iec_rcpt": (137.50, 485.0, "each", "me532r6w cd532r6w", "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: "
                  "Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)"),
     "iec_box": (60.0, 220.0, "each", "cd532r6w estimate", "a back box for it (Hubbell BB301W about $99-217 in search "
@@ -403,10 +444,10 @@ PRICES: dict[str, tuple[float, float, str, str, str]] = {
                  "$91.54 (Digi-Key)"),
     "disc_2p30": (177.0, 260.0, "each", "dk estimate", "30 A 2-pole non-fused safety switch, lockable, as the laser's "
                   "disconnect within reach (Square D DU221RB $177.00 at Digi-Key; high +45 %, estimate)"),
-    "rcpt_520": (15.0, 45.0, "each", "dk estimate", "NEMA 5-20R single receptacle, box and cover (Eaton 1877A $3.92 at "
-                 "Digi-Key; an industrial-grade device and the box, estimate)"),
-    "rcpt_620": (15.0, 45.0, "each", "dk estimate", "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 at "
-                 "Digi-Key; an industrial-grade device and the box, estimate)"),
+    "rcpt_520": (15.0, 45.0, "each", "dk estimate", "NEMA 5-20R single receptacle, box and cover (Eaton 1877A $3.92 "
+                 "each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"),
+    "rcpt_620": (15.0, 45.0, "each", "dk estimate", "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 "
+                 "each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"),
     "thhn12": (0.26, 0.40, "ft", "thhn12 estimate", "#12 THHN copper (Elliott $0.26; high +50 %, estimate)"),
     "emt12": (0.63, 1.20, "ft", "emt12 estimate", "1/2 in. EMT (Elliott $0.63/ft; high with fittings, estimate)"),
 }
@@ -461,7 +502,8 @@ def _route_defs(case: str = "expected") -> list[dict]:
              labor=[("mobilize", 0.5), ("emt34", lambda: rt), ("wire10", lambda: 5 * rt), ("rcpt", 1),
                     ("test", 0.5)],
              design_h=(0, 2), permit=(0, 250), lead_wk=(0.5, 3),
-             ded="an L21-30P plug and cord; the laser across two phases, the heater across another pair",
+             ded="an L21-30P plug and cord; the laser across two phases, the heater across another pair; a 208 to "
+                 "230 V buck-boost (BOM C08) unless the circuit holds its voltage (A6), as for (b')",
              limits="if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG "
                     "class 1 kW only"),
         dict(key="b'", scen="b40", name=f"A new {V1PA} V 40 A two-pole circuit (with a neutral) from panel 1PA",
@@ -477,36 +519,40 @@ def _route_defs(case: str = "expected") -> list[dict]:
              limits="JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 only with the heater "
                     "managed (31.1 of 32 A)"),
         dict(key="b'60", scen="b60", name=f"A new {V1PA} V 60 A two-pole circuit (for a 1.5 kW laser)",
-             facility="As (b') with a 60 A breaker and #6 copper",
+             facility="As (b') with a 60 A breaker, #6 copper and a 60 A pin-and-sleeve receptacle (a 50 A one "
+                      "can't go on a 60 A circuit), or the DED hardwired to the disconnect",
              material=[("brk_2p60", 1), ("thhn6", lambda: 3 * rb), ("thhn10", lambda: rb),
-                       ("emt34", lambda: rb), ("fittings", 1), ("disc_2p60", 1), ("rcpt_50", 1),
+                       ("emt34", lambda: rb), ("fittings", 1), ("disc_2p60", 1), ("rcpt_ps60", 1),
                        ("labels", 1)],
              labor=[("mobilize", 1), ("emt34", lambda: rb), ("wire6", lambda: 3 * rb),
                     ("wire10", lambda: rb), ("brk2p", 1), ("disc", 1), ("rcpt", 1), ("test", 1)],
              design_h=(0, 8), permit=(0, 250), lead_wk=(2, 8),
              ded="a hardwired feed or a 60 A pin-and-sleeve plug; the buck-boost as for (b')",
              limits="1.5 kW lasers; needs more of panel 1PA's capacity"),
-        dict(key="c'1", scen="c40i", name="One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle",
-             facility="Confirm the receptacle's rating and that it may serve either machine; label it; nothing installed",
+        dict(key="c'1", scen="c40i30", name="One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle",
+             facility="Confirm the receptacle's rating (B3: a 30 A listing on 40 A fuses doesn't meet NEC 210.21(B)(1) "
+                      "for either machine) and that it may serve either machine; label it; nothing installed",
              material=[("labels", 1)],
              labor=[("mobilize", 0.5), ("test", 0.5)],
              design_h=(0, 2), permit=(0, 0), lead_wk=(0.5, 2),
              ded="an IEC 60309 32 A 3P+N+PE (380-415 V) plug and a five-wire cord; a 231 to 120 V control transformer "
                  "for the feeders",
-             limits="never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs"),
+             limits="never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs; "
+                    "held to 24 A per phase if the receptacle is listed at 30 A (B3)"),
         dict(key="c'2", scen="c40i", name="A double-throw safety switch after the VH362, and a second receptacle",
              facility="A 60 A 600 V three-pole double-throw switch fed from the VH362, the atomizer's feed re-terminated, "
-                      f"and an IEC 60309 receptacle for the DED about {RUN_C_M['expected']:.0f} m away",
-             material=[("dt_switch", 1), ("dt_neutral", 1), ("iec_rcpt", 1), ("iec_box", 1), ("thhn8", lambda: 4 * rc), ("thhn10", lambda: rc),
+                      f"and a 63 A (UL 60 A) IEC 60309 receptacle for the DED about {RUN_C_M['expected']:.0f} m away "
+                      "(it sits behind the 40 A fuses)",
+             material=[("dt_switch", 1), ("dt_neutral", 1), ("iec_rcpt60", 1), ("iec_box", 1), ("thhn8", lambda: 4 * rc), ("thhn10", lambda: rc),
                        ("emt34", lambda: rc), ("fittings", 1), ("labels", 1)],
              labor=[("mobilize", 1), ("dt_switch", 1), ("emt34", lambda: rc), ("wire8", lambda: 4 * rc),
                     ("wire10", lambda: rc), ("rcpt", 1), ("test", 1)],
              design_h=(4, 15), permit=(0, 250), lead_wk=(3, 10),
-             ded="the same plug and cord as (c'1)",
+             ded="a 63 A IEC 60309 plug and cord",
              limits="never both at once; both stay plugged in"),
-        dict(key="c'3", scen="c40i", name="A panel on the secondary with key-interlocked breakers",
-             facility="A 480Y/277 V-rated panel fed from the VH362, a 3-pole breaker for each machine, a Kirk-key "
-                      "interlock on each, and a receptacle for the DED",
+        dict(key="c'3", scen="c40i30", name="A panel on the secondary with key-interlocked breakers",
+             facility="A 480Y/277 V-rated panel fed from the VH362, a 3-pole breaker for each machine (30 A for the "
+                      "DED), a Kirk-key interlock on each, and a 32 A (UL 30 A) receptacle for the DED",
              material=[("nf_panel", 1), ("brk_3p480", 2), ("kirk_kit", 2), ("kirk_lock", 2), ("iec_rcpt", 1), ("iec_box", 1),
                        ("thhn8", lambda: 4 * rc + 4 * 3.0), ("thhn10", lambda: rc), ("emt34", lambda: rc + 3.0),
                        ("fittings", 1), ("labels", 1)],
@@ -528,8 +574,9 @@ def _route_defs(case: str = "expected") -> list[dict]:
                     ("rcpt", 1), ("test", 1.5)],
              design_h=(12, 37), permit=(0, 500), lead_wk=(4, 12),
              ded="the same plug and cord as (c'1), or hardwired",
-             limits="both at once: a JPT-class laser to 1,600 W, the Raycus RFL-C1000 at 1 kW; assumes the "
-                    "primary conductors must be re-pulled (the high case)"),
+             limits=f"both at once: a JPT-class laser to {PB.largest_laser(SCEN['c60p60'], 'strict'):,} W, the Raycus "
+                    "RFL-C1000 at 1 kW; prices re-pulling "
+                    "the primary conductors in #6 in every case (they may already be big enough: question B1)"),
     ]
 
 
@@ -630,7 +677,7 @@ def request_table(routes: list[dict]) -> list[str]:
          "estimate |", "|---|---|---|---|---|"]
     for r in routes:
         c, t = r["cap"], r["cost"]["total"]
-        both = "no: interlocked" if r["scen"] == "c40i" else "yes"
+        both = "no: interlocked" if r["scen"] in ("c40i", "c40i30") else "yes"
         carries = (f"to {c['strict']:,} W JPT-class, {c['strict_raycus']:,} W Raycus-class")
         L.append(f"| ({r['key']}) {r['name']} | {carries} | {both} | {money_range(t[0], t[2])} ({money(t[1])}) | "
                  f"{r['lead_wk'][0]:g}-{r['lead_wk'][1]:g} weeks |")
@@ -649,7 +696,7 @@ def write_md(routes, size_rows, volt_rows) -> str:
           "|---|---|---|---|---|---|---|---|"]
     for r in routes:
         c, t = r["cap"], r["cost"]["total"]
-        both = "no: interlocked" if r["scen"] == "c40i" else "yes"
+        both = "no: interlocked" if r["scen"] in ("c40i", "c40i30") else "yes"
         L.append(f"| ({r['key']}) {r['name']} | {r['facility']} | {c['strict']:,} W / {c['strict_raycus']:,} W | "
                  f"{both} | {money_range(t[0], t[2])} ({money(t[1])}) | {r['lead_wk'][0]:g}-{r['lead_wk'][1]:g} "
                  f"weeks | {r['ded']} | {r['limits']} |")
@@ -692,16 +739,20 @@ def write_md(routes, size_rows, volt_rows) -> str:
           "up for 60 A), ampacity at least the breaker and 125 % of the continuous load, voltage drop under 3 % at the "
           "load current. NFPA 70 (2023) Tables 310.16, 250.122 and Chapter 9 Table 8.", ""]
     L += ["## 4. The voltage at the laser", "", f"ANSI C84.1 Range A, as PacifiCorp's standard 1C.2.1 reproduces it "
-          f"({C84}): a 208Y/120 V system may deliver 187-218 V at the equipment; a 480 V service 456-504 V, which the "
-          "transformer passes to its secondary unless its taps (433-504 V, on the nameplate) are reset.", "",
+          f"({C84}): a 208Y/120 V system may deliver 187-218 V at the equipment, 90-105 % of nominal. The 480 V side "
+          "is judged the same way, 432-504 V at the transformer, so the 231 V secondary runs from 207.9 V less the drop "
+          "across the transformer (at most its 4.30 % impedance times the fraction of full load drawn) to 242.6 V with "
+          "no load, unless its taps (433-504 V, on the nameplate) are reset.", "",
           "| Laser | Supply | At the laser, V | Laser's range | Verdict |", "|---|---|---|---|---|"]
     for r in volt_rows:
         L.append(f"| {r['laser']} | {r['supply']} | {r['v_min']:.0f}-{r['v_max']:.0f} | {r['laser_range']} | "
                  f"{r['verdict']} |")
     L += ["", "So: on a 208 V route, ask for a reading at the panel under load (question A6) before buying the "
-          "buck-boost (BOM C08); on the transformer, the 231 V secondary passes an IPG laser's 240 V or the RFL-C1000's and JPT's 242 V "
-          "only if the building's 480 V sits at the top of its range with no load, and one of the nameplate's +2.5 % "
-          "primary taps lowers the secondary by 2.5 % and settles it (question B2).", ""]
+          "buck-boost (BOM C08). On the transformer, the 231 V secondary is inside IPG's, JPT's and the RFL-C1000's "
+          "ranges at its nominal voltage; it passes IPG's 240 V or the RFL-C1000's and JPT's 242 V only if the "
+          "building's 480 V sits at the top of its range with no load, which one of the nameplate's +2.5 % primary "
+          "taps settles (question B2). At its floor, with both machines running on a weak day, it can dip under the "
+          "207 V that the older RFL-C guides ask for, so that guide's units want a reading too.", ""]
     L += ["## 5. Never both at once: the interlock options (routes c'1-c'3)", "",
           "| Option | How | Lockout | What Facilities installs | Limits |", "|---|---|---|---|---|"]
     for i in INTERLOCKS:

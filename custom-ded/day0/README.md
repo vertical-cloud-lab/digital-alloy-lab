@@ -30,18 +30,20 @@ below is an estimate from public contractor, wage and distributor data ([`out/ro
   Both machines together cost **about $5,000 with one new breaker space if both answers are yes, up to about $8,500
   and five spaces if both are no**, in one visit. FT-1's share is about $3,500–5,000, or up to $6,500 if 1PA-12 isn't free.
 - **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.7 kW from the wall with
-  every load at its maximum: a JPT, IPG or MAX laser (2.5–3.2 kW) fits. It costs about $1,500 ($600–3,000) and takes a
+  every load at its maximum: a JPT or IPG laser (3.0 or 2.5 kW) fits. It costs about $1,500 ($600–3,000) and takes a
   few weeks, including a run of about 9 m into the enclosure. It doesn't carry the BOM's Raycus RFL-C1000, which draws
   4.0 kW.
 - **If the twist-lock is taken,** the DED needs one of these:
-  - a new 208 V circuit at 40 or 60 A (b' or b'60), about $4,500 either way. The 60 A one carries the RFL-C1000 and a
-    1.5 kW laser.
-  - a share of the atomizer's receptacle, never running at the same time (c'1), about $600 plus the DED's plug.
+  - a new 208 V circuit at 40 A (b'), about $4,500, or 60 A (b'60), about $5,000. The 60 A one carries the RFL-C1000
+    and a 1.5 kW laser.
+  - a share of the atomizer's receptacle, never running at the same time (c'1), about $600 plus the DED's plug, if
+    question B3 allows it. At the receptacle's likely 30 A listing it carries a 1 kW laser but not a 1.5 kW Raycus.
   - both machines at once on the 45 kVA transformer (c''), about $16,000 ($9,500–24,500) and 4–12 weeks.
 - **Cooling now bears on power.** FT-1 has moved to a chiller of its own, so the chilled-water tie-in is the DED's
   request alone. If Facilities refuses it, TEYU's CWFL-1000BNP (3.25 kW and 15.6 A at most, 220–240 V) needs a
   two-pole 20 A circuit of its own (about $2,500), or a 60 A circuit for the whole DED. The room would then take
-  5.3–5.4 kW from the DED instead of 1.5 kW ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
+  4.6–5.8 kW from the DED instead of 1.5–1.6 kW, since everything the DED and its chiller draw stays in the room
+  ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
 - **FT-1's $35,000 hardware cap:** nothing here adds FT-1 hardware. Its circuits are Facilities' work, outside the cap
   (PR 294's `budget-35k/README.md`), and the request asks Facilities to price FT-1's part separately.
 
@@ -97,10 +99,10 @@ Found here, but in files this ping doesn't own:
   `../compare/twin.py`. The transformer is 45 kVA, and the limits are now its fuses and breaker
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §6).
 - **BOM line F02** keeps $2,500 ($1,000–8,000), since several documents quote the BOM's totals. If the route is
-  (b') or (b'60), it becomes about $4,500, and the with-facility totals rise by about $2,000.
-- **The laser and the twist-lock:** route (b'') carries a laser drawing up to about 3.7 kW from the wall, so a JPT,
-  an IPG or MAX's MFSC-1000X (3.2 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't. The PI's decision 3
-  (1 vs 1.5 kW) should weigh this. (The last run's README said 3.2 kW here; that was the MAX laser's draw, not the
+  (b') or (b'60), it becomes about $4,500 or $5,000, and the with-facility totals rise by about $2,000–2,500.
+- **The laser and the twist-lock:** route (b'') carries a laser drawing up to about 3.7 kW from the wall, so a JPT or
+  an IPG laser (3.0 or 2.5 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't. The PI's decision 3
+  (1 vs 1.5 kW) should weigh this. (The last run's README said 3.2 kW here, the draw it gave MAX's MFSC-1000X without a source, not the
   route's limit.)
 - **BOM line C08's note** says the Raycus asks for 230 V ±10 %. The RFL-C1000's own user guide (Table 5) says
   220 V ±10 % (198–242 V).

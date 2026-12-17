@@ -52,7 +52,7 @@ From [`../cad/README.md`](../cad/README.md) (section 2 and section 8) and
 | Part | Width x depth | Height | Passes a door with |
 |---|---|---|---|
 | The welded frame, skins on | 1,000 x 850 mm (871 mm with the door's hardware) | 1,600 mm without the bolt-on hood (1,450 mm in the rack variant, estimate: its lower bay is 150 mm shorter) | **a clear width of about 870 mm or more**, in any orientation: 850 mm is its smallest dimension |
-| The whole machine (hood, feeder shelf, gas panel on) | 1,320 x 871 mm | 2,142 mm (rack variant 1,992 mm) | not through a 7 ft door upright: take the hood off |
+| The whole machine (hood, feeder shelf, gas panel on) | 1,320 x 871 mm | 2,142 mm (rack variant 1,992 mm) | not under a door closer at 1,980 mm upright (the 2,142 mm one not through a 7 ft, 2,134 mm door either): take the hood off |
 | The hood | 660 x 610 mm | | any door |
 | The feeder shelf | 320 x 830 mm | | any door |
 | The 24U rack (rack variant) | 600 x 1,000 mm | about 1,200 mm | any door |
@@ -61,7 +61,7 @@ From [`../cad/README.md`](../cad/README.md) (section 2 and section 8) and
 - The 2010 ADA Standards require a clear width of only **32 in. (815 mm)**, measured between the face of the door and
   the stop with the door open 90°, and let door closers and stops hang down to **78 in. (1,980 mm)**
   ([§404.2.3 and §307.4](https://www.access-board.gov/ada/), read 2026-12-17). A door built to the minimum would stop
-  the frame by 35 mm.
+  the frame by 56 mm (815 mm against the 871 mm it needs with its door hardware; 35 mm against the bare 850 mm).
 - A 36 in. leaf typically clears about 32–34 in. (813–864 mm; estimate, as `../cad/README.md` has it). So a single
   36 in. door passes the 850 mm frame only if it measures at least 34.3 in. (870 mm), and then with almost no room for
   the movers' hands or a dolly's wheels.

@@ -31,22 +31,22 @@ From byu-vcl PR 441's inventory of the room as built ([`inventory.csv`](https://
 
 ## 3. The four allocations
 
-Two answers decide which applies: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free (A7). Each row is priced twice, with the rest of FT-1 on 1PA-12 (if free, A9) and on a new circuit. "Together" is one visit for everything; "apart" prices each job as its own work order.
+Two answers decide which applies: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free (A7). Each row is priced twice, with the rest of FT-1 on 1PA-12 (if free, A9) and on a new circuit. "Together" is one visit for everything; "apart" prices each job as its own work order. **The shares split the one visit evenly where the machines share it:** each machine pays half of what its own jobs would cost alone plus half of what they add to the other's (the Shapley split of two parties), so the shared mobilization, permit and trip are halved, and the two shares add up to "together".
 
-| Plan | When | FT-1's laser | FT-1's chiller | The DED | The rest of FT-1 | New spaces in 1PA | Together, low-high (expected) | Apart, expected | FT-1's share, expected | Lead time | DED's largest laser, strict (JPT-class / Raycus-class) |
+| Plan | When | FT-1's laser | FT-1's chiller | The DED | The rest of FT-1 | New spaces in 1PA | Together, low-high (expected) | Apart, expected | FT-1's share / the DED's, expected | Lead time | DED's largest laser, strict (JPT-class / Raycus-class) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | 1PA-12 | 1 | $2,000-10,000 ($5,000) | $6,000 | $3,500 | 2-8 weeks | 1,200 W / 900 W |
-| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | new | 2 | $2,500-13,500 ($6,500) | $7,500 | $5,000 | 2-8 weeks | 1,200 W / 900 W |
-| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 1PA-12 | 3 | $2,500-15,000 ($7,500) | $8,500 | $3,500 | 2-8 weeks | 1,050 W / 800 W |
-| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | new | 4 | $3,000-18,500 ($9,000) | $10,500 | $5,000 | 2-8 weeks | 1,050 W / 800 W |
-| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 20 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | 1PA-12 | 3 | $2,000-13,000 ($6,500) | $7,500 | $5,000 | 2-8 weeks | 1,200 W / 900 W |
-| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 20 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | new | 4 | $2,500-16,500 ($8,000) | $9,000 | $6,500 | 2-8 weeks | 1,200 W / 900 W |
-| IV | neither | new 208 V 20 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 1PA-12 | 5 | $3,000-18,000 ($8,500) | $10,000 | $5,000 | 2-8 weeks | 1,050 W / 800 W |
-| IV | neither | new 208 V 20 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | new | 6 | $3,500-21,500 ($10,500) | $11,500 | $6,500 | 2-8 weeks | 1,050 W / 800 W |
+| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | 1PA-12 | 1 | $2,000-10,000 ($5,000) | $6,000 | $3,500 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| I | 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b'') | new | 2 | $2,500-13,500 ($6,500) | $7,500 | $5,000 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 1PA-12 | 3 | $2,500-15,000 ($7,500) | $8,500 | $3,500 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| II | 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | new | 4 | $3,000-18,500 ($9,000) | $10,500 | $5,000 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | 1PA-12 | 3 | $2,000-13,000 ($6,500) | $7,500 | $5,000 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| III | 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b'') | new | 4 | $2,500-16,500 ($8,000) | $9,000 | $6,500 / $1,500 | 2-8 weeks | 1,200 W / 900 W |
+| IV | neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | 1PA-12 | 5 | $3,000-18,000 ($8,500) | $10,000 | $4,500 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
+| IV | neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b') | new | 6 | $3,500-21,500 ($10,500) | $11,500 | $6,000 / $4,000 | 2-8 weeks | 1,050 W / 800 W |
 
 Alternatives:
-- Plan II: the DED on the atomizer's receptacle instead (c'1: no new space, never both at once), or on 60 A (b'60) for the BOM's Raycus or a 1.5 kW laser.
-- Plan IV: the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000.
+- Plan II: the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser; or the DED on the atomizer's receptacle instead (c'1, never both at once, if B3 allows it): two spaces fewer and about $3,500 less in one visit ($4,000 instead of $7,500).
+- Plan IV: the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser; or the DED on the atomizer's receptacle instead (c'1, never both at once, if B3 allows it): two spaces fewer and about $3,500 less in one visit ($5,500 instead of $8,500).
 - In every plan, a new run from 1PA could carry the new circuits for both machines in one conduit; that saves labor but derates the conductors (NEC 310.15(C)(1)), so it is Facilities' call.
 - **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces and a two-pole 20 A circuit, about $2,500 on its own (estimate), or rides on the DED's circuit, which then has to be 60 A on a 208 V route ([`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7).
 
@@ -71,15 +71,15 @@ Both machines' loads on panel 1PA, spread over its three phases, largest first, 
 | the rest of FT-1, typical | 558 | 558 | [control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row B typical |
 | CuDED-1 on the chilled-water tie-in, a water-cooled 1 kW laser | 1,455 | 1,575 | [`../design/out/power-budget.md`](../../design/out/power-budget.md) section 4 (IPG to Raycus) |
 | **Both machines, the DED on the tie-in** | **3,913** | **4,633** | sum |
-| CuDED-1 with a chiller of its own instead, in place of the line above (adds the 2.5 kW the tie-in would carry off and the chiller's 1.6 kW, estimate) | 5,255 | 5,375 | [`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7 |
-| **Both machines, both on chillers** | **7,713** | **8,433** | sum |
+| CuDED-1 with a chiller of its own instead, in place of the line above (everything the DED and its chiller draw stays in the room) | 4,635 | 5,835 | [`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7 |
+| **Both machines, both on chillers** | **7,093** | **8,893** | sum |
 
 The atomizer's heat goes to building chilled water through its own exchanger and isn't counted; nor is the dehumidifier's. CB 154's cooling capacity isn't known (question F5).
 
 ## 6. What to ask (in the request)
 
 - **First: Facilities' notes from the Dec 17 visit.** Anything they read at panel 1PA (its directory, 1PA-3,5's breaker and where it ends, spare spaces) or about the twist-lock answers A2, A3, A7 and A9 and picks the plan above.
-- **One work order for both machines,** with the split of the cost between the two projects (the "FT-1's share" column), so FT-1's part can be charged apart from its hardware budget.
+- **One work order for both machines,** with the split of the cost between the two projects (the shares in section 3, or Facilities' own split), so FT-1's part can be charged apart from its hardware budget.
 - **FT-1's chiller: its nameplate decides the circuit.** TEYU gives the CW-6000DN 7.5-17.4 A at 110 V. A chiller's circuit is sized from the minimum circuit ampacity and maximum overcurrent protection on its nameplate (NEC 440.4(B), 440.32, 440.22), not from the 80 % rule, so if its MCA is over 20 A the circuit is 25 or 30 A with #10 copper and a 5-30R, not the 20 A the LPBF plans. Worth reading off the unit (or TEYU's manual) before the request goes out.
 
 ## 7. Line items
@@ -89,7 +89,7 @@ Each job alone, expected (`routes.py`'s prices and hours; sources in [`routes.md
 | Job | Total, low-high (expected) | Lead time |
 |---|---|---|
 | FT-1's laser on 1PA-3,5: confirm the breaker (20 A or less), fit a lockable 30 A two-pole switch and the laser's receptacle (6-20R assumed) at the blank box, extended to FT-1 if needed | $550-3,000 ($1,500) | 0.5-3 weeks |
-| FT-1's laser on a new two-pole 20 A circuit from 1PA: a 2-pole breaker, #12 copper in 1/2 in. EMT, a lockable 30 A switch and the laser's receptacle | $1,000-6,000 ($3,000) | 2-8 weeks |
+| FT-1's laser on a new two-pole 15 A circuit from 1PA (what the LPBF asks for; IPG allows up to 20 A): a 2-pole breaker, #12 copper in 1/2 in. EMT, a lockable 30 A switch and the laser's receptacle | $1,000-6,000 ($3,000) | 2-8 weeks |
 | FT-1's chiller on a new 120 V 20 A circuit from 1PA, #12 copper in 1/2 in. EMT, a 5-20R | $700-5,000 ($2,000) | 2-8 weeks |
 | the rest of FT-1 on a new 120 V 20 A circuit (if 1PA-12 isn't free) | $700-5,000 ($2,000) | 2-8 weeks |
 | the rest of FT-1 on 1PA-12, if the printer it was drawn for isn't there: confirm and label | $150-750 ($350) | 0.5-2 weeks |

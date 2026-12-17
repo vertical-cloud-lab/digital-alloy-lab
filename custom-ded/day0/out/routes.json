@@ -26,7 +26,7 @@
     0.5,
     3
    ],
-   "ded": "an L21-30P plug and cord; the laser across two phases, the heater across another pair",
+   "ded": "an L21-30P plug and cord; the laser across two phases, the heater across another pair; a 208 to 230 V buck-boost (BOM C08) unless the circuit holds its voltage (A6), as for (b')",
    "limits": "if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only",
    "cost": {
     "material": [
@@ -62,7 +62,7 @@
     "lines": [
      {
       "item": "rcpt_l2130",
-      "note": "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate)",
+      "note": "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 each in 50s to L2130RW $70.29 each in 10s at Digi-Key, which sells neither singly; the box $25-80, estimate)",
       "qty": 1,
       "unit": "each",
       "low": 55.0,
@@ -364,7 +364,7 @@
    "key": "b'60",
    "scen": "b60",
    "name": "A new 208 V 60 A two-pole circuit (for a 1.5 kW laser)",
-   "facility": "As (b') with a 60 A breaker and #6 copper",
+   "facility": "As (b') with a 60 A breaker, #6 copper and a 60 A pin-and-sleeve receptacle (a 50 A one can't go on a 60 A circuit), or the DED hardwired to the disconnect",
    "design_h": [
     0,
     8
@@ -381,9 +381,9 @@
    "limits": "1.5 kW lasers; needs more of panel 1PA's capacity",
    "cost": {
     "material": [
-     830.0996850393701,
-     1469.077152230971,
-     2313.943727034121
+     1065.51968503937,
+     1861.787152230971,
+     2863.943727034121
     ],
     "hours": [
      9.564181102362205,
@@ -406,9 +406,9 @@
      250
     ],
     "total": [
-     1702.7412881889761,
-     4599.796634875328,
-     9092.672956955379
+     2014.084238188976,
+     5119.155609875328,
+     9820.047956955379
     ],
     "lines": [
      {
@@ -466,13 +466,13 @@
       "src": "du222rb dg222ugb dk"
      },
      {
-      "item": "rcpt_50",
-      "note": "NEMA 14-50R or 6-50R and its box (box estimate)",
+      "item": "rcpt_ps60",
+      "note": "60 A pin-and-sleeve receptacle (UL 60 A, 4 pins: two hots, neutral, ground) and its box: a 50 A receptacle can't go on a 60 A circuit (NEC 210.21(B)(1)); estimate",
       "qty": 1,
       "unit": "each",
-      "low": 64.58,
-      "high": 150.0,
-      "src": "hbl9367 estimate"
+      "low": 300.0,
+      "high": 700.0,
+      "src": "estimate"
      },
      {
       "item": "labels",
@@ -563,9 +563,9 @@
   },
   {
    "key": "c'1",
-   "scen": "c40i",
+   "scen": "c40i30",
    "name": "One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle",
-   "facility": "Confirm the receptacle's rating and that it may serve either machine; label it; nothing installed",
+   "facility": "Confirm the receptacle's rating (B3: a 30 A listing on 40 A fuses doesn't meet NEC 210.21(B)(1) for either machine) and that it may serve either machine; label it; nothing installed",
    "design_h": [
     0,
     2
@@ -579,7 +579,7 @@
     2
    ],
    "ded": "an IEC 60309 32 A 3P+N+PE (380-415 V) plug and a five-wire cord; a 231 to 120 V control transformer for the feeders",
-   "limits": "never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs",
+   "limits": "never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs; held to 24 A per phase if the receptacle is listed at 30 A (B3)",
    "cost": {
     "material": [
      50.0,
@@ -642,20 +642,20 @@
     ]
    },
    "cap": {
-    "strict": 2300,
-    "managed": 2300,
-    "strict_raycus": 1750,
+    "strict": 1750,
+    "managed": 1750,
+    "strict_raycus": 1300,
     "fits_1kw": true,
     "fits_raycus": true,
     "fits_raycus_managed": true,
-    "fits_15kw": true
+    "fits_15kw": false
    }
   },
   {
    "key": "c'2",
    "scen": "c40i",
    "name": "A double-throw safety switch after the VH362, and a second receptacle",
-   "facility": "A 60 A 600 V three-pole double-throw switch fed from the VH362, the atomizer's feed re-terminated, and an IEC 60309 receptacle for the DED about 8 m away",
+   "facility": "A 60 A 600 V three-pole double-throw switch fed from the VH362, the atomizer's feed re-terminated, and a 63 A (UL 60 A) IEC 60309 receptacle for the DED about 8 m away (it sits behind the 40 A fuses)",
    "design_h": [
     4,
     15
@@ -668,13 +668,13 @@
     3,
     10
    ],
-   "ded": "the same plug and cord as (c'1)",
+   "ded": "a 63 A IEC 60309 plug and cord",
    "limits": "never both at once; both stay plugged in",
    "cost": {
     "material": [
-     1746.234908136483,
-     2958.7323884514435,
-     4213.093385826772
+     2008.734908136483,
+     3347.4823884514435,
+     4728.093385826772
     ],
     "hours": [
      7.196194225721785,
@@ -697,9 +697,9 @@
      250
     ],
     "total": [
-     3388.682950787401,
-     6888.869316010498,
-     11113.959388582676
+     3735.839200787401,
+     7402.991191010498,
+     11795.046888582676
     ],
     "lines": [
      {
@@ -721,13 +721,13 @@
       "src": "sn0310"
      },
      {
-      "item": "iec_rcpt",
-      "note": "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)",
+      "item": "iec_rcpt60",
+      "note": "IEC 60309 63 A (UL 60 A) 3P+N+PE 380-415 V receptacle, red, for the DED behind the VH362's 40 A fuses: a 32 A (UL 30 A) one would be under its circuit's rating (NEC 210.21(B)(1)); estimate",
       "qty": 1,
       "unit": "each",
-      "low": 137.5,
-      "high": 485.0,
-      "src": "me532r6w cd532r6w"
+      "low": 400.0,
+      "high": 1000.0,
+      "src": "estimate"
      },
      {
       "item": "iec_box",
@@ -855,9 +855,9 @@
   },
   {
    "key": "c'3",
-   "scen": "c40i",
+   "scen": "c40i30",
    "name": "A panel on the secondary with key-interlocked breakers",
-   "facility": "A 480Y/277 V-rated panel fed from the VH362, a 3-pole breaker for each machine, a Kirk-key interlock on each, and a receptacle for the DED",
+   "facility": "A 480Y/277 V-rated panel fed from the VH362, a 3-pole breaker for each machine (30 A for the DED), a Kirk-key interlock on each, and a 32 A (UL 30 A) receptacle for the DED",
    "design_h": [
     8,
     30
@@ -1080,13 +1080,13 @@
     ]
    },
    "cap": {
-    "strict": 2300,
-    "managed": 2300,
-    "strict_raycus": 1750,
+    "strict": 1750,
+    "managed": 1750,
+    "strict_raycus": 1300,
     "fits_1kw": true,
     "fits_raycus": true,
     "fits_raycus_managed": true,
-    "fits_15kw": true
+    "fits_15kw": false
    }
   },
   {
@@ -1107,7 +1107,7 @@
     12
    ],
    "ded": "the same plug and cord as (c'1), or hardwired",
-   "limits": "both at once: a JPT-class laser to 1,600 W, the Raycus RFL-C1000 at 1 kW; assumes the primary conductors must be re-pulled (the high case)",
+   "limits": "both at once: a JPT-class laser to 1,600 W, the Raycus RFL-C1000 at 1 kW; prices re-pulling the primary conductors in #6 in every case (they may already be big enough: question B1)",
    "cost": {
     "material": [
      4755.689947506562,
@@ -1393,8 +1393,8 @@
    "note": "42.7 A x 1.25 = 53.4 A: a 1.5 kW laser needs a 60 A two-pole circuit (it does not fit b')"
   },
   {
-   "route": "c'1-c'3",
-   "case": "1 kW on the 400Y/231 V secondary",
+   "route": "c'2",
+   "case": "1 kW on the 400Y/231 V secondary, a 60 A receptacle",
    "load_a": 13.67053998632946,
    "ocpd_a": 40,
    "conductor": "#8 Cu (3 phases, neutral, ground)",
@@ -1403,7 +1403,7 @@
    "note": "worst phase 13.7 A (the laser's) against 32.0 A continuous on the existing 40 A fuses; conductors sized for the fuses, 8 m (estimate)"
   },
   {
-   "route": "c'1-c'3",
+   "route": "c'2",
    "case": "1.5 kW on the 400Y/231 V secondary",
    "load_a": 24.60697197539303,
    "ocpd_a": 40,
@@ -1413,24 +1413,44 @@
    "note": "worst phase 24.6 A against 32.0 A: a 1.5 kW laser fits too"
   },
   {
+   "route": "c'1, c'3",
+   "case": "1 kW behind a 30 A device",
+   "load_a": 13.67053998632946,
+   "ocpd_a": 30,
+   "conductor": "existing (c'1); #10 Cu (c'3)",
+   "egc": "#10 Cu",
+   "vd_pct": NaN,
+   "note": "worst phase 13.7 A against 24.0 A: 80 % of the shared receptacle's 30 A listing (c'1, assumed, question B3) or of the DED's 30 A breaker (c'3)"
+  },
+  {
+   "route": "c'1, c'3",
+   "case": "1.5 kW behind a 30 A device",
+   "load_a": 24.60697197539303,
+   "ocpd_a": 30,
+   "conductor": "(as above)",
+   "egc": "#10 Cu",
+   "vd_pct": NaN,
+   "note": "worst phase 24.6 A against 24.0 A: a 1.5 kW laser doesn't fit"
+  },
+  {
    "route": "c''",
    "case": "45 kVA primary at 60 A, 480 V",
-   "load_a": 54.12658773652742,
+   "load_a": 38.05878332194121,
    "ocpd_a": 60,
-   "conductor": "#4 Cu",
+   "conductor": "#6 Cu",
    "egc": "#10 Cu",
-   "vd_pct": 0.5920890748031497,
-   "note": "full-load current 54.1 A; with secondary protection NEC 450.3(B) allows the primary breaker up to 250 % (135 A); 60 A suits the 60 A VHU362 disconnect. Breaker now 40 A; conductors must carry 60 A; run 30 m (estimate)"
+   "vd_pct": 0.6636851106553042,
+   "note": "the load behind the 60 A secondary fuses, 45.7 A at 400 V (atomizer 32 A plus the DED's worst phase 13.7 A), is 38.1 A at 480 V, under the transformer's 54.1 A full-load current; NEC 450.3(B) allows the primary breaker up to 250 % of that (135 A) with secondary protection, so 60 A suits it and the 60 A VHU362. Breaker now 40 A; conductors sized for the 60 A breaker; run 30 m (estimate)"
   },
   {
    "route": "c''",
    "case": "45 kVA secondary fused at 60 A, 400Y/231 V",
-   "load_a": 64.9519052838329,
+   "load_a": 45.67053998632946,
    "ocpd_a": 60,
-   "conductor": "#4 Cu",
+   "conductor": "#6 Cu",
    "egc": "#10 Cu",
-   "vd_pct": 0.1421013779527559,
-   "note": "full-load current 65.0 A; secondary protection up to 125 % (81 A); 60 A fuses (FRS-R-60) fit the 60 A VH362; conductors must carry 60 A; 5 m (estimate). The loads: atomizer 32 A plus the DED's worst phase"
+   "vd_pct": 0.15928442655727307,
+   "note": "the atomizer's 32 A plus the DED's worst phase 13.7 A; 60 A fuses (FRS-R-60) fit the 60 A VH362 and stay under 125 % of the 65.0 A full-load current (81 A); conductors sized for the 60 A fuses; 5 m (estimate)"
   }
  ],
  "voltage": [
@@ -1454,8 +1474,17 @@
   },
   {
    "laser": "IPG YLR (1 kW)",
-   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
-   "v_min": 219.4,
+   "supply": "231 V from the transformer, the DED alone (c'1-c'3): 432-504 V on the 480 V side, the drop at the DED's load",
+   "v_min": 206.0,
+   "v_max": 242.6,
+   "laser_range": "200-240 V",
+   "verdict": "above the laser's ceiling if the 231 V secondary rises over 240 V",
+   "source": "IPG YLR-series data sheet: 200-240 VAC (power_budget.py IPG_YLR)"
+  },
+  {
+   "laser": "IPG YLR (1 kW)",
+   "supply": "231 V from the transformer, both running (c''): the drop at the atomizer's 32 A plus the DED's",
+   "v_min": 201.6,
    "v_max": 242.6,
    "laser_range": "200-240 V",
    "verdict": "above the laser's ceiling if the 231 V secondary rises over 240 V",
@@ -1481,8 +1510,17 @@
   },
   {
    "laser": "JPT YDFLC (1 kW)",
-   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
-   "v_min": 219.4,
+   "supply": "231 V from the transformer, the DED alone (c'1-c'3): 432-504 V on the 480 V side, the drop at the DED's load",
+   "v_min": 206.0,
+   "v_max": 242.6,
+   "laser_range": "198-242 V",
+   "verdict": "above the laser's ceiling if the 231 V secondary rises over 242 V",
+   "source": "JPT: 220 VAC; +/-10 % assumed (power_budget.py)"
+  },
+  {
+   "laser": "JPT YDFLC (1 kW)",
+   "supply": "231 V from the transformer, both running (c''): the drop at the atomizer's 32 A plus the DED's",
+   "v_min": 201.6,
    "v_max": 242.6,
    "laser_range": "198-242 V",
    "verdict": "above the laser's ceiling if the 231 V secondary rises over 242 V",
@@ -1508,8 +1546,17 @@
   },
   {
    "laser": "Raycus RFL-C1000 (1 kW, the BOM's L01)",
-   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
-   "v_min": 219.4,
+   "supply": "231 V from the transformer, the DED alone (c'1-c'3): 432-504 V on the 480 V side, the drop at the DED's load",
+   "v_min": 206.0,
+   "v_max": 242.6,
+   "laser_range": "198-242 V",
+   "verdict": "above the laser's ceiling if the 231 V secondary rises over 242 V",
+   "source": "the RFL-C1000's user guide, Table 5: 220 VAC +/-10 % (power_budget.py RAYCUS_C1000)"
+  },
+  {
+   "laser": "Raycus RFL-C1000 (1 kW, the BOM's L01)",
+   "supply": "231 V from the transformer, both running (c''): the drop at the atomizer's 32 A plus the DED's",
+   "v_min": 201.6,
    "v_max": 242.6,
    "laser_range": "198-242 V",
    "verdict": "above the laser's ceiling if the 231 V secondary rises over 242 V",
@@ -1535,11 +1582,20 @@
   },
   {
    "laser": "Raycus RFL-C, other guides (1 kW)",
-   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
-   "v_min": 219.4,
+   "supply": "231 V from the transformer, the DED alone (c'1-c'3): 432-504 V on the 480 V side, the drop at the DED's load",
+   "v_min": 206.0,
    "v_max": 242.6,
    "laser_range": "207-253 V",
-   "verdict": "inside over the whole range",
+   "verdict": "below the laser's floor if the 231 V secondary falls under 207 V",
+   "source": "an RFL-C user guide, section 2.6: 230 VAC +/-10 % (power_budget.py); which applies depends on the unit bought"
+  },
+  {
+   "laser": "Raycus RFL-C, other guides (1 kW)",
+   "supply": "231 V from the transformer, both running (c''): the drop at the atomizer's 32 A plus the DED's",
+   "v_min": 201.6,
+   "v_max": 242.6,
+   "laser_range": "207-253 V",
+   "verdict": "below the laser's floor if the 231 V secondary falls under 207 V",
    "source": "an RFL-C user guide, section 2.6: 230 VAC +/-10 % (power_budget.py); which applies depends on the unit bought"
   }
  ],
@@ -1827,12 +1883,26 @@
    "hbl9367 estimate",
    "NEMA 14-50R or 6-50R and its box (box estimate)"
   ],
+  "rcpt_ps60": [
+   300.0,
+   700.0,
+   "each",
+   "estimate",
+   "60 A pin-and-sleeve receptacle (UL 60 A, 4 pins: two hots, neutral, ground) and its box: a 50 A receptacle can't go on a 60 A circuit (NEC 210.21(B)(1)); estimate"
+  ],
+  "iec_rcpt60": [
+   400.0,
+   1000.0,
+   "each",
+   "estimate",
+   "IEC 60309 63 A (UL 60 A) 3P+N+PE 380-415 V receptacle, red, for the DED behind the VH362's 40 A fuses: a 32 A (UL 30 A) one would be under its circuit's rating (NEC 210.21(B)(1)); estimate"
+  ],
   "rcpt_l2130": [
    55.0,
    150.0,
    "each",
    "dk estimate",
-   "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate)"
+   "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 each in 50s to L2130RW $70.29 each in 10s at Digi-Key, which sells neither singly; the box $25-80, estimate)"
   ],
   "iec_rcpt": [
    137.5,
@@ -1944,14 +2014,14 @@
    45.0,
    "each",
    "dk estimate",
-   "NEMA 5-20R single receptacle, box and cover (Eaton 1877A $3.92 at Digi-Key; an industrial-grade device and the box, estimate)"
+   "NEMA 5-20R single receptacle, box and cover (Eaton 1877A $3.92 each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"
   ],
   "rcpt_620": [
    15.0,
    45.0,
    "each",
    "dk estimate",
-   "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 at Digi-Key; an industrial-grade device and the box, estimate)"
+   "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"
   ],
   "thhn12": [
    0.26,

@@ -64,7 +64,7 @@ def main() -> None:
     def both(fn, fmt):
         return [fmt(fn(p)) for p in POWERS]
 
-    row("MPE, eye, 10 s (IR aversion basis)", f"{mpe10 * 1e3:.2f} mW/cm²", "same", "ICNIRP 2013 Table 5; ANSI "
+    row("MPE, eye, 10 s (unintentional viewing; no aversion response in the IR)", f"{mpe10 * 1e3:.2f} mW/cm²", "same", "ICNIRP 2013 Table 5; ANSI "
         "Z136.1-2000 Table A as the NIU manual reproduces it; `safety/laser_hazard.py`")
     row("MPE, eye, 30,000 s (a working day; the basis for a Class 1 window)", f"{mpe_day * 1e3:.2f} mW/cm²", "same",
         "same")

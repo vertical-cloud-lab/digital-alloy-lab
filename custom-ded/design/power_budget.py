@@ -46,8 +46,25 @@ LASERS = [
          supply="220 VAC", src=RAYCUS_1500H, status="datasheet ('<5400 W' maximum)"),
 ]
 # The JPT water-cooled rack family draws 1,800 W at 500 W, 3,000 W at 1 kW and 6,000 W at 2 kW (JPT_RACK): 3.0 W of
-# wall power per W of rated output above 1 kW. Used to find the largest laser a scenario can carry.
-WALL_PER_W = 3.0
+# wall power per W of rated output at 1-2 kW, but 3.6 W/W at 500 W. jpt_wall() interpolates between those points and
+# holds 3.6 W/W below 500 W, so the largest-laser search doesn't flatter lasers under 1 kW. Used to find the largest
+# laser a scenario can carry.
+JPT_WALL_POINTS = [(500, 1800), (1000, 3000), (2000, 6000)]
+WALL_PER_W = 3.0          # JPT at 1-2 kW (text only; the search uses jpt_wall)
+
+
+def jpt_wall(p):
+    """Wall draw (W) of a JPT-class water-cooled laser of rated power p (W), from JPT_WALL_POINTS."""
+    pts = JPT_WALL_POINTS
+    if p <= pts[0][0]:
+        return pts[0][1] / pts[0][0] * p
+    for (p0, w0), (p1, w1) in zip(pts, pts[1:]):
+        if p <= p1:
+            return w0 + (w1 - w0) * (p - p0) / (p1 - p0)
+    (p0, w0), (p1, w1) = pts[-2], pts[-1]
+    return w1 + (w1 - w0) / (p1 - p0) * (p - p1)
+
+
 WALL_PER_W_IPG = 2.5      # estimate (IPG ">40 %")
 WALL_PER_W_RAYCUS = 4.0   # Raycus RFL-C1000: 4,000 W at 1 kW (RAYCUS_C1000, Table 5); the 1.5 kW RFL-C020H-CE is 3.6
 LASER_TYPICAL_FRACTION = 0.8   # wall draw while depositing CuNi/NAB at ~80 % of rated power (estimate)
@@ -106,8 +123,8 @@ LOADS = [
                 "typical estimate"),
     dict(key="controls", label="Controls: PC, Mesa 7i96S, 24 V I/O, solenoids, O2 analyzer, camera, lights",
          max_w=200, typ_w=120, pf=0.95, status="estimate"),
-    dict(key="pump", label="Cooling loop pump (Procon rotary-vane, 1/4 hp)", max_w=400, typ_w=300, pf=0.8,
-         status="LPBF cooling.py PUMPS['procon190'] motor_w_in 250-400 W (branch claude/desktop-lpbf-fast-track)"),
+    dict(key="pump", label="Cooling loop pump (Procon rotary-vane, 330 gph on a 1/3 hp 230 V motor; BOM W02)",
+         max_w=400, typ_w=300, pf=0.8, status="cooling.md and BOM W02: 300-400 W"),
     dict(key="extract", label="HEPA extractor for door opening and powder handling", max_w=250, typ_w=250, pf=0.8,
          status="estimate (small 100-150 CFM HEPA units draw 150-300 W)"),
 ]
@@ -164,6 +181,11 @@ FACILITY = {
                                       "'1LH-2,4,6 Feeds X-former': panel 1LH, where E1.0 says 1LA (" + PH + ")",
                                       question="B1"),
     "xfmr_primary_switch_amps": dict(value=60, status="photo", source="the VHU362 is a 60 A switch", question="B1"),
+    "iec60309_listed_amps": dict(value=30, status="assumed", source="the atomizer's red IEC 60309 receptacle: E1.0 "
+                                 "says 32 A, its rating isn't legible (" + PH + "), and North American listings rate "
+                                 "IEC 60309 '32 A' devices at 30 A (estimate). NEC 210.21(B)(1) wants a receptacle "
+                                 "rated at least its circuit's 40 A fuses, so B3 asks what it is; a DED sharing it "
+                                 "(route c'1) is held to 80 % of 30 A", question="B3"),
     "atomizer_amps": dict(value=32, status="maker", source="atomizer nameplate, 400 V three-phase 32 A (LPBF "
                           "cb154-facility.md); about 22 kVA", question="B4"),
     "atomizer_continuous": dict(value=False, status="assumed", source="estimate: the induction module draws its "
@@ -224,6 +246,10 @@ LIM = {
     "c60p60": secondary_limit(KVA, 60, 60, atomizer_on=True),     # secondary fuses and primary breaker at 60 A
     "c80p70": secondary_limit(KVA, 80, 70, atomizer_on=True),     # the transformer's full rating
 }
+# Never both at once, but the DED behind a 30 A device: the shared IEC 60309 receptacle (c'1, at its 30 A listing) or a
+# 30 A breaker for the DED in a panel on the secondary (c'3). 80 % of 30 A for a continuous load.
+LIM["c40i30"] = (min(LIM["c40i"][0], 0.8 * fact("iec60309_listed_amps")),
+                 dict(LIM["c40i"][1], device_a=fact("iec60309_listed_amps")))
 
 
 def _lim_note(key):
@@ -264,6 +290,10 @@ SCEN = [
          v=231, per_phase_a=LIM["c40i"][0], kind="3ph_ln",
          note="one receptacle and two plugs, a double-throw switch, or a panel with key-interlocked breakers "
               "(custom-ded/day0/out/routes.md); " + _lim_note("c40i")),
+    dict(key="c40i30", label="(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A "
+                             "listing, assumed) or a 30 A breaker in a panel on the secondary", v=231,
+         per_phase_a=LIM["c40i30"][0], kind="3ph_ln",
+         note="80 % of 30 A per phase; question B3 settles the receptacle's rating"),
     dict(key="c60", label="(c60) both running: a panel on the secondary, its fuses raised to 60 A, the primary breaker "
                           "left at 40 A", v=231, per_phase_a=LIM["c60"][0], kind="3ph_ln",
          note="if the secondary conductors allow 60 A (question B3); " + _lim_note("c60")),
@@ -315,7 +345,8 @@ def line_currents(scen, laser, mode, loads=None):
 
 def check(scen, laser, mode, loads=None):
     """mode 'strict': every load at its maximum. 'managed': the controller caps the heater at its hold power while the
-    laser is on (warm-up only with the laser off), as an energy-management system (NEC 750.30) would. `loads` replaces
+    laser is on (warm-up only with the laser off): NEC 670.4(A) (NFPA 79) sizes a machine's supply from the loads "in
+    operation at the same time", which needs a hardwired interlock Facilities accepts. `loads` replaces
     LOADS (section 7 uses it for a DED with a chiller of its own)."""
     lw, heat, rest, other = _slots(laser, mode, loads)
     total_va = lw + sum(other.values())
@@ -335,11 +366,13 @@ def check(scen, laser, mode, loads=None):
                 fits=max(ia, ib, ic) <= lim)
 
 
-def largest_laser(scen, mode, wall_per_w=WALL_PER_W, loads=None):
-    """Largest rated laser power (W, to 50 W) whose wall draw (wall_per_w x P) still fits the scenario."""
+def largest_laser(scen, mode, wall_per_w=jpt_wall, loads=None):
+    """Largest rated laser power (W, to 50 W) whose wall draw still fits the scenario. wall_per_w is a function of P
+    (jpt_wall, the default) or a constant in W per W (the IPG and Raycus classes, known at 1 kW only)."""
+    wall = wall_per_w if callable(wall_per_w) else (lambda p: wall_per_w * p)
     best = 0
     for p in range(100, 4001, 50):
-        fake = dict(wall=wall_per_w * p)
+        fake = dict(wall=wall(p))
         if check(scen, fake, mode, loads)["fits"]:
             best = p
     return best
@@ -370,16 +403,25 @@ OWN_CHILLER = dict(key="chiller", label="Chiller of its own: TEYU CWFL-1000BNP (
                           "typical while depositing: compressor and pump with the heaters off, estimate")
 LOADS_OWN_CHILLER = [ld for ld in LOADS if ld["key"] != "pump"] + [OWN_CHILLER]
 TEYU_CWFL1500 = "https://www.teyuchiller.com/process-cooling-chiller-cwfl-1500-for-fiber-laser_fl5.html"
-HEAT_TO_WATER_TYP_W = 2500   # design/cooling.md: "about 2.5 kW while depositing" with a 1 kW water-cooled laser
+
+
+def room_heat_tie_in(laser):
+    """Section 4: heat into the room while depositing with the DED on the building's chilled water. Air-cooled
+    lasers put their whole loss into the room, water-cooled ones about 10 % (estimate); the other loads' typical draw
+    all ends up in the room."""
+    loss = laser["wall"] * LASER_TYPICAL_FRACTION - laser["p"] * 0.8
+    to_room = loss if laser["cooling"] == "air" else 0.1 * loss
+    return to_room + sum(ld["typ_w"] for ld in LOADS)
 
 
 def room_heat_own_chiller(laser):
-    """Heat into the room while depositing if the DED has a chiller of its own: section 4's figure without the loop
-    pump, plus the heat the tie-in would have carried away and the chiller's own typical draw."""
-    loss = laser["wall"] * LASER_TYPICAL_FRACTION - laser["p"] * 0.8
-    to_room = loss if laser["cooling"] == "air" else 0.1 * loss
+    """Heat into the room while depositing if the DED has a chiller of its own. With no building water, everything
+    the DED and its chiller draw ends up in the room, the laser's light too (as heat in the part, the chamber and the
+    water): the laser's typical wall draw, the other loads' typical draw without the loop pump (the chiller has its
+    own), and the chiller's typical draw."""
     pump_typ = next(ld["typ_w"] for ld in LOADS if ld["key"] == "pump")
-    return to_room + sum(ld["typ_w"] for ld in LOADS) - pump_typ + HEAT_TO_WATER_TYP_W + OWN_CHILLER["typ_w"]
+    return (laser["wall"] * LASER_TYPICAL_FRACTION + sum(ld["typ_w"] for ld in LOADS) - pump_typ
+            + OWN_CHILLER["typ_w"])
 
 
 def run():
@@ -409,7 +451,9 @@ def run():
     L.append("Wall power of every load, then each CB 154 scenario against each laser. Continuous loads use 80 % of "
              "the breaker (NEC 210.19/210.20). **strict** = every load at its maximum; **managed** = the controller "
              "holds the heater at its 400 C hold power while the laser is on and warms the plate only with the laser "
-             "off (an energy-management system, NEC 750.30). Power factor 0.95 for the laser and electronics, 0.8 for "
+             "off, which NEC 670.4(A) (NFPA 79) allows when the supply is sized from the loads \"in operation at the "
+             "same time\" and a hardwired interlock enforces it; Facilities must accept that (question A6). Power factor "
+             "0.95 for the laser and electronics, 0.8 for "
              "motors (estimates).\n")
     L.append("## 1. Loads\n")
     L.append("| Load | Max, W | Typical while depositing, W | Source or status |")
@@ -443,10 +487,11 @@ def run():
                  f"{f(b['strict'])} | {f(b['managed'])} | {f(b['managed_ipg'])} | {f(b['strict_raycus'])} | "
                  f"{s['note']} |")
     L.append("")
-    L.append(f"Largest laser = rated power P whose wall draw {WALL_PER_W:.1f} x P (JPT's water-cooled rack family: "
-             f"1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses "
-             f"{WALL_PER_W_IPG} x P (estimate from IPG's '>40 %'), and the Raycus column {WALL_PER_W_RAYCUS} x P (the "
-             "RFL-C1000's user guide: 4,000 W at 1 kW).\n")
+    L.append("Largest laser = rated power P whose wall draw plus the other loads fits. The JPT columns interpolate "
+             "JPT's water-cooled rack family (1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW; 3.6 W per W below "
+             f"500 W); the IPG column uses {WALL_PER_W_IPG} x P (estimate from IPG's '>40 %'), and the Raycus column "
+             f"{WALL_PER_W_RAYCUS} x P (the RFL-C1000's user guide: 4,000 W at 1 kW). Those two are known at 1 kW "
+             "only, so their results well under 1 kW are optimistic.\n")
     L.append("**Voltage.** A nominal 208 V is inside IPG's 200-240 VAC, JPT's 220 VAC +/-10 % (198-242 V, if that "
              "is JPT's tolerance: estimate) and the Raycus RFL-C1000's 220 V +/-10 % (198-242 V; its user guide, "
              "Tables 3 and 5), but only 0.5 % above the floor of the older RFL-C750's 230 VAC +/-10 % (207-253 V; "
@@ -456,8 +501,11 @@ def run():
              "below every maker's floor. So a laser on a 208 V circuit should get a buck-boost transformer (BOM C08) "
              "unless a reading at the panel shows the voltage holds above the laser's floor (Facilities question A6; "
              "custom-ded/day0/out/routes.md checks the ranges), or a 231 V supply (scenarios c). The transformer's "
-             "231 V line-to-neutral suits every maker, and its taps (433-504 V on the 480 V side, about 2.5 % apart, on the "
-             "nameplate) can trim it if the building's 480 V runs high.\n")
+             "231 V line-to-neutral is inside every maker's range at nominal. Judged on the same 90-105 % basis as "
+             "the 208 V circuit, it runs from about 202-206 V under load to 243 V with no load: over IPG's 240 V "
+             "and JPT's and the RFL-C1000's 242 V only at the top of the 480 V range, which its taps (433-504 V on "
+             "the 480 V side, about 2.5 % apart, on the nameplate) can trim, and under the older RFL-C guides' "
+             "207 V only at the bottom (routes.md section 4).\n")
     L.append("## 3. Each laser in each scenario (worst conductor current against its limit)\n")
     hdr = "| Laser | " + " | ".join(s["key"] for s in SCEN) + " |"
     L.append("Columns: " + "; ".join(f"**{s['key']}** = {s['label']}" for s in SCEN) + ".\n")
@@ -479,9 +527,8 @@ def run():
     L.append("| Laser | Laser loss to room, W | Other loads, W | Total, W |")
     L.append("|---|---|---|---|")
     for la in LASERS:
-        loss = la["wall"] * LASER_TYPICAL_FRACTION - la["p"] * 0.8
-        to_room = loss if la["cooling"] == "air" else 0.1 * loss
-        L.append(f"| {la['label']} | {to_room:,.0f} | {other_typ:,} | {to_room + other_typ:,.0f} |")
+        total = room_heat_tie_in(la)
+        L.append(f"| {la['label']} | {total - other_typ:,.0f} | {other_typ:,} | {total:,.0f} |")
     L.append("")
     L.append("## 5. The CB 154 facts behind the scenarios, and their status\n")
     L.append("Every scenario above is derived from this table (`FACILITY` in `power_budget.py`). **None has been "
@@ -504,6 +551,10 @@ def run():
     for key in ("c40", "c40i", "c60", "c60p60", "c80p70"):
         s_ = next(x for x in SCEN if x["key"] == key)
         L.append(f"- {s_['label']}: {_lim_note(key)}.")
+        if key == "c40i":
+            s30 = next(x for x in SCEN if x["key"] == "c40i30")
+            L.append(f"- {s30['label']}: as (c'), then 80 % of the {fact('iec60309_listed_amps')} A device, so "
+                     f"{LIM['c40i30'][0]:.1f} A (question B3).")
     L.append("")
     L.append("## 6. What changed on 2026-12-17 (issue 512)\n")
     L.append("PR 471's version took sheet E1.0's 30 kVA, applied 80 % to the transformer's spare kVA and left out the "
@@ -564,17 +615,18 @@ def run():
             b = check(s_, la, "managed", LOADS_OWN_CHILLER)
             cells.append(f"{'fits' if a['fits'] else 'no'} ({a['worst_a']:.1f}/{a['limit_a']:.1f} A) / "
                          f"{'fits' if b['fits'] else 'no'} ({b['worst_a']:.1f} A)")
-        lj = largest_laser(s_, "strict", WALL_PER_W, LOADS_OWN_CHILLER)
+        lj = largest_laser(s_, "strict", jpt_wall, LOADS_OWN_CHILLER)
         lr = largest_laser(s_, "strict", WALL_PER_W_RAYCUS, LOADS_OWN_CHILLER)
         f = lambda w: f"{w:,} W" if w else "none"
         L.append(f"| {s_['label']} | {cells[0]} | {cells[1]} | {f(lj)} / {f(lr)} | "
                  f"{f(big[s_['key']]['strict'])} / {f(big[s_['key']]['strict_raycus'])} |")
     L.append("")
     L.append("- **On a circuit of its own:** a two-pole 20 A circuit (15.6 A at most, so 19.5 A at 125 %; #12 copper; "
-             "25 A for the CWFL-1500 below, by its nameplate's circuit ampacity). "
+             "25 A for the CWFL-1500 below, whose 16.5 A maximum is 20.6 A at 125 %; the nameplate's minimum "
+             "circuit ampacity decides). "
              "Its 220-240 V rating is above a 208 V circuit's nominal value, so on panel 1PA it needs a buck-boost "
              "(as BOM C08 does for the laser) unless a reading shows the voltage holds; the transformer's 231 V "
-             "suits it. The DED's own circuit then loses the loop pump and carries the table in section 2 a little "
+             "suits it at nominal. The DED's own circuit then loses the loop pump and carries the table in section 2 a little "
              "more easily.\n")
     ipg = next(la for la in LASERS if la["key"] == "L1000ipg")
     rh_lo, rh_hi = room_heat_own_chiller(ipg), room_heat_own_chiller(ray)
@@ -582,12 +634,15 @@ def run():
              "a 2 L/min optics circuit, and gives no cooling capacity on the page. The DED's design duty is 4.25 kW "
              "with the powder nozzle and the cooled plate on the loop (cooling.md), so it may need the next size, the "
              "CWFL-1500BNP: 2.3-16.5 A at 60 Hz, 3.59 kW at most ([TEYU's page](" + TEYU_CWFL1500 + "), read "
-             "2026-12-17). That is 0.34 kW and 0.9 A more than the table above (20.6 A at 125 %, so a 25 A circuit "
-             "on its own).\n")
-    L.append("Either way the room takes the heat the tie-in would have carried off, about "
-             f"{HEAT_TO_WATER_TYP_W / 1000:.1f} kW while depositing (cooling.md), plus the chiller's own "
-             f"{OWN_CHILLER['typ_w'] / 1000:.1f} kW (estimate): with the rest of the machine, **about "
-             f"{rh_lo / 1000:.1f}-{rh_hi / 1000:.1f} kW into the room, against 1.5 kW on the tie-in** (section 4). "
+             "2026-12-17). That is 0.34 kW and 0.9 A more than the table above (its 16.5 A maximum is 20.6 A at "
+             "125 %, so a 25 A circuit on its own, unless its nameplate's minimum circuit ampacity says less).\n")
+    t_lo, t_hi = room_heat_tie_in(ipg), room_heat_tie_in(ray)
+    L.append("Either way the room takes everything the DED and its chiller draw: with no building water, the heat "
+             "the tie-in would have carried off and the chiller's own "
+             f"{OWN_CHILLER['typ_w'] / 1000:.1f} kW (estimate) stay in the room. That is the laser's typical wall draw "
+             "plus the rest of the machine's (without the loop pump) plus the chiller's: **about "
+             f"{rh_lo / 1000:.1f}-{rh_hi / 1000:.1f} kW into the room (IPG to Raycus class), against "
+             f"{t_lo / 1000:.1f}-{t_hi / 1000:.1f} kW on the tie-in** (section 4). "
              "The LPBF's chiller adds 1.9-2.5 kW (PR 294's budget-35k): a question for Facilities' HVAC "
              "(custom-ded/day0/out/circuits.md section 5, facilities-questions.md F5).\n")
     (OUT / "power-budget.md").write_text("\n".join(L) + "\n")

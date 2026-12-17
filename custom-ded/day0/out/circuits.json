@@ -150,10 +150,25 @@
     5777.2824671916005,
     11621.910111548557
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     1232.472317913386,
     3610.4958412073493,
     7396.113893700787
+   ],
+   "ded_alone": [
+    590.0843175853017,
+    1678.0366259842517,
+    3248.2962178477687
+   ],
+   "lpbf_share": [
+    1200.8473179133857,
+    3452.3708412073483,
+    7079.863893700787
+   ],
+   "ded_share": [
+    558.4593175853016,
+    1519.9116259842517,
+    2932.0462178477683
    ],
    "lead": [
     2,
@@ -219,10 +234,25 @@
     7635.078102198162,
     15725.035497375327
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     1732.3371358267716,
     5152.041476213911,
     10866.739279527557
+   ],
+   "ded_alone": [
+    590.0843175853017,
+    1678.0366259842517,
+    3248.2962178477687
+   ],
+   "lpbf_share": [
+    1700.7121358267718,
+    4993.91647621391,
+    10550.48927952756
+   ],
+   "ded_share": [
+    558.4593175853018,
+    1519.9116259842508,
+    2932.046217847771
    ],
    "lead": [
     2,
@@ -270,7 +300,7 @@
      "b'"
     ]
    ],
-   "alt": "the DED on the atomizer's receptacle instead (c'1: no new space, never both at once), or on 60 A (b'60) for the BOM's Raycus or a 1.5 kW laser",
+   "alt": "the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser",
    "keys": [
     "lpbf_a_reuse",
     "lpbf_c_new",
@@ -288,10 +318,25 @@
     8407.659424114172,
     16865.005570144356
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     1232.472317913386,
     3610.4958412073493,
     7396.113893700787
+   ],
+   "ded_alone": [
+    1559.2094667322833,
+    4308.413582906824,
+    8491.391676443569
+   ],
+   "lpbf_share": [
+    1169.2223179133857,
+    3366.1208412073493,
+    6907.363893700786
+   ],
+   "ded_share": [
+    1495.959466732283,
+    4064.038582906824,
+    8002.64167644357
    ],
    "lead": [
     2,
@@ -339,7 +384,7 @@
      "b'"
     ]
    ],
-   "alt": "the DED on the atomizer's receptacle instead (c'1: no new space, never both at once), or on 60 A (b'60) for the BOM's Raycus or a 1.5 kW laser",
+   "alt": "the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser",
    "keys": [
     "lpbf_a_reuse",
     "lpbf_c_new",
@@ -357,10 +402,25 @@
     10265.455059120733,
     20968.13095597113
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     1732.3371358267716,
     5152.041476213911,
     10866.739279527557
+   ],
+   "ded_alone": [
+    1559.2094667322833,
+    4308.413582906824,
+    8491.391676443569
+   ],
+   "lpbf_share": [
+    1669.0871358267714,
+    4907.666476213911,
+    10377.98927952756
+   ],
+   "ded_share": [
+    1495.959466732283,
+    4064.038582906823,
+    8002.641676443572
    ],
    "lead": [
     2,
@@ -394,7 +454,7 @@
    "assign": [
     [
      "L-A",
-     "new 208 V 20 A two-pole",
+     "new 208 V 15 A two-pole",
      "lpbf_a_new"
     ],
     [
@@ -426,10 +486,25 @@
     7258.955783497375,
     14921.637139501312
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     1674.7537608267712,
     4919.6691575131235,
     10350.840921653542
+   ],
+   "ded_alone": [
+    590.0843175853017,
+    1678.0366259842517,
+    3248.2962178477687
+   ],
+   "lpbf_share": [
+    1643.1287608267712,
+    4761.5441575131235,
+    10034.590921653544
+   ],
+   "ded_share": [
+    558.459317585302,
+    1519.9116259842517,
+    2932.046217847769
    ],
    "lead": [
     2,
@@ -463,7 +538,7 @@
    "assign": [
     [
      "L-A",
-     "new 208 V 20 A two-pole",
+     "new 208 V 15 A two-pole",
      "lpbf_a_new"
     ],
     [
@@ -495,10 +570,25 @@
     9116.751418503936,
     19024.762525328082
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     2174.6185787401573,
     6461.214792519685,
     13821.466307480316
+   ],
+   "ded_alone": [
+    590.0843175853017,
+    1678.0366259842517,
+    3248.2962178477687
+   ],
+   "lpbf_share": [
+    2142.9935787401573,
+    6303.089792519684,
+    13505.216307480314
+   ],
+   "ded_share": [
+    558.4593175853015,
+    1519.9116259842517,
+    2932.0462178477674
    ],
    "lead": [
     2,
@@ -532,7 +622,7 @@
    "assign": [
     [
      "L-A",
-     "new 208 V 20 A two-pole",
+     "new 208 V 15 A two-pole",
      "lpbf_a_new"
     ],
     [
@@ -546,7 +636,7 @@
      "b'"
     ]
    ],
-   "alt": "the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000",
+   "alt": "the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser",
    "keys": [
     "lpbf_a_new",
     "lpbf_c_new",
@@ -564,10 +654,25 @@
     9889.332740419946,
     20164.73259809711
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     1674.7537608267712,
     4919.6691575131235,
     10350.840921653542
+   ],
+   "ded_alone": [
+    1559.2094667322833,
+    4308.413582906824,
+    8491.391676443569
+   ],
+   "lpbf_share": [
+    1611.5037608267712,
+    4675.2941575131235,
+    9862.090921653544
+   ],
+   "ded_share": [
+    1495.9594667322835,
+    4064.038582906824,
+    8002.641676443572
    ],
    "lead": [
     2,
@@ -601,7 +706,7 @@
    "assign": [
     [
      "L-A",
-     "new 208 V 20 A two-pole",
+     "new 208 V 15 A two-pole",
      "lpbf_a_new"
     ],
     [
@@ -615,7 +720,7 @@
      "b'"
     ]
    ],
-   "alt": "the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000",
+   "alt": "the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser",
    "keys": [
     "lpbf_a_new",
     "lpbf_c_new",
@@ -633,10 +738,25 @@
     11747.128375426508,
     24267.857983923885
    ],
-   "lpbf_share": [
+   "lpbf_alone": [
     2174.6185787401573,
     6461.214792519685,
     13821.466307480316
+   ],
+   "ded_alone": [
+    1559.2094667322833,
+    4308.413582906824,
+    8491.391676443569
+   ],
+   "lpbf_share": [
+    2111.3685787401573,
+    6216.839792519685,
+    13332.716307480314
+   ],
+   "ded_share": [
+    1495.959466732283,
+    4064.038582906824,
+    8002.641676443568
    ],
    "lead": [
     2,
@@ -685,9 +805,9 @@
   ]
  ],
  "heat_ded_chiller": [
-  "CuDED-1 with a chiller of its own instead, in place of the line above (adds the 2.5 kW the tie-in would carry off and the chiller's 1.6 kW, estimate)",
-  5255,
-  5375,
+  "CuDED-1 with a chiller of its own instead, in place of the line above (everything the DED and its chiller draw stays in the room)",
+  4635,
+  5835,
   "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7"
  ]
 }

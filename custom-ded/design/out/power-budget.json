@@ -11,23 +11,23 @@
  "largest": {
   "a208": {
    "strict": 0,
-   "managed": 300,
+   "managed": 250,
    "managed_ipg": 400,
    "strict_raycus": 0,
    "draw_strict": 100,
    "draw_managed": 1000
   },
   "a230": {
-   "strict": 150,
-   "managed": 450,
+   "strict": 100,
+   "managed": 350,
    "managed_ipg": 500,
    "strict_raycus": 100,
    "draw_strict": 450,
    "draw_managed": 1350
   },
   "b30": {
-   "strict": 550,
-   "managed": 850,
+   "strict": 450,
+   "managed": 800,
    "managed_ipg": 1000,
    "strict_raycus": 400,
    "draw_strict": 1700,
@@ -72,6 +72,14 @@
    "strict_raycus": 1750,
    "draw_strict": 7000,
    "draw_managed": 7000
+  },
+  "c40i30": {
+   "strict": 1750,
+   "managed": 1750,
+   "managed_ipg": 2100,
+   "strict_raycus": 1300,
+   "draw_strict": 5250,
+   "draw_managed": 5250
   },
   "c60": {
    "strict": 900,
@@ -1332,6 +1340,160 @@
    "fits": "yes"
   },
   {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "strict",
+   "total_kva": 6.14,
+   "worst_amps": 12.8,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L750a",
+   "laser_label": "800 W air-cooled (JPT YDFLC-800-L-A)",
+   "mode": "managed",
+   "total_kva": 5.2,
+   "worst_amps": 12.8,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "strict",
+   "total_kva": 7.14,
+   "worst_amps": 17.1,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L750w",
+   "laser_label": "750 W water-cooled (Raycus RFL-C750, older single-mode series)",
+   "mode": "managed",
+   "total_kva": 6.2,
+   "worst_amps": 17.1,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "strict",
+   "total_kva": 6.35,
+   "worst_amps": 13.7,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1000w",
+   "laser_label": "1 kW water-cooled (JPT YDFLC-1000-L2-W)",
+   "mode": "managed",
+   "total_kva": 5.41,
+   "worst_amps": 13.7,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "strict",
+   "total_kva": 5.83,
+   "worst_amps": 11.4,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1000ipg",
+   "laser_label": "1 kW water-cooled (IPG YLR-1000)",
+   "mode": "managed",
+   "total_kva": 4.89,
+   "worst_amps": 11.4,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1000r",
+   "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
+   "mode": "strict",
+   "total_kva": 7.41,
+   "worst_amps": 18.2,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1000r",
+   "laser_label": "1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)",
+   "mode": "managed",
+   "total_kva": 6.46,
+   "worst_amps": 18.2,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "strict",
+   "total_kva": 7.41,
+   "worst_amps": 18.2,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1500a",
+   "laser_label": "1.5 kW air-cooled (JPT YDFLC-1500-L-A)",
+   "mode": "managed",
+   "total_kva": 6.46,
+   "worst_amps": 18.2,
+   "limit_amps": 24.0,
+   "fits": "yes"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "strict",
+   "total_kva": 8.88,
+   "worst_amps": 24.6,
+   "limit_amps": 24.0,
+   "fits": "no"
+  },
+  {
+   "scenario": "c40i30",
+   "scenario_label": "(c'1, c'3) as (c'), the DED behind a 30 A device: the atomizer's receptacle (30 A listing, assumed) or a 30 A breaker in a panel on the secondary",
+   "laser": "L1500w",
+   "laser_label": "1.5 kW water-cooled (Raycus RFL-C020H-CE)",
+   "mode": "managed",
+   "total_kva": 7.94,
+   "worst_amps": 24.6,
+   "limit_amps": 24.0,
+   "fits": "no"
+  },
+  {
    "scenario": "c60",
    "scenario_label": "(c60) both running: a panel on the secondary, its fuses raised to 60 A, the primary breaker left at 40 A",
    "laser": "L750a",
@@ -1861,6 +2023,12 @@
    "source": "the VHU362 is a 60 A switch",
    "question": "B1"
   },
+  "iec60309_listed_amps": {
+   "value": 30,
+   "status": "assumed",
+   "source": "the atomizer's red IEC 60309 receptacle: E1.0 says 32 A, its rating isn't legible (byu-vcl PR 441's read of the PI's videos of 2026-12-16), and North American listings rate IEC 60309 '32 A' devices at 30 A (estimate). NEC 210.21(B)(1) wants a receptacle rated at least its circuit's 40 A fuses, so B3 asks what it is; a DED sharing it (route c'1) is held to 80 % of 30 A",
+   "question": "B3"
+  },
   "atomizer_amps": {
    "value": 32,
    "status": "maker",
@@ -1952,6 +2120,19 @@
    "sec_ocpd": 80,
    "pri_ocpd": 70,
    "atomizer_on": true
+  },
+  "c40i30": {
+   "amps_per_phase": 24.0,
+   "xfmr_fla": 64.9519052838329,
+   "by_xfmr": 64.9519052838329,
+   "by_sec": 32.0,
+   "by_pri": 38.4,
+   "pri_eq": 48.0,
+   "kva": 45,
+   "sec_ocpd": 40,
+   "pri_ocpd": 40,
+   "atomizer_on": false,
+   "device_a": 30
   }
  }
 }

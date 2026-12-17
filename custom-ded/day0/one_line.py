@@ -141,7 +141,7 @@ def draw() -> str:
     s.box(630, y, 750, "VH362", "60 A, 40 A fuses", title="Square D VisiPacT VH362, 60 A, with three Bussmann "
           "FRS-R-40 (40 A, RK5)")
     s.dot(790, y, V400)
-    s.box(830, y, 990, "IEC 60309, red", "32 A per E1.0", title="Red IEC 60309 receptacle on the enclosure's "
+    s.box(830, y, 990, "IEC 60309, red", "32 A per E1.0; listing? (B3)", title="Red IEC 60309 receptacle on the enclosure's "
           "page-top wall; its rating is not legible in the videos")
     s.box(MACH_X0, y, MACH_X1, "Atomizer", "its cord also feeds the heat exchanger", h=52,
           title="The atomizer plugs into the IEC 60309; the heat exchanger plugs into the atomizer's lower outlet")
@@ -151,7 +151,7 @@ def draw() -> str:
     s.path(f"M 790 {y} L 790 92 L {CROUTE_X} 92 L {CROUTE_X} {y_mach} L {MACH_X1} {y_mach}", V400, dashed=True)
     c_lines = [("c-routes: the DED on the 45 kVA transformer", True),
                ("only if Facilities allows it (questions B3, C1)", False),
-               ("c'1 shares the atomizer's receptacle", False),
+               ("c'1 shares the atomizer's receptacle (24 A if listed 30 A)", False),
                ("c'2 a double-throw switch after the VH362", False),
                ("c'3 a panel with key-interlocked breakers", False),
                ("c'' both at once: 60 A fuses, 60 A primary breaker, a panel", False)]
@@ -180,7 +180,7 @@ def draw() -> str:
         # (row, breaker main, breaker sub, new?, device main, device sub, plan tag, note, to)
         (0, "1PA-3,5", "2P, 20 A assumed (E1.0)", False, "blank-covered box C3", "beside the heat exchanger",
          "plans I, II", "pulled to the box, and live? (A2)", "ft_laser"),
-        (1, "new 2P 20 A", "IPG: breaker of 20 A or less", True, "lockable disconnect", "within reach of FT-1",
+        (1, "new 2P 15 A", "IPG allows up to 20 A", True, "lockable disconnect", "within reach of FT-1",
          "plans III, IV", "if 1PA-3,5 isn't there or is taken", "ft_laser_or"),
         (2, "new 1P 20 A", "25-30 A by the nameplate (A8)", True, "dedicated receptacle", "per the chiller's MCA",
          "every plan", "E1.0's seven 120 V circuits are all assigned", "ft_chiller"),

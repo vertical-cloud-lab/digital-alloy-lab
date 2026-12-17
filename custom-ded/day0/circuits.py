@@ -125,8 +125,8 @@ def lpbf_jobs(case: str = "expected") -> dict[str, dict]:
                    ("test", 0.5)],
             design_h=(0, 2), permit=(0, 250), lead_wk=(0.5, 3)),
         "lpbf_a_new": dict(
-            name="FT-1's laser on a new two-pole 20 A circuit from 1PA: a 2-pole breaker, #12 copper in 1/2 in. EMT, a "
-                 "lockable 30 A switch and the laser's receptacle",
+            name="FT-1's laser on a new two-pole 15 A circuit from 1PA (what the LPBF asks for; IPG allows up to 20 A): "
+                 "a 2-pole breaker, #12 copper in 1/2 in. EMT, a lockable 30 A switch and the laser's receptacle",
             material=[("brk_2p20", 1), ("thhn12", lambda: 3 * rb), ("emt12", lambda: rb), ("fittings", 1),
                       ("disc_2p30", 1), ("rcpt_620", 1), ("labels", 1)],
             labor=[("mobilize", 1), ("emt12", lambda: rb), ("wire12", lambda: 3 * rb), ("brk2p", 1), ("disc", 1),
@@ -183,15 +183,14 @@ PLANS = [
     dict(key="II", when="1PA-3,5 is live; the twist-lock is taken",
          assign=[("L-A", "1PA-3,5", "lpbf_a_reuse"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
                  ("D-1", "new 208 V 40 A two-pole, route (b')", "b'")],
-         alt="the DED on the atomizer's receptacle instead (c'1: no new space, never both at once), or on 60 A "
-             "(b'60) for the BOM's Raycus or a 1.5 kW laser"),
+         alt="the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser"),
     dict(key="III", when="1PA-3,5 isn't there or is taken; the twist-lock is free",
-         assign=[("L-A", "new 208 V 20 A two-pole", "lpbf_a_new"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
+         assign=[("L-A", "new 208 V 15 A two-pole", "lpbf_a_new"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
                  ("D-1", "the twist-lock, route (b'')", "b''")]),
     dict(key="IV", when="neither",
-         assign=[("L-A", "new 208 V 20 A two-pole", "lpbf_a_new"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
+         assign=[("L-A", "new 208 V 15 A two-pole", "lpbf_a_new"), ("L-C", "new 120 V 20 A", "lpbf_c_new"),
                  ("D-1", "new 208 V 40 A two-pole, route (b')", "b'")],
-         alt="the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000"),
+         alt="the DED on 60 A (b'60) instead of 40 A for the BOM's Raycus or a 1.5 kW laser"),
 ]
 PLAN_ANSWERS = {"I": (True, True), "II": (True, False), "III": (False, True), "IV": (False, False)}
 
@@ -215,7 +214,7 @@ def applicable() -> dict:
 
 DED_LINE = {"b''": lambda: PB.line_currents(SCEN["b3ph"], JPT, "strict"),
             "b'": lambda: PB.line_currents(SCEN["b40"], JPT, "strict"),
-            "b'60": lambda: PB.line_currents(SCEN["b40"], JPT, "strict"),
+            "b'60": lambda: PB.line_currents(SCEN["b60"], JPT, "strict"),
             "c'1": lambda: ()}
 NEW_SPACES = {"lpbf_a_reuse": 0, "lpbf_a_new": 2, "lpbf_c_new": 1, "lpbf_b_new": 1, "lpbf_b_1pa12": 0,
               "ded_chiller": 2, "b''": 0, "b'": 2, "b'60": 2, "c'1": 0}
@@ -248,6 +247,8 @@ def plan_rows() -> list[dict]:
                 return [lj[k] if k in lj else dj[k] for k in keys]
 
             together = cost3(build)
+            ded_key = next(j for n, _, j in p["assign"] if n == "D-1")
+            ded_alone = cost3(lambda case, k=ded_key: ded_jobs(case)[k])
             apart = tuple(sum(RT.route_cost(j)["total"][i] for j in separate(c))
                           for i, c in enumerate(("low", "expected", "high")))
             lpbf_only = cost3(lambda case, keys=keys: merged([lpbf_jobs(case)[k] for k in keys
@@ -262,7 +263,9 @@ def plan_rows() -> list[dict]:
             rows.append(dict(plan=p["key"], when=p["when"], b=("1PA-12" if b_key == "lpbf_b_1pa12" else "new"),
                              assign=p["assign"], alt=p.get("alt", ""), keys=keys,
                              spaces=sum(NEW_SPACES[k] for k in keys),
-                             together=together, apart=apart, lpbf_share=lpbf_only,
+                             together=together, apart=apart, lpbf_alone=lpbf_only, ded_alone=ded_alone,
+                             lpbf_share=tuple((la + tg - da) / 2 for la, tg, da in zip(lpbf_only, together, ded_alone)),
+                             ded_share=tuple((da + tg - la) / 2 for la, tg, da in zip(lpbf_only, together, ded_alone)),
                              lead=build("expected")["lead_wk"], ded_route=ded_route,
                              ded_cap=RT.capacity(next(r for r in RT._route_defs() if r["key"] == ded_route)["scen"]),
                              phases_all=ph_all, phases_lpbf=ph_no_tl))
@@ -277,13 +280,14 @@ HEAT = [
                                                     "\"puts 1.9-2.5 kW into the room\""),
     ("the rest of FT-1, typical", 558, 558, f"[control/power-budget.csv]({LPBF_SRC}/control/power-budget.csv) row B "
                                             "typical"),
-    ("CuDED-1 on the chilled-water tie-in, a water-cooled 1 kW laser", 1455, 1575,
-     "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 4 (IPG to Raycus)"),
 ]
 _IPG = next(la for la in PB.LASERS if la["key"] == "L1000ipg")
 _RAY = next(la for la in PB.LASERS if la["key"] == "L1000r")
-HEAT_DED_CHILLER = ("CuDED-1 with a chiller of its own instead, in place of the line above (adds the 2.5 kW the tie-in "
-                    "would carry off and the chiller's 1.6 kW, estimate)",
+HEAT.append(("CuDED-1 on the chilled-water tie-in, a water-cooled 1 kW laser", round(PB.room_heat_tie_in(_IPG)),
+             round(PB.room_heat_tie_in(_RAY)),
+             "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 4 (IPG to Raycus)"))
+HEAT_DED_CHILLER = ("CuDED-1 with a chiller of its own instead, in place of the line above (everything the DED and its "
+                    "chiller draw stays in the room)",
                     round(PB.room_heat_own_chiller(_IPG)), round(PB.room_heat_own_chiller(_RAY)),
                     "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7")
 
@@ -326,22 +330,33 @@ def write_md(rows: list[dict]) -> str:
     L += ["## 3. The four allocations", "",
           "Two answers decide which applies: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free "
           "(A7). Each row is priced twice, with the rest of FT-1 on 1PA-12 (if free, A9) and on a new circuit. "
-          "\"Together\" is one visit for everything; \"apart\" prices each job as its own work order.", "",
+          "\"Together\" is one visit for everything; \"apart\" prices each job as its own work order. **The shares "
+          "split the one visit evenly where the machines share it:** each machine pays half of what its own jobs would "
+          "cost alone plus half of what they add to the other's (the Shapley split of two parties), so the shared "
+          "mobilization, permit and trip are halved, and the two shares add up to \"together\".", "",
           "| Plan | When | FT-1's laser | FT-1's chiller | The DED | The rest of FT-1 | New spaces in 1PA | "
-          "Together, low-high (expected) | Apart, expected | FT-1's share, expected | Lead time | "
+          "Together, low-high (expected) | Apart, expected | FT-1's share / the DED's, expected | Lead time | "
           "DED's largest laser, strict (JPT-class / Raycus-class) |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         a = {n: (sup, j) for n, sup, j in r["assign"]}
-        t, ap, ls = r["together"], r["apart"], r["lpbf_share"]
+        t, ap, ls, ds = r["together"], r["apart"], r["lpbf_share"], r["ded_share"]
         cap = r["ded_cap"]
         L.append(f"| {r['plan']} | {r['when']} | {a['L-A'][0]} | {a['L-C'][0]} | {a['D-1'][0]} | {r['b']} | "
-                 f"{r['spaces']} | {RT.money_range(t[0], t[2])} ({money(t[1])}) | {money(ap[1])} | {money(ls[1])} | "
+                 f"{r['spaces']} | {RT.money_range(t[0], t[2])} ({money(t[1])}) | {money(ap[1])} | "
+                 f"{money(ls[1])} / {money(ds[1])} | "
                  f"{r['lead'][0]:g}-{r['lead'][1]:g} weeks | {cap['strict']:,} W / {cap['strict_raycus']:,} W |")
     L += ["", "Alternatives:"]
     for p in PLANS:
-        if p.get("alt"):
-            L.append(f"- Plan {p['key']}: {p['alt']}.")
+        if not p.get("alt"):
+            continue
+        r = next(x for x in rows if x["plan"] == p["key"] and x["b"] == "1PA-12")
+        keys = [k if k != "b'" else "c'1" for k in r["keys"]]
+        alt = cost3(lambda case, keys=keys: merged([lpbf_jobs(case)[k] if k in lpbf_jobs(case) else
+                                                    ded_jobs(case)[k] for k in keys]))
+        L.append(f"- Plan {p['key']}: {p['alt']}; or the DED on the atomizer's receptacle instead (c'1, never both "
+                 f"at once, if B3 allows it): two spaces fewer and about {money(r['together'][1] - alt[1])} less in "
+                 f"one visit ({money(alt[1])} instead of {money(r['together'][1])}).")
     L += ["- In every plan, a new run from 1PA could carry the new circuits for both machines in one conduit; that "
           "saves labor but derates the conductors (NEC 310.15(C)(1)), so it is Facilities' call.",
           "- **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces "
@@ -385,7 +400,8 @@ def write_md(rows: list[dict]) -> str:
           "1PA-3,5's breaker and where it ends, spare spaces) or about the twist-lock answers A2, A3, A7 and A9 and "
           "picks the plan above.",
           "- **One work order for both machines,** with the split of the cost between the two projects (the "
-          "\"FT-1's share\" column), so FT-1's part can be charged apart from its hardware budget.",
+          "shares in section 3, or Facilities' own split), so FT-1's part can be charged apart from its hardware "
+          "budget.",
           "- **FT-1's chiller: its nameplate decides the circuit.** TEYU gives the CW-6000DN 7.5-17.4 A at 110 V. "
           "A chiller's circuit is sized from the minimum circuit ampacity and maximum overcurrent protection on its "
           "nameplate (NEC 440.4(B), 440.32, 440.22), not from the 80 % rule, so if its MCA is over 20 A the circuit is "

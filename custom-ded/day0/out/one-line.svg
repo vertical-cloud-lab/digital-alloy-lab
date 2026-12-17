@@ -25,14 +25,14 @@
 <circle cx="790" cy="150" r="4" fill="#00b894"/>
 <g><title>Red IEC 60309 receptacle on the enclosure&#x27;s page-top wall; its rating is not legible in the videos</title><rect x="830" y="130.0" width="160" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
 <text x="910.0" y="147" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">IEC 60309, red</text>
-<text x="910.0" y="162" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">32 A per E1.0</text>
+<text x="910.0" y="162" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">32 A per E1.0; listing? (B3)</text>
 <g><title>The atomizer plugs into the IEC 60309; the heat exchanger plugs into the atomizer&#x27;s lower outlet</title><rect x="1140" y="124.0" width="260" height="52" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
 <text x="1270.0" y="147" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">Atomizer</text>
 <text x="1270.0" y="162" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">its cord also feeds the heat exchanger</text>
 <path d="M 790 150 L 790 92 L 1440 92 L 1440 754 L 1400 754" fill="none" stroke="#00b894" stroke-width="2.0" stroke-dasharray="7 5" stroke-linejoin="round"/>
 <text x="1430" y="196.0" font-size="11" fill="#191919" text-anchor="end" font-weight="bold">c-routes: the DED on the 45 kVA transformer</text>
 <text x="1430" y="210.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">only if Facilities allows it (questions B3, C1)</text>
-<text x="1430" y="225.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;1 shares the atomizer&#x27;s receptacle</text>
+<text x="1430" y="225.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;1 shares the atomizer&#x27;s receptacle (24 A if listed 30 A)</text>
 <text x="1430" y="239.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;2 a double-throw switch after the VH362</text>
 <text x="1430" y="254.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;3 a panel with key-interlocked breakers</text>
 <text x="1430" y="268.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;&#x27; both at once: 60 A fuses, 60 A primary breaker, a panel</text>
@@ -60,8 +60,8 @@
 <text x="910" y="336" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">pulled to the box, and live? (A2)</text>
 <line x1="170" y1="382" x2="210" y2="382" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
 <g><rect x="210" y="362.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
-<text x="300.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">new 2P 20 A</text>
-<text x="300.0" y="394" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">IPG: breaker of 20 A or less</text>
+<text x="300.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">new 2P 15 A</text>
+<text x="300.0" y="394" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">IPG allows up to 20 A</text>
 <line x1="390" y1="382" x2="450" y2="382" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
 <g><rect x="450" y="362.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
 <text x="580.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">lockable disconnect</text>
