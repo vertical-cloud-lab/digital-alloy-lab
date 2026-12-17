@@ -49,7 +49,7 @@ class Perfect:
 
 
 def closes(tal, P):
-    return sum(v for k, v in tal.items() if k not in TRANSIT) - P
+    return sum(v for k, v in tal.items() if k not in TRANSIT and not k.startswith("mon_")) - P
 
 
 def t_up(h):

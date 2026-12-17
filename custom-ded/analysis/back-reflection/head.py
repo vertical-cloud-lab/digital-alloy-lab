@@ -451,6 +451,11 @@ def up_train(rays: Rays, h: Head, tally: Tally, start_after: str | None = None, 
         if s["name"] == "win_bot":
             tally.add("window_abs", rays.w * h.win_abs)
             rays.w = rays.w * (1.0 - h.win_abs)
+        if s["name"] in ("foc_top", "foc"):
+            # monitor, not a bin: the return leaving the focus lens upward, which a tap in the collimated space sees
+            tally.add("mon_tap", rays.w)
+            if record is not None and len(rays):
+                record.append(("tap", Rays(rays.p.copy(), rays.d.copy(), rays.w.copy())))
     # end cap front face to the fiber face, inside the glass
     if len(rays) == 0:
         return
@@ -471,7 +476,7 @@ def up_train(rays: Rays, h: Head, tally: Tally, start_after: str | None = None, 
     tally.add("fiber_unguided", w[ung])
     tally.add("ferrule", w[hold])
     if record is not None:
-        record.append(Rays(q, d, w))
+        record.append(("fiber", Rays(q, d, w)))
 
 
 def _wall_below(h: Head, s):
@@ -603,5 +608,5 @@ def run(h: Head, work, n=400_000, seed=1, ghosts=False, record=False):
     tally.add("through_window", leaving.w)
     rec = [] if record else None
     up_train(leaving, h, tally, record=rec)
-    extra = {"ghosts": gh, "record": rec}
+    extra = {"ghosts": gh, "record": rec, "leaving": leaving if record else None}
     return tally, extra
