@@ -4,7 +4,7 @@ Placed inside the sacroiliac joint space (between the sacrum and ilium) rather t
 
 Catalog row `si-bone-ifuse-intra-ti` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named in S1), material Ti-6Al-4V ELI. **Fidelity D**: no dimension is published; only the class (a porous intra-articular block) is known
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`si-bone-ifuse-intra-ti.step`](si-bone-ifuse-intra-ti.step), [`si-bone-ifuse-intra-ti.stl`](si-bone-ifuse-intra-ti.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `si-bone-ifuse-intra-ti.step`, `si-bone-ifuse-intra-ti.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

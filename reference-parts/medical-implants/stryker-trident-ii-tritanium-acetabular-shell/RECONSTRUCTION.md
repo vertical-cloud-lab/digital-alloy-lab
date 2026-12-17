@@ -4,7 +4,7 @@ The cementless acetabular component of a total hip: it is pressed into the reame
 
 Catalog row `stryker-trident-ii-tritanium-acetabular-shell` in [`../catalog.md`](../catalog.md). Process LPBF (Stryker's laser rapid manufacturing), material Ti-6Al-4V ELI. **Fidelity B**: the outer diameter and the overall, dense and porous wall thicknesses are stated (S2, S3); hole positions, the apical hole and the liner seat are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`stryker-trident-ii-tritanium-acetabular-shell.step`](stryker-trident-ii-tritanium-acetabular-shell.step), [`stryker-trident-ii-tritanium-acetabular-shell.stl`](stryker-trident-ii-tritanium-acetabular-shell.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `stryker-trident-ii-tritanium-acetabular-shell.step`, `stryker-trident-ii-tritanium-acetabular-shell.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -87,4 +87,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porous layer mm: 1.12 (S2)
 - Modeled: cell 1.69 x 1.69 x 1.69 mm, strut 0.349 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 53.6 %, pore size 359 um (mean local thickness), largest sphere 688 um, mean void intercept 598 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 4.92] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.349 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.359 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 4.92] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.349 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.359 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)

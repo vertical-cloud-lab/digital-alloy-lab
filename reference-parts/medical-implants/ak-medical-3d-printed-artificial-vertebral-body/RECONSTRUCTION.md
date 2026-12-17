@@ -4,7 +4,7 @@ Replaces a cervical vertebral body removed in a corpectomy, held between the ver
 
 Catalog row `ak-medical-3d-printed-artificial-vertebral-body` in [`../catalog.md`](../catalog.md). Process EBM (S1), material Ti-6Al-4V. **Fidelity D**: no dimension is published
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ak-medical-3d-printed-artificial-vertebral-body.step`](ak-medical-3d-printed-artificial-vertebral-body.step), [`ak-medical-3d-printed-artificial-vertebral-body.stl`](ak-medical-3d-printed-artificial-vertebral-body.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `ak-medical-3d-printed-artificial-vertebral-body.step`, `ak-medical-3d-printed-artificial-vertebral-body.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

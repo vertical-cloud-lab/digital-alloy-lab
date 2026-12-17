@@ -4,7 +4,7 @@ Fills a segmental acetabular defect in revision hip surgery in place of structur
 
 Catalog row `limacorporate-artt-augments-and-buttresses` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: 3D printed Ti-6Al-4V; EBM is Lima's usual process but is not stated), material Ti-6Al-4V. **Fidelity B**: the diameter and eccentricity are the stated size-matrix values (S1), which fix the crescent's curvature and greatest thickness; the band's height and arc and the screw holes are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`limacorporate-artt-augments-and-buttresses.step`](limacorporate-artt-augments-and-buttresses.step), [`limacorporate-artt-augments-and-buttresses.stl`](limacorporate-artt-augments-and-buttresses.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `limacorporate-artt-augments-and-buttresses.step`, `limacorporate-artt-augments-and-buttresses.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

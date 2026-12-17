@@ -4,7 +4,7 @@ The cementless tibial tray of a total knee, with a printed porous underside for 
 
 Catalog row `exactech-truliant-porous-tibial-tray` in [`../catalog.md`](../catalog.md). Process EBM (electron beam melting), material Ti-6Al-4V. **Fidelity D**: no dimensions are published
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`exactech-truliant-porous-tibial-tray.step`](exactech-truliant-porous-tibial-tray.step), [`exactech-truliant-porous-tibial-tray.stl`](exactech-truliant-porous-tibial-tray.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `exactech-truliant-porous-tibial-tray.step`, `exactech-truliant-porous-tibial-tray.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Replaces a vertebral body removed for tumor, trauma or collapse in the thoracic 
 
 Catalog row `choicespine-hawkeye-vbr-titanium` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additive manufacturing per ASTM F3001; laser or electron beam not named), material Ti-6Al-4V ELI. **Fidelity D**: only the height range (51-60 mm) and the shape in words (trapezoidal, window cutouts) are stated (S1); the footprint is a typical size
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`choicespine-hawkeye-vbr-titanium.step`](choicespine-hawkeye-vbr-titanium.step), [`choicespine-hawkeye-vbr-titanium.stl`](choicespine-hawkeye-vbr-titanium.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `choicespine-hawkeye-vbr-titanium.step`, `choicespine-hawkeye-vbr-titanium.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

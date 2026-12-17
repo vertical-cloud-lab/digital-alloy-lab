@@ -4,7 +4,7 @@ Placed from the side (lateral lumbar interbody fusion) into the disc space, it r
 
 Catalog row `nexxt-spine-matrixx` in [`../catalog.md`](../catalog.md). Process powder bed fusion (additive manufacturing; process not named), material Ti-6Al-4V ELI. **Fidelity C**: width, length and height are the GUDID string (S3); frame, window and teeth are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`nexxt-spine-matrixx.step`](nexxt-spine-matrixx.step), [`nexxt-spine-matrixx.stl`](nexxt-spine-matrixx.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `nexxt-spine-matrixx.step`, `nexxt-spine-matrixx.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -78,4 +78,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porosity pct: 65 (est.: not published)
 - Modeled: cell 1.61 x 1.61 x 1.61 mm, strut 0.319 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 62.9 %, pore size 500 um (mean local thickness), largest sphere 778 um, mean void intercept 673 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.319 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.319 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)

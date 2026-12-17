@@ -4,7 +4,7 @@ Closes a hole in the skull after a craniectomy or injury: it is fitted to the pa
 
 Catalog row `bioarchitects-patient-specific-cranial-craniofacial-plate` in [`../catalog.md`](../catalog.md). Process EBM (electron beam melting), material Ti-6Al-4V ELI. **Fidelity D**: the plate is patient specific and no dimension is published; a typical envelope is drawn
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bioarchitects-patient-specific-cranial-craniofacial-plate.step`](bioarchitects-patient-specific-cranial-craniofacial-plate.step), [`bioarchitects-patient-specific-cranial-craniofacial-plate.stl`](bioarchitects-patient-specific-cranial-craniofacial-plate.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `bioarchitects-patient-specific-cranial-craniofacial-plate.step`, `bioarchitects-patient-specific-cranial-craniofacial-plate.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

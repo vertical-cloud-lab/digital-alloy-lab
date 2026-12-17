@@ -4,7 +4,7 @@ Replaces the resected hemipelvis and hip socket after sarcoma resection; the fla
 
 Catalog row `fan-2015-ebm-titanium-limb-salvage-prostheses` in [`../catalog.md`](../catalog.md). Process EBM (Arcam EBM S12), material Ti-6Al-4V. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`fan-2015-ebm-titanium-limb-salvage-prostheses.step`](fan-2015-ebm-titanium-limb-salvage-prostheses.step), [`fan-2015-ebm-titanium-limb-salvage-prostheses.stl`](fan-2015-ebm-titanium-limb-salvage-prostheses.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `fan-2015-ebm-titanium-limb-salvage-prostheses.step`, `fan-2015-ebm-titanium-limb-salvage-prostheses.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

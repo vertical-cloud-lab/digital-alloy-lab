@@ -4,7 +4,7 @@ The cementless acetabular component of a total hip: pressed into the reamed acet
 
 Catalog row `corin-trinity-plus-acetabular-shell` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additively manufactured porous outer structure, ASTM F3001 powder; laser or electron beam not named), material Ti-6Al-4V ELI. **Fidelity B**: the 48 mm outer diameter is a stated size (S2 GUDID), which fixes the hemispherical envelope; the wall, porous layer, holes and liner seat are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`corin-trinity-plus-acetabular-shell.step`](corin-trinity-plus-acetabular-shell.step), [`corin-trinity-plus-acetabular-shell.stl`](corin-trinity-plus-acetabular-shell.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `corin-trinity-plus-acetabular-shell.step`, `corin-trinity-plus-acetabular-shell.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

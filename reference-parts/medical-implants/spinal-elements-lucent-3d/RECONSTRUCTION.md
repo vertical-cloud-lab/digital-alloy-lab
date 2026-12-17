@@ -4,7 +4,7 @@ Placed in a lumbar disc space (L2-S1) from behind or the side, it restores disc 
 
 Catalog row `spinal-elements-lucent-3d` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additive, ASTM F3001 material; laser or electron beam not named), material Ti-6Al-4V ELI. **Fidelity D**: S1 gives only the shape ('generally box-shaped with various holes'); the size is a Lucent-family GUDID size (S2) not confirmed for the 3D version, so this is a typical part of its class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spinal-elements-lucent-3d.step`](spinal-elements-lucent-3d.step), [`spinal-elements-lucent-3d.stl`](spinal-elements-lucent-3d.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `spinal-elements-lucent-3d.step`, `spinal-elements-lucent-3d.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

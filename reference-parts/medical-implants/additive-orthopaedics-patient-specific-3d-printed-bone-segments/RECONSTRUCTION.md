@@ -4,7 +4,7 @@ Replaces a missing segment of bone, matched to the patient's CT, so the limb kee
 
 Catalog row `additive-orthopaedics-patient-specific-3d-printed-bone-segments` in [`../catalog.md`](../catalog.md). Process 3D printing (powder bed fusion assumed; not named), material Ti-6Al-4V ELI. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`additive-orthopaedics-patient-specific-3d-printed-bone-segments.step`](additive-orthopaedics-patient-specific-3d-printed-bone-segments.step), [`additive-orthopaedics-patient-specific-3d-printed-bone-segments.stl`](additive-orthopaedics-patient-specific-3d-printed-bone-segments.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `additive-orthopaedics-patient-specific-3d-printed-bone-segments.step`, `additive-orthopaedics-patient-specific-3d-printed-bone-segments.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

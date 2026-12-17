@@ -4,7 +4,7 @@ Replaces the resected ribs 4-6 and half the breastbone after chest-wall sarcoma 
 
 Catalog row `chest-wall-dynamic-titanium-copy-prosthesis-aragon` in [`../catalog.md`](../catalog.md). Process EBM (electron beam melting), material Ti-6Al-4V ELI. **Fidelity D**: the overall envelope is stated (S1: 147.36 x 180.14 x 128.30 mm) but the shape was read from the case description only, so the envelope is pinned and the details are guessed
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`chest-wall-dynamic-titanium-copy-prosthesis-aragon.step`](chest-wall-dynamic-titanium-copy-prosthesis-aragon.step), [`chest-wall-dynamic-titanium-copy-prosthesis-aragon.stl`](chest-wall-dynamic-titanium-copy-prosthesis-aragon.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `chest-wall-dynamic-titanium-copy-prosthesis-aragon.step`, `chest-wall-dynamic-titanium-copy-prosthesis-aragon.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

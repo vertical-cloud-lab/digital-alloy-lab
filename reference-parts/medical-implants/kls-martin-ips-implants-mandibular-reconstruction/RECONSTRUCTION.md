@@ -4,7 +4,7 @@ Bridges the gap left after a segment of the lower jaw is removed: screws hold it
 
 Catalog row `kls-martin-ips-implants-mandibular-reconstruction` in [`../catalog.md`](../catalog.md). Process laser sintering (powder bed fusion; machine not named) or subtractive, material CP Ti. **Fidelity B**: the main envelope ranges (thickness, width, length, pitch, curvature) are stated in the 510(k) comparison table (S1); the representative values are picked inside them
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`kls-martin-ips-implants-mandibular-reconstruction.step`](kls-martin-ips-implants-mandibular-reconstruction.step), [`kls-martin-ips-implants-mandibular-reconstruction.stl`](kls-martin-ips-implants-mandibular-reconstruction.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `kls-martin-ips-implants-mandibular-reconstruction.step`, `kls-martin-ips-implants-mandibular-reconstruction.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

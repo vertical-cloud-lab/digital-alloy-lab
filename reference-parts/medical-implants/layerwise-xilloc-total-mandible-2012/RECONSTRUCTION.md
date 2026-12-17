@@ -4,7 +4,7 @@ Replaces the whole lower jaw: it carries the teeth (or dentures), connects to th
 
 Catalog row `layerwise-xilloc-total-mandible-2012` in [`../catalog.md`](../catalog.md). Process LPBF (laser melting of titanium powder, 33 layers per mm per press), material Ti-6Al-4V. **Fidelity D**: only the mass and layer density are published (S1); the shape is a typical adult mandible, not this patient's
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`layerwise-xilloc-total-mandible-2012.step`](layerwise-xilloc-total-mandible-2012.step), [`layerwise-xilloc-total-mandible-2012.stl`](layerwise-xilloc-total-mandible-2012.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `layerwise-xilloc-total-mandible-2012.step`, `layerwise-xilloc-total-mandible-2012.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

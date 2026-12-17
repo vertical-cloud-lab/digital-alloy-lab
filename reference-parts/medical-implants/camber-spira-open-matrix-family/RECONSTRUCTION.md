@@ -4,7 +4,7 @@ Placed from the front of the neck into the disc space (ACDF) to restore height a
 
 Catalog row `camber-spira-open-matrix-family` in [`../catalog.md`](../catalog.md). Process powder bed fusion (additive manufacturing; process not named), material Ti-6Al-4V. **Fidelity C**: footprint, height and lordosis are the GUDID string (S2), order inferred; the spiral-arch frame is an envelope with a window
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`camber-spira-open-matrix-family.step`](camber-spira-open-matrix-family.step), [`camber-spira-open-matrix-family.stl`](camber-spira-open-matrix-family.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `camber-spira-open-matrix-family.step`, `camber-spira-open-matrix-family.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -78,4 +78,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porosity pct: 80 (S3 (maker claim))
 - Modeled: cell 0.872 x 0.872 x 0.872 mm, strut 0.181 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 79.8 %, pore size 500 um (mean local thickness), largest sphere 518 um, mean void intercept 661 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.181 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.181 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)

@@ -4,7 +4,7 @@ Placed from the sacrum through the SI joint into the ilium (sacral-alar-iliac tr
 
 Catalog row `si-bone-ifuse-bedrock-granite` in [`../catalog.md`](../catalog.md). Process powder bed fusion (porous sleeve; whole-implant process not stated, S1), material Ti-6Al-4V ELI. **Fidelity D**: only the 9.5 mm diameter, 40-120 mm length range and rod size are stated (S1, S2); the rest is plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`si-bone-ifuse-bedrock-granite.step`](si-bone-ifuse-bedrock-granite.step), [`si-bone-ifuse-bedrock-granite.stl`](si-bone-ifuse-bedrock-granite.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `si-bone-ifuse-bedrock-granite.step`, `si-bone-ifuse-bedrock-granite.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

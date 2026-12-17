@@ -4,7 +4,7 @@ The tibial half of a total ankle: the porous tray sits against the cut tibia for
 
 Catalog row `stryker-infinity-total-ankle-adaptis` in [`../catalog.md`](../catalog.md). Process 3D printing (powder bed fusion assumed; not named), material Ti-6Al-4V. **Fidelity D**: the sources give no dimensions; the tray is a typical total-ankle tibial component size and the fixation features are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`stryker-infinity-total-ankle-adaptis.step`](stryker-infinity-total-ankle-adaptis.step), [`stryker-infinity-total-ankle-adaptis.stl`](stryker-infinity-total-ankle-adaptis.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `stryker-infinity-total-ankle-adaptis.step`, `stryker-infinity-total-ankle-adaptis.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

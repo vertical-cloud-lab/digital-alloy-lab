@@ -4,7 +4,7 @@ A porous tantalum acetabular cup for a total hip: press-fit into the acetabulum,
 
 Catalog row `am-tantalum-hip-joint-prosthesis-dalian-2024` in [`../catalog.md`](../catalog.md). Process SLM (LPBF), 30 um layers, material Ta. **Fidelity D**: only the process parameters are stated (S1); the cup envelope is typical of the class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`am-tantalum-hip-joint-prosthesis-dalian-2024.step`](am-tantalum-hip-joint-prosthesis-dalian-2024.step), [`am-tantalum-hip-joint-prosthesis-dalian-2024.stl`](am-tantalum-hip-joint-prosthesis-dalian-2024.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `am-tantalum-hip-joint-prosthesis-dalian-2024.step`, `am-tantalum-hip-joint-prosthesis-dalian-2024.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

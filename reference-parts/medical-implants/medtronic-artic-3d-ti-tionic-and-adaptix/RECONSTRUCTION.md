@@ -4,7 +4,7 @@ Placed in the disc space from behind (posterior or transforaminal lumbar interbo
 
 Catalog row `medtronic-artic-3d-ti-tionic-and-adaptix` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V ELI. **Fidelity C**: footprint, height and lordosis come from the GUDID description string (S4), whose number order is inferred; nose, windows and teeth are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`medtronic-artic-3d-ti-tionic-and-adaptix.step`](medtronic-artic-3d-ti-tionic-and-adaptix.step), [`medtronic-artic-3d-ti-tionic-and-adaptix.stl`](medtronic-artic-3d-ti-tionic-and-adaptix.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `medtronic-artic-3d-ti-tionic-and-adaptix.step`, `medtronic-artic-3d-ti-tionic-and-adaptix.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

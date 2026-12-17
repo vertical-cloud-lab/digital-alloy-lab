@@ -4,7 +4,7 @@ Placed in the disc space from behind (PLIF), usually in pairs, it restores disc 
 
 Catalog row `captiva-spine-tirbolox` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; 3D printing, process not named), material Ti-6Al-4V ELI. **Fidelity C**: width, length and height are the GUDID string (S3); lordosis is one of the offered options; nose, windows and teeth are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`captiva-spine-tirbolox.step`](captiva-spine-tirbolox.step), [`captiva-spine-tirbolox.stl`](captiva-spine-tirbolox.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `captiva-spine-tirbolox.step`, `captiva-spine-tirbolox.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

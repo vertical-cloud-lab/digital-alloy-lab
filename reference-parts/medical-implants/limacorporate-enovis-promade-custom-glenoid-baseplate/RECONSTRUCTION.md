@@ -4,7 +4,7 @@ The scapular half of a reverse shoulder: screwed into the glenoid, with its augm
 
 Catalog row `limacorporate-enovis-promade-custom-glenoid-baseplate` in [`../catalog.md`](../catalog.md). Process EBM (S1; Trabecular Titanium), material Ti-6Al-4V. **Fidelity D**: the baseplate is patient specific and no dimensions are published (S1); this is a typical part of its class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`limacorporate-enovis-promade-custom-glenoid-baseplate.step`](limacorporate-enovis-promade-custom-glenoid-baseplate.step), [`limacorporate-enovis-promade-custom-glenoid-baseplate.stl`](limacorporate-enovis-promade-custom-glenoid-baseplate.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `limacorporate-enovis-promade-custom-glenoid-baseplate.step`, `limacorporate-enovis-promade-custom-glenoid-baseplate.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

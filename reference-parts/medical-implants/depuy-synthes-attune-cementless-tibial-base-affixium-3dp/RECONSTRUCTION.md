@@ -4,7 +4,7 @@ The cementless tibial base of a total knee: printed porous pegs and keel let bon
 
 Catalog row `depuy-synthes-attune-cementless-tibial-base-affixium-3dp` in [`../catalog.md`](../catalog.md). Process 3D printing of the fixation features (machine not named), material Ti-6Al-4V. **Fidelity D**: the maker publishes no dimensions; only the presence of 3D printed porous fixation features is stated (S1)
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`depuy-synthes-attune-cementless-tibial-base-affixium-3dp.step`](depuy-synthes-attune-cementless-tibial-base-affixium-3dp.step), [`depuy-synthes-attune-cementless-tibial-base-affixium-3dp.stl`](depuy-synthes-attune-cementless-tibial-base-affixium-3dp.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `depuy-synthes-attune-cementless-tibial-base-affixium-3dp.step`, `depuy-synthes-attune-cementless-tibial-base-affixium-3dp.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

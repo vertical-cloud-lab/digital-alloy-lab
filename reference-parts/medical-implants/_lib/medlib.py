@@ -18,6 +18,7 @@ too, because makers report pore size by different methods; each part says which 
 from __future__ import annotations
 
 import json
+import re
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -785,9 +786,24 @@ def finish_implant(part, shape, here, lattice: Lattice | None = None, field_meta
                   f"{c['pore_mean_intercept_um']:.0f} um",
                   f"- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): "
                   f"{L['coupon']['extent_mm']} mm, {L['coupon']['ft1_verdict']}; " + "; ".join(L['coupon']['fine_features'])]
-    if extra:
-        (here / "RECONSTRUCTION.md").write_text(md.rstrip("\n") + "\n" + "\n".join(extra) + "\n")
+    md = md.rstrip("\n") + "\n" + ("\n".join(extra) + "\n" if extra else "")
+    (here / "RECONSTRUCTION.md").write_text(unlink_meshes(md))
     return rec
+
+
+_MESH_LINK = re.compile(r"\[`([^`\]]+\.(?:stl|step))`\]\(([^)]+\.(?:stl|step))\)")
+ZIP_NOTE = " STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git."
+
+
+def unlink_meshes(md):
+    """STEP and STL files live in the release zip, not in git: show their names without links, and say where they are."""
+    md = _MESH_LINK.sub(r"`\1`", md)
+    out = []
+    for line in md.split("\n"):
+        if line.startswith("Files: ") and ZIP_NOTE.strip() not in line:
+            line = line.rstrip() + ZIP_NOTE
+        out.append(line)
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------------------------------------------------------

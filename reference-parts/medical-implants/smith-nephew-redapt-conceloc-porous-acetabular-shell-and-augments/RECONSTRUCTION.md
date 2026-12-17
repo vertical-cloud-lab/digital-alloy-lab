@@ -4,7 +4,7 @@ The cementless acetabular component of a total hip: it is pressed into the reame
 
 Catalog row `smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; typical 56 mm multi-hole shell, lattice numbers are marketing values
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.step`](smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.step), [`smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.stl`](smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.step`, `smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -76,4 +76,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porosity pct: 80 (S3 (marketing))
 - Modeled: cell 1.5 x 1.5 x 1.5 mm, strut 0.179 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 79.9 %, pore size 429 um (mean local thickness), largest sphere 736 um, mean void intercept 747 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.179 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.429 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.179 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.429 mm full size: near FT-1's resolution (< 0.8 mm, est.)

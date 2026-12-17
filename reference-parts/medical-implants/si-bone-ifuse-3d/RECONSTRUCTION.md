@@ -4,7 +4,7 @@ Placed across the sacroiliac joint through the ilium into the sacrum (usually th
 
 Catalog row `si-bone-ifuse-3d` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named in S1), material Ti-6Al-4V ELI. **Fidelity B**: the core diameter, length and porous-layer thickness are stated (S2); the triangle's exact profile, tip, cannula and fenestrations are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`si-bone-ifuse-3d.step`](si-bone-ifuse-3d.step), [`si-bone-ifuse-3d.stl`](si-bone-ifuse-3d.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `si-bone-ifuse-3d.step`, `si-bone-ifuse-3d.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -82,4 +82,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porous layer mm: 0.75 (S2 (stated))
 - Modeled: cell 0.68 x 0.68 x 0.68 mm, strut 0.16 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 57.8 %, pore size 299 um (mean local thickness), largest sphere 379 um, mean void intercept 239 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 2.75] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.16 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.299 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 2.75] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.16 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.299 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)

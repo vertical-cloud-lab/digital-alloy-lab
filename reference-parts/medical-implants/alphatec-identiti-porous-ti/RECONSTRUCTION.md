@@ -4,7 +4,7 @@ Placed from the side (lateral lumbar interbody fusion) into the disc space, it r
 
 Catalog row `alphatec-identiti-porous-ti` in [`../catalog.md`](../catalog.md). Process powder bed fusion (layer-wise additive porous Ti; process not named), material CP Ti. **Fidelity C**: size from a GUDID example string (S2) whose order is inferred; shape and windows plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`alphatec-identiti-porous-ti.step`](alphatec-identiti-porous-ti.step), [`alphatec-identiti-porous-ti.stl`](alphatec-identiti-porous-ti.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `alphatec-identiti-porous-ti.step`, `alphatec-identiti-porous-ti.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

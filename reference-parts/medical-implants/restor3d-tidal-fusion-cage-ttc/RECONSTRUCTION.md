@@ -4,7 +4,7 @@ Fills a large bone void between the tibia, talus and calcaneus in a salvage hind
 
 Catalog row `restor3d-tidal-fusion-cage-ttc` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additive manufacturing; laser or electron beam not named), material Ti-6Al-4V. **Fidelity D**: S1 states the central nail hole and the porous, graft-filled design but no sizes; the cylinder is a typical part of the class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-tidal-fusion-cage-ttc.step`](restor3d-tidal-fusion-cage-ttc.step), [`restor3d-tidal-fusion-cage-ttc.stl`](restor3d-tidal-fusion-cage-ttc.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-tidal-fusion-cage-ttc.step`, `restor3d-tidal-fusion-cage-ttc.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

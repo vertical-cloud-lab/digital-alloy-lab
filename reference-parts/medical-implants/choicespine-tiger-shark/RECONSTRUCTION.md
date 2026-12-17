@@ -4,7 +4,7 @@ Placed through one side into the disc space (TLIF) to restore height and hold gr
 
 Catalog row `choicespine-tiger-shark` in [`../catalog.md`](../catalog.md). Process EBM (S1), material Ti-6Al-4V ELI. **Fidelity D**: no size stated; typical envelope
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`choicespine-tiger-shark.step`](choicespine-tiger-shark.step), [`choicespine-tiger-shark.stl`](choicespine-tiger-shark.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `choicespine-tiger-shark.step`, `choicespine-tiger-shark.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

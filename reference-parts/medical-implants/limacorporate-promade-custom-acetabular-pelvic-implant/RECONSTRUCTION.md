@@ -4,7 +4,7 @@ A patient-matched cup with flanges that bridges a large acetabular or pelvic def
 
 Catalog row `limacorporate-promade-custom-acetabular-pelvic-implant` in [`../catalog.md`](../catalog.md). Process EBM (S1; Trabecular Titanium regions), material Ti-6Al-4V. **Fidelity D**: the implant is patient specific and no dimensions are published (S1); the flanged cup is a generic case of its class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`limacorporate-promade-custom-acetabular-pelvic-implant.step`](limacorporate-promade-custom-acetabular-pelvic-implant.step), [`limacorporate-promade-custom-acetabular-pelvic-implant.stl`](limacorporate-promade-custom-acetabular-pelvic-implant.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `limacorporate-promade-custom-acetabular-pelvic-implant.step`, `limacorporate-promade-custom-acetabular-pelvic-implant.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -90,4 +90,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porosity pct: 65 (S3 review: Trabecular Titanium family porosity (about 65 %); not ProMade data)
 - Modeled: cell 1.04 x 1.79 x 1.04 mm, strut 0.381 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 65.6 %, pore size 640 um (mean local thickness), largest sphere 816 um, mean void intercept 656 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.381 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.64 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.381 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.64 mm full size: near FT-1's resolution (< 0.8 mm, est.)

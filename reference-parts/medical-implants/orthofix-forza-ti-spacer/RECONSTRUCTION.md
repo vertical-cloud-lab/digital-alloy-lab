@@ -4,7 +4,7 @@ A posterior lumbar interbody spacer that restores disc height and holds bone gra
 
 Catalog row `orthofix-forza-ti-spacer` in [`../catalog.md`](../catalog.md). Process powder bed fusion (3D printing; S1), material Ti-6Al-4V. **Fidelity D**: only family ranges are stated (S2); the chosen size and the shape are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`orthofix-forza-ti-spacer.step`](orthofix-forza-ti-spacer.step), [`orthofix-forza-ti-spacer.stl`](orthofix-forza-ti-spacer.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `orthofix-forza-ti-spacer.step`, `orthofix-forza-ti-spacer.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

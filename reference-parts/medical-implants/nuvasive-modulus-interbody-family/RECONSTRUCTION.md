@@ -4,7 +4,7 @@ Anterior lumbar interbody spacer placed through the abdomen to hold disc height 
 
 Catalog row `nuvasive-modulus-interbody-family` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; solid and porous structures built together), material Ti-6Al-4V ELI. **Fidelity C**: only a GUDID description gives 8 x 34 x 28 mm and 10 deg (AP and lateral order uncertain); the shape and the porous regions are typical for the class.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`nuvasive-modulus-interbody-family.step`](nuvasive-modulus-interbody-family.step), [`nuvasive-modulus-interbody-family.stl`](nuvasive-modulus-interbody-family.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `nuvasive-modulus-interbody-family.step`, `nuvasive-modulus-interbody-family.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

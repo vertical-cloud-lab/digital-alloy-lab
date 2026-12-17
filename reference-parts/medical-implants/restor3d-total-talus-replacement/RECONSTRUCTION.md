@@ -4,7 +4,7 @@ Replaces a collapsed or necrotic talus between the tibia, calcaneus and navicula
 
 Catalog row `restor3d-total-talus-replacement` in [`../catalog.md`](../catalog.md). Process LPBF (laser powder bed fusion), material CoCrMo. **Fidelity D**: the sources give no dimensions (patient specific); the envelope is a typical adult talus and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-total-talus-replacement.step`](restor3d-total-talus-replacement.step), [`restor3d-total-talus-replacement.stl`](restor3d-total-talus-replacement.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-total-talus-replacement.step`, `restor3d-total-talus-replacement.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

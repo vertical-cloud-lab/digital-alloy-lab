@@ -4,7 +4,7 @@ Lateral (and, in smaller sizes, posterior and cervical) truss interbody cage tha
 
 Catalog row `4web-lateral-posterior-cervical-truss-systems` in [`../catalog.md`](../catalog.md). Process 4WEB additive manufacturing process (powder bed type not stated), material Ti-6Al-4V. **Fidelity D**: only an 18 x 40 mm lateral footprint is named (secondary press summary); heights, lordosis and the truss layout are typical for the class and not published here.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`4web-lateral-posterior-cervical-truss-systems.step`](4web-lateral-posterior-cervical-truss-systems.step), [`4web-lateral-posterior-cervical-truss-systems.stl`](4web-lateral-posterior-cervical-truss-systems.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `4web-lateral-posterior-cervical-truss-systems.step`, `4web-lateral-posterior-cervical-truss-systems.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

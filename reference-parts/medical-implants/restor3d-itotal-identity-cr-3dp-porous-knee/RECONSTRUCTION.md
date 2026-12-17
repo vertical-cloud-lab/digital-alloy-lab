@@ -4,7 +4,7 @@ The tibial half of a total knee: fixed cementlessly to the resected top of the t
 
 Catalog row `restor3d-itotal-identity-cr-3dp-porous-knee` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additive manufacturing with TIDAL Technology; laser or electron beam not named), material Ti-6Al-4V. **Fidelity D**: the tray is patient specific and S1 states no dimensions; this is a typical mid-size tray of its class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-itotal-identity-cr-3dp-porous-knee.step`](restor3d-itotal-identity-cr-3dp-porous-knee.step), [`restor3d-itotal-identity-cr-3dp-porous-knee.stl`](restor3d-itotal-identity-cr-3dp-porous-knee.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-itotal-identity-cr-3dp-porous-knee.step`, `restor3d-itotal-identity-cr-3dp-porous-knee.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Placed from the side of the patient (lateral lumbar interbody fusion) into the d
 
 Catalog row `renovis-kyocera-tesera-cages` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM, then machined; S1, S2), material Ti-6Al-4V. **Fidelity C**: footprint, height and lordosis are the GUDID string (S4), number order inferred; windows and teeth are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`renovis-kyocera-tesera-cages.step`](renovis-kyocera-tesera-cages.step), [`renovis-kyocera-tesera-cages.stl`](renovis-kyocera-tesera-cages.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `renovis-kyocera-tesera-cages.step`, `renovis-kyocera-tesera-cages.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Stand-alone anterior lumbar interbody cage placed from the front into the disc s
 
 Catalog row `4web-anterior-spine-truss-system-asts` in [`../catalog.md`](../catalog.md). Process 4WEB additive manufacturing process (powder bed type not stated), material Ti-6Al-4V. **Fidelity B**: the 21 x 32 mm footprint and the 8 / 10.5 / 5.9 mm anterior / center / posterior heights are stated (S2); the strut layout and strut diameter are estimated.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`4web-anterior-spine-truss-system-asts.step`](4web-anterior-spine-truss-system-asts.step), [`4web-anterior-spine-truss-system-asts.stl`](4web-anterior-spine-truss-system-asts.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `4web-anterior-spine-truss-system-asts.step`, `4web-anterior-spine-truss-system-asts.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

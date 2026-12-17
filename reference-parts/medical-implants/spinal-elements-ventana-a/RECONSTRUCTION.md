@@ -4,7 +4,7 @@ Placed from the front (ALIF) into the disc space, with three screws into the adj
 
 Catalog row `spinal-elements-ventana-a` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V ELI. **Fidelity D**: no size stated; a typical ALIF envelope
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spinal-elements-ventana-a.step`](spinal-elements-ventana-a.step), [`spinal-elements-ventana-a.stl`](spinal-elements-ventana-a.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `spinal-elements-ventana-a.step`, `spinal-elements-ventana-a.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

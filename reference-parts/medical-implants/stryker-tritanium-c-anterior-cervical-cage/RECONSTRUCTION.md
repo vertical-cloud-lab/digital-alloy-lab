@@ -4,7 +4,7 @@ Placed from the front in the disc space of the neck (anterior cervical discectom
 
 Catalog row `stryker-tritanium-c-anterior-cervical-cage` in [`../catalog.md`](../catalog.md). Process LPBF (Stryker's laser rapid manufacturing), material Ti-6Al-4V. **Fidelity B**: footprint, height and lordosis of the representative size are the stated sell-sheet values (S1); the window, teeth and inserter are plausible.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`stryker-tritanium-c-anterior-cervical-cage.step`](stryker-tritanium-c-anterior-cervical-cage.step), [`stryker-tritanium-c-anterior-cervical-cage.stl`](stryker-tritanium-c-anterior-cervical-cage.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `stryker-tritanium-c-anterior-cervical-cage.step`, `stryker-tritanium-c-anterior-cervical-cage.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -84,4 +84,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porosity pct: 60 (S1 sell sheet: 55-65 % (midpoint))
 - Modeled: cell 2.01 x 2.01 x 2.01 mm, strut 0.373 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 60.0 %, pore size 451 um (mean local thickness), largest sphere 827 um, mean void intercept 771 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.373 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.451 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.373 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.451 mm full size: near FT-1's resolution (< 0.8 mm, est.)

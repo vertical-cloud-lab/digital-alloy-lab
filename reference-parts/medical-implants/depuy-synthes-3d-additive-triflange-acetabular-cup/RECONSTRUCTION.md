@@ -4,7 +4,7 @@ A patient-matched cup with flanges that bridge a large pelvic defect: the cup re
 
 Catalog row `depuy-synthes-3d-additive-triflange-acetabular-cup` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM), material Ti-6Al-4V. **Fidelity D**: only the 66 mm cup OD and the three-flange layout are stated (S1); flanges are patient specific
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`depuy-synthes-3d-additive-triflange-acetabular-cup.step`](depuy-synthes-3d-additive-triflange-acetabular-cup.step), [`depuy-synthes-3d-additive-triflange-acetabular-cup.stl`](depuy-synthes-3d-additive-triflange-acetabular-cup.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `depuy-synthes-3d-additive-triflange-acetabular-cup.step`, `depuy-synthes-3d-additive-triflange-acetabular-cup.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

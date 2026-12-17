@@ -4,7 +4,7 @@ Rebuilds the floor or wall of the orbit or a section of the midface from the pat
 
 Catalog row `materialise-trumatch-cmf-titanium-3d-printed-implant` in [`../catalog.md`](../catalog.md). Process selective laser melting (S2), material CP Ti. **Fidelity C**: only thickness and length ranges are stated (S1); the outline, curvature and mesh pattern are typical-case estimates
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`materialise-trumatch-cmf-titanium-3d-printed-implant.step`](materialise-trumatch-cmf-titanium-3d-printed-implant.step), [`materialise-trumatch-cmf-titanium-3d-printed-implant.stl`](materialise-trumatch-cmf-titanium-3d-printed-implant.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `materialise-trumatch-cmf-titanium-3d-printed-implant.step`, `materialise-trumatch-cmf-titanium-3d-printed-implant.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Replaces the heel bone of a patient after a tumor or severe destruction: the Ach
 
 Catalog row `anatomics-csiro-titanium-calcaneus-2014` in [`../catalog.md`](../catalog.md). Process EBM (Arcam A1), material Ti-6Al-4V. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`anatomics-csiro-titanium-calcaneus-2014.step`](anatomics-csiro-titanium-calcaneus-2014.step), [`anatomics-csiro-titanium-calcaneus-2014.stl`](anatomics-csiro-titanium-calcaneus-2014.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `anatomics-csiro-titanium-calcaneus-2014.step`, `anatomics-csiro-titanium-calcaneus-2014.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

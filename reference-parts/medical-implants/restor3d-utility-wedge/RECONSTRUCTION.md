@@ -4,7 +4,7 @@ A general-purpose opening wedge for foot osteotomies and fusions, sized to the c
 
 Catalog row `restor3d-utility-wedge` in [`../catalog.md`](../catalog.md). Process additive manufacturing (process not named), material Ti-6Al-4V. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-utility-wedge.step`](restor3d-utility-wedge.step), [`restor3d-utility-wedge.stl`](restor3d-utility-wedge.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-utility-wedge.step`, `restor3d-utility-wedge.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ A bone plate screwed across a foot or ankle fusion or fracture with locking scre
 
 Catalog row `additive-orthopaedics-locking-lattice-plate` in [`../catalog.md`](../catalog.md). Process additive manufacturing (process not named), material Ti-6Al-4V ELI. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`additive-orthopaedics-locking-lattice-plate.step`](additive-orthopaedics-locking-lattice-plate.step), [`additive-orthopaedics-locking-lattice-plate.stl`](additive-orthopaedics-locking-lattice-plate.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `additive-orthopaedics-locking-lattice-plate.step`, `additive-orthopaedics-locking-lattice-plate.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

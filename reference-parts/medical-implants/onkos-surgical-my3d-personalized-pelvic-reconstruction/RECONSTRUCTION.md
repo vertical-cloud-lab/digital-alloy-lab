@@ -4,7 +4,7 @@ A patient-matched cup with flanges that bridge a large pelvic defect: the cup re
 
 Catalog row `onkos-surgical-my3d-personalized-pelvic-reconstruction` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM), material Ti-6Al-4V. **Fidelity D**: patient-specific; no dimensions are published, so the cup and flanges are a generic model
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`onkos-surgical-my3d-personalized-pelvic-reconstruction.step`](onkos-surgical-my3d-personalized-pelvic-reconstruction.step), [`onkos-surgical-my3d-personalized-pelvic-reconstruction.stl`](onkos-surgical-my3d-personalized-pelvic-reconstruction.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `onkos-surgical-my3d-personalized-pelvic-reconstruction.step`, `onkos-surgical-my3d-personalized-pelvic-reconstruction.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -84,4 +84,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porous layer mm: 1.2 (S2 typical median (est.))
 - Modeled: cell 5.81 x 5.81 x 5.81 mm, strut 1.08 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 60.0 %, pore size 1300 um (mean local thickness), largest sphere 2390 um, mean void intercept 2227 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 5.2] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 5.2] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged

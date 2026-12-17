@@ -4,7 +4,7 @@ The metal back of an anatomic or reverse shoulder glenoid: seated on the scapula
 
 Catalog row `limacorporate-smr-tt-metal-back-glenoid` in [`../catalog.md`](../catalog.md). Process EBM (Trabecular Titanium; S3), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; a typical baseplate with a central peg and four screws is modeled
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`limacorporate-smr-tt-metal-back-glenoid.step`](limacorporate-smr-tt-metal-back-glenoid.step), [`limacorporate-smr-tt-metal-back-glenoid.stl`](limacorporate-smr-tt-metal-back-glenoid.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `limacorporate-smr-tt-metal-back-glenoid.step`, `limacorporate-smr-tt-metal-back-glenoid.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -79,4 +79,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porous layer mm: 1.35 (est.: Delta TT lattice layer)
 - Modeled: cell 1.3 x 2.25 x 1.3 mm, strut 0.438 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.9 %, pore size 841 um (mean local thickness), largest sphere 1066 um, mean void intercept 867 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged

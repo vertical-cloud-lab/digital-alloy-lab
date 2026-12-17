@@ -4,7 +4,7 @@ The tibial tray of a total knee, here with a 3D printed porous underside for cem
 
 Catalog row `medacta-gmk-3d-metal-tibial-tray` in [`../catalog.md`](../catalog.md). Process DMLS (direct metal laser sintering), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; only the size count and process are stated (S1)
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`medacta-gmk-3d-metal-tibial-tray.step`](medacta-gmk-3d-metal-tibial-tray.step), [`medacta-gmk-3d-metal-tibial-tray.stl`](medacta-gmk-3d-metal-tibial-tray.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `medacta-gmk-3d-metal-tibial-tray.step`, `medacta-gmk-3d-metal-tibial-tray.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

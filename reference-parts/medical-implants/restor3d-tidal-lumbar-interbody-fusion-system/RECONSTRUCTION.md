@@ -4,7 +4,7 @@ Inserted from a posterolateral (transforaminal) approach and turned to lie acros
 
 Catalog row `restor3d-tidal-lumbar-interbody-fusion-system` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1, S2: additive, ASTM F2924 material; laser or electron beam not named), material Ti-6Al-4V. **Fidelity D**: the summaries give the features (windows, endplate lattices, teeth) but no sizes; the curved TLIF envelope is a typical part of its class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-tidal-lumbar-interbody-fusion-system.step`](restor3d-tidal-lumbar-interbody-fusion-system.step), [`restor3d-tidal-lumbar-interbody-fusion-system.stl`](restor3d-tidal-lumbar-interbody-fusion-system.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-tidal-lumbar-interbody-fusion-system.step`, `restor3d-tidal-lumbar-interbody-fusion-system.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

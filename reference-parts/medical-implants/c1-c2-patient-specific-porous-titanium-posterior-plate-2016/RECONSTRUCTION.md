@@ -4,7 +4,7 @@ Sits on the back of the upper cervical spine over the C2 lamina and C1, held by 
 
 Catalog row `c1-c2-patient-specific-porous-titanium-posterior-plate-2016` in [`../catalog.md`](../catalog.md). Process powder bed fusion (EBM or LPBF; not named in S1), material CP Ti. **Fidelity D**: no plate dimension is published (S1); only the purpose and a 44 mm screw are stated
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`c1-c2-patient-specific-porous-titanium-posterior-plate-2016.step`](c1-c2-patient-specific-porous-titanium-posterior-plate-2016.step), [`c1-c2-patient-specific-porous-titanium-posterior-plate-2016.stl`](c1-c2-patient-specific-porous-titanium-posterior-plate-2016.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `c1-c2-patient-specific-porous-titanium-posterior-plate-2016.step`, `c1-c2-patient-specific-porous-titanium-posterior-plate-2016.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Placed through one side of the spine into the disc space (transforaminal lumbar 
 
 Catalog row `seaspine-waveform-interbody-family` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V ELI. **Fidelity D**: only the GUDID string numbers (order uncertain) and a plausible curved shape; no drawing
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`seaspine-waveform-interbody-family.step`](seaspine-waveform-interbody-family.step), [`seaspine-waveform-interbody-family.stl`](seaspine-waveform-interbody-family.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `seaspine-waveform-interbody-family.step`, `seaspine-waveform-interbody-family.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

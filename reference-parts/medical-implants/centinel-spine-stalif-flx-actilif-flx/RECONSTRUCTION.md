@@ -4,7 +4,7 @@ Placed from the front of the abdomen into the disc space (ALIF), with integrated
 
 Catalog row `centinel-spine-stalif-flx-actilif-flx` in [`../catalog.md`](../catalog.md). Process LPBF (laser sintered; S1), material Ti-6Al-4V. **Fidelity D**: no dimension stated; a typical ALIF envelope
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`centinel-spine-stalif-flx-actilif-flx.step`](centinel-spine-stalif-flx-actilif-flx.step), [`centinel-spine-stalif-flx-actilif-flx.stl`](centinel-spine-stalif-flx-actilif-flx.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `centinel-spine-stalif-flx-actilif-flx.step`, `centinel-spine-stalif-flx-actilif-flx.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

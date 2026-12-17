@@ -4,7 +4,7 @@ Stock cage placed in the disc space to restore height and hold graft; the UNiD v
 
 Catalog row `medicrea-impix-3d-and-unid-ib3d` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V ELI. **Fidelity D**: no size stated; typical envelope of the class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`medicrea-impix-3d-and-unid-ib3d.step`](medicrea-impix-3d-and-unid-ib3d.step), [`medicrea-impix-3d-and-unid-ib3d.stl`](medicrea-impix-3d-and-unid-ib3d.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `medicrea-impix-3d-and-unid-ib3d.step`, `medicrea-impix-3d-and-unid-ib3d.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

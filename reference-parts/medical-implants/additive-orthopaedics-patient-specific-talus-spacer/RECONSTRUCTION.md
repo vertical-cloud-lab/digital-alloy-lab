@@ -4,7 +4,7 @@ Replaces a collapsed talus in the ankle, between the tibia above and the calcane
 
 Catalog row `additive-orthopaedics-patient-specific-talus-spacer` in [`../catalog.md`](../catalog.md). Process LPBF (laser powder bed fusion), material CoCrMo. **Fidelity D**: the sources give no dimensions (patient specific); the envelope is a typical adult talus and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`additive-orthopaedics-patient-specific-talus-spacer.step`](additive-orthopaedics-patient-specific-talus-spacer.step), [`additive-orthopaedics-patient-specific-talus-spacer.stl`](additive-orthopaedics-patient-specific-talus-spacer.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `additive-orthopaedics-patient-specific-talus-spacer.step`, `additive-orthopaedics-patient-specific-talus-spacer.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

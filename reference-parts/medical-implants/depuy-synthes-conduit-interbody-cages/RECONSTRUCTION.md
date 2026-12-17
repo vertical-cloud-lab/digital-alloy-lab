@@ -4,7 +4,7 @@ Lateral lumbar cage placed from the patient's side across the disc space; the 22
 
 Catalog row `depuy-synthes-conduit-interbody-cages` in [`../catalog.md`](../catalog.md). Process selective laser melting, material Ti-6Al-4V ELI. **Fidelity C**: only GUDID gives 22 x 45 mm, 16 mm and 22 deg; the windows, teeth and porous regions are typical for the class.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`depuy-synthes-conduit-interbody-cages.step`](depuy-synthes-conduit-interbody-cages.step), [`depuy-synthes-conduit-interbody-cages.stl`](depuy-synthes-conduit-interbody-cages.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `depuy-synthes-conduit-interbody-cages.step`, `depuy-synthes-conduit-interbody-cages.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Fills a bone defect in revision knee surgery: bone grows into its porous surface
 
 Catalog row `limacorporate-amf-revision-tt-cones` in [`../catalog.md`](../catalog.md). Process EBM (Trabecular Titanium), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; only the one-piece cannulated cone form is stated (S1)
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`limacorporate-amf-revision-tt-cones.step`](limacorporate-amf-revision-tt-cones.step), [`limacorporate-amf-revision-tt-cones.stl`](limacorporate-amf-revision-tt-cones.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `limacorporate-amf-revision-tt-cones.step`, `limacorporate-amf-revision-tt-cones.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

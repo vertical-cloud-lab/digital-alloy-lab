@@ -4,7 +4,7 @@ The cementless acetabular component of a total hip: pressed into the reamed acet
 
 Catalog row `restor3d-velora-acetabular-system` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM, TIDAL Technology; ASTM F2924 material, laser or electron beam not named in S1), material Ti-6Al-4V. **Fidelity B**: the 54 mm outer diameter is one of the stated cup sizes (S1, 40-72 mm), which fixes the envelope; the wall, porous layer, holes and liner seat are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-velora-acetabular-system.step`](restor3d-velora-acetabular-system.step), [`restor3d-velora-acetabular-system.stl`](restor3d-velora-acetabular-system.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-velora-acetabular-system.step`, `restor3d-velora-acetabular-system.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

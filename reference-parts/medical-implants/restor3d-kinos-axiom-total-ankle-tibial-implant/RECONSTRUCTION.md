@@ -4,7 +4,7 @@ The tibial half of a fixed-bearing ankle replacement: the tray sits on the cut d
 
 Catalog row `restor3d-kinos-axiom-total-ankle-tibial-implant` in [`../catalog.md`](../catalog.md). Process additive manufacturing (process not named), material Ti-6Al-4V. **Fidelity D**: the sources give no dimensions; the tray is a typical total-ankle tibial component size and the fixation features are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-kinos-axiom-total-ankle-tibial-implant.step`](restor3d-kinos-axiom-total-ankle-tibial-implant.step), [`restor3d-kinos-axiom-total-ankle-tibial-implant.stl`](restor3d-kinos-axiom-total-ankle-tibial-implant.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-kinos-axiom-total-ankle-tibial-implant.step`, `restor3d-kinos-axiom-total-ankle-tibial-implant.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

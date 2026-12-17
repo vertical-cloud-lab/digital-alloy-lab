@@ -4,7 +4,7 @@ The cementless acetabular component of a total hip: it is pressed into the reame
 
 Catalog row `limacorporate-delta-tt-acetabular-cup` in [`../catalog.md`](../catalog.md). Process EBM, material Ti-6Al-4V. **Fidelity B**: OD, overall, solid and lattice wall thicknesses and the hole count are stated (S1, S2); hole positions, liner seat are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`limacorporate-delta-tt-acetabular-cup.step`](limacorporate-delta-tt-acetabular-cup.step), [`limacorporate-delta-tt-acetabular-cup.stl`](limacorporate-delta-tt-acetabular-cup.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `limacorporate-delta-tt-acetabular-cup.step`, `limacorporate-delta-tt-acetabular-cup.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -82,4 +82,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porous layer mm: 1.347 (S2 Table 2)
 - Modeled: cell 1.3 x 2.25 x 1.3 mm, strut 0.438 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.9 %, pore size 841 um (mean local thickness), largest sphere 1066 um, mean void intercept 867 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 5.97] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 5.97] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged

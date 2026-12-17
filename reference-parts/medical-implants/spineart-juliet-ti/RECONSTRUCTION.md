@@ -4,7 +4,7 @@ Placed in the disc space (posterior, oblique or transforaminal approaches) to re
 
 Catalog row `spineart-juliet-ti` in [`../catalog.md`](../catalog.md). Process SLM (selective laser melting; S2), material Ti-6Al-4V ELI. **Fidelity D**: no size stated; typical envelope
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spineart-juliet-ti.step`](spineart-juliet-ti.step), [`spineart-juliet-ti.stl`](spineart-juliet-ti.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `spineart-juliet-ti.step`, `spineart-juliet-ti.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -77,4 +77,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porosity pct: 72.5 (S3 (maker press release))
 - Modeled: cell 1.37 x 1.37 x 1.37 mm, strut 0.249 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 73.4 %, pore size 650 um (mean local thickness), largest sphere 842 um, mean void intercept 541 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.249 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.65 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.249 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.65 mm full size: near FT-1's resolution (< 0.8 mm, est.)

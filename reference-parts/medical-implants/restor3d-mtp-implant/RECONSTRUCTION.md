@@ -4,7 +4,7 @@ Resurfaces the arthritic head of the first metatarsal (big-toe joint, hallux rig
 
 Catalog row `restor3d-mtp-implant` in [`../catalog.md`](../catalog.md). Process LPBF (S1: laser powder bed fusion, one printed part), material CoCrMo. **Fidelity D**: S1 gives the type, material, process and polish but no dimensions; the cap and stem are a typical part of the class
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`restor3d-mtp-implant.step`](restor3d-mtp-implant.step), [`restor3d-mtp-implant.stl`](restor3d-mtp-implant.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-mtp-implant.step`, `restor3d-mtp-implant.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Placed in the disc space to restore height and hold graft while the vertebrae fu
 
 Catalog row `precision-spine-shurfit-3d-titanium` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; type not stated), material Ti-6Al-4V ELI. **Fidelity D**: no size stated; typical envelope
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`precision-spine-shurfit-3d-titanium.step`](precision-spine-shurfit-3d-titanium.step), [`precision-spine-shurfit-3d-titanium.stl`](precision-spine-shurfit-3d-titanium.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `precision-spine-shurfit-3d-titanium.step`, `precision-spine-shurfit-3d-titanium.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

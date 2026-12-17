@@ -4,7 +4,7 @@ Threaded through the ilium and across the sacroiliac joint into the sacrum over 
 
 Catalog row `si-bone-ifuse-torq` in [`../catalog.md`](../catalog.md). Process powder bed fusion (3D printed; process not named in S1), material Ti-6Al-4V ELI. **Fidelity B**: diameter and length are stated in Table 1 of S1; thread form, tip, drive and fenestrations are plausible
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`si-bone-ifuse-torq.step`](si-bone-ifuse-torq.step), [`si-bone-ifuse-torq.stl`](si-bone-ifuse-torq.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `si-bone-ifuse-torq.step`, `si-bone-ifuse-torq.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

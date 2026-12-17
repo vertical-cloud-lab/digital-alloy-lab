@@ -4,7 +4,7 @@ Fills a bone defect in revision knee surgery under the tibial or femoral compone
 
 Catalog row `exactech-optetrak-logic-metaphyseal-cones` in [`../catalog.md`](../catalog.md). Process EBM (electron beam melting; S2), material Ti-6Al-4V. **Fidelity D**: no dimensions are published
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`exactech-optetrak-logic-metaphyseal-cones.step`](exactech-optetrak-logic-metaphyseal-cones.step), [`exactech-optetrak-logic-metaphyseal-cones.stl`](exactech-optetrak-logic-metaphyseal-cones.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `exactech-optetrak-logic-metaphyseal-cones.step`, `exactech-optetrak-logic-metaphyseal-cones.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

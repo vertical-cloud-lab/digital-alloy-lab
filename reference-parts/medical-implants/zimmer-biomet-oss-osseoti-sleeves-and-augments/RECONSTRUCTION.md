@@ -4,7 +4,7 @@ Sits between the tumor-resection megaprosthesis stem and the remaining bone (pro
 
 Catalog row `zimmer-biomet-oss-osseoti-sleeves-and-augments` in [`../catalog.md`](../catalog.md). Process DMLS (Renishaw RENAM 500Q, 60 um layers), material Ti-6Al-4V. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`zimmer-biomet-oss-osseoti-sleeves-and-augments.step`](zimmer-biomet-oss-osseoti-sleeves-and-augments.step), [`zimmer-biomet-oss-osseoti-sleeves-and-augments.stl`](zimmer-biomet-oss-osseoti-sleeves-and-augments.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `zimmer-biomet-oss-osseoti-sleeves-and-augments.step`, `zimmer-biomet-oss-osseoti-sleeves-and-augments.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -76,4 +76,4 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Sourced porous layer mm: 1.5 (S1: OsseoTi layer 1.5 mm)
 - Modeled: cell 1.85 x 1.85 x 1.85 mm, strut 0.283 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.1 %, pore size 476 um (mean local thickness), largest sphere 840 um, mean void intercept 809 um
-- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 2.7] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.283 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.476 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 2.7] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.283 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.476 mm full size: near FT-1's resolution (< 0.8 mm, est.)

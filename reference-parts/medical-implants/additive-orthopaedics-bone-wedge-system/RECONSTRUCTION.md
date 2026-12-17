@@ -4,7 +4,7 @@ Placed in an opening-wedge osteotomy in the foot (for example calcaneus or cunei
 
 Catalog row `additive-orthopaedics-bone-wedge-system` in [`../catalog.md`](../catalog.md). Process additive manufacturing (process not named), material Ti-6Al-4V ELI. **Fidelity D**: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`additive-orthopaedics-bone-wedge-system.step`](additive-orthopaedics-bone-wedge-system.step), [`additive-orthopaedics-bone-wedge-system.stl`](additive-orthopaedics-bone-wedge-system.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `additive-orthopaedics-bone-wedge-system.step`, `additive-orthopaedics-bone-wedge-system.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

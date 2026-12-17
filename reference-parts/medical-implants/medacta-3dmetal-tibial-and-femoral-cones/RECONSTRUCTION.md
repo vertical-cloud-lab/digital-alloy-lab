@@ -4,7 +4,7 @@ Fills a bone defect in revision knee surgery under the tibial tray, with a dense
 
 Catalog row `medacta-3dmetal-tibial-and-femoral-cones` in [`../catalog.md`](../catalog.md). Process EBM (electron beam melting), material Ti-6Al-4V. **Fidelity C**: the height is stated (S1) but no footprint is; a stated height alone gives a partial envelope, so the grade is C
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`medacta-3dmetal-tibial-and-femoral-cones.step`](medacta-3dmetal-tibial-and-femoral-cones.step), [`medacta-3dmetal-tibial-and-femoral-cones.stl`](medacta-3dmetal-tibial-and-femoral-cones.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `medacta-3dmetal-tibial-and-femoral-cones.step`, `medacta-3dmetal-tibial-and-femoral-cones.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 

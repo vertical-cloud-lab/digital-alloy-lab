@@ -4,7 +4,7 @@ Covers a defect in the face or skull: it is fitted to the patient's CT, screwed 
 
 Catalog row `meticuly-patient-specific-titanium-mesh-implants` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V ELI. **Fidelity B**: thickness, length and screw sizes are stated in the dimension table (S2); the outline, curvature and hole grid are patient specific and chosen here
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`meticuly-patient-specific-titanium-mesh-implants.step`](meticuly-patient-specific-titanium-mesh-implants.step), [`meticuly-patient-specific-titanium-mesh-implants.stl`](meticuly-patient-specific-titanium-mesh-implants.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `meticuly-patient-specific-titanium-mesh-implants.step`, `meticuly-patient-specific-titanium-mesh-implants.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
