@@ -198,7 +198,7 @@
   },
   {
    "ref": "R3",
-   "value": "100k 1%",
+   "value": "31.6k 1%",
    "domain": "LOGIC",
    "block": "BUCK",
    "x": 148.6,
@@ -1286,7 +1286,7 @@
   },
   {
    "ref": "U31",
-   "value": "CA-IS3741HW",
+   "value": "CA-IS3740HW",
    "domain": "HEAD",
    "block": "LOGIC_ISO",
    "x": 34.0,
@@ -1334,7 +1334,7 @@
   },
   {
    "ref": "U32",
-   "value": "CA-IS3721HS",
+   "value": "CA-IS3722HS",
    "domain": "HEAD",
    "block": "LOGIC_ISO",
    "x": 50.0,
@@ -1522,7 +1522,7 @@
     36.74,
     75.75
    ],
-   "dnp": false
+   "dnp": true
   },
   {
    "ref": "C30",
@@ -1590,7 +1590,7 @@
   },
   {
    "ref": "R21",
-   "value": "4.7k",
+   "value": "680R",
    "domain": "HEAD",
    "block": "HEAD",
    "x": 23.365,
@@ -1606,7 +1606,7 @@
   },
   {
    "ref": "R22",
-   "value": "4.7k",
+   "value": "680R",
    "domain": "HEAD",
    "block": "HEAD",
    "x": 28.635,
@@ -1698,7 +1698,7 @@
     37.9,
     84.72
    ],
-   "dnp": false
+   "dnp": true
   },
   {
    "ref": "D25",
@@ -1926,7 +1926,7 @@
   },
   {
    "ref": "U23",
-   "value": "CA-IS3742LW",
+   "value": "CA-IS3741LW",
    "domain": "LASER",
    "block": "LOGIC_ISO",
    "x": 91.0,

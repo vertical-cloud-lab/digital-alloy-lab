@@ -258,7 +258,8 @@ SHEET_DESC = {
              "mounting holes.",
     "mcu": "Pico 2 (XY2-100 by PIO, DAC SPI, gate request), frame and firmware watchdogs, ARM / GATE logic, LEDs, "
            "UART and AUX headers, optional W5500 Ethernet.",
-    "head": "B0505S isolated 5 V, digital isolators, five SP3485 RS-422 drivers and the STATUS receiver, SM712 ESD, "
+    "head": "B0505S isolated 5 V, digital isolators, four SP3485 RS-422 drivers (a fifth, Z, not fitted) and the STATUS "
+            "receiver, SM712 ESD, "
             "DB-25 to the scan head.",
     "laser": "B0512S isolated 12 V, SPI isolator, DAC8551 + REF3025, 0-10 V op-amp stage with arm clamp, gate optos "
              "and UCC27517 driver, laser connector.",
@@ -283,8 +284,8 @@ GROUPS = [
      "Logic GND meets chassis only here, on CHASSIS_E: R37 is 0R (or 1M, with C51 fitted).",
      lambda p: p.block == "ENTRY"),
     ("power", "Buck, 24 V to 5 V (LM5164)",
-     "LM5164 constant-on-time buck. R3 (RON) sets the switching frequency, R1/R2 set 5 V (1.2 V feedback), R4/R5 "
-     "are the enable divider (input undervoltage lockout), and R6, C7, C8 inject ripple (type 3) for the COT loop. "
+     "LM5164 constant-on-time buck. R3 (RON, to GND) sets the switching frequency, 396 kHz; R1/R2 set 5 V (1.2 V "
+     "feedback), R4/R5 are the enable divider (on at 12.4 V, off at 11.6 V), and R6, C7, C8 inject ripple (type 3) for the COT loop. "
      "D4 shows +5V.", lambda p: p.block == "BUCK"),
     ("power", "Mounting holes and chassis", "@chassis", lambda p: p.block == "MECH"),
     ("mcu", "Pico 2",
@@ -338,18 +339,19 @@ GROUPS = [
      "has no output into this section.", _refs("R64", "R65", "R66", "JP1", "TP19", "TP20", "TP21", "TP22")),
     ("permit", "Other permit parts", "", lambda p: p.block == "PERMIT"),
     ("head", "Isolated 5 V and 3.3 V (HEAD side)",
-     "PS1 (B0505S-1WR3): 5 V to isolated 5 V, 1 W, 1.5 kVDC. U30 makes +3V3_H. R18 is the module's minimum load; "
+     "PS1 (B0505S-1WR3): 5 V to isolated 5 V, 1 W, 1 kVDC. U30 makes +3V3_H. R18 is the module's minimum load; "
      "D7 shows HEAD power.", _refs("PS1", "C18", "C19", "R18", "U30", "C20", "R19", "D7", "TP30", "TP31")),
     ("head", "Digital isolators",
-     "U31 (CA-IS3741, four channels forward: CLK, SYNC, X, Y) and U32 (CA-IS3721: Z forward, STATUS back) carry "
+     "U31 (CA-IS3740, four channels forward: CLK, SYNC, X, Y) and U32 (CA-IS3722: Z forward, STATUS back) carry "
      "the XY2-100 signals across the barrier.", _refs("U31", "C22", "C23", "U32", "C24", "C25")),
     ("head", "RS-422 drivers and STATUS receiver",
-     "Five SP3485 drivers (DE high, receiver off) make the CLK, SYNC, X, Y and Z pairs. U38 receives STATUS, with "
-     "a 120 R termination (R20) and fail-safe bias (R21, R22).",
+     "Four SP3485 drivers (DE high, receiver off) make the CLK, SYNC, X and Y pairs. U37 (Z) is not fitted: DB-25 "
+     "pins 5/18 are do-not-connect without the head's z option. U38 receives STATUS, with a 120 R termination (R20) "
+     "and 680 R fail-safe bias (R21, R22).",
      lambda p: p.ref in {"U33", "U34", "U35", "U36", "U37", "U38", "R20", "R21", "R22"}
      or (p.block == "HEAD" and p.symbol == "Device:C" and set(p.pins.values()) == {"+3V3_H", "GND_H"})),
     ("head", "ESD protection and DB-25 (XY2-100)",
-     "SM712 TVS (-7/+12 V) on every pair. DB-25 female (J2) to the hurrySCAN 25; its shell is on CHASSIS. GND_H "
+     "SM712 TVS (-7/+12 V) on every fitted pair (D24, on Z, is not fitted). DB-25 female (J2) to the hurrySCAN 25; its shell is on CHASSIS. GND_H "
      "bleeds to CHASSIS through R23 (1M) and C32 (4.7 nF, 1 kV).",
      lambda p: (p.domain == "HEAD" and p.ref.startswith("D2")) or p.ref in ("J2", "R23", "C32")),
     ("head", "Other HEAD parts", "", lambda p: p.domain == "HEAD"),
@@ -357,7 +359,7 @@ GROUPS = [
      "PS2 (B0512S-1WR3): 5 V to isolated 12 V, 1 W, 1.5 kVDC. U22 (78L05) makes +5V_L. D8 shows LASER power.",
      _refs("PS2", "C33", "C34", "U22", "C35", "C36", "R24", "D8")),
     ("laser", "SPI isolator, DAC and reference",
-     "U23 (CA-IS3742) carries SCLK, MOSI and CS to the DAC and LASER_PG back (high when the laser side is "
+     "U23 (CA-IS3741: three forward, one back) carries SCLK, MOSI and CS to the DAC and LASER_PG back (high when the laser side is "
      "powered). U24: DAC8551, 16 bit, powers up at zero scale; U25: REF3025 2.5 V reference.",
      _refs("U23", "C37", "C38", "U24", "C39", "C40", "U25", "C41", "C42")),
     ("laser", "0-10 V output stage",
@@ -822,8 +824,8 @@ def write_root(pages, flags):
     items.append(rect_item([15.24, yb, 15.24 + 120 * 1.36 + 8, yb + hb], "root-iso", width=0.508, kind="dash_dot"))
     items.append(text_item("Isolation", 17.78, yb + 1.27, "root-iso-title", size=2.032, bold=True))
     items.append(text_item("\n".join(lines), 17.78, yb + 5.08, "root-iso-text", size=1.524))
-    paths = ("SIGNAL PATHS. Scan head: Pico 2 PIO -> U31/U32 isolators -> five SP3485 drivers -> SM712 ESD -> DB-25 "
-             "J2 -> hurrySCAN 25 (XY2-100: CLK, SYNC, X, Y, Z out; STATUS back through U38 and U32). Laser power: "
+    paths = ("SIGNAL PATHS. Scan head: Pico 2 PIO -> U31/U32 isolators -> four SP3485 drivers -> SM712 ESD -> DB-25 "
+             "J2 -> hurrySCAN 25 (XY2-100: CLK, SYNC, X, Y out; Z not fitted; STATUS back through U38 and U32). Laser power: "
              "Pico 2 SPI -> U23 -> DAC8551 (REF3025 2.5 V) -> OPA197 x4 -> AOUT 0-10 V on J3, clamped to 0 V by Q1 "
              "unless armed. Laser gate: Pico GATE_REQ AND ARM (frame watchdog U10 AND firmware watchdog U12) -> "
              "optos U20/U21 -> UCC27517 -> GATE_OUT on J3. Status: J4 24 V inputs -> EL357N optos -> IN1-IN4.")

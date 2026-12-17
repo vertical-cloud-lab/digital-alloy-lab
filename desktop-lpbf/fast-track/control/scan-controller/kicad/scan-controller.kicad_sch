@@ -56,7 +56,7 @@
 		(effects (font (size 1.524 1.524) (thickness 0.3048) (bold yes)) (justify left top))
 		(uuid "75faa4d8-ea3f-5c1f-8dda-3ada62219b9e")
 	)
-	(text "B0505S isolated 5 V, digital isolators,\nfive SP3485 RS-422 drivers and the\nSTATUS receiver, SM712 ESD, DB-25 to the\nscan head."
+	(text "B0505S isolated 5 V, digital isolators,\nfour SP3485 RS-422 drivers (a fifth, Z,\nnot fitted) and the STATUS receiver,\nSM712 ESD, DB-25 to the scan head."
 		(exclude_from_sim no)
 		(at 172.72 90.17 0)
 		(effects (font (size 1.27 1.27)) (justify left top))
@@ -117,7 +117,7 @@
 		(effects (font (size 1.524 1.524)) (justify left top))
 		(uuid "b6b92c9b-8687-5429-8520-b9a6f8937b01")
 	)
-	(text "SIGNAL PATHS. Scan head: Pico 2 PIO -> U31/U32 isolators -> five SP3485 drivers -> SM712 ESD -> DB-25 J2 -> hurrySCAN 25\n(XY2-100: CLK, SYNC, X, Y, Z out; STATUS back through U38 and U32). Laser power: Pico 2 SPI -> U23 -> DAC8551 (REF3025\n2.5 V) -> OPA197 x4 -> AOUT 0-10 V on J3, clamped to 0 V by Q1 unless armed. Laser gate: Pico GATE_REQ AND ARM (frame\nwatchdog U10 AND firmware watchdog U12) -> optos U20/U21 -> UCC27517 -> GATE_OUT on J3. Status: J4 24 V inputs -> EL357N\noptos -> IN1-IN4."
+	(text "SIGNAL PATHS. Scan head: Pico 2 PIO -> U31/U32 isolators -> four SP3485 drivers -> SM712 ESD -> DB-25 J2 -> hurrySCAN 25\n(XY2-100: CLK, SYNC, X, Y out; Z not fitted; STATUS back through U38 and U32). Laser power: Pico 2 SPI -> U23 -> DAC8551\n(REF3025 2.5 V) -> OPA197 x4 -> AOUT 0-10 V on J3, clamped to 0 V by Q1 unless armed. Laser gate: Pico GATE_REQ AND ARM\n(frame watchdog U10 AND firmware watchdog U12) -> optos U20/U21 -> UCC27517 -> GATE_OUT on J3. Status: J4 24 V inputs ->\nEL357N optos -> IN1-IN4."
 		(exclude_from_sim no)
 		(at 17.78 149.95 0)
 		(effects (font (size 1.524 1.524)) (justify left top))

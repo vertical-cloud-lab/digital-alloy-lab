@@ -1249,7 +1249,7 @@
 		(effects (font (size 2.032 2.032) (thickness 0.4064) (bold yes)) (justify left top))
 		(uuid "fd66dd41-476e-5d2c-b441-87a74dea174c")
 	)
-	(text "LM5164 constant-on-time buck. R3 (RON) sets the switching frequency, R1/R2 set 5 V (1.2 V feedback), R4/R5 are the enable divider\n(input undervoltage lockout), and R6, C7, C8 inject ripple (type 3) for the COT loop. D4 shows +5V."
+	(text "LM5164 constant-on-time buck. R3 (RON, to GND) sets the switching frequency, 396 kHz; R1/R2 set 5 V (1.2 V feedback), R4/R5 are\nthe enable divider (on at 12.4 V, off at 11.6 V), and R6, C7, C8 inject ripple (type 3) for the COT loop. D4 shows +5V."
 		(exclude_from_sim no)
 		(at 105.41 30 0)
 		(effects (font (size 1.27 1.27)) (justify left top))

@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/control/scan-controller/kicad/scan-controller.kicad_sch")
-    (date "2026-12-17T11:16:33+0000")
+    (date "2026-12-17T11:34:45+0000")
     (tool "Eeschema 9.0.8+dfsg-1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
