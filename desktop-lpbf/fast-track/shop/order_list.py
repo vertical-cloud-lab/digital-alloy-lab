@@ -55,10 +55,31 @@ for _st, _ids in {
 }.items():
     for _i in _ids.split():
         STATE_OF[_i] = _st
-# Need-by: the earliest date the break plan (break-plan.md, scenario A, expected hours) could use each state's parts:
-# S1's frame and bench go up when its pieces are done (Mon Dec 28); S2's box is cut on Jan 4; FT-0's pieces are done
-# about Jan 7 with two people; FT-1's a working week later. The approvals will likely set later dates.
+# Need-by: the earliest date the break plan could use each state's parts. S1's (Mon Dec 28) is kept from the plan
+# before the shops closed, so the frame and bench can go up in the break as soon as they land; S2's box is cut on
+# Jan 6 and its cabinet parts are wired from Jan 4; FT-0's pieces are done about Jan 7; FT-1's a working week later.
+# A part that one of break_plan.py's assembly steps uses earlier is due by that step's first day (first_use()). The
+# approvals will likely set later dates.
 NEED_BY = {"S1": D(2026, 12, 28), "S2": D(2027, 1, 4), "FT-0": D(2027, 1, 7), "FT-1": D(2027, 1, 11)}
+FIRST_USE = {}
+FIRST_USE_STEP = {}
+
+
+def first_use():
+    """parts.csv id -> the first day break_plan.py's plan (scenario C, expected hours) assembles it."""
+    _, _, _, asm, _, _ = B.plan(B.pieces_and_hours(B.outsource_from_csv()), "C", 1, False)
+    start = {}
+    for a in asm:
+        start[a["key"]] = min(start.get(a["key"], a["date"]), a["date"])
+    out = {}
+    for a in B.ASSEMBLY:
+        if a["key"] in start:
+            for pid in a["parts"]:
+                pid = pid.split("-rails")[0]
+                if pid not in out or start[a["key"]] < out[pid]:
+                    out[pid] = start[a["key"]]
+                    FIRST_USE_STEP[pid] = a["short"]
+    return out
 
 ONE_OFFS = ["L1", "L3", "L4", "L5b", "G5"]
 FLAGGED_BY_STERLING = ["MON1", "L9", "S19", "G1b", "L8b", "M1d", "M2", "S17"]
@@ -219,7 +240,7 @@ def build_rows(parts, live):
         est = not priced or any(fnum(x["line_usd"]) is None for x in lines) or any(
             "(est.)" in x["note"] or "parts.csv" in x["status"] for x in lines)
         price = sum(priced) if priced else (fnum(r["unit_low"], 0) or 0) * (fnum(qty, 1) or 1)
-        need = NEED_BY[state]
+        need = min(NEED_BY[state], FIRST_USE.get(pid, NEED_BY[state]))
         if group == "now" or unknown or hi is None:
             order_by = FIRST_ORDER_DAY
         else:
@@ -444,8 +465,11 @@ def write_doc(rows, outside, live, T):
         if r["group"] in ("now", "soon") and r["late"] and not r["after_break"]:
             tight[r["state"]].append(r)
     tight_lines = "\n".join(
-        f"  - {st} ({fmt(NEED_BY[st])}): " + ", ".join(f"{r['id']} ({fmt(r['arrive_if_dec17'])})"
-                                                    for r in sorted(v, key=lambda x: (x["arrive_if_dec17"], x["id"])))
+        f"  - {st} ({fmt(NEED_BY[st])}): " + ", ".join(
+            f"{r['id']} ({fmt(r['arrive_if_dec17'])}"
+            + (f"; the {FIRST_USE_STEP.get(r['id'], 'assembly')} wants it {fmt(r['need_by'])}"
+               if r["need_by"] != NEED_BY[st] else "") + ")"
+            for r in sorted(v, key=lambda x: (x["arrive_if_dec17"], x["id"])))
         for st, v in sorted(tight.items(), key=lambda kv: STATES.index(kv[0])))
     soon_dates = defaultdict(list)
     for r in by["soon"]:
@@ -524,8 +548,8 @@ rounds anything over $1,000 to the nearest $500.
 - **In hand by Jan 6, but after the date the schedule first wants them** (marked late in sections 1 and 2; dates are
   the high end of today's lead):
 {tight_lines}
-  - The 80/20 cut lengths are the slowest of these (5-10 bd). Order them cut only on Dec 17, and tap the ends in the
-    shop. The schedule assembles the bench and frame as the parts land.
+  - The 80/20 cut lengths are the slowest of these (5-10 bd). Order them cut only on Dec 17, and tap the ends by hand
+    at the bench (no shop until Jan 6). The schedule assembles the bench and frame as the parts land.
 - **Paying:**
   - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at $2,100, plus $300-600 of freight.
   - The Zaber order is about $6,000, over that limit. It needs a Workday requisition ("approximately 10 days",
@@ -678,7 +702,7 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - eBay: the page's own delivery window.
   - Zaber: 1-5 days plus customs from Canada and the holiday closures, so 3-10 bd.
   - 80/20: 2-5 processing days for cut-to-length, plus ground shipping, so 5-10 bd. Order the lengths cut only and tap
-    the ends in the shop: end taps put an order on the 7-10 day machining schedule.
+    the ends by hand at the bench: end taps put an order on the 7-10 day machining schedule.
   - Thorlabs "In Stock Overseas": 17-25 bd.
   - Pages with no stock or lead text: "not shown", and the row is due Dec 17.
 - **Need-by dates are the shop's, not the approvals'.**
@@ -699,6 +723,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     parts = {r["id"]: r for r in csv.DictReader(open(FT / "parts.csv"))}
     live = load_live()
+    FIRST_USE.update(first_use())
     rows = build_rows(parts, live)
     outside, stock = outside_rows(), stock_rows()
     if "--json" in sys.argv:   # every row with its lines, for checking (not committed)
