@@ -110,7 +110,7 @@ chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2
 - **The head:** 3/8 in. hose to within a meter of the head, then the 6 mm PU tube (B0084) on reducers. Its switch,
   H-03, stays in the return as the I/O list has it.
 - **The dump:** as L9 has it, with its FT-110 turbine meter. It flows only during power checks.
-- **Parts:** `adds.csv` A28 lists the fittings (the adapters, tees, nipples, clamps and tape; $75, estimate) and A29
+- **Parts:** `adds.csv` A494-5 lists the fittings (the adapters, tees, nipples, clamps and tape; $75, estimate) and A494-6
   the first fill (distilled water, 5 gal, $10). The chiller's 12 L tank and the lines take about 14 L (estimate).
 
 ### 0.2 Wiring the cooling string
@@ -301,8 +301,8 @@ loop.
 |---|---|---|
 | bom-full B0338 | one of the two FS-150s, on the laser branch (`decisions.csv`, qty 1) | $136.99 |
 | bom-full B0345 | one of the ten ball valves, for the bypass (qty 1) | $8.75 |
-| `adds.csv` A28 | the hookup's fittings: BSPP-to-NPT adapters, tees and nipples for the bypass, branch tees, barb adapters for the FS-150, clamps, tape | $75 (estimate) |
-| `adds.csv` A29 | distilled water, 5 gal: the first fill | $10 (estimate) |
+| `adds.csv` A494-5 | the hookup's fittings: BSPP-to-NPT adapters, tees and nipples for the bypass, branch tees, barb adapters for the FS-150, clamps, tape | $75 (estimate) |
+| `adds.csv` A494-6 | distilled water, 5 gal: the first fill | $10 (estimate) |
 
 **Later, with the loop:**
 

@@ -9,17 +9,21 @@ measured, or reviewed by an electrician, BYU's laser safety officer, EHS or Faci
 
 FT-1's hardware has a hard $35,000 cap (issue 544's [`../budget-35k/`](../budget-35k/README.md)). This run booked what
 FT-1 can't run without and left the rest for later. The cap check
-([`../bom-full/check.py`](../bom-full/check.py)) still passes. The `now` list comes to about $35,000 ($34,968), $32
+([`../bom-full/check.py`](../bom-full/check.py)) still passes. The `now` list comes to about $35,000 ($34,979), $21
 under the cap. It was $254 under before.
 
-**Booked now** (budget-35k `adds.csv` A23–A29 and `decisions.csv`):
+**Booked now** (budget-35k `adds.csv` A494-1 to A494-6, and `decisions.csv`; renumbered from A23–A29, which PR 562
+also uses):
 
 | What | Cost | In place of | Where |
 |---|---:|---|---|
 | The chiller's hookup: one FS-150 flow switch (B0338, one of the loop's two), one ball valve as the bypass (B0345, one of ten), fittings ($75, estimate) and the first fill's distilled water | +$231 | nothing: the chiller (A06) was booked, its hookup wasn't | [`chilled-water.md`](chilled-water.md) §0 |
-| F1, an Eaton FAZ-C20-1-NA-L-SP, and its 10 AWG lead ($15, estimate) | +$44 | nothing: F1 was in no BOM row | [`power.md`](power.md) §1 |
-| Q1–Q4 on Eaton's 240 VAC FAZ-NA-L instead of the 480 VAC FAZ-NA, with Q1 at 15 A instead of 20 A | −$53 | B0353–B0355 ($199 → $146) | [`power.md`](power.md) §2 |
-| **Net** | **+$222** | | |
+| F1, an Eaton FAZ-B20-1-NA-L-SP (in stock; the C-curve twin first booked is backordered), and its 10 AWG lead ($15, estimate) | +$44 | nothing: F1 was in no BOM row | [`power.md`](power.md) §1 |
+| Q1–Q3 on Eaton's 240 VAC FAZ-NA-L instead of the 480 VAC FAZ-NA, with Q1 at 15 A instead of 20 A. Q4 stays bom-full's FAZ-C10-1-NA-SP: its FAZ-NA-L twin is backordered | −$42 | B0354, B0355 ($159 → $117) | [`power.md`](power.md) §2 |
+| **Net** | **+$233** | | |
+
+AutomationDirect's live pages (read 2026-12-17 10:08 UTC) confirm every booked breaker's price and stock. The two
+that were out of stock, and take no backorders, were swapped as above.
 
 **Waiting** (marked `later` in [`bom-rows.csv`](bom-rows.csv)'s new `phase` column, or not bought at all):
 
@@ -27,7 +31,7 @@ under the cap. It was $254 under before.
 |---|---:|---|---|
 | The UPS: an Eaton 5PX1500RTG2, its second cord, gland and relay cable | $1,193 | A power cut ends the build, as it does today. A cheaper unit would do (about $240). | [`ups.md`](ups.md#under-the-cap) |
 | The recoater's breakaway flap and strip brush, with spares | $103, or $148 with a force gauge (bom-rows' midpoints) | The stall-force limit is a setting, so it is done now. | [`recoater.md`](recoater.md#under-the-cap) |
-| A second safety relay for the beam tube (PL d) | $143–217 | PL c as drawn, and the daily proof test | [`safety-pl.md`](safety-pl.md) |
+| Relays for the beam tube's switches (PL d): one Dold LG5925 ($143, in stock) if one switch guards both half-shells, two if PR 506 keeps a switch on each | $143 or $286 | PL c as drawn, and the daily proof test. The one listed offset is PR 506's cabinet enclosure, built at BYU ($172–292): Sterling's call | [`safety-pl.md`](safety-pl.md) |
 | The building loop's changes: the D-spring bypass, three bleeds and a tank vent; the FS-200 only if the bought FS-150 fails its check | $177, plus $300 for the FS-200 | The chiller, with its own hookup (§0) | [`chilled-water.md`](chilled-water.md) §1–4 |
 | A 25 A F1 with two 13 A zone breakers (the first pass's design) | $87 | The 20 A F1 | [`power.md`](power.md) §1 |
 | A lift cart | about $313 | Borrow one from a BYU shop | [`laser-lift.md`](laser-lift.md#under-the-cap) |
@@ -37,7 +41,7 @@ The bench's stiffness fix and the reel's wall mount went to issue 544's build-mo
 nothing is booked for them here. Two things could still cost money now:
 
 - **The heater legs** (power.md §1). If the wiring run (PR 506) picks two 10 A zone breakers over 12 AWG legs from
-  PSC stock, that is $58 against the $32 left, so it needs a cut.
+  PSC stock, that is $58 against the $21 left, so it needs a cut.
 - **The chiller's price.** Cloudray's listing says it is out of stock, and doesn't show freight; the budget assumes
   $200 (budget-35k).
 
@@ -45,10 +49,10 @@ nothing is booked for them here. Two things could still cost money now:
 
 | Gap (video beat) | Answer | Where |
 |---|---|---|
-| F1 was sized for FT-0; T3's eight heaters draw 16.7 A (4.0043) | F1 becomes an Eaton FAZ-C20-1-NA-L-SP on 10 AWG (booked). Eaton rates it at 19.6 A at the cabinet's 45 °C, so the 10–15 min warm-up uses 85 % of it; held, the bed takes 3.6 A (model). Each zone runs on 12 AWG from F1's load terminal through its own pole of K1 and K2. bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker each (PR 506's call). | [`power.md`](power.md) §1 |
+| F1 was sized for FT-0; T3's eight heaters draw 16.7 A (4.0043) | F1 becomes an Eaton FAZ-B20-1-NA-L-SP on 10 AWG (booked; the C-curve twin is backordered). Eaton rates it at 19.6 A at the cabinet's 45 °C, so the 10–15 min warm-up uses 85 % of it; held, the bed takes 3.6 A (model). Each zone runs on 12 AWG from F1's load terminal through its own pole of K1 and K2. bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker each (PR 506's call). | [`power.md`](power.md) §1 |
 | The mains cord and Q1; a 15 A outlet or a 20 A circuit (4.0016, 4.0084) | Build the cabinet for a 15 A plug: FT-1 draws 14.0 A at its warm-up peak and 10.8 A held (model). Q1 goes from 20 A to 15 A (FAZ-C15-2-NA-L, booked) to match the 14 AWG cord. The chiller needs its own 20 A receptacle (circuit C) now. Which CB 154 circuits carry B and C stays with Facilities. | [`power.md`](power.md) §2 |
 | Inrush coordination, earth leakage, available fault current (6.0015) | No breaker should trip on inrush (estimate), but power up one breaker at a time and measure. Leakage is about 2.4 mA on circuit B, or 2.85 mA with the UPS (estimate). The fault current is 2.2 kA at most (estimate), under the breakers' 10 kA, until Facilities gives the panel's data. | [`power.md`](power.md) §3–6 |
-| The ISO 13849-1 performance level of the door, lid and laser interlock chain (4.0040) | As drawn, the lid, beam-tube and E-stop functions reach PL c and the key PL b, all under their PLr: the lid and the tube open together on every build, which leaves the simplified method no diagnostic coverage. Three changes bring all four to PL d: the tube on its own safety relay ($143–217, not booked), separate cables for the two channels, and a key with direct-opening NC contacts. The PLr may be e, since the lid is open 6–19 % of the day (estimate), and PL e is out of reach while the laser's loops are PL d. The LSO decides. | [`safety-pl.md`](safety-pl.md), [`pl_calc.py`](pl_calc.py) |
+| The ISO 13849-1 performance level of the door, lid and laser interlock chain (4.0040) | As drawn, the lid, beam-tube and E-stop functions reach PL c and the key PL b, all under their PLr: the lid and the tube's two half-shells (a switch on each, in PR 506's wiring) open together on every build, which leaves the simplified method no diagnostic coverage. PL d for all four needs the tube's switches off the G9SE, each on a relay of its own (two Dold LG5925, $286) or one captured switch on one ($143), plus separate cables for the two channels and a key with direct-opening NC contacts. One relay for both tube switches isn't enough: they mask each other. Not booked. The PLr may be e, since the lid is open 6–19 % of the day (estimate), and PL e is out of reach while the laser's loops are PL d. The LSO decides. | [`safety-pl.md`](safety-pl.md), [`pl_calc.py`](pl_calc.py) |
 | Stiffness under 60 Hz; decision 9's fix not priced (5.0030) | Handed to issue 544's build-modules run (Sterling, 2026-12-17). The earlier run's model and prices stay as input for it: the welded pedestal and the welded gantry frame together reach 81.9 Hz (model), at about $3,500–7,000 (estimate). | [`bench-stiffness.md`](bench-stiffness.md) |
 | The reel at 33.6 Hz, in the fans' band (5.0034) | Handed to issue 544's run, as above. In the earlier run's model, the reel on the wall reaches 294 Hz and the mast without it 53.8 Hz. | [`bench-stiffness.md`](bench-stiffness.md) §3 |
 | The bench's assembly sheet, torques and level tolerance (5.0017) | The assembly order, a torque for each joint, and a level tolerance for the top: 1 mm/m, the corners within 1.5 mm of one plane, flat within 0.5 mm under the machine (estimate). | [`bench-assembly.md`](bench-assembly.md) |
@@ -63,9 +67,9 @@ nothing is booked for them here. Two things could still cost money now:
 
 ## What changed outside this folder
 
-- **The budget** ([`../budget-35k/`](../budget-35k/README.md)). Seven added lines (A23–A29) and five decisions (B0338
-  and B0345 bought one each now, B0353–B0355 replaced), and the totals in its README, `bom-full/README.md` and the
-  fast-track README. `budget.py --mark` rewrote the phase of those five rows in [`../parts.csv`](../parts.csv) and
+- **The budget** ([`../budget-35k/`](../budget-35k/README.md)). Six added lines (A494-1 to A494-6) and four
+  decisions (B0338 and B0345 bought one each now, B0354 and B0355 replaced), and the totals in its README,
+  `bom-full/README.md` and the fast-track README. `budget.py --mark` rewrote the phase of those rows in [`../parts.csv`](../parts.csv) and
   [`../bom-full/bom-full.csv`](../bom-full/bom-full.csv).
 - **Parts.** [`bom-rows.csv`](bom-rows.csv) holds 32 rows in PR 473's `bom-full/lines/` format, now with `phase` and
   `phase_note` columns: `now` for the rows booked above, `later`, `option`, `lab stock`, or `issue 544`. The building
