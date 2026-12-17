@@ -434,6 +434,12 @@ def run(name, over, device=0):
     use_cad_cord = c["cad"] and c["tool"] == "cord"
     cadkey = "d40" if c["bed"] == "d40" else "t3"
     depth = max(c["layers"] * dz + 1.6e-3, 6.6e-3 if use_cad_bed else 0.0)
+    if g.get("chamber"):
+        # the chamber's fill reaches its floor, ch_depth down: the catch floor (an infinite plane, depth - 0.5 mm
+        # down) must stay below it, or the fill starts inside that plane (the 10-layer chambers blew up at the start)
+        xa, xb = g["chamber"]
+        h_step = dose_area(c) / (c["fill_phi"] * (xb - xa))
+        depth = max(depth, c["layers"] * h_step + 0.6e-3 + 0.8e-3)
     top = c["top"]                       # lid; the tools' meshes may reach above it (nothing gets there)
     y0, y1 = -0.2e-3, W + 0.2e-3
     z_lift = c["lift"]
