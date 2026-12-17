@@ -107,6 +107,14 @@ listed there with their URL and sha256. They are not committed.
   argon's buoyancy.
 - **Cell load:** a 3.0 kg module plus a 0.5 kg lot is 70% of the 5 kg rating, and 76% with the hopper full (about
   785 g).
+- **Caveat: creep and thermal drift.** The TAL220B's creep (±0.1 %FS over 3 min) and zero drift (±0.05 %FS per
+  10 °C) come to ±5 g and ±2.5 g on the 5 kg cell ([data sheet](https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf)).
+  That is about what the feeder delivers in 3 minutes at 2 g/min (6 g). So the rate has to come from a fit over
+  longer windows, at a steady temperature. The stepper hangs under the weighed plate and dissipates about 9 W at its
+  rated 1.68 A (2 x I² x R with the data sheet's 1.65 ohm), so run it at reduced current. The plate, housing and lid
+  are 1.9 kg of aluminum. A module lightened to about 2.1 kg (estimate) could sit on the 3 kg TAL220B, which would
+  cut both figures by 40%, but a full hopper would then load that cell to about 97%. This is an open question for
+  the bench test.
 
 ### Bought disc feeders (BOM H03)
 
