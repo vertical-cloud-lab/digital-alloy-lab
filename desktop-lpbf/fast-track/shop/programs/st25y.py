@@ -1030,11 +1030,67 @@ def port(pid, tilt, op_letter_digit):
 
 
 # ==================================================================================================================
+# MK-05 / MK-29b substrate discs, ten from one bar, with their M2 countersunk holes (the route had left them out)
+# ==================================================================================================================
+def discs(pid):
+    pc = SPEC[pid]
+    D = round(2 * pc["bbox"][1], 2)
+    t = pc["bbox"][5]
+    big = pid == "MK-05"
+    bar = 1.75 * IN if big else 1.0 * IN
+    mk, letter = (5, "") if big else (29, "b")
+    pts = [polar_of(pt) for pt in holes_of(pid, "A")["pts"]]
+    stock = "6061-T6511 round bar %s (%.2f), 110 long: ten discs" % ("1-3/4 in." if big else "1 in.", bar)
+    n = len(pts)
+    progs = []
+    p = Prog(onum(mk, letter, 1), pid, 1, 3, "discs: the bar's OD, once per bar", +1, t,
+             "3-jaw hard jaws on the bar, 80 mm out", stock, "the bar's faced end = the first disc's top "
+             "(part z %.1f); part z = %.1f + Z" % (t, t),
+             ["op 1a, once per bar: face the end, turn Ø%.2f 0/-0.02 x 72 for ten discs" % D])
+    p.tool("OD", "face, OD %.2f x 72" % D)
+    p.turn_start(300, 3000, bar + 2, 4.0)
+    p.face(2.0, 0.0, bar + 2, -0.8)
+    p.od_profile([(D, 1.0), (D, -72.0), (bar + 1.0, -72.0)], bar, 2.0, d=1.0, u=0.2)
+    progs.append(p)
+    p = Prog(onum(mk, letter, 2), pid, 2, 3, "disc: face, M2 c'sinks, part off (x10)", +1, t,
+             "3-jaw hard jaws on the turned bar; before each run pull the bar out against a stop at Z+0.5",
+             stock + "; after op 1a", "the disc's top face (part z %.1f); part z = %.1f + Z" % (t, t),
+             ["op 1b, run ten times: face the top (the powder reference: flatness 0.02), %d x M2 clearance 2.4 "
+              "through with 90 deg c'sinks to 4.4, part off 6.4 long; break the edges 0.2-0.5 by hand, glass-bead "
+              "blast the top after op 2 (issue 451)" % n])
+    p.tool("OD", "face the top")
+    p.turn_start(300, 3000, D + 2, 3.0)
+    p.face(0.5, 0.0, D + 2, -0.8, doc=0.5, f=0.12, f_fin=0.06)
+    k24 = drill_tool(2.4, live="axial")
+    p.tool(k24, "%d x 2.4 through (M2 clearance)" % n)
+    rpm = p.live_start(LIVE_MAX)
+    p.axial_holes(pts, 0.0, -(t + 0.4 + 1.0 + tipl(2.4)), "G83", q=1.5, f=0.05 * rpm)
+    kcs = live_tool("csk", 6.0, "axial", "90 deg countersink 6 mm, 3-flute", ang=90.0)
+    p.tool(kcs, "c'sinks to Ø4.4 (M2 ISO 10642 heads 0.1-0.2 under the top)")
+    rpm = p.live_start(3000)
+    p.axial_holes(pts, 0.0, -2.2, "G81", f=0.04 * rpm)
+    p.tool("GR3", "part off 6.4 long (op 2 faces the bottom to %.2f)" % t)
+    p.turn_start(120, 2500, D, 2.0)
+    p.part_off(-(t + 0.4 + 3.0), D, -1.0)
+    progs.append(p)
+    p = Prog(onum(mk, letter, 3), pid, 3, 3, "disc: face the bottom to 6.00 (x10)", -1, 0.0,
+             "soft jaws bored %.2f for 4 mm, the top face on the jaws' step (a paper shim keeps it unmarked)" % D,
+             stock + "; after op 1b", "the disc's bottom (part z 0); part z = -Z",
+             ["op 2, run ten times: face the bottom to 6.00 +-0.03 (parallel to the top within 0.02)"])
+    p.tool("OD", "face to %.2f" % t)
+    p.turn_start(300, 3000, D + 2, 2.0)
+    p.face(0.4, 0.0, D + 2, -0.8, doc=0.4, f=0.12, f_fin=0.06)
+    progs.append(p)
+    return progs
+
+
+# ==================================================================================================================
 def build():
     progs = []
     progs += mk02a()
     progs += mk02b()
     progs += mk04()
+    progs += discs("MK-05")
     for pid in ("MK-06a", "MK-06b", "MK-06c", "MK-06d"):
         progs += mk06(pid)
     progs += mk07()
@@ -1045,6 +1101,7 @@ def build():
     progs += port("MK-19b", cc["tilt_deg"], 2)
     for k, el in enumerate(P["light_el"]):
         progs += port("MK-21a", el, k + 1)
+    progs += discs("MK-29b")
     return progs
 
 

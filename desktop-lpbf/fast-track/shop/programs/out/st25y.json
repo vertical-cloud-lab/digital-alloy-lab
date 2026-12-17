@@ -316,6 +316,94 @@
    "lines": 170
   },
   {
+   "onum": 20501,
+   "pid": "MK-05",
+   "op": 1,
+   "nops": 3,
+   "title": "discs: the bar's OD, once per bar",
+   "s": 1,
+   "zf": 6.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "3-jaw hard jaws on the bar, 80 mm out",
+   "stock": "6061-T6511 round bar 1-3/4 in. (44.45), 110 long: ten discs",
+   "file": "st25y/O20501_MK-05_OP1.nc",
+   "run_min": 1.05,
+   "lines": 56
+  },
+  {
+   "onum": 20502,
+   "pid": "MK-05",
+   "op": 2,
+   "nops": 3,
+   "title": "disc: face, M2 c'sinks, part off (x10)",
+   "s": 1,
+   "zf": 6.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "LaxialDR2.40",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 2.4,
+     "pt": 118.0,
+     "name": "2.40 drill, live axial"
+    },
+    "3": {
+     "key": "LaxialCSK6.00",
+     "kind": "live_axial",
+     "sub": "csk",
+     "d": 6.0,
+     "name": "90 deg countersink 6 mm, 3-flute, live axial",
+     "ang": 90.0
+    },
+    "4": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the turned bar; before each run pull the bar out against a stop at Z+0.5",
+   "stock": "6061-T6511 round bar 1-3/4 in. (44.45), 110 long: ten discs; after op 1a",
+   "file": "st25y/O20502_MK-05_OP2.nc",
+   "run_min": 0.75,
+   "lines": 137
+  },
+  {
+   "onum": 20503,
+   "pid": "MK-05",
+   "op": 3,
+   "nops": 3,
+   "title": "disc: face the bottom to 6.00 (x10)",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "soft jaws bored 39.80 for 4 mm, the top face on the jaws' step (a paper shim keeps it unmarked)",
+   "stock": "6061-T6511 round bar 1-3/4 in. (44.45), 110 long: ten discs; after op 1b",
+   "file": "st25y/O20503_MK-05_OP3.nc",
+   "run_min": 0.2,
+   "lines": 46
+  },
+  {
    "onum": 20611,
    "pid": "MK-06a",
    "op": 1,
@@ -1072,6 +1160,94 @@
     "t": 6.0,
     "thread": 26.29
    }
+  },
+  {
+   "onum": 22921,
+   "pid": "MK-29b",
+   "op": 1,
+   "nops": 3,
+   "title": "discs: the bar's OD, once per bar",
+   "s": 1,
+   "zf": 6.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "3-jaw hard jaws on the bar, 80 mm out",
+   "stock": "6061-T6511 round bar 1 in. (25.40), 110 long: ten discs",
+   "file": "st25y/O22921_MK-29b_OP1.nc",
+   "run_min": 0.58,
+   "lines": 56
+  },
+  {
+   "onum": 22922,
+   "pid": "MK-29b",
+   "op": 2,
+   "nops": 3,
+   "title": "disc: face, M2 c'sinks, part off (x10)",
+   "s": 1,
+   "zf": 6.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "LaxialDR2.40",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 2.4,
+     "pt": 118.0,
+     "name": "2.40 drill, live axial"
+    },
+    "3": {
+     "key": "LaxialCSK6.00",
+     "kind": "live_axial",
+     "sub": "csk",
+     "d": 6.0,
+     "name": "90 deg countersink 6 mm, 3-flute, live axial",
+     "ang": 90.0
+    },
+    "4": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the turned bar; before each run pull the bar out against a stop at Z+0.5",
+   "stock": "6061-T6511 round bar 1 in. (25.40), 110 long: ten discs; after op 1a",
+   "file": "st25y/O22922_MK-29b_OP2.nc",
+   "run_min": 0.47,
+   "lines": 125
+  },
+  {
+   "onum": 22923,
+   "pid": "MK-29b",
+   "op": 3,
+   "nops": 3,
+   "title": "disc: face the bottom to 6.00 (x10)",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "soft jaws bored 24.80 for 4 mm, the top face on the jaws' step (a paper shim keeps it unmarked)",
+   "stock": "6061-T6511 round bar 1 in. (25.40), 110 long: ten discs; after op 1b",
+   "file": "st25y/O22923_MK-29b_OP3.nc",
+   "run_min": 0.14,
+   "lines": 46
   }
  ]
 }

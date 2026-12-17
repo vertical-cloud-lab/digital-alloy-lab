@@ -587,6 +587,8 @@ EXPECT = {
     "MK-06b": "the notches' R1.5 corners (3 mm cutter)",
     "MK-06c": "the notches' R1.5 corners (3 mm cutter)",
     "MK-06d": "none",
+    "MK-05": "none (the first of ten discs; the rest repeat op 1b and op 2)",
+    "MK-29b": "none (the first of ten discs)",
     "MK-07": "the face groove's and c'bores' corners",
     "MK-10a": "the 0.8 mm seam kerfs (slit on the VF-4, slit.py) and the 8 x M3 (VF-4)",
     "MK-10b": "the seam kerfs and the 8 x M3 (VF-4)",
@@ -698,7 +700,8 @@ def blank_bore(pid):
 
 
 def blank_radius(pid, extra):
-    stock = {"MK-02a": 127.0, "MK-02b": 127.0, "MK-04": 44.45, "MK-07": 88.9, "MK-10a": 95.25, "MK-10b": 60.32}
+    stock = {"MK-02a": 127.0, "MK-02b": 127.0, "MK-04": 44.45, "MK-07": 88.9, "MK-10a": 95.25, "MK-10b": 60.32,
+             "MK-05": 44.45, "MK-29b": 25.4}
     if pid.startswith("MK-06"):
         return 6.35
     if extra:
@@ -707,7 +710,8 @@ def blank_radius(pid, extra):
 
 
 def blank_z(pid, extra, lo, hi, bz):
-    fixed = {"MK-02a": (-7.0, 9.0), "MK-02b": (-7.0, 11.0), "MK-04": (-3.0, 31.0), "MK-07": (-20.0, 14.0)}
+    fixed = {"MK-02a": (-7.0, 9.0), "MK-02b": (-7.0, 11.0), "MK-04": (-3.0, 31.0), "MK-07": (-20.0, 14.0),
+             "MK-05": (-70.0, 8.0), "MK-29b": (-70.0, 8.0)}
     if pid in fixed:
         return fixed[pid]
     if pid.startswith("MK-06") or pid.startswith("MK-10"):

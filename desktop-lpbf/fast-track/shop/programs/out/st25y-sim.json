@@ -173,6 +173,41 @@
    "key": "MK-04"
   },
   {
+   "pid": "MK-05",
+   "programs": [
+    20501,
+    20502,
+    20503
+   ],
+   "res_mm": 0.177,
+   "rz_mm": 0.05,
+   "blank": {
+    "r": 22.225,
+    "z": [
+     -70.0,
+     8.0
+    ]
+   },
+   "removed_pct": 100.0,
+   "gouge_cm3": 0.001,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.18,
+   "left_cm3": 0.004,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.18,
+   "rapid_hits": [],
+   "height_maps": 0,
+   "expect": "none (the first of ten discs; the rest repeat op 1b and op 2)",
+   "run_min": [
+    1.05,
+    0.75,
+    0.2
+   ],
+   "gouge_at": [],
+   "left_at": [],
+   "key": "MK-05"
+  },
+  {
    "pid": "MK-06a",
    "programs": [
     20611,
@@ -1505,6 +1540,41 @@
     "thread": 26.29
    },
    "key": "MK-21a@30.0"
+  },
+  {
+   "pid": "MK-29b",
+   "programs": [
+    22921,
+    22922,
+    22923
+   ],
+   "res_mm": 0.15,
+   "rz_mm": 0.05,
+   "blank": {
+    "r": 12.7,
+    "z": [
+     -70.0,
+     8.0
+    ]
+   },
+   "removed_pct": 100.0,
+   "gouge_cm3": 0.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.15,
+   "left_cm3": 0.002,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.15,
+   "rapid_hits": [],
+   "height_maps": 0,
+   "expect": "none (the first of ten discs)",
+   "run_min": [
+    0.58,
+    0.47,
+    0.14
+   ],
+   "gouge_at": [],
+   "left_at": [],
+   "key": "MK-29b"
   }
  ]
 }
