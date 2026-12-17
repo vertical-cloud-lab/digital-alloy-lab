@@ -1,0 +1,160 @@
+slug: arl-m1-abrams-af96-turbine-impeller-fan
+part: M1 Abrams engine cooling impeller (propeller) fan, LPBF printed in AF96 steel by ARL
+catalog_id: arl-m1-abrams-af96-turbine-impeller-fan
+generated_utc: '2026-12-17T21:59:39Z'
+fidelity:
+  grade: D
+  reason: no photo, drawing or dimension of the fan is public (S1-S3 show only other parts). It is drawn as a generic
+    unshrouded axial fan impeller (9 twisted flat-plate blades on a keyed hub, 200 mm across) of a size a 2019 LPBF
+    machine could build. The material, AF96 steel by LPBF, is stated (S2, S3).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AF-96
+sources:
+  S1:
+    title: 3D steel printing at forefront of modernization, readiness
+    org: Army News Service (army.mil)
+    date: '2020-03-31'
+    url: https://www.army.mil/article/234017
+    license: US-gov public domain
+    used_for: '''The ARL team successfully printed a replacement propeller fan for the battle tank''; sand ''gets
+      sucked in and grinds down the blades''; spare parts can take more than a year; photo of a table of ARL-printed
+      metal parts (Feb 10, 2020), none identified as the fan'
+  S2:
+    title: Researchers 3-D print ultra-strong steel parts from powder
+    org: US Army CCDC Army Research Laboratory (army.mil)
+    date: '2019-03-12'
+    url: https://www.army.mil/article/217861
+    license: US-gov public domain
+    used_for: AF96 powder printed by laser powder bed fusion; 'We've printed some impeller fans for the M1 Abrams
+      ... turbine engine and we can deliver that part - they can use it, and it works. But it's not a qualified
+      part'; photos of a researcher with a sample part (not the fan)
+  S3:
+    title: U.S. Army Develop Ultra-Strong 3-D Printed Steel Parts to Revolutionize Battlefield Logistics
+    org: DSIAC (DTIC)
+    date: '2019-03-26'
+    url: https://dsiac.dtic.mil/articles/u-s-army-develop-ultra-strong-3-d-printed-steel-parts-to-revolutionize-battlefield-logistics
+    license: US-gov public domain
+    used_for: the fans 'cool the fan motor in the tank engine' and 'allow air to flow evenly, controlling the temperature
+      of the vehicle'; no photo
+dimensions:
+  tip_d:
+    value: 200.0
+    unit: mm
+    source: 'est.: an engine-compartment cooling fan small enough for a 250 mm LPBF build plate (the common size
+      in 2019); nothing published'
+    uncertainty: +-50 %
+  hub_d:
+    value: 70.0
+    unit: mm
+    source: 'est.: hub-to-tip ratio 0.35, typical of a low-pressure axial fan'
+    uncertainty: +-30 %
+  hub_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: hub length to carry the root chord'
+    uncertainty: +-30 %
+  blades:
+    value: 9
+    unit: count
+    source: 'est.: a common blade count for a small axial cooling fan'
+    uncertainty: +-3
+  root_chord:
+    value: 46.0
+    unit: mm
+    source: 'est.: about 2 root pitches'' worth of solidity at the hub'
+    uncertainty: +-30 %
+  tip_chord:
+    value: 40.0
+    unit: mm
+    source: 'est.: slight taper to the tip'
+    uncertainty: +-30 %
+  root_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: root thickness, thickened against sand erosion and bending'
+    uncertainty: +-40 %
+  tip_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: tip thickness'
+    uncertainty: +-40 %
+  root_angle:
+    value: 50.0
+    unit: deg
+    source: 'est.: blade angle from the plane of rotation at the root'
+    uncertainty: +-10 deg
+  tip_angle:
+    value: 28.0
+    unit: deg
+    source: 'est.: blade angle at the tip (the twist keeps the flow even along the span)'
+    uncertainty: +-10 deg
+  bore:
+    value: 25.0
+    unit: mm
+    source: 'est.: motor shaft bore'
+    uncertainty: +-30 %
+  key_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: keyway width for a 25 mm shaft'
+    uncertainty: +-2 mm
+plausible_features:
+- 'the axial (propeller) form: S1 says ''propeller fan'', S2 and S3 ''impeller fans''; a centrifugal impeller is
+  equally possible'
+- blade count, twist, flat-plate sections, the keyed bore
+- every dimension
+pins_down:
+- AF96 steel powder printed by laser powder bed fusion at ARL, Aberdeen Proving Ground (S2, S3)
+- 'the job: cooling air in the Abrams engine compartment, where ingested sand grinds the blades down (S1, S3)'
+- delivered and 'it works', but not a qualified part (S2)
+still_guessed:
+- axial or centrifugal
+- the whole geometry and size
+- which motor or engine accessory it fits
+model:
+  bbox_mm:
+  - 198.59
+  - 199.998
+  - 40.0
+  volume_mm3: 225978.0
+  valid_solid: true
+  mass_g_in_original_material: 1773.9
+  mass_g_in_AlSi10Mg: 603.4
+  stl_triangles: 1096
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2367
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 200.0
+      - 198.59
+      height_mm: 40.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.179
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 40.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.104
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2367
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.237x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: arl-m1-abrams-af96-turbine-impeller-fan.step
+  stl: arl-m1-abrams-af96-turbine-impeller-fan.stl
+  render: render.png
+section_suggestion: 'the hub with blade roots: a 47 mm wide, 11 mm thick slice across the hub, full size on T3'

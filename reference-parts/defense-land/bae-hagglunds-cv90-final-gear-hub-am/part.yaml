@@ -1,0 +1,191 @@
+slug: bae-hagglunds-cv90-final-gear-hub-am
+part: CV90 final-gear hub, wire arc additive manufactured and machined in BAE Systems Hagglunds' Microfactory
+catalog_id: bae-hagglunds-cv90-final-gear-hub-am
+generated_utc: '2026-12-17T22:04:25Z'
+fidelity:
+  grade: C
+  reason: 'proportions read from S1''s photo of a printed hub cut in half (a display piece: flanged cup with a stepped
+    outer wall, an annular groove and a splined sleeve), with the scale set by the stated ''around 25 kg'' and checked
+    against the flange''s tapped holes, which read as M12 at that scale. The photo''s caption does not name the
+    part; it is the one placed with the hub paragraph. The steel is not published; a high-strength low-alloy WAAM
+    steel is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc DED (WAAM, six-axis robot and two-axis turntable), then five-axis machining
+material: HSLA steel
+sources:
+  S1:
+    title: 'BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefield'
+    org: EDR Magazine
+    date: '2026-05-04'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: 'the hub (''the hub to the final gear of a CV90, an around 25 kg piece that was printed and post-produced
+      and is now running on a Swedish Army vehicle'', beside a conventionally made one); the process (Wire Arc Additive
+      Manufacturing on a six-axis robot with a two-axis turntable, then a five-axis machine brings the piece to
+      tolerance; 2.5-5 kg/h; items about 1 m and 300 kg); and the photo placed with that paragraph (BSH_AM_04):
+      a printed hub cut in half, from which the proportions are read'
+  S2:
+    title: 'Additive Manufacturing: The future of spare parts'
+    org: BAE Systems
+    date: '2024-11-06'
+    url: https://www.baesystems.com/en/story/additive-manufacturing-the-future-of-spare-parts
+    license: copyrighted, cited only
+    used_for: the BAE/Saab Microfactory programme and its lead-time aim (about 30 to 4 weeks)
+dimensions:
+  flange_d:
+    value: 320.0
+    unit: mm
+    source: set so the finished solid weighs the stated 'around 25 kg' in steel (3180 cm3); M12 tapped holes, which
+      read 0.041 of the flange diameter, give 290-340 mm and agree
+    uncertainty: +-10 %
+    note: sets the scale; every other length is a ratio read from S1's photo
+  flange_t:
+    value: 28.159999999999997
+    unit: mm
+    source: S1 photo, flange 0.088 of its diameter thick (foreshortening corrected)
+    uncertainty: +-20 %
+  wall_top_r:
+    value: 139.84
+    unit: mm
+    source: S1, the outer wall meets the flange underside at 0.437 of the flange diameter from the axis
+    uncertainty: +-8 %
+  bottom_od:
+    value: 146.56
+    unit: mm
+    source: S1, the hub's bottom is 0.46 of the flange diameter across
+    uncertainty: +-10 %
+  height:
+    value: 134.4
+    unit: mm
+    source: S1, flange top to bottom 0.42 of the flange diameter (foreshortening corrected)
+    uncertainty: +-12 %
+  steps:
+    value: 5
+    unit: count
+    source: S1, the outer wall's section is a staircase of about five steps (left near-net, est.)
+    uncertainty: +-2
+  recess_r:
+    value: 115.19999999999999
+    unit: mm
+    source: S1, the flange's machined top ring ends at a shoulder about 0.36 of the diameter from the axis
+    uncertainty: +-10 %
+  groove_or:
+    value: 104.32000000000001
+    unit: mm
+    source: 'S1, the annular groove between wall and sleeve: outer radius'
+    uncertainty: +-10 %
+  groove_ir:
+    value: 75.84
+    unit: mm
+    source: S1, groove inner radius (the sleeve's outside)
+    uncertainty: +-10 %
+  groove_depth:
+    value: 59.519999999999996
+    unit: mm
+    source: S1, the groove bottom sits 0.19 of the diameter below the flange top
+    uncertainty: +-15 %
+  sleeve_top:
+    value: 35.2
+    unit: mm
+    source: S1, the splined sleeve's top lip sits 0.11 of the diameter below the flange top
+    uncertainty: +-20 %
+  bore_r:
+    value: 55.36
+    unit: mm
+    source: S1, bore radius (spline roots) 0.173 of the flange diameter
+    uncertainty: +-10 %
+  spline_n:
+    value: 48
+    unit: count
+    source: S1, about 24-26 internal spline teeth across the visible half
+    uncertainty: +-6
+  spline_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: tooth height for a spline of this pitch'
+    uncertainty: +-1.5 mm
+  spline_len:
+    value: 60.8
+    unit: mm
+    source: S1, the splined band is about 0.19 of the diameter long
+    uncertainty: +-20 %
+  lip_r:
+    value: 48.0
+    unit: mm
+    source: S1, a lip at the bottom of the bore, slightly inside the spline roots
+    uncertainty: +-15 %
+  bolt_n:
+    value: 18
+    unit: count
+    source: S1, nine tapped holes across the visible half of the flange
+    uncertainty: +-2
+  bolt_pcd:
+    value: 284.8
+    unit: mm
+    source: S1, holes on a circle 0.89 of the flange diameter
+    uncertainty: +-5 %
+  tap_drill:
+    value: 10.2
+    unit: mm
+    source: M12 tapping drill (the holes read 13 mm across at their chamfers)
+    uncertainty: +-2 mm
+plausible_features:
+- the stepped outer wall as an exact staircase (S1's cut face shows about five steps)
+- spline tooth form and length; flat-bottomed tapped holes
+- an axisymmetric hub (the photo shows one half)
+pins_down:
+- 'the hub''s topology: a bolted flange ring (about 18 tapped holes), a conical stepped wall, an annular groove
+  and an internally splined sleeve (S1 photo)'
+- about 25 kg, WAAM-printed and machined on the Microfactory's machines, in service on one Swedish Army CV90 in
+  a side-by-side trial (S1)
+still_guessed:
+- absolute size (from the mass and the thread size)
+- the steel
+- how the hub sits in the final drive (spline to the final gear's shaft, flange to the sprocket or carrier, est.)
+model:
+  bbox_mm:
+  - 319.801
+  - 319.901
+  - 134.4
+  volume_mm3: 3114315.6
+  valid_solid: true
+  mass_g_in_original_material: 24447.4
+  mass_g_in_AlSi10Mg: 8315.2
+  stl_triangles: 8472
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0818
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 319.8
+      - 319.9
+      height_mm: 134.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1116
+      up_axis: z
+      footprint_dia_mm: 320.0
+      height_mm: 134.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.065
+      up_axis: z
+      footprint_dia_mm: 320.0
+      height_mm: 134.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1116
+  fine_features:
+  - 'smallest wall 0.379 mm at 0.112 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.112x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: bae-hagglunds-cv90-final-gear-hub-am.step
+  stl: bae-hagglunds-cv90-final-gear-hub-am.stl
+  render: render.png
+section_suggestion: a 47 mm wide, 11 mm thick radial slice of the wall, groove and splined sleeve, full size on
+  T3
