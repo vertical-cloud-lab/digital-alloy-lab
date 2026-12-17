@@ -60,8 +60,9 @@ def render(rows) -> str:
            "|---:|---:|---|---|---|---|---|---|---|---|"]
     for r in rows:
         rr = r["risk_rtc4"] if int(r["risk_rtc4"]) else "n/a"
+        rx = r["risk_xy2"] if int(r["risk_xy2"]) else "n/a"
         out.append(f"| {r['rank_xy2'] or '-'} | {r['rank_rtc4'] or '-'} | {r['id']} | {r['addition']} | {r['where']} | "
-                   f"{rr} / {r['risk_xy2']} | {hours(r)} | {parts(r)} | {r['when_rtc4']} | {r['when_xy2']} |")
+                   f"{rr} / {rx} | {hours(r)} | {parts(r)} | {r['when_rtc4']} | {r['when_xy2']} |")
     out.append("")
     for path, name in (("rtc4", "RTC4 path"), ("xy2", "XY2-100 path")):
         n, h, p = totals(rows, path)
