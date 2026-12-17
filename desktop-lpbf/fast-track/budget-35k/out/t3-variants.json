@@ -1,0 +1,499 @@
+{
+  "recommended": {
+    "variant": "b",
+    "with_options": [
+      "xometry_block"
+    ],
+    "now_total": 34746.27,
+    "headroom": 253.73
+  },
+  "options": {
+    "xometry_block": {
+      "item": "the T3 block from Xometry with its bore in the price (MK-24-S, $256.99 economy, quote Q23-3973-3309 of Dec 12, to be re-quoted) in place of BYU's milling and the outside EDM ($800), and the 6 in. of 2 x 4 in. bar the block would have been milled from ($52.26)",
+      "usd": -595.27,
+      "variants": "ab",
+      "risk": 2,
+      "totals": {
+        "a": 33785.93,
+        "b": 34746.27
+      }
+    },
+    "byu_edm": {
+      "item": "the bore on BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab's, CTB 101): BYU shop time, outside the cap, in place of the outside EDM ($800)",
+      "usd": -800.0,
+      "variants": "ab",
+      "risk": 2,
+      "totals": {
+        "a": 33581.2,
+        "b": 34541.54
+      }
+    },
+    "t3_early": {
+      "item": "(a) only, to hold FT-0's first tracks on Jan 14: the T3 heater plate and substrates bought outside too (Xometry MK-25 $235.37, OSH Cut MK-26 $54.02, Dec 12), with the Xometry block",
+      "usd": -305.88,
+      "variants": "a",
+      "risk": 3,
+      "totals": {
+        "a": 34075.32
+      }
+    },
+    "bench": {
+      "item": "an existing lab bench in place of the new workbench (B0004, $769; byu-built.csv)",
+      "usd": -769.0,
+      "variants": "abc",
+      "risk": 3,
+      "totals": {
+        "a": 33612.2,
+        "b": 34572.54,
+        "c": 32521.57
+      }
+    },
+    "xy2": {
+      "item": "issue 549's Pico 2 XY2-100 controller in place of the RTC4 card and the refurbished PC (that thread's estimate: $650-850 saved; low end used)",
+      "usd": -650.0,
+      "variants": "abc",
+      "risk": 3,
+      "totals": {
+        "a": 33731.2,
+        "b": 34691.54,
+        "c": 32640.57
+      }
+    },
+    "cabinet": {
+      "item": "a BYU-built control cabinet enclosure in place of the Saginaw (byu-built.csv: $172-292; low end)",
+      "usd": -172.0,
+      "variants": "abc",
+      "risk": 2,
+      "totals": {
+        "a": 34209.2,
+        "b": 35169.54,
+        "c": 33118.57
+      }
+    },
+    "tax": {
+      "item": "card and eBay buys without Utah sales tax (Financial Services and a seller exemption)",
+      "usd": -570.77,
+      "variants": "abc",
+      "risk": 2,
+      "totals": {
+        "a": 33810.43,
+        "b": 34770.77,
+        "c": 32719.8
+      }
+    }
+  },
+  "merged_plan": {
+    "now_total": 32160.77,
+    "headroom": 2839.23,
+    "later_hardware": 27283.3
+  },
+  "g3b_shared": [
+    {
+      "bom_id": "B0260",
+      "item": "SWAK anaerobic pipe-thread sealant with PTFE, 6 cm3 tube (Swagelok MS-PTS-6), for the NPT ",
+      "usd": 75.0
+    },
+    {
+      "bom_id": "B0264",
+      "item": "Solenoid valve, brass, normally closed, 24 VDC, DIN connector, 1/4 NPT female, Cv 0.58 (ar",
+      "usd": 173.09
+    },
+    {
+      "bom_id": "B0268",
+      "item": "Male connector, 3/4 in. tube x 3/4 NPT male, 316 stainless (Brennan N2404-12-12-SS), into ",
+      "usd": 79.36
+    },
+    {
+      "bom_id": "B0269",
+      "item": "Tube-end reducer, 1/2 in. compression x 3/4 in. tube stub, 316 stainless (Brennan N2406-08",
+      "usd": 112.7
+    },
+    {
+      "bom_id": "B0270",
+      "item": "Union tee, 3/4 in. tube OD, 316 stainless (Brennan N2603-12-12-12-SS)",
+      "usd": 271.12
+    },
+    {
+      "bom_id": "B0272",
+      "item": "Bulkhead union, 1/2 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-08-08-SS), ",
+      "usd": 202.42
+    },
+    {
+      "bom_id": "B0280",
+      "item": "Reducing union, 1/2 in. x 3/8 in. tube OD, 316 stainless (Swagelok SS-810-6-6)",
+      "usd": 55.0
+    },
+    {
+      "bom_id": "B0296",
+      "item": "Tube, 304 stainless, annealed, 3/8 in. OD x 0.035 in. wall, cut to 60 in.: feed lines, pan",
+      "usd": 23.1
+    },
+    {
+      "bom_id": "B0297",
+      "item": "Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lin",
+      "usd": 26.4
+    },
+    {
+      "bom_id": "B0298",
+      "item": "Tube, 304 stainless, annealed, 3/4 in. OD x 0.065 in. wall, cut to 60 in.: the exhaust tee",
+      "usd": 30.0
+    },
+    {
+      "bom_id": "B0300",
+      "item": "Check valve, cast brass, 3/4 NPT female, 0.1 psi cracking, 1/8 NPT tap (Control Devices CB",
+      "usd": 81.61
+    }
+  ],
+  "g3b_t3": [
+    {
+      "bom_id": "B0280",
+      "item": "Reducing union, 1/2 in. x 3/8 in. tube OD, 316 stainless (Swagelok SS-810-6-6)",
+      "usd": 110.0
+    },
+    {
+      "bom_id": "B0296",
+      "item": "Tube, 304 stainless, annealed, 3/8 in. OD x 0.035 in. wall, cut to 60 in.: feed lines, pan",
+      "usd": 23.1
+    },
+    {
+      "bom_id": "B0297",
+      "item": "Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lin",
+      "usd": 26.4
+    }
+  ],
+  "o40_rows": [
+    {
+      "bom_id": "B0156",
+      "item": "Well block, 40.00 H7 bore",
+      "usd": 250.57
+    },
+    {
+      "bom_id": "B0157",
+      "item": "Heater plate",
+      "usd": 222.23
+    },
+    {
+      "bom_id": "B0158",
+      "item": "Substrate discs (10)",
+      "usd": 268.17
+    },
+    {
+      "bom_id": "B0282",
+      "item": "Slot nozzle 45 x 4",
+      "usd": 9.31
+    },
+    {
+      "bom_id": "B0283",
+      "item": "Exhaust collector",
+      "usd": 7.43
+    },
+    {
+      "bom_id": "B0153",
+      "item": "Overflow cup",
+      "usd": 1.23
+    },
+    {
+      "bom_id": "B0213",
+      "item": "Hopper arm, \u00d840 (X-LSM150B, 68 long)",
+      "usd": 4.83
+    },
+    {
+      "bom_id": "B0214",
+      "item": "Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",
+      "usd": 14.45
+    },
+    {
+      "bom_id": "B0216",
+      "item": "Hopper wall A (with both end walls)",
+      "usd": 3.74
+    },
+    {
+      "bom_id": "B0217",
+      "item": "Hopper wall B (with rivet flanges)",
+      "usd": 2.59
+    },
+    {
+      "bom_id": "B0218",
+      "item": "Cord clamp",
+      "usd": 7.32
+    },
+    {
+      "bom_id": "B0171",
+      "item": "Hopper outlet inserts, 30 mm (2 blocks for the \u00d840 hopper)",
+      "usd": 6.88
+    },
+    {
+      "bom_id": "B0188",
+      "item": "Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their h",
+      "usd": 0.63
+    },
+    {
+      "bom_id": "B0290",
+      "item": "Socket head cap screw, M3 x 0.5 x 14 mm, 316 stainless: MK-11a (slot nozzle) to the well b",
+      "usd": 0.48
+    },
+    {
+      "bom_id": "B0189",
+      "item": "Socket set screw, M3 x 0.5 x 8 mm, dog point, 18-8 stainless (heater plate onto the piston",
+      "usd": 0.44
+    },
+    {
+      "bom_id": "B0293",
+      "item": "Socket head cap screw, M3 x 0.5 x 16 mm, 18-8 stainless: MK-11b (exhaust collector) to the",
+      "usd": 0.24
+    },
+    {
+      "bom_id": "B0281",
+      "item": "Cap, 1/2 in. tube OD, 316 stainless (Swagelok SS-810-C), on bulkhead 2's inner end with th",
+      "usd": 25.0
+    },
+    {
+      "bom_id": "B0277",
+      "item": "Reducer, 1/4 in. tube x 3/8 in. tube stub, 316 stainless (Swagelok SS-400-R-6), in the fee",
+      "usd": 30.0
+    }
+  ],
+  "variants": {
+    "a": {
+      "now_hardware": 33400.27,
+      "shipping": 410.16,
+      "tax": 570.77,
+      "now_total": 34381.2,
+      "headroom": 618.8,
+      "later_hardware": 24536.04,
+      "full_machine": 57936.31,
+      "lines": [
+        {
+          "variants": "abc",
+          "group": "correction",
+          "item": "FT-1's gas line at FT-0's count (G3b's shared lines: argon main valve G-01, two 1/2 in. exhaust bulkheads, 3/4 in. tee and reducers, CB75 check valve and connector, tube, sealant)",
+          "now": 1129.8,
+          "later": -1129.8,
+          "note": "the merged plan deferred all of G3b; the \u00d840 bed needs these too (bom-full's FT-0 count)"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G1b: 86 L/min regulator (Harris 25GX) and Dwyer RMC-104 flowmeter",
+          "now": 361.65,
+          "later": -361.65,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G10c: the 25GX-to-RMC-104 hose and adapters",
+          "now": 35.49,
+          "later": -35.49,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G2b: two-cylinder header, pigtails, station valve (needs EHS's OK to manifold)",
+          "now": 480.0,
+          "later": -480.0,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "F1t: the T3 bed's stock (PEEK sheet, wire cloth, bar) and its plate and nozzle hardware",
+          "now": 182.18,
+          "later": -182.18,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "MK-28: the T3 hopper's sheet pieces and carriage bracket (SendCutSend, OSH Cut)",
+          "now": 58.64,
+          "later": -58.64,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G3b's T3 remainder: two more 1/2 x 3/8 in. reducing unions at the collector's ports and a second length each of 3/8 and 1/2 in. tube",
+          "now": 159.5,
+          "later": -159.5,
+          "note": "in (c) it stays in the later list"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "B0247: the second size-300 argon cylinder (rental and first fill)",
+          "now": 200.0,
+          "later": -200.0,
+          "note": "a T3 build takes 14.9-15.3 std m3, 1.6 cylinders (fast_track.py argon_t3())"
+        },
+        {
+          "variants": "a",
+          "group": "T3 bed",
+          "item": "B0149: 2 more heater cartridges (10: the T3 bed's 8 and 2 spares)",
+          "now": 40.0,
+          "later": -140.0,
+          "note": "the other 5 aren't needed without the \u00d840 and \u00d825 beds"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "F1e: outside wire EDM of the T3 block's bore and overflow slot (order rows' $800; estimated $350-1,250, not quoted)",
+          "now": 800.0,
+          "later": 0.0,
+          "note": "a purchase: counted against the cap"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "less the \u00d840 bed's 27 L/min line (A02 G1 flowmeter-regulator, A03 adapter) and A04's extra connector: FT-1 runs every bed on G1b, as drawn",
+          "now": -371.29,
+          "later": 0.0,
+          "note": ""
+        },
+        {
+          "variants": "a",
+          "group": "\u00d840 bed",
+          "item": "less the \u00d840 bed's own lines: Xometry well block, heater plate and 10 discs (MK-03, MK-04, MK-05: $741), its nozzle, collector, cup and hopper set, the \u00d825 inserts, its screws, bulkhead 2's cap and the 1/4 in. feed reducer",
+          "now": -855.54,
+          "later": 0.0,
+          "note": ""
+        }
+      ]
+    },
+    "b": {
+      "now_hardware": 34360.61,
+      "shipping": 410.16,
+      "tax": 570.77,
+      "now_total": 35341.54,
+      "headroom": -341.54,
+      "later_hardware": 24531.24,
+      "full_machine": 58891.85,
+      "lines": [
+        {
+          "variants": "abc",
+          "group": "correction",
+          "item": "FT-1's gas line at FT-0's count (G3b's shared lines: argon main valve G-01, two 1/2 in. exhaust bulkheads, 3/4 in. tee and reducers, CB75 check valve and connector, tube, sealant)",
+          "now": 1129.8,
+          "later": -1129.8,
+          "note": "the merged plan deferred all of G3b; the \u00d840 bed needs these too (bom-full's FT-0 count)"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G1b: 86 L/min regulator (Harris 25GX) and Dwyer RMC-104 flowmeter",
+          "now": 361.65,
+          "later": -361.65,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G10c: the 25GX-to-RMC-104 hose and adapters",
+          "now": 35.49,
+          "later": -35.49,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G2b: two-cylinder header, pigtails, station valve (needs EHS's OK to manifold)",
+          "now": 480.0,
+          "later": -480.0,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "F1t: the T3 bed's stock (PEEK sheet, wire cloth, bar) and its plate and nozzle hardware",
+          "now": 182.18,
+          "later": -182.18,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "MK-28: the T3 hopper's sheet pieces and carriage bracket (SendCutSend, OSH Cut)",
+          "now": 58.64,
+          "later": -58.64,
+          "note": ""
+        },
+        {
+          "variants": "b",
+          "group": "\u00d825 set",
+          "item": "B0553: the \u00d825 set's 1 in. round bar (F1t; the \u00d825 sleeve sits in the \u00d840 well)",
+          "now": 4.8,
+          "later": -4.8,
+          "note": "(a) has no \u00d840 well, so no \u00d825 set"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "G3b's T3 remainder: two more 1/2 x 3/8 in. reducing unions at the collector's ports and a second length each of 3/8 and 1/2 in. tube",
+          "now": 159.5,
+          "later": -159.5,
+          "note": "in (c) it stays in the later list"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "B0247: the second size-300 argon cylinder (rental and first fill)",
+          "now": 200.0,
+          "later": -200.0,
+          "note": "a T3 build takes 14.9-15.3 std m3, 1.6 cylinders (fast_track.py argon_t3())"
+        },
+        {
+          "variants": "b",
+          "group": "T3 bed",
+          "item": "B0149: 7 more heater cartridges (15, as bom-full counts them: the T3 bed's 8, the \u00d840's 6, the \u00d825 platen's 1)",
+          "now": 140.0,
+          "later": -140.0,
+          "note": ""
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "F1e: outside wire EDM of the T3 block's bore and overflow slot (order rows' $800; estimated $350-1,250, not quoted)",
+          "now": 800.0,
+          "later": 0.0,
+          "note": "a purchase: counted against the cap"
+        },
+        {
+          "variants": "ab",
+          "group": "T3 bed",
+          "item": "less the \u00d840 bed's 27 L/min line (A02 G1 flowmeter-regulator, A03 adapter) and A04's extra connector: FT-1 runs every bed on G1b, as drawn",
+          "now": -371.29,
+          "later": 0.0,
+          "note": ""
+        }
+      ]
+    },
+    "c": {
+      "now_hardware": 32309.64,
+      "shipping": 410.16,
+      "tax": 570.77,
+      "now_total": 33290.57,
+      "headroom": 1709.43,
+      "later_hardware": 26953.5,
+      "full_machine": 59263.14,
+      "lines": [
+        {
+          "variants": "abc",
+          "group": "correction",
+          "item": "FT-1's gas line at FT-0's count (G3b's shared lines: argon main valve G-01, two 1/2 in. exhaust bulkheads, 3/4 in. tee and reducers, CB75 check valve and connector, tube, sealant)",
+          "now": 1129.8,
+          "later": -1129.8,
+          "note": "the merged plan deferred all of G3b; the \u00d840 bed needs these too (bom-full's FT-0 count)"
+        },
+        {
+          "variants": "c",
+          "group": "correction",
+          "item": "F1e: outside wire EDM of the T3 block's bore and overflow slot (order rows' $800; estimated $350-1,250, not quoted), counted in the later list",
+          "now": 0.0,
+          "later": 800.0,
+          "note": "was with shop time and services, outside the cap"
+        }
+      ]
+    }
+  }
+}

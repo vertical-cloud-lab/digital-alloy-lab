@@ -1,19 +1,191 @@
 # Order list for the winter break: order now, order soon, wait
 
+<!-- BEGIN budget-35k -->
+## Under the $35,000 cap (issue 544)
+
+**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded).** Every row keeps its line below, and
+the table here says whether it's still bought, bought in part, substituted, already in the lab, or waits for a later
+budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
+order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
+a little from the single prices in the sections below. Prose rounds to the nearest $500.
+
+- **New order-now total: about $15,000** (the Dec 16 list said about $21,500).
+  Order soon: about $12,500 (was about $17,500). Wait: about
+  $3,000 (was about $16,000).
+- **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
+  (sections 5 and 5b) and build consumables.
+- **All of it: $33,765 of hardware, $34,746 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,531, waits for a later budget.
+- **Thursday morning changes** (section 0):
+  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
+    shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
+    still needed for it. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
+    StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
+  - **Still order now:** the five used one-offs (L1, L3, L4, L5b, G5). Their backups (section 1a, about $5,500) are
+    not under the cap.
+  - **Don't order now; these wait** (the table says until when): MON1, MON2, MON4 from "now"; C7, G6, MON6, MON8, MON8b, S23 from
+    "soon". Most are the in-situ monitoring.
+  - **Already in the lab, don't order:** S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
+    written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In S21, buy
+    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+  - **Substituted:** C1, F1e, G10b, L10w, M1d, M2, P1: see the table.
+  - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
+    Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
+    - **Order now:** G1b and G10c (the 86 L/min regulator, the RMC-104 flowmeter and its hose) in place of FT-0's G1
+      and G10d. They serve both beds, for about $25 more. And G3b, the box's gas line, moves up from "wait": its argon
+      main valve (G-01), feed and exhaust bulkheads, tee, reducers and check valve are FT-0's purge path on Jan 12,
+      not only the T3 bed's.
+    - **Order soon:** F1t (the T3 pieces' stock and hardware, for BYU's January shop time) and F1e, which is now
+      Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
+      ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
+      card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
+    - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
+      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
+      Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
+      (variant (c) in t3.md, about $33,500).
+  - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
+  - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
+    stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
+    Onlinecomponents.com has 30 at $217.00 if the lower price matters. The IDEC FB3W-413Z control box has none at
+    Digi-Key (27 weeks): buy it from RS, formerly Allied (17 in stock, $54.61, Findchips, Dec 17 06:12 UTC), or
+    another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
+  - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
+    in the first Digi-Key batch.
+  - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
+    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
+    cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
+  - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
+    buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
+
+| group | rows | before (order rows) | under the cap, bought now |
+|---|---:|---:|---:|
+| now | 23 | $22,766 | $14,987 |
+| soon | 59 | $18,925 | $12,564 |
+| wait | 17 | $17,225 | $2,928 |
+| dropped | 1 | $0 | $0 |
+| **total** | **100** | **$58,916** | **$30,479** |
+
+| id | item | Dec 16 group | under the cap | now | later | when |
+|---|---|---|---|---:|---:|---|
+| C5 | Power supplies | now | buy now | $252 | $0 |  |
+| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter | now | buy now | $722 | $0 |  |
+| G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, con | now | substitute now: Unistrut P1000 strut channel, 10 ft, cut into tw; this row later | $82 | $522 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
+| G1b | Argon regulator and flowmeter for 86 L/min | now | buy now | $362 | $0 |  |
+| G5 | Trace O2 analyzer | now | buy now | $650 | $0 |  |
+| H2 | Heater control | now | not ordered for FT-1: FT-0's heater supply; FT-1 uses H2b | $0 | $0 |  |
+| H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) | $1,297 | $0 |  |
+| H5 | Second heater zone (plate and well block controlled apart) | now | not ordered for FT-1: counted in H2b's rows (the second zone's controller, SSR and heat sink) | $0 | $0 |  |
+| L1 | 400 W single-mode CW fiber laser, 1070 nm | now | buy now | $2,400 | $0 |  |
+| L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W,  | now | buy now | $1,286 | $0 |  |
+| L4 | f-theta lens, f = 254 mm, 1064 nm | now | buy now | $540 | $0 |  |
+| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads native | now | buy now | $400 | $0 |  |
+| L8b | Chamber window for the box | now | buy now | $1,150 | $0 |  |
+| L9 | Calorimetric power check | now | buy now | $822 | $0 |  |
+| M1d | Recoater stage | now | substitute now: Used Zaber X-LSM150A linear stage, 152.4 mm, bui; eBay 257294464067; this row later | $1,332 | $3,004 | upgrade (encoder, 104 mm/s) |
+| M1e | Recoater chain cabling | now | buy now | $61 | $0 |  |
+| M2 | Piston stage | now | substitute now: BYU-built piston; this row later | $348 | $3,025 | upgrade only: the screw piston carries both beds (about 294 N usable against the T3 bed's 61.8 N with two O-rings) |
+| MON1 | Layer camera | now | later | $0 | $819 | after first coupons |
+| MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg) | now | later | $0 | $1,428 | after first coupons |
+| MON4 | Coaxial photodiode | now | later | $0 | $1,872 | after first coupons |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now | $976 | $0 |  |
+| S17 | Grounding and bonding | now | buy now | $222 | $0 |  |
+| S19 | Powder spill kit | now | buy now | $796 | $0 |  |
+| B1 | Workbench | soon | buy now | $769 | $0 |  |
+| B10 | Base-frame knee braces | soon | buy now | $272 | $0 |  |
+| B2 | Front-post foot plates | soon | buy now | $74 | $0 |  |
+| B3 | Base-frame hold-downs | soon | buy now | $5 | $0 |  |
+| B4 | Laser chocks | soon | buy now | $32 | $0 |  |
+| B5 | Fiber mast base and wall tie | soon | buy now | $222 | $0 |  |
+| B6 | Argon stand anchoring | soon | buy now | $92 | $0 |  |
+| B7 | Bench floor anchors | soon | buy now | $29 | $0 |  |
+| B8 | Threaded inserts for the maple top | soon | buy now | $32 | $0 |  |
+| B9 | Cabinet stand and table base plates | soon | buy now | $45 | $0 |  |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V sup | soon | buy now | $192 | $0 |  |
+| C3 | Pi I/O node | soon | buy now | $691 | $0 |  |
+| C4 | K3, K4 | soon | buy now | $200 | $0 |  |
+| C6 | Control cabinet | soon | buy now (bulk wire from PSC stock) | $2,351 | $0 |  |
+| C6b | Cabinet fixes (#408) | soon | buy now | $3 | $0 |  |
+| C7 | Thermocouple extensions | soon | later | $0 | $53 | after first coupons |
+| E4 | Scan-head frame, 80/20 | soon | buy now | $448 | $0 |  |
+| E6 | Door hold-down and relief | soon | buy now | $138 | $0 |  |
+| E7 | 120 mm box fan | soon | buy now | $79 | $0 |  |
+| E8 | Dump water-line glands | soon | buy now | $24 | $0 |  |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,092 | $621 | after first coupons |
+| G1 | Argon regulator / flowmeter (0-70 scfh) | soon | not ordered for FT-1: G1b (the 86 L/min regulator and RMC-104 flowmeter) serves the Ø40 bed too, so FT-0's 27 L/min line isn't bought again for FT-1 (t3.md) | $0 | $0 |  |
+| G10 | Gas panel hardware | soon | buy now | $344 | $0 |  |
+| G10c | FT-1's supply hose and the RMC-104's inlet adapters | soon | buy now | $35 | $0 |  |
+| G10d | FT-0's and FT-1V's panel inlet adapter | soon | not ordered for FT-1: G10c (the RMC-104's hose and CGA 022 adapter) replaces it (t3.md) | $0 | $0 |  |
+| G2 | Argon cylinder rental and first fill (UHP, size 300) | soon | buy now | $400 | $0 |  |
+| G3 | Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot n | soon | buy now | $83 | $0 |  |
+| G4 | Exhaust HEPA housing and element | soon | buy now | $179 | $0 |  |
+| G6 | Percent-range O2 transmitter on the exhaust (4-20 mA) | soon | later | $0 | $569 | after first coupons |
+| G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slo | soon | buy now | $660 | $0 |  |
+| G9 | Purge diffuser low on one wall and a vent with a ball valve  | soon | buy now | $237 | $0 |  |
+| H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed | soon | buy now | $300 | $0 |  |
+| H2c | LRS-350-24 shelf (#408) | soon | not ordered for FT-1: FT-0's shelf for H2 | $0 | $0 |  |
+| H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-tempe | soon | buy now | $186 | $0 |  |
+| H4 | Thermal break and wiper | soon | buy now | $72 | $0 |  |
+| L11 | Water-flow switch for the scan head's aperture cooling (COOL | soon | buy now | $60 | $0 |  |
+| L12 | Process fiber supports | soon | buy now | $157 | $0 |  |
+| L6 | +-15 V supply for the scan head | soon | buy now | $142 | $0 |  |
+| L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable  | soon | buy now | $151 | $0 |  |
+| M4 | FT-0 spreader bar | soon | not ordered for FT-1: FT-0's spreader bar | $0 | $0 |  |
+| MON6 | Extra thermocouples | soon | later | $0 | $236 | after first coupons |
+| MON8 | Digitizer | soon | later | $0 | $2,999 | after first coupons |
+| MON8b | PicoScope USB 3.0 cable | soon | later | $0 | $58 | after first coupons |
+| S10 | NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors | soon | buy now | $30 | $0 |  |
+| S11 | Posted procedures and authorized-user list | soon | buy now | $43 | $0 |  |
+| S13 | Half-facepiece respirator, 3M 6502QL (medium; size at the fi | soon | already in the lab | $0 | $0 | if an LPBF operator isn't one of the two fit-tested on the lab's masks |
+| S14 | P100 particulate filters, 3M 2091, 2 per pack | soon | already in the lab | $0 | $0 | with S13 |
+| S15 | Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 211 | soon | buy now | $260 | $0 |  |
+| S16 | Nitrile gloves, powder-free, 6 mil, blue (carton) | soon | buy now | $34 | $0 |  |
+| S18 | Non-sparking powder tools | soon | buy now | $387 | $0 |  |
+| S2 | Laser safety glasses, Universal frame (fits over prescriptio | soon | buy now | $652 | $0 |  |
+| S21 | Sealed powder storage | soon | buy now, trimmed (part in the lab) | $156 | $0 | if EHS asks for a cabinet of the machine's own |
+| S22 | Argon cylinder restraint | soon | buy now | $134 | $0 |  |
+| S23 | O2 monitor bump-test kit | soon | later | $0 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
+| S24 | Heat | soon | buy now | $56 | $0 |  |
+| S25 | Laser warning labels for the machine | soon | buy now | $40 | $0 |  |
+| S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
+| S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
+| S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
+| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | substitute now: Refurbished tower PC with two full-height PCIe x; this row dropped | $415 | $0 | never (the refurbished tower stays) |
+| F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | substitute now: T3 well block MK-24-S from Xometry, 6061, bore 1; this row dropped | $257 | $0 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
+| F1t | FT-1T3 stock | wait | buy now | $187 | $0 |  |
+| G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | buy now | $480 | $0 |  |
+| G3b | FT-1T3's gas plumbing | wait | buy now | $1,289 | $0 |  |
+| G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar  | wait | later | $0 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
+| H4b | Four more ceramic standoffs under the T3 block | wait | not ordered for FT-1: covered by H4's rod: one 5/16 x 6 in. Macor rod makes both blocks' standoffs (bom-full B0181) | $0 | $0 |  |
+| L10w | Building chilled-water loop in place of L10 for a water-cool | wait | substitute now (see the added lines); this row later | $0 | $3,472 | if Facilities approves the tie-in and a later budget pays for it |
+| M3 | Moving hopper and blade | wait | buy now | $151 | $0 |  |
+| MON1b | 8 mm C-mount lens for the layer camera on FT-1's 112 x 51 pl | wait | later | $0 | $176 | after first coupons |
+| MON5 | Acoustic emission | wait | later | $0 | $1,015 | after first coupons |
+| P1 | Inert glovebox for powder loading (if the lab has none free) | wait | substitute now: Glove bag, two hands, zipper lock, 39 x 48 x 15 ; this row later | $130 | $2,730 | next budget (if EHS or the first loads call for a glovebox) |
+| S20 | Vacuum listed for combustible metal dust (Class II Div 1 Gro | wait | already in the lab | $0 | $0 | if the lab's Nilfisk fails either check, buy S20 (McMaster 5572N116, $3,189.78 read Dec 17) |
+| S27 | First aid | wait | later | $0 | $211 | if EHS asks |
+| S28 | Eyewash | wait | later | $0 | $250 | if EHS asks |
+| S3 | Class D extinguisher | wait | already in the lab | $0 | $0 | never (unless EHS wants a second unit at the bench) |
+| S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  |
+| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,199 | $0 |  |
+<!-- END budget-35k -->
+
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own
 ordering lag to every date. The rows were read live on Wed Dec 16, 2026, between 22:00 and 23:05 UTC (3:00-4:05 pm
 Mountain), through a lab Pi on BYU's network, and each read was checked by hand against the page. Some rows were read
 only in part; section 9 lists them. The critical-path pages that could be read without the Pi were read again at
-00:56-04:48 UTC on Dec 17 (5:56-9:48 pm Mountain on Wed Dec 16): 75 lines of
-44 rows. No lead time read on Dec 16 changed, but C3's opto input board, read for the first time, ships in
-6-10 days (section 9).
+00:56-02:07 UTC on Dec 17 (5:56-7:07 pm Mountain on Wed Dec 16): 52 lines of
+32 rows. No lead time read on Dec 16 changed, but C3's opto input board, read for the first time, ships in
+6-10 days (section 9). The rows that blocked the runner then were read through the lab Pi at 03:14-03:33 UTC
+(8:14-8:33 pm Mountain on Wed Dec 16): 14 lines of L1, L3, L4, L5b, G5, B1, C1. **Every first
+choice is still listed, at Dec 16's price and delivery**; McMaster refused the Pi, so its Dec 16 reads stand (section 9).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
 - Files: [`out/order-now.csv`](out/order-now.csv) has one line per `parts.csv` row, with its route, approve-by,
   placement and in-hand dates. [`out/live-reads-2026-12-16.csv`](out/live-reads-2026-12-16.csv) has every page read,
   with the quote, price, lead time and read time, and
-  [`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv) the critical-path lines read again on Dec 17.
+  [`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv) the critical-path lines read again on Dec 17, and
+  [`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv) the one-offs, B1 and C1 read through the Pi.
   [`order_list.py`](order_list.py) writes the order CSV and this file;
   [`byu_orders.py`](byu_orders.py) holds the ordering lag.
 - The need dates come from the break schedule, [`break-plan.md`](break-plan.md).
@@ -46,7 +218,7 @@ rounds anything over $1,000 to the nearest $500.
 
      Xometry's six pieces don't need the card any more: the Dec 17 re-quote (Q45-2968-7519) has each one's cheapest
      tier in time through the office too, at the same price (section 0a).
-  4. Approve everything else through ME Orders: 82 rows, about $30,500.
+  4. Approve everything else through ME Orders: 74 rows, about $27,500.
 - **What moved since the Dec 16 list,** which counted each lead time from approval:
   - **In-stock US orders:** in hand Mon Dec 21 to Mon Dec 28, where the Dec 16 list had Fri Dec 18 to Wed Dec 23.
   - **SendCutSend's CNC pieces:** in hand Wed Dec 23 through ME Orders (Mon Dec 28 if the office misses Friday's
@@ -56,7 +228,7 @@ rounds anything over $1,000 to the nearest $500.
     freight dock at the ELLB (2350 N Freedom Blvd) first.
   - **The Zaber stages:** in hand about Wed Jan 20 - Fri Jan 29, or about Fri Feb 5 if the
     requisition takes 3 weeks to reach Zaber.
-  - **Approve-by dates:** the dates after Thursday (Wed Dec 30, Mon Jan 4) assume the office
+  - **Approve-by dates:** the dates after Thursday (Mon Jan 4) assume the office
     places orders again from Jan 4. Approving on Thursday costs nothing and removes that risk.
 - **Order now: 23 rows, about $21,500.**
   - The five used one-offs (L1, L3, L4, L5b, G5), about $5,000 in all. All five were still listed on Dec 16. None could be
@@ -64,11 +236,10 @@ rounds anything over $1,000 to the nearest $500.
     The execution plan (section 1.4) also buys a backup of each on day 0, which costs about $5,500 more (section 1a).
   - The eight rows flagged on Dec 11-13 (MON1, L9, S19, G1b, L8b, M1d, M2, S17).
   - Ten rows the Dec 16 reads added: C5, E1, H2, H2b, H5, M1e, MON2, G10b, S1 and MON4 (section 1 says why).
-- **Order soon: 67 rows, about $21,000,** each by the date in section 2:
-  - **Thu Dec 17:** B1, B10, B2, B3, B4, B5, B7, B8, B9, C6, E4, L11, L12, L6, L7, S2, C2, C3, C4, C6b, E8, MON6, S10, S11, S25, S26, S5, S6, B6, C7, E6, G1, G10, G10d, G2, G3, G4b, G5b, G6, G6b, G7, G9, H1, H2c, H3, M4, MON8, MON8b, P4, P5, S13, S14, S15, S16, S18, S21, S22, S23, S24, G10c, G2d
-  - **Wed Dec 30:** G5c
-  - **Mon Jan 4:** F1, G4, H4, C3b, E7
-- **Wait: 21 rows, about $23,000,** each on one decision (section 3). The biggest
+- **Order soon: 59 rows, about $17,500,** each by the date in section 2:
+  - **Thu Dec 17:** B1, B10, B2, B3, B4, B5, B7, B8, B9, C6, E4, L11, L12, L6, L7, S2, C2, C3, C4, C6b, E8, MON6, S10, S11, S25, S26, S5, S6, B6, C7, E6, G1, G10, G10d, G2, G3, G6, G7, G9, H1, H2c, H3, M4, MON8, MON8b, S13, S14, S15, S16, S18, S21, S22, S23, S24, G10c
+  - **Mon Jan 4:** F1, G4, H4, E7
+- **Wait: 17 rows, about $16,000,** each on one decision (section 3). The biggest
   decisions are Facilities' answers on the chilled-water tie-in (L10w, about $3,500 of parts) and the T3 bed. When
   they're made after Fri Dec 18, the card is the only way to place them before Jan 4.
 - **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it.
@@ -91,15 +262,13 @@ rounds anything over $1,000 to the nearest $500.
   - **MON6** (extra thermocouples): in hand about Thu Jan 7 at the high end of the lead, against S2's Mon Jan 4. From the UK (Labfacility), 5-10 business days.
   - **C7** (thermocouple extensions): in hand about Thu Jan 7 at the high end of the lead, against FT-0's Thu Jan 7. From the UK, as MON6.
   - **G10b** (the gas-cylinder process stand): in hand about Tue Mar 30 at the high end of the lead, against FT-0's Thu Jan 7. Justrite says 'Usually ships in 60 business days'. Until it comes, S22's wall brackets (or a plain McMaster stand) hold the cylinders and the gas panel goes on the wall.
-  - **G5b** (the O2 analyzer's span gas): in hand about Tue Jan 12 at the high end of the lead, against FT-0's Thu Jan 7. Darley says the GASCO regulator 'Typically ships in 2 weeks'. Ask Darley or another GASCO distributor for one in stock: the cylinder is no use without it.
   - **MON1** (the layer camera): in hand about Mon Jan 11 at the high end of the lead, against FT-0's Thu Jan 7. Digi-Key has 0 and expects 90 on Dec 28. If it hasn't come by FT-0, photograph the tracks off the machine.
   - **MON2** (the raking lights): in hand about Fri Jan 29 at the high end of the lead, against FT-0's Thu Jan 7. The LED (MCWHL7) is on lead time and SM1T2 ships from overseas. If they haven't come by FT-0, a bench lamp can stand in for the raking light.
   - **G1b** (FT-1's argon regulator and flowmeter): in hand about Mon Jan 11 at the high end of the lead, against FT-1's Mon Jan 11. Not late for FT-1 (Jan 11), but it lands after the break.
-  - **G2d** (the cylinder pressure transducers): in hand about Fri Jan 8 at the high end of the lead, against FT-1's Mon Jan 11. AutomationDirect shows the transducer 'Backordered', with 45 more by Dec 30. Not late for FT-1 (Jan 11).
   - **M1d** (the recoater stage): in hand about Fri Jan 29 at the high end of the lead, against FT-1's Mon Jan 11. A requisition (with M2 and C5's 48 V supply, about $6,000): Zaber has it about Jan 14, then 3-10 business days with customs. FT-1 waits for it.
   - **M1e** (the recoater chain's cordsets): in hand about Fri Jan 22 at the high end of the lead, against FT-1's Mon Jan 11. One cordset (7000-08101) is out until Jan 18. Ask Digi-Key for another length or maker.
   - **M2** (the piston stage): in hand about Fri Jan 29 at the high end of the lead, against FT-1's Mon Jan 11. As M1d.
-  - Rows whose pages showed no lead time, or that have no part chosen yet (B3, L11, E1, S11, S25, G10, G2, G6b, G7, P4, P5, S17, S23), are assumed at 3-10 business days, so in hand Thu Jan 7 at worst. Choose the parts on Thursday and the dates firm up.
+  - Rows whose pages showed no lead time, or that have no part chosen yet (B3, L11, E1, S11, S25, G10, G2, G7, S17, S23), are assumed at 3-10 business days, so in hand Thu Jan 7 at worst. Choose the parts on Thursday and the dates firm up.
   - The 80/20 cut lengths, and the brackets that ship with them, are the slowest of S1's parts. Order them cut only,
     and tap the ends by hand at the bench (no shop until Jan 6). The schedule assembles the bench and frame as the
     parts land.
@@ -148,7 +317,7 @@ rounds anything over $1,000 to the nearest $500.
 
 3. **Use Sterling's card where it changes something** (section 0a). The card is the only route that skips the
    office's queue, and it has the same $3,500 per-transaction limit.
-4. **Everything else goes through ME Orders today: 82 rows, about $30,500.**
+4. **Everything else goes through ME Orders today: 74 rows, about $27,500.**
    That is sections 1 and 2, less the quotes above and the card rows in 0a. The office places them Friday (Thursday at
    best).
 
@@ -164,7 +333,7 @@ office's closure is involved.
 | **SendCutSend CNC** | MK-09c, MK-09g | $627.36 | in hand Wed Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday; Mon Dec 28 after that | in hand Tue Dec 22, if paid by 1 pm Mountain Thursday | 1 day sooner, or 6 if the office misses Friday's cut-off. The S1 frame's brackets and gussets: bench work over the break |
 | **Xometry CNC** (quote Q45-2968-7519, Dec 17) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,335 | the cheapest tiers still in time: $1,335, in hand Tue Jan 5 | the cheapest tiers in time: $1,335, in hand Mon Jan 4 | A day sooner, at the same price: each piece's cheapest tier (economy, made outside the US; customs not counted) is in time either way. The quote is in Sterling's Xometry account with every callout set; set MK-05's quantity to 10 before checkout (the quote ended at 1) |
 | **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the earliest, after a 7:30 am start | in hand Fri Dec 18, if each tube's page says 'Delivers tomorrow' (neither was read) | The session can only happen with the card. Without it, skip the session: it moves no date |
-| AutomationDirect (the whole Thursday order) | C6's rail parts, C6b's rail, and the SOLO controllers of H2, H2b and H5 | about $1,500 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
+| AutomationDirect (the whole Thursday order) | C6's rail parts, C6b's rail, and the SOLO controllers of H2, H2b and H5 | about $1,000 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
 | **The used one-offs and L9** (one seller each) | L1, L3, L4, L5b, L9, G5 | $5,524 in all; each under $3,500 | ME Orders can buy from OCO's own store (L1), a day later; for eBay, 'special purchasing requirements will apply' | on the card Thursday | Holds each one-off a day sooner (each can sell), with no eBay paperwork in the office's queue. L9 is decided by Tue Dec 22, when only the card can place it before Jan 4 |
 | **Anything approved after Fri Dec 18** (a missed part, L9's fallback, a broken tool) | - | under $3,500 each | placed Mon Jan 4 at the earliest | placed the day it is approved | About two weeks sooner: over the break the card is the only way to place a new order |
 
@@ -239,11 +408,11 @@ the date the schedule first needs the part.
 | M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N | quote or PO: over $3,500 (with M2 and C5's 48 V supply); don't split it | [Zaber: X-LSM150B-E03](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) | 1 | $3,004 | 'Starting Price: $3,004'; 'Lead Time: 1-5 Days'; 'Buy / Quote'; banner: 'Due to holidays, Zaber's lead times may be longer than advertised until Jan… | 3-10 | Thu Dec 17 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks) | FT-1, Mon Jan 11 **late** | Zaber's holiday closures |
 | M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | quote or PO: as M1d | [Zaber: X-VSR20A-E01](https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01) | 1 | $3,025 | 'Starting Price: $3,025'; 'Lead Time: 1-5 Days'; 'Buy / Quote'; the same holiday banner | 3-10 | Thu Dec 17 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks) | FT-1, Mon Jan 11 **late** | Zaber's holiday closures |
 | L1 | 400 W single-mode CW fiber laser, 1070 nm | Sterling's card: one in stock at OCO; the card holds it a day sooner (ME Orders can buy from OCO's own store) | [OCO Industrial (own store): IPG YLR-400-SM-EOS, SKU M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) | 1 | $2,100 | $2,099.99; '1 in stock · ready to ship'; 'Used - Good Condition'; 1 phase 220 VAC, 100 lb; 'Ships from El Paso, TX. Most orders head out the same day… | 3-7 | Thu Dec 17 | Thu Dec 17 | Mon Dec 28 - Tue Jan 5 (freight, through the ELLB dock) | S1, Mon Dec 28 **late** | used one-off (OCO has 1) |
-| L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optic | Sterling's card: eBay, 'LAST ONE'; through ME Orders eBay carries 'special purchasing requirements' | [eBay (Leander TX): SCANLAB hurrySCAN 25, eBay 358291508540](https://www.ebay.com/itm/358291508540) | 1 | $1,340 | US $1,286.29 or Best Offer + US $53.73 UPS Ground; 'LAST ONE'; 'Used', 'Removed from a working system'; 'Estimated between Fri, Dec 18 and Tue, Dec 2… | 1-3 | Thu Dec 17 | Thu Dec 17 | Fri Dec 18 - Tue Dec 22 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 | used one-off ('LAST ONE') |
-| L4 | f-theta lens, f = 254 mm, 1064 nm | Sterling's card: eBay; as L3 | [eBay (Baroda MI): LINOS F-Theta-Ronar 4401-288-000-20 (f = 254 mm, 1064 nm), eBay 298724791756](https://www.ebay.com/itm/298724791756) | 1 | $539.99 | US $539.99 or Best Offer (was $599.99; $514.99 with a coupon); 'Free delivery - Arrives before Christmas', 'Get it between Sat, Dec 19 and Wed, Dec 2… | 2-4 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Wed Dec 23 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 | used one-off |
-| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads natively) | Sterling's card: eBay; as L3 | [eBay (Sacramento CA): SCANLAB RTC4 PCIe (2014), eBay 366737163447](https://www.ebay.com/itm/366737163447) | 1 | $340.00 | US $340.00 (was $400 on Dec 11); free FedEx Ground; 'Estimated between Mon, Dec 21 and Tue, Dec 29 to 84602'; used; 30-day returns, buyer pays | 2-6 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Tue Dec 29 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 **late** | used one-off |
+| L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optic | Sterling's card: eBay, a single unit; through ME Orders eBay carries 'special purchasing requirements' | [eBay (Leander TX): SCANLAB hurrySCAN 25, eBay 358291508540](https://www.ebay.com/itm/358291508540) | 1 | $1,340 | US $1,286.29 or Best Offer + US $53.73 UPS Ground; 'Used', 'Removed from a working system'; no quantity shown, so a single unit (Dec 16: 'LAST ONE');… | 1-3 | Thu Dec 17 | Thu Dec 17 | Fri Dec 18 - Tue Dec 22 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 | used one-off (a single unit) |
+| L4 | f-theta lens, f = 254 mm, 1064 nm | Sterling's card: eBay; as L3 | [eBay (Baroda MI): LINOS F-Theta-Ronar 4401-288-000-20 (f = 254 mm, 1064 nm), eBay 298724791756](https://www.ebay.com/itm/298724791756) | 1 | $539.99 | US $539.99 or Best Offer (was $599.99; $514.99 with eBay's DECSAVINGS code, to Dec 31); 'Free delivery - Arrives before Christmas', 'Get it between S… | 2-4 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Wed Dec 23 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 | used one-off |
+| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads natively) | Sterling's card: eBay; as L3 | [eBay (Sacramento CA): SCANLAB RTC4 PCIe (2014), eBay 366737163447](https://www.ebay.com/itm/366737163447) | 1 | $340.00 | US $340.00 (was $400 on Dec 11); free FedEx Ground; 'Estimated between Mon, Dec 21 and Tue, Dec 29 to 84602'; used; 30-day returns, buyer pays; '1 pe… | 2-6 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Tue Dec 29 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 **late** | used one-off |
 | L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a th | Sterling's card: out of stock: email EKSMA and Standa on Thursday, decide by Tue Dec 22; after Fri Dec 18 only the card places it before Jan 4 | [EKSMA Optics: 990-0820 water-cooled beam dump (1 kW)](https://eksmaoptics.com/optical-systems/beam-dumps/water-cooled-beam-dump-990-0820/) | 1 | $526.00 (est.) | 'Out of stock' (no price shown; $526 is parts.csv's) | not shown | Thu Dec 17 | Thu Dec 17 | Tue Dec 22 - Wed Jan 6 (lead assumed) | S2, Mon Jan 4 **late** | out of stock at EKSMA |
-| G5 | Trace O2 analyzer | Sterling's card: eBay, 'LAST ITEM AVAILABLE'; as L3 | [eBay: Alpha Omega Series 3000 trace O2 analyzer, eBay 327057111430](https://www.ebay.com/itm/327057111430) | 1 | $677.65 | US $650.00 or Best Offer ($625.00 with a coupon) + US $27.65 USPS Ground Advantage; 'LAST ITEM AVAILABLE'; used; 'Estimated on or before Sat, Dec 26… | 2-5 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 | used one-off ('LAST ITEM AVAILABLE') |
+| G5 | Trace O2 analyzer | Sterling's card: eBay, 'LAST ITEM AVAILABLE'; as L3 | [eBay: Alpha Omega Series 3000 trace O2 analyzer, eBay 327057111430](https://www.ebay.com/itm/327057111430) | 1 | $677.65 | US $650.00 or Best Offer ($625.00 with a coupon) + US $27.65 USPS Ground Advantage; 'LAST ITEM AVAILABLE', 'Last one', '1 sold'; used; 'Estimated on… | 2-5 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 | used one-off ('LAST ITEM AVAILABLE') |
 | MON4 | Coaxial photodiode: short-pass dichroic in place of the head's 45 deg  | ME Orders | [Thorlabs: DMSP1000](https://www.thorlabs.com/item/DMSP1000)<br>[Thorlabs: FESH1000](https://www.thorlabs.com/item/FESH1000)<br>+6 more | 1 | $1,853 | $331.76; 'Available / Today'<br>$169.26; 'Available / Today'<br>(more lines in the CSV) | 17-25 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Jan 19 - Fri Jan 29 | S1, Mon Dec 28 **late** | ST1XY-S and SM1T2: Thorlabs' overseas stock, 3-4 weeks; PDA36A2 on lead time, no date shown |
 | E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latc | ME Orders: 'In Stock' on Dec 17 but no ship time shown: ask Solutions Direct for a ship date with the order | [Solutions Direct: Saginaw SCE-16EL1208SSLP (16 x 12 x 8 in., 304 SS)](https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp) | 1 | $694.24 | $694.24 (list $830.73); 'Availability: In Stock'; no ship time shown ('Enclosure Modification in 5 Days' is for cut-outs, not used here) | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | S2, Mon Jan 4 **late** | 'In Stock' (Dec 17) but no ship date shown; the box is cut on the VF-4 Jan 6 |
 | L8b | Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), N | ME Orders: #29-606 says 'CONTACT US' (no stock): if Edmund gives no date on Thursday, its in-stock #29-605 (NIR I, 1 in stock) or #17-561 (uncoated, 17 in stock); a quote for #29-606 would land about Jan 20-25 | [Edmund Optics: #29-606 (Ø100 x 5 mm, NIR II λ/10 fused silica window)](https://www.edmundoptics.com/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/)<br>[University Wafer: ID 1943 (Ø100 x 1.0 mm fused silica, DSP): the cover slide](https://buy.universitywafer.com/products/fused-silica-substrate-id-1943) | 1 | $972.98 | $905.00; 'Stock #29-606 Contact Us' (no stock shown)<br>$67.98; '482 available' | 3-6 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | S2, Mon Jan 4 | Edmund: 'CONTACT US' (not stocked) |
@@ -264,11 +433,15 @@ the date the schedule first needs the part.
 
 | one-off | first choice (today) | next-best fallback (today) | after that |
 |---|---|---|---|
-| L1 laser | OCO M6860, $2,099.99, 1 in stock, LTL from El Paso | Houston YLR-200-SM-EOS (eBay 257041174571), $2,450, "LAST ONE", manufacturer-refurbished, 200 W | Laser Resale YLR-500-AC-Y11, $14,000 (air-cooled); a new IPG is 10-12 weeks. OCO's M6861 ($1,299.99) has a cut fiber |
-| L3 scan head | eBay 358291508540, $1,286.29 + $53.73, "LAST ONE", Dec 18-22 | eBay 403846449609, $1,200, free delivery "before Christmas" | eBay 178238338055, $1,571.87 + $71.49, "4 available" |
-| L4 f-theta lens | eBay 298724791756, $539.99, Dec 19-23, 30-day warranty | eBay 267580930595 (the same LINOS lens), $299.99, "LAST ONE" | Edmund #15-182 (new, M85 x 1, f = 254 mm), $856.95, "CLEARANCE 2 In Stock"; Digi-Key's new LINOS, $1,821.92, last-time buy Dec 23, due Jan 13 |
-| L5b RTC4 card | eBay 366737163447, now $340, Dec 21-29 | eBay 157071393653, RTC4 V1.1, $605.50, "More than 10 available"; check PCIe before buying | eBay 358030746607, RTC5 PCIe, $1,499.99 + $20.56, "Last one"; needs SCANLAB's XY2-100 converter (quote) |
-| G5 trace O2 analyzer | eBay 327057111430, $650 + $27.65, "LAST ITEM AVAILABLE", by Dec 26 | eBay 267812014705, Teledyne 3190, $779, "Last one", Dec 21-29 | OCO's Teledyne 316RAI20-2, $2,637.45 (execution plan, Dec 12; not re-read); a new Series 3000, $5,620 |
+| L1 laser | OCO M6860, $2,099.99, 1 in stock, LTL from El Paso | Houston YLR-200-SM-EOS (eBay 257041174571), $2,450 + freight, a single unit, manufacturer-refurbished, 200 W | Laser Resale YLR-500-AC-Y11, $14,000 (air-cooled); a new IPG is 10-12 weeks. OCO's M6861 ($1,299.99) has a cut fiber |
+| L3 scan head | eBay 358291508540, $1,286.29 + $53.73, a single unit, Dec 18-22 | eBay 403846449609, $1,200, free delivery "before Christmas" (Dec 16; eBay refused every read on Dec 17) | eBay 178238338055, $1,571.87 + $71.49, "4 available", Dec 18-21; its 15% sale ends about Sun Dec 20 |
+| L4 f-theta lens | eBay 298724791756, $539.99, Dec 19-23, 30-day warranty | eBay 267580930595 (the same LINOS lens), $299.99, "LAST ONE" (Dec 16; not readable on Dec 17) | Edmund #15-182 (new, M85 x 1, f = 254 mm), $856.95, "CLEARANCE 2 In Stock"; Digi-Key's new LINOS, $1,821.92, last-time buy Dec 23, due Jan 13 |
+| L5b RTC4 card | eBay 366737163447, now $340, Dec 21-29 | eBay 157071393653, RTC4 V1.1, $605.50, "More than 10 available"; check PCIe before buying (Dec 16; not readable on Dec 17) | eBay 358030746607, RTC5 PCIe, $1,499.99 + $20.56, "Last one"; needs SCANLAB's XY2-100 converter (quote) |
+| G5 trace O2 analyzer | eBay 327057111430, $650 + $27.65, "LAST ITEM AVAILABLE", by Dec 26 | eBay 267812014705, Teledyne 3190, $779, "Last one", Dec 21-29 (Dec 16; not readable on Dec 17) | OCO's Teledyne 316RAI20-2, $2,637.45, "1 in stock" (read through the Pi on Dec 17); a new Series 3000, $5,620 |
+
+All five first choices were read again through the lab Pi at 03:14-03:22 UTC on Dec 17 (8:14-8:22 pm Mountain on Dec 16)
+and are still listed at Dec 16's prices and delivery dates. None has sold, so no fallback moves up. L3's listing no
+longer says "LAST ONE", but it shows no quantity, so it is a single unit. A cell marked "Dec 16" couldn't be read again.
 
 **What must match:**
 
@@ -311,13 +484,13 @@ The other rows' fallbacks and alternatives read today:
 | for | role | vendor: part number (link) | price | stock and lead today (quoted) | lead, bd | note |
 |---|---|---|---|---|---|---|
 | L1 | fallback | [OCO Industrial (own store): IPG YLR-400-SM-EOS, SKU M6861](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6861) | $1,300 | $1,299.99; '2 in stock · ready to ship'; 'Used - Good Condition' | 3-7 | Not a drop-in: the seller's eBay text said 'Laser cable was cut' (cost/used-options.csv); needs IPG to fit a fiber. |
-| L1 | fallback | [eBay (Houston TX): IPG YLR-200-SM-EOS, eBay 257041174571](https://www.ebay.com/itm/257041174571) | $2,450 | US $2,450.00; 'LAST ONE'; 'Seller refurbished', 'Refurbished by the original Manufacturer'; delivery 'Varies'; 30-day returns, buyer pays | not shown | 200 W: half the power; same SM-EOS family. |
-| L1 | fallback | [Laser Resale: IPG YLR-500-AC-Y11 (2018), item 7622](https://www.laserresale.com/?fa=app.view&it=7622) | $14,000 | 'Asking price: $14,000'; 'Very good condition'; 'Inquire' | not shown | Air-cooled, 100-240 V class (no chilled water), at about 6x the price. |
+| L1 | fallback | [eBay (Houston TX): IPG YLR-200-SM-EOS, eBay 257041174571](https://www.ebay.com/itm/257041174571) | $2,450 | US $2,450.00; 'Seller refurbished', 'Refurbished by the original Manufacturer'; no quantity shown (Dec 16: 'LAST ONE'); 'Freight - Check the item description or Contact the seller for details', deliv… | not shown | 200 W: half the power; same SM-EOS family. |
+| L1 | fallback | [Laser Resale: IPG YLR-500-AC-Y11 (2018), item 7622](https://www.laserresale.com/?fa=app.view&it=7622) | $14,000 | 'Asking price: $14,000'; 'Very good condition'; 'Inquire'; 'Equipment location: San Francisco area' | not shown | Air-cooled, 100-240 V class (no chilled water), at about 6x the price. |
 | L3 | fallback | [eBay: SCANLAB hurrySCAN 25, eBay 403846449609](https://www.ebay.com/itm/403846449609) | $1,200 | US $1,200.00 or Best Offer; 'Free delivery - Arrives before Christmas'; 30-day returns, buyer pays | 2-4 |  |
-| L3 | fallback | [eBay: SCANLAB hurrySCAN 25 1064 nm, eBay 178238338055](https://www.ebay.com/itm/178238338055) | $1,643 | US $1,571.87 or Best Offer + US $71.49 'delivery in 2-4 days - Arrives before Christmas'; '4 available'; 30-day returns, buyer pays | 2-4 |  |
+| L3 | fallback | [eBay: SCANLAB hurrySCAN 25 1064 nm, eBay 178238338055](https://www.ebay.com/itm/178238338055) | $1,643 | US $1,571.87 or Best Offer (was $1,849.26, 15% off; 'Sale ends in: 3d 3h') + US $71.49 'delivery in 2-4 days - Arrives before Christmas', 'Get it between Fri, Dec 18 and Mon, Dec 21 to 84602'; '4 ava… | 2-4 | The 15% sale ends about Sun Dec 20. |
 | L4 | fallback | [eBay: LINOS F-Theta-Ronar 4401-288-000-20, eBay 267580930595](https://www.ebay.com/itm/267580930595) | $299.99 | US $299.99 or Best Offer; 'LAST ONE'; 'Free delivery - Arrives before Christmas'; 30-day returns, buyer pays | 2-4 |  |
 | L4 | fallback | [Edmund Optics: #15-182 (254 mm FL, 1064 nm f-theta)](https://www.edmundoptics.com/p/254mm-fl-1064nm-edmund-optics-f-theta-lens/46916/) | $856.95 | $856.95; 'Stock #15-182 Clearance'; '2 In Stock'; 'Sorry, we cannot accept returns' | 2-4 | New. Check its mounting thread against the hurrySCAN 25's M85 x 1 before buying. Re-read Dec 17 (critical path). |
-| L4 | fallback | [Digi-Key: Excelitas (LINOS) 4401-288-000-20, new](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282) | $1,822 | $1,821.92; 'Last Time Buy', 'Last Time Buy Date: 12/23/2026'; '1 expected in stock on 13-Jan-2027' | not shown | The same lens new; last-time buy closes Dec 23. |
+| L4 | fallback | [Digi-Key: Excelitas (LINOS) 4401-288-000-20, new](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282) | $1,822 | 'Last Time Buy', 'Last Time Buy Date: 12/23/2026'; '1 expected in stock on 13-Jan-2027'; 'EOL 3/SEP/2026'; no price in the page text on Dec 17 (HTTP 403 with part of the page; $1,821.92 is Dec 16's) | not shown | The same lens new; last-time buy closes Dec 23. |
 | L4 | fallback | [Thorlabs: FTH254-1064 (f = 254 mm, M85 x 1.0)](https://www.thorlabs.com/item/FTH254-1064) | $1,560 | $1,559.61; 'Available / In Stock Overseas' (transfers 'typically take 3-4 weeks') | 17-25 |  |
 | L5b | fallback | [eBay: SCANLAB RTC4 V1.1, eBay 157071393653](https://www.ebay.com/itm/157071393653) | $605.50 | US $605.50 or Best Offer; 'More than 10 available'; free standard shipping, 'Estimated between Mon, Dec 21 and Tue, Dec 29' | 2-6 | PCI or PCIe not confirmed: a PCI card needs a PC with a PCI slot. |
 | L5b | fallback | [eBay: SCANLAB RTC5 PCIe with 3D option, eBay 358030746607](https://www.ebay.com/itm/358030746607) | $1,521 | US $1,499.99 or Best Offer + US $20.56 UPS Ground; 'Last one'; 'Estimated between Sat, Dec 19 and Wed, Dec 23' | 2-4 | RTC5 needs SCANLAB's XY2-100 converter for the hurrySCAN 25 and its own software license check. |
@@ -330,6 +503,7 @@ The other rows' fallbacks and alternatives read today:
 | G10b | alternative | [McMaster: gas cylinder stands (table)](https://www.mcmaster.com/products/gas-cylinder-stands/) | $204.33 | table prices $70.60 - $744.76 (no lead in the table) | 1-3 | A plain stand or S22's wall brackets hold the cylinders; the gas panel then goes on the wall. |
 | G5 | fallback | [eBay: Teledyne 3190 trace O2 analyzer, eBay 267812014705](https://www.ebay.com/itm/267812014705) | $779.00 | US $779.00 or Best Offer; 'Last one'; free standard shipping, 'Estimated between Mon, Dec 21 and Tue, Dec 29' | 2-6 | Different maker: G8's PMP-24 pump is an Alpha Omega accessory. |
 | G5 | fallback | [Process Insights (new): Series 3000 trace O2 analyzer](https://process-insights.myshopify.com/products/series-3000-trace-oxygen-analyzer) | $5,620 | $5,620.00; 'Sold out' (every variant: 'Variant sold out or unavailable') | not shown | New, the same series. Re-read Dec 17 (critical path). |
+| G5 | fallback | [OCO Industrial (own store): Teledyne 316RAI20-2 trace O2 analyzer, SKU T233727](https://ocoindustrial.com/search?q=oxygen+analyzer) | $2,637 | $2,637.45; '1 in stock'; 'Ships from El Paso, TX'; used (OCO's search results) | 3-7 | Not an Alpha Omega: G8's PMP-24 pump doesn't apply. 0-10 ppm to 25 %, 4-20 mA (execution plan). OCO's 30-day guarantee. |
 | MON1 | alternative | [Adafruit: Raspberry Pi HQ Camera, product 4561](https://www.adafruit.com/product/4561) | $55.00 | $55.00; 'Out of stock' | not shown |  |
 | MON1 | alternative | [PiShop.us: Raspberry Pi HQ Camera M12 (search 'HQ camera')](https://www.pishop.us/search.php?search_query=HQ+camera) | $50.00 | 'Raspberry Pi HQ Camera M12 / $50.00 / CHOOSE OPTIONS' (the C/CS-mount version not in the in-stock results) | not shown | The M12-mount version does not take MON1's 16 mm C-mount lens. |
 | MON1 | alternative | [Mouser: SC1220 (search)](https://www.mouser.com/c/?q=SC1220) |  | not read: 'Access to this page has been denied' (bot check; not retried) | not shown |  |
@@ -347,7 +521,7 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 
 | id | item | via | vendor: part number (link) | qty | price today | stock and lead today (quoted) | lead, bd | approve by | placed | in hand | first needed |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| B1 | Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. squar | ME Orders | [Global Industrial: 606987BL maple workbench 72 x 36](https://www.globalindustrial.com/p/72-l-x-36-w-production-bench-maple-square-edge-blue-2) | 1 | $769.00 | $769.00; 'Ships within 1 Business Day' | 3-7 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Wed Jan 6 (freight, through the ELLB dock) | S1, Mon Dec 28 **late** |
+| B1 | Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. squar | ME Orders | [Global Industrial: 606987BL maple workbench 72 x 36](https://www.globalindustrial.com/p/72-l-x-36-w-production-bench-maple-square-edge-blue-2) | 1 | $769.00 | $769.00; 'Ships within 1 Business Day'; model WB606987BL, 72 x 36 in. adjustable-height maple bench (the first load, at 03:15 UTC, returned HTTP 403) | 3-7 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Wed Jan 6 (freight, through the ELLB dock) | S1, Mon Dec 28 **late** |
 | B10 | Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at e | ME Orders | [80/20: 30-2565 (x 8)](https://8020.net/30-2565.html) | 1 | $217.84 | 8020.net/shipping-information: '2-5 processing days for cut-to-length aluminum extrusion profiles'; '7-10 processing days for cut-to-length aluminum… | 5-10 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S1, Mon Dec 28 **late** |
 | B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, counter | ME Orders | OSH Cut (plates) + 80/20: 2 x 5/8 in. 6061-T651 plates (outside-cut) + 30-4302, 13129 | 1 | $110.00 | 80/20 30-4302 $5.25 and 13129 $1.19, both 'InStock' in the page's product data; the plates are OSH Cut's (the outside-cut table, quoted Dec 16) | 5-10 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S1, Mon Dec 28 **late** |
 | B3 | Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fend | ME Orders | McMaster + 80/20: 13117 | 1 | $15.00 (est.) | not read | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | S1, Mon Dec 28 **late** |
@@ -383,10 +557,7 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | G10d | FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4  | ME Orders | [McMaster: 7919A26](https://www.mcmaster.com/7919A26/) | 1 | $10.54 | $10.54 each; 'Delivers tomorrow' | 1-2 | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) | FT-0, Mon Jan 4 |
 | G2 | Argon cylinder rental and first fill (UHP, size 300) | ME Orders: a call to the gas supplier the lab's argon already comes from; a new rental agreement would be a quote, 1-3 weeks | local gas supplier: argon cylinder rental and first fill (UHP, size 300) | 1 | $200.00 | not read: a call to the supplier | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Thu Jan 7 |
 | G3 | Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exh | ME Orders | [McMaster: 8077K237](https://www.mcmaster.com/8077K237/)<br>parts.csv: the rest of the row (not read today) | 1 | $330.00 (est.) | $173.09 each; 'Delivers tomorrow'<br>not read today: parts.csv's estimate for the rest, $156.91 | 1-2 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) | FT-0, Mon Jan 4 |
-| G4b | HEPA pressure-drop transmitter with LCD across the exhaust HEPA housin | ME Orders | [Kele (Dwyer): MSX-W12-IN-LCD](https://www.kele.com/product/pressure/dry-differential-pressure-transmitter-multi-range/dwyer/msx-w12-in-lcd)<br>[McMaster: 9179K14 (spare HEPA elements)](https://www.mcmaster.com/9179K14/)<br>+1 more | 1 | $382.26 (est.) | $254.80 (list $490.00); '26 IN STOCK'<br>$48.73 each; 'Delivers Friday'<br>(more lines in the CSV) | 2-5 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
-| G5b | Certified span gas for the trace O2 analyzer: 500 ppm O2 in N2, 105 L, | ME Orders | [Darley (GASCO): 70-SS-0.5 regulator, fixed 0.5 L/min, C-10](https://shop.darley.com/product/gasco-70-series-stainless-steel-calibration-gas-regulator-fixed-05-lpm-c10-70ss05/01t2E00000QZeXEQA1)<br>[Zoro (GASCO): 105ES-159-500 (500 ppm O2 in N2, 105 L)](https://www.zoro.com/search?q=105ES-159-500) | 1 | $530.94 (est.) | $409.95; 'Typically ships in 2 weeks'<br>a search result, not opened: $120.99 (Zoro's pages are blank through the lab Pi) | 10-13 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Thu Jan 7 - Tue Jan 12 | FT-0, Thu Jan 7 **late** |
 | G6 | Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analy | ME Orders | [Kele: Macurco OX-6](https://www.kele.com/product/sku?kid=OX6) | 1 | $747.45 | Today's price $747.45 (list $1,437.41); '3 IN STOCK' | 2-5 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
-| G6b | Box pressure transmitter with LCD, bidirectional +/-15 in. w.c. (+/-37 | ME Orders | Kele or DwyerOmega (Dwyer): Dwyer MSX-W24-IN-LCD | 1 | $254.80 (est.) | not read | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Thu Jan 7 |
 | G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, tr | ME Orders | ASCO class + McMaster: (not chosen) 3 x 24 VDC NC solenoid valves | 1 | $550.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Mon Jan 4 **late** |
 | G9 | Purge diffuser low on one wall and a vent with a ball valve through th | ME Orders | McMaster: (not chosen) sintered 316 diffuser, vent ball valve | 1 | $135.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | FT-0, Thu Jan 7 |
 | H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 | ME Orders | [LulzBot: KT-CP0013 (24 V 50 W cartridge)](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) | 15 | $300.00 | $20.00; available (the store's product data; no stock count shown) | 3-6 | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
@@ -395,8 +566,6 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | M4 | FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4  | ME Orders | McMaster: (not chosen) ground O1 or 6061 flat stock | 1 | $55.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | FT-0, Thu Jan 7 |
 | MON8 | Digitizer: 8 channels on one clock (photodiode, AE, laser gate, layer  | ME Orders | [Pico Technology: PicoScope 4824A](https://www.picotech.com/oscilloscope/4000/picoscope-4000-series) | 1 | $2,999 | series page read; no stock text in it (Dec 11: 'In stock. Available for despatch.', 'Shipped from Texas') | 3-6 | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | MON8b | PicoScope USB 3.0 cable: straight A to up-angle B, 1 m (the scope's B  | ME Orders | [L-com: CA3A-90UB-1M](https://www.l-com.com/usb-usb-30-right-angle-cable-assembly-up-angle-b-straight-a-connectors-1-meter) | 1 | $57.69 | $57.69; 'Available to Ship / 60' | 2-4 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
-| P4 | Milligram balance for weighing out each build's powder and for the dos | ME Orders | [Zoro (Ohaus): Scout STX223 (30253006)](https://www.zoro.com/search?q=30253006) | 1 | $889.99 (est.) | a search result, not opened: $889.99 (Zoro); Transcat's own page shows no price ('Please contact Transcat Customer Service for availability') | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Thu Jan 7 |
-| P5 | Sieve for recovered powder: 8 in. all-stainless No. 230 (63 µm) ASTM E | ME Orders | [Gilson: V8SF #230 (8 in. all-stainless, 63 µm)](https://www.globalgilson.com/8-inch-sieve-all-stainless-full-height-number-230)<br>[Gilson: V8SFXPN (8 in. stainless pan)](https://www.globalgilson.com/8-inch-sieve-all-stainless-full-height-number-230)<br>+1 more | 1 | $186.70 | $109.80 ('Compliance (Included)'); stock not shown<br>$50.10; stock not shown<br>(more lines in the CSV) | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Thu Jan 7 |
 | S13 | Half-facepiece respirator, 3M 6502QL (medium; size at the fit test) | ME Orders | [Uline: H-9542 (3M 6502QL)](https://www.uline.com/Product/Detail/H-9542) | 2 | $86.00 | $43; 'IN STOCK / SHIPS TODAY' | 2-4 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | S14 | P100 particulate filters, 3M 2091, 2 per pack | ME Orders | [Uline: S-17120 (3M 2091, pair)](https://www.uline.com/Product/Detail/S-17120) | 3 | $45.00 | $15; 'IN STOCK / SHIPS TODAY' | 2-4 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | S15 | Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149 | ME Orders | [Global Industrial: Bulwark KNL2 FR lab coat (size per person)](https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l) | 2 | $259.90 | $129.95; 'Ships in 2 Business Days' | 4-7 | Thu Dec 17 | Fri Dec 18 | Mon Dec 28 - Mon Jan 4 | FT-0, Thu Jan 7 |
@@ -407,29 +576,22 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | S23 | O2 monitor bump-test kit: 17.0 % O2 cylinder, regulator and test hood  | ME Orders | [JMAC Supply: Macurco OX-FTK bump-test kit](https://www.jmac.com/Macurco_OX_FTK_p/macurco-ox-ftk.htm) | 1 | $670.00 | $670.00 '+ Free Shipping'; no stock shown | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Thu Jan 7 |
 | S24 | Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNIN | ME Orders | [Uline: S-13387L Showa 8814 (pair)](https://www.uline.com/Product/Detail/S-13387L)<br>parts.csv: the rest of the row (not read today) | 1 | $56.03 (est.) | $18; 'IN STOCK / SHIPS TODAY'<br>not read today: parts.csv's estimate for the rest, $20.03 | 2-4 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters: welding-gas hose, | ME Orders | [McMaster: 50785K66](https://www.mcmaster.com/50785K66/)<br>[McMaster: 79215A713 (CGA 022 adapter)](https://www.mcmaster.com/79215A713/)<br>+1 more | 1 | $35.49 | $2.97 each; 'Delivers tomorrow'<br>$7.94 each; 'Delivers tomorrow'<br>(more lines in the CSV) | 1-2 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) | FT-1, Mon Jan 11 |
-| G2d | Cylinder pressure transducers, one a cylinder at the changeover's inle | ME Orders | [AutomationDirect: ProSense SPTD25-20-3000H](https://www.automationdirect.com/pn/SPTD25-20-3000H)<br>[AutomationDirect: CD12L-0B-020-A0 (M12 cable, 2 m)](https://www.automationdirect.com/pn/CD12L-0B-020-A0)<br>+1 more | 1 | $381.00 (est.) | $133.00; 'Backordered'; '45 more, earliest 12/30/2026'<br>$12.50; earliest 12/30/2026<br>(more lines in the CSV) | 8-11 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Jan 5 - Fri Jan 8 | FT-1, Mon Jan 11 |
-| G5c | Spare trace O2 cell for the Alpha Omega Series 3000 | ME Orders | [Instrumart: Alpha Omega 3SEN](https://www.instrumart.com/products/45861/aoi-3sen-replacement-sensor) | 1 | $572.00 | $572.00; '1 in stock' | 2-5 | Wed Dec 30 | Fri Dec 18 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) | FT-1, Mon Jan 11 |
 | F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | ME Orders | McMaster: (various) 6061 deck plate, well block, plates, rod, tube, seals, fasteners | 1 | $475.00 | the stock for the made pieces: see the stock table | 1-2 | Mon Jan 4 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | G4 | Exhaust HEPA housing and element | ME Orders | [McMaster: 5169K72](https://www.mcmaster.com/5169K72/)<br>[McMaster: 9179K14](https://www.mcmaster.com/9179K14/) | 1 | $156.57 | $107.84 each; 'Delivers tomorrow'<br>$48.73 each; 'Delivers tomorrow' | 1-2 | Mon Jan 4 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | H4 | Thermal break and wiper: Macor standoffs, radiation shield, fiberglass | ME Orders | [McMaster: 8489K75 (Macor)](https://www.mcmaster.com/8489K75/) | 1 | $68.59 | $68.59 each; 'Delivers tomorrow' | 1-2 | Mon Jan 4 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
-| C3b | Second MCC 128 analog HAT for the cylinder transducers (io-list G-14,  | ME Orders | [Digilent: MCC 128 (SKU 6069-410-001)](https://digilent.com/shop/mcc-118-128-voltage-measurement-daq-hat-for-raspberry-pi/) | 1 | $199.00 | $199.00 for the MCC 128 option (SKU 6069-410-001); in stock and purchasable (C3's read of the same page) | 2-4 | Mon Jan 4 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-1, Mon Jan 11 |
 | E7 | 120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ3 | ME Orders | [Digi-Key: ebm-papst 4414 F (381-2954-ND)](https://www.digikey.com/en/products/detail/ebm-papst-inc/4414F/441379) | 1 | $42.12 | $42.12; 'In-Stock: 182'; 'Manufacturer Standard Lead Time 14 Weeks' | 2-4 | Mon Jan 4 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-1, Mon Jan 11 |
 
 ## 3. Wait: each row hangs on one decision
 
 | decision | id | item | via | vendor: part number (link) | price today | stock and lead today | lead, bd | first needed | decide by | in hand if approved Dec 17 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| EHS: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan from 5 lb); in stock, ships the next day | P2 | Build powder for the first builds: AlSi10Mg, 20-63 µm, gas-a | ME Orders | [Additive Plus (Carpenter Additive): PowderRange AlSi10Mg 20-63 µm, 10 kg (2 x 5 kg)](https://additiveplus.com/product/aluminum-alloy-powder-alsi10mg-lpbf-compatible-10-kg-22-lbs/)<br>Additive Plus: hazmat ground freight (UN 1309 or UN 1396) | $930.00 (est.) | '$830 per 10 kg ($83.00/kg)'; 'IN STOCK'; 'Order today → ships by Dec 18'; 'COA on request'<br>not read: estimate $50-150 (lean/prices.csv) | 2-5 | FT-0, Thu Jan 7 | Thu Dec 17 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) |
 | Facilities' answers on the chilled-water tie-in (spare flow, tap point, PEX or copper, backflow) | L10w | Building chilled-water loop in place of L10 for a water-cool | ME Orders: several vendors' parts (cooling/parts-loop.csv), each its own order, once Facilities answers; Facilities' own work order is separate | [various (cooling/parts-loop.csv): 36 lines, 34 bought; slowest read: W13 Bürkert 6213 via Tameson](https://tameson.com/products/267215-solenoid-valve-2-2-way-1-2-inch-brass-nbr-0-10bar-24vdc) | $3,500 | W13 $204.05, 'Ships in 10d', 'Expected delivery in 12-13 business days'; W1 heat exchanger $108.96 'In stock'; W7 Belimo B209 $73.35 'In stock (47 un… | 12-13 | S2, Mon Jan 4 | Thu Dec 17 (too late for the break if bought) | Mon Jan 11 - Tue Jan 12 |
-| a blast cabinet in 117 EB already | P6 | Glass-bead blast cabinet for the substrate discs and plates  | ME Orders | [McMaster: 3464K11](https://www.mcmaster.com/3464K11/) | $1,228 | $1,228.45 each; 'Delivers Monday via freight' | 2-3 | FT-0, Thu Jan 7 | Thu Dec 17 | Mon Dec 28 - Tue Dec 29 (Jan 4 if 350 EB is closed; freight, through the ELLB dock) |
 | a glovebox free in the lab | P1 | Inert glovebox for powder loading (if the lab has none free) | ME Orders | [Cleatech: 2100-2-E glovebox](https://www.cleatech.com/product/isolation-laboratory-gloveboxes/) | $2,730 | '$2,730.00'; 'To Request A Quote, Choose The Required Options' | not shown | FT-0, Thu Jan 7 | Thu Dec 17 (too late for the break if bought) | Tue Dec 29 - Mon Jan 11 (lead assumed; freight, through the ELLB dock) |
-| a spare PC with a free PCIe slot in the lab | C1 | PC with a free PCIe slot (Windows) for the RTC4 | ME Orders: only if the lab has no spare: ME Orders if BYU lets the office buy a PC on the card; through BYU's computer purchasing it would be a requisition, 1-3 weeks more | [Dell: Dell Pro Tower QCT1250](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250) | $980.00 | Dell Price $980.00; 'Get it free by Friday, Jan 8' (to 84601) | 12 | S1, Mon Dec 28 | Thu Dec 17 (too late for the break if bought) | Mon Jan 11 |
-| a vacuum oven to 200 C in the lab already (MTI shows 1 left) | P3 | Vacuum drying oven for the powder (25 L, to 200 C, KF25 port | ME Orders | [MTI: DZF-6020 vacuum oven (DZF6020V110, 110 V, ETL)](https://mtixtl.com/products/dzf6020ft4)<br>(not chosen): two-stage rotary-vane pump, KF25 hose, oil-mist filter | $2,598 (est.) | $1,798.00; 'Low stock: 1 left'; no ship time shown<br>not read: estimate $600-1,000 | not shown | FT-0, Thu Jan 7 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
+| a spare PC with a free PCIe slot in the lab | C1 | PC with a free PCIe slot (Windows) for the RTC4 | ME Orders: only if the lab has no spare: ME Orders if BYU lets the office buy a PC on the card; through BYU's computer purchasing it would be a requisition, 1-3 weeks more | [Dell: Dell Pro Tower QCT1250](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250) | $980.00 | Dell Price $980.00 (Core i5-14500, 8 GB, 256 GB SSD, Windows 11 Pro); 'Add to Cart'; 'Get it free by Friday, Jan 8' (to 84601); banner 'Last Chance f… | 12 | S1, Mon Dec 28 | Thu Dec 17 (too late for the break if bought) | Mon Jan 11 |
 | acoustic emission: not needed for first coupons | MON5 | Acoustic emission: resonant 150 kHz sensor with integrated p | ME Orders | [eBay: PXR15 acoustic emission sensor, eBay 168624831133](https://www.ebay.com/itm/168624831133)<br>parts.csv: the rest of the row (not read today) | $505.00 (est.) | US $267.30 or Best Offer<br>not read today: parts.csv's estimate for the rest, $237.70 | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
 | the T3 bed | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | quote or PO: a wire-EDM quote | (not chosen): wire EDM of the T3 block's bore and slot (quote) | $350.00 | not read: a quote | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks; lead assumed) |
 | the T3 bed | F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen  | ME Orders | [Speedy Metals: 6061 for the T3 block, platen and the rest](https://www.speedymetals.com/) | $420.75 | 'our current estimated lead time is 2-3 business days' | 4-7 | FT-1, Mon Jan 11 | Thu Dec 17 | Mon Dec 28 - Mon Jan 4 |
-| the T3 bed | G2b | Second size-300 argon cylinder (rental and fill) for FT-1T3, | ME Orders: as G2 | local gas supplier: second argon cylinder and a two-cylinder manifold (quote) | $260.00 | not read: a call to the supplier | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
-| the T3 bed | G2c | Automatic changeover for two size-300 argon cylinders (semi- | ME Orders | [Grainger (Harris): Harris gas switchover system, Grainger KH2004 (matches SG 900 BR 1R 1L 580)](https://www.grainger.com/search?searchQuery=KH2004) | $1,974 (est.) | a search result, not opened: $1,973.99 (Grainger KH2004, 'Harris Gas Switchover System, Argon, Helium, Nitrogen'); Grainger's and Zoro's pages were b… | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
+| the T3 bed | G2b | Second size-300 argon cylinder (rental and fill) and a two-c | ME Orders: as G2 | local gas supplier: second argon cylinder and a two-cylinder manifold (quote) | $260.00 | not read: a call to the supplier | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
 | the T3 bed | G3b | FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 fe | ME Orders | [McMaster + Speedy Metals + Raptor Supplies: 8077K237 + Brennan fittings + 3/8 in. 304 tube](https://www.mcmaster.com/8077K237/) | $1,000 | 8077K237 $173.09 'Delivers tomorrow' (read for G3); the Brennan fitting page didn't load | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
 | the T3 bed | MON1b | 8 mm C-mount lens for the layer camera on FT-1's 112 x 51 pl | ME Orders | [Machine Vision Direct: Computar M0814-MP2](https://machinevisiondirect.com/products/computar-m0814-mp2) | $164.00 | Sale $164.00 (regular $250.00); no stock shown | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
 | the feed piston (issue 422): a rising piston may replace the hopper | M3 | Moving hopper and blade: bent 304 sheet hopper (MK-08a/b, MK | ME Orders | McMaster / SendCutSend: (made) hopper + LJ Device QFF-130DHVZ-12290 + ties + cable | $80.00 | not read: waits on the feed-piston decision | not shown | FT-1, Mon Jan 11 | Thu Dec 17 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) |
@@ -548,14 +710,14 @@ them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
 | stock | part number | pieces | first needed | read today |
 |---|---|---|---|---|
-| 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | McMaster 8975K571 (6061-T6511 3-1/2 in. cube; read 2026-12-17, supply/ | MK-22b | S1 | 8975K571: $82.33 each; 'Delivers Friday' |
-| 6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 | McMaster 9056K51 (6061-T6511 round tube 4 in. OD x 1/4 in. wall, 1/2 f | MK-10a | S2 | 9056K51: $50.12 for 1/2 ft (McMaster's table; delivery not shown) |
-| 1-3/4 in. 6061 plate (44.45), 140 x 140 | McMaster 89155K974 (6061-T651 plate 1-3/4 x 6 x 6 in.; read 2026-12-17 | MK-10c | S2 | 89155K974: $75.04 (McMaster's table; its 6 x 12 in. size, 89155K194, $131.09, 'Delivers Friday') |
+| 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | 6061 bar 3-1/2 x 3-1/2 in. (PN not read) | MK-22b | S1 | not read (no part number chosen) |
+| 6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9) | 6061 round tube (PN not read) | MK-10a | S2 | not read (no part number chosen) |
+| 1-3/4 in. 6061 plate (44.45), 140 x 140 | 1-3/4 in. 6061-T651 plate (PN not read) | MK-10c | S2 | not read (no part number chosen) |
 | McMaster 8489K75 Macor rod, 5/16 in. x 6 in. (parts.csv H4) | McMaster 8489K75 | MK-03s | FT-0 | 8489K75 (Macor): $68.59 each; 'Delivers tomorrow' |
-| seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in.  | MK-06a | FT-0 | 89895K744: $11.88 for 1 ft (McMaster's table; delivery not shown) |
-| 6061 round bar 2 in. (50.8), 50 long each | McMaster 8974K71 (6061-T6511 rod 2 in., 1/2 ft; read 2026-12-17, suppl | MK-19b | FT-0 | 8974K71: $28.13 for 1/2 ft (McMaster's table; delivery not shown) |
-| 6061 round bar 2.5 in. (63.5), 50 long each | McMaster 8974K77 (6061-T6511 rod 2.5 in., 1/2 ft; read 2026-12-17, sup | MK-21a | FT-0 | 8974K77: $46.75 for 1/2 ft (McMaster's table; delivery not shown) |
-| 6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (McMaster has no 1-3/4 x  | McMaster 9008K51 (6061-T6511 bar 1-3/4 x 1-3/4 in., 1/2 ft; read 2026- | MK-15c | FT-1 | 9008K51: $31.68 for 1/2 ft (McMaster's table; delivery not shown) |
+| seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubi | MK-06a | FT-0 | 89895K623: length choice (1, 3 or 6 ft) before price and delivery show; not clicked |
+| 6061 round bar 2 in. (50.8), 50 long each | 6061 round bar 2 in. (PN not read) | MK-19b | FT-0 | not read (no part number chosen) |
+| 6061 round bar 2.5 in. (63.5), 50 long each | 6061 round bar 2.5 in. (PN not read) | MK-21a | FT-0 | not read (no part number chosen) |
+| 6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long | 6061 bar 1-3/4 x 2-3/4 in. (PN not read) | MK-15c | FT-1 | not read (no part number chosen) |
 
 ## 7. Gauges for the shop's checks
 
@@ -606,7 +768,7 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     over DevTools only, with no typing and no clicks.
   - Mouser's page showed a bot check ("Access to this page has been denied") and Digi-Key showed one once ("Just a
     moment..."). Neither was retried. MKS Ophir's page failed through the Pi ("Privacy error").
-- **Read again at 00:56-04:48 UTC on Dec 17 (5:56-9:48 pm Mountain on Dec 16)**
+- **Read again at 00:56-02:07 UTC on Dec 17 (5:56-7:07 pm Mountain on Dec 16)**
   ([`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv)): the critical-path pages that could be read
   without the Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
   "through the Pi where blocked" of Dec 16 was for that day's reads. The Digi-Key pages, which refuse a plain request
@@ -634,8 +796,8 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
       Worldwide 6-10 days". Counted as 6-10 working days, C3 is in hand about Dec 30 - Jan 7, not Dec 22-28. No step
       moves: the cabinet wiring (Jan 5) can go ahead without the board, and S2's interlocks need it on Jan 11. C3 is
       now read in full.
-  - **Not read again.** Each was tried once from the runner, with a plain request and then a browser, and none was
-    retried:
+  - **Not read again in that pass** (read through the Pi at 03:14-03:33 UTC instead; next bullet). Each was tried
+    once from the runner, with a plain request and then a browser, and none was retried:
     - OCO's laser page (L1): HTTP 429, then a "Vercel Security Checkpoint";
     - the eBay listings (L3, L4, L5b, G5): HTTP 403, then eBay's error page;
     - Global Industrial's bench (B1): HTTP 403, then an empty page;
@@ -645,6 +807,33 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
       note by the buy buttons, so check it before ordering. The browser got "Access Denied".
 
     Check each used one-off on Thursday before paying: any of them can sell at any time.
+- **Read again through the lab Pi at 03:14-03:33 UTC on Dec 17 (8:14-8:33 pm Mountain on Dec 16)**
+  ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)), at Sterling's request: the rows that blocked
+  the runner. As on Dec 16: headed Chrome on the runner, its traffic through a lab Pi on BYU's network (AS6510), and
+  each page loaded over DevTools, with no typing, clicks, sign-in, cart or forms. Each line replaces its earlier one.
+  - **Unchanged:**
+    - every first choice: OCO's M6860 laser (L1), the hurrySCAN 25 (L3), the LINOS lens (L4), the RTC4 PCIe (L5b),
+      the Alpha Omega analyzer (G5), Global Industrial's bench (B1, $769.00, "Ships within 1 Business Day") and Dell's
+      PC (C1, $980.00, "Get it free by Friday, Jan 8"), all at Dec 16's prices and dates;
+    - the fallbacks that loaded: OCO's M6861 and Laser Resale's YLR-500 (L1), the Houston YLR-200 on eBay (L1),
+      Thorlabs' FTH254-1064 (L4, "In Stock Overseas"), and Digi-Key's new LINOS (L4: last-time buy Dec 23, one due
+      Jan 13; no price in the page text this time).
+  - **What changed:**
+    - L3's hurrySCAN and the Houston YLR-200 no longer say "LAST ONE". Neither shows a quantity, so each is a single
+      unit, as before.
+    - Dell's page, with its scripts, has "Add to Cart" and no "Sold Out". The "Sold Out" in the pass before came from
+      the page's text without scripts.
+    - The third hurrySCAN (eBay 178238338055) now delivers Dec 18-21, and its 15% sale ends about Sun Dec 20.
+    - G5's third fallback, OCO's Teledyne 316RAI20-2, was read for the first time since Dec 12: $2,637.45, "1 in
+      stock", unchanged.
+  - **Not readable:**
+    - McMaster answered "403 - Forbidden: Access is denied" three times in a row at 03:25 UTC, so the reader stopped
+      there and didn't retry. The Dec 16 McMaster reads stand.
+    - eBay returned its error page ("Something went wrong on our end", HTTP 403) on about half the loads. Five
+      fallbacks never loaded, after two to four tries each and one plain page fetch: eBay 403846449609 (L3),
+      267580930595 (L4), 157071393653 and 358030746607 (L5b), and the Teledyne 3190, 267812014705 (G5). Their Dec 16
+      reads stand. Each matters only if its first choice sells.
+    - Global Industrial's first load returned HTTP 403; the second, 13 minutes later, loaded.
 - **Every read was checked by hand against the page text.** That check caught four false readings:
   - Thorlabs pages carry a hidden "3-4 weeks" transfer note on every item. LG1 and LSS10N say "Available Today".
   - AutomationDirect's breaker page lists backordered busbars. The breaker itself has "122 Available".
@@ -688,6 +877,6 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - Ordering to the shop's dates keeps parts from being what holds the build up.
 - **Rows read only in part (11):** B5, B7, C6, S1, B6, G3, H2, S17, S24, H2b, MON5. The part not read is priced at `parts.csv`'s
   estimate, marked "(est.)", and has no lead time, so these rows are due Dec 17.
-- **Rows not read at all (17):** B3, B4, L11, E8, S11, S25, E6, G10, G2, G6b, G7, G9, H3, M4, F1e, G2b, M3. Most have no part chosen yet (B3, B4 and
+- **Rows not read at all (16):** B3, B4, L11, E8, S11, S25, E6, G10, G2, G7, G9, H3, M4, F1e, G2b, M3. Most have no part chosen yet (B3, B4 and
   M4 are McMaster hardware or stock, which delivers in a day or two). G2 and G2b are calls to the gas supplier, F1e
   is a wire-EDM quote, and M3 waits on the feed-piston decision. Their prices are `parts.csv`'s estimates.

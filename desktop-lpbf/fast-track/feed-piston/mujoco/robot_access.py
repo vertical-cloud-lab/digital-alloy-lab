@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 """Can a robot refill FT-1's powder feed, or swap a dose chamber, through the box door? (issue 422)
 
-FT-1 has no robot features (fast-track README section 1), and its door, the box's lid, opens only 21 degrees under
-the gantry, camera and scan head (P['door_open_deg'], hinge along x at the back). This asks whether the lab's arm
+FT-1 has no robot features (fast-track README section 1), and its door, the box's lid, opens under the gantry,
+camera and scan head; this study opens it to 21 degrees (P['door_open_deg'], hinge along x at the back), 4 short of
+the 25 it swings free to (P['door_free_deg'], issue 493; not re-run at 25). This asks whether the lab's arm
 could still do the powder jobs through that opening, today's and the dose chamber's, and what the opening would
 have to be.
 
@@ -24,8 +25,8 @@ wrist rolls; every IK seed of robot_ops.Cell.seeds), keeps the collision-free po
 contacts with a 40 mm margin: the distance from the arm, gripper and held part to the machine), then walks a
 few ways out (back along the tool, up then out through the front opening, or straight out) and reports the
 tightest point of the best. Placements: the MiR250 at the
-bench's front edge, or an arm bolted to the bench in front of the box. Door states: as built (21 degrees) and the
-lid off.
+bench's front edge, or an arm bolted to the bench in front of the box. Door states: 21 degrees (labeled "as built")
+and the lid off.
 
     python ft1_meshes.py --cache /tmp/ft1_robot        # once, ~2 min
     MUJOCO_GL=egl python robot_access.py --cache /tmp/ft1_robot [--render]

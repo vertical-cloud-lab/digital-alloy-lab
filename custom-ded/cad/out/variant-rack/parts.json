@@ -1,0 +1,4217 @@
+{
+ "model": "CuDED-1 (provisional), custom-ded/cad/model.py --variant rack",
+ "units": "mm",
+ "frame": "origin at the frame's front-left floor corner; X right, Y back, Z up",
+ "states": {
+  "1": "frame",
+  "2": "motion",
+  "3": "bed and heater",
+  "4": "head (Z stage, bellows)",
+  "5": "feeders and hoses",
+  "6": "lower bay and laser rack",
+  "7": "enclosure panels and door"
+ },
+ "motion_groups": {
+  "static": "fixed",
+  "y": "translate (0, dy, 0), dy in [-150, 150] (Y carriage, X module)",
+  "xy": "translate (dx, dy, 0), dx, dy in [-150, 150] (table, heater stack, substrate, build)",
+  "z": "translate (0, 0, dz), dz in [0, 200] (head, clamp, arm, carriage, hoses inside the bellows)",
+  "bellows": "scale along Z between its lower flange (fixed) and the clamp plate (moves with z)",
+  "flexz": "re-shaped with z: use flex[] meshes at z = 0, 100, 200",
+  "flexy": "bellows covers on the Y screw (stretch with dy)",
+  "flexxy": "bellows covers on the X screw",
+  "door": "rotate about the hinge axis X = 100, Y = 33 (vertical), 0-100 degrees outward"
+ },
+ "home_pose": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 40.0,
+  "note": "z = 0 is the lowest head position (tip 12 mm over the substrate); the STLs are at z = 40 (tip 12 mm over the finished 40 mm wall). Translate group z by (z - 40)."
+ },
+ "transform_note": "every STL is in world mm at the home pose; transform is identity (row-major 4x4)",
+ "parts": [
+  {
+   "name": "Leveling feet (4)",
+   "file": "stl/leveling-feet-4.stl",
+   "subsystem": "frame",
+   "color": "#6e7378",
+   "state": 1,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 3.2,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1000.0,
+     850.0,
+     50.0
+    ]
+   ]
+  },
+  {
+   "name": "Frame posts (4)",
+   "file": "stl/frame-posts-4.stl",
+   "subsystem": "frame",
+   "color": "#6e7378",
+   "state": 1,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 19.518,
+   "grade": "M",
+   "source": "design M1 (40 x 40 x 3 steel tube)",
+   "note": "",
+   "bbox_mm": [
+    [
+     0.0,
+     0.0,
+     50.0
+    ],
+    [
+     1000.0,
+     850.0,
+     1450.0
+    ]
+   ]
+  },
+  {
+   "name": "Frame rails",
+   "file": "stl/frame-rails.stl",
+   "subsystem": "frame",
+   "color": "#6e7378",
+   "state": 1,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 50.329,
+   "grade": "M",
+   "source": "design M1",
+   "note": "",
+   "bbox_mm": [
+    [
+     0.0,
+     0.0,
+     50.0
+    ],
+    [
+     1000.0,
+     850.0,
+     1450.0
+    ]
+   ]
+  },
+  {
+   "name": "Chamber floor plate (10 mm steel)",
+   "file": "stl/chamber-floor-plate-10-mm-steel.stl",
+   "subsystem": "frame",
+   "color": "#6e7378",
+   "state": 1,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 66.009,
+   "grade": "M",
+   "source": "design M2",
+   "note": "",
+   "bbox_mm": [
+    [
+     0.0,
+     0.0,
+     690.0
+    ],
+    [
+     1000.0,
+     850.0,
+     700.0
+    ]
+   ]
+  },
+  {
+   "name": "Chamber roof plate (6 mm steel)",
+   "file": "stl/chamber-roof-plate-6-mm-steel.stl",
+   "subsystem": "frame",
+   "color": "#6e7378",
+   "state": 1,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 35.781,
+   "grade": "M",
+   "source": "design M2",
+   "note": "",
+   "bbox_mm": [
+    [
+     0.0,
+     0.0,
+     1300.0
+    ],
+    [
+     1000.0,
+     850.0,
+     1306.0
+    ]
+   ]
+  },
+  {
+   "name": "XY base plate",
+   "file": "stl/xy-base-plate.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 2,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 9.59,
+   "grade": "M",
+   "source": "design P5 (20 mm base plate); outline estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     380.0,
+     55.0,
+     700.0
+    ],
+    [
+     620.0,
+     795.0,
+     720.0
+    ]
+   ]
+  },
+  {
+   "name": "Y ballscrew module (300 mm stroke)",
+   "file": "stl/y-ballscrew-module-300-mm-stroke.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 2,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 12.0,
+   "grade": "D",
+   "source": "design P5 (710 x 120 x 80, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     440.0,
+     70.0,
+     720.0
+    ],
+    [
+     560.0,
+     780.0,
+     785.0
+    ]
+   ]
+  },
+  {
+   "name": "Y carriage plate",
+   "file": "stl/y-carriage-plate.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 2,
+   "motion_group": "y",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.166,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     410.0,
+     345.0,
+     785.0
+    ],
+    [
+     590.0,
+     505.0,
+     800.0
+    ]
+   ]
+  },
+  {
+   "name": "X ballscrew module (300 mm stroke)",
+   "file": "stl/x-ballscrew-module-300-mm-stroke.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 2,
+   "motion_group": "y",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 12.0,
+   "grade": "D",
+   "source": "design P5 (710 x 120 x 80, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     145.0,
+     365.0,
+     800.0
+    ],
+    [
+     855.0,
+     485.0,
+     865.0
+    ]
+   ]
+  },
+  {
+   "name": "X carriage / table top 250 x 250",
+   "file": "stl/x-carriage-table-top-250-x-250.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 2,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 2.516,
+   "grade": "D",
+   "source": "design P5 (corner notched for P18)",
+   "note": "",
+   "bbox_mm": [
+    [
+     375.0,
+     300.0,
+     865.0
+    ],
+    [
+     625.0,
+     550.0,
+     880.0
+    ]
+   ]
+  },
+  {
+   "name": "Y bellows covers",
+   "file": "stl/y-bellows-covers.stl",
+   "subsystem": "motion",
+   "color": "#333a40",
+   "state": 2,
+   "motion_group": "flexy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.3,
+   "grade": "D",
+   "source": "design P5 (bellows covers)",
+   "note": "",
+   "bbox_mm": [
+    [
+     450.0,
+     110.0,
+     785.0
+    ],
+    [
+     550.0,
+     740.0,
+     798.0
+    ]
+   ]
+  },
+  {
+   "name": "X bellows covers",
+   "file": "stl/x-bellows-covers.stl",
+   "subsystem": "motion",
+   "color": "#333a40",
+   "state": 2,
+   "motion_group": "flexxy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.3,
+   "grade": "D",
+   "source": "design P5 (bellows covers)",
+   "note": "",
+   "bbox_mm": [
+    [
+     185.0,
+     375.0,
+     865.0
+    ],
+    [
+     815.0,
+     475.0,
+     878.0
+    ]
+   ]
+  },
+  {
+   "name": "Calcium-silicate insulation board",
+   "file": "stl/calcium-silicate-insulation-board.stl",
+   "subsystem": "bed",
+   "color": "#e8e2cf",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.383,
+   "grade": "D",
+   "source": "design P6",
+   "note": "",
+   "bbox_mm": [
+    [
+     375.0,
+     300.0,
+     880.0
+    ],
+    [
+     625.0,
+     550.0,
+     905.0
+    ]
+   ]
+  },
+  {
+   "name": "Ceramic standoffs (4)",
+   "file": "stl/ceramic-standoffs-4.stl",
+   "subsystem": "bed",
+   "color": "#f4f1ea",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.048,
+   "grade": "D",
+   "source": "design P6",
+   "note": "",
+   "bbox_mm": [
+    [
+     402.0,
+     327.0,
+     880.0
+    ],
+    [
+     598.0,
+     523.0,
+     905.0
+    ]
+   ]
+  },
+  {
+   "name": "Heater plate 200 x 200 x 25 (steel)",
+   "file": "stl/heater-plate-200-x-200-x-25-steel.stl",
+   "subsystem": "bed",
+   "color": "#c0392b",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 6.879,
+   "grade": "M",
+   "source": "design P6",
+   "note": "",
+   "bbox_mm": [
+    [
+     400.0,
+     325.0,
+     905.0
+    ],
+    [
+     600.0,
+     525.0,
+     930.0
+    ]
+   ]
+  },
+  {
+   "name": "Cartridge heaters 6 x 250 W (12.7 x 150)",
+   "file": "stl/cartridge-heaters-6-x-250-w-12-7-x-150.stl",
+   "subsystem": "bed",
+   "color": "#7f8c8d",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.9,
+   "grade": "D",
+   "source": "design P6",
+   "note": "",
+   "bbox_mm": [
+    [
+     425.0,
+     343.6,
+     911.2
+    ],
+    [
+     575.0,
+     506.4,
+     923.8
+    ]
+   ]
+  },
+  {
+   "name": "Substrate 150 x 150 x 12",
+   "file": "stl/substrate-150-x-150-x-12.stl",
+   "subsystem": "bed",
+   "color": "#b87333",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 2.119,
+   "grade": "M",
+   "source": "design P6",
+   "note": "",
+   "bbox_mm": [
+    [
+     425.0,
+     350.0,
+     930.0
+    ],
+    [
+     575.0,
+     500.0,
+     942.0
+    ]
+   ]
+  },
+  {
+   "name": "Low toe clamps (4)",
+   "file": "stl/low-toe-clamps-4.stl",
+   "subsystem": "bed",
+   "color": "#555b60",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.312,
+   "grade": "D",
+   "source": "estimate (6 mm tall over the substrate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     401.0,
+     326.0,
+     930.0
+    ],
+    [
+     599.0,
+     524.0,
+     948.0
+    ]
+   ]
+  },
+  {
+   "name": "Type-K thermocouple",
+   "file": "stl/type-k-thermocouple.stl",
+   "subsystem": "bed",
+   "color": "#999999",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.02,
+   "grade": "D",
+   "source": "design P6",
+   "note": "",
+   "bbox_mm": [
+    [
+     540.0,
+     482.0,
+     908.0
+    ],
+    [
+     625.0,
+     488.0,
+     914.0
+    ]
+   ]
+  },
+  {
+   "name": "Power-meter head (water-cooled, 1-1.5 kW)",
+   "file": "stl/power-meter-head-water-cooled-1-1-5-kw.stl",
+   "subsystem": "bed",
+   "color": "#1f1f1f",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 2.0,
+   "grade": "D",
+   "source": "design P18 (\u00d8100 x 70, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     300.0,
+     225.0,
+     862.0
+    ],
+    [
+     400.0,
+     325.0,
+     932.0
+    ]
+   ]
+  },
+  {
+   "name": "Power-meter bracket",
+   "file": "stl/power-meter-bracket.stl",
+   "subsystem": "bed",
+   "color": "#5a6570",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.174,
+   "grade": "M",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     300.0,
+     225.0,
+     856.0
+    ],
+    [
+     440.0,
+     300.0,
+     880.0
+    ]
+   ]
+  },
+  {
+   "name": "Test wall 60 x 10 x 40 (the build)",
+   "file": "stl/test-wall-60-x-10-x-40-the-build.stl",
+   "subsystem": "build",
+   "color": "#b5651d",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.214,
+   "grade": "M",
+   "source": "task",
+   "note": "",
+   "bbox_mm": [
+    [
+     470.0,
+     420.0,
+     942.0
+    ],
+    [
+     530.0,
+     430.0,
+     982.0
+    ]
+   ]
+  },
+  {
+   "name": "Water-cooled 4-jet nozzle",
+   "file": "stl/water-cooled-4-jet-nozzle.stl",
+   "subsystem": "head",
+   "color": "#b87333",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 3.77,
+   "grade": "D",
+   "source": "design P3 (tip \u00d840 -> \u00d816 over 60 mm); inlet block 90 x 90 x 30 (estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     455.0,
+     380.0,
+     994.0
+    ],
+    [
+     545.0,
+     470.0,
+     1134.0
+    ]
+   ]
+  },
+  {
+   "name": "Protective window cartridge",
+   "file": "stl/protective-window-cartridge.stl",
+   "subsystem": "head",
+   "color": "#d4b25c",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.4,
+   "grade": "D",
+   "source": "design P3 (above the inlet block, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     455.0,
+     362.0,
+     1134.0
+    ],
+    [
+     545.0,
+     470.0,
+     1164.0
+    ]
+   ]
+  },
+  {
+   "name": "Focusing module (f 200-300)",
+   "file": "stl/focusing-module-f-200-300.stl",
+   "subsystem": "head",
+   "color": "#c8a04a",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.6,
+   "grade": "D",
+   "source": "design P3",
+   "note": "",
+   "bbox_mm": [
+    [
+     455.0,
+     380.0,
+     1164.0
+    ],
+    [
+     545.0,
+     470.0,
+     1294.0
+    ]
+   ]
+  },
+  {
+   "name": "Collimator (f 100)",
+   "file": "stl/collimator-f-100.stl",
+   "subsystem": "head",
+   "color": "#b8923c",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.0,
+   "grade": "D",
+   "source": "design P3",
+   "note": "",
+   "bbox_mm": [
+    [
+     455.0,
+     380.0,
+     1294.0
+    ],
+    [
+     545.0,
+     470.0,
+     1374.0
+    ]
+   ]
+  },
+  {
+   "name": "QBH receiver",
+   "file": "stl/qbh-receiver.stl",
+   "subsystem": "head",
+   "color": "#8c6d2c",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.4,
+   "grade": "D",
+   "source": "design P3",
+   "note": "",
+   "bbox_mm": [
+    [
+     468.0,
+     393.0,
+     1374.0
+    ],
+    [
+     532.0,
+     457.0,
+     1414.0
+    ]
+   ]
+  },
+  {
+   "name": "QBH connector on the fiber",
+   "file": "stl/qbh-connector-on-the-fiber.stl",
+   "subsystem": "head",
+   "color": "#444444",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.5,
+   "grade": "D",
+   "source": "design P2 (\u00d832 x 110, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     484.0,
+     409.0,
+     1414.0
+    ],
+    [
+     516.0,
+     441.0,
+     1524.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder inlet barbs (4)",
+   "file": "stl/powder-inlet-barbs-4.stl",
+   "subsystem": "head",
+   "color": "#9a9a9a",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "design P3",
+   "note": "",
+   "bbox_mm": [
+    [
+     433.0,
+     358.0,
+     1115.0
+    ],
+    [
+     567.0,
+     492.0,
+     1123.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder distributor ring",
+   "file": "stl/powder-distributor-ring.stl",
+   "subsystem": "feed",
+   "color": "#4aa36a",
+   "state": 5,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.15,
+   "grade": "D",
+   "source": "estimate (annular distributor)",
+   "note": "",
+   "bbox_mm": [
+    [
+     413.0,
+     338.0,
+     1157.3
+    ],
+    [
+     587.0,
+     512.0,
+     1170.7
+    ]
+   ]
+  },
+  {
+   "name": "Powder hoses, ring to jets (4)",
+   "file": "stl/powder-hoses-ring-to-jets-4.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     417.1,
+     342.0,
+     1116.0
+    ],
+    [
+     582.9,
+     508.0,
+     1157.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder hose, plate gland to ring",
+   "file": "stl/powder-hose-plate-gland-to-ring.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.03,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     580.1,
+     420.0,
+     1176.0
+    ],
+    [
+     589.9,
+     430.0,
+     1366.0
+    ]
+   ]
+  },
+  {
+   "name": "Bellows top flange / head clamp plate",
+   "file": "stl/bellows-top-flange-head-clamp-plate.stl",
+   "subsystem": "head",
+   "color": "#9aa3ab",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.816,
+   "grade": "M",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     345.0,
+     270.0,
+     1336.0
+    ],
+    [
+     655.0,
+     580.0,
+     1346.0
+    ]
+   ]
+  },
+  {
+   "name": "Plate gland (powder)",
+   "file": "stl/plate-gland-powder.stl",
+   "subsystem": "feed",
+   "color": "#777777",
+   "state": 5,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     576.0,
+     416.0,
+     1346.0
+    ],
+    [
+     594.0,
+     434.0,
+     1366.0
+    ]
+   ]
+  },
+  {
+   "name": "Plate gland elbow (powder)",
+   "file": "stl/plate-gland-elbow-powder.stl",
+   "subsystem": "feed",
+   "color": "#777777",
+   "state": 5,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     578.0,
+     418.0,
+     1366.0
+    ],
+    [
+     615.0,
+     432.0,
+     1382.0
+    ]
+   ]
+  },
+  {
+   "name": "Head clamp block",
+   "file": "stl/head-clamp-block.stl",
+   "subsystem": "head",
+   "color": "#5a6570",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.426,
+   "grade": "M",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     435.0,
+     360.0,
+     1346.0
+    ],
+    [
+     565.0,
+     490.0,
+     1406.0
+    ]
+   ]
+  },
+  {
+   "name": "Z arm (25 mm aluminum)",
+   "file": "stl/z-arm-25-mm-aluminum.stl",
+   "subsystem": "head",
+   "color": "#5a6570",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.417,
+   "grade": "M",
+   "source": "design M3",
+   "note": "",
+   "bbox_mm": [
+    [
+     450.0,
+     490.0,
+     1376.0
+    ],
+    [
+     550.0,
+     700.0,
+     1401.0
+    ]
+   ]
+  },
+  {
+   "name": "Z carriage plate",
+   "file": "stl/z-carriage-plate.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 4,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.729,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     440.0,
+     700.0,
+     1366.0
+    ],
+    [
+     560.0,
+     715.0,
+     1516.0
+    ]
+   ]
+  },
+  {
+   "name": "Z ballscrew module (200 mm stroke)",
+   "file": "stl/z-ballscrew-module-200-mm-stroke.stl",
+   "subsystem": "motion",
+   "color": "#2f6db5",
+   "state": 4,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 6.0,
+   "grade": "D",
+   "source": "design P4 (120 x 90 x 480, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     440.0,
+     715.0,
+     1306.0
+    ],
+    [
+     560.0,
+     790.0,
+     1786.0
+    ]
+   ]
+  },
+  {
+   "name": "Z column plate (10 mm steel)",
+   "file": "stl/z-column-plate-10-mm-steel.stl",
+   "subsystem": "head",
+   "color": "#6e7378",
+   "state": 4,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 7.85,
+   "grade": "M",
+   "source": "design M3 (200 W x 500 H)",
+   "note": "",
+   "bbox_mm": [
+    [
+     400.0,
+     790.0,
+     1306.0
+    ],
+    [
+     600.0,
+     800.0,
+     1806.0
+    ]
+   ]
+  },
+  {
+   "name": "Z column gussets (2)",
+   "file": "stl/z-column-gussets-2.stl",
+   "subsystem": "head",
+   "color": "#6e7378",
+   "state": 4,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.766,
+   "grade": "M",
+   "source": "design M3 (gusseted)",
+   "note": "",
+   "bbox_mm": [
+    [
+     400.0,
+     715.0,
+     1306.0
+    ],
+    [
+     600.0,
+     790.0,
+     1456.0
+    ]
+   ]
+  },
+  {
+   "name": "Bellows seat collar (sunk 80 mm)",
+   "file": "stl/bellows-seat-collar-sunk-80-mm.stl",
+   "subsystem": "head",
+   "color": "#9aa3ab",
+   "state": 4,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 4.611,
+   "grade": "M",
+   "source": "this model (CHANGES 1)",
+   "note": "",
+   "bbox_mm": [
+    [
+     337.0,
+     262.0,
+     1216.0
+    ],
+    [
+     663.0,
+     588.0,
+     1306.0
+    ]
+   ]
+  },
+  {
+   "name": "Bellows lower flange",
+   "file": "stl/bellows-lower-flange.stl",
+   "subsystem": "head",
+   "color": "#9aa3ab",
+   "state": 4,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.091,
+   "grade": "D",
+   "source": "design P8",
+   "note": "",
+   "bbox_mm": [
+    [
+     342.0,
+     267.0,
+     1226.0
+    ],
+    [
+     658.0,
+     583.0,
+     1236.0
+    ]
+   ]
+  },
+  {
+   "name": "Fabric bellows (ID 220 / OD 300)",
+   "file": "stl/fabric-bellows-id-220-od-300.stl",
+   "subsystem": "head",
+   "color": "#3b3b3b",
+   "state": 4,
+   "motion_group": "bellows",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.0,
+   "grade": "D",
+   "source": "design P8",
+   "note": "length 100 mm",
+   "bbox_mm": [
+    [
+     350.0,
+     275.0,
+     1236.0
+    ],
+    [
+     650.0,
+     575.0,
+     1336.0
+    ]
+   ]
+  },
+  {
+   "name": "Feeder shelf (side bracket)",
+   "file": "stl/feeder-shelf-side-bracket.stl",
+   "subsystem": "feed",
+   "color": "#6e7378",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 31.023,
+   "grade": "M",
+   "source": "this model (CHANGES 3)",
+   "note": "",
+   "bbox_mm": [
+    [
+     1000.0,
+     10.0,
+     750.0
+    ],
+    [
+     1320.0,
+     840.0,
+     1300.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 1 (disc, Ar carrier)",
+   "file": "stl/powder-feeder-1-disc-ar-carrier.stl",
+   "subsystem": "feed",
+   "color": "#3f9e5a",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 20.0,
+   "grade": "D",
+   "source": "design P7 (300 x 400 x 550, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     1010.0,
+     15.0,
+     1300.0
+    ],
+    [
+     1310.0,
+     415.0,
+     1850.0
+    ]
+   ]
+  },
+  {
+   "name": "Feeder 1 outlet hose",
+   "file": "stl/feeder-1-outlet-hose.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     941.0,
+     211.0,
+     1376.1
+    ],
+    [
+     1010.0,
+     380.0,
+     1383.9
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 2 (disc, Ar carrier)",
+   "file": "stl/powder-feeder-2-disc-ar-carrier.stl",
+   "subsystem": "feed",
+   "color": "#3f9e5a",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 20.0,
+   "grade": "D",
+   "source": "design P7 (300 x 400 x 550, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     1010.0,
+     435.0,
+     1300.0
+    ],
+    [
+     1310.0,
+     835.0,
+     1850.0
+    ]
+   ]
+  },
+  {
+   "name": "Feeder 2 outlet hose",
+   "file": "stl/feeder-2-outlet-hose.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     941.0,
+     470.0,
+     1376.1
+    ],
+    [
+     1010.0,
+     639.0,
+     1383.9
+    ]
+   ]
+  },
+  {
+   "name": "Y mixer",
+   "file": "stl/y-mixer.stl",
+   "subsystem": "feed",
+   "color": "#2e7d4f",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.2,
+   "grade": "D",
+   "source": "design P7 (Y mixer)",
+   "note": "",
+   "bbox_mm": [
+    [
+     925.0,
+     380.0,
+     1365.0
+    ],
+    [
+     965.0,
+     470.0,
+     1395.0
+    ]
+   ]
+  },
+  {
+   "name": "Main powder hose (mixer to head)",
+   "file": "stl/main-powder-hose-mixer-to-head.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "flexz",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.15,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     615.0,
+     420.0,
+     1369.1
+    ],
+    [
+     925.0,
+     430.0,
+     1384.9
+    ]
+   ]
+  },
+  {
+   "name": "Drip tray",
+   "file": "stl/drip-tray.stl",
+   "subsystem": "lower",
+   "color": "#9aa0a6",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 4.0,
+   "grade": "M",
+   "source": "design P14 (smaller than 24 x 36 in. to fit); 1.2 mm SS, mass estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     345.0,
+     400.0,
+     90.0
+    ],
+    [
+     958.0,
+     808.0,
+     100.0
+    ]
+   ]
+  },
+  {
+   "name": "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
+   "file": "stl/cooling-skid-hx-pump-5-gal-reservoir-filter-flow-switches.stl",
+   "subsystem": "lower",
+   "color": "#4f7fa6",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 35.0,
+   "grade": "D",
+   "source": "design P14 (600 x 400 x 450)",
+   "note": "",
+   "bbox_mm": [
+    [
+     355.0,
+     405.0,
+     100.0
+    ],
+    [
+     955.0,
+     805.0,
+     550.0
+    ]
+   ]
+  },
+  {
+   "name": "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)",
+   "file": "stl/brazed-plate-heat-exchanger-duda-b3-12a-60-plates.stl",
+   "subsystem": "lower",
+   "color": "#b0b7bd",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 4.0,
+   "grade": "B",
+   "source": "design P20: Duda table 199 x 85 (40-plate 107 thick); 60-plate ~150 thick (estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     370.0,
+     420.0,
+     330.0
+    ],
+    [
+     455.0,
+     570.0,
+     529.0
+    ]
+   ]
+  },
+  {
+   "name": "HEPA exhaust housing",
+   "file": "stl/hepa-exhaust-housing.stl",
+   "subsystem": "lower",
+   "color": "#e0e0e0",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 6.0,
+   "grade": "D",
+   "source": "design P15 (250 x 250 x 350)",
+   "note": "",
+   "bbox_mm": [
+    [
+     705.0,
+     60.0,
+     100.0
+    ],
+    [
+     955.0,
+     310.0,
+     450.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel (outside right side)",
+   "file": "stl/gas-panel-outside-right-side.stl",
+   "subsystem": "lower",
+   "color": "#3d7ea6",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 5.0,
+   "grade": "D",
+   "source": "design P13 (400 x 120 x 400)",
+   "note": "",
+   "bbox_mm": [
+    [
+     1000.0,
+     300.0,
+     300.0
+    ],
+    [
+     1120.0,
+     700.0,
+     700.0
+    ]
+   ]
+  },
+  {
+   "name": "O2 analyzer (outside right side)",
+   "file": "stl/o2-analyzer-outside-right-side.stl",
+   "subsystem": "lower",
+   "color": "#2b5f75",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 2.0,
+   "grade": "D",
+   "source": "design P16",
+   "note": "",
+   "bbox_mm": [
+    [
+     1000.0,
+     60.0,
+     1100.0
+    ],
+    [
+     1100.0,
+     260.0,
+     1250.0
+    ]
+   ]
+  },
+  {
+   "name": "Exhaust elbow at the port",
+   "file": "stl/exhaust-elbow-at-the-port.stl",
+   "subsystem": "lower",
+   "color": "#777777",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.1,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     928.0,
+     586.5,
+     1233.0
+    ],
+    [
+     957.5,
+     613.5,
+     1263.5
+    ]
+   ]
+  },
+  {
+   "name": "Chamber left wall (3 mm)",
+   "file": "stl/chamber-left-wall-3-mm.stl",
+   "subsystem": "encl",
+   "color": "#c9ced3",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 10.682,
+   "grade": "M",
+   "source": "design M2",
+   "note": "",
+   "bbox_mm": [
+    [
+     72.0,
+     47.0,
+     700.0
+    ],
+    [
+     75.0,
+     803.0,
+     1300.0
+    ]
+   ]
+  },
+  {
+   "name": "Chamber right wall (3 mm)",
+   "file": "stl/chamber-right-wall-3-mm.stl",
+   "subsystem": "encl",
+   "color": "#c9ced3",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 10.661,
+   "grade": "M",
+   "source": "design M2",
+   "note": "",
+   "bbox_mm": [
+    [
+     925.0,
+     47.0,
+     700.0
+    ],
+    [
+     928.0,
+     803.0,
+     1300.0
+    ]
+   ]
+  },
+  {
+   "name": "Chamber back wall (3 mm)",
+   "file": "stl/chamber-back-wall-3-mm.stl",
+   "subsystem": "encl",
+   "color": "#c9ced3",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 12.009,
+   "grade": "M",
+   "source": "design M2",
+   "note": "",
+   "bbox_mm": [
+    [
+     75.0,
+     800.0,
+     700.0
+    ],
+    [
+     925.0,
+     803.0,
+     1300.0
+    ]
+   ]
+  },
+  {
+   "name": "Chamber front plate with door opening",
+   "file": "stl/chamber-front-plate-with-door-opening.stl",
+   "subsystem": "encl",
+   "color": "#c9ced3",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 3.179,
+   "grade": "M",
+   "source": "design (opening 750 x 500)",
+   "note": "",
+   "bbox_mm": [
+    [
+     75.0,
+     47.0,
+     700.0
+    ],
+    [
+     925.0,
+     50.0,
+     1300.0
+    ]
+   ]
+  },
+  {
+   "name": "Front door (3 mm skin, 25 x 25 frame)",
+   "file": "stl/front-door-3-mm-skin-25-x-25-frame.stl",
+   "subsystem": "encl",
+   "color": "#aab3bb",
+   "state": 7,
+   "motion_group": "door",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 19.97,
+   "grade": "M",
+   "source": "design M2",
+   "note": "",
+   "bbox_mm": [
+    [
+     100.0,
+     19.0,
+     725.0
+    ],
+    [
+     900.0,
+     46.5,
+     1275.0
+    ]
+   ]
+  },
+  {
+   "name": "Laser-safety window frame",
+   "file": "stl/laser-safety-window-frame.stl",
+   "subsystem": "encl",
+   "color": "#555555",
+   "state": 7,
+   "motion_group": "door",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.356,
+   "grade": "D",
+   "source": "design P9",
+   "note": "",
+   "bbox_mm": [
+    [
+     330.0,
+     11.0,
+     1010.0
+    ],
+    [
+     670.0,
+     19.0,
+     1250.0
+    ]
+   ]
+  },
+  {
+   "name": "Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)",
+   "file": "stl/laser-safety-window-300-x-200-x-6-1070-nm-od-7.stl",
+   "subsystem": "encl",
+   "color": "#2e8b57",
+   "state": 7,
+   "motion_group": "door",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.432,
+   "grade": "D",
+   "source": "design P9",
+   "note": "",
+   "bbox_mm": [
+    [
+     350.0,
+     20.0,
+     1030.0
+    ],
+    [
+     650.0,
+     26.0,
+     1230.0
+    ]
+   ]
+  },
+  {
+   "name": "Glove ports 8 in. (2)",
+   "file": "stl/glove-ports-8-in-2.stl",
+   "subsystem": "encl",
+   "color": "#333333",
+   "state": 7,
+   "motion_group": "door",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 2.0,
+   "grade": "D",
+   "source": "design P10 (flange \u00d8260 x 40)",
+   "note": "",
+   "bbox_mm": [
+    [
+     160.0,
+     -21.0,
+     748.0
+    ],
+    [
+     840.0,
+     47.0,
+     1008.0
+    ]
+   ]
+  },
+  {
+   "name": "Door hinges (2)",
+   "file": "stl/door-hinges-2.stl",
+   "subsystem": "encl",
+   "color": "#444444",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.6,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     88.0,
+     15.0,
+     785.0
+    ],
+    [
+     100.0,
+     47.0,
+     1215.0
+    ]
+   ]
+  },
+  {
+   "name": "Door interlock switches (2, Omron D4NS class)",
+   "file": "stl/door-interlock-switches-2-omron-d4ns-class.stl",
+   "subsystem": "encl",
+   "color": "#f1c40f",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.2,
+   "grade": "B",
+   "source": "omron (30 x 30 x 95 class), position estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     905.0,
+     17.0,
+     805.0
+    ],
+    [
+     935.0,
+     47.0,
+     1195.0
+    ]
+   ]
+  },
+  {
+   "name": "LED light bar",
+   "file": "stl/led-light-bar.stl",
+   "subsystem": "encl",
+   "color": "#fff6c8",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.4,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     200.0,
+     60.0,
+     1275.0
+    ],
+    [
+     800.0,
+     80.0,
+     1290.0
+    ]
+   ]
+  },
+  {
+   "name": "Ar diffuser plenums (2)",
+   "file": "stl/ar-diffuser-plenums-2.stl",
+   "subsystem": "encl",
+   "color": "#8fa3b0",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 12.96,
+   "grade": "M",
+   "source": "design M6 (split, CHANGES 2)",
+   "note": "",
+   "bbox_mm": [
+    [
+     100.0,
+     770.0,
+     710.0
+    ],
+    [
+     900.0,
+     800.0,
+     810.0
+    ]
+   ]
+  },
+  {
+   "name": "Exhaust port 1 in. (right wall, high)",
+   "file": "stl/exhaust-port-1-in-right-wall-high.stl",
+   "subsystem": "encl",
+   "color": "#777777",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.2,
+   "grade": "D",
+   "source": "custom-ded/design/parts-for-cad.md v1 (design worker, 2026-12-16)",
+   "note": "",
+   "bbox_mm": [
+    [
+     890.0,
+     583.0,
+     1233.0
+    ],
+    [
+     928.0,
+     617.0,
+     1267.0
+    ]
+   ]
+  },
+  {
+   "name": "O2 sample port",
+   "file": "stl/o2-sample-port.stl",
+   "subsystem": "encl",
+   "color": "#777777",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "design P16",
+   "note": "",
+   "bbox_mm": [
+    [
+     294.0,
+     775.0,
+     994.0
+    ],
+    [
+     306.0,
+     800.0,
+     1006.0
+    ]
+   ]
+  },
+  {
+   "name": "Hood over Z tower and fiber loop (1.5 mm)",
+   "file": "stl/hood-over-z-tower-and-fiber-loop-1-5-mm.stl",
+   "subsystem": "encl",
+   "color": "#c9ced3",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 24.429,
+   "grade": "M",
+   "source": "design M4 (this model sizes it)",
+   "note": "top Z 2142",
+   "bbox_mm": [
+    [
+     40.0,
+     200.0,
+     1306.0
+    ],
+    [
+     700.0,
+     810.0,
+     1992.3
+    ]
+   ]
+  },
+  {
+   "name": "Exhaust hose 3/4 in. to HEPA",
+   "file": "stl/exhaust-hose-3-4-in-to-hepa.stl",
+   "subsystem": "lower",
+   "color": "#8f8f8f",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.5,
+   "grade": "D",
+   "source": "design P15 says 1 in.; OD 27 is the most the 32 mm gap takes",
+   "note": "",
+   "bbox_mm": [
+    [
+     930.8,
+     216.5,
+     440.0
+    ],
+    [
+     957.2,
+     613.5,
+     1235.0
+    ]
+   ]
+  },
+  {
+   "name": "19-inch rack cabinet 600 W x 1000 D x 24U (estimate)",
+   "file": "stl/19-inch-rack-cabinet-600-w-x-1000-d-x-24u-estimate.stl",
+   "subsystem": "rack",
+   "color": "#2f3439",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 70.0,
+   "grade": "D",
+   "source": "estimate (600 x 1000 floor cabinet, 24U = 1,067 mm of rails)",
+   "note": "",
+   "bbox_mm": [
+    [
+     -1140.0,
+     125.0,
+     0.0
+    ],
+    [
+     -140.0,
+     725.0,
+     1200.0
+    ]
+   ]
+  },
+  {
+   "name": "Rack shelves (3)",
+   "file": "stl/rack-shelves-3.stl",
+   "subsystem": "rack",
+   "color": "#555c63",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 9.0,
+   "grade": "D",
+   "source": "estimate (1.5 mm steel fixed shelves)",
+   "note": "",
+   "bbox_mm": [
+    [
+     -1100.0,
+     145.0,
+     100.0
+    ],
+    [
+     -180.0,
+     705.0,
+     620.0
+    ]
+   ]
+  },
+  {
+   "name": "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)",
+   "file": "stl/fiber-laser-1-kw-raycus-rfl-c1000-single-module-box.stl",
+   "subsystem": "laser",
+   "color": "#7a4fa3",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 55.0,
+   "grade": "B",
+   "source": "https://en.raycuslaser.com/products/3000w-single-module-cw-fiber-laser.html (single-module family 485 x 727 x 172 with handle, under 55 kg; via design P1 v2)",
+   "note": "4U; front panel (fiber exit) toward the machine",
+   "bbox_mm": [
+    [
+     -891.0,
+     182.5,
+     620.0
+    ],
+    [
+     -164.0,
+     667.5,
+     792.0
+    ]
+   ]
+  },
+  {
+   "name": "Controls (rack-mount, 8U: PC, Mesa cards, drives, PSU, PIDs)",
+   "file": "stl/controls-rack-mount-8u-pc-mesa-cards-drives-psu-pids.stl",
+   "subsystem": "lower",
+   "color": "#c4c9ce",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 25.0,
+   "grade": "D",
+   "source": "design P12 contents in 8U (estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     -1080.0,
+     184.0,
+     812.0
+    ],
+    [
+     -480.0,
+     666.0,
+     1167.6
+    ]
+   ]
+  },
+  {
+   "name": "Buck-boost transformer 208 -> 230 V, 1.5 kVA",
+   "file": "stl/buck-boost-transformer-208-230-v-1-5-kva.stl",
+   "subsystem": "lower",
+   "color": "#4d4d4d",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 15.0,
+   "grade": "D",
+   "source": "design P19 (200 x 150 x 250)",
+   "note": "",
+   "bbox_mm": [
+    [
+     -840.0,
+     350.0,
+     104.0
+    ],
+    [
+     -640.0,
+     500.0,
+     354.0
+    ]
+   ]
+  },
+  {
+   "name": "Spare fiber coil (\u00d8400, flat on a rack shelf)",
+   "file": "stl/spare-fiber-coil-400-flat-on-a-rack-shelf.stl",
+   "subsystem": "laser",
+   "color": "#f2c230",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.0,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     -1024.0,
+     211.0,
+     380.7
+    ],
+    [
+     -596.0,
+     639.0,
+     407.3
+    ]
+   ]
+  },
+  {
+   "name": "Process fiber (armored, laser to QBH)",
+   "file": "stl/process-fiber-armored-laser-to-qbh.stl",
+   "subsystem": "laser",
+   "color": "#f2c230",
+   "state": 6,
+   "motion_group": "flexz",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.0,
+   "grade": "D",
+   "source": "design P1 (10 m armored, \u00d812)",
+   "note": "",
+   "bbox_mm": [
+    [
+     -164.0,
+     419.1,
+     694.2
+    ],
+    [
+     506.0,
+     568.0,
+     1892.3
+    ]
+   ]
+  },
+  {
+   "name": "Lower-bay side and back skins",
+   "file": "stl/lower-bay-side-and-back-skins.stl",
+   "subsystem": "encl",
+   "color": "#b8bec4",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 16.221,
+   "grade": "M",
+   "source": "estimate (1.5 mm)",
+   "note": "",
+   "bbox_mm": [
+    [
+     0.0,
+     40.0,
+     90.0
+    ],
+    [
+     1000.0,
+     850.0,
+     650.0
+    ]
+   ]
+  },
+  {
+   "name": "Lower-bay front doors (2)",
+   "file": "stl/lower-bay-front-doors-2.stl",
+   "subsystem": "encl",
+   "color": "#a7aeb5",
+   "state": 7,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 5.971,
+   "grade": "M",
+   "source": "estimate (1.5 mm)",
+   "note": "",
+   "bbox_mm": [
+    [
+     42.0,
+     0.0,
+     92.0
+    ],
+    [
+     958.0,
+     1.5,
+     648.0
+    ]
+   ]
+  }
+ ],
+ "flex": [
+  {
+   "name": "fiber",
+   "z_mm": 0.0,
+   "file": "stl/flex-fiber-z000.stl"
+  },
+  {
+   "name": "main-powder-hose",
+   "z_mm": 0.0,
+   "file": "stl/flex-main-powder-hose-z000.stl"
+  },
+  {
+   "name": "fiber",
+   "z_mm": 100.0,
+   "file": "stl/flex-fiber-z100.stl"
+  },
+  {
+   "name": "main-powder-hose",
+   "z_mm": 100.0,
+   "file": "stl/flex-main-powder-hose-z100.stl"
+  },
+  {
+   "name": "fiber",
+   "z_mm": 200.0,
+   "file": "stl/flex-fiber-z200.stl"
+  },
+  {
+   "name": "main-powder-hose",
+   "z_mm": 200.0,
+   "file": "stl/flex-main-powder-hose-z200.stl"
+  }
+ ],
+ "variant": "rack: laser, controls, transformer and spare fiber in a 19-inch rack at X -1140..-140; lower bay 150 mm shorter, so everything above it is 150 mm lower than in the baseline"
+}

@@ -979,13 +979,19 @@ def purge_table(gas):
     """Flow purge (box) and pump-purge (cube) from the measured gas volumes (estimates as marked)."""
     rows = []
     air = 209_000
+    # #493: through G9's diffuser low on one wall, with the nozzle off and the door-top vent open, the purge CFD (R3.3 on
+    # CAD v2, analysis/out/cfd/results.md; isothermal, leak-free) beats perfect mixing: 3.1 / ~4.9 min to 1000 / 100 ppm
+    # against 6.4 / 9.1 min well mixed. Expected = that ratio x this volume's perfect mixing; perfect mixing is the slow
+    # end. It replaces the 2-5x perfect mixing that came before the CFD.
+    cfd = {1000: 3.1 / 6.4, 100: 4.9 / 9.1}
     for st in ("FT-0", "FT-1"):
         V_ = gas[st]["gas_L"]
         for tgt in (1000, 100):
             n = math.log(air / tgt)
             ideal = n * V_ / 20.0
-            rows.append(dict(state=st, method="flow purge at 20 L/min", target_ppm=tgt, minutes=f"{ideal:.1f} ideal, "
-                             f"{2 * ideal:.0f}-{5 * ideal:.0f} expected", argon_L=f"{2 * n * V_:.0f}-{5 * n * V_:.0f}"))
+            rows.append(dict(state=st, method="flow purge at 20 L/min", target_ppm=tgt,
+                             minutes=f"{cfd[tgt] * ideal:.1f} expected (purge CFD), {ideal:.1f} well mixed",
+                             argon_L=f"{20 * cfd[tgt] * ideal:.0f}-{n * V_:.0f}"))
     V_ = gas["FT-1V"]["gas_L"]
     S = 1.0            # L/s effective pump speed through the KF-25 hose (estimate: McMaster 4396K21 class)
     for pb_mbar in (1.0, 5.0):
@@ -1403,6 +1409,8 @@ def write_md(res):
     md += ["## 5. Fit", "", md_table([dict(check=k, value=v) for k, v in res["fit"].items()])]
     md += ["## 6. Gas volume from the model, and purging", "", md_table([dict(state=k, **v) for k, v in res["gas"].items()]),
            md_table(res["purge"]),
+           "The flow purge's expected time is the purge CFD's (R3.3, through G9's low diffuser with the nozzle off; model) "
+           "scaled to each volume, and well mixed is the slow end (issue 493). "
            "Pump speed (1 L/s effective) and base pressures are estimates; the floor is set by leaks, outgassing and the "
            "argon's own O2, which the analyzer measures.", ""]
     md += ["## 7. Enclosure air temperature (same load as `fast_track.py`)", "", md_table(res["heat"])]

@@ -537,7 +537,7 @@ steps:
   id: S1-030
 - kind: place
   section: frame
-  title: 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into…'
+  title: 'Front-post foot plate (B2): 5/8 in. 6061-T651, 150 x 130, on the bench [1/2]'
   units:
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [1/2]'
   device: 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [1]'
@@ -549,16 +549,17 @@ steps:
   - Gantry uprights [3/4]
   - T-slot base and support rails [1/10]
   module: null
-  what: our 3/8 in. 6061 L foot (E4)
-  why: holds a front post to the bench (wood screws) and to the base rail (M6 into a T-nut)
-  source: 80/20 product pages and the E4 row of parts.csv
-  url: https://8020.net/30-4302.html
-  pid: E4
+  what: our 5/8 in. 6061-T651 foot plate, 150 x 130 (B2)
+  why: 'carries a front post (#409): four M8 bolts through it and the bench top (S1-181), an M12 flat head up into the post''s end tap and two
+    brackets on the post''s sides. Drill the top through its four holes on site, 9 mm. It stops short of the base rail. v4''s render shows round
+    3''s 3/8 in. L foot on #10 wood screws here'
+  source: parts.csv B2; cad/vendor/enclosure-frame/ef_fixture.py front_foot_plates
+  pid: B2
   stage: S1
   id: S1-031
 - kind: fasten
   section: frame
-  title: '2 x M6 button head (ISO 7380): Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into…'
+  title: '2 x M6 button head (ISO 7380): Front-post brackets (B2), 80/20 30-4302, to the foot plate [1/2]'
   units:
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [2/10]'
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [4/10]'
@@ -569,33 +570,34 @@ steps:
     count: 2
     tool: 4 mm hex key
     torque: 'snug (no torque given: estimate)'
-    source: ISO 7380
+    source: ISO 7380; parts.csv B2 (M6 x 16)
   prereq:
   - S1-031
   support:
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [1/2]'
   what: screw
-  why: fastens the parts it passes through
+  why: one through each of the post's two 30-4302 brackets (B2) into the plate's M6 tap; each bracket's other screw goes into a T-nut in the post
+    (S1-181)
   stage: S1
   id: S1-032
 - kind: tnut
   section: frame
-  title: 2 T-nuts into the slot
+  title: 2 T-nuts into the post's side slots (B2's brackets)
   units:
   - Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) [46/52]
   - Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) [48/52]
   device: Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13129
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
-    source: https://8020.net/13117.html
+    source: parts.csv B2 and E4 (13129 in the 45 posts)
   prereq: []
   support: []
   what: 80/20 drop-in T-nut
-  why: the bracket's screws thread into it
+  why: one in each side slot of the front post, at the brackets' height; each bracket's second M6 threads into it
   stage: S1
   id: S1-033
 - kind: place
@@ -619,7 +621,7 @@ steps:
   id: S1-034
 - kind: fasten
   section: frame
-  title: '1 x M12 flat head (ISO 10642): Bench top'
+  title: '1 x M12 flat head (ISO 10642): Front-post foot plate (B2) into the post''s end tap [1/2]'
   units:
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [1/10]'
   device: 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws'
@@ -629,7 +631,7 @@ steps:
     count: 1
     tool: 8 mm hex key
     torque: 'snug (no torque given: estimate)'
-    source: ISO 10642
+    source: ISO 10642; parts.csv B2 (M12 x 35)
   prereq:
   - S1-031
   - S1-034
@@ -638,7 +640,8 @@ steps:
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [1/2]'
   - Gantry uprights [3/4]
   what: screw
-  why: fastens the parts it passes through
+  why: up through the plate's countersink into the post's end tap, pulling the post down onto the plate. Its head sits under the plate, against
+    the bench top, so drive it while the plate is loose (S1-181 bolts it down)
   stage: S1
   id: S1-035
 - kind: square
@@ -656,7 +659,7 @@ steps:
   id: S1-036
 - kind: place
   section: frame
-  title: 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into…'
+  title: 'Front-post foot plate (B2): 5/8 in. 6061-T651, 150 x 130, on the bench [2/2]'
   units:
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [2/2]'
   device: 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [2]'
@@ -668,16 +671,17 @@ steps:
   - Gantry uprights [4/4]
   - T-slot base and support rails [1/10]
   module: null
-  what: our 3/8 in. 6061 L foot (E4)
-  why: holds a front post to the bench (wood screws) and to the base rail (M6 into a T-nut)
-  source: 80/20 product pages and the E4 row of parts.csv
-  url: https://8020.net/30-4302.html
-  pid: E4
+  what: our 5/8 in. 6061-T651 foot plate, 150 x 130 (B2)
+  why: 'carries a front post (#409): four M8 bolts through it and the bench top (S1-182), an M12 flat head up into the post''s end tap and two
+    brackets on the post''s sides. Drill the top through its four holes on site, 9 mm. It stops short of the base rail. v4''s render shows round
+    3''s 3/8 in. L foot on #10 wood screws here'
+  source: parts.csv B2; cad/vendor/enclosure-frame/ef_fixture.py front_foot_plates
+  pid: B2
   stage: S1
   id: S1-037
 - kind: fasten
   section: frame
-  title: '2 x M6 button head (ISO 7380): Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into…'
+  title: '2 x M6 button head (ISO 7380): Front-post brackets (B2), 80/20 30-4302, to the foot plate [2/2]'
   units:
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [7/10]'
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [9/10]'
@@ -688,33 +692,34 @@ steps:
     count: 2
     tool: 4 mm hex key
     torque: 'snug (no torque given: estimate)'
-    source: ISO 7380
+    source: ISO 7380; parts.csv B2 (M6 x 16)
   prereq:
   - S1-037
   support:
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [2/2]'
   what: screw
-  why: fastens the parts it passes through
+  why: one through each of the post's two 30-4302 brackets (B2) into the plate's M6 tap; each bracket's other screw goes into a T-nut in the post
+    (S1-182)
   stage: S1
   id: S1-038
 - kind: tnut
   section: frame
-  title: 2 T-nuts into the slot
+  title: 2 T-nuts into the post's side slots (B2's brackets)
   units:
   - Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) [50/52]
   - Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) [52/52]
   device: Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13129
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
-    source: https://8020.net/13117.html
+    source: parts.csv B2 and E4 (13129 in the 45 posts)
   prereq: []
   support: []
   what: 80/20 drop-in T-nut
-  why: the bracket's screws thread into it
+  why: one in each side slot of the front post, at the brackets' height; each bracket's second M6 threads into it
   stage: S1
   id: S1-039
 - kind: place
@@ -738,7 +743,7 @@ steps:
   id: S1-040
 - kind: fasten
   section: frame
-  title: '1 x M12 flat head (ISO 10642): Bench top'
+  title: '1 x M12 flat head (ISO 10642): Front-post foot plate (B2) into the post''s end tap [2/2]'
   units:
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [6/10]'
   device: 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws'
@@ -748,7 +753,7 @@ steps:
     count: 1
     tool: 8 mm hex key
     torque: 'snug (no torque given: estimate)'
-    source: ISO 10642
+    source: ISO 10642; parts.csv B2 (M12 x 35)
   prereq:
   - S1-037
   - S1-040
@@ -757,7 +762,8 @@ steps:
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [2/2]'
   - Gantry uprights [4/4]
   what: screw
-  why: fastens the parts it passes through
+  why: up through the plate's countersink into the post's end tap, pulling the post down onto the plate. Its head sits under the plate, against
+    the bench top, so drive it while the plate is loose (S1-182 bolts it down)
   stage: S1
   id: S1-041
 - kind: place
@@ -3823,24 +3829,25 @@ steps:
   - S1-179
   support: []
   what: leveling
-  why: 'the box''s floor must be level so the powder layer is even (estimate: 0.5 mm/m); then the feet are screwed to the bench and the bracket
-    screws tightened in passes'
+  why: 'the box''s floor must be level so the powder layer is even (estimate: 0.5 mm/m); then the foot plates are bolted through the bench top
+    (S1-181, S1-182), the base rails are held down by B3''s six M6 socket heads up through the top into 13117 T-nuts (#409; not in v4''s model),
+    and the bracket screws are tightened in passes'
   stage: S1
   id: S1-180
 - kind: fasten
   section: level
-  title: '2 x #10 wood screw: Bench top'
+  title: '4 x M8 x 80 hex bolt (class 8.8): Front-post foot plate (B2) through the bench top [1/2]'
   units:
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [3/10]'
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [5/10]'
   device: 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws'
-  tool: '#2 Phillips driver'
+  tool: 13 mm wrench and socket
   fasteners:
-    type: '#10 wood screw'
-    count: 2
-    tool: '#2 Phillips driver'
+    type: M8 hex bolt, class 8.8
+    count: 4
+    tool: 13 mm wrench and socket
     torque: 'snug (no torque given: estimate)'
-    source: estimate
+    source: parts.csv B2 (M8 x 80)
   prereq:
   - S1-031
   - S1-034
@@ -3848,24 +3855,26 @@ steps:
   - Bench top
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [1/2]'
   - Gantry uprights [3/4]
-  what: screw
-  why: fastens the parts it passes through
+  what: bolt
+  why: 'down through the plate''s four holes and the bench top, with fender washers and nylon-insert nuts under the top (#409, in place of round
+    3''s two #10 wood screws a foot, which v4''s render shows). Then each bracket''s second M6 into its T-nut in the post (4 mm hex key; 2 a post,
+    not counted here)'
   stage: S1
   id: S1-181
 - kind: fasten
   section: level
-  title: '2 x #10 wood screw: Bench top'
+  title: '4 x M8 x 80 hex bolt (class 8.8): Front-post foot plate (B2) through the bench top [2/2]'
   units:
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [8/10]'
   - 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws [10/10]'
   device: 'Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws'
-  tool: '#2 Phillips driver'
+  tool: 13 mm wrench and socket
   fasteners:
-    type: '#10 wood screw'
-    count: 2
-    tool: '#2 Phillips driver'
+    type: M8 hex bolt, class 8.8
+    count: 4
+    tool: 13 mm wrench and socket
     torque: 'snug (no torque given: estimate)'
-    source: estimate
+    source: parts.csv B2 (M8 x 80)
   prereq:
   - S1-037
   - S1-040
@@ -3873,8 +3882,10 @@ steps:
   - Bench top
   - 'Front-post feet: 3/8 in. 6061 L, M12 into the post''s end tap, M6 into the rail''s slot (2) [2/2]'
   - Gantry uprights [4/4]
-  what: screw
-  why: fastens the parts it passes through
+  what: bolt
+  why: 'down through the plate''s four holes and the bench top, with fender washers and nylon-insert nuts under the top (#409, in place of round
+    3''s two #10 wood screws a foot, which v4''s render shows). Then each bracket''s second M6 into its T-nut in the post (4 mm hex key; 2 a post,
+    not counted here)'
   stage: S1
   id: S1-182
 - kind: place
