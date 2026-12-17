@@ -208,7 +208,7 @@
    "id": "8.0006",
    "section": "Scheduled service",
    "heading": "The schedule at a glance",
-   "say": "The whole schedule: about 15 minutes a day, half an hour before each build, up to an hour after it, under an hour a week, and about two hours a month.",
+   "say": "The whole schedule: about 18 minutes a day, half an hour before each build, up to an hour after it, under an hour a week, and under two hours a month.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/schedule.png"
@@ -216,7 +216,7 @@
    "facts": [
     {
      "k": "Daily",
-     "v": "15 min",
+     "v": "18 min",
      "tag": "estimate"
     },
     {
@@ -236,7 +236,7 @@
     },
     {
      "k": "Monthly",
-     "v": "115 min",
+     "v": "100 min",
      "tag": "estimate"
     },
     {
@@ -276,6 +276,11 @@
       "tag": "estimate"
      },
      {
+      "text": "Before the day's work, with the laser off: the interlock chain's proof test",
+      "value": "3-5 min",
+      "tag": "estimate"
+     },
+     {
       "text": "End of day: laser off and keyed off, argon closed at the cylinders, powder and waste in closed, labeled metal containers",
       "value": "5 min",
       "tag": "estimate"
@@ -289,7 +294,7 @@
     },
     {
      "k": "Time",
-     "v": "15 min",
+     "v": "18 min",
      "tag": "estimate"
     },
     {
@@ -313,7 +318,7 @@
    "id": "8.0008",
    "section": "Scheduled service",
    "heading": "Daily: shut down, and prove the chain",
-   "say": "At the end of the day: laser keyed off, argon closed, powder in closed metal cans. The control design also asks for a daily proof test of the interlock chain; the maintenance plan tests it monthly.",
+   "say": "At the end of the day: laser keyed off, argon closed, powder in closed metal cans. Before the day's work, with the laser off, the interlock chain's proof test opens the E-stop, the key, the lid and the beam tube one at a time. A stuck contact in a series chain shows only when its own device is opened.",
    "visual": {
     "type": "list",
     "title": "End of the day, and the chain proof test",
@@ -331,8 +336,8 @@
      },
      {
       "text": "Proof test: E-stop, key, lid, beam tube, one at a time",
-      "value": "daily?",
-      "tag": "gap"
+      "value": "daily, 3–5 min",
+      "tag": "estimate"
      }
     ]
    },
@@ -347,15 +352,17 @@
      "v": "commission.chain_proof_test"
     },
     {
-     "k": "Control README",
-     "v": "daily, laser off"
+     "k": "Interval",
+     "v": "daily, laser off",
+     "tag": "source"
     },
     {
-     "k": "Maintenance plan",
-     "v": "monthly"
+     "k": "Why daily",
+     "v": "control §2.2's contact model",
+     "tag": "source"
     }
    ],
-   "gap": "Open: the chain proof test is daily in control/README.md §2.2, monthly in the maintenance plan"
+   "gap": ""
   },
   {
    "id": "8.0009",
@@ -693,8 +700,8 @@
       "tag": "model"
      },
      {
-      "text": "Purge time, ftctl's simulated build",
-      "value": "14.6 min",
+      "text": "Purge time, ftctl's simulated build (with the cell's 90 s)",
+      "value": "3.6 min",
       "tag": "model"
      }
     ]
@@ -711,7 +718,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl)"
+   "gap": "Not in the design yet: the box-pressure transmitter"
   },
   {
    "id": "8.0017",
@@ -1052,8 +1059,8 @@
   {
    "id": "8.0023",
    "section": "Weekly, monthly, six-monthly",
-   "heading": "Monthly: O₂, interlocks, leaks, heater leads",
-   "say": "Also monthly: bump-test the room oxygen monitor, test every interlock with the guide laser only, hold the closed box at +10 mbar for ten minutes, and check the heater leads and thermocouples.",
+   "heading": "Monthly: O₂, leaks, heater leads",
+   "say": "Also monthly: bump-test the room oxygen monitor, hold the closed box at +10 mbar for ten minutes, and check the heater leads and thermocouples. The interlocks are proved daily.",
    "visual": {
     "type": "list",
     "title": "Monthly, the rest",
@@ -1061,11 +1068,6 @@
      {
       "text": "Bump-test the room O₂ monitor with its kit",
       "value": "10 min",
-      "tag": "estimate"
-     },
-     {
-      "text": "Each interlock switch and the E-stop, guide laser only",
-      "value": "15 min",
       "tag": "estimate"
      },
      {
@@ -1083,7 +1085,7 @@
    "facts": [
     {
      "k": "Monthly total",
-     "v": "about 115 min",
+     "v": "about 100 min",
      "tag": "estimate"
     },
     {
@@ -1093,7 +1095,7 @@
     },
     {
      "k": "Guards against",
-     "v": "G3, X2, L3, G4, P2",
+     "v": "G3, X2, G4, P2",
      "tag": "source"
     }
    ],
@@ -3819,27 +3821,14 @@
    "id": "8.0089",
    "section": "What the study could not settle",
    "heading": "Where the files disagree",
-   "say": "A few files disagree: the interlock proof test is daily in one and monthly in another; the purge takes three minutes or nearly fifteen; and the causes file keeps an older plate figure.",
+   "say": "Two things still disagree: the causes file keeps an older plate figure, and the safe stop drops the heaters while the study's hold keeps them on.",
    "visual": {
     "type": "list",
     "title": "To settle",
     "rows": [
      {
-      "text": "Chain proof test: control README daily, plan monthly",
-      "tag": "gap"
-     },
-     {
-      "text": "Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min",
-      "tag": "model"
-     },
-     {
       "text": "Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W",
       "tag": "model"
-     },
-     {
-      "text": "Fault codes: README says 22, faults.py has",
-      "value": "26",
-      "tag": "source"
      },
      {
       "text": "Safe stop drops the heaters; the study's hold keeps them on",

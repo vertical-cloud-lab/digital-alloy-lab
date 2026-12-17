@@ -146,12 +146,12 @@ approval covers FT-1's powder steps and the dust hazard analysis below, rather t
 **Request:** a dedicated 208/240 V, 15 A two-pole circuit at the machine's bench.
 - The laser's label reads 1/N/PE 200–240 VAC, 10 A.
 - The receptacle depends on the laser's cord. Check the cord on arrival, and let the electrician choose.
-- Everything else (~440 W) runs on one 120 V 20 A circuit. A chiller, if the scan head needs one, would be a third circuit.
-- **Chilled water instead of a chiller** (#411): a water-cooled laser could take a small closed loop off the building chilled water that feeds the atomizer, with no third circuit ([`../cooling/README.md`](../cooling/README.md)). Send Facilities [`chilled-water-questions.md`](chilled-water-questions.md) with this request. An air-cooled 300 W laser needs only a small recirculator for the scan head, on an ordinary outlet.
+- Everything else (~440 W) runs on one 120 V 20 A circuit. L1 is water-cooled and takes the building-water loop below, whose pump plugs into any other receptacle with 5 A to spare. A chiller would need a third circuit, a dedicated 120 V 20 A one (a TEYU CW-6000DN draws up to 17.4 A), only if Facilities refuses the loop (#493).
+- **Chilled water instead of a chiller** (#411): a water-cooled laser can take a small closed loop off the building chilled water that feeds the atomizer, with no third circuit ([`../cooling/README.md`](../cooling/README.md)). This is the plan since 2026-12-16: `parts.csv` counts the loop (L10w), not the chiller (L10; #493). Send Facilities [`chilled-water-questions.md`](chilled-water-questions.md) with this request. An air-cooled 300 W laser (the 120 V option L1v1) would need only a small recirculator for the scan head, on an ordinary outlet.
 - Source: `../control/README.md` §3, `power-budget.csv`.
 - **In CB 154:** the 2026 renovation (Facilities work order R4939) planned no circuit like this, but the atomizer's heat-exchanger circuit (two-pole, 1PA-3,5) may be unused. See [`cb154-facility.md`](cb154-facility.md) for the room's circuits, utilities and the questions to send Facilities with this request.
 - **If L1 is replaced** (2026-12-11; see §6 of [`../sourcing/2026-12-11-laser-and-used-parts.md`](../sourcing/2026-12-11-laser-and-used-parts.md)):
-  - another YLR-400-SM-EOS, or a YLR-400/500-WC, needs this same circuit plus a 120 V circuit for its chiller. The YLR-400-SM-EOS also looks water-cooled: the same model's label panel has water in and out.
+  - another YLR-400-SM-EOS, or a YLR-400/500-WC, needs this same circuit and water: the building loop, or a chiller on its own 120 V 20 A circuit. The YLR-400-SM-EOS also looks water-cooled: the same model's label panel has water in and out.
   - The air-cooled YLR-500-AC takes 100–240 V (1.6 kW). It can run on this circuit or on a dedicated 120 V 20 A circuit, and it needs no chiller.
   - No floor-plan photos had been posted in PR 294 by 2026-12-11, so the machine isn't placed yet.
 

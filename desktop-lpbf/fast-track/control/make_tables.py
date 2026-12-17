@@ -24,6 +24,8 @@ Sources (short tags in the 'source' column):
   LSS10  Thorlabs LSS10 lightbox user guide ETN037435-D02 (media.thorlabs.com, read 2026-12-12; #412)
   BECKER Becker VARIAIR VASF 2.50 data sheet and gas-tight page (../analysis/argon/blowers.csv SC-C1, SC-C2; read 2026-12-12)
   MICRONEL Micronel U65HN data (../analysis/argon/blowers.csv SM-S13; read 2026-12-12)
+  TEYU   TEYU CW-6000 page, 110 V DN model's 7.5-17.4 A (../cooling/cooling.py; #493)
+  PROCON Procon 803 motor page at Fresh Water Systems, 5.0 A at 115 V (../cooling/parts-loop.csv W3, read 2026-12-12; #493)
   EST    estimate
 """
 from __future__ import annotations
@@ -135,10 +137,12 @@ PW = [
     ("B: 120 V, 20 A", "Zaber stages (both)", "Zaber PS14S-48V37 (48 V 3.75 A)", 120, 20, 70, 0.7, "max 0.95 + 0.35 A at 48 V (Zaber) + supply loss", "ZAB", "-"),
     ("B: 120 V, 20 A", "Raspberry Pi 5 + HATs + camera", "27 W USB-C supply", 120, 10, 27, 0.3, "Pi docs: ~25 W ceiling", "PI", "-"),
     ("B: 120 V, 20 A", "Photodiode (LDS12B), AE decoupler (28 V), PicoScope (USB)", "own adapters", 120, 10, 15, 0.2, "LDS12B ~6 W; DCPL2 70 mA at 28 V", "THOR, AE", "-"),
-    # circuit C: only if the laser is water-cooled
-    ("C: 120 V, 15-20 A (only if the laser is water-cooled)", "Recirculating chiller ~1.4 kW cooling (TEYU CW-5200 class)", "direct", 110, 570, 790, 6.7, "CW-5200: 0.57-0.79 kW, 0.5-6.7 A at 110 V (vendor page)", "EST", "ThermoFlex 900 asks for its own 15 A circuit"),
+    # circuit C: only if Facilities refuses the building-water loop (#493: was a CW-5200 class, 6.7 A, too weak for L1)
+    ("C: 120 V, 20 A dedicated (only if Facilities refuses the building-water loop)", "Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, at 0; cooling/README.md section 3.2)", "direct", 110, 825, 1914, 17.4, "TEYU: 7.5-17.4 A at 110 V (cooling/cooling.py); typical: the low end, 7.5 A (estimate); max: 17.4 A x 110 V", "TEYU, EST", "a dedicated 20 A circuit, or larger by its nameplate (cooling.py). #493: this row was a CW-5200 class chiller (0.57-0.79 kW, 6.7 A), which cools 1.43 kW, under the 1.8 kW L1 needs with the scan head"),
     # circuit D: any 120 V receptacle by the strip doors (#412)
     ("D: 120 V receptacle by the strip doors (any room circuit)", "Lit door sign (Thorlabs LSS10) through K5 and F2 1 A", "direct", 120, 12, 15, 0.13, "LSS10 guide: 8 W at minimum brightness to 15 W at maximum", "LSS10", "on only while the G9SE's outputs are closed"),
+    # circuit F: the building-water loop's pump (#493: parts.csv counts the loop L10w, not the chiller L10)
+    ("F: 120 V receptacle with 5 A to spare, not B (the building-water loop L10w)", "Loop pump: Procon 803 1/4 hp 115 V motor (cooling/parts-loop.csv W3)", "direct", 115, 325, 575, 5.0, "5.0 A at 115 V (W3's page); typical: 250-400 W in (cooling.py PROCON_W, estimate); max: 5.0 A x 115 V", "PROCON, EST", "not on B, at 15.2 of 16 A (cooling/README.md section 3.1). The loop's valve actuator, solenoid and PID controller run from 24 V and aren't in B's 24 V row yet"),
 ]
 
 # #426: loads of an option that isn't fitted (the recirculating loop): listed after the totals, not counted in them

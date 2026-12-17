@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Export FT-1's parts near the box opening as per-solid meshes for the robot-access check (issue 422).
 
-Builds FT-1 from cad/ft_model.py (T3 plate, the carriage at the left park, the door opened to its 21 degrees under
-the gantry, open_door()), keeps the parts whose bounding box meets the region a robot would work in, splits each
+Builds FT-1 from cad/ft_model.py (T3 plate, the carriage at the left park, the door opened to P['door_open_deg'],
+21 degrees, under the gantry, open_door(); it swings free to 25, issue 493), keeps the parts whose bounding box meets the region a robot would work in, splits each
 into its solids and tessellates them (0.5 mm). MuJoCo collides meshes as convex hulls, so each solid is its own
 hull: posts, beams and blocks keep their shape, and a concave solid (the door with its window bore) is filled in,
 which only makes the check stricter. The box body is left out here and drawn as five walls in robot_access.py,
