@@ -4,6 +4,8 @@
 
 [`cuded1-assembly-run.mp4`](cuded1-assembly-run.mp4): 1920 x 1080, 30 fps, 107.5 s (3225 frames), H.264
 (CRF 24), 11.4 MB. No sound and no text: there are no titles, captions, labels, numbers or logos in any frame.
+It is on YouTube, unlisted as a preliminary cut: [youtu.be/fiUeDxkCFAE](https://www.youtube.com/watch?v=fiUeDxkCFAE)
+(uploaded 2026-12-17).
 
 The video shows CuDED-1, the leading design in issue 469, being built part by part from the CAD exports and then
 running. CuDED-1 is an IR fiber-laser, blown-powder DED machine: an XY ball-screw table moves the bed under a coaxial

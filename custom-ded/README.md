@@ -106,6 +106,10 @@ DED's slow steps now, not after the LPBF runs.**
 
 ![CuDED-1, CadQuery model](cad/out/render-machine.png)
 
+[![CuDED-1 printing its test wall: still from the animation](media/poster.png)](media/cuded1-assembly-run.mp4)
+
+The text-free animation of CuDED-1 being assembled and printing its wall (108 s): [`media/cuded1-assembly-run.mp4`](media/cuded1-assembly-run.mp4), also [on YouTube](https://www.youtube.com/watch?v=fiUeDxkCFAE) (unlisted).
+
 ![Minimum delivered power for a fused bead by alloy and heat source](sim/meltpool/figures/min_power_summary.png)
 
 ### The fast track: the cheapest setup that makes a dense copper test wall
@@ -158,7 +162,7 @@ CB 154's circuits.
 | [`safety/`](safety/README.md) | What makes each route safe in CB 154? | Class 1 for any laser; back-reflection protection; Ni fume capture; argon O₂ monitor. Controls cost $20,500–83,500 for a laser gantry, including facility work |
 | [`fast-track/`](fast-track/README.md), [`pareto/`](pareto/README.md) | Cheapest dense copper wall; per-subsystem options | the table above |
 | [`compare/`](compare/README.md) | Which first? | the answer above; campaign twin in `compare/twin.py` |
-| [`media/`](media/README.md) | Show it | text-free animation of CuDED-1 being assembled and printing a wall |
+| [`media/`](media/README.md) | Show it | A 108 s text-free animation of CuDED-1 being assembled and printing a 40 mm wall: [`cuded1-assembly-run.mp4`](media/cuded1-assembly-run.mp4), also [on YouTube](https://www.youtube.com/watch?v=fiUeDxkCFAE) (unlisted) |
 | [`pings/`](pings/README.md) | What next? | 12 drafted children (not posted): facility check, Mines/Utah trial, back reflection, six CAD reconstructions, subsystem Pareto, fast-track build plan, narrated video |
 | [`decisions.md`](decisions.md) | What must Sterling decide? | the open decisions in one list |
 | [`requirements.csv`](requirements.csv) | Was everything asked for done? | 43 requirements from the request, each with where it is answered |
