@@ -81,6 +81,37 @@ def main():
     t_cross = (v3 - COST_CUT * c5) / (TIME_CUT * b5 / 12)
     print(f"P5 overtakes P3 (at mid values) when its qualification time passes {t_cross:.1f} months")
     print("wrote", out.relative_to(HERE.parent))
+    update_readme(out, t_cross)
+
+
+def money(v):
+    for div, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if abs(v) >= div:
+            return f"${v / div:.2g}{suf}" if v / div < 10 else f"${v / div:.0f}{suf}"
+    return f"${v:,.0f}"
+
+
+def update_readme(csv_path, t_cross):
+    """Write the sensitivity table into README.md between its marker comments."""
+    readme = HERE / "README.md"
+    rows = {r["part_id"]: r for r in csv.DictReader((HERE / "part_volumes.csv").open()) if r["customer_type"] == "all (total)"}
+    lines = ["| Part | Annual spend, P10 / P50 / P90 | Value of a 40% faster qualification, P10 / P50 / P90 | Ranks first by that value | Input that moves the value most |",
+             "|---|---|---|---|---|"]
+    names = {"benefit": "yearly benefit", "qual_time": "qualification time", "qual_cost": "qualification cost"}
+    for r in csv.DictReader(csv_path.open()):
+        t = rows[r["part_id"]]
+        lines.append(f"| `{r['part_id']}` {t['part_short']} | "
+                     + " / ".join(money(float(r[f'spend_p{q}'])) for q in (10, 50, 90)) + " | "
+                     + " / ".join(money(float(r[f'faster_qual_value_p{q}'])) for q in (10, 50, 90)) + " | "
+                     + f"{float(r['share_ranked_first']):.1%} | {names[r['biggest_driver']]} |")
+    lines.append("")
+    lines.append(f"With every other input at its mid value, P5 overtakes P3 once P5's qualification time passes {t_cross:.0f} months.")
+    text = readme.read_text()
+    start, end = "<!-- sensitivity:start -->", "<!-- sensitivity:end -->"
+    if start in text and end in text:
+        pre, rest = text.split(start, 1)
+        _, post = rest.split(end, 1)
+        readme.write_text(pre + start + "\n" + "\n".join(lines) + "\n" + end + post)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,34 @@ arithmetic is written out in the method text or computed in build_part_volumes.p
 """
 
 SOURCES = {
+    "benedict2022": dict(
+        title="The strategy for American leadership in high-consequence additive manufacturing (NIST AMS 600-10)",
+        org="NIST", date="2022", url="https://doi.org/10.6028/NIST.AMS.600-10",
+        used_for="AM had 'not resulted in faster or cheaper qualification of AM' at that time (via Edison qual_value, pages 11-13)"),
+    "obrien2019": dict(
+        title="Development and qualification of additively manufactured parts for space (Optical Engineering 58, 2019)",
+        org="Aerojet Rocketdyne and co-authors", date="2019", url="https://doi.org/10.1117/1.OE.58.1.010801",
+        used_for="Defense Production Act Title III program: $11.75M, shared equally by government and industry, to qualify IN718, AlSi10Mg and Cu-Cr LPBF for AR1, RS-25E and RL10C parts; RL10C gearbox housing production time cut 90% (via Edison qual_value)"),
+    "navrotsky2025": dict(
+        title="Gas turbines performance improvement enabled by additive manufacturing (E3S Web of Conferences 663, 2025)",
+        org="V. Navrotsky (Siemens Energy)", date="2025", url="https://doi.org/10.1051/e3sconf/202566301011",
+        used_for="Siemens Energy AM component field experience above 1.7 million operating hours by 2025; SGT-700 printed IN939 vanes reached 30,000 h (via Edison nonaero)"),
+    "jin2025": dict(
+        title="Research and applications of additive manufacturing in oil and gas extraction and gathering engineering (Materials 18, 2025)",
+        org="Jin et al.", date="2025", url="https://doi.org/10.3390/ma18143353",
+        used_for="2021 WAAM water bushing on the Elgin-Franklin field: 1.2 m, 220 kg, more than 150 qualification tests (via Edison nonaero)"),
+    "wang2024_al": dict(
+        title="A review on traditional processes and laser powder bed fusion of aluminum alloy microstructures, mechanical properties, costs, and applications (Materials 17, 2024)",
+        org="Wang et al.", date="2024", url="https://doi.org/10.3390/ma17112553",
+        used_for="LPBF aluminum costs 2-120 times conventional manufacturing, depending on complexity (via Edison nonaero)"),
+    "ganesh2021": dict(
+        title="Design, optimization and validation of conformal cooling technique for additively manufactured mold insert (J. Phys.: Conf. Ser. 2070, 2021)",
+        org="Ganesh et al.", date="2021", url="https://doi.org/10.1088/1742-6596/2070/1/012225",
+        used_for="literature values of 25-35% cycle-time reduction for conformal-cooled injection molds (via Edison nonaero)"),
+    "asnafi2021": dict(
+        title="Application of laser-based powder bed fusion for direct metal tooling (Metals 11, 2021)",
+        org="N. Asnafi", date="2021", url="https://doi.org/10.3390/met11030458",
+        used_for="two printed maraging-steel die-casting inserts failed after 4,000 and 8,000 shots (corrosion fatigue, stress-corrosion cracking) (via Edison nonaero)"),
     # ---- market size and non-aerospace context ----
     "wohlers2026": dict(
         title="Wohlers Report 2026 (press coverage: AM sector revenue reaches $24.2bn as growth shifts to services)",
@@ -111,7 +139,7 @@ SOURCES = {
         title="Techno-economic analysis of light isotope-enriched elements for lightweighting applications (arXiv 2605.24474)",
         org="arXiv preprint", date="2026",
         url="https://arxiv.org/pdf/2605.24474",
-        used_for="airliner weight value about $235 per kg per year (FAA 0.0061 gal/h per lb, $2.35/gal), about $13,200 per kg over a 30-year life, discounted"),
+        used_for="checked and set aside: its airliner weight value (about $235 per kg per year, $13,200 per kg over 30 years) implies about 7,400 flight hours a year at the FAA factor it quotes (0.0061 gal/h per lb at $2.35/gal = $0.0316/h per kg); P4 uses Laureijs 2017 instead"),
 }
 
 NONAERO = [
@@ -120,12 +148,12 @@ NONAERO = [
          example_buyers="Siemens Energy, GE Vernova, Mitsubishi Power, Ansaldo Energia, Baker Hughes (aeroderivatives); repair shops",
          typical_parts="burner tips and heads, swirlers and premixers, fuel nozzles, vanes, heat shields; AM repair of burner tips",
          alloys="Hastelloy X, IN625, IN718, IN939, Haynes 282, CM247",
-         units_per_yr_note="GE Vernova Greenville: more than 25,000 AM gas-turbine parts shipped (cumulative to 2024); Siemens: more than 2,000 burners AM-repaired 2013-2020 (about 300/yr, est. = 2,000 / 7 yr)",
+         units_per_yr_note="GE Vernova Greenville: more than 25,000 AM gas-turbine parts shipped (cumulative to 2024); Siemens: more than 2,000 burners AM-repaired 2013-2020 (about 300/yr, est. = 2,000 / 7 yr); Siemens Energy printed parts above 1.7 million operating hours by 2025",
          price_note="not published; est. $5K-$50K per burner-class part (same order as an LEAP-class fuel nozzle assembly, larger and fewer)",
          conventional_route_note="cast, machined and brazed assemblies; Siemens reports 90% shorter lead time for burner-tip repair, 40-85% for burners",
          qualification="OEM engineering approval plus field validation (fleet leaders past 30,000 h); no FAA, but long creep and oxidation testing",
          evidence="primary (OEM presentation) and trade press; prices are estimates",
-         sources="gev_netl2024;lfw_gt"),
+         sources="gev_netl2024;lfw_gt;navrotsky2025"),
     dict(sector="Oil and gas",
          customer_types="oilfield service companies; operators (spares on demand); pump and valve OEMs",
          example_buyers="Baker Hughes, SLB, Halliburton; Shell, Equinor, ExxonMobil, Petrobras",
@@ -134,20 +162,20 @@ NONAERO = [
          units_per_yr_note="Baker Hughes AMTC: over 1,500 approved parts and more than 150,000 components made (cumulative); one pothead part number alone: more than 650 delivered",
          price_note="not published; est. $500-$20K per part, set by the cost of downtime rather than the part",
          conventional_route_note="castings and machined parts; lead times 15-16+ weeks cut to 4-6 weeks (Baker Hughes cases)",
-         qualification="API Standard 20S (AM metallic parts), DNV-ST-B203, operator approval; moderate",
+         qualification="API Standard 20S (AM metallic parts), DNV-ST-B203, operator approval; moderate to high (a 220 kg printed water bushing passed more than 150 tests in 2021)",
          evidence="primary (Baker Hughes)",
-         sources="bh_amtc2025;bh_pothead"),
+         sources="bh_amtc2025;bh_pothead;jin2025"),
     dict(sector="Semiconductor equipment",
          customer_types="wafer-fab equipment OEMs and their contract manufacturers; fabs for spares",
          example_buyers="Applied Materials, Lam Research, ASML, Tokyo Electron, KLA, Nikon; contract makers such as Ichor and UCT",
          typical_parts="gas delivery manifolds and mixers, showerheads, cooling plates, wafer-handling end effectors, vacuum chamber parts",
          alloys="316L, AlSi10Mg and 6061-class aluminum, Ti-6Al-4V, Invar, copper",
          units_per_yr_note="no public counts; est. thousands of part numbers, tens of thousands of parts a year across the industry",
-         price_note="not published; est. $1K-$20K per manifold-class part",
+         price_note="not published; est. $1K-$20K per manifold-class part; printed aluminum costs 2-120 times conventional, depending on complexity (2024 review)",
          conventional_route_note="machined, welded and brazed multi-part manifolds (vendor: 20+ parts to 1); weeks instead of months",
          qualification="copy-exact customer qualification, cleanliness, outgassing and surface finish for gas systems (SEMI F19/F20 class); moderate to hard",
          evidence="trade and vendor sources only; volumes and prices are estimates",
-         sources="tamu_semi2024;3dsys_semi"),
+         sources="tamu_semi2024;3dsys_semi;wang2024_al"),
     dict(sector="Medical implants",
          customer_types="orthopedic and spine OEMs (buy printers or contract makers); hospitals buy the implants",
          example_buyers="Stryker, Zimmer Biomet, J&J DePuy Synthes, Smith+Nephew, Lima/Enovis, Medacta, Globus Medical; contract makers such as Lincotek and Tecomet",
@@ -167,7 +195,7 @@ NONAERO = [
          units_per_yr_note="Sauber: about 1,000 metal AM parts a month (700 AlSi10Mg, 300 Ti64) incl. wind-tunnel and third-party work; 304 printed parts on its 2021 car",
          price_note="not published; est. $200-$5K per part; F1 spending sits under a budget cap",
          conventional_route_note="5-axis machined billet; printed parts in days rather than weeks",
-         qualification="in-house testing, short lives; low",
+         qualification="in-house testing, short lives; low to moderate",
          evidence="trade press; prices are estimates",
          sources="sauber_am"),
     dict(sector="Tooling (conformal-cooled inserts)",
@@ -177,10 +205,10 @@ NONAERO = [
          alloys="maraging steel 1.2709, H13, 420 stainless, CuCrZr",
          units_per_yr_note="no public counts; est. thousands of inserts a year",
          price_note="voestalpine case: whole-tool costs of about $28K-$146K depending on volume; printed inserts est. $5K-$30K each",
-         conventional_route_note="machined inserts with drilled cooling; printed inserts cut cycle time 15-30% (25.6% in the voestalpine case)",
-         qualification="mold trials and customer approval (PPAP in automotive); low",
+         conventional_route_note="machined inserts with drilled cooling; printed inserts cut cycle time 15-35% (25.6% in the voestalpine case; 25-35% in the literature)",
+         qualification="mold trials and customer approval (PPAP in automotive); low to moderate (printed die-casting inserts have cracked after 4,000-8,000 shots)",
          evidence="vendor case studies; insert prices are estimates",
-         sources="voestalpine_cc"),
+         sources="voestalpine_cc;ganesh2021;asnafi2021"),
     dict(sector="Market size (all sectors)",
          customer_types="all",
          example_buyers="",

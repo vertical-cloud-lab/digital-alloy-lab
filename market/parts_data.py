@@ -12,6 +12,21 @@ Conventions:
 CPI_2013_TO_2025 = 1.38
 
 PART_SOURCES = {
+    "heppa2018": dict(
+        title="The impact of direct digital manufacturing on supply chain operations, cost and environmental performance in an aerospace application (thesis)",
+        org="M. Heppa, 2018; read through Edison (no public link found)", date="2018",
+        url="edison/p3_fuelnozzle.md",
+        used_for="19 tips per LEAP engine; Auburn sized for 35,000-40,000 tips a year; 84.5 h per 12-tip build on a 4-laser Concept Laser M3 (7.0 h a tip); two MRO respondents: $9,500-18,000 per spare fuel nozzle (2018 USD)"),
+    "tepylo2019": dict(
+        title="Laser-based additive manufacturing technologies for aerospace applications (Advanced Engineering Materials, 2019)",
+        org="N. Tepylo, X. Huang, P. C. Patnaik (National Research Council Canada)", date="2019-09",
+        url="https://doi.org/10.1002/adem.201900617",
+        used_for="Navy: conventional acquisition of AM-candidate parts 8-28 months, AM target 2-7 weeks (via Edison p5, pages 20-23)"),
+    "ghadge2018": dict(
+        title="Impact of additive manufacturing on aircraft supply chain performance (Journal of Manufacturing Technology Management, 2018)",
+        org="A. Ghadge, G. Karantoni, A. Choudhury, A. Srinivasan", date="2018-04",
+        url="https://doi.org/10.1108/JMTM-07-2017-0143",
+        used_for="five-year simulation: conventional inventory holding cost above $4.5M against about $1M with AM (via Edison p5)"),
     # ---- P1 injector ----
     "nasa2013_1p2k": dict(
         title="Hot-fire tests show 3-D printed rocket parts rival traditionally manufactured parts",
@@ -116,7 +131,7 @@ P1_COMMON = dict(
     part="NASA MSFC 1.2K lbf LOX/GH2 shear-coax injector PC020B/C (32 elements, one piece)",
     market_family="printed main injectors for liquid rocket engines (RL10, RS-25, BE-4/BE-7, Rutherford, Raptor class)",
     material="Inconel 625 (family also IN718, GRCop-42, Monel K-500)",
-    incumbent_supplier_process="LPBF. The exact part: printed for MSFC by Directed Manufacturing (Austin, TX), a service bureau. The family: printed in-house by the engine OEMs (SpaceX on about 26 Velo3D machines, Rocket Lab, Blue Origin, Relativity, L3Harris Aerojet); service bureaus for startups",
+    incumbent_supplier_process="Powder-bed fusion, mostly laser (LPBF; Edison's sources describe Rocket Lab's Rutherford parts as electron-beam melted). The exact part: printed for MSFC by Directed Manufacturing (Austin, TX), a service bureau. The family: printed in-house by the engine OEMs (SpaceX on about 26 Velo3D machines, Rocket Lab, Blue Origin, Relativity, L3Harris Aerojet); service bureaus for startups",
     qual_difficulty_1to5=4,
     qual_route="NASA-STD-6030 Class A (per-machine QMP, approved part production plan, full-volume CT, witness coupons every build) and NASA-STD-6033, then hot-fire campaigns; launch customers follow their own versions",
 )
@@ -137,8 +152,8 @@ PART_ROWS = [
          example_buyers="SpaceX, Rocket Lab, Blue Origin, L3Harris Aerojet Rocketdyne (for NASA and ULA), Relativity, Firefly, Ursa Major, NASA test programs",
          unit_counted="main injectors built a year (one per engine), Western launch industry, any route; 40-70% printed today (est.)",
          units_low=500, units_mid=900, units_high=1300,
-         price_am_usd_low=20000, price_am_usd_mid=52500, price_am_usd_high=150000,
-         price_conv_usd_low=40000, price_conv_usd_mid=105000, price_conv_usd_high=300000,
+         price_am_usd_low=20000, price_am_usd_mid=52500, price_am_usd_high=200000,
+         price_conv_usd_low=40000, price_conv_usd_mid=105000, price_conv_usd_high=400000,
          lead_am_weeks_low=3, lead_am_weeks_high=12, lead_conv_weeks_low=26, lead_conv_weeks_high=78,
          benefit_usd_per_yr_mid=7087500,
          benefit_method="est.: a higher-temperature or longer-life injector alloy (GRX-810 or GRCop-42 class) worth 15% of the annual spend through longer life on reusable engines and fewer scrapped builds: 0.15 x $47.25M = $7.09M/yr",
@@ -147,7 +162,7 @@ PART_ROWS = [
          sources="launch_counts;rocketlab2025;velo3d_10k;oig_rs25;gradl2018;nasa2013_1p2k;nasa2013_20k;launcher_inhouse;nasa_std_6030",
          method=("units est.: Western liquid engines built a year, about 500 (2023), 900 (2025) and 1,300 (2026), one main injector each; 40-70% of them printed today. "
                  "Engine anchors: Electron 21 launches x 10 Rutherfords = 210 (2025); Raptor about 1 a day at peak (NASA official, 2022) -> 250-400 a year; RS-25 24 engines over 2015-2029 -> 2-4 a year; RL10 10-25; BE-4 10-40. "
-                 "Falcon 9: 165 launches in 2025 = 165 vacuum Merlins plus 90-180 booster engines. Price mid est. = weighted mean over the 2025 mix: 210 Rutherford-class x $10K + 260 Merlin-class x $30K + 300 Raptor-class x $30K + 25 BE-4-class x $300K + 15 RL10-class x $500K + 3 RS-25-class x $3M + 85 others x $50K = $47.15M over 898 units = $52.5K each. "
+                 "Falcon 9: 165 launches in 2025 = 165 vacuum Merlins plus 90-180 booster engines. Price mid est. = weighted mean over the 2025 mix: 210 Rutherford-class x $10K + 260 Merlin-class x $30K + 300 Raptor-class x $30K + 25 BE-4-class x $300K + 15 RL10-class x $500K + 3 RS-25-class x $3M + 85 others x $50K = $47.15M over 898 units = $52.5K each. High est. $200K: Edison's rule of thumb (an injector is 10-20% of engine cost) with trade-press engine prices gives $0.1-0.5M for a Raptor-class and $2-8M for an RL10-class injector, which lifts the same weighted mean to about $100K-200K. "
                  "Conventional price = 2x printed (MSFC: AM 'demonstrated a 50% cost savings'). Conventional lead 6 months (1.2K injector, NASA 2013) to 18 months (large injectors, est.); printed 3 weeks (NASA 2013) to 12 weeks (bureau queue of 2-3 months, Launcher)."),
          notes="No public price for a production injector; the engine-level anchors are RS-25 $70.5M manufacturing cost (OIG) and a Raptor target near $250K (secondary). Chinese engines are excluded."),
     dict(P1_COMMON, scope="exact part class", customer_type="government and university test programs", role="end buyer", counts_in_total=1,
@@ -196,56 +211,56 @@ PART_ROWS = [
     # ------------------------------------------------------------------ P2
     dict(P2_COMMON, counted_short="small spacecraft tanks, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="ESPA-class bus makers and operators, defense space programs, orbital transfer vehicle makers, NASA science smallsats",
-         unit_counted="liquid-propellant tanks for spacecraft up to 1,200 kg, a year (Starlink-type electric propulsion excluded)",
-         units_low=75, units_mid=225, units_high=600,
+         unit_counted="liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route",
+         units_low=46, units_mid=85, units_high=136,
          price_am_usd_low=30000, price_am_usd_mid=40000, price_am_usd_high=80000,
          price_conv_usd_low=100000, price_conv_usd_mid=200000, price_conv_usd_high=500000,
          lead_am_weeks_low=8, lead_am_weeks_high=13, lead_conv_weeks_low=35, lead_conv_weeks_high=104,
-         benefit_usd_per_yr_mid=5161950,
-         benefit_method="est., two parts: (1) conversion: a qualified printed route moves 10% of the family a year from conventional to printed tanks, 0.10 x 225 x ($200K - $40K) = $3.60M/yr; (2) mass: an alloy with 15% higher specific strength saves 15% of the 7.12 kg tank = 1.068 kg, at $6,500/kg on orbit (SSO rideshare $6,000-7,000/kg) = $6,942 a tank x 225 = $1.56M/yr; total $5.16M/yr",
-         evidence="spacecraft counts primary (BryceTech); printed price is SDL's estimate; conventional prices are estimates checked against market-report totals",
+         benefit_usd_per_yr_mid=1950070,
+         benefit_method="est., two parts: (1) conversion: a qualified printed route moves 10% of the family a year from conventional to printed tanks, 0.10 x 85 x ($200K - $40K) = $1.36M/yr; (2) mass: an alloy with 15% higher specific strength saves 15% of the 7.12 kg tank = 1.068 kg, at $6,500/kg on orbit (SSO rideshare $6,000-7,000/kg) = $6,942 a tank x 85 = $0.59M/yr; total $1.95M/yr",
+         evidence="spacecraft counts and shares are Edison's estimates (BryceTech-based); printed price is SDL's estimate; conventional prices are estimates checked against market-report totals",
          status="estimate",
-         sources="bryce_smallsats2026;sdl_ssc24;sdl_brochure;lm_tank2018;launcher_tanks;aero_compendium2024;tank_market_reports;spacex_rideshare",
-         method=("units est.: 955 non-broadband smallsats launched in 2025 (BryceTech), of which about 8%, 16% or 25% carry liquid chemical propulsion (75, 150 or 240 spacecraft), x 1, 1.5 or 2.5 tanks: low 75 x 1 = 75, mid 150 x 1.5 = 225, high 240 x 2.5 = 600. "
+         sources="edison_p2;bryce_smallsats2026;sdl_ssc24;sdl_brochure;lm_tank2018;launcher_tanks;aero_compendium2024;tank_market_reports;spacex_rideshare",
+         method=("units est. (Edison's inputs, this arithmetic): ESPA-class microsatellites of 10-180 kg launched in 2025, 150 / 195 / 240, x 20% / 30% / 40% with liquid chemical propulsion x 1.25 tanks each, plus 8 / 12 / 16 CubeSat tanks: low 150 x 0.20 x 1.25 + 8 = 46; mid 195 x 0.30 x 1.25 + 12 = 85; high 240 x 0.40 x 1.25 + 16 = 136. "
                  "Printed price: SDL's estimate of under $40K for a half-ESPA tank. Conventional est.: $100K-$500K for a custom forged and welded Ti tank with a PMD, consistent with market reports of $0.46-0.73B a year spread over roughly 600-1,500 tanks of all sizes (= $300K-$1.2M average, GEO tanks included). "
                  "Lead: printed 8-12 weeks (SDL) or three months (Lockheed's printed domes); conventional 8 months to 2 years (typical for custom space tanks) and two years before Lockheed's printed domes."),
-         notes="No list price for a conventional small titanium tank was found; the Aerospace Corporation compendium notes 'cost data is very limited'."),
+         notes="No list price for a conventional small titanium tank was found; the Aerospace Corporation compendium notes 'cost data is very limited'. Tanks for 180-1,200 kg smallsats (SDA tranches, larger Earth-observation satellites) are larger products and are left out; an earlier draft that counted all 955 non-broadband smallsats launched in 2025 gave 75-600 tanks."),
     dict(P2_COMMON, scope="exact part", customer_type="satellite makers", role="end buyer", counts_in_total=1,
          example_buyers="ESPA-class buses: York Space, Apex, Terran Orbital (Lockheed Martin), Blue Canyon (RTX), Millennium (Boeing), SDL's own missions",
          unit_counted="half-ESPA-class printed tanks a year (exact design and close variants)",
-         units_low=2, units_mid=10, units_high=40,
+         units_low=2, units_mid=5, units_high=20,
          price_am_usd_low=30000, price_am_usd_mid=40000, price_am_usd_high=60000,
          evidence="SDL estimate (price); units estimate (no orders disclosed)", status="estimate",
          sources="sdl_ssc24;sdl_brochure",
-         method="units est.: qualified 2024 and 'ready for AI&T', no orders disclosed; 2-40 a year if one to four bus lines adopt it"),
+         method="units est.: qualified 2024 and 'ready for AI&T', no orders disclosed; 2-20 a year if one or two bus lines adopt it"),
     dict(P2_COMMON, scope="market family", customer_type="satellite makers", role="end buyer", counts_in_total=1,
          example_buyers="commercial Earth-observation and science smallsat makers; NASA and university missions",
          unit_counted="small liquid-propellant tanks a year",
-         units_low=40, units_mid=120, units_high=330,
-         evidence="estimate from BryceTech counts", status="estimate",
+         units_low=21, units_mid=38, units_high=48,
+         evidence="estimate from the family total", status="estimate",
          sources="bryce_smallsats2026;aero_compendium2024",
-         method="est.: about half of the family total (commercial and science smallsats), less the exact-part row"),
+         method="est.: about half of the family total (commercial and science smallsats), less the exact-part row: 23 - 2 = 21; 42.5 - 5 = 38; 68 - 20 = 48"),
     dict(P2_COMMON, scope="market family", customer_type="defense primes", role="end buyer and maker", counts_in_total=1,
          example_buyers="Lockheed Martin (printed Ti tank domes on LM 2100), Northrop Grumman, L3Harris (ARDE tanks), Boeing Millennium, RTX",
          unit_counted="small and medium tanks a year for defense and government spacecraft",
-         units_low=20, units_mid=55, units_high=140,
+         units_low=12, units_mid=21, units_high=34,
          evidence="estimate", status="estimate",
          sources="lm_tank2018;bryce_smallsats2026",
-         method="est.: about a quarter of the family total (SDA tranches, tactical and NRO-class smallsats)"),
+         method="est.: about a quarter of the family total (tactical and government ESPA-class smallsats): 46 / 4 = 12; 85 / 4 = 21; 136 / 4 = 34"),
     dict(P2_COMMON, scope="market family", customer_type="startups", role="end buyer", counts_in_total=1,
          example_buyers="orbital transfer and in-space mobility startups (Momentus flew a Velo3D-printed tank on Vigoride 7; Impulse Space; Starfish Space); propulsion startups (Benchmark, Dawn Aerospace offer printed Ti or Inconel tanks)",
          unit_counted="small tanks a year",
-         units_low=13, units_mid=40, units_high=90,
+         units_low=11, units_mid=21, units_high=34,
          evidence="trade press; estimate", status="estimate",
          sources="aero_compendium2024",
-         method="est.: remainder of the family total"),
+         method="est.: remainder of the family total: 46 - 2 - 21 - 12 = 11; 85 - 5 - 38 - 21 = 21; 136 - 20 - 48 - 34 = 34"),
     dict(P2_COMMON, scope="market family", customer_type="AM service bureaus", role="maker for others (subset; not added)", counts_in_total=0,
          example_buyers="ATI Additive Manufacturing Products (SDL tanks), Velo3D Rapid Production Solutions, Sintavia and other LPBF titanium bureaus",
          unit_counted="printed tanks made for others a year (share of the rows above)",
-         units_low=5, units_mid=25, units_high=120,
+         units_low=2, units_mid=9, units_high=27,
          evidence="estimate", status="estimate",
          sources="sdl_brochure",
-         method="est.: printed share of the family 5-20%, most of it made by bureaus: 0.11 x 225 = 25"),
+         method="est.: printed share of the family 5-20%, most of it made by bureaus: 0.05 x 46 = 2; 0.11 x 85 = 9; 0.20 x 136 = 27"),
 ]
 
 # =================================================================================================
@@ -380,19 +395,19 @@ PART_ROWS += [
          example_buyers="CFM International (GE and Safran) for new engines; CFM-licensed engine shops; airlines and lessors indirectly",
          unit_counted="LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed",
          units_low=27000, units_mid=42000, units_high=58000,
-         price_am_usd_low=1000, price_am_usd_mid=2000, price_am_usd_high=3000,
-         price_conv_usd_low=1400, price_conv_usd_mid=2900, price_conv_usd_high=4300,
+         price_am_usd_low=700, price_am_usd_mid=2000, price_am_usd_high=3000,
+         price_conv_usd_low=1000, price_conv_usd_mid=2900, price_conv_usd_high=4300,
          lead_am_weeks_low=2, lead_am_weeks_high=6, lead_conv_weeks_low=26, lead_conv_weeks_high=78,
          benefit_usd_per_yr_mid=8287500,
          benefit_method="est.: a tip alloy with better oxidation and coking resistance cuts replacement nozzles by 25%: 0.25 x 5,000 replacement tips a year x $6,630 per nozzle assembly replaced (FAA AD 2024-19-07: $126,000 for a set of 19) = $8.29M/yr",
          evidence="deliveries and production counts primary (CFM, Safran, GE); tip price an estimate (no public price); nozzle-assembly price from an FAA AD",
          status="sourced (volumes); estimate (prices)",
-         sources="leap_deliveries;ge_auburn2014;ge_30000;ge_walnut;ge_playbook;faa_ad_2024_19_07;easa_ad_2024_0175;ge_casting;faa_ac33_15_3;edison_p3",
+         sources="leap_deliveries;ge_auburn2014;ge_30000;ge_walnut;ge_playbook;faa_ad_2024_19_07;easa_ad_2024_0175;ge_casting;faa_ac33_15_3;heppa2018;edison_p3",
          method=("units est. (rounded to the nearest 1,000), one tip per nozzle, 18-19 nozzles per engine: low = 1,407 engines (2024) x 18.5 x 1.05 spares = 27,300; mid = 2,100 engines (2026: 1,802 in 2025 x 1.15-1.19 guidance) x 18.5 x 1.08 = 42,000; "
                  "high = 2,600 engines (2028) x 19 x 1.17 = 57,800. Spares factor from GE's counts: 70,000 tips shipped Oct 2018-Jul 2021 against about 60,400 needed for new engines = 1.16. Cross-check: 8,000 tips delivered in 2017 against 459 engines x 18.5 = 8,500. "
-                 "Price est. (GE's internal cost, not a sale price): 20-40% of a $6,630 nozzle assembly, and 12.8 printer-hours a tip x $100-150 an hour = $1,280-1,920. "
+                 "Price est. (GE's internal cost, not a sale price): 20-40% of a $6,630 nozzle assembly, and 12.8 printer-hours a tip x $100-150 an hour = $1,280-1,920; Heppa 2018 (via Edison) gives 84.5 h for a 12-tip build on a 4-laser Concept Laser M3 = 7.0 h a tip, or $700-1,060 of machine time, which sets the low end at $700. "
                  "Conventional (brazed 20-part tip) = printed / 0.7, since GE says the printed tip is 30% cheaper. Lead est.: printed lots 2-6 weeks; cast or brazed parts 12-18 months (GE, for comparable cast parts)."),
-         notes="Coking forced 600-cycle nozzle replacements on a small LEAP-1A population (EASA AD 2024-0175) and caused a LEAP-1B in-flight shutdown (FAA, 2020). Alternate GE90-94B T25 housing: a one-time retrofit of about 400 engines, so it has far less volume."),
+         notes="Coking forced 600-cycle nozzle replacements on a small LEAP-1A population (EASA AD 2024-0175) and caused a LEAP-1B in-flight shutdown (FAA, 2020). Alternate GE90-94B T25 housing: a one-time retrofit of more than 400 engines, so it has far less volume. Auburn was sized for 35,000-40,000 tips a year (Heppa 2018); the mid and high assume capacity grew with LEAP rates. Two MRO respondents quoted $9,500-18,000 per spare fuel nozzle in 2018 (Heppa 2018), above the FAA AD's $6,630, so the benefit here may be low."),
     dict(P3_COMMON, scope="exact part", customer_type="aircraft-engine OEMs and their suppliers", role="end buyer (makes in-house)", counts_in_total=1,
          example_buyers="CFM International (GE Aerospace and Safran); nozzle-assembly part numbers listed under Parker Aerospace on a parts-broker site (unconfirmed)",
          unit_counted="tips for new LEAP engines a year",
@@ -421,12 +436,12 @@ PART_ROWS += [
          price_am_usd_low=800, price_am_usd_mid=1950, price_am_usd_high=3200,
          price_conv_usd_low=400, price_conv_usd_mid=1800, price_conv_usd_high=3000,
          lead_am_weeks_low=2, lead_am_weeks_high=8, lead_conv_weeks_low=8, lead_conv_weeks_high=39,
-         benefit_usd_per_yr_mid=3077700,
+         benefit_usd_per_yr_mid=641700,
          benefit_method=("est., two parts: (1) a cheaper or faster-building printable titanium cuts the printed price 20%: 0.20 x 530 x $1,950 = $0.21M/yr; "
-                         "(2) faster qualification converts 10 more bracket types per aircraft a year on 145 aircraft = 1,450 brackets, each 30% lighter than the machined one (Airbus bracket: 0.5 kg x 0.3 = 0.15 kg, est.) at $13,200 of discounted lifetime fuel per kg saved = $1,980 a bracket, $2.87M/yr; total $3.08M/yr"),
+                         "(2) faster qualification converts 10 more bracket types per aircraft a year on 145 aircraft = 1,450 brackets, each 30% lighter than the machined one (Airbus bracket: 0.5 kg x 0.3 = 0.15 kg, est.) at $2,000 of fuel per kg saved over a 25-year life = $300 a bracket, $0.435M/yr; total $0.64M/yr. Fuel value: Laureijs 2017 gives $1,300 (base fuel price) to $3,000 (high) over 10 years for 1.66 kg saved, discounted at 7% = $783-1,807/kg; x 1.659 for 25 years at 7% = $1,300-3,000/kg, geometric mean about $2,000/kg"),
          evidence="deliveries primary; parts per aircraft and prices estimates (Laureijs 2017 cost model; Norsk claims)",
          status="estimate",
-         sources="aircraft_deliveries;airbus2017_bracket;airbus2026_ti;norsk_fortune2017;laureijs2017;edison_p4;hrushko2026;yusuf2019;bcg2024_forging;arxiv_weight",
+         sources="aircraft_deliveries;airbus2017_bracket;airbus2026_ti;norsk_fortune2017;laureijs2017;edison_p4;hrushko2026;yusuf2019;bcg2024_forging",
          method=("units est.: A350 pylon brackets (1-4 per aircraft) + Norsk parts on the 787 (4 per aircraft) + other A350 printed Ti brackets: low (2024) 57 + 51 x 4 + 30 = 291; mid (2026) 60 x 2 + 90 x 4 + 50 = 530; high (2028, A350 rate 12 a month) 144 x 4 + 120 x 4 + 300 = 1,356. "
                  "Printed price mid est. = (120 x $800 + 360 x $2,500 + 50 x $800) / 530 = $1,955, rounded to $1,950; $2,500 per Norsk part is a 2017 trade-press figure; the high end is Laureijs' modeled $3,200 for a printed Ti engine bracket at 1,000 a year. "
                  "Conventional: Laureijs' forged bracket about $400; machined from plate at buy-to-fly 8-20:1 (est. $300-$3,000). Lead: printed 'a few weeks' (Airbus 2026); conventional 8-20 weeks with stock on hand, about 9 months for titanium (BCG 2024)."),
@@ -596,17 +611,17 @@ PART_ROWS += [
          units_low=1300, units_mid=5000, units_high=20000,
          price_am_usd_low=300, price_am_usd_mid=1500, price_am_usd_high=5000,
          price_conv_usd_low=600, price_conv_usd_mid=3000, price_conv_usd_high=10000,
-         lead_am_weeks_low=0.4, lead_am_weeks_high=3, lead_conv_weeks_low=17, lead_conv_weeks_high=104,
+         lead_am_weeks_low=0.4, lead_am_weeks_high=3, lead_conv_weeks_low=17, lead_conv_weeks_high=121,
          benefit_usd_per_yr_mid=3281250,
          benefit_method=("est.: printing on demand removes the stock held to cover an 18-24 month lead time: 5,000 parts x $1,500 x 1.75 years x 25% a year carrying cost = $3.28M/yr. "
                          "A qualified corrosion-resistant printable aluminum alloy widens this to aluminum spares that today are either redesigned in titanium (as this bracket was) or wait for a conventional source"),
          evidence="lead times and examples primary (af.mil, DLA, GAO); family volumes and prices estimates",
          status="estimate",
-         sources="af_f22_2019;dla_bumpers2024;navair2018;aflcmc_rso;tinker_tf33;gao_26_107890;c5_cover;ez_sb_19_01;frc_east;edison_p5",
+         sources="af_f22_2019;dla_bumpers2024;navair2018;aflcmc_rso;tinker_tf33;gao_26_107890;c5_cover;ez_sb_19_01;frc_east;tepylo2019;ghadge2018;edison_p5",
          method=("units est.: no total is published. Anchors: one DLA buy of 1,300 printed F-15 pylon bumpers (2024) sets the low end; NAVAIR aimed for 1,000 approved AM part numbers (2018); mid assumes about 1,000 metal part numbers bought 5 a year; high 2,000 part numbers x 10. "
                  "Price est.: $300 (a small printed part) to $5,000 for a machined-and-inspected titanium part; conventional est. 2x the printed price for small-lot obsolete parts (the C-5 cover, polymer, was $10,000 against $300). "
-                 "Lead: printed 3 days (F-22 bracket) to 21 days (TF33 gasket); conventional 120-136 days (TF33 gasket) to 18-24 months ('many of our parts', AFLCMC)."),
-         notes="The depot-delay problem is large: 73% of aircraft left depot late in FY2024 (GAO). The readiness value of shorter depot flow (60-70 days for complex printed parts, per the 574th AMXS) is not priced here."),
+                 "Lead: printed 3 days (F-22 bracket) to 21 days (TF33 gasket); conventional 120-136 days (TF33 gasket) to 18-24 months ('many of our parts', AFLCMC); Navy AM-candidate parts took 8-28 months the conventional way (Tepylo 2019), which sets the high end at 121 weeks."),
+         notes="The depot-delay problem is large: 73% of aircraft left depot late in FY2024 (GAO). The readiness value of shorter depot flow (60-70 days for complex printed parts, per the 574th AMXS) is not priced here. A five-year simulation put conventional inventory holding costs above $4.5M against about $1M with AM (Ghadge 2018), the mechanism behind the benefit column. The Rapid Sustainment Office was said to have hundreds to low thousands of AM parts by 2023-24 (trade press, via Edison), consistent with the low-to-mid range."),
     dict(P5_COMMON, scope="exact part", customer_type="depots and MRO shops", role="end buyer", counts_in_total=1,
          example_buyers="Ogden Air Logistics Complex, 574th Aircraft Maintenance Squadron (Hill AFB, Utah): F-22 depot maintenance",
          unit_counted="F-22 kick-panel brackets a year",
