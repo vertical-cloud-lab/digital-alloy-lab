@@ -26,10 +26,11 @@ TITLE = "Copper DED or aluminum LPBF first? The study's answer, for the PIs (pre
 QMAP = {
     "Q1": ("1 (which machine first)",
            "Wave A, pings 1–3, as drafted",
-           "A yes keeps the order and starts the slow steps now. A no should name what changes the order; the video "
-           "gives four triggers (the ONR Young Investigator proposal funded, no usable aluminum powder from the "
-           "atomizer, first-year throughput as the only goal, the LPBF slipping past 15 weeks), and decision 1 is "
-           "reopened with the twin in `compare/`."),
+           "A yes keeps the order and starts the slow steps now. A no should name what changes the order. The video "
+           "gives two triggers that would put the DED first (first-year throughput as the only goal; no usable "
+           "aluminum powder from the atomizer, with no blended feed to fall back on) and two that would start it in "
+           "parallel (the ONR Young Investigator proposal funded; the LPBF slipping past its 15-week top). Either "
+           "reopens decision 1, with the twin in `compare/`."),
     "Q2": ("4 (is pure copper a requirement)",
            "Ping 2, the trial (pure copper by TIG); ping 10's heat-source child",
            "No keeps 1 kW of IR, as the study suggests. Yes needs about 2 kW of IR on the panel on the atomizer's "
@@ -102,7 +103,7 @@ def main():
         f"Melt-pool model: {study('custom-ded/sim/meltpool/README.md')}",
         f"Fast track and Pareto study: {study('custom-ded/fast-track/README.md')}",
         f"Safety: {study('custom-ded/safety/README.md')}",
-        f"The animation: {study('custom-ded/media/README.md')}",
+        f"The animation: {study('custom-ded/media/README.md')} (on its own, without narration: https://www.youtube.com/watch?v=fiUeDxkCFAE)",
         f"Drafted next steps: {study('custom-ded/pings/README.md')}",
         f"Script, number check and the code that made this video: {here('custom-ded/media/status-video/README.md')}",
         "",
@@ -142,7 +143,12 @@ def write_questions(tl, study):
         md.append(f"| {n} | {at} | {who[n].removeprefix('For ')} | {q.replace(chr(0xa0), ' ')} | {dec} | {ping} "
                   f"| {change} |")
     assert set(QMAP) == {n for _, n, _ in tl["questions"]}
-    md += ["", "To turn answers into pings: copy each answer under its question here, with a link to the comment, "
+    md += ["", "Not asked in the video, so they stand as the study recommends unless someone objects: decision 6 "
+           "(atmosphere: the flow-purged Class 1 chamber), 7 (motion: the XY table), 9 (skip the arc fast track: the "
+           "trial at Mines gives the same walls at no capital), 10 (take the rack variant; measure the doors) and 11 "
+           "(ask EHS to extend the approval to nickel-bearing copper powders). The video shows the fast track and the "
+           "rack variant but asks about neither.",
+           "", "To turn answers into pings: copy each answer under its question here, with a link to the comment, "
            "then edit the drafted ping it feeds so the child starts from the answer."]
     (HERE / "questions.md").write_text("\n".join(md) + "\n")
     print(f"wrote questions.md ({'with' if vid else 'without'} video links)")
