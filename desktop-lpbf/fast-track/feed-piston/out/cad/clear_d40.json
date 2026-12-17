@@ -1,0 +1,296 @@
+[
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 0.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Bracket plate extension, 6061 10 mm, bolted to MK-15's -x edge, on both base rails (FPV-12)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 0.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Bracket plate extension, 6061 10 mm, bolted to MK-15's -x edge, on both base rails (FPV-12)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 0.5,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 3.0,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 3.0,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose rod gland, 304, two FKM O-rings, 2 x M4 into deck taps (FPV-10)",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 3.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose rod gland, 304, two FKM O-rings, 2 x M4 into deck taps (FPV-10)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 3.16,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose arm clamp screw, M4",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 3.5,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 4.3,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 4.3,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+  "gap_mm": 5.2,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 7.4,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+  "gap_mm": 7.74,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm clamp screw, M4",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 8.71,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose gland screws, M4 x 20 with bonded seals (2)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 9.5,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Argon bleed line, 1/8 in. PFA, a service loop to the gas panel's needle valve (FPV-20)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 10.67,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose gland screws, M4 x 20 with bonded seals (2)",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 11.5,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Argon bleed line, 1/8 in. PFA, a service loop to the gas panel's needle valve (FPV-20)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 12.96,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 17.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 17.01,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+  "gap_mm": 19.33,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 21.97,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 22.63,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 23.54,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Argon bleed line, 1/8 in. PFA, a service loop to the gas panel's needle valve (FPV-20)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 25.57,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 26.0,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 26.0,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 26.0,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 26.48,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 30.0,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 30.02,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm clamp screw, M4",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 30.71,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Argon bleed line, 1/8 in. PFA, a service loop to the gas panel's needle valve (FPV-20)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 32.82,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+  "gap_mm": 40.09,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+  "gap_mm": 42.83,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 42.98,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+  "ft1": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+  "gap_mm": 43.64,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+  "gap_mm": 47.5,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose rod gland, 304, two FKM O-rings, 2 x M4 into deck taps (FPV-10)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 51.35,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 51.88,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose gland screws, M4 x 20 with bonded seals (2)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 53.86,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 54.14,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm clamp screw, M4",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 54.97,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Argon bleed line, 1/8 in. PFA, a service loop to the gas panel's needle valve (FPV-20)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 55.41,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 57.76,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose stage riser, 6061, 64 x 64 x 35 (FPV-12)",
+  "ft1": "X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+  "gap_mm": 65.09,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Zaber X-VSR20A-E01 dose stage (second; FPV-01)",
+  "ft1": "X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+  "gap_mm": 67.34,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose X-VSR20A platform",
+  "ft1": "X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+  "gap_mm": 69.39,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 71.93,
+  "bed_pz": 0.0
+ }
+]
