@@ -176,9 +176,9 @@ def option_se(opt, f, field):
         wall = se_kaden_sphere(f, m["sigma"], m["mu_r"], m["t"], opt["a"])
         aps = []
         for name, L, D, n in opt["openings"]:
-            # an opening leaks magnetic field by its Bethe polarizability below resonance, by lambda/2L above
-            s = se_aperture_h(D) if D > 0 else se_aperture_e(f, L)
-            s = min(s, se_aperture_e(f, L)) if f > C0 / (20 * L) else s
+            # an opening leaks magnetic field by its Bethe polarizability well below resonance and by lambda/2L
+            # toward it; the smaller of the two keeps the curve continuous
+            s = min(se_aperture_h(D) if D > 0 else SE_CAP, se_aperture_e(f, L))
             aps += [s] * n
     else:
         zw = ETA0 if field == "plane" else zw_electric(f, R_NEAR)
@@ -189,6 +189,32 @@ def option_se(opt, f, field):
     # openings can only lower the wall's SE; the amplitude sum is a worst case, so clip it at 0 dB
     total = max(0.0, min(wall, combine([wall] + aps)))
     return wall, total
+
+
+def checks_summary():
+    """What the FEM (GetDP) and FDTD (Meep) checks say about these formulas (run getdp_check.py, meep_check.py)."""
+    out = {}
+    g = OUT / "getdp_check.json"
+    if g.exists():
+        rows = json.loads(g.read_text())["cases"]
+        ring = [r for r in rows if r["geometry"] == "ring"]
+        rect = [r for r in rows if r["geometry"].startswith("rect")]
+        out["getdp_2d_magnetodynamic"] = dict(
+            ring_vs_kaden_cylinder=f"{len(ring)} cases (Al, steel, Electrifi; 60 Hz-2 MHz): FEM within "
+                                   f"{max(abs(r['diff_dB']) for r in ring):.2f} dB of the formula (simulated)",
+            box_section_vs_equal_area_cylinder=f"1590D long section, Al: {min(r['diff_dB'] for r in rect):+.1f} to "
+                                               f"{max(r['diff_dB'] for r in rect):+.1f} dB vs the formula, depending on "
+                                               "the field's direction (simulated): the equal-area model overstates "
+                                               "the box by up to ~2 dB for a field along its length and understates "
+                                               "it by up to ~10 dB for a field across it",
+            file="out/getdp_check.json")
+    m = OUT / "meep_check.json"
+    if m.exists():
+        mm = json.loads(m.read_text())["materials"]
+        out["meep_1d_fdtd_plane_wave"] = {k: f"FDTD within {v['max_abs_diff_dB']} dB of the sheet formula, "
+                                             f"100 MHz-1 GHz (simulated)" for k, v in mm.items()}
+        out["meep_1d_fdtd_plane_wave"]["file"] = "out/meep_check.json"
+    return out
 
 
 def main():
@@ -228,6 +254,7 @@ def main():
                       magnetic_wall_SE_dB_at_100kHz=round(se_kaden_sphere(1e5, m["sigma"], m["mu_r"], m["t"], 0.069), 1),
                       magnetic_wall_SE_dB_at_60Hz=round(se_kaden_sphere(60.0, m["sigma"], m["mu_r"], m["t"], 0.069), 2))
     res["filament_numbers"] = fil
+    res["solver_checks"] = checks_summary()
     # sweep for the plots
     fs = np.logspace(1, 9, 161)
     sweep = {"f_Hz": fs.tolist()}

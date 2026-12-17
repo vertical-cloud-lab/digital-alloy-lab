@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import os
 import pathlib
 import subprocess
@@ -45,21 +46,29 @@ def to_mm(v):
 # ------------------------------------------------------------------------------------------------
 # net classes and rules (JLC 4-layer standard capability, with margin)
 # ------------------------------------------------------------------------------------------------
-RULES = dict(clearance=0.2, track=0.2, via=0.6, drill=0.3, edge=0.5)
+# pin-row y of the edge connectors, from KiCad 9's own 3D models (enclosure agent, 2026-12-17): DB-25 flange face on
+# the wall's inner face at y = 101 (13.1 mm in front of pin row 1); terminal blocks' mating faces at the board edge
+PIN_Y = {"J2": 87.9, "J3": 92.0, "J4": 92.0, "J1": 90.0}
+
+RULES = dict(clearance=0.15, track=0.2, via=0.6, drill=0.3, edge=0.5)
 CLASSES = {
-    "Default": dict(clearance=0.2, track=0.2, via=0.6, drill=0.3),
-    "Power": dict(clearance=0.25, track=0.5, via=0.8, drill=0.4),
-    "Entry": dict(clearance=0.5, track=0.8, via=0.8, drill=0.4),        # 24 V before the buck (surge to ~94 V)
+    "Default": dict(clearance=0.15, track=0.2, via=0.6, drill=0.3),
+    "Power": dict(clearance=0.15, track=0.4, via=0.6, drill=0.3),
+    "Ground": dict(clearance=0.15, track=0.3, via=0.6, drill=0.3),
+    "Entry": dict(clearance=0.6, track=0.8, via=0.8, drill=0.4),        # 24 V before and around the buck (surge to ~94 V)
     "RS422": dict(clearance=0.2, track=0.25, via=0.6, drill=0.3, dp_gap=0.2),
 }
 ENTRY_NETS = {"+24V_IN", "+24V_F", "+24V", "BUCK_SW"}
-POWER_NETS = (D.POWER_NETS - ENTRY_NETS) | {"+3V3_AUX"}
+GROUND_NETS = {"GND", "GND_H", "GND_L", "0V_F", "CHASSIS", "CHASSIS_E"}
+POWER_NETS = (D.POWER_NETS - ENTRY_NETS - GROUND_NETS) | {"+3V3_AUX"}
 RS422_NETS = {n for pr in D.PAIRS for n in pr}
 
 
 def netclass_of(n):
     if n in ENTRY_NETS:
         return "Entry"
+    if n in GROUND_NETS:
+        return "Ground"
     if n in POWER_NETS:
         return "Power"
     if n in RS422_NETS:
@@ -129,8 +138,73 @@ class Occupancy:
         self.g[a:b, c:d] = True
 
 
+GROUNDS = {"GND", "GND_H", "GND_L", "0V_F"}
+NETS = D.nets()
+INDEX = {p.ref: i for i, p in enumerate(D.PARTS)}
+
+
+def is_passive(ref):
+    return re.match(r"^(R|C|L|D|F|TP)\d", ref) is not None
+
+
+def anchor_for(p, placed):
+    """Which placed part this one should sit next to, and on which nets: the most specific shared net wins, then a
+    non-passive anchor, then the nearest in design order. Decoupling parts (no local net) go to the nearest preceding
+    IC that shares a rail."""
+    if "near" in p.fields:
+        r = p.fields["near"]
+        shared = [n for n in set(p.pins.values()) if n and n in D.PARTS[INDEX[r]].pins.values()]
+        return r, shared
+    best = None
+    for n in set(p.pins.values()):
+        if not n or n in GROUNDS or len(NETS[n]) > 6:
+            continue
+        for (r, _pin) in NETS[n]:
+            if r == p.ref or r not in placed:
+                continue
+            key = (len(NETS[n]), is_passive(r), abs(INDEX[r] - INDEX[p.ref]))
+            if best is None or key < best[0]:
+                best = (key, r, n)
+    if best:
+        return best[1], [best[2]]
+    best = None
+    for n in set(p.pins.values()):
+        if not n or n in GROUNDS:
+            continue
+        for (r, _pin) in NETS[n]:
+            if r == p.ref or r not in placed or is_passive(r):
+                continue
+            d = INDEX[p.ref] - INDEX[r]
+            key = (0 if d > 0 else 1, abs(d))
+            if best is None or key < best[0]:
+                best = (key, r, n)
+    if best:
+        return best[1], [best[2]]
+    # ground-only parts (ground test points): next to the nearest placed part of the same block
+    same = [q.ref for q in D.PARTS if q.block == p.block and q.ref in placed and q.ref != p.ref]
+    if same:
+        r = min(same, key=lambda q: (is_passive(q), abs(INDEX[q] - INDEX[p.ref])))
+        return r, [n for n in set(p.pins.values()) if n]
+    return None, []
+
+
+def inside_any(box, rects):
+    x0, y0, x1, y1 = box
+    return any(x0 >= a and y0 >= b and x1 <= c and y1 <= d for (a, b, c, d) in rects)
+
+
+def domain_rects(dom):
+    """Where a part of this domain may sit: its domain rectangles, 0.4 mm in from the barriers, 0.6 mm from edges."""
+    if dom not in D.DOMAINS:
+        return [(0.6, 0.6, D.BOARD_W - 0.6, D.BOARD_H - 0.6)]
+    out = []
+    for (a, b, c, d) in D.DOMAINS[dom][1]:
+        out.append((max(a + 0.4, 0.6), max(b + 0.4, 0.6), min(c - 0.4, D.BOARD_W - 0.6), min(d - 0.4, D.BOARD_H - 0.6)))
+    return out
+
+
 def pack(fp, region, occ, margin=0.35, step=0.5):
-    """First fit, reading order, inside region; fp is already at orientation 0 at (0, 0)."""
+    """First fit, reading order, inside region; fp is already at its orientation."""
     fp.SetPosition(V(0, 0))
     x0, y0, x1, y1 = bbox_mm(fp)
     w, h = x1 - x0, y1 - y0
@@ -147,6 +221,116 @@ def pack(fp, region, occ, margin=0.35, step=0.5):
             x += step
         y += step
     return False
+
+
+def place_near(p, fp, anchor, shared, occ, fps, window=10.0, margin=0.15):
+    afp = fps[anchor]
+    targets = [(to_mm(q.GetPosition().x), to_mm(q.GetPosition().y)) for q in afp.Pads()
+               if q.GetNetname() in shared] or [(to_mm(afp.GetPosition().x), to_mm(afp.GetPosition().y))]
+    rects = domain_rects(p.domain)
+    tx = np.array([t[0] for t in targets])
+    ty = np.array([t[1] for t in targets])
+    for win in (window, 2.5 * window, 200.0):
+        cands = []
+        for ang in (0, 90, 180, 270):
+            fp.SetOrientationDegrees(ang)
+            fp.SetPosition(V(0, 0))
+            bb = bbox_mm(fp)
+            mine = [(to_mm(q.GetPosition().x), to_mm(q.GetPosition().y)) for q in fp.Pads() if q.GetNetname() in shared]
+            if not mine:
+                mine = [(0.0, 0.0)]
+            xs = np.arange(max(0.0, tx.min() - win), min(D.BOARD_W, tx.max() + win), 0.25)
+            ys = np.arange(max(0.0, ty.min() - win), min(D.BOARD_H, ty.max() + win), 0.25)
+            X, Y = np.meshgrid(xs, ys)
+            d = np.full(X.shape, np.inf)
+            for (mx, my) in mine:
+                for (a, b) in targets:
+                    d = np.minimum(d, np.hypot(X + mx - a, Y + my - b))
+            d = d + (0.0 if ang in (0, 180) else 0.05)
+            cands.append((d.ravel(), X.ravel(), Y.ravel(), ang, bb))
+        dist = np.concatenate([c[0] for c in cands])
+        order = np.argsort(dist, kind="stable")
+        sizes = np.cumsum([0] + [len(c[0]) for c in cands])
+        for k in order[:60000]:
+            ci = int(np.searchsorted(sizes, k, side="right") - 1)
+            d_, X_, Y_, ang, bb = cands[ci]
+            j = k - sizes[ci]
+            x, y = float(X_[j]), float(Y_[j])
+            box = (x + bb[0] - margin, y + bb[1] - margin, x + bb[2] + margin, y + bb[3] + margin)
+            if not inside_any((box[0] + margin, box[1] + margin, box[2] - margin, box[3] - margin), rects):
+                continue
+            if occ.free(box):
+                fp.SetOrientationDegrees(ang)
+                fp.SetPosition(V(x, y))
+                occ.mark(box)
+                return True
+    return False
+
+
+def domain_poly(dom):
+    """The domain's area as one polygon (LOGIC is an L: the top band plus the column right of B3)."""
+    rects = D.DOMAINS[dom][1]
+    if len(rects) == 1:
+        x0, y0, x1, y1 = rects[0]
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    (ax0, ay0, ax1, ay1), (bx0, by0, bx1, by1) = rects
+    assert abs(bx1 - ax1) < 1e-6 and abs(by0 - ay1) < 1e-6
+    return [(ax0, ay0), (ax1, ay0), (ax1, by1), (bx0, by1), (bx0, ay1), (ax0, ay1)]
+
+
+def add_zone(board, layer, net, pts, prio=0, name=""):
+    z = pcbnew.ZONE(board)
+    z.SetLayer(layer)
+    z.SetNet(net)
+    z.SetAssignedPriority(prio)
+    z.SetLocalClearance(mm(0.3))
+    z.SetMinThickness(mm(0.2))
+    z.SetThermalReliefGap(mm(0.3))
+    z.SetThermalReliefSpokeWidth(mm(0.4))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    if name:
+        z.SetZoneName(name)
+    o = z.Outline()
+    o.NewOutline()
+    for (px, py) in pts:
+        o.Append(mm(px), mm(py))
+    board.Add(z)
+    return z
+
+
+def write_project(pcb_path):
+    """Merge the net classes and the board's design rules into the board's .kicad_pro (KiCad 9 keeps them there,
+    not in the .kicad_pcb). Other keys (the schematic's) are left as they are."""
+    pro = pathlib.Path(pcb_path).with_suffix(".kicad_pro")
+    d = json.loads(pro.read_text()) if pro.exists() else {"meta": {"filename": pro.name, "version": 3}}
+    classes = []
+    for name, c in CLASSES.items():
+        classes.append({"name": name, "clearance": c["clearance"], "track_width": c["track"], "via_diameter": c["via"],
+                        "via_drill": c["drill"], "diff_pair_width": c["track"], "diff_pair_gap": c.get("dp_gap", 0.25),
+                        "diff_pair_via_gap": 0.25, "microvia_diameter": 0.3, "microvia_drill": 0.1, "bus_width": 12,
+                        "wire_width": 6, "line_style": 0, "priority": 2147483647 if name == "Default" else len(classes),
+                        "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"})
+    patterns = [{"netclass": netclass_of(n), "pattern": n} for n in sorted(D.nets()) if netclass_of(n) != "Default"]
+    d["net_settings"] = {"classes": classes, "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None,
+                         "netclass_patterns": patterns}
+    board = d.setdefault("board", {})
+    ds = board.setdefault("design_settings", {})
+    rules = ds.setdefault("rules", {})
+    rules.update({"min_clearance": RULES["clearance"], "min_track_width": 0.15, "min_via_diameter": 0.5,
+                  "min_via_annular_width": 0.1, "min_through_hole_diameter": 0.3, "min_hole_clearance": 0.25,
+                  "min_hole_to_hole": 0.25, "min_copper_edge_clearance": RULES["edge"], "min_silk_clearance": 0.0,
+                  "min_text_height": 0.6, "min_text_thickness": 0.1, "allow_blind_buried_vias": False,
+                  "allow_microvias": False, "min_resolved_spokes": 1})
+    ds.setdefault("track_widths", [0.0, 0.2, 0.25, 0.5, 0.8])
+    ds.setdefault("via_dimensions", [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.6, "drill": 0.3},
+                                     {"diameter": 0.8, "drill": 0.4}])
+    # silkscreen-only DRC findings are cosmetic here; keep them as warnings, not errors
+    sev = ds.setdefault("rule_severities", {})
+    sev.update({"silk_overlap": "ignore", "silk_over_copper": "warning", "silk_edge_clearance": "warning",
+                "lib_footprint_issues": "ignore", "lib_footprint_mismatch": "ignore"})
+    pro.write_text(json.dumps(d, indent=2) + "\n")
+    return pro
 
 
 # ------------------------------------------------------------------------------------------------
@@ -230,14 +414,13 @@ def build():
         fp.Reference().SetTextSize(V(0.8, 0.8))
         fp.Reference().SetTextThickness(mm(0.12))
         fp.Value().SetVisible(False)
-        if p.lcsc:
-            fp.SetField("LCSC", p.lcsc)
-        if p.mpn:
-            fp.SetField("MPN", p.mpn)
+        for k, v in (("LCSC", p.lcsc), ("MPN", p.mpn)):
+            if v:
+                fp.SetField(k, v)
+                fp.GetFieldByName(k).SetVisible(False)
         if p.ref.startswith(("TP", "MH")):
             fp.SetExcludedFromBOM(True)
             fp.SetExcludedFromPosFiles(True)
-            fp.SetBoardOnly(True)
         if p.dnp:
             fp.SetDNP(True)
             fp.SetExcludedFromPosFiles(True)
@@ -253,27 +436,27 @@ def build():
         x, y, how = p.pos
         if how == "edge":                         # DB-25: x = shell center, y = board edge
             fp.SetOrientationDegrees(0)
-            fp.SetPosition(V(x + 16.62, y - 9.90))
+            fp.SetPosition(V(x + 16.62, PIN_Y["J2"]))     # flange face on the box wall's inner face (y = 101)
         elif how == "usb+x":
             def pred(f, cx, cy):
                 b = bbox_mm(f)
                 return abs(b[2] - cx - 27.3) < 0.6        # the USB end (27.3 from the center) points to +x
             orient(fp, (x, y), pred)
         elif how == "side1_up":
-            n_side2 = {"SOIC-16W": "9", "SOIC-8": "5", "SMDIP-8": "5"}
-            key = next(k for k in n_side2 if k in p.footprint)
-            orient(fp, (x, y), lambda f, cx, cy: pad_xy(f, "1")[1] < cy - 1 and pad_xy(f, n_side2[key])[1] > cy + 1)
+            npads = {"SOIC-16W": 16, "SOIC-8": 8, "SMDIP-8": 8, "VSSOP-8": 8}
+            n = next(v for k, v in npads.items() if k in p.footprint)
+            orient(fp, (x, y), lambda f, cx, cy: all(pad_xy(f, str(i))[1] < cy - 1 for i in range(1, n // 2 + 1))
+                   and all(pad_xy(f, str(i))[1] > cy + 1 for i in range(n // 2 + 1, n + 1)))
         elif how == "pins_down":
             orient(fp, (x, y), lambda f, cx, cy: pad_xy(f, "1")[1] < pad_xy(f, "4")[1] - 7)
         elif how == "led_down":
-            orient(fp, (x, y), lambda f, cx, cy: pad_xy(f, "1")[1] > cy + 1 and pad_xy(f, "4")[1] < cy - 1)
+            orient(fp, (x, y), lambda f, cx, cy: all(pad_xy(f, i)[1] > cy + 1 for i in "12")
+                   and all(pad_xy(f, i)[1] < cy - 1 for i in "34"))
         elif p.ref in ("J1", "J3", "J4"):        # pluggable headers: x = center, opening flush with the edge
             n = len([k for k in p.pins])
             pitch = 5.08 if p.ref == "J1" else 3.81
             fp.SetOrientationDegrees(0)
-            fp.SetPosition(V(0, 0))
-            bot = bbox_mm(fp)[3]
-            fp.SetPosition(V(x - (n - 1) * pitch / 2, D.BOARD_H + 0.05 - bot))
+            fp.SetPosition(V(x - (n - 1) * pitch / 2, PIN_Y[p.ref]))    # mating face at the board edge
         else:
             fp.SetOrientationDegrees(how)
             fp.SetPosition(V(x, y))
@@ -282,37 +465,43 @@ def build():
         placed.append(p.ref)
 
     misses = []
-    for p in deferred:
+    placed_set = set(placed)
+    # non-passives first (transistors, headers), then the passives in design order
+    for p in sorted(deferred, key=lambda q: (is_passive(q.ref), INDEX[q.ref])):
         fp = fps[p.ref]
-        fp.SetOrientationDegrees(0)
-        if not pack(fp, D.REGIONS[p.block], occ):
-            if not pack(fp, D.REGIONS[p.block], occ, margin=0.15, step=0.25):
-                misses.append(p.ref)
+        anchor, shared = anchor_for(p, placed_set)
+        ok = False
+        if anchor:
+            ok = place_near(p, fp, anchor, shared, occ, fps)
+        if not ok:
+            fp.SetOrientationDegrees(0)
+            ok = pack(fp, D.REGIONS[p.block], occ) or pack(fp, D.REGIONS[p.block], occ, margin=0.15, step=0.25)
+        if ok:
+            placed_set.add(p.ref)
+        else:
+            misses.append(p.ref)
     if misses:
-        print("NOT PLACED (region full):", misses)
+        print("NOT PLACED:", misses)
 
     # ground planes on In1 per domain, and pours on F/In2/B (lower priority) after routing
-    def rect_zone(layer, net, rects, prio=0, name=""):
-        for (x0, y0, x1, y1) in rects:
-            z = pcbnew.ZONE(board)
-            z.SetLayer(layer)
-            z.SetNet(netinfo[net])
-            z.SetAssignedPriority(prio)
-            z.SetLocalClearance(mm(0.3))
-            z.SetMinThickness(mm(0.2))
-            z.SetThermalReliefGap(mm(0.3))
-            z.SetThermalReliefSpokeWidth(mm(0.4))
-            z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
-            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-            if name:
-                z.SetZoneName(name)
-            o = z.Outline()
-            o.NewOutline()
-            for (px, py) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
-                o.Append(mm(px), mm(py))
-            board.Add(z)
-    for dom, (gnd, rects) in D.DOMAINS.items():
-        rect_zone(pcbnew.In1_Cu, gnd, rects, prio=1, name=f"{dom} plane")
+    # thermal vias in the buck's exposed pad (0.3 mm drills: JLC's standard), locked so the router keeps clear of them
+    u1 = fps["U1"]
+    ep = next(q for q in u1.Pads() if q.GetNumber() == "9" and q.GetSize().x > mm(2))
+    c = ep.GetPosition()
+    ang = math.radians(u1.GetOrientationDegrees())
+    for dx, dy in ((-0.6, -0.85), (0.6, -0.85), (-0.6, 0.85), (0.6, 0.85)):
+        rx = dx * math.cos(ang) + dy * math.sin(ang)
+        ry = -dx * math.sin(ang) + dy * math.cos(ang)
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pcbnew.VECTOR2I(c.x + mm(rx), c.y + mm(ry)))
+        v.SetWidth(mm(0.6))
+        v.SetDrill(mm(0.3))
+        v.SetNet(netinfo["GND"])
+        v.SetLocked(True)
+        board.Add(v)
+
+    for dom, (gnd, _r) in D.DOMAINS.items():
+        add_zone(board, pcbnew.In1_Cu, netinfo[gnd], domain_poly(dom), prio=1, name=f"{dom} plane")
 
     # isolation keep-outs on every copper layer (no tracks, vias or pours), with slivers between the DC-DC
     # modules' pins 2 and 3 where the band has to open for them
@@ -331,17 +520,33 @@ def build():
         for (px, py) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
             o.Append(mm(px), mm(py))
         board.Add(z)
-    mods = sorted(to_mm(fps[r].GetPosition().x) for r in ("PS1", "PS2"))
-    xs = [0.0]
-    for mx in mods:
-        xs += [mx - 1.9, mx + 1.9]
-    xs.append(D.BAR_X["B3"] + hw)
-    for i in range(0, len(xs), 2):
-        keepout(xs[i], D.BAR_H - hw, xs[i + 1], D.BAR_H + hw, f"Isolation barrier H{i // 2}")
-    for mx in mods:
-        keepout(mx - 1.9, D.BAR_H - 0.22, mx + 1.9, D.BAR_H + 0.22, "Isolation barrier, between module pins")
+    # where a straddling part's pads come closer to y = BAR_H than the band allows, open the band to a sliver
+    # between its pad rows (0.2 mm from each pad): the narrow-body isolator U32 and the SIP DC-DC modules
+    cuts = []
+    for p in D.PARTS:
+        if not p.pos or p.pos[2] not in ("side1_up", "pins_down", "led_down"):
+            continue
+        fp = fps[p.ref]
+        inner, xlo, xhi = 99.0, 1e9, -1e9
+        for q in fp.Pads():
+            bb = q.GetBoundingBox()
+            y0, y1 = to_mm(bb.GetTop()), to_mm(bb.GetBottom())
+            e = (D.BAR_H - y1) if y1 <= D.BAR_H else (y0 - D.BAR_H)
+            if e < hw + 0.2:
+                inner = min(inner, e)
+                xlo, xhi = min(xlo, to_mm(bb.GetLeft())), max(xhi, to_mm(bb.GetRight()))
+        if inner < 99.0:
+            cuts.append((xlo - 0.6, xhi + 0.6, max(0.1, inner - 0.2), p.ref))
+    cuts.sort()
+    x = 0.0
+    for (a, b, half, ref) in cuts:
+        keepout(x, D.BAR_H - hw, a, D.BAR_H + hw, "Isolation barrier")
+        keepout(a, D.BAR_H - half, b, D.BAR_H + half, f"Isolation barrier under {ref}")
+        x = b
+    keepout(x, D.BAR_H - hw, D.BAR_X["B3"] + hw, D.BAR_H + hw, "Isolation barrier")
+    print("barrier slivers:", [(r, round(a, 2), round(b, 2), round(h, 2)) for (a, b, h, r) in cuts])
     for k, x in D.BAR_X.items():
-        keepout(x - hw, D.BAR_H - hw, x + hw, H, f"Isolation barrier {k}")
+        keepout(x - hw, D.BAR_H + hw, x + hw, H, f"Isolation barrier {k}")
 
     silkscreen(board)
     return board, fps, misses
@@ -375,20 +580,20 @@ def silkscreen(board):
         for i in range(0, n, 2):
             t0, t1 = i / n, min(1.0, (i + 1) / n)
             line((a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0), (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1))
-    dashed((0.5, D.BAR_H), (D.BAR_X["B3"], D.BAR_H))
+    dashed((30.0, D.BAR_H), (D.BAR_X["B3"], D.BAR_H))
     for x in D.BAR_X.values():
-        dashed((x, D.BAR_H), (x, 94.0 if x == D.BAR_X["B1"] else 99.5))
+        dashed((x, D.BAR_H), (x, 99.5))
     text(board, "FT-1 SCAN CONTROLLER  rev A (draft)", 56.0, 2.6, 1.5, bold=True)
     text(board, "issue 551  BYU Vertical Cloud Lab  2026-12", 56.0, 5.0, 1.0)
-    text(board, "LOGIC", 35.0, 46.8, 1.3, bold=True)
-    text(board, "ISOLATION BARRIER", 60.0, D.BAR_H, 0.9)
-    text(board, "HEAD (isolated)", 41.0, 53.3, 1.2, bold=True)
+    text(board, "LOGIC", 12.0, 46.3, 1.3, bold=True)
+    text(board, "ISOLATION BARRIER  3.5 mm", 13.5, D.BAR_H, 0.9)
+    text(board, "HEAD (isolated)", 12.0, 53.8, 1.2, bold=True)
     text(board, "LASER (isolated)", 99.0, 89.0, 1.0, bold=True)
     text(board, "FIELD 24V IN", 128.5, 88.0, 1.0, bold=True)
-    text(board, "XY2-100 to hurrySCAN 25", 37.0, 84.2, 1.0)
+    text(board, "XY2-100 to hurrySCAN 25", 30.0, 81.5, 1.0)
     text(board, "GATE GND AOUT GND", 99.0, 90.6, 0.8)
     text(board, "IN1 IN2 IN3 IN4 0V", 128.5, 89.6, 0.8)
-    text(board, "24V + -", 154.3, 87.6, 1.0, bold=True)
+    text(board, "24V + -", 150.5, 85.5, 1.0, bold=True)
     text(board, "USB", 162.5, 30.0, 1.0, angle=90)
 
 
@@ -402,6 +607,7 @@ def check_domains(board):
 def place():
     board, fps, misses = build()
     pcbnew.SaveBoard(str(UNROUTED), board, True)
+    write_project(UNROUTED)
     OUT.mkdir(exist_ok=True)
     parts = []
     for p in D.PARTS:
@@ -437,30 +643,14 @@ def route(passes=60, minutes=25):
 
 
 def finish(board):
-    # copper pours on the outer layers and In2, one per domain, under the In1 planes' priority
-    netinfo = {n.GetNetname(): n for n in board.GetNetsByName().values()} if hasattr(board, "GetNetsByName") else {}
-    for dom, (gnd, rects) in D.DOMAINS.items():
-        ni = board.FindNet(gnd)
+    # copper pours on F.Cu, In2.Cu and B.Cu, one per domain, below the In1 planes' priority
+    for dom, (gnd, _r) in D.DOMAINS.items():
         for layer in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
-            for (x0, y0, x1, y1) in rects:
-                z = pcbnew.ZONE(board)
-                z.SetLayer(layer)
-                z.SetNet(ni)
-                z.SetAssignedPriority(0)
-                z.SetLocalClearance(mm(0.3))
-                z.SetMinThickness(mm(0.2))
-                z.SetThermalReliefGap(mm(0.3))
-                z.SetThermalReliefSpokeWidth(mm(0.4))
-                z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-                z.SetZoneName(f"{dom} pour")
-                o = z.Outline()
-                o.NewOutline()
-                for (px, py) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
-                    o.Append(mm(px), mm(py))
-                board.Add(z)
+            add_zone(board, layer, board.FindNet(gnd), domain_poly(dom), prio=0, name=f"{dom} pour")
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     pcbnew.SaveBoard(str(ROUTED), board, True)
+    write_project(ROUTED)
     print("saved", ROUTED.name)
 
 

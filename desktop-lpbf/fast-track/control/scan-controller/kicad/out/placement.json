@@ -1,0 +1,2985 @@
+{
+ "board": [
+  166.0,
+  100.0
+ ],
+ "parts": [
+  {
+   "ref": "J1",
+   "value": "24 V in",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 147.96,
+   "y": 90.0,
+   "rot": 0.0,
+   "bbox": [
+    143.88,
+    87.45,
+    157.13,
+    100.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "F1",
+   "value": "1A 63V fast",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 147.96,
+   "y": 84.5,
+   "rot": 90.0,
+   "bbox": [
+    146.78,
+    82.17,
+    149.13,
+    86.83
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "SS210",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 147.96,
+   "y": 78.1,
+   "rot": -90.0,
+   "bbox": [
+    146.16,
+    74.56,
+    149.75,
+    81.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D2",
+   "value": "SMBJ58A",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 147.96,
+   "y": 70.35,
+   "rot": -90.0,
+   "bbox": [
+    145.66,
+    66.66,
+    150.25,
+    74.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C1",
+   "value": "33uF 100V",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 141.1,
+   "y": 36.365,
+   "rot": 180.0,
+   "bbox": [
+    134.81,
+    30.92,
+    147.4,
+    41.81
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C2",
+   "value": "2.2uF 100V",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 152.71,
+   "y": 76.1,
+   "rot": 0.0,
+   "bbox": [
+    150.37,
+    74.45,
+    155.06,
+    77.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": "2.2uF 100V",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 149.6,
+   "y": 31.115,
+   "rot": 90.0,
+   "bbox": [
+    147.96,
+    28.77,
+    151.25,
+    33.46
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U1",
+   "value": "LM5164DDAR",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 152.0,
+   "y": 37.0,
+   "rot": 0.0,
+   "bbox": [
+    148.25,
+    34.26,
+    155.75,
+    39.74
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "L1",
+   "value": "33uH",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 159.9,
+   "y": 40.345,
+   "rot": 0.0,
+   "bbox": [
+    156.5,
+    37.05,
+    163.29,
+    43.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C6",
+   "value": "2.2nF",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 158.15,
+   "y": 35.615,
+   "rot": 0.0,
+   "bbox": [
+    156.62,
+    34.84,
+    159.68,
+    36.39
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "31.6k 1%",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 154.65,
+   "y": 42.155,
+   "rot": 90.0,
+   "bbox": [
+    153.88,
+    40.63,
+    155.43,
+    43.68
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "10k 1%",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 151.65,
+   "y": 41.405,
+   "rot": 180.0,
+   "bbox": [
+    150.12,
+    40.63,
+    153.18,
+    42.18
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "100k 1%",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 148.6,
+   "y": 43.905,
+   "rot": 90.0,
+   "bbox": [
+    147.82,
+    42.38,
+    149.38,
+    45.43
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "100k 1%",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 153.35,
+   "y": 32.635,
+   "rot": 180.0,
+   "bbox": [
+    151.82,
+    31.86,
+    154.88,
+    33.41
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "13.7k 1%",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 150.85,
+   "y": 44.385,
+   "rot": -90.0,
+   "bbox": [
+    150.07,
+    42.86,
+    151.62,
+    45.91
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R6",
+   "value": "100k",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 157.15,
+   "y": 32.595,
+   "rot": 0.0,
+   "bbox": [
+    155.62,
+    31.82,
+    158.68,
+    33.37
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C7",
+   "value": "3.3nF",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 159.975,
+   "y": 31.845,
+   "rot": 90.0,
+   "bbox": [
+    159.2,
+    30.32,
+    160.75,
+    33.37
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C8",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 157.225,
+   "y": 30.37,
+   "rot": 180.0,
+   "bbox": [
+    155.7,
+    29.59,
+    158.75,
+    31.14
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": "22uF",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 22.6,
+   "y": 24.3,
+   "rot": 180.0,
+   "bbox": [
+    20.25,
+    23.11,
+    24.95,
+    25.5
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C5",
+   "value": "22uF",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 26.85,
+   "y": 28.55,
+   "rot": -90.0,
+   "bbox": [
+    25.66,
+    26.2,
+    28.05,
+    30.89
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R7",
+   "value": "2.2k",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 23.35,
+   "y": 21.8,
+   "rot": 180.0,
+   "bbox": [
+    21.82,
+    21.02,
+    24.88,
+    22.57
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D4",
+   "value": "LED green",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 21.775,
+   "y": 19.8,
+   "rot": 0.0,
+   "bbox": [
+    20.25,
+    19.02,
+    23.3,
+    20.57
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R37",
+   "value": "0R",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 161.1,
+   "y": 87.1,
+   "rot": -90.0,
+   "bbox": [
+    160.1,
+    85.38,
+    162.09,
+    88.83
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C51",
+   "value": "10nF 100V",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 160.1,
+   "y": 98.35,
+   "rot": 0.0,
+   "bbox": [
+    158.35,
+    97.33,
+    161.84,
+    99.38
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "TP1",
+   "value": "24V",
+   "domain": "LOGIC",
+   "block": "ENTRY",
+   "x": 153.1,
+   "y": 29.865,
+   "rot": 0.0,
+   "bbox": [
+    151.8,
+    28.57,
+    154.39,
+    31.16
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP2",
+   "value": "5V",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 23.6,
+   "y": 27.3,
+   "rot": 0.0,
+   "bbox": [
+    22.3,
+    26.0,
+    24.89,
+    28.6
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP3",
+   "value": "GND",
+   "domain": "LOGIC",
+   "block": "BUCK",
+   "x": 146.1,
+   "y": 29.095,
+   "rot": 0.0,
+   "bbox": [
+    144.8,
+    27.8,
+    147.39,
+    30.39
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D3",
+   "value": "B5819W",
+   "domain": "LOGIC",
+   "block": "MCU",
+   "x": 141.79,
+   "y": 28.94,
+   "rot": 180.0,
+   "bbox": [
+    139.4,
+    27.75,
+    144.19,
+    30.14
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C10",
+   "value": "10uF",
+   "domain": "LOGIC",
+   "block": "MCU",
+   "x": 160.79,
+   "y": 45.94,
+   "rot": -90.0,
+   "bbox": [
+    159.76,
+    44.2,
+    161.81,
+    47.69
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "A1",
+   "value": "Raspberry Pi Pico 2",
+   "domain": "LOGIC",
+   "block": "MCU",
+   "x": 139.2,
+   "y": 15.5,
+   "rot": -90.0,
+   "bbox": [
+    112.61,
+    3.92,
+    166.54,
+    27.09
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R8",
+   "value": "100k",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 138.68,
+   "y": 2.5,
+   "rot": 0.0,
+   "bbox": [
+    137.16,
+    1.73,
+    140.21,
+    3.27
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R9",
+   "value": "100k",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 134.64,
+   "y": 2.5,
+   "rot": 180.0,
+   "bbox": [
+    133.12,
+    1.73,
+    136.16,
+    3.27
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "J8",
+   "value": "UART",
+   "domain": "LOGIC",
+   "block": "MCU",
+   "x": 163.33,
+   "y": 29.5,
+   "rot": 0.0,
+   "bbox": [
+    161.51,
+    27.68,
+    165.15,
+    36.4
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "R11",
+   "value": "10k",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 61.35,
+   "y": 13.25,
+   "rot": 0.0,
+   "bbox": [
+    59.82,
+    12.47,
+    62.87,
+    14.03
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C15",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 65.35,
+   "y": 15.75,
+   "rot": 0.0,
+   "bbox": [
+    63.82,
+    14.97,
+    66.87,
+    16.52
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U10",
+   "value": "74LVC1G123",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 66.0,
+   "y": 13.0,
+   "rot": 0.0,
+   "bbox": [
+    63.67,
+    11.71,
+    68.33,
+    14.29
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R10",
+   "value": "30.1k 1%",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 70.65,
+   "y": 12.75,
+   "rot": 180.0,
+   "bbox": [
+    69.12,
+    11.97,
+    72.17,
+    13.53
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C14",
+   "value": "1nF C0G",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 69.15,
+   "y": 15.75,
+   "rot": 0.0,
+   "bbox": [
+    67.62,
+    14.97,
+    70.67,
+    16.52
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C16",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 68.15,
+   "y": 10.25,
+   "rot": 0.0,
+   "bbox": [
+    66.62,
+    9.47,
+    69.67,
+    11.03
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U12",
+   "value": "74LVC1G123",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 66.0,
+   "y": 23.0,
+   "rot": 0.0,
+   "bbox": [
+    63.67,
+    21.7,
+    68.33,
+    24.3
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R38",
+   "value": "49.9k 1%",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 70.65,
+   "y": 22.75,
+   "rot": 180.0,
+   "bbox": [
+    69.12,
+    21.98,
+    72.17,
+    23.52
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C52",
+   "value": "100nF X7R",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 68.15,
+   "y": 25.75,
+   "rot": 0.0,
+   "bbox": [
+    66.62,
+    24.98,
+    69.67,
+    26.52
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C53",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 68.15,
+   "y": 20.25,
+   "rot": 0.0,
+   "bbox": [
+    66.62,
+    19.48,
+    69.67,
+    21.02
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U11",
+   "value": "74LVC1G08",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 78.0,
+   "y": 18.0,
+   "rot": 0.0,
+   "bbox": [
+    75.91,
+    16.25,
+    80.09,
+    19.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C17",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 79.888,
+   "y": 14.8,
+   "rot": 0.0,
+   "bbox": [
+    78.36,
+    14.03,
+    81.41,
+    15.57
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U13",
+   "value": "74LVC1G08",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 88.0,
+   "y": 18.0,
+   "rot": 0.0,
+   "bbox": [
+    85.91,
+    16.25,
+    90.09,
+    19.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C54",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 89.888,
+   "y": 14.8,
+   "rot": 0.0,
+   "bbox": [
+    88.36,
+    14.03,
+    91.41,
+    15.57
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R12",
+   "value": "150R",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 103.17,
+   "y": 41.735,
+   "rot": -90.0,
+   "bbox": [
+    102.39,
+    40.21,
+    103.94,
+    43.26
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R13",
+   "value": "150R",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 81.37,
+   "y": 41.735,
+   "rot": -90.0,
+   "bbox": [
+    80.59,
+    40.21,
+    82.14,
+    43.26
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R14",
+   "value": "1k",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 86.862,
+   "y": 14.0,
+   "rot": 90.0,
+   "bbox": [
+    86.09,
+    12.47,
+    87.64,
+    15.53
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D6",
+   "value": "LED yellow",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 86.112,
+   "y": 11.175,
+   "rot": 0.0,
+   "bbox": [
+    84.59,
+    10.4,
+    87.64,
+    11.95
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R15",
+   "value": "1k",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 89.138,
+   "y": 21.95,
+   "rot": -90.0,
+   "bbox": [
+    88.36,
+    20.43,
+    89.91,
+    23.48
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D5",
+   "value": "LED red",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 88.388,
+   "y": 24.775,
+   "rot": 0.0,
+   "bbox": [
+    86.86,
+    24.0,
+    89.91,
+    25.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R16",
+   "value": "47R",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 83.362,
+   "y": 14.95,
+   "rot": -90.0,
+   "bbox": [
+    82.59,
+    13.43,
+    84.14,
+    16.48
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R17",
+   "value": "47R",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 79.362,
+   "y": 21.49,
+   "rot": 0.0,
+   "bbox": [
+    77.84,
+    20.71,
+    80.89,
+    22.27
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "J7",
+   "value": "AUX",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 83.362,
+   "y": 18.95,
+   "rot": 0.0,
+   "bbox": [
+    81.55,
+    17.14,
+    85.18,
+    28.39
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "TP10",
+   "value": "CLK",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 35.905,
+   "y": 41.85,
+   "rot": 0.0,
+   "bbox": [
+    34.61,
+    40.55,
+    37.2,
+    43.15
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP11",
+   "value": "SYNC",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 64.6,
+   "y": 9.75,
+   "rot": 0.0,
+   "bbox": [
+    63.3,
+    8.45,
+    65.89,
+    11.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP12",
+   "value": "X",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 32.615,
+   "y": 41.85,
+   "rot": 0.0,
+   "bbox": [
+    31.32,
+    40.55,
+    33.91,
+    43.15
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP13",
+   "value": "Y",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 29.345,
+   "y": 41.85,
+   "rot": 0.0,
+   "bbox": [
+    28.05,
+    40.55,
+    30.64,
+    43.15
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP14",
+   "value": "HB",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 64.6,
+   "y": 19.75,
+   "rot": 0.0,
+   "bbox": [
+    63.3,
+    18.45,
+    65.89,
+    21.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP15",
+   "value": "ARM",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 92.112,
+   "y": 18.0,
+   "rot": 0.0,
+   "bbox": [
+    90.81,
+    16.7,
+    93.41,
+    19.3
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP16",
+   "value": "GREQ",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 89.612,
+   "y": 12.3,
+   "rot": 0.0,
+   "bbox": [
+    88.31,
+    11.0,
+    90.91,
+    13.6
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP17",
+   "value": "GDRV",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 92.138,
+   "y": 20.95,
+   "rot": 0.0,
+   "bbox": [
+    90.84,
+    19.65,
+    93.43,
+    22.25
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP18",
+   "value": "3V3",
+   "domain": "LOGIC",
+   "block": "WD",
+   "x": 93.388,
+   "y": 15.05,
+   "rot": 0.0,
+   "bbox": [
+    92.09,
+    13.75,
+    94.68,
+    16.35
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U2",
+   "value": "AMS1117-3.3",
+   "domain": "LOGIC",
+   "block": "ETH",
+   "x": 30.0,
+   "y": 22.0,
+   "rot": 0.0,
+   "bbox": [
+    25.55,
+    18.36,
+    34.45,
+    25.64
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "C12",
+   "value": "10uF",
+   "domain": "LOGIC",
+   "block": "ETH",
+   "x": 30.35,
+   "y": 27.3,
+   "rot": 0.0,
+   "bbox": [
+    28.61,
+    26.27,
+    32.09,
+    28.32
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "C13",
+   "value": "22uF",
+   "domain": "LOGIC",
+   "block": "ETH",
+   "x": 9.25,
+   "y": 15.0,
+   "rot": 180.0,
+   "bbox": [
+    6.91,
+    13.8,
+    11.6,
+    16.2
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "J6",
+   "value": "W5500 module",
+   "domain": "LOGIC",
+   "block": "ETH",
+   "x": 14.0,
+   "y": 15.0,
+   "rot": 0.0,
+   "bbox": [
+    12.19,
+    13.19,
+    18.36,
+    26.98
+   ],
+   "dnp": true
+  },
+  {
+   "ref": "R51",
+   "value": "10k",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 134.64,
+   "y": 28.44,
+   "rot": 0.0,
+   "bbox": [
+    133.12,
+    27.66,
+    136.16,
+    29.21
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R52",
+   "value": "10k",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 132.72,
+   "y": 30.44,
+   "rot": 0.0,
+   "bbox": [
+    131.19,
+    29.66,
+    134.25,
+    31.21
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R53",
+   "value": "10k",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 133.51,
+   "y": 33.19,
+   "rot": 90.0,
+   "bbox": [
+    132.73,
+    31.66,
+    134.28,
+    34.71
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R54",
+   "value": "10k",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 130.84,
+   "y": 28.44,
+   "rot": 0.0,
+   "bbox": [
+    129.31,
+    27.66,
+    132.37,
+    29.21
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "PS1",
+   "value": "B0505S-1WR3",
+   "domain": "HEAD",
+   "block": "LOGIC_ISO",
+   "x": 63.0,
+   "y": 50.0,
+   "rot": 0.0,
+   "bbox": [
+    59.55,
+    43.76,
+    66.44,
+    56.24
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C18",
+   "value": "10uF",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 68.75,
+   "y": 46.73,
+   "rot": 0.0,
+   "bbox": [
+    67.0,
+    45.7,
+    70.5,
+    47.76
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C19",
+   "value": "10uF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 68.75,
+   "y": 53.81,
+   "rot": 0.0,
+   "bbox": [
+    67.0,
+    52.78,
+    70.5,
+    54.84
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R18",
+   "value": "1k",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 56.35,
+   "y": 63.8,
+   "rot": 180.0,
+   "bbox": [
+    54.83,
+    63.02,
+    57.88,
+    64.58
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U30",
+   "value": "AMS1117-3.3",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 63.0,
+   "y": 61.5,
+   "rot": 0.0,
+   "bbox": [
+    58.55,
+    57.85,
+    67.44,
+    65.14
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C20",
+   "value": "22uF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 55.6,
+   "y": 61.25,
+   "rot": 180.0,
+   "bbox": [
+    53.26,
+    60.05,
+    57.95,
+    62.45
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R19",
+   "value": "1k",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 68.85,
+   "y": 60.75,
+   "rot": 90.0,
+   "bbox": [
+    68.08,
+    59.23,
+    69.62,
+    62.27
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D7",
+   "value": "LED green",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 68.85,
+   "y": 57.175,
+   "rot": -90.0,
+   "bbox": [
+    68.08,
+    55.65,
+    69.62,
+    58.7
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U31",
+   "value": "CA-IS3741HW",
+   "domain": "HEAD",
+   "block": "LOGIC_ISO",
+   "x": 34.0,
+   "y": 50.0,
+   "rot": -90.0,
+   "bbox": [
+    28.55,
+    44.02,
+    39.45,
+    55.98
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C22",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 41.445,
+   "y": 45.35,
+   "rot": 0.0,
+   "bbox": [
+    39.92,
+    44.58,
+    42.97,
+    46.12
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C23",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 41.575,
+   "y": 54.65,
+   "rot": 0.0,
+   "bbox": [
+    40.05,
+    53.88,
+    43.1,
+    55.42
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U32",
+   "value": "CA-IS3721HS",
+   "domain": "HEAD",
+   "block": "LOGIC_ISO",
+   "x": 50.0,
+   "y": 50.0,
+   "rot": -90.0,
+   "bbox": [
+    47.26,
+    46.26,
+    52.74,
+    53.74
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C24",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 55.155,
+   "y": 47.025,
+   "rot": 0.0,
+   "bbox": [
+    53.63,
+    46.25,
+    56.68,
+    47.8
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C25",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 55.155,
+   "y": 52.975,
+   "rot": 0.0,
+   "bbox": [
+    53.63,
+    52.2,
+    56.68,
+    53.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U33",
+   "value": "SP3485EN",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 62.0,
+   "y": 72.0,
+   "rot": -90.0,
+   "bbox": [
+    59.26,
+    68.25,
+    64.75,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C26",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 67.115,
+   "y": 74.525,
+   "rot": 0.0,
+   "bbox": [
+    65.59,
+    73.75,
+    68.64,
+    75.3
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U34",
+   "value": "SP3485EN",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 55.0,
+   "y": 72.0,
+   "rot": -90.0,
+   "bbox": [
+    52.26,
+    68.25,
+    57.74,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C27",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 54.865,
+   "y": 66.775,
+   "rot": 180.0,
+   "bbox": [
+    53.34,
+    66.0,
+    56.39,
+    67.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U35",
+   "value": "SP3485EN",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 48.0,
+   "y": 72.0,
+   "rot": -90.0,
+   "bbox": [
+    45.26,
+    68.25,
+    50.74,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C28",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 47.865,
+   "y": 66.775,
+   "rot": 180.0,
+   "bbox": [
+    46.34,
+    66.0,
+    49.39,
+    67.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U36",
+   "value": "SP3485EN",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 41.0,
+   "y": 72.0,
+   "rot": -90.0,
+   "bbox": [
+    38.26,
+    68.25,
+    43.74,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C29",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 40.865,
+   "y": 66.775,
+   "rot": 180.0,
+   "bbox": [
+    39.34,
+    66.0,
+    42.39,
+    67.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U37",
+   "value": "SP3485EN",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 34.0,
+   "y": 72.0,
+   "rot": -90.0,
+   "bbox": [
+    31.25,
+    68.25,
+    36.74,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C30",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 33.865,
+   "y": 66.775,
+   "rot": 180.0,
+   "bbox": [
+    32.34,
+    66.0,
+    35.39,
+    67.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U38",
+   "value": "SP3485EN",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 27.0,
+   "y": 72.0,
+   "rot": -90.0,
+   "bbox": [
+    24.25,
+    68.25,
+    29.75,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C31",
+   "value": "100nF",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 29.655,
+   "y": 77.225,
+   "rot": 0.0,
+   "bbox": [
+    28.13,
+    76.45,
+    31.18,
+    78.0
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R20",
+   "value": "120R",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 25.885,
+   "y": 77.225,
+   "rot": 0.0,
+   "bbox": [
+    24.36,
+    76.45,
+    27.41,
+    78.0
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R21",
+   "value": "4.7k",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 21.865,
+   "y": 74.475,
+   "rot": 0.0,
+   "bbox": [
+    20.34,
+    73.7,
+    23.39,
+    75.25
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R22",
+   "value": "4.7k",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 27.635,
+   "y": 79.975,
+   "rot": -90.0,
+   "bbox": [
+    26.86,
+    78.45,
+    28.41,
+    81.5
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D20",
+   "value": "SM712",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 53.235,
+   "y": 82.99,
+   "rot": 0.0,
+   "bbox": [
+    51.26,
+    81.25,
+    55.21,
+    84.73
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D21",
+   "value": "SM712",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 48.85,
+   "y": 82.9,
+   "rot": 180.0,
+   "bbox": [
+    46.88,
+    81.16,
+    50.83,
+    84.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D22",
+   "value": "SM712",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 44.33,
+   "y": 82.9,
+   "rot": 180.0,
+   "bbox": [
+    42.35,
+    81.16,
+    46.3,
+    84.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D23",
+   "value": "SM712",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 39.81,
+   "y": 82.9,
+   "rot": 180.0,
+   "bbox": [
+    37.84,
+    81.16,
+    41.78,
+    84.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D24",
+   "value": "SM712",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 35.29,
+   "y": 82.9,
+   "rot": 180.0,
+   "bbox": [
+    33.31,
+    81.16,
+    37.27,
+    84.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D25",
+   "value": "SM712",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 38.77,
+   "y": 78.9,
+   "rot": 180.0,
+   "bbox": [
+    36.8,
+    77.16,
+    40.74,
+    80.64
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "J2",
+   "value": "DB-25 female (XY2-100)",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 53.62,
+   "y": 87.9,
+   "rot": 0.0,
+   "bbox": [
+    9.9,
+    85.55,
+    64.09,
+    107.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R23",
+   "value": "1M",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 66.45,
+   "y": 89.32,
+   "rot": 180.0,
+   "bbox": [
+    64.72,
+    88.33,
+    68.17,
+    90.31
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C32",
+   "value": "4.7nF 1kV",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 6.95,
+   "y": 87.57,
+   "rot": 0.0,
+   "bbox": [
+    4.6,
+    86.38,
+    9.29,
+    88.77
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP30",
+   "value": "3V3H",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 33.155,
+   "y": 77.725,
+   "rot": 0.0,
+   "bbox": [
+    31.86,
+    76.43,
+    34.45,
+    79.02
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP31",
+   "value": "GNDH",
+   "domain": "HEAD",
+   "block": "HEAD",
+   "x": 57.12,
+   "y": 83.4,
+   "rot": 0.0,
+   "bbox": [
+    55.82,
+    82.1,
+    58.41,
+    84.7
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "PS2",
+   "value": "B0512S-1WR3",
+   "domain": "LASER",
+   "block": "LOGIC_ISO",
+   "x": 110.7,
+   "y": 50.0,
+   "rot": 0.0,
+   "bbox": [
+    107.25,
+    43.76,
+    114.14,
+    56.24
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C33",
+   "value": "10uF",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 115.7,
+   "y": 45.98,
+   "rot": 90.0,
+   "bbox": [
+    114.67,
+    44.23,
+    116.72,
+    47.73
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C34",
+   "value": "10uF 25V",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 109.7,
+   "y": 58.06,
+   "rot": 180.0,
+   "bbox": [
+    107.95,
+    57.03,
+    111.44,
+    59.09
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U22",
+   "value": "78L05",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 108.0,
+   "y": 63.0,
+   "rot": 0.0,
+   "bbox": [
+    105.11,
+    60.45,
+    110.3,
+    65.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C35",
+   "value": "1uF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 102.8,
+   "y": 64.5,
+   "rot": 180.0,
+   "bbox": [
+    101.06,
+    63.48,
+    104.55,
+    65.53
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C36",
+   "value": "10uF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 102.8,
+   "y": 61.5,
+   "rot": 180.0,
+   "bbox": [
+    101.06,
+    60.48,
+    104.55,
+    62.52
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R24",
+   "value": "2.2k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 105.8,
+   "y": 58.25,
+   "rot": 90.0,
+   "bbox": [
+    105.03,
+    56.73,
+    106.58,
+    59.77
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D8",
+   "value": "LED green",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 103.05,
+   "y": 57.425,
+   "rot": 0.0,
+   "bbox": [
+    101.53,
+    56.65,
+    104.58,
+    58.2
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U23",
+   "value": "CA-IS3742LW",
+   "domain": "LASER",
+   "block": "LOGIC_ISO",
+   "x": 91.0,
+   "y": 50.0,
+   "rot": -90.0,
+   "bbox": [
+    85.56,
+    44.02,
+    96.44,
+    55.98
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C37",
+   "value": "100nF",
+   "domain": "LOGIC",
+   "block": "LOGIC_ISO",
+   "x": 88.575,
+   "y": 42.35,
+   "rot": 0.0,
+   "bbox": [
+    87.05,
+    41.58,
+    90.1,
+    43.12
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C38",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 88.325,
+   "y": 57.65,
+   "rot": 180.0,
+   "bbox": [
+    86.8,
+    56.88,
+    89.85,
+    58.42
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U24",
+   "value": "DAC8551IADGKR",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 92.0,
+   "y": 64.0,
+   "rot": 0.0,
+   "bbox": [
+    88.78,
+    62.2,
+    95.22,
+    65.8
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C39",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 90.638,
+   "y": 60.775,
+   "rot": 0.0,
+   "bbox": [
+    89.11,
+    60.0,
+    92.16,
+    61.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C40",
+   "value": "1uF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 86.638,
+   "y": 60.525,
+   "rot": 180.0,
+   "bbox": [
+    84.89,
+    59.5,
+    88.38,
+    61.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U25",
+   "value": "REF3025",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 84.0,
+   "y": 64.0,
+   "rot": 0.0,
+   "bbox": [
+    82.03,
+    62.26,
+    85.97,
+    65.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C41",
+   "value": "1uF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 83.062,
+   "y": 68.2,
+   "rot": -90.0,
+   "bbox": [
+    82.04,
+    66.45,
+    84.09,
+    69.94
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C42",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 82.312,
+   "y": 60.8,
+   "rot": 180.0,
+   "bbox": [
+    80.79,
+    60.02,
+    83.84,
+    61.58
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R26",
+   "value": "1.00k 0.1%",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 94.463,
+   "y": 77.635,
+   "rot": 90.0,
+   "bbox": [
+    93.69,
+    76.11,
+    95.24,
+    79.16
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C43",
+   "value": "1nF C0G",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 93.713,
+   "y": 70.385,
+   "rot": 180.0,
+   "bbox": [
+    92.19,
+    69.61,
+    95.24,
+    71.16
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "Q1",
+   "value": "2N7002",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 93.525,
+   "y": 73.635,
+   "rot": 0.0,
+   "bbox": [
+    91.55,
+    71.89,
+    95.5,
+    75.38
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U26",
+   "value": "OPA197IDR",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 100.0,
+   "y": 73.0,
+   "rot": 0.0,
+   "bbox": [
+    96.25,
+    70.25,
+    103.75,
+    75.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R27",
+   "value": "30.1k 0.1%",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 105.975,
+   "y": 73.635,
+   "rot": 0.0,
+   "bbox": [
+    104.45,
+    72.86,
+    107.5,
+    74.41
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R28",
+   "value": "10.0k 0.1%",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 97.525,
+   "y": 67.865,
+   "rot": 90.0,
+   "bbox": [
+    96.75,
+    66.34,
+    98.3,
+    69.39
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C44",
+   "value": "22pF C0G",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 105.975,
+   "y": 71.385,
+   "rot": 0.0,
+   "bbox": [
+    104.45,
+    70.61,
+    107.5,
+    72.16
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C45",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 103.225,
+   "y": 68.615,
+   "rot": 0.0,
+   "bbox": [
+    101.7,
+    67.84,
+    104.75,
+    69.39
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C46",
+   "value": "1uF 25V",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 106.225,
+   "y": 76.115,
+   "rot": 0.0,
+   "bbox": [
+    104.48,
+    75.09,
+    107.97,
+    77.14
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R29",
+   "value": "49.9R",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 102.475,
+   "y": 78.135,
+   "rot": -90.0,
+   "bbox": [
+    101.7,
+    76.61,
+    103.25,
+    79.66
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D10",
+   "value": "SMAJ12A",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 100.905,
+   "y": 85.5,
+   "rot": -90.0,
+   "bbox": [
+    99.11,
+    81.95,
+    102.7,
+    89.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R30",
+   "value": "100k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 104.905,
+   "y": 88.25,
+   "rot": 0.0,
+   "bbox": [
+    103.38,
+    87.47,
+    106.43,
+    89.03
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U20",
+   "value": "6N137S",
+   "domain": "LASER",
+   "block": "LOGIC_ISO",
+   "x": 101.9,
+   "y": 50.0,
+   "rot": -90.0,
+   "bbox": [
+    96.53,
+    43.94,
+    107.28,
+    56.06
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R31",
+   "value": "1k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 100.13,
+   "y": 58.265,
+   "rot": 90.0,
+   "bbox": [
+    99.36,
+    56.74,
+    100.91,
+    59.79
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C47",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 97.17,
+   "y": 57.515,
+   "rot": 180.0,
+   "bbox": [
+    95.64,
+    56.74,
+    98.69,
+    58.29
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U21",
+   "value": "6N137S",
+   "domain": "LASER",
+   "block": "LOGIC_ISO",
+   "x": 80.1,
+   "y": 50.0,
+   "rot": -90.0,
+   "bbox": [
+    74.72,
+    43.94,
+    85.47,
+    56.06
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R32",
+   "value": "1k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 78.83,
+   "y": 58.265,
+   "rot": 90.0,
+   "bbox": [
+    78.06,
+    56.74,
+    79.61,
+    59.79
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C48",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 83.12,
+   "y": 57.515,
+   "rot": 180.0,
+   "bbox": [
+    81.59,
+    56.74,
+    84.64,
+    58.29
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "Q2",
+   "value": "2N7002",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 82.362,
+   "y": 78.95,
+   "rot": 0.0,
+   "bbox": [
+    80.39,
+    77.2,
+    84.34,
+    80.69
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R33",
+   "value": "10k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 83.3,
+   "y": 82.7,
+   "rot": 90.0,
+   "bbox": [
+    82.53,
+    81.17,
+    84.08,
+    84.22
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U27",
+   "value": "UCC27517DBVR",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 87.0,
+   "y": 78.0,
+   "rot": 0.0,
+   "bbox": [
+    84.91,
+    76.25,
+    89.09,
+    79.75
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C49",
+   "value": "1uF 25V",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 85.862,
+   "y": 73.8,
+   "rot": 90.0,
+   "bbox": [
+    84.84,
+    72.06,
+    86.89,
+    75.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "C50",
+   "value": "100nF",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 82.612,
+   "y": 76.05,
+   "rot": 180.0,
+   "bbox": [
+    81.09,
+    75.28,
+    84.14,
+    76.83
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R34",
+   "value": "100R",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 88.388,
+   "y": 74.05,
+   "rot": 90.0,
+   "bbox": [
+    87.61,
+    72.53,
+    89.16,
+    75.58
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D11",
+   "value": "SMAJ15A",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 93.285,
+   "y": 85.5,
+   "rot": -90.0,
+   "bbox": [
+    91.49,
+    81.95,
+    95.08,
+    89.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R35",
+   "value": "10k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 87.785,
+   "y": 92.0,
+   "rot": 180.0,
+   "bbox": [
+    86.26,
+    91.22,
+    89.31,
+    92.78
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R36",
+   "value": "4.7k",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 91.388,
+   "y": 77.05,
+   "rot": 0.0,
+   "bbox": [
+    89.86,
+    76.28,
+    92.91,
+    77.83
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D9",
+   "value": "LED red",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 91.463,
+   "y": 79.05,
+   "rot": 0.0,
+   "bbox": [
+    89.94,
+    78.28,
+    92.99,
+    79.83
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "J3",
+   "value": "Laser",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 93.285,
+   "y": 92.0,
+   "rot": 0.0,
+   "bbox": [
+    90.03,
+    89.66,
+    107.86,
+    100.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP40",
+   "value": "12VL",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 82.862,
+   "y": 73.55,
+   "rot": 0.0,
+   "bbox": [
+    81.56,
+    72.25,
+    84.16,
+    74.85
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP41",
+   "value": "5VL",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 78.87,
+   "y": 61.515,
+   "rot": 0.0,
+   "bbox": [
+    77.57,
+    60.22,
+    80.16,
+    62.81
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP42",
+   "value": "DAC",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 89.888,
+   "y": 67.825,
+   "rot": 0.0,
+   "bbox": [
+    88.59,
+    66.53,
+    91.18,
+    69.12
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP43",
+   "value": "AOUT",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 97.155,
+   "y": 87.75,
+   "rot": 0.0,
+   "bbox": [
+    95.86,
+    86.45,
+    98.45,
+    89.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP44",
+   "value": "GATE",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 89.785,
+   "y": 87.75,
+   "rot": 0.0,
+   "bbox": [
+    88.49,
+    86.45,
+    91.08,
+    89.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "TP45",
+   "value": "GNDL",
+   "domain": "LASER",
+   "block": "LASER",
+   "x": 109.845,
+   "y": 92.0,
+   "rot": 0.0,
+   "bbox": [
+    108.55,
+    90.7,
+    111.14,
+    93.3
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "J4",
+   "value": "Status in",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 120.88,
+   "y": 92.0,
+   "rot": 0.0,
+   "bbox": [
+    117.62,
+    89.66,
+    139.26,
+    100.55
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R41",
+   "value": "4.7k",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 120.88,
+   "y": 86.75,
+   "rot": 90.0,
+   "bbox": [
+    119.7,
+    84.42,
+    122.06,
+    89.08
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D41",
+   "value": "LED green",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 118.98,
+   "y": 55.9,
+   "rot": 0.0,
+   "bbox": [
+    117.45,
+    55.12,
+    120.5,
+    56.67
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D51",
+   "value": "1N4148W",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 123.517,
+   "y": 56.15,
+   "rot": 0.0,
+   "bbox": [
+    121.12,
+    54.95,
+    125.91,
+    57.34
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U41",
+   "value": "EL357N(A)",
+   "domain": "FIELD",
+   "block": "LOGIC_ISO",
+   "x": 119.5,
+   "y": 50.0,
+   "rot": 90.0,
+   "bbox": [
+    117.41,
+    45.55,
+    121.59,
+    54.45
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R42",
+   "value": "4.7k",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 124.69,
+   "y": 86.75,
+   "rot": 90.0,
+   "bbox": [
+    123.52,
+    84.42,
+    125.86,
+    89.08
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D42",
+   "value": "LED green",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 127.98,
+   "y": 55.9,
+   "rot": 0.0,
+   "bbox": [
+    126.45,
+    55.12,
+    129.5,
+    56.67
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D52",
+   "value": "1N4148W",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 132.518,
+   "y": 56.15,
+   "rot": 0.0,
+   "bbox": [
+    130.12,
+    54.95,
+    134.91,
+    57.34
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U42",
+   "value": "EL357N(A)",
+   "domain": "FIELD",
+   "block": "LOGIC_ISO",
+   "x": 125.0,
+   "y": 50.0,
+   "rot": 90.0,
+   "bbox": [
+    122.91,
+    45.55,
+    127.09,
+    54.45
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R43",
+   "value": "4.7k",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 128.5,
+   "y": 86.75,
+   "rot": 90.0,
+   "bbox": [
+    127.33,
+    84.42,
+    129.68,
+    89.08
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D43",
+   "value": "LED green",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 127.98,
+   "y": 58.15,
+   "rot": 180.0,
+   "bbox": [
+    126.45,
+    57.38,
+    129.5,
+    58.92
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D53",
+   "value": "1N4148W",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 123.692,
+   "y": 58.9,
+   "rot": 180.0,
+   "bbox": [
+    121.3,
+    57.7,
+    126.09,
+    60.09
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U43",
+   "value": "EL357N(A)",
+   "domain": "FIELD",
+   "block": "LOGIC_ISO",
+   "x": 130.5,
+   "y": 50.0,
+   "rot": 90.0,
+   "bbox": [
+    128.41,
+    45.55,
+    132.59,
+    54.45
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "R44",
+   "value": "4.7k",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 132.31,
+   "y": 86.75,
+   "rot": 90.0,
+   "bbox": [
+    131.13,
+    84.42,
+    133.49,
+    89.08
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D44",
+   "value": "LED green",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 136.98,
+   "y": 55.9,
+   "rot": 0.0,
+   "bbox": [
+    135.46,
+    55.12,
+    138.5,
+    56.67
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "D54",
+   "value": "1N4148W",
+   "domain": "FIELD",
+   "block": "FIELD",
+   "x": 137.768,
+   "y": 59.65,
+   "rot": -90.0,
+   "bbox": [
+    136.57,
+    57.26,
+    138.96,
+    62.05
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "U44",
+   "value": "EL357N(A)",
+   "domain": "FIELD",
+   "block": "LOGIC_ISO",
+   "x": 136.0,
+   "y": 50.0,
+   "rot": 90.0,
+   "bbox": [
+    133.91,
+    45.55,
+    138.09,
+    54.45
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "MH1",
+   "value": "M3",
+   "domain": "CHASSIS",
+   "block": "MECH",
+   "x": 5.0,
+   "y": 5.0,
+   "rot": 0.0,
+   "bbox": [
+    1.51,
+    1.5,
+    8.49,
+    8.5
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "MH2",
+   "value": "M3",
+   "domain": "CHASSIS",
+   "block": "MECH",
+   "x": 5.0,
+   "y": 93.0,
+   "rot": 0.0,
+   "bbox": [
+    1.51,
+    89.5,
+    8.49,
+    96.5
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "MH3",
+   "value": "M3",
+   "domain": "CHASSIS",
+   "block": "MECH",
+   "x": 161.0,
+   "y": 93.0,
+   "rot": 0.0,
+   "bbox": [
+    157.51,
+    89.5,
+    164.49,
+    96.5
+   ],
+   "dnp": false
+  },
+  {
+   "ref": "MH4",
+   "value": "M3",
+   "domain": "CHASSIS",
+   "block": "MECH",
+   "x": 106.0,
+   "y": 5.0,
+   "rot": 0.0,
+   "bbox": [
+    102.51,
+    1.5,
+    109.49,
+    8.5
+   ],
+   "dnp": false
+  }
+ ],
+ "misses": []
+}

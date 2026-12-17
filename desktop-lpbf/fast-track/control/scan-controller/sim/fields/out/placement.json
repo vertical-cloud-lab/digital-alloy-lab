@@ -1,0 +1,225 @@
+{
+ "what": "Where the scan controller's box should go in FT-1, from the near-field interference model (interference.py) plus practical notes (judgment). Issue 551.",
+ "frame": "world mm (ft_model / ft_electrical): origin at the powder plane's center, +x the recoat direction, +y toward the back, +z up; the bench top is z = -272.6, the cabinet's inside is x 437-640, y -180-430, z 140-750",
+ "box": {
+  "model": "Hammond 1590D",
+  "outside_mm": [
+   187.75,
+   119.5,
+   56.0
+  ],
+  "hood_and_glands_mm": 56.0
+ },
+ "recommended": "P3",
+ "ranking": [
+  "P3",
+  "P1",
+  "P4",
+  "P2"
+ ],
+ "why": "Magnetic pickup is far below every threshold at all four positions (worst: P2's board loops, ~76 dB under 0.1 V; simulated), so the ranking rests on the field each position sits in and on the electric/transient exposure: P3 sits in 30-130x less 60-180 Hz field than the cabinet positions (0.24 vs 7.7-31 uT, simulated) and keeps the box away from the contactors, SSRs and five switching supplies, while reusing the PC's cable routes. P4 is quieter still but puts the box on the machine and stretches the USB, 24 V and status wiring. P2 sits on the heater's 16.7 A loop.",
+ "positions": {
+  "P1": {
+   "label": "P1: in the cabinet, rail B's free right end (beside the Pi node)",
+   "rank": 2,
+   "inside_cabinet": true,
+   "center_world_mm": [
+    476.0,
+    270.0,
+    445.0
+   ],
+   "box_bbox_world_mm": [
+    448.0,
+    176.0,
+    385.0,
+    504.0,
+    364.0,
+    505.0
+   ],
+   "box_axes_in_world": {
+    "box +x": "world +y",
+    "box +y": "world +z",
+    "box +z (lid)": "world +x (toward the door)"
+   },
+   "connector_side_faces": "world -z (down, toward the gland row)",
+   "connector_face_center_world_mm": [
+    476.0,
+    270.0,
+    329.0
+   ],
+   "mount": "DIN clip on rail B (or M4 into the back panel), floor ~11 mm off the panel",
+   "xy2_cable_m_model": 2.45,
+   "laser_cable_m_model": 1.76,
+   "B_at_box_uT_simulated": {
+    "mains_60_180Hz": 31.101,
+    "edges_1_20kHz": 7.848,
+    "switching_20kHz_up": 0.8712
+   },
+   "worst_board_margin_dB_open_box_simulated": 73.8,
+   "xy2_pair_margin_dB_simulated": 76.0,
+   "xy2_common_mode_margin_dB_simulated": 58.9,
+   "laser_analog_margin_dB_simulated": 51.7,
+   "laser_analog_pickup_mV_simulated": 0.26,
+   "practical_notes_judgment": [
+    "short USB (~0.3 m) to the Pi node, 24 V and the status inputs local to the cabinet",
+    "shares the cabinet with K1/K2, the SSRs and five switching supplies; the box sits ~50 mm from the right-hand mains duct and ~90 mm above the heater's rail-C wiring (routes estimated, not drawn in the CAD)",
+    "uses rail B's last free length"
+   ]
+  },
+  "P2": {
+   "label": "P2: in the cabinet, back panel low right (by the mains terminals, rail D)",
+   "rank": 4,
+   "inside_cabinet": true,
+   "center_world_mm": [
+    530.0,
+    250.0,
+    160.0
+   ],
+   "box_bbox_world_mm": [
+    436.0,
+    190.0,
+    130.0,
+    624.0,
+    310.0,
+    190.0
+   ],
+   "box_axes_in_world": {
+    "note": "nominal only: the free space by rail D is smaller than the box, so P2 means moving terminals"
+   },
+   "connector_side_faces": "world +y",
+   "connector_face_center_world_mm": [
+    530.0,
+    310.0,
+    160.0
+   ],
+   "mount": "back panel (would need rail D's terminals moved)",
+   "xy2_cable_m_model": 2.26,
+   "laser_cable_m_model": 1.53,
+   "B_at_box_uT_simulated": {
+    "mains_60_180Hz": 7.686,
+    "edges_1_20kHz": 23.939,
+    "switching_20kHz_up": 0.2521
+   },
+   "worst_board_margin_dB_open_box_simulated": 75.9,
+   "xy2_pair_margin_dB_simulated": 81.4,
+   "xy2_common_mode_margin_dB_simulated": 64.4,
+   "laser_analog_margin_dB_simulated": 65.5,
+   "laser_analog_pickup_mV_simulated": 0.0531,
+   "practical_notes_judgment": [
+    "no free space by rail D for a 1590D without moving terminals",
+    "on the heater's 16.7 A DC loop and the mains terminals: the worst board-level field of the four"
+   ]
+  },
+  "P3": {
+   "label": "P3: on the bench where the PC tower stood (under the cabinet, outside it)",
+   "rank": 1,
+   "inside_cabinet": false,
+   "center_world_mm": [
+    547.0,
+    154.0,
+    -244.6
+   ],
+   "box_bbox_world_mm": [
+    453.0,
+    94.0,
+    -272.6,
+    641.0,
+    214.0,
+    -216.6
+   ],
+   "box_axes_in_world": {
+    "box +x": "world -x",
+    "box +y": "world -y",
+    "box +z (lid)": "world +z (lid up)"
+   },
+   "connector_side_faces": "world +y (back, where the PC's cables left)",
+   "connector_face_center_world_mm": [
+    547.0,
+    214.0,
+    -244.6
+   ],
+   "mount": "floor on the bench top (z = -272.6), 4 x M4 or wood screws through the floor holes",
+   "xy2_cable_m_model": 2.42,
+   "laser_cable_m_model": 1.35,
+   "B_at_box_uT_simulated": {
+    "mains_60_180Hz": 0.238,
+    "edges_1_20kHz": 0.93,
+    "switching_20kHz_up": 0.0053
+   },
+   "worst_board_margin_dB_open_box_simulated": 105.9,
+   "xy2_pair_margin_dB_simulated": 83.2,
+   "xy2_common_mode_margin_dB_simulated": 66.1,
+   "laser_analog_margin_dB_simulated": 75.4,
+   "laser_analog_pickup_mV_simulated": 0.0169,
+   "practical_notes_judgment": [
+    "the PC tower's place: the XY2-100 and laser cables keep the routes already drawn for the PC (+~0.4 m)",
+    "outside the steel cabinet, so the box carries its own PE bond (strap to the cabinet's PE stud)",
+    "USB (~1.1 m), 24 V and the status/interlock pair enter the cabinet through the bottom gland the PC's cord used",
+    "the heater harness runs on the bench ~100 mm from the box's -x end: keep it there or farther"
+   ]
+  },
+  "P4": {
+   "label": "P4: on the gantry's back cross-beam, by the scan head (shortest DB-25)",
+   "rank": 3,
+   "inside_cabinet": false,
+   "center_world_mm": [
+    -60.0,
+    221.0,
+    470.0
+   ],
+   "box_bbox_world_mm": [
+    -154.0,
+    193.0,
+    410.0,
+    34.0,
+    249.0,
+    530.0
+   ],
+   "box_axes_in_world": {
+    "box +x": "world -x",
+    "box +y": "world +z",
+    "box +z (lid)": "world +y (away from the beam)"
+   },
+   "connector_side_faces": "world -z (down)",
+   "connector_face_center_world_mm": [
+    -60.0,
+    221.0,
+    410.0
+   ],
+   "mount": "floor against the cross-beam's back face (y = 193), M4 into T-nuts",
+   "xy2_cable_m_model": 0.43,
+   "laser_cable_m_model": 0.83,
+   "B_at_box_uT_simulated": {
+    "mains_60_180Hz": 0.152,
+    "edges_1_20kHz": 0.304,
+    "switching_20kHz_up": 0.0069
+   },
+   "worst_board_margin_dB_open_box_simulated": 110.8,
+   "xy2_pair_margin_dB_simulated": 114.3,
+   "xy2_common_mode_margin_dB_simulated": 97.2,
+   "laser_analog_margin_dB_simulated": 76.0,
+   "laser_analog_pickup_mV_simulated": 0.0158,
+   "practical_notes_judgment": [
+    "lowest fields and the shortest DB-25 (0.43 m)",
+    "on the machine: powder and spatter near the build chamber, the chamber's heat, an operator's elbow",
+    "24 V, USB (~2.5 m, unisolated) and the status pair would all run 2-3 m from the cabinet, a larger ground loop than the DB-25 it saves"
+   ]
+  }
+ },
+ "routing": [
+  "XY2-100: shielded twisted-pair DB-25 cable (6 pairs + overall braid), metal backshells clamping the braid 360 degrees at both ends; no pigtails (see capacitance2d.json for the transient numbers)",
+  "keep the XY2-100 and laser cables >= 100 mm from mains cords, the heater harness and the cabinet's mains/heater ducts over any run longer than 0.3 m; >= 50 mm from the Zaber 48 V cord; where they must cross, cross at 90 degrees",
+  "the XY2-100 cable may share the gantry run with the +-15 V head cable (the CAD keeps them 16-20 mm apart): the head's own galvo current gives the largest pickup on it and is still ~83 dB under the RS-422 threshold at P3 (simulated)",
+  "laser cable: AOUT/AGND and GATE+/GATE- each as a twisted pair inside an overall shield, the shield bonded at the box's EMC gland and at the laser's connector shell",
+  "24 V, USB and the PE strap from the cabinet to the box run together (same gland, tied every 150 mm) so the ground loop they form encloses almost no area",
+  "never route the XY2-100 or laser cable inside the cabinet's mains/heater ducts"
+ ],
+ "grounding": [
+  "the box (die-cast Al) is chassis: bond it to the cabinet's PE stud with a short braid or 2.5 mm2 green/yellow wire (<= 0.5 m at P3) from the box's ground stud",
+  "the DB-25 shell and board locks go to the box wall (metal standoffs; flange screwed to the wall, paint-free contact); the XY2-100 braid bonds 360 degrees in the backshell at the box and at the head",
+  "GND_H to chassis through 1 MOhm || 4.7 nF beside the DB-25 (spec.md): keep it; it is what holds the HEAD domain's common mode during a fast transient",
+  "GND (LOGIC) meets chassis at one point, at the 24 V entry (0 ohm, spec.md); the 24 V return is also bonded to PE in the cabinet, so keep the 24 V pair and the PE strap together",
+  "GND_L has no chassis tie on the board; the laser cable's shield bonds at the box's EMC gland and at the laser; GND_L is referenced at the laser end"
+ ],
+ "status": "refined with the final model run; numbers are simulated or estimates as labeled"
+}

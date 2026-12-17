@@ -10,13 +10,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 BOARD_W, BOARD_H = 166.0, 100.0
-NOTCH = dict(cx=83.0, cy=100.2, r=5.5)          # the Hammond 1590D's front-middle screw boss
+NOTCH = dict(cx=83.0, cy=100.2, r=6.0)          # the Hammond 1590D's front-middle screw boss (r 4.94) + 0.74 mm
 HOLES = [(5.0, 5.0), (5.0, 93.0), (161.0, 93.0), (106.0, 5.0)]   # M3, plated, CHASSIS
 
 # isolation barriers (keep-out bands, all layers): name -> (x0, y0, x1, y1)
 BAR_H = 50.0          # horizontal barrier between LOGIC (above) and HEAD / LASER / FIELD (below)
 BAR_HW = 1.75         # half-width of every barrier band (3.5 mm gaps)
-BAR_X = dict(B1=83.0, B2=114.75, B3=142.25)    # vertical barriers: HEAD|LASER, LASER|FIELD, FIELD|LOGIC
+BAR_X = dict(B1=73.0, B2=114.75, B3=142.25)    # vertical barriers: HEAD|LASER, LASER|FIELD, FIELD|LOGIC
 
 DOMAINS = {
     # name: (ground net, region polygons as rectangles (x0, y0, x1, y1))
@@ -34,8 +34,8 @@ REGIONS = {
     "WD": (40.0, 2.0, 100.0, 30.0),
     "ETH": (2.0, 9.0, 40.0, 30.0),
     "LOGIC_ISO": (2.0, 31.0, 120.0, 47.5),
-    "HEAD": (2.0, 52.5, 80.5, 84.0),
-    "LASER": (85.5, 52.5, 112.5, 87.0),
+    "HEAD": (2.0, 52.5, 70.5, 86.0),
+    "LASER": (75.5, 52.5, 112.5, 92.0),
     "FIELD": (117.0, 52.5, 140.0, 86.0),
 }
 
@@ -80,7 +80,7 @@ def C(ref, value, n1, n2, domain, block, size="0603", **k):
 
 
 def LED(ref, color, anode, cathode, domain, block, **k):
-    lc = {"green": "C12624", "red": "C2286", "yellow": "C72038"}[color]
+    lc = {"green": "C12624", "red": "C2286", "yellow": "C2287"}[color]
     return add(ref, f"LED {color}", "Device:LED", "LED_SMD:LED_0603_1608Metric", {"2": anode, "1": cathode}, domain,
                block, lcsc=lc, **k)
 
@@ -95,21 +95,22 @@ def TP(ref, net, domain, block, label, **k):
 # ================================================================================================
 add("J1", "24 V in", "Connector_Generic:Conn_01x02",
     "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
-    {"1": "+24V_IN", "2": "GND"}, "LOGIC", "ENTRY", lcsc="C441204", mpn="KF2EDGR-5.08-2P", pos=(154.3, 95.0, 0))
+    {"1": "+24V_IN", "2": "GND"}, "LOGIC", "ENTRY", lcsc="C441204", mpn="KF2EDGR-5.08-2P", pos=(150.5, 95.0, 0))
 add("F1", "1A 63V fast", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", {"1": "+24V_IN", "2": "+24V_F"}, "LOGIC",
     "ENTRY", lcsc="C151135", mpn="0466001.NRHF")
 add("D1", "SS210", "Diode:SS210", "Diode_SMD:D_SMA", {"2": "+24V_F", "1": "+24V"}, "LOGIC", "ENTRY", lcsc="C14996",
     note="reverse polarity")
 add("D2", "SMBJ58A", "Device:D_TVS", "Diode_SMD:D_SMB", {"1": "GND", "2": "+24V"}, "LOGIC", "ENTRY",
-    lcsc="C135085", mpn="SMBJ58A-13-F", note="unidirectional TVS: cathode (pin 2 here) to +24V")
+    lcsc="C135085", mpn="SMBJ58A-13-F", note="unidirectional TVS: cathode (pin 2 here) to +24V",
+    fields={"near": "D1"})
 add("C1", "33uF 100V", "Device:C_Polarized", "Capacitor_SMD:CP_Elec_10x10", {"1": "+24V", "2": "GND"}, "LOGIC",
     "ENTRY", lcsc="C45162", mpn="RVT2A330M1010")
-C("C2", "2.2uF 100V", "+24V", "GND", "LOGIC", "ENTRY", size="1210", lcsc="C55151")
+C("C2", "2.2uF 100V", "+24V", "GND", "LOGIC", "ENTRY", size="1210", lcsc="C55151", fields={"near": "D1"})
 C("C3", "2.2uF 100V", "+24V", "GND", "LOGIC", "BUCK", size="1210", lcsc="C55151")
 add("U1", "LM5164DDAR", "Regulator_Switching:LM5164DDA",
-    "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias",
+    "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
     {"1": "GND", "2": "+24V", "3": "BUCK_EN", "4": "BUCK_RON", "5": "BUCK_FB", "6": "", "7": "BUCK_BST",
-     "8": "BUCK_SW", "9": "GND"}, "LOGIC", "BUCK", lcsc="C477928")
+     "8": "BUCK_SW", "9": "GND"}, "LOGIC", "BUCK", lcsc="C477928", pos=(152.0, 37.0, 0))
 add("L1", "33uH", "Device:L", "Inductor_SMD:L_Sunlord_SWPA6045S", {"1": "BUCK_SW", "2": "+5V"}, "LOGIC", "BUCK",
     lcsc="C83451", mpn="SWPA6045S330MT")
 C("C6", "2.2nF", "BUCK_BST", "BUCK_SW", "LOGIC", "BUCK")
@@ -125,8 +126,8 @@ C("C4", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206")
 C("C5", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206")
 R("R7", "2.2k", "+5V", "LED_PWR", "LOGIC", "BUCK")
 LED("D4", "green", "LED_PWR", "GND", "LOGIC", "BUCK", note="PWR")
-R("R37", "0R", "GND", "CHASSIS", "LOGIC", "ENTRY", size="0805", note="GND to chassis at the 24 V entry (or 1M)")
-C("C51", "10nF 100V", "GND", "CHASSIS", "LOGIC", "ENTRY", size="0805", dnp=True, note="option with R37 = 1M")
+R("R37", "0R", "GND", "CHASSIS_E", "LOGIC", "ENTRY", size="0805", note="GND to chassis at the 24 V entry (or 1M)", fields={"near": "MH3"})
+C("C51", "10nF 100V", "GND", "CHASSIS_E", "LOGIC", "ENTRY", size="0805", dnp=True, note="option with R37 = 1M", fields={"near": "MH3"})
 TP("TP1", "+24V", "LOGIC", "ENTRY", "24V")
 TP("TP2", "+5V", "LOGIC", "BUCK", "5V")
 TP("TP3", "GND", "LOGIC", "BUCK", "GND")
@@ -153,23 +154,25 @@ R("R11", "10k", "+3V3", "WD_CLR", "LOGIC", "WD")
 C("C15", "100nF", "WD_CLR", "GND", "LOGIC", "WD", note="power-on clear of both one-shots")
 add("U10", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
     {"1": "GND", "2": "XY_SYNC", "3": "WD_CLR", "4": "GND", "5": "SYNC_OK", "6": "WDS_C", "7": "WDS_RC",
-     "8": "+3V3"}, "LOGIC", "WD", lcsc="C77273", mpn="74LVC1G123DC,125", note="frame watchdog, tw ~30 us")
+     "8": "+3V3"}, "LOGIC", "WD", lcsc="C77273", mpn="74LVC1G123DC,125", note="frame watchdog, tw ~30 us",
+    pos=(66.0, 13.0, 0))
 R("R10", "30.1k 1%", "+3V3", "WDS_RC", "LOGIC", "WD")
 C("C14", "1nF C0G", "WDS_C", "WDS_RC", "LOGIC", "WD")
 C("C16", "100nF", "+3V3", "GND", "LOGIC", "WD")
 add("U12", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
     {"1": "GND", "2": "WD_HB", "3": "WD_CLR", "4": "GND", "5": "HB_OK", "6": "WDH_C", "7": "WDH_RC",
-     "8": "+3V3"}, "LOGIC", "WD", lcsc="C77273", mpn="74LVC1G123DC,125", note="firmware watchdog, tw ~5 ms")
+     "8": "+3V3"}, "LOGIC", "WD", lcsc="C77273", mpn="74LVC1G123DC,125", note="firmware watchdog, tw ~5 ms",
+    pos=(66.0, 23.0, 0))
 R("R38", "49.9k 1%", "+3V3", "WDH_RC", "LOGIC", "WD")
 C("C52", "100nF X7R", "WDH_C", "WDH_RC", "LOGIC", "WD")
 C("C53", "100nF", "+3V3", "GND", "LOGIC", "WD")
 add("U11", "74LVC1G08", "74xGxx:74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5",
     {"1": "SYNC_OK", "2": "HB_OK", "3": "GND", "4": "ARM", "5": "+3V3"}, "LOGIC", "WD", lcsc="C7666",
-    note="ARM = SYNC_OK AND HB_OK")
+    note="ARM = SYNC_OK AND HB_OK", pos=(78.0, 18.0, 0))
 C("C17", "100nF", "+3V3", "GND", "LOGIC", "WD")
 add("U13", "74LVC1G08", "74xGxx:74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5",
     {"1": "GATE_REQ", "2": "ARM", "3": "GND", "4": "GATE_DRV", "5": "+3V3"}, "LOGIC", "WD", lcsc="C7666",
-    note="GATE_DRV = GATE_REQ AND ARM")
+    note="GATE_DRV = GATE_REQ AND ARM", pos=(88.0, 18.0, 0))
 C("C54", "100nF", "+3V3", "GND", "LOGIC", "WD")
 R("R12", "150R", "GATE_DRV", "OPTO_G_A", "LOGIC", "LOGIC_ISO", note="gate opto LED, ~10 mA")
 R("R13", "150R", "ARM", "OPTO_A_A", "LOGIC", "LOGIC_ISO", note="arm opto LED, ~10 mA")
@@ -189,13 +192,14 @@ for i, (n, lab) in enumerate([("XY_CLK", "CLK"), ("XY_SYNC", "SYNC"), ("XY_X", "
 # optional Ethernet (W5500 module header) and its 3.3 V
 add("U2", "AMS1117-3.3", "Regulator_Linear:AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
     {"3": "+5V", "2": "+3V3_AUX", "1": "GND"}, "LOGIC", "ETH", lcsc="C6186", dnp=True,
-    note="only with the W5500 module")
+    note="only with the W5500 module", pos=(30.0, 22.0, 0))
 C("C12", "10uF", "+5V", "GND", "LOGIC", "ETH", size="0805", dnp=True)
 C("C13", "22uF", "+3V3_AUX", "GND", "LOGIC", "ETH", size="1206", dnp=True)
 add("J6", "W5500 module", "Connector_Generic:Conn_02x05_Odd_Even",
     "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
     {"1": "+3V3_AUX", "2": "GND", "3": "ETH_SCK", "4": "ETH_MOSI", "5": "ETH_MISO", "6": "ETH_CS", "7": "ETH_INT",
-     "8": "ETH_RST", "9": "+5V", "10": "GND"}, "LOGIC", "ETH", dnp=True, note="optional W5500 Ethernet module")
+     "8": "ETH_RST", "9": "+5V", "10": "GND"}, "LOGIC", "ETH", dnp=True, note="optional W5500 Ethernet module",
+    pos=(14.0, 15.0, 0))
 
 # status inputs: pull-ups on the logic side of the EL357Ns
 for i in range(1, 5):
@@ -206,36 +210,37 @@ for i in range(1, 5):
 # ================================================================================================
 add("PS1", "B0505S-1WR3", "scan_controller:B05xxS-1WR3", "scan_controller:SIP-4_B05xxS-1WR3",
     {"1": "GND", "2": "+5V", "3": "GND_H", "4": "+5V_H"}, "HEAD", "LOGIC_ISO", lcsc="C512048",
-    note="5 V -> 5 V isolated, 1 W, 1.5 kVDC", pos=(68.0, BAR_H, "pins_down"))
+    note="5 V -> 5 V isolated, 1 W, 1.5 kVDC", pos=(63.0, BAR_H, "pins_down"))
 C("C18", "10uF", "+5V", "GND", "LOGIC", "LOGIC_ISO", size="0805")
 C("C19", "10uF", "+5V_H", "GND_H", "HEAD", "HEAD", size="0805")
 R("R18", "1k", "+5V_H", "GND_H", "HEAD", "HEAD", note="minimum load for the unregulated module")
 add("U30", "AMS1117-3.3", "Regulator_Linear:AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
-    {"3": "+5V_H", "2": "+3V3_H", "1": "GND_H"}, "HEAD", "HEAD", lcsc="C6186")
+    {"3": "+5V_H", "2": "+3V3_H", "1": "GND_H"}, "HEAD", "HEAD", lcsc="C6186", pos=(63.0, 61.5, 0))
 C("C20", "22uF", "+3V3_H", "GND_H", "HEAD", "HEAD", size="1206")
 R("R19", "1k", "+3V3_H", "LED_HEAD", "HEAD", "HEAD")
 LED("D7", "green", "LED_HEAD", "GND_H", "HEAD", "HEAD", note="HEAD")
 add("U31", "CA-IS3741HW", "Isolator:ADuM1400xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
     {"1": "+3V3", "2": "GND", "3": "XY_CLK", "4": "XY_SYNC", "5": "XY_X", "6": "XY_Y", "7": "", "8": "GND",
      "9": "GND_H", "10": "+3V3_H", "11": "H_Y", "12": "H_X", "13": "H_SYNC", "14": "H_CLK", "15": "GND_H",
-     "16": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428890", pos=(20.0, BAR_H, "side1_up"),
+     "16": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428890", pos=(34.0, BAR_H, "side1_up"),
     note="pin-compatible with ADuM1400 / ISO7740")
 C("C22", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
 C("C23", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 add("U32", "CA-IS3721HS", "Isolator:ISO7721D", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     {"1": "+3V3", "2": "XY_STATUS", "3": "XY_Z", "4": "GND", "5": "GND_H", "6": "H_Z", "7": "H_STATUS",
-     "8": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428884", pos=(42.0, BAR_H, "side1_up"),
+     "8": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428884", pos=(50.0, BAR_H, "side1_up"),
     note="pin-compatible with ISO7721")
 C("C24", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
 C("C25", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 for k, (sig, pn) in enumerate([("CLK", "CLK"), ("SYNC", "SYNC"), ("X", "X"), ("Y", "Y"), ("Z", "Z")]):
     add(f"U3{3 + k}", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
         {"1": "", "2": "+3V3_H", "3": "+3V3_H", "4": f"H_{sig}", "5": "GND_H", "6": f"{pn}_P", "7": f"{pn}_N",
-         "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note=f"RS-422 driver, {sig}")
-    C(f"C2{6 + k}", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
+         "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note=f"RS-422 driver, {sig}",
+        pos=(62.0 - 7.0 * k, 72.0, "side1_up"))
+    C(f"C{26 + k}", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 add("U38", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     {"1": "H_STATUS", "2": "GND_H", "3": "GND_H", "4": "GND_H", "5": "GND_H", "6": "ST_P", "7": "ST_N",
-     "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note="RS-422 receiver, STATUS")
+     "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note="RS-422 receiver, STATUS", pos=(27.0, 72.0, "side1_up"))
 C("C31", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
 R("R20", "120R", "ST_P", "ST_N", "HEAD", "HEAD", note="STATUS termination")
 R("R21", "4.7k", "+3V3_H", "ST_P", "HEAD", "HEAD", note="fail-safe bias")
@@ -261,11 +266,11 @@ TP("TP31", "GND_H", "HEAD", "HEAD", "GNDH")
 # ================================================================================================
 add("PS2", "B0512S-1WR3", "scan_controller:B05xxS-1WR3", "scan_controller:SIP-4_B05xxS-1WR3",
     {"1": "GND", "2": "+5V", "3": "GND_L", "4": "+12V_L"}, "LASER", "LOGIC_ISO", lcsc="C7465188",
-    note="5 V -> 12 V isolated, 1 W, 1.5 kVDC", pos=(110.0, BAR_H, "pins_down"))
+    note="5 V -> 12 V isolated, 1 W, 1.5 kVDC", pos=(110.7, BAR_H, "pins_down"))
 C("C33", "10uF", "+5V", "GND", "LOGIC", "LOGIC_ISO", size="0805")
 C("C34", "10uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
 add("U22", "78L05", "Regulator_Linear:L78L05_SOT89", "Package_TO_SOT_SMD:SOT-89-3",
-    {"3": "+12V_L", "2": "GND_L", "1": "+5V_L"}, "LASER", "LASER", lcsc="C347258")
+    {"3": "+12V_L", "2": "GND_L", "1": "+5V_L"}, "LASER", "LASER", lcsc="C347258", pos=(108.0, 63.0, 0))
 C("C35", "1uF", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
 C("C36", "10uF", "+5V_L", "GND_L", "LASER", "LASER", size="0805")
 R("R24", "2.2k", "+5V_L", "LED_LASER", "LASER", "LASER")
@@ -273,17 +278,18 @@ LED("D8", "green", "LED_LASER", "GND_L", "LASER", "LASER", note="LASER")
 add("U23", "CA-IS3742LW", "Isolator:ADuM1401xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
     {"1": "+3V3", "2": "GND", "3": "DAC_SCLK", "4": "DAC_MOSI", "5": "DAC_CS", "6": "LASER_PG", "7": "+3V3",
      "8": "GND", "9": "GND_L", "10": "+5V_L", "11": "+5V_L", "12": "L_CS", "13": "L_MOSI", "14": "L_SCLK",
-     "15": "GND_L", "16": "+5V_L"}, "LASER", "LOGIC_ISO", lcsc="C4944981", pos=(92.0, BAR_H, "side1_up"),
+     "15": "GND_L", "16": "+5V_L"}, "LASER", "LOGIC_ISO", lcsc="C4944981", pos=(91.0, BAR_H, "side1_up"),
     note="pin-compatible with ADuM1401; VID tied high: LASER_PG reads 1 when the laser side is powered")
 C("C37", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
 C("C38", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
 add("U24", "DAC8551IADGKR", "Analog_DAC:DAC8551IxDGK", "Package_SO:VSSOP-8_3x3mm_P0.65mm",
     {"1": "+5V_L", "2": "VREF_2V5", "3": "DAC_OUT", "4": "DAC_OUT", "5": "L_CS", "6": "L_SCLK", "7": "L_MOSI",
-     "8": "GND_L"}, "LASER", "LASER", lcsc="C524800", note="16-bit, powers up at zero scale")
+     "8": "GND_L"}, "LASER", "LASER", lcsc="C524800", note="16-bit, powers up at zero scale",
+    pos=(92.0, 64.0, 0))
 C("C39", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
 C("C40", "1uF", "+5V_L", "GND_L", "LASER", "LASER", size="0805")
 add("U25", "REF3025", "Reference_Voltage:REF3025", "Package_TO_SOT_SMD:SOT-23",
-    {"1": "+5V_L", "2": "VREF_2V5", "3": "GND_L"}, "LASER", "LASER", lcsc="C11334", mpn="REF3025AIDBZR")
+    {"1": "+5V_L", "2": "VREF_2V5", "3": "GND_L"}, "LASER", "LASER", lcsc="C11334", mpn="REF3025AIDBZR", pos=(84.0, 64.0, 0))
 C("C41", "1uF", "VREF_2V5", "GND_L", "LASER", "LASER", size="0805")
 C("C42", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
 R("R26", "1.00k 0.1%", "DAC_OUT", "OPA_IN", "LASER", "LASER")
@@ -292,7 +298,7 @@ add("Q1", "2N7002", "Transistor_FET:2N7002", "Package_TO_SOT_SMD:SOT-23", {"1": 
     "LASER", "LASER", lcsc="C8545", note="analog clamp: on unless armed")
 add("U26", "OPA197IDR", "Amplifier_Operational:OPA197xD", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     {"1": "", "2": "OPA_FB", "3": "OPA_IN", "4": "GND_L", "5": "", "6": "OPA_OUT", "7": "+12V_L", "8": ""},
-    "LASER", "LASER", lcsc="C79274")
+    "LASER", "LASER", lcsc="C79274", pos=(100.0, 73.0, 0))
 R("R27", "30.1k 0.1%", "OPA_OUT", "OPA_FB", "LASER", "LASER")
 R("R28", "10.0k 0.1%", "OPA_FB", "GND_L", "LASER", "LASER")
 C("C44", "22pF C0G", "OPA_OUT", "OPA_FB", "LASER", "LASER")
@@ -304,12 +310,12 @@ add("D10", "SMAJ12A", "Device:D_TVS", "Diode_SMD:D_SMA", {"1": "GND_L", "2": "AO
 R("R30", "100k", "AOUT", "GND_L", "LASER", "LASER")
 add("U20", "6N137S", "Isolator:6N137", "Package_DIP:SMDIP-8_W9.53mm",
     {"1": "", "2": "OPTO_G_A", "3": "GND", "4": "", "5": "GND_L", "6": "NGATE", "7": "+5V_L", "8": "+5V_L"},
-    "LASER", "LOGIC_ISO", lcsc="C16496", mpn="6N137S(TA)", pos=(100.5, BAR_H, "side1_up"), note="gate opto")
+    "LASER", "LOGIC_ISO", lcsc="C16496", mpn="6N137S(TA)", pos=(101.9, BAR_H, "side1_up"), note="gate opto")
 R("R31", "1k", "+5V_L", "NGATE", "LASER", "LASER")
 C("C47", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
 add("U21", "6N137S", "Isolator:6N137", "Package_DIP:SMDIP-8_W9.53mm",
     {"1": "", "2": "OPTO_A_A", "3": "GND", "4": "", "5": "GND_L", "6": "NARM", "7": "+5V_L", "8": "+5V_L"},
-    "LASER", "LOGIC_ISO", lcsc="C16496", mpn="6N137S(TA)", pos=(77.0, BAR_H, "side1_up"), note="arm opto")
+    "LASER", "LOGIC_ISO", lcsc="C16496", mpn="6N137S(TA)", pos=(80.1, BAR_H, "side1_up"), note="arm opto")
 R("R32", "1k", "+5V_L", "NARM", "LASER", "LASER")
 C("C48", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
 add("Q2", "2N7002", "Transistor_FET:2N7002", "Package_TO_SOT_SMD:SOT-23", {"1": "NARM", "2": "GND_L", "3": "ARM_L"},
@@ -317,7 +323,7 @@ add("Q2", "2N7002", "Transistor_FET:2N7002", "Package_TO_SOT_SMD:SOT-23", {"1": 
 R("R33", "10k", "+5V_L", "ARM_L", "LASER", "LASER")
 add("U27", "UCC27517DBVR", "scan_controller:UCC27517", "Package_TO_SOT_SMD:SOT-23-5",
     {"1": "+12V_L", "2": "GND_L", "3": "ARM_L", "4": "NGATE", "5": "GATE_DRV_L"}, "LASER", "LASER", lcsc="C99395",
-    note="gate driver: OUT = IN+ AND NOT IN-")
+    note="gate driver: OUT = IN+ AND NOT IN-", pos=(87.0, 78.0, 0))
 C("C49", "1uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
 C("C50", "100nF", "+12V_L", "GND_L", "LASER", "LASER")
 R("R34", "100R", "GATE_DRV_L", "GATE_OUT", "LASER", "LASER")
@@ -351,14 +357,17 @@ for i in range(1, 5):
         {"1": f"FL{i}", "2": "0V_F", "3": "GND", "4": f"IN{i}"}, "FIELD", "LOGIC_ISO", lcsc="C359074",
         mpn="EL357N(A)(TA)-VG", pos=(xs[i - 1], BAR_H, "led_down"))
 
-# mounting holes (chassis)
+# mounting holes: all four touch the box through metal standoffs. Two carry a chassis tie: MH2 by the DB-25 (CHASSIS,
+# with the DB-25 shell and GND_H's 1M || 4.7nF) and MH3 by the 24 V entry (CHASSIS_E, with GND's 0R). The box joins
+# them, so the board never runs a chassis track across an isolation barrier. MH1 and MH4 carry no net.
+HOLE_NETS = {1: "", 2: "CHASSIS", 3: "CHASSIS_E", 4: ""}
 for i, (x, y) in enumerate(HOLES, start=1):
     add(f"MH{i}", "M3", "Mechanical:MountingHole_Pad", "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
-        {"1": "CHASSIS"}, "CHASSIS", "MECH", note="M3, to the box through a metal standoff", pos=(x, y, 0))
+        {"1": HOLE_NETS[i]}, "CHASSIS", "MECH", note="M3, to the box through a metal standoff", pos=(x, y, 0))
 
 # net classes
 POWER_NETS = {"+24V_IN", "+24V_F", "+24V", "+5V", "VSYS", "+3V3", "+3V3_AUX", "+5V_H", "+3V3_H", "+12V_L", "+5V_L",
-              "BUCK_SW", "GND", "GND_H", "GND_L", "0V_F", "CHASSIS"}
+              "BUCK_SW", "GND", "GND_H", "GND_L", "0V_F", "CHASSIS", "CHASSIS_E"}
 PAIRS = [("CLK_P", "CLK_N"), ("SYNC_P", "SYNC_N"), ("X_P", "X_N"), ("Y_P", "Y_N"), ("Z_P", "Z_N"), ("ST_P", "ST_N")]
 
 

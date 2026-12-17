@@ -18,7 +18,8 @@ Model figures (data sheets read 2026-12-17):
 - PSM712 (ProTek): ~75 pF per line (data sheet typ at 0 V); included at the driver end.
 - Cable: 24 AWG shielded twisted pair, velocity 0.66 c; Z0 120 ohm (C 41.7 pF/m, L 600 nH/m) or 100 ohm (50 pF/m,
   500 nH/m); loop resistance taken at its 10 MHz skin-effect value, 1.0 ohm/m (estimate; DC 0.17 ohm/m), so the loss
-  is overstated at the 2 MHz fundamental.
+  is overstated at the 2 MHz fundamental. The line is an RLGC ladder of 0.25 m sections (1.25 ns each, well under
+  the 5 ns edges); ngspice's LTRA convolution was too slow for 120 us of 0.5 ns steps.
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ import numpy as np
 import common as C
 
 TBIT = 500e-9          # 2 MHz clock: one bit per clock period
-NFR = 24               # frames simulated (480 bits, 240 us)
+NFR = 12               # frames simulated (240 bits, 120 us)
 RNG = np.random.default_rng(551)
 
 
@@ -81,9 +82,17 @@ def deck(case):
     nbits = len(data)
     clk = np.tile([1, 0], nbits)                 # high first half (rising edge at bit start), low second half
     t0 = 100e-9                                   # start offset
+    nsec = max(4, int(round(L / 0.25)))
+    ls_, cs_, rs_ = lpm * L / nsec, cpm * L / nsec, 1.0 * L / nsec
     lines = [f"* XY2-100 RS-422 link, {case['name']}: {L} m of {z0} ohm STP, driver {drv} (tr {tr*1e9:.0f} ns), "
              f"termination {term}, differential driver skew {dskew*1e9:.0f} ns",
-             f".model cable ltra rel=1 r={1.0} g=0 l={lpm:.4e} c={cpm:.4e} len={L}",
+             f"* cable: RLGC ladder, {nsec} sections of {L/nsec:.3f} m (L {ls_:.3e} H, C {cs_:.3e} F, R {rs_:.3f} ohm "
+             "loop, split between the two conductors)",
+             ".subckt sec a b a2 b2",
+             f"La a ax {ls_/2:.4e}", f"Ra ax a2 {rs_/2:.4e}",
+             f"Lb b bx {ls_/2:.4e}", f"Rb bx b2 {rs_/2:.4e}",
+             f"Cab a2 b2 {cs_:.4e}",
+             ".ends",
              "VBIAS hb 0 2.5"]
     sigs = {"clk": (clk, True), "syn": (sync, False), "dat": (data, False)}
     for nm, (lv, half) in sigs.items():
@@ -93,7 +102,9 @@ def deck(case):
                   f"V{nm}b {nm}b0 0 PWL(" + fmt_pwl(pb) + ")",
                   f"R{nm}a {nm}a0 {nm}a {rout}", f"R{nm}b {nm}b0 {nm}b {rout}",
                   f"C{nm}ea {nm}a 0 75p", f"C{nm}eb {nm}b 0 75p",          # PSM712 capacitance
-                  f"O{nm} {nm}a {nm}b {nm}ra {nm}rb cable",
+                  *[f"X{nm}{k} {nm}{'a' if k == 0 else 'n'+str(k)+'a'} {nm}{'b' if k == 0 else 'n'+str(k)+'b'} "
+                    f"{nm}{'ra' if k == nsec-1 else 'n'+str(k+1)+'a'} {nm}{'rb' if k == nsec-1 else 'n'+str(k+1)+'b'} sec"
+                    for k in range(nsec)],
                   f"R{nm}ia {nm}ra hb 12k", f"R{nm}ib {nm}rb hb 12k",      # receiver input resistance
                   f"C{nm}ia {nm}ra 0 10p", f"C{nm}ib {nm}rb 0 10p"]        # receiver + connector capacitance (est.)
         if term == "120":
@@ -156,11 +167,11 @@ def analyze(case, d, data, t0, vth=0.2):
     c_lo = cross(vc, -vth, -1)
     clk_band = float(np.median(c_lo[:len(c_hi)] - c_hi[:len(c_lo)]))
     # fold data around each sampling instant (skip the first 2 bits: settling)
-    win = np.arange(-TBIT / 2, TBIT / 2, 0.5e-9)
+    win = np.arange(-300e-9, 300e-9 + 1e-12, 0.25e-9)
     traces_d, traces_s = [], []
     setup, hold, height = [], [], []
     for k, tk in enumerate(tf):
-        if k < 2 or tk + TBIT / 2 > t[-1]:
+        if k < 2 or tk + 300e-9 > t[-1]:
             continue
         seg = np.interp(tk + win, t, vd)
         segs = np.interp(tk + win, t, vs)
@@ -168,9 +179,9 @@ def analyze(case, d, data, t0, vth=0.2):
         traces_s.append(segs)
     traces = np.array(traces_d + traces_s)
     # eye opening: over all traces, the window around t = 0 where every trace is beyond +/- vth with its sign
-    sgn = np.sign(traces[:, len(win) // 2])
+    sgn = np.sign(traces[:, int(np.argmin(np.abs(win)))])
     ok = (traces * sgn[:, None]) >= vth
-    centre = len(win) // 2
+    centre = int(np.argmin(np.abs(win)))
     lo_i = centre
     while lo_i > 0 and ok[:, lo_i - 1].all():
         lo_i -= 1
@@ -202,16 +213,16 @@ def plot_eye(res, cases):
             ax.axhline(0.2, color=C.INK2, lw=st["ref_lw"] * 0.7, ls=(0, (6, 4)))
             ax.axhline(-0.2, color=C.INK2, lw=st["ref_lw"] * 0.7, ls=(0, (6, 4)))
             ax.axvline(0, color=C.INK2, lw=st["ref_lw"] * 0.7, ls=(0, (6, 4)))
-            ax.set_xlim(-250, 250)
+            ax.set_xlim(-300, 300)
             ax.set_xticks([-250, 0, 250])
-            ax.set_xlabel("time from the clock's sampling edge (ns)")
             lab = f"{case['L']:g} m" + (", worst" if "worst" in case["name"] else "") + \
                   (", no termination" if case["term"] == "none" else "")
             ax.set_title(lab, fontsize=st["label"], color=C.INK, loc="left")
-            ax.text(0.03, 0.04, f"eye {r['setup_ns'] + r['hold_ns']:.0f} ns wide\n"
-                                f"{r['min_level_V']:.2f} V min level",
-                    transform=ax.transAxes, fontsize=st["note"], color=C.INK2, va="bottom")
+            ax.text(-235, 0.55 * r['min_level_V'], f"eye {r['setup_ns'] + r['hold_ns']:.0f} ns\n"
+                                f"±{r['min_level_V']:.2f} V",
+                    fontsize=st["note"], color=C.INK2, va="center", ha="left")
         axes[0].set_ylabel("data at the head, differential (V)")
+        fig.supxlabel("time from the clock's sampling (falling) edge, ns", fontsize=st["label"], color=C.INK2)
         C.title(fig, st, "XY2-100 data eye at the hurrySCAN 25 (simulated, ngspice)",
                 "SYNC and CHAN1 folded on the CLOCK's falling edge; shaded band: the receiver's ±200 mV threshold")
         fig.subplots_adjust(left=0.07, right=0.98, bottom=0.16, top=0.80 if st["dpi"] == 150 else 0.78, wspace=0.08)

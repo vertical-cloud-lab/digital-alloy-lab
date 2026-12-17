@@ -1,0 +1,70 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T08:39:26+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/33b8e0d9-4617-59fe-9e5c-4ac499a92707",
+            "violations": []
+        },
+        {
+            "path": "/MCU/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/e625255d-27b8-5fed-b705-9deaf6af7e40",
+            "violations": [
+                {
+                    "comment": "The stock RaspberryPi_Pico symbol types GND and AGND as power outputs; design.py ties AGND to GND as the Pico datasheet allows when the ADC needs no separate ground, so this is not a short (issue 551).",
+                    "description": "Conflict problem between pins",
+                    "excluded": true,
+                    "items": [
+                        {
+                            "description": "Symbol A1 Pin 3 [GND, Power output, Line]",
+                            "pos": {
+                                "x": 0.5842,
+                                "y": 1.4732
+                            },
+                            "uuid": "83b6e1df-5b1e-56ed-8e10-6f3437d3345d"
+                        },
+                        {
+                            "description": "Symbol A1 Pin 33 [AGND, Power output, Line]",
+                            "pos": {
+                                "x": 0.8128,
+                                "y": 1.3462
+                            },
+                            "uuid": "c824061b-e788-5561-b503-5fc6072857b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/Head/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/51f04ba4-c45a-5878-899c-4c5fa6a01e0a",
+            "violations": []
+        },
+        {
+            "path": "/Laser/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/a1d25887-0a1e-5db2-b412-c59a2143d7c6",
+            "violations": []
+        },
+        {
+            "path": "/Field/",
+            "uuid_path": "/16fe047b-2960-5115-ab73-c4f81d59b81e/f5e759c5-c48e-5d1b-8863-1d95e5394f27",
+            "violations": []
+        }
+    ],
+    "source": "scan-controller.kicad_sch"
+}

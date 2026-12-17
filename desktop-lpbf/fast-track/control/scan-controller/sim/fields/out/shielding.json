@@ -244,7 +244,7 @@
     "6 MHz (3rd harmonic)": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 31.7
+      "with_openings_dB": 31.6
      },
      "E": {
       "wall_dB": 300.0,
@@ -259,7 +259,7 @@
     "10 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 31.6
+      "with_openings_dB": 31.5
      },
      "E": {
       "wall_dB": 300.0,
@@ -274,7 +274,7 @@
     "30 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 31.2
+      "with_openings_dB": 30.6
      },
      "E": {
       "wall_dB": 300.0,
@@ -289,7 +289,7 @@
     "100 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 29.8
+      "with_openings_dB": 22.3
      },
      "E": {
       "wall_dB": 300.0,
@@ -304,7 +304,7 @@
     "300 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 26.8
+      "with_openings_dB": 12.8
      },
      "E": {
       "wall_dB": 300.0,
@@ -486,7 +486,7 @@
     "6 MHz (3rd harmonic)": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 29.8
+      "with_openings_dB": 29.7
      },
      "E": {
       "wall_dB": 300.0,
@@ -501,7 +501,7 @@
     "10 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 28.7
+      "with_openings_dB": 28.6
      },
      "E": {
       "wall_dB": 300.0,
@@ -516,7 +516,7 @@
     "30 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 24.5
+      "with_openings_dB": 24.2
      },
      "E": {
       "wall_dB": 300.0,
@@ -531,7 +531,7 @@
     "100 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 17.1
+      "with_openings_dB": 14.7
      },
      "E": {
       "wall_dB": 300.0,
@@ -546,7 +546,7 @@
     "300 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 8.7
+      "with_openings_dB": 5.2
      },
      "E": {
       "wall_dB": 300.0,
@@ -728,7 +728,7 @@
     "6 MHz (3rd harmonic)": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 31.7
+      "with_openings_dB": 31.6
      },
      "E": {
       "wall_dB": 300.0,
@@ -743,7 +743,7 @@
     "10 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 31.6
+      "with_openings_dB": 31.5
      },
      "E": {
       "wall_dB": 300.0,
@@ -758,7 +758,7 @@
     "30 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 31.2
+      "with_openings_dB": 30.6
      },
      "E": {
       "wall_dB": 300.0,
@@ -773,7 +773,7 @@
     "100 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 29.8
+      "with_openings_dB": 22.3
      },
      "E": {
       "wall_dB": 300.0,
@@ -788,7 +788,7 @@
     "300 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 26.8
+      "with_openings_dB": 12.8
      },
      "E": {
       "wall_dB": 300.0,
@@ -946,7 +946,7 @@
     "6 MHz (3rd harmonic)": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 49.0
+      "with_openings_dB": 42.2
      },
      "E": {
       "wall_dB": 300.0,
@@ -961,7 +961,7 @@
     "10 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 48.1
+      "with_openings_dB": 37.7
      },
      "E": {
       "wall_dB": 300.0,
@@ -976,7 +976,7 @@
     "30 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 44.5
+      "with_openings_dB": 28.2
      },
      "E": {
       "wall_dB": 300.0,
@@ -991,7 +991,7 @@
     "100 MHz": {
      "H": {
       "wall_dB": 300.0,
-      "with_openings_dB": 37.8
+      "with_openings_dB": 17.7
      },
      "E": {
       "wall_dB": 300.0,
@@ -1445,7 +1445,7 @@
     "10 MHz": {
      "H": {
       "wall_dB": 2.8,
-      "with_openings_dB": 2.4
+      "with_openings_dB": 2.3
      },
      "E": {
       "wall_dB": 73.1,
@@ -1460,7 +1460,7 @@
     "30 MHz": {
      "H": {
       "wall_dB": 9.6,
-      "with_openings_dB": 8.2
+      "with_openings_dB": 8.1
      },
      "E": {
       "wall_dB": 63.5,
@@ -1475,7 +1475,7 @@
     "100 MHz": {
      "H": {
       "wall_dB": 19.6,
-      "with_openings_dB": 12.3
+      "with_openings_dB": 10.8
      },
      "E": {
       "wall_dB": 53.1,
@@ -1490,7 +1490,7 @@
     "300 MHz": {
      "H": {
       "wall_dB": 29.6,
-      "with_openings_dB": 8.0
+      "with_openings_dB": 4.7
      },
      "E": {
       "wall_dB": 44.2,
@@ -1672,7 +1672,7 @@
     "6 MHz (3rd harmonic)": {
      "H": {
       "wall_dB": 37.0,
-      "with_openings_dB": 26.7
+      "with_openings_dB": 26.6
      },
      "E": {
       "wall_dB": 119.5,
@@ -1687,7 +1687,7 @@
     "10 MHz": {
      "H": {
       "wall_dB": 43.8,
-      "with_openings_dB": 27.3
+      "with_openings_dB": 27.2
      },
      "E": {
       "wall_dB": 117.4,
@@ -1702,7 +1702,7 @@
     "30 MHz": {
      "H": {
       "wall_dB": 63.9,
-      "with_openings_dB": 24.4
+      "with_openings_dB": 24.1
      },
      "E": {
       "wall_dB": 118.6,
@@ -1717,7 +1717,7 @@
     "100 MHz": {
      "H": {
       "wall_dB": 99.3,
-      "with_openings_dB": 17.1
+      "with_openings_dB": 14.7
      },
      "E": {
       "wall_dB": 133.1,
@@ -1732,7 +1732,7 @@
     "300 MHz": {
      "H": {
       "wall_dB": 153.0,
-      "with_openings_dB": 8.7
+      "with_openings_dB": 5.2
      },
      "E": {
       "wall_dB": 167.8,
@@ -2054,6 +2054,18 @@
    "plane_wave_wall_SE_dB_at_100MHz": 300.0,
    "magnetic_wall_SE_dB_at_100kHz": 72.6,
    "magnetic_wall_SE_dB_at_60Hz": 0.41
+  }
+ },
+ "solver_checks": {
+  "getdp_2d_magnetodynamic": {
+   "ring_vs_kaden_cylinder": "9 cases (Al, steel, Electrifi; 60 Hz-2 MHz): FEM within 0.37 dB of the formula (simulated)",
+   "box_section_vs_equal_area_cylinder": "1590D long section, Al: -1.9 to +9.9 dB vs the formula, depending on the field's direction (simulated): the equal-area model overstates the box by up to ~2 dB for a field along its length and understates it by up to ~10 dB for a field across it",
+   "file": "out/getdp_check.json"
+  },
+  "meep_1d_fdtd_plane_wave": {
+   "pla_protopasta": "FDTD within 0.19 dB of the sheet formula, 100 MHz-1 GHz (simulated)",
+   "pla_graphene": "FDTD within 0.71 dB of the sheet formula, 100 MHz-1 GHz (simulated)",
+   "file": "out/meep_check.json"
   }
  }
 }

@@ -1,0 +1,566 @@
+{
+ "sheets": {
+  "power": {
+   "name": "Power",
+   "file": "power.kicad_sch",
+   "page": 2,
+   "paper": "A3",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "groups": [
+    {
+     "title": "24 V entry and protection",
+     "rect_mm": [
+      15.24,
+      25.4,
+      106.68,
+      116.84
+     ],
+     "refs": [
+      "C1",
+      "C2",
+      "C51",
+      "D1",
+      "D2",
+      "F1",
+      "J1",
+      "R37",
+      "TP1"
+     ]
+    },
+    {
+     "title": "Buck, 24 V to 5 V (LM5164)",
+     "rect_mm": [
+      110.49,
+      25.4,
+      255.27,
+      146.05
+     ],
+     "refs": [
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "D4",
+      "L1",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "TP2",
+      "TP3",
+      "U1"
+     ]
+    },
+    {
+     "title": "Mounting holes and chassis",
+     "rect_mm": [
+      259.08,
+      25.4,
+      344.17,
+      76.2
+     ],
+     "refs": [
+      "MH1",
+      "MH2",
+      "MH3",
+      "MH4"
+     ]
+    },
+    {
+     "title": "Power flags",
+     "rect_mm": [
+      259.08,
+      82.55,
+      344.17,
+      127.0
+     ],
+     "refs": [
+      "#FLG01",
+      "#FLG02"
+     ]
+    }
+   ]
+  },
+  "mcu": {
+   "name": "MCU",
+   "file": "mcu.kicad_sch",
+   "page": 3,
+   "paper": "A2",
+   "size_mm": [
+    594.0,
+    420.0
+   ],
+   "groups": [
+    {
+     "title": "Pico 2",
+     "rect_mm": [
+      15.24,
+      25.4,
+      124.46,
+      165.1
+     ],
+     "refs": [
+      "A1",
+      "C10",
+      "D3",
+      "J8"
+     ]
+    },
+    {
+     "title": "Frame watchdog (U10)",
+     "rect_mm": [
+      128.27,
+      25.4,
+      227.33,
+      116.84
+     ],
+     "refs": [
+      "C14",
+      "C15",
+      "C16",
+      "R10",
+      "R11",
+      "U10"
+     ]
+    },
+    {
+     "title": "Firmware watchdog (U12)",
+     "rect_mm": [
+      231.14,
+      25.4,
+      323.85,
+      102.87
+     ],
+     "refs": [
+      "C52",
+      "C53",
+      "R38",
+      "R9",
+      "U12"
+     ]
+    },
+    {
+     "title": "Gate logic (U11, U13)",
+     "rect_mm": [
+      327.66,
+      25.4,
+      450.85,
+      123.19
+     ],
+     "refs": [
+      "C17",
+      "C54",
+      "R8",
+      "U11",
+      "U13"
+     ]
+    },
+    {
+     "title": "Status LEDs and AUX header",
+     "rect_mm": [
+      454.66,
+      25.4,
+      539.75,
+      107.95
+     ],
+     "refs": [
+      "D5",
+      "D6",
+      "J7",
+      "R14",
+      "R15",
+      "R16",
+      "R17"
+     ]
+    },
+    {
+     "title": "Logic test points",
+     "rect_mm": [
+      231.14,
+      109.22,
+      307.34,
+      162.56
+     ],
+     "refs": [
+      "TP10",
+      "TP11",
+      "TP12",
+      "TP13",
+      "TP14",
+      "TP15",
+      "TP16",
+      "TP17",
+      "TP18"
+     ]
+    },
+    {
+     "title": "Ethernet option (not fitted)",
+     "rect_mm": [
+      454.66,
+      114.3,
+      539.75,
+      185.42
+     ],
+     "refs": [
+      "C12",
+      "C13",
+      "J6",
+      "U2"
+     ]
+    },
+    {
+     "title": "Power flags",
+     "rect_mm": [
+      128.27,
+      123.19,
+      213.36,
+      152.4
+     ],
+     "refs": [
+      "#FLG03"
+     ]
+    }
+   ]
+  },
+  "head": {
+   "name": "Head",
+   "file": "head.kicad_sch",
+   "page": 4,
+   "paper": "A3",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "groups": [
+    {
+     "title": "Isolated 5 V and 3.3 V (HEAD side)",
+     "rect_mm": [
+      292.1,
+      138.43,
+      377.19,
+      243.84
+     ],
+     "refs": [
+      "C18",
+      "C19",
+      "C20",
+      "D7",
+      "PS1",
+      "R18",
+      "R19",
+      "TP30",
+      "TP31",
+      "U30"
+     ]
+    },
+    {
+     "title": "Digital isolators",
+     "rect_mm": [
+      292.1,
+      25.4,
+      377.19,
+      132.08
+     ],
+     "refs": [
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "U31",
+      "U32"
+     ]
+    },
+    {
+     "title": "RS-422 drivers and STATUS receiver",
+     "rect_mm": [
+      15.24,
+      25.4,
+      165.1,
+      226.06
+     ],
+     "refs": [
+      "C26",
+      "C27",
+      "C28",
+      "C29",
+      "C30",
+      "C31",
+      "R20",
+      "R21",
+      "R22",
+      "U33",
+      "U34",
+      "U35",
+      "U36",
+      "U37",
+      "U38"
+     ]
+    },
+    {
+     "title": "ESD protection and DB-25 (XY2-100)",
+     "rect_mm": [
+      168.91,
+      25.4,
+      288.29,
+      187.96
+     ],
+     "refs": [
+      "C32",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24",
+      "D25",
+      "J2",
+      "R23"
+     ]
+    }
+   ]
+  },
+  "laser": {
+   "name": "Laser",
+   "file": "laser.kicad_sch",
+   "page": 5,
+   "paper": "A3",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "groups": [
+    {
+     "title": "Isolated 12 V and 5 V (LASER side)",
+     "rect_mm": [
+      15.24,
+      25.4,
+      101.6,
+      115.57
+     ],
+     "refs": [
+      "C33",
+      "C34",
+      "C35",
+      "C36",
+      "D8",
+      "PS2",
+      "R24",
+      "U22"
+     ]
+    },
+    {
+     "title": "SPI isolator, DAC and reference",
+     "rect_mm": [
+      105.41,
+      25.4,
+      241.3,
+      124.46
+     ],
+     "refs": [
+      "C37",
+      "C38",
+      "C39",
+      "C40",
+      "C41",
+      "C42",
+      "U23",
+      "U24",
+      "U25"
+     ]
+    },
+    {
+     "title": "0-10 V output stage",
+     "rect_mm": [
+      245.11,
+      25.4,
+      365.76,
+      133.35
+     ],
+     "refs": [
+      "C43",
+      "C44",
+      "C45",
+      "C46",
+      "D10",
+      "Q1",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "U26"
+     ]
+    },
+    {
+     "title": "Laser gate",
+     "rect_mm": [
+      15.24,
+      130.81,
+      182.88,
+      259.08
+     ],
+     "refs": [
+      "C47",
+      "C48",
+      "C49",
+      "C50",
+      "D11",
+      "D9",
+      "Q2",
+      "R12",
+      "R13",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "U20",
+      "U21",
+      "U27"
+     ]
+    },
+    {
+     "title": "Laser connector and test points",
+     "rect_mm": [
+      186.69,
+      139.7,
+      271.78,
+      199.39
+     ],
+     "refs": [
+      "J3",
+      "TP40",
+      "TP41",
+      "TP42",
+      "TP43",
+      "TP44",
+      "TP45"
+     ]
+    }
+   ]
+  },
+  "field": {
+   "name": "Field",
+   "file": "field.kicad_sch",
+   "page": 6,
+   "paper": "A3",
+   "size_mm": [
+    420.0,
+    297.0
+   ],
+   "groups": [
+    {
+     "title": "Status connector",
+     "rect_mm": [
+      15.24,
+      25.4,
+      100.33,
+      64.77
+     ],
+     "refs": [
+      "J4"
+     ]
+    },
+    {
+     "title": "Status input 1",
+     "rect_mm": [
+      104.14,
+      25.4,
+      189.23,
+      93.98
+     ],
+     "refs": [
+      "D41",
+      "D51",
+      "R41",
+      "R51",
+      "U41"
+     ]
+    },
+    {
+     "title": "Status input 2",
+     "rect_mm": [
+      193.04,
+      25.4,
+      278.13,
+      93.98
+     ],
+     "refs": [
+      "D42",
+      "D52",
+      "R42",
+      "R52",
+      "U42"
+     ]
+    },
+    {
+     "title": "Status input 3",
+     "rect_mm": [
+      281.94,
+      25.4,
+      367.03,
+      93.98
+     ],
+     "refs": [
+      "D43",
+      "D53",
+      "R43",
+      "R53",
+      "U43"
+     ]
+    },
+    {
+     "title": "Status input 4",
+     "rect_mm": [
+      15.24,
+      71.12,
+      100.33,
+      139.7
+     ],
+     "refs": [
+      "D44",
+      "D54",
+      "R44",
+      "R54",
+      "U44"
+     ]
+    }
+   ]
+  }
+ },
+ "flags": {
+  "#FLG01": "+24V",
+  "#FLG02": "+5V",
+  "#FLG03": "VSYS"
+ },
+ "global_nets": [
+  "+3V3",
+  "+5V",
+  "ARM",
+  "CHASSIS",
+  "DAC_CS",
+  "DAC_MOSI",
+  "DAC_SCLK",
+  "GATE_DRV",
+  "GND",
+  "IN1",
+  "IN2",
+  "IN3",
+  "IN4",
+  "LASER_PG",
+  "XY_CLK",
+  "XY_STATUS",
+  "XY_SYNC",
+  "XY_X",
+  "XY_Y",
+  "XY_Z"
+ ]
+}

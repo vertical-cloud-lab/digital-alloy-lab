@@ -55,28 +55,45 @@ LASER_SOCKET = LASER_CAD[-1]
 # the cabinet's bottom gland row (world): x = CAB_X + w, y = CAB_Y0 + u
 GLAND_Z = 108.0
 
+# The box: Hammond 1590D, 187.75 x 119.5 x 56 mm outside (Hammond drawing, via ../../enclosure); its connector side
+# (box frame -y) carries a hood and glands that add ~56 mm. `axes` maps the box frame (x along the length, y across
+# with the connector side at -y, z up through the lid) to world axes; `half` is the box's half-extent in world axes.
+BOX = dict(model="Hammond 1590D", outside_mm=[187.75, 119.5, 56.0], hood_and_glands_mm=56.0)
 POSITIONS = {
     "P1": dict(label="P1: in the cabinet, rail B's free right end (beside the Pi node)",
-               center=[530.0, 270.0, 445.0], inside_cabinet=True,
-               xy2=[[530.0, 270.0, 445.0], [480.0, 405.0, 445.0], [480.0, 405.0, 150.0], [530.0, 405.0, 110.0],
+               center=[476.0, 270.0, 445.0], half=[28.0, 94.0, 60.0], inside_cabinet=True,
+               axes={"box +x": "world +y", "box +y": "world +z", "box +z (lid)": "world +x (toward the door)"},
+               connector_faces="world -z (down, toward the gland row)", connector_face_mm=[476.0, 270.0, 329.0],
+               mount="DIN clip on rail B (or M4 into the back panel), floor ~11 mm off the panel",
+               xy2=[[476.0, 270.0, 329.0], [480.0, 405.0, 329.0], [480.0, 405.0, 150.0], [530.0, 405.0, 110.0],
                     [539.0, 420.0, 20.0]] + XY2_CAD[2:],
-               laser=[[530.0, 270.0, 445.0], [480.0, 405.0, 445.0], [480.0, 405.0, 150.0], [583.0, 445.0, 110.0],
+               laser=[[476.0, 270.0, 329.0], [480.0, 405.0, 329.0], [480.0, 405.0, 150.0], [583.0, 445.0, 110.0],
                       [583.0, 445.0, -161.0]] + LASER_CAD[2:]),
     "P2": dict(label="P2: in the cabinet, back panel low right (by the mains terminals, rail D)",
-               center=[530.0, 250.0, 160.0], inside_cabinet=True,
+               center=[530.0, 250.0, 160.0], half=[94.0, 60.0, 30.0], inside_cabinet=True,
+               axes={"note": "nominal only: the free space by rail D is smaller than the box, so P2 means moving "
+                             "terminals"},
+               connector_faces="world +y", connector_face_mm=[530.0, 310.0, 160.0],
+               mount="back panel (would need rail D's terminals moved)",
                xy2=[[530.0, 250.0, 160.0], [530.0, 405.0, 140.0], [539.0, 420.0, 20.0]] + XY2_CAD[2:],
                laser=[[530.0, 250.0, 160.0], [583.0, 445.0, 110.0], [583.0, 445.0, -161.0]] + LASER_CAD[2:]),
     "P3": dict(label="P3: on the bench where the PC tower stood (under the cabinet, outside it)",
-               center=[547.0, 150.0, -230.0], inside_cabinet=False,
-               xy2=[[547.0, 150.0, -230.0], [539.0, 312.0, -161.0]] + XY2_CAD[1:],
-               laser=[[547.0, 150.0, -230.0], [583.0, 307.0, -161.0]] + LASER_CAD[1:]),
+               center=[547.0, 154.0, -244.6], half=[94.0, 60.0, 28.0], inside_cabinet=False,
+               axes={"box +x": "world -x", "box +y": "world -y", "box +z (lid)": "world +z (lid up)"},
+               connector_faces="world +y (back, where the PC's cables left)", connector_face_mm=[547.0, 214.0, -244.6],
+               mount="floor on the bench top (z = -272.6), 4 x M4 or wood screws through the floor holes",
+               xy2=[[547.0, 214.0, -244.6], [547.0, 270.0, -244.6], [539.0, 312.0, -161.0]] + XY2_CAD[1:],
+               laser=[[547.0, 214.0, -244.6], [583.0, 270.0, -244.6], [583.0, 307.0, -161.0]] + LASER_CAD[1:]),
     "P4": dict(label="P4: on the gantry's back cross-beam, by the scan head (shortest DB-25)",
-               center=[-60.0, 235.0, 470.0], inside_cabinet=False,
-               xy2=[[-60.0, 235.0, 470.0], [-184.0, 235.0, 470.0], [-184.0, -1.0, 499.0], HEAD_DB25],
-               laser=[[-60.0, 235.0, 470.0], [-250.0, 235.0, 470.0], [-250.0, 290.0, 300.0], [-250.0, 290.0, -160.0],
+               center=[-60.0, 221.0, 470.0], half=[94.0, 28.0, 60.0], inside_cabinet=False,
+               axes={"box +x": "world -x", "box +y": "world +z", "box +z (lid)": "world +y (away from the beam)"},
+               connector_faces="world -z (down)", connector_face_mm=[-60.0, 221.0, 410.0],
+               mount="floor against the cross-beam's back face (y = 193), M4 into T-nuts",
+               xy2=[[-60.0, 221.0, 410.0], [-184.0, 221.0, 410.0], [-184.0, -1.0, 499.0], HEAD_DB25],
+               laser=[[-60.0, 221.0, 410.0], [-250.0, 221.0, 410.0], [-250.0, 290.0, 300.0], [-250.0, 290.0, -160.0],
                       LASER_SOCKET]),
 }
-BOX_HALF = np.array([94.0, 60.0, 30.0])     # half-extents of a ~188 x 120 x 60 mm enclosure (model)
+BOX_HALF = np.array([94.0, 60.0, 30.0])     # default half-extents (model)
 
 
 def poly_len(p):
@@ -323,7 +340,7 @@ def evaluate():
                                    **({"s_mm": s["s_mm"], "route_m": round(sum(poly_len(r) for r in s["routes"]) / 1000, 2)}
                                       if s["kind"] == "pair" else {"center_mm": [round(v, 1) for v in s["center"]]})))
     for pk, pos in POSITIONS.items():
-        P = box_points(pos["center"])
+        P = box_points(pos["center"], np.asarray(pos.get("half", BOX_HALF)))
         rows = dict(label=pos["label"], center_mm=pos["center"], xy2_len_m=round(poly_len(pos["xy2"]) / 1000, 2),
                     laser_len_m=round(poly_len(pos["laser"]) / 1000, 2), B=[], board={}, cables={})
         # B at the box per source component (worst point)
@@ -384,11 +401,95 @@ def evaluate():
     return res
 
 
+PRACTICAL = {   # what the field model does not score (engineering judgment, labeled as such in the JSON)
+    "P1": ["short USB (~0.3 m) to the Pi node, 24 V and the status inputs local to the cabinet",
+           "shares the cabinet with K1/K2, the SSRs and five switching supplies; the box sits ~50 mm from the right-hand "
+           "mains duct and ~90 mm above the heater's rail-C wiring (routes estimated, not drawn in the CAD)",
+           "uses rail B's last free length"],
+    "P2": ["no free space by rail D for a 1590D without moving terminals",
+           "on the heater's 16.7 A DC loop and the mains terminals: the worst board-level field of the four"],
+    "P3": ["the PC tower's place: the XY2-100 and laser cables keep the routes already drawn for the PC (+~0.4 m)",
+           "outside the steel cabinet, so the box carries its own PE bond (strap to the cabinet's PE stud)",
+           "USB (~1.1 m), 24 V and the status/interlock pair enter the cabinet through the bottom gland the PC's cord used",
+           "the heater harness runs on the bench ~100 mm from the box's -x end: keep it there or farther"],
+    "P4": ["lowest fields and the shortest DB-25 (0.43 m)",
+           "on the machine: powder and spatter near the build chamber, the chamber's heat, an operator's elbow",
+           "24 V, USB (~2.5 m, unisolated) and the status pair would all run 2-3 m from the cabinet, a larger ground "
+           "loop than the DB-25 it saves"],
+}
+RANK = ["P3", "P1", "P4", "P2"]
+
+
+def placement(res):
+    """out/placement.json: ranking, the recommended position in world coordinates, routing and grounding rules."""
+    pos = {}
+    for k, r in res["positions"].items():
+        P = POSITIONS[k]
+        c, h = np.asarray(P["center"]), np.asarray(P.get("half", BOX_HALF))
+        pos[k] = dict(label=r["label"], rank=RANK.index(k) + 1, inside_cabinet=P["inside_cabinet"],
+                      center_world_mm=[round(v, 1) for v in P["center"]],
+                      box_bbox_world_mm=[round(v, 1) for v in list(c - h) + list(c + h)],
+                      box_axes_in_world=P["axes"], connector_side_faces=P["connector_faces"],
+                      connector_face_center_world_mm=P["connector_face_mm"], mount=P["mount"],
+                      xy2_cable_m_model=r["xy2_len_m"], laser_cable_m_model=r["laser_len_m"],
+                      B_at_box_uT_simulated=r["B_summary_uT"],
+                      worst_board_margin_dB_open_box_simulated=min(b["margin_dB_open"] for b in r["board"].values()),
+                      xy2_pair_margin_dB_simulated=r["cables"]["xy2_dm"]["margin_dB_unshielded"],
+                      xy2_common_mode_margin_dB_simulated=r["cables"]["xy2_cm"]["margin_dB_unshielded"],
+                      laser_analog_margin_dB_simulated=r["cables"]["laser_analog_dm"]["margin_dB_unshielded"],
+                      laser_analog_pickup_mV_simulated=round(r["cables"]["laser_analog_dm"]["V_unshielded"] * 1e3, 4),
+                      practical_notes_judgment=PRACTICAL[k])
+    return dict(
+        what="Where the scan controller's box should go in FT-1, from the near-field interference model "
+             "(interference.py) plus practical notes (judgment). Issue 551.",
+        frame="world mm (ft_model / ft_electrical): origin at the powder plane's center, +x the recoat direction, "
+              "+y toward the back, +z up; the bench top is z = -272.6, the cabinet's inside is x 437-640, "
+              "y -180-430, z 140-750",
+        box=BOX, recommended="P3", ranking=RANK,
+        why=("Magnetic pickup is far below every threshold at all four positions (worst: P2's board loops, ~76 dB "
+             "under 0.1 V; simulated), so the ranking rests on the field each position sits in and on the electric/"
+             "transient exposure: P3 sits in 30-130x less 60-180 Hz field than the cabinet positions (0.24 vs 7.7-31 uT, simulated) and keeps the box "
+             "away from the contactors, SSRs and five switching supplies, while reusing the PC's cable routes. P4 is "
+             "quieter still but puts the box on the machine and stretches the USB, 24 V and status wiring. "
+             "P2 sits on the heater's 16.7 A loop."),
+        positions=pos,
+        routing=[
+            "XY2-100: shielded twisted-pair DB-25 cable (6 pairs + overall braid), metal backshells clamping the braid "
+            "360 degrees at both ends; no pigtails (see capacitance2d.json for the transient numbers)",
+            "keep the XY2-100 and laser cables >= 100 mm from mains cords, the heater harness and the cabinet's "
+            "mains/heater ducts over any run longer than 0.3 m; >= 50 mm from the Zaber 48 V cord; where they must "
+            "cross, cross at 90 degrees",
+            "the XY2-100 cable may share the gantry run with the +-15 V head cable (the CAD keeps them 16-20 mm apart): "
+            "the head's own galvo current gives the largest pickup on it and is still ~83 dB under the RS-422 "
+            "threshold at P3 (simulated)",
+            "laser cable: AOUT/AGND and GATE+/GATE- each as a twisted pair inside an overall shield, the shield "
+            "bonded at the box's EMC gland and at the laser's connector shell",
+            "24 V, USB and the PE strap from the cabinet to the box run together (same gland, tied every 150 mm) so "
+            "the ground loop they form encloses almost no area",
+            "never route the XY2-100 or laser cable inside the cabinet's mains/heater ducts",
+        ],
+        grounding=[
+            "the box (die-cast Al) is chassis: bond it to the cabinet's PE stud with a short braid or 2.5 mm2 "
+            "green/yellow wire (<= 0.5 m at P3) from the box's ground stud",
+            "the DB-25 shell and board locks go to the box wall (metal standoffs; flange screwed to the wall, paint-"
+            "free contact); the XY2-100 braid bonds 360 degrees in the backshell at the box and at the head",
+            "GND_H to chassis through 1 MOhm || 4.7 nF beside the DB-25 (spec.md): keep it; it is what holds the HEAD "
+            "domain's common mode during a fast transient",
+            "GND (LOGIC) meets chassis at one point, at the 24 V entry (0 ohm, spec.md); the 24 V return is also bonded "
+            "to PE in the cabinet, so keep the 24 V pair and the PE strap together",
+            "GND_L has no chassis tie on the board; the laser cable's shield bonds at the box's EMC gland and at the "
+            "laser; GND_L is referenced at the laser end",
+        ],
+        status="refined with the final model run; numbers are simulated or estimates as labeled",
+    )
+
+
 if __name__ == "__main__":
     import sys
     OUT.mkdir(exist_ok=True)
     res = evaluate()
     (OUT / "interference.json").write_text(json.dumps(res, indent=1))
+    (OUT / "placement.json").write_text(json.dumps(placement(res), indent=1))
     for pk, r in res["positions"].items():
         print(pk, r["label"])
         print("   B (uT, worst point, sum of sources):", r["B_summary_uT"], " xy2", r["xy2_len_m"], "m  laser", r["laser_len_m"], "m")

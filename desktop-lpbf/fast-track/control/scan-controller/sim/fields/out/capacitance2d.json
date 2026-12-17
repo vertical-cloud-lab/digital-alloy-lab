@@ -1,0 +1,997 @@
+{
+ "what": "2D electrostatic coupling: the XY2-100 cable beside an aggressor cable on a grounded frame, and the transient common-mode voltage it gets with and without its braid (model)",
+ "assumptions": {
+  "grid_mm": 0.125,
+  "domain_height_mm": 40.0,
+  "wall_clearance_mm": 25.0,
+  "victim": "6 pairs of 24 AWG on a 2.4 mm ring in PE (er 2.3), PVC jacket (er 3.5), OD 8.5 mm; braid r 3.3-3.55 mm when shielded (solid in 2D: an ideal braid)",
+  "aggressor": "1.5 mm2 live and return, 2.2 mm apart, PVC jacket OD 7.5 mm; the live conductor faces the victim",
+  "lumped": "1.0 m parallel run; GND_H-chassis 4.7 nF (spec.md); barrier 60 pF; head receivers 1.5 kOhm (estimate); braid R_t 15 mOhm/m and M_t 1 nH/m (estimate); pigtail 50 nH (50 mm, estimate); twisted-pair imbalance 2 % (estimate)",
+  "thresholds": "RS-422 common-mode range -7..+12 V; receiver threshold +-200 mV (TIA/EIA-422)",
+  "accuracy": "staircase grid: a coax check gives C 4.6 % low (102.2 vs 107.2 pF/m analytic)"
+ },
+ "cases": [
+  {
+   "gap_mm": 0.0,
+   "lift_mm": 0,
+   "shielded": false,
+   "grid": [
+    528,
+    320
+   ],
+   "C_av_pF_per_m": 21.181,
+   "C_av_both_pF_per_m": 25.731,
+   "C_vg_pF_per_m": 85.45,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.19863,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 482.606,
+     "Vcm_unshielded_lumped_V": 10.5709,
+     "Vdm_unshielded_local_V": 9.6521
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 99.316,
+     "Vcm_unshielded_lumped_V": 2.1687,
+     "Vdm_unshielded_local_V": 1.9863
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 9.534,
+     "Vcm_unshielded_lumped_V": 0.2086,
+     "Vdm_unshielded_local_V": 0.1907
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 4.767,
+     "Vcm_unshielded_lumped_V": 0.0569,
+     "Vdm_unshielded_local_V": 0.0953
+    }
+   ]
+  },
+  {
+   "gap_mm": 0.0,
+   "lift_mm": 0,
+   "shielded": true,
+   "grid": [
+    528,
+    320
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 30.543,
+   "C_as_both_pF_per_m": 36.557,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 14.6229,
+     "Vcm_360_V": 3.1439,
+     "Vcm_pigtail_V": 149.373,
+     "Vdm_360_V": 0.06288,
+     "Vdm_pigtail_V": 2.9875
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.3054,
+     "Vcm_360_V": 0.0107,
+     "Vcm_pigtail_V": 0.316,
+     "Vdm_360_V": 0.00021,
+     "Vdm_pigtail_V": 0.0063
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0733,
+     "Vcm_360_V": 0.0048,
+     "Vcm_pigtail_V": 0.188,
+     "Vdm_360_V": 0.0001,
+     "Vdm_pigtail_V": 0.0038
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0001,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 20.0,
+   "lift_mm": 0,
+   "shielded": false,
+   "grid": [
+    688,
+    320
+   ],
+   "C_av_pF_per_m": 0.698,
+   "C_av_both_pF_per_m": 1.065,
+   "C_vg_pF_per_m": 89.06,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.00778,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 23.736,
+     "Vcm_unshielded_lumped_V": 0.4392,
+     "Vdm_unshielded_local_V": 0.4747
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 3.89,
+     "Vcm_unshielded_lumped_V": 0.0718,
+     "Vdm_unshielded_local_V": 0.0778
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.373,
+     "Vcm_unshielded_lumped_V": 0.0069,
+     "Vdm_unshielded_local_V": 0.0075
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.187,
+     "Vcm_unshielded_lumped_V": 0.0019,
+     "Vdm_unshielded_local_V": 0.0037
+    }
+   ]
+  },
+  {
+   "gap_mm": 20.0,
+   "lift_mm": 0,
+   "shielded": true,
+   "grid": [
+    688,
+    320
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 0.788,
+   "C_as_both_pF_per_m": 1.201,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 0.4806,
+     "Vcm_360_V": 0.1033,
+     "Vcm_pigtail_V": 4.909,
+     "Vdm_360_V": 0.00207,
+     "Vdm_pigtail_V": 0.0982
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0079,
+     "Vcm_360_V": 0.0003,
+     "Vcm_pigtail_V": 0.008,
+     "Vdm_360_V": 1e-05,
+     "Vdm_pigtail_V": 0.0002
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0019,
+     "Vcm_360_V": 0.0001,
+     "Vcm_pigtail_V": 0.005,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0001
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 50.0,
+   "lift_mm": 0,
+   "shielded": false,
+   "grid": [
+    928,
+    320
+   ],
+   "C_av_pF_per_m": 0.051,
+   "C_av_both_pF_per_m": 0.082,
+   "C_vg_pF_per_m": 89.67,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.00057,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 1.819,
+     "Vcm_unshielded_lumped_V": 0.0336,
+     "Vdm_unshielded_local_V": 0.0364
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.287,
+     "Vcm_unshielded_lumped_V": 0.0053,
+     "Vdm_unshielded_local_V": 0.0057
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.028,
+     "Vcm_unshielded_lumped_V": 0.0005,
+     "Vdm_unshielded_local_V": 0.0006
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.014,
+     "Vcm_unshielded_lumped_V": 0.0001,
+     "Vdm_unshielded_local_V": 0.0003
+    }
+   ]
+  },
+  {
+   "gap_mm": 50.0,
+   "lift_mm": 0,
+   "shielded": true,
+   "grid": [
+    928,
+    320
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 0.058,
+   "C_as_both_pF_per_m": 0.092,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 0.0367,
+     "Vcm_360_V": 0.0079,
+     "Vcm_pigtail_V": 0.374,
+     "Vdm_360_V": 0.00016,
+     "Vdm_pigtail_V": 0.0075
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0006,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.001,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0001,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 100.0,
+   "lift_mm": 0,
+   "shielded": false,
+   "grid": [
+    1328,
+    320
+   ],
+   "C_av_pF_per_m": 0.001,
+   "C_av_both_pF_per_m": 0.002,
+   "C_vg_pF_per_m": 89.72,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 1e-05,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 0.035,
+     "Vcm_unshielded_lumped_V": 0.0006,
+     "Vdm_unshielded_local_V": 0.0007
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.005,
+     "Vcm_unshielded_lumped_V": 0.0001,
+     "Vdm_unshielded_local_V": 0.0001
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.001,
+     "Vcm_unshielded_lumped_V": 0.0,
+     "Vdm_unshielded_local_V": 0.0
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.0,
+     "Vcm_unshielded_lumped_V": 0.0,
+     "Vdm_unshielded_local_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 100.0,
+   "lift_mm": 0,
+   "shielded": true,
+   "grid": [
+    1328,
+    320
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 0.001,
+   "C_as_both_pF_per_m": 0.002,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 0.0007,
+     "Vcm_360_V": 0.0002,
+     "Vcm_pigtail_V": 0.007,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0001
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 0.0,
+   "lift_mm": 40,
+   "shielded": false,
+   "grid": [
+    528,
+    640
+   ],
+   "C_av_pF_per_m": 26.934,
+   "C_av_both_pF_per_m": 35.338,
+   "C_vg_pF_per_m": 24.46,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.52409,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 1375.214,
+     "Vcm_unshielded_lumped_V": 14.6843,
+     "Vdm_unshielded_local_V": 27.5043
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 262.043,
+     "Vcm_unshielded_lumped_V": 2.7894,
+     "Vdm_unshielded_local_V": 5.2409
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 25.156,
+     "Vcm_unshielded_lumped_V": 0.2683,
+     "Vdm_unshielded_local_V": 0.5031
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 12.578,
+     "Vcm_unshielded_lumped_V": 0.0727,
+     "Vdm_unshielded_local_V": 0.2516
+    }
+   ]
+  },
+  {
+   "gap_mm": 0.0,
+   "lift_mm": 40,
+   "shielded": true,
+   "grid": [
+    528,
+    640
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 35.842,
+   "C_as_both_pF_per_m": 46.323,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 18.529,
+     "Vcm_360_V": 3.9837,
+     "Vcm_pigtail_V": 189.274,
+     "Vdm_360_V": 0.07967,
+     "Vdm_pigtail_V": 3.7855
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.3584,
+     "Vcm_360_V": 0.0125,
+     "Vcm_pigtail_V": 0.371,
+     "Vdm_360_V": 0.00025,
+     "Vdm_pigtail_V": 0.0074
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.086,
+     "Vcm_360_V": 0.0056,
+     "Vcm_pigtail_V": 0.221,
+     "Vdm_360_V": 0.00011,
+     "Vdm_pigtail_V": 0.0044
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0001,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 20.0,
+   "lift_mm": 40,
+   "shielded": false,
+   "grid": [
+    688,
+    640
+   ],
+   "C_av_pF_per_m": 3.232,
+   "C_av_both_pF_per_m": 4.952,
+   "C_vg_pF_per_m": 20.74,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.13481,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 413.029,
+     "Vcm_unshielded_lumped_V": 2.0693,
+     "Vdm_unshielded_local_V": 8.2606
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 67.405,
+     "Vcm_unshielded_lumped_V": 0.3366,
+     "Vdm_unshielded_local_V": 1.3481
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 6.471,
+     "Vcm_unshielded_lumped_V": 0.0324,
+     "Vdm_unshielded_local_V": 0.1294
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 3.235,
+     "Vcm_unshielded_lumped_V": 0.0087,
+     "Vdm_unshielded_local_V": 0.0647
+    }
+   ]
+  },
+  {
+   "gap_mm": 20.0,
+   "lift_mm": 40,
+   "shielded": true,
+   "grid": [
+    688,
+    640
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 3.443,
+   "C_as_both_pF_per_m": 5.274,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 2.1095,
+     "Vcm_360_V": 0.4535,
+     "Vcm_pigtail_V": 21.549,
+     "Vdm_360_V": 0.00907,
+     "Vdm_pigtail_V": 0.431
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0344,
+     "Vcm_360_V": 0.0012,
+     "Vcm_pigtail_V": 0.036,
+     "Vdm_360_V": 2e-05,
+     "Vdm_pigtail_V": 0.0007
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0083,
+     "Vcm_360_V": 0.0005,
+     "Vcm_pigtail_V": 0.021,
+     "Vdm_360_V": 1e-05,
+     "Vdm_pigtail_V": 0.0004
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 50.0,
+   "lift_mm": 40,
+   "shielded": false,
+   "grid": [
+    928,
+    640
+   ],
+   "C_av_pF_per_m": 0.869,
+   "C_av_both_pF_per_m": 1.353,
+   "C_vg_pF_per_m": 21.85,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.03826,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 119.097,
+     "Vcm_unshielded_lumped_V": 0.5656,
+     "Vdm_unshielded_local_V": 2.3819
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 19.129,
+     "Vcm_unshielded_lumped_V": 0.0906,
+     "Vdm_unshielded_local_V": 0.3826
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 1.836,
+     "Vcm_unshielded_lumped_V": 0.0087,
+     "Vdm_unshielded_local_V": 0.0367
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.918,
+     "Vcm_unshielded_lumped_V": 0.0024,
+     "Vdm_unshielded_local_V": 0.0184
+    }
+   ]
+  },
+  {
+   "gap_mm": 50.0,
+   "lift_mm": 40,
+   "shielded": true,
+   "grid": [
+    928,
+    640
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 0.922,
+   "C_as_both_pF_per_m": 1.435,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 0.5739,
+     "Vcm_360_V": 0.1234,
+     "Vcm_pigtail_V": 5.862,
+     "Vdm_360_V": 0.00247,
+     "Vdm_pigtail_V": 0.1172
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0092,
+     "Vcm_360_V": 0.0003,
+     "Vcm_pigtail_V": 0.01,
+     "Vdm_360_V": 1e-05,
+     "Vdm_pigtail_V": 0.0002
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0022,
+     "Vcm_360_V": 0.0001,
+     "Vcm_pigtail_V": 0.006,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0001
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  },
+  {
+   "gap_mm": 100.0,
+   "lift_mm": 40,
+   "shielded": false,
+   "grid": [
+    1328,
+    640
+   ],
+   "C_av_pF_per_m": 0.12,
+   "C_av_both_pF_per_m": 0.187,
+   "C_vg_pF_per_m": 22.5,
+   "C_as_pF_per_m": 0.0,
+   "C_as_both_pF_per_m": 0.0,
+   "local_divider": 0.00529,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "Vcm_unshielded_local_V": 16.498,
+     "Vcm_unshielded_lumped_V": 0.078,
+     "Vdm_unshielded_local_V": 0.33
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 2.645,
+     "Vcm_unshielded_lumped_V": 0.0125,
+     "Vdm_unshielded_local_V": 0.0529
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.254,
+     "Vcm_unshielded_lumped_V": 0.0012,
+     "Vdm_unshielded_local_V": 0.0051
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "Vcm_unshielded_local_V": 0.127,
+     "Vcm_unshielded_lumped_V": 0.0003,
+     "Vdm_unshielded_local_V": 0.0025
+    }
+   ]
+  },
+  {
+   "gap_mm": 100.0,
+   "lift_mm": 40,
+   "shielded": true,
+   "grid": [
+    1328,
+    640
+   ],
+   "C_av_pF_per_m": -0.0,
+   "C_av_both_pF_per_m": -0.0,
+   "C_vg_pF_per_m": 431.72,
+   "C_as_pF_per_m": 0.127,
+   "C_as_both_pF_per_m": 0.198,
+   "local_divider": -0.0,
+   "scenarios": [
+    {
+     "key": "eft",
+     "scenario": "EFT burst on a mains or relay line (IEC 61000-4-4 level 3: 2 kV, 5 ns)",
+     "dV_V": 2000.0,
+     "rise_s": 5e-09,
+     "aggressor": "both conductors (common-mode burst)",
+     "I_shield_A": 0.0791,
+     "Vcm_360_V": 0.017,
+     "Vcm_pigtail_V": 0.808,
+     "Vdm_360_V": 0.00034,
+     "Vdm_pigtail_V": 0.0162
+    },
+    {
+     "key": "contactor",
+     "scenario": "Unsuppressed contactor or relay contact arc (est. 500 V, 50 ns)",
+     "dV_V": 500.0,
+     "rise_s": 5e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0013,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.001,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    },
+    {
+     "key": "motor",
+     "scenario": "Motor lead, PWM edge (48 V, 20 ns; only if routed alongside)",
+     "dV_V": 48.0,
+     "rise_s": 2e-08,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0003,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.001,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    },
+    {
+     "key": "ssr",
+     "scenario": "SSR switching the heater (24 V, ~10 us)",
+     "dV_V": 24.0,
+     "rise_s": 1e-05,
+     "aggressor": "live conductor only",
+     "I_shield_A": 0.0,
+     "Vcm_360_V": 0.0,
+     "Vcm_pigtail_V": 0.0,
+     "Vdm_360_V": 0.0,
+     "Vdm_pigtail_V": 0.0
+    }
+   ]
+  }
+ ],
+ "solver_check": {
+  "case": "coax a = 1.0 mm, b = 3.3 mm, PE",
+  "simulated_pF_per_m": 102.2,
+  "analytic_pF_per_m": 107.17,
+  "error_pct": -4.64
+ }
+}
