@@ -26,7 +26,10 @@ over the part (the effective layer), coverage, the dose delivered, and the part'
     python multilayer.py post
 
 Environment: DEPOSIT_WORK (work dir), FP_NP (MPI ranks per LAMMPS run, default 1), FP_FILL_GRAINS (grains in the
-chamber fill column; 14000 settles to ~3.6 mm, enough for 20 layers at dose factor 2).
+chamber fill column; 14000 settles to ~3.6 mm, enough for 20 layers at dose factor 2), FP_REP (a replicate, default 1:
+other floor bumps, another tiling of the fill and other hopper piles; writes <case>_r<REP>.json). Single first layers
+differ by 0.02-0.05 in packing between runs (dose_spread.py's *_r2 cases), so run each case at least twice before
+comparing feeds.
 """
 import argparse
 import json
@@ -47,6 +50,7 @@ dem = DS.dem
 WORK = pathlib.Path(os.environ["DEPOSIT_WORK"]) / "multilayer"
 OUT = HERE.parent / "out" / "multilayer"
 NP = int(os.environ.get("FP_NP", "1"))
+REP = int(os.environ.get("FP_REP", "1"))      # a replicate: other floor bumps, another tiling of the fill, other piles
 T1 = 30e-6                                   # the plate's step
 PART = (4.9e-3, 7.3e-3)                      # the part's footprint (x); all of y (periodic)
 CASES = {
@@ -146,6 +150,11 @@ def layer_metrics(d, g, part_top, plate_floor):
     return out
 
 
+def pile_seeds(k):
+    """The hopper pile's seeds for layer k (0: the first) of replicate REP."""
+    return (DS.SEEDS[0] + 100 * (REP - 1) + k, DS.SEEDS[1] + 100 * (REP - 1) + k)
+
+
 def run_case(name, steps=None):
     c = CASES[name]
     g = dict(DS.GEOM["plate"])
@@ -156,13 +165,15 @@ def run_case(name, steps=None):
     x_start = g["x_c0"] - 0.75e-3
     x_end = g["x_ovf"] + 0.2e-3
     moves = [(DS.V, (x_end - x_start) / DS.V)]
-    base = WORK / name
-    b = DS.plate_bumps(g["x_p0"], g["x_p1"])
+    tag = name if REP == 1 else f"{name}_r{REP}"   # single first layers differ by 0.02-0.05 in packing between runs
+    base = WORK / tag
+    b = DS.plate_bumps(g["x_p0"], g["x_p1"], seed=REP)
     rows = [(0, DS.T_BUMP, DS.sd.D_BUMP, bx, by, -T1 + DS.sd.Z_BUMP) for (bx, by) in b]
-    pc, rc_, info = DS.chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"] if not hopper else 0.35e-3)
+    pc, rc_, info = DS.chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"] if not hopper else 0.35e-3,
+                                      seed_shift=2 * (REP - 1))
     solid = info["packing_core"] * delta * (g["x_c1"] - g["x_c0"])          # the nominal dose a unit width (m2)
     if hopper:
-        p, dia, pinfo = DS.hopper_pile(solid, x_start)
+        p, dia, pinfo = DS.hopper_pile(solid, x_start, seeds=pile_seeds(0))
         rows += [(0, DS.T_PILE, di, *pi) for pi, di in zip(p, dia)]
         z_p = 0.0
     else:
@@ -172,7 +183,7 @@ def run_case(name, steps=None):
         z_p = -g["d_ch"] + delta
     rows = [(i + 1, *r_[1:]) for i, r_ in enumerate(rows)]
     plate_floor, part_top = -T1, -T1
-    res = dict(case=name, **c, delta_um=delta * 1e6, nominal_solid_um_on_plate=solid / (g["x_p1"] - g["x_p0"]) * 1e6,
+    res = dict(case=name, rep=REP, **c, delta_um=delta * 1e6, nominal_solid_um_on_plate=solid / (g["x_p1"] - g["x_p0"]) * 1e6,
                chamber_packing=info["packing_core"], layers_out=[])
     meta0 = dict(case=name, steps=steps)
     next_id = len(rows) + 1
@@ -202,7 +213,7 @@ def run_case(name, steps=None):
         plate_floor -= T1
         part_top -= T1
         if hopper:
-            p, dia, _ = DS.hopper_pile(solid, x_start)
+            p, dia, _ = DS.hopper_pile(solid, x_start, seeds=pile_seeds(k))   # a new pile each layer
             occupied = [(r_[3], r_[5], r_[2] / 2) for r_ in rows if r_[3] < g["x_p0"]]
             for pi, di in zip(p, dia):
                 if all((pi[0] - ox) ** 2 + (pi[2] - oz) ** 2 > (di / 2 + orr) ** 2 for ox, oz, orr in occupied[:2000]):
@@ -212,7 +223,7 @@ def run_case(name, steps=None):
             z_p += delta
     out = OUT if not steps else base                              # smoke tests stay in the work dir
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{name}.json").write_text(json.dumps(res, indent=1, default=float))
+    (out / f"{tag}.json").write_text(json.dumps(res, indent=1, default=float))
     return res
 
 
@@ -221,7 +232,7 @@ def post():
     for f in sorted(OUT.glob("ml_*.json")):
         r = json.loads(f.read_text())
         for lm in r["layers_out"]:
-            rows.append((r["case"], r["feed"], r["fill"], r["df"], lm["layer"], lm["powder"]["solid_um"],
+            rows.append((r["case"] + (f" (run {r['rep']})" if r.get("rep", 1) > 1 else ""), r["feed"], r["fill"], r["df"], lm["layer"], lm["powder"]["solid_um"],
                          lm["part"]["thickness_um"], lm["part"]["packing"], lm["part"]["coverage"], lm["part_top_um"]))
     L = ["# Many layers on the dose-and-spread strip (multilayer.py)", "",
          "| Case | Feed | Fill | DF | Layer | Solid over powder (um) | Powder over the part (um) | Its packing | "

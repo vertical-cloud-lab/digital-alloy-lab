@@ -4,6 +4,7 @@
 #
 #   sbatch --array=0-4 cluster/dem_multilayer.slurm            # the five cases below
 #   sbatch --array=0 --time=01:00:00 cluster/dem_multilayer.slurm   # one case first, to check the throughput
+#   sbatch --array=0-4 --export=ALL,FP_REP=2 cluster/dem_multilayer.slurm   # a second run of each, other seeds
 #
 # Before the array: the taller chamber fills, once (they set the chamber's packing for every case):
 #   sbatch --job-name=fp-fills --ntasks=4 --time=06:00:00 --wrap "FP_NP=4 python dem/multilayer.py fills"
@@ -18,6 +19,8 @@ set -euo pipefail
 
 CASES=(ml_pl_df2 ml_pt_df2 ml_pl_df15 ml_h_df2 ml_h_df15)
 CASE=${CASES[$SLURM_ARRAY_TASK_ID]}
+REP=${FP_REP:-1}                       # a replicate (multilayer.py): other seeds, written as <case>_r<REP>
+TAG=$CASE; [ "$REP" = 1 ] || TAG=${CASE}_r$REP
 
 # the run's own folder (CLAUDE.md: ~/dal_hpc/runs/<thread>-<run id>, with its own worktree of this repo)
 RUN_DIR=${RUN_DIR:?set RUN_DIR to this run folder, e.g. ~/dal_hpc/runs/issue422-<run id>}
@@ -48,5 +51,5 @@ git -C "$RUN_DIR/repo" rev-parse HEAD >> "$DEPOSIT_WORK/env-$SLURM_ARRAY_JOB_ID-
 start=$(date -u +%FT%TZ)
 python dem/multilayer.py run --case "$CASE"
 end=$(date -u +%FT%TZ)
-echo "{\"job\": \"$SLURM_ARRAY_JOB_ID\", \"task\": $SLURM_ARRAY_TASK_ID, \"case\": \"$CASE\", \"start\": \"$start\", \"end\": \"$end\"}" \
-  > "out/multilayer/$CASE.slurm.json"
+echo "{\"job\": \"$SLURM_ARRAY_JOB_ID\", \"task\": $SLURM_ARRAY_TASK_ID, \"case\": \"$CASE\", \"rep\": $REP, \"start\": \"$start\", \"end\": \"$end\"}" \
+  > "out/multilayer/$TAG.slurm.json"

@@ -40,6 +40,11 @@ part (the effective layer), coverage, the part's height and what reached the ove
 | 3 | `ml_h_df2` | hopper | (the loose chamber's nominal dose as a pile) | 2.0 |
 | 4 | `ml_h_df15` | hopper | (as above) | 1.5 |
 
+**Run each case twice.** On the runner, single first layers of one case differ by 0.02–0.05 in packing from run
+to run (the `*_r2` cases in `out/dem/dose_spread.md`), as much as the feeds or the fills do. Twenty layers average
+some of that out, but not all. `FP_REP=2` reruns a case with other floor bumps, another tiling of the fill and
+other hopper piles, and writes `<case>_r2.json`. Each layer's hopper pile has its own seeds.
+
 ## Cost (estimate)
 
 - **Fills (once):** 14,000 grains in the 0.4 × 0.4 mm column (it settles to about 3.6 mm, enough for 20 doses of
@@ -48,7 +53,8 @@ part (the effective layer), coverage, the part's height and what reached the ove
   meta). The bed on the plate deepens by about 1,100 grains a layer, so later layers cost up to about twice as much.
   That makes 20 layers about 30 h on one core, or 5–8 h on 8 MPI ranks, depending on how well LAMMPS's granular
   pair style scales at about 2,000 grains per rank.
-- **Total:** about 5 × 8 × 8 = 320 core-hours, plus about 5 for the fills. The dumps are 10–20 GB.
+- **Total:** about 5 × 8 × 8 = 320 core-hours a run of the five cases, so about 640 for two runs of each, plus
+  about 5 for the fills. The dumps are 10–20 GB a run.
 
 ## How to run (do not start without a go)
 
@@ -68,12 +74,14 @@ sbatch --job-name=fp-fills --ntasks=4 --time=06:00:00 --constraint=zen3 \
 # 2. one case for an hour, to measure the throughput, then the array
 sbatch --array=0 --time=01:00:00 cluster/dem_multilayer.slurm
 sbatch --array=0-4 --dependency=afterok:<fills job> cluster/dem_multilayer.slurm
+sbatch --array=0-4 --dependency=afterok:<fills job> --export=ALL,FP_REP=2 cluster/dem_multilayer.slurm   # second runs
 # 3. results
 python dem/multilayer.py post      # out/multilayer/multilayer.md from the per-case JSON
 ```
 
 Smoke test (on any machine with LAMMPS, minutes): `python dem/multilayer.py run --case ml_smoke --steps 300`. It ran
-on the runner on 2026-12-16 (two layers, LAMMPS rc 0, the part's wall inserted from layer 2).
+on the runner on 2026-12-16 (two layers, LAMMPS rc 0, the part's wall inserted from layer 2), and again on
+2026-12-17 with `FP_REP=2` for `ml_smoke` and `ml_smoke_h` (rc 0).
 
 ## Bring back and keep
 
