@@ -245,23 +245,29 @@ def fig_sieve() -> None:
 
 def fig_yield() -> None:
     sc = pd.DataFrame(SUMMARY["yield_scenarios"]).set_index("estimate")
+    loop = pd.read_csv(HERE.parent / "data" / "recycle_loop.csv").set_index("estimate")
+    ests = ["low", "mid", "tuned", "high"]
     fig, a = plt.subplots(figsize=(3.6, 2.75))
-    xs = np.arange(3)
-    for i, est in enumerate(["low", "mid", "high"]):
-        one = sc.loc[est, "in_range_kg_from_5kg"]
-        a.bar(i, one, width=0.5, color=RAMP[i], lw=0)
-        a.text(i, one + 0.05, f"{one:.2f} kg", ha="center", va="bottom", fontsize=7, color=INK)
+    xs = np.arange(len(ests))
+    w = 0.36
+    for j, (col, lab, c) in enumerate([("one_pass_kg_from_5kg", "one pass", ROUTE_RAMP[0]),
+                                       ("pellets_kg_from_5kg", "re-charging the off-size (pellets)", ROUTE_RAMP[3])]):
+        for i, est in enumerate(ests):
+            v = loop.loc[est, col]
+            a.bar(i + (j - 0.5) * (w + 0.02), v, width=w, color=c, lw=0, label=lab if i == 0 else None)
+            a.text(i + (j - 0.5) * (w + 0.02), v + 0.05, f"{v:.1f}", ha="center", va="bottom", fontsize=6.4, color=INK)
     a.axhline(3.0, color=INK, lw=0.9, ls="--")
-    a.text(2.45, 3.05, "requested: 3 kg", ha="right", va="bottom", fontsize=7.2, color=INK)
+    a.text(1.5, 3.05, "requested: 3 kg", ha="center", va="bottom", fontsize=7.0, color=INK)
     a.set_xticks(xs)
-    a.set_xticklabels([f"{e}\n{int(sc.loc[e, 'yield_15_63_pct_of_bar_charged'])} % of bar" for e in ["low", "mid", "high"]],
-                      fontsize=7.5)
-    a.set_ylim(0, 3.5)
-    a.set_ylabel("15–63 µm powder from 5 kg of bar (kg)")
+    a.set_xticklabels([f"{'tuned setup' if e == 'tuned' else e}\n{int(sc.loc[e, 'yield_15_63_pct_of_bar_charged'])} % per pass"
+                       for e in ests], fontsize=6.8)
+    a.set_ylim(0, 4.0)
+    a.set_ylabel("15–63 µm powder from 5 kg of bar (kg)", fontsize=7.5)
     a.grid(True, axis="y", color=GRID, lw=0.5)
     a.set_axisbelow(True)
+    a.legend(frameon=False, fontsize=6.6, loc="upper left", ncol=1)
     a.set_title("Expected 15–63 µm powder from 5 kg", fontsize=8.5, loc="left")
-    fig.text(0.01, 0.005, "ESTIMATE from measurements and literature (README §3); 2 % saw loss.",
+    fig.text(0.01, 0.005, "ESTIMATE (README §3, scripts/recycle.py); 2 % saw loss; 300 g runs.",
              fontsize=6.4, color=INK2, va="bottom")
     fig.subplots_adjust(left=0.15, right=0.97, top=0.9, bottom=0.2)
     fig.savefig(FIG / "fig5_yield.png")
@@ -340,7 +346,7 @@ def fig_oxygen_passes() -> None:
     o = pd.read_csv(HERE.parent / "data" / "oxygen_per_pass.csv")
     passes = [c for c in o.columns if c.startswith("pass_")]
     n = np.arange(1, len(passes) + 1)
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.25), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.95), sharey=True)
     top = 1600
     # A: every stream at 100 % of the charge, central case
     a = axes[0]
@@ -381,7 +387,7 @@ def fig_oxygen_passes() -> None:
     axes[0].set_ylabel("O in the 15–63 µm powder (ppm)")
     fig.text(0.01, 0.005, "SIMULATION (scripts/recycle.py): film + in-flight + carried oxide. No lot's oxygen has been "
              "measured. Dotted: reference levels.", fontsize=6.0, color=INK2, va="bottom")
-    fig.subplots_adjust(left=0.09, right=0.91, top=0.86, bottom=0.36, wspace=0.08)
+    fig.subplots_adjust(left=0.09, right=0.91, top=0.86, bottom=0.33, wspace=0.08)
     fig.savefig(FIG / "fig8_oxygen_per_pass.png")
     plt.close(fig)
 

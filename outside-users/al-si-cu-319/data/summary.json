@@ -316,14 +316,14 @@
       "yield_15_63_pct_of_bar_charged": 20.0,
       "in_range_kg_from_5kg": 0.98,
       "bar_kg_for_3kg": 15.0,
-      "reasoning": "The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate height set by the gauge. Oct 22 (4047) is the one Al run on that booster and plate; its size spread, with the count median at Lang's 59 um, puts 24 % of the powder in 15-63 um (calculation; the 6063 and abc57t spreads give 13 and 29 %). Times 90 % of the charge atomized (the trainer's best reduced-booster run; NAB Oct 27): 21 %, rounded."
+      "reasoning": "The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate height set by the gauge. Oct 22 (4047), on that booster and a small Mo plate, is the closest Al run and the only counted lot from it; its size spread, with the count median at Lang's 59 um, puts 24 % of the powder in 15-63 um (calculation; the 6063 and abc57t spreads give 13 and 29 %). Times 90 % of the charge atomized (the trainer's best reduced-booster run; NAB Oct 27): 21 %, rounded."
     },
     {
       "estimate": "high",
       "yield_15_63_pct_of_bar_charged": 30.0,
       "in_range_kg_from_5kg": 1.47,
       "bar_kg_for_3kg": 10.0,
-      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31."
+      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published AMAZEMET Al powders scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) (calculation, published_al_scaled_to_40khz)."
     }
   ],
   "mid_estimate_working": {
@@ -382,6 +382,68 @@
       "same_if_chips_recharged_at_e": 0.94
     }
   },
+  "published_al_scaled_to_40khz": [
+    {
+      "source": "Priyadarshi 2024, pure Al, CF plate, 60 % power",
+      "doi": "10.1016/j.addma.2024.104033",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        18.2,
+        31.8,
+        59.1
+      ],
+      "scale_to_319_at_40kHz": 1.278,
+      "powder_share_15_63_at_40kHz": 0.815,
+      "published_share_of_charge_to_powder": 0.8,
+      "charge_share_15_63_at_40kHz": 0.652,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    },
+    {
+      "source": "Priyadarshi 2024, pure Al, CF plate, 100 % power",
+      "doi": "10.1016/j.addma.2024.104033",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        21.3,
+        41.7,
+        82.8
+      ],
+      "scale_to_319_at_40kHz": 1.278,
+      "powder_share_15_63_at_40kHz": 0.616,
+      "published_share_of_charge_to_powder": 0.8,
+      "charge_share_15_63_at_40kHz": 0.492,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    },
+    {
+      "source": "Singh 2026, Al-13Si, CFC plate",
+      "doi": "10.1007/978-3-032-13832-3_51",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        44.0,
+        80.0,
+        162.0
+      ],
+      "scale_to_319_at_40kHz": 1.302,
+      "powder_share_15_63_at_40kHz": 0.161,
+      "published_share_of_charge_to_powder": 0.85,
+      "charge_share_15_63_at_40kHz": 0.137,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    },
+    {
+      "source": "Singh 2026, pure Al, CFC plate",
+      "doi": "10.1007/978-3-032-13832-3_51",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        42.0,
+        70.0,
+        159.0
+      ],
+      "scale_to_319_at_40kHz": 1.278,
+      "powder_share_15_63_at_40kHz": 0.249,
+      "published_share_of_charge_to_powder": 0.85,
+      "charge_share_15_63_at_40kHz": 0.212,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    }
+  ],
   "lt15_mass_pct_range": [
     0.0,
     0.06

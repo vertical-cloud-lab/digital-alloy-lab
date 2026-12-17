@@ -163,15 +163,24 @@ and shot alone gives (below).*
   ([`recycling.md` §5](recycling.md#5-setup-audit-which-runs-show-what-the-machine-can-do)). The Oct 22 4047 lot's
   measured size spread, scaled so its count median sits at Lang's 59 µm, puts 23.5 % of the powder in 15–63 µm
   (calculation). With 90 % of the charge atomized (estimate), that is 21 %, rounded to **20 %**. The 6063 and abc57t
-  spreads, scaled the same way, give 13 % and 29 %.
+  spreads, scaled the same way, give 13 % and 29 %. AMAZEMET's own published Al runs, scaled from 60 to 40 kHz the
+  same way, give 14–21 % of the charge in range for Singh 2026's Al-13Si and pure Al
+  ([doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51)) and 49–65 % for Priyadarshi
+  2024's slow-poured pure Al ([doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033))
+  (calculation: log-normal through the published Dv10/50/90, `published_al_at_40khz()` in `scripts/analysis.py`).
+  So 20 % is the cautious end of what the machine has done elsewhere.
 - **High.**
   - Al-10Cu on an AMAZEMET rePOWDER had D10/D50/D90 of 36/65/78 µm (Ukabhai 2025,
     [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001)), so a little under half
-    of it was below 63 µm (47 % by interpolating between D10 and D50). The paper doesn't make clear whether these
-    sizes are by number or by volume, and by number would overstate the mass share, so 40 % is used.
+    of it was below 63 µm (47 % by interpolating between D10 and D50). Those sizes were measured on mounted,
+    polished cross-sections (TIMA), which read smaller than the particles (a random section averages π/4 of the
+    diameter), so 40 % is used, and even that may be high.
   - CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Müller 2023,
     [doi:10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036)).
   - 40 % below 63 µm × 77 % of the charge to powder = 31 %, rounded to 30 %. The lab has not reached either yet.
+  - The published AMAZEMET Al runs above bracket it (14–21 % to 49–65 % at 40 kHz). AMAZEMET's web page gives
+    d50 45–60 µm at 40 kHz and "up to 80%" of the powder usable (vendor,
+    [rePOWDER page](https://www.amazemet.com/repowder/)).
 
 **The request needs 60 % of the bar in 15–63 µm.** One pass gives at most half of that. Charging the off-size again
 closes much of the gap: from 5 kg of bar, the loop with pressed pellets gives about 1.6 kg (mid), 2.5 kg (tuned setup)

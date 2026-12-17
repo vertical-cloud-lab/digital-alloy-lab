@@ -254,6 +254,46 @@ def lang_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# Published ultrasonic Al size distributions, scaled to the lab's 40 kHz (calculation on literature values). Each is a
+# volume (mass) Dv10/Dv50/Dv90 from laser diffraction, fitted with a log-normal and scaled by Lang's f^(-2/3) and
+# (sigma/rho)^(1/3) to a 319-type melt at 40 kHz. "to_powder" is the published share of the charge that became powder.
+PUBLISHED_AL = [
+    {"source": "Priyadarshi 2024, pure Al, CF plate, 60 % power", "doi": "10.1016/j.addma.2024.104033",
+     "f_khz": 60, "dv": (18.2, 31.8, 59.1), "to_powder": 0.80, "melt": (0.87, 2375.0)},
+    {"source": "Priyadarshi 2024, pure Al, CF plate, 100 % power", "doi": "10.1016/j.addma.2024.104033",
+     "f_khz": 60, "dv": (21.3, 41.7, 82.8), "to_powder": 0.80, "melt": (0.87, 2375.0)},
+    {"source": "Singh 2026, Al-13Si, CFC plate", "doi": "10.1007/978-3-032-13832-3_51",
+     "f_khz": 60, "dv": (44.0, 80.0, 162.0), "to_powder": 0.85, "melt": (0.85, 2450.0)},
+    {"source": "Singh 2026, pure Al, CFC plate", "doi": "10.1007/978-3-032-13832-3_51",
+     "f_khz": 60, "dv": (42.0, 70.0, 159.0), "to_powder": 0.85, "melt": (0.87, 2375.0)},
+]
+
+
+def lognormal_share(dv: tuple[float, float, float], lo: float = 15.0, hi: float = 63.0, scale: float = 1.0) -> float:
+    """Mass share in [lo, hi] for a log-normal through Dv10 and Dv90 with median Dv50, all sizes times scale."""
+    from statistics import NormalDist
+    d10, d50, d90 = (scale * d for d in dv)
+    s = (math.log(d90) - math.log(d10)) / (2 * 1.2815516)
+    nd = NormalDist()
+    return nd.cdf((math.log(hi) - math.log(d50)) / s) - nd.cdf((math.log(lo) - math.log(d50)) / s)
+
+
+def published_al_at_40khz() -> list[dict]:
+    s319, r319 = LIQ["319-type Al-Si-Cu"]
+    rows = []
+    for r in PUBLISHED_AL:
+        s, rho = r["melt"]
+        k = lang_d50_um(s319, r319, 40e3) / lang_d50_um(s, rho, r["f_khz"] * 1e3)
+        share = lognormal_share(r["dv"], scale=k)
+        rows.append({"source": r["source"], "doi": r["doi"], "published_kHz": r["f_khz"],
+                     "published_Dv10_50_90_um": list(r["dv"]), "scale_to_319_at_40kHz": round(k, 3),
+                     "powder_share_15_63_at_40kHz": round(share, 3),
+                     "published_share_of_charge_to_powder": r["to_powder"],
+                     "charge_share_15_63_at_40kHz": round(share * r["to_powder"], 3),
+                     "basis": "calculation on literature values (log-normal fit, Lang scaling)"})
+    return rows
+
+
 # ----------------------------------------------------------------------------------------------
 # 5. Yield scenarios and bar mass for 3 kg in 15-63 um.
 # ----------------------------------------------------------------------------------------------
@@ -357,16 +397,18 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
          f"{100*keep:.0f} % of that: {100*mid:.0f} % of the bar."),
         ("tuned", round(tuned, 2),
          f"The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate "
-         f"height set by the gauge. Oct 22 (4047) is the one Al run on that booster and plate; its size spread, with "
+         f"height set by the gauge. Oct 22 (4047), on that booster and a small Mo plate, is the closest Al run and the only counted lot from it; its size spread, with "
          f"the count median at Lang's 59 um, puts {100*t_share:.0f} % of the powder in 15-63 um (calculation; the 6063 "
          f"and abc57t spreads give {100*tuned_lots['4yghtr']['in_range']:.0f} and "
          f"{100*tuned_lots['abc57t']['in_range']:.0f} %). Times {100*TUNED_POWDER_SHARE:.0f} % of the charge atomized "
          f"(the trainer's best reduced-booster run; NAB Oct 27): {100*TUNED_POWDER_SHARE*t_share:.0f} %, rounded."),
         ("high", 0.30,
          "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 "
-         "65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the "
-         "paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into "
-         "powder (Mueller 2023). 0.40 x 0.77 = 0.31."),
+         "65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those "
+         "sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER "
+         "turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published AMAZEMET Al powders "
+         "scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) "
+         "(calculation, published_al_scaled_to_40khz)."),
     ]
     rows = []
     for name, y, why in cases:
@@ -424,6 +466,7 @@ def main() -> None:
         "cup_powder_share": {k: round(v, 3) for k, v in CUP_POWDER_SHARE.items()},
         "remelt_recovery_assumed": REMELT_RECOVERY,
         "cup_route": cup_route(),
+        "published_al_scaled_to_40khz": published_al_at_40khz(),
         "lt15_mass_pct_range": [float(lots.mass_pct_lt15.min()), float(lots.mass_pct_lt15.max())],
         "smallest_counted_ecd_um": [float(lots.min_ecd_um.min()), float(lots.min_ecd_um.max())],
     }
