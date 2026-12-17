@@ -201,7 +201,8 @@ ROWS = [
      "2.7", "2.8-4", "5.2", "bar", "new", "",
      "In the now plan the chiller (A06) is bought, but the loop's relief valve (B0349, $90), bypass (B0344, $92) "
      "and gauges (B0315, $70) went to later with L10w, so nothing on the chiller path holds the laser under "
-     "3.5 bar. A gauge and a relief cost about $125-160 against $49 of headroom."),
+     "3.5 bar. Open PR 500 finds the same (~3.9 bar at the laser) and adds a ball-valve bypass set to 2.5 bar "
+     "($231 with the hookup; its headroom $20.99), but no relief valve or laser-inlet gauge."),
     ("C50", "R13", "heat into the room with the chiller beside the machine", "THM-27", "1.9-2.5",
      "2.0", "2.6", "3.3", "kW", "agree", "1.16",
      "If the chiller stands inside the ~37 m3 booth, the booth rises 13-21 K at 100 CFM; holding +3 K takes about "

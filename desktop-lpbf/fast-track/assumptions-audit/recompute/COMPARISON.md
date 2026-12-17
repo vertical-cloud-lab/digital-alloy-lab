@@ -47,7 +47,8 @@ reflection's order of magnitude (C11, C12), and the screw piston's step, lead er
    10-15 mm cubes needs 56 g (31-87), over the Ø40 hopper's ~27.5 g usable fill.
 7. **The chiller's pump can exceed IPG's 3.5 bar (C49).** The cooling README says to set a bypass under 3.5 bar. In
    the `now` plan, though, the relief valve, bypass and gauges went to `later` with the loop (L10w), and the chiller
-   came in without them. This is new, and it comes from the budget cut.
+   came in without them. That gap comes from the budget cut. Open PR 500 found it too: it adds a ball-valve bypass
+   set to 2.5 bar, which leaves $20.99 of headroom, but still no relief valve or laser-inlet gauge.
 8. **A focused stray beam burns through 1.9 mm stainless in about 5 ms (C44),** while the laser takes 500-1,000 ms
    to drop power after the interlock opens. Class 1 rests on the housing (C43), so the housing needs a burn test at
    the spot size a stray beam would actually have, as the register's EHS-10 already says.
@@ -126,7 +127,7 @@ reflection's order of magnitude (C11, C12), and the screw piston's step, lead er
 | C46 | R12 | room O2 alarm set point | GAS-28, EHS-22 | 19.5 | - / 19.5 / - % O2 | **agree** | A slow 86 L/min leak stays above 19.5 % only above 2.2 air changes an hour (5.2 for 200 L/min). |
 | C47 | R12 | time to 19.5 % after a broken 1/4 in. line at 2,200 psig | GAS-31, EHS-21 | 72-86 L/min leak scenario | 7 / 10-23 / 39 s | **new** | No alarm response time helps at that speed: only a source that can't reach the booth does (cylinders outside it, or a flow-limiting orifice at the cylinder). |
 | C48 | R13 | chiller current on a 120 V 20 A circuit | THM-13, THM-14 | 17.4 max vs 16 (80 % rule) | 7.5 / 15.4 / 17.4 A | **agree** | Both flag it. TEYU lists only a range; ask for the nameplate MCA/MOP. The 220-240 V model (2.8-8.8 A) on a 208/240 V circuit is the safe choice. |
-| C49 | R13 | chiller pump pressure against IPG's 3.5 bar | THM-07, LAS-29 | 'set a bypass under 3.5' (cooling README:250) | 2.7 / 2.8-4 / 5.2 bar | **new** | In the now plan the chiller (A06) is bought, but the loop's relief valve (B0349, $90), bypass (B0344, $92) and gauges (B0315, $70) went to later with L10w, so nothing on the chiller path holds the laser under 3.5 bar. A gauge and a relief cost about $125-160 against $49 of headroom. |
+| C49 | R13 | chiller pump pressure against IPG's 3.5 bar | THM-07, LAS-29 | 'set a bypass under 3.5' (cooling README:250) | 2.7 / 2.8-4 / 5.2 bar | **new** | In the now plan the chiller (A06) is bought, but the loop's relief valve (B0349, $90), bypass (B0344, $92) and gauges (B0315, $70) went to later with L10w, so nothing on the chiller path holds the laser under 3.5 bar. Open PR 500 finds the same (~3.9 bar at the laser) and adds a ball-valve bypass set to 2.5 bar ($231 with the hookup; its headroom $20.99), but no relief valve or laser-inlet gauge. |
 | C50 | R13 | heat into the room with the chiller beside the machine | THM-27 | 1.9-2.5 | 2.0 / 2.6 / 3.3 kW | **agree** | If the chiller stands inside the ~37 m3 booth, the booth rises 13-21 K at 100 CFM; holding +3 K takes about 1,000-1,800 CFM. Outside the booth it adds 50-160 W. |
 | C51 | R14 | T3 build time, block at set point, +5 K band | PW-15, PW-14, CTL-20 | 5.5-11.0 | 7.3 / 18.5 / 62 h | **disagree** | 1.7-3.4x the design's range in the expected case: an overnight, unattended run. Driven by the absorbed fraction (0.3-0.6) and the conductance, neither measured. |
 | C52 | R14 | T3 build time, block 20 K below set point | PW-15 | 4.1-6.2 | 4.6 / 5.4 / 20.5 h | **agree** | Where the block sits matters more than the band: this is the way to a one-day build. |

@@ -9,7 +9,7 @@ What it does, in order:
 2. Applies the explicit changes in CHANGES below: a status, confidence, value, used_in, flip or open_prs change, each
    with its reason appended to check_notes as "[fold Dec 18: <reason>]". These are judgments, made row by row against
    recompute/COMPARISON.md; nothing here is a blanket rule.
-3. Adds the rows in NEW (findings the register lacked), if their ids aren't there yet.
+3. Adds the rows in NEW (findings the register lacked), or rewrites them from their definitions.
 4. Appends the open-PR reads of Dec 17-18 (out/open-prs-*.csv, written by two sub-agents from method/open-pr-brief.md)
    to each named row's open_prs, as "[read Dec 18: PR 539 @225cca5, running: <value>; current: <value>]".
 
@@ -114,7 +114,8 @@ CHANGES: dict[str, dict[str, str]] = {
                        "fail above 20 um (then H-class rails or a tilt adjustment)."),
     # --- recomputes: notes on rows that keep their status ---
     "GAS-18": dict(why="R07 (C31) expects 23.7 std m3 (9.1-42.3), 3.1 size-300 cylinders; R14 about 16-18. Every "
-                       "estimate needs more than one cylinder; above ~17.4 two manifolded cylinders run out."),
+                       "estimate needs more than one cylinder; above ~17.4 two manifolded cylinders run out. PR 562 "
+                       "(open) avoids it by building one bar at a time (0.6-0.7 cylinder)."),
     "EHS-10": dict(why="R11 (C44): a focused stationary 400 W beam burns through 1.9 mm 304 in 5 ms (0.2-110), "
                        "100x faster than the 500-1,000 ms interlock stop. The wall's passive rating at a stray "
                        "beam's real spot size needs the burn test."),
@@ -133,6 +134,40 @@ CHANGES: dict[str, dict[str, str]] = {
     "POW-26": dict(why="PR 539 (final for this point): the real-size hopper runs 52 mg/mm/s once flowing against 40-41 at "
                        "l = 6, about 30 % more per stroke, so the hopper empties and the overflow fills about a quarter "
                        "sooner than the coarse-grain budgets say. Dose calibration on day 1 sets the strokes."),
+    # --- open PRs read Dec 17 23:47-23:50 (out/open-prs-*.csv) that change a status ---
+    "EHS-11": dict(check_status="mismatch", confidence="L",
+                   why="PR 500 (open, @ad90239, install/safety-pl.md:19) finds the lid, beam-tube and E-stop "
+                       "functions reach PL c as drawn and the key PL b; PLr may be e, not d. PL d needs one or two "
+                       "Dold LG5925 ($143-286) or a Banner SC10 (~$340 more), none in the now total."),
+    "CTL-12": dict(check_status="mismatch", confidence="L",
+                   why="PR 500 (open): lid-open to emission-off is PL c as drawn, PL d only with the extra relay "
+                       "($143-286), which isn't under the cap."),
+    "STR-01": dict(check_status="inconsistent",
+                   why="PR 562 (open, @5c2e10f) proposes >= 25 Hz by tap test and >= 15 % from any fan, pump or "
+                       "compressor line; PR 500 (open) still tests the welded option against 60 Hz (81.9 Hz with a "
+                       "pedestal). R06 (C25) says the floor's vibration, unmeasured (STR-27), decides between them."),
+    "THM-04": dict(confidence="L",
+                   why="PR 510 (open, @1d4e340, ftctl/config.py:598): the now set has no SHT45 room sensor, so the "
+                       "DEW_POINT check has no room reading; at 22 C and 70 % RH the margin is 2 K. Add the sensor "
+                       "or read the room by hand before arming."),
+    "POW-16": dict(why="PR 481 (open on main, final, @214887e): 10 % of the bar charged lands in 15-63 um (5 low, "
+                       "20 tuned, 30 high), from measured Al SEM shares of 1.6-11.7 %; the register's 17 % rests on "
+                       "a copper-alloy run. R10's 50 % (C39) had no sources. Use 10 %."),
+    "CST-16": dict(why="PRs 562 and 556 (open) put first coupons at about Jan 26-27 (first tracks about Jan 14), "
+                       "against this row's Feb 4; the schedule hasn't been reconciled."),
+    "CST-08": dict(why="PR 563 (open, @cffad51, shop/returns.md:26): OCO's eBay listing 366864369774 is $2,099.99 "
+                       "plus freight, 30-day returns, seller pays return shipping; the store's own terms are buyer "
+                       "pays LTL $300-600 each way and 10 % restocking. Ask OCO to start the 30 days at power-on."),
+    "CST-11": dict(why="PR 563 (open): Cloudray gives no 30-day return on items of $1,000 or more (the DN is $999), "
+                       "charges 15-20 % fees on returns, may ship from China, and lists it 'Not in Stock, Consult'. "
+                       "Get a ship date and return terms in writing, or buy from a US TEYU dealer."),
+    "THM-16": dict(why="PR 500 (open): 14.0 A warm-up, 10.8 A held by its model; with a UPS on circuit B, 15.0-15.5 A "
+                       "at warm-up, over a 15 A receptacle's 12 A continuous and close to 16 A on a 20 A circuit."),
+    "EHS-21": dict(why="PR 562 (open) puts the OX-6 room monitor (S4, $553.50) in its now total and asks the "
+                       "hygienist; the base branch doesn't carry it now."),
+    "EHS-19": dict(why="PR 562 (open) moves the header (G2b) and the second cylinder to later ($680) and builds the "
+                       "T3 bars one at a time, 0.6-0.7 cylinder each, which keeps FT-1 to one cylinder under EHS's "
+                       "rule."),
     "THM-14": dict(why="R13 (C48) agrees: TEYU lists 7.5-17.4 A for the DN; ask for the nameplate MCA/MOP, or use "
                        "the 220-240 V BN model (2.8-8.8 A) on a 208/240 V circuit."),
 }
@@ -152,7 +187,9 @@ NEW = [
                      "maximum (THM-07). The cooling README asks for a bypass under 3.5 bar, but the PR 547/557 cut "
                      "moved the loop's relief, bypass and gauges to later with L10w, and the chiller (A06) came in "
                      "without them. plan-rows.csv rows B0349, B0344, B0315 carry phase later.",
-         open_prs="none",
+         open_prs="PR 500 (open, @ad90239, install/chilled-water.md:31): finds ~3.9 bar at the laser without a "
+                  "bypass and adds a ball-valve bypass (B0345) set to 2.5 bar with the hookup ($231 in its now "
+                  "total; headroom $20.99); no relief valve or laser-inlet gauge on the chiller path even there.",
          flip_threshold="If the chiller's dead-head pressure (a $10-35 gauge on day 0) reads under about 3.2 bar, "
                         "no relief is needed; above it, fit the relief or a pressure regulator before the laser is "
                         "connected.",
@@ -258,8 +295,10 @@ def main() -> None:
         if why:
             add_note(r, f"[fold Dec 18: {why}]")
 
-    for n in NEW:
-        if n["id"] not in by_id:
+    for n in NEW:  # a NEW row is rewritten from its definition every run
+        if n["id"] in by_id:
+            by_id[n["id"]].update({k: n.get(k, "") for k in cols})
+        else:
             rows.append({k: n.get(k, "") for k in cols})
             by_id[n["id"]] = rows[-1]
 
