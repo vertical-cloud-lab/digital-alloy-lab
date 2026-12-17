@@ -7,6 +7,9 @@ of plate), 1 mm wide, 10 layers, at FT-1's 40 mm/s and 30 um unless a case says 
 (D50 37 um, 20-75 um) with #346's contact set (Gamma 1 mJ/m2, mu 0.5, mu_r 0.2), unless a case says otherwise.
 fl: the full-length beds (the 39.8 mm and 112 mm plates), 10 layers, long --time.
 cn: canaries: short, fast cases that reach the layer changes quickly.
+r3: reruns at dt = 0.1 t_R of the cases that diverged at 0.2 (and the cord's and roller's chamber cases).
+m2: 26 mm/s, the 'now' recoater's top speed (issue 544).
+cn3: canaries for dt = 0.1 t_R.
 x: checks on the contact model: #501's prior point for commercial AlSi10Mg (posterior_v0.json, still the prior), and
 the softened stiffness (E 1 MPa here; #501 v0 uses 50 MPa) at 5 and 25 MPa on fewer layers.
 """
@@ -87,8 +90,45 @@ def cn():
              ("steel", "chamber"))]
 
 
+DT10 = "--dt-fac 0.1"
+# the cases that diverged at dt = 0.2 t_R on 17 Dec (DEME's 50 m/s abort, angular velocities to 1e8 rad/s: the SDS
+# rolling spring and damper run past their explicit limits on the 20 um spheres), and the chamber cases with the cord
+# and roller (the cord's chamber canary diverged as the floor rose for layer 1; steel's ran its three layers)
+RERUN_DT10 = ("cord_sheet_dz20", "roller_sheet", "roller_pile", "roller_doser", "roller_sheet_dz20",
+              "cord_chamber", "roller_chamber", "cord_chamber_g2")
+
+
+def r3():
+    """Reruns at dt = 0.1 t_R, under their m1 names (the diverged folders are kept as <name>.div1)."""
+    rows = {r.split(" ", 1)[0]: r for r in m1()}
+    out = [f"{rows['m1_' + n]} {DT10}" for n in RERUN_DT10]
+    b = "--W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02"
+    out.append(f"fl_d40_cord_chamber --bed d40 {b} --tool cord --feed chamber {DT10}")
+    out.append(x()[2] + f" {DT10}")                    # x_cord_sheet_E25 diverged in its second layer
+    return out
+
+
+def m2():
+    """FT-1's 'now' recoater, the used X-LSM150A, tops out at 26 mm/s (issue 544): every tool on the hopper's sheet,
+    and the cord and steel on the dose chamber, at 26 mm/s."""
+    out = []
+    for t in TOOLS:
+        out.append(f"m2_{t}_sheet_v26 {BASE} --tool {t} --feed sheet --v 0.026" + (f" {DT10}" if t == "roller" else ""))
+    out.append(f"m2_cord_chamber_v26 {BASE} --tool cord --feed chamber --v 0.026 {DT10}")
+    out.append(f"m2_steel_chamber_v26 {BASE} --tool steel --feed chamber --v 0.026")
+    return out
+
+
+def cn3():
+    """Canaries for dt = 0.1 t_R: the two short cases that diverged at 0.2 (the cord's chamber, the roller)."""
+    b = "--bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01"
+    return [f"cn3_cord_chamber {b} --tool cord --feed chamber {DT10}",
+            f"cn3_roller_sheet {b} --tool roller --feed sheet {DT10}"]
+
+
 if __name__ == "__main__":
-    for name, rows in (("m1", m1()), ("fl", fl()), ("cn", cn()), ("x", x())):
+    for name, rows in (("m1", m1()), ("fl", fl()), ("cn", cn()), ("x", x()), ("r3", r3()), ("m2", m2()),
+                       ("cn3", cn3())):
         path = os.path.join(HERE, "orc", f"cases_{name}.txt")
         open(path, "w").write("\n".join(rows) + "\n")
         print(name, len(rows), path)

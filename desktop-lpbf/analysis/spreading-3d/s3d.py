@@ -86,6 +86,9 @@ DEFAULTS = dict(
     dcap=0.15,           # the cord's and roller's overlap cap (x the sphere's radius): see deme_common.JKR_MODEL
     max_frames=0,        # benchmark: stop after this many frames of the first stroke (0: run every layer)
     refine=0.0,          # > 0: split the procedural walls' faces into quads no longer than this (m)
+    dt_fac=0.20,         # time step as a fraction of the smallest sphere's Rayleigh time. 0.1 for the reruns of the
+                         # cases that diverged at 0.2 (17 Dec: roller, cord at 20 um, cord on the chamber): the SDS
+                         # rolling spring and damper's explicit numbers for a 20 um sphere drop from 1.3/1.8 to 0.3/0.9
 )
 
 
@@ -159,7 +162,7 @@ def mean_volume(psd):
 
 def timestep(c):
     lo, _ = psd_range(c["psd"])
-    return 0.20 * dem.rayleigh(0.5 * lo, c["E"])
+    return float(c["dt_fac"]) * dem.rayleigh(0.5 * lo, c["E"])
 
 
 # ------------------------------------------------------------------ geometry ---------------------------------------

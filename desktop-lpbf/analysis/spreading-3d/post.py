@@ -187,7 +187,7 @@ def post(cdir, maps=False):
     summ["thrown_max"] = int(max(L.get("n_thrown_max", 0) for L in layers))
     wall = json.load(open(os.path.join(cdir, "wall.json"))) if os.path.exists(os.path.join(cdir, "wall.json")) else {}
     cfg = {k: meta[k] for k in ("name", "bed", "Lp", "W", "dz", "layers", "lift", "tool", "feed", "v", "dose_factor",
-                                "psd", "gamma_w", "mu_pp", "mu_r", "E", "ret", "roller_ratio") if k in meta}
+                                "psd", "gamma_w", "mu_pp", "mu_r", "E", "ret", "roller_ratio", "dt_fac") if k in meta}
     out = dict(config=cfg, summary=summ, layers=layers, wall_s=wall.get("wall_s"), sim_t=wall.get("sim_t"),
                complete=bool(wall))
     json.dump(out, open(os.path.join(cdir, "post.json"), "w"), indent=1, default=float)

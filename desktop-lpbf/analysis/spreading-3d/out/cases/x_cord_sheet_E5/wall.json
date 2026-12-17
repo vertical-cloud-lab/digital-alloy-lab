@@ -1,0 +1,9 @@
+{
+ "wall_s": 14618.413444757462,
+ "init_s": 44.77201318740845,
+ "sim_t": 2.354999989122163,
+ "returncode": 0,
+ "engine": "deme 3.2.0",
+ "chamber_doses": [],
+ "chamber_primed_um": 0.0
+}
