@@ -339,6 +339,7 @@ things:
 | [`program_limits.py`](program_limits.py), [`out/program_limits.csv`](out/program_limits.csv) | §5's numbers and the card-unit check (`--check` for a stale table) |
 | [`firmware-requirements.md`](firmware-requirements.md) | what issue 549's controller must refuse, with bench tests |
 | [`gate-permit-board.md`](gate-permit-board.md) | the independent board between the controller's gate and the laser |
+| [`../tests/test_custom_control.py`](../tests/test_custom_control.py) | fails if either generated table is stale, or if the card-unit check stops catching the units bug |
 
 ## Done and not done
 
