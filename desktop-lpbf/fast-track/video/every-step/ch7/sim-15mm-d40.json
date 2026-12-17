@@ -1,0 +1,157 @@
+{
+ "result": "complete",
+ "layers_done": 500,
+ "height_mm": 15.0,
+ "times_s": {
+  "purge_s": 876.0,
+  "heat_s": 528.5,
+  "ready_from_start_s": 1404.5,
+  "home_s": 4.8999999999955435,
+  "startup_s": 1415.3999999999955,
+  "build_s": 15674.099999976783,
+  "cooldown_s": 2798.0,
+  "vent_s": 1134.0,
+  "total_s": 21021.49999997678
+ },
+ "layer_period_s": {
+  "mean": 31.34777555105588,
+  "min": 6.309999999994261,
+  "max": 31.66000000002532
+ },
+ "scan_s": {
+  "mean": 4.064699999972229,
+  "min": 3.9999999999417923,
+  "max": 4.150000000015098,
+  "total": 2032.3499999861142
+ },
+ "recoat_s": {
+  "mean": 3.0084999999813347,
+  "min": 2.2599999999979445,
+  "max": 3.0100000000102227,
+  "total": 1504.2499999906672
+ },
+ "dwell_s": {
+  "mean": 24.275000000000002,
+  "min": 0.0,
+  "max": 24.5,
+  "total": 12137.500000000002
+ },
+ "energy_J": {
+  "mean": 749.6475954000001,
+  "min": 745.3750499999991,
+  "max": 755.3608500000025,
+  "total": 374823.79770000005
+ },
+ "sim": {
+  "argon_used_L": 3473.0,
+  "laser_on_s": 2007.35,
+  "trace_cell_in_air_s": 0.0,
+  "final_o2_ppm": 195239.4,
+  "plate_max_C": 206.9204311526877
+ },
+ "first_events": {
+  "info:CONNECTED": {
+   "t": 0.0,
+   "text": "scan card, laser, I/O node"
+  },
+  "recipe:FIELD": {
+   "t": 0.0,
+   "text": "every vector inside FT-1 d40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.8"
+  },
+  "recipe:BR_RULE": {
+   "t": 0.0,
+   "text": "hatch turned toward the lens axis: 134354 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+  },
+  "state:PURGE": {
+   "t": 0.0,
+   "text": "argon on, purge to 1000 ppm"
+  },
+  "info:TRACE_SAMPLE": {
+   "t": 421.0,
+   "text": "trace O2 cell sampling at 1.50 %"
+  },
+  "heaters:ON": {
+   "t": 485.5,
+   "text": ""
+  },
+  "state:HEAT": {
+   "t": 876.0,
+   "text": "plate and block to 200 C"
+  },
+  "state:HOME": {
+   "t": 1404.5,
+   "text": "home both stages hot, then to the build start"
+  },
+  "prompt:safety_reset": {
+   "t": 1409.4,
+   "text": "Close the lid, turn the key on, press SAFETY RESET"
+  },
+  "prompt:laser_start": {
+   "t": 1412.4,
+   "text": "Press LASER START"
+  },
+  "armed:EMON": {
+   "t": 1415.4,
+   "text": "emission enabled; the RTC5's LASERON gates the beam"
+  },
+  "state:READY": {
+   "t": 1415.4,
+   "text": "armed"
+  },
+  "state:PLATE_STEP": {
+   "t": 1415.4,
+   "text": "z = 15.470 mm"
+  },
+  "state:SPREAD": {
+   "t": 1415.5,
+   "text": ""
+  },
+  "state:SCAN": {
+   "t": 1417.7,
+   "text": ""
+  },
+  "state:LOG": {
+   "t": 1421.7,
+   "text": ""
+  },
+  "state:RECOAT_RETURN": {
+   "t": 1421.7,
+   "text": ""
+  },
+  "state:DWELL": {
+   "t": 1428.8,
+   "text": "plate 205.1 C, after the scan"
+  },
+  "state:DONE": {
+   "t": 17089.5,
+   "text": "all layers scanned"
+  },
+  "armed:EMOFF": {
+   "t": 17089.5,
+   "text": "build done"
+  },
+  "state:COOLDOWN": {
+   "t": 17089.5,
+   "text": "heaters off, argon at the idle flow until the plate < 60 C"
+  },
+  "heaters:OFF": {
+   "t": 17089.5,
+   "text": ""
+  },
+  "state:VENT": {
+   "t": 19887.5,
+   "text": "argon off, trace cell isolated, air in slowly through the inlet filter"
+  },
+  "state:SAFE_TO_OPEN": {
+   "t": 21021.5,
+   "text": "O2 19.5 %, plate 42 C"
+  },
+  "state:STOPPED": {
+   "t": 21021.5,
+   "text": ""
+  }
+ },
+ "br_rule": "hatch turned toward the lens axis: 134354 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)",
+ "command": "cd desktop-lpbf/fast-track/control && python -m ftctl simulate --state FT-1 --bed d40 --height 15 --out /tmp/es/ch7/sim --name coupons15",
+ "program": "desktop-lpbf/fast-track/process/out/build_first_coupons_15mm.npz"
+}

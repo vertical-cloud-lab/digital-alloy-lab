@@ -1,0 +1,1238 @@
+{
+ "chapter": 1,
+ "title": "Ordering",
+ "frames": 41693,
+ "seconds": 1389.767,
+ "beats": [
+  {
+   "id": "1.0001",
+   "heading": "",
+   "section": "Ordering",
+   "start": 0.0,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0002",
+   "heading": "What this chapter covers",
+   "section": "Scope",
+   "start": 13.567,
+   "dur": 19.333,
+   "frames": 580,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0003",
+   "heading": "Three lists, one order",
+   "section": "Scope",
+   "start": 32.9,
+   "dur": 25.0,
+   "frames": 750,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0004",
+   "heading": "",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 57.9,
+   "dur": 5.2,
+   "frames": 156,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0005",
+   "heading": "Who orders, and who approves",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 63.1,
+   "dur": 12.667,
+   "frames": 380,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0006",
+   "heading": "Paying: the card and the requisition",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 75.767,
+   "dur": 18.267,
+   "frames": 548,
+   "visual": "list",
+   "gap": "Open with BYU Purchasing: eBay on a P-card"
+  },
+  {
+   "id": "1.0007",
+   "heading": "Orders over the card limit",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 94.033,
+   "dur": 11.2,
+   "frames": 336,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0008",
+   "heading": "Order now: the used one-offs",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 105.233,
+   "dur": 14.233,
+   "frames": 427,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0009",
+   "heading": "One-offs: fallbacks, and what must match",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 119.467,
+   "dur": 18.4,
+   "frames": 552,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0010",
+   "heading": "Order now: flagged stock (1 of 2)",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 137.867,
+   "dur": 15.933,
+   "frames": 478,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0011",
+   "heading": "Order now: flagged stock (2 of 2)",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 153.8,
+   "dur": 12.733,
+   "frames": 382,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0012",
+   "heading": "Wait: each row hangs on one decision",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 166.533,
+   "dur": 13.733,
+   "frames": 412,
+   "visual": "table",
+   "gap": "Open with Facilities: the chilled-water tie-in and the 208/240 V circuit"
+  },
+  {
+   "id": "1.0013",
+   "heading": "Wait, continued",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 180.267,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0014",
+   "heading": "Dropped, and the circuit that isn't an order",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 188.267,
+   "dur": 15.767,
+   "frames": 473,
+   "visual": "table",
+   "gap": "Open with Facilities: the laser's 208/240 V circuit"
+  },
+  {
+   "id": "1.0015",
+   "heading": "Requests only a person can send",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 204.033,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "table",
+   "gap": "Not sent yet: every day-0 request"
+  },
+  {
+   "id": "1.0016",
+   "heading": "Questions for sellers, before paying",
+   "section": "Day 0 · Thu Dec 17",
+   "start": 220.333,
+   "dur": 12.5,
+   "frames": 375,
+   "visual": "table",
+   "gap": "Not asked yet: the sellers' questions"
+  },
+  {
+   "id": "1.0017",
+   "heading": "The whole order, by vendor",
+   "section": "The order",
+   "start": 232.833,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0018",
+   "heading": "Orders that go out by Thu Dec 17",
+   "section": "Order by Thu Dec 17",
+   "start": 246.4,
+   "dur": 11.167,
+   "frames": 335,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0019",
+   "heading": "Zaber",
+   "section": "Order by Thu Dec 17",
+   "start": 257.567,
+   "dur": 12.267,
+   "frames": 368,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0020",
+   "heading": "Thorlabs (1 of 3)",
+   "section": "Order by Thu Dec 17",
+   "start": 269.833,
+   "dur": 17.3,
+   "frames": 519,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0021",
+   "heading": "Thorlabs (2 of 3)",
+   "section": "Order by Thu Dec 17",
+   "start": 287.133,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0022",
+   "heading": "Thorlabs (3 of 3)",
+   "section": "Order by Thu Dec 17",
+   "start": 295.133,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0023",
+   "heading": "AutomationDirect (1 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 303.133,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0024",
+   "heading": "AutomationDirect (2 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 313.133,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0025",
+   "heading": "No vendor chosen yet (1 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 322.133,
+   "dur": 11.267,
+   "frames": 338,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0026",
+   "heading": "No vendor chosen yet (2 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 333.4,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0027",
+   "heading": "No vendor chosen yet (3 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 344.4,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0028",
+   "heading": "No vendor chosen yet (4 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 355.4,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0029",
+   "heading": "No vendor chosen yet (5 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 366.4,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0030",
+   "heading": "No vendor chosen yet (6 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 377.4,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0031",
+   "heading": "No vendor chosen yet (7 of 7)",
+   "section": "Order by Thu Dec 17",
+   "start": 388.4,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0032",
+   "heading": "Digi-Key (1 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 398.4,
+   "dur": 10.133,
+   "frames": 304,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0033",
+   "heading": "Digi-Key (2 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 408.533,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0034",
+   "heading": "Uline",
+   "section": "Order by Thu Dec 17",
+   "start": 415.533,
+   "dur": 11.767,
+   "frames": 353,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0035",
+   "heading": "Swagelok",
+   "section": "Order by Thu Dec 17",
+   "start": 427.3,
+   "dur": 7.3,
+   "frames": 219,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0036",
+   "heading": "TRC Electronics",
+   "section": "Order by Thu Dec 17",
+   "start": 434.6,
+   "dur": 6.4,
+   "frames": 192,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0037",
+   "heading": "McMaster-Carr (1 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 441.0,
+   "dur": 10.767,
+   "frames": 323,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0038",
+   "heading": "McMaster-Carr (2 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 451.767,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0039",
+   "heading": "Parker Hannifin",
+   "section": "Order by Thu Dec 17",
+   "start": 458.767,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0040",
+   "heading": "Bolt Depot (1 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 467.767,
+   "dur": 11.8,
+   "frames": 354,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0041",
+   "heading": "Bolt Depot (2 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 479.567,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0042",
+   "heading": "Bolt Depot (3 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 489.567,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0043",
+   "heading": "Bolt Depot (4 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 499.567,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0044",
+   "heading": "Bolt Depot (5 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 509.567,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0045",
+   "heading": "80/20 Inc. (1 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 519.567,
+   "dur": 13.7,
+   "frames": 411,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0046",
+   "heading": "80/20 Inc. (2 of 2)",
+   "section": "Order by Thu Dec 17",
+   "start": 533.267,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0047",
+   "heading": "Brennan Industries",
+   "section": "Order by Thu Dec 17",
+   "start": 542.267,
+   "dur": 6.767,
+   "frames": 203,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0048",
+   "heading": "IDEC",
+   "section": "Order by Thu Dec 17",
+   "start": 549.033,
+   "dur": 5.467,
+   "frames": 164,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0049",
+   "heading": "SendCutSend",
+   "section": "Order by Thu Dec 17",
+   "start": 554.5,
+   "dur": 6.767,
+   "frames": 203,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0050",
+   "heading": "Speedy Metals",
+   "section": "Order by Thu Dec 17",
+   "start": 561.267,
+   "dur": 9.4,
+   "frames": 282,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0051",
+   "heading": "a metals supplier (Metals Depot class)",
+   "section": "Order by Thu Dec 17",
+   "start": 570.667,
+   "dur": 5.6,
+   "frames": 168,
+   "visual": "table",
+   "gap": "No lead time shown on the page: ask the seller"
+  },
+  {
+   "id": "1.0052",
+   "heading": "Small orders by Thu Dec 17 (1 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 576.267,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0053",
+   "heading": "Small orders by Thu Dec 17 (2 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 587.267,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0054",
+   "heading": "Small orders by Thu Dec 17 (3 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 598.267,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0055",
+   "heading": "Small orders by Thu Dec 17 (4 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 609.267,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0056",
+   "heading": "Small orders by Thu Dec 17 (5 of 5)",
+   "section": "Order by Thu Dec 17",
+   "start": 620.267,
+   "dur": 8.167,
+   "frames": 245,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0057",
+   "heading": "Orders that go out by Fri Dec 18",
+   "section": "Order by Fri Dec 18",
+   "start": 628.433,
+   "dur": 6.167,
+   "frames": 185,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0058",
+   "heading": "Small orders by Fri Dec 18",
+   "section": "Order by Fri Dec 18",
+   "start": 634.6,
+   "dur": 8.733,
+   "frames": 262,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0059",
+   "heading": "Orders that go out by Wed Dec 23",
+   "section": "Order by Wed Dec 23",
+   "start": 643.333,
+   "dur": 6.2,
+   "frames": 186,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0060",
+   "heading": "Digi-Key",
+   "section": "Order by Wed Dec 23",
+   "start": 649.533,
+   "dur": 10.467,
+   "frames": 314,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0061",
+   "heading": "Bolt Depot",
+   "section": "Order by Wed Dec 23",
+   "start": 660.0,
+   "dur": 10.633,
+   "frames": 319,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0062",
+   "heading": "Small orders by Wed Dec 23",
+   "section": "Order by Wed Dec 23",
+   "start": 670.633,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0063",
+   "heading": "Orders that go out by Mon Dec 28",
+   "section": "Order by Mon Dec 28",
+   "start": 677.633,
+   "dur": 6.0,
+   "frames": 180,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0064",
+   "heading": "Small orders by Mon Dec 28",
+   "section": "Order by Mon Dec 28",
+   "start": 683.633,
+   "dur": 5.3,
+   "frames": 159,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0065",
+   "heading": "Orders that go out by Tue Dec 29",
+   "section": "Order by Tue Dec 29",
+   "start": 688.933,
+   "dur": 6.633,
+   "frames": 199,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0066",
+   "heading": "Small orders by Tue Dec 29",
+   "section": "Order by Tue Dec 29",
+   "start": 695.567,
+   "dur": 7.6,
+   "frames": 228,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0067",
+   "heading": "Orders that go out by Wed Dec 30",
+   "section": "Order by Wed Dec 30",
+   "start": 703.167,
+   "dur": 6.233,
+   "frames": 187,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0068",
+   "heading": "Uline",
+   "section": "Order by Wed Dec 30",
+   "start": 709.4,
+   "dur": 11.3,
+   "frames": 339,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0069",
+   "heading": "Small orders by Wed Dec 30",
+   "section": "Order by Wed Dec 30",
+   "start": 720.7,
+   "dur": 3.733,
+   "frames": 112,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0070",
+   "heading": "Orders that go out by Tue Jan 5",
+   "section": "Order by Tue Jan 5",
+   "start": 724.433,
+   "dur": 7.067,
+   "frames": 212,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0071",
+   "heading": "McMaster-Carr",
+   "section": "Order by Tue Jan 5",
+   "start": 731.5,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0072",
+   "heading": "Speedy Metals (1 of 2)",
+   "section": "Order by Tue Jan 5",
+   "start": 741.867,
+   "dur": 9.6,
+   "frames": 288,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0073",
+   "heading": "Speedy Metals (2 of 2)",
+   "section": "Order by Tue Jan 5",
+   "start": 751.467,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0074",
+   "heading": "Small orders by Tue Jan 5",
+   "section": "Order by Tue Jan 5",
+   "start": 760.467,
+   "dur": 9.033,
+   "frames": 271,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0075",
+   "heading": "Waits on what CB 154 already has",
+   "section": "Waiting on a decision",
+   "start": 769.5,
+   "dur": 15.433,
+   "frames": 463,
+   "visual": "table",
+   "gap": "Waiting on a decision: what CB 154 already has"
+  },
+  {
+   "id": "1.0076",
+   "heading": "Waits on the T3 bed (1 of 2)",
+   "section": "Waiting on a decision",
+   "start": 784.933,
+   "dur": 15.267,
+   "frames": 458,
+   "visual": "table",
+   "gap": "Waiting on a decision: the T3 bed"
+  },
+  {
+   "id": "1.0077",
+   "heading": "Waits on the T3 bed (2 of 2)",
+   "section": "Waiting on a decision",
+   "start": 800.2,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": "Waiting on a decision: the T3 bed"
+  },
+  {
+   "id": "1.0078",
+   "heading": "Waits on acoustic emission",
+   "section": "Waiting on a decision",
+   "start": 809.2,
+   "dur": 10.2,
+   "frames": 306,
+   "visual": "table",
+   "gap": "Waiting on a decision: acoustic emission"
+  },
+  {
+   "id": "1.0079",
+   "heading": "Waits on the feed-piston study",
+   "section": "Waiting on a decision",
+   "start": 819.4,
+   "dur": 10.267,
+   "frames": 308,
+   "visual": "table",
+   "gap": "Waiting on a decision: the feed-piston study"
+  },
+  {
+   "id": "1.0080",
+   "heading": "Waits on smaller decisions",
+   "section": "Waiting on a decision",
+   "start": 829.667,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "table",
+   "gap": "Waiting on decisions: glovebox, spare PC, sample flow"
+  },
+  {
+   "id": "1.0081",
+   "heading": "Lines with no order date (1 of 2)",
+   "section": "Waiting on a decision",
+   "start": 843.233,
+   "dur": 13.2,
+   "frames": 396,
+   "visual": "table",
+   "gap": "No order date: not in the order list"
+  },
+  {
+   "id": "1.0082",
+   "heading": "Lines with no order date (2 of 2)",
+   "section": "Waiting on a decision",
+   "start": 856.433,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "table",
+   "gap": "No order date: not in the order list"
+  },
+  {
+   "id": "1.0083",
+   "heading": "",
+   "section": "Made parts",
+   "start": 864.433,
+   "dur": 7.933,
+   "frames": 238,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0084",
+   "heading": "Outside-cut pieces (1 of 3)",
+   "section": "Made parts",
+   "start": 872.367,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0085",
+   "heading": "Outside-cut pieces (2 of 3)",
+   "section": "Made parts",
+   "start": 886.967,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0086",
+   "heading": "Outside-cut pieces (3 of 3)",
+   "section": "Made parts",
+   "start": 895.967,
+   "dur": 8.0,
+   "frames": 240,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0087",
+   "heading": "Stock for the shop's pieces (1 of 2)",
+   "section": "Made parts",
+   "start": 903.967,
+   "dur": 15.6,
+   "frames": 468,
+   "visual": "table",
+   "gap": "Not chosen yet: most stock part numbers; the BOM and the order list name different vendors"
+  },
+  {
+   "id": "1.0088",
+   "heading": "Stock for the shop's pieces (2 of 2)",
+   "section": "Made parts",
+   "start": 919.567,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": "Not chosen yet: most stock part numbers; the BOM and the order list name different vendors"
+  },
+  {
+   "id": "1.0089",
+   "heading": "Gauges for the shop's checks",
+   "section": "Made parts",
+   "start": 930.567,
+   "dur": 11.967,
+   "frames": 359,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0090",
+   "heading": "Shop time: 81 to 165 hours",
+   "section": "Made parts",
+   "start": 942.533,
+   "dur": 13.333,
+   "frames": 400,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0091",
+   "heading": "The build powder isn't on any list",
+   "section": "Made parts",
+   "start": 955.867,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "list",
+   "gap": "Not on any order list: the build powder"
+  },
+  {
+   "id": "1.0092",
+   "heading": "",
+   "section": "Arrivals",
+   "start": 971.2,
+   "dur": 10.133,
+   "frames": 304,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0093",
+   "heading": "What lands when",
+   "section": "Arrivals",
+   "start": 981.333,
+   "dur": 14.0,
+   "frames": 420,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "1.0094",
+   "heading": "Late for S1",
+   "section": "Arrivals",
+   "start": 995.333,
+   "dur": 13.3,
+   "frames": 399,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0095",
+   "heading": "Late after S1, or after the break",
+   "section": "Arrivals",
+   "start": 1008.633,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0096",
+   "heading": "No lead time on the page (1 of 2)",
+   "section": "Arrivals",
+   "start": 1023.967,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "table",
+   "gap": "No date on the page: ask the sellers"
+  },
+  {
+   "id": "1.0097",
+   "heading": "No lead time on the page (2 of 2)",
+   "section": "Arrivals",
+   "start": 1033.967,
+   "dur": 9.0,
+   "frames": 270,
+   "visual": "table",
+   "gap": "No date on the page: ask the sellers"
+  },
+  {
+   "id": "1.0098",
+   "heading": "Holiday closures and cut-offs",
+   "section": "Arrivals",
+   "start": 1042.967,
+   "dur": 17.5,
+   "frames": 525,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0099",
+   "heading": "The critical path: parts and approvals",
+   "section": "Arrivals",
+   "start": 1060.467,
+   "dur": 19.433,
+   "frames": 583,
+   "visual": "table",
+   "gap": "Not yet asked: LSO registration and SOP, the circuit, chilled water, EHS's review"
+  },
+  {
+   "id": "1.0100",
+   "heading": "",
+   "section": "Receiving",
+   "start": 1079.9,
+   "dur": 12.967,
+   "frames": 389,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "1.0101",
+   "heading": "Opening a box",
+   "section": "Receiving",
+   "start": 1092.867,
+   "dur": 15.0,
+   "frames": 450,
+   "visual": "clip",
+   "gap": "No receiving procedure in the repo yet: these steps are this chapter's"
+  },
+  {
+   "id": "1.0102",
+   "heading": "Measure on arrival (1 of 2)",
+   "section": "Receiving",
+   "start": 1107.867,
+   "dur": 13.433,
+   "frames": 403,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0103",
+   "heading": "Measure on arrival (2 of 2)",
+   "section": "Receiving",
+   "start": 1121.3,
+   "dur": 9.333,
+   "frames": 280,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0104",
+   "heading": "The laser (L1)",
+   "section": "Receiving",
+   "start": 1130.633,
+   "dur": 14.8,
+   "frames": 444,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0105",
+   "heading": "The scan head (L3)",
+   "section": "Receiving",
+   "start": 1145.433,
+   "dur": 12.267,
+   "frames": 368,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0106",
+   "heading": "The f-theta lens (L4)",
+   "section": "Receiving",
+   "start": 1157.7,
+   "dur": 13.833,
+   "frames": 415,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0107",
+   "heading": "The scan card (L5b)",
+   "section": "Receiving",
+   "start": 1171.533,
+   "dur": 11.2,
+   "frames": 336,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0108",
+   "heading": "The PC (C1)",
+   "section": "Receiving",
+   "start": 1182.733,
+   "dur": 9.867,
+   "frames": 296,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0109",
+   "heading": "The box (E1)",
+   "section": "Receiving",
+   "start": 1192.6,
+   "dur": 9.3,
+   "frames": 279,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0110",
+   "heading": "The 80/20 lengths (E4)",
+   "section": "Receiving",
+   "start": 1201.9,
+   "dur": 9.3,
+   "frames": 279,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "1.0111",
+   "heading": "Box by box (1 of 8)",
+   "section": "Receiving",
+   "start": 1211.2,
+   "dur": 14.433,
+   "frames": 433,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0112",
+   "heading": "Box by box (2 of 8)",
+   "section": "Receiving",
+   "start": 1225.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0113",
+   "heading": "Box by box (3 of 8)",
+   "section": "Receiving",
+   "start": 1236.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0114",
+   "heading": "Box by box (4 of 8)",
+   "section": "Receiving",
+   "start": 1247.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0115",
+   "heading": "Box by box (5 of 8)",
+   "section": "Receiving",
+   "start": 1258.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0116",
+   "heading": "Box by box (6 of 8)",
+   "section": "Receiving",
+   "start": 1269.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0117",
+   "heading": "Box by box (7 of 8)",
+   "section": "Receiving",
+   "start": 1280.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0118",
+   "heading": "Box by box (8 of 8)",
+   "section": "Receiving",
+   "start": 1291.633,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0119",
+   "heading": "Where it goes, and what waits",
+   "section": "Receiving",
+   "start": 1302.633,
+   "dur": 18.1,
+   "frames": 543,
+   "visual": "list",
+   "gap": "No receiving address or storage plan in the repo yet"
+  },
+  {
+   "id": "1.0120",
+   "heading": "Where the lists disagree",
+   "section": "Wrap-up",
+   "start": 1320.733,
+   "dur": 14.867,
+   "frames": 446,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0121",
+   "heading": "Counted, not listed: FT-1T3 and FT-1V",
+   "section": "Wrap-up",
+   "start": 1335.6,
+   "dur": 22.867,
+   "frames": 686,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "1.0122",
+   "heading": "What this chapter couldn't show",
+   "section": "Wrap-up",
+   "start": 1358.467,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "1.0123",
+   "heading": "Next: making the parts",
+   "section": "Wrap-up",
+   "start": 1373.067,
+   "dur": 16.7,
+   "frames": 501,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

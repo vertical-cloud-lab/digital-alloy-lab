@@ -1,0 +1,4736 @@
+{
+ "chapter": 4,
+ "title": "Wiring and gas",
+ "beats": [
+  {
+   "id": "4.0001",
+   "section": "",
+   "heading": "4 · Wiring and gas",
+   "say": "Chapter 4 is wiring and gas. It follows every cable and every gas line on FT-1 in the order they go in: the cabinet at S1, the safety chain at S2, heaters, the I/O node and the gas at FT-0, then the changes for FT-1.",
+   "visual": {
+    "type": "title",
+    "text": "4 · Wiring and gas",
+    "sub": "The cabinet, every cable, the interlocks, the sensors, the gas panel, the lines and the purge path, in the order they are fitted"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0002",
+   "section": "Before starting",
+   "heading": "Where this stands",
+   "say": "First, where this stands. None of this has been bought, wired or powered. No electrician, laser safety officer or EHS reviewer has looked at it yet. So every check here is a plan, and the gaps are shown in red.",
+   "visual": {
+    "type": "list",
+    "title": "What exists today",
+    "rows": [
+     {
+      "text": "Pin map, interlock ladder, power budget",
+      "value": "control/",
+      "tag": "source"
+     },
+     {
+      "text": "Cabinet model: rails, ducts, 11 glands",
+      "value": "cad/ft_electrical.py",
+      "tag": "model"
+     },
+     {
+      "text": "Cable routes, lengths, bend radii",
+      "value": "cad/out/electrical.md",
+      "tag": "model"
+     },
+     {
+      "text": "Gas P&ID, flow and purge models",
+      "value": "gas-vacuum/, out/",
+      "tag": "model"
+     },
+     {
+      "text": "Wire, ferrules, plugs, glands, sealant",
+      "value": "PR 473 full BOM",
+      "tag": "source"
+     },
+     {
+      "text": "Wired, powered or reviewed",
+      "value": "nothing yet",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Hardware wired",
+     "v": "none yet",
+     "tag": "gap"
+    },
+    {
+     "k": "Electrician review",
+     "v": "not yet",
+     "tag": "gap"
+    },
+    {
+     "k": "LSO review",
+     "v": "not yet",
+     "tag": "gap"
+    },
+    {
+     "k": "EHS review",
+     "v": "not yet",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not reviewed yet: electrician, laser safety officer, EHS",
+   "min_s": 7
+  },
+  {
+   "id": "4.0003",
+   "section": "Before starting",
+   "heading": "The order of work",
+   "say": "The work follows the build states. The cabinet and the scan head's cables go in at S1. The interlock station and the safety relay come at S2. FT-0 adds the heaters, the I/O node and the gas. FT-1 swaps the heater supply, adds a second cylinder and a bigger flowmeter, and plumbs the T3 bed.",
+   "visual": {
+    "type": "list",
+    "title": "Chapter 4, in order",
+    "rows": [
+     {
+      "text": "Cabinet: stand, glands, rails, breakers, supplies",
+      "value": "S1"
+     },
+     {
+      "text": "Earth, mains, and the scan head's cables",
+      "value": "S1"
+     },
+     {
+      "text": "Interlock station, switches, safety relay",
+      "value": "S2"
+     },
+     {
+      "text": "K3 stop relay, K4 gas relay, laser signals",
+      "value": "S2"
+     },
+     {
+      "text": "Heater circuit, limit, thermocouples, Pi node",
+      "value": "FT-0"
+     },
+     {
+      "text": "Gas: cylinder, panel, feed, exhaust, O2, purge",
+      "value": "FT-0"
+     },
+     {
+      "text": "Heater supply swap, two cylinders, flowmeter",
+      "value": "FT-1"
+     },
+     {
+      "text": "T3 lines, motion and powder wiring, sensors",
+      "value": "FT-1"
+     },
+     {
+      "text": "Cable audit, power budget, checks before power",
+      "value": "all"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "4.0004",
+   "section": "Before starting",
+   "heading": "Tools for this chapter",
+   "say": "These are the tools. Most are a panel builder's usual kit. The crowfoot wrench, the leak detector and the oxygen calibration gas are named in the repo; the rest are this chapter's pick.",
+   "visual": {
+    "type": "list",
+    "title": "Tools",
+    "rows": [
+     {
+      "text": "Wire stripper, ferrule crimper, terminal screwdrivers",
+      "value": "",
+      "tag": "estimate"
+     },
+     {
+      "text": "Multimeter and 4-wire milliohm meter",
+      "value": "",
+      "tag": "estimate"
+     },
+     {
+      "text": "Insulation tester",
+      "value": "500 V DC",
+      "tag": "estimate"
+     },
+     {
+      "text": "Soldering iron, heat gun (D-sub plugs, heat-shrink)",
+      "value": "",
+      "tag": "estimate"
+     },
+     {
+      "text": "Knockout punches",
+      "value": "M16, M20, M25",
+      "tag": "estimate"
+     },
+     {
+      "text": "Tube cutter, deburrer, tube benders",
+      "value": "1/4 to 3/4 in.",
+      "tag": "estimate"
+     },
+     {
+      "text": "Crowfoot on a ratchet",
+      "value": "7/8 in., 3/8 in. drive",
+      "tag": "source"
+     },
+     {
+      "text": "Leak detector, O2 calibration gas",
+      "value": "FT-0 hold point",
+      "tag": "source"
+     },
+     {
+      "text": "Gap inspection gauge for tube fittings",
+      "value": "",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Named in the repo",
+     "v": "crowfoot, leak detector, cal gas"
+    }
+   ],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "4.0005",
+   "section": "S1 · the cabinet",
+   "heading": "S1 · the cabinet",
+   "say": "S1. The control cabinet goes on its own stand at the bench's right end, over the PC.",
+   "visual": {
+    "type": "title",
+    "text": "S1 · the cabinet",
+    "sub": "Stand, glands, back panel, breakers, supplies, earth, mains, and the scan head's cables"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0006",
+   "section": "S1 · the cabinet",
+   "heading": "The cabinet's stand",
+   "say": "The cabinet hangs on two 30 millimeter extrusion uprights joined by two tie bars and four corner brackets. Its four keyhole feet drop onto M6 button heads with fender washers, in T-nuts on the uprights' front slots.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 115.4,
+    "t1": 147.4,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Uprights",
+     "v": "2 × 1039.5 mm, 30 series",
+     "tag": "source"
+    },
+    {
+     "k": "Tie bars",
+     "v": "2 × 427 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Brackets",
+     "v": "4 inside corner brackets",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "12 × M6×12 BHCS, 12 T-nuts",
+     "tag": "source"
+    },
+    {
+     "k": "Feet",
+     "v": "4 × M6 + 6×18 mm fender washer",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not drawn: the stand's joining hardware (brackets are an estimate)",
+   "min_s": 0
+  },
+  {
+   "id": "4.0007",
+   "section": "S1 · the cabinet",
+   "heading": "Eleven gland holes in the bottom",
+   "say": "Eleven cable glands go through the cabinet's bottom, punched in the lab. Five are M16, five are M20, and one M25 takes the heater harness. Nine sit in three rows behind the PC; the two thermocouple glands sit at the front.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/glands.png"
+   },
+   "facts": [
+    {
+     "k": "M16 × 5",
+     "v": "16.5 mm holes: fan, interlock, stack, 2 × TC",
+     "tag": "source"
+    },
+    {
+     "k": "M20 × 5",
+     "v": "20.5 mm holes: block, eth, mains, ±15 V, station",
+     "tag": "source"
+    },
+    {
+     "k": "M25 × 1",
+     "v": "25.5 mm hole: heater harness",
+     "tag": "source"
+    },
+    {
+     "k": "Glands",
+     "v": "polyamide, IP68, locknut inside",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "deburred; the seal grips the jacket"
+    }
+   ],
+   "gap": "Part numbers not read yet: the gland and locknut articles",
+   "min_s": 8
+  },
+  {
+   "id": "4.0008",
+   "section": "S1 · the cabinet",
+   "heading": "Drill and tap the back panel",
+   "say": "The back panel is a steel pan, drilled and tapped in the lab: twenty-two M6 taps for the DIN rail screws and sixteen M4 taps for the wiring duct. Later, the FT-1 heater supply hangs from four more M4 screws put in from behind.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/panel.jpg"
+   },
+   "facts": [
+    {
+     "k": "Panel",
+     "v": "1/8 in. steel pan",
+     "tag": "source"
+    },
+    {
+     "k": "M6 taps",
+     "v": "22, drill 5.0 mm",
+     "tag": "source"
+    },
+    {
+     "k": "M4 taps (duct)",
+     "v": "16",
+     "tag": "estimate"
+    },
+    {
+     "k": "M4 clearance (FT-1)",
+     "v": "4, heater supply's side",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "drill, M6 and M4 taps"
+    }
+   ],
+   "gap": "No hole table for the back panel: positions come from the model",
+   "min_s": 6
+  },
+  {
+   "id": "4.0009",
+   "section": "S1 · the cabinet",
+   "heading": "Four DIN rails, A to D",
+   "say": "Four DIN rails go on next. Rail A is the deep rail, because the 24 volt control supply weighs a kilogram. Rails B and C are 480 millimeters long and rail D is 212. Each screw gets a flat washer across the rail's slot.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/cabinet-map.png"
+   },
+   "facts": [
+    {
+     "k": "Rail A",
+     "v": "480 mm, 35 × 15 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Rails B, C",
+     "v": "480 mm, 35 × 7.5 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Rail D",
+     "v": "212 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Screws",
+     "v": "22 × M6×12 pan + DIN 125 washer",
+     "tag": "source"
+    },
+    {
+     "k": "Spacing",
+     "v": "C every 50 mm, others 100 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Check",
+     "v": "rail A is 1.5 mm thick (#408)",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 6
+  },
+  {
+   "id": "4.0010",
+   "section": "S1 · the cabinet",
+   "heading": "Wiring duct and covers",
+   "say": "Slotted wiring duct runs along the top, between rails A and B, between B and C, and down the right side for the field cables. Sixteen M4 pan heads with washers hold it down.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/electrical/cabinet-exploded.png",
+    "caption": "cad/ft_electrical.py, exploded"
+   },
+   "facts": [
+    {
+     "k": "Duct",
+     "v": "1 × 2 in. slotted, light gray",
+     "tag": "source"
+    },
+    {
+     "k": "Runs",
+     "v": "top, A-B, B-C, right side",
+     "tag": "model"
+    },
+    {
+     "k": "Screws",
+     "v": "16 × M4×8 pan + washer",
+     "tag": "estimate"
+    },
+    {
+     "k": "Covers",
+     "v": "1 in. duct cover",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0011",
+   "section": "S1 · the cabinet",
+   "heading": "Rail A: breakers and supplies",
+   "say": "Rail A carries the breakers and the supplies. A 20 amp two pole main breaker feeds three branches: 6 amps for the plus and minus 15 volt pair, 6 amps for 24 volt control, and 10 amps for the heater supply. Then come the 24 volt control supply, the two 15 volt supplies, and the Pi's 5 volt supply.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 168.5,
+    "t1": 224.9,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Q1 main",
+     "v": "2-pole 20 A, C curve",
+     "tag": "source"
+    },
+    {
+     "k": "Q2",
+     "v": "6 A: ±15 V pair",
+     "tag": "source"
+    },
+    {
+     "k": "Q3",
+     "v": "6 A: 24 V control",
+     "tag": "source"
+    },
+    {
+     "k": "Q4",
+     "v": "10 A: heater supply",
+     "tag": "source"
+    },
+    {
+     "k": "Supplies",
+     "v": "24 V 10 A; 2 × 15 V 9.5 A; 5 V 6.5 A",
+     "tag": "source"
+    },
+    {
+     "k": "Pi supply's breaker",
+     "v": "not named in the model",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0012",
+   "section": "S1 · the cabinet",
+   "heading": "Rail B: the logic rail",
+   "say": "Rail B is the logic rail: the safety relay, the relay modules K3 and K4, eight output relays with their eight logic modules, the sixteen channel opto input board, the Pi node, and the USB serial adapter for the temperature controllers.",
+   "visual": {
+    "type": "list",
+    "title": "Rail B, left to right",
+    "rows": [
+     {
+      "text": "Safety relay",
+      "value": "2 safety outputs, 24 V",
+      "tag": "source"
+     },
+     {
+      "text": "K3, K4 relay modules",
+      "value": "24 V coil, 1 changeover each",
+      "tag": "source"
+     },
+     {
+      "text": "Output relays",
+      "value": "8",
+      "tag": "source"
+     },
+     {
+      "text": "Logic modules, 3.3 V to 24 V",
+      "value": "8",
+      "tag": "source"
+     },
+     {
+      "text": "Opto input board",
+      "value": "16 channels",
+      "tag": "source"
+     },
+     {
+      "text": "Pi node on a DIN plate",
+      "value": "Pi 5 + 2 boards",
+      "tag": "source"
+     },
+     {
+      "text": "USB to serial adapter",
+      "value": "the controllers' bus",
+      "tag": "source"
+     },
+     {
+      "text": "End plates",
+      "value": "2 + 2",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Safety relay",
+     "v": "Omron G9SE-201"
+    },
+    {
+     "k": "Relays",
+     "v": "PLC-RSC-24DC/21",
+     "tag": "source"
+    },
+    {
+     "k": "Logic modules",
+     "v": "MOS 5VTTL/24VDC",
+     "tag": "source"
+    },
+    {
+     "k": "Opto board",
+     "v": "24DIA16_R, on a UM 72 carrier",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "4.0013",
+   "section": "S1 · the cabinet",
+   "heading": "Rails C and D: heater switching, terminals",
+   "say": "Rail C switches the heaters: the two safety contactors, the two solid state relays on their heat sinks, and forty-eight field terminals where every cable from the machine lands. Rail D holds the mains terminals with four earth blocks, sixteen DC distribution blocks joined by cut jumpers, and the 12 volt converter for the hopper vibrator.",
+   "visual": {
+    "type": "list",
+    "title": "Rails C and D",
+    "rows": [
+     {
+      "text": "K1, K2 safety contactors",
+      "value": "12 A, 24 V coil",
+      "tag": "source"
+     },
+     {
+      "text": "Solid state relays, zones 1 and 2",
+      "value": "20 A out, on heat sinks",
+      "tag": "source"
+     },
+     {
+      "text": "Field terminals",
+      "value": "48",
+      "tag": "source"
+     },
+     {
+      "text": "Mains terminals, L and N",
+      "value": "8",
+      "tag": "source"
+     },
+     {
+      "text": "Protective earth blocks",
+      "value": "4, green-yellow",
+      "tag": "source"
+     },
+     {
+      "text": "DC distribution blocks",
+      "value": "16, in 5 commoned groups",
+      "tag": "source"
+     },
+     {
+      "text": "12 V converter (vibrator)",
+      "value": "12 V 2.5 A",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Blocks to number",
+     "v": "76, one tag set",
+     "tag": "source"
+    },
+    {
+     "k": "Jumpers",
+     "v": "5 × 24-pole, cut",
+     "tag": "source"
+    },
+    {
+     "k": "End covers",
+     "v": "3",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "4.0014",
+   "section": "S1 · the cabinet",
+   "heading": "Cabinet wire, by circuit",
+   "say": "Inside, the wire size follows the circuit. Mains and earth are 14 gauge. The heater circuit is 12 gauge, because it carries up to 16.7 amps on the T3 bed. 24 volt control is 18 gauge, and the Pi's logic is 22 gauge. That's about 150 wires, each end in a ferrule and marked.",
+   "visual": {
+    "type": "table",
+    "title": "Wire inside the cabinet (PR 473)",
+    "cols": [
+     "Circuit",
+     "Wire",
+     "About"
+    ],
+    "rows": [
+     [
+      "Line",
+      "14 AWG black",
+      "15 wires × 0.4 m"
+     ],
+     [
+      "Neutral",
+      "14 AWG white",
+      "12 wires × 0.4 m"
+     ],
+     [
+      "Protective earth",
+      "14 AWG green/yellow",
+      "10 wires × 0.4 m"
+     ],
+     [
+      "Heater +24 V",
+      "12 AWG red",
+      "8 wires × 0.35 m"
+     ],
+     [
+      "Heater 0 V",
+      "12 AWG black",
+      "8 wires × 0.35 m"
+     ],
+     [
+      "+24 V control",
+      "18 AWG blue",
+      "60 wires"
+     ],
+     [
+      "0 V and returns",
+      "18 AWG white/blue",
+      "40 wires × 0.5 m"
+     ],
+     [
+      "Pi logic",
+      "22 AWG, colors",
+      "30 wires × 0.3 m"
+     ]
+    ],
+    "tags": [
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Wire",
+     "v": "UL 1015 / MTW, 600 V, 105 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Ferrules",
+     "v": "200 × 18, 80 × 14, 16 × 12, 40 × 22 AWG",
+     "tag": "estimate"
+    },
+    {
+     "k": "Markers",
+     "v": "about 300 wire ends",
+     "tag": "estimate"
+    },
+    {
+     "k": "Terminal torque",
+     "v": "each maker's value",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not written yet: the cabinet's point-to-point wire list",
+   "min_s": 10
+  },
+  {
+   "id": "4.0015",
+   "section": "S1 · the cabinet",
+   "heading": "Protective earth first",
+   "say": "Protective earth goes in before anything else. Green and yellow wires run from the earth blocks to the cord, the back panel, the door, the cabinet body, the rails, all five supplies and the stand, on ring lugs at the studs. Check each bond with a four wire milliohm meter.",
+   "visual": {
+    "type": "list",
+    "title": "Earth bonds",
+    "rows": [
+     {
+      "text": "Cord's earth to the PE blocks",
+      "value": ""
+     },
+     {
+      "text": "Back panel stud",
+      "value": "ring lug",
+      "tag": "estimate"
+     },
+     {
+      "text": "Door stud",
+      "value": "ring lug",
+      "tag": "estimate"
+     },
+     {
+      "text": "Cabinet body stud",
+      "value": "ring lug",
+      "tag": "estimate"
+     },
+     {
+      "text": "Each DIN rail",
+      "value": ""
+     },
+     {
+      "text": "Five AC supplies' earth terminals",
+      "value": "5",
+      "tag": "source"
+     },
+     {
+      "text": "The cabinet stand",
+      "value": "ring lug",
+      "tag": "estimate"
+     },
+     {
+      "text": "Machine frame and box to building ground",
+      "value": "chapter 5"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Wire",
+     "v": "14 AWG green/yellow, ~10 × 0.4 m",
+     "tag": "estimate"
+    },
+    {
+     "k": "Lugs",
+     "v": "6 ring, #10 (M5)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "4-wire milliohm meter"
+    },
+    {
+     "k": "Pass if",
+     "v": "≤ 0.1 Ω each bond",
+     "tag": "estimate"
+    },
+    {
+     "k": "From",
+     "v": "the lab's bonding check (electrical.md §8)",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "4.0016",
+   "section": "S1 · the cabinet",
+   "heading": "Mains cord and the main breaker",
+   "say": "The mains cord is about a meter of 14 gauge oil resistant cord, through an M20 gland, with a 15 amp plug. Line and neutral land on the mains terminals, then the main breaker. The emergency stop does not cut mains; it opens the laser's loops and the heater contactor.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 408.1,
+    "t1": 433.7,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Cord",
+     "v": "SJOOW 14/3, 0.99 m needed",
+     "tag": "source"
+    },
+    {
+     "k": "Plug",
+     "v": "NEMA 5-15P, 15 A 125 V",
+     "tag": "source"
+    },
+    {
+     "k": "Gland",
+     "v": "M20",
+     "tag": "source"
+    },
+    {
+     "k": "Main breaker",
+     "v": "Q1, 2-pole 20 A",
+     "tag": "source"
+    },
+    {
+     "k": "Ask the electrician",
+     "v": "Q1's 20 A against 14 AWG wire",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Open: a 15 A outlet or a 20 A circuit (chapter 5)",
+   "min_s": 0
+  },
+  {
+   "id": "4.0017",
+   "section": "S1 · the cabinet",
+   "heading": "Before mains power: continuity, polarity, insulation",
+   "say": "Before mains goes on, ring the cord end to end: line, neutral and earth each reach their own terminal, and line and neutral aren't swapped at any supply. Then test insulation from line and neutral to earth, with the supplies unplugged. Powering up is chapter 6.",
+   "visual": {
+    "type": "list",
+    "title": "Mains checks",
+    "rows": [
+     {
+      "text": "Breakers off; supplies' inputs unplugged",
+      "value": ""
+     },
+     {
+      "text": "Plug pins to L, N, PE terminals",
+      "value": "continuity",
+      "tag": "estimate"
+     },
+     {
+      "text": "L and N at each of 5 supplies",
+      "value": "not swapped",
+      "tag": "estimate"
+     },
+     {
+      "text": "Insulation, L + N to PE",
+      "value": "≥ 1 MΩ at 500 V DC",
+      "tag": "estimate"
+     },
+     {
+      "text": "Earth bonds",
+      "value": "≤ 0.1 Ω",
+      "tag": "estimate"
+     },
+     {
+      "text": "First power, nothing downstream",
+      "value": "chapter 6"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "multimeter, insulation tester"
+    },
+    {
+     "k": "Who",
+     "v": "an electrician"
+    },
+    {
+     "k": "Pass values",
+     "v": "common practice, not from a file",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "4.0018",
+   "section": "S1 · the cabinet",
+   "heading": "Plus and minus 15 volts for the scan head",
+   "say": "The scan head runs on plus and minus 15 volts from two 15 volt supplies in series, the center tap as zero. The cable is three 16 gauge cores with a foil shield, 2.2 meters. At 6 amps it drops 0.31 volts each way, so set each supply to about 15.3 volts.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/electrical/pm15.png",
+    "caption": "the ±15 V cable, cabinet to the head's POWER IN"
+   },
+   "facts": [
+    {
+     "k": "Supplies",
+     "v": "2 × HDR-150-15, 13.5-18 V adj.",
+     "tag": "source"
+    },
+    {
+     "k": "Cable",
+     "v": "3 × 16 AWG + foil, 2.16 m",
+     "tag": "source"
+    },
+    {
+     "k": "Drop at 6 A",
+     "v": "0.31 V each way",
+     "tag": "model"
+    },
+    {
+     "k": "Setting",
+     "v": "15.3 V each",
+     "tag": "model"
+    },
+    {
+     "k": "Head's limit",
+     "v": "±(15 + 1.5) V, 6 A a rail",
+     "tag": "source"
+    },
+    {
+     "k": "Breaker",
+     "v": "Q2, 6 A",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0019",
+   "section": "S1 · the cabinet",
+   "heading": "The head's 9-pin power plug",
+   "say": "Solder the head's 9-pin power plug: three pins each for minus 15, zero, and plus 15. Before it goes near the head, read every pin with a meter on the live cable. The first time, power the head from a bench supply limited to half an amp.",
+   "visual": {
+    "type": "table",
+    "title": "POWER IN, 9-pin (control README §5)",
+    "cols": [
+     "Pins",
+     "Rail"
+    ],
+    "rows": [
+     [
+      "1, 2, 6",
+      "−15 V"
+     ],
+     [
+      "3, 7, 8",
+      "0 V (GND)"
+     ],
+     [
+      "4, 5, 9",
+      "+15 V"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Hood",
+     "v": "metal, jackscrews",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "each pin read live, head unplugged"
+    },
+    {
+     "k": "First power",
+     "v": "bench supply, 0.5 A limit",
+     "tag": "source"
+    },
+    {
+     "k": "Shield",
+     "v": "to the hood at one end",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "min_s": 6
+  },
+  {
+   "id": "4.0020",
+   "section": "S1 · the cabinet",
+   "heading": "The scan head's digital cable",
+   "say": "The scan head's digital cable runs from the scan card in the PC to the head. It's six shielded twisted pairs, 2.45 meters, with 25-pin plugs and metal hoods at both ends, bent no tighter than 64 millimeters.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/electrical/cables.png",
+    "caption": "cable routes, cad/out/electrical.md"
+   },
+   "facts": [
+    {
+     "k": "Cable",
+     "v": "6 pairs, 24 AWG, foil + braid",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "2048 route, 2450 needed, 3000 stock (mm)",
+     "tag": "model"
+    },
+    {
+     "k": "Bend",
+     "v": "64 mm drawn; maker's rule 51 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Plugs",
+     "v": "2 × 25-pin, metal hoods",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "pin to pin, no shorts, shield to shell"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0021",
+   "section": "S1 · the cabinet",
+   "heading": "The laser control cable",
+   "say": "The laser control cable joins the scan card's 9-pin laser port to the laser's 25-pin control socket: four shielded pairs, about one and a half meters. Its pin map waits for the laser's manual, so it's soldered after the laser arrives.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/electrical/cables.png",
+    "caption": "cable routes, cad/out/electrical.md"
+   },
+   "facts": [
+    {
+     "k": "Cable",
+     "v": "4 pairs, 24 AWG, shielded",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "1120 route, 1476 needed (mm)",
+     "tag": "model"
+    },
+    {
+     "k": "Plugs",
+     "v": "9-pin, slim hood 30.8 mm; 25-pin",
+     "tag": "source"
+    },
+    {
+     "k": "Pin map",
+     "v": "after the laser's manual",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open on arrival: the 2015 laser's connectors and pins",
+   "min_s": 0
+  },
+  {
+   "id": "4.0022",
+   "section": "S1 · the cabinet",
+   "heading": "PC, scan card and Ethernet",
+   "say": "The scan card goes in the PC's full height slot. The PC's own mains cord, and a 2 meter shielded Ethernet cable to the Pi node, finish the PC side.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/electrical/pc.png",
+    "caption": "the PC under the cabinet"
+   },
+   "facts": [
+    {
+     "k": "Scan card",
+     "v": "RTC4 PCIe, slot 3",
+     "tag": "source"
+    },
+    {
+     "k": "PC cord",
+     "v": "0.71 m needed, 1.8 m stock",
+     "tag": "source"
+    },
+    {
+     "k": "Ethernet",
+     "v": "Cat 6 S/FTP, 2 m (0.55 m needed)",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "the card's 64-bit driver loads",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0023",
+   "section": "S1 · the cabinet",
+   "heading": "The head's hoses",
+   "say": "Three 6 millimeter hoses also run to the head: cooling water in and out, and purge air for its mirrors. Where the water and air come from is chapter 5.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 433.7,
+    "t1": 460.6,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Hoses",
+     "v": "3 × Ø6 PU, ~1.9 m each",
+     "tag": "source"
+    },
+    {
+     "k": "Water",
+     "v": "5 L/min, < 4 bar",
+     "tag": "source"
+    },
+    {
+     "k": "Mirror air",
+     "v": "20 L/min",
+     "tag": "source"
+    },
+    {
+     "k": "Supply side",
+     "v": "chapter 5"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0024",
+   "section": "S1 · the cabinet",
+   "heading": "S1 check: every cable rung out",
+   "say": "Before S1 closes, ring out every cable: each conductor end to end, none touching another or the shield. Every shield is earthed at one end only, and signal cables run in their own duct, apart from mains and heater wires.",
+   "visual": {
+    "type": "list",
+    "title": "S1 cable checks",
+    "rows": [
+     {
+      "text": "Each conductor, end to end",
+      "value": "continuity",
+      "tag": "estimate"
+     },
+     {
+      "text": "No conductor to any other, or to the shield",
+      "value": "open",
+      "tag": "estimate"
+     },
+     {
+      "text": "Shield earthed at one end, one star point",
+      "value": "",
+      "tag": "estimate"
+     },
+     {
+      "text": "Signal duct apart from mains and heater duct",
+      "value": "",
+      "tag": "estimate"
+     },
+     {
+      "text": "Bends no tighter than the maker's rule",
+      "value": "cad/out/electrical.md",
+      "tag": "model"
+     },
+     {
+      "text": "Plugs locked by their jackscrews",
+      "value": ""
+     },
+     {
+      "text": "±15 V plug read live before it meets the head",
+      "value": "",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "multimeter"
+    },
+    {
+     "k": "Time",
+     "v": "about 2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Practice from",
+     "v": "desktop-lpbf/electrical.md §7",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "4.0025",
+   "section": "S2 · the safety chain",
+   "heading": "S2 · the safety chain",
+   "say": "S2 closes the box around the beam, so the safety chain goes in now.",
+   "visual": {
+    "type": "title",
+    "text": "S2 · the safety chain",
+    "sub": "Interlock station, lid and beam-tube switches, temperature switches, the safety relay, K3 and K4"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0026",
+   "section": "S2 · the safety chain",
+   "heading": "Two channels, one safety relay",
+   "say": "The safety chain has two channels. Each runs through a contact on the emergency stop, the lid switch, the beam tube switch, the key switch and two temperature switches, all in series. If either channel opens, the safety relay opens both of the laser's interlock loops.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/safety-chain.png"
+   },
+   "facts": [
+    {
+     "k": "Inputs",
+     "v": "T11-T12, T21-T22",
+     "tag": "source"
+    },
+    {
+     "k": "Outputs",
+     "v": "13-14, 23-24: 30 V DC 5 A",
+     "tag": "source"
+    },
+    {
+     "k": "Drop-out",
+     "v": "within 15 ms",
+     "tag": "source"
+    },
+    {
+     "k": "Laser off",
+     "v": "diode power off within 500 ms",
+     "tag": "source"
+    },
+    {
+     "k": "Mismatch",
+     "v": "latches until reset"
+    }
+   ],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "4.0027",
+   "section": "S2 · the safety chain",
+   "heading": "The interlock station",
+   "say": "The interlock station is a three-hole control box on the bench: a 40 millimeter mushroom emergency stop with three closed contacts, a key switch, a blue reset button, and the red emission lamp.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 195.1,
+    "t1": 219.9,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Box",
+     "v": "3 holes, 22 mm, IP66",
+     "tag": "source"
+    },
+    {
+     "k": "E-stop",
+     "v": "40 mm, 3 NC, push-lock, turn-reset",
+     "tag": "source"
+    },
+    {
+     "k": "Key switch",
+     "v": "2 positions, 1 NO + 1 NC",
+     "tag": "source"
+    },
+    {
+     "k": "Reset",
+     "v": "blue, 1 NO, momentary",
+     "tag": "source"
+    },
+    {
+     "k": "Lamp",
+     "v": "red LED, 24 V: EMISSION",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0028",
+   "section": "S2 · the safety chain",
+   "heading": "Station: three things to settle",
+   "say": "Three things on the station are open. The key switch as listed has one normally open and one normally closed contact, but the pin map wants three normally open. The white laser start button is in the pin map but not in the parts list. And nothing fixes the station to the bench yet.",
+   "visual": {
+    "type": "list",
+    "title": "Open on the station",
+    "rows": [
+     {
+      "text": "Key switch contacts: pin map wants 3 normally open",
+      "value": "listed: 1 NO + 1 NC",
+      "tag": "gap"
+     },
+     {
+      "text": "Two to the chain, one to the laser's remote key",
+      "value": "pins 8-9",
+      "tag": "source"
+     },
+     {
+      "text": "LASER START button, white (pin map S-14)",
+      "value": "not in the parts list",
+      "tag": "gap"
+     },
+     {
+      "text": "Station fixed to the bench",
+      "value": "4 × M4, not in the BOM",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Open: key switch contacts, the START button, the station's mounting",
+   "min_s": 6
+  },
+  {
+   "id": "4.0029",
+   "section": "S2 · the safety chain",
+   "heading": "Station cable: twelve cores",
+   "say": "The station cable is twelve half square millimeter cores, oil resistant, 1.7 meters, through M20 glands at both ends. It carries the stop and key contacts, the stop's third contact to K1, the reset button and the lamp.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/station.jpg",
+    "caption": "the interlock station and its cable (cad/ft_electrical.py)"
+   },
+   "facts": [
+    {
+     "k": "Cable",
+     "v": "12 × 0.5 mm², oil-resistant",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "1307 route, 1672 needed (mm)",
+     "tag": "model"
+    },
+    {
+     "k": "Glands",
+     "v": "M20 in the station's knockout; M20 at the cabinet",
+     "tag": "source"
+    },
+    {
+     "k": "Core map",
+     "v": "not written",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not written yet: the station cable's core-by-core map",
+   "min_s": 0
+  },
+  {
+   "id": "4.0030",
+   "section": "S2 · the safety chain",
+   "heading": "Stack light on the post",
+   "say": "The three tier stack light, red, amber and green, sits on a small aluminum plate on a frame post. Its five core cable carries the three lamps, a buzzer and zero volts. Amber and red follow the laser's own outputs; green is the Pi's safe to open lamp.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 220.8,
+    "t1": 233.2,
+    "speed": 1.5,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Light",
+     "v": "3 tiers, 24 V DC",
+     "tag": "source"
+    },
+    {
+     "k": "Cable",
+     "v": "5 × 0.5 mm², 1399 mm needed",
+     "tag": "model"
+    },
+    {
+     "k": "Plate",
+     "v": "3 mm 6061, 85 × 50 mm, no DXF yet",
+     "tag": "gap"
+    },
+    {
+     "k": "Screw into the post",
+     "v": "M6 drawn; core takes M8: check",
+     "tag": "gap"
+    },
+    {
+     "k": "Studs' nuts",
+     "v": "not in the BOM",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No drawing yet: the stack-light plate",
+   "min_s": 0
+  },
+  {
+   "id": "4.0031",
+   "section": "S2 · the safety chain",
+   "heading": "Lid and beam-tube switches",
+   "say": "The lid switch is a safety door switch with two closed contacts and one open, on the box's front wall, its key actuator on the lid. One closed contact goes in each channel; the open one tells the Pi the lid is shut. A second switch of the same family watches the beam tube.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 186.6,
+    "t1": 195.1,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Lid switch",
+     "v": "D4NS-2CF: 2 NC + 1 NO",
+     "tag": "source"
+    },
+    {
+     "k": "Actuator",
+     "v": "D4DS-K key, from the top",
+     "tag": "source"
+    },
+    {
+     "k": "To the Pi",
+     "v": "LID_CLOSED, pin 3",
+     "tag": "source"
+    },
+    {
+     "k": "Beam tube",
+     "v": "D4NS class, 2 NC",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "key out or tube off: both NC open"
+    },
+    {
+     "k": "Cost",
+     "v": "$79-97 the pair",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0032",
+   "section": "S2 · the safety chain",
+   "heading": "Four 75 °C temperature switches",
+   "say": "Four bimetal switches open at 75 degrees Celsius: two on the beam tube and two on the window ring, one of each in each channel. A hot tube or window opens the chain even if software misses it. How they mount, and how each is proven before fitting, isn't written yet.",
+   "visual": {
+    "type": "list",
+    "title": "Temperature switches",
+    "rows": [
+     {
+      "text": "Beam tube",
+      "value": "2, one per channel",
+      "tag": "source"
+     },
+     {
+      "text": "Window ring",
+      "value": "2, one per channel",
+      "tag": "source"
+     },
+     {
+      "text": "Open at",
+      "value": "75 °C, normally closed",
+      "tag": "source"
+     },
+     {
+      "text": "Software warns, window",
+      "value": "55 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Software stops, window",
+      "value": "65 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Software stops, tube (stray beam)",
+      "value": "> 60 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Mounting on tube and ring",
+      "value": "not designed",
+      "tag": "gap"
+     },
+     {
+      "text": "Bench proof before fitting",
+      "value": "not written",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "4 × 67L075",
+     "tag": "source"
+    },
+    {
+     "k": "Cost",
+     "v": "$32 for four",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not designed: the switches' mounting; no bench test written",
+   "min_s": 8
+  },
+  {
+   "id": "4.0033",
+   "section": "S2 · the safety chain",
+   "heading": "Thermocouples on the window and tube",
+   "say": "Two patch thermocouples go on the same spots. Green in-line sockets join them to type K extension cables, 1.3 meters each, down to the cabinet's two front glands. To check polarity, warm the patch: the reading must rise.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 241.1,
+    "t1": 246.5,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Window ring",
+     "v": "thermocouple board ch0",
+     "tag": "source"
+    },
+    {
+     "k": "Beam tube",
+     "v": "ch1",
+     "tag": "source"
+    },
+    {
+     "k": "Extensions",
+     "v": "1285 and 1258 mm, from one 10 m reel",
+     "tag": "model"
+    },
+    {
+     "k": "Glands",
+     "v": "2 × M16, cabinet front",
+     "tag": "source"
+    },
+    {
+     "k": "Open thermocouple",
+     "v": "reads −9999",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "warm the patch: reading rises"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0034",
+   "section": "S2 · the safety chain",
+   "heading": "Safety relay terminals",
+   "say": "Here is the safety relay's wiring. Channel one goes to T11 and T12, channel two to T21 and T22, and the reset button to T31 and T32. Output 13 to 14 closes the laser's first interlock loop, and 23 to 24 the second. Its status output tells the Pi, and holds K3.",
+   "visual": {
+    "type": "table",
+    "title": "Omron G9SE-201",
+    "cols": [
+     "Terminal",
+     "Wired to"
+    ],
+    "rows": [
+     [
+      "24 V supply",
+      "24 V control, 3 W"
+     ],
+     [
+      "T11-T12",
+      "channel 1: stop, lid, tube, key, 2 temp. switches"
+     ],
+     [
+      "T21-T22",
+      "channel 2: the second contact of each"
+     ],
+     [
+      "T31-T32",
+      "blue reset, held ≥ 250 ms"
+     ],
+     [
+      "13-14",
+      "laser interlock loop 1, pins 1-4"
+     ],
+     [
+      "23-24",
+      "laser interlock loop 2, pins 2-3"
+     ],
+     [
+      "X1",
+      "Pi SAFETY_OK pin 14, and K3's coil"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Status X1",
+     "v": "PNP 100 mA, not a safety output",
+     "tag": "source"
+    },
+    {
+     "k": "Laser pins",
+     "v": "from the pin map",
+     "tag": "source"
+    }
+   ],
+   "gap": "Open on arrival: the laser's interlock pins (2015 unit)",
+   "min_s": 8
+  },
+  {
+   "id": "4.0035",
+   "section": "S2 · the safety chain",
+   "heading": "Interlock cable to the laser",
+   "say": "The interlock cable carries the two safety outputs to the laser's interlock plug: four cores and a shield, 1.5 meters, through an M16 gland.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 272.9,
+    "t1": 275.0,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Cable",
+     "v": "4 × 0.5 mm² + shield",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "1176 route, 1535 needed (mm)",
+     "tag": "model"
+    },
+    {
+     "k": "Gland",
+     "v": "M16",
+     "tag": "source"
+    },
+    {
+     "k": "Plug at the laser",
+     "v": "9-pin",
+     "tag": "estimate"
+    },
+    {
+     "k": "Check",
+     "v": "each loop opens with each device"
+    }
+   ],
+   "gap": "Open on arrival: the laser's INTERLOCK connector",
+   "min_s": 0
+  },
+  {
+   "id": "4.0036",
+   "section": "S2 · the safety chain",
+   "heading": "K3: the scan card's hardware stop",
+   "say": "K3 is held on by the safety relay's status output. When the chain opens, K3 drops, and its closed contact pulls the scan card's stop line to ground, so marking stops in hardware too.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 300.6,
+    "t1": 307.9,
+    "speed": 1.5,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Relay",
+     "v": "1 changeover, 24 V coil",
+     "tag": "source"
+    },
+    {
+     "k": "Contact",
+     "v": "NC: scan card's stop line to ground",
+     "tag": "source"
+    },
+    {
+     "k": "Where",
+     "v": "scan card's 9-pin, pin 9",
+     "tag": "source"
+    },
+    {
+     "k": "Coil",
+     "v": "from the safety relay's X1"
+    },
+    {
+     "k": "Cable to the scan card",
+     "v": "not in the cable list",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0037",
+   "section": "S2 · the safety chain",
+   "heading": "K4: room oxygen cuts the argon",
+   "say": "K4 is the gas relay. Its coil runs through the room oxygen monitor's alarm relay, which opens if room air falls to 19.5 percent. K4's contacts sit in series with both argon valves, so low room oxygen shuts the argon whatever the Pi asks.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/gas-ladder.png"
+   },
+   "facts": [
+    {
+     "k": "Alarm",
+     "v": "opens at 19.5 % O2",
+     "tag": "source"
+    },
+    {
+     "k": "Monitor relay",
+     "v": "normally closed, 0.5 A",
+     "tag": "source"
+    },
+    {
+     "k": "Cuts",
+     "v": "main and low-flow argon valves"
+    },
+    {
+     "k": "K4 contacts",
+     "v": "pin map: 2 NO; drawn: 1 changeover",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0038",
+   "section": "S2 · the safety chain",
+   "heading": "Laser signals to the Pi and the lamps",
+   "say": "The laser also reports back. Its ready, supply active and emission outputs reach the Pi through the opto board, and supply active and emission also light the amber and red lamps. The remote key, the start button and the serial line have no cable in the list yet.",
+   "visual": {
+    "type": "table",
+    "title": "Laser signals (io-list)",
+    "cols": [
+     "Laser signal",
+     "Goes to"
+    ],
+    "rows": [
+     [
+      "Error / Ready",
+      "Pi pin 19, LASER_READY"
+     ],
+     [
+      "Power supply active",
+      "Pi pin 15 + amber lamp"
+     ],
+     [
+      "Emission on",
+      "Pi pin 16 + red lamp"
+     ],
+     [
+      "Remote key, pins 8-9",
+      "key switch's third contact"
+     ],
+     [
+      "Remote start, pins 10-11",
+      "LASER START button"
+     ],
+     [
+      "Serial, 57,600 8N1",
+      "PC, through a USB adapter"
+     ],
+     [
+      "Analog power, 1-10 V",
+      "scan card"
+     ],
+     [
+      "Gate",
+      "scan card's laser-on"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "gap",
+     "gap",
+     "gap",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Outputs",
+     "v": "24 V, 100 mA each",
+     "tag": "source"
+    },
+    {
+     "k": "USB serial adapter",
+     "v": "not in the parts list",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No cable yet: laser status, remote key, START, serial",
+   "min_s": 8
+  },
+  {
+   "id": "4.0039",
+   "section": "S2 · the safety chain",
+   "heading": "Every interlock: what opens it, what it cuts",
+   "say": "Here is every interlock in one table: what opens it, and what it cuts. Chapter 6 proves each one, one at a time.",
+   "visual": {
+    "type": "table",
+    "title": "Interlocks as wired (proof: chapter 6)",
+    "cols": [
+     "Device",
+     "Opens when",
+     "Cuts"
+    ],
+    "rows": [
+     [
+      "E-stop",
+      "pressed",
+      "both laser loops, scan stop, heaters (K1)"
+     ],
+     [
+      "Lid switch",
+      "lid open",
+      "both laser loops, scan stop"
+     ],
+     [
+      "Beam-tube switch",
+      "tube off",
+      "both laser loops, scan stop"
+     ],
+     [
+      "Key switch",
+      "key off",
+      "both laser loops, the laser's key"
+     ],
+     [
+      "Temperature switches × 4",
+      "tube or window ≥ 75 °C",
+      "both laser loops, scan stop"
+     ],
+     [
+      "Limit controller",
+      "plate > 240 °C, or TC break",
+      "heaters (K2), latched"
+     ],
+     [
+      "Pi watchdog",
+      "no Pi for 5 s",
+      "heaters (K1), vibrator, LEDs"
+     ],
+     [
+      "Room O2 monitor",
+      "room ≤ 19.5 %",
+      "both argon valves (K4)"
+     ],
+     [
+      "Water flow switch",
+      "no flow",
+      "software only; part not chosen"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "4.0040",
+   "section": "S2 · the safety chain",
+   "heading": "What the contact model already shows",
+   "say": "The control model already ran every contact state, over a million, and found none where the laser can fire with a contact open, and no single fault that leaves the beam on. It doesn't replace a proof on real hardware, and there's no performance level calculation yet.",
+   "visual": {
+    "type": "list",
+    "title": "Contact-level check (control README §2.2)",
+    "rows": [
+     {
+      "text": "Contact states checked",
+      "value": "1,048,576",
+      "tag": "model"
+     },
+     {
+      "text": "Laser on with any contact open",
+      "value": "0",
+      "tag": "model"
+     },
+     {
+      "text": "Single faults that leave the beam on",
+      "value": "0 of 16",
+      "tag": "model"
+     },
+     {
+      "text": "Stuck contact found by operating its own device",
+      "value": "14 of 14",
+      "tag": "model"
+     },
+     {
+      "text": "Daily proof: stop, key, lid, tube, one at a time",
+      "value": "chapter 7",
+      "tag": "source"
+     },
+     {
+      "text": "Performance level (PL) calculation",
+      "value": "not done",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Not done: the performance level calculation",
+   "min_s": 7
+  },
+  {
+   "id": "4.0041",
+   "section": "S2 · the safety chain",
+   "heading": "S2 hold point",
+   "say": "S2 ends at a hold point: earth continuity on frame, box, door and cabinet, then the interlock chain proven with the laser's emission inhibited, guide laser only. The laser safety officer signs off before any process emission. Chapter 6 runs it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 339.5,
+    "t1": 345.5,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Hold point",
+     "v": "S2-102",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "multimeter, guide laser"
+    },
+    {
+     "k": "Who",
+     "v": "the LSO signs off"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0042",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "FT-0 · heaters and the I/O node",
+   "say": "FT-0 lays the first tracks on a heated plate. The heater circuit, its limit and the Pi node go in now.",
+   "visual": {
+    "type": "title",
+    "text": "FT-0 · heaters and the I/O node",
+    "sub": "Heater supply, contactors, solid state relays, the limit controller, thermocouples, the Pi node"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0043",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "The heater circuit",
+   "say": "The heaters run from their own 24 volt supply. Current passes K1, then K2, then a solid state relay for each zone. K1 drops if the emergency stop is pressed or the Pi stops enabling heat. K2 drops if the limit controller trips.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/heater-ladder.png"
+   },
+   "facts": [
+    {
+     "k": "K1 coil",
+     "v": "E-stop 3rd contact + HEAT_EN (pin 25)",
+     "tag": "source"
+    },
+    {
+     "k": "K2 coil",
+     "v": "limit controller's relay",
+     "tag": "source"
+    },
+    {
+     "k": "SSRs",
+     "v": "pulsed by the zone controllers"
+    },
+    {
+     "k": "T3 load",
+     "v": "8 × 2.08 A = 16.7 A",
+     "tag": "source"
+    },
+    {
+     "k": "Fuse F1",
+     "v": "15 A on the ladder; not in the parts list",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open: F1 was sized for FT-0; T3's eight heaters draw 16.7 A",
+   "min_s": 7
+  },
+  {
+   "id": "4.0044",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "FT-0's heater supply on its shelf",
+   "say": "At FT-0 the heater supply is a 350 watt unit on a bent aluminum shelf under rail C. Four M4 screws go up into the supply, and four more hold the shelf and supply to the panel. The relays and the opto board go in next to it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 337.3,
+    "t1": 350.5,
+    "speed": 1.5,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Supply",
+     "v": "LRS-350-24: 24 V 14.6 A",
+     "tag": "source"
+    },
+    {
+     "k": "Shelf",
+     "v": "0.080 in. 5052, 8 holes, 1 bend",
+     "tag": "source"
+    },
+    {
+     "k": "Screws",
+     "v": "4 × M4×5 up, 4 × M4×8",
+     "tag": "source"
+    },
+    {
+     "k": "Breaker",
+     "v": "Q4, 10 A",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0045",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "K1, K2 and the solid state relays",
+   "say": "K1 and K2 are 12 amp safety contactors with 24 volt coils. Their main contacts are in series in the heater supply's positive line. K1's mirror contact tells the Pi it's on; K2's tells the Pi the limit is healthy. Each zone's solid state relay sits on its own heat sink.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 710.7,
+    "t1": 727.7,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Contactors",
+     "v": "12 A, 24 V coil, 5.8 W",
+     "tag": "source"
+    },
+    {
+     "k": "Rating",
+     "v": "18 A DC-1",
+     "tag": "source"
+    },
+    {
+     "k": "K1 mirror contact",
+     "v": "Pi K1_ON, pin 7",
+     "tag": "source"
+    },
+    {
+     "k": "K2 mirror contact",
+     "v": "Pi LIMIT_OK, pin 20",
+     "tag": "source"
+    },
+    {
+     "k": "SSR",
+     "v": "3.5-32 V in, 20 A out",
+     "tag": "source"
+    },
+    {
+     "k": "Heat sink",
+     "v": "2.0 °C/W each",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0046",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "On the door: controllers and the limit",
+   "say": "Two square cutouts in the door take the zone controllers, and a wider one takes the limit controller. The limit trips at 240 degrees and latches, and drops if its thermocouple breaks. Their wires cross the hinge in a spiral wrap bundle.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 478.6,
+    "t1": 484.8,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Controller cutout",
+     "v": "45 × 45 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Limit cutout",
+     "v": "71 × 29 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Controllers",
+     "v": "24 V, type K, serial addresses 1, 2",
+     "tag": "source"
+    },
+    {
+     "k": "Limit set",
+     "v": "240 °C, latching",
+     "tag": "estimate"
+    },
+    {
+     "k": "On TC break",
+     "v": "relay drops (setting c2)",
+     "tag": "source"
+    },
+    {
+     "k": "Software stop",
+     "v": "plate > 225 °C",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0047",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "Heater harness and the bed's plug",
+   "say": "The bed's harness carries four heater pairs in 16 gauge red and black wire and two shielded type K pairs, in a braided sleeve, 1.55 meters, through the M25 gland. On the T3 bed it ends at a 10-way pluggable terminal block on the rod-end block.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 128.6,
+    "t1": 173.7,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Harness",
+     "v": "4 heater pairs + 2 type K pairs",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "1194 route, 1553 needed (mm)",
+     "tag": "model"
+    },
+    {
+     "k": "Wire",
+     "v": "16 AWG: 10.3 m red, 10.3 m black",
+     "tag": "source"
+    },
+    {
+     "k": "Sleeve",
+     "v": "1/2 in. braided PET, 2.6 m",
+     "tag": "source"
+    },
+    {
+     "k": "Gland",
+     "v": "M25",
+     "tag": "source"
+    },
+    {
+     "k": "Plug",
+     "v": "10-way, 5.08 mm: part not chosen",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0048",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "One thermocouple short at the T3 plug",
+   "say": "Here's a gap. The pin map wants two thermocouples in the plate, one for the controller and one for the limit. The harness has two pairs, but the T3 bed's 10-way plug passes eight heater wires and only one thermocouple. Which one the limit reads on T3 has to be settled.",
+   "visual": {
+    "type": "list",
+    "title": "The T3 plate's thermocouples",
+    "rows": [
+     {
+      "text": "Pin map: plate controller thermocouple",
+      "value": "TC-P, down the rod",
+      "tag": "source"
+     },
+     {
+      "text": "Pin map: plate limit thermocouple",
+      "value": "TC-L, down the rod",
+      "tag": "source"
+     },
+     {
+      "text": "Harness",
+      "value": "2 type K pairs",
+      "tag": "source"
+     },
+     {
+      "text": "T3 bed's 10-way plug",
+      "value": "8 heater + 2 TC wires",
+      "tag": "source"
+     },
+     {
+      "text": "So the limit reads",
+      "value": "not settled",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Open: the T3 plate's limit thermocouple",
+   "min_s": 6
+  },
+  {
+   "id": "4.0049",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "Well-block leads through the back wall",
+   "say": "The well block's four heaters get eight 18 gauge PTFE extensions, butt spliced under heat shrink, laced, and held by a cushioned clamp on a standoff. They leave through an M20 gland in the box's back wall, and a 1 meter cable takes them to the cabinet.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 203.2,
+    "t1": 212.6,
+    "speed": 1.5,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Extensions",
+     "v": "8 × 18 AWG PTFE, 200 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Splices",
+     "v": "8, under 25 mm heat-shrink",
+     "tag": "source"
+    },
+    {
+     "k": "Clamp",
+     "v": "cushioned loop, on an M4 × 35 standoff",
+     "tag": "source"
+    },
+    {
+     "k": "Back wall",
+     "v": "M20 (+ M16 spare)",
+     "tag": "source"
+    },
+    {
+     "k": "Block cable",
+     "v": "677 route, 1011 needed (mm)",
+     "tag": "model"
+    },
+    {
+     "k": "Standoff's deck hole",
+     "v": "in no hole table",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No hole yet: the standoff's screw in the deck plates",
+   "min_s": 0
+  },
+  {
+   "id": "4.0050",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "Check heaters and thermocouples",
+   "say": "Before any heat, read each heater cold: about 11.5 ohms. Test the heater leads to the frame for insulation. Warm each thermocouple and watch its reading rise, then unplug it and check the limit controller drops K2.",
+   "visual": {
+    "type": "list",
+    "title": "Heater and thermocouple checks",
+    "rows": [
+     {
+      "text": "Each heater, cold",
+      "value": "about 11.5 Ω",
+      "tag": "source"
+     },
+     {
+      "text": "Each heater: 24 V, 50 W",
+      "value": "2.08 A",
+      "tag": "source"
+     },
+     {
+      "text": "Heater leads to frame",
+      "value": "≥ 1 MΩ at 500 V",
+      "tag": "estimate"
+     },
+     {
+      "text": "Thermocouple polarity",
+      "value": "warm it: reading rises",
+      "tag": "estimate"
+     },
+     {
+      "text": "Thermocouple unplugged",
+      "value": "controller shows open; K2 drops",
+      "tag": "source"
+     },
+     {
+      "text": "Each SSR's LED",
+      "value": "follows its controller",
+      "tag": "estimate"
+     },
+     {
+      "text": "Bed and block to earth",
+      "value": "≤ 0.1 Ω",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "multimeter, insulation tester"
+    },
+    {
+     "k": "Time",
+     "v": "about 1 h",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "4.0051",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "The Pi node",
+   "say": "The Pi node is a Raspberry Pi 5 on a DIN plate, with a thermocouple board and an analog board stacked on top, and its own 5 volt supply. It talks to the PC over Ethernet, and to the two zone controllers over the USB serial adapter.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 363.2,
+    "t1": 420.0,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Pi",
+     "v": "Pi 5, 4 GB, 32 GB card",
+     "tag": "source"
+    },
+    {
+     "k": "Boards",
+     "v": "MCC 134 (4 TC) + MCC 128 (8 analog)",
+     "tag": "source"
+    },
+    {
+     "k": "Supply",
+     "v": "5 V 6.5 A",
+     "tag": "source"
+    },
+    {
+     "k": "Pins the boards use",
+     "v": "8-11, 12, 13, 26",
+     "tag": "source"
+    },
+    {
+     "k": "Controllers' bus",
+     "v": "serial, addresses 1 and 2",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0052",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "Eight Pi outputs",
+   "say": "The Pi drives eight outputs, each through a logic module and a 24 volt relay: four gas valves, the hopper vibrator, the heater enable, the raking lights and the green safe to open lamp. With every relay off, the machine is safe: valves closed, heaters off.",
+   "visual": {
+    "type": "table",
+    "title": "Pi outputs (io-list P-03)",
+    "cols": [
+     "Pi pin",
+     "Output",
+     "Drives"
+    ],
+    "rows": [
+     [
+      "17",
+      "ARGON",
+      "main argon valve, through K4"
+     ],
+     [
+      "27",
+      "ARGON_LOW",
+      "low-flow valve, through K4"
+     ],
+     [
+      "22",
+      "VENT",
+      "vent valve"
+     ],
+     [
+      "23",
+      "TRACE_SAMPLE",
+      "trace-cell valve"
+     ],
+     [
+      "24",
+      "VIBRATOR",
+      "hopper vibrator (braked off)"
+     ],
+     [
+      "25",
+      "HEAT_EN",
+      "K1's coil"
+     ],
+     [
+      "4",
+      "LEDS",
+      "raking LED bars"
+     ],
+     [
+      "18",
+      "BEACON",
+      "green SAFE TO OPEN lamp"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Interface",
+     "v": "8 logic modules + 8 relays",
+     "tag": "source"
+    },
+    {
+     "k": "All off",
+     "v": "valves closed, heaters off",
+     "tag": "source"
+    },
+    {
+     "k": "At boot",
+     "v": "fit pull-downs, or check outputs stay off",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "4.0053",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "Ten Pi inputs",
+   "say": "Ten inputs come back through the opto board: the safety relay's status, the laser's three outputs, the limit and K1 contacts, room oxygen, water flow, the lid, and the optional door sign.",
+   "visual": {
+    "type": "table",
+    "title": "Pi inputs (io-list P-04)",
+    "cols": [
+     "Pi pin",
+     "Input",
+     "From"
+    ],
+    "rows": [
+     [
+      "14",
+      "SAFETY_OK",
+      "safety relay X1"
+     ],
+     [
+      "15",
+      "LASER_PS_ACTIVE",
+      "laser: supply active"
+     ],
+     [
+      "16",
+      "LASER_EMISSION",
+      "laser: emission"
+     ],
+     [
+      "19",
+      "LASER_READY",
+      "laser: error / ready"
+     ],
+     [
+      "20",
+      "LIMIT_OK",
+      "K2's mirror contact"
+     ],
+     [
+      "21",
+      "ROOM_O2_OK",
+      "room O2 monitor"
+     ],
+     [
+      "2",
+      "WATER_OK",
+      "water flow switch (not chosen)"
+     ],
+     [
+      "3",
+      "LID_CLOSED",
+      "lid switch's open contact"
+     ],
+     [
+      "7",
+      "K1_ON",
+      "K1's mirror contact"
+     ],
+     [
+      "5",
+      "SIGN_LIT",
+      "door sign (option, not fitted)"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "gap",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [],
+   "gap": "Check: the opto board drawn talks over RS-485; io-list wires each input to a Pi pin",
+   "min_s": 10
+  },
+  {
+   "id": "4.0054",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "Thermocouples and current loops",
+   "say": "The two boards read four thermocouples and three current loops. Two of the thermocouples, box air and the stage body, have no cable or gland in the list yet, and the stage body thermocouple has no part.",
+   "visual": {
+    "type": "table",
+    "title": "Analog inputs (io-list P-02, G-05..G-07)",
+    "cols": [
+     "Board, channel",
+     "Sensor",
+     "Signal"
+    ],
+    "rows": [
+     [
+      "MCC 134 ch0",
+      "window ring",
+      "type K"
+     ],
+     [
+      "MCC 134 ch1",
+      "beam tube",
+      "type K"
+     ],
+     [
+      "MCC 134 ch2",
+      "box air (probe in a bored fitting)",
+      "type K"
+     ],
+     [
+      "MCC 134 ch3",
+      "stage body",
+      "type K"
+     ],
+     [
+      "MCC 128 ch0",
+      "trace O2 analyzer",
+      "4-20 mA, 250 Ω"
+     ],
+     [
+      "MCC 128 ch1",
+      "exhaust O2 monitor",
+      "4-20 mA = 0-25 %"
+     ],
+     [
+      "MCC 128 ch2",
+      "room O2 monitor",
+      "4-20 mA"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "gap",
+     "gap",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Box-air probe",
+     "v": "in the parts list",
+     "tag": "source"
+    },
+    {
+     "k": "Box air, stage body",
+     "v": "no cable or gland",
+     "tag": "gap"
+    },
+    {
+     "k": "Stage body thermocouple",
+     "v": "no part",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not routed: the box-air and stage-body thermocouples",
+   "min_s": 8
+  },
+  {
+   "id": "4.0055",
+   "section": "FT-0 · heaters and the I/O node",
+   "heading": "When the Pi stops",
+   "say": "If the PC loses the Pi for 2 seconds, the control program stops the job. If the Pi itself hangs, its watchdog drops the heater enable, the vibrator, the lights and the blower after 5 seconds. The safety chain depends on neither.",
+   "visual": {
+    "type": "list",
+    "title": "Safe states",
+    "rows": [
+     {
+      "text": "No word from the Pi for 2 s",
+      "value": "the job stops (IO_LINK_LOST)",
+      "tag": "source"
+     },
+     {
+      "text": "Pi watchdog after 5 s",
+      "value": "heat enable, vibrator, LEDs, blower off",
+      "tag": "source"
+     },
+     {
+      "text": "Valves de-energized",
+      "value": "normally closed: argon off",
+      "tag": "source"
+     },
+     {
+      "text": "Laser safety chain",
+      "value": "all hardware: unaffected",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 5
+  },
+  {
+   "id": "4.0056",
+   "section": "FT-0 · gas",
+   "heading": "FT-0 · gas",
+   "say": "Now the gas. Argon comes in from a cylinder, crosses the bed, and leaves through a check valve and a HEPA filter.",
+   "visual": {
+    "type": "title",
+    "text": "FT-0 · gas",
+    "sub": "Cylinder, regulator, gas panel, feed and exhaust lines, HEPA, oxygen, the purge path"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0057",
+   "section": "FT-0 · gas",
+   "heading": "The gas path",
+   "say": "This is the whole path. Cylinders, regulator and flowmeter feed the gas panel's valves. One line enters the box through the left wall and feeds the nozzle. The collector sends the gas out through the right and back walls, into a tee, a check valve, the HEPA filter and the exhaust oxygen monitor. A tap on the check valve feeds the trace oxygen analyzer.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/gas-pid.png",
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "4.0058",
+   "section": "FT-0 · gas",
+   "heading": "Cylinder stand and restraint",
+   "say": "The argon cylinders stand in a welded two cylinder stand, each in its own strap. Each is also strapped to the wall twice, at a third and two thirds of its height, so every cylinder is held on its own and double fastened. Anchoring the stand to the floor is chapter 5.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 580.5,
+    "t1": 600.3,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Stand",
+     "v": "72 × 28 × 10.5 in., 2 cylinders",
+     "tag": "source"
+    },
+    {
+     "k": "Straps",
+     "v": "1.5 in., one per cylinder",
+     "tag": "source"
+    },
+    {
+     "k": "Wall",
+     "v": "2 brackets, at 1/3 and 2/3 height",
+     "tag": "source"
+    },
+    {
+     "k": "Cylinder",
+     "v": "size 300, about 9.5 std m³",
+     "tag": "source"
+    },
+    {
+     "k": "Rule",
+     "v": "each held on its own, double fastened"
+    },
+    {
+     "k": "Floor anchors",
+     "v": "4 holes: chapter 5",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0059",
+   "section": "FT-0 · gas",
+   "heading": "FT-0: a flowmeter-regulator on one cylinder",
+   "say": "FT-0 starts with one cylinder and a flowmeter regulator that reads up to 70 standard cubic feet an hour: enough for 27 liters a minute, not for the T3 bed. Its 10 foot hose reaches an adapter on the panel's valve bracket. The cylinder nut seals metal to metal, so it gets no sealant.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/supply-ft0.jpg",
+    "caption": "FT-0's argon supply (cad, gas-vacuum)"
+   },
+   "facts": [
+    {
+     "k": "Regulator",
+     "v": "0-70 SCFH, CGA 580",
+     "tag": "source"
+    },
+    {
+     "k": "Hose",
+     "v": "10 ft, 5/8-18 nuts",
+     "tag": "source"
+    },
+    {
+     "k": "Panel adapter",
+     "v": "CGA 032 × 1/4 NPT female",
+     "tag": "source"
+    },
+    {
+     "k": "Cylinder nut",
+     "v": "no sealant: metal seat",
+     "tag": "estimate"
+    },
+    {
+     "k": "Check",
+     "v": "leak detector on the nut"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0060",
+   "section": "FT-0 · gas",
+   "heading": "Thread sealant: pipe threads only",
+   "say": "Only the tapered pipe threads get sealant: an anaerobic paste with PTFE, or PTFE tape, leaving the first thread bare so nothing gets into the gas. Tube fittings and cylinder nuts seal on their own metal and get none.",
+   "visual": {
+    "type": "list",
+    "title": "Sealant",
+    "rows": [
+     {
+      "text": "Pipe threads (NPT)",
+      "value": "paste with PTFE, or tape",
+      "tag": "source"
+     },
+     {
+      "text": "First thread",
+      "value": "left bare",
+      "tag": "estimate"
+     },
+     {
+      "text": "Tube compression fittings",
+      "value": "none",
+      "tag": "estimate"
+     },
+     {
+      "text": "CGA cylinder nuts",
+      "value": "none",
+      "tag": "estimate"
+     },
+     {
+      "text": "NPT make-up",
+      "value": "wrench tight, 2-3 turns past finger tight",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Paste",
+     "v": "Swagelok SWAK, 6 cm³ tube",
+     "tag": "source"
+    },
+    {
+     "k": "Or tape",
+     "v": "1/2 in. × 288 in. roll",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 5
+  },
+  {
+   "id": "4.0061",
+   "section": "FT-0 · gas",
+   "heading": "The gas panel",
+   "say": "The gas panel is a quarter inch aluminum plate on two angle feet, screwed into the maple bench. The valve brackets and the two oxygen monitors' boxes bolt to its face.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 484.8,
+    "t1": 506.2,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Plate",
+     "v": "1/4 in. 6061, 380 × 460 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Feet",
+     "v": "2 × 2 × 1/4 in. angle",
+     "tag": "source"
+    },
+    {
+     "k": "Screws",
+     "v": "10 × M5×12, 8 × M4×8, 4 × M4×10",
+     "tag": "source"
+    },
+    {
+     "k": "To the bench",
+     "v": "4 × #10 × 3/4 in. wood screws",
+     "tag": "source"
+    },
+    {
+     "k": "Drawing",
+     "v": "no hole table or drawing",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No drawing yet: the gas panel plate and its brackets",
+   "min_s": 0
+  },
+  {
+   "id": "4.0062",
+   "section": "FT-0 · gas",
+   "heading": "Four valves on the panel",
+   "say": "Four normally closed 24 volt valves sit on the panel. The main valve carries the process flow. The low-flow valve, set by a needle valve, keeps a trickle going. The vent valve lets air in after a build, once the plate is below 60 degrees. The trace cell valve opens only below 1.5 percent oxygen.",
+   "visual": {
+    "type": "table",
+    "title": "Panel valves (io-list G-01..G-04)",
+    "cols": [
+     "Valve",
+     "Job",
+     "Flow / when"
+    ],
+    "rows": [
+     [
+      "G-01 main",
+      "process argon",
+      "about 27 L/min (Ø40)"
+     ],
+     [
+      "G-02 low flow",
+      "trickle, after the needle valve",
+      "about 5 L/min"
+     ],
+     [
+      "G-03 vent",
+      "air in, breather on its inlet",
+      "about 10 L/min, plate < 60 °C"
+     ],
+     [
+      "G-04 trace cell",
+      "sample to the analyzer",
+      "only below 1.5 % O2"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Main valve",
+     "v": "Cv 0.58, max 55 psi",
+     "tag": "source"
+    },
+    {
+     "k": "Others",
+     "v": "3 × 24 V DC, 1/4 NPT",
+     "tag": "source"
+    },
+    {
+     "k": "Fittings",
+     "v": "3/8 in. tube × 1/4 NPT male, union tees",
+     "tag": "source"
+    },
+    {
+     "k": "Main valve coil power",
+     "v": "not published",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "4.0063",
+   "section": "FT-0 · gas",
+   "heading": "Valves, tees and connectors onto the panel",
+   "say": "Seal the male connectors into the valve ports on the bench, mount the valves on their brackets, then join the main and low-flow branches with union tees, and the vent valve after them.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 506.2,
+    "t1": 572.6,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Order",
+     "v": "NPT on the bench; tube nuts in place"
+    },
+    {
+     "k": "Tees",
+     "v": "3/8 in. union tees",
+     "tag": "source"
+    },
+    {
+     "k": "Brackets",
+     "v": "M4×8 into the plate's taps",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0064",
+   "section": "FT-0 · gas",
+   "heading": "Tube, and how tight it bends",
+   "say": "Cut each tube square with a tube cutter, deburr it inside and out, and bend it on a bender of the right radius. The stainless must be soft enough for compression fittings: check that when it arrives.",
+   "visual": {
+    "type": "table",
+    "title": "Tube (PR 473; bend radii gv_model.py)",
+    "cols": [
+     "Tube",
+     "Wall",
+     "Bend radius",
+     "Used for"
+    ],
+    "rows": [
+     [
+      "1/4 in. 316",
+      "0.035 in.",
+      "14.2 mm",
+      "feed into the nozzle"
+     ],
+     [
+      "3/8 in. 304",
+      "0.035 in.",
+      "23.9 mm",
+      "panel, feed line, collector stubs"
+     ],
+     [
+      "1/2 in. 304",
+      "0.035 in.",
+      "38.1 mm",
+      "exhaust lines"
+     ],
+     [
+      "3/4 in. 304",
+      "0.065 in.",
+      "55.9 mm",
+      "exhaust tee stub"
+     ],
+     [
+      "1/4 in. PTFE",
+      "0.047 in.",
+      "-",
+      "trace sample line"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Check on arrival",
+     "v": "seamless or welded-drawn, HRB 80 max",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "tube cutter, deburrer, benders"
+    }
+   ],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "4.0065",
+   "section": "FT-0 · gas",
+   "heading": "Making up a tube fitting",
+   "say": "Every tube fitting is made the same way. Push the tube to the shoulder, run the nut finger tight, mark it, then hold the body and turn the nut one and a quarter turns. A gap gauge confirms it. That rule is Swagelok's; check Brennan's own instructions for the Brennan fittings.",
+   "visual": {
+    "type": "list",
+    "title": "Two-ferrule make-up",
+    "rows": [
+     {
+      "text": "1  Tube fully in, to the shoulder",
+      "value": ""
+     },
+     {
+      "text": "2  Nut finger tight",
+      "value": ""
+     },
+     {
+      "text": "3  Mark the nut at six o'clock",
+      "value": ""
+     },
+     {
+      "text": "4  Hold the body; turn the nut",
+      "value": "1-1/4 turns",
+      "tag": "source"
+     },
+     {
+      "text": "5  Gap gauge must not enter",
+      "value": "",
+      "tag": "estimate"
+     },
+     {
+      "text": "Brennan fittings",
+      "value": "check their own instruction",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Rule",
+     "v": "Swagelok tube fitter's manual"
+    },
+    {
+     "k": "Tool",
+     "v": "two open-end wrenches, gap gauge"
+    }
+   ],
+   "gap": "",
+   "min_s": 6
+  },
+  {
+   "id": "4.0066",
+   "section": "FT-0 · gas",
+   "heading": "Feed line through the left wall",
+   "say": "The feed line runs in 3/8 inch tube from the panel to a bulkhead union in the box's left wall. Inside, a reducer steps down to the quarter inch feed tube for the nozzle.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 577.2,
+    "t1": 580.5,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Bulkhead",
+     "v": "3/8 in. union + locknut",
+     "tag": "source"
+    },
+    {
+     "k": "Inside",
+     "v": "1/4 × 3/8 in. reducer stub",
+     "tag": "source"
+    },
+    {
+     "k": "Feed tube",
+     "v": "1/4 in. 316",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "locknut tight, body hex held"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0067",
+   "section": "FT-0 · gas",
+   "heading": "Exhaust out of the box",
+   "say": "The exhaust leaves through two bulkhead unions, one in the right wall and one in the back wall. They join at a three-quarter inch union tee, which drops into the check valve.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/gas-vacuum/exploded-exhaust-ft-1.png",
+    "caption": "the exhaust, exploded (gas-vacuum)"
+   },
+   "facts": [
+    {
+     "k": "Bulkheads",
+     "v": "2 × 1/2 in. union + locknut",
+     "tag": "source"
+    },
+    {
+     "k": "Tee",
+     "v": "3/4 in. union tee",
+     "tag": "source"
+    },
+    {
+     "k": "Reducer",
+     "v": "1/2 in. compression × 3/4 in. stub",
+     "tag": "source"
+    },
+    {
+     "k": "Into check valve",
+     "v": "3/4 in. tube × 3/4 NPT male",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0068",
+   "section": "FT-0 · gas",
+   "heading": "Bulkhead union 1: start on the bench",
+   "say": "Order matters here. Bulkhead union 1's inside nut is made up on the bench, on the right exhaust line's half inch tube. The union then goes in from inside the box with the bed out. Only its locknut, with the body hex held by a stubby wrench, and the outer nut are turned in place.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 616.2,
+    "t1": 653.2,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Where",
+     "v": "right wall"
+    },
+    {
+     "k": "On the bench",
+     "v": "inside nut on the 1/2 in. line",
+     "tag": "source"
+    },
+    {
+     "k": "In place",
+     "v": "locknut + 1/2 in. nut",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "stubby wrench on the body hex"
+    },
+    {
+     "k": "Then",
+     "v": "the exhaust tee, before any cable"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0069",
+   "section": "FT-0 · gas",
+   "heading": "The exhaust tee before any cable",
+   "say": "The exhaust tee and its stubs are made up before any cable is routed past them. Afterwards there's no room to swing a wrench.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/exhaust-ft1.jpg",
+    "caption": "the exhaust after FT-1's changes (gas-vacuum)"
+   },
+   "facts": [
+    {
+     "k": "Rule",
+     "v": "before cables (BEFORE_CABLES)",
+     "tag": "source"
+    },
+    {
+     "k": "Tee",
+     "v": "3/4 in. union tee",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0070",
+   "section": "FT-0 · gas",
+   "heading": "Bulkhead union 2: a crowfoot at 90°",
+   "say": "Bulkhead union 2 in the back wall is tight to reach. Its nut takes a 7/8 inch crowfoot on a 3/8 inch drive ratchet, no extension, handle at 90 degrees. That's a what-if from the model, so try the tool before the box is closed. On the Ø40 bed its inside end is capped.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/box-ft1.jpg",
+    "caption": "the box's gas fittings (gas-vacuum)"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "7/8 in. crowfoot, 3/8 in. drive",
+     "tag": "source"
+    },
+    {
+     "k": "Handle",
+     "v": "at 90°, no extension",
+     "tag": "source"
+    },
+    {
+     "k": "Status",
+     "v": "a what-if, not a measured fit",
+     "tag": "estimate"
+    },
+    {
+     "k": "Ø40 bed",
+     "v": "cap on the inner end",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0071",
+   "section": "FT-0 · gas",
+   "heading": "Check valve, nipple and HEPA",
+   "say": "Below the tee, a male connector threads into the check valve, which cracks at a tenth of a psi. A hex nipple joins it to the HEPA housing and its 99.97 percent element. Treat a used element as a fire hazard; changing it is chapter 8.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 603.0,
+    "t1": 615.4,
+    "speed": 1.5,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Check valve",
+     "v": "3/4 NPT, 0.1 psi crack, 1/8 NPT tap",
+     "tag": "source"
+    },
+    {
+     "k": "Nipple",
+     "v": "3/4 × 1/2 NPT",
+     "tag": "source"
+    },
+    {
+     "k": "Housing",
+     "v": "1/2 NPSC, 18 scfm",
+     "tag": "source"
+    },
+    {
+     "k": "Element",
+     "v": "0.3 µm, 99.97 %",
+     "tag": "source"
+    },
+    {
+     "k": "Before T3",
+     "v": "measure its drop at 86 L/min",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0072",
+   "section": "FT-0 · gas",
+   "heading": "Where the exhaust goes",
+   "say": "After the HEPA, the exhaust oxygen monitor reads the gas, and the line has to reach the building's exhaust. That connection isn't drawn; it's set up with Facilities in chapter 5.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/panel-ft1.jpg",
+    "caption": "the gas panel after FT-1 (gas-vacuum)"
+   },
+   "facts": [
+    {
+     "k": "Discharge",
+     "v": "to building exhaust"
+    },
+    {
+     "k": "Monitor",
+     "v": "exhaust O2, at the discharge"
+    }
+   ],
+   "gap": "Open with Facilities: the exhaust into building exhaust (chapter 5)",
+   "min_s": 0
+  },
+  {
+   "id": "4.0073",
+   "section": "FT-0 · gas",
+   "heading": "Box pressure, from the flow model",
+   "say": "The flow model puts the box at about 21 millibar while lasing at the T3 flow, close to the door seal's 22. A relief as drawn would open too late, near 25. A low-crack check valve and a bigger HEPA housing bring it to about 11. If the exhaust blocks, pressure climbs 52 millibar a second, so the box needs a passive relief.",
+   "visual": {
+    "type": "table",
+    "title": "Box pressure (FLOW.md)",
+    "cols": [
+     "Case",
+     "Box pressure"
+    ],
+    "rows": [
+     [
+      "Lasing, clean HEPA",
+      "+21.3 mbar"
+     ],
+     [
+      "Lasing, loaded HEPA",
+      "+22.8 mbar"
+     ],
+     [
+      "Dwell",
+      "+6.9 mbar"
+     ],
+     [
+      "Door seal; relief must open below",
+      "+22; +20 mbar"
+     ],
+     [
+      "A relief as drawn opens at",
+      "+24.8 mbar"
+     ],
+     [
+      "With a low-crack check valve",
+      "+14.8 mbar"
+     ],
+     [
+      "… and a 3/4 NPT HEPA housing",
+      "+11.0 mbar"
+     ],
+     [
+      "Exhaust blocked",
+      "+52 mbar a second"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Flow cap",
+     "v": "2.59 mm orifice → 100 std L/min",
+     "tag": "model"
+    },
+    {
+     "k": "Relief (E6)",
+     "v": "not chosen",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not chosen: the box relief and the flow-cap orifice",
+   "min_s": 9
+  },
+  {
+   "id": "4.0074",
+   "section": "FT-0 · gas",
+   "heading": "The trace oxygen sample line",
+   "say": "A quarter inch PTFE line runs from the tap on the check valve, through the trace cell valve, to the trace analyzer. The analyzer wants 0.1 to 1.5 psi at its inlet. The box gives about 15 millibar while lasing and 7 while dwelling, which is marginal, so a sample pump may be needed.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 653.2,
+    "t1": 687.5,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Line",
+     "v": "1/4 in. PTFE",
+     "tag": "source"
+    },
+    {
+     "k": "Analyzer",
+     "v": "0-10,000 ppm, 0.5-1.0 L/min",
+     "tag": "source"
+    },
+    {
+     "k": "Tap pressure",
+     "v": "+14.9 lasing, +6.9 dwell (mbar)",
+     "tag": "model"
+    },
+    {
+     "k": "Pump",
+     "v": "only if needed",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tap side",
+     "v": "unknown: measure on arrival",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0075",
+   "section": "FT-0 · gas",
+   "heading": "Oxygen instruments: power and signal",
+   "say": "Each oxygen instrument takes 24 volts and returns a 4 to 20 milliamp signal to the analog board; the trace analyzer's loop passes a 250 ohm resistor. The room monitor's alarm relay also holds K4. None of these cables is in the cable list yet.",
+   "visual": {
+    "type": "table",
+    "title": "O2 instruments (io-list G-05..G-07)",
+    "cols": [
+     "Instrument",
+     "Power",
+     "Signal"
+    ],
+    "rows": [
+     [
+      "Trace analyzer",
+      "18-32 V DC, terminals 29/30",
+      "4-20 mA, 12/13 → 250 Ω → ch0"
+     ],
+     [
+      "Exhaust O2 monitor",
+      "12-32 V DC, 3 W",
+      "4-20 mA = 0-25 % → ch1"
+     ],
+     [
+      "Room O2 monitor",
+      "12-32 V DC",
+      "4-20 mA → ch2; alarm → K4"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Exhaust monitor",
+     "v": "needs a flow cap or hood: not chosen",
+     "tag": "gap"
+    },
+    {
+     "k": "Room monitor height",
+     "v": "~5 ft drawn; chart 12-18 in.",
+     "tag": "gap"
+    },
+    {
+     "k": "Bump gas",
+     "v": "17.0 % O2 kit",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not in the cable list: the O2 instruments' power and signal",
+   "min_s": 7
+  },
+  {
+   "id": "4.0076",
+   "section": "FT-0 · gas",
+   "heading": "Valve coils",
+   "say": "Each valve coil is wired from its Pi relay, and the main and low-flow valves also pass through K4. The cable list has no valve cables yet, and the main valve's coil power isn't published.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/gas-ladder.png"
+   },
+   "facts": [
+    {
+     "k": "Coils",
+     "v": "24 V DC, normally closed",
+     "tag": "source"
+    },
+    {
+     "k": "Main valve coil",
+     "v": "power not published",
+     "tag": "gap"
+    },
+    {
+     "k": "Similar coil",
+     "v": "about 10.6 W",
+     "tag": "estimate"
+    },
+    {
+     "k": "Cables",
+     "v": "not in the cable list",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not in the cable list: the four valve cables",
+   "min_s": 0
+  },
+  {
+   "id": "4.0077",
+   "section": "FT-0 · gas",
+   "heading": "The purge, by the numbers",
+   "say": "Purging at 20 liters a minute through the nozzle alone, the box reaches 1000 parts per million in 13 to 31 minutes, and 100 in 18 to 45. The flow model says a low diffuser and a high vent would cut that to about 3 minutes, but neither is designed yet.",
+   "visual": {
+    "type": "table",
+    "title": "Purge at 20 L/min (out/purge.csv)",
+    "cols": [
+     "Target",
+     "Volume changes",
+     "Ideal",
+     "Expected",
+     "Argon"
+    ],
+    "rows": [
+     [
+      "1000 ppm",
+      "5.34",
+      "6.3 min",
+      "12.5-31.3 min",
+      "251-627 L"
+     ],
+     [
+      "500 ppm",
+      "6.04",
+      "7.1 min",
+      "14.2-35.4 min",
+      "283-708 L"
+     ],
+     [
+      "100 ppm",
+      "7.64",
+      "9.0 min",
+      "17.9-44.9 min",
+      "359-897 L"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Box gas",
+     "v": "about 23.5 L",
+     "tag": "source"
+    },
+    {
+     "k": "CFD: nozzle alone",
+     "v": "33-50 min to 1000 ppm",
+     "tag": "model"
+    },
+    {
+     "k": "CFD: diffuser + vent",
+     "v": "2.6 min (R3: 3.1)",
+     "tag": "model"
+    },
+    {
+     "k": "Diffuser, vent",
+     "v": "not chosen",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not designed: the purge diffuser and the door-top vent",
+   "min_s": 7
+  },
+  {
+   "id": "4.0078",
+   "section": "FT-0 · gas",
+   "heading": "The purge sequence",
+   "say": "In operation, argon runs at about 27 liters a minute on the Ø40 bed. The trace cell valve opens below 1.5 percent oxygen, heaters are allowed below 1 percent, and the purge is done below 1000 parts per million after a 90 second settle. Chapter 7 runs it.",
+   "visual": {
+    "type": "list",
+    "title": "Sequence (control README §1.1)",
+    "rows": [
+     {
+      "text": "Argon on",
+      "value": "about 27 L/min (Ø40)",
+      "tag": "source"
+     },
+     {
+      "text": "Trace valve opens",
+      "value": "below 1.5 % O2",
+      "tag": "source"
+     },
+     {
+      "text": "Heaters allowed",
+      "value": "below 1 % O2",
+      "tag": "source"
+     },
+     {
+      "text": "Purge done",
+      "value": "below 1000 ppm, after 90 s settle",
+      "tag": "source"
+     },
+     {
+      "text": "End of build: vent until",
+      "value": "≥ 19.5 % O2 and plate < 60 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Room O2 low",
+      "value": "K4 cuts the argon",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 6
+  },
+  {
+   "id": "4.0079",
+   "section": "FT-0 · gas",
+   "heading": "Leak checks, joint by joint",
+   "say": "Leak check each group as it's finished. Pressurize the supply side to the regulator's setting with the panel valves shut, and wet every joint with leak detector. The box itself only sees millibars, so its test is the exhaust oxygen reading. A box pressure decay test isn't written yet.",
+   "visual": {
+    "type": "list",
+    "title": "Leak checks",
+    "rows": [
+     {
+      "text": "Supply side, panel valves shut",
+      "value": "regulator's setting",
+      "tag": "estimate"
+     },
+     {
+      "text": "Leak detector on every joint",
+      "value": "no bubbles in 1 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Gauge with the cylinder valve shut",
+      "value": "steady for 10 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Box at flow: exhaust O2 from leaks alone",
+      "value": "2-6 ppm at 27 L/min",
+      "tag": "model"
+     },
+     {
+      "text": "Box pressure-decay test",
+      "value": "not written",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "leak detector",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not written yet: the box pressure-decay test",
+   "min_s": 6
+  },
+  {
+   "id": "4.0080",
+   "section": "FT-0 · gas",
+   "heading": "FT-0 hold point",
+   "say": "FT-0 ends at a hold point: gas leak check, oxygen monitors calibrated, the heater cutout proven, and a powder-free hot test. EHS approves the exhaust and the powder handling before the first tracks. Chapter 6 runs it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 757.6,
+    "t1": 763.6,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Hold point",
+     "v": "FT-0-285",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "leak detector, O2 calibration gas"
+    },
+    {
+     "k": "Who",
+     "v": "EHS approves the exhaust"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0081",
+   "section": "FT-1 · what changes",
+   "heading": "FT-1 · what changes",
+   "say": "FT-1 adds the piston, the recoater and the T3 bed, so it needs more heat and more gas.",
+   "visual": {
+    "type": "title",
+    "text": "FT-1 · what changes",
+    "sub": "Heater supply, second zone, two cylinders, the big flowmeter, the T3 lines, motion and powder wiring, sensors"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0082",
+   "section": "FT-1 · what changes",
+   "heading": "Out: FT-0's heater supply and gas inlet",
+   "say": "First, FT-0's heater supply and its shelf come out, and so do the flowmeter regulator and its panel adapter.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 62.5,
+    "t1": 101.1,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Removed",
+     "v": "350 W heater supply + shelf",
+     "tag": "source"
+    },
+    {
+     "k": "Removed",
+     "v": "flowmeter-regulator + adapter"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0083",
+   "section": "FT-1 · what changes",
+   "heading": "In: the 600 watt heater supply",
+   "say": "The new heater supply gives 27 amps at 24 volts with power factor correction, held by four M4 screws from behind the panel. On the T3 bed it carries 16.7 amps. A second solid state relay and a second controller add the well block zone.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 290.3,
+    "t1": 297.8,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Supply",
+     "v": "HRP-600-24: 24 V 27 A",
+     "tag": "source"
+    },
+    {
+     "k": "Load, T3",
+     "v": "16.67 of 27 A",
+     "tag": "model"
+    },
+    {
+     "k": "Loss",
+     "v": "70.6 W",
+     "tag": "model"
+    },
+    {
+     "k": "Screws",
+     "v": "4 × M4×6 from behind",
+     "tag": "source"
+    },
+    {
+     "k": "Side holes' depth",
+     "v": "check the maker's drawing",
+     "tag": "gap"
+    },
+    {
+     "k": "Inrush",
+     "v": "35 A cold start",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0084",
+   "section": "FT-1 · what changes",
+   "heading": "Mains current at FT-1",
+   "say": "With the bigger supply, the cabinet model says FT-1 peaks at 14 amps during warm-up and holds about 11, inside a 15 amp outlet's limits. The control budget, which adds up rated inputs, asks for a 20 amp circuit instead. Chapter 5 settles it with Facilities.",
+   "visual": {
+    "type": "table",
+    "title": "FT-1 on 120 V",
+    "cols": [
+     "What",
+     "Current"
+    ],
+    "rows": [
+     [
+      "Cabinet model: warm-up peak, 115 V AC",
+      "14.0 A"
+     ],
+     [
+      "Cabinet model: held",
+      "10.8 A"
+     ],
+     [
+      "Control budget: typical (558 W)",
+      "about 4.9 A"
+     ],
+     [
+      "Control budget: peak",
+      "15.2 A"
+     ],
+     [
+      "Control budget: rated inputs summed",
+      "24.6 A"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "estimate",
+     "estimate",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Laser",
+     "v": "own 208/240 V circuit, 10 A label",
+     "tag": "source"
+    },
+    {
+     "k": "Not computed",
+     "v": "inrush, earth leakage, fault current",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open with Facilities: a 15 A outlet or a 20 A circuit (chapter 5)",
+   "min_s": 7
+  },
+  {
+   "id": "4.0085",
+   "section": "FT-1 · what changes",
+   "heading": "Two cylinders on a header",
+   "say": "A T3 build uses about 15 cubic meters of argon, more than one cylinder, so FT-1 adds a second cylinder and a two cylinder header. Each cylinder joins it by a 24 inch braided pigtail with a check valve. A union bushing, a coupling and a station valve take the regulator.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 343.6,
+    "t1": 368.0,
+    "speed": 2.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Argon a T3 build",
+     "v": "14.9-15.3 std m³, ~1.6 cylinders",
+     "tag": "source"
+    },
+    {
+     "k": "Header",
+     "v": "1/2 in. brass, left-hand",
+     "tag": "source"
+    },
+    {
+     "k": "Pigtails",
+     "v": "2 × 24 in., check valve each",
+     "tag": "source"
+    },
+    {
+     "k": "Coupling",
+     "v": "must be rated 3000 psig: not chosen",
+     "tag": "gap"
+    },
+    {
+     "k": "Stack lengths",
+     "v": "not published",
+     "tag": "gap"
+    },
+    {
+     "k": "Sealant",
+     "v": "paste on the NPT joints",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0086",
+   "section": "FT-1 · what changes",
+   "heading": "The regulator and its setting",
+   "say": "The regulator delivers up to 145 psi. The flow model sets it to 30 psi, and the cylinders are changed over at 200 psi. Its capacity isn't published, so check it holds pressure at the full T3 flow.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/supply-ft1.jpg",
+    "caption": "FT-1's argon supply (gas-vacuum)"
+   },
+   "facts": [
+    {
+     "k": "Regulator",
+     "v": "0-145 psig, CGA 580",
+     "tag": "source"
+    },
+    {
+     "k": "Set to",
+     "v": "30 psig",
+     "tag": "estimate"
+    },
+    {
+     "k": "Change cylinders at",
+     "v": "200 psig",
+     "tag": "estimate"
+    },
+    {
+     "k": "Capacity, Cv",
+     "v": "not published",
+     "tag": "gap"
+    },
+    {
+     "k": "Check",
+     "v": "pressure holds at 86 L/min"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0087",
+   "section": "FT-1 · what changes",
+   "heading": "Hose and the flowmeter's inlet",
+   "say": "A twelve and a half foot welding hose runs from the regulator to the panel. The flowmeter's inlet bushing and hose adapter are sealed and made up on the bench, before the meter goes on the panel.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 300.1,
+    "t1": 339.2,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Hose",
+     "v": "1/4 in. ID, 12.5 ft, 9/16-18 nuts",
+     "tag": "source"
+    },
+    {
+     "k": "Inlet",
+     "v": "1/2 × 3/8 NPT bushing + CGA 022 adapter",
+     "tag": "source"
+    },
+    {
+     "k": "Order",
+     "v": "made up on the bench",
+     "tag": "source"
+    },
+    {
+     "k": "Meter's screws",
+     "v": "thread and pattern not in the repo",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0088",
+   "section": "FT-1 · what changes",
+   "heading": "Reading the flowmeter in Provo",
+   "say": "The flowmeter is scaled for air at sea level, so with argon in Provo it reads high. 86 liters a minute in the box, the T3 process flow, shows as 184 on the scale; the 20 liter purge shows as 45.",
+   "visual": {
+    "type": "table",
+    "title": "Flowmeter scale (out/summary.md)",
+    "cols": [
+     "Flow in the box",
+     "Meter reads"
+    ],
+    "rows": [
+     [
+      "86 L/min (T3 process)",
+      "184 SCFH"
+     ],
+     [
+      "20 L/min (purge)",
+      "45 SCFH"
+     ],
+     [
+      "flow cap",
+      "244 SCFH"
+     ],
+     [
+      "accuracy",
+      "±3.7 L/min"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Meter",
+     "v": "40-400 SCFH air, ±2 % FS",
+     "tag": "source"
+    },
+    {
+     "k": "86 L/min",
+     "v": "= 72.5 std L/min (154 SCFH)",
+     "tag": "model"
+    },
+    {
+     "k": "Air pressure, Provo",
+     "v": "85.6 kPa",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 6
+  },
+  {
+   "id": "4.0089",
+   "section": "FT-1 · what changes",
+   "heading": "Move the main valve ahead of the meter",
+   "say": "The model found a plumbing fix. As drawn, the main valve sits after the flowmeter, so the meter runs pressurized and reads about 10 percent off. Move the main valve between the regulator and the meter. The needle valve on the main line isn't drawn on the panel either.",
+   "visual": {
+    "type": "list",
+    "title": "Main valve placement (FLOW.md)",
+    "rows": [
+     {
+      "text": "As drawn: main valve after the meter",
+      "value": "drops 189 mbar",
+      "tag": "model"
+     },
+     {
+      "text": "Meter's outlet then sits at",
+      "value": "+282 mbar",
+      "tag": "model"
+     },
+     {
+      "text": "Meter reads off by",
+      "value": "about 10 %",
+      "tag": "model"
+     },
+     {
+      "text": "Ahead of the meter, the valve drops",
+      "value": "0.67 psi: harmless",
+      "tag": "model"
+     },
+     {
+      "text": "Needle valve on the main line",
+      "value": "not drawn",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Open: re-plumb the main valve between the regulator and the flowmeter",
+   "min_s": 6
+  },
+  {
+   "id": "4.0090",
+   "section": "FT-1 · what changes",
+   "heading": "T3: nozzle and collector lines",
+   "say": "The T3 bed's slot nozzle takes the feed, and its collector has two 3/8 inch ports. Each port gets a reducing union to half inch tube: one line to the right bulkhead, one to the back bulkhead, which was capped on the Ø40 bed.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch7-720p.mp4",
+    "t0": 231.4,
+    "t1": 243.2,
+    "speed": 1.5,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Collector ports",
+     "v": "2 × 3/8 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Reducing unions",
+     "v": "2 × 1/2 × 3/8 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Flow split",
+     "v": "53/47: 45.9 and 40.1 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "Each line drops",
+     "v": "4.8 mbar",
+     "tag": "model"
+    },
+    {
+     "k": "Process flow",
+     "v": "86 L/min",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0091",
+   "section": "FT-1 · what changes",
+   "heading": "T3 bed's pigtail onto its plug",
+   "say": "The T3 bed's heater and thermocouple pigtail lands on its 10-way plug on the rod-end block. Check each heater pair and the thermocouple through the plug before the bed goes in.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch7-720p.mp4",
+    "t0": 243.2,
+    "t1": 246.3,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Plug",
+     "v": "10-way, 5.08 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Pigtail",
+     "v": "8 heater + 2 TC wires",
+     "tag": "source"
+    },
+    {
+     "k": "Pass if",
+     "v": "each heater about 11.5 Ω",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "thermocouple reads room temperature"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0092",
+   "section": "FT-1 · what changes",
+   "heading": "Motion and powder wiring",
+   "say": "Then the motion and powder wiring: the stage supply's 48 volt and mains cords, the USB adapter for the stages, the acoustic sensor's cable, the box fan, the hopper vibrator, and the recoater's M8 cordset, cut to length with a field-wired plug at the far end.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 374.0,
+    "t1": 414.8,
+    "speed": 3.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Stage supply",
+     "v": "48 V 3.75 A",
+     "tag": "source"
+    },
+    {
+     "k": "Stages",
+     "v": "chained, 115,200 baud over USB",
+     "tag": "source"
+    },
+    {
+     "k": "Fan",
+     "v": "24 V, 7.4 W; 2 × 0.5 mm²",
+     "tag": "source"
+    },
+    {
+     "k": "Vibrator",
+     "v": "12 V, ≤ 0.45 A",
+     "tag": "source"
+    },
+    {
+     "k": "Recoater cordset",
+     "v": "M8, 4-pole, 5 m cut to ~0.8 m",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0093",
+   "section": "FT-1 · what changes",
+   "heading": "FT-1 hold point",
+   "say": "FT-1's hold point is a powder-free motion check of both stages, then a dry run of the dose and stroke, watching that no cable snags through the travel. Chapter 6 runs it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 426.8,
+    "t1": 432.8,
+    "speed": 1.0,
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Hold point",
+     "v": "FT-1-136",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "Zaber Launcher"
+    },
+    {
+     "k": "Watch",
+     "v": "cable travel, shield on"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "4.0094",
+   "section": "FT-1 · sensors",
+   "heading": "Monitoring: kept for FT-1, and left out",
+   "say": "FT-1 keeps the camera, two raking lights, a coaxial photodiode, an acoustic sensor, the thermocouples and an eight channel oscilloscope. The recirculating gas loop, the closed-loop box and the lit door sign are options left out.",
+   "visual": {
+    "type": "table",
+    "title": "Monitoring (parts.csv)",
+    "cols": [
+     "Item",
+     "FT-1"
+    ],
+    "rows": [
+     [
+      "Camera, 8 mm lens for T3",
+      "kept"
+     ],
+     [
+      "Raking LED bars × 2",
+      "kept"
+     ],
+     [
+      "Coaxial photodiode",
+      "kept"
+     ],
+     [
+      "Acoustic emission sensor",
+      "kept"
+     ],
+     [
+      "Thermocouples",
+      "kept"
+     ],
+     [
+      "8-channel oscilloscope + USB",
+      "kept"
+     ],
+     [
+      "Closed-loop box",
+      "left out (qty 0)"
+     ],
+     [
+      "Lit door sign",
+      "left out (qty 0)"
+     ],
+     [
+      "Gas recirculation loop",
+      "left out (qty 0)"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "4.0095",
+   "section": "FT-1 · sensors",
+   "heading": "Oscilloscope channels",
+   "say": "The oscilloscope records six signals on one clock: the photodiode, the acoustic sensor, the scan card's laser-on gate, the layer marker, the laser's power monitor and the scan card's busy line.",
+   "visual": {
+    "type": "table",
+    "title": "PicoScope 4824A (io-list P-09)",
+    "cols": [
+     "Channel",
+     "Signal"
+    ],
+    "rows": [
+     [
+      "A",
+      "photodiode (BNC; ±12 V supply)"
+     ],
+     [
+      "B",
+      "acoustic sensor (28 V phantom)"
+     ],
+     [
+      "C",
+      "scan card's LASERON"
+     ],
+     [
+      "D",
+      "layer marker"
+     ],
+     [
+      "E",
+      "laser power monitor"
+     ],
+     [
+      "F",
+      "scan card BUSY"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Scope",
+     "v": "8 channels, USB to the PC",
+     "tag": "source"
+    },
+    {
+     "k": "Capture code",
+     "v": "not written",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not in the cable list: the scope's six signal cables",
+   "min_s": 6
+  },
+  {
+   "id": "4.0096",
+   "section": "FT-1 · sensors",
+   "heading": "Camera and raking lights",
+   "say": "The camera's ribbon goes to the Pi's camera port. It has no external trigger, so frames are timed in software. The raking lights run at 24 volts from the Pi's light relay, on only while the camera captures. The capture code isn't written yet.",
+   "visual": {
+    "type": "list",
+    "title": "Camera and lights",
+    "rows": [
+     {
+      "text": "Camera",
+      "value": "Pi camera port (CSI, CAM0)",
+      "tag": "source"
+     },
+     {
+      "text": "Lens",
+      "value": "8 mm for T3",
+      "tag": "source"
+     },
+     {
+      "text": "Trigger",
+      "value": "none: software timing",
+      "tag": "source"
+     },
+     {
+      "text": "LED bars",
+      "value": "24 V, 18.4 W each, Pi pin 4",
+      "tag": "source"
+     },
+     {
+      "text": "Ribbon route and length",
+      "value": "not set",
+      "tag": "gap"
+     },
+     {
+      "text": "Capture code",
+      "value": "not written",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Not written yet: the camera capture code",
+   "min_s": 6
+  },
+  {
+   "id": "4.0097",
+   "section": "Before power",
+   "heading": "Signals with no cable yet (1 of 2)",
+   "say": "Here's the audit. These signals are in the pin map, but the cable list has no cable for them yet: the valve coils, the oxygen instruments and the room alarm, the lid, beam tube and temperature switches, the laser's status and serial lines, and K3's stop line.",
+   "visual": {
+    "type": "table",
+    "title": "In the pin map, not in the cable list",
+    "cols": [
+     "Signal",
+     "From → to"
+    ],
+    "rows": [
+     [
+      "Valve coils × 4",
+      "cabinet → gas panel"
+     ],
+     [
+      "O2 instruments × 3: 24 V and 4-20 mA",
+      "cabinet → panel, room"
+     ],
+     [
+      "Room monitor's alarm relay",
+      "monitor → K4's coil"
+     ],
+     [
+      "Lid switch: 2 NC + 1 NO",
+      "box front → cabinet"
+     ],
+     [
+      "Beam-tube switch: 2 NC",
+      "beam tube → cabinet"
+     ],
+     [
+      "Temperature switches × 4",
+      "tube, ring → cabinet"
+     ],
+     [
+      "Laser status, remote key, START",
+      "laser → cabinet"
+     ],
+     [
+      "Laser serial line",
+      "laser → PC (USB adapter)"
+     ],
+     [
+      "K3 → the scan card's stop line",
+      "cabinet → PC"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "Not in the cable list yet: routes, lengths, glands",
+   "min_s": 10
+  },
+  {
+   "id": "4.0098",
+   "section": "Before power",
+   "heading": "Signals with no cable yet (2 of 2)",
+   "say": "And these: the scope's signals and the photodiode's supply, the camera ribbon, the light bars, the vibrator, the water flow switch, two thermocouples, and the controllers' serial bus to the door. Each needs a route, a length and a gland before ordering.",
+   "visual": {
+    "type": "table",
+    "title": "In the pin map, not in the cable list",
+    "cols": [
+     "Signal",
+     "From → to"
+    ],
+    "rows": [
+     [
+      "Scope signals × 6",
+      "sensors, scan card, laser → scope"
+     ],
+     [
+      "Photodiode's ±12 V supply",
+      "supply → photodiode"
+     ],
+     [
+      "Camera ribbon",
+      "camera → Pi"
+     ],
+     [
+      "Raking LED bars × 2",
+      "Pi relay → LEDs"
+     ],
+     [
+      "Hopper vibrator, 12 V",
+      "cabinet → hopper"
+     ],
+     [
+      "Water flow switch (part not chosen)",
+      "head's return → cabinet"
+     ],
+     [
+      "Box-air and stage-body thermocouples",
+      "box → thermocouple board"
+     ],
+     [
+      "Controllers' serial bus",
+      "door → USB adapter"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "Not in the cable list yet: routes, lengths, glands",
+   "min_s": 9
+  },
+  {
+   "id": "4.0099",
+   "section": "Before power",
+   "heading": "The power budget",
+   "say": "Here's the power budget. The laser has its own 208 to 240 volt circuit. The cabinet and the PC draw about 560 watts typical on 120 volts. The scan head's chiller needs its own circuit too.",
+   "visual": {
+    "type": "table",
+    "title": "Power budget (control/power-budget.csv)",
+    "cols": [
+     "Circuit",
+     "Load",
+     "Typical",
+     "Max",
+     "Amps"
+    ],
+    "rows": [
+     [
+      "A",
+      "IPG YLR-400-SM-EOS",
+      "1400 W",
+      "2080 W",
+      "10.0 A"
+     ],
+     [
+      "B",
+      "PC with the RTC5 (or RTC4) + monit",
+      "200 W",
+      "400 W",
+      "3.3 A"
+     ],
+     [
+      "B",
+      "Scan head +/-15 V (2 x 15 V 7 A su",
+      "60 W",
+      "200 W",
+      "1.7 A"
+     ],
+     [
+      "B",
+      "Heaters: the T3 bed's 8 x 50 W via",
+      "188 W",
+      "455 W",
+      "7.6 A"
+     ],
+     [
+      "B",
+      "24 V CTRL: G9SE 3 W, 2 x SOLO 10 V",
+      "70 W",
+      "140 W",
+      "1.4 A"
+     ],
+     [
+      "B",
+      "Zaber stages (both)",
+      "20 W",
+      "70 W",
+      "0.7 A"
+     ],
+     [
+      "B",
+      "Raspberry Pi 5 + HATs + camera",
+      "10 W",
+      "27 W",
+      "0.3 A"
+     ],
+     [
+      "B",
+      "Photodiode (LDS12B), AE decoupler ",
+      "10 W",
+      "15 W",
+      "0.2 A"
+     ],
+     [
+      "C",
+      "Recirculating chiller ~1.4 kW cool",
+      "570 W",
+      "790 W",
+      "6.7 A"
+     ],
+     [
+      "D",
+      "Lit door sign (Thorlabs LSS10) thr",
+      "12 W",
+      "15 W",
+      "0.13 A"
+     ]
+    ],
+    "tags": [
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "4.0100",
+   "section": "Before power",
+   "heading": "Before anything is powered",
+   "say": "So before anything is powered, these checks pass: earth bonds, insulation and polarity; the 15 volt supplies set with the head unplugged; the chain opening with each device; the heaters and the limit; the gas supply leak tight; and every valve closed with its relay off.",
+   "visual": {
+    "type": "list",
+    "title": "Checks before power (chapter 6 runs them)",
+    "rows": [
+     {
+      "text": "Protective earth, every bond",
+      "value": "≤ 0.1 Ω",
+      "tag": "estimate"
+     },
+     {
+      "text": "Insulation, L + N to PE",
+      "value": "≥ 1 MΩ at 500 V",
+      "tag": "estimate"
+     },
+     {
+      "text": "Polarity at every supply",
+      "value": "L and N not swapped",
+      "tag": "estimate"
+     },
+     {
+      "text": "±15 V set, head unplugged",
+      "value": "15.3 V each",
+      "tag": "model"
+     },
+     {
+      "text": "Head plug read live; bench supply first",
+      "value": "0.5 A limit",
+      "tag": "source"
+     },
+     {
+      "text": "Chain opens with each device, emission inhibited",
+      "value": "S2-102",
+      "tag": "source"
+     },
+     {
+      "text": "Heaters; limit drops on TC break",
+      "value": "about 11.5 Ω each",
+      "tag": "source"
+     },
+     {
+      "text": "Gas supply side leak-tight",
+      "value": "no bubbles",
+      "tag": "estimate"
+     },
+     {
+      "text": "Every valve closed with its relay off",
+      "value": "normally closed",
+      "tag": "source"
+     }
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "4.0101",
+   "section": "Next",
+   "heading": "Next: chapter 5",
+   "say": "That's every cable and every gas line. Chapter 5 installs FT-1 in CB 154: the bench, the cylinder stand's anchors, chilled water, the circuits, and the exhaust connection. Chapter 6 then proves the interlocks and powers it up.",
+   "visual": {
+    "type": "title",
+    "text": "Next: chapter 5",
+    "sub": "Installation in CB 154: the bench, the cylinder stand's anchors, chilled water, the circuits, the exhaust connection"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
+  }
+ ]
+}

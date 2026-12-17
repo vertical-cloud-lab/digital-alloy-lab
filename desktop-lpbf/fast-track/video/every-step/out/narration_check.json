@@ -1,0 +1,1267 @@
+{
+ "sentences": 180,
+ "median_ratio": 1.0,
+ "lowest_ratio": 0.311,
+ "rows": [
+  {
+   "chapter": 8,
+   "ratio": 0.311,
+   "meant": "The backup listing was about 4,000 dollars.",
+   "spoken_as": "The backup listing was about 4,000 dollars.",
+   "heard": "The backup listing was about $4,000.  The backup listing  was about $4,000.  The backup listing  was about $4,000.  The backup listing was  about $4,000.  Now I'm going to take a look at"
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.533,
+   "meant": "Chapter 5: installation in CB 154.",
+   "spoken_as": "Chapter 5: installation in C B one fifty-four.",
+   "heard": "Chapter 5. Installation in CB-154."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.615,
+   "meant": "Digi-Key: 5 lines, about $450.",
+   "spoken_as": "Digi Key: 5 lines, about 450 dollars.",
+   "heard": "Diggy Key, five lines about $450."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.649,
+   "meant": "Twelve M8 × 80 bolts go through the bench top, and four M8 flat heads hold the uprights.",
+   "spoken_as": "Twelve M 8 by 80 bolts go through the bench top, and four M 8 flat heads hold the uprights.",
+   "heard": "12 M8 by 80 bolts go through the bench top, and 4 M8 flatheads hold the uprights."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.741,
+   "meant": "FT-1 adds the piston and the recoater, and makes the first coupons.",
+   "spoken_as": "F T one adds the piston and the re-coater, and makes the first coupons.",
+   "heard": "FT1 adds the piston and the recoder and makes the first coupons."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.75,
+   "meant": "FT-1's listed laser is water-cooled.",
+   "spoken_as": "F T one's listed laser is water-cooled.",
+   "heard": "FT1's listed laser is water cooled."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.762,
+   "meant": "By Friday, December 18: 4 orders, 5 lines, about $820.",
+   "spoken_as": "By Friday, December 18: 4 orders, 5 lines, about 820 dollars.",
+   "heard": "by Friday, December 18, four orders, five lines, about $820."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.762,
+   "meant": "One sits on the printed stand at the powder plane.",
+   "spoken_as": "One sits on the printed stand at the powder plane.",
+   "heard": "Once it's on the printed, stand at the powder plane."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.762,
+   "meant": "Spares on the shelf alone lift FT-1 to 74 %.",
+   "spoken_as": "Spares on the shelf alone lift F T one to 74 percent.",
+   "heard": "Spares on the shelf alone lift FT1 to 74%."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.769,
+   "meant": "Speedy Metals: 4 lines, about $120.",
+   "spoken_as": "Speedy Metals: 4 lines, about 120 dollars.",
+   "heard": "Speedy metals, four lines about $120."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.769,
+   "meant": "The analyzer wants 0.1 to 1.5 psi at its inlet.",
+   "spoken_as": "The analyzer wants 0.1 to 1.5 P S I at its inlet.",
+   "heard": "The analyzer wants 0.1 to 1.5p, SI at its inlet."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.774,
+   "meant": "If the PC loses the Pi for 2 seconds, the control program stops the job.",
+   "spoken_as": "If the P C loses the Pi for 2 seconds, the control program stops the job.",
+   "heard": "If the PC loses the pie for two seconds, the control program stops the job."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.783,
+   "meant": "It faces to 7.5 millimeters, cuts the outline, pockets the window seat, helixes the 90 millimeter aperture and drills the eight M3 holes.",
+   "spoken_as": "It faces to 7.5 millimeters, cuts the outline, pockets the window seat, helixes the 90 millimeter aperture and drills the eight M 3 holes.",
+   "heard": "It faces to 7.5mm, cuts the outline, pockets the window seat, helixes the 90mm aperture,  and drills the 8M3 holes."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.786,
+   "meant": "An M4 clamp screw, on a 3 mm key, will grip the piston rod.",
+   "spoken_as": "An M 4 clamp screw, on a 3 millimeter key, will grip the piston rod.",
+   "heard": "An M4 clamp screw on a 3mm key will grip the piston rod."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.786,
+   "meant": "A layer starts below 1000 ppm and is aborted above 1500.",
+   "spoken_as": "A layer starts below 1000 parts per million and is aborted above 1500.",
+   "heard": "A layer starts below 1,000 parts per million and is aborted above 1,500."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.788,
+   "meant": "BYU and its mail room close December 24 and 25, and December 31 and January 1.",
+   "spoken_as": "B Y U and its mail room close December 24 and 25, and December 31 and January 1.",
+   "heard": "BYU and its mailroom close December 24 and 25, and December 31 and January 1."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.792,
+   "meant": "They follow the same routes, including a wire EDM job for the T3 block's bore, and are left out of this video.",
+   "spoken_as": "They follow the same routes, including a wire E D M job for the T three block's bore, and are left out of this video.",
+   "heard": "They follow the same routes, including a wire EDM job for the T3 blocks bore and are left  out of this video."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.8,
+   "meant": "It follows every cable and every gas line on FT-1 in the order they go in: the cabinet at S1, the safety chain at S2, heaters, the I/O node and the gas at FT-0, then the changes for FT-1.",
+   "spoken_as": "It follows every cable and every gas line on F T one inches the order they go in: the cabinet at S one, the safety chain at S two, heaters, the I slash O node and the gas at F T zero, then the changes for F T one.",
+   "heard": "It follows every cable and every gas line on FT1 inches the order they go in.  The cabinet at S1, the safety chain at S2, heaters, the I-slash O node and the gas at  FT0, then the changes for FT1."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.8,
+   "meant": "It connects FT-1 to the room and the building.",
+   "spoken_as": "It connects F T one to the room and the building.",
+   "heard": "It connects FT1 to the room and the building."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.8,
+   "meant": "Keep the PC off the campus network.",
+   "spoken_as": "Keep the P C off the campus network.",
+   "heard": "Keep the PC off the campus network."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.811,
+   "meant": "CB 154 is the lab's powder room, with a 2026 enclosure and the gas atomizer inside.",
+   "spoken_as": "C B one fifty-four is the lab's powder room, with a 2026 enclosure and the gas atomizer inside.",
+   "heard": "CB-154 is the lab's powder room with a 2026 enclosure and the gas atomizer inside."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.815,
+   "meant": "Setup A: four brackets in the vise against a stop, one leg down.",
+   "spoken_as": "Setup A: four brackets in the vise against a stop, one leg down.",
+   "heard": "Set up a 4 brackets in the vise against a stop, one leg down."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.815,
+   "meant": "FT-0 adds the heaters, the I/O node and the gas.",
+   "spoken_as": "F T zero adds the heaters, the I slash O node and the gas.",
+   "heard": "FT-0 adds the heaters, the i-slash-o-node and the gas."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.818,
+   "meant": "Where this happens and how is not written for FT-1.",
+   "spoken_as": "Where this happens and how is not written for F T one.",
+   "heard": "where this happens and how is not written for FT1."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.821,
+   "meant": "This is FT-1, the fast track's desktop laser powder bed fusion machine, shown one step at a time.",
+   "spoken_as": "This is F T one, the fast track's desktop laser powder bed fusion machine, shown one step at a time.",
+   "heard": "This is FT1, the FastTrack's desktop laser powder bed fusion machine, shown one step at  a time."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.839,
+   "meant": "Smaller orders, one or two lines each: Digilent, CanaKit, Unistrut and Simpson Strong-Tie, and more.",
+   "spoken_as": "Smaller orders, one or two lines each: Digilent, CanaKit, Unistrut and Simpson Strong-Tie, and more.",
+   "heard": "Smaller orders one or two lines each.  Digilent, Conakit, Unistrut, and Simpson Strongtai and more."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.842,
+   "meant": "The T3 bed's heater and thermocouple pigtail lands on its 10-way plug on the rod-end block.",
+   "spoken_as": "The T three bed's heater and thermocouple pigtail lands on its 10-way plug on the rod-end block.",
+   "heard": "The T3 beds heater and thermocouple pigtail lands on its 10-way plug on the rod end block."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.844,
+   "meant": "S2's made parts are the window stack's rings, the split beam tube, the dump's stand and the deck clamp cups.",
+   "spoken_as": "S two's made parts are the window stack's rings, the split beam tube, the dump's stand and the deck clamp cups.",
+   "heard": "S2's made parts are the window stacks rings, the split beam tube, the dump stand, and the  deck clamp cups."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.85,
+   "meant": "Smaller orders, one or two lines each: OCO Industrial, on eBay, eBay, Edmund Optics and Global Industrial, and more.",
+   "spoken_as": "Smaller orders, one or two lines each: OCO Industrial, on e-Bay, e-Bay, Edmund Optics and Global Industrial, and more.",
+   "heard": "Smaller orders one or two lines each.  OCO industrial on eBay, eBay, Edmund Optics,  and global industrial and more."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.857,
+   "meant": "FT zero lays the first single tracks.",
+   "spoken_as": "FT zero lays the first single tracks.",
+   "heard": "FT-0 lays the first single tracks."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.857,
+   "meant": "FT-1 melts aluminum alloy powder with a fiber laser, one thin layer at a time, on a 40 millimeter plate in a sealed box filled with argon.",
+   "spoken_as": "F T one melts aluminum alloy powder with a fiber laser, one thin layer at a time, on a 40 millimeter plate in a sealed box filled with argon.",
+   "heard": "FT-1 melts aluminum alloy powder with a fiber laser, one thin layer at a time on a 40mm plate  in a sealed box filled with argon."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.857,
+   "meant": "The four standoffs must be 12.70 long within two hundredths and alike within one hundredth, so the well block sits level.",
+   "spoken_as": "The four standoffs must be 12.70 long within two hundredths and alike within one hundredth, so the well block sits level.",
+   "heard": "The four standoffs must be 12.70 long within 200s and alike within 100, so the well block  sits level."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.857,
+   "meant": "Two quarter-turn latches go at the lid's front corners.",
+   "spoken_as": "Two quarter-turn latches go at the lid's front corners.",
+   "heard": "Two quarter turn latches go at the lids front corners."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.857,
+   "meant": "Each must read room temperature with the right polarity, and a pulled lead must raise ftctl's open-thermocouple fault.",
+   "spoken_as": "Each must read room temperature with the right polarity, and a pulled lead must raise F T control's open-thermocouple fault.",
+   "heard": "Each must read room temperature with the right polarity, and a pulled lead must raise FT  controls open thermocouple fault."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.863,
+   "meant": "With the rod-end block and the stage's plates at the bench, FT-1's pieces are made, except six that wait on design decisions.",
+   "spoken_as": "With the rod-end block and the stage's plates at the bench, F T one's pieces are made, except six that wait on design decisions.",
+   "heard": "With the rod end block and the stages plates at the bench,  FT1's pieces are made except six that wait on design decisions."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.867,
+   "meant": "Each front post stands on a five-eighths inch aluminum plate, bolted through the top.",
+   "spoken_as": "Each front post stands on a five-eighths inch aluminum plate, bolted through the top.",
+   "heard": "Each front post stands on a 5-8 inch aluminum plate, bolted through the top."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.868,
+   "meant": "Set the needle valves for 4.5 L/min to the laser, 5 to the head and 2 to the dump, then the bypass for 2 bar at the laser's inlet, inside IPG's window.",
+   "spoken_as": "Set the needle valves for 4.5 liters per minute to the laser, 5 to the head and 2 to the dump, then the bypass for 2 bar at the laser's inlet, inside I P G's window.",
+   "heard": "Set the needle valves for 4.5 liters per minute to the laser,  five to the head and two to the dump,  then the bypass for two bar at the laser's inlet.  Inside IPG's window."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.87,
+   "meant": "Cables, the cabinet's wiring and the gas lines are chapter 4.",
+   "spoken_as": "Cables, the cabinet's wiring and the gas lines are chapter 4.",
+   "heard": "Cables, the cabinets wiring and the gas lines are Chapter 4."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.875,
+   "meant": "First on the H2D: the guide-laser target stand, in polycarbonate, about five hours unattended.",
+   "spoken_as": "First on the H two D: the guide-laser target stand, in polycarbonate, about five hours unattended.",
+   "heard": "First on the H2D, the guide laser target stand in polycarbonate about five hours unattended."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.875,
+   "meant": "Chapter eight covers the faults and the recovery.",
+   "spoken_as": "Chapter eight covers the faults and the recovery.",
+   "heard": "Chapter 8 covers the faults and the recovery."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.882,
+   "meant": "It is built from bought parts and parts made at BYU, on an aluminum extrusion frame.",
+   "spoken_as": "It is built from bought parts and parts made at B Y U, on an aluminum extrusion frame.",
+   "heard": "It is built from bought parts and parts made at BYU on an aluminum extrusion frame."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.884,
+   "meant": "K4's contacts sit in series with both argon valves, so low room oxygen shuts the argon whatever the Pi asks.",
+   "spoken_as": "K4's contacts sit in series with both argon valves, so low room oxygen shuts the argon whatever the Pi asks.",
+   "heard": "K-4's contacts sit in series with both argon valves, so low room oxygen shuts the argon  whatever the pie asks."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.885,
+   "meant": "The interlock cable carries the two safety outputs to the laser's interlock plug: four cores and a shield, 1.5 meters, through an M16 gland.",
+   "spoken_as": "The interlock cable carries the two safety outputs to the laser's interlock plug: four cores and a shield, 1.5 meters, through an M 16 gland.",
+   "heard": "The interlock cable carries the two safety outputs to the lasers interlock plug.  Four cores and a shield, 1.5 meters, through an M16 gland."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.885,
+   "meant": "It sheds up to one and a half kilowatts into water at 21 to 25 °C, and the scan head and beam dump need water too.",
+   "spoken_as": "It sheds up to one and a half kilowatts into water at 21 to 25 degrees Celsius, and the scan head and beam dump need water too.",
+   "heard": "It sheds up to 1.5 kilowatts into water at 21 to 25 degrees Celsius, and the scan head  and beam dump need water too."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.885,
+   "meant": "Once it's written, a resume goes: clear the fault, check the last camera frame, re-home, recoat once if the layer looks short, and go.",
+   "spoken_as": "Once it's written, a resume goes: clear the fault, check the last camera frame, re-home, re-coat once if the layer looks short, and go.",
+   "heard": "Once it's written, a resume goes. Clear the fault. Check the last camera frame, rehome,  recoat once if the layer looks short and go."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.889,
+   "meant": "Each machined piece gets its stock, its setups, the toolpath from its real program, and the measurement that releases it to assembly.",
+   "spoken_as": "Each machined piece gets its stock, its setups, the toolpath from its real program, and the measurement that releases it to assembly.",
+   "heard": "Each machine piece gets its stock, its setups, the tool path from its real program, and the  measurement that releases it to assembly."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.889,
+   "meant": "Two more brackets go onto the front posts for the front cross-beam.",
+   "spoken_as": "Two more brackets go onto the front posts for the front cross-beam.",
+   "heard": "Two more brackets go on to the front posts for the front cross beam."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.889,
+   "meant": "The cabinet and the PC draw about 560 watts typical on 120 volts.",
+   "spoken_as": "The cabinet and the P C draw about 560 watts typical on 120 volts.",
+   "heard": "The cabinet and the PC draw about 560 watts, typical on 120 volts."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.889,
+   "meant": "24 volt control is 18 gauge, and the Pi's logic is 22 gauge.",
+   "spoken_as": "24 volt control is 18 gauge, and the Pi's logic is 22 gauge.",
+   "heard": "24 volt control is 18 gauge and the PISE logic is 22 gauge."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.889,
+   "meant": "A red gap means nobody has set it yet.",
+   "spoken_as": "A red gap means nobody has set it yet.",
+   "heard": "A red gap means nobody has said it yet."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.889,
+   "meant": "Trend the ring's temperature per layer, and hold the slide to a light.",
+   "spoken_as": "Trend the ring's temperature per layer, and hold the slide to a light.",
+   "heard": "Trend the rings temperature per layer and hold the slide to a light."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.895,
+   "meant": "K1's mirror contact tells the Pi it's on; K2's tells the Pi the limit is healthy.",
+   "spoken_as": "K1's mirror contact tells the Pi it's on; K2's tells the Pi the limit is healthy.",
+   "heard": "K1's mirror contact tells the pie it's on.  K2's tells the pie the limit is healthy."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.897,
+   "meant": "Small electrical parts: switches, the fan and guard, glands, the temperature switches and threadlocker.",
+   "spoken_as": "Small electrical parts: switches, the fan and guard, glands, the temperature switches and threadlocker.",
+   "heard": "Small electrical parts, switches, the fan and guard, glands, the temperature switches and  thread locker."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.906,
+   "meant": "On the loop side, a 5 gallon tank with a low-level float switch feeds a rotary-vane pump, which makes about 12 L/min at a little over 2 bar.",
+   "spoken_as": "On the loop side, a 5 gallon tank with a low-level float switch feeds a rotary-vane pump, which makes about 12 liters per minute at a little over 2 bar.",
+   "heard": "On the loop side, a five-gallon tank with a low-level float switch feeds a rotary vein  pump, which makes about 12 liters per minute at a little over two bar."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.909,
+   "meant": "S one puts the laser and optics on the frame and checks them with the guide laser.",
+   "spoken_as": "S one puts the laser and optics on the frame and checks them with the guide laser.",
+   "heard": "S1 puts the laser and optics on the frame and checks them with the guide laser."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "Zaber warns its lead times may run long until January 4.",
+   "spoken_as": "Zaber warns its lead times may run long until January 4.",
+   "heard": "Zebra warns its lead times may run long until January 4."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.913,
+   "meant": "Every piece FT-1 needs is machined here, printed, or cut by a vendor, in the order the winter-break plan makes them.",
+   "spoken_as": "Every piece F T one needs is machined here, printed, or cut by a vendor, in the order the winter-break plan makes them.",
+   "heard": "Every piece FT1 needs is machined here, printed, or cut by a vendor.  In the order the winter break plan makes them."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.913,
+   "meant": "Lines at 50 W on a bead-blasted plate, away from the field's center, while ftctl watches the back-reflection bit.",
+   "spoken_as": "Lines at 50 watts on a bead-blasted plate, away from the field's center, while F T control watches the back-reflection bit.",
+   "heard": "Lines at 50 watts on a bead-blasted plate away from the field center, while FT control watches  the back reflection bit."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.914,
+   "meant": "Y-axis live tools mill the 60 millimeter square and the bolt holes before it is parted off.",
+   "spoken_as": "Y-axis live tools mill the 60 millimeter square and the bolt holes before it is parted off.",
+   "heard": "Y-axis Live tools mill the 60mm square and the bolt holes before it is parted off."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.914,
+   "meant": "The scan head's digital cable runs from the scan card in the PC to the head.",
+   "spoken_as": "The scan head's digital cable runs from the scan card in the P C to the head.",
+   "heard": "The scan head's digital cable runs from the scan card in the PC to the head."
+  },
+  {
+   "chapter": 4,
+   "ratio": 0.914,
+   "meant": "Amber and red follow the laser's own outputs; green is the Pi's safe to open lamp.",
+   "spoken_as": "Amber and red follow the laser's own outputs; green is the Pi's safe to open lamp.",
+   "heard": "Amber and Red follow the laser's own outputs.  Green is the pie safe to open lamp."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.917,
+   "meant": "The posted fallback holds the turned plate in a 5C collet block.",
+   "spoken_as": "The posted fallback holds the turned plate in a 5C collet block.",
+   "heard": "The posted fallback holds the turn plate in a 5C collet block."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.919,
+   "meant": "The 40 mm hopper holds about 30 cubic centimeters, about 42 grams: a little less than this build needs.",
+   "spoken_as": "The 40 millimeter hopper holds about 30 cubic centimeters, about 42 grams: a little less than this build needs.",
+   "heard": "The 40mm hopper holds about 30 cubic centimeters, about 42 grams, a little less than this build  needs."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Brennan Industries: 3 lines, about $440.",
+   "spoken_as": "Brennan Industries: 3 lines, about 440 dollars.",
+   "heard": "Brennan Industries 3 Lines About $440"
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Bolt Depot: 45 lines, about $120.",
+   "spoken_as": "Bolt Depot: 45 lines, about 120 dollars.",
+   "heard": "Bolt Depot, 45 lines, about $120."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.923,
+   "meant": "The pulse for 0.1 grams is read between the two that bracket it; by the DEM, the base lot needs about 0.11 seconds.",
+   "spoken_as": "The pulse for 0.1 grams is read between the two that bracket it; by the D E M, the base lot needs about 0.11 seconds.",
+   "heard": "The pulse for 0.1 grams is read between the two that bracket it.  By the DEM, the base lot needs about 0.11 seconds."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.923,
+   "meant": "The purge ends under 1000 ppm, after the cell has sampled for 90 seconds: 14.6 minutes.",
+   "spoken_as": "The purge ends under 1000 parts per million, after the cell has sampled for 90 seconds: 14.6 minutes.",
+   "heard": "The purge ends under 1,000 parts per million after the cell has sampled for 90 seconds.  14.6 minutes."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.927,
+   "meant": "Raise the piston to the top of its travel: the 20 mm stroke leaves room to lift the plate for removal.",
+   "spoken_as": "Raise the piston to the top of its travel: the 20 millimeter stroke leaves room to lift the plate for removal.",
+   "heard": "Raise the piston to the top of its travel.  The 20mm stroke leaves room to lift the plate for removal."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.931,
+   "meant": "FT-1 ends at a hold point: a powder-free motion check of both stages, then a dry run of the dose and the stroke, with the shield on.",
+   "spoken_as": "F T one ends at a hold point: a powder-free motion check of both stages, then a dry run of the dose and the stroke, with the shield on.",
+   "heard": "FT1 ends at a hold point, a powder-free motion check of both stages, then a dry run of the  dose and the stroke with the shield on."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.933,
+   "meant": "As first drawn it stood on two wood screws, and swayed at about 2 Hz.",
+   "spoken_as": "As first drawn it stood on two wood screws, and swayed at about 2 hertz.",
+   "heard": "As first drawn, it stood on two wood screws and swayed at about two hertz."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.933,
+   "meant": "Look along the blade's silicone cord, and cut a new one at any nick.",
+   "spoken_as": "Look along the blade's silicone cord, and cut a new one at any nick.",
+   "heard": "Look along the blade's silicone cord and cut a new one at any neck."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.938,
+   "meant": "Then the stroke, with the vibrator off, at 40 millimeters a second to the right park.",
+   "spoken_as": "Then the stroke, with the vibrator off, at 40 millimeters a second to the right park.",
+   "heard": "Then the stroke, with the vibrator off at 40 mm a second to the right park."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.939,
+   "meant": "The full bill of materials flags their length: an M6 × 60 would bottom in the rail's core, so it calls for 55.",
+   "spoken_as": "The full bill of materials flags their length: an M 6 by 60 would bottom in the rail's core, so it calls for 55.",
+   "heard": "The full bill of materials flags their length.  An M6 by 60 would bottom in the rail's core,  so it calls for 55."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.941,
+   "meant": "Safe to open: 5 h 50 min after the start, with the plate at 42 °C.",
+   "spoken_as": "Safe to open: 5 hours 50 minutes after the start, with the plate at 42 degrees Celsius.",
+   "heard": "Safe to open, five hours 50 minutes after the start with the plate at 42 degrees Celsius."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.943,
+   "meant": "During recoat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5.",
+   "spoken_as": "During re-coat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5.",
+   "heard": "During recoat and scan, Argon crosses the plate at 27 liters a minute and carries the  fume to the filter.  In dwells it drops to 5."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.944,
+   "meant": "A published bed took about ten layers to settle, so the bottom of each coupon isn't representative.",
+   "spoken_as": "A published bed took about ten layers to settle, so the bottom of each coupon isn't representative.",
+   "heard": "A published bed took about 10 layers to settle, so the bottom of each coupon isn't representative."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.952,
+   "meant": "Then 20 full cycles with the new pulse: dose, spread, lower the plate one layer, and weigh what reaches the cup.",
+   "spoken_as": "Then 20 full cycles with the new pulse: dose, spread, lower the plate one layer, and weigh what reaches the cup.",
+   "heard": "than 20 full cycles with the new pulse.  Dose, spread, lower the plate one layer,  and weigh what reaches the cup."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.954,
+   "meant": "Span both with calibration gas, time the trace cell's response with a step from argon, and check its sample flow: the box may not push enough gas through it without a pump.",
+   "spoken_as": "Span both with calibration gas, time the trace cell's response with a step from argon, and check its sample flow: the box may not push enough gas through it without a pump.",
+   "heard": "Span both with calibration gas, time the trace cells response with a step from argon, and  check its sample flow.  The box may not push enough gas through it without a pump."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.957,
+   "meant": "Read its label and its hours over the serial port, check the warranty seals, and measure the collimator before its mount is cut.",
+   "spoken_as": "Read its label and its hours over the serial port, check the warranty seals, and measure the collimator before its mount is cut.",
+   "heard": "Read its label and its hours over the cereal port, check the warranty seals, and measure  the collimator before its mount is cut."
+  },
+  {
+   "chapter": 2,
+   "ratio": 0.957,
+   "meant": "The plan expects the stock on Monday, the OSH Cut parts on Tuesday, and the SendCutSend parts the Monday after Christmas.",
+   "spoken_as": "The plan expects the stock on Monday, the Osh Cut parts on Tuesday, and the Send Cut Send parts the Monday after Christmas.",
+   "heard": "The plan expects the stock on Monday, the ash cut parts on Tuesday, and the send cut  send parts the Monday after Christmas."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.96,
+   "meant": "With the laser off, ftctl prompts the operator to open the E-stop, the key, the lid and the beam tube one at a time, checks the chain opens each time, and waits for the reset.",
+   "spoken_as": "With the laser off, F T control prompts the operator to open the E-stop, the key, the lid and the beam tube one at a time, checks the chain opens each time, and waits for the reset.",
+   "heard": "With the laser off, FT control prompts the operator to open the E-Stop.  The key, the lid and the beam tube one at a time checks the chain opens each time and  waits for the reset."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.962,
+   "meant": "Tilted 10 degrees toward the axis, it sends over 200 W back into the fiber, and tilted sideways the melt pool still returns 23 W. ftctl can't see a tilt, so this rule lives in the procedure.",
+   "spoken_as": "Tilted 10 degrees toward the axis, it sends over 200 watts back into the fiber, and tilted sideways the melt pool still returns 23 watts. F T control can't see a tilt, so this rule lives in the procedure.",
+   "heard": "Tilted 10 degrees toward the axis,  it sends over 200 watts back into the fiber,  and tilted sideways, the melt pool still returns 23 watts.  FT control can't see a tilt,  so this rule lives in the procedure."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.963,
+   "meant": "The finished head plate is carried from the table and hung from the top flange between the cross-beams, one person lifting and one steadying the head.",
+   "spoken_as": "The finished head plate is carried from the table and hung from the top flange between the cross-beams, one person lifting and one steadying the head.",
+   "heard": "The finished head plate is carried from the table and hung from the top flange between  the cross beams, one person lifting and one studying the head."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.966,
+   "meant": "That's safe, but the build is lost, so builds avoid the plant's shutdowns.",
+   "spoken_as": "That's safe, but the build is lost, so builds avoid the plant's shutdowns.",
+   "heard": "That's safe, but the build is lost, so builds avoid the plant shutdowns."
+  },
+  {
+   "chapter": 3,
+   "ratio": 0.971,
+   "meant": "Two drop-in T-nuts go into the rail's slot and turn a quarter turn to lock.",
+   "spoken_as": "Two drop-in T-nuts go into the rail's slot and turn a quarter turn to lock.",
+   "heard": "Two drop-in t-nuts go into the rail slot and turn a quarter turn to lock."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.974,
+   "meant": "Wiring is chapter 4, the room's circuits and water are chapter 5, and a full build is chapter 7.",
+   "spoken_as": "Wiring is chapter 4, the room's circuits and water are chapter 5, and a full build is chapter 7.",
+   "heard": "Wiring is Chapter 4.  The room circuits and water are Chapter 5, and a full build is Chapter 7."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.977,
+   "meant": "A purchasing card covers up to $3,500 a transaction, and one purchase can't be split to fit under it.",
+   "spoken_as": "A purchasing card covers up to 3,500 dollars a transaction, and one purchase can't be split to fit under it.",
+   "heard": "A purchasing card covers up to $3,500 a transaction, and one purchase can't be split to fit under it."
+  },
+  {
+   "chapter": 5,
+   "ratio": 0.977,
+   "meant": "They stiffen the frame's sway from 18 to 32 Hz, but not the mode where the head moves against the bed.",
+   "spoken_as": "They stiffen the frame's sway from 18 to 32 hertz, but not the mode where the head moves against the bed.",
+   "heard": "They stiffen the frame sway from 18 to 32 hertz, but not the mode where the head moves against  the bed."
+  },
+  {
+   "chapter": 6,
+   "ratio": 0.984,
+   "meant": "Burn a delay test pattern to measure their tracking error, which the datasheet puts at half a millisecond; a worn pair at 0.7 ms makes every layer about 5 percent longer.",
+   "spoken_as": "Burn a delay test pattern to measure their tracking error, which the datasheet puts at half a millisecond; a worn pair at 0.7 millisecond makes every layer about 5 percent longer.",
+   "heard": "Burn a delay test pattern to measure their tracking error, which the datasheet puts at  half a millisecond.  A worn pair at 0.7 millisecond makes every layer about 5% longer."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Estimate means a judgment, an allowance or a mock value.",
+   "spoken_as": "Estimate means a judgment, an allowance or a mock value.",
+   "heard": "Estimate means a judgment, an allowance or a mock value."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Those are the places a review helps most.",
+   "spoken_as": "Those are the places a review helps most.",
+   "heard": "Those are the places a review helps most."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "That feedback is what this video is for.",
+   "spoken_as": "That feedback is what this video is for.",
+   "heard": "That feedback is what this video is for."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Arrival dates are mock, made parts are shown from their programs and drawings, and the motion comes from the assembly model.",
+   "spoken_as": "Arrival dates are mock, made parts are shown from their programs and drawings, and the motion comes from the assembly model.",
+   "heard": "Arrival dates are mock, made parts are shown from their programs and drawings, and the motion  comes from the assembly model."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Model means a script or model in the repository computed it.",
+   "spoken_as": "Model means a script or model in the repository computed it.",
+   "heard": "Model means a script or model in the repository computed it."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Source means it was read from a file, a datasheet, a quote or a manual.",
+   "spoken_as": "Source means it was read from a file, a datasheet, a quote or a manual.",
+   "heard": "Source means it was read from a file, a datasheet, a quote or a manual."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Where the design is not finished, or an answer is still open with someone, the step still appears, with a red gap banner.",
+   "spoken_as": "Where the design is not finished, or an answer is still open with someone, the step still appears, with a red gap banner.",
+   "heard": "Where the design is not finished or an answer is still open with someone, the step still  appears with a red gap banner."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "The narration is a synthetic voice.",
+   "spoken_as": "The narration is a synthetic voice.",
+   "heard": "The narration is a synthetic voice."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "When a step is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp.",
+   "spoken_as": "When a step is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp.",
+   "heard": "When a step is missing, wrong or out of order, pause and leave a YouTube comment with the time  stamp."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Nothing in this video has been bought or built yet.",
+   "spoken_as": "Nothing in this video has been bought or built yet.",
+   "heard": "Nothing in this video has been bought or built yet."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Gap means nobody knows yet.",
+   "spoken_as": "Gap means nobody knows yet.",
+   "heard": "Gap means nobody knows yet."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Every order, every made part, every screw, cable, check and service task appears in the order a person or a robot would do it.",
+   "spoken_as": "Every order, every made part, every screw, cable, check and service task appears in the order a person or a robot would do it.",
+   "heard": "Every order, every made part, every screw, cable, check and service task appears in the  order a person or a robot would do it."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Work through the video one chapter at a time.",
+   "spoken_as": "Work through the video one chapter at a time.",
+   "heard": "Work through the video one chapter at a time."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Every number on screen carries a label.",
+   "spoken_as": "Every number on screen carries a label.",
+   "heard": "Every number on screen carries a label."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Push-on hose and fittings for the beam dump's cooling water.",
+   "spoken_as": "Push-on hose and fittings for the beam dump's cooling water.",
+   "heard": "Push on hose and fittings for the beam dump's cooling water."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "No agent run orders anything.",
+   "spoken_as": "No agent run orders anything.",
+   "heard": "No agent run orders anything."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The stainless box that becomes the chamber: check the door, the latches and the walls before any hole is cut.",
+   "spoken_as": "The stainless box that becomes the chamber: check the door, the latches and the walls before any hole is cut.",
+   "heard": "The stainless box that becomes the chamber.  Check the door, the latches, and the walls before any hole is cut."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Ordered cut only, their ends go to the shop to be tapped.",
+   "spoken_as": "Ordered cut only, their ends go to the shop to be tapped.",
+   "heard": "Ordered cut only, their ends go to the shop to be tapped."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "17 rows show no lead time on their pages.",
+   "spoken_as": "17 rows show no lead time on their pages.",
+   "heard": "17 rows show no lead time on their pages."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "When the boxes arrive.",
+   "spoken_as": "When the boxes arrive.",
+   "heard": "When the boxes arrive."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Speedy Metals, continued: stock.",
+   "spoken_as": "Speedy Metals, continued: stock.",
+   "heard": "Speedy metals continued.  Stock."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Some things no file says yet.",
+   "spoken_as": "Some things no file says yet.",
+   "heard": "Some things no file says yet."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "All three are tapped by hand at the bench.",
+   "spoken_as": "All three are tapped by hand at the bench.",
+   "heard": "All three are tapped by hand at the bench."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "Builder C turns the heater plate: the disc that heats the build substrate and rides on the piston rod.",
+   "spoken_as": "Builder C turns the heater plate: the disc that heats the build substrate and rides on the piston rod.",
+   "heard": "Builder C turns the heater plate, the disc that heats the build substrate and rides on  the piston rod."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "A second chucking in soft jaws faces it to 24 millimeters.",
+   "spoken_as": "A second chucking in soft jaws faces it to 24 millimeters.",
+   "heard": "A second chucking in soft jaws faces it to 24 millimeters."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "Tuesday, December 22.",
+   "spoken_as": "Tuesday, December 22.",
+   "heard": "Tuesday, December 22."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "That is why the rod and the plate were made first.",
+   "spoken_as": "That is why the rod and the plate were made first.",
+   "heard": "That is why the rod and the plate were made first."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "Wednesday, December 23, the last day before Christmas.",
+   "spoken_as": "Wednesday, December 23, the last day before Christmas.",
+   "heard": "Wednesday, December 23, the last day before Christmas."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "Nothing is cut yet.",
+   "spoken_as": "Nothing is cut yet.",
+   "heard": "Nothing is cut yet."
+  },
+  {
+   "chapter": 2,
+   "ratio": 1.0,
+   "meant": "Tube is sold to plus or minus 0.13, so every rod is measured.",
+   "spoken_as": "Tube is sold to plus or minus 0.13, so every rod is measured.",
+   "heard": "Tube is sold to plus or minus 0.13, so every rod is measured."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "The base rails no longer stand loose.",
+   "spoken_as": "The base rails no longer stand loose.",
+   "heard": "The base rails no longer stand loose."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "In the model it touches nothing yet.",
+   "spoken_as": "In the model it touches nothing yet.",
+   "heard": "in the model it touches nothing yet."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "The fan mounts behind the box and blows on its back wall while the machine runs.",
+   "spoken_as": "The fan mounts behind the box and blows on its back wall while the machine runs.",
+   "heard": "The fan mounts behind the box and blows on its back wall while the machine runs."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "The window stack is built on the table.",
+   "spoken_as": "The window stack is built on the table.",
+   "heard": "The window stack is built on the table."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "The gate passed.",
+   "spoken_as": "The gate passed.",
+   "heard": "The gate passed."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "This rail gets its T-nuts first, then a corner bracket at each end with two button heads each.",
+   "spoken_as": "This rail gets its T-nuts first, then a corner bracket at each end with two button heads each.",
+   "heard": "This rail gets its T-nuts first, then a corner bracket at each end with two button heads each."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "Two T-nuts go into the post, and the brace is carried from the table and set in place between the post and the cross-beam.",
+   "spoken_as": "Two T-nuts go into the post, and the brace is carried from the table and set in place between the post and the cross-beam.",
+   "heard": "Two t-nuts go into the post, and the brace is carried from the table and set in place  between the post and the cross beam."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "The box body goes onto the support rails, under the head.",
+   "spoken_as": "The box body goes onto the support rails, under the head.",
+   "heard": "The box body goes onto the support rails under the head."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "That is the mechanical build.",
+   "spoken_as": "That is the mechanical build.",
+   "heard": "That is the mechanical build."
+  },
+  {
+   "chapter": 3,
+   "ratio": 1.0,
+   "meant": "The cover-slide holder's screws can't reach at 25 mm.",
+   "spoken_as": "The cover-slide holder's screws can't reach at 25 millimeters.",
+   "heard": "The cover slide holder's screws can't reach at 25 millimeters."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "Rails B and C are 480 millimeters long and rail D is 212.",
+   "spoken_as": "Rails B and C are 480 millimeters long and rail D is 212.",
+   "heard": "Rails B and C are 480 millimeters long, and rail D is 212."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "Here's the power budget.",
+   "spoken_as": "Here's the power budget.",
+   "heard": "Here's the power budget."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "The Pi drives eight outputs, each through a logic module and a 24 volt relay: four gas valves, the hopper vibrator, the heater enable, the raking lights and the green safe to open lamp.",
+   "spoken_as": "The Pi drives eight outputs, each through a logic module and a 24 volt relay: four gas valves, the hopper vibrator, the heater enable, the raking lights and the green safe to open lamp.",
+   "heard": "The PI drives eight outputs, each through a logic module and a 24 volt relay.  Four gas valves, the hopper vibrator, the heater enable, the raking lights and the  green safe to open lamp."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "That's about 150 wires, each end in a ferrule and marked.",
+   "spoken_as": "That's about 150 wires, each end in a ferrule and marked.",
+   "heard": "That's about 150 wires, each end in a ferrule and marked."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "Chapter 7 runs it.",
+   "spoken_as": "Chapter 7 runs it.",
+   "heard": "Chapter 7 runs it."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "Its pin map waits for the laser's manual, so it's soldered after the laser arrives.",
+   "spoken_as": "Its pin map waits for the laser's manual, so it's soldered after the laser arrives.",
+   "heard": "Its pin map waits for the laser's manual, so it's soldered after the laser arrives."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "Three things on the station are open.",
+   "spoken_as": "Three things on the station are open.",
+   "heard": "Three things on the station are open."
+  },
+  {
+   "chapter": 4,
+   "ratio": 1.0,
+   "meant": "Each runs through a contact on the emergency stop, the lid switch, the beam tube switch, the key switch and two temperature switches, all in series.",
+   "spoken_as": "Each runs through a contact on the emergency stop, the lid switch, the beam tube switch, the key switch and two temperature switches, all in series.",
+   "heard": "Each runs through a contact on the emergency stop.  The lid switch, the beam tube switch, the key switch and two temperature switches, all  in series."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "We take about a fifth of its flow at full load.",
+   "spoken_as": "We take about a fifth of its flow at full load.",
+   "heard": "We take about a fifth of its flow at full load."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "The gas lines are drawn to the 36 inch height.",
+   "spoken_as": "The gas lines are drawn to the 36 inch height.",
+   "heard": "The gas lines are drawn to the 36-inch height."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "Flush, change the cartridge, then connect the laser and the head.",
+   "spoken_as": "Flush, change the cartridge, then connect the laser and the head.",
+   "heard": "Flush change the cartridge, then connect the laser and the head."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "Loaded, the bench carries about 282 kg.",
+   "spoken_as": "Loaded, the bench carries about 282 kilograms.",
+   "heard": "Loaded, the bench carries about 282 kilograms."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "Two ball valves allow back-flushing.",
+   "spoken_as": "Two ball valves allow back-flushing.",
+   "heard": "Two ball valves allow back flushing."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "But 5 bar is above the relief setting, and no pass figure is given.",
+   "spoken_as": "But 5 bar is above the relief setting, and no pass figure is given.",
+   "heard": "But 5 bar is above the relief setting and no pass figure is given."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "Four steel angle clips sit under the bench, one inside each leg.",
+   "spoken_as": "Four steel angle clips sit under the bench, one inside each leg.",
+   "heard": "Four steel angle clips sit under the bench, one inside each leg."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "The parts list still counts the chiller.",
+   "spoken_as": "The parts list still counts the chiller.",
+   "heard": "The parts list still counts the chiller."
+  },
+  {
+   "chapter": 5,
+   "ratio": 1.0,
+   "meant": "Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the bypass to purge air.",
+   "spoken_as": "Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the bypass to purge air.",
+   "heard": "Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the  bypass to purge air."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "Write down the plate, the position and the power, and work out the geometry with the return model before resetting the laser.",
+   "spoken_as": "Write down the plate, the position and the power, and work out the geometry with the return model before resetting the laser.",
+   "heard": "Write down the plate, the position and the power, and work out the geometry with the return  model before resetting the laser."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "Shop hours and deliveries make that spread, not the checks.",
+   "spoken_as": "Shop hours and deliveries make that spread, not the checks.",
+   "heard": "Shop hours and deliveries make that spread, not the checks."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "The scan card is limited to the dump's mouth, 62 mm across.",
+   "spoken_as": "The scan card is limited to the dump's mouth, 62 millimeters across.",
+   "heard": "The scan card is limited to the dump's mouth, 62 millimeters across."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "On the scope, check the levels and the laser delays against the list.",
+   "spoken_as": "On the scope, check the levels and the laser delays against the list.",
+   "heard": "On the scope, check the levels and the laser delays against the list."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "A ground stud is not a bond, and anodized joints and hinges don't count.",
+   "spoken_as": "A ground stud is not a bond, and anodized joints and hinges don't count.",
+   "heard": "A ground stud is not a bond, and anodized joints and hinges don't count."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "The ladders need a plate at the powder plane.",
+   "spoken_as": "The ladders need a plate at the powder plane.",
+   "heard": "The ladders need a plate at the powder plane."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "Now the test Edison ranked first.",
+   "spoken_as": "Now the test Edison ranked first.",
+   "heard": "Now the test Edison ranked first."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "A qualified electrician reviews the wiring, which hasn't happened yet.",
+   "spoken_as": "A qualified electrician reviews the wiring, which hasn't happened yet.",
+   "heard": "A qualified electrician reviews the wiring, which hasn't happened yet."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "Read the rating label too, for the voltage and the country of manufacture.",
+   "spoken_as": "Read the rating label too, for the voltage and the country of manufacture.",
+   "heard": "Read the rating label too, for the voltage and the country of manufacture."
+  },
+  {
+   "chapter": 6,
+   "ratio": 1.0,
+   "meant": "Some of this belongs to other chapters.",
+   "spoken_as": "Some of this belongs to other chapters.",
+   "heard": "Some of this belongs to other chapters."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "With no dwell at all it would be 6.5.",
+   "spoken_as": "With no dwell at all it would be 6.5.",
+   "heard": "With no dwell at all it would be 6.5."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "In the simulation that takes 8.8 minutes after the purge, so the machine is ready 23 minutes after the start.",
+   "spoken_as": "In the simulation that takes 8.8 minutes after the purge, so the machine is ready 23 minutes after the start.",
+   "heard": "in the simulation that takes 8.8 minutes after the purge,  so the machine is ready 23 minutes after the start."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "The simulated build used 3.5 cubic meters of argon.",
+   "spoken_as": "The simulated build used 3.5 cubic meters of argon.",
+   "heard": "The simulated build used 3.5 cubic meters of argon."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "So every hands-on step in this chapter is a person's.",
+   "spoken_as": "So every hands-on step in this chapter is a person's.",
+   "heard": "So every hands-on step in this chapter is a person's."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "Don't vacuum fresh condensate, and don't blow it off.",
+   "spoken_as": "Don't vacuum fresh condensate, and don't blow it off.",
+   "heard": "Don't vacuum-fresh condensate and don't blow it off."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "The cord lays about a tenth of a gram, twice what the layer needs, so the far edge isn't short.",
+   "spoken_as": "The cord lays about a tenth of a gram, twice what the layer needs, so the far edge isn't short.",
+   "heard": "The cord lays about a tenth of a gram twice what the layer needs, so the far edge isn't  short."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "Its simulated jobs take 8 to 31 seconds each.",
+   "spoken_as": "Its simulated jobs take 8 to 31 seconds each.",
+   "heard": "Its simulated jobs take 8 to 31 seconds each."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "It started level with the well top; after 500 layers it is 15 mm down.",
+   "spoken_as": "It started level with the well top; after 500 layers it is 15 millimeters down.",
+   "heard": "It started level with the well top.  After 500 layers, it is 15 millimeters down."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "And about 25 grams of excess goes to the overflow, more than its 12 cubic centimeter slot holds.",
+   "spoken_as": "And about 25 grams of excess goes to the overflow, more than its 12 cubic centimeter slot holds.",
+   "heard": "and about 25 grams of excess goes to the overflow.  More than its 12 cubic centimeter slot holds."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Zero the analyzer, plot the filter's pressure drop, and count the spares.",
+   "spoken_as": "Zero the analyzer, plot the filter's pressure drop, and count the spares.",
+   "heard": "Zero the analyzer, plot the filter's pressure drop, and count the spares."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "On the commercial machine, 63 of 77 days are waiting for a visit or parts.",
+   "spoken_as": "On the commercial machine, 63 of 77 days are waiting for a visit or parts.",
+   "heard": "On the commercial machine, 63 of 77 days are waiting for a visit or parts."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The window ring runs warm: a warning at 55 °C, a stop at 65.",
+   "spoken_as": "The window ring runs warm: a warning at 55 degrees Celsius, a stop at 65.",
+   "heard": "The window ring runs warm, a warning at 55 degrees Celsius, a stop at 65."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "After the build, the plate cools under argon before air comes in.",
+   "spoken_as": "After the build, the plate cools under argon before air comes in.",
+   "heard": "After the build, the plate cools under argon before air comes in."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "As designed there's no spare window or lens, so damage means days to weeks of waiting.",
+   "spoken_as": "As designed there's no spare window or lens, so damage means days to weeks of waiting.",
+   "heard": "As designed, there's no spare window or lens, so damage means days to weeks of waiting."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "While it builds, the supervisor stops on high oxygen, a hot window ring or box air, a stage fault, or lost cooling.",
+   "spoken_as": "While it builds, the supervisor stops on high oxygen, a hot window ring or box air, a stage fault, or lost cooling.",
+   "heard": "While it builds, the supervisor stops on high oxygen, a hot window ring or box air, a stage  fault or lost cooling."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The fix is a fresh slide, in minutes; burned-in spots never clean off.",
+   "spoken_as": "The fix is a fresh slide, in minutes; burned-in spots never clean off.",
+   "heard": "The fix is a fresh slide in minutes.  Burned in spots never clean off."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises.",
+   "spoken_as": "As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises.",
+   "heard": "As the filter loads, the flow over the bed falls, the plume lingers and porosity rises."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "That waiting dominates is not.",
+   "spoken_as": "That waiting dominates is not.",
+   "heard": "That waiting dominates is not."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "A hard strike can bend the carriage or jam the stage inside the box.",
+   "spoken_as": "A hard strike can bend the carriage or jam the stage inside the box.",
+   "heard": "A hard strike can bend the carriage or jam the stage inside the box."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The plate must be bead-blasted: matte, with no mirror image of a lamp.",
+   "spoken_as": "The plate must be bead-blasted: matte, with no mirror image of a lamp.",
+   "heard": "The plate must be bead blasted, matte with no mirror image of a lamp."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "After a back-reflection stop, inspect the plate and the layer before anything else, then the fiber and the collimator.",
+   "spoken_as": "After a back-reflection stop, inspect the plate and the layer before anything else, then the fiber and the collimator.",
+   "heard": "After a back reflection stop, inspect the plate and the layer before anything else, then the  fiber and the collimator."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "At the end, one file holds the samples, a row per layer marked complete or not, the fault codes, and the layer markers.",
+   "spoken_as": "At the end, one file holds the samples, a row per layer marked complete or not, the fault codes, and the layer markers.",
+   "heard": "At the end, one file holds the samples.  A row per layer marked complete or not.  The fault codes and the layer markers."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Read the head's status through the card, check its 15 V supplies on a current-limited bench supply, then try the spare cable.",
+   "spoken_as": "Read the head's status through the card, check its 15 volt supplies on a current-limited bench supply, then try the spare cable.",
+   "heard": "Read the head's status through the card, check its 15 volt supplies on a current limited  bench supply, then try the spare cable."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "In Shanghai in 2023, one killed two people.",
+   "spoken_as": "In Shanghai in 2023, one killed two people.",
+   "heard": "In Shanghai in 2023, one killed two people."
+  }
+ ]
+}

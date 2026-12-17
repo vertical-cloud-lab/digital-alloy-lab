@@ -1,0 +1,3873 @@
+{
+ "chapter": 8,
+ "title": "Maintenance and failure recovery",
+ "beats": [
+  {
+   "id": "8.0001",
+   "section": "Chapter 8",
+   "heading": "Maintenance and failure recovery",
+   "say": "Chapter eight: maintenance and failure recovery. First the scheduled service, task by task. Then the likely faults, ranked by the downtime they cost, and for each: the symptom, the diagnosis, the fix, the cost, and a safe restart.",
+   "visual": {
+    "type": "title",
+    "text": "8 · Maintenance and failure recovery",
+    "sub": "Scheduled service, then the likely faults, ranked, and how to recover from each"
+   },
+   "facts": [],
+   "gap": ""
+  },
+  {
+   "id": "8.0002",
+   "section": "Chapter 8",
+   "heading": "Where this chapter's numbers come from",
+   "say": "Every number here comes from the reliability study for issue 448. Nobody publishes how often these machines are down, so most of its rates are estimates, and they are tagged that way.",
+   "visual": {
+    "type": "list",
+    "title": "The reliability study (desktop-lpbf/reliability/)",
+    "rows": [
+     {
+      "text": "Causes of downtime, each with mechanism and sources",
+      "value": "27",
+      "tag": "source"
+     },
+     {
+      "text": "Simulated years per scenario, Monte Carlo",
+      "value": "20,000",
+      "tag": "model"
+     },
+     {
+      "text": "First-hand reports of outages, fires, failed makers",
+      "value": "38",
+      "tag": "source"
+     },
+     {
+      "text": "University and lab equipment pages read",
+      "value": "65 of 73",
+      "tag": "source"
+     },
+     {
+      "text": "Literature reviews on Edison",
+      "value": "8",
+      "tag": "source"
+     },
+     {
+      "text": "Measured fleet downtime found",
+      "value": "none",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Study",
+     "v": "issue 448, merged 2026-12-15",
+     "tag": "source"
+    },
+    {
+     "k": "Causes",
+     "v": "27",
+     "tag": "source"
+    },
+    {
+     "k": "Rates",
+     "v": "mostly estimates",
+     "tag": "estimate"
+    },
+    {
+     "k": "Measured downtime",
+     "v": "none published",
+     "tag": "gap"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0003",
+   "section": "Chapter 8",
+   "heading": "FT-1's first year: 59 % available as designed",
+   "say": "As designed, FT-1 would be available about 59 % of its first year: 103 working days down. With the study's changes, about 84 %. A commercial machine in a university lab: 69 %.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/availability.png"
+   },
+   "facts": [
+    {
+     "k": "As designed",
+     "v": "59 % (49–68)",
+     "tag": "model"
+    },
+    {
+     "k": "With the changes",
+     "v": "84 % (77–91)",
+     "tag": "model"
+    },
+    {
+     "k": "Commercial, university lab",
+     "v": "69 % (58–81)",
+     "tag": "model"
+    },
+    {
+     "k": "Days down a year",
+     "v": "103 → 39",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0004",
+   "section": "Chapter 8",
+   "heading": "Most of the downtime is waiting for parts",
+   "say": "Of those 103 days, 66 are spent waiting for parts: the used laser, scan head, card and lens have no spares. Spares on the shelf alone lift FT-1 to 74 %.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/downtime-split.png"
+   },
+   "facts": [
+    {
+     "k": "As designed",
+     "v": "26 / 12 / 66 d",
+     "tag": "model"
+    },
+    {
+     "k": "With the changes",
+     "v": "18 / 5 / 16 d",
+     "tag": "model"
+    },
+    {
+     "k": "Split",
+     "v": "hands-on / person / parts"
+    },
+    {
+     "k": "Spares only",
+     "v": "74 %",
+     "tag": "model"
+    },
+    {
+     "k": "Procedures and fixes only",
+     "v": "70 %",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0005",
+   "section": "Chapter 8",
+   "heading": "This plan assumes the study's changes",
+   "say": "The service plan here assumes the study's changes. They are proposals, not yet in the design files. Where a step depends on one that isn't written or bought, a red banner says so.",
+   "visual": {
+    "type": "list",
+    "title": "The changes, in five kinds",
+    "rows": [
+     {
+      "text": "Spares on the shelf: slides, window, lens, head, card, laser",
+      "value": "$6,000–12,000",
+      "tag": "estimate"
+     },
+     {
+      "text": "Gauges: HEPA pressure drop, box pressure, argon transducers"
+     },
+     {
+      "text": "Checks scripted in ftctl, hold and resume after a stop",
+      "value": "software"
+     },
+     {
+      "text": "Procedures agreed with EHS: filter change, incidents"
+     },
+     {
+      "text": "Three trained operators",
+      "value": "20–40 person-hours",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "All the changes",
+     "v": "$9,500–24,000",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spares",
+     "v": "$6,000–12,000",
+     "tag": "estimate"
+    },
+    {
+     "k": "Without 2nd laser, head, card",
+     "v": "$3,000–5,500",
+     "tag": "estimate"
+    },
+    {
+     "k": "Status",
+     "v": "proposals in causes.csv"
+    }
+   ],
+   "gap": "Not adopted yet: the changes are proposals in desktop-lpbf/reliability/causes.csv"
+  },
+  {
+   "id": "8.0006",
+   "section": "Scheduled service",
+   "heading": "The schedule at a glance",
+   "say": "The whole schedule: about 15 minutes a day, half an hour before each build, up to an hour after it, under an hour a week, and about two hours a month.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/schedule.png"
+   },
+   "facts": [
+    {
+     "k": "Daily",
+     "v": "15 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Before a build",
+     "v": "26–28 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "After a build",
+     "v": "37–57 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Weekly",
+     "v": "50 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Monthly",
+     "v": "115 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Source",
+     "v": "maintenance-plan.md"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0007",
+   "section": "Scheduled service",
+   "heading": "Daily: room O₂, cooling, argon, the log",
+   "say": "Once a day it runs: the room oxygen monitor reads about 20.9 % and self-tests, the cooling flows before the laser comes on, the argon covers the day's builds, and someone reads the filter's pressure drop and the log.",
+   "visual": {
+    "type": "list",
+    "title": "Daily, on days the machine runs",
+    "rows": [
+     {
+      "text": "Start of day: the room O₂ monitor reads about 20.9 % and its self-test passes",
+      "value": "1 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Chiller or cooling loop on, at its setpoint, and flowing before the laser is switched on",
+      "value": "2 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Count full argon cylinders against the day's builds",
+      "value": "2 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Read the HEPA's pressure drop and yesterday's build log",
+      "value": "5 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "End of day: laser off and keyed off, argon closed at the cylinders, powder and waste in closed, labeled metal containers",
+      "value": "5 min",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Interval",
+     "v": "once a day it runs"
+    },
+    {
+     "k": "Time",
+     "v": "15 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "X2, G3, C1, G5, G1",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "none"
+    },
+    {
+     "k": "Who",
+     "v": "one trained operator"
+    }
+   ],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "8.0008",
+   "section": "Scheduled service",
+   "heading": "Daily: shut down, and prove the chain",
+   "say": "At the end of the day: laser keyed off, argon closed, powder in closed metal cans. The control design also asks for a daily proof test of the interlock chain; the maintenance plan tests it monthly.",
+   "visual": {
+    "type": "list",
+    "title": "End of the day, and the chain proof test",
+    "rows": [
+     {
+      "text": "Laser off and keyed off"
+     },
+     {
+      "text": "Argon closed at the cylinders"
+     },
+     {
+      "text": "Powder and waste in closed, labeled metal containers",
+      "value": "5 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Proof test: E-stop, key, lid, beam tube, one at a time",
+      "value": "daily?",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Proof test",
+     "v": "commission.chain_proof_test"
+    },
+    {
+     "k": "Control README",
+     "v": "daily, laser off"
+    },
+    {
+     "k": "Maintenance plan",
+     "v": "monthly"
+    }
+   ],
+   "gap": "Open: the chain proof test is daily in control/README.md §2.2, monthly in the maintenance plan"
+  },
+  {
+   "id": "8.0009",
+   "section": "Every build: before",
+   "heading": "Before each build: a fresh cover slide",
+   "say": "Before every build, fit a clean cover slide under the window; the lid is open anyway. Clean the old one with isopropanol, hold it to a light, and scrap it if it's pitted or burned.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 70.04,
+    "t1": 73.35,
+    "crop": "v4",
+    "caption": "The cover slide goes into its holder under the window (v4)"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "Ø100 × 1 mm fused-silica slide",
+     "tag": "source"
+    },
+    {
+     "k": "Stock",
+     "v": "20 slides, $24.50–30.00 each",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "by hand; isopropanol, lens tissue, gloves"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "O1, O2",
+     "tag": "source"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.7 points",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0010",
+   "section": "Every build: before",
+   "heading": "Before each build: the blade's silicone cord",
+   "say": "Look along the blade's silicone cord. At any nick, cut a new one from stock: a nick streaks every layer after it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 173.32,
+    "t1": 182.11,
+    "crop": "v4",
+    "caption": "The cord and its clamp on the hopper (v4)"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "3 mm silicone cord, 46 mm long",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × M2 button head",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "1.3 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Stock",
+     "v": "$20–50 a length",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "R1, R2",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0011",
+   "section": "Every build: before",
+   "heading": "Before each build: clear the piston gap",
+   "say": "Vacuum the gap around the plate, then run the piston through a full stroke while the supervisor reads its current. Rising current means fines in the 0.1 mm gap.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 146.5,
+    "t1": 158.4,
+    "crop": "v4",
+    "caption": "The plate, the well block and the rope wiper (v4)"
+   },
+   "facts": [
+    {
+     "k": "Gap",
+     "v": "0.1 mm radial",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "vacuum rated for metal dust"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "P1",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not written yet: the stroke-current check in ftctl"
+  },
+  {
+   "id": "8.0012",
+   "section": "Every build: before",
+   "heading": "Before each build: dried powder, dose set for the lot",
+   "say": "Load powder from a dried lot, sealed until now, and log its time in air: for aluminum, water matters more than oxygen. The hopper's dose is calibrated for each lot.",
+   "visual": {
+    "type": "list",
+    "title": "Powder for this build",
+    "rows": [
+     {
+      "text": "Dried in the vacuum oven, overnight, ahead of time"
+     },
+     {
+      "text": "Sealed until now; time in air logged"
+     },
+     {
+      "text": "Dose calibrated for this lot: 3 doses × 6 pulse lengths",
+      "value": "18 doses",
+      "tag": "source"
+     },
+     {
+      "text": "Dose and spread test: 20 cycles, spread varies under 15 %",
+      "value": "CV < 15 %",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Drying",
+     "v": "overnight, ahead of time"
+    },
+    {
+     "k": "Calibration",
+     "v": "commission.dose_calibration"
+    },
+    {
+     "k": "Guards against",
+     "v": "H1, H2",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0013",
+   "section": "Every build: before",
+   "heading": "Before each build: argon and cooling",
+   "say": "The argon on the manifold must cover the build plus 30 %, with a full cylinder standing by. A build of three test bars uses two or three cylinders. Then check the cooling flow.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 352.93,
+    "t1": 365.53,
+    "crop": "v4",
+    "caption": "The two-cylinder header and its regulator (v4)"
+   },
+   "facts": [
+    {
+     "k": "Argon, three test bars",
+     "v": "15–24 std m³",
+     "tag": "model"
+    },
+    {
+     "k": "Margin",
+     "v": "build + 30 %",
+     "tag": "estimate"
+    },
+    {
+     "k": "Cylinders",
+     "v": "2–3 size 300 a build",
+     "tag": "model"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "G5, C1",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not in the design yet: pressure transducers on the argon manifold"
+  },
+  {
+   "id": "8.0014",
+   "section": "Every build: before",
+   "heading": "Before each build: a bead-blasted plate",
+   "say": "The plate must be bead-blasted: matte, with no mirror image of a lamp. It sends about 0.04 W back toward the fiber; an as-machined plate, up to 2. The first layers go on powder.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/analysis/optics/back-reflection/img/surface_finish_16mm.png",
+    "caption": "Back reflection by surface finish (back-reflection analysis, issue 451)"
+   },
+   "facts": [
+    {
+     "k": "Bead-blasted",
+     "v": "about 0.04 W back",
+     "tag": "model"
+    },
+    {
+     "k": "As-machined or ground",
+     "v": "0.2–2 W back",
+     "tag": "model"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "L2",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0015",
+   "section": "Every build: before",
+   "heading": "Arming: what the supervisor checks",
+   "say": "At arming, the supervisor checks the safety relay and the laser's status, and won't arm on a back-reflection alarm. The plan wants it to name an open contact, but only the lid has its own input.",
+   "visual": {
+    "type": "list",
+    "title": "At arming (automatic)",
+    "rows": [
+     {
+      "text": "Safety relay closed: E-stop, lid, beam tube, key, 4 thermal switches",
+      "value": "SAFETY_OK",
+      "tag": "source"
+     },
+     {
+      "text": "Laser supply on, no fault bits",
+      "value": "STA word",
+      "tag": "source"
+     },
+     {
+      "text": "No standing back-reflection alarm",
+      "value": "STA bit 3",
+      "tag": "source"
+     },
+     {
+      "text": "Name the open contact",
+      "value": "lid only",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time",
+     "v": "automatic"
+    },
+    {
+     "k": "Guards against",
+     "v": "L3, L2",
+     "tag": "source"
+    },
+    {
+     "k": "Inputs to the Pi",
+     "v": "SAFETY_OK, LID_CLOSED"
+    }
+   ],
+   "gap": "Not designed yet: an input per contact, so ftctl can name the open one"
+  },
+  {
+   "id": "8.0016",
+   "section": "Every build: before",
+   "heading": "The purge: a pressure-decay check, then O₂",
+   "say": "Close the vent at +10 mbar and watch the pressure for 60 seconds; a fast decay means a leak, likely the door gasket. Then purge to under 1000 ppm, with both oxygen sensors agreeing.",
+   "visual": {
+    "type": "list",
+    "title": "Purge, before every build",
+    "rows": [
+     {
+      "text": "Vent closed at +10 mbar, watch 60 s",
+      "value": "decay check",
+      "tag": "estimate"
+     },
+     {
+      "text": "Trace cell sampling at least",
+      "value": "90 s",
+      "tag": "estimate"
+     },
+     {
+      "text": "Box O₂ before the first layer",
+      "value": "< 1000 ppm",
+      "tag": "source"
+     },
+     {
+      "text": "Trace and percent sensors agree",
+      "value": "cross-check"
+     },
+     {
+      "text": "Purge time, CFD (low diffuser)",
+      "value": "3.1 min",
+      "tag": "model"
+     },
+     {
+      "text": "Purge time, ftctl's simulated build",
+      "value": "14.6 min",
+      "tag": "model"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time",
+     "v": "6–8 min, mostly waiting",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "G4, G3",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl)"
+  },
+  {
+   "id": "8.0017",
+   "section": "Every build: during and after",
+   "heading": "During the build: what stops it",
+   "say": "While it builds, the supervisor stops on high oxygen, a hot window ring or box air, a stage fault, or lost cooling. The plan adds trends: the window per layer, recoater current, and a camera frame per spread.",
+   "visual": {
+    "type": "list",
+    "title": "Watched while it builds",
+    "rows": [
+     {
+      "text": "Box O₂ while scanning: abort above",
+      "value": "1500 ppm",
+      "tag": "estimate"
+     },
+     {
+      "text": "Window ring: warn / stop",
+      "value": "55 / 65 °C",
+      "tag": "estimate"
+     },
+     {
+      "text": "Box air: hold / stop",
+      "value": "45 / 50 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Stage: stall flag, or position error over",
+      "value": "0.05 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Scan-head cooling flow",
+      "value": "switch",
+      "tag": "source"
+     },
+     {
+      "text": "Recoater current every stroke; camera frame each spread",
+      "value": "not written",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Fault codes",
+     "v": "26",
+     "tag": "source"
+    },
+    {
+     "k": "Polled",
+     "v": "every 0.05 s",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not written yet: the per-stroke current log and the camera check (the Pi's camera code)"
+  },
+  {
+   "id": "8.0018",
+   "section": "Every build: during and after",
+   "heading": "After the build: cool, recover, wipe down",
+   "say": "After the build, the plate cools under argon before air comes in. Sieve the powder in the glovebox or with a respirator, never blow it off with compressed air, and wipe the box down wet.",
+   "visual": {
+    "type": "list",
+    "title": "After every build",
+    "rows": [
+     {
+      "text": "Cool under argon",
+      "value": "automatic"
+     },
+     {
+      "text": "Recover and sieve the powder in the glovebox or with a respirator and nitrile gloves",
+      "value": "20-40 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Wipe the box down wet",
+      "value": "15 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Log any stop in the downtime log, and anything else unusual in the build log",
+      "value": "2 min",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Vent below",
+     "v": "plate 60 °C",
+     "tag": "estimate"
+    },
+    {
+     "k": "Lid opens at",
+     "v": "O₂ ≥ 19.5 %",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "37–57 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "PPE",
+     "v": "respirator, nitrile gloves"
+    },
+    {
+     "k": "Guards against",
+     "v": "G1, H1, X2",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0019",
+   "section": "Every build: during and after",
+   "heading": "Every stop gets a row in the downtime log",
+   "say": "Every stop that takes FT-1 out of service gets a row in the downtime log. The columns are what the model needs, so after a year the log replaces the estimates.",
+   "visual": {
+    "type": "table",
+    "title": "desktop-lpbf/reliability/downtime-log.csv",
+    "cols": [
+     "Column",
+     "What goes in it"
+    ],
+    "rows": [
+     [
+      "date, build_id",
+      "the day it began; the build running"
+     ],
+     [
+      "cause_id",
+      "the cause's id (G1, X3 ...), or NEW with a note"
+     ],
+     [
+      "during_build, build_lost",
+      "1 or 0: was a build running; was it scrapped"
+     ],
+     [
+      "hands_on_h",
+      "hours out of service for the work itself"
+     ],
+     [
+      "wait_service_d, wait_for",
+      "working days waiting for a person, and whom"
+     ],
+     [
+      "wait_parts_d",
+      "working days waiting for a part"
+     ],
+     [
+      "part, part_cost_usd",
+      "the part replaced, and its cost"
+     ],
+     [
+      "notes",
+      "anything else, such as the layer a held build resumed at"
+     ]
+    ]
+   },
+   "facts": [
+    {
+     "k": "Rows logged so far",
+     "v": "0",
+     "tag": "source"
+    },
+    {
+     "k": "Columns",
+     "v": "12",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min a stop",
+     "tag": "estimate"
+    },
+    {
+     "k": "At a year",
+     "v": "rates from the log (Jeffreys)"
+    }
+   ],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "8.0020",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "Weekly, or every 10 builds",
+   "say": "Weekly, or every ten builds: inspect the window's top face, the door gasket, the rod gland, the fiber's route and the coolant. Zero the analyzer, plot the filter's pressure drop, and count the spares.",
+   "visual": {
+    "type": "list",
+    "title": "Weekly, or every 10 builds",
+    "rows": [
+     {
+      "text": "Window top face, door gasket, rod's O-ring gland",
+      "value": "15 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Fiber route (no bend under 200 mm), cap; coolant, strainer",
+      "value": "10 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Trace analyzer zeroed on dry argon; room monitor self-test",
+      "value": "10 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Plot the HEPA's pressure drop against builds",
+      "value": "5 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Count the spares; reorder anything used",
+      "value": "5 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "If software changed: fresh PC and SD-card images",
+      "value": "15 min",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time",
+     "v": "50 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Clean HEPA",
+     "v": "about 0.25 kPa",
+     "tag": "source"
+    },
+    {
+     "k": "HEPA limit",
+     "v": "the element's rated final drop",
+     "tag": "gap"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key for the gland plate",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not chosen yet: the HEPA element's rated final pressure drop, which sets the change",
+   "min_s": 7
+  },
+  {
+   "id": "8.0021",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "Monthly: laser power into the dump",
+   "say": "Monthly, fire the laser into the water-cooled dump at three settings and compare with the log. Lasers fade quietly: one Swiss center's gave 150 W while showing 200.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 164.0,
+    "t1": 173.0,
+    "crop": "v4",
+    "caption": "The water-cooled beam dump (v4)"
+   },
+   "facts": [
+    {
+     "k": "Settings",
+     "v": "3, against the log",
+     "tag": "source"
+    },
+    {
+     "k": "Part",
+     "v": "water-cooled 1 kW beam dump",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "30 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Pass band",
+     "v": "not set",
+     "tag": "gap"
+    },
+    {
+     "k": "Guards against",
+     "v": "L1",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not set yet: how far the measured power may drift before the laser is suspect"
+  },
+  {
+   "id": "8.0022",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "Monthly: focus ladder and scanner grid",
+   "say": "Then a focus ladder and a scanner grid on a bead-blasted plate, level or leaning away from the lens axis. Never toward it: a polished plate tilted 10° can return over 200 W into the fiber.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/analysis/optics/back-reflection/img/tilted_ladder_plate.png",
+    "caption": "Power into the fiber from a tilted ladder plate (back-reflection analysis)"
+   },
+   "facts": [
+    {
+     "k": "Ladder",
+     "v": "50 W, 500 mm/s, 5 mm lines",
+     "tag": "source"
+    },
+    {
+     "k": "Plate heights",
+     "v": "−1 to +1 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Polished, 10° toward axis",
+     "v": "217–225 W back",
+     "tag": "model"
+    },
+    {
+     "k": "Melt pool, tilted sideways",
+     "v": "23 W back",
+     "tag": "model"
+    },
+    {
+     "k": "Time",
+     "v": "30 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "O1, O3, L2",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0023",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "Monthly: O₂, interlocks, leaks, heater leads",
+   "say": "Also monthly: bump-test the room oxygen monitor, test every interlock with the guide laser only, hold the closed box at +10 mbar for ten minutes, and check the heater leads and thermocouples.",
+   "visual": {
+    "type": "list",
+    "title": "Monthly, the rest",
+    "rows": [
+     {
+      "text": "Bump-test the room O₂ monitor with its kit",
+      "value": "10 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Each interlock switch and the E-stop, guide laser only",
+      "value": "15 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Slow leak test: closed box at +10 mbar for 10 min",
+      "value": "15 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Heater leads: strain relief; each thermocouple vs a reference",
+      "value": "15 min",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Monthly total",
+     "v": "about 115 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Sessions a year",
+     "v": "12 monthly + 2 six-monthly",
+     "tag": "estimate"
+    },
+    {
+     "k": "Guards against",
+     "v": "G3, X2, L3, G4, P2",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not written yet: the monthly checks scripted in ftctl's commissioning module"
+  },
+  {
+   "id": "8.0024",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "Every six months, and at a year",
+   "say": "Every six months, span-check the trace analyzer against a certified gas, and service the cooling. At a year, the downtime log replaces the model's estimates.",
+   "visual": {
+    "type": "list",
+    "title": "Every six months, and at a year",
+    "rows": [
+     {
+      "text": "Trace analyzer: span check with certified low-O₂ gas",
+      "value": "6 months",
+      "tag": "source"
+     },
+     {
+      "text": "Chiller coolant and filter, to its maker's schedule",
+      "value": "6 months",
+      "tag": "source"
+     },
+     {
+      "text": "Building loop, if used: filter cartridge / water",
+      "value": "6 months / yearly",
+      "tag": "source"
+     },
+     {
+      "text": "Log → model-inputs.csv → rerun the model",
+      "value": "at a year",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Span gas",
+     "v": "$150–300",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spare cell",
+     "v": "$300–600",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "not given",
+     "tag": "gap"
+    },
+    {
+     "k": "Guards against",
+     "v": "G3, C1",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not quoted: the certified span gas and the spare analyzer cell"
+  },
+  {
+   "id": "8.0025",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "The filter change: when, and why it matters",
+   "say": "The filter is changed by its pressure drop, not the calendar. It holds aluminum condensate that can ignite in air, and filter changes are when these fires happen. In Shanghai in 2023, one killed two people.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 602.99,
+    "t1": 615.4,
+    "crop": "v4",
+    "caption": "The exhaust HEPA filter on its cradle (v4)"
+   },
+   "facts": [
+    {
+     "k": "Changes",
+     "v": "2–8 per 250 running days",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "0.5–2 h once practiced",
+     "tag": "estimate"
+    },
+    {
+     "k": "NIST's M270",
+     "v": "about 1 h, two people",
+     "tag": "source"
+    },
+    {
+     "k": "AlSi10Mg dust, min. ignition",
+     "v": "80 mJ",
+     "tag": "source"
+    },
+    {
+     "k": "Guards against",
+     "v": "G1, X2",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0026",
+   "section": "Weekly, monthly, six-monthly",
+   "heading": "The filter change: what the procedure must settle",
+   "say": "The procedure isn't written. With EHS it must settle: two people in protective gear and no ignition sources; bagging the element out under argon; passivating it and venting any hydrogen; and grounding everything.",
+   "visual": {
+    "type": "list",
+    "title": "The filter procedure must settle",
+    "rows": [
+     {
+      "text": "Two people, PPE, no ignition sources, Class D or dry sand",
+      "value": "2 people",
+      "tag": "source"
+     },
+     {
+      "text": "Bag-out under argon: the element never meets air"
+     },
+     {
+      "text": "Passivation or disposal; water on aluminum gives hydrogen"
+     },
+     {
+      "text": "Bonding and grounding: housing, bag or can, person"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Spare elements",
+     "v": "2 at $50–150",
+     "tag": "estimate"
+    },
+    {
+     "k": "Agreed with",
+     "v": "EHS and the waste contractor"
+    },
+    {
+     "k": "When",
+     "v": "before the first aluminum build"
+    }
+   ],
+   "gap": "Not written yet: the filter procedure, to be agreed with EHS before the first aluminum build"
+  },
+  {
+   "id": "8.0027",
+   "section": "Spares",
+   "heading": "Spares on the shelf: the optics and the laser",
+   "say": "The spares start with the optics: twenty cover slides, a window, a lens, a second scan head and card, and a second used laser, worth buying once the first set has proven itself.",
+   "visual": {
+    "type": "table",
+    "title": "Spares (1 of 3)",
+    "cols": [
+     "Spare",
+     "Qty",
+     "Total",
+     "For"
+    ],
+    "rows": [
+     [
+      "Cover slides, Ø100 × 1 mm fused silica, JGS2",
+      "20",
+      "$490-600",
+      "O1"
+     ],
+     [
+      "Chamber window, Ø100 × 5 mm fused silica, NIR II coat",
+      "1",
+      "$905",
+      "O2"
+     ],
+     [
+      "f-theta lens, f = 254 mm (used)",
+      "1",
+      "$0-540",
+      "O2"
+     ],
+     [
+      "Scan head (used)",
+      "1",
+      "$1,286-1,360",
+      "O3"
+     ],
+     [
+      "Scan card (used)",
+      "1",
+      "$400",
+      "O3"
+     ],
+     [
+      "XY2-100 cable and ±15 V supply",
+      "1",
+      "$60-150",
+      "O3"
+     ],
+     [
+      "Single-mode fiber laser, 200-500 W (used)",
+      "1",
+      "$1,300-5,000",
+      "L1, L2"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "estimate",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "8.0028",
+   "section": "Spares",
+   "heading": "Spares: switches, filters, seals, made parts",
+   "say": "Then an interlock switch and a safety relay, filter elements, a fan, an analyzer cell, seals, cord stock, and a spare plate and well block made with the first batch.",
+   "visual": {
+    "type": "table",
+    "title": "Spares (2 of 3)",
+    "cols": [
+     "Spare",
+     "Qty",
+     "Total",
+     "For"
+    ],
+    "rows": [
+     [
+      "Tongue switch with key",
+      "1",
+      "$111",
+      "L3"
+     ],
+     [
+      "Safety relay",
+      "1",
+      "$200-300",
+      "L3"
+     ],
+     [
+      "HEPA elements",
+      "2",
+      "$100-300",
+      "G1"
+     ],
+     [
+      "Box fan",
+      "1",
+      "$54-75",
+      "G2"
+     ],
+     [
+      "Trace-analyzer cell",
+      "1",
+      "$300-600",
+      "G3"
+     ],
+     [
+      "Door gasket, O-rings, fittings",
+      "1 set",
+      "$50-150",
+      "G4"
+     ],
+     [
+      "Silicone cord, 3 mm",
+      "1 length",
+      "$20-50",
+      "R1"
+     ],
+     [
+      "Plate and well block, made with the first batch",
+      "1",
+      "$250-650",
+      "P1"
+     ]
+    ],
+    "tags": [
+     "source",
+     "estimate",
+     "source",
+     "source",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "8.0029",
+   "section": "Spares",
+   "heading": "Spares: heat, feed and controls",
+   "say": "Last, heaters, thermocouples, a hopper, a sieve screen, a spare Pi and a drive for the disk image. In all, 6,000 to 12,000 dollars; 3,000 to 5,500 without the second laser, head and card.",
+   "visual": {
+    "type": "table",
+    "title": "Spares (3 of 3)",
+    "cols": [
+     "Spare",
+     "Qty",
+     "Total",
+     "For"
+    ],
+    "rows": [
+     [
+      "Cartridge heaters, 24 V 50 W",
+      "2",
+      "$40-60",
+      "P2"
+     ],
+     [
+      "Thermocouples, type K",
+      "2",
+      "$30-60",
+      "P2"
+     ],
+     [
+      "Hopper and blade clamp, made",
+      "1",
+      "$80-200",
+      "H2"
+     ],
+     [
+      "Sieve screen",
+      "1",
+      "$50-150",
+      "H1"
+     ],
+     [
+      "Raspberry Pi 5 with SD card",
+      "1",
+      "$100-140",
+      "S1"
+     ],
+     [
+      "MCC 134 or MCC 128 HAT for the Pi",
+      "1",
+      "$153-199",
+      "S1"
+     ],
+     [
+      "SSD for the PC's disk image",
+      "1",
+      "$50-100",
+      "S2"
+     ]
+    ],
+    "tags": [
+     "source",
+     "estimate",
+     "source",
+     "estimate",
+     "source",
+     "source",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "8.0030",
+   "section": "When something fails",
+   "heading": "When something fails: hardware first",
+   "say": "When something fails, the hard-wired chain acts first: the safety relay cuts the laser, the limit controller cuts the heaters, the room monitor shuts the argon. Then the supervisor stops the scan and the stages and records the fault.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-flow.png"
+   },
+   "facts": [
+    {
+     "k": "Fault codes",
+     "v": "26 in faults.py",
+     "tag": "source"
+    },
+    {
+     "k": "Relay outputs drop",
+     "v": "within 15 ms",
+     "tag": "source"
+    },
+    {
+     "k": "Laser diodes off",
+     "v": "within 500 ms",
+     "tag": "source"
+    },
+    {
+     "k": "Pi watchdog",
+     "v": "5 s",
+     "tag": "source"
+    },
+    {
+     "k": "Tests",
+     "v": "each fault ends in a safe stop"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0031",
+   "section": "When something fails",
+   "heading": "What the supervisor logs",
+   "say": "Events are written line by line, so they survive a crash. At the end, one file holds the samples, a row per layer marked complete or not, the fault codes, and the layer markers.",
+   "visual": {
+    "type": "list",
+    "title": "The build log (logger.py)",
+    "rows": [
+     {
+      "text": "Events as JSON lines while it runs: survive a crash"
+     },
+     {
+      "text": "/samples: plate, block, O₂, window, box air, stages ...",
+      "value": "22 fields",
+      "tag": "source"
+     },
+     {
+      "text": "/layers: one row per layer, with 'complete'"
+     },
+     {
+      "text": "/events: time, kind, fault code, text"
+     },
+     {
+      "text": "/markers: the scan card's layer start and end"
+     },
+     {
+      "text": "Slow signals from the Pi",
+      "value": "20 Hz",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "File",
+     "v": "one HDF5 a build",
+     "tag": "source"
+    },
+    {
+     "k": "Time base",
+     "v": "the PC's monotonic clock"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0032",
+   "section": "When something fails",
+   "heading": "Today, a fault ends the build",
+   "say": "As the code stands, every fault ends the build. The study proposes hold and resume: keep the argon flowing and the plate hot, clear the fault, and carry on. Aluminum alloy paused for 24 hours kept its strength.",
+   "visual": {
+    "type": "list",
+    "title": "Hold and resume, as proposed",
+    "rows": [
+     {
+      "text": "After: interlock trip, cooling fault, argon change, power cut on a UPS, software stop"
+     },
+     {
+      "text": "Argon on, plate hot, layer recorded"
+     },
+     {
+      "text": "Builds saved by the control changes, per 250 running days",
+      "value": "8.7",
+      "tag": "model"
+     },
+     {
+      "text": "AlSi10Mg paused 1 h and 24 h: no significant change",
+      "value": "NASA 2020",
+      "tag": "source"
+     },
+     {
+      "text": "Paused 1–10 h: little change; 16 h: lower strength",
+      "value": "a 2024 study",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Pause mark",
+     "v": "shortens as-built fatigue life",
+     "tag": "source"
+    },
+    {
+     "k": "Status",
+     "v": "proposed, not written"
+    }
+   ],
+   "gap": "Not written yet: hold and resume in ftctl (today SAFE_STOP → STOPPED, heaters off)"
+  },
+  {
+   "id": "8.0033",
+   "section": "When something fails",
+   "heading": "Resuming a held build",
+   "say": "Once it's written, a resume goes: clear the fault, check the last camera frame, re-home, recoat once if the layer looks short, and go. Log the layer, and keep held builds out of fatigue tests.",
+   "visual": {
+    "type": "list",
+    "title": "Resume, step by step (maintenance plan)",
+    "rows": [
+     {
+      "text": "Keep the argon flowing and the plate at temperature"
+     },
+     {
+      "text": "Clear the fault"
+     },
+     {
+      "text": "Look at the last camera frame"
+     },
+     {
+      "text": "Re-home the stages"
+     },
+     {
+      "text": "Recoat once by hand if the layer looks short"
+     },
+     {
+      "text": "Resume; note the layer and the pause in the build log"
+     },
+     {
+      "text": "Mark the build: no fatigue tests unless the mark is machined"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Pause tolerated",
+     "v": "1–10 h",
+     "tag": "source"
+    },
+    {
+     "k": "Not tolerated",
+     "v": "16 h",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not written yet: hold and resume in ftctl",
+   "min_s": 7
+  },
+  {
+   "id": "8.0034",
+   "section": "The faults, ranked",
+   "heading": "The faults, ranked by days down (1 of 2)",
+   "say": "FT-1's causes of downtime, ranked by working days down as designed; the white tick shows each one with the changes. Design faults lead, then the window, operators, the laser and the scan head.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/faults-ranked-1.png"
+   },
+   "facts": [
+    {
+     "k": "First-year design faults",
+     "v": "15.3 → 14.1 d",
+     "tag": "model"
+    },
+    {
+     "k": "Window and cover-slide fouling",
+     "v": "7.4 → 1.0 d",
+     "tag": "model"
+    },
+    {
+     "k": "No trained operator free",
+     "v": "7.2 → 2.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Laser source failure",
+     "v": "7.1 → 1.9 d",
+     "tag": "model"
+    },
+    {
+     "k": "Scan head and scan card",
+     "v": "6.8 → 1.5 d",
+     "tag": "model"
+    },
+    {
+     "k": "Source",
+     "v": "out/downtime_by_cause.csv"
+    }
+   ],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "8.0035",
+   "section": "The faults, ranked",
+   "heading": "The faults, ranked (2 of 2)",
+   "say": "Further down: the piston, cooling, interlocks, powder, heat, the recoater and power. Small alone; together, many small faults and the waiting after each keep a machine down.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/faults-ranked-2.png"
+   },
+   "facts": [
+    {
+     "k": "Piston or platform jam",
+     "v": "3.2 → 0.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Cooling water",
+     "v": "2.9 → 0.9 d",
+     "tag": "model"
+    },
+    {
+     "k": "Interlock trips",
+     "v": "2.7 → 0.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Powder handling",
+     "v": "2.7 → 1.2 d",
+     "tag": "model"
+    },
+    {
+     "k": "Short feeds and dosing",
+     "v": "2.0 → 0.8 d",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "8.0036",
+   "section": "The faults, ranked",
+   "heading": "How often each one happens",
+   "say": "Counted by events, the most frequent stops are the cover slide, software, planned checks, the blade and short feeds: about 86 unplanned stops in the first year, against 36 for a commercial machine.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/events.png"
+   },
+   "facts": [
+    {
+     "k": "Unplanned stops, year one",
+     "v": "86 vs 36 commercial",
+     "tag": "model"
+    },
+    {
+     "k": "Per 250 running days",
+     "v": "148 vs 52",
+     "tag": "model"
+    },
+    {
+     "k": "Most frequent",
+     "v": "Window and cover-slide fouling"
+    }
+   ],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "8.0037",
+   "section": "The faults, ranked",
+   "heading": "The study's own chart",
+   "say": "The study's own chart. On the commercial machine, 63 of 77 days are waiting for a visit or parts. FT-1 never waits for a maker's engineer, but as designed it waits longer for parts.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/reliability/img/downtime-by-cause.png",
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "8.0038",
+   "section": "1 · First-year design faults",
+   "heading": "1 · First-year design faults",
+   "say": "The largest single cause is an unbuilt design meeting reality: parts that don't fit or wear too fast, wiring and software fixes. The model expects 3 to 10 in year one, about 15 working days.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-x4.png"
+   },
+   "facts": [
+    {
+     "k": "How often",
+     "v": "3–10 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Hands-on",
+     "v": "4–16 h each",
+     "tag": "estimate"
+    },
+    {
+     "k": "Remade parts",
+     "v": "60 % of stops, 2–10 d",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "15.3 → 14.1 d",
+     "tag": "model"
+    },
+    {
+     "k": "Share, with the changes",
+     "v": "36 %",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0039",
+   "section": "1 · First-year design faults",
+   "heading": "Design faults: find, fix, restart",
+   "say": "There's no fault code for these: a part binds, cracks, leaks or wears. Keep spares of the made parts and shop time booked. After a fix, rerun that part's commissioning check from chapter six.",
+   "visual": {
+    "type": "list",
+    "title": "A design fault",
+    "rows": [
+     {
+      "text": "Symptom: binds, cracks, leaks, wears, or doesn't work as drawn"
+     },
+     {
+      "text": "Diagnose: against the CAD and the commissioning ladder"
+     },
+     {
+      "text": "Fix: a spare made part, or a redraw and a remake",
+      "value": "4–16 h hands-on",
+      "tag": "estimate"
+     },
+     {
+      "text": "Restart: rerun that part's commissioning check (chapter 6)"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Change",
+     "v": "made-part spares, stock, shop time: $500–1,500",
+     "tag": "estimate"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.3 points",
+     "tag": "model"
+    },
+    {
+     "k": "Who",
+     "v": "the people who built it"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0040",
+   "section": "1 · First-year design faults",
+   "heading": "Lab-built machines get redesigned",
+   "say": "Other lab-built machines show the pattern: NIST's mirror lost its coating, and Heriot-Watt's rigid spreaders jammed. None says how long it was down, so this stays the least certain input.",
+   "visual": {
+    "type": "list",
+    "title": "Redesigned after commissioning (anecdotes.csv)",
+    "rows": [
+     {
+      "text": "NIST: folding mirror lost its coating",
+      "value": "about 275 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Heriot-Watt: rigid spreaders jammed, became a silicone cord"
+     },
+     {
+      "text": "TU Berlin: vibration motors added to a clogging funnel"
+     },
+     {
+      "text": "New designs start at 0.15–0.47 of their mature MTBF",
+      "value": "MIL-HDBK-189C",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time lost",
+     "v": "not reported",
+     "tag": "gap"
+    },
+    {
+     "k": "X4's rate",
+     "v": "3–10 a year",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0041",
+   "section": "2 · Window, cover slide and lens",
+   "heading": "2 · A sooted cover slide",
+   "say": "Soot on the cover slide absorbs a little of the beam and makes a thermal lens, moving FT-1's focus 1.2 to 2.3 mm. The window ring runs warm: a warning at 55 °C, a stop at 65.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 241.09,
+    "t1": 246.52,
+    "crop": "v4",
+    "caption": "The window ring's thermocouple (v4)"
+   },
+   "facts": [
+    {
+     "k": "Focus shift, sooted slide",
+     "v": "1.2–2.3 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Under the slide",
+     "v": "54–56 °C",
+     "tag": "model"
+    },
+    {
+     "k": "Warn / stop",
+     "v": "55 / 65 °C",
+     "tag": "estimate"
+    },
+    {
+     "k": "Bimetal backstop",
+     "v": "75 °C",
+     "tag": "estimate"
+    },
+    {
+     "k": "How often",
+     "v": "10–60 a year",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0042",
+   "section": "2 · Window, cover slide and lens",
+   "heading": "Window fouling: diagnose and fix",
+   "say": "Trend the ring's temperature per layer, and hold the slide to a light. After a warning, burn a focus ladder before the next build. The fix is a fresh slide, in minutes; burned-in spots never clean off.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-window.png"
+   },
+   "facts": [
+    {
+     "k": "Fix",
+     "v": "0.2–0.5 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "7.4 → 1.0 d",
+     "tag": "model"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.7 points",
+     "tag": "model"
+    },
+    {
+     "k": "Builds saved",
+     "v": "7.8 per 250 running days",
+     "tag": "model"
+    },
+    {
+     "k": "Stock",
+     "v": "20 slides",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0043",
+   "section": "2 · Window, cover slide and lens",
+   "heading": "A cracked window or a damaged lens",
+   "say": "A sooted slide under a parked beam can crack, and spatter can fuse to glass. As designed there's no spare window or lens, so damage means days to weeks of waiting.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 104.25,
+    "t1": 116.25,
+    "crop": "v4",
+    "caption": "The window stack (v4)"
+   },
+   "facts": [
+    {
+     "k": "Window",
+     "v": "Ø100 × 5 mm, $905",
+     "tag": "source"
+    },
+    {
+     "k": "Used lens",
+     "v": "up to $540",
+     "tag": "source"
+    },
+    {
+     "k": "Hands-on",
+     "v": "2–6 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Parts wait, as designed",
+     "v": "90 % of stops, 3–15 d",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "3.6 → 0.5 d",
+     "tag": "model"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.8 points",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0044",
+   "section": "2 · Window, cover slide and lens",
+   "heading": "Window: restart safely",
+   "say": "To restart: seat the glass, check that the ring's thermocouple still touches, close and purge with the decay check, then burn a 50 W focus ladder on a bead-blasted plate.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a window fault",
+    "rows": [
+     {
+      "text": "Seat the slide or window; ring thermocouple in contact"
+     },
+     {
+      "text": "Lid closed; pressure-decay check; purge",
+      "value": "< 1000 ppm",
+      "tag": "source"
+     },
+     {
+      "text": "Focus ladder on a bead-blasted plate",
+      "value": "50 W",
+      "tag": "source"
+     },
+     {
+      "text": "Log the stop: O1 or O2"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Window swap",
+     "v": "0.5–2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Ladder",
+     "v": "50 W, 5 mm lines",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0045",
+   "section": "3 · The laser and its fiber",
+   "heading": "3 · The laser loses power, or stops",
+   "say": "The laser is a used 400 W fiber laser of unknown hours. A slow fade trips nothing; it shows as worse surfaces and porosity. A hard failure shows as a laser fault.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 5.5,
+    "t1": 10.2,
+    "crop": "v4",
+    "caption": "The used 400 W fiber laser (v4)"
+   },
+   "facts": [
+    {
+     "k": "Laser",
+     "v": "used IPG YLR-400-SM-EOS",
+     "tag": "source"
+    },
+    {
+     "k": "How often",
+     "v": "0.15–0.8 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fault",
+     "v": "LASER_FAULT: Error/Ready, STA bits",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "7.1 → 1.9 d",
+     "tag": "model"
+    },
+    {
+     "k": "Lost build",
+     "v": "80 % of stops",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0046",
+   "section": "3 · The laser and its fiber",
+   "heading": "The laser: diagnose",
+   "say": "The supervisor logs the laser's status word and error code. Read its hours over the serial port, then measure the power into the dump at three settings. Low power with clean optics means the source.",
+   "visual": {
+    "type": "list",
+    "title": "Diagnosing the laser",
+    "rows": [
+     {
+      "text": "Status word and error code, logged with the fault",
+      "value": "STA, RMEC",
+      "tag": "source"
+     },
+     {
+      "text": "Hours and firmware over RS-232",
+      "value": "RET, RFV",
+      "tag": "source"
+     },
+     {
+      "text": "Serial link",
+      "value": "57,600 baud",
+      "tag": "source"
+     },
+     {
+      "text": "Power into the dump at 3 settings vs the log",
+      "value": "monthly check",
+      "tag": "source"
+     },
+     {
+      "text": "Clean the slide and window first; check the fiber route"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Hands-on",
+     "v": "4–16 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Who",
+     "v": "us; IPG for a repair"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0047",
+   "section": "3 · The laser and its fiber",
+   "heading": "The laser: fix, and what it costs",
+   "say": "There's no repair in the lab. As designed, a replacement takes 10 to 60 working days to find, ship and test. With a tested second laser on the shelf, it's a swap. The backup listing was about 4,000 dollars.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-laser.png"
+   },
+   "facts": [
+    {
+     "k": "Wait, as designed",
+     "v": "100 % of stops, 10–60 d",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spare laser",
+     "v": "$1,300–5,000",
+     "tag": "source"
+    },
+    {
+     "k": "Swap, with a spare",
+     "v": "4–12 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.5 points",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0048",
+   "section": "3 · The laser and its fiber",
+   "heading": "Back reflection into the fiber",
+   "say": "Light reflected back up the fiber can burn the collimator. The head sits 30 mm off center, so a level plate's reflection misses. The supervisor polls the laser's back-reflection bit five times a second.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 314.1,
+    "t1": 318.75,
+    "crop": "v4",
+    "caption": "The collimator on the process fiber (v4)"
+   },
+   "facts": [
+    {
+     "k": "Head offset",
+     "v": "30 mm",
+     "tag": "source"
+    },
+    {
+     "k": "On axis it could return",
+     "v": "up to 342 W",
+     "tag": "model"
+    },
+    {
+     "k": "Polled",
+     "v": "5 Hz while scanning",
+     "tag": "source"
+    },
+    {
+     "k": "Fault",
+     "v": "BACK_REFLECTION",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "3.3 → 0.5 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0049",
+   "section": "3 · The laser and its fiber",
+   "heading": "After a back-reflection stop",
+   "say": "After a back-reflection stop, inspect the plate and the layer before anything else, then the fiber and the collimator. Restart with 50 W lines. Whether this laser has back-reflection protection is still a question for IPG.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a back-reflection stop",
+    "rows": [
+     {
+      "text": "Inspect the plate and the layer before anything else"
+     },
+     {
+      "text": "Plate: bead-blasted, level or leaning away from the axis"
+     },
+     {
+      "text": "Fiber: no bend under 200 mm moving, 100 mm static",
+      "value": "200 / 100 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Collimator: look for heat damage"
+     },
+     {
+      "text": "First lines at 50 W, watching the bit",
+      "value": "50 W",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Fiber tray",
+     "v": "$50–100",
+     "tag": "estimate"
+    },
+    {
+     "k": "Ask IPG",
+     "v": "with the serial number"
+    }
+   ],
+   "gap": "Open with IPG: does this unit have back-reflection protection, and at what power does it trip?"
+  },
+  {
+   "id": "8.0050",
+   "section": "4 · The scan head and its card",
+   "heading": "4 · The scan head and its card",
+   "say": "The scan head is a used 2003 unit, driven by a used card in the PC. Galvos drift as they warm; hard failures are a galvo, its board, the supplies, the card or the cable.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 355.15,
+    "t1": 361.95,
+    "crop": "v4",
+    "caption": "The used scan head (v4)"
+   },
+   "facts": [
+    {
+     "k": "Head",
+     "v": "used SCANLAB hurrySCAN 25, 2003",
+     "tag": "source"
+    },
+    {
+     "k": "Card",
+     "v": "used RTC4 PCIe, $400",
+     "tag": "source"
+    },
+    {
+     "k": "How often",
+     "v": "0.3–1.5 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Faults",
+     "v": "SCANNER_FAULT, RTC_ERROR",
+     "tag": "source"
+    },
+    {
+     "k": "Drift seen elsewhere",
+     "v": "53–68 µm in a build",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0051",
+   "section": "4 · The scan head and its card",
+   "heading": "Scan head: diagnose and fix",
+   "say": "Read the head's status through the card, check its 15 V supplies on a current-limited bench supply, then try the spare cable. As designed, a failed head waits 5 to 30 days for a used one.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-scanhead.png"
+   },
+   "facts": [
+    {
+     "k": "Recalibration",
+     "v": "4–16 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Wait, as designed",
+     "v": "90 % of stops, 5–30 d",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spare head, card, cable",
+     "v": "$1,746–1,910",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "6.8 → 1.5 d",
+     "tag": "model"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.4 points",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0052",
+   "section": "4 · The scan head and its card",
+   "heading": "Scan head: restart",
+   "say": "After a swap, load the correction file, check the guide laser on the target, burn a grid on a witness plate, and correct it before any build.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a head or card swap",
+    "rows": [
+     {
+      "text": "Head status read through the card: power OK, temperature OK"
+     },
+     {
+      "text": "Correction file loaded"
+     },
+     {
+      "text": "Guide laser on the target"
+     },
+     {
+      "text": "Grid on a bead-blasted witness plate; new correction"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Monthly",
+     "v": "grid on a witness plate"
+    },
+    {
+     "k": "Fallback",
+     "v": "a Teensy XY2-100 driver",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not written: the Teensy XY2-100 fallback controller named in the design"
+  },
+  {
+   "id": "8.0053",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "heading": "5 · Gas: O₂ climbs during a build",
+   "say": "Rising oxygen means a leak, a sensor reading wrong, or argon running out. Over 1500 ppm while scanning, the supervisor aborts the layer and stops, with the argon still flowing.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-gas.png"
+   },
+   "facts": [
+    {
+     "k": "Abort while scanning",
+     "v": "> 1500 ppm",
+     "tag": "estimate"
+    },
+    {
+     "k": "Hold before a layer",
+     "v": "up to 600 s",
+     "tag": "estimate"
+    },
+    {
+     "k": "Faults",
+     "v": "O2_HIGH, O2_TIMEOUT",
+     "tag": "source"
+    },
+    {
+     "k": "Leaks (G4)",
+     "v": "5.7 → 1.1 d",
+     "tag": "model"
+    },
+    {
+     "k": "Sensing (G3)",
+     "v": "5.6 → 0.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Argon (G5)",
+     "v": "3.9 → 0.3 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0054",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "heading": "Leaks: find them with the pressure decay",
+   "say": "The box runs slightly above the room, so gaps leak outward. Watch the pressure decay, swap the door gasket first, then check the rod gland and the fittings. The door lifts above 22 mbar.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 96.14,
+    "t1": 99.41,
+    "crop": "v4",
+    "caption": "The door gasket (v4)"
+   },
+   "facts": [
+    {
+     "k": "Box pressure",
+     "v": "+5–10 mbar",
+     "tag": "source"
+    },
+    {
+     "k": "Door lifts above",
+     "v": "+22 mbar",
+     "tag": "model"
+    },
+    {
+     "k": "Leak hunt",
+     "v": "1–6 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "How often",
+     "v": "3–15 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spares",
+     "v": "gasket, O-rings: $50–150",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0055",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "heading": "O₂ sensing: two sensors, one check",
+   "say": "The used trace analyzer's cell is of unknown age, and cells drift. Compare it with the percent sensor during the purge, and zero it on dry argon. A cell that never rises isn't seeing the box.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 653.17,
+    "t1": 666.38,
+    "crop": "v4",
+    "caption": "The trace analyzer and the exhaust's percent sensor (v4)"
+   },
+   "facts": [
+    {
+     "k": "Analyzer",
+     "v": "used Alpha Omega Series 3000",
+     "tag": "source"
+    },
+    {
+     "k": "Cell life",
+     "v": "3–4 months to 24 months",
+     "tag": "source"
+    },
+    {
+     "k": "Spare cell",
+     "v": "$300–600",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fix",
+     "v": "0.5–2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.3 points",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0056",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "heading": "Argon runs out, or the regulator fails",
+   "say": "There's no level alarm: the first sign is low flow and rising oxygen. Swap to the standing cylinder and check the regulator's outlet pressure. With no full cylinder on hand, it's one to three days.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 587.64,
+    "t1": 594.34,
+    "crop": "v4",
+    "caption": "A cylinder and its regulator (v4)"
+   },
+   "facts": [
+    {
+     "k": "Swap",
+     "v": "0.5–1 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "No full cylinder",
+     "v": "1–3 d",
+     "tag": "estimate"
+    },
+    {
+     "k": "How often, as designed",
+     "v": "2–10 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "wrench for the CGA 580 nut",
+     "tag": "source"
+    },
+    {
+     "k": "Regulator fault rate",
+     "v": "not in the study",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not in the design yet: transducers on the manifold and an automatic changeover"
+  },
+  {
+   "id": "8.0057",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "heading": "Gas: restart safely",
+   "say": "To restart after a gas fault: close the lid, run the decay check, and purge to under 1000 ppm with both sensors agreeing. After a room alarm, nobody goes in until it reads normal.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a gas fault",
+    "rows": [
+     {
+      "text": "Room O₂ normal first; alarm below",
+      "value": "19.5 %",
+      "tag": "source"
+     },
+     {
+      "text": "Lid closed; pressure decay at +10 mbar for 60 s"
+     },
+     {
+      "text": "Purge; trace cell sampling",
+      "value": "≥ 90 s",
+      "tag": "estimate"
+     },
+     {
+      "text": "Box O₂ under",
+      "value": "1000 ppm",
+      "tag": "source"
+     },
+     {
+      "text": "Trace and percent sensors agree"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Room alarm",
+     "v": "closes the argon in hardware",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0058",
+   "section": "6 · The PC, the Pi and the software",
+   "heading": "6 · The PC, the Pi and the software",
+   "say": "The supervisor is new code on a Windows PC, with a Raspberry Pi and the scan card. A crash, a lost link or a worn SD card stops the build: 10 to 40 times in year one.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 10.2,
+    "t1": 19.95,
+    "crop": "v4",
+    "caption": "The PC and its scan card (v4)"
+   },
+   "facts": [
+    {
+     "k": "How often",
+     "v": "10–40 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Faults",
+     "v": "IO_LINK_LOST, RTC_ERROR, INTERNAL_ERROR",
+     "tag": "source"
+    },
+    {
+     "k": "Pi link lost after",
+     "v": "2 s",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "5.2 → 1.9 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0059",
+   "section": "6 · The PC, the Pi and the software",
+   "heading": "Software stops: diagnose and fix",
+   "say": "Start from the event log, which survives a crash. A lost Pi link is two seconds without a reply: check power, cable and SD card. Restore the last good image instead of debugging on the machine.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-software.png"
+   },
+   "facts": [
+    {
+     "k": "Hands-on",
+     "v": "0.5–4 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spare Pi + I/O board",
+     "v": "$253–339",
+     "tag": "source"
+    },
+    {
+     "k": "Simulated 15 mm build",
+     "v": "about 13 s",
+     "tag": "source"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.9 points",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not done yet: PC and SD-card images, a read-only root on the Pi, a spare Pi"
+  },
+  {
+   "id": "8.0060",
+   "section": "6 · The PC, the Pi and the software",
+   "heading": "Software: restart",
+   "say": "After a software stop, the heaters are off and the argon still on. Restart the supervisor and let it home hot; today the build is lost. Keep the PC off the campus network.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a software stop",
+    "rows": [
+     {
+      "text": "Read the event log; note the fault code"
+     },
+     {
+      "text": "Restore the image if the PC or the Pi won't come up"
+     },
+     {
+      "text": "Restart the supervisor; it purges, heats and homes hot"
+     },
+     {
+      "text": "The build: lost today; resumed with hold and resume"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Licenses, IT (S2)",
+     "v": "0.3 → 0.1 d",
+     "tag": "model"
+    },
+    {
+     "k": "Builds saved, control changes",
+     "v": "8.7 per 250 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0061",
+   "section": "7 · The filter",
+   "heading": "7 · The filter clogs",
+   "say": "As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises. As designed nothing reads the pressure drop, so the first sign may be the parts.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-filter.png"
+   },
+   "facts": [
+    {
+     "k": "Changes, as designed",
+     "v": "2–12 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "4.0 → 0.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Gauge, trap, 2 elements",
+     "v": "$275–700",
+     "tag": "estimate"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.9 points",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the design yet: a pressure-drop gauge across the HEPA"
+  },
+  {
+   "id": "8.0062",
+   "section": "7 · The filter",
+   "heading": "The filter: fix and restart",
+   "say": "Change the element by the procedure, with the box idle and cool. Restart with a purge and the decay check, and log the new element's pressure drop to plan the next change.",
+   "visual": {
+    "type": "list",
+    "title": "Change and restart",
+    "rows": [
+     {
+      "text": "Box idle, plate cool, argon off at the box"
+     },
+     {
+      "text": "Two people; bag-out under argon; passivate away from the machine"
+     },
+     {
+      "text": "New element; log its clean pressure drop",
+      "value": "~0.25 kPa",
+      "tag": "source"
+     },
+     {
+      "text": "Purge from air, with the decay check"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Change",
+     "v": "0.5–2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spare elements",
+     "v": "2",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not written yet: the filter procedure"
+  },
+  {
+   "id": "8.0063",
+   "section": "8 · People and lockouts",
+   "heading": "8 · No trained operator free",
+   "say": "When the one or two people who know the machine are away, it waits: about 7 days in year one. The fix costs no cash: train three operators and build checklists into the supervisor.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-people.png"
+   },
+   "facts": [
+    {
+     "k": "Days a year (X1)",
+     "v": "7.2 → 2.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Training",
+     "v": "20–40 person-hours",
+     "tag": "estimate"
+    },
+    {
+     "k": "Worth",
+     "v": "+1.3 points",
+     "tag": "model"
+    },
+    {
+     "k": "Two-person job",
+     "v": "the filter change",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0064",
+   "section": "8 · People and lockouts",
+   "heading": "A safety lockout after an incident",
+   "say": "A fire, an oxygen alarm or a laser incident shuts the machine for weeks or months while EHS investigates. A dust hazard analysis and an incident plan come before the first aluminum build.",
+   "visual": {
+    "type": "list",
+    "title": "Before the first aluminum build",
+    "rows": [
+     {
+      "text": "Dust hazard analysis",
+      "value": "NFPA 660",
+      "tag": "source"
+     },
+     {
+      "text": "Written procedures: filter, powder, cleaning"
+     },
+     {
+      "text": "Incident plan agreed with EHS and the LSO"
+     },
+     {
+      "text": "Lockout wait if it happens, as designed",
+      "value": "15–90 d",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "How often",
+     "v": "0.05–0.3 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year (X2)",
+     "v": "3.7 → 1.4 d",
+     "tag": "model"
+    },
+    {
+     "k": "Cost",
+     "v": "$0–500, mostly staff time",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not done yet: the dust hazard analysis and the incident plan"
+  },
+  {
+   "id": "8.0065",
+   "section": "9 · The piston and its seal",
+   "heading": "9 · The piston binds",
+   "say": "The plate rides in a heated well with a 0.1 mm gap and a rope wiper. Fines get past the wiper until the stage stalls, and a worn gland also lets oxygen in.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 182.02,
+    "t1": 196.02,
+    "crop": "v4",
+    "caption": "The rod gland plate and its O-rings (v4)"
+   },
+   "facts": [
+    {
+     "k": "Gap",
+     "v": "0.1 mm radial",
+     "tag": "source"
+    },
+    {
+     "k": "Stall check",
+     "v": "flag, or position error > 0.05 mm",
+     "tag": "source"
+    },
+    {
+     "k": "How often",
+     "v": "2–8 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "3.2 → 0.8 d",
+     "tag": "model"
+    },
+    {
+     "k": "Lost build",
+     "v": "60 % of stops",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0066",
+   "section": "9 · The piston and its seal",
+   "heading": "The piston: diagnose and fix",
+   "say": "Check the stage current's trend, then cool the bed, vacuum the gap, and check the wiper and the gland's O-rings. Repeat the hot piston test: ten strokes at 200 °C, then strokes at less and less motor current until it stalls.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-piston.png"
+   },
+   "facts": [
+    {
+     "k": "Cleaning",
+     "v": "1–4 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key, 4 × M5",
+     "tag": "source"
+    },
+    {
+     "k": "Hot test",
+     "v": "10 strokes at 200 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Margin in simulation",
+     "v": "4× on 100 N",
+     "tag": "model"
+    },
+    {
+     "k": "Spare plate + well block",
+     "v": "$250–650",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0067",
+   "section": "9 · The piston and its seal",
+   "heading": "The piston: restart",
+   "say": "Home the piston hot, so its zero is at working temperature, and check the plate sits level with the well. A stall usually scraps the build.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a piston fault",
+    "rows": [
+     {
+      "text": "Gap vacuumed; wiper and O-rings checked or replaced"
+     },
+     {
+      "text": "Hot piston test passes",
+      "value": "10 strokes",
+      "tag": "source"
+     },
+     {
+      "text": "Home hot; plate level with the well top"
+     },
+     {
+      "text": "New build: a stall scraps the running one",
+      "value": "60 % of stops",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Builds saved, change",
+     "v": "1.4 per 250 d",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not written yet: the piston current logged each layer"
+  },
+  {
+   "id": "8.0068",
+   "section": "10 · Chilled water",
+   "heading": "10 · The cooling water stops",
+   "say": "The laser and the scan head are water-cooled. If the building's chilled water stops, the loop warms 2.2 °C a minute and the laser stops within 1.6 to 2.9 minutes: safe, but the build is lost.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-cooling-skid.png",
+    "caption": "The cooling skid (cooling/, issue 411)"
+   },
+   "facts": [
+    {
+     "k": "Loop volume",
+     "v": "16.6 L",
+     "tag": "model"
+    },
+    {
+     "k": "Warming",
+     "v": "2.2 K/min at 2.5 kW",
+     "tag": "model"
+    },
+    {
+     "k": "Laser stops after",
+     "v": "1.6–2.9 min",
+     "tag": "model"
+    },
+    {
+     "k": "Fault",
+     "v": "COOLING_FAULT (WATER_OK)",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "2.9 → 0.9 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0069",
+   "section": "10 · Chilled water",
+   "heading": "Cooling: diagnose and fix",
+   "say": "The supervisor sees one input for the whole string, so check each contact by hand: the flow switches, tank level, the controller's alarms, the leak sensor. Then call Facilities, top up, clean the strainer or swap the pump.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-cooling.png"
+   },
+   "facts": [
+    {
+     "k": "Top-up or cleaning",
+     "v": "0.5–2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Pump or chiller swap",
+     "v": "0.5–2 d",
+     "tag": "estimate"
+    },
+    {
+     "k": "Trips",
+     "v": "20.5 / 25.5 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.6 points",
+     "tag": "model"
+    }
+   ],
+   "gap": "Open with Facilities: chilled-water shutdowns, and outage notices to the operator"
+  },
+  {
+   "id": "8.0070",
+   "section": "10 · Chilled water",
+   "heading": "Cooling: restart",
+   "say": "Restart with the loop at 22 °C and flowing. The design's dew-point check at arming isn't in the code yet.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a cooling fault",
+    "rows": [
+     {
+      "text": "Loop at its set point and flowing",
+      "value": "22 °C",
+      "tag": "source"
+     },
+     {
+      "text": "Every contact in the string closed; safety relay reset"
+     },
+     {
+      "text": "Dew point at least 2 K below the supply",
+      "value": "2 K",
+      "tag": "source"
+     },
+     {
+      "text": "New build, or resume once hold and resume exists"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Builds saved, change",
+     "v": "0.8 per 250 d",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not written yet: the dew-point check at arming (an SHT45 on the Pi)"
+  },
+  {
+   "id": "8.0071",
+   "section": "11 · Interlock trips",
+   "heading": "11 · An interlock trips mid-build",
+   "say": "Any open contact, the E-stop, the lid, the beam tube, the key or a temperature switch, cuts the laser in hardware, and the supervisor stops. With new wiring and a sprung lid, expect 3 to 15 trips in year one.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 186.58,
+    "t1": 195.14,
+    "crop": "v4",
+    "caption": "The lid switch, its key and the beam-tube switch (v4)"
+   },
+   "facts": [
+    {
+     "k": "How often",
+     "v": "3–15 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fault",
+     "v": "INTERLOCK_OPEN",
+     "tag": "source"
+    },
+    {
+     "k": "Switch life",
+     "v": "B10d 2,000,000 cycles",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "2.7 → 0.8 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0072",
+   "section": "11 · Interlock trips",
+   "heading": "Interlocks: find the open contact",
+   "say": "Only the lid has its own input, so check the rest by hand with the laser off. An opened temperature switch means something got hot: look for a stray beam first.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-interlock.png"
+   },
+   "facts": [
+    {
+     "k": "Thermal switches",
+     "v": "4, open at 75 °C",
+     "tag": "estimate"
+    },
+    {
+     "k": "Diagnosis",
+     "v": "0.5–3 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Spare switch + relay",
+     "v": "$311–411",
+     "tag": "estimate"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.5 points",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not designed yet: an input per contact, so ftctl can name the open one"
+  },
+  {
+   "id": "8.0073",
+   "section": "11 · Interlock trips",
+   "heading": "Interlocks: restart safely",
+   "say": "Close the contact, reset the safety relay, and start the laser's supply. Then run the proof test: open each device alone and check that the chain opens. It's the only way to find a stuck contact.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a trip",
+    "rows": [
+     {
+      "text": "Cause found and cleared"
+     },
+     {
+      "text": "SAFETY RESET, then LASER START"
+     },
+     {
+      "text": "Proof test: E-stop, key, lid, beam tube, one at a time"
+     },
+     {
+      "text": "Resume the build only once hold and resume exists"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Outputs drop",
+     "v": "within 15 ms",
+     "tag": "source"
+    },
+    {
+     "k": "Builds saved, change",
+     "v": "2.0 per 250 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0074",
+   "section": "12 · Powder and the feed",
+   "heading": "12 · Short feeds and bridging",
+   "say": "The hopper feeds through a 1.5 mm slit. Too little powder leaves bare patches; a damp lot bridges and stops feeding. Expect 5 to 25 short feeds in year one, half of them losing the build.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 159.7,
+    "t1": 173.7,
+    "crop": "v4",
+    "caption": "The hopper and its vibration motor (v4)"
+   },
+   "facts": [
+    {
+     "k": "Slit",
+     "v": "1.5 mm",
+     "tag": "source"
+    },
+    {
+     "k": "How often",
+     "v": "5–25 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fix",
+     "v": "0.5–2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Lost build",
+     "v": "50 % of stops",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "2.0 → 0.8 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0075",
+   "section": "12 · Powder and the feed",
+   "heading": "The feed: diagnose and fix",
+   "say": "Look for bare patches in the camera frame, weigh a few doses against the lot's calibration, re-dry a damp lot, and fit the backup shutter if a lot runs free.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-feed.png"
+   },
+   "facts": [
+    {
+     "k": "Calibration",
+     "v": "3 doses × 6 pulses",
+     "tag": "source"
+    },
+    {
+     "k": "Shutter",
+     "v": "drawn, not in the first order",
+     "tag": "source"
+    },
+    {
+     "k": "Spare hopper",
+     "v": "$80–200",
+     "tag": "source"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.4 points",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not written yet: the camera capture and the spread check"
+  },
+  {
+   "id": "8.0076",
+   "section": "12 · Powder and the feed",
+   "heading": "Powder handling",
+   "say": "Sieves blind and tear, and damp powder brings hydrogen. Keep two or three dried, sealed lots ready, log the humidity, and handle powder in the glovebox or with a respirator.",
+   "visual": {
+    "type": "list",
+    "title": "Powder handling (H1)",
+    "rows": [
+     {
+      "text": "Two or three dried, sealed lots ready"
+     },
+     {
+      "text": "Room humidity and each lot's time in air logged"
+     },
+     {
+      "text": "Spare sieve screen",
+      "value": "$50–150",
+      "tag": "estimate"
+     },
+     {
+      "text": "Particles when an overflow door opened",
+      "value": "849,000 /cm³",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "How often",
+     "v": "2–8 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Days a year",
+     "v": "2.7 → 1.2 d",
+     "tag": "model"
+    },
+    {
+     "k": "Worth",
+     "v": "+0.5 points",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0077",
+   "section": "13 · Heat",
+   "heading": "13 · A heater or thermocouple fails",
+   "say": "The heaters run at 200 °C, and their leads run down a moving rod. A broken thermocouple reads open and the heaters drop; a dead heater shows as a plate that never gets hot.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 149.9,
+    "t1": 155.0,
+    "crop": "v4",
+    "caption": "The plate, its heaters and its thermocouple (v4)"
+   },
+   "facts": [
+    {
+     "k": "Set point",
+     "v": "200 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Soft / hard limit",
+     "v": "225 / 240 °C",
+     "tag": "estimate"
+    },
+    {
+     "k": "Heat-up timeout",
+     "v": "45 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Faults",
+     "v": "TC_OPEN, HEAT_TIMEOUT",
+     "tag": "source"
+    },
+    {
+     "k": "How often",
+     "v": "1–4 a year",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0078",
+   "section": "13 · Heat",
+   "heading": "Heat: diagnose, fix, restart",
+   "say": "Check each cartridge and thermocouple for continuity, power off, and swap from stock. If the 240 °C limit tripped, it latches: find out why before resetting it. Then heat and hold 200 for a minute.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-heat.png"
+   },
+   "facts": [
+    {
+     "k": "Swap",
+     "v": "0.5–2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Cartridge",
+     "v": "24 V 50 W, $20–30",
+     "tag": "source"
+    },
+    {
+     "k": "Thermocouple",
+     "v": "type K, $15–30",
+     "tag": "estimate"
+    },
+    {
+     "k": "Ready",
+     "v": "±3 K for 60 s",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "1.6 → 0.3 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0079",
+   "section": "14 · The recoater and its blade",
+   "heading": "14 · Streaks, a crash, a damaged drive",
+   "say": "A nicked cord streaks every later layer. A part that curls up gets hit by the blade: a crash. A hard strike can bend the carriage or jam the stage inside the box.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 175.02,
+    "t1": 188.91,
+    "crop": "v4",
+    "caption": "The cord clamp and the carriage arm (v4)"
+   },
+   "facts": [
+    {
+     "k": "Blade wear (R1)",
+     "v": "5–30 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Crash (R2)",
+     "v": "2–12 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Drive damage (R3)",
+     "v": "0.1–0.6 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fault",
+     "v": "STAGE_FAULT",
+     "tag": "source"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0080",
+   "section": "14 · The recoater and its blade",
+   "heading": "The recoater: diagnose and fix",
+   "say": "Streaks show in the camera frame; swap the cord with a 1.3 mm hex key. After a crash, find the curled part and check the clamp and arm. A new stage ships in one to five days, for about 3,000 dollars.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-recoater.png"
+   },
+   "facts": [
+    {
+     "k": "Cord swap",
+     "v": "0.2–0.5 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "1.3 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "New stage",
+     "v": "about $3,000, 1–5 days",
+     "tag": "source"
+    },
+    {
+     "k": "Breakaway mount, cover",
+     "v": "$150–450",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not designed yet: the breakaway blade mount and the cover over the stage"
+  },
+  {
+   "id": "8.0081",
+   "section": "14 · The recoater and its blade",
+   "heading": "The recoater: restart",
+   "say": "Re-home, run a dry stroke, and spread one layer while watching the camera. A crash usually scraps the build: what curled once will curl again.",
+   "visual": {
+    "type": "list",
+    "title": "Restart after a recoater fault",
+    "rows": [
+     {
+      "text": "Debris cleared; cord, clamp and arm checked"
+     },
+     {
+      "text": "Re-home; one dry stroke"
+     },
+     {
+      "text": "Spread one layer and look at the frame"
+     },
+     {
+      "text": "A crash scraps the build",
+      "value": "80 % of stops",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Builds saved, R2 change",
+     "v": "2.7 per 250 d",
+     "tag": "model"
+    },
+    {
+     "k": "Days a year, R1 + R2 + R3",
+     "v": "1.5 + 0.9 + 0.7 d",
+     "tag": "model"
+    },
+    {
+     "k": "With the changes",
+     "v": "0.7 + 0.3 + 0.3 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0082",
+   "section": "15 · The box fan and the room",
+   "heading": "15 · The box fan, and the room",
+   "say": "The box fan keeps the stages under 50 °C; without it, the supervisor holds at 45 and stops at 50. A spare swaps in under an hour. Log the room's humidity too.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 219.85,
+    "t1": 231.6,
+    "crop": "v4",
+    "caption": "The box fan (v4)"
+   },
+   "facts": [
+    {
+     "k": "Hold / stop",
+     "v": "45 / 50 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Spare fan",
+     "v": "$54–75",
+     "tag": "source"
+    },
+    {
+     "k": "Fan (G2)",
+     "v": "0.2 → 0.0 d",
+     "tag": "model"
+    },
+    {
+     "k": "Room (F2)",
+     "v": "0.3 → 0.4 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0083",
+   "section": "16 · Power loss mid-build",
+   "heading": "16 · The power goes out mid-build",
+   "say": "On a power cut, everything fails safe: the argon valves close, the heaters drop, the laser loses power. With no UPS and no resume, the build is lost, but builds are hours, not days.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-power.png"
+   },
+   "facts": [
+    {
+     "k": "How often",
+     "v": "0.5–3 a year",
+     "tag": "estimate"
+    },
+    {
+     "k": "Lost build, as designed",
+     "v": "90 % of stops",
+     "tag": "estimate"
+    },
+    {
+     "k": "Unpowered",
+     "v": "valves closed, heaters off",
+     "tag": "source"
+    },
+    {
+     "k": "Days a year",
+     "v": "0.1 → 0.1 d",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0084",
+   "section": "16 · Power loss mid-build",
+   "heading": "After a power cut",
+   "say": "When power returns, nothing restarts on its own: the safety relay and the laser need resetting by hand. Check the room oxygen monitor, then purge again. The change is a UPS on the controls.",
+   "visual": {
+    "type": "list",
+    "title": "When the power comes back",
+    "rows": [
+     {
+      "text": "Room O₂ monitor reads normal"
+     },
+     {
+      "text": "PC, Pi and supervisor up; the log read"
+     },
+     {
+      "text": "Purge again before heating"
+     },
+     {
+      "text": "SAFETY RESET and LASER START by hand"
+     },
+     {
+      "text": "UPS on PC, Pi, stages, O₂ and heater control",
+      "value": "$1,138–2,707",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Saves",
+     "v": "about 1 build per 250 running days",
+     "tag": "model"
+    },
+    {
+     "k": "UPS",
+     "v": "Eaton 5PX1500RTG2",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not designed for FT-1 yet: a UPS on the controls, and hold and resume"
+  },
+  {
+   "id": "8.0085",
+   "section": "What the study could not settle",
+   "heading": "What the study could not settle",
+   "say": "What the study could not settle: nobody publishes measured downtime for these machines. Every rate here is an estimate or a vendor figure, so the order of the top ten is uncertain. That waiting dominates is not.",
+   "visual": {
+    "type": "list",
+    "title": "What exists, and what doesn't",
+    "rows": [
+     {
+      "text": "Fleet MTBF or MTTR for LPBF",
+      "value": "none found",
+      "tag": "gap"
+     },
+     {
+      "text": "Makers' availability commitments",
+      "value": "EOS ≥ 95 %",
+      "tag": "source"
+     },
+     {
+      "text": "Equipment pages that show a status",
+      "value": "10 of 65",
+      "tag": "source"
+     },
+     {
+      "text": "Makers' service bulletins found",
+      "value": "none",
+      "tag": "gap"
+     },
+     {
+      "text": "Calibration: EOS's 95 % under premium terms",
+      "value": "reproduced",
+      "tag": "model"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Edison reviews",
+     "v": "8",
+     "tag": "source"
+    },
+    {
+     "k": "Rates in the model",
+     "v": "estimates",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0086",
+   "section": "What the study could not settle",
+   "heading": "How much the estimates matter",
+   "say": "The answers move most with the rates. Halve or double every rate, and FT-1 with the changes lands between 73 and 92 %, still above a commercial machine in a university lab.",
+   "visual": {
+    "type": "table",
+    "title": "Mean availability, % of working days (out/summary.md)",
+    "cols": [
+     "Every input of this kind",
+     "FT-1 as designed",
+     "FT-1 with the changes",
+     "Commercial, university lab"
+    ],
+    "rows": [
+     [
+      "As estimated",
+      "59",
+      "84",
+      "69"
+     ],
+     [
+      "Rates × 0.5",
+      "74",
+      "92",
+      "82"
+     ],
+     [
+      "Rates × 2",
+      "41",
+      "73",
+      "52"
+     ],
+     [
+      "Waits × 0.5",
+      "69",
+      "88",
+      "79"
+     ],
+     [
+      "Waits × 2",
+      "45",
+      "78",
+      "56"
+     ],
+     [
+      "Hands-on times × 0.5",
+      "62",
+      "88",
+      "71"
+     ],
+     [
+      "Hands-on times × 2",
+      "53",
+      "79",
+      "66"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "8.0087",
+   "section": "What the study could not settle",
+   "heading": "The biggest unknown: first-year design faults",
+   "say": "The least certain input is the largest: first-year design faults. Halved or doubled, FT-1 with the changes comes to 87 or 80 %. If they fall in year two as in development programs: 86 to 87 %.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-x4.png"
+   },
+   "facts": [
+    {
+     "k": "X4 × 0.5",
+     "v": "87 % (33 d down)",
+     "tag": "model"
+    },
+    {
+     "k": "As estimated",
+     "v": "84 % (39 d)",
+     "tag": "model"
+    },
+    {
+     "k": "X4 × 2",
+     "v": "80 % (50 d)",
+     "tag": "model"
+    },
+    {
+     "k": "Year two",
+     "v": "86–87 %",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "8.0088",
+   "section": "What the study could not settle",
+   "heading": "Pieces this chapter relies on that don't exist yet",
+   "say": "Several pieces don't exist yet: hold and resume, the filter procedure, the gauges, the camera check, and the scripted monthly checks. And several prices were never quoted.",
+   "visual": {
+    "type": "list",
+    "title": "Not written, designed, bought or quoted",
+    "rows": [
+     {
+      "text": "Hold and resume in ftctl",
+      "value": "software",
+      "tag": "gap"
+     },
+     {
+      "text": "Filter change procedure, agreed with EHS",
+      "tag": "gap"
+     },
+     {
+      "text": "HEPA gauge, box-pressure transmitter, argon transducers",
+      "tag": "gap"
+     },
+     {
+      "text": "Layer-camera capture and the spread check",
+      "tag": "gap"
+     },
+     {
+      "text": "Monthly checks scripted; dew-point arming check",
+      "tag": "gap"
+     },
+     {
+      "text": "An input per interlock contact",
+      "tag": "gap"
+     },
+     {
+      "text": "Quotes: O₂ cell, span gas, safety relay, made spares",
+      "tag": "gap"
+     },
+     {
+      "text": "IPG: back-reflection protection on this unit",
+      "tag": "gap"
+     },
+     {
+      "text": "The window's argon sweep: not modeled, no CFD",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Status",
+     "v": "gaps, shown on screen"
+    }
+   ],
+   "gap": "Not written or designed yet: the list on the left",
+   "min_s": 10
+  },
+  {
+   "id": "8.0089",
+   "section": "What the study could not settle",
+   "heading": "Where the files disagree",
+   "say": "A few files disagree: the interlock proof test is daily in one and monthly in another; the purge takes three minutes or nearly fifteen; and the causes file keeps an older plate figure.",
+   "visual": {
+    "type": "list",
+    "title": "To settle",
+    "rows": [
+     {
+      "text": "Chain proof test: control README daily, plan monthly",
+      "tag": "gap"
+     },
+     {
+      "text": "Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min",
+      "tag": "model"
+     },
+     {
+      "text": "Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W",
+      "tag": "model"
+     },
+     {
+      "text": "Fault codes: README says 22, faults.py has",
+      "value": "26",
+      "tag": "source"
+     },
+     {
+      "text": "Safe stop drops the heaters; the study's hold keeps them on",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "For",
+     "v": "the build team"
+    }
+   ],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "8.0090",
+   "section": "What the study could not settle",
+   "heading": "How this chapter gets better",
+   "say": "The fix is the downtime log. Log every stop; after a year the counts replace the estimates, and this chapter can be redrawn from FT-1's own record. That ends the walk-through, from the first order to routine maintenance.",
+   "visual": {
+    "type": "title",
+    "text": "End of chapter 8",
+    "sub": "Log every stop: desktop-lpbf/reliability/downtime-log.csv"
+   },
+   "facts": [],
+   "gap": ""
+  }
+ ]
+}

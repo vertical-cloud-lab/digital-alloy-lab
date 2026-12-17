@@ -3,13 +3,16 @@
 
 The bot token (`SLACK_LPBF_BOT_TOKEN`, job env in claude.yml) is a Slack bot
 token with `chat:write` and `channels:history` only. This helper is pinned to
-one channel and cleans every post first. See .claude/skills/lpbf-slack/SKILL.md
-for when to post and what to say.
+one channel and cleans every post first (GitHub-style links, bold, headings
+and bullets become Slack mrkdwn; top-level posts are capped at 700 characters).
+See .claude/skills/lpbf-slack/SKILL.md for when to post and what to say.
 
     python scripts/lpbf_slack.py check
     python scripts/lpbf_slack.py recent [--limit 30] [--thread TS]
     python scripts/lpbf_slack.py post --text "..." [--thread TS] [--skip-if-posted URL] [--dry-run]
     python scripts/lpbf_slack.py post --file msg.md ...
+    python scripts/lpbf_slack.py post --file msg.md --thread TS --broadcast   # reply, also shown in channel
+    python scripts/lpbf_slack.py edit --ts TS --file msg.md [--note "..."] [--dry-run]
 
 Standard library only. Never prints the token.
 """
@@ -21,6 +24,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -46,6 +50,19 @@ BLOCKED = [
 TRIGGER = re.compile(r"(?<![`\w])@(claude(?:-[a-z]+)?(?:\+[\w.-]+)?)", re.I)
 # No channel-wide pings from the bot.
 BROADCAST = re.compile(r"<!(channel|here|everyone)[^>]*>|(?<!\w)@(channel|here|everyone)\b", re.I)
+
+# A top-level post is a headline, a link, a few bullets and an ask; details go in
+# the linked doc or a thread reply. --long overrides.
+MAX_TOP_LEVEL = 700
+
+
+def to_mrkdwn(text: str) -> str:
+    """Turn the GitHub markdown runs tend to write into Slack mrkdwn."""
+    text = re.sub(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)", r"<\2|\1>", text)  # [label](url)
+    text = re.sub(r"\*\*([^*\n]+)\*\*", r"*\1*", text)  # **bold**
+    text = re.sub(r"(?m)^#{1,6}\s+(.+)$", r"*\1*", text)  # headings
+    text = re.sub(r"(?m)^(\s*)[-*]\s+", r"\1• ", text)  # bullets
+    return text
 
 
 def _token() -> str:
@@ -103,6 +120,30 @@ def history(limit: int, thread: str | None = None) -> list[dict]:
     return _call("conversations.history", {"channel": CHANNEL, "limit": limit}, get=True)["messages"]
 
 
+def _find(ts: str, thread: str | None) -> dict:
+    """The message at ts, top-level or (with thread) a reply."""
+    if thread:
+        msgs = history(200, thread)
+    else:
+        msgs = _call("conversations.history",
+                     {"channel": CHANNEL, "latest": ts, "inclusive": "true", "limit": 1}, get=True)["messages"]
+    for m in msgs:
+        if m.get("ts") == ts:
+            return m
+    sys.exit(f"No message at ts {ts}" + ("" if thread else " (for a thread reply, pass --thread)") + ".")
+
+
+def _body(text: str, top_level: bool, long: bool) -> str:
+    body = clean(to_mrkdwn(text))
+    if top_level and not long and len(body) > MAX_TOP_LEVEL:
+        sys.exit(
+            f"Too long for a top-level post ({len(body)} characters, limit {MAX_TOP_LEVEL}). Keep the "
+            "headline, the link, at most four short bullets and the ask; move the rest to the linked "
+            "doc or a thread reply. Pass --long only if it really can't be shorter."
+        )
+    return body
+
+
 def cmd_check(_: argparse.Namespace) -> None:
     me = _call("auth.test")
     print(f"ok: bot {me.get('user')} in team {me.get('team')}")
@@ -131,7 +172,9 @@ def cmd_post(a: argparse.Namespace) -> None:
             if pat.search(m.get("text") or ""):
                 print(f"skipped: {a.skip_if_posted} was already posted at ts {m['ts']}")
                 return
-    body = clean(text)
+    if a.broadcast and not a.thread:
+        sys.exit("--broadcast only applies to a thread reply (--thread).")
+    body = _body(text, not a.thread, a.long)
     footer = "" if a.no_footer else run_footer()
     if footer:
         body += "\n" + footer
@@ -141,8 +184,39 @@ def cmd_post(a: argparse.Namespace) -> None:
     payload = {"channel": CHANNEL, "text": body, "unfurl_links": False, "unfurl_media": True}
     if a.thread:
         payload["thread_ts"] = a.thread
+        payload["reply_broadcast"] = a.broadcast
     out = _call("chat.postMessage", payload)
     print(f"posted: ts {out['ts']}")
+
+
+def cmd_edit(a: argparse.Namespace) -> None:
+    """Edit one of the bot's own posts, only while nobody else has replied or reacted.
+
+    An edit is silent: nobody is notified and Slack doesn't show what changed. Once a person
+    has engaged, post a thread reply with --broadcast instead.
+    """
+    m = _find(a.ts, a.thread)
+    me = _call("auth.test")
+    if m.get("bot_id") != me.get("bot_id") and m.get("user") != me.get("user_id"):
+        sys.exit("Refusing to edit: that message is not the bot's own.")
+    others = [u for u in m.get("reply_users", []) if u != me.get("user_id")]
+    if others or m.get("reactions"):
+        sys.exit("Refusing to edit: people have already replied or reacted. Post a thread reply "
+                 "with --broadcast so they see the change.")
+    old = (m.get("text") or "").splitlines()
+    footer = old[-1] if old and old[-1].startswith("_Posted by a Claude run") else ""
+    text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
+    body = _body(text, not a.thread, a.long)
+    if a.note:
+        # Slack renders <!date^...> in each reader's own time zone.
+        body += f"\n_<!date^{int(time.time())}^Updated {{date_short}} {{time}}|Updated>: {clean(a.note)}_"
+    if footer:
+        body += "\n" + footer
+    if a.dry_run:
+        print(body)
+        return
+    _call("chat.update", {"channel": CHANNEL, "ts": a.ts, "text": body})
+    print(f"edited: ts {a.ts}")
 
 
 def main() -> None:
@@ -160,9 +234,22 @@ def main() -> None:
     g.add_argument("--file")
     s.add_argument("--thread", help="reply in this thread (ts) instead of posting top-level")
     s.add_argument("--skip-if-posted", metavar="URL", help="do nothing if a recent message already has this URL")
+    s.add_argument("--long", action="store_true", help=f"allow a top-level post over {MAX_TOP_LEVEL} characters")
     s.add_argument("--no-footer", action="store_true", help="leave off the run/request links")
     s.add_argument("--dry-run", action="store_true", help="print the cleaned message, post nothing")
+    s.add_argument("--broadcast", action="store_true",
+                   help="with --thread: also show the reply in the channel (for changes people must see)")
     s.set_defaults(fn=cmd_post)
+    e = sub.add_parser("edit", help="edit one of the bot's own posts (only before anyone replies or reacts)")
+    ge = e.add_mutually_exclusive_group(required=True)
+    ge.add_argument("--text")
+    ge.add_argument("--file")
+    e.add_argument("--ts", required=True, help="ts of the message to edit")
+    e.add_argument("--thread", help="parent ts, if the message is a thread reply")
+    e.add_argument("--note", help='what changed, shown as "Updated <time>: <note>" (use it when the meaning changes)')
+    e.add_argument("--long", action="store_true", help=f"allow a top-level post over {MAX_TOP_LEVEL} characters")
+    e.add_argument("--dry-run", action="store_true", help="print the new text, change nothing")
+    e.set_defaults(fn=cmd_edit)
     a = p.parse_args()
     a.fn(a)
 
