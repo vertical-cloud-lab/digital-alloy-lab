@@ -1,0 +1,31 @@
+# CuDED-1 laser-hazard numbers for the LSO (`lso_numbers.py`)
+
+Inputs: 1000 W (and 1500 W, decision 3) CW at 1080 nm, 50 µm core, collimator f = 100 mm, focus f = 200-300 mm, run 1-2 mm out of focus. Formulas and MPE values: `custom-ded/safety/laser_hazard.py` (ANSI Z136.1 via the NIU manual and ICNIRP 2013), imported. At 1,080 nm the MPE factors are those at 1,070 nm (C_A = 5, C_C = 1 below 1,150 nm). Screening estimates for the request; the LSO's evaluation decides.
+
+| Quantity | 1 kW | 1.5 kW | Basis |
+|---|---|---|---|
+| MPE, eye, 10 s (IR aversion basis) | 5.06 mW/cm² | same | Z136.1 Table 5a via the NIU manual; `safety/laser_hazard.py` |
+| MPE, eye, 30,000 s (a working day; the basis for a Class 1 window) | 5.00 mW/cm² | same | same |
+| MPE, skin, 10 s | 0.98 W/cm² | same | Z136.1 Table 7 (C_A = 5 above 1,050 nm) |
+| Class 1 accessible emission limit (t > 100 s) | 1.92 mW | same | MPE(30,000 s) x 7 mm pupil; IEC 60825-1:2014 gives 1.95 mW |
+| Collimated beam inside the head (if a head cover came off) | Ø 12-20 mm, 0.5 mrad | same | 2 x f_col x NA, NA 0.06-0.1 (estimate); core / f_col |
+| NHZ, the collimated beam | 14 km | 17 km | full power in a beam this narrow reaches the horizon: the head must never be opened with the laser able to emit |
+| Focus (geometric image of the core) and working spot | 100-150 µm; 1-2 mm by defocus | same | f_foc / f_col x core; architecture.md section 3 |
+| Irradiance at the working spot | 32-127 kW/cm² | 48-191 kW/cm² | P / spot area |
+| NHZ, direct beam past the focus | 71-177 m | 87-217 m | cone 0.04-0.10 rad full (D / f_foc) |
+| NHZ, mirror return off flat polished copper | 70-175 m | 86-214 m | R = 0.973 (Johnson and Christy) |
+| NHZ, glints off the convex melt pool | 0.7-5.6 m | 0.9-6.8 m | 5-15 % of the beam into a 10-45° cone (estimate) |
+| NHZ, diffuse off powder and oxide | 2.1 m | 2.6 m | Lambertian, rho 0.7 (estimate) |
+| NHZ, a broken fiber or an open QBH outside the chamber | 16-35 m | 20-43 m | full angle 0.20-0.44 rad (estimate): the fiber runs outside the chamber |
+| Direct beam above 10 W/cm² (ignites paper, cloth, plastics) | 1.6-4.0 m | 2.0-4.9 m | LSO rule of thumb (estimate) |
+| Skin NHZ, direct beam (10 s) | 5.1-12.8 m | 6.2-15.6 m | anywhere in the 0.85 m chamber: no hands inside while it can emit |
+| Eyewear OD, the full beam in the pupil | ≥ 5.7 | ≥ 5.9 | OD = log10(H0 / MPE), 7 mm pupil |
+| Eyewear OD, the mirror return off copper at 1 m | ≥ 4.5 | ≥ 4.7 | narrowest cone (0.04 rad), the worst case |
+| EN 207 damage scale, the collimated beam (head opened) | D LB6 | D LB7 | LBn holds 10^(n-3) W/cm² for 10 s (CW) |
+| EN 207 damage scale, the mirror return at 1 m | D LB6 | D LB6 | narrowest cone; the eyewear is for stray light in service, not a guard |
+| Window OD for Class 1 behind it, 0.3 m from the pool: diffuse / pool glints / flat mirror | 1.7 / 2.5 / 5.5 | 1.9 / 2.7 / 5.7 | 30,000 s basis; the flat-mirror case only if the return can reach the window |
+| Window OD for Class 1 behind it, 0.5 m from the pool: diffuse / pool glints / flat mirror | 1.3 / 2.1 / 5.1 | 1.4 / 2.3 / 5.3 | 30,000 s basis; the flat-mirror case only if the return can reach the window |
+| Irradiance on a window 0.3 m away that the mirror return reaches (narrowest cone) | 1,720 W/cm² | 2,580 W/cm² | no plastic filter holds this: keep the window out of every specular path, or use a camera |
+| Energy on a stationary spot before the beam stops: the laser's modulation input and wiring, 1 ms (estimate) | 1 J | 2 J | P x t |
+| Energy on a stationary spot before the beam stops: the safety relay (Omron G9SE-201) into the laser's hardware interlock, 20 ms (estimate) | 20 J | 30 J | P x t |
+| Energy on a stationary spot before the beam stops: a slow path, 100 ms (estimate) | 100 J | 150 J | P x t |
