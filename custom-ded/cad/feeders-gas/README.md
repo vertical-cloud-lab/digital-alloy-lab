@@ -36,6 +36,7 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
 | Powder path | ![](before-powder-path.png) | ![](after-powder-path.png) |
 | Gas panel | ![](before-gas-panel.png) | ![](after-gas-panel.png) |
 | Weighing feeder (new) | | ![](after-weighing-feeder.png) |
+| Weighing feeder, cut through its axis | | ![](after-weighing-feeder-section.png) |
 | Mixer and the main hose's bend | | ![](after-mixer.png) |
 
 The machine view uses the same camera in both columns. The other after views follow the parts to where they moved.

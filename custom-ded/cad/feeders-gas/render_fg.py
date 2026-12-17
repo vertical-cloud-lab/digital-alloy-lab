@@ -85,7 +85,29 @@ def views():
     out.append(save(scene([(2050, -1150, 1350), (1360, -190, 860), (0, 0, 1)], ghost_op=0.10), "weighing-feeder"))
     # 5. the mixer, the clamp and the main hose's bend over the right top rail
     out.append(save(scene([(1650, -350, 1900), (1050, 425, 1500), (0, 0, 1)], ghost_op=0.10), "mixer"))
+    # 6. the weighing feeder cut through its axis (Y = -190), seen from the front
+    out.append(save(section(), "weighing-feeder-section"))
     return out
+
+
+def section(y_cut=-190.0):
+    """The weighing feeder's parts cut by the plane Y = y_cut (the module's axis), the far half kept."""
+    pl = pv.Plotter(off_screen=True, window_size=(1400, 1050))
+    pl.set_background("white")
+    keep = lambda p: p["name"].startswith("Weighing feeder") and "hose to the mixer" not in p["name"]   # noqa: E731
+    for p, m in load(keep):
+        c = m.clip(normal=(0, -1, 0), origin=(0, y_cut, 0), invert=True)
+        if c.n_points:
+            pl.add_mesh(c, color=p["color"], smooth_shading=False, specular=0.15)
+    labels = {"hopper, 176 mL, 15 deg cone": (1412, y_cut, 935), "grooved disc": (1475, y_cut, 842),
+              "stepper (under the plate)": (1412, y_cut, 805), "TAL220B load cell": (1415, y_cut, 776),
+              "overload stop": (1342, y_cut + 120, 790)}
+    pl.add_point_labels(list(labels.values()), list(labels.keys()), font_size=18, point_size=8,
+                        point_color="#c0392b", shape_opacity=0.7, always_visible=True)
+    pl.camera_position = [(1370, -930, 925), (1370, -150, 885), (0, 0, 1)]
+    pl.camera.view_angle = 30
+    pl.enable_anti_aliasing("ssaa")
+    return pl
 
 
 if __name__ == "__main__":
