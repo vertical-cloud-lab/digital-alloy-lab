@@ -1,0 +1,126 @@
+{
+ "voice": "af_heart",
+ "speed": 1.05,
+ "passages": {
+  "intro": {
+   "wav": "/tmp/brv/narr/intro_b9f41b32de07.wav",
+   "seconds": 19.541,
+   "words": 57
+  },
+  "mirror": {
+   "wav": "/tmp/brv/narr/mirror_fd7028a84781.wav",
+   "seconds": 16.533,
+   "words": 44
+  },
+  "catseye": {
+   "wav": "/tmp/brv/narr/catseye_011b9721f6f4.wav",
+   "seconds": 24.341,
+   "words": 75
+  },
+  "fails": {
+   "wav": "/tmp/brv/narr/fails_97edaf6a2600.wav",
+   "seconds": 31.034,
+   "words": 95
+  },
+  "tilt": {
+   "wav": "/tmp/brv/narr/tilt_c6d847d035b7.wav",
+   "seconds": 23.232,
+   "words": 69
+  },
+  "center": {
+   "wav": "/tmp/brv/narr/center_2c1a5809b9fe.wav",
+   "seconds": 31.055,
+   "words": 86
+  },
+  "finish": {
+   "wav": "/tmp/brv/narr/finish_b6b142685e40.wav",
+   "seconds": 20.075,
+   "words": 61
+  },
+  "pool": {
+   "wav": "/tmp/brv/narr/pool_878a9f50711e.wav",
+   "seconds": 21.696,
+   "words": 66
+  },
+  "hatch": {
+   "wav": "/tmp/brv/narr/hatch_174841b85691.wav",
+   "seconds": 17.493,
+   "words": 51
+  },
+  "ripple": {
+   "wav": "/tmp/brv/narr/ripple_626551126c31.wav",
+   "seconds": 15.317,
+   "words": 49
+  },
+  "keyhole": {
+   "wav": "/tmp/brv/narr/keyhole_676656c2beda.wav",
+   "seconds": 22.592,
+   "words": 69
+  },
+  "ladder": {
+   "wav": "/tmp/brv/narr/ladder_d8197869024c.wav",
+   "seconds": 24.192,
+   "words": 72
+  },
+  "sign": {
+   "wav": "/tmp/brv/narr/sign_5e0d77ddffd5.wav",
+   "seconds": 22.485,
+   "words": 65
+  },
+  "pivot": {
+   "wav": "/tmp/brv/narr/pivot_4197e1c390f6.wav",
+   "seconds": 20.48,
+   "words": 63
+  },
+  "skim": {
+   "wav": "/tmp/brv/narr/skim_05e3d0b136db.wav",
+   "seconds": 21.397,
+   "words": 70
+  },
+  "stray": {
+   "wav": "/tmp/brv/narr/stray_7b690dc4ae93.wav",
+   "seconds": 20.693,
+   "words": 65
+  },
+  "ghost": {
+   "wav": "/tmp/brv/narr/ghost_6534f0d3d9bc.wav",
+   "seconds": 29.711,
+   "words": 78
+  },
+  "parts": {
+   "wav": "/tmp/brv/narr/parts_8ae523e17b2c.wav",
+   "seconds": 28.645,
+   "words": 80
+  },
+  "made": {
+   "wav": "/tmp/brv/narr/made_7b32b5324f70.wav",
+   "seconds": 25.344,
+   "words": 73
+  },
+  "tilt1": {
+   "wav": "/tmp/brv/narr/tilt1_fcc4c7882832.wav",
+   "seconds": 33.423,
+   "words": 96
+  },
+  "watch": {
+   "wav": "/tmp/brv/narr/watch_768827d0cc4c.wav",
+   "seconds": 21.547,
+   "words": 64
+  },
+  "worst": {
+   "wav": "/tmp/brv/narr/worst_fe2a61c42b3e.wav",
+   "seconds": 23.765,
+   "words": 73
+  },
+  "checklist": {
+   "wav": "/tmp/brv/narr/checklist_45a04151188c.wav",
+   "seconds": 30.863,
+   "words": 84
+  },
+  "outro": {
+   "wav": "/tmp/brv/narr/outro_48675c9df4b1.wav",
+   "seconds": 5.483,
+   "words": 16
+  }
+ }
+}
