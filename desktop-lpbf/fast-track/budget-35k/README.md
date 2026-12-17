@@ -2,8 +2,9 @@
 
 Sterling has **$35,000 for hardware now, labor excluded**. FT-1's full bill of materials (PR 473) comes to about
 $62,000 of hardware as the order rows stand. This is the cut plan that gets the first working FT-1 under $35,000,
-with the Ø40 bed and the T3 bed's three sub-size tensile bars ([`t3.md`](t3.md)), and the list of everything that
-waits, with when each item would be bought.
+with three swappable build modules for first coupons and sub-size tensile bars in both orientations
+([`t3.md`](t3.md), [`../build-modules/`](../build-modules/README.md)), and the list of everything that waits, with
+when each item would be bought.
 
 Numbers come from [`budget.py`](budget.py), which reads the order rows for one FT-1
 ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv): every row Sterling would order, with PR 466's mix of
@@ -13,9 +14,15 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,951), with tax and shipping where known.** That leaves $49 under the cap.
-  It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
-  sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
+- **Now: about $34,000 of hardware ($33,897), with tax and shipping where known.** That leaves about $1,000 under the
+  cap ($1,103). It buys a working FT-1 with three swappable heated build modules on one BYU-built screw drive
+  ([`../build-modules/README.md`](../build-modules/README.md), Sterling's follow-ups of Dec 17 08:31-08:35 UTC):
+  - the shallow Ø40 bed for first tracks and first coupons;
+  - the T3 bed for three flat sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of
+    07:52 UTC);
+  - a tall Ø40 bed, with a 120 mm stroke, for three vertical ones.
+
+  With them come:
   - the used laser, scan head, lens and scan card;
   - the sealed Class 1 box and its interlocks, eyewear, the room O₂ monitor and the beam dump;
   - the 86 L/min gas line;
@@ -34,6 +41,16 @@ the tables give each sum to the dollar.
   - **Effect:** now rises by $207, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
     bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
     these rows; each of its `now` totals is $207 higher with them.
+- **The build modules (issue 544's follow-ups of 08:31-08:35 UTC):**
+  - **Cost now:** the shared interface $221, the tall Ø40 $351.
+  - **What pays for them:**
+    - the bench already in CB 154 in place of B1 ($769), if it passes the checks in the module README;
+    - one argon cylinder now, FT-1's own and the booth's third ($200);
+    - the T3's two-cylinder header (G2b) and second cylinder, which wait until the industrial hygienist clears a
+      fourth cylinder ($680);
+    - the KMTS50E piston brackets and the AE hold-down, which wait ($179);
+    - the dead-leg valve set ($120), which waits because `ftctl` strokes the bare plate instead.
+  - **Effect:** now falls by about $1,000, from $34,951, and later rises by about $1,000.
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
@@ -41,15 +58,15 @@ the tables give each sum to the dollar.
     replaces it.
 
   The Ø40-only plan, corrected, is about $33,500 ($33,498 with the scan controller board).
-- **Later: about $25,000 more** ($24,946), for about $59,000 of hardware in the eventual machine. That's:
+- **Later: about $26,000 more** ($25,925), for about $59,000 of hardware in the eventual machine. That's:
   - the monitoring and the chilled-water loop;
   - the two new Zaber stages and a glovebox;
   - the safety items EHS hasn't asked for yet.
 
-  About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
-  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $3,000
-    over ($3,143). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over
-    ($1,688).
+  About $5,500 more is needed only if an owned item fails its check (the vacuum above all, and now the bench).
+  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $2,000
+    over ($2,086). Moving both bar modules back to `later` (the shallow Ø40 alone) still leaves about $1,000 over
+    ($1,062).
     [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
     - an existing bench;
     - 2 assembled scan controller boards in place of 5 (about $140);
@@ -60,25 +77,28 @@ the tables give each sum to the dollar.
 - **Before: about $62,000** of hardware in the order rows ($62,054, now with the outside EDM counted), or about $59,500
   in `bom-full`'s shop route. **BYU's own shop time, about $9,500, is labor and sits outside the cap** in every figure
   here.
-- **The second cylinder needs EHS:** the T3 bed's two-cylinder header (G2b) and second cylinder wait in the now
-  budget until the College industrial hygienist clears a second cylinder on a manifold
-  ([below](#kept-what-a-safety-review-requires)). If the answer is no, the T3 bed goes back to `later`.
+- **The cylinders need EHS:** FT-1's own cylinder is the third in the inert-gas booth, where the College industrial
+  hygienist's Oct 8 rule allows two, not manifolded ([below](#kept-what-a-safety-review-requires)). Ask about the
+  third now, with the room's O₂ monitor (S4, already bought now) as the likely condition. The T3's header and a
+  fourth cylinder are `later`; until then the T3 builds one bar at a time.
 - **BYU-built** (Sterling's follow-up of 06:35 UTC, [below](#byu-built-options)): nothing on the now list changes.
   Building the glovebox, the cylinder stand and the lights later takes about $3,500-4,000 off the later list, for
-  17-34 hours of BYU labor. The bench, the beam dump and the machine's sealed box stay bought. The control cabinet's
-  enclosure (about $200) and an existing bench ($769) are now-list options if headroom is needed.
+  17-34 hours of BYU labor. The beam dump and the machine's sealed box stay bought. The bench is now the one already
+  in CB 154 (the build modules' offset). The control cabinet's enclosure (about $200) is a now-list option if
+  headroom is needed.
 - **Nothing a safety review requires is cut** ([below](#kept-what-a-safety-review-requires)). The Class D stays: it's
   the room's own Amerex B570.
 - **What gets it there,** in dollars (ranked by dollars per unit of risk [below](#the-cut-plan-ranked-by-dollars-saved-per-unit-of-risk)):
   - in-situ monitoring waits for after first coupons: about $9,000 (the PicoScope alone is $3,000), and the trace
     analyzer's sample pump and the exhaust O₂ transmitter another $1,500;
-  - the lab already has the NFPA 484 vacuum, the Class D extinguisher and the respirators: about $4,000;
+  - the lab already has the NFPA 484 vacuum, the Class D extinguisher, the respirators and a bench: about $5,000;
   - the two Zaber stages become a used Zaber recoater and a BYU-built screw piston: about $4,500;
   - a glove bag in place of the glovebox: about $2,500;
   - a chiller in place of the chilled-water loop: about $2,500;
   - Xometry's T3 block with the bore in its price, in place of an outside shop's wire EDM: $595;
-  - the rest (PSC's wire, a refurbished PC, the cylinder stand, the bump-test kit, eyewash and first aid, and the
-    atomizer's powder storage in place of a new cabinet): about $3,500.
+  - the rest (PSC's wire, the Windows PC waiting on issue 551's scan controller, the cylinder stand, the T3's header
+    and second cylinder, the KMTS50E brackets, the bump-test kit, eyewash and first aid, and the atomizer's powder
+    storage in place of a new cabinet): about $4,500.
 
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
