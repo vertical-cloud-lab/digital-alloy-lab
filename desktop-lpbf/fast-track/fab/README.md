@@ -1,5 +1,10 @@
 # Fast-track fabrication: the made parts, programmed, checked and counted
 
+> **Matched to the shop's machines (issue 455, 2026-12-16):** [`../shop/`](../shop/) puts every piece below on a
+> machine from the issue's list (Haas ST-25Y, DM-1 and VF-4, the ShopSabre routers, the Titan 25T, the H2D and the
+> Form 4). It checks each step against the machine's envelope and materials, splits these hours by machine, and
+> gives the assembly order by state.
+
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260), PR 294 round 2, 2026-11-27. The CAD
 model ([`../cad/ft_model.py`](../cad/ft_model.py)) draws the 18 made parts MK-01 to MK-18 as envelopes. This folder
 turns them into what a shop makes:

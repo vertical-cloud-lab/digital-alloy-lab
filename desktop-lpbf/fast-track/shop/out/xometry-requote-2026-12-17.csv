@@ -1,0 +1,19 @@
+piece,quote,read_utc,label,tier,made,lead_days,qty,usd,each_usd,list_usd,arrives,note
+MK-02a,Q45-2968-7519,2026-12-17T01:54:23Z,Least Expensive,economy,international,7,1,195.81,195.81,277.85,2027-01-04,
+MK-02a,Q45-2968-7519,2026-12-17T01:54:23Z,Standard,domestic_economy,us-domestic,7,1,254.40,254.40,431.26,2027-01-04,
+MK-02a,Q45-2968-7519,2026-12-17T01:54:23Z,Fastest,standard,us-domestic,3,1,312.42,312.42,526.37,2026-12-28,
+MK-02b,Q45-2968-7519,2026-12-17T01:54:23Z,Least Expensive,economy,international,8,1,194.57,194.57,276.04,2027-01-04,
+MK-02b,Q45-2968-7519,2026-12-17T01:54:23Z,Standard,domestic_economy,us-domestic,8,1,266.52,266.52,451.70,2027-01-04,
+MK-02b,Q45-2968-7519,2026-12-17T01:54:23Z,Fastest,standard,us-domestic,4,1,329.48,329.48,553.28,2026-12-28,
+MK-03,Q45-2968-7519,2026-12-17T01:54:23Z,Least Expensive,economy,international,7,1,250.57,250.57,356.56,2027-01-04,
+MK-03,Q45-2968-7519,2026-12-17T01:54:23Z,Standard,domestic_economy,us-domestic,8,1,361.84,361.84,617.31,2027-01-04,
+MK-03,Q45-2968-7519,2026-12-17T01:54:23Z,Fastest,standard,us-domestic,4,1,427.89,427.89,724.97,2026-12-28,
+MK-04,Q45-2968-7519,2026-12-17T01:54:23Z,Least Expensive,economy,international,8,1,222.23,222.23,316.98,2027-01-04,
+MK-04,Q45-2968-7519,2026-12-17T01:54:23Z,Standard,domestic_economy,us-domestic,8,1,334.64,334.64,571.40,2027-01-04,
+MK-04,Q45-2968-7519,2026-12-17T01:54:23Z,Fastest,standard,us-domestic,5,1,404.49,404.49,686.75,2026-12-28,
+MK-05,Q45-2968-7519,2026-12-17T01:54:23Z,Least Expensive,economy,international,7,10,268.17,26.82,438.67,2027-01-04,the quote ended at quantity 1: set 10 before checkout
+MK-05,Q45-2968-7519,2026-12-17T01:54:23Z,Standard,domestic_economy,us-domestic,7,10,553.14,55.31,962.84,2027-01-04,the quote ended at quantity 1: set 10 before checkout
+MK-05,Q45-2968-7519,2026-12-17T01:54:23Z,Fastest,standard,us-domestic,4,10,737.28,73.73,1283.40,2026-12-28,the quote ended at quantity 1: set 10 before checkout
+MK-07,Q45-2968-7519,2026-12-17T01:54:23Z,Least Expensive,economy,international,8,1,203.46,203.46,291.10,2027-01-04,
+MK-07,Q45-2968-7519,2026-12-17T01:54:23Z,Standard,domestic_economy,us-domestic,8,1,260.90,260.90,447.40,2027-01-04,
+MK-07,Q45-2968-7519,2026-12-17T01:54:23Z,Fastest,standard,us-domestic,4,1,317.93,317.93,539.50,2026-12-28,
