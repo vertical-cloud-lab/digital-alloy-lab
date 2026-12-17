@@ -300,6 +300,15 @@ def md_money(x):
     return money(x, tex=False)
 
 
+def plural(unit, n):
+    """'specimen' -> 'specimens' when the count is not 1."""
+    try:
+        one = float(n) == 1
+    except ValueError:
+        one = False
+    return unit if one or unit.endswith("s") else unit + "s"
+
+
 def short(text, n=48):
     """A test name cut at a natural break or a word boundary, lowercased at the start for running text."""
     for sep in (": ", "; ", " (", ", "):
@@ -332,7 +341,7 @@ def readme_blocks(rows, summary, gates_by_part=None):
         t = ["| Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |",
              "|---|---|---|---|---|---|---|---|"]
         for r in mat:
-            t.append(f"| {r['row_id']} | {r['test']} | {r['route']} | {r['specimens']} {r['specimens_unit']} | "
+            t.append(f"| {r['row_id']} | {r['test']} | {r['route']} | {r['specimens']} {plural(r['specimens_unit'], r['specimens'])} | "
                      f"{r['specimens_a_basis']} | {r['specimens_b_basis']} | {r['specimens_reduced']} | "
                      f"{WHO_LABEL[r['byu_or_outside']]} |")
         blocks[f"specimens {p}"] = "\n".join(t)

@@ -149,18 +149,18 @@ MPS needs, but someone's MPS for the alloy and process has to exist and be share
 <!-- BEGIN generated: specimens P1-injector -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
-| P1-M01 | Powder lot acceptance (5 lots, as a lot-mature MPS needs) | lot-mature MPS (NASA-STD-6030 Table 18) | 5 powder lot | n/a | n/a | n/a | BYU + outside |
-| P1-M02 | Room-temperature tensile for T99/95 allowables, spread over the 5 powder lots and 10 builds | lot-mature MPS (T99/95) | 100 specimen | 300 | 90 | 20 | BYU + outside |
-| P1-M03 | Cryogenic tensile at 77 K (LOX posts), XY and Z | indirect (ratio to RT) | 20 specimen | 20 | 20 | 6 | outside |
-| P1-M04 | Elevated-temperature tensile at 538 C (injector face), XY and Z | indirect (ratio to RT) | 20 specimen | 20 | 20 | 6 | outside |
-| P1-M05 | High-cycle fatigue S-N, machined and as-built surface, XY and Z (4 curves) | lot-mature MPS fatigue curves | 40 specimen | 96 | 48 | 10 | BYU + outside |
-| P1-M06 | Low-cycle fatigue (thermal strain range of the face), RT and 538 C | lot-mature MPS fatigue curves | 20 specimen | 48 | 24 | 5 | outside |
-| P1-M07 | Fracture toughness (fracture control) | fracture mechanics data | 6 specimen | 30 | 30 | 3 | outside |
-| P1-M12 | Fatigue crack growth rate and threshold (fracture control) | fracture mechanics data | 6 specimen | n/a | n/a | n/a | outside |
-| P1-M08 | Hydrogen environment embrittlement of printed IN625 (GH2 side) | screening against wrought | 8 specimen | n/a | n/a | n/a | outside |
-| P1-M09 | LOX compatibility: mechanical impact and promoted ignition | screening | 30 sample | n/a | n/a | n/a | outside |
-| P1-M10 | Chemistry of printed material, O/N pickup (1 per build) | spec acceptance | 10 sample | n/a | n/a | n/a | BYU + outside |
-| P1-M11 | Density, porosity and microstructure (2 per build) | process control | 20 specimen | n/a | n/a | n/a | BYU |
+| P1-M01 | Powder lot acceptance (5 lots, as a lot-mature MPS needs) | lot-mature MPS (NASA-STD-6030 Table 18) | 5 powder lots | n/a | n/a | n/a | BYU + outside |
+| P1-M02 | Room-temperature tensile for T99/95 allowables, spread over the 5 powder lots and 10 builds | lot-mature MPS (T99/95) | 100 specimens | 300 | 90 | 20 | BYU + outside |
+| P1-M03 | Cryogenic tensile at 77 K (LOX posts), XY and Z | indirect (ratio to RT) | 20 specimens | 20 | 20 | 6 | outside |
+| P1-M04 | Elevated-temperature tensile at 538 C (injector face), XY and Z | indirect (ratio to RT) | 20 specimens | 20 | 20 | 6 | outside |
+| P1-M05 | High-cycle fatigue S-N, machined and as-built surface, XY and Z (4 curves) | lot-mature MPS fatigue curves | 40 specimens | 96 | 48 | 10 | BYU + outside |
+| P1-M06 | Low-cycle fatigue (thermal strain range of the face), RT and 538 C | lot-mature MPS fatigue curves | 20 specimens | 48 | 24 | 5 | outside |
+| P1-M07 | Fracture toughness (fracture control) | fracture mechanics data | 6 specimens | 30 | 30 | 3 | outside |
+| P1-M12 | Fatigue crack growth rate and threshold (fracture control) | fracture mechanics data | 6 specimens | n/a | n/a | n/a | outside |
+| P1-M08 | Hydrogen environment embrittlement of printed IN625 (GH2 side) | screening against wrought | 8 specimens | n/a | n/a | n/a | outside |
+| P1-M09 | LOX compatibility: mechanical impact and promoted ignition | screening | 30 samples | n/a | n/a | n/a | outside |
+| P1-M10 | Chemistry of printed material, O/N pickup (1 per build) | spec acceptance | 10 samples | n/a | n/a | n/a | BYU + outside |
+| P1-M11 | Density, porosity and microstructure (2 per build) | process control | 20 specimens | n/a | n/a | n/a | BYU |
 <!-- END generated: specimens P1-injector -->
 
 <!-- BEGIN generated: drivers P1-injector -->
@@ -224,16 +224,16 @@ years for Ti-6Al-4V on one machine model (see [Costs](#costs-and-durations-how-t
 <!-- BEGIN generated: specimens P2-tank -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
-| P2-M01 | Powder lot acceptance (Ti-6Al-4V grade 5; SDL used a 53/20 um grade 5 powder; oxygen is the watch item) | spec acceptance | 3 powder lot | n/a | n/a | n/a | BYU + outside |
-| P2-M02 | Room-temperature tensile: 24 E8 (Z, XY, 45 deg; machined and as-printed) + 6 rectangular net-shape | point design (SDL) | 30 specimen | 300 | 90 | 30 | BYU + outside |
-| P2-M03 | Low-cycle fatigue, strain controlled, R = 0.1, machined and as-printed Z (pressure cycles drive it) | point design (SDL) | 12 specimen | 48 | 24 | 12 | BYU + outside |
-| P2-M04 | High-cycle fatigue, stress controlled, R = 0.1, machined and as-printed (random vibration drives it) | point design (SDL) | 12 specimen | 48 | 24 | 12 | BYU + outside |
-| P2-M05 | Fracture toughness, EDM-notched printed specimens (SDL: KIc 53.6 ksi-in^0.5, used in NASGRO) | point design (SDL) | 2 specimen | n/a | n/a | 2 | outside |
-| P2-M09 | Fatigue crack growth rate, C(T), full da/dN curve to threshold (SDL: dKth 2.9 ksi-in^0.5) | point design (SDL) | 6 specimen | n/a | n/a | 6 | outside |
+| P2-M01 | Powder lot acceptance (Ti-6Al-4V grade 5; SDL used a 53/20 um grade 5 powder; oxygen is the watch item) | spec acceptance | 3 powder lots | n/a | n/a | n/a | BYU + outside |
+| P2-M02 | Room-temperature tensile: 24 E8 (Z, XY, 45 deg; machined and as-printed) + 6 rectangular net-shape | point design (SDL) | 30 specimens | 300 | 90 | 30 | BYU + outside |
+| P2-M03 | Low-cycle fatigue, strain controlled, R = 0.1, machined and as-printed Z (pressure cycles drive it) | point design (SDL) | 12 specimens | 48 | 24 | 12 | BYU + outside |
+| P2-M04 | High-cycle fatigue, stress controlled, R = 0.1, machined and as-printed (random vibration drives it) | point design (SDL) | 12 specimens | 48 | 24 | 12 | BYU + outside |
+| P2-M05 | Fracture toughness, EDM-notched printed specimens (SDL: KIc 53.6 ksi-in^0.5, used in NASGRO) | point design (SDL) | 2 specimens | n/a | n/a | 2 | outside |
+| P2-M09 | Fatigue crack growth rate, C(T), full da/dN curve to threshold (SDL: dKth 2.9 ksi-in^0.5) | point design (SDL) | 6 specimens | n/a | n/a | 6 | outside |
 | P2-M06 | Chemistry: O, N, H, C and elements | point design (SDL) | 1 sample | n/a | n/a | n/a | BYU + outside |
 | P2-M07 | Density (and a metallographic section from the same blank) | point design (SDL) | 1 specimen | n/a | n/a | n/a | BYU |
-| P2-M10 | Thin-wall specimens: printed wall thickness and soundness at the 0.125 in wall and the vanes | point design (SDL) | 4 specimen | n/a | n/a | n/a | BYU |
-| P2-M08 | Propellant compatibility (only for a green monopropellant; hydrazine has Ti-6Al-4V heritage) | if needed | 6 coupon | n/a | n/a | n/a | outside |
+| P2-M10 | Thin-wall specimens: printed wall thickness and soundness at the 0.125 in wall and the vanes | point design (SDL) | 4 specimens | n/a | n/a | n/a | BYU |
+| P2-M08 | Propellant compatibility (only for a green monopropellant; hydrazine has Ti-6Al-4V heritage) | if needed | 6 coupons | n/a | n/a | n/a | outside |
 <!-- END generated: specimens P2-tank -->
 
 <!-- BEGIN generated: drivers P2-tank -->
@@ -290,15 +290,15 @@ program, because the nozzle's share cannot be separated out, so it is the least 
 <!-- BEGIN generated: specimens P3-fuelnozzle -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
-| P3-M01 | Powder lot acceptance (Co-28Cr-6Mo), 10 powder heats | MMPDS Volume II C-basis scale | 10 powder lot | n/a | n/a | n/a | BYU + outside |
-| P3-M02 | Room-temperature tensile, XY, Z and 45 deg (design minimums with MMPDS rigor) | C-basis (T99/95), OEM type design | 300 specimen | 300 | 90 | 30 | BYU + outside |
-| P3-M03 | Elevated-temperature tensile at two temperatures (about 650 and 870 C) | indirect (ratio to RT) | 40 specimen | 40 | 40 | 12 | outside |
-| P3-M04 | Low-cycle fatigue at temperature (thermal cycling of the tip) | design allowables (E739) | 48 specimen | 96 | 48 | 24 | outside |
-| P3-M05 | High-cycle fatigue at temperature, machined and as-built internal surface | design allowables (E739) | 48 specimen | 96 | 48 | 24 | BYU + outside |
-| P3-M06 | Creep and stress rupture | design curves | 18 specimen | n/a | n/a | n/a | outside |
-| P3-M07 | Cyclic oxidation and hot corrosion | screening | 6 coupon | n/a | n/a | n/a | outside |
-| P3-M08 | Chemistry, density and microstructure of printed CoCr | process control | 12 specimen | n/a | n/a | n/a | BYU + outside |
-| P3-M09 | Debits for thermal exposure and part features: thin-wall and as-built-surface coupons after aging | debits on the baseline | 36 specimen | n/a | n/a | n/a | outside |
+| P3-M01 | Powder lot acceptance (Co-28Cr-6Mo), 10 powder heats | MMPDS Volume II C-basis scale | 10 powder lots | n/a | n/a | n/a | BYU + outside |
+| P3-M02 | Room-temperature tensile, XY, Z and 45 deg (design minimums with MMPDS rigor) | C-basis (T99/95), OEM type design | 300 specimens | 300 | 90 | 30 | BYU + outside |
+| P3-M03 | Elevated-temperature tensile at two temperatures (about 650 and 870 C) | indirect (ratio to RT) | 40 specimens | 40 | 40 | 12 | outside |
+| P3-M04 | Low-cycle fatigue at temperature (thermal cycling of the tip) | design allowables (E739) | 48 specimens | 96 | 48 | 24 | outside |
+| P3-M05 | High-cycle fatigue at temperature, machined and as-built internal surface | design allowables (E739) | 48 specimens | 96 | 48 | 24 | BYU + outside |
+| P3-M06 | Creep and stress rupture | design curves | 18 specimens | n/a | n/a | n/a | outside |
+| P3-M07 | Cyclic oxidation and hot corrosion | screening | 6 coupons | n/a | n/a | n/a | outside |
+| P3-M08 | Chemistry, density and microstructure of printed CoCr | process control | 12 specimens | n/a | n/a | n/a | BYU + outside |
+| P3-M09 | Debits for thermal exposure and part features: thin-wall and as-built-surface coupons after aging | debits on the baseline | 36 specimens | n/a | n/a | n/a | outside |
 <!-- END generated: specimens P3-fuelnozzle -->
 
 <!-- BEGIN generated: drivers P3-fuelnozzle -->
@@ -341,12 +341,12 @@ Trade press called the bracket non-load-bearing, but neither release says so.
 <!-- BEGIN generated: specimens P4-pylonbracket -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
-| P4-M01 | Powder lot acceptance | spec acceptance | 3 powder lot | n/a | n/a | n/a | BYU + outside |
-| P4-M02 | Room-temperature tensile, XY, Z and 45 deg | B-basis | 90 specimen | 300 | 90 | 30 | BYU + outside |
-| P4-M03 | Compression, bearing and shear (indirect) | indirect (ratio to tensile) | 30 specimen | 60 | 60 | 30 | BYU + outside |
-| P4-M04 | High-cycle fatigue S-N, machined and as-built, XY and Z | design allowables (E739) | 48 specimen | 96 | 48 | 24 | BYU + outside |
-| P4-M05 | Fracture toughness and crack growth (only if 25.571 damage tolerance applies) | if needed | 12 specimen | n/a | n/a | 12 | outside |
-| P4-M06 | Chemistry, density and microstructure | process control | 12 specimen | n/a | n/a | n/a | BYU + outside |
+| P4-M01 | Powder lot acceptance | spec acceptance | 3 powder lots | n/a | n/a | n/a | BYU + outside |
+| P4-M02 | Room-temperature tensile, XY, Z and 45 deg | B-basis | 90 specimens | 300 | 90 | 30 | BYU + outside |
+| P4-M03 | Compression, bearing and shear (indirect) | indirect (ratio to tensile) | 30 specimens | 60 | 60 | 30 | BYU + outside |
+| P4-M04 | High-cycle fatigue S-N, machined and as-built, XY and Z | design allowables (E739) | 48 specimens | 96 | 48 | 24 | BYU + outside |
+| P4-M05 | Fracture toughness and crack growth (only if 25.571 damage tolerance applies) | if needed | 12 specimens | n/a | n/a | 12 | outside |
+| P4-M06 | Chemistry, density and microstructure | process control | 12 specimens | n/a | n/a | n/a | BYU + outside |
 <!-- END generated: specimens P4-pylonbracket -->
 
 <!-- BEGIN generated: drivers P4-pylonbracket -->
@@ -411,11 +411,11 @@ trial installation takes well under a year.
 <!-- BEGIN generated: specimens P5-kickbracket -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
-| P5-M01 | Powder lot certification review and check test | S-basis (3 lots) | 3 powder lot | n/a | n/a | n/a | BYU + outside |
-| P5-M02 | Room-temperature tensile, XY and Z, against the aluminum part's design values | S-basis | 30 specimen | 200 | 60 | 10 | BYU + outside |
-| P5-M03 | Fatigue equivalence to the baseline (5 per combination: 3 stress levels x 2 R ratios) | fatigue equivalence (reduced) | 30 specimen | 54 | 30 | 12 | BYU + outside |
-| P5-M05 | Fatigue crack growth for the durability analysis (0.01 in initial flaw) | durability analysis | 6 specimen | n/a | n/a | n/a | outside |
-| P5-M04 | Chemistry, density and microstructure | process control | 6 specimen | n/a | n/a | n/a | BYU + outside |
+| P5-M01 | Powder lot certification review and check test | S-basis (3 lots) | 3 powder lots | n/a | n/a | n/a | BYU + outside |
+| P5-M02 | Room-temperature tensile, XY and Z, against the aluminum part's design values | S-basis | 30 specimens | 200 | 60 | 10 | BYU + outside |
+| P5-M03 | Fatigue equivalence to the baseline (5 per combination: 3 stress levels x 2 R ratios) | fatigue equivalence (reduced) | 30 specimens | 54 | 30 | 12 | BYU + outside |
+| P5-M05 | Fatigue crack growth for the durability analysis (0.01 in initial flaw) | durability analysis | 6 specimens | n/a | n/a | n/a | outside |
+| P5-M04 | Chemistry, density and microstructure | process control | 6 specimens | n/a | n/a | n/a | BYU + outside |
 <!-- END generated: specimens P5-kickbracket -->
 
 <!-- BEGIN generated: drivers P5-kickbracket -->
@@ -430,8 +430,9 @@ trial installation takes well under a year.
 its gain at 20.32 dB (plus or minus 0.5 dB) and its aperture at 13.98 mm against 13.91 mm designed. It is the
 aluminum part of the six, and the one FT-1 can print, since AlSi10Mg is FT-1's first powder.
 
-**Planned route: NASA-STD-6030 Class C**, which 6030's Appendix B allows for a non-safety part on a Class D
-(CubeSat) mission. Fracture control is never relaxed, but a feed horn is not fracture critical.
+**Planned route: NASA-STD-6030 Class C**, which 6030's Appendix B (guidance for uncrewed missions) allows for a
+non-safety part on a Class D (CubeSat) mission. Fracture control is not relaxed by mission class, but a feed horn is
+not fracture critical.
 - **What Class C asks.**
   - a QMP-C of 6 tensile coupons;
   - 2 tensile witness coupons per production build;
@@ -462,9 +463,9 @@ a few tensile bars and builds, not a database.
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
 | P6-M01 | Powder lot acceptance (AlSi10Mg; or DAL's 319-type alloy, issue 279) | spec acceptance | 1 powder lot | n/a | n/a | n/a | BYU + outside |
-| P6-M02 | Room-temperature tensile (sub-size E8), XY and Z, against ASTM F3318 minimums | typical properties (Class C) | 12 specimen | 200 | 60 | 6 | BYU + outside |
-| P6-M03 | Density, porosity and microstructure | process control | 6 specimen | n/a | n/a | n/a | BYU |
-| P6-M04 | Chemistry (Si, Mg, Fe) of printed material | spec acceptance | 3 sample | n/a | n/a | n/a | BYU |
+| P6-M02 | Room-temperature tensile (sub-size E8), XY and Z, against ASTM F3318 minimums | typical properties (Class C) | 12 specimens | 200 | 60 | 6 | BYU + outside |
+| P6-M03 | Density, porosity and microstructure | process control | 6 specimens | n/a | n/a | n/a | BYU |
+| P6-M04 | Chemistry (Si, Mg, Fe) of printed material | spec acceptance | 3 samples | n/a | n/a | n/a | BYU |
 <!-- END generated: specimens P6-horn -->
 
 <!-- BEGIN generated: drivers P6-horn -->
@@ -512,8 +513,11 @@ since A- and B-basis are not defined for S-N curves. MMPDS is now published year
 **Two claims in the Edison answer that the standards do not support.** The answer in [`edison/`](edison/) is useful
 for program costs and timelines, but two of its specimen claims fail against the primary documents:
 - It cites a "NASA-HDBK-6030" that cuts a test campaign "from 30 to 6 specimens per condition" for small uncrewed
-  spacecraft. No NASA-HDBK-6030 exists. NASA-STD-6030's own reduced counts are the QMP tables above; Class C's
-  6-coupon QMP is probably where the "6" came from.
+  spacecraft. No NASA-HDBK-6030 exists, and NASA-STD-6030 has no mass or mission-length threshold. The AM handbook that does exist,
+  [NASA-HDBK-5026](https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/0/NASA-HDBK-5026-Final-8-12-2024.pdf)
+  (2024, strength, fatigue and fracture control of AM hardware), has no such reduced campaign either.
+  NASA-STD-6030's own reduced counts are the QMP tables above; Class C's 6-coupon QMP is probably where the "6" came
+  from.
 - It says ECSS-Q-ST-70-80C needs "6 per condition x 3 orientations x 3 campaigns = 54" specimens. The standard says
   no such thing: its counts are in the ECSS row above.
 
