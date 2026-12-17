@@ -1,5 +1,7 @@
 # FT-1's full bill of materials, down to the screw
 
+**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, on the Ø40 bed, buys about $33,000 of hardware with tax and shipping where known ($32,956). About $27,500 more waits for a later budget: the monitoring, the T3 and Ø25 beds, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for. Shop time and services stay outside the cap. Each row's `phase` column in [`bom-full.csv`](bom-full.csv) says now or later; the plan is in [`../budget-35k/README.md`](../budget-35k/README.md), and `check.py` fails if the now total passes $35,000.
+
 **FT-1, with all three of its beds: 446 unique orderable parts, 1,943 pieces (2,236 with spares) and 61 parts bought by length. They cost $72,000 if the lab makes the made parts (the shop route, as parts.csv prices it), or $65,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.** PR 466's shop plan mixes the two piece by piece (25 made pieces made here, 38 bought outside): **$71,500** as [`order-rows.md`](order-rows.md) lists it, grouped by when each order goes in.
 
 | | FT-1 | FT-0 | FT-1V |

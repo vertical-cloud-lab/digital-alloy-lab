@@ -194,6 +194,8 @@ def write(out: list[dict], rows: list[dict], audit: list[dict], ctx: L.Context) 
                 w.writerow({k: ("" if d.get(k) is None else d.get(k)) for k in fields})
 
     dump(HERE / "bom-full.csv", FIELDS, out)
+    print("bom-full.csv rewritten without its phase columns: after orders.py, run "
+          "../budget-35k/budget.py --mark to put them back (issue 544)")
     dump(model.OUT / "line-audit.csv", list(audit[0]) if audit else ["file"], audit)
 
     # by sub-assembly: the unmerged lines, priced at their merged row's unit price

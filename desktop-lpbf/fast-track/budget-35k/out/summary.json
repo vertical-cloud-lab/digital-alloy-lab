@@ -14,6 +14,16 @@
   "later_if_owned_items_fail_checks": 4906.0,
   "full_machine_hardware": 59258.63,
   "passes": true,
+  "order_list_under_cap_by_group": {
+    "soon": 12167.98,
+    "wait": 3249.31,
+    "now": 13330.64
+  },
+  "order_now_total": 13330.64,
+  "order_soon_total": 12167.98,
+  "order_wait_total": 3249.31,
+  "order_list_total_now": 28747.93,
+  "not_on_order_list_now": 3227.4,
   "by_area": {
     "Lab safety equipment": {
       "before": 12386.14,
@@ -122,16 +132,6 @@
       "source": "parts.csv G5: US $650.00 + US $27.65 shipping"
     }
   ],
-  "order_list_under_cap_by_group": {
-    "soon": 12167.98,
-    "wait": 3249.31,
-    "now": 13330.64
-  },
-  "order_now_total": 13330.64,
-  "order_soon_total": 12167.98,
-  "order_wait_total": 3249.31,
-  "order_list_total_now": 28747.93,
-  "not_on_order_list_now": 3227.4,
   "cuts": [
     {
       "cut": "PicoScope 4824A digitizer (MON8, MON8b)",

@@ -1,7 +1,10 @@
 """Check one or more line files: each line's quantity per configuration, its errors, and which of
-the area's model parts no line claims yet.
+the area's model parts no line claims yet. Every run also checks FT-1's hardware against the $35,000 cap
+(issue 544, ../budget-35k/): it fails if the `now` total is over the cap, and reports the `later` total and
+shop time and services apart.
 
-    python check.py lines/frame.csv [--area frame] [--quiet]
+    python check.py lines/frame.csv [--area frame] [--quiet] [--no-cap]
+    python check.py --cap          # the cap check alone
 """
 from __future__ import annotations
 
@@ -12,13 +15,45 @@ from pathlib import Path
 import lines as L
 import model
 
+HERE = Path(__file__).resolve().parent
+CAP_USD = 35000.0
+
+
+def cap_check() -> int:
+    """FT-1's hardware against the $35,000 cap (issue 544). Fails only if the `now` total is over the cap."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("budget35k", HERE.parent / "budget-35k" / "budget.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    _, t, *_ = b.compute()
+    with open(HERE / "bom-full.csv", newline="") as fh:
+        bom = list(csv.DictReader(fh))
+    hw = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] != "Services")
+    sv = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] == "Services")
+    ok = t["now_total"] <= CAP_USD
+    print("\nHardware cap (issue 544, budget-35k/):")
+    print(f"  now (first working FT-1, Ø40 bed): ${t['now_hardware']:,.0f} hardware + ${t['now_shipping_known']:,.0f} "
+          f"known shipping + ${t['now_sales_tax']:,.0f} tax = ${t['now_total']:,.0f} against ${CAP_USD:,.0f}: "
+          f"{'PASS' if ok else 'FAIL'} (headroom ${CAP_USD - t['now_total']:,.0f})")
+    print(f"  later (deferred and upgrades): ${t['later_hardware']:,.0f}; full machine ${t['full_machine_hardware']:,.0f}; "
+          f"+${t['later_if_owned_items_fail_checks']:,.0f} only if owned items fail their checks")
+    print(f"  shop time and services, outside the cap: ${t['services_order_rows']:,.0f} (order rows)")
+    print(f"  bom-full.csv, all three beds, shop route: ${hw:,.0f} hardware + ${sv:,.0f} shop time and services")
+    if not ok:
+        print(f"  ERROR the now total ${t['now_total']:,.0f} is over the ${CAP_USD:,.0f} hardware cap")
+    return 0 if ok else 1
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("files", nargs="+")
+    ap.add_argument("files", nargs="*")
     ap.add_argument("--area", help="area whose coverage to report (default: the files' area column)")
     ap.add_argument("--quiet", action="store_true", help="only errors and coverage")
+    ap.add_argument("--cap", action="store_true", help="only the $35,000 hardware-cap check")
+    ap.add_argument("--no-cap", action="store_true", help="skip the hardware-cap check")
     a = ap.parse_args()
+    if a.cap or not a.files:
+        return cap_check()
     ctx = L.Context()
     rows = L.read_lines([Path(f) for f in a.files])
     nerr = 0
@@ -42,7 +77,8 @@ def main() -> int:
           f"claimed {len(inv) - len(left)}, unclaimed {len(left)}")
     for r in left:
         print(f"    UNCLAIMED {r['pid']} | {r['name'][:110]} | solids FT-1 {r['solids_FT-1']} | {r['solids_sizes'][:80]}")
-    return 1 if nerr else 0
+    cap_fail = 0 if a.no_cap else cap_check()
+    return 1 if (nerr or cap_fail) else 0
 
 
 if __name__ == "__main__":

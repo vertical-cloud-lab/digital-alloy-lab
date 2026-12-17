@@ -289,7 +289,7 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 
 | file | what |
 |---|---|
-| [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/` and the tables here; `--check` exits 1 over $35,000 |
+| [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub), category, risk, when it's bought later, what it gives up, evidence |
 | [`adds.csv`](adds.csv) | the 20 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine |

@@ -20,6 +20,8 @@ Outputs:
 
   python3 budget.py          write everything
   python3 budget.py --check  also exit 1 if the now total (hardware, plus tax and shipping where known) is over the cap
+  python3 budget.py --mark   also write the phase columns (phase, phase_when, phase_note, price_status) into
+                             ../parts.csv and ../bom-full/bom-full.csv
 """
 import csv
 import json
@@ -548,7 +550,9 @@ def replace_block(text, name, body):
     return pat.sub(lambda m: m.group(1) + body.rstrip() + "\n" + m.group(3), text)
 
 
-def main(argv):
+def compute():
+    """Everything the plan needs, with nothing written: (plan rows, totals, cuts, grouped cuts, areas, order list, adds,
+    decisions). bom-full/check.py calls this for its cap check."""
     rows, live, decisions, adds = load()
     decide(rows, decisions)
     prow = plan(rows, adds, live)
@@ -557,13 +561,6 @@ def main(argv):
     gc = group_cuts(cs, decisions)
     at = area_table(prow)
     on = order_now_status(prow, adds)
-    OUT.mkdir(exist_ok=True)
-    write_csv(OUT / "plan-rows.csv", prow)
-    write_csv(OUT / "cuts.csv", cs)
-    write_csv(OUT / "order-now-cap.csv", on)
-    write_csv(OUT / "later.csv", [c for c in cs if c["action"] in ("later", "sub", "qty")])
-    t["by_area"] = {k: {"before": round(v[0], 2), "now": round(v[1], 2), "later": round(v[2], 2)} for k, v in at}
-    t["shipping_known"] = [{"id": s[0], "what": s[1], "usd": s[2], "source": s[3]} for s in SHIPPING]
     on_groups = defaultdict(float)
     for o in on:
         on_groups[o["group_cap"]] += o["cost_now"]
@@ -576,6 +573,107 @@ def main(argv):
     t["order_wait_total"] = round(on_groups.get("wait", 0), 2)
     t["order_list_total_now"] = round(sum(on_groups.values()), 2)
     t["not_on_order_list_now"] = round(t["now_hardware"] - t["order_list_total_now"], 2)
+    return prow, t, cs, gc, at, on, adds, decisions
+
+
+PHASE_COLS = ["phase", "phase_when", "phase_note", "price_status"]
+
+
+def _with_cols(fields):
+    return [f for f in fields if f not in PHASE_COLS] + PHASE_COLS
+
+
+def mark_bom_full(prow, adds, path=BOM):
+    """Add or refresh bom-full.csv's phase columns from the plan (rows are never deleted)."""
+    with open(path, newline="") as fh:
+        rd = csv.DictReader(fh)
+        fields, rows = _with_cols(rd.fieldnames), list(rd)
+    plan_by = {r["bom_id"]: r for r in prow if r["kind"] == "order row"}
+    added = {}
+    for a in adds:  # added lines that are bom-full rows ordered for FT-0 or another configuration
+        m = re.search(r"bom-full (B\d{4})", a["price_basis"])
+        if m:
+            added[m.group(1)] = a
+    for r in rows:
+        pr = plan_by.get(r["bom_id"])
+        if r["subassembly"] == "Services":
+            r["phase"], r["phase_when"] = "services", ""
+            r["phase_note"] = "shop time or an outside service: labor, outside the cap"
+            r["price_status"] = ""
+            continue
+        if pr is not None:
+            if pr["phase"] == "services":
+                r["phase"], r["phase_note"] = "services", "shop time or an outside service: labor, outside the cap"
+            elif pr["phase"] == "dropped":
+                r["phase"], r["phase_note"] = "dropped", pr["source"]
+            else:
+                r["phase"] = pr["phase"]
+                r["phase_note"] = pr["source"] if pr["source"] != "buy" else ""
+            r["phase_when"] = pr["when"] if pr["phase"] == "later" or pr["cost_later"] else ""
+            r["price_status"] = pr["price_status"]
+        elif r["bom_id"] in added:
+            a = added[r["bom_id"]]
+            r["phase"], r["phase_when"] = "now", ""
+            r["phase_note"] = f"bought for FT-1's Ø40 bed in place of {a['replaces']} (budget-35k/adds.csv {a['add_id']})"
+            r["price_status"] = "re-read pending (vendor blocks the runner)" if is_blocked(r["vendor"]) else ""
+        else:
+            r["phase"], r["phase_when"] = "not for FT-1", ""
+            r["phase_note"] = "not in FT-1's order rows (another configuration, or not chosen)"
+            r["price_status"] = "re-read pending (vendor blocks the runner)" if is_blocked(r["vendor"]) else ""
+    with open(path, "w", newline="") as fh:  # bom_full.py writes CRLF (csv's default); keep it
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def mark_parts_csv(on, adds, path=FT / "parts.csv"):
+    """Add or refresh parts.csv's phase columns from the order list's status under the cap."""
+    with open(path, newline="") as fh:
+        rd = csv.DictReader(fh)
+        fields, rows = _with_cols(rd.fieldnames), list(rd)
+    st = {o["id"]: o for o in on}
+    add_ids = defaultdict(list)
+    for a in adds:
+        add_ids[a["order_list_id"]].append(a)
+    for r in rows:
+        o = st.get(r["id"])
+        r["price_status"] = ""
+        if o is None or o["status"].startswith("not ordered for FT-1"):
+            if r["id"] in add_ids:
+                r["phase"], r["phase_when"] = "now", ""
+                r["phase_note"] = "bought for FT-1's Ø40 bed in place of " + ", ".join(
+                    sorted({a["replaces"] for a in add_ids[r["id"]]}))
+            else:
+                r["phase"], r["phase_when"] = "not for FT-1", ""
+                r["phase_note"] = (o["status"].replace("not ordered for FT-1: ", "") if o else
+                                   "not in FT-1's order list (another configuration or an alternative)")
+            continue
+        s_ = o["status"]
+        if s_.startswith("later"):
+            r["phase"] = "later"
+        elif s_.startswith("substitute"):
+            r["phase"] = "later" if s_.endswith("this row later") else "dropped"
+        elif s_.startswith("dropped"):
+            r["phase"] = "dropped"
+        else:
+            r["phase"] = "now"
+        r["phase_when"] = o["when"] if (r["phase"] == "later" or o["cost_later"]) else ""
+        r["phase_note"] = s_ if s_ != "buy now" else ""
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def main(argv):
+    prow, t, cs, gc, at, on, adds, decisions = compute()
+    OUT.mkdir(exist_ok=True)
+    write_csv(OUT / "plan-rows.csv", prow)
+    write_csv(OUT / "cuts.csv", cs)
+    write_csv(OUT / "order-now-cap.csv", on)
+    write_csv(OUT / "later.csv", [c for c in cs if c["action"] in ("later", "sub", "qty")])
+    t["by_area"] = {k: {"before": round(v[0], 2), "now": round(v[1], 2), "later": round(v[2], 2)} for k, v in at}
+    t["shipping_known"] = [{"id": s[0], "what": s[1], "usd": s[2], "source": s[3]} for s in SHIPPING]
     t["cuts"] = [{"cut": e["cut"], "saved_now": round(e["saved_now"], 2), "risk": e["risk"],
                   "categories": e["categories"]} for e in gc]
     (OUT / "summary.json").write_text(json.dumps(t, indent=2) + "\n")
@@ -592,6 +690,9 @@ def main(argv):
         txt = replace_block(txt, "order-rows", md_order_rows(on))
         readme.write_text(txt)
     write_order_now_md(t, on, adds)
+    if "--mark" in argv:
+        mark_bom_full(prow, adds)
+        mark_parts_csv(on, adds)
     print(f"now: hardware {usd(t['now_hardware'])} + shipping {usd(t['now_shipping_known'])} + tax "
           f"{usd(t['now_sales_tax'])} = {usd(t['now_total'])} against {usd(CAP)} "
           f"({'PASS' if t['passes'] else 'FAIL'}, headroom {usd(t['headroom'])})")
