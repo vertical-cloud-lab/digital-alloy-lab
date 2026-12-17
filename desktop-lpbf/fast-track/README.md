@@ -1273,7 +1273,8 @@ and its basis (source, model or estimate). `ftctl`'s `commission.py` scores them
 - **Rungs 1–4:**
   - one absorptivity fits rung 1's widths (RMS log error ≤ 0.25);
   - six single-layer pads pick the coupons' hatch;
-  - coupons ≥ 98.5 % dense by Archimedes and ≤ 1.5 % porous in section.
+  - the nominal coupons ≥ 98.5 % dense by Archimedes and ≤ 1.5 % porous in section (the variant cubes are scored,
+    not judged).
 - **A 0.1 mg balance** with a density kit serves both the dose calibration and the coupons. Borrow one first; bought,
   the pair costs about $4,500 (source: TEquipment and Rice Lake, 2026-12-17). Its rows are in
   [`commissioning/bom-rows.csv`](commissioning/bom-rows.csv) for PR 473's BOM, and not yet in parts.csv.
