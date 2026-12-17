@@ -8,11 +8,11 @@ SOURCES = {
     "benedict2022": dict(
         title="The strategy for American leadership in high-consequence additive manufacturing (NIST AMS 600-10)",
         org="NIST", date="2022", url="https://doi.org/10.6028/NIST.AMS.600-10",
-        used_for="AM had 'not resulted in faster or cheaper qualification of AM' at that time (via Edison qual_value, pages 11-13)"),
+        used_for="cited in the README's method section: AM had 'not resulted in faster or cheaper qualification of AM' at that time (via Edison qual_value, pages 11-13)"),
     "obrien2019": dict(
         title="Development and qualification of additively manufactured parts for space (Optical Engineering 58, 2019)",
         org="Aerojet Rocketdyne and co-authors", date="2019", url="https://doi.org/10.1117/1.OE.58.1.010801",
-        used_for="Defense Production Act Title III program: $11.75M, shared equally by government and industry, to qualify IN718, AlSi10Mg and Cu-Cr LPBF for AR1, RS-25E and RL10C parts; RL10C gearbox housing production time cut 90% (via Edison qual_value)"),
+        used_for="cited in the README's method section: Defense Production Act Title III program: $11.75M, shared equally by government and industry, to qualify IN718, AlSi10Mg and Cu-Cr LPBF for AR1, RS-25E and RL10C parts; RL10C gearbox housing production time cut 90% (via Edison qual_value)"),
     "navrotsky2025": dict(
         title="Gas turbines performance improvement enabled by additive manufacturing (E3S Web of Conferences 663, 2025)",
         org="V. Navrotsky (Siemens Energy)", date="2025", url="https://doi.org/10.1051/e3sconf/202566301011",
@@ -99,17 +99,17 @@ SOURCES = {
         title="Unintended consequences: how qualification constrains innovation (NTRS 20110013659)",
         org="NASA Langley Research Center", date="2011",
         url="https://ntrs.nasa.gov/citations/20110013659",
-        used_for="A-basis tensile values need at least 897 tests; qualifying a new material can exceed millions of dollars and take 5 to 15 years"),
+        used_for="cited in the README's method section: A-basis tensile values need at least 897 tests; qualifying a new material can exceed millions of dollars and take 5 to 15 years"),
     "nist_m54": dict(
         title="Materials innovation case study: QuesTek's Ferrium M54 steel for hook shank application",
         org="NIST (Materials Genome Initiative)", date="2016",
         url="https://www.nist.gov/document/materialsinnovationcasestudyquestek090616pdf",
-        used_for="computationally designed alloy commercialized in 4 years, formally qualified (MMPDS A/B basis) 3 years later; Navy estimated $3M savings on T-45 hook shanks"),
+        used_for="cited in the README's method section: computationally designed alloy commercialized in 4 years, formally qualified (MMPDS A/B basis) 3 years later; Navy estimated $3M savings on T-45 hook shanks"),
     "gradl2026_amrl": dict(
         title="Framework for additive manufacturing material readiness levels in aerospace applications (NTRS 20260003255)",
         org="NASA Marshall Space Flight Center and Glenn Research Center", date="2026-04-13",
         url="https://ntrs.nasa.gov/citations/20260003255",
-        used_for="AM in rocket engines: lead times cut 2-10x, cost cut by more than 50%; GRCop-42 timeline from 1987 alloy to 2020s production use; 115 'shall' statements in NASA-STD-6030 and 31 in 6033"),
+        used_for="cited in the README's method section: AM in rocket engines: lead times cut 2-10x, cost cut by more than 50%; GRCop-42 timeline from 1987 alloy to 2020s production use; 115 'shall' statements in NASA-STD-6030 and 31 in 6033"),
     "peralta2016": dict(
         title="Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5, 2016)",
         org="Honeywell Aerospace et al., DARPA Open Manufacturing program", date="2016",

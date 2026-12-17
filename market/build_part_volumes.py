@@ -113,6 +113,8 @@ def derive(row):
                 f" (benefit / 12) + {COST_CUT:.0%} of the qualification cost ({COST_CUT:.0%} x {money(c_mid)},"
                 f" the geometric mean of {money(c_lo)} and {money(c_hi)}) = {money(row['faster_qual_value_usd_mid'])};"
                 f" time and cost from {THREAD3_REF}, cuts from peralta2016")
+            keys = [k for k in row.get("sources", "").split(";") if k]
+            row["sources"] = ";".join(keys + [k for k in ("thread3_qual", "peralta2016") if k not in keys])
     if notes:
         row["method"] = (row.get("method", "") + " | " if row.get("method") else "") + "; ".join(notes)
     return row
