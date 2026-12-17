@@ -1,0 +1,75 @@
+{
+ "volume_m3": 0.37238345048819343,
+ "purge_flow_std_lpm": 100.0,
+ "process_flow_std_lpm": 25.0,
+ "argon_o2_ppm": 5.0,
+ "times_min": {
+  "eps0.5|500ppm": 38.2,
+  "eps0.5|100ppm": 48.7,
+  "eps0.5|50ppm": 53.4,
+  "eps0.7|500ppm": 27.3,
+  "eps0.7|100ppm": 34.8,
+  "eps0.7|50ppm": 38.1,
+  "eps1.0|500ppm": 19.1,
+  "eps1.0|100ppm": 24.3,
+  "eps1.0|50ppm": 26.7,
+  "eps1.5|500ppm": 12.7,
+  "eps1.5|100ppm": 16.2,
+  "eps1.5|50ppm": 17.8,
+  "two-zone|500ppm": 36.3,
+  "two-zone|100ppm": 53.0
+ },
+ "argon_std_m3": {
+  "eps0.5|500ppm": 3.82,
+  "eps0.5|100ppm": 4.87,
+  "eps0.5|50ppm": 5.34,
+  "eps0.7|500ppm": 2.73,
+  "eps0.7|100ppm": 3.48,
+  "eps0.7|50ppm": 3.81,
+  "eps1.0|500ppm": 1.91,
+  "eps1.0|100ppm": 2.43,
+  "eps1.0|50ppm": 2.67,
+  "eps1.5|500ppm": 1.27,
+  "eps1.5|100ppm": 1.62,
+  "eps1.5|50ppm": 1.78
+ },
+ "pass_lines": {
+  "P1": "fitted eps >= 0.7 at 100 L/min: 500 ppm by 27 min, 100 ppm by 35 min",
+  "P2": "floor below 50 ppm at 25 L/min process flow, held 30 min",
+  "P3": "at least +3 Pa at the top of the chamber at the process flow",
+  "P4": "leak-down half-life from +500 Pa at least 10 s (equivalent door gap <= 0.073 mm)"
+ },
+ "leak_down": {
+  "gap 0.02 mm": 486.22,
+  "gap 0.05 mm": 31.12,
+  "gap 0.08 mm": 7.6,
+  "gap 0.10 mm": 3.89,
+  "gap 0.20 mm": 0.49,
+  "gap 0.50 mm": 0.03
+ },
+ "steady_with_door_gap": {
+  "gap 0.02 mm, +1 Pa": 37.2,
+  "gap 0.02 mm, +3 Pa": 34.7,
+  "gap 0.02 mm, +10 Pa": 27.1,
+  "gap 0.05 mm, +1 Pa": 69.9,
+  "gap 0.05 mm, +3 Pa": 41.7,
+  "gap 0.05 mm, +10 Pa": 8.1,
+  "gap 0.08 mm, +1 Pa": 72.0,
+  "gap 0.08 mm, +3 Pa": 16.9,
+  "gap 0.08 mm, +10 Pa": 5.0,
+  "gap 0.10 mm, +1 Pa": 58.7,
+  "gap 0.10 mm, +3 Pa": 7.7,
+  "gap 0.10 mm, +10 Pa": 5.0,
+  "gap 0.20 mm, +1 Pa": 6.0,
+  "gap 0.20 mm, +3 Pa": 5.0,
+  "gap 0.20 mm, +10 Pa": 5.0,
+  "gap 0.50 mm, +1 Pa": 5.0,
+  "gap 0.50 mm, +3 Pa": 5.0,
+  "gap 0.50 mm, +10 Pa": 5.0
+ },
+ "self_test": {
+  "true_eps": 0.82,
+  "fitted_eps": 0.8213851989222267,
+  "error_pct": 0.16892669783252767
+ }
+}
