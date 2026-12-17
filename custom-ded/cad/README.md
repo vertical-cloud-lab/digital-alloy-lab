@@ -20,6 +20,7 @@ LSO or EHS. Every number has a source link, comes from the model in this folder,
 | `out/robot_poses.json` | UR12e joint angles and link transforms along a raster and a 10-layer wall |
 | `out/cuded1.step` | Assembly STEP, solids only (2.4 MB) |
 | `out/render-*.png` | Four stills: machine, head close-up, lower bay and fiber, robot variant |
+| `out/variant-rack/` | The rack variant (section 8): STLs, `parts.json`, STEP, `render-rack.png`, `checks.md` |
 
 ## Answer first
 
@@ -69,6 +70,10 @@ LSO or EHS. Every number has a source link, comes from the model in this folder,
   < 0.8 m module rule**; a 36 in. door's clear opening is typically about 32-34 in. (813-864 mm, estimate), so
   the frame passes only a door whose clear width is measured at 34 in. or more. The hood (660 x 610 mm) and the
   feeder shelf (320 x 830 mm) pass easily.
+- **A variant meets the 2.0 m height** ([section 8](#8-variant-rack-the-laser-in-a-19-inch-rack-1992-mm-tall)).
+  The laser, controls, transformer and spare fiber go into a 19-inch rack beside the machine, which lets the lower
+  bay be 150 mm shorter. The machine is then **1,992 mm** tall, with 0 clashes and a 200 mm minimum fiber bend. Its
+  footprint with the rack is 2,460 x 871 mm, and it weighs about 687 kg (estimate).
 - **Mass about 625 kg** (estimate): frame 177 kg, enclosure 127, lower bay 106, feeders and shelf 72,
   laser 57, motion 45, head 29, bed 13. Bought parts use the design notes' masses; made parts are volume x
   density.
@@ -202,11 +207,11 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
   module family, via the notes); the 1 kW box itself may differ.
 - **Height 2,142 mm:** a straight head with the QBH on top needs the fiber to rise above the connector before it
   bends. At the top of the stroke the connector is at Z 1834, so even a 200 mm loop with a 50 mm strain relief
-  tops out near Z 2,084 plus the hood. Options (not modeled): lower the chamber floor about 140 mm (a ~660 mm lower
-  bay), use a 90-degree beam-bender head (roughly 300 mm less), or run with the hood at ~2.15 m and take it off
-  to move the machine.
+  tops out near Z 2,084 plus the hood. Options: lower the chamber floor about 140 mm (a ~660 mm lower bay; the rack
+  variant in section 8 does this with 150 mm and is 1,992 mm tall), use a 90-degree beam-bender head (roughly
+  300 mm less, not modeled), or run with the hood at ~2.15 m and take it off to move the machine.
 - **The laser placement does not work as modeled** (no room for rear connectors); a separate 19 in. laser rack
-  beside the machine, or a frame about 1,130 mm wide, is needed for a 200 mm fiber bend.
+  beside the machine (section 8), or a frame about 1,130 mm wide, is needed for a 200 mm fiber bend.
 - **850 mm frame depth vs. the door:** CB 154's doors are not recorded; measure the clear opening.
 - The XY cross table built from two 710 mm modules leaves the upper module cantilevered 295 mm on each side of the
   lower carriage; its stiffness and the bed's thermal growth were not checked.
@@ -227,6 +232,48 @@ $PY custom-ded/cad/checks.py    # 2 min 9 s, 0.79 GB peak: out/checks.json, out/
 $PY custom-ded/cad/checks.py robot fit    # one or more checks again, merged into checks.json
 $PY custom-ded/cad/fidelity.py  # < 1 s: FIDELITY.md
 xvfb-run -a $PY custom-ded/cad/render.py   # 6 s: out/render-*.png
+$PY custom-ded/cad/model.py --variant rack     # 2 s: the rack variant, out/variant-rack/
+$PY custom-ded/cad/checks.py --variant rack    # 38 s, 0.78 GB peak: out/variant-rack/checks.md
+xvfb-run -a $PY custom-ded/cad/render.py --variant rack   # out/variant-rack/render-rack.png
 ```
 
 Times are on the shared 4-core GitHub runner, 2026-12-16, with `ulimit -v 3500000`.
+
+## 8. Variant "rack": the laser in a 19-inch rack, 1,992 mm tall
+
+`model.py --variant rack` builds it and `checks.py --variant rack` checks it, writing everything to
+[`out/variant-rack/`](out/variant-rack/checks.md). The baseline above is unchanged: same code path, same exports.
+
+- **What moved.** Four things go into a 19-inch floor cabinet, 600 W x 1000 D x 24U (24 x 44.45 = 1,067 mm of rails,
+  about 1,200 mm tall outside; size and mass are estimates). They are the laser (the Raycus box, 4U), the electrical
+  cabinet's contents (as 8U of rack-mount controls, estimate), the buck-boost transformer and the spare fiber coil.
+  The cabinet stands 140 mm to the left of the frame, its front facing away from the machine, with the laser's front
+  panel toward the machine. What is left in the lower bay is the cooling skid, heat exchanger, drip tray and HEPA
+  housing; the skid is the tallest (top at Z 550). So the lower bay is 150 mm shorter (top rail at Z 650). Everything
+  above it (chamber, motion, head, feeders, enclosure, hood) is the baseline's geometry, 150 mm lower. The exhaust
+  hose's run across the right gap drops with it.
+- **Height 1,992 mm** (target 2,000; baseline 2,142). **Footprint with the rack 2,460 x 871 mm** (the machine alone
+  is still 1,320 x 871). The chamber stays 0.383 m3 and the travel 300 x 300 x 200 mm. **Mass about 687 kg**
+  (estimate), including 79 kg of rack and shelves (estimate).
+- **Clashes: 0 in every build state** (1-7; 331 pairs, 116 designed contacts). The motion results match the
+  baseline:
+  - head over Z: at least 5 mm;
+  - bed over XY: at least 15 mm;
+  - the 40 mm wall is cleared from Z = 30 mm;
+  - door swing: at least 1 mm.
+- **Fiber bend: 200 mm minimum**, which meets the 200 mm estimated for the armored fiber. The fiber leaves the laser
+  heading toward the machine at Z 700 and bends up at 200 mm into the frame's left gap. There it joins the baseline's
+  rolling U-loop (232 mm). The route is 1.95 m, so the 10 m fiber that comes with the laser is long enough, with
+  8.1 m coiled on a rack shelf.
+- **BOM additions (estimates; no prices were read):**
+  - the 24U 600 x 1000 cabinet with three fixed shelves, a brush panel and a power strip, about $1,000-1,500;
+  - rack-mount cases for the controls, about $300;
+  - about 3 m each of laser water hose and power and signal cable between the rack and the machine, about $150.
+
+  No longer fiber is needed. The laser shelf and the electrical cabinet (design P12) leave the lower bay.
+- **Trade-offs.**
+  - The laser's front panel (key switch, emergency stop) faces the machine across the 140 mm gap. It needs remote
+    wiring through its DB25 port (estimate).
+  - The frame is still 850 mm deep, so it still fails the 0.8 m module rule. The rack (600 mm wide) passes.
+  - The glove ports, stand-off and robot results are the baseline's: the parts above the lower bay moved as one
+    rigid body.

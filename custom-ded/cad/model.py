@@ -353,9 +353,9 @@ def frame_parts():
     fl = box(0, W, 0, Dp, V("ch_z0") - V("floor_t"), V("ch_z0"))
     for c in corners:
         fl = fl.cut(c)
-    fl = fl.cut(cylz(56, 562, 700, 900, 12))                       # fiber grommet hole (outside the chamber)
-    fl = fl.cut(cylz(944, 230, 700, 900, 18))                      # exhaust hose hole (outside the chamber)
-    fl = fl.cut(cylz(V("head_x"), 120, 700, 900, 20))              # stage cable gland
+    fl = fl.cut(cylz(56, 562, V("ch_z0") - 150, V("ch_z0") + 50, 12))   # fiber grommet hole (outside the chamber)
+    fl = fl.cut(cylz(944, 230, V("ch_z0") - 150, V("ch_z0") + 50, 18))  # exhaust hose hole (outside the chamber)
+    fl = fl.cut(cylz(V("head_x"), 120, V("ch_z0") - 150, V("ch_z0") + 50, 20))   # stage cable gland
     parts.append(Part("Chamber floor plate (10 mm steel)", "frame", COL["frame"], 1, fl, material="steel",
                       src="design M2"))
     rf = box(0, W, 0, Dp, V("ch_z1"), V("ch_z1") + V("roof_t"))
@@ -770,6 +770,13 @@ HOME = (0.0, 0.0, 40.0)   # tip 12 mm over the finished 40 mm test wall
 
 
 def machine_parts(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
+    ps = _machine_parts_base(x, y, z, state, with_wall)
+    if VARIANT == "rack":
+        ps = rack_variant(ps, z, state)
+    return ps
+
+
+def _machine_parts_base(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
     ps = frame_parts()
     if state >= 2:
         ps += motion_parts(x, y)
@@ -792,6 +799,129 @@ def machine_parts(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
     if state >= 7:
         ps += enclosure_parts()
     return [p for p in ps if p.state <= state]
+
+
+# ------------------------------------------------------------------------------------------------ variant "rack"
+# `python model.py --variant rack`: the laser, the electrical cabinet's contents, the buck-boost transformer and the
+# spare fiber coil move into a 19-inch rack cabinet on the machine's left, and the lower bay is RACK_DZ shorter.
+# Everything above the lower bay is the baseline geometry moved down by RACK_DZ, so its clearances are unchanged.
+VARIANT = None
+RACK_DZ = 150.0            # lower bay 800 -> 650 mm: the cooling skid (top Z 550) is the tallest part left in it
+RACK = {"x0": -1140.0, "x1": -140.0, "y0": 125.0, "y1": 725.0, "z1": 1200.0, "units": 24}
+# 600 W x 1000 D x 24U floor cabinet (estimate), its depth along X and its front facing -X (away from the machine);
+# 24U = 24 x 44.45 = 1,067 mm of rails, about 1,200 mm outside with plinth and roof (estimate).
+RACK_FIBER = {"x": -164.0, "y": 562.0, "z": 700.0, "R": 200.0}
+# The laser lies in the rack with its front panel (fiber exit) toward the machine; the fiber leaves it heading +X,
+# bends up at R 200 into the frame's left gap (X 56) and joins the baseline's rolling U-loop.
+RACK_DROP = ("Fiber laser 1 kW", "Laser shelf", "Electrical cabinet", "Buck-boost transformer", "Spare fiber coil",
+             "Process fiber", "Leveling feet", "Frame posts", "Frame rails", "Chamber floor plate",
+             "Chamber roof plate", "Lower-bay side and back skins", "Lower-bay front doors", "Exhaust hose")
+RACK_KEEP = ("Drip tray", "Cooling skid", "Brazed-plate heat exchanger", "HEPA exhaust housing", "Gas panel")
+
+
+def _shifted(p, dz):
+    q = Part(p.name, p.sub, p.color, p.state, None, group=p.group, mass=p._mass, material=p.material,
+             grade=p.grade, src=p.src, note=p.note)
+    if p.shape is not None:
+        q.shape = p.shape.translate(cq.Vector(0, 0, dz))
+    if p.mesh is not None:
+        q.mesh = p.mesh.copy()
+        q.mesh.apply_translation([0, 0, dz])
+    if q._mass is None and p.material:
+        q._mass = p.mass
+    return q
+
+
+def fiber_route_rack(z=0.0):
+    """Variant fiber: laser front panel in the rack -> R 200 bend up into the left gap -> the baseline U-loop."""
+    h = head_z(z)
+    M = np.array([V("head_x"), V("head_y")])
+    F = np.array([56.0, RACK_FIBER["y"]])
+    R_u = np.linalg.norm(F - M) / 2
+    relief = 50.0
+    zm = h["qbh_top"] - RACK_DZ + relief
+    zm_hi = head_z(V("z_stroke"))["qbh_top"] - RACK_DZ + relief
+    zc = zm_hi - (zm_hi - zm) / 2
+    exit_pt = np.array([RACK_FIBER["x"], RACK_FIBER["y"], RACK_FIBER["z"]])
+    fixed, probs = fillet_path([exit_pt, [56.0, RACK_FIBER["y"], RACK_FIBER["z"]], [56.0, RACK_FIBER["y"], zc]],
+                               RACK_FIBER["R"])
+    hdir = np.append((M - F) / np.linalg.norm(M - F), 0.0)
+    ctr = np.array([*(F + M) / 2, zc])
+    arc = [ctr - hdir * R_u * math.cos(a) + np.array([0, 0, R_u * math.sin(a)])
+           for a in np.linspace(0, math.pi, 120)[1:]]
+    leg = line_pts(np.array([*M, zc]), np.array([*M, h["qbh_top"] - RACK_DZ]), 4.0)
+    pts = np.vstack([fixed, np.array(arc), np.array(leg)])
+    return {"points": pts, "fixed_probs": probs, "R_u": R_u, "zc": zc, "top": zc + R_u, "exit": exit_pt}
+
+
+def rack_parts():
+    import trimesh
+    x0, x1, y0, y1, z1 = RACK["x0"], RACK["x1"], RACK["y0"], RACK["y1"], RACK["z1"]
+    parts = []
+    shell = box(x0, x1, y0, y1, 0, z1).cut(box(x0 + 2, x1 - 2, y0 + 2, y1 - 2, 80, z1 - 2))
+    shell = shell.cut(box(x0 + 2, x1 - 2, y0 + 2, y1 - 2, 2, 78))                 # plinth, hollow
+    shell = shell.cut(box(x1 - 5, x1 + 5, RACK_FIBER["y"] - 40, RACK_FIBER["y"] + 40,
+                          RACK_FIBER["z"] - 40, RACK_FIBER["z"] + 60))              # brush slot for the fiber
+    parts.append(Part("19-inch rack cabinet 600 W x 1000 D x 24U (estimate)", "rack", "#2f3439", 6, shell,
+                      mass=70.0, grade="D", src="estimate (600 x 1000 floor cabinet, 24U = 1,067 mm of rails)"))
+    lz0 = RACK_FIBER["z"] - 80.0                                   # fiber exits 80 mm above the box's bottom
+    ld, lw, lh = V("laser_d"), V("laser_w"), V("laser_h")
+    lx1 = RACK_FIBER["x"]
+    yc = (y0 + y1) / 2
+    shelves = [box(x0 + 40, x1 - 40, y0 + 20, y1 - 20, zz - 4, zz) for zz in (104.0, 380.0, lz0)]
+    parts.append(Part("Rack shelves (3)", "rack", "#555c63", 6, fuse(*shelves), mass=9.0, grade="D",
+                      src="estimate (1.5 mm steel fixed shelves)"))
+    parts.append(Part("Fiber laser 1 kW (Raycus RFL-C1000 single-module box)", "laser", COL["laser"], 6,
+                      box(lx1 - ld, lx1, yc - lw / 2, yc + lw / 2, lz0, lz0 + lh), mass=55.0, grade="B",
+                      src="raycus1k", note="4U; front panel (fiber exit) toward the machine"))
+    parts.append(Part("Controls (rack-mount, 8U: PC, Mesa cards, drives, PSU, PIDs)", "lower", "#c4c9ce", 6,
+                      box(x0 + 60, x0 + 660, yc - 241, yc + 241, 812, 812 + 8 * 44.45), mass=25.0, grade="D",
+                      src="design P12 contents in 8U (estimate)"))
+    parts.append(Part("Buck-boost transformer 208 -> 230 V, 1.5 kVA", "lower", "#4d4d4d", 6,
+                      box(x0 + 300, x0 + 500, yc - 75, yc + 75, 104, 354), mass=15.0, grade="D",
+                      src="design P19 (200 x 150 x 250)"))
+    coil = trimesh.creation.torus(major_radius=200, minor_radius=14, major_sections=48, minor_sections=10)
+    coil.apply_translation([x0 + 330, yc, 380.0 + 14])
+    parts.append(Part("Spare fiber coil (Ø400, flat on a rack shelf)", "laser", COL["fiber"], 6, None, mesh=coil,
+                      mass=1.0, grade="D", src="estimate"))
+    return parts
+
+
+def rack_variant(ps, z=0.0, state=7):
+    """The baseline parts turned into the rack variant (see RACK_*)."""
+    out = []
+    for p in ps:
+        if any(p.name.startswith(k) for k in RACK_DROP):
+            continue
+        if any(p.name.startswith(k) for k in RACK_KEEP):
+            out.append(p)
+            continue
+        out.append(_shifted(p, -RACK_DZ))
+    saved = {k: P[k] for k in ("lb_top", "ch_z0", "ch_z1", "frame_h")}
+    try:
+        for k in saved:
+            P[k] = (saved[k][0] - RACK_DZ, saved[k][1] + f" (variant rack: {RACK_DZ:.0f} mm lower)")
+        out = frame_parts() + out
+        W, Dp, t, lb = V("frame_w"), V("frame_d"), V("tube"), V("lb_top")
+    finally:
+        P.update(saved)
+    if state >= 6:
+        ex, _ = fillet_path([[944, 600, 1385 - RACK_DZ], [944, 600, 1000 - RACK_DZ], [944, 230, 1000 - RACK_DZ],
+                             [944, 230, 440]], 60)
+        out.append(Part("Exhaust hose 3/4 in. to HEPA", "lower", "#8f8f8f", 6, None, mesh=tube_mesh(ex, 13.5),
+                        mass=0.5, grade="D", src="design P15 says 1 in.; OD 27 is the most the 32 mm gap takes"))
+        out += rack_parts()
+        out.append(Part("Process fiber (armored, laser to QBH)", "laser", COL["fiber"], 6, None, group="flexz",
+                        mesh=tube_mesh(fiber_route_rack(z)["points"], 6.0), mass=1.0, grade="D",
+                        src="design P1 (10 m armored, Ø12)"))
+    if state >= 7:
+        skins = [box(0, 1.5, t, Dp - t, 90, lb), box(W - 1.5, W, t, Dp - t, 90, lb), box(t, W - t, Dp - 1.5, Dp, 90, lb)]
+        out.append(Part("Lower-bay side and back skins", "encl", "#b8bec4", 7, fuse(*skins), material="steel",
+                        grade="M", src="estimate (1.5 mm)"))
+        lbd = [box(t + 2, W / 2 - 2, 0, 1.5, 92, lb - 2), box(W / 2 + 2, W - t - 2, 0, 1.5, 92, lb - 2)]
+        out.append(Part("Lower-bay front doors (2)", "encl", "#a7aeb5", 7, fuse(*lbd), material="steel", grade="M",
+                        src="estimate (1.5 mm)"))
+    return [p for p in out if p.state <= state]
 
 
 # ------------------------------------------------------------------------------------------------ UR12e kinematics
@@ -1106,7 +1236,7 @@ def export(outdir=OUT):
     for f in (outdir / "stl").glob("*.stl"):
         f.unlink()
     ps = machine_parts(*HOME, state=7)
-    rparts = robot_parts()
+    rparts = robot_parts() if VARIANT is None else []
     recs = []
     seen = set()
     asm = cq.Assembly(name="CuDED-1")
@@ -1130,8 +1260,11 @@ def export(outdir=OUT):
     # flexible lines at three Z positions, for a renderer
     flex = []
     for z in (0.0, 100.0, 200.0):
-        for nm, mesh in (("fiber", tube_mesh(fiber_route(z)["points"], 6.0)),
-                         ("main-powder-hose", tube_mesh(hose_route(z), 5.0))):
+        hose = tube_mesh(hose_route(z), 5.0)
+        if VARIANT == "rack":
+            hose.apply_translation([0, 0, -RACK_DZ])
+        fr = fiber_route_rack(z) if VARIANT == "rack" else fiber_route(z)
+        for nm, mesh in (("fiber", tube_mesh(fr["points"], 6.0)), ("main-powder-hose", hose)):
             fn = f"stl/flex-{nm}-z{int(z):03d}.stl"
             mesh.export(outdir / fn)
             flex.append({"name": nm, "z_mm": z, "file": fn})
@@ -1160,8 +1293,16 @@ def export(outdir=OUT):
         "robot_poses": "robot_poses.json (UR12e joint angles and per-link 4x4 transforms along a raster path)",
         "robot_frames": "parts with motion_group robot_frame_i ride on DH frame i (see robot_poses.json)",
     }
+    if VARIANT == "rack":
+        meta["model"] += " --variant rack"
+        meta["variant"] = (f"rack: laser, controls, transformer and spare fiber in a 19-inch rack at X "
+                           f"{RACK['x0']:.0f}..{RACK['x1']:.0f}; lower bay {RACK_DZ:.0f} mm shorter, so everything "
+                           f"above it is {RACK_DZ:.0f} mm lower than in the baseline")
+        meta["states"][6] = "lower bay and laser rack"
+        meta.pop("robot_poses"); meta.pop("robot_frames"); meta["states"].pop(8)
     (outdir / "parts.json").write_text(json.dumps(meta, indent=1))
-    (outdir / "robot_poses.json").write_text(json.dumps(robot_poses(), indent=0))
+    if VARIANT is None:
+        (outdir / "robot_poses.json").write_text(json.dumps(robot_poses(), indent=0))
     step_ok = None
     try:
         asm.save(str(outdir / "cuded1.step"))
@@ -1176,6 +1317,11 @@ def export(outdir=OUT):
 
 if __name__ == "__main__":
     t0 = time.time()
-    r = export()
+    if "--variant" in sys.argv:
+        VARIANT = sys.argv[sys.argv.index("--variant") + 1]
+        assert VARIANT == "rack", "only --variant rack exists"
+        r = export(OUT / "variant-rack")
+    else:
+        r = export()
     print(json.dumps(r, indent=1))
     print("elapsed", round(time.time() - t0, 1), "s")
