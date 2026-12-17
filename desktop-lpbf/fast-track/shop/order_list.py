@@ -1118,19 +1118,22 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   without the Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
   "through the Pi where blocked" of Dec 16 was for that day's reads. The Digi-Key pages, which refuse a plain request
   from the runner, were read through a page fetcher. Each line replaces its Dec 16 line in the tables.
-  - **No lead time read on Dec 16 changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
-    same. AutomationDirect still has C6's rail parts and C6b's rail in stock. Digi-Key still has S1's relay, S5's and
-    S6's switches, L6's supply, L7's hood, C2's 5 V supply and C5's 24 V supply, and PATLITE's tower light (S1) still
-    ships in about 15 days. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still
-    says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1). Digilent
-    still has C3's MCC 134, Digi-Key C3's Weidmüller modules and the Phoenix relays of C3 and C4 ("In-Stock: 12,183"),
-    LulzBot H1's heater cartridges, and Unistrut Ohio and 80/20 B5's strut and brackets.
+  - **No lead time read on Dec 16 changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing
+    times are the same. AutomationDirect still has C6's rail parts and C6b's rail in stock. Digi-Key still has S1's
+    relay, S5's and S6's switches, L6's supply, L7's two hoods, C2's 5 V supply, C5's 24 V supply and the solid-state
+    relay of H2, H2b and H5 (Crydom D1D20, "In-Stock: 1,265"), and PATLITE's tower light (S1) still ships in about 15
+    days. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still says "Contact Us". Edmund's in-stock
+    windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1). Digilent still has C3's MCC 134, Digi-Key C3's
+    Weidmüller modules and the Phoenix relays of C3 and C4 ("In-Stock: 12,183"), LulzBot H1's heater cartridges,
+    Unistrut Ohio B5's strut, and 80/20 the brackets and T-nuts of B2, B5 and B9 (their plates are OSH Cut's, quoted Dec
+    16).
   - **What changed:**
     - E1's box now reads "Availability: In Stock", still with no ship time, so it stays at the assumed 3-10 business
       days.
     - B7's anchors read "In Stock" and usually ship within 24 business hours.
     - G5's new-unit fallback (Process Insights) is sold out, and SOLO's controller (H2) is down to 3 in stock.
-    - The Dec 16 file's links to Edmund's #17-561 and #22-070 were cut short. They are fixed in the Dec 17 file.
+    - The Dec 16 file's links to Edmund's #17-561 and #22-070 were cut short, and its link for S5's D4NS-2CF went to
+      the D4DS-K1 page. They are fixed in the Dec 17 file; the D4NS-2CF is still $96.91, "In-Stock: 353".
     - The Dec 16 address for C3's MCC 128 was wrong. Digilent sells it as an option on its MCC 118/128 page: $199.00,
       in stock.
     - C3's 16-channel opto input board (eletechsup 24DIA16), left to `parts.csv`'s estimate on Dec 16, was read for
