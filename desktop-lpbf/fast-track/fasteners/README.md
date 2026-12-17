@@ -152,8 +152,11 @@ keyed to v4's IDs and would have to be mapped by hand.
   - The floating parts' screws, as listed above.
   - MK-09's support, MK-18's target stand, MK-31, the well block, the cassettes, the stages, the ports and the fan.
 
-  `anim4.py` shows a step with no units as a one-second captioned hold, with the tool, count, type and torque on
-  screen.
+  `anim4.py` shows a step with no units as a captioned hold of the machine, with the tool, count, type, torque and
+  source in its side panel. Each one is its own shot, and a shot is held at least 6 s (`SHOT_MIN`). Planned with v4's
+  model (`anim4.py plan 1 2 3 4 5 6 7 8`, every chapter plans), the video grows from 67.2 to 73.9 min. Most of the
+  growth is in chapter 3 (+3 min) and chapters 5 and 6 (+1.3 min each). Grouping the new steps, or letting a note share
+  the shot before it, is the video run's call.
 
 **v4's render gate passes on the patched procedure.** `render4.py` runs `check_procedure.gate()` before it draws a
 frame. This was run with v4's own model units, rebuilt from the CAD at commit `014ee172`, whose signature
