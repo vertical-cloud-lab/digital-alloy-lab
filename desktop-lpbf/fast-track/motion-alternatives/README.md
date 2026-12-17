@@ -36,11 +36,16 @@ fit checks for A and B come later today.
   - Pair it with a new X-VSR20A-E01 on the Zaber card order. Both axes are then Zabers on one chain, and the piston,
     gland and brackets stay as drawn. That's about $4,500 plus tax and the import fee, with first coupons still about
     Jan 27.
+  - Zaber's spec pages (read at 04:29 UTC) give it the same body, mounting holes, guide and connectors as the drawn
+    X-LSM150B-E03.
   - The catches:
     - it's used;
     - the eBay route and the import fee need someone at BYU;
-    - its 26 mm/s top speed is below the 40 mm/s the powder studies spread at;
-    - its connector and knob positions must be checked against the deck before it goes in the box.
+    - **it has no encoder.** A stall or a crash loses position without a fault flag, so ftctl has to re-home it on its
+      Hall sensor every few layers and after any fault.
+    - Its finer lead pushes up to 55 N peak, so its run current must be set to keep a crash under 20 N.
+    - Its 26 mm/s top speed is below the 40 mm/s the powder studies spread at.
+    - Its connector end and knob still need checking against the drawing before it goes in the box.
   - It's the second choice, not the first, because A has no eBay paperwork and no used stage.
 - **First coupons: about Tue Jan 26 - Wed Jan 27, against about Thu Feb 4 for the requisition.** The requisition's
   date is Tue Feb 9 at the high end of the lead, and Tue Feb 16 if it takes 3 weeks to reach Zaber.
@@ -91,7 +96,7 @@ All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). I
 | Rank | Option | Cost now | First coupons | Verdict |
 |---|---|---|---|---|
 | 1 | **A.** Zaber recoater + Thorlabs KMTS50E/M piston with an 8 N counter-spring, two card orders | about $5,500 | **about Jan 26-27** | do this |
-| 2 | **H.** Used X-LSM150A from eBay (257294464067) + a new Zaber piston on the card | about $4,500 + import fee | about Jan 27 | the cheaper way to keep both Zabers and the drawn piston, if BYU can pay eBay and the import fee |
+| 2 | **H.** Used X-LSM150A from eBay (257294464067) + a new Zaber piston on the card | about $4,500 + import fee | about Jan 27 | the cheaper way to keep both Zabers and the drawn piston, if BYU can pay eBay and the import fee; its recoater has no encoder |
 | 3 | **B.** Zaber recoater + BYU-built ball-screw piston (closed-loop kit, 40 N spring) | about $3,500 | about Jan 27 (Feb 2 if the ball screw comes late) | the cheapest way, if someone builds it over the break |
 | 4 | **C.** Both Zabers on one requisition (the plan of Dec 16) | about $6,000 | about Feb 4 (Feb 9 high, Feb 16 slow) | the fallback |
 | 5 | **D.** Zaber piston + BYU-built belt recoater in the box | about $3,500 | about Jan 27 | no: the box is drawn around the X-LSM150B |
@@ -157,9 +162,17 @@ and eBay item pages through the Pi rig. `new-`, `used-` and `sensors-2026-12-17.
     - The one used X-VSR20A (eBay 257296265193, $899) sold on Dec 6.
   - **The used X-LSM150A now has an item number** (round 2, read through the seller's store page): eBay
     257294464067, $999 or best offer + $199 expedited + an import fee due before delivery, from Israel, delivery
-    Dec 28-29, 30-day returns. The seller is a business with 4,098 feedback (99.9 %). Zaber's page for the new
-    X-LSM150A gives the same 152.4 mm travel, ASCII protocol and M8 chain as FT-1's stage, <3 µm repeatability, and
-    26 mm/s at most. This is option H.
+    Dec 28-29, 30-day returns. The seller is a business with 4,098 feedback (99.9 %). This is option H.
+  - **Zaber's spec pages, side by side** (read at 04:29 UTC, [`reads/round3-2026-12-17.csv`](reads/round3-2026-12-17.csv)):
+    - **The same:** 152.4 mm travel, mounting interface (M3 and M6 holes, M4 centre hole), guide, stiffness, moving
+      mass, the locking M8 data connector, the 2-pin power terminal, and the ASCII protocol.
+    - **The X-LSM150A differs:**
+      - no encoder (the E03 has a 200-count quadrature encoder);
+      - a 0.6096 mm lead against 2.4384 mm;
+      - 26 mm/s at most, against 104 mm/s;
+      - 55 N peak thrust, against 25 N;
+      - non-back-driving;
+      - <3 µm repeatability, against <6 µm.
   - **Zabers from one US seller** (page reads): the X-LSM100A at $675 or best offer, the X-LSM200A at $700 and the
     X-LSM050A at $650. The seller has no feedback and takes no returns.
   - **Other used units:**
@@ -357,7 +370,7 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
   - Thorlabs' KMTS50E/M and PAA701;
   - the eBay item pages;
   - Digi-Key, Pololu and Teknic stock.
-  - **Round 2 (03:51-04:11 UTC):**
+  - **Round 2 (03:51-04:11 UTC), and Zaber's two spec pages at 04:29 UTC:**
     - the used X-LSM150A (eBay 257294464067) and Zaber's X-LSM150A page;
     - StepperOnline's closed-loop kit and geared motor;
     - AutomationDirect, Penn Tool and TEquipment;
@@ -396,7 +409,7 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
 | [`options.csv`](options.csv) | the eight options: cost, routes, dates, CAD and box fit, controller and ftctl work, commissioning, risks |
 | [`orders-thursday.csv`](orders-thursday.csv) | the order rows: set A (recommended), set H (used X-LSM150A + Zaber piston) and set B (BYU-built piston) |
 | [`dates.py`](dates.py), [`out/dates.md`](out/dates.md), [`out/dates.csv`](out/dates.csv) | in-hand and first-coupon dates per option |
-| [`reads/`](reads/) | the live reads |
+| [`reads/`](reads/) | the live reads: the first round, round 2 (`round2-2026-12-17.*`) and the Zaber spec pages (`round3-2026-12-17.csv`) |
 | [`loop_sim.py`](loop_sim.py), [`loop_report.py`](loop_report.py) | the loop simulation (about 7 min on 4 cores) and its tables and chart |
 | [`out/loop_sim.md`](out/loop_sim.md), [`out/loop_sim.csv`](out/loop_sim.csv), [`out/loop_sim.png`](out/loop_sim.png) | every simulated case at 30 and 15 µm |
 | [`sensors.md`](sensors.md) | the sensors for question 3, every number labeled published, model or estimate |
