@@ -12,43 +12,63 @@ outputs open the IPG laser's two interlock loops. The numbers come from [`pl_cal
 
 ## Short answer
 
-An independent check of this note (Dec 17) reproduced its arithmetic, but not three of its assumptions. With them
-corrected, the result changes:
+An independent check of this note (Dec 17) reproduced its arithmetic, but not three of its assumptions. A later pass
+(Dec 17, 10:30 UTC) checked the result against the wiring run's cable map (PR 506, `wiring/cores.py`), which puts
+**two** D4NS switches on the beam tube, one on each half-shell. The result:
 
 - **As drawn, the lid, beam-tube and E-stop functions reach PL c, not PL d. The key reaches PL b.** All four are
   under their PLr.
-  - **The lid and the tube are open together on every build.** The lid can't open until the tube's half-shells slide
-    off, which opens the tube's switch (the every-step video, beat 7.0015). Service does the same. ISO/TR 24119 gives
-    DC "none" whenever guards in one series string are foreseeably open together, in normal use or in service,
-    whatever its table says, and the simplified method gives no credit for a proof test (the repo's reading,
-    [`../../pareto/controls/edison/series-fault-masking/answer.md`](../../pareto/controls/edison/series-fault-masking/answer.md)).
+  - **The lid and the tube's two halves are open together on every build.** The lid can't open until the tube's
+    half-shells slide off, which opens both tube switches (the every-step video, beat 7.0015). Service does the same.
+    ISO/TR 24119 gives DC "none" whenever guards in one series string are foreseeably open together, in normal use
+    or in service, whatever its table says, and the simplified method gives no credit for a proof test (the repo's
+    reading, [`../../pareto/controls/edison/series-fault-masking/answer.md`](../../pareto/controls/edison/series-fault-masking/answer.md)).
     Category 3 needs DCavg low or better, so the inputs fall to Category 1: PL c with direct-opening switches.
-  - **The key's NO contacts aren't direct opening.** Nothing excludes a jammed operator, which would defeat both
+  - **The key has no direct-opening contacts in the chain.** The I/O list (S-11) gives it 3 NO; bom-full's part
+    (B0435, IDEC HW1K-2PB11) has 1 NO and 1 NC. Nothing excludes a jammed operator, which would defeat both
     channels at once. That gives Category B: PL b against its PLr c.
-- **Three changes bring every function to PL d:**
-  1. **The beam tube on its own safety relay.** A second relay (a Dold LG5925-48-61-24, $143 at AutomationDirect in
-     the safety run's record, or a second G9SE-201, about $217) takes the tube's switch alone, its outputs in series
-     with the first relay's in the laser's two loops. Then the lid and the tube no longer mask each other.
-  2. **The two channels in separate cables** from each device. That makes the common-cause score 70 without the two
-     soft items (the FMEA and the designers' training). As drawn, it is exactly the 65 needed, with both. The cost is
-     a few dollars of cable (estimate).
-  3. **A key switch with NC contact blocks that open positively in OFF** (IEC 60947-5-1 Annex K). The key is still a
-     part to choose (io-list S-11), so this is a specification, not a cost.
+- **One relay for the tube, this note's first fix, isn't enough with two tube switches.** On a relay of their own,
+  the two halves still come off together on every build and still mask each other, so the tube's function stays
+  at PL c ([`pl_calc.py`](pl_calc.py)'s scenarios). The lid, E-stop and key functions do reach PL d with it.
+- **Three ways to bring every function to PL d**, each with the separate cables and the key's NC contacts below:
+
+  | Route | Extra hardware | Cost now | What else changes |
+  |---|---|---:|---|
+  | **One tube switch, on a relay of its own** | one Dold LG5925-48-61-24 | $143 | the tube's half-shells are captured so one can't come off before the other, and one D4NS sees the first: PR 506's switch bracket and the tube's CAD. The second D4NS isn't bought |
+  | **A relay for each tube switch** | two Dold LG5925-48-61-24 | $286 | none to the mechanics; J1's two switches go to two relays (the trunk's spare cores cover it) |
+  | **A safety controller with an input pair per device** | a Banner SC10-2roe in place of the G9SE-201 | about $340 more | every device on its own pair: no masking anywhere, Category 4 inputs (part of any route to PL e), and it names the open contact (beat 8.0072). The wiring and `ftctl`'s chain model change most |
+
+  The Dold is $143.00 and in stock at AutomationDirect (read 2026-12-17 10:08 UTC). It is PL e, with three
+  positively guided NO outputs and an NC monitor, and the safety run's cheaper pick (`pareto/controls` option
+  CTL-SAFE-LG5925). Its outputs go in series with the G9SE's in the laser's two loops. Set it to manual restart, and
+  give the reset button a second NO contact block (IDEC HW-C10 type, about $12, estimate), so one press resets both
+  relays. An automatic restart would close the laser's loops again as soon as the tube went back on. The Banner's
+  figure is the safety run's record (`pareto/controls/options.csv` CTL-SAFE-SC10 against CTL-SAFE-G9SE), not a
+  fresh read: Digi-Key's API refused this run (HTTP 401).
+- **The separate cables:** run channel 1 and channel 2 from each device in their own cable, or with the cores
+  sheathed apart. As drawn, the common-cause score is exactly the 65 needed, and only with two soft items (an FMEA
+  and the designers' training). With separate cables the solid items alone make 70. PR 506's cable map carries both
+  channels in one cable to the lid and one trunk to J1.
+- **The key:** specify two NC contact blocks that open positively when the key turns to OFF (IEC 60947-5-1 Annex K),
+  for the chain, and one NO for the laser's remote key (pins 8–9). That's a choice of contact blocks on the same
+  switch, not a new part (estimate).
 - **PLr may be e, not d.** The risk graph's F1 needs short exposure as well as seldom access: an accumulated
   exposure of at most 1/20 of the operating time (2015 A.2.2). The every-step video has the lid open through much
   of each build's 55–84 min of preparation and 51–85 min of unloading, in a day of about 8 h. That puts the lid open
   for 6–19 % of the day (estimate), which is F2. S2 F2 P2 gives **PLr e** for the guard functions.
-- **PL e is out of reach while the laser's loops are PL d** (IPG's guide), even with the three changes. It would take
+- **PL e is out of reach while the laser's loops are PL d** (IPG's guide), whichever route is taken. It would take
   a second, independent way to stop emission, rated for PL e: for example, two contactors with mirror contacts in the
   laser's 240 V supply on a third safety output (the safety run's LG5925 option in
   [`../../pareto/controls/README.md`](../../pareto/controls/README.md)). It would also take Category 4 inputs, with
   an input pair per device so that nothing masks. ISO 11553-1, the type-C standard for laser processing machines, may
   set the level directly. We haven't read it (it is paywalled). That is the LSO's and EHS's decision.
-- **None of this is in the now list.** The cap has $32 left. The second relay is about $143–217: later, or now with a
-  cut such as the BYU-built cabinet enclosure ($172, an option the budget README lists).
+- **None of this is in the now list.** The cap has $21 left. The one offset the budget lists that covers the $143
+  route is the control cabinet's enclosure, built at BYU ($172–292 saved now, 6–10 h; `../budget-35k/byu-built.csv`).
+  That is PR 506's cabinet, so it isn't taken here: the route and the offset are Sterling's call, and the LSO's.
 - **Until then,** the daily proof test (`commission.chain_proof_test` opens each device on its own) is the
   compensating measure that finds a masked fault within a day. ISO's simplified method doesn't credit it, so
-  accepting it is the LSO's call. Run it after any service, and before each day's first build.
+  accepting it is the LSO's call. Run it after any service, and before each day's first build. With two tube
+  switches it must open each half-shell on its own.
 - **The bimetals (SF5) reach only PL b.** They never open in use, so a stuck contact is never found. They back up the
   enclosure, the beam catch and ftctl's 60–65 °C thermocouple trips. Whether they count as a safety function is for the
   LSO to decide. A heat test on each in the monthly checks (beat 8.0023) would at least find a dead one.
@@ -58,9 +78,9 @@ corrected, the result changes:
 | Function | Input device (two contacts, one per channel) | Logic | Output | Reaction |
 |---|---|---|---|---|
 | SF1 lid (the box's door) opened | Omron D4NS-2CF on a D4DS-K1 key (direct opening) | G9SE-201, manual reset | the laser's two interlock loops (24-pin 1-4 and 2-3) | relay ≤ 15 ms, then diode power off within 500 ms (≤ 1,000 ms with one loop failed) (source: §2.1, io-list L-02) |
-| SF2 beam tube opened | D4NS-2CF on the tube flange | as SF1 | as SF1 | as SF1 |
+| SF2 beam tube opened | two D4NS-2CF, one on each half-shell, in series (PR 506's J1) | as SF1 | as SF1 | as SF1 |
 | SF3 E-stop pressed | IDEC XW1E-BV403M-R, NC1 and NC2 | as SF1 | as SF1 | as SF1. NC3 also drops the heater contactor K1, which is a separate function and not assessed here |
-| SF4 key turned off | key switch, NO1 and NO2 (io-list S-11, part to choose); specify NC blocks that open positively in OFF | as SF1 | as SF1 | as SF1 |
+| SF4 key turned off | key switch: NO1 and NO2 in io-list S-11; bom-full B0435 (HW1K-2PB11) has 1 NO + 1 NC. Specify two NC blocks that open positively in OFF | as SF1 | as SF1 | as SF1 |
 | SF5 stray beam heats the tube or window ring | 67L075 bimetals, one of each per channel | as SF1 | as SF1 | as SF1 |
 
 Not safety functions (standard control, outside this calculation):
@@ -70,7 +90,8 @@ Not safety functions (standard control, outside this calculation):
 - **The door sign.** It is lit from X1 and is a warning, not a guard.
 
 As drawn, the box has one panel that opens without tools: the lid, also called the door. The beam tube's half-shells
-slide off before the lid can open, every build (beat 7.0015), and for service. Any other panel that opens without
+slide off before the lid can open, every build (beat 7.0015), and for service. PR 506 gives each half-shell its own
+D4NS, both on a fixed bracket under the lens collar, so only their keys leave with the halves. Any other panel that opens without
 tools would need its own switch (rule LAS-05), and in the same string it would mask and be masked as the tube is
 (§4).
 
@@ -115,9 +136,9 @@ or d.
 | Device | Part | B10d | Operations a year (nop) | MTTFd, years | Counted | T10d, years |
 |---|---|---:|---:|---:|---|---:|
 | lid | Omron D4NS-2CF + D4DS-K1 (2 NC direct opening, 1 NO) | 2,000,000 | 1,250 | 16,000 | 100 (high) | 1,600 |
-| beam tube | Omron D4NS-2CF + D4DS-K1 | 2,000,000 | 262 | 76,336 | 100 (high) | 7,634 |
+| beam tube (each of the two) | Omron D4NS-2CF + D4DS-K1 | 2,000,000 | 1,262 | 15,848 | 100 (high) | 1,585 |
 | E-stop | IDEC XW1E-BV403M-R (3 NC direct opening) | 100,000 | 300 | 3,333 | 100 (high) | 333 |
-| key | key switch, 3 NO (io-list S-11; part to choose) | 100,000 (not supported for NO contacts) | 750 | 1,333 | 100 (high) | 133 |
+| key | io-list S-11: 3 NO; bom-full B0435: IDEC HW1K-2PB11, 1 NO + 1 NC | 100,000 (not supported for NO contacts) | 750 | 1,333 | 100 (high) | 133 |
 
 How the table's numbers were set:
 
@@ -130,7 +151,7 @@ How the table's numbers were set:
 - **nop:**
   - 250 build days a year (estimate);
   - the lid: four openings a build day plus the proof test;
-  - the tube: the proof test plus 12 services a year;
+  - each tube half: off whenever the lid opens (four a build day), plus the proof test and 12 services a year;
   - the E-stop: the proof test plus 50 real stops a year;
   - the key: on and off once a day plus the proof test.
 - **MTTFd = B10d / (0.1 nop)**, capped at 100 years for a Category 3 channel.
@@ -175,13 +196,13 @@ none. The simplified method gives no credit for a proof test.
 
 FT-1's case:
 
-- **Two guards in the string,** the lid and the beam tube, with the E-stop, the key and two bimetals (six devices a
-  channel, io-list S-02). The E-stop, key and bimetals aren't guards. The repo's reading leaves the masking they add
+- **Three guards in the string,** the lid and the beam tube's two half-shells (PR 506's J1), with the E-stop, the
+  key and two bimetals (seven devices a channel). The E-stop, key and bimetals aren't guards. The repo's reading leaves the masking they add
   "separately unquantified".
 - **None used more than once an hour.** The lid is opened about four times a build day. The table alone would give
   medium.
-- **But the two guards are open together on every build.** The tube's half-shells slide off before the lid can open
-  (beat 7.0015), and service takes the tube off with the lid open. So the footnote applies: **DC none**, and
+- **But the three guards are open together on every build.** The tube's half-shells slide off before the lid can
+  open (beat 7.0015), and service takes the tube off with the lid open. So the footnote applies: **DC none**, and
   Category 3, which needs DCavg low or better, isn't met. With direct-opening switches and MTTFd high, the inputs are
   Category 1: **PL c**.
 
@@ -190,10 +211,12 @@ from falling to none. The independent check found that the TR credits neither.
 
 **What fixes it:**
 
-- **The beam tube on its own safety relay** (the cheapest fix that removes the masking). Its two outputs go in series
-  with the G9SE's in the laser's two loops. One guard is then left in the lid's string, so the guard table no longer
-  applies. We claim DC low there, not medium, because the E-stop, key and bimetals still share that string. Inputs:
-  Category 3, PL d. The tube's relay sees one device, so its own DC is higher.
+- **The tube's switches off the G9SE, onto relays of their own** (the cheapest fix that removes the masking). Their
+  outputs go in series with the G9SE's in the laser's two loops. One guard is then left in the lid's string, so the
+  guard table no longer applies. We claim DC low there, not medium, because the E-stop, key and bimetals still share
+  that string. Inputs: Category 3, PL d. **But a relay can take only one of the tube's switches:** the two halves
+  come off together, so on one relay they mask each other as before. Either each switch gets its own relay, or the
+  halves are captured so that one switch guards both (the table in the short answer).
 - **A safety controller with an input pair per device** (the Banner SC10-2roe, `../../pareto/controls/` option
   CTL-SAFE-SC10) removes masking altogether, and DC can reach 99 %. Category 4 inputs, part of any route to PL e
   (§6), need that. It also names the open contact, which beat 8.0072 asks for.
@@ -226,19 +249,21 @@ a short in this wiring. This is for the wiring run (PR 506).
 
 ## 6. The result
 
-| Safety function | PLr | As drawn | First pass (the TR's table by contacts, no footnote) | Fixed (tube relay, separate cables, NC key) |
-|---|---|---|---|---|
-| SF1 lid (the box's door) opened | d if F1; **e if F2 (likely)** | **c** (Cat 1, DCavg none) | d | **d** |
-| SF2 beam tube opened | as SF1 | **c** (Cat 1, DCavg none) | d | **d** |
-| SF3 E-stop pressed | d (estimate) | **c** (Cat 1, DCavg none) | d | **d** |
-| SF4 key turned off | c (estimate; the LSO's) | **b** (Cat B: NO contacts) | d | **d** |
-| SF5 bimetal opens (stray beam heats the tube or the window ring) | not assigned | b (Cat B, DCavg none) | b | b |
+| Safety function | PLr | As drawn (PR 506's wiring) | One relay for the tube | A relay per tube switch, or one captured tube switch on its relay | First pass (the TR's table by contacts, no footnote) |
+|---|---|---|---|---|---|
+| SF1 lid (the box's door) opened | d if F1; **e if F2 (likely)** | **c** (Cat 1, DCavg none) | d | **d** | d |
+| SF2 beam tube opened | as SF1 | **c** (Cat 1, DCavg none) | **c** (the two halves mask each other) | **d** | d |
+| SF3 E-stop pressed | d (estimate) | **c** (Cat 1, DCavg none) | d | **d** | d |
+| SF4 key turned off | c (estimate; the LSO's) | **b** (Cat B: no direct-opening contacts) | d | **d** | d |
+| SF5 bimetal opens (stray beam heats the tube or the window ring) | not assigned | b (Cat B, DCavg none) | b | b | b |
 
-Every row combines the inputs with the G9SE-201 (PL e) and the laser's loops (PL d)
-([`out/pl.json`](out/pl.json), all three columns).
+Every row combines the inputs with the G9SE-201 (PL e), or for the tube in the last three columns a Dold LG5925
+(PL e), and the laser's loops (PL d) ([`out/pl.json`](out/pl.json), every scenario). The last three columns also
+take the separate cables and the key's NC contacts.
 
-- **Meets PLr:** as drawn, no function does. Fixed, all do if the guards' PLr is d. If it is e (F2), the lid and tube
-  functions don't, and can't while the laser's loops stop at PL d.
+- **Meets PLr:** as drawn, no function does. With a relay per tube switch, or one captured switch on its relay, all
+  do if the guards' PLr is d. If it is e (F2), the lid and tube functions don't, and can't while the laser's loops
+  stop at PL d.
 - **Input devices:** Table 7 gives PL d for Category 3, DCavg low and MTTFd high. Category 1 (well-tried devices,
   MTTFd high, no diagnostics) is PL c. Category B counts MTTFd at most medium: PL b.
 - **Combining:** Table 11 combines subsystems in series without PFHd values. It takes the lowest PL and lowers it one
@@ -274,16 +299,17 @@ fixes:
 | Item | Status | Who closes it |
 |---|---|---|
 | IPG: Category 3, PL d, and PFHd of the loops on the 2015 unit (CTL-OUT-IPG) | stated in the guide (generic; B10d about 10⁷); PFHd not given | IPG, on the arrival questions |
-| The guards masking each other (DC none) | as drawn; the tube's own relay ($143–217) fixes it; not in the now list ($32 headroom) | Sterling (the budget), the LSO |
+| The guards masking each other (DC none) | as drawn; a relay for each tube switch ($286), or one captured tube switch on one relay ($143), fixes it; not in the now list ($21 headroom) | Sterling (the budget, and whether the cabinet enclosure is built at BYU to pay for it), the LSO |
 | PLr d or e: the lid's open time against 1/20 of the day | 6–19 % on the video's estimates (F2); not measured | the LSO and EHS; time it at the first builds |
 | PL e, if the PLr is e | not reachable as designed: needs an independent, PL e-rated stop besides the laser's loops, and Category 4 inputs | the safety run (pareto/controls) and the LSO |
 | ISO 11553-1, the type-C standard for laser processing machines | not read (paywalled); it may set the level directly | whoever validates the chain |
-| The key switch with NC blocks that open positively in OFF | specified here; part still to choose | the wiring run, when it picks S-11 |
+| The key switch's contacts | io-list S-11 says 3 NO, bom-full B0435 (HW1K-2PB11) has 1 NO + 1 NC; the chain needs two NC that open positively in OFF, plus a NO for the laser's remote key | the wiring run (PR 506), with IDEC's contact blocks |
 | Omron: the G9SE-201's PFHd; B10d of the D4NS | not found in the instruction sheet or the catalog | Omron's SISTEMA library (the PDFs returned "Access Denied" to this runner) |
 | IDEC: the XW1E's B10d; the key switch's part and B10d | not found; Table C.1 values used | IDEC's data, when the key switch is chosen |
 | ISO 13849-1:2015 Table C.1, Table 7, Table 11 and Annex F values; ISO/TR 24119's table; ISO 14119's PL d cap with one actuator | secondary sources (paywalled standards) | a licensed copy, at validation (ISO 13849-2) |
 | The ISO 13849-1:2023 edition | this note uses the 2015 numbering; check that the 2023 edition's simplified method gives the same | whoever validates the chain |
-| The proof test before each day's first build and after service, logged | in `commission.py`; logging and an `arm` precondition not yet written | the supervisor run |
+| The proof test before each day's first build and after service, logged | in `commission.py`; logging and an `arm` precondition not yet written; with two tube switches it must open each half-shell alone | the supervisor run |
+| The beam tube's switches: one per half-shell (PR 506's J1) or one switch with the halves captured | two as wired; two need two relays | PR 506 and the next CAD pass |
 | The channels in separate cables (CCF) | required here: 70 points without the soft items | the wiring run (PR 506) |
 | The lid's opening time against 515 ms | not measured | arrival checks; the LSO |
 | PLr values | the repo's estimate (S2 F1 P2 → d) fails the exposure test (§2); ours for the E-stop and key | the LSO and EHS |

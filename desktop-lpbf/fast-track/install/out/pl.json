@@ -5,7 +5,8 @@
   "mission_y": 20,
   "cap_y": 100,
   "series_devices": 6,
-  "guards": 2,
+  "guards": 3,
+  "tube_switches": 2,
   "frequently_used": 0,
   "masking_foreseeable": [
    true,
@@ -45,15 +46,15 @@
   },
   {
    "device": "beam tube",
-   "part": "Omron D4NS-2CF + D4DS-K1",
+   "part": "Omron D4NS-2CF + D4DS-K1, one on each half-shell (PR 506's wiring/cores.py, J1)",
    "b10d": 2000000.0,
    "b10d_basis": "as the lid",
-   "nop": 262,
-   "ops_basis": "estimate: the proof test, plus a dozen services a year",
-   "mttfd_y": 76335.87786259541,
+   "nop": 1262,
+   "ops_basis": "estimate: each half comes off whenever the lid opens (beat 7.0015), plus the proof test and a dozen services a year",
+   "mttfd_y": 15847.860538827257,
    "mttfd_capped_y": 100,
    "band": "high",
-   "t10d_y": 7633.587786259542,
+   "t10d_y": 1584.7860538827258,
    "replace": false
   },
   {
@@ -71,7 +72,7 @@
   },
   {
    "device": "key",
-   "part": "key switch, 3 NO (io-list S-11; part to choose): NO contacts aren't direct opening",
+   "part": "key switch: io-list S-11 has 3 NO, bom-full B0435 an IDEC HW1K-2PB11 (1 NO + 1 NC); the chain needs two NC that open positively in OFF, plus the NO for the laser's remote key",
    "b10d": 100000.0,
    "b10d_basis": "estimate: no Table C.1 row for key switches; taken as the E-stop's (not supported for NO contacts, which aren't direct opening: specify NC blocks that open positively in OFF)",
    "nop": 750,
@@ -108,6 +109,7 @@
    "dcavg": "none",
    "mttfd_band": "high",
    "pl_input": "c",
+   "relay": "Omron G9SE-201",
    "pl_relay": "e",
    "pl_laser": "d",
    "pl": "c",
@@ -124,6 +126,7 @@
    "dcavg": "none",
    "mttfd_band": "high",
    "pl_input": "c",
+   "relay": "Omron G9SE-201",
    "pl_relay": "e",
    "pl_laser": "d",
    "pl": "c",
@@ -140,6 +143,7 @@
    "dcavg": "none",
    "mttfd_band": "high",
    "pl_input": "c",
+   "relay": "Omron G9SE-201",
    "pl_relay": "e",
    "pl_laser": "d",
    "pl": "c",
@@ -156,6 +160,7 @@
    "dcavg": "none",
    "mttfd_band": "high",
    "pl_input": "b",
+   "relay": "Omron G9SE-201",
    "pl_relay": "e",
    "pl_laser": "d",
    "pl": "b",
@@ -181,12 +186,18 @@
   }
  ],
  "scenarios": {
-  "as drawn (the lid and the tube in one string, opened together)": {
-   "dc": [
+  "as drawn (PR 506: the lid and both tube switches in one string, all opened on every build)": {
+   "dc_lid_string": [
+    "none",
+    0.0
+   ],
+   "dc_tube": [
     "none",
     0.0
    ],
    "key_direct_opening": false,
+   "extra_relays": 0,
+   "extra_relays_usd": 0.0,
    "functions": [
     {
      "sf": "SF1 lid (the box's door) opened",
@@ -197,6 +208,7 @@
      "dcavg": "none",
      "mttfd_band": "high",
      "pl_input": "c",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "c",
@@ -213,6 +225,7 @@
      "dcavg": "none",
      "mttfd_band": "high",
      "pl_input": "c",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "c",
@@ -229,6 +242,7 @@
      "dcavg": "none",
      "mttfd_band": "high",
      "pl_input": "c",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "c",
@@ -245,6 +259,7 @@
      "dcavg": "none",
      "mttfd_band": "high",
      "pl_input": "b",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "b",
@@ -255,11 +270,17 @@
    ]
   },
   "the first pass (the TR's table by contacts, without its footnote; the key taken as direct opening)": {
-   "dc": [
+   "dc_lid_string": [
+    "low",
+    0.6
+   ],
+   "dc_tube": [
     "low",
     0.6
    ],
    "key_direct_opening": true,
+   "extra_relays": 0,
+   "extra_relays_usd": 0.0,
    "functions": [
     {
      "sf": "SF1 lid (the box's door) opened",
@@ -270,6 +291,7 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -286,6 +308,7 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -302,6 +325,7 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -318,6 +342,7 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -327,12 +352,18 @@
     }
    ]
   },
-  "fixed (the tube on its own safety relay, the channels in separate cables, a key with direct-opening NC)": {
-   "dc": [
+  "one relay for the tube (the 08:37 fix), separate cables, a direct-opening NC key": {
+   "dc_lid_string": [
     "low",
     0.6
    ],
+   "dc_tube": [
+    "none",
+    0.0
+   ],
    "key_direct_opening": true,
+   "extra_relays": 1,
+   "extra_relays_usd": 143.0,
    "functions": [
     {
      "sf": "SF1 lid (the box's door) opened",
@@ -343,6 +374,7 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -355,15 +387,16 @@
      "device": "beam tube",
      "plr": "e",
      "plr_note": "as SF1",
-     "input_cat": "3",
-     "dcavg": "low",
+     "input_cat": "1",
+     "dcavg": "none",
      "mttfd_band": "high",
-     "pl_input": "d",
+     "pl_input": "c",
+     "relay": "Dold LG5925 (PL e)",
      "pl_relay": "e",
      "pl_laser": "d",
-     "pl": "d",
-     "pl_low": "d",
-     "n_low": 2,
+     "pl": "c",
+     "pl_low": "c",
+     "n_low": 1,
      "meets_low_plr": false
     },
     {
@@ -375,6 +408,7 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -391,6 +425,173 @@
      "dcavg": "low",
      "mttfd_band": "high",
      "pl_input": "d",
+     "relay": "Omron G9SE-201",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": true
+    }
+   ]
+  },
+  "a relay for each tube switch, separate cables, a direct-opening NC key": {
+   "dc_lid_string": [
+    "low",
+    0.6
+   ],
+   "dc_tube": [
+    "low",
+    0.6
+   ],
+   "key_direct_opening": true,
+   "extra_relays": 2,
+   "extra_relays_usd": 286.0,
+   "functions": [
+    {
+     "sf": "SF1 lid (the box's door) opened",
+     "device": "lid",
+     "plr": "e",
+     "plr_note": "S2 P2, and F by the exposure test",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Omron G9SE-201",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": false
+    },
+    {
+     "sf": "SF2 beam tube opened",
+     "device": "beam tube",
+     "plr": "e",
+     "plr_note": "as SF1",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Dold LG5925 (PL e)",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": false
+    },
+    {
+     "sf": "SF3 E-stop pressed",
+     "device": "E-stop",
+     "plr": "d",
+     "plr_note": "estimate: ISO 13850 leaves it to the risk assessment",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Omron G9SE-201",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": true
+    },
+    {
+     "sf": "SF4 key turned off",
+     "device": "key",
+     "plr": "c",
+     "plr_note": "estimate: key control (21 CFR 1040.10(f)(4)); for the LSO",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Omron G9SE-201",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": true
+    }
+   ]
+  },
+  "one switch for the tube (its halves captured so they come off in order), on a relay of its own; separate cables, a direct-opening NC key": {
+   "dc_lid_string": [
+    "low",
+    0.6
+   ],
+   "dc_tube": [
+    "low",
+    0.6
+   ],
+   "key_direct_opening": true,
+   "extra_relays": 1,
+   "extra_relays_usd": 143.0,
+   "functions": [
+    {
+     "sf": "SF1 lid (the box's door) opened",
+     "device": "lid",
+     "plr": "e",
+     "plr_note": "S2 P2, and F by the exposure test",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Omron G9SE-201",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": false
+    },
+    {
+     "sf": "SF2 beam tube opened",
+     "device": "beam tube",
+     "plr": "e",
+     "plr_note": "as SF1",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Dold LG5925 (PL e)",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": false
+    },
+    {
+     "sf": "SF3 E-stop pressed",
+     "device": "E-stop",
+     "plr": "d",
+     "plr_note": "estimate: ISO 13850 leaves it to the risk assessment",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Omron G9SE-201",
+     "pl_relay": "e",
+     "pl_laser": "d",
+     "pl": "d",
+     "pl_low": "d",
+     "n_low": 2,
+     "meets_low_plr": true
+    },
+    {
+     "sf": "SF4 key turned off",
+     "device": "key",
+     "plr": "c",
+     "plr_note": "estimate: key control (21 CFR 1040.10(f)(4)); for the LSO",
+     "input_cat": "3",
+     "dcavg": "low",
+     "mttfd_band": "high",
+     "pl_input": "d",
+     "relay": "Omron G9SE-201",
      "pl_relay": "e",
      "pl_laser": "d",
      "pl": "d",
@@ -400,6 +601,12 @@
     }
    ]
   }
+ },
+ "extra_relay": {
+  "part": "Dold LG5925-48-61-24 (2 channels, 3 NO positively guided + 1 NC monitor, manual or automatic restart)",
+  "pl": "e",
+  "usd": 143.0,
+  "basis": "source: AutomationDirect's page, read 2026-12-17 10:08 UTC: $143.00, in stock; PL e per Dold (pareto/controls/options.csv CTL-SAFE-LG5925)"
  },
  "ccf": {
   "items": [
