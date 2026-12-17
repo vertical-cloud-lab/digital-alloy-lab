@@ -1111,13 +1111,15 @@ check the total at checkout. The other pieces keep their Dec 11 quotes.
 
 ## 6. Stock for the pieces made in the shop
 
-Approve this from McMaster on Dec 17; the office places it Friday, so it is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4
-if 350 EB is closed). It is needed by Wed Jan 6, when 117 EB opens. If 101 CTB's Dec 21 session happens, MK-06a's 304
-tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only Sterling's card on Thursday can get them there.
-Neither tube's delivery date was read, so check that the page says "Delivers tomorrow" before paying. The pieces now
-bought outside (section 5b) and those printed on the lab's H2D need no stock. Every McMaster page that was read on
-Dec 16 said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
-them on McMaster's 6061 bar and plate pages, which list cut lengths.
+Approve this on Dec 17. The part numbers are Speedy Metals' cut-to-length bars, as `bom-full`'s stock rows have them
+and the $35,000 cap counts them; McMaster's, read in the last column, are the fallback and cost more (issue 495,
+[`../supply/README.md`](../supply/README.md) §6-7). It is needed by Wed Jan 6, when 117 EB opens. Speedy's lead wasn't
+read: check it at checkout, and order McMaster's number for any size that can't make Jan 6. From McMaster, an order the
+office places Friday is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4 if 350 EB is closed). If 101 CTB's Dec 21 session
+happens, MK-06a's 304 tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only McMaster on Sterling's card on
+Thursday can get them there. Neither tube's delivery date was read, so check that the page says "Delivers tomorrow"
+before paying. The pieces now bought outside (section 5b) and those printed on the lab's H2D need no stock. Every
+McMaster page that was read on Dec 16 said "Delivers tomorrow".
 
 {T['stock']}
 
@@ -1135,6 +1137,23 @@ those holes with an M5 screw, or add K7 to the order.
 The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec 21-23, Dec 28-30 and Jan 4-6.
 
 {HOLIDAY_TABLE}
+
+## 8b. Receiving and storage (issue 495)
+
+Where each delivery goes and where it waits, from [`../supply/README.md`](../supply/README.md) §8-9 (BYU's receiving
+rules: `byu_orders.py`). The receiving procedure itself (packing slips, counts, damage checks, the log) is the
+written-procedures run's.
+
+| what | ship to | then store it |
+|---|---|---|
+| parcels: most rows | Department of Mechanical Engineering, 350 Engineering Building (350 EB), Brigham Young University, Provo, UT 84602; "Attn:" whoever placed the order, and "for CB 154, desktop LPBF". Carriers deliver through BYU Mail Services (closed Dec 24-25 and Dec 31 - Jan 1) | CB 154: optics boxed, with desiccant, away from the powder; electronics in their antistatic bags; fasteners in labeled bags; the used one-offs (L1, L3, L4, L5b, G5) boxed until their 30-day checks pass |
+| freight over 70 lb, and LTL: the laser (L1) and the bench (B1) | the ELLB freight dock, 2350 N. Freedom Blvd, Provo, with the same attention line | CB 154 |
+| argon (G2) | the gas supplier delivers to CB 154 on the lab's account. FT-1's one cylinder is a third in CB 154, beside the atomizer's two, pending EHS (Sterling, Dec 17); the second (G2b) is `later` | upright on S22's wall bracket, strapped twice, capped whenever no regulator is on, tagged FULL, IN USE or EMPTY |
+| build powder (P2): a hazmat parcel, UN 1309 or UN 1396 as its SDS says | ask EHS first: through Mail Services to 350 EB, or straight to CB 154 | sealed, in the atomizer's powder storage in CB 154 (S21's own cabinet is `later`); opened only under argon in the glove bag, bonded to ground; reused powder in S21's steel cans, one lot a can; each opening logged in [`../supply/powder-lot-record.md`](../supply/powder-lot-record.md) |
+| metal stock, Macor and the gauges | parcels, as above | 117 EB's stock rack, tagged with the piece ids (section 6) |
+
+Ask EHS, with the day-0 questions: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan from
+5 lb), whether a hazmat parcel may come through Mail Services, and whether FT-1's cylinder may be CB 154's third.
 
 ## 9. Method and caveats
 
