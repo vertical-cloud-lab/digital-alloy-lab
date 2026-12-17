@@ -784,7 +784,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
               ("Balance in parts.csv", "none", "gap"),
               ("Cup emptied in air or under argon", "not written", "gap")]),
          [F("Routine, commission.py", "dose_calibration"), F("Sets", "nothing by itself")],
-         gap="Not in parts.csv: the balance; not written: whether the calibration runs with the lid open")
+         gap="Not in parts.csv: the balance; not written: how the cup is emptied, in air or under argon")
     beat("Pick the pulse; check the lot doesn't run free",
          f"The pulse for 0.1 grams is read between the two that bracket it; by the DEM, the base lot needs about "
          f"{DOSE_D40:g} seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free through "
@@ -1208,10 +1208,11 @@ def build_beats(day_h: float, fp_clip: Path | None):
               ("The overflow: coarse-enriched", "sieve it too", "source"),
               ("A hot build's powder", "its own lot", "source"),
               ("Before reuse: O, size, flow", "tested", "source"),
-              ("The sieve and its mesh", "not chosen", "gap"),
+              ("The spec's cut (PR 266's powder-spec.md)", "20–63 µm", "source"),
+              ("A sieve for recovered powder", "not in parts.csv", "gap"),
               ("Reuse limit", "not set", "gap")]),
-         [F("Where", "glovebox or respirator", "source")],
-         gap="Not chosen: the sieve, its mesh, and a limit on reuse")
+         [F("Where", "glovebox or respirator", "source"), F("Over 63 µm", "≤ 5 wt%", "source")],
+         gap="Not in parts.csv: a sieve for recovered powder; not set: a limit on reuse")
     beat("Wipe the box down wet",
          "Wipe the inside of the box with damp wipes. The fines and the wipes go into a labeled, closed metal "
          "container. Damp, not flooded: water on aluminum fines gives off hydrogen.",

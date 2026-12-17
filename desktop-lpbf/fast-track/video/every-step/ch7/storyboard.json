@@ -923,7 +923,7 @@
      "v": "nothing by itself"
     }
    ],
-   "gap": "Not in parts.csv: the balance; not written: whether the calibration runs with the lid open"
+   "gap": "Not in parts.csv: the balance; not written: how the cup is emptied, in air or under argon"
   },
   {
    "id": "7.0021",
@@ -2743,8 +2743,13 @@
       "tag": "source"
      },
      {
-      "text": "The sieve and its mesh",
-      "value": "not chosen",
+      "text": "The spec's cut (PR 266's powder-spec.md)",
+      "value": "20–63 µm",
+      "tag": "source"
+     },
+     {
+      "text": "A sieve for recovered powder",
+      "value": "not in parts.csv",
       "tag": "gap"
      },
      {
@@ -2759,9 +2764,14 @@
      "k": "Where",
      "v": "glovebox or respirator",
      "tag": "source"
+    },
+    {
+     "k": "Over 63 µm",
+     "v": "≤ 5 wt%",
+     "tag": "source"
     }
    ],
-   "gap": "Not chosen: the sieve, its mesh, and a limit on reuse"
+   "gap": "Not in parts.csv: a sieve for recovered powder; not set: a limit on reuse"
   },
   {
    "id": "7.0066",
