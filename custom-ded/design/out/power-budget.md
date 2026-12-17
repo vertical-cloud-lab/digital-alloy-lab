@@ -39,7 +39,7 @@ Heater model (this file, inputs are estimates): hold at 400 C takes **485 W** (r
 
 Largest laser = rated power P whose wall draw 3.0 x P (JPT's water-cooled rack family: 1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses 2.5 x P (estimate from IPG's '>40 %').
 
-**Voltage.** A 208 V circuit is inside IPG's 200-240 VAC and JPT's 220 VAC +/-10 % (198-242 V, if that is JPT's tolerance: estimate), but only 0.5 % above the bottom of Raycus's 230 VAC +/-10 % (207-253 V; Raycus guide section 2.6), so a Raycus laser on 208 V needs a buck-boost transformer (208 -> 230 V) or a 231 V supply (scenario c). The atomizer transformer's 231 V line-to-neutral suits all three makers.
+**Voltage.** A nominal 208 V is inside IPG's 200-240 VAC and JPT's 220 VAC +/-10 % (198-242 V, if that is JPT's tolerance: estimate), but only 0.5 % above the bottom of Raycus's 230 VAC +/-10 % (207-253 V; Raycus guide section 2.6). And ANSI C84.1 lets a 208Y/120 V system deliver as little as 187 V at the equipment (Range A utilization voltage, as PacifiCorp's standard 1C.2.1 reproduces it: https://www.pacificpower.net/content/dam/pcorp/documents/en/pp-rmp/power-quality-standards/1C_2_1_PF.pdf), below all three makers' floors. So any laser on a 208 V circuit should get a buck-boost transformer (BOM C08; custom-ded/day0/out/routes.md checks the ranges), or a 231 V supply (scenarios c). The atomizer transformer's 231 V line-to-neutral suits all three makers.
 
 ## 3. Each laser in each scenario (worst conductor current against its limit)
 
