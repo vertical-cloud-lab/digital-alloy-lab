@@ -18,9 +18,11 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
      assumes responsibility for any shipping loss or damage", a 10 % restocking fee for "Change of Mind" returns, and no
      refund of the original freight for "expedited or international methods". A return would cost about $300-600 of
      LTL freight each way, plus $210 if it's a change of mind.
-   - The same unit (M6860, $2,099.99) was on OCO's eBay store as [287712672728](https://www.ebay.com/itm/287712672728)
-     with "30 days returns. Seller pays for return shipping." (read through the Pi on Nov 25; eBay refused every item
-     page today). Check at checkout that it is still listed with those terms.
+   - The same unit is on OCO's eBay store as [366864369774](https://www.ebay.com/itm/366864369774): "IPG LASER
+     YLR-400-SM-EOS SINGLE-MODE FIBER LASER 400W M6860", "$2,099.99", "or Best Offer", "Freight", "Free returns" (eBay's
+     search results, through the Pi at 09:11 UTC; the item page itself refused the read). On eBay, "free returns" means
+     the seller pays the return shipping; the search page doesn't show the window. On Nov 25 the same unit was listed as
+     287712672728 with "30 days returns. Seller pays for return shipping." Check the returns line at checkout.
    - **Either way the window is 30 days from delivery:** the laser lands Dec 28 - Jan 5, so it closes Jan 27 - Feb 4.
      Firing it needs the LSO's sign-off, a 220 V circuit, cooling and a dump, and none is certain by then. **Before
      paying, ask OCO** ([message below](#messages-to-send-before-paying)) to start the 30 days at first power-on or make
@@ -39,8 +41,10 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
    price.** 30-day returns, buyer pays. A return to Israel costs about $90-125 by USPS (Priority Mail International,
    price group 4, 4-7 lb) or $150-300 by courier, plus insurance. The import fee (about $120) doesn't come back without
    a customs drawback claim (19 U.S.C. 1313(c)), which isn't worth filing at this size. Zaber's warranty runs "12 months
-   from the date of shipment" to its own buyer, so a used stage has none. eBay's Money Back Guarantee still makes the seller pay the return if it isn't as described. Test
-   it the day it lands.
+   from the date of shipment" to its own buyer, so a used stage has none. eBay's Money Back Guarantee still makes the
+   seller pay the return if it isn't as described. Test it the day it lands. It was still listed at 09:10 UTC (eBay's
+   search, through the Pi): "$999.00 or Best Offer", "+$199.00 delivery", "Import fees due prior to delivery", "Last
+   one".
 4. **L3 + L5b, the scan head and the RTC4 card (eBay), tested as a pair.** 30-day returns, buyer pays; the head's window
    closes Jan 17-21. The pair test needs C1, L6 and L7 (all in by Dec 28) and **SCANLAB's RTC4 software** (driver,
    RTC4DLL, a correction file), which a used card may not include. Get the package before Dec 29, or the card can't be
@@ -66,12 +70,12 @@ Ready to paste. Send them from the buying account, so the answers are in writing
 
 **To OCO (L1), by eBay message or e-mail, before checkout:**
 
-> We'd like to buy SKU M6860, the IPG YLR-400-SM-EOS (also your eBay listing 287712672728). Our university is closed
+> We'd like to buy SKU M6860, the IPG YLR-400-SM-EOS (also your eBay listing 366864369774). Our university is closed
 > Dec 24 - Jan 1, and the laser's 220 V circuit and chiller are still being installed. (1) Will you confirm in writing
 > that the 30-day warranty runs from first power-up, or for 60 days from delivery? (2) Could you power it up before it
 > ships and send a short video showing it boot without alarms, the guide beam, and the error log and hours, and emission
 > at power if you can? (3) Please drain and blow out the water circuit for winter freight, and crate it on a pallet.
-> (4) If we buy through eBay, do its terms ("Seller pays for return shipping") apply?
+> (4) If we buy through eBay instead, do its "Free returns" terms apply, with you paying the return freight?
 
 **To each eBay seller (L3, L4, L5b, G5, M1d), right after checkout:**
 
@@ -95,9 +99,9 @@ terms. Return shipping is our estimate ([how](#return-shipping-estimates)).
 
 | part | seller | terms (seller's words, link) | window | who pays return shipping | return shipping (est.) | restocking | warranty | incoming test | test date (who) | risk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **L1** laser, IPG YLR-400-SM-EOS, used, $2,099.99 + freight | OCO Industrial, El Paso TX: [own store, M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860), or [eBay 287712672728](https://www.ebay.com/itm/287712672728) | store: "30-day guarantee from delivery, with an RMA"; "The buyer is responsible for return shipping" ([returns page](https://ocoindustrial.com/returns-privacy/), Pi, 09:00 UTC). eBay: "30 days returns. Seller pays for return shipping." (Pi, Nov 25) | 30 days from delivery; in hand Dec 28 - Jan 5, closes **Jan 27 - Feb 4** | store: buyer; eBay: seller | LTL, 100 lb, 26 x 30 x 16 in, crated: $300-600 | store: 10 % for change of mind; none for OCO's error | the 30 days: "fix the item ..., refund your money, or replace the item" | [T-L1](#t-l1-laser) | unbox Dec 30 (Josh); power-on when 220 V is in; emission about Jan 13 (with the LSO) | **high** |
+| **L1** laser, IPG YLR-400-SM-EOS, used, $2,099.99 + freight | OCO Industrial, El Paso TX: [own store, M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860), or [eBay 366864369774](https://www.ebay.com/itm/366864369774) | store: "30-day guarantee from delivery, with an RMA"; "The buyer is responsible for return shipping" ([returns page](https://ocoindustrial.com/returns-privacy/), Pi, 09:00 UTC). eBay: "Free returns" (eBay search, Pi, 09:11 UTC) | 30 days from delivery; in hand Dec 28 - Jan 5, closes **Jan 27 - Feb 4** | store: buyer; eBay: seller | LTL, 100 lb, 26 x 30 x 16 in, crated: $300-600 | store: 10 % for change of mind; none for OCO's error | the 30 days: "fix the item ..., refund your money, or replace the item" | [T-L1](#t-l1-laser) | unbox Dec 30 (Josh); power-on when 220 V is in; emission about Jan 13 (with the LSO) | **high** |
 | **L10** chiller, TEYU CW-6000DN 110 V, new, $999 + freight | [Cloudray Laser](https://www.cloudraylaser.com/products/cloudray-s-a-cw-6000-industrial-chiller) | "For laser machine product and high-value products(value ≥$1000) , we don't offer 30-return policy"; "Except for quality problems, you will have to pay for your own shipping costs of item returning" ([refund policy](https://www.cloudraylaser.com/policies/refund-policy)) | accessories: 30 days after receipt (its terms of service say 45); not stated for this order | buyer, except quality problems | box 66 x 48 x 92 cm, 43-62 kg: $200-400 to Cloudray's Portland OR dock | 15 % unopened, 20 % opened, on price + tax + freight | 24 months from the order date (Cloudray); 2 years (TEYU) | [T-L10](#t-l10-chiller) | the day it lands | **high** |
-| **M1d** used Zaber X-LSM150A, $999 + $199 + import fee | [eBay 257294464067](https://www.ebay.com/itm/257294464067), a business seller in Israel | "30-day returns, buyer pays return shipping; last unit" (Sterling's read, Dec 17; the Pi got 403s) | 30 days from delivery; in hand about Dec 28 - Jan 8 (not shown), closes about Jan 27 - Feb 7 | buyer; seller if not as described | to Israel: USPS $90-125, courier $150-300; the ~$120 import fee is lost | none stated | none: Zaber's is "12 months from the date of shipment", to its own buyer | [T-M1d](#t-m1d-zaber-stage) | the day it lands, on a bench supply; else Tue Jan 5 (Chris, Josh) | **high** |
+| **M1d** used Zaber X-LSM150A, $999 + $199 + import fee | [eBay 257294464067](https://www.ebay.com/itm/257294464067), a business seller in Israel | "30-day returns, buyer pays return shipping; last unit" (Sterling's read, Dec 17; the item page refused the Pi). eBay's search at 09:10 UTC (Pi): "Pre-Owned", "$999.00 or Best Offer", "+$199.00 delivery", "Import fees due prior to delivery", "Last one" | 30 days from delivery; in hand about Dec 28 - Jan 8 (not shown), closes about Jan 27 - Feb 7 | buyer; seller if not as described | to Israel: USPS $90-125, courier $150-300; the ~$120 import fee is lost | none stated | none: Zaber's is "12 months from the date of shipment", to its own buyer | [T-M1d](#t-m1d-zaber-stage) | the day it lands, on a bench supply; else Tue Jan 5 (Chris, Josh) | **high** |
 | **L3** scan head, SCANLAB hurrySCAN 25, used, $1,286.29 + $53.73 | [eBay 358291508540](https://www.ebay.com/itm/358291508540), CDN Systems LLP, Leander TX | "Used", "Removed from a working system"; 30-day returns, buyer pays (Pi, 03:16 UTC) | 30 days from delivery; in hand Dec 18-22, closes **Jan 17-21** | buyer; seller if not as described | UPS Ground, $1,300 declared: $50-80 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L5b; Tue Jan 5 if 350 EB is closed | medium |
 | **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; 30-day returns, buyer pays (Pi, 03:15 UTC) | 30 days from delivery; in hand Dec 21-29, closes Jan 20-28 | buyer; seller if not as described | $20-35 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 | medium (the driver) |
 | **G5** trace O2 analyzer, Alpha Omega Series 3000, used, $650 + $27.65 | [eBay 327057111430](https://www.ebay.com/itm/327057111430), SURPLUSASSETHOLDINGSINC, Galion OH | used, "LAST ITEM AVAILABLE"; 30-day returns, buyer pays (Pi, 03:17 UTC) | 30 days from delivery; in hand Dec 21-28, closes Jan 20-27 | buyer; seller if not as described | $30-60 | none stated | none stated; [Process Insights](https://www.process-insights.com/products-3/oxygen-analyzers/rma-for-oxygen-monitors/) evaluates used units for a fee | [T-G5](#t-g5-trace-o2-analyzer) | air: the day it lands (Audrey); argon: Thu Jan 7 | low |
