@@ -1,0 +1,7 @@
+# Full-scale STEP and STL files go into the zip on the draft release `reference-parts-defense-land`, not into git
+# (the field folder stays under about 100 MB). Renders, part.yaml, build.py and RECONSTRUCTION.md are committed.
+*.step
+*.stl
+*.STEP
+*.STL
+__pycache__/

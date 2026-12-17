@@ -1,0 +1,42 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, steels, nickel and titanium alloys.
+It already has a catalog of real aerospace AM parts (aircraft, engines, rockets, spacecraft, missiles' flight
+hardware). It is now cataloging REAL metal additively manufactured parts used by land forces and defense outside
+aircraft and spacecraft, made by LPBF but also EBM, DED (powder and wire, WAAM, EBAM), cold spray (supersonic
+deposition, e.g. SPEE3D), binder jetting, friction-stir AM and others, and will make CAD reconstructions of each
+from public geometry (papers, DTIC reports, patents, Army/DLA/America Makes case studies, press photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the program or vehicle it serves, the organization that printed it (depot, arsenal, lab, company) and
+   who approved it;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material, and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. what it replaced (casting, forging, obsolete supplier) and the savings in cost, lead time or readiness;
+6. requirements: temperatures, pressures, loads, fatigue, vibration and shock, corrosion, ballistic or blast;
+7. qualification and approval route: Army or DLA technical data and engineering approval (e.g. TACOM, AMCOM,
+   DEVCOM GVSC/AC/ARL engineering support activity, Army Directive 2019-29, DoDI 5000.93), MIL specs and standards
+   (MIL-STD, MIL-DTL, ASTM F42/F3xxx, AWS D20.1, SAE AMS7000-series), the national stock number (NSN) where
+   published, tests run on the part (fit, function, field trials, mileage, firing tests), allowables, CT/NDE;
+8. status (prototype, tested, field trial, fielded, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (DTIC reports, Army.mil/DVIDS articles, journal and conference papers, patents, America Makes
+and NCDMM project reports, company case studies). Say clearly when a number is not published. Use PUBLIC information
+only: skip anything marked CUI, distribution-limited, ITAR or export-controlled. Be exhaustive: list as many
+distinct real parts as you can find, as a table first and then a short paragraph per part.
+
+Scope: munitions and weapons hardware, and hypersonic hardware that is not an aircraft or a launch vehicle. The lab
+will only reconstruct support and sustainment parts (brackets, housings, tooling, fixtures, test hardware, vehicle
+spares), never anything that performs a weapon's function, but it wants the full catalog from public sources.
+Examples to look for (find more): DEVCOM Armaments Center (Picatinny Arsenal) printed parts (fuze housings, mortar
+and artillery components, gun-mount and fire-control housings, test fixtures, tooling), Army Research Laboratory
+printed munition components, printed tungsten or steel fragmentation parts, warhead cases and penetrators as
+reported publicly, General Dynamics OTS, Nammo, Northrop Grumman, Lockheed Martin, Raytheon (RTX) and BAE Systems
+printed munition or weapon-mount parts, printed grenade-launcher or small-arms parts reported by the Army, printed
+artillery and ammunition-plant tooling (Lake City, Holston, Iowa, McAlester, Crane), printed rocket-motor cases or
+nozzles for tactical (not space-launch) rockets, solid rocket motor parts made by AM for Army fires (e.g. Ursa
+Major, X-Bow, Anduril, L3Harris/Aerojet), hypersonic glide-body or missile parts (Long Range Hypersonic Weapon,
+Common Hypersonic Glide Body, Sandia National Laboratories printed hypersonic test parts, nosetips, leading edges,
+control surfaces, refractory or C103 niobium alloy parts, ramjet and scramjet combustors for missiles), and
+hypersonic test-range hardware. Exclude crewed aircraft and space launch vehicles.
