@@ -257,6 +257,14 @@ is PR 425's `pile_local`, the shape PR 355 gave the hopper's heap.
 
 Dose delivered: solid that left the chamber over its front lip, per mm of the strip's width (the hopper: its whole pile). Pickup: that over the solid the step raised above the lips. Layer metrics in the measured zone (PR 355's offsets from the plate's ends): packing in the 40 µm gap, solid laid as an equivalent thickness, coverage of the plate on a 10 µm grid, holes wider than D50, Sa of the top surface, CV of the solid laid along x. First mm and far edge: the solid laid in the plate's first mm and last 0.6 mm over the zone's mean. Heap packing: solid over the heap's envelope in front of the cord, over the plate.
 
+Across runs (mean, and the range in brackets):
+
+| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) |
+|---|---|---:|---:|---:|---:|---:|
+| chamber, loose fill, DF 2 | pl_df2, pl_df2_two | 0.172 (0.159–0.185) | 35 (33–37) % | 23 (22–25) % | 9.7 (9.2–10.2) | 0.487 (0.483–0.491) |
+| chamber, tapped fill, DF 2 | pt_df2, pt_df2_r2 | 0.161 (0.135–0.188) | 32 (26–37) % | 28 (20–36) % | 8.7 (7.0–10.3) | 0.454 (0.402–0.505) |
+| hopper, DF 2 | h_df2 | 0.157 | 32 % | 26 % | 8.8 | 0.403 |
+
 Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 
 | Case | Packing | Coverage | Holes > D50 | Solid laid (um) |

@@ -552,6 +552,27 @@ def post():
                   f"{lay['Sa_um']:.1f} | {lay['cv_zone']:.2f} | {lay['first_mm_ratio']:.2f} | "
                   f"{lay['far_edge_ratio']:.2f} | "
                   f"{(np.mean(hp) if hp else float('nan')):.2f} | {sum(x['wall_min'] for x in r['doses']):.0f} |")
+    # across runs: the same condition run more than once (another slice of the fill, pile or rough floor; pl_df2_two's
+    # plate sees the same chamber as pl_df2 with a different far end, so it counts as a run of the loose chamber)
+    groups = {"chamber, loose fill, DF 2": ("pl_df2", "pl_df2_r2", "pl_df2_two"),
+              "chamber, tapped fill, DF 2": ("pt_df2", "pt_df2_r2"),
+              "hopper, DF 2": ("h_df2", "h_df2_r2")}
+    L_ += ["", "Across runs (mean, and the range in brackets):", "",
+           "| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) |",
+           "|---|---|---:|---:|---:|---:|---:|"]
+    for gname, members in groups.items():
+        rs = [rows[m] for m in members if m in rows and "layer" in rows[m]]
+        if not rs:
+            continue
+
+        def cell(vals, fmt):
+            v = np.array(vals, float)
+            return (fmt % v.mean()) + (f" ({fmt % v.min()}–{fmt % v.max()})" if len(v) > 1 else "")
+        lay = [r_["layer"] for r_ in rs]
+        dose = [r_["doses"][0].get("delivered_mg_per_mm", float("nan")) for r_ in rs]
+        L_.append(f"| {gname} | {', '.join(r_['case'] for r_ in rs)} | {cell([x['packing'] for x in lay], '%.3f')} | "
+                  f"{cell([100 * x['coverage'] for x in lay], '%.0f')} % | {cell([100 * x['holes_D50'] for x in lay], '%.0f')} % | "
+                  f"{cell([x['solid_um'] for x in lay], '%.1f')} | {cell(dose, '%.3f')} |")
     L_ += ["", "Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):", "",
            "| Case | Packing | Coverage | Holes > D50 | Solid laid (um) |", "|---|---:|---:|---:|---:|"]
     for name, r in rows.items():

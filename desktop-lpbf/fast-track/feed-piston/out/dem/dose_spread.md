@@ -8,6 +8,14 @@
 | pt_df2 | piston | tapped | 2 | 120 | 0.505 | 1.22 | 0.188 | 10.3 | 37% | 20% | 20.1 | 0.43 | 0.46 | 2.37 | 0.42 | 35 |
 | pt_df2_r2 | piston | tapped | 2 | 120 | 0.402 | 1.01 | 0.135 | 7.0 | 26% | 36% | 15.6 | 0.59 | 0.22 | 3.42 | 0.41 | 31 |
 
+Across runs (mean, and the range in brackets):
+
+| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) |
+|---|---|---:|---:|---:|---:|---:|
+| chamber, loose fill, DF 2 | pl_df2, pl_df2_two | 0.172 (0.159–0.185) | 35 (33–37) % | 23 (22–25) % | 9.7 (9.2–10.2) | 0.487 (0.483–0.491) |
+| chamber, tapped fill, DF 2 | pt_df2, pt_df2_r2 | 0.161 (0.135–0.188) | 32 (26–37) % | 28 (20–36) % | 8.7 (7.0–10.3) | 0.454 (0.402–0.505) |
+| hopper, DF 2 | h_df2 | 0.157 | 32 % | 26 % | 8.8 | 0.403 |
+
 Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 
 | Case | Packing | Coverage | Holes > D50 | Solid laid (um) |
