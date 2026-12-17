@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real fusion metal-AM parts
 
-25 reconstructions of the 25 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+31 reconstructions of the 25 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 5, D 17.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 7, D 18.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -106,7 +106,7 @@ Sources: [S1](https://www.ans.org/news/2026-11-05/article-8560/3dprinted-tungste
 
 [<img src="w7x-lpbf-cucrzr-target-module-heat-sink/render.png" width="640" alt="render of w7x-lpbf-cucrzr-target-module-heat-sink">](w7x-lpbf-cucrzr-target-module-heat-sink/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (laser powder bed fusion) [S1][S3] · CuCrZr · 280 × 280 × 70 mm · FT-1: 0.16x on T3 · status: in qualification testing (mock-ups HHF tested at 10 MW/m2) · [`w7x-lpbf-cucrzr-target-module-heat-sink/`](w7x-lpbf-cucrzr-target-module-heat-sink/RECONSTRUCTION.md)
+**Grade D** · LPBF (laser powder bed fusion) [S1][S3] · CuCrZr · 280 × 280 × 70 mm · FT-1: 0.16x on T3 · status: in qualification testing (small-scale heat sinks HHF tested  · [`w7x-lpbf-cucrzr-target-module-heat-sink/`](w7x-lpbf-cucrzr-target-module-heat-sink/RECONSTRUCTION.md)
 
 Sources: [S1](https://conferences.iaea.org/event/392/contributions/35734/) Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITE · [S2](https://conferences.iaea.org/event/381/contributions/32162/attachments/18250/30759/2024_10_IAEA%20LONG%20pulse_WPDIV_final_share.pdf) Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (sl
 
@@ -244,7 +244,47 @@ Sources: [S1](https://firstlightfusion.com/media/first-light-fusion-pressure-amp
 
 ## other
 
-1 parts.
+7 parts.
+
+### ASDEX Upgrade liquid tin module: SLM tungsten block with a 1.5 mm porous (capillary) top layer
+
+[<img src="aug-slm-tungsten-liquid-tin-module/render.png" width="640" alt="render of aug-slm-tungsten-liquid-tin-module">](aug-slm-tungsten-liquid-tin-module/RECONSTRUCTION.md)
+
+**Grade B** · LPBF · W · 40 × 16 × 25 mm · FT-1: 0.76x on D40 · status:  · [`aug-slm-tungsten-liquid-tin-module/`](aug-slm-tungsten-liquid-tin-module/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1016/j.nme.2023.101522) Performance of a liquid Sn divertor target during ASDEX Upgrade L-mode and H-mode operatio · [S2](https://doi.org/10.1016/j.fusengdes.2023.113886) Predictive and interpretative modelling of ASDEX-Upgrade liquid metal divertor experiment  · [S3](https://doi.org/10.1016/j.nme.2023.101528) Design and GLADIS testing of a liquid tin divertor module prior to exposure in ASDEX Upgra
+
+### ORNL HFLE helium-cooled first-wall channel test sections: LPBF 316L tubes with internal ribs (rifled one modeled)
+
+[<img src="ornl-lpbf-316l-helium-ribbed-channel-test-sections/render.png" width="640" alt="render of ornl-lpbf-316l-helium-ribbed-channel-test-sections">](ornl-lpbf-316l-helium-ribbed-channel-test-sections/RECONSTRUCTION.md)
+
+**Grade B** · LPBF · 316L · 485 × 32 × 32 mm · FT-1: 0.23x on T3 · status:  · [`ornl-lpbf-316l-helium-ribbed-channel-test-sections/`](ornl-lpbf-316l-helium-ribbed-channel-test-sections/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.osti.gov/servlets/purl/2429856) Preliminary assessment of additively manufactured cooling channel performance for helium-c · [S2](https://www.osti.gov/servlets/purl/3375745) Predicting roughness effects in additively manufactured coolant channels with helical enha · [S3](https://www.osti.gov/servlets/purl/1969832) Qualification and commissioning of Helium Flow Loop Experiment for blanket design measurem · [S4](https://www.osti.gov/servlets/purl/1839588) CFD simulation of He flow loop test section (Fusion Sci. Technol., DOI 10.1080/15361055.20 · [S5](https://www.osti.gov/servlets/purl/1896494) Optimized test section for helium flow loop experiment (report, DOI 10.2172/1896494)
+
+### NIFS Ku-band phased-array antenna for Doppler reflectometry: SLM copper (C18150) 3-turn coiled waveguide with radiating slots, tried on PANTA
+
+[<img src="panta-slm-copper-helical-waveguide-antenna/render.png" width="640" alt="render of panta-slm-copper-helical-waveguide-antenna">](panta-slm-copper-helical-waveguide-antenna/RECONSTRUCTION.md)
+
+**Grade B** · LPBF (SLM) · C18150 · 175 × 151 × 73 mm · FT-1: 0.18x on D40 · status:  · [`panta-slm-copper-helical-waveguide-antenna/`](panta-slm-copper-helical-waveguide-antenna/RECONSTRUCTION.md)
+
+Sources: [S1](https://nifs-repository.repo.nii.ac.jp/record/11604/files/13439_Rev.Sci.Instr.pdf) 3D metal powder additive manufacturing phased array antenna for multichannel Doppler refle
+
+### DIII-D high-field-side LHCD launcher: grill end of one LPBF GRCop-84 coupler module (24 apertures)
+
+[<img src="diii-d-hfs-lhcd-grcop84-launcher-module/render.png" width="640" alt="render of diii-d-hfs-lhcd-grcop84-launcher-module">](diii-d-hfs-lhcd-grcop84-launcher-module/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · GRCop-84 · 194 × 36 × 50 mm · FT-1: 0.31x on T3 · status:  · [`diii-d-hfs-lhcd-grcop84-launcher-module/`](diii-d-hfs-lhcd-grcop84-launcher-module/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1051/epjconf/202634602023) DIII-D High Field Side Lower Hybrid Current Drive Experiment Overview (EPJ Web Conf. 346,  · [S2](https://doi.org/10.1051/epjconf/202634603018) Design, Manufacturing, and Installation of DIII-D Lower Hybrid Current Drive Outer Wall Wa · [S3](https://doi.org/10.1088/1741-4326/ab22c8) A high field side multijunction launcher with aperture impedance matching for lower hybrid · [S4](https://www.osti.gov/servlets/purl/1977462) Fracture characteristics and heat treatment of laser powder bed fusion additively manufact
+
+### KIT HCPB stiffening-plate flow distributor: SLM EUROFER-composition quarter-disc segment with internal channels
+
+[<img src="kit-slm-eurofer-stiffening-plate-flow-distributor/render.png" width="640" alt="render of kit-slm-eurofer-stiffening-plate-flow-distributor">](kit-slm-eurofer-stiffening-plate-flow-distributor/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · Eurofer97 · 178 × 203 × 20 mm · FT-1: 0.26x on T3 · status:  · [`kit-slm-eurofer-stiffening-plate-flow-distributor/`](kit-slm-eurofer-stiffening-plate-flow-distributor/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1016/j.fusengdes.2020.112026) Fabrication of HCPB breeding blanket components using the additive manufacturing processes · [S2](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPBBCPR18_21155_submitted-3.pdf) Status of the EU DEMO breeding blanket manufacturing R&D activities (SOFT 2018; EUROfusion
 
 ### Freemelt E-PBF tungsten component for JT-60SA (grade D stand-in tile)
 
@@ -253,4 +293,12 @@ Sources: [S1](https://firstlightfusion.com/media/first-light-fusion-pressure-amp
 **Grade D** · EB-PBF (electron beam powder bed fusion) under ultra-high va · W · 25 × 25 × 6 mm · FT-1: full size on T3, D40 · status: production order (33,000 parts; deliveries through 2028, mos · [`freemelt-ebpbf-tungsten-components-jt60sa/`](freemelt-ebpbf-tungsten-components-jt60sa/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.inderes.dk/en/releases/freemelt-receives-f4e-order-with-a-base-value-of-sek-55-million-to-manufacture-fusion-components) Freemelt receives F4E order with a base value of SEK 55 million to manufacture fusion comp · [S2](https://fusion-technology-transfer.europa.eu/wp-content/uploads/2026/03/Technology-offer_Freemelt-.pdf) Technology offer: manufacturing of high-density tungsten parts with complex geometries usi
+
+### Wendelstein 7-X manometer support tube ('plugin') made by SLM with integral cooling pipes (envelope)
+
+[<img src="w7x-slm-cooled-manometer-support-tube/render.png" width="640" alt="render of w7x-slm-cooled-manometer-support-tube">](w7x-slm-cooled-manometer-support-tube/RECONSTRUCTION.md)
+
+**Grade D** · LPBF · 316L · 2000 × 50 × 52 mm · FT-1: 0.058x on T3 · status:  · [`w7x-slm-cooled-manometer-support-tube/`](w7x-slm-cooled-manometer-support-tube/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1063/5.0349923) Neutral gas pressure gauges in magnetic confinement fusion: From ASDEX Upgrade/W7-X to ITE
 
