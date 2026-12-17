@@ -356,6 +356,7 @@ nothing else. When a run uploads an LPBF video, or settles a build or assembly q
 PR 266, issue 260 and the threads stacked on them), post it there before the run ends. Post sparingly:
 at most one top-level message per run, and none for progress notes or research-only threads. Post
 only through `scripts/lpbf_slack.py`, and follow the `lpbf-slack` skill (`.claude/skills/lpbf-slack/`).
+YouTube comments on the LPBF videos are logged in issue 487 (`scripts/yt_feedback.py`, same skill).
 Never print the token.
 
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
@@ -476,9 +477,8 @@ Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-l
   byu-vcl's `onshape_ui.py` has the techniques that worked.
 - **Keep sessions short.** Do only what the request needs. Onshape's terms forbid automated
   access (§4(a)(ix)), so use the REST API whenever it can do the job.
-- **Only open Onshape in the tunnelled browser,** or Xometry (see the Xometry section). The
-  tunnel relays everything the browser loads, so any other site would reach the Pi's network
-  too.
+- **Use the rig for any site that blocks the runner** (vendor and marketplace pages such as eBay,
+  McMaster or Dell, not just Onshape and Xometry), rather than skipping the read.
 - **Clean up every time:** sign out from Onshape's user menu (*Sign out*). The redirect
   lags by a few seconds: wait about 5 s before checking that `/documents` sends you to
   `/signin`, or check that `/api/v6/users/sessioninfo` returns 204. Then run `rig.sh stop`,
