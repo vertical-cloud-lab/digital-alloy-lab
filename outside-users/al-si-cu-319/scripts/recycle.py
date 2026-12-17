@@ -6,8 +6,9 @@ oversize, the shot above 250 um, the metal left in the crucible or poured unatom
 chips from boring cups can all be charged again. Each pass carries surface oxide back into the melt, so an
 oxygen cap limits how often material can go round. This script models that loop.
 
-    python recycle.py    # reads ../data/summary.json and the particle table; writes ../data/recycle_*.csv
-                         # and ../data/recycle_summary.json
+    python recycle.py    # reads ../data/summary.json and the particle table; writes ../data/recycle_*.csv,
+                         # ../data/oxygen_per_pass.csv, ../data/recycle_summary.json and the marked tables in
+                         # ../README.md and ../recycling.md
 
 Every number is labeled, as in analysis.py: measurement, calculation (from measurements), literature, or
 estimate. Run analysis.py first.
@@ -22,8 +23,10 @@ The model, per run of CHARGE_G of metal:
   share of that oxide which stays dispersed in the melt and reaches the powder (the rest floats or sticks to
   the crucible and stays behind when the melt drains from the bottom). Powder of size class c then holds
   O_c = O_film(c) + O_flight + O_melt.
-- The campaign charges revert first (up to the route's limit), tops up with fresh bar, and stops re-using a
-  stream when the 15-63 um powder it would make goes over the O cap.
+- The campaign charges revert first (up to the route's limit), tops up with fresh bar, and when a charge would put
+  its 15-63 um powder over the O cap, halves the revert share (diluting with bar) until it fits.
+- It also writes the markdown tables between <!-- BEGIN name --> / <!-- END name --> markers in ../README.md and
+  ../recycling.md, so the docs always show this script's numbers.
 """
 from __future__ import annotations
 
