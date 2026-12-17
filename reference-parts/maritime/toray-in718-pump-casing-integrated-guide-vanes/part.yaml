@@ -1,11 +1,11 @@
 slug: toray-in718-pump-casing-integrated-guide-vanes
 part: Toray Precision Inconel 718 pump casing with integral guide vanes (LPBF)
 catalog_id: toray-in718-pump-casing-integrated-guide-vanes
-generated_utc: '2026-12-17T23:01:23Z'
+generated_utc: '2026-12-17T23:11:01Z'
 fidelity:
-  grade: B
-  reason: S1 states the envelope (about 150 mm diameter x 50 mm), alloy and process; the inside (nine vanes, a cover
-    eye, an outlet) is drawn as a plausible diffuser casing, so the envelope is stated and the details are not.
+  grade: D
+  reason: 'only the envelope is stated (S1: about 150 mm diameter x 50 mm, IN718, LPBF); the vanes, eye and outlet
+    are a plausible diffuser casing, so grade D under the aerospace rules (a stated envelope and a plausible shape).'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (Inconel 718)
@@ -133,5 +133,5 @@ files:
   stl: toray-in718-pump-casing-integrated-guide-vanes.stl
   render: render.png
 notes: S2 says it replaces a multi-part casing and guide-vane assembly.
-section_suggestion: the whole casing at 0.25x fits D40; a full-size 11 mm slice through three vanes (about 70 x
-  50 mm, T3 limit 47 mm) at 0.9x fits T3
+section_suggestion: the whole casing at 0.25x fits D40; a full-size 11 mm sector slice through three vanes (about
+  70 x 50 mm; T3's depth limit is 47 mm) at 0.9x fits T3

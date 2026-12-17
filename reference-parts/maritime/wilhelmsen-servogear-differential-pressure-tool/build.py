@@ -1,5 +1,5 @@
 """Servogear tool for differential pressure on the propulsion system (Wilhelmsen's printed spare; LPBF AlSi alloy, 28 x 50 x 52 mm).
-Grade B: the slide states the overall size; the ports and passages are drawn plausibly. Issue 574.
+Grade D (stated envelope, plausible shape): the slide states the overall size; the ports and passages are drawn plausibly. Issue 574.
 Run with the CadQuery env: python build.py"""
 import sys
 from pathlib import Path
@@ -44,8 +44,8 @@ part = Part(
     catalog_id="wilhelmsen-servogear-differential-pressure-tool",
     material="AlSi10Mg",
     process="LPBF",
-    grade="B",
-    grade_reason="S1 states the size (28 x 50 x 52 mm), alloy family (AlSi) and process; the ports and passages are drawn plausibly since the slide's photo was not scaled.",
+    grade="D",
+    grade_reason="only the envelope is stated (S1: 28 x 50 x 52 mm, AlSi, LPBF); the block form, ports and passages are plausible (the slide's photo was not scaled), so grade D under the aerospace rules (a stated envelope and a plausible shape).",
     plausible=["a filleted block with four 1/4 in ports, connecting passages and two mounting holes", "port positions and the axis assignment of 28, 50 and 52 mm",
                "AlSi10Mg as the alloy (S1: an AlSi alloy)"],
     pins_down=["28 x 50 x 52 mm, LPBF, AlSi aluminum alloy, tool for differential pressure on a Servogear propulsion system (S1)"],

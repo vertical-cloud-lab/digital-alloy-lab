@@ -2,7 +2,7 @@
 
 A tool used to measure or apply a differential pressure on the controllable-pitch propulsion system (Servogear), printed as an on-demand spare (S1).
 
-Catalog row `wilhelmsen-servogear-differential-pressure-tool` in [`../catalog.md`](../catalog.md). Process LPBF, material AlSi10Mg. **Fidelity B**: S1 states the size (28 x 50 x 52 mm), alloy family (AlSi) and process; the ports and passages are drawn plausibly since the slide's photo was not scaled.
+Catalog row `wilhelmsen-servogear-differential-pressure-tool` in [`../catalog.md`](../catalog.md). Process LPBF, material AlSi10Mg. **Fidelity D**: only the envelope is stated (S1: 28 x 50 x 52 mm, AlSi, LPBF); the block form, ports and passages are plausible (the slide's photo was not scaled), so grade D under the aerospace rules (a stated envelope and a plausible shape).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `wilhelmsen-servogear-differential-pressure-tool.step` and `wilhelmsen-servogear-differential-pressure-tool.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -52,11 +52,11 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.496 (up axis x, height 28.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.3 (up axis y, height 50.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole tool (28 x 50 x 52 mm) lies flat on T3 as 28 x 50 x 11 only if cut; print it standing at 0.28x on D40 or a full-size half 28 x 50 x 26... too tall: use a 11 mm slice
+- Full-size section that fits: a full-size 11 mm slice through the ports (28 x 50 mm) fits T3; the whole tool at 0.29x fits D40
 
 ## Printing it on FT-1
 
-The tool is 52 mm tall in the printed orientation, too tall for D40 (15 mm) and T3 (11 mm). Print a full-size 11 mm slice through the ports on T3 (28 x 50 mm fits), or the whole tool at 0.2x.
+The tool is 52 mm tall in the printed orientation, too tall for D40 (15 mm) and T3 (11 mm). Print a full-size 11 mm slice through the ports on T3 (28 x 50 mm fits), or the whole tool at 0.29x on D40 (limited by the 52 mm height against 15 mm).
 
 ## Notes
 

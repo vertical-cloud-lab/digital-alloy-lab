@@ -1,11 +1,12 @@
 slug: wilhelmsen-servogear-differential-pressure-tool
 part: Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
 catalog_id: wilhelmsen-servogear-differential-pressure-tool
-generated_utc: '2026-12-17T23:01:26Z'
+generated_utc: '2026-12-17T23:10:56Z'
 fidelity:
-  grade: B
-  reason: S1 states the size (28 x 50 x 52 mm), alloy family (AlSi) and process; the ports and passages are drawn
-    plausibly since the slide's photo was not scaled.
+  grade: D
+  reason: 'only the envelope is stated (S1: 28 x 50 x 52 mm, AlSi, LPBF); the block form, ports and passages are
+    plausible (the slide''s photo was not scaled), so grade D under the aerospace rules (a stated envelope and a
+    plausible shape).'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -110,5 +111,5 @@ files:
   stl: wilhelmsen-servogear-differential-pressure-tool.stl
   render: render.png
 notes: The assignment of 28, 50 and 52 to axes is assumed.
-section_suggestion: 'the whole tool (28 x 50 x 52 mm) lies flat on T3 as 28 x 50 x 11 only if cut; print it standing
-  at 0.28x on D40 or a full-size half 28 x 50 x 26... too tall: use a 11 mm slice'
+section_suggestion: a full-size 11 mm slice through the ports (28 x 50 mm) fits T3; the whole tool at 0.29x fits
+  D40

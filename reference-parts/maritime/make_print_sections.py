@@ -62,6 +62,30 @@ SECTIONS = {
          "neck wall around the 40 mm motive bore and the cap of the 8 mm spherical chamber wall, from the stainless "
          "eductor that replaced a cast bronze one"),
     ],
+    "valland-var-energi-pvt-compact-dbb-valve": [
+        ("hub-bosses-slab", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=-1, z1=46), 1.0,
+         "an 11 mm slab through the hub and two bosses at full size: the drilled channels between the block and bleed "
+         "ports of a super duplex body that replaced a multi-part assembly offshore"),
+    ],
+    "tkms-submarine-hydraulic-block": [
+        ("gallery-slab", "box", dict(x0=-54, x1=54, y0=-40, y1=7, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm slab through the horizontal gallery at full size: port bosses cut through their bores and the branch "
+         "tubes to the gallery, the free-form hydraulic routing that LPBF makes possible"),
+    ],
+    "hii-nns-316l-am-pipefittings": [
+        ("cone-wall-slab", "box", dict(x0=10.2, x1=57.2, y0=-5.5, y1=5.5, z0=25, z1=133), 1.0,
+         "one wall of the NPS 4 x 3 reducer through its axis at full size: both straight bands and the S-shaped cone, "
+         "the wall-thickness transition HII had to qualify for its 316L fittings"),
+    ],
+    "lpd22-elemx-sound-powered-phone-cap": [
+        ("whole-part-0.93x", "whole", {}, 0.93,
+         "the whole cap at 0.93x: a real part printed aboard USS San Diego (11-lobe scalloped rim, recessed face, "
+         "central boss), small enough to print whole"),
+    ],
+    "lpd22-elemx-low-pressure-air-test-fitting": [
+        ("whole-part-0.75x", "whole", {}, 0.75,
+         "the whole fitting at 0.75x, laid on its side: nose, groove, collar and hex of a part printed aboard USS San Diego"),
+    ],
 }
 
 

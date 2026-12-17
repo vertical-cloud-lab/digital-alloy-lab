@@ -2,7 +2,7 @@
 
 Seat for the spring of a diesel engine valve or governor spring; a spare printed in titanium on demand (S1).
 
-Catalog row `wilhelmsen-kawasaki-diesel-engine-spring-base` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V. **Fidelity B**: S1 states the size (65 x 35 mm), the alloy (Ti64) and the process; the round shape with a spring pocket, a tapered body and a base flange is a typical form of the part class, not read from a drawing.
+Catalog row `wilhelmsen-kawasaki-diesel-engine-spring-base` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V. **Fidelity D**: only the envelope is stated (S1: 65 x 35 mm, Ti64, LPBF); the round form with a spring pocket, a tapered body and a base flange is a typical part of its class, not read from a photo or drawing, so grade D under the aerospace rules (a stated envelope and a plausible shape).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `wilhelmsen-kawasaki-diesel-engine-spring-base.step` and `wilhelmsen-kawasaki-diesel-engine-spring-base.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -51,7 +51,7 @@ A 65 mm base flange (8 mm), a lofted body to a 35 mm height, a 46 mm spring pock
   - D40 (39.8 mm, 15 mm tall): largest scale 0.429 (up axis z, height 35.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.32 (up axis z, height 35.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole part at 0.6x fits D40 (39 mm wide, 21 mm tall; 15 mm limit needs a 0.43x or a 15 mm slice); a full-size 11 mm base slice (65 mm wide) fits T3
+- Full-size section that fits: the whole part at 0.42x fits D40; a full-size 11 mm slice of the base flange and waist (65 mm wide) fits T3
 
 ## Printing it on FT-1
 

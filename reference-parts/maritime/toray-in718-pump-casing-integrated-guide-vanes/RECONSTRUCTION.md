@@ -2,7 +2,7 @@
 
 Casing of a small centrifugal pump whose diffuser guide vanes are printed in the casing instead of being a separate multi-part assembly (S1, S2).
 
-Catalog row `toray-in718-pump-casing-integrated-guide-vanes` in [`../catalog.md`](../catalog.md). Process LPBF (Inconel 718), material IN718. **Fidelity B**: S1 states the envelope (about 150 mm diameter x 50 mm), alloy and process; the inside (nine vanes, a cover eye, an outlet) is drawn as a plausible diffuser casing, so the envelope is stated and the details are not.
+Catalog row `toray-in718-pump-casing-integrated-guide-vanes` in [`../catalog.md`](../catalog.md). Process LPBF (Inconel 718), material IN718. **Fidelity D**: only the envelope is stated (S1: about 150 mm diameter x 50 mm, IN718, LPBF); the vanes, eye and outlet are a plausible diffuser casing, so grade D under the aerospace rules (a stated envelope and a plausible shape).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `toray-in718-pump-casing-integrated-guide-vanes.step` and `toray-in718-pump-casing-integrated-guide-vanes.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -58,7 +58,7 @@ A 150 x 50 mm drum (4 mm wall) with a vane ring of nine leaning plates, a shaft 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.239 (up axis z, height 50.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.139 (up axis z, height 50.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole casing at 0.25x fits D40; a full-size 11 mm slice through three vanes (about 70 x 50 mm, T3 limit 47 mm) at 0.9x fits T3
+- Full-size section that fits: the whole casing at 0.25x fits D40; a full-size 11 mm sector slice through three vanes (about 70 x 50 mm; T3's depth limit is 47 mm) at 0.9x fits T3
 
 ## Printing it on FT-1
 

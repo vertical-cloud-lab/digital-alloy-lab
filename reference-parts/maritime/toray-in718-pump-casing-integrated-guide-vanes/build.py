@@ -1,4 +1,4 @@
-"""Toray Precision Inconel 718 LPBF pump casing with guide vanes printed in one piece (about 150 mm diameter by 50 mm). Grade B:
+"""Toray Precision Inconel 718 LPBF pump casing with guide vanes printed in one piece (about 150 mm diameter by 50 mm). Grade D (stated envelope, plausible shape):
 the envelope is stated (S1); the inside (a ring of diffuser vanes, an eye, a volute outlet) is drawn plausibly. Issue 574.
 Run with the CadQuery env: python build.py"""
 import math
@@ -55,9 +55,8 @@ part = Part(
     catalog_id="toray-in718-pump-casing-integrated-guide-vanes",
     material="IN718",
     process="LPBF (Inconel 718)",
-    grade="B",
-    grade_reason="S1 states the envelope (about 150 mm diameter x 50 mm), alloy and process; the inside (nine vanes, a cover eye, an outlet) is drawn "
-                 "as a plausible diffuser casing, so the envelope is stated and the details are not.",
+    grade="D",
+    grade_reason='only the envelope is stated (S1: about 150 mm diameter x 50 mm, IN718, LPBF); the vanes, eye and outlet are a plausible diffuser casing, so grade D under the aerospace rules (a stated envelope and a plausible shape).',
     plausible=["nine straight guide vanes leaning 22 deg from radial", "4 mm casing wall", "44 mm cover eye, 18 mm shaft hole, one 22 mm outlet",
                "the impeller is not part of this casing and is not drawn"],
     pins_down=["about 150 mm diameter by 50 mm; Inconel 718 by LPBF; the guide vanes are printed in one piece with the casing; surface Ra 3.2 to 1.1 um (S1)"],

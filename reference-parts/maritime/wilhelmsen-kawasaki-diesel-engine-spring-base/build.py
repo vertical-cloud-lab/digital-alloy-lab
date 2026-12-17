@@ -1,4 +1,4 @@
-"""Spring base for diesel engines (Kawasaki Heavy Industries, Wilhelmsen printed spare; LPBF Ti-6Al-4V, 65 x 35 mm). Grade B:
+"""Spring base for diesel engines (Kawasaki Heavy Industries, Wilhelmsen printed spare; LPBF Ti-6Al-4V, 65 x 35 mm). Grade D (stated envelope, plausible shape):
 S1 states the size and material; the round form with a spring seat is drawn as a typical valve-spring base. Issue 574.
 Run with the CadQuery env: python build.py"""
 import sys
@@ -38,9 +38,8 @@ part = Part(
     catalog_id="wilhelmsen-kawasaki-diesel-engine-spring-base",
     material="Ti-6Al-4V",
     process="LPBF",
-    grade="B",
-    grade_reason="S1 states the size (65 x 35 mm), the alloy (Ti64) and the process; the round shape with a spring pocket, a tapered body and a "
-                 "base flange is a typical form of the part class, not read from a drawing.",
+    grade="D",
+    grade_reason='only the envelope is stated (S1: 65 x 35 mm, Ti64, LPBF); the round form with a spring pocket, a tapered body and a base flange is a typical part of its class, not read from a photo or drawing, so grade D under the aerospace rules (a stated envelope and a plausible shape).',
     plausible=["65 mm as the diameter and 35 mm as the height", "a base flange, tapered body, 46 mm spring pocket and 18 mm center hole"],
     pins_down=["65 x 35 mm, LPBF, Ti64, spring base for Kawasaki diesel engines (S1)"],
     still_guessed=["shape (round seat assumed)", "pocket and hole sizes"],
