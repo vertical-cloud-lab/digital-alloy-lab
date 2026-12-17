@@ -38,14 +38,14 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
 3. **M1d, the used Zaber X-LSM150A from Israel (eBay 257294464067): a remorse return costs about a quarter of the
    price.** 30-day returns, buyer pays. A return to Israel costs about $90-125 by USPS (Priority Mail International,
    price group 4, 4-7 lb) or $150-300 by courier, plus insurance. The import fee (about $120) doesn't come back without
-   a customs drawback claim (19 U.S.C. 1313(c)), which isn't worth filing at this size. No Zaber warranty passes to a
-   second-hand buyer. eBay's Money Back Guarantee still makes the seller pay the return if it isn't as described. Test
+   a customs drawback claim (19 U.S.C. 1313(c)), which isn't worth filing at this size. Zaber's warranty runs "12 months
+   from the date of shipment" to its own buyer, so a used stage has none. eBay's Money Back Guarantee still makes the seller pay the return if it isn't as described. Test
    it the day it lands.
 4. **L3 + L5b, the scan head and the RTC4 card (eBay), tested as a pair.** 30-day returns, buyer pays; the head's window
    closes Jan 17-21. The pair test needs C1, L6 and L7 (all in by Dec 28) and **SCANLAB's RTC4 software** (driver,
    RTC4DLL, a correction file), which a used card may not include. Get the package before Dec 29, or the card can't be
-   tested in its window. SCANLAB takes repairs only from "direct customers with a SCANLAB customer ID", so a failed
-   used head goes back to the seller, not to SCANLAB.
+   tested in its window. SCANLAB "only accepts deliveries from its direct customers with a SCANLAB customer ID" (others
+   must ask first), so a failed used head goes back to the seller, not to SCANLAB.
 5. **SendCutSend's CNC pieces (MK-09c, MK-09g): report problems "within 10 days of receiving your shipment".** They
    land Dec 22-23, so the deadline falls on Jan 1-2. Josh's bench session with them on Wed Dec 23 is the check: report
    anything that day.
@@ -106,7 +106,7 @@ terms. Return shipping is our estimate ([how](#return-shipping-estimates)).
 | **Xometry** CNC: MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 (Q45-2968-7519, about $1,500) and the T3 block MK-24-S (F1e, $256.99) | [Xometry](https://www.xometry.com/service-agreement/), economy ("Least Expensive"), may be made overseas | "Customers may submit a Return Merchandise Authorization (RMA) request for up to 180 days after a part's delivery" ([return policy](https://community.xometry.com/kb/articles/653-xometrys-return-policy)); "YOU MAY NOT CANCEL AN ORDER ONCE IT HAS BEEN PLACED" | custom: no returns; RMA for non-conforming parts within 180 days of delivery | Xometry: "repair or replacement is at Xometry's expense" | Xometry's (not stated) | n/a | "six (6) months from the date of shipment": repair, replace or refund | measure each against its drawing | Mon Jan 4 - Tue Jan 5 (Chris) | medium: a remake from overseas lands after FT-1; 117 EB is the fallback |
 | **SendCutSend** CNC MK-09c, MK-09g ($627.36, card) and laser-cut pieces ($239) | [SendCutSend](https://sendcutsend.com/terms-of-service/) | "if there are problems with your parts, please contact us within 10 days of receiving your shipment." ([terms](https://sendcutsend.com/terms-of-service/)); "If you're not happy with your parts, we'll give you a refund or remake on the spot." ([CNC](https://sendcutsend.com/services/cnc-machining/)) | 10 days from receipt (its [refund policy](https://sendcutsend.com/refund-policy/) says 30); CNC in hand Dec 22-23: **report by Jan 1-2** | "Do not ship your parts back ... unless requested" | usually $0 ("recycle unusable parts") | none stated | remake or refund, case by case | measure against the drawing | Wed Dec 23 (Josh's bench session with MK-09c/g); laser-cut pieces Jan 4-5 | medium (10 days, over the break) |
 | **OSH Cut** laser-cut plates ($674) | [OSH Cut](https://www.oshcut.com/terms-of-service), Spanish Fork UT (will-call) | "notify us in writing of any defects within thirty (30) business days. Failure to do so constitutes acceptance." | 30 business days from receipt; will-call Dec 28, closes about Feb 9 | not stated; drive it back | $0 (about 15 miles) | none stated | "repair, replacement, credit, or refund" | measure against the drawing | the day they're picked up (Audrey) | low |
-| **L8b** chamber window, Edmund #29-606 or #17-561 ($595-905), + cover slide | [Edmund Optics](https://www.edmundoptics.com/return-policy/) | "return a stock product within 30 days of purchase"; "Shipping and handling charges will not be refunded." | 30 days from purchase (placed Fri Dec 18: Jan 17); "accept or reject ... within thirty (30) days after receipt" | buyer (not stated) | $15-25, insured | none stated inside 30 days; "minimum 25%" for 31-120 days | "only products found to be defective are accepted for repair or replacement for a period of one (1) year from invoice date" | [T-L8b](#t-l8b-window) | the day it lands (Audrey) | low |
+| **L8b** chamber window, Edmund #29-606 or #17-561 ($595-905), + cover slide | [Edmund Optics](https://www.edmundoptics.com/return-policy/) | "return a stock product within 30 days of purchase"; "Shipping and handling charges will not be refunded." | 30 days from purchase (placed Fri Dec 18: Jan 17); "accept or reject ... within thirty (30) days after receipt" | buyer (not stated) | $15-25, insured | "A minimum 25% restocking fee" for returns between 31 and 120 days; its FAQ: "Our minimum restocking fee is 25%." | "only products found to be defective are accepted for repair or replacement for a period of one (1) year from invoice date" | [T-L8b](#t-l8b-window) | the day it lands (Audrey) | low |
 | **L9** beam dump, EKSMA 990-0820 ($376, out of stock) | [EKSMA Optics](https://www.eksmaoptics.com/pages/18/terms-conditions), Vilnius | "Standard Products may be returned within 30 (thirty) calendar days from receipt, subject to the Seller's prior written authorisation (RMA)."; damage "no later than ten (10) business days from delivery" | 30 days from receipt; ship date unknown | buyer, "unless the return results from defect" | to Lithuania: $60-150 | "up to twenty percent (20%)" | 12 months from delivery | inspect; flow test on the chiller | the day it lands | medium (no date; import fees are the buyer's) |
 
 Not ordered now, so not in the table: the JLCPCB scan-controller board (issue 551) isn't on the order list yet (its
@@ -316,6 +316,9 @@ same day, with photos: SendCutSend within 10 days, OSH Cut within 30 business da
 The people and days are [`break-plan.md`](break-plan.md)'s. BYU holidays: Dec 24-25 and Dec 31 - Jan 1. Dec 28-30 are
 working days if 350 EB takes in packages; the last column is the plan if it doesn't (everything that lands after Dec 23
 is then in hand Mon Jan 4).
+
+Jacob is in person Fri Dec 18, Mon Dec 21 and Tue Dec 22 (11:30-2) (PR 548, not yet in this branch's break plan),
+so he can take the first checks on those days too.
 
 | day | who | tests | if 350 EB is closed Dec 24 - Jan 1 |
 |---|---|---|---|
