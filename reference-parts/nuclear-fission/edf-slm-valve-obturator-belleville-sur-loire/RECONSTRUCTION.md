@@ -2,7 +2,7 @@
 
 Closure element of an auxiliary-circuit valve, printed to replace a rusted original at Belleville-sur-Loire [S1]
 
-Catalog row `edf-slm-valve-obturator-belleville-sur-loire` in [`../catalog.md`](../catalog.md). Process LPBF (SLM), material stainless steel (grade not stated; 316L density used). **Fidelity D**: EDF states only that a rusted valve obturator on an auxiliary circuit at Belleville-sur-Loire was replaced by an SLM-printed part (S1); no size, photo or drawing is published. The model is a generic 60 mm globe-valve plug.
+Catalog row `edf-slm-valve-obturator-belleville-sur-loire` in [`../catalog.md`](../catalog.md). Process LPBF (SLM), material not stated (stainless steel assumed; 316L density used). **Fidelity D**: EDF states only that a rusted valve obturator on an auxiliary circuit at Belleville-sur-Loire was replaced by an SLM-printed part (S1); no size, photo or drawing is published. The model is a generic 60 mm globe-valve plug.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`edf-slm-valve-obturator-belleville-sur-loire.step`](edf-slm-valve-obturator-belleville-sur-loire.step), [`edf-slm-valve-obturator-belleville-sur-loire.stl`](edf-slm-valve-obturator-belleville-sur-loire.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -48,7 +48,7 @@ EDF's interview (S1) reports the replacement but gives no geometry; EDF R&D says
 
 ## Model and FT-1
 
-- Bounding box 60.0 × 60.0 × 37.0 mm, volume 63.3 cm³ (503.2 g in stainless steel (grade not stated; 316L density used) by handbook density; 169.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 60.0 × 60.0 × 37.0 mm, volume 63.3 cm³ (503.2 g in not stated (stainless steel assumed; 316L density used) by handbook density; 169.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.405x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.297 (up axis z, height 37.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.405 (up axis z, height 37.0 mm)

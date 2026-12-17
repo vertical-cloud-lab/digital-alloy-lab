@@ -23,7 +23,7 @@ d = {
 }
 v = lambda k: float(d[k].value)
 
-MAT = 'stainless steel (grade not stated; 316L density used)'
+MAT = 'not stated (stainless steel assumed; 316L density used)'
 refpart.DENSITY.setdefault(MAT, 7.95)
 # EDF publishes no size, photo or drawing (S1): a generic globe-valve plug (obturator) with a conical seat face and a
 # threaded, pinned stem connection

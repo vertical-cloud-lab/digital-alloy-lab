@@ -2,7 +2,7 @@ slug: westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3
 part: StrongHold AM fully 3D-printed BWR bottom filter (bottom nozzle with debris filter), Westinghouse, Olkiluoto
   2 and Oskarshamn 3
 catalog_id: westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3
-generated_utc: '2026-12-17T22:15:34Z'
+generated_utc: '2026-12-17T23:09:09Z'
 fidelity:
   grade: D
   reason: No dimension of the filter is public. The cell count is from one end-on photo with no scale object (S1),
@@ -12,7 +12,7 @@ fidelity:
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: AM, process not stated (S1, S3); Westinghouse prints on an EOS M 290 LPBF machine (S3)
-material: stainless steel (grade not stated; 316L density used)
+material: not stated (stainless steel assumed; 316L density used)
 sources:
   S1:
     title: Westinghouse Creates and Installs Industry's First 3D-Printed Fuel Debris Filter for Nuclear Power Plants

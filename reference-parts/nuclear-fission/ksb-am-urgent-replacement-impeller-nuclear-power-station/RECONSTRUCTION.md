@@ -2,7 +2,7 @@
 
 Replacement impeller for a pump at a nuclear power station, made within 48 hours from KSB's digital warehouse [S1]
 
-Catalog row `ksb-am-urgent-replacement-impeller-nuclear-power-station` in [`../catalog.md`](../catalog.md). Process metal AM, process not stated (LPBF assumed), material stainless steel (grade not stated; 316L density used). **Fidelity D**: KSB publishes no size, type, blade count or photo for this impeller (S1 says only that it was made within 48 hours for a nuclear power station from a stored model). The model is a typical closed single-suction impeller of a power-plant auxiliary pump, sized so that it would print overnight (S3, which may be a different case).
+Catalog row `ksb-am-urgent-replacement-impeller-nuclear-power-station` in [`../catalog.md`](../catalog.md). Process metal AM, process not stated (LPBF assumed), material not stated (stainless steel assumed; 316L density used). **Fidelity D**: KSB publishes no size, type, blade count or photo for this impeller (S1 says only that it was made within 48 hours for a nuclear power station from a stored model). The model is a typical closed single-suction impeller of a power-plant auxiliary pump, sized so that it would print overnight (S3, which may be a different case).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ksb-am-urgent-replacement-impeller-nuclear-power-station.step`](ksb-am-urgent-replacement-impeller-nuclear-power-station.step), [`ksb-am-urgent-replacement-impeller-nuclear-power-station.stl`](ksb-am-urgent-replacement-impeller-nuclear-power-station.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -56,7 +56,7 @@ No geometry is published (S1). The part is drawn as a typical closed single-suct
 
 ## Model and FT-1
 
-- Bounding box 159.9 × 159.9 × 51.0 mm, volume 183.9 cm³ (1462.1 g in stainless steel (grade not stated; 316L density used) by handbook density; 491.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 159.9 × 159.9 × 51.0 mm, volume 183.9 cm³ (1462.1 g in not stated (stainless steel assumed; 316L density used) by handbook density; 491.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.224x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.216 (up axis z, height 51.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.224 (up axis z, height 51.0 mm)

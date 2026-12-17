@@ -44,7 +44,7 @@ d.update({
     'keyway_d': Dim(3.3, 'est.: DIN 6885 hub keyway depth for an 8 mm key', '+-0.5', note='keyway depth'),
 })
 v = lambda k: float(d[k].value)
-refpart.DENSITY.setdefault('stainless steel (alloy not public; 316L density used)', 7.95)
+refpart.DENSITY.setdefault('not stated (316 stainless steel assumed, the KP-FHR structural alloy; 316L density used)', 7.95)
 
 # ---- geometry ----
 from nf_shapes import radial_impeller  # noqa: E402
@@ -58,7 +58,7 @@ part = Part(
     slug='ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype', sources=S, dims=d,
     name='Closed salt pump impeller for Kairos Power\'s scaled prototype loop (printed at ORNL)',
     catalog_id='ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype',
-    material='stainless steel (alloy not public; 316L density used)',
+    material='not stated (316 stainless steel assumed, the KP-FHR structural alloy; 316L density used)',
     process='metal AM (process not named; LPBF est.)',
     grade='D',
     grade_reason='No size, alloy or vane count is public; the one photo (S1, credit Kairos Power) has no scale object and could not be retrieved from the runner (the ORNL page returned a bot check). The model is a typical closed single-suction impeller at the research row\'s estimated 200 mm diameter.',

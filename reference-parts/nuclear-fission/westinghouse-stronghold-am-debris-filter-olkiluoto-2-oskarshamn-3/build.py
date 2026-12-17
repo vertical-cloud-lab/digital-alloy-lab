@@ -43,7 +43,7 @@ d = {
     'shell_t': Dim(3.0, 'est.: typical cast bottom-piece wall', '+-1.5', note='transition and nose wall thickness'),
 }
 v = lambda k: float(d[k].value)
-refpart.DENSITY.setdefault('stainless steel (grade not stated; 316L density used)', 7.95)
+refpart.DENSITY.setdefault('not stated (stainless steel assumed; 316L density used)', 7.95)
 
 # ---- geometry: flow upward (+z); filter block z = 0 .. 3 x layer_h, transition and nose below z = 0 ----
 n, p, t, W, rim, h = int(v('n_cells')), v('cell_pitch'), v('wall_thickness'), v('filter_width'), v('rim'), v('layer_h')
@@ -83,7 +83,7 @@ part = Part(
     slug='westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3', sources=S, dims=d,
     name='StrongHold AM fully 3D-printed BWR bottom filter (bottom nozzle with debris filter), Westinghouse, Olkiluoto 2 and Oskarshamn 3',
     catalog_id='westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3',
-    material='stainless steel (grade not stated; 316L density used)',
+    material='not stated (stainless steel assumed; 316L density used)',
     process='AM, process not stated (S1, S3); Westinghouse prints on an EOS M 290 LPBF machine (S3)',
     grade='D',
     grade_reason='No dimension of the filter is public. The cell count is from one end-on photo with no scale object (S1), the width is set to fit inside a typical BWR channel (S4), and only the 5 mm 100% capture threshold is stated (S3). The internal tortuous path and the nozzle body below the filter are not shown anywhere and are drawn as plausible.',

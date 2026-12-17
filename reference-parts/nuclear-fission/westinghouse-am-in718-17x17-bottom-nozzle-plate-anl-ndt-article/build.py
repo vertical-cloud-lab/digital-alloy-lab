@@ -68,9 +68,9 @@ part = Part(
     name='Additively manufactured Alloy 718 fuel-assembly nozzle plate (8 x 8 x 2/3 in), used as an NDE demonstration article',
     catalog_id='westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article',
     material='Alloy 718',
-    process='AM, process not stated (LPBF likely)',
+    process='AM (process not stated; LPBF likely)',
     grade='C',
-    grade_reason=f'The plate size (8 x 8 x 2/3 in) is stated on S1 slide 19. The hole layout is counted from the slide\'s whole-plate photo: 31 rows on a half-pitch grid, alternating 31 and 16 holes, with 24 ringed guide-thimble features at the standard 17x17 positions, so it is drawn on the 17x17 rod pitch (S2). Hole and feature diameters are scaled from the photo against that pitch. The model has {N_HOLES} flow holes.',
+    grade_reason=f'The plate size (8 x 8 x 2/3 in) is stated on S1 slide 19. The hole layout is counted from the slide\'s whole-plate photo: 31 rows on a half-pitch grid, alternating 31 and 16 holes, with 24 ringed guide-thimble features at the standard 17x17 positions, so it is drawn on the 17x17 rod pitch (S2). Hole and feature diameters are scaled from the photo against that pitch. The model has {N_HOLES} flow holes; blob analysis of the photo finds about 646 hole-like spots, within 2 %.',
     plausible=['the printed lattice ring around each guide-thimble bore drawn as a 1 mm deep annular recess (lattice cells not modeled)',
                'the 1.5 mm hole at the center (instrument) position'],
     pins_down=['8 x 8 in plate, 2/3 in (17 mm) thick, Alloy 718, printed by Westinghouse (S1)',
@@ -88,7 +88,7 @@ part = Part(
     role='Perforated fuel-assembly nozzle plate (17x17 PWR layout) that would seat the guide thimbles and pass coolant through its flow holes; here a printed article used to show that pulsed thermal tomography can image an AM nuclear part (S1)',
     method='S1 slide 19 gives the size and a photo of the whole plate. Blob analysis of that photo finds 31 hole rows on a half-pitch grid (30 row spacings over the 15 pitches between the outer rows), alternating rows of 31 holes (between rod rows) and 16 holes (on rod rows, between the rods): the plate has a hole at every half-pitch node except under the rods. Around each of the 24 guide-thimble features (a dark bore in a textured ring, at the standard 17x17 positions in `nf_common.GT_17x17`) the four nearest half-pitch holes are missing; around the center position all eight are missing and a small hole sits at the center. The pattern is drawn on the 17x17 rod pitch (S2) and centered on the stated 8 in plate.',
     section_suggestion='a full-size 25 x 25 mm patch (2 x 2 pitches) around one guide-thimble feature on D40, 15 of the 17 mm thick; or an 8 x 3-pitch strip on T3 at 11 mm',
-    print_note='The 203 mm plate fits FT-1 only at about 0.17x, where the 1.7 mm ligaments between holes would be 0.3 mm, near FT-1\'s limit (the thinnest web, about 1 mm between a lattice ring and its diagonal holes, would be below it). Print a full-size patch instead: 2 x 2 pitches around one guide-thimble feature on the D40 plate (15 mm of the 17 mm thickness), or a 101 x 38 mm strip on T3 at 11 mm thick. The 4.6 mm through-holes are self-supporting with the plate flat on the bed; they show whether FT-1 can hold the 1.7 mm ligaments of a debris-filtering plate.',
+    print_note='The 203 mm plate fits FT-1 only at about 0.23x on T3 (47 mm square, 4 mm thick), where the 1.7 mm ligaments between holes would be 0.4 mm and the thinnest web, about 1 mm between a lattice ring and its diagonal holes, 0.23 mm: both near FT-1\'s limit. Print a full-size patch instead: 2 x 2 pitches around one guide-thimble feature on the D40 plate (15 mm of the 17 mm thickness), or a 101 x 38 mm strip on T3 at 11 mm thick. The 4.6 mm through-holes are self-supporting with the plate flat on the bed; they show whether FT-1 can hold the 1.7 mm ligaments of a debris-filtering plate.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

@@ -2,7 +2,7 @@
 
 Bottom nozzle (bottom piece) of a BWR fuel assembly: takes the coolant from the fuel support into the bundle and, with its printed cell filter, stops debris that could fret the fuel rod cladding (S1, S3).
 
-Catalog row `westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3` in [`../catalog.md`](../catalog.md). Process AM, process not stated (S1, S3); Westinghouse prints on an EOS M 290 LPBF machine (S3), material stainless steel (grade not stated; 316L density used). **Fidelity D**: No dimension of the filter is public. The cell count is from one end-on photo with no scale object (S1), the width is set to fit inside a typical BWR channel (S4), and only the 5 mm 100% capture threshold is stated (S3). The internal tortuous path and the nozzle body below the filter are not shown anywhere and are drawn as plausible.
+Catalog row `westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3` in [`../catalog.md`](../catalog.md). Process AM, process not stated (S1, S3); Westinghouse prints on an EOS M 290 LPBF machine (S3), material not stated (stainless steel assumed; 316L density used). **Fidelity D**: No dimension of the filter is public. The cell count is from one end-on photo with no scale object (S1), the width is set to fit inside a typical BWR channel (S4), and only the 5 mm 100% capture threshold is stated (S3). The internal tortuous path and the nozzle body below the filter are not shown anywhere and are drawn as plausible.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3.step`](westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3.step), [`westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3.stl`](westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -62,7 +62,7 @@ The photo released with S1 (not committed) shows the inlet face end-on: a square
 
 ## Model and FT-1
 
-- Bounding box 120.0 × 120.0 × 125.0 mm, volume 184.4 cm³ (1465.8 g in stainless steel (grade not stated; 316L density used) by handbook density; 492.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 120.0 × 120.0 × 125.0 mm, volume 184.4 cm³ (1465.8 g in not stated (stainless steel assumed; 316L density used) by handbook density; 492.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.125x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0917 (up axis x, height 120.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.125 (up axis x, height 120.0 mm)

@@ -1,7 +1,7 @@
 slug: ksb-am-urgent-replacement-impeller-nuclear-power-station
 part: Urgently needed replacement pump impeller printed from a digital-warehouse model
 catalog_id: ksb-am-urgent-replacement-impeller-nuclear-power-station
-generated_utc: '2026-12-17T22:17:48Z'
+generated_utc: '2026-12-17T23:09:21Z'
 fidelity:
   grade: D
   reason: KSB publishes no size, type, blade count or photo for this impeller (S1 says only that it was made within
@@ -10,7 +10,7 @@ fidelity:
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: metal AM, process not stated (LPBF assumed)
-material: stainless steel (grade not stated; 316L density used)
+material: not stated (stainless steel assumed; 316L density used)
 sources:
   S1:
     title: 'Looking into a 3D printer (Stream of Stories: additive manufacturing)'

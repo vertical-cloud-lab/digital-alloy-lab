@@ -2,7 +2,7 @@
 
 Bracket that stiffens a small-bore pipe connection against vibration fatigue at Leibstadt (KKL) [S1]
 
-Catalog row `kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt` in [`../catalog.md`](../catalog.md). Process LPBF, material stainless steel (grade not stated; 316L density used). **Fidelity D**: Nothing about the shape or size is readable: the article that shows the bracket (S1) refused direct fetches, and its content is known only from a search summary (topology-optimized with nTopology, verified by stress and modal analysis, printed by LPBF). The model is a generic strut bracket for a 1 in line in a 150 mm envelope.
+Catalog row `kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt` in [`../catalog.md`](../catalog.md). Process LPBF, material not stated (stainless steel assumed; 316L density used). **Fidelity D**: Nothing about the shape or size is readable: the article that shows the bracket (S1) refused direct fetches, and its content is known only from a search summary (topology-optimized with nTopology, verified by stress and modal analysis, printed by LPBF). The model is a generic strut bracket for a 1 in line in a 150 mm envelope.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.step`](kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.step), [`kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.stl`](kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -59,7 +59,7 @@ The only source is a search summary of an AM Chronicle article (S1): a KKL small
 
 ## Model and FT-1
 
-- Bounding box 100.0 × 77.4 × 144.7 mm, volume 130.2 cm³ (1035.0 g in stainless steel (grade not stated; 316L density used) by handbook density; 347.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 100.0 × 77.4 × 144.7 mm, volume 130.2 cm³ (1035.0 g in not stated (stainless steel assumed; 316L density used) by handbook density; 347.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.194x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.142 (up axis y, height 77.4 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.194 (up axis y, height 77.4 mm)

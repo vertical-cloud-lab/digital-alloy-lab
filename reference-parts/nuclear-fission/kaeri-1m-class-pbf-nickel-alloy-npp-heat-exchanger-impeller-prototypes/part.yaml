@@ -1,13 +1,14 @@
 slug: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes
 part: Nickel-alloy compact heat-exchanger block (one of five prototypes from KAERI's 1 m-class dual-laser PBF printer)
 catalog_id: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes
-generated_utc: '2026-12-17T22:59:49Z'
+generated_utc: '2026-12-17T23:05:13Z'
 fidelity:
   grade: D
-  reason: Only the heat-exchanger block of this row is reconstructed (the impeller photo has no scale). Its size,
-    hole size and pitch and slot width are scaled from KAERI's photo against the cm ruler in it (S3 photo 2-1),
-    but the photo shows the block already wire-cut in steps, and how the channel groups run through the block is
-    not readable, so the internal layout is a plausible two-fluid cross-flow core.
+  reason: Only the heat-exchanger block of this row is reconstructed (the impeller photo has no scale). The hole
+    size and pitch and the slot width are scaled from the cm ruler lying on the block in KAERI's photo (S3 photo
+    2-1); the block size only roughly (it runs out of the frame). The photo shows the block already wire-cut in
+    steps, and how the channel groups run through it is not readable, so the internal layout is a plausible two-fluid
+    cross-flow core.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (dual-laser, 1 m x 0.5 m build area)
@@ -52,25 +53,26 @@ dimensions:
     uncertainty: +-0
     note: printer build area, short side (record only)
   block:
-    value: 64.0
+    value: 100.0
     unit: mm
-    source: 'S3 photo 2-1, scaled from the cm ruler lying along the block''s right side: the side spans about 0
-      to 6 cm of the ruler (7.1 px/mm along the ruler, 452 px edge in a 1000 px wide copy); the research row read
-      about 100 mm from the same photo'
-    uncertainty: +-15
+    source: 'S3 photo 2-1 scaled from the cm ruler (research row, about 100 mm); checked here: the block edge under
+      the ruler runs from the 0 mark past the 6 cm mark and on out of the frame, so it is at least 60 mm, and the
+      four or five stepped slabs across the block are each about 15-20 mm wide'
+    uncertainty: +-30
     note: heat-exchanger block side (drawn as a cube)
   hole_d:
     value: 1.5
     unit: mm
-    source: 'S3 photo 2-1, holes about 22 px against 168 px per cm on the ruler next to them (research row: 1.8
-      mm)'
+    source: 'S3 photo 2-1: holes about 40 px across where the ruler''s mm ticks are 28.6 px apart, on the face the
+      ruler lies on (research row: 1.8 mm)'
     uncertainty: +-0.5
     note: round channel diameter
   pitch:
     value: 3.5
     unit: mm
-    source: 'S3 photo 2-1, hole spacing about 0.35 cm on the ruler next to the hole grid (research row: 3.8 mm)'
-    uncertainty: +-0.5
+    source: 'S3 photo 2-1: hole rows 101 px apart along the ruler, whose mm ticks are 28.6 px apart, on the face
+      the ruler lies on (research row: 3.8 mm)'
+    uncertainty: +-0.4
     note: round channel and slot pitch
   slot_h:
     value: 1.0
@@ -85,9 +87,10 @@ dimensions:
     uncertainty: +-1
     note: holes or slots per group
   groups_across:
-    value: 3
+    value: 5
     unit: count
-    source: 'est.: three hole groups across the block (the photo shows several groups on each cut face)'
+    source: 'est.: five groups across the block (the photo shows several groups on each cut face and four or five
+      stepped slabs)'
     uncertainty: +-1
     note: channel groups across the block in each layer
   group_spacing:
@@ -105,12 +108,18 @@ dimensions:
   layer_pitch:
     value: 13.5
     unit: mm
-    source: 'est.: four alternating bands (round channels, slots, round channels, slots) up the 64 mm block'
+    source: 'est.: alternating bands (round channels, slots) up the block'
     uncertainty: +-3
     note: band spacing
+  n_bands:
+    value: 6
+    unit: count
+    source: 'est.: six alternating bands fill the 100 mm block with about 10 mm left at the top and bottom'
+    uncertainty: +-2
+    note: bands up the block
 plausible_features:
 - 'two-fluid cross-flow layout: bands of round channels along x alternating with bands of stacked slots along y'
-- three groups of 4 x 4 round channels and three groups of four 12 mm slots per band; four bands
+- five groups of 4 x 4 round channels and five groups of four 12 mm slots per band; six bands
 - the block drawn intact (the photo shows it sectioned in stair steps for display)
 pins_down:
 - near-cubic printed block on a thick build plate, cut in steps to show the inside (S3 photo 2-1)
@@ -118,50 +127,50 @@ pins_down:
   (about 1 mm), on alternating faces (S3 photo 2-1)'
 - nickel alloy, printed on KAERI's 1 m-class dual-laser PBF printer (S3)
 still_guessed:
-- 'block size: the ruler gives about 64 mm (+-15) and the research row read about 100 mm; perspective makes either
-  possible'
+- 'block size +-30 %: the edge under the ruler is at least 60 mm and runs out of the frame'
 - channel routing, group counts, slot width across the flow, headers (none modeled)
 - alloy grade; the impeller shown in S3 photo 2-2 (open, about 7 full and 7 splitter blades, no scale) is not modeled
 model:
   bbox_mm:
-  - 64.0
-  - 64.0
-  - 64.0
-  volume_mm3: 232854.7
+  - 100.0
+  - 100.0
+  - 100.0
+  volume_mm3: 885588.5
   valid_solid: true
-  mass_g_in_original_material: 1965.3
-  mass_g_in_AlSi10Mg: 621.7
-  stl_triangles: 25068
+  mass_g_in_original_material: 7474.4
+  mass_g_in_AlSi10Mg: 2364.5
+  stl_triangles: 62652
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1719
+      scale: 0.11
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 64.0
-      - 64.0
-      height_mm: 64.0
+      - 100.0
+      - 100.0
+      height_mm: 100.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2344
+      scale: 0.15
       up_axis: x
-      footprint_dia_mm: 90.51
-      height_mm: 64.0
+      footprint_dia_mm: 141.42
+      height_mm: 100.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2298
-      up_axis: x
-      footprint_dia_mm: 90.51
-      height_mm: 64.0
+      scale: 0.1471
+      up_axis: y
+      footprint_dia_mm: 141.42
+      height_mm: 100.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.2344
+  best_scale: 0.15
   fine_features:
-  - 'smallest channel/hole 0.234 mm at 0.234 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.234x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.3 mm at 0.15 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.15 mm at 0.15 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.15x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes.step
   stl: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes.stl

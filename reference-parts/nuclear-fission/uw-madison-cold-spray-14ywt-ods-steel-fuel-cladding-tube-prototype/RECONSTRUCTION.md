@@ -53,4 +53,4 @@ A plain tube: the stated 1.2 mm wall, with the length and outside diameter read 
 
 ## Printing it on FT-1
 
-The 208 mm tube fits FT-1 whole only at about 0.5x on T3, where the 1.2 mm wall would be 0.6 mm. Full size, a 100 mm length lying on the T3 plate is just 11 mm tall (the plate's limit), or a ring stands on D40. Printing it tests a thin-walled cladding geometry in LPBF, not the cold-spray route; FT-1 has no ODS powder, so use 316L.
+The 208 mm tube fits FT-1 whole only at about 0.55x on T3, where the 1.2 mm wall would be 0.65 mm. Full size, a 100 mm length lying on the T3 plate is just 11 mm tall (the plate's limit), or a ring stands on D40. Printing it tests a thin-walled cladding geometry in LPBF, not the cold-spray route; FT-1 has no ODS powder, so use 316L.

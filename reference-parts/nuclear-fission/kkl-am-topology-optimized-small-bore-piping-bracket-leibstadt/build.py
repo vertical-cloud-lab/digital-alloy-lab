@@ -21,7 +21,7 @@ d = {
 }
 v = lambda k: float(d[k].value)
 
-MAT = 'stainless steel (grade not stated; 316L density used)'
+MAT = 'not stated (stainless steel assumed; 316L density used)'
 refpart.DENSITY.setdefault(MAT, 7.95)
 # the article's figures were not readable (S1); everything below is a generic topology-optimized small-bore bracket
 d.update({

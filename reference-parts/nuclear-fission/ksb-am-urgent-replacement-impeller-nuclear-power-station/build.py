@@ -25,7 +25,7 @@ d = {
 }
 v = lambda k: float(d[k].value)
 
-MAT = 'stainless steel (grade not stated; 316L density used)'
+MAT = 'not stated (stainless steel assumed; 316L density used)'
 refpart.DENSITY.setdefault(MAT, 7.95)
 # KSB publishes no geometry for this impeller (S1); every dimension below is a typical value for a small closed
 # single-suction impeller of a power-plant auxiliary pump, sized so it would print overnight on an LPBF machine (S3)

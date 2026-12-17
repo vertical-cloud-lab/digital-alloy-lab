@@ -49,7 +49,7 @@ part = Part(
     role='Fuel rod cladding tube for Generation IV reactors: holds the fuel and fission products at higher temperature and radiation damage than LWR cladding sees (S1)',
     method='A plain tube: the stated 1.2 mm wall, with the length and outside diameter read off S1 Fig. 1 against the ruler under the tube. The ruler\'s upper and lower scales are 2.54:1 apart (137 and 54 px per major division in a 4x copy), so one is inches and the other centimeters with mm labels; the tube spans 8.2 in (208 mm) and is about 11 mm across.',
     section_suggestion='a full-size 15 mm long ring of the tube standing on D40, or a 100 mm length lying on T3 (11 mm tall)',
-    print_note='The 208 mm tube fits FT-1 whole only at about 0.5x on T3, where the 1.2 mm wall would be 0.6 mm. Full size, a 100 mm length lying on the T3 plate is just 11 mm tall (the plate\'s limit), or a ring stands on D40. Printing it tests a thin-walled cladding geometry in LPBF, not the cold-spray route; FT-1 has no ODS powder, so use 316L.',
+    print_note='The 208 mm tube fits FT-1 whole only at about 0.55x on T3, where the 1.2 mm wall would be 0.65 mm. Full size, a 100 mm length lying on the T3 plate is just 11 mm tall (the plate\'s limit), or a ring stands on D40. Printing it tests a thin-walled cladding geometry in LPBF, not the cold-spray route; FT-1 has no ODS powder, so use 316L.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

@@ -24,17 +24,18 @@ S = [
 d = {
     'printer_long': Dim(1000, 'S3 (stated)', '+-0', note='printer build area, long side (record only)'),
     'printer_short': Dim(500, 'S3 (stated)', '+-0', note='printer build area, short side (record only)'),
-    'block': Dim(64.0, 'S3 photo 2-1, scaled from the cm ruler lying along the block\'s right side: the side spans about 0 to 6 cm of the ruler (7.1 px/mm along the ruler, 452 px edge in a 1000 px wide copy); the research row read about 100 mm from the same photo', '+-15', note='heat-exchanger block side (drawn as a cube)'),
-    'hole_d': Dim(1.5, 'S3 photo 2-1, holes about 22 px against 168 px per cm on the ruler next to them (research row: 1.8 mm)', '+-0.5', note='round channel diameter'),
-    'pitch': Dim(3.5, 'S3 photo 2-1, hole spacing about 0.35 cm on the ruler next to the hole grid (research row: 3.8 mm)', '+-0.5', note='round channel and slot pitch'),
+    'block': Dim(100.0, 'S3 photo 2-1 scaled from the cm ruler (research row, about 100 mm); checked here: the block edge under the ruler runs from the 0 mark past the 6 cm mark and on out of the frame, so it is at least 60 mm, and the four or five stepped slabs across the block are each about 15-20 mm wide', '+-30', note='heat-exchanger block side (drawn as a cube)'),
+    'hole_d': Dim(1.5, 'S3 photo 2-1: holes about 40 px across where the ruler\'s mm ticks are 28.6 px apart, on the face the ruler lies on (research row: 1.8 mm)', '+-0.5', note='round channel diameter'),
+    'pitch': Dim(3.5, 'S3 photo 2-1: hole rows 101 px apart along the ruler, whose mm ticks are 28.6 px apart, on the face the ruler lies on (research row: 3.8 mm)', '+-0.4', note='round channel and slot pitch'),
     'slot_h': Dim(1.0, 'S3 photo 2-1 scaled from the cm ruler (research row)', '+-0.5', note='slot channel width (drawn as the slot height)'),
     'group_cols': Dim(4, 'S3 photo 2-1: hole grids about four holes wide; slots in groups of four', '+-1', unit='count', note='holes or slots per group'),
 }
 d.update({
-    'groups_across': Dim(3, 'est.: three hole groups across the block (the photo shows several groups on each cut face)', '+-1', unit='count', note='channel groups across the block in each layer'),
+    'groups_across': Dim(5, 'est.: five groups across the block (the photo shows several groups on each cut face and four or five stepped slabs)', '+-1', unit='count', note='channel groups across the block in each layer'),
     'group_spacing': Dim(18.0, 'est.: group centers 18 mm apart leave 6 mm ribs between 12 mm wide groups', '+-4', note='group center spacing'),
     'slot_w': Dim(12.0, 'est.: slot groups as wide as a hole group', '+-4', note='slot width across the flow'),
-    'layer_pitch': Dim(13.5, 'est.: four alternating bands (round channels, slots, round channels, slots) up the 64 mm block', '+-3', note='band spacing'),
+    'layer_pitch': Dim(13.5, 'est.: alternating bands (round channels, slots) up the block', '+-3', note='band spacing'),
+    'n_bands': Dim(6, 'est.: six alternating bands fill the 100 mm block with about 10 mm left at the top and bottom', '+-2', unit='count', note='bands up the block'),
 })
 v = lambda k: float(d[k].value)
 MAT = 'nickel alloy (grade not stated; Alloy 625 density used)'
@@ -44,7 +45,8 @@ refpart.DENSITY.setdefault(MAT, 8.44)
 B, p, n = v('block'), v('pitch'), int(v('group_cols'))
 ng, gs = int(v('groups_across')), v('group_spacing')
 lp = v('layer_pitch')
-centers_z = [B / 2 + (i - 1.5) * lp for i in range(4)]          # four bands, A B A B from the bottom
+nb = int(v('n_bands'))
+centers_z = [B / 2 + (i - (nb - 1) / 2) * lp for i in range(nb)]  # alternating bands, A B A B ... from the bottom
 offs = [(k - (n - 1) / 2) * p for k in range(n)]                 # four rows/columns per group
 gcs = [(g - (ng - 1) / 2) * gs for g in range(ng)]              # group centers across the block
 block = cq.Workplane("XY").box(B, B, B, centered=(True, True, False))
@@ -64,14 +66,14 @@ part = Part(
     material=MAT,
     process='LPBF (dual-laser, 1 m x 0.5 m build area)',
     grade='D',
-    grade_reason='Only the heat-exchanger block of this row is reconstructed (the impeller photo has no scale). Its size, hole size and pitch and slot width are scaled from KAERI\'s photo against the cm ruler in it (S3 photo 2-1), but the photo shows the block already wire-cut in steps, and how the channel groups run through the block is not readable, so the internal layout is a plausible two-fluid cross-flow core.',
+    grade_reason='Only the heat-exchanger block of this row is reconstructed (the impeller photo has no scale). The hole size and pitch and the slot width are scaled from the cm ruler lying on the block in KAERI\'s photo (S3 photo 2-1); the block size only roughly (it runs out of the frame). The photo shows the block already wire-cut in steps, and how the channel groups run through it is not readable, so the internal layout is a plausible two-fluid cross-flow core.',
     plausible=['two-fluid cross-flow layout: bands of round channels along x alternating with bands of stacked slots along y',
-               'three groups of 4 x 4 round channels and three groups of four 12 mm slots per band; four bands',
+               'five groups of 4 x 4 round channels and five groups of four 12 mm slots per band; six bands',
                'the block drawn intact (the photo shows it sectioned in stair steps for display)'],
     pins_down=['near-cubic printed block on a thick build plate, cut in steps to show the inside (S3 photo 2-1)',
                'two kinds of passage: grids of small round channels (about 1.5 mm at 3.5 mm pitch) and groups of four thin slots (about 1 mm), on alternating faces (S3 photo 2-1)',
                'nickel alloy, printed on KAERI\'s 1 m-class dual-laser PBF printer (S3)'],
-    still_guessed=['block size: the ruler gives about 64 mm (+-15) and the research row read about 100 mm; perspective makes either possible',
+    still_guessed=['block size +-30 %: the edge under the ruler is at least 60 mm and runs out of the frame',
                    'channel routing, group counts, slot width across the flow, headers (none modeled)',
                    'alloy grade; the impeller shown in S3 photo 2-2 (open, about 7 full and 7 splitter blades, no scale) is not modeled'],
     min_wall=2.0,
@@ -80,9 +82,9 @@ part = Part(
     section_at=0.0,
     view=(1, -1, 0.8),
     role='Prototype of a compact two-fluid heat exchanger core for a nuclear power plant, printed to show the 1 m-class PBF printer and the reverse-engineering of discontinued plant parts (S2, S3)',
-    method='KAERI\'s photo 2-1 (S3) shows the printed block on its build plate, cut in stair steps, with a cm ruler alongside. The ruler gives the block side (about 64 mm, near-cubic), the round channels (about 1.5 mm on a 3.5 mm pitch) and the slots (about 1 mm); the cut faces show hole grids on faces of one orientation and groups of four parallel slots on the faces at right angles, which reads as a cross-flow core. The model is that core drawn intact: four bands up the block, alternately three 4 x 4 groups of round channels running along x and three groups of four stacked 12 x 1 mm slots running along y.',
+    method='KAERI\'s photo 2-1 (S3) shows the printed block on its build plate, cut in stair steps, with a cm ruler alongside. The ruler lies on the block, so the round channels (about 1.5 mm on a 3.5 mm pitch) and the slots (about 1 mm) scale well; the block itself (about 100 mm, near-cubic) runs out of the frame and scales only roughly. The cut faces show hole grids on faces of one orientation and groups of four parallel slots on the faces at right angles, which reads as a cross-flow core. The model is that core drawn intact: six bands up the block, alternately five 4 x 4 groups of round channels running along x and five groups of four stacked 12 x 1 mm slots running along y.',
     section_suggestion='a full-size 25 x 25 x 15 mm corner of the core with both channel kinds on D40',
-    print_note='The 64 mm block fits FT-1 whole only at about 0.23x (D40), where the 1.5 mm channels become 0.35 mm and would not clear of powder. A full-size 25 x 25 x 15 mm corner of the core on D40 keeps the real channels: 1.5 mm round channels on a 3.5 mm pitch and 1 mm slots. Print with the round channels horizontal (they are self-supporting at 1.5 mm) and check that the flat 1 mm slot roofs bridge.',
+    print_note='The 100 mm block fits FT-1 whole only at about 0.15x, where the 1.5 mm channels become about 0.2 mm and would not clear of powder. A full-size 25 x 25 x 15 mm corner of the core on D40 keeps the real channels: 1.5 mm round channels on a 3.5 mm pitch and 1 mm slots. Print with the round channels horizontal (they are self-supporting at 1.5 mm) and check that the flat 1 mm slot roofs bridge.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

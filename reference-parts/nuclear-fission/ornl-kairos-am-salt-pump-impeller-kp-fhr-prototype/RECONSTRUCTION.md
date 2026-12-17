@@ -2,7 +2,7 @@
 
 Closed impeller of the pump that circulates molten salt through the heat-source and heat-exchanger loop of Kairos Power's scaled prototype [S2]
 
-Catalog row `ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype` in [`../catalog.md`](../catalog.md). Process metal AM (process not named; LPBF est.), material stainless steel (alloy not public; 316L density used). **Fidelity D**: No size, alloy or vane count is public; the one photo (S1, credit Kairos Power) has no scale object and could not be retrieved from the runner (the ORNL page returned a bot check). The model is a typical closed single-suction impeller at the research row's estimated 200 mm diameter.
+Catalog row `ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype` in [`../catalog.md`](../catalog.md). Process metal AM (process not named; LPBF est.), material not stated (316 stainless steel assumed, the KP-FHR structural alloy; 316L density used). **Fidelity D**: No size, alloy or vane count is public; the one photo (S1, credit Kairos Power) has no scale object and could not be retrieved from the runner (the ORNL page returned a bot check). The model is a typical closed single-suction impeller at the research row's estimated 200 mm diameter.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.step`](ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.step), [`ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.stl`](ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -60,7 +60,7 @@ Built with the field's shared `radial_impeller()` (nf_shapes.py): back shroud an
 
 ## Model and FT-1
 
-- Bounding box 199.9 × 199.9 × 66.0 mm, volume 309.5 cm³ (2460.2 g in stainless steel (alloy not public; 316L density used) by handbook density; 826.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 199.9 × 199.9 × 66.0 mm, volume 309.5 cm³ (2460.2 g in not stated (316 stainless steel assumed, the KP-FHR structural alloy; 316L density used) by handbook density; 826.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.179x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.167 (up axis z, height 66.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.179 (up axis z, height 66.0 mm)

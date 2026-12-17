@@ -64,6 +64,12 @@ SECTIONS = {
          "a 15 mm length of the thinnest burst tube at full size: 9.525 mm OD with a 0.254 mm wall, below FT-1's "
          "0.4 mm near-limit line; the report's other walls (0.381, 0.508 mm) bracket the limit"),
     ],
+    "westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article": [
+        ("gt-strip-7.5x3.5-pitch", "box", dict(x0=-47.25, x1=47.25, y0=15.75, y1=59.85, z0=6.0, z1=17.0), 1.0,
+         "a full-size strip of the plate's top 11 mm (94.5 x 44.1 mm), cut between hole rows: three guide-thimble "
+         "features (5.4 mm bore in an 11.3 mm ringed recess) among the 4.6 mm flow holes on the half-pitch grid, "
+         "the hole pattern of the Alloy 718 plate in ANL's NDT study"),
+    ],
     "lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block": [
         ("seven-hole-slice-0.8x", "box", dict(x0=-34.0, x1=34.0, y0=-30.0, y1=30.0, z0=0.0, z1=13.75), 0.8,
          "a slice across the hex block at 0.8x (53 x 46 x 11 mm): the central heat-pipe hole and six heater holes "

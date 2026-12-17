@@ -3,7 +3,7 @@
 Issue 576. These are the reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
 ([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)).
 Each is a real nuclear part that has been in a reactor or a plant, is qualified for one, or went through
-qualification testing. Its geometry comes from stated dimensions or scaled figures (grade B or C), and the piece fits
+qualification or inspection testing. Its geometry comes from stated dimensions or scaled figures (grade B or C), and the piece fits
 an FT-1 bed.
 
 The pieces are cut out of the models by [`make_print_sections.py`](make_print_sections.py). Each part's `print/` folder
@@ -15,7 +15,7 @@ lets the powder out.
 **Materials.** This field suits FT-1 better than aerospace does. Almost every printed nuclear part so far is 316L or
 316H stainless steel, and FT-1's second powder is 316L, so most pieces below can be printed in their own alloy family.
 316H is 316 with carbon held at 0.04-0.10 % for creep strength; 316L powder stands in for it here. The exceptions are
-the bottom nozzle (Alloy 718) and the Krško impeller (stainless steel, grade not stated).
+the two bottom-nozzle pieces (Alloy 718) and the Krško impeller (stainless steel, grade not stated).
 
 **Beds** (from `refpart.py`, with a 2 mm margin at each edge): the T3 plate is 112 x 51 mm with 11 mm builds, and the
 D40 plate is 39.8 mm across with 15 mm builds. The FT-1 thresholds are our estimates from the 76 µm spot and common
@@ -34,6 +34,7 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 | 8 | [Westinghouse thimble-plugging device, printed rodlets](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md) | C | in Byron 1 from March 2020 to fall 2024 (three cycles); now in post-irradiation examination | [rodlet tip, 8.5 x 8.5 x 15 mm](westinghouse-am-thimble-plugging-device-byron-1/print/rodlet-tip-15mm.png) | D40 or T3 | the reduced tip and conical point of a printed 316L rodlet, built point-up |
 | 9 | [ORNL TCR LPBF 316L thin-wall burst tubes](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/RECONSTRUCTION.md) | B | 20 tubes burst-tested to 1,200 °C (2019) | [15 mm ring, 9.5 mm OD](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/print/ring-15mm.png) | D40 or D25 | a 0.254 mm wall standing 15 mm tall, near FT-1's limit; the report's 0.381 and 0.508 mm walls are the next prints |
 | 10 | [LANL/ORNL LPBF 316L seven-hole microreactor block](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/RECONSTRUCTION.md) | C | heated with a sodium heat pipe at INL's SPHERE (24 h, to 675 °C, 2022) | [cross-section slice at 0.8x, 53 x 46 x 11 mm](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/print/seven-hole-slice-0.8x.png) | T3 | seven holes with thin webs between them, a heat-pipe core feature that warped in larger printed sections |
+| 11 | [Westinghouse AM Alloy 718 17x17 bottom-nozzle plate (ANL NDT article)](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/RECONSTRUCTION.md) | C | printed by Westinghouse; imaged whole by ANL's pulsed thermal tomography (reported 2019) | [strip of the top 11 mm, 94.5 x 44.1 x 11 mm](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/print/gt-strip-7.5x3.5-pitch.png) | T3 | three guide-thimble features (5.4 mm bores in 11.3 mm ringed recesses) among 4.6 mm flow holes on the half-pitch grid |
 
 ## Why these
 
@@ -66,6 +67,11 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
    with a sodium heat pipe. The slice tests the thin webs between holes. LANL's larger printed sections (37 heat
    pipes, about 1.5 mm webs) warped out of tolerance, according to LANL report LA-UR-23-23350 as summarized in the
    [Edison advanced-reactors answer](edison/advanced-reactors/answer.md); we could not open the report itself.
+11. **Alloy 718 bottom-nozzle plate.** A Westinghouse-printed Alloy 718 plate whose hole pattern matches a 17x17
+   bottom nozzle, probably an early AM bottom-nozzle prototype (est.): flow holes on a half-pitch grid rather than
+   the AMBN's cells and mesh. Argonne imaged the whole plate with pulsed thermal tomography, an NDE method for
+   printed reactor parts (DOE AMM webinar, 2019). The hole layout is counted from Argonne's photo (grade C). The
+   strip pairs with piece 3 for anchor A in [`ANCHORS.md`](ANCHORS.md): two filter-plate styles at full size.
 
 ## Not printable yet, and why
 
