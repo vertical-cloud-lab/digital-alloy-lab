@@ -1,0 +1,607 @@
+{
+ "study": "920f77c410b8bbc9b783b300f767adf418c7d2b5",
+ "facts": [
+  {
+   "where": "intro",
+   "say": "one-day design study",
+   "src": "custom-ded/README.md",
+   "quote": "**Status: a one-day design study.**",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "intro",
+   "say": "Seven questions",
+   "src": null,
+   "quote": "the seven question cards (checked by check())",
+   "ok": true,
+   "note": "structural"
+  },
+  {
+   "where": "ready",
+   "say": "two ninety-four",
+   "src": "custom-ded/README.md",
+   "quote": "PR 294's pick prints its first sub-size tensile bars",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "ready",
+   "say": "six point seven working weeks",
+   "src": "custom-ded/README.md",
+   "quote": "about 6.7 working weeks after the order",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "ready",
+   "say": "seventy-five and a half thousand dollars",
+   "src": "custom-ded/README.md",
+   "quote": "It costs about $75,500 all-in",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "notready",
+   "say": "about twenty-one weeks out with one student",
+   "src": "custom-ded/README.md",
+   "quote": "about 21–22 weeks out with one student at 20 hours a week",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "notready",
+   "say": "fifteen with two",
+   "src": "custom-ded/README.md",
+   "quote": "or about 15 weeks with two",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "notready",
+   "say": "Thirty-four of its seventy-five",
+   "src": "custom-ded/README.md",
+   "quote": "34 of its 75 BOM lines are still estimates",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "notready",
+   "say": "fifty-two of its eighty-two",
+   "src": "custom-ded/README.md",
+   "quote": "52 of the 82 machine parts in its",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "notready",
+   "say": "one-kilowatt laser",
+   "src": "custom-ded/README.md",
+   "quote": "Its 1 kW laser needs a new 208 V 40 A two-pole circuit",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "notready",
+   "say": "two-oh-eight volt, forty amp",
+   "src": "custom-ded/README.md",
+   "quote": "a new 208 V 40 A two-pole circuit",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipA",
+   "say": "one-kilowatt fiber laser at ten eighty nanometers",
+   "src": "custom-ded/README.md",
+   "quote": "A 1 kW, 1,080 nm fiber laser",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipA",
+   "say": "four jets",
+   "src": "custom-ded/README.md",
+   "quote": "on a coaxial 4-jet powder head",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipA",
+   "say": "point three eight cubic meters",
+   "src": "custom-ded/README.md",
+   "quote": "0.38 m³ steel Class 1 enclosure that is also the argon chamber",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipA",
+   "say": "Class one",
+   "src": "custom-ded/README.md",
+   "quote": "Class 1 enclosure",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipA",
+   "say": "three-hundred by three-hundred millimeter",
+   "src": "custom-ded/README.md",
+   "quote": "over a 300 × 300 mm ball-screw table",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipA",
+   "say": "four hundred degrees",
+   "src": "custom-ded/README.md",
+   "quote": "| Substrate | 400 °C heater |",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipB",
+   "say": "two liters a minute",
+   "src": "custom-ded/README.md",
+   "quote": "A typical build takes 2.0 L/min, about 13 % of the atomizer's flow",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipB",
+   "say": "thirteen percent",
+   "src": "custom-ded/README.md",
+   "quote": "about 13 % of the atomizer's flow",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipB",
+   "say": "Two disc feeders",
+   "src": "custom-ded/README.md",
+   "quote": "Two disc feeders plus a lab-built feeder that weighs its hopper",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipB",
+   "say": "A third",
+   "src": "custom-ded/README.md",
+   "quote": "CuDED-1 is designed for three (the CAD draws two)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipB",
+   "say": "half-kilogram lots",
+   "src": "custom-ded/README.md",
+   "quote": "for the atomizer's 0.5 kg lots",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "a hundred liters a minute",
+   "src": "custom-ded/README.md",
+   "quote": "Flow purge at 100 L/min",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "twenty-five to forty minutes",
+   "src": "custom-ded/README.md",
+   "quote": "25–40 min to NAB's 100 ppm in practice",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "a hundred parts per million",
+   "src": "custom-ded/README.md",
+   "quote": "to NAB's 100 ppm in practice",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "twelve-millimeter standoff",
+   "src": "custom-ded/media/README.md",
+   "quote": "The head lowers to its 12 mm standoff",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "four powder jets",
+   "src": "custom-ded/media/README.md",
+   "quote": "Four powder jets converge at the focus, 2 mm below the surface",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "two millimeters below",
+   "src": "custom-ded/media/README.md",
+   "quote": "2 mm below the surface",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipC",
+   "say": "sixty by ten by forty",
+   "src": "custom-ded/media/README.md",
+   "quote": "60 x 10 x 40 mm wall",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "eighty-two machine parts",
+   "src": "custom-ded/README.md",
+   "quote": "82 machine parts plus a 19-part robot scene, with 0 clashes in 7 build states",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "no clashes in seven build states",
+   "src": "custom-ded/README.md",
+   "quote": "with 0 clashes in 7 build states",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "two point one meters tall",
+   "src": "custom-ded/README.md",
+   "quote": "1.3 × 0.9 m floor, 2.1 m tall",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "two-meter target",
+   "src": "custom-ded/README.md",
+   "quote": "is 2,142 mm tall (over the 2.0 m target)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "six hundred twenty-five kilograms",
+   "src": "custom-ded/README.md",
+   "quote": "weighs about 625 kg (estimate)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "nineteen-inch rack",
+   "src": "custom-ded/README.md",
+   "quote": "in a 24U, 19-inch rack beside the machine",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "one thousand nine hundred ninety-two millimeters",
+   "src": "custom-ded/README.md",
+   "quote": "the machine is 1,992 mm tall",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "also with no clashes",
+   "src": "custom-ded/README.md",
+   "quote": "It has 0 clashes and a 200 mm fiber bend",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cost",
+   "say": "seventy-five and a half thousand dollars",
+   "src": "custom-ded/README.md",
+   "quote": "on the same all-in basis as the LPBF's $75,500",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cost",
+   "say": "seventy-three and a half thousand expected",
+   "src": "custom-ded/README.md",
+   "quote": "about **$73,500 expected on the same all-in basis",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cost",
+   "say": "fifty-four and a half thousand",
+   "src": "custom-ded/README.md",
+   "quote": "The audited BOM alone is about **$25,000 low / $54,500 expected",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cost",
+   "say": "six to eight thousand dollars",
+   "src": "custom-ded/README.md",
+   "quote": "Together they come to about $6,000–8,000",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "one kilowatt of infrared covers walls",
+   "src": "custom-ded/README.md",
+   "quote": "So 1 kW covers naval-alloy walls, and CuNi pads on a 200–400 °C plate",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "point four to point seven kilowatts",
+   "src": "custom-ded/README.md",
+   "quote": "NAB walls need about 0.4–0.7 kW of IR",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "one point five kilowatts cold",
+   "src": "custom-ded/README.md",
+   "quote": "NAB pads need about 1.1 kW at 400 °C and 1.5 kW cold",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "one and a half kilowatts if the circuit allows",
+   "src": "custom-ded/README.md",
+   "quote": "take 1.5 kW if the circuit allows",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "two kilowatts of infrared",
+   "src": "custom-ded/README.md",
+   "quote": "Pure-Cu walls need about 2 kW of IR at room temperature",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "half a kilowatt of blue",
+   "src": "custom-ded/README.md",
+   "quote": "or about 0.5 kW of blue",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "safety",
+   "say": "seventy to a hundred eighteen meters",
+   "src": "custom-ded/README.md",
+   "quote": "stay above the eye limit for 70–118 m",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "safety",
+   "say": "Class one",
+   "src": "custom-ded/README.md",
+   "quote": "so the enclosure must be Class 1",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "safety",
+   "say": "eight hundred ten to nine hundred seventy watts",
+   "src": "custom-ded/README.md",
+   "quote": "can return 810–970 W toward the fiber",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "safety",
+   "say": "three to six degree head tilt",
+   "src": "custom-ded/README.md",
+   "quote": "the safety study asks for a 3–6° head tilt and a return photodiode",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "safety",
+   "say": "ninety-seven to ninety-nine point nine percent",
+   "src": "custom-ded/README.md",
+   "quote": "Nickel fume needs 97–99.9 % capture at the source",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "twin",
+   "say": "forty hours a week",
+   "src": "custom-ded/README.md",
+   "quote": "with the same 40 hours a week of people",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "twin",
+   "say": "five hundred forty",
+   "src": "custom-ded/README.md",
+   "quote": "**540 Cu-Ni-Al-Fe-Mn compositions a year against the LPBF's 33**",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "twin",
+   "say": "thirty-three",
+   "src": "custom-ded/README.md",
+   "quote": "against the LPBF's 33**",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "twin",
+   "say": "fifty-three dollars of consumables each against seven hundred sixty-nine",
+   "src": "custom-ded/README.md",
+   "quote": "**$53 against $769** in consumables",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "twin",
+   "say": "One atomizer run of about a kilogram",
+   "src": "custom-ded/README.md",
+   "quote": "one atomizer run (about 1 kg) feeds about 15 DED pads",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "twin",
+   "say": "about fifteen DED pads",
+   "src": "custom-ded/README.md",
+   "quote": "feeds about 15 DED pads (10–20)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "feeders",
+   "say": "five feeders",
+   "src": "custom-ded/README.md",
+   "quote": "The twin assumes the five feeders that reach the whole box",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "feeders",
+   "say": "designed for three",
+   "src": "custom-ded/README.md",
+   "quote": "CuDED-1 is designed for three (the CAD draws two)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "feeders",
+   "say": "three to five percent",
+   "src": "custom-ded/README.md",
+   "quote": "which reach 3–5 % of it",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "feeders",
+   "say": "Two more cost about six and a half thousand dollars",
+   "src": "custom-ded/README.md",
+   "quote": "Two more disc feeders cost about $6,500",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "pareto",
+   "say": "thirty-six thousand dollars and eleven and a half weeks",
+   "src": "custom-ded/README.md",
+   "quote": "about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "pareto",
+   "say": "forty and a half thousand",
+   "src": "custom-ded/README.md",
+   "quote": "about $40,500 ($17,500–88,500) | 15.6 weeks",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "pareto",
+   "say": "eight-hundred-watt infrared laser",
+   "src": "custom-ded/README.md",
+   "quote": "800 W air-cooled IR laser (price an estimate)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "pareto",
+   "say": "sixty-eight thousand and twenty-one point three weeks",
+   "src": "custom-ded/README.md",
+   "quote": "about $68,000 ($37,500–148,000) | 21.3 weeks",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "donow",
+   "say": "the six CAD reconstruction children",
+   "src": "custom-ded/README.md",
+   "quote": "do the back-reflection study and the six CAD reconstruction children",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "movers",
+   "say": "two hundred sixty-six",
+   "src": "custom-ded/README.md",
+   "quote": "the twin gives 266 compositions in the first year from the order",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "movers",
+   "say": "a hundred eighty-three",
+   "src": "custom-ded/README.md",
+   "quote": "against 183 with the LPBF first",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "movers",
+   "say": "slipping past fifteen weeks",
+   "src": "custom-ded/README.md",
+   "quote": "slipping past its 15-week top",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q3",
+   "say": "forty amp",
+   "src": "custom-ded/README.md",
+   "quote": "a new 208 V 40 A two-pole circuit",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q3",
+   "say": "one-kilowatt laser, or one and a half",
+   "src": "custom-ded/decisions.md",
+   "quote": "**Laser power: 1 kW or 1.5 kW**",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q4",
+   "say": "Three powder feeders as designed",
+   "src": "custom-ded/README.md",
+   "quote": "CuDED-1 is designed for three",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q4",
+   "say": "room for five",
+   "src": "custom-ded/decisions.md",
+   "quote": "Leave room for five",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "close",
+   "say": "four seventy-one",
+   "src": "custom-ded/pings/README.md",
+   "quote": "PR 471",
+   "ok": true,
+   "note": "found"
+  }
+ ],
+ "uncovered": {},
+ "failures": 0
+}
