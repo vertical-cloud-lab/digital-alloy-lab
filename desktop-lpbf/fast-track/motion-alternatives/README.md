@@ -85,7 +85,7 @@ fit checks for A and B come later today.
 | 2 | Thorlabs, Sterling's card | KMTS50E/M | $1,986.20 | not the PAA701 extension (in stock overseas, 3-4 weeks): put the KDC101 within the stage's 0.5 m cable |
 | 3 | Zaber | the requisition for both stages | | don't start it; don't add the X-VSR20A-E01 to step 1 or to a second Zaber card order |
 | 4 | Xometry, OSH Cut, SendCutSend | MK-07, MK-15a, MK-15b | as planned | MK-07 keeps both grooves: one O-ring for the Thorlabs bridge now, both for a Zaber piston later. MK-15a and MK-15b are the Zaber piston's bracket and riser |
-| 5 | Tameson, as in the lean plan | the recoater's M8 cordset (in M1e) | $19.82 | every option needs it. `shop/order-now.md` shows Digi-Key at 0 until Jan 18, which would land it about Jan 22 and set FT-1's date whichever stages are bought |
+| 5 | Tameson (lean plan), or a US distributor | the recoater's M8 cordset (in M1e: 4-pin, right-angle female, PUR) | $19.82 at Tameson | every option needs it, and both planned sources land it about when FT-1 starts (Jan 14). Tameson ships from Europe: the repo's order path (`video/every-step/ch1/order-path.csv`) has it in hand Jan 12-20. Digi-Key shows 0 until Jan 18 (`shop/order-now.md`), so about Jan 22. A US-stock cordset from another maker would take it off FT-1's critical path (not read here) |
 
 **Next week:**
 
