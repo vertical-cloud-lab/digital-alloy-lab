@@ -76,6 +76,7 @@ V = {
     "Kurt J. Lesker":         ("Jefferson Hills PA", (2, 5), (2, 3), "not read (fast_track.py: pump, KF parts, Pirani 2-7 days)"),
     "Lab PC":                 ("BYU", (0, 5), (0, 3), "a lab spare (0 days) or a new PC (estimate)"),
     "Chiller vendor":         ("US", (3, 10), (2, 4), "not read (estimate)"),
+    "Building-loop parts":    ("US", (0, 10), (1, 3), "cooling/parts-loop.csv, several vendors (#493: L10w replaces the chiller L10): in stock but the Burkert 6213 solenoid, 'Ships in 10d' (Tameson, 2026-12-16); the ASCO 8210G002 is the in-stock fallback"),
     "Wire-EDM shop":          ("local", (5, 15), (0, 1), "not quoted: the schedule's 1-3 weeks (day0/ §4, fast_track.py)"),
     "Doser line parts":       ("US", (1, 3), (2, 5), "M5, #354: a hobby lead-screw slide, two NEMA 11s and a driver, a load cell and NAU7802 from stock sellers; the printed tube and the milled post, cradle and hangers are made in-house (estimate)"),
 }
@@ -84,7 +85,7 @@ V = {
 VENDOR = {
     "L1": "eBay: laser (LTL)", "L3": "eBay: scan head", "L4": "eBay: f-theta lens", "L5b": "eBay: RTC4 card",
     "G5": "eBay: O2 analyzer", "MON5": "eBay: AE sensor", "L6": "TRC Electronics", "L7": "Digi-Key", "L8": "Edmund Optics",
-    "L8b": "Edmund Optics", "L9": "EKSMA Optics", "L10": "Chiller vendor", "L11": "Digi-Key", "C1": "Lab PC",
+    "L8b": "Edmund Optics", "L9": "EKSMA Optics", "L10": "Chiller vendor", "L10w": "Building-loop parts", "L11": "Digi-Key", "C1": "Lab PC",
     "C2": "Adafruit", "C3": "Digilent", "C4": "Digi-Key", "C5": "Digi-Key Marketplace", "C6": "Solutions Direct",
     "M1c": "Zaber", "M1d": "Zaber", "M2": "Zaber", "M1e": "Tameson", "M3": "SendCutSend", "M4": "McMaster",
     "E1": "Solutions Direct", "E2": "Ideal Vacuum", "E3": "McMaster", "E4": "80/20 Inc.", "E5": "Kurt J. Lesker",
@@ -130,6 +131,7 @@ for _k, _v in {   # the same values as ftlib.py's NEW_VENDORS (ftlib's own updat
 # why). Each is its own box, counted in the stage it upgrades once it is ordered, with no stage bar of its own.
 LATER = {"M5": ("FT-1 FIRST BARS", 2, "FT-1's planned upgrade (#354): ordered after FT-1T3's first bars and a bench day "
                                       "that proves the line tube (the first working day after the milestone)")}
+MANY_VENDORS = {"Building-loop parts"}   # #493: one parts.csv row bought from several vendors, each its own card order
 SHIPS_NOT_BEFORE = {"MON1": np.datetime64("2026-12-28")}   # Digi-Key SC1220: 'In-Stock 0, 90 expected 28-Dec-2026'
 
 # The stage each line is bought for (ft_progression.FIRST_STATE, with FT-1T3's lines split out of FT-1)
@@ -157,7 +159,7 @@ GATE = {
     "L5b": RTC_TASK, "C1": RTC_TASK, "F1": "McMaster stock and hardware",
     "S1": "safety parts and eyewear", "S2": "safety parts and eyewear", "S5": "safety parts and eyewear",
     "S6": "safety parts and eyewear", "L8b": "window, cover slides, beam dump (Edmund, Thorlabs)",
-    "L9": "S2 FULL POWER INTO THE DUMP", "L10": "S2 FULL POWER INTO THE DUMP", "E1": "enclosure arrives",
+    "L9": "S2 FULL POWER INTO THE DUMP", "L10": "S2 FULL POWER INTO THE DUMP", "L10w": "S2 FULL POWER INTO THE DUMP", "E1": "enclosure arrives",
     "G5": O2_TASK, "S4": O2_TASK, "G6": O2_TASK, "G8": O2_TASK, "G1": "argon cylinder and regulator",
     "G2": "argon cylinder and regulator", "P1": "FT-0 hand-spread layers and pads", "M1d": "stages arrive",
     "M2": "stages arrive", "G1b": "argon for 86 L/min", "G2b": "argon for 86 L/min", "G3b": "argon for 86 L/min",
@@ -261,20 +263,22 @@ def plan():
     for x in L:
         x["rel"] = x["stage"] == "FT-1V"             # ordered when FT-0's O2 log is in (scenario C)
         x["grp"] = 0
-        if not x["rel"] and tot[x["vendor"]] >= F.PO_LIMIT and not x["vendor"].startswith("eBay"):
+        if (not x["rel"] and tot[x["vendor"]] >= F.PO_LIMIT and not x["vendor"].startswith("eBay")
+                and x["vendor"] not in MANY_VENDORS):
             x["grp"] = STAGGER[x["stage"]]
     # a box: one vendor, one order (a staggered vendor's stage order is its own box)
     boxes = {}
     for x in L:
         boxes.setdefault((x["vendor"], x["rel"], x["grp"]), []).append(x)
     for (vk, rel, grp), xs in boxes.items():
-        po = sum(x["hi"] for x in xs) >= F.PO_LIMIT
+        po = sum(x["hi"] for x in xs) >= F.PO_LIMIT and vk not in MANY_VENDORS
         for x in xs:
             x["order_wd"] = 0 if po else grp         # an order still over the limit goes on a PO, requested on day 0
     for (vk, rel, grp), xs in boxes.items():
         owd = xs[0]["order_wd"]
         hi = sum(x["hi"] for x in xs)
-        ch = "eBay" if vk.startswith("eBay") else ("PO" if hi >= F.PO_LIMIT else ("internal" if vk == "Lab PC" else "PCard"))
+        ch = "eBay" if vk.startswith("eBay") else ("PCard" if vk in MANY_VENDORS else ("PO" if hi >= F.PO_LIMIT else
+                                                   ("internal" if vk == "Lab PC" else "PCard")))
         lead, trans = V[vk][1], V[vk][2]
         for x in xs:
             x["channel"] = ch

@@ -193,7 +193,7 @@ def main(plots=True):
     for cfg, opt in opt_of.items():
         lo, hi = costs[opt]["TOTAL"]
         mlo, mhi = costs[opt]["Monitoring"]
-        note = (f"parts.csv column {opt} (exact sums in out/costs.csv), used laser chain with its chiller, shop time at "
+        note = (f"parts.csv column {opt} (exact sums in out/costs.csv), used laser chain with its cooling, shop time at "
                 f"${RATE:.0f}/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high "
                 "end only")
         if cfg == "FT-1T3":
@@ -224,14 +224,16 @@ def main(plots=True):
         g = costs[opt]["Laser and optics (used)"]
         add(cfg, "cost_group_laser_and_optics", f"{r500(g[0])}-{r500(g[1])}", "USD", "from repo",
             f"{S_COST}:{opt},Laser and optics (used)",
-            "the group holds the laser (L1), scan head, lens, window, beam dump, chiller (L10) and fiber supports",
+            "the group holds the laser (L1), scan head, lens, window, beam dump, cooling (the building-water loop L10w; "
+            "the chiller L10 until 2026-12-16, #493) and fiber supports",
             "generated")
-    l1, l10 = parts["L1"], parts["L10"]
+    l1, l10 = parts["L1"], parts["L10w"]   # #493: the building-water loop replaced the chiller L10 on 2026-12-16
     for cfg in ("FT-0", "FT-1-d40", "FT-1T3", "FT-1V"):
         add(cfg, "cost_line_laser_L1", f"{usd500(float(l1['unit_low']))}-{usd500(float(l1['unit_high']))}", "USD",
             "from repo", "parts.csv:L1",
-            "the planned used 400 W single-mode laser's own line, to swap for another laser's price; its chiller is "
-            f"line L10, ${usd500(float(l10['unit_low'])):,}-{usd500(float(l10['unit_high'])):,}", "generated")
+            "the planned used 400 W single-mode laser's own line, to swap for another laser's price; its cooling is "
+            f"line L10w, the building-water loop, ${usd500(float(l10['unit_low'])):,}-{usd500(float(l10['unit_high'])):,}",
+            "generated")
 
     # ---- cost: FT-1 with the Ø40 bed only (a hand calculation: no file totals it) ------------------------------
     lo, hi = costs["FT1"]["TOTAL"]

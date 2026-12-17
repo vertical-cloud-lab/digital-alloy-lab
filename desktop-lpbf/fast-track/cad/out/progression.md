@@ -17,11 +17,11 @@ Spend by the state that first needs each parts.csv line:
 
 | State | Lines | Adds | Cumulative |
 |---|---|---:|---:|
-| S1 | L1, L2, L3, L4, L5, L5b, L6, L7, L10, L11, C1, C6, E4, S2, MON4, L12 | $9,674-14,418 | $9,674-14,418 |
-| S2 | L8b, L9, E1, S1, S5, S6, C2, C3, C4, MON6 | $4,964-5,718 | $14,637-20,136 |
-| FT-0 | H1, H2, H3, H4, G1, G2, G3, G4, G5, G6, G7, G8, G9, E6, M4, S3, S4, F1, F2a, P1, MON1, MON2, MON3, MON7, MON8, E8, G10, G10b, G10d, MON8b | $14,371-26,366 | $29,009-46,502 |
-| FT-1 | M1d, M2, M3, H5, C5, E7, F2b, MON5, M1e, G10c, H2b, H4b, G1b, G2b, G3b, F1t, F1e, F2d, MON1b | $13,861-21,238 | $42,870-67,740 |
-| FT-1V | E2, E3, E5, F2c, M1c, L8 | $16,300-20,090 | $59,170-87,830 |
+| S1 | L1, L2, L3, L4, L5, L5b, L6, L7, L11, C1, C6, E4, S2, MON4, L12 | $8,891-12,135 | $8,891-12,135 |
+| S2 | L8b, L9, E1, S1, S5, S6, C2, C3, C4, MON6, L10w | $8,464-11,218 | $17,355-23,353 |
+| FT-0 | H1, H2, H3, H4, G1, G2, G3, G4, G5, G6, G7, G8, G9, E6, M4, S3, S4, F1, F2a, P1, MON1, MON2, MON3, MON7, MON8, E8, G10, G10b, G10d, MON8b | $14,371-26,366 | $31,726-49,719 |
+| FT-1 | M1d, M2, M3, H5, C5, E7, F2b, MON5, M1e, G10c, H2b, H4b, G1b, G2b, G3b, F1t, F1e, F2d, MON1b | $13,861-21,238 | $45,587-70,957 |
+| FT-1V | E2, E3, E5, F2c, M1c, L8 | $16,300-20,090 | $61,887-91,048 |
 
 What changes at each step (from the CAD model; moved = the part's bounding box shifted):
 

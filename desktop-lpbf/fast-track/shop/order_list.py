@@ -278,7 +278,7 @@ def build_rows(parts, live):
             continue
         ft0 = r["FT0"].strip() not in ("", "0")
         ft1 = r["FT1"].strip() not in ("", "0")
-        if not (ft0 or ft1) and pid != "L10w":
+        if not (ft0 or ft1) and pid != "L10w" and pid not in DROPPED:   # #493: L10 is at 0, still listed as dropped
             continue
         if pid in DROPPED:
             rows.append(dict(id=pid, group="dropped", item=r["item"], why=DROPPED[pid], state=STATE_OF.get(pid, "S1")))
