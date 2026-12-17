@@ -1,0 +1,42 @@
+{
+  "submitted_utc": "2026-12-17T09:23:51Z",
+  "jobs": {},
+  "tasks": {},
+  "refused": {
+    "literature_high_recycling_in_atomization": {
+      "job": "job-futurehouse-paperqa3-high",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:45Z"
+    },
+    "literature_high_oxygen_per_remelt": {
+      "job": "job-futurehouse-paperqa3-high",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:46Z"
+    },
+    "literature_high_chip_recycling": {
+      "job": "job-futurehouse-paperqa3-high",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:48Z"
+    },
+    "literature_induction_melting_powder": {
+      "job": "job-futurehouse-paperqa3",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:49Z"
+    },
+    "literature_high_lpbf_al_oxygen_limits": {
+      "job": "job-futurehouse-paperqa3-high",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:49Z"
+    },
+    "precedent_reatomizing_offsize_ultrasonic": {
+      "job": "job-futurehouse-paperqa3-precedent",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:50Z"
+    },
+    "literature_high_ultrasonic_al_setup": {
+      "job": "job-futurehouse-paperqa3-high",
+      "error": "HTTPStatusError: Client error '402 Payment Required' for url 'https://api.platform.edisonscientific.com/v0.1/crows'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402",
+      "utc": "2026-12-17T09:23:51Z"
+    }
+  }
+}
