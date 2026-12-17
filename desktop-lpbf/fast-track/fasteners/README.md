@@ -20,7 +20,7 @@ The schedule then goes into v4's `procedure.yaml`, so the next cut of the video 
 | File | What it holds |
 |---|---|
 | [`schedule.py`](schedule.py) | The data and the checks: torque classes, joints, answers to the banners, BOM rows. Writes everything below. |
-| [`torques.csv`](torques.csv) | 74 torque classes: the value, its label (46 model, 14 source, 14 estimate), how it was set, the tool, and the source URL. |
+| [`torques.csv`](torques.csv) | 74 torque classes: the value, its label (36 model, 14 source, 24 estimate), how it was set, the tool, and the source URL. |
 | [`schedule.csv`](schedule.csv) | 129 joints: screw, washer, nut or thread, count on FT-1, class, torque, tool, drive, PR 473 lines, the holes they fill, v4's steps, new steps. |
 | [`holes.csv`](holes.csv) | PR 473's 183 empty holes in 49 groups, each with the joint that fills it. |
 | [`ch3-banners.csv`](ch3-banners.csv) | Each of chapter 3's 51 banners with its answer and status. |
@@ -41,13 +41,17 @@ Each joint gets a class. A class's torque comes from one of three places, and it
   - half the strip load of the internal thread over its engagement;
   - the bearing stress under the head or washer;
   - a cap the joint sets. The maple top's cap is 6 MPa, half its ~12 MPa perpendicular-to-grain limit (USDA FPL-GTR-282).
-    The other caps are a gasket, Macor, an M2 thread when the part is hot, and a T-slot's lips.
+    The other caps worked out from the parts are the window gaskets' squeeze, the substrate's M2 screws when hot, and
+    half of E-Z Lok's insert pull-out.
 
   µ is 0.12 for stainless and 0.14 for zinc-plated steel. The value set is the model's rounded down: 0.05 N·m steps
   below 1, 0.1 to 2, 0.5 to 10, then 1. As a cross-check, Fastenal's A2-70 table (K 0.16, 75 % of yield) sits
   10-15 % above the screw-limited values here.
 - **estimate**: a judgment, said as such. These are the set screws, plastic parts, the latch, the banjos (8 N·m, then a
-  leak check with water on), the rivet nuts, and the nylon lock nuts' "above running torque".
+  leak check with water on), the rivet nuts, and the nylon lock nuts' "above running torque". Ten more come from the
+  model but on a preload that is a judgment rather than a limit: a T-slot's lips (80/20 gives no pull-out load), the
+  Macor standoffs, the hot well block, threads of unknown depth in bought units, the cube's O-ring plates and a few
+  light joints (`EST_CAP` in `schedule.py`).
 
 Some examples (all model unless marked):
 
@@ -131,8 +135,9 @@ keyed to v4's IDs and would have to be mapped by hand.
   - The T-nuts are now named by where they sit (10 × 13129 and 42 × 13117; 13049 and 13025).
   - FT-1V's window flange said 6 × M4 flat heads; it is MK-02h's 8 × M5 × 25 (above).
   - Also fixed: the bracket screws' lengths, and the box screws' and banjos' counts.
-- **PROCEDURE.md's torque note** said every screw was "snug". `procedure_md.py` now says where the torques come from
-  whenever the steps carry a joint, and keeps the old note when they don't.
+- **PROCEDURE.md** said every screw was "snug". `procedure_md.py` now says where the torques come from whenever the
+  steps carry a joint, and keeps the old note when they don't. Each step's fasteners now end with the torque tool
+  (TD-4, say), which was only in `procedure.yaml`.
 - **Order (14 moves), where v4 drove a screw before the part it goes into:**
 
   | Steps | Now after | Why |
