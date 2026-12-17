@@ -64,7 +64,7 @@ CEZ states the 190 mm diameter, the austenitic stainless steel and "several kilo
 
 ## Model and FT-1
 
-- Bounding box 189.9 × 189.9 × 61.0 mm, volume 379.5 cm³ (None g in austenitic stainless steel (grade not stated; 316L density used) by handbook density; 1013.4 g in AlSi10Mg), valid solid: True.
+- Bounding box 189.9 × 189.9 × 61.0 mm, volume 379.5 cm³ (3017.3 g in austenitic stainless steel (grade not stated; 316L density used) by handbook density; 1013.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.18 (up axis z, height 61.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.188 (up axis z, height 61.0 mm)

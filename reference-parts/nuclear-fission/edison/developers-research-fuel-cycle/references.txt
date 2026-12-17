@@ -1,0 +1,53 @@
+1. (iii2024fabricationofa pages 1-9): Frederick List III, Ryan Dehoff, Keith Carver, Chase Joslin, Brian Jordan, Ryan Duncan, J. Matheson, and Timothy No. Fabrication of a liner assembly for the marvel microreactor. ArXiv, Apr 2024. URL: https://doi.org/10.2172/2397443, doi:10.2172/2397443. This article has 1 citations.
+
+2. (rooyen2024benchmarkstudymatrix pages 14-16): Isabella van Rooyen, James Fitzpatrick, Nathan Barrett, Craig Mason, Subhashish Meher, Daniel Yoon, Robert Montgomery, Chris Hutchinson, and Mohan Sai Kiran Kumar Yadav Nartu. Benchmark study matrix for microreactor geometries relevant to multiple developers. ArXiv, Sep 2024. URL: https://doi.org/10.2172/2481593, doi:10.2172/2481593. This article has 1 citations.
+
+3. (iii2026additivelymanufacturedcomponents pages 1-7): Additively Manufactured Components for Nuclear Power Applications
+
+4. (iii2024fabricationofa pages 9-16): Frederick List III, Ryan Dehoff, Keith Carver, Chase Joslin, Brian Jordan, Ryan Duncan, J. Matheson, and Timothy No. Fabrication of a liner assembly for the marvel microreactor. ArXiv, Apr 2024. URL: https://doi.org/10.2172/2397443, doi:10.2172/2397443. This article has 1 citations.
+
+5. (iii2024fabricationofa pages 16-21): Frederick List III, Ryan Dehoff, Keith Carver, Chase Joslin, Brian Jordan, Ryan Duncan, J. Matheson, and Timothy No. Fabrication of a liner assembly for the marvel microreactor. ArXiv, Apr 2024. URL: https://doi.org/10.2172/2397443, doi:10.2172/2397443. This article has 1 citations.
+
+6. (iii2024fabricationofa media d6fb3ccd): Frederick List III, Ryan Dehoff, Keith Carver, Chase Joslin, Brian Jordan, Ryan Duncan, J. Matheson, and Timothy No. Fabrication of a liner assembly for the marvel microreactor. ArXiv, Apr 2024. URL: https://doi.org/10.2172/2397443, doi:10.2172/2397443. This article has 1 citations.
+
+7. (rooyen2024benchmarkstudymatrix pages 55-60): Isabella van Rooyen, James Fitzpatrick, Nathan Barrett, Craig Mason, Subhashish Meher, Daniel Yoon, Robert Montgomery, Chris Hutchinson, and Mohan Sai Kiran Kumar Yadav Nartu. Benchmark study matrix for microreactor geometries relevant to multiple developers. ArXiv, Sep 2024. URL: https://doi.org/10.2172/2481593, doi:10.2172/2481593. This article has 1 citations.
+
+8. (li2025advancedmaterialsand pages 56-58): Meimei Li, Ryan Dehoff, Andrea Jokisaari, Michael McMurtrey, Isabella van Rooyen, and Dirk Cairns-Gallimore. Advanced Materials and Manufacturing Technologies (AMMT) 2025 Roadmap. Office of Scientific and Technical Information (OSTI), Apr 2025. URL: https://doi.org/10.2172/3001694, doi:10.2172/3001694.
+
+9. (list2025designanddemonstration pages 1-7): Fred A. List, Richard H. Howard, Keith Carver, Chase Joslin, Julio Ortega Rojas, Thomas Butcher, and Ryan R. Dehoff. Design and demonstration of an additively manufactured integrated pressure limiting structure for insertion into a nuclear research reactor. Nuclear Technology, pages 1-10, Jun 2025. URL: https://doi.org/10.1080/00295450.2025.2504734, doi:10.1080/00295450.2025.2504734. This article has 2 citations and is from a peer-reviewed journal.
+
+10. (list2025designanddemonstration pages 7-15): Fred A. List, Richard H. Howard, Keith Carver, Chase Joslin, Julio Ortega Rojas, Thomas Butcher, and Ryan R. Dehoff. Design and demonstration of an additively manufactured integrated pressure limiting structure for insertion into a nuclear research reactor. Nuclear Technology, pages 1-10, Jun 2025. URL: https://doi.org/10.1080/00295450.2025.2504734, doi:10.1080/00295450.2025.2504734. This article has 2 citations and is from a peer-reviewed journal.
+
+11. (list2025designanddemonstration pages 15-21): Fred A. List, Richard H. Howard, Keith Carver, Chase Joslin, Julio Ortega Rojas, Thomas Butcher, and Ryan R. Dehoff. Design and demonstration of an additively manufactured integrated pressure limiting structure for insertion into a nuclear research reactor. Nuclear Technology, pages 1-10, Jun 2025. URL: https://doi.org/10.1080/00295450.2025.2504734, doi:10.1080/00295450.2025.2504734. This article has 2 citations and is from a peer-reviewed journal.
+
+12. (iii2026additivelymanufacturedcomponents pages 7-14): Additively Manufactured Components for Nuclear Power Applications
+
+13. (iii2026additivelymanufacturedcomponents pages 14-21): Additively Manufactured Components for Nuclear Power Applications
+
+14. (mason2025performanceevaluationof pages 16-20): Performance Evaluation of LPBF Manufactured 316H Components
+
+15. (mason2025performanceevaluationof pages 1-6): Performance Evaluation of LPBF Manufactured 316H Components
+
+16. (mason2025performanceevaluationof pages 48-53): Performance Evaluation of LPBF Manufactured 316H Components
+
+17. (iii2026additivelymanufacturedcomponents pages 21-25): Additively Manufactured Components for Nuclear Power Applications
+
+18. (mason2025performanceevaluationof media 7c244955): Performance Evaluation of LPBF Manufactured 316H Components
+
+19. (tang2022316lstainlesssteel pages 1-2): W Tang, D Giuliano, O Martinez, K Banerjee, and A Nycz. 316l stainless steel wire arc additive manufacturing and characterization for potential snf canister production. Unknown journal, 2022.
+
+20. (tang2022316lstainlesssteel pages 2-4): W Tang, D Giuliano, O Martinez, K Banerjee, and A Nycz. 316l stainless steel wire arc additive manufacturing and characterization for potential snf canister production. Unknown journal, 2022.
+
+21. (tang2022316lstainlesssteel pages 4-6): W Tang, D Giuliano, O Martinez, K Banerjee, and A Nycz. 316l stainless steel wire arc additive manufacturing and characterization for potential snf canister production. Unknown journal, 2022.
+
+22. (martinez2023recentradioactivematerial pages 7-11): O Martinez, A Adeniyi, and P Nogradi Jr. Recent radioactive material package testing experiences at oak ridge national laboratory. Unknown journal, 2023.
+
+23. (martinez2023additivemanufacturingand pages 2-3): Oscar Martinez, Dominic Giuliano, Wei Tang, Paul S Nogradi, Abiodun Adeniyi, and Lance Lowe. Additive manufacturing and regulatory testing of canisters for spent nuclear fuel management. Volume 6: Operations, Applications, &amp; Components, Jul 2023. URL: https://doi.org/10.1115/pvp2023-105981, doi:10.1115/pvp2023-105981. This article has 2 citations.
+
+24. (materazzi2016magnoxreprocessingtdn pages 1-4): M Materazzi, P Lettieri, B Gallagher, and SL UK. Magnox reprocessing tdn reactors: utilising 3d printing and x-ray imaging to re-design and test fluidising air nozzles–16402. Unknown journal, 2016.
+
+25. (materazzi2016magnoxreprocessingtdn pages 7-13): M Materazzi, P Lettieri, B Gallagher, and SL UK. Magnox reprocessing tdn reactors: utilising 3d printing and x-ray imaging to re-design and test fluidising air nozzles–16402. Unknown journal, 2016.
+
+26. (cinbiz2026coupledthermaltransport pages 1-4): M Nedim Cinbiz, Annabelle Le Coq, Scott Middlemas, Tsvetoslav Pavlov, and Kory Linton. Coupled thermal transport degradation and hydrogen retention in neutron irradiated yttrium hydrides. Unknown journal, May 2026. URL: https://doi.org/10.21203/rs.3.rs-9612374/v1, doi:10.21203/rs.3.rs-9612374/v1.
+
+27. (rooyen2023qualificationframeworkevaluations pages 63-66): Isabella Johanna van Rooyen, Carl Enderlin, Efren Ponce, Ayoub Soulami, Thomas Hartmann, Subhashish Meher, Vineet Joshi, and Mohan Sai Kiran Kumar Yadav Nartu. Qualification framework evaluations, status quo, and recommendations. ArXiv, Sep 2023. URL: https://doi.org/10.2172/2478111, doi:10.2172/2478111. This article has 4 citations.

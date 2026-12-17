@@ -1,0 +1,179 @@
+slug: ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea
+part: Closed impeller of a molten-salt test pump for NAAREA's SMR, LPBF Alloy 625 (one of four KSB components)
+catalog_id: ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea
+generated_utc: '2026-12-17T23:01:11Z'
+fidelity:
+  grade: D
+  reason: Only the impeller of the four components is reconstructed. KSB publishes three photos and no dimensions;
+    the impeller photo (S2) has no scale object, so the diameter is a guess for a small pump of several L/s (S1).
+    The eye, neck, hub and bore are ratios read from the near face-on photo; blades, widths and the back side are
+    not visible and are drawn as a typical closed impeller with the field's radial_impeller builder.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Alloy 625
+sources:
+  S1:
+    title: Short lead times and top capacity utilization (KSB additive manufacturing, Pegnitz)
+    org: Formnext magazine (Mesago Messe Frankfurt)
+    date: 2026-06
+    url: https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/ksb.html
+    license: copyrighted, cited only
+    used_for: 'NAAREA SMR test pump: four components, several L/s, about 500 C, delivered within a few weeks; Blykalla
+      SEALER pump partnership; Pegnitz AM site'
+  S2:
+    title: 'KSB SupremeServ Parts On Demand in practice: components produced with additive manufacturing (section
+      ''Components for molten salt reactors'')'
+    org: KSB SE & Co. KGaA
+    date: '2025-07-24'
+    url: https://www.ksb.com/en-de/know-how/magazine/innovation-and-progress/parts-on-demand-in-practice
+    license: copyrighted, cited only
+    used_for: Alloy 625 Grade 2, LPBF, pressure-retaining parts, rotating equipment and cooling inserts for molten
+      salt reactors above 500 C; three photos (flanged cooling insert, impeller, casing)
+dimensions:
+  impeller_od:
+    value: 150
+    unit: mm
+    source: 'est.: no scale in the S2 photos; a small pump of several L/s [S1]; the build-plate bolt holes in the
+      impeller photo suggest roughly 150-180 mm'
+    uncertainty: +-60
+    note: impeller outer diameter
+  eye_d:
+    value: 44
+    unit: mm
+    source: 'S2 impeller photo: eye opening about 0.29 of the shroud diameter (165 px of 570 px, near face-on view)'
+    uncertainty: +-15
+    note: eye (inlet) diameter
+  neck_od:
+    value: 58
+    unit: mm
+    source: 'S2 impeller photo: raised eye ring about 0.39 of the shroud diameter'
+    uncertainty: +-15
+    note: eye ring (neck) outer diameter
+  hub_d:
+    value: 26
+    unit: mm
+    source: 'S2 impeller photo: central boss inside the eye about 0.17 of the shroud diameter'
+    uncertainty: +-8
+    note: hub boss diameter
+  bore_d:
+    value: 13
+    unit: mm
+    source: 'S2 impeller photo: bore about 0.086 of the shroud diameter (the research row read 0.13)'
+    uncertainty: +-5
+    note: hub bore
+  b2:
+    value: 6.0
+    unit: mm
+    source: 'est.: outlet width for several L/s at about 23 m/s tip speed (150 mm at 2900 rpm): Q / (pi D2 cm2)
+      with cm2 about 0.1 u2 gives about 5 mm'
+    uncertainty: +-3
+    note: blade height at the outlet
+  b1:
+    value: 10.0
+    unit: mm
+    source: 'est.: inlet width; front shroud coned down to the outlet'
+    uncertainty: +-4
+    note: blade height at the inlet
+  n_blades:
+    value: 6
+    unit: count
+    source: 'est.: typical for a small closed impeller; the thin slats seen through the eye in the S2 photo are
+      many and close, more likely internal print supports than blades'
+    uncertainty: +-2
+    note: blade count
+  blade_t:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: blade thickness
+  shroud_t:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: shroud thickness
+  hub_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: hub boss behind the back shroud'
+    uncertainty: +-5
+    note: hub boss length behind the back shroud
+  neck_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: S2 photo shows the eye ring standing clear of the front shroud'
+    uncertainty: +-4
+    note: eye ring height above the front shroud
+  beta1:
+    value: 20.0
+    unit: deg
+    source: 'est.: typical inlet blade angle'
+    uncertainty: +-5
+    note: blade inlet angle to the tangent
+  beta2:
+    value: 25.0
+    unit: deg
+    source: 'est.: typical outlet blade angle'
+    uncertainty: +-5
+    note: blade outlet angle to the tangent
+plausible_features:
+- 150 mm diameter (no scale in any photo)
+- six backward-curved blades, 3 mm thick, 10 mm inlet and 6 mm outlet width
+- hub boss 10 mm long behind the back shroud
+pins_down:
+- closed impeller with a flat front shroud, a raised eye ring and a bored central boss inside the eye (S2 photo)
+- eye about 0.29, eye ring about 0.39, boss about 0.17 and bore about 0.09 of the shroud diameter (S2 photo)
+- Alloy 625 Grade 2 by LPBF for a molten-salt pump at about 500 C (S1, S2); engraving "IN625" on the shroud (S2)
+still_guessed:
+- absolute size (+-40 %)
+- blade count, angles and widths (the slats visible through the eye may be internal supports)
+- the casing and the flanged cooling insert of the same set (S2 photos) are not modeled
+- that the S2 parts are the NAAREA pump parts is an inference (S1 names NAAREA, S2 shows the parts)
+model:
+  bbox_mm:
+  - 149.907
+  - 149.953
+  - 34.0
+  volume_mm3: 127569.5
+  valid_solid: true
+  mass_g_in_original_material: 1076.7
+  mass_g_in_AlSi10Mg: 340.6
+  stl_triangles: 5184
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3135
+      up_axis: z
+      turn_deg: 10.0
+      footprint_mm:
+      - 149.95
+      - 149.91
+      height_mm: 34.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2387
+      up_axis: z
+      footprint_dia_mm: 150.0
+      height_mm: 34.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1387
+      up_axis: z
+      footprint_dia_mm: 150.0
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3135
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.314x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea.step
+  stl: ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea.stl
+  render: render.png
+section_suggestion: a full-size 36 mm core (boss, eye ring and blade roots) on D40, or the whole impeller at about
+  0.25x

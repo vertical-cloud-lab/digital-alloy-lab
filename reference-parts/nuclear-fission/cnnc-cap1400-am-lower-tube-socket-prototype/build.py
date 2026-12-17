@@ -57,32 +57,22 @@ def sq(w, z0, h):
 
 
 zt = H - v('plate_t')
-ch = v('chamfer')
-skirt = sq(W, v('leg_h'), zt - v('leg_h') + 0.5).cut(sq(W - 2 * v('skirt_t'), v('leg_h') - 1, zt - v('leg_h') + 2))
-# flow holes: four per rod cell, at (+-hole_pitch/2, +-hole_pitch/2) from each rod, none in the guide-thimble cells.
-# The perforated plate is one face (chamfered-square outline with the holes as inner wires) extruded once; holes are
-# 16-sided polygons, because a face with ~1,000 circular holes exhausts the 3 GB cap when it is meshed.
+body = sq(W, v('leg_h'), H - v('leg_h')).cut(sq(W - 2 * v('skirt_t'), v('leg_h') - 1, zt - v('leg_h') + 1))
+# flow holes: four per rod cell, at (+-hole_pitch/2, +-hole_pitch/2) from each rod, none in the guide-thimble cells
 cells = [((c - 9) * P, (9 - r) * P) for r in range(1, 18) for c in range(1, 18)]
 gts = {(round(x, 3), round(y, 3)) for x, y in gt}
 hp = v('hole_pitch')
 holes = [(x + dx, y + dy) for x, y in cells if (round(x, 3), round(y, 3)) not in gts for dx in (-hp / 2, hp / 2) for dy in (-hp / 2, hp / 2)]
-a_, b_ = W / 2, W / 2 - ch
-outline = [(b_, -a_), (a_, -b_), (a_, b_), (b_, a_), (-b_, a_), (-a_, b_), (-a_, -b_), (-b_, -a_)]
-outer = cq.Wire.makePolygon([cq.Vector(x, y, zt) for x, y in outline], close=True)
-rh = v('flow_hole') / 2 / math.cos(math.pi / 16)  # circumradius: the polygon's flats are at the stated diameter
-inners = [cq.Wire.makePolygon([cq.Vector(x + rh * math.cos(2 * math.pi * k / 16), y + rh * math.sin(2 * math.pi * k / 16), zt)
-                               for k in range(16)], close=True) for x, y in holes]
-plate = cq.Workplane("XY").add(cq.Solid.extrudeLinear(cq.Face.makeFromWires(outer, inners), cq.Vector(0, 0, v('plate_t'))))
+body = body.cut(cq.Workplane("XY").workplane(offset=zt - 1).pushPoints(holes).circle(v('flow_hole') / 2).extrude(v('plate_t') + 2))
 # thimble-screw holes with counterbores on the underside of the plate
-plate = plate.cut(cq.Workplane("XY").workplane(offset=zt - 1).pushPoints(gt).circle(v('gt_hole') / 2).extrude(v('plate_t') + 2))
-plate = plate.cut(cq.Workplane("XY").workplane(offset=zt - 1).pushPoints(gt).circle(v('gt_cbore') / 2).extrude(v('gt_cbore_d') + 1))
+body = body.cut(cq.Workplane("XY").workplane(offset=zt - 1).pushPoints(gt).circle(v('gt_hole') / 2).extrude(v('plate_t') + 2))
+body = body.cut(cq.Workplane("XY").workplane(offset=zt - 1).pushPoints(gt).circle(v('gt_cbore') / 2).extrude(v('gt_cbore_d') + 1))
 # corner legs with alignment-pin holes in two diagonal legs
 L = v('leg')
 c = W / 2 - L / 2
 legs = cq.Workplane("XY").pushPoints([(c, c), (-c, c), (c, -c), (-c, -c)]).rect(L, L).extrude(v('leg_h') + 1)
-legs = legs.intersect(sq(W, -1, v('leg_h') + 3))
 legs = legs.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints([(c, c), (-c, -c)]).circle(v('pin_hole') / 2).extrude(v('leg_h') + 3))
-body = skirt.union(legs).union(plate)
+body = body.union(legs).intersect(sq(W, -1, H + 2))
 SHAPE = cq.Workplane("XY").add(body.val())
 
 part = Part(
@@ -105,9 +95,9 @@ part = Part(
     section_at=0.0,
     view=(1, -1, 0.9),
     role='Bottom end fitting of a CAP1400 (17x17 PWR) fuel assembly: seats the assembly on the lower core plate, anchors the guide thimbles and, through its small flow holes, limits the size of debris entering the bundle (S2, S4).',
-    method='A conventional 17x17 debris filter bottom nozzle in the AP1000 envelope (S4): a chamfered square box with a 15 mm perforated top plate, a skirt and four corner legs, two with alignment-pin holes. Flow holes are 4.83 mm (0.190 in, S5) on half the rod pitch, four per rod cell (16.3 per square inch, S5 says about 16), left out of the 25 guide-thimble and instrument cells, which get counterbored thimble-screw holes on the 17x17 pattern (`nf_common.GT_17x17`). The perforated plate is one face (outline plus 1,056 hole wires) extruded once; the holes are drawn as 16-sided polygons (flats at the stated 4.83 mm) to keep the mesh within the 3 GB cap.',
+    method='A conventional 17x17 debris filter bottom nozzle in the AP1000 envelope (S4): a chamfered square box with a 15 mm perforated top plate, a skirt and four corner legs, two with alignment-pin holes. Flow holes are 4.83 mm (0.190 in, S5) on half the rod pitch, four per rod cell (16.3 per square inch, S5 says about 16), left out of the 25 guide-thimble and instrument cells, which get counterbored thimble-screw holes on the 17x17 pattern (`nf_common.GT_17x17`). The 1,056 holes are one boolean cut; the STL is meshed at 0.3 mm chord tolerance, because a face with about 1,000 round holes meshed at 0.06 mm exceeds the 3 GB cap.',
     section_suggestion='a full-size 3 x 3-cell corner of the top plate with one leg (about 40 x 40 x 15 mm, cut down from 68 mm) on D40',
     print_note='The nozzle is 214 mm square: far beyond FT-1. A full-size corner (3 x 3 cells with a leg and its pin hole, about 40 x 40 mm, cut to 15 mm) fits D40 and carries the 4.83 mm flow holes with 1.5 mm ligaments, the feature that sets the debris cut-off. Print the plate face down on the build plate is not possible with the legs; print legs down and let the plate bridge the skirt, or print the plate alone.',
 )
 if __name__ == "__main__":
-    finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)
+    finish(part, SHAPE, HERE, tol=0.3, angtol=0.5)  # coarser mesh: ~1,000 round holes in one face

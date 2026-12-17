@@ -90,5 +90,6 @@ part = Part(
     section_suggestion='an 11 mm slice of the rim (the 6 mm back shroud with 5 mm of blade roots) as a ~100 x 47 mm sector on T3, or the 34 mm hub nose with its keyed bore on D40',
     print_note='At 190 mm across and ~61 mm tall the impeller does not fit FT-1 whole (best about 0.19x on the D40 plate, which puts the blades near 0.75 mm). Print full-size sections instead: a rim sector on T3 (back shroud down, blade roots up) to check the 4 mm blades and their fillets, or the hub nose with its keyed 17 mm bore on D40. The closed passages of the whole impeller need powder removal through the 9 mm outlets.',
 )
+refpart.DENSITY.setdefault(part.material, 7.95)  # 316L density for an unstated austenitic grade
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)
