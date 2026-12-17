@@ -359,8 +359,10 @@ def calc(c):
     T = vdi_torque(th, F, head, mu, d_w=c.get("d_w"))
     c.update(F=round(F), gov=gov, limits={k: round(v) for k, v in lims.items()}, T_model=round(T, 3),
              T=floor_step(T), label="model", mu_used=mu)
-    why = c["cap"][1] if gov == "cap" else gov
-    c["basis"] = "VDI 2230 short form, mu %.2f: preload %.2f kN set by the %s" % (mu, F / 1000, why)
+    if gov == "cap":
+        c["basis"] = "VDI 2230 short form, mu %.2f: preload capped at %.2f kN: %s" % (mu, F / 1000, c["cap"][1])
+    else:
+        c["basis"] = "VDI 2230 short form, mu %.2f: preload %.2f kN set by the %s" % (mu, F / 1000, gov)
     return c
 
 
