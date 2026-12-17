@@ -47,10 +47,12 @@ radii, tile pitch, DiMES position and head size are estimates.*
 
 ### Files
 
-STEP and STL files are not committed (they would push this folder past its size budget). They are in one zip on the
-draft release [`reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion)
-of this repository (draft releases are visible to the repository's maintainers until published). Every `build.py`
-rebuilds them.
+STEP and STL files are not committed (they would push this folder past its size budget). They are in one zip,
+`reference-parts-fusion.zip` (with its sha256), on the draft release
+[Reference parts: fusion (STEP and STL)](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-f8c50cbfb96da18122e2)
+of this repository. A draft is visible only to the repository's maintainers; once published, the release moves to
+[`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
+The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
 
 ## Where the tools came from
 

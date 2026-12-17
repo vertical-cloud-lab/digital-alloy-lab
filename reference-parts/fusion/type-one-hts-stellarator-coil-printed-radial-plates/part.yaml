@@ -1,14 +1,15 @@
 slug: type-one-hts-stellarator-coil-printed-radial-plates
-part: Type One Energy printed stainless radial plate for a non-planar HTS stellarator coil (grade D stand-in)
+part: Type One Energy printed stainless support plates (top and bottom) for a non-planar HTS stellarator coil
 catalog_id: type-one-hts-stellarator-coil-printed-radial-plates
-generated_utc: '2026-12-17T22:22:56Z'
+generated_utc: '2026-12-17T23:11:36Z'
 fidelity:
   grade: D
-  reason: the role, material class and process are stated in conference abstracts (S1, S2); no geometry is published,
-    so this is a placeholder of plausible size.
+  reason: S3 gives the plates' role, process, the 2.8 m cable in 1.5 turns, the 10 cm bend radius, the twelve M6
+    threads and the tolerances, and shows the D-shaped ring plates in fig. 3.4; the overall size, warp, section
+    and grooves are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: Metal AM (LPBF assumed)
+process: Wire DED (WAAM / laser-beam hot-wire), two pieces per plate, welded and machined
 material: 316L
 sources:
   S1:
@@ -27,97 +28,148 @@ sources:
     url: https://meetings-archive.aps.org/dpp/2020/co08/10/
     license: copyrighted, cited only (read via search summary)
     used_for: approach
+  S3:
+    title: Demonstration High Temperature Superconducting Non-Planar Stellarator Magnet with Advanced Manufactured
+      Assemblies (final technical report, ARPA-E DE-AR0001287)
+    org: Type One Energy Group with UW-Madison, MIT PSFC and CFS
+    date: '2025-05-02'
+    url: https://www.osti.gov/biblio/2565718
+    license: US government-funded report (OSTI), cited only
+    used_for: 'fig. 3.4: CAD of the two plates with the MINOAN coil, the four printed pieces, the finished plates;
+      sec. 3.3: WAAM / laser-beam hot-wire DED, twelve M6x1 threads, +0.25 mm; MINOAN 1.5 turns, 2.8 m, Ic 2150
+      A at 77 K'
 dimensions:
-  len:
-    value: 240.0
+  cable_len:
+    value: 2800.0
     unit: mm
-    source: 'est.: racetrack length'
-    uncertainty: +-100
-  wid:
-    value: 140.0
+    source: 'S3: MINOAN coil wound from 2.8 m of VIPER cable in 1.5 turns'
+    uncertainty: +-0
+  bend_r:
+    value: 100.0
     unit: mm
-    source: 'est.: racetrack width'
-    uncertainty: +-60
-  thk:
-    value: 12.0
+    source: 'S3: bend radii as tight as 10 cm'
+    uncertainty: +-0
+  loop_len:
+    value: 1600.0
     unit: mm
-    source: 'est.: plate thickness'
-    uncertainty: +-6
-  bore_len:
-    value: 150.0
+    source: 'est.: centerline length of one turn, (2.8 m - ~0.4 m of leads) / 1.5 turns'
+    uncertainty: +-250
+  half_h:
+    value: 300.0
     unit: mm
-    source: 'est.: inner opening length'
-    uncertainty: +-60
-  bore_wid:
-    value: 50.0
+    source: 'est.: half height of the D, set with half_w so one turn is about 1.6 m (S3 fig. 3.4 shape)'
+    uncertainty: +-80
+  half_w:
+    value: 260.0
     unit: mm
-    source: 'est.: inner opening width'
+    source: 'est.: depth of the D''s curved side beyond the corner bends (S3 fig. 3.4 proportions)'
+    uncertainty: +-80
+  warp:
+    value: 40.0
+    unit: mm
+    source: 'est.: out-of-plane amplitude of the non-planar loop (two waves per turn)'
     uncertainty: +-30
-  n_groove:
-    value: 4
-    unit: count
-    source: 'est.: grooves (turns) for the HTS stack'
-    uncertainty: +-2
+  ring_w:
+    value: 80.0
+    unit: mm
+    source: 'est.: width of each plate''s ring (S3 fig. 3.4b proportions)'
+    uncertainty: +-25
+  plate_t:
+    value: 25.0
+    unit: mm
+    source: 'est.: thickness of each plate'
+    uncertainty: +-10
+  gap:
+    value: 0.5
+    unit: mm
+    source: 'est.: gap between the plates once clamped'
+    uncertainty: +-0.5
   groove_w:
-    value: 4.5
+    value: 12.5
     unit: mm
-    source: 'est.: groove width for a 4 mm tape stack'
-    uncertainty: +-1.5
-  groove_d:
-    value: 6.0
-    unit: mm
-    source: 'est.: groove depth'
+    source: 'est.: groove for a ~12 mm VIPER cable (S3 mentions an 11-mm-diameter fallback design)'
     uncertainty: +-2
+  groove_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: groove depth in each plate (half the cable, plus clearance)'
+    uncertainty: +-2
+  groove_sp:
+    value: 16.0
+    unit: mm
+    source: 'est.: spacing of the two grooves (1.5 turns put two passes side by side)'
+    uncertainty: +-4
+  n_holes:
+    value: 12
+    unit: count
+    source: 'S3: twelve M6x1 threads in the bottom plate, holes in the top plate'
+    uncertainty: +-0
+  tap_d:
+    value: 5.0
+    unit: mm
+    source: M6x1 tap drill (threads drawn plain)
+    uncertainty: +-0
+  clear_d:
+    value: 6.4
+    unit: mm
+    source: M6 clearance hole in the top plate
+    uncertainty: +-0.2
 plausible_features:
-- the racetrack outline
-- four concentric grooves
-- every dimension
+- the D outline and its size
+- the out-of-plane warp
+- the ring section and the two grooves
+- where the twelve holes sit
 pins_down:
-- printed stainless-steel radial plates carrying the HTS winding of a non-planar demonstration coil (S1)
+- two printed stainless plates clamp a 1.5-turn coil of 2.8 m of VIPER cable (S3)
+- bend radii as tight as 10 cm (S3)
+- twelve M6x1 threads in the bottom plate, holes in the top (S3)
+- plates within +0.25 mm, coil position within +1 mm (S3)
 still_guessed:
-- the whole geometry, including the non-planar shape, which is not modeled
+- the overall size and non-planar shape
+- the plate section, groove size and spacing
 model:
   bbox_mm:
-  - 240.0
-  - 140.0
-  - 12.0
-  volume_mm3: 215331.0
+  - 440.029
+  - 679.78
+  - 130.5
+  volume_mm3: 5980541.2
   valid_solid: true
-  mass_g_in_original_material: 1711.9
-  mass_g_in_AlSi10Mg: 574.9
-  stl_triangles: 2640
+  mass_g_in_original_material: 47545.3
+  mass_g_in_AlSi10Mg: 15968.0
+  stl_triangles: 12884
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.3357
+      scale: 0.0843
       up_axis: z
-      turn_deg: 0.0
+      turn_deg: 59.0
       footprint_mm:
-      - 240.0
-      - 140.0
-      height_mm: 12.0
+      - 641.48
+      - 554.43
+      height_mm: 130.5
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1492
+      scale: 0.0527
       up_axis: z
-      footprint_dia_mm: 240.0
-      height_mm: 12.0
+      footprint_dia_mm: 679.9
+      height_mm: 130.5
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0867
+      scale: 0.0306
       up_axis: z
-      footprint_dia_mm: 240.0
-      height_mm: 12.0
+      footprint_dia_mm: 679.9
+      height_mm: 130.5
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.3357
+  best_scale: 0.0843
   fine_features:
-  - none flagged
-  verdict: does not fit full size; best is 0.336x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.295 mm at 0.0843 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.421 mm at 0.0843 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0843x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: type-one-hts-stellarator-coil-printed-radial-plates.step
   stl: type-one-hts-stellarator-coil-printed-radial-plates.stl
   render: render.png
-section_suggestion: a 40 x 40 x 11 mm corner with three grooves, full size
+section_suggestion: an 11 mm slab across one plate's ring (both grooves), full size

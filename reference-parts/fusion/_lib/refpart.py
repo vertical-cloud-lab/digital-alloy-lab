@@ -373,6 +373,12 @@ def _section(shape: cq.Workplane, axis: str, at=None):
     off = list(c)
     off[i] = c[i] + big / 2
     cutter = cq.Workplane("XY").box(big, big, big).translate(tuple(off))
+    # drop the triangulation left on the faces by the STL export: booleans copy it, and on large lofted parts that
+    # pushed this cut past the 3 GB build cap (fusion change; the section geometry is unchanged)
+    from OCP.BRepTools import BRepTools
+    for o in shape.vals():
+        if isinstance(o, cq.Shape):
+            BRepTools.Clean_s(o.wrapped)
     try:
         return shape.cut(cutter), (i, c[i])
     except Exception:

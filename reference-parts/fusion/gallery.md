@@ -186,13 +186,13 @@ Sources: [S1](https://arxiv.org/abs/2505.08488) A non-planar ReBCO test coil wit
 
 Sources: [S2](https://arxiv.org/abs/2505.08488) A non-planar ReBCO test coil with 3D-printed aluminum support structure for the EPOS stell · [S1](https://arxiv.org/abs/2507.22516) Manufacturing tolerances of non-planar coils for an optimized tabletop stellarator (arXiv:
 
-### Type One Energy printed stainless radial plate for a non-planar HTS stellarator coil (grade D stand-in)
+### Type One Energy printed stainless support plates (top and bottom) for a non-planar HTS stellarator coil
 
 [<img src="type-one-hts-stellarator-coil-printed-radial-plates/render.png" width="640" alt="render of type-one-hts-stellarator-coil-printed-radial-plates">](type-one-hts-stellarator-coil-printed-radial-plates/RECONSTRUCTION.md)
 
-**Grade D** · Wire-based DED: the report calls it wire arc additive manufa · 316L · 240 × 140 × 12 mm · FT-1: 0.34x on T3 · status: tested (demonstration coil at 77 K) · [`type-one-hts-stellarator-coil-printed-radial-plates/`](type-one-hts-stellarator-coil-printed-radial-plates/RECONSTRUCTION.md)
+**Grade D** · Wire-based DED: the report calls it wire arc additive manufa · 316L · 440 × 680 × 130 mm · FT-1: 0.084x on T3 · status: tested (demonstration coil at 77 K) · [`type-one-hts-stellarator-coil-printed-radial-plates/`](type-one-hts-stellarator-coil-printed-radial-plates/RECONSTRUCTION.md)
 
-Sources: [S1](https://meetings-archive.aps.org/dpp/2022/jm09/10/) Stellarator magnets using high temperature superconductors and advanced manufacturing (APS · [S2](https://meetings-archive.aps.org/dpp/2020/co08/10/) High temperature superconductor and 3D additive manufacturing for non-planar stellarator c
+Sources: [S1](https://meetings-archive.aps.org/dpp/2022/jm09/10/) Stellarator magnets using high temperature superconductors and advanced manufacturing (APS · [S2](https://meetings-archive.aps.org/dpp/2020/co08/10/) High temperature superconductor and 3D additive manufacturing for non-planar stellarator c · [S3](https://www.osti.gov/biblio/2565718) Demonstration High Temperature Superconducting Non-Planar Stellarator Magnet with Advanced
 
 ### ORNL-CFS wire-arc AM 316LMn near-net-shape magnet support-leg section (U shape)
 
