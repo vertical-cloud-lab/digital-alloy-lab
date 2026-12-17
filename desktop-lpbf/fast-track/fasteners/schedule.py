@@ -305,7 +305,7 @@ cls("UNI-1/2", "1/2-13 grade 5 hex cap screw (zinc) and a USS washer into a Unis
     "table)", url="https://unistrutohio.com/how-to-torque-unistrut-fittings")
 cls("B7-3/8", "3/8-16 grade 5 hex cap screw (zinc) through a bench clip, 4 washers and the bench's leg, with a "
     "nylon-insert nut", torque=None, label="estimate",
-    basis="the bench's leg is a tube of unknown wall: snug the nut, then a quarter turn past the nylon insert's "
+    basis="the bench's leg is a tube of unknown wall: seat the nut, then a quarter turn past the nylon insert's "
     "drag. Chapter 5's (installation), not set here")
 cls("WS-10", "#10 x 3/4 in. pan head wood screw (18-8) into the maple", torque=None, label="estimate",
     basis="drive until the head seats, then stop: more strips the wood")
@@ -367,21 +367,30 @@ for c in C.values():
     calc(c)
 
 
+# The torque tools (README, 'Tools'): Wera's adjustable torque screwdrivers, all on 1/4 in. hex bits, and two click
+# wrenches. Ranges and part numbers are Wera's (wera.de and its distributors, read 2026-12-17); accuracy +-6 % (drivers)
+# and +-4 % (wrenches), DIN EN ISO 6789. A value goes to the first tool whose range reaches it, so it sits in the upper
+# part of that tool's range.
+TOOLS = [
+    ("TD-1", "torque screwdriver 0.10-0.34 N·m (Wera 7430)", 0.10, 0.34, "Wera 05074770001"),
+    ("TD-2", "torque screwdriver 0.3-1.2 N·m (Wera 7440)", 0.3, 1.2, "Wera 05074700001"),
+    ("TD-3", "torque screwdriver 1.2-3.0 N·m (Wera 7441)", 1.2, 3.0, "Wera 05074701001"),
+    ("TD-4", "torque screwdriver 3.0-6.0 N·m (Wera 7442)", 3.0, 6.0, "Wera 05074702001"),
+    ("TW-1", "1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)", 2.5, 25.0, "Wera 05075604001"),
+    ("TW-2", "3/8 in. drive torque wrench 20-100 N·m (Wera Click-Torque B 2)", 20.0, 100.0, "Wera 05075611001"),
+]
+
+
 def tool_for(t):
-    """The torque tool a value needs (fasteners/README.md, 'Tools')."""
+    """The torque tool a value needs (TOOLS)."""
     if t is None:
         return ""
-    if t <= 0.6:
-        return "TS-1: torque screwdriver 0.1-0.6 N·m"
-    if t <= 2.0:
-        return "TS-2: torque screwdriver 0.4-2.0 N·m"
-    if t <= 6.0:
-        return "TS-3: torque screwdriver 1-6 N·m"
-    if t <= 25.0:
-        return "TW-1: 1/4 in. drive torque wrench 2-25 N·m"
-    if t <= 60.0:
-        return "TW-2: 3/8 in. drive torque wrench 10-60 N·m"
-    return "TW-3: 1/2 in. drive torque wrench 20-100 N·m"
+    for tid, what, lo, hi, pn in TOOLS:
+        if t <= hi + 1e-9:
+            if t < lo - 1e-9:
+                sys.exit("%.2f N·m is below %s's range" % (t, tid))
+            return "%s: %s" % (tid, what)
+    sys.exit("%.1f N·m is beyond every tool in TOOLS" % t)
 
 
 # how a joint with no torque value is made up (procedure.yaml's torque field; ch3 reads it)
@@ -392,8 +401,8 @@ HOW = {"TN-DROP": "", "TN-SLIDE": "", "RV-3/32": "none: set with a hand riveter 
        "OP-SM1": "by hand; the retaining rings with the SPW602 spanner (Thorlabs)",
        "OP-4-40-SET": "by hand, then firm with the 0.05 in. key (Thorlabs)", "OP-THORLABS": "by hand (Thorlabs)",
        "EZ-INSERT": "driven flush (E-Z Lok); no torque", "NO-SCREW": "no screw",
-       "WS-10": "until the head seats, then stop (estimate)", "B7-3/8": "snug, then 1/4 turn past the insert's drag "
-       "(estimate)", "PL-M4-THUMB": "finger tight (estimate)"}
+       "WS-10": "until the head seats, then stop (estimate)", "B7-3/8": "run the nut down until the clip and washers "
+       "seat, then 1/4 turn past the insert's drag (estimate)", "PL-M4-THUMB": "finger tight (estimate)"}
 
 
 def torque_text(cid):
@@ -990,8 +999,9 @@ for _j in JOINTS:
 # ---------------------------------------------------------------------------------------------------- ch3's banners
 # the answer the next cut shows under each of chapter 3's 51 gap banners (GAPS.md section 3)
 ANSWERS = {
-    "3.0004": "Torques set: every FT-1 joint has one now (fasteners/torques.csv). Torque tools: TS-1, TS-2, TS-3 "
-              "screwdrivers (0.1-6 N·m), TW-1 (2-25 N·m) and TW-2 (10-60 N·m) wrenches",
+    "3.0004": "Torques set: every FT-1 joint has one now (fasteners/torques.csv). Torque tools: four 1/4 in. hex "
+              "torque screwdrivers, TD-1 to TD-4 (0.1-6 N·m), and two click wrenches, TW-1 (2.5-25 N·m) and TW-2 "
+              "(20-100 N·m)",
     "3.0005": "Set: frame M6 into T-nuts 4.5 N·m, pivot M8 13; box seal screws 4.5, window M3 0.6; stage M6 3.5 and "
               "M3 0.7; substrate M2 0.15 (fasteners/torques.csv)",
     "3.0007": "Not this run's: the hand-operations check (analysis/ops) still has to run on FT-1",
