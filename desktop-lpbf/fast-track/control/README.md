@@ -463,8 +463,8 @@ available fault current.
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
-| PC | 4 | laser RS-232, Zaber chain, back-reflection status, the spare laser inputs handled over RS-232 |
-| POWER | 4 | laser mains, scan head ±15 V, Zaber supply |
+| PC | 12 | laser RS-232, Zaber chain, back-reflection status, the spare laser inputs handled over RS-232; under the $35,000 cap, the screw piston's Teensy, CL42T, switches and scale and the used X-LSM150A (M-21 to M-28, §15) |
+| POWER | 5 | laser mains, scan head ±15 V, Zaber supply, the screw piston's CL42T (M-20, §15) |
 | CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
 **Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
@@ -946,7 +946,7 @@ Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five th
    shut down cleanly.
 3. **A signal that the mains are off.** By default this comes from the UPS's USB port into the Pi, read by NUT, for
    nothing:
-   - `apt install nut`, then `usbhid-ups` and `upsd` ([`recovery.md`](recovery.md) §5);
+   - `apt install nut`, then `usbhid-ups` and `upsd` ([`recovery.md`](recovery.md) §7.1);
    - start the Pi node with `--ups-nut eaton@127.0.0.1`;
    - it gives ON_BATTERY, LOW_BATTERY and UPS_OK.
 
@@ -1090,7 +1090,7 @@ The rows are S-18 to S-21, W-01, W-02 and U-01.
 - **A module that doesn't answer** reads DI_OK False with every input open, which is never a good reading. That gives
   the DI_LINK warning, and COOLING_FAULT if armed.
 - **Setup:** the module ships as address 1, which is the plate SOLO's. Set it to 3 alone on the bus first
-  ([`recovery.md`](recovery.md) §6).
+  ([`recovery.md`](recovery.md) §7.2).
 
 ### 14.9 The monthly checks (`commission.monthly_checks`)
 
@@ -1109,11 +1109,123 @@ callback, and `monthly_checks` writes `monthly-<date>.json` with a ready `downti
 ### 14.10 Not done
 
 - **Nothing ran on the machine.** That covers the input module, the SHT45, NUT on the 5PX G2, the PicoScope's
-  driver, the Pi camera and the stages' following error.
+  driver, the Pi camera, the stages' following error, the screw piston's firmware and the X-LSM150A's drift check
+  (§15).
 - **Pass marks are estimates:** the spread check's, the stroke loads, and the monthly checks' tolerances. Set them from
   the first builds.
-- **Not in `parts.csv` yet:** the UPS (it is in PR 266's machine, `bom.csv` D2). The new I/O parts are rows for PR 473's
-  `bom-full/` to take in ([`bom-rows-490.csv`](bom-rows-490.csv)).
+- **Not in `parts.csv`:** the UPS (it is in PR 266's machine, `bom.csv` D2), the input module and the relay card. Under
+  the $35,000 cap they are `later`, with the SHT45 and the PicoScope; [`bom-rows-490.csv`](bom-rows-490.csv) lists
+  them with their phase (§15.6).
 - **No operator UI:** prompts are console messages and log events.
 - **Recovery:** imaging the PC and the Pi's SD card, a read-only root on the Pi and a spare Pi are in
   [`recovery.md`](recovery.md).
+
+## 15. FT-1 under the $35,000 cap (issue 544): the screw piston, the used X-LSM150A, and what waits (2026-12-17)
+
+FT-1 is now bought under a $35,000 hardware cap ([`../budget-35k/README.md`](../budget-35k/README.md)). Two of its
+stages change and several of §14's devices become `later` lines. `Config().now_set()` is that machine, and
+`python -m ftctl simulate --now` runs it; the default `Config()` is still the Zaber pair, the upgrade. The tests are
+in `tests/test_now_set_544.py` (20).
+
+| Under the cap | `now_set()` | What ftctl does |
+|---|---|---|
+| the BYU-built screw piston (adds A07-A16) in place of the X-VSR20A-E01 | `stages.piston = "screw"` | drives it through its Teensy (§15.1) |
+| the used X-LSM150A (add A17) in place of the X-LSM150B-E03 | `stages.recoater = "X-LSM150A"`, `spread_speed` 26 mm/s | caps it and checks its drift on the home sensor (§15.2) |
+| no layer camera or its lights (MON1, MON2: later) | `camera = False`, `spread.enabled = False` | no frames and no spread check: spreading is judged by eye through the door on the test layers |
+| no PicoScope (MON8: later) | `recorder.fitted = False` | no per-layer traces; the interlock drop-timing check borrows a department scope (budget cut 1) |
+| the TEYU CW-6000DN chiller (add A06) in place of the loop (L10w: later) | `cooling.water_loop = False`, `chiller = True` | WATER_OK is the head's flow switch (L11); K6, K7 and the loop SOLO are the loop's |
+| no SHT45 (B0334, bought with the loop) | `cooling.room_sensor = False` | the dew point isn't checked: DEW_POINT_UNCHECKED, a warning at arming. With an SHT45 fitted it is checked against the chiller's set point, `chiller_C` (22 °C) |
+| no input module for the monitor inputs (io-list P-10) | `contacts.monitored = False` | a trip says the chain is open, not which contact; WATER_OK and LID_CLOSED stay on GPIO 2 and 3, as before issue 490 (`pinode --no-di --no-sht45`) |
+| no UPS | `ups.fitted = False` | a power cut takes the PC down; `python -m ftctl resume` takes the build up from its state file (§14.1) |
+
+### 15.1 The screw piston: `hw/stepdir.py` and `firmware/steppiston/`
+
+The piston is issue 435's screw stage: an SFU1204 C7 ball screw (4 mm lead), a closed-loop NEMA 17 on a StepperOnline
+CL42T V4.1, inductive home (bottom) and over-travel (top) switches, and an AS5311 scale on the platen (`Config.screw`;
+io-list M-20 to M-27). A Teensy 4.1 makes the pulses ([`steppiston.ino`](firmware/steppiston/steppiston.ino); it
+compiles with teensy:avr 1.62.0 but hasn't run on hardware). The PC speaks a line protocol to it over USB serial
+(`StepDirAxis`, the same `Axis` as the Zaber stages; the protocol is in the module's docstring). `FakeController`
+models the firmware for the tests and the simulation.
+
+- **Pulses:** 4000 a turn, so 1 µm a pulse at the platen; up to 10 mm/s; a trapezoid in a 10 µs timer.
+- **Home:** down at 2 mm/s to the switch, up 1 mm, down at 0.2 mm/s, then zero the pulses and the scale. The switch
+  repeats to 0.10 mm (spec sheet). That is enough here because each layer is a move relative to the build start, and
+  the scale checks each step.
+- **Stops in the firmware, within a pulse:**
+  - the CL42T's ALM (a position error its loop can't correct): flag FA;
+  - the over-travel switch on an upward move: flag FE;
+  - 2 s without a request during a move: flag FW.
+
+  The scale's status bits give FQ. Each flag is a STAGE_FAULT, named in the driver's words.
+- **The stroke check reads the scale, not a load angle.** The scale is on the platen, so pulses less scale is the
+  drive's lag: the coupler and the nut under load.
+  - At about 20 N/µm (an estimate), the O-rings' 23 N hot drag is about 1.2 µm.
+  - `Config.screw.warn_um` (4 µm, about 80 N) is a warning. `stop_um` (10 µm, about 200 N, two thirds of the
+    usable 294 N) is STROKE_LOAD, which holds the build.
+  - `stroke.py` judges it in µm (`limits_um`), and its load column is the share of the stop limit.
+  - Both limits are estimates. Set them from the drive's measured stiffness: weights on the platen, the lag read
+    at rest.
+- **No reduced-current margin stroke:** the CL42T's current isn't set from the PC. The ALM covers a stall.
+- **Commissioning checks, before the first move with the screw coupled:**
+  - the CL42T's input levels and the 74AHCT125 buffer;
+  - ENA's and ALM's polarity, and the driver's position-error alarm limit (StepperOnline's tuning software);
+  - `DIR_SIGN` and `SCALE_SIGN`;
+  - the switch levels at the Teensy (24 V through 22k / 3.3k);
+  - the T3 bed's 85 mm stroke in `Config.screw.travel_mm` and `Motion.piston_travel_mm`.
+
+### 15.2 The used X-LSM150A: drift check, capped current, 26 mm/s
+
+The X-LSM150A has no encoder, so a lost step isn't seen when it happens and there is no stall flag (`Config.rehome`).
+
+- **Its stroke check is a drift check.** It runs every `every_layers` (5) layers, after the return stroke, and before
+  a resume's home:
+  1. ftctl sends `tools gotolimit home neg 1 0`. The stage retracts to its Hall sensor's edge without updating its
+     position (Zaber ASCII protocol manual, firmware 7.07 and later).
+  2. It reads `pos` less `limit.home.preset`: the steps the stage lost since its last home.
+  3. Then it homes.
+
+  Over `stop_um` (50 µm, the stage's unidirectional accuracy) the drift is STROKE_LOAD, which holds the build: the
+  blade slipped on something. Over `warn_um` (12.2 µm, four full steps of 3.048 µm) it is a warning. Each reading
+  goes in the layer's row (`recoater_drift_um`) and the summary. A resume logs the reading without judging it (the
+  hold already has its cause).
+- **Capped:** at connect, `driver.current.run` is set to 60 % of the stage's own (`run_current`, an estimate), and
+  `maxspeed` to 26 mm/s. A blade that meets a curled part then slips instead of pushing it over, and the drift check
+  finds the slip. Set the cap at commissioning: the lowest current at which 50 spread strokes lose nothing, plus
+  margin.
+- **26 mm/s, not 40:** `now_set()` spreads at the stage's top speed, and `Supervisor.move` plans every move at the
+  speed the stage will run. The powder studies spread at 40 mm/s, so the dose and the layer's quality need checking
+  again at 26 mm/s on the first test layers.
+- **Check on arrival:**
+  - the firmware (`/get version`): with older firmware the controller refuses `tools gotolimit`, and ftctl re-homes
+    without a reading (REHOME_NO_DRIFT);
+  - whether `tools gotolimit` travels past `limit.min` when the stage has gained steps (a negative drift).
+
+### 15.3 Issue 549's XY2-100 controller
+
+[Issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549) is pricing an XY2-100 controller
+driven from the Pi in place of the RTC4 and its Windows PC. This branch doesn't write that driver; issue 549's run
+does. What this section's features need from it:
+
+- **The interface:** its driver goes beside `hw/rtc4.py` as another `ScanCard` (`hw/interfaces.py`: `open`,
+  `load_layer`, `start`, `busy`, `stop`, `head_status`, `last_error`).
+- **Holds:** a hold, a safe stop and a power cut all stop the list through `ScanCard.stop()`, so the new driver's
+  `stop()` must drop the laser gate at once.
+- **The recorder:** the PicoScope (later) records LASERON and the layer marker from the scan card's connector, so the
+  controller should bring out both, or channels C and D move.
+- **No overlap:** the piston's Teensy is a board of its own and shares nothing with an XY2-100 controller but the
+  spares shelf.
+
+### 15.4 Hold and resume on these stages
+
+A hold stops both stages where they are. A resume re-homes them hot (§14.1): the screw piston by its two-pass home,
+the X-LSM150A after its drift reading. The redone layer starts homed, so it gets no drift check of its own. The
+recovery procedure is in [`recovery.md`](recovery.md).
+
+### 15.5 Fault codes
+
+None added: the drift check and the scale's lag are STROKE_LOAD, the driver's flags STAGE_FAULT. Still 32.
+
+### 15.6 What the issue 490 features need that the cap doesn't buy now
+
+[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each feature needs, with its phase. All are `later` except
+the screw piston's few small parts, so `bom-full/check.py`'s cap check is unchanged.
