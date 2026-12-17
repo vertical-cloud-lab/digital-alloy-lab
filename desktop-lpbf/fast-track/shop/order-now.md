@@ -160,6 +160,61 @@ office's closure is involved.
 
 Each row is one vendor's whole order, so nothing is split to fit the limit.
 
+<details><summary>Every critical-path row, through ME Orders and on the card (the high end of each lead)</summary>
+
+| id | item | first step | via | in hand, ME Orders | in hand, card | the card's gain |
+|---|---|---|---|---|---|---|
+| B1 | Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top,… | S1 frame | ME Orders | Wed Jan 6 | Tue Jan 5 | 1 day sooner |
+| B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (c… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 an… | S1 frame | ME Orders | Mon Jan 4 | Wed Dec 30 | 5 days sooner (across a holiday weekend) |
+| B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4… | S1 frame | ME Orders | Wed Dec 30 | Tue Dec 29 | 1 day sooner |
+| B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651,… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| B10 | Base-frame knee braces: 8 x 80/20 30-2565 45 degree support… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| E4 | Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails,… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| L12 | Process fiber supports: 80/20 30-3030 mast, boom and drop o… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure… | cabinet rails | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V su… | cabinet wiring | ME Orders | Wed Dec 30 | Tue Dec 29 | 1 day sooner |
+| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT,… | cabinet wiring | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety cha… | cabinet wiring | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for bot… | cabinet wiring | ME Orders | Wed Jan 6 | Tue Jan 5 | 1 day sooner |
+| C6b | Cabinet fixes (#408): a braced table under the cabinet (two… | cabinet wiring | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| G10 | Gas panel hardware: 1/4 in. 6061 plate on two angles and va… | gas panel | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| G1 | Argon regulator / flowmeter (0-70 scfh) | gas panel | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| G3 | Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot… | gas panel | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, sl… | gas panel | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| G10d | FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 fem… | gas panel | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| L1 | 400 W single-mode CW fiber laser, 1070 nm | S1 optics | Sterling's card | - | Tue Jan 5 | already on the card |
+| L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W,… | S1 optics | Sterling's card | - | Tue Dec 22 | already on the card |
+| L4 | f-theta lens, f = 254 mm, 1064 nm | S1 optics | Sterling's card | - | Wed Dec 23 | already on the card |
+| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads nativ… | S1 optics | Sterling's card | - | Tue Dec 29 | already on the card |
+| L6 | +-15 V supply for the scan head | S1 optics | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable… | S1 optics | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarte… | S2 box and interlocks | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,… | S2 box and interlocks | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| S5 | Direct-opening tongue switches, 2NC/1NO, with operation key… | S2 box and interlocks | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| S6 | Bimetal NC temperature switches, ~75 C (4): stray-beam back… | S2 box and interlocks | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| L8b | Chamber window for the box: Ø100 x 5 mm fused silica (Corni… | S2 full power | ME Orders | Wed Dec 30 | Tue Dec 29 | 1 day sooner |
+| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flow… | S2 full power | Sterling's card | - | Wed Jan 6 | already on the card |
+| H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the… | FT-0 in the box | ME Orders | Wed Dec 30 | Tue Dec 29 | 1 day sooner |
+| H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-temp… | FT-0 in the box | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| G4 | Exhaust HEPA housing and element | FT-0 in the box | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, faste… | FT-0 in the box | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| M4 | FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1… | FT-0 in the box | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| E6 | Door hold-down and relief: two toggle clamps on the box's f… | FT-0 in the box | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| G2 | Argon cylinder rental and first fill (UHP, size 300) | FT-0 purge and heat | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
+| G5 | Trace O2 analyzer | FT-0 purge and heat | Sterling's card | - | Mon Dec 28 | already on the card |
+| H2 | Heater control: PID with thermocouple input, DC SSR, indepe… | FT-0 purge and heat | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| G9 | Purge diffuser low on one wall and a vent with a ball valve… | FT-0 purge and heat | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
+| S22 | Argon cylinder restraint: two-cylinder wall brackets with a… | FT-0 purge and heat | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s,… | FT-1 | quote or PO | Fri Jan 29 | - | none: the order is over $3,500, and it can't be split or the limit raised |
+| M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | FT-1 | quote or PO | Fri Jan 29 | - | none: the order is over $3,500, and it can't be split or the limit raised |
+
+A row on the card is in hand sooner, but its assembly step moves only when the step's last part does. The table above
+gives the steps that move.
+
+</details>
+
 **Stock that is running out.** AutomationDirect had 4 SOLO SL4848-VR-D temperature controllers on Dec 16 and 3 on
 Dec 17, and H2, H2b and H5 need all 3. On the card on Thursday, AutomationDirect's whole order (about $1,000: C6's and
 C6b's rail parts and the three controllers) is held a day sooner than the office can place it.

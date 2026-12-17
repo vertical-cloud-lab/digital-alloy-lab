@@ -646,6 +646,34 @@ ME_OFFICE_LINE = ("Over the winter break, will the ME office place orders and re
                   "placed the same day?")
 
 
+def card_by_row(rows):
+    """Every critical-path row, in hand through ME Orders and on Sterling's card (the high end of each lead)."""
+    by_id = {r["id"]: r for r in rows if r["group"] != "dropped"}
+    step = {}
+    for a in B.ASSEMBLY:
+        if a["key"] in CRITICAL_STEPS:
+            for pid in a["parts"]:
+                step.setdefault(pid.split("-rails")[0], a["short"])
+    md = ["| id | item | first step | via | in hand, ME Orders | in hand, card | the card's gain |", "|---|---|---|---|---|---|---|"]
+    for pid in critical_ids():
+        r = by_id.get(pid)
+        if r is None:
+            continue
+        st = step.get(pid, "FT-1" if pid in ("M1d", "M2") else "cabinet wiring")
+        if r["via"] == "quote or PO":
+            gain = "none: the order is over $3,500, and it can't be split or the limit raised"
+            me, cd = fmt(r["in_hi"]), "-"
+        elif r["via"] == "Sterling's card":
+            gain = "already on the card"
+            me, cd = "-", fmt(r["card_hi"])
+        else:
+            d = (r["in_hi"] - r["card_hi"]).days
+            gain = f"{d} day{'s' if d != 1 else ''} sooner" + (" (across a holiday weekend)" if d > 3 else "")
+            me, cd = fmt(r["in_hi"]), fmt(r["card_hi"])
+        md.append(f"| {pid} | {esc(clip(r['item'], 60))} | {st} | {r['via']} | {me} | {cd} | {gain} |")
+    return "\n".join(md)
+
+
 def card_section(rows):
     """Sterling's card against ME Orders, for the orders on the path to first tracks."""
     cnc = cnc_rows()
@@ -897,6 +925,15 @@ office's closure is involved.
 {card_section(rows)}
 
 Each row is one vendor's whole order, so nothing is split to fit the limit.
+
+<details><summary>Every critical-path row, through ME Orders and on the card (the high end of each lead)</summary>
+
+{card_by_row(rows)}
+
+A row on the card is in hand sooner, but its assembly step moves only when the step's last part does. The table above
+gives the steps that move.
+
+</details>
 
 **Stock that is running out.** AutomationDirect had 4 SOLO SL4848-VR-D temperature controllers on Dec 16 and 3 on
 Dec 17, and H2, H2b and H5 need all 3. On the card on Thursday, AutomationDirect's whole order (about $1,000: C6's and
