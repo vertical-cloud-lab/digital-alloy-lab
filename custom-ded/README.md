@@ -43,13 +43,13 @@ DED's slow steps now, not after the LPBF runs.**
     section 2).
   - **Powder.** In the lab's own C63000 lot, a size model fitted to the SEM particle count puts 69 % of the powder
     in the DED window (45–150 µm), against 23 % in the LPBF window ([`lab-fit/feedstock.md`](lab-fit/feedstock.md)).
-  - **Funding.** The Navy money fits copper DED: ONR YIP FY27 (pending), the Navy ManTech BAA, America Makes' DED
+  - **Funding.** Navy and other defense money fits copper DED: ONR YIP FY27 (pending), the Navy ManTech BAA, America Makes' DED
     qualification call and DLA's strategic-materials BAA (`funding/leads/`, [`compare/`](compare/README.md) section 6).
 - **What to do this month, with no regrets.** Each of these is a drafted ping in [`pings/`](pings/README.md):
   - ask Facilities for the new circuit, and for the price of an interlocked panel on the atomizer's transformer;
   - run the Mines and Utah trial with the lab's NAB powder and a bought CuNi lot, to set the window before buying;
   - do the back-reflection study and the six CAD reconstruction children.
-- **What would move the DED to first** ([`compare/`](compare/README.md), section 5):
+- **What would move the DED to first, or start it in parallel** ([`compare/`](compare/README.md), section 5):
   - the ONR YIP being funded;
   - the atomizer failing to make usable aluminum powder, with no blended feed to fall back on;
   - first-year throughput being the only goal: the twin gives 266 compositions in the first year from the order
@@ -73,10 +73,10 @@ DED's slow steps now, not after the LPBF runs.**
 | Motion | 200 mm Z on the chamber roof (bellows); LinuxCNC on a Mesa 7I96S |
 | Substrate | 400 °C heater |
 | Gas | Flow purge at 100 L/min: 19 min to 500 ppm O₂ if well mixed, 25–40 min to NAB's 100 ppm in practice; 1.0–1.2 size-300 argon cylinders per 4-hour day |
-| Cooling | Building chilled water through a 60-plate brazed-plate heat exchanger at 25 °C: no chiller. A typical build takes 2.0 L/min, about 13 % of the atomizer's flow |
+| Cooling | Building chilled water through a brazed-plate heat exchanger at 25 °C (modeled with 60 B3-12A plates; the audit's buyable pick is a 40-plate B3-23A, not yet re-run): no chiller. A typical build takes 2.0 L/min, about 13 % of the atomizer's flow |
 
 - **Cost:** about **$73,500 expected on the same all-in basis as the LPBF's $75,500** (the fast-track model, with
-  a fuller Class 1 laser kit, facility work and approvals: $16,000 against the BOM's $5,500).
+  a Class 1 laser kit at $11,000 against the BOM's $4,500, and facility work and approvals at $16,000 against $5,500).
   - The audited BOM alone is about **$25,000 low / $54,500 expected / $171,500 high** for the machine, with the first
     month of gas and powder and 10 % contingency, or $27,000 / $59,500 / $184,500 with Facilities' work
     ([`design/audit/`](design/audit/README.md)). 34 of the 75 lines were read live on 2026-12-16 and 17, partly
@@ -87,7 +87,7 @@ DED's slow steps now, not after the LPBF runs.**
   - The high end is every line at its top at once (a Western head, Powder Motion Labs feeders, Zaber stages).
 - **What it prints, per the melt-pool model** ([`sim/meltpool/`](sim/meltpool/README.md)):
   - CuNi 90/10, CuNi 70/30 and NAB walls need about 0.4–0.7 kW of IR.
-  - Pads on a cold plate need 1.1–1.6 kW, and 20–27 % less on a 400 °C plate. So 1 kW covers naval-alloy walls,
+  - Pads on a cold plate need 1.1–1.6 kW, and 21–27 % less on a 400 °C plate. So 1 kW covers naval-alloy walls,
     and CuNi pads on a 200–400 °C plate. NAB pads need about 1.1 kW at 400 °C and 1.5 kW cold, unless the
     powder's extra absorptance holds; that is one reason to take 1.5 kW if the circuit allows (decision 3).
   - Pure-Cu walls need about 2 kW of IR at room temperature, 1–1.5 kW only with 200–400 °C preheat, or about
@@ -97,7 +97,7 @@ DED's slow steps now, not after the LPBF runs.**
   - 1 kW needs a new 208 V 40 A two-pole circuit (about $2,500 in the BOM and $4,000 in the fast-track model,
     both estimates), the interlocked atomizer-transformer panel (up to 2.5 kW), or the 45 kVA transformer (about
     1.9 kW). The Raycus laser's own wall draw has not been read; at its 1.5 kW sibling's ratio, the 40 A circuit
-    needs the heater managed.
+    needs the heater managed, and a Raycus on 208 V needs a buck-boost transformer to 230 V (BOM line C08).
   - The 1.5 kW lasers cost no more than the 1 kW ones, so the circuit sets the laser size, not the price.
 - **CAD** ([`cad/`](cad/README.md)):
   - 82 machine parts plus a 19-part robot scene, with 0 clashes in 7 build states. Motion sweeps clear by at least 5 mm, and the fiber bends at
@@ -150,7 +150,7 @@ CB 154's circuits.
 | Funding | DOE Genesis (FLAIME), NRL Al-alloy BAA, NSF MRI | ONR YIP FY27 (pending), Navy ManTech, America Makes DED call, DLA strategic-materials BAA | both; more Navy money for DED |
 | Safety | 400 W in a Class 1 box; Al dust; no Ni | 1–1.5 kW in a Class 1 box; copper back reflection; Ni fume | LPBF |
 | Room fit | benchtop; runs on 1PA-3,5 if it is free | 1.3 × 0.9 m floor, 2.1 m tall, 625 kg; new circuit; HEPA duct | LPBF |
-| Shared if both | atomizer, argon and O₂ monitor, 1070 nm eyewear, chilled-water tie-in, glovebox, UR12e powder moves, controls and safety patterns, the LSO program, people | | both |
+| Shared if both | atomizer, argon and O₂ monitor, 1070 nm eyewear (OD at 1,080 nm for the LSO to confirm), chilled-water tie-in, glovebox, UR12e powder moves, controls and safety patterns, the LSO program, people | | both |
 
 ## What each part of the study found
 

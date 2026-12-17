@@ -1,7 +1,7 @@
 # Drafted next pings for the copper DED (not posted)
 
 Drafted 2026-12-16 by the issue 469 run, in the form of the desktop LPBF's children: the reconstruction children
-348–353, the Pareto children 386–394 and the facility, back-reflection and 200 W studies (450, 451). **None of these
+348–353, the Pareto children 386–394 and the facility study, the 200 W study (450) and back reflection (451). **None of these
 has been posted.** Each one is ready to paste as a new comment on issue 469, or on PR 471, with the opus handle in
 front. The handle is left out here so that copying this file into a comment doesn't start a run by accident. Each
 child opens a PR into `claude/custom-ded-cu-20261216` (PR 471), the way the LPBF children opened PRs into PR 294's
@@ -11,7 +11,7 @@ Order:
 
 - **Wave A (decide before buying):** pings 1–3. Run them first and in parallel.
 - **Wave B (CAD fidelity):** pings 4–9, six reconstruction children like 348–353. Run them in parallel on the
-  current CAD. The fidelity roll-up has no A parts, 12 B, no C, 58 D and 31 made parts (`cad/FIDELITY.md`).
+  current CAD. The fidelity roll-up of the 82 machine parts is 3 B, 52 D and 27 made (12 B, 58 D and 31 made with the 19-part robot scene) (`cad/FIDELITY.md`).
 - **Wave C (after the build decision):** pings 10–12.
 
 Every ping ends with the same logistics block, given once at the bottom of this file. Paste it under each ping.
@@ -24,12 +24,13 @@ Every ping ends with the same logistics block, given once at the bottom of this 
 
 **Copper DED, facility check: find the circuit a 1 kW DED laser can use in CB 154.** The study in PR 471
 (`custom-ded/design/power_budget.py`, `out/power-budget.md`) found that the only possibly free circuit, the two-pole
-20 A outlet 1PA-3,5, carries a 300–400 W laser at most with the rest of the machine. A 1 kW laser needs one of two
+outlet 1PA-3,5 (20 A assumed; its breaker is not on sheet E1.0), carries a 300–400 W laser at most with the rest of the machine. A 1 kW laser needs one of three
 things:
 
 - a new 208 V 40 A two-pole circuit;
 - a 400Y/231 V panel on the atomizer's 30 kVA transformer, interlocked so the DED and the atomizer never run
-  together.
+  together;
+- a panel on the 45 kVA transformer the atomizer's maker recommended (about 1.9 kW with both running).
 
 1. Read everything the LPBF found about CB 154: PR 294's `desktop-lpbf/fast-track/day0/cb154-facility.md` and its
    chilled-water questions. Write the questions BYU Facilities must answer:
@@ -98,7 +99,7 @@ Results go in `custom-ded/analysis/back-reflection/`.
 Pings 4–9 share one body. Paste the header of each, then this body:
 
 > **Copper DED, high-fidelity reconstruction N of 6: <subsystem>.** The CuDED-1 model (PR 471, `custom-ded/cad/`)
-> draws most bought parts as envelopes: no A, 12 B, no C, 58 D and 31 made parts in `cad/FIDELITY.md`. I want each
+> draws most bought parts as envelopes: no A, 3 B, no C, 52 D and 27 made among its 82 machine parts in `cad/FIDELITY.md`. I want each
 > part as it really is: its real outline, mounting holes and bolt patterns, connectors and cable or hose exits,
 > ports, fins and handles, and the clearances those imply. Six sessions are doing this in parallel, one subsystem
 > each.
@@ -119,9 +120,9 @@ Pings 4–9 share one body. Paste the header of each, then this body:
 
 | Ping | Subsystem | Parts, and the known problem to fix |
 |---|---|---|
-| 4 | The laser and the fiber | **Parts:** the 1 kW fiber laser chassis (Raycus RFL-C1000 or MAX MFSC-1000: front and rear panels, QBH exit, interlock and control sockets, water ports, handles), the armored fiber and its bend restrictor, the roof feedthrough. **Problems:** the 727 mm Raycus box leaves only a 67 mm bend for its rear connectors, so design a separate 19-inch rack or a wider lower bay. The fiber bend is 150 mm against about 200 mm assumed for armored fiber. |
+| 4 | The laser and the fiber | **Parts:** the 1 kW fiber laser chassis (Raycus RFL-C1000 or MAX MFSC-1000: front and rear panels, QBH exit, interlock and control sockets, water ports, handles), the armored fiber and its bend restrictor, the roof feedthrough. **Problems:** the 727 mm Raycus box leaves only a 67 mm fiber bend once its rear connectors get their ~90 mm, so design a separate 19-inch rack or a wider lower bay. The fiber bend is 150 mm against about 200 mm assumed for armored fiber. |
 | 5 | The coaxial head | **Parts:** QBH collimator, focus module, protective-window cartridge, 4-jet nozzle with its water, gas and powder ports, the 3–6° tilt mount the safety study asks for, the Z bellows and the head clamp. **Problem:** check the 12 mm standoff and powder focus 2 mm below the surface against the real nozzle. |
-| 6 | Powder feeders and gas | **Parts:** two disc feeders and the lab-built weighing feeder (hopper, disc, stepper, load cell), hoses, the Y mixer, carrier-gas mass-flow controllers and the gas panel. **Problem:** the feeders currently sit on a shelf outside the frame. Check the hose bend (159 mm now) and the heel each hopper leaves. |
+| 6 | Powder feeders and gas | **Parts:** two disc feeders and the lab-built weighing feeder (hopper, disc, stepper, load cell; not in the CAD yet, so add it), hoses, the Y mixer, carrier-gas mass-flow controllers and the gas panel. **Problem:** the feeders currently sit on a shelf outside the frame. Check the hose bend (159 mm now) and the heel each hopper leaves. |
 | 7 | Motion, bed and heater | **Parts:** the 300 × 300 mm ball-screw XY table and the 200 mm Z (FUYU FSL120 or another, with a folded motor no taller than NEMA 23; the inline-motor version does not fit centered), the 400 °C heater block, insulation, plate clamps. **Also:** the energy chain, the Mesa 7I96S and drives. Check the XY table's stiffness and thermal growth. |
 | 8 | Enclosure, door, window and exhaust | **Parts:** the steel Class 1 chamber (0.38 m³), the interlocked door and its switch, the laser-safety window (OD from `custom-ded/safety/out/laser_hazard.md`), glove ports and gloves, the argon diffuser, the O₂ analyzer port, the HEPA unit and the exhaust duct. **Problems:** the machine is 2,142 mm tall against a 2.0 m target, and its 850 mm frame depth needs the CB 154 door width. |
 | 9 | Lower bay: cooling, power and safety | **Parts:** the brazed-plate heat exchanger, pump, reservoir, mixing valve, flow switches and the building chilled-water connection (`design/cooling.md`), the electrical cabinet (safety relay, contactors, power supplies, the power-budget breakers), the room O₂ monitor and the e-stops. |
@@ -181,9 +182,11 @@ comments and become the next pings.
 
 ## Logistics block (paste under every ping)
 
-> Work on your own branch started from `claude/custom-ded-cu-20261216` (PR 471), and open a PR with that branch as
-> its base. Push only to your own branch, with an explicit `git push origin HEAD:<your-branch>`. Never use the
-> action's push helper on someone else's branch, and never push to `main`. Stay inside the paths named for your
+> Work on your own `claude/<slug>` branch started from `claude/custom-ded-cu-20261216` (PR 471), and open a PR with
+> that branch as its base. If this run started on PR 471, create the branch with
+> `bash <(git show origin/main:scripts/push_new_branch.sh) claude/<slug>` (CLAUDE.md, "Opening a new PR from a run
+> started on a PR"). Push only to your own branch, with an explicit `git push origin HEAD:claude/<slug>`. Never use
+> the action's push helper on someone else's branch, never force-push, and never push to `main`. Stay inside the paths named for your
 > task, plus new files of your own, so parallel branches merge cleanly. Note anything you need from another task as
 > an open question.
 >

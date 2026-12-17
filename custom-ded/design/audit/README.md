@@ -10,8 +10,8 @@ applies the audit (see "How to apply").
 - **20 of the 54 estimate lines now carry a live price** (54 → 34 estimates): 14 in round 1 (22:55-23:33 UTC) and 6 in
   round 2 (23:59-00:26 UTC: argon P01, cabinet C06, mini PC C03, 316L powder P03, heat exchanger W01, frame tube E01).
   Three lines that already had a read were refreshed (S06 to an exact size, S07, G07). Seven lines got only a related
-  price or a near miss (E02, M01, M02, P02, G08, P07, H02) and 5 stayed blocked (S08, C08, S04, C04, G06). 36 of the
-  75 lines now have a price read on 2026-12-16/17. The facility lines (F01-F03) and the duty allowance (L02) stay
+  price or a near miss (E02, M01, M02, P02, G08, P07, H02) and 5 stayed blocked (S08, C08, S04, C04, G06). 34 of the
+  75 lines now have a price read on 2026-12-16/17, and 7 reuse the desktop LPBF's reads. The facility lines (F01-F03) and the duty allowance (L02) stay
   estimates by design.
 - **Totals if applied** (machine with the first month, plus 10 % contingency, rounded to the nearest $500; exact
   sums in [`totals-audited.md`](totals-audited.md)):
