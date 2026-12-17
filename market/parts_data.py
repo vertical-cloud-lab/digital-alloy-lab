@@ -73,7 +73,7 @@ PART_SOURCES = {
         title="Qualification of 3D-printed titanium volume-optimized propulsion tanks for small satellites (SmallSat 2024, SSC24-XI-06)",
         org="Space Dynamics Laboratory, Velo3D, ATI Additive Manufacturing Products", date="2024-08-07",
         url="https://digitalcommons.usu.edu/smallsat/2024/all2024/128",
-        used_for="qualification campaign (600 psi proof, 1,875 psi burst, 1,005 cycles, 14.1 Grms), 7.12 kg tank; SDL's estimate of half-ESPA tanks under $40K in 8-12 weeks, as recorded in the reference-parts catalog (the PDF sits behind a bot check from the runner, so the wording was not re-read here)"),
+        used_for="qualification campaign (600 psi proof, 1,875 psi burst, 1,005 cycles, 14.1 Grms), 7.12 kg tank; SDL's estimate of half-ESPA tanks under $40K in 8-12 weeks, from the full paper (viewcontent.cgi?article=5934) as read by the reference-parts catalog through the lab network on 2026-12-13 (catalog P104, source S2); the PDF shows a bot check to the runner, so this thread re-read only the abstract ('significantly faster lead times, yielding a much lower cost')"),
     "sdl_brochure": dict(
         title="Small satellite propulsion tanks: volume-optimized metal AM solutions (SDL/24-3291)",
         org="Space Dynamics Laboratory", date="2024",

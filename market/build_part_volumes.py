@@ -37,7 +37,7 @@ THREAD3 = {
     "P5-kickbracket": (57910, 366800, 492, 2601),
     "P6-horn": (47910, 228500, 75, 292),
 }
-THREAD3_REF = "thread 3 qualification/summary.csv @0799ca6e"
+THREAD3_REF = "thread 3 qualification/summary.csv @32523ee8"
 
 COLUMNS = [
     "part_id", "part_short", "counted_short", "part", "market_family", "scope", "customer_type", "role", "counts_in_total",
@@ -66,13 +66,11 @@ def money(x):
     if x is None or x == "":
         return ""
     x = float(x)
-    if abs(x) >= 1e9:
-        return f"${x / 1e9:.2f}B"
-    if abs(x) >= 1e6:
-        return f"${x / 1e6:.2f}M"
-    if abs(x) >= 1e3:
-        return f"${x / 1e3:.1f}K"
-    return f"${x:,.0f}"
+    sign = "-" if x < 0 else ""
+    for div, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if abs(x) >= div:
+            return f"{sign}${abs(x) / div:.3g}{suf}"
+    return f"{sign}${abs(x):,.0f}"
 
 
 def num(x):
@@ -197,8 +195,20 @@ def update_readme(rows):
         if r["customer_type"] == "all (total)":
             continue
         seg.append(f"| `{r['part_id']}` | {r['customer_type']} | {r['role']} | {num(r.get('units_mid', ''))} | {r.get('example_buyers', '')} | {r.get('evidence', '')} |")
+    nonaero = ["| Sector | Who buys | Example buyers | Typical parts (alloys) | Volume | Price | Conventional route | Qualification | Sources |",
+               "|---|---|---|---|---|---|---|---|---|"]
+    for r in NONAERO:
+        parts = r.get("typical_parts", "") + (f" ({r['alloys']})" if r.get("alloys") else "")
+        nonaero.append("| " + " | ".join([
+            f"**{r['sector']}**", r.get("customer_types", ""), r.get("example_buyers", ""), parts,
+            r.get("units_per_yr_note", ""), r.get("price_note", ""), r.get("conventional_route_note", ""),
+            r.get("qualification", ""), ", ".join(f"`{k}`" for k in r.get("sources", "").split(";") if k)]) + " |")
+    srcs = []
+    for k, s in sorted(SOURCES.items()):
+        title = f"[{s['title']}]({s['url']})" if s.get("url") else s["title"]
+        srcs.append(f"- `{k}`: {title}. {s.get('org', '')}, {s.get('date', '')}. *Used for:* {s.get('used_for', '')}")
     text = readme.read_text()
-    for name, body in (("summary", lines), ("segments", seg)):
+    for name, body in (("summary", lines), ("segments", seg), ("nonaero", nonaero), ("sources", srcs)):
         start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
         if start in text and end in text:
             pre, rest = text.split(start, 1)
