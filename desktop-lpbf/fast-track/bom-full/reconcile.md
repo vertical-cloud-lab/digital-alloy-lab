@@ -60,7 +60,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | G10d | FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4 FNPT, for the 10 ft hose that ships with the 78595 | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
 | S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiri | 1.0 | $1,000-$1,000 | $848 | $848 | -$152 | 13 | 12 |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube | 2.0 | $222-$222 | $239 | $239 | $17.72 | 10 | 10 |
-| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | 1.0 | $350-$600 | $2,176 | $1,247 | $1,701 | 85 | 63 |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | 1.0 | $350-$600 | $2,170 | $1,246 | $1,695 | 85 | 63 |
 | F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen (1 x 2-1/2 x 12 in.), ~7 substrates (1/4 x 2-1/2 x 36 in.),  | 1.0 | $421-$600 | $119 | $57.30 | -$391 | 6 | 1 |
 | MON1 | Layer camera: Raspberry Pi HQ Camera (IMX477), 16 mm C-mount lens, Thorlabs FESH1000 short-pass in the camera port (MK-1 | 1.0 | $320-$340 | $819 | $819 | $489 | 8 | 7 |
 | MON1b | 8 mm C-mount lens for the layer camera on FT-1's 112 x 51 plate (MON1's 16 mm stays for the Ø40 bed) and its shorter pos | 1.0 | $170-$256 | $176 | $176 | -$37.24 | 2 | 2 |

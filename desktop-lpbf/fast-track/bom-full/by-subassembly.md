@@ -234,7 +234,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-29 | made part (outside) | MK-29d Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper): CNC at Xometry, economy tier, with the drawing's callouts | Xometry | MK-29d on Xometry quote Q41-3987-0570 | 1 each | 0 | 0 | $157 | CAD | B0171 |
 | MK-30 | made part (outside) | MK-30 T3 overflow cup (inside 7.4 x 58 x 20.7): CNC at Xometry, economy tier, with the drawing's callouts | Xometry | MK-30 on Xometry quote Q41-3987-0570 | 1 each | 0 | 0 | $162 | CAD | B0172 |
 | M2 | motion | Zaber X-VSR20A-E01 vertical lift stage, 20 mm travel, 100 N (the piston drive, under the floor) | Zaber | X-VSR20A-E01 | 1 each | 0 | 1 | $3,025 | CAD | B0176 |
-| MK-01 | nut | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | Bolt Depot | 2565 | 4 each | 4 | 0 | $0.72 | CAD | B0177 |
+| MK-01 | nut | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | Bolt Depot | 2565 | 2 each | 2 | 0 | $0.36 | CAD | B0177 |
 | MK-25 | pin | Dowel pin, 4 mm dia x 8 mm, m6, stainless (T3 heater plate to substrate) |  |  | 2 each | 0 | 0 | $1.80 | CAD | B0178 |
 | C5 | power supply | Zaber PS14S-48V37 power supply, 48 V 3.75 A, with its 48 V cord and IEC C13 to NEMA 5-15P AC cord (both stages) | Zaber | PS14S-48V37 | 1 each | 0 | 1 | $112 | CAD | B0179 |
 | M4 | raw stock | Ground flat stock for the FT-0 spreader bar, 1/2 x 1-1/4 in., cut to 48 x 12 x 30 with shims | McMaster-Carr |  | 0 each | 1 | 0 | $0.00 | CAD | B0180 |
@@ -640,7 +640,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Raw stock for made parts
 
-34 lines, $1,265 in FT-1.
+34 lines, $1,259 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -666,7 +666,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | F1t | raw stock | 6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length | Speedy Metals | p-2290 | 7 in | 0 | 0 | $6.16 | CAD | B0515 |
 | F1t | raw stock | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | Speedy Metals | p-2445 | 6 in | 0 | 0 | $4.80 | CAD | B0521 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | Speedy Metals | p-2453 | 8 in | 8 | 8 | $18.88 | CAD | B0522 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | Speedy Metals | p-2464 | 5 in | 5 | 5 | $15.40 | CAD | B0523 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | Speedy Metals | p-2464 | 3 in | 3 | 3 | $9.24 | CAD | B0523 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | Speedy Metals | p-2467 | 7 in | 5 | 5 | $33.67 | CAD | B0524 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 0 in | 0 | 4 | $0.00 | CAD | B0525 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | Speedy Metals | p-2501 | 13 in | 0 | 6 | $36.79 | CAD | B0526 |

@@ -1,19 +1,19 @@
 # FT-1's full bill of materials, down to the screw
 
-**FT-1, with all three of its beds: 417 unique orderable parts, 1,914 pieces (2,213 with spares) and 59 parts bought by length. They cost $68,500 if the lab makes the made parts (the shop route, as parts.csv prices it), or $61,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.**
+**FT-1, with all three of its beds: 417 unique orderable parts, 1,912 pieces (2,211 with spares) and 59 parts bought by length. They cost $68,500 if the lab makes the made parts (the shop route, as parts.csv prices it), or $61,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.**
 
 | | FT-1 | FT-0 | FT-1V |
 |---|---|---|---|
 | unique orderable parts | 417 | 355 | 407 |
-| pieces (parts sold by the piece, pair or set) | 1,914 | 1,759 | 1,897 |
-| pieces with spares | 2,213 | 2,016 | 2,192 |
+| pieces (parts sold by the piece, pair or set) | 1,912 | 1,757 | 1,897 |
+| pieces with spares | 2,211 | 2,014 | 2,192 |
 | parts bought by length (extrusion, tube, wire, stock) | 59 | 51 | 58 |
 | services and charges (shop time, outside EDM, 80/20 cuts and taps) | 7 | 5 | 5 |
-| **cost, shop route** | **$68,334** | $53,473 | $75,038 |
+| **cost, shop route** | **$68,327** | $53,466 | $75,032 |
 | cost, outside route | $61,729 | $49,899 | $69,416 |
 | parts.csv, low-high | $48,305-$77,851 | $34,814-$57,538 | $54,630-$82,069 |
 
-On the outside route FT-1 has 440 unique parts and 1,955 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
+On the outside route FT-1 has 440 unique parts and 1,953 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
 
 Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), on the model as of this branch's base (`claude/desktop-lpbf-fast-track`, 2026-12-16).
 
@@ -55,13 +55,13 @@ Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 468 vendor pages read through the lab Pi's browser on 2026-12-16 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 512 vendor pages read through the lab Pi's browser on 2026-12-16 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
 | boltdepot.com | 174 | 88 |
+| automationdirect.com | 92 | 0 |
 | mscdirect.com | 82 | 0 |
-| automationdirect.com | 48 | 0 |
 | speedymetals.com | 38 | 0 |
 | digikey.com | 29 | 0 |
 | 8020.net | 17 | 0 |
@@ -104,13 +104,13 @@ Every parts.csv row with a quantity maps to the BOM lines that replace it ([`rec
 
 | | parts.csv FT-1 | BOM FT-1, shop route | BOM FT-1, outside route |
 |---|---|---|---|
-| total | $48,305-$77,851 | $68,334 | $61,729 |
+| total | $48,305-$77,851 | $68,327 | $61,729 |
 
 Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 | id | parts.csv item | parts.csv | BOM | BOM - midpoint |
 |---|---|---|---|---|
-| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | $350-$600 | $2,176 | +$1,701 |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | $350-$600 | $2,170 | +$1,695 |
 | S20 | Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA | $0.00-$3,190 | $3,190 | +$1,595 |
 | P1 | Inert glovebox for powder loading (if the lab has none free) | $0.00-$2,730 | $2,730 | +$1,365 |
 | L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) and the sca | $1,000-$2,500 | $550 | -$1,200 |

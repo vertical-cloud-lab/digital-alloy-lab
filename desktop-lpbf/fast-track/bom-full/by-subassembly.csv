@@ -190,7 +190,7 @@ Bed and piston drive,MK-29,B0170,made part (outside),"MK-29c Ø25 heater plate (
 Bed and piston drive,MK-29,B0171,made part (outside),"MK-29d Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper): CNC at Xometry, economy tier, with the drawing's callouts",Xometry,MK-29d on Xometry quote Q41-3987-0570,each,0.0,1.0,0.0,156.88,156.88,CAD,outside
 Bed and piston drive,MK-30,B0172,made part (outside),"MK-30 T3 overflow cup (inside 7.4 x 58 x 20.7): CNC at Xometry, economy tier, with the drawing's callouts",Xometry,MK-30 on Xometry quote Q41-3987-0570,each,0.0,1.0,0.0,161.85,161.85,CAD,outside
 Bed and piston drive,M2,B0176,motion,"Zaber X-VSR20A-E01 vertical lift stage, 20 mm travel, 100 N (the piston drive, under the floor)",Zaber,X-VSR20A-E01,each,0.0,1.0,1.0,3025.0,3025.0,CAD,
-Bed and piston drive,MK-01,B0177,nut,"Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs)",Bolt Depot,2565,each,4.0,4.0,0.0,0.18,0.72,CAD,
+Bed and piston drive,MK-01,B0177,nut,"Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs)",Bolt Depot,2565,each,2.0,2.0,0.0,0.18,0.36,CAD,
 Bed and piston drive,MK-25,B0178,pin,"Dowel pin, 4 mm dia x 8 mm, m6, stainless (T3 heater plate to substrate)",,,each,0.0,2.0,0.0,0.9,1.8,CAD,
 Bed and piston drive,C5,B0179,power supply,"Zaber PS14S-48V37 power supply, 48 V 3.75 A, with its 48 V cord and IEC C13 to NEMA 5-15P AC cord (both stages)",Zaber,PS14S-48V37,each,0.0,1.0,1.0,112.0,112.0,CAD,
 Bed and piston drive,M4,B0180,raw stock,"Ground flat stock for the FT-0 spreader bar, 1/2 x 1-1/4 in., cut to 48 x 12 x 30 with shims",McMaster-Carr,,each,1.0,0.0,0.0,55.0,0.0,CAD,
@@ -559,7 +559,7 @@ Raw stock for made parts,F1,B0514,raw stock,"6061-T6511 aluminum flat bar, extru
 Raw stock for made parts,F1t,B0515,raw stock,"6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length",Speedy Metals,p-2290,in,0.0,7.0,0.0,0.88,6.16,CAD,shop
 Raw stock for made parts,F1t,B0521,raw stock,"6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length",Speedy Metals,p-2445,in,0.0,6.0,0.0,0.8,4.8,CAD,shop
 Raw stock for made parts,F1,B0522,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Speedy Metals,p-2453,in,8.0,8.0,8.0,2.36,18.88,CAD,shop
-Raw stock for made parts,F1,B0523,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Speedy Metals,p-2464,in,5.0,5.0,5.0,3.08,15.4,CAD,shop
+Raw stock for made parts,F1,B0523,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Speedy Metals,p-2464,in,3.0,3.0,3.0,3.08,9.24,CAD,shop
 Raw stock for made parts,F1,B0524,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Speedy Metals,p-2467,in,5.0,7.0,5.0,4.81,33.67,CAD,shop
 Raw stock for made parts,F1,B0525,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Speedy Metals,p-2472,in,0.0,0.0,4.0,9.43,0.0,CAD,shop
 Raw stock for made parts,F1,B0526,raw stock,"6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length",Speedy Metals,p-2501,in,0.0,13.0,6.0,2.83,36.79,CAD,shop

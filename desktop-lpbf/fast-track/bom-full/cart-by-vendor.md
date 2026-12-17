@@ -27,8 +27,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | eBay (China) | 1 | $809 |
 | (not chosen) | 1 | $800 |
 | Instrumart (Alpha Omega) | 1 | $791 |
-| Speedy Metals | 25 | $738 |
 | Solutions Direct (Saginaw) | 2 | $734 |
+| Speedy Metals | 25 | $732 |
 | Swagelok | 8 | $643 |
 | JMAC Supply (Macurco) | 1 | $554 |
 | TEYU (S&A), sold by Sign-In Global | 1 | $550 |
@@ -444,7 +444,14 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | PMP-24 | Sample pump for the trace analyzer, 24 VDC (Alpha Omega PMP-24): only if the box can't push the sample | 1 x 1 each | $791 | $791 |  | B0420 | [link](https://www.instrumart.com/products/45835/aoi-pmp-24-sample-pump) |
 
-## Speedy Metals: $738
+## Solutions Direct (Saginaw): $734
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| SCE-16EL1208SSLP | 304 stainless NEMA 4X wall-mount box, 16 x 12 x 8 in., 0.075 in., concealed hinges, quarter-turn latch, poured-in-place gasket (Saginaw) | 1 x 1 each | $694 | $694 |  | B0093 | [link](https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp) |
+| SCE-DLSBB | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB | 1 x 1 each | $40.00 | $40.00 |  | B0088 |  |
+
+## Speedy Metals: $732
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -463,7 +470,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | p-2366 | 6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length | 10 x 1 in | $8.71 | $87.10 | shop | B0520 | [link](https://www.speedymetals.com/p-2366-2-x-4-6061-t6511-aluminum-extruded.aspx) |
 | p-2445 | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | 6 x 1 in | $0.80 | $4.80 | shop | B0521 | [link](https://www.speedymetals.com/p-2445-1-rd-6061-t6511-aluminum-extruded.aspx) |
 | p-2453 | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | 8 x 1 in | $2.36 | $18.88 | shop | B0522 | [link](https://www.speedymetals.com/p-2453-1-34-rd-6061-t6511-aluminum-extruded.aspx) |
-| p-2464 | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | 5 x 1 in | $3.08 | $15.40 | shop | B0523 | [link](https://www.speedymetals.com/p-2464-2-rd-6061-t6511-aluminum-extruded.aspx) |
+| p-2464 | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | 3 x 1 in | $3.08 | $9.24 | shop | B0523 | [link](https://www.speedymetals.com/p-2464-2-rd-6061-t6511-aluminum-extruded.aspx) |
 | p-2467 | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | 7 x 1 in | $4.81 | $33.67 | shop | B0524 | [link](https://www.speedymetals.com/p-2467-2-12-rd-6061-t6511-aluminum-extruded.aspx) |
 | p-2501 | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | 13 x 1 in | $2.83 | $36.79 | shop | B0526 | [link](https://www.speedymetals.com/p-2501-1-34-sq-6061-t6511-aluminum-extruded.aspx) |
 | p-2505 | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | 3 x 1 in | $5.78 | $17.34 | shop | B0527 | [link](https://www.speedymetals.com/p-2505-2-12-sq-6061-t6511-aluminum-extruded.aspx) |
@@ -473,13 +480,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | pc-4469 | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length | 11 x 1 in | $0.61 | $6.71 | shop | B0531 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
 | pc-4469-8276 | Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lines | 2 x 48 in | $26.40 | $52.80 |  | B0297 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
 | pc-4477-8276 | Tube, 304 stainless, annealed, 3/4 in. OD x 0.065 in. wall, cut to 60 in.: the exhaust tee's stub | 1 x 60 in | $30.00 | $30.00 |  | B0298 | [link](https://www.speedymetals.com/pc-4477-8276-34-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) |
-
-## Solutions Direct (Saginaw): $734
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| SCE-16EL1208SSLP | 304 stainless NEMA 4X wall-mount box, 16 x 12 x 8 in., 0.075 in., concealed hinges, quarter-turn latch, poured-in-place gasket (Saginaw) | 1 x 1 each | $694 | $694 |  | B0093 | [link](https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp) |
-| SCE-DLSBB | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB | 1 x 1 each | $40.00 | $40.00 |  | B0088 |  |
 
 ## Swagelok: $643
 
@@ -675,7 +675,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 22817 | Socket button head screw, M3 x 0.5 x 6 mm, 316 stainless (hopper end wall to the arm, from inside) | 6 x 1 each | $0.11 | $0.66 |  | B0231 | [link](https://boltdepot.com/Product-Details?product=22817) |
 | 24863 | Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their heater plate) | 7 x 1 each | $0.09 | $0.63 |  | B0189 | [link](https://boltdepot.com/Product-Details?product=24863) |
 | 24894 | Socket head cap screw, M3 x 0.5 x 14 mm, 316 stainless: MK-11a (slot nozzle) to the well block | 4 x 1 each | $0.12 | $0.48 |  | B0290 | [link](https://boltdepot.com/Product-Details?product=24894) |
-| 2565 | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | 6 x 1 each | $0.18 | $1.08 |  | B0177 | [link](https://boltdepot.com/Product-Details?product=2565) |
+| 2565 | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | 4 x 1 each | $0.18 | $0.72 |  | B0177 | [link](https://boltdepot.com/Product-Details?product=2565) |
 | 25700 | Socket set screw, M3 x 0.5 x 8 mm, dog point, 18-8 stainless (heater plate onto the piston rod's dimple) | 4 x 1 each | $0.11 | $0.44 |  | B0190 | [link](https://boltdepot.com/Product-Details?product=25700) |
 | 391 | 1/2-13 x 1-1/4 in. hex head cap screw, grade 5 steel, zinc plated | 4 x 1 each | $0.73 | $2.92 |  | B0078 | [link](https://boltdepot.com/Product-Details?product=391) |
 | 4396 | #10-24 x 5/8 in. socket button head cap screw, 18-8 stainless | 6 x 1 each | $0.11 | $0.66 |  | B0013 | [link](https://boltdepot.com/Product-Details?product=4396) |

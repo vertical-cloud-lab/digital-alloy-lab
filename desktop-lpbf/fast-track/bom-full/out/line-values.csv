@@ -29,7 +29,7 @@ bed-recoater.csv,34,B0199,MK-07,model,,seal,"O-ring AS568-112 (1/2 in. ID x 3/32
 bed-recoater.csv,35,B0200,MK-07,model,,seal,"O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal)",Bed and piston drive,1.0,9.3,9.3,1.0,9.3,9.3,1.0,9.3,9.3
 bed-recoater.csv,36,B0147,MK-07,fixed,,consumable,"High-vacuum silicone grease, Molykote, 100 g tube (the rod gland's O-rings: 'a lightly greased O-ring gland')",Bed and piston drive,1.0,75.16,75.16,1.0,75.16,75.16,1.0,75.16,75.16
 bed-recoater.csv,37,B0148,MK-06,model,,consumable,"Vacuum-compatible high-temperature epoxy, 4 g packets, 10 a pack (the piston rods' 15 mm potted lead plugs)",Bed and piston drive,1.0,90.58,90.58,1.0,90.58,90.58,1.0,90.58,90.58
-bed-recoater.csv,38,B0177,MK-01,model,,nut,"Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs)",Bed and piston drive,4.0,1.08,1.08,4.0,1.08,1.08,0.0,0.0,0.0
+bed-recoater.csv,38,B0177,MK-01,model,,nut,"Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs)",Bed and piston drive,2.0,0.72,0.72,2.0,0.72,0.72,0.0,0.0,0.0
 bed-recoater.csv,39,B0194,MK-15,model,,screw,"Socket head screw, M5 x 0.8 x 12 mm, 316 stainless (bracket plate up into the riser)",Bed and piston drive,0.0,0.0,0.0,4.0,11.47,11.47,4.0,11.47,11.47
 bed-recoater.csv,40,B0196,MK-15,model,,screw,"Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts)",Bed and piston drive,0.0,0.0,0.0,4.0,15.3,15.3,4.0,15.3,15.3
 bed-recoater.csv,41,B0204,MK-15,model,,t-nut,"Drop-in T-slot nut with spring tab, M6, for 30 mm (8 mm slot) rail, zinc-plated steel",Bed and piston drive,0.0,0.0,0.0,4.0,12.86,12.86,4.0,12.86,12.86
@@ -482,7 +482,7 @@ stock-services.csv,12,B0515,F1t,fab,shop,raw stock,"6061-T6511 aluminum flat bar
 stock-services.csv,13,B0512,F1,fab,shop,raw stock,"6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length",Raw stock for made parts,6.0,3.12,0.0,6.0,3.12,0.0,6.0,3.12,0.0
 stock-services.csv,14,B0525,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,4.0,37.72,0.0
 stock-services.csv,15,B0524,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Raw stock for made parts,5.0,24.05,0.0,7.0,33.67,0.0,5.0,24.05,0.0
-stock-services.csv,16,B0523,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Raw stock for made parts,5.0,15.4,0.0,5.0,15.4,0.0,5.0,15.4,0.0
+stock-services.csv,16,B0523,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Raw stock for made parts,3.0,9.24,0.0,3.0,9.24,0.0,3.0,9.24,0.0
 stock-services.csv,17,B0522,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Raw stock for made parts,8.0,18.88,0.0,8.0,18.88,0.0,8.0,18.88,0.0
 stock-services.csv,18,B0521,F1t,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,6.0,4.8,0.0,0.0,0.0,0.0
 stock-services.csv,19,B0527,F1,fab,shop,raw stock,"6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length",Raw stock for made parts,3.0,17.34,0.0,3.0,17.34,0.0,3.0,17.34,0.0
