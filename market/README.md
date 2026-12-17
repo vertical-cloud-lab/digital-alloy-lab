@@ -73,12 +73,13 @@ prices are in 2025-2026 US dollars per part; older figures are converted with CP
    times and costs. On those, a 40% faster qualification is worth most for P5, about $8M. Thread 3 puts
    sustainment approvals at 16-85 months, and while one is pending the depots keep conventional stock on the
    shelf. P3 comes next at about $5M: an engine part takes one to three years and $3M-$24M to qualify. A faster
-   qualification is worth least for P6 and P4, about $0.2M and $0.4M. P6's qualification is already short and
+   qualification is worth least for P6 and P4, about $0.2M and $0.3M. P6's qualification is already short and
    cheap. P4's printed brackets cost more than machined ones, and the fuel they save is modest at Laureijs et
    al.'s fuel values.
 4. **Printing is not always cheaper.** At the mid estimates a printed titanium bracket (P4) costs about twice what
-   a conventional one does: $2,480 against $1,250, both estimates. Its row shows a loss per part. Its value is weight (fuel burned over the aircraft's
-   life) and titanium lead times. So P4's benefit column counts the fuel saved by converting more brackets.
+   a conventional one does: $2,480 against $1,250, both estimates. Its row shows a loss per part. Its value lies
+   in weight (fuel burned over the aircraft's life) and in titanium lead times, so P4's benefit column counts the
+   fuel saved by converting more brackets.
 5. **Aluminum (DAL issue 279) has better targets than the feed horn.** P6 carries the smallest value of a faster
    qualification of the six.
    Two larger aluminum markets sit next to it. One is waveguides and RF filters on the same satellites (about
@@ -358,9 +359,10 @@ read are saved as `edison/analysis/files/input_*.csv`, and their sha256 matches 
   - A display bug printed $1,950 as "$1.9K". The fix is in `money()`.
 - **Monte Carlo and sensitivity:** below. `sensitivity.py` reruns them on the corrected CSV.
 
-**Ranges and sensitivity** ([`sensitivity.py`](sensitivity.py), rerun on the corrected CSV with the same assumptions;
-Edison's own numbers on the earlier CSV agree within a few percent). Units, printed price and yearly benefit are drawn
-independently from triangular distributions, with benefit at 0.5x, 1x and 2x its mid, over 10,000 draws:
+**Ranges and sensitivity** ([`sensitivity.py`](sensitivity.py), run on the current CSV). Edison's first audit used the
+same assumptions on an earlier version of the CSV, and its results matched this script's on that version. Units,
+printed price and yearly benefit are drawn independently from triangular distributions, with benefit at 0.5x, 1x
+and 2x its mid, over 10,000 draws:
 
 <!-- sensitivity:start -->
 | Part | Annual spend, P10 / P50 / P90 | Value of a 40% faster qualification, P10 / P50 / P90 | Ranks first by that value | Input that moves the value most |
