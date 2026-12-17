@@ -435,6 +435,45 @@ capacitance at 0 V. Bold is under bom-full's 100 kHz target for the PDA36A2:
 | 10 MV/A | none (its stray 0.2 pF), **80 kHz** | none (its stray 0.2 pF), **80 kHz** |
 <!-- END pd-tia -->
 
+**An ngspice check** (`python pd_sim.py`) runs the stage with TI's own OPA380 model, which the script downloads from
+ti.com and checks against its sha256 (it is TI's, so it isn't committed here). Each gain has its feedback capacitor
+from equation 1, the gain switch's on-resistance and capacitances, and each diode's capacitance and shunt resistance
+from its datasheet. Bandwidth and noise are taken at mid-scale, as TI's own curves are; the step starts from dark:
+
+<!-- BEGIN pd-sim -->
+| Diode | Gain | C<sub>F</sub> | Bandwidth: equation 2, ngspice (peaking) | 10-90 % rise, overshoot | From dark with the first draft's 0.1 V reference | Output noise to 20 MHz | Input noise at 10 kHz (NEP) | Full scale |
+|---|---|---:|---|---|---|---:|---|---:|
+| MTPD1346D-100 | 10 kV/A | 4.76 pF | 4.73 MHz, 4.68 MHz (0.0 dB) | 75 ns, 4 % | 2.29 MHz (4.4 dB) | 0.25 mV rms | 7.56 pA/√Hz (17.99 pW/√Hz at 1070 nm) | 928.6 µW at 1070 nm |
+| MTPD1346D-100 | 100 kV/A | 1.51 pF | 1.49 MHz, 1.38 MHz (0.0 dB) | 252 ns, 2 % | 741 kHz (4.2 dB) | 0.45 mV rms | 0.98 pA/√Hz (2.33 pW/√Hz at 1070 nm) | 92.9 µW at 1070 nm |
+| MTPD1346D-100 | 1 MV/A | 0.48 pF | 473 kHz, 372 kHz (0.0 dB) | 909 ns, 0 % | 219 kHz (1.9 dB) | 0.84 mV rms | 0.36 pA/√Hz (0.86 pW/√Hz at 1070 nm) | 9.3 µW at 1070 nm |
+| MTPD1346D-100 | 10 MV/A | 0.20 pF | 80 kHz, **59 kHz** (0.0 dB) | 6.06 µs, 0 % | 35 kHz (0.0 dB) | 1.78 mV rms | 0.31 pA/√Hz (0.75 pW/√Hz at 1070 nm) | 0.9 µW at 1070 nm |
+| BPW 34 S | 10 kV/A | 5.19 pF | 4.34 MHz, 4.37 MHz (0.0 dB) | 78 ns, 4 % | 2.14 MHz (4.5 dB) | 0.26 mV rms | 7.52 pA/√Hz (12.13 pW/√Hz at 850 nm) | 629.0 µW at 850 nm |
+| BPW 34 S | 100 kV/A | 1.64 pF | 1.37 MHz, 1.29 MHz (0.0 dB) | 273 ns, 2 % | 692 kHz (4.2 dB) | 0.47 mV rms | 0.96 pA/√Hz (1.55 pW/√Hz at 850 nm) | 62.9 µW at 850 nm |
+| BPW 34 S | 1 MV/A | 0.52 pF | 434 kHz, 347 kHz (0.0 dB) | 989 ns, 0 % | 200 kHz (1.9 dB) | 0.89 mV rms | 0.38 pA/√Hz (0.61 pW/√Hz at 850 nm) | 6.3 µW at 850 nm |
+| BPW 34 S | 10 MV/A | 0.20 pF | 80 kHz, **60 kHz** (0.0 dB) | 6.06 µs, 0 % | 33 kHz (0.0 dB) | 2.02 mV rms | 0.34 pA/√Hz (0.55 pW/√Hz at 850 nm) | 0.6 µW at 850 nm |
+
+Simulated 2026-12-17 in ngspice with TI's OPA380 model (SBOC035 rev. B). Bold is under bom-full's 100 kHz target.
+
+Sources of the diode figures: MTPD1346D-100: Marktech's datasheet (2024-12-03): 60 pF at 0 V, a shunt resistance of 2 MΩ (typical, at 10 mV), and 0.42 A/W at 1070 nm from its quantum-efficiency curve (about 49 %); BPW 34 S: ams OSRAM's datasheet: 72 pF at 0 V and 0.62 A/W at 850 nm; a shunt resistance of 1 GΩ (estimate, from its 2 nA dark current at 10 V).
+<!-- END pd-sim -->
+
+What it shows:
+
+- **Equation 1's capacitors give a flat response,** and TI's model lands 1-26 % below equation 2's bandwidth, the
+  gap growing with gain. **The top gain, 10 MV/A, misses the 100 kHz target** (about 60 kHz). 1 MV/A, at about
+  370 kHz, is the highest gain that meets it. A 3 MΩ fourth resistor would (182 kHz in the same model, with 0.27 pF
+  and no peaking), unless a slow, sensitive range is wanted.
+- **The reference moved from 0.1 V to 0.5 V.** With the anode and the non-inverting input at 0.1 V, the output
+  idles just above the OPA380's swing limit, and near dark the loop slows and peaks: at 100 kV/A the bandwidth
+  halves to about 740 kHz, with 4 dB of peaking. From 0.25 V up the response is the same from dark to full scale.
+  The cost is a tenth of the output range (0.5-4.4 V), which the scaling stage takes back.
+- **Noise:** at 10 kHz the OPA380's own voltage noise (67 nV/√Hz there, from its auto-zero design) sets the input
+  noise at the low gains, 7.6 pA/√Hz at 10 kV/A. At the high gains the feedback resistor and the InGaAs diode's low
+  2 MΩ shunt resistance set it, about 0.3 pA/√Hz. The output noise up to the PicoScope's 20 MHz leaves 66-84 dB
+  between it and full scale; a filter at each gain's bandwidth would gain more.
+- **Not checked here:** the OPA2810 scaling stage, the trip comparator, the layout's parasitics, and interference
+  from the laser's supply and the stepper drives. Those are the third drafted ping's work ([`pings.md`](pings.md)).
+
 **Why later:** MON4, MON8 and MON10 are deferred until after first coupons (budget-35k cuts 1 and 3), so there is
 nothing to amplify before then. And a transimpedance amplifier beside a 400 W laser's supply and stepper drivers
 lives or dies by its layout and shielding, which is easier to get right once the cabinet is built and its noise can

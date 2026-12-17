@@ -55,7 +55,7 @@ PARTS = [
            "by a DIP switch like the PDA36A2's gain knob", "TMUX6104PWR", 1, "return"),
     ("pd", "low-noise 5 V for the TIA, from the +12 V (the OPA380 runs on 2.7-5.5 V)", "ADP7118ARDZ-5.0-R7", 1,
            "return"),
-    ("pd", "dual op amp on ±12 V: the TIA's 0-4.4 V scaled to 0-10 V for the PicoScope, and a copy for the trip",
+    ("pd", "dual op amp on ±12 V: the TIA's 0.5-4.4 V scaled to 0-10 V for the PicoScope, and a copy for the trip",
            "OPA2810IDR", 1, "return"),
     ("pd", "SMA jack: the return signal out to the PicoScope", "132134", 1, "return"),
     ("pd", "fast comparator: the trip, against a threshold set at commissioning", "TLV3501AIDBVR", 1, "return"),
