@@ -1,0 +1,20 @@
+{
+ "hole_groups": 49,
+ "holes": 183,
+ "hole_groups_without_a_joint": [],
+ "hole_groups_in_two_joints": [],
+ "hole_rows_out_of_range": [],
+ "v4_fastener_steps_S1_to_FT1_without_a_joint": [],
+ "v4_steps_in_two_joints": [],
+ "joints_whose_proc_matches_nothing": [],
+ "ft1_screw_rows_in_bom": 63,
+ "ft1_screw_rows_without_a_joint": [],
+ "bom_lines_not_in_bom": [],
+ "banners": 51,
+ "banners_without_an_answer": [],
+ "answers_for_no_banner": [],
+ "snug_left_S1_to_FT1": [],
+ "classes_unused": [],
+ "ok": true,
+ "snug_note": "snug_left_S1_to_FT1 lists v4 steps still marked snug in procedure.yaml: empty once apply_procedure.py has run"
+}

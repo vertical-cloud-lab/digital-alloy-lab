@@ -34,7 +34,7 @@ Flags raised while resolving them:
 | B5 | Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5) | 6.81 | 4 | (bought 30-4302s) | the two brackets' M6 holes: 2 legs on B5's plate, 2 on the mast | drawn in the same part | Bolt Depot 6644 M6 x 12 button head (4, frame.csv) + 80/20 13117 T-nuts for the mast legs | the 4 screws are drawn inside this same model part, which holes.py doesn't match against its own holes; the plate's 2 M6 taps are missing from B5's drawing (frame-holes B5 C) |
 | MK-03 | Well block, Ø40.00 bore (MK-03) | 2.5 | 11 | MK-03 C (4), D (2), E (2), F (3) | M3 taps | counted, not drawn | C: Bolt Depot 22476 M3 x 35 SHCS 316 (4, up through the Macor standoffs); D: Bolt Depot 24894 M3 x 14 SHCS 316 (2, slot nozzle MK-11a); E: Bolt Depot 6382 M3 x 16 SHCS (2, exhaust collector MK-11b); F: McMaster 92290A113 M3 x 8 SHCS 316 (3, the Ø25 sleeve MK-29a, Ø25 bed only) |  |
 | MK-04 | Heater plate Ø39.8 x 24 (MK-04) | 1.6 | 3 | MK-04 C | M2 taps for the substrate | counted, not drawn | Bolt Depot 24863 M2 x 8 flat head 316 (3) | the substrate disc's table (MK-05 A) says M2 x 4, which can't reach through the 6 mm disc; the BOM orders x 8 |
-| MK-04 | Heater plate Ø39.8 x 24 (MK-04) | 2.5 | 1 | MK-04 D | M3 tap for the dog-point set screw onto the piston rod | counted, not drawn | Bolt Depot 25700 M3 x 8 dog-point set screw (1) | FLAG (reach): the 9 mm thread stops about 4.5 mm short of the rod, so an M3 x 8 can't reach it; MK-25 E (thread to the socket, M3 x 12) is the pattern to copy on MK-04's drawing |
+| MK-04 | Heater plate Ø39.8 x 24 (MK-04) | 2.5 | 1 | MK-04 D | M3 tap for the dog-point set screw onto the piston rod | counted, not drawn | Bolt Depot 25701 M3 x 10 set screw, dog point (1), once hole D is tapped to the socket | FLAG (reach): the 9 mm thread stops about 4.5 mm short of the rod, so no screw reaches it; tap it through to the socket, as MK-25 E is, then an M3 x 10 dog point sits 4.5-5.5 mm below the OD with its dog in the dimple (issue 485, fasteners/schedule.csv DOG40) |
 | MK-05 | Substrate disc Ø39.8 x 6 (MK-05) | 2.4 | 3 | MK-05 A | M2 countersunk through holes | counted, not drawn | Bolt Depot 24863 M2 x 8 flat head 316 (the same 3 screws as MK-04 C) |  |
 | MK-06 | Piston rod (MK-06) | 2.5 | 1 | MK-06a-d A | the dimple the heater plate's set screw point enters | no screw: another part fills it | (MK-04 D's set screw) |  |
 | MK-07 | Rod gland plate, 2 O-rings (MK-07) | 2.5 | 2 | MK-07 B | M3 taps for FT-0's lead terminal bracket MK-17b | unused on FT-1 | Bolt Depot 22468 M3 x 6 SHCS 316 (2, FT-0 only) | FT-1 has no MK-17b, so these two taps stay empty on FT-1 |
@@ -69,13 +69,13 @@ Flags raised while resolving them:
 | MK-24 | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 1.6 | 4 | MK-24 E (2), F (2) | M2 taps for the T3 nozzle and collector | counted, not drawn | Bolt Depot 6367 M2 x 16 SHCS (4, through MK-27b and MK-27d) |  |
 | MK-24 | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 2.5 | 4 | MK-24 D | M3 taps for the Macor standoffs | counted, not drawn | Bolt Depot 22476 M3 x 35 SHCS 316 (4, up through the standoffs) |  |
 | MK-24 | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 2.0 | 1 | MK-24 C | block thermocouple hole, 1/16 in. sheath | no screw: another part fills it | (a type K probe, MON6) | the model doesn't draw the probe in the hole |
-| MK-25 | Heater plate 112 x 51 x 24 (MK-25) | 2.5 | 1 | MK-25 E | M3 tap for the dog-point set screw onto the rod | counted, not drawn | M3 x 12 dog-point set screw (1, bed-recoater.csv) |  |
+| MK-25 | Heater plate 112 x 51 x 24 (MK-25) | 2.5 | 1 | MK-25 E | M3 tap for the dog-point set screw onto the rod | counted, not drawn | Bolt Depot 25701 M3 x 10 set screw, dog point (1) | x 10, not x 12: hole E has 10.5 mm of wall to the socket, so an x 12 would stand proud of the side face and jam the plate in its 112.20 x 51.20 bore (issue 485, fasteners/schedule.csv T3-DOG) |
 | MK-25 | Heater plate 112 x 51 x 24 (MK-25) | 2.0 | 1 | MK-25 B | plate thermocouple hole | no screw: another part fills it | (a type K probe, MON6) |  |
 | MK-27 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | 3.0 | 25 | MK-27c A | 25 baffle holes, Ø3 at 5 mm pitch | no screw: gas holes | - |  |
 | MK-27 | Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27) | 1.5 | 30 | MK-27a A | 30 distributor holes, Ø1.5 at 4 mm pitch | no screw: gas holes | - |  |
 | MK-27 | Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27) | 6.6 | 1 | MK-27a C | feed bore to the plenum | no screw: gas holes | - |  |
 | MK-29 | Heater plate Ø24.8 x 24 (MK-29) | 1.6 | 2 | MK-29c C | M2 taps for the substrate | counted, not drawn | Bolt Depot 24863 M2 x 8 flat head 316 (2) |  |
-| MK-29 | Heater plate Ø24.8 x 24 (MK-29) | 2.5 | 1 | MK-29c D | M3 tap for the dog-point set screw | counted, not drawn | Bolt Depot 25700 M3 x 8 dog-point set screw (1) |  |
+| MK-29 | Heater plate Ø24.8 x 24 (MK-29) | 2.5 | 1 | MK-29c D | M3 tap for the dog-point set screw | counted, not drawn | Bolt Depot 25699 M3 x 5 set screw, dog point (1) | x 5: hole D has 5.9 mm of wall to the socket; its top sits about 2-3 mm below the Ø24.8, and an x 8 would stand proud (issue 485, fasteners/schedule.csv DOG25) |
 | MK-29 | Heater plate Ø24.8 x 24 (MK-29) | 1.7 | 1 | MK-29c B | thermocouple hole | no screw: another part fills it | (a type K probe, MON6) |  |
 | MK-29 | Substrate disc Ø24.8 x 6 (MK-29) | 2.4 | 2 | MK-29b A | M2 countersunk through holes | counted, not drawn | Bolt Depot 24863 M2 x 8 flat head 316 (the same 2 as MK-29c C) |  |
 | MK-29 | Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29) | 3.4 | 3 | MK-29a A | M3 clearance through the flange | counted, not drawn | McMaster 92290A113 M3 x 8 SHCS 316 (3, up into MK-03 F) |  |
@@ -147,13 +147,13 @@ Flags raised while resolving them:
 
 ## 3. Joints still marked "snug"
 
-No joint in FT-1 has a torque: the v4 procedure calls every one "snug", which is an estimate. FT-1 orders 493 screws and bolts on 59 rows. Setting their torques is a design decision, not a part, so the BOM doesn't set them. It lists them here, by thread, so the torque table can be written against them.
+No joint in FT-1 has a torque: the v4 procedure calls every one "snug", which is an estimate. FT-1 orders 505 screws and bolts on 61 rows. Setting their torques is a design decision, not a part, so the BOM doesn't set them. It lists them here, by thread, so the torque table can be written against them.
 
 | thread | screws and bolts (FT-1) | BOM rows | sub-assemblies |
 |---|---|---|---|
 | M2 | 15 | 4 | Bed and piston drive, Gas nozzle and exhaust, Recoater |
 | M3 | 84 | 13 | Bed and piston drive, Box enclosure, Gas nozzle and exhaust, Laser and beam path, Monitoring, Recoater, Safety chain |
-| M4 | 65 | 11 | Bed and piston drive, Box enclosure, Control cabinet and wiring, Gas panel and argon supply, Laser and beam path, Monitoring, Safety chain |
+| M4 | 69 | 11 | Bed and piston drive, Box enclosure, Control cabinet and wiring, Gas panel and argon supply, Laser and beam path, Monitoring, Safety chain |
 | M5 | 53 | 8 | Bed and piston drive, Gas panel and argon supply, Laser and beam path, Scan-head frame |
 | M6 | 211 | 13 | Beam dump and cooling water, Bed and piston drive, Bench and base frame, Control cabinet and wiring, Monitoring, Safety chain, Scan-head frame |
 | M8 | 37 | 3 | Bench and base frame, Scan-head frame |
@@ -163,7 +163,7 @@ No joint in FT-1 has a torque: the v4 procedure calls every one "snug", which is
 | 1/2-13 | 2 | 1 | Laser and beam path |
 | 1/4-20 | 8 | 1 | Bench and base frame |
 | 3/8-16 | 4 | 1 | Bench and base frame |
-| other | 4 | 1 | Gas panel and argon supply |
+| other | 12 | 3 | Gas panel and argon supply, Monitoring |
 
 Where a torque matters most, in order:
 

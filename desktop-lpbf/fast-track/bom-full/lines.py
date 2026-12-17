@@ -57,6 +57,7 @@ SUBASSEMBLIES = [
     "Bed and piston drive", "Recoater", "Gas panel and argon supply", "Gas nozzle and exhaust",
     "Beam dump and cooling water", "Control cabinet and wiring", "Safety chain", "Monitoring",
     "Lab safety equipment", "Raw stock for made parts", "Services", "Build consumables",
+    "Assembly tools",   # issue 485: the torque tools for fasteners/torques.csv
 ]
 CATEGORIES = [
     "screw", "nut", "washer", "t-nut", "insert", "pin", "standoff", "rivet", "anchor", "bracket", "extrusion",

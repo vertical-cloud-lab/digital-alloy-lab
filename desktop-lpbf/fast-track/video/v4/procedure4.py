@@ -817,7 +817,7 @@ def build_stage(stage, prev_units, units, arrivals, after=None):
             st = add(kind="fasten", section=steps[-1]["section"] if steps else "frame",
                      title=f"{n} x {spec['type']}" + (f": {short(dev_of.get(jj[0], jj[0]))}" if jj else ""),
                      units=names + extra, device=part, tool=spec["tool"],
-                     fasteners=dict(type=spec["type"], count=n, tool=spec["tool"], torque=spec["torque"] or "snug (no torque given: estimate)",
+                     fasteners=dict(type=spec["type"], count=n, tool=spec["tool"], torque=spec["torque"] or "not set: no joint in fasteners/schedule.py",
                                     source=spec["src"]),
                      prereq=sorted(set(pre)), support=jj, what=why(part)[0] or spec["type"], why=why(part)[1])
             if blk:
@@ -1135,8 +1135,20 @@ def main():
     return 0 if ok else 1
 
 
+def schedule_fasteners(steps):
+    """FT-1's fastener schedule (issue 485): the torque, torque tool and label fixes of every fastener step a joint in
+    fasteners/schedule.py matches, made by fasteners/apply_procedure.py's label(). Its order fixes and new steps are
+    keyed to v4's step ids (MOVES and the joints' new steps there): after a regeneration, map those by hand."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("apply_procedure", HERE.parent.parent / "fasteners" / "apply_procedure.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.label(steps, leave=())
+
+
 def write(steps, ok, F, bom):
     import yaml
+    schedule_fasteners(steps)
     doc = dict(meta=dict(title="Desktop LPBF fast track: assembly procedure, S1 to FT-1V (video version 4)",
                          generated_by="desktop-lpbf/fast-track/video/v4/procedure4.py", model=U.model_sig(),
                          stages=STAGES, check_ok=ok), steps=steps)

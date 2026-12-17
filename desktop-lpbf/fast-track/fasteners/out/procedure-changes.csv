@@ -1,0 +1,676 @@
+step,change,before,after,joint
+S1-019,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-021,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-021,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-021,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-022,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-024,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-024,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-024,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-025,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-027,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-027,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-027,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-028,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-030,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-030,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-030,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-032,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv AL-M6-BH),B2-BRK-PLATE
+S1-032,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",B2-BRK-PLATE
+S1-032,title,"2 x M6 button head (ISO 7380): Front-post brackets (B2), 80/20 30-4302, to the foot plate [1/2]","2 x M6 x 12 button head: Front-post brackets (B2), 80/20 30-4302, to the foot plate [1/2]",B2-BRK-PLATE
+S1-033,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),B2-TNUT
+S1-033,source,parts.csv B2 and E4 (13129 in the 45 posts),https://8020.net/13129.html,B2-TNUT
+S1-035,torque,snug (no torque given: estimate),48 N·m (model: fasteners/torques.csv ET-M12-FH),B2-M12
+S1-035,type,M12 flat head (ISO 10642),"M12 x 35 flat head (ISO 10642), 18-8",B2-M12
+S1-035,title,1 x M12 flat head (ISO 10642): Front-post foot plate (B2) into the post's end tap [1/2],1 x M12 x 35 flat head: Front-post foot plate (B2) into the post's end tap [1/2],B2-M12
+S1-038,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv AL-M6-BH),B2-BRK-PLATE
+S1-038,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",B2-BRK-PLATE
+S1-038,title,"2 x M6 button head (ISO 7380): Front-post brackets (B2), 80/20 30-4302, to the foot plate [2/2]","2 x M6 x 12 button head: Front-post brackets (B2), 80/20 30-4302, to the foot plate [2/2]",B2-BRK-PLATE
+S1-039,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),B2-TNUT
+S1-039,source,parts.csv B2 and E4 (13129 in the 45 posts),https://8020.net/13129.html,B2-TNUT
+S1-041,torque,snug (no torque given: estimate),48 N·m (model: fasteners/torques.csv ET-M12-FH),B2-M12
+S1-041,type,M12 flat head (ISO 10642),"M12 x 35 flat head (ISO 10642), 18-8",B2-M12
+S1-041,title,1 x M12 flat head (ISO 10642): Front-post foot plate (B2) into the post's end tap [2/2],1 x M12 x 35 flat head: Front-post foot plate (B2) into the post's end tap [2/2],B2-M12
+S1-043,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-045,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-045,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-045,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-046,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-048,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-048,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-048,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-050,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-052,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-052,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-052,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-053,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-055,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-055,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-055,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-057,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-059,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-059,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-059,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-060,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-062,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-062,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-062,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-064,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-066,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-066,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-066,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-067,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-069,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-069,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-069,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-070,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-072,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-072,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-072,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-073,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-075,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-075,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-075,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-076,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-078,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-078,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-078,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-080,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-082,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-082,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-082,title,2 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,2 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-084,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-086,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-088,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-090,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-090,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-090,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-091,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-091,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-091,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-092,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-094,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-094,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-094,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-095,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-095,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-095,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-096,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-098,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-098,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-098,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-099,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-099,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-099,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-100,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-102,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-102,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-102,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-103,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-103,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-103,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-104,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-106,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-106,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-106,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-107,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-107,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-107,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-108,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-110,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-110,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-110,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-111,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-111,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-111,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-112,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13117 (30 series),E4-PIVOT-TNUT
+S1-114,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-116,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-116,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-116,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-117,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-117,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-117,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-118,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-120,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-120,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-120,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-121,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-121,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-121,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-122,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13025 (30 series),E4-KNEE-TNUT
+S1-122,source,https://8020.net/13117.html,https://8020.net/13025.html,E4-KNEE-TNUT
+S1-127,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-127,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+S1-127,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-127,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-128,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-128,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-128,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-130,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-130,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+S1-130,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-130,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-131,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-131,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-131,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-132,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
+S1-132,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
+S1-137,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-137,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+S1-137,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-137,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-138,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-138,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-138,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-140,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-140,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+S1-140,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-140,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-141,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-141,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-141,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-142,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
+S1-142,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
+S1-144,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
+S1-144,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
+S1-146,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-146,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+S1-146,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]",E4-KNEE-M8
+S1-147,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-147,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+S1-147,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
+S1-148,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
+S1-148,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
+S1-150,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-150,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+S1-150,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]",E4-KNEE-M8
+S1-151,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-151,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+S1-151,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
+S1-155,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-155,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+S1-155,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-155,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-156,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-156,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-156,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-158,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-158,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-158,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-159,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
+S1-159,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
+S1-161,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-161,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+S1-161,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-161,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-162,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-164,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-164,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-164,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-165,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-165,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-165,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-166,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
+S1-168,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-168,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+S1-168,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-169,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+S1-169,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+S1-169,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+S1-173,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-173,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+S1-173,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-173,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-174,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-174,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-174,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-176,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+S1-176,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+S1-176,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+S1-177,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
+S1-177,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
+S1-179,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+S1-179,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+S1-179,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+S1-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-181,torque,snug (no torque given: estimate),"3.5 N·m above the nut's running torque (the nylon insert's drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv MP-M8-HEX)",B2-BOLT
+S1-181,type,"M8 hex bolt, class 8.8","M8 x 80 hex bolt, class 8.8, zinc",B2-BOLT
+S1-181,washer,,M8 fender washer 8.4 x 24 x 2 under the top,B2-BOLT
+S1-181,into,,M8 nylon-insert lock nut,B2-BOLT
+S1-181,title,4 x M8 x 80 hex bolt (class 8.8): Front-post foot plate (B2) through the bench top [1/2],4 x M8 x 80 hex bolt: Front-post foot plate (B2) through the bench top [1/2],B2-BOLT
+S1-182,torque,snug (no torque given: estimate),"3.5 N·m above the nut's running torque (the nylon insert's drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv MP-M8-HEX)",B2-BOLT
+S1-182,type,"M8 hex bolt, class 8.8","M8 x 80 hex bolt, class 8.8, zinc",B2-BOLT
+S1-182,washer,,M8 fender washer 8.4 x 24 x 2 under the top,B2-BOLT
+S1-182,into,,M8 nylon-insert lock nut,B2-BOLT
+S1-182,title,4 x M8 x 80 hex bolt (class 8.8): Front-post foot plate (B2) through the bench top [2/2],4 x M8 x 80 hex bolt: Front-post foot plate (B2) through the bench top [2/2],B2-BOLT
+S1-259,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+S1-261,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+S1-261,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+S1-261,title,1 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [2],1 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [2],L12-BRK
+S1-262,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+S1-264,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+S1-264,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+S1-264,title,1 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [1],1 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [1],L12-BRK
+S1-266,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+S1-268,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+S1-268,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+S1-268,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],L12-BRK
+S1-269,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+S1-271,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+S1-271,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+S1-271,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],L12-BRK
+S1-272,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+S1-274,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+S1-274,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+S1-274,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],L12-BRK
+S1-333,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv TS-M5-BH),L12-LOOP
+S1-333,type,M5 button head (ISO 7380),"M5 x 10 button head (ISO 7380), 18-8, into a 13115 T-nut",L12-LOOP
+S1-333,title,"5 x M5 button head (ISO 7380): Fiber supports: 80/20 30-3030 mast, boom and drop (L12)","5 x M5 x 10 button head: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",L12-LOOP
+S2-009,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH-SEAL),BOX-MOUNT
+S2-009,type,M6 button head (ISO 7380),M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer,BOX-MOUNT
+S2-009,count,4,2,BOX-MOUNT
+S2-009,title,4 x M6 button head (ISO 7380): T-slot base and support rails [2/10],2 x M6 x 12 button head: T-slot base and support rails [2/10],BOX-MOUNT
+S2-011,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH-SEAL),BOX-MOUNT
+S2-011,type,M6 button head (ISO 7380),M6 x 12 button head (ISO 7380) on an M6 bonded sealing washer,BOX-MOUNT
+S2-011,count,4,2,BOX-MOUNT
+S2-011,title,4 x M6 button head (ISO 7380): T-slot base and support rails [4/10],2 x M6 x 12 button head: T-slot base and support rails [4/10],BOX-MOUNT
+S2-028,torque,snug (no torque given: estimate),0.6 N·m (model: fasteners/torques.csv AL-M3-FH-SEAL),WINDOW
+S2-028,type,washer,"M3 x 20 flat head (ISO 10642), 18-8",WINDOW
+S2-028,tool,hand,2 mm hex key,WINDOW
+S2-028,title,7 x washer: Window retaining flange (MK-02),7 x M3 x 20 flat head: Window retaining flange (MK-02),WINDOW
+S2-031,torque,snug (no torque given: estimate),0.6 N·m (model: fasteners/torques.csv AL-M3-FH-SEAL),WINDOW
+S2-031,type,washer,"M3 x 20 flat head (ISO 10642), 18-8",WINDOW
+S2-031,tool,hand,2 mm hex key,WINDOW
+S2-031,title,"1 x washer: Beam tube centre section, split, long (MK-10)","1 x M3 x 20 flat head: Beam tube centre section, split, long (MK-10)",WINDOW
+S2-034,torque,snug (no torque given: estimate),2 N·m (model: fasteners/torques.csv NP-10-BH),HINGE
+S2-034,type,M? socket head (ISO 4762),"#10-32 x 3/8 in. button head Torx, stainless (Saginaw 102483), into a 10-32 nut plate",HINGE
+S2-034,tool,3 mm hex key,T25 Torx driver (estimate),HINGE
+S2-034,source,ISO 4762,https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-3918SS.pdf,HINGE
+S2-034,title,4 x M? socket head (ISO 4762): Concealed hinges SCE-3918SS (2),4 x #10-32 x 3/8 in. button head Torx: Concealed hinges SCE-3918SS (2),HINGE
+S2-036,torque,snug (no torque given: estimate),"by hand, then 1/8 turn with an adjustable wrench (estimate)",LATCH
+S2-036,type,nut,"Saginaw SCE-DLSBB quarter-turn latch: body, seal and O-ring, earth nut",LATCH
+S2-036,tool,wrench,"hand, then 1/8 turn with an adjustable wrench",LATCH
+S2-036,source,estimate,https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-DLSBB.pdf,LATCH
+S2-036,title,"1 x nut: Box door (the lid): window bore, camera port","1 x Saginaw SCE-DLSBB quarter-turn latch: body: Box door (the lid): window bore, camera port",LATCH
+S2-037,torque,snug (no torque given: estimate),"by hand, then 1/8 turn with an adjustable wrench (estimate)",LATCH
+S2-037,type,nut,"Saginaw SCE-DLSBB quarter-turn latch: body, seal and O-ring, earth nut",LATCH
+S2-037,tool,wrench,"hand, then 1/8 turn with an adjustable wrench",LATCH
+S2-037,source,estimate,https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-DLSBB.pdf,LATCH
+S2-037,title,"1 x nut: Box door (the lid): window bore, camera port","1 x Saginaw SCE-DLSBB quarter-turn latch: body: Box door (the lid): window bore, camera port",LATCH
+S2-044,torque,snug (no torque given: estimate),8 N·m (estimate: fasteners/torques.csv MS-M8-BANJO),BANJO
+S2-044,tool,13 mm wrench,13 mm wrench; a 13 mm crowfoot on TW-1 for the torque,BANJO
+S2-044,count,4,1,BANJO
+S2-044,type,M8 x 1.25 banjo bolt,M8 x 1.25 x 20 banjo bolt (Stafford) with its sealing washers,BANJO
+S2-044,title,"4 x M8 x 1.25 banjo bolt: Water-cooled beam dump, 1 kW","1 x M8 x 1.25 x 20 banjo bolt: Water-cooled beam dump, 1 kW",BANJO
+S2-071,torque,snug (no torque given: estimate),8 N·m (estimate: fasteners/torques.csv MS-M8-BANJO),BANJO
+S2-071,tool,13 mm wrench,13 mm wrench; a 13 mm crowfoot on TW-1 for the torque,BANJO
+S2-071,count,2,1,BANJO
+S2-071,type,M8 x 1.25 banjo bolt,M8 x 1.25 x 20 banjo bolt (Stafford) with its sealing washers,BANJO
+S2-071,title,2 x M8 x 1.25 banjo bolt: Dump water lines,1 x M8 x 1.25 x 20 banjo bolt: Dump water lines,BANJO
+S2-078,torque,snug (no torque given: estimate),4.5 N·m (estimate: fasteners/torques.csv ST-3/8-NUT),STUD
+S2-078,type,3/8-16 nut,"3/8-16 hex nut, 18-8",STUD
+S2-078,title,"1 x 3/8-16 nut: Deck clamp cups on the front panel studs (2, our turned 6061) [1]","1 x 3/8-16 hex nut: Deck clamp cups on the front panel studs (2, our turned 6061) [1]",STUD
+S2-080,torque,snug (no torque given: estimate),4.5 N·m (estimate: fasteners/torques.csv ST-3/8-NUT),STUD
+S2-080,type,3/8-16 nut,"3/8-16 hex nut, 18-8",STUD
+S2-080,title,"1 x 3/8-16 nut: Deck clamp cups on the front panel studs (2, our turned 6061) [2]","1 x 3/8-16 hex nut: Deck clamp cups on the front panel studs (2, our turned 6061) [2]",STUD
+FT-0-046,torque,snug (no torque given: estimate),3 N·m (model: fasteners/torques.csv AL-M5-SH-SEAL),GLAND
+FT-0-046,type,M5 socket head (ISO 4762),"M5 x 25 socket head (ISO 4762), 316, on a bonded seal",GLAND
+FT-0-046,title,"4 x M5 socket head (ISO 4762): Rod gland plate, 2 O-rings (MK-07)","4 x M5 x 25 socket head: Rod gland plate, 2 O-rings (MK-07)",GLAND
+FT-0-210,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
+FT-0-210,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
+FT-0-210,title,"1 x nut: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…","1 x hose nut: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…",GAS-HOSE
+FT-0-227,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
+FT-0-227,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
+FT-0-227,title,"1 x nut: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580","1 x hose nut: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580",GAS-HOSE
+FT-0-241,torque,snug (no torque given: estimate),"finger-tight, then 1-1/4 turns; check with the gap gage (Swagelok)",GAS-TEE
+FT-0-241,type,nut,"Brennan N2406 tube nut, 1/2 in.",GAS-TEE
+FT-0-241,title,"1 x nut: Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee","1 x Brennan N2406 tube nut: Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",GAS-TEE
+FT-0-246,torque,snug (no torque given: estimate),"finger-tight, then 1-1/4 turns; check with the gap gage (Swagelok)",GAS-TEE
+FT-0-246,type,nut,"Brennan N2406 tube nut, 1/2 in.",GAS-TEE
+FT-0-246,title,"1 x nut: Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the bac…","1 x Brennan N2406 tube nut: Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the bac…",GAS-TEE
+FT-1-031,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),MK15A
+FT-1-031,type,M6 socket head (ISO 4762),"M6 x 16 socket head (ISO 4762), 316, into a McMaster 5278N47 T-nut",MK15A
+FT-1-031,title,4 x M6 socket head (ISO 4762): Piston-stage bracket plate and riser (MK-15),4 x M6 x 16 socket head: Piston-stage bracket plate and riser (MK-15),MK15A
+FT-1-036,torque,snug (no torque given: estimate),1.6 N·m (model: fasteners/torques.csv AL-M4-CLAMP),ROD-CLAMP
+FT-1-036,type,M4 socket head (ISO 4762),"M4 x 35 socket head (ISO 4762), 316",ROD-CLAMP
+FT-1-036,title,"1 x M4 socket head (ISO 4762): Rod-end block: clamp, lead pocket, AE face (MK-15)","1 x M4 x 35 socket head: Rod-end block: clamp, lead pocket, AE face (MK-15)",ROD-CLAMP
+FT-1-048,torque,snug (no torque given: estimate),none: set with a hand riveter until the mandrel snaps,RIVET
+FT-1-048,type,nut,"3/32 in. blind rivet, 304 body and mandrel",RIVET
+FT-1-048,tool,wrench,hand riveter,RIVET
+FT-1-048,title,"4 x nut: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)","4 x 3/32 in. blind rivet: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",RIVET
+FT-1-051,torque,snug (no torque given: estimate),0.1 N·m (estimate: fasteners/torques.csv PL-M2-CORD),CORD
+FT-1-051,type,M2 button head (ISO 7380),"M2 x 3 button head (ISO 7380), 18-8",CORD
+FT-1-051,title,2 x M2 button head (ISO 7380): Cord clamp (MK-08),2 x M2 x 3 button head: Cord clamp (MK-08),CORD
+FT-1-056,torque,snug (no torque given: estimate),0.55 N·m (model: fasteners/torques.csv AL-M3-BH),ARM
+FT-1-056,type,M3 button head (ISO 7380),"M3 x 6 button head (2) and M3 x 10 socket head (1), 316",ARM
+FT-1-056,title,2 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08),2 x M3 x 6 button head: Carriage bracket and arm (MK-08),ARM
+FT-1-057,torque,snug (no torque given: estimate),0.55 N·m (model: fasteners/torques.csv AL-M3-BH),ARM
+FT-1-057,type,M3 button head (ISO 7380),"M3 x 6 button head (2) and M3 x 10 socket head (1), 316",ARM
+FT-1-057,title,1 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08),1 x M3 x 6 button head: Carriage bracket and arm (MK-08),ARM
+FT-1-059,torque,snug (no torque given: estimate),0.7 N·m (model: fasteners/torques.csv ZB-M3-SH),CARRIAGE
+FT-1-059,type,M3 socket head (ISO 4762),"M3 x 6 socket head (ISO 4762), 316",CARRIAGE
+FT-1-059,title,4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-08),4 x M3 x 6 socket head: Carriage bracket and arm (MK-08),CARRIAGE
+FT-1-097,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
+FT-1-097,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
+FT-1-097,title,"1 x nut: Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA…","1 x hose nut: Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA…",GAS-HOSE
+FT-1-116,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
+FT-1-116,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
+FT-1-116,title,"1 x nut: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)","1 x hose nut: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",GAS-HOSE
+FT-1T3-041,torque,snug (no torque given: estimate),0.45 N·m (estimate: fasteners/torques.csv AL-M3-SH-HOT),T3-SUB
+FT-1T3-041,type,M3 socket head (ISO 4762),"M3 x 25 socket head (ISO 4762), 316, partly threaded",T3-SUB
+FT-1T3-041,title,4 x M3 socket head (ISO 4762): Heater plate 112 x 51 x 24 (MK-25),4 x M3 x 25 socket head: Heater plate 112 x 51 x 24 (MK-25),T3-SUB
+FT-1T3-071,torque,snug (no torque given: estimate),none: set with a hand riveter until the mandrel snaps,RIVET
+FT-1T3-071,type,nut,"3/32 in. blind rivet, 304 body and mandrel",RIVET
+FT-1T3-071,tool,wrench,hand riveter,RIVET
+FT-1T3-071,title,"4 x nut: Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)","4 x 3/32 in. blind rivet: Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",RIVET
+FT-1T3-074,torque,snug (no torque given: estimate),0.1 N·m (estimate: fasteners/torques.csv PL-M2-CORD),CORD
+FT-1T3-074,type,M2 button head (ISO 7380),"M2 x 3 button head (ISO 7380), 18-8",CORD
+FT-1T3-074,title,2 x M2 button head (ISO 7380): Cord clamp (MK-28),2 x M2 x 3 button head: Cord clamp (MK-28),CORD
+FT-1T3-076,torque,snug (no torque given: estimate),0.55 N·m (model: fasteners/torques.csv AL-M3-BH),ARM
+FT-1T3-076,type,M3 button head (ISO 7380),"M3 x 6 button head (2) and M3 x 10 socket head (1), 316",ARM
+FT-1T3-076,title,2 x M3 button head (ISO 7380): Carriage bracket and arm (MK-28),2 x M3 x 6 button head: Carriage bracket and arm (MK-28),ARM
+FT-1T3-077,torque,snug (no torque given: estimate),0.55 N·m (model: fasteners/torques.csv AL-M3-BH),ARM
+FT-1T3-077,type,M3 button head (ISO 7380),"M3 x 6 button head (2) and M3 x 10 socket head (1), 316",ARM
+FT-1T3-077,title,1 x M3 button head (ISO 7380): Carriage bracket and arm (MK-28),1 x M3 x 6 button head: Carriage bracket and arm (MK-28),ARM
+FT-1T3-080,torque,snug (no torque given: estimate),0.7 N·m (model: fasteners/torques.csv ZB-M3-SH),CARRIAGE
+FT-1T3-080,type,M3 socket head (ISO 4762),"M3 x 6 socket head (ISO 4762), 316",CARRIAGE
+FT-1T3-080,title,4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-28),4 x M3 x 6 socket head: Carriage bracket and arm (MK-28),CARRIAGE
+FT-1V-116,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-116,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-118,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-118,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-118,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-119,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-119,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-119,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-120,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-120,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-122,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-122,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-122,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-123,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-123,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-123,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-124,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-124,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-126,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-126,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-126,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-127,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-127,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-127,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-128,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-128,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-130,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-130,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-130,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-131,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-131,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-131,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-132,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13117 (30 series),E4-PIVOT-TNUT
+FT-1V-134,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-134,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-136,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-136,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-136,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-137,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-137,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-137,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-138,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-138,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-140,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-140,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-140,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-141,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-141,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-141,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-142,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13025 (30 series),E4-KNEE-TNUT
+FT-1V-142,source,https://8020.net/13117.html,https://8020.net/13025.html,E4-KNEE-TNUT
+FT-1V-144,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
+FT-1V-144,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
+FT-1V-146,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-146,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+FT-1V-146,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]",E4-KNEE-M8
+FT-1V-147,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-147,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+FT-1V-147,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
+FT-1V-148,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
+FT-1V-148,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
+FT-1V-150,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-150,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+FT-1V-150,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]",E4-KNEE-M8
+FT-1V-151,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-151,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
+FT-1V-151,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
+FT-1V-155,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+FT-1V-155,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+FT-1V-155,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+FT-1V-155,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+FT-1V-156,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+FT-1V-156,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+FT-1V-156,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+FT-1V-158,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+FT-1V-158,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+FT-1V-158,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+FT-1V-159,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
+FT-1V-159,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
+FT-1V-161,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+FT-1V-161,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+FT-1V-161,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+FT-1V-161,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+FT-1V-162,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-162,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-164,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-164,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-164,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-165,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-165,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-165,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-166,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+FT-1V-166,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
+FT-1V-168,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-168,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-168,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 12 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-169,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
+FT-1V-169,type,M6 button head (ISO 7380),"M6 x 16 button head (ISO 7380), 18-8",E4-BRK
+FT-1V-169,title,1 x M6 button head (ISO 7380): Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,1 x M6 x 16 button head: Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the pos…,E4-BRK
+FT-1V-173,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+FT-1V-173,type,M8 socket head (ISO 4762),"M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut",E4-PIVOT-M6
+FT-1V-173,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+FT-1V-173,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 18 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+FT-1V-174,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+FT-1V-174,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+FT-1V-174,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+FT-1V-176,torque,snug (no torque given: estimate),13 N·m (model: fasteners/torques.csv ET-M8-SH),E4-PIVOT-M8
+FT-1V-176,type,M8 socket head (ISO 4762),"M8 x 25 socket head (ISO 4762), 80/20 11-8525, into the brace's end tap",E4-PIVOT-M8
+FT-1V-176,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M8 x 25 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M8
+FT-1V-177,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
+FT-1V-177,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
+FT-1V-179,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
+FT-1V-179,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+FT-1V-179,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
+FT-1V-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+FT-1V-188,torque,snug (no torque given: estimate),3 N·m (model: fasteners/torques.csv AL-M5-FH),V-WINDOW
+FT-1V-188,type,M4 flat head (ISO 10642),"M5 x 25 flat head (ISO 10642), 18-8",V-WINDOW
+FT-1V-188,count,6,8,V-WINDOW
+FT-1V-188,tool,2.5 mm hex key,3 mm hex key,V-WINDOW
+FT-1V-188,source,ISO 10642,fab/parts.py MK-02h (holes A),V-WINDOW
+FT-1V-188,title,6 x M4 flat head (ISO 10642): Window retaining flange (MK-02),8 x M5 x 25 flat head: Window retaining flange (MK-02),V-WINDOW
+FT-1V-195,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-195,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-195,title,"6 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","6 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
+FT-1V-197,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-197,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-197,title,16 x 1/4-20 socket head: Cube back plate P108171 (KF-25 bulkhead ports),16 x 1/4-20 x 5/16 in. socket head: Cube back plate P108171 (KF-25 bulkhead ports),V-PLATES
+FT-1V-199,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-199,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-199,title,"16 x 1/4-20 socket head: Cube left plate P108171 (pump and gauge ports), light port","16 x 1/4-20 x 5/16 in. socket head: Cube left plate P108171 (pump and gauge ports), light port",V-PLATES
+FT-1V-201,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-201,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-201,title,"15 x 1/4-20 socket head: Cube right plate P108171 (argon in, exhaust, vent)","15 x 1/4-20 x 5/16 in. socket head: Cube right plate P108171 (argon in, exhaust, vent)",V-PLATES
+FT-1V-203,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-203,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-203,title,"15 x 1/4-20 socket head: Cube top plate, ours: P108171's outline without its grips, bored for…","15 x 1/4-20 x 5/16 in. socket head: Cube top plate, ours: P108171's outline without its grips, bored for…",V-PLATES
+FT-1V-205,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-205,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-205,title,"4 x 1/4-20 socket head: Cube left plate P108171 (pump and gauge ports), light port","4 x 1/4-20 x 5/16 in. socket head: Cube left plate P108171 (pump and gauge ports), light port",V-PLATES
+FT-1V-207,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-207,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-207,title,"4 x 1/4-20 socket head: Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936)…","4 x 1/4-20 x 5/16 in. socket head: Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936)…",V-PLATES
+FT-1V-211,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-211,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-211,title,"5 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","5 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
+FT-1V-212,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-212,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-212,title,"5 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","5 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
+FT-1V-214,torque,snug (no torque given: estimate),5.5 N·m (model: fasteners/torques.csv AL-M6-SH),V-DECK
+FT-1V-214,type,M6 socket head (ISO 4762),"M6 x 16 socket head (ISO 4762), 18-8",V-DECK
+FT-1V-214,title,"4 x M6 socket head (ISO 4762): Deck plate for the cube, 245 x 245 (MK-01)","4 x M6 x 16 socket head: Deck plate for the cube, 245 x 245 (MK-01)",V-DECK
+FT-1V-243,torque,snug (no torque given: estimate),none: set with a hand riveter until the mandrel snaps,RIVET
+FT-1V-243,type,nut,"3/32 in. blind rivet, 304 body and mandrel",RIVET
+FT-1V-243,tool,wrench,hand riveter,RIVET
+FT-1V-243,title,"4 x nut: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)","4 x 3/32 in. blind rivet: Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",RIVET
+FT-1V-246,torque,snug (no torque given: estimate),0.1 N·m (estimate: fasteners/torques.csv PL-M2-CORD),CORD
+FT-1V-246,type,M2 button head (ISO 7380),"M2 x 3 button head (ISO 7380), 18-8",CORD
+FT-1V-246,title,2 x M2 button head (ISO 7380): Cord clamp (MK-08),2 x M2 x 3 button head: Cord clamp (MK-08),CORD
+FT-1V-248,torque,snug (no torque given: estimate),0.55 N·m (model: fasteners/torques.csv AL-M3-BH),ARM
+FT-1V-248,type,M3 button head (ISO 7380),"M3 x 6 button head (2) and M3 x 10 socket head (1), 316",ARM
+FT-1V-248,title,2 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08),2 x M3 x 6 button head: Carriage bracket and arm (MK-08),ARM
+FT-1V-249,torque,snug (no torque given: estimate),0.55 N·m (model: fasteners/torques.csv AL-M3-BH),ARM
+FT-1V-249,type,M3 button head (ISO 7380),"M3 x 6 button head (2) and M3 x 10 socket head (1), 316",ARM
+FT-1V-249,title,1 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08),1 x M3 x 6 button head: Carriage bracket and arm (MK-08),ARM
+FT-1V-251,torque,snug (no torque given: estimate),0.7 N·m (model: fasteners/torques.csv ZB-M3-SH),CARRIAGE
+FT-1V-251,type,M3 socket head (ISO 4762),"M3 x 6 socket head (ISO 4762), 316",CARRIAGE
+FT-1V-251,title,4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-08),4 x M3 x 6 socket head: Carriage bracket and arm (MK-08),CARRIAGE
+FT-1V-280,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-280,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-280,title,"1 x 1/4-20 socket head: Cube right plate P108171 (argon in, exhaust, vent)","1 x 1/4-20 x 5/16 in. socket head: Cube right plate P108171 (argon in, exhaust, vent)",V-PLATES
+FT-1V-283,torque,snug (no torque given: estimate),the wing nut by hand (estimate),V-KF
+FT-1V-283,type,nut,KF25 wing-nut clamp,V-KF
+FT-1V-283,tool,wrench,hand,V-KF
+FT-1V-283,title,"1 x nut: FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake","1 x KF25 wing-nut clamp: FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake",V-KF
+FT-1V-286,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv AL-10-32-SH),V-UCLAMP
+FT-1V-286,type,#10-32 socket head,"#10-32 x 3/4 in. socket head, 18-8, on a #10 washer",V-UCLAMP
+FT-1V-286,title,"2 x #10-32 socket head: Cube left plate P108171 (pump and gauge ports), light port","2 x #10-32 x 3/4 in. socket head: Cube left plate P108171 (pump and gauge ports), light port",V-UCLAMP
+FT-1V-287,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv AL-10-32-SH),V-UCLAMP
+FT-1V-287,type,#10-32 socket head,"#10-32 x 3/4 in. socket head, 18-8, on a #10 washer",V-UCLAMP
+FT-1V-287,title,"2 x #10-32 socket head: Cube right plate P108171 (argon in, exhaust, vent)","2 x #10-32 x 3/4 in. socket head: Cube right plate P108171 (argon in, exhaust, vent)",V-UCLAMP
+FT-1V-288,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv AL-10-32-SH),V-UCLAMP
+FT-1V-288,type,#10-32 socket head,"#10-32 x 3/4 in. socket head, 18-8, on a #10 washer",V-UCLAMP
+FT-1V-288,title,2 x #10-32 socket head: Cube back plate P108171 (KF-25 bulkhead ports),2 x #10-32 x 3/4 in. socket head: Cube back plate P108171 (KF-25 bulkhead ports),V-UCLAMP
+FT-1V-314,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-314,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
+FT-1V-314,title,"1 x 1/4-20 socket head: Cube top plate, ours: P108171's outline without its grips, bored for…","1 x 1/4-20 x 5/16 in. socket head: Cube top plate, ours: P108171's outline without its grips, bored for…",V-PLATES
+FT-1V-330,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
+FT-1V-330,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
+FT-1V-330,title,"1 x nut: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…","1 x hose nut: Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the v…",GAS-HOSE
+FT-1V-337,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
+FT-1V-337,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
+FT-1V-337,title,"1 x nut: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580","1 x hose nut: Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580",GAS-HOSE
+FT-1V-346,torque,snug (no torque given: estimate),"finger-tight, then 1-1/4 turns; check with the gap gage (Swagelok)",GAS-TEE
+FT-1V-346,type,nut,"Brennan N2406 tube nut, 1/2 in.",GAS-TEE
+FT-1V-346,title,"1 x nut: Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthr…","1 x Brennan N2406 tube nut: Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthr…",GAS-TEE
+FT-1V-405,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv TS-M5-BH),L12-LOOP
+FT-1V-405,type,M5 button head (ISO 7380),"M5 x 10 button head (ISO 7380), 18-8, into a 13115 T-nut",L12-LOOP
+FT-1V-405,title,"2 x M5 button head (ISO 7380): Fiber supports: 80/20 30-3030 mast, boom and drop (L12)","2 x M5 x 10 button head: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",L12-LOOP
+FT-1V-406,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+FT-1V-408,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+FT-1V-408,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+FT-1V-408,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],L12-BRK
+FT-1V-409,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+FT-1V-411,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+FT-1V-411,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+FT-1V-411,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],L12-BRK
+FT-1V-412,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
+FT-1V-414,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
+FT-1V-414,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
+FT-1V-414,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],L12-BRK
+S1-084,type,80/20 drop-in T-nut 13117 (30 series),80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+S1-086,type,80/20 drop-in T-nut 13117 (30 series),80/20 drop-in T-nut 13129 (45 series),E4-TNUT
+S1-285,moved,,after S1-283: the SM1L15 goes into the cube's top port before the ST1XY-S closes it (its Ø26.4 bore won't pass the tube),
+S2-009,moved,,after S2-033: the box mounting screws go through the box's back: after the box is placed,
+S2-010,moved,,after S2-033: the box mounting screws go through the box's back: after the box is placed,
+S2-011,moved,,after S2-033: the box mounting screws go through the box's back: after the box is placed,
+S2-012,moved,,after S2-033: the box mounting screws go through the box's back: after the box is placed,
+S2-009,prereq added,,S2-033,
+S2-011,prereq added,,S2-033,
+S2-008,moved,,after S2-031: the holder hangs from the inner clamp ring (MK-02c) on 4 x M4: after the ring and the window stack,
+S2-013,moved,,after S2-031: the holder hangs from the inner clamp ring (MK-02c) on 4 x M4: after the ring and the window stack,
+S2-022,prereq dropped,S2-008,v4 guessed it rested on it,
+S2-008,prereq added,,S2-022,
+FT-0-040,moved,,after FT-0-048: the lead terminal bracket screws into the gland plate's taps: after the plate,
+FT-0-041,moved,,after FT-0-048: the lead terminal bracket screws into the gland plate's taps: after the plate,
+FT-0-045,prereq dropped,FT-0-040,v4 guessed it rested on it,
+FT-0-048,prereq dropped,FT-0-040,v4 guessed it rested on it,
+FT-0-040,prereq added,,FT-0-048,
+FT-0-067,moved,,after FT-0-069: the LED threads onto the SM1T2 coupler: after the coupler,
+FT-0-069,prereq dropped,FT-0-067,v4 guessed it rested on it,
+FT-0-067,prereq added,,FT-0-069,
+FT-0-073,moved,,after FT-0-074: the LED threads onto the SM1T2 coupler: after the coupler,
+FT-0-074,prereq dropped,FT-0-073,v4 guessed it rested on it,
+FT-0-073,prereq added,,FT-0-074,
+FT-1V-259,moved,,after FT-1V-261: the LED threads onto the SM1T2 coupler: after the coupler (as in FT-0),
+FT-1V-261,prereq dropped,FT-1V-259,v4 guessed it rested on it,
+FT-1V-259,prereq added,,FT-1V-261,
+FT-1V-266,moved,,after FT-1V-267: the LED threads onto the SM1T2 coupler: after the coupler (as in FT-0),
+FT-1V-267,prereq dropped,FT-1V-266,v4 guessed it rested on it,
+FT-1V-266,prereq added,,FT-1V-267,
+FT-1-031,moved,,after FT-1-040: the bracket plate's screws go into the base rails' T-nuts: after the module is on the machine,
+FT-1-031,prereq added,,FT-1-040,
+S1-181a,new step,,"Foot-plate brackets (B2): each bracket's second screw, M6 x 16 button head into its 13129 T-nut in the post [1/2]",B2-BRK-POST
+S1-182a,new step,,"Foot-plate brackets (B2): each bracket's second screw, M6 x 16 button head into its 13129 T-nut in the post [2/2]",B2-BRK-POST
+S1-014a,new step,,"Hold-down T-nuts (B3): 6 x 13117 into the base rails' bottom slots, slid over the holes",B3-TNUT
+S1-182b,new step,,Base-frame hold-downs (B3): 6 x M6 x 55 up through the maple on 30 mm fender washers,B3
+S1-182c,new step,,Chock inserts (B8): 12 x E-Z Lok knife inserts into the maple at the chocks' marks,B8
+S1-183a,new step,,"Laser chocks (B4): 4 x 2 x 2 x 1/4 in. angles, 2 mm off the chassis, 1/4-20 x 3/4 button heads into the inserts",B4-1/4
+S1-183b,new step,,"Laser chocks (B4): 2 x 1 x 1 x 1/8 in. angles, #10-24 x 5/8 button heads",B4-10
+S1-083a,new step,,"Base-frame knee braces (B10): 8 x 30-2565, two at each support post, M8 x 16 into 13025 T-nuts slid in from the open ends",B10
+S1-198a,new step,,Stand base plates (B9): M8 x 25 flat heads up into the uprights' and legs' end taps,B9-FH
+S1-198b,new step,,"Stand base plates (B9): the brackets' post legs, M6 x 12 button heads into 13117 T-nuts",B9-TNUT
+S1-198c,new step,,"Stand base plates (B9): the brackets' plate legs, M6 x 12 button heads into the plates' taps",B9-TAP
+S1-198d,new step,,"Stand base plates (B9): 12 x M8 x 80 through the maple, fender washers and lock nuts",B9-BOLT
+S1-198e,new step,,"Stand tie bars (C6): 4 x 30-4302, M6 x 12 button heads into 13117 T-nuts",C6-TIE
+S1-198f,new step,,"Cabinet table (C6b, #408): 8 x 30-4302, M6 x 12 button heads into 13117",C6B-BRK
+S1-219a,new step,,Cabinet to the table's cross-bar (C6b): 2 x M6 x 12 from inside on 30 mm fender washers,C6B-CAB
+S1-219b,new step,,Cabinet's keyhole feet (C6): M6 x 12 button heads on fender washers into 13117 T-nuts,C6-FEET
+S1-265a,new step,,The reel's disc to the mast (L12): 4 x M6 x 16 button heads on fender washers into 13117,L12-REEL
+S1-279a,new step,,Far-side brackets (MK-09c) to the far-side plate: M5 x 10 into its taps,MK09-FAR-M5
+S1-279b,new step,,Far-side brackets to the cross-beams: M6 x 12 into 13117 T-nuts,MK09-FAR-M6
+S1-289a,new step,,Top flange (MK-09d) to the cross-beams: 4 x M6 x 20 into 13117 T-nuts,MK09D-A
+S1-297a,new step,,Flange-plate brackets (MK-09c): M5 x 10 into MK-09a's taps,MK09-FLANGE-M5
+S1-300a,new step,,"Flange plate into the gussets: 4 x M5 x 20 flat heads, flush",MK09A-C
+S1-303a,new step,,The hurrySCAN to the flange plate (MK-09a): 4 x M6 x 12 into the head's entrance face,MK09A-A
+S1-312a,new step,,Top flange down into the flange plate and gussets: 10 x M5 socket heads,MK09D-BC
+S1-312b,new step,,Flange-plate brackets to the cross-beams: M6 x 12 into 13117 T-nuts,MK09-FLANGE-M6
+S1-312c,new step,,Far-side plate (MK-09f) to the head: 4 x M5 x 12 (pattern estimated),MK09F-A
+S1-282a,new step,,MK-22a onto its 4 standoffs: M4 x 10 through the counterbores (the standoffs by hand first),MK22-STANDOFF
+S1-283a,new step,,Cube to MK-22a: 4 x 4-40 x 5/16 socket heads from the plate's block side into the cube's cage taps (or fit the cube to the plate on the table first),MK22-CUBE
+S1-285a,new step,,"The SM1L15 into the cube's top port by hand, before the ST1XY-S closes the top",MK22-OPTICS
+S1-284a,new step,,"Cage rods: each ER2's 4-40 stud into the cube's top cage taps, by hand",MK22-RODS
+S1-284b,new step,,ST1XY-S onto the rods: 4 x 4-40 x 1/4 socket heads through its back plate's #4 holes,MK22-ST1XY
+S1-287a,new step,,MK-22b to the input plate: 4 x M4 x 12,MK22B-FLANGE
+S1-288a,new step,,"Collimator clamp: the M4 x 12 across MK-22b's slit, just until the collimator can't turn",MK22B-CLAMP
+S1-320a,new step,,Target stand (MK-18) to the deck: 4 x M5 x 20 on washers,MK18-STAND
+S1-319a,new step,,Target plate onto the stand: 4 x M3 x 8 button heads,MK18-TARGET
+S2-008a,new step,,The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5,HOLDER
+S2-045a,new step,,Dump to its stand (MK-31): the M6 x 30 flat head up into the dump,MK31
+FT-0-028a,new step,,Well block on its standoffs: 4 x M3 x 35 up through the deck and the Macor,MK03-STANDOFF
+FT-0-055a,new step,,Slot nozzle (MK-11a) to the block: 2 x M3 x 14,MK11A
+FT-0-058a,new step,,Exhaust collector (MK-11b) to the block: 2 x M3 x 16,MK11B
+FT-0-030a,new step,,Heater plate on the rod: the M3 x 10 dog-point set screw into the rod's dimple,DOG40
+FT-0-033a,new step,,"Substrate disc onto the plate: 3 x M2 x 8 flat heads, cold; don't re-torque hot",SUB40
+FT-0-040a,new step,,Lead terminal bracket (MK-17b) to the gland plate: 2 x M3 x 6 into MK-07's taps,MK17B
+FT-0-065a,new step,,"Light port block (MON2) to the box wall: 4 x M3 x 10, washers and lock nuts inside",LIGHTPORT
+FT-0-066a,new step,,"Light port block (MON3) to the box wall: 4 x M3 x 10, washers and lock nuts inside",LIGHTPORT
+FT-0-067a,new step,,MON2's LED threaded onto its SM1T2 by hand; the lock ring against the block,LED
+FT-0-073a,new step,,MON3's LED threaded onto its SM1T2 by hand; the lock ring against the block,LED
+FT-0-076a,new step,,"Camera port block (MK-19b) to the door: 4 x M3 x 10, washers and lock nuts inside",CAMPORT
+FT-1-030a,new step,,Riser (MK-15b) on the bracket plate: 4 x M5 x 12 up through the plate's counterbores,MK15-RISER
+FT-1-032a,new step,,X-VSR20A onto the riser: 4 x M6 x 30 through its base on Zaber's 50 mm square,VSR-BASE
+FT-1-035a,new step,,Rod-end block onto the platform: 4 x M6 x 40 through its counterbores,VSR-BLOCK
+FT-1-038a,new step,,AE hold-down's tab: the M3 x 6 into MK-15c's tap,AE-TAB
+FT-1-043a,new step,,Recoater stage to the deck: 8 x M3 x 8 through its base slots,LSM-DECK
+FT-1-060a,new step,,Stage shield to the deck: 3 x M3 x 8,SHIELD
+FT-1-066a,new step,,Fan and guard onto the bracket: 4 x M4 x 35 and lock nuts,FAN
+FT-1-067a,new step,,Fan bracket's feet to the box's back wall: 4 x M4 x 8 into closed-end rivet nuts,FAN-WALL

@@ -77,7 +77,6 @@
   "B10"
  ],
  "not in model": [
-  "L10",
   "L11",
   "G8",
   "G9",
@@ -109,32 +108,33 @@
   "F2b",
   "F2c",
   "F2d",
-  "P1"
+  "P1",
+  "L10w"
  ],
  "not in BOM": [
   "H4b"
  ],
  "BOM only": [
-  "L10w",
+  "L10",
   "build consumables",
   "made parts, ordered finished"
  ],
  "pcsv_FT-0": [
-  34814.4,
-  57538.31
+  37314.4,
+  60538.31
  ],
- "bom_shop_FT-0": 55691.72,
- "bom_outside_FT-0": 52109.62,
+ "bom_shop_FT-0": 56797.23,
+ "bom_outside_FT-0": 53215.13,
  "pcsv_FT-1": [
-  48304.52,
-  77851.28
+  50804.52,
+  80851.28
  ],
- "bom_shop_FT-1": 72040.21,
- "bom_outside_FT-1": 65427.13,
+ "bom_shop_FT-1": 73199.04,
+ "bom_outside_FT-1": 66585.96,
  "pcsv_FT-1V": [
-  54630.15,
-  82068.52
+  57130.15,
+  85068.52
  ],
- "bom_shop_FT-1V": 78726.1,
- "bom_outside_FT-1V": 73095.31
+ "bom_shop_FT-1V": 79830.88,
+ "bom_outside_FT-1V": 74200.1
 }
