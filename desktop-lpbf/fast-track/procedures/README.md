@@ -178,7 +178,7 @@ Found while drafting; not changed here, because each belongs to another run.
     session, the bags cost about $130 a session (*estimate*: A01's price), outside the `now` total. How many sessions a
     bag lasts is a *gap*; it is looked over before each use (P-07a §7). For the budget thread (issue 544).
 18. **The chiller's loss-of-water time isn't modeled.** Beat 8.0068's 1.6 to 2.9 min before the laser stops is for the
-    building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller (L10)
+    building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller in its place (`budget-35k/adds.csv` A06)
     ([P-07i](07i-attendance.md) §2.C). For the cooling thread.
 
 ## 5. What these drafts don't settle
