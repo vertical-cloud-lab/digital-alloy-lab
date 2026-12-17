@@ -143,10 +143,11 @@ VIA_WHY = {
     "C1": "only if the lab has no spare: ME Orders if BYU lets the office buy a PC on the card; through BYU's computer "
           "purchasing it would be a requisition, 1-3 weeks more",
     "L1": "one in stock at OCO; the card holds it a day sooner (ME Orders can buy from OCO's own store)",
-    "L3": "eBay, 'LAST ONE'", "L4": "eBay", "L5b": "eBay", "G5": "eBay, 'LAST ITEM AVAILABLE'",
+    "L3": "eBay, 'LAST ONE'; through ME Orders eBay carries 'special purchasing requirements'",
+    "L4": "eBay; as L3", "L5b": "eBay; as L3", "G5": "eBay, 'LAST ITEM AVAILABLE'; as L3",
 }
 HEAVY = {"L1": "100 lb, LTL freight", "B1": "a 72 x 36 in. maple bench, freight", "G10b": "a steel cylinder stand",
-         "P1": "a glovebox, freight"}   # over 70 lb: through BYU's central receiving
+         "P1": "a glovebox, freight"}   # over 70 lb: to BYU's freight dock at the ELLB, then 350 EB
 VIA_ORDER = {"quote or PO": 0, "Sterling's card": 1, "ME Orders": 2}
 # the made pieces' outside cuts (route.py's recommended mix): what waits, and on what
 OUTSIDE_WAIT = {"MK-08a": "the feed piston (issue 422)", "MK-08b": "the feed piston (issue 422)",
@@ -437,7 +438,7 @@ def inhand_cell(r):
     if r["assumed"]:
         notes.append("lead assumed")
     if r["heavy"]:
-        notes.append("central receiving")
+        notes.append("freight, through the ELLB dock")
     return s_ + (f" ({'; '.join(notes)})" if notes else "")
 
 
@@ -523,7 +524,7 @@ def tables(rows, outside, stock, live):
 HOLIDAY_TABLE = """| who | closed | cut-offs and lead times (as the page says) | source (read UTC, Dec 16) |
 |---|---|---|---|
 | ME office (350 EB) | unknown over the break: the question in section 0 | places approved orders during office hours, often the next business day; packages are picked up there | Sterling's comment of Dec 17 (00:22 UTC) |
-| BYU | Dec 24-25 and Dec 31 - Jan 1 (HR holiday schedule); Mail Services closed the same days | Purchasing: Workday requisitions "approximately 10 days"; P-card "Per-transaction limit: Up to $3,500" | [HR](https://hrs.byu.edu/holiday-schedule), [Purchasing](https://purchasing.byu.edu/encumbrances), [P-cards](https://purchasing.byu.edu/purchasing-cards), [Mail](https://print-mail.byu.edu/mail) (21:53-22:02) |
+| BYU | Dec 24-25 and Dec 31 - Jan 1, and Mon Jan 18 (HR holiday schedule); Mail Services (parcels; Mon-Fri 8:15-5:15) closed the same days; LTL and freight over 70 lb go to the ELLB dock, 2350 N Freedom Blvd | Purchasing: Workday requisitions "approximately 10 days"; P-card "Per-transaction limit: Up to $3,500" | [HR](https://hrs.byu.edu/holiday-schedule), [Purchasing](https://purchasing.byu.edu/encumbrances), [P-cards](https://purchasing.byu.edu/purchasing-cards), [Mail](https://print-mail.byu.edu/mail) (21:53-22:02) |
 | OSH Cut (Spanish Fork) | not stated; shop 8 AM-4 PM MT, Mon-Fri | standard "about 3 business days", "as quick as 1 business day"; Priority Rush next day; will-call pickup | [oshcut.com](https://www.oshcut.com/), [FAQ](https://www.oshcut.com/faq) (21:54-22:01) |
 | SendCutSend | not stated | "Cutoff time: 12:00 PM PT, Monday-Friday"; Standard ships in 2-4 business days, Fast 1-3, Faster 1-2 + overnight, Fastest within 24 h; free 2-3 day shipping up to 19 lb | [processing](https://sendcutsend.com/sendcutsend-processing-times/), [shipping](https://sendcutsend.com/shipping/) (21:54-22:02) |
 | Xometry | not stated | to receive by 12/31: CNC and sheet metal order by 12/9 (passed), metal 3D printing 12/10, sheet cutting 12/16, plastic 3D printing 12/18 | [holiday page](https://www.xometry.com/holiday-promotion/) (21:53) |
@@ -681,9 +682,9 @@ def card_section(rows):
     one = [r for r in rows if r["group"] != "dropped" and r["via"] == "Sterling's card"]
     md.append(f"| **The used one-offs and L9** (one seller each) | {', '.join(r['id'] for r in one)} | "
               f"{money(sum(r['price'] for r in one))} in all; each under $3,500 | ME Orders can buy from OCO's own store "
-              f"(L1), a day later; eBay may not be open to it (a question for the office) | on the card Thursday | Holds "
-              f"each one-off a day sooner (each can sell), and eBay may need the card anyway. L9 is decided by Tue Dec "
-              f"22, when only the card can place it before Jan 4 |")
+              f"(L1), a day later; for eBay, 'special purchasing requirements will apply' | on the card Thursday | "
+              f"Holds each one-off a day sooner (each can sell), with no eBay paperwork in the office's queue. L9 is "
+              f"decided by Tue Dec 22, when only the card can place it before Jan 4 |")
     md.append("| **Anything approved after Fri Dec 18** (a missed part, L9's fallback, a broken tool) | - | under $3,500 "
               "each | placed Mon Jan 4 at the earliest | placed the day it is approved | About two weeks sooner: over "
               "the break the card is the only way to place a new order |")
@@ -804,8 +805,8 @@ rounds anything over $1,000 to the nearest $500.
   - **SendCutSend's CNC pieces:** in hand Wed Dec 23 through ME Orders (Mon Dec 28 if the office misses Friday's
     cut-off), or Tue Dec 22 on the card.
   - **The 80/20 lengths:** in hand {O.span(e4['in_lo'], e4['in_hi'])}.
-  - **The laser (L1):** in hand {O.span(l1['in_lo'], l1['in_hi'])}. It is 100 lb on LTL freight, so it goes through
-    central receiving.
+  - **The laser (L1):** in hand {O.span(l1['in_lo'], l1['in_hi'])}. It is 100 lb on LTL freight, so it goes to BYU's
+    freight dock at the ELLB (2350 N Freedom Blvd) first.
   - **The Zaber stages:** in hand about {O.span(zab['in_lo'], zab['in_hi'])}, or about {fmt(zab['in_closed'])} if the
     office is closed over the break.
   - **Approve-by dates:** the dates after Thursday ({', '.join(fmt(d) for d in later) or 'none'}) assume the office
@@ -835,10 +836,15 @@ rounds anything over $1,000 to the nearest $500.
     shop until Jan 6). The schedule assembles the bench and frame as the parts land.
 - **Paying:**
   - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at $2,100, plus $300-600 of freight.
-  - The Zaber order is about $6,500, over that limit. It needs a requisition, and over the break that makes the stages
-    the slowest part of FT-1, so start it on Thursday. Ask the office whether Purchasing can raise the card's limit
-    for this one purchase.
-  - Don't split one purchase to fit under the limit; card rules generally forbid it.
+  - The Zaber order is about $6,500, over that limit, and BYU Purchasing says a request to raise the limit "will not
+    be approved". So it is a requisition (a Workday PO), and over the break that makes the stages the slowest part of
+    FT-1: start it on Thursday. It is also past the $5,000 at which Purchasing recommends competitive bids, and Zaber
+    may need setting up as a vendor; ask the office about both.
+  - Don't split one purchase to fit under the limit: "Do not split a single purchase into multiple transactions to
+    bypass spending limits" (BYU Purchasing).
+  - eBay (L3, L4, L5b, G5): through ME Orders, "special purchasing requirements will apply" to eBay or a private
+    seller (BYU engineering's Capstone office). No BYU rule found bars eBay on the card; ask the office which it
+    prefers.
 
 ## 0. Thursday morning, Dec 17: in this order
 
@@ -1036,7 +1042,12 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - **The office's calendar (assumed until it answers):** it places orders on Dec 17-18 and again from Mon Jan 4, and
     350 EB takes in packages on every BYU working day. The bracketed dates assume 350 EB takes in nothing from Dec 19 to
     Jan 3. BYU's holidays: Dec 24-25, Dec 31 - Jan 1, and Mon Jan 18 (Martin Luther King Jr. Day).
-  - **Over 70 lb** (L1, B1, G10b, P1): through BYU's central receiving, two working days more (assumed).
+  - **Over 70 lb** (L1, B1, G10b, P1): freight goes to BYU's dock at the ELLB (2350 N Freedom Blvd), not to 350 EB:
+    two working days more (assumed). Parcels come through BYU Mail Services (open Mon-Fri, closed Dec 24-25 and Dec 31
+    - Jan 1).
+  - **BYU's rules,** read on Dec 17 (`byu_orders.py` quotes them): the card's $3,500 per-transaction limit can't be
+    raised for a purchase; over $3,500 is a Workday PO, with bids recommended from $5,000; Purchasing allows "approximately
+    10 days" to source a requisition, and the Capstone office "ten days to two weeks", then shipping.
   - **Made to order** (SendCutSend, OSH Cut, Xometry): the vendor's clock starts when the office places the order.
     SendCutSend's cut-off is 12:00 PM PT (1 pm Mountain), so a Friday placement after that is Monday's batch.
 - **Need-by dates are the shop's, not the approvals'.**

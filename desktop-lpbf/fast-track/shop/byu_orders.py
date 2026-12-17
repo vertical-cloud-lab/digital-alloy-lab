@@ -38,9 +38,30 @@ cases:
 - staffed: the office places orders the day they are approved and receives on every BYU working day (the best case).
 
 BYU's holidays (HR's schedule): Dec 24-25 and Dec 31 - Jan 1; and Mon Jan 18, Martin Luther King Jr. Day. Packages that
-land on a closed day wait at 350 EB. Anything over 70 lb goes through BYU's central receiving instead, which adds days:
-two working days here (assumed). Lead times are counted in BYU working days from the day the vendor has the order to
+land on a closed day wait at 350 EB. Freight over 70 lb goes to BYU's freight dock at the ELLB (2350 N Freedom Blvd)
+instead, which adds days: two working days here (assumed). Lead times are counted in BYU working days from the day the vendor has the order to
 delivery at BYU, as order_list.py's reads were.
+
+BYU's own rules (read on Dec 17 through the Internet Archive's copies, since byu.edu refused the runner):
+
+- P-card: "Per-transaction limit: Up to $3,500"; "Requests to increase the per-transaction spending limit above the
+  maximum of $3,500 to purchase a good or service will not be approved"; "Do not split a single purchase into multiple
+  transactions to bypass spending limits" (purchasing.byu.edu/purchasing-cards). The only marketplace it bars is
+  peer-to-peer payment (Venmo).
+- Over $3,500: "you will need a purchase order through Workday"; competitive bids are "recommended for purchases of
+  $5,000 or more" and required from $10,000 (purchasing.byu.edu/y-marketplace-purchase-orders). "Allow approximately 10
+  days for Purchasing personnel to source your order and for your department approver to approve it"
+  (purchasing.byu.edu/encumbrances); engineering's Capstone office: "Allow ten days to two weeks for a large order to
+  be placed through University Purchasing; shipping time will then be added" (capstone.byu.edu/orders). "Vendors need
+  to be set-up prior to an order being placed with a vendor" (purchasing.byu.edu/suppliers-vendors).
+- eBay: "If you are purchasing from a source other than an established business (such as from eBay or a private
+  individual), special purchasing requirements will apply" (capstone.byu.edu/orders).
+- Receiving: "US Mail, FedEx, and UPS packages are delivered to BYU Mail Services at 701 E. University Parkway", and
+  "LTL shipments are delivered to 2350 N. Freedom Blvd" (purchasing.byu.edu/suppliers-vendors); "Freight over 70 lbs.
+  must be shipped to the ELLB: 2350 N Freedom Blvd" (pf.byu.edu/contact). Mail Services is open Mon-Fri 8:15 AM - 5:15
+  PM, closed Dec 24-25 and Dec 31 - Jan 1 (print-mail.byu.edu/mail), so a package reaches 350 EB through it.
+- Holidays: Dec 24-25, Dec 31 - Jan 1 and Mon Jan 18, 2027 (hrs.byu.edu/holiday-schedule); Winter classes start
+  Jan 6, 2027 (academiccalendar.byu.edu).
 
 Standard library only; imported by order_list.py, break_plan.py and cnc_compare.py.
 """
@@ -53,7 +74,7 @@ APPROVE = D(2026, 12, 17)                    # Sterling approves Thursday mornin
 HOLIDAYS = {D(2026, 12, 24), D(2026, 12, 25), D(2026, 12, 31), D(2027, 1, 1), D(2027, 1, 18)}
 DARK = (D(2026, 12, 19), D(2027, 1, 3))      # the office places no orders (expected), and receives nothing (closed)
 CARD_LIMIT = 3500.0                          # BYU P-card, per transaction (purchasing.byu.edu, read Dec 16)
-CENTRAL_RECEIVING_DAYS = 2                   # over 70 lb: through BYU's central receiving (assumed)
+CENTRAL_RECEIVING_DAYS = 2                   # over 70 lb: through the ELLB freight dock (assumed)
 PO_DAYS = (5, 10, 15)                        # office days before the vendor has a quote-or-PO order (1-3 weeks)
 CASES = ("staffed", "expected", "closed")
 VIAS = ("ME Orders", "quote or PO", "Sterling's card")
@@ -113,7 +134,7 @@ def placed(approve, via, case="expected", po_days=None):
 
 def in_hand(placed_on, lead_bd, case="expected", heavy=False):
     """In hand at 350 EB: lead_bd BYU working days after the vendor has the order, then the first day 350 EB takes in
-    packages (central receiving's days first, for anything over 70 lb)."""
+    packages (the ELLB freight dock's days first, for freight over 70 lb)."""
     d = bd_fwd(placed_on, int(lead_bd))
     if heavy:
         d = bd_fwd(d, CENTRAL_RECEIVING_DAYS)
