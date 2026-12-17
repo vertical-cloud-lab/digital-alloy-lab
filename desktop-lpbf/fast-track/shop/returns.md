@@ -368,9 +368,11 @@ the package comes late):
   - USPS Notice 123 (international prices), 08:58.
 - **eBay item pages refused every read today**, from the runner and through the Pi (HTTP 403 at 08:50; the same since
   about 06:00). So the eBay listings' terms are the lab Pi's reads of 03:14-03:22 UTC on Dec 17
-  ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)), Sterling's read of the Zaber listing, and
-  the Nov 25 Pi read of OCO's eBay listing ([`../../analysis/robotbuild_data/ebay-recheck.csv`](../../analysis/robotbuild_data/ebay-recheck.csv)).
-  Re-read each listing's returns line at checkout.
+  ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)) and Sterling's read of the Zaber listing.
+  eBay's *search* pages did load through the Pi at 09:10-09:11: they show OCO's laser as 366864369774 with "Free
+  returns", and the Zaber still listed. OCO's older listing, 287712672728, is the Nov 25 Pi read
+  ([`../../analysis/robotbuild_data/ebay-recheck.csv`](../../analysis/robotbuild_data/ebay-recheck.csv)). Re-read each
+  listing's returns line at checkout.
 - **Not read:** JMAC Supply (every route refused), the Salt Lake Swagelok center's terms (no page), BYU's card agreement
   (the page came back empty; a search engine's copy is used), and the category each eBay listing sits in (the item pages
   refused).
