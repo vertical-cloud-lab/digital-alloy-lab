@@ -167,7 +167,10 @@ LASER_INPUT = [
     # maker, input range (V), source
     ("IPG YLR (1 kW)", (200.0, 240.0), "IPG YLR-series data sheet: 200-240 VAC (power_budget.py IPG_YLR)"),
     ("JPT YDFLC (1 kW)", (198.0, 242.0), "JPT: 220 VAC; +/-10 % assumed (power_budget.py)"),
-    ("Raycus RFL-C (1 kW)", (207.0, 253.0), "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"),
+    ("Raycus RFL-C1000 (1 kW, the BOM's L01)", (198.0, 242.0),
+     "the RFL-C1000's user guide, Table 5: 220 VAC +/-10 % (power_budget.py RAYCUS_C1000)"),
+    ("Raycus RFL-C, other guides (1 kW)", (207.0, 253.0), "an RFL-C user guide, section 2.6: 230 VAC +/-10 % "
+     "(power_budget.py); which applies depends on the unit bought"),
 ]
 SUPPLIES = [
     # label, range at the laser (V), factor from the circuit to the laser, what the threshold is stated against
@@ -654,8 +657,9 @@ def write_md(routes, size_rows, volt_rows) -> str:
         L.append(f"| {r['laser']} | {r['supply']} | {r['v_min']:.0f}-{r['v_max']:.0f} | {r['laser_range']} | "
                  f"{r['verdict']} |")
     L += ["", "So: on a 208 V route, ask for a reading at the panel under load (question A6) before buying the "
-          "buck-boost (BOM C08); on the transformer, the nominal tap suits the Raycus, and a 2.5 % lower tap keeps an "
-          "IPG laser under 240 V if the building's 480 V runs at the top of its range.", ""]
+          "buck-boost (BOM C08); on the transformer, the 231 V secondary passes an IPG laser's 240 V or the RFL-C1000's and JPT's 242 V "
+          "only if the building's 480 V sits at the top of its range with no load, and one of the nameplate's +2.5 % "
+          "primary taps lowers the secondary by 2.5 % and settles it (question B2).", ""]
     L += ["## 5. Never both at once: the interlock options (routes c'1-c'3)", "",
           "| Option | How | Lockout | What Facilities installs | Limits |", "|---|---|---|---|---|"]
     for i in INTERLOCKS:

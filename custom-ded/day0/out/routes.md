@@ -183,11 +183,14 @@ ANSI C84.1 Range A, as PacifiCorp's standard 1C.2.1 reproduces it (https://www.p
 | JPT YDFLC (1 kW) | 208 V circuit (C84.1 Range A at the equipment) | 187-218 | 198-242 V | below the laser's floor if the 208 V circuit falls under 198 V |
 | JPT YDFLC (1 kW) | 208 V circuit with a 10 % boost (buck-boost, BOM C08) | 206-240 | 198-242 V | inside over the whole range |
 | JPT YDFLC (1 kW) | 231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap) | 219-243 | 198-242 V | above the laser's ceiling if the 231 V secondary rises over 242 V |
-| Raycus RFL-C (1 kW) | 208 V circuit (C84.1 Range A at the equipment) | 187-218 | 207-253 V | below the laser's floor if the 208 V circuit falls under 207 V |
-| Raycus RFL-C (1 kW) | 208 V circuit with a 10 % boost (buck-boost, BOM C08) | 206-240 | 207-253 V | below the laser's floor if the 208 V circuit falls under 188 V |
-| Raycus RFL-C (1 kW) | 231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap) | 219-243 | 207-253 V | inside over the whole range |
+| Raycus RFL-C1000 (1 kW, the BOM's L01) | 208 V circuit (C84.1 Range A at the equipment) | 187-218 | 198-242 V | below the laser's floor if the 208 V circuit falls under 198 V |
+| Raycus RFL-C1000 (1 kW, the BOM's L01) | 208 V circuit with a 10 % boost (buck-boost, BOM C08) | 206-240 | 198-242 V | inside over the whole range |
+| Raycus RFL-C1000 (1 kW, the BOM's L01) | 231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap) | 219-243 | 198-242 V | above the laser's ceiling if the 231 V secondary rises over 242 V |
+| Raycus RFL-C, other guides (1 kW) | 208 V circuit (C84.1 Range A at the equipment) | 187-218 | 207-253 V | below the laser's floor if the 208 V circuit falls under 207 V |
+| Raycus RFL-C, other guides (1 kW) | 208 V circuit with a 10 % boost (buck-boost, BOM C08) | 206-240 | 207-253 V | below the laser's floor if the 208 V circuit falls under 188 V |
+| Raycus RFL-C, other guides (1 kW) | 231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap) | 219-243 | 207-253 V | inside over the whole range |
 
-So: on a 208 V route, ask for a reading at the panel under load (question A6) before buying the buck-boost (BOM C08); on the transformer, the nominal tap suits the Raycus, and a 2.5 % lower tap keeps an IPG laser under 240 V if the building's 480 V runs at the top of its range.
+So: on a 208 V route, ask for a reading at the panel under load (question A6) before buying the buck-boost (BOM C08); on the transformer, the 231 V secondary passes an IPG laser's 240 V or the RFL-C1000's and JPT's 242 V only if the building's 480 V sits at the top of its range with no load, and one of the nameplate's +2.5 % primary taps lowers the secondary by 2.5 % and settles it (question B2).
 
 ## 5. Never both at once: the interlock options (routes c'1-c'3)
 

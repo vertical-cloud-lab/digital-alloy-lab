@@ -1489,31 +1489,58 @@
    "source": "JPT: 220 VAC; +/-10 % assumed (power_budget.py)"
   },
   {
-   "laser": "Raycus RFL-C (1 kW)",
+   "laser": "Raycus RFL-C1000 (1 kW, the BOM's L01)",
+   "supply": "208 V circuit (C84.1 Range A at the equipment)",
+   "v_min": 187.0,
+   "v_max": 218.0,
+   "laser_range": "198-242 V",
+   "verdict": "below the laser's floor if the 208 V circuit falls under 198 V",
+   "source": "the RFL-C1000's user guide, Table 5: 220 VAC +/-10 % (power_budget.py RAYCUS_C1000)"
+  },
+  {
+   "laser": "Raycus RFL-C1000 (1 kW, the BOM's L01)",
+   "supply": "208 V circuit with a 10 % boost (buck-boost, BOM C08)",
+   "v_min": 205.7,
+   "v_max": 239.8,
+   "laser_range": "198-242 V",
+   "verdict": "inside over the whole range",
+   "source": "the RFL-C1000's user guide, Table 5: 220 VAC +/-10 % (power_budget.py RAYCUS_C1000)"
+  },
+  {
+   "laser": "Raycus RFL-C1000 (1 kW, the BOM's L01)",
+   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
+   "v_min": 219.4,
+   "v_max": 242.6,
+   "laser_range": "198-242 V",
+   "verdict": "above the laser's ceiling if the 231 V secondary rises over 242 V",
+   "source": "the RFL-C1000's user guide, Table 5: 220 VAC +/-10 % (power_budget.py RAYCUS_C1000)"
+  },
+  {
+   "laser": "Raycus RFL-C, other guides (1 kW)",
    "supply": "208 V circuit (C84.1 Range A at the equipment)",
    "v_min": 187.0,
    "v_max": 218.0,
    "laser_range": "207-253 V",
    "verdict": "below the laser's floor if the 208 V circuit falls under 207 V",
-   "source": "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"
+   "source": "an RFL-C user guide, section 2.6: 230 VAC +/-10 % (power_budget.py); which applies depends on the unit bought"
   },
   {
-   "laser": "Raycus RFL-C (1 kW)",
+   "laser": "Raycus RFL-C, other guides (1 kW)",
    "supply": "208 V circuit with a 10 % boost (buck-boost, BOM C08)",
    "v_min": 205.7,
    "v_max": 239.8,
    "laser_range": "207-253 V",
    "verdict": "below the laser's floor if the 208 V circuit falls under 188 V",
-   "source": "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"
+   "source": "an RFL-C user guide, section 2.6: 230 VAC +/-10 % (power_budget.py); which applies depends on the unit bought"
   },
   {
-   "laser": "Raycus RFL-C (1 kW)",
+   "laser": "Raycus RFL-C, other guides (1 kW)",
    "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
    "v_min": 219.4,
    "v_max": 242.6,
    "laser_range": "207-253 V",
    "verdict": "inside over the whole range",
-   "source": "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"
+   "source": "an RFL-C user guide, section 2.6: 230 VAC +/-10 % (power_budget.py); which applies depends on the unit bought"
   }
  ],
  "interlocks": [
