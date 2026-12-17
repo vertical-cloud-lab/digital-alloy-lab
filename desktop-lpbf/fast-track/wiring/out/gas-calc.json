@@ -1,0 +1,171 @@
+{
+ "model": {
+  "T3_box_Lpm": 86.0,
+  "T3_std_Lpm": 72.5,
+  "purge_box_Lpm": 20.0,
+  "gas_L": 23.5,
+  "cap_target_slpm": 100.0,
+  "std_per_box": 0.8435
+ },
+ "orifice": {
+  "rows": [
+   {
+    "size": 79,
+    "d_in": 0.079,
+    "d_mm": 2.01,
+    "cv": 0.14,
+    "slpm_30psig": 89.8,
+    "box_Lpm_30psig": 106.4,
+    "slpm_40psig": 110.9,
+    "box_Lpm_40psig": 131.5,
+    "slpm_55psig": 142.7,
+    "box_Lpm_55psig": 169.2
+   },
+   {
+    "size": 81,
+    "d_in": 0.081,
+    "d_mm": 2.06,
+    "cv": 0.15,
+    "slpm_30psig": 96.7,
+    "box_Lpm_30psig": 114.6,
+    "slpm_40psig": 119.4,
+    "box_Lpm_40psig": 141.6,
+    "slpm_55psig": 153.6,
+    "box_Lpm_55psig": 182.1
+   },
+   {
+    "size": 86,
+    "d_in": 0.086,
+    "d_mm": 2.18,
+    "cv": 0.17,
+    "slpm_30psig": 107.2,
+    "box_Lpm_30psig": 127.0,
+    "slpm_40psig": 132.4,
+    "box_Lpm_40psig": 157.0,
+    "slpm_55psig": 170.3,
+    "box_Lpm_55psig": 201.9
+   }
+  ],
+  "ar_air_ratio": 0.903,
+  "choked_while_outlet_below_kPa_abs": 142.5,
+  "choked_while_outlet_below_kPa_gauge": 56.9
+ },
+ "relief": {
+  "exhaust": {
+   "as drawn, CB75 check valve": {
+    "lasing": 19.6,
+    "loaded": 21.2,
+    "relief_from": 23.2,
+    "window": "none"
+   },
+   "bigger bores, CB75": {
+    "lasing": 14.9,
+    "loaded": 16.5,
+    "relief_from": 18.5,
+    "window": "18.5-20"
+   },
+   "bigger bores, low-crack check valve": {
+    "lasing": 8.5,
+    "loaded": 10.0,
+    "relief_from": 12.0,
+    "window": "12.0-20"
+   }
+  },
+  "pallets": [
+   {
+    "exhaust": "bigger bores, CB75",
+    "R_mbar": 18.5,
+    "seat_d_mm": 32.0,
+    "mass_g": 161.3,
+    "lift_at_cap_mm": 0.62,
+    "lift_at_40psig_mm": 0.76,
+    "g_per_mbar": 8.72
+   },
+   {
+    "exhaust": "bigger bores, CB75",
+    "R_mbar": 18.5,
+    "seat_d_mm": 40.0,
+    "mass_g": 249.1,
+    "lift_at_cap_mm": 0.49,
+    "lift_at_40psig_mm": 0.61,
+    "g_per_mbar": 13.46
+   },
+   {
+    "exhaust": "bigger bores, low-crack check valve",
+    "R_mbar": 15.0,
+    "seat_d_mm": 32.0,
+    "mass_g": 130.8,
+    "lift_at_cap_mm": 0.68,
+    "lift_at_40psig_mm": 0.85,
+    "g_per_mbar": 8.72
+   },
+   {
+    "exhaust": "bigger bores, low-crack check valve",
+    "R_mbar": 15.0,
+    "seat_d_mm": 40.0,
+    "mass_g": 201.9,
+    "lift_at_cap_mm": 0.55,
+    "lift_at_40psig_mm": 0.68,
+    "g_per_mbar": 13.46
+   }
+  ],
+  "cap_box_Lpm": 114.6,
+  "cap_box_Lpm_line_relief_40psig": 141.6
+ },
+ "vent": {
+  "swagelok_40G_cv": 1.5,
+  "purge_drop_mbar": 1.22,
+  "at_T3_drop_mbar": 23.4,
+  "bulkhead_bore_mm": 7.7
+ },
+ "decay": {
+  "gas_L": 23.5,
+  "rows": [
+   {
+    "leak_Lpm_at_10mbar": 0.02,
+    "s_12_to_8": 331,
+    "s_12_to_6": 528,
+    "s_5_to_3_inwc": 414
+   },
+   {
+    "leak_Lpm_at_10mbar": 0.05,
+    "s_12_to_8": 132,
+    "s_12_to_6": 211,
+    "s_5_to_3_inwc": 166
+   },
+   {
+    "leak_Lpm_at_10mbar": 0.1,
+    "s_12_to_8": 66,
+    "s_12_to_6": 106,
+    "s_5_to_3_inwc": 83
+   },
+   {
+    "leak_Lpm_at_10mbar": 0.2,
+    "s_12_to_8": 33,
+    "s_12_to_6": 53,
+    "s_5_to_3_inwc": 41
+   },
+   {
+    "leak_Lpm_at_10mbar": 0.5,
+    "s_12_to_8": 13,
+    "s_12_to_6": 21,
+    "s_5_to_3_inwc": 17
+   }
+  ],
+  "kelvin_mbar": 2.87
+ },
+ "solenoid": {
+  "cv": 0.58,
+  "upstream_drop_psi": 0.67,
+  "downstream_drop_mbar": 163
+ },
+ "meter": {
+  "lasing": 184,
+  "purge": 45,
+  "cap": 244,
+  "box_lo": 17.7,
+  "box_hi": 233,
+  "acc_box": 3.7,
+  "flowreg_box": 39
+ }
+}

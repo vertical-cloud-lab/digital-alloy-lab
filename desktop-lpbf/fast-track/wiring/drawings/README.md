@@ -284,3 +284,44 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | R1 | -46.8 | -27.0 | 2.5 | M3 x 0.5 tap, 5 deep, between two window-stack screws | estimate |
 | R2 | 46.8 | -27.0 | 2.5 | M3 x 0.5 tap, 5 deep, between two window-stack screws | estimate |
 
+## Box relief body, section through the axis (turned 6061-T6)
+
+![relief-body](relief-body.png)
+
+[`relief-body.dxf`](relief-body.dxf) · material: 6061-T6 round, Ø65 · qty 1 · origin: the axis at x 0; the flange's underside (on the gasket) at y 0; up = out of the box. the spigot goes down through the door's Ø36.5 hole and takes an M36 x 1.5 thin nut (6061, 6 thick) inside; a 1.5 mm FKM flat gasket (Ø60 x Ø37) under the flange; 3 x M3 taps on a Ø52 circle hold the cap
+
+| id | x | y | Ø or width | what | basis |
+|---|---:|---:|---:|---|---|
+| M | 26.0 | 2.5 | 2.5 | M3 x 0.5 tap, 4 deep (x3 on Ø52, shown in section): the cap's screws | estimate |
+| M' | -26.0 | 2.5 | 2.5 | the same (section) | estimate |
+
+## Box relief pallet, section through the axis (304)
+
+![relief-pallet](relief-pallet.png)
+
+[`relief-pallet.dxf`](relief-pallet.dxf) · material: 304 round Ø40 and Ø6 rod · qty 1 · origin: the axis at x 0; the pallet's underside on the land at y 0. the disc, stem and a 1.5 mm silicone disc (40A) bonded under it weigh about 130 g (R = 14.9 mbar bare; model); a brass slug (Ø20 x 12, bored 6.5, about 28 g) and M6 washers on the stem's M6 top bring it to 161 g for R = 18.5 mbar (8.7 g a mbar); two jam nuts hold them
+
+## Box relief cap and guide (flat top view; a cup Ø56 x 30, three side windows)
+
+![relief-cap](relief-cap.png)
+
+[`relief-cap.dxf`](relief-cap.dxf) · material: 6061 or 3D-printed PETG cup, 3 thick · qty 1 · origin: the axis. the stem rises through the guide hole (Ø6.5, a PTFE bush); the lift stops at 3 mm on the cap's underside; the windows send the discharge sideways
+
+| id | x | y | Ø or width | what | basis |
+|---|---:|---:|---:|---|---|
+| G | 0.0 | 0.0 | 10 | PTFE bush, Ø10 OD x Ø6.5 ID, pressed: the stem's guide | estimate |
+| S1 | 0.0 | 26.0 | 3.4 | M3 clearance to the body's taps | estimate |
+| S2 | -22.5 | -13.0 | 3.4 | M3 clearance to the body's taps | estimate |
+| S3 | 22.5 | -13.0 | 3.4 | M3 clearance to the body's taps | estimate |
+
+## Box door, top face: holes for the relief and the purge vent (seen from above)
+
+![door-top](door-top.png)
+
+[`door-top.dxf`](door-top.dxf) · material: the Saginaw door, 0.075 in. 304 · qty 1 · origin: the door's front-left corner (front = the latch side); x along the box, y toward the hinge. world (x, y) = (x - 231.2, y - 107.4): box centered at the deck's (-28, 45); window ring and camera port from ft_model.py (check both against the CAD before cutting)
+
+| id | x | y | Ø or width | what | basis |
+|---|---:|---:|---:|---|---|
+| R | 60.0 | 254.8 | 36.5 | box relief: M36 x 1.5 spigot (drawings/relief-body) | estimate |
+| V | 346.4 | 254.8 | 14.6 | purge vent: 3/8 in. tube bulkhead union (Brennan's panel drill 14.6; check the Swagelok part's) | source (Brennan) + estimate (place) |
+

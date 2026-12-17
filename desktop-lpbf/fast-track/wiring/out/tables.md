@@ -199,7 +199,7 @@ Cabinet end: cabinet X4, M16 gland 'lid'. Far end: Omron D4NS-2CF on the box's l
 | 3 | X4:6 (from station core 4) | NC 21 | safety chain 2, in |  |
 | 4 | X4:7 (-> J1 trunk core 3) | NC 22 | safety chain 2, out |  |
 | 5 | X4:22 (+24 V monitor common) | NO 33 | +24 V to the lid's NO |  |
-| 6 | X4:23 (-> LID_CLOSED) | NO 34 | lid closed | io-list S-09: GPIO 3 through U10.8; PR 510 moves it to the input module's in 2 |
+| 6 | X4:23 (-> LID_CLOSED) | NO 34 | on (24 V) when the lid is OPEN | io-list S-09: GPIO 3 through U10.8; PR 510 moves it to the input module's in 2. The D4NS's NO is closed with the key OUT (its NC pair, the direct-opening contacts, is closed with the key in): so the signal named LID_CLOSED is true when the lid is open; ftctl reads it inverted, or the name changes (BENCH-TESTS.md 1.1 confirms) |
 | G/Y | PE (X1:12 group) | the switch's housing is resin: cut back | not used |  |
 
 ### j1_trunk: Gantry safety trunk, 12 cores x 0.5 mm2 (11 numbered + G/Y)
@@ -221,19 +221,19 @@ Cabinet end: cabinet X4, M20 gland 'j1_trunk'. Far end: J1: a small junction box
 | 11 | - | - | spare |  |
 | G/Y | PE | J1's PE terminal -> the gantry's frame | bond | the gantry is bonded anyway; this is a second path |
 
-### J1: J1 inside: the beam-tube switch and the four 75 C switches, per channel in series
+### J1: J1 inside: the two beam-tube switches (one per half-shell) and the four 75 C switches, per channel in series
 
 Cabinet end: J1 terminals. Far end: the devices.
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| J1:1-2 | chain 1 in | beam-tube D4NS NC 11 -> 12 |  | 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the switch's G1/2 entry takes an M16 adapter (estimate) |
-| J1:2-3 |  | TS-T1 (67L075 on the beam tube), its two leads |  | the tube's two switches plug in through a 4-pin M8 connector at J1, so the tube's centre section comes off whole |
+| J1:1-2 | chain 1 in | beam-tube switch 1 (+x half) NC 11 -> 12, then switch 2 (-x half) NC 11 -> 12 |  | each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the switch's G1/2 entry takes an M16 adapter (estimate); both switches sit on the fixed bracket under the lens collar (drawings/tube-switch-bracket), so only their keys leave with the half-shells |
+| J1:2-3 |  | TS-T1 (67L075 on the beam tube), its two leads |  | the tube's two 67L075 plug in through a 4-pin M8 connector at J1, so the tube's centre section comes off whole |
 | J1:3-4 |  | TS-W1 (67L075 on the window ring) | chain 1 back to the cabinet |  |
-| J1:5-6 | chain 2 in | beam-tube D4NS NC 21 -> 22 |  |  |
+| J1:5-6 | chain 2 in | switch 1 NC 21 -> 22, then switch 2 NC 21 -> 22 |  | only 11-12 and 21-22 have direct opening on the 2NC/1NO type (Omron D4NS datasheet) |
 | J1:6-7 |  | TS-T2 (beam tube) |  |  |
 | J1:7-8 |  | TS-W2 (window ring) | chain 2 back |  |
-| J1:9-10 | +24 V monitor | beam-tube D4NS NO 33 -> 34 | TUBE_CLOSED (reserved) |  |
+| J1:9-10 | +24 V monitor | switch 1 NO 33-34 in parallel with switch 2 NO 33-34 | on (24 V) when either half is off: TUBE_CLOSED (reserved) is its inverse | each NO is closed with its key out, so in parallel they say 'a half is off' |
 
 ### stack: Stack-light cable (drawn): 5 x 0.5 mm2
 
@@ -244,8 +244,8 @@ Cabinet end: cabinet X4, M16 gland 'stack'. Far end: PATLITE LR4-302WJNW-RYG's o
 | 1 | X4:19 (Emission ON) | red | EMISSION | io-list S-15 |
 | 2 | X4:18 (PS active) | amber | LASER ARMED |  |
 | 3 | X4:21 (KA8 BEACON) | green | SAFE TO OPEN |  |
-| 4 | - | buzzer (if fitted) | not used | the -RYG model ordered has no buzzer (estimate): cut back |
-| 5 | X4:20 (common) | common | 0 V (the laser's common) | check the tower's common polarity before wiring: the laser's outputs source +24 V, so the tower must take +24 V on each tier and the common at 0 V |
+| 4 | - | (no buzzer: the N in LR4-302WJNW means none) | spare | source: AutomationDirect's LR4 page |
+| 5 | X4:20 (common) | the tower's power lead (yellow or gray: check PATLITE's manual for the no-buzzer model) | 0 V (the laser's common) | the LR4 is non-polar (NPN or PNP wiring, AutomationDirect), so +24 V on each tier's wire and 0 V on the common works; 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the plate |
 
 ### valve_g01: Valve cable G-01, 3 x 0.75 mm2 (2 + G/Y)
 
