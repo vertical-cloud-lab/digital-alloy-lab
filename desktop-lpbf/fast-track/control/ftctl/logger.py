@@ -5,7 +5,8 @@ HDF5 layout (all times in seconds on the supervisor's clock, t = 0 when the supe
   /samples   compound: t, state, plate_C, block_C, plate_out_pct, block_out_pct, o2_ppm, room_o2_pct, box_air_C,
              window_C, beam_tube_C, stage_C, piston_mm, recoater_mm, safety_ok, laser_ps, laser_emission, limit_ok,
              k1_on, argon, vibrator
-  /layers    compound: one row per layer (planned and measured times, energy, temperatures, O2, completion)
+  /layers    compound: one row per layer (planned and measured times, energy, temperatures, O2, completion; issue
+             490: each stroke's following error and load, the spread check's areas, held and redo)
   /events    compound: t, kind, code, text
   /markers   compound: t, layer, edge (the RTC5's DIGITAL OUT1 layer marker: 1 at list start, 0 at list end)
   /control   group (closed-loop record, README §12): records compound t, layer, kind (mode, envelope, proposal,
@@ -27,10 +28,15 @@ from . import __version__
 SAMPLE_FIELDS = ["t", "state", "plate_C", "block_C", "plate_out_pct", "block_out_pct", "o2_ppm", "o2_pct",
                  "room_o2_pct",
                  "box_air_C", "window_C", "beam_tube_C", "stage_C", "piston_mm", "recoater_mm", "safety_ok",
-                 "laser_ps", "laser_emission", "limit_ok", "k1_on", "argon", "vibrator"]
+                 "laser_ps", "laser_emission", "limit_ok", "k1_on", "argon", "vibrator",
+                 "room_C", "room_rh_pct", "loop_supply_C"]   # issue 490: the SHT45 and the loop SOLO
 LAYER_FIELDS = ["layer", "z_mm", "t_start", "t_recoat_end", "t_scan_start", "t_scan_end", "t_end", "recoat_s",
                 "scan_s", "planned_scan_s", "dwell_s", "hold_s", "energy_J", "n_vectors", "plate_C_scan_start",
-                "plate_C_scan_end", "o2_ppm_scan_start", "complete", "vibrator_s"]
+                "plate_C_scan_end", "o2_ppm_scan_start", "complete", "vibrator_s",
+                # issue 490: each stroke's largest following error (um) and load (share of the pull-out force), the
+                # spread check's areas (mm2) and re-spreads, a held layer (1) and its redo (1), the PicoScope's samples
+                "piston_err_um", "piston_load", "spread_err_um", "spread_load", "return_err_um", "return_load",
+                "spread_bump_mm2", "spread_bare_mm2", "respreads", "held", "redo", "scope_samples"]
 TIME_BASE = ("seconds since the supervisor started, from the PC's monotonic clock (RealClock) or the simulation "
              "(SimClock); the RTC5 raises DIGITAL OUT1 (LASER connector pin 12) for each layer's list, recorded "
              "with LASERON (pin 2) by the fast recorder, which ties its own sample clock to this time base")

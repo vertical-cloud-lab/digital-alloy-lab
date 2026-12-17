@@ -23,6 +23,8 @@ class S(str, Enum):
     SAFE_TO_OPEN = "SAFE_TO_OPEN"
     SAFE_STOP = "SAFE_STOP"           # laser off, list stopped, stages stopped, heaters per fault
     STOPPED = "STOPPED"
+    HELD = "HELD"                     # issue 490: a fault in Config.hold.codes: the beam off and the stages stopped, the
+    #                                   argon on and the plate hot, waiting for a person to clear it and resume
 
 
 LAYER = {S.RECOAT_RETURN, S.PLATE_STEP, S.SPREAD, S.SCAN, S.LOG, S.DWELL, S.HOLD}
@@ -46,6 +48,11 @@ ALLOWED = {
     S.SAFE_STOP: {S.STOPPED, S.COOLDOWN},
     S.STOPPED: set(),
 }
+# Issue 490, hold and resume: HELD from any state of the layer loop and of a resume's start-up; HELD -> PURGE -> HEAT
+# -> HOME -> READY to resume; HELD -> SAFE_STOP (below) to end the build.
+ALLOWED[S.HELD] = {S.PURGE}
+for _s in LAYER | {S.READY, S.PURGE, S.HEAT, S.HOME}:
+    ALLOWED[_s] = ALLOWED[_s] | {S.HELD}
 # Closed loop (README §12) adds: SPREAD -> HOLD (a person on the proposals) -> SCAN or DWELL; a second spread
 # (SPREAD or HOLD -> RECOAT_RETURN -> SPREAD, the plate not stepped); an accepted extra dwell before the thermal one.
 # SAFE_STOP is reachable from every state except STOPPED.
