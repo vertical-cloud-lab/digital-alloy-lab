@@ -23,6 +23,35 @@ The NRC's own summary (April 2025): "A couple of components have been introduced
 process", and the barriers it names are code and standards development, limited environmental data (corrosion,
 irradiation) and reliable NDE ([slides](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 6).
 
+**Outside the US.** For the non-US rows in the catalog, the cited sources name the regulator but never the
+licensing step, so each row's `regulator` says "route not stated". What those sources do say falls into a few
+patterns (each claim is sourced in the linked row):
+
+- **The operator qualifies the part and keeps it out of safety systems.** EDF limits printed parts to auxiliary
+  circuits, away from the primary circuit and nuclear zones
+  ([Belleville-sur-Loire obturator](edf-slm-valve-obturator-belleville-sur-loire/RECONSTRUCTION.md)).
+  The other cases:
+  - ČEZ used its printed impeller in the non-nuclear part of Dukovany, after its own laboratory and test-stand checks
+    ([row](cez-am-chemical-water-treatment-pump-impeller-dukovany/RECONSTRUCTION.md)).
+  - Ringhals installed printed pipe supports under its own qualification process for PBF-LB 316L
+    ([row](ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4/RECONSTRUCTION.md)).
+  - KHNP accepted the Saeul 1 generator-side fan impeller after heat treatment, property and airflow tests
+    ([row](khnp-daegun-am-gcb-cooling-fan-impeller-saeul-1/RECONSTRUCTION.md)).
+  - Krško accepted Siemens's impeller after several months of joint testing
+    ([row](siemens-am-fire-pump-impeller-krsko/RECONSTRUCTION.md)).
+- **Fuel vendors use lead or test programs in operating reactors.** These are at Forsmark 3, Ringhals 4, Gösgen,
+  and Olkiluoto 2 and Oskarshamn 3 (see the `lwr-fuel` rows of [`catalog.md`](catalog.md)).
+- **There is one series production.** Westinghouse has made printed VVER-440 flow plates in series since 2023,
+  for a reload region at Ukraine's Rivne 2. The plates are classified safety related ([row](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md)).
+- **Russia is building its rules from reference parts.** Rosatom is testing 10 of them, including the VVER-TOI baffle
+  fragment, to form the regulatory basis for AM in its nuclear industry
+  ([row](rusat-prometey-dmd-vver-toi-core-baffle-fragment/RECONSTRUCTION.md)).
+- **In China and Canada, the sources describe tests, not licensing.** CGN's printed instrument valve body met RCC-M
+  limits for chemistry and basic mechanical properties
+  ([row](cgn-slm-316l-instrument-valve-body-prototype/RECONSTRUCTION.md)). Kinectrics and Burloak proof-tested a
+  17-4PH manifold the way a pressure-boundary component is proof-tested (TSSA), under nuclear quality requirements
+  ([row](burloak-kinectrics-am-hydraulic-manifold-candu/RECONSTRUCTION.md)).
+
 ## 2. NRC: routes and guidance
 
 **Routes** (NRC slides, April 2025, slide 7): rulemaking; a license amendment; **10 CFR 50.59** (changes, tests and
