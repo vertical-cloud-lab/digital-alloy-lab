@@ -47,6 +47,28 @@ def md_table(rows, cols, heads=None):
     return "\n".join(out)
 
 
+def cap_lines() -> list[str]:
+    """The $35,000 hardware cap (issue 544), from ../budget-35k/budget.py."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("budget35k", HERE.parent / "budget-35k" / "budget.py")
+        b = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(b)
+        _, t, *_ = b.compute()
+    except Exception as e:  # the BOM report still writes without it
+        return [f"*The $35,000 hardware cap (issue 544) could not be computed here: {e}*", ""]
+    r5 = lambda x: f"${round(x / 500) * 500:,.0f}"
+    return [
+        f"**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, on the Ø40 bed, buys about "
+        f"{r5(t['now_total'])} of hardware with tax and shipping where known (${t['now_total']:,.0f}). About "
+        f"{r5(t['later_hardware'])} more waits for a later budget: the monitoring, the T3 and Ø25 beds, the chilled-water "
+        f"loop, the Zaber upgrades and the safety items EHS hasn't asked for. Shop time and services stay outside the cap. "
+        f"Each row's `phase` column in [`bom-full.csv`](bom-full.csv) says now or later; the plan is in "
+        f"[`../budget-35k/README.md`](../budget-35k/README.md), and `check.py` fails if the now total passes $35,000.",
+        "",
+    ]
+
+
 def main() -> None:
     bom = rd(HERE / "bom-full.csv")
     summ = json.loads((OUT / "summary.json").read_text())
@@ -223,6 +245,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
     L_ = [
         "# FT-1's full bill of materials, down to the screw",
         "",
+        *cap_lines(),
         f"**FT-1, with all three of its beds: {f1['unique_parts']} unique orderable parts, {f1['pieces']:,} pieces "
         f"({f1['pieces_with_spares']:,} with spares) and {f1['length_rows']} parts bought by length. They cost "
         f"{usd(t['FT-1']['shop'], False)} if the lab makes the made parts (the shop route, as parts.csv prices it), or "

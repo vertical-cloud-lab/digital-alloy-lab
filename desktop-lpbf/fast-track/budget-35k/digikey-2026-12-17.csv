@@ -1,0 +1,19 @@
+bom_id,part,price_usd_qty1,lead_time_mfr_std,stock_note,read_utc,read_by
+B0090,ebm-papst 4414F,42.12,14 wk,"25,619 in stock",2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0212,Murrelektronik 7000-08611-0000000,41.28,8 wk,,2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0398,Weidmüller 8937920000 SSR,35.79,7 wk,240 in stock,2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0426,IDEC FB3W-413Z,49.10,27 wk,"none in stock (Digi-Key API, ~06:30 UTC): buy an in-stock 4-hole 22 mm box",2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up); stock from the Digi-Key API
+B0430,Omron G9SE-201,275.29,17 wk,"215 in stock (Digi-Key API, ~06:30 UTC); the 17 wk is the maker's lead",2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up); stock from the Digi-Key API
+B0433,Omron D4NS-2CF (Z4035-ND),96.91,9 wk,"1,346 in stock",2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0440,Pomona BNC-C-72,42.22,2 wk,,2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0444,Labfacility XE-1100-001,5.01,12 wk,,2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0492,Labfacility XE-3450-001,52.79,14 wk,,2026-12-17T05:55Z/06:00Z,Sterling's machine (issue 544 follow-up)
+B0089,ebm-papst LZ30-4 fan guard (381-2530-ND),11.58,,"2,523 in stock",2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0366,Omega CN708 limit controller,212.78,12 wk,6 in stock: order it early,2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0397,"Phoenix Contact 2966171 relay, 24 V, SPDT 6 A",16.61,,"12,395 in stock",2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0399,Crydom D1D20 SSR,93.36,,"1,265 in stock",2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0410,Phoenix Contact 2966841 separating plate,5.63,,976 in stock,2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0432,Omron D4DS-K1 operation key (SW1270-ND),13.93,,54 in stock,2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0439,Airpax 67L075 thermostat (723-1207-ND),8.11,,"2,349 in stock",2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0443,Raspberry Pi HQ camera SC1220,50.00,26 wk,none in stock: deferred with the layer camera; find stock or a substitute when it's bought,2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"
+B0463,Raspberry Pi HQ 16 mm lens SC0123,50.00,,152 in stock,2026-12-17T06:30Z (approx.),"Digi-Key API, relayed in Sterling's follow-up (Digi-Key is the data source)"

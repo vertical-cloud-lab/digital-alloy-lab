@@ -1,0 +1,326 @@
+{
+  "cap": 35000.0,
+  "before_hardware_order_rows": 61254.49,
+  "before_hardware_with_dec17_reads": 61412.51,
+  "services_order_rows": 10260.97,
+  "now_hardware": 31179.84,
+  "now_shipping_known": 410.16,
+  "now_taxed_purchases": 7661.33,
+  "now_sales_tax": 570.77,
+  "now_total": 32160.77,
+  "headroom": 2839.23,
+  "now_total_if_tax_on_everything": 33912.9,
+  "later_hardware": 27283.3,
+  "later_if_owned_items_fail_checks": 4906.0,
+  "full_machine_hardware": 58463.14,
+  "passes": true,
+  "order_list_under_cap_by_group": {
+    "soon": 12167.98,
+    "wait": 2448.31,
+    "now": 13336.15
+  },
+  "order_now_total": 13336.15,
+  "order_soon_total": 12167.98,
+  "order_wait_total": 2448.31,
+  "order_list_total_now": 27952.44,
+  "not_on_order_list_now": 3227.4,
+  "byu_later_saves": [
+    3601.0,
+    4091.0
+  ],
+  "byu_later_hours": [
+    17.0,
+    34.0
+  ],
+  "later_hardware_if_byu_built": [
+    23192.3,
+    23682.3
+  ],
+  "by_area": {
+    "Lab safety equipment": {
+      "before": 12386.14,
+      "now": 3619.14,
+      "later": 3861.0
+    },
+    "Monitoring": {
+      "before": 11312.48,
+      "now": 665.94,
+      "later": 10646.54
+    },
+    "Control cabinet and wiring": {
+      "before": 6075.83,
+      "now": 4314.83,
+      "later": 0.0
+    },
+    "Laser and beam path": {
+      "before": 5714.65,
+      "now": 5714.65,
+      "later": 0.0
+    },
+    "Bed and piston drive": {
+      "before": 5562.51,
+      "now": 2233.38,
+      "later": 3187.13
+    },
+    "Beam dump and cooling water": {
+      "before": 4355.03,
+      "now": 882.81,
+      "later": 3472.22
+    },
+    "Recoater": {
+      "before": 3343.37,
+      "now": 280.73,
+      "later": 3062.64
+    },
+    "Gas panel and argon supply": {
+      "before": 2970.6,
+      "now": 1122.89,
+      "later": 1847.71
+    },
+    "Box enclosure": {
+      "before": 2382.36,
+      "now": 2382.36,
+      "later": 0.0
+    },
+    "Bench and base frame": {
+      "before": 1711.43,
+      "now": 1711.43,
+      "later": 0.0
+    },
+    "Gas nozzle and exhaust": {
+      "before": 1661.01,
+      "now": 574.08,
+      "later": 1086.93
+    },
+    "Scan-head frame": {
+      "before": 1454.14,
+      "now": 1454.14,
+      "later": 0.0
+    },
+    "Safety chain": {
+      "before": 1220.65,
+      "now": 1220.65,
+      "later": 0.0
+    },
+    "Raw stock for made parts": {
+      "before": 864.55,
+      "now": 745.42,
+      "later": 119.13
+    },
+    "Build consumables": {
+      "before": 397.76,
+      "now": 397.76,
+      "later": 0.0
+    },
+    "Added lines (substitutes)": {
+      "before": 0.0,
+      "now": 3859.63,
+      "later": 0.0
+    }
+  },
+  "shipping_known": [
+    {
+      "id": "L1",
+      "what": "LTL freight for the laser: the row carries $300 of OCO's $300-600; the other $300 at the high end",
+      "usd": 300.0,
+      "source": "parts.csv L1: $2,099.99 + LTL freight $300-600"
+    },
+    {
+      "id": "L3",
+      "what": "Scan head delivery: $1,360.00 with delivery against the $1,286.29 listing",
+      "usd": 73.71,
+      "source": "parts.csv L3 unit_high"
+    },
+    {
+      "id": "L5b",
+      "what": "RTC4 card shipping",
+      "usd": 8.8,
+      "source": "parts.csv L5b: US $400.00 + US $8.80 shipping"
+    },
+    {
+      "id": "G5",
+      "what": "Trace O2 analyzer shipping",
+      "usd": 27.65,
+      "source": "parts.csv G5: US $650.00 + US $27.65 shipping"
+    }
+  ],
+  "cuts": [
+    {
+      "cut": "PicoScope 4824A digitizer (MON8, MON8b)",
+      "saved_now": 3056.79,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "T3 and \u00d825 beds' parts; the \u00d840 bed on FT-0's 27 L/min gas line",
+      "saved_now": 2556.29,
+      "risk": 1,
+      "categories": [
+        "defer",
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Coaxial photodiode branch (MON4, MK-22)",
+      "saved_now": 1916.12,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP",
+      "saved_now": 3189.78,
+      "risk": 2,
+      "categories": [
+        "already in the lab"
+      ]
+    },
+    {
+      "cut": "Raking lights (MON2, MK-21)",
+      "saved_now": 1440.44,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "Glovebox (P1): a glove bag",
+      "saved_now": 2600.0,
+      "risk": 2,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Chilled-water loop (L10w): a TEYU CW-6000DN chiller",
+      "saved_now": 2273.22,
+      "risk": 2,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Acoustic emission (MON5)",
+      "saved_now": 1014.54,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "Class D extinguisher (S3): the room's Amerex B570",
+      "saved_now": 920.22,
+      "risk": 1,
+      "categories": [
+        "already in the lab"
+      ]
+    },
+    {
+      "cut": "Zaber X-VSR20A piston (M2): the BYU-built screw piston",
+      "saved_now": 2680.65,
+      "risk": 3,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Bulk hookup wire (C6, H2b): PSC stock",
+      "saved_now": 893.0,
+      "risk": 1,
+      "categories": [
+        "from PSC stock"
+      ]
+    },
+    {
+      "cut": "Layer camera and its port windows (MON1, MK-19, MK-20)",
+      "saved_now": 1394.59,
+      "risk": 2,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "New Dell PC (C1): a refurbished OptiPlex 7060",
+      "saved_now": 595.01,
+      "risk": 1,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay",
+      "saved_now": 1686.0,
+      "risk": 3,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Eyewash and first-aid kits (S28, S27)",
+      "saved_now": 461.0,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "Trace analyzer sample pump (G8)",
+      "saved_now": 791.0,
+      "risk": 2,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "O2 monitor bump-test kit (S23)",
+      "saved_now": 670.0,
+      "risk": 2,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "Powder cabinet (S21): the atomizer's storage",
+      "saved_now": 665.0,
+      "risk": 2,
+      "categories": [
+        "already in the lab"
+      ]
+    },
+    {
+      "cut": "Extra thermocouples (MON6, C7)",
+      "saved_now": 288.64,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "Exhaust percent-O2 transmitter (G6)",
+      "saved_now": 569.38,
+      "risk": 2,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "Cylinder stand (G10b): S22's wall bracket and two wall rails",
+      "saved_now": 440.0,
+      "risk": 2,
+      "categories": [
+        "substitute"
+      ]
+    },
+    {
+      "cut": "Respirators and P100 filters (S13, S14): the lab's",
+      "saved_now": 131.0,
+      "risk": 1,
+      "categories": [
+        "already in the lab"
+      ]
+    }
+  ]
+}

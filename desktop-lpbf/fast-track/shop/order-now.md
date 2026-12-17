@@ -1,5 +1,160 @@
 # Order list for the winter break: order now, order soon, wait
 
+<!-- BEGIN budget-35k -->
+## Under the $35,000 cap (issue 544)
+
+**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded).** Every row keeps its line below, and
+the table here says whether it's still bought, bought in part, substituted, already in the lab, or waits for a later
+budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
+order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
+a little from the single prices in the sections below. Prose rounds to the nearest $500.
+
+- **New order-now total: about $13,500** (the Dec 16 list said about $21,500).
+  Order soon: about $12,000 (was about $17,500). Wait: about
+  $2,500 (was about $16,000).
+- **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
+  (sections 5 and 5b) and build consumables.
+- **All of it: $31,180 of hardware, $32,161 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $27,283, waits for a later budget.
+- **Thursday morning changes** (section 0):
+  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
+    shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
+    still needed for it. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
+    StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
+  - **Still order now:** the five used one-offs (L1, L3, L4, L5b, G5). Their backups (section 1a, about $5,500) are
+    not under the cap.
+  - **Don't order now; these wait** (the table says until when): G1b, MON1, MON2, MON4 from "now"; C7, G10c, G6, MON6, MON8, MON8b, S23 from
+    "soon". Most are the in-situ monitoring; G1b and G10c wait with the T3 bed.
+  - **Already in the lab, don't order:** S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
+    written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In S21, buy
+    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+  - **Substituted:** C1, G10b, L10w, M1d, M2, P1: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
+  - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
+  - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
+    stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
+    Onlinecomponents.com has 30 at $217.00 if the lower price matters. The IDEC FB3W-413Z control box has none at
+    Digi-Key (27 weeks): buy it from RS, formerly Allied (17 in stock, $54.61, Findchips, Dec 17 06:12 UTC), or
+    another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
+  - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
+    in the first Digi-Key batch.
+  - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
+    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
+    cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
+  - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
+    buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
+
+| group | rows | before (order rows) | under the cap, bought now |
+|---|---:|---:|---:|
+| now | 23 | $22,766 | $13,336 |
+| soon | 59 | $18,925 | $12,168 |
+| wait | 17 | $16,425 | $2,448 |
+| dropped | 1 | $0 | $0 |
+| **total** | **100** | **$58,116** | **$27,952** |
+
+| id | item | Dec 16 group | under the cap | now | later | when |
+|---|---|---|---|---:|---:|---|
+| C5 | Power supplies | now | buy now | $252 | $0 |  |
+| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter | now | buy now | $722 | $0 |  |
+| G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, con | now | substitute now: Unistrut P1000 strut channel, 10 ft, cut into tw; this row later | $82 | $522 | if a second cylinder or the T3 header comes |
+| G1b | Argon regulator and flowmeter for 86 L/min | now | later | $0 | $362 | with the T3 bed |
+| G5 | Trace O2 analyzer | now | buy now | $650 | $0 |  |
+| H2 | Heater control | now | not ordered for FT-1: FT-0's heater supply; FT-1 uses H2b | $0 | $0 |  |
+| H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) | $1,297 | $0 |  |
+| H5 | Second heater zone (plate and well block controlled apart) | now | not ordered for FT-1: counted in H2b's rows (the second zone's controller, SSR and heat sink) | $0 | $0 |  |
+| L1 | 400 W single-mode CW fiber laser, 1070 nm | now | buy now | $2,400 | $0 |  |
+| L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W,  | now | buy now | $1,286 | $0 |  |
+| L4 | f-theta lens, f = 254 mm, 1064 nm | now | buy now | $540 | $0 |  |
+| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads native | now | buy now | $400 | $0 |  |
+| L8b | Chamber window for the box | now | buy now | $1,150 | $0 |  |
+| L9 | Calorimetric power check | now | buy now | $822 | $0 |  |
+| M1d | Recoater stage | now | substitute now: Used Zaber X-LSM150A linear stage, 152.4 mm, bui; eBay 257294464067; this row later | $1,332 | $3,004 | upgrade (encoder, 104 mm/s) |
+| M1e | Recoater chain cabling | now | buy now | $61 | $0 |  |
+| M2 | Piston stage | now | substitute now: BYU-built piston; this row later | $348 | $3,025 | upgrade, and with the T3 bed (100 N for its two O-rings) |
+| MON1 | Layer camera | now | later | $0 | $819 | after first coupons |
+| MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg) | now | later | $0 | $1,428 | after first coupons |
+| MON4 | Coaxial photodiode | now | later | $0 | $1,872 | after first coupons |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now | $976 | $0 |  |
+| S17 | Grounding and bonding | now | buy now | $222 | $0 |  |
+| S19 | Powder spill kit | now | buy now | $796 | $0 |  |
+| B1 | Workbench | soon | buy now | $769 | $0 |  |
+| B10 | Base-frame knee braces | soon | buy now | $272 | $0 |  |
+| B2 | Front-post foot plates | soon | buy now | $74 | $0 |  |
+| B3 | Base-frame hold-downs | soon | buy now | $5 | $0 |  |
+| B4 | Laser chocks | soon | buy now | $32 | $0 |  |
+| B5 | Fiber mast base and wall tie | soon | buy now | $222 | $0 |  |
+| B6 | Argon stand anchoring | soon | buy now | $92 | $0 |  |
+| B7 | Bench floor anchors | soon | buy now | $29 | $0 |  |
+| B8 | Threaded inserts for the maple top | soon | buy now | $32 | $0 |  |
+| B9 | Cabinet stand and table base plates | soon | buy now | $45 | $0 |  |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V sup | soon | buy now | $192 | $0 |  |
+| C3 | Pi I/O node | soon | buy now | $691 | $0 |  |
+| C4 | K3, K4 | soon | buy now | $200 | $0 |  |
+| C6 | Control cabinet | soon | buy now (bulk wire from PSC stock) | $2,351 | $0 |  |
+| C6b | Cabinet fixes (#408) | soon | buy now | $3 | $0 |  |
+| C7 | Thermocouple extensions | soon | later | $0 | $53 | after first coupons |
+| E4 | Scan-head frame, 80/20 | soon | buy now | $448 | $0 |  |
+| E6 | Door hold-down and relief | soon | buy now | $138 | $0 |  |
+| E7 | 120 mm box fan | soon | buy now | $79 | $0 |  |
+| E8 | Dump water-line glands | soon | buy now | $24 | $0 |  |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,144 | $621 | after first coupons |
+| G1 | Argon regulator / flowmeter (0-70 scfh) | soon | buy now: FT-0's line for the Ø40 bed (in place of G1b) | $334 | $0 |  |
+| G10 | Gas panel hardware | soon | buy now | $344 | $0 |  |
+| G10c | FT-1's supply hose and the RMC-104's inlet adapters | soon | later | $0 | $35 | with the T3 bed |
+| G10d | FT-0's and FT-1V's panel inlet adapter | soon | buy now: FT-0's line for the Ø40 bed (in place of G10c) | $9 | $0 |  |
+| G2 | Argon cylinder rental and first fill (UHP, size 300) | soon | buy now, trimmed (rest later) | $200 | $200 | with the T3 bed (its second cylinder) |
+| G3 | Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot n | soon | buy now | $83 | $0 |  |
+| G4 | Exhaust HEPA housing and element | soon | buy now | $179 | $0 |  |
+| G6 | Percent-range O2 transmitter on the exhaust (4-20 mA) | soon | later | $0 | $569 | after first coupons |
+| G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slo | soon | buy now + One more 3/8 in. tube x 1/4 NPT male connector,  | $688 | $0 |  |
+| G9 | Purge diffuser low on one wall and a vent with a ball valve  | soon | buy now | $237 | $0 |  |
+| H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed | soon | buy now, trimmed (rest later) | $160 | $140 | with the T3 and Ø25 beds (7 more) |
+| H2c | LRS-350-24 shelf (#408) | soon | not ordered for FT-1: FT-0's shelf for H2 | $0 | $0 |  |
+| H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-tempe | soon | buy now | $186 | $0 |  |
+| H4 | Thermal break and wiper | soon | buy now | $72 | $0 |  |
+| L11 | Water-flow switch for the scan head's aperture cooling (COOL | soon | buy now | $60 | $0 |  |
+| L12 | Process fiber supports | soon | buy now | $157 | $0 |  |
+| L6 | +-15 V supply for the scan head | soon | buy now | $142 | $0 |  |
+| L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable  | soon | buy now | $151 | $0 |  |
+| M4 | FT-0 spreader bar | soon | not ordered for FT-1: FT-0's spreader bar | $0 | $0 |  |
+| MON6 | Extra thermocouples | soon | later | $0 | $236 | after first coupons |
+| MON8 | Digitizer | soon | later | $0 | $2,999 | after first coupons |
+| MON8b | PicoScope USB 3.0 cable | soon | later | $0 | $58 | after first coupons |
+| S10 | NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors | soon | buy now | $30 | $0 |  |
+| S11 | Posted procedures and authorized-user list | soon | buy now | $43 | $0 |  |
+| S13 | Half-facepiece respirator, 3M 6502QL (medium; size at the fi | soon | already in the lab | $0 | $0 | if an LPBF operator isn't one of the two fit-tested on the lab's masks |
+| S14 | P100 particulate filters, 3M 2091, 2 per pack | soon | already in the lab | $0 | $0 | with S13 |
+| S15 | Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 211 | soon | buy now | $260 | $0 |  |
+| S16 | Nitrile gloves, powder-free, 6 mil, blue (carton) | soon | buy now | $34 | $0 |  |
+| S18 | Non-sparking powder tools | soon | buy now | $387 | $0 |  |
+| S2 | Laser safety glasses, Universal frame (fits over prescriptio | soon | buy now | $652 | $0 |  |
+| S21 | Sealed powder storage | soon | buy now, trimmed (part in the lab) | $156 | $0 | if EHS asks for a cabinet of the machine's own |
+| S22 | Argon cylinder restraint | soon | buy now | $134 | $0 |  |
+| S23 | O2 monitor bump-test kit | soon | later | $0 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
+| S24 | Heat | soon | buy now | $56 | $0 |  |
+| S25 | Laser warning labels for the machine | soon | buy now | $40 | $0 |  |
+| S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
+| S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
+| S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
+| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | substitute now: Refurbished tower PC with two full-height PCIe x; this row dropped | $415 | $0 | never (the refurbished tower stays) |
+| F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | not ordered for FT-1: the T3 bore's wire EDM: later, with the T3 bed (a service, outside the cap) | $0 | $0 |  |
+| F1t | FT-1T3 stock | wait | later | $0 | $187 | with the T3 bed |
+| G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | later | $0 | $480 | with the T3 bed |
+| G3b | FT-1T3's gas plumbing | wait | later | $0 | $1,289 | with the T3 bed |
+| G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar  | wait | later | $0 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
+| H4b | Four more ceramic standoffs under the T3 block | wait | not ordered for FT-1: the T3 block's extra standoffs: later, with the T3 bed | $0 | $0 |  |
+| L10w | Building chilled-water loop in place of L10 for a water-cool | wait | substitute now (see the added lines); this row later | $0 | $3,472 | if Facilities approves the tie-in and a later budget pays for it |
+| M3 | Moving hopper and blade | wait | buy now | $151 | $0 |  |
+| MON1b | 8 mm C-mount lens for the layer camera on FT-1's 112 x 51 pl | wait | later | $0 | $176 | with the T3 bed |
+| MON5 | Acoustic emission | wait | later | $0 | $1,015 | after first coupons |
+| P1 | Inert glovebox for powder loading (if the lab has none free) | wait | substitute now: Glove bag, two hands, zipper lock, 39 x 48 x 15 ; this row later | $130 | $2,730 | next budget (if EHS or the first loads call for a glovebox) |
+| S20 | Vacuum listed for combustible metal dust (Class II Div 1 Gro | wait | already in the lab | $0 | $0 | if the lab's Nilfisk fails either check, buy S20 (McMaster 5572N116, $3,189.78 read Dec 17) |
+| S27 | First aid | wait | later | $0 | $211 | if EHS asks |
+| S28 | Eyewash | wait | later | $0 | $250 | if EHS asks |
+| S3 | Class D extinguisher | wait | already in the lab | $0 | $0 | never (unless EHS wants a second unit at the bench) |
+| S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  |
+| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,199 | $0 |  |
+<!-- END budget-35k -->
+
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own
 ordering lag to every date. The rows were read live on Wed Dec 16, 2026, between 22:00 and 23:05 UTC (3:00-4:05 pm
 Mountain), through a lab Pi on BYU's network, and each read was checked by hand against the page. Some rows were read
