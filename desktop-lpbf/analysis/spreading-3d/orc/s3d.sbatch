@@ -13,7 +13,7 @@ PER_GPU="${PER_GPU:-1}"
 source "$RUN_DIR/repo/desktop-lpbf/analysis/spreading-3d/orc/env_s3d.sh"
 cd "$RUN_DIR/repo/desktop-lpbf/analysis/spreading-3d"
 echo "job ${SLURM_JOB_ID} task ${SLURM_ARRAY_TASK_ID:-0} on $(hostname -s): $(nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader); start $(date -u +%FT%TZ)"
-echo "repo $(git -C "$RUN_DIR/repo" rev-parse --short HEAD 2>/dev/null) (+ files copied from the runner: see $RUN_DIR/repo_overlay.txt)"
+echo "repo $(git -C "$RUN_DIR/repo" rev-parse --short HEAD 2>/dev/null) (+ files copied from the runner: see repo_overlay.txt in the run folder)"
 ulimit -c 0
 if [ "${MPS:-0}" = "1" ] && [ "$PER_GPU" -gt 1 ] && command -v nvidia-cuda-mps-control >/dev/null; then
     export CUDA_MPS_PIPE_DIRECTORY=${TMPDIR:-/tmp}/mps_pipe_$SLURM_JOB_ID CUDA_MPS_LOG_DIRECTORY=${TMPDIR:-/tmp}/mps_log_$SLURM_JOB_ID

@@ -78,7 +78,7 @@ DEFAULTS = dict(
     tool="cord", feed="pile", v=0.040, v_ret=0.104, ret="teleport",  # ftctl: spread 40 mm/s, return 104 mm/s
     dose_factor=2.0, psd="spec", gamma_w=1.0, mu_pp=dem.MU_PP, mu_pw=dem.MU_PW, mu_r=0.2, E=1.0e6,
     roller_r=5.0e-3, roller_ratio=1.0,       # counter-rotating: surface speed = ratio x v, bottom moving forward
-    chamber_len=None, chamber_land=4.0e-3, fill_phi=0.45, ch_freeze=0.2e-3, ch_reserve=0.25e-3, t_settle_ch=0.03, sheet_h=0.95e-3, sheet_phi=0.50, pile_phi=0.42,
+    chamber_len=None, chamber_land=4.0e-3, fill_phi=0.45, ch_freeze=0.2e-3, ch_reserve=0.3e-3, t_settle_ch=0.03, sheet_h=0.95e-3, sheet_phi=0.50, pile_phi=0.42,
     seed=1, frame_dt=5.0e-3, frame_layers="0,9", t_settle=5.0e-3, t_step=4.0e-3, freeze_d50=2.5,
     bumps=True, cohesive_walls=True, cad=True, top=3.6e-3, bin=1.0e-4,      # cad: FT-1's cord and clamp (and, on t3/d40, block and plate) from cad/
     cad_bed=False,       # the CAD's land and plate meshes on t3/d40 (their long triangles cost; the procedural
@@ -533,11 +533,11 @@ def run(name, over, device=0):
     if c["feed"] == "chamber":
         xa, xb = g["chamber"]
         # enough powder to stand one rise (h_step) above the land once settled at fill_phi; the random fill is
-        # looser (0.33), so it starts taller and settles in t_settle_ch. (Filled at 0.36 to the land top only, it
+        # looser (0.27), so it starts taller and settles in t_settle_ch. (Filled at 0.36 to the land top only, it
         # settled to 0.43-0.45 and stood 0.18 mm low, and the first 2-3 rises lifted nothing above the land.)
         h_fill = c["ch_depth"] + c["h_step"]
         n = int((xb - xa) * h_fill * W * c["fill_phi"] / mean_volume(c["psd"])) + 50
-        z_rsa = -c["ch_depth"] + h_fill * c["fill_phi"] / 0.33
+        z_rsa = -c["ch_depth"] + h_fill * c["fill_phi"] / 0.27
         d = snap(sample_psd(c["psd"], n, seed=1000 * rng_seed), cen, edg)
 
         def inside(P, r):
@@ -667,7 +667,7 @@ def run(name, over, device=0):
 
     n_frozen = n_bumps
     if g.get("chamber"):
-        # let the RSA fill (0.33 solid) settle in the chamber, then freeze all but its top ch_freeze: the stroke only
+        # let the RSA fill (0.27 solid) settle in the chamber, then freeze all but its top ch_freeze: the stroke only
         # shears the top, and the deep powder (most of the chamber's ~2e5 spheres on a 1 mm strip) then rides the
         # floor without being integrated
         log(0, "chamber_settle_start")
@@ -685,11 +685,40 @@ def run(name, over, device=0):
         q = (st["family"] < F_DOSE0 + NDOSE) & (st["x"] > xa) & (st["x"] < xb) & (st["z"] > 0.0)
         return int(q.sum()), float(np.sum(4 / 3 * math.pi * st["r"][q] ** 3) / (W * c["Lp"]) * 1e6)
 
+    def chamber_rise(dist, k):
+        """The floor rises dist, carrying the frozen powder; what then stands within ch_freeze of the land wakes up
+        as layer k's powder. (The floor's speed is set for h_step in t_step.)"""
+        xa, xb = g["chamber"]
+        dyn = set(range(F_DOSE0, F_DOSE0 + NDOSE))
+        solver.ChangeClumpFamily(F_CHFROZEN, (xa - 1e-4, xb + 1e-4), (-1.0, 1.0), (-1.0, -c["ch_freeze"]), dyn)
+        solver.ChangeFamily(F_FLOOR, F_FLOOR_UP)
+        solver.ChangeFamily(F_CHFROZEN, F_CHFROZEN_UP)
+        adv(dist / (c["h_step"] / c["t_step"]), sync=True)
+        solver.ChangeFamily(F_FLOOR_UP, F_FLOOR)
+        solver.ChangeFamily(F_CHFROZEN_UP, F_CHFROZEN)
+        solver.ChangeClumpFamily(F_DOSE0 + min(k, NDOSE - 1), (xa - 1e-4, xb + 1e-4), (-1.0, 1.0),
+                                 (-c["ch_freeze"], 1.0), {F_CHFROZEN})
+
     ch_doses = []
     if g.get("chamber"):
+        # prime it, as an operator would: raise the floor until one dose stands above the land (the settled fill's
+        # top depends on how many spheres the random fill placed and how densely they settle)
+        xa, xb = g["chamber"]
+        want = dose_area(c) / c["Lp"] * 1e6                 # um of solid over the plate
+        primed = 0.0
+        for _ in range(4):
+            have = chamber_dose()[1]
+            if have >= 0.9 * want:
+                break
+            dist = max(10e-6, (want - have) * 1e-6 * c["Lp"] / (c["fill_phi"] * (xb - xa)))
+            chamber_rise(dist, 0)
+            adv(c["t_settle"], sync=True)
+            primed += dist
+        c["ch_primed"] = primed
         ch_doses.append(chamber_dose())
-        print(f"chamber: layer 0 dose {ch_doses[-1][0]} spheres above the land, {ch_doses[-1][1]:.1f} um solid "
-              f"over the plate", flush=True)
+        log(0, "chamber_primed")
+        print(f"chamber: primed {primed * 1e6:.0f} um; layer 0 dose {ch_doses[-1][0]} spheres above the land, "
+              f"{ch_doses[-1][1]:.1f} um solid over the plate (want {want:.1f})", flush=True)
     z_plate = -dz
     x_chk = g["x_park"]
     for k in range(c["layers"]):
@@ -702,18 +731,10 @@ def run(name, over, device=0):
                 # powder deeper than ch_freeze under the land rides the floor as a rigid block (no integration); what
                 # rises above that comes back to life as this layer's dose
                 xa, xb = g["chamber"]
-                dyn = set(range(F_DOSE0, F_DOSE0 + NDOSE))
-                solver.ChangeClumpFamily(F_CHFROZEN, (xa - 1e-4, xb + 1e-4), (-1.0, 1.0), (-1.0, -c["ch_freeze"]), dyn)
-                solver.ChangeFamily(F_FLOOR, F_FLOOR_UP)
-                solver.ChangeFamily(F_CHFROZEN, F_CHFROZEN_UP)
-                adv(c["t_step"], sync=True)
-                solver.ChangeFamily(F_FLOOR_UP, F_FLOOR)
-                solver.ChangeFamily(F_CHFROZEN_UP, F_CHFROZEN)
-                solver.ChangeClumpFamily(F_DOSE0 + min(k, NDOSE - 1), (xa - 1e-4, xb + 1e-4), (-1.0, 1.0),
-                                         (-c["ch_freeze"], 1.0), {F_CHFROZEN})
+                chamber_rise(c["h_step"], k)
                 # this layer's dose is whatever sits in the chamber now: tag it k, so post.py can tell it apart
                 solver.ChangeClumpFamily(F_DOSE0 + min(k, NDOSE - 1), (xa - 1e-4, xb + 1e-4), (-1.0, 1.0),
-                                         (-1.0, 1.0), dyn)
+                                         (-1.0, 1.0), set(range(F_DOSE0, F_DOSE0 + NDOSE)))
                 ch_doses.append(chamber_dose())
                 n_add = ch_doses[-1][0]
             else:
@@ -828,7 +849,8 @@ def run(name, over, device=0):
         fh.close()
     dc.write_json(os.path.join(cdir, "wall.json"), dict(wall_s=time.time() - t_wall0, init_s=t_init, sim_t=sim_t[0],
                                                        returncode=0, engine="deme " + getattr(deme, "__version__", "?"),
-                                                       chamber_doses=[dict(n=a, solid_um=b) for a, b in ch_doses]))
+                                                       chamber_doses=[dict(n=a, solid_um=b) for a, b in ch_doses],
+                                                       chamber_primed_um=c.get("ch_primed", 0.0) * 1e6))
     try:
         solver.ShowTimingStats()
     except Exception:
