@@ -72,14 +72,14 @@ Every estimated line says how it was counted in `count_basis`. Of the 183 empty 
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 562 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 569 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
 | boltdepot.com | 174 | 174 |
 | automationdirect.com | 126 | 98 |
 | mscdirect.com | 83 | 83 |
-| speedymetals.com | 43 | 25 |
+| speedymetals.com | 50 | 31 |
 | digikey.com | 29 | 13 |
 | 8020.net | 17 | 15 |
 | thorlabs.com | 11 | 10 |
@@ -172,4 +172,24 @@ Shop time follows the plan's hours (112.4 h for the pieces made here, 33.1 h of 
 ## Holes and fasteners
 
 [`holes.md`](holes.md) has both checks. In the assembled FT-1 model (`holes.py`): 1,090 holes, of which 275 hold a fastener, 215 hold another part (a heater, a thermocouple, a tube) and 600 are empty (183 of them in our made parts); 343 fasteners, of which 218 sit in a hole, 55 in a T-slot and 70 in no hole. Against the made pieces' hole tables (`lines/*-holes.csv`): 245 hole and fastener groups, of which 43 don't match.
+
+## Done
+
+- **Every instance counted from the model.** The fast-track model built in all seven states; every one of its parts is claimed by one of the 743 lines (`check.py`: 0 errors, 0 unclaimed). Where the model doesn't draw a screw, its made piece's hole table counts it.
+- **One row per unique orderable part, with its quantity:** [`bom-full.csv`](bom-full.csv), 446 for FT-1 (1,943 pieces, 2,236 with spares), with FT-0 and FT-1V as columns, the spares, packs and prices, the sub-assembly, and whether the count came from the CAD.
+- **The cross-check against parts.csv's kits:** [`reconcile.md`](reconcile.md). Every kit row maps to the rows that replace it, with the cost difference; only H4b maps to nothing.
+- **The order rows:** [`order-rows.md`](order-rows.md), 477 rows following PR 466's shop plan and order list, checked against the order list's 100 rows.
+- **The every-step video's gaps (PR 477, chapter 3):** all 183 empty holes resolved one by one, and its 51 gaps answered ([`gaps.md`](gaps.md)). 4 screws were lengthened (MK-15c's M6 x 40) and 2 added with standoffs (MK-22a); the snug joints get a table of all 493 screws by thread size.
+- **An independent recount** of 94 sampled rows agreed on 87; the rest were fixed or explained ([`out/recount.md`](out/recount.md)).
+- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 24 exact parts and 15 substitutes found for the 152 rows that still lacked a part number or link, folded into 37 lines (14 marked `[substitute: ...]` in their description).
+- **The base merged in** (shop plan, order list, every-step video), with the order list's choice to cool the laser from the building's water: the cooling loop's 34 bought lines replace the chiller.
+
+## Not done
+
+- **Part numbers:** 78 of FT-1's parts still have no exact part number ($2,500) and 125 no link; 110 carry an estimated price ($4,000). McMaster-Carr, Digi-Key, Mouser, Galco and Newark block the lab Pi's browser, so their parts keep the prices the repo already had, and new ones from them went to Bolt Depot, AutomationDirect or MSC where those sell the same part.
+- **Torque values** for the joints the video shows as snug: [`gaps.md`](gaps.md) has every screw by thread size and where torque matters most, but no values are set.
+- **Design questions flagged, not changed in the CAD:** MK-22a's 4 cage-rod holes; MK-04 hole D's set screw stops short of the rod; the B5 plate lacks 2 M6 taps and the B9 plate its taps; the reel disc's DXF lacks its holes; the cube-to-plate joint; banjo-bolt access; the E7 fan bracket's feet on the argon-tight wall; MK-10c/d's M3 taps against the interlock switch's M4 screws; and MK-01 hole F, drawn for #10 studs where the model has 3/8-16.
+- **Substitutes to confirm before ordering:** a cup-point set screw for MK-25's dog point, 20 AWG ferrules on the 22 AWG signal wires, Bimed glands for Hummel's, and AutomationDirect's control cables (conductor counts include the ground).
+- **Not drawn, so estimated:** the cooling loop, the safety items, consumables, and the screws counted from the hole tables. Each line's `count_basis` says how.
+- **Order list gaps:** the build consumables (anti-seize, wipes, thread locker, Kapton tape, alcohol, lens tissue, filament, tapping fluid) aren't on the order list; FT-0's own rows there aren't in FT-1's order rows.
 

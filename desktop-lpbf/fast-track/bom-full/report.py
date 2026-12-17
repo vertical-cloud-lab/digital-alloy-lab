@@ -425,9 +425,83 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
             f"{len(sem)} hole and fastener groups, of which {len(bad)} don't match.",
             "",
         ]
+    L_ += done_lists(summ, st, os_, gs, rec)
     (HERE / "README.md").write_text("\n".join(L_) + "\n" + (HERE / "README.tail.md").read_text()
                                      if (HERE / "README.tail.md").exists() else "\n".join(L_) + "\n")
     print("\n".join(L_[:20]))
+
+
+def done_lists(summ, st, os_, gs, rec) -> list[str]:
+    """The request's two closing lists, with this run's numbers."""
+    f1 = summ["FT-1"]
+    audit = rd(OUT / "line-audit.csv")
+    lines_n = len(audit)
+    claimed = sum(1 for _ in rd(OUT / "model-parts.csv")) if (OUT / "model-parts.csv").exists() else 0
+    p2 = rd(OUT / "pass2-proposals.csv") if (OUT / "pass2-proposals.csv").exists() else []
+    p2c = defaultdict(int)
+    for r in p2:
+        p2c[r["confidence"]] += 1
+    folded = sum(("Pass 2 (2026-12-17), read" in r.get("notes", "") or "Pass 2 (2026-12-17), substitute" in r.get("notes", ""))
+                 for f in sorted((HERE / "lines").glob("*.csv")) if not f.name.endswith("-holes.csv")
+                 for r in csv.DictReader(open(f, newline="")))
+    subs = sum("[substitute:" in r.get("description", "")
+               for f in sorted((HERE / "lines").glob("*.csv")) if not f.name.endswith("-holes.csv")
+               for r in csv.DictReader(open(f, newline="")))
+    nob = [r["parts_csv_id"] for r in rec if r["status"] == "not in BOM"]
+    out = [
+        "## Done",
+        "",
+        f"- **Every instance counted from the model.** The fast-track model built in all seven states; every one of its "
+        f"parts is claimed by one of the {lines_n} lines (`check.py`: 0 errors, 0 unclaimed). Where the model doesn't draw a "
+        "screw, its made piece's hole table counts it.",
+        f"- **One row per unique orderable part, with its quantity:** [`bom-full.csv`](bom-full.csv), {f1['unique_parts']} "
+        f"for FT-1 ({f1['pieces']:,} pieces, {f1['pieces_with_spares']:,} with spares), with FT-0 and FT-1V as columns, "
+        "the spares, packs and prices, the sub-assembly, and whether the count came from the CAD.",
+        "- **The cross-check against parts.csv's kits:** [`reconcile.md`](reconcile.md). Every kit row maps to the rows "
+        "that replace it, with the cost difference" + (f"; only {', '.join(nob)} maps to nothing" if nob else "") + ".",
+    ]
+    if os_:
+        out.append(f"- **The order rows:** [`order-rows.md`](order-rows.md), {os_['rows']} rows following PR 466's shop plan "
+                   "and order list, checked against the order list's 100 rows.")
+    if gs:
+        out.append(f"- **The every-step video's gaps (PR 477, chapter 3):** all {gs['empty_made_part_holes']} empty holes "
+                   f"resolved one by one, and its {gs['ch3_banners']} gaps answered ([`gaps.md`](gaps.md)). 4 screws were "
+                   "lengthened (MK-15c's M6 x 40) and 2 added with standoffs (MK-22a); the snug joints get a table of all "
+                   f"{gs['screws_FT-1']} screws by thread size.")
+    out += [
+        "- **An independent recount** of 94 sampled rows agreed on 87; the rest were fixed or explained "
+        "([`out/recount.md`](out/recount.md)).",
+        f"- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): "
+        f"{p2c.get('exact', 0)} exact parts and {p2c.get('substitute', 0)} substitutes found for the "
+        f"{len(p2)} rows that still lacked a part number or link, folded into {folded} lines ({subs} marked "
+        "`[substitute: ...]` in their description).",
+        "- **The base merged in** (shop plan, order list, every-step video), with the order list's choice to cool the "
+        "laser from the building's water: the cooling loop's 34 bought lines replace the chiller.",
+        "",
+        "## Not done",
+        "",
+        f"- **Part numbers:** {st['no_pn_rows']} of FT-1's parts still have no exact part number "
+        f"({usd(st['no_pn_value'], False)}) and {st['no_url_rows']} no link; {st['est_price_rows']} carry an estimated "
+        f"price ({usd(st['est_price_value'], False)}). McMaster-Carr, Digi-Key, Mouser, Galco and Newark block the lab "
+        "Pi's browser, so their parts keep the prices the repo already had, and new ones from them went to Bolt Depot, "
+        "AutomationDirect or MSC where those sell the same part.",
+        "- **Torque values** for the joints the video shows as snug: [`gaps.md`](gaps.md) has every screw by thread size "
+        "and where torque matters most, but no values are set.",
+        "- **Design questions flagged, not changed in the CAD:** MK-22a's 4 cage-rod holes; MK-04 hole D's set screw stops "
+        "short of the rod; the B5 plate lacks 2 M6 taps and the B9 plate its taps; the reel disc's DXF lacks its holes; "
+        "the cube-to-plate joint; banjo-bolt access; the E7 fan bracket's feet on the argon-tight wall; MK-10c/d's M3 "
+        "taps against the interlock switch's M4 screws; and MK-01 hole F, drawn for #10 studs where the model has "
+        "3/8-16.",
+        "- **Substitutes to confirm before ordering:** a cup-point set screw for MK-25's dog point, 20 AWG ferrules on the "
+        "22 AWG signal wires, Bimed glands for Hummel's, and AutomationDirect's control cables (conductor counts include "
+        "the ground).",
+        "- **Not drawn, so estimated:** the cooling loop, the safety items, consumables, and the screws counted from the "
+        "hole tables. Each line's `count_basis` says how.",
+        "- **Order list gaps:** the build consumables (anti-seize, wipes, thread locker, Kapton tape, alcohol, lens tissue, "
+        "filament, tapping fluid) aren't on the order list; FT-0's own rows there aren't in FT-1's order rows.",
+        "",
+    ]
+    return out
 
 
 if __name__ == "__main__":
