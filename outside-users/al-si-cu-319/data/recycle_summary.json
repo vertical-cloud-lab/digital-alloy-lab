@@ -82,7 +82,7 @@
       "f": 0.02,
       "k": 0.18,
       "L": 0.05,
-      "basis": "Published rePOWDER results: 77 % of the charge to powder (M\u00fcller 2023), 40 % of it below 63 um (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"
+      "basis": "Published rePOWDER results: 77 % of the charge to powder (M\u00fcller 2023), 40 % of it below 63 um (Dyal Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"
     },
     "tuned": {
       "name": "tuned",

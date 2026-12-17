@@ -404,7 +404,7 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
          f"(the trainer's best reduced-booster run; NAB Oct 27): {100*TUNED_POWDER_SHARE*t_share:.1f} %, rounded to 20 %."),
         ("high", 0.30,
          "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 "
-         "65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those "
+         "65 um and D10 36 um (Dyal Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those "
          "sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER "
          "turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published Al powders from AMAZEMET "
          "machines scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) "

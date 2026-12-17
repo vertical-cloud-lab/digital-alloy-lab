@@ -161,7 +161,7 @@ def splits() -> dict[str, Split]:
         "high": Split("high", y=sc["high"]["yield_15_63_pct_of_bar_charged"] / 100, o=0.42, s=0.03, f=0.02, k=0.18,
                       L=0.05,
                       basis="Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below "
-                            "63 um (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"),
+                            "63 um (Dyal Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"),
     }
     yt = sc["tuned"]["yield_15_63_pct_of_bar_charged"] / 100
     out["tuned"] = Split("tuned", y=round(yt, 4), o=round(TUNED_POWDER_SHARE - yt - 0.005 - 0.02, 4), s=0.02,

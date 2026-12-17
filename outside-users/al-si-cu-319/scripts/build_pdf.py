@@ -283,7 +283,7 @@ def build() -> None:
                 f"20 % (calculation plus estimate). Published Al runs on AMAZEMET machines, scaled to 40 kHz, give 14–21 % "
                 f"(Singh et al. 2026) to 49–65 % (Priyadarshi et al. 2024).",
                 f"<b>High, {sc['high']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> a tuned process, as published. Al-10Cu on a "
-                f"rePOWDER had d50 65 µm (Ukabhai et al. 2025), so a little under half of it was below 63 µm (we use "
+                f"rePOWDER had d50 65 µm (Dyal Ukabhai et al. 2025), so a little under half of it was below 63 µm (we use "
                 f"40 %, as those sizes are from polished cross-sections, which read low), and a rePOWDER turned 77 % of a "
                 f"bronze charge into powder (Müller et al. 2023): 0.40 × 0.77 ≈ 30 %. The lab hasn't reached this yet (literature).",
             ]),
@@ -516,7 +516,7 @@ def build() -> None:
           "mid-February, with little slack; with AMAZEMET's replacement, by late February."),
         P("Sources: the lab's run log, SOP and analyses at github.com/vertical-cloud-lab/digital-alloy-lab "
           "(folder outside-users/al-si-cu-319, issue 480). Literature: Lang 1962, doi:10.1121/1.1909020; Müller et al. "
-          "2023, doi:10.1088/1757-899X/1296/1/012036; Ukabhai et al. 2025, doi:10.1051/matecconf/202541703001; "
+          "2023, doi:10.1088/1757-899X/1296/1/012036; Dyal Ukabhai et al. 2025, doi:10.1051/matecconf/202541703001; "
           "Wisutmethangoon et al. 2011, doi:10.1016/j.powtec.2011.02.016; Jedynak et al. 2024, "
           "doi:10.21741/9781644903131-17; Raza et al. 2021, doi:10.1016/j.matdes.2020.109358; Priyadarshi et al. 2024, "
           "doi:10.1016/j.addma.2024.104033; Singh et al. 2026, doi:10.1007/978-3-032-13832-3_51; Puga et al. 2009, "

@@ -151,14 +151,15 @@ estimates, bracketed by the literature where there is any):
     below 100 µm, the other 51.2 %, put down to "oxidation or slag formation from contaminated feedstock". No O was
     measured. LPBF parts from the powder reached over 99.3 % density
     ([doi:10.2351/7.0001913](https://doi.org/10.2351/7.0001913), measured).
-  - Gas atomization of scrap, for scale: the 20–63 µm cut of an EN AC-46000 (AlSi9Cu3, a 319-type alloy) powder held
+  - Gas atomization of scrap, for scale: the 20–63 µm cut of an EN AC-46000 (AlSi9Cu3, an Al-Si-Cu casting alloy with more Si than 319) powder held
     0.036 wt % O when made from scrap and 0.049 wt % from ingot, with about 5 ppm H in both (Gobber 2025,
     [doi:10.2497/jjspm.15c-t1-17](https://doi.org/10.2497/jjspm.15c-t1-17), measured).
 - **Chip and briquette recovery without flux** (the numbers behind the chip and pellet rows above):
   - Puga 2009: AlSi12Cu1 swarf briquettes in a 1.5 kHz induction furnace recovered about 85 % (under 60 % in a
     resistance furnace, with about 30 % dross). Argon raised it from 60.8 % to 83.3 %, 850 °C was best, the most
     porous briquettes did best (the melt gets into them), and a molten heel above a third of the charge gave about
-    90 %. Up to 80 % swarf in the charge did not lower recovery
+    90 %; with a heel of only 20 % (80 % swarf) the results show recovery falling to about 85 % and below, though the
+    paper's conclusions say up to 80 % swarf did not lower it
     ([doi:10.1016/j.jmatprotec.2009.03.007](https://doi.org/10.1016/j.jmatprotec.2009.03.007), measured).
   - Mikita 2026: an industrial briquette of AlSi and AlMgSi chips (2.29 g/cm³) melted in air in a lab induction
     furnace at about 850 °C with no flux kept 94.2 % of its mass (one melt;
@@ -174,8 +175,9 @@ estimates, bracketed by the literature where there is any):
   [doi:10.24425/afe.2020.133353](https://doi.org/10.24425/afe.2020.133353), measured). No study was found that
   re-melts spherical Al powder, pressed or loose, without flux. That is why the oversize's fraction back (0.6 in foil,
   0.8 in pellets) is the model's least certain input, and why the test plan (§6) measures it first.
-- **Pressing.** Irregular Al premix powder reaches about 92 % of full density at 200 MPa (Meluch 2010 thesis,
-  [etheses.bham.ac.uk/709](https://etheses.bham.ac.uk/709/), measured); no green-density curve was found for
+- **Pressing.** Al premix powder reached about 92 % of full density at 200 MPa, pressed warm (110 °C) with 1.5 wt %
+  wax lubricant (Meluch 2010 thesis, [etheses.bham.ac.uk/709](https://etheses.bham.ac.uk/709/), measured); cold, dry
+  pressing as planned here would give less; no green-density curve was found for
   spherical atomized Al-Si powder, which interlocks less. A 16 mm die at 400 MPa needs about 8 t (calculation). To
   sink in liquid Al (about 2.3 g/cm³) a compact must be above about 85 % of full density (estimate); Puga held his
   briquettes under the melt with a tube. Here the pellets sit on the slugs and are swallowed as the pool forms.
@@ -212,10 +214,11 @@ its upper bound is more than the 15–63 µm powder's own film (323 ppm).
   [doi:10.1179/174328406x74248](https://doi.org/10.1179/174328406x74248)). With gas trapped between the two halves
   they are close to neutral buoyancy and "remain in suspension for hours or days" (Campbell 2021,
   [doi:10.3390/ma14051297](https://doi.org/10.3390/ma14051297)).
-- They don't heal within a melt cycle: in pure Al at 750 °C the two halves start to bond after about 5 h
+- They don't heal within a melt cycle: in commercial-purity Al at 750 °C the two halves start to bond after about 5 h
   (Najafzadeh Bakhtiarani 2011, [doi:10.1007/s11663-011-9480-y](https://doi.org/10.1007/s11663-011-9480-y), measured).
-- Holding alone did not clean a 3 kg Al-7Si-0.5Cu-0.4Mg melt (Gyarmati 2022,
-  [doi:10.3390/ma15217679](https://doi.org/10.3390/ma15217679), measured). A 10 min hold made the casting scatter
+- Ti-aided sedimentation (Ti dissolved at 800 °C, re-precipitated at 690 °C) sank bifilms in a 3 kg
+  Al-7Si-0.5Cu-0.4Mg melt (Gyarmati 2022, [doi:10.3390/ma15217679](https://doi.org/10.3390/ma15217679), measured).
+  A 10 min hold made the casting scatter
   worse and only a 20 min hold made it better (Raiszadeh 2011,
   [doi:10.1007/s11663-010-9439-4](https://doi.org/10.1007/s11663-010-9439-4), measured).
 - **Chips carry bifilms in, and dilution helps.** In a 4 kg induction melt the bifilm index was 5.8 mm with all
@@ -241,7 +244,7 @@ its upper bound is more than the 15–63 µm powder's own film (323 ppm).
 
 - **The specification: SAE AMS7018** (AlSi10Mg powder for additive manufacturing,
   [doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018)) allows at most **0.10 wt % O (1,000 ppm) for class A,
-  20–63 µm**, and 0.15 % (1,500 ppm) for class B, 15–53 µm (specification, from its published scope). AMS7020 (F357,
+  20–63 µm**, and 0.15 % (1,500 ppm) for class B, 15–53 µm (specification, from its [published scope](https://online.standard.no/nb/sae-ams7018-2)). AMS7020 (F357,
   [doi:10.4271/AMS7020](https://doi.org/10.4271/AMS7020)), AMS7033 (A20X,
   [doi:10.4271/AMS7033](https://doi.org/10.4271/AMS7033)) and AMS7074
   ([doi:10.4271/AMS7074](https://doi.org/10.4271/AMS7074)) follow the same pattern. The closest spec to 319, AMS7063
@@ -267,7 +270,7 @@ its upper bound is more than the 15–63 µm powder's own film (323 ppm).
   60 ppm ([datasheet](https://equispheres.com/wp-content/uploads/equispheres-material-data-sheet-almgsczr-scalmalloy.pdf)).
 - **Measured fresh powder.** Virgin gas-atomized AlSi10Mg: about 500 ppm (Raza 2021). Two commercial AlSi10Mg lots:
   270 and 950 ppm ([Bauer 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/029-Bauer.pdf)). Gas-atomized
-  EN AC-46000 (AlSi9Cu3, a 319-type alloy), 20–63 µm: 360 ppm O from scrap and 490 ppm from ingot, with about 5 ppm H
+  EN AC-46000 (AlSi9Cu3, an Al-Si-Cu casting alloy near 319), 20–63 µm: 360 ppm O from scrap and 490 ppm from ingot, with about 5 ppm H
   (Gobber 2025). Al alloy gas-atomized at Ames Laboratory with Alcoa: 800 ppm in the powder under 45 µm (measured,
   [doi:10.2172/1415042](https://doi.org/10.2172/1415042)), but that run added Ar+O₂ to the chamber on purpose to
   passivate the powder, so it isn't a clean-argon case. The model's one-pass 355 ppm sits in the range of the others.
@@ -275,8 +278,8 @@ its upper bound is more than the 15–63 µm powder's own film (323 ppm).
   - Reused AlSi10Mg going from 0.05 to 0.12 wt % O (and H from 80 to 130 ppm) came with porosity rising from under 1 %
     to about 3 %, UTS from 335 to 285 MPa and yield strength from 222 to 191 MPa (Fiegl 2021). H and satellites changed
     too, so this isn't oxygen alone.
-  - After 30 months of reuse, AlSi10Mg went from 500 to 1,250 ppm O and its oxide from 4 to 38 nm, with poorer wetting
-    and more lack of fusion (Raza 2021).
+  - After 30 months of reuse, AlSi10Mg went from 500 to 1,250 ppm O and its oxide from 4 to 38 nm, which the authors
+    flag as a risk of oxide build-up and defects in the melt; they built no parts (Raza 2021).
   - Oxide-driven pores controlled fatigue life (Tang 2017).
   - The LPBF chamber's own O₂ matters less: 100 against 1,000 ppm O₂ changed AlSi10Mg's UTS by 1 % (Baroutaji 2023,
     [doi:10.3390/ma16010430](https://doi.org/10.3390/ma16010430)).
@@ -348,11 +351,11 @@ it.
 |---|---|---|
 | **Chamber O₂ under 50 ppm during the pour**, pump-and-backfill purges, O₂ logged at 1 Hz | In-flight pickup goes with O₂: about 21 ppm at 50 ppm, 103–432 ppm at 240 ppm (simulation). The trainer's limit is 100 ppm, with 40–50 best | **Yes, and it matters most**: it separates the central case from the pessimistic one |
 | **Argon over the melt** | Raised chip recovery from 60.8 % to 83.3 % (Puga 2009, measured) | Built in: the furnace melts under argon |
-| **Dry the revert**, under vacuum if possible | Vacuum drying removed adsorbed water; an argon oven at 80–200 °C for 1 h barely did, and grew the oxide (Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086), measured). Humid storage adds water that vacuum drying takes back off (Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896)). Too hot, and the water turns to oxide first: in vacuum degassing, fresh Al₂O₃ formed from 117 °C (390 K) on a well-hydrated Al alloy powder and above 177 °C (450 K) on a drier one (Yamasaki 2004, [doi:10.2320/matertrans.45.1335](https://doi.org/10.2320/matertrans.45.1335), measured) | The `atomizer-charge/` plan dries at 80 °C for at least 10 h. The lab's storage note ([issue 155](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/155#issuecomment-6353388944)) gives 80–120 °C for 2–8 h under dynamic vacuum; keep it under about 110 °C (estimate, from Yamasaki). Store revert in single-run portions, sealed under argon in foil bags with desiccant outside the bag (same note) |
+| **Dry the revert**, under vacuum if possible | An argon oven at 80–200 °C for 1 h barely lowered the powder's moisture and vacuum drying lowered it more, but LPBF parts from vacuum-dried powder came out less dense than from undried powder, which the authors put down to oxide growth in both (Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086), measured). Humid storage adds water that vacuum drying takes back off (Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896)). Too hot, and the water turns to oxide first: in vacuum degassing, fresh Al₂O₃ formed from 117 °C (390 K) on a well-hydrated Al alloy powder and above 177 °C (450 K) on a drier one (Yamasaki 2004, [doi:10.2320/matertrans.45.1335](https://doi.org/10.2320/matertrans.45.1335), measured) | The `atomizer-charge/` plan dries at 80 °C for at least 10 h. The lab's storage note ([issue 155](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/155#issuecomment-6353388944)) gives 80–120 °C for 2–8 h under dynamic vacuum; keep it under about 110 °C (estimate, from Yamasaki). Store revert in single-run portions, sealed under argon in foil bags with desiccant outside the bag (same note) |
 | **Dilute with fresh bar** | Half chips gave a bifilm index of 95 mm against 221.5 mm for all chips (Yuksel 2016); halves the carried oxide in the model | **Yes**: loose revert at most half of each charge, on bar or skull pieces |
 | **Cut the skull below its dross cap**; never charge dross | The cap holds the melt's surface oxide (estimate) | **Yes** |
 | **Bottom pour** (in place of a skim) | Leaves the floating skin in the crucible, which is what skimming would do; the melt can't be skimmed under the sealed bell | Built in |
-| **Short hold** | Holding alone did not clean the melt (Gyarmati 2022) | Keep the trainer's 2 min hold; no long holds |
+| **Short hold** | A 10 min hold made the casting scatter worse and a 20 min hold better (Raiszadeh 2011); thin films need hours to settle (§3.2) | Keep the trainer's 2 min hold; a hold long enough to help doesn't fit a run |
 | **Ultrasonic degassing in the crucible** | Degassed 0.2 kg in about 1 min in a graphite crucible at 700 °C (Meek 2006, [doi:10.2172/886703](https://doi.org/10.2172/886703), measured) | **No**: the sonotrode sits under the stream, not in the melt |
 | **Argon lance or rotary degasser** | Kilogram-scale tools; a lance made dross of 0.46 % of a 5 kg melt in 10 min (Meek 2006) | No: the 225 cm³ crucible is sealed under the bell |
 | **Ti-aided sedimentation** | Dissolving Ti at 800 °C and re-precipitating it at 690 °C sank bifilms (Gyarmati 2022) | Only if the group accepts added Ti |
@@ -379,7 +382,7 @@ E2792) with the O (§6).
 | Low | 5.0 % | 52.0 % | 3.0 % | 0.0 % | 35.0 % | 5.0 % | Al runs as run so far, with the restart fixes: about 60 % of the charge atomized (estimate), 8 % of that powder in range (SEM of the 4047 and 6063 lots, measurement), 5 % of it above 250 µm (4047 SEM, measurement); the rest stays in the crucible or pours unatomized |
 | Mid | 10.1 % | 76.1 % | 7.7 % | 0.3 % | 2.8 % | 3.0 % | NAB Oct 27 by sieve (91.2 % of the charge below 250 µm: sieve weights of Oct 27 and 28, split between the runs by the lab's estimate), sizes scaled by Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated |
 | Tuned setup | 20.0 % | 67.5 % | 2.0 % | 0.5 % | 5.0 % | 5.0 % | Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized (estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread with its count median at Lang's 59 µm puts 23.5 % of the powder in range (calculation); 0.90 x 23.5 % = 21.2 %, rounded to 20 % |
-| High | 30.0 % | 42.0 % | 3.0 % | 2.0 % | 18.0 % | 5.0 % | Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below 63 µm (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate) |
+| High | 30.0 % | 42.0 % | 3.0 % | 2.0 % | 18.0 % | 5.0 % | Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below 63 µm (Dyal Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate) |
 <!-- END splits -->
 
 2. **Revert goes in first, on solid metal.** Each 300 g charge takes the skull pieces (up to half the charge), then
@@ -714,14 +717,14 @@ copies, and the checks were not clicked. Sources marked "abstract" were not read
 | | Monti 2025, [doi:10.1016/j.susmat.2025.e01606](https://doi.org/10.1016/j.susmat.2025.e01606) | Scrap-made Al alloy: 96.5–97.9 % of the charge to powder, 42–52 % in 20–63 µm | Measured |
 | Chips and compacts | Puga 2009, [doi:10.1016/j.jmatprotec.2009.03.007](https://doi.org/10.1016/j.jmatprotec.2009.03.007) | Briquettes in induction without flux: about 85 %; argon 60.8 → 83.3 %; about 90 % with a heel over a third of the charge | Measured |
 | | Mikita 2026, [doi:10.3390/app16126219](https://doi.org/10.3390/app16126219) | Industrial chip briquette, induction in air, no flux: 94.2 % | Measured |
-| | Vallejo-Olivares 2023, [doi:10.1007/s40831-023-00773-3](https://doi.org/10.1007/s40831-023-00773-3) | Bare chips into a heel under argon: 9 % dross; briquettes 2.04–2.22 g/cm³ | Measured |
+| | Vallejo-Olivares 2023, [doi:10.1007/s40831-023-00773-3](https://doi.org/10.1007/s40831-023-00773-3) | Bare chips into a heel under argon: 9 % dross; uniaxial briquettes 2.04 g/cm³, denser ones by torsion | Measured |
 | | Capuzzi 2018, [doi:10.3390/met8040249](https://doi.org/10.3390/met8040249) | EN 13920: single-alloy turnings at least 90 % metal, 95.3 % average; electric furnaces lose 0.5–3 % | Review |
 | | Palimąka 2020, [doi:10.24425/afe.2020.133353](https://doi.org/10.24425/afe.2020.133353) | Fine chips need salt to coalesce: 57–94 % | Measured |
-| | Meluch 2010 thesis, [etheses.bham.ac.uk/709](https://etheses.bham.ac.uk/709/) | Al premix powder about 92 % dense at 200 MPa | Measured |
+| | Meluch 2010 thesis, [etheses.bham.ac.uk/709](https://etheses.bham.ac.uk/709/) | Al premix powder about 92 % dense at 200 MPa, pressed warm with wax lubricant | Measured |
 | | Montes 2019, [doi:10.5772/intechopen.76159](https://doi.org/10.5772/intechopen.76159) | Powder compacts conduct only above tap density; oxide films add resistivity until pressing shears them | Review |
 | Oxide films and bifilms | Campbell 2006, [doi:10.1179/174328406x74248](https://doi.org/10.1179/174328406x74248); Campbell 2021, [doi:10.3390/ma14051297](https://doi.org/10.3390/ma14051297) | Bifilms nanometers thick, near neutral buoyancy, suspended for hours or days | Review |
 | | Raiszadeh 2011, [doi:10.1007/s11663-010-9439-4](https://doi.org/10.1007/s11663-010-9439-4); Najafzadeh Bakhtiarani 2011, [doi:10.1007/s11663-011-9480-y](https://doi.org/10.1007/s11663-011-9480-y) | Holding 10 min worse, 20 min better; bifilm halves bond only after about 5 h at 750 °C | Measured |
-| | Gyarmati 2022, [doi:10.3390/ma15217679](https://doi.org/10.3390/ma15217679) | Holding alone did not clean a 3 kg melt; Ti-aided sedimentation did | Measured |
+| | Gyarmati 2022, [doi:10.3390/ma15217679](https://doi.org/10.3390/ma15217679) | Ti-aided sedimentation sank bifilms in a 3 kg Al-7Si-Cu-Mg melt | Measured |
 | | Yuksel 2016, [doi:10.1515/afe-2016-0069](https://doi.org/10.1515/afe-2016-0069) | Bifilm index 5.8 / 95 / 221.5 mm at 0 / 50 / 100 % chips | Measured |
 | | Raza 2021, [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358); Olefjord 1988, [doi:10.1002/sia.740120707](https://doi.org/10.1002/sia.740120707); Nylund 1993 thesis | Native film 4–5 nm, independent of size from 5 to 50 µm; virgin AlSi10Mg about 500 ppm O | Measured |
 | | Fiegl 2021, [doi:10.1016/j.matdes.2021.110176](https://doi.org/10.1016/j.matdes.2021.110176); Tang 2017 thesis, [doi:10.1184/R1/6720185](https://doi.org/10.1184/R1/6720185) | Reused AlSi10Mg 0.05 → 0.12 % O with porosity under 1 → about 3 %; part O vs powder O | Measured |
@@ -732,11 +735,11 @@ copies, and the checks were not clicked. Sources marked "abstract" were not read
 | | SAE AMS7031 ([published scope](https://online.standard.no/nb/sae-ams7031-2)) | Reprocessed powder is to conform to the virgin powder's spec; scope is solid-state processing | Specification |
 | | Aluminum Association, [Pink Sheets 2025](https://www.aluminum.org/sites/default/files/2025-10/Pink%20Sheets%202025.pdf) | Na modifier range from 0.003 %, the level a salt flux reaches | Specification |
 | Hydrogen and drying | Talbot 1988, [doi:10.1179/mst.1988.4.1.1](https://doi.org/10.1179/mst.1988.4.1.1) | H solubility in liquid Al: 0.8–1.4 ppm at 700–800 °C | Assessed data |
-| | Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086); Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896) | Vacuum drying works; argon-oven drying barely does | Measured |
+| | Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086); Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896) | Vacuum drying removes more water than an argon oven, but parts from dried powder weren't denser (oxide growth suspected); humid storage adds water | Measured |
 | | Yamasaki 2004, [doi:10.2320/matertrans.45.1335](https://doi.org/10.2320/matertrans.45.1335) | Vacuum degassing of gas-atomized Al alloy powders: adsorbed water turns to fresh Al₂O₃ from 390 K on a hydrated powder, above 450 K on a drier one; adsorbed O₂ doesn't | Measured |
 | Countermeasures | Meek 2006, [doi:10.2172/886703](https://doi.org/10.2172/886703); Damoah 2010, [doi:10.1007/s11663-010-9367-3](https://doi.org/10.1007/s11663-010-9367-3); Huang 2021, [doi:10.3390/met11101591](https://doi.org/10.3390/met11101591); Milani 2023, [doi:10.3390/met13050832](https://doi.org/10.3390/met13050832); Bao 2026, [doi:10.1007/s11837-026-08782-9](https://doi.org/10.1007/s11837-026-08782-9) | Ultrasonic and lance degassing; foam filters; Na from flux; fluoride attack; Zn loss under vacuum | Measured, review |
 | Ultrasonic Al powder | Priyadarshi 2024, [doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033); Singh 2026, [doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51) | AMAZEMET induction atomizers, 60 kHz, CF/CFC plates (Priyadarshi with AMAZEMET co-authors; Singh at Johns Hopkins): Dv and yields used in §5 | Measured |
-| | Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17); Ukabhai 2025, [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001) | 40 kHz rePOWDER results; Ukabhai's sizes are from polished cross-sections | Measured |
+| | Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17); Dyal Ukabhai 2025, [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001) | 40 kHz rePOWDER results; Ukabhai's sizes are from polished cross-sections | Measured |
 
 **Gaps.** Nobody has published oxygen or hydrogen per re-melt pass for Al powder, shot or chips in any atomizer or
 small furnace, or oxygen by sieve class for ultrasonic Al powder, or how a bottom-pour crucible splits oxide between
