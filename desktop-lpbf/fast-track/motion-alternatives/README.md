@@ -93,6 +93,9 @@ fit checks for A and B come later today.
 - **The junction box JB1, through ME Orders:** it puts 48 V on the recoater cordset's pins, since the X-VSR20A used to
   carry the recoater's power and data.
 - **The counter-spring** (about 8 N lifting the rod-end block, about $10-20), with the bridge pieces.
+- **Every option needs the recoater's M8 cordset (M1e).** `shop/order-now.md` shows Digi-Key at 0 until Jan 18,
+  which would land it about Jan 22. The lean plan buys it from Tameson ($19.82) instead. If it comes late, it sets
+  FT-1's date whichever stages are bought.
 
 All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). It also has two other sets:
 
@@ -349,7 +352,8 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
     ([section 3](#3-sensors-and-the-loop-simulation)). A constant-force spring, or an extension spring from the tower
     plate, keeps the force nearly the same over the 20 mm stroke.
   - The recoater's cordset ends in the junction box JB1 instead of the X-VSR20A's receptacle. That replaces M1e's
-    field-wireable M8 male, which had an 8-week lead time.
+    field-wireable M8 male. The lean plan of Dec 12 gave that plug an 8-week lead, but Digi-Key showed 7 in stock on
+    Dec 16 (`shop/order-now.md`), so JB1 is for the wiring, not the date. Option H keeps the plug, as drawn.
 - **ftctl.**
   - `hw/thorlabs.py`: a KDC101 backend for the `Axis` interface (home, move_abs, position, busy, stop, flags), over
     Thorlabs' APT serial protocol (pylablib or thorlabs_apt_device).
