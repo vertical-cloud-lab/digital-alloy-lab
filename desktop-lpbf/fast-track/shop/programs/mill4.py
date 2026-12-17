@@ -185,14 +185,15 @@ class Prog:
             w.append("F" + fnum(f, 1))
         self.body.append(" ".join(w))
 
-    def drill(self, pts, r, zb, q=None, f=None):
-        """G81 or G83 at each (x, y): from the R plane r to zb"""
+    def drill(self, pts, r, zb, q=None, f=None, zi=None):
+        """G81 or G83 at each (x, y): from the R plane r to zb; between holes the tool returns to zi (G98), or to
+        the R plane if zi is None"""
         f = f or tool_feed(self.cur)
         self.body.append("G98")
         for k, (x, y) in enumerate(pts):
             if k == 0:
                 self.body.append("G00 X%s Y%s" % (fnum(x), fnum(y)))
-                self.body.append("G00 Z%s" % fnum(r))
+                self.body.append("G00 Z%s" % fnum(r if zi is None else zi))
                 cyc = "G83" if q else "G81"
                 s = "%s X%s Y%s Z%s R%s" % (cyc, fnum(x), fnum(y), fnum(zb), fnum(r))
                 if q:
@@ -202,7 +203,7 @@ class Prog:
                 self.body.append("X%s Y%s" % (fnum(x), fnum(y)))
         self.body.append("G80")
 
-    def tap(self, pts, r, zb):
+    def tap(self, pts, r, zb, zi=None):
         """G84 rigid tap: F = S x pitch (feed per minute, G94)"""
         v = tool(self.cur)
         f = self.rpm * v["pitch"]
@@ -210,7 +211,7 @@ class Prog:
         for k, (x, y) in enumerate(pts):
             if k == 0:
                 self.body.append("G00 X%s Y%s" % (fnum(x), fnum(y)))
-                self.body.append("G00 Z%s" % fnum(r))
+                self.body.append("G00 Z%s" % fnum(r if zi is None else zi))
                 self.body.append("G84 X%s Y%s Z%s R%s F%s" % (fnum(x), fnum(y), fnum(zb), fnum(r), fnum(f, 2)))
             else:
                 self.body.append("X%s Y%s" % (fnum(x), fnum(y)))
