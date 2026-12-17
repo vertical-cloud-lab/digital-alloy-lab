@@ -115,7 +115,7 @@ def s_hero(path):
     fig.text(0.042, 0.88, "Back reflection on FT-1", fontsize=56, weight="semibold", color=INK, va="center")
     fig.text(0.042, 0.80, "Where the light comes back,\nand how we keep it out of the laser", fontsize=L.BODY,
              color=INK, va="top", linespacing=1.3)
-    fig.text(0.042, 0.10, "All numbers simulated or estimated; none measured", fontsize=L.SMALL, color=INK2,
+    fig.text(0.042, 0.10, "Our numbers are simulated or estimated; none is measured", fontsize=L.SMALL, color=INK2,
              va="center")
     fig.text(0.042, 0.05, "Ray trace: the study's model in the FT-1 CAD", fontsize=L.SMALL, color=INK2,
              va="center")
@@ -436,7 +436,7 @@ def s_ghost(path):
     unc = [g for g in gh["uncoated slide, level"] if g["face"] == "slide, upper face"][0]
     vco = [g for g in gh["V-coated slide, level"] if g["face"] == "slide, upper face"][0]
     fig = L.new("Ghosts: why the beam tube is bare inside", "Simulated · rises are estimates · README §10.6")
-    ax = L.off(fig.add_axes([0.03, 0.08, 0.40, 0.78]))
+    ax = L.off(fig.add_axes([0.03, 0.115, 0.40, 0.745]))
     # side view with real heights (mm): slide 130-131, window 152-157, tube to the lens exit at 298
     zs = B.SLIDE_Z[1]
     ax.add_patch(Rectangle((-51, B.SLIDE_Z[0]), 102, 1.6, fc=L.GLASS, ec=L.DARK, lw=1))
