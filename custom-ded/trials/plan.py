@@ -65,7 +65,7 @@ FEEDSTOCKS = OrderedDict([
     ("C71500", dict(label="bought gas-atomized CuNi 70/30 powder (gradient end; Continuum stocks a 45-106 um cut)",
                     model="CuNi70", kind="powder")),
     ("ERCuNiAl", dict(label="ERCuNiAl wire, 1.2 mm (AWS A5.7, C63280)", model=None, kind="wire")),
-    ("Cu9999", dict(label="99.99 % Cu wire, 1.0 mm (electrical grade, as Williams 2019)", model=None, kind="wire")),
+    ("Cu9999", dict(label="99.99 % Cu wire, 1.0 mm (Williams 2019 used 99.99 % electrical wire; specify oxygen-free C10100)", model=None, kind="wire")),
 ])
 
 # Laser machines: geometry for the model. sigma = 1/e^2 diameter / 4. Bead width w: the X2 is taken as its spot
@@ -324,27 +324,33 @@ def laser_blocks(mkey, fkey, thr_rows):
             measure=MEAS["wall"], feeds_decision="laser power; density",
             basis="MX-Lab build rate 1.5 cm3/h (datasheet) makes this an all-night build")
     c = m["cube_mm"]
-    cube_specs = [("at the wall power", p_rule), ("0.85 x wall power", 0.85 * p_rule),
-                  ("1.15 x wall power (at most the machine's maximum)", min(m["P_max"], 1.15 * p_rule)),
-                  ("6 degree tilt at the wall power", p_rule)]
+    # energy per gram of powder fed is the variable; at the machine's maximum power the feed drops instead
+    hi_P = 1.15 * p_rule
+    hi = (hi_P, wall_feed) if hi_P <= m["P_max"] else (m["P_max"], wall_feed * m["P_max"] / hi_P)
+    cube_specs = [("at the wall power", p_rule, wall_feed), ("0.85 x the wall's energy per gram", 0.85 * p_rule, wall_feed),
+                  ("1.15 x the wall's energy per gram" + (" (feed cut, power at the maximum)" if hi_P > m["P_max"] else ""),
+                   hi[0], hi[1]),
+                  ("6 degree tilt at the wall power", p_rule, wall_feed)]
     if mkey == "MX":
         cube_specs = cube_specs[:3]
-    for label, P in cube_specs:
+    for label, P, ff in cube_specs:
         vol = c**3 / 1000.0
         dep = vol * rho
         fed = dep / CE_NOMINAL
+        hc = layer_h(ff, v_mid, w, rho) * 1e3
         add(test_id=f"{tid}-C", site=site, machine=mkey, block="density cubes", feedstock=fkey,
             specimen=f"{c:.0f} mm cube ({label})", power_W=f"{P:.0f}", speed_mm_s=v_mid,
-            feed_g_min=f"{wall_feed:.2f}", tilt_deg=6 if "tilt" in label else 0, atmosphere="machine chamber",
-            layer_h_mm=f"{layer_h(wall_feed, v_mid, w, rho) * 1e3:.2f}",
+            feed_g_min=f"{ff:.2f}", tilt_deg=6 if "tilt" in label else 0, atmosphere="machine chamber",
+            layer_h_mm=f"{hc:.2f}",
             geometry_mm=f"{c:.0f} x {c:.0f} x {c:.0f}", model_P_fusion_W=f"{th['P_fusion_plate']:.0f}",
             model_band_W=f"{th['P_band_lo_plate']:.0f}-{th['P_band_hi_plate']:.0f}",
             model_call=call(P, th, "plate"), length_mm=c, deposit_g=f"{dep:.1f}", fed_g_ce50=f"{fed:.1f}",
-            beam_min=f"{fed / wall_feed:.0f}",
-            machine_min=f"{fed / wall_feed + c / (layer_h(wall_feed, v_mid, w, rho) * 1e3) * DWELL_S_PER_LAYER / 60:.0f}",
+            beam_min=f"{fed / ff:.0f}",
+            machine_min=f"{fed / ff + c / hc * DWELL_S_PER_LAYER / 60:.0f}",
             plan="base", measure=MEAS["cube"],
             feeds_decision="laser power; density; head tilt" if "tilt" in label else "laser power; density",
-            basis="12 mm cubes as in ../lab-fit/feedstock_use.csv (machined to 10 mm); 8 mm at Utah for build time")
+            basis="12 mm cubes as in ../lab-fit/feedstock_use.csv (machined to 10 mm); 8 mm at Utah for build time. "
+                  "Cold-plate call; heat builds up in a cube, so it is the conservative case")
     return th
 
 
@@ -622,10 +628,18 @@ def lots(budget_rows):
             short = max(0.0, tot[0.5] - have)
             if fk == "NAB":
                 action = (f"atomize {math.ceil(short / ATOMIZER_RUN_G)} more runs of about 1.08 kg "
-                          f"({ATOMIZER_RUN_G:.0f} g of 45-150 um powder each at the Oct 27 yield)") if short else "none"
+                          f"({ATOMIZER_RUN_G:.0f} g of 45-150 um powder each at the Oct 27 yield), "
+                          f"or none if the X2 can run from a small charge (summary section 8)") if short else "none"
+            elif fk == "ERCuNiAl":
+                action = ("buy one spool: the smallest 1.2 mm ERCuNiAl spool found is 30 lb (13.6 kg) "
+                          "(Zoro listing, search snippet, not verified), or use Mines' stock (question M8)")
+            elif fk == "Cu9999":
+                kg = math.ceil(tot[0.5] / 1000.0)
+                length_m = kg * 1000.0 / (RHO["Cu"] * math.pi * 0.05**2) / 100.0  # 1.0 mm wire, g / (g/cm3 x cm2)
+                action = f"buy {kg} kg of 1.0 mm oxygen-free C10100 wire (about {length_m:.0f} m, model)"
             else:
                 action = f"buy {math.ceil(tot[0.5] / 500.0) * 0.5:.1f} kg" if FEEDSTOCKS[fk]["kind"] == "powder" \
-                    else f"buy {math.ceil(tot[0.5] / 1000.0):.0f} kg (one spool or more)"
+                    else f"buy {math.ceil(tot[0.5] / 1000.0):.0f} kg"
             totals.append(OrderedDict(feedstock=fk, label=FEEDSTOCKS[fk]["label"], scope=scope,
                                       on_hand_need_g_ce30=round(tot[0.3]), on_hand_need_g_ce50=round(tot[0.5]),
                                       on_hand_need_g_ce70=round(tot[0.7]), lab_has_g=round(have),
@@ -683,6 +697,14 @@ def main():
     rundown_block()
     cmt_blocks()
     tig_blocks()
+    # sensitivity: the X2 spot is a proxy (Purdue's 1.2 mm); a 2 mm spot with a 2 mm bead, 10 mm/s, 0.4 mm layer
+    for akey, fkey in (("NAB", "NAB"), ("CuNi90", "CuNi")):
+        for T0 in (25, 400):
+            w2 = 2.0e-3
+            f2 = feed_for(0.4e-3, 10.0, w2, RHO[akey])
+            th = thresholds(akey, w2 / 4, w2, 0.4e-3, T0, 10.0)
+            thr_rows.append(dict(machine="X2, 2 mm spot (sensitivity)", alloy=akey, T0_C=T0, v_mm_s=10.0,
+                                 feed_g_min=round(f2, 2), h_mm=0.4, **th))
     write_csv(os.path.join(OUT, "model_thresholds.csv"), thr_rows)
     write_csv(os.path.join(HERE, "matrix.csv"), ROWS)
     b = budget()
@@ -717,6 +739,18 @@ def summary(thr_rows, b, site_rows, totals, times, grad):
         if r["machine"] in MACHINES and r["T0_C"] == 25 and k in ref and abs(r["h_mm"] - MACHINES[r["machine"]]["h_levels"][0] * 1e3) < 1e-6:
             L.append(f"| {r['machine']} | {r['alloy']} | {r['v_mm_s']:g} | "
                      f"{ref[k]['P_fusion_plate'] / r['P_fusion_plate']:.2f} | {ref[k]['P_fusion_wall'] / r['P_fusion_wall']:.2f} |")
+    sens = [r for r in thr_rows if r["machine"].startswith("X2, 2 mm")]
+    base = {(r["alloy"], r["T0_C"]): r for r in thr_rows if r["machine"] == "X2" and r["v_mm_s"] == 10.0
+            and abs(r["h_mm"] - 0.4) < 1e-6}
+    L += ["", "## 1c. Sensitivity: the X2 with a 2 mm spot instead of 1.2 mm (model, 10 mm/s, 0.4 mm layer)", "",
+          "| Alloy | Plate | plate fusion, 1.2 mm | plate fusion, 2 mm | ratio | wall fusion, 1.2 mm | wall fusion, 2 mm | ratio |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in sens:
+        bx = base.get((r["alloy"], r["T0_C"]))
+        if bx:
+            L.append(f"| {r['alloy']} | {r['T0_C']} C | {bx['P_fusion_plate']:.0f} | {r['P_fusion_plate']:.0f} | "
+                     f"{r['P_fusion_plate'] / bx['P_fusion_plate']:.2f} | {bx['P_fusion_wall']:.0f} | "
+                     f"{r['P_fusion_wall']:.0f} | {r['P_fusion_wall'] / bx['P_fusion_wall']:.2f} |")
     L += ["", "## 2. 400 C plate (if a heater is available), low layer", "",
           "| Machine | Alloy | v (mm/s) | plate fusion | plate band | ratio to 25 C |", "|---|---|---|---|---|---|"]
     base25 = {(r["machine"], r["alloy"], r["v_mm_s"], r["h_mm"]): r["P_fusion_plate"] for r in thr_rows
@@ -771,6 +805,15 @@ def summary(thr_rows, b, site_rows, totals, times, grad):
         x2 = nab_x2[f"used_g_ce{int(ce * 100)}"] + 100
         mx = nab_mx[f"on_hand_g_ce{int(ce * 100)}"]
         L.append(f"| {ce:.0%} | {x2:.0f} | {mx:.0f} | {x2 + mx:.0f} | {have} | {'yes' if x2 + mx <= have else 'no'} |")
+    # eddy-current skin depth: where a %IACS reading needs at least ~3 skin depths of metal under the probe
+    iacs = {"Cu (99.99 %)": 101.0, "CuNi 90/10": 9.07, "NAB": 8.02, "CuNi 70/30": 4.6}  # materials.py / CDA
+    L += ["", "## 9. Eddy-current skin depth (model: delta = 503 sqrt(rho / f), rho from %IACS in ../sim/meltpool/materials.py)", "",
+          "| Alloy | %IACS | delta at 60 kHz (mm) | 3 x delta at 60 kHz | delta at 960 kHz | 3 x delta at 960 kHz |",
+          "|---|---|---|---|---|---|"]
+    for name, pct in iacs.items():
+        rho_e = 1.7241e-8 * 100.0 / pct
+        d60, d960 = (503.3 * np.sqrt(rho_e / f) * 1e3 for f in (60e3, 960e3))
+        L.append(f"| {name} | {pct:g} | {d60:.2f} | {3 * d60:.1f} | {d960:.2f} | {3 * d960:.1f} |")
     with open(os.path.join(OUT, "plan_summary.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 

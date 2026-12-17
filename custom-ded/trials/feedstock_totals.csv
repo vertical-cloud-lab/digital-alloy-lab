@@ -1,13 +1,13 @@
 feedstock,label,scope,on_hand_need_g_ce30,on_hand_need_g_ce50,on_hand_need_g_ce70,lab_has_g,shortfall_g_ce50,action,basis
-NAB,lab C63000 NAB powder (lot k7m2q9 and later runs),base,2123,2090,2076,703,1387,atomize 3 more runs of about 1.08 kg (682 g of 45-150 um powder each at the Oct 27 yield),"model: 1,015 g of pooled < 250 um Oct 27-28 powder (provenance of lot k7m2q9) x the 45-150 um share of the SEM size distribution"
-NAB,lab C63000 NAB powder (lot k7m2q9 and later runs),with options,2585,2368,2276,703,1665,atomize 3 more runs of about 1.08 kg (682 g of 45-150 um powder each at the Oct 27 yield),"model: 1,015 g of pooled < 250 um Oct 27-28 powder (provenance of lot k7m2q9) x the 45-150 um share of the SEM size distribution"
-CuNi,"bought gas-atomized CuNi powder: 90/10 (C70600) if a maker supplies it, else 70/30 (C71500)",base,2139,2100,2084,0,2100,buy 2.5 kg,bought for the trial
-CuNi,"bought gas-atomized CuNi powder: 90/10 (C70600) if a maker supplies it, else 70/30 (C71500)",with options,2679,2426,2318,0,2426,buy 2.5 kg,bought for the trial
+NAB,lab C63000 NAB powder (lot k7m2q9 and later runs),base,2124,2091,2077,703,1388,"atomize 3 more runs of about 1.08 kg (682 g of 45-150 um powder each at the Oct 27 yield), or none if the X2 can run from a small charge (summary section 8)","model: 1,015 g of pooled < 250 um Oct 27-28 powder (provenance of lot k7m2q9) x the 45-150 um share of the SEM size distribution"
+NAB,lab C63000 NAB powder (lot k7m2q9 and later runs),with options,2586,2369,2277,703,1666,"atomize 3 more runs of about 1.08 kg (682 g of 45-150 um powder each at the Oct 27 yield), or none if the X2 can run from a small charge (summary section 8)","model: 1,015 g of pooled < 250 um Oct 27-28 powder (provenance of lot k7m2q9) x the 45-150 um share of the SEM size distribution"
+CuNi,"bought gas-atomized CuNi powder: 90/10 (C70600) if a maker supplies it, else 70/30 (C71500)",base,2140,2101,2084,0,2101,buy 2.5 kg,bought for the trial
+CuNi,"bought gas-atomized CuNi powder: 90/10 (C70600) if a maker supplies it, else 70/30 (C71500)",with options,2680,2427,2318,0,2427,buy 2.5 kg,bought for the trial
 Cu,bought gas-atomized pure Cu powder (gradient end only),base,2000,2000,2000,0,2000,buy 2.0 kg,bought for the trial
 Cu,bought gas-atomized pure Cu powder (gradient end only),with options,2000,2000,2000,0,2000,buy 2.0 kg,bought for the trial
 C71500,bought gas-atomized CuNi 70/30 powder (gradient end; Continuum stocks a 45-106 um cut),base,2000,2000,2000,0,2000,buy 2.0 kg,bought for the trial
 C71500,bought gas-atomized CuNi 70/30 powder (gradient end; Continuum stocks a 45-106 um cut),with options,2000,2000,2000,0,2000,buy 2.0 kg,bought for the trial
-ERCuNiAl,"ERCuNiAl wire, 1.2 mm (AWS A5.7, C63280)",base,1047,1047,1047,0,1047,buy 2 kg (one spool or more),bought for the trial
-ERCuNiAl,"ERCuNiAl wire, 1.2 mm (AWS A5.7, C63280)",with options,1047,1047,1047,0,1047,buy 2 kg (one spool or more),bought for the trial
-Cu9999,"99.99 % Cu wire, 1.0 mm (electrical grade, as Williams 2019)",base,1321,1321,1321,0,1321,buy 2 kg (one spool or more),bought for the trial
-Cu9999,"99.99 % Cu wire, 1.0 mm (electrical grade, as Williams 2019)",with options,1321,1321,1321,0,1321,buy 2 kg (one spool or more),bought for the trial
+ERCuNiAl,"ERCuNiAl wire, 1.2 mm (AWS A5.7, C63280)",base,1047,1047,1047,0,1047,"buy one spool: the smallest 1.2 mm ERCuNiAl spool found is 30 lb (13.6 kg) (Zoro listing, search snippet, not verified), or use Mines' stock (question M8)",bought for the trial
+ERCuNiAl,"ERCuNiAl wire, 1.2 mm (AWS A5.7, C63280)",with options,1047,1047,1047,0,1047,"buy one spool: the smallest 1.2 mm ERCuNiAl spool found is 30 lb (13.6 kg) (Zoro listing, search snippet, not verified), or use Mines' stock (question M8)",bought for the trial
+Cu9999,"99.99 % Cu wire, 1.0 mm (Williams 2019 used 99.99 % electrical wire; specify oxygen-free C10100)",base,1321,1321,1321,0,1321,"buy 2 kg of 1.0 mm oxygen-free C10100 wire (about 284 m, model)",bought for the trial
+Cu9999,"99.99 % Cu wire, 1.0 mm (Williams 2019 used 99.99 % electrical wire; specify oxygen-free C10100)",with options,1321,1321,1321,0,1321,"buy 2 kg of 1.0 mm oxygen-free C10100 wire (about 284 m, model)",bought for the trial

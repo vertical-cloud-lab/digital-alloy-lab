@@ -4,28 +4,28 @@ Mines,X2,NAB,"single tracks, 400 C plate",option,18,1.8,17.6,21.2,21.2,21.2,g of
 Mines,X2,NAB,"single tracks, tilted",base,6,0.6,5.9,7.1,7.1,7.1,g of powder
 Mines,X2,NAB,one-bead walls,base,4,8.8,5.9,35.2,23.5,18.4,g of powder
 Mines,X2,NAB,wall,base,1,137.5,10,468.3,285,206.4,g of powder
-Mines,X2,NAB,density cubes,base,4,52.8,10,186,115.6,85.4,g of powder
+Mines,X2,NAB,density cubes,base,4,52.8,18.7,194.7,124.3,94.1,g of powder
 Mines,X2,CuNi,single tracks,base,36,5.6,56.6,68,68,68,g of powder
 Mines,X2,CuNi,"single tracks, 400 C plate",option,18,2,20.6,24.7,24.7,24.7,g of powder
 Mines,X2,CuNi,"single tracks, tilted",base,6,0.7,6.9,8.2,8.2,8.2,g of powder
 Mines,X2,CuNi,one-bead walls,base,4,10.3,6.9,41.1,27.4,21.5,g of powder
 Mines,X2,CuNi,wall,base,1,160.9,10,546.3,331.8,239.9,g of powder
 Mines,X2,CuNi,"wall, local shielding",option,1,160.9,10,546.3,331.8,239.9,g of powder
-Mines,X2,CuNi,density cubes,base,4,61.6,10,215.3,133.2,98,g of powder
+Mines,X2,CuNi,density cubes,base,4,61.6,18.7,224,141.9,106.7,g of powder
 Utah,MX,NAB,single tracks,base,48,0.7,5.9,7.1,7.1,7.1,g of powder
 Utah,MX,NAB,"single tracks, 400 C plate",option,24,0.2,2.2,2.7,2.7,2.7,g of powder
 Utah,MX,NAB,"single tracks, tilted",base,6,0.1,0.7,0.9,0.9,0.9,g of powder
 Utah,MX,NAB,one-bead walls,base,4,1.5,0.7,5.7,3.7,2.9,g of powder
 Utah,MX,NAB,wall,base,1,11.5,0.9,39.3,23.9,17.3,g of powder
 Utah,MX,NAB,"wall, full size (optional)",option,1,137.5,0.9,459.3,275.9,197.3,g of powder
-Utah,MX,NAB,density cubes,base,3,11.7,0.9,39.9,24.3,17.6,g of powder
+Utah,MX,NAB,density cubes,base,3,11.7,1.7,40.7,25.1,18.4,g of powder
 Utah,MX,CuNi,single tracks,base,48,0.7,6.9,8.3,8.3,8.3,g of powder
 Utah,MX,CuNi,"single tracks, 400 C plate",option,24,0.2,2.6,3,3,3,g of powder
 Utah,MX,CuNi,"single tracks, tilted",base,6,0.1,0.9,1,1,1,g of powder
 Utah,MX,CuNi,one-bead walls,base,4,1.7,0.9,6.6,4.3,3.3,g of powder
 Utah,MX,CuNi,wall,base,1,13.4,1.1,45.7,27.9,20.2,g of powder
 Utah,MX,CuNi,"wall, full size (optional)",option,1,160.9,1.1,537.4,322.9,230.9,g of powder
-Utah,MX,CuNi,density cubes,base,3,13.8,1.1,47.1,28.7,20.8,g of powder
+Utah,MX,CuNi,density cubes,base,3,13.8,2,48,29.6,21.7,g of powder
 Mines,X2,Cu + C71500,two-feeder Cu-Ni gradient,base,9,23.2,3.4,80.7,49.8,36.5,g of powder
 Mines,CMT,ERCuNiAl,beads on plate,base,9,129.9,0,129.9,129.9,129.9,g of wire
 Mines,CMT,ERCuNiAl,"beads, torch angle",base,2,40,0,40,40,40,g of wire
