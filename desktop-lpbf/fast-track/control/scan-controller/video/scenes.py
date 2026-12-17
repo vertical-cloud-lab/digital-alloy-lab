@@ -129,8 +129,10 @@ SCENES = [
          visual="board:HEAD", assets=[f"{REN}/top.png"], tag="KiCad layout · XY2-100 pin-out: SCANLAB (issue 549)",
          narration=(
              "Above the DB-25 is the head block. Two isolators carry the clock, sync and position lines across the "
-             "gap. Six SP3485 transceivers drive the pairs, each with a surge diode "
-             "at the connector. An isolated module and a 3.3 volt regulator power the block."),
+             "gap. Five SP3485 transceivers are fitted: four drive the clock, sync and position pairs, and one "
+             "receives the head's status, each pair with a surge diode at the connector. A sixth footprint, for a "
+             "third axis, stays empty, because this head's Z pins must stay unconnected. An isolated module and a "
+             "3.3 volt regulator power the block."),
          sources=[SPEC + " §5"]),
     dict(id="laser", chapter="The layout, part by part", title="Laser: 0-10 V, and a gate behind an opto",
          visual="board:LASER", assets=[f"{REN}/top.png"], tag="KiCad layout · design: spec.md §4",
@@ -339,13 +341,17 @@ SCENES = [
          sources=["kicad/out/jlc_assembled.json", "kicad/out/jlc_live.json"]),
     dict(id="next", chapter="Cost and next steps", title="Next: firmware, then the bench",
          visual="bullets", assets=[], tag="Firmware plan: issue 549 · files: issue 551",
-         bullets=["Firmware (issue 549): PIO frames, DMA, streaming",
+         bullets=["Pins checked against data sheets: 5 faults fixed",
+                  "Firmware (issue 549): PIO frames, DMA, streaming",
                   "Bench test: guide beam only, scope on every test point",
                   "Then the laser"],
          narration=(
+             "Before ordering, a second check of every chip's pins against its data sheet found five wiring "
+             "faults: three isolators with the wrong channel directions, three surge diodes the wrong way round, "
+             "and the buck's timing resistor. All five are fixed on the board. "
              "Next is the firmware from issue 549, then a bench test with the guide beam only and a scope on every "
              "test point. The files and the code behind this video are in issue 551."),
-         sources=["issue 549", "issue 551"]),
+         sources=["issue 549", "issue 551", "README.md (found by the pinout review)"]),
 ]
 
 
