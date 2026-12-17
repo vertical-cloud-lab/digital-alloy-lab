@@ -5,38 +5,45 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | vendor | lines | FT-1 total |
 |---|---|---|
 | BYU shop | 2 | $12,379 |
+| McMaster-Carr | 22 | $6,418 |
 | Zaber | 3 | $6,141 |
-| McMaster-Carr | 21 | $5,190 |
 | Thorlabs | 24 | $5,143 |
-| AutomationDirect | 51 | $3,785 |
+| AutomationDirect | 53 | $4,076 |
 | Pico Technology | 1 | $2,999 |
 | Cleatech | 1 | $2,730 |
 | eBay: OCO Industrial (El Paso TX) | 1 | $2,400 |
 | Uline | 15 | $1,994 |
+| Harris (Lincoln Electric), through a distributor or the local gas supplier | 1 | $1,974 |
+| (not chosen) | 7 | $1,905 |
+| MTI | 1 | $1,798 |
 | Digi-Key | 18 | $1,742 |
 | 80/20 Inc. | 17 | $1,596 |
 | eBay (Leander TX) | 1 | $1,286 |
 | JMAC Supply | 2 | $1,224 |
 | eBay | 2 | $1,190 |
 | Global Industrial | 3 | $1,144 |
-| (not chosen) | 6 | $1,105 |
 | MSC Industrial Supply | 22 | $1,084 |
 | Brennan Industries | 7 | $1,073 |
 | Dell | 1 | $1,010 |
 | (vendor not chosen) | 31 | $965 |
+| Additive Plus (Carpenter Additive) | 2 | $930 |
 | Edmund Optics | 1 | $905 |
+| Zoro, Transcat or Fisher (Ohaus) | 1 | $890 |
 | eBay (China) | 1 | $809 |
 | Speedy Metals | 29 | $792 |
 | Instrumart (Alpha Omega) | 1 | $791 |
 | Solutions Direct (Saginaw) | 1 | $694 |
 | Swagelok | 8 | $643 |
+| Instrumart | 1 | $572 |
 | JMAC Supply (Macurco) | 1 | $554 |
 | Justrite | 1 | $522 |
 | Safety Emporium | 2 | $505 |
 | Fresh Water Systems | 4 | $469 |
 | Harris Products (Lincoln Electric) | 5 | $465 |
+| Digilent | 3 | $454 |
 | Zoro | 4 | $430 |
 | TRC Electronics | 5 | $416 |
+| Darley (GASCO) | 1 | $410 |
 | eBay (Sacramento CA) | 1 | $400 |
 | local gas supplier | 1 | $400 |
 | PartsSource | 2 | $387 |
@@ -44,19 +51,22 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Fastenal | 15 | $368 |
 | IDEC | 4 | $367 |
 | USA Blue Book | 2 | $355 |
-| Digilent | 2 | $352 |
 | LulzBot | 1 | $300 |
+| Kele (Dwyer) | 1 | $255 |
+| Kele or DwyerOmega (Dwyer) | 1 | $255 |
 | (various) | 1 | $250 |
 | Esco Optics | 1 | $245 |
 | Tameson | 2 | $224 |
 | SustainableSupply | 1 | $212 |
 | Voomi Supply | 1 | $206 |
+| Gilson | 3 | $187 |
 | Global Test Supply (Dwyer) | 1 | $181 |
 | SendCutSend | 10 | $180 |
 | Machine Vision Direct | 1 | $164 |
 | Baker's Gas & Welding (Harris) | 1 | $149 |
 | Bolt Depot | 60 | $147 |
 | Spill911 | 1 | $143 |
+| Zoro (GASCO) | 1 | $121 |
 | Fisher Scientific | 1 | $120 |
 | Gems Sensors | 1 | $120 |
 | CanaKit | 1 | $110 |
@@ -67,6 +77,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | US Plastic | 1 | $99.62 |
 | Madison Sensor | 1 | $95.00 |
 | Unistrut (Unistrut Ohio) | 2 | $94.00 |
+| a Swagelok distributor | 1 | $90.00 |
 | plumbing supplier (not read) | 1 | $90.00 |
 | PexUniverse | 1 | $87.50 |
 | GoVets (Control Devices) | 1 | $81.61 |
@@ -83,6 +94,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Labfacility | 2 | $53.04 |
 | BeePlastic | 1 | $50.87 |
 | USA Blue Book (KSCdirect $116.31 in stock) | 1 | $48.95 |
+| McMaster | 1 | $45.00 |
 | Omega (DwyerOmega) | 1 | $45.00 |
 | Alcobra Metals | 1 | $41.90 |
 | Pexco | 1 | $40.00 |
@@ -112,19 +124,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h | 1 x 1 job | $8,017 | $8,017 | shop | B0569 |  |
 |  | BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h | 1 x 1 job | $4,362 | $4,362 | shop | B0570 |  |
 
-## Zaber: $6,141
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| PS14S-48V37 | Zaber PS14S-48V37 power supply, 48 V 3.75 A, with its 48 V cord and IEC C13 to NEMA 5-15P AC cord (both stages) | 1 x 1 each | $112 | $112 |  | B0179 | [link](https://www.zaber.com/products/accessories/PS14S-48V37) |
-| X-LSM150B-E03 | Zaber X-LSM150B-E03 linear stage, 152.4 mm travel, integrated controller, 104 mm/s, 25 N (recoater, box) | 1 x 1 each | $3,004 | $3,004 |  | B0227 | [link](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) |
-| X-VSR20A-E01 | Zaber X-VSR20A-E01 vertical lift stage, 20 mm travel, 100 N (the piston drive, under the floor) | 1 x 1 each | $3,025 | $3,025 |  | B0176 | [link](https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01) |
-
-## McMaster-Carr: $5,190
+## McMaster-Carr: $6,418
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | 1187N14 | High-temperature silicone cord, 3 mm dia, 70A, red (the recoater's compliant blade), 3 ft length | 1 x 914.4 mm | $1.71 | $1.71 |  | B0232 | [link](https://www.mcmaster.com/1187N14/) |
+| 3464K11 | Bench-top abrasive blast cabinet on a steel stand, suction feed, dust collector, 10 lb of 100-mesh glass bead included (McMaster 3464K11) | 1 x 1 each | $1,228 | $1,228 |  | B0598 | [link](https://www.mcmaster.com/3464K11/) |
 | 50785K66 | Brass hex bushing, 1/2 NPT male x 3/8 NPT female (in the RMC-104's inlet) | 1 x 1 each | $9.00 | $9.00 |  | B0241 | [link](https://www.mcmaster.com/50785K66/) |
 | 5169K72 | Vacuum-rated intake filter housing, 1/2 NPSC female, 18 scfm, steel (McMaster 5169K72; its 5 um element is replaced by the HEPA) | 1 x 1 each | $108 | $108 |  | B0288 | [link](https://www.mcmaster.com/5169K72/) |
 | 5278N47 | Drop-in T-slot nut with spring tab, M6, for 30 mm (8 mm slot) rail, zinc-plated steel | 2 x 4 each | $6.43 | $12.86 |  | B0204 | [link](https://www.mcmaster.com/5278N47/) |
@@ -145,6 +150,14 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 92290A228 | Socket head screw, M5 x 0.8 x 12 mm, 316 stainless (bracket plate up into the riser) | 1 x 25 each | $11.47 | $11.47 |  | B0194 | [link](https://www.mcmaster.com/92290A228/) |
 | 92290A252 | Socket head screw, M5 x 0.8 x 25 mm, 316 stainless (rod gland plate up into the box deck, on bonded seals) | 1 x 25 each | $15.11 | $15.11 |  | B0195 | [link](https://www.mcmaster.com/92290A252/) |
 | 92290A321 | Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts) | 1 x 25 each | $15.30 | $15.30 |  | B0196 | [link](https://www.mcmaster.com/92290A321/) |
+
+## Zaber: $6,141
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| PS14S-48V37 | Zaber PS14S-48V37 power supply, 48 V 3.75 A, with its 48 V cord and IEC C13 to NEMA 5-15P AC cord (both stages) | 1 x 1 each | $112 | $112 |  | B0179 | [link](https://www.zaber.com/products/accessories/PS14S-48V37) |
+| X-LSM150B-E03 | Zaber X-LSM150B-E03 linear stage, 152.4 mm travel, integrated controller, 104 mm/s, 25 N (recoater, box) | 1 x 1 each | $3,004 | $3,004 |  | B0227 | [link](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) |
+| X-VSR20A-E01 | Zaber X-VSR20A-E01 vertical lift stage, 20 mm travel, 100 N (the piston drive, under the floor) | 1 x 1 each | $3,025 | $3,025 |  | B0176 | [link](https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01) |
 
 ## Thorlabs: $5,143
 
@@ -175,7 +188,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | TR50/M | Thorlabs TR50/M Ø12.7 mm optical post, 50 mm, M4 setscrew, M6 tap (camera post) | 1 x 1 each | $6.31 | $6.31 |  | B0482 | [link](https://www.thorlabs.com/item/TR50_M) |
 | WG41010 | Cover slide, Ø25.4 x 1.0 mm UV fused silica, uncoated (under each port window) | 3 x 1 each | $110 | $331 |  | B0472 | [link](https://www.thorlabs.com/item/WG41010) |
 
-## AutomationDirect: $3,785
+## AutomationDirect: $4,076
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -188,6 +201,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | BMSPX-21-W | HUMMEL HSK-K cable gland M16 x 1.5, polyamide, black, IP68, clamping 5-10 mm (the 4 mm TC and 4.5 mm fan cables need its reducing insert) [substitute: AutomationDirect BMSPX-21-W (Bimed BMSP), Hummel HSK-K itself not on AutomationDirect] | 2 x 5 each | $6.25 | $12.50 |  | B0384 | [link](https://www.automationdirect.com/pn/BMSPX-21-W) |
 | BMSPX-25-W | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall) | 1 x 5 each | $15.50 | $15.50 |  | B0091 | [link](https://www.automationdirect.com/pn/BMSPX-25-W) |
 | C6A-STPBL-S7 | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: AutomationDirect C6A-STPBL-S7, Cat6a with an overall foil shield] | 1 x 1 each | $19.50 | $19.50 |  | B0356 | [link](https://www.automationdirect.com/pn/C6A-STPBL-S7) |
+| CD12L-0B-020-A0 | M12 axial female cordset to pigtail, 4-pin, 2 m, PVC (AutomationDirect CD12L-0B-020-A0), for each cylinder transducer | 2 x 1 each | $12.50 | $25.00 |  | B0579 | [link](https://www.automationdirect.com/pn/CD12L-0B-020-A0) |
 | CWBS12-33-30C03 | WEG CWBS12-33-30C03 safety contactor, 12 A, 24 VDC coil, 3 NO + 3 NC mirror auxiliaries (K1, K2) | 2 x 1 each | $120 | $240 |  | B0396 | [link](https://www.automationdirect.com/pn/CWBS12-33-30C03) |
 | DN-24J2Y | Terminal block jumper, multi-pole, for DN-T12 blocks (cut to length), 5/pk | 2 x 5 each | $33.00 | $66.00 |  | B0405 | [link](https://www.automationdirect.com/pn/DN-24J2Y) |
 | DN-EB35 | End bracket for 35 mm DIN rail, screw-down (DINnector), 50/pk | 1 x 50 each | $79.00 | $79.00 |  | B0370 | [link](https://www.automationdirect.com/pn/DN-EB35) |
@@ -223,6 +237,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | SCE-24P24 | Saginaw SCE-24P24 subpanel for the 24 x 24 in. enclosure, carbon steel (the cabinet's back panel; drawn as a 1/8 in. pan) | 1 x 1 each | $91.00 | $91.00 |  | B0375 | [link](https://www.automationdirect.com/pn/SCE-24P24) |
 | SCE-DLSBB | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB | 1 x 1 each | $28.00 | $28.00 |  | B0088 | [link](https://www.automationdirect.com/pn/SCE-DLSBB) |
 | SL4848-VR-D | AutomationDirect SOLO SL4848-VR-D temperature controller, 1/16 DIN, 24 VDC, voltage-pulse out, RS-485 (zone 1 plate, zone 2 block) | 2 x 1 each | $143 | $286 |  | B0365 | [link](https://www.automationdirect.com/pn/SL4848-VR-D) |
+| SPTD25-20-3000H | Pressure transmitter, 0-3,000 psig, 4-20 mA two-wire, 1/4 NPT male, M12 (AutomationDirect ProSense SPTD25-20-3000H): one on each cylinder (io-list G-14, G-15) | 2 x 1 each | $133 | $266 |  | B0589 | [link](https://www.automationdirect.com/pn/SPTD25-20-3000H) |
 | THMWK-UL-20-1S-F-1 | Type K thermocouple extension wire, 20 AWG shielded pair, PLTC, by the foot | 1 x 50 ft | $79.50 | $79.50 |  | B0209 | [link](https://www.automationdirect.com/pn/THMWK-UL-20-1S-F-1) |
 | V30AE000006 | Insulated wire ferrules, 22 AWG [substitute: AutomationDirect V30AE000006 (Z+F), AutomationDirect's smallest ferrule is 20 AWG] | 1 x 500 each | $10.50 | $10.50 |  | B0378 | [link](https://www.automationdirect.com/pn/V30AE000006) |
 | V30AE000009 | Insulated wire ferrules, 18 AWG (Z+F), 500/pk | 1 x 500 each | $10.50 | $10.50 |  | B0379 | [link](https://www.automationdirect.com/pn/V30AE000009) |
@@ -268,6 +283,30 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | S-20030GR | Steel pail, 5 gal, open top, unlined, gray (dry sand, lidded waste, spare) | 3 x 1 each | $15.00 | $45.00 |  | B0499 | [link](https://www.uline.com/Product/Detail/S-20030GR/Pails/Steel-Pail-5-Gallon-Open-Top-Unlined-Gray) |
 | S-7342 | Unlined metal paint cans with lids, 1 gal, carton of 34 | 1 x 1 each | $156 | $156 |  | B0500 | [link](https://www.uline.com/Product/Detail/S-7342) |
 | S-9643L | Nitrile gloves, powder-free, 6 mil, blue, large (carton) | 2 x 1 each | $17.00 | $34.00 |  | B0515 | [link](https://www.uline.com/Product/Detail/S-9643L/Nitrile-Gloves/Uline-Industrial-Nitrile-Gloves-Powder-Free-6-Mil-Large) |
+
+## Harris (Lincoln Electric), through a distributor or the local gas supplier: $1,974
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| SG 900 BR 1R 1L 580 | Semi-automatic switchover for two size-300 argon cylinders, CGA 580, 24 in. pigtails with check valves, wall panel and line regulator (Harris SG 900 BR 1R 1L 580) | 1 x 1 each | $1,974 | $1,974 |  | B0588 | [link](https://www.acomee.com.mx/catalogos/catalogosh/HARRIS%20GAS%20DISTRIBUTION%20SYSTEMS.pdf) |
+
+## (not chosen): $1,905
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+|  | Globe valve, 1/2 in., brass (caps the building flow at 8 L/min) (cooling loop W14) | 1 x 1 each | $30.00 | $30.00 |  | B0341 |  |
+|  | Needle valves, 3/8 in. brass (laser, head and dump branch trim) (cooling loop W23) | 3 x 1 each | $20.00 | $60.00 |  | B0342 |  |
+|  | PEX tubing, 3/4 in., 100 ft coil, with fittings (building supply and return from the tap to the skid) (cooling loop W31) | 1 x 1 each | $150 | $150 |  | B0339 |  |
+|  | Pt100 RTD probe, 1/4 in. NPT, in the loop's supply after the heat exchanger (cooling loop W10) | 1 x 1 each | $45.00 | $45.00 |  | B0333 |  |
+|  | Spring check valve, 3/4 in., brass (building return) (cooling loop W16) | 1 x 1 each | $20.00 | $20.00 |  | B0343 |  |
+|  | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | 1 x 1 job | $800 | $800 | shop | B0567 |  |
+| (not chosen) | Two-stage rotary-vane vacuum pump with a KF25 hose and an oil-mist filter, for the oven (not chosen) | 1 x 1 each | $800 | $800 |  | B0591 |  |
+
+## MTI: $1,798
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| DZF6020V110 | Vacuum drying oven, 25 L, RT+10 to 200 C, KF25 port, leak valve, 110 V ETL (MTI DZF-6020, DZF6020V110) | 1 x 1 each | $1,798 | $1,798 |  | B0592 | [link](https://mtixtl.com/products/dzf6020ft4) |
 
 ## Digi-Key: $1,742
 
@@ -341,17 +380,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 08496 | Justrite 08496 coiled antistatic grounding wire, 10 ft, hand clamp and 1/4 in. terminal | 2 x 1 each | $57.56 | $115 |  | B0517 | [link](https://www.globalindustrial.com/p/10-coiled-flexible-antistatic-wire-hand-clamp-with-1-4-terminal) |
 | 606987BL | Workbench 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted steel legs (adjustable 30-42 in., set at 36 in.), top and lower rails, foot plates with anchor holes, leveling glides | 1 x 1 each | $769 | $769 |  | B0004 | [link](https://www.globalindustrial.com/p/72-l-x-36-w-production-bench-maple-square-edge-blue-2) |
 | KNL2RBRGL | Flame-resistant lab coat, Bulwark KNL2, Nomex IIIA, royal blue (size per person) | 2 x 1 each | $130 | $260 |  | B0510 | [link](https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l) |
-
-## (not chosen): $1,105
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-|  | Globe valve, 1/2 in., brass (caps the building flow at 8 L/min) (cooling loop W14) | 1 x 1 each | $30.00 | $30.00 |  | B0341 |  |
-|  | Needle valves, 3/8 in. brass (laser, head and dump branch trim) (cooling loop W23) | 3 x 1 each | $20.00 | $60.00 |  | B0342 |  |
-|  | PEX tubing, 3/4 in., 100 ft coil, with fittings (building supply and return from the tap to the skid) (cooling loop W31) | 1 x 1 each | $150 | $150 |  | B0339 |  |
-|  | Pt100 RTD probe, 1/4 in. NPT, in the loop's supply after the heat exchanger (cooling loop W10) | 1 x 1 each | $45.00 | $45.00 |  | B0333 |  |
-|  | Spring check valve, 3/4 in., brass (building return) (cooling loop W16) | 1 x 1 each | $20.00 | $20.00 |  | B0343 |  |
-|  | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | 1 x 1 job | $800 | $800 | shop | B0567 |  |
 
 ## MSC Industrial Supply: $1,084
 
@@ -434,11 +462,24 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 09670250344 | HARTING 09670250344 D-sub metal hood, 25 positions, with jackscrews | 3 x 1 each | $12.00 | $36.00 |  | B0051 |  |
 | HS201DR | Crydom HS201DR DIN-rail heat sink for one panel-mount SSR, 2.0 C/W | 2 x 1 each | $30.00 | $60.00 |  | B0388 |  |
 
+## Additive Plus (Carpenter Additive): $930
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| PowderRange AlSi10Mg 20-63 µm, 10 kg | Build powder: AlSi10Mg, 20-63 µm, VIM and nitrogen gas atomized (Carpenter Additive PowderRange AlSi10Mg), 10 kg as 2 x 5 kg sealed containers, lot certificate on request | 1 x 1 each | $830 | $830 |  | B0590 | [link](https://additiveplus.com/product/aluminum-alloy-powder-alsi10mg-lpbf-compatible-10-kg-22-lbs/) |
+| hazmat ground freight | Hazmat ground freight for P2's 10 kg of aluminum powder from Gardena, CA (UN 1309 or UN 1396, as the SDS says) | 1 x 1 each | $100 | $100 |  | B0594 |  |
+
 ## Edmund Optics: $905
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | 29-606 | Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10, Edmund #29-606 | 1 x 1 each | $905 | $905 |  | B0095 | [link](https://www.edmundoptics.co.uk/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/) |
+
+## Zoro, Transcat or Fisher (Ohaus): $890
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| STX223 (30253006) | Balance, 220 g x 0.001 g, AC adapter or 4 AA cells (Ohaus Scout STX223, 30253006) | 1 x 1 each | $890 | $890 |  | B0593 | [link](https://transcat.com/ohaus-scale-scout-stx-touch-screen-balance-220g) |
 
 ## eBay (China): $809
 
@@ -505,6 +546,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | SS-810-6-6 | Reducing union, 1/2 in. x 3/8 in. tube OD, 316 stainless (Swagelok SS-810-6-6) | 3 x 1 each | $55.00 | $165 |  | B0280 | [link](https://products.swagelok.com/en/c/straights/p/SS-810-6-6) |
 | SS-810-C | Cap, 1/2 in. tube OD, 316 stainless (Swagelok SS-810-C), on bulkhead 2's inner end with the Ø40 and Ø25 beds | 1 x 1 each | $25.00 | $25.00 |  | B0281 | [link](https://products.swagelok.com/en/c/straights/p/SS-810-C) |
 
+## Instrumart: $572
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| 3SEN | Spare trace O2 sensor cell for the Alpha Omega Series 3000 (3SEN) | 1 x 1 each | $572 | $572 |  | B0580 | [link](https://www.instrumart.com/products/45861/aoi-3sen-replacement-sensor) |
+
 ## JMAC Supply (Macurco): $554
 
 | part number | item | packs | per pack | total | route | BOM row | page |
@@ -543,6 +590,14 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 9103310 | Two-cylinder header, left-hand (outlet at the left end), 1/2 in. brass, with its two cylinder valves (Harris 9103310) | 1 x 1 each | $200 | $200 |  | B0252 |  |
 | 9103361 | Pigtail, 24 in., stainless-braided PTFE, CGA 580 nut with check valve at the cylinder (Harris 9103361) | 2 x 1 each | $70.00 | $140 |  | B0248 |  |
 
+## Digilent: $454
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| 6069-410-000 | MCC 118 analog input DAQ HAT for Raspberry Pi (8 single-ended inputs, +/-10 V, 12-bit) for the cylinder transducers (io-list G-14, G-15), stacked on the Pi I/O node with its own address, with two 250 ohm shunts | 1 x 1 each | $102 | $102 |  | B0582 | [link](https://digilent.com/shop/mcc-118-128-voltage-measurement-daq-hat-for-raspberry-pi/) |
+| 6069-410-001 | MCC 128 analog input DAQ HAT for Raspberry Pi (8 ch, with its standoffs and stacking header) | 1 x 1 each | $199 | $199 |  | B0367 | [link](https://digilent.com/shop/mcc-118-128-voltage-measurement-daq-hat-for-raspberry-pi/) |
+| 6069-410-002 | MCC 134 thermocouple DAQ HAT for Raspberry Pi (4 ch, with its standoffs and stacking header) | 1 x 1 each | $153 | $153 |  | B0368 | [link](https://digilent.com/shop/mcc-134-thermocouple-measurement-daq-hat-for-raspberry-pi/) |
+
 ## Zoro: $430
 
 | part number | item | packs | per pack | total | route | BOM row | page |
@@ -561,6 +616,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | HDR-60-5 | Mean Well HDR-60-5 DIN-rail supply, 5 V 6.5 A (the Pi node) | 1 x 1 each | $26.78 | $26.78 |  | B0392 | [link](https://www.trcelectronics.com/products/mean-well-hdr-60-5) |
 | HRP-600-24 | Mean Well HRP-600-24 enclosed supply, 24 V 27 A, PFC, fan cooled (FT-1 and FT-1V heaters) | 1 x 1 each | $153 | $153 |  | B0393 | [link](https://www.trcelectronics.com/products/mean-well-hrp-600-24) |
 | SDR-240-24 | Mean Well SDR-240-24 DIN-rail supply, 24 V 10 A, PFC (24 V control) | 1 x 1 each | $104 | $104 |  | B0395 | [link](https://www.trcelectronics.com/products/mean-well-sdr-240-24) |
+
+## Darley (GASCO): $410
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| 70-SS-0.5 | Calibration-gas regulator, stainless, fixed 0.5 L/min, C-10 (GASCO 70-SS-0.5) | 1 x 1 each | $410 | $410 |  | B0587 | [link](https://shop.darley.com/product/gasco-70-series-stainless-steel-calibration-gas-regulator-fixed-05-lpm-c10-70ss05/01t2E00000QZeXEQA1) |
 
 ## eBay (Sacramento CA): $400
 
@@ -623,18 +684,23 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Dwyer VFB (0.6-5 gpm) | Rotameter, 0.6-5 gpm, 1/4 in. NPT(F) with stainless valve (building flow) (cooling loop W15) | 3 x 1 each | $95.15 | $285 |  | B0347 | [link](https://www.usabluebook.com) |
 | Winters PFQ803LF | Pressure gauges, 2.5 in., 0-100 psi, liquid-filled, 1/4 NPT (pump outlet, laser inlet) (cooling loop W25) | 2 x 1 each | $34.95 | $69.90 |  | B0315 | [link](https://www.usabluebook.com) |
 
-## Digilent: $352
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| 6069-410-001 | MCC 128 analog input DAQ HAT for Raspberry Pi (8 ch, with its standoffs and stacking header) | 1 x 1 each | $199 | $199 |  | B0367 | [link](https://digilent.com/shop/mcc-118-128-voltage-measurement-daq-hat-for-raspberry-pi/) |
-| 6069-410-002 | MCC 134 thermocouple DAQ HAT for Raspberry Pi (4 ch, with its standoffs and stacking header) | 1 x 1 each | $153 | $153 |  | B0368 | [link](https://digilent.com/shop/mcc-134-thermocouple-measurement-daq-hat-for-raspberry-pi/) |
-
 ## LulzBot: $300
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | KT-CP0013 | Cartridge heater, 24 V 50 W, Ø6 x 20 mm, 215 mm leads (3D-printer heater cartridge) | 15 x 1 each | $20.00 | $300 |  | B0149 | [link](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) |
+
+## Kele (Dwyer): $255
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| MSX-W12-IN-LCD | HEPA pressure-drop transmitter, 0-5 in. w.c. (ranges 1, 2, 3, 5), 4-20 mA two-wire, LCD (Dwyer MSX-W12-IN-LCD; io-list G-17) | 1 x 1 each | $255 | $255 |  | B0585 | [link](https://www.kele.com/product/pressure/dry-differential-pressure-transmitter-multi-range/dwyer/msx-w12-in-lcd) |
+
+## Kele or DwyerOmega (Dwyer): $255
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| MSX-W24-IN-LCD | Box pressure transmitter, bidirectional +/-15 in. w.c., 4-20 mA two-wire, LCD, wall mount (Dwyer MSX-W24-IN-LCD; io-list G-16) | 1 x 1 each | $255 | $255 |  | B0586 | [link](https://assets.omega.com/spec/DS-MSX.pdf) |
 
 ## (various): $250
 
@@ -666,6 +732,14 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | Belimo CQB24-SR-R | Actuator for W7, 24 V, 0-10 V modulating (cooling loop W8) | 1 x 1 each | $206 | $206 |  | B0326 | [link](https://voomisupply.com/products/belimo-cqb24-sr-r) |
+
+## Gilson: $187
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| V8SF #230 | Test sieve, 8 in., all stainless, full height, No. 230 (63 µm), ASTM E11 (Gilson V8SF #230) | 1 x 1 each | $110 | $110 |  | B0595 | [link](https://www.globalgilson.com/8-inch-sieve-all-stainless-full-height-number-230) |
+| V8SFXCV | Sieve cover, 8 in., all stainless (Gilson V8SFXCV) | 1 x 1 each | $26.80 | $26.80 |  | B0596 | [link](https://www.globalgilson.com/8-inch-sieve-all-stainless-full-height-number-230) |
+| V8SFXPN | Sieve pan, 8 in., all stainless, full height (Gilson V8SFXPN) | 1 x 1 each | $50.10 | $50.10 |  | B0597 | [link](https://www.globalgilson.com/8-inch-sieve-all-stainless-full-height-number-230) |
 
 ## Global Test Supply (Dwyer): $181
 
@@ -771,6 +845,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | Peabody Engineering 01-30353 | Reservoir, 5 gal closed-top HDPE, with two 1/2 in. bulkhead fittings (cooling loop W18) | 1 x 1 each | $143 | $143 |  | B0324 | [link](https://spill911.com/products/peabody-engineering-01-30353) |
 
+## Zoro (GASCO): $121
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| 105ES-159-500 | Certified span gas: 500 ppm O2 in N2, 105 L disposable cylinder, C-10, +/-2 % (GASCO 105ES-159-500) | 1 x 1 each | $121 | $121 |  | B0581 |  |
+
 ## Fisher Scientific: $120
 
 | part number | item | packs | per pack | total | route | BOM row | page |
@@ -834,6 +914,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | P1000 | Unistrut P1000 strut channel, 1-5/8 x 1-5/8 in., 12 ga, pre-galvanized, 10 ft (a 300 mm piece used) | 1 x 1 each | $82.00 | $82.00 |  | B0053 | [link](https://unistrutohio.com/products/p1000) |
 | P1010 | Unistrut P1010 channel nut with spring, 1/2-13, electro-galvanized | 4 x 1 each | $3.00 | $12.00 |  | B0074 | [link](https://unistrutohio.com/products/p1010) |
+
+## a Swagelok distributor: $90.00
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| SS-4-ST | Street tee, 1/4 NPT, 316 stainless (Swagelok SS-4-ST), between each pigtail and the switchover inlet, the transducer in the branch | 2 x 1 each | $45.00 | $90.00 |  | B0584 |  |
 
 ## plumbing supplier (not read): $90.00
 
@@ -948,6 +1034,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | Watts LF777SI 3/4 in. (0379112) | Y-strainer, 3/4 in., lead-free brass, 20 mesh (cooling loop W12) | 1 x 1 each | $48.95 | $48.95 |  | B0311 | [link](https://kscdirect.com/itemDetail/6687337/3-4-lf777si-wye-strainer) |
+
+## McMaster: $45.00
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| (not chosen) | Pressure tap: brass 1/2 NPT tee with a 1/8 NPT branch and a 1/8 NPT x 1/8 in. barb, one each side of the HEPA housing (part numbers not chosen) | 2 x 1 each | $22.50 | $45.00 |  | B0583 |  |
 
 ## Omega (DwyerOmega): $45.00
 
