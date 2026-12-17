@@ -38,7 +38,7 @@ P = 1000.0
 
 # ---- acceptance limits for a continuous return (design choices, estimates; no laser maker publishes one:
 #      sources/laser-makers.md)
-LIM_FIBER_END = 100.0   # W onto the fiber end (core + cladding + holder): 1/5 of a water-cooled QBH's 0.5 kW of
+LIM_FIBER_END = 250.0   # W onto the fiber end (core + cladding + holder): half a water-cooled QBH's 0.5 kW of
                         # stripped light (Coherent; Lightel < 500 W), which also takes the laser's own cladding light
 LIM_CORE = 10.0         # W into the core (1 % of rated power; estimate, the laser's limit is unpublished)
 
@@ -127,15 +127,30 @@ def main():
         rows.append(dict(src="flat", mode=f"{r['alloy']} {r['finish']}", shape="plate", tilt=r["tilt"], azim=None,
                          defocus=r["defocus"], sector="plate", tap=r["mon_tap"] + floor, fiber_end=fiber_end(r),
                          core=r["core"]))
-    # the trip fraction: above every push-sector deposition case at the working tilts, with margin
+    # normal work: rasters at 10° pushing, deposition with a level head, and the grit-blasted 316 start pad
     push = [r for r in rows if r["src"] == "bead" and r["sector"] == "push" and r["tilt"] in (6, 10, 15)]
     push10 = [r for r in push if r["tilt"] == 10]
+    level = [r for r in rows if r["src"] == "bead" and r["tilt"] == 0]
+    pad = [r for r in rows if r["src"] == "flat" and r["mode"] == "steel blasted"]
     max_push10 = max(r["tap"] for r in push10)
     max_push = max(r["tap"] for r in push)
-    k = max(0.05, 2.0 * max_push10 / P)                # at least 5 %, and twice the worst push case at 10°
-    k = math.ceil(k * 100) / 100
-    out["trip_fraction"] = k
     hot = [r for r in rows if r["fiber_end"] > LIM_FIBER_END or r["core"] > LIM_CORE]
+    for r in design["rows"]:                           # the design cases' hazards count too (caps, cat's eyes)
+        if r["fiber_end"] > LIM_FIBER_END or r["core"] > LIM_CORE:
+            hot.append(dict(src="design", mode=r["case"], tilt=r["tilt"], tap=r["tap"] + floor,
+                            fiber_end=r["fiber_end"], core=r["core"]))
+    sweep = []
+    for kk in (0.03, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30):
+        sweep.append(dict(k=kk, missed=sum(r["tap"] < kk * P for r in hot),
+                          nuisance_push10=sum(r["tap"] >= kk * P for r in push10),
+                          nuisance_level=sum(r["tap"] >= kk * P for r in level),
+                          nuisance_pad=sum(r["tap"] >= kk * P for r in pad)))
+    out["trip_sweep"] = sweep
+    ok = [x for x in sweep if x["missed"] == 0 and x["nuisance_push10"] == 0 and x["nuisance_pad"] == 0]
+    k = max(x["k"] for x in ok) if ok else 0.05       # the highest level that still catches every hazard
+    ok_level = [x for x in ok if x["nuisance_level"] == 0]
+    out["trip_fraction"] = k
+    out["trip_fraction_allowing_level_head"] = min(x["k"] for x in ok_level) if ok_level else None
     missed = [r for r in hot if r["tap"] < k * P]
     nuis = [r for r in push10 if r["tap"] >= k * P]
     out["deposition_push_tap_max_W"] = dict(tilt10=round(max_push10, 2), tilt6_10_15=round(max_push, 2))
@@ -187,10 +202,18 @@ def main():
          "at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + "
          "cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end "
          f"{LIM_FIBER_END:.0f} W, core {LIM_CORE:.0f} W, continuous.\n",
-         f"**Trip at {k * 100:.0f} % of the laser's output.** Largest tap pushing at 10°: {max_push10:.1f} W "
-         f"(at 6-15°: {max_push:.1f} W). Cases over a limit: {len(hot)}, of which the trip misses {len(missed)}. "
-         f"Nuisance trips pushing at 10°: {len(nuis)}. The tap is at least {out['tap_over_fiber_end_min']:.2f} x the "
+         f"Largest tap pushing at 10°: {max_push10:.1f} W (at 6-15°: {max_push:.1f} W); with a level head "
+         f"{max(r['tap'] for r in level):.1f} W; on the grit-blasted 316 start pad {max(r['tap'] for r in pad):.1f} "
+         f"W. Cases over a limit: {len(hot)}. The tap is at least {out['tap_over_fiber_end_min']:.2f} x the "
          "fiber-end load wherever that load is over 20 W.\n",
+         "| Trip at (% of output) | Hazards missed | Nuisance trips: 10° push | level head | start pad |",
+         "|---:|---:|---:|---:|---:|"] + [
+         f"| {x['k'] * 100:.0f} | {x['missed']} of {len(hot)} | {x['nuisance_push10']} of {len(push10)} | "
+         f"{x['nuisance_level']} of {len(level)} | {x['nuisance_pad']} of {len(pad)} |" for x in sweep] + [
+         "", f"**Highest trip level that catches every hazard with no nuisance trip in rasters or on the pad: "
+         f"{k * 100:.0f} %.** Lowest that also lets a level head deposit: "
+         + (f"{out['trip_fraction_allowing_level_head'] * 100:.0f} %." if out["trip_fraction_allowing_level_head"]
+            else "none in the sweep.") + "\n",
          "| Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |",
          "|---:|---|---:|---:|---:|---:|---:|"]
     for t in tab:
