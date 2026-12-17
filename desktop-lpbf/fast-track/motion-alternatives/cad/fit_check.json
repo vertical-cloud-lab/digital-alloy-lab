@@ -1,0 +1,1237 @@
+{
+ "state": "FT-1, bed d40, piston thorlabs",
+ "poses": {
+  "bottom": {
+   "pz": -15.0,
+   "stage_pos_mm": 0.0,
+   "stage_travel_mm": 50.0,
+   "n_drive_parts": 12,
+   "clashes": [],
+   "designed_contacts": [
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 21.9,
+     "why": "wires leave the plug"
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 234.1,
+     "why": "wires in the terminal block"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.6,
+     "why": "leads down the rod's bore"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 98.6,
+     "why": "cable on the sensor"
+    }
+   ],
+   "nearest": [
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 0.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "min_dist_mm": 0.94,
+     "relative_motion": false
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 1.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "min_dist_mm": 1.65,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+     "min_dist_mm": 1.84,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 2.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 2.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 2.45,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "min_dist_mm": 3.11,
+     "relative_motion": false
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 3.65,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 tower plate and bracket plate (MK-15)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 4.65,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "min_dist_mm": 4.72,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+     "min_dist_mm": 5.5,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead pigtail, 4 heater + 2 TC wires",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 6.43,
+     "relative_motion": true
+    }
+   ],
+   "moving_vs_fixed": [
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 0.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 2.45,
+     "relative_motion": true
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 3.65,
+     "relative_motion": true
+    },
+    {
+     "a": "Lead pigtail, 4 heater + 2 TC wires",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 6.43,
+     "relative_motion": true
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "min_dist_mm": 7.08,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 carriage",
+     "b": "MTS50 tower plate and bracket plate (MK-15)",
+     "min_dist_mm": 10.6,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 16.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "min_dist_mm": 17.29,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 L-arm to the rod-end block (MK-15)",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 18.12,
+     "relative_motion": true
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 20.3,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 L-arm to the rod-end block (MK-15)",
+     "b": "MTS50 tower plate and bracket plate (MK-15)",
+     "min_dist_mm": 22.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "min_dist_mm": 22.43,
+     "relative_motion": true
+    }
+   ],
+   "named_targets": {
+    "box floor": {
+     "min_dist_mm": 2.0,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    },
+    "gland plate MK-07": {
+     "min_dist_mm": 13.5,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Rod gland plate, 2 O-rings (MK-07)"
+     ],
+     "relative_motion": false
+    },
+    "gland screws": {
+     "min_dist_mm": 7.08,
+     "between": [
+      "Piston rod (MK-06)",
+      "Gland screws M5 x 25 with bonded seals (4)"
+     ],
+     "relative_motion": true
+    },
+    "base rails (bench)": "nothing within 25 mm",
+    "AE cable": {
+     "min_dist_mm": 22.43,
+     "between": [
+      "Lead terminal block, 6-way pluggable, on the rod-end block",
+      "AE cable to the decoupler, RG58C/U (MON5)"
+     ],
+     "relative_motion": true
+    },
+    "heater and TC harness": {
+     "min_dist_mm": 0.0,
+     "between": [
+      "Lead terminal block, 6-way pluggable, on the rod-end block",
+      "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve"
+     ],
+     "relative_motion": true
+    },
+    "AE sensor and hold-down": {
+     "min_dist_mm": 1.0,
+     "between": [
+      "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+      "MTS50 L-arm to the rod-end block (MK-15)"
+     ],
+     "relative_motion": false
+    },
+    "stage body": {
+     "min_dist_mm": 2.0,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    },
+    "tower and bracket plate": {
+     "min_dist_mm": 4.65,
+     "between": [
+      "MTS50 tower plate and bracket plate (MK-15)",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    }
+   },
+   "block_top_below_gland_mm": 23.0,
+   "arm_bottom_above_bracket_plate_mm": 83.0,
+   "stage_bottom_above_bracket_plate_mm": 2.55,
+   "stage_top_below_box_mm": 2.0,
+   "moments": {
+    "carriage_center_z": -129.56,
+    "carriage_face_y": 32.0,
+    "guide_plane_y": 42.45,
+    "screw_axis_y": 41.97,
+    "base_back_y": 54.0,
+    "axial_load_moments_Nm": {
+     "one O-ring at 10 %, FT-1, running": 0.66,
+     "one O-ring at 10 %, FT-1, breakout": 0.87,
+     "one O-ring at 10 %, FT-1V, breakout": 1.05,
+     "one O-ring, this run's breakout estimate": 1.05,
+     "two O-rings at 15 %, FT-1, running": 1.44,
+     "two O-rings at 15 %, FT-1, breakout": 2.14
+    },
+    "axial_load_pitch_Nm_per_N": 0.042,
+    "side_push_yaw_Nm_per_N": 0.1296,
+    "side_push_roll_Nm_per_N": 0.0425,
+    "recoater_cap_N_for_0p7Nm": 5.4
+   }
+  },
+  "build start": {
+   "pz": 0.5,
+   "stage_pos_mm": 15.5,
+   "stage_travel_mm": 50.0,
+   "n_drive_parts": 12,
+   "clashes": [],
+   "designed_contacts": [
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 21.9,
+     "why": "wires leave the plug"
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 234.1,
+     "why": "wires in the terminal block"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.6,
+     "why": "leads down the rod's bore"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 98.6,
+     "why": "cable on the sensor"
+    }
+   ],
+   "nearest": [
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 0.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "min_dist_mm": 0.94,
+     "relative_motion": false
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 1.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "min_dist_mm": 1.65,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+     "min_dist_mm": 1.84,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 2.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 2.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "min_dist_mm": 3.11,
+     "relative_motion": false
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 3.65,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 tower plate and bracket plate (MK-15)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 4.65,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "min_dist_mm": 4.72,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+     "min_dist_mm": 5.5,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead pigtail, 4 heater + 2 TC wires",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 6.43,
+     "relative_motion": true
+    },
+    {
+     "a": "Lead pigtail, 4 heater + 2 TC wires",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 6.83,
+     "relative_motion": false
+    }
+   ],
+   "moving_vs_fixed": [
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 0.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 3.65,
+     "relative_motion": true
+    },
+    {
+     "a": "Lead pigtail, 4 heater + 2 TC wires",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 6.43,
+     "relative_motion": true
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "min_dist_mm": 7.08,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 7.5,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "min_dist_mm": 7.5,
+     "relative_motion": true
+    },
+    {
+     "a": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 8.25,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+     "min_dist_mm": 9.8,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 carriage",
+     "b": "MTS50 tower plate and bracket plate (MK-15)",
+     "min_dist_mm": 10.6,
+     "relative_motion": true
+    },
+    {
+     "a": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 11.5,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 14.14,
+     "relative_motion": true
+    },
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 14.54,
+     "relative_motion": true
+    }
+   ],
+   "named_targets": {
+    "box floor": {
+     "min_dist_mm": 2.0,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    },
+    "gland plate MK-07": {
+     "min_dist_mm": 7.5,
+     "between": [
+      "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+      "Rod gland plate, 2 O-rings (MK-07)"
+     ],
+     "relative_motion": true
+    },
+    "gland screws": {
+     "min_dist_mm": 7.08,
+     "between": [
+      "Piston rod (MK-06)",
+      "Gland screws M5 x 25 with bonded seals (4)"
+     ],
+     "relative_motion": true
+    },
+    "base rails (bench)": "nothing within 25 mm",
+    "AE cable": {
+     "min_dist_mm": 22.43,
+     "between": [
+      "Lead terminal block, 6-way pluggable, on the rod-end block",
+      "AE cable to the decoupler, RG58C/U (MON5)"
+     ],
+     "relative_motion": true
+    },
+    "heater and TC harness": {
+     "min_dist_mm": 0.0,
+     "between": [
+      "Lead terminal block, 6-way pluggable, on the rod-end block",
+      "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve"
+     ],
+     "relative_motion": true
+    },
+    "AE sensor and hold-down": {
+     "min_dist_mm": 1.0,
+     "between": [
+      "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+      "MTS50 L-arm to the rod-end block (MK-15)"
+     ],
+     "relative_motion": false
+    },
+    "stage body": {
+     "min_dist_mm": 2.0,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    },
+    "tower and bracket plate": {
+     "min_dist_mm": 4.65,
+     "between": [
+      "MTS50 tower plate and bracket plate (MK-15)",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    }
+   },
+   "block_top_below_gland_mm": 7.5,
+   "arm_bottom_above_bracket_plate_mm": 98.5,
+   "stage_bottom_above_bracket_plate_mm": 2.55,
+   "stage_top_below_box_mm": 2.0,
+   "moments": {
+    "carriage_center_z": -114.06,
+    "carriage_face_y": 32.0,
+    "guide_plane_y": 42.45,
+    "screw_axis_y": 41.97,
+    "base_back_y": 54.0,
+    "axial_load_moments_Nm": {
+     "one O-ring at 10 %, FT-1, running": 0.66,
+     "one O-ring at 10 %, FT-1, breakout": 0.87,
+     "one O-ring at 10 %, FT-1V, breakout": 1.05,
+     "one O-ring, this run's breakout estimate": 1.05,
+     "two O-rings at 15 %, FT-1, running": 1.44,
+     "two O-rings at 15 %, FT-1, breakout": 2.14
+    },
+    "axial_load_pitch_Nm_per_N": 0.042,
+    "side_push_yaw_Nm_per_N": 0.1141,
+    "side_push_roll_Nm_per_N": 0.0425,
+    "recoater_cap_N_for_0p7Nm": 6.14
+   }
+  },
+  "top": {
+   "pz": 5.0,
+   "stage_pos_mm": 20.0,
+   "stage_travel_mm": 50.0,
+   "n_drive_parts": 12,
+   "clashes": [],
+   "designed_contacts": [
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 21.9,
+     "why": "wires leave the plug"
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 234.1,
+     "why": "wires in the terminal block"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "volume_mm3": 0.6,
+     "why": "leads down the rod's bore"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 98.6,
+     "why": "cable on the sensor"
+    }
+   ],
+   "nearest": [
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 0.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "min_dist_mm": 0.94,
+     "relative_motion": false
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 1.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "min_dist_mm": 1.65,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+     "min_dist_mm": 1.84,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "MTS50 L-arm to the rod-end block (MK-15)",
+     "min_dist_mm": 2.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Thorlabs MTS50/M-Z8 piston stage, on end",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 2.0,
+     "relative_motion": false
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 3.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "min_dist_mm": 3.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "min_dist_mm": 3.11,
+     "relative_motion": false
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 3.65,
+     "relative_motion": true
+    },
+    {
+     "a": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 4.03,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 tower plate and bracket plate (MK-15)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 4.65,
+     "relative_motion": false
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "min_dist_mm": 4.72,
+     "relative_motion": false
+    }
+   ],
+   "moving_vs_fixed": [
+    {
+     "a": "Lead terminal block, 6-way pluggable, on the rod-end block",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 0.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 3.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "min_dist_mm": 3.0,
+     "relative_motion": true
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "min_dist_mm": 3.65,
+     "relative_motion": true
+    },
+    {
+     "a": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 4.03,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "b": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+     "min_dist_mm": 5.3,
+     "relative_motion": true
+    },
+    {
+     "a": "Lead pigtail, 4 heater + 2 TC wires",
+     "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+     "min_dist_mm": 6.43,
+     "relative_motion": true
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "min_dist_mm": 7.08,
+     "relative_motion": true
+    },
+    {
+     "a": "Rod clamp screw M4",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 9.71,
+     "relative_motion": true
+    },
+    {
+     "a": "Potted lead plug, vacuum epoxy (MK-06)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 10.05,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 carriage",
+     "b": "MTS50 tower plate and bracket plate (MK-15)",
+     "min_dist_mm": 10.6,
+     "relative_motion": true
+    },
+    {
+     "a": "MTS50 L-arm to the rod-end block (MK-15)",
+     "b": "Rod gland plate, 2 O-rings (MK-07)",
+     "min_dist_mm": 11.45,
+     "relative_motion": true
+    }
+   ],
+   "named_targets": {
+    "box floor": {
+     "min_dist_mm": 2.0,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    },
+    "gland plate MK-07": {
+     "min_dist_mm": 3.0,
+     "between": [
+      "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+      "Rod gland plate, 2 O-rings (MK-07)"
+     ],
+     "relative_motion": true
+    },
+    "gland screws": {
+     "min_dist_mm": 3.0,
+     "between": [
+      "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+      "Gland screws M5 x 25 with bonded seals (4)"
+     ],
+     "relative_motion": true
+    },
+    "base rails (bench)": "nothing within 25 mm",
+    "AE cable": {
+     "min_dist_mm": 22.43,
+     "between": [
+      "Lead terminal block, 6-way pluggable, on the rod-end block",
+      "AE cable to the decoupler, RG58C/U (MON5)"
+     ],
+     "relative_motion": true
+    },
+    "heater and TC harness": {
+     "min_dist_mm": 0.0,
+     "between": [
+      "Lead terminal block, 6-way pluggable, on the rod-end block",
+      "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve"
+     ],
+     "relative_motion": true
+    },
+    "AE sensor and hold-down": {
+     "min_dist_mm": 1.0,
+     "between": [
+      "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+      "MTS50 L-arm to the rod-end block (MK-15)"
+     ],
+     "relative_motion": false
+    },
+    "stage body": {
+     "min_dist_mm": 2.0,
+     "between": [
+      "Thorlabs MTS50/M-Z8 piston stage, on end",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    },
+    "tower and bracket plate": {
+     "min_dist_mm": 4.65,
+     "between": [
+      "MTS50 tower plate and bracket plate (MK-15)",
+      "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+     ],
+     "relative_motion": false
+    }
+   },
+   "block_top_below_gland_mm": 3.0,
+   "arm_bottom_above_bracket_plate_mm": 103.0,
+   "stage_bottom_above_bracket_plate_mm": 2.55,
+   "stage_top_below_box_mm": 2.0,
+   "moments": {
+    "carriage_center_z": -109.56,
+    "carriage_face_y": 32.0,
+    "guide_plane_y": 42.45,
+    "screw_axis_y": 41.97,
+    "base_back_y": 54.0,
+    "axial_load_moments_Nm": {
+     "one O-ring at 10 %, FT-1, running": 0.66,
+     "one O-ring at 10 %, FT-1, breakout": 0.87,
+     "one O-ring at 10 %, FT-1V, breakout": 1.05,
+     "one O-ring, this run's breakout estimate": 1.05,
+     "two O-rings at 15 %, FT-1, running": 1.44,
+     "two O-rings at 15 %, FT-1, breakout": 2.14
+    },
+    "axial_load_pitch_Nm_per_N": 0.042,
+    "side_push_yaw_Nm_per_N": 0.1096,
+    "side_push_roll_Nm_per_N": 0.0425,
+    "recoater_cap_N_for_0p7Nm": 6.39
+   }
+  }
+ },
+ "travel": {
+  "stroke_used_mm": [
+   0.0,
+   20.0
+  ],
+  "ftctl_build_range_mm": [
+   0.3,
+   15.5
+  ],
+  "block_meets_gland_at_stage_pos_mm": 23.0,
+  "unused_travel_above_mm": 30.0
+ },
+ "tower_compliance": [
+  {
+   "thrust_at": "motor end",
+   "t_mm": 10.0,
+   "width_mm": 60.0,
+   "load_height_mm": 71.5,
+   "offset_mm": 59.0,
+   "um_per_N": 0.721,
+   "N_per_um": 1.39
+  },
+  {
+   "thrust_at": "motor end",
+   "t_mm": 15.0,
+   "width_mm": 60.0,
+   "load_height_mm": 71.5,
+   "offset_mm": 61.5,
+   "um_per_N": 0.232,
+   "N_per_um": 4.31
+  },
+  {
+   "thrust_at": "motor end",
+   "t_mm": 20.0,
+   "width_mm": 60.0,
+   "load_height_mm": 71.5,
+   "offset_mm": 64.0,
+   "um_per_N": 0.106,
+   "N_per_um": 9.42
+  },
+  {
+   "thrust_at": "front end",
+   "t_mm": 10.0,
+   "width_mm": 60.0,
+   "load_height_mm": 161.5,
+   "offset_mm": 59.0,
+   "um_per_N": 1.629,
+   "N_per_um": 0.61
+  },
+  {
+   "thrust_at": "front end",
+   "t_mm": 15.0,
+   "width_mm": 60.0,
+   "load_height_mm": 161.5,
+   "offset_mm": 61.5,
+   "um_per_N": 0.525,
+   "N_per_um": 1.91
+  },
+  {
+   "thrust_at": "front end",
+   "t_mm": 20.0,
+   "width_mm": 60.0,
+   "load_height_mm": 161.5,
+   "offset_mm": 64.0,
+   "um_per_N": 0.24,
+   "N_per_um": 4.17
+  }
+ ],
+ "bridge_pieces": {
+  "l-arm": {
+   "overall_mm": [
+    64.0,
+    52.0,
+    41.6
+   ],
+   "vertical_plate_t_mm": 8.0,
+   "horizontal_plate_t_mm": 10.0,
+   "holes": "4 x M6 tapped through the horizontal plate at (+-25, +-12.5) under the rod-end block (\u00d85.0 tap drill); the vertical plate drilled 3 x \u00d84.5 on the carriage's center line (its center and 12.5 mm either side along the travel), 90 deg countersunk from the rod side for M4 flat heads: the STEP's holes there are \u00d83.3 (center) and \u00d83.0, so confirm the threads"
+  },
+  "tower plate": {
+   "overall_mm": [
+    60.0,
+    20.0,
+    163.3
+   ],
+   "holes": "8 x \u00d83.4 through with \u00d86.5 x 3.3 counterbores from the back, at the MTS50 base's \u00d82.5 holes (M3 taps to confirm); 2 x M6 x 15 tapped in the bottom edge at x +-18"
+  },
+  "bracket plate (second copy)": {
+   "overall_mm": [
+    180.0,
+    296.7,
+    10.0
+   ],
+   "slot_mm": [
+    48.0,
+    25.0
+   ],
+   "rails_y": [
+    -88.35,
+    178.35
+   ],
+   "holes": "4 x \u00d86.6 at (+-70, the base rails' y) for M6 T-nuts, as MK-15a; 2 x \u00d86.6 with \u00d811 x 6.5 counterbores from below for the tower"
+  }
+ },
+ "drawn_fit": [
+  {
+   "pose": "bottom",
+   "piece": "L-arm (drawn)",
+   "nearest": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+   "min_dist_mm": 1.0
+  },
+  {
+   "pose": "bottom",
+   "piece": "tower plate (drawn, 20 mm)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "min_dist_mm": 4.65
+  },
+  {
+   "pose": "bottom",
+   "piece": "bracket plate (drawn)",
+   "nearest": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "min_dist_mm": 9.17
+  },
+  {
+   "pose": "build start",
+   "piece": "L-arm (drawn)",
+   "nearest": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+   "min_dist_mm": 1.0
+  },
+  {
+   "pose": "build start",
+   "piece": "tower plate (drawn, 20 mm)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "min_dist_mm": 4.65
+  },
+  {
+   "pose": "build start",
+   "piece": "bracket plate (drawn)",
+   "nearest": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "min_dist_mm": 10.33
+  },
+  {
+   "pose": "top",
+   "piece": "L-arm (drawn)",
+   "nearest": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+   "min_dist_mm": 1.0
+  },
+  {
+   "pose": "top",
+   "piece": "tower plate (drawn, 20 mm)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "min_dist_mm": 4.65
+  },
+  {
+   "pose": "top",
+   "piece": "bracket plate (drawn)",
+   "nearest": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "min_dist_mm": 10.66
+  }
+ ],
+ "kdc101": [
+  {
+   "spot": "behind the tower, on the bracket plate",
+   "box_x": [
+    -30.0,
+    30.0
+   ],
+   "box_y": [
+    76.0,
+    138.2
+   ],
+   "box_z": [
+    -232.6,
+    -150.6
+   ],
+   "clashes": [],
+   "nearest": [],
+   "straight_run_mm": 37,
+   "cable_mm": 500
+  },
+  {
+   "spot": "-x of the tower, on the bracket plate",
+   "box_x": [
+    -91.0,
+    -31.0
+   ],
+   "box_y": [
+    30.0,
+    92.2
+   ],
+   "box_z": [
+    -232.6,
+    -150.6
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     6.1,
+     "MTS50 L-arm to the rod-end block (MK-15)"
+    ],
+    [
+     9.5,
+     "MTS50 carriage"
+    ],
+    [
+     9.5,
+     "Thorlabs MTS50/M-Z8 piston stage, on end"
+    ]
+   ],
+   "straight_run_mm": 65,
+   "cable_mm": 500
+  },
+  {
+   "spot": "+x of the tower, on the bracket plate",
+   "box_x": [
+    31.0,
+    91.0
+   ],
+   "box_y": [
+    30.0,
+    92.2
+   ],
+   "box_z": [
+    -232.6,
+    -150.6
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     6.1,
+     "MTS50 L-arm to the rod-end block (MK-15)"
+    ],
+    [
+     9.5,
+     "MTS50 carriage"
+    ],
+    [
+     9.5,
+     "Thorlabs MTS50/M-Z8 piston stage, on end"
+    ]
+   ],
+   "straight_run_mm": 65,
+   "cable_mm": 500
+  }
+ ],
+ "option_b": {
+  "screw_module_mm": 115.0,
+  "inline_motor_stack_mm": 234.0,
+  "under_the_rod": {
+   "available_mm": 93.0,
+   "available_at_top_mm": 113.0,
+   "available_from_bench_mm": 133.0,
+   "available_from_bench_at_top_mm": 153.0,
+   "column_from_bench_occupied_by": [
+    {
+     "part": "MTS50 tower plate and bracket plate (MK-15)",
+     "volume_mm3": 27000
+    }
+   ],
+   "base_rails_at_bench": [
+    {
+     "x": [
+      -318.0,
+      262.0
+     ],
+     "y": [
+      -103.3,
+      -73.3
+     ]
+    },
+    {
+     "x": [
+      -318.0,
+      262.0
+     ],
+     "y": [
+      163.3,
+      193.3
+     ]
+    },
+    {
+     "x": [
+      -318.0,
+      -288.0
+     ],
+     "y": [
+      -73.3,
+      163.3
+     ]
+    },
+    {
+     "x": [
+      232.0,
+      262.0
+     ],
+     "y": [
+      -73.3,
+      163.3
+     ]
+    }
+   ]
+  },
+  "beside_the_rod": {
+   "available_from_bracket_plate_mm": 166.0,
+   "available_from_bench_mm": 206.0
+  },
+  "platform_on_top_of_screw_module_mm": 125.0,
+  "carriage_center_z_at_bottom": -166.6,
+  "carriage_center_vs_mts50_mm": -37.0,
+  "box_model_beside_the_rod": [
+   {
+    "piece": "screw module",
+    "z": [
+     -216.6,
+     -101.6
+    ],
+    "y": [
+     32.0,
+     77.0
+    ],
+    "x": [
+     -30.0,
+     30.0
+    ],
+    "clashes": [],
+    "nearest": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+    "min_dist_mm": 12.0
+   },
+   {
+    "piece": "belt and pulleys",
+    "z": [
+     -230.6,
+     -218.6
+    ],
+    "y": [
+     37.0,
+     67.0
+    ],
+    "x": [
+     -30.0,
+     80.0
+    ],
+    "clashes": [],
+    "nearest": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+    "min_dist_mm": 105.36
+   },
+   {
+    "piece": "motor + PG5 beside",
+    "z": [
+     -210.6,
+     -136.6
+    ],
+    "y": [
+     33.0,
+     75.3
+    ],
+    "x": [
+     36.0,
+     78.3
+    ],
+    "clashes": [],
+    "nearest": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+    "min_dist_mm": 13.6
+   }
+  ],
+  "box_model_above_bracket_plate_mm": 2.0,
+  "box_model_below_box_mm": 37.0
+ },
+ "bed_checks": {
+  "bottom": {
+   "n_movers": 17,
+   "clashes": [],
+   "plate_bottom_above_deck_mm": 7.7,
+   "rope_inside_bore": true
+  },
+  "top": {
+   "n_movers": 17,
+   "clashes": [],
+   "plate_bottom_above_deck_mm": 27.7,
+   "rope_inside_bore": true
+  }
+ },
+ "runtime_s": 794
+}

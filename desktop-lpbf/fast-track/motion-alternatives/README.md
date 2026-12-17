@@ -1,9 +1,14 @@
 # FT-1's two Zaber stages: what they need and what could replace them (issue 483)
 
-**Updated Thu Dec 17, about 05:00 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
-03:50 UTC. Since then: question 3 (sensors and the loop simulation, [section 3](#3-sensors-and-the-loop-simulation)),
-a second round of live reads (a used X-LSM150A, now option H), and a counter-spring for the Thorlabs bridge. The CAD
-fit checks for A and B come later today.
+**Updated Thu Dec 17, about 05:30 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
+03:50 UTC. Since then:
+
+- question 3: sensors and the loop simulation ([section 3](#3-sensors-and-the-loop-simulation));
+- a second round of live reads, which found a used X-LSM150A (now option H);
+- a counter-spring for the Thorlabs bridge;
+- **the CAD fit checks for A and B** ([`cad/fit_check.md`](cad/fit_check.md)). A fits on the Ø40 bed with no clashes,
+  and its three bridge pieces are drawn with holes. The rod's offset loads the Thorlabs stage with a moment, which
+  sets where the spring hooks on and caps the recoater's crash force at 5 N.
 
 ## The answer
 
@@ -40,8 +45,14 @@ fit checks for A and B come later today.
   - A cheap or bridged piston is far easier to fit, measure and swap later than a cheap recoater.
 - **The bridge's limits:**
   - **44 N:** enough for the Ø40 bed with one O-ring in the gland, not for the T3 bed's stack with two.
-  - **Moment:** Thorlabs doesn't rate the moment on the stage, so ftctl caps the recoater's thrust at a few N. The
-    stroke needs about 1.9 N.
+  - **Moment (from the CAD check):** the rod sits 42 mm from the stage's lead screw, so each newton on the rod puts
+    0.042 N·m on the carriage.
+    - One O-ring gives 0.66 N·m running and 0.87-1.05 N·m at breakout, at or a little past the lean plan's
+      0.7-1.0 N·m. Thorlabs rates no moment for the stage.
+    - So hook the counter-spring on the L-arm close to the stage, not at the rod. The build's down steps then see
+      about 0.16 N·m running.
+    - Cap the recoater's crash force at 5 N: a side push at the powder plane adds up to 0.13 N·m per N. The stroke
+      needs about 1.9 N.
   - **Reversal:** the stage repeats to 15 µm when it reverses, but the piston only steps down while building.
   - **The T3 bed later:** after first coupons, add the X-VSR20A-E01 (on its own, about $3,000) or issue 435's
     BYU-built ball-screw piston (about $300).
@@ -89,11 +100,15 @@ fit checks for A and B come later today.
 
 **Next week:**
 
-- **The bridge's three pieces:** an L-arm, a tower plate and a second bracket plate with the stage's slot, drawn from
-  `ft_model.py`'s shapes and cut about Mon Dec 21. This run's CAD check starts them today.
+- **The bridge's three pieces:** an L-arm, a 20 mm tower plate and a second bracket plate with the stage's slot. They
+  are now drawn with holes, as STEP files with DXF outlines of the plates ([`cad/bridge/`](cad/bridge/)), and clash-free
+  on the Ø40 bed ([`cad/fit_check.md`](cad/fit_check.md)). They get cut about Mon Dec 21. Check the stage's threads on
+  Thorlabs' drawing first.
 - **The junction box JB1, through ME Orders:** it puts 48 V on the recoater cordset's pins, since the X-VSR20A used to
   carry the recoater's power and data.
-- **The counter-spring** (about 8 N lifting the rod-end block, about $10-20), with the bridge pieces.
+- **The counter-spring** (about 8 N, about $10-20), with the bridge pieces. Hook it on the L-arm close to the stage
+  and anchor it on the tower plate's top. Don't hook it on the rod-end block, which would add 0.34 N·m to the
+  stage.
 
 All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). It also has two other sets:
 
@@ -108,7 +123,7 @@ All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). I
 |---|---|---|---|---|
 | 1 | **A.** Zaber recoater + Thorlabs KMTS50E/M piston with an 8 N counter-spring, two card orders | about $5,500 | **about Jan 26-27** | do this |
 | 2 | **H.** Used X-LSM150A from eBay (257294464067) + a new Zaber piston on the card | about $4,500 + import fee | about Jan 27 | the cheaper way to keep both Zabers and the drawn piston, if BYU can pay eBay and the import fee; its recoater has no encoder |
-| 3 | **B.** Zaber recoater + BYU-built ball-screw piston (closed-loop kit, 40 N spring) | about $3,500 | about Jan 27 (Feb 2 if the ball screw comes late) | the cheapest way, if someone builds it over the break |
+| 3 | **B.** Zaber recoater + BYU-built ball-screw piston (closed-loop kit, 40 N spring) | about $3,500 | about Jan 27 (Feb 2 if the ball screw comes late) | the cheapest way, if someone builds it over the break. It fits beside the rod in A's place with its motor folded on a belt, not under the rod ([`cad/fit_check.md`](cad/fit_check.md)) |
 | 4 | **C.** Both Zabers on one requisition (the plan of Dec 16) | about $6,000 | about Feb 4 (Feb 9 high, Feb 16 slow) | the fallback |
 | 5 | **D.** Zaber piston + BYU-built belt recoater in the box | about $3,500 | about Jan 27 | no: the box is drawn around the X-LSM150B |
 | 6 | **E.** Used X-LSM100A from eBay ($675) + Zaber piston | about $4,000 | about Jan 27, Ø40 only | no: no-feedback seller, no returns, and too short for the T3 |
@@ -343,12 +358,27 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
     L-arm carries the rod-end block.
   - It adds a tower plate, and a bracket plate with a 48 mm slot (a second plate, so MK-15a stays as ordered for the
     Zaber).
-  - These are rough shapes so far. They need hole patterns (the stage's M4 and M3 taps) and a clash check on the Ø40
-    bed. The lean plan's checks were on the T3.
+  - **Checked on the Ø40 bed ([`cad/fit_check.md`](cad/fit_check.md), model):**
+    - no clashes at the stroke's bottom, at build start or at its top;
+    - the bed's 17 moving parts clear everything;
+    - the stage's top end is 2.0 mm under the box floor, and the tower 4.65 mm.
+  - **Drawn with holes ([`cad/bridge/`](cad/bridge/)):**
+    - the L-arm, 64 × 52 × 41.5 mm;
+    - the tower plate, 60 × 20 × 163.3 mm, at 20 mm thick so that the seal's ±2 N scatter moves the bed by 0.5 µm at
+      most (estimate);
+    - the second bracket plate, 180 × 296.7 × 10 mm.
+
+    The two plates also have DXF outlines. Thorlabs' STEP gives hole sizes, not threads, so check the carriage's two
+    Ø3.0 holes on Thorlabs' drawing before drilling the L-arm.
   - The gland MK-07 is unchanged, run with one O-ring.
-  - **New:** an 8 N counter-spring lifts the rod-end block, so the stage always pulls on the down steps
-    ([section 3](#3-sensors-and-the-loop-simulation)). A constant-force spring, or an extension spring from the tower
-    plate, keeps the force nearly the same over the 20 mm stroke.
+  - **New:** an 8 N counter-spring, so the stage always pulls on the down steps
+    ([section 3](#3-sensors-and-the-loop-simulation)).
+    - A constant-force spring, or an extension spring from the tower plate's top, keeps the force nearly the same
+      over the 20 mm stroke.
+    - Hook it on the L-arm's vertical plate, close to the stage. The nut sees the same preload, but the carriage sees
+      0.16 N·m on a running down step instead of 0.50 N·m with the spring at the rod (estimate).
+  - **The KDC101 fits behind the tower on the bracket plate**, 37 mm from the stage's motor end, well within its 0.5 m
+    cable (model).
   - The recoater's cordset ends in the junction box JB1 instead of the X-VSR20A's receptacle. That replaces M1e's
     field-wireable M8 male. The lean plan of Dec 12 gave that plug an 8-week lead, but Digi-Key showed 7 in stock on
     Dec 16 (`shop/order-now.md`), so JB1 is for the wiring, not the date. Option H keeps the plug, as drawn.
@@ -357,9 +387,11 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
     Thorlabs' APT serial protocol (pylablib or thorlabs_apt_device).
   - `hw/zaber.py`'s `DEVICES` drops the piston, and `open_chain` stops expecting the X-VSR20A.
   - `config.py`'s piston speed is capped at 2.4 mm/s.
-  - The recoater's run current drops so a crash pushes with about 6 N, still 3× the 1.9 N the stroke needs. That is
-    about 0.74 N·m at the column's 0.123 N·m per N, against the 0.7-1.0 N·m the lean plan estimates for the stage.
-    This run's CAD check takes the lever arm from the L-arm layout.
+  - The recoater's run current drops so a crash pushes with about 5 N, still 2.6× the 1.9 N the stroke needs.
+    - The CAD check's lever arm, from the powder plane to the carriage, gives 0.110-0.130 N·m per N. The carriage's
+      lowest position is the worst.
+    - So 5 N stays under 0.7 N·m, the low end of the lean plan's figure for the stage.
+  - The KDC101's soft limits are 0-20.5 mm. The rod-end block would meet the gland plate at 23.0 mm.
   - The supervisor's 0.05 mm position-error fault stays.
   - The lean plan budgets 8-24 h for the drawings and this code.
 - **Commissioning.**
@@ -370,7 +402,8 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
   - Step 30 µm ten times from above with a 1 µm indicator on the rod-end block. Every step should read 30 ± 3 µm,
     including the indicator's 2 µm repeatability. The simulation expects 0.7 µm RMS and 2.4 µm at worst over a build.
   - Check the box's leak-down with one O-ring.
-  - Set the KDC101's soft limits so the rod can't reach the gland or the stage's ends.
+  - Set the KDC101's soft limits to 0-20.5 mm, so the rod-end block stays 2.5 mm short of the gland plate.
+  - Check the carriage's tilt: with the indicator on the L-arm's far end, reverse the load and read the change.
   - `commission.py`'s `hot_piston_test` loses Zaber's stall flag. It uses the KDC101's position error instead.
 - **First coupons:** about Tue Jan 26 - Wed Jan 27. The extra day is for commissioning a new piston.
   - Zaber in hand Dec 22 - Jan 6; Thorlabs Dec 21 - 28; the bridge pieces Dec 29 - Jan 5.
@@ -398,6 +431,8 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
   - Digi-Key's search, when looking for a shorter version of the recoater's cordset (Cloudflare, 04:36 UTC);
   - eBay's search pages.
 - **Modeled:**
+  - the CAD fit checks: clashes, clearances, travel and lever arms, from `ft_model.py`'s FT-1 with the Ø40 bed and
+    the Thorlabs piston ([`cad/fit_check.md`](cad/fit_check.md));
   - the dates (`dates.py` on `shop/byu_orders.py`);
   - every layer-error number in section 3 (`loop_sim.py`), from published, modeled and estimated inputs that are
     labeled in the script;
@@ -408,7 +443,10 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
   - the counter-spring's 8 N and the BYU-built stage's 40 N;
   - the floating model (within 1 N of zero, the platform sits anywhere in its gap);
   - sensor noise and within-period error where makers don't publish them, and the camera's 1/10 pixel;
-  - the crash-force cap;
+  - the crash-force cap, and the lean plan's 0.7-1.0 N·m for the stage's moment (Thorlabs rates none; the plan
+    doesn't give its source);
+  - the tower plate's stiffness (a beam formula, without the bolted joints);
+  - option B's box models, from typical sellers' drawings of the SFU1204, BK10, BF10, MGN12H and NEMA 17;
   - the bridge pieces' price ($150-250), JB1's ($20-50) and the spring's ($10-20);
   - the bridge's 0-1 extra commissioning day;
   - Zaber's 3-10 business days to Provo with customs;
@@ -429,3 +467,5 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
 | [`loop_sim.py`](loop_sim.py), [`loop_report.py`](loop_report.py) | the loop simulation (about 7 min on 4 cores) and its tables and chart |
 | [`out/loop_sim.md`](out/loop_sim.md), [`out/loop_sim.csv`](out/loop_sim.csv), [`out/loop_sim.png`](out/loop_sim.png) | every simulated case at 30 and 15 µm |
 | [`sensors.md`](sensors.md) | the sensors for question 3, every number labeled published, model or estimate |
+| [`cad/fit_check.md`](cad/fit_check.md), [`cad/fit_check.py`](cad/fit_check.py), [`cad/fit_check.json`](cad/fit_check.json) | the CAD fit checks for A and B on the Ø40 bed: clashes, travel, moments, the tower's stiffness, the KDC101's place, B's stack |
+| [`cad/bridge/`](cad/bridge/) | option A's three bridge pieces as modeled and as drawn with holes (STEP), and the plates' outlines (DXF) |
