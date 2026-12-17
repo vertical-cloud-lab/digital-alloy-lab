@@ -44,8 +44,8 @@ Page images: [1](figures/pages/page-1.png), [2](figures/pages/page-2.png), [3](f
 - **1-inch (25.4 mm) bar is 5.4 mm over the SOP limit, and 3.2 mm wider than the whole scaled gap.** A round slug of
   it doesn't fit however short it is cut.
 - **3/4-inch (19.05 mm) bar fits, with 0.95 mm to spare.** It is what the lab already runs. The Oct 27 NAB charge was
-  four slugs of 3/4-inch rod, about 125 mm long by their mass. They stood above the 10–11 cm crucible and sank into the melt as they
-  melted, which the trainer describes as normal. A check scaled from the drawing before the first run warned that
+  four slugs of 3/4-inch rod, about 125 mm long by their mass. Slugs that long stand above the 10–11 cm crucible
+  and sink into the melt as they melt, which the trainer describes as normal. A check scaled from the drawing before the first run warned that
   the rod adapter, which hangs over the axis, leaves a band of only about 18 mm beside it, too narrow for a 3/4-inch
   slug to go straight down (`atomizer-charge/repowder-reference/README.md` §4.3 on the same branch). The Oct 27 and
   Oct 28 bronze charges were slugs of one 3 ft, 3/4-inch rod ([provenance](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f136/atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md)),
