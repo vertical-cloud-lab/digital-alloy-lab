@@ -299,6 +299,19 @@ def tube_mesh(pts, radius, nseg=14):
     return mesh
 
 
+# ------------------------------------------------------------------------------------------------ motion, bed and heater
+def _mb():
+    """The motion, bed and heater parts (issue 519) live in motion_bed.py; each of its functions takes this module."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import motion_bed
+    return motion_bed
+
+
+def _self():
+    return sys.modules[__name__]
+
+
 # ------------------------------------------------------------------------------------------------ derived positions
 def derived():
     d = {}
@@ -369,106 +382,14 @@ def frame_parts():
 
 
 def motion_parts(x=0.0, y=0.0):
-    hx, hy = V("head_x"), V("head_y")
-    L, Wm, Hm = V("mod_l"), V("mod_w"), V("mod_h")
-    z0 = V("ch_z0")
-    parts = []
-    parts.append(Part("XY base plate", "motion", COL["motion"], 2,
-                      box(hx - 120, hx + 120, hy - 370, hy + 370, z0, z0 + V("xy_base_t")), material="al",
-                      grade="M", src="design P5 (20 mm base plate); outline estimate"))
-    zb = z0 + V("xy_base_t")
-    parts.append(Part("Y ballscrew module (300 mm stroke)", "motion", COL["motion"], 2,
-                      box(hx - Wm / 2, hx + Wm / 2, hy - L / 2, hy + L / 2, zb, zb + Hm - 15), mass=12.0,
-                      grade="D", src="design P5 (710 x 120 x 80, estimate)"))
-    # motors are folded beside the module ends, inside the design's envelope (estimate)
-    yc = box(hx - 90, hx + 90, hy - 80 + y, hy + 80 + y, zb + Hm - 15, zb + Hm)
-    parts.append(Part("Y carriage plate", "motion", COL["motion"], 2, yc, group="y", material="al",
-                      grade="D", src="estimate"))
-    zx = zb + Hm
-    parts.append(Part("X ballscrew module (300 mm stroke)", "motion", COL["motion"], 2,
-                      box(hx - L / 2, hx + L / 2, hy - Wm / 2 + y, hy + Wm / 2 + y, zx, zx + Hm - 15), group="y",
-                      mass=12.0, grade="D", src="design P5 (710 x 120 x 80, estimate)"))
-    T = V("table")
-    tt = box(hx - T / 2 + x, hx + T / 2 + x, hy - T / 2 + y, hy + T / 2 + y, zx + Hm - 15, zx + Hm)
-    tt = tt.cut(cylz(hx - 150 + x, hy - 150 + y, zx, zx + Hm + 1, 56))     # notch for the power-meter head
-    parts.append(Part("X carriage / table top 250 x 250", "motion", COL["motion"], 2, tt,
-                      group="xy", material="al", grade="D", src="design P5 (corner notched for P18)"))
-    # bellows covers on the screws (folded fabric, shown at mid compression)
-    parts.append(Part("Y bellows covers", "motion", "#333a40", 2,
-                      fuse(box(hx - 50, hx + 50, hy - L / 2 + 40, hy - 80 + y - 2, zb + Hm - 15, zb + Hm - 2),
-                           box(hx - 50, hx + 50, hy + 80 + y + 2, hy + L / 2 - 40, zb + Hm - 15, zb + Hm - 2)),
-                      group="flexy", mass=0.3, grade="D", src="design P5 (bellows covers)"))
-    parts.append(Part("X bellows covers", "motion", "#333a40", 2,
-                      fuse(box(hx - L / 2 + 40, hx - T / 2 + x - 2, hy - 50 + y, hy + 50 + y, zx + Hm - 15, zx + Hm - 2),
-                           box(hx + T / 2 + x + 2, hx + L / 2 - 40, hy - 50 + y, hy + 50 + y, zx + Hm - 15, zx + Hm - 2)),
-                      group="flexxy", mass=0.3, grade="D", src="design P5 (bellows covers)"))
-    return parts
+    """XY table: base plate, Y and X ball-screw modules with folded motors, carriages, water-cooled table, energy
+    chains, and the motion controls in the electrical cabinet (motion_bed.py, issue 519)."""
+    return _mb().motion_parts(_self(), x, y)
 
 
 def bed_parts(x=0.0, y=0.0, with_wall=True):
-    hx, hy = V("head_x") + x, V("head_y") + y
-    zt = V("ch_z0") + V("xy_base_t") + 2 * V("mod_h")
-    parts = []
-    ins = box(hx - 125, hx + 125, hy - 125, hy + 125, zt, zt + V("ins_t"))
-    ins = ins.cut(cylz(hx - 150, hy - 150, zt - 1, zt + V("ins_t") + 1, 56))   # notch for the power meter
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            ins = ins.cut(cylz(hx + sx * 90, hy + sy * 90, zt - 1, zt + V("ins_t") + 1, 8.5))
-    parts.append(Part("Calcium-silicate insulation board", "bed", "#e8e2cf", 3, ins, group="xy",
-                      material="calsil", grade="D", src="design P6"))
-    so = [cylz(hx + sx * 90, hy + sy * 90, zt, zt + V("ins_t"), 8) for sx in (-1, 1) for sy in (-1, 1)]
-    parts.append(Part("Ceramic standoffs (4)", "bed", "#f4f1ea", 3, fuse(*so), group="xy", material="ceramic",
-                      grade="D", src="design P6"))
-    zh = zt + V("ins_t")
-    hp = box(hx - 100, hx + 100, hy - 100, hy + 100, zh, zh + V("heater_t"))
-    holes = [cyl((hx - 75, hy + yy, zh + 12.5), (1, 0, 0), 6.6, 150) for yy in (-75, -45, -15, 15, 45, 75)]
-    for h in holes:
-        hp = hp.cut(h)
-    hp = hp.cut(cyl((hx + 101, hy + 60, zh + 6), (-1, 0, 0), 1.6, 61))        # thermocouple hole
-    parts.append(Part("Heater plate 200 x 200 x 25 (steel)", "bed", COL["heat"], 3, hp, group="xy",
-                      material="steel", grade="M", src="design P6"))
-    ch = [cyl((hx - 75, hy + yy, zh + 12.5), (1, 0, 0), 6.35, 150) for yy in (-75, -45, -15, 15, 45, 75)]
-    parts.append(Part("Cartridge heaters 6 x 250 W (12.7 x 150)", "bed", "#7f8c8d", 3, fuse(*ch), group="xy",
-                      mass=6 * 0.15, grade="D", src="design P6"))
-    zs = zh + V("heater_t")
-    parts.append(Part("Substrate 150 x 150 x 12", "bed", "#b87333", 3,
-                      box(hx - 75, hx + 75, hy - 75, hy + 75, zs, zs + V("sub_t")), group="xy", material="steel",
-                      grade="M", src="design P6"))
-    # low toe clamps on the substrate's edges: 6 mm above the substrate top (estimate)
-    cl = []
-    for sx, sy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-        if sx:
-            lo, hi = sorted((hx + sx * 68, hx + sx * 99))
-            hlo, hhi = sorted((hx + sx * 80, hx + sx * 99))
-            cl.append(box(lo, hi, hy - 12, hy + 12, zs + V("sub_t"), zs + V("sub_t") + 6).fuse(
-                box(hlo, hhi, hy - 12, hy + 12, zs, zs + V("sub_t"))))
-        else:
-            lo, hi = sorted((hy + sy * 68, hy + sy * 99))
-            hlo, hhi = sorted((hy + sy * 80, hy + sy * 99))
-            cl.append(box(hx - 12, hx + 12, lo, hi, zs + V("sub_t"), zs + V("sub_t") + 6).fuse(
-                box(hx - 12, hx + 12, hlo, hhi, zs, zs + V("sub_t"))))
-    parts.append(Part("Low toe clamps (4)", "bed", "#555b60", 3, fuse(*cl), group="xy", material="steel",
-                      grade="D", src="estimate (6 mm tall over the substrate)"))
-    parts.append(Part("Type-K thermocouple", "bed", "#999999", 3,
-                      cyl((hx + 100, hy + 60, zh + 6), (-1, 0, 0), 1.6, 60).fuse(
-                          cyl((hx + 100, hy + 60, zh + 6), (1, 0, 0), 3, 25)), group="xy", mass=0.02,
-                      grade="D", src="design P6"))
-    # power-meter head (design P18): table offset (-150, -150), top 10 mm under the substrate top, so the bed
-    # can bring it under the nozzle at x = y = +150
-    pmz1 = zs + V("sub_t") - 10
-    parts.append(Part("Power-meter head (water-cooled, 1-1.5 kW)", "bed", "#1f1f1f", 3,
-                      cylz(hx - 150, hy - 150, pmz1 - 70, pmz1, 50), group="xy", mass=2.0, grade="D",
-                      src="design P18 (Ø100 x 70, estimate)"))
-    parts.append(Part("Power-meter bracket", "bed", "#5a6570", 3,
-                      box(hx - 200, hx - 60, hy - 200, hy - 137, pmz1 - 76, pmz1 - 70).fuse(
-                          box(hx - 100, hx - 60, hy - 137, hy - 125, pmz1 - 76, zt)),
-                      group="xy", material="al", grade="M", src="estimate"))
-    if with_wall:
-        zw = zs + V("sub_t")
-        parts.append(Part("Test wall 60 x 10 x 40 (the build)", "build", COL["build"], 3,
-                          box(hx - 30, hx + 30, hy - 5, hy + 5, zw, zw + V("wall_h")), group="xy", material="cu",
-                          grade="M", src="task"))
-    return parts
+    """Heater stack, clamps, thermocouples, power-meter head and the test wall (motion_bed.py, issue 519)."""
+    return _mb().bed_parts(_self(), x, y, with_wall)
 
 
 def head_parts(z=0.0, state=4):
@@ -548,13 +469,8 @@ def head_parts(z=0.0, state=4):
     parts.append(Part("Z arm (25 mm aluminum)", "head", "#5a6570", state, arm, group="z", material="al",
                       grade="M", src="design M3"))
     car0 = za0 - 10
-    parts.append(Part("Z carriage plate", "motion", COL["motion"], state,
-                      box(hx - 60, hx + 60, zc_face, zc_face + 15, car0, car0 + 150), group="z", material="al",
-                      grade="D", src="estimate"))
     rt = D["roof_top"]
-    parts.append(Part("Z ballscrew module (200 mm stroke)", "motion", COL["motion"], state,
-                      box(hx - V("zmod_w") / 2, hx + V("zmod_w") / 2, zc_face + 15, zc_face + V("zmod_d"),
-                          rt, rt + V("zmod_l")), mass=6.0, grade="D", src="design P4 (120 x 90 x 480, estimate)"))
+    parts += _mb().z_parts(_self(), z, zc_face, car0, rt, state)       # Z module, carriage, chain (issue 519)
     cp0 = zc_face + V("zmod_d")
     parts.append(Part("Z column plate (10 mm steel)", "head", COL["frame"], state,
                       box(hx - 100, hx + 100, cp0, cp0 + 10, rt, rt + 500), material="steel", grade="M",
@@ -1098,17 +1014,8 @@ def robot_parts(q=None, dock=(0.0, 0.0, 0.0)):
                       src="estimate"))
     pc = RV["plate_c"]
     zt = t[5]
-    parts.append(Part("Insulation board (robot table)", "robot", "#e8e2cf", 8,
-                      box(pc[0] - 125, pc[0] + 125, pc[1] - 125, pc[1] + 125, zt, zt + V("ins_t")), material="calsil",
-                      grade="D", src="design P6"))
-    zh = zt + V("ins_t")
-    parts.append(Part("Heater plate (robot table)", "robot", COL["heat"], 8,
-                      box(pc[0] - 100, pc[0] + 100, pc[1] - 100, pc[1] + 100, zh, zh + V("heater_t")), material="steel",
-                      grade="M", src="design P6"))
-    zs = zh + V("heater_t")
-    parts.append(Part("Substrate (robot table)", "robot", "#b87333", 8,
-                      box(pc[0] - 75, pc[0] + 75, pc[1] - 75, pc[1] + 75, zs, zs + V("sub_t")), material="steel",
-                      grade="M", src="design P6"))
+    parts += _mb().robot_bed(_self(), pc, zt)       # the machine's heater stack (motion_bed.py, issue 519)
+    zs = zt + V("ins_t") + V("heater_t")
     zw = zs + V("sub_t")
     parts.append(Part("Test wall (robot table)", "build", COL["build"], 8,
                       box(pc[0] - 30, pc[0] + 30, pc[1] - 5, pc[1] + 5, zw, zw + V("wall_h")), material="cu",

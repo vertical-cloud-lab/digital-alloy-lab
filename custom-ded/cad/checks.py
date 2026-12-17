@@ -188,6 +188,7 @@ JOINTS = [
     ("Substrate (robot table)", "Heater plate (robot table)", "stacked"),
     ("Test wall (robot table)", "Substrate (robot table)", "the build on its substrate"),
 ]
+JOINTS += M._mb().JOINTS    # the motion, bed and heater parts' designed contacts (motion_bed.py, issue 519)
 
 
 def joint_of(a, b):
