@@ -67,7 +67,7 @@ def render(rows) -> str:
     for path, name in (("rtc4", "RTC4 path"), ("xy2", "XY2-100 path")):
         n, h, p = totals(rows, path)
         out.append(f"- **Before first light or first coupons, {name}:** {n} items, {h[0]:g}-{h[1]:g} hours "
-                   f"(about {h[0] / 8:.0f}-{h[1] / 8:.0f} working days), ${p[0]:,.0f}-{p[1]:,.0f} in parts (estimates).")
+                   f"(about {int(h[0] / 8 + 0.5)}-{int(h[1] / 8 + 0.5)} working days), ${p[0]:,.0f}-{p[1]:,.0f} in parts (estimates).")
     return "\n".join(out)
 
 

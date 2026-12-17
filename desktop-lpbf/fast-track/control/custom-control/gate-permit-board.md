@@ -7,14 +7,14 @@ nothing was priced live.
 ## What it is
 
 A small board in its own box, between the scan controller's gate output (the RTC4's LASERON, or issue 549's
-controller) and the laser's gate (modulation) input. The control README §4 already routes that line through a terminal
-block, reserved for closed-loop work (rows CL-01 to CL-08). The laser sees the gate only when every permit is true:
+controller) and the laser's gate (modulation) input. The control README (§4, §12) keeps that line free for closed-loop
+work, through a terminal block. (It cites io-list rows CL-01 to CL-08, which `io-list.csv` doesn't have yet.) The laser sees the gate only when every permit is true:
 
 | Permit | Source | True when |
 |---|---|---|
 | P1, O₂ | One of the Series 3000 trace analyzer's alarm relays (dry Form C contact, fail-safe mode: energized below the set point), wired with 24 V into an optocoupler. A second optocoupler senses the TRACE_SAMPLE valve's coil | The analyzer reads under the 1,500 ppm trip **and** its sample valve is open. A cell sealed in argon reads low, which is why the valve's state is ANDed in |
 | P2, host | A heartbeat from the host into a charge-pump input, so a bit stuck high or low drops the permit (addition A14). On the RTC4 path it's a spare bit of the card's digital output port, which the PC toggles at 10 Hz or more. That works only if writing it while a list runs can't disturb the list's own layer-marker bit; check on the bench, or use a USB GPIO adapter there too. On the XY2-100 path it's a Pi output: the Pi's GPIO pins are all assigned once the loop is fitted, and GPIO 2 and 3 (I²C) are inputs, so it needs a USB GPIO adapter (about $5-15, estimate) | The host's control program is alive and looping |
-| P3, dwell | A retriggerable timer on the gate input itself | The gate has been high for less than T_max without a break. T_max is set by a DIP switch per bed, from `program_limits.py`: no good Ø40 program holds the gate past 50 ms (set 100 ms), and the T3 bars' contours run 293 ms (set 400 ms) |
+| P3, dwell | A retriggerable timer on the gate input itself | The gate has been high for less than T_max without a break. T_max is set by a DIP switch per bed, from `program_limits.py`: no good Ø40 program holds the gate past about 50 ms (50.2 ms; set 100 ms), and the T3 bars' contours run 293 ms (set 400 ms) |
 | P4, motion (stage 2) | A Raspberry Pi Pico 2 class board with RS-422 receivers on the XY2-100 lines (a high-impedance tap) | The X or Y position words have changed in the last ~1 ms while the gate is high |
 
 Any permit that drops while armed latches the board off. A front-panel button resets it, and only once every permit is
@@ -30,8 +30,8 @@ software. Don't route anything from the chain through it, and don't count it in 
 calculation.
 
 **What it can't catch.** P3 times the gate, not the mirrors. So it can't be set tighter than the longest good
-polyline, and it can't see a brief still exposure: the committed programs' zero-length marks each light one spot for
-260 µs (README §5). Those are for the checks made when a list is loaded: the planner's short-mark rule (A4), the
+polyline, and it can't see a brief still exposure: the committed programs' near-zero-length marks each light one spot for
+about 250 µs (README §5). Those are for the checks made when a list is loaded: the planner's short-mark rule (A4), the
 card-unit check (A2) and, on issue 549's controller, FW-5 and FW-14 ([`firmware-requirements.md`](firmware-requirements.md)).
 P4 sees stillness directly, but only after about 1 ms.
 

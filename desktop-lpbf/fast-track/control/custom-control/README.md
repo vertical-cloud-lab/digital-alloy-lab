@@ -15,7 +15,7 @@ The added risk falls on the laser, the optics and the data, not on people, and i
 
 | Path | Items before first light and first coupons | Work (estimate) | Parts (estimate) |
 |---|---:|---|---|
-| RTC4 | 12 | 26.5-52 h, 3-6 working days | $20-40 |
+| RTC4 | 12 | 26.5-52 h, 3-7 working days | $20-40 |
 | Issue 549's controller | 14 | 45-89 h, 6-11 working days | $65-130 |
 
 - **What it buys.** Its job is to let an optimizer run the printer. The optimizer writes each plate's conditions
@@ -57,11 +57,12 @@ The added risk falls on the laser, the optics and the data, not on people, and i
   - A small gate-permit board that cuts the gate on a dwell or a silent host
     ([`gate-permit-board.md`](gate-permit-board.md)).
   - The committed programs already carry exposures the current rules can't see.
-    - Isolated zero-length marks: 16 in the first-coupon build, each lighting one spot for 260 µs at 255 W.
+    - Isolated marks of zero or near-zero length (under 1 µm): 16 in the first-coupon build, each lighting one spot
+      for about 250 µs at 255 W.
     - About 1,000 short marks a build that average under 100 mm/s while lit.
 
-    Issue 451 asked for zero-length vectors to be refused. It was built as the 100 mm/s floor, which checks only
-    each mark's nominal speed ([§5](#5-what-the-committed-programs-ask-of-the-card)).
+    Issue 451's study asked for zero-length vectors to be refused on bare-plate jobs. It was built as the 100 mm/s
+    floor on every job, which checks only each mark's nominal speed ([§5](#5-what-the-committed-programs-ask-of-the-card)).
 - **If issue 549's controller becomes the main path** (Sterling's lean), the protections the RTC4 gives for free move
   into our firmware. Its protocol (PR #556, v1) copies the RTC4's list model and already drops the gate in hardware
   when frames stop. What it doesn't check yet:
@@ -69,7 +70,7 @@ The added risk falls on the laser, the optics and the data, not on people, and i
   - which settings can change while armed. That includes the gate's polarity, which is a firmware setting in v1.
 
   [`firmware-requirements.md`](firmware-requirements.md) has 15 requirements, each with a bench test for before that
-  path's first light. v1 covers 4 of them, covers 5 in part, and leaves 6 to add.
+  path's first light. v1 covers 5 of them, covers 4 in part, and leaves 6 to add.
 - **What to build when:**
   - **Now:** the software-only capabilities (machine-written plates, per-coupon and per-layer parameters, per-vector
     ramps, re-melts, provenance, a database writer), plus the additions marked "before first light" or "before first
@@ -138,13 +139,13 @@ It also costs things a commercial machine doesn't:
 
 | # | Risk | Can it hurt a person on FT-1? | What `ftctl` does today | What's missing |
 |---|---|---|---|---|
-| R1 | Software parks or crawls the beam | No: the Class 1 box contains 400 W, and a beam on an aperture's edge trips the 75 °C bimetal switches, which open the chain. **The laser can be hurt:** a still keyhole returns an estimated 40-150 W into the fiber (issue 451) | BR_RULE refuses marks slower than 100 mm/s, or near the lens axis, on the recipe and on each layer as released. RTC_ERROR fires if a list runs 1 s past its plan. BACK_REFLECTION is polled at 5 Hz. The RTC4 lights only during marks, and each list ends at 0 W | The speed check is in mm/s, before the conversion to bits/ms, so a units bug in the conversion passes it (§5 shows one). It checks each mark's nominal speed, so zero-length and very short marks pass it: §5 counts 16 still exposures of 260 µs and about 1,000 short marks a build that average under the floor while lit. Nothing below Python limits a dwell: a card stuck mid-mark lights one spot for up to about 1.2 s before the overrun check |
-| R2 | Wrong power units or scaling | No: 400 W is contained | `setpoint_pct` clamps to 10-100 % and refuses NaN and a calibration that doesn't rise. `da()` clamps to 0-1023. The envelope's per-region bands apply when one is signed, and `lasers.py` checks the program against the laser | No always-on ceiling below 400 W. Unchecked until the laser arrives: ANALOG OUT1's jumper (0-10 V or 0-2.56 V), and whether the laser has an analog input at all. No independent power reading until the PicoScope |
+| R1 | Software parks or crawls the beam | No: the Class 1 box contains 400 W, and a beam on an aperture's edge trips the 75 °C bimetal switches, which open the chain. **The laser can be hurt:** a still keyhole returns an estimated 40-150 W into the fiber (issue 451) | BR_RULE refuses marks slower than 100 mm/s, or near the lens axis, on the recipe and on each layer as released. RTC_ERROR fires if a list runs 1 s past its plan. BACK_REFLECTION is polled at 5 Hz. The RTC4 lights only during marks, and each list ends at 0 W | The speed check is in mm/s, before the conversion to bits/ms, so a units bug in the conversion passes it (§5 shows one). It checks each mark's nominal speed, so zero-length and very short marks pass it: §5 counts 16 still exposures of about 250 µs and about 1,000 short marks a build that average under the floor while lit. Nothing below Python limits a dwell. The overrun check fires 1 s after the list's planned end, so a card stuck early in a list lights one spot for up to about 5 s on the Ø40 bed and about 43 s on the T3 |
+| R2 | Wrong power units or scaling | No: 400 W is contained | `setpoint_pct` clamps to 10-100 % and refuses non-finite values; at start the supervisor refuses a calibration that doesn't rise (`laser_floor_W`). `da()` clamps to 0-1023. The envelope's per-region bands apply when one is signed, and `lasers.py` checks the program against the laser | No always-on ceiling below 400 W. Unchecked until the laser arrives: ANALOG OUT1's jumper (0-10 V or 0-2.56 V), and whether the laser has an analog input at all. No independent power reading until the PicoScope |
 | R3 | Comms lost with emission on | RTC4: no. The card finishes or stops the list itself; `stop_execution` or /STOP turns off all laser signals ([RTC4 manual p. 13](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=13)); the chain still governs. **Issue 549's controller:** its list runs from its own memory, and its firmware stops the list 250 ms after the host goes quiet (PR #556) | IO_LINK_LOST (2 s) and the Pi's 5 s watchdog (heaters, vibrator, blower). The safe stop sends `stop_execution`, analog 0 and EMOFF | Nothing drops the gate when the PC dies: EMON stays latched. Untested: what the RTC4's LASERON does through a PC reset. On the XY2-100 path the firmware's watchdogs *are* the scan path's protection, so their bench proof (A6) comes before first light |
-| R4 | Bad scan file | No: field limits and the aperture switches | FIELD_LIMIT and BR_RULE on the whole recipe before the purge and on each layer as released. Non-finite values refused. The RTC4 list size and the ±32,767-bit range checked | The field check works in the machine frame, without the card's offsets, swap and flips (control README §1.5). No record ties a program's hash to the coupons it made, and no dry run on the card. **The committed programs carry isolated zero-length marks** (16 in the first-coupon build, 114 in the T3 bars). Each lights one spot for 260 µs at 255 W, a still exposure the 100 mm/s rule can't see because its nominal speed is 800 mm/s or more (§5) |
+| R4 | Bad scan file | No: field limits and the aperture switches | FIELD_LIMIT and BR_RULE on the whole recipe before the purge and on each layer as released. Non-finite values refused. The RTC4 list size and the ±32,767-bit range checked | The field check works in the machine frame, without the card's offsets, swap and flips (control README §1.5). No record ties a program's hash to the coupons it made, and no dry run on the card. **The committed programs carry isolated zero-length marks** (16 in the first-coupon build, 114 in the T3 bars). Each lights one spot for about 250 µs at 255 W, a still exposure the 100 mm/s rule can't see because its nominal speed is 1,250 mm/s (§5) |
 | R5 | Lasing into a box that isn't inert | **A fire inside the box is possible** (AlSi10Mg powder in air). The O₂ gate is software only | O₂ start gate before each scan (< 1,000 ppm), O2_HIGH trip at 1,500 ppm, stale-cell and lost-signal checks | No hardware permit. The Series 3000 trace analyzer has three O₂ alarm relays and a status relay, each Form C, rated 10 A at 30 VDC and selectable fail-safe ([maker's datasheet](https://www.process-insights.com/wp-content/uploads/2023/03/Process-Insights_Series-3000_Datasheet_EN_4PP_US_v23.1.pdf)). None is wired |
-| R6 | Logged parameters aren't what ran | No, but it misleads the optimizer | HDF5 log of each released list, the `/control` record, the count of turned hatch vectors | The RTC4 can't report what it executed. Nothing checks it independently until the photodiode and the laser's power monitor are recorded |
-| R7 | No validated parameter sets | No; it costs powder and time | Commissioning ladder (50 W bare plate, then single tracks, then cubes), an Eagar-Tsai window, Edison's review | No machine has validated sets for a new alloy; finding them is the mission. Put a reference-alloy coupon on each plate as a control |
+| R6 | Logged parameters aren't what ran | No, but it misleads the optimizer | HDF5: a row per layer (vector count, planned time, energy), the `/control` records, the count of turned hatch vectors. The released vectors themselves aren't stored | The RTC4 can't report what it executed, and nothing ties a layer's row to the exact program (A5's hash would). Nothing checks it independently until the photodiode and the laser's power monitor are recorded |
+| R7 | No validated parameter sets | No; it costs powder and time | Commissioning ladder (lines on the bare plate, then single tracks, then cubes), an Eagar-Tsai window, Edison's review | No machine has validated sets for a new alloy; finding them is the mission. Put a reference-alloy coupon on each plate as a control |
 | R8 | No certification; the laser safety officer's asks | People's safety lives here, in hardware and procedures, not in `ftctl` | n/a | Written procedures (PR 505). The emission light is kept: the red EMISSION lamp is wired from the laser's own output (`io-list.csv` L-12, S-15). Lockout is kept (S26). The chain's ISO 13849 performance level is PR 500's. [ISO/ASTM 52938-1:2025](https://www.iso.org/standard/80712.html), the PBF-LB machine safety standard, serves as the checklist |
 | R9 | An optimizer, or someone remote, starts lasing | No: emission needs a person at the machine to turn the key and press SAFETY RESET and LASER START | Outside the envelope nothing is applied; mode 2 holds for a person | A review gate for new strategy types, and an always-on limits file the optimizer can't edit |
 
@@ -242,8 +243,8 @@ Risk reduced is scored 1-5, and hours are a range; both are **estimates**. The s
 - **2:** improves detection after the fact;
 - **1:** convenience.
 
-The ratio sets the order. The "when" columns set what is required: A13 ranks last on the XY2-100 path only because
-it's the biggest job, and it's still required before that path's first light. Data in [`additions.csv`](additions.csv),
+The ratio sets the order. The "when" columns set what is required: A13 ranks 14th on the XY2-100 path, below cheaper
+items, but it's still required before that path's first light. Data in [`additions.csv`](additions.csv),
 table by [`rank.py`](rank.py).
 
 <!-- BEGIN additions -->
@@ -268,7 +269,7 @@ table by [`rank.py`](rank.py).
 | 17 | 17 | A17 | Local-first database writer: each build file written to disk first, then synced to the lab's database, so a build never waits on the network | ftctl | 1 / 1 | 6-10 | $0 | after first coupons | after first coupons |
 | - | 2 | A18 | DLL allow-list: wrap the RTC4 DLL so only the functions ftctl declares can be called. Today load_dll4 returns the raw DLL, so laser_signal_on (on until told off), laser_on_list (up to 655 ms on one spot) and set_wobbel are one attribute away; a test fails if any of them is declared | ftctl hw/rtc4.py and hw/rtc5.py | 3 / n/a | 0.5-1 | $0 | before first light | n/a |
 
-- **Before first light or first coupons, RTC4 path:** 12 items, 26.5-52 hours (about 3-6 working days), $20-40 in parts (estimates).
+- **Before first light or first coupons, RTC4 path:** 12 items, 26.5-52 hours (about 3-7 working days), $20-40 in parts (estimates).
 - **Before first light or first coupons, XY2-100 path:** 14 items, 45-89 hours (about 6-11 working days), $65-130 in parts (estimates).
 <!-- END additions -->
 
@@ -289,7 +290,7 @@ table by [`rank.py`](rank.py).
 [`out/program_limits.csv`](out/program_limits.csv) and this table.
 
 <!-- BEGIN program-limits -->
-| Program | Layers | Longest LASERON (ms) | Slowest mark (mm/s) | Highest power (W) | Longest mark (mm) | Zero-length marks | Marks under 50 µm | Polylines lit at under 100 mm/s on average | Longest still exposure (µs) | Most RTC4 commands in a layer (of 4,000) | Most energy in a layer (J) | Layers failing the card-unit check |
+| Program | Layers | Longest LASERON (ms) | Slowest mark (mm/s) | Highest power (W) | Longest mark (mm) | Zero-length marks (under 1 µm) | Marks under 50 µm | Polylines lit at under 100 mm/s on average | Longest still exposure (µs) | Most RTC4 commands in a layer (of 4,000) | Most energy in a layer (J) | Layers failing the card-unit check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `build_first_coupons_15mm.npz` | 500 | 50.2 | 800 | 255 | 13.8 | 16 | 2,137 | 1,017 | 260 | 2,558 | 756 | 0 |
 | `build_t3_three_bars_11mm.npz` | 366 | 292.7 | 800 | 255 | 103.8 | 114 | 1,485 | 820 | 260 | 12,606 | 8,412 | 0 |
@@ -302,28 +303,34 @@ delays count as laser-on, since the RTC keeps the laser on through them (RTC4 ma
 things:
 
 - **A dwell timer can be tight on the Ø40 bed but not on the T3.**
-  - No committed Ø40 program holds LASERON high for more than 50 ms. A timer that cuts the gate after about 100 ms
-    would never trip on a good Ø40 program, and would cut a parked beam ten times sooner than the supervisor's
-    overrun check (1 s past the list's plan, polled).
+  - No committed Ø40 program holds LASERON high for more than about 50 ms (50.2 ms, a contour). A timer that cuts the
+    gate after 100 ms would never trip on a good Ø40 program.
+  - It would cut a parked beam 10 to 50 times sooner than the supervisor's overrun check. That check fires 1 s after
+    the list's planned end, and a Ø40 layer's list runs about 4 s (a T3 layer's, 39-42 s).
   - The T3 bars' contours run 293 ms. So the timer's setting belongs in the limits file, per bed. A check that the
     galvo position is changing (decoding the XY2-100 stream) is the tighter test for any program.
 - **The programs carry still exposures that nothing refuses.** The hatch generator leaves isolated zero-length
   marks: hatch lines that only touch a corner of the hatch area.
   - In the first-coupon build all 16 are hatch, at the corners of the two 5 mm cubes, 0.14 mm inside each edge, on the
-    layers where the rotation passes a line through the corner. The T3 bars have 102 as written and 114 after the
-    turn.
-  - The programs' own delays are 250 µs laser-on and 500 µs laser-off, after a 700 µs jump delay that lets the
-    mirrors settle. So each zero-length mark lights one spot for 260 µs at 255 W, with the mirrors still.
+    layers where the rotation passes a line through the corner. They are about 1 µm long rather than exactly zero.
+    The T3 bars have 102 as written and 114 after the turn, 36 of them exactly zero.
+  - The programs' own delays are 250 µs laser-on and 500 µs laser-off, after a jump delay (350-700 µs, scaled to the
+    jump) meant to let the mirrors settle. So each of these marks lights one spot for 250-260 µs at 255 W, with the
+    mirrors still.
   - Short marks do much the same. Every lit run is lit for its marks' time plus 250 µs (the off delay minus the on
     delay), so a mark under about 29 µm at 800 mm/s averages under 100 mm/s while lit. The first-coupon build has
     2,137 marks under 50 µm, and 1,017 lit runs that average under the floor. The T3 bars have 820. This is a
     first-order model: the mirrors lag the command by the tracking error, so the light is smeared over the run (an
     estimate).
-  - Issue 451's back-reflection study asked for "a refusal of zero-length vectors or dwells over 10 ms above 50 W"
-    and records it as done by the 100 mm/s floor. `backref.py` checks each mark's nominal speed, and it leaves
-    zero-length vectors out of the direction check (`L > 0`), so none of these is refused.
+  - Issue 451's back-reflection study asked for "a refusal of zero-length vectors or dwells over 10 ms above 50 W on
+    bare-plate jobs". It records that as done by the 100 mm/s floor, which `ftctl` applies on every job.
+    - The floor checks each mark's nominal speed, 1,250 mm/s here.
+    - The 1 µm marks also pass the direction check, at 113-117°, and the direction check skips exactly-zero ones
+      (`L > 0`).
+
+    So none of these is refused.
   - A still keyhole is issue 451's worst case, a cat's eye that its model puts at up to 150 W into the fiber core.
-    Whether 260 µs of that at a time harms this laser is unknown; it's the same question to IPG as the rest of
+    Whether 250 µs of that at a time harms this laser is unknown; it's the same question to IPG as the rest of
     issue 451.
   - The fix is cheap. The planner should drop or merge marks shorter than about two spot widths (A4). The card-unit
     check (A2), and FW-5 on issue 549's controller, should refuse zero-length marks and any lit run that averages
@@ -337,10 +344,10 @@ things:
     two lists fit in the RP2350's 520 KB of RAM (estimate), and v1 refuses a list too long for memory (`TOO_LONG`).
     Per-vector power ramps would add records on either path.
 - **A units bug in the conversion gets past today's speed check, and the card-unit check catches it.** In the
-  demonstration, a conversion that divides by 10⁶ instead of 10³ leaves the recipe's 1,200 mm/s intact. `backref`'s
-  mm/s rule passes all of layer 0, but the card would mark at 0.8-1.2 mm/s: a crawl. Converted back with constants
-  that don't come from `Config` (the field's half-width and the DAC's full scale), 394 of layer 0's marks fail the
-  floor. With no bug, every layer of every program passes.
+  demonstration, a conversion that divides by 10⁶ instead of 10³ leaves the recipe's 800-1,250 mm/s intact. `backref`'s
+  mm/s rule passes all of layer 0, but the card would mark at 0.8-1.25 mm/s: a crawl. Converted back with constants
+  that don't come from `Config` (the field's half-width and the DAC's full scale), all 492 of layer 0's marks fail the
+  floor, as the supervisor loads it (hatch turned). With no bug, every layer of every program passes.
 
 ## Files
 
@@ -370,3 +377,5 @@ Not done:
   `ftctl` today, so the code goes in a follow-up.
 - **No live prices for the board:** Digi-Key's API returned 401 to this run.
 - **No hardware run of anything.**
+- **Found, not fixed:** the control README (§4) cites rows CL-01 to CL-08 in `io-list.csv` for the closed-loop
+  lines, and `io-list.csv` has none.

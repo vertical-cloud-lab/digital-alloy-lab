@@ -144,10 +144,12 @@ def stats(path: pathlib.Path, cfg: Config) -> dict:
 
 def units_bug_demo(cfg: Config) -> dict:
     """A conversion bug that divides by 1e6 instead of 1e3 (bits per microsecond taken for bits per millisecond): the
-    recipe still says 1200 mm/s, so backref's mm/s rule passes it, but the card would mark at 1.2 mm/s."""
+    recipe still says 800-1,250 mm/s, so backref's mm/s rule passes it, but the card would mark at 0.8-1.25 mm/s. The
+    layer is checked as the supervisor loads it, with the hatch turned toward the axis."""
     prog = load_npz(PROGRAMS[0]) if PROGRAMS else None
-    layer = prog.layer(0)
-    errs, _ = backref.check_layer(cfg.backref, backref.axis_xy(cfg.scan), backref.make_inward(layer, backref.axis_xy(cfg.scan)))
+    axis = backref.axis_xy(cfg.scan)
+    layer = backref.make_inward(prog.layer(0), axis)
+    errs, _ = backref.check_layer(cfg.backref, axis, layer)
     spd_ok, dac = card_units(layer, cfg)
     spd_bug, _ = card_units(layer, cfg, conv_bug=1e-3)
     return dict(program=prog.source.split("/")[-1], mm_s_check_errors=len(errs),
@@ -157,7 +159,7 @@ def units_bug_demo(cfg: Config) -> dict:
 
 def table(rows) -> str:
     head = ("| Program | Layers | Longest LASERON (ms) | Slowest mark (mm/s) | Highest power (W) | Longest mark (mm) | "
-            "Zero-length marks | Marks under 50 µm | Polylines lit at under 100 mm/s on average | Longest still exposure (µs) | "
+            "Zero-length marks (under 1 µm) | Marks under 50 µm | Polylines lit at under 100 mm/s on average | Longest still exposure (µs) | "
             "Most RTC4 commands in a layer (of 4,000) | Most energy in a layer (J) | "
             "Layers failing the card-unit check |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     lines = [head]
