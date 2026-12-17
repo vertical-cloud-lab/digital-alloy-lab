@@ -4,9 +4,11 @@
 #         because ~ reached its 2,000,000-file quota (df -i), which is what killed the first session's purge jobs
 #   APPS  the installs built by the first session (OpenFOAM v2506 image, laserbeamFoam, Kokkos/Cabana/Finch/ExaCA),
 #         left where they are and used read-only
-R=${DAL503_R:-$HOME/nobackup/autodelete/dal_hpc/runs/503-49981034681}  # home hit its 2M-file limit on 2026-12-17
-APPS=${DAL503_APPS:-$HOME/dal_hpc/runs/503-49969237999/apps}
-SRC=${DAL503_SRC:-$HOME/dal_hpc/runs/503-49969237999/src}
+R=$(readlink -f "${DAL503_R:-$HOME/nobackup/autodelete/dal_hpc/runs/503-49981034681}")  # home hit its 2M-file limit on 2026-12-17
+APPS=$(readlink -f "${DAL503_APPS:-$HOME/dal_hpc/runs/503-49969237999/apps}")
+SRC=$(readlink -f "${DAL503_SRC:-$HOME/dal_hpc/runs/503-49969237999/src}")
+# readlink -f: ~/nobackup is a symlink to a path the container does not see, so binds and the working directory must
+# be physical paths (the first purge resubmission, jobs 16478094-104, all stopped on "failed to set working directory")
 SIF=$APPS/of2506dev.sif
 export REPO=$R/repo
 PROV="python3 -I $R/repo/desktop-lpbf/fast-track/analysis/coupled/orc/provenance.py"
@@ -22,10 +24,10 @@ lock() {  # $1 = lock file: apptainer, the image's sha256, OpenFOAM's version, m
     echo "modules:"; module -t list 2>&1
     echo "cpu: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)"
     command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
-  } 2>&1 | sed -e "s#$HOME#~#g" > "$1"
+  } 2>&1 | sed -e "s#$HOME#~#g" -e "s#$R#<run>#g" -e "s#$APPS#<apps>#g" -e "s#$SRC#<src>#g" > "$1"
 }
 foam() {  # run a command line inside the image with OpenFOAM (and laserbeamFoam) on the path
-  apptainer exec --bind $R --bind $APPS --pwd "$PWD" $SIF bash -c "source /usr/lib/openfoam/openfoam2506/etc/bashrc >/dev/null 2>&1; \
+  apptainer exec --bind $R --bind $APPS --pwd "$(pwd -P)" $SIF bash -c "source /usr/lib/openfoam/openfoam2506/etc/bashrc >/dev/null 2>&1; \
     export FOAM_USER_APPBIN=$APPS/lbf/bin FOAM_USER_LIBBIN=$APPS/lbf/lib; \
     export PATH=$APPS/lbf/bin:\$PATH LD_LIBRARY_PATH=$APPS/lbf/lib:\$LD_LIBRARY_PATH; $1"
 }

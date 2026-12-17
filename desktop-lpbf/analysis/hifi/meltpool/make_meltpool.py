@@ -60,6 +60,42 @@ ALLOYS = {
         e_num=1.81e29, sigma=0.85, dsigma=-0.155e-3,
         Tvap=2743.0, Mm=0.02698, Lv=1.09e7,  # Al; Zn (5.6 %) boils at 1180 K and is not modeled (est: under-predicts vapor)
         emS=0.1, emL=0.1),
+    # The other five candidates from 200w-induction/models/alloys.py (rho, T_sol, T_liq, L and the RT conductivity are
+    # the repo's handbook values there; the k and cp curves follow the AlSi10Mg pattern: hot solid a little under RT,
+    # liquid aluminum ~90 W/m K and ~1170 J/kg K, lit). Electrical conductivity: handbook RT resistivity (lit), liquid
+    # aluminum ~0.25 uohm m (lit), the alloys a little lower (est). Mg (5083) and the 5.6 % Zn in 7075 boil far below
+    # Al; Tvap is aluminum's for all of them, so recoil and vapor are under-predicted for those two (est).
+    "2024": dict(
+        rho=2780.0, nu=5.5e-7, Tsol=775.15, Tliq=911.15, L=3.9e5, beta=2.3e-5,   # repo 502/638 C
+        k=[(300, 121.0), (775, 150.0), (911, 85.0), (3000, 85.0)],
+        cp=[(300, 875.0), (775, 1100.0), (911, 1170.0), (3000, 1170.0)],
+        sigma_e=[(300, 1.72e7), (775, 8.5e6), (911, 3.5e6), (3000, 2.7e6)],    # lit 5.82e-8 ohm m at RT
+        e_num=1.81e29, sigma=0.86, dsigma=-0.155e-3, Tvap=2743.0, Mm=0.02698, Lv=1.09e7, emS=0.1, emL=0.1),
+    "AlMg5083": dict(
+        rho=2660.0, nu=5.5e-7, Tsol=847.15, Tliq=911.15, L=3.9e5, beta=2.4e-5,   # repo 574/638 C (Scalmalloy proxy)
+        k=[(300, 117.0), (847, 140.0), (911, 85.0), (3000, 85.0)],
+        cp=[(300, 900.0), (847, 1120.0), (911, 1170.0), (3000, 1170.0)],
+        sigma_e=[(300, 1.69e7), (847, 8.0e6), (911, 3.4e6), (3000, 2.6e6)],    # lit 5.9e-8 ohm m at RT
+        e_num=1.81e29, sigma=0.80, dsigma=-0.155e-3,                           # Mg lowers sigma (lit, approx.)
+        Tvap=2743.0, Mm=0.02698, Lv=1.09e7, emS=0.1, emL=0.1),
+    "1100": dict(
+        rho=2710.0, nu=4.8e-7, Tsol=916.15, Tliq=930.15, L=3.97e5, beta=2.3e-5,  # repo 643/657 C
+        k=[(300, 222.0), (916, 210.0), (930, 95.0), (3000, 95.0)],
+        cp=[(300, 904.0), (916, 1180.0), (930, 1180.0), (3000, 1180.0)],
+        sigma_e=[(300, 3.45e7), (916, 1.0e7), (930, 4.1e6), (3000, 3.0e6)],    # lit 2.9e-8 RT, 0.243 uohm m liquid
+        e_num=1.81e29, sigma=0.87, dsigma=-0.155e-3, Tvap=2743.0, Mm=0.02698, Lv=1.09e7, emS=0.1, emL=0.1),
+    "AlCe": dict(
+        rho=2900.0, nu=5.0e-7, Tsol=913.15, Tliq=918.15, L=3.6e5, beta=2.2e-5,   # repo 640/645 C, rho est
+        k=[(300, 165.0), (913, 160.0), (918, 85.0), (3000, 85.0)],             # est
+        cp=[(300, 880.0), (913, 1100.0), (918, 1120.0), (3000, 1120.0)],       # est
+        sigma_e=[(300, 2.5e7), (913, 9.0e6), (918, 3.7e6), (3000, 2.8e6)],     # est
+        e_num=1.81e29, sigma=0.85, dsigma=-0.155e-3, Tvap=2743.0, Mm=0.02698, Lv=1.09e7, emS=0.1, emL=0.1),
+    "AlFe": dict(
+        rho=2740.0, nu=5.0e-7, Tsol=925.15, Tliq=930.15, L=3.9e5, beta=2.3e-5,   # repo 652/657 C
+        k=[(300, 200.0), (925, 185.0), (930, 90.0), (3000, 90.0)],             # est (repo k_eff 185)
+        cp=[(300, 900.0), (925, 1170.0), (930, 1180.0), (3000, 1180.0)],       # est
+        sigma_e=[(300, 3.0e7), (925, 9.5e6), (930, 3.9e6), (3000, 2.9e6)],     # est
+        e_num=1.81e29, sigma=0.87, dsigma=-0.155e-3, Tvap=2743.0, Mm=0.02698, Lv=1.09e7, emS=0.1, emL=0.1),
     "316L": dict(
         rho=7980.0, nu=8.7e-7, Tsol=1658.0, Tliq=1723.0, L=2.7e5, beta=5.0e-6,   # repo 1385/1450 C; tutorial L, beta
         k=[(300, 14.5), (1658, 34.9), (1723, 35.8), (3000, 55.0)],          # tutorial's 10 + 0.015 T
@@ -238,6 +274,15 @@ maxAlphaCo 0.2;
 maxDeltaT 1e-7;
 functions
 {{
+    // per cell: time of the last solidification and the temperature gradient then (G, and with the scan speed R),
+    // written with every field write; the solidification map and the microstructure step read them
+    meltPoolHistory
+    {{
+        type meltPoolHistory; libs ("liblaserbeamFoamFunctionObjects.so");
+        executeControl timeStep; executeInterval 1; writeControl writeTime;
+        temperature T; liquidFraction epsilon1; alphaMetal alpha.metal;
+        liquidMetalThreshold 0.5; solidificationThreshold 1e-15;
+    }}
     planes
     {{
         type surfaces; libs (sampling);
