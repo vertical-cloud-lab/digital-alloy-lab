@@ -172,8 +172,9 @@ out. Campus emergencies: **911**.
 
 1. Leave the room. Don't go back in to shut anything: the monitor has already closed the argon in hardware and
    `ftctl` has safe-stopped (*source*: control README §1.2).
-2. Keep others out and call EHS. Nobody enters until the O₂ reads at least 20.5 % at the monitor (*source*:
-   `safety.md` §5.2's reset rule).
+2. Keep others out and call EHS; call 911 if anyone is down inside. Nobody goes in without EHS: PR 266's outline
+   says no entry without SCBA and a second person (*source*: `safety.md` §12 item 9). The alarm is reset only once
+   O₂ reads at least 20.5 % at every sensor (*source*: `safety.md` §5.2).
 3. Re-entry and restart: as EHS says (question EHS-O1: who resets the alarm).
 
 ### 9.3 Laser exposure, or a suspected one

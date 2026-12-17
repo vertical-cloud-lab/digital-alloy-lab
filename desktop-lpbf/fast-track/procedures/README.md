@@ -36,7 +36,7 @@ draft says what it assumes until the answer comes.
 | [P-08c](08c-incident-plan.md) | **Incident plan**, and the written emergency plan NFPA 660 asks for at 5 lb | 8.0064 (3:13:14), with P-08b | EHS (EHS-I1 to I4), the LSO (LSO-I1) |
 
 **What gets posted** in the wall holder by the strip doors (parts.csv S11): P-06a with its emergency section, P-06b,
-the authorized-user list from P-06c, and P-07b's first page.
+the authorized-user list from P-06c, and a one-page copy of P-07b §1 and §2.
 
 ## 2. The forms
 
