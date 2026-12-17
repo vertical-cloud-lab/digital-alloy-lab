@@ -43,6 +43,30 @@ OVERRIDES: dict[str, dict | str] = {
              "long); the estimate stays until a 150 mm sheet is found",
     "B0144": "skip: AutomationDirect sells this sleeving only in 164 and 325 ft coils ($212-246) for 2.6 m; "
              "the estimate stays, buy a short length elsewhere",
+    # third batch (Fastenal and AutomationDirect, 04:30-05:15Z), read by the retry run: Fastenal sells these by the
+    # package, so the package is the pack and its per-piece price is not a second way to buy
+    "B0042": {"pack_qty": "200", "pack_usd": "51.20", "alt_pack_qty": "", "alt_pack_usd": "",
+              "why": "Fastenal sells it only by the package of 200 ($51.20)"},
+    "B0047": {"pack_qty": "25", "pack_usd": "27.00", "alt_pack_qty": "", "alt_pack_usd": "",
+              "why": "sold by the package of 25 ($27.00)"},
+    "B0139": {"pack_qty": "50", "pack_usd": "35.62", "alt_pack_qty": "", "alt_pack_usd": "",
+              "why": "sold by the package of 50 ($35.62)"},
+    "B0197": {"pack_qty": "200", "pack_usd": "44.00", "alt_pack_qty": "", "alt_pack_usd": "",
+              "why": "sold by the package of 200 at $0.22 each; the package price is computed, not read"},
+    "B0229": {"alt_pack_qty": "", "alt_pack_usd": "", "why": "the 100-pack price read is the longer-grip SSB3-4S's"},
+    "B0230": {"pack_qty": "100", "pack_usd": "8.00", "alt_pack_qty": "", "alt_pack_usd": "",
+              "why": "sold by the package of 100 ($8.00)"},
+    "B0243": {"pack_qty": "10", "pack_usd": "48.20", "alt_pack_qty": "", "alt_pack_usd": "",
+              "why": "sold by the package of 10 ($48.20); Fastenal's single-piece listing 99131481 is $19.11"},
+    "B0084": "skip: the only 6 x 4 mm polyurethane tube read is Fastenal's 100 m roll ($220.97) for the line's 5.8 m, "
+             "and AutomationDirect's NITRA tube is 1/4 in., which doesn't hold in 6 mm push-in fittings; the 20 m "
+             "estimate stays until a short metric coil is read",
+    "B0236": "skip: Fastenal 924717751 (brass, 1/2 NPT, $24.42) doesn't state a pressure rating, and this coupling sits "
+             "on the cylinder side at up to 3000 psig; the estimate stays until a coupling rated for it is read",
+    "B0295": "skip: Fastenal 924716777 is 1/4 in. PTFE with a 0.031 in. wall (not the row's 0.047 in.) and costs "
+             "$165.69 for 25 ft against the line's 38 in.; the Pexco estimate stays",
+    "B0314": "skip: the only switch read, ProSense FSD75-AP-6H ($228), has 3/4 NPT ports and trips at 0.26 GPM or "
+             "more, likely above the aperture's cooling flow; the estimate stays until the head's flow is known",
 }
 # glands that ship with their locknut: the separate locknut lines become part of the gland
 NUT_INCLUDED = {"B0355": "B0349", "B0356": "B0350", "B0357": "B0351"}

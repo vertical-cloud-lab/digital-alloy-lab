@@ -3,7 +3,7 @@
  "by_section": {
   "A bought parts": {
    "rows": 404,
-   "usd": 57264.03
+   "usd": 57256.39
   },
   "B made pieces bought outside": {
    "rows": 41,
@@ -25,11 +25,11 @@
   },
   "soon": {
    "rows": 252,
-   "usd": 18794.22
+   "usd": 18772.19
   },
   "wait": {
    "rows": 100,
-   "usd": 17326.31
+   "usd": 17340.7
   },
   "dropped": {
    "rows": 0,
@@ -44,14 +44,14 @@
    "usd": 9460.97
   }
  },
- "total_usd": 71522.62,
+ "total_usd": 71514.98,
  "made_pieces_FT-1": 63,
  "made_here": 25,
  "bought_outside": 38,
  "hours_here": 112.4,
  "hours_bench_on_bought": 33.1,
- "bom_shop_route_usd": 72047.41,
- "bom_outside_route_usd": 65434.33,
+ "bom_shop_route_usd": 72039.77,
+ "bom_outside_route_usd": 65426.69,
  "plan_outside_pieces_usd": 2875.18,
  "bom_outside_price_same_pieces_usd": 3419.51,
  "bom_shop_time_usd": 12379.24,
@@ -361,7 +361,7 @@
    "order_list_usd": 100.0,
    "estimate": "yes",
    "bom_rows": 4,
-   "bom_usd": 99.92
+   "bom_usd": 96.04
   },
   {
    "id": "B7",
@@ -401,7 +401,7 @@
    "order_list_usd": 110.9,
    "estimate": "yes",
    "bom_rows": 5,
-   "bom_usd": 182.61
+   "bom_usd": 192.11
   },
   {
    "id": "C3",
@@ -431,7 +431,7 @@
    "order_list_usd": 1000.0,
    "estimate": "yes",
    "bom_rows": 46,
-   "bom_usd": 2420.54
+   "bom_usd": 2426.62
   },
   {
    "id": "C6b",
@@ -461,7 +461,7 @@
    "order_list_usd": 1250.0,
    "estimate": "",
    "bom_rows": 18,
-   "bom_usd": 716.01
+   "bom_usd": 763.61
   },
   {
    "id": "E6",
@@ -501,7 +501,7 @@
    "order_list_usd": 475.0,
    "estimate": "",
    "bom_rows": 57,
-   "bom_usd": 1746.47
+   "bom_usd": 1784.47
   },
   {
    "id": "G1",
@@ -581,7 +581,7 @@
    "order_list_usd": 747.45,
    "estimate": "",
    "bom_rows": 3,
-   "bom_usd": 565.98
+   "bom_usd": 569.38
   },
   {
    "id": "G7",
@@ -591,7 +591,7 @@
    "order_list_usd": 550.0,
    "estimate": "",
    "bom_rows": 7,
-   "bom_usd": 831.99
+   "bom_usd": 660.19
   },
   {
    "id": "G9",
@@ -601,7 +601,7 @@
    "order_list_usd": 135.0,
    "estimate": "",
    "bom_rows": 3,
-   "bom_usd": 160.87
+   "bom_usd": 156.31
   },
   {
    "id": "H1",
@@ -631,7 +631,7 @@
    "order_list_usd": 125.0,
    "estimate": "",
    "bom_rows": 10,
-   "bom_usd": 152.96
+   "bom_usd": 187.08
   },
   {
    "id": "H4",
@@ -661,7 +661,7 @@
    "order_list_usd": 200.0,
    "estimate": "",
    "bom_rows": 12,
-   "bom_usd": 287.37
+   "bom_usd": 306.87
   },
   {
    "id": "L6",
@@ -911,7 +911,7 @@
    "order_list_usd": 420.75,
    "estimate": "",
    "bom_rows": 12,
-   "bom_usd": 168.99
+   "bom_usd": 186.98
   },
   {
    "id": "G2b",
@@ -971,7 +971,7 @@
    "order_list_usd": 80.0,
    "estimate": "",
    "bom_rows": 9,
-   "bom_usd": 161.29
+   "bom_usd": 157.69
   },
   {
    "id": "MON1b",

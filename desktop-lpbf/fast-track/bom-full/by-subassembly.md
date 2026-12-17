@@ -34,7 +34,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Scan-head frame
 
-28 lines, $1,452 in FT-1.
+28 lines, $1,450 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -65,18 +65,18 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | E4 | t-nut | 80/20 13117 M6 standard drop-in T-nut, 30 series | 80/20 Inc. | 13117 | 46 each | 46 | 42 | $59.80 | CAD | B0017 |
 | E4 B2 | t-nut | 80/20 13129 M6 standard drop-in T-nut, 45 series | 80/20 Inc. | 13129 | 20 each | 20 | 20 | $23.80 | CAD | B0041 |
 | MK-09 | t-nut | Drop-in T-nut M6, 30 series, 80/20 13117 | 80/20 Inc. | 13117 | 8 each | 8 | 8 | $10.40 | CAD | B0017 |
-| E4 | washer | M6 bonded sealing washer, Ø18 x 1.5 mm, stainless with EPDM (under the box's mounting screws) |  |  | 4 each | 4 | 0 | $2.40 | CAD | B0042 |
+| E4 | washer | M6 bonded sealing washer, Ø18 x 1.5 mm, stainless with EPDM (under the box's mounting screws) [substitute: Fastenal 1133165, Row wants M6 Ø18 x 1.5 mm stainless with EPDM] | Fastenal | 1133165 | 4 each | 4 | 0 | $1.02 | CAD | B0042 |
 
 ## Laser and beam path
 
-48 lines, $6,183 in FT-1.
+48 lines, $6,181 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
 | L6 | cable | Control cable, 3 x 16 AWG (1.3 mm2) + overall foil shield and drain, 300 V, PVC jacket, by the foot (the head's +-15 V) [substitute: AutomationDirect A3131603-1 (LUTZE Electronic), 3 x 16 AWG overall shielded PVC] | AutomationDirect | A3131603-1 | 8 ft | 8 | 8 | $18.40 | CAD | B0044 |
 | L7 | cable | Multi-pair cable, 4 twisted pairs 24 AWG, overall shield, by the foot (laser control: RTC4 LASER to the laser's DB-25) | AutomationDirect | Q8508-1 | 5 ft | 5 | 5 | $3.80 | CAD | B0045 |
 | L7 | cable | Multi-pair cable, 6 twisted pairs 24 AWG, overall foil and braid shield, by the foot (XY2-100, RTC4 SCAN HEAD to the head's DIGITAL IN) |  |  | 9 ft | 9 | 9 | $22.50 | CAD | B0043 |
-| L12 | clamp | Cushioned loop clamp, 1/4 in. ID, MS21919WCH4 (AS21919 class: cadmium-free steel band, chloroprene cushion), M5 mounting hole | an AS21919 clamp supplier | MS21919WCH4 | 5 each | 5 | 5 | $7.50 | CAD | B0047 |
+| L12 | clamp | Cushioned loop clamp, 1/4 in. ID, MS21919WCH4 (AS21919 class: cadmium-free steel band, chloroprene cushion), M5 mounting hole [substitute: Fastenal 0777616, Not an MS21919/AS21919 part: commercial stainless-band loop clamp with EPDM cushion] | Fastenal | 0777616 | 5 each | 5 | 5 | $5.40 | CAD | B0047 |
 | MK-10 | clamp | Draw latch (toggle clamp), small, stainless, latch body and catch each on 2 x M3 at 16 mm pitch, 40 mm apart across the seam |  |  | 2 each | 2 | 2 | $16.00 | CAD | B0046 |
 | L7 | connector | D-sub connector, 25 positions, solder cup, gender to suit each socket (DB-25) |  |  | 3 each | 3 | 3 | $9.00 | CAD | B0048 |
 | L7 | connector | D-sub connector, 9 positions, solder cup, gender to suit each socket (DE-9) |  |  | 3 each | 3 | 3 | $6.00 | CAD | B0049 |
@@ -191,11 +191,11 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Bed and piston drive
 
-72 lines, $7,829 in FT-1.
+72 lines, $7,824 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
-| H3 | clamp | AS21919WCH05 cushioned loop clamp, 5/16 in., stainless band (the well-block leads) |  | AS21919WCH05 | 1 each | 1 | 1 | $1.50 | CAD | B0139 |
+| H3 | clamp | AS21919WCH05 cushioned loop clamp, 5/16 in., stainless band (the well-block leads) [substitute: Fastenal 0776773, Galvanized steel band with EPDM cushion, not stainless and not an AS21919 part] | Fastenal | 0776773 | 1 each | 1 | 1 | $0.71 | CAD | B0139 |
 | MK-17 | clamp | One-piece clamp collar, 1/2 in. bore, 1-1/8 in. OD x 13/32 in., 2024 aluminum, #8-32 screw (FT-0 rod collar) | Ruland | CL-8-A | 0 each | 1 | 0 | $0.00 | CAD | B0140 |
 | MK-17 | clamp | One-piece clamp shaft collar, 2024 aluminum, 1/2 in. bore, 1-1/8 in. OD x 13/32 in. wide, #8-32 screw | Ruland | CL-8-A | 0 each | 1 | 0 | $0.00 | CAD | B0140 |
 | H2b | connector | Pluggable terminal block, 10 positions, 5.08 mm pitch: screw plug and its header (the heaters' and thermocouple's lead terminal block) |  |  | 1 each | 0 | 0 | $12.00 | CAD | B0141 |
@@ -235,7 +235,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-30 | made part (outside) | MK-30 T3 overflow cup (inside 7.4 x 58 x 20.7): CNC at Xometry, economy tier, with the drawing's callouts | Xometry | MK-30 on Xometry quote Q41-3987-0570 | 1 each | 0 | 0 | $162 | CAD | B0172 |
 | M2 | motion | Zaber X-VSR20A-E01 vertical lift stage, 20 mm travel, 100 N (the piston drive, under the floor) | Zaber | X-VSR20A-E01 | 1 each | 0 | 1 | $3,025 | CAD | B0176 |
 | MK-01 | nut | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | Bolt Depot | 2565 | 2 each | 2 | 0 | $0.36 | CAD | B0177 |
-| MK-25 | pin | Dowel pin, 4 mm dia x 8 mm, m6, stainless (T3 heater plate to substrate) |  |  | 2 each | 0 | 0 | $1.80 | CAD | B0178 |
+| MK-25 | pin | Dowel pin, 4 mm dia x 8 mm, m6, stainless (T3 heater plate to substrate) [substitute: Fastenal 0173224 (M4 x 10mm ISO 2338 A2 dowel), Fastenal lists M4 x 10, 16, 25 mm in this series but no M4 x 8 mm] | Fastenal | 0173224 (M4 x 10mm ISO 2338 A2 dowel) | 2 each | 0 | 0 | $0.90 | CAD | B0178 |
 | C5 | power supply | Zaber PS14S-48V37 power supply, 48 V 3.75 A, with its 48 V cord and IEC C13 to NEMA 5-15P AC cord (both stages) | Zaber | PS14S-48V37 | 1 each | 0 | 1 | $112 | CAD | B0179 |
 | M4 | raw stock | Ground flat stock for the FT-0 spreader bar, 1/2 x 1-1/4 in., cut to 48 x 12 x 30 with shims | McMaster-Carr |  | 0 each | 1 | 0 | $0.00 | CAD | B0180 |
 | H4 | raw stock | Machinable glass-mica ceramic (Macor) rod, 5/16 in. dia x 6 in., for the well blocks' standoffs (MK-03s, MK-24s: 12.7 long, cut on a diamond saw and drilled) | McMaster-Carr | 8489K75 | 113.6 mm | 56.8 | 56.8 | $51.13 | CAD | B0181 |
@@ -254,8 +254,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-15 | screw | Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts) | McMaster-Carr | 92290A321 | 4 each | 0 | 4 | $2.45 | CAD | B0196 |
 | MK-25 | screw | Socket set screw, M3 x 0.5 x 12 mm, dog point, stainless (T3 heater plate onto its rod) [substitute: Bolt Depot 8710, Cup point instead of dog point: Bolt Depot sells M3 18-8 dog point only up to 10 mm] | Bolt Depot | 8710 | 1 each | 0 | 0 | $0.12 | CAD | B0192 |
 | MK-04 | screw | Socket set screw, M3 x 0.5 x 8 mm, dog point, 18-8 stainless (heater plate onto the piston rod's dimple) | Bolt Depot | 25700 | 2 each | 1 | 1 | $0.22 | CAD | B0189 |
-| MK-07 | seal | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) |  |  | 4 each | 4 | 4 | $4.00 | CAD | B0197 |
-| H4 | seal | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves |  |  | 493.586 mm | 116.114 | 116.114 | $2.42 | CAD | B0198 |
+| MK-07 | seal | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) [substitute: Fastenal 33163, Row wants an M5 Dowty washer with an FKM lip] | Fastenal | 33163 | 4 each | 4 | 4 | $0.88 | CAD | B0198 |
+| H4 | seal | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves |  |  | 493.586 mm | 116.114 | 116.114 | $2.42 | CAD | B0197 |
 | MK-07 | seal | O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal) | MSC Industrial Supply | 45289303 | 1 each | 1 | 1 | $0.93 | CAD | B0200 |
 | MK-07 | seal | O-ring AS568-112 (1/2 in. ID x 3/32 in.), FKM (Viton) (rod seals on the Ø12.7 rod) | MSC Industrial Supply | 45289147 | 2 each | 2 | 2 | $0.52 | CAD | B0199 |
 | H3 | sensor | Omega KMTXL-062U-6 type K probe, 1/16 in. sheath, 6 in., ungrounded, molded transition, TT-K-24 lead (well block) | Omega (DwyerOmega) | KMTXL-062U-6 | 1 each | 1 | 1 | $45.00 | CAD | B0202 |
@@ -270,7 +270,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Recoater
 
-27 lines, $3,721 in FT-1.
+27 lines, $3,723 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -293,9 +293,9 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | M1c | motion | Zaber X-LSM100B-E03 linear stage, 101.6 mm travel, integrated controller, 104 mm/s, 25 N (recoater, cube) | Zaber | X-LSM100B-E03 | 0 each | 0 | 1 | $0.00 | CAD | B0226 |
 | M1d | motion | Zaber X-LSM150B-E03 linear stage, 152.4 mm travel, integrated controller, 104 mm/s, 25 N (recoater, box) | Zaber | X-LSM150B-E03 | 1 each | 0 | 0 | $3,004 | CAD | B0227 |
 | M3 | other | Vibration motor, 12 V, 11000 rpm, 130-size can Ø20.4 with flats, R9 x 7.2 weight (hopper doser) | LJ Device | QFF-130DHVZ-12290 | 1 each | 0 | 1 | $6.00 | CAD | B0228 |
-| M3 | rivet | Blind rivet, 3/32 in. dia, 304 stainless body and mandrel, grip to about 1/8 in. (two 0.79 mm walls) |  |  | 8 each | 0 | 4 | $1.20 | CAD | B0229 |
-| M3 | screw | Socket button head screw, M2 x 0.4 x 3 mm, 18-8 stainless (cord clamp, through wall A from inside) |  |  | 4 each | 0 | 2 | $1.00 | CAD | B0230 |
-| M3 | screw | Socket button head screw, M3 x 0.5 x 6 mm, 316 stainless (hopper end wall to the arm, from inside) | Bolt Depot | 22817 | 4 each | 0 | 2 | $0.44 | CAD | B0231 |
+| M3 | rivet | Blind rivet, 3/32 in. dia, 304 stainless body and mandrel, grip to about 1/8 in. (two 0.79 mm walls) | Fastenal | SSB3-2S (Fastenal SKU 0126709) | 8 each | 0 | 4 | $3.92 | CAD | B0229 |
+| M3 | screw | Socket button head screw, M2 x 0.4 x 3 mm, 18-8 stainless (cord clamp, through wall A from inside) [substitute: Fastenal 11511394 (M2-0.4 x 4mm A2-70 button head), 4 mm long, not 3 mm] | Fastenal | 11511394 (M2-0.4 x 4mm A2-70 button head) | 4 each | 0 | 2 | $0.32 | CAD | B0231 |
+| M3 | screw | Socket button head screw, M3 x 0.5 x 6 mm, 316 stainless (hopper end wall to the arm, from inside) | Bolt Depot | 22817 | 4 each | 0 | 2 | $0.44 | CAD | B0230 |
 | M3 | screw | Socket head cap screw, M3 x 0.5 x 6 mm, 316 stainless (carriage bracket to the X-LSM carriage) | Bolt Depot | 22468 | 8 each | 0 | 4 | $0.80 | CAD | B0182 |
 | M3 | screw | Socket head screw, M3 x 0.5 x 10 mm, 316 stainless, fully threaded (arm to the carriage bracket) | McMaster-Carr | 92290A115 | 2 each | 0 | 1 | $0.59 | CAD | B0487 |
 | M1d | screw | Socket head screw, M3 x 0.5 x 8 mm, 316 stainless, fully threaded (X-LSM base to the deck; stage shield foot; Ø25 sleeve flange) | McMaster-Carr | 92290A113 | 14 each | 0 | 11 | $4.00 | CAD | B0486 |
@@ -304,21 +304,21 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Gas panel and argon supply
 
-32 lines, $3,039 in FT-1.
+32 lines, $2,819 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
 | B6 | anchor | Simpson Strong-Tie Titen HD THD37400H screw anchor, 3/8 x 4 in., hex washer head, zinc plated, box of 50 | Simpson Strong-Tie (Nail Gun Depot) | THD37400H | 4 each | 4 | 4 | $5.51 | CAD | B0234 |
 | G2b | bracket | Header wall bracket for the 9103310, with its U-bolt (Harris 9103308), bolted to the stand's panel | Harris Products (Lincoln Electric) | 9103308 | 1 each | 0 | 0 | $40.00 | CAD | B0235 |
-| G10c | fitting | Brass gas adapter, CGA 022 (B-size 9/16-18 male) x 3/8 NPT male (in the RMC-104's inlet) | McMaster-Carr | 79215A713 | 1 each | 0 | 0 | $9.00 | CAD | B0242 |
-| G10d | fitting | Brass gas adapter, CGA 032 (5/8-18 female) x 1/4 NPT female, on the panel's valve bracket (FT-0, FT-1V) | McMaster-Carr | 7919A26 | 0 each | 1 | 1 | $0.00 | CAD | B0241 |
-| G10c | fitting | Brass hex bushing, 1/2 NPT male x 3/8 NPT female (in the RMC-104's inlet) | McMaster-Carr | 50785K66 | 1 each | 0 | 0 | $9.00 | CAD | B0240 |
+| G10c | fitting | Brass gas adapter, CGA 022 (B-size 9/16-18 male) x 3/8 NPT male (in the RMC-104's inlet) | McMaster-Carr | 79215A713 | 1 each | 0 | 0 | $9.00 | CAD | B0243 |
+| G10d | fitting | Brass gas adapter, CGA 032 (5/8-18 female) x 1/4 NPT female, on the panel's valve bracket (FT-0, FT-1V) | McMaster-Carr | 7919A26 | 0 each | 1 | 1 | $0.00 | CAD | B0242 |
+| G10c | fitting | Brass hex bushing, 1/2 NPT male x 3/8 NPT female (in the RMC-104's inlet) | McMaster-Carr | 50785K66 | 1 each | 0 | 0 | $9.00 | CAD | B0241 |
 | G7 | fitting | Male connector, 1/4 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Brennan N2404-04-04-SS), on G-04 | Brennan Industries | N2404-04-04-SS | 2 each | 2 | 2 | $47.98 | CAD | B0237 |
 | G1b | fitting | Male connector, 3/8 in. tube x 1/2 NPT male, 316 stainless (Swagelok SS-600-1-8), the RMC-104's outlet | Swagelok | SS-600-1-8 | 1 each | 0 | 0 | $30.00 | CAD | B0244 |
 | G7 | fitting | Male connector, 3/8 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Brennan N2404-06-04-SS) | Brennan Industries | N2404-06-04-SS | 7 each | 8 | 8 | $197 | CAD | B0238 |
-| G7 | fitting | Muffler/breather, sintered bronze, 1/4 NPT male (Parker EM25), on G-03's inlet | Parker Hannifin | EM25 | 1 each | 1 | 1 | $10.00 | CAD | B0243 |
+| G7 | fitting | Muffler/breather, sintered bronze, 1/4 NPT male (Parker EM25), on G-03's inlet [substitute: Fastenal 0469600, Pneumatic muffler, 1/4 NPT sintered bronze element with steel body] | Fastenal | 0469600 | 1 each | 1 | 1 | $4.82 | CAD | B0239 |
 | G2b | fitting | Pipe coupling, 1/2 NPT female both ends, brass, rated for cylinder pressure (3000 psig), between the 9005708 and the 9005700 |  |  | 1 each | 0 | 0 | $15.00 | CAD | B0236 |
-| G2b | fitting | Union bushing, 1.00-11.5 NPS RH x 1/2 NPT male, brass, 3000 psig (Harris 9005708), in the header's outlet | Harris Products (Lincoln Electric) | 9005708 | 1 each | 0 | 0 | $25.00 | CAD | B0239 |
+| G2b | fitting | Union bushing, 1.00-11.5 NPS RH x 1/2 NPT male, brass, 3000 psig (Harris 9005708), in the header's outlet | Harris Products (Lincoln Electric) | 9005708 | 1 each | 0 | 0 | $25.00 | CAD | B0240 |
 | G10 | fitting | Union tee, 3/8 in. tube OD, 316 stainless (Swagelok SS-600-3) | Swagelok | SS-600-3 | 3 each | 3 | 3 | $225 | CAD | B0245 |
 | G10b | furniture | Gas-cylinder process stand, 2 cylinders, welded 11-gauge steel, control panel on top, 1.5 in. straps (Justrite 35306) | Justrite | 35306 | 1 each | 1 | 1 | $522 | CAD | B0246 |
 | G2 | gas | Argon cylinder, size 300 (about 336 cu ft), UHP, CGA 580 valve: rental and first fill | local gas supplier |  | 2 each | 1 | 1 | $400 | CAD | B0247 |
@@ -328,8 +328,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | G1 | regulator | Argon flowmeter-regulator, 0-70 SCFH, CGA 580 inlet, 5/8-18 female outlet (CGA 032); ships with a 10 ft 3/16 in. ID hose with 5/8-18 male nuts (FT-0 and FT-1V) | McMaster-Carr | 78595A5 | 0 each | 1 | 1 | $0.00 | CAD | B0253 |
 | G1b | regulator | Inert-gas cylinder regulator, 0-145 psig delivery, CGA 580 inlet, 3000 psig max inlet, brass (Harris 25GX-145-580) | Baker's Gas & Welding (Harris) | 3000540 | 1 each | 0 | 0 | $149 | CAD | B0251 |
 | G2b | regulator | Two-cylinder header, left-hand (outlet at the left end), 1/2 in. brass, with its two cylinder valves (Harris 9103310) | Harris Products (Lincoln Electric) | 9103310 | 1 each | 0 | 0 | $200 | CAD | B0252 |
-| B6 | safety | 3/16 in. proof coil chain, grade 30, zinc plated steel, cut to length |  |  | 6 ft | 3 | 3 | $15.00 | CAD | B0254 |
-| B6 | safety | Snap hook for 3/16 in. chain, zinc plated steel, about 2-1/2 in. |  |  | 4 each | 2 | 2 | $12.00 | CAD | B0255 |
+| B6 | safety | 3/16 in. proof coil chain, grade 30, zinc plated steel, cut to length [substitute: Fastenal Fastenal SKU 44989, Row wants 6 ft cut to length. Fastenal's page headline price is $3120.00 for the 1500 ft spool] | Fastenal | Fastenal SKU 44989 | 6 ft | 3 | 3 | $12.48 | CAD | B0255 |
+| B6 | safety | Snap hook for 3/16 in. chain, zinc plated steel, about 2-1/2 in. [substitute: Fastenal 0500498, 3/16 in. x 2 in. zinc plated spring snap] | Fastenal | 0500498 | 4 each | 2 | 2 | $10.64 | CAD | B0254 |
 | G6 | screw | Button head socket screw, M4 x 0.7 x 10 mm, 18-8 stainless: the OX-6s' 4 x 4 boxes to the panel plate (G-07) and to their stand (G-06) | Bolt Depot | 6623 | 4 each | 4 | 4 | $0.32 | estimate | B0259 |
 | G1b | screw | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', gv_model JOINTS) |  |  | 4 each | 0 | 0 | $1.20 | estimate | B0256 |
 | G10 | screw | Socket head cap screw, M4 x 0.7 x 8 mm, 18-8 stainless: the valve brackets into M4 taps in the panel plate | Bolt Depot | 6392 | 8 each | 10 | 10 | $0.64 | estimate | B0190 |
@@ -337,18 +337,18 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | G10 | screw | Wood screw, #10 x 3/4 in., pan head, 18-8 stainless: the panel's two feet into the maple bench top (B1) [substitute: Bolt Depot 3882, Bolt Depot has no pan head wood screw in 18-8 #10] | Bolt Depot | 3882 | 4 each | 4 | 4 | $1.16 | estimate | B0257 |
 | G3b | seal | SWAK anaerobic pipe-thread sealant with PTFE, 6 cm3 tube (Swagelok MS-PTS-6), for the NPT joints | Swagelok | MS-PTS-6 | 1 each | 1 | 1 | $25.00 | estimate | B0260 |
 | G7 | valve | Precision flow-adjustment (needle) valve, metal-to-metal seat, brass, 1/4 NPT female x female, Cv 0.42 | McMaster-Carr | 7833K76 | 1 each | 1 | 1 | $41.68 | CAD | B0263 |
-| G7 | valve | Solenoid valve, 2-way normally closed, brass, 1/4 NPT, 24 VDC general-purpose coil (ASCO 8262G022): G-02 low flow, G-03 vent, G-04 trace-cell isolation | ASCO (Emerson) | 8262G022 24/DC | 3 each | 3 | 3 | $477 | CAD | B0261 |
+| G7 | valve | Solenoid valve, 2-way normally closed, brass, 1/4 NPT, 24 VDC general-purpose coil (ASCO 8262G022): G-02 low flow, G-03 vent, G-04 trace-cell isolation [substitute: AutomationDirect S301YH16V8BD7 (GC Valves), ASCO 8262G022 not sold by AutomationDirect. Same-spec brass 2-way NC 1/4 NPT 24 VDC GC Valves] | AutomationDirect | S301YH16V8BD7 | 3 each | 3 | 3 | $267 | CAD | B0261 |
 | G3b | valve | Solenoid valve, brass, normally closed, 24 VDC, DIN connector, 1/4 NPT female, Cv 0.58 (argon main valve G-01) | McMaster-Carr | 8077K237 | 1 each | 1 | 1 | $173 | CAD | B0264 |
 | G2b | valve | Station valve, 1/2 NPT male x CGA 580, the 25GX's nut on its outlet (Harris 9005700) | Harris Products (Lincoln Electric) | 9005700 | 1 each | 0 | 0 | $60.00 | CAD | B0262 |
 
 ## Gas nozzle and exhaust
 
-37 lines, $2,268 in FT-1.
+37 lines, $2,289 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
 | G4 | consumable | HEPA element, 0.3 um 99.97 %, 2-11/16 in. high, for the 5169K72 (McMaster 9179K14) | McMaster-Carr | 9179K14 | 1 each | 1 | 1 | $48.73 | CAD | B0266 |
-| MK-27 | consumable | High-temperature RTV silicone, 3 oz tube: MK-27b and MK-27d bonded to their bodies (fab/parts.py: 'RTV on the joint') |  |  | 1 each | 0 | 0 | $10.00 | estimate | B0265 |
+| MK-27 | consumable | High-temperature RTV silicone, 3 oz tube: MK-27b and MK-27d bonded to their bodies (fab/parts.py: 'RTV on the joint') | Fastenal | 0610144 | 1 each | 0 | 0 | $35.19 | estimate | B0265 |
 | G3b | fitting | Bulkhead union, 1/2 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-08-08-SS), box right and back walls | Brennan Industries | N2700-LN-08-08-SS | 2 each | 2 | 0 | $202 | CAD | B0272 |
 | G3b | fitting | Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS), box left wall | Brennan Industries | N2700-LN-06-06-SS | 1 each | 1 | 0 | $53.91 | CAD | B0271 |
 | G9 | fitting | Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS): G9's two, the diffuser's wall and the door vent | Brennan Industries | N2700-LN-06-06-SS | 2 each | 2 | 0 | $108 | estimate | B0271 |
@@ -383,7 +383,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | G3 | tube | Tube, 316 stainless, seamless, 1/4 in. OD x 0.035 in. wall, soft (ASTM A269), 6 ft lengths: MK-11a's feed and the trace sample's last run | McMaster-Carr | 89785K824 | 13.536 in | 13.536 | 7.828 | $5.19 | CAD | B0294 |
 | G7 | tube | Tube, PTFE, 1/4 in. OD x 0.047 in. wall (Pexco Altaflo 100-0250-047), 25 ft: trace sample, CB75 tap to G-04 | Pexco | 100-0250-047 | 37.803 in | 37.803 | 38.874 | $5.04 | CAD | B0295 |
 | G3b | valve | Check valve, cast brass, 3/4 NPT female, 0.1 psi cracking, 1/8 NPT tap (Control Devices CB75) | GoVets (Control Devices) | CB75 | 1 each | 1 | 1 | $81.61 | CAD | B0300 |
-| G9 | valve | Vent ball valve, 3/8 in., 316 stainless, through the top of the door |  |  | 1 each | 1 | 0 | $45.00 | estimate | B0299 |
+| G9 | valve | Vent ball valve, 3/8 in., 316 stainless, through the top of the door | Fastenal | 922205827 | 1 each | 1 | 0 | $40.45 | estimate | B0299 |
 
 ## Beam dump and cooling water
 
@@ -443,7 +443,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Control cabinet and wiring
 
-79 lines, $4,582 in FT-1.
+79 lines, $4,598 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -454,15 +454,15 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | H2b | breaker | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) | AutomationDirect | FAZ-C10-1-NA-SP | 1 each | 1 | 1 | $40.00 | CAD | B0353 |
 | C6 | breaker | Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main) | AutomationDirect | FAZ-C20-2-NA | 1 each | 1 | 1 | $79.00 | CAD | B0354 |
 | C6 | breaker | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control) | AutomationDirect | FAZ-C6-1-NA-SP | 2 each | 2 | 2 | $80.00 | CAD | B0355 |
-| C2 | cable | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) |  |  | 1 each | 1 | 1 | $10.00 | CAD | B0356 |
-| C6 | cable | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot |  |  | 4 ft | 4 | 4 | $6.00 | CAD | B0357 |
+| C2 | cable | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) [substitute: AutomationDirect C6A-STPBL-S7, Cat6a with an overall foil shield] | AutomationDirect | C6A-STPBL-S7 | 1 each | 1 | 1 | $19.50 | CAD | B0357 |
+| C6 | cable | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot |  |  | 4 ft | 4 | 4 | $6.00 | CAD | B0356 |
 | C2 | computer | Raspberry Pi 5, 4 GB (board only) | CanaKit | PI5-4GB | 1 each | 1 | 1 | $110 | CAD | B0358 |
 | C3 | computer | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | Waveshare | USB TO RS485 (SKU 17286) | 1 each | 1 | 1 | $12.99 | CAD | B0361 |
 | C1 | computer | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | Dell | Dell Pro Tower QCT1250 | 1 each | 1 | 1 | $1,010 | CAD | B0359 |
 | C2 | computer | microSD card, 32 GB, A1 class (Raspberry Pi OS for the Pi node) | PiShop.us | PiShop SKU 174 | 1 each | 1 | 1 | $21.95 | estimate | B0360 |
-| C6 | connector | NEMA 5-15P straight-blade plug, 15 A 125 V, industrial grade, for a 14/3 cord (cabinet cord) |  |  | 1 each | 1 | 1 | $15.00 | estimate | B0362 |
-| C6 | consumable | Heat-shrink tubing assortment, polyolefin 2:1 |  |  | 1 each | 1 | 1 | $12.00 | estimate | B0363 |
-| C6 | consumable | Spiral wrap, 1/2 in., black, 10 ft (the door devices' wires across the hinge) [substitute: AutomationDirect P-4 (Iboco SPIRALITE), Natural color] | AutomationDirect | P-4 | 1 each | 1 | 1 | $45.00 | estimate | B0364 |
+| C6 | connector | NEMA 5-15P straight-blade plug, 15 A 125 V, industrial grade, for a 14/3 cord (cabinet cord) | Fastenal | 0701958 | 1 each | 1 | 1 | $21.83 | estimate | B0362 |
+| C6 | consumable | Heat-shrink tubing assortment, polyolefin 2:1 [substitute: Fastenal 58663, Single-size colored kit] | Fastenal | 58663 | 1 each | 1 | 1 | $11.25 | estimate | B0364 |
+| C6 | consumable | Spiral wrap, 1/2 in., black, 10 ft (the door devices' wires across the hinge) [substitute: AutomationDirect P-4 (Iboco SPIRALITE), Natural color] | AutomationDirect | P-4 | 1 each | 1 | 1 | $45.00 | estimate | B0363 |
 | H2b H5 | controller | AutomationDirect SOLO SL4848-VR-D temperature controller, 1/16 DIN, 24 VDC, voltage-pulse out, RS-485 (zone 1 plate, zone 2 block) | AutomationDirect | SL4848-VR-D | 2 each | 1 | 2 | $286 | CAD | B0365 |
 | H2b | controller | DwyerOmega CN708 temperature limit controller, 24 VAC/VDC, latching (K2's limit) | Digi-Key | CN708 | 1 each | 1 | 1 | $213 | CAD | B0366 |
 | C3 | controller | MCC 128 analog input DAQ HAT for Raspberry Pi (8 ch, with its standoffs and stacking header) | Digilent | 6069-410-001 | 1 each | 1 | 1 | $199 | CAD | B0367 |
@@ -561,7 +561,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Monitoring
 
-62 lines, $12,115 in FT-1.
+62 lines, $12,119 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -572,7 +572,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | C7 | connector | Labfacility IM-K-FS type K miniature in-line socket (IEC green), XE-1102-001 | Labfacility | IM-K-FS (XE-1102-001) | 2 each | 2 | 2 | $7.54 | CAD | B0445 |
 | MON6 | connector | Labfacility IM-K-M miniature flat-pin plug, type K, IEC (XE-1100-001) | Digi-Key | XE-1100-001 | 2 each | 2 | 2 | $10.02 | CAD | B0444 |
 | MON2 | controller | Thorlabs LEDD1B T-Cube LED driver, 1200 mA (power supply not included) | Thorlabs | LEDD1B | 2 each | 2 | 2 | $760 | CAD | B0446 |
-| G6 | enclosure | Electrical box, 4 in. square, steel, 2-1/8 in. deep, for an OX-6 (G-06 on its stand, G-07 on the panel) |  |  | 2 each | 2 | 2 | $12.00 | CAD | B0447 |
+| G6 | enclosure | Electrical box, 4 in. square, steel, 2-1/8 in. deep, for an OX-6 (G-06 on its stand, G-07 on the panel) [substitute: Fastenal 0700698, 4 in. square, 2-1/8 in. deep, welded steel box with conduit knockouts and a bracket] | Fastenal | 0700698 | 2 each | 2 | 2 | $15.40 | CAD | B0447 |
 | MON6 | fitting | Swagelok SS-100-61BT bulkhead union, 316 SS, 1/16 in. tube, bored through (box-air probe) | Swagelok | SS-100-61BT | 1 each | 1 | 0 | $75.00 | CAD | B0448 |
 | MON5 | instrument | AE 28 V decoupler (phantom power for the sensor's preamp) with its 28 V supply |  |  | 1 each | 0 | 1 | $75.00 | estimate | B0449 |
 | MON8 | instrument | Pico Technology PicoScope 4824A, 8 channels, 20 MHz, 12-bit, USB 3.0 (without probes) | Pico Technology | PicoScope 4824A | 1 each | 1 | 1 | $2,999 | CAD | B0451 |
