@@ -59,6 +59,12 @@ OPTIONS = {
                 ("used X-LSM100A, eBay 900078608513 (BYU's rules for eBay first: about 3 office days, assumed)", ME, 5, 10,
                  B.APPROVE)],
         build_bd=0, extra_ft1=1),
+    "H": dict(
+        name="Used Zaber X-LSM150A from eBay (257294464067) for the recoater + Zaber piston on the card",
+        orders=[("Zaber X-VSR20A-E01 + PS14S-48V37 + X-USBDC", CARD, 3, 10, B.APPROVE),
+                ("used X-LSM150A, eBay 257294464067, expedited from Israel (eBay's estimate Dec 28-29 once paid; BYU's "
+                 "rules for eBay first: about 3 office days, assumed)", ME, 4, 8, B.APPROVE)],
+        build_bd=0, extra_ft1=1),
 }
 
 

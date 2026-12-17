@@ -43,8 +43,8 @@ SENSOR_LABEL = {
 }
 ORDER = list(SENSOR_LABEL)
 PANELS = [
-    ("ball_geared", "d40_one10", "BYU-built geared ball screw, one O-ring at 10 %: the net force sits near zero"),
-    ("ball_geared_preload", "d40_one10", "The same stage with a 40 N spring pulling the plate down"),
+    ("ball_direct", "d40_one10", "BYU-built ball screw, closed-loop motor, one O-ring at 10 %: net force near zero"),
+    ("ball_cl_preload", "d40_one10", "The same stage with a 40 N spring pulling the plate down"),
     ("thorlabs_mts50", "d40_one15", "Thorlabs MTS50 bridge, one O-ring in the drawn 15 % groove"),
     ("thorlabs_counter", "d40_one15", "The Thorlabs bridge with an 8 N spring lifting the rod-end block"),
 ]
@@ -77,8 +77,12 @@ def chart(rows):
         for y, k in zip(ys, keys):
             r = d[k]
             ax.plot([r["rms_um"], r["p99_um"]], [y, y], color=AXIS, lw=2, solid_capstyle="round", zorder=2)
-            ax.plot(r["rms_um"], y, "o", ms=8, color=C_RMS, mec=SURFACE, mew=2, zorder=3)
             ax.plot(r["p99_um"], y, "D", ms=7, color=C_P99, mec=SURFACE, mew=2, zorder=3)
+            ax.plot(r["rms_um"], y, "o", ms=8, color=C_RMS, mec=SURFACE, mew=2, zorder=4)
+            if r["rms_um"] > r["p99_um"]:     # a few huge layers (lost steps) lift the RMS above the 99th percentile
+                ax.text(max(r["rms_um"], r["p99_um"]) * 1.25, y,
+                        f"lost steps: worst layer {r['max_um']:.0f} µm",
+                        color=INK2, fontsize=8, va="center")
         ax.set_yticks(ys)
         ax.set_yticklabels([SENSOR_LABEL[k] for k in keys])
         ax.set_xscale("log")

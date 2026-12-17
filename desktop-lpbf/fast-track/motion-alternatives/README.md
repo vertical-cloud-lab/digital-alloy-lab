@@ -1,7 +1,9 @@
 # FT-1's two Zaber stages: what they need and what could replace them (issue 483)
 
-**First answer, Thu Dec 17, about 04:30 UTC.** It covers questions 1, 2 and 4 and the order rows. Question 3 (sensors,
-the camera and the loop simulation) and the CAD fit checks come later today.
+**Updated Thu Dec 17, about 05:00 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
+03:50 UTC. Since then: question 3 (sensors and the loop simulation, [section 3](#3-sensors-and-the-loop-simulation)),
+a second round of live reads (a used X-LSM150A, now option H), and a counter-spring for the Thorlabs bridge. The CAD
+fit checks for A and B come later today.
 
 ## The answer
 
@@ -20,9 +22,30 @@ the camera and the loop simulation) and the CAD fit checks come later today.
   - These are two vendors and two transactions, each under the $3,500 limit, so it isn't a split.
   - The piston layout is already drawn in `cad/ft_model.py` (`piston="thorlabs"`), and the lean plan of Dec 12 chose
     the same pair ([`../lean/README.md`](../lean/README.md#piston-stage-thorlabs-with-one-o-ring)).
+- **Add an 8 N spring lifting the bridge's rod-end block (new, from the loop simulation).**
+  - With one O-ring, the seal's drag (about 8 N) and the 4.2 N lifted nearly cancel. The stage then sometimes pushes
+    and sometimes pulls, and the platform shifts within the stage's backlash.
+  - The simulation gives 1.35 µm RMS layer error, with a worst layer of about 6 µm in a 20 mm build. With the spring
+    the stage always pulls, giving 0.71 µm RMS and a worst layer of 2.4 µm (model).
+  - The spring costs about $10-20 and goes on with the bridge pieces next week. The worst-case load on the stage
+    stays about 25 N, against the 35 N gate.
+- **If BYU can pay eBay, option H is cheaper and keeps the drawn piston.**
+  - A used X-LSM150A (the older generation of the drawn recoater) is on eBay: item 257294464067. It costs $999 or
+    best offer, plus $199 expedited shipping and an import fee due at delivery. The seller is a business with 4,098
+    feedback (99.9 %), the item ships from Israel, returns are accepted for 30 days, and it's the last unit.
+  - Pair it with a new X-VSR20A-E01 on the Zaber card order. Both axes are then Zabers on one chain, and the piston,
+    gland and brackets stay as drawn. That's about $4,500 plus tax and the import fee, with first coupons still about
+    Jan 27.
+  - The catches:
+    - it's used;
+    - the eBay route and the import fee need someone at BYU;
+    - its 26 mm/s top speed is below the 40 mm/s the powder studies spread at;
+    - its connector and knob positions must be checked against the deck before it goes in the box.
+  - It's the second choice, not the first, because A has no eBay paperwork and no used stage.
 - **First coupons: about Tue Jan 26 - Wed Jan 27, against about Thu Feb 4 for the requisition.** The requisition's
   date is Tue Feb 9 at the high end of the lead, and Tue Feb 16 if it takes 3 weeks to reach Zaber.
-- **It costs less, too:** about $5,500 for both stages, against about $6,000 for the two Zabers.
+- **It costs less, too:** about $5,500 for both stages and the bridge's pieces, against about $6,000 for the two
+  Zabers (both before tax).
 - **Why the recoater gets the card money:**
   - It lives inside the argon box, at 37-39 °C and in powder.
   - Its deck (MK-01), blade arm, shield and cordset gland are all drawn around the X-LSM150B.
@@ -54,21 +77,27 @@ the camera and the loop simulation) and the CAD fit checks come later today.
   `ft_model.py`'s shapes and cut about Mon Dec 21. This run's CAD check starts them today.
 - **The junction box JB1, through ME Orders:** it puts 48 V on the recoater cordset's pins, since the X-VSR20A used to
   carry the recoater's power and data.
+- **The counter-spring** (about 8 N lifting the rod-end block, about $10-20), with the bridge pieces.
 
-All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). It also has set B, if you'd rather
-build the piston.
+All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). It also has two other sets:
+
+- **Set H**, if BYU can pay eBay: the used X-LSM150A, with the X-VSR20A-E01, supply and X-USBDC on the Zaber card
+  order. That order comes to $3,183 before tax and $3,420.13 with tax, so shipping must stay under about $80.
+- **Set B**, if you'd rather build the piston. It's rebuilt from today's reads: StepperOnline's closed-loop kit from
+  its US warehouse, since issue 435's geared motor now ships from China, plus a 40 N spring.
 
 ### Ranked short list
 
 | Rank | Option | Cost now | First coupons | Verdict |
 |---|---|---|---|---|
-| 1 | **A.** Zaber recoater + Thorlabs KMTS50E/M piston, two card orders | about $5,500 | **about Jan 26-27** | do this |
-| 2 | **B.** Zaber recoater + BYU-built ball-screw piston (issue 435's B) | about $3,500-4,000 | about Jan 27 (Feb 2 if the ball screw comes late) | the cheapest way, if someone builds it over the break |
-| 3 | **C.** Both Zabers on one requisition (the plan of Dec 16) | about $6,000 | about Feb 4 (Feb 9 high, Feb 16 slow) | the fallback |
-| 4 | **D.** Zaber piston + BYU-built belt recoater in the box | about $3,500 | about Jan 27 | no: the box is drawn around the X-LSM150B |
-| 5 | **E.** Used X-LSM100A from eBay ($675) + Zaber piston | about $4,000 | about Jan 27, Ø40 only | no: no-feedback seller, no returns, BYU's eBay rules |
-| 6 | **F.** Cheap stages on both axes, Zabers later | about $500-2,000 | about Jan 27 if both builds finish | no: two new axes at once, one in the box |
-| 7 | **G.** As A, but a used MTS50-Z8 from eBay ($475) + new KDC101 | about $4,500 | as A | only if saving about $600 beats the paperwork |
+| 1 | **A.** Zaber recoater + Thorlabs KMTS50E/M piston with an 8 N counter-spring, two card orders | about $5,500 | **about Jan 26-27** | do this |
+| 2 | **H.** Used X-LSM150A from eBay (257294464067) + a new Zaber piston on the card | about $4,500 + import fee | about Jan 27 | the cheaper way to keep both Zabers and the drawn piston, if BYU can pay eBay and the import fee |
+| 3 | **B.** Zaber recoater + BYU-built ball-screw piston (closed-loop kit, 40 N spring) | about $3,500 | about Jan 27 (Feb 2 if the ball screw comes late) | the cheapest way, if someone builds it over the break |
+| 4 | **C.** Both Zabers on one requisition (the plan of Dec 16) | about $6,000 | about Feb 4 (Feb 9 high, Feb 16 slow) | the fallback |
+| 5 | **D.** Zaber piston + BYU-built belt recoater in the box | about $3,500 | about Jan 27 | no: the box is drawn around the X-LSM150B |
+| 6 | **E.** Used X-LSM100A from eBay ($675) + Zaber piston | about $4,000 | about Jan 27, Ø40 only | no: no-feedback seller, no returns, and too short for the T3 |
+| 7 | **F.** Cheap stages on both axes, Zabers later | about $500-2,000 | about Jan 27 if both builds finish | no: two new axes at once, one in the box |
+| 8 | **G.** As A, but a used MTS50-Z8 from eBay ($475) + new KDC101 | about $4,500 | as A | only if saving about $600 beats the paperwork |
 
 - The details for each option are in [`options.csv`](options.csv): cost, in-hand date, CAD and box fit, controller
   and ftctl work, commissioning, and risks.
@@ -78,7 +107,7 @@ build the piston.
 ## 1. What each stage has to do
 
 From `parts.csv`, the CAD, `ftctl`, `analysis/out/fea/struct.md` and `thermal.md`, the bed-recoater and BYU-built
-studies, and issue 422's feed-piston branch. Issue 422 keeps the vibrated hopper, so there's no third axis. Every row,
+studies, and issue 422's feed-piston study ([`../feed-piston/README.md`](../feed-piston/README.md)). Issue 422 keeps the vibrated hopper, so there's no third axis. Every row,
 with its source, is in [`requirements.csv`](requirements.csv).
 
 ### Piston (X-VSR20A-E01 today)
@@ -120,13 +149,17 @@ with its source, is in [`requirements.csv`](requirements.csv).
 
 Every read is in [`reads/`](reads/). `direct-2026-12-17.csv` holds this run's own page reads: Zaber, plus Thorlabs
 and eBay item pages through the Pi rig. `new-`, `used-` and `sensors-2026-12-17.csv` hold the research agents' tables.
-Each row says whether it is a page read, a search snippet or blocked.
+`round2-2026-12-17.csv` (and its notes, [`round2-2026-12-17.md`](reads/round2-2026-12-17.md)) is the second round,
+03:51-04:11 UTC, all page reads through the rig. Each row says whether it is a page read, a search snippet or blocked.
 
 - **Used and eBay.**
   - **Gone or unsure:**
     - The one used X-VSR20A (eBay 257296265193, $899) sold on Dec 6.
-    - The used X-LSM150A listed from Israel at $999 + $199 has no item number, since eBay search refuses automated
-      reads, even through the rig.
+  - **The used X-LSM150A now has an item number** (round 2, read through the seller's store page): eBay
+    257294464067, $999 or best offer + $199 expedited + an import fee due before delivery, from Israel, delivery
+    Dec 28-29, 30-day returns. The seller is a business with 4,098 feedback (99.9 %). Zaber's page for the new
+    X-LSM150A gives the same 152.4 mm travel, ASCII protocol and M8 chain as FT-1's stage, <3 µm repeatability, and
+    26 mm/s at most. This is option H.
   - **Zabers from one US seller** (page reads): the X-LSM100A at $675 or best offer, the X-LSM200A at $700 and the
     X-LSM050A at $650. The seller has no feedback and takes no returns.
   - **Other used units:**
@@ -146,13 +179,17 @@ Each row says whether it is a page read, a search snippet or blocked.
     - Trinamic's PD42-3-1140 PANdrive with encoder, $324.22 (17 in stock at Digi-Key);
     - Pololu Tic 36v4, $64.95;
     - Teknic ClearPath-SD, $293, ships in 3 days;
-    - StepperOnline's closed-loop kits, about $48-80 (snippets).
+    - StepperOnline's closed-loop kit 1-CL42T-S05-V41 (NEMA 17, 1000-line encoder, CL42T driver), $48.86 + $7.45
+      from its US warehouse (page read in round 2). Issue 435's geared motor, the 17HS15-1684S-PG5, now shows only
+      China and Germany, and its gearbox lists up to 3° of backlash (about 33 µm at a 4 mm lead).
   - **Screw stages:**
     - a THK KR26 module, $925 (lead time from sales);
     - Misumi LX from $447.60;
     - vxb's SFU1204 150 mm stage ($125-334, 5-10 days to ship);
     - issue 435's parts for its BYU-built stages: the piston's about $290-300, and the belt recoater's about
-      $210-235.
+      $210-235. In round 2 the ball-screw kit showed delivery Jan 7, and the iGaging indicator rose to $119.95.
+      Amazon then stopped the run ("Continued access by an unauthorized AI agent violates Amazon's Conditions of
+      Use"), so the rails weren't re-read.
 - **Open-source designs.**
   - **Printer Z axes:** the Voron Trident, Prusa MK4, RatRig V-Core 4 and Jubilee all use T8 lead screws on NEMA 17s.
     The Jubilee's T8×2 on 0.9° motors gives 5 µm a full step.
@@ -165,12 +202,109 @@ Each row says whether it is a page read, a search snippet or blocked.
   - So research machines buy catalog vertical stages, and hobby builds use lead screws. Issue 435's ball-screw piston
     sits between the two.
 
-## 3. Sensors, the camera and the loop simulation (later today)
+## 3. Sensors and the loop simulation
 
-- The KDC101 closes its own loop on the motor encoder, so the Thorlabs bridge needs no extra sensor. A 1 µm indicator
-  checks it at commissioning.
-- For a BYU-built piston, [`loop_sim.py`](loop_sim.py) compares open loop, the motor's encoder, DRO scales,
-  indicators, a magnetic encoder and a Pi camera on a scale. Its write-up and a chart follow later today.
+**Short answer:** the net force on the piston matters more than the sensor.
+
+- That force is the weight lifted minus the seal's drag. If it keeps one sign, the nut stays on one flank. A stage on
+  its own motor encoder then lands each layer to about 0.3-0.7 µm RMS (model).
+- If the force nears zero, the platform floats in the backlash, and a sensor can only partly rescue it.
+- So each option gets a spring, not a sensor in the loop. A 1 µm indicator checks the layers at commissioning.
+
+### What the simulation does
+
+[`loop_sim.py`](loop_sim.py) steps a piston down through a 20 mm build: 667 layers of 30 µm, and 1,333 of 15 µm,
+over 30 random seeds a case. [`loop_report.py`](loop_report.py) writes [`out/loop_sim.md`](out/loop_sim.md) (every
+case) and the chart below. Every input in the script is labeled published, model or estimate.
+
+- **Stage errors:**
+  - lead error (screw grade, once-per-turn wobble, random pitch error);
+  - the motor's microstep error;
+  - lost steps when running open loop;
+  - backlash, entered by the sign of the net force;
+  - compliance under the seal's scattering drag;
+  - a slow thermal drift.
+- **Three ways to run it:**
+  - **open loop;**
+  - **on the motor's encoder**, which corrects the motor but not the screw or the nut;
+  - **with an outside sensor** on the rod-end block. The controller creeps in from above and never moves up.
+- **Sensor errors:** resolution, noise (averaged), the error within one period of its scale, and the drift of its
+  mount. The sensors and their numbers are in [`sensors.md`](sensors.md).
+
+![Simulated layer error by sensor, four piston setups](out/loop_sim.png)
+
+### Results, 30 µm layers (RMS / worst layer, µm, mean of 30 seeds; model)
+
+| Piston setup | Net force stepping down (W - f) | Motor alone | + 1 µm indicator | + 1 µm DRO scale | + Pi camera, 1X |
+|---|---|---:|---:|---:|---:|
+| Zaber X-VSR20A, two O-rings at 15 % (as drawn; options C and H) | pulls, -12 ± 4 N | 0.69 / 7.5 | | | |
+| Zaber X-VSR20A, one O-ring at 15 % | -3.8 ± 2 N: floats in about 7 % of layers | 2.44 / 10.1 | | | |
+| Thorlabs bridge, one O-ring at 15 % (option A as first written) | -3.8 ± 2 N | 1.35 / 5.9 | 0.90 / 2.9 | 0.88 / 2.6 | 0.44 / 1.5 |
+| **Thorlabs bridge + 8 N counter-spring (option A)** | **pulls, -12 ± 2 N** | **0.71 / 2.4** | 0.93 / 3.1 | 0.93 / 2.7 | 0.44 / 1.5 |
+| Ball screw, closed-loop kit, two O-rings at 15 %, no spring | pulls, -12 ± 4 N | 1.11 / 11.2 | 0.86 / 2.8 | 0.89 / 2.2 | 0.19 / 0.67 |
+| Ball screw, closed-loop kit, one O-ring at 10 %, no spring | -0.2 ± 1.5 N: floats | 8.50 / 15.7 | 0.83 / 2.7 | 0.87 / 2.1 | 0.20 / 0.74 |
+| **Ball screw, closed-loop kit + 40 N spring, two O-rings (option B)** | **pushes, +28 ± 4 N** | **0.73 / 2.4** | 0.85 / 2.8 | 0.89 / 2.2 | 0.19 / 0.71 |
+| Ball screw, geared stepper (gearbox play up to 3°), one O-ring at 10 %, no spring | floats in a 40 µm gap | 22.9 / 40.6 | 4.0 / 11.5 | 4.1 / 10.7 | 4.0 / 10.1 |
+| Ball screw, geared stepper + 40 N spring | pushes, +40 ± 1.5 N | 0.50 / 8.3 (lost steps) | 0.78 / 2.6 | 0.79 / 2.0 | 0.21 / 0.72 |
+
+"Motor alone" is the motor's encoder for the Zaber, the Thorlabs and the closed-loop kit, and open loop for the
+geared stepper.
+
+What it shows:
+
+- **A spring beats a sensor where the force floats.**
+  - The Thorlabs bridge drops from 1.35 to 0.71 µm RMS with the counter-spring, and its worst layer from 5.9 to
+    2.4 µm.
+  - The BYU-built screw's worst layer drops from 11-16 µm to 2.4 µm with its spring.
+- **Where the force keeps its sign, a 1 µm indicator or DRO scale in the loop makes things slightly worse,** about
+  0.9 µm RMS against 0.5-0.7 µm. Its own noise and its error within a 20 µm period land in every layer, and the motor
+  alone already beats it. The one thing it adds is catching an open-loop stepper's lost steps (the geared stepper's
+  worst layer: 8.3 µm alone, 2.6 µm with the indicator). These are checking tools, not loop sensors, at this level.
+- **Only sub-micron sensors improve on a preloaded stage:**
+  - the camera on a grating at 1X: 0.2-0.45 µm RMS;
+  - the LVDT: 0.2-0.45 µm;
+  - the 0.1 µm indicator: 0.3-0.5 µm.
+
+  They aren't needed for 30 µm layers, where 3 µm is a tenth of a layer.
+- **A floating platform with more play than the layer is beyond any sensor here.** The geared stepper's gearbox
+  play (up to 3° at the gearbox, about 33 µm at the screw) lets the platform drop past the target. A controller that
+  only moves down can't undo that. With every sensor it stays at about 4 µm RMS and 10-11 µm worst.
+- **The model is kinder to sensors than the machine will be.** In the model the platform shifts in its gap between
+  layers, before the sensor reads. On FT-1 the shift would come from the blade's drag or the hopper's vibration
+  during the spread, after the read. So a floating platform should be fixed with a spring, whatever the sensor.
+- **The Zaber is fine as drawn, but keep both O-rings with it.**
+  - With two O-rings at 15 % the drag always wins: 0.69 µm RMS.
+  - With one O-ring it floats in some layers. The rows here use its loaded backlash, <10 µm at 10 N; unloaded it
+    is <35 µm (Zaber's page), so those rows are optimistic.
+- **15 µm layers:** RMS within about 0.2 µm of the table, except the floating geared stepper. Its 40 µm gap is now
+  nearly three layers, so it rises to about 12 µm RMS with any sensor (`out/loop_sim.md`).
+- **The total height over 20 mm** is off by 2-4 µm for the Thorlabs bridge and the ball screw on its encoder, and
+  about 24 µm for the Zaber (its 50 µm accuracy grade, which the plan doesn't need). With an outside sensor it's
+  0.2-2 µm.
+
+### Sensors: what each could do, and where it would go
+
+The full table, with every number labeled, is in [`sensors.md`](sensors.md).
+
+| Sensor | Resolution | Noise or repeatability | Drift | Update | Price (read Dec 17) | Mount |
+|---|---|---|---|---|---|---|
+| Glass DRO scale, 5 µm | 5 µm (published) | error within its 20 µm period not published (1 µm assumed) | glass about 8 ppm/K (published) | quadrature, fast | $46.99 VEVOR (gone by round 2) | outside, beside the rod-end block |
+| Glass DRO scale, 1 µm (Sino KA300/KA500) | 1 µm (published) | not published (0.5 µm assumed, 1.5 µm for a poor head) | as above | quadrature | $84-111 on eBay, from China, Jan 5-29 | as above |
+| Digital indicator, iGaging, data port | 1.27 µm (published) | 0.8 µm (estimate) | not published | not published | $119.95 | outside, on the rod's axis under the rod end |
+| Digital indicator, Mitutoyo 1 µm with SPC | 1 µm (published) | 2 µm repeatability (published) | not published (0-40 °C range) | 0.2-0.3 s with USB-ITN-F (published) | $345.86 (543-792B-12, no restock date) + USB-ITN-F $235-269 | as above |
+| Pi HQ camera at 1X on a grating, with a fixed reference grating | 1.55 µm a pixel (model) | about 0.15 µm a frame, 8 frames (estimate) | reference cancels most; 0.3 µm/K (estimate) | 10 fps (published) | HQ sold out; CM3 $29.25 or IMX519 $35.67 + optics; 1X telecentric lens $645 in stock | outside, looking sideways at the L-arm; shrouded and lit |
+| LVDT probe (Mahr P2004) | amplifier | 0.1 µm (published) | 0.15 µm/K (published) | fast | $799.95 + amplifier | outside; ±2 mm range, a checker |
+| Eddy-current (Micro-Epsilon) | 0.02 µm (published) | powder on the target reads as a gap | <0.15 µm/K (published) | kHz | quote | **the one head that can sit inside the box**, under the plate |
+
+- **Every sensor but the eddy-current head sits outside the box,** beside or under the rod-end block, where the air is
+  about 27 °C. The published operating ranges stop at 40-80 °C.
+- **From there it reads the carriage, not the bed.** About 1.2 µm/K per 100 mm of steel rod and plate lies between
+  them (model), so step only once the bed is at its steady temperature.
+- **For the camera,** the HQ (IMX477, 1.55 µm pixels) is sold out or on a 32-week lead. An in-stock IMX708 or IMX519
+  board with reworked optics, or Edmund's $645 1X telecentric lens on a C-mount camera, would do. At about $700-800
+  it's the best-performing sensor here, but only a bench test would show its real noise.
+- **For the recoater, no sensor is needed.** Its parks need ±0.1-0.5 mm (`requirements.csv` R7), and the blade's
+  height repeats with the guide, not the drive.
 
 ## 4. The intermediate route (option A) in detail
 
@@ -186,6 +320,9 @@ Each row says whether it is a page read, a search snippet or blocked.
   - These are rough shapes so far. They need hole patterns (the stage's M4 and M3 taps) and a clash check on the Ø40
     bed. The lean plan's checks were on the T3.
   - The gland MK-07 is unchanged, run with one O-ring.
+  - **New:** an 8 N counter-spring lifts the rod-end block, so the stage always pulls on the down steps
+    ([section 3](#3-sensors-and-the-loop-simulation)). A constant-force spring, or an extension spring from the tower
+    plate, keeps the force nearly the same over the 20 mm stroke.
   - The recoater's cordset ends in the junction box JB1 instead of the X-VSR20A's receptacle. That replaces M1e's
     field-wireable M8 male, which had an 8-week lead time.
 - **ftctl.**
@@ -201,7 +338,10 @@ Each row says whether it is a page read, a search snippet or blocked.
 - **Commissioning.**
   - Measure the one-O-ring breakout with a force gauge before the stage goes on. The drag plus the 4.2 N lifted
     must stay under 35 N, the ×1.25 gate on the stage's 44 N. This run's estimate is about 25 N.
-  - Step 30 µm ten times from above with a 1 µm indicator on the rod-end block.
+  - Fit the counter-spring and measure the running drag again. With the spring, the stage pulls the drag plus
+    3.8 N on the way down (about 25 N at breakout) and pushes the drag minus 3.8 N on the way up, both under 35 N.
+  - Step 30 µm ten times from above with a 1 µm indicator on the rod-end block. Every step should read 30 ± 3 µm,
+    including the indicator's 2 µm repeatability. The simulation expects 0.7 µm RMS and 2.4 µm at worst over a build.
   - Check the box's leak-down with one O-ring.
   - Set the KDC101's soft limits so the rod can't reach the gland or the stage's ends.
   - `commission.py`'s `hot_piston_test` loses Zaber's stall flag. It uses the KDC101's position error instead.
@@ -217,16 +357,34 @@ Each row says whether it is a page read, a search snippet or blocked.
   - Thorlabs' KMTS50E/M and PAA701;
   - the eBay item pages;
   - Digi-Key, Pololu and Teknic stock.
-- **Snippets, not opened:** StepperOnline, most used listings and some Amazon lines. Issue 435's BYU-built prices
-  were read on Dec 14 and not re-read.
-- **Modeled:** the dates (`dates.py` on `shop/byu_orders.py`). The loads, moments and temperatures are from the
-  repo's FE and thermal runs.
+  - **Round 2 (03:51-04:11 UTC):**
+    - the used X-LSM150A (eBay 257294464067) and Zaber's X-LSM150A page;
+    - StepperOnline's closed-loop kit and geared motor;
+    - AutomationDirect, Penn Tool and TEquipment;
+    - Edmund's telecentric lenses, Pi camera stock, and the eBay DRO scales.
+- **Snippets, not opened:** most used listings and some Amazon lines. Issue 435's rail and coupler prices are from
+  Dec 14.
+- **Blocked, and left alone:**
+  - Amazon, after one read ("Continued access by an unauthorized AI agent violates Amazon's Conditions of Use");
+  - Zoro (a slide check);
+  - Arducam (Cloudflare);
+  - eBay's search pages.
+- **Modeled:**
+  - the dates (`dates.py` on `shop/byu_orders.py`);
+  - every layer-error number in section 3 (`loop_sim.py`), from published, modeled and estimated inputs that are
+    labeled in the script;
+  - the loads, moments and temperatures, from the repo's FE and thermal runs.
 - **Estimated:**
-  - one O-ring's drag at 15 % (half of two);
+  - one O-ring's drag at 15 % (half of two). The seal's drag is the biggest unknown in section 3, and `struct.md`
+    says to measure it on the bench;
+  - the counter-spring's 8 N and the BYU-built stage's 40 N;
+  - the floating model (within 1 N of zero, the platform sits anywhere in its gap);
+  - sensor noise and within-period error where makers don't publish them, and the camera's 1/10 pixel;
   - the crash-force cap;
-  - the bridge pieces' price ($150-250) and JB1's ($20-50);
+  - the bridge pieces' price ($150-250), JB1's ($20-50) and the spring's ($10-20);
   - the bridge's 0-1 extra commissioning day;
-  - Zaber's 3-10 business days to Provo with customs.
+  - Zaber's 3-10 business days to Provo with customs;
+  - the used X-LSM150A's 3 office days for BYU's eBay rules.
 - **Search budget:** this run's web-search budget, shared by its research agents, ran out at about 03:25 UTC. Reads
   after that are direct page reads only.
 
@@ -235,8 +393,10 @@ Each row says whether it is a page read, a search snippet or blocked.
 | File | What it is |
 |---|---|
 | [`requirements.csv`](requirements.csv) | what each stage must do, accurate vs repeatable vs precise, and where it comes from |
-| [`options.csv`](options.csv) | the seven options: cost, routes, dates, CAD and box fit, controller and ftctl work, commissioning, risks |
-| [`orders-thursday.csv`](orders-thursday.csv) | the order rows: set A (recommended) and set B (BYU-built piston) |
+| [`options.csv`](options.csv) | the eight options: cost, routes, dates, CAD and box fit, controller and ftctl work, commissioning, risks |
+| [`orders-thursday.csv`](orders-thursday.csv) | the order rows: set A (recommended), set H (used X-LSM150A + Zaber piston) and set B (BYU-built piston) |
 | [`dates.py`](dates.py), [`out/dates.md`](out/dates.md), [`out/dates.csv`](out/dates.csv) | in-hand and first-coupon dates per option |
 | [`reads/`](reads/) | the live reads |
-| [`loop_sim.py`](loop_sim.py) | the loop simulation (draft; write-up later today) |
+| [`loop_sim.py`](loop_sim.py), [`loop_report.py`](loop_report.py) | the loop simulation (about 7 min on 4 cores) and its tables and chart |
+| [`out/loop_sim.md`](out/loop_sim.md), [`out/loop_sim.csv`](out/loop_sim.csv), [`out/loop_sim.png`](out/loop_sim.png) | every simulated case at 30 and 15 µm |
+| [`sensors.md`](sensors.md) | the sensors for question 3, every number labeled published, model or estimate |

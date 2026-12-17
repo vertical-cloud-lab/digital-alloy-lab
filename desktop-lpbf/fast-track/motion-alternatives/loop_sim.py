@@ -36,7 +36,7 @@ sub-division error (scales), and the drift of its mount.
 Every number in STAGES and SENSORS is labeled published (with its source), model, or estimate. Results:
 out/loop_sim.csv (every stage x sensor x layer case x seed) and out/loop_sim.md (the summary table).
 
-Run: python loop_sim.py            (about 5 min; then python loop_report.py for the table and chart)
+Run: python loop_sim.py            (about 7 min on 4 cores; then python loop_report.py for the tables and chart)
 """
 from __future__ import annotations
 
@@ -114,22 +114,30 @@ STAGES = [
           sources="published: lead 1.2192 mm/rev, 200 steps, accuracy 50 um over 20 mm, repeatability < 1 um, "
                   "loaded backlash < 10 um (Zaber page). estimate: wobble, microstep fraction, stiffness, MIM"),
     Stage("ball_geared", "SFU1204 C7 ball screw, 5.18:1 geared NEMA 17", lead_um=4000.0, gear=5.18, steps_rev=200,
-          grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05, backlash_um=25.0,
+          grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05, backlash_um=40.0,
           k_n_per_um=10.0, mim_um=0.5, p_lost=2e-3,
-          sources="published: C7 +-50 um/300 mm (THK, via stage_notes.md); 4 mm lead; 5.18:1. estimate: wobble "
-                  "12 um p-p (C5 is 8), gearbox ~1 deg (11 um) + nut play 10-15 um, stiffness, MIM, lost-step rate"),
+          sources="published: C7 +-50 um/300 mm (THK, via stage_notes.md); 4 mm lead; 5.18:1; gearbox backlash "
+                  "<= 3 deg at no load (StepperOnline 17HS15-1684S-PG5 page, read 2026-12-17), up to 33 um at the "
+                  "4 mm lead. estimate: wobble 12 um p-p (C5 is 8), nut play 5-10 um, stiffness, MIM, lost-step "
+                  "rate"),
     Stage("ball_direct", "SFU1204 C7 ball screw, closed-loop NEMA 17 direct", lead_um=4000.0, gear=1.0,
           steps_rev=200, grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05, backlash_um=15.0,
           k_n_per_um=10.0, mim_um=0.5, p_lost=2e-3,
-          sources="published: C7 +-50 um/300 mm; 4 mm lead (20 um a full step). estimate: as ball_geared, "
-                  "no gearbox play"),
+          sources="published: C7 +-50 um/300 mm; 4 mm lead (20 um a full step); StepperOnline's closed-loop kit "
+                  "1-CL42T-S05-V41 (US warehouse, read 2026-12-17), 1000-line encoder, 4000 counts a turn "
+                  "(stage_notes.md), 1 um at the nut. estimate: as ball_geared, no gearbox play"),
+    Stage("ball_cl_preload", "SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload", lead_um=4000.0,
+          gear=1.0, steps_rev=200, grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05,
+          backlash_um=15.0, k_n_per_um=10.0, mim_um=0.5, p_lost=2e-3,
+          sources="as ball_direct (the US-stock closed-loop kit), with a 40 N extension spring pulling the "
+                  "platform down (the load case adds it)"),
     Stage("t8_antibacklash", "T8 lead screw (4 mm lead), anti-backlash nut, NEMA 17 direct", lead_um=4000.0,
           gear=1.0, steps_rev=200, grade_um_300=150.0, wobble_pp_um=25.0, pitch_rand_um=4.0, ms_frac=0.05,
           backlash_um=8.0, k_n_per_um=3.0, mim_um=1.5, p_lost=3e-3,
           sources="estimate: rolled trapezoidal screws publish no grade here; spring nut keeps play low until the "
                   "load beats its spring; plastic nut is soft (k) and sticky (MIM)"),
     Stage("ball_geared_preload", "SFU1204 C7, geared, 40 N spring preload", lead_um=4000.0, gear=5.18,
-          steps_rev=200, grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05, backlash_um=25.0,
+          steps_rev=200, grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05, backlash_um=40.0,
           k_n_per_um=10.0, mim_um=0.5, p_lost=2e-3,
           sources="as ball_geared, with a 40 N extension spring pulling the platform down (load case adds it)"),
     Stage("t8_preload", "T8 lead screw, anti-backlash nut, 40 N spring preload", lead_um=4000.0, gear=1.0,
@@ -163,7 +171,7 @@ LOADS = [
     Load("t3_one10", "T3, one O-ring at 10 %", weight_n=22.0, f_mean_n=4.4, f_sd_n=1.5,
          sources="model: 22.0 N of T3 stack (pareto/byu-built/checks.md); friction as d40_one10"),
 ]
-PRELOAD_N = {"ball_geared_preload": 40.0, "t8_preload": 40.0,   # springs pulling the platform down add to W
+PRELOAD_N = {"ball_geared_preload": 40.0, "ball_cl_preload": 40.0, "t8_preload": 40.0,   # pulling down adds to W
              "thorlabs_counter": -8.0}                            # a spring lifting it takes from W
 
 # Sensors (published numbers from the sensors research where read; see sensors.csv and the README's section 3)

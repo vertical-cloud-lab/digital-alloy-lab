@@ -52,3 +52,13 @@ Approval Thu Dec 17. First tracks on FT-0 about Thu Jan 14; FT-1's first coupons
 - Ready: Tue Dec 29 - Thu Jan 7 (build days after the last part: 0)
 - **First coupons: about Wed Jan 27** (Wed Jan 27 at the low end of the leads, Wed Jan 27 at the high end; Wed Jan 27 if 350 EB is closed over the break)
 
+## H. Used Zaber X-LSM150A from eBay (257294464067) for the recoater + Zaber piston on the card
+
+| Order | Route | Vendor has it | In hand (expected) | If 350 EB is closed over the break |
+|---|---|---|---|---|
+| Zaber X-VSR20A-E01 + PS14S-48V37 + X-USBDC | Sterling's card | Thu Dec 17 | Tue Dec 22 - Wed Jan 6 | Wed Jan 6 |
+| used X-LSM150A, eBay 257294464067, expedited from Israel (eBay's estimate Dec 28-29 once paid; BYU's rules for eBay first: about 3 office days, assumed) | ME Orders | Fri Dec 18 | Mon Dec 28 - Tue Jan 5 | Tue Jan 5 |
+
+- Ready: Mon Dec 28 - Wed Jan 6 (build days after the last part: 0)
+- **First coupons: about Wed Jan 27** (Wed Jan 27 at the low end of the leads, Wed Jan 27 at the high end; Wed Jan 27 if 350 EB is closed over the break)
+

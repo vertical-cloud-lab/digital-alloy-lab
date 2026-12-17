@@ -38,55 +38,55 @@ Simulated, 30 seeds a case. The error is each layer's thickness minus its target
 
 | Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
 |---|---:|---:|---:|---:|
-| Open loop | 1.60 | 5.79 | 18.98 | 12.7 |
-| Motor encoder only | 1.54 | 4.17 | 18.58 | 3.6 |
-| DRO glass scale, 5 µm | 2.51 | 5.26 | 6.06 | 1.3 |
-| DRO glass scale, 1 µm, poor interpolation | 2.08 | 3.30 | 3.69 | 1.0 |
-| DRO glass scale, 1 µm | 0.80 | 1.72 | 2.05 | 0.5 |
-| Indicator, iGaging 1.27 µm | 1.25 | 3.30 | 4.25 | 0.8 |
-| Indicator, Mitutoyo 1 µm | 0.79 | 2.02 | 2.63 | 0.7 |
-| Indicator, Sylvac 0.1 µm | 0.31 | 0.78 | 1.01 | 0.4 |
-| Length gauge, Heidenhain ST 3078 | 0.45 | 1.11 | 1.42 | 0.4 |
-| LVDT probe, Mahr P2004 | 0.21 | 0.50 | 0.69 | 0.2 |
-| Magnetic encoder, AS5311 | 0.55 | 1.37 | 1.91 | 1.3 |
-| Pi HQ camera, 0.25X | 0.41 | 1.02 | 1.33 | 0.4 |
-| Pi HQ camera, 1X, grating | 0.21 | 0.51 | 0.73 | 0.3 |
+| Open loop | 2.40 | 8.34 | 29.60 | 12.7 |
+| Motor encoder only | 2.35 | 6.24 | 30.03 | 3.6 |
+| DRO glass scale, 5 µm | 2.39 | 5.23 | 7.17 | 1.5 |
+| DRO glass scale, 1 µm, poor interpolation | 2.13 | 3.37 | 6.99 | 1.0 |
+| DRO glass scale, 1 µm | 0.88 | 1.80 | 5.46 | 0.6 |
+| Indicator, iGaging 1.27 µm | 1.31 | 3.41 | 6.77 | 0.7 |
+| Indicator, Mitutoyo 1 µm | 0.87 | 2.11 | 5.46 | 0.7 |
+| Indicator, Sylvac 0.1 µm | 0.47 | 0.86 | 5.17 | 0.4 |
+| Length gauge, Heidenhain ST 3078 | 0.57 | 1.18 | 4.71 | 0.4 |
+| LVDT probe, Mahr P2004 | 0.38 | 0.53 | 4.42 | 0.2 |
+| Magnetic encoder, AS5311 | 0.63 | 1.43 | 4.28 | 1.3 |
+| Pi HQ camera, 0.25X | 0.54 | 1.06 | 5.21 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.42 | 0.79 | 4.84 | 0.3 |
 
 ### SFU1204 C7 ball screw, 5.18:1 geared NEMA 17; Ø40, one O-ring in the drawn 15 % groove
 
 | Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
 |---|---:|---:|---:|---:|
-| Open loop | 6.12 | 24.24 | 25.45 | 13.8 |
-| Motor encoder only | 6.09 | 24.24 | 24.88 | 4.6 |
-| DRO glass scale, 5 µm | 2.38 | 5.11 | 5.91 | 1.4 |
-| DRO glass scale, 1 µm, poor interpolation | 2.08 | 3.25 | 3.61 | 1.0 |
-| DRO glass scale, 1 µm | 0.82 | 1.70 | 2.00 | 0.6 |
-| Indicator, iGaging 1.27 µm | 1.26 | 3.33 | 4.29 | 0.6 |
-| Indicator, Mitutoyo 1 µm | 0.79 | 2.00 | 2.57 | 0.5 |
-| Indicator, Sylvac 0.1 µm | 0.31 | 0.77 | 1.03 | 0.5 |
-| Length gauge, Heidenhain ST 3078 | 0.46 | 1.14 | 1.43 | 0.4 |
-| LVDT probe, Mahr P2004 | 0.21 | 0.52 | 0.73 | 0.2 |
-| Magnetic encoder, AS5311 | 0.55 | 1.38 | 1.92 | 1.4 |
-| Pi HQ camera, 0.25X | 0.41 | 1.04 | 1.37 | 0.3 |
-| Pi HQ camera, 1X, grating | 0.21 | 0.52 | 0.71 | 0.2 |
+| Open loop | 9.84 | 39.09 | 40.25 | 14.1 |
+| Motor encoder only | 9.82 | 39.09 | 39.87 | 5.3 |
+| DRO glass scale, 5 µm | 2.69 | 9.12 | 11.38 | 2.4 |
+| DRO glass scale, 1 µm, poor interpolation | 2.55 | 8.80 | 9.84 | 1.1 |
+| DRO glass scale, 1 µm | 1.71 | 9.19 | 10.13 | 0.5 |
+| Indicator, iGaging 1.27 µm | 1.94 | 8.96 | 11.05 | 1.4 |
+| Indicator, Mitutoyo 1 µm | 1.71 | 9.19 | 10.29 | 0.5 |
+| Indicator, Sylvac 0.1 µm | 1.50 | 9.04 | 9.83 | 0.8 |
+| Length gauge, Heidenhain ST 3078 | 1.61 | 9.26 | 10.03 | 0.4 |
+| LVDT probe, Mahr P2004 | 1.47 | 9.03 | 9.76 | 0.4 |
+| Magnetic encoder, AS5311 | 1.60 | 8.93 | 10.13 | 1.3 |
+| Pi HQ camera, 0.25X | 1.61 | 9.22 | 10.06 | 0.3 |
+| Pi HQ camera, 1X, grating | 1.51 | 9.01 | 9.74 | 0.6 |
 
 ### SFU1204 C7 ball screw, 5.18:1 geared NEMA 17; Ø40, one O-ring at 10 %
 
 | Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
 |---|---:|---:|---:|---:|
-| Open loop | 14.26 | 24.96 | 26.18 | 15.5 |
-| Motor encoder only | 14.25 | 24.98 | 25.16 | 11.5 |
-| DRO glass scale, 5 µm | 2.24 | 4.98 | 5.70 | 1.3 |
-| DRO glass scale, 1 µm, poor interpolation | 2.06 | 3.26 | 3.66 | 1.0 |
-| DRO glass scale, 1 µm | 0.82 | 1.70 | 2.03 | 0.6 |
-| Indicator, iGaging 1.27 µm | 1.27 | 3.35 | 4.33 | 0.8 |
-| Indicator, Mitutoyo 1 µm | 0.78 | 1.98 | 2.52 | 0.5 |
-| Indicator, Sylvac 0.1 µm | 0.31 | 0.78 | 1.02 | 0.4 |
-| Length gauge, Heidenhain ST 3078 | 0.45 | 1.12 | 1.46 | 0.5 |
-| LVDT probe, Mahr P2004 | 0.21 | 0.51 | 0.68 | 0.2 |
-| Magnetic encoder, AS5311 | 0.56 | 1.39 | 1.93 | 1.4 |
-| Pi HQ camera, 0.25X | 0.41 | 1.04 | 1.31 | 0.3 |
-| Pi HQ camera, 1X, grating | 0.21 | 0.51 | 0.67 | 0.3 |
+| Open loop | 22.90 | 39.96 | 40.58 | 20.7 |
+| Motor encoder only | 22.90 | 39.98 | 40.16 | 18.7 |
+| DRO glass scale, 5 µm | 4.39 | 11.37 | 13.25 | 2.8 |
+| DRO glass scale, 1 µm, poor interpolation | 4.44 | 10.19 | 10.85 | 2.2 |
+| DRO glass scale, 1 µm | 4.08 | 10.12 | 10.69 | 0.7 |
+| Indicator, iGaging 1.27 µm | 4.19 | 10.85 | 12.40 | 1.7 |
+| Indicator, Mitutoyo 1 µm | 4.01 | 10.39 | 11.51 | 1.6 |
+| Indicator, Sylvac 0.1 µm | 4.03 | 9.95 | 10.41 | 1.3 |
+| Length gauge, Heidenhain ST 3078 | 4.03 | 10.09 | 10.65 | 1.0 |
+| LVDT probe, Mahr P2004 | 3.95 | 9.85 | 10.13 | 1.6 |
+| Magnetic encoder, AS5311 | 4.02 | 10.20 | 11.00 | 2.1 |
+| Pi HQ camera, 0.25X | 3.95 | 10.08 | 10.60 | 1.0 |
+| Pi HQ camera, 1X, grating | 3.97 | 9.85 | 10.11 | 0.6 |
 
 ### SFU1204 C7 ball screw, 5.18:1 geared NEMA 17; T3, one O-ring at 10 %
 
@@ -177,6 +177,78 @@ Simulated, 30 seeds a case. The error is each layer's thickness minus its target
 | Magnetic encoder, AS5311 | 0.56 | 1.46 | 1.95 | 1.5 |
 | Pi HQ camera, 0.25X | 0.39 | 1.00 | 1.31 | 0.3 |
 | Pi HQ camera, 1X, grating | 0.20 | 0.50 | 0.71 | 0.2 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; Ø40, FT-1's two O-rings at 15 %
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.49 | 2.98 | 42.69 | 58.8 |
+| Motor encoder only | 0.73 | 1.83 | 2.41 | 3.5 |
+| DRO glass scale, 5 µm | 2.44 | 5.62 | 6.30 | 1.7 |
+| DRO glass scale, 1 µm, poor interpolation | 1.92 | 3.35 | 3.81 | 1.0 |
+| DRO glass scale, 1 µm | 0.89 | 1.85 | 2.15 | 0.7 |
+| Indicator, iGaging 1.27 µm | 1.25 | 3.20 | 4.08 | 0.6 |
+| Indicator, Mitutoyo 1 µm | 0.85 | 2.14 | 2.77 | 0.8 |
+| Indicator, Sylvac 0.1 µm | 0.29 | 0.75 | 1.01 | 0.4 |
+| Length gauge, Heidenhain ST 3078 | 0.46 | 1.15 | 1.48 | 0.4 |
+| LVDT probe, Mahr P2004 | 0.19 | 0.50 | 0.68 | 0.2 |
+| Magnetic encoder, AS5311 | 0.57 | 1.44 | 1.96 | 1.3 |
+| Pi HQ camera, 0.25X | 0.40 | 1.00 | 1.32 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.19 | 0.51 | 0.71 | 0.2 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; Ø40, one O-ring in the drawn 15 % groove
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.44 | 2.47 | 42.42 | 58.8 |
+| Motor encoder only | 0.54 | 1.31 | 1.70 | 3.4 |
+| DRO glass scale, 5 µm | 2.33 | 5.40 | 6.21 | 1.4 |
+| DRO glass scale, 1 µm, poor interpolation | 1.91 | 3.28 | 3.72 | 0.8 |
+| DRO glass scale, 1 µm | 0.89 | 1.82 | 2.16 | 0.6 |
+| Indicator, iGaging 1.27 µm | 1.26 | 3.16 | 4.19 | 0.8 |
+| Indicator, Mitutoyo 1 µm | 0.85 | 2.18 | 2.85 | 0.6 |
+| Indicator, Sylvac 0.1 µm | 0.28 | 0.73 | 0.96 | 0.5 |
+| Length gauge, Heidenhain ST 3078 | 0.45 | 1.13 | 1.44 | 0.4 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.49 | 0.67 | 0.2 |
+| Magnetic encoder, AS5311 | 0.57 | 1.45 | 1.99 | 1.4 |
+| Pi HQ camera, 0.25X | 0.40 | 1.00 | 1.28 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.19 | 0.50 | 0.69 | 0.2 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; Ø40, one O-ring at 10 %
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.43 | 2.35 | 42.36 | 58.7 |
+| Motor encoder only | 0.51 | 1.21 | 1.54 | 3.4 |
+| DRO glass scale, 5 µm | 2.36 | 5.44 | 6.33 | 1.6 |
+| DRO glass scale, 1 µm, poor interpolation | 1.94 | 3.36 | 3.85 | 1.1 |
+| DRO glass scale, 1 µm | 0.90 | 1.89 | 2.21 | 0.7 |
+| Indicator, iGaging 1.27 µm | 1.24 | 3.11 | 4.05 | 1.0 |
+| Indicator, Mitutoyo 1 µm | 0.85 | 2.15 | 2.77 | 0.6 |
+| Indicator, Sylvac 0.1 µm | 0.29 | 0.74 | 0.95 | 0.4 |
+| Length gauge, Heidenhain ST 3078 | 0.44 | 1.11 | 1.42 | 0.3 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.49 | 0.68 | 0.3 |
+| Magnetic encoder, AS5311 | 0.57 | 1.46 | 1.96 | 1.2 |
+| Pi HQ camera, 0.25X | 0.40 | 1.00 | 1.27 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.19 | 0.49 | 0.65 | 0.2 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; T3, one O-ring at 10 %
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.43 | 2.35 | 42.36 | 58.7 |
+| Motor encoder only | 0.51 | 1.21 | 1.54 | 3.4 |
+| DRO glass scale, 5 µm | 2.20 | 4.86 | 5.70 | 1.6 |
+| DRO glass scale, 1 µm, poor interpolation | 1.89 | 3.28 | 3.73 | 1.0 |
+| DRO glass scale, 1 µm | 0.89 | 1.84 | 2.17 | 0.7 |
+| Indicator, iGaging 1.27 µm | 1.25 | 3.20 | 4.14 | 1.0 |
+| Indicator, Mitutoyo 1 µm | 0.85 | 2.10 | 2.71 | 0.6 |
+| Indicator, Sylvac 0.1 µm | 0.29 | 0.74 | 1.02 | 0.4 |
+| Length gauge, Heidenhain ST 3078 | 0.45 | 1.12 | 1.47 | 0.4 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.49 | 0.68 | 0.3 |
+| Magnetic encoder, AS5311 | 0.57 | 1.50 | 2.00 | 1.4 |
+| Pi HQ camera, 0.25X | 0.40 | 0.99 | 1.26 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.20 | 0.50 | 0.70 | 0.2 |
 
 ### T8 lead screw (4 mm lead), anti-backlash nut, NEMA 17 direct; Ø40, FT-1's two O-rings at 15 %
 
@@ -572,55 +644,55 @@ Simulated, 30 seeds a case. The error is each layer's thickness minus its target
 
 | Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
 |---|---:|---:|---:|---:|
-| Open loop | 1.59 | 3.57 | 22.91 | 23.4 |
-| Motor encoder only | 1.52 | 2.63 | 22.96 | 3.7 |
-| DRO glass scale, 5 µm | 2.25 | 5.06 | 9.07 | 1.4 |
-| DRO glass scale, 1 µm, poor interpolation | 1.64 | 3.39 | 8.86 | 1.0 |
-| DRO glass scale, 1 µm | 0.77 | 1.66 | 7.63 | 0.6 |
-| Indicator, iGaging 1.27 µm | 1.31 | 3.50 | 8.37 | 0.9 |
-| Indicator, Mitutoyo 1 µm | 0.89 | 2.14 | 7.80 | 0.7 |
-| Indicator, Sylvac 0.1 µm | 0.49 | 0.83 | 7.11 | 0.6 |
-| Length gauge, Heidenhain ST 3078 | 0.66 | 1.25 | 7.96 | 0.4 |
-| LVDT probe, Mahr P2004 | 0.49 | 0.55 | 8.13 | 0.3 |
-| Magnetic encoder, AS5311 | 0.67 | 1.40 | 7.52 | 1.5 |
-| Pi HQ camera, 0.25X | 0.58 | 1.13 | 7.35 | 0.4 |
-| Pi HQ camera, 1X, grating | 0.48 | 0.58 | 7.90 | 0.3 |
+| Open loop | 2.42 | 4.87 | 37.16 | 23.4 |
+| Motor encoder only | 2.37 | 3.45 | 37.27 | 3.7 |
+| DRO glass scale, 5 µm | 2.50 | 5.18 | 20.64 | 1.5 |
+| DRO glass scale, 1 µm, poor interpolation | 1.96 | 3.43 | 21.30 | 0.8 |
+| DRO glass scale, 1 µm | 1.33 | 1.78 | 22.18 | 0.5 |
+| Indicator, iGaging 1.27 µm | 1.71 | 3.61 | 21.61 | 0.8 |
+| Indicator, Mitutoyo 1 µm | 1.43 | 2.47 | 19.60 | 0.6 |
+| Indicator, Sylvac 0.1 µm | 1.20 | 1.19 | 20.30 | 0.5 |
+| Length gauge, Heidenhain ST 3078 | 1.27 | 1.32 | 20.29 | 0.5 |
+| LVDT probe, Mahr P2004 | 1.30 | 0.95 | 21.69 | 0.3 |
+| Magnetic encoder, AS5311 | 1.28 | 1.47 | 19.82 | 1.4 |
+| Pi HQ camera, 0.25X | 1.23 | 1.48 | 19.32 | 0.3 |
+| Pi HQ camera, 1X, grating | 1.15 | 0.59 | 21.86 | 0.3 |
 
 ### SFU1204 C7 ball screw, 5.18:1 geared NEMA 17; Ø40, one O-ring in the drawn 15 % groove
 
 | Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
 |---|---:|---:|---:|---:|
-| Open loop | 6.11 | 24.35 | 25.62 | 25.0 |
-| Motor encoder only | 6.09 | 24.34 | 24.81 | 5.2 |
-| DRO glass scale, 5 µm | 2.73 | 9.49 | 13.35 | 1.7 |
-| DRO glass scale, 1 µm, poor interpolation | 2.33 | 9.47 | 12.48 | 1.1 |
-| DRO glass scale, 1 µm | 1.85 | 9.31 | 10.76 | 0.9 |
-| Indicator, iGaging 1.27 µm | 2.08 | 9.32 | 11.43 | 0.9 |
-| Indicator, Mitutoyo 1 µm | 1.92 | 9.30 | 10.60 | 0.5 |
-| Indicator, Sylvac 0.1 µm | 1.72 | 9.34 | 9.98 | 0.6 |
-| Length gauge, Heidenhain ST 3078 | 1.78 | 9.24 | 10.24 | 0.4 |
-| LVDT probe, Mahr P2004 | 1.72 | 9.34 | 9.84 | 0.5 |
-| Magnetic encoder, AS5311 | 1.81 | 9.34 | 10.34 | 1.5 |
-| Pi HQ camera, 0.25X | 1.79 | 9.35 | 10.12 | 0.6 |
-| Pi HQ camera, 1X, grating | 1.69 | 9.30 | 9.90 | 0.4 |
+| Open loop | 9.84 | 39.32 | 40.43 | 25.4 |
+| Motor encoder only | 9.82 | 39.32 | 39.80 | 6.3 |
+| DRO glass scale, 5 µm | 5.56 | 24.39 | 28.11 | 1.7 |
+| DRO glass scale, 1 µm, poor interpolation | 5.24 | 24.21 | 27.42 | 0.9 |
+| DRO glass scale, 1 µm | 5.14 | 24.25 | 25.69 | 1.0 |
+| Indicator, iGaging 1.27 µm | 5.23 | 24.26 | 26.32 | 1.3 |
+| Indicator, Mitutoyo 1 µm | 5.17 | 24.25 | 25.66 | 1.8 |
+| Indicator, Sylvac 0.1 µm | 4.91 | 24.23 | 24.95 | 2.5 |
+| Length gauge, Heidenhain ST 3078 | 5.17 | 24.30 | 25.11 | 1.2 |
+| LVDT probe, Mahr P2004 | 5.03 | 24.28 | 24.83 | 1.0 |
+| Magnetic encoder, AS5311 | 5.09 | 24.18 | 25.29 | 3.0 |
+| Pi HQ camera, 0.25X | 4.97 | 24.12 | 25.10 | 1.1 |
+| Pi HQ camera, 1X, grating | 5.02 | 24.27 | 24.85 | 2.0 |
 
 ### SFU1204 C7 ball screw, 5.18:1 geared NEMA 17; Ø40, one O-ring at 10 %
 
 | Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
 |---|---:|---:|---:|---:|
-| Open loop | 14.23 | 24.84 | 27.80 | 22.5 |
-| Motor encoder only | 14.22 | 24.86 | 25.04 | 12.8 |
-| DRO glass scale, 5 µm | 4.72 | 12.26 | 14.61 | 1.9 |
-| DRO glass scale, 1 µm, poor interpolation | 4.57 | 12.02 | 13.10 | 2.3 |
-| DRO glass scale, 1 µm | 4.36 | 10.52 | 11.40 | 2.1 |
-| Indicator, iGaging 1.27 µm | 4.43 | 10.96 | 12.89 | 2.5 |
-| Indicator, Mitutoyo 1 µm | 4.35 | 10.40 | 11.57 | 1.4 |
-| Indicator, Sylvac 0.1 µm | 4.32 | 9.96 | 10.43 | 1.4 |
-| Length gauge, Heidenhain ST 3078 | 4.31 | 10.10 | 10.72 | 1.7 |
-| LVDT probe, Mahr P2004 | 4.32 | 9.86 | 10.19 | 1.5 |
-| Magnetic encoder, AS5311 | 4.32 | 10.21 | 10.96 | 2.8 |
-| Pi HQ camera, 0.25X | 4.33 | 10.06 | 10.62 | 0.9 |
-| Pi HQ camera, 1X, grating | 4.29 | 9.87 | 10.19 | 0.8 |
+| Open loop | 22.85 | 39.83 | 42.16 | 23.7 |
+| Motor encoder only | 22.84 | 39.86 | 40.03 | 20.9 |
+| DRO glass scale, 5 µm | 12.03 | 26.48 | 29.63 | 3.7 |
+| DRO glass scale, 1 µm, poor interpolation | 12.00 | 26.75 | 28.11 | 5.8 |
+| DRO glass scale, 1 µm | 11.92 | 25.30 | 26.35 | 5.4 |
+| Indicator, iGaging 1.27 µm | 11.98 | 25.57 | 27.66 | 4.4 |
+| Indicator, Mitutoyo 1 µm | 11.93 | 25.18 | 26.42 | 5.4 |
+| Indicator, Sylvac 0.1 µm | 11.82 | 24.87 | 25.38 | 4.4 |
+| Length gauge, Heidenhain ST 3078 | 11.83 | 24.98 | 25.70 | 3.6 |
+| LVDT probe, Mahr P2004 | 11.85 | 24.80 | 25.15 | 4.0 |
+| Magnetic encoder, AS5311 | 11.91 | 25.05 | 25.88 | 5.3 |
+| Pi HQ camera, 0.25X | 11.88 | 24.94 | 25.62 | 6.1 |
+| Pi HQ camera, 1X, grating | 11.84 | 24.80 | 25.14 | 3.2 |
 
 ### SFU1204 C7 ball screw, 5.18:1 geared NEMA 17; T3, one O-ring at 10 %
 
@@ -711,6 +783,78 @@ Simulated, 30 seeds a case. The error is each layer's thickness minus its target
 | Magnetic encoder, AS5311 | 0.53 | 1.35 | 1.95 | 1.5 |
 | Pi HQ camera, 0.25X | 0.43 | 1.06 | 1.48 | 0.3 |
 | Pi HQ camera, 1X, grating | 0.21 | 0.52 | 0.73 | 0.3 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; Ø40, FT-1's two O-rings at 15 %
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.24 | 2.27 | 55.61 | 114.2 |
+| Motor encoder only | 0.71 | 1.79 | 2.54 | 3.7 |
+| DRO glass scale, 5 µm | 2.23 | 5.32 | 6.47 | 1.9 |
+| DRO glass scale, 1 µm, poor interpolation | 1.54 | 3.30 | 3.91 | 1.0 |
+| DRO glass scale, 1 µm | 0.71 | 1.68 | 2.15 | 0.7 |
+| Indicator, iGaging 1.27 µm | 1.24 | 3.20 | 4.40 | 0.8 |
+| Indicator, Mitutoyo 1 µm | 0.83 | 2.13 | 2.98 | 0.7 |
+| Indicator, Sylvac 0.1 µm | 0.30 | 0.76 | 1.04 | 0.6 |
+| Length gauge, Heidenhain ST 3078 | 0.48 | 1.19 | 1.52 | 0.3 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.49 | 0.68 | 0.2 |
+| Magnetic encoder, AS5311 | 0.53 | 1.34 | 1.93 | 1.5 |
+| Pi HQ camera, 0.25X | 0.43 | 1.06 | 1.45 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.21 | 0.53 | 0.74 | 0.3 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; Ø40, one O-ring in the drawn 15 % groove
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.17 | 1.68 | 55.45 | 114.1 |
+| Motor encoder only | 0.51 | 1.25 | 1.70 | 3.6 |
+| DRO glass scale, 5 µm | 2.12 | 4.85 | 6.16 | 1.2 |
+| DRO glass scale, 1 µm, poor interpolation | 1.54 | 3.27 | 3.84 | 0.9 |
+| DRO glass scale, 1 µm | 0.70 | 1.67 | 2.10 | 0.6 |
+| Indicator, iGaging 1.27 µm | 1.23 | 3.23 | 4.38 | 0.9 |
+| Indicator, Mitutoyo 1 µm | 0.82 | 2.09 | 2.87 | 0.6 |
+| Indicator, Sylvac 0.1 µm | 0.29 | 0.75 | 1.07 | 0.4 |
+| Length gauge, Heidenhain ST 3078 | 0.49 | 1.18 | 1.53 | 0.5 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.50 | 0.68 | 0.3 |
+| Magnetic encoder, AS5311 | 0.53 | 1.35 | 1.97 | 1.5 |
+| Pi HQ camera, 0.25X | 0.43 | 1.05 | 1.42 | 0.4 |
+| Pi HQ camera, 1X, grating | 0.21 | 0.53 | 0.73 | 0.3 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; Ø40, one O-ring at 10 %
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.16 | 1.54 | 55.41 | 114.1 |
+| Motor encoder only | 0.47 | 1.14 | 1.50 | 3.6 |
+| DRO glass scale, 5 µm | 2.18 | 4.90 | 6.22 | 1.6 |
+| DRO glass scale, 1 µm, poor interpolation | 1.55 | 3.29 | 3.89 | 0.9 |
+| DRO glass scale, 1 µm | 0.72 | 1.71 | 2.15 | 0.7 |
+| Indicator, iGaging 1.27 µm | 1.24 | 3.21 | 4.44 | 0.7 |
+| Indicator, Mitutoyo 1 µm | 0.83 | 2.13 | 2.78 | 0.7 |
+| Indicator, Sylvac 0.1 µm | 0.30 | 0.75 | 1.04 | 0.5 |
+| Length gauge, Heidenhain ST 3078 | 0.48 | 1.16 | 1.53 | 0.4 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.49 | 0.68 | 0.3 |
+| Magnetic encoder, AS5311 | 0.53 | 1.35 | 1.87 | 1.3 |
+| Pi HQ camera, 0.25X | 0.43 | 1.06 | 1.47 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.21 | 0.53 | 0.75 | 0.3 |
+
+### SFU1204 C7, closed-loop NEMA 17 direct, 40 N spring preload; T3, one O-ring at 10 %
+
+| Sensor | RMS (µm) | p99 (µm) | max (µm) | total height error (µm) |
+|---|---:|---:|---:|---:|
+| Open loop | 2.16 | 1.54 | 55.41 | 114.1 |
+| Motor encoder only | 0.47 | 1.14 | 1.50 | 3.6 |
+| DRO glass scale, 5 µm | 2.01 | 4.66 | 5.69 | 1.4 |
+| DRO glass scale, 1 µm, poor interpolation | 1.52 | 3.26 | 3.86 | 1.0 |
+| DRO glass scale, 1 µm | 0.71 | 1.69 | 2.17 | 0.5 |
+| Indicator, iGaging 1.27 µm | 1.25 | 3.25 | 4.45 | 0.8 |
+| Indicator, Mitutoyo 1 µm | 0.82 | 2.11 | 2.93 | 0.7 |
+| Indicator, Sylvac 0.1 µm | 0.29 | 0.75 | 1.03 | 0.5 |
+| Length gauge, Heidenhain ST 3078 | 0.48 | 1.18 | 1.56 | 0.3 |
+| LVDT probe, Mahr P2004 | 0.20 | 0.49 | 0.68 | 0.3 |
+| Magnetic encoder, AS5311 | 0.53 | 1.35 | 1.87 | 1.4 |
+| Pi HQ camera, 0.25X | 0.43 | 1.07 | 1.43 | 0.3 |
+| Pi HQ camera, 1X, grating | 0.21 | 0.53 | 0.71 | 0.3 |
 
 ### T8 lead screw (4 mm lead), anti-backlash nut, NEMA 17 direct; Ø40, FT-1's two O-rings at 15 %
 
