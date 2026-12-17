@@ -46,7 +46,7 @@ META = {
     "p4_pylonbracket": dict(id="P4-pylonbracket", name="Arconic A350 XWB pylon bracket", mat="Ti-6Al-4V, LPBF",
                             grade="C", system="A350 XWB wing, engine pylon, Trent XWB nacelle", sys_grade="D"),
     "p5_kickbracket": dict(id="P5-kickbracket", name="F-22 cockpit kick-panel bracket", mat="Ti-6Al-4V, LPBF",
-                           grade="C", system="F-22 forward fuselage and cockpit", sys_grade="D"),
+                           grade="C", system="F-22 forward fuselage and cockpit", sys_grade="B (canopy), D"),
     "p6_horn": dict(id="P6-horn", name="PolarCube 118.75 GHz corrugated feed horn", mat="AlSi10Mg, LPBF",
                     grade="B", system="3U CubeSat with a spinning-reflector radiometer", sys_grade="B (frame), D"),
 }
@@ -193,11 +193,20 @@ def chart_points(kind, pid, p):
         y = np.where(t < 0.3, t / 0.3 * 0.43, np.where(t < 0.55, 0.43, np.where(t < 0.9, 0.43 + (t - 0.55) / 0.35 * 0.57,
                                                                                    0.0)))
         return t, y, "time", "pressure", ["800 psi hold (2 x MEOP)", "burst at 1,875 psi (SDL)"], log
+    if kind == "vibe" and pid == "P3-fuelnozzle":
+        # engine hardware: sine sweep plus dwell at engine-order frequencies, not a spacecraft random spectrum
+        x = np.linspace(0, 1, 200)
+        y = 0.25 + 0.5 * np.exp(-((x - 0.55) / 0.06) ** 2) + 0.12 * np.sin(2 * np.pi * 9 * x) ** 2
+        return x, y, "frequency (sweep)", "response", ["sine sweep, then endurance at engine-order",
+                                                        "frequencies (OEM levels; illustrative)"], log
     if kind == "vibe":
-        f = np.array([20, 50, 800, 2000])
-        a = np.array([0.026, 0.16, 0.16, 0.026])
-        return np.log10(f / 20) / np.log10(100), (np.log10(a) - np.log10(0.01)) / (np.log10(0.3) - np.log10(0.01)), \
-            "frequency, 20 to 2,000 Hz", "PSD, g^2/Hz (log)", ["GEVS qualification, 14.1 g RMS"], True
+        # GEVS component qualification random spectrum, resampled so the trace can be drawn progressively
+        lf = np.linspace(np.log10(20), np.log10(2000), 200)
+        la = np.interp(lf, np.log10([20, 50, 800, 2000]), np.log10([0.026, 0.16, 0.16, 0.026]))
+        note = ("GEVS qualification, 14.1 g RMS, 3 axes" if pid == "P2-tank"
+                else "protoflight random, GEVS levels, 14.1 g RMS")
+        return (lf - lf[0]) / (lf[-1] - lf[0]), (la - np.log10(0.01)) / (np.log10(0.3) - np.log10(0.01)), \
+            "frequency, 20 to 2,000 Hz", "PSD, g^2/Hz (log)", [note], True
     if kind == "tvac":
         y = 0.5 + 0.4 * np.sign(np.sin(2 * np.pi * 4 * t + 0.3))
         return t, y, "time", "temperature", ["hot and cold plateaus (illustrative)"], log
@@ -226,7 +235,7 @@ def chart_points(kind, pid, p):
     if kind == "rough":
         rng = np.random.default_rng(3)
         y = 0.5 + 0.25 * np.convolve(rng.normal(size=220), np.ones(8) / 8, "same")[:200] * (1 - 0.55 * (t > 0.5))
-        return t, y, "trace length", "profile", ["Ra 7.6 um as built, 3.2 um after bead blast"], log
+        return t, y, "trace length", "profile", ["Ra 7.6 \u00b5m built, 3.2 \u00b5m bead blasted (NIST/CU)"], log
     return None
 
 
@@ -346,32 +355,43 @@ def cmd_stills():
 
 
 def evidence_panel(key):
-    files = [f for f in EVIDENCE[key] if os.path.exists(os.path.join(EVD, f))]
+    """Our render of the part in place beside the public photos, drawings and test images, each credited."""
+    m = META[key]
+    tiles = []
+    rend = os.path.join(OUT, key, "assembly", "f0120.png")
+    if os.path.exists(rend):
+        tiles.append((rend, f"Render, for comparison: the printed part in place at the end of the assembly shot "
+                            f"(reconstruction; part grade {m['grade']}, surroundings {m['sys_grade']}).", True))
     cr, rows = credits()
+    for f in EVIDENCE[key]:
+        if os.path.exists(os.path.join(EVD, f)):
+            row = cr.get(f, {})
+            tiles.append((os.path.join(EVD, f), f"{row.get('shows', '')}. {row.get('credit', '')}, "
+                                               f"{row.get('license', '')}.", False))
     img = Image.new("RGB", (W, H), (16, 18, 22))
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, 46), fill=(12, 14, 18))
-    d.text((16, 12), f"{META[key]['id']}: the real part, its system and its tests (public images)", font=font(19, True),
+    d.text((16, 12), f"{m['id']}: the real part, its system and its tests, beside the render", font=font(19, True),
            fill=(240, 242, 245))
-    n = len(files)
-    cols = 2 if n > 1 else 1
+    n = len(tiles)
+    cols = 1 if n == 1 else (2 if n <= 4 else 3)
     rws = (n + cols - 1) // cols
     # the bottom 110 px stay free for the linked-only line and the burned-in captions
     cw, ch = (W - 40 - 20 * (cols - 1)) // cols, (H - 46 - 14 - 110 - 50 * rws) // rws
-    for k, fname in enumerate(files):
+    for k, (path, cap, is_render) in enumerate(tiles):
         c, r = k % cols, k // cols
         x, y = 20 + c * (cw + 20), 56 + r * (ch + 50)
-        img.paste(fit_image(os.path.join(EVD, fname), cw, ch), (x, y))
-        row = cr.get(fname, {})
-        cap = f"{row.get('shows', '')}. {row.get('credit', '')}, {row.get('license', '')}."
+        img.paste(fit_image(path, cw, ch), (x, y))
+        if is_render:
+            d.rectangle((x - 2, y - 2, x + cw + 1, y + ch + 1), outline=ORANGE, width=2)
         lines = wrap_px(d, cap, font(12), cw)
         if len(lines) > 3:
             lines = lines[:2] + [" ".join(lines[2:])]
             while d.textlength(lines[2], font=font(12)) > cw and len(lines[2]) > 4:
                 lines[2] = lines[2][:-5].rstrip() + "..."
         for j, ln in enumerate(lines):
-            d.text((x, y + ch + 3 + 15 * j), ln, font=font(12), fill=(200, 205, 212))
-    linked = [r for r in rows if r["part_id"] == META[key]["id"] and r["file"] == "(not shown)"]
+            d.text((x, y + ch + 3 + 15 * j), ln, font=font(12), fill=ORANGE if is_render else (200, 205, 212))
+    linked = [r for r in rows if r["part_id"] == m["id"] and r["file"] == "(not shown)"]
     yy = H - 112
     for r in linked[:1]:
         d.text((20, yy), f"Linked, not shown: {r['shows']} ({r['credit']}; {r['license']}).", font=font(13),

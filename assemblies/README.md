@@ -1,41 +1,136 @@
 # Where the parts sit and how they're tested (issue 571, thread 2 of DAL issue 568)
 
 Rendered assemblies and test-sequence animations for the six anchor parts of
-[DAL issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568). Work in progress on
-[issue 571](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/571).
+[DAL issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568), built on
+[issue 571](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/571). For each part: where it sits in its
+rocket, spacecraft, engine or aircraft (an exploded still and an assembly animation that ends on the part,
+highlighted), and one animation of its tests in test order, with real photos, drawings and test footage beside the
+renders, narration and captions.
+
+<!-- RELEASE -->
 
 The anchor parts' meshes come from
-[aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts) (read only,
-cloned into `/tmp/aero`). Everything around them is built in `scripts/` from public dimensions, and each component
+[aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts) at `561a5fa`
+(read only). Everything around them is built in [`scripts/`](scripts/) from public dimensions, and each component
 carries a fidelity grade on the catalog's scale: **A** maker's CAD, **B** dimensioned drawing or stated dimensions,
-**C** photos or figures scaled from a known dimension, **D** envelope or plausible shape.
+**C** photos or figures scaled from a known dimension, **D** envelope or plausible shape. These are reconstructions,
+not the makers' CAD, and no partner or export-controlled data was used.
 
 ## The six shots
 
 | ID | Anchor part (grade) | System built around it | Script |
 |---|---|---|---|
-| `P1-injector` | NASA 1.2K lbf LOX/GH2 shear-coax injector PC020 (C) | 1.2K lbf thrust chamber: GRCop-84 channel-cooled chamber, nozzle, torch igniter, LOX and GH2 feeds, Pc tap, thrust stand | [`p1_injector.py`](scripts/p1_injector.py) |
-| `P2-tank` | SDL / Velo3D half-ESPA Ti-6Al-4V tank (C) | ESPA ring (62 in, six 15 in ports), ESPA-class microsatellite bus, propulsion deck, feed system, four thrusters | [`p2_tank.py`](scripts/p2_tank.py) |
-| `P3-fuelnozzle` | GE LEAP fuel nozzle tip (D) | LEAP-class annular TAPS combustor: case, liners, dome and swirler cups, 19 nozzles, manifold, turbine nozzle | [`p3_fuelnozzle.py`](scripts/p3_fuelnozzle.py) |
-| `P4-pylonbracket` | Arconic A350 XWB pylon bracket (C) | Wing segment, pylon primary box (spars, ribs, side panels), engine mounts, fairings, Trent XWB nacelle | [`p4_pylonbracket.py`](scripts/p4_pylonbracket.py) |
-| `P5-kickbracket` | F-22 cockpit kick-panel bracket (C) | Chined forward fuselage, canopy, tub, consoles, instrument panel, ejection seat, pedals, kick panels | [`p5_kickbracket.py`](scripts/p5_kickbracket.py) |
-| `P6-horn` | PolarCube 118.75 GHz corrugated feed horn (B) | 3U CubeSat (CDS envelope), spinning offset reflector, receiver, calibration target, boards, UHF antennas | [`p6_horn.py`](scripts/p6_horn.py) |
+| `P1-injector` | NASA 1.2K lbf LOX/GH2 shear-coax injector PC020, Inconel 625 (C) | 1.2K lbf thrust chamber: GRCop-84 channel-cooled chamber and nozzle, coolant manifolds, torch igniter, LOX and GH2 feeds, Pc transducer, thrust stand | [`p1_injector.py`](scripts/p1_injector.py) |
+| `P2-tank` | SDL / Velo3D half-ESPA propellant tank, Ti-6Al-4V (C) | ESPA ring (62 in, six 15 in ports, B), ESPA-class microsatellite bus, propulsion deck, feed system, four thrusters | [`p2_tank.py`](scripts/p2_tank.py) |
+| `P3-fuelnozzle` | GE LEAP fuel nozzle tip, CoCr (D; Delavan's patent tip is the print proxy) | LEAP-class annular combustor: case, liners, dome and swirler cups, 19 nozzles, manifold, first-stage turbine nozzle | [`p3_fuelnozzle.py`](scripts/p3_fuelnozzle.py) |
+| `P4-pylonbracket` | Arconic A350 XWB pylon bracket, Ti-6Al-4V (C) | Wing segment, pylon primary box (spars, ribs, side panels), engine mounts, fairings, harness, Trent XWB nacelle | [`p4_pylonbracket.py`](scripts/p4_pylonbracket.py) |
+| `P5-kickbracket` | F-22 cockpit kick-panel bracket, titanium (C) | Chined forward fuselage and nose, one-piece canopy (published 140 x 45 x 27 in, B), floor and bulkheads, consoles, instrument panel, ejection seat, pedals, kick panels | [`p5_kickbracket.py`](scripts/p5_kickbracket.py) |
+| `P6-horn` | PolarCube 118.75 GHz corrugated feed horn, AlSi10Mg (B) | 3U CubeSat (CDS envelope, B), spinning offset reflector, receiver, calibration target, boards, UHF antennas | [`p6_horn.py`](scripts/p6_horn.py) |
 
-## How it is built
+No anchor was swapped for its alternate (Trident II D5 backshell, Bradford Comet bracket, GE90-94B T25 housing):
+all six primary meshes were in the catalog and built cleanly.
 
-- [`scripts/lib.py`](scripts/lib.py): Blender helpers. Every material has two per-object controls read from the
-  object's custom properties, `ghost` (solid to X-ray) and `hl` (orange rim highlight), so occluders can be
-  ghosted and the anchor highlighted by keyframes. Section cuts are live boolean cutters parented to the cut part.
-- [`scripts/shot.py`](scripts/shot.py): builds one scene and renders the exploded still or the assembly animation,
-  and measures the anchor's visibility per frame.
-- Renderer: Blender 4.5 LTS, Cycles on the runner's CPU (4 cores), at most 3 render workers at once. Draft
-  animations: 960 x 540, 6 samples with OpenImageDenoise, 12 frames per second.
+| | |
+|---|---|
+| ![P1](stills/P1-injector-exploded.jpg) | ![P2](stills/P2-tank-exploded.jpg) |
+| ![P3](stills/P3-fuelnozzle-exploded.jpg) | ![P4](stills/P4-pylonbracket-exploded.jpg) |
+| ![P5](stills/P5-kickbracket-exploded.jpg) | ![P6](stills/P6-horn-exploded.jpg) |
+
+Each still has an inset of the printed part alone (the parts are 4 to 30 cm across, so in a scene several meters wide
+they are a few pixels) and, bottom right, the last frame of the assembly shot.
+
+## Fidelity
+
+Component grades per scene (from each shot's `scene.json`; the mesh bundle's GLB nodes carry the same grade per component). The anchors keep the catalog's grade; the surroundings are mostly D, with B where a dimension is published (the ESPA ring, the 3U CubeSat envelope, the F-22 canopy).
+
+| Part | Anchor (grade) | Components A / B / C / D | Triangles |
+|---|---|---|---|
+| `P1-injector` | Printed injector (IN625, anchor) (C) | 0 / 0 / 1 / 9 | 46,492 |
+| `P2-tank` | Printed Ti-6Al-4V tank (anchor) (C) | 0 / 1 / 1 / 12 | 25,072 |
+| `P3-fuelnozzle` | Printed CoCr fuel nozzle tip (anchor) (D) | 0 / 0 / 0 / 8 | 79,146 |
+| `P4-pylonbracket` | Printed Ti-6Al-4V bracket (anchor) (C) | 0 / 0 / 1 / 8 | 6,652 |
+| `P5-kickbracket` | Printed titanium kick-panel bracket (anchor) (C) | 0 / 1 / 1 / 7 | 9,072 |
+| `P6-horn` | Printed AlSi10Mg feed horn (anchor) (B) | 0 / 2 / 0 / 7 | 28,740 |
+
+
+## Test order
+
+The order comes from thread 3's draft matrix, `qualification/test_matrix.csv` at `0799ca6e` on
+[`claude/issue-572-20261217-2132`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-572-20261217-2132/qualification)
+([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572)), which landed before the test
+animations were rendered, so no provisional order was used. [`scripts/test_order.py`](scripts/test_order.py) reads
+the matrix's part-level rows with a sequence number and writes [`test_order.csv`](test_order.csv); if the matrix is
+missing it falls back to this thread's own order and labels every row "provisional". Each frame of a test animation
+names its source.
+
+| Part | Stations in order (matrix row) |
+|---|---|
+| `P1-injector` | CT and first article (T03), proof and helium leak (T05), water cold flow (T06), hot fire (T07), post-fire CT and flow re-check (T08), cut-up and metallography (T04) |
+| `P2-tank` | CT and volume (T03), proof at 600 psi (T04), helium leak (T05), random vibration at 14.1 Grms (T06), cycling 40 to 400 psi (T07), burst (T08), post-test CT and fractography (T09) |
+| `P3-fuelnozzle` | CT and first article (T03), proof and leak (T04), flow number and spray pattern (T05), vibration endurance (T06), combustor sector rig (T07), coking and thermal cycling (T08), engine tests (T09) |
+| `P4-pylonbracket` | CT and first article (T03), static to limit and ultimate (T04), fatigue to 2 to 3 lives (T05), fit check on the pylon (T06) |
+| `P5-kickbracket` | first article, CT and fit (T01), static (T02), durability (T03), trial installation and monitoring (T05) |
+| `P6-horn` | CT (T02), surface roughness (T03), return loss (T04), gain and patterns (T05), random vibration (T06), thermal vacuum (T07), post-environment RF check (T08) |
 
 ## Visibility
 
-`measure_visibility` in [`lib.py`](scripts/lib.py) samples 900 points on the anchor's surface (area weighted). For
-each frame it keeps the samples that face the camera and are not hidden by the anchor itself, then counts how many
-are inside the frame and not hidden by any opaque object (ghosted objects, `ghost` >= 0.5, do not count). The
-visible fraction is that count over the camera-facing samples. The minimum per shot is reported below.
+`measure_visibility` in [`scripts/lib.py`](scripts/lib.py) samples points on the anchor's surface (area weighted: 900
+for the assembly shots, 700 for the test sequences). For each frame it keeps the samples that face the camera and are
+not hidden by the anchor itself, then counts how many are inside the frame and not hidden by any opaque object
+(ghosted objects, `ghost` >= 0.5, do not count). The visible fraction is that count over the camera-facing samples.
+Occluders are ghosted as they arrive or once the part is in place, sections are cut with live booleans (chamber,
+combustor, test articles in the cut-up station), and the camera is planned per shot (fit to the exploded stack, then
+pushed in on the part). The minimum per shot, and per test station, is in
+[`visibility_summary.csv`](visibility_summary.csv):
 
-_Status: in progress. Results, stills, the release links and the test-sequence order land here as they finish._
+<!-- VISIBILITY -->
+
+## Evidence
+
+[`evidence_credits.csv`](evidence_credits.csv) lists every image and clip in the cuts with what it shows, its credit,
+license and source. Public-domain US government works come first (NASA, U.S. Air Force, U.S. Space Force), then
+NASA/JPL-Caltech (credited, JPL image use policy) and the catalog's own reconstructions (MIT). Copyrighted pictures of
+the real parts (SDL/Velo3D's tank, GE's nozzle, Airbus's pylon bracket, the NIST/CU Boulder horn paper) are linked,
+not shown. Test footage is NASA's and representative, never the part itself: Marshall's printed rotating detonation
+rocket engine firing (2023) for P1, the Webb telescope on Goddard's shaker (2019) for P2, and ICESat-2's ATLAS going
+into a thermal vacuum chamber (2014) for P6; NASA Glenn printing GRX-810 (2023) opens the full cut.
+
+## Narration and captions
+
+Text in [`scripts/narration.py`](scripts/narration.py), spoken by [Piper](https://github.com/rhasspy/piper) with
+the LJSpeech voice (public domain). Captions are burned in and also shipped as `.srt` files next to each video.
+
+## Rebuild
+
+```bash
+# Blender 4.5 LTS; the reference-parts repo cloned (read only) to /tmp/aero or $AERO_PARTS
+cd assemblies/scripts
+blender -b -P shot.py  -- --part p1_injector --shot exploded --out /tmp/dal571/out/p1_injector/exploded
+blender -b -P shot.py  -- --part p1_injector --shot assembly --out /tmp/dal571/out/p1_injector/assembly --measure
+blender -b -P tests.py -- --part p1_injector --out /tmp/dal571/out/p1_injector/tests --measure
+blender -b -P shot.py  -- --part p1_injector --shot export --out /tmp/dal571/bundle   # GLB of the assembled scene
+python test_order.py          # test order from thread 3's matrix
+python compose.py stills      # labeled exploded stills
+python compose.py part p1_injector && python compose.py full   # narrated, captioned videos
+python summary.py             # visibility_summary.csv
+```
+
+Renders: Cycles on the runner's 4-core CPU with at most 3 Blender workers at once. Stills 1600 x 900 at 32 samples;
+animations 960 x 540 at 6 samples with OpenImageDenoise, 12 frames per second, upscaled to 720p in the cut.
+
+## What an Unreal pass on BYU's supercomputer would add
+
+Ranked by what a real-time-GI, volumetric renderer (Unreal's Lumen, Nanite and Niagara, on ORC's L40S nodes, which
+have NVIDIA's Vulkan drivers) would add over these 6-sample Cycles drafts:
+
+1. **P1 hot fire and P3 sector rig and engine test** (test stations P1-T07, P3-T07, P3-T09): the flames and plumes
+   are emissive cones here. Volumetric fire, exhaust and shock diamonds carry the most new information per frame.
+2. **P5 cockpit end shot**: light through the gold-coated canopy onto the footwell, the displays and the kick panel
+   is an interior global-illumination problem that a few Cycles samples render flat and noisy.
+3. **P4 pylon**: the A350's real context (the full wing, the fuselage, an apron) at airport scale; Nanite would let
+   a high-polygon aircraft carry the 113 mm bracket without decimation.
+4. **P2 and P6 in orbit**: the ESPA stack and the CubeSat against Earth with sun and Earth-shine lighting.
+
+The CT, proof, static, fatigue and fit stations gain little: they are simple fixtures. The GLBs in the mesh bundle
+import into Unreal directly, with each component's grade in its node extras.
+
