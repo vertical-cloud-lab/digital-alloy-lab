@@ -29,7 +29,7 @@ emission light and signage, and lockout wherever maintenance has a shock hazard.
 | EHS-P3 | **Grounding the person:** is personnel grounding required for powder transfers (a wrist strap or heel grounder, S17's note)? | P-07a, [P-08b](08b-dust-hazard-analysis.md) §5 | not required; bonded cans and tools only | EHS 2 |
 | EHS-P4 | **Second person:** must a second person be in the room while powder is open (the hopper fill, depowdering)? | P-07a §2, P-07i §2.D | required at the machine, and while the glove bag is open or being emptied | – |
 | EHS-P5 | **The room's vacuum:** is the lab's Nilfisk CFM 118EXP, CB 154's explosion-proof vacuum, listed for Class II, Division 1, Group E (aluminum), and will Nilfisk accept AlSi10Mg in writing? We'll read its nameplate and ask Nilfisk if you'd rather. If not, is McMaster 5572N116 the one you want? | [P-07b](07b-spill-response.md), [P-07e](07e-depowder.md), [P-06a](06a-operating-sop.md) §4.2 | no vacuuming of powder until both are confirmed; brushing and damp wipes only | EHS 1 |
-| EHS-P6 | **How much powder:** the most aluminum powder (with fines and waste) FT-1's area and CB 154 may hold, counted with the atomizer's | [P-07f](07f-powder-reuse.md) §4, P-08b §4 | one build's powder plus the recovered lot at the machine; the rest in the cabinet | EHS 3 |
+| EHS-P6 | **How much powder:** the most aluminum powder (with fines and waste) FT-1's area and CB 154 may hold, counted with the atomizer's | [P-07f](07f-powder-reuse.md) §4, P-08b §4 | one build's powder plus the recovered lot at the machine; the rest sealed in the atomizer's powder storage | EHS 3 |
 
 ### Receiving
 
@@ -83,9 +83,10 @@ emission light and signage, and lockout wherever maintenance has a shock hazard.
 | ID | Question | Where it matters | Meanwhile | Day 0 |
 |---|---|---|---|---|
 | EHS-H1 | Do you want to be there for the first HEPA change after an aluminum build? | P-08a §4 | EHS told in advance | – |
-| EHS-H2 | If the housing doesn't fit the glovebox, is a static-dissipative glove bag flushed with argon acceptable? | P-08a §7 | yes, pending your answer | – |
+| EHS-H2 | **The glove bag in place of a glovebox.** The `now` set has no glovebox (P1 is `later`): weighing out, sieving, depowdering, passivating fines and opening the HEPA housing happen in an argon-flushed polyethylene glove bag (Sigma-Aldrich AtmosBag Z530212, `budget-35k/adds.csv` A01). It is purged by three fills, nothing reads the O₂ inside, and the cans, tools and housing are bonded by cables led out through its closure. Its film isn't static-dissipative, and filter fines ignite below 3 mJ, condensate below 1 mJ (P-07h §1). Is the bag acceptable for each of those tasks? If not for some (the fines, the HEPA element), do you want a static-dissipative bag (we found none for sale) or the glovebox first, and how are those tasks done meanwhile? | [P-07a](07a-hopper-fill.md) §1, [P-07e](07e-depowder.md) §1, [P-07f](07f-powder-reuse.md) §2, [P-07h](07h-fines-waste.md), [P-08a](08a-hepa-change.md) §3 and §7, [P-08b](08b-dust-hazard-analysis.md) §3 | the AtmosBag, bonded, for all of them | – |
 | EHS-H3 | Until the isolation valves are fitted, may the element be changed after an aluminum build by any other route? | P-08a §7 | no | – |
 | EHS-H4 | Do you prefer controlled oxidation or water to mineral oil for the element? | P-08a §3 | oil | – |
+| EHS-H5 | **Argon for the bag during a HEPA change.** The HEPA change locks FT-1's one cylinder shut ([P-06f](06f-lockout-tagout.md) §3, E8), and no hose from a cylinder to the bag is drawn. Where may the bag's argon come from: a second cylinder (which counts toward the inert-gas booth's two), the atomizer's supply, or a tee upstream of the locked valve? | P-08a §3 and §5, P-07a §1 | the change waits until one of them is agreed | – |
 
 ### The dust hazard analysis
 
@@ -93,7 +94,7 @@ emission light and signage, and lockout wherever maintenance has a shock hazard.
 |---|---|---|---|---|
 | EHS-D1 | Will EHS do the DHA, or name a consultant? Should samples of our virgin, used, oversize and filter powder be tested (KSt, MIE, MEC)? | P-08b §2, §10 | published values for AlSi10Mg | EHS 3 |
 | EHS-D2 | Which edition of NFPA 660 (or 484 and 652) does BYU's fire marshal enforce? | P-08b §1 | NFPA 660 (2025) | – |
-| EHS-D3 | Is the inside of FT-1's box, the open box, or the area around the glovebox a classified location (NEC Articles 500–503)? What does that ask of the motors and heaters inside? | P-08b §5 | not classified; the box is inert while anything is powered and hot | – |
+| EHS-D3 | Is the inside of FT-1's box, the open box, or the place the glove bag is used a classified location (NEC Articles 500–503)? What does that ask of the motors and heaters inside? | P-08b §5 | not classified; the box is inert while anything is powered and hot | – |
 | EHS-D4 | FT-1's HEPA is a dry media filter on an argon exhaust that collects aluminum condensate (KSt likely over 150). Does it need the authority's acceptance, a settling trap ahead of it, or a liquid stage? | P-08b §6, P-08a | as designed, with P-08a's change | – |
 | EHS-D5 | FT-1 starts a layer below 1000 ppm O₂ and aborts above 1500 ppm. Is that enough under NFPA 69, or do you want the powder's limiting oxygen concentration in argon measured or cited? | P-08b §7 | the limits in `ftctl` | – |
 | EHS-D6 | How often should the bonds be checked (each shift, monthly), and are the 10 Ω and 1 MΩ targets right? | P-08b §8 | monthly, logged | – |

@@ -25,7 +25,7 @@ draft says what it assumes until the answer comes.
 | [P-06d](06d-alignment.md) | **Alignment**: the beam path, the scan field, the focus and the power; the guide laser only with the box open; tasks A1 to A16 with their pass marks; the alignment log | the LSO's e-mail of 2026-12-16 (written alignment procedures) | the LSO (LSO-L1 to L3); IPG's manual (the guide laser); PR 508's pass marks |
 | [P-06e](06e-emission-light-signs.md) | **The emission light, the laser signs and the labels**: what lights when, the daily check, every sign and label with its wording and place | the LSO's e-mail (an emission light and signage) | the LSO (LSO-S1 to S4); EHS for the room's door (EHS-I4) |
 | [P-06f](06f-lockout-tagout.md) | **Lockout/tagout**: FT-1's energies (E1 to E12), the lockout points by task, the steps, the meter test, group and shift lockout, the yearly inspection | the LSO's e-mail (lockout where maintenance has a shock hazard); replaces P-06b §4's table | EHS (EHS-V1, V2, EHS-L1 to L4) |
-| [P-07a](07a-hopper-fill.md) | Drying, weighing out and **filling the hopper** (in the box, by default; the glovebox route and what it needs) | 7.0016 (2:42:40); 7.0011 and 7.0014 in part | EHS on PPE (EHS-P1 to P4); the hopper run for the capacity and drying setting |
+| [P-07a](07a-hopper-fill.md) | Drying, weighing out (in the glove bag) and **filling the hopper** (in the box, by default; filling it off the machine and what that needs) | 7.0016 (2:42:40); 7.0011 and 7.0014 in part | EHS on PPE (EHS-P1 to P4); the hopper run for the capacity and drying setting |
 | [P-07b](07b-spill-response.md) | **Spill response**, built on PR 266's fire steps | 7.0017 (2:42:56) | EHS on spill size and waste (EHS-S1 to S3) |
 | [P-07c](07c-cup-overflow-refill.md) | **The calibration cup and the overflow**; refilling and emptying during a build | 7.0020 (2:43:44), 7.0071 (2:56:56), 7.0013's "not written" rows | `ftctl`: calibration from IDLE, and hold and resume; the CAD: the T3 cup (§4 below) |
 | [P-07d](07d-substrate-disc.md) | **The disc**: fitting order, torque, flatness check, reconditioning, **reuse limit** | 7.0025 (2:45:06), 7.0069 (2:56:30) | the fasteners run for the torque; the shop for blasting and skimming |
@@ -168,6 +168,18 @@ Found while drafting; not changed here, because each belongs to another run.
     under the cap, so the drafts borrow a balance until the budget thread places one
     ([`tools-and-supplies.csv`](tools-and-supplies.csv)). For the budget thread (issue 544) and the remaining-gaps
     thread (issue 495, PR 517).
+16. **No argon for the glove bag during a HEPA change.** [P-06f](06f-lockout-tagout.md)'s lockout for the HEPA task
+    closes FT-1's one cylinder (E8), and no hose from a cylinder to the bag is drawn ([P-07a](07a-hopper-fill.md) §1).
+    So [P-08a](08a-hepa-change.md) §4 step 8 has no argon for the bag, and the element isn't changed after an aluminum
+    build until that is settled (question EHS-H5). For the gas and filtration thread (issue 495, PR 517) and EHS.
+17. **The glove bag may not last.** The plan buys one AtmosBag (`budget-35k/adds.csv` A01) and calls it "single use"
+    (`budget-35k/README.md` cut 5), but the drafts use it every session: weighing out before each build (P-07a),
+    depowdering after it (P-07e), sieving (P-07f), passivating (P-07h) and the HEPA change (P-08a). If one bag lasts one
+    session, the bags cost about $130 a session (*estimate*: A01's price), outside the `now` total. How many sessions a
+    bag lasts is a *gap*; it is looked over before each use (P-07a §7). For the budget thread (issue 544).
+18. **The chiller's loss-of-water time isn't modeled.** Beat 8.0068's 1.6 to 2.9 min before the laser stops is for the
+    building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller (L10)
+    ([P-07i](07i-attendance.md) §2.C). For the cooling thread.
 
 ## 5. What these drafts don't settle
 

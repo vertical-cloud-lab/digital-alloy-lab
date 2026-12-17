@@ -115,8 +115,8 @@ the taps between the housing and its valves, so the gauge reads the housing alon
    The bag is zipped and purged once the housing is in (§5 step 5).
 8. **Its argon** (*gap*): step 3 locks FT-1's one cylinder (G2) shut, and the plan has no hose from a cylinder to the
    bag (P-07a §1). Either the bag is filled from another cylinder, or from a branch the lockout doesn't close; the gas
-   and filtration thread and EHS to settle it. Without argon for the bag, the element isn't changed after an aluminum
-   build (§7).
+   and filtration thread and EHS to settle it (question EHS-H5; [README](README.md) §4 finding 16). Without argon for
+   the bag, the element isn't changed after an aluminum build (§7).
 
 ## 5. The change
 
