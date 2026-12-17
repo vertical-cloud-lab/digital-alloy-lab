@@ -97,10 +97,10 @@ chain (the G9SE and the interlocks).
 | Simulation | Conclusion | Folder |
 |---|---|---|
 | **ngspice: RS-422 to the head** (2-5 m of twisted pair, termination, eye at the 2 MHz XY2-100 clock) | Works at 5 m with the weakest drivers and a 100 Ω cable. The eye is 3.71 V high (9× the receivers' ±0.2 V) and 496 of 500 ns wide. 156 ns of setup and hold margin is left after an 89 ns worst-case skew budget (simulated). | [`sim/spice/`](sim/spice/) |
-| **ngspice: 0-10 V laser power** (DAC, op-amp, cable, the laser's input) | Settles to 1 LSB in 12.9 µs, against the laser's 100 µs. No overshoot, at most 5 mV at power-up, and the output only falls at power loss (simulated). When ARM drops, as on an MCU reset, the clamp holds the input at 104 mV or less, under the 1 V that commands 10 % power, and the gate is off at the same moment (simulated). Full scale reads 9.970 V, 0.30 % low: calibrate it in firmware. Noise is 1.0 mV rms (estimate). | [`sim/spice/`](sim/spice/) |
+| **ngspice: 0-10 V laser power** (DAC, op-amp, cable, the laser's input) | Settles to 1 LSB in 13.9 µs, against the laser's 100 µs. No overshoot, at most 5 mV at power-up, and the output only falls at power loss (simulated). When ARM drops, as on an MCU reset, the clamp holds the input at 104 mV or less, under the 1 V that commands 10 % power, and the gate is off at the same moment (simulated). Full scale reads 9.970 V, 0.30 % low: calibrate it in firmware. Noise is 1.0 mV rms (estimate). | [`sim/spice/`](sim/spice/) |
 | **ngspice: gate and watchdogs** | When the XY2-100 stream stops, the gate drops in 27-38 µs. When the firmware hangs, it drops in 3.3-6.1 ms (simulated, at every tolerance corner). Neither watchdog trips in normal running: the shortest windows are 2.7× and 1.7× the normal period. | [`sim/spice/`](sim/spice/) |
 | **ngspice: gate permits** | An O₂ or valve drop cuts the gate in 41-201 µs, and a host stop in 162-333 ms. The dwell limit is 75-134 ms, or 324-574 ms with JP2. The latch keeps the gate off until RESET (simulated). The run found a power-up bug, now fixed on the board: with no host, P2 now stays false at power-up and a RESET leaves the gate off (simulated). | [`sim/spice/`](sim/spice/) |
-| **ngspice: 24 V input** (TVS, reverse polarity, inrush, load dump) | Fine on the cabinet's 24 V supply (simulated). Reverse polarity leaves the buck's input at −0.02 V. Hot-plugging peaks at 25.4 V. A 58 V load dump passes without the TVS conducting. A 0.5 kV surge would take the buck's input to its 100 V rating and put up to 473 V across the 100 V reverse diode: a rev A1 item if the 24 V wiring can ever carry surges. | [`sim/spice/`](sim/spice/) |
+| **ngspice: 24 V input** (TVS, reverse polarity, inrush, load dump) | Fine on the cabinet's 24 V supply (simulated). Reverse polarity leaves the buck's input at −0.02 V for the first millisecond and −0.5 V at DC, at microamps. Hot-plugging peaks at 25.4 V. A 58 V load dump passes without the TVS conducting. A 0.5 kV surge blows F1 within 8 µs, but until then takes the buck's input to 66-99 V against its 100 V rating (C1's ESR 0.3-1 Ω), and to 149 V if the fuse were slower; it also puts up to 473 V across the 100 V reverse diode. A rev A1 item if the 24 V wiring can ever carry surges. | [`sim/spice/`](sim/spice/) |
 | **ngspice: isolated supplies** | Both isolated rails regulate from empty to full load: +3V3_H at 3.298-3.300 V and +5V_L at 4.999-5.000 V, with at least 1.8 V of regulator headroom (simulated). | [`sim/spice/`](sim/spice/) |
 | **Signal integrity on the board** (2D field solver + ngspice on the routed copper) | The RS-422 pairs are 94-117 Ω differential, but each leg is only 18-31 mm, so they are lumped wires: the cable and the head's termination set the signal (simulated). Crosstalk is small: clock onto the gate path 5 mV against a 0.8 V margin, gate onto the analog chain 2 mV against 25 mV; the worst of 154 cases is 374 mV against 0.8 V. No copper crosses a barrier; what crosses is 24-25 pF of module capacitance per barrier (measured, simulated). | [`sim/si/`](sim/si/) |
 | **Interference from the cabinet's neighbors** (Biot-Savart over FT-1's routed cables, 2D FD/FEM solves, FDTD; positions from FT-1's CAD) | Put the box at **P3**, flat on the bench where the PC tower stood. In the 1590D with a braided XY2-100 cable bonded 360° at both ends, every critical net stays at least 32 dB under its threshold and the DB-25 cable at least 49 dB (simulated and model). **The braid is required**: without it, a 2 kV EFT-level burst on the mains cord 0.29 m away puts between 46 mV and 137 V of common mode on the cable (model bounds), and a 50 mm pigtail leaves only 23 dB. 60 Hz magnetic fields decide nothing at P3 (≥ 88 dB of margin with no box). | [`sim/fields/`](sim/fields/) |
@@ -185,6 +185,13 @@ simulation result changes: the decks already had the surge diodes the right way 
 their data-sheet delays, and the buck as a power load. The signal-integrity and thermal runs weren't repeated: the
 changes are a few millimeters of power and ground copper and three parts turned in place.
 
+A second independent check, of every simulation deck against the routed board, found the safety timing (gate,
+watchdogs, all 20 permit cases) as built. It found the 0-10 V decks missing C44, the 22 pF across R27: with it the
+output settles in 13.9 µs (was 12.9) and is below 1 V 1.8-1.9 µs after ARM drops (was 0.7-0.8), still far inside the
+laser's 100 µs. It also ran the 24 V surge with C1's ESR at 1 Ω, which leaves the buck no margin even before F1 melts,
+and found the reverse-polarity reading was a 1 ms one (−0.5 V at DC). Both are rev A1 items below; the bench-supply
+verdict stands ([`sim/spice/`](sim/spice/README.md#found-by-the-deck-audit-2026-12-17)).
+
 ## Found by the simulations: fixes for this board and for rev A1
 
 **Fixed on this board:**
@@ -215,8 +222,14 @@ changes are a few millimeters of power and ground copper and three parts turned 
 - **Move `WD_HB` off B.Cu.** It runs under three signals. Its worst pickup is 197 mV against the 2.0 V a false
   edge would need (simulated, data sheet).
 - **24 V surges.** If the 24 V wiring can ever carry IEC 61000-4-5 surges, fit a bidirectional TVS at J1 and a
-  200 V reverse diode (simulated). The cabinet's own DIN-rail supply, on a short internal run, doesn't produce
-  them.
+  200 V reverse diode, and keep the buck's input under 100 V with more than the TVS: with C1's ESR at 1 Ω a slow
+  fuse would let it reach 131-149 V (simulated). The cabinet's own DIN-rail supply, on a short internal run, doesn't
+  produce them.
+- **Reverse polarity at DC** leaves the buck's input at −0.5 V, past its −0.3 V absolute maximum, at microamps
+  (simulated). A small Schottky across the input holds it near 0 V.
+- **ARM readback on GP14 has no series resistor** (GP0 and GP20 have 1 kΩ). If firmware ever drove GP14 as an output,
+  U11 (24 mA) would win against the RP2350's 12 mA and ARM would stay near 0.3 V, under U13's 0.8 V threshold, so the
+  gate stays safe (estimate), but firmware must keep GP14 an input. Rev A1: add 1 kΩ.
 - **Hot-plugging** the 24 V draws 52 % of F1's melting I²t (simulated). Plug it in with the supply off, or fit a
   slow-blow fuse.
 - **The isolation gap is 0.95 mm at the DC-DC modules' own pins**, not 3.5 mm (measured). That is enough for SELV

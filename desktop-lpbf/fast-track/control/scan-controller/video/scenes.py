@@ -46,8 +46,8 @@ rs, an, gt, pm, i24, iso, si, th, fl, en, jl = (X[k] for k in ("rs422", "analog"
 
 # ---------------------------------------------------------------- sentences that depend on a result
 if an["held_worst_mV"] is not None and an["held_worst_mV"] > 100:
-    HOT = (f"At the hot worst case it holds {n(an['held_worst_mV'])}, just over 1 percent; a 10 kilohm resistor in "
-           f"place of 1 kilohm would bring that to {n(an['held_alt_worst_mV'])}.")
+    HOT = (f"At the hot worst case it holds {n(an['held_worst_mV'])} millivolts, just over 1 percent; a 10 kilohm "
+           f"resistor in place of 1 kilohm would bring that to {n(an['held_alt_worst_mV'])}.")
 else:
     HOT = f"Even at the hot, worst-case corner it holds {n(an['held_worst_mV'])} millivolts."
 if i24["surge_neg_d1_V"] is not None and i24["d1_rating_V"] and i24["surge_neg_d1_V"] > i24["d1_rating_V"]:
@@ -194,12 +194,12 @@ SCENES = [
              f"The 0 to 10 volt output settles to within one 16-bit step in {n(an['settle_lsb_us'], 1)} "
              "microseconds, simulated. The laser itself takes about 100 microseconds to follow, by IPG's data."),
          sources=[f"{SPICE}/out/analog.json", "control/README.md §5"]),
-    dict(id="reset", chapter="What the simulations show", title=f"Disarmed, the output nears 0 V in {n(an['drop_us'], 1)} µs",
+    dict(id="reset", chapter="What the simulations show", title=f"Disarmed: below 1 V in {n(an['drop1_us'], 1)} µs",
          visual="plot", assets=[f"{SPICE}/img/video/analog_arm_drop.png"],
          tag="Simulated · ngspice · 2N7002 clamp at typical and worst-case corners",
          narration=(
-             "When the board disarms, the clamp pulls the output below 0.1 volts in "
-             f"{n(an['drop_us'], 1)} microseconds and holds it near {n(an['held_typ_mV'])} millivolts, simulated. "
+             "When the board disarms, the clamp pulls the output below 1 volt in "
+             f"{n(an['drop1_us'], 1)} microseconds and holds it near {n(an['held_typ_mV'])} millivolts, simulated. "
              f"{HOT}"),
          sources=[f"{SPICE}/out/analog.json"]),
     dict(id="watchdog", chapter="What the simulations show", title=f"Frames stop: gate low within {n(gt['frame_worst_us'])} µs",
@@ -225,8 +225,8 @@ SCENES = [
          tag="Simulated · ngspice · IEC 61000-4-5 style surges, ISO 16750 load dump",
          narration=(
              "The 24 volt input. A 58 volt load dump passes without the surge diode conducting. A half-kilovolt "
-             f"surge blows the fuse, and the buck's input stays at or under {n(i24['surge_peak_V'])} volts, its "
-             f"rating. {NEG}"),
+             f"surge blows the fuse, but first takes the buck's input as high as {n(i24['surge_until_fuse_max_V'])} "
+             f"volts, just under its rating. {NEG}"),
          sources=[f"{SPICE}/out/input24.json"]),
     dict(id="iso", chapter="What the simulations show", title="The isolated supplies hold, light or loaded",
          visual="plot", assets=[f"{SPICE}/img/video/isosupply.png"],

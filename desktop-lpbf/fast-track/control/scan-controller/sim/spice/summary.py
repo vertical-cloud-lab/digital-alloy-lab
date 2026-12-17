@@ -84,7 +84,7 @@ def main():
                                                    + r["armdrop_design_1k_worst_hot"]["below_1V_after_arm_drop_us"],
                                                    1), "us",
                                              "simulated: the frame watchdog's slowest corner plus the clamp pulling "
-                                             "10 V below 1 V; it settles at the clamped level within about 2 us"),
+                                             "10 V below 1 V; it settles at the clamped level within about 5 us"),
     )
 
     # 3. watchdogs
@@ -168,12 +168,18 @@ def main():
                                            "the surge, so the surge blows it", rating_V=100,
                                            vin_peak_until_fuse_melts_V=c["in24_surge_pos_2ohm"]
                                            ["vin_peak_until_fuse_opens_V"],
-                                           with_SMCJ58CA_at_J1_V=c["in24_surge_pos_2ohm_altSMC"]["vin_peak_V"]),
+                                           with_SMCJ58CA_at_J1_V=c["in24_surge_pos_2ohm_altSMC"]["vin_peak_V"],
+                                           with_C1_ESR_1ohm_V=c["in24_surge_pos_2ohm_esr1"]["vin_peak_V"],
+                                           with_C1_ESR_1ohm_until_fuse_melts_V=c["in24_surge_pos_2ohm_esr1"]
+                                           ["vin_peak_until_fuse_opens_V"],
+                                           with_C1_ESR_1ohm_SMBJ58CA_V=c["in24_surge_pos_2ohm_alt_esr1"]["vin_peak_V"],
+                                           with_C1_ESR_1ohm_SMCJ58CA_V=c["in24_surge_pos_2ohm_altSMC_esr1"]["vin_peak_V"]),
         surge_d1_reverse_peak=q(max(c[k]["d1_reverse_peak_V"] for k in c if k.startswith("in24_surge_") and
-                                    not k.endswith(("_alt", "_altSMC"))), "V",
+                                    "_alt" not in k), "V",
                                 "simulated; D1 (SS210) is rated 100 V and not avalanche-rated", rating_V=100),
         reverse_polarity_buck_input_min=q(c["in24_reverse_3m"]["vin_min_V"], "V", "simulated; -24 V hot-plugged "
-                                          "through 3 m"),
+                                          "through 3 m, read 1 ms in; at DC D1's leakage takes VIN to about -0.5 V "
+                                          "(the deck audit's operating point), at microamps", dc_V=-0.5),
         reverse_polarity_d1_current_peak=q(round(c["in24_reverse_3m"]["d1_reverse_current_peak_A"] * 1e3, 1), "mA",
                                            "simulated; a capacitive spike while J1 rings to "
                                            f"{c['in24_reverse_3m']['j1_min_V']} V",

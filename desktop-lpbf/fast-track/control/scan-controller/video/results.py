@@ -54,6 +54,7 @@ def analog():
     alt = {k: v for k, v in d.items() if "alt" in k and k.startswith("armdrop")}
     return dict(settle_lsb_us=full.get("settle_1LSB_us"),
                 drop_us=max((v.get("below_0p1V_after_arm_drop_us") or 0) for v in drops) if drops else None,
+                drop1_us=max((v.get("below_1V_after_arm_drop_us") or 0) for v in drops) if drops else None,
                 held_typ_mV=next((v.get("held_level_mV") for k, v in design.items() if k.startswith("armdrop")
                                   and k.endswith("_typ")), None),
                 held_worst_mV=max((v.get("held_level_mV") or 0) for v in drops) if drops else None,
@@ -90,6 +91,8 @@ def input24():
     return dict(dump58_peak_V=get(d, "in24_iso16750_B_58V", "vin_peak_V"),
                 dump58_tvs_A=get(d, "in24_iso16750_B_58V", "tvs_peak_A"),
                 surge_peak_V=get(d, "in24_surge_pos_2ohm", "vin_peak_V"),
+                surge_until_fuse_max_V=max((get(d, k, "vin_peak_until_fuse_opens_V") or 0)
+                                           for k in ("in24_surge_pos_2ohm", "in24_surge_pos_2ohm_esr1")) or None,
                 surge_neg_d1_V=get(d, "in24_surge_neg_2ohm", "d1_reverse_peak_V"),
                 d1_rating_V=get(d, "ratings", "ss210_vrrm_V"), buck_rating_V=get(d, "ratings", "lm5164_vin_max_V"),
                 reverse_d1_V=get(d, "in24_reverse_3m", "d1_reverse_peak_V"),

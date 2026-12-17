@@ -190,6 +190,12 @@ def main():
     for pol, pn in ((1, "pos"), (-1, "neg")):
         cases.append((f"in24_surge_{pn}_2ohm_altSMC", dict(source=surge_source(500, 2, pol), tstop=0.6e-3,
                                                           tmax="20n", alt=True, alt_rdyn=1.2, vinit=(24.0, 23.5))))
+    # the positive 2 ohm surge again with C1's ESR at 1.0 ohm, the top of the range above (added after the deck audit:
+    # with less damping VIN rings higher, for the board and both surge-diode alternatives)
+    for nm_, kw_ in (("in24_surge_pos_2ohm_esr1", dict()), ("in24_surge_pos_2ohm_alt_esr1", dict(alt=True)),
+                     ("in24_surge_pos_2ohm_altSMC_esr1", dict(alt=True, alt_rdyn=1.2))):
+        cases.append((nm_, dict(source=surge_source(500, 2, 1), tstop=0.6e-3, tmax="20n", esr=1.0,
+                                vinit=(24.0, 23.5), **kw_)))
     cases.append(("in24_reverse_3m_alt", dict(source="Vsrc s0 0 -24\nRps s0 s1 20m\nSw s1 src ctl 0 swh\n"
                                                       ".model swh sw vt=0.5 ron=1m roff=1e9\n"
                                                       "Vctl ctl 0 PWL(0 0 10u 0 10.01u 1)", cable_m=3, tstop=1e-3,

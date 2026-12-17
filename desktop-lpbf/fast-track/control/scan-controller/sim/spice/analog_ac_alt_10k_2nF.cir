@@ -35,6 +35,7 @@ CQ1gs narm 0 30p
 CQ1gd narm inp 5p
 DQ1b 0 inp dbq
 .model dbq d is=1e-12 n=1.5
+CQ2gs narm 0 30p
 
 * OPA197 macro-model (gain stage + second pole + rail clamp + output resistance)
 Bin 0 oa I = 3.1831e-04*tanh(1.0000e-03*(V(inp)-V(inn))/3.1831e-04)
@@ -53,6 +54,7 @@ Ro ooi out 375
 
 Rg inn 0 10.0k
 Rf out inn 30.1k
+C44 out inn 22p
 R11 out aout 49.9
 R12 aout 0 100k
 Ccab aout 0 2e-09

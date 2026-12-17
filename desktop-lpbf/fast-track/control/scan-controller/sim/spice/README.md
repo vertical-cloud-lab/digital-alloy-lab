@@ -5,7 +5,10 @@ board [`kicad/scan-controller.kicad_pcb`](../../kicad/scan-controller.kicad_pcb)
 it comes from: **simulated** (an ngspice run), **model** (a formula, or a number a model was fitted to), **estimate**,
 **data sheet** or **published**. Part references and values are the board's, from
 [`kicad/design.py`](../../kicad/design.py). Where spec.md uses an older name, both are given once: R26 is spec.md's
-R10, R29 is its R11 and R30 is its R12. The headline numbers are in [`out/summary.json`](out/summary.json) and each
+R10, R29 is its R11 and R30 is its R12. Element names inside the `.cir` decks are the decks' own and a few
+reuse a board reference for a different part (`analog.py`'s R10-R12 are the board's R26, R29 and R30; `gate.py`'s R21
+is the board's R13, the 150 Ω in series with U21's LED, and its R13 is the board's R34), so go by the circuit. The
+headline numbers are in [`out/summary.json`](out/summary.json) and each
 case's numbers in `out/<simulation>.json`. Every plot has a 1920 × 1080 copy for the video in
 [`img/video/`](img/video/).
 
@@ -14,10 +17,10 @@ case's numbers in `out/<simulation>.json`. Every plot has a 1920 × 1080 copy fo
 | Simulation | Conclusion | Key numbers |
 |---|---|---|
 | [1. RS-422 to the head](#1-rs-422-link-to-the-head-rs422py) | The XY2-100 link works at 5 m with the weakest drivers and a 100 Ω cable, with wide margins. | Eye 3.71 V high (9× the receivers' ±0.2 V) and 496 ns wide of a 500 ns bit; 156 ns of setup and hold margin left after an 89 ns worst-case skew budget (simulated) |
-| [2. 0-10 V laser power](#2-0-10-v-laser-power-output-analogpy) | Fast enough, no overshoot, no glitch at power-up or power loss, and clamped when ARM drops. Full scale reads 0.30 % low. | 12.9 µs to settle to 1 LSB, against the laser's 100 µs (simulated); noise 1.0 mV rms (estimate); ≤ 5 mV at power-up (simulated) |
+| [2. 0-10 V laser power](#2-0-10-v-laser-power-output-analogpy) | Fast enough, no overshoot, no glitch at power-up or power loss, and clamped when ARM drops. Full scale reads 0.30 % low. | 13.9 µs to settle to 1 LSB, against the laser's 100 µs (simulated); noise 1.0 mV rms (estimate); ≤ 5 mV at power-up (simulated) |
 | [3. Gate and watchdogs](#3-laser-gate-and-watchdogs-gatepy) | Both watchdogs drop the gate at every tolerance corner, and neither trips in normal running. | Frames stop → gate low in 27-38 µs; firmware hangs → gate low in 3.3-6.1 ms (simulated) |
 | [4. Gate permits](#4-gate-permits-permitpy) (new) | Every permit drops the gate, and the latch keeps it off until RESET. The dwell filter ignores the race at gate edges with 20× margin. With U51 rewired on the board, P2 now stays false at power-up with no host. JP2's dwell limit has thin margin. | O₂ or valve drop → gate low in 41-201 µs; host stops → 162-333 ms; T_max 75-134 ms, or 324-574 ms with JP2 (simulated) |
-| [5. 24 V input](#5-24-v-input-input24py) | Fine on a bench 24 V supply: hot-plug and reverse polarity do no harm. Surges beyond that leave the LM5164 no margin and overstress D1. | Hot-plug peaks at 25.4 V at J1; reverse polarity leaves VIN at −0.02 V; a 0.5 kV surge takes VIN to 99.9 V against the LM5164's 100 V (simulated) |
+| [5. 24 V input](#5-24-v-input-input24py) | Fine on a bench 24 V supply: hot-plug and reverse polarity do no harm. Surges beyond that leave the LM5164 no margin and overstress D1. | Hot-plug peaks at 25.4 V at J1; reverse polarity leaves VIN at −0.02 V for the first ms, about −0.5 V at DC; a 0.5 kV surge takes VIN to 66-99 V before F1 melts (C1's ESR 0.3-1 Ω), against the LM5164's 100 V, and 149 V if F1 held (simulated) |
 | [6. Isolated supplies](#6-isolated-supplies-isosupplypy) | Both isolated rails regulate from empty to full load with plenty of headroom. | +3V3_H 3.298-3.300 V, +5V_L 4.999-5.000 V; regulator headroom ≥ 1.80 V and ≥ 7.02 V (simulated) |
 
 ## Fixed on the board (simulated)
@@ -36,6 +39,22 @@ case's numbers in `out/<simulation>.json`. Every plot has a 1920 × 1080 copy fo
    (187 ms, simulated) is 3.75 periods, so two missed beats in a row don't drop P2. At 10 Hz it was 1.87 periods, and
    one missed beat could.
 
+## Found by the deck audit (2026-12-17)
+
+An independent check of every deck against the routed board, after the pinout review. The safety timing (the gate
+and all 20 permit decks, including U51's rewiring) matched the board. Four things didn't, and the numbers here are
+from the re-runs:
+
+1. **C44 (22 pF C0G across R27) was missing from the 0-10 V decks**, and so was Q2's gate on `/ARM`. With them the
+   output settles to 1 LSB in 13.9 µs (was 12.9 µs) and is below 1 V 1.77-1.87 µs after ARM drops (was 0.73-0.77 µs);
+   the −3 dB point moves from 168-178 kHz to 126 kHz, and the op-amp stage's 3.7-3.9 dB of peaking goes away. Still
+   eight times faster than the laser, with no overshoot and the same clamped levels.
+2. **The surge ran only with C1's ESR at 0.3 Ω.** At 1.0 Ω, the top of the range in the models table, VIN reaches
+   99.3 V before F1 melts and 148.7 V with F1 held closed (was 65.8 and 99.9 V). The bench-supply verdict stands; the
+   surge fix needs more than the TVS swap (change 5).
+3. **Reverse polarity's −0.02 V is a 1 ms reading;** at DC VIN sits at about −0.5 V, at microamps (section 5).
+4. **Element names in the decks** don't all match the board's references; the intro now says which.
+
 ## What the simulations say to change
 
 In order of importance. None is a safety problem for people: the permit section isn't a safety function (spec.md
@@ -49,19 +68,23 @@ on this board.
 2. **Full scale is 9.970 V, 0.30 % under 10 V** (simulated). The gain of 4.01 is 0.25 % high, and R29 (49.9 Ω) sits
    outside the feedback loop and loses 0.55 % into the laser's ~10 kΩ input (data sheet: "1 mA") and R30. Calibrate
    it in firmware, or take the feedback from after R29.
-3. **C43 (1 nF, on the board) isn't in spec.md §4.** With it, a full-scale step settles to 1 LSB in 12.9 µs instead of
-   8.4 µs (simulated). Both are far under the laser's 100 µs (data sheet), so only the spec needs updating.
+3. **C43 (1 nF, on the board) isn't in spec.md §4.** With it and C44 (22 pF across R27, also on the board), a
+   full-scale step settles to 1 LSB in 13.9 µs instead of 8.4 µs with neither (simulated). Both are far under the
+   laser's 100 µs (data sheet), so only the spec needs updating.
 4. **The ARM clamp leaves up to 104 mV at the laser input** (simulated with the 2N7002 at its 7.5 Ω maximum × 1.4 hot,
    estimate). That's under the 1 V that commands 10 % power (data sheet), and the gate is off at the same moment, so
    it's harmless. R26 = 10 k with C43 = 100 pF (the same 1 µs) cuts it to 10.5 mV and adds 0.4 µs of settling
    (simulated), if a cleaner zero is wanted.
 5. **24 V surges, if the 24 V wiring can carry them** (simulated; these are test levels, not measured threats). An IEC
-   61000-4-5 0.5 kV / 2 Ω surge takes VIN to 99.9 V with F1 held closed (LM5164: 100 V maximum, data sheet) and melts F1
-   7.4 µs in. The surges put up to 473 V in reverse across D1 (384-473 V from the negative ones, 169 V as the line rings
-   after the positive 2 Ω one; SS210: 100 V and not avalanche-rated, data sheet). A bidirectional TVS at J1 with a 200 V
-   D1 brings that to 166 V for the 12 Ω surge but still 221-225 V for the 2 Ω one. ISO 16750-2 test A (151 V,
-   automotive) puts 0.96 J into D2 before F1 melts at 28.5 ms, against about 0.86 J for its 600 W 10/1000 µs rating
-   (estimate), and F1 is rated 63 V (data sheet). That's not an event a bench supply produces.
+   61000-4-5 0.5 kV / 2 Ω surge melts F1 7.4-7.7 µs in. Until then VIN reaches 65.8 V with C1's ESR at 0.3 Ω and 99.3
+   V at 1.0 Ω, against the LM5164's 100 V maximum (data sheet): no margin. If F1 were slower than its melting I²t
+   says, VIN would reach 99.9 V (0.3 Ω) or 148.7 V (1.0 Ω), and a bidirectional TVS at J1 alone doesn't fix that
+   (147.3 V with an SMBJ58CA, 131.3 V with an SMCJ58CA, at 1.0 Ω). The surges put up to 473 V in reverse across D1
+   (384-473 V from the negative ones, 169 V as the line rings after the positive 2 Ω one; SS210: 100 V and not
+   avalanche-rated, data sheet). A bidirectional TVS at J1 with a 200 V D1 brings that to 166 V for the 12 Ω surge but
+   still 221-225 V for the 2 Ω one. ISO 16750-2 test A (151 V, automotive) puts 0.96 J into D2 before F1 melts at 28.5
+   ms, against about 0.86 J for its 600 W 10/1000 µs rating (estimate), and F1 is rated 63 V (data sheet). That's not
+   an event a bench supply produces.
 6. **Hot-plugging through 1 m of cable draws 45 A, 52 % of F1's melting I²t** (simulated; 0.0423 A²s, data sheet).
    Repeated plugging can fatigue a very-fast fuse (estimate). A slow-blow F1 or an inrush limiter avoids it.
 
@@ -115,8 +138,9 @@ counts the same number of clock edges).
 ## 2. 0-10 V laser power output (`analog.py`)
 
 **Circuit** (spec.md §4). DAC8551 with a REF3025 2.5 V reference → R26 1.00 k → C43 1 nF to GND_L → OPA197 at gain
-4.01 (R27 30.1 k, R28 10.0 k) → R29 49.9 Ω → the laser's analog input. R30 100 k pulls the output down and D10
-(SMAJ12A) protects it. Q1 (2N7002) clamps the op-amp's + input to GND_L whenever ARM is off. The laser's input is
+4.01 (R27 30.1 k with C44 22 pF across it, R28 10.0 k) → R29 49.9 Ω → the laser's analog input. R30 100 k pulls the
+output down and D10 (SMAJ12A) protects it. Q1 (2N7002) clamps the op-amp's + input to GND_L whenever ARM is off. The
+laser's input is
 ~10 kΩ ("1 mA" at 10 V, data sheet) with 1-2 nF of cable (estimate).
 
 **Models.**
@@ -137,25 +161,25 @@ and hot worst FET. Output noise. Each case runs for the board (R26 1 k, C43 1 nF
 
 | Step | 10-90 % | Slew | Settle to 1 % of the step | to 0.1 % of full scale | to 1 LSB (0.15 mV) | Overshoot |
 |---|---|---|---|---|---|---|
-| 0 → 10 V | 3.08 µs | 3.79 V/µs | 6.30 µs | 8.66 µs | **12.88 µs** | 0 |
-| 10 → 1 V | 3.06 µs | 3.49 V/µs | 6.24 µs | 8.48 µs | 12.72 µs | 0 |
-| 1 → 10 V | 3.04 µs | 3.49 V/µs | 6.23 µs | 8.49 µs | 12.71 µs | 0 |
-| 10 → 5 V | 2.94 µs | 2.08 V/µs | 6.04 µs | 7.68 µs | 11.92 µs | 0 |
-| 5.0 → 5.1 V | 2.88 µs | 0.04 V/µs | 5.94 µs | 3.50 µs | 7.86 µs | 0 |
+| 0 → 10 V | 3.54 µs | 3.17 V/µs | 7.19 µs | 9.61 µs | **13.87 µs** | 0 |
+| 10 → 1 V | 3.54 µs | 2.88 V/µs | 7.12 µs | 9.44 µs | 13.70 µs | 0 |
+| 1 → 10 V | 3.54 µs | 2.88 V/µs | 7.12 µs | 9.42 µs | 13.70 µs | 0 |
+| 10 → 5 V | 3.44 µs | 1.66 V/µs | 6.92 µs | 8.62 µs | 12.90 µs | 0 |
+| 5.0 → 5.1 V | 3.42 µs | 0.03 V/µs | 6.84 µs | 4.26 µs | 8.80 µs | 0 |
 
 - **Full scale:** 9.970 V, 0.30 % under 10 V (see change 2).
-- **Small signal:** −3 dB at 168-178 kHz from the DAC, with no peaking, because C43's 1 µs pole comes first. The
-  op-amp stage alone peaks 3.7-3.9 dB, with its −3 dB point at 1.0-1.4 MHz, into 1-2 nF of cable: stable, and the
-  DAC's steps don't excite it.
+- **Small signal:** −3 dB at 126 kHz from the DAC, with no peaking, into 1-2 nF of cable. With C44 across R27 the
+  op-amp stage alone doesn't peak either; its −3 dB point is at 251-266 kHz. (Without C44, as the decks first had it,
+  the stage peaked 3.7-3.9 dB at 1.0-1.4 MHz.)
 - **Power-up:** at most 4.96 mV at the laser input, armed or not, which is the op-amp's output floor.
 - **Power loss:** armed at full scale, the output only falls from 9.97 V, never rising on the way down.
-- **ARM drops:** the output is below 1 V within 0.73-0.77 µs. It then holds 25.9 / 74.4 / 104.0 mV with R26 = 1 k
+- **ARM drops:** the output is below 1 V within 1.77-1.87 µs. It then holds 25.9 / 74.4 / 104.0 mV with R26 = 1 k
   (typical / worst / hot worst FET), or 5.0 / 7.5 / 10.5 mV with 10 k. On an MCU reset the frames stop, the frame
-  watchdog drops ARM, and the laser input is below 1 V 38.1 µs after the last SYNC edge at the slowest corner (the
+  watchdog drops ARM, and the laser input is below 1 V 39.2 µs after the last SYNC edge at the slowest corner (the
   gate run and this run added).
-- **Noise, 10 Hz-100 kHz** (estimate: data-sheet noise densities through the simulated transfer function): 1.00 mV
-  rms, 6.6 LSB, or 1 % of the laser's 1 % power step (0.1 V). It is almost all the reference (957 µV), then the DAC
-  (299 µV); the op-amp (7 µV) and the resistors (15 µV) don't count.
+- **Noise, 10 Hz-100 kHz** (estimate: data-sheet noise densities through the simulated transfer function): 0.98 mV
+  rms, 6.4 LSB, or 1 % of the laser's 1 % power step (0.1 V). It is almost all the reference (932 µV), then the DAC
+  (291 µV); the op-amp (7 µV) and the resistors (15 µV) don't count.
 
 ![Steps into the laser input](img/analog_steps.png)
 
@@ -163,8 +187,8 @@ and hot worst FET. Output noise. Each case runs for the board (R26 1 k, C43 1 nF
 
 Also: [power-up](img/analog_power_up.png), [noise](img/analog_noise.png).
 
-**Conclusion.** The output settles to 1 LSB in under 13 µs (the laser needs 100 µs), never overshoots, stays under
-5 mV at power-up and only falls at power loss. When ARM drops it is below 1 V in under 1 µs. The two loose ends are
+**Conclusion.** The output settles to 1 LSB in under 14 µs (the laser needs 100 µs), never overshoots, stays under
+5 mV at power-up and only falls at power loss. When ARM drops it is below 1 V in under 2 µs. The two loose ends are
 the 0.30 % full-scale error (calibrate it) and the C43 that spec.md is missing.
 
 ## 3. Laser gate and watchdogs (`gate.py`)
@@ -311,7 +335,8 @@ polarity) → D2 (SMBJ58A TVS to ground) → 33 µF electrolytic and 2 × 2.2 µ
 systems: test B (clamped to 58 V, 1 Ω) and test A unclamped (151 V, 8 Ω, 100 ms, its mildest 24 V pulse).
 IEC 61000-4-5 0.5 kV surges, 8/20 µs, through 2 Ω (line to line) or 12 Ω, both polarities, with an 18 µF coupling
 capacitor and a 1.5 mH decoupling choke (model). An alternative input (a bidirectional SMBJ58CA, or SMCJ58CA, at J1
-ahead of D1) for the surges.
+ahead of D1) for the surges. The positive 2 Ω surge also runs with C1's ESR at 1.0 Ω, for the board and both
+alternatives (added after the deck audit: less damping lets VIN ring higher).
 
 **Results** (simulated).
 
@@ -324,23 +349,29 @@ ahead of D1) for the surges.
 | ISO 16750-2 B, 58 V | 57.63 V | 58.0 V | | 6 % | idle |
 | ISO 16750-2 A, 151 V | 94.93 V (89.8 V until F1 melts) | 96.5 V | | melts at 28.5 ms | 0.96 J until then |
 | IEC 0.5 kV, 2 Ω, positive | 99.92 V (65.8 V until F1 melts) | 122.8 V | 169.4 V | melts 7.4 µs in | 835 W peak |
+| IEC 0.5 kV, 2 Ω, positive, C1 ESR 1.0 Ω | **148.66 V** (99.3 V until F1 melts) | 169.6 V | 148.8 V | melts 7.7 µs in | 24.6 A peak |
 | IEC 0.5 kV, 2 Ω, negative | 48.6 V | −449 V | **472.7 V** | 9 % | |
 | IEC 0.5 kV, 12 Ω, positive | 42.8 V | 47.8 V | 41.9 V | 39 % | idle |
 | IEC 0.5 kV, 12 Ω, negative | 43.6 V | −361 V | 384.2 V | 5 % | |
 | Alternative SMBJ58CA, 2 Ω, + / − | 98.7 / 45.7 V | | 163.4 / 225.0 V | melts | |
 | Alternative SMCJ58CA, 2 Ω, + / − | 94.4 / 52.4 V | | 157.3 / 221.2 V | melts | |
+| Alternative SMBJ58CA / SMCJ58CA, 2 Ω, +, C1 ESR 1.0 Ω | 147.3 / 131.3 V (98.0 / 94.8 V until F1 melts) | | 146.6 / 141.0 V | melts | |
 | Alternative SMBJ58CA, 12 Ω, − | 37.6 V | | 166.5 V | 14 % | |
 
-Reverse polarity: D1 carries a 73 mA capacitive spike while J1 rings to −35.4 V, then nothing.
+Reverse polarity: D1 carries a 73 mA capacitive spike while J1 rings to −35.4 V, then nothing. The −0.02 V is the
+reading 1 ms in. At DC, D1's reverse leakage (5 µA in the model) pulls VIN to −0.50 V (ngspice operating point; −0.47
+V with R4 and R5, per the deck audit), past the LM5164's −0.3 V absolute maximum (data sheet), at microamps. Rev A1
+can put a small Schottky across the buck's input to hold it near 0 V.
 
 ![Surges at the LM5164's input](img/input24_surge.png)
 
 Also: [hot-plug](img/input24_hotplug.png).
 
 **Conclusion.** On a bench 24 V supply inside the cabinet, the input is fine. Hot-plugging rings to 25.4 V at most,
-reverse polarity leaves VIN at −0.02 V, and a 58 V clamped load dump passes with the TVS idle (57.6 V). Surges beyond
-that (automotive test A, or an IEC surge, which needs the 24 V wiring to leave the cabinet or share a run with mains)
-leave the LM5164 no margin and D1 over its rating: see change 5.
+reverse polarity leaves VIN at −0.02 V (about −0.5 V at DC, at microamps), and a 58 V clamped load dump passes with
+the TVS idle (57.6 V). Surges beyond that (automotive test A, or an IEC surge, which needs the 24 V wiring to leave the
+cabinet or share a run with mains) leave the LM5164 no margin even while F1 melts (99.3 V with C1's ESR at 1 Ω), up
+to 49 V over its rating if the fuse were slower, and D1 over its rating: see change 5.
 
 ## 6. Isolated supplies (`isosupply.py`)
 

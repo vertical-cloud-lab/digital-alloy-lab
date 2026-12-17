@@ -234,6 +234,15 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
     tantalum. Check `+3V3_H` for ringing on a load step at bring-up; rev A1 can use a ceramic-stable LDO.
   - The green LEDs on 3.3 V through 1 kΩ (D7 and the permit LEDs D60-D62) run well under 1 mA: the KT-0603G's
     Vf is 3.1 V at 5 mA (LCSC). They will be dim; use a lower-Vf green or a yellow-green in rev A1.
+- **Left for rev A1 (independent deck audit, 2026-12-17):**
+  - GP14 reads ARM back with no series resistor (GP0 and GP20 have 1 kΩ). U11 (74LVC1G08, 24 mA) would beat the
+    RP2350 (12 mA at most) if firmware drove GP14 as an output, so ARM would stay near 0.3 V, under U13's 0.8 V
+    V_IL (estimate), but firmware must keep GP14 an input. Rev A1: 1 kΩ in series.
+  - At DC with −24 V on J1, D1's leakage holds VIN at about −0.5 V (simulated), past the LM5164's −0.3 V absolute
+    maximum, at microamps. Rev A1: a small Schottky from GND to VIN.
+  - With C1's ESR at 1 Ω, a 0.5 kV / 2 Ω surge takes VIN to 99.3 V before F1 melts and 148.7 V if it didn't
+    (simulated); a bidirectional TVS at J1 alone leaves 131-147 V. If the 24 V wiring can carry surges, rev A1
+    needs a lower clamp at VIN as well.
 
 ## 8. Board
 

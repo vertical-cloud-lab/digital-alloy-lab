@@ -80,8 +80,11 @@ def deck(name, *, r10, cin, code, arm, v12="V12 v12l 0 12", cable=2e-9, fet="typ
         arm, "R21 armx a21 175", "XU21 a21 0 narm 0 opto td=40n", "R21p v5l narm 1k",
         f"MQ1 inp narm 0 0 nq1\n.model nq1 nmos level=1 vto={p['vto']} kp={kp:.5f}",
         "CQ1gs narm 0 30p", "CQ1gd narm inp 5p", "DQ1b 0 inp dbq\n.model dbq d is=1e-12 n=1.5",
+        # Q2 (2N7002, ARM_L = NOT /ARM) also hangs its gate on /ARM (board: design.py Q2)
+        "CQ2gs narm 0 30p",
         opamp(ro),
-        "Rg inn 0 10.0k", "Rf out inn 30.1k",
+        # Rg = R28, Rf = R27, and C44 22 pF C0G across Rf (board: design.py C44; added after the deck audit)
+        "Rg inn 0 10.0k", "Rf out inn 30.1k", "C44 out inn 22p",
         "R11 out aout 49.9", "R12 aout 0 100k", f"Ccab aout 0 {cable:.3g}", "Rlaser aout 0 10k",
         "D10 0 aout dtvs\n.model dtvs d is=1e-12 n=1 bv=13.8 ibv=1m",
         ".options method=gear"]

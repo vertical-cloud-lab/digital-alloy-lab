@@ -34,26 +34,26 @@
   },
   "analog_output": {
     "settle_to_1LSB_worst_step": {
-      "value": 12.881,
+      "value": 13.868,
       "unit": "us",
       "label": "simulated (full-scale and 10-100 % steps into 10 kohm and 2 nF; R26 (spec R10) 1 k with C43 1 nF, as on the board)",
       "lsb_mV": 0.1526
     },
     "settle_to_0p1pct_FS_worst_step": {
-      "value": 8.661,
+      "value": 9.608,
       "unit": "us",
       "label": "simulated"
     },
     "slew_max": {
-      "value": 3.793,
+      "value": 3.172,
       "unit": "V/us",
       "label": "simulated; set by the DAC8551's 1.8 V/us (data sheet) and the 1 us R26/C43 input filter, times the gain of 4; the OPA197 slews 20 V/us"
     },
     "amp_stage_peaking_2nF": {
-      "value": 3.71,
+      "value": 0.0,
       "unit": "dB",
       "label": "simulated (small signal, OPA197 open-loop output impedance 375 ohm from the data sheet) with 2 nF of cable",
-      "f_3dB_kHz": 1000.0
+      "f_3dB_kHz": 266.1
     },
     "overshoot": {
       "value": 0.0,
@@ -66,10 +66,10 @@
       "label": "simulated; 0.30 % under 10 V: the gain of 4.01 (30.1 k / 10.0 k) is 0.25 % high, and R29 (spec R11, 49.9 ohm), outside the feedback loop, loses 0.55 % into the laser's ~10 kohm input (estimate) and R30's 100 k"
     },
     "noise_10Hz_100kHz": {
-      "value": 1003.2,
+      "value": 976.3,
       "unit": "uVrms",
       "label": "estimate (data-sheet noise densities through the simulated transfer function), full-scale code",
-      "lsb_rms": 6.57
+      "lsb_rms": 6.4
     },
     "power_up_max": {
       "value": 4.959,
@@ -89,9 +89,9 @@
       "with_R26_10k_C43_100pF_mV": 10.461
     },
     "mcu_reset_below_1V_after_last_sync": {
-      "value": 38.1,
+      "value": 39.2,
       "unit": "us",
-      "label": "simulated: the frame watchdog's slowest corner plus the clamp pulling 10 V below 1 V; it settles at the clamped level within about 2 us"
+      "label": "simulated: the frame watchdog's slowest corner plus the clamp pulling 10 V below 1 V; it settles at the clamped level within about 5 us"
     }
   },
   "watchdogs": {
@@ -223,7 +223,11 @@
       "label": "simulated (IEC 61000-4-5 0.5 kV, 2 ohm) with F1 held closed (conservative); F1 reaches its melting I^2t 7.4 us into the surge, so the surge blows it",
       "rating_V": 100,
       "vin_peak_until_fuse_melts_V": 65.82,
-      "with_SMCJ58CA_at_J1_V": 94.38
+      "with_SMCJ58CA_at_J1_V": 94.38,
+      "with_C1_ESR_1ohm_V": 148.66,
+      "with_C1_ESR_1ohm_until_fuse_melts_V": 99.27,
+      "with_C1_ESR_1ohm_SMBJ58CA_V": 147.25,
+      "with_C1_ESR_1ohm_SMCJ58CA_V": 131.29
     },
     "surge_d1_reverse_peak": {
       "value": 472.7,
@@ -234,7 +238,8 @@
     "reverse_polarity_buck_input_min": {
       "value": -0.02,
       "unit": "V",
-      "label": "simulated; -24 V hot-plugged through 3 m"
+      "label": "simulated; -24 V hot-plugged through 3 m, read 1 ms in; at DC D1's leakage takes VIN to about -0.5 V (the deck audit's operating point), at microamps",
+      "dc_V": -0.5
     },
     "reverse_polarity_d1_current_peak": {
       "value": 73.0,
