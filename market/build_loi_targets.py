@@ -73,6 +73,7 @@ COLUMNS = [
     "target_type",
     "relation_to_part",
     "role_to_approach",
+    "outreach_email",
     "public_speaker",
     "public_speaker_source",
     "gain",
@@ -138,6 +139,32 @@ def load_volumes():
     return {k: " | ".join(v) + " (market/part_volumes.csv, DAL issue 570)" for k, v in out.items()}
 
 
+OUTREACH = {
+    "1": "1. Rocket engine and thruster makers",
+    "2": "2. Spacecraft tank makers and buyers",
+    "3": "3. Engine makers and engine-part suppliers",
+    "4": "4. Airframe, aerostructure and replacement-part makers",
+    "5": "5. Air Force depots and program offices",
+    "6": "6. RF hardware and instrument makers",
+    "7": "7. The part's own designers, testers and printers",
+    "8": "8. Consortia and institutes",
+}
+PART_EMAIL = {"P1-injector": "1", "P2-tank": "2", "P3-fuelnozzle": "3", "P4-pylonbracket": "4",
+              "P5-kickbracket": "4", "P6-horn": "6"}
+
+
+def outreach_for(target):
+    """Which draft in loi_outreach.md fits this row: by part, type, and whether it made the anchor part."""
+    kind = target["target_type"]
+    if target.get("originator"):
+        return OUTREACH["7"]
+    if target["part_id"] in ("P4-pylonbracket", "P5-kickbracket") and kind in ("defense-depot", "defense-program-office"):
+        return OUTREACH["5"]
+    if kind == "industry-consortium":
+        return OUTREACH["8"]
+    return OUTREACH[PART_EMAIL[target["part_id"]]]
+
+
 def row_for(target, parts, volumes):
     pid = target["part_id"]
     part = parts[pid]
@@ -154,6 +181,7 @@ def row_for(target, parts, volumes):
         "target_type": target["target_type"],
         "relation_to_part": target["relation_to_part"],
         "role_to_approach": target["role_to_approach"],
+        "outreach_email": outreach_for(target),
         "public_speaker": target.get("public_speaker", "") or "",
         "public_speaker_source": target.get("public_speaker_source", "") or "",
         "gain": target["gain"],
@@ -269,14 +297,13 @@ def readme_table(rows, parts):
         sub = [r for r in rows if r["part_id"] == pid]
         lines.append(f"**`{pid}`: {parts[pid]['name']}** ({len(sub)} targets)")
         lines.append("")
-        lines.append("| # | Target | Where | Role to approach | L | V | L x V |")
-        lines.append("|---|---|---|---|---|---|---|")
+        lines.append("| # | Target | Where | Role to approach | L | V | L x V | E-mail |")
+        lines.append("|---|---|---|---|---|---|---|---|")
         for r in sub[:5]:
             where = r["location"] or r["region"]
-            unit = f" ({r['unit_or_program']})" if r["unit_or_program"] else ""
             lines.append(
-                f"| {r['part_rank']} | {r['target']}{unit} | {where} | {r['role_to_approach']} | "
-                f"{r['likelihood']} | {r['value']} | {r['score']} |"
+                f"| {r['part_rank']} | {r['target']} | {where} | {r['role_to_approach']} | "
+                f"{r['likelihood']} | {r['value']} | {r['score']} | {r['outreach_email'].split('.')[0]} |"
             )
         lines.append("")
     n_named = sum(bool(r["public_speaker"]) for r in rows)

@@ -1,23 +1,25 @@
 # Outreach e-mails, one per target type
 
 *DAL issue 573. Drafts only: none has been sent. Each is under 170 words (counted by
-`python market/build_loi_targets.py --check`). The `target_type` column of [`loi_targets.csv`](loi_targets.csv)
-says which draft fits each target. Fill the brackets, keep the public source the e-mail points to, and send from
-a lab or BYU address. Don't send two targets the same paragraph: name what they make.*
+`python market/build_loi_targets.py`). The `outreach_email` column of [`loi_targets.csv`](loi_targets.csv) names
+the draft for each target, picked by part and target type: the part's own designers, testers and printers get
+draft 7, Air Force offices asked about titanium brackets get draft 5, consortia get draft 8, and everyone else
+gets their part's draft. Fill the brackets, keep the public source the e-mail points to, and send from a lab or
+BYU address. Say what the target itself makes; don't send two targets the same paragraph.*
 
-| Draft | For `target_type` | Parts |
+| Draft | Who gets it | Parts |
 |---|---|---|
-| [1. Propulsion makers](#1-propulsion-makers) | `launch-propulsion`, `in-space-propulsion` | P1, P2 |
-| [2. Spacecraft buses](#2-spacecraft-buses) | `smallsat-bus` | P2 |
-| [3. Engine makers and engine-part suppliers](#3-engine-makers-and-engine-part-suppliers) | `engine-oem`, `engine-component-supplier` | P3 |
-| [4. Airframe, aerostructure and replacement-part makers](#4-airframe-aerostructure-and-replacement-part-makers) | `airframe-oem`, `aerostructure-supplier`, `aftermarket-pma` | P4, P5 |
-| [5. Defense depots and program offices](#5-defense-depots-and-program-offices) | `defense-depot`, `defense-program-office` | P5 |
-| [6. RF hardware and instrument makers](#6-rf-hardware-and-instrument-makers) | `rf-component-maker`, `spacecraft-instrument` | P6, P2 |
-| [7. Universities and government labs that made the part](#7-universities-and-government-labs-that-made-the-part) | `university`, `gov-lab` | all |
-| [8. Consortia, institutes and print shops](#8-consortia-institutes-and-print-shops) | `industry-consortium`, `am-service-bureau` | all |
+| [1. Rocket engine and thruster makers](#1-rocket-engine-and-thruster-makers) | `launch-propulsion`, `in-space-propulsion`, `engine-oem` and `gov-lab` rows of P1 | P1 |
+| [2. Spacecraft tank makers and buyers](#2-spacecraft-tank-makers-and-buyers) | every P2 row except the tank's own team | P2 |
+| [3. Engine makers and engine-part suppliers](#3-engine-makers-and-engine-part-suppliers) | every P3 row | P3 |
+| [4. Airframe, aerostructure and replacement-part makers](#4-airframe-aerostructure-and-replacement-part-makers) | company rows of P4 and P5 | P4, P5 |
+| [5. Air Force depots and program offices](#5-air-force-depots-and-program-offices) | `defense-depot` and `defense-program-office` rows of P4 and P5 | P4, P5 |
+| [6. RF hardware and instrument makers](#6-rf-hardware-and-instrument-makers) | every P6 row except the horn's own team | P6 |
+| [7. The part's own designers, testers and printers](#7-the-parts-own-designers-testers-and-printers) | NASA Marshall (P1); SDL and Velo3D (P2); CU Boulder and NIST (P6) | P1, P2, P6 |
+| [8. Consortia and institutes](#8-consortia-and-institutes) | `industry-consortium` rows | P5 |
 
 <!-- BEGIN:emails -->
-## 1. Propulsion makers
+## 1. Rocket engine and thruster makers
 
 **Subject:** Printed injector faces: a small study, and a letter of intent?
 
@@ -39,7 +41,7 @@ Could we have 20 minutes in the next two weeks? The proposal is due [date].
 Thanks,
 [name]
 
-## 2. Spacecraft buses
+## 2. Spacecraft tank makers and buyers
 
 **Subject:** Printed titanium tanks: coupon data, and a letter of intent?
 
@@ -49,7 +51,7 @@ I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small la
 and process studies. One of our first test pieces is the wall-and-vane joint of the half-ESPA titanium tank that
 Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank yielded first in burst.
 
-[Organization] builds [buses] that carry propellant tanks. We're applying to [program] and would like a short,
+[Organization] [builds spacecraft that carry / makes] propellant tanks. We're applying to [program] and would like a short,
 non-binding letter: the tank you'd want, roughly how many a year, how you'd qualify it, and anything you could
 offer, such as requirements, test time or a design to print. We'd draft it for you to edit.
 
@@ -105,7 +107,7 @@ Could we talk for 20 minutes before [date]?
 Thanks,
 [name]
 
-## 5. Defense depots and program offices
+## 5. Air Force depots and program offices
 
 **Subject:** Printed titanium spares: a customer memorandum for [program]?
 
@@ -147,7 +149,7 @@ Could we talk for 20 minutes before [date]?
 Thanks,
 [name]
 
-## 7. Universities and government labs that made the part
+## 7. The part's own designers, testers and printers
 
 **Subject:** Reprinting your [part] on a desktop printer: a letter for [program]?
 
@@ -169,7 +171,7 @@ Could we talk for 20 minutes before [date]?
 Thanks,
 [name]
 
-## 8. Consortia, institutes and print shops
+## 8. Consortia and institutes
 
 **Subject:** A Utah desktop metal-printing lab: a letter of support for [program]?
 

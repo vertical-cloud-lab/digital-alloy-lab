@@ -55,8 +55,23 @@ Sincerely,
 ### Before sending a draft
 
 - **Check the solicitation's letter rules first.** Programs differ: some want letters of support, some accept
-  only letters of commitment, and AFWERX's Air Force and Space Force SBIR topics have used a signed customer
-  memorandum in their own format. Use their wording when there is one.
+  only letters of commitment, and some have a form of their own. Use their wording when there is one.
+- **AFWERX and SpaceWERX SBIR/STTR** (checked 2026-12-17): a Phase I open-topic proposal needs no customer
+  memo, and support letters are optional and unscored
+  ([Phase I FAQ, July 2025](https://afwerx.com/wp-content/uploads/20250702_Ventures_Open_Topic_Phase_I_FAQs_update_CLEARED_AFRL-2025-3235.pdf)).
+  For Phase II, the last form we read (the 25.5 Release 9 Direct-to-Phase-II open topic) is a Government
+  Engagement Memorandum in AFWERX's own format. It is mandatory, it names an Air Force or Space Force "primary
+  customer organization" that would manage any Phase III, and it takes one CAC-enabled digital signature from a
+  DAF or DoD civilian or military member; submissions without that signature are not accepted
+  ([form](https://afwerx.com/wp-content/uploads/AFWERX-SpaceWERX-Gov-Engagement-Memorandum_AFRL-2025-2801-2-1.pdf);
+  it replaced a three-signature customer memorandum, per the
+  [May 2025 FAQ](https://afwerx.com/wp-content/uploads/20250512_Ventures_Cust_Memo_FAQs_update_CLEARED_AFRL-2025-2477.pdf)).
+  The form says it is for that release only, so use the current release's form. The April 2026 Q&A expects no
+  format changes to proposal packages after the 2026 reauthorization, and says current DAF topics come with
+  program-office support built in
+  ([Q&A](https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf)).
+  For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
+  the memo's content, and company letters count only as support.
 - **Government signers** can state a need and an intent to evaluate, but not a purchase or an endorsement.
   Leave the volume as the program's need, not an order.
 - **Keep it true.** No volume, test or money the signer hasn't agreed to. Leave a bracket empty before

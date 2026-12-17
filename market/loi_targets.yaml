@@ -138,9 +138,9 @@ targets:
     - >-
       https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
     notes: >-
-      Active: six sites, and a Longmont site opened 2026-08-20. The
-      2024 interview cited was given by the founder, who stepped down as CEO in Aug 2024, so no name is given. Hadley
-      is LOX/kerosene, not LOX/H2 or LOX/CH4, and printed injectors specifically were not confirmed.
+      Active: six sites, and a Longmont site opened 2026-08-20. The 2024 interview cited was given by the founder,
+      who stepped down as CEO in Aug 2024, so no name is given. Hadley is LOX/kerosene, not LOX/H2 or LOX/CH4, and
+      printed injectors specifically were not confirmed.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
@@ -349,6 +349,7 @@ targets:
       https://www.nasa.gov/centers-and-facilities/marshall/nasa-additive-manufacturing-project-shapes-future-for-agency-industry-rocket-makers
     notes: >-
       Role only (NASA center). RAMPT's next step is a full-scale RS-25 version; Auburn's NCAME is its academic partner.
+    originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory
     unit_or_program: Aerospace Systems Directorate, Rocket Propulsion Division (AFRL Rocket Lab)
@@ -420,6 +421,75 @@ targets:
     notes: >-
       Maus's title is as of 2023. The president of Space Propulsion and Power Systems spoke for the printed RL10E-1
       chamber in the 2024 release (the chamber, not the injector, so not named here).
+  - part_id: P1-injector
+    target: Rocket Lab
+    unit_or_program: Rutherford (Electron) and Archimedes (Neutron) engine production
+    location: Long Beach, CA
+    region: national
+    target_type: launch-propulsion
+    relation_to_part: >-
+      makes: prints the Rutherford engine's injector, thrust chamber, pumps and main valves; its CEO said in 2019
+      that it prints all of its injectors. Rutherford is one of the engines named in this part's market family.
+    role_to_approach: head of propulsion manufacturing or additive manufacturing lead, Long Beach
+    public_speaker: Peter Beck, CEO and CTO, Rocket Lab (2019)
+    public_speaker_source: >-
+      https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
+    gain: >-
+      Small-lot alloy and parameter screening for printed injector faces, with in-situ monitoring data, without taking
+      production printers off the engine line.
+    letter_part: >-
+      printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm annular
+      gaps, modeled on NASA MSFC's PC020)
+    letter_volume_hint: >-
+      1,000th Rutherford built in Long Beach (May 2026), ten per Electron launch: https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
+    letter_qualification_route: >-
+      Rocket Lab's own engine acceptance: CT and flow of printed parts, then hot fire on its test stands; NASA-STD-6030
+      for NASA missions
+    letter_they_provide: element requirements and acceptance criteria; drawings unlikely
+    likelihood: 2
+    likelihood_reason: Large public company that prints its injectors in-house.
+    value: 4
+    value_reason: Makes printed injectors in volume (1,000 Rutherfords built by May 2026, ten per launch).
+    sources:
+    - >-
+      https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
+    - https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
+    - >-
+      https://airandspace.si.edu/collection-objects/engine-rutherford-rocket-lab/nasm_A20220292000
+    confidence: verified
+    notes: >-
+      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4; Archimedes (LOX/CH4) was not checked for printed injectors.
+      Beck's quote is from 2019.
+  - part_id: P1-injector
+    target: Blue Origin
+    unit_or_program: BE-7 LOX/LH2 lunar lander engine (Blue Moon)
+    location: Kent, WA
+    region: national
+    target_type: launch-propulsion
+    relation_to_part: >-
+      makes: BE-7, a 10,000 lbf LOX/LH2 dual-expander engine that Blue Origin calls additively manufactured; BE-7
+      is named in this part's market family. A printed BE-7 injector specifically was not confirmed.
+    role_to_approach: BE-7 combustion devices lead or additive manufacturing lead
+    gain: >-
+      Fine-feature and alloy data for printed LOX/H2 injector faces from small, monitored builds.
+    letter_part: >-
+      printed LOX/H2 main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35
+      mm annular gaps, modeled on NASA MSFC's PC020)
+    letter_qualification_route: >-
+      Blue Origin's engine acceptance under its NASA Human Landing System contract; NASA-STD-6030
+    letter_they_provide: element requirements; drawings unlikely
+    likelihood: 2
+    likelihood_reason: Large company that prints in-house and rarely signs outside letters.
+    value: 4
+    value_reason: Makes a LOX/H2 engine in the anchor's family for NASA's lunar program.
+    sources:
+    - >-
+      https://3dprint.com/276466/blue-origin-3d-printed-lunar-lander-engine-could-take-first-woman-to-the-moon/
+    - https://en.wikipedia.org/wiki/BE-7
+    confidence: partly verified
+    notes: >-
+      Production site and current BE-7 status (a 2026 long-duration firing is reported only on Wikipedia) were not
+      checked.
 
   # ---------------------------------------------------------------- P2-tank
   - part_id: P2-tank
@@ -459,6 +529,7 @@ targets:
     notes: >-
       SDL is a UARC of Utah State University, not a national lab. Score 5 if a BYU or USU contact can introduce the
       team.
+    originator: true
   - part_id: P2-tank
     target: Agile Space Industries
     unit_or_program: >-
@@ -704,6 +775,7 @@ targets:
       https://www.digitalengineering247.com/article/momentus-velo-3d-develop-additive-manufactured-fuel-tank
     notes: >-
       Status: listed on Nasdaq (VELO), new equity in Dec 2025. The co-authors' current roles were not checked.
+    originator: true
   - part_id: P2-tank
     target: Momentus
     unit_or_program: Vigoride orbital service vehicle; in-house additively manufactured fuel tank
@@ -1877,6 +1949,7 @@ targets:
     - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
     - https://scholar.colorado.edu/downloads/kk91fk84m
     notes: Named as a co-author of the horn paper (2017); confirm he is still active at CU.
+    originator: true
   - part_id: P6-horn
     target: National Institute of Standards and Technology (NIST), Boulder
     unit_or_program: 'Antenna metrology: CROMMA robotic millimeter-wave antenna range'
@@ -1902,6 +1975,7 @@ targets:
     - >-
       https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz
     notes: Role only (federal lab).
+    originator: true
   - part_id: P6-horn
     target: Custom Microwave Inc. (a Vitesse Systems company)
     unit_or_program: 'Space and ground antenna feeds: electroformed and additively made horns and feed networks'

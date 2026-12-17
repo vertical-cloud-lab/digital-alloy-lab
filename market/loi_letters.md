@@ -12,8 +12,9 @@ statement and signature); only the body is written out here.*
 
 ## P1-injector: printed injector cores
 
-**Fits:** propulsion makers that print their injectors (`launch-propulsion`, `in-space-propulsion`). For NASA
-centers, use the variant at the end.
+**Fits:** rocket engine and thruster makers that print their injectors. Top targets: Agile Space Industries
+(Durango, CO), Ursa Major (Berthoud, CO), Sierra Space (Louisville, CO), Phantom Space (Tucson, AZ). For NASA
+Marshall, which made the PC020, use the variant at the end. No Utah maker of liquid-engine injectors was found.
 
 [Organization] designs and builds [liquid rocket engines / thrusters] whose injectors are printed in nickel
 alloys. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and qualify
@@ -44,8 +45,10 @@ technical review or test time, if the center can offer either. No purchase langu
 
 ## P2-tank: printed titanium tank walls and vanes
 
-**Fits:** spacecraft bus builders and propulsion integrators (`smallsat-bus`, `in-space-propulsion`), and the
-tank's own designers (`spacecraft-instrument`).
+**Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it designed and
+qualified the reference tank, so open with "[Organization] designed and qualified the half-ESPA tank" and drop
+the "Volume" paragraph unless SDL builds tanks for others), Agile Space Industries (Durango, CO), Orbit Fab
+(Lafayette, CO), True Anomaly (Centennial, CO).
 
 [Organization] builds [ESPA-class spacecraft / propulsion systems] that carry hydrazine or green-propellant
 tanks. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test
@@ -72,7 +75,9 @@ and crack growth, then proof, burst, pressure cycling and GEVS random vibration.
 
 ## P3-fuelnozzle: printed fuel-nozzle tips
 
-**Fits:** fuel-nozzle makers and engine makers (`engine-component-supplier`, `engine-oem`), and engine depots.
+**Fits:** fuel-nozzle and engine makers, and engine depots. Top targets: Williams International (Ogden, UT),
+Woodward (Fort Collins, CO), Beehive Industries (Colorado), Parker Aerospace's fuel-nozzle division and its GE joint
+venture, Solar Turbines (for a DOE proposal).
 
 [Organization] [makes fuel nozzles / builds gas-turbine engines / overhauls engines] for [engines or fleet]. We
 have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print fine-featured
@@ -90,17 +95,20 @@ at the tip sets our overhaul interval.]
 **Volume.** [VOLUME: P3-fuelnozzle, from part_volumes.csv.] A LEAP engine carries 18 or 19 nozzles. If printed
 tips meet the requirements below, we expect to need about [N] a year for [engine], from about [year].
 
-**Qualification route.** Our process specification under the engine's type certificate (14 CFR Part 33), SAE
-AMS7003 for the laser powder-bed process and ASTM F3213 for the cobalt-chrome; flow number and spray pattern on our
-bench, CT of the internal passages, then rig and engine test.
+**Qualification route.** Our process specification under the engine's type certificate (14 CFR Part 33), following
+FAA AC 33.15-3 (powder bed fusion for aircraft engine parts, 2023), SAE AMS7003 for the laser powder-bed process
+and ASTM F3213 for the cobalt-chrome; flow number and spray pattern on our bench, CT of the internal passages,
+then rig and engine test.
 
 **What we would provide.** [Flow-number and spray requirements for a tip class]; [a releasable test geometry];
 [flow-bench or spray-rig time]; [cost share, $ or hours].
 
 ## P4-pylonbracket: printed titanium airframe brackets
 
-**Fits:** aerostructure suppliers and replacement-part makers (`aerostructure-supplier`, `aftermarket-pma`), and
-airframers (`airframe-oem`).
+**Fits:** titanium aerostructure suppliers, replacement-part makers and the institute that sets L-PBF titanium
+allowables. Top targets: Barnes Aerospace (Ogden, UT; titanium pylon fairing assemblies), Wichita State's NIAR
+(use the "What we would provide" paragraph for specs and equivalency testing), Norsk Titanium, PCC Aerostructures
+(Spanish Fork, UT). Hill's Ogden ALC also ranks first here; ask it once, with the P5 letter.
 
 [Organization] [machines / supplies / makes replacement] titanium brackets and fittings for [aircraft programs].
 We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test titanium
@@ -117,17 +125,19 @@ schedule.]
 expect to need about [N] a year for [program], from about [year].
 
 **Qualification route.** [Our customer's process approval under 14 CFR Part 25 / an FAA Parts Manufacturer
-Approval (14 CFR Part 21 subpart K) for a replacement part]; SAE AMS7003 for the process and ASTM F2924 for the
-material; static and fatigue coupons, CT, and a part-level static test.
+Approval (14 CFR Part 21 subpart K) for a replacement part]; SAE AMS7003 for the process and ASTM F2924 or SAE AMS7028
+(HIPed L-PBF Ti-6Al-4V) for the material; static and fatigue coupons, CT, and a part-level static test.
 
 **What we would provide.** [A bracket drawing and load cases]; [allowables targets]; [static or fatigue test
 support]; [cost share, $ or hours].
 
 ## P5-kickbracket: printed titanium sustainment spares
 
-**Fits:** the depot and the offices that fund and approve its parts (`defense-depot`, `defense-program-office`),
-and the prime that holds the design data (`airframe-oem`). For an Air Force signer, use the topic's own customer
-memorandum format where it has one, and keep this text as its content.
+**Fits:** the depot and the offices that fund and approve its parts, and the prime that holds the design data.
+Top targets: Ogden ALC's 574th AMXS (the F-22 depot) and RAPID lab, the AFLCMC F-22 Division (its program director
+and product support manager sit at Hill), KIHOMAC (Layton, UT). For an AFWERX Phase II proposal, the signer's office
+fills in AFWERX's Government Engagement Memorandum (see `loi_template.md`) and this text is its content; a Phase I
+needs no memo.
 
 [Office] [maintains / funds parts for / engineers] the [F-22 / fleet] at [Hill AFB / base]. We have read the
 summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print, test and document small titanium and
@@ -150,8 +160,10 @@ installation and inspection at the next depot visit, as was done in 2018.
 
 ## P6-horn: printed aluminum feed horns and waveguides
 
-**Fits:** RF hardware makers and instrument builders (`rf-component-maker`, `spacecraft-instrument`), and the
-horn's designers (`university`). For NIST, use the P1 NASA variant's wording.
+**Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
+Boulder, CO; 118 and 183 GHz sounders, NOAA award in Aug 2026), Optisys (West Valley City, UT), Custom Microwave
+(Longmont, CO). For the horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful
+reference, and what they could offer (drawings, range time).
 
 [Organization] [builds antennas, waveguides and feeds / builds microwave radiometers and payloads] for [missions
 or products]. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print
