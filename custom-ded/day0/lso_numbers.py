@@ -35,7 +35,8 @@ F_COL, F_FOC = 100.0, (200.0, 300.0)   # mm, architecture.md section 3
 SPOT_MM = (1.0, 2.0)       # working spot by defocus, architecture.md section 3
 WINDOW_M = (0.3, 0.5)      # estimate: door window distance from the melt pool in an 850 x 750 mm chamber
 T_STOP_S = ((0.001, "the laser's modulation input and wiring, 1 ms (estimate)"),
-            (0.020, "the safety relay (Omron G9SE-201) into the laser's hardware interlock, 20 ms (estimate)"),
+            (0.020, "the safety relay (Omron G9SE-201, 15 ms maximum by its datasheet) into the laser's hardware "
+                    "interlock, 20 ms in all (estimate: the laser's own interlock-to-off time is not documented)"),
             (0.100, "a slow path, 100 ms (estimate)"))
 
 
@@ -63,13 +64,15 @@ def main() -> None:
     def both(fn, fmt):
         return [fmt(fn(p)) for p in POWERS]
 
-    row("MPE, eye, 10 s (IR aversion basis)", f"{mpe10 * 1e3:.2f} mW/cm²", "same", "Z136.1 Table 5a via the NIU "
-        "manual; `safety/laser_hazard.py`")
+    row("MPE, eye, 10 s (IR aversion basis)", f"{mpe10 * 1e3:.2f} mW/cm²", "same", "ICNIRP 2013 Table 5; ANSI "
+        "Z136.1-2000 Table A as the NIU manual reproduces it; `safety/laser_hazard.py`")
     row("MPE, eye, 30,000 s (a working day; the basis for a Class 1 window)", f"{mpe_day * 1e3:.2f} mW/cm²", "same",
         "same")
-    row("MPE, skin, 10 s", f"{skin10:.2f} W/cm²", "same", "Z136.1 Table 7 (C_A = 5 above 1,050 nm)")
-    row("Class 1 accessible emission limit (t > 100 s)", f"{ael * 1e3:.2f} mW", "same",
-        "MPE(30,000 s) x 7 mm pupil; IEC 60825-1:2014 gives 1.95 mW")
+    row("MPE, skin, 10 s", f"{skin10:.2f} W/cm²", "same", "ICNIRP 2013 Table 7; Z136.1-2000 Table B via NIU "
+        "(C_A = 5 above 1,050 nm)")
+    row("Class 1 accessible emission limit (from 10 s on; 100 s is the Class 1 time base here)",
+        f"{ael * 1e3:.2f} mW", "same", "MPE(30,000 s) x 7 mm pupil (0.385 cm²); IEC 60825-1's 3.9e-4 C4 C7 W, with "
+        "C4 = 5 and C7 = 1, gives 1.95 mW: use 1.95 mW to classify")
     row("Collimated beam inside the head (if a head cover came off)",
         f"Ø {d_col[0]:.0f}-{d_col[1]:.0f} mm, {div_col * 1e3:.1f} mrad", "same",
         f"2 x f_col x NA, NA {NA_BEAM[0]}-{NA_BEAM[1]} (estimate); core / f_col")
@@ -108,7 +111,7 @@ def main() -> None:
     v = both(lambda p: LH.od(LH.e_direct(p, 1.0, cone[0], r_cu), mpe10), lambda x: f"≥ {x:.1f}")
     row("Eyewear OD, the mirror return off copper at 1 m", *v, f"narrowest cone ({cone[0]:.2f} rad), the worst case")
     v = both(lambda p: f"D LB{LH.en207_lb(p / (PI * (d_col[0] / 20) ** 2))}", str)
-    row("EN 207 damage scale, the collimated beam (head opened)", *v, "LBn holds 10^(n-3) W/cm² for 10 s (CW)")
+    row("EN 207 damage scale, the collimated beam (head opened)", *v, "LBn holds 10^(n-3) W/cm² for 5 s (CW, EN 207:2017)")
     v = both(lambda p: f"D LB{LH.en207_lb(LH.e_direct(p, 1.0, cone[0], r_cu))}", str)
     row("EN 207 damage scale, the mirror return at 1 m", *v, "narrowest cone; the eyewear is for stray light in "
         "service, not a guard")
@@ -130,9 +133,15 @@ def main() -> None:
              f"Inputs: {POWERS[0]:.0f} W (and {POWERS[1]:.0f} W, decision 3) CW at {LAM} nm, {CORE_UM} µm core, "
              f"collimator f = {F_COL:.0f} mm, focus f = {F_FOC[0]:.0f}-{F_FOC[1]:.0f} mm, run "
              f"{SPOT_MM[0]:.0f}-{SPOT_MM[1]:.0f} mm out of focus. Formulas and MPE values: "
-             "`custom-ded/safety/laser_hazard.py` (ANSI Z136.1 via the NIU manual and ICNIRP 2013), imported. "
+             "`custom-ded/safety/laser_hazard.py` (ICNIRP 2013, and ANSI Z136.1-2000 as the NIU manual reproduces it), imported. "
              "At 1,080 nm the MPE factors are those at 1,070 nm (C_A = 5, C_C = 1 below 1,150 nm). Screening "
              "estimates for the request; the LSO's evaluation decides.", "",
+             "**The wavelength is 1,080 ± 5 nm** (the Raycus RFL-C1000's user guide, Table 5). The MPEs and the "
+             "numbers below don't change across 1,075-1,085 nm, but filter ratings do: Thorlabs' LG1 eyewear is rated "
+             "OD 7+ (D LB6) to 1,080 nm and only OD 5+ (DIRM LB5) from 1,080 to 1,090 nm (spec sheet 6352-S01 Rev K), "
+             "below the OD 5.7 needed for the full beam; Laservision's P5P21 window is OD 7+ at 1,075-1,081 nm and "
+             "OD 6+ at 1,081-1,090 nm, more than the window OD below, but neither page gives a damage rating. So "
+             "eyewear and windows should be rated through at least 1,090 nm, or the unit's spectrum measured.", "",
              "| Quantity | 1 kW | 1.5 kW | Basis |", "|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
     (HERE / "lso-numbers.md").write_text("\n".join(lines) + "\n")
