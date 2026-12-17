@@ -1,0 +1,148 @@
+{
+ "bed": "t3",
+ "dropped": [
+  "Carriage bracket and arm (MK-28)",
+  "Cord clamp (MK-28)",
+  "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+  "Silicone-cord blade, 3 mm, 57 long",
+  "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+  "Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+  "Vibration motor weight, swept disc Ø18 x 7.2 (clearance)",
+  "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+  "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+  "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+  "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+  "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+  "Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",
+  "Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices",
+  "Well-block thermocouple, 1/16 in. type K (MON6)"
+ ],
+ "hits": [],
+ "near": [
+  {
+   "new": "T3 well block with the dose pocket, 161 x 91 x 40, 6061 (FPV-05, replaces MK-24)",
+   "ft1": "Fiberglass rope wiper, round the T3 plate",
+   "gap_mm": 0.02,
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "T3 well block with the dose pocket, 161 x 91 x 40, 6061 (FPV-05, replaces MK-24)",
+   "ft1": "Substrate 112 x 51 x 6 (MK-26)",
+   "gap_mm": 0.1,
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "T3 well block with the dose pocket, 161 x 91 x 40, 6061 (FPV-05, replaces MK-24)",
+   "ft1": "Heater plate 112 x 51 x 24 (MK-25)",
+   "gap_mm": 0.1,
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Chamber sleeve, 304, 30 x 52 inside, 1.5 wall, 3-sided top flange, 4 x M3 (FPV-14)",
+   "ft1": "Heater plate 112 x 51 x 24 (MK-25)",
+   "gap_mm": 2.5,
+   "dose_stroke": 0.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "T3 well block with the dose pocket, 161 x 91 x 40, 6061 (FPV-05, replaces MK-24)",
+   "ft1": "Substrate screws, M3 x 25 socket head from below (4)",
+   "gap_mm": 3.35,
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+   "ft1": "Heater plate 112 x 51 x 24 (MK-25)",
+   "gap_mm": 4.02,
+   "dose_stroke": 80.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+   "ft1": "Fiberglass rope wiper, round the T3 plate",
+   "gap_mm": 4.07,
+   "dose_stroke": 80.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "T3 well block with the dose pocket, 161 x 91 x 40, 6061 (FPV-05, replaces MK-24)",
+   "ft1": "Dowel pins Ø4 x 8, heater plate to substrate (2)",
+   "gap_mm": 4.12,
+   "dose_stroke": 80.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+   "ft1": "Heater plate 112 x 51 x 24 (MK-25)",
+   "gap_mm": 4.15,
+   "dose_stroke": 80.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+   "ft1": "Substrate 112 x 51 x 6 (MK-26)",
+   "gap_mm": 4.15,
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+   "ft1": "Fiberglass rope wiper, round the T3 plate",
+   "gap_mm": 4.22,
+   "dose_stroke": 80.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+   "ft1": "Substrate 112 x 51 x 6 (MK-26)",
+   "gap_mm": 4.73,
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  }
+ ],
+ "cord": {
+  "cord_x": [
+   -91.5,
+   59.5
+  ],
+  "hx": [
+   -69.5,
+   81.5
+  ],
+  "stage_hx": [
+   -69.95,
+   82.45
+  ],
+  "margin_mm": [
+   0.45,
+   0.95
+  ],
+  "stroke": 151.0,
+  "sweep_hits": [],
+  "back_lip": -90.0,
+  "note": "cord's lowest point 1.5 mm behind the back lip at the start, 1.5 mm into the overflow slot at the end (layout_time.py S_BACK)"
+ },
+ "positions": [
+  {
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "dose_stroke": 0.0,
+   "bed_pz": -15.0
+  },
+  {
+   "dose_stroke": 80.0,
+   "bed_pz": 5.0
+  },
+  {
+   "dose_stroke": 80.0,
+   "bed_pz": -15.0
+  }
+ ],
+ "seconds": 148.7
+}
