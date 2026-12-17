@@ -16,6 +16,7 @@ FT-1's builds take hours, so a day may hold several. These checks are once a day
 | Chiller or cooling loop on, at its setpoint, and flowing before the laser is switched on (*ftctl*) | C1 | 2 min, plus warm-up |
 | Count full argon cylinders against the day's builds; order more before the last spare is on the manifold | G5 | 2 min |
 | Read the HEPA's pressure drop and yesterday's build log; act on anything flagged | G1, all | 5 min |
+| Before the day's work, with the laser off: the interlock chain's proof test; open the E-stop, the key, the lid and the beam tube one at a time and check that the chain opens each time and re-arms (`commission.chain_proof_test`, [control §2.2](../fast-track/control/README.md#22-the-contact-level-check-python--m-ftctl-interlock)). In a series chain a stuck contact shows only when its own device is opened alone (14 of 14 in the contact model), and normal use opens only the lid and the key | L3 | 3-5 min |
 | End of day: laser off and keyed off, argon closed at the cylinders, powder and waste in closed, labeled metal containers | X2, G5 | 5 min |
 
 ## Every build
@@ -76,7 +77,6 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 | Laser power into the calorimetric dump (parts.csv L9) at three settings, against the log | L1 | 30 min |
 | Focus ladder and a scanner grid on a bead-blasted witness plate (the correXion check). Keep a ladder plate level, or tilt it with its normal leaning away from the lens axis; never toward the axis or sideways. A polished plate tilted 10° toward it can return up to 217-225 W into the laser's fiber, and the melt pool on a plate tilted sideways 23 W ([back-reflection analysis](../analysis/optics/back-reflection/README.md) §5.4-5.5, [§10.3](../analysis/optics/back-reflection/README.md#103-power-into-the-fiber-from-the-plate)) | O1, O3, L2 | 30 min |
 | Bump-test the room O₂ monitor with its kit (parts.csv S23) | G3, X2 | 10 min |
-| Test each interlock switch and the E-stop with the laser disarmed, guide laser only | L3 | 15 min |
 | A slow leak test: hold the closed box at +10 mbar for 10 min and log the decay | G4 | 15 min, mostly waiting |
 | Heater leads: strain relief and insulation; check each thermocouple against a reference | P2 | 15 min |
 

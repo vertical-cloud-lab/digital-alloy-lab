@@ -152,7 +152,7 @@ Drawn to their design, not to a vendor's file:
 
 | Part | What |
 |---|---|
-| Front-post feet (2) | 3/8 in. 6061 L: a plate under the post with an M12 flat head (DIN 7991) countersunk flush underneath, up into the 45-4545's end tap; a leg up the front base rail's face with two M6 button heads into its slot; two #10 wood screws into the bench. The plate is under 9.75 mm so the M6 heads, on the slot's centre line, clear it. |
+| Front-post foot plates (2, B2; #409) | 5/8 in. 6061-T651, 150 × 130, under each 45-4545 front post: four M8 × 80 bolts through the bench top (heads on the plate, fender washers and nylon-insert nuts under the top), an M12 flat head (ISO 10642) countersunk in the plate's underside, up into the post's end tap, and two 30-4302 brackets on the post's side faces into M6 taps in the plate (`ef_fixture.py`). Round 3's 3/8 in. L feet on #10 wood screws (`ef_parts.py`) are no longer drawn (issue 493). |
 | Key brackets (2) | 3 mm L-brackets carrying each D4DS-K1 on its door |
 | Deck clamp cups (2, MK-01) | turned 6061: Ø30, a Ø18 bore over the stud's Ø15.87 collar, the nut on top |
 | Top plate MK-13 | P108171's outline without the grips (above) |

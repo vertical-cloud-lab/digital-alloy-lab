@@ -553,7 +553,7 @@ title("S1: frame, laser, optics",
       "The frame from bare extrusion, the laser and PC on the bench, the scan head over the deck",
       "S1 builds the frame from bare extrusion, sets the laser and the computer on the bench, and hangs the scan "
       "head over the deck plate. Nothing is energized in S1.")
-glance("S1", "S1 is the longest mechanical stage. It drives 95 fasteners and 72 T-nuts, and 7 subassemblies are "
+glance("S1", "S1 is the longest mechanical stage. It drives 99 fasteners and 72 T-nuts, and 7 subassemblies are "
              "built on the assembly table before they go onto the machine. The schedule allows 1 day for it.",
        [{"text": "Allowance: 'S1 optics bench assembled'", "value": "1 day (ft_progression.py)", "tag": "estimate"}])
 made_parts("S1", "Five of S1's parts are made by us, in chapter 2: the head's support plates and brackets, the "
@@ -584,11 +584,12 @@ beat("Third and fourth base corners",
      [("S1-025", "S1-030")],
      facts=[{"k": "Brackets", "v": "2 × 80/20 30-4302", "tag": "source"}])
 
-beat("First front post on its foot",
-     "The first front post stands on an L-shaped foot. An M12 flat head goes up through the foot into the post's "
-     "end tap with an 8 mm key, and two M6 button heads hold the foot to the rail.",
+beat("First front post on its foot plate",
+     "The first front post stands on a five-eighths inch aluminum foot plate. Two brackets are screwed to the plate, "
+     "and an M12 flat head goes up through it into the post's end tap with an 8 mm key. Version 4's clip still "
+     "shows the old L foot.",
      [("S1-031", "S1-035")],
-     gap="Superseded since v4: #409 replaced these L feet with 5/8 in. foot plates (B2), shown later",
+     gap="v4's render shows round 3's L foot; the procedure has #409's foot plate (B2)",
      facts=[{"k": "Post", "v": "80/20 45-4545 (E4)", "tag": "source"}])
 
 beat("Square the base",
@@ -598,10 +599,10 @@ beat("Square the base",
      facts=[{"k": "Check", "v": "diagonals equal within 1 mm", "tag": "estimate"}])
 
 beat("Second front post",
-     "The second front post goes on the same way: its foot, two button heads, two T-nuts, and the M12 flat head "
-     "into the end tap.",
+     "The second front post goes on the same way: its foot plate, two bracket screws, two T-nuts, and the M12 flat "
+     "head into the end tap.",
      [("S1-037", "S1-041")],
-     gap="Superseded since v4: #409's foot plates (B2) replace these L feet")
+     gap="v4's render shows round 3's L foot; the procedure has #409's foot plate (B2)")
 
 beat("A support rail and its two brackets",
      "The upper frame goes up one member at a time. This rail gets its T-nuts first, then a corner bracket at each "
@@ -722,11 +723,12 @@ beat("Level the frame",
      ["S1-180"],
      facts=[{"k": "Check", "v": "level to 0.5 mm/m", "tag": "estimate"}])
 
-beat("Feet screwed to the bench (v4)",
-     "In version 4, the feet are then screwed to the bench top with four number 10 wood screws. That joint has "
-     "since been replaced, as the next two pictures show.",
+beat("Foot plates bolted through the bench",
+     "Then each foot plate is bolted through the bench top with four M8 bolts, with washers and lock nuts "
+     "underneath, and the brackets are screwed to the posts. Version 4's clip still shows the old wood screws; the "
+     "next two pictures show the plates and the base rails' hold-downs.",
      [("S1-181", "S1-182")],
-     gap="Superseded: #409 replaced the wood screws with through-bolts (B2) and hold-downs (B3)")
+     gap="v4's render shows round 3's #10 wood screws; the procedure has #409's through-bolts (B2)")
 
 n_b2b, n_b2n = fg_count(r"^Foot-plate through-bolts"), fg_count(r"^Foot-plate bolts under", True)
 n_b2s = fg_count(r"^Front-post foot screws")

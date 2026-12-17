@@ -407,7 +407,7 @@ def gantry_g4():
         panels.append(caption(shot(pl), title))
     M.P["gantry"] = g0
     both = np.hstack([panels[0], np.full((panels[0].shape[0], 6, 3), 255, np.uint8), panels[1]])
-    img = caption(both, "FT-0, box door open 24 deg (beam tube's centre section off), from the front-left: the added "
+    img = caption(both, f"FT-0, box door open {M.P['door_open_deg']:g} deg (beam tube's centre section off), from the front-left: the added "
                   "portal diagonals in green (round 3, not the default)",
                   "g4b's lower front diagonal stays below the box's rim (z <= 116 mm inside the box's width); g4's upper "
                   "one crosses the door's front gap (z 159-286 mm), 43 mm in front of the box",

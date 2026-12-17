@@ -1,0 +1,277 @@
+source,wavelength_nm,power_W,quantity,value,unit,basis
+all,1070,,"MPE eye, t = 0.25 s",0.01273,W/cm2,Z136.1 Table 5a (thermal)
+all,1070,,"MPE eye, t = 10 s",0.005061,W/cm2,Z136.1 Table 5a (thermal)
+all,1070,,"MPE eye, t = 30000 s",0.005,W/cm2,Z136.1 Table 5a (thermal)
+all,1070,,"MPE skin, t = 0.25 s",15.56,W/cm2,Z136.1 Table 7
+all,1070,,"MPE skin, t = 10 s",0.9781,W/cm2,Z136.1 Table 7
+all,1070,,"MPE skin, t = 30000 s",1,W/cm2,Z136.1 Table 7
+all,1070,,"Class 1 AEL, t > 100 s",0.001924,W,MPE(30 000 s) x 7 mm pupil
+all,1070,,"Cu reflectance, polished, normal",0.9728,-,Johnson and Christy 1972
+all,515,,"MPE eye, t = 0.25 s",0.002546,W/cm2,Z136.1 Table 5a (thermal)
+all,515,,"MPE eye, t = 10 s",0.001012,W/cm2,Z136.1 Table 5a (thermal)
+all,515,,"MPE eye, t = 30000 s",0.001,W/cm2,Z136.1 Table 5a (thermal)
+all,515,,"MPE skin, t = 0.25 s",3.111,W/cm2,Z136.1 Table 7
+all,515,,"MPE skin, t = 10 s",0.1956,W/cm2,Z136.1 Table 7
+all,515,,"MPE skin, t = 30000 s",0.2,W/cm2,Z136.1 Table 7
+all,515,,"Class 1 AEL, t > 100 s",0.0003848,W,MPE(30 000 s) x 7 mm pupil
+all,515,,"Cu reflectance, polished, normal",0.5879,-,Johnson and Christy 1972
+all,450,,"MPE eye, t = 0.25 s",0.002546,W/cm2,Z136.1 Table 5a (thermal)
+all,450,,"MPE eye, t = 10 s",0.001,W/cm2,Z136.1 Table 5a (photochemical)
+all,450,,"MPE eye, t = 30000 s",0.0001,W/cm2,Z136.1 Table 5a (photochemical)
+all,450,,"MPE skin, t = 0.25 s",3.111,W/cm2,Z136.1 Table 7
+all,450,,"MPE skin, t = 10 s",0.1956,W/cm2,Z136.1 Table 7
+all,450,,"MPE skin, t = 30000 s",0.2,W/cm2,Z136.1 Table 7
+all,450,,"Class 1 AEL, t > 100 s",3.848e-05,W,MPE(30 000 s) x 7 mm pupil
+all,450,,"Cu reflectance, polished, normal",0.5383,-,Johnson and Christy 1972
+IR fiber laser 1070 nm,1070,500.0,"NHZ flat polished Cu mirror, narrow head",82.45,m,R 0.973
+IR fiber laser 1070 nm,1070,500.0,"NHZ flat polished Cu mirror, wide head",49.47,m,R 0.973
+IR fiber laser 1070 nm,1070,500.0,"Irradiance at 1 m, flat-mirror return (narrow head)",34.41,W/cm2,for curtain and eyewear damage ratings
+IR fiber laser 1070 nm,1070,500.0,EN 207 scale for the flat-mirror return at 1 m,D LB5,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+IR fiber laser 1070 nm,1070,500.0,"Window OD for Class 1, diffuse at 0.3 m",1.394,OD,E 0.124 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,500.0,"Irradiance on a window at 0.3 m, diffuse",0.1238,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,500.0,"Window OD for Class 1, convex at 0.3 m",2.242,OD,E 0.873 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,500.0,"Irradiance on a window at 0.3 m, convex",0.873,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,500.0,"Window OD for Class 1, flat at 0.3 m",4.883,OD,E 382 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,500.0,"Irradiance on a window at 0.3 m, flat",382.3,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,500.0,"Window OD for Class 1, direct at 0.3 m",4.895,OD,E 393 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,500.0,"Irradiance on a window at 0.3 m, direct",393,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,500.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.1189,m,"2500 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+IR fiber laser 1070 nm,1070,500.0,"Skin NHZ, direct beam, 10 s (narrow head)",6.013,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,500.0,"Skin NHZ, direct beam, 10 s (wide head)",3.608,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,500.0,Fire reach of the direct beam (>= 10 W/cm2),1.881,m,narrow head; estimate
+IR fiber laser 1070 nm,1070,500.0,Fire reach of the direct beam (>= 2 W/cm2),4.205,m,narrow head; estimate
+IR fiber laser 1070 nm,1070,1000.0,"NHZ flat polished Cu mirror, narrow head",116.6,m,R 0.973
+IR fiber laser 1070 nm,1070,1000.0,"NHZ flat polished Cu mirror, wide head",69.96,m,R 0.973
+IR fiber laser 1070 nm,1070,1000.0,"Irradiance at 1 m, flat-mirror return (narrow head)",68.81,W/cm2,for curtain and eyewear damage ratings
+IR fiber laser 1070 nm,1070,1000.0,EN 207 scale for the flat-mirror return at 1 m,D LB5,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+IR fiber laser 1070 nm,1070,1000.0,"Window OD for Class 1, diffuse at 0.3 m",1.695,OD,E 0.248 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,1000.0,"Irradiance on a window at 0.3 m, diffuse",0.2476,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,1000.0,"Window OD for Class 1, convex at 0.3 m",2.543,OD,E 1.75 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,1000.0,"Irradiance on a window at 0.3 m, convex",1.746,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,1000.0,"Window OD for Class 1, flat at 0.3 m",5.184,OD,E 765 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,1000.0,"Irradiance on a window at 0.3 m, flat",764.6,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,1000.0,"Window OD for Class 1, direct at 0.3 m",5.196,OD,E 786 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,1000.0,"Irradiance on a window at 0.3 m, direct",786,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,1000.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.1682,m,"2500 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+IR fiber laser 1070 nm,1070,1000.0,"Skin NHZ, direct beam, 10 s (narrow head)",8.504,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,1000.0,"Skin NHZ, direct beam, 10 s (wide head)",5.103,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,1000.0,Fire reach of the direct beam (>= 10 W/cm2),2.66,m,narrow head; estimate
+IR fiber laser 1070 nm,1070,1000.0,Fire reach of the direct beam (>= 2 W/cm2),5.947,m,narrow head; estimate
+IR fiber laser 1070 nm,1070,2000.0,"NHZ flat polished Cu mirror, narrow head",164.9,m,R 0.973
+IR fiber laser 1070 nm,1070,2000.0,"NHZ flat polished Cu mirror, wide head",98.94,m,R 0.973
+IR fiber laser 1070 nm,1070,2000.0,"Irradiance at 1 m, flat-mirror return (narrow head)",137.6,W/cm2,for curtain and eyewear damage ratings
+IR fiber laser 1070 nm,1070,2000.0,EN 207 scale for the flat-mirror return at 1 m,D LB6,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+IR fiber laser 1070 nm,1070,2000.0,"Window OD for Class 1, diffuse at 0.3 m",1.996,OD,E 0.495 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,2000.0,"Irradiance on a window at 0.3 m, diffuse",0.4951,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,2000.0,"Window OD for Class 1, convex at 0.3 m",2.844,OD,E 3.49 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,2000.0,"Irradiance on a window at 0.3 m, convex",3.492,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,2000.0,"Window OD for Class 1, flat at 0.3 m",5.485,OD,E 1.53e+03 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,2000.0,"Irradiance on a window at 0.3 m, flat",1529,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,2000.0,"Window OD for Class 1, direct at 0.3 m",5.497,OD,E 1.57e+03 W/cm2 vs MPE(30 000 s)
+IR fiber laser 1070 nm,1070,2000.0,"Irradiance on a window at 0.3 m, direct",1572,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,2000.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.2379,m,"2500 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+IR fiber laser 1070 nm,1070,2000.0,"Skin NHZ, direct beam, 10 s (narrow head)",12.03,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,2000.0,"Skin NHZ, direct beam, 10 s (wide head)",7.216,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,2000.0,Fire reach of the direct beam (>= 10 W/cm2),3.761,m,narrow head; estimate
+IR fiber laser 1070 nm,1070,2000.0,Fire reach of the direct beam (>= 2 W/cm2),8.41,m,narrow head; estimate
+Blue diode laser 450 nm,450,200.0,"NHZ direct beam from focus, narrow head (0.25 s)",55.91,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
+Blue diode laser 450 nm,450,200.0,"NHZ direct beam from focus, wide head (0.25 s)",29.82,m,phi 1/e2 0.15 rad
+Blue diode laser 450 nm,450,200.0,NHZ convex pool low: 5% in 45 deg (0.25 s),0.462,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,200.0,NHZ convex pool mid: 10% in 20 deg (0.25 s),1.44,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,200.0,NHZ convex pool high: 15% in 10 deg (0.25 s),3.514,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,200.0,"NHZ diffuse, rho 0.4 (0.25 s)",1,m,"Lambertian, normal viewing"
+Blue diode laser 450 nm,450,200.0,"Eyewear OD, full beam in 7 mm pupil (0.25 s)",5.31,OD,log10(P/A/MPE)
+Blue diode laser 450 nm,450,200.0,"Eyewear OD, stray at 1 m (0.25 s)",1.092,OD,worst of convex-high and diffuse
+Blue diode laser 450 nm,450,200.0,"NHZ direct beam from focus, narrow head (10 s)",89.21,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
+Blue diode laser 450 nm,450,200.0,"NHZ direct beam from focus, wide head (10 s)",47.58,m,phi 1/e2 0.15 rad
+Blue diode laser 450 nm,450,200.0,NHZ convex pool low: 5% in 45 deg (10 s),0.7371,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,200.0,NHZ convex pool mid: 10% in 20 deg (10 s),2.297,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,200.0,NHZ convex pool high: 15% in 10 deg (10 s),5.606,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,200.0,"NHZ diffuse, rho 0.4 (10 s)",1.596,m,"Lambertian, normal viewing"
+Blue diode laser 450 nm,450,200.0,"Eyewear OD, full beam in 7 mm pupil (10 s)",5.716,OD,log10(P/A/MPE)
+Blue diode laser 450 nm,450,200.0,"Eyewear OD, stray at 1 m (10 s)",1.497,OD,worst of convex-high and diffuse
+Blue diode laser 450 nm,450,200.0,"NHZ flat polished Cu mirror, narrow head",41.02,m,R 0.538
+Blue diode laser 450 nm,450,200.0,"NHZ flat polished Cu mirror, wide head",21.88,m,R 0.538
+Blue diode laser 450 nm,450,200.0,"Irradiance at 1 m, flat-mirror return (narrow head)",4.284,W/cm2,for curtain and eyewear damage ratings
+Blue diode laser 450 nm,450,200.0,EN 207 scale for the flat-mirror return at 1 m,D LB4,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+Blue diode laser 450 nm,450,200.0,"Window OD for Class 1, diffuse at 0.3 m",2.452,OD,E 0.0283 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,200.0,"Irradiance on a window at 0.3 m, diffuse",0.02829,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,200.0,"Window OD for Class 1, convex at 0.3 m",3.543,OD,E 0.349 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,200.0,"Irradiance on a window at 0.3 m, convex",0.3492,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,200.0,"Window OD for Class 1, flat at 0.3 m",5.678,OD,E 47.6 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,200.0,"Irradiance on a window at 0.3 m, flat",47.6,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,200.0,"Window OD for Class 1, direct at 0.3 m",5.947,OD,E 88.4 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,200.0,"Irradiance on a window at 0.3 m, direct",88.42,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,200.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.08921,m,"1000 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+Blue diode laser 450 nm,450,200.0,"Skin NHZ, direct beam, 10 s (narrow head)",6.378,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,200.0,"Skin NHZ, direct beam, 10 s (wide head)",3.402,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,200.0,Fire reach of the direct beam (>= 10 W/cm2),0.8921,m,narrow head; estimate
+Blue diode laser 450 nm,450,200.0,Fire reach of the direct beam (>= 2 W/cm2),1.995,m,narrow head; estimate
+Blue diode laser 450 nm,450,500.0,"NHZ direct beam from focus, narrow head (0.25 s)",88.4,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
+Blue diode laser 450 nm,450,500.0,"NHZ direct beam from focus, wide head (0.25 s)",47.15,m,phi 1/e2 0.15 rad
+Blue diode laser 450 nm,450,500.0,NHZ convex pool low: 5% in 45 deg (0.25 s),0.7305,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,500.0,NHZ convex pool mid: 10% in 20 deg (0.25 s),2.277,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,500.0,NHZ convex pool high: 15% in 10 deg (0.25 s),5.556,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,500.0,"NHZ diffuse, rho 0.4 (0.25 s)",1.581,m,"Lambertian, normal viewing"
+Blue diode laser 450 nm,450,500.0,"Eyewear OD, full beam in 7 mm pupil (0.25 s)",5.708,OD,log10(P/A/MPE)
+Blue diode laser 450 nm,450,500.0,"Eyewear OD, stray at 1 m (0.25 s)",1.489,OD,worst of convex-high and diffuse
+Blue diode laser 450 nm,450,500.0,"NHZ direct beam from focus, narrow head (10 s)",141,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
+Blue diode laser 450 nm,450,500.0,"NHZ direct beam from focus, wide head (10 s)",75.23,m,phi 1/e2 0.15 rad
+Blue diode laser 450 nm,450,500.0,NHZ convex pool low: 5% in 45 deg (10 s),1.166,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,500.0,NHZ convex pool mid: 10% in 20 deg (10 s),3.633,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,500.0,NHZ convex pool high: 15% in 10 deg (10 s),8.864,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,500.0,"NHZ diffuse, rho 0.4 (10 s)",2.523,m,"Lambertian, normal viewing"
+Blue diode laser 450 nm,450,500.0,"Eyewear OD, full beam in 7 mm pupil (10 s)",6.114,OD,log10(P/A/MPE)
+Blue diode laser 450 nm,450,500.0,"Eyewear OD, stray at 1 m (10 s)",1.895,OD,worst of convex-high and diffuse
+Blue diode laser 450 nm,450,500.0,"NHZ flat polished Cu mirror, narrow head",64.86,m,R 0.538
+Blue diode laser 450 nm,450,500.0,"NHZ flat polished Cu mirror, wide head",34.59,m,R 0.538
+Blue diode laser 450 nm,450,500.0,"Irradiance at 1 m, flat-mirror return (narrow head)",10.71,W/cm2,for curtain and eyewear damage ratings
+Blue diode laser 450 nm,450,500.0,EN 207 scale for the flat-mirror return at 1 m,D LB5,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+Blue diode laser 450 nm,450,500.0,"Window OD for Class 1, diffuse at 0.3 m",2.85,OD,E 0.0707 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,500.0,"Irradiance on a window at 0.3 m, diffuse",0.07074,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,500.0,"Window OD for Class 1, convex at 0.3 m",3.941,OD,E 0.873 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,500.0,"Irradiance on a window at 0.3 m, convex",0.873,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,500.0,"Window OD for Class 1, flat at 0.3 m",6.076,OD,E 119 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,500.0,"Irradiance on a window at 0.3 m, flat",119,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,500.0,"Window OD for Class 1, direct at 0.3 m",6.344,OD,E 221 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,500.0,"Irradiance on a window at 0.3 m, direct",221,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,500.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.141,m,"1000 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+Blue diode laser 450 nm,450,500.0,"Skin NHZ, direct beam, 10 s (narrow head)",10.08,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,500.0,"Skin NHZ, direct beam, 10 s (wide head)",5.379,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,500.0,Fire reach of the direct beam (>= 10 W/cm2),1.41,m,narrow head; estimate
+Blue diode laser 450 nm,450,500.0,Fire reach of the direct beam (>= 2 W/cm2),3.154,m,narrow head; estimate
+Blue diode laser 450 nm,450,1000.0,"NHZ direct beam from focus, narrow head (0.25 s)",125,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
+Blue diode laser 450 nm,450,1000.0,"NHZ direct beam from focus, wide head (0.25 s)",66.68,m,phi 1/e2 0.15 rad
+Blue diode laser 450 nm,450,1000.0,NHZ convex pool low: 5% in 45 deg (0.25 s),1.033,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,1000.0,NHZ convex pool mid: 10% in 20 deg (0.25 s),3.22,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,1000.0,NHZ convex pool high: 15% in 10 deg (0.25 s),7.857,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,1000.0,"NHZ diffuse, rho 0.4 (0.25 s)",2.236,m,"Lambertian, normal viewing"
+Blue diode laser 450 nm,450,1000.0,"Eyewear OD, full beam in 7 mm pupil (0.25 s)",6.009,OD,log10(P/A/MPE)
+Blue diode laser 450 nm,450,1000.0,"Eyewear OD, stray at 1 m (0.25 s)",1.791,OD,worst of convex-high and diffuse
+Blue diode laser 450 nm,450,1000.0,"NHZ direct beam from focus, narrow head (10 s)",199.5,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
+Blue diode laser 450 nm,450,1000.0,"NHZ direct beam from focus, wide head (10 s)",106.4,m,phi 1/e2 0.15 rad
+Blue diode laser 450 nm,450,1000.0,NHZ convex pool low: 5% in 45 deg (10 s),1.648,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,1000.0,NHZ convex pool mid: 10% in 20 deg (10 s),5.137,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,1000.0,NHZ convex pool high: 15% in 10 deg (10 s),12.54,m,I = f P / Omega; estimate
+Blue diode laser 450 nm,450,1000.0,"NHZ diffuse, rho 0.4 (10 s)",3.568,m,"Lambertian, normal viewing"
+Blue diode laser 450 nm,450,1000.0,"Eyewear OD, full beam in 7 mm pupil (10 s)",6.415,OD,log10(P/A/MPE)
+Blue diode laser 450 nm,450,1000.0,"Eyewear OD, stray at 1 m (10 s)",2.196,OD,worst of convex-high and diffuse
+Blue diode laser 450 nm,450,1000.0,"NHZ flat polished Cu mirror, narrow head",91.73,m,R 0.538
+Blue diode laser 450 nm,450,1000.0,"NHZ flat polished Cu mirror, wide head",48.92,m,R 0.538
+Blue diode laser 450 nm,450,1000.0,"Irradiance at 1 m, flat-mirror return (narrow head)",21.42,W/cm2,for curtain and eyewear damage ratings
+Blue diode laser 450 nm,450,1000.0,EN 207 scale for the flat-mirror return at 1 m,D LB5,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+Blue diode laser 450 nm,450,1000.0,"Window OD for Class 1, diffuse at 0.3 m",3.151,OD,E 0.141 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,1000.0,"Irradiance on a window at 0.3 m, diffuse",0.1415,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,1000.0,"Window OD for Class 1, convex at 0.3 m",4.242,OD,E 1.75 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,1000.0,"Irradiance on a window at 0.3 m, convex",1.746,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,1000.0,"Window OD for Class 1, flat at 0.3 m",6.377,OD,E 238 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,1000.0,"Irradiance on a window at 0.3 m, flat",238,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,1000.0,"Window OD for Class 1, direct at 0.3 m",6.646,OD,E 442 W/cm2 vs MPE(30 000 s)
+Blue diode laser 450 nm,450,1000.0,"Irradiance on a window at 0.3 m, direct",442.1,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,1000.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.1995,m,"1000 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+Blue diode laser 450 nm,450,1000.0,"Skin NHZ, direct beam, 10 s (narrow head)",14.26,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,1000.0,"Skin NHZ, direct beam, 10 s (wide head)",7.606,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,1000.0,Fire reach of the direct beam (>= 10 W/cm2),1.995,m,narrow head; estimate
+Blue diode laser 450 nm,450,1000.0,Fire reach of the direct beam (>= 2 W/cm2),4.46,m,narrow head; estimate
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ direct beam from focus, narrow head (0.25 s)",166.7,m,"phi 1/e2 0.06 rad, lens-on-laser formula"
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ direct beam from focus, wide head (0.25 s)",100,m,phi 1/e2 0.1 rad
+Green disk/fiber laser 515 nm,515,1000.0,NHZ convex pool low: 5% in 45 deg (0.25 s),1.033,m,I = f P / Omega; estimate
+Green disk/fiber laser 515 nm,515,1000.0,NHZ convex pool mid: 10% in 20 deg (0.25 s),3.22,m,I = f P / Omega; estimate
+Green disk/fiber laser 515 nm,515,1000.0,NHZ convex pool high: 15% in 10 deg (0.25 s),7.857,m,I = f P / Omega; estimate
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ diffuse, rho 0.5 (0.25 s)",2.5,m,"Lambertian, normal viewing"
+Green disk/fiber laser 515 nm,515,1000.0,"Eyewear OD, full beam in 7 mm pupil (0.25 s)",6.009,OD,log10(P/A/MPE)
+Green disk/fiber laser 515 nm,515,1000.0,"Eyewear OD, stray at 1 m (0.25 s)",1.791,OD,worst of convex-high and diffuse
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ direct beam from focus, narrow head (10 s)",264.4,m,"phi 1/e2 0.06 rad, lens-on-laser formula"
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ direct beam from focus, wide head (10 s)",158.6,m,phi 1/e2 0.1 rad
+Green disk/fiber laser 515 nm,515,1000.0,NHZ convex pool low: 5% in 45 deg (10 s),1.638,m,I = f P / Omega; estimate
+Green disk/fiber laser 515 nm,515,1000.0,NHZ convex pool mid: 10% in 20 deg (10 s),5.106,m,I = f P / Omega; estimate
+Green disk/fiber laser 515 nm,515,1000.0,NHZ convex pool high: 15% in 10 deg (10 s),12.46,m,I = f P / Omega; estimate
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ diffuse, rho 0.5 (10 s)",3.965,m,"Lambertian, normal viewing"
+Green disk/fiber laser 515 nm,515,1000.0,"Eyewear OD, full beam in 7 mm pupil (10 s)",6.409,OD,log10(P/A/MPE)
+Green disk/fiber laser 515 nm,515,1000.0,"Eyewear OD, stray at 1 m (10 s)",2.191,OD,worst of convex-high and diffuse
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ flat polished Cu mirror, narrow head",127.8,m,R 0.588
+Green disk/fiber laser 515 nm,515,1000.0,"NHZ flat polished Cu mirror, wide head",76.69,m,R 0.588
+Green disk/fiber laser 515 nm,515,1000.0,"Irradiance at 1 m, flat-mirror return (narrow head)",41.59,W/cm2,for curtain and eyewear damage ratings
+Green disk/fiber laser 515 nm,515,1000.0,EN 207 scale for the flat-mirror return at 1 m,D LB5,-,LBn holds 10^(n-3) W/cm2 (CW); screening
+Green disk/fiber laser 515 nm,515,1000.0,"Window OD for Class 1, diffuse at 0.3 m",2.248,OD,E 0.177 W/cm2 vs MPE(30 000 s)
+Green disk/fiber laser 515 nm,515,1000.0,"Irradiance on a window at 0.3 m, diffuse",0.1768,W/cm2,for window damage ratings
+Green disk/fiber laser 515 nm,515,1000.0,"Window OD for Class 1, convex at 0.3 m",3.242,OD,E 1.75 W/cm2 vs MPE(30 000 s)
+Green disk/fiber laser 515 nm,515,1000.0,"Irradiance on a window at 0.3 m, convex",1.746,W/cm2,for window damage ratings
+Green disk/fiber laser 515 nm,515,1000.0,"Window OD for Class 1, flat at 0.3 m",5.665,OD,E 462 W/cm2 vs MPE(30 000 s)
+Green disk/fiber laser 515 nm,515,1000.0,"Irradiance on a window at 0.3 m, flat",462.1,W/cm2,for window damage ratings
+Green disk/fiber laser 515 nm,515,1000.0,"Window OD for Class 1, direct at 0.3 m",5.895,OD,E 786 W/cm2 vs MPE(30 000 s)
+Green disk/fiber laser 515 nm,515,1000.0,"Irradiance on a window at 0.3 m, direct",786,W/cm2,for window damage ratings
+Green disk/fiber laser 515 nm,515,1000.0,Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating),0.266,m,"1000 W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value"
+Green disk/fiber laser 515 nm,515,1000.0,"Skin NHZ, direct beam, 10 s (narrow head)",19.02,m,Z136.1 Table 7 MPE
+Green disk/fiber laser 515 nm,515,1000.0,"Skin NHZ, direct beam, 10 s (wide head)",11.41,m,Z136.1 Table 7 MPE
+Green disk/fiber laser 515 nm,515,1000.0,Fire reach of the direct beam (>= 10 W/cm2),2.66,m,narrow head; estimate
+Green disk/fiber laser 515 nm,515,1000.0,Fire reach of the direct beam (>= 2 W/cm2),5.947,m,narrow head; estimate
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 0 mm",972.8,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, flat, tilt 0 deg, defocus 0 mm",972.8,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 3 mm",972.8,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, flat, tilt 0 deg, defocus 3 mm",809,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, flat, tilt 1 deg, defocus 3 mm",295.2,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, flat, tilt 1 deg, defocus 3 mm",224.6,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, flat, tilt 3 deg, defocus 3 mm",0,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, flat, tilt 3 deg, defocus 3 mm",0,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, flat, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, flat, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, tilt 0 deg, defocus 0 mm",4.432,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 0 deg, defocus 0 mm",3.885,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, tilt 0 deg, defocus 3 mm",4.432,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 0 deg, defocus 3 mm",2.637,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, tilt 1 deg, defocus 3 mm",4.432,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 1 deg, defocus 3 mm",2.43,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, tilt 3 deg, defocus 3 mm",4.432,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 3 deg, defocus 3 mm",0.8806,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, tilt 5 deg, defocus 3 mm",2.135,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, diffuse, tilt 0 deg, defocus 0 mm",0.6298,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, wide head, tilt 0",12.31,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Tilt that clears the head, flat mirror (narrow - wide head)",1.7-2.9,deg,2 tilt >= cone
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 0 deg, defocus 0 mm",269.2,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, flat, tilt 0 deg, defocus 0 mm",269.2,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 0 deg, defocus 3 mm",269.2,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, flat, tilt 0 deg, defocus 3 mm",244.2,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 1 deg, defocus 3 mm",124.5,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, flat, tilt 1 deg, defocus 3 mm",107.8,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 3 deg, defocus 3 mm",0,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, flat, tilt 3 deg, defocus 3 mm",0,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, flat, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, tilt 0 deg, defocus 0 mm",3.939,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 0 deg, defocus 0 mm",3.678,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, tilt 0 deg, defocus 3 mm",3.939,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 0 deg, defocus 3 mm",2.931,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, tilt 1 deg, defocus 3 mm",3.939,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 1 deg, defocus 3 mm",2.816,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, tilt 3 deg, defocus 3 mm",3.939,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 3 deg, defocus 3 mm",1.884,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, tilt 5 deg, defocus 3 mm",1.874,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 5 deg, defocus 3 mm",0.4699,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, diffuse, tilt 0 deg, defocus 0 mm",0.3198,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, wide head, tilt 0",13.85,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Tilt that clears the head, flat mirror (narrow - wide head)",2.3-4.3,deg,2 tilt >= cone
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 0 mm",587.9,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, flat, tilt 0 deg, defocus 0 mm",587.9,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 3 mm",587.9,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, flat, tilt 0 deg, defocus 3 mm",324.8,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 1 deg, defocus 3 mm",178.4,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, flat, tilt 1 deg, defocus 3 mm",91.36,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 3 deg, defocus 3 mm",0,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, flat, tilt 3 deg, defocus 3 mm",0,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, flat, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, tilt 0 deg, defocus 0 mm",4.432,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 0 deg, defocus 0 mm",2.836,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, tilt 0 deg, defocus 3 mm",4.432,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 0 deg, defocus 3 mm",1.191,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, tilt 1 deg, defocus 3 mm",4.432,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 1 deg, defocus 3 mm",1.185,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, tilt 3 deg, defocus 3 mm",4.432,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 3 deg, defocus 3 mm",0.005879,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, tilt 5 deg, defocus 3 mm",2.135,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 5 deg, defocus 3 mm",0,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, diffuse, tilt 0 deg, defocus 0 mm",0.4499,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, wide head, tilt 0",12.31,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Tilt that clears the head, flat mirror (narrow - wide head)",1.7-2.9,deg,2 tilt >= cone

@@ -168,9 +168,10 @@ def run():
 
 # Parts.csv lines by the first state that needs them (S1 = the optics bench)
 FIRST_STATE = {
-    "S1": ["L1", "L2", "L3", "L4", "L5", "L5b", "L6", "L7", "L10", "L11", "C1", "C6", "E4", "S2", "MON4",
+    "S1": ["L1", "L2", "L3", "L4", "L5", "L5b", "L6", "L7", "L11", "C1", "C6", "E4", "S2", "MON4",
            "L12"],                                       # #363: the process fiber's supports, with the laser
-    "S2": ["L8b", "L9", "E1", "S1", "S5", "S6", "C2", "C3", "C4", "MON6"],
+    "S2": ["L8b", "L9", "E1", "S1", "S5", "S6", "C2", "C3", "C4", "MON6",
+           "L10w"],                                      # #493: the building-water loop (L10 dropped), for S2's full power
     "FT-0": ["H1", "H2", "H3", "H4", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "E6", "M4", "S3", "S4", "F1",
              "F2a", "P1", "MON1", "MON2", "MON3", "MON7", "MON8",
              "E8", "G10", "G10b", "G10d", "MON8b"],       # #363: dump-line glands, gas panel and stand, inlet, scope cable
@@ -274,7 +275,8 @@ def sequence_md(M):
     return ["## Order of work at the upgrade steps", "",
             "Both steps start the same way: plate to the top of its stroke, heaters off and cool, substrate off, the "
             "beam tube's two half-shells off sideways (two toggle clamps), and the box door open "
-            f"({deg:g} deg, the free angle with the layer camera on the door).", "",
+            f"({deg:g} deg; it swings free to {P['door_free_deg']:g} deg, camera on or off, before its camera port meets "
+            "the beam tube's lens collar).", "",
             "**FT-0 -> FT-1** (inside the box, it stays on the rails):", "",
             "1. Under the box: the stage, its riser and bracket plate in from the front onto the base rails, the rod-end "
             "block on the stage's platform; the FT-0 lead terminal bracket off.",
