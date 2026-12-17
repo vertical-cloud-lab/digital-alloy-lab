@@ -231,9 +231,9 @@ def build() -> None:
                 f"relation, literature). That keeps {lr['nab_in_range_kept_after_scaling']*100:.0f} % of the bronze's "
                 f"in-range mass (calculation).",
                 f"<b>High, {sc['high']['yield_15_63_pct_of_bar']:.0f} %:</b> a tuned process, as published. Al-10Cu on a "
-                f"rePOWDER had d50 65 µm (Ukabhai et al. 2025), so roughly 40 % of the powder was below 63 µm, and a "
-                f"rePOWDER turned 77 % of a bronze charge into powder (Müller et al. 2023). The lab hasn't reached this "
-                f"yet (literature).",
+                f"rePOWDER had d50 65 µm (Ukabhai et al. 2025), so a little under half of it was below 63 µm (we use "
+                f"40 %, as the paper's size basis is unclear), and a rePOWDER turned 77 % of a bronze charge into "
+                f"powder (Müller et al. 2023): 0.40 × 0.77 ≈ 30 %. The lab hasn't reached this yet (literature).",
             ]),
         ], img("fig5_yield.png", W * 0.47)]], colWidths=[W * 0.52, W * 0.48],
             style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
@@ -286,8 +286,8 @@ def build() -> None:
               "Ø12.6 mm, which leaves about 22 mm (calculation, not measured)."),
             *bullets([
                 "<b>1-inch (25.4 mm) bar doesn't fit</b>, however short it is cut.",
-                "<b>3/4-inch (19.05 mm) bar fits</b> with about 1 mm to spare. It is what we already run: our bronze "
-                "charges were slugs of 3/4-inch rod. Rods may stand above the crucible and sink as they melt.",
+                "<b>3/4-inch (19.05 mm) bar fits</b> with about 1 mm to spare. It is what we already run: our first "
+                "bronze charges were slugs of 3/4-inch rod. Rods may stand above the crucible and sink as they melt.",
                 "Turning 1-inch bar down to 3/4 inch here would lose <b>44 %</b> of it as chips. Quartering it lengthwise "
                 "would lose about 15 % to saw cuts. The larger crucible would be a new part, AMAZEMET would have to "
                 "confirm it fits this furnace, and its bore isn't documented.",

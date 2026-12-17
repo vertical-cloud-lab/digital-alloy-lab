@@ -43,9 +43,13 @@ Page images: [1](figures/pages/page-1.png), [2](figures/pages/page-2.png), [3](f
   (`atomizer-charge/` on branch `claude/issue-222-20260925-0343`).
 - **1-inch (25.4 mm) bar is 5.4 mm over the SOP limit, and 3.2 mm wider than the whole scaled gap.** A round slug of
   it doesn't fit however short it is cut.
-- **3/4-inch (19.05 mm) bar fits, with 0.95 mm to spare.** It is what the lab already runs. The NAB charges were four
-  slugs of 3/4-inch rod about 125 mm long. They stood above the 10–11 cm crucible and sank into the melt as they
-  melted, which the trainer describes as normal.
+- **3/4-inch (19.05 mm) bar fits, with 0.95 mm to spare.** It is what the lab already runs. The Oct 27 NAB charge was
+  four slugs of 3/4-inch rod, about 125 mm long by their mass. They stood above the 10–11 cm crucible and sank into the melt as they
+  melted, which the trainer describes as normal. A check scaled from the drawing before the first run warned that
+  the rod adapter, which hangs over the axis, leaves a band of only about 18 mm beside it, too narrow for a 3/4-inch
+  slug to go straight down (`atomizer-charge/repowder-reference/README.md` §4.3 on the same branch). The Oct 27 and
+  Oct 28 bronze charges were slugs of one 3 ft, 3/4-inch rod ([provenance](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f136/atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md)),
+  so in practice they get past it.
 
 | Option | Fits? | Bar lost | Work at BYU | Contamination risk | Verdict |
 |---|---|---|---|---|---|
@@ -134,11 +138,12 @@ below 400 °C), that is two or three runs a day, so **6–9 lab days** for 17 ru
   measured distribution up by 1.23× keeps 60 % of its in-range mass: 10.1 % of the bar.
 - **High.**
   - Al-10Cu on an AMAZEMET rePOWDER had D10/D50/D90 of 36/65/78 µm (Ukabhai 2025,
-    [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001)), so roughly 40 % of the
-    powder was below 63 µm.
+    [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001)), so a little under half
+    of it was below 63 µm (47 % by interpolating between D10 and D50). The paper doesn't make clear whether these
+    sizes are by number or by volume, and by number would overstate the mass share, so 40 % is used.
   - CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Müller 2023,
     [doi:10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036)).
-  - The lab has not reached either yet.
+  - 40 % below 63 µm × 77 % of the charge to powder = 31 %, rounded to 30 %. The lab has not reached either yet.
 - **Re-melt column.** Every charge after the first is built from cups turned from the same 3/4-inch bar and packed
   with oversize powder. Thin-walled cups carry 37 % powder, and the estimate assumes 60 % of it ends up in the pour.
   That gives 1.36× the in-range output for 1.59× the runs (calculation).
@@ -161,8 +166,8 @@ measure the real yield before the rest is ordered.
 | **Sieving** | Sets the cut, not the yield | The lab has 45, 63, 106, 150 and 250 µm sieves, and nothing finer. The lab's powders put about 0.01 % of their mass under 15 µm, so a 63 µm pass is in effect 15–63 µm. A 15 or 20 µm sieve, or air classification, is needed only if the group wants the fines removed and certified. The 63 µm sieve was used for bronze; Al needs its own (SOP) |
 
 **What the lab can actually change** is flow (nozzle and pressure), amplitude, superheat and where the stream lands,
-all at 40 kHz. None of these moves the Lang median below about 59 µm for this alloy. They can move the lab's Al
-powder from its current volume D50 of about 100 µm toward that median, which is the difference between the low and
+all at 40 kHz. Lang's relation puts the 40 kHz median near 59 µm for this alloy, and no setting changes the
+frequency. These levers can move the lab's Al powder from its current volume D50 of about 100 µm toward that median, which is the difference between the low and
 mid estimates. Getting most of the powder below 63 µm, as some published runs do, would take a 60 kHz conversion.
 
 #### Re-melting the oversize: the Oct 2 cup method

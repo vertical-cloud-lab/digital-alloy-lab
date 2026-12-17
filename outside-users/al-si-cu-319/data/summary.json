@@ -320,7 +320,7 @@
       "in_range_kg_from_5kg_with_cup_remelt": 1.99,
       "cup_remelt_gain": 1.36,
       "cup_remelt_runs_factor": 1.59,
-      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um (Ukabhai 2025), so roughly 40 % of the powder below 63 um, and CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023).",
+      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31.",
       "yield_2_full_remelts_e50_pct": 44.0,
       "melt_per_kg_bar_e50": 1.47,
       "yield_2_full_remelts_e70_pct": 52.0,

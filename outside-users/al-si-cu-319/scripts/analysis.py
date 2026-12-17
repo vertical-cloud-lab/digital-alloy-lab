@@ -306,8 +306,9 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
          f"{100*keep:.0f} % of that: {100*mid:.0f} % of the bar."),
         ("high", 0.30,
          "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 "
-         "65 um (Ukabhai 2025), so roughly 40 % of the powder below 63 um, and CuAl9.5Fe on a rePOWDER turned 77 % "
-         "of its charge into powder (Mueller 2023)."),
+         "65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the "
+         "paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into "
+         "powder (Mueller 2023). 0.40 x 0.77 = 0.31."),
     ]
     p_thin = CUP_POWDER_SHARE["thin (.060 in wall)"]
     rows = []
