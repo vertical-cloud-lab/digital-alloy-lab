@@ -1,0 +1,746 @@
+{
+ "menagerie_sha": "370c43965323c0944b433b202aac5058b5f907a9",
+ "margin_mm": 40.0,
+ "rows": [
+  {
+   "job": "hopper_refill",
+   "label": "today: bottle over the T3 hopper",
+   "door": "21 deg (as built)",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": -10.2,
+   "pair": [
+    "arm wrist_3_link",
+    "Box door (the lid): window bore, camera port"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    0.4159,
+    -1.1522,
+    -2.1402,
+    -0.6791,
+    1.2811,
+    0.3027
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -999.0,
+    "pair": [
+     "IK",
+     "no solution on the way out"
+    ],
+    "ik_ok": false
+   }
+  },
+  {
+   "job": "chamber_refill",
+   "label": "variant: bottle over the dose chamber",
+   "door": "21 deg (as built)",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": -19.4,
+   "pair": [
+    "arm wrist_3_link",
+    "Saginaw box (body): wall front"
+   ],
+   "tilt_deg": 30,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    2.8129,
+    -1.899,
+    2.1288,
+    -2.3007,
+    -1.4087,
+    -0.2872
+   ],
+   "path": {
+    "route": "out and up at 40 deg",
+    "min_clear": -29.4,
+    "pair": [
+     "gripper base",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill_lance",
+   "label": "today: 260 mm fill lance into the T3 hopper",
+   "door": "21 deg (as built)",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 4.1,
+   "pair": [
+    "gripper held_lance",
+    "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 90,
+   "roll_deg": 90,
+   "q": [
+    0.704,
+    -1.2045,
+    -1.5379,
+    -4.4603,
+    -1.0952,
+    2.1115
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -999.0,
+    "pair": [
+     "IK",
+     "no solution on the way out"
+    ],
+    "ik_ok": false
+   }
+  },
+  {
+   "job": "chamber_refill_lance",
+   "label": "variant: 260 mm fill lance over the dose chamber",
+   "door": "21 deg (as built)",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 8.6,
+   "pair": [
+    "gripper base",
+    "Scan-head flange plate (MK-09)"
+   ],
+   "tilt_deg": 30,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    0.5184,
+    -1.0102,
+    -1.8868,
+    -1.3505,
+    1.3204,
+    0.4588
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -999.0,
+    "pair": [
+     "IK",
+     "no solution on the way out"
+    ],
+    "ik_ok": false
+   }
+  },
+  {
+   "job": "chamber_swap",
+   "label": "variant: chamber cartridge lifted clear of the deck",
+   "door": "21 deg (as built)",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": -9.0,
+   "pair": [
+    "arm wrist_3_link",
+    "Cover-slide holder, \u00d892 opening (MK-02)"
+   ],
+   "tilt_deg": 60,
+   "az_deg": 135,
+   "roll_deg": 90,
+   "q": [
+    0.0861,
+    -1.3358,
+    -2.1497,
+    -0.3021,
+    2.1623,
+    -0.8615
+   ],
+   "path": {
+    "route": "out and up at 40 deg",
+    "min_clear": -27.7,
+    "pair": [
+     "gripper right_coupler",
+     "Cover-slide holder, \u00d892 opening (MK-02)"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill",
+   "label": "today: bottle over the T3 hopper",
+   "door": "21 deg (as built)",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": -15.9,
+   "pair": [
+    "arm wrist_3_link",
+    "Saginaw box (body): wall front"
+   ],
+   "tilt_deg": 60,
+   "az_deg": 135,
+   "roll_deg": 0,
+   "q": [
+    0.1155,
+    -0.562,
+    -2.7436,
+    -0.4708,
+    2.1386,
+    0.0866
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -29.0,
+    "pair": [
+     "gripper held_body",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_refill",
+   "label": "variant: bottle over the dose chamber",
+   "door": "21 deg (as built)",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": -36.2,
+   "pair": [
+    "arm wrist_2_link",
+    "Saginaw box (body): wall front"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 135,
+   "roll_deg": 90,
+   "q": [
+    0.4054,
+    -0.4522,
+    -2.7844,
+    -0.7273,
+    1.8362,
+    -0.8907
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -40.8,
+    "pair": [
+     "gripper held_body",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill_lance",
+   "label": "today: 260 mm fill lance into the T3 hopper",
+   "door": "21 deg (as built)",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": 4.0,
+   "pair": [
+    "gripper held_lance",
+    "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+   ],
+   "tilt_deg": 60,
+   "az_deg": 135,
+   "roll_deg": 0,
+   "q": [
+    -0.9895,
+    -0.7863,
+    -2.2616,
+    -2.0021,
+    2.5831,
+    -1.4996
+   ],
+   "path": {
+    "route": "out and up at 40 deg",
+    "min_clear": 9.1,
+    "pair": [
+     "gripper held_lance",
+     "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_refill_lance",
+   "label": "variant: 260 mm fill lance over the dose chamber",
+   "door": "21 deg (as built)",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": 6.0,
+   "pair": [
+    "gripper held_lance",
+    "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)"
+   ],
+   "tilt_deg": 75,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    5.0051,
+    0.4165,
+    -2.7903,
+    -1.5162,
+    2.7514,
+    -0.7096
+   ],
+   "path": {
+    "route": "up 40, then out",
+    "min_clear": -4.0,
+    "pair": [
+     "gripper held_lance",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_swap",
+   "label": "variant: chamber cartridge lifted clear of the deck",
+   "door": "21 deg (as built)",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": -9.1,
+   "pair": [
+    "arm wrist_3_link",
+    "Cover-slide holder, \u00d892 opening (MK-02)"
+   ],
+   "tilt_deg": 60,
+   "az_deg": 135,
+   "roll_deg": 90,
+   "q": [
+    0.3231,
+    -0.5255,
+    -2.7545,
+    -0.4345,
+    1.9674,
+    -0.7079
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -46.6,
+    "pair": [
+     "gripper held_cartridge",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill",
+   "label": "today: bottle over the T3 hopper",
+   "door": "lid off",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 2.2,
+   "pair": [
+    "gripper held_neck",
+    "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 45,
+   "roll_deg": 0,
+   "q": [
+    3.0669,
+    -1.8577,
+    2.0428,
+    -2.4044,
+    -2.0503,
+    -0.0687
+   ],
+   "path": {
+    "route": "out and up at 20 deg",
+    "min_clear": -15.3,
+    "pair": [
+     "gripper left_follower",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_refill",
+   "label": "variant: bottle over the dose chamber",
+   "door": "lid off",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 8.6,
+   "pair": [
+    "arm wrist_2_link",
+    "hurrySCAN 45 deg input-mirror block (fitted to listing photos)"
+   ],
+   "tilt_deg": 15,
+   "az_deg": 45,
+   "roll_deg": 0,
+   "q": [
+    2.9483,
+    -1.7747,
+    1.9364,
+    -1.9513,
+    -1.7158,
+    -0.1919
+   ],
+   "path": {
+    "route": "out and up at 20 deg",
+    "min_clear": -29.5,
+    "pair": [
+     "gripper base",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill_lance",
+   "label": "today: 260 mm fill lance into the T3 hopper",
+   "door": "lid off",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 4.1,
+   "pair": [
+    "gripper held_lance",
+    "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 90,
+   "roll_deg": 90,
+   "q": [
+    0.704,
+    -1.2045,
+    -1.5379,
+    -4.4603,
+    -1.0952,
+    2.1115
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -999.0,
+    "pair": [
+     "IK",
+     "no solution on the way out"
+    ],
+    "ik_ok": false
+   }
+  },
+  {
+   "job": "chamber_refill_lance",
+   "label": "variant: 260 mm fill lance over the dose chamber",
+   "door": "lid off",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 8.6,
+   "pair": [
+    "gripper base",
+    "Scan-head flange plate (MK-09)"
+   ],
+   "tilt_deg": 30,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    0.5184,
+    -1.0102,
+    -1.8868,
+    -1.3505,
+    1.3204,
+    0.4588
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -999.0,
+    "pair": [
+     "IK",
+     "no solution on the way out"
+    ],
+    "ik_ok": false
+   }
+  },
+  {
+   "job": "chamber_swap",
+   "label": "variant: chamber cartridge lifted clear of the deck",
+   "door": "lid off",
+   "placement": "MiR250 at the bench front",
+   "base_mm": [
+    -60.0,
+    -620.0,
+    -442.6
+   ],
+   "reach": true,
+   "clear_mm": 10.4,
+   "pair": [
+    "gripper held_cartridge",
+    "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    0.4227,
+    -1.1907,
+    -2.1278,
+    -0.6544,
+    1.2764,
+    -5.9753
+   ],
+   "path": {
+    "route": "out and up at 40 deg",
+    "min_clear": -24.0,
+    "pair": [
+     "arm upper_arm_link",
+     "Bench top"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill",
+   "label": "today: bottle over the T3 hopper",
+   "door": "lid off",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": -11.6,
+   "pair": [
+    "arm upper_arm_link",
+    "Gantry uprights"
+   ],
+   "tilt_deg": 45,
+   "az_deg": 45,
+   "roll_deg": 90,
+   "q": [
+    2.8921,
+    -2.6347,
+    2.6181,
+    -2.2644,
+    -1.9402,
+    -2.1286
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -49.3,
+    "pair": [
+     "arm wrist_2_link",
+     "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_refill",
+   "label": "variant: bottle over the dose chamber",
+   "door": "lid off",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": -0.4,
+   "pair": [
+    "arm wrist_2_link",
+    "Gantry uprights"
+   ],
+   "tilt_deg": 30,
+   "az_deg": 0,
+   "roll_deg": 0,
+   "q": [
+    -3.2292,
+    -2.257,
+    2.5093,
+    -1.8736,
+    -2.0922,
+    -0.1011
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -64.3,
+    "pair": [
+     "arm wrist_1_link",
+     "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "hopper_refill_lance",
+   "label": "today: 260 mm fill lance into the T3 hopper",
+   "door": "lid off",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": 4.0,
+   "pair": [
+    "gripper held_lance",
+    "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+   ],
+   "tilt_deg": 60,
+   "az_deg": 135,
+   "roll_deg": 90,
+   "q": [
+    5.2937,
+    -0.7863,
+    -2.2615,
+    4.281,
+    2.5831,
+    -2.427
+   ],
+   "path": {
+    "route": "out and up at 40 deg",
+    "min_clear": 9.1,
+    "pair": [
+     "gripper held_lance",
+     "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_refill_lance",
+   "label": "variant: 260 mm fill lance over the dose chamber",
+   "door": "lid off",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": 6.0,
+   "pair": [
+    "gripper held_lance",
+    "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)"
+   ],
+   "tilt_deg": 75,
+   "az_deg": 90,
+   "roll_deg": 0,
+   "q": [
+    5.0051,
+    0.4165,
+    -2.7903,
+    -1.5162,
+    2.7514,
+    -0.7096
+   ],
+   "path": {
+    "route": "up 40, then out",
+    "min_clear": -4.0,
+    "pair": [
+     "gripper held_lance",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  },
+  {
+   "job": "chamber_swap",
+   "label": "variant: chamber cartridge lifted clear of the deck",
+   "door": "lid off",
+   "placement": "arm bolted to the bench front",
+   "base_mm": [
+    -60.0,
+    -290.0,
+    -272.6
+   ],
+   "reach": true,
+   "clear_mm": -6.6,
+   "pair": [
+    "arm wrist_3_link",
+    "Saginaw box (body): wall front"
+   ],
+   "tilt_deg": 60,
+   "az_deg": 135,
+   "roll_deg": 0,
+   "q": [
+    0.3227,
+    -0.5259,
+    -2.7545,
+    -0.4342,
+    1.9677,
+    0.2192
+   ],
+   "path": {
+    "route": "back along the tool axis, then out",
+    "min_clear": -40.1,
+    "pair": [
+     "gripper held_cartridge",
+     "Saginaw box (body): wall front"
+    ],
+    "ik_ok": true
+   }
+  }
+ ]
+}
