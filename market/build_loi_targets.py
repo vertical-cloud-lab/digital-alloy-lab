@@ -216,6 +216,7 @@ def row_for(target, parts, volumes):
         "relation_to_part": target["relation_to_part"],
         "role_to_approach": target["role_to_approach"],
         "outreach_email": outreach_for(target),
+        "_short": (target.get("short_name") or target["target"]).strip(),
         "public_speaker": target.get("public_speaker", "") or "",
         "public_speaker_source": target.get("public_speaker_source", "") or "",
         "gain": target["gain"],
@@ -326,27 +327,23 @@ def check_outreach(limit=170):
 
 
 def readme_table(rows, parts, vol_note):
-    lines = []
+    """One row per part: its five best targets with their likelihood x value scores."""
+    lines = [
+        "| Part | 1 | 2 | 3 | 4 | 5 |",
+        "|---|---|---|---|---|---|",
+    ]
     for pid in PART_IDS:
         sub = [r for r in rows if r["part_id"] == pid]
-        lines.append(f"**`{pid}`: {parts[pid]['name']}** ({len(sub)} targets)")
-        lines.append("")
-        lines.append("| # | Target | Where | Role to approach | L | V | L x V | E-mail |")
-        lines.append("|---|---|---|---|---|---|---|---|")
-        for r in sub[:5]:
-            where = r["location"] or r["region"]
-            lines.append(
-                f"| {r['part_rank']} | {r['target']} | {where} | {r['role_to_approach']} | "
-                f"{r['likelihood']} | {r['value']} | {r['score']} | {r['outreach_email'].split('.')[0]} |"
-            )
-        lines.append("")
+        cells = [f"{r['_short']} ({r['score']})" for r in sub[:5]]
+        cells += [""] * (5 - len(cells))
+        lines.append(f"| `{pid}` ({len(sub)}) | " + " | ".join(cells) + " |")
     n_named = sum(bool(r["public_speaker"]) for r in rows)
     n_regional = sum(r["region"] != "national" for r in rows)
-    vol = vol_note
     lines.insert(
         0,
-        f"{len(rows)} targets across six parts; {n_regional} in Utah or the Intermountain West; "
-        f"{n_named} with a named public speaker; volumes are {vol}.\n",
+        f"{len(rows)} targets; {n_regional} in Utah or the Intermountain West; {n_named} with a named public "
+        f"speaker; volumes {vol_note}. Score in brackets is likelihood x value; the CSV has every row, "
+        "with roles and reasons.\n",
     )
     return "\n".join(lines).rstrip() + "\n"
 
@@ -416,7 +413,7 @@ def main():
     if args.check:
         return
     with open(OUT_CSV, "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=COLUMNS)
+        w = csv.DictWriter(fh, fieldnames=COLUMNS, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {OUT_CSV.relative_to(HERE.parent)}")

@@ -318,6 +318,7 @@ targets:
       changed in 2025-26. It also buys BE-4s (LOX/CH4) for the Vulcan booster.
   - part_id: P1-injector
     target: NASA Marshall Space Flight Center
+    short_name: NASA Marshall
     unit_or_program: >-
       RAMPT project (Rapid Analysis and Manufacturing Propulsion Technology, Game Changing Development Program); MSFC
       combustion devices and test stands
@@ -501,6 +502,7 @@ targets:
   # ---------------------------------------------------------------- P2-tank
   - part_id: P2-tank
     target: Space Dynamics Laboratory (Utah State University)
+    short_name: Space Dynamics Laboratory
     unit_or_program: >-
       Propulsion and mechanical engineering; designer and qualifier of the printed half-ESPA tank (SmallSat 2024,
       SSC24-XI-06)
@@ -866,6 +868,7 @@ targets:
       injection.
   - part_id: P3-fuelnozzle
     target: Woodward, Inc.
+    short_name: Woodward
     unit_or_program: >-
       Aerospace segment, fuel nozzles and combustion systems (nozzles built in Zeeland, Michigan); corporate HQ Fort
       Collins
@@ -1037,6 +1040,7 @@ targets:
       the PowerGen division in California.
   - part_id: P3-fuelnozzle
     target: Solar Turbines (Caterpillar)
+    short_name: Solar Turbines
     unit_or_program: Industrial gas turbines (Taurus, Titan); combustion and fuel injector engineering
     location: San Diego, California
     region: national
@@ -1179,6 +1183,7 @@ targets:
   # ---------------------------------------------------------------- P4-pylonbracket
   - part_id: P4-pylonbracket
     target: Ogden Air Logistics Complex (USAF)
+    short_name: Ogden ALC (574th AMXS and RAPID)
     unit_or_program: >-
       309th Maintenance Wing: 574th Aircraft Maintenance Squadron (F-22 depot) and RAPID lab (809th Maintenance Support
       Squadron)
@@ -1338,6 +1343,7 @@ targets:
       is from listings only. HEICO printing claim is secondary.
   - part_id: P4-pylonbracket
     target: Wichita State University, National Institute for Aviation Research (NIAR)
+    short_name: Wichita State's NIAR
     unit_or_program: JMADD L-PBF Ti-6Al-4V allowables program and NCAMP AM specs
     location: Wichita, Kansas
     region: national
@@ -1469,6 +1475,7 @@ targets:
   # ---------------------------------------------------------------- P5-kickbracket
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
+    short_name: Ogden ALC, 574th AMXS (F-22 depot)
     unit_or_program: >-
       574th Aircraft Maintenance Squadron (F-22 depot maintenance), with the Ogden engineering directorate
     location: Hill AFB, Utah
@@ -1516,6 +1523,7 @@ targets:
       the end user, not the customer.
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
+    short_name: Ogden ALC, RAPID lab
     unit_or_program: >-
       RAPID lab (Reverse Engineering, Advanced Manufacturing, Prototyping, Innovation, and Design), 809th Maintenance
       Support Squadron)
@@ -1556,6 +1564,7 @@ targets:
       this part, so role only.
   - part_id: P5-kickbracket
     target: Air Force Life Cycle Management Center, F-22 Division
+    short_name: AFLCMC F-22 Division
     unit_or_program: >-
       F-22 Division (AFLCMC/WAU), Fighters and Advanced Aircraft Directorate; System Program Director and Product
       Support Manager at Hill AFB since 2020
@@ -1638,6 +1647,7 @@ targets:
       type is the closest fit.
   - part_id: P5-kickbracket
     target: Lockheed Martin Aeronautics, F-22 Sustainment
+    short_name: Lockheed Martin F-22 Sustainment
     unit_or_program: F-22 Product Support Integrator and depot partner (on-site team at Hill AFB)
     location: Hill AFB, Utah
     region: utah
@@ -1833,6 +1843,7 @@ targets:
       gives West Jordan. Opra's quote is from 2022. Frame the lab as an alloy and process partner, not a rival supplier.
   - part_id: P6-horn
     target: Space Dynamics Laboratory (Utah State University)
+    short_name: Space Dynamics Laboratory
     unit_or_program: 'University Affiliated Research Center: small-satellite and payload development'
     location: North Logan, Utah
     region: utah
@@ -1889,6 +1900,7 @@ targets:
       The fact sheet confirms antenna and RF work in Salt Lake City but not which antenna products are built there.
   - part_id: P6-horn
     target: Orbital Micro Systems (doing business as Weather Stream)
+    short_name: Weather Stream (Orbital Micro Systems)
     unit_or_program: GEMS small-satellite microwave sounders (118 and 183 GHz bands); NOAA TMATE award
     location: Boulder, Colorado
     region: intermountain-west
@@ -1961,6 +1973,7 @@ targets:
     originator: true
   - part_id: P6-horn
     target: National Institute of Standards and Technology (NIST), Boulder
+    short_name: NIST Boulder
     unit_or_program: 'Antenna metrology: CROMMA robotic millimeter-wave antenna range'
     location: Boulder, Colorado
     region: intermountain-west
@@ -1987,6 +2000,7 @@ targets:
     originator: true
   - part_id: P6-horn
     target: Custom Microwave Inc. (a Vitesse Systems company)
+    short_name: Custom Microwave
     unit_or_program: 'Space and ground antenna feeds: electroformed and additively made horns and feed networks'
     location: Longmont, Colorado
     region: intermountain-west

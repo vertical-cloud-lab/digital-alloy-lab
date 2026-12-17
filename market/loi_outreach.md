@@ -144,6 +144,8 @@ applying to [program] and would like a short, non-binding letter: the horns or w
 many a year, how you'd accept them (RF range, vibration, thermal vacuum), and what you could offer, such as RF
 requirements, a design to print or range time. We'd draft it for you to edit.
 
+You'd get our print, dimensional and surface-roughness data on that horn.
+
 Could we talk for 20 minutes before [date]?
 
 Thanks,
