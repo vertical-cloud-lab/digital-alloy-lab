@@ -234,3 +234,32 @@ Machine hours by site and plan: Mines X2 base 12.4 h; Mines X2 option 2.9 h; Uta
 | CuNi 90/10 | 9.07 | 0.90 | 2.7 | 0.22 | 0.7 |
 | NAB | 8.02 | 0.95 | 2.9 | 0.24 | 0.7 |
 | CuNi 70/30 | 4.6 | 1.26 | 3.8 | 0.31 | 0.9 |
+
+## 10. Decision thresholds: the effective absorptance CuDED-1 needs, and what the X2 and MX would show (model; process power = 1.3 x fusion; 900 W or 1,350 W at the work for a 1 or 1.5 kW laser, estimate)
+
+| Alloy | v (mm/s) | Case | Laser | CuDED-1 fusion at base A (W) | eta needed | published band | where | X2 threshold at or below (W) | MX threshold at or below (W) |
+|---|---|---|---|---|---|---|---|---|---|
+| NAB | 5 | plate, 25 C | 1 kW | 1496 | 0.39 | 0.237-0.409 | 88 % up the band | 832 | 342 |
+| NAB | 5 | plate, 25 C | 1.5 kW | 1496 | 0.26 | 0.237-0.409 | 13 % up the band | 1248 | 514 |
+| NAB | 5 | plate, 400 C | 1 kW | 1087 | 0.28 | 0.237-0.409 | 27 % up the band | 831 | 342 |
+| NAB | 5 | plate, 400 C | 1.5 kW | 1087 | 0.19 | 0.237-0.409 | below the band | 1246 | 514 |
+| NAB | 5 | wall, 25 C | 1 kW | 515 | 0.13 | 0.237-0.409 | below the band | 802 | 240 |
+| NAB | 5 | wall, 25 C | 1.5 kW | 515 | 0.09 | 0.237-0.409 | below the band | 1202 | 360 |
+| NAB | 10 | plate, 25 C | 1 kW | 1611 | 0.42 | 0.237-0.409 | above the band | 833 | 328 |
+| NAB | 10 | plate, 25 C | 1.5 kW | 1611 | 0.28 | 0.237-0.409 | 25 % up the band | 1249 | 492 |
+| NAB | 10 | plate, 400 C | 1 kW | 1168 | 0.30 | 0.237-0.409 | 39 % up the band | 831 | 328 |
+| NAB | 10 | plate, 400 C | 1.5 kW | 1168 | 0.20 | 0.237-0.409 | below the band | 1246 | 492 |
+| NAB | 10 | wall, 25 C | 1 kW | 677 | 0.18 | 0.237-0.409 | below the band | 791 | 219 |
+| NAB | 10 | wall, 25 C | 1.5 kW | 677 | 0.12 | 0.237-0.409 | below the band | 1186 | 328 |
+| CuNi90 | 5 | plate, 25 C | 1 kW | 1342 | 0.39 | 0.263-0.455 | 65 % up the band | 832 | 340 |
+| CuNi90 | 5 | plate, 25 C | 1.5 kW | 1342 | 0.26 | 0.263-0.455 | below the band | 1248 | 510 |
+| CuNi90 | 5 | plate, 400 C | 1 kW | 995 | 0.29 | 0.263-0.455 | 13 % up the band | 831 | 340 |
+| CuNi90 | 5 | plate, 400 C | 1.5 kW | 995 | 0.19 | 0.263-0.455 | below the band | 1247 | 509 |
+| CuNi90 | 5 | wall, 25 C | 1 kW | 482 | 0.14 | 0.263-0.455 | below the band | 800 | 236 |
+| CuNi90 | 5 | wall, 25 C | 1.5 kW | 482 | 0.09 | 0.263-0.455 | below the band | 1199 | 353 |
+| CuNi90 | 10 | plate, 25 C | 1 kW | 1460 | 0.42 | 0.263-0.455 | 83 % up the band | 833 | 324 |
+| CuNi90 | 10 | plate, 25 C | 1.5 kW | 1460 | 0.28 | 0.263-0.455 | 9 % up the band | 1250 | 486 |
+| CuNi90 | 10 | plate, 400 C | 1 kW | 1082 | 0.31 | 0.263-0.455 | 26 % up the band | 831 | 323 |
+| CuNi90 | 10 | plate, 400 C | 1.5 kW | 1082 | 0.21 | 0.263-0.455 | below the band | 1247 | 485 |
+| CuNi90 | 10 | wall, 25 C | 1 kW | 642 | 0.19 | 0.263-0.455 | below the band | 788 | 214 |
+| CuNi90 | 10 | wall, 25 C | 1.5 kW | 642 | 0.12 | 0.263-0.455 | below the band | 1182 | 321 |

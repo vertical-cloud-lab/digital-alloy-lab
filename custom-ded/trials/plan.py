@@ -235,7 +235,7 @@ def laser_blocks(mkey, fkey, thr_rows):
                         feeds_decision="laser power; preheat" if T0 == 400 else "laser power (absorptance)",
                         basis="ladder spans the published-IR band where the machine reaches it; feed set to hold "
                               "the layer height across speeds")
-    # --- head tilt: 3 and 6 degrees (head axis if the machine has one, else the lab's wedge plates)
+    # --- head tilt: 3 and 6 degrees (head axis if the machine has one, else wedge plates machined at BYU)
     h = h_lo
     th = thresholds(akey, sigma, w, h, 25, v_mid)
     step = m["ladder"][1] - m["ladder"][0]
@@ -682,6 +682,39 @@ def block_times():
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Decision thresholds: the effective absorptance at which CuDED-1 makes pads or walls with a 1 or 1.5 kW laser,
+# and the threshold the X2 and the MX would show at that absorptance
+# ---------------------------------------------------------------------------------------------------------------
+DELIVERED_W = {"1 kW": 900.0, "1.5 kW": 1350.0}  # at the work after about 10 % optics loss (estimate)
+MARGIN = 1.3  # process power over the fusion threshold, the same rule as the walls (estimate)
+
+
+def decision_thresholds():
+    rows = []
+    for akey in ("NAB", "CuNi90"):
+        for v in (5.0, 10.0):
+            for geo, T0 in (("plate", 25), ("plate", 400), ("wall", 25)):
+                ref = thresholds(akey, REF["spot"] / 4, REF["w"], REF["h"], T0, v)
+                x2 = thresholds(akey, MACHINES["X2"]["spot"] / 4, MACHINES["X2"]["w"], MACHINES["X2"]["h_levels"][0], T0, v)
+                mx = thresholds(akey, MACHINES["MX"]["spot"] / 4, MACHINES["MX"]["w"], MACHINES["MX"]["h_levels"][0], T0, v)
+                A0 = ref["A_pool_base"]
+                band_eta = (A0 / BAND[1], A0 / BAND[0])
+                for laser, Pd in DELIVERED_W.items():
+                    eta = MARGIN * ref[f"P_fusion_{geo}"] * A0 / Pd
+                    where = ("below the band" if eta < band_eta[0] else
+                             "above the band" if eta > band_eta[1] else
+                             f"{(eta - band_eta[0]) / (band_eta[1] - band_eta[0]) * 100:.0f} % up the band")
+                    rows.append(OrderedDict(
+                        alloy=akey, v_mm_s=v, case=f"{geo}, {T0} C", laser=laser,
+                        cuded1_fusion_base_W=round(ref[f"P_fusion_{geo}"]),
+                        eta_needed=round(eta, 3), published_band_eta=f"{band_eta[0]:.3f}-{band_eta[1]:.3f}",
+                        eta_vs_band=where,
+                        x2_threshold_at_or_below_W=round(x2[f"P_fusion_{geo}"] * A0 / eta),
+                        mx_threshold_at_or_below_W=round(mx[f"P_fusion_{geo}"] * A0 / eta)))
+    return rows
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     thr_rows = []
@@ -706,6 +739,8 @@ def main():
             thr_rows.append(dict(machine="X2, 2 mm spot (sensitivity)", alloy=akey, T0_C=T0, v_mm_s=10.0,
                                  feed_g_min=round(f2, 2), h_mm=0.4, **th))
     write_csv(os.path.join(OUT, "model_thresholds.csv"), thr_rows)
+    dec = decision_thresholds()
+    write_csv(os.path.join(OUT, "decision_thresholds.csv"), dec)
     write_csv(os.path.join(HERE, "matrix.csv"), ROWS)
     b = budget()
     write_csv(os.path.join(HERE, "powder_budget.csv"), b)
@@ -714,11 +749,11 @@ def main():
     write_csv(os.path.join(HERE, "feedstock_totals.csv"), totals)
     times = block_times()
     write_csv(os.path.join(OUT, "block_times.csv"), times)
-    summary(thr_rows, b, site_rows, totals, times, grad)
+    summary(thr_rows, b, site_rows, totals, times, grad, dec)
     print(f"{len(ROWS)} matrix rows, {len(b)} budget blocks; NAB on hand in 45-150 um {stock['NAB']:.0f} g (model)")
 
 
-def summary(thr_rows, b, site_rows, totals, times, grad):
+def summary(thr_rows, b, site_rows, totals, times, grad, dec):
     L = ["# Plan summary (written by plan.py; do not edit by hand)", ""]
     L += ["## 1. Model thresholds at 25 C (delivered W; base = liquid-pool absorptance; band = 0.44-0.76 x base)",
           "", "| Machine | Alloy | v (mm/s) | feed (g/min) | layer (mm) | plate fusion | plate band | wall fusion | "
@@ -814,6 +849,14 @@ def summary(thr_rows, b, site_rows, totals, times, grad):
         rho_e = 1.7241e-8 * 100.0 / pct
         d60, d960 = (503.3 * np.sqrt(rho_e / f) * 1e3 for f in (60e3, 960e3))
         L.append(f"| {name} | {pct:g} | {d60:.2f} | {3 * d60:.1f} | {d960:.2f} | {3 * d960:.1f} |")
+    L += ["", "## 10. Decision thresholds: the effective absorptance CuDED-1 needs, and what the X2 and MX would show "
+          f"(model; process power = {MARGIN} x fusion; 900 W or 1,350 W at the work for a 1 or 1.5 kW laser, estimate)", "",
+          "| Alloy | v (mm/s) | Case | Laser | CuDED-1 fusion at base A (W) | eta needed | published band | where | "
+          "X2 threshold at or below (W) | MX threshold at or below (W) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in dec:
+        L.append(f"| {r['alloy']} | {r['v_mm_s']:g} | {r['case']} | {r['laser']} | {r['cuded1_fusion_base_W']} | "
+                 f"{r['eta_needed']:.2f} | {r['published_band_eta']} | {r['eta_vs_band']} | "
+                 f"{r['x2_threshold_at_or_below_W']} | {r['mx_threshold_at_or_below_W']} |")
     with open(os.path.join(OUT, "plan_summary.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 

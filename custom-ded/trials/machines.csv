@@ -11,7 +11,7 @@ X2,catchment_staff_rule,0.5,fraction,source,ONR YIP Facilities attachment @b5533
 X2,chamber_o2,100,ppm,proxy,"Purdue's FormAlloy page: inert chamber below 100 ppm O2 and H2O; PR 245 survey (FormAlloy < 100 ppm, as cited in ../sim/stream-gas/README.md); confirm for Mines"
 X2,melt_pool_control,closed loop,,source,https://adapt.mines.edu/capabilities/ (factory in-situ melt pool monitoring with closed-loop feedback control)
 X2,substrate_heater,unknown,,ask,not found; question M4 in outreach/mines-request.md
-X2,head_tilt,unknown,,ask,"not found (the X-series offers up to 5 axes, https://3dprint.com/211627/formalloy-x-series-lmd-3d-printer/); question M5. Fallback: the lab's 3 and 6 degree wedge plates"
+X2,head_tilt,unknown,,ask,"not found (the X-series offers up to 5 axes, https://3dprint.com/211627/formalloy-x-series-lmd-3d-printer/); question M5. Fallback: 3 and 6 degree wedge plates machined at BYU for the trial"
 X2,copper_history,CuNi pre-placed tracks,,source,ONR YIP Facilities attachment @b553306 (Fig. 3c: copper-nickel powder spread in a groove and melted into a track at Mines)
 X2,session_reference,four 25 mm cubes in about 3 machine h and 2 labor h,,source,ONR YIP Facilities attachment @b553306
 X2,feed_rate_walls,5,g/min,estimate,"backed out of the session reference: four 25 mm cubes (62.5 cm3) in 3 machine h at about half catchment is about 5 g/min fed"
@@ -34,5 +34,5 @@ MX,build_rate,1.5,cm3/h,source,datasheet above (1.5 +- 0.2 cm3/h)
 MX,melt_pool_control,melt-pool height control (DMT),,source,ONR YIP Facilities attachment @b553306; DMT is optional on the datasheet
 MX,atmosphere,shielding gas during deposition; chamber purge level unknown,,ask,"datasheet above; Chalmers' unit purges to 50 ppm O2 (link above); PR 245 survey: InssTek <= 50 ppm; question U4"
 MX,substrate_heater,unknown,,ask,not found; question U5
-MX,head_tilt,none (3-axis),,source,datasheet above (A and C axes N/A). Use the lab's wedge plates
+MX,head_tilt,none (3-axis),,source,datasheet above (A and C axes N/A). Use 3 and 6 degree wedge plates machined at BYU
 MX,copper_history,Al-bronze C95300 at 98.9 % on InssTek DMT machines (machine not named),,source,"InssTek materials database, https://www.phillipscorp.com/wp-content/uploads/2026/04/InssTek-Materials-Database.pdf (47.8-115 um powder; 7.448 against 7.530 g/cm3)"

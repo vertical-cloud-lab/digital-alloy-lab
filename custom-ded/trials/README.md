@@ -118,7 +118,7 @@ From [`machines.csv`](machines.csv), which gives every value's source, or marks 
 | Envelope | 250 × 250 × 300 mm | cobot reach | 150 × 150 × 150 mm, 3-axis |
 | Control | closed-loop melt-pool monitoring | CMT synergic lines | melt-pool height control (DMT) |
 | Atmosphere | inert chamber, below 100 ppm O₂ (proxy, M6) | local torch gas | shielding gas; chamber purge level unknown (U4) |
-| Heater, tilt | unknown (M4, M5); the lab's 3° and 6° wedge plates as a fallback | interpass control by waiting (M8) | unknown heater (U5); no tilt axes, so wedge plates |
+| Heater, tilt | unknown (M4, M5); 3° and 6° wedge plates machined at BYU as a fallback | interpass control by waiting (M8) | unknown heater (U5); no tilt axes, so wedge plates |
 | Copper history | Cu-Ni powder pre-placed in a groove and melted into a track (ONR YIP Facilities, Fig. 3c) | none found | Al-bronze C95300 at 98.9 % density on InssTek DMT machines ([InssTek materials database](https://www.phillipscorp.com/wp-content/uploads/2026/04/InssTek-Materials-Database.pdf)) |
 
 "ONR YIP Facilities" is the ONR YIP proposal's Facilities attachment on branch `onr-yip-figs-oct27-integrate` at

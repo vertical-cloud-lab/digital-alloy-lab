@@ -1,0 +1,25 @@
+alloy,v_mm_s,case,laser,cuded1_fusion_base_W,eta_needed,published_band_eta,eta_vs_band,x2_threshold_at_or_below_W,mx_threshold_at_or_below_W
+NAB,5,"plate, 25 C",1 kW,1496,0.389,0.237-0.409,88 % up the band,832,342
+NAB,5,"plate, 25 C",1.5 kW,1496,0.259,0.237-0.409,13 % up the band,1248,514
+NAB,5,"plate, 400 C",1 kW,1087,0.283,0.237-0.409,27 % up the band,831,342
+NAB,5,"plate, 400 C",1.5 kW,1087,0.188,0.237-0.409,below the band,1246,514
+NAB,5,"wall, 25 C",1 kW,515,0.134,0.237-0.409,below the band,802,240
+NAB,5,"wall, 25 C",1.5 kW,515,0.089,0.237-0.409,below the band,1202,360
+NAB,10,"plate, 25 C",1 kW,1611,0.419,0.237-0.409,above the band,833,328
+NAB,10,"plate, 25 C",1.5 kW,1611,0.279,0.237-0.409,25 % up the band,1249,492
+NAB,10,"plate, 400 C",1 kW,1168,0.304,0.237-0.409,39 % up the band,831,328
+NAB,10,"plate, 400 C",1.5 kW,1168,0.203,0.237-0.409,below the band,1246,492
+NAB,10,"wall, 25 C",1 kW,677,0.176,0.237-0.409,below the band,791,219
+NAB,10,"wall, 25 C",1.5 kW,677,0.117,0.237-0.409,below the band,1186,328
+CuNi90,5,"plate, 25 C",1 kW,1342,0.388,0.263-0.455,65 % up the band,832,340
+CuNi90,5,"plate, 25 C",1.5 kW,1342,0.258,0.263-0.455,below the band,1248,510
+CuNi90,5,"plate, 400 C",1 kW,995,0.287,0.263-0.455,13 % up the band,831,340
+CuNi90,5,"plate, 400 C",1.5 kW,995,0.192,0.263-0.455,below the band,1247,509
+CuNi90,5,"wall, 25 C",1 kW,482,0.139,0.263-0.455,below the band,800,236
+CuNi90,5,"wall, 25 C",1.5 kW,482,0.093,0.263-0.455,below the band,1199,353
+CuNi90,10,"plate, 25 C",1 kW,1460,0.422,0.263-0.455,83 % up the band,833,324
+CuNi90,10,"plate, 25 C",1.5 kW,1460,0.281,0.263-0.455,9 % up the band,1250,486
+CuNi90,10,"plate, 400 C",1 kW,1082,0.313,0.263-0.455,26 % up the band,831,323
+CuNi90,10,"plate, 400 C",1.5 kW,1082,0.208,0.263-0.455,below the band,1247,485
+CuNi90,10,"wall, 25 C",1 kW,642,0.186,0.263-0.455,below the band,788,214
+CuNi90,10,"wall, 25 C",1.5 kW,642,0.124,0.263-0.455,below the band,1182,321
