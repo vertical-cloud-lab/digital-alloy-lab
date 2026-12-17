@@ -11,8 +11,9 @@ INPUTS = ("SAFETY_OK", "WATER_OK", "LID_CLOSED", "LASER_PS_ACTIVE", "LASER_EMISS
           "ROOM_O2_OK", "K1_ON", "SIGN_LIT", "LOOP_FLOW_OK", "BOX_P_OK")   # #426: BLOWER and the last two: the
           # recirculating loop (io-list.csv G-10 to G-12); with no loop fitted they read False and nothing reads them
 TEMPS = ("window", "beam_tube", "box_air", "stage")
-ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C")   # h2o_fp_C: the loop's dew-point transmitter (#426); NaN
-                                                           # without it
+ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C",   # h2o_fp_C: the loop's dew-point transmitter (#426); NaN
+          "module_ohm")                                    # without it. module_ohm: the build module's ID resistor
+                                                           # (issue 544, modules.py); NaN where it isn't wired
 
 
 class ScanCard(ABC):

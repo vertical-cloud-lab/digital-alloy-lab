@@ -32,6 +32,7 @@ from . import backref
 from .field import check_layer as field_check_layer, check_program as field_check_program
 from .hw.interfaces import Machine
 from .logger import BuildLog
+from .modules import MODULES, module_for_ohm, powder_plan
 from .scanprog import ScanProgram
 from .states import S, StateMachine
 
@@ -129,6 +130,7 @@ class Supervisor:
         self._recipe_checked = None
         self._field_checked = None
         self._br_checked = None
+        self._module_checked = None
         self._oneshots = []                                     # [(t, fn)]: after()
         self.log.control_attrs["envelopes"] = "[]"
         self.log.control_attrs["mode"] = "0"
@@ -464,6 +466,9 @@ class Supervisor:
         self.set_out("ARGON", True)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
+        mod = self.module()
+        if mod is not None and mod.deadleg_strokes:     # issue 544: the tall Ø40's tube, while the plate is bare
+            self.flush_deadleg(mod)
 
         def purged():
             pct = self.snap["o2_pct"]
@@ -524,16 +529,71 @@ class Supervisor:
         self.times["ready_from_start_s"] = self.clock.now() - t0
         t2 = self.clock.now()
         self.sm.go(S.HOME, "home both stages hot, then to the build start")
-        self.m.piston.home(wait=False)
-        self.m.recoater.home(wait=False)
-        if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
-            raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
+        self.home_stages()
         self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
         self.move(self.m.piston, mo.piston_build_start_mm, mo.piston_step_speed)
         self.times["home_s"] = self.clock.now() - t2
         self.arm()
         self.sm.go(S.READY, "armed")
         self.times["startup_s"] = self.clock.now() - t0
+
+    def home_stages(self) -> None:
+        """Both stages to their home switches. The BYU screw drive (issue 544) homes up, to a switch at the top of its
+        150 mm: at its bottom a shallow module's plate would be 130 mm under its well and the tall Ø40's in its gland
+        cap. Homing up lifts the plate 5 mm over the powder plane, so the recoater homes first and is clear of it."""
+        if self.cfg.motion.drive == "byu-screw":
+            self.m.recoater.home(wait=False)
+            if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
+                raise Fault(Code.STAGE_FAULT, "recoater homing overran 60 s", self.clock.now())
+            self.m.piston.home(wait=False)
+        else:
+            self.m.piston.home(wait=False)
+            self.m.recoater.home(wait=False)
+        if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
+            raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
+
+    def module(self):
+        """The build module the recipe's bed needs (modules.MODULES), or None (S2: no bed)."""
+        return MODULES.get(self.cfg.scan_field.bed or "")
+
+    def check_module(self) -> None:
+        """Issue 544: the module in the machine is the recipe's, by its plug's ID resistor, before anything moves or
+        heats. A node without the ID wired reads NaN: trusted on the X-VSR20A (20 mm, every module's whole stroke),
+        refused on the BYU screw drive, whose piston window depends on knowing the module."""
+        want = self.module()
+        if want is None:
+            return
+        s = self.poll()
+        ohm = s.get("module_ohm", float("nan"))
+        t = self.clock.now()
+        if ohm is None or math.isnan(ohm):
+            if self.cfg.motion.drive == "byu-screw":
+                raise Fault(Code.MODULE_MISMATCH, f"no module ID reading (MCC 128 channel 6): on the BYU drive the "
+                                                  f"{want.name} must identify itself", t)
+            self.log.event("warning", "MODULE_ID", f"module ID not wired: trusting the recipe's bed ({want.bed})")
+            return
+        got = module_for_ohm(ohm)
+        if got is None:
+            raise Fault(Code.MODULE_MISMATCH, "no module plugged in: the ID reads open" if math.isinf(ohm) else
+                        f"module ID {ohm:.0f} ohm is no known module", t)
+        if got.bed != want.bed:
+            raise Fault(Code.MODULE_MISMATCH, f"the {got.name} is in the machine; the recipe is for the {want.name}", t)
+        self.log.event("info", "MODULE", f"{got.name} (ID {ohm:.0f} ohm)")
+
+    def flush_deadleg(self, mod) -> None:
+        """Issue 544 (modules.py): in the purge, with the plate bare, stroke it through its whole travel so the air
+        left in the tall module's tube under it after a swap goes out through the rope wiper into the box being
+        purged. The stages home first (cold; HOME homes them again hot), and the recoater parks clear of the plate."""
+        mo = self.cfg.motion
+        t0 = self.clock.now()
+        self.log.event("info", "DEADLEG", f"{mod.deadleg_strokes} flush strokes of the {mod.name}'s plate, "
+                                          f"{mo.piston_min_mm:.1f}-{mo.piston_build_start_mm - 1.0:.1f} mm")
+        self.home_stages()
+        self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
+        for _ in range(mod.deadleg_strokes):
+            self.move(self.m.piston, mo.piston_min_mm, mo.deadleg_speed)
+            self.move(self.m.piston, mo.piston_build_start_mm - 1.0, mo.deadleg_speed)
+        self.times["deadleg_s"] = self.clock.now() - t0
 
     def arm(self) -> None:
         """Operator closes the chain (SAFETY RESET) and starts the laser's supply (LASER START); then EMON."""
@@ -757,7 +817,7 @@ class Supervisor:
             self.move(self.m.piston, z, mo.piston_step_speed)
             self.clock.sleep(mo.settle_s)
             row["vibrator_s"] = self.spread()
-            row["t_recoat_end"] = self.clock.now()
+            row["t_recoat_end"] = t_still = self.clock.now()
             row["recoat_s"] = row["t_recoat_end"] - t_rc
             self._photo("powder", k)
             layer, extras = self.release(k, layer)
@@ -766,6 +826,7 @@ class Supervisor:
                 self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
                 self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
                 row["vibrator_s"] += self.spread("second spread (closed loop)")
+                t_still = self.clock.now()
             if extras["dwell_s"] > 0:
                 self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
                 self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
@@ -785,6 +846,10 @@ class Supervisor:
                 self.set_out("ARGON", True)
                 self.set_out("ARGON_LOW", False)
                 self.wait_until(lambda: False, self.cfg.layer_settle_s, poll=0.1)
+            settle = self.cfg.scan_settle_s - (self.clock.now() - t_still)
+            if settle > 0:                                # issue 544: the frame's ring from the recoater's stop
+                self.wait_until(lambda: False, settle, poll=0.05)
+            row["settle_s"] = max(settle, 0.0)
             self.sm.go(S.SCAN)
             planned = self.m.scan.load_layer(layer, self.cfg.laser)
             row["planned_scan_s"] = planned["t_list"]
@@ -960,6 +1025,21 @@ class Supervisor:
                 raise Fault(Code.BR_RULE, f"{len(bad)} back-reflection rule(s) broken by the recipe: "
                             + "; ".join(bad[:4]), self.clock.now())
             self._br_checked = bkey
+        mod = self.module()
+        mkey = (mod, self.cfg.motion.piston_build_start_mm, self.cfg.motion.piston_min_mm, tuple(layers))
+        if mod is not None and layers and self._module_checked != mkey:
+            mo, n = self.cfg.motion, max(layers) + 1
+            room = min(mod.build_mm, mo.piston_build_start_mm - mo.piston_min_mm)
+            if n * self.prog.layer_mm > room + 1e-9:
+                raise Fault(Code.MODULE_MISMATCH, f"the recipe is {n * self.prog.layer_mm:.2f} mm tall ({n} layers); "
+                            f"the {mod.name} builds at most {room:.1f} mm", self.clock.now())
+            pp = powder_plan(mod, len(layers), self.prog.layer_mm)
+            self.log.event("recipe", "POWDER", f"{pp['dosed_g']:.0f} g dosed over {len(layers)} layers "
+                           f"({pp['lots']:.2f} of a 0.5 kg lot); the hopper holds {mod.hopper_g:.0f} g" +
+                           ("" if pp["hopper_dry_after_layer"] is None else
+                            f": it runs dry after layer {pp['hopper_dry_after_layer']}, so plan "
+                            f"{pp['refills']} refill pause(s) in a grip, not the gauge"))
+            self._module_checked = mkey
         if self.envelope is None:
             return
         key = (self.envelope.digest(), tuple(layers))
@@ -979,6 +1059,7 @@ class Supervisor:
         t0 = self.clock.now()
         try:
             self.connect()
+            self.check_module()                            # issue 544: the module in the machine is the recipe's
             self.check_recipe(layers)                      # before the purge, the heaters and arming
             if startup:
                 self.startup()

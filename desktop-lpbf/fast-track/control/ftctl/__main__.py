@@ -191,7 +191,7 @@ def main(argv=None):
     s.add_argument("--layers", type=int, default=20)
     s.add_argument("--state", default="FT-1", choices=("S2", "FT-0", "FT-1", "FT-1V"),
                    help="sets the scan field (and FT-1V's stage); the recipe must lie inside it")
-    s.add_argument("--bed", default=None, choices=("t3", "d40", "d25"), help="FT-1's bed (default d40)")
+    s.add_argument("--bed", default=None, choices=("t3", "d40", "d25", "v40"), help="FT-1's bed (default d40; v40: the tall Ø40, issue 544)")
     s.add_argument("--height", type=float, default=0.0, help="build height in mm (overrides --layers)")
     s.add_argument("--program", default=None, help="NPZ path, or 'synthetic'; default: the process worker's file")
     s.add_argument("--out", default="/tmp/ft-control/sim")
