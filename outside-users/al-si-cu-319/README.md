@@ -133,9 +133,86 @@ below 400 °C), that is two or three runs a day, so **6–9 lab days** for 17 ru
 results. Getting 3 kg needs either about 10 kg of bar (high) to 30 kg (mid), or a wider cut, or a first batch to
 measure the real yield before the rest is ordered.
 
+#### What shifts the distribution finer, and what the lab can change
+
+| Lever | What it does (literature, unless marked) | On the lab's machine |
+|---|---|---|
+| **Frequency** | The median droplet scales as f^(-2/3) (Lang 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)). For this alloy: about 94 µm at 20 kHz, **59 µm at 40 kHz** and 45 µm at 60 kHz (calculation). AMAZEMET's price list gives d50 80–100 µm at 20 kHz, finer at 40 kHz and finer again at 60 kHz, which is induction-only. On an induction rePOWDER, AlSi9Mg–SiC came out at about 170 µm at 40 kHz and 120 µm at 60 kHz (Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17)) | **Fixed at 40 kHz.** The lab has a single-frequency 40 kHz generator and transducer. 60 kHz would mean buying a new transducer, generator and plates: not by February |
+| **Melt flow rate** (nozzle bore, pour pressure) | Less melt per second keeps the film on the plate thin, so it breaks into smaller drops. Too much flow floods the plate and drips. In molten SAC305 at 20 kHz, more feed raised the median from 118 to 143 µm (Wisutmethangoon 2011, [doi:10.1016/j.powtec.2011.02.016](https://doi.org/10.1016/j.powtec.2011.02.016)) | **The main lever.** Graphite nozzles: 0.5 mm standard, 0.7 mm for Al-Si-Mg, which clogs less. The graining pressure was 0.17–0.23 bar, with turbo at 1.5 bar. The Oct 2 Al run poured too fast, so "most of it did not get atomized" (training notes). Use the smallest bore that pours without clogging and the lowest pressure that keeps the stream on the plate |
+| **Amplitude** | Too little and the melt freezes on the plate (Oct 8). More than enough makes the drops *coarser* and the spread wider: raising SAC305 from 60 to 90 % took the median from 100 to 116 µm (Wisutmethangoon 2011) | Slider 50–100 %, plus a choice of booster (1:1, 1.5:1 reducing, 1:1.5 amplifying). Use the lowest amplitude that keeps the whole stream atomizing: about 90 % on a Mo plate with the reducing booster |
+| **Superheat** | Hotter melt is a little less viscous and less likely to freeze on the plate or in the nozzle. SAC305 270 → 350 °C: median 143 → 130 µm (Wisutmethangoon 2011). More superheat also means more oxide | The setpoint is 800–840 °C on the wall thermocouple, against a liquidus of about 600–607 °C for 319.0 ([MakeItFrom](https://www.makeitfrom.com/material-properties/319.0-F-Cast-Aluminum), [Total Materia](https://www.totalmateria.com/en-us/material/3250896)). A small lever: mainly against clogging, since 319 freezes over 60–100 K |
+| **Where the stream lands** | The plate's amplitude varies along its length, and a stream that misses the plate or lands on a frozen lump doesn't atomize (lab runs Oct 6, 8 and 21) | A gauge now sets the plate height the same way every run (issue 159). Check where the stream lands before heating (SOP) |
+| **Re-melting the oversize** | Feeds >63 µm powder back into later runs (below) | Possible with cups turned from the same bar |
+| **Sieving** | Sets the cut, not the yield | The lab has 45, 63, 106, 150 and 250 µm sieves, and nothing finer. The lab's powders put about 0.01 % of their mass under 15 µm, so a 63 µm pass is in effect 15–63 µm. A 15 or 20 µm sieve, or air classification, is needed only if the group wants the fines removed and certified. The 63 µm sieve was used for bronze; Al needs its own (SOP) |
+
+**What the lab can actually change** is flow (nozzle and pressure), amplitude, superheat and where the stream lands,
+all at 40 kHz. None of these moves the Lang median below about 59 µm for this alloy. They can move the lab's Al
+powder from its current volume D50 of about 100 µm toward that median, which is the difference between the low and
+mid estimates. Getting most of the powder below 63 µm, as some published runs do, would take a 60 kHz conversion.
+
+#### Re-melting the oversize: the Oct 2 cup method
+
+**How it was done.** On Oct 2 the lab charged a cup turned from 3/4-inch 6063 bar:
+- **The cup:** 2.75 in long and bored 1/2 in to 2.25 in deep (training SOP; `atomizer-charge/composition_spread.py`).
+- **The fill:** 4047 powder tapped in on the lab's powder doser, about 8.8 g, 18.6 % of the cup's mass.
+- **The plug:** press-fit, turned from the offcut, with a #60 vent drilled through. The vent lets air trapped under the
+  plug leave during pump-down rather than through the powder.
+- **Loading:** cups stand plug-up, so the powder drops into metal that is already liquid.
+
+**What happened.** The run melted and poured, but "most of it did not get atomized": the pour pressure was too high
+and the plate too far away. Whether all the powder melted into the charge was never measured.
+
+**For this alloy.** Turn the cups from the group's own 3/4-inch bar, so the composition doesn't change, and pack
+them with the >63 µm powder from earlier runs:
+
+| Cup | Wall | Powder per cup | Powder share | In-range output | Runs |
+|---|---|---|---|---|---|
+| As made | 0.120 in | 8.8 g | 18.6 % | ×1.14 | ×1.23 |
+| Thin | 0.060 in | 15.9 g | 37 % | ×1.36 | ×1.59 |
+
+A 300 g charge of thin cups carries about 110 g of oversize powder. The output and run factors are calculations,
+assuming 60 % of the re-melted powder reaches the pour.
+
+**What it adds and costs:**
+- **Output.** Up to about a third more in-range powder from the same bar.
+- **Runs.** More runs, and every cup is a lathe part with a press-fit plug.
+- **Oxide.** Every particle carries its alumina skin into the melt. Re-melted Al chips recover only 60–83 % of their
+  metal without flux (Edison review in `atomizer-charge/`), and powder is worse. Keep the oversize to one re-melt
+  pass, and measure oxygen by inert gas fusion before and after.
+
 ### 4. Timing: is the atomizer expected to run by mid-February?
 
-*In progress: this section is filled in later in the same PR.*
+**Probably, if the collection cup is ordered or repaired in the first week of January. There is little slack.**
+
+**Where it stands** (issues [269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) and
+[450](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/450), PRs
+[302](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/302) and
+[331](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331)):
+- **The damage.** On Nov 13 a bronze run made shot instead of powder. It burned the stock collection cup's valve seat
+  and cracked its glass. No run is recorded since.
+- **The open decision.** As of Dec 15, how to replace the cup is still open, and nothing is recorded as ordered or
+  made. The O₂ read 352 ppm during that pour, so the chamber also needs a leak or sensor check.
+
+**What is left, and how long each takes:**
+
+| Step | Time | Notes |
+|---|---|---|
+| Pick the cup route and get the cup: | | |
+| (a) repair the stock cup | days, once 5 measurements are taken | Spare glass and seals came in the spares kit (`atomizer-collection-cup/repair.md`). It is the design that failed, so it needs the cone shields, the splash plate the right way round and the stop rule |
+| (b) AMAZEMET's replacement container | about 4 weeks from order, plus shipping and customs | Per its Dec 3 quote in issue 269. Ordered in the first week of January, it arrives around early-to-mid February |
+| (c) the lab-built B′ cup | days to weeks | 4 lathe parts (one from 4 in bar), 2 TIG welds, then hydro and leak tests (`atomizer-collection-cup/procedure.md`) |
+| O₂ leak or sensor check, cone shields fitted | about a day | Rate-of-rise on the machine; check the O₂ sensor's flow |
+| Change from bronze back to Al | about 1 h | The full clean, an Al crucible, a Mo plate (38 in stock), a 0.5 or 0.7 mm graphite nozzle (59 in stock), and Al-only sieves |
+| **An Al restart run with the lab's own 4047, weighed and sieved** | 1 day | Four 8-inch 4047 rods are in stock. This measures the lab's real 15–63 µm yield for Al before the group's bar arrives. No Al has been run since Oct 22 |
+
+**The risks:**
+- The holiday break falls in the middle of this window.
+- If the AMAZEMET container is the route, there is no slack: four weeks from an early-January order lands right at
+  mid-February.
+- The first Al run after three months is a tuning run.
+
+**Recommendation.** Repair the stock cup, or build B′, in January. Then run the 4047 restart in late January with
+every cut weighed, and send the group the measured yield before their bar arrives.
 
 ## Files
 
