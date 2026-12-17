@@ -81,6 +81,8 @@ def ghost_floor(h, n=400_000, seed=11):
             out[name] = float(rays.w.sum())            # made above the focus lens, going up: straight to the splitter
         elif name in ("foc_bot", "win_top", "win_bot"):
             t = H.Tally()
+            if name == "win_bot":                      # made at the window's lower face: one more pass through it
+                rays = H.Rays(rays.p, rays.d, rays.w * (1.0 - h.win_abs))
             H.up_train(rays, h, t, start_after=name)
             out[name] = float(t.get("mon_tap", 0.0))
     return out
@@ -102,6 +104,27 @@ def sector(az):
 def volts(tap_w, chain=CHAIN):
     c = chain
     return tap_w * c["R_split"] * c["T_longpass"] * c["T_nd"] * c["f_geom"] * c["resp"] * c["gain"]
+
+
+def trip_text(out, normal_all, normal_raster, hazard):
+    """The trip choice in words; says so plainly when no level separates normal work from the hazards."""
+    ka, kr = out["trip_fraction_with_level_head"], out["trip_fraction_rasters_only"]
+    m = out["margin_each_side"]
+    if ka is None and kr is None:
+        return (f"**No trip level separates normal work from every hazard:** the smallest hazard reads {hazard:.0f} W, "
+                f"rasters and the start pad up to {normal_raster:.0f} W. The tables use 15 %.")
+    s = ""
+    if ka is not None:
+        s += (f"**Trip at {ka * 100:.0f} % of the laser's output** (the geometric middle of the gap: normal work, "
+              f"level head included, reads at most {normal_all:.0f} W, the smallest hazard {hazard:.0f} W, "
+              f"{m['with_level_head']:.2f}x margin each side). ")
+    else:
+        s += (f"**A level head can't be told from a hazard** (it reads up to {normal_all:.0f} W, the smallest hazard "
+              f"{hazard:.0f} W). ")
+    if kr is not None:
+        s += (f"With rasters and the start pad alone (no level-head work) the middle is {kr * 100:.0f} %, "
+              f"{m['rasters_only']:.2f}x margin each side.")
+    return s
 
 
 def main():
@@ -147,11 +170,30 @@ def main():
                           nuisance_level=sum(r["tap"] >= kk * P for r in level),
                           nuisance_pad=sum(r["tap"] >= kk * P for r in pad)))
     out["trip_sweep"] = sweep
-    ok = [x for x in sweep if x["missed"] == 0 and x["nuisance_push10"] == 0 and x["nuisance_pad"] == 0]
-    k = max(x["k"] for x in ok) if ok else 0.05       # the highest level that still catches every hazard
-    ok_level = [x for x in ok if x["nuisance_level"] == 0]
-    out["trip_fraction"] = k
-    out["trip_fraction_allowing_level_head"] = min(x["k"] for x in ok_level) if ok_level else None
+    # The trip goes at the geometric middle of the gap between the largest reading in normal work and the smallest
+    # reading in a hazard, so both sides keep the same factor of margin. Two choices: with level-head deposition
+    # counted as normal work, and for rasters (pushing at 6-15°) and the start pad alone.
+    normal_all = max(r["tap"] for r in push + pad + level)
+    normal_raster = max(r["tap"] for r in push + pad)
+    hazard = min(r["tap"] for r in hot) if hot else float("inf")
+
+    def middle(normal):
+        if not hot or hazard <= normal:
+            return None, None
+        return math.sqrt(normal * hazard) / P, math.sqrt(hazard / normal)
+
+    k_all, m_all = middle(normal_all)
+    k_raster, m_raster = middle(normal_raster)
+    k = k_all if k_all is not None else k_raster
+    out["normal_tap_max_W"] = dict(with_level_head=round(normal_all, 1), rasters_and_pad=round(normal_raster, 1))
+    out["hazard_tap_min_W"] = round(hazard, 1) if hot else None
+    out["trip_fraction"] = None if k is None else round(k, 3)
+    out["trip_fraction_with_level_head"] = None if k_all is None else round(k_all, 3)
+    out["trip_fraction_rasters_only"] = None if k_raster is None else round(k_raster, 3)
+    out["margin_each_side"] = dict(with_level_head=None if m_all is None else round(m_all, 2),
+                                   rasters_only=None if m_raster is None else round(m_raster, 2))
+    if k is None:                                      # no level separates them: tabulate at the sweep's middle
+        k = 0.15
     missed = [r for r in hot if r["tap"] < k * P]
     nuis = [r for r in push10 if r["tap"] >= k * P]
     out["deposition_push_tap_max_W"] = dict(tilt10=round(max_push10, 2), tilt6_10_15=round(max_push, 2))
@@ -211,10 +253,7 @@ def main():
          "|---:|---:|---:|---:|---:|"] + [
          f"| {x['k'] * 100:.0f} | {x['missed']} of {len(hot)} | {x['nuisance_push10']} of {len(push10)} | "
          f"{x['nuisance_level']} of {len(level)} | {x['nuisance_pad']} of {len(pad)} |" for x in sweep] + [
-         "", f"**Highest trip level that catches every hazard with no nuisance trip in rasters or on the pad: "
-         f"{k * 100:.0f} %.** Lowest that also lets a level head deposit: "
-         + (f"{out['trip_fraction_allowing_level_head'] * 100:.0f} %." if out["trip_fraction_allowing_level_head"]
-            else "none in the sweep.") + "\n",
+         "", trip_text(out, normal_all, normal_raster, hazard) + "\n",
          "| Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |",
          "|---:|---|---:|---:|---:|---:|---:|"]
     for t in tab:

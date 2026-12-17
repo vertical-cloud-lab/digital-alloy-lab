@@ -32,3 +32,15 @@
 | 316 stainless polished | 400 °C | 0.370 | 1 ms | 16 ms | 175 ms | 593 | 79 | 420 | 0 | 511 |
 | 316 stainless grit-blasted | cold | 0.650 | 0 ms | 13 ms | 135 ms | 23 | 21 | 22 | 19 | 13 |
 | 316 stainless grit-blasted | 400 °C | 0.650 | 0 ms | 11 ms | 108 ms | 23 | 21 | 22 | 19 | 13 |
+| Cu powder first (monolayer 0.6) on polished plate | cold | 0.117 | never | never | never | 363 | 63 | 229 | 23 | 291 |
+| Cu powder first (monolayer 0.6) on polished plate | 400 °C | 0.117 | never | never | never | 363 | 63 | 229 | 23 | 291 |
+| Cu powder first (2 layers) on polished plate | cold | 0.191 | never | never | never | 132 | 41 | 66 | 31 | 85 |
+| Cu powder first (2 layers) on polished plate | 400 °C | 0.191 | never | never | never | 132 | 41 | 66 | 31 | 85 |
+| NAB powder first (monolayer 0.6) on polished plate | cold | 0.193 | 87 ms | 114 ms | 963 ms | 353 | 60 | 222 | 21 | 284 |
+| NAB powder first (monolayer 0.6) on polished plate | 400 °C | 0.193 | 7 ms | 43 ms | 694 ms | 353 | 60 | 222 | 21 | 284 |
+| NAB powder first (2 layers) on polished plate | cold | 0.292 | 5 ms | 41 ms | 649 ms | 126 | 37 | 62 | 27 | 82 |
+| NAB powder first (2 layers) on polished plate | 400 °C | 0.292 | 2 ms | 30 ms | 469 ms | 126 | 37 | 62 | 27 | 82 |
+| CuNi 90/10 powder first (monolayer 0.6) on polished plate | cold | 0.221 | 18 ms | 51 ms | 798 ms | 349 | 59 | 219 | 20 | 280 |
+| CuNi 90/10 powder first (monolayer 0.6) on polished plate | 400 °C | 0.221 | 4 ms | 38 ms | 589 ms | 349 | 59 | 219 | 20 | 280 |
+| CuNi 90/10 powder first (2 layers) on polished plate | cold | 0.326 | 4 ms | 36 ms | 559 ms | 124 | 36 | 60 | 26 | 81 |
+| CuNi 90/10 powder first (2 layers) on polished plate | 400 °C | 0.326 | 1 ms | 27 ms | 409 ms | 124 | 36 | 60 | 26 | 81 |

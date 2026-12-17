@@ -85,7 +85,9 @@ def surfaces():
         for cover in ("monolayer 0.6", "2 layers"):
             sub = [r for r in pw if (r["alloy"], r["cover"], r["plate"], r["tilt"]) == (al, cover, "polished", 10)]
             if sub:
-                A = sum(r["work_abs"] / r["on_work"] for r in sub) / len(sub)
+                # the share the work keeps of what reaches it: absorbed / (absorbed + reflected off it); the powder
+                # scan doesn't record the incident power itself (the same for every row, the beam at the tip)
+                A = sum(r["work_abs"] / (r["work_abs"] + r["reflected"]) for r in sub) / len(sub)
                 out.append((f"{M.LABEL[al]} powder first ({cover}) on polished plate", al, (al, cover, "polished"),
                             round(A, 3), "powder"))
     return out

@@ -204,11 +204,11 @@ def check_paraxial():
     for dz in (19.0, -19.0, 6.0):
         h = H.Head(lens="ideal", defocus=dz, R_noz=0.0).layout()
         tal, _ = H.run(h, S.Plane(cu), n=400_000, seed=21)
-        core_p, clad_p, _ = paraxial_flat(h, cu.R0)
+        core_p, clad_p, _ = paraxial_flat(h, cu.R0, seed=21)      # the same seed: the same launched rays
         rel_core = tal["core"] / core_p - 1 if core_p > 0 else 0
         rel_clad = tal["cladding"] / clad_p - 1 if clad_p > 0 else 0
-        ok(f"flat mirror {dz:+.0f} mm out of focus vs. paraxial trace",
-           abs(rel_core) < 0.12 and abs(rel_clad) < 0.06,
+        ok(f"flat mirror {dz:+.0f} mm out of focus vs. paraxial trace (same rays)",
+           abs(rel_core) < 1e-6 and abs(rel_clad) < 1e-6,
            f"core {tal['core']:.2f} vs {core_p:.2f} W, cladding {tal['cladding']:.1f} vs {clad_p:.1f} W")
 
 
@@ -246,12 +246,56 @@ def check_sourced():
     for dz in (19.0, -19.0):
         h = H.sourced(lens="ideal", defocus=dz, R_noz=0.0)
         tal, _ = H.run(h, S.Plane(cu["polished"]), n=400_000, seed=21)
-        core_p, clad_p, _ = paraxial_flat(h, cu["polished"].R0)
+        core_p, clad_p, _ = paraxial_flat(h, cu["polished"].R0, seed=21)
         rel_core = tal["core"] / core_p - 1 if core_p > 0 else 0
         rel_clad = tal["cladding"] / clad_p - 1 if clad_p > 0 else 0
-        ok(f"sourced head (ideal lenses), flat mirror {dz:+.0f} mm out of focus vs. paraxial trace",
-           abs(rel_core) < 0.12 and abs(rel_clad) < 0.06,
+        ok(f"sourced head (ideal lenses), flat mirror {dz:+.0f} mm out of focus vs. paraxial trace (same rays)",
+           abs(rel_core) < 1e-6 and abs(rel_clad) < 1e-6,
            f"core {tal['core']:.2f} vs {core_p:.2f} W, cladding {tal['cladding']:.1f} vs {clad_p:.1f} W")
+
+
+# ---------------------------------------------------------------------------- 5c. the layout: collimation, focus
+def _down_through(rays, h, first, last):
+    """Carry downward rays across the faces from `first` to `last` (names in surfaces_top_down), no ghosts."""
+    names = [s["name"] for s in H.surfaces_top_down(h)]
+    i0, i1 = names.index(first), names.index(last)
+    tal = H.Tally()
+    for s in H.surfaces_top_down(h)[i0:i1 + 1]:
+        rays = H.cross(rays, s, True, tal, None, h, s["wall_r"], s["wall_bin"])
+    return rays
+
+
+def check_layout():
+    """The layout's own arithmetic, which the energy and paraxial checks can't see: a point on the fiber axis must
+    leave the collimator collimated (end cap and cover glass included), and a collimated ray near the axis must
+    cross it at z = defocus (window included) before any focus trim."""
+    worst_slope, worst_dz, n_cases = 0.0, 0.0, 0
+    for which in ("A", "B", "C"):
+        for lens in ("ideal", H.REAL_LENS[which]):
+            for dz in (19.0, -19.0):
+                h = H.make(which, lens=lens, defocus=dz)          # focus_trim 0: the paraxial layout
+                last_col, first_foc = ("col", "foc") if lens == "ideal" else ("col_bot", "foc_top")
+                # a 1 mrad fan from the fiber's center, inside the end cap
+                ph = np.linspace(0, 2 * np.pi, 8, endpoint=False)
+                a = 1e-3
+                d_air = np.stack([np.sin(a) * np.cos(ph), np.sin(a) * np.sin(ph), -np.full(8, np.cos(a))], axis=1)
+                d_gl, _ = H.refract(d_air, np.tile([0, 0, 1.0], (8, 1)), 1.0, M.N_FS)
+                fan = H.Rays(np.tile([0.0, 0.0, h.z["fib"]], (8, 1)), d_gl, np.ones(8))
+                out = _down_through(fan, h, "ec_front", last_col)
+                slope = np.hypot(out.d[:, 0], out.d[:, 1]) / np.abs(out.d[:, 2])
+                worst_slope = max(worst_slope, float(slope.max()) / a) if len(out) == 8 else 1.0
+                # a collimated ray 0.01 mm off the axis, from just below the collimator to below the window
+                z0 = (h.z["col"] if lens == "ideal" else h.z["col_b"]) - 0.5
+                ray = H.Rays(np.array([[0.01, 0.0, z0]]), np.array([[0.0, 0.0, -1.0]]), np.ones(1))
+                out = _down_through(ray, h, first_foc, "win_bot")
+                z_cross = out.p[0, 2] - out.p[0, 0] * out.d[0, 2] / out.d[0, 0]
+                worst_dz = max(worst_dz, abs(z_cross - dz))
+                n_cases += 1
+    ok("collimator: a point on the fiber axis leaves collimated", worst_slope < 1e-3,
+       f"{n_cases} cases (heads A, B, C; ideal and real lenses; +-19 mm): worst residual slope "
+       f"{worst_slope:.1e} of the 1 mrad input")
+    ok("focus: a paraxial collimated ray crosses the axis at the set defocus", worst_dz < 0.01,
+       f"{n_cases} cases: worst miss {worst_dz:.4f} mm (before the real lenses' focus trim)")
 
 
 # ---------------------------------------------------------------------------- 6. symmetry
@@ -306,6 +350,7 @@ if __name__ == "__main__":
     check_cats_eyes()
     check_paraxial()
     check_sourced()
+    check_layout()
     check_symmetry()
     check_heightfield()
     print("\nall checks pass" if not FAILS else f"\nFAILED: {FAILS}")

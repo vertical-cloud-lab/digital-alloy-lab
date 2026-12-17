@@ -442,8 +442,8 @@ def _ideal_lens(d, q, f):
 
 def _wall_hit(p_from, q_to, r):
     """Did the straight segment leave a coaxial cylinder of radius r? (r^2 along a line is convex, so the ends
-    decide.)"""
-    return np.hypot(q_to[:, 0], q_to[:, 1]) > r
+    decide: a segment starting outside the tube, where the face below is wider than the tube above it, hits too.)"""
+    return (np.hypot(q_to[:, 0], q_to[:, 1]) > r) | (np.hypot(p_from[:, 0], p_from[:, 1]) > r + 1e-9)
 
 
 def cross(rays: Rays, s, going_down: bool, tally: Tally, ghosts: list | None, h: Head, prev_wall_r: float,
@@ -706,6 +706,7 @@ def run(h: Head, work, n=400_000, seed=1, ghosts=False, record=False):
     t = work.intersect(down.p, down.d)
     miss = ~np.isfinite(t)
     tally.add("chamber", down.w[miss])
+    esc_fwd = down.take(miss) if record else None
     down = down.take(~miss)
     q = down.p + t[~miss][:, None] * down.d
     tally.add("on_work", down.w)
@@ -717,5 +718,5 @@ def run(h: Head, work, n=400_000, seed=1, ghosts=False, record=False):
     rec = [] if record else None
     up_train(leaving, h, tally, record=rec)
     extra = {"ghosts": gh, "record": rec, "leaving": leaving if record else None,
-             "escape": Rays.cat(esc) if record else None}
+             "escape": Rays.cat(esc + [esc_fwd]) if record else None}
     return tally, extra
