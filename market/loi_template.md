@@ -28,7 +28,8 @@ a digital-twin campaign from alloy discovery to qualification].
 or cracks, an alloy that limits the design, too few qualified suppliers.]
 
 **Volume.** If the part meets the requirements below, we expect to need about [N] units a year for [program],
-from about [year]. [letter_volume] This estimate is for planning only and is not a commitment to buy.
+from about [year]. This estimate is for planning only and is not a commitment to buy. [Drafter: agree N with the
+signer, using the market estimate and target-specific figures in `letter_volume`; delete this note.]
 
 **Qualification route.** We would accept the part through [letter_qualification_route]. Before we would install
 or fly it, we would need [the tests and specimen counts that matter to the signer].

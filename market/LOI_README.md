@@ -18,21 +18,24 @@ Intermountain West (AZ, CO, ID, MT, NV, NM, WY), then nationally.
 
 ## Ten to ask first
 
-Regional, likely to sign, and between them covering all six parts. Three cover two parts each, so one
-conversation does double duty.
+The best-scoring regional targets, covering all six parts; three of them cover two parts each. Scores in brackets
+are likelihood x value.
 
 | # | Target | Parts | Why first |
 |---|---|---|---|
-| 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS F-22 depot, and the RAPID reverse-engineering and AM lab) | P5, P4 | installed the anchor bracket in 2018; BYU has had an Educational Partnership Agreement with Hill since 2022 |
-| 2 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
-| 3 | Space Dynamics Laboratory, North Logan | P2, P6 | designed and qualified the anchor tank (2024); also built radios for microwave-sounder CubeSats and can run vibration and thermal-vacuum tests |
-| 4 | Weather Stream (Orbital Micro Systems), Boulder | P6 | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
-| 5 | Agile Space Industries, Durango | P1, P2 | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
-| 6 | Optisys, West Valley City | P6 | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
-| 7 | University of Colorado Boulder, PolarCube team | P6 | designed the anchor horn and co-authored its 2017 NIST measurement |
-| 8 | Williams International, Ogden | P3 | Utah's engine maker; check first whether its combustors use nozzle tips of this kind or rotary injection |
-| 9 | Barnes Aerospace, Ogden | P4 | makes titanium pylon fairing assemblies by superplastic forming, diffusion bonding and machining; printing would be new to it |
-| 10 | 47G UAMMI Institute, Salt Lake City and near Hill | P5 | Utah's aerospace-defense association (merged with UAMMI in May 2024); an easy letter that opens doors to members |
+| 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU has had an Educational Partnership Agreement with Hill since 2022 |
+| 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also built radios for microwave-sounder CubeSats and can run vibration and thermal-vacuum tests |
+| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
+| 4 | Agile Space Industries, Durango | P1 (16), P2 (16) | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
+| 5 | Optisys, West Valley City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
+| 6 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 NIST measurement |
+| 7 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
+| 8 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
+| 9 | Williams International, Ogden | P3 (12) | Utah's engine maker; check first whether its combustors use nozzle tips of this kind or rotary injection |
+| 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies by superplastic forming, diffusion bonding and machining; printing would be new to it |
+
+The 47G UAMMI Institute (Utah's aerospace and defense association, merged with UAMMI in May 2024) scores lower (10)
+because its letter would be general, but it is an easy ask and can introduce the lab to its members.
 
 ## Top targets per part
 
