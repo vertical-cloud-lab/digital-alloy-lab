@@ -460,7 +460,8 @@ class Supervisor:
             raise Fault(Code.DEW_POINT, f"the room's dew point, {td:.1f} C, reached the loop's supply at {sup:.1f} C",
                         t, dict(dew_point_C=round(td, 2), supply_C=sup))
         if margin < co.dew_margin_K:
-            self._warn("DEW_NEAR", f"the room's dew point, {td:.1f} C, is within {margin:.1f} K of the loop's supply")
+            rel = f"within {margin:.1f} K of" if margin >= 0 else f"{-margin:.1f} K above"
+            self._warn("DEW_NEAR", f"the room's dew point, {td:.1f} C, is {rel} the loop's supply ({sup:.1f} C)")
 
     def _stroke(self, ax, kind: str, err_um: float) -> None:
         """One stroke's largest following error against Config.stroke (stroke.py); into the layer's row."""
