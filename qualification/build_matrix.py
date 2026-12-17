@@ -633,7 +633,8 @@ add(P, "P3-P05", "process", "test", "G2", "", "CT inspection technique for produ
     lab="industrial CT lab", deps="P3-P02", source="ASTM-F42")
 add(P, "P3-T01", "part", "build", "G4", "", "Build qualification nozzle tips (rig set, burst units and spares, about 24)",
     "AMS 7003; OEM part production plan", 3, "build", route="qualification articles", rate="R-BUILD", fixed=(5000, 20000),
-    days=(15, 40), where="outside", lab="production LPBF machine", deps="P3-P03", source="AMS7003")
+    days=(15, 40), where="outside", lab="production LPBF machine", deps="P3-P03", source="AMS7003; DELAVAN; CATALOG",
+    notes="The print proxy is the Delavan nozzle tip's exit end (US 2014/0367494); the LEAP tip's geometry is grade D in the catalog.")
 add(P, "P3-T02", "part", "process", "G4", "", "Post-process and join tips to stems (HIP, heat treat, machining, braze or weld)",
     "OEM process specs", 24, "tip", route="qualification articles", cost=(15000, 60000),
     method="estimate: 24 tips at $600-2,500 each for HIP, machining and joining (judgment)", days=(20, 50), where="outside",
@@ -695,7 +696,7 @@ nA, nB, nR = strength_counts(3, 10)
 add(P, "P4-M02", "material", "test", "G3", "", "Room-temperature tensile, XY, Z and 45 deg",
     "ASTM E8/E8M; 14 CFR 25.613(b)(2) (B-basis, redundant structure); MMPDS ch. 9", nB, "specimen", nA, nB, nR, "B-basis",
     rate="R-TEN", days=(20, 45), where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P4-P03",
-    source="14CFR25.613; MMPDS-01; MMPDS-VII; EASA-CM-S-008; BYU-EQUIP",
+    source="14CFR25.613; MMPDS-01; MMPDS-VII; MASAAG-124; CMH-17; AR-03-19; EASA-CM-S-008; BYU-EQUIP",
     notes="30 per orientation supports a distribution-free T90/95 value (29 minimum). A single-load-path part needs A-basis (25.613(b)(1)): 100 per orientation. Reduced: S-basis, 30 in all from 3 lots and 3 builds, which CM-S-008 accepts for Class C and D.")
 add(P, "P4-M03", "material", "test", "G3", "", "Compression, bearing and shear (indirect)", "ASTM E9, E238, B769; MMPDS indirect (derived) properties",
     30, "specimen", 60, 60, 30, "indirect (ratio to tensile)", rate="R-CBS", days=(20, 45), where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}",
@@ -774,7 +775,7 @@ nA, nB, nR = strength_counts(2, 5)
 add(P, "P5-M02", "material", "test", "G3", "", "Room-temperature tensile, XY and Z, against the aluminum part's design values",
     "ASTM E8/E8M; EZ-SB-13-001A (MMPDS Table 9.2.4 sampling; S-basis may serve a non-critical part)", 30, "specimen", nA, nB, nR, "S-basis",
     rate="R-TEN", days=(10, 30), where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="P5-P03",
-    source="EZ-SB-13-001A; MMPDS-01; AF-F22; BYU-EQUIP",
+    source="EZ-SB-13-001A; MMPDS-01; MASAAG-124; AF-F22; BYU-EQUIP",
     notes="S-basis: 30 from 3 lots. A semi-critical or critical part would need A- or B-basis, as the chief engineer decides. Reduced: a point design with 10 witness coupons, if the part-level static test carries the substantiation.")
 add(P, "P5-M03", "material", "test", "G3", "", "Fatigue equivalence to the baseline (5 per combination: 3 stress levels x 2 R ratios)",
     "ASTM E466; EZ-SB-13-001A (54 tests at 9 per combination; at least 5 if 9 is impractical); EZ-SB-19-01 durability", 30, "specimen", 54, 30, 12,
