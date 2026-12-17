@@ -4055,7 +4055,7 @@ steps:
     torque: '3.5 N·m above the nut''s running torque (the nylon insert''s drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv
       MP-M8-HEX)'
     source: parts.csv B2 (M8 x 80)
-    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
+    torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
     washer: M8 fender washer 8.4 x 24 x 2 under the top
     into: M8 nylon-insert lock nut
   prereq:
@@ -4110,7 +4110,7 @@ steps:
     torque: '3.5 N·m above the nut''s running torque (the nylon insert''s drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv
       MP-M8-HEX)'
     source: parts.csv B2 (M8 x 80)
-    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
+    torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
     washer: M8 fender washer 8.4 x 24 x 2 under the top
     into: M8 nylon-insert lock nut
   prereq:
@@ -4670,7 +4670,7 @@ steps:
     torque: '3.5 N·m above the nut''s running torque (the nylon insert''s drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv
       MP-M8-HEX)'
     source: fasteners/torques.csv MP-M8-HEX
-    torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
+    torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
     washer: M8 fender washer 8.4 x 24 x 2
     into: M8 nylon-insert lock nut
   prereq:
@@ -17715,9 +17715,10 @@ steps:
     type: M4 x 35 socket head (ISO 4762), 18-8
     count: 4
     tool: 3 mm hex key and 7 mm wrench
-    torque: '0.5 N·m (estimate: fasteners/torques.csv PL-M4-FAN)'
+    torque: '0.5 N·m above the lock nut''s running torque (estimate: fasteners/torques.csv PL-M4-FAN)'
     source: fasteners/torques.csv PL-M4-FAN
-    torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
+    torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440); TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441) when the drag plus 0.5 N·m
+      is over 1.2 N·m'
     into: M4 nylon-insert lock nut
   prereq:
   - FT-1-066

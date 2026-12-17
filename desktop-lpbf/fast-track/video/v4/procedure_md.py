@@ -99,7 +99,8 @@ def main():
             f = s.get("fasteners") or {}
             fs = f"{f.get('count', '')} x {f.get('type', '')}; {f.get('torque', '')}" if f else ""
             if f.get("torque_tool"):
-                fs += f"; {f['torque_tool'].split(':')[0]}"
+                # the tool ids; a nylon-insert nut's high drag can move the setting into the next tool (TD-2/TD-3)
+                fs += "; " + "/".join(re.findall(r"\bT[DW]-\d\b", f["torque_tool"]))
             sup = "; ".join(re.sub(r"\s*\(.*$", "", x)[:40] for x in s.get("support", [])[:3])
             src = s.get("source", "") or f.get("source", "")
             url = s.get("url", "")
