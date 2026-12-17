@@ -56,7 +56,7 @@ part = Part(
     pins_down=["four-prong hook, WAAM in steel, load tested to 80 t (S1, S2, S3)", "printed weight close to 1,000 kg (S1)"],
     still_guessed=["the form of the prongs (a four-prong grapple is assumed)", "all sizes", "internal structure"],
     min_wall=75.0, min_hole=110.0,
-    section_axis="y", section_at=0.0, view=(1.0, -1.0, 0.4),
+    section_axis="y", section_at=-45.0, view=(1.0, -1.0, 0.4),
     role="Load-bearing hook for the offshore cranes of Huisman; the first WAAM crane hook prototype made with RAMLAB, before the 36 t hook installed on OOS Serooskerke (S1, S2).",
     method="A hub with a pin hole and four prongs, each a round bar swept along a spline that goes out, down and back in, rotated 90 deg between "
            "prongs. No dimension is published; the prong diameter was set so the mass lands near the 1,000 kg of S1.",
@@ -65,4 +65,4 @@ part = Part(
     notes="Mass and SWL are inconsistent across sources (see the catalog row); the model follows S1's 1,000 kg. The later 36 t hook is a separate row.",
 )
 if __name__ == "__main__":
-    finish(part, SHAPE, HERE, tol=0.3, angtol=0.2)
+    finish(part, SHAPE, HERE, tol=0.2, angtol=0.1)

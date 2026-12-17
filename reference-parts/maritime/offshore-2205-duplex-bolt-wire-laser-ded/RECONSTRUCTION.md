@@ -52,11 +52,11 @@ Plain CadQuery: hex head (24 mm across flats, 10 mm high, standard M16), a 16 mm
   - D40 (39.8 mm, 15 mm tall): largest scale 0.209 (up axis x, height 27.71 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.122 (up axis x, height 27.71 mm)
 - Fine features: none flagged
-- Full-size section that fits: a full-size 15 mm slice of the shank and head (24 mm hex, 16 mm shank) fits D40 as a tensile-bar stand-in; the whole bolt does not fit
+- Full-size section that fits: the head and the first 5 mm of shank (24 mm hex) full size fit D40; the whole bolt lying down at 0.46x fits T3
 
 ## Printing it on FT-1
 
-The bolt is 170 mm tall, far above D40's 15 mm. Print the head and 5 mm of the shank full size on D40 (24 mm wide), or the whole bolt lying down at 0.6x on T3 (about 100 x 15 x 15 mm; 15 mm high is above T3's 11 mm, so scale 0.4x).
+The bolt is 170 mm tall, far above D40's 15 mm. Print the head and 5 mm of the shank full size on D40 (24 mm wide), or the whole bolt lying down at 0.46x on T3 (about 78 x 11 x 13 mm).
 
 ## Notes
 

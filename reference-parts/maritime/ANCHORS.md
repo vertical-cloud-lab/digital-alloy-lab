@@ -28,6 +28,8 @@ builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they 
 | Flushing-water pressure-reducing valve body, Seawolf class (CuNi LPBF) | installed 2026 | [grade C](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md) |
 | CuNi tailpieces for a Virginia-class boat (AML3D, wire-arc) | prototypes delivered for trials, Jan 2025 | [model](aml3d-virginia-cuni-tailpiece-prototypes/RECONSTRUCTION.md) |
 | CuNi valve assembly (Hunt Valve with Lincoln Electric) | contract to make it for installation, April 2024 | [model](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md) |
+| CuNi angle valve (PL114) for USS *Pennsylvania* (SSBN 735), LPBF on an EOS M400 at the Navy's AM Center of Excellence | printed (the center's 100th part, August 2024), requested by Puget Sound Naval Shipyard | [model](amcoe-ssbn735-cuni-angle-valve-pl114/RECONSTRUCTION.md) |
+| Metal bilge strainer for attack submarines (alloy not published) | approved by NAVSEA (January 2023 briefing) | [model](navsea-ssn-am-metal-bilge-strainer/RECONSTRUCTION.md) |
 | CuNi ship service ball valves (wire-arc), trim and drain valve tailpiece, Austal CuNi fluid-control parts | produced or on order, 2025-2026 | see the catalog |
 
 **Customers.** The Navy's Maritime Industrial Base (MIB) and Submarine Industrial Base (SIB) program offices and
@@ -45,7 +47,11 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
   on an order of about AU$156,000 (about US$100,000)
   ([Metal AM, Jan 2025](https://www.metal-am.com/aml3d-delivers-am-components-for-testing-on-us-virginia-class-nuclear-submarines/)).
   PPD 802-8436658 (August 2026) gives a repeatable path to "substitute legacy cast and wrought parts with
-  3D-printed metallic materials" (navy.mil, above).
+  3D-printed metallic materials" (navy.mil, above). The Danville center had printed its 100th part (the PL114 CuNi
+  angle valve) by August 2024, toward PEO SSBN's challenge to install 100 printed parts on Navy vessels by the end of
+  2024 ([Seapower, Aug 2024](https://seapowermagazine.org/austal-usa-expands-advanced-technology-operations/)), and
+  by November 2026 it reported more than 1,100 items made and over 30 parts installed on Navy and Coast Guard vessels
+  ([Metal AM, Nov 2026](https://www.metal-am.com/austal-usa-reports-over-1100-additively-manufactured-items-at-us-navy-centre/)).
 - *Volume (estimate):* a submarine's seawater systems are copper-nickel throughout; we assume a few thousand cast or
   forged CuNi and bronze fittings, flanges, strainers and valve bodies per boat. If 1 to 2 % of them move to printed
   parts, that is about 30 to 100 parts per new boat, or roughly 100 to 300 a year at three boats a year, plus a
@@ -116,7 +122,9 @@ operators replacing obsolete or long-lead valves (Vår Energi, Woodside, TotalEn
   part that was brass. A cheaper printable alloy with the same seawater and chilled-water resistance (316L or a
   duplex grade for chilled water; super duplex 2507 or a printable nickel-copper alloy such as a Monel K-500 variant
   for seawater) would cut material cost by about half. Offshore, sour-gas trims need nickel alloys that meet
-  NACE MR0175 as printed and heat treated.
+  NACE MR0175 as printed and heat treated. Titanium is the seawater-proof option: RAMEN's Ti-6Al-4V control valve
+  body (electron beam powder bed fusion, a development part in this catalog) shows the route; titanium powder
+  usually costs more per kilogram than IN625, but the body weighs about half as much.
 - *Qualification.* The Navy route is now proven for one body (shock, vibration, part number, NSN). Qualifying a
   family of bodies (one alloy, one process, a range of wall thicknesses and port sizes) on a twin-campaign data
   package, instead of one part number at a time, is the change that would turn three valves into hundreds.
@@ -125,7 +133,8 @@ operators replacing obsolete or long-lead valves (Vår Energi, Woodside, TotalEn
 body (125 x 74 x 83 mm in our model) is larger than FT-1's beds, so the test piece is an 11 mm slab through the flow
 axis and seat at full size on the T3 plate (the 5 mm walls, the seat partition and both bores), or the whole body at
 about 0.2x on the Ø40 plate; the reconstructions list both. The atomizer can make the nickel and duplex powders for
-an alloy campaign; super duplex and nickel-copper alloys are natural extensions of the steel and nickel work.
+an alloy campaign; super duplex and nickel-copper alloys are natural extensions of the steel and nickel work, and
+the titanium work covers a Ti-6Al-4V body for the most corrosive seawater duty.
 
 **First steps for the next wave.** Ask a Navy valve maker and an offshore operator for their top ten obsolete cast
 valve bodies and the tests a printed replacement must pass; print MV286A slab sections in 316L and IN625 on FT-1;
@@ -139,7 +148,7 @@ plan a twin campaign around one body family.
 
 | Part | Status | Reconstruction |
 |---|---|---|
-| Ten printed ventilation diffusers, USS *Nevada* (SSBN 733) | installed; "the first significant Navy procurement of metal additive parts" | [model](ssbn733-nevada-am-ventilation-diffusers/RECONSTRUCTION.md) |
+| Ten printed ventilation diffusers, USS *Nevada* (SSBN 733) (alloy not published) | installed; "the first significant Navy procurement of metal additive parts" | [model](ssbn733-nevada-am-ventilation-diffusers/RECONSTRUCTION.md) |
 | Vent diffuser cover for USS *Kentucky* (SSBN 737), aluminum LPBF (Marine Depot Maintenance Command) | delivered 2023 | [model](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md) |
 | Valve handwheel, antenna seal band bracket, light bracket and fire-hose spanner wrench, USS *Essex* (LHD 2), aluminum liquid-metal jetting | printed aboard, RIMPAC 2022 | see the catalog |
 | Sound-powered phone cap and low-pressure air test fitting, USS *San Diego* (LPD 22) | printed aboard, 2024 | see the catalog |

@@ -73,7 +73,7 @@ for fx in (0.30, 0.65):
     wb = cq.Workplane("XY").workplane(offset=40).center(fx * cr * 0.9, 0).rect(v("web_t"), cr * 0.2).extrude(span - 100)
     webs = wb if webs is None else webs.union(wb)
 webs = webs.intersect(void)
-SHAPE = s.union(ribs).union(webs)
+SHAPE = s.union(ribs).union(webs).rotate((0, 0, 0), (0, 1, 0), 90)  # span along X for the render
 
 part = Part(
     slug="mx3d-km-yachtbuilders-waam-aluminum-keel", sources=S, dims=d,
@@ -88,7 +88,7 @@ part = Part(
     pins_down=["4 m long, 180 kg, WAAM aluminum, integral ribs and beams replacing a welded assembly, KM Yachtbuilders and MX3D (S1)"],
     still_guessed=["chord, taper, thickness", "rib and beam layout", "alloy", "whether a bulb or a mounting flange is part of the printed piece"],
     min_wall=10.0, min_hole=None,
-    section_axis="z", section_at=2000.0, view=(1.0, -0.6, 0.5),
+    section_axis="y", section_at=0.0, view=(0.3, -1.0, 0.6),
     role="The keel fin of a sailing yacht, which carries the righting moment; a printed hollow, ribbed fin avoids many welded joints (S1).",
     method="A ruled loft of two NACA 0012 sections (root chord 900 mm, tip 500 mm) over 4,000 mm, an inner loft cut as a void leaving a skin, "
            "nine ribs and two spar webs left inside. S1 does not give a section; the skin thickness was fitted to 180 kg. The STL is tessellated coarsely (4 m part).",

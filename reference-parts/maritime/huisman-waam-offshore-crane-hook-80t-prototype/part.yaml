@@ -1,7 +1,7 @@
 slug: huisman-waam-offshore-crane-hook-80t-prototype
 part: Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test)
 catalog_id: huisman-waam-offshore-crane-hook-80t-prototype
-generated_utc: '2026-12-17T23:00:21Z'
+generated_utc: '2026-12-17T23:09:27Z'
 fidelity:
   grade: D
   reason: S1 to S3 give 'four-prong', the 80 t load test and a weight near 1,000 kg, but no dimension and no photo
@@ -89,14 +89,14 @@ still_guessed:
 - internal structure
 model:
   bbox_mm:
-  - 1194.903
-  - 1194.903
-  - 1092.532
+  - 1193.663
+  - 1193.663
+  - 1088.873
   volume_mm3: 97824258.4
   valid_solid: true
   mass_g_in_original_material: 767920.4
   mass_g_in_AlSi10Mg: 261190.8
-  stl_triangles: 65138
+  stl_triangles: 21326
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -104,29 +104,29 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 1194.9
-      - 1194.9
-      height_mm: 1092.53
+      - 1193.66
+      - 1193.66
+      height_mm: 1088.87
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0137
+      scale: 0.0138
       up_axis: z
-      footprint_dia_mm: 1194.94
-      height_mm: 1092.53
+      footprint_dia_mm: 1193.89
+      height_mm: 1088.87
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0137
+      scale: 0.0138
       up_axis: z
-      footprint_dia_mm: 1194.94
-      height_mm: 1092.53
+      footprint_dia_mm: 1193.89
+      height_mm: 1088.87
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0137
+  best_scale: 0.0138
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0137x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0138x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: huisman-waam-offshore-crane-hook-80t-prototype.step
   stl: huisman-waam-offshore-crane-hook-80t-prototype.stl

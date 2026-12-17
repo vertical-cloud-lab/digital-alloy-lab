@@ -48,6 +48,10 @@ stated envelope (or a typical part of its class) and a plausible shape. FT-1's b
 - Naval nuclear propulsion is off-limits: parts in a reactor plant or its propulsion steam plant are not cataloged
   or reconstructed (see *Screened out* below).
 - Weapons: parts are cataloged, but only support and sustainment parts are reconstructed.
+- Two parts on nuclear-powered ships are kept because their sources place them outside the propulsion plant or say
+  nothing that ties them to it: the CVN 80 valve manifold (HII: a pump-room manifold that distributes one fluid to
+  several points on the ship) and the PL114 copper-nickel angle valve for USS *Pennsylvania* (SSBN 735) (Seapower:
+  the system is not named). If either turns out to be in the reactor or propulsion plant, it should be dropped.
 
 ## Context: who approves a printed part at sea
 
@@ -101,6 +105,11 @@ submarines and an FPSO.
 | Large printed propulsion parts made by Lincoln Electric for Bechtel Plant Machinery | naval nuclear propulsion | [Maritime Executive](https://maritime-executive.com/article/u-s-navy-scales-up-additive-manufacturing-for-critical-sub-parts) |
 | Printed pressure-boundary strainer for submarine propulsion plants | naval nuclear propulsion (an NRC briefing; not read) | [NRC ML20344A012](https://www.nrc.gov/docs/ML2034/ML20344A012.pdf) |
 | Parts printed for HMS *Anson* and pump-jet blades reported in China | system or part not identified well enough to rule out propulsion or to reconstruct | — |
+| "Scaled propulsor blade test build" (NAVSEA 05 briefing, January 2023) | a test build, not a part; a submarine propulsor is too close to propulsion to reconstruct | [NAVSEA, SNA 2023 slides](https://www.navsea.navy.mil/Portals/103/Images/Exhibits/SNA%202023/SNA2023_Wed%201500_Additive%20Manufacturing_AUDIO.pdf) |
+| AM deck drain on USS *Laboon* (DDG 58), cease-fire alarm horn on a DDG, fuse cover on LHDs (same slide as the SSN bilge strainer) | the photos look polymer and no source says metal | same slides |
+| 313 printed deck drain coamings (MARMC, 2022) | material not stated; made to work with composite drain inserts | [DVIDS](https://www.dvidshub.net/news/431713) |
+| Overboard discharge scuppers for five destroyers (NSWC Carderock with MARMC) | polymer | [NAVSEA](https://www.navsea.navy.mil/Media/News/Article/3460793/carderock-designs-3d-printed-overboard-discharge-scupper-technology/) |
+| Impeller photographed at the Navy's AM Center of Excellence (April 2026) | no ship, system or status given | [USNI News](https://news.usni.org/?p=123296) |
 | Polymer and composite parts (scupper plugs, a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts) | not metal | the research notes in the catalog rows |
 | Downhole oil and gas tools | belong to the energy thread (issue 578) | — |
 
