@@ -356,6 +356,7 @@ nothing else. When a run uploads an LPBF video, or settles a build or assembly q
 PR 266, issue 260 and the threads stacked on them), post it there before the run ends. Post sparingly:
 at most one top-level message per run, and none for progress notes or research-only threads. Post
 only through `scripts/lpbf_slack.py`, and follow the `lpbf-slack` skill (`.claude/skills/lpbf-slack/`).
+YouTube comments on the LPBF videos are logged in issue 487 (`scripts/yt_feedback.py`, same skill).
 Never print the token.
 
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
@@ -565,6 +566,9 @@ exception).
   user, and the L40S partition accepts only the `gpu`, `gstandby` and `standby` QOSes. Docker is not available on the
   nodes, so a job that runs in Docker on a runner (OpenFOAM, for example) needs another way in; check `module avail`
   first.
+- Request the memory a job needs (`--mem`): hundreds of GB are fine when that avoids out-of-memory kills or a
+  cut in fidelity. Size it, and the time limit, from a short test on ORC (a few seeds or steps, with `sacct`'s
+  MaxRSS and elapsed time) rather than guessing, but don't let sizing delay the campaign.
 - Bring results back with `scp orc:dal_hpc/<path> <dest>` and commit them on the thread's branch.
 - The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
   tables) and leave out the ORC username, home directory paths and the numeric user ID (`/run/user/<uid>`): write
@@ -610,3 +614,8 @@ are the pings posted as `vcl-bot[bot]`, each starting an ordinary `@claude` run 
 secrets, Pis and seat pool. Same design as byu-vcl; see the header of `.github/workflows/claude-super.yml`.
 In a regular `@claude` run, never write the literal handle `@claude-super` in a comment, ping, issue or
 file: it starts the gated workflow. Describe it in words ("the super-Claude workflow").
+
+## Vendor price APIs (`DIGIKEY_CLIENT_ID` / `DIGIKEY_CLIENT_SECRET`, `MOUSER_API_KEY`)
+
+Read Digi-Key and Mouser rows through their official APIs, not their web pages: `scripts/vendor_api.py digikey <part> ...` and `scripts/vendor_api.py mouser <part> ...` print price breaks, stock and lead time as JSON. Digi-Key uses OAuth client credentials (`https://api.digikey.com/v1/oauth2/token`, then Product Information v4); Mouser takes the key as a query parameter. Read-only: never create carts or orders. Never print the secrets.
+
