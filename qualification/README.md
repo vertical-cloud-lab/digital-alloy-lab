@@ -1,81 +1,102 @@
-# How each anchor part gets qualified
+# How each anchor part gets qualified: tests, specimen counts, standards, cost and time
 
-**Status: draft 1 (2026-12-17, 22:00 UTC).** All six parts are in [`test_matrix.csv`](test_matrix.csv), but the
-counts, costs and durations are first-pass estimates. Sourcing of each standard, the specimen counts and the
-unit rates is under way in [issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572);
-rows whose numbers are still placeholders say so in `notes` or `estimate_method`.
+Thread 3 of 5 of [DAL issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568) ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572)).
+For each of the six anchor parts, this folder lists the tests a printed version of the part goes through before it
+flies or goes into service (material, process and part level), how many specimens each test needs, the standard
+behind it, what it costs and how long it takes, and whether BYU can run it.
 
-Thread 3 of 5 of [DAL issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568). Thread 2
-(renders, DAL issue 571) and thread 5 (twin campaigns, byu-vcl issue 579) read `test_matrix.csv` from this branch,
-so its file name and columns stay fixed from this push on.
+**Everything in dollars and days here is an estimate** unless the row's `source` says the number was published. Each
+row of [`test_matrix.csv`](test_matrix.csv) says how its estimate was made (`estimate_method`), and
+[Costs and durations](#costs-and-durations-how-the-estimates-are-made) below explains the unit rates. Specimen
+counts come from the standards and from what the real programs published; where a count is a judgment, the row's
+notes say so.
 
-## Files
+> **Work in progress.** Draft 2 is being sourced; numbers will move. The file name and column set of
+> `test_matrix.csv` are fixed (threads 2 and 5 read them).
+
+## Results at a glance
+
+<!-- BEGIN generated: totals -->
+| Part | Rows (BYU / BYU + outside / outside) | Calendar time, days: low / mid / high | Cost: low / mid / high | Mid-case cost run by BYU or BYU + outside | Critical path (mid case) |
+|---|---|---|---|---|---|
+| `P1-injector` | 26 (2 / 8 / 16) | 227 / 434 / 641 | $761k / $2.5M / $4.2M | 5% | P1-P01 > P1-P02 > P1-P03 > P1-P04 > P1-T01 > P1-T02 > P1-T03 > P1-T05 > P1-T06 > P1-T07 > P1-T08 > P1-T09 |
+| `P2-tank` | 28 (2 / 7 / 19) | 178 / 360 / 542 | $260k / $733k / $1.2M | 13% | P2-P01 > P2-P02 > P2-P04 > P2-T03 > P2-T04 > P2-T08 > P2-T07 > P2-T06 > P2-T11 > P2-T05 > P2-T09 > P2-T10 |
+| `P3-fuelnozzle` | 23 (0 / 6 / 17) | 365 / 712 / 1,060 | $2.7M / $13.5M / $24.2M | 1% | P3-P01 > P3-P02 > P3-P05 > P3-T03 > P3-T04 > P3-T05 > P3-T07 > P3-T09 > P3-T10 |
+| `P4-pylonbracket` | 17 (0 / 8 / 9) | 157 / 319 / 481 | $131k / $488k / $845k | 34% | P4-P01 > P4-P02 > P4-P03 > P4-T01 > P4-T02 > P4-T03 > P4-T05 > P4-T07 |
+| `P5-kickbracket` | 13 (0 / 7 / 6) | 492 / 1,546 / 2,601 | $58k / $212k / $367k | 35% | P5-P01 > P5-P02 > P5-P03 > P5-T01 > P5-T03 > P5-T04 > P5-T05 > P5-T06 |
+| `P6-horn` | 17 (7 / 4 / 6) | 75 / 184 / 292 | $48k / $138k / $228k | 27% | P6-P01 > P6-P02 > P6-P03 > P6-T01 > P6-T02 > P6-T03 > P6-T04 > P6-T05 > P6-T06 > P6-T07 > P6-T08 > P6-T09 |
+<!-- END generated: totals -->
+
+Calendar time is the critical path of a forward-pass schedule with unlimited lab capacity: a test starts when every
+test it depends on has finished. The low and high cases use every test's `days_low` and `days_high`; the mid case
+uses their midpoint. Costs add up over all rows. Neither case is a probability.
+
+![Overview: time and cost per part](figures/overview.png)
+
+![Who runs the tests](figures/who_runs_it.png)
+
+## The matrix and its companions
 
 | File | What it holds |
 |---|---|
-| [`test_matrix.csv`](test_matrix.csv) | One row per part and test: level, gate, test order, standard, specimen counts (planned, A-basis, B-basis, reduced), cost and days (low, high), BYU or outside, dependencies, estimate method, sources |
-| [`schedule.csv`](schedule.csv) | Start and end day of every row in the low and high case, and whether it is on the critical path |
-| [`summary.csv`](summary.csv) | Per part: total cost, calendar time to approval, rows BYU can run, the critical path |
-| [`rates.csv`](rates.csv) | The unit rates behind the "count x rate" cost estimates |
-| [`sources.csv`](sources.csv) | Source keys used in the `source` column, with titles and links |
-| [`build_matrix.py`](build_matrix.py) | Writes the three CSVs above it in this list; edit rows here, not in the CSV |
-| [`plan.py`](plan.py) | Forward-pass schedule, critical path, totals and the figures |
-| [`figures/`](figures/) | One Gantt chart per part and an overview |
-| [`edison/`](edison/) | The one Edison literature query on specimen counts and costs (task id now; answer and trajectory when fetched) |
+| [`test_matrix.csv`](test_matrix.csv) | One row per part and test. **Columns fixed** (threads 2 and 5 read them). |
+| [`schedule.csv`](schedule.csv) | Start and end day of every row in the low, mid and high cases, and the critical path. |
+| [`summary.csv`](summary.csv) | Per part: totals, the split by who runs the tests, the critical path. |
+| [`gates.csv`](gates.csv) | Per part and gate (G1 to G5): the day the gate is reached and the cost spent to reach it, for thread 5's campaigns. |
+| [`rates.csv`](rates.csv) | The unit rates behind the estimates, with their basis. |
+| [`sources.csv`](sources.csv) | The source keys used in the `source` column, with titles and links. |
+| [`figures/`](figures/) | A Gantt chart per part, the overview, and who runs the tests. |
+| [`edison/`](edison/) | The one Edison literature query on specimen counts and costs: query, answer, full trajectory. |
+| [`build_matrix.py`](build_matrix.py), [`plan.py`](plan.py) | Regenerate everything: `python qualification/build_matrix.py && python qualification/plan.py`. Edit rows in `build_matrix.py`, not in the CSV. |
 
-## Columns of `test_matrix.csv`
+Columns of `test_matrix.csv`:
 
 | Column | Meaning |
 |---|---|
-| `part_id` | `P1-injector` ... `P6-horn`, the IDs all five threads use |
-| `row_id` | `P1-M02` and so on: M material, P process, T part |
+| `part_id` | `P1-injector` ... `P6-horn` (the IDs all five threads use) |
+| `row_id` | Stable row ID: `P2-M03` is part 2, material level, row 3; `P`, process; `T`, part (test article) |
 | `level` | `material`, `process` or `part` |
-| `kind` | `test`, `inspection`, `build`, `process`, `analysis` or `review` |
-| `gate` | Qualification gate the row feeds: G1 feedstock accepted, G2 process locked, G3 design values, G4 part qualified, G5 approved for flight or service |
-| `sequence` | Order in which the qualification unit sees its part-level tests (1 = first); blank for coupon work. Thread 2's test-sequence animations follow this |
-| `test`, `standard` | What is done, and the test method and the requirement document that calls for it |
-| `specimens`, `specimens_unit` | Count on the planned route (specimens, builds, units, campaigns) |
-| `specimens_a_basis`, `specimens_b_basis`, `specimens_reduced` | Counts for a full A-basis or B-basis program, and for the reduced route (equivalence or point design). Fatigue rows hold ASTM E739 replication levels instead; `n/a` where it does not apply |
-| `route` | Which route the planned count follows (B-basis, point design, protoflight, acceptance ...) |
-| `cost_low_usd`, `cost_high_usd` | 2026 US dollars for the planned route |
-| `days_low`, `days_high` | Calendar days for the step, queue included |
-| `byu_or_outside` | `BYU`, `outside`, or `BYU+outside` (BYU can run it for development, an accredited lab for the record) |
-| `lab` | The BYU instrument or the kind of outside lab |
-| `depends_on` | Row IDs that must finish first (drives the schedule) |
-| `estimate_method` | How the cost and days were set; every estimate says "estimate" |
-| `source` | Keys into `sources.csv` |
-| `notes` | Anything else, including the reduced route and open questions |
+| `kind` | `test`, `build`, `process` (heat treatment, finishing, machine work), `inspection`, `analysis`, `review` |
+| `gate` | G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service |
+| `sequence` | Order of the part-level tests on the qualification article (1 = first); blank for rows outside that sequence. Thread 2 animates in this order. |
+| `test`, `standard` | What is done, and the standard or rule that asks for it or sets the method |
+| `specimens`, `specimens_unit` | Count for the planned route (`route`) |
+| `specimens_a_basis`, `specimens_b_basis`, `specimens_reduced` | What a full A-basis or B-basis design-value program would need for that property, and what the reduced route named in `notes` needs. Fatigue rows hold ASTM E739 replication levels instead (A and B are not defined for S-N curves). `n/a` where the idea does not apply. |
+| `route` | The route the planned count belongs to (B-basis, point design, equivalence, acceptance, ...) |
+| `cost_low_usd`, `cost_high_usd`, `days_low`, `days_high` | Cost (2026 USD) and calendar days of the row for the planned route |
+| `byu_or_outside` | `BYU`, `outside`, or `BYU+outside` (BYU runs it for development and screening; an accredited lab runs it for the record). For `BYU+outside` rows the low cost assumes BYU and the high cost the outside lab. |
+| `lab` | Which instrument or which kind of lab |
+| `depends_on` | Rows that must finish first (the schedule is built from these) |
+| `estimate_method` | How the cost and days were estimated (`estimate: ...`), or that they were published |
+| `source`, `notes` | Source keys (see `sources.csv`) and remarks |
 
-## Totals (draft 1, estimates)
+## BYU versus outside labs
 
-Calendar time is the critical path of the forward-pass schedule with unlimited lab capacity; cost is the sum of
-all rows. Low uses every row's low cost and duration, high every row's high.
+What DAL can run at BYU comes from the equipment list in the Genesis proposal
+([`flaime-genesis-proposal.tex`](../genesis-mission-proposal/flaime-genesis-proposal.tex), Appendix 3), plus the
+desktop LPBF FT-1 ([PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294)) and its planned
+build modules for tensile bars ([PR 562](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/562)).
 
-| Part | Calendar time (days) | Cost | Rows BYU / BYU+outside / outside |
-|---|---|---|---|
-| `P1-injector` | 227-641 | $0.8M-$4.2M | 2 / 8 / 16 |
-| `P2-tank` | 181-550 | $0.26M-$1.2M | 1 / 7 / 15 |
-| `P3-fuelnozzle` | 365-1,060 | $2.7M-$24M | 0 / 6 / 17 |
-| `P4-pylonbracket` | 157-481 | $0.13M-$0.85M | 0 / 8 / 9 |
-| `P5-kickbracket` | 492-2,601 (in-service evaluation dominates) | $0.06M-$0.37M | 0 / 7 / 6 |
-| `P6-horn` | 75-292 | $0.05M-$0.23M | 7 / 4 / 6 |
+| Test or step | BYU equipment | Can BYU run it? |
+|---|---|---|
+| Room-temperature tensile, compression, bearing, shear (E8, E9, E238, B769) | 100 kip Landmark and 20 kip 809 axial-torsional servohydraulic frames | Yes, for development and screening. Record data for a qualification usually need an ISO/IEC 17025 or Nadcap-accredited lab and the customer's witness. |
+| High- and low-cycle fatigue at room temperature (E466, E606), part-level static and fatigue tests of small brackets | Same frames (fatigue-capable), with a fixture | Yes, same caveat; frame time is the limit (a 1e7-cycle runout at 20 Hz takes about 6 days). |
+| Fracture toughness and crack growth (E399, E1820, E647) | Same frames | Possible with clip gauges and pre-cracking; not set up today, so outside in this plan. |
+| Elevated-temperature tensile, LCF and creep (E21, E606, E139) | Furnaces exist (Recco, Lucifer, MTI vacuum, CM hydrogen) but none is listed on a frame | Outside |
+| Cryogenic tensile (77 K or 20 K) | None ([issue 254](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/254) is about why it matters) | Outside |
+| Density and metallography (B311, E1245, E112), hardness | Metallography lab (PX500 and PX300 polishers, vibratory polishers, electropolisher), Keyence VHX-7000, microhardness | Yes |
+| Microstructure, fractography, EBSD, phases | BYU Microscopy Center (Verios, Helios 600 FIB, Apreo C with EBSD; Tecnai TF-20 TEM), BYU XRD Facility | Yes |
+| Chemistry of powder and printed metal | BYU Spectroscopic Facility (Agilent 8900 ICP-MS/MS, XPS) | Metallic elements yes; O, N, H (inert gas fusion) and C, S (combustion) outside |
+| Powder size, shape, flow | SEM image analysis | Shape and image-based size yes; laser-diffraction size, Hall flow and tap density outside |
+| X-ray CT | Zeiss Xradia Versa 620 at the University of Utah (collaborator) | Coupons and small parts, through the collaboration; a 300 mm titanium tank needs an industrial CT lab |
+| Surface roughness | Keyence VHX-7000 (focus variation) | Yes |
+| Printing | FT-1 (AlSi10Mg first, 316L); Aconity MIDI at the University of Utah (170 mm plate, 200-1,000 W, open parameters) | FT-1: `P6-horn` and FT-1 coupon pieces. Aconity MIDI could print the injector face, nozzle tip and both brackets for development; none of the six parts' qualification builds would be on a qualified production machine at BYU today. |
+| Heat treatment | Lab furnaces above | Stress relief of aluminum yes; HIP, and vacuum heat treatment of titanium and nickel to aerospace specs (AMS 2801, AMS 2774), outside |
+| Proof, leak, burst, pressure cycling, vibration, thermal vacuum, hot fire, combustor rigs, engine tests, millimeter-wave ranges | None | Outside |
 
-![overview](figures/overview.png)
+BYU's share of the cost is small for every part except the two that FT-1 and the BYU frames can carry
+(`P6-horn`, and the brackets' coupon and static tests): see the [who-runs-it figure](figures/who_runs_it.png).
+What BYU contributes most cheaply is the screening loop in front of the record tests: printing coupons, density
+and metallography, chemistry, room-temperature tensile and fatigue, fractography and CT of coupons. That is the
+loop thread 5 models on the twin; the record tests then go to an accredited lab once the process is frozen.
 
-## Gantt charts
-
-![P1](figures/gantt_P1-injector.png)
-![P2](figures/gantt_P2-tank.png)
-![P3](figures/gantt_P3-fuelnozzle.png)
-![P4](figures/gantt_P4-pylonbracket.png)
-![P5](figures/gantt_P5-kickbracket.png)
-![P6](figures/gantt_P6-horn.png)
-
-## Still to do in this thread
-
-- Verify each standard's current revision and the clauses that set the tests (NASA-STD-6030/6033, AC 33.15-3,
-  EASA CM-S-008, EZ-SB-19-01, AFSPCMAN 91-710 and its successor, AIAA S-080, GEVS, ECSS-Q-ST-70-80C).
-- Replace the specimen-count conventions with sourced numbers (MMPDS ch. 9 and its AM rules, NASA-STD-6030 MPS
-  and PCRD, SDL's coupon program).
-- Source the unit rates in `rates.csv`, especially hot fire, rigs and engine tests, which are placeholders.
-- Per-part narrative: governing standards, route, what BYU can run, the critical path.

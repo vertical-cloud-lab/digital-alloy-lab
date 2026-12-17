@@ -3,13 +3,16 @@
     python qualification/plan.py
 
 Reads test_matrix.csv (made by build_matrix.py) and writes:
-  schedule.csv  start and end day of each row, low and high case, and whether it is on the critical path
+  schedule.csv  start and end day of each row in the low, mid and high cases, and whether it is on the
+                critical path
   summary.csv   per part: total cost, total calendar time (critical path), BYU share, critical path
-  figures/gantt_<part_id>.png and figures/overview.png
+  gates.csv     per part and gate (G1-G5): the day the gate is reached and the cost spent to reach it
+  figures/gantt_<part_id>.png, figures/overview.png, figures/who_runs_it.png
 
 Scheduling is a plain forward pass: a row starts when every row in its depends_on has finished, and
-rows run in parallel otherwise (unlimited lab capacity). The low case uses days_low everywhere and the
-high case days_high, so the two bars bracket the calendar time; neither is a probability.
+rows run in parallel otherwise (unlimited lab capacity, no funding gaps). The low case uses days_low
+everywhere, the high case days_high, and the mid case the midpoint of the two, so the low and high
+cases bracket the calendar time; none of the three is a probability. Costs add up over all rows.
 """
 
 import csv
@@ -19,34 +22,50 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "figures"
+CASES = ("low", "mid", "high")
 
-LEVEL_COLOR = {"material": "#257de0", "process": "#f47230", "part": "#00b894"}  # validated slots 1-3
-INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+# Categorical slots 1-3 of the reference palette (validated together; contrast relief is the row labels
+# and the CSV table). Text stays in the ink colors.
+LEVEL_COLOR = {"material": "#257de0", "process": "#f47230", "part": "#00b894"}
+INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ffffff"
+WHO_COLOR = {"BYU": "#1757ac", "BYU+outside": "#84b9f3", "outside": "#c2c2c2"}  # one hue, dark = in-house
+WHO_LABEL = {"BYU": "BYU", "BYU+outside": "BYU + outside", "outside": "outside"}
 NAMES = {
     "P1-injector": "NASA 1.2K LOX/GH2 shear-coax injector (IN625)",
     "P2-tank": "SDL / Velo3D half-ESPA propellant tank (Ti-6Al-4V)",
     "P3-fuelnozzle": "GE LEAP fuel nozzle tip (CoCr)",
     "P4-pylonbracket": "Arconic A350 XWB pylon bracket (Ti-6Al-4V)",
-    "P5-kickbracket": "F-22 cockpit kick-panel bracket (Ti)",
+    "P5-kickbracket": "F-22 cockpit kick-panel bracket (Ti-6Al-4V)",
     "P6-horn": "PolarCube 118.75 GHz feed horn (AlSi10Mg)",
 }
+GATES = {
+    "G1": "feedstock accepted",
+    "G2": "process locked (machine, parameters and heat treatment)",
+    "G3": "design values in hand",
+    "G4": "part qualified (qualification-unit tests passed)",
+    "G5": "approved for flight or service",
+}
+GATE_SHORT = {"G2": "G2 process locked", "G3": "G3 design values", "G4": "G4 part qualified", "G5": "G5 approved"}
 
 
 def load():
     rows = list(csv.DictReader(open(HERE / "test_matrix.csv")))
     for r in rows:
         r["deps"] = [d.strip() for d in r["depends_on"].split(";") if d.strip()]
-        for k in ("cost_low_usd", "cost_high_usd", "days_low", "days_high"):
-            r[k] = float(r[k])
+        for key in ("cost_low_usd", "cost_high_usd", "days_low", "days_high"):
+            r[key] = float(r[key])
+        r["days_mid"] = (r["days_low"] + r["days_high"]) / 2
+        r["cost_mid_usd"] = (r["cost_low_usd"] + r["cost_high_usd"]) / 2
     return rows
 
 
 def schedule(rows):
-    """Forward pass per case; returns {row_id: {start_low, end_low, start_high, end_high}}."""
+    """Forward pass per case; returns {row_id: {start_<case>, end_<case>}}."""
     by_id = {r["row_id"]: r for r in rows}
     out = {}
 
@@ -60,7 +79,7 @@ def schedule(rows):
         out[rid][key] = start + r[f"days_{case}"]
         return out[rid][key]
 
-    for case in ("low", "high"):
+    for case in CASES:
         for rid in by_id:
             finish(rid, case)
     return out
@@ -76,91 +95,133 @@ def critical_path(rows, sched, case):
     return list(reversed(path))
 
 
-def k(x):
-    """Compact dollars; escaped so matplotlib does not read $...$ as math."""
+def money(x, tex=True):
+    """Compact dollars; escaped for matplotlib so $...$ is not read as math."""
     if x >= 1e6:
         v = f"{x / 1e6:.1f}M"
     elif x >= 1e4:
         v = f"{x / 1e3:.0f}k"
     else:
         v = f"{x / 1e3:.1f}k"
-    return r"\$" + v
+    return (r"\$" if tex else "$") + v
 
 
-def gantt(part, rows, sched, crit_hi, totals):
-    rows = sorted(rows, key=lambda r: (sched[r["row_id"]]["start_low"], sched[r["row_id"]]["end_low"], r["row_id"]))
+def gate_days(rows, sched, case):
+    out = {}
+    for g in GATES:
+        members = [r for r in rows if r["gate"] <= g]
+        if members:
+            out[g] = max(sched[r["row_id"]][f"end_{case}"] for r in members)
+    return out
+
+
+def style_axis(a):
+    a.grid(axis="x", color=GRID, linewidth=0.6)
+    a.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        a.spines[side].set_visible(False)
+    a.spines["bottom"].set_color(AXIS)
+    a.tick_params(axis="x", labelsize=8, colors=INK2)
+    a.tick_params(axis="y", length=0)
+
+
+def gantt(part, rows, sched, crit, totals):
+    rows = sorted(rows, key=lambda r: (sched[r["row_id"]]["start_mid"], sched[r["row_id"]]["end_mid"], r["row_id"]))
     n = len(rows)
     by_id = {r["row_id"]: r for r in rows}
-    long_ids = {r["row_id"] for r in rows if r["days_high"] > 400}
+    long_ids = {r["row_id"] for r in rows if r["days_mid"] > 300}
 
-    def downstream(rid, seen=()):
+    def downstream(rid):
         return any(d in long_ids or downstream(d) for d in by_id[rid]["deps"])
 
     main = [r for r in rows if r["row_id"] not in long_ids and not downstream(r["row_id"])]
-    x_main = max(sched[r["row_id"]]["end_high"] for r in main) * 1.08
-    x_all = max(sched[r["row_id"]]["end_high"] for r in rows) * 1.03
+    x_main = max(sched[r["row_id"]]["end_mid"] for r in main) * 1.06
+    x_all = max(sched[r["row_id"]]["end_mid"] for r in rows) * 1.03
     broken = x_all > 1.5 * x_main
-    fig = plt.figure(figsize=(13.5, 0.34 * n + 2.1), dpi=150)
-    fig.patch.set_facecolor("#ffffff")
+    height_in = 0.3 * n + 2.4
+    fig = plt.figure(figsize=(14, height_in), dpi=150)
+    fig.patch.set_facecolor(SURFACE)
     if broken:
-        gs = fig.add_gridspec(1, 2, width_ratios=[4.2, 1.3], wspace=0.04)
+        gs = fig.add_gridspec(1, 2, width_ratios=[4.3, 1.2], wspace=0.05)
         ax = fig.add_subplot(gs[0])
         ax2 = fig.add_subplot(gs[1], sharey=ax)
-        axes = [(ax, 0, x_main), (ax2, x_main, x_all)]
+        axes = [(ax, 0, x_main), (ax2, x_main + (x_all - x_main) * 0.0, x_all)]
+        tail_start = min(sched[r]["start_mid"] for r in long_ids)
+        axes[1] = (ax2, max(x_main, tail_start - 30), x_all)
     else:
         ax = fig.add_subplot(111)
         ax2 = None
         axes = [(ax, 0, x_main)]
+    gdays = gate_days(rows, sched, "mid")
     for a, x0, x1 in axes:
         for i, r in enumerate(rows):
             sc = sched[r["row_id"]]
-            c = LEVEL_COLOR[r["level"]]
             y = n - 1 - i
-            on_crit = r["row_id"] in crit_hi
-            a.barh(y, sc["end_high"] - sc["start_high"], left=sc["start_high"], height=0.74, color=c, alpha=0.28,
-                   edgecolor=INK if on_crit else "none", linewidth=1.1 if on_crit else 0)
-            a.barh(y, sc["end_low"] - sc["start_low"], left=sc["start_low"], height=0.34, color=c)
+            on_crit = r["row_id"] in crit
+            a.barh(y, max(sc["end_mid"] - sc["start_mid"], 0.8), left=sc["start_mid"], height=0.62,
+                   color=LEVEL_COLOR[r["level"]], edgecolor=INK if on_crit else SURFACE,
+                   linewidth=1.3 if on_crit else 0.6)
+        for g, d in gdays.items():
+            if g == "G1" or not (x0 <= d <= x1):
+                continue
+            a.axvline(d, color=INK2, linewidth=0.8, linestyle=(0, (4, 3)), zorder=0.5)
         a.set_xlim(x0, x1)
-        a.grid(axis="x", color=GRID, linewidth=0.6)
-        a.set_axisbelow(True)
-        for side in ("top", "right", "left"):
-            a.spines[side].set_visible(False)
-        a.spines["bottom"].set_color(AXIS)
-        a.tick_params(axis="x", labelsize=8, colors=INK2)
-        a.tick_params(axis="y", length=0)
+        style_axis(a)
+    # gate labels above the bars, one line per gate (G2 lowest), so they never collide
+    placed = []
+    for g in ("G2", "G3", "G4", "G5"):
+        d = gdays.get(g)
+        if d is None:
+            continue
+        target = next(((a, x0, x1) for a, x0, x1 in axes if x0 <= d <= x1), None)
+        if target is None:
+            continue
+        a, x0, x1 = target
+        frac = (d - x0) / (x1 - x0)
+        level = len(placed)
+        placed.append((a, frac, level))
+        a.text(d, n - 0.45 + 0.55 * level, f" {GATE_SHORT[g]}, day {d:,.0f} ", fontsize=7, color=INK2,
+               ha="right" if frac > 0.6 else "left", va="bottom")
+    top_pad = 0.55 * (1 + max((lv for _, _, lv in placed), default=0))
     last = axes[-1][0]
     for i, r in enumerate(rows):
-        where = {"BYU": "BYU", "outside": "outside", "BYU+outside": "BYU + outside"}[r["byu_or_outside"]]
-        last.text(1.01, n - 1 - i, f"{where}  {k(r['cost_low_usd'])}-{k(r['cost_high_usd'])}",
-                  transform=last.get_yaxis_transform(), va="center", ha="left", fontsize=7.5, color=INK2)
+        last.text(1.01, n - 1 - i,
+                  f"{WHO_LABEL[r['byu_or_outside']]}  ·  {money(r['cost_low_usd'])}-{money(r['cost_high_usd'])}"
+                  f"  ·  {r['days_low']:.0f}-{r['days_high']:.0f} d",
+                  transform=last.get_yaxis_transform(), va="center", ha="left", fontsize=7.2, color=INK2)
     labels = []
     for r in rows:
         t = r["test"]
-        t = t if len(t) <= 62 else t[:60].rstrip() + "..."
+        t = t if len(t) <= 66 else t[:64].rstrip(" ,;:(") + "..."
         labels.append(f"{r['row_id']}  {t}")
     ax.set_yticks(range(n - 1, -1, -1))
-    ax.set_yticklabels(labels, fontsize=7.5, color=INK)
+    ax.set_yticklabels(labels, fontsize=7.4, color=INK)
     for lab, r in zip(ax.get_yticklabels(), rows):
-        if r["row_id"] in crit_hi:
+        if r["row_id"] in crit:
             lab.set_fontweight("bold")
-    ax.set_ylim(-0.7, n - 0.3)
+    ax.set_ylim(-0.7, n - 0.4 + top_pad)
     if ax2 is not None:
         plt.setp(ax2.get_yticklabels(), visible=False)
         ax2.spines["left"].set_visible(True)
         ax2.spines["left"].set_color(AXIS)
         ax2.spines["left"].set_linestyle((0, (3, 3)))
-        ax2.set_xlabel("(axis broken: in-service evaluation)", fontsize=7.5, color=INK2)
-    ax.set_xlabel("days from program start (estimate)", fontsize=8.5, color=INK2)
-    ax.set_title(f"{part}: {NAMES.get(part, '')}", loc="left", fontsize=11, color=INK, pad=30)
-    ax.text(0, 1.012, f"Qualification schedule (estimates). Calendar time {totals['days_low']:,.0f}-{totals['days_high']:,.0f} days on the critical path "
-            f"(low and high case); cost {k(totals['cost_low'])}-{k(totals['cost_high'])}.\nBold rows are on the critical path in the high case. "
-            "Right column: who runs it, and its cost range.", transform=ax.transAxes, fontsize=8, color=INK2, va="bottom")
-    handles = [Patch(color=LEVEL_COLOR[l], label=l) for l in ("material", "process", "part")]
-    handles += [Patch(facecolor="#9a9a9a", label="low case (days_low)"),
-                Patch(facecolor="#9a9a9a", alpha=0.28, edgecolor=INK, linewidth=1.1, label="high case (days_high); outlined if critical")]
-    ax.legend(handles=handles, loc="upper right", fontsize=7.5, frameon=True, facecolor="#ffffff", edgecolor="#e7e7e7",
-              framealpha=0.95, ncol=1)
-    fig.subplots_adjust(left=0.36, right=0.83, top=1 - 0.95 / (0.34 * n + 2.1), bottom=0.55 / (0.34 * n + 2.1))
+        ax2.set_xlabel("axis broken: in-service evaluation", fontsize=7.5, color=INK2)
+    ax.set_xlabel("days from program start (estimate, mid case)", fontsize=8.5, color=INK2)
+    head = 1.25
+    fig.text(0.012, 1 - 0.28 / height_in, f"{part}: {NAMES.get(part, '')}", fontsize=11.5, color=INK, va="top")
+    fig.text(0.012, 1 - 0.62 / height_in,
+             f"Qualification schedule, estimates (method in README). Mid case {totals['days_mid']:,.0f} days and "
+             f"{money(totals['cost_mid'])}; low to high {totals['days_low']:,.0f}-{totals['days_high']:,.0f} days and "
+             f"{money(totals['cost_low'])}-{money(totals['cost_high'])}.\n"
+             "Bars: mid-case schedule (each test takes the midpoint of its low and high days). Bold and outlined: "
+             "critical path. Right: who runs it, cost and days, low to high.",
+             fontsize=8, color=INK2, va="top")
+    handles = [Patch(facecolor=LEVEL_COLOR[lv], label=f"{lv} level") for lv in ("material", "process", "part")]
+    handles += [Patch(facecolor=SURFACE, edgecolor=INK, linewidth=1.3, label="critical path"),
+                Line2D([0], [0], color=INK2, linewidth=0.8, linestyle=(0, (4, 3)), label="gate reached")]
+    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.985, 1 - 0.18 / height_in), ncol=5,
+               fontsize=7.5, frameon=False, handlelength=1.6, columnspacing=1.4)
+    fig.subplots_adjust(left=0.33, right=0.80, top=1 - head / height_in, bottom=0.55 / height_in)
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / f"gantt_{part}.png", facecolor=fig.get_facecolor())
     plt.close(fig)
@@ -168,78 +229,160 @@ def gantt(part, rows, sched, crit_hi, totals):
 
 def overview(summary):
     parts = [s["part_id"] for s in summary][::-1]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 3.6), dpi=150, sharey=True)
-    for ax, (lo, hi, label, logx) in zip(axes, [("days_low", "days_high", "calendar time to approval (days, critical path)", False),
-                                               ("cost_low", "cost_high", "qualification cost (2026 USD, log scale)", True)]):
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 3.8), dpi=150, sharey=True)
+    fig.patch.set_facecolor(SURFACE)
+    panels = [("days", "calendar time to approval (days, critical path)", False),
+              ("cost", "qualification cost (2026 USD, log scale)", True)]
+    for ax, (key, label, logx) in zip(axes, panels):
         for i, p in enumerate(parts):
             s = next(x for x in summary if x["part_id"] == p)
-            ax.plot([s[lo], s[hi]], [i, i], color="#257de0", linewidth=6, solid_capstyle="round")
-            ax.text(s[hi], i + 0.28, f"{s[lo]:,.0f}-{s[hi]:,.0f}" if not logx else f"{k(s[lo])}-{k(s[hi])}",
-                    fontsize=8, color=INK, ha="right", va="bottom")
+            lo, mid, hi = s[f"{key}_low"], s[f"{key}_mid"], s[f"{key}_high"]
+            ax.plot([lo, hi], [i, i], color="#84b9f3", linewidth=5, solid_capstyle="round", zorder=2)
+            ax.plot([mid], [i], marker="o", markersize=8, color="#257de0", markeredgecolor=SURFACE,
+                    markeredgewidth=2, zorder=3)
+            txt = (f"{lo:,.0f} / {mid:,.0f} / {hi:,.0f}" if not logx
+                   else f"{money(lo)} / {money(mid)} / {money(hi)}")
+            ax.text(hi, i + 0.24, txt, fontsize=7.5, color=INK, ha="right", va="bottom")
         ax.set_xlabel(label, fontsize=8.5, color=INK2)
         if logx:
             ax.set_xscale("log")
-        ax.grid(axis="x", color=GRID, linewidth=0.6)
-        ax.set_axisbelow(True)
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-        ax.spines["bottom"].set_color(AXIS)
+        style_axis(ax)
         ax.tick_params(axis="both", labelsize=8, colors=INK2, length=0)
     axes[0].set_yticks(range(len(parts)))
     axes[0].set_yticklabels(parts, fontsize=9, color=INK)
-    axes[0].set_ylim(-0.6, len(parts) - 0.2)
-    fig.suptitle("Six anchor parts: qualification time and cost, low to high case (estimates; method in README)",
+    axes[0].set_ylim(-0.6, len(parts) - 0.15)
+    handles = [Line2D([0], [0], color="#84b9f3", linewidth=5, label="low to high case"),
+               Line2D([0], [0], marker="o", color="#257de0", linestyle="none", markersize=7,
+                      markeredgecolor=SURFACE, markeredgewidth=1.5, label="mid case")]
+    fig.legend(handles=handles, loc="upper right", ncol=2, fontsize=8, frameon=False, bbox_to_anchor=(0.99, 0.99))
+    fig.suptitle("Six anchor parts: qualification time and cost (estimates; labels read low / mid / high)",
                  x=0.01, ha="left", fontsize=10.5, color=INK)
-    fig.tight_layout()
-    fig.savefig(FIG / "overview.png", facecolor="#ffffff")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(FIG / "overview.png", facecolor=SURFACE)
     plt.close(fig)
+
+
+def who_runs_it(rows, parts):
+    """Mid-case cost per part split by who runs each test, as shares of the part's total."""
+    fig, ax = plt.subplots(figsize=(11, 3.4), dpi=150)
+    fig.patch.set_facecolor(SURFACE)
+    order = ("BYU", "BYU+outside", "outside")
+    for i, p in enumerate(parts[::-1]):
+        pr = [r for r in rows if r["part_id"] == p]
+        tot = sum(r["cost_mid_usd"] for r in pr)
+        left = 0.0
+        for w in order:
+            sub = [r for r in pr if r["byu_or_outside"] == w]
+            share = sum(r["cost_mid_usd"] for r in sub) / tot
+            if share > 0:
+                ax.barh(i, share, left=left, height=0.6, color=WHO_COLOR[w], edgecolor=SURFACE, linewidth=2)
+                if share >= 0.06:
+                    ax.text(left + share / 2, i, f"{len(sub)} tests, {share:.0%}", ha="center", va="center",
+                            fontsize=7.2, color=SURFACE if w == "BYU" else INK)
+            left += share
+    ax.set_yticks(range(len(parts)))
+    ax.set_yticklabels(parts[::-1], fontsize=9, color=INK)
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("share of the part's mid-case qualification cost", fontsize=8.5, color=INK2)
+    style_axis(ax)
+    handles = [Patch(facecolor=WHO_COLOR[w], label=WHO_LABEL[w]) for w in order]
+    fig.legend(handles=handles, loc="upper right", ncol=3, fontsize=8, frameon=False, bbox_to_anchor=(0.99, 0.99))
+    fig.suptitle("Who runs the tests: BYU, BYU for screening with an accredited lab for the record, or outside only",
+                 x=0.01, ha="left", fontsize=10.5, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(FIG / "who_runs_it.png", facecolor=SURFACE)
+    plt.close(fig)
+
+
+def md_money(x):
+    return money(x, tex=False)
+
+
+def readme_blocks(rows, summary):
+    """Markdown blocks that README.md carries between <!-- BEGIN generated: key --> and <!-- END generated: key -->."""
+    blocks = {}
+    lines = ["| Part | Rows (BYU / BYU + outside / outside) | Calendar time, days: low / mid / high | Cost: low / mid / high | "
+             "Mid-case cost run by BYU or BYU + outside | Critical path (mid case) |",
+             "|---|---|---|---|---|---|"]
+    for s in summary:
+        byu_share = (s["cost_mid_byu"] + s["cost_mid_byu_outside"]) / s["cost_mid"]
+        lines.append(
+            f"| `{s['part_id']}` | {s['rows']} ({s['rows_byu']} / {s['rows_byu_outside']} / {s['rows_outside']}) | "
+            f"{s['days_low']:,.0f} / {s['days_mid']:,.0f} / {s['days_high']:,.0f} | "
+            f"{md_money(s['cost_low'])} / {md_money(s['cost_mid'])} / {md_money(s['cost_high'])} | {byu_share:.0%} | "
+            f"{' > '.join(s['critical_path_mid'].split(' > '))} |")
+    blocks["totals"] = "\n".join(lines)
+    for p in dict.fromkeys(r["part_id"] for r in rows):
+        mat = [r for r in rows if r["part_id"] == p and r["level"] == "material" and r["kind"] == "test"]
+        t = ["| Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |",
+             "|---|---|---|---|---|---|---|---|"]
+        for r in mat:
+            t.append(f"| {r['row_id']} | {r['test']} | {r['route']} | {r['specimens']} {r['specimens_unit']} | "
+                     f"{r['specimens_a_basis']} | {r['specimens_b_basis']} | {r['specimens_reduced']} | "
+                     f"{WHO_LABEL[r['byu_or_outside']]} |")
+        blocks[f"specimens {p}"] = "\n".join(t)
+    return blocks
+
+
+def inject_readme(blocks):
+    path = HERE / "README.md"
+    if not path.exists():
+        return
+    text = path.read_text()
+    for key, body in blocks.items():
+        begin, end = f"<!-- BEGIN generated: {key} -->", f"<!-- END generated: {key} -->"
+        if begin in text and end in text:
+            head, rest = text.split(begin, 1)
+            _, tail = rest.split(end, 1)
+            text = f"{head}{begin}\n{body}\n{end}{tail}"
+    path.write_text(text)
 
 
 def main():
     rows = load()
     sched = schedule(rows)
     parts = list(dict.fromkeys(r["part_id"] for r in rows))
-    sched_rows, summary = [], []
+    sched_rows, summary, gate_rows = [], [], []
     for p in parts:
         pr = [r for r in rows if r["part_id"] == p]
-        crit_lo = critical_path(pr, sched, "low")
-        crit_hi = critical_path(pr, sched, "high")
-        totals = dict(
-            part_id=p, rows=len(pr),
-            cost_low=sum(r["cost_low_usd"] for r in pr), cost_high=sum(r["cost_high_usd"] for r in pr),
-            days_low=max(sched[r["row_id"]]["end_low"] for r in pr), days_high=max(sched[r["row_id"]]["end_high"] for r in pr),
+        crit = {c: critical_path(pr, sched, c) for c in CASES}
+        totals = dict(part_id=p, rows=len(pr))
+        for c in CASES:
+            totals[f"cost_{c}"] = sum(r[f"cost_{c}_usd"] for r in pr)
+            totals[f"days_{c}"] = max(sched[r["row_id"]][f"end_{c}"] for r in pr)
+        totals.update(
             rows_byu=sum(r["byu_or_outside"] == "BYU" for r in pr),
             rows_byu_outside=sum(r["byu_or_outside"] == "BYU+outside" for r in pr),
             rows_outside=sum(r["byu_or_outside"] == "outside" for r in pr),
-            critical_path_low=" > ".join(crit_lo), critical_path_high=" > ".join(crit_hi),
+            cost_mid_byu=sum(r["cost_mid_usd"] for r in pr if r["byu_or_outside"] == "BYU"),
+            cost_mid_byu_outside=sum(r["cost_mid_usd"] for r in pr if r["byu_or_outside"] == "BYU+outside"),
+            cost_mid_outside=sum(r["cost_mid_usd"] for r in pr if r["byu_or_outside"] == "outside"),
+            critical_path_low=" > ".join(crit["low"]), critical_path_mid=" > ".join(crit["mid"]),
+            critical_path_high=" > ".join(crit["high"]),
         )
         summary.append(totals)
         for r in pr:
             s = sched[r["row_id"]]
-            sched_rows.append(dict(part_id=p, row_id=r["row_id"], level=r["level"], test=r["test"],
-                                   start_low=round(s["start_low"]), end_low=round(s["end_low"]),
-                                   start_high=round(s["start_high"]), end_high=round(s["end_high"]),
-                                   critical_low=r["row_id"] in crit_lo, critical_high=r["row_id"] in crit_hi))
-        gantt(p, pr, sched, set(crit_hi), totals)
-    gate_rows = []
-    gate_desc = {
-        "G1": "feedstock accepted",
-        "G2": "process locked (machine and parameters and heat treatment)",
-        "G3": "design values in hand",
-        "G4": "part qualified (qualification-unit tests passed)",
-        "G5": "approved for flight or service",
-    }
-    for p in parts:
-        pr = [r for r in rows if r["part_id"] == p]
-        for g in sorted(gate_desc):
+            row = dict(part_id=p, row_id=r["row_id"], level=r["level"], gate=r["gate"], test=r["test"])
+            for c in CASES:
+                row[f"start_{c}"] = round(s[f"start_{c}"])
+                row[f"end_{c}"] = round(s[f"end_{c}"])
+            for c in CASES:
+                row[f"critical_{c}"] = r["row_id"] in crit[c]
+            sched_rows.append(row)
+        gantt(p, pr, sched, set(crit["mid"]), totals)
+        gd = {c: gate_days(pr, sched, c) for c in CASES}
+        for g in GATES:
             members = [r for r in pr if r["gate"] <= g]
             gate_rows.append(dict(
-                part_id=p, gate=g, description=gate_desc[g],
+                part_id=p, gate=g, description=GATES[g],
                 rows=";".join(r["row_id"] for r in pr if r["gate"] == g),
-                day_low=round(max(sched[r["row_id"]]["end_low"] for r in members)),
-                day_high=round(max(sched[r["row_id"]]["end_high"] for r in members)),
+                day_low=round(gd["low"][g]), day_high=round(gd["high"][g]),
                 cost_to_gate_low=round(sum(r["cost_low_usd"] for r in members)),
                 cost_to_gate_high=round(sum(r["cost_high_usd"] for r in members)),
+                day_mid=round(gd["mid"][g]),
+                cost_to_gate_mid=round(sum(r["cost_mid_usd"] for r in members)),
             ))
     with open(HERE / "gates.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(gate_rows[0]))
@@ -255,9 +398,12 @@ def main():
         for s in summary:
             w.writerow({kk: (round(v) if isinstance(v, float) else v) for kk, v in s.items()})
     overview(summary)
+    who_runs_it(rows, parts)
+    inject_readme(readme_blocks(rows, summary))
     for s in summary:
-        print(f"{s['part_id']:16s} {s['days_low']:6.0f}-{s['days_high']:6.0f} d  {k(s['cost_low'])[1:]}-{k(s['cost_high'])[1:]}  "
-              f"BYU {s['rows_byu']}, BYU+out {s['rows_byu_outside']}, out {s['rows_outside']}  crit(high): {s['critical_path_high']}")
+        print(f"{s['part_id']:16s} {s['days_low']:5.0f}/{s['days_mid']:5.0f}/{s['days_high']:5.0f} d  "
+              f"{money(s['cost_low'], False)}/{money(s['cost_mid'], False)}/{money(s['cost_high'], False)}  "
+              f"BYU {s['rows_byu']}, BYU+out {s['rows_byu_outside']}, out {s['rows_outside']}  crit(mid): {s['critical_path_mid']}")
 
 
 if __name__ == "__main__":

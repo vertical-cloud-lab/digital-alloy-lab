@@ -1,31 +1,31 @@
-part_id,gate,description,rows,day_low,day_high,cost_to_gate_low,cost_to_gate_high
-P1-injector,G1,feedstock accepted,P1-M01,10,25,450,7500
-P1-injector,G2,process locked (machine and parameters and heat treatment),P1-P01;P1-P02;P1-P03;P1-P04;P1-P05;P1-P06,95,255,76890,361900
-P1-injector,G3,design values in hand,P1-M02;P1-M03;P1-M04;P1-M05;P1-M06;P1-M07;P1-M08;P1-M09;P1-M10;P1-M11,95,265,195370,803900
-P1-injector,G4,part qualified (qualification-unit tests passed),P1-T01;P1-T02;P1-T03;P1-T04;P1-T05;P1-T06;P1-T07;P1-T08,197,551,730870,3962400
-P1-injector,G5,approved for flight or service,P1-T09,227,641,760870,4212400
-P2-tank,G1,feedstock accepted,P2-M01,10,25,450,7500
-P2-tank,G2,process locked (machine and parameters and heat treatment),P2-P01;P2-P02;P2-P03;P2-P04,95,255,69450,323500
-P2-tank,G3,design values in hand,P2-M02;P2-M03;P2-M04;P2-M05;P2-M09;P2-M06;P2-M07;P2-M10;P2-M08;P2-P05,115,325,123810,537800
-P2-tank,G4,part qualified (qualification-unit tests passed),P2-T01;P2-T02;P2-T03;P2-T04;P2-T08;P2-T07;P2-T06;P2-T11;P2-T05;P2-T09;P2-T12;P2-T13,148,422,229810,955300
-P2-tank,G5,approved for flight or service,P2-T10,178,542,259810,1205300
-P3-fuelnozzle,G1,feedstock accepted,P3-M01,10,25,450,7500
-P3-fuelnozzle,G2,process locked (machine and parameters and heat treatment),P3-P01;P3-P02;P3-P03;P3-P04;P3-P05,100,260,76950,357500
-P3-fuelnozzle,G3,design values in hand,P3-M02;P3-M03;P3-M04;P3-M05;P3-M06;P3-M07;P3-M08,115,300,194070,912300
-P3-fuelnozzle,G4,part qualified (qualification-unit tests passed),P3-T01;P3-T02;P3-T03;P3-T04;P3-T05;P3-T06;P3-T07;P3-T08;P3-T09,305,880,2694970,23966300
-P3-fuelnozzle,G5,approved for flight or service,P3-T10,365,1060,2724970,24216300
-P4-pylonbracket,G1,feedstock accepted,P4-M01,10,25,450,7500
-P4-pylonbracket,G2,process locked (machine and parameters and heat treatment),P4-P01;P4-P02;P4-P03;P4-P04,75,205,40850,174500
-P4-pylonbracket,G3,design values in hand,P4-M02;P4-M03;P4-M04;P4-M05;P4-M06,100,270,78770,401300
-P4-pylonbracket,G4,part qualified (qualification-unit tests passed),P4-T01;P4-T02;P4-T03;P4-T04;P4-T05;P4-T06,127,361,100670,595300
-P4-pylonbracket,G5,approved for flight or service,P4-T07,157,481,130670,845300
-P5-kickbracket,G1,feedstock accepted,P5-M01,10,25,150,2500
-P5-kickbracket,G2,process locked (machine and parameters and heat treatment),P5-P01;P5-P02;P5-P03,40,120,22650,92500
-P5-kickbracket,G3,design values in hand,P5-M02;P5-M03;P5-M04,60,180,26010,130300
-P5-kickbracket,G4,part qualified (qualification-unit tests passed),P5-T01;P5-T02;P5-T03,67,201,32910,226800
-P5-kickbracket,G5,approved for flight or service,P5-T04;P5-T05;P5-T06,492,2601,57910,366800
-P6-horn,G1,feedstock accepted,P6-M01,5,20,150,2500
-P6-horn,G2,process locked (machine and parameters and heat treatment),P6-P01;P6-P02;P6-P03;P6-P04,20,70,4450,24700
-P6-horn,G3,design values in hand,P6-M02;P6-M03;P6-M04,22,90,5710,33700
-P6-horn,G4,part qualified (qualification-unit tests passed),P6-T01;P6-T02;P6-T03;P6-T04;P6-T05;P6-T06;P6-T07;P6-T08,65,247,42910,198500
-P6-horn,G5,approved for flight or service,P6-T09,75,292,47910,228500
+part_id,gate,description,rows,day_low,day_high,cost_to_gate_low,cost_to_gate_high,day_mid,cost_to_gate_mid
+P1-injector,G1,feedstock accepted,P1-M01,10,25,450,7500,18,3975
+P1-injector,G2,"process locked (machine, parameters and heat treatment)",P1-P01;P1-P02;P1-P03;P1-P04;P1-P05;P1-P06,95,255,76890,361900,175,219395
+P1-injector,G3,design values in hand,P1-M02;P1-M03;P1-M04;P1-M05;P1-M06;P1-M07;P1-M08;P1-M09;P1-M10;P1-M11,95,265,195370,803900,180,499635
+P1-injector,G4,part qualified (qualification-unit tests passed),P1-T01;P1-T02;P1-T03;P1-T04;P1-T05;P1-T06;P1-T07;P1-T08,197,551,730870,3962400,374,2346635
+P1-injector,G5,approved for flight or service,P1-T09,227,641,760870,4212400,434,2486635
+P2-tank,G1,feedstock accepted,P2-M01,10,25,450,7500,18,3975
+P2-tank,G2,"process locked (machine, parameters and heat treatment)",P2-P01;P2-P02;P2-P03;P2-P04,95,255,69450,323500,175,196475
+P2-tank,G3,design values in hand,P2-M02;P2-M03;P2-M04;P2-M05;P2-M09;P2-M06;P2-M07;P2-M10;P2-M08;P2-P05,115,325,123810,537800,218,330805
+P2-tank,G4,part qualified (qualification-unit tests passed),P2-T01;P2-T02;P2-T03;P2-T04;P2-T08;P2-T07;P2-T06;P2-T11;P2-T05;P2-T09;P2-T12;P2-T13,148,422,229810,955300,285,592555
+P2-tank,G5,approved for flight or service,P2-T10,178,542,259810,1205300,360,732555
+P3-fuelnozzle,G1,feedstock accepted,P3-M01,10,25,450,7500,18,3975
+P3-fuelnozzle,G2,"process locked (machine, parameters and heat treatment)",P3-P01;P3-P02;P3-P03;P3-P04;P3-P05,100,260,76950,357500,180,217225
+P3-fuelnozzle,G3,design values in hand,P3-M02;P3-M03;P3-M04;P3-M05;P3-M06;P3-M07;P3-M08,115,300,194070,912300,208,553185
+P3-fuelnozzle,G4,part qualified (qualification-unit tests passed),P3-T01;P3-T02;P3-T03;P3-T04;P3-T05;P3-T06;P3-T07;P3-T08;P3-T09,305,880,2694970,23966300,592,13330635
+P3-fuelnozzle,G5,approved for flight or service,P3-T10,365,1060,2724970,24216300,712,13470635
+P4-pylonbracket,G1,feedstock accepted,P4-M01,10,25,450,7500,18,3975
+P4-pylonbracket,G2,"process locked (machine, parameters and heat treatment)",P4-P01;P4-P02;P4-P03;P4-P04,75,205,40850,174500,140,107675
+P4-pylonbracket,G3,design values in hand,P4-M02;P4-M03;P4-M04;P4-M05;P4-M06,100,270,78770,401300,185,240035
+P4-pylonbracket,G4,part qualified (qualification-unit tests passed),P4-T01;P4-T02;P4-T03;P4-T04;P4-T05;P4-T06,127,361,100670,595300,244,347985
+P4-pylonbracket,G5,approved for flight or service,P4-T07,157,481,130670,845300,319,487985
+P5-kickbracket,G1,feedstock accepted,P5-M01,10,25,150,2500,18,1325
+P5-kickbracket,G2,"process locked (machine, parameters and heat treatment)",P5-P01;P5-P02;P5-P03,40,120,22650,92500,80,57575
+P5-kickbracket,G3,design values in hand,P5-M02;P5-M03;P5-M04,60,180,26010,130300,120,78155
+P5-kickbracket,G4,part qualified (qualification-unit tests passed),P5-T01;P5-T02;P5-T03,67,201,32910,226800,134,129855
+P5-kickbracket,G5,approved for flight or service,P5-T04;P5-T05;P5-T06,492,2601,57910,366800,1546,212355
+P6-horn,G1,feedstock accepted,P6-M01,5,20,150,2500,12,1325
+P6-horn,G2,"process locked (machine, parameters and heat treatment)",P6-P01;P6-P02;P6-P03;P6-P04,20,70,4450,24700,45,14575
+P6-horn,G3,design values in hand,P6-M02;P6-M03;P6-M04,22,90,5710,33700,56,19705
+P6-horn,G4,part qualified (qualification-unit tests passed),P6-T01;P6-T02;P6-T03;P6-T04;P6-T05;P6-T06;P6-T07;P6-T08,65,247,42910,198500,156,120705
+P6-horn,G5,approved for flight or service,P6-T09,75,292,47910,228500,184,138205
