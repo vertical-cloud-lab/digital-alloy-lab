@@ -1,0 +1,10 @@
+step,set_ni_wt,measured_ni_wt,method,height_mm,HV1,iacs_pct,notes
+1,30,29.0,synthetic,2,,,synthetic
+2,25,25.0,synthetic,6,,,synthetic
+3,20,20.3,synthetic,10,,,synthetic
+4,15,16.0,synthetic,14,,,synthetic
+5,10,9.8,synthetic,18,,,synthetic
+6,7.5,7.6,synthetic,22,,,synthetic
+7,5,5.0,synthetic,26,,,synthetic
+8,2.5,2.5,synthetic,30,,,synthetic
+9,0,0.0,synthetic,34,,,synthetic

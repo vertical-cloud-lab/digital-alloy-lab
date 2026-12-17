@@ -54,10 +54,10 @@ full.
 3. **Powder is not what limits the trial.**
    - **At Utah:** the base plan uses about 60–70 g of each 0.5 kg lot at 50 % catchment, or 90–100 g counting the
      purges and the feeder heel (model, section 6).
-   - **At Mines:** the X2 uses about 0.50 kg of NAB and 0.58 kg of CuNi at 50 % catchment. The limit is filling its
+   - **At Mines:** the X2 uses about 0.51 kg of NAB and 0.59 kg of CuNi at 50 % catchment. The limit is filling its
      hoppers, which takes about 2 kg of each powder (ONR YIP Facilities attachment; see the sources below).
    - **NAB stock:** the lab holds about 0.70 kg of 45–150 µm NAB (model of the measured Oct 27–28 sieving). That
-     covers both sites if the X2 can run from a small charge (0.69 kg needed at 50 % catchment, section 8), but not
+     only just covers both sites if the X2 can run from a small charge (697 g needed at 50 % catchment, section 8), and not
      at 30 % catchment (0.99 kg). A full 2 kg fill needs about 2.1 kg of NAB, which means three more atomizer runs.
      Most of a fill comes back after the session if Mines returns it (question M3).
 4. **Buy before the trips** (model, section 7):
@@ -223,6 +223,10 @@ al. 2019 did, and are measured above the diluted zone.
 | CMT walls | density, sections, hardness, conductivity | as the laser walls, on blocks cut from the middle | BYU |
 | Powders, before and after the trip | size, flow, apparent density, O and N, shape | sieve or laser diffraction; Hall flow (ASTM B213); ASTM B212; inert-gas fusion; SEM | BYU and an outside lab |
 
+Results go into the templates in [`results/`](results/README.md). `results/ingest.py` turns them into thresholds,
+absorptance and the decision-map verdicts. On a synthetic trial drawn from the model, it recovers the absorptance
+to within 1.4 % for NAB and 2.3 % for CuNi.
+
 **Eddy current needs metal thickness: about 3 skin depths under the probe** (model, section 9).
 
 - At 60 kHz: NAB 2.9 mm, CuNi 90/10 2.7 mm, Cu 0.8 mm.
@@ -244,18 +248,18 @@ The full per-block budget is in [`powder_budget.csv`](powder_budget.csv), each s
 
 | Site | Feedstock | Used at 30 / 50 / 70 % catchment (g) | On hand needed (g) | Fits? |
 |---|---|---|---|---|
-| Utah MX | NAB | 94 / 61 / 47 | 124 / 91 / 77 | yes, in a 0.5 kg lot. With the full wall: 586 / 369 / 277 g, which does not fit at 30 % |
-| Utah MX | CuNi | 110 / 71 / 54 | 140 / 101 / 84 | yes. With the full wall: 680 / 427 / 318 g |
-| Mines X2 | NAB | 763 / 498 / 384 | 2,000 (hopper fill) | the fill sets the need |
-| Mines X2 | CuNi | 888 / 577 / 444 | 2,000 | 934 g at 50 % with the local-shielding wall |
+| Utah MX | NAB | 94 / 62 / 47 | 124 / 92 / 77 | yes, in a 0.5 kg lot. With the full wall: 586 / 370 / 277 g, which does not fit at 30 % |
+| Utah MX | CuNi | 111 / 72 / 56 | 141 / 102 / 86 | yes. With the full wall: 681 / 428 / 319 g |
+| Mines X2 | NAB | 770 / 505 / 391 | 2,000 (hopper fill) | the fill sets the need |
+| Mines X2 | CuNi | 896 / 585 / 452 | 2,000 | 942 g at 50 % with the local-shielding wall |
 | Mines X2 | Cu, C71500 | 40 / 25 / 18 each | 2,000 each | the fill sets the need |
 | Mines CMT | ERCuNiAl | 838 | 1,047 | one spool |
 | TIG | 99.99 % Cu | 1,057 | 1,321 | 2 kg |
 
 **Small charge against a full fill.** NAB is the one feedstock where the lab's stock might cover both sessions.
 
-- **With a small charge on the X2** (100 g heel, estimate), it needs 689 g at 50 % catchment against about 703 g on
-  hand. That is too tight to rely on: it does not cover 30 % catchment (987 g).
+- **With a small charge on the X2** (100 g heel, estimate), it needs 697 g at 50 % catchment against about 703 g on
+  hand. That is too tight to rely on: it does not cover 30 % catchment (994 g).
 - **With a full 2 kg fill,** three more atomizer runs are needed, at 682 g of 45–150 µm powder per run at the
   Oct 27 yield (model, section 7).
 - **The fill is a float, not a cost:** about 1.4–1.5 kg of each 2 kg fill is left after the session. Bringing it home
@@ -315,6 +319,8 @@ The full per-block budget is in [`powder_budget.csv`](powder_budget.csv), each s
 cd custom-ded/trials
 python plan.py          # writes matrix.csv, powder_budget.csv, lots.csv, feedstock_totals.csv and out/
 python check_trials.py  # checks the plan's own numbers
+python results/ingest.py               # after the sessions: thresholds, absorptance and the decision map
+python results/ingest.py --make-example  # the same on a synthetic trial (results/example/)
 ```
 
 Outputs: [`matrix.csv`](matrix.csv), [`powder_budget.csv`](powder_budget.csv), [`lots.csv`](lots.csv),

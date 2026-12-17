@@ -1,0 +1,17 @@
+test_id,machine,feedstock,power_W,speed_mm_s,layer_h_mm,layers,fused,width_mm,height_mm,notes
+X2-NAB-TW,X2,NAB,300,10,0.40,20,no,,,synthetic
+X2-NAB-TW,X2,NAB,450,10,0.40,20,no,,,synthetic
+X2-NAB-TW,X2,NAB,600,10,0.40,20,yes,,,synthetic
+X2-NAB-TW,X2,NAB,750,10,0.40,20,yes,,,synthetic
+X2-CuNi-TW,X2,CuNi,300,10,0.40,20,no,,,synthetic
+X2-CuNi-TW,X2,CuNi,400,10,0.40,20,no,,,synthetic
+X2-CuNi-TW,X2,CuNi,550,10,0.40,20,yes,,,synthetic
+X2-CuNi-TW,X2,CuNi,750,10,0.40,20,yes,,,synthetic
+MX-NAB-TW,MX,NAB,75,10,0.12,40,no,,,synthetic
+MX-NAB-TW,MX,NAB,125,10,0.12,40,yes,,,synthetic
+MX-NAB-TW,MX,NAB,150,10,0.12,40,yes,,,synthetic
+MX-NAB-TW,MX,NAB,225,10,0.12,40,yes,,,synthetic
+MX-CuNi-TW,MX,CuNi,75,10,0.12,40,no,,,synthetic
+MX-CuNi-TW,MX,CuNi,100,10,0.12,40,no,,,synthetic
+MX-CuNi-TW,MX,CuNi,150,10,0.12,40,yes,,,synthetic
+MX-CuNi-TW,MX,CuNi,200,10,0.12,40,yes,,,synthetic

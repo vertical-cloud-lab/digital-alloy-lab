@@ -93,7 +93,7 @@ Best regards,
 **Notes for Sterling, not for the e-mail:**
 
 - **M3 matters most.** If the X2 can run from a small charge, the lab's current NAB stock covers both sessions
-  (about 0.69 kg needed against 0.70 kg at 50 % catchment). If it can't, three more atomizer runs are needed.
+  (697 g needed at 50 % catchment against about 703 g on hand). If it can't, three more atomizer runs are needed.
 - **M2 sets the X2's thresholds.** The plan uses Purdue's 1.2 mm spot as a proxy. With a 2 mm spot every threshold
   rises about 1.8 times (`plan.py` summary section 1c).
 - ADAPT's [capabilities page](https://adapt.mines.edu/capabilities/) is the public source for the X2 (1 kW, four

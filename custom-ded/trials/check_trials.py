@@ -11,7 +11,8 @@
 7. every cold-plate track ladder has a rung below the band, and one in it where the machine reaches the band;
 8. every question number cited in the plan exists in outreach/;
 9. the figures quoted in the README, schedule and decision map match the outputs;
-10. no e-mail addresses or phone numbers (../../scripts/edison_redact.py --check).
+10. no e-mail addresses or phone numbers (../../scripts/edison_redact.py --check);
+11. results/ingest.py recovers the absorptance of a synthetic trial within 5 %, and results/example is current.
 """
 
 import csv
@@ -141,8 +142,23 @@ want = {f"{hours['X2']:.1f} machine hours": readme, f"{hours['MX']:.1f} h": read
 dec = rows("out/decision_thresholds.csv")
 x2_1kw = [float(d["x2_threshold_at_or_below_W"]) for d in dec if d["laser"] == "1 kW" and d["case"].startswith("plate")]
 want[f"about {round(sum(x2_1kw) / len(x2_1kw), -1):.0f} W"] = dmap
+lots = {(x["site"], x["feedstock"], x["scope"]): x for x in rows("lots.csv")}
+for site, fk in (("Utah", "NAB"), ("Utah", "CuNi"), ("Mines", "NAB"), ("Mines", "CuNi")):
+    x = lots[(site, fk, "base")]
+    want[f"| {x['used_g_ce30']} / {x['used_g_ce50']} / {x['used_g_ce70']} |"] = readme
+small = re.search(r"\| 50% \| [0-9]+ \| [0-9]+ \| ([0-9]+) \|", summary).group(1)
+want[f"{small} g needed at 50 % catchment"] = readme
 absent = [k for k, doc in want.items() if k not in doc]
 check("figures quoted in the docs match the outputs", not absent, "; ".join(absent))
+
+# 11. the ingest script recovers a synthetic trial, and the committed example is current
+ex = sorted((HERE / "results" / "example").rglob("*.*"))
+ex_before = {p: p.read_bytes() for p in ex}
+r = subprocess.run([PY, str(HERE / "results" / "ingest.py"), "--make-example"], cwd=HERE, capture_output=True, text=True)
+check("ingest.py recovers the synthetic absorptance within 5 %", r.returncode == 0,
+      (r.stdout.strip().splitlines() or [""])[-1] + (r.stderr.strip()[-200:] if r.returncode else ""))
+ex_stale = [p.name for p in ex if p.read_bytes() != ex_before[p]]
+check("results/example is current", ex and not ex_stale, ", ".join(ex_stale))
 
 # 10. contacts
 red = ROOT / "scripts" / "edison_redact.py"
