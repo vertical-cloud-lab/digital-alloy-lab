@@ -22,8 +22,10 @@ def test_startup_sequence(rig):
     assert pct_then < g.trace_open_below_pct * 1.05
     at_heat = max((x for x in samples if x["t"] <= t_state["HEAT"]), key=lambda x: x["t"])
     assert at_heat["o2_ppm"] < g.o2_start_ppm * 1.1
-    # the study expects 13-31 min to reach 1000 ppm (2-5 x perfect mixing at 20 L/min)
-    assert 5 * 60 < s["times_s"]["purge_s"] < 31 * 60
+    # #493: through G9's low diffuser the purge CFD (R3.3) reaches 1000 ppm in 3.1 min (box average) and 3.4 min at
+    # the exhaust, where the trace cell samples; the cell's 90 s of sampling and its lag come on top
+    assert 2.5 * 60 < s["times_s"]["purge_s"] < 5 * 60
+    assert not r.w.diffuser_purge                 # purged: the nozzle has taken over the argon
     # homing happens hot, after the heat-up, and ends at the build start
     assert t_state["HEAT"] < t_state["HOME"] < t_state["READY"]
     at_home = [x for x in samples if t_state["HOME"] <= x["t"] <= t_state["READY"]]
