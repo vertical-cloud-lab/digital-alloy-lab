@@ -90,8 +90,9 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Powder, argon and room gear, unchanged:** respirators, a flame-resistant coat, bonding, non-sparking tools, a
     spill kit, storage, cylinder brackets, the O₂ bump test, lockout, first aid and an eyewash. CB 154 may already
     have the Class D extinguisher, the O₂ monitor, a qualifying vacuum, the eyewash and first aid; EHS is asked.
-  - **Cost:** FT-1 now comes to $48,500–78,000, with the trimmed kit and #408's and #409's lines (§3.8). With #412's
-    full kit, before those lines, it was $55,000–89,000.
+  - **Cost:** FT-1 now comes to $51,000–81,000, with the trimmed kit, #408's and #409's lines, and the building-water
+    loop (L10w) counted in place of the chiller (L10; issue 493) (§3.8). With #412's full kit, before those lines, it
+    was $55,000–89,000.
 
 - **Fixturing and stability (#409, 2026-12-12)** ([`fixturing.md`](analysis/out/fea/fixturing.md)).
   - **The bench.** The machine now stands on a real bench, Global Industrial's 606987BL: 72 × 36 in., a 1-3/4 in.
@@ -145,9 +146,9 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
     FreeCAD CAM: **81–164 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost:** **$48,500–78,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
-    digitizer) and FT-1T3's bed, **$41,500–69,000 without the monitoring set** (nearest $500, `out/summary.md`,
-    2026-12-13), against $70.5k–154.1k for PR 266's BOM. The safety kit is $7,500–11,500 of it, trimmed on 2026-12-13
+  - **Cost:** **$51,000–81,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
+    digitizer) and FT-1T3's bed, **$44,000–72,000 without the monitoring set** (nearest $500, `out/summary.md`,
+    2026-12-17, with the building-water loop L10w in place of the chiller L10, issue 493; $48,500–78,000 before), against $70.5k–154.1k for PR 266's BOM. The safety kit is $7,500–11,500 of it, trimmed on 2026-12-13
     from #412's $15,500–25,500 (§3.7a). Before #412's kit, FT-1 came to $42,500–67,500.
     Round 3, before FT-1T3, had $30.6k–49.8k; its rise was the shop time on v2's pieces.
   - **Time:** first tracks at 3.2–9.0 weeks, **first coupons at 4.2–11.0 weeks** and FT-1T3's first bars at
@@ -156,8 +157,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     11 working days, every piece is ready when the build needs it: first coupons at 3.5 weeks at the expected hours,
     4.6 at the high ones** ([`fab/out/plan.md`](fab/out/plan.md)). One person gives 5.5 weeks.
 - **FT-0 is FT-1's first half:** the same optics, box and heated plate without the stages, spread by hand with a 48 mm
-  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $35,000–57,500** ($28,500–50,000
-  without monitoring, with the safety kit as trimmed on 2026-12-13; $41,500–68,500 with #412's full kit), and it is
+  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $37,500–60,500** ($31,000–53,000
+  without monitoring, with the safety kit as trimmed on 2026-12-13 and the loop L10w in place of the chiller; $41,500–68,500 with #412's full kit), and it is
   worth doing even if FT-1 follows, because it checks the used laser chain inside its
   return windows.
 - **What FT-1 gives up**, all of which can come back later:
@@ -646,8 +647,9 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     backup, L1b (YLR-200-SM-EOS, $2,450), was still listed on 2026-12-10. Its photos show L1's 6U water-cooled chassis
     and connector strip (not the 4RU of IPG's brochure for the standard YLR-200), made in June 2009 for 230 VAC, 10 A;
     `P["laser"] = "L1b"` draws it in L1's place.
-  - **L1 is a 6U (266 mm), water-cooled chassis** with no fans, its water in and out on the back, so the chiller
-    (L10) is needed. Its process fiber leaves from the back through a ribbed bend restrictor and ends in IPG's own
+  - **L1 is a 6U (266 mm), water-cooled chassis** with no fans, its water in and out on the back, so it needs
+    cooling water: the building chilled-water loop L10w (Sterling dropped the chiller, L10, on 2026-12-16; a
+    CW-6000DN is the fallback if Facilities refuses, [`cooling/`](cooling/README.md)). Its process fiber leaves from the back through a ribbed bend restrictor and ends in IPG's own
     collimator, so L2 (a QBH collimator) isn't needed. MK-22b, now an adapter on the scan head's input plate, holds
     the collimator, bored to its measured diameter.
   - **The fiber's minimum bend radius is 100 mm unstressed, 200 mm stressed** (IPG's YLR user guide, p. 92). Its route,
@@ -678,14 +680,15 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     system used a 400 watt laser. We did not test this scanner separately." It comes with an objective of unknown focal
     length (Photonic Devices, marked "5428AO-A"), an adjustable focusing input lens, a goniometer-adjustable input mirror
     and a **water-cooled entrance aperture**, and no cables or manual. So the LINOS lens is only needed if the included
-    objective's focal length is wrong, and the aperture needs water (parts line L10).
+    objective's focal length is wrong, and the aperture needs water (parts line L10w).
   - **RTC5:** "tested using an IPG Photonics YLR-Series Laser System and is in good working condition" (P/N 117540.04,
     0–10 V analog out, 16-bit digital I/O). That is the same laser family as L1. **Round 2 drops it:** its head
     connector speaks only SL2-100, and the hurrySCAN 25 (SCANLAB test sticker dated 24.10.03) is an XY2-100 head. The
     used RTC4 PCIe ($400, eBay 366737163447) drives it natively ([`control/`](control/README.md) §6).
   - **YLR-400-SM-EOS:** "USED - GOOD CONDITION", "Unit in mint condition", "All warranty seals are in place", a 100 lb
     crate. Cooling, supply voltage, hours and the fibre end are not stated. If it is water-cooled it needs a ~1.5–3 kW
-    chiller, which parts line L10 allows for (up to $1.5k, estimate).
+    chiller, which parts line L10 allowed for (up to $1.5k, estimate). It is, and since 2026-12-16 the building
+    chilled-water loop L10w cools it instead (issue 493).
 - **Each of these is under BYU's $3,500 PCard limit** ([finserve.byu.edu](https://finserve.byu.edu/paying-for-goods-and-services)),
   so none waits for a purchase order. Whether a PCard may be used on eBay was not checked.
 - **Check each inside its return window.** On arrival, only what needs no emission: the label, the interface, the
@@ -1070,14 +1073,15 @@ the supervisor doesn't read SIGN_LIT.
 
 ### 3.8 Parts and cost
 
-From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-13 with the trimmed safety kit), each line rounded to
+From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-13 with the trimmed safety kit, and 2026-12-17 with
+the building-water loop L10w counted in place of the chiller L10, issue 493), each line rounded to
 the nearest $500 on its own (so the groups need not add up to the total; exact sums in [`out/costs.csv`](out/costs.csv)).
 Since FT-1T3 (2026-12-09), FT-1 carries the three-bar bed, the X-LSM150B, the Ø100 window, the 600 W heater supply and
 the 86 L/min gas line; FT-0 and FT-1V keep the Ø40.
 
 | Group | FT-0 | FT-1 (FT-1T3 bed) | FT-1V |
 |---|---:|---:|---:|
-| Laser and optics (used) | $6,500–9,500 | $6,500–9,500 | $6,000–8,500 |
+| Laser and optics (used; with the cooling loop L10w) | $9,000–12,500 | $9,000–12,500 | $8,500–11,500 |
 | Scan control and computing | $2,500–5,000 | $2,500–5,000 | $2,500–5,000 |
 | Motion | $0–0 | $6,000–6,500 | $6,000–6,000 |
 | Enclosure and chamber | $2,000–2,500 | $2,000–3,000 | $12,000–14,500 |
@@ -1088,8 +1092,9 @@ the 86 L/min gas line; FT-0 and FT-1V keep the Ø40.
 | Glovebox (if the lab has none free) | $0–2,500 | $0–2,500 | $0–2,500 |
 | Monitoring (camera, lights, photodiode, AE, digitizer) | $6,000–7,500 | $7,000–9,000 | $6,500–8,500 |
 | Bench and fixturing (#409) | $1,500–2,000 | $1,500–2,000 | $1,500–2,000 |
-| **Total** | **$35,000–57,500** | **$48,500–78,000** | **$54,500–82,000** |
-| Total without monitoring | $28,500–50,000 | $41,500–69,000 | $48,000–73,500 |
+| **Total** | **$37,500–60,500** | **$51,000–81,000** | **$57,000–85,000** |
+| Total without monitoring | $31,000–53,000 | $44,000–72,000 | $50,500–76,500 |
+| With the chiller L10 counted instead of the loop (2026-12-13, before issue 493) | $35,000–57,500 | $48,500–78,000 | $54,500–82,000 |
 | With #412's full kit (2026-12-12), before #408's and #409's lines | $41,500–68,500 | $55,000–89,000 | $61,500–93,500 |
 | Before #412's safety kit (2026-12-12) | $29,000–46,500 | $42,500–67,500 | $49,000–71,500 |
 | Round 3 (2026-11-28), before FT-1T3 | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
@@ -1461,7 +1466,8 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
    chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
    about $4.1k–5.5k with freight and a collimator if needed; three of the four are returnable, and every route uses
    them, including PR 266's. **L1's listing ended on 2026-12-06** (#348); the backup L1b was still listed on
-   2026-12-10. Both are water-cooled, so either needs the chiller (L10). SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
+   2026-12-10. Both are water-cooled, so either needs cooling water: the building loop (L10w, Sterling 2026-12-16), or the
+   CW-6000DN chiller if Facilities refuses the tie-in. SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
    driver package comes with it.
 4. **Staff the shop.** FT-1's parts are 81–166 shop hours on CAD v2 ([`fab/`](fab/)). Two people who program and cut
    full time for the first 11 working days keep FT-1's first coupons at 3.5 weeks (4.6 at the high hours); one person

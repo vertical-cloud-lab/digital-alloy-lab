@@ -657,6 +657,7 @@ def costs():
     for opt in OPTIONS:
         lo = hi = 0.0
         by_vendor: dict[str, float] = {}
+        many = 0.0     # #493: a row bought from several vendors, each its own order (L10w's loop parts): on cards
         groups: dict[str, list[float]] = {}
         for r in rows:
             q = float(r[opt] or 0)
@@ -669,9 +670,12 @@ def costs():
             g[0] += q * ul
             g[1] += q * uh
             if r["part_number"] not in ("(labour)", "(labor)"):   # internal shop time is not a purchase
-                by_vendor[r["vendor"]] = by_vendor.get(r["vendor"], 0.0) + q * uh
+                if r["vendor"].startswith("various ("):
+                    many += q * uh
+                else:
+                    by_vendor[r["vendor"]] = by_vendor.get(r["vendor"], 0.0) + q * uh
         po = {v: round(t) for v, t in by_vendor.items() if t >= PO_LIMIT}
-        card = round(sum(t for v, t in by_vendor.items() if t < PO_LIMIT))   # everything else goes on cards (high prices)
+        card = round(sum(t for v, t in by_vendor.items() if t < PO_LIMIT) + many)   # everything else goes on cards (high prices)
         res[opt] = dict(low=round(lo), high=round(hi), groups={k: (round(a), round(b)) for k, (a, b) in groups.items()},
                         po_vendors=po, card_total=card,
                         low_r=r500(lo), high_r=r500(hi), groups_r={k: (r500(a), r500(b)) for k, (a, b) in groups.items()},
