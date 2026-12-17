@@ -108,6 +108,19 @@ emissivities and exposed areas are estimates, so read the results as screening n
   fixtures must float (the design's pins do).
 - The model is unmeasured: log the screw's temperature and a dial indicator reading at the first heat-up.
 
+## Z brake and limit wiring (estimate; nothing bought or tested)
+
+- **Z load:** 14.9 kg is 146 N down. A 1605 screw (5 mm lead) has an efficiency near 0.9, so it back-drives and the
+  head would fall when the motor loses power. The brake on the Z motor (2.8 N·m, 24 V, released when energized) holds
+  it; the fall-back is a gas spring or counterweight carrying about 90 % of the head.
+- **Brake wiring:** the 24 V brake coil runs from a relay on the 7I84U output, in series with the safety chain's
+  contact, so any trip or power loss drops the brake. LinuxCNC releases it before enabling the drive and sets it
+  after disabling (a 100 ms delay each way, estimate).
+- **Limits and homing:** one normally closed limit switch at each end of X, Y and Z, wired in series per axis on the
+  7I84U inputs, plus a home switch on one end of each axis (the BOM's M05 has the switches). Z homes first (up), then
+  X and Y. Normally closed so a cut wire stops motion.
+- **Hard stops:** the module's end blocks stop the carriage mechanically; set software limits inside the switches too.
+
 ## Proposed BOM changes (for the integration step; `bom.csv` not edited)
 
 Old values are from the audited BOM ([`../../../design/audit/bom_audited.csv`](../../../design/audit/bom_audited.csv)).
@@ -130,7 +143,7 @@ Together these add about $2,000 to the audited BOM's Motion subtotal (exact valu
     track plan: build weeks 6-9).
 - **For the controls study:** the Mesa 7I96S was out of stock at 04:14 UTC. The three drives' alarm outputs need
   three more inputs, which go on the 7I84U.
-- **For the CAD children (ping 7: motion, bed and heater):** the table model above gives the loads and temperatures to draw against. Still to answer: Z brake and limit wiring.
+- **For the CAD children (ping 7: motion, bed and heater):** the table model above gives the loads and temperatures to draw against. The brake and limit wiring above needs their I/O counts checked by the controls study.
   - The BOM's T03 lists a water-cooled base plate under the heater, but the CAD doesn't draw one. Is there one?
   - FUYU's folded-motor FSL120 drawing (FSL120-X) is still unread.
 
@@ -141,7 +154,7 @@ Together these add about $2,000 to the audited BOM's Motion subtotal (exact valu
 - Not done (checkpoint 2 and extensions):
   - a live price for the 48 V 350 W supply (TRC answered 429, DigiKey has no listing of that exact part; the BOM's M04 stands);
   - an igus drylin price (its search page shows none and its product pages returned 404);
-  - the Z brake and the homing and limit wiring.
+  - a check of the brake and limit wiring against the controls study's I/O count (`custom-ded/pareto/subsystems/controls/`).
 
 ## Reads
 
