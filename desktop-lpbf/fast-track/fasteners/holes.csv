@@ -1,4 +1,4 @@
-row,pid,part,dia,n,fab_hole,what_goes_in,pr473_resolution,joint_id,screw,washer,nut_or_thread,torque
+row,pid,part,dia,n,fab_hole,what_goes_in,bom_resolution,joint_id,screw,washer,nut_or_thread,torque
 0,B5,"Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",6.81,4,(bought 30-4302s),"the two brackets' M6 holes: 2 legs on B5's plate, 2 on the mast",drawn in the same part,B5-BRK,"M6 x 12 button head, 18-8",-,the plate's M6 taps (4; missing from B5's drawing) and 13117 in the mast (2),4.5 N·m (model: fasteners/torques.csv TS-M6-BH)
 1,MK-03,"Well block, Ø40.00 bore (MK-03)",2.5,11,"MK-03 C (4), D (2), E (2), F (3)",M3 taps,"counted, not drawn",MK03-STANDOFF,"M3 x 35 socket head, 316",-,MK-03's M3 taps (C),0.35 N·m (estimate: fasteners/torques.csv CE-M3-SH)
 2,MK-04,Heater plate Ø39.8 x 24 (MK-04),1.6,3,MK-04 C,M2 taps for the substrate,"counted, not drawn",SUB40,"M2 x 8 flat head, 316 (ISO 10642)",-,MK-04's M2 taps (C),0.15 N·m (model: fasteners/torques.csv AL-M2-FH-HOT)
