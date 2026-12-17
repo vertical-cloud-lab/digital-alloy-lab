@@ -100,8 +100,11 @@ def overlay_prices(rows):
                 r["pack_usd_live"] = float(m["price_usd"])
                 r["ext_live"] = round(MONEY(r["packs"]) * float(m["price_usd"]), 2)
     for d in read(DIGIKEY):
-        notes[d["bom_id"]] = (f"Digi-Key read live Dec 17 05:55-06:00 UTC: ${float(d['price_usd_qty1']):.2f} at qty 1, "
-                              f"lead {d['lead_time_mfr_std']}" + (f", {d['stock_note']}" if d["stock_note"] else ""))
+        api = d["read_utc"].startswith("2026-12-17T06:30")
+        notes[d["bom_id"]] = (f"Digi-Key {'API Dec 17 ~06:30 UTC' if api else 'read live Dec 17 05:55-06:00 UTC'}: "
+                              f"${float(d['price_usd_qty1']):.2f} at qty 1"
+                              + (f", maker's lead {d['lead_time_mfr_std']}" if d["lead_time_mfr_std"] else "")
+                              + (f", {d['stock_note']}" if d["stock_note"] else ""))
         for r in rows:
             if r["bom_id"] == d["bom_id"]:
                 q = MONEY(r["qty_FT-1"]) + MONEY(r["spares"])
@@ -535,10 +538,13 @@ a little from the single prices in the sections below. Prose rounds to the neare
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
   - **Substituted:** {subs}: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
-  - **Interlock parts: buy them where they're in stock, not from Digi-Key** (17 and 27 week leads there). Findchips,
-    Dec 17 06:11 UTC: the Omron G9SE-201 safety relay, 30 at Onlinecomponents.com / Master Electronics ($217.00) or
-    924 at Newark ($300.36); the IDEC FB3W-413Z control box, 17 at RS, formerly Allied ($54.61). It's a 4-hole box,
-    which fits the station's four operators. Confirm the counts at checkout: those pages refused the rig.
+  - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
+    stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
+    Onlinecomponents.com has 30 at $217.00 if the lower price matters. The IDEC FB3W-413Z control box has none at
+    Digi-Key (27 weeks): buy it from RS, formerly Allied (17 in stock, $54.61, Findchips, Dec 17 06:12 UTC), or
+    another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
+  - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
+    in the first Digi-Key batch.
   - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
     buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
 

@@ -38,16 +38,16 @@ the tables give each sum to the dollar.
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,254 | $10,261 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,354 | |
-| **Now:** bought for the first working FT-1 (Ø40 bed) | **$31,122** | |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,413 | |
+| **Now:** bought for the first working FT-1 (Ø40 bed) | **$31,180** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,661; ME Orders and POs are exempt) | $571 | |
-| **Now, total against the $35,000 cap** | **$32,102** | |
-| Headroom under the cap | $2,898 | |
-| Now, if tax were charged on everything | $33,850 | |
+| **Now, total against the $35,000 cap** | **$32,161** | |
+| Headroom under the cap | $2,839 | |
+| Now, if tax were charged on everything | $33,913 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,283** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
-| **Full machine, now + later** | **$58,405** | |
+| **Full machine, now + later** | **$58,463** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -244,11 +244,11 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Bench and base frame | $1,711 | $1,711 | $0 |
 | Gas nozzle and exhaust | $1,661 | $574 | $1,087 |
 | Scan-head frame | $1,454 | $1,454 | $0 |
-| Safety chain | $1,162 | $1,162 | $0 |
+| Safety chain | $1,221 | $1,221 | $0 |
 | Raw stock for made parts | $865 | $745 | $119 |
 | Build consumables | $398 | $398 | $0 |
 | Added lines (substitutes) | $0 | $3,860 | $0 |
-| **total** | **$61,354** | **$31,122** | **$27,283** |
+| **total** | **$61,413** | **$31,180** | **$27,283** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull
@@ -280,21 +280,31 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
   [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv). The Weidmüller SSR (B0398) is $35.79 at quantity 1, against
   $15.84 in the BOM, so eight of them cost $160 more. Two interlock parts show long leads at Digi-Key with no stock
   figure: the Omron G9SE-201 safety relay (17 weeks) and the IDEC FB3W-413Z control box (27 weeks).
+- **Digi-Key's API** (Sterling's follow-up, about 06:30 UTC; Digi-Key is the data source): 11 rows, now also in
+  `digikey-2026-12-17.csv`. Every price matches the BOM's.
+  - **The G9SE-201 has 215 in stock.** The 17 weeks is the maker's lead, so the relay stays on the Digi-Key order at
+    $275.29.
+  - **The FB3W-413Z has none** (27 weeks), so it comes from RS (below) or another in-stock 4-hole 22 mm box.
+  - **The Omega CN708 limit controller has only 6** (12 weeks after that): order it in the first Digi-Key batch.
+  - **The Raspberry Pi HQ camera has none** (26 weeks). It's in the deferred layer-camera set, so it doesn't hold up
+    FT-1; find stock or a substitute when that set is bought.
 - **Second pass, through the lab Pi rig** (06:08-06:14 UTC, [`reads-2026-12-17.csv`](reads-2026-12-17.csv)):
-  - **Both interlock parts are in stock elsewhere** (Findchips, which lists authorized distributors' stock). The
-    G9SE-201: 30 at Onlinecomponents.com / Master Electronics ($217.00), 924 at Newark ($300.36), 12 at Heilind
-    ($252.00) and 17 at RS ($280.80). The FB3W-413Z: 17 at RS, formerly Allied ($54.61), and none at Newark, Mouser,
-    Sager or Master. The plan now prices them at $217.00 and $54.61. The distributors' own pages refused the rig, so
-    confirm the count at checkout. Every listing calls the FB3W-413Z a 4-hole box, which fits the station's four
+  - **Both interlock parts are in stock away from Digi-Key** (Findchips, which lists authorized distributors' stock).
+    The G9SE-201: 30 at Onlinecomponents.com / Master Electronics ($217.00), 924 at Newark ($300.36), 12 at Heilind
+    ($252.00) and 17 at RS ($280.80); since Digi-Key has 215, the plan keeps it there. The FB3W-413Z: 17 at RS,
+    formerly Allied ($54.61), and none at Newark, Mouser, Sager or Master; the plan buys it from RS at $54.61. The
+    distributors' own pages refused the rig, so confirm the count at checkout. Every listing calls the FB3W-413Z a 4-hole box, which fits the station's four
     operators (E-stop, key switch, RESET, EMISSION lamp). `bom-full` row B0426 said 3 holes; its text now says 4.
   - **The chiller:** $999 at Cloudray (above), against the $2,000 estimate.
   - **The piston and the PC:** StepperOnline, AutomationDirect and Reebelo confirmed their prices and stock.
   - **Blocked, not retried:** eBay answered with a 403 error page (Sterling's read of the used Zaber stands), and
     Amazon answered the second page with a notice that access by an unauthorized AI agent violates its Conditions of
     Use, so this pass read no more Amazon pages. Newark, RS and Onlinecomponents.com returned 403.
-- **"Re-read pending":** every other row from a vendor that blocks the runner (McMaster, Digi-Key, Mouser, Galco,
-  Newark, Phoenix Contact, Wolf Automation) keeps its earlier price and says so in `out/plan-rows.csv`, `parts.csv`
-  and `bom-full.csv`. Digi-Key's and Mouser's API reads come later (PR 546).
+- **"Re-read pending":** a row from a vendor that blocks the runner (McMaster, Digi-Key, Mouser, Galco, Newark,
+  Phoenix Contact, Wolf Automation) that none of these reads covered keeps its earlier price, and says so in
+  `out/plan-rows.csv`, `parts.csv` and `bom-full.csv`. After the reads above, only one `now` row is left: Phoenix
+  Contact's UM 72 module carrier (B0373, $20). Once PR 546 is merged, runs can read Digi-Key's API themselves;
+  Mouser's key comes next.
 - **Tax:** BYU's Utah sales-tax exemption covers ME Orders and purchase orders. Card and eBay buys are taxed here at
   Provo's 7.45 % (eBay collects Utah's tax); the summary also shows the total if tax were charged on everything.
 - **Shipping:** counted where a page showed it (the laser's freight at the high end of OCO's $300-600, the scan head,
@@ -307,7 +317,7 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 | [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub), category, risk, when it's bought later, what it gives up, evidence |
 | [`adds.csv`](adds.csv) | the 21 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
-| [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine |
+| [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine, and Digi-Key's API reads from his follow-up (Digi-Key is the data source) |
 | [`reads-2026-12-17.csv`](reads-2026-12-17.csv) | this run's second pass through the lab Pi rig: in-stock distributors, the chiller, the piston parts, and the pages that refused |
 | [`out/plan-rows.csv`](out/plan-rows.csv) | every order row and added line with its phase (now, later, dropped), source, cost now and later, and price status |
 | [`out/cuts.csv`](out/cuts.csv) | every decision with dollars saved, risk and dollars per unit of risk |

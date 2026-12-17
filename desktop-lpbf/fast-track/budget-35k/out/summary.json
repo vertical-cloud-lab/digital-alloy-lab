@@ -1,28 +1,28 @@
 {
   "cap": 35000.0,
   "before_hardware_order_rows": 61254.49,
-  "before_hardware_with_dec17_reads": 61354.22,
+  "before_hardware_with_dec17_reads": 61412.51,
   "services_order_rows": 10260.97,
-  "now_hardware": 31121.55,
+  "now_hardware": 31179.84,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7661.33,
   "now_sales_tax": 570.77,
-  "now_total": 32102.48,
-  "headroom": 2897.52,
-  "now_total_if_tax_on_everything": 33850.27,
+  "now_total": 32160.77,
+  "headroom": 2839.23,
+  "now_total_if_tax_on_everything": 33912.9,
   "later_hardware": 27283.3,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58404.85,
+  "full_machine_hardware": 58463.14,
   "passes": true,
   "order_list_under_cap_by_group": {
     "soon": 12167.98,
     "wait": 2448.31,
-    "now": 13277.86
+    "now": 13336.15
   },
-  "order_now_total": 13277.86,
+  "order_now_total": 13336.15,
   "order_soon_total": 12167.98,
   "order_wait_total": 2448.31,
-  "order_list_total_now": 27894.15,
+  "order_list_total_now": 27952.44,
   "not_on_order_list_now": 3227.4,
   "by_area": {
     "Lab safety equipment": {
@@ -86,8 +86,8 @@
       "later": 0.0
     },
     "Safety chain": {
-      "before": 1162.36,
-      "now": 1162.36,
+      "before": 1220.65,
+      "now": 1220.65,
       "later": 0.0
     },
     "Raw stock for made parts": {
