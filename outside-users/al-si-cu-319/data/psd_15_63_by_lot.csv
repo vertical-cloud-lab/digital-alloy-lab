@@ -1,0 +1,9 @@
+lot,what,alloy,particles,fields,mass_pct_15_63,mass_pct_15_63_ci_particles,mass_pct_15_63_ci_fields,number_pct_15_63,mass_pct_lt15,mass_pct_gt63,mass_pct_gt250,vol_d10_um,vol_d50_um,vol_d90_um,max_ecd_um,basis
+k7m2q9,"NAB (C63000), Oct 27",nab,5937,9,30.5,27.4-34.0,14.2-53.6,83.1,0.01,69.5,8.8,45.8,103.6,207.9,300.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+4yghtr,"Al 6063, Oct 6",al6063,1101,2,11.7,10.2-13.5,6.3-18.0,52.1,0.01,88.3,0.0,61.0,97.4,149.9,198.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+c3k0n5,"Al 4047, Oct 22",al4047,725,2,3.9,3.1-4.9,3.3-4.6,19.9,0.0,96.1,4.9,70.7,105.8,205.1,281.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+abc57t,"Al, lot not recorded",al?,976,2,11.2,9.7-12.9,8.4-14.1,33.3,0.0,88.8,0.0,62.2,84.1,130.8,171.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+9fxeqt,"Al, lot not recorded",al?,424,2,2.3,1.7-3.0,0.5-4.2,38.9,0.0,97.7,11.0,99.2,161.4,256.5,297.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+09pol5,"Al, lot not recorded (Oct 28 images)",al?,1002,2,3.0,2.3-3.9,2.2-4.0,37.1,0.05,97.0,20.3,80.3,141.1,284.4,311.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+by02uy,"Al, lot not recorded (Oct 28 images)",al?,491,2,1.9,1.4-2.5,1.6-2.3,22.4,0.01,98.1,0.0,84.1,126.8,179.3,234.0,"measurement (SEM, of the powder on one stub; not of the charge)"
+lo7ty1,"Al, lot not recorded (Oct 28 images)",al?,533,1,1.6,1.1-2.2,one field,37.2,0.06,98.4,4.4,101.4,159.1,218.9,251.0,"measurement (SEM, of the powder on one stub; not of the charge)"

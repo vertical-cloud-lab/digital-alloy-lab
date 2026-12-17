@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Numbers behind the 319-type bar request (issue 480): rod fit, charge per run, runs, 15-63 um yield.
+
+Everything this script reads is already in the repo or quoted from a pinned record, and every output
+says whether it is a measurement, a calculation from measurements, a literature value or an estimate.
+
+    python analysis.py            # writes ../data/*.csv and ../data/summary.json
+
+Inputs
+- ../../../feedstock-mechanisms/data/particles_all_lots.csv: SEM-segmented particles of 8 powder lots
+  (7 Al lots, 1 NAB lot), with Miles-Lantuejoul edge weights (PR 226's pipeline, issue 456).
+- NAB sieve weights for the pooled Oct 27 + Oct 28 runs (issue 219 comment 6509252104, PR 286's
+  provenance record at 8320f13), restated below as constants.
+- Crucible and rod numbers from the SOPs (PR 325/326; the training SOP at 93fdb54) and the scaled
+  crucible model on branch claude/issue-222-20260925-0343 (atomizer-charge/), restated below.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+OUT = HERE.parent / "data"
+OUT.mkdir(exist_ok=True)
+PARTICLES = ROOT / "feedstock-mechanisms" / "data" / "particles_all_lots.csv"
+
+LO, HI = 15.0, 63.0  # the requested cut, um
+SEED = 480
+
+# ----------------------------------------------------------------------------------------------
+# 1. Rod fit. Documented limits and the scaled crucible model (not a measurement of our crucible).
+# ----------------------------------------------------------------------------------------------
+BAR_1IN_MM = 25.4
+BAR_3_4IN_MM = 19.05
+SOP_MAX_FEED_DIAM_MM = 20.0  # "At most 20 mm across" (SOP PR 325/326, step 4.7); "Maximum diameter 20 mm
+                             # (sealing rod to crucible wall)" (training SOP 93fdb54, from the pre-install call)
+CRUCIBLE_CM3_QUOTED = 225.0  # AMAZEMET's quote (atomizer-charge/repowder-reference §2)
+CRUCIBLE_BORE_MM = 57.0      # scaled from Indutherm GU500 Fig. 61 to 225 cm3; not measured
+SEALING_ROD_MM = 12.6        # scaled, same drawing
+ADAPTER_HALF_WIDTH_MM = 11.0  # rod adapter over the axis, scaled (least certain number)
+ANNULUS_MM = (CRUCIBLE_BORE_MM - SEALING_ROD_MM) / 2  # 22.2 mm; AMAZEMET's engineer: "around 20 mm"
+
+
+def fit_margins() -> pd.DataFrame:
+    rows = []
+    for name, d in [("1 in (25.4 mm) bar", BAR_1IN_MM), ("3/4 in (19.05 mm) bar", BAR_3_4IN_MM),
+                    ("5/8 in (15.9 mm) bar", 15.875), ("Ø20 mm rod", 20.0)]:
+        rows.append({
+            "feed": name,
+            "diameter_mm": d,
+            "margin_to_sop_limit_mm": round(SOP_MAX_FEED_DIAM_MM - d, 2),
+            "margin_in_scaled_annulus_mm": round(ANNULUS_MM - d, 2),
+            "fits": "yes" if d <= SOP_MAX_FEED_DIAM_MM else "no",
+        })
+    return pd.DataFrame(rows)
+
+
+def turned_down_loss(d_from: float, d_to: float) -> float:
+    """Mass fraction of a round bar lost as chips when it is turned from d_from to d_to."""
+    return 1 - (d_to / d_from) ** 2
+
+
+def quartered_kerf_loss(d: float, kerf_mm: float) -> float:
+    """Mass fraction lost to two perpendicular lengthwise saw cuts through a round bar of diameter d."""
+    area = math.pi * d ** 2 / 4
+    cut = 2 * kerf_mm * d - kerf_mm ** 2
+    return cut / area
+
+
+# ----------------------------------------------------------------------------------------------
+# 2. Charge per run and runs needed.
+# ----------------------------------------------------------------------------------------------
+# Density of the 319-type alloy, computed by the rule of mixtures (specific volumes add; true for a
+# mixture of Al solid solution, eutectic Si and Al2Cu to well under 1 %). Element densities at 20 C.
+RHO_EL = {"Al": 2.699, "Si": 2.329, "Cu": 8.96, "Fe": 7.874, "Mn": 7.21, "Zn": 7.134, "Mg": 1.738}
+
+
+def rule_of_mixtures(wt: dict[str, float]) -> float:
+    al = 100 - sum(wt.values())
+    spec = al / RHO_EL["Al"] + sum(w / RHO_EL[e] for e, w in wt.items())
+    return 100 / spec
+
+
+RHO_319_CASES = {
+    "low (Si 7, Cu 3, no Fe/Zn)": rule_of_mixtures({"Si": 7.0, "Cu": 3.0}),
+    "nominal (Si 6.5, Cu 3.5, Fe 0.5, Mn 0.3, Zn 0.5)": rule_of_mixtures(
+        {"Si": 6.5, "Cu": 3.5, "Fe": 0.5, "Mn": 0.3, "Zn": 0.5}),
+    "high (Si 6, Cu 4, Fe 1, Mn 0.5, Zn 1)": rule_of_mixtures(
+        {"Si": 6.0, "Cu": 4.0, "Fe": 1.0, "Mn": 0.5, "Zn": 1.0}),
+}
+RHO_319 = 2.76  # g/cm3, the nominal case above (2.73-2.80 across the composition window)
+RHO_NAB = 7.58  # g/cm3, C63000 handbook value (also used in feedstock-mechanisms/)
+
+# Charges the lab has run (PR 286's runs.csv at 8320f13), in grams.
+AL_CHARGES_G = {"2026-10-06 6063": 180.0, "2026-10-21 4047": 169.0, "2026-10-22 4047": 169.0}
+NAB_CHARGES_G = {"2026-10-27": 1079.886, "2026-10-28": 858.421, "2026-11-05": 952.459,
+                 "2026-11-10": 816.319, "2026-11-13": 815.989}
+SOP_AL_CHARGE_G = (250.0, 300.0)  # SOP step 4.7; trainer: "a full crucible can kill the plate"
+BAR_TOTAL_G = 5000.0
+CUT_LOSS = 0.02  # saw kerf and facing on 3/4 in bar cut into ~125 mm pieces (estimate)
+
+
+def charge_table() -> pd.DataFrame:
+    rows = []
+    for k, g in NAB_CHARGES_G.items():
+        v = g / RHO_NAB
+        rows.append({"run": f"NAB {k}", "charge_g": g, "solid_volume_cm3": round(v, 1),
+                     "same_volume_of_319_g": round(v * RHO_319, 0)})
+    for k, g in AL_CHARGES_G.items():
+        rho = 2.66 if "4047" in k else 2.69
+        v = g / rho
+        rows.append({"run": f"Al {k}", "charge_g": g, "solid_volume_cm3": round(v, 1),
+                     "same_volume_of_319_g": round(v * RHO_319, 0)})
+    return pd.DataFrame(rows)
+
+
+def runs_needed(charge_g: float, bar_g: float = BAR_TOTAL_G, cut_loss: float = CUT_LOSS) -> int:
+    return math.ceil(bar_g * (1 - cut_loss) / charge_g)
+
+
+# ----------------------------------------------------------------------------------------------
+# 3. 15-63 um fractions from SEM (per lot) and from the NAB sieve weights.
+# ----------------------------------------------------------------------------------------------
+LOT_LABELS = {
+    "k7m2q9": "NAB (C63000), Oct 27",
+    "4yghtr": "Al 6063, Oct 6",
+    "c3k0n5": "Al 4047, Oct 22",
+    "abc57t": "Al, lot not recorded",
+    "9fxeqt": "Al, lot not recorded",
+    "09pol5": "Al, lot not recorded (Oct 28 images)",
+    "by02uy": "Al, lot not recorded (Oct 28 images)",
+    "lo7ty1": "Al, lot not recorded (Oct 28 images)",
+}
+
+# Pooled sieve weights of Oct 27 + Oct 28 NAB (g): issue 219 comment 6509252104.
+NAB_SIEVE = {"lt63": 187.973, "63_250": 827.063, "gt250": 181.903, "skull": 732.034, "unaccounted": 9.337}
+NAB_POOLED_CHARGE = 1938.307
+NAB_OCT27_CHARGE = 1079.886
+NAB_OCT27_LT250 = 984.585  # the lab's split (issue 219 comment 6509485831): Oct 28 gave ~3 % of it
+
+
+def mass_fraction(x: np.ndarray, w: np.ndarray, lo: float, hi: float) -> float:
+    m = w * x ** 3
+    s = (x >= lo) & (x < hi)
+    return float(m[s].sum() / m.sum())
+
+
+def volume_quantile(x: np.ndarray, w: np.ndarray, q: float) -> float:
+    o = np.argsort(x)
+    x, m = x[o], (w * x ** 3)[o]
+    c = np.cumsum(m) / m.sum()
+    return float(np.interp(q, c, x))
+
+
+def lot_table(n_boot: int = 2000) -> pd.DataFrame:
+    d = pd.read_csv(PARTICLES)
+    d = d[d.included == True].copy()  # noqa: E712  (counted particles, as in feedstock-mechanisms)
+    rng = np.random.default_rng(SEED)
+    rows = []
+    for lot, g in d.groupby("lot"):
+        x, w = g.ecd_um.to_numpy(), g.weight.to_numpy()
+        est = mass_fraction(x, w, LO, HI)
+        bs = []
+        for _ in range(n_boot):
+            i = rng.integers(0, len(x), len(x))
+            bs.append(mass_fraction(x[i], w[i], LO, HI))
+        fields = g.field.unique()
+        fb = []
+        if len(fields) > 1:
+            for _ in range(n_boot):
+                pick = rng.choice(fields, len(fields), replace=True)
+                gg = pd.concat([g[g.field == f] for f in pick])
+                fb.append(mass_fraction(gg.ecd_um.to_numpy(), gg.weight.to_numpy(), LO, HI))
+        num = ((x >= LO) & (x < HI)).astype(float)
+        rows.append({
+            "lot": lot,
+            "what": LOT_LABELS.get(lot, lot),
+            "alloy": g.alloy.iloc[0],
+            "particles": len(g),
+            "fields": len(fields),
+            "mass_pct_15_63": round(100 * est, 1),
+            "mass_pct_15_63_ci_particles": f"{100*np.percentile(bs, 2.5):.1f}-{100*np.percentile(bs, 97.5):.1f}",
+            "mass_pct_15_63_ci_fields": (f"{100*np.percentile(fb, 2.5):.1f}-{100*np.percentile(fb, 97.5):.1f}"
+                                         if fb else "one field"),
+            "number_pct_15_63": round(100 * float((num * w).sum() / w.sum()), 1),
+            "mass_pct_lt15": round(100 * mass_fraction(x, w, 0, LO), 2),
+            "mass_pct_gt63": round(100 * mass_fraction(x, w, HI, 1e9), 1),
+            "mass_pct_gt250": round(100 * mass_fraction(x, w, 250, 1e9), 1),
+            "vol_d10_um": round(volume_quantile(x, w, 0.10), 1),
+            "vol_d50_um": round(volume_quantile(x, w, 0.50), 1),
+            "vol_d90_um": round(volume_quantile(x, w, 0.90), 1),
+            "max_ecd_um": round(float(x.max()), 0),
+            "basis": "measurement (SEM, of the powder on one stub; not of the charge)",
+        })
+    t = pd.DataFrame(rows)
+    order = ["k7m2q9", "4yghtr", "c3k0n5", "abc57t", "9fxeqt", "09pol5", "by02uy", "lo7ty1"]
+    return t.set_index("lot").loc[order].reset_index()
+
+
+def nab_sieve() -> dict:
+    s = NAB_SIEVE
+    lt250 = s["lt63"] + s["63_250"]
+    share_lt63_of_lt250 = s["lt63"] / lt250
+    oct27_lt63 = share_lt63_of_lt250 * NAB_OCT27_LT250
+    return {
+        "pooled_charge_g": NAB_POOLED_CHARGE,
+        "pooled_lt63_pct_of_charge": round(100 * s["lt63"] / NAB_POOLED_CHARGE, 1),
+        "pooled_lt250_pct_of_charge": round(100 * lt250 / NAB_POOLED_CHARGE, 1),
+        "pooled_atomized_pct_of_charge": round(100 * (lt250 + s["gt250"]) / NAB_POOLED_CHARGE, 1),
+        "lt63_pct_of_lt250_powder": round(100 * share_lt63_of_lt250, 1),
+        "oct27_lt250_pct_of_charge": round(100 * NAB_OCT27_LT250 / NAB_OCT27_CHARGE, 1),
+        "oct27_lt63_pct_of_charge_est": round(100 * oct27_lt63 / NAB_OCT27_CHARGE, 1),
+        "basis": "measurement (sieve weights), with the Oct 27/28 split estimated by the lab",
+    }
+
+
+# ----------------------------------------------------------------------------------------------
+# 4. Droplet size by Lang's capillary-wave relation (literature relation, used as a scaling only).
+# ----------------------------------------------------------------------------------------------
+def lang_d50_um(sigma: float, rho_liq: float, f_hz: float) -> float:
+    """Median droplet diameter, d = 0.34 (8 pi sigma / (rho f^2))^(1/3) (Lang 1962, J. Acoust. Soc. Am.
+    34, 6, doi:10.1121/1.1909020). SI units in, um out."""
+    return 0.34 * (8 * math.pi * sigma / (rho_liq * f_hz ** 2)) ** (1 / 3) * 1e6
+
+
+LIQ = {  # surface tension (N/m) and liquid density (kg/m3) near the pour, handbook-level estimates
+    "319-type Al-Si-Cu": (0.85, 2500.0),
+    "NAB (C63000)": (1.25, 6900.0),
+}
+
+
+def lang_table() -> pd.DataFrame:
+    rows = []
+    for alloy, (s, r) in LIQ.items():
+        for f in (20e3, 40e3, 60e3):
+            rows.append({"alloy": alloy, "frequency_kHz": int(f / 1e3),
+                         "lang_d50_um": round(lang_d50_um(s, r, f), 0),
+                         "basis": "literature relation (Lang 1962) with estimated melt properties"})
+    return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------------------------------
+# 5. Yield scenarios and bar mass for 3 kg in 15-63 um.
+# ----------------------------------------------------------------------------------------------
+TARGET_G = 3000.0
+
+
+def remelt_cumulative(y: float, e: float, passes: int) -> tuple[float, float]:
+    """In-range yield per gram of bar, and melt mass processed per gram of bar, when everything outside
+    the cut (oversize powder and skull) is re-melted `passes` more times and a fraction e of it comes
+    back as pourable melt each time. Single pass: (y, 1)."""
+    yc, processed, feed = 0.0, 0.0, 1.0
+    for _ in range(passes + 1):
+        processed += feed
+        yc += y * feed
+        feed = feed * (1 - y) * e
+    return yc, processed
+
+
+def lang_scaled_nab_fraction(lots_csv: Path = PARTICLES) -> tuple[float, float]:
+    """Share of NAB's SEM mass in 15-63 um after its sizes are scaled up by the Lang ratio (Al/NAB),
+    divided by the unscaled share: how much of NAB's in-range mass an Al melt would keep."""
+    d = pd.read_csv(lots_csv)
+    g = d[(d.included == True) & (d.lot == "k7m2q9")]  # noqa: E712
+    x, w = g.ecd_um.to_numpy(), g.weight.to_numpy()
+    ratio = lang_d50_um(*LIQ["319-type Al-Si-Cu"], 40e3) / lang_d50_um(*LIQ["NAB (C63000)"], 40e3)
+    return ratio, mass_fraction(x, w, LO / ratio, HI / ratio) / mass_fraction(x, w, LO, HI)
+
+
+# Re-melting the oversize in cups turned from the same bar (the Oct 2 method). Powder share of a full cup
+# and its plug, as made and thin-walled (atomizer-charge/composition_spread.py, branch claude/issue-222-...).
+CUP_POWDER_SHARE = {"as made (.120 in wall)": 8.8 / (8.8 + 38.7), "thin (.060 in wall)": 15.9 / (15.9 + 26.8)}
+REMELT_RECOVERY = 0.6  # share of re-melted powder that ends up in the pour (estimate: 60-83 % for Al chips
+                       # without flux, ~90 % with good argon practice, powder worse; Edison review in atomizer-charge/)
+
+
+def cup_recycle(y: float, p: float, e: float = REMELT_RECOVERY) -> tuple[float, float]:
+    """Every charge is cups of bar packed with oversize powder from earlier runs. Returns (in-range output
+    relative to one pass of plain bar, runs relative to plain bar)."""
+    return (1 - p + p * e) / (1 - p), 1 / (1 - p)
+
+
+def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dict]:
+    nab = lots.set_index("lot").loc["k7m2q9"]
+    sem_bias = (nab.mass_pct_15_63 / (100 - nab.mass_pct_gt250) * 100) / sieve["lt63_pct_of_lt250_powder"]
+    l6063 = lots.set_index("lot").loc["4yghtr"].mass_pct_15_63
+    l4047 = lots.set_index("lot").loc["c3k0n5"].mass_pct_15_63
+    ratio, keep = lang_scaled_nab_fraction()
+    mid = sieve["oct27_lt63_pct_of_charge_est"] / 100 * keep
+    extra = {"lang_ratio_al_over_nab": round(ratio, 3), "nab_in_range_kept_after_scaling": round(keep, 3),
+             "mid_unrounded_pct": round(100 * mid, 1)}
+    cases = [
+        ("low", 0.05,
+         f"The lab's Al runs as they are. SEM puts {l4047:.0f} % (4047) and {l6063:.0f} % (6063) of the collected powder in "
+         f"15-63 um, and the same method put {sem_bias:.1f}x more of NAB's powder below 63 um than the sieve did. "
+         "No Al run has been weighed, and the logs say most made little powder. 5 % assumes the restart fixes get "
+         "most of the charge through the plate; without them it would be 1-4 %."),
+        ("mid", round(mid, 2),
+         f"The lab's best weighed run, NAB on Oct 27: {sieve['oct27_lt63_pct_of_charge_est']:.0f} % of the charge below 63 um "
+         f"by sieve. At 40 kHz an Al-Si-Cu melt makes droplets {ratio:.2f}x larger than NAB (Lang), which keeps "
+         f"{100*keep:.0f} % of that: {100*mid:.0f} % of the bar."),
+        ("high", 0.30,
+         "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 "
+         "65 um (Ukabhai 2025), so roughly 40 % of the powder below 63 um, and CuAl9.5Fe on a rePOWDER turned 77 % "
+         "of its charge into powder (Mueller 2023)."),
+    ]
+    p_thin = CUP_POWDER_SHARE["thin (.060 in wall)"]
+    rows = []
+    for name, y, why in cases:
+        gain, runs_x = cup_recycle(y, p_thin)
+        rows.append({
+            "estimate": name,
+            "yield_15_63_pct_of_bar": round(100 * y, 0),
+            "bar_kg_for_3kg_one_pass": round(TARGET_G / y / 1000, 0),
+            "bar_kg_for_3kg_with_cup_remelt": round(TARGET_G / (y * gain) / 1000, 0),
+            "in_range_kg_from_5kg_one_pass": round(BAR_TOTAL_G * (1 - CUT_LOSS) * y / 1000, 2),
+            "in_range_kg_from_5kg_with_cup_remelt": round(BAR_TOTAL_G * (1 - CUT_LOSS) * y * gain / 1000, 2),
+            "cup_remelt_gain": round(gain, 2),
+            "cup_remelt_runs_factor": round(runs_x, 2),
+            "reasoning": why,
+        })
+    # Upper bound if all oversize and skull were re-melted twice more as plain melt, at 50 and 70 % recovery.
+    for r, (name, y, _) in zip(rows, cases):
+        for e in (0.5, 0.7):
+            yc, proc = remelt_cumulative(y, e, passes=2)
+            r[f"yield_2_full_remelts_e{int(e*100)}_pct"] = round(100 * yc, 0)
+            r[f"melt_per_kg_bar_e{int(e*100)}"] = round(proc, 2)
+    return pd.DataFrame(rows), sem_bias, extra
+
+
+def main() -> None:
+    fits = fit_margins()
+    fits.to_csv(OUT / "rod_fit.csv", index=False)
+
+    charges = charge_table()
+    charges.to_csv(OUT / "charges_run_so_far.csv", index=False)
+
+    lots = lot_table()
+    lots.to_csv(OUT / "psd_15_63_by_lot.csv", index=False)
+    sieve = nab_sieve()
+
+    lang = lang_table()
+    lang.to_csv(OUT / "lang_d50.csv", index=False)
+
+    sc, sem_bias, extra = scenarios(lots, sieve)
+    sc.to_csv(OUT / "yield_scenarios.csv", index=False)
+
+    runs = {f"{int(c)} g": runs_needed(c) for c in (170, 250, 300, 400)}
+    summary = {
+        "rod_fit": {
+            "sop_max_feed_diameter_mm": SOP_MAX_FEED_DIAM_MM,
+            "scaled_annulus_mm": round(ANNULUS_MM, 1),
+            "one_inch_fits": False,
+            "turn_1in_to_3_4in_loss_pct": round(100 * turned_down_loss(25.4, 19.05), 1),
+            "turn_1in_to_20mm_loss_pct": round(100 * turned_down_loss(25.4, 20.0), 1),
+            "quarter_1in_bandsaw_kerf_loss_pct_1p5mm": round(100 * quartered_kerf_loss(25.4, 1.5), 1),
+        },
+        "density_319_g_cm3": {k: round(v, 3) for k, v in RHO_319_CASES.items()},
+        "density_used_g_cm3": RHO_319,
+        "charges_run_so_far": charges.to_dict(orient="records"),
+        "charge_per_run_g": {"plan": 300, "low": 250, "stretch": 400,
+                             "al_runs_so_far": "169-180"},
+        "bar_g": BAR_TOTAL_G,
+        "cut_loss_fraction": CUT_LOSS,
+        "runs_for_5kg": runs,
+        "nab_sieve": sieve,
+        "sem_overcount_of_fines_vs_sieve_nab": round(float(sem_bias), 2),
+        "lots": lots.to_dict(orient="records"),
+        "lang_d50_um": lang.to_dict(orient="records"),
+        "yield_scenarios": sc.to_dict(orient="records"),
+        "mid_estimate_working": extra,
+        "cup_powder_share": {k: round(v, 3) for k, v in CUP_POWDER_SHARE.items()},
+        "remelt_recovery_assumed": REMELT_RECOVERY,
+    }
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
+
+    pd.set_option("display.width", 250, "display.max_columns", 30, "display.max_colwidth", 60)
+    print(fits.to_string(index=False), "\n")
+    print({k: round(v, 3) for k, v in RHO_319_CASES.items()})
+    print(charges.to_string(index=False), "\n")
+    print("runs for 5 kg:", runs)
+    print(json.dumps(summary["rod_fit"], indent=1))
+    print(lots.drop(columns=["basis"]).to_string(index=False), "\n")
+    print(json.dumps(sieve, indent=1))
+    print("SEM over-count of NAB fines vs sieve:", round(float(sem_bias), 2))
+    print(lang.to_string(index=False), "\n")
+    print(sc.drop(columns=["reasoning"]).to_string(index=False))
+    print(extra)
+
+
+if __name__ == "__main__":
+    main()
