@@ -83,7 +83,7 @@ commercial option, is noted where it differs. Value ratings are our **estimates*
 |---|---|---|---|---|---|---|
 | C1 | Machine-written plates: an optimizer picks each plate's conditions, nobody prepares the job by hand | **High** | Yes | Same | Per-part parameter sets set in the build processor. EOS's Parameter Editor is a paid tier; no documented scripting of build preparation | Printability maps from single tracks ([Johnson 2019](https://doi.org/10.1016/j.actamat.2019.07.005)); NiTi map, 10 days of tracks against 2-3 h computed ([arXiv 2304.04113](https://arxiv.org/abs/2304.04113)); Bayesian optimization of AA2024 from 5 starting sets ([Kosiba 2025](https://zenodo.org/records/15301681)) |
 | C2 | Parameters changed between layers of one build, per coupon | High: more conditions per build | Written: envelope modes 1-2; without sensors the trigger is a schedule or a person | Informed by MON1 or MON4 | Not documented mid-build; [Aconity's Python wrapper](https://aconity-control.readthedocs.io/en/latest/overview.html) changes part parameters for the next layer | Layer-wise control from melt-pool area ([Vasileska 2020](https://doi.org/10.2351/7.0000108)); layer-wise power and dwell ([Riensche 2022](https://doi.org/10.1016/j.matdes.2022.111351)) |
-| C3 | Per-vector power and speed: turn-point ramps, contour and hatch sets, geometry-based power | Medium-high | Per vector: `write_da_1_list` between marks, 10-bit (0.4 W steps). Within a vector, only by splitting it, against 4,000-command lists | Per point at 100 kHz from the controller, the NIST AMMT way | Per region (contour, hatch, skins); per vector on an EOS M290 through a third-party API (Dyndrite) | [Martin 2019](https://doi.org/10.1038/s41467-019-10009-2) (LLNL: an FPGA replaced the scan card's power output); [Yeung 2019](https://doi.org/10.1016/j.addma.2019.100844) (NIST AMMT, power from local geometry); [Kirschbaum 2025](https://arxiv.org/abs/2507.12557) (PANDA 11 with a SCANLAB head: geometric error −62 %, porosity −16.5 %) |
+| C3 | Per-vector power and speed: turn-point ramps, contour and hatch sets, geometry-based power | Medium-high | Per vector: `write_da_1_list` between marks, 10-bit (0.4 W steps). Within a vector, only by splitting it, against 4,000-command lists: the T3 bars already need about 12,600 commands a layer, so they need `rtc4.py` to split layers across lists or use the card's circular queue, which isn't written (below) | Per point at 100 kHz from the controller, the NIST AMMT way | Per region (contour, hatch, skins); per vector on an EOS M290 through a third-party API (Dyndrite) | [Martin 2019](https://doi.org/10.1038/s41467-019-10009-2) (LLNL: an FPGA replaced the scan card's power output); [Yeung 2019](https://doi.org/10.1016/j.addma.2019.100844) (NIST AMMT, power from local geometry); [Kirschbaum 2025](https://arxiv.org/abs/2507.12557) (PANDA 11 with a SCANLAB head: geometric error −62 %, porosity −16.5 %) |
 | C4 | In-layer closed loop from melt-pool signals | Low-medium (estimate): it hides the raw window being mapped; it pays off on parts | No: no sensors, and the RTC4 has no analog input | MON4 + MON10 (Red Pitaya box, about $1,500, estimate) + the export-control answer (§12) | Vendor features, closed | [Craeghs 2010](https://doi.org/10.1016/j.phpro.2010.08.078) (KU Leuven, FPGA); [Renken 2019](https://doi.org/10.1007/s40964-019-00083-9) (up to 90 % less temperature deviation); [Yeung 2025](https://doi.org/10.1016/j.addma.2025.105041) (NIST, about 118 µs from measurement to power) |
 | C5 | Melt-pool signals as the screening objective | **High**: replaces part of the metallography | No sensors on the `now` list | MON4 photodiode + PicoScope; vectors found from LASERON edges | Monitoring exists (EOSTATE, MPM); raw position-synced access not documented | [Gaikwad 2020](https://doi.org/10.1016/j.addma.2020.101659) (LLNL testbed: pyrometer and high-speed video predict single-track quality) |
 | C6 | Logs synchronized to galvo position | Medium-high: training data for models | RTC4: no position trace (`Rtc4Scan.trace()` returns `None`); planned vectors and the layer marker only | PicoScope with LASERON edges; the controller can log every commanded point | Vendor formats | NIST AMMT datasets ([Lane 2020](https://doi.org/10.6028/jres.125.027)); mirror position at 1 MHz (Martin 2019) |
@@ -107,7 +107,7 @@ control earns its keep in three places:
 | R1 | Software parks or crawls the beam | No: the Class 1 box contains 400 W, and a beam on an aperture's edge trips the 75 °C bimetal switches, which open the chain. **The laser can be hurt:** a still keyhole returns an estimated 40-150 W into the fiber (issue 451) | BR_RULE refuses marks slower than 100 mm/s, or near the lens axis, on the recipe and on each layer as released. RTC_ERROR fires if a list runs 1 s past its plan. BACK_REFLECTION is polled at 5 Hz. The RTC4 lights only during marks, and each list ends at 0 W | The speed check is in mm/s, before the conversion to bits/ms, so a units bug in the conversion passes it. Nothing below Python limits a dwell: a card stuck mid-mark lights one spot for up to about 1.2 s before the overrun check |
 | R2 | Wrong power units or scaling | No: 400 W is contained | `setpoint_pct` clamps to 10-100 % and refuses NaN and a calibration that doesn't rise. `da()` clamps to 0-1023. The envelope's per-region bands apply when one is signed, and `lasers.py` checks the program against the laser | No always-on ceiling below 400 W. ANALOG OUT1's jumper (0-10 V or 0-2.56 V) and whether the laser has an analog input at all are unchecked until arrival. No independent power reading until the PicoScope |
 | R3 | Comms lost with emission on | RTC4: no. The card finishes or stops the list itself; `stop_execution` or /STOP turns off all laser signals ([RTC4 manual p. 13](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=13)); the chain still governs. **Issue 549's controller: only if its firmware drops the gate** when the host stalls | IO_LINK_LOST (2 s) and the Pi's 5 s watchdog (heaters, vibrator, blower). The safe stop sends `stop_execution`, analog 0 and EMOFF | Nothing drops the gate when the PC dies: EMON stays latched. Untested: what the RTC4's LASERON does through a PC reset. For the XY2-100 path, the firmware watchdog *is* the scan path's protection |
-| R4 | Bad scan file | No: field limits and the aperture switches | FIELD_LIMIT and BR_RULE on the whole recipe before the purge and on each layer as released. Non-finite values are refused. The RTC4 list size and the ±32,767-bit range are checked | The field check works in the machine frame. It doesn't apply the card's offsets, swap and flips (control README §1.5). No record ties a program's hash to the coupons it made, and there is no dry run on the card |
+| R4 | Bad scan file | No: field limits and the aperture switches | FIELD_LIMIT and BR_RULE on the whole recipe before the purge and on each layer as released. Non-finite values are refused. The RTC4 list size and the ±32,767-bit range are checked | The field check works in the machine frame. It doesn't apply the card's offsets, swap and flips (control README §1.5). No record ties a program's hash to the coupons it made, and there is no dry run on the card. **The committed programs carry isolated zero-length marks** (16 in the first-coupon build, 114 in the T3 bars): each lights one spot for about 50 µs at 255 W, a parked exposure the 100 mm/s rule can't see, since its nominal speed is 800-1,200 mm/s (below) |
 | R5 | Lasing into a box that isn't inert | **A fire inside the box is possible** (AlSi10Mg powder in air). The O₂ gate is software only | O₂ start gate before each scan (< 1,000 ppm), O2_HIGH trip at 1,500 ppm, stale-cell and lost-signal checks | No hardware permit. The Series 3000 trace analyzer has three O₂ alarm relays (Form C, fail-safe configurable, [maker's page](https://www.process-insights.com/products-3/oxygen-analyzers/series-3000-trace-oxygen-analyzer/)), and none is wired |
 | R6 | Logged parameters aren't what ran | No, but it misleads the optimizer | HDF5 log of each released list, the `/control` record, and the count of turned hatch vectors | The RTC4 can't report what it executed. Nothing checks it independently until the photodiode and the laser's power monitor are recorded |
 | R7 | No validated parameter sets | No; it costs powder and time | Commissioning ladder (50 W bare plate, then single tracks, then cubes), an Eagar-Tsai window and Edison's review | No machine has validated sets for a new alloy; finding them is the mission. Put a reference-alloy coupon on each plate as a control |
@@ -161,6 +161,49 @@ Risk reduced is scored 1-5 and hours are a range, all **estimates**. Rubric:
 | 10 | Fault-injection tests: a fake card that crawls, hangs or gets units wrong; a dropped serial port; a stalled controller | `ftctl` tests | 3 | 4-8 | $0 | before first coupons |
 | 11 | Gate-permit board, stage 1: AND of the O₂ relay, the Pi's heartbeat relay and a dwell timer on LASERON, latched until a manual reset | hardware | 3 on the RTC4; 5 on issue 549's path | 8-16 | ~$30-60 | RTC4: before the first unattended build. XY2-100: before first light |
 | 12 | Issue 549's firmware: gate off on a buffer underrun or lost heartbeat, its own speed floor, power ceiling and field box, head status into the gate | firmware (issue 549) | 5 on that path | in 549's estimate | n/a | before that path's first light |
+
+## What the committed programs ask of the card (`program_limits.py`)
+
+<!-- BEGIN program-limits -->
+| Program | Layers | Longest LASERON (ms) | Slowest mark (mm/s) | Highest power (W) | Longest mark (mm) | Zero-length marks | Marks under 50 µm | Most RTC4 commands in a layer (of 4,000) | Most energy in a layer (J) | Layers failing the card-unit check |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `build_first_coupons_15mm.npz` | 500 | 50.2 | 800 | 255 | 13.8 | 16 | 2,137 | 2,558 | 756 | 0 |
+| `build_t3_three_bars_11mm.npz` | 366 | 292.7 | 800 | 255 | 103.8 | 114 | 1,485 | 12,606 | 8412 | 0 |
+| `rung1_bare_plate.npz` | 1 | 20.2 | 250 | 400 | 5.0 | 0 | 0 | 156 | 79 | 0 |
+| `rung2_single_tracks.npz` | 1 | 7.5 | 620 | 355 | 4.5 | 0 | 0 | 212 | 54 | 0 |
+<!-- END program-limits -->
+
+Each program is checked as the supervisor would load it, with its hatch turned toward the lens axis. The polygon
+delays count as laser-on, since the RTC keeps the laser on through them (RTC4 manual pp. 16-22). The table shows four
+things:
+
+- **A dwell timer can be tight on the Ø40 bed but not on the T3.**
+  - No committed Ø40 program holds LASERON high for more than 50 ms. A timer that cuts the gate after about 100 ms
+    would never trip on a good Ø40 program, and would cut a parked beam ten times sooner than the supervisor's
+    overrun check (1 s past the list's plan, polled).
+  - The T3 bars' contours run 293 ms. So the timer's setting belongs in the limits file, per bed. A check that the
+    galvo position is changing (decoding the XY2-100 stream) is the tighter test for any program.
+- **The programs carry point exposures that nothing refuses.** The hatch generator leaves isolated zero-length
+  marks: hatch lines that only touch a corner of the hatch area. In the first-coupon build all 16 are hatch, at the
+  corners of the two 5 mm cubes, 0.14 mm inside each edge, on the layers where the rotation passes a line through the
+  corner. The T3 bars have 102 as written and 114 after the turn. The first-coupon build also has 2,137 marks shorter
+  than 50 µm. With a 100 µs laser-on and a 150 µs laser-off
+  delay, each zero-length mark lights one spot for about 50 µs at 255 W.
+  - That is probably too short to dig the symmetric keyhole that issue 451 worries about (estimate). But it is the
+    kind of exposure a parked-beam rule exists for, and the mm/s rule can't see it.
+  - The planner should drop or merge marks shorter than about two spot widths, and the card-unit check should refuse
+    zero-length ones.
+- **The T3 bars don't fit the RTC4's list memory.** One T3 layer needs about 11,600 list commands as written, and
+  12,600 once the hatch is turned toward the axis. The card holds two lists of 4,000. `rtc4.py` refuses such a layer
+  ("split the layer across both lists: not implemented").
+  - That doesn't touch first coupons: the Ø40 program peaks at 2,558.
+  - But the T3 bed needs list splitting or the RTC4's circular-queue mode (manual p. 44). A streaming controller
+    (issue 549) has no such limit.
+- **A units bug in the conversion gets past today's speed check, and the card-unit check catches it.** In the
+  demonstration, a conversion that divides by 10⁶ instead of 10³ leaves the recipe's 1,200 mm/s intact. `backref`'s
+  mm/s rule passes all of layer 0, but the card would mark at 0.8-1.2 mm/s: a crawl. Converted back with constants
+  that don't come from `Config` (the field's half-width and the DAC's full scale), 394 of layer 0's marks fail the
+  floor. With no bug, every layer of every program passes.
 
 ## Done and not done (this push)
 
