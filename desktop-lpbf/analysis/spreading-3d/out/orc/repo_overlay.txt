@@ -1,0 +1,16 @@
+2026-12-17T09:01:44Z s3d.py orc/env_s3d.sh orc/s3d.sbatch copied from the runner (uncommitted edits on top of 1877f4f9)
+2026-12-17T09:02:29Z powder/deposit/gpu/hopper_deme.py copied from the runner
+2026-12-17T09:04:37Z orc/hopper.sbatch orc/hopper_cases.txt hopper_deme.py (motion_table) copied from the runner
+2026-12-17T09:15:06Z s3d.py matrix.py orc/s3d.sbatch orc/cases_*.txt powder/deposit/gpu/deme_common.py (p_dcap) copied from the runner
+2026-12-17T09:18:31Z s3d.py (chamber depth fix) render.py collect.py orc/post.sbatch copied from the runner
+2026-12-17T09:27:12Z s3d.py (chamber: settle 20 ms then freeze below 0.3 mm before layer 0; reserve 0.25 mm) sha256 dc7c735223dd7e26
+2026-12-17T09:28:02Z orc/status.py copied from the runner
+2026-12-17T09:28:53Z jobs/cases_fl.txt: fl_t3_cord_sheet cut to W 0.5 mm, 4 layers (pending job 16478497)
+2026-12-17T09:30:16Z matrix.py (x cases) and jobs/cases_x.txt copied from the runner
+2026-12-17T09:35:23Z s3d.py (chamber filled one rise above the land, settle 30 ms, freeze below 0.2 mm, per-layer dose = powder above the land) and post.py (chamber dose = what left the chamber) copied from the runner; jobs/cases_cn2.txt
+2026-12-17T09:39:47Z orc/s3d.sbatch (no full path in the log) copied from the runner
+2026-12-17T09:43:37Z s3d.py (chamber primed to one dose above the land; fill 0.27; reserve 0.3 mm) copied from the runner
+2026-12-17T23:40:06Z s3d.py (dt_fac option, default 0.20 = unchanged), post.py (dt_fac in config), matrix.py (r3, m2, cn3) and orc/cases_r3.txt, cases_m2.txt, cases_cn3.txt copied from the runner (session 502-50179127637)
+2026-12-18T00:01:37Z orc/archive.py and orc/archive.sbatch copied from the runner (provenance records and bundles)
+2026-12-18T00:02:22Z orc/archive.py (tar: tolerate growing logs) copied from the runner; job 16496237 cancelled for it
+2026-12-18T00:12:37Z archive.py archive.sbatch (scrubbed bundles, tags)

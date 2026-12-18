@@ -119,6 +119,22 @@ def m2():
     return out
 
 
+def p1():
+    """Issue 501's posterior_v1.json (rev 1, 18 Dec 00:35 UTC): alsi10mg_ref calibrated at E_sim = 1 MPa (this
+    campaign's E) against poured and tapped packing. Posterior medians w 0.565 mJ/m2, mu_pp 0.379, mu_pw 0.392,
+    mu_r 0.085, on its PSD (ref501: D50v 42 um, 15-75 um). Key cases, and w and mu_r at their 5 and 95 % bounds."""
+    post = "--psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085"
+    out = [f"p1_cord_sheet {BASE} --tool cord --feed sheet {post}",
+           f"p1_steel_sheet {BASE} --tool steel --feed sheet {post}",
+           f"p1_cord_sheet_v26 {BASE} --tool cord --feed sheet --v 0.026 {post}",
+           f"p1_cord_sheet_dz20 {BASE} --tool cord --feed sheet --dz 20e-6 {post} {DT10}",
+           f"p1_cord_chamber {BASE} --tool cord --feed chamber {post} {DT10}",
+           f"p1_cord_sheet_wlo {BASE} --tool cord --feed sheet {post.replace('--gamma-w 0.565', '--gamma-w 0.186')}",
+           f"p1_cord_sheet_whi {BASE} --tool cord --feed sheet {post.replace('--gamma-w 0.565', '--gamma-w 1.07')}",
+           f"p1_cord_sheet_murhi {BASE} --tool cord --feed sheet {post.replace('--mu-r 0.085', '--mu-r 0.186')}"]
+    return out
+
+
 def cn3():
     """Canaries for dt = 0.1 t_R: the two short cases that diverged at 0.2 (the cord's chamber, the roller)."""
     b = "--bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01"
@@ -128,7 +144,7 @@ def cn3():
 
 if __name__ == "__main__":
     for name, rows in (("m1", m1()), ("fl", fl()), ("cn", cn()), ("x", x()), ("r3", r3()), ("m2", m2()),
-                       ("cn3", cn3())):
+                       ("cn3", cn3()), ("p1", p1())):
         path = os.path.join(HERE, "orc", f"cases_{name}.txt")
         open(path, "w").write("\n".join(rows) + "\n")
         print(name, len(rows), path)

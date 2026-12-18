@@ -1,0 +1,8 @@
+p1_cord_sheet --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085
+p1_steel_sheet --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool steel --feed sheet --psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085
+p1_cord_sheet_v26 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --v 0.026 --psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085
+p1_cord_sheet_dz20 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --dz 20e-6 --psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085 --dt-fac 0.1
+p1_cord_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed chamber --psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085 --dt-fac 0.1
+p1_cord_sheet_wlo --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --psd ref501 --gamma-w 0.186 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085
+p1_cord_sheet_whi --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --psd ref501 --gamma-w 1.07 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.085
+p1_cord_sheet_murhi --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --psd ref501 --gamma-w 0.565 --mu-pp 0.379 --mu-pw 0.392 --mu-r 0.186

@@ -128,6 +128,13 @@ def sample_psd(psd, n, seed):
             d = np.exp(rng.normal(mu_n, dem.SIG, 2 * n))
             out = np.concatenate([out, d[(d >= 20e-6) & (d <= 63e-6)]])
         return out[:n]
+    if psd == "ref501":                                     # issue 501's alsi10mg_ref (posterior_v1.json): volume
+        mu_n = math.log(42e-6) - 3 * 0.30 ** 2              # log-normal through the vendors' D10/D50/D90, D50v 42 um,
+        out = np.empty(0)                                   # sigma 0.30, cut 15-75 um (count D50 32 um)
+        while out.size < n:
+            d = np.exp(rng.normal(mu_n, 0.30, 2 * n))
+            out = np.concatenate([out, d[(d >= 15e-6) & (d <= 75e-6)]])
+        return out[:n]
     if psd.startswith("lot:") or psd.startswith("lotraw:"):
         base = lot_diameters(psd.split(":", 1)[1], sieve=psd.startswith("lot:"))
         d = rng.choice(base, n) * np.exp(rng.normal(0, 0.02, n))   # bootstrap with 2 % jitter
@@ -141,6 +148,8 @@ def psd_range(psd):
         return dem.D_LO, dem.D_HI
     if psd == "c2063" or psd.startswith("lot:"):
         return 20e-6, 63e-6
+    if psd == "ref501":
+        return 15e-6, 75e-6
     base = lot_diameters(psd.split(":", 1)[1], sieve=False)
     return 10e-6, float(base.max())
 
