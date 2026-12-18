@@ -2,7 +2,7 @@
 
 64 reconstructions of the 64 parts in [`catalog.md`](catalog.md) (issue 576). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 21, D 36.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 22, D 35.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -168,6 +168,14 @@ Sources: [S1](https://world-nuclear-news.org/articles/3d-printer-can-print-large
 
 Sources: [S1](https://www.energy.gov/sites/prod/files/2019/02/f59/ne-amm-gandy-icme-in-situ-monitoring.pdf) Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (A · [S2](https://www.energy.gov/sites/default/files/2021/03/f83/ne-amm-marc-albert-030221.pdf) ASME Data Package and Code Case Development, 316L Laser Powder Bed Fusion (DOE AMM Technic · [S3](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC) · [S4](https://www.epri.com/research/products/000000003002018273) Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (D · [S5](https://www.nrc.gov/docs/ML2332/ML23324A268.pdf) ASME AM codification slides (NRC Advanced Manufacturing Technologies workshop)
 
+### 8 in valve body printed by gas metal arc DED in ER316LSi (replacement for a 316L valve body)
+
+[<img src="epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/render.png" width="640" alt="render of epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body">](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md)
+
+**Grade C** · WAAM (wire-arc DED): gas metal arc additive manufacturing (G · ER316LSi (deposited 316LSi stainless steel; 316L density used) · 726 × 548 × 635 mm · FT-1: 0.027x on D40 · status: tested: valve body built and ASME IX qualification data repo · [`epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/`](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.nrc.gov/docs/ML2332/ML23324A268.pdf) ASME Additive Manufacturing Codification (Workshop on Advanced Manufacturing Technologies  · [S2](https://www.nrc.gov/docs/ML2332/ML23324A242.pdf) DED - Wire (aka Welding) Use Case Update (NRC Workshop) · [S3](https://restservice.epri.com/publicdownload/000000003002019764/0/Product) Quick Insight Brief: Directed Energy Deposition-Additive Manufacturing (3002019764) · [S4](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC)
+
 ### Class 300 gate valve body (2 in bore), LPBF 316L ASME Section III data-package component
 
 [<img src="epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package/render.png" width="640" alt="render of epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package">](epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package/RECONSTRUCTION.md)
@@ -223,14 +231,6 @@ Sources: [S1](https://doi.org/10.2172/2007714) In Situ Monitoring Assisted Large
 **Grade D** · LPBF (SLM, powder bed) [S1] · not stated (stainless steel assumed; 316L density used) · 60 × 60 × 37 mm · FT-1: 0.41x on D40 · status: in service: SLM-printed obturator replaced a rusted original · [`edf-slm-valve-obturator-belleville-sur-loire/`](edf-slm-valve-obturator-belleville-sur-loire/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.edf.fr/groupe-edf/inventer-l-avenir-de-l-energie/r-d-un-savoir-faire-mondial/pepites-r-d/fabrication-additive/laboratoires-dedies/benefices-production) Le parc nucleaire a l'heure de la fabrication additive (R&D : la fabrication additive, un  · [S2](https://www.edf.fr/groupe-edf/inventer-l-avenir-de-l-energie/r-d-un-savoir-faire-mondial/pepites-r-d/fabrication-additive/revolution-modes-production) La fabrication additive au service de la maintenance et de la surete des installations
-
-### 8 in valve body printed by gas metal arc DED in ER316LSi (replacement for a 316L valve body)
-
-[<img src="epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/render.png" width="640" alt="render of epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body">](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md)
-
-**Grade D** · WAAM (wire-arc DED): gas metal arc additive manufacturing (G · ER316LSi (deposited 316LSi stainless steel; 316L density used) · 500 × 500 × 615 mm · FT-1: 0.03x on D40 · status: tested: valve body built and ASME IX qualification data repo · [`epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/`](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.nrc.gov/docs/ML2332/ML23324A268.pdf) ASME Additive Manufacturing Codification (Workshop on Advanced Manufacturing Technologies  · [S2](https://www.nrc.gov/docs/ML2332/ML23324A242.pdf) DED - Wire (aka Welding) Use Case Update (NRC Workshop) · [S3](https://restservice.epri.com/publicdownload/000000003002019764/0/Product) Quick Insight Brief: Directed Energy Deposition-Additive Manufacturing (3002019764) · [S4](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC)
 
 ### 3D-printed pressure-retaining valve housing (body) for a T5-series ball valve
 
