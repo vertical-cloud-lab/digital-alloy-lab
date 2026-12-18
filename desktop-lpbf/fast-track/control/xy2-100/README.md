@@ -34,6 +34,12 @@
      sky-writing, field correction, watchdog tests).
    - **Coupons:** with the RTC4 in hand, first coupons stay at about Jan 26-27 either way.
    - **Option (b):** the controller alone would put them at risk of a 1-2 week slip.
+6. **The firmware is written, but nothing has run on hardware yet.** It is built for the RP2350 and tested on the
+   host against the Python reference, and its PIO programs are simulated cycle by cycle (§5).
+   - **Issue 550's requirements:** 13 of the 15 are done in code and 2 are partial. Every row's bench test is still
+     to run.
+   - **The committed program fails its checks:** they refuse it at 216 of its 500 layers until the program is fixed
+     (§5.3).
 
 ## 1. Does the hurrySCAN 25 take standard XY2-100?
 
@@ -304,18 +310,83 @@ the Pi sending it lists.
 
 ## 5. Firmware, `ftctl` and prior work
 
-In progress in this run (the sections land as they're done):
-- [`PROTOCOL.md`](PROTOCOL.md): the host-to-controller protocol (v1), written first so the firmware and the `ftctl`
-  driver match.
-- [`firmware/`](firmware/): the Pico SDK sketch:
-  - PIO frames at 100 kHz;
-  - jump and mark speeds;
-  - laser on and off delays, and mark, jump and polygon delays;
-  - sky-writing through run-in and run-out moves;
-  - two lists streamed from `ftctl`;
-  - the watchdogs.
-- `../ftctl/hw/xy2.py`: the `ftctl` driver beside `hw/rtc4.py`, with the same interface, tested against a fake device.
-- The survey of open XY2-100 code.
+**Written, built for the RP2350 and tested on the host. Not yet run on hardware: issue 551's board isn't built.**
+The PIO programs are checked in simulation, so all fifteen rows of issue 550's
+[`firmware-requirements.md`](../custom-control/firmware-requirements.md) have firmware behind them. Every row's bench
+test is still to run (§5.3).
+
+### 5.1 What's where
+
+| Piece | What it does | Checked by |
+|---|---|---|
+| [`PROTOCOL.md`](PROTOCOL.md) (v2) | The link: packets, two lists of up to 16,384 records, the checks at LIST_END (refuse, never clamp), the limits block in flash, STATUS and REPORT | The two implementations below, held to each other |
+| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (37 tests) |
+| [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (49 KB of flash, about 458 KB of the 520 KB of RAM). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
+| [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
+
+How the Pico runs frames:
+- **Core 1 makes the frames.** It fills blocks of 16 frames (160 µs), up to four ahead. A DMA interrupt hands each
+  block to two state machines the moment the last one ends:
+  - **XY2-100:** CLK, SYNC, X, Y, Z and GATE_REQ, 5 words a frame;
+  - **DAC:** the DAC8551's word and the AUX1 marker, written at each frame's SYNC edge, so power changes on the frame
+    it belongs to.
+- **Core 0 handles the rest:** USB, the checks and the 1 ms poll. It feeds the heartbeat and the watchdog only while
+  core 1's frames advance.
+- **Simulated timing:**
+  - 10.000 µs frames with no jitter, from an integer clock divider;
+  - CLK high for 233 ns, with the data set up 233 ns before the falling edge the head samples on;
+  - the DAC updates 3.33 µs into every frame.
+- **If the blocks run out:** the PIO program drops GATE_REQ within one 0.5 µs cell and stalls with SYNC low, so the
+  board's one-shot opens the gate in 30 µs. A gap inside a list ends it with fault UNDERRUN. The block made before
+  the gap is thrown away, never replayed.
+
+Build and test:
+
+```bash
+cd firmware/pico && cmake -S . -B build -DPICO_BOARD=pico2 -DPICO_SDK_PATH=/path/to/pico-sdk && cmake --build build
+cd ../../.. && pip install rp2040-pio-emulator
+python -m pytest tests/test_xy2.py tests/test_xy2_firmware.py tests/test_xy2_pio.py
+```
+
+### 5.2 Issue 550's requirements against the firmware
+
+"Done" means done in the code and tested on the host or in simulation, as the last column says. The bench test in
+`firmware-requirements.md` is still to run for every row.
+
+| Id | Requirement | Status | How the firmware does it | Tested |
+|---|---|---|---|---|
+| FW-1 | Gate off by default; power 0 V | **Partial** | GP8 is forced low at the pad before the PIO owns it, at boot and on every fault, and the board's pull-down holds it through reset. On a gate-off the queued DAC codes are cleared, so the output is 0 V within about 50 µs. **Gap:** through a reset of the MCU alone, the DAC keeps its last code for the few ms until the first frames, with the gate low throughout | Gate path on the host; the DAC clearing in code only |
+| FW-2 | Underrun | Done | The PIO drops GATE_REQ within a cell and stalls with SYNC low (then the board's 30 µs one-shot); the list ends with fault UNDERRUN, latched, and the core disarms | PIO simulated; the core's path on the host |
+| FW-3 | Host watchdog | Done | `host_timeout_ms` (250 ms) while armed or busy; CONFIG is refused while armed | Host |
+| FW-4 | MCU watchdog | Done | RP2350 watchdog at 100 ms. It and the GP9 heartbeat are fed only while core 1's frames advance | Code only (needs the chip) |
+| FW-5 | Speed floor at LIST_END | Done | `SPEED_FLOOR` (MARK_SPEED), `MARK_SHORT` (zero length included) and `RUN_SLOW`: a run's travel over its gate-on time, laser and polygon delays included | Host: the same rule and record as Python on 1,000 program lists and 2,500 fuzzed ones |
+| FW-6 | Power ceiling | Done | `POWER` refuses any code over `power_max`, a MARK_RAMP end included; no clamping. The analog clamp is the board's | Host |
+| FW-7 | Field box | Done | `BOX` for every point at LIST_END, and for GOTO; `CORR` at CORR_END refuses entries over `corr_max` | Host |
+| FW-8 | Limits block | Done | 128 bytes in flash, loaded at boot, hash in PONG, STATUS and REPORT. Written only with the SERVICE jumper fitted and disarmed, with a write count | Host |
+| FW-9 | Head status into the gate | Done | The mask is CONFIG's OR the limits block's floor, so a zero mask can't turn the check off; a failing status stops the list (HEAD_STATUS) and refuses ARM. Which bits to require is a bench setting (PROTOCOL §6) | Host; the STATUS sampling simulated |
+| FW-10 | The chain as an input | Done | SAFETY_OK (IN3) low stops the list (INTERLOCK) and refuses ARM | Host |
+| FW-11 | One choke point, fixed timing | Done | Frames come from PIO and DMA; gate and position in the same frame, and power at a fixed point in it. One call (in EXECUTE, after its checks) lets the gate through | Simulated; the bench's logic analyzer is next |
+| FW-12 | Report what ran | **Partial** | REPORT: frames, gate frames and cells, the longest gate-on stretch, the highest power code, underruns, the fault, the permit that dropped, the limits hash. **Gap:** the optional per-frame (x, y, power, gate) trace back to the Pi | Host |
+| FW-13 | Versions on record | Done | PONG carries the firmware version, build id and limits hash; `connect()` now writes them, with the limits block, into the build file | Host |
+| FW-14 | Delays bounded | Done | `ON_DELAY` (both bounds), `OFF_DELAY`, `POLY_DELAY`, `MARK_DELAY`, and `GATE_LONG` per bed; `STALL` bounds runs of records that take no frames | Host |
+| FW-15 | Nothing moves while armed | Done | CONFIG, CORR_* and LIMITS_WRITE are refused while armed or busy, and DISARM while a list runs. There is no polarity setting: the board fixes it | Host |
+
+### 5.3 Not done yet
+
+- **Anything on hardware:** the board doesn't exist yet. The first bench session settles the items in PROTOCOL §6:
+  - offset binary and parity, against the RTC4's captured frames;
+  - the STATUS bits and their sampling point;
+  - the DAC's scale;
+  - the limits to write.
+  It then runs every row's bench test.
+- **Timing on the chip:** core 1's time per block hasn't been measured. Its slack is 640 µs, and the `STALL` rule
+  bounds the records that make no frames.
+- **FW-1's reset gap and FW-12's per-frame trace** (above).
+- **The program fails FW-5.** With the default limits, LIST_END refuses `build_first_coupons_15mm` at 216 of its 500
+  layers (`RUN_SLOW`): marks of about 20 µm, each lit for about 270 µs with the RTC-style delays. With sky-writing on,
+  8 layers are still refused, each for a zero-length mark. The program needs fixing before first light on this path.
+  The RTC4 path would run it as it is.
+- **The prior-work survey** is in [`prior-work.md`](prior-work.md).
 
 ## 6. Field correction without correXion
 

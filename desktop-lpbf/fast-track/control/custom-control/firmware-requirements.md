@@ -11,6 +11,10 @@ refuses points outside the 16-bit field and a speed outside Q16.16's range; its 
 codes refuse. Neither checks the floor, the ceiling, zero-length marks or the delays yet. Where 549 settles a detail
 differently, follow 549. What matters is that every row has a test that passes before that path's first light.
 
+**Status against the firmware (Dec 18):** issue 549's
+[README §5.2](../xy2-100/README.md#52-issue-550s-requirements-against-the-firmware) has a row-by-row table. 13 rows
+are done in code (protocol v2), and FW-1 and FW-12 are partial. Every row's bench test is still to run.
+
 **Why the list is needed.** With the RTC4, SCANLAB's card does three things on its own:
 - it runs a whole list without the PC;
 - it lights the laser only during marks;

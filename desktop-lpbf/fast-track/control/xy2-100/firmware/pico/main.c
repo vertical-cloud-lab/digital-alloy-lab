@@ -59,13 +59,18 @@ static PIO pio = pio0;
 static uint sm_xy, sm_dac;
 static volatile uint32_t core1_frames;
 static volatile uint32_t gate_off_frames; /* core1_frames when the gate was last forced off */
+static volatile bool power_zero = true;   /* the gate is forced off: frames carry DAC code 0 */
+static uint32_t dac_blk[NBLK][BLK_FRAMES];
 
 /* ------------------------------------------------------------------------------------------------ platform hooks */
 void xy2_plat_gate_allow(bool allow) {
-    if (!allow) { /* GP8 low at the pad, ahead of any frames already queued */
-        gpio_set_outover(PIN_GATE, GPIO_OVERRIDE_LOW);
+    if (!allow) {
+        gpio_set_outover(PIN_GATE, GPIO_OVERRIDE_LOW); /* GP8 low at the pad, ahead of any frames already queued */
         gate_off_frames = core1_frames;
-        return;
+        power_zero = true; /* core 1 makes code 0 from now; the queued blocks lose their codes (markers stay) */
+        for (int b = 0; b < NBLK; b++)
+            for (int i = 0; i < BLK_FRAMES; i++) dac_blk[b][i] &= 0xFFu;
+        return; /* the DAC reaches 0 V once the DAC FIFO's few words have gone: within about 50 us */
     }
     /* Only EXECUTE allows the gate, after its checks. Blocks queued before the gate went off can still carry a stopped
      * list's gate bits: let them go out first. Once core 1 has made 2 x NBLK more blocks, every block that was queued
@@ -73,6 +78,7 @@ void xy2_plat_gate_allow(bool allow) {
      * upload). If core 1 has hung this never returns, and the watchdog, which only core 1's frames feed, resets the
      * chip. */
     while (core1_frames - gate_off_frames < 2u * NBLK * BLK_FRAMES) tight_loop_contents();
+    power_zero = false;
     gpio_set_outover(PIN_GATE, GPIO_OVERRIDE_NORMAL);
 }
 
@@ -111,7 +117,6 @@ static xy2_inputs_t read_inputs(void) {
 
 /* ------------------------------------------------------------------------------------------------ core 1 */
 static uint32_t xy_blk[NBLK][BLK_FRAMES * XY2_PACKED_WORDS];
-static uint32_t dac_blk[NBLK][BLK_FRAMES];
 static volatile uint8_t blk_full[NBLK]; /* filled by core 1's loop, emptied when the DMA has sent it */
 static volatile uint8_t blk_list[NBLK]; /* the block holds a list's frames */
 static volatile uint8_t out_blk;        /* the block the DMA is sending, or the next one it needs */
@@ -156,7 +161,7 @@ static void __not_in_flash_func(core1_main)(void) {
         for (int i = 0; i < BLK_FRAMES; i++) {
             xy2_next_frame(&ctl, &f);
             xy2_pack(&f, ctl.cfg.parity_data_only, &xy_blk[w][i * XY2_PACKED_WORDS]);
-            dac_blk[w][i] = (uint32_t)f.power << 8 | (uint32_t)(f.marker & 1u) << 7;
+            dac_blk[w][i] = (power_zero ? 0u : (uint32_t)f.power << 8) | (uint32_t)(f.marker & 1u) << 7;
             in_list |= f.in_list;
         }
         core1_frames += BLK_FRAMES;

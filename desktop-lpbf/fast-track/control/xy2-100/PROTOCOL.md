@@ -249,6 +249,10 @@ A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
   checks its double arithmetic against ten values computed in Python, and refuses ARM (NAK `HW`) if any differs.
 - **If the generator falls behind** (it shouldn't: `STALL` bounds the records that take no time), the list stops with
   fault UNDERRUN.
+- **The platform** (`firmware/pico/main.c`): core 1 packs the frames into blocks of 16 (160 µs), up to four ahead,
+  and a DMA interrupt hands each to two PIO state machines as the last one ends: the XY2-100 frames (5 words a frame)
+  and the DAC8551 with the AUX1 marker (1 word a frame, written at the frame's SYNC edge, 3.33 µs into it in
+  simulation). The timing figures here come from the PIO simulation (`tests/test_xy2_pio.py`), not from measurement.
 
 ## 4. STATUS reply
 
@@ -297,14 +301,16 @@ The host stores REPORT, PONG's versions and the limits hash with each layer in t
    - **The output:** the gate optocoupler's LED is lit only for "gate on", so a logic side that is unpowered, in
      reset or hung leaves the gate output low. Pull-downs hold GP8 and GP9 low through a reset.
 2. **SAFETY_OK input low** (IN3: the G9SE's auxiliary output through an optocoupler; the controller is never part of
-   the safety chain). It stops the list, gate off and power 0 within one frame, and latches fault INTERLOCK. ARM is
-   refused while it is low.
+   the safety chain). At the next 1 ms poll it stops the list and forces the gate off, the DAC reaches 0 within about
+   50 µs, and fault INTERLOCK latches. ARM is refused while it is low.
 3. **The permit latch opens** (GP0 low while armed): the list stops and fault PERMIT latches, with `permit_drop`
    saying which permit. The hardware has already dropped the gate; the firmware stops so the layer isn't
    "scanned" dark. ARM and EXECUTE are refused until a person presses RESET on the board and every permit holds.
 4. **Hardware watchdog chain or laser power down** (GP14 or GP12 low while armed): stop, fault HW.
-5. **Underrun:** the DMA chain is re-armed buffer by buffer. If the producer misses a buffer, the PIO stalls, SYNC
-   stops and (1) acts. Fault UNDERRUN.
+5. **Underrun:** the DMA is handed one block of frames at a time (§3.3). If core 1 has no block ready when one ends,
+   the DMA stops, the PIO program drops GATE_REQ within a 0.5 µs cell and stalls with SYNC low, and (1) acts in
+   30 µs. A gap inside a list ends it with fault UNDERRUN, and the block made before the gap is thrown away, never
+   sent late. EXECUTE lets the gate through only after the blocks queued before the last gate-off have gone out.
 6. **Host watchdog:** no valid packet for `host_timeout_ms` while armed or busy: stop, fault HOST_TIMEOUT.
 7. **RP2350 watchdog:** 100 ms, fed by core 0 only while core 1's frame count advances. A reset comes back up
    disarmed with fault WATCHDOG_RESET.
@@ -316,11 +322,14 @@ A latched fault needs RESET_FAULT, then ARM.
 - `offset_binary`: a GOTO to (+1000, 0) then (−1000, 0) must move the spot by about ±2.7 mm, not jump to the field's
   edge.
 - Which bits of the 20-bit STATUS frame are PowerOK, TempOK and the two PosAcks: watch `head_status` while the head's
-  ±15 V supply comes up from 0 and while the head moves; then set `status_mask`. Write the same bits into
+  ±15 V supply comes up from 0 and while the head moves; then set `status_mask`. The PIO samples STATUS 100 ns after
+  each rising CLK edge; if the cable and transceivers' round trip puts the head's bit later, move the `in` into the
+  low phase (`firmware/pico/xy2_100.pio`). Write the same bits into
   `status_mask_min` with the SERVICE jumper, so the check can't be turned off from the host.
 - `parity_data_only` and `offset_binary` together, fastest: capture the RTC4's own frames for a jump to (+1000, 0)
   with the logic analyzer and compare them bit for bit with the controller's.
 - The DAC's full scale: the board's 0-10 V output reads about 9.970 V at code 65535 (simulated). Calibrate code to
-  volts with a meter, then volts to watts with the power meter.
+  volts with a meter, then volts to watts with the power meter. The DAC updates 3.33 µs into each frame (simulated):
+  scope the analog output against the gate and fold the offset into the laser delays if it matters.
 - The limits: set `power_max`, the delay bounds and each bed's box and `gate_on_max` from the delay test pattern and
   the beds' drawings, then write them with the SERVICE jumper fitted, and record the hash.
