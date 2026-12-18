@@ -55,7 +55,7 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
    | Bed heater ($1,314, the largest single saving on offer) | Lack of fusion at the FT-1 point (Tang 0.81 → 1.32). Holding a cold plate steady stretches a T3 build from 9.6 to 16.3 h | model |
    | Front two knee braces | The first head-to-bed mode drops from 33 to 24 Hz, and the spot error goes from 47 to 79 µm | model |
 
-   Five more pass the metrics but are kept on judgment. Each removes a function no metric covers, or doesn't pay:
+   Six more pass the metrics but are kept on judgment. Each removes a function no metric covers, or doesn't pay:
    - the **rotameter**, the only argon flow reading. `ftctl` never reads it, but the operator sets the purge and
      cross-flow with it;
    - two of the **three solenoids**. `ftctl` uses them to vent only below a 60 °C plate and to keep the trace cell
@@ -63,7 +63,9 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
    - the **fender washers**, which clamp the M6 screws over the cabinet's 11.1 mm foot holes;
    - the **diffuser**: without it each purge takes twice the argon, about $141 over 100 purges, against $35 saved;
    - the **layer camera**, kept in the `later` plan: without it, lost builds go up 3.2 a year (model). Together with the
-     other removals, that crosses the lost-builds limit.
+     other removals, that crosses the lost-builds limit;
+   - the **recoater stage's thermocouple**: `ftctl` logs it but never acts on it. It should get a trip (point 4), not
+     go.
 
 4. **Where FT-1 is under-engineered** (this matters more than the savings):
    - **Back reflection into the fiber** (model): as drawn, the worst case puts **4.1 W into the fiber core**, against
