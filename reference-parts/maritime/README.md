@@ -387,4 +387,6 @@ python build_gallery.py            # gallery.md
 python make_print_sections.py <slug>
 python rank_print_candidates.py
 python qa_noop_ops.py             # modeling steps that silently did nothing (a few are expected; see its docstring)
+python _lib/runbuild.py context    # the context view (build the parts it shows first)
+python make_release_zip.py [out]   # the release zip, from the built parts and cut pieces (STEP and STL are not in git)
 ```
