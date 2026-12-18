@@ -1254,6 +1254,7 @@ targets:
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     - https://doi.org/10.2514/6.2025-0744
     - https://doi.org/10.1115/GT2025-154263
+    - https://gvsu.edu/cms4/asset/83FCF959-CAC9-6F16-437BAC0D302BE992/team_21_project_poster.pdf
     notes: >-
       The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Woodward co-authored X-ray
       studies of fuel sprays from a non-proprietary pressure-swirl atomizer with Argonne National Laboratory (AIAA
@@ -1261,8 +1262,11 @@ targets:
       through Crossref), so it does atomizer research with outside labs. Its tip patent US 11,149,950 B2 (filed Jun
       2018, granted Oct 2021) was read in full on Google Patents through the lab's browser route (18 Dec): a dependent
       claim has at least part of the swirler formed by additive manufacturing, and the description says the tip body
-      and swirler may be printed as one piece. Open: whether Woodward runs its own combustion rig tests, and whether
-      Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014 release).
+      and swirler may be printed as one piece. A Grand Valley State University senior project for Woodward (built May
+      to Jul 2024) combined three stands into one for the Zeeland plant's program that restores jet fuel nozzles after
+      service, which runs calibration fluid and compressed air through each nozzle; so Zeeland still worked on aero
+      fuel nozzles, with its own flow stands, in 2024. Open: whether Woodward runs its own combustion rig tests, and
+      whether Zeeland still builds PW1000G nozzles in 2026 (the 2014 release is the latest source that says so).
       Region set by the Fort Collins HQ; the nozzle plant itself is national.
   - part_id: P3-fuelnozzle
     target: Beehive Industries
