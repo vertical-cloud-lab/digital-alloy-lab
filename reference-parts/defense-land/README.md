@@ -31,17 +31,20 @@ with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison'
 as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
 On 2026-12-18 every stored quote was checked against its source, after eight reworded or paraphrased ones were
-replaced with the page's own words. `check_quotes.py --archive` finds 322 of the 399 word for word: 245 on the
+replaced with the page's own words. `check_quotes.py --archive` finds 322 of the 400 word for word: 245 on the
 live page and 77 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
 runner or holds no full text (an Internet Archive snapshot of the same page, or the open full text behind a DOI
 or repository landing page). The same matching finds all 45 quotes from the 2022 MT-LB paper in its open-access
 PDF, which its new host serves only to browser-like clients, and 10 of the 20 from SAGE's 2026 MT-LB paper in the
 excerpts of its full text that Edison returned (`edison/gap-check-missing-parts/`). The other 10 are in those
 excerpts too, split by the paper's second column, and were checked by eye, as was one that spans a page break in
-its PDF. Three more were read on the live page through a fetch tool (BAE Systems' spare-parts story and an
-army.mil cold spray story). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
+its PDF. Four more were read on the live page through a fetch tool (BAE Systems' spare-parts story and two army.mil
+stories). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
 three on two pages this check couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
-an SME exhibitor page behind a login.
+an SME exhibitor page behind a login. `check_numbers.py` then compares the numbers each cell attributes to a
+source with that source's text. Apart from unit conversions, dates and paywalled full texts, it found two that
+the cited source doesn't state, both fixed: the Jointless Hull machine's print volume now cites the May 2024
+article that gives it, and the mortar blast cone's part reduction is given as counts, eight parts to four.
 
 <!-- status:begin -->
 **Status (2026-12-18):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
@@ -129,6 +132,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
 | `check_quotes.py`, `quote_archive.csv` | fetches each cited page and checks that every quote in `catalog_source.jsonl` appears in it word for word; with `--archive` it also checks quotes it can't confirm there against the copy `quote_archive.csv` lists for that page (an Internet Archive snapshot, or the open full text behind a landing page) |
+| `check_numbers.py` | lists numbers that a catalog cell attributes to a source but that the source's cached text doesn't contain (a heuristic: most flags are unit conversions or dates; read each against the source) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys, and `export_stl_watertight`, which makes sure every STL is closed (2026-12-18: three models' STLs were open while their STEP solids were valid) |
 | `edison/` | the ten Edison Scientific literature searches behind the catalog (five topic searches, two gap checks, the allied land forces search, the hypersonic ground-test search and a search of university, laboratory and consortium reports): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
