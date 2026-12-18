@@ -14,7 +14,7 @@ for y in sorted(RP.glob("*/part.yaml")):
     g = d["fidelity"]["grade"]
     gs = {"A": 4, "B": 3, "C": 2, "D": 0.5}[g]
     st = (r.get("status", "") or "").lower()
-    ss = 3 if re.search(r"flown|flight|production|qualified|certif|in service|serial|installed|approved|at sea", st) else 2 if "test" in st else 1
+    ss = 3 if re.search(r"flown|flight|production|qualified|certif|in service|serial|installed|approved|at sea|shipped|subsafe", st) else 2 if "test" in st else 1
     ft = d.get("ft1", {})
     full = bool(ft.get("fits_full_size_on"))
     sc = ft.get("best_scale") or 0

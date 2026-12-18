@@ -2,7 +2,8 @@
 
 Issue 574. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
 ([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)
-in this repo). Each one is a real part that is installed on a ship, in service offshore, or was printed aboard a ship.
+in this repo). Each one is a real part that is installed on a ship, in service offshore, shipped as a qualified submarine part, or
+was printed aboard a ship.
 Its geometry comes from a dimensioned drawing or scaled photos (grade B or C, not a guessed envelope), and its piece
 fits FT-1's T3 plate at full size, except the two small aluminum parts printed aboard USS *San Diego*, which are
 printed whole at 0.93x and 0.75x.
@@ -38,10 +39,10 @@ channels and overhangs.
 | 6 | [Copper-nickel deck drain, USS *Oklahoma* (SSN 802)](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md) | C | installed on a new-construction submarine | [mouth slab, 89 x 11 x 47 mm](hii-nns-gdeb-ssn802-cuni-deck-drain/print/mouth-slab-108x47.png) | T3 | the tilted lip, the funnel wall and the strainer cup with its cross and post: thin walls and overhangs |
 | 7 | [Fin stabilizer seal housing, USCGC *Forward* (WMEC 911)](uscg-wmec911-fin-stabilizer-seal-housing/RECONSTRUCTION.md) | C | installed (2025) | [flange arc with two holes, 46 x 107 x 11 mm](uscg-wmec911-fin-stabilizer-seal-housing/print/flange-arc-2-holes.png) | T3 | flatness of a thin, wide ring segment and two countersunk screw holes, in 316L |
 | 8 | [Compact double block and bleed valve, Vår Energi (Valland)](valland-var-energi-pvt-compact-dbb-valve/RECONSTRUCTION.md) | C | in service offshore | [hub and bosses slab, 108 x 11 x 47 mm](valland-var-energi-pvt-compact-dbb-valve/print/hub-bosses-slab.png) | T3 | drilled channels between the block and bleed ports of a super duplex body that replaced a multi-part assembly |
-| 9 | [Seawater lift pump inducer, Woodside Okha FPSO](woodside-okha-fpso-seawater-lift-pump-inducer/RECONSTRUCTION.md) | C | in service since May 2022 | [vane tip slice, 50 x 21 x 11 mm](woodside-okha-fpso-seawater-lift-pump-inducer/print/vane-tip-slice.png) | T3 | a thin helical vane section printed flat, with its overhanging faces, from a super duplex inducer |
+| 9 | [2-inch copper-nickel tailpiece, the first printed SUBSAFE Level I part (Fairbanks Morse Defense / Hunt Valve)](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/RECONSTRUCTION.md) | C | shipped as SUBSAFE Level I (Oct 2026), replacing a casting | [flange, land and spigot slab, 62 x 11 x 47 mm](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/print/flange-land-spigot-slab.png) | T3 | the thick stepped sections (square flange, raised land, spigot wall to the 2-inch bore) of the part that anchors the CuNi case in [`ANCHORS.md`](ANCHORS.md); the first piece to print in CuNi 70/30 from atomizer powder |
 | 10 | [Low-pressure air test fitting, USS *San Diego* (LPD 22)](lpd22-elemx-low-pressure-air-test-fitting/RECONSTRUCTION.md) | C | printed aboard (2024) | [whole part at 0.75x, 12 x 11 x 36 mm](lpd22-elemx-low-pressure-air-test-fitting/print/whole-part-0.75x.png) | T3 | a whole small turned part laid on its side: nose, groove, collar and hex, with a 4.5 mm bore at this scale |
 
-Also cut and ready: the [DDG 51 eductor's neck and chamber wall](fdrmc-ddg51-vcht-eductor/print/neck-chamber-slab.png)
+Also cut and ready: the [Okha FPSO seawater lift pump inducer's vane tip](woodside-okha-fpso-seawater-lift-pump-inducer/print/vane-tip-slice.png) (in service since May 2022, super duplex; a thin helical vane section printed flat, 50 x 21 x 11 mm), the [DDG 51 eductor's neck and chamber wall](fdrmc-ddg51-vcht-eductor/print/neck-chamber-slab.png)
 (installed 2025, laser-wire DED stainless; 47 x 11 x 106 mm), the [tkMS submarine hydraulic block's gallery slab](tkms-submarine-hydraulic-block/print/gallery-slab.png)
 (a 2020 demonstrator; free-form hydraulic routing, 108 x 47 x 11 mm) and the [HII 316L reducer's cone wall](hii-nns-316l-am-pipefittings/print/cone-wall-slab.png)
 (vendor and part-type approval, 2023; a 6 mm wall through an S-shaped cone, 19 x 11 x 108 mm).
@@ -53,7 +54,10 @@ Also cut and ready: the [DDG 51 eductor's neck and chamber wall](fdrmc-ddg51-vch
 higher) and fine features near FT-1's limits. The ten above are the top of that ranking with two changes: parts too
 large for any useful full-size piece (the ferry propeller shaft, the Sch 160 reducer, the propellers and crane hooks)
 were passed over for the next part with a good piece, and the two small *San Diego* parts were moved up because they
-are the only whole, real shipboard parts that fit FT-1 at nearly full size.
+are the only whole, real shipboard parts that fit FT-1 at nearly full size. The SUBSAFE Level I tailpiece (#9) ties at 6.0 with the Okha
+inducer and four other parts on the list; it was chosen over the inducer because it is the first printed part at the
+submarine program's tightest tier and the flagship of anchor 1, and the inducer's vane-tip piece is still cut and listed
+above. (The script counts "shipped" and "SUBSAFE" as qualified status words since this run.)
 
 **Not on the list, though small:** the grade D parts that would fit FT-1 at half scale or better (the Kawasaki
 spring base and the Servogear tool from Wilhelmsen's spare-parts program, the ElemX handwheel, brackets and hose
