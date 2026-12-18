@@ -2872,6 +2872,46 @@ targets:
       Relativity Space, Stratasys Direct and Nikon AM Synergy, each a one-year base with four one-year options, to
       reverse-engineer, print, test and certify legacy parts such as hangar-door proximity-switch brackets. DLA
       Aviation (Richmond) also posted a sources-sought for laser powder-bed capability for NAVAIR in Dec 2025.
+  - part_id: P5-kickbracket
+    target: Warner Robins Air Logistics Complex (USAF)
+    unit_or_program: >-
+      402nd Commodities Maintenance Group, READI (Reverse Engineering, Additive, Design and Inspection) lab
+    location: Robins AFB, Georgia
+    region: national
+    target_type: defense-depot
+    relation_to_part: >-
+      makes: its four-person READI lab reverse-engineers and prints parts for legacy aircraft (C-130, C-5, C-17, B-1,
+      B-52, KC-135 and F-15) when the original suppliers are gone or won't make small runs. It added metal printers
+      about two years before Feb 2026, runs an annual qualification build on its metal powder-bed printer, and checks
+      parts on a robotic inspection station.
+    role_to_approach: READI lab's additive manufacturing engineer lead, 402nd Commodities Maintenance Group
+    email_hook: >-
+      Your READI lab prints parts for legacy aircraft whose suppliers are gone, and added metal printers in about
+      2024, so you know which spares are hard to get.
+    gain: >-
+      Small-lot titanium process and in-situ monitoring data, and a qualification record for one bracket, that its own
+      metal printers could build on.
+    letter_part: F-22 cockpit kick-panel bracket, as an example of printed corrosion-proof brackets for aging fleets
+    letter_qualification_route: >-
+      Depot engineering approval for each part; the lab already runs an annual qualification build to show its metal
+      printer meets specifications.
+    letter_they_provide: >-
+      Candidate legacy parts and their requirements, reverse-engineering and inspection support; a second Air Force
+      end user.
+    likelihood: 3
+    likelihood_reason: Government depot with public AM interest, outside the region.
+    value: 3
+    value_reason: Same part family (printed replacements for aging aircraft), but no F-22 work.
+    confidence: verified
+    sources:
+    - >-
+      https://www.airuniversity.af.edu/News/MAJCOM/Display/Article/4397520/robins-afb-additive-manufacturing-lab-boosts-air-force-readiness/
+    notes: >-
+      Read through an Internet Archive copy of Air University's repost (af.mil sites refuse the runner); the article
+      is by the 78th Air Base Wing's public affairs office, 4 Feb 2026. Its staff speak on legacy parts in general,
+      not on this bracket, so the row gives roles only. The lead says much of the work replaces metal parts and tools
+      with polymer ones. Not confirmed: which metals it prints, and whether a printed metal part has flown. Thread 1
+      names Warner Robins among this part's depot buyers.
   # ---------------------------------------------------------------- P6-horn
   - part_id: P6-horn
     target: Optisys

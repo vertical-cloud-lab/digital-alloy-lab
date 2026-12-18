@@ -40,7 +40,7 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-64 targets (46 companies); 39 in Utah or the Intermountain West; 19 with a named public speaker; 53 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+65 targets (46 companies); 39 in Utah or the Intermountain West; 19 with a named public speaker; 53 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ its more than 200 members.
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
-| `P5-kickbracket` (10) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
+| `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
 | `P6-horn` (11) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 
 Companies only (the `sector` column), best three per part, with where they are:
@@ -79,6 +79,7 @@ Companies only (the `sector` column), best three per part, with where they are:
   shops form and machine; Wichita State's NIAR leads the L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is at Hill: the F-22 depot, the program office's leads and RAPID. KIHOMAC (Layton) and Kitco
   Defense (Provo) make parts for aging aircraft without printing; Kitco works the Air Force's source-approval route.
+  The other two Air Force depots, Oklahoma City and Warner Robins, print parts too, but for other fleets.
 - **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and the horn's
   designers (CU) and testers (NIST) are nearby. The band flies in volume: Tomorrow.io has launched 15 of 18
   TROPICS-derived sounders, each with channels near 118.75 GHz and, in TROPICS' layout, two horns.
@@ -117,9 +118,10 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Checked:** every row was read twice against its sources (the second time on 18 Dec, which changed ten scores),
-  through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open questions and
-  the lab's own proposals are marked in the notes. All 318 source links were checked on 18 Dec.
+- **Checked:** every row was read against its sources on 18 Dec, and the rows from earlier runs twice (the second
+  reading changed ten scores), through the lab's browser route or an Internet Archive copy where a page refuses the
+  runner. Open questions and the lab's own proposals are marked in the notes. All 319 source links were checked on
+  18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
