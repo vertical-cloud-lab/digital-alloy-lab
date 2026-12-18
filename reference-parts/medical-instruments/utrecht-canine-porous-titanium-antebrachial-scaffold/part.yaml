@@ -1,13 +1,16 @@
 slug: utrecht-canine-porous-titanium-antebrachial-scaffold
-part: Patient-specific porous titanium scaffold with integrated plate for an antebrachial defect in a dog (Utrecht
-  University; mean-size drawing)
+part: Patient-specific porous titanium ulnar scaffold with a printed caudal plate (Utrecht University, dog 2; mean-size
+  drawing)
 catalog_id: utrecht-canine-porous-titanium-antebrachial-scaffold
-generated_utc: '2026-12-17T22:53:55Z'
+generated_utc: '2026-12-18T10:36:48Z'
 fidelity:
   grade: D
-  reason: 'stated (S1): 70 % porosity, 500-600 um pores, dodecahedron unit cell, an inner scaffold tunnel, a plate
-    designed into the scaffold in dog 2. Not stated and estimated: the defect length, scaffold diameter, tunnel
-    size, plate size and holes. The lattice is drawn at about three times the real pore size.'
+  reason: 'S1, read in full, states the 70 % porosity, 500-600 um pores and dodecahedron cell, dog 2''s defect (about
+    12 mm), and that its implant joined the porous part to a printed 6-hole 2.7 mm plate on the caudal side, fixed
+    with five 2.7 mm and two 2.4 mm screws (two through the porous part). Its shape is shown only in a render and
+    in radiographs without a scale, so the scaffold''s section, the plate''s width, thickness and hole spacing are
+    estimated. Dog 1''s implant (stated 20 x 18 mm, two central canals) is not drawn: its photo and micro-CT do
+    not fix its third dimension. The lattice is drawn at about three times the real pore size.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: SLM (LPBF)
@@ -19,9 +22,12 @@ sources:
     date: '2023'
     url: https://doi.org/10.1055/s-0043-1769011
     license: CC BY 4.0
-    used_for: press-fit porous titanium, 70 % porous, 500-600 um pores, dodecahedron unit cell; inner scaffold tunnel;
-      dog 1 held by two plates, dog 2 with a titanium plate designed into the scaffold; (abstract and snippets read;
-      the full text was not reachable)
+    used_for: 'full text read in Utrecht University''s repository copy: both implants press-fit porous Ti-6Al-4V
+      ELI (grade 23), 70 % porous, 500-600 um pores, dodecahedron unit cell, printed on a 3D Systems ProX DMP 320;
+      dog 1''s implant 20 mm long and 18 mm wide with two central canals for graft (Fig. 2A photo, Fig. 2D micro-CT),
+      held by two commercial plates; dog 2''s defect about 12 mm, its implant a porous bridging part (one graft
+      hole, two holes for 2.4 mm screws) joined to a printed 6-hole 2.7 mm plate on the caudal side, fixed with
+      five 2.7 mm and two 2.4 mm screws (Fig. 4B render, Fig. 5A), polished and HIP-treated'
   S2:
     title: 'Active materials for 3D printing in small animals: current modalities and future directions for orthopedic
       applications'
@@ -42,10 +48,10 @@ dimensions:
     source: S1 (stated 70 % porous)
     uncertainty: exact
   length:
-    value: 40.0
+    value: 12.0
     unit: mm
-    source: 'est.: critical-size antebrachial defect, not stated (catalog row)'
-    uncertainty: +-50 %
+    source: 'S1 (stated): dog 2''s defect was about 12 mm'
+    uncertainty: +-2 mm
   dia:
     value: 14.0
     unit: mm
@@ -54,7 +60,7 @@ dimensions:
   tunnel:
     value: 4.0
     unit: mm
-    source: 'est.: inner scaffold tunnel for graft or BMP (S1 states the tunnel, not its size)'
+    source: 'est.: the porous part''s central graft hole (S1 states one hole, not its size)'
     uncertainty: +-2 mm
   cell:
     value: 1.6
@@ -70,70 +76,78 @@ dimensions:
   plate_w:
     value: 8.0
     unit: mm
-    source: 'est.: 2.4 mm-class locking plate width'
+    source: 'est.: width of a 2.7 mm-system plate (S1 states a 6-hole 2.7 mm plate)'
     uncertainty: +-1.5 mm
   plate_t:
-    value: 2.2
+    value: 2.5
     unit: mm
     source: 'est.: plate thickness'
     uncertainty: +-0.5 mm
-  plate_ext:
-    value: 18.0
-    unit: mm
-    source: 'est.: plate length beyond each scaffold end'
-    uncertainty: +-6 mm
   plate_holes:
-    value: 2
+    value: 6
     unit: count
-    source: 'est.: screw holes per plate end'
-    uncertainty: +-1
+    source: 'S1 (stated): a 6-hole plate; Fig. 4B shows two holes beyond one end of the porous part, one over it
+      and three beyond the other (the one over it is not drawn)'
+    uncertainty: exact
+  hole_pitch:
+    value: 7.0
+    unit: mm
+    source: 'est.: hole spacing'
+    uncertainty: +-1.5 mm
   hole:
+    value: 2.9
+    unit: mm
+    source: 'est.: clearance for S1''s 2.7 mm screws'
+    uncertainty: +-0.2 mm
+  hole_24:
     value: 2.5
     unit: mm
-    source: 'est.: 2.4 mm locking screw hole'
+    source: 'est.: clearance for the two 2.4 mm screws S1 says pass through the porous part'
     uncertainty: +-0.2 mm
 plausible_features:
-- a straight cylindrical scaffold; the real ones follow each dog's defect
+- a straight cylindrical scaffold, 14 mm across; the real one follows the dog's ulna
 - a representative cubic channel lattice at a 1.6 mm pitch with 1.0 mm channels instead of the real 0.55 mm pores
   in dodecahedron cells
-- a 0.8 mm skin and 3 mm solid end rings; plate of 8 x 2.2 mm with two holes beyond each end
+- a 0.8 mm skin and 3 mm solid end rings; an 8 x 2.5 mm plate with holes at a 7 mm pitch
 pins_down:
-- 70 % porosity, 500-600 um pores, dodecahedron cell, inner tunnel, integrated plate (S1)
+- 70 % porosity, 500-600 um pores, dodecahedron cell (S1)
+- a defect of about 12 mm; a printed 6-hole 2.7 mm plate on the caudal side, two holes for 2.4 mm screws and one
+  graft hole in the porous part (S1)
 still_guessed:
-- length, diameter and tunnel size
-- plate size and hole count
+- the scaffold's section and the graft hole's size
+- the plate's width, thickness and hole spacing
 - the real lattice cell
 model:
   bbox_mm:
   - 14.0
-  - 15.598
-  - 76.0
-  volume_mm3: 4603.1
+  - 15.898
+  - 50.0
+  volume_mm3: 2081.9
   valid_solid: true
-  mass_g_in_original_material: 20.4
-  mass_g_in_AlSi10Mg: 12.3
-  stl_triangles: 43444
+  mass_g_in_original_material: 9.2
+  mass_g_in_AlSi10Mg: 5.6
+  stl_triangles: 14988
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.7857
       up_axis: x
-      turn_deg: 40.0
+      turn_deg: 0.0
       footprint_mm:
-      - 50.54
-      - 59.63
+      - 15.9
+      - 50.0
       height_mm: 14.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.4709
+      scale: 0.7151
       up_axis: x
-      footprint_dia_mm: 76.03
+      footprint_dia_mm: 50.06
       height_mm: 14.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2736
+      scale: 0.4155
       up_axis: x
-      footprint_dia_mm: 76.03
+      footprint_dia_mm: 50.06
       height_mm: 14.0
       fits_full_size: false
   margin_mm: 2.0
@@ -147,4 +161,5 @@ files:
   step: utrecht-canine-porous-titanium-antebrachial-scaffold.step
   stl: utrecht-canine-porous-titanium-antebrachial-scaffold.stl
   render: render.png
-section_suggestion: the whole scaffold with its plate at full size (about 76 x 14 x 17 mm)
+section_suggestion: the 12 mm scaffold alone, standing on its end on the D25 bed at full size; the whole implant
+  (50 x 15.9 x 14 mm) is over T3's 11 mm height in every orientation, so print it at 0.79x

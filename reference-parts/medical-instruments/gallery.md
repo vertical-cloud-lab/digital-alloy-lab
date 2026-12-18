@@ -1094,11 +1094,11 @@ Regulator: veterinary: no FDA premarket review: FDA 'does not require submission
 
 Sources: [S1](https://doi.org/10.1055/s-0042-1758679) Additive manufacturing of titanium implants for skull reconstruction in 2 dogs after bone  · [S2](https://www.uu.nl/en/news/dog-fitted-with-new-3d-printed-skull-roof) Dog fitted with new 3D-printed skull roof
 
-### Patient-specific porous titanium scaffold with integrated plate for an antebrachial defect in a dog (Utrecht University; mean-size drawing)
+### Patient-specific porous titanium ulnar scaffold with a printed caudal plate (Utrecht University, dog 2; mean-size drawing)
 
 [<img src="utrecht-canine-porous-titanium-antebrachial-scaffold/render.png" width="640" alt="render of utrecht-canine-porous-titanium-antebrachial-scaffold">](utrecht-canine-porous-titanium-antebrachial-scaffold/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (selective laser melting), per a 2022 review describing · Ti-6Al-4V · 14 × 16 × 76 mm · FT-1: 0.79x on T3 · status: clinical case report, 2 dogs, published 2023 [S1] · [`utrecht-canine-porous-titanium-antebrachial-scaffold/`](utrecht-canine-porous-titanium-antebrachial-scaffold/RECONSTRUCTION.md)
+**Grade D** · LPBF (direct metal printing, selective laser melting) on a 3 · Ti-6Al-4V · 14 × 16 × 50 mm · FT-1: 0.79x on T3 · status: clinical case report, 2 dogs, published 2023 [S1] · [`utrecht-canine-porous-titanium-antebrachial-scaffold/`](utrecht-canine-porous-titanium-antebrachial-scaffold/RECONSTRUCTION.md)
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
