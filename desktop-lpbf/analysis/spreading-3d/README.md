@@ -80,6 +80,20 @@ prior ensemble (Γ 0.5-3 mJ/m², low and high friction), the commercial cut at t
 lots are running (pending). Softening the contacts to E = 1 MPa doesn't change the first four layers: at 5 MPa they
 cover 31-33 %, against 27-40 % at 1 MPa (simulated). The 25 MPa check diverged and reruns.
 
+### Segregation, overflow and powder thrown into the box
+
+- **No size segregation to speak of once the bed has built up** (simulated, layers 7-10). Every tool lays powder with
+  a D50 of 37.7-37.9 µm by volume from a 37.2 µm dose, slightly coarse: 13-14 % above 53 µm against 12 %, and 8 %
+  below 25 µm against 8.5 %. The first and last thirds of the plate differ by under 1 µm in D50.
+- **Layer 1 is where it segregates.** On the bare plate the steel and rubber blades and the brush keep only fines:
+  D50 25-27 µm, and 30-55 % of what they lay is below 25 µm. The cord lays the full size there (D50 37 µm, 8 % fines).
+- **Overflow:** 54 % of each dose ends on the plate with the cord, 42-44 % with the blades and the brush, and 64 %
+  with issue 501's commercial point (by volume, late layers). The rest goes to the overflow slots and the piston gaps,
+  which sets the overflow bins' size: with the cord, about half of each 0.1 g dose.
+- **Thrown into the box: essentially none.** At most 0-4 of the ~19,000 particles dosed per layer rise above 3 mm at
+  any moment, and 34 with the cord at 15 µm. The DEM has no gas, so dust raised by the argon flow over the bed, the
+  likelier source of fines on the window and the seals, is not in these numbers.
+
 ### Hopper vibration (real-size slice of each hopper, QFF-130DHVZ motor from MuJoCo)
 
 | Run (the hopper moves with the stage, vibrating throughout) | discharge once flowing (mg per mm of slit per s) |
