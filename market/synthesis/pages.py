@@ -103,7 +103,7 @@ NOTES = {
         twin=("Read P5 at G4: thread 3's G5 is the in-service evaluation, so 4 to 7 of 24 seeds per arm miss G5 "
               "within five years. Since thread 5's rerun the twin checks the bracket against a 7075-T6 aluminum "
               "bracket, a labeled stand-in because the original's alloy is not public, as thread 3's equivalence "
-              "tests do. Every arm qualifies it sooner: 42-90 days sooner in the vertical lab and 23 in the "
+              "tests do. Every arm qualifies it sooner: 43-90 days sooner in the vertical lab and 23 in the "
               "conventional lab."),
         issues=[("c1", "resolved in thread 1 (`1fa0c42`): $83.1K-$497K and 17-88 months."),
                 ("c5", "resolved in thread 5 (`394e5fa`): the twin checks P5 against a 7075-T6 stand-in for the "
@@ -301,10 +301,13 @@ def section_twin(D, pid) -> str:
             continue
         vals.append(f"{B.ARM_LABEL[arm].split(' (')[0]} {m4:.1f} months, {'at least ' if lb else ''}{money(v4)}")
     best4 = min(("pkgfn", "bofn", "gp"), key=lambda a: B.t5_cell(D, pid, a, "G4")["median"] or 1e9)
+    head = num(D["t1_total"][pid]["value_per_month_earlier_usd_mid"])
+    rate = (f"at thread 1's {money(vm)} a month" if abs(head - vm) < 1 else
+            f"at the twin's {money(vm)} a month (thread 1's value before its C4 fix; thread 1 now has {money(head)}, "
+            f"which scales these by {head / vm:.2f}, [C11](CONSISTENCY.md#{anchor('c11')}))")
     L += ["",
-          f"**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's "
-          f"{money(vm)} a month: " + "; ".join(vals) + ". The fastest arm to G4 here is "
-          f"{B.ARM_LABEL[best4]}.",
+          f"**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, {rate}: " + "; ".join(vals) +
+          f". The fastest arm to G4 here is {B.ARM_LABEL[best4]}.",
           "",
           f"**Caveat for this part.** {NOTES[pid]['twin']}",
           "",
@@ -466,7 +469,7 @@ TAKEAWAY: dict = {
         "estimate has the widest range of the six, $0.39M to $100M. Qualification is cheap ($290K at the mid case) "
         "but slow, because the in-service evaluation stretches approval to 1,595 days, or 52 months (thread 3). On "
         "the twin, checked now against an aluminum bracket as thread 3 tests it, the part is qualified (G4) between "
-        "day 429 and day 455 in the vertical lab and on day 539 in the conventional lab, 42-90 and 23 days sooner "
+        "day 429 and day 455 in the vertical lab and on day 539 in the conventional lab, 43-90 and 23 days sooner "
         "than before (thread 5). Its score is 11% above the fuel nozzle tip's, so P5 keeps third place in 23 of the "
         "36 single moves. Valued by thread 1's yearly benefit of a qualified process, instead of the annual spend, "
         "P5 ranks first of the six."),

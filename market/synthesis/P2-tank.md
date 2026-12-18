@@ -123,7 +123,7 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 | standard GP (vertical lab) | **112** (72-163; 24/24) | **290** (255-314; 24/24) | **356** (320-387; 24/24) | **375** (339-411; 24/24) | **509** (442-557; 24/24) | **542** (469-586; 24/24) | **592** (512-639; 24/24) | **642** (560-703; 24/24) |
 | conventional lab | **164** (157-175; 24/24) | **227** (218-280; 22/24) | **344** (295-669; 22/24) | **497** (452-769; 22/24) | **620** (553-869; 22/24) | **664** (582-896; 22/24) | **716** (623-960; 22/24) | **792** (656-1,030; 22/24) |
 
-**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $163K a month: pKGFN 3.5 months, $577K; BOFN 5.8 months, $947K; standard GP 4.0 months, $657K. The fastest arm to G4 here is BOFN (vertical lab).
+**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at the twin's $163K a month (thread 1's value before its C4 fix; thread 1 now has $148K, which scales these by 0.91, [C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)): pKGFN 3.5 months, $577K; BOFN 5.8 months, $947K; standard GP 4.0 months, $657K. The fastest arm to G4 here is BOFN (vertical lab).
 
 **Caveat for this part.** FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. The rerun did not touch P2, and its campaigns repeat the earlier run bit for bit. The twin still values a month sooner at thread 1's earlier $163K, where thread 1 now has $148K (C11).
 

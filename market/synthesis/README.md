@@ -29,7 +29,7 @@ high end. Thread 5 reran its 576 campaigns with thread 3's property checks. With
 approval (G5) before the conventional lab for all six parts, at the median of 24 seeds. For the horn, the three
 vertical-lab arms now finish within 17 days of each other, so pKGFN's lead is gone, and the conventional lab gets the
 horn approved in 6 of 24 seeds instead of 10. That confirms the quick local check this synthesis ran on P6. The
-kick-panel bracket is qualified 42-90 days sooner in the vertical lab. The fuel nozzle tip got much slower, because
+kick-panel bracket is qualified 43-90 days sooner in the vertical lab. The fuel nozzle tip got much slower, because
 its hot properties are now checked at 870 C and in fatigue at 650 C. The consistency check marks seven of its nine
 items resolved. It finds two new ones, neither of which moves the ranking. First, thread 3's P3 fix landed while
 threads 1, 2 and 5 were reading thread 3's previous commit, so all three still include P3's engine row. On the twin,

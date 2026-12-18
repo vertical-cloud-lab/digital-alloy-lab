@@ -326,7 +326,8 @@ def fmt_cell(c: dict) -> str:
     def d(x):
         return "not reached" if x is None or x > HORIZON else f"{x:,.0f}"
     head = f"**{d(c['median'])}**"
-    return f"{head} ({d(c['p25'])}-{d(c['p75'])}; {c['reached']}/{c['n']})"
+    band = d(c["p25"]) if d(c["p25"]) == d(c["p75"]) == "not reached" else f"{d(c['p25'])}-{d(c['p75'])}"
+    return f"{head} ({band}; {c['reached']}/{c['n']})"
 
 
 def targets_of(D, pid) -> list[dict]:

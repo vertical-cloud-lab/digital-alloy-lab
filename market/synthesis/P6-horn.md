@@ -115,7 +115,7 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 | pKGFN (vertical lab) | **171** (81-212; 24/24) | **247** (234-268; 24/24) | **380** (328-452; 24/24) | **394** (337-463; 24/24) | **421** (352-483; 24/24) | **425** (356-492; 24/24) | **492** (418-590; 24/24) | **510** (435-620; 24/24) |
 | BOFN (vertical lab) | **175** (112-212; 24/24) | **254** (238-280; 24/24) | **382** (321-441; 24/24) | **400** (339-460; 24/24) | **417** (365-490; 24/24) | **424** (368-500; 24/24) | **508** (423-587; 23/24) | **522** (437-608; 23/24) |
 | standard GP (vertical lab) | **175** (81-262; 24/24) | **248** (204-285; 24/24) | **374** (316-538; 24/24) | **389** (333-551; 24/24) | **403** (353-573; 24/24) | **410** (358-577; 24/24) | **508** (423-641; 24/24) | **527** (437-657; 24/24) |
-| conventional lab | **441** (365-553; 24/24) | **620** (509-777; 21/24) | **807** (632-1,094; 21/24) | **835** (652-1,109; 21/24) | **872** (675-1,125; 21/24) | **not reached** (1,502-not reached; 7/24) | **not reached** (not reached-not reached; 6/24) | **not reached** (not reached-not reached; 6/24) |
+| conventional lab | **441** (365-553; 24/24) | **620** (509-777; 21/24) | **807** (632-1,094; 21/24) | **835** (652-1,109; 21/24) | **872** (675-1,125; 21/24) | **not reached** (1,502-not reached; 7/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 6/24) |
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $73.2K a month: pKGFN 43.8 months, at least $3.21M; BOFN 43.3 months, at least $3.17M; standard GP 43.3 months, at least $3.17M. The fastest arm to G4 here is pKGFN (vertical lab).
 

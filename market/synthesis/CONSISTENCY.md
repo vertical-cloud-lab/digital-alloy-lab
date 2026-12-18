@@ -26,7 +26,7 @@ applied the fixes this check asked for.*
 | [C7](#c7-small-differences-with-no-downstream-effect) Small differences | **Resolved** in threads 1 and 3; two wordings left in threads 1 and 4 | thread 3 `155a475`, `0270678`; thread 1 `1fa0c42` |
 | [C8](#c8-p4s-top-letter-targets-sign-for-military-or-general-brackets-not-the-a350-part) P4's letter targets | Open; no number moves | - |
 | [C9](#c9-p3s-letter-targets-qualify-on-lighter-routes-than-part-33) P3's engine tests | **Resolved** | thread 3 `155a475`, `0270678` |
-| [C10](#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it) **New:** the P3 fix came after threads 1, 2 and 5 read thread 3 | Open | - |
+| [C10](#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it) **New:** threads 1, 2 and 5 read thread 3 before its P3 fix | Open | - |
 | [C11](#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price) **New:** the twin's value of P2's time | Open; days unaffected | - |
 
 ## In short
@@ -37,9 +37,10 @@ applied the fixes this check asked for.*
   secure, though: P3's score is now 10% below P5's, and it enters the top three in 9 of the 36 single moves.
 - **Thread 5's rerun confirms the quick P6 check and changes P3 and P5.** With thread 3's property checks, pKGFN's
   lead on the horn is gone and the conventional lab gets the horn approved in 6 of 24 seeds instead of 10. P5 is
-  qualified 42-90 days sooner in the vertical lab. P3 gets much slower, because its hot properties are now checked
-  at 870 C and in fatigue at 650 C. P1 does not move, and P2 and P4 repeat bit for bit.
-- **New: the P3 fix came last, after threads 1, 2 and 5 had read thread 3** ([C10](#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)).
+  qualified 43-90 days sooner in the vertical lab. P3 gets much slower, because its hot properties are now checked
+  at 870 C and in fatigue at 650 C. P1's medians do not move, and P2 and P4 repeat bit for bit.
+- **New: threads 1, 2 and 5 read thread 3 before its P3 fix** ([C10](#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)).
+  The fixes ran at the same time, and the requests named thread 3's previous commit.
   Thread 1's P3 qualification columns, thread 2's P3 animation and thread 5's P3 campaigns all still include the
   engine row. On the twin it adds 121-317 days to every P3 program, so pKGFN's and the standard GP's median seeds
   would reach G5 about 140-180 days sooner without it. This does not touch the ranking, which reads thread 3 directly.
@@ -174,7 +175,7 @@ with the seeds that reach the gate within 1,826 days:
   intervals of -69 to +83 and -76 to +55 days, so its lead on the horn is gone. The conventional lab gets the horn
   approved in 6 of 24 seeds instead of 10. Details below.
 - **P5:** with a 7075-T6 aluminum bracket as the baseline (a labeled stand-in; the original's alloy is not public),
-  every arm qualifies the bracket sooner: 42-90 days in the vertical lab and 23 in the conventional lab. G5 still
+  every arm qualifies the bracket sooner: 43-90 days in the vertical lab and 23 in the conventional lab. G5 still
   waits for the in-service evaluation, which 4 to 7 seeds per arm do not finish within five years.
 - **P3:** hot yield at 870 C and fatigue at 650 C, with stand-in factors of 0.36 and 0.90 of room temperature,
   shrink the feasible region from 6.5% of designs to 1.7%. pKGFN and the standard GP qualify P3 in 17 of 24 seeds,
@@ -271,8 +272,8 @@ fifth to fourth, past P2.
 
 Thread 4's targets are unchanged: Beehive Industries would sign on the Air Force's qualification of an expendable
 engine, Parker under GE/CFM engineering approval within the LEAP type design, and Williams (Ogden) on Part 33. Thread
-3's cost is now the part-level program that all three routes share, so it no longer overstates their cost by an
-engine campaign.
+3's cost now stops at the part-level program, as P1's does, and leaves the engine-level campaign to the engine
+program.
 
 ## C10. Thread 3's P3 fix landed after threads 1, 2 and 5 read it
 
@@ -300,8 +301,8 @@ P3-T09:
 <!-- END generated: c10 -->
 
 The estimate is exact for campaigns whose first qualification program passed. Where an earlier program failed at
-G4, the failure would also come sooner and the next candidate would start sooner, so those campaigns would gain at
-least as much. Seeds that missed a gate are left as missed, so the estimated medians are upper bounds. BOFN, whose
+G4, the failure would also come sooner and the next candidate would start sooner, so those campaigns would likely
+gain more. Seeds that missed a gate are left as missed, so the estimated medians are upper bounds. BOFN, whose
 median seed misses, and the conventional lab, which qualifies no seed, need the rerun to say.
 
 **Which is right.** Thread 3's head, `0270678`. **What changes downstream:** thread 1 rebuilds with thread 3's
