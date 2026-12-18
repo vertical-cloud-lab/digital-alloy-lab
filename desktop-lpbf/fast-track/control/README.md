@@ -1125,7 +1125,11 @@ callback, and `monthly_checks` writes `monthly-<date>.json` with a ready `downti
   the $35,000 cap they are `later`, with the SHT45 and the PicoScope; [`bom-rows-490.csv`](bom-rows-490.csv) lists
   them with their phase (§15.6).
 - **No operator UI:** prompts are console messages and log events.
-- **Recovery:** imaging the PC and the Pi's SD card, a read-only root on the Pi and a spare Pi are in
+- **No command runs a build on the machine yet.** `simulate` builds the supervisor from the simulated backends; a `run`
+  command that builds it from the real ones (the Pi node, the stages, the laser, and under the cap PR 556's `Xy2Scan`)
+  is still to write. [`recovery.md`](recovery.md)'s `--out /srv/ft1/builds` is meant for it.
+- **Recovery:** imaging the Pi's SD card (and the fallback PC's disk), a read-only root on the Pi with the build data
+  on a drive of their own, the node as a service, the Pi's hardware watchdog and the spares are in
   [`recovery.md`](recovery.md).
 
 ## 15. FT-1 under the $35,000 cap (issue 544): the screw piston, the used X-LSM150A, and what waits (2026-12-17)
