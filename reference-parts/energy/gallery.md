@@ -2,7 +2,7 @@
 
 64 reconstructions of the 64 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 10, D 48.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 11, D 47.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -261,6 +261,14 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 
 Sources: [S1](https://doi.org/10.3390/ma18143353) Research and applications of additive manufacturing in oil and gas extraction and gatherin · [S2](edison/qualification-routes/answer.md) Edison literature search: qualification and code routes (API 20S, DNV-ST-B203, ASME, NACE, · [S3](edison/oil-gas/answer.md) Edison literature search: oil and gas · [S4](https://www.vallourec.com/app/uploads/sites/2/2023/09/TotalEnergies_AdditiveManufacturing_success_story.pdf) World's first 3D-printed waterbushing deployed by TotalEnergies and Vallourec (success sto
 
+### Vallourec WAAM riser lifting plug, VAM TTR HW connection, 100 t, 175 kg, 50 cm (Timor Sea workover, 2021-22)
+
+[<img src="vallourec-weatherford-viv-ttr-hw-lifting-plug/render.png" width="640" alt="render of vallourec-weatherford-viv-ttr-hw-lifting-plug">](vallourec-weatherford-viv-ttr-hw-lifting-plug/RECONSTRUCTION.md)
+
+**Grade C** · Wire arc additive manufacturing, then machining and VAM... · Steel (grade not stated) · 500 × 500 × 378 mm · FT-1: 0.04x on D40 · status: in service (delivered before the workover began, late 2021... · [`vallourec-weatherford-viv-ttr-hw-lifting-plug/`](vallourec-weatherford-viv-ttr-hw-lifting-plug/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealand/article/14223264/vallourec-delivers-3dprinted-plugs-for-offshore-australia-intervention) Vallourec delivers 3D-printed plugs for offshore Australia intervention · [S2](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D prints WAAM downhole part to American Petroleum Institute standards · [S3](https://www.vallourec.com/app/uploads/sites/2/2023/11/Weatherford-Vallourec-AM-success_story.pdf) Vallourec 3D-printed lifting plug deployed in Timor Sea (success story)
+
 ### Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
 
 [<img src="dow-tarragona-ti64-vacuum-pump-impeller/render.png" width="640" alt="render of dow-tarragona-ti64-vacuum-pump-impeller">](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md)
@@ -284,14 +292,6 @@ Sources: [S1](https://www.vallourec.com/app/uploads/sites/2/2023/11/CBMADi_Vallo
 **Grade D** · powder DED (laser metal deposition, 50-100 um powder)... · Steel (grade not stated) · 250 × 250 × 84 mm · FT-1: 0.14x on D40 · status: in service (installed 2019), then removed and inspected in... · [`sulzer-chevron-hybrid-lmd-cpt-pump-impeller/`](sulzer-chevron-hybrid-lmd-cpt-pump-impeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.sulzer.com/en/shared/case-studies/chevron-hybrid-machining) Chevron: hybrid machining (case study) · [S2](https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/) Sulzer creates hybrid AM process for Chevron
-
-### Vallourec WAAM riser lifting plug, VAM TTR HW connection, 100 t (Timor Sea workover, 2022)
-
-[<img src="vallourec-weatherford-viv-ttr-hw-lifting-plug/render.png" width="640" alt="render of vallourec-weatherford-viv-ttr-hw-lifting-plug">](vallourec-weatherford-viv-ttr-hw-lifting-plug/RECONSTRUCTION.md)
-
-**Grade D** · Wire arc additive manufacturing, then machining and VAM... · Steel (grade not stated) · 576 × 281 × 281 mm · FT-1: 0.053x on D40 · status: in service (January 2022) · [`vallourec-weatherford-viv-ttr-hw-lifting-plug/`](vallourec-weatherford-viv-ttr-hw-lifting-plug/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealand/article/14223264/vallourec-delivers-3dprinted-plugs-for-offshore-australia-intervention) Vallourec delivers 3D-printed plugs for offshore Australia intervention · [S2](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D prints WAAM downhole part to American Petroleum Institute standards
 
 ### ExxonMobil Baton Rouge anti-wicking device for thermocouple wiring, Ti-6Al-4V by wire-laser DED (Meltio M600): body and lid
 

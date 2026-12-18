@@ -1,12 +1,13 @@
 slug: vallourec-weatherford-viv-ttr-hw-lifting-plug
-part: Vallourec WAAM riser lifting plug, VAM TTR HW connection, 100 t (Timor Sea workover, 2022)
+part: Vallourec WAAM riser lifting plug, VAM TTR HW connection, 100 t, 175 kg, 50 cm (Timor Sea workover, 2021-22)
 catalog_id: vallourec-weatherford-viv-ttr-hw-lifting-plug
-generated_utc: '2026-12-18T07:06:31Z'
+generated_utc: '2026-12-18T10:01:17Z'
 fidelity:
-  grade: D
-  reason: S1 gives the connection, capacity, process chain and the 15% larger diameters, with one photo and no dimensions.
-    The riser size (9-5/8 in) is our estimate; the pin, body, elevator shoulder, collar and bore are a typical lift
-    plug, with the shoulder 15% larger than the body as S1 states. The VAM TTR thread is proprietary and not drawn.
+  grade: C
+  reason: 'The outer profile, a 500 mm flange and a threaded pin, is measured from the photo of the finished plug
+    in Vallourec''s success story (S3) and scaled to its stated 50 cm diameter, taken as the flange. The bore is
+    not visible: a through bore of 343 mm puts the model''s mass in steel at the stated 175 kg. The VAM TTR thread
+    form is proprietary and drawn as annular saw-teeth at the photo''s pitch.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM, then machining, testing and VAM threading
@@ -29,119 +30,135 @@ sources:
     license: copyrighted, cited only
     used_for: the 100 t lifting plug among Vallourec's WAAM parts, made in one-third the time of a forged part;
       carbon steel in general (catalog row)
+  S3:
+    title: Vallourec 3D-printed lifting plug deployed in Timor Sea (success story)
+    org: Vallourec
+    date: 2021-11
+    url: https://www.vallourec.com/app/uploads/sites/2/2023/11/Weatherford-Vallourec-AM-success_story.pdf
+    license: copyrighted, cited only
+    used_for: two VAM TTR HW riser lifting plugs made by WAAM on Vallourec's robot in Singapore for Weatherford,
+      175 kg each, a tailor-made diameter of 50 cm, about 100 t load; OD increased by 15% at the customer's request
+      to fit existing equipment, redesigned to avoid a weight increase; under 2 months instead of 3 to 4; lifting
+      plugs join the rig elevator and the pipe and are usually made from forged thick-wall bar. Photo on p. 2 (323
+      x 245 px) of the machined plug standing on its flange, read here for its proportions
 dimensions:
-  riser_od:
-    value: 244.5
+  flange_od:
+    value: 500.0
     unit: mm
-    source: 'est.: 9-5/8 in heavy-wall riser (S1 gives VAM TTR HW, not the size)'
-    uncertainty: +-30
-  shoulder_ratio:
-    value: 1.15
-    unit: ratio
-    source: 'S1: special non-standard diameters, 15% higher'
-    uncertainty: +-0.02
-  pin_len:
-    value: 125.0
+    source: 'S3 (stated: a tailor-made diameter of 50 cm, taken as the flange, the plug''s largest diameter; 229
+      px in the photo)'
+    uncertainty: +-2
+  flange_h:
+    value: 153.0
     unit: mm
-    source: 'est.: VAM TTR pin with its seal and shoulder (thread not drawn)'
-    uncertainty: +-30
-  pin_od_base:
-    value: 232.0
+    source: 'S3 photo: 69 to 72 px at the flange''s silhouette edges'
+    uncertainty: +-8 %
+  pin_od:
+    value: 395.0
     unit: mm
-    source: 'est.: pin OD at the shoulder'
-    uncertainty: +-10
-  pin_od_nose:
-    value: 220.0
+    source: 'S3 photo: 181 px (thread crests)'
+    uncertainty: +-5 %
+  pin_h:
+    value: 225.0
     unit: mm
-    source: 'est.: pin OD at the nose (tapered thread envelope)'
-    uncertainty: +-10
-  body_len:
-    value: 260.0
+    source: 'S3 photo: 103 px at the pin''s silhouette edges, flange top to pin top'
+    uncertainty: +-8 %
+  thread_len:
+    value: 179.0
     unit: mm
-    source: est.
-    uncertainty: +-80
-  shoulder_angle:
-    value: 18.0
-    unit: deg
-    source: 'est.: standard 18 degree elevator taper'
-    uncertainty: +-3
-  collar_len:
-    value: 45.0
+    source: 'S3 photo: threaded zone 82 px from the pin top; the rest down to the flange is a plain band'
+    uncertainty: +-10 %
+  thread_pitch:
+    value: 7.9
     unit: mm
-    source: est.
-    uncertainty: +-15
-  top_od:
-    value: 190.0
+    source: 'S3 photo: crests every 3.6 px along eight columns, near the photo''s resolution limit'
+    uncertainty: +-1.5
+  thread_depth:
+    value: 2.0
     unit: mm
-    source: 'est.: neck above the collar'
-    uncertainty: +-25
-  top_len:
-    value: 90.0
+    source: 'plausible: VAM TTR thread form is proprietary'
+    uncertainty: +-0.7
+  hole_dia:
+    value: 26.0
     unit: mm
-    source: est.
-    uncertainty: +-30
+    source: 'S3 photo: one radial hole on the flange''s side at mid-height, about 12 px'
+    uncertainty: +-6
+  hole_count:
+    value: 2
+    unit: count
+    source: 'plausible: one is visible; a second opposite is assumed'
+    uncertainty: +-1
+  mass_kg:
+    value: 175.0
+    unit: kg
+    source: 'S3 (stated: 175 kg each)'
+    uncertainty: +-2
   bore:
-    value: 100.0
+    value: 343.0
     unit: mm
-    source: 'est.: through bore'
-    uncertainty: +-30
+    source: 'est.: not visible; a through bore set so the model''s mass in steel (7.85 g/cm3) is the stated 175
+      kg'
+    uncertainty: +-15
 plausible_features:
-- 9-5/8 in (244.5 mm) riser size
-- 125 mm tapered pin envelope with a relief groove (thread not drawn)
-- 260 mm body, 18 degree elevator taper to a 281 mm shoulder and collar
-- 190 mm top neck with two handling grooves and a 100 mm bore
+- a plain 343 mm through bore, set so the mass is the stated 175 kg (the real plug may be hollowed differently)
+- annular saw-teeth 2 mm deep for the VAM TTR thread (not helical, no seal or taper)
+- two radial holes in the flange (one is visible)
+- 5 mm chamfers
 pins_down:
-- VAM TTR HW connection, 100 t lift capacity (S1)
-- WAAM in Singapore, then machined, tested and VAM threaded; under two months instead of three to four (S1)
-- diameters 15% above standard to fit the existing handling equipment (S1)
+- VAM TTR HW riser connection, about 100 t lift (S1, S3)
+- two plugs, 175 kg each, a tailor-made 50 cm diameter, the OD 15% larger than standard at the customer's request
+  (S3)
+- 'the shape: a 500 mm flange about 153 mm tall under a 395 mm pin about 225 mm tall, threaded over its top 180
+  mm (S3 photo)'
+- WAAM in Singapore, then machined, tested and VAM threaded; under two months instead of three to four (S1, S3)
 still_guessed:
-- the riser size
-- all lengths
-- which diameters were enlarged (we enlarged the elevator shoulder)
+- the bore and any internal pockets
+- the thread form, taper and seal
+- the riser size (not stated)
 - the steel grade
 model:
   bbox_mm:
-  - 576.437
-  - 281.088
-  - 281.0
-  volume_mm3: 21095798.8
+  - 500.0
+  - 499.845
+  - 378.0
+  volume_mm3: 22262856.3
   valid_solid: true
-  mass_g_in_original_material: 165602.0
-  mass_g_in_AlSi10Mg: 56325.8
-  stl_triangles: 3218
+  mass_g_in_original_material: 174763.4
+  mass_g_in_AlSi10Mg: 59441.8
+  stl_triangles: 10166
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0391
+      scale: 0.0291
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 576.44
-      - 281.09
-      height_mm: 281.0
+      - 500.0
+      - 499.84
+      height_mm: 378.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0534
+      scale: 0.0397
       up_axis: z
-      footprint_dia_mm: 611.99
-      height_mm: 281.0
+      footprint_dia_mm: 500.0
+      height_mm: 378.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.034
-      up_axis: y
-      footprint_dia_mm: 611.97
-      height_mm: 281.09
+      scale: 0.0397
+      up_axis: z
+      footprint_dia_mm: 500.0
+      height_mm: 378.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0534
+  best_scale: 0.0397
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0534x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0397x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: vallourec-weatherford-viv-ttr-hw-lifting-plug.step
   stl: vallourec-weatherford-viv-ttr-hw-lifting-plug.stl
   render: render.png
-section_suggestion: 'not a resolution piece: a scale model (about 0.05x) fits D40; or a full-size 11 mm slab of
-  the shoulder (WAAM wall plus machined taper) on T3'
+section_suggestion: 'not a resolution piece: a full-size 11 mm slab through the pin wall and threads (26 mm wall,
+  2 mm teeth) on T3, or a 0.04x scale model on D40'

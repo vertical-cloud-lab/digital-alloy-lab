@@ -14,7 +14,7 @@ SGT-700 IN939 guide vanes and SGT-750 burner swirler) are not repeated here.
 
 <!-- status:begin -->
 **Status (2026-12-18 10:00 UTC, in progress):** 64 cataloged parts (counts by system, process, material and status
-are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 6, C 10, D 48. Twenty-two parts
+are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 6, C 11, D 47. Twenty-two parts
 have FT-1 print pieces in their `print/` folders; [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten to print first and
 the others that are cut and ready. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts and
 [`context/`](context/) the field's context view. The STEP and STL files (170 files, a 127 MB zip, refreshed 09:44 UTC)
