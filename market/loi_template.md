@@ -73,7 +73,9 @@ Sincerely,
   format changes to proposal packages after the 2026 reauthorization, and says current DAF topics come with
   program-office support built in
   ([Q&A](https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf)).
-  AFWERX's Apr 2026 slides ask for market-based evidence of a specific customer problem
+  AFWERX's Apr 2026 slides ask for market-based evidence of a specific customer problem, and say the
+  reauthorization (through FY2031) lets agencies take STTR applicants straight to Phase II, so a university-partnered
+  STTR may need the memorandum from the start
   ([slides](https://afwerx.com/wp-content/uploads/Post-Reauth-Webinar_CLEARED_AFRL-2026-1966-2.pdf)). Its
   Strategic Breakthrough awards (its PY26.3.2 FAQ, Aug 2026) are follow-on Phase II awards of up to $30M over at
   most 48 months, for a small business that has completed a Phase II. They need 1:1 matching funds (at least 20% of
