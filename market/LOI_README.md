@@ -13,7 +13,7 @@ for. Targets buy, make, sustain or test the part or its family: Utah first, then
 | [`loi_letters.md`](loi_letters.md) | each part's letter, in the signer's voice |
 | [`loi_template.md`](loi_template.md) | the one-page template, and the solicitation rules to check first |
 | [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type, and the questions for the first call |
-| [`export_loi_docs.py`](export_loi_docs.py) | writes each part's letter and the template as .docx (the letter on page 1, the drafter's notes on page 2) and the targets as .xlsx, for this issue's draft release |
+| [`export_loi_docs.py`](export_loi_docs.py) | writes the letters and the template as .docx (drafter's notes on page 2) and the targets as .xlsx, for the draft release |
 | [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details, an e-mail of 170 words or more, or a letter longer than a page |
 
 ## Ten to ask first
@@ -67,8 +67,8 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 - **P1:** no Utah injector maker; the nearest are Ursa Major, Sierra Space (which sells hot-fire time on cells set up
   for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale
-  injectors in Utah. Nationally, Rocket Lab, Rocketdyne, Relativity and Stoke print engine parts in-house (the first
-  two their injectors), so they rank low.
+  injectors in Utah. The national engine makers (Rocket Lab, Rocketdyne, Relativity, Stoke, Blue Origin) print
+  in-house, so they rank low.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about.
@@ -86,12 +86,11 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
 - **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz),
-  Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, and nothing recent found), StandardAero (P3:
-  licensed by CFM for LEAP work in San Antonio, [2023](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network),
-  with LEAP component repair in Ohio, Florida and Ireland,
-  [2025](https://standardaero.com/wp-content/uploads/2025/02/SA_CFMLeap-1A1B_ComponentRepairServicesGuide.pdf)) and Moog (P5: its
-  Salt Lake County site assembles a turret, [2018](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html),
-  and its [sustainment page](https://www.moog.com/markets/defense/sustainment.html) offers AM only as a service).
+  Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, nothing recent), StandardAero (P3: LEAP work
+  [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network),
+  component repair [in Ohio, Florida and Ireland](https://standardaero.com/wp-content/uploads/2025/02/SA_CFMLeap-1A1B_ComponentRepairServicesGuide.pdf))
+  and Moog (P5: its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html),
+  and it [offers AM only as a service](https://www.moog.com/markets/defense/sustainment.html)).
 - **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines for power generation (#578); ATI, which
   prints naval nuclear parts for Bechtel Plant Machinery (2024), for the Navy (#574) and fission (#576); Norsk
   Titanium, on a submarine contract (2026), for the Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579,
@@ -121,10 +120,9 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Checked:** every row was read against its sources on 18 Dec, and the rows from earlier runs twice (the second
-  reading changed ten scores), through the lab's browser route or an Internet Archive copy where a page refuses the
-  runner. Open questions and the lab's own proposals are marked in the notes. All 319 source links were checked on
-  18 Dec.
+- **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
+  scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
+  questions and the lab's own proposals are marked in the notes. All 319 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
