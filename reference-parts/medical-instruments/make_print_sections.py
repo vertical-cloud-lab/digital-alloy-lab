@@ -115,6 +115,12 @@ SECTIONS = {
          "the lower 10 mm of a 25 x 25 mm piece of the focused tungsten grid at full size: 0.1 mm septa on a "
          "2 mm pitch, tilted toward the 150 cm focus"),
     ],
+    "infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup": [
+        ("whole-mockup", "whole", {}, 1.0,
+         "the whole helix heat-sink block at full size, 19.35 x 18 x 6 mm lying flat: 11 channels of 2.8 mm, each split "
+         "by a 0.5 mm cross that turns half a turn over 18 mm, under 0.26 mm skins; powder removal from the 44 helical "
+         "sub-channels is the test (the original is pure copper; FT-1 would use one of its alloys)"),
+    ],
     "marburg-thm-truprint1000-316l-2d-proton-range-modulator": [
         ("pin-field-34mm", "cyl", dict(r=17.0, z0=0.0, z1=10.0), 1.0,
          "a 34 mm disk of the 316L modulator's pin field at full size with its 1 mm plate: about 100 pyramid pins "

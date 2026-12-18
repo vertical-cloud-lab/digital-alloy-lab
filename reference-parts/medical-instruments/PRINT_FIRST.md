@@ -82,6 +82,13 @@ Its 0.5 mm teeth, the 0.4 mm layer that carries the egg-shaped cable guide and t
 were all designed so that mass finishing could polish them, which makes it a test of both FT-1's small features and
 the finishing step after it. The thesis printed its jaws at 20 or 60 degrees to the plate in 316L.
 
+A radionuclide-production part was cut on 2026-12-18 too: INFN Legnaro's
+[LPBF copper helix heat-sink mockup](infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup/print/whole-mockup.png)
+(19.35 x 18 x 6 mm lying flat on D40 or T3; grade B, every main dimension stated in a CC BY paper). Its 11 channels of
+2.8 mm each hold a printed 0.5 mm cross that turns half a turn along the channel, so whether the powder clears from the
+44 helical sub-channels is the test. The original is pure copper for a cyclotron target that makes medical
+radionuclides; FT-1 would print the geometry in one of its alloys.
+
 Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. Both slots are stated, and
 the first has a published as-printed benchmark, so either is a quick first test of FT-1's slot accuracy:
 

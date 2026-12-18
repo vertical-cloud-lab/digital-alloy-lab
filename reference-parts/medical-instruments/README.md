@@ -20,7 +20,7 @@ tools and catalog columns of the aerospace catalog,
 devices ([579](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/579)).
 
 <!-- status:begin -->
-**Status (2026-12-18):** 107 parts cataloged, each with a reconstruction (grade B 17, C 16, D 74), a render, a `part.yaml` and a `RECONSTRUCTION.md`; 23 FT-1 print pieces, the first twelve ranked in [`PRINT_FIRST.md`](PRINT_FIRST.md); three candidate anchors in [`ANCHORS.md`](ANCHORS.md); STEP and STL on the draft release. Seven Edison searches (in `edison/`) plus manual search. Issue 580, PR 619.
+**Status (2026-12-18):** 108 parts cataloged, each with a reconstruction (grade B 18, C 16, D 74), a render, a `part.yaml` and a `RECONSTRUCTION.md`; 24 FT-1 print pieces, the first twelve ranked in [`PRINT_FIRST.md`](PRINT_FIRST.md); three candidate anchors in [`ANCHORS.md`](ANCHORS.md); STEP and STL on the draft release. Seven Edison searches (in `edison/`) plus manual search. Issue 580, PR 619.
 <!-- status:end -->
 
 ![Context view: printed CoCr dental frameworks in the mouth](context/context.png)
@@ -37,7 +37,7 @@ reconstructions.*
 | crowns, copings, bridges, removable partial denture frameworks and clasps, implant-supported bars and suprastructures, abutments, posts and cores, obturator frameworks | dental implant fixtures, subperiosteal implants and every other human implant (the Edison searches also turned up printed titanium middle-ear prostheses and a steel chest-wall bar bracket; those are implants too) |
 | orthodontic expanders, Herbst and other functional appliances, distalizers, brackets, bands, retainers | patient-specific surgical guides and cutting guides (human) |
 | surgical instruments and their parts, generic (not patient-specific) orthopedic instruments and trials, robotic and steerable instrument parts | patient-specific human implants (cranial, maxillofacial, spinal, joint) |
-| imaging and radiotherapy hardware (collimators, anti-scatter grids, brachytherapy shields), hearing-aid shells, prosthetic-limb and orthotic parts, other device parts | |
+| imaging and radiotherapy hardware (collimators, anti-scatter grids, range modulators, brachytherapy shields, cyclotron target parts for medical radionuclides), hearing-aid shells, prosthetic-limb and orthotic parts, other device parts | |
 | veterinary implants and devices, including patient-specific ones | |
 
 ## Layout
