@@ -29,8 +29,10 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
 2. **What can go.** For the `now` build:
    - the new maple bench ($769), if an existing lab bench can be anchored and passes a tap test;
    - 8 of the 10 80/20 45° supports ($218), the base frame's eight; the two front knee braces stay;
-   - the exhaust check valve and its two fittings ($183). `ftctl` only needs the box's back-pressure for the deferred
-     recirculation loop, so the valve comes back with the loop;
+   - the exhaust check valve and its two fittings ($183), once the door seam passes a leak test. With a 30 µm gap
+     along the whole seam and −2 mbar of exhaust suction, the bed would reach about 1,800 ppm O₂ at a 2 L/min hold
+     (model). `ftctl` only needs the box's back-pressure for the deferred recirculation loop, so the valve comes back
+     with the loop;
    - the Macor thermal break under the bed, with plain aluminum standoffs instead ($57). The fiberglass rope stays,
      because it is the plate-edge powder wiper;
    - half the screws on low-load joints: cabinet, monitoring, safety chain and beam dump (60 pieces, $20).
@@ -47,9 +49,9 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
 
    | Part | What happens without it | Label |
    |---|---|---|
-   | Door-top vent ($104) | The purge to 100 ppm goes from 4.9 to 58 min, and the argon a purge from 99 to 1,157 L | simulated |
+   | Door-top vent ($104) | The purge to 100 ppm goes from 4.9 to 42 min, and the argon a purge from 99 to 847 L | simulated |
    | Hopper vibrator | The hopper arches and stops: 35 → 0 mg/mm/s | simulated |
-   | Silicone cord blade | A steel blade gives 20 % holes against 9 %, and 41 % coverage against 50 % | simulated |
+   | Silicone cord blade | A steel blade gives 20 % holes against 9 %, and 41 % coverage against 50 %. On issue 501's calibrated powder its first layer covers 4 % against 34 % | simulated |
    | Cover slides | −4.4 points of availability, and 0.6 W more into the fiber core | model |
    | Ø100 window | The T3 scan cone needs 72–95 mm, so a Ø50.8 window clips it | model |
    | Bed heater ($1,314, the largest single saving on offer) | Lack of fusion at the FT-1 point (Tang 0.81 → 1.32). Holding a cold plate steady stretches a T3 build from 9.6 to 16.3 h | model |
@@ -98,9 +100,9 @@ Savings and assembly hours are estimates (cost model on `bom-full.csv` and `plan
 
 | ID | Ablation | Saves `now` | Saves `later` | Unique | Pieces | Assembly h | Worst metric: as drawn → ablated (limit) | Label | Verdict |
 |---|---|---:|---:|---:|---:|---:|---|---|---|
-| G1 | No door-top purge vent | $104 | $0 | 1 | 2 | 0.9 | Purge, box to 100 ppm: 296 s → 3,468 s (≤ 900 s) | simulated | keep |
+| G1 | No door-top purge vent | $104 | $0 | 1 | 2 | 0.9 | Purge, box to 100 ppm: 296 s → 2,540 s (≤ 900 s) | simulated | keep |
 | G2 | Bare inlet port instead of the sintered diffuser | $35 | $0 | 1 | 1 | 0.1 | Purge, box to 100 ppm: 296 s → 602 s (≤ 900 s) | simulated | keep: its extra argon ($141 over 100 purges) outweighs the $35 it saves |
-| G3 | No exhaust check valve | $183 | $0 | 3 | 3 | 0.9 | Availability: 58.6% → 58.4% (≥ 56.6%) | model | remove |
+| G3 | No exhaust check valve | $183 | $0 | 3 | 3 | 0.9 | Availability: 58.6% → 58.4% (≥ 56.6%) | model | remove, after a leak test: with a 30 µm gap along the whole door seam and −2 mbar of exhaust suction, the bed would reach about 1,800 ppm O₂ at a 2 L/min hold, over the 1,000 ppm start (model) |
 | G4 | No argon rotameter | $181 | $0 | 1 | 1 | 1.2 | Lost builds: 61.0 /yr → 62.5 /yr (≤ 67.1 /yr) | model | keep: keep for a function the metrics miss: the rotameter is the only argon flow reading (G1b is a pressure regulator): it is how the purge and cross-flow are set, even though ftctl never reads it; passes the metrics alone |
 | G5 | Manual vent and purge-stage valves | $98 | $0 | −1 | 0 | 1.0 | Availability: 58.6% → 58.6% (≥ 56.6%) | model | keep: keep for a function the metrics miss: the solenoids let ftctl vent only below a 60 C plate (hot condensate meets air slowly) and keep the trace cell isolated above 1.5 % O2; manual valves hand both to the operator; passes the metrics alone |
 | G6 | Never add the recirculation loop (deferred item) | $0 | $0 | 0 | 0 | 0.0 | no modeled effect |  | not a removal: saves nothing (a rule or operating change) |
@@ -136,7 +138,8 @@ doesn't have:
   the tilt the core gets 0.89 W and the cladding 7.3 W, the only cells of the factorial under 1 W (model). The wedge
   was traced in the optics factorial but not run through the system model.
 - **Two-sided recoat (R3): don't add it.** It saves 1.5 s a recoat, but the plate's heat paces the layers, so a T3 build
-  gets 0.04–0.15 h shorter (model). Its layers are worse: 45 % coverage and 12 % holes (simulated).
+  gets 0.03–0.15 h shorter (model). Its layers are worse: 45 % coverage and 12 % holes (simulated). On issue 501's
+  calibrated powder its third layer covers 33 % against 36 %, with 25 % holes against 22 % (simulated, partial run).
 - **A doser line (R4): no gain.** Its layers are the same as the hopper's (simulated).
 - **A return ring (O4): optional.** It leaves the fiber numbers unchanged, but cuts the stray return on the
   collimator housing from 58 W to 8.5 W at the worst melt-pool point (model). It clips under 0.15 W of the forward beam
@@ -207,8 +210,9 @@ and 5 % more lost builds. At 4 points and 20 %, or with no reliability limit at 
   it lowers move head and bed together, so verify with a tap test before relying on it.
 - **8 of the 10 45° supports** (S1, $218): without the base frame's eight, the spot error falls from 47 to 34 µm
   (model), as the repo's fixturing study found.
-- **The exhaust check valve** (G3, $183): even at −2 mbar of exhaust suction and a 2 L/min hold, the O₂ at the bed
-  stays at 34 ppm, against the 1000 ppm start (model).
+- **The exhaust check valve** (G3, $183), once the door seam passes a leak test: with a 30 µm × 20 mm seal defect,
+  −2 mbar of exhaust suction and a 2 L/min hold, the O₂ at the bed stays at 34 ppm, against the 1000 ppm start
+  (model). A 30 µm gap along the whole seam would let it reach about 1,800 ppm.
 - **The Macor thermal break** (H2, $57): with aluminum standoffs and the fan on, the recoater stage reaches 43.7 °C,
   against its 50 °C rating (simulated), and the heater draws 8 W more.
 - **Half the screws on low-load joints** (F1: 60 pieces).
@@ -242,7 +246,7 @@ The row-by-row list, with each `bom-full.csv` row, today's quantity and the prop
 |---|---|---:|---|
 | B1 | Drop the maple workbench, if an existing lab bench can be anchored and passes a tap test (head-to-bed mode at or above 33 Hz) | $769 `now` | S6 |
 | B10 / E4 | 30-2565 supports 10 → 2: drop B10's eight base braces and keep E4's two front knee braces | $218 `now` | S1 |
-| G3b, G4 | Drop the exhaust check valve (B0300) and the reducer and connector that join it (B0273, B0268); the line may need one coupling instead. Put it back if the recirculation loop is built | $183 `now` | G3 |
+| G3b, G4 | Once the door seam passes a leak test, drop the exhaust check valve (B0300) and the reducer and connector that join it (B0273, B0268); the line may need one coupling instead. Put it back if the recirculation loop is built | $183 `now` | G3 |
 | H4 | Macor rod (MK-03s, MK-24s standoffs) → 8 aluminum standoffs; keep the fiberglass rope wiper | $57 `now` | H2 |
 | C6, C6b, S5, L9, MK-20/21/22/31, MON5, H2b | Two screws instead of four (and their washers and nuts) on low-load joints | 60 pieces, $20 | F1 |
 | MON5, MON8, MON8b | Acoustic emission and PicoScope: off the `later` plan | $4,068 `later` | M3 |
@@ -276,9 +280,9 @@ and screening over all of them.
 
 | Stream | What ran | ORC jobs | Labels |
 |---|---|---|---|
-| Gas | OpenFOAM v2506 purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, mesh and Courant checks against issue 503's LES (147 vs 145 s to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511 | simulated; the leak model is model |
+| Gas | OpenFOAM v2506 `rhoReactingBuoyantFoam` purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, a medium-mesh and Courant checks, the baseline within 1 % and 3 % of issue 503's LES (to 1000 and 100 ppm), results.md's wall vent reproduced (3.1 min to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511, 16500912 | simulated; the leak model is model |
 | Structure | CalculiX 2.24 modal on the repo's fixture model (13 cases plus a mesh check), base-excitation modal superposition to head-to-bed spot error on VC-A and ISO office floors; the bed thermal for H2; issue 503's CalculiX for H1 | 16499270, 16499473, 16498582, 16498773–16498777 | modes simulated, spot error model |
-| Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; DEM-Engine with issue 501's `posterior_v1`; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772 | simulated (DEM), model (`ftctl`) |
+| Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, partial) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772 | simulated (DEM), model (`ftctl`) |
 | Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985 | model; laserbeamFoam simulated |
 | Reliability | The repo's availability Monte Carlo (`desktop-lpbf/reliability/`), 28 variants × 5 seeds × 200,000 years on common random numbers; v2 reran G3 and M5 once the gas and control streams had numbers | 16498051, 16499867 | model |
 | Cost and part count | [`model/cost_parts.py`](model/cost_parts.py) on `bom-full.csv` and `budget-35k/out/plan-rows.csv`; part counts follow `bom_full.py` | runner | estimate |
@@ -319,6 +323,44 @@ multipliers carry at most 8 % of any metric's variance, so the verdicts don't hi
 ## ORC jobs, provenance and data
 
 <!-- data:table -->
+Everything below is either committed here or bundled from ORC. A file counts as kept once a copy with the same sha256 is off ORC.
+
+**Committed in this repo** (157 files, 4.3 MB). The sha256 of every file is in [`data/repo_files.csv`](data/repo_files.csv).
+
+| Folder | What | Files | Size |
+|---|---|---:|---:|
+| `(top level)` | README, design, candidates, Slack draft | 4 | 45.4 kB |
+| `figures/` | README figures | 3 | 430.3 kB |
+| `model/` | system model, cost model, tables, figures | 14 | 104.7 kB |
+| `orc/` | job wrapper, provenance, sbatch files, bundler, uploader | 9 | 23.7 kB |
+| `results/cost/` | cost and part counts per ablation, the lean set | 3 | 12.1 kB |
+| `results/` | effects, metrics, lookups, lean set, tables, recommended changes | 6 | 98.6 kB |
+| `results/gas/` | purge factorial, T3 box, mesh check, leak model | 2 | 112.8 kB |
+| `results/optics_melt/` | back-reflection factorial, window cone, Eagar–Tsai, laserbeamFoam sections | 11 | 1.5 MB |
+| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 25 | 321.7 kB |
+| `results/reliability/` | Monte Carlo runs v1 and v2 (with their ORC bundles) | 4 | 70.6 kB |
+| `results/screening/` | Morris and Sobol summary, sensitivity runs | 3 | 162.3 kB |
+| `results/structure/` | modal cases, spot error, H1 and H2 thermal | 34 | 1.2 MB |
+| `sims/gas/` | scripts | 12 | 30.2 kB |
+| `sims/optics_melt/` | scripts | 8 | 62.9 kB |
+| `sims/recoat_control/` | scripts | 8 | 36.8 kB |
+| `sims/structure/` | scripts | 11 | 103.0 kB |
+
+Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC bundles below.
+
+**Bundled from ORC:** not yet; see below.
+
+**Jobs still running when this session ended.** Their outputs are only on ORC until a later session bundles them:
+
+| Job | Name | What | State | Folder on ORC |
+|---|---|---|---|---|
+| 16497984 | `abl558-melt-T25` | laserbeamFoam, 503 reference track on a 25 C plate | running 2:19:27 of 1-12:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/melt` |
+| 16497985 | `abl558-melt-T100` | laserbeamFoam, 503 reference track on a 100 C plate | running 2:19:27 of 1-12:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/melt` |
+| 16498053_1 | `abl558-dem-cal` | DEM-Engine with 501 posterior_v1: blade, cord and two-sided layers | running 1:38:36 of 3:30:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
+| 16498053_2 | `abl558-dem-cal` | DEM-Engine with 501 posterior_v1: blade, cord and two-sided layers | running 1:38:36 of 3:30:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
+| 16498580_26 | `abl558-gas-t3` | OpenFOAM purge, T3 box | running 2:00:23 of 2:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/gas` |
+| 16499771_0 | `abl558-dem-cal` | DEM-Engine with 501 posterior_v1: blade, cord and two-sided layers | running 55:29 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
+| 16499772 | `abl558-dem-hop` | DEM-Engine with 501 posterior_v1: hopper with and without vibration | running 55:29 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
 <!-- /data:table -->
 
 ## Caveats
@@ -338,6 +380,11 @@ multipliers carry at most 8 % of any metric's variance, so the verdicts don't hi
   the track, the pool is 150 × 29 µm at 200 °C, 120 × 24 µm at 100 °C and 110 × 17.5 µm at 25 °C (width × depth below
   the plate), which gives Tang sums of 0.70, 1.00 and 1.22. That section sits in the track's start transient, and both
   runs are still going (the 25 °C one ends about 06:00–07:00 UTC; see the jobs below).
+- **The purge CFD** is laminar and isothermal, with Sc = 1, no leaks and no powder; the vent and port sizes are the
+  repo's assumptions. The T3 box uses an older CAD (23.1 L), because the T3 geometry script fails on today's CAD.
+- **The DEM on issue 501's powder** is partial: 0.5 mm × 6 layers and one seed instead of 502's 1 mm × 10 layers, cut
+  to fit the session, with 3–5 layers done when it was read. The bed was still building up, so compare it layer
+  against layer, not with 502's late-layer numbers. Restitution was set by scaling the damping (model).
 - **The bench (S6)** rests on a softer support model whose low modes move head and bed together (mode share 0.42–0.45,
   just under the 0.5 line). A tap test decides.
 - Costs are the plan rows' `now` and `later` dollars; tax is taken off pro rata, and shipping is unchanged.

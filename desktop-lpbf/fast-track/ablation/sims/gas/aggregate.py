@@ -7,23 +7,26 @@ LES_ROWS = [("d40-L1-LD20-co25 (door vent, 20 L/min)", 145.0, 304.2), ("d40-L1-L
             ("d40-L2-LD27 (door vent, 27 L/min)", 115.4, None)]
 V = {  # task -> (ablation_id, variant, notes)
  "base_door_dif_20": ("baseline", "baseline", "door-top vent, diffuser, 20 L/min"),
- "G1_none_dif_20_co150": ("G1", "no_door_vent", "collector only; maxCo 150"),
+ "G1_none_dif_20_long": ("G1", "no_door_vent", "collector only; 0-600 s maxCo 150, restarted at 600 s with maxCo 400 to 3600 s (agrees with maxCo 150 to 0.1% over 600-900 s)"),
  "G2_door_bare_20_co150": ("G2", "bare_inlet", "7x7 mm jet port; maxCo 150"),
  "base_door_dif_10": ("Gflow", "half_flow", "10 L/min"),
  "G1G2_none_bare_20_co150": ("G1+G2", "no_door_vent+bare_inlet", "maxCo 150"),
- "G1_none_dif_10_co150": ("G1+Gflow", "no_door_vent+half_flow", "maxCo 150"),
+ "G1_none_dif_10_long": ("G1+Gflow", "no_door_vent+half_flow", "0-900 s maxCo 150, restarted at 900 s with maxCo 400 to 5000 s (agrees to 0.1% over 900-1500 s)"),
  "G2_door_bare_10_co150": ("G2+Gflow", "bare_inlet+half_flow", "maxCo 150"),
  "G1G2_none_bare_10_co150": ("G1+G2+Gflow", "no_door_vent+bare_inlet+half_flow", "maxCo 150"),
  "ref_wall_dif_20": ("ref", "wall_vent_diffuser_20", "repo round 3's wall vent (3 mm under rim), on today's CAD"),
  "r3cad_wall_dif_20": ("ref", "round3_CAD_wall_vent", "CAD at 555a01d: reproduces results.md 3.1 / 4.9 min"),
  "r3cad_door_dif_20": ("ref", "round3_CAD_door_vent", "CAD at 555a01d, door-top vent"),
+ "G1_none_dif_20_co150": ("mesh", "no_door_vent_900s_maxCo150", "900 s run, tail extrapolated: do not use for the G1 time"),
+ "G1_none_dif_10_co150": ("mesh", "no_door_vent_half_flow_1500s_maxCo150", "1500 s run, extrapolated"),
  "fine_door_dif_20": ("mesh", "baseline_medium_mesh", "medium (1.0) mesh, 32 ranks"),
  "fine_wall_dif_20": ("mesh", "wall_vent_medium_mesh", "medium mesh"),
  "base_door_dif_20_co150": ("mesh", "baseline_maxCo150", "time step check"),
  "G2_door_bare_20_co50": ("mesh", "bare_inlet_maxCo50", "time step check"),
  "G1_none_dif_20_co50": ("mesh", "no_door_vent_maxCo50", "time step check"),
  "T3_base_door_dif_20_co150": ("T3", "baseline", "T3 bed (CAD fe33e78..99c41ed5), door vent, diffuser, 20 L/min"),
- "T3_G1_none_dif_20_co150": ("T3", "no_door_vent", "T3 bed; exits = collector's two end ports"),
+ "T3_G1_none_dif_20_co800": ("T3", "no_door_vent", "T3 bed; exits = collector's two end ports; maxCo 800"),
+ "T3_G1_none_dif_20_co150": ("mesh", "T3_no_door_vent_900s_maxCo150", "T3, 900 s run"),
 }
 D = {}
 for f in glob.glob(str(M / "*.json")):

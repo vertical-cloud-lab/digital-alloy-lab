@@ -20,6 +20,11 @@ NAME = {
     'window_margin_t3_mm': ('Window margin, T3 cone', 'mm'),
 }
 VERDICT = {0: 'remove', 1: 'keep', 2: 'keep', 3: 'not a removal'}
+# Removals in the lean set that hold only under a condition the metrics don't carry.
+CONDITION = {
+    'G3': ', after a leak test: with a 30 µm gap along the whole door seam and −2 mbar of exhaust suction, the bed '
+          'would reach about 1,800 ppm O₂ at a 2 L/min hold, over the 1,000 ppm start (model)',
+}
 
 
 def fmt(x, unit=''):
@@ -114,7 +119,8 @@ def main():
             note = ': ' + plain(why)
         title = r['title'] + (' (deferred item)' if st == 'deferred' else '')
         print(f"| {a} | {title} | {money(float(r['d_now_usd']))} | {money(float(r['d_later_usd']))} | {neg(r['d_unique'])} | "
-              f"{neg(r['d_pieces'])} | {float(r['d_assembly_h']):.1f} | {cell} | {lab} | {VERDICT[v_]}{note} |")
+              f"{neg(r['d_pieces'])} | {float(r['d_assembly_h']):.1f} | {cell} | {lab} | {VERDICT[v_]}{note}"
+              f"{CONDITION.get(a, '') if v_ == 0 else ''} |")
 
     print('\n### Lean FT-1 against FT-1 as drawn\n')
     b, l, rm = ls['baseline'], ls['lean'], ls['removed']

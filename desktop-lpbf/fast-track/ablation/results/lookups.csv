@@ -1,17 +1,17 @@
 factors,levels,metric,value,label,source
 G1|G2|Gq,0|0|0,purge_box_100ppm_s,295.8,simulated,gas: baseline t100ppm_box
-G1|G2|Gq,1|0|0,purge_box_100ppm_s,3470,simulated,gas: no_door_vent t100ppm_box
+G1|G2|Gq,1|0|0,purge_box_100ppm_s,2542,simulated,gas: no_door_vent t100ppm_box
 G1|G2|Gq,0|1|0,purge_box_100ppm_s,601.8,simulated,gas: bare_inlet t100ppm_box
 G1|G2|Gq,0|0|1,purge_box_100ppm_s,465.2,simulated,gas: half_flow t100ppm_box
 G1|G2|Gq,1|1|0,purge_box_100ppm_s,588,simulated,gas: no_door_vent+bare_inlet t100ppm_box
-G1|G2|Gq,1|0|1,purge_box_100ppm_s,4448,simulated,gas: no_door_vent+half_flow t100ppm_box
+G1|G2|Gq,1|0|1,purge_box_100ppm_s,3941,simulated,gas: no_door_vent+half_flow t100ppm_box
 G1|G2|Gq,0|1|1,purge_box_100ppm_s,1171,simulated,gas: bare_inlet+half_flow t100ppm_box
 G1|G2|Gq,1|1|1,purge_box_100ppm_s,1218,simulated,gas: no_door_vent+bare_inlet+half_flow t100ppm_box
 G1|G2|Gq,0|0|0,argon_per_purge_L,98.62,simulated,gas: baseline argon_to_100ppm_box
-G1|G2|Gq,1|0|0,argon_per_purge_L,1157,simulated,gas: no_door_vent argon_to_100ppm_box
+G1|G2|Gq,1|0|0,argon_per_purge_L,847.3,simulated,gas: no_door_vent argon_to_100ppm_box
 G1|G2|Gq,0|1|0,argon_per_purge_L,200.6,simulated,gas: bare_inlet argon_to_100ppm_box
 G1|G2|Gq,0|0|1,argon_per_purge_L,77.54,simulated,gas: half_flow argon_to_100ppm_box
 G1|G2|Gq,1|1|0,argon_per_purge_L,196,simulated,gas: no_door_vent+bare_inlet argon_to_100ppm_box
-G1|G2|Gq,1|0|1,argon_per_purge_L,741.4,simulated,gas: no_door_vent+half_flow argon_to_100ppm_box
+G1|G2|Gq,1|0|1,argon_per_purge_L,656.9,simulated,gas: no_door_vent+half_flow argon_to_100ppm_box
 G1|G2|Gq,0|1|1,argon_per_purge_L,195.2,simulated,gas: bare_inlet+half_flow argon_to_100ppm_box
 G1|G2|Gq,1|1|1,argon_per_purge_L,202.9,simulated,gas: no_door_vent+bare_inlet+half_flow argon_to_100ppm_box

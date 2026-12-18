@@ -4,9 +4,9 @@ Savings and assembly hours are estimates (cost model on `bom-full.csv` and `plan
 
 | ID | Ablation | Saves `now` | Saves `later` | Unique | Pieces | Assembly h | Worst metric: as drawn → ablated (limit) | Label | Verdict |
 |---|---|---:|---:|---:|---:|---:|---|---|---|
-| G1 | No door-top purge vent | $104 | $0 | 1 | 2 | 0.9 | Purge, box to 100 ppm: 296 s → 3,468 s (≤ 900 s) | simulated | keep |
+| G1 | No door-top purge vent | $104 | $0 | 1 | 2 | 0.9 | Purge, box to 100 ppm: 296 s → 2,540 s (≤ 900 s) | simulated | keep |
 | G2 | Bare inlet port instead of the sintered diffuser | $35 | $0 | 1 | 1 | 0.1 | Purge, box to 100 ppm: 296 s → 602 s (≤ 900 s) | simulated | keep: its extra argon ($141 over 100 purges) outweighs the $35 it saves |
-| G3 | No exhaust check valve | $183 | $0 | 3 | 3 | 0.9 | Availability: 58.6% → 58.4% (≥ 56.6%) | model | remove |
+| G3 | No exhaust check valve | $183 | $0 | 3 | 3 | 0.9 | Availability: 58.6% → 58.4% (≥ 56.6%) | model | remove, after a leak test: with a 30 µm gap along the whole door seam and −2 mbar of exhaust suction, the bed would reach about 1,800 ppm O₂ at a 2 L/min hold, over the 1,000 ppm start (model) |
 | G4 | No argon rotameter | $181 | $0 | 1 | 1 | 1.2 | Lost builds: 61.0 /yr → 62.5 /yr (≤ 67.1 /yr) | model | keep: keep for a function the metrics miss: the rotameter is the only argon flow reading (G1b is a pressure regulator): it is how the purge and cross-flow are set, even though ftctl never reads it; passes the metrics alone |
 | G5 | Manual vent and purge-stage valves | $98 | $0 | −1 | 0 | 1.0 | Availability: 58.6% → 58.6% (≥ 56.6%) | model | keep: keep for a function the metrics miss: the solenoids let ftctl vent only below a 60 C plate (hot condensate meets air slowly) and keep the trace cell isolated above 1.5 % O2; manual valves hand both to the operator; passes the metrics alone |
 | G6 | Never add the recirculation loop (deferred item) | $0 | $0 | 0 | 0 | 0.0 | no modeled effect |  | not a removal: saves nothing (a rule or operating change) |

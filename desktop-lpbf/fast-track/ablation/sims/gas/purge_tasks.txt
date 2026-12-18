@@ -27,3 +27,4 @@ T3_base_door_dif_20_co150 t3 door diffuser 20 720 coarse 32 150
 T3_G1_none_dif_20_co150 t3 none diffuser 20 900 coarse 32 150
 G1_none_dif_20_long d40 none diffuser 20 3600 coarse 16 400
 G1_none_dif_10_long d40 none diffuser 10 5000 coarse 16 400
+T3_G1_none_dif_20_co800 t3 none diffuser 20 2500 coarse 32 800

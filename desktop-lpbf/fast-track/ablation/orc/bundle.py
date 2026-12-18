@@ -8,7 +8,7 @@ SPEC.json is a list of {"campaign", "name", "roots": [paths relative to the run 
 bundles/<campaign>/<name>.tar.zst with, next to it, <name>.files.csv (member, size, sha256
 after scrubbing) and <name>.meta.json (Slurm job ids, member count, sizes, sha256).
 
-Scrubbing (text members only: under 50 MB and valid UTF-8): the home path becomes "~", the
+Scrubbing (text members only: under 600 MB and valid UTF-8): the home path becomes "~", the
 username "<user>", the numeric uid "<uid>", ORC node and login host names "<host>", and
 e-mail addresses "<email>".  Binary members are copied unchanged.  Symlinks are stored as
 symlinks with a scrubbed target.  The tar is deterministic (sorted names, mtime 0, root
@@ -19,7 +19,7 @@ from pathlib import Path
 
 RUN = Path(os.environ.get('ABL_RUN') or os.getcwd()).resolve()
 MAX_BYTES = 5 * 10**9
-TEXT_LIMIT = 50 * 10**6
+TEXT_LIMIT = 600 * 10**6  # large logs (OpenFOAM log.solve, 100-200 MB) are scrubbed too
 DEFAULT_EXCLUDE = ['*/venv/*', '*/cache/*', '*/__pycache__/*', '*/.git/*', '*.pyc']
 
 
