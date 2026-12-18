@@ -349,6 +349,210 @@ def scan_field(state: str, bed: Optional[str] = None) -> ScanField:
         raise KeyError(f"no scan field for {state} with bed {bed!r}; known: {sorted(FIELDS, key=str)}") from None
 
 
+# ---------------------------------------------------------------- issue 490: supervisor features (every-step video)
+@dataclass
+class Cooling:
+    """The chilled-water loop as the supervisor sees it (cooling/README.md §2.4-2.5; io-list W-01 to W-04). The loop's
+    trip string (flow switches 1 and 2, the tank's low-level switch, the loop SOLO's two alarms, the leak detector's
+    first contact) holds K6, a force-guided relay whose two NO contacts sit in both G9SE channels: any break opens the
+    laser's loops in hardware. K6's third NO is the Pi's WATER_OK and its NC is K6_RELEASED, so the Pi can tell a
+    welded or miswired K6 (the two disagree). K7, the pump's contactor, is sealed in by a START button and dropped by
+    STOP or the leak detector's second contact; its aux contact is PUMP_ON. K5 is the door sign's relay in io-list.csv
+    (S-16), so the string relay is K6 (cooling/README.md §2.5 called it K5 until issue 490)."""
+    water_loop: bool = True             # FT-1's laser (parts.csv L1) is water-cooled, and so is the head's aperture
+    supply_C: float = 22.0              # the loop's set point (cooling/README.md §2.4)
+    low_trip_C: float = 20.5            # the loop SOLO's alarm 1, fail-safe, in K6's string (cooling/README.md §2.5)
+    high_trip_C: float = 25.5           # alarm 2, likewise
+    dew_margin_K: float = 2.0           # refuse to arm with the room's dew point within this of the supply
+    #                                     (cooling/README.md §2.4: "ftctl refuses to arm when the dew point is within
+    #                                     2 K of the loop's supply"; IPG: water "always above dew point")
+    dew_stop_K: float = 0.0             # armed, DEW_POINT once the dew point reaches the supply (a warning before)
+    room_sensor: bool = True            # the SHT45 on the Pi's I2C (parts-loop.csv W29; io-list W-03)
+    supply_from_solo: bool = True       # the loop SOLO's PV over Modbus (io-list W-04); without it the check takes
+    #                                     the low trip, the coldest the supply can run without opening K6
+    # issue 544: under the $35,000 cap the laser, the head and the dump are cooled by a TEYU CW-6000DN chiller
+    # (budget-35k adds A06); the loop (L10w) is later. With the chiller the dew-point check uses its set point.
+    chiller: bool = False
+    chiller_C: float = 22.0             # its set point in constant-temperature mode (estimate: IPG wants 21-25 C at
+    #                                     the inlet; TEYU's "intelligent" mode follows the room, so don't use it)
+
+
+@dataclass
+class Contacts:
+    """An input per safety contact (issue 490), so a trip names the open one. Each device's own auxiliary contact,
+    never a tap on the chain: a tap wire shorted to 24 V would bridge every contact upstream of it. The four 75 C
+    temperature switches have no auxiliary contact; their parts' thermocouples (window ring, beam tube) name them."""
+    monitored: bool = True              # the monitor inputs are wired (io-list S-18 to S-21, W-01, W-02)
+    ts_near_K: float = 10.0             # a temperature switch is named when its part's thermocouple reads within this
+    #                                     of Thermal.stray_switch_C (estimate: the switch and the thermocouple sit a
+    #                                     few mm apart on the same part)
+
+
+@dataclass
+class Stroke:
+    """Per-stroke load check from the stages' encoders (issue 490; reliability causes P1 and R2). The Zaber
+    controllers can't read their motor current (Zaber ASCII protocol manual: "No firmware 7.xx controllers support
+    reading the current draw"), but both stages have encoders (X-VSR20A-E01: 500 CPR; X-LSM150B-E03: 200 CPR,
+    zaber.com), and encoder.pos.error = pos - encoder.pos is the stepper's load angle: under a load F it lags by
+    asin(F / F_pullout) of a quarter electrical cycle, one full step at pull-out. load = sin(err / full_step * 90 deg)
+    is that fraction (ftctl/stroke.py). Fines in the piston's 0.1 mm gap show as a rise over the build; a blade hitting
+    a curled part as one recoater stroke over warn_load."""
+    enabled: bool = True
+    warn_load: float = 0.5              # a warning above half the pull-out force (estimate)
+    stop_load: float = 0.85             # STROKE_LOAD above this: the stall (FS) is near (estimate)
+    stop_on_warn: Tuple[str, ...] = ("recoater",)   # these axes stop at warn_load: the blade's drag doesn't creep up,
+    #                                                 so a stroke at half the stage's force has hit something
+    rise_load: float = 0.2              # a warning when the median of the last baseline_strokes strokes is this much
+    #                                     over the build's first ones (the piston's drag creeping up: vacuum the gap)
+    baseline_strokes: int = 5
+    check_current: float = 0.5          # the start-up's margin stroke: the piston's up-stroke to the build start at
+    #                                     this fraction of its run current must not stall (drag under ~50 N of 100 N)
+
+
+@dataclass
+class SpreadCheck:
+    """The layer camera's frame of each fresh spread, checked for bumps and bare patches (spread.py; issue 490).
+    The frame reaches the check binned to px_mm. center_px is where the machine's origin (the bed's center) falls
+    in it; set both at commissioning from a frame of the bare plate. The bed's outline is the scan field's area."""
+    enabled: bool = True
+    px_mm: float = 0.1                  # mm a pixel after binning (the HQ camera with the 16 mm lens sees about
+    #                                     0.015 mm a pixel on the Ø40: binned by ~6; estimate until a frame is taken)
+    center_px: Optional[Tuple[float, float]] = None   # (row, col) of the bed's center; None: the frame's center
+    edge_mm: float = 1.0                # the bed's outer ring left out (the well's edge, the wiper's shadow)
+    bump_sigma: float = 6.0             # a bump: the flat-fielded frame off its median by this many robust sigmas
+    bare_texture: float = 0.45          # a bare patch: local texture under this x the powder's (smooth metal)
+    bump_max_mm2: float = 0.3           # pass marks (estimates: set them from the first builds' frames)
+    bare_max_mm2: float = 1.5
+    respreads: int = 1                  # bare patches: re-spread this many times before holding (bumps never: the
+    #                                     blade would hit them)
+
+
+@dataclass
+class Hold:
+    """Hold and resume (issue 490; reliability/maintenance-plan.md "If the build is held"). After a fault in Hold.codes
+    during the layer loop the build is held, not ended: the list stopped, EMOFF, the stages stopped, the argon on
+    (the idle flow), the heaters on while the box O2 is under heat_max_ppm. A person clears the fault, looks at the
+    last camera frame and asks for the resume, then turns the key off and on and presses SAFETY RESET at the machine
+    (within gate_timeout_s): nothing moves, heats or emits before that. The supervisor then purges back under
+    o2_start_ppm, heats, re-homes both stages hot, asks for LASER START by hand, and redoes the interrupted layer from
+    its spread (the plate at that layer's height; the part of a layer already scanned is scanned again). A fault in
+    the dwell after a layer's scan goes on with the next layer. The layer and the pause go
+    in the log and the summary: keep held builds out of fatigue tests unless the mark is machined away.
+    Off by default until the first builds and the LSO's and EHS's review: then every fault ends the build, as before."""
+    enabled: bool = False
+    codes: Tuple[str, ...] = ("INTERLOCK_OPEN", "COOLING_FAULT", "DEW_POINT", "LASER_FAULT", "SCANNER_FAULT",
+                              "RTC_ERROR", "O2_HIGH", "O2_TIMEOUT", "IO_LINK_LOST", "INTERNAL_ERROR", "POWER_LOST",
+                              "STROKE_LOAD", "SPREAD_CHECK", "OPERATOR_HOLD", "GAS_FLOW_LOST")
+    timeout_s: float = 36_000.0         # 10 h: AlSi10Mg paused 1-10 h kept its properties, 16 h did not (Moser et al.
+    #                                     2024, reliability/maintenance-plan.md); then HOLD_TIMEOUT ends the build
+    heat_max_ppm: float = 10_000.0      # heaters stay on in a hold only under 1 % O2 (Gas.heat_below_ppm's rule)
+    max_per_layer: int = 2              # a third hold on the same layer ends the build
+    state_file: bool = True             # <name>-state.json after every layer: `python -m ftctl resume` from it
+    link_wait_s: float = 300.0          # the Pi lost in a hold: wait this long for it (its service restarts) before
+    #                                     ending the build (estimate)
+    poll_s: float = 1.0                 # the hold's poll period
+    gate_timeout_s: float = 900.0       # a resume asked for must be finished at the machine within this (the key off
+    #                                     and on, then SAFETY RESET), or the build stays held (estimate)
+
+
+@dataclass
+class Ups:
+    """A UPS on the controls (issue 490; reliability F1; the Eaton 5PX1500RTG2 drawn for PR 266). It carries the PC,
+    the Pi, the 24 V control supply (G9SE, relays, valves, both O2 instruments, the SOLOs) and the stages' 48 V
+    supply; not the laser, the heater supply or the loop's pump. Its on-battery relay contact is the Pi's ON_BATTERY
+    (io-list U-01). control/README.md §14.2 has the load and the runtime."""
+    fitted: bool = False
+    signal: str = "nut"                 # "nut": the UPS's USB into the Pi, read by NUT (hw/nut.py; free, and it gives
+    #                                     LOW_BATTERY too); "relay": the Industrial Relay Card-MS's contact into the
+    #                                     input module's input 8 (about $760-1,200, US retailers, search 2026-12-17)
+    shutdown_after_s: float = 600.0     # on battery this long: write the state file and end the build so the PC can
+    #                                     shut down cleanly (estimate: inside the 5PX1500's runtime at the controls'
+    #                                     load, ~18 min at their 640 W maximum by a model, §14.2); LOW_BATTERY ends it
+    #                                     sooner
+
+
+@dataclass
+class Recorder:
+    """The PicoScope 4824A's acquisition of each layer (hw/picoscope.py; io-list P-07 to P-09, R-02, R-03, R-05).
+    Channels: A photodiode, B acoustic emission, C LASERON, D the layer marker, E the laser's power monitor, F BUSY.
+    Streams from pre_s before the list starts to post_s after it ends, into <name>-scope.h5, one group a layer."""
+    fitted: bool = True
+    sample_us: float = 1.0              # 1 MS/s a channel (AE runs to 400 kHz; 6 channels x 1 MS/s inside the 4824A's
+    #                                     20 MS/s shared streaming, io-list P-09)
+    pre_s: float = 0.05
+    post_s: float = 0.05
+    channels: Tuple[Tuple[str, str, str, float], ...] = (
+        ("A", "photodiode", "DC", 10.0),        # PDA36A2: 0-10 V into Hi-Z (io-list P-07)
+        ("B", "acoustic_emission", "AC", 2.0),  # R15I-AST through the DCPL2 (P-08): +/-2 V (estimate)
+        ("C", "laseron", "DC", 5.0),            # TTL (R-03)
+        ("D", "layer_marker", "DC", 5.0),       # TTL (R-02)
+        ("E", "power_monitor", "DC", 5.0),      # 0-5 V (L-06)
+        ("F", "busy", "DC", 5.0),               # TTL (R-05)
+    )
+    max_layer_s: float = 60.0           # the buffers hold a list this long
+
+
+@dataclass
+class Stages:
+    """Which stages FT-1 has. The default is the Zaber pair this package was written for (X-VSR20A-E01 piston,
+    X-LSM150B-E03 recoater), now the later upgrade. Under the $35,000 cap (issue 544, budget-35k/README.md "Motion")
+    FT-1 is built with the BYU-built screw piston ("screw": ScrewPiston, hw/stepdir.py) and a used X-LSM150A recoater
+    (no encoder: Rehome). Config.now_set() picks these."""
+    piston: str = "X-VSR20A"            # or "screw"
+    recoater: str = "X-LSM150B"         # or "X-LSM150A"
+
+
+@dataclass
+class ScrewPiston:
+    """The BYU-built screw piston (issue 435; pareto/byu-built/research/stage_notes.md; budget-35k adds A07-A16): an
+    SFU1204 C7 ball screw (4 mm lead) on BK10/BF10 supports and two MGN12H rails, a closed-loop NEMA 17 (1000-line
+    encoder) on a StepperOnline CL42T V4.1 driver, inductive home (bottom) and over-travel (top) switches, and an AS5311
+    magnetic scale (1 mm poles) on the platen. A Teensy 4.1 (A11) makes the step and direction pulses and reads the
+    switches, the driver's alarm and the scale; ftctl talks to it over USB serial (hw/stepdir.py; its firmware is in
+    control/firmware/steppiston/). The driver's own loop holds the motor on its encoder and raises ALM on a position
+    error it can't correct (a jam or a stall); the scale on the platen is the step-to-step check of the whole drive."""
+    lead_mm: float = 4.0                # SFU1204 (stage_notes.md)
+    pulses_per_rev: int = 4000          # CL42T pulses a turn (its DIP switches): 1 um a pulse on the 4 mm lead, the
+    #                                     encoder's 4000 counts a turn (estimate: set at commissioning)
+    vmax: float = 10.0                  # mm/s: 150 rpm (estimate)
+    amax: float = 100.0                 # mm/s2 (estimate)
+    home_speed: float = 2.0             # mm/s, the first approach to the home switch (estimate)
+    home_slow: float = 0.2              # mm/s, the second approach after backing off (estimate)
+    home_backoff_mm: float = 1.0        # (estimate) the switch repeats to 0.10 mm (AutomationDirect DW spec sheet)
+    travel_mm: float = 20.0             # the Ø40 bed's stroke; T3 needs about 85 mm (budget-35k/README.md)
+    thrust_N: float = 294.0             # usable thrust on the 4 mm lead (budget-35k/README.md, a model)
+    stiffness_N_um: float = 20.0        # the drive from motor to platen, axially (estimate: the jaw coupler's wind-up
+    #                                     dominates); the simulation's scale lag is load / stiffness
+    scale: bool = True                  # the AS5311 fitted (A16)
+    scale_count_um: float = 2000.0 / 4096   # AS5311: a 2 mm pole pair in 4096 counts, 0.488 um (ams data sheet)
+    warn_um: float = 4.0                # the scale behind the pulses by this much in a stroke: a warning (estimate:
+    #                                     about 80 N at stiffness_N_um, 3.5 x the O-rings' hot drag)
+    stop_um: float = 10.0               # STROKE_LOAD: about 200 N, two thirds of the usable thrust, before the driver's
+    #                                     alarm (estimate; set both from the drive's measured stiffness)
+    watchdog_s: float = 2.0             # the controller stops the pulses if the PC is silent this long in a move
+    port: str = "/dev/ttyACM0"          # the Teensy's USB serial on the PC (or on the Pi, through the Pi node)
+
+
+@dataclass
+class Rehome:
+    """The used Zaber X-LSM150A recoater (issue 483's option H; budget-35k/README.md "Motion"): no encoder, so a lost
+    step isn't seen when it happens. Every every_layers layers, and before the re-home of a resume, the supervisor
+    sends the stage to its Hall home sensor without resetting its position (Zaber ASCII `tools gotolimit home neg 1
+    0`: retract to the sensor's edge, no position update). Where the controller thinks the sensor is, against where
+    the last home put it, is what the stage lost since; then it homes. Its run current is capped, so a blade that
+    meets a curled part slips steps instead of pushing it over, and its speed is the stage's 26 mm/s."""
+    every_layers: int = 5               # "every few layers" (budget-35k/README.md; estimate)
+    warn_um: float = 6.1                # a warning: half the least a slip loses (one electrical cycle, four full
+    #                                     steps, 12.2 um), twice the sensor's repeatability (under 3 um, zaber.com), so
+    #                                     every slip warns and the noise doesn't (estimate; it was 12.2 um, which a
+    #                                     one-cycle slip crossed only when the noise read high: issue 490 review)
+    stop_um: float = 50.0               # STROKE_LOAD: the stage's unidirectional accuracy, 50 um (zaber.com)
+    run_current: float = 0.6            # the cap, a fraction of the stage's run current (estimate: the lowest at which
+    #                                     commissioning's strokes lose nothing, plus margin; commission.py)
+    vmax: float = 26.0                  # mm/s: the X-LSM150A's top speed (zaber.com, read 2026-12-17)
+    full_step_um: float = 3.048         # 0.6096 mm a turn, 200 steps (zaber.com)
+
+
 @dataclass
 class Config:
     gas: Gas = field(default_factory=Gas)
@@ -375,6 +579,30 @@ class Config:
     door_sign: bool = False
     scan_field: ScanField = field(default_factory=lambda: scan_field("FT-1", "d40"))   # ScanField; for_bed, for_state
     backref: BackReflection = field(default_factory=BackReflection)   # issue 451: keep-out, no parked beam, direction
+    # issue 490: the every-step video's supervisor features
+    cooling: Cooling = field(default_factory=Cooling)
+    contacts: Contacts = field(default_factory=Contacts)
+    stroke: Stroke = field(default_factory=Stroke)
+    spread: SpreadCheck = field(default_factory=SpreadCheck)
+    hold: Hold = field(default_factory=Hold)
+    ups: Ups = field(default_factory=Ups)
+    recorder: Recorder = field(default_factory=Recorder)
+    # issue 544 (the $35,000 cap): which stages, and the two the cap buys
+    stages: Stages = field(default_factory=Stages)
+    screw: ScrewPiston = field(default_factory=ScrewPiston)
+    rehome: Rehome = field(default_factory=Rehome)
+
+    def now_set(self) -> "Config":
+        """FT-1 as bought under the $35,000 hardware cap (issue 544; budget-35k/README.md): the BYU-built screw
+        piston and the used X-LSM150A recoater (spreading at its 26 mm/s, not the powder studies' 40 mm/s); no layer
+        camera (MON1) and no PicoScope (MON8), so no spread check and no per-layer traces; the TEYU CW-6000DN chiller
+        in place of the chilled-water loop (L10w); no room SHT45 (B0334, bought with the loop), no input module for the
+        contacts' monitor inputs (io-list P-10) and no UPS. Each is a later line; fit one and turn its flag back on."""
+        mo = replace(self.motion, spread_speed=min(self.motion.spread_speed, self.rehome.vmax))
+        return replace(self, stages=Stages(piston="screw", recoater="X-LSM150A"), motion=mo, camera=False,
+                       spread=replace(self.spread, enabled=False), recorder=replace(self.recorder, fitted=False),
+                       cooling=replace(self.cooling, water_loop=False, chiller=True, room_sensor=False),
+                       contacts=replace(self.contacts, monitored=False), ups=replace(self.ups, fitted=False))
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=1, default=str)

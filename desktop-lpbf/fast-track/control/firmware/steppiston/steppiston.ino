@@ -1,0 +1,275 @@
+// FT-1's BYU-built screw piston: step and direction for a StepperOnline CL42T V4.1, on a Teensy 4.1
+// (issue 490's follow-up for the $35,000 cap, issue 544; budget-35k adds A07-A16).
+//
+// The PC's side is control/ftctl/hw/stepdir.py, which also holds a Python model of this program (FakeController)
+// that the tests and the simulation run against. Keep the two in step: the protocol is in that module's docstring.
+//
+// NOT YET RUN ON HARDWARE, and not compiled in CI. Build it with Teensyduino (Arduino IDE 2, board "Teensy 4.1",
+// USB type "Serial"). Before the first move, check on the bench, with the motor off the screw:
+//   - the CL42T's input levels (its manual: 5 V, or 24 V with the resistors or the switch it calls for) and that the
+//     74AHCT125 buffer (5 V) gives clean edges at 10 kHz;
+//   - which way ENA works: on most StepperOnline drivers an energized ENA frees the motor (ENA_ACTIVE_DISABLES 1);
+//   - which way ALM works: its opto output closed on alarm pulls the input low (ALM_ACTIVE_LOW 1); set the driver's
+//     position-error alarm limit with StepperOnline's tuning software;
+//   - DIR_SIGN so that a positive move raises the platen, and SCALE_SIGN so the scale counts up with it;
+//   - each switch's level at the pin (24 V PNP through 22k / 3.3k: about 3.1 V) and HOME_ACTIVE_HIGH.
+//
+// Wiring (io-list.csv M-20 to M-27):
+//   pin 2 STEP, pin 3 DIR, pin 4 ENA  -> 74AHCT125 (5 V) -> CL42T PUL+, DIR+, ENA+ (PUL-, DIR-, ENA- to the buffer's 0 V)
+//   pin 5 ALM   <- CL42T ALM+ (ALM- to 0 V), input pull-up
+//   pin 6 HOME  <- the bottom inductive switch (DW-AS-623-M8-001, PNP NO, 24 V) through 22k / 3.3k
+//   pin 7 OT    <- the top (over-travel) switch, the same way
+//   pins 10 CSn, 13 CLK, 12 DO <- the AS5311 adapter board's SSI (3.3 V supply)
+//
+// The safety chain doesn't pass through here: this only stops its own pulses (on ALM, on the over-travel switch,
+// or when the PC goes quiet in a move).
+
+#include <Arduino.h>
+
+#define PIN_STEP 2
+#define PIN_DIR 3
+#define PIN_ENA 4
+#define PIN_ALM 5
+#define PIN_HOME 6
+#define PIN_OT 7
+#define PIN_CSN 10
+#define PIN_DO 12
+#define PIN_CLK 13
+
+#define ENA_ACTIVE_DISABLES 1
+#define ALM_ACTIVE_LOW 1
+#define HOME_ACTIVE_HIGH 1
+#define DIR_SIGN 1          // 1 or -1
+#define SCALE_SIGN 1        // 1 or -1
+#define TICK_US 10          // the step timer: a pulse is one tick high, so at most 50 kHz
+#define V_MIN 50.0f         // pulses/s: the slowest a move runs as it ends
+
+enum { E_NONE = 0, E_ALM = 1, E_OT = 2, E_WATCHDOG = 3, E_NO_HOME = 4, E_NOT_HOMED = 5, E_BAD = 6 };
+enum { H_IDLE, H_FAST, H_BACK, H_SLOW };
+
+IntervalTimer stepTimer;
+volatile int32_t pos = 0, target = 0;
+volatile float vel = 0.0f, vmax = 1000.0f, accel = 10000.0f, phase = 0.0f;
+volatile bool moving = false, pulseHigh = false, homeHit = false, almLatched = false, otLatched = false;
+volatile int8_t dir = 1;
+volatile int err = E_NONE;
+volatile int homePhase = H_IDLE;
+bool homed = false, enabled = false;
+int32_t homeFast = 2000, homeSlow = 200, homeBack = 1000;
+uint32_t watchdogMs = 2000, lastCmdMs = 0;
+int32_t scaleAbs = 0, scaleZero = 0;
+int lastRaw = -1;
+bool scaleOk = false;
+char line[96];
+int lineLen = 0;
+
+static inline bool almActive() { return (digitalReadFast(PIN_ALM) == LOW) == (ALM_ACTIVE_LOW == 1); }
+static inline bool homeActive() { return (digitalReadFast(PIN_HOME) == HIGH) == (HOME_ACTIVE_HIGH == 1); }
+static inline bool otActive() { return digitalReadFast(PIN_OT) == HIGH; }
+
+static void stopNow(int why) {     // from the timer or from loop(): no more pulses
+  moving = false;
+  vel = 0.0f;
+  phase = 0.0f;
+  target = pos;
+  if (why != E_NONE) { err = why; homePhase = H_IDLE; }
+}
+
+void tick() {
+  // the tick that ends a pulse still advances the motion (issue 490 review: returning here lost one tick a pulse,
+  // so a move ran up to 10 % slow at 10,000 pulses/s); a pulse due on it waits one tick, so the low time is >= 10 us
+  bool lowered = pulseHigh;
+  if (pulseHigh) { digitalWriteFast(PIN_STEP, LOW); pulseHigh = false; }
+  if (!moving) return;
+  if (almActive()) { almLatched = true; stopNow(E_ALM); return; }
+  if (dir > 0 && otActive()) { otLatched = true; stopNow(E_OT); return; }
+  if (dir < 0 && (homePhase == H_FAST || homePhase == H_SLOW) && homeActive()) { homeHit = true; stopNow(E_NONE); return; }
+  int32_t remaining = (target - pos) * dir;
+  if (remaining <= 0) { moving = false; vel = 0.0f; return; }
+  const float dt = TICK_US * 1e-6f;
+  if ((float)remaining <= vel * vel / (2.0f * accel)) vel -= accel * dt;    // time to brake
+  else if (vel < vmax) vel += accel * dt;
+  if (vel > vmax) vel = vmax;
+  if (vel < V_MIN) vel = V_MIN;
+  phase += vel * dt;
+  if (phase >= 1.0f && !lowered) {
+    phase -= 1.0f;
+    digitalWriteFast(PIN_STEP, HIGH);
+    pulseHigh = true;
+    pos += dir;
+  }
+}
+
+static void startMove(int32_t to, float rate, float acc) {
+  noInterrupts();
+  int32_t p = pos;
+  interrupts();
+  if (to == p) return;
+  int8_t d = to > p ? 1 : -1;
+  digitalWriteFast(PIN_DIR, (d * DIR_SIGN) > 0 ? HIGH : LOW);
+  delayMicroseconds(10);                               // DIR ahead of the first pulse
+  noInterrupts();
+  dir = d; target = to; vmax = rate; accel = acc; vel = 0.0f; phase = 0.0f; moving = true;
+  interrupts();
+}
+
+static void setEnable(bool on) {
+  enabled = on;
+  digitalWriteFast(PIN_ENA, (on ? !ENA_ACTIVE_DISABLES : ENA_ACTIVE_DISABLES) ? HIGH : LOW);
+  if (!on) { noInterrupts(); stopNow(E_NONE); interrupts(); }
+}
+
+// AS5311 over SSI: 12 position bits (a 2 mm pole pair in 4096), then OCF, COF, LIN, MagINC, MagDEC, even parity
+static void readScale() {
+  uint32_t d = 0;
+  digitalWriteFast(PIN_CSN, LOW);
+  delayMicroseconds(1);
+  for (int i = 0; i < 18; i++) {
+    digitalWriteFast(PIN_CLK, LOW);
+    delayNanoseconds(500);
+    digitalWriteFast(PIN_CLK, HIGH);
+    delayNanoseconds(500);
+    d = (d << 1) | (digitalReadFast(PIN_DO) ? 1 : 0);
+  }
+  digitalWriteFast(PIN_CSN, HIGH);
+  int raw = (d >> 6) & 0xFFF;
+  bool ocf = d & (1 << 5), cof = d & (1 << 4), lin = d & (1 << 3), inc = d & (1 << 2), dec = d & (1 << 1);
+  bool parityOk = (__builtin_popcount(d >> 1) & 1) == (d & 1);
+  scaleOk = ocf && !cof && !lin && !(inc && dec) && parityOk;
+  if (!scaleOk) return;
+  if (lastRaw >= 0) {
+    int delta = raw - lastRaw;
+    if (delta > 2048) delta -= 4096;
+    if (delta < -2048) delta += 4096;
+    scaleAbs += SCALE_SIGN * delta;
+  }
+  lastRaw = raw;
+}
+
+static void homeStep() {      // the two-pass home: down fast to the switch, up by the backoff, down slow, zero
+  noInterrupts();
+  bool idle = !moving;
+  bool hit = homeHit;
+  if (idle) homeHit = false;
+  int32_t p = pos;
+  interrupts();
+  if (!idle) return;
+  if (homePhase == H_FAST) {
+    if (!hit) { err = E_NO_HOME; homePhase = H_IDLE; return; }
+    homePhase = H_BACK;
+    startMove(p + homeBack, homeFast, homeFast * 10.0f);
+  } else if (homePhase == H_BACK) {
+    homePhase = H_SLOW;
+    startMove(p - 2 * homeBack, homeSlow, homeSlow * 10.0f);
+  } else if (homePhase == H_SLOW) {
+    if (!hit) { err = E_NO_HOME; homePhase = H_IDLE; return; }
+    noInterrupts();
+    pos = 0; target = 0;
+    interrupts();
+    scaleZero = scaleAbs;
+    homed = true;
+    err = E_NONE;
+    homePhase = H_IDLE;
+  }
+}
+
+static void reply(const char *s) { Serial.println(s); }
+
+static void handle(char *cmd) {
+  char op = cmd[0];
+  long a = 0, b = 0, c = 0;
+  int n = sscanf(cmd + 1, "%ld %ld %ld", &a, &b, &c);
+  char out[120];
+  if (op == '?') {
+    readScale();                  // fresh, not up to 0.5 ms old: the lag is read against this pos (issue 490 review)
+    noInterrupts();
+    int32_t p = pos, t = target;
+    bool busy = moving || homePhase != H_IDLE;
+    interrupts();
+    snprintf(out, sizeof out, "S %ld %ld %d %d %d %d %d %d %ld %d %d", (long)p, (long)t, busy, homed, almLatched,
+             homeActive(), otLatched, enabled, (long)(scaleAbs - scaleZero), scaleOk, err);
+    reply(out);
+  } else if (op == 'E' && n >= 1) {
+    setEnable(a != 0);
+    reply("OK");
+  } else if (op == 'W' && n >= 1) {
+    watchdogMs = (uint32_t)a;
+    reply("OK");
+  } else if (op == 'X') {
+    noInterrupts(); stopNow(E_NONE); homePhase = H_IDLE; interrupts();
+    reply("OK");
+  } else if (op == 'C') {
+    // clears the latches; a still-active ALM latches again at once (loop()), and a still-open over-travel switch
+    // still stops every upward pulse (tick()), so the only move it allows is back down
+    almLatched = otLatched = false;
+    err = E_NONE;
+    reply("OK");
+  } else if (almLatched || otLatched) {
+    reply("ER alarm latched: clear it first");
+  } else if (!enabled) {
+    reply("ER driver disabled");
+  } else if (op == 'M' && n == 3) {
+    if (!homed) { err = E_NOT_HOMED; reply("ER not homed"); return; }
+    if (homePhase != H_IDLE) { reply("ER homing"); return; }
+    startMove((int32_t)a, (float)b, (float)c);
+    reply("OK");
+  } else if (op == 'H' && n == 3) {
+    homeFast = a; homeSlow = b; homeBack = c;
+    homed = false;
+    err = E_NONE;                 // a stale watchdog or home-not-found code (issue 490 review)
+    homeHit = false;
+    homePhase = H_FAST;
+    noInterrupts();
+    int32_t p = pos;
+    interrupts();
+    startMove(p - 200000, homeFast, homeFast * 10.0f);     // 200 mm at 1 um a pulse: past any stroke
+    if (homeActive()) { noInterrupts(); homeHit = true; stopNow(E_NONE); interrupts(); }
+    reply("OK");
+  } else {
+    err = E_BAD;
+    reply("ER 6");
+  }
+}
+
+void setup() {
+  pinMode(PIN_STEP, OUTPUT);
+  pinMode(PIN_DIR, OUTPUT);
+  pinMode(PIN_ENA, OUTPUT);
+  pinMode(PIN_ALM, INPUT_PULLUP);
+  pinMode(PIN_HOME, INPUT);
+  pinMode(PIN_OT, INPUT);
+  pinMode(PIN_CSN, OUTPUT);
+  pinMode(PIN_CLK, OUTPUT);
+  pinMode(PIN_DO, INPUT);
+  digitalWriteFast(PIN_CSN, HIGH);
+  digitalWriteFast(PIN_CLK, HIGH);
+  setEnable(false);                                    // the PC enables it (E 1)
+  Serial.begin(115200);
+  stepTimer.begin(tick, TICK_US);
+}
+
+void loop() {
+  static uint32_t lastScaleUs = 0;
+  if (micros() - lastScaleUs >= 500) { lastScaleUs = micros(); readScale(); }   // 2 kHz: 1 mm of poles = 100 ms
+  if (homePhase != H_IDLE) homeStep();
+  if (enabled && almActive()) almLatched = true;      // an alarm at standstill too
+  bool busy;
+  noInterrupts();
+  busy = moving;
+  interrupts();
+  if (busy && watchdogMs && millis() - lastCmdMs > watchdogMs) {
+    noInterrupts(); stopNow(E_WATCHDOG); interrupts();
+  }
+  while (Serial.available()) {
+    char ch = Serial.read();
+    if (ch == '\r') continue;
+    if (ch == '\n') {
+      line[lineLen] = 0;
+      lastCmdMs = millis();
+      if (lineLen) handle(line);
+      lineLen = 0;
+    } else if (lineLen < (int)sizeof(line) - 1) {
+      line[lineLen++] = ch;
+    }
+  }
+}

@@ -396,7 +396,7 @@ gas-water.csv,114,B0347,L10w,fixed,,instrument,"Rotameters, 0.6-5 gpm (laser and
 gas-water.csv,115,B0315,L10w,fixed,,instrument,"Pressure gauges, 2.5 in., 0-100 psi, liquid-filled, 1/4 NPT (pump outlet, laser inlet) (cooling loop W25)",Beam dump and cooling water,2.0,69.9,69.9,2.0,69.9,69.9,2.0,69.9,69.9
 gas-water.csv,116,B0325,L10w,fixed,,other,"Drip tray, 24 x 36 x 4.75 in., 18 gal, polyethylene (cooling loop W26)",Beam dump and cooling water,1.0,99.62,99.62,1.0,99.62,99.62,1.0,99.62,99.62
 gas-water.csv,117,B0329,L10w,fixed,,relay,"Water leak detector, line powered 24 V, DPDT relay (cooling loop W27)",Beam dump and cooling water,1.0,56.59,56.59,1.0,56.59,56.59,1.0,56.59,56.59
-gas-water.csv,118,B0327,L10w,fixed,,relay,"Force-guided relay, 24 VDC, 2 NO + 1 NC (K5: the cooling string into both G9SE channels) (cooling loop W28)",Beam dump and cooling water,1.0,65.0,65.0,1.0,65.0,65.0,1.0,65.0,65.0
+gas-water.csv,118,B0327,L10w,fixed,,relay,"Force-guided relay, 24 VDC, 3 NO + 1 NC (K6: the cooling string into both G9SE channels) (cooling loop W28)",Beam dump and cooling water,1.0,65.0,65.0,1.0,65.0,65.0,1.0,65.0,65.0
 gas-water.csv,119,B0334,L10w,fixed,,sensor,"Room temperature and humidity sensor (dew point), I2C, for the Pi (cooling loop W29)",Beam dump and cooling water,1.0,12.5,12.5,1.0,12.5,12.5,1.0,12.5,12.5
 gas-water.csv,120,B0314,L10w,fixed,,hose,"Hose, 1/2 in. ID EPDM, 300 psi (skid and loop to the laser) (cooling loop W30)",Beam dump and cooling water,30.0,65.7,65.7,30.0,65.7,65.7,30.0,65.7,65.7
 gas-water.csv,121,B0339,L10w,fixed,,tube,"PEX tubing, 3/4 in., 100 ft coil, with fittings (building supply and return from the tap to the skid) (cooling loop W31)",Beam dump and cooling water,1.0,150.0,150.0,1.0,150.0,150.0,1.0,150.0,150.0

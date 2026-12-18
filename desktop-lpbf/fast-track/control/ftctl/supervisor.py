@@ -17,13 +17,32 @@ build holds `closed_loop_hold_s` for a person to stop it, then runs the layer on
 correction is the MON10 box's; at the layer boundary it acts as mode 2. Nothing outside the envelope is ever applied,
 and the envelope can only be narrowed. Every proposal, answer, change, mode change and envelope goes to the build
 file's /control.
+
+Issue 490 (the every-step video's chapters 5, 7 and 8; control/README.md §14):
+- every safety contact has its own monitor input, so an open chain names the open device (contacts.py), and the
+  chilled-water loop's relay K6 and pump contactor K7 are read (COOLING_FAULT says which part of the loop);
+- arming refuses a room whose dew point is within Cooling.dew_margin_K of the loop's supply (DEW_POINT);
+- each stroke's following error is the stage's load (stroke.py): STROKE_LOAD, and the values in each layer's row;
+  the piston's up-stroke after homing runs at Stroke.check_current (its stall margin);
+- the camera's frame of each spread is checked for bumps and bare patches (spread.py): a re-spread, then SPREAD_CHECK;
+- the PicoScope takes each layer (Machine.recorder; hw/picoscope.py);
+- the UPS's on-battery contact is POWER_LOST;
+- hold and resume (Config.hold, off by default): a fault in Hold.codes during the layer loop holds the build (HELD)
+  instead of ending it; a person clears it and asks for the resume (request_resume(), or `python -m ftctl resume`),
+  and the layer is redone from its spread after a purge, a heat-up, a hot re-home and arming by hand.
 """
 from __future__ import annotations
 
 import json
 import math
-from typing import Callable, Dict, Iterable, Optional
+from typing import Callable, Dict, Iterable, List, Optional
 
+import datetime
+import os
+import pathlib
+
+from . import contacts as contacts_mod
+from . import spread as spread_mod
 from .clock import Clock
 from .config import Config, ppm_at_frost_point
 from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
@@ -32,8 +51,11 @@ from . import backref
 from .field import check_layer as field_check_layer, check_program as field_check_program
 from .hw.interfaces import Machine
 from .logger import BuildLog
+from .hw.sht45 import dew_point_C
+from .runlock import RunLock, write_durably
 from .scanprog import ScanProgram
 from .states import S, StateMachine
+from .stroke import StrokeWatch
 
 # IPG YLR STA bits (YLR-series user guide, interface commands): faults the supervisor acts on
 STA_FAULT_BITS = {1: "overheat", 6: "module disconnected", 19: "power supply failure", 24: "low temperature",
@@ -64,6 +86,15 @@ def trapezoid_time(d: float, v: float, a: float) -> float:
     if d <= 0:
         return 0.0
     return d / v + v / a if d >= v * v / a else 2.0 * math.sqrt(d / a)
+
+
+def _take_up_rule(f: Fault) -> dict:
+    """What `python -m ftctl resume` may do with a build this fault ended (issue 490 review). final: never taken up,
+    since HOLD_TIMEOUT means the part sat past Hold.timeout_s. inspect: only with --inspected, once a person has looked
+    at the plate and the layer: BACK_REFLECTION (faults.py), or a layer that reached Hold.max_per_layer."""
+    final = f.code == Code.HOLD_TIMEOUT
+    inspect = f.code == Code.BACK_REFLECTION or "hold_limit" in f.data
+    return dict(final=final, inspect=inspect and not final)
 
 
 class Supervisor:
@@ -112,6 +143,27 @@ class Supervisor:
         self._boost_carried = False     # the boost is the purge's flow, carried on past the purge
         self._flow_bad_since = None
         self._ready_since = None
+        # issue 490
+        self.strokes = StrokeWatch(cfg.stroke)
+        self.drift: List[float] = []        # issue 544: the X-LSM150A's drift readings (um)
+        self._recoater_homed = False
+        self.hold_request: Optional[str] = None
+        self.resume_request = False
+        self._chain_watch = False       # a resume's chain, closed by hand, must stay closed until armed (_check)
+        self._gating = False            # a take-up's gate (_await_gate): latched stage flags only warn
+        self.held = False
+        self.holds = []                 # one dict a hold: layer, code, message, t_start, t_end, s
+        self._holds_on: Dict[int, int] = {}
+        self._in_build = False
+        self._t_dew = -1e9
+        self._battery_since = None
+        self._rec_armed = False
+        self._rec_ok = machine.recorder is not None
+        self._plan = None               # the layers of the build, for the state file
+        self.state_path = pathlib.Path(log.dir) / f"{log.name}-state.json"
+        self.request_path = pathlib.Path(log.dir) / f"{log.name}-request"
+        self.lock_path = pathlib.Path(log.dir) / f"{log.name}.lock"   # held for the run (runlock.py)
+        self._lock = None
         log.attrs["config"] = cfg.to_json()
         log.attrs["program"] = program.source
         # closed loop (README §12): open-loop unless an envelope is signed and a person turns a mode on
@@ -143,11 +195,17 @@ class Supervisor:
         print(f"[operator] {kind}: see the prompt in the log")
 
     def set_out(self, name: str, on: bool) -> None:
+        """Write one of the Pi's outputs. An off is recorded before the write: if it doesn't reach the Pi (its watchdog
+        drops the outputs it owns), the record still says off, so _reassert_outputs never turns it back on."""
+        on = bool(on)
+        was = self.outputs.get(name, False)
+        if not on:
+            self.outputs[name] = False
         self.m.io.set(name, on)
-        if name == "TRACE_SAMPLE" and bool(on) != self.outputs.get(name, False):
+        if name == "TRACE_SAMPLE" and on != was:
             self._trace_t = self.clock.now() if on else None
             self._trace_open_ppm = self._trace_max = None
-        self.outputs[name] = bool(on)
+        self.outputs[name] = on
 
     def ask(self, kind: str, message: str, cond: Callable[[], bool], timeout: float) -> None:
         self.log.event("prompt", kind, message)
@@ -272,7 +330,9 @@ class Supervisor:
             stage_C=s["stage"], piston_mm=self.m.piston.position(), recoater_mm=self.m.recoater.position(),
             safety_ok=float(s["SAFETY_OK"]), laser_ps=float(s["LASER_PS_ACTIVE"]),
             laser_emission=float(s["LASER_EMISSION"]), limit_ok=float(s["LIMIT_OK"]), k1_on=float(s["K1_ON"]),
-            argon=float(self.outputs.get("ARGON", False)), vibrator=float(self.outputs.get("VIBRATOR", False))))
+            argon=float(self.outputs.get("ARGON", False)), vibrator=float(self.outputs.get("VIBRATOR", False)),
+            room_C=s.get("room_C", float("nan")), room_rh_pct=s.get("room_rh_pct", float("nan")),
+            loop_supply_C=s.get("loop_supply_C", float("nan"))))
 
     def _warn(self, key, text):
         if key not in self.warned:
@@ -308,14 +368,39 @@ class Supervisor:
             raise Fault(Code.STRAY_BEAM, f"beam tube {s['beam_tube']:.1f} C", t)
         if s["box_air"] > th.box_air_fault_C:
             raise Fault(Code.BOX_AIR_HOT, f"box air {s['box_air']:.1f} C (stages rated 50 C)", t)
+        if self.cfg.ups.fitted and s.get("ON_BATTERY"):          # issue 490: before the faults a power cut causes
+            if self._battery_since is None:
+                self._battery_since = t
+                self.log.event("warning", "ON_BATTERY", "the UPS is on battery: the mains are off")
+            if not self.held:
+                raise Fault(Code.POWER_LOST, "the UPS is on battery: the mains are off, and with them the laser, the "
+                                             "heater supply and the loop's pump", t)
+        elif self._battery_since is not None:
+            self._battery_since = None
+            self.log.event("info", "MAINS_BACK", "the UPS is off battery")
+        if self._chain_watch and not self.armed and not s["SAFETY_OK"]:
+            # issue 490 review: a resume closed the chain by hand before anything moved, and it stays closed until
+            # the laser is armed again: the box opened in the resume's purge, heat or home holds the build again
+            raise self._chain_fault(t, s)
+        if t - self._t_dew >= 10.0:
+            self._t_dew = t
+            self._dew(t, s, arming=False)
+        if self.cfg.ups.fitted and s.get("UPS_OK") is False:
+            self._warn("UPS_LINK", "the UPS isn't answering (NUT on the Pi, or the input module for the relay card): "
+                                   "a power cut would go unseen until the controls lose power; the state file still "
+                                   "has the layer to resume from")
+        if self.cfg.contacts.monitored and s.get("DI_OK") is False:
+            self._warn("DI_LINK", "the RS-485 input module (io-list P-10) isn't answering: its inputs read open, so an "
+                                  "open chain can't be named, and WATER_OK reads low")
         if self.armed:
             if not s["SAFETY_OK"]:
-                raise Fault(Code.INTERLOCK_OPEN, "safety relay open (lid, beam tube, E-stop, key or temperature "
-                                                 "switch)", t)
+                raise self._chain_fault(t, s)
             if not s["LASER_PS_ACTIVE"]:
                 raise Fault(Code.LASER_FAULT, "laser power supply dropped with the interlock closed", t)
             if not s["WATER_OK"]:
-                raise Fault(Code.COOLING_FAULT, "scan head cooling water flow lost", t)
+                raise Fault(Code.COOLING_FAULT, "cooling: " + (contacts_mod.cooling_diagnosis(s, self.cfg)
+                                                               if self.cfg.cooling.water_loop else
+                                                               "scan head cooling water flow lost"), t)
             if self.cfg.door_sign and s["SAFETY_OK"] and not s["SIGN_LIT"]:
                 raise Fault(Code.DOOR_SIGN_DARK, "the lit door sign went dark (SIGN_LIT low, SAFETY_OK high)", t)
             period = 0.2 if self.scanning else 1.0
@@ -349,8 +434,137 @@ class Supervisor:
         for ax in (self.m.piston, self.m.recoater):
             fl = ax.flags()
             bad = sorted(f for f in fl if f.startswith("F"))
+            if bad and (self.held or self._gating):
+                # the stages are stopped: a latched flag (the screw piston's ALM, say) waits for startup's clear with a
+                # person at the machine, instead of ending the hold or the take-up (issue 490 review)
+                latched = [f for f in bad if f in getattr(ax, "LATCHES", ())]
+                if latched:
+                    self._warn("STAGE_LATCHED", f"{ax.name}: {', '.join(latched)} latched; cleared when the resume "
+                                                "starts up")
+                bad = [f for f in bad if f not in latched]
             if bad:
-                raise Fault(Code.STAGE_FAULT, f"{ax.name}: Zaber flags {bad}", t, dict(flags=bad))
+                what = ax.describe_flags(bad) if hasattr(ax, "describe_flags") else f"Zaber flags {bad}"
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {what}", t, dict(flags=bad))
+
+    # ------------------------------------------------------------------ issue 490: contacts, dew point, strokes
+    def _chain_fault(self, t, s) -> Fault:
+        """The chain opened: name the open device from the monitor inputs (contacts.py)."""
+        names = contacts_mod.open_contacts(s, self.cfg)
+        if contacts_mod.cooling_only(s, self.cfg):
+            return Fault(Code.COOLING_FAULT, "safety relay open: " + names[0], t, dict(open=names))
+        return Fault(Code.INTERLOCK_OPEN, "safety relay open: " + contacts_mod.describe_open(s, self.cfg), t,
+                     dict(open=names))
+
+    def _dew(self, t, s, arming: bool) -> None:
+        """The room's dew point against the loop's supply (cooling/README.md §2.4), or the chiller's set point (issue
+        544). Arming: refused within dew_margin_K (and with no reading); while armed: DEW_POINT once the dew point
+        reaches the supply, a warning within the margin. With no room sensor, a warning at arming."""
+        co = self.cfg.cooling
+        if not (co.water_loop or co.chiller):
+            return
+        if not co.room_sensor:                   # issue 544: the SHT45 is a later line under the $35,000 cap
+            if arming:
+                self._warn("DEW_POINT_UNCHECKED", "no room sensor (the SHT45 is a later line): the room's dew point "
+                                                  "against the cooling water isn't checked. Read the room's "
+                                                  "hygrometer before a build in humid weather")
+            return
+        src = "the loop's supply"
+        if co.chiller and not co.water_loop:     # issue 544: the chiller in constant-temperature mode
+            sup, src = co.chiller_C, "the chiller's set point"
+        else:
+            sup = s.get("loop_supply_C", float("nan"))
+        if co.water_loop and (not co.supply_from_solo or sup is None or not math.isfinite(sup)):
+            if co.supply_from_solo:
+                self._warn("LOOP_SUPPLY_SIGNAL", "the loop SOLO's PV isn't answering: the dew-point check takes the "
+                                                 f"low trip, {co.low_trip_C:.1f} C")
+            sup = co.low_trip_C                  # the coldest the supply can run without opening K6
+        room, rh = s.get("room_C", float("nan")), s.get("room_rh_pct", float("nan"))
+        td = dew_point_C(room, rh) if room is not None and rh is not None else float("nan")
+        if not math.isfinite(td):
+            if arming:
+                raise Fault(Code.DEW_POINT, "the room's temperature and humidity sensor (SHT45) reads nothing: the "
+                                            "dew point can't be checked", t)
+            self._warn("ROOM_SENSOR", "the room's SHT45 reads nothing: the dew point isn't being watched")
+            return
+        margin = sup - td
+        if arming and margin < co.dew_margin_K:
+            raise Fault(Code.DEW_POINT, f"the room's dew point is {td:.1f} C ({room:.1f} C, {rh:.0f} % RH), within "
+                                        f"{co.dew_margin_K:g} K of {src} at {sup:.1f} C: water would "
+                                        "condense on the laser's and the head's cooled parts. Dry the room or raise the "
+                                        "water's set point", t, dict(dew_point_C=round(td, 2), supply_C=sup))
+        if arming:
+            self.log.event("info", "DEW_POINT", f"dew point {td:.1f} C, supply {sup:.1f} C: {margin:.1f} K margin")
+            return
+        if self.armed and margin <= co.dew_stop_K:
+            raise Fault(Code.DEW_POINT, f"the room's dew point, {td:.1f} C, reached {src} at {sup:.1f} C",
+                        t, dict(dew_point_C=round(td, 2), supply_C=sup))
+        if margin < co.dew_margin_K:
+            rel = f"within {margin:.1f} K of" if margin >= 0 else f"{-margin:.1f} K above"
+            self._warn("DEW_NEAR", f"the room's dew point, {td:.1f} C, is {rel} {src} ({sup:.1f} C)")
+
+    def _stroke(self, ax, kind: str, err_um: float) -> None:
+        """One stroke's largest following error against Config.stroke (stroke.py); into the layer's row."""
+        level, load, text = self.strokes.judge(ax.name, kind, err_um, getattr(ax, "full_step_um", float("nan")),
+                                               getattr(ax, "err_limits_um", None))
+        col = {"step": "piston", "spread": "spread", "return": "return"}.get(kind)
+        if col and self.row is not None:
+            self.row[col + "_err_um"] = max(self.row.get(col + "_err_um", 0.0), err_um)
+            self.row[col + "_load"] = max(self.row.get(col + "_load", 0.0), load if math.isfinite(load) else 0.0)
+        if kind == "start":
+            self.times["piston_start_load"] = round(load, 3) if math.isfinite(load) else None
+        if level == "stop":
+            raise Fault(Code.STROKE_LOAD, text, self.clock.now(), dict(axis=ax.name, stroke=kind, err_um=err_um,
+                                                                       load=round(load, 3)))
+        if level in ("warn", "rise"):
+            self._warn(f"STROKE_{ax.name.upper()}_{kind.upper()}" + ("_RISE" if level == "rise" else ""), text)
+
+    # ------------------------------------------------------------------ issue 544: the used X-LSM150A's drift check
+    def _drift_api(self) -> bool:
+        ax = self.m.recoater
+        return (self.cfg.stages.recoater == "X-LSM150A" and hasattr(ax, "seek_home_sensor")
+                and hasattr(ax, "drift_um"))
+
+    def _recoater_drift(self, why: str, judge: bool = True) -> Optional[float]:
+        """The X-LSM150A has no encoder (Config.rehome): send it to its home sensor's edge without resetting its
+        position, and read where the controller thinks the sensor is against where the last home put it: the steps
+        it lost since. Over Rehome.stop_um that is STROKE_LOAD (the blade slipped on something: a curled edge,
+        spatter), over warn_um a warning. judge=False only logs it (a resume: the hold's cause is already known).
+        The caller homes it next."""
+        ax, rh = self.m.recoater, self.cfg.rehome
+        if not ax.seek_home_sensor():
+            self._warn("REHOME_NO_DRIFT", "the recoater refused `tools gotolimit` (Zaber firmware 7.07 or later "
+                                          "needs it): it is re-homed without a drift reading")
+            return None
+        if not self.wait_until(lambda: not ax.busy(), 60.0):
+            ax.stop()
+            raise Fault(Code.STAGE_FAULT, "the recoater didn't reach its home sensor in 60 s", self.clock.now())
+        self._check_axes(self.clock.now())
+        d = float(ax.drift_um())
+        self.drift.append(d)
+        if self.row is not None:
+            self.row["recoater_drift_um"] = round(d, 2)
+        steps = d / rh.full_step_um
+        text = (f"the recoater lost {d:+.1f} um ({steps:+.1f} full steps) since its last home ({why})")
+        self.log.event("info", "REHOME", text, drift_um=round(d, 2))
+        if judge and abs(d) >= rh.stop_um:
+            raise Fault(Code.STROKE_LOAD, text + f": over {rh.stop_um:g} um. The blade slipped on something (a curled "
+                                                 "edge, spatter, a part standing proud): look at the bed",
+                        self.clock.now(), dict(axis="recoater", stroke="rehome", drift_um=round(d, 2)))
+        if judge and abs(d) >= rh.warn_um:
+            self._warn("RECOATER_DRIFT", text + f": over {rh.warn_um:g} um")
+        return d
+
+    def _rehome_due(self, k: int) -> None:
+        """Every Rehome.every_layers layers: the drift check, a home, and back to the left park."""
+        rh, mo = self.cfg.rehome, self.cfg.motion
+        if not self._drift_api() or rh.every_layers <= 0 or k % rh.every_layers:
+            return
+        self._recoater_drift(f"layer {k}")
+        self.m.recoater.home(wait=False)
+        if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
+            self.m.recoater.stop()
+            raise Fault(Code.STAGE_FAULT, "the recoater's re-home overran 60 s", self.clock.now())
+        self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
 
     def after(self, dt: float, fn: Callable[[], None]) -> None:
         """Call fn() once, dt s from now, from inside whichever wait is running then: the wait wakes for it instead of
@@ -378,14 +592,28 @@ class Supervisor:
                 dt = min(dt, max(min(t for t, _ in self._oneshots) - now, 1e-6))   # SimClock ignores < 1e-12 s
             self.clock.sleep(dt)
 
-    def move(self, ax, target: float, speed: Optional[float] = None, accel: Optional[float] = None) -> float:
+    def move(self, ax, target: float, speed: Optional[float] = None, accel: Optional[float] = None,
+             watch: Optional[str] = None) -> float:
+        """watch: the stroke's kind ('step', 'spread', 'return', 'start'): its largest following error while it moves
+        is judged by Config.stroke (issue 490)."""
         mo = self.cfg.motion
         t0 = self.clock.now()
-        v = speed or getattr(ax, "vmax", 50.0)
+        vmax = getattr(ax, "vmax", 50.0)
+        v = min(speed or vmax, vmax)          # the stage caps it (issue 544: the X-LSM150A's 26 mm/s)
         a = accel or getattr(ax, "amax", 500.0)
         planned = trapezoid_time(abs(target - ax.position()), v, a)
         ax.move_abs(target, speed, accel, wait=False)
-        if not self.wait_until(lambda: not ax.busy(), planned + mo.move_timeout_margin_s):
+        peak = []
+        sample = watch is not None and self.cfg.stroke.enabled
+
+        def done():
+            if sample:
+                e = ax.following_error_um()
+                if e is not None and math.isfinite(e):
+                    peak.append(abs(e))
+            return not ax.busy()
+
+        if not self.wait_until(done, planned + mo.move_timeout_margin_s):
             ax.stop()
             raise Fault(Code.STAGE_FAULT, f"{ax.name}: move to {target:.3f} mm overran {planned:.2f} s",
                         self.clock.now())
@@ -394,6 +622,8 @@ class Supervisor:
         if abs(err) > 0.05:
             raise Fault(Code.STAGE_FAULT, f"{ax.name}: at {ax.position():.3f} mm, wanted {target:.3f} mm",
                         self.clock.now())
+        if peak:
+            self._stroke(ax, watch, max(peak))
         return self.clock.now() - t0
 
     def spread(self, why: str = "", state: bool = True) -> float:
@@ -426,6 +656,7 @@ class Supervisor:
             self.set_out("VIBRATOR", True)
         else:
             off["t"] = t_on
+        done = False
         try:
             if pulse and mo.dose_s is not None:
                 self.after(mo.dose_s, brake)
@@ -434,10 +665,20 @@ class Supervisor:
             if parked and self.outputs.get("VIBRATOR", False):     # never stroke a parked dose with the motor running
                 raise Fault(Code.INTERNAL_ERROR, f"parked dose: the vibrator still on {lead:.2f} s after it went on",
                             self.clock.now())
-            self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
+            self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed, watch="spread")
+            done = True
         finally:
             self._oneshots = [o for o in self._oneshots if o[1] is not brake]
-            self.set_out("VIBRATOR", False)
+            try:
+                self.set_out("VIBRATOR", False)
+            except Exception as e:                               # noqa: BLE001
+                # the Pi isn't answering (its watchdog drops the vibrator). Raised only if nothing else is: the fault
+                # already on its way out (IO_LINK_LOST, say) is the one to hold or stop on (issue 490 review)
+                if done:
+                    raise Fault(Code.IO_LINK_LOST, f"the vibrator's off didn't reach the Pi: {e}",
+                                self.clock.now()) from e
+                self.log.event("error", "VIBRATOR_OFF", f"the vibrator's off didn't reach the Pi ({e!r}); its "
+                                                        "watchdog drops it")
         return off.get("t", self.clock.now()) - t_on
 
     def heaters(self, on: bool) -> None:
@@ -455,13 +696,31 @@ class Supervisor:
         self.m.laser.open()
         for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)
-        self.log.event("info", "CONNECTED", "scan card, laser, I/O node")
+        rh = self.cfg.rehome
+        if self.cfg.stages.recoater == "X-LSM150A" and hasattr(self.m.recoater, "cap"):     # issue 544
+            self.m.recoater.cap(rh.run_current, rh.vmax)
+            self.log.event("info", "RECOATER_CAP", f"the X-LSM150A at {rh.run_current:.0%} of its run current and "
+                                                   f"{rh.vmax:g} mm/s; drift check every {rh.every_layers} layers")
+        if self.m.recorder is not None:                  # issue 490: the PicoScope, one group a layer
+            try:
+                self.m.recorder.open(str(pathlib.Path(self.log.dir) / f"{self.log.name}-scope.h5"))
+            except Exception as e:                                # noqa: BLE001 (a monitor, not a safeguard)
+                self._rec_ok = False
+                self._warn("RECORDER", f"the PicoScope didn't open ({e!r}): the build goes on without it")
+        self.log.event("info", "CONNECTED", "scan card, laser, I/O node"
+                       + (", PicoScope" if self.m.recorder is not None and self._rec_ok else ""))
 
-    def startup(self) -> None:
+    def startup(self, resume_layer: Optional[int] = None) -> None:
+        """Purge, heat, home hot, arm. resume_layer k (issue 490): after a hold, or from the state file, the piston
+        goes to layer k's height instead of the build start (never above it: a part is on the plate)."""
         g, th, mo = self.cfg.gas, self.cfg.thermal, self.cfg.motion
         t0 = self.clock.now()
+        # before the first poll, whose stage check would fault on them (issue 490 review)
+        self._clear_latches("start-up" if resume_layer is None else f"the resume of layer {resume_layer}")
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.set_out("ARGON", True)
+        if resume_layer is not None and not g.loop:     # a resume: the purge's flow replaces the hold's idle flow
+            self.set_out("ARGON_LOW", False)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
 
@@ -523,22 +782,85 @@ class Supervisor:
         self.times["heat_s"] = self.clock.now() - t1
         self.times["ready_from_start_s"] = self.clock.now() - t0
         t2 = self.clock.now()
-        self.sm.go(S.HOME, "home both stages hot, then to the build start")
-        self.m.piston.home(wait=False)
-        self.m.recoater.home(wait=False)
+        z0 = mo.piston_build_start_mm if resume_layer is None else self.layer_z(resume_layer)
+        self.sm.go(S.HOME, "home both stages hot, then to the build start" if resume_layer is None else
+                   f"home both stages hot, then the piston to layer {resume_layer}'s height, {z0:.3f} mm")
+        if resume_layer is not None and self._drift_api() and self._recoater_homed:
+            self._recoater_drift("before the resume's home", judge=False)
+        for ax in (self.m.piston, self.m.recoater):
+            try:
+                ax.home(wait=False)
+            except RuntimeError as e:                   # the controller refused the home (hw/stepdir.py: ER ...)
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
+        self._recoater_homed = True
         if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
             raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
         self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
-        self.move(self.m.piston, mo.piston_build_start_mm, mo.piston_step_speed)
+        self._piston_up(z0)
         self.times["home_s"] = self.clock.now() - t2
         self.arm()
         self.sm.go(S.READY, "armed")
         self.times["startup_s"] = self.clock.now() - t0
 
+    def _clear_latches(self, why: str) -> None:
+        """A stage's latched faults (Axis.LATCHES: the screw piston's FA, FE, FW, FH) would refuse or fault its home
+        (issue 490 review). They are cleared where a person is at the machine: at start-up, or in a resume whose chain
+        was closed by hand. A cause still there latches again at once (the CL42T's ALM), and the home fails on it."""
+        for ax in (self.m.piston, self.m.recoater):
+            latches = getattr(ax, "LATCHES", ())
+            if not latches or not hasattr(ax, "clear_flags"):
+                continue
+            bad = sorted(f for f in ax.flags() if f in latches)
+            if bad:
+                ax.clear_flags()
+                self.log.event("warning", "STAGE_LATCH_CLEARED", f"{ax.name}: {', '.join(bad)} cleared at {why} "
+                               f"({ax.describe_flags(bad) if hasattr(ax, 'describe_flags') else bad})")
+
+    def layer_z(self, k: int) -> float:
+        return self.cfg.motion.piston_build_start_mm - (k + 1) * self.prog.layer_mm
+
+    def _piston_up(self, z: float) -> None:
+        """The piston's up-stroke from home to z, at Stroke.check_current of its run current when the stage reports its
+        following error (issue 490): a stall here is STROKE_LOAD, with the drag over that share of its thrust."""
+        st, mo, ax = self.cfg.stroke, self.cfg.motion, self.m.piston
+        check = st.enabled and ax.following_error_um() is not None and hasattr(ax, "set_run_current")
+        scale = st.enabled and getattr(ax, "err_limits_um", None) is not None   # issue 544: the screw piston
+        if check:
+            ax.set_run_current(st.check_current)
+        try:
+            self.move(ax, z, mo.piston_step_speed, watch="start" if (check or scale) else None)
+        except Fault as f:
+            if check and f.code == Code.STAGE_FAULT:
+                raise Fault(Code.STROKE_LOAD, f"the piston's up-stroke at {st.check_current:.0%} of its run current "
+                                              f"stalled ({f.message}): its drag is over {st.check_current:.0%} of its "
+                                              "thrust. Vacuum the gap, check the wiper and the O-rings",
+                            f.t, dict(f.data)) from None
+            raise
+        finally:
+            if check:
+                ax.set_run_current(1.0)
+
     def arm(self) -> None:
-        """Operator closes the chain (SAFETY RESET) and starts the laser's supply (LASER START); then EMON."""
+        """Operator closes the chain (SAFETY RESET) and starts the laser's supply (LASER START); then EMON. Issue 490:
+        the room's dew point first, the loop's pump and K6 (the cooling string's relay), and a prompt that names the
+        open contacts."""
+        self.poll()
+        s = self.snap
+        co = self.cfg.cooling
+        self._dew(self.clock.now(), s, arming=True)
+        if co.water_loop and self.cfg.contacts.monitored and s.get("DI_OK", True):
+            if not s.get("PUMP_ON"):
+                self.ask("pump_start", "Start the chilled-water loop: press the pump's START (look in the drip tray "
+                                       "first if it dropped)", lambda: bool(self.snap.get("PUMP_ON")), 600.0)
+                self.wait_until(lambda: bool(self.snap.get("WATER_OK")), 30.0, poll=0.5)   # the flow switches
+            s = self.snap
+            if bool(s.get("WATER_OK")) == bool(s.get("K6_RELEASED")):
+                raise Fault(Code.COOLING_FAULT, "cooling: " + contacts_mod.cooling_diagnosis(s, self.cfg),
+                            self.clock.now())
         if not self.snap.get("SAFETY_OK"):
-            self.ask("safety_reset", "Close the lid, turn the key on, press SAFETY RESET",
+            names = contacts_mod.open_contacts(self.snap, self.cfg)
+            self.ask("safety_reset", ("Open: " + "; ".join(names) + ". Close them, then press SAFETY RESET") if names
+                     else "Close the lid, turn the key on, press SAFETY RESET",
                      lambda: self.snap["SAFETY_OK"], 600.0)
         if self.cfg.door_sign and not self.snap.get("SIGN_LIT"):     # #412: never arm with the door sign dark
             raise Fault(Code.DOOR_SIGN_DARK, "the lit door sign is dark with the chain closed (SIGN_LIT low)",
@@ -559,6 +881,7 @@ class Supervisor:
         if not (hs.get("power") and hs.get("temp")):
             raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}", self.clock.now())
         self.armed = True
+        self._chain_watch = False
         self.log.event("armed", "EMON", "emission enabled; the RTC5's LASERON gates the beam")
 
     # ------------------------------------------------------------------ the layer loop
@@ -730,94 +1053,150 @@ class Supervisor:
         return new, extras
 
     def build(self, layers: Iterable[int]) -> None:
-        mo, th = self.cfg.motion, self.cfg.thermal
-        lm = self.prog.layer_mm
-        first = True
+        """The layer loop. Issue 490: with Config.hold.enabled, a fault in Hold.codes holds the build (_hold) and the
+        interrupted layer is redone from its spread after the resume (_resume); any other fault, a third hold on the
+        same layer, or one in the hold ends it as before."""
+        layers = list(layers)
+        self.check_recipe(layers)                          # run() did this before the purge; again if called alone
+        self._block_offset()
+        self._plan = layers
+        first, resume, i = True, False, 0
+        self._in_build = True
+        try:
+            while i < len(layers):
+                k = layers[i]
+                try:
+                    if resume:
+                        self._resume(k)
+                        resume, first = False, True        # the hopper is at the left park again
+                    self._layer(k, first)
+                except Fault as f:
+                    if self._last_scanned(k, i, len(layers)) or not self._holdable(f, k):
+                        raise
+                    if self._scanned(k):                     # only the dwell after k's scan was cut: on with k + 1
+                        i += 1
+                    self._hold(f, k, layers[i:])
+                    resume = True
+                    continue
+                except Exception as e:                       # noqa: BLE001 (a device's own exception)
+                    f = Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now())
+                    if self._last_scanned(k, i, len(layers)) or not self._holdable(f, k):
+                        raise
+                    if self._scanned(k):
+                        i += 1
+                    self._hold(f, k, layers[i:])
+                    resume = True
+                    continue
+                first = False
+                i += 1
+                self._save_state("running", layers[i:])
+        finally:
+            self._in_build = False
+        self.sm.go(S.DONE, "all layers scanned")
+
+    def _scanned(self, k: int) -> bool:
+        """Layer k's scan has finished (its row is complete): a fault now is in the dwell after it."""
+        return self.row is not None and self.row.get("layer") == k and bool(self.row.get("complete"))
+
+    def _last_scanned(self, k: int, i: int, n: int) -> bool:
+        """The build's last layer is scanned: a fault in the dwell after it ends the build, with no layer left to hold
+        for (HELD only goes on to PURGE). A held build otherwise goes on with k's next layer once k is scanned (issue
+        490 review: a fault in the dwell after a scan made the resume scan the whole layer again)."""
+        return self._scanned(k) and i + 1 >= n
+
+    def _block_offset(self) -> None:
+        th = self.cfg.thermal
         if th.block_offset_K:
             self.m.block.set_sv(th.setpoint_C + th.block_offset_K)
             self.m.block.run(True)
             self.log.event("heaters", "BLOCK_OFFSET", f"block at {th.setpoint_C + th.block_offset_K:.0f} C during the build")
-        layers = list(layers)
-        self.check_recipe(layers)                          # run() did this before the purge; again if called alone
-        for k in layers:
-            if self.stop_request == "graceful":
-                raise Fault(Code.OPERATOR_STOP, "graceful stop between layers", self.clock.now())
-            layer = self.prog.layer(k)
-            z = mo.piston_build_start_mm - (k + 1) * lm
-            if z < mo.piston_min_mm:
-                raise Fault(Code.STAGE_FAULT, f"layer {k}: piston at {z:.3f} mm is out of travel", self.clock.now())
-            row = self.row = dict(layer=k, z_mm=(k + 1) * lm, t_start=self.clock.now(), complete=0.0,
-                                  n_vectors=len(layer))
-            row["hold_s"] = self.preflight()
-            t_rc = self.clock.now()
-            if not first:
-                self.sm.go(S.RECOAT_RETURN)
-                self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
-            self.sm.go(S.PLATE_STEP, f"z = {z:.3f} mm")
-            self.move(self.m.piston, z, mo.piston_step_speed)
-            self.clock.sleep(mo.settle_s)
-            row["vibrator_s"] = self.spread()
-            row["t_recoat_end"] = self.clock.now()
-            row["recoat_s"] = row["t_recoat_end"] - t_rc
-            self._photo("powder", k)
-            layer, extras = self.release(k, layer)
-            row["n_vectors"] = len(layer)
-            if extras["respread"]:                         # a second spread, accepted for this layer
-                self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
-                self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
-                row["vibrator_s"] += self.spread("second spread (closed loop)")
-            if extras["dwell_s"] > 0:
-                self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
-                self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
-            row["dwell_s"] = extras["dwell_s"] + self.dwell("before the scan")
-            row["hold_s"] += self.preflight()               # the start gate again: a hold or a dwell can be long
-            bad = field_check_layer(self.cfg.scan_field, layer)   # as released: after any closed-loop change
-            if bad:
-                self.log.control_record(k, "field check", text="NOT loaded: " + bad[0])
-                raise Fault(Code.FIELD_LIMIT, bad[0], self.clock.now())
-            bad, warn = backref.check_layer(self.cfg.backref, backref.axis_xy(self.cfg.scan), layer)
-            for w in warn:
-                self.log.event("warning", "BR_RULE", w)
-            if bad:
-                self.log.control_record(k, "back-reflection rules", text="NOT loaded: " + bad[0])
-                raise Fault(Code.BR_RULE, bad[0], self.clock.now())
-            if self._low_between() and not self.outputs.get("ARGON"):   # #426: the sheet back before the scan
-                self.set_out("ARGON", True)
-                self.set_out("ARGON_LOW", False)
-                self.wait_until(lambda: False, self.cfg.layer_settle_s, poll=0.1)
-            self.sm.go(S.SCAN)
-            planned = self.m.scan.load_layer(layer, self.cfg.laser)
-            row["planned_scan_s"] = planned["t_list"]
-            row["energy_J"] = planned["energy_J"]
-            row["plate_C_scan_start"] = self.snap["plate_C"]
-            row["o2_ppm_scan_start"] = self.snap["o2_ppm"]
-            self.scanning = True
-            row["t_scan_start"] = self.clock.now()
-            self.m.scan.start()
-            self.log.event("list", "START", f"layer {k}", planned_s=planned["t_list"])
-            ok = self.wait_until(lambda: not self.m.scan.busy(), planned["t_list"] + 1.0)
-            self.scanning = False
-            if not ok:
-                self.m.scan.stop()
-                raise Fault(Code.RTC_ERROR, f"layer {k}: list still busy {planned['t_list'] + 1.0:.2f} s after start",
-                            self.clock.now())
-            row["t_scan_end"] = self.clock.now()
-            row["scan_s"] = row["t_scan_end"] - row["t_scan_start"]
-            self.log.event("list", "END", f"layer {k}", card_s=self.m.scan.list_time())
-            if self._low_between():                       # #426: low flow through the recoat
-                self.wait_until(lambda: False, self.cfg.scan_hold_s, poll=0.1)
-                self.set_out("ARGON_LOW", True)
-                self.set_out("ARGON", False)
-            row["plate_C_scan_end"] = self.snap["plate_C"]
-            self._photo("scanned", k)
-            self.sm.go(S.LOG)
-            row["complete"] = 1.0
-            row["dwell_s"] += self.dwell("after the scan")
-            row["t_end"] = self.clock.now()
-            self.log.layer(row)
-            self.row = None
-            first = False
-        self.sm.go(S.DONE, "all layers scanned")
+
+    def _layer(self, k: int, first: bool) -> None:
+        """One layer: preflight, recoat, the checks of the spread, the release, the scan, the dwell."""
+        mo = self.cfg.motion
+        lm = self.prog.layer_mm
+        if self.stop_request == "graceful":
+            raise Fault(Code.OPERATOR_STOP, "graceful stop between layers", self.clock.now())
+        if self.hold_request and not self.held:          # issue 490: a person's hold, at the layer boundary
+            why, self.hold_request = self.hold_request, None
+            raise Fault(Code.OPERATOR_HOLD, why, self.clock.now())
+        layer = self.prog.layer(k)
+        z = self.layer_z(k)
+        if z < mo.piston_min_mm:
+            raise Fault(Code.STAGE_FAULT, f"layer {k}: piston at {z:.3f} mm is out of travel", self.clock.now())
+        row = self.row = dict(layer=k, z_mm=(k + 1) * lm, t_start=self.clock.now(), complete=0.0,
+                              n_vectors=len(layer), redo=float(self._holds_on.get(k, 0) > 0))
+        row["hold_s"] = self.preflight()
+        t_rc = self.clock.now()
+        if not first:
+            self.sm.go(S.RECOAT_RETURN)
+            self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed, watch="return")
+            self._rehome_due(k)
+        self.sm.go(S.PLATE_STEP, f"z = {z:.3f} mm")
+        self.move(self.m.piston, z, mo.piston_step_speed, watch="step")
+        self.clock.sleep(mo.settle_s)
+        row["vibrator_s"] = self.spread()
+        row["t_recoat_end"] = self.clock.now()
+        row["recoat_s"] = row["t_recoat_end"] - t_rc
+        self._spread_check(k, self._photo("powder", k))
+        layer, extras = self.release(k, layer)
+        row["n_vectors"] = len(layer)
+        if extras["respread"]:                         # a second spread, accepted for this layer
+            self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
+            self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
+            row["vibrator_s"] += self.spread("second spread (closed loop)")
+        if extras["dwell_s"] > 0:
+            self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
+            self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
+        row["dwell_s"] = extras["dwell_s"] + self.dwell("before the scan")
+        row["hold_s"] += self.preflight()               # the start gate again: a hold or a dwell can be long
+        bad = field_check_layer(self.cfg.scan_field, layer)   # as released: after any closed-loop change
+        if bad:
+            self.log.control_record(k, "field check", text="NOT loaded: " + bad[0])
+            raise Fault(Code.FIELD_LIMIT, bad[0], self.clock.now())
+        bad, warn = backref.check_layer(self.cfg.backref, backref.axis_xy(self.cfg.scan), layer)
+        for w in warn:
+            self.log.event("warning", "BR_RULE", w)
+        if bad:
+            self.log.control_record(k, "back-reflection rules", text="NOT loaded: " + bad[0])
+            raise Fault(Code.BR_RULE, bad[0], self.clock.now())
+        if self._low_between() and not self.outputs.get("ARGON"):   # #426: the sheet back before the scan
+            self.set_out("ARGON", True)
+            self.set_out("ARGON_LOW", False)
+            self.wait_until(lambda: False, self.cfg.layer_settle_s, poll=0.1)
+        self.sm.go(S.SCAN)
+        planned = self.m.scan.load_layer(layer, self.cfg.laser)
+        row["planned_scan_s"] = planned["t_list"]
+        row["energy_J"] = planned["energy_J"]
+        row["plate_C_scan_start"] = self.snap["plate_C"]
+        row["o2_ppm_scan_start"] = self.snap["o2_ppm"]
+        self._rec_arm(k)
+        self.scanning = True
+        row["t_scan_start"] = self.clock.now()
+        self.m.scan.start()
+        self.log.event("list", "START", f"layer {k}", planned_s=planned["t_list"])
+        ok = self.wait_until(lambda: not self.m.scan.busy(), planned["t_list"] + 1.0)
+        self.scanning = False
+        if not ok:
+            self.m.scan.stop()
+            raise Fault(Code.RTC_ERROR, f"layer {k}: list still busy {planned['t_list'] + 1.0:.2f} s after start",
+                        self.clock.now())
+        row["t_scan_end"] = self.clock.now()
+        row["scan_s"] = row["t_scan_end"] - row["t_scan_start"]
+        self.log.event("list", "END", f"layer {k}", card_s=self.m.scan.list_time())
+        self._rec_stop(k)
+        if self._low_between():                       # #426: low flow through the recoat
+            self.wait_until(lambda: False, self.cfg.scan_hold_s, poll=0.1)
+            self.set_out("ARGON_LOW", True)
+            self.set_out("ARGON", False)
+        row["plate_C_scan_end"] = self.snap["plate_C"]
+        self._photo("scanned", k)
+        self.sm.go(S.LOG)
+        row["complete"] = 1.0
+        row["dwell_s"] += self.dwell("after the scan")
+        row["t_end"] = self.clock.now()
+        self.log.layer(row)
+        self.row = None
 
     def _low_between(self) -> bool:
         """#426: once-through, low flow whenever the laser is off (Config.argon_low_between_scans)."""
@@ -851,10 +1230,386 @@ class Supervisor:
 
     def _photo(self, tag, k):
         if self.m.camera is None:
-            return
+            return None
         self.set_out("LEDS", True)
-        self.m.camera.capture(tag, k)
-        self.set_out("LEDS", False)
+        try:
+            return self.m.camera.capture(tag, k)
+        finally:
+            self.set_out("LEDS", False)
+
+    # ------------------------------------------------------------------ issue 490: the spread check and the recorder
+    def _spread_check(self, k: int, shot) -> None:
+        """The frame of the fresh spread (spread.py): bumps hold or end the build at once (SPREAD_CHECK: the blade
+        would hit them again); bare patches get SpreadCheck.respreads more strokes (the plate not stepped), then
+        SPREAD_CHECK."""
+        sc, mo = self.cfg.spread, self.cfg.motion
+        area = self.cfg.scan_field.area
+        n = 0
+        while sc.enabled and area is not None and isinstance(shot, dict) and shot.get("image") is not None:
+            try:
+                res = spread_mod.check(shot["image"], sc, area)
+            except ValueError as e:                     # a frame that doesn't fit the bed: the camera isn't set up
+                self._warn("SPREAD_FRAME", f"layer {k}: {e}")
+                return
+            if self.row is not None:
+                self.row["spread_bump_mm2"] = res["bump_mm2"]
+                self.row["spread_bare_mm2"] = res["bare_mm2"]
+                self.row["respreads"] = float(n)
+            self.log.event("spread", "OK" if res["ok"] else "+".join(res["fails"]).upper(),
+                           f"layer {k}: bumps {res['bump_mm2']:.2f} mm2, bare {res['bare_mm2']:.2f} mm2",
+                           path=shot.get("path"), respread=n)
+            if res["ok"]:
+                return
+            now = self.clock.now()
+            if "bumps" in res["fails"]:
+                raise Fault(Code.SPREAD_CHECK, f"layer {k}: {res['bump_mm2']:.2f} mm2 of bumps on the fresh layer (over "
+                                               f"{sc.bump_max_mm2:g} mm2): a curled edge, a part standing proud or "
+                                               "spatter. Look at the frame before the blade runs again", now,
+                            dict(res, path=shot.get("path")))
+            if n >= sc.respreads:
+                raise Fault(Code.SPREAD_CHECK, f"layer {k}: {res['bare_mm2']:.2f} mm2 bare (over {sc.bare_max_mm2:g} "
+                                               f"mm2) after {n} re-spread(s): the hopper running low, a short dose or "
+                                               "a nicked blade", now, dict(res, path=shot.get("path")))
+            n += 1
+            self.sm.go(S.RECOAT_RETURN, f"re-spread {n}: {res['bare_mm2']:.2f} mm2 bare")
+            self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed, watch="return")
+            if self.row is not None:
+                self.row["vibrator_s"] = self.row.get("vibrator_s", 0.0) + self.spread(f"re-spread {n}: bare patches")
+            else:
+                self.spread(f"re-spread {n}: bare patches")
+            shot = self._photo("powder", k)
+
+    def _rec_arm(self, k: int) -> None:
+        rec = self.m.recorder
+        if rec is None or not self._rec_ok:
+            return
+        try:
+            rec.arm(k, self.clock.now())
+            self._rec_armed = True
+        except Exception as e:                                    # noqa: BLE001 (a monitor, not a safeguard)
+            self._warn("RECORDER", f"layer {k}: the PicoScope didn't arm ({e!r})")
+            return
+        if self.cfg.recorder.pre_s > 0:
+            self.wait_until(lambda: False, self.cfg.recorder.pre_s, poll=self.cfg.recorder.pre_s)
+
+    def _rec_stop(self, k: int) -> None:
+        rec = self.m.recorder
+        if rec is None or not self._rec_armed:
+            return
+        if self.cfg.recorder.post_s > 0:
+            self.wait_until(lambda: False, self.cfg.recorder.post_s, poll=self.cfg.recorder.post_s)
+        self._rec_armed = False
+        try:
+            r = rec.stop(k, self.clock.now())
+        except Exception as e:                                    # noqa: BLE001
+            self._warn("RECORDER", f"layer {k}: the PicoScope didn't stop cleanly ({e!r})")
+            return
+        if r and self.row is not None:
+            self.row["scope_samples"] = float(r.get("samples", 0))
+
+    def _rec_abort(self, k: int) -> None:
+        """A hold or a safe stop: stop the PicoScope's stream now, without _rec_stop's post_s wait (issue 490 review:
+        that wait polls, the poll raised the same fault again, and the stream was left running through the hold)."""
+        rec = self.m.recorder
+        if rec is None or not self._rec_armed:
+            return
+        self._rec_armed = False
+        try:
+            rec.stop(k, self.clock.now())
+        except Exception as e:                                    # noqa: BLE001
+            self._warn("RECORDER", f"layer {k}: the PicoScope didn't stop cleanly ({e!r})")
+
+    # ------------------------------------------------------------------ issue 490: hold and resume
+    def request_hold(self, why: str = "a person asked for a hold") -> None:
+        """Hold the build between layers (OPERATOR_HOLD, raised as the next layer starts, so a scan under way
+        finishes), as a fault in Hold.codes would. Ignored (with a warning) when Config.hold is off: use
+        request_stop."""
+        if not self.cfg.hold.enabled:
+            self.log.event("warning", "HOLD_OFF", "a hold was asked for, but Config.hold.enabled is False")
+            return
+        self.hold_request = why
+
+    def request_resume(self) -> None:
+        self.resume_request = True
+
+    def _take_request(self) -> Optional[str]:
+        """A person's answer in a hold: request_resume()/request_stop(), or the request file written by `python -m
+        ftctl resume` ('resume' or 'stop')."""
+        if self.resume_request:
+            self.resume_request = False
+            return "resume"
+        if self.stop_request:
+            return "stop"
+        try:
+            text = self.request_path.read_text().strip().lower()
+        except OSError:
+            return None
+        try:
+            self.request_path.unlink()
+        except OSError:
+            pass
+        return text if text in ("resume", "stop") else None
+
+    def _holdable(self, f: Fault, k: int) -> bool:
+        h = self.cfg.hold
+        if not h.enabled or f.code.value not in h.codes:
+            return False
+        if self._holds_on.get(k, 0) >= h.max_per_layer:
+            self.log.event("warning", "HOLD_LIMIT", f"layer {k} has been held {self._holds_on[k]} time(s): "
+                                                    f"{f.code.value} ends the build")
+            f.data["hold_limit"] = k            # the state file marks it: `resume` takes it up only once inspected
+            return False
+        return True
+
+    def _hold(self, f: Fault, k: int, remaining) -> None:
+        """Hold: the beam off and the list stopped, the stages and the vibrator stopped, the PicoScope stopped, the argon
+        at the idle flow (the loop at rest), the heaters on while O2 < Hold.heat_max_ppm; then wait for a person.
+
+        Returns once a resume has been asked for (`python -m ftctl resume`, or request_resume()) and finished by hand at
+        the machine: the key turned off, so SAFETY_OK and LASER_PS_ACTIVE both read low, then the chain closed again
+        with SAFETY RESET (_gate_step). Only then does anything move, heat up or emit again; arm() then asks for LASER
+        START. Raises (ending the build) on a stop, a fault in the hold, Hold.timeout_s, the UPS's shutdown_after_s on
+        battery, or an EMOFF the laser didn't take. remaining starts at the layer to do next: k itself, or the one
+        after it when k's scan had finished and only the dwell after it was cut short (build())."""
+        h, g, ups = self.cfg.hold, self.cfg.gas, self.cfg.ups
+        t0 = self.clock.now()
+        f.t = f.t or t0
+        nxt = int(remaining[0]) if len(remaining) else None
+        self._holds_on[k] = self._holds_on.get(k, 0) + 1
+        self.fault = None
+        self._chain_watch = False
+        self.log.event("fault", f.code.value, f.message, held=True, layer=k, **f.data)
+        self.scanning = False
+        self.resume_request = False
+        self._clear_request_file()                 # a request written before this hold is stale (issue 490 review)
+        emoff = {}
+
+        def emission_off():
+            try:
+                self.m.laser.emission(False)
+            except Exception as e:                               # noqa: BLE001
+                emoff["error"] = e
+                raise
+
+        steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", emission_off),
+                 ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
+                 ("vibrator off", lambda: self.set_out("VIBRATOR", False)), ("recorder.stop", lambda: self._rec_abort(k))]
+        if g.loop:
+            steps.append(("the loop at rest", self._loop_rest))
+        else:
+            steps += [("argon low on", lambda: self.set_out("ARGON_LOW", True)),
+                      ("argon off", lambda: self.set_out("ARGON", False))]
+        for name, fn in steps:
+            try:
+                fn()
+            except Exception as e:                               # noqa: BLE001
+                self.log.event("error", "HOLD_STEP", f"{name}: {e}")
+        self.armed = False
+        if self.row is not None:
+            self.row.update(t_end=self.clock.now(), held=1.0)
+            self.log.layer(self.row)
+            self.row = None
+        if "error" in emoff:
+            # never hold for hours with emission perhaps still on: end the build (safe_stop sends EMOFF again)
+            raise Fault(Code.LASER_FAULT, f"the EMOFF of a hold on layer {k} didn't reach the laser "
+                                          f"({emoff['error']!r}), so the build ends instead ({f.code.value}: "
+                                          f"{f.message})", self.clock.now())
+        self.held = True
+        if self.sm.state != S.HELD:
+            self.sm.go(S.HELD, f"{f.code.value} on layer {k}")
+        rec = dict(layer=k, code=f.code.value, message=f.message, t_start=round(t0, 3), next_layer=nxt)
+        self.holds.append(rec)
+        self._save_state("held", remaining, fault=f)
+        then = ("the layer is redone from its spread" if nxt == k else
+                f"layer {k} was scanned, so the build goes on with layer {nxt}")
+        self.log.event("prompt", "HOLD", f"build held on layer {k}: {f.message}. Clear the cause, look at the last "
+                       "frame, then resume (python -m ftctl resume; then, at the machine, the key off and on and SAFETY "
+                       f"RESET) or stop; {then}. The hold ends the build after {h.timeout_s / 3600:.1f} h")
+        self.operator("hold")
+        lost_since = None
+        gate = None
+        try:
+            while True:
+                now = self.clock.now()
+                try:
+                    self.poll()
+                    if lost_since is not None:
+                        lost_since = None
+                        self._reassert_outputs()
+                        self.log.event("info", "IO_LINK_BACK", "the Pi answers again: outputs written again")
+                    self._hold_heaters()
+                except Fault as e2:
+                    if e2.code != Code.IO_LINK_LOST:
+                        raise
+                    lost_since = lost_since if lost_since is not None else now
+                    if now - lost_since > h.link_wait_s:
+                        raise
+                self._run_due()
+                if lost_since is not None:
+                    # the Pi isn't answering: a stop is taken, a resume waits for the link (issue 490 review: one
+                    # taken with the link down failed in its first output write and ended the build)
+                    if self.stop_request:
+                        raise Fault(Code.OPERATOR_STOP, f"stopped in the hold on layer {k}", now)
+                    if gate is not None:
+                        self.log.event("warning", "RESUME_GATE", "the Pi stopped answering during the resume: once "
+                                                                 "it is back, ask for the resume again")
+                        gate = None
+                else:
+                    req = self._take_request()
+                    if req == "stop":
+                        raise Fault(Code.OPERATOR_STOP, f"stopped in the hold on layer {k}", now)
+                    if req == "resume" and gate is None:
+                        gate = self._gate_start(k)
+                    if gate is not None:
+                        if self._gate_step(gate):
+                            break
+                        if now - gate["t"] > h.gate_timeout_s:
+                            self.log.event("warning", "RESUME_GATE", f"the resume wasn't finished at the machine in "
+                                                                     f"{h.gate_timeout_s:.0f} s (the key off and on, "
+                                                                     "then SAFETY RESET): still held; ask again")
+                            gate = None
+                if (ups.fitted and self._battery_since is not None
+                        and now - self._battery_since >= ups.shutdown_after_s):
+                    raise Fault(Code.POWER_LOST, f"on battery for {now - self._battery_since:.0f} s: the build ends "
+                                                 "so the computer can shut down cleanly; resume from the state file",
+                                now)
+                if ups.fitted and self._battery_since is not None and self.snap.get("LOW_BATTERY"):
+                    raise Fault(Code.POWER_LOST, f"the UPS's battery is low after {now - self._battery_since:.0f} s "
+                                                 "on it: the build ends so the computer can shut down cleanly; resume "
+                                                 "from the state file", now)
+                if now - t0 >= h.timeout_s:
+                    raise Fault(Code.HOLD_TIMEOUT, f"held {now - t0:.0f} s on layer {k} ({f.code.value}): past "
+                                                   f"{h.timeout_s / 3600:.1f} h the part's properties may change "
+                                                   "(Moser et al. 2024)", now)
+                self.clock.sleep(h.poll_s)
+        finally:
+            rec["t_end"] = round(self.clock.now(), 3)
+            rec["s"] = round(rec["t_end"] - t0, 3)
+        self.held = False
+        self._chain_watch = True
+        self._clear_request_file()
+        self._save_state("resuming", remaining, fault=f)
+        self.log.event("hold", "RESUME", f"layer {k}: resumed after {rec['s']:.0f} s, the chain closed by hand")
+
+    def _clear_request_file(self) -> None:
+        try:
+            self.request_path.unlink()
+        except OSError:
+            pass
+
+    def _gate_start(self, k: int) -> dict:
+        """A resume asked for: the person at the machine turns the key off and on (unless the chain is open already, as
+        after the lid or the E-stop), then presses SAFETY RESET (_gate_step)."""
+        return dict(t=self.clock.now(), k=k, off=False, asked=False)
+
+    def _gate_step(self, gate: dict) -> bool:
+        """The resume's gate, on the last poll (issue 490 review): True once SAFETY_OK and LASER_PS_ACTIVE have both read
+        low (the key off, or the chain already open) and SAFETY_OK has then read high again (SAFETY RESET with the
+        lid, the beam tube, the E-stop and the key all closed). With the chilled-water loop, K6 is in the chain, so the
+        loop's pump runs first (its START, after a power cut). A remote resume alone moves nothing."""
+        s = self.snap
+        if not gate["off"]:
+            if s.get("SAFETY_OK") or s.get("LASER_PS_ACTIVE"):
+                if not gate["asked"]:
+                    gate["asked"] = True
+                    self.log.event("prompt", "RESUME_KEY_OFF", f"resume of layer {gate['k']}: at the machine, turn the "
+                                                               "key off (the chain and the laser's supply drop) and on "
+                                                               "again")
+                    self.operator("resume_key_off")
+                return False
+            gate["off"] = True
+        co = self.cfg.cooling
+        if co.water_loop and self.cfg.contacts.monitored and s.get("DI_OK", True):
+            if not s.get("PUMP_ON"):
+                if not gate.get("pump"):
+                    gate["pump"] = True
+                    self.log.event("prompt", "pump_start", "Start the chilled-water loop: press the pump's START (look "
+                                                           "in the drip tray first if it dropped)")
+                    self.operator("pump_start")
+                return False
+            if not s.get("WATER_OK") and self.clock.now() - gate.setdefault("t_pump", self.clock.now()) < 30.0:
+                return False                         # the flow switches, as in arm()
+        if not gate.get("reset"):
+            gate["reset"] = True
+            names = contacts_mod.open_contacts(s, self.cfg)
+            self.log.event("prompt", "RESUME_RESET", ("Open: " + "; ".join(names) + ". " if names else "")
+                           + "Close the lid and the beam tube, turn the key on, press SAFETY RESET")
+            self.operator("safety_reset")
+            return False
+        return bool(s.get("SAFETY_OK"))
+
+    def _await_gate(self, k: int) -> None:
+        """A build taken up from its state file (run(resume_layer=k)): the same gate, before anything moves or heats."""
+        h = self.cfg.hold
+        gate = self._gate_start(k)
+        self._gating = True
+        try:
+            while True:
+                self.poll()
+                if self._gate_step(gate):
+                    break
+                if self.clock.now() - gate["t"] > h.gate_timeout_s:
+                    raise Fault(Code.INTERLOCK_OPEN, f"the take-up of layer {k} wasn't finished at the machine in "
+                                                     f"{h.gate_timeout_s:.0f} s (the key off and on, then SAFETY "
+                                                     "RESET)", self.clock.now())
+                self.clock.sleep(h.poll_s)
+        finally:
+            self._gating = False
+        self._chain_watch = True
+        self.log.event("hold", "RESUME", f"layer {k}: the chain closed by hand at the machine")
+
+    def _hold_heaters(self) -> None:
+        """In a hold: the heaters on only while the box's O2 (the percent sensor) is under Hold.heat_max_ppm."""
+        o2 = self.snap.get("o2_pct", float("nan"))
+        ppm = o2 * 1e4 if o2 is not None and math.isfinite(o2) else float("inf")
+        lim = self.cfg.hold.heat_max_ppm
+        if self.heating and ppm > lim:
+            self.heaters(False)
+            self.log.event("hold", "HEAT_OFF", f"O2 {ppm:.0f} ppm in the hold: heaters off")
+        elif not self.heating and ppm < 0.8 * lim:
+            self.heaters(True)
+            self._block_offset()
+            self.log.event("hold", "HEAT_ON", f"O2 {ppm:.0f} ppm in the hold: heaters on")
+
+    def _reassert_outputs(self) -> None:
+        """The Pi is back after a link loss in a hold: write each output as last set. The vibrator only ever goes off
+        here: its stroke ended with the hold, whatever the record says (issue 490 review)."""
+        self.outputs["VIBRATOR"] = False
+        for name, on in list(self.outputs.items()):
+            try:
+                self.m.io.set(name, on)
+            except Exception as e:                               # noqa: BLE001
+                self.log.event("error", "REASSERT", f"{name}: {e}")
+
+    def _resume(self, k: int) -> None:
+        """After a hold whose resume was finished by hand (_hold): purge back under o2_start_ppm, heat, home both stages
+        hot, the piston to layer k's height, LASER START by hand (arm: the key's turn dropped the laser's supply),
+        READY; then the layer from its spread. The chain is watched until the laser is armed (_chain_watch). The
+        purge's flow replaces the hold's idle flow in startup(), after the state has left HELD."""
+        saved = dict(self.times)
+        t0 = self.clock.now()
+        self.log.event("hold", "RESUMING", f"layer {k}: purge, heat, home hot, LASER START by hand, then the layer")
+        self.startup(resume_layer=k)
+        self._block_offset()
+        self.times = saved
+        self.holds[-1]["resume_s"] = round(self.clock.now() - t0, 3)
+
+    def _save_state(self, status: str, remaining, fault: Optional[Fault] = None) -> None:
+        """<name>-state.json: where the build is, so `python -m ftctl resume` can go on from it (issue 490)."""
+        if not self.cfg.hold.state_file:
+            return
+        rem = [int(x) for x in remaining]
+        d = dict(status=status, program=self.prog.source, layer_mm=self.prog.layer_mm, layers=rem,
+                 next_layer=rem[0] if rem else None, layers_done=sum(1 for r in self.log.layers if r.get("complete")),
+                 holds=self.holds, t=round(self.clock.now(), 3),
+                 utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                 log_dir=str(self.log.dir), name=self.log.name,
+                 fault=None if fault is None else dict(code=fault.code.value, message=fault.message,
+                                                       **_take_up_rule(fault)))
+        try:
+            write_durably(self.state_path, json.dumps(d, indent=1, default=str))
+        except OSError as e:
+            self._warn("STATE_FILE", f"the state file wasn't written: {e}")
 
     # ------------------------------------------------------------------ end of a build
     def finish(self) -> None:
@@ -917,12 +1672,26 @@ class Supervisor:
         if fault.code == Code.ROOM_O2_LOW:
             steps += [("argon off", lambda: self.set_out("ARGON", False)),
                       ("argon low off", lambda: self.set_out("ARGON_LOW", False))]
+        if self._rec_armed:            # at once: _rec_stop's post_s wait polls, and the poll would raise again
+            steps.insert(5, ("recorder.stop", lambda: self._rec_abort(-1 if self.row is None else self.row["layer"])))
         for name, fn in steps:
             try:
                 fn()
             except Exception as e:                               # noqa: BLE001
                 self.log.event("error", "SAFE_STOP_STEP", f"{name}: {e}")
         self.armed = False
+        self.held = False
+        self._chain_watch = False
+        if self._plan is not None and self.sm.state not in (S.DONE, S.COOLDOWN, S.VENT, S.SAFE_TO_OPEN):
+            # issue 490: mid-build, so the state file says which layer to redo (python -m ftctl resume). A layer
+            # whose scan finished counts as done: only the dwell after it was cut (issue 490 review)
+            k = self.row["layer"] if self.row is not None else None
+            done = {int(r["layer"]) for r in self.log.layers if r.get("complete")}
+            if k is not None and self.row.get("complete"):
+                done.add(int(k))
+                k = None
+            rem = [x for x in self._plan if x not in done] if k is None else self._plan[self._plan.index(k):]
+            self._save_state("ended", rem, fault=fault)
         if self.row is not None:
             self.row["t_end"] = self.clock.now()
             self.log.layer(self.row)
@@ -974,14 +1743,39 @@ class Supervisor:
         self._recipe_checked = key
 
     # ------------------------------------------------------------------ the whole run
-    def run(self, layers: Optional[Iterable[int]] = None, startup: bool = True, finish: bool = True) -> dict:
+    def run(self, layers: Optional[Iterable[int]] = None, startup: bool = True, finish: bool = True,
+            resume_layer: Optional[int] = None) -> dict:
+        """resume_layer (issue 490): a build taken up again from its state file, layers being what was left; the piston
+        goes to that layer's height after homing instead of the build start. With the state file on, the run holds an
+        OS lock on <name>.lock (runlock.py), so `ftctl resume` can tell this run from a state file a crash or a power
+        cut left behind; a second run of the same build is refused before anything moves."""
+        if self.cfg.hold.state_file:
+            self._lock = RunLock(self.lock_path)
+            if not self._lock.acquire():
+                self._lock = None
+                raise RuntimeError(f"another supervisor holds {self.lock_path}: build '{self.log.name}' is running")
+        try:
+            return self._run(layers, startup, finish, resume_layer)
+        finally:
+            if self._lock is not None:
+                self._lock.release()
+                self._lock = None
+
+    def _run(self, layers, startup, finish, resume_layer) -> dict:
         layers = list(range(self.prog.n_layers) if layers is None else layers)
         t0 = self.clock.now()
+        self._save_state("starting", layers)
+        if resume_layer is not None:
+            self.log.event("hold", "RESUME_FROM_STATE", f"layers {layers[0]}-{layers[-1]} from the state file; layer "
+                                                         f"{resume_layer} is redone from its spread")
+            self._holds_on[resume_layer] = self._holds_on.get(resume_layer, 0) + 1
         try:
             self.connect()
             self.check_recipe(layers)                      # before the purge, the heaters and arming
+            if startup and resume_layer is not None:
+                self._await_gate(resume_layer)             # a take-up: the key off and on and SAFETY RESET first
             if startup:
-                self.startup()
+                self.startup(resume_layer=resume_layer)
             t_b = self.clock.now()
             self.build(layers)
             self.times["build_s"] = self.clock.now() - t_b
@@ -1003,10 +1797,21 @@ class Supervisor:
         except BaseException as e:                               # SystemExit, GeneratorExit: safe first, then go on
             self.safe_stop(Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now()))
             self.times["total_s"] = self.clock.now() - t0
+            self._rec_close()
             self.log.close(self.summary(layers))
             raise
         self.times["total_s"] = self.clock.now() - t0
+        self._rec_close()
+        if self.fault is None:
+            self._save_state("done", [])
         return self.log.close(self.summary(layers))
+
+    def _rec_close(self) -> None:
+        if self.m.recorder is not None:
+            try:
+                self.m.recorder.close()
+            except Exception as e:                                # noqa: BLE001
+                self.log.event("warning", "RECORDER", f"close: {e!r}")
 
     def summary(self, layers) -> dict:
         rows = [r for r in self.log.layers if r.get("complete")]
@@ -1032,6 +1837,11 @@ class Supervisor:
             energy_J=stat("energy_J"),
             warnings=sorted(self.warned),
             states=[s.value for s in dict.fromkeys(self.sm.visited())],
+            holds=self.holds,              # issue 490: keep held builds out of fatigue tests unless the mark is
+            #                                machined away (reliability/maintenance-plan.md)
+            strokes=self.strokes.summary(),
+            recoater_drift_um=dict(n=len(self.drift), max_abs=round(max(abs(d) for d in self.drift), 2),
+                                   readings=[round(d, 2) for d in self.drift]) if self.drift else None,
         )
         if w is not None:
             out["sim"] = dict(argon_used_L=round(w.argon_used_L, 1), laser_on_s=round(w.laser_on_s, 2),

@@ -135,7 +135,7 @@ valves aren't disturbed.
 | Temperature control | Belimo B209 characterized valve (Cv 0.8) + CQB24-SR-R actuator (24 V, 0–10 V); AutomationDirect SOLO SL4848-LR PID with Pt100 (estimate) | $73 + $206 + $143 + $45 |
 | Building side | Watts LF777SI strainer; Burkert 6213 NC solenoid, 24 V DC; globe valve (estimate); Dwyer VFB rotameter; check valve (estimate); ten 3/4 in. ball valves | $49 + $204 + $30 + $95 + $20 + $88 |
 | Loop side | Peabody 5 gal closed tank; Madison M5600 low-level switch; iSpring 10 in. housing with 5 µm cartridge; two Gems FS-150 flow switches (1.0 gpm); three needle valves (estimate); two Dwyer VFB rotameters | $143 + $95 + $40 + $274 + $60 + $190 |
-| Leak and safety | UltraTech 1034 drip tray, 24 × 36 in.; Dwyer WD3-LP-D2 leak detector; Omron G7SA force-guided relay (K5, estimate); SHT45 room sensor (estimate) | $100 + $57 + $65 + $13 |
+| Leak and safety | UltraTech 1034 drip tray, 24 × 36 in.; Dwyer WD3-LP-D2 leak detector; Omron G7SA force-guided relay (K6, estimate); SHT45 room sensor (estimate) | $100 + $57 + $65 + $13 |
 | Lines | 3/4 in. PEX and fittings (estimate); 60 ft of 13 mm Armaflex; 30 ft of 1/2 in. EPDM hose; fittings allowance | $150 + $90 + $66 + $250 |
 | Water | OptiShield II inhibitor (estimate); distilled water; skid board | $120 + $10 + $60 |
 
@@ -185,21 +185,28 @@ under 70 %.
 ### 2.5 Interlocks: what stops the laser
 
 The fast track's safety chain is the Omron G9SE-201 ([`../control/README.md`](../control/README.md) §1). The
-cooling string goes in series with the chain's other contacts through one force-guided relay, K5:
+cooling string goes in series with the chain's other contacts through one force-guided relay, K6 ([`../control/io-list.csv`](../control/io-list.csv) W-01; K5 is
+the door sign's relay, io-list S-16):
 
-1. **In series, holding K5's coil (24 V):** flow switch 1 (laser branch; set at 1.0 gpm, 3.8 L/min, rising: check at
+1. **In series, holding K6's coil (24 V):** flow switch 1 (laser branch; set at 1.0 gpm, 3.8 L/min, rising: check at
    commissioning that it opens above IPG's 3.5 L/min on falling flow, or use the 1.5 gpm model), flow switch 2 (scan head), the tank's low-level switch, the SOLO's alarm 1 (low, 20.5 °C) and
    alarm 2 (high, 25.5 °C), both set fail-safe, and the leak detector's first contact.
-2. **K5's two NO contacts** are in the G9SE's two input channels. Any break in the string opens both of the laser's
-   interlock loops in hardware.
-3. **K5's NC contact** goes to the Pi's WATER_OK input (pin 2) and raises COOLING_FAULT. The control README already
-   has that fault, but with no hardware action ("–"); with K5 it gets one.
-4. **The leak detector's second contact** drops the building-side solenoid and the pump's contactor. The solenoid
-   also closes whenever the loop isn't running, so a burst hose can't drain the building loop into the room.
+2. **K6's first two NO contacts** are in the G9SE's two input channels. Any break in the string opens both of the
+   laser's interlock loops in hardware.
+3. **K6's third NO contact is the Pi's WATER_OK, and its NC is K6_RELEASED,** both on the input module (io-list P-10;
+   WATER_OK alone on GPIO 2 when the module isn't fitted). WATER_OK low raises COOLING_FAULT. The contacts are
+   force-guided, so the two read the same only with a welded contact, a broken wire or no relay in the socket, which is
+   COOLING_FAULT too and refuses arming ([`../control/README.md`](../control/README.md) §14.7).
+4. **K7, the pump's contactor** (io-list W-02), is sealed in by a START button and dropped by STOP, by the leak
+   detector's second contact or by a power cut, so after a leak or a cut the pump stays off until a person presses
+   START. Its auxiliary contact is PUMP_ON. The leak detector's second contact also drops the building-side solenoid,
+   which closes whenever the loop isn't running too, so a burst hose can't drain the building loop into the room.
 5. **Soft checks in `ftctl`:** the SHT45's dew point (above), and the SOLO's supply temperature over Modbus, logged
    with the build.
 
-For an air-cooled laser, flow switch 1 is left out and its position jumpered at the terminal block.
+For an air-cooled laser, flow switch 1 is left out and its position jumpered at the terminal block. K7 and its START
+and STOP buttons aren't among `parts-loop.csv`'s lines: they are rows R490-13 and R490-14 of
+[`../control/bom-rows-490.csv`](../control/bom-rows-490.csv), about $90 (estimate), `later` with the loop.
 
 ### 2.6 Water quality
 
@@ -319,7 +326,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_co
 - Issue 493: FT-1, FT-1T3 and FT-1V sized for L1, as `parts.csv` lists them (they had been sized for the air-cooled
   YLR-300-AC, now the 120 V option), and `parts.csv` counts the loop L10w in place of the chiller L10.
 - The loop: parts with links and prices, sizing (heat exchanger, valve, lines, pump, relief, ride-through,
-  insulation, dew point), interlock wiring into the G9SE through K5, water quality, commissioning.
+  insulation, dew point), interlock wiring into the G9SE through K6, water quality, commissioning.
 - CAD of the skid and its route from the atomizer's chilled-water valves; a STEP file and two renders.
 - The comparison with seven chillers, and a recommendation for each configuration.
 - The questions for Facilities, in `day0/`.
@@ -334,7 +341,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_co
 - **Not read:** SPI's and Maxphotonics' water specs (SPI's pages refused the runner), the beam dump's flow and
   pressure (not published), the YLR-400-SM-EOS's own water sheet, and the hurrySCAN 25's heat load (not published;
   bounded from its supply).
-- **Estimates and snippets, not read prices:** the relief valve, RTD, globe, check and needle valves, K5, PEX,
+- **Estimates and snippets, not read prices:** the relief valve, RTD, globe, check and needle valves, K6, PEX,
   fittings and OptiShield II; and the strainer, tray, filter, flow switches, rotameters, gauges and leak detector
   (search snippets). The CW-6000DN's price is from eBay snippets. The Facilities tie-in and a new circuit
   ($500–2,000 each) are allowances.

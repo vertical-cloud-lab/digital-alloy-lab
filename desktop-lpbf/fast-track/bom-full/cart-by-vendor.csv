@@ -31,7 +31,7 @@ vendor,part_number,description,url,packs_FT-1,pack_qty,unit,pack_usd,ext_FT-1,qt
 ,09670250344,"HARTING 09670250344 D-sub metal hood, 25 positions, with jackscrews",,3,1.0,each,12.0,36.0,3,0.0,,3,36.0,B0051,estimate: not read (Digi-Key and Mouser showed bot checks on 2026-12-16),
 ,HS201DR,"Crydom HS201DR DIN-rail heat sink for one panel-mount SSR, 2.0 C/W",,2,1.0,each,30.0,60.0,2,0.0,,2,60.0,B0388,estimate: parts.csv H5 (the heat sink estimated at $20-40); not read (digikey.com showed a bot check on 2026-12-16),
 (any),,"Distilled water, 5 gal (cooling loop W35)",,1,1.0,each,10.0,10.0,1,0.0,,1,10.0,B0301,"cooling/parts-loop.csv W35 (estimate, )",
-(Digi-Key),Omron G7SA-3A1B + socket,"Force-guided relay, 24 VDC, 2 NO + 1 NC (K5: the cooling string into both G9SE channels) (cooling loop W28)",,1,1.0,each,65.0,65.0,1,0.0,,1,65.0,B0327,"cooling/parts-loop.csv W28 (estimate, )",
+(Digi-Key),Omron G7SA-3A1B + socket,"Force-guided relay, 24 VDC, 3 NO + 1 NC (K6: the cooling string into both G9SE channels) (cooling loop W28)",,1,1.0,each,65.0,65.0,1,0.0,,1,65.0,B0327,"cooling/parts-loop.csv W28 (estimate, )",
 (made),,"Skid base on the tray: HDPE or plywood board with the pump, tank and heat exchanger mounts (cooling loop W36)",,1,1.0,each,60.0,60.0,1,0.0,,1,60.0,B0319,"cooling/parts-loop.csv W36 (estimate, )",
 (not chosen),,"Globe valve, 1/2 in., brass (caps the building flow at 8 L/min) (cooling loop W14)",,1,1.0,each,30.0,30.0,1,0.0,,1,30.0,B0341,"cooling/parts-loop.csv W14 (estimate, )",
 (not chosen),,"Needle valves, 3/8 in. brass (laser, head and dump branch trim) (cooling loop W23)",,3,1.0,each,20.0,60.0,3,0.0,,3,60.0,B0342,"cooling/parts-loop.csv W23 (estimate, )",
