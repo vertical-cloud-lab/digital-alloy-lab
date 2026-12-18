@@ -135,7 +135,7 @@ then the higher value).
   changed nine scores (each is in the commit history). The top companies' own sites were also read that day, which
   corrected Agile's tank alloy and updated Ursa Major, Optisys and Weather Stream. All 60 rows are `verified`: every
   fact was read on a source page (through the lab's browser route, an Internet Archive copy or USPTO's patent search
-  where a page refuses the runner), and open questions and the lab's own proposals are marked in the notes. All 283
+  where a page refuses the runner), and open questions and the lab's own proposals are marked in the notes. All 284
   source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
