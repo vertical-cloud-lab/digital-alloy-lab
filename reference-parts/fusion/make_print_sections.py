@@ -180,8 +180,9 @@ SECTIONS = {
          "ends; print it face down, in 316L like the original"),
     ],
     "kaeri-ded-al-bronze-divertor-cooling-mockups": [
-        ("heated-side-11mm", "box", dict(x0=-50, x1=50, y0=-20, y1=20, z0=14.2, z1=25.5), 1.0,
-         "the heated side of the block at full size: the 98 x 35 mm face over both 6 mm bores, opened at the cut ends"),
+        ("heated-side-11mm", "box", dict(x0=-50, x1=50, y0=-18.5, y1=18.5, z0=7.0, z1=18.5), 1.0,
+         "the top 11 mm of the 100 x 36 mm block at full size, face up: the heated face over both 6 mm bores, which the "
+         "cut opens along their lower edge and at both ends"),
     ],
     "eu-demo-lpbf-tungsten-lattice-limiter-targets": [
         ("whole-part", "whole", {}, 1.0,

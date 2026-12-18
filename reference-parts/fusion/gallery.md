@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 20, D 17.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 20, D 16.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -45,6 +45,14 @@ Sources: [S1](https://doi.org/10.1016/j.jnucmat.2025.156233) High heat flux test
 **Grade B** · LPBF [S3] · CuCrZr · 260 × 32 × 33 mm · FT-1: 0.34x on T3 · status: tested (two unarmored HHF heat-sink mock-ups, 2025; not inst · [`jt60sa-lpbf-cucrzr-flat-tile-heat-sink/`](jt60sa-lpbf-cucrzr-flat-tile-heat-sink/RECONSTRUCTION.md)
 
 Sources: [S1](https://conferences.iaea.org/event/392/contributions/35734/) Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITE · [S2](https://conferences.iaea.org/event/381/contributions/32162/attachments/18250/30759/2024_10_IAEA%20LONG%20pulse_WPDIV_final_share.pdf) Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (sl · [S3](https://doi.org/10.1016/j.nme.2025.102030) Promising cooling concepts for enhanced JT-60SA tungsten actively cooled divertor (Nucl. M
+
+### KAERI DED aluminum-bronze divertor cooling mock-up (enhanced: integral printed tubes), KoHLT-EB tested
+
+[<img src="kaeri-ded-al-bronze-divertor-cooling-mockups/render.png" width="640" alt="render of kaeri-ded-al-bronze-divertor-cooling-mockups">](kaeri-ded-al-bronze-divertor-cooling-mockups/RECONSTRUCTION.md)
+
+**Grade B** · DED (direct energy deposition) [S1] · aluminum bronze · 500 × 36 × 18 mm · FT-1: 0.23x on T3 · status: tested (thermo-hydraulic HHF mock-ups, 2018) · [`kaeri-ded-al-bronze-divertor-cooling-mockups/`](kaeri-ded-al-bronze-divertor-cooling-mockups/RECONSTRUCTION.md)
+
+Sources: [S1](https://kns.org/files/pre_paper/39/18S-367%EA%B9%80%EC%84%9D%EA%B6%8C.pdf) Manufacturing and High Heat Load Testing of 3D Printed Divertor Mockups for Nuclear Fusion · [S2](https://kns.org/files/pre_paper/40/18A-383%EA%B9%80%EC%84%9D%EA%B6%8C.pdf) Fabrication and Qualification Testing of Plasma Facing Components for the Nuclear Fusion R
 
 ### KIT mock-up II: EBM tungsten flat tiles on a copper hypervapotron heat sink (GLADIS-tested)
 
@@ -157,14 +165,6 @@ Sources: [S1](https://plan.events.mpg.de/event/187/contributions/2963/) Performa
 **Grade D** · LPBF [S1] · W-10Ta · 20 × 8 × 3 mm · FT-1: full size on T3, D40, D25 · status: tested in device (material samples) · [`diii-d-dimes-lpbf-w10ta-samples/`](diii-d-dimes-lpbf-w10ta-samples/RECONSTRUCTION.md)
 
 Sources: [S1](https://arxiv.org/abs/2607.23400) Comparative qualification of advanced plasma-facing materials for fusion pilot plants thro
-
-### KAERI DED aluminum-bronze divertor cooling mock-up (enhanced: integral printed tubes), KoHLT-EB tested
-
-[<img src="kaeri-ded-al-bronze-divertor-cooling-mockups/render.png" width="640" alt="render of kaeri-ded-al-bronze-divertor-cooling-mockups">](kaeri-ded-al-bronze-divertor-cooling-mockups/RECONSTRUCTION.md)
-
-**Grade D** · DED (direct energy deposition) [S1] · aluminum bronze · 340 × 40 × 25 mm · FT-1: 0.33x on T3 · status: tested (thermo-hydraulic HHF mock-ups, 2018) · [`kaeri-ded-al-bronze-divertor-cooling-mockups/`](kaeri-ded-al-bronze-divertor-cooling-mockups/RECONSTRUCTION.md)
-
-Sources: [S1](https://kns.org/files/pre_paper/39/18S-367%EA%B9%80%EC%84%9D%EA%B6%8C.pdf) Manufacturing and High Heat Load Testing of 3D Printed Divertor Mockups for Nuclear Fusion · [S2](https://kns.org/files/pre_paper/40/18A-383%EA%B9%80%EC%84%9D%EA%B6%8C.pdf) Fabrication and Qualification Testing of Plasma Facing Components for the Nuclear Fusion R
 
 ### SCU-PSI 3D-printed tungsten liquid-lithium divertor target plate (stand-in)
 
