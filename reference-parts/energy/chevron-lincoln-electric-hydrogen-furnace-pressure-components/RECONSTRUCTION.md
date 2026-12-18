@@ -78,7 +78,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0255 (up axis y, height 588.2 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0214 (up axis x, height 700.2 mm)
 - Fine features: smallest wall 0.26 mm at 0.0255 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.449 mm at 0.0255 scale: near FT-1's resolution (< 0.8 mm, est.)
-- Full-size section that fits: not an FT-1 part: about 0.8 m and 380 kg; a full-size 11 mm slab through the 44 mm cone wall fits T3
+- Full-size section that fits: not an FT-1 part: about 0.8 m and 380 kg; print/cone-wall-slab-11mm, a full-size 63 x 11 x 47 mm slab through the 44 mm cone wall, fits T3 lying on its side
 
 ## Printing it on FT-1
 

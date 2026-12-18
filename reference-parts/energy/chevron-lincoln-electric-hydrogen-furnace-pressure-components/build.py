@@ -159,7 +159,8 @@ part = Part(
 4. Slide 20 (the specimen map on the sacrificial article) shows the run with a row of four bosses; the run length (2.6 run diameters) and the row's pitch are read from that foreshortened view and the hydrotest photo (slide 15), so they are plausible.
 5. The other four of the eight parts are not described in the sources.
 """,
-    section_suggestion="not an FT-1 part: about 0.8 m and 380 kg; a full-size 11 mm slab through the 44 mm cone wall fits T3",
+    section_suggestion="not an FT-1 part: about 0.8 m and 380 kg; print/cone-wall-slab-11mm, a full-size 63 x 11 x 47 mm "
+                       "slab through the 44 mm cone wall, fits T3 lying on its side",
     print_note="""
 At about 0.8 m and 380 kg, this tee is a WAAM part far outside FT-1's scale. Its value in this catalog is the qualification
 route (API 530 with API 20S AMSL 3 and ASME Code Case 3020, a 6,000 psi first-article test and creep tests from a sacrificial

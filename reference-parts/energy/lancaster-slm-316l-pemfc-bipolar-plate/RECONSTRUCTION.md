@@ -80,7 +80,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.55 (up axis z, height 5.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.326 (up axis x, height 46.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole plate, full size on T3 (46 x 46 x 5 mm)
+- Full-size section that fits: print/whole-plate-46mm: the whole plate, full size on T3 (46 x 46 x 5 mm)
 
 ## Printing it on FT-1
 

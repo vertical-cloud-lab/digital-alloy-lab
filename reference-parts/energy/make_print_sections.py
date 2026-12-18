@@ -143,6 +143,11 @@ SECTIONS = {
          "both faces, two 4.0 x 16.7 mm vane slots with 2 mm walls beside them, the 3 mm skin and half the 26.4 mm bore"),
     ],
     # piece for the subsea flange raised to grade B on 2026-12-18
+    "chevron-lincoln-electric-hydrogen-furnace-pressure-components": [
+        ("cone-wall-slab-11mm", "box", dict(x0=178, x1=258, y0=-5.5, y1=5.5, z0=376.5, z1=423.5), 1.0,
+         "an 11 mm slab at full size through the branch's 44 mm cone wall, lying on its side: the outer and inner tapers "
+         "of the redesigned tee; FT-1 can match the thick section and a nickel alloy, not the WAAM bead structure"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

@@ -1,7 +1,7 @@
 slug: chevron-lincoln-electric-hydrogen-furnace-pressure-components
 part: Chevron / Lincoln Electric WAAM Alloy 617 hydrogen-furnace header tee (one of four tees among eight parts)
 catalog_id: chevron-lincoln-electric-hydrogen-furnace-pressure-components
-generated_utc: '2026-12-18T11:11:21Z'
+generated_utc: '2026-12-18T11:47:10Z'
 fidelity:
   grade: C
   reason: 'Chevron''s slides (S3, read in full) state that the parts were four tees on a hydrogen furnace header
@@ -216,5 +216,5 @@ files:
   step: chevron-lincoln-electric-hydrogen-furnace-pressure-components.step
   stl: chevron-lincoln-electric-hydrogen-furnace-pressure-components.stl
   render: render.png
-section_suggestion: 'not an FT-1 part: about 0.8 m and 380 kg; a full-size 11 mm slab through the 44 mm cone wall
-  fits T3'
+section_suggestion: 'not an FT-1 part: about 0.8 m and 380 kg; print/cone-wall-slab-11mm, a full-size 63 x 11 x
+  47 mm slab through the 44 mm cone wall, fits T3 lying on its side'

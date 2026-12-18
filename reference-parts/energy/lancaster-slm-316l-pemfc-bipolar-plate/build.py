@@ -149,7 +149,7 @@ part = Part(
    grooves on the air side. The model cuts the channels 1 mm below a 0.4 mm rebate floor (plausible) and the air
    grooves 1 mm deep (plausible) through the full width. Its mass is in the dimension table.
 """,
-    section_suggestion="the whole plate, full size on T3 (46 x 46 x 5 mm)",
+    section_suggestion="print/whole-plate-46mm: the whole plate, full size on T3 (46 x 46 x 5 mm)",
     print_note="""
 The plate is 46 x 46 x 5 mm, inside T3's usable 108 x 47 mm, so print it whole at full size, fuel face up. 1 mm
 channels and ribs on both faces and a 0.4 mm rebate are within FT-1's resolution, and 316L is the original's alloy and
