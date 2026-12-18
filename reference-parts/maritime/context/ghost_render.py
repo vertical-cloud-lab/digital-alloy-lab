@@ -8,8 +8,10 @@ import os
 import numpy as np
 
 
-def render_scene(items, png, title, view=(1.0, -1.2, 0.8), size=(1500, 1000), dpi=110, legend_title=""):
-    """items: list of dicts {stl, color (r,g,b 0-1), opacity (1 solid, <1 ghost), label}. Writes png."""
+def render_scene(items, png, title, view=(1.0, -1.2, 0.8), size=(1500, 1000), dpi=110, legend_title="", zoom=1.0,
+                 title_size=10):
+    """items: list of dicts {stl, color (r,g,b 0-1), opacity (1 solid, <1 ghost), label}. Writes png. zoom > 1 frames
+    the scene tighter than the default fit (which leaves room for the legend)."""
     os.environ.setdefault("DISPLAY", ":97")
     import trimesh
     import vtkmodules.vtkRenderingOpenGL2  # noqa: F401
@@ -80,7 +82,7 @@ def render_scene(items, png, title, view=(1.0, -1.2, 0.8), size=(1500, 1000), dp
     cam.SetViewUp(0, 0, 1)
     cam.SetParallelProjection(1)
     ren.ResetCamera()
-    cam.SetParallelScale(cam.GetParallelScale() * 0.88)
+    cam.SetParallelScale(cam.GetParallelScale() * 0.88 / zoom)
     ren.ResetCameraClippingRange()
     win.Render()
     w2i = vtkWindowToImageFilter()
@@ -112,7 +114,7 @@ def render_scene(items, png, title, view=(1.0, -1.2, 0.8), size=(1500, 1000), dp
     if handles:
         ax.legend(handles=handles, loc="upper left", fontsize=8, frameon=True, title=legend_title or None,
                   title_fontsize=8)
-    ax.set_title(title, fontsize=10)
+    ax.set_title(title, fontsize=title_size)
     fig.tight_layout()
     fig.savefig(png, facecolor="white")
     plt.close(fig)

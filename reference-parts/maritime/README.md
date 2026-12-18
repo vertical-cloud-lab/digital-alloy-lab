@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
+**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
 <!-- status:end -->
 
 ## Layout
@@ -21,7 +21,7 @@ method, tools and columns of
 | [`gallery.md`](gallery.md) | every render, grouped by system, with its grade, FT-1 fit and sources (`build_gallery.py`) |
 | [`PRINT_FIRST.md`](PRINT_FIRST.md) | the parts to print first on FT-1 |
 | [`ANCHORS.md`](ANCHORS.md) | three candidate anchor parts for the market, letter-of-intent and twin campaigns |
-| `context/` | the field's context view: key parts in their shipboard system, with occluders ghosted |
+| `context/` | the field's two context views: key parts in their shipboard systems (a pump room, a propeller shaft line), with occluders ghosted |
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` and `render.png` (isometric view and half section, with a scale bar) |
 | `_lib/` | `refpart.py` and `runbuild.py` from the aerospace repo, plus `marine_shapes.py` (propellers, impellers, flanged valve bodies, handwheels, drains); see [`_lib/SOURCE.md`](_lib/SOURCE.md) |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
@@ -155,6 +155,18 @@ The pump, motor, valve bonnets and handwheels, piping, deck and supports are gho
 picture, not taken from any source, and the layout is illustrative: the parts come from a carrier, a destroyer, two
 submarines and an FPSO. The turntable (`python build.py --turntable` in `context/`, 36 frames, about 1 MB) turns the same scene once
 around the vertical axis so the parts behind the manifold and pump show; every frame keeps the same scale bar.
+
+![Printed parts on a generic propeller shaft line, with a close-up of the plummer block](context/shaft-line-context.png)
+
+The brief's other context-view idea was a propeller hub. [`context/shaft_line.py`](context/shaft_line.py) places three
+reconstructions at full scale on a generic shaft line: the five WAAM blades of the minehunter *Andromède*'s propeller
+(grade C), on their hub, which was not printed and is ghosted from the same reconstruction; the lower bearing shell of
+the frigate *Canarias* (F-86), whose Babbitt lining was redeposited by wire-laser DED (grade B), in a plummer block; and
+a French Navy frigate's printed aluminum oil scraper for shaft-line bearings (grade C). The scraper's source says it
+bears on the bearing's splash plate and housing but not where it sits, so it is drawn just outside the housing, not
+placed in it. The shaft (drawn at the F-86 shell's 280 mm bore), coupling, plummer block, splash disc, foundation,
+bulkhead, stern tube and rudder are ghosted generic shapes drawn for the picture, and the three parts come from three
+different ships. The close-up on the right has its own scale bar.
 
 ## Screened out
 
@@ -399,6 +411,7 @@ python build_gallery.py            # gallery.md
 python make_print_sections.py <slug>
 python rank_print_candidates.py
 python qa_noop_ops.py             # modeling steps that silently did nothing (a few are expected; see its docstring)
-python _lib/runbuild.py context    # the context view (build the parts it shows first)
+python _lib/runbuild.py context    # the pump-room context view (build the parts it shows first)
+(cd context && python shaft_line.py)  # the shaft-line context view (build its three parts first)
 python make_release_zip.py [out]   # the release zip, from the built parts and cut pieces (STEP and STL are not in git)
 ```
