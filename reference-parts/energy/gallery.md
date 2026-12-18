@@ -2,7 +2,7 @@
 
 67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 17, D 43.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 18, D 42.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -200,6 +200,14 @@ Sources: [S1](https://press.siemens.com/global/en/feature/siemens-sets-innovatio
 
 6 parts.
 
+### Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)
+
+[<img src="vallourec-waam-vam21-crossover-api5c5/render.png" width="640" alt="render of vallourec-waam-vam21-crossover-api5c5">](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
+
+**Grade C** · Wire arc additive manufacturing with ultrasonic inspection · Steel (grade not stated) · 1300 × 268 × 268 mm · FT-1: 0.041x on T3 · status: qualification (September 2024) · [`vallourec-waam-vam21-crossover-api5c5/`](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D Prints WAAM Downhole Part to American Petroleum Institute Standards · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-5ct) API Specification 5CT, Casing and Tubing (pipe sizes: 9 5/8 in 53.5 ppf wall 13.84 mm; 7 i · [S3](https://www.vallourec.com/en/products-and-solutions/oil-and-gas/vam-premium-connections) VAM 21 premium connection (Vallourec) · [S4](https://bo.tubular.nipponsteel.com/sites/default/files/media/document/2023-04/VAM21_sumitomo_0612_0.pdf) VAM 21 connection data sheet
+
 ### Baker Hughes LPBF filter screen for a downhole fluid analysis tool (100 um walls)
 
 [<img src="baker-hughes-fluid-analysis-tool-filter-screen/render.png" width="640" alt="render of baker-hughes-fluid-analysis-tool-filter-screen">](baker-hughes-fluid-analysis-tool-filter-screen/RECONSTRUCTION.md)
@@ -239,14 +247,6 @@ Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3
 **Grade D** · Metal AM (type not stated) · Steel (grade not stated) · 140 × 70 × 70 mm · FT-1: 0.21x on D40 · status: development (2016 report; status not stated) · [`schlumberger-sensor-array-housing/`](schlumberger-sensor-array-housing/RECONSTRUCTION.md)
 
 Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3D Printing in the Oil Field Kicks Into Production Mode
-
-### Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)
-
-[<img src="vallourec-waam-vam21-crossover-api5c5/render.png" width="640" alt="render of vallourec-waam-vam21-crossover-api5c5">](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
-
-**Grade D** · Wire arc additive manufacturing with ultrasonic inspection · Steel (grade not stated) · 1300 × 268 × 268 mm · FT-1: 0.041x on T3 · status: qualification (September 2024) · [`vallourec-waam-vam21-crossover-api5c5/`](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
-
-Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D Prints WAAM Downhole Part to American Petroleum Institute Standards · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-5ct) API Specification 5CT, Casing and Tubing (pipe sizes: 9 5/8 in 53.5 ppf wall 13.84 mm; 7 i · [S3](https://www.vallourec.com/en/products-and-solutions/oil-and-gas/vam-premium-connections) VAM 21 premium connection (Vallourec)
 
 
 ## Oil and gas: valves, pumps and compressors
