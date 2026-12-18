@@ -157,4 +157,5 @@ then the higher value).
    part's campaign from alloy discovery to qualification.
 3. Check the solicitation's rules on letters first (`loi_template.md`): AFWERX Phase I needs no letter, and Phase II
    needs a Government Engagement Memorandum with one CAC signature from the Air Force customer.
-4. Signed letters and any contact details go in the proposal's private folder, never in this repo.
+4. Track each ask in the .xlsx's tracker sheet. Signed letters, contact details and the filled-in tracker go in the
+   proposal's private folder, never in this repo.
