@@ -1,0 +1,30 @@
+{
+ "slug": "liburdi-laser-ded-igt-blade-tip-repair",
+ "piece": "tip-region-11mm",
+ "scale": 1.0,
+ "tests": "the rebuilt blade tip at full size: squealer rim, tip cap and cooling holes; the deposit zone of the repair",
+ "extent_mm": [
+  55.6,
+  35.1,
+  10.5
+ ],
+ "volume_mm3": 3577.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -32,
+  "x1": 26,
+  "y0": -22,
+  "y1": 14,
+  "z0": 33.5,
+  "z1": 44.5
+ }
+}

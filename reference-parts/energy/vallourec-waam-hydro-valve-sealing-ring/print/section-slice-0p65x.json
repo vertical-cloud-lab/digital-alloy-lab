@@ -1,0 +1,30 @@
+{
+ "slug": "vallourec-waam-hydro-valve-sealing-ring",
+ "piece": "section-slice-0p65x",
+ "scale": 0.65,
+ "tests": "a radial slice of the 55 x 68 mm ring section at 0.65x, 11 mm thick, lying on its side: the off-center outer groove, the inner chamfer and the edge chamfers of the 900 mm ring",
+ "extent_mm": [
+  35.5,
+  11.0,
+  44.2
+ ],
+ "volume_mm3": 16784.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 390,
+  "x1": 455,
+  "y0": -8.46,
+  "y1": 8.46,
+  "z0": -1,
+  "z1": 69
+ }
+}

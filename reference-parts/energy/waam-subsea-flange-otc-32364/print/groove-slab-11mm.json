@@ -1,0 +1,30 @@
+{
+ "slug": "waam-subsea-flange-otc-32364",
+ "piece": "groove-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 ring groove (29.2 mm wide, 14.2 mm deep) and 47 mm of the flange body, inside the bolt circle",
+ "extent_mm": [
+  106.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 47980.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 138,
+  "x1": 246,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 0,
+  "z1": 47
+ }
+}

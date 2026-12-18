@@ -1,0 +1,199 @@
+slug: lancaster-slm-316l-pemfc-bipolar-plate
+part: Lancaster University SLM 316L PEM fuel-cell bipolar plate, single serpentine and air channels, 5 cm2
+catalog_id: lancaster-slm-316l-pemfc-bipolar-plate
+generated_utc: '2026-12-18T11:47:05Z'
+fidelity:
+  grade: C
+  reason: S2 states the 5 mm thickness, the 5 cm2 active area, the 1 mm square serpentine channel and the air side's
+    1 mm ribs at 1 mm spacing. The plate outline, the passes, the manifold and pin holes and the gasket rebate are
+    measured from the paper's CAD figure (Fig. 3), scaled so the field is the stated 5 cm2; the 2 mm pass pitch
+    read off the same figure agrees within 1 %. No dimensioned drawing.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Realizer SLM 100)
+material: 316L
+sources:
+  S1:
+    title: An investigation into the use of additive manufacture for the production of metallic bipolar plates for
+      polymer electrolyte fuel cell stacks
+    org: Journal of Applied Electrochemistry (Lancaster University)
+    date: '2015'
+    url: https://doi.org/10.1007/s10800-015-0832-1
+    license: copyrighted, cited only
+    used_for: the published paper
+  S2:
+    title: Same paper, submitted version in Lancaster EPrints (eprint 73705)
+    org: Lancaster University
+    date: '2015'
+    url: https://eprints.lancs.ac.uk/id/eprint/73705/
+    license: CC BY (repository copy); figures measured, not copied
+    used_for: plate thickness 5 mm; 5 cm2 active area on a 25 cm2 MEA; single serpentine, channel section 1 mm square;
+      air side 1 mm ribs at 1 mm spacing; gasket rebates for 0.5 mm EPDM; nylon locating pins; two-cell stack clamped
+      by four M5 studs; Realizer SLM 100, 316L, about 50 um layers; Fig. 3 CAD of the serpentine flow domain with
+      manifolds, location features and gasket rebates; Fig. 5 photos of both faces of the SLM plate
+dimensions:
+  plate_w:
+    value: 46.0
+    unit: mm
+    source: S2 Fig. 3 (plate outline 184-186 px square at 0.2485 mm/px, the scale that makes the 90 px field the
+      stated 5 cm2; Fig. 5 photos agree)
+    uncertainty: +-1
+  plate_t:
+    value: 5.0
+    unit: mm
+    source: 'S2 (stated: milling set the overall plate thickness of 5 mm; the SLM plates share the CAD)'
+    uncertainty: '0'
+  active_area:
+    value: 5.0
+    unit: cm2
+    source: 'S2 (stated: 5 cm2 active area cell)'
+    uncertainty: '0'
+  field:
+    value: 22.4
+    unit: mm
+    source: S2 (the stated 5 cm2 as a square; Fig. 3 shows a square field, 90 px each way)
+    uncertainty: +-0.5
+  chan_w:
+    value: 1.0
+    unit: mm
+    source: 'S2 (stated: single serpentine with channel section 1 mm square)'
+    uncertainty: '0'
+  chan_d:
+    value: 1.0
+    unit: mm
+    source: S2 (stated, as chan_w)
+    uncertainty: '0'
+  n_pass:
+    value: 11
+    unit: count
+    source: S2 Fig. 3 (11 passes, walls every 4 px; Fig. 5 photo shows the same)
+    uncertainty: +-1
+  pitch:
+    value: 2.0
+    unit: mm
+    source: S2 Fig. 3 (8 px = 1.99 mm); the caption's 2.41 cm2 rib contact area over the 5 cm2 field also implies
+      ribs of about 1 mm
+    uncertainty: +-0.1
+  air_rib:
+    value: 1.0
+    unit: mm
+    source: 'S2 (stated: 1 mm width rib current collection at a spacing of 1 mm on the air side)'
+    uncertainty: '0'
+  n_air:
+    value: 11
+    unit: count
+    source: S2 Fig. 5 (11 straight grooves on the air side, about 7.1 px apart, centered on the plate)
+    uncertainty: +-1
+  air_d:
+    value: 1.0
+    unit: mm
+    source: 'plausible: the air channels'' depth is not stated (taken equal to the fuel side''s)'
+    uncertainty: unknown
+  man_d:
+    value: 5.65
+    unit: mm
+    source: S2 Fig. 3 (manifold holes 22.5-23 px across)
+    uncertainty: +-0.3
+  man_x:
+    value: 9.8
+    unit: mm
+    source: S2 Fig. 3 (manifold centers 39.5 px left and right of the plate center, at opposite corners of the field)
+    uncertainty: +-0.3
+  man_y:
+    value: 15.2
+    unit: mm
+    source: S2 Fig. 3 (manifold centers 61 px above and below the plate center)
+    uncertainty: +-0.3
+  pin_d:
+    value: 4.8
+    unit: mm
+    source: S2 Fig. 3 (locating-pin holes 18-20 px across)
+    uncertainty: +-0.4
+  pin_y:
+    value: 17.4
+    unit: mm
+    source: S2 Fig. 3 (pin holes on the vertical center line, 70 px above and below the center)
+    uncertainty: +-0.3
+  rebate_sq:
+    value: 29.8
+    unit: mm
+    source: S2 Fig. 3 (gasket-rebate outline 120 px square around the field)
+    uncertainty: +-0.5
+  rebate_lobe_r:
+    value: 7.4
+    unit: mm
+    source: S2 Fig. 3 (lobes of 30.5 px radius around each manifold; the lobe almost meets the pin hole and the
+      plate edge)
+    uncertainty: +-0.3
+  rebate_d:
+    value: 0.4
+    unit: mm
+    source: 'plausible: S2 says only that the rebates'' depth lets the 0.5 mm EPDM gaskets compress'
+    uncertainty: unknown
+  model_mass:
+    value: 71.7
+    unit: g
+    source: 'computed: the model in 316L at 7.99 g/cm3 (the paper states no mass)'
+    uncertainty: '-'
+plausible_features:
+- 0.4 mm gasket-rebate depth (the paper says only that the rebate lets 0.5 mm EPDM compress)
+- 1 mm deep air channels with square corners (the photos show rounded grooves)
+- the air-side rebates around the manifold holes, seen in the Fig. 5 photo, are not modeled
+- square field, passes and U-turns with sharp corners
+pins_down:
+- plate 5 mm thick; 5 cm2 active area on a 25 cm2 MEA; single serpentine with a 1 mm square channel; air side ribs
+  1 mm wide at 1 mm spacing; rebates for 0.5 mm EPDM gaskets (S2)
+- about 46 mm square with 11 passes at 2 mm pitch, two 5.65 mm manifold holes at opposite corners of the field,
+  two 4.8 mm locating-pin holes and a lobed gasket rebate (S2 Fig. 3, scaled to the 5 cm2 field)
+- 316L on a Realizer SLM 100 with about 50 um layers; in a two-cell stack the SLM plates matched or slightly beat
+  milled 316L plates of the same design in contact resistance and performance (S2)
+still_guessed:
+- the rebate and air-channel depths
+- the air-side manifold rebates
+- corner radii
+model:
+  bbox_mm:
+  - 46.0
+  - 46.0
+  - 5.0
+  volume_mm3: 8970.2
+  valid_solid: true
+  mass_g_in_original_material: 71.3
+  mass_g_in_AlSi10Mg: 24.0
+  stl_triangles: 1736
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0217
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 46.0
+      - 46.0
+      height_mm: 5.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5503
+      up_axis: z
+      footprint_dia_mm: 65.05
+      height_mm: 5.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3261
+      up_axis: x
+      footprint_dia_mm: 46.27
+      height_mm: 46.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: lancaster-slm-316l-pemfc-bipolar-plate.step
+  stl: lancaster-slm-316l-pemfc-bipolar-plate.stl
+  render: render.png
+section_suggestion: 'print/whole-plate-46mm: the whole plate, full size on T3 (46 x 46 x 5 mm)'

@@ -1,0 +1,183 @@
+slug: vallourec-waam-vam21-crossover-api5c5
+part: Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)
+catalog_id: vallourec-waam-vam21-crossover-api5c5
+generated_utc: '2026-12-18T11:51:57Z'
+fidelity:
+  grade: C
+  reason: The part name fixes the two pipe sizes and weights, and API 5CT (S2) gives their OD and wall. The VAM
+    21 data sheet (S4) gives the 9 5/8 in coupling OD, taken for the integral box, and the box and pin lengths.
+    S1's two photos give the big section (about 2.1 diameters long) and the short 20 deg cone, scaled from that
+    box OD. The overall length, the thread form (annular saw-teeth here), the seals and the alloy grade are not
+    public.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire arc additive manufacturing) with ultrasonic inspection
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Vallourec 3D Prints WAAM Downhole Part to American Petroleum Institute Standards
+    org: 3DPrint.com
+    date: '2024-09-23'
+    url: https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/
+    license: copyrighted, cited only
+    used_for: '9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 cross-over by WAAM, mostly carbon steel, ultrasonic
+      inspection, API 5C5:2017 CAL-IV tests: about 1,000 bar internal, 600 bar external, about 500 t combined tension
+      and compression at 95% of actual yield; passed per Vallourec; photos of the as-deposited blank on a welding
+      table and of the machined part in a lathe (read for proportions only, no scale in either)'
+  S2:
+    title: 'API Specification 5CT, Casing and Tubing (pipe sizes: 9 5/8 in 53.5 ppf wall 13.84 mm; 7 in 32 ppf wall
+      11.51 mm)'
+    org: American Petroleum Institute
+    date: '2018'
+    url: https://www.api.org/products-and-services/standards/important-standards-announcements/api-5ct
+    license: copyrighted, cited only
+    used_for: OD, wall and drift of the two pipe sizes
+  S3:
+    title: VAM 21 premium connection (Vallourec)
+    org: Vallourec
+    date: n.d.
+    url: https://www.vallourec.com/en/products-and-solutions/oil-and-gas/vam-premium-connections
+    license: copyrighted, cited only
+    used_for: VAM 21 is a premium threaded and coupled/integral connection with a metal-to-metal seal and torque
+      shoulder
+  S4:
+    title: VAM 21 connection data sheet
+    org: Nippon Steel (VAM licensee), data sheet
+    date: n.d.
+    url: https://bo.tubular.nipponsteel.com/sites/default/files/media/document/2023-04/VAM21_sumitomo_0612_0.pdf
+    license: data sheet, cited only
+    used_for: '9 5/8 in 53.5 ppf: wall 0.545 in, special drift 8.525 in, make-up loss 5.378 in, coupling OD 10.541
+      in, coupling length 11.772 in, make-up torque 38,300-42,550 ft-lb; 7 in 32 ppf: wall 0.453 in, API drift 6.000
+      in, make-up loss 4.866 in, coupling OD 7.742 in, coupling length 10.709 in, make-up torque 16,600-17,950 ft-lb'
+dimensions:
+  big_od:
+    value: 244.5
+    unit: mm
+    source: S2 (9 5/8 in = 244.48 mm)
+    uncertainty: +-0.5
+  big_wall:
+    value: 13.84
+    unit: mm
+    source: 'S2 (53.5 ppf: 0.545 in)'
+    uncertainty: +-0.3
+  small_od:
+    value: 177.8
+    unit: mm
+    source: S2 (7 in)
+    uncertainty: +-0.5
+  small_wall:
+    value: 11.51
+    unit: mm
+    source: 'S2 (32 ppf: 0.453 in)'
+    uncertainty: +-0.3
+  length:
+    value: 1300.0
+    unit: mm
+    source: 'est.: S1''s photo of the as-deposited blank shows at least about 1.3 m (its top is out of frame, scaled
+      from its big section); the machined length is not stated'
+    uncertainty: +-200
+  box_od:
+    value: 267.7
+    unit: mm
+    source: 'S4: VAM 21 coupling OD for 9 5/8 in 53.5 ppf, 10.541 in; the integral box is taken at the coupling
+      OD'
+    uncertainty: +-3
+  big_len:
+    value: 562.0
+    unit: mm
+    source: 'S1 photos: the big section is about 2.1 of its diameters long on both the as-deposited blank (305 of
+      148 px) and the machined part in the lathe, scaled from the 267.7 mm box OD (S4)'
+    uncertainty: +-60
+  box_thread_len:
+    value: 149.5
+    unit: mm
+    source: 'S4: half the 11.772 in VAM 21 coupling length for 9 5/8 in, the depth of one box'
+    uncertainty: +-10
+  pin_thread_len:
+    value: 123.6
+    unit: mm
+    source: 'S4: the 7 in 32 ppf make-up loss, 4.866 in, the length of pin made up into a box'
+    uncertainty: +-10
+  thread_pitch:
+    value: 5.08
+    unit: mm
+    source: 'est.: 5 TPI, a typical premium casing thread'
+    uncertainty: +-1
+  thread_depth:
+    value: 1.7
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  pin_nose_wall:
+    value: 6.5
+    unit: mm
+    source: 'est.: pin nose (lip) wall'
+    uncertainty: +-2
+  cone_len:
+    value: 120.0
+    unit: mm
+    source: 'S1 photos: a short cone, about 18 deg half angle on the blank (23 px over 70 px) and about 22 deg on
+      the machined part, from the 7 in body to the big section'
+    uncertainty: +-30
+plausible_features:
+- 1.3 m overall length (the 7 in body's length)
+- the inside bored straight down to the small-pipe ID through the cone
+- threads as annular saw-teeth (5 TPI, 1.7 mm deep), not helical, with no torque shoulder or metal-to-metal seal
+  geometry
+- a seal-groove stand-in inside the box
+pins_down:
+- 'pipe sizes and weights: 9 5/8 in 53.5 ppf and 7 in 32 ppf 125 ksi, both VAM 21 (part name, S1)'
+- OD 244.5 mm and wall 13.84 mm; OD 177.8 mm and wall 11.51 mm (S2)
+- WAAM, tested to API 5C5:2017 CAL-IV at about 1,000 bar internal and 600 bar external with about 500 t of tension
+  and compression at 95% of yield (S1)
+still_guessed:
+- length
+- thread form and taper, torque shoulder and seals
+- wall profile through the transition
+- alloy grade and heat treatment
+model:
+  bbox_mm:
+  - 1300.0
+  - 267.617
+  - 267.534
+  volume_mm3: 14389986.8
+  valid_solid: true
+  mass_g_in_original_material: 112961.4
+  mass_g_in_AlSi10Mg: 38421.3
+  stl_triangles: 29364
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0411
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1300.0
+      - 267.62
+      height_mm: 267.53
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0272
+      up_axis: y
+      footprint_dia_mm: 1317.87
+      height_mm: 267.62
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0158
+      up_axis: y
+      footprint_dia_mm: 1317.87
+      height_mm: 267.62
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0411
+  fine_features:
+  - 'smallest wall 0.267 mm at 0.0411 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0411x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: vallourec-waam-vam21-crossover-api5c5.step
+  stl: vallourec-waam-vam21-crossover-api5c5.stl
+  render: render.png
+section_suggestion: print/box-wall-slab-11mm, an axial-plane slab 11 mm thick through the box wall (seal groove
+  and thread zone), 108 x 11 x 25.6 mm on T3 at full size

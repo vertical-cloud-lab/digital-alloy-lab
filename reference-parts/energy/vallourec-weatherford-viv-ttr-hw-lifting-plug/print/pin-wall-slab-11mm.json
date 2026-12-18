@@ -1,0 +1,30 @@
+{
+ "slug": "vallourec-weatherford-viv-ttr-hw-lifting-plug",
+ "piece": "pin-wall-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab at full size through the top 108 mm of the pin, lying on its side: the 26 mm wall with its photo-scaled 7.9 mm-pitch thread teeth (2 mm deep, plausible); checks the thread form, not FT-1's limit",
+ "extent_mm": [
+  26.1,
+  11.0,
+  108.0
+ ],
+ "volume_mm3": 29303.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 165,
+  "x1": 205,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 270,
+  "z1": 378
+ }
+}

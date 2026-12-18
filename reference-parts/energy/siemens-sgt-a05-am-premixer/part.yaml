@@ -1,0 +1,143 @@
+slug: siemens-sgt-a05-am-premixer
+part: Siemens SGT-A05 aeroderivative gas turbine premixer, made by AM
+catalog_id: siemens-sgt-a05-am-premixer
+generated_utc: '2026-12-18T11:20:11Z'
+fidelity:
+  grade: D
+  reason: Siemens states only that the premixer is the first AM combustion part certified for the SGT-A05 (S2) and
+    a photo without scale exists (S1); no dimension is public.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive
+      manufacturing
+    org: Int. J. Adv. Manuf. Technol. (Springer)
+    date: '2023'
+    url: https://doi.org/10.1007/s00170-023-11396-z
+    license: copyrighted, cited only
+    used_for: Fig. 7 photo of the SGT-A05 AM premixer (catalog row; photo has no scale and was not scaled)
+  S2:
+    title: Siemens achieves breakthrough with 3D printed combustion component for SGT-A05 (press release)
+    org: Siemens, mirrored by POWER magazine
+    date: '2018-08-08'
+    url: https://www.powermag.com/press-releases/siemens-achieves-breakthrough-with-3d-printed-combustion-component-for-sgt-a05/
+    license: copyrighted, cited only
+    used_for: first AM combustion part certified for the SGT-A05 (catalog row)
+  S3:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  od:
+    value: 72.0
+    unit: mm
+    source: 'est.: premixer of a 5 MW class aeroderivative can/annular DLE combustor'
+    uncertainty: +-35 %
+  length:
+    value: 115.0
+    unit: mm
+    source: est.
+    uncertainty: +-35 %
+  bore:
+    value: 36.0
+    unit: mm
+    source: 'plausible: mixing-tube bore'
+    uncertainty: +-12
+  tube_wall:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.8
+  slots:
+    value: 12
+    unit: count
+    source: 'plausible: tangential air slots'
+    uncertainty: +-4
+  slot_w:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1.5
+  swirler_h:
+    value: 20.0
+    unit: mm
+    source: plausible
+    uncertainty: +-6
+  fuel_hole:
+    value: 1.0
+    unit: mm
+    source: 'plausible: fuel holes into the slots'
+    uncertainty: unknown
+  centerbody:
+    value: 14.0
+    unit: mm
+    source: 'plausible: pilot centerbody OD'
+    uncertainty: +-5
+  pilot_bore:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 72 mm OD, 115 mm long
+- 12 tangential slots of 4 mm, 20 mm tall, fed by 1 mm holes from an annular plenum
+- pilot centerbody with a 4 mm bore and 8 nose holes
+- alloy (not named in the sources)
+pins_down:
+- premixer of the SGT-A05 dry-low-emission combustor, made by metal AM (S1, S2)
+- first AM combustion component certified for the SGT-A05 (S2)
+still_guessed:
+- all dimensions
+- internal layout
+- alloy
+model:
+  bbox_mm:
+  - 79.998
+  - 71.996
+  - 115.0
+  volume_mm3: 123101.5
+  valid_solid: true
+  mass_g_in_original_material: 1009.4
+  mass_g_in_AlSi10Mg: 328.7
+  stl_triangles: 6724
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1528
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 80.0
+      - 115.0
+      height_mm: 72.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2083
+      up_axis: y
+      footprint_dia_mm: 129.12
+      height_mm: 72.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1611
+      up_axis: y
+      footprint_dia_mm: 129.12
+      height_mm: 72.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2083
+  fine_features:
+  - 'smallest channel/hole 0.167 mm at 0.208 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.208x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-a05-am-premixer.step
+  stl: siemens-sgt-a05-am-premixer.stl
+  render: render.png
+section_suggestion: an 11 mm slice through the slots (z 8-19, 72 mm OD) at full size on the T3 plate

@@ -1,0 +1,30 @@
+{
+ "slug": "ucdavis-cmu-molten-salt-sco2-primary-hx",
+ "piece": "two-plates-50x46",
+ "scale": 1.0,
+ "tests": "two sCO2 plates and the salt channel between them at full size: 1.2 mm pins in closed 1.8 mm channels between 0.5 mm walls, and the 45 degree salt-side struts",
+ "extent_mm": [
+  50.0,
+  46.0,
+  7.4
+ ],
+ "volume_mm3": 6613.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25,
+  "x1": 25,
+  "y0": -23,
+  "y1": 23,
+  "z0": -0.5,
+  "z1": 7.4
+ }
+}

@@ -1,0 +1,156 @@
+slug: exxonmobil-aml3d-waam-pressure-vessel
+part: 'ExxonMobil / AML3D WAAM high-pressure piping vessel (8 m x 1.5 m, about 8 t): outer form at true size'
+catalog_id: exxonmobil-aml3d-waam-pressure-vessel
+generated_utc: '2026-12-18T10:12:59Z'
+fidelity:
+  grade: D
+  reason: 'S1 and S3 state the envelope (8 m x 1.5 m), the mass (about 8 t), the process and machines (WAAM on five
+    Arcemy systems), the wire strength and the code routes (ASME VIII, API 20S, LRQA); no wall, head type, nozzle
+    layout, alloy or drawing is public. The model is a typical horizontal vessel in that envelope with the wall
+    set to the stated mass: shell, 2:1 heads, three nozzles, a head manway and two saddles, outer form and wall
+    only.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (AML3D Arcemy)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: ExxonMobil Orders World's Largest 3D Printed Pressure Vessel From AML3D
+    org: 3DPrint.com
+    date: '2022-07-01'
+    url: https://3dprint.com/292418/exxonmobil-orders-worlds-largest-3d-printed-pressure-vessel-from-aml3d/
+    license: copyrighted, cited only
+    used_for: ExxonMobil Asia Pacific order to AML3D (Adelaide) for a high-pressure piping vessel about 8 m long
+      and about 8 t by wire arc AM on an Arcemy system; first version certified by LRQA; material and diameter not
+      stated
+  S2:
+    title: ASME Boiler and Pressure Vessel Code, Section VIII Division 1 (2:1 elliptical heads, UG-32)
+    org: ASME
+    date: '2023'
+    url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1
+    license: copyrighted, cited only
+    used_for: 2:1 elliptical head proportion used for the heads
+  S3:
+    title: AML3D to WAM 3D print colossal eight tonne pressure vessel for ExxonMobil
+    org: 3D Printing Industry
+    date: '2022-07-05'
+    url: https://3dprintingindustry.com/news/aml3d-to-wam-3d-print-colossal-eight-tonne-pressure-vessel-for-exxonmobil-211834/
+    license: copyrighted, cited only
+    used_for: an entire 8 m x 1.5 m pressure vessel, eight metric tons, printed in Adelaide on five of AML3D's eight
+      ARCEMY systems from wire with a yield strength above 450 MPa; hydrostatic pressure testing, verification for
+      compliance with ASME VIII and API 20S under AML3D's Lloyd's Register facility accreditation; lead time 12
+      weeks instead of 12 months, delivery deadline September 2022
+dimensions:
+  length:
+    value: 8000.0
+    unit: mm
+    source: 'S1 (stated: about 8 m long, overall)'
+    uncertainty: +-300
+  mass_kg:
+    value: 8000.0
+    unit: kg
+    source: 'S1 (stated: about 8 t)'
+    uncertainty: +-800
+  od:
+    value: 1500.0
+    unit: mm
+    source: 'S3 (stated: 8 m x 1.5 m; the 1.5 m taken as the shell OD)'
+    uncertainty: +-50
+  wall:
+    value: 24.0
+    unit: mm
+    source: 'est.: tuned so the model mass, saddles included, lands near the stated 8 t'
+    uncertainty: +-6
+  head_depth:
+    value: 375.0
+    unit: mm
+    source: 'S2 (2:1 elliptical head: depth = OD/4)'
+    uncertainty: +-5
+  nozzle_od:
+    value: 273.1
+    unit: mm
+    source: 'est.: two 10 in top nozzles'
+    uncertainty: +-30
+  nozzle_flange_od:
+    value: 420.0
+    unit: mm
+    source: 'est.: Class 900 10 in flange'
+    uncertainty: +-30
+  manway_od:
+    value: 610.0
+    unit: mm
+    source: 'est.: 24 in head manway'
+    uncertainty: +-60
+  drain_od:
+    value: 114.3
+    unit: mm
+    source: 'est.: 4 in bottom drain'
+    uncertainty: +-15
+  saddle_w:
+    value: 300.0
+    unit: mm
+    source: est.
+    uncertainty: +-80
+plausible_features:
+- 24 mm wall (tuned to the stated 8 t)
+- 2:1 elliptical heads
+- two 10 in top nozzles, one 4 in drain, one 24 in head manway
+- two saddles under the shell
+- no internals, no weld-bead texture, material not stated
+pins_down:
+- 8 m long and 1.5 m in diameter, about 8 t, by wire arc AM on five AML3D Arcemy systems from wire above 450 MPa
+  yield (S1, S3)
+- ExxonMobil Asia Pacific order, called the largest 3D printed pressure vessel; hydrostatic test and verification
+  to ASME VIII and API 20S under Lloyd's Register accreditation; first version certified by LRQA (S1, S3)
+still_guessed:
+- wall and head type
+- nozzle count, sizes and positions
+- material (steel is assumed)
+- whether the vessel is one piece or welded from printed sections
+model:
+  bbox_mm:
+  - 8160.0
+  - 1560.0
+  - 2180.0
+  volume_mm3: 1005117664.1
+  valid_solid: true
+  mass_g_in_original_material: 7890173.7
+  mass_g_in_AlSi10Mg: 2683664.2
+  stl_triangles: 4604
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0071
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 8160.0
+      - 2180.0
+      height_mm: 1560.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0044
+      up_axis: y
+      footprint_dia_mm: 8177.6
+      height_mm: 1560.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0025
+      up_axis: y
+      footprint_dia_mm: 8177.6
+      height_mm: 1560.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0071
+  fine_features:
+  - 'smallest wall 0.17 mm at 0.0071 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.57 mm at 0.0071 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0071x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: exxonmobil-aml3d-waam-pressure-vessel.step
+  stl: exxonmobil-aml3d-waam-pressure-vessel.stl
+  render: render.png
+section_suggestion: a 108 x 47 mm full-size axial slab (11 mm thick) through the shell wall at a nozzle neck and
+  its weld transition on T3

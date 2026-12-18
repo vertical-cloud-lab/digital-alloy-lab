@@ -1,0 +1,166 @@
+slug: baker-hughes-formation-testing-buffer-tube
+part: Baker Hughes pressure-temperature buffer tube for a wireline formation tester (printed, one metal, 7 parts
+  in 1)
+catalog_id: baker-hughes-formation-testing-buffer-tube
+generated_utc: '2026-12-18T07:41:44Z'
+fidelity:
+  grade: D
+  reason: S1 gives the function, the 7-to-1 consolidation, the enclosed channels and the powder removal before heat
+    treatment, but no dimensions, alloy or drawing. The tool is assumed to be the FTeX (98.55 mm OD, 30,000 psi,
+    177 C; S2), which only bounds the size. The helical buffer channel, the body, the sealing spigots and the ports
+    are a plausible buffer coil.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (type not stated) plus heat treatment
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Formation-Testing Buffer Tube (case study)
+    org: Baker Hughes
+    date: n.d. (launched 2016)
+    url: https://bakerhughes.com/case-study/formation-testing-buffer-tube
+    license: copyrighted, cited only
+    used_for: buffer volume between the tool's internal oil and the sampled formation fluid that keeps the sensor
+      clean while keeping the hydraulic connection; a 7-part welded subassembly in dissimilar metals redesigned
+      as one printed part in one metal, with fully enclosed fluid channels that must be free of powder before heat
+      treatment; redesigned to fit a smaller-diameter formation testing tool; launched 2016, thousands of operating
+      hours with zero quality alerts
+  S2:
+    title: FTeX advanced wireline formation pressure testing service (datasheet)
+    org: Baker Hughes
+    date: '2020'
+    url: https://www.bakerhughes.com/sites/bakerhughes/files/2020-10/Ftex-advanced-wireline-formation-pressure-testing-service-slsh.pdf
+    license: copyrighted, cited only
+    used_for: tool OD 3.88 in (98.55 mm), 30,000 psi (207 MPa), 350 F (177 C), boreholes 4.75-16 in; that the buffer
+      tube is in this tool is our assumption
+dimensions:
+  tool_od:
+    value: 98.55
+    unit: mm
+    source: S2 (FTeX tool OD; that the part is in the FTeX is our assumption)
+    uncertainty: +-0
+  body_od:
+    value: 22.0
+    unit: mm
+    source: 'est.: fits beside the flowline inside the 98.55 mm tool (S2)'
+    uncertainty: +-6
+  length:
+    value: 150.0
+    unit: mm
+    source: est.
+    uncertainty: +-50
+  end_od:
+    value: 19.0
+    unit: mm
+    source: 'est.: sealing spigots at each end'
+    uncertainty: +-4
+  end_len:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  oring_w:
+    value: 2.4
+    unit: mm
+    source: 'est.: AS568-0xx gland width for a 1.78 mm cross-section O-ring'
+    uncertainty: +-0.4
+  oring_d:
+    value: 1.4
+    unit: mm
+    source: 'est.: gland depth'
+    uncertainty: +-0.3
+  coil_r:
+    value: 6.5
+    unit: mm
+    source: 'est.: helix centerline radius'
+    uncertainty: +-2
+  chan_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: buffer channel diameter'
+    uncertainty: +-0.8
+  pitch:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  turns:
+    value: 19
+    unit: count
+    source: 'est.: sets the buffer volume (about 2.5 cm3 here)'
+    uncertainty: +-8
+  port_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: end port counterbore'
+    uncertainty: +-1.5
+  port_depth:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  flat_w:
+    value: 17.0
+    unit: mm
+    source: 'est.: wrench flats across the middle'
+    uncertainty: +-3
+plausible_features:
+- 22 mm body, 150 mm long, with 19 mm O-ring-sealed spigots and wrench flats
+- enclosed 2 mm helical channel, 19 turns on a 6.5 mm radius at 6 mm pitch (about 2.5 cm3 in a 784 mm path)
+- axial feed drillings and 4 mm port counterbores at each end
+pins_down:
+- 'function: a buffer volume between the tool oil and the sampled fluid, keeping the hydraulic link (S1)'
+- one printed metal part with enclosed channels replacing a 7-part welded assembly of dissimilar metals; powder
+  removed before heat treatment; launched 2016 (S1)
+- 'if the tool is the FTeX: 98.55 mm tool OD, 30,000 psi, 177 C (S2)'
+still_guessed:
+- the alloy
+- the body size and length
+- the channel's form (helix, serpentine or lattice), size and volume
+- the end connections
+model:
+  bbox_mm:
+  - 150.0
+  - 22.0
+  - 22.0
+  volume_mm3: 49397.5
+  valid_solid: true
+  mass_g_in_original_material: 387.8
+  mass_g_in_AlSi10Mg: 131.9
+  stl_triangles: 151504
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 150.0
+      - 22.0
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2368
+      up_axis: y
+      footprint_dia_mm: 151.2
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1376
+      up_axis: y
+      footprint_dia_mm: 151.2
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.5x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: baker-hughes-formation-testing-buffer-tube.step
+  stl: baker-hughes-formation-testing-buffer-tube.stl
+  render: render.png
+section_suggestion: the 22 mm body cut lengthwise into a 104 x 22 mm half (11 mm thick) on T3, opening the helix;
+  or a 15 mm length of the coil standing up on D40
