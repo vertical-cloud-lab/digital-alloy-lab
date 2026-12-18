@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from build_catalog import STATUS_RANK, status_class
+
 HERE = Path(__file__).resolve().parent
 SYSTEM_ORDER = ["divertor", "first-wall", "blanket", "vacuum-vessel", "magnet", "heating", "diagnostics", "fueling",
                 "inertial", "other"]
@@ -37,11 +39,7 @@ def main():
     g_rank = {"A": 0, "B": 1, "C": 2, "D": 3}
 
     def s_rank(st):
-        st = (st or "").lower()
-        for i, k in enumerate(("in device", "production", "certified", "tested", "development")):
-            if k in st:
-                return i
-        return 9
+        return STATUS_RANK.get(status_class(st), 9)
 
     # within each system: best geometry first, then strongest qualification
     parts.sort(key=lambda p: (order.get(p[0], 99), g_rank.get(p[2]["fidelity"]["grade"], 4), s_rank(p[3].get("status")),

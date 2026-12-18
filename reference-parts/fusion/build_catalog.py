@@ -87,13 +87,21 @@ def material_class(m):
 
 
 def status_class(s):
-    """Earliest status word in the field's first statement (so 'flown ... not planned for production' reads flown)."""
+    """Earliest status word in the field's first statement (so 'tested (installed in a test line)' reads tested).
+
+    Fusion classes, strongest first: in device (installed, in service or tested in a fusion device), production (a
+    series order), tested (heat-flux, flow, coil or bench tests, or in qualification testing), delivered (shipped for
+    installation, use not confirmed), development (prototypes and demonstrators)."""
     s = (s or "").lower()
-    rules = ((r"flight[- ]spare", "tested"), (r"flight hardware delivered|delivered", "production"),
-             (r"(?<![a-z])production", "production"), (r"(?<![a-z])(?:flown|flight)", "flown"),
-             (r"(?<![a-z])(?:tested|qualified)", "tested"), (r"(?<![a-z])(?:certified|in service|serial)", "production"),
-             (r"(?<![a-z])development", "development"))
+    rules = ((r"(?<![a-z])(?:tested in device|in device|installed|in service)", "in device"),
+             (r"production order|serial production", "production"),
+             (r"in qualification|(?<![a-z])(?:tested|qualified)", "tested"),
+             (r"(?<![a-z])delivered", "delivered"),
+             (r"(?<![a-z])(?:prototype|development|demonstrat)", "development"))
     return _earliest(rules, (s.split(" | ")[0], s), "not stated")
+
+
+STATUS_RANK = {"in device": 0, "production": 1, "tested": 2, "delivered": 3, "development": 4, "not stated": 5}
 
 
 def fmt_sources(srcs):
@@ -152,17 +160,16 @@ def main():
     rows = [json.loads(l) for l in (HERE / "catalog_source.jsonl").read_text().splitlines() if l.strip()]
     recons = load_recons()
     order = {k: i for i, k in enumerate(SYSTEM_ORDER)}
-    # within each system: best geometry first (grade A..D), then strongest qualification (flown, production,
-    # tested, development, not stated), then maker
+    # within each system: best geometry first (grade A..D), then strongest qualification (STATUS_RANK), then maker
     g_rank = {"A": 0, "B": 1, "C": 2, "D": 3}
-    s_rank = {"flown": 0, "production": 1, "tested": 2, "development": 3, "not stated": 4}
+    s_rank = STATUS_RANK
 
     def best_grade(r):
         rc = recons.get(r["slug"], [])
         return min((g_rank.get(d["fidelity"]["grade"], 4) for _, d in rc), default=5)
 
     rows.sort(key=lambda r: (order.get(r.get("system_category"), 99), best_grade(r),
-                             s_rank.get(status_class(r.get("status")), 4), r.get("oem", ""), r["slug"]))
+                             s_rank.get(status_class(r.get("status")), 5), r.get("oem", ""), r["slug"]))
     out_rows = []
     for i, r in enumerate(rows, 1):
         rid = f"P{i:03d}"

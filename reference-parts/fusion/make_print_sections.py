@@ -175,6 +175,11 @@ SECTIONS = {
         ("frame-arc-11mm", "box", dict(x0=35, x1=58.5, y0=-25, y1=25, z0=4.6, z1=15.6), 1.0,
          "a 50 mm arc of the steel/titanium frame with its trench, full size, in 316L (one of the original alloys)"),
     ],
+    "type-one-hts-stellarator-coil-printed-radial-plates": [
+        ("ring-slab-11mm", "box", dict(x0=-41, x1=41, y0=-5.5, y1=5.5, z0=13, z1=40.25), 1.0,
+         "an 11 mm slab across the lower plate's ring at the middle of the straight side: both cable grooves, the "
+         "3.5 mm land between them and one of the twelve M6 holes (drawn as the 5 mm tap drill), full size (the plate is wire DED 316L; FT-1 would print it by LPBF)"),
+    ],
 }
 
 
