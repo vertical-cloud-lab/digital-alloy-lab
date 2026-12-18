@@ -612,6 +612,10 @@ targets:
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_volume_hint: >-
+      Six half-ESPA tanks printed for the 2024 qualification campaign, about 100 hours each (SN1 qualified, SN2 and SN6
+      tested to failure, SN3 to SN5 kept as development and demonstration articles), and one full-ESPA tank:
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as planned in the SmallSat
@@ -924,6 +928,10 @@ targets:
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_volume_hint: >-
+      Four of the campaign's six half-ESPA tanks (SN3 to SN6) printed in its California development lab, about 100 hours
+      each (2024):
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024
@@ -971,6 +979,9 @@ targets:
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_volume_hint: >-
+      One printed tank, designed for a Vigoride-7 flight test (Jan 2026):
+      https://3dprint.com/323055/velo3ds-space-hardware-win-comes-just-weeks-after-30-million-capital-raise/
     letter_qualification_route: Flight test on Vigoride-7, then AIAA S-080 and NASA-STD-6030 qualification for customers
     letter_they_provide: requirements, flight data, letter of interest
     likelihood: 3
@@ -1008,6 +1019,9 @@ targets:
     gain: >-
       Printed conformal tanks would let its propulsion suppliers fit more propellant into ESPA-class buses, and coupon
       data on the wall-and-vane joint would let it judge printed tanks before specifying one.
+    letter_volume_hint: >-
+      83 small satellites launched and more than 160 spacecraft orders, as Blue Canyon (Aug 2025):
+      https://www.rtx.com/news/news-center/2025/08/04/rtxs-blue-canyon-technologies-announces-new-larger-spacecraft
     letter_they_provide: >-
       Bus-level tank requirements (envelope, MEOP, propellant), introductions to its propulsion suppliers, and environmental-test
       data.
@@ -1431,6 +1445,9 @@ targets:
       machines.
     letter_part: >-
       additively manufactured fuel nozzle tip (Delavan US 2014/0367494 nozzle body; LEAP tip as the certified analog)
+    letter_volume_hint: >-
+      More than 25,000 engine nozzles shipped a month (Sep 2026):
+      https://www.rtx.com/news/news-center/2026/09/29/collins-aerospace-to-expand-engine-components-facility-to-support-growth-and-cust
     letter_qualification_route: engine OEM approval under each engine type certificate; FAA AC 33.15-3 for PBF material
     letter_they_provide: requirements, flow test support; drawings unlikely
     likelihood: 2
@@ -1683,6 +1700,9 @@ targets:
       brackets are worth replacing.
     gain: A low-cost way to test printed Ti PMA brackets, using monitoring data toward FAA PMA approval.
     letter_part: printed Ti-6Al-4V replacement bracket for PMA (A350 pylon bracket as reference geometry)
+    letter_volume_hint: >-
+      More than 7,000 PMAs, and more than 350 new parts a year (2025):
+      https://www.wencor.com/wp-content/uploads/2025/05/WEN-24-055_PMA_SellSheet_FINAL_2025_web.pdf
     letter_qualification_route: FAA PMA approval under Wencor's FAA delegation
     letter_they_provide: PMA requirements, FAA-approval know-how
     likelihood: 4
@@ -1793,6 +1813,9 @@ targets:
     gain: >-
       A US university partner for small-lot Ti studies and in-situ monitoring that support bracket qualification.
     letter_part: A350 XWB pylon bracket (Ti-6Al-4V, LPBF)
+    letter_volume_hint: >-
+      57 A350s delivered in 2025 (42 A350-900 and 15 A350-1000):
+      https://www.ch-aviation.com/news/162656-airbus-delivered-793-commercial-jets-in-2025
     letter_qualification_route: >-
       Airbus design and production organization approval under Airbus material and process specs (EASA/FAA)
     letter_they_provide: requirements; drawings unlikely
@@ -1983,6 +2006,9 @@ targets:
       A cheaper second source and qualification data for low-volume, corrosion-prone or obsolete spares on a small fleet.
     letter_part: >-
       F-22 cockpit kick-panel bracket (printed titanium replacement for the corrosion-prone aluminum bracket)
+    letter_volume_hint: >-
+      F-22 inventory of 185 aircraft (Air & Space Forces Magazine, read Dec 2026), each to get the bracket under the
+      2019 plan: https://www.airandspaceforces.com/weapons-platforms/f-22/
     letter_qualification_route: >-
       Program-office engineering authority and airworthiness acceptance after in-service validation at the Hill depot.
     letter_they_provide: >-
@@ -2088,6 +2114,9 @@ targets:
       More qualified sources and process data for low-volume printed spares it must supply under performance-based logistics.
     letter_part: >-
       F-22 cockpit kick-panel bracket (printed titanium replacement for the corrosion-prone aluminum bracket)
+    letter_volume_hint: >-
+      F-22 inventory of 185 aircraft (Air & Space Forces Magazine, read Dec 2026):
+      https://www.airandspaceforces.com/weapons-platforms/f-22/
     letter_qualification_route: >-
       OEM engineering changes to the prints and stress testing, then in-service monitoring and inspection (af.mil Jan
       2019); the Air Force approval step was not described in the article.
@@ -2249,6 +2278,9 @@ targets:
     gain: >-
       More qualified small-lot metal sources and process data for spares it buys from technical data packages.
     letter_part: F-22 cockpit kick-panel bracket, as a printed spare bought from a technical data package
+    letter_volume_hint: >-
+      Almost 1,300 printed F-15 pylon bumpers on its first competitive AM contract (Nov 2024):
+      https://www.dla.mil/About-DLA/News/News-Article-View/Article/3967178/dla-awards-first-competitive-contract-for-additive-manufacturing/
     letter_qualification_route: >-
       Technical data package from the Air Force engineering authority, then competitive buy from qualified AM vendors.
     letter_they_provide: Demand data, procurement path for qualified printed spares.
@@ -2779,6 +2811,9 @@ targets:
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_volume_hint: >-
+      One full-ESPA tank, printed in 122 hours on its Sapphire XC (2024):
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper
