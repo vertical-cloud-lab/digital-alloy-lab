@@ -22,7 +22,7 @@ S = [
            "(Ø1035 x about 2,580 mm) and six towing pin cylinders (Ø530 x about 2,450 mm) on board (not additive)"),
 ]
 d = {
-    "mass": Dim(55000.0, "S1 stated: 55-tonne anchor handling frame", "+-5 %", unit="kg"),
+    "mass": Dim(55000.0, "S1 stated: 55 t anchor handling frame", "+-5 %", unit="kg"),
     "W": Dim(9000.0, "est.: distance between the arms' centerlines, for a large anchor handler's stern", "+-30 %"),
     "H": Dim(9000.0, "est.: arm length from the hinge to the crossbeam's top", "+-30 %"),
     "arm_w": Dim(900.0, "est.: box arm, across the hinge axis", "+-30 %"),
@@ -95,7 +95,7 @@ part = Part(
                "one plate thickness for every box wall, solved from the mass, standing for plating and stiffeners",
                "the frame drawn in one piece; it came in three truckloads, so it is built in parts (S1)",
                "steel drawn as HSLA steel (7.85 g/cm3); not stated"],
-    pins_down=["a 55-tonne anchor handling frame of DOF's Skandi Vega (S1)",
+    pins_down=["a 55 t anchor handling frame of DOF's Skandi Vega (S1)",
                "laser cladding of damage to the starboard and port arms and the bearing boss, machined to original dimensions (S1)",
                "assembled, inspected and class-approved by DNV (S1)"],
     still_guessed=["every size and the frame's layout", "the cladding alloy and layers", "where the damage was"],

@@ -199,7 +199,7 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
     about US$120,000 each ([Defence Connect, Sep 2026](https://www.defenceconnect.com.au/naval/18883-aml3d-signs-initial-production-parts-order-for-us-navy-submarines));
   - five obsolete, "high demand, non-safety critical" NAB parts, AU$2.61 million (US$1.84 million), about
     US$370,000 each ([AML3D ASX announcement, 26 Mar 2026](https://announcements.asx.com.au/asxpdf/20260326/pdf/06xtqd98nvwtk6.pdf));
-  - one NAB prototype of about a tonne for BlueForge Alliance, US$0.6 million
+  - one NAB prototype of about a metric ton for BlueForge Alliance, US$0.6 million
     ([3D Printing Industry, Oct 2023](https://3dprintingindustry.com/news/aml3d-announces-a-new-0-6-million-component-order-to-support-the-us-navys-submarine-program-225121/)).
 
   These are wire-arc parts of hundreds of kilograms, so they bound the top of the price range; they say little about

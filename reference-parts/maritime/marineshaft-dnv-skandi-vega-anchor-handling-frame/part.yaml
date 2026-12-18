@@ -2,7 +2,7 @@ slug: marineshaft-dnv-skandi-vega-anchor-handling-frame
 part: Anchor handling frame (about 55 t) of the anchor-handling vessel Skandi Vega, arms and bearing boss repaired
   by laser cladding (DNV, 2025)
 catalog_id: marineshaft-dnv-skandi-vega-anchor-handling-frame
-generated_utc: '2026-12-18T15:34:04Z'
+generated_utc: '2026-12-18T17:32:56Z'
 fidelity:
   grade: D
   reason: S1 states the mass and which parts were clad but no size or shape, so a typical portal frame is drawn
@@ -29,7 +29,7 @@ dimensions:
   mass:
     value: 55000.0
     unit: kg
-    source: 'S1 stated: 55-tonne anchor handling frame'
+    source: 'S1 stated: 55 t anchor handling frame'
     uncertainty: +-5 %
   W:
     value: 9000.0
@@ -90,7 +90,7 @@ plausible_features:
 - the frame drawn in one piece; it came in three truckloads, so it is built in parts (S1)
 - steel drawn as HSLA steel (7.85 g/cm3); not stated
 pins_down:
-- a 55-tonne anchor handling frame of DOF's Skandi Vega (S1)
+- a 55 t anchor handling frame of DOF's Skandi Vega (S1)
 - laser cladding of damage to the starboard and port arms and the bearing boss, machined to original dimensions
   (S1)
 - assembled, inspected and class-approved by DNV (S1)

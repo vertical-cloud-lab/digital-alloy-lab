@@ -24,7 +24,7 @@ Two hollow box arms rising from hinge bosses, joined at the top by a hollow box 
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `mass` | 55000 kg | S1 stated: 55-tonne anchor handling frame | +-5 % |
+| `mass` | 55000 kg | S1 stated: 55 t anchor handling frame | +-5 % |
 | `W` | 9000 mm | est.: distance between the arms' centerlines, for a large anchor handler's stern | +-30 % |
 | `H` | 9000 mm | est.: arm length from the hinge to the crossbeam's top | +-30 % |
 | `arm_w` | 900 mm | est.: box arm, across the hinge axis | +-30 % |
@@ -38,7 +38,7 @@ Two hollow box arms rising from hinge bosses, joined at the top by a hollow box 
 
 ## What the evidence pins down
 
-- a 55-tonne anchor handling frame of DOF's Skandi Vega (S1)
+- a 55 t anchor handling frame of DOF's Skandi Vega (S1)
 - laser cladding of damage to the starboard and port arms and the bearing boss, machined to original dimensions (S1)
 - assembled, inspected and class-approved by DNV (S1)
 
