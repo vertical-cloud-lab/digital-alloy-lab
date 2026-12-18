@@ -425,7 +425,10 @@ and deck gear, and fixed two mesh problems:
   KARNO and Radian Forge rows, MarineShaft's remaining notes, and two Chinese papers. A last round (18 December 2026)
   searched for parts installed or approved in December 2026, and NAVSEA's regional maintenance center stories (SWRMC,
   SERMC). Everything it found was already cataloged or screened out. NAVSEA's SWRMC story could not be read, since its
-  server refuses the runner and the lab's network alike, but reposts describe training and capability, not a part.
+  server refuses the runner and the lab's network alike, but
+  [AM Chronicle's repost](https://amchronicle.com/news/swrmc-s-additive-printing-provides-innovative-solutions-to-meet-fleet-needs)
+  gives only capability (metal parts over a ton, a pump fan that costs about $20 to print) and training, with no part
+  named on a ship.
   One search summary gave Mencast's propeller as 1.35 m and 400 kg; the article gives those figures for RAMLAB's
   WAAMpeller, so the Mencast row is unchanged.
 - **The 80 t hook prototype redrawn** (retry of the fifth attempt). Offshore magazine's January 2018 photo of Huisman's
