@@ -2,7 +2,7 @@ slug: anl-am-316l-windowless-optical-salt-flow-cell
 part: 'Windowless (open-aperture) gravity flow cell for molten salt: AM 316L reservoir and 6 in flow-cell tube with
   opposing open apertures'
 catalog_id: anl-am-316l-windowless-optical-salt-flow-cell
-generated_utc: '2026-12-17T22:19:17Z'
+generated_utc: '2026-12-18T00:01:20Z'
 fidelity:
   grade: B
   reason: The report states the reservoir's 4.5 in ID and 600 mL capacity, the flow cell's 6 in length, 0.319 in
@@ -16,7 +16,7 @@ process: metal AM (process not stated) plus machining; drilled 3/8 in tube
 material: 316L
 sources:
   S1:
-    title: Windowless Optical Cell Flow System (ANL-21/11, milestone M3FT-21AN040105013)
+    title: Windowless Optical Cell Flow System (ANL-22/11, milestone M3FT-21AN040105013; an inner page reads ANL-21/11)
     org: Argonne National Laboratory, Chemical and Fuel Cycle Technologies Division, for the DOE-NE MPACT campaign
     date: 2022-01
     url: https://doi.org/10.2172/2583371

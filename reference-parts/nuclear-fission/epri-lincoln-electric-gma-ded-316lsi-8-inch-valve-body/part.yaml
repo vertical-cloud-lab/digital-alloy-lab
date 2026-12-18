@@ -1,12 +1,12 @@
 slug: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body
 part: 8 in valve body printed by gas metal arc DED in ER316LSi (replacement for a 316L valve body)
 catalog_id: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body
-generated_utc: '2026-12-17T22:18:15Z'
+generated_utc: '2026-12-18T00:01:06Z'
 fidelity:
   grade: D
   reason: Only the nominal size (8 in) and the approximate mass (~1000 lb) are stated (S1 p.2), with a photo without
     scale; valve type, pressure class, ends and walls are not. The model is a generic NPS 8 gate valve body preform
-    whose wall is taken from the qualification thick wall (S2 p.20) and whose neck height is set by the mass.
+    whose wall is taken from the qualification thick wall (S2 p.21) and whose neck height is set by the mass.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM (gas metal arc DED, spray transfer)
@@ -28,10 +28,10 @@ sources:
     date: 2023-10
     url: https://www.nrc.gov/docs/ML2332/ML23324A242.pdf
     license: copyrighted, cited only
-    used_for: 'p.20 ''Replacement for 316L Valve Body - Project between Lincoln Electric & EPRI - ER316LSi Qualification'':
-      GMAAM PQR table (ASME BPVC-IX and Code Case 3020), beads per layer, layer width, thin/thick walls, tensile,
-      side bends, CVN at -320 F; p.22 ''ASME IX Qualification, 316LSi Printed Valve Body'' with photo and tensile
-      min/max/average; p.15 ASME research project specimen counts'
+    used_for: 'p.20 ''Replacement for 316L Valve Body - Project between Lincoln Electric & EPRI''; p.21 ''ER316LSi
+      Qualification'': GMAAM PQR data summary (ASME BPVC-IX and Code Case 3020), beads per layer, layer width, thin/thick
+      walls, tensile, side bends, CVN at -320 F; p.22 ''ASME IX Qualification, 316LSi Printed Valve Body'' with
+      photo and tensile min/max/average; p.15 ASME research project specimen counts'
   S3:
     title: 'Quick Insight Brief: Directed Energy Deposition-Additive Manufacturing (3002019764)'
     org: EPRI
@@ -64,13 +64,13 @@ dimensions:
   thick_wall_layer_width:
     value: 78.7
     unit: mm
-    source: S2 p.20 (3.1 in, 9 beads per layer, stated for qualification walls)
+    source: S2 p.21 (3.1 in, 9 beads per layer, stated for the slow-cooling, high-heat-input qualification wall)
     uncertainty: +-2; wall of the valve itself not stated
     note: thick-wall layer width (PQR)
   thin_wall_layer_width:
     value: 15.2
     unit: mm
-    source: S2 p.20 (0.6 in, 1 bead per layer, stated)
+    source: S2 p.21 (0.6 in, 1 bead per layer, stated for the slow-cooling, high-heat-input qualification wall)
     uncertainty: +-1
     note: thin-wall layer width (PQR)
   body_wall_thickness:
@@ -90,7 +90,7 @@ dimensions:
   body_wall:
     value: 78.7
     unit: mm
-    source: 'S2 p.20: the PQR thick wall (3.1 in, 9 beads per layer), assumed here to be the wall the body was deposited
+    source: 'S2 p.21: the PQR thick wall (3.1 in, 9 beads per layer), assumed here to be the wall the body was deposited
       with; it reaches the stated ~1000 lb with a modest neck'
     uncertainty: +-25
     note: as-deposited wall thickness (run, neck)
@@ -131,7 +131,7 @@ plausible_features:
 pins_down:
 - 8 in valve, about 1000 lb as printed (S1 p.2)
 - GMA-DED (spray transfer) in ER316LSi, qualified to ASME IX with thin (0.6 in) and thick (3.1 in, 9-bead) PQR walls
-  (S2 p.20, p.22)
+  (S2 p.21, p.22)
 - replacement for a 316L valve body, EPRI and Lincoln Electric (S2 p.20)
 still_guessed:
 - valve type (gate or globe), pressure class and end connections

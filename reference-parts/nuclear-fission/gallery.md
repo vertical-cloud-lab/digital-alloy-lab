@@ -2,7 +2,7 @@
 
 64 reconstructions of the 64 parts in [`catalog.md`](catalog.md) (issue 576). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 18, D 39.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 19, D 38.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -29,6 +29,14 @@ Sources: [S1](https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/r
 **Grade C** · LPBF (316L rodlets printed directly onto a wrought 304 stain · 316L (LPBF rodlets) on a wrought 304 plate · 179 × 168 × 258 mm · FT-1: 0.089x on D40 · status: tested: in service at Byron 1 from March 2020 to fall 2024 ( · [`westinghouse-am-thimble-plugging-device-byron-1/`](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md)
 
 Sources: [S1](https://info.westinghousenuclear.com/news/westinghouse-installs-first-of-a-kind-3d-printed-fuel-component-inside-commercial-nuclear-reactor) Westinghouse Installs First-of-a-Kind 3D-printed Fuel Component Inside Commercial Nuclear  · [S2](https://world-nuclear-news.org/articles/westinghouse-3d-printed-component-installed-in-ind) Westinghouse unveils 'industry first' with 3D-printed component · [S3](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf) PIE of AM 316SS Thimble Plugging Device After Three Cycles of Operation in Byron Unit 1 (2 · [S4](https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/ref/wne/wne-2025/innovation-awards/pdf%20WH1.pdf.coredownload.604566037.pdf) Westinghouse's Additive Manufacturing Innovation Improves Safety and Efficiency in Operati · [S5](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/643/files/2024/07/BEAVRS_2.0.2_spec.pdf) BEAVRS: Benchmark for Evaluation and Validation of Reactor Simulations, specification rev. · [S6](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) Westinghouse AM Thimble Plugging Device / Advanced Debris Filtering Bottom Nozzle Implemen · [S7](https://www.nei.org/resources/delivering-the-nuclear-promise/dnp-tip-2021-08-additively-manufactured-thimble-p) DNP-TIP-2021-08, Additively Manufactured Thimble Plugging Device at Byron Unit 1 · [S8](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications · [S9](https://www.nrc.gov/docs/ML0715/ML071580895.pdf) AP1000 Design Control Document, Tier 2 Chapter 4 Reactor, Rev. 16, Table 4.1-1 (ADAMS ML07
+
+### Top and bottom flow plates of the VVER-440 fuel assembly, LPBF 316L (Westinghouse, NOVA E fuel; serial production)
+
+[<img src="westinghouse-am-flow-plates-vver-440-nova-e/render.png" width="640" alt="render of westinghouse-am-flow-plates-vver-440-nova-e">](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (est.; process not stated) · 316L · 326 × 137 × 33 mm · FT-1: 0.33x on T3 · status: production: serial production since 2023 (Rivne 2 region), > · [`westinghouse-am-flow-plates-vver-440-nova-e/`](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md)
+
+Sources: [S1](https://info.westinghousenuclear.com/news/westinghouse-produces-1000-additive-manufacturing-component-for-vver-440-fuel) Westinghouse Produces 1,000th Additive Manufacturing Component for VVER-440 Fuel · [S2](https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/ref/wne/wne-2025/innovation-awards/pdf%20westinghouse.pdf.coredownload.604555296.pdf) A New VVER-440 Fuel Design for Energy Security in the European Union and Ukraine (WNE 2025 · [S3](https://old.euronuclear.org/events/topfuel/topfuel2018/fullpapers/TopFuel2018-A0205-fullpaper.pdf) TopFuel 2018 paper A0205 (Loviisa VVER-440 fuel) · [S4](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications · [S5](https://patents.google.com/patent/EP2428964A1/en) EP 2428964 A1, Working cassette for a nuclear reactor (VVER-440 type, background section)
 
 ### Fuel-assembly debris filter plate (in-core demonstrator)
 
@@ -77,14 +85,6 @@ Sources: [S1](https://www.ornl.gov/?p=43479) TVA and Framatome to load first 3D-
 **Grade D** · AM (process not stated; fully 3D-printed bottom nozzle) [S1] · not stated (stainless steel assumed; 316L density used) · 120 × 120 × 125 mm · FT-1: 0.12x on D40 · status: in service: installed 2022 in Olkiluoto 2 and Oskarshamn 3 [ · [`westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3/`](westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3/RECONSTRUCTION.md)
 
 Sources: [S1](https://info.westinghousenuclear.com/news/westinghouse-creates-and-installs-industrys-first-3d-printed-fuel-debris-filter-for-nuclear-power-plants) Westinghouse Creates and Installs Industry's First 3D-Printed Fuel Debris Filter for Nucle · [S2](https://world-nuclear-news.org/articles/fuel-assemblies-with-3d-printed-bottom-nozzles-tes) Fuel assemblies with 3D-printed bottom nozzles tested · [S3](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications · [S4](https://patents.google.com/patent/US5519746A/en) US 5,519,746 A, Large BWR fuel channel design (background)
-
-### Top flow plate of the VVER-440 fuel assembly, LPBF 316L (Westinghouse, NOVA E fuel; serial production)
-
-[<img src="westinghouse-am-flow-plates-vver-440-nova-e/render.png" width="640" alt="render of westinghouse-am-flow-plates-vver-440-nova-e">](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (est.; process not stated) · 316L · 163 × 141 × 34 mm · FT-1: 0.32x on T3 · status: production: serial production since 2023 (Rivne 2 region), > · [`westinghouse-am-flow-plates-vver-440-nova-e/`](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md)
-
-Sources: [S1](https://info.westinghousenuclear.com/news/westinghouse-produces-1000-additive-manufacturing-component-for-vver-440-fuel) Westinghouse Produces 1,000th Additive Manufacturing Component for VVER-440 Fuel · [S2](https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/ref/wne/wne-2025/innovation-awards/pdf%20westinghouse.pdf.coredownload.604555296.pdf) A New VVER-440 Fuel Design for Energy Security in the European Union and Ukraine (WNE 2025 · [S3](https://old.euronuclear.org/events/topfuel/topfuel2018/fullpapers/TopFuel2018-A0205-fullpaper.pdf) TopFuel 2018 paper A0205 (Loviisa VVER-440 fuel) · [S4](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications · [S5](https://patents.google.com/patent/EP2428964A1/en) EP 2428964 A1, Working cassette for a nuclear reactor (VVER-440 type, background section)
 
 ### Experimental 3D-printed PWR fuel assembly components at Goesgen: representative SLM material test segment (Framatome; parts not named)
 
@@ -301,6 +301,14 @@ Sources: [S1](https://www.nbd.com.cn/articles/2018-02-12/1192392.html) CGN: meta
 
 Sources: [S1](https://view.asiae.co.kr/en/article/2026082611003320444) KHNP Achieves 18-Month Successful Operation of Korea's First 3D-Printed Nuclear Power Plan · [S2](https://dk.breaknews.com/192505) KHNP develops first domestic nuclear plant part made by metal 3D printing (impeller) (Kore · [S3](https://www.metal-am.com/daegun-techs-am-impeller-completes-18-months-in-nuclear-plant/) Daegun Tech's AM impeller completes 18 months in nuclear plant · [S4](https://view.asiae.co.kr/en/article/2022052709560305108) Korea Hydro & Nuclear Power to Manufacture Nuclear Power Plant Parts Using 3D Printers
 
+### Topology-optimized LPBF small-bore piping bracket (main bracket, head bracket and main-line clamps)
+
+[<img src="kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/render.png" width="640" alt="render of kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt">](kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · not stated (stainless steel assumed; 316L density used) · 150 × 162 × 253 mm · FT-1: 0.1x on D40 · status: in service: designed by topology optimization (nTopology), p · [`kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/`](kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/RECONSTRUCTION.md)
+
+Sources: [S1](https://amchronicle.com/insights/transforming-nuclear-power-the-game-changing-potential-of-additive-manufacturing) Transforming nuclear power: the game-changing potential of additive manufacturing
+
 ### 3D-printed anti-vibration pipe supports
 
 [<img src="ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4/render.png" width="640" alt="render of ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4">](ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4/RECONSTRUCTION.md)
@@ -340,14 +348,6 @@ Sources: [S1](https://www.osti.gov/biblio/3413706) Additively Manufactured Compo
 **Grade D** · LPBF (laser powder bed fusion); two laser sources and two sc · nickel alloy (grade not stated; Alloy 625 density used) · 100 × 100 × 100 mm · FT-1: 0.15x on D40 · status: development: five nickel-alloy prototypes, including an NPP  · [`kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes/`](kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.asiae.co.kr/en/article/2022022409282378061) World's First Development of 3D Printer Capable of Producing Large 1m-Class Parts · [S2](https://view.asiae.co.kr/article/2022022409282378061) Korean edition of the same report (KAERI 1 m-class PBF 3D printer) · [S3](https://www.kaeri.re.kr/board/view?menuId=MENU00326&linkId=9990) 원자력연, 3D 프린터 '0.5m' 벽 깨다 (KAERI breaks the 0.5 m barrier for PBF 3D printers; press releas
-
-### Topology-optimized LPBF small-bore piping bracket
-
-[<img src="kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/render.png" width="640" alt="render of kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt">](kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · not stated (stainless steel assumed; 316L density used) · 100 × 77 × 145 mm · FT-1: 0.19x on D40 · status: development: bracket designed by topology optimization (nTop · [`kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/`](kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt/RECONSTRUCTION.md)
-
-Sources: [S1](https://amchronicle.com/insights/transforming-nuclear-power-the-game-changing-potential-of-additive-manufacturing) Transforming nuclear power: the game-changing potential of additive manufacturing
 
 
 ## advanced-reactor-core
@@ -448,7 +448,7 @@ Sources: [S1](https://info.ornl.gov/sites/publications/Files/Pub211575.pdf (reco
 
 [<img src="inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article/render.png" width="640" alt="render of inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article">](inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article/RECONSTRUCTION.md)
 
-**Grade B** · DED (powder, laser, 1070 W; other parameters proprietary) of · Alloy 625 (DED drivers) with wrought 316H specimen and columns; 8.2 g/cm3 blended density · 50 × 2 × 52 mm · FT-1: 0.94x on T3 · status: tested: 12 assemblies made and tested in thermal cycling and · [`inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article/`](inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article/RECONSTRUCTION.md)
+**Grade B** · DED (powder, laser, 1070 W; other parameters proprietary) of · Alloy 625 (DED drivers) with wrought 316H specimen and columns; 8.2 g/cm3 blended density · 50 × 2 × 52 mm · FT-1: 0.94x on T3 · status: tested: 12 driver-specimen assemblies machined from the DED  · [`inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article/`](inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.osti.gov/biblio/17428147 (full text https://www.osti.gov/servlets/purl/17428147)) Demonstration and Validation of Surveillance Test Articles for Monitoring Material Degrada
 
@@ -540,7 +540,7 @@ Sources: [S1](https://www.osti.gov/biblio/3413706 (full text https://www.osti.go
 
 **Grade B** · Additive manufacturing (process not stated) combined with tr · 316L · 232 × 134 × 102 mm · FT-1: 0.15x on D40 · status: tested: open-aperture gravity flow cell demonstrated with mo · [`anl-am-316l-windowless-optical-salt-flow-cell/`](anl-am-316l-windowless-optical-salt-flow-cell/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.2172/2583371) Windowless Optical Cell Flow System (ANL-21/11, milestone M3FT-21AN040105013) · [S2](https://patents.google.com/patent/US20210172853A1/en) Flow cell sample generator (US 2021/0172853 A1; granted as US 11,415,502 B2)
+Sources: [S1](https://doi.org/10.2172/2583371) Windowless Optical Cell Flow System (ANL-22/11, milestone M3FT-21AN040105013; an inner pag · [S2](https://patents.google.com/patent/US20210172853A1/en) Flow cell sample generator (US 2021/0172853 A1; granted as US 11,415,502 B2)
 
 ### Five WAAM 316L spent-fuel canister test vessels (machined, capped and helium leak tested)
 
@@ -562,7 +562,7 @@ Sources: [S1](https://www.osti.gov/servlets/purl/1986211) Recent Radioactive Mat
 
 [<img src="tvel-rusmelt-am-pump-impeller-siberian-chemical-combine/render.png" width="640" alt="render of tvel-rusmelt-am-pump-impeller-siberian-chemical-combine">](tvel-rusmelt-am-pump-impeller-siberian-chemical-combine/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (selective laser melting) [S1][S3] · metal (alloy not stated; 316L density used) · 200 × 200 × 62 mm · FT-1: 0.18x on D40 · status: development: printed November 2024 for planned use at SCC [S · [`tvel-rusmelt-am-pump-impeller-siberian-chemical-combine/`](tvel-rusmelt-am-pump-impeller-siberian-chemical-combine/RECONSTRUCTION.md)
+**Grade D** · LPBF (selective laser melting) [S1][S3] · metal (alloy not stated; 316L density used) · 200 × 200 × 62 mm · FT-1: 0.18x on D40 · status: development: announced 6 November 2024 for planned use at SC · [`tvel-rusmelt-am-pump-impeller-siberian-chemical-combine/`](tvel-rusmelt-am-pump-impeller-siberian-chemical-combine/RECONSTRUCTION.md)
 
 Sources: [S1](https://atommedia.online/wp-content/uploads/2024/11/koleso-6-11-10.00.docx) V Rosatome vpervye na 3D-printere napechatana detal' dlya yadernogo ob'ekta (press release · [S2](https://world-nuclear-news.org/articles/rosatom-3d-prints-first-part-for-use-in-a-nuclear-facility) Rosatom 3D-prints first part for use in a nuclear facility · [S3](https://neimagazine.com/?p=91293) Rosatom 3D prints first part for nuclear facility · [S4](https://www.interfax.ru/russia/990364) Rosatom vpervye ispol'zuet na atomnom ob'ekte detal', napechatannuyu na 3D-printere
 

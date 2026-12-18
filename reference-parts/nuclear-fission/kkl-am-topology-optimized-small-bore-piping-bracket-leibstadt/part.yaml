@@ -1,12 +1,12 @@
 slug: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt
-part: Topology-optimized LPBF small-bore piping bracket
+part: Topology-optimized LPBF small-bore piping bracket (main bracket, head bracket and main-line clamps)
 catalog_id: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt
-generated_utc: '2026-12-17T23:09:28Z'
+generated_utc: '2026-12-18T00:05:22Z'
 fidelity:
   grade: D
-  reason: 'Nothing about the shape or size is readable: the article that shows the bracket (S1) refused direct fetches,
-    and its content is known only from a search summary (topology-optimized with nTopology, verified by stress and
-    modal analysis, printed by LPBF). The model is a generic strut bracket for a 1 in line in a 150 mm envelope.'
+  reason: 'S1 gives the layout but no dimension: two printed pieces, a main bracket and a head bracket, with clamps
+    for the main-line pipe, supporting a small-bore line and its drain valve off the main line. Pipe sizes, the
+    strut layout and every dimension are assumed, and S1''s photos were not used for scaling.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -18,79 +18,56 @@ sources:
     date: '2024'
     url: https://amchronicle.com/insights/transforming-nuclear-power-the-game-changing-potential-of-additive-manufacturing
     license: copyrighted, cited only
-    used_for: KKL small-bore piping bracket, nTopology topology optimization, stress and modal analysis, LPBF (content
-      via search summary; direct fetch 403)
+    used_for: 'KKL small-bore piping bracket: goal of a high natural frequency; two separate printed pieces, a main
+      bracket and a head bracket, plus clamps for the main-line pipe; topology optimization in nTopology inside
+      the printer''s build volume; stress and modal analysis; LPBF; support removal, surface finishing and machining
+      of critical surfaces; bolted connections torqued at installation and a validation of function afterwards;
+      photo captions ''Initial situation of the small-bore pipe with a drain valve, attached to the main line''
+      and ''Final assembly mounted on the main line, small bore line and drain valve''. No dimension, pipe size,
+      alloy or printer is stated'
 dimensions:
   pipe_outer_diameter_supported:
     value: 33.4
     unit: mm
-    source: 'est.: small-bore line, assumed 1 in. NPS (0.5-2 in. range)'
+    source: 'est.: the small-bore line with the drain valve (S1), assumed 1 in. NPS (0.5-2 in. range)'
     uncertainty: +-25
-    note: pipe outer diameter supported
+    note: small-bore (branch) pipe outer diameter
+  main_pipe_od:
+    value: 114.3
+    unit: mm
+    source: 'est.: main line assumed NPS 4; the main-line clamps were printed on one build plate with the head bracket
+      (S1), so the line is at most a few inches'
+    uncertainty: +-55
+    note: main-line pipe outer diameter
   bracket_envelope:
-    value: 150
+    value: 250
     unit: mm
-    source: 'est.: fits a typical LPBF build plate'
+    source: 'est.: each piece was designed to fit the printer build volume (S1), which is not named; 250 mm is an
+      EOS M 290-class plate'
     uncertainty: +-75
-    note: bracket envelope
-  plate_l:
-    value: 100.0
-    unit: mm
-    source: 'est.: base plate bolted to a stiff structure, within the 150 mm envelope'
-    uncertainty: +-30
-    note: base plate length (x)
-  plate_w:
-    value: 60.0
-    unit: mm
-    source: est.
-    uncertainty: +-20
-    note: base plate width (y)
-  plate_t:
-    value: 10.0
-    unit: mm
-    source: est.
-    uncertainty: +-4
-    note: base plate thickness
-  plate_bolt:
-    value: 11.0
-    unit: mm
-    source: 'est.: clearance for M10 anchor bolts'
-    uncertainty: +-2
-    note: base plate bolt hole
-  plate_bolt_x:
-    value: 38.0
-    unit: mm
-    source: est.
-    uncertainty: +-10
-    note: bolt hole position, +-x
-  plate_bolt_y:
-    value: 18.0
-    unit: mm
-    source: est.
-    uncertainty: +-8
-    note: bolt hole position, +-y
-  pipe_axis_z:
-    value: 120.0
-    unit: mm
-    source: 'est.: pipe axis height above the mounting face, so the clamp tops out near the 150 mm envelope'
-    uncertainty: +-40
-    note: pipe axis height
+    note: largest piece must fit this build plate
   clamp_t:
     value: 8.0
     unit: mm
-    source: 'est.: clamp ring wall'
+    source: 'est.: saddle and clamp wall on the main line'
     uncertainty: +-3
-    note: clamp ring radial thickness
+    note: main-line saddle and clamp radial thickness
   clamp_w:
     value: 30.0
     unit: mm
-    source: 'est.: clamp ring width along the pipe'
+    source: 'est.: saddle and clamp width along the main line'
     uncertainty: +-10
-    note: clamp ring width
+    note: main-line saddle and clamp width
+  saddle_x:
+    value: 60.0
+    unit: mm
+    source: 'est.: the two saddles straddle the branch connection on the main line'
+    uncertainty: +-25
+    note: saddle position along the main line, +-x from the branch
   lug_len:
     value: 16.0
     unit: mm
-    source: 'est.: bolted lugs at the split of the clamp'
+    source: 'est.: bolted lugs at the clamp split'
     uncertainty: +-5
     note: clamp lug projection
   lug_h:
@@ -102,104 +79,140 @@ dimensions:
   lug_bolt:
     value: 9.0
     unit: mm
-    source: 'est.: clearance for M8 clamp bolts'
+    source: 'est.: clearance for M8 bolts'
     uncertainty: +-2
-    note: clamp lug bolt hole
+    note: bolt hole diameter (clamps, pad, head bracket)
+  valve_drop:
+    value: 110.0
+    unit: mm
+    source: 'est.: from the main-line surface to the head bracket just above the drain valve'
+    uncertainty: +-50
+    note: head bracket height below the main-line surface
+  head_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: head bracket ring wall'
+    uncertainty: +-2
+    note: head bracket ring wall
+  head_h:
+    value: 25.0
+    unit: mm
+    source: 'est.: head bracket ring height along the small-bore line'
+    uncertainty: +-10
+    note: head bracket ring height
+  pad_off:
+    value: 25.0
+    unit: mm
+    source: 'est.: the bolting pad stands off to one side of the small-bore line'
+    uncertainty: +-10
+    note: pad face offset from the small-bore pipe surface
+  pad_w:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+    note: bolting pad width and height
+  pad_t:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+    note: bolting pad thickness
   strut_d_base:
     value: 12.0
     unit: mm
-    source: 'est.: lower struts of a topology-optimized bracket for a ~1 in line'
+    source: 'est.: struts from the saddles'
     uncertainty: +-4
-    note: strut diameter at the base
+    note: strut diameter at the saddles
   strut_d_top:
     value: 9.0
     unit: mm
-    source: 'est.: upper struts'
+    source: 'est.: struts at the pad'
     uncertainty: +-3
-    note: strut diameter at the clamp
-  foot_x:
-    value: 22.0
-    unit: mm
-    source: 'est.: strut feet inboard of the anchor bolts'
-    uncertainty: +-10
-    note: strut foot position, +-x
-  foot_y:
-    value: 15.0
-    unit: mm
-    source: est.
-    uncertainty: +-8
-    note: strut foot position, +-y
+    note: strut diameter at the pad
+  foot_angle:
+    value: 35.0
+    unit: deg
+    source: 'est.: side feet on each saddle, either side of its bottom'
+    uncertainty: +-15
+    note: saddle foot angle from the bottom
   node_x:
-    value: 12.0
+    value: 32.0
     unit: mm
-    source: 'est.: the two strut pairs merge at nodes under the clamp'
-    uncertainty: +-8
-    note: strut node position, +-x
-  node_z:
-    value: 70.0
-    unit: mm
-    source: est.
-    uncertainty: +-20
-    note: strut node height
-  side_z:
-    value: -5.0
-    unit: mm
-    source: 'est.: upper side struts meet the clamp ring just below its mid-height'
+    source: 'est.: the struts from each saddle merge at one node'
     uncertainty: +-10
-    note: side strut attachment height, relative to the pipe axis
+    note: strut node position, +-x
+  node_y:
+    value: 30.0
+    unit: mm
+    source: 'est.: nodes lean toward the pad side'
+    uncertainty: +-10
+    note: strut node position, y
+  node_z:
+    value: -112.0
+    unit: mm
+    source: 'est.: about halfway from the saddles down to the pad'
+    uncertainty: +-25
+    note: strut node height (main-line axis at 0)
 plausible_features:
-- 'the whole geometry: a bolted base plate, branching tapered struts (four from the plate merging at two nodes,
-  then to the clamp) and a split clamp ring with bolted lugs on a 1 in (33.4 mm) pipe'
+- a main bracket that saddles the main line either side of the branch and carries a strut frame down to a bolting
+  pad beside the drain valve; a head bracket that pinches the small-bore line and bolts to the pad; two main-line
+  clamp halves
+- 'pipe sizes: NPS 4 main line and NPS 1 small-bore line'
 pins_down:
-- a small-bore piping bracket for KKL, designed by topology optimization (nTopology), checked by stress and modal
-  analysis and printed by LPBF (S1)
+- a small-bore piping bracket for KKL, designed by topology optimization (nTopology) for a high natural frequency,
+  checked by stress and modal analysis and printed by LPBF (S1)
+- two printed pieces, a main bracket and a head bracket, plus clamps for the main-line pipe; supports removed, surfaces
+  finished and critical surfaces machined (S1)
+- installed on a main line, a small-bore line and a drain valve at Leibstadt, bolts torqued, and validated after
+  installation (S1)
 still_guessed:
-- every dimension, the pipe size and the strut layout
-- alloy
-- whether it was installed
+- every dimension, both pipe sizes and the strut layout
+- alloy and printer
+- the installation date
 model:
   bbox_mm:
-  - 100.0
-  - 77.4
-  - 144.67
-  volume_mm3: 130187.3
+  - 150.0
+  - 162.3
+  - 252.55
+  volume_mm3: 328648.9
   valid_solid: true
-  mass_g_in_original_material: 1035.0
-  mass_g_in_AlSi10Mg: 347.6
-  stl_triangles: 10636
+  mass_g_in_original_material: 2612.8
+  mass_g_in_AlSi10Mg: 877.5
+  stl_triangles: 17854
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1421
-      up_axis: y
+      scale: 0.0733
+      up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 100.0
-      - 144.67
-      height_mm: 77.4
+      - 162.3
+      - 252.55
+      height_mm: 150.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1938
-      up_axis: y
-      footprint_dia_mm: 163.18
-      height_mm: 77.4
+      scale: 0.1
+      up_axis: x
+      footprint_dia_mm: 260.22
+      height_mm: 150.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1378
+      scale: 0.0799
       up_axis: x
-      footprint_dia_mm: 150.9
-      height_mm: 100.0
+      footprint_dia_mm: 260.22
+      height_mm: 150.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.1938
+  best_scale: 0.1
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.194x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.1x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.step
   stl: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.stl
   render: render.png
-section_suggestion: a strut node (two base struts merging) with 20 mm of each strut, about 50 x 40 x 11 mm, on the
-  T3 plate
+section_suggestion: a strut node (three saddle struts merging) with 20 mm of each strut, about 50 x 40 x 11 mm,
+  on the T3 plate; or the head bracket whole, which is about 40 x 85 x 25 mm
