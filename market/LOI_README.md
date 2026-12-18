@@ -24,18 +24,19 @@ are likelihood x value.
 | # | Target | Parts | Why first |
 |---|---|---|---|
 | 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's five-year Educational Partnership Agreement with the Air Force (Sep 2022) covers work with Hill personnel |
-| 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also ran ground operations for microwave-sounder CubeSats, and has vibration and thermal-vacuum chambers for its own missions |
+| 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | co-designed the anchor tank with Velo3D and qualification-tested it (2024); also ran ground operations for microwave-sounder CubeSats. Its vibration and thermal-vacuum chambers serve its own contracted missions |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
-| 4 | Agile Space Industries, Durango | P1 (16), P2 (16) | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
-| 5 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
-| 6 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 NIST measurement |
-| 7 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
-| 8 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
+| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
+| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 NIST measurement |
+| 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
+| 7 | AFLCMC F-22 Division (program director and product support manager positions at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
+| 8 | Agile Space Industries, Durango | P1 (12), P2 (12) | printed a hydrazine preburner (2023), makes piston propellant tanks, and runs vacuum hot-fire stands for outside customers. The stands burn hypergolic propellants, not LOX/H2, so ask for requirements and coupon tests rather than a hot-fire |
 | 9 | Williams International, Ogden | P3 (12) | Utah's engine maker, adding 316 jobs in Ogden (2025); its FJ44 feeds fuel through a rotating (slinger) nozzle, not LEAP-style tips, so ask about printed combustor and fuel-system parts in general |
 | 10 | Barnes Aerospace, Ogden | P4 (12) | lists pylon fairing assemblies, superplastic forming, diffusion bonding and titanium among its products and capabilities, and no printing |
 
-The 47G UAMMI Institute (Utah's aerospace and defense association, merged with UAMMI in May 2024) scores lower (10)
-because its letter would be general, but it is an easy ask and can introduce the lab to its members.
+47G (Utah's aerospace and defense association, which absorbed UAMMI in May 2024) scores lower (10) because its
+letter would be general, but it is an easy ask and can introduce the lab to its members. It has had an interim
+president since 16 Dec 2026.
 
 ## Top targets per part
 
@@ -65,11 +66,12 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 ## What the research found
 
-- **P1:** no Utah target (Northrop Grumman's Utah sites build solid motors only). The nearest injector makers are
-  in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and Rocketdyne (the RL10 maker, sold by L3Harris in
-  Aug 2026) print injectors in volume, but in-house.
-- **P2:** the tank's designer, SDL, and its printers, Velo3D and ATI, plus Colorado's propulsion cluster. Agile also
-  makes tanks; Orbit Fab, True Anomaly and Momentus use or make them. Northrop Grumman builds ESPAStar buses but
+- **P1:** no Utah target (Northrop Grumman's Utah sites build solid motors only). The nearest makers of printed
+  engine hardware are in Colorado: Ursa Major, Sierra Space, and Agile, whose printed part is a hydrazine preburner
+  and whose stands are hypergolic. Rocket Lab prints all its Rutherford injectors, and the RL10 has flown a printed
+  injector since 2021 (Rocketdyne, majority-sold by L3Harris in Aug 2026); neither needs an outside printer.
+- **P2:** the tank's designers, SDL and Velo3D, and ATI, a co-author, plus Colorado's propulsion cluster. Agile also
+  makes (piston) tanks; Orbit Fab, True Anomaly and Momentus use or make them. Northrop Grumman builds ESPAStar buses but
   also makes its own tanks.
 - **P3:** the Utah link is weak. Williams (Ogden) feeds its FJ44 combustor through a rotating (slinger) nozzle
   rather than tips, Woodward builds its nozzles in Michigan, and Parker's Ogden site makes flight-control actuation
@@ -81,8 +83,8 @@ Companies only (the `sector` column), best three per part, with where they are:
   printing it. Utah's titanium makers (Barnes, and PCC Aerostructures, formerly Klune) form and machine, and Wencor
   develops PMA replacement parts at an Innovation Center in Provo. Wichita State's NIAR leads the JMADD allowables
   for L-PBF Ti-6Al-4V (spec ND-ME 004, Aug 2025).
-- **P5:** the customer is in Utah. The F-22 program director and product support manager moved to Hill in 2020, RAPID
-  prints metal parts on base, and KIHOMAC reverse-engineers and builds parts for aging aircraft in Layton.
+- **P5:** the customer is in Utah. The F-22 program director and product support manager positions moved to Hill in 2020,
+  RAPID has had a metal powder-bed printer on base since at least 2022, and KIHOMAC reverse-engineers and builds parts for aging aircraft in Layton.
 - **P6:** Weather Stream builds sounders with 118 and 183 GHz channels, the horn's band, and won a NOAA award in Aug
   2026; the horn's designers (CU Boulder) and testers (NIST) are nearby. Muon Space, the other sounder maker in that
   NOAA round, has not published its bands.
@@ -121,13 +123,15 @@ then the higher value.
   speaking on the part or its family; otherwise a role. Staff at government labs, agency research centers and the
   lab's partners are never named (CLAUDE.md). Titles from 2016-2019 sources may be out of date.
 - **No contact details**: no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Sources** are public pages read on 2026-12-17 and 18. `verified`: every fact stated in the row was read on a
-  source page, and open questions are listed in its notes as such. `partly verified`: the notes name the claim
-  that could not be confirmed (four rows: ATI, whose tank paper now sits behind a bot check; Woodward's in-house rig
-  tests; Collins' production nozzle printing; Phantom Space's current engine supplier). A second pass re-read 12
-  rows already labeled `verified` and corrected 14 claims in them (dates, sites, wording; no score changed), so
-  expect a few errors of detail in rows not re-read. Pages that refuse the runner (af.mil, dla.mil,
-  lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
+- **Sources** are public pages read on 2026-12-17 and 18. Every row was read twice: when it was written, and again
+  on 18 Dec against its own sources. The second reading corrected dates, sites and wording in most rows and changed
+  five scores (Solar Turbines, Honeywell, Wencor, and Agile for P1 and P2). `verified`: every fact stated in the
+  row was read on a source page; open questions and the lab's own proposals are marked "Open" or "proposal" in the
+  notes. `partly verified` (three rows): a stated fact rests on a reading that could not be repeated. The SDL tank
+  paper now sits behind a bot check, so its proof and burst figures are as the reference-parts catalog recorded them
+  on 13 Dec, and ATI's share of the printing is from the first reading; GE's own pages don't name the tip's alloy
+  (CoCr is the catalog's). Pages that refuse the runner (af.mil, dla.mil, lockheedmartin.com and others) were read
+  through the lab's browser route via a lab Pi.
 - **Volumes** are thread 1's estimates ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570),
   PR #591): each part's total and exact-part rows of its `market/part_volumes.csv` at `d9b69bc6`, plus any figure
   specific to the target. The file stays on thread 1's branch; to rebuild, pass it with `--volumes <file>

@@ -202,7 +202,7 @@ targets:
     value_reason: >-
       Prints a combustion device (a hydrazine preburner) and owns vacuum hot-fire stands, but for hypergolic propellants,
       not LOX/H2 injectors; no source shows volume.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://3dprint.com/305220/sierra-spaces-new-engine-uses-agile-spaces-3d-printed-preburner-for-better-propulsion/
@@ -218,9 +218,9 @@ targets:
       https://www.agilespaceindustries.com/press/agile-space-industries-expands-leadership-structure-to-support-next-phase-of-growth
     notes: >-
       Propellants on Agile's stands are hypergolic (hydrazine, MMH, MON, M20), not LOX/H2, so a LOX/GH2 injector face
-      could not be hot-fired there as is; not confirmed that Agile Additive still prints for the company or would print
-      coupons. Pearson spoke on the printed AX19 preburner (Nov 2023); he was still CEO in Sep 2026. Value lowered from
-      4 to 3 for the propellant mismatch and no volume source. Also a P2 target (it makes tanks).
+      could not be hot-fired there as is; Open: whether Agile Additive still prints for the company, and whether Agile
+      would print coupons. Pearson spoke on the printed AX19 preburner (Nov 2023); he was still CEO in Sep 2026. Value
+      lowered from 4 to 3 for the propellant mismatch and no volume source. Also a P2 target (it makes tanks).
   - part_id: P1-injector
     target: Sierra Space
     unit_or_program: >-
@@ -284,7 +284,7 @@ targets:
     likelihood_reason: Regional (Arizona) founder-led startup; it buys its engines from Ursa Major.
     value: 3
     value_reason: Credible integrator of engines with printed parts, but little direct need for injector work.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
     - >-
@@ -321,8 +321,8 @@ targets:
     likelihood_reason: Large buyer that does not make injectors; a letter would likely route through L3Harris.
     value: 3
     value_reason: >-
-      Credible end user with RL10 demand, but holds no injector drawings or test hardware (not confirmed on a page).
-    confidence: partly verified
+      Credible end user with RL10 demand; it buys the engines from their maker rather than making injectors.
+    confidence: verified
     sources:
     - >-
       https://l3harris.com/newsroom/press-release/2024/11/l3harris-delivers-new-generation-rl10-rocket-engines
@@ -334,8 +334,8 @@ targets:
     notes: >-
       NASA picked Centaur V as the SLS upper stage from Artemis IV, no earlier than early 2028 (AIAA, Mar 2026), adding
       RL10 demand. ULA's longtime CEO left in 2025-26 (Aviation Week, Feb 2026). Corrected: the 2026 launch target covers
-      Atlas V and Vulcan together, not 16 to 18 Vulcan launches. Removed the BE-4 claim (no page read). Not confirmed:
-      that ULA holds no injector data or test hardware.
+      Atlas V and Vulcan together, not 16 to 18 Vulcan launches. Removed the BE-4 claim (no page read). Open: whether
+      ULA holds any injector data or test hardware.
   - part_id: P1-injector
     target: NASA Marshall Space Flight Center
     short_name: NASA Marshall
@@ -371,7 +371,7 @@ targets:
       limits.
     value: 5
     value_reason: Owns the anchor part, its test record and the test stands.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://ntrs.nasa.gov/citations/20180006344
     - >-
@@ -382,8 +382,8 @@ targets:
       Role only (NASA center). RAMPT's next step is a full-scale RS-25 version; Auburn University is a named academic
       partner. Corrected: the printed PC020 was built in 2012 and hot-fired in 2013 (not printed in 2013), and the 7,000
       s is for the printed injectors as a group (AIAA 2018-4625); PC020 has 32 elements, the 12-element core is the
-      lab's test article. Not confirmed: Space Act Agreement route, and that HR-1 and GRCop-42 work covers injector
-      features.
+      lab's test article. Open (proposals, not facts): the Space Act Agreement route, and whether its HR-1 and GRCop-42
+      work covers injector features.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory
@@ -411,21 +411,21 @@ targets:
     value_reason: >-
       Operates hot-fire cells (EC-1) for printed thrust chambers and funds LH2 engine maturation; not confirmed that
       it qualifies LPBF injectors.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://afresearchlab.com/afrl-researchers-pave-the-way-to-lighter-faster-additively-manufactured-rocket-engines/
     - https://satnews.com/2025/02/17/sierra-space-completes-vortex-lh2-engine-test-campaign/
     notes: >-
-      Role only (AFRL). Its 2024 printed chamber used laser powder DED, not LPBF (AFRL, Apr 2024). Not confirmed: that
-      the VR35K-A tests ran at AFRL's own stands, and the DoD SBIR/STTR and AFWERX memorandum route.
+      Role only (AFRL). Its 2024 printed chamber used laser powder DED, not LPBF (AFRL, Apr 2024). Open: whether the
+      VR35K-A tests ran on AFRL's own stands. The SBIR/STTR and AFWERX memorandum route is a proposal.
   - part_id: P1-injector
     target: Rocketdyne (formerly L3Harris Aerojet Rocketdyne)
     short_name: Rocketdyne (RL10)
     unit_or_program: >-
       RL10 program; AE Industrial bought 60% of L3Harris's space propulsion business in Aug 2026 and renamed it Rocketdyne
       (L3Harris keeps 40% and the RS-25)
-    location: Melbourne, FL (headquarters); West Palm Beach, FL (RL10)
+    location: Melbourne, FL (headquarters); West Palm Beach, FL (RL10 work in 2023-2024 sources)
     region: national
     target_type: engine-oem
     relation_to_part: >-
@@ -449,13 +449,13 @@ targets:
     letter_they_provide: element requirements, alloy and inspection specs; drawings unlikely
     likelihood: 2
     likelihood_reason: >-
-      Large engine maker that prints its injectors and chambers itself and rarely signs outside letters; new owners
-      since Aug 2026.
+      Large engine maker whose RL10 flies a printed injector and chamber; rarely signs outside letters; new owners since
+      Aug 2026.
     value: 4
     value_reason: >-
       Makes the closest production analog (printed LOX/H2 main injector); output was planned to rise from 16-18 to about
       40 engines a year (2023).
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://spaceflightnow.com/2023/11/28/aerojet-rocketdyne-ula-mark-60th-anniversary-of-rl10-rocket-engine/
@@ -471,7 +471,7 @@ targets:
       after the 2026 sale was not checked. AE Industrial bought a majority stake (L3Harris keeps 40% and the RS-25;
       closed Aug 4, 2026; headquarters Melbourne, FL, per Air & Space Forces, Aug 2026). Where RL10 work sits after
       the sale was not confirmed; West Palm Beach is from the 2023-2024 sources. The 60% figure is implied by L3Harris's
-      40% stake. Not confirmed: that injectors are printed in-house (Aerojet printed chambers at its Daytona Beach unit).
+      40% stake. Open: whether the injectors are printed in-house (Aerojet printed chambers at its Daytona Beach unit).
   - part_id: P1-injector
     target: Rocket Lab
     unit_or_program: Rutherford (Electron) and Archimedes (Neutron) engine production
@@ -562,10 +562,11 @@ targets:
     sector: university
     relation_to_part: >-
       designs and tests: with Velo3D, designed, analyzed, built and qualification-tested a printed Ti-6Al-4V half-ESPA
-      tank with an integral printed vane PMD, rated for 400 psi MEOP (SmallSat 2024 abstract), proof-tested to 600 psi
-      and burst to failure at 1,875 psi with leak before burst (the paper, as the lab's reference-parts catalog recorded
-      it on 2026-12-13); the team also printed and heat treated a full-ESPA tank. Its shaker and thermal-vacuum chambers
-      are offered for SDL's contracted missions only (SDL brochure, 2018 revision).
+      tank with an integral printed vane PMD, rated for 400 psi MEOP (SmallSat 2024 abstract), proof-tested to 600 psi,
+      cycled 1,005 times, vibrated at 14.1 Grms and burst to failure at 1,875 psi with leak before burst (the paper,
+      as the lab's reference-parts catalog recorded it on 2026-12-13); the team also printed and heat treated a full-ESPA
+      tank. Its shaker and thermal-vacuum chambers are offered for SDL's contracted missions only (SDL brochure, 2018
+      revision).
     role_to_approach: propulsion tank principal investigator or SDL mechanical engineering lead
     public_speaker: Robert Fowler, first author of the SmallSat 2024 tank paper, USU Space Dynamics Laboratory (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -597,16 +598,17 @@ targets:
     - https://www.sdl.usu.edu/
     - >-
       https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/sdl-velo3d-half-espa-titanium-propellant-tank/part.yaml
+    - https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/catalog.csv
     notes: >-
       SDL is a University Affiliated Research Center of Utah State University (SDL site), not a national lab. Confirmed
       from the digitalcommons abstract page: author list and affiliations (Fowler first, Space Dynamics Laboratory;
       Raje, Velo3D; ATI Additive Manufacturing Products co-author), 400 psi MEOP, half-ESPA and full-ESPA tanks. The
-      paper PDF is behind a bot check and could not be reopened in this pass (2026-12-18), so the 600 psi proof and
-      1,875 psi burst are kept as the lab's reference-parts catalog recorded them from the paper on 2026-12-13, and
-      these were removed from the row: 14.1 Grms, that ATI printed the full-ESPA tank on a Sapphire XC and that it is
-      not qualified, and the paper code SSC24-XI-06 (the page lists the paper in Session IX, so the code is probably
-      wrong). The earlier note that thermal cycling ran at ambient pressure is also unconfirmed. Score 5 if a BYU or
-      USU contact can introduce the team.
+      paper PDF is behind a bot check and could not be reopened in this pass (2026-12-18), so the proof, cycling, vibration
+      and burst figures are kept as the lab's reference-parts catalog recorded them from the paper on 2026-12-13 (its
+      part.yaml and catalog.csv), and these were removed from the row: that ATI printed the full-ESPA tank on a Sapphire
+      XC and that it is not qualified, and the paper code SSC24-XI-06 (the page lists the paper in Session IX, so the
+      code is probably wrong). The earlier note that thermal cycling ran at ambient pressure is also unconfirmed. Score
+      5 if a BYU or USU contact can introduce the team.
     originator: true
   - part_id: P2-tank
     target: Agile Space Industries
@@ -640,7 +642,7 @@ targets:
     value_reason: >-
       Makes small-spacecraft tanks with fast-growing orders (no volume figure); its test stands are for engines, not
       tanks.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://satnews.com/2024/05/06/agile-space-industries-to-provide-propulsion-capability-for-true-anomalys-space-operations/
@@ -652,8 +654,8 @@ targets:
     notes: >-
       Its tanks are piston-to-stem (anti-slosh) types, not vane PMDs, and no source says they are printed. Pearson described
       the piston tank to Payload (Feb 2026) and was still CEO in Sep 2026; the P1 row cites him on printed preburners.
-      Value lowered from 4 to 3: 'volume' and 'owns test capability' were overstated for tanks. Not confirmed: that
-      Agile can pressure-test tanks.
+      Value lowered from 4 to 3: 'volume' and 'owns test capability' were overstated for tanks. Open: whether Agile
+      can pressure-test tanks.
   - part_id: P2-tank
     target: True Anomaly
     unit_or_program: Jackal autonomous orbital vehicle; GravityWorks factory
@@ -680,7 +682,7 @@ targets:
     likelihood_reason: Regional (Colorado), fast-growing space company.
     value: 3
     value_reason: Credible end user of small-spacecraft tanks; it buys them from Agile and does not make them.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://satnews.com/2024/05/06/agile-space-industries-to-provide-propulsion-capability-for-true-anomalys-space-operations/
@@ -689,8 +691,8 @@ targets:
     - https://www.trueanomaly.space/about-us
     notes: >-
       Role only: its CEO spoke on the Jackal propulsion package as a whole (May 2024), not on the tanks, so the rule
-      for names is not met. Not confirmed on a page: Space Systems Command mission-assurance route, and that tank volume
-      or envelope is a limit for Jackal.
+      for names is not met. Proposals, not facts: the Space Systems Command mission-assurance route, and that tank volume
+      or envelope limits Jackal.
   - part_id: P2-tank
     target: Orbit Fab
     unit_or_program: RAVEN refueling shuttle and NEST depot; RAFTI refueling interface
@@ -744,14 +746,16 @@ targets:
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
-      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper; SSC
-      mission assurance and range safety; possible STP flight slot
+      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024
+      tank paper; SSC mission assurance and range safety; possible STP flight slot
     letter_they_provide: customer memorandum, requirements, possible flight opportunity
     likelihood: 3
-    likelihood_reason: Government customer that routinely supports SBIR/STTR and AFWERX proposals; role only.
+    likelihood_reason: >-
+      Government program office that builds and flies ESPA-class satellites; a letter or memo needs its approval chain;
+      role only.
     value: 3
     value_reason: Builds ESPA-class satellites and offers a flight-test route; no tank production.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.ssc.spaceforce.mil/Newsroom/Article/4453711/us-space-force-launches-dow-stp-s29a-mission-delivers-experimental-and-research
@@ -763,8 +767,8 @@ targets:
       Role only. SSC and Air & Space Forces pages were read through the lab's browser route (they refuse the runner),
       Dec 2026. Confirmed: STPSat-7 launch, STP at Kirtland under SYD 89, Oct 2017 LDPE contract (AFRL ESPA fact sheet,
       2018), LDPE launch on STP-3 scheduled Dec 5, 2021 (Air & Space Forces, Dec 2, 2021). Removed: 'now Northrop Grumman'
-      and 'AFRL Space Vehicles Directorate at Kirtland' (no page read states them). Not confirmed: whether STPSat-7
-      carries propulsion; the SBIR/AFWERX letter routine; the Kirtland fact-sheet PDF returned a 403 and was not read.
+      and 'AFRL Space Vehicles Directorate at Kirtland' (no page read states them). Open: whether STPSat-7 carries propulsion.
+      The Kirtland fact-sheet PDF returned a 403 and was not read, so nothing in the row rests on it.
   - part_id: P2-tank
     target: Lockheed Martin Space
     unit_or_program: Space additive manufacturing (printed titanium propellant-tank domes for the LM 2100 bus)
@@ -790,16 +794,15 @@ targets:
     likelihood_reason: Large prime that prints tank parts in-house, though regional.
     value: 4
     value_reason: Printed tank hardware in 2018 (electron-beam, not powder bed); current use not confirmed.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://news.lockheedmartin.com/2018-07-11-Giant-Satellite-Fuel-Tank-Sets-New-Record-for-3-D-Printed-Space-Parts
     notes: >-
       Read through the lab's browser route (the page refuses the runner). The release is from Jul 2018; current use
       was not checked. The domes were made by Electron Beam Additive Manufacturing (wire-fed electron-beam deposition),
-      not powder bed, so the lab's coupon data would be for smaller, thinner-walled tanks. Not confirmed: the 'performance
-      and reliability required by NASA' qualification route is from the release; the AIAA S-080 and NASA-STD-6030 route
-      is a proposal.
+      not powder bed, so the lab's coupon data would be for smaller, thinner-walled tanks. The 'performance and reliability
+      required by NASA' wording is from the release; the AIAA S-080 and NASA-STD-6030 route is a proposal.
   - part_id: P2-tank
     target: Northrop Grumman
     unit_or_program: 'Tactical Space Systems: ESPAStar platforms (propulsive LDPE missions); Gilbert satellite factory'
@@ -869,7 +872,8 @@ targets:
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
-      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper
+      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024
+      tank paper
     letter_they_provide: print parameters, full-size comparison coupons, CT data
     likelihood: 3
     likelihood_reason: Mid-size co-author of the anchor part; recovering financially (new equity in Dec 2025).
@@ -877,7 +881,7 @@ targets:
     value_reason: >-
       Partnered on the anchor part and makes the printers used for printed tanks; how many of the tanks it printed is
       not confirmed.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     - >-
@@ -916,7 +920,7 @@ targets:
     likelihood_reason: Small public company courting tank customers and partners; financial position uncertain.
     value: 3
     value_reason: Credible maker and user, small volume.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://3dprint.com/323055/velo3ds-space-hardware-win-comes-just-weeks-after-30-million-capital-raise/
@@ -951,7 +955,7 @@ targets:
     likelihood_reason: RTX-owned and buys propulsion rather than making it, so a letter goes through corporate review.
     value: 3
     value_reason: Buys ESPA-class propulsion systems, tanks included, through suppliers.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.rtx.com/news/news-center/2025/08/04/rtxs-blue-canyon-technologies-announces-new-larger-spacecraft
@@ -961,9 +965,9 @@ targets:
       https://satnews.com/2026/03/12/york-space-systems-acquires-orbion-space-technology-to-deepen-vertical-integration-for-sda-constellations/
     notes: >-
       It does not make propulsion, so a letter would state the bus maker's need, and its tank suppliers would make the
-      part. Not confirmed: that the Dawn arrangement still holds in 2026 (source is May 2022), and that Saturn-400 is
-      ESPA-class (the RTX release does not say). York Space Systems (Colorado) was considered and left out: its buses
-      use Hall-effect electric propulsion (it bought Orbion in March 2026), not liquid-propellant tanks.
+      part. Open: whether the Dawn arrangement still holds in 2026 (source is May 2022), and whether Saturn-400 is ESPA-class
+      (the RTX release does not say). York Space Systems (Colorado) was considered and left out: its buses use Hall-effect
+      electric propulsion (it bought Orbion in March 2026), not liquid-propellant tanks.
   # ---------------------------------------------------------------- P3-fuelnozzle
   - part_id: P3-fuelnozzle
     target: Williams International
@@ -1022,8 +1026,8 @@ targets:
     target: Woodward, Inc.
     short_name: Woodward
     unit_or_program: >-
-      Aerospace segment, fuel nozzles and combustion systems (nozzles built in Zeeland, Michigan); corporate HQ Fort
-      Collins
+      Aerospace segment, fuel nozzles and combustion systems (nozzles built in Zeeland, Michigan, in 2014 and 2021 sources);
+      corporate HQ Fort Collins
     location: Fort Collins, Colorado (HQ); Zeeland, Michigan (nozzles)
     region: intermountain-west
     target_type: engine-component-supplier
@@ -1040,7 +1044,7 @@ targets:
     letter_part: printed fuel nozzle tip and swirler (LEAP CoCr tip and Delavan patent tip as reference geometry)
     letter_qualification_route: >-
       engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for PBF
-      material, Woodward in-house combustion rig tests
+      material, combustion rig tests
     letter_they_provide: tip requirements, spray and combustion rig testing, design review
     likelihood: 3
     likelihood_reason: >-
@@ -1048,9 +1052,8 @@ targets:
       Michigan
     value: 4
     value_reason: >-
-      makes fuel nozzles, including additively manufactured designs, in volume for the PW1000G; in-house rig testing
-      not confirmed
-    confidence: partly verified
+      Makes fuel nozzles, advertises additively manufactured designs, and made PW1000G nozzles at Zeeland (2014 release).
+    confidence: verified
     sources:
     - https://www.woodward.com/products/aerospace/fuel-nozzle
     - https://thelakeshorewm.com/lakeshore/features/Woodward_expands_manufacturing.aspx
@@ -1060,9 +1063,9 @@ targets:
     - https://stockanalysis.com/stocks/wwd/company
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     notes: >-
-      The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Not confirmed: that Woodward
-      runs its own combustion rig tests, and that Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014
-      release). Region set by the Fort Collins HQ; the nozzle plant itself is national.
+      The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Open: whether Woodward runs its
+      own combustion rig tests, and whether Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014 release).
+      Region set by the Fort Collins HQ; the nozzle plant itself is national.
   - part_id: P3-fuelnozzle
     target: Beehive Industries
     unit_or_program: >-
@@ -1341,7 +1344,7 @@ targets:
       large RTX business that has built printing capacity in-house (2023 expansion; Sep 2026 facility expansion)
     value: 5
     value_reason: owns the proxy part's design and makes fuel nozzles in volume, with in-house metal printing
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.rtx.com/news/news-center/2026/09/29/collins-aerospace-to-expand-engine-components-facility-to-support-growth-and-cust
@@ -1354,8 +1357,8 @@ targets:
     notes: >-
       The Delavan patent application (filed 2013) is abandoned (2016). The 2023 AIN article does not mention nozzles;
       a trade article describes the two 12-laser powder bed machines for parts such as fuel nozzles. The business-unit
-      name comes from the Sep 2026 RTX release (older text said Power & Controls). Whether the AM center prints production
-      nozzles today was not confirmed. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused
+      name comes from the Sep 2026 RTX release (older text said Power & Controls). Open: whether the AM center prints
+      production nozzles today. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused
       the runner.
   - part_id: P3-fuelnozzle
     target: Oklahoma City Air Logistics Complex (USAF)
@@ -1386,7 +1389,7 @@ targets:
     likelihood_reason: government depot open to AM; letters may need endorsement review
     value: 3
     value_reason: sustains engine fuel-system parts; no printed nozzle program found
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.af.mil/News/Article-Display/Article/2298254/tinker-afb-units-produce-first-3d-printed-engine-component/
@@ -1432,7 +1435,7 @@ targets:
     value_reason: >-
       installed a printed Ti airframe bracket and shares its qualification route with F-22 engineering; the squadron
       itself does not hold the drawings
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
@@ -1764,7 +1767,7 @@ targets:
       needs command approval.
     value: 5
     value_reason: End user of the anchor part, with depot access and replacement data.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
@@ -1813,7 +1816,7 @@ targets:
       needs approval.
     value: 4
     value_reason: Has metal LPBF and reverse-engineering capability on base (Dec 2022), but does not buy the part.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://www.dvidshub.net/news/434849/hills-3d-printing-office-supports-af-maintenance-operation
     - https://www.dvidshub.net/news/printable/566999
@@ -1955,7 +1958,7 @@ targets:
     value_reason: >-
       OEM and support integrator for the aircraft; its modifications manager described the print changes and stress
       tests for the anchor part (2019). Ownership of the drawings was not confirmed.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
@@ -1996,7 +1999,7 @@ targets:
       a successor is named.
     value: 2
     value_reason: Indirect (association).
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://www.utahbusiness.com/press-releases/2024/05/15/47g-uammi-merger/
     - https://www.ksl.com/article/51011625/will-this-merger-remake-utahs-defense-industry

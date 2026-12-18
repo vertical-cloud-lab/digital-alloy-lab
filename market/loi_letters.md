@@ -13,9 +13,10 @@ statement and signature); only the body is written out here.*
 ## P1-injector: printed injector cores
 
 **Fits:** rocket engine and thruster makers that print engine hardware, and launch companies that buy their
-engines. Top targets: Agile Space Industries (Durango, CO), Ursa Major (Berthoud, CO), Sierra Space (Louisville,
-CO), Phantom Space (Tucson, AZ; it buys its engines, so pick "buys" in the first paragraph). Whether Ursa Major and
-Sierra Space print their injectors is not public; ask on the call. For NASA Marshall, which made the PC020, use the
+engines. Top targets: Ursa Major (Berthoud, CO), Sierra Space (Louisville, CO), Phantom Space (Tucson, AZ; it buys
+its engines, so pick "buys" in the first paragraph), Agile Space Industries (Durango, CO; its stands burn hypergolic
+propellants, so ask for CT or cold-flow checks rather than a hot-fire). Whether Ursa Major and Sierra Space print
+their injectors is not public; ask on the call. For NASA Marshall, which made the PC020, use the
 variant at the end. No Utah maker of liquid-engine injectors was found.
 
 [Organization] [designs and builds / buys] [liquid rocket engines / thrusters] whose injectors are [printed in
@@ -49,10 +50,10 @@ technical review or test time, if the center can offer either. No purchase langu
 
 ## P2-tank: printed titanium tank walls and vanes
 
-**Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it designed and
-qualified the reference tank, so open with "[Organization] designed and qualified the half-ESPA tank" and drop
-the "Volume" paragraph unless SDL builds tanks for others), Agile Space Industries (Durango, CO), Orbit Fab
-(Lafayette, CO), True Anomaly (Centennial, CO).
+**Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it co-designed and
+qualified the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank
+with Velo3D" and drop the "Volume" paragraph unless SDL builds tanks for others), Agile Space Industries (Durango,
+CO; its tanks are piston types, not vane PMDs), Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO).
 
 [Organization] builds [ESPA-class spacecraft / propulsion systems] that carry hydrazine or green-propellant
 tanks. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test
@@ -141,7 +142,7 @@ support]; [cost share, $ or hours].
 
 **Fits:** the depot and the offices that fund and approve its parts, and the prime that holds the design data.
 Top targets: Ogden ALC's 574th AMXS (the F-22 depot) and RAPID lab, the AFLCMC F-22 Division (its program director
-and product support manager sit at Hill), KIHOMAC (Layton, UT). For an AFWERX Phase II proposal, the signer's office
+and product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT). For an AFWERX Phase II proposal, the signer's office
 fills in AFWERX's Government Engagement Memorandum (see `loi_template.md`) and this text is its content; a Phase I
 needs no memo.
 
@@ -151,7 +152,7 @@ aluminum spares on a desktop laser powder-bed fusion machine in Utah.
 
 **The need.** Small aircraft parts with long lead times, obsolete sources or corrosion problems. The titanium
 F-22 cockpit kick-panel bracket that the 574th Aircraft Maintenance Squadron installed in December 2018, replacing
-an aluminum part that was being replaced 80 percent of the time at depot, is the model. As a first article we
+an aluminum part that was being replaced 80 percent of the time during maintenance, is the model. As a first article we
 would review the lab's print of that bracket at 0.6 scale, and then [parts we name].
 
 **Volume.** <!-- VOL:P5-kickbracket -->[Drafter's note, delete before sending: printed metal spare parts a year for US military aircraft (est.): 1,300-20,000 (mid 5,000); depots and MRO shops, F-22 kick-panel brackets a year: 10-60 (mid 24) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> The need covers [N] parts across [fleet], [N] of which
