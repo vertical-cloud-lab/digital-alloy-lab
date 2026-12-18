@@ -452,3 +452,30 @@ def block_with_ports(L, W, H, ports, holes=(), fillet=0.0):
     for u, v, d in holes:
         s = s.cut(cq.Workplane("XY").workplane(offset=-H / 2 - 1).center(u, v).circle(d / 2).extrude(H + 2))
     return s
+
+
+def propeller_shaft(D, L, cone_len=0.0, taper=1 / 12, nut_d=None, nut_len=None, fwd_flange=None, aft_flange=None, bore=0.0):
+    """A plain propeller (tail) shaft along +X from the forward end (x 0) to the aft end (x L): a cylinder of
+    diameter D, then either an aft cone of length cone_len tapering `taper` on diameter (1:12 by default) toward the
+    propeller with a threaded nut end (a plain cylinder of nut_d x nut_len, inside L), or, with aft_flange=(od, t),
+    an integral flange at the aft end for a bolted (controllable-pitch) hub. fwd_flange=(od, t) adds an integral
+    coupling flange at x 0..t; bore > 0 drills a central bore through. Journals, liners and keyways are not drawn
+    (added for issue 574's laser-cladding repairs, where the clad journals were machined back to D)."""
+    # one profile in the XY plane (y = radius), revolved about the X axis: no booleans, so no tangent faces to fuse
+    r_in = bore / 2 if bore > 0 else 0.0
+    pts = [(0.0, r_in)]
+    if fwd_flange:
+        od, t = fwd_flange
+        pts += [(0.0, od / 2), (t, od / 2), (t, D / 2)]
+    else:
+        pts += [(0.0, D / 2)]
+    if aft_flange:
+        od, t = aft_flange
+        pts += [(L - t, D / 2), (L - t, od / 2), (L, od / 2), (L, r_in)]
+    else:
+        nut_d = nut_d if nut_d is not None else 0.6 * D
+        nut_len = nut_len if nut_len is not None else 0.35 * D
+        x_cone = L - nut_len - cone_len
+        d_small = D - taper * cone_len
+        pts += [(x_cone, D / 2), (x_cone + cone_len, d_small / 2), (x_cone + cone_len, nut_d / 2), (L, nut_d / 2), (L, r_in)]
+    return cq.Workplane("XY").polyline(pts).close().revolve(360.0, (0, 0, 0), (1, 0, 0))

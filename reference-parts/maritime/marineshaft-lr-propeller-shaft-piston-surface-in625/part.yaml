@@ -1,0 +1,135 @@
+slug: marineshaft-lr-propeller-shaft-piston-surface-in625
+part: Propeller shaft (Ø539 x 17,529 mm), damaged piston surface rebuilt with two layers of Inconel 625 by laser
+  cladding (LR-approved repair plan)
+catalog_id: marineshaft-lr-propeller-shaft-piston-surface-in625
+generated_utc: '2026-12-18T15:09:27Z'
+fidelity:
+  grade: D
+  reason: S1 states only the envelope (Ø539 x 17,529 mm) and the cladding; where the piston surface is, the shaft's
+    ends and its bore are not described, so a plain shaft with typical flanges is drawn (the stated envelope and
+    a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder laser cladding (DED) of Inconel 625, two layers, on the shaft's piston surface; machined to the
+  original size
+material: HSLA steel
+sources:
+  S1:
+    title: MarineShaft repaired propeller shaft, replaced yoke (MarineShaft press release)
+    org: Ship Technology (GlobalData)
+    date: undated (page seen 2026-12-18)
+    url: https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/marineshaft-repaired-propeller-shaft-replaced-yoke/
+    license: copyrighted, cited only
+    used_for: '''a ship propeller shaft (Ø539 x 17529mm) with damages to the piston surface''; repair plan approved
+      by LR; two layers of Inconel 625 by laser cladding, machined to the original size; penetrant inspection before
+      machining; independent NDT by FORCE Technology; new yoke in S355 from the customer''s drawings; under 20 working
+      days. Read with a fetch tool because the page refuses the runner'
+dimensions:
+  D:
+    value: 539.0
+    unit: mm
+    source: 'S1 stated: Ø539 mm'
+    uncertainty: +-0 (stated)
+  L:
+    value: 17529.0
+    unit: mm
+    source: 'S1 stated: 17,529 mm long'
+    uncertainty: +-0 (stated)
+  n_layers:
+    value: 2
+    unit: count
+    source: 'S1 stated: two layers of Inconel 625'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: 0.8 mm per layer, the figure MarineShaft gives for its laser cladding in other case notes'
+    uncertainty: +-0.3 mm
+  fwd_flange_od:
+    value: 900.0
+    unit: mm
+    source: 'est.: integral forward coupling flange, about 1.7 shaft diameters'
+    uncertainty: +-15 %
+  fwd_flange_t:
+    value: 110.0
+    unit: mm
+    source: 'est.: flange thickness, about 0.2 shaft diameters'
+    uncertainty: +-20 %
+  aft_flange_od:
+    value: 1000.0
+    unit: mm
+    source: 'est.: aft flange for a bolted hub (the replaced yoke suggests a controllable-pitch propeller; our reading)'
+    uncertainty: +-20 %
+  aft_flange_t:
+    value: 120.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 %
+  bore:
+    value: 150.0
+    unit: mm
+    source: 'est.: central bore for a pitch-control oil tube (a controllable-pitch shaft is hollow; not stated)'
+    uncertainty: +-50 %
+plausible_features:
+- integral forward and aft flanges (a bolted controllable-pitch hub at the aft end is our reading of the replaced
+  yoke)
+- a 150 mm central bore for the pitch-control oil tube
+- no journals, liners or keyways drawn
+- shaft steel drawn as HSLA steel (7.85 g/cm3); the grade is not stated
+pins_down:
+- the shaft is Ø539 mm and 17,529 mm long (S1)
+- two layers of Inconel 625 by laser cladding on the damaged piston surface, machined to the original size (S1)
+- Lloyd's Register approved the repair plan; FORCE Technology did the independent NDT; under 20 working days (S1)
+still_guessed:
+- where along the shaft the piston surface is, and its length
+- the shaft's ends, flanges and bore
+- the vessel (not named)
+model:
+  bbox_mm:
+  - 17529.0
+  - 1000.0
+  - 997.204
+  volume_mm3: 3801263314.5
+  valid_solid: true
+  mass_g_in_original_material: 29839917.0
+  mass_g_in_AlSi10Mg: 10149373.0
+  stl_triangles: 672
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0065
+      up_axis: y
+      turn_deg: 21.0
+      footprint_mm:
+      - 16704.23
+      - 7166.25
+      height_mm: 1000.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.002
+      up_axis: y
+      footprint_dia_mm: 17554.65
+      height_mm: 1000.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0012
+      up_axis: y
+      footprint_dia_mm: 17554.65
+      height_mm: 1000.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0065
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0065x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-lr-propeller-shaft-piston-surface-in625.step
+  stl: marineshaft-lr-propeller-shaft-piston-surface-in625.stl
+  render: render.png
+notes: The yoke that was replaced at the same time was machined new in S355 from the customer's drawings (S1); it
+  is not a printed part and is not modeled. The same press release describes a second shaft (Ø340 x 15,166 mm, BV-approved)
+  that was cold straightened and given a new coupling, with no cladding, so it is not cataloged.
+section_suggestion: the shaft is 0.54 m across and 17.5 m long; a full-size 11 mm radial slab through the outer
+  few millimeters (Inconel 625 over steel, about 100 x 20 x 11 mm) fits T3
