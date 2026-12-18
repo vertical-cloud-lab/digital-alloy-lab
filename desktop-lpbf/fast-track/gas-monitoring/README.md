@@ -23,7 +23,7 @@ The rows other files take in:
 |---|---|
 | [`../parts.csv`](../parts.csv) | G2c (changeover), G2d (cylinder transducers), G4b (HEPA gauge), G5b (span gas), G5c (spare cell), G6b (box-pressure transmitter), C3b (second analog board) |
 | [`../control/make_tables.py`](../control/make_tables.py) → [`../control/io-list.csv`](../control/io-list.csv) | G-14 to G-17: the four 4-20 mA inputs (the box transmitter on the MCC 128's ch 6; the HEPA transmitter and the cylinder transducers on an MCC 118, C3b) |
-| [`../bom-full/lines/`](../bom-full/lines/) `gas-water.csv`, `electrical.csv` | the same parts as BOM lines, in the sub-assembly "Gas monitoring and changeover" (B0579-B0589), with their `later` rows in [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). They supersede [`../supply/bom-lines.csv`](../supply/bom-lines.csv), written while PR 473 was open |
+| [`../bom-full/lines/`](../bom-full/lines/) `gas-water.csv`, `electrical.csv` | the same parts as BOM lines, in the sub-assembly "Gas monitoring and changeover" (B0579-B0589), with their `later` rows in [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). |
 | §2.6 below | what the supervisor does with each signal, for the supervisor run (`ftctl` is not changed here) |
 | §3.3 below | the HEPA change point, for the written-procedures run's HEPA change procedure |
 

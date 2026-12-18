@@ -17,7 +17,7 @@ $500 in prose; the tables keep each page's own figure.
 |---|---|
 | this README | the choices and why; the receiving address (§8) and the storage plan (§9) |
 | [`powder-lot-record.md`](powder-lot-record.md) | FT-1's first lot record (powder-spec.md §8's form), filled in as far as the order allows |
-| [`../bom-full/lines/monitoring-safety.csv`](../bom-full/lines/monitoring-safety.csv) | P2-P6 as BOM lines, in the sub-assembly "Powder and lab tools" (B0590-B0598); the gas rows are in `gas-water.csv` and `electrical.csv`. [`bom-lines.csv`](bom-lines.csv), written while PR 473 was open, is superseded by them |
+| [`../bom-full/lines/monitoring-safety.csv`](../bom-full/lines/monitoring-safety.csv) | P2-P6 as BOM lines, in the sub-assembly "Powder and lab tools" (B0590-B0598); the gas rows are in `gas-water.csv` and `electrical.csv` |
 | [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv) | each new row's phase under the $35,000 cap (below) |
 | [`../parts.csv`](../parts.csv) | P2 (powder), P3 (vacuum oven), P4 (balance), P5 (sieve), P6 (blast cabinet); the gas rows are listed in the gas-monitoring README |
 | [`../shop/order_list.py`](../shop/order_list.py) → [`../shop/order-now.md`](../shop/order-now.md) | the new rows in the order list, their groups, and §6's stock part numbers |
