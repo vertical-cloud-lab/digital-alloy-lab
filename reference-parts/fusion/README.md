@@ -18,8 +18,8 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-17, draft):** 25 cataloged parts, each with a reconstruction (3 grade B, 5 C, 17 D). FT-1 pieces are
-cut for 13 of them ([`PRINT_FIRST.md`](PRINT_FIRST.md)), and [`ANCHORS.md`](ANCHORS.md) proposes three anchor part
+**Status (2026-12-18, draft):** 32 cataloged parts, each with a reconstruction (7 grade B, 7 C, 18 D). FT-1 pieces are
+cut for 18 of them ([`PRINT_FIRST.md`](PRINT_FIRST.md)), and [`ANCHORS.md`](ANCHORS.md) proposes three anchor part
 families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md).
 <!-- status:end -->
 
