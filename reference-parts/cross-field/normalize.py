@@ -45,8 +45,8 @@ MATERIAL_RULES = [
     (r"MAR-?M-?509", "MAR-M-509", "cobalt"),
     (r"Wirobond|remanium|Mediloy|Starbond|\bSP2\b|EOS\s*CobaltChrome\s*SP2|Co-?Cr-?(?:Mo-?)?W\b|CoCrW|CoCrMoW|"
      r"Co-?Cr-?W-?Mo|CoCrMo\s*W", "CoCr dental (Co-Cr-Mo-W)", "cobalt"),
-    (r"Co-?28Cr-?6Mo|CoCrMo|Co-?Cr-?Mo|F75\b|F1537|\bMP1\b|CobaltChrome\s*MP1", "CoCrMo", "cobalt"),
-    (r"[Cc]obalt[- ]chrom(?:e|ium)|\bCoCr\b|\bCo-?Cr\b|cobalt alloy|\bcobalt\b", "CoCr (grade not stated)", "cobalt"),
+    (r"Co-?28Cr-?6Mo|CoCrMo|Co-?Cr-?Mo|F75\b|F1537|\bMP1\b|CobaltChrome\s*MP1|cobalt[- ]chrom(?:e|ium)[- ]molybdenum", "CoCrMo", "cobalt"),
+    (r"cobalt[- ]chrom(?:e|ium)|(?<!Ni-)\bCoCr\b|(?<!Ni-)\bCo-?Cr\b|cobalt alloy|(?<![-\w])cobalt(?![-\w])", "CoCr (grade not stated)", "cobalt"),
     # --- titanium ------------------------------------------------------------------------------------------
     (r"Ti-?6Al-?4V\s*\(?ELI|Ti-?64\s*ELI|Ti6Al4V\s*ELI|Grade\s*23\b|ELI\s*(?:grade|titanium)|\bELI\b", "Ti-6Al-4V ELI", "titanium"),
     (r"Ti-?6Al-?4V|Ti\s*-?64\b|Ti\s*6-?4\b|Ti6Al4V|\bTC4\b|Grade\s*5\b|6Al-?4V", "Ti-6Al-4V", "titanium"),
@@ -84,10 +84,10 @@ MATERIAL_RULES = [
     (r"\bTZM\b", "TZM (Mo)", "refractory"),
     (r"C-?103\b", "C-103 (Nb)", "refractory"),
     (r"V-?4Cr-?4Ti|[Vv]anadium alloy", "V-4Cr-4Ti", "refractory"),
-    (r"tungsten|(?-i:\bW\b)(?![-/])|(?-i:\bW\s*\()", "W", "refractory"),
-    (r"tantalum|(?-i:\bTa\b)", "Ta", "refractory"),
-    (r"molybdenum|(?-i:\bMo\b)(?!-)", "Mo", "refractory"),
-    (r"niobium|(?-i:\bNb\b)(?!-)", "Nb", "refractory"),
+    (r"tungsten|(?-i:\bW\b)(?![-/]|\s*[0-9<>~.,])|(?-i:\bW\s*\()", "W", "refractory"),
+    (r"tantalum|(?-i:\bTa\b)(?!\s*[0-9<>~.,])", "Ta", "refractory"),
+    (r"(?<![-\w])molybdenum(?![-\w])|(?-i:\bMo\b)(?!-|\s*[0-9<>~.,])", "Mo", "refractory"),
+    (r"niobium|(?-i:\bNb\b)(?!-|\s*[0-9<>~.,])", "Nb", "refractory"),
     (r"refractory (?:metal|alloy)", "refractory (grade not stated)", "refractory"),
     (r"[Rr]henium", "Re", "refractory"),
     # --- steel (iron-base) ---------------------------------------------------------------------------------
@@ -117,7 +117,8 @@ MATERIAL_RULES = [
     (r"[Dd]uplex|\b2205\b|\bF51\b|\b22Cr\b|\bDSS\b|\blean duplex\b", "duplex", "steel"),
     (r"Eurofer\s*-?97|EUROFER", "Eurofer97 (RAFM)", "steel"),
     (r"\bRAFM\b|F82H|\bCLAM\b|reduced[- ]activation", "RAFM steel", "steel"),
-    (r"\bODS\b|oxide[- ]dispersion", "ODS steel", "steel"),
+    (r"\bODS\s+(?:steel|ferritic|Eurofer|RAFM|FeCrAl)|oxide[- ]dispersion[- ]strengthened\s+(?:steel|ferritic)|\b14YWT\b|\bMA956\b|\bPM2000\b|\b9Cr-?ODS\b|\b12Cr-?ODS\b", "ODS steel", "steel"),
+    (r"\bODS\b|oxide[- ]dispersion", "ODS alloy (base not stated)", "other"),
     (r"Grade\s*92|\bP92\b|\bT92\b", "Grade 92", "steel"),
     (r"Grade\s*91|\bP91\b|\bT91\b|9Cr-?1Mo", "Grade 91", "steel"),
     (r"[Aa]lloy\s*709|\b709\b", "Alloy 709", "steel"),
@@ -189,6 +190,8 @@ def materials(row):
         if fam not in fams:
             fams.append(fam)
     # generic "(grade not stated)" names are dropped when a specific alloy of the same family is also named
+    if "GRX-810" in names:
+        names = [n for n in names if n != "ODS alloy (base not stated)"]
     specific_fams = {_fam_of(n) for n in names if "not stated" not in n}
     names = [n for n in names if not ("not stated" in n and _fam_of(n) in specific_fams)]
     cls_fam = CLASS_FAMILY.get((row.get("material_class") or "").strip())
