@@ -1,7 +1,7 @@
 # FT-1 on a $35,000 hardware budget (issue 544)
 
 Sterling has **$35,000 for hardware now, labor excluded**. FT-1's full bill of materials (PR 473) comes to about
-$62,000 of hardware as the order rows stand. This is the cut plan that gets the first working FT-1 under $35,000,
+$72,000 of hardware as the order rows stand. This is the cut plan that gets the first working FT-1 under $35,000,
 with the Ø40 bed and the T3 bed's three sub-size tensile bars ([`t3.md`](t3.md)), and the list of everything that
 waits, with when each item would be bought.
 
@@ -34,9 +34,9 @@ the tables give each sum to the dollar.
   - **Windows PC (C1):** moves to later, as in issue 549's plan. The refurbished OptiPlex ($415) or CAEDM's PC ($0)
     is bought only if the controller misses its Jan 12 bench gate. The RTC4 card stays on the now list as the
     fallback.
-  - **Effect:** now rises by $207, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
+  - **Effect:** now rises by $205, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
     bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
-    these rows; each of its `now` totals is $207 higher with them.
+    these rows; each of its `now` totals is $205 higher with them.
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
@@ -102,14 +102,14 @@ the tables give each sum to the dollar.
 | Headroom under the cap | $43 | |
 | Now, if tax were charged on everything | $36,951 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$32,367** | |
-| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $7,211 | |
+| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet, the balance, the sieve, the glass-bead cabinet) | $7,211 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $28,276-28,766 | |
 | **Full machine, now + later** | **$66,375** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
-**order now about $15,000, order soon about $12,500, wait about $3,000** (each row's status there), plus about
-$3,500 of made pieces bought outside and build consumables that sit in its sections 5 and 5b. With the T3 bed in
+**order now about $15,500, order soon about $12,500, wait about $3,000** (each row's status there), plus about
+$3,000 of made pieces bought outside and build consumables that sit in its sections 5 and 5b. With the T3 bed in
 the now build, order now went up from about $13,500: G1b and all of G3b ([`t3.md`](t3.md#order-now-changes)).
 
 ## Issue 495: the build powder and its matching cut
@@ -118,11 +118,12 @@ Issue 495 (PR 517) put FT-1's build powder on the order list and added the gas m
 tools that `GAPS.md` found missing. Under the cap (Sterling's comment of Dec 17, 08:37 UTC):
 
 - **Now: the build powder,** 10 kg of AlSi10Mg (P2: PowderRange, from Additive Plus, $830 as source) and its hazmat
-  ground freight ($100, estimate). The lab's shelf powder (about 250 g, counted Dec 4) is less than the 400-825 g that
-  commissioning and the first five builds take (source: `lean/README.md`). Source, lot size and lot record:
+  ground freight ($100, estimate). The lab's shelf powder (about 250 g on the Dec 4 count; a draft EHS letter says about 2 kg, and the
+  two disagree: [`../../pareto/byu-built/inventory.csv`](../../pareto/byu-built/inventory.csv)) is less than the
+  400-825 g that commissioning and the first five builds take (source: `lean/README.md`). Source, lot size and lot record:
   [`../supply/README.md`](../supply/README.md) §1.
 - **The matching cut: G2b's header set and the second cylinder** ($680), with Sterling's news that FT-1's one
-  cylinder will already be a third in CB 154, pending EHS. See the bullet above and cut 21.
+  cylinder will already be a third in CB 154, pending EHS. See the bullet above and cut 20.
 - **The camera port block's bar** (B0555, $9.24) follows MON1 to `later`: MK-19b is made with the camera
   ([`../lean/README.md`](../lean/README.md), "Keep the ports' places clear").
 - **The dump stand MK-31** (designed for issue 495, [`../fab/README.md`](../fab/README.md)): its 2 in. of 3-1/2 in.
@@ -144,7 +145,9 @@ tools that `GAPS.md` found missing. Under the cap (Sterling's comment of Dec 17,
 - **Later, new rows:** the cylinder transducers (G2d) and the MCC 118 that reads them (C3b), the automatic changeover
   (G2c), the box and HEPA transmitters (G6b, G4b), span gas (G5b), a spare trace O₂ cell (G5c) and the vacuum
   drying oven (P3). The box gauge from PR 506 shows the box pressure until G6b, and the HEPA's change point is read
-  on it ([`../gas-monitoring/README.md`](../gas-monitoring/README.md) §3.3).
+  on it ([`../gas-monitoring/README.md`](../gas-monitoring/README.md) §3.3). **That gauge isn't in the $34,957:**
+  PR 506 (open) prices a Magnehelic 2010 at $79-92, more than the $43 of headroom. Until it is bought, nothing in the
+  now build reads the box pressure. The gauge is PR 506's to add, with a matching cut (for Sterling).
 - **Checks of owned items, at $0 now:** the lab's balance (P4), the lab's 63 µm sieve (P5) and a BYU shop's
   glass-bead cabinet (P6). If they fail, $2,305 moves to `now`, over the cap.
 
@@ -226,7 +229,7 @@ What each cut gives up:
 19. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
 20. **The powder's matching cut: G2b's second cylinder and header wait for EHS** ($680, risk 2): No second FT-1 cylinder or two-cylinder header: FT-1's one cylinder is already a third in CB 154, pending EHS. Until EHS allows a fourth on a manifold and $680 is found, a T3 build (about 1.6 cylinders) changes cylinders at about 60 % of the build (t3.md's untested fallback: laser off, plate hot, flow stopped a minute or two); the Ø40 bed runs on one cylinder. The second size-300 cylinder's rental and first fill (FT-1 rents one now).
 21. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
-22. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The 1 kg bottle stays sealed in the atomizer's powder storage in CB 154; the steel cans (B0500) are still bought for spent powder.
+22. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The build powder (P2.
 23. **HEPA pressure-drop transmitter (G4b)** ($300, risk 1): The HEPA's rise is read on the box gauge at the build's set flow (gas-monitoring 3.3), not across the housing, and isn't logged.
 24. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($595, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
 25. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
@@ -377,7 +380,8 @@ Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,
 <!-- END later -->
 
 Owned items with a check (bought only if the check fails): the Nilfisk vacuum ($3,190 if not), the Class D ($920),
-the respirators and filters ($131) and the powder cabinet ($665).
+the respirators and filters ($131), the powder cabinet ($665), and issue 495's balance, sieve and glass-bead cabinet
+(P4-P6, $2,305).
 
 ## By sub-assembly
 

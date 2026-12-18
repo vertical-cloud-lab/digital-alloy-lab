@@ -444,7 +444,8 @@ def md_summary(t, prow):
         f"| Now, if tax were charged on everything | {usd(t['now_total_if_tax_on_everything'])} | |",
         f"| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | "
         f"**{usd(t['later_hardware'])}** | |",
-        f"| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | "
+        f"| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet, "
+        f"the balance, the sieve, the glass-bead cabinet) | "
         f"{usd(t['later_if_owned_items_fail_checks'])} | |",
         f"| **Full machine, now + later** | **{usd(t['full_machine_hardware'])}** | |",
     ]
