@@ -160,6 +160,13 @@ SECTIONS = {
          "downward-facing recess when printed face down, or plain relief face up (the real cover is printed "
          "stainless; FT-1 prints it in 316L)"),
     ],
+    "spee3d-pc22-hemtt-tie-down-bow-shackle": [
+        ("eye-leg-top-108x47x11", "box", dict(x0=47, x1=155, y0=60, y1=107, z0=10, z1=21), 1.0,
+         "the top 11 mm of one leg and its eye at full size, 47 mm wide, printed cut face down: the oval leg's "
+         "rounded top running into the eye boss's flat face (trimmed to the plate's width) and its 30 mm machined "
+         "pin bore (the real shackle is cold-sprayed Al 6061; FT-1's AlSi10Mg tests the geometry, not a load "
+         "rating)"),
+    ],
     "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
         ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
          "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 "
