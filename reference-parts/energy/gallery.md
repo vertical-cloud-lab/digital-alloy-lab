@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-50 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+51 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 49.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 50.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -198,7 +198,7 @@ Sources: [S1](https://press.siemens.com/global/en/feature/siemens-sets-innovatio
 
 ## Oil and gas: downhole
 
-2 parts.
+3 parts.
 
 ### Baker Hughes pressure-temperature buffer tube for a wireline formation tester (printed, one metal, 7 parts in 1)
 
@@ -207,6 +207,14 @@ Sources: [S1](https://press.siemens.com/global/en/feature/siemens-sets-innovatio
 **Grade D** · Additive manufacturing (type not stated) plus heat treatment · Steel (grade not stated) · 150 × 22 × 22 mm · FT-1: 0.5x on T3 · status: production (launched 2016, per company) · [`baker-hughes-formation-testing-buffer-tube/`](baker-hughes-formation-testing-buffer-tube/RECONSTRUCTION.md)
 
 Sources: [S1](https://bakerhughes.com/case-study/formation-testing-buffer-tube) Formation-Testing Buffer Tube (case study) · [S2](https://www.bakerhughes.com/sites/bakerhughes/files/2020-10/Ftex-advanced-wireline-formation-pressure-testing-service-slsh.pdf) FTeX advanced wireline formation pressure testing service (datasheet)
+
+### Halliburton printed hydraulic manifold for downhole test valves (25,000 psi, no O-rings)
+
+[<img src="halliburton-hydraulic-manifold-test-valve/render.png" width="640" alt="render of halliburton-hydraulic-manifold-test-valve">](halliburton-hydraulic-manifold-test-valve/RECONSTRUCTION.md)
+
+**Grade D** · Metal AM (type not stated) · Steel (grade not stated) · 84 × 50 × 50 mm · FT-1: 0.3x on D40 · status: development (2016 report; field status not stated) · [`halliburton-hydraulic-manifold-test-valve/`](halliburton-hydraulic-manifold-test-valve/RECONSTRUCTION.md)
+
+Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3D Printing in the Oil Field Kicks Into Production Mode
 
 ### Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)
 
