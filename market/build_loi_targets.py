@@ -6,6 +6,7 @@ market/part_volumes.csv (thread 1, DAL issue 570) when that file exists, writes 
 targets per part into market/LOI_README.md between its BEGIN/END markers, and checks the
 output for things a public repo must not hold (e-mail addresses, phone numbers, street
 addresses, names at government labs) in the CSV and in every markdown file this thread writes.
+It also keeps each outreach e-mail under 170 words and each part's letter to one page.
 
 Usage:
     python market/build_loi_targets.py            # write loi_targets.csv and the README table
@@ -390,6 +391,44 @@ def check_hooks(rows, mails, limit=170):
     return errors, longest
 
 
+LETTER_MAX_WORDS = 400
+
+
+def check_letters(limit=LETTER_MAX_WORDS):
+    """Each part's letter, with the template's opening and closing, must fit on one page: at most `limit` words.
+
+    The body is the part's section of loi_letters.md without its Fits paragraph, the drafter's volume note or a
+    variant paragraph. Rendered in Chrome on 18 Dec 2026 (Letter paper, 11 pt Times, 1-inch margins), the six
+    letters ran 296-350 words and filled 67-76% of the page's text area, leaving room for a letterhead; 400 words
+    is about 85%.
+    """
+    tpath = HERE / "loi_template.md"
+    if not (LETTERS.exists() and tpath.exists()):
+        return [], {}
+    blocks = tpath.read_text(encoding="utf-8").split("\n---\n")
+    if len(blocks) < 3:
+        return [f"{tpath.name}: the letter must sit between two '---' lines"], {}
+    letter = blocks[1]
+    m_open, i_close = re.search(r"^Dear .*$", letter, flags=re.MULTILINE), letter.find("This letter states")
+    if not m_open or i_close < 0:
+        return [f"{tpath.name}: can't find the letter's 'Dear' line or its closing 'This letter states'"], {}
+    opening, closing = letter[: m_open.end()], letter[i_close:]
+    errors, counts = [], {}
+    for sec in ("\n" + LETTERS.read_text(encoding="utf-8")).split("\n## ")[1:]:
+        title, _, body = sec.partition("\n")
+        pid = title.split(":")[0].strip()
+        if pid not in PART_IDS:
+            continue
+        body = re.sub(r"\*\*Fits:\*\*.*?\n\n", "", body, count=1, flags=re.DOTALL)
+        body = re.sub(r"<!-- VOL:.*?<!-- /VOL -->", "", body, flags=re.DOTALL)
+        body = re.sub(r"^\*Variant.*?(?:\n\n|\Z)", "", body, flags=re.DOTALL | re.MULTILINE)
+        counts[pid] = _words(opening + "\n\n" + body + "\n\n" + closing)
+        if counts[pid] > limit:
+            errors.append(f"{LETTERS.name}: the {pid} letter has {counts[pid]} words with the template's opening "
+                          f"and closing (limit {limit}, about one page)")
+    return errors, counts
+
+
 def check_docs():
     """The README, letters, template and e-mails must hold no e-mail address, phone number or street address."""
     errors = []
@@ -563,11 +602,15 @@ def main():
     errors = validate(rows, parts)
     mail_errors, mail_counts, mails = check_outreach()
     hook_errors, hook_longest = check_hooks(rows, mails)
-    errors += mail_errors + hook_errors + check_docs()
+    letter_errors, letter_counts = check_letters()
+    errors += mail_errors + hook_errors + letter_errors + check_docs()
     if mail_counts:
         print("outreach words: " + ", ".join(f"{k.split('.')[0]}: {v}" for k, v in mail_counts.items()))
     if hook_longest:
         print("longest with a target's hook: " + ", ".join(f"{k}: {v}" for k, v in sorted(hook_longest.items())))
+    if letter_counts:
+        print(f"letter words (one page, limit {LETTER_MAX_WORDS}): "
+              + ", ".join(f"{k.split('-')[0]}: {v}" for k, v in letter_counts.items()))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)

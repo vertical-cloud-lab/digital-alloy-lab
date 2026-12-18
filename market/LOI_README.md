@@ -13,7 +13,7 @@ West (AZ, CO, ID, MT, NV, NM, WY), then the rest of the US.
 | [`loi_letters.md`](loi_letters.md) | letter text for each part, in the signer's voice |
 | [`loi_template.md`](loi_template.md) | the one-page template, and the solicitation rules to check first |
 | [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type (under 170 words with the target's opening sentence) and the questions for the first call |
-| [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details or a long e-mail |
+| [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details, a long e-mail or a letter longer than a page |
 
 ## Ten to ask first
 

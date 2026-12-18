@@ -3,7 +3,8 @@
 *DAL issue 573. Fill the brackets from the target's row in [`loi_targets.csv`](loi_targets.csv) (columns
 `letter_part`, `letter_volume`, `letter_qualification_route`, `letter_they_provide`) and the part's draft in
 [`loi_letters.md`](loi_letters.md). We draft it, the signer edits it and puts it on their letterhead. Keep it to one
-page.*
+page: with this opening and closing, each part's letter runs 292 to 346 words and fills about three quarters of a
+page at 11 pt with 1-inch margins (rendered 18 Dec), and the build fails if one passes 400 words.*
 
 ---
 
