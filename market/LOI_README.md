@@ -27,7 +27,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn from the anchor's own batch (2019) and builds its sounders in-house |
 | 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum horn arrays for constellations; pitch the lab as an alloy and process partner, not a rival |
 | 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream |
-| 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data |
+| 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines, and found in 2022 that printed fluid holes flow differently from machine to machine; ask for requirements and test data |
 | 7 | Beehive Industries, Centennial | P3 (16) | prints its turbojets' fuel nozzles and manifold into one part, in full-rate production (2026) |
 | 8 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
 | 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and, it says, titanium tanks developed with NASA; its stands are hypergolic, so ask for coupon tests |
@@ -40,7 +40,7 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-73 targets, 53 of them at 49 companies; 42 in Utah or the Intermountain West; 21 with a named public speaker; 57 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+73 targets, 53 of them at 49 companies; 42 in Utah or the Intermountain West; 22 with a named public speaker; 57 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -140,7 +140,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 338 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 339 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.

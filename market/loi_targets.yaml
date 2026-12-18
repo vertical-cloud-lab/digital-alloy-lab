@@ -118,15 +118,21 @@ targets:
       makes: designs, 3D-prints and hot-fires its own liquid rocket engines in Colorado; its founder said about 2,500
       printed parts had been integrated into engines and hot-fire tested (2024). Its site now calls its engines and
       motors more than 80% printed by mass, with thrust chambers, rotating machinery, igniters and solid-motor cases
-      printed in-house (Dec 2026), and says Hadley has flown more than 10 hypersonic test missions.
+      printed in-house (Dec 2026), and says Hadley has flown more than 10 hypersonic test missions. In a 2022 study
+      with Texas A&M's SecureAmerica Institute, it printed plates with small fluid holes and then a preburner for
+      water-flow tests, and found that flow varied more than it wanted between machines and between vendors.
     role_to_approach: Head of additive manufacturing or liquid-engine combustion devices lead
+    public_speaker: >-
+      Sabrina Ames, mission program manager, Ursa Major (2022)
+    public_speaker_source: >-
+      https://tees.tamu.edu/news/2022/02/how-additive-manufacturing-can-transform-hypersonic-engine-technologies.html
     email_hook: >-
-      Ursa Major's engines are more than 80% printed by mass, and Hadley has flown more than 10 hypersonic missions,
-      so you know which of these features matter.
+      Ursa Major's 2022 study found that identical printed fluid passages flow differently from machine to machine, so
+      you know why these feature limits matter.
     gain: >-
       Small-lot screening of fine printed features (sub-0.5 mm annular gaps, thin posts) with in-situ monitoring and
-      Bayesian process optimization could shorten its injector-face development and give defect-versus-parameter data
-      before full-size builds.
+      Bayesian process optimization, aimed at the machine-to-machine flow variation its 2022 study found, could
+      shorten its injector-face development and give defect-versus-parameter data before full-size builds.
     letter_part: >-
       LPBF shear-coax injector face core (36 mm, 12 coax elements, 0.35 mm annular gaps), modeled on NASA MSFC's 1.2K
       lbf LOX/GH2 PC020 injector
@@ -162,19 +168,22 @@ targets:
     - https://ursamajor.com/hypersonics/
     - https://ursamajor.com/media/press-release/ursa-major-to-go-public/
     - https://ursamajor.com/media/blog/the-avionics-behind-ursa-majors-liquid-engines-and-missile-systems/
+    - https://tees.tamu.edu/news/2022/02/how-additive-manufacturing-can-transform-hypersonic-engine-technologies.html
     notes: >-
       Active: six sites, and a Longmont site opened 20 Aug 2026. H13, the newest Hadley version, was reported through
       its first hot-fire tests in Mar 2026. The 2024 interview cited was given by the founder, who stepped down as CEO
       in Aug 2024, so no name is given; the next CEO left to lead Sierra Space on 2 Mar 2026. Hadley is LOX/kerosene,
       not LOX/H2 or LOX/CH4. Draper (about 4,000 lbf, hydrogen peroxide/kerosene) is described on Ursa Major's blog
       only as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL
-      contract. Printed injectors specifically were not confirmed. USPTO's Patent Public Search (18 Dec) lists no US
-      patent or application assigned to Ursa Major, so it has not published its engine designs that way either. Its
-      site (read 18 Dec 2026) now presents it as a weapons and space systems company (hypersonics, solid rocket
-      motors, space mobility) with additive manufacturing in Youngstown, Ohio; in Aug 2026 it agreed to go public by
-      merging with a SPAC, Bleichroeder Acquisition Corp. III, and its Dec 2026 blog still describes in-house liquid
-      engines (Draper). Its operations page lists printed thrust chambers, rotating machinery, igniters and motor
-      cases, but not injectors.
+      contract. The 2022 study (TEES, 18 Feb 2022, read through an Internet Archive copy since the page refuses the
+      runner) printed plates and a preburner, not an injector; its named manager said printing lets Ursa Major make
+      higher-performing fuel injectors, but a printed production injector was not confirmed, and the manager's role in
+      Dec 2026 was not checked. USPTO's Patent Public Search (18 Dec) lists no US patent or application assigned to
+      Ursa Major, so it has not published its engine designs that way either. Its site (read 18 Dec 2026) now presents
+      it as a weapons and space systems company (hypersonics, solid rocket motors, space mobility) with additive
+      manufacturing in Youngstown, Ohio; in Aug 2026 it agreed to go public by merging with a SPAC, Bleichroeder
+      Acquisition Corp. III, and its Dec 2026 blog still describes in-house liquid engines (Draper). Its operations
+      page lists printed thrust chambers, rotating machinery, igniters and motor cases, but not injectors.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
@@ -242,7 +251,7 @@ targets:
       could not be hot-fired there as is; Agile's manufacturing page (read 18 Dec 2026) places its metal printing in
       Mt. Pleasant, PA, where Tronix3D (renamed Agile Additive) was, says all its thruster designs use additive
       manufacturing, and lists printed chambers, reactors, injectors, nozzles and thin-wall pressure vessels. Open:
-      whether Agile would print coupons. Pearson spoke on the printed AX19 preburner (Nov 2023); he was still CEO in
+      whether Agile would print coupons. Pearson spoke on the printed AX19 preburner (Nov 2023) and was still CEO in
       Sep 2026. Value lowered from 4 to 3 for the propellant mismatch and no volume source. The patent application is
       US 2024/0401547 A1 (priority Aug 2021, published 5 Dec 2024, assigned to Agile Space Industries; read in part on
       Google Patents): an injector additively manufactured integral with the combustion chamber, with propellant
@@ -546,11 +555,12 @@ targets:
     - https://en.wikipedia.org/wiki/RL10
     - https://www.airandspaceforces.com/private-investors-buy-l3harris-space-propulsion-business/
     notes: >-
-      Maus spoke for Aerojet Rocketdyne in 2023 on the RL10's additively manufactured injector and chamber; his role
-      after the 2026 sale was not checked. AE Industrial bought a majority stake (L3Harris keeps 40% and the RS-25;
-      closed Aug 4, 2026; headquarters Melbourne, FL, per Air & Space Forces, Aug 2026). Where RL10 work sits after
-      the sale was not confirmed; West Palm Beach is from the 2023-2024 sources. The 60% figure is implied by L3Harris's
-      40% stake. Open: whether the injectors are printed in-house (Aerojet printed chambers at its Daytona Beach unit).
+      Maus spoke for Aerojet Rocketdyne in 2023 on the RL10's additively manufactured injector and chamber; Maus's
+      role after the 2026 sale was not checked. AE Industrial bought a majority stake (L3Harris keeps 40% and the
+      RS-25; closed Aug 4, 2026; headquarters Melbourne, FL, per Air & Space Forces, Aug 2026). Where RL10 work sits
+      after the sale was not confirmed; West Palm Beach is from the 2023-2024 sources. The 60% figure is implied by
+      L3Harris's 40% stake. Open: whether the injectors are printed in-house (Aerojet printed chambers at its Daytona
+      Beach unit).
   - part_id: P1-injector
     target: Rocket Lab
     unit_or_program: Rutherford (Electron) and Archimedes (Neutron) engine production
@@ -703,13 +713,13 @@ targets:
     - https://www.relativityspace.com/press-release/2025/6/6/may-2025-company-update
     - https://satnews.com/2026/12/11/amazon-leo-contracts-relativity-space-for-up-to-70-terran-r-launches/
     notes: >-
-      Harris spoke for Relativity in Mar 2025 on printing the injector, chamber and pump; his role in Dec 2026 was not
-      checked. NASASpaceFlight (Mar 2025) gives the propellants as LOX and liquefied natural gas; Relativity's release
-      says LOX-methane. Relativity's May 2025 update says the qualification engine was built in Long Beach and fired
-      at NASA Stennis. Terran R had not flown by Dec 2026: Relativity targets 2027 for its first flight, and Amazon's
-      missions are to start as early as 2028 (SatNews, Dec 2026). Relativity is also one of the 24 vendors in DLA's
-      JAM-A IV pilot (Mar 2026; see the DLA row). Not confirmed: whether the production injector is printed, and in
-      what alloy. Read 18 Dec 2026.
+      Harris spoke for Relativity in Mar 2025 on printing the injector, chamber and pump; Harris's role in Dec 2026
+      was not checked. NASASpaceFlight (Mar 2025) gives the propellants as LOX and liquefied natural gas; Relativity's
+      release says LOX-methane. Relativity's May 2025 update says the qualification engine was built in Long Beach and
+      fired at NASA Stennis. Terran R had not flown by Dec 2026: Relativity targets 2027 for its first flight, and
+      Amazon's missions are to start as early as 2028 (SatNews, Dec 2026). Relativity is also one of the 24 vendors in
+      DLA's JAM-A IV pilot (Mar 2026; see the DLA row). Not confirmed: whether the production injector is printed, and
+      in what alloy. Read 18 Dec 2026.
   - part_id: P1-injector
     target: Stoke Space
     unit_or_program: Andromeda 2, the LOX/LH2 upper-stage engine of its fully reusable Nova rocket
@@ -971,20 +981,20 @@ targets:
     notes: >-
       Its piston tanks are piston-to-stem (anti-slosh) types, not vane PMDs. Corrected on 18 Dec: the row had said its
       tanks are machined, not printed. Its Jun 2024 release (the Moab, Yosemite and Ticonderoga systems, read 18 Dec
-      2026) says each system uses one of its two tank technologies: positive-displacement piston tanks, or
-      additively manufactured titanium tanks developed with NASA, up to 36 in across and as thin as 0.007 in
-      depending on operating conditions, which skip spin-formed hemispheres. Agile signed a five-year reimbursable
-      Space Act umbrella agreement with NASA Marshall for developing space propulsion systems in Sep 2022
-      (SAA8-2237043; it does not mention tanks). Its patent application US 2024/0401547 A1 (published 5 Dec 2024; read
-      in part on Google Patents) gives the piston tank a machined wrought titanium barrel, a machined piston and
-      Ti-6Al-4V domes. Its products page (read 18 Dec 2026) lists only the piston tanks: aluminum with PTFE seals,
-      more than 99.75% expulsion efficiency. So the letter should ask whether it still offers printed titanium tanks,
-      and in which alloy. Its manufacturing page (read 18 Dec 2026) lists thin-wall pressure vessels among the parts
-      it prints in Mt. Pleasant, PA. Pearson described the piston tank to Payload (Feb 2026) and was still CEO in Sep
-      2026; the P1 row cites him on printed preburners. Value lowered from 4 to 3 in the second check: 'volume' and
-      'owns test capability' were overstated for tanks; the printed-tank release gives no volume either, so it stays
-      at 3, as for Momentus. Its test page lists engine stands only (run tanks up to 2,000 psi). Open: whether Agile
-      can pressure-test tanks.
+      2026) says each system uses one of its two tank technologies: positive-displacement piston tanks, or additively
+      manufactured titanium tanks developed with NASA, up to 36 in across and as thin as 0.007 in depending on
+      operating conditions, which skip spin-formed hemispheres. Agile signed a five-year reimbursable Space Act
+      umbrella agreement with NASA Marshall for developing space propulsion systems in Sep 2022 (SAA8-2237043; it does
+      not mention tanks). Its patent application US 2024/0401547 A1 (published 5 Dec 2024; read in part on Google
+      Patents) gives the piston tank a machined wrought titanium barrel, a machined piston and Ti-6Al-4V domes. Its
+      products page (read 18 Dec 2026) lists only the piston tanks: aluminum with PTFE seals, more than 99.75%
+      expulsion efficiency. So the letter should ask whether it still offers printed titanium tanks, and in which
+      alloy. Its manufacturing page (read 18 Dec 2026) lists thin-wall pressure vessels among the parts it prints in
+      Mt. Pleasant, PA. Pearson described the piston tank to Payload (Feb 2026) and was still CEO in Sep 2026; the P1
+      row cites Pearson on printed preburners. Value lowered from 4 to 3 in the second check: 'volume' and 'owns test
+      capability' were overstated for tanks; the printed-tank release gives no volume either, so it stays at 3, as for
+      Momentus. Its test page lists engine stands only (run tanks up to 2,000 psi). Open: whether Agile can
+      pressure-test tanks.
   - part_id: P2-tank
     target: True Anomaly
     unit_or_program: Jackal autonomous orbital vehicle; GravityWorks factory
@@ -1686,23 +1696,24 @@ targets:
     notes: >-
       Score change 18 Dec: value 3 to 4, after engineering.com's Aug 2026 interview (read through an Internet Archive
       copy of Oct 2026, since the page refuses the runner) with its chief product officer, who spent more than twenty
-      years at GE Aerospace and Pratt & Whitney, including work on GE's Catalyst; he described the printed center frame
-      with its fuel nozzles and manifold, said Frenzy is about 40 parts where a conventional engine would be about 400,
-      and said printed and cast units perform the same, so unit cost decides between them. HQ: Metal AM (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000
-      sq ft, two engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name
-      for the area), so Centennial is used. Sites: Knoxville is the additive center and the Cincinnati-area machine
-      shops (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post, Jul 2026); a $70M Ohio
+      years at GE Aerospace and Pratt & Whitney, including work on GE's Catalyst. Follin described the printed
+      center frame with its fuel nozzles and manifold, said Frenzy is about 40 parts where a conventional engine would
+      be about 400, and said printed and cast units perform the same, so unit cost decides between them. HQ: Metal AM
+      (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000 sq ft, two
+      engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name for the
+      area), so Centennial is used. Sites: Knoxville is the additive center and the Cincinnati-area machine shops
+      (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post, Jul 2026); a $70M Ohio
       expansion was announced in Jul 2026 (3D Printing Industry). JMADD: the NIAR deck (May 2025) lists Beehive as
       'specimen fabrication' with 6 Beehive builds (an EOS M290). Beehive prints aluminum RL10 parts with ORNL (ORNL,
       Apr 2025). Patent applications, both pending (read on Google Patents through the lab's browser route, 18 Dec):
-      WO 2026/143109 A1 (filed Dec 2025, published Jul 2026) covers an annular combustor fed by a centrifugal compressor
-      and printed from metal powder as one piece, with cold-side scoops at its dilution ports and printed effusion
-      cooling holes that 'may number in the thousands'; its fuel injector may be of any type (pressure-atomizing, air
-      blast, vaporizing or premix). WO 2026/147947 A1 (filed Dec 2025, published Jul 2026) says metal AM cannot print a
-      hole under 0.013 in directly, though fuel and oil metering orifices often need one, and claims stacking offset
-      hexagonal grids to form smaller effective holes. Open: the fuel nozzles' alloy, feature sizes and flow tests,
-      which the articles don't give. The 2026 Businesswire releases returned 403 and were not read; the Cincinnati facts
-      are from the Defense Post.
+      WO 2026/143109 A1 (filed Dec 2025, published Jul 2026) covers an annular combustor fed by a centrifugal
+      compressor and printed from metal powder as one piece, with cold-side scoops at its dilution ports and printed
+      effusion cooling holes that 'may number in the thousands'; its fuel injector may be of any type
+      (pressure-atomizing, air blast, vaporizing or premix). WO 2026/147947 A1 (filed Dec 2025, published Jul 2026)
+      says metal AM cannot print a hole under 0.013 in directly, though fuel and oil metering orifices often need one,
+      and claims stacking offset hexagonal grids to form smaller effective holes. Open: the fuel nozzles' alloy,
+      feature sizes and flow tests, which the articles don't give. The 2026 Businesswire releases returned 403 and
+      were not read; the Cincinnati facts are from the Defense Post.
   - part_id: P3-fuelnozzle
     target: Honeywell Aerospace
     unit_or_program: Engines and APUs, Phoenix complex; metal additive manufacturing program
@@ -1837,13 +1848,13 @@ targets:
       LEAP and GE9X nozzles with 350 staff; no newer source says otherwise. Value raised from 4 to 5 (18 Dec):
       receiving the printed tip for assembly counts as buying the anchor part under the rubric; likelihood stays 3,
       since GE shares control of the venture. The speaker quote is from a 19 Jun 2019 article (3D Printing Industry),
-      which gives his title as general manager of the Gas Turbine Fuel Systems PowerGen Division and places Parker
-      Aerospace in California; no newer source was found, so his role may be out of date. Parker's own pages refused
-      the runner. The 3DPI article says the TF50F nozzle and manifold use electron-beam welding, so how much of the
-      Vericor part is printed is not clear. Patents (full text read in USPTO's Patent Public Search, 18 Dec): US
-      11,655,979 B2 'Airblast fuel nozzle' (filed Jun 2022, granted May 2023), whose claim 1 has the fuel swirler body
-      and the outer air swirler body 'additively manufactured together to form a unitary body', with a unitary fuel
-      prefilmer in claim 2, the same features as the Delavan tip's exit end; the text adds that printed internal
+      which gives O'Connor's title as general manager of the Gas Turbine Fuel Systems PowerGen Division and places
+      Parker Aerospace in California; no newer source was found, so the role may be out of date. Parker's own pages
+      refused the runner. The 3DPI article says the TF50F nozzle and manifold use electron-beam welding, so how much
+      of the Vericor part is printed is not clear. Patents (full text read in USPTO's Patent Public Search, 18 Dec):
+      US 11,655,979 B2 'Airblast fuel nozzle' (filed Jun 2022, granted May 2023), whose claim 1 has the fuel swirler
+      body and the outer air swirler body 'additively manufactured together to form a unitary body', with a unitary
+      fuel prefilmer in claim 2, the same features as the Delavan tip's exit end; the text adds that printed internal
       passages can have a roughness that helps balance the flow between them. Its application 'Aircraft fuel nozzle'
       (US 2022/0099290 A1, filed Sep 2021; no grant found) forms the fuel manifold inside the nozzle body by additive
       manufacturing, to keep the fuel cool.
@@ -1909,15 +1920,16 @@ targets:
       search summary). Newest public source on its AM work: Sep 2024. Solar's own ASME Turbo Expo paper
       (GT2024-122064, London, Jun 2024, 'Design and Verification of a Fully Interchangeable Additively Manufactured
       Production Injector'; four Solar Turbines authors in San Diego, Ehlig first; title, authors and abstract read
-      through Crossref, the full text not read; his job title was not found) reports the printed injector: designed,
-      printed and verified to match the legacy DLE production injector, so customers could use stock injectors,
-      injectors printed on demand, or both; it does not say whether printed injectors are sold yet. The second reading
-      had lowered value from 4 to 3 because no rig work run by Solar was found (the Penn State rig work is at the
-      university); the paper's rig and full-scale engine tests restore it to 4. DAL #578's energy catalog had named
-      the paper. Strong fit for a DOE proposal. The installed-base figure (more than 18,000 units) is from its About
-      page, read in the Internet Archive's copy of 17 Nov 2026 because the site refuses the runner; a search-engine
-      summary gave 16,000, which the page does not say. The Oct 2013 DOE final report on its Titan 130 combustor for
-      hydrogen-rich fuels (OSTI 1133114) describes a complete injector set for a full annular rig but gives no count.
+      through Crossref, the full text not read; Ehlig's job title was not found) reports the printed injector:
+      designed, printed and verified to match the legacy DLE production injector, so customers could use stock
+      injectors, injectors printed on demand, or both; it does not say whether printed injectors are sold yet. The
+      second reading had lowered value from 4 to 3 because no rig work run by Solar was found (the Penn State rig work
+      is at the university); the paper's rig and full-scale engine tests restore it to 4. DAL #578's energy catalog
+      had named the paper. Strong fit for a DOE proposal. The installed-base figure (more than 18,000 units) is from
+      its About page, read in the Internet Archive's copy of 17 Nov 2026 because the site refuses the runner; a
+      search-engine summary gave 16,000, which the page does not say. The Oct 2013 DOE final report on its Titan 130
+      combustor for hydrogen-rich fuels (OSTI 1133114) describes a complete injector set for a full annular rig but
+      gives no count.
   - part_id: P3-fuelnozzle
     target: GE Vernova
     unit_or_program: >-
@@ -2604,15 +2616,15 @@ targets:
     - https://www.airandspaceforces.com/air-force-consolidating-f-22-depot-work-at-hill/
     - https://www.dvidshub.net/news/printable/556309
     notes: >-
-      Lewin's title (574th AMXS director) is from Jan 2019 and may be out of date. In the DVIDS story on the bracket he
-      spoke on F-22 parts availability and said more complicated printed parts could cut 60-70 days of depot flow time;
-      he did not describe the bracket itself. The 2013 article announced consolidation of F-22 depot work at Ogden over
-      31 months, and the work is current: reservists worked on F-22s in the Ogden center's flight test section in 2025,
-      when it was short of staff (DVIDS, Jan 2026). BYU's agreement (Sept 2022) lets faculty and students work with Hill
-      personnel; USU's (May 2023) is with the Air Force Sustainment Center's engineering directorate in Ogden. For
-      AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22 Division row); this squadron would be
-      the end user, not the customer. The AFWERX 'end-user point of contact' role is from the F-22 Division row's FAQ
-      reading.
+      Lewin's title (574th AMXS director) is from Jan 2019 and may be out of date. In the DVIDS story on the bracket,
+      Lewin spoke on F-22 parts availability and said more complicated printed parts could cut 60-70 days of depot
+      flow time; Lewin did not describe the bracket itself. The 2013 article announced consolidation of F-22 depot
+      work at Ogden over 31 months, and the work is current: reservists worked on F-22s in the Ogden center's flight
+      test section in 2025, when it was short of staff (DVIDS, Jan 2026). BYU's agreement (Sept 2022) lets faculty and
+      students work with Hill personnel; USU's (May 2023) is with the Air Force Sustainment Center's engineering
+      directorate in Ogden. For AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22 Division
+      row); this squadron would be the end user, not the customer. The AFWERX 'end-user point of contact' role is from
+      the F-22 Division row's FAQ reading.
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
     short_name: Ogden ALC, RAPID lab
@@ -3305,8 +3317,8 @@ targets:
       and operate a sounder.
     role_to_approach: CEO, or the payload and antenna lead
     public_speaker: >-
-      Michael Hurowitz, CEO (Jun 2026); as chief technology officer in Aug 2019 he described IOD-1 GEMS's printed
-      feedhorn
+      Michael Hurowitz, CEO (Jun 2026); as chief technology officer in Aug 2019, Hurowitz described IOD-1 GEMS's
+      printed feedhorn
     public_speaker_source: https://satnews.com/2019/08/20/earth-observation-breakthroughs-achieved-by-orbital-micro-systems/
     email_hook: >-
       Your IOD-1 GEMS flew what you called the first 3D-printed feedhorn for millimeter-wave radiometry in space, made
@@ -3415,11 +3427,11 @@ targets:
       https://www.colorado.edu/center/spacegrant/sites/default/files/attached-files/11_PolarCube_A_Student_Led_CubeSat_Mission.pdf
     - https://space.skyrocket.de/doc_sdat/polarcube.htm
     notes: >-
-      Co-author of the 2015 PolarCube paper and the 2017 horn paper, whose author note gives the titles above, as his
-      CU faculty page (undated, read 18 Dec 2026) still does. He helped found Weather Stream (Orbital Micro Systems), so
-      the two letters could be asked together. PolarCube drew letters of support from AFRL, the Air Force Weather
-      Agency and the National Ice Center in 2015, a precedent for a mission-level letter. No source found on whether
-      PolarCube operated in orbit. Open: whether CU still holds the horn's drawings and would release them.
+      Co-author of the 2015 PolarCube paper and the 2017 horn paper, whose author note gives the titles above, as the
+      CU faculty page (undated, read 18 Dec 2026) still does. Gasiewski helped found Weather Stream (Orbital Micro
+      Systems), so the two letters could be asked together. PolarCube drew letters of support from AFRL, the Air Force
+      Weather Agency and the National Ice Center in 2015, a precedent for a mission-level letter. No source found on
+      whether PolarCube operated in orbit. Open: whether CU still holds the horn's drawings and would release them.
     originator: true
   - part_id: P6-horn
     target: National Institute of Standards and Technology (NIST), Boulder
@@ -3587,7 +3599,7 @@ targets:
       site (read 18 Dec 2026) says Longmont designed and delivered the printed antenna on Tomorrow-R1, lists additive
       manufacturing there under Nadcap and AS9100D, and says its antennas cover 1 GHz to 1 THz, a claim not limited to
       printed parts. The named speaker co-authored the 2023 paper with two Custom Microwave colleagues and an outside
-      consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr 2024); his title may have changed.
+      consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr 2024); the title may have changed.
       The INCUS paper (JPL, International Journal of Microwave and Wireless Technologies, 2025, open access) says its
       printed horns were AlSi10Mg, with copper waveguides bent with tooling and soldered at the flanges, and that its
       prototype weighed 372 g against 144 g for the cast one; NASA's JPL row has the rest.
