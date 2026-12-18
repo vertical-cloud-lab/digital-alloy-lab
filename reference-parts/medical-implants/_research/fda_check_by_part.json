@@ -254,10 +254,10 @@
    "product_code": "HSN"
   },
   "K181557": {
-   "k_number": "K181557",
    "applicant": "Wrightmedicaltechnologyinc",
-   "device_name": "INFINITY Total Ankle System",
    "decision_date": "2018-08-09",
+   "device_name": "INFINITY Total Ankle System",
+   "k_number": "K181557",
    "product_code": "HSN"
   }
  },
@@ -5966,6 +5966,311 @@
    "device_name": "ChoiceSpine Tiger Shark Cervical Spacer System",
    "k_number": "K201643",
    "product_code": "ODP"
+  }
+ },
+ "link-mobilelink-trabeculink-acetabular-shell": {
+  "K140669": {
+   "applicant": "Biomet, Inc.",
+   "decision_date": "2014-12-11",
+   "device_name": "G7 OSSEOTI ACETUBLAR SHELLS",
+   "k_number": "K140669",
+   "product_code": "LPH"
+  },
+  "K182321": {
+   "k_number": "K182321",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "MobileLink Acetabular Cup System",
+   "decision_date": "2019-05-24",
+   "product_code": "LZO"
+  },
+  "K192559": {
+   "k_number": "K192559",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "Acetabular Bone Screws (for MobileLink Acetabular Cup System)",
+   "decision_date": "2019-12-21",
+   "product_code": "LZO"
+  },
+  "K200607": {
+   "k_number": "K200607",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "LINK MobileLink\u00ae Acetabular Cup System - Dual Mobility Liners, and Shell/Insert Adapters",
+   "decision_date": "2021-05-28",
+   "product_code": "LPH"
+  },
+  "K222066": {
+   "k_number": "K222066",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "LINK MobileLink Acetabular Cup System",
+   "decision_date": "2023-04-14",
+   "product_code": "LPH"
+  },
+  "K241636": {
+   "k_number": "K241636",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "MobileLink Acetabular Cup System - Line Extension (Multiple)",
+   "decision_date": "2024-11-08",
+   "product_code": "LPH"
+  },
+  "K243927": {
+   "k_number": "K243927",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "MobileLink Acetabular Cup System - inhouse coatings",
+   "decision_date": "2025-05-16",
+   "product_code": "LZO"
+  },
+  "K261009": {
+   "k_number": "K261009",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "MobileLink Acetabular Cup System \u0096 40mm ID Inserts (various)",
+   "decision_date": "2026-07-06",
+   "product_code": "LZO"
+  }
+ },
+ "medacta-mpact-3d-metal-augments-ii": {
+  "K170149": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2017-08-18",
+   "device_name": "3DMetal Tibial Cones",
+   "k_number": "K170149",
+   "product_code": "JWH"
+  },
+  "K171966": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2018-03-27",
+   "device_name": "Mpact\u00ae 3D Metal\u0099 Implants and Augments 3D Metal\u0099",
+   "k_number": "K171966",
+   "product_code": "LPH"
+  },
+  "K221850": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2022-08-23",
+   "device_name": "GMK 3D Metal Tibial Tray",
+   "k_number": "K221850",
+   "product_code": "MBH"
+  },
+  "K242232": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2025-04-23",
+   "device_name": "Mpact 3D Metal Augments II",
+   "k_number": "K242232",
+   "product_code": "LPH"
+  }
+ },
+ "spinal-simplicity-patriot-si": {
+  "K190580": {
+   "k_number": "K190580",
+   "applicant": "Ilion Medical, Inc.",
+   "device_name": "NADIA SI Fusion System",
+   "decision_date": "2020-08-05",
+   "product_code": "OUR"
+  },
+  "K232259": {
+   "k_number": "K232259",
+   "applicant": "Spinal Simplicity, LLC",
+   "device_name": "Patriot-SI Posterior Implant System",
+   "decision_date": "2024-04-19",
+   "product_code": "OUR"
+  },
+  "K250001": {
+   "k_number": "K250001",
+   "applicant": "Spinal Simplicity, LLC",
+   "device_name": "Patriot SI Implant System",
+   "decision_date": "2025-06-03",
+   "product_code": "OUR"
+  },
+  "K261607": {
+   "k_number": "K261607",
+   "applicant": "Spinal Simplicity, LLC",
+   "device_name": "Minuteman G6 MIS Fusion Plate; Minuteman G5 MIS Fusion Plate; Minuteman G1 (Posterior Fusion Plate /HA Posterior Fusion Plate); HA Minuteman G3-R MIS Fusion Plate; Minuteman G3/HA Minuteman G3; Patriot SI Implant System; Liberty SI Lateral Implant System",
+   "decision_date": "2026-10-02",
+   "product_code": "PEK"
+  }
+ },
+ "4web-medical-si-joint-truss-system-sjts": {
+  "K203065": {
+   "k_number": "K203065",
+   "applicant": "4Web, Inc.",
+   "device_name": "Lumbar Spine Truss System Plating Solution (LSTS-PS)",
+   "decision_date": "2021-03-10",
+   "product_code": "KWQ"
+  },
+  "K220195": {
+   "applicant": "SI-BONE, Inc.",
+   "decision_date": "2022-05-26",
+   "device_name": "iFuse Bedrock Granite\u0099 Implant System",
+   "k_number": "K220195",
+   "product_code": "OUR"
+  },
+  "K222605": {
+   "applicant": "SI-BONE, Inc.",
+   "decision_date": "2022-09-29",
+   "device_name": "iFuse TORQ\u00ae Implant System",
+   "k_number": "K222605",
+   "product_code": "OUR"
+  },
+  "K252834": {
+   "k_number": "K252834",
+   "applicant": "4Web Medical",
+   "device_name": "Sacroiliac Joint Truss System (SJTS)",
+   "decision_date": "2026-01-28",
+   "product_code": "OUR"
+  }
+ },
+ "medacta-mpact-3d-metal-foam-cup": {
+  "K050937": {
+   "k_number": "K050937",
+   "applicant": "Zimmer Trabecular",
+   "device_name": "TRABECULAR METAL ACETABULAR REVISION SHELLS",
+   "decision_date": "2005-05-11",
+   "product_code": "LPH"
+  },
+  "K051516": {
+   "k_number": "K051516",
+   "applicant": "Zimmer, Inc.",
+   "device_name": "TRABECULAR METAL REVISION SHELL LINERS",
+   "decision_date": "2005-07-27",
+   "product_code": "JDI"
+  },
+  "K061226": {
+   "k_number": "K061226",
+   "applicant": "Zimmer, Inc.",
+   "device_name": "TRABECULAR METAL ACETABULAR REVISION SYSTEM CAGE",
+   "decision_date": "2006-08-02",
+   "product_code": "LPH"
+  },
+  "K103721": {
+   "k_number": "K103721",
+   "applicant": "Medacta International",
+   "device_name": "MPACT ACETABULAR SYSTEM",
+   "decision_date": "2011-03-21",
+   "product_code": "LPH"
+  },
+  "K122641": {
+   "k_number": "K122641",
+   "applicant": "Medacta International",
+   "device_name": "MPACT EXTENSION",
+   "decision_date": "2012-09-28",
+   "product_code": "LZO"
+  },
+  "K150790": {
+   "applicant": "Smith & Nephew, Inc.",
+   "decision_date": "2015-11-16",
+   "device_name": "REDAPT Porous Acetabular Shell and Cemented Liner",
+   "k_number": "K150790",
+   "product_code": "LPH"
+  },
+  "K170910": {
+   "k_number": "K170910",
+   "applicant": "Medacta International S.A.",
+   "device_name": "Medacta Anatomic Shoulder Prosthesis",
+   "decision_date": "2017-08-16",
+   "product_code": "KWS"
+  },
+  "K171595": {
+   "k_number": "K171595",
+   "applicant": "Medacta International S.A.",
+   "device_name": "M.U.S.T. Sacral Iliac Screw and Pelvic Trauma System",
+   "decision_date": "2017-08-02",
+   "product_code": "OUR"
+  },
+  "K202568": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2021-12-20",
+   "device_name": "Mpact\u00ae 3D Metal Implants - DMLS Technology",
+   "k_number": "K202568",
+   "product_code": "LPH"
+  },
+  "K221850": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2022-08-23",
+   "device_name": "GMK 3D Metal Tibial Tray",
+   "k_number": "K221850",
+   "product_code": "MBH"
+  },
+  "K230011": {
+   "k_number": "K230011",
+   "applicant": "Medacta International S.A.",
+   "device_name": "Mpact Extension",
+   "decision_date": "2023-09-20",
+   "product_code": "LPH"
+  },
+  "K253630": {
+   "applicant": "Medacta International S.A.",
+   "decision_date": "2026-08-28",
+   "device_name": "Mpact 3D Metal Foam",
+   "k_number": "K253630",
+   "product_code": "LPH"
+  }
+ },
+ "k2m-mojave-pl-3d-expandable-interbody": {
+  "K163364": {
+   "k_number": "K163364",
+   "applicant": "K2m",
+   "device_name": "MOJAVE Expandable Interbody System",
+   "decision_date": "2017-03-15",
+   "product_code": "MAX"
+  },
+  "K171097": {
+   "k_number": "K171097",
+   "applicant": "K2m, Inc.",
+   "device_name": "MOJAVE Expandable Interbody System",
+   "decision_date": "2017-05-10",
+   "product_code": "MAX"
+  },
+  "K193203": {
+   "k_number": "K193203",
+   "applicant": "K2m, Inc.",
+   "device_name": "MOJAVE Expandable Interbody System",
+   "decision_date": "2020-02-18",
+   "product_code": "MAX"
+  }
+ },
+ "k2m-capri-corpectomy-cage": {
+  "K170055": {
+   "k_number": "K170055",
+   "applicant": "K2m",
+   "device_name": "CAPRI Corpectomy Cage System",
+   "decision_date": "2017-04-13",
+   "product_code": "MQP"
+  },
+  "K171704": {
+   "k_number": "K171704",
+   "applicant": "K2m",
+   "device_name": "CAPRI Corpectomy Cage System",
+   "decision_date": "2017-08-31",
+   "product_code": "MQP"
+  },
+  "K180665": {
+   "k_number": "K180665",
+   "applicant": "K2m, LLC",
+   "device_name": "SANTORINI Corpectomy Cage System, CAPRI Corpectomy Cage System",
+   "decision_date": "2018-11-28",
+   "product_code": "MQP"
+  },
+  "K211320": {
+   "k_number": "K211320",
+   "applicant": "K2m, Inc.",
+   "device_name": "CAPRI Corpectomy Cage System",
+   "decision_date": "2022-02-24",
+   "product_code": "PLR"
+  }
+ },
+ "link-trabeculink-acetabular-augments": {
+  "K241636": {
+   "k_number": "K241636",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "MobileLink Acetabular Cup System - Line Extension (Multiple)",
+   "decision_date": "2024-11-08",
+   "product_code": "LPH"
+  }
+ },
+ "link-embrace-reverse-glenoid-baseplate": {
+  "K231445": {
+   "k_number": "K231445",
+   "applicant": "Waldemar Link GmbH & Co. KG",
+   "device_name": "LINK Embrace Shoulder System - Reverse Configuration",
+   "decision_date": "2023-11-16",
+   "product_code": "PHX"
   }
  }
 }
