@@ -61,12 +61,13 @@ estimates, and the parts sit at different toroidal angles.*
 
 STEP and STL files are not committed (they would push this folder past its size budget). They are in one zip,
 `reference-parts-fusion.zip` (with its sha256), on the draft release
-[Reference parts: fusion (STEP and STL)](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-f8c50cbfb96da18122e2)
-of this repository. A draft is visible only to the repository's maintainers; once published, the release moves to
+[Reference parts: fusion (STEP and STL)](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-3a6c47ce7ee1e400ed55)
+of this repository (tag `reference-parts-fusion`; a draft's link changes when it is edited, so look on the
+[releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) if it fails). A draft is visible only to the repository's maintainers; once published, the release moves to
 [`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
 The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
-The current zip (2026-12-18) holds all 49 parts and the pieces of 45: 190 files, 134 MB zipped, sha256
-`142f091d46b0d8c97fd0e719bf12a03d96c72187ebe6097a28c189079705c761`.
+The current zip (2026-12-18, after the endoscope head's upgrade to grade C) holds all 49 parts and the pieces of 45:
+192 files, 129 MB zipped, sha256 `7b85443bc70a1f4e80dd22f02e7ada21762b62f2604c88a0108706337d7a5c56`.
 
 ## Where the tools came from
 
