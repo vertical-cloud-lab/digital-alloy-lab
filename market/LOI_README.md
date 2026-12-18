@@ -85,7 +85,9 @@ Companies only (the `sector` column), best three per part, with where they are:
   TROPICS-derived sounders, each with channels near 118.75 GHz and, in TROPICS' layout, two horns.
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
-- **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz),
+- **Checked and left out:** SpaceX (P1: prints Raptor 3 parts in-house and licensed Velo3D's technology for its own
+  use, [2024](https://www.metal-am.com/spacex-debuts-raptor-3-engine-further-enhanced-with-metal-additive-manufacturing/),
+  with no link to the lab), York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz),
   Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, nothing recent), StandardAero (P3: LEAP work
   [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network),
   component repair [in Ohio, Florida and Ireland](https://standardaero.com/wp-content/uploads/2025/02/SA_CFMLeap-1A1B_ComponentRepairServicesGuide.pdf))
