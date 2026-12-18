@@ -90,8 +90,8 @@ part = Part(
     print_note="Far above FT-1 at any scale. A full-size coupon of a clad journal (cladding over steel, up to 110 x 49 x 11 mm) fits "
                "T3; the part itself is a laser-cladding repair.",
     notes="Stork's reference page is undated and now returns 404 on stork.com (its certificate names another company); the "
-          "Internet Archive copy of March 2025 was read. A second Stork reference, a fast pinion shaft repair for a Renk "
-          "reduction gearbox, could not be read (the archive was offline), so whether it was marine or laser clad is unknown. "
+          "Internet Archive copy of March 2025 was read. Stork's other references read here are not marine laser cladding (a "
+          "Renk gearbox pinion in a power plant was remade, not clad). "
           "The shaft's mass in the model (about 5.3 t) follows from the estimated diameter.",
 )
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ slug: stork-heerema-husky-tug-9m-shaft-laser-clad
 part: 9 m shaft of Heerema's anchor-handling tug Husky, laser clad by Stork Gears & Services during a 43-day overhaul
   at Damen Shipyard Rotterdam
 catalog_id: stork-heerema-husky-tug-9m-shaft-laser-clad
-generated_utc: '2026-12-18T16:14:25Z'
+generated_utc: '2026-12-18T16:20:54Z'
 fidelity:
   grade: D
   reason: S1 states the length (9 m) and the process but not which shaft it was, its diameter or its ends, so a
@@ -146,8 +146,8 @@ files:
   stl: stork-heerema-husky-tug-9m-shaft-laser-clad.stl
   render: render.png
 notes: Stork's reference page is undated and now returns 404 on stork.com (its certificate names another company);
-  the Internet Archive copy of March 2025 was read. A second Stork reference, a fast pinion shaft repair for a Renk
-  reduction gearbox, could not be read (the archive was offline), so whether it was marine or laser clad is unknown.
-  The shaft's mass in the model (about 5.3 t) follows from the estimated diameter.
+  the Internet Archive copy of March 2025 was read. Stork's other references read here are not marine laser cladding
+  (a Renk gearbox pinion in a power plant was remade, not clad). The shaft's mass in the model (about 5.3 t) follows
+  from the estimated diameter.
 section_suggestion: a full-size 11 mm slab through a clad journal (cladding over the shaft steel, about 100 x 40
   x 11 mm) fits T3
