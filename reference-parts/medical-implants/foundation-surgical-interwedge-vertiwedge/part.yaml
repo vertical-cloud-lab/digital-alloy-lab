@@ -1,11 +1,12 @@
 slug: foundation-surgical-interwedge-vertiwedge
-part: 'Interwedge Standalone Lateral and Vertiwedge Intraosseous System: typical lateral lumbar interbody cage,
-  50 x 20 mm, 10 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)'
+part: 'Interwedge Standalone Lateral LB22451210: lateral lumbar cage, 45 x 22 mm, 12 mm tall, 10 deg (3D-printed
+  Ti-6Al-4V ELI)'
 catalog_id: foundation-surgical-interwedge-vertiwedge
-generated_utc: '2026-12-18T00:07:17Z'
+generated_utc: '2026-12-18T00:29:49Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: B
+  reason: the modeled size's width, length, height and lordosis are stated in its GUDID record (S5, LB22451210);
+    windows, teeth and holes are plausible, and the standalone screw holes are not modeled
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Additive manufacturing (powder bed fusion type not stated)
@@ -39,27 +40,35 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22Interwedge%22+OR+brand_name:%22Vertiwedge%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S5:
+    title: 'GUDID record LB22451210: Interwedge, 22W x 45L x 12H x 10L°, Sterile (x1)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22LB22451210%22
+    license: US-gov public record
+    used_for: width (22 mm), length (45 mm), height (12 mm) and lordosis (10 deg) of the modeled size; all Interwedge
+      cage records are under K241487 and name no PEEK version
 dimensions:
   L:
-    value: 50
+    value: 45
     unit: mm
-    source: 'est.: a typical lateral footprint'
-    uncertainty: +-20 %
+    source: 'S5 GUDID LB22451210 (stated: 45L)'
+    uncertainty: exact
   W:
-    value: 20
+    value: 22
     unit: mm
-    source: 'est.: a typical lateral footprint'
-    uncertainty: +-20 %
+    source: 'S5 GUDID LB22451210 (stated: 22W)'
+    uncertainty: exact
   lordosis:
-    value: 6
-    unit: deg
-    source: 'est.: a typical lateral lordosis'
-    uncertainty: +-4
-  H:
     value: 10
+    unit: deg
+    source: 'S5 GUDID LB22451210 (stated: 10L°)'
+    uncertainty: exact
+  H:
+    value: 12
     unit: mm
-    source: 'est.: a typical lateral height'
-    uncertainty: +-20 %
+    source: 'S5 GUDID LB22451210 (stated: 12H; modeled as the tallest, anterior height)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.5
     unit: mm
@@ -77,57 +86,57 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 45 and W 22 (S5 GUDID LB22451210: 22W x 45L)'
+- 'H 12 (S5: 12H)'
+- 'lordosis 10 deg (S5: 10L°)'
 still_guessed:
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
+- the standalone screw holes (5.5 and 6.5 mm screws are listed in GUDID) are not modeled
+- whether the stated height is the anterior height (modeled as the tallest)
+- the Vertiwedge in the same row is not modeled
 model:
   bbox_mm:
-  - 50.0
-  - 20.0
-  - 10.0
-  volume_mm3: 5367.1
+  - 45.0
+  - 22.0
+  - 12.0
+  volume_mm3: 6080.5
   valid_solid: true
-  mass_g_in_original_material: 23.8
-  mass_g_in_AlSi10Mg: 14.3
-  stl_triangles: 3096
+  mass_g_in_original_material: 26.9
+  mass_g_in_AlSi10Mg: 16.2
+  stl_triangles: 2992
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1
+      scale: 0.9167
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 50.0
-      - 20.0
-      height_mm: 10.0
-      fits_full_size: true
+      - 45.0
+      - 22.0
+      height_mm: 12.0
+      fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.7029
-      up_axis: y
-      footprint_dia_mm: 50.93
-      height_mm: 20.0
+      scale: 0.7434
+      up_axis: z
+      footprint_dia_mm: 48.15
+      height_mm: 12.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4084
+      scale: 0.4479
       up_axis: y
-      footprint_dia_mm: 50.93
-      height_mm: 20.0
+      footprint_dia_mm: 46.44
+      height_mm: 22.0
       fits_full_size: false
   margin_mm: 2.0
-  fits_full_size_on:
-  - T3 (112 x 51 mm, 11 mm tall)
+  fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 1.0
+  best_scale: 0.9167
   fine_features:
   - none flagged
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: foundation-surgical-interwedge-vertiwedge.step
   stl: foundation-surgical-interwedge-vertiwedge.stl

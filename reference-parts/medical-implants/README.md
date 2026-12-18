@@ -26,7 +26,7 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 - **FT-1:** 133 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
   are 117 pieces from 115 parts in all.
 - **Write-ups:** [`PRINT_FIRST.md`](PRINT_FIRST.md) and [`ANCHORS.md`](ANCHORS.md).
-- **STEP and STL files:** in the zip on the draft release [`reference-parts-medical-implants`](RELEASE_URL_PENDING).
+- **STEP and STL files:** in the zip on the draft release [`reference-parts-medical-implants`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-92e0eee20072f379b02e).
 <!-- status:end -->
 
 ## Layout
@@ -50,7 +50,10 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 
 STEP and STL files are not in git (see `.gitignore`); they are in one zip on the draft release
-`reference-parts-medical-implants` of this repository.
+[`reference-parts-medical-implants`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-92e0eee20072f379b02e)
+of this repository, with a `MANIFEST.csv` of every file's size and sha256. A draft release is visible to the
+repository's members only, and its link changes when it is published; then it is the release tagged
+`reference-parts-medical-implants`.
 
 ## Catalog columns
 

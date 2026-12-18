@@ -1,11 +1,11 @@
 slug: choicespine-tiger-shark-cervical-stealth-octane
-part: 'Tiger Shark Cervical Spacer System, Stealth Cervical Spacer System...: typical cervical interbody cage, 15
-  x 13 mm, 7 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)'
+part: 'Tiger Shark Cervical: cervical cage S-TC10-1815608, 18 x 15 mm, 8 mm tall, 6 deg (EBM Ti-6Al-4V ELI)'
 catalog_id: choicespine-tiger-shark-cervical-stealth-octane
-generated_utc: '2026-12-18T00:11:30Z'
+generated_utc: '2026-12-18T00:28:01Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: B
+  reason: the modeled size's footprint, height and lordosis are stated in its GUDID record (S5, S-TC10-1815608,
+    a Tiger Shark Cervical implant); windows, teeth and holes are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: EBM (electron beam melting)
@@ -40,27 +40,36 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=applicant:%22Choicespine%22
     license: US-gov public record
     used_for: K-numbers, decision dates, product codes
+  S5:
+    title: 'GUDID record S-TC10-1815608 (TIGER SHARK Cervical System): TIGER SHARK,STERILE,C,18X15X8,6 DEG'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22S-TC10-1815608%22
+    license: US-gov public record
+    used_for: footprint (18 x 15 mm), height (8 mm) and lordosis (6 deg) of the modeled size; the record lists K172816,
+      the EBM titanium TiGer Shark lumbar clearance, and all 16 Tiger Shark Cervical implant records share the one
+      18 x 15 mm footprint (heights 5-12 mm, 0 or 6 deg)
 dimensions:
   L:
+    value: 18
+    unit: mm
+    source: 'S5 GUDID S-TC10-1815608 (stated: 18X15X8, the larger footprint side, taken as the mediolateral width)'
+    uncertainty: exact
+  W:
     value: 15
     unit: mm
-    source: 'est.: a typical cervical footprint'
-    uncertainty: +-20 %
-  W:
-    value: 13
-    unit: mm
-    source: 'est.: a typical cervical footprint'
-    uncertainty: +-20 %
+    source: 'S5 GUDID S-TC10-1815608 (stated: 18X15X8, the smaller footprint side, taken as the AP depth)'
+    uncertainty: exact
   lordosis:
     value: 6
     unit: deg
-    source: 'est.: a typical cervical lordosis'
-    uncertainty: +-4
+    source: 'S5 GUDID S-TC10-1815608 (stated: 6 DEG)'
+    uncertainty: exact
   H:
-    value: 7
+    value: 8
     unit: mm
-    source: 'est.: a typical cervical height'
-    uncertainty: +-20 %
+    source: 'S5 GUDID S-TC10-1815608 (stated: 18X15X8; modeled as the tallest, anterior height)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.2
     unit: mm
@@ -78,48 +87,48 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 18 and W 15 (S5 GUDID S-TC10-1815608: 18X15X8, 6 DEG)'
+- H 8 (S5)
+- lordosis 6 deg (S5)
 still_guessed:
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
+- which footprint side is AP and whether the stated height is the anterior height (modeled as the tallest)
+- the Stealth titanium and Octane titanium versions in the same row are not modeled
 model:
   bbox_mm:
+  - 18.0
   - 15.0
-  - 13.0
-  - 7.0
-  volume_mm3: 877.2
+  - 8.0
+  volume_mm3: 1401.5
   valid_solid: true
-  mass_g_in_original_material: 3.9
-  mass_g_in_AlSi10Mg: 2.3
-  stl_triangles: 1104
+  mass_g_in_original_material: 6.2
+  mass_g_in_AlSi10Mg: 3.7
+  stl_triangles: 1116
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.5714
+      scale: 1.375
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
+      - 18.0
       - 15.0
-      - 13.0
-      height_mm: 7.0
+      height_mm: 8.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 2.0197
+      scale: 1.7048
       up_axis: z
-      footprint_dia_mm: 17.73
-      height_mm: 7.0
+      footprint_dia_mm: 21.0
+      height_mm: 8.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 1.1735
-      up_axis: z
-      footprint_dia_mm: 17.73
-      height_mm: 7.0
+      scale: 1.0
+      up_axis: y
+      footprint_dia_mm: 19.57
+      height_mm: 15.0
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:
