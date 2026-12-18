@@ -63,7 +63,7 @@ turns into a posterior within minutes. In order of value:
 |---|---|---|---|
 | apparent density | w (total index 0.86) | 25 cm³ cup or a 10 mL graduated cylinder, a funnel, a 0.01 g balance; minutes, ~30 g of powder | ASTM B212 (Hall funnel) or B417 (Carney funnel, for powders that won't flow through Hall's 2.5 mm hole); 3 repeats |
 | tap density | w (0.92); with apparent density, the Hausner ratio adds μ_r (0.47) | the same graduated cylinder, tapped by hand or on a cheap tapper | ASTM B527: tap until the volume stops changing, log the volume every 50 taps |
-| column collapse | μ, μ_r (rev 2 will say how much) | a 10 mm ID tube on a glass plate, a phone camera | fill the tube 20 mm, lift it quickly (the DEM removes the wall at once), photograph the heap from the side; it matches the DEM test, so it needs little model discrepancy |
+| column collapse | μ, μ_r (rev 2 will say how much) | a 3–6 mm ID glass tube on a glass plate, a phone camera on a macro clip | fill the tube to twice its diameter, lift it quickly (the DEM removes the wall at once), photograph the heap from the side. The DEM column is only 1.3 mm tall (32 D50), and cohesion matters more in a small heap, so the lab tube should be as small as is practical; a 3 mm tube filled 6 mm is about 1 M AlSi10Mg grains per parameter set, under an hour per set on one L40S *(estimate)* |
 | rotating jar | dynamic friction and cohesion | a 50 mm glass jar, half full, on a roller at 2–10 rpm, phone video | read the dynamic angle and the avalanche size |
 
 ## How it works

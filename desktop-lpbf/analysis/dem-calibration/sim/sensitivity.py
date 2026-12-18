@@ -101,7 +101,14 @@ def main():
     ap.add_argument("--out", default="sens_spread.json")
     ap.add_argument("--boot", type=int, default=10)
     ap.add_argument("--N", type=int, default=8192)
+    ap.add_argument("--post", nargs="*", default=[], metavar="FIT.json",
+                    help="calibrate.py fits: also report each spreading response's posterior predictive for that "
+                         "fit's powder (w_pw = w_pp, mur_pw = mur_pp, e_pw = e_pp, as in the calibration design)")
     a = ap.parse_args()
+    posts = {}
+    for f in a.post:
+        fit = json.load(open(f))
+        posts[fit["powder"]] = fit
     global SPREAD_RESP
     if a.bulk_rows:
         names = ["w", "mu_pp", "mu_pw", "mur", "e"]
@@ -143,7 +150,19 @@ def main():
                 if key in r and r[key] is not None and np.isfinite(r[key]):
                     reps.setdefault(r["design_id"], []).append(r[key])
             nv = [np.var(v, ddof=1) for v in reps.values() if len(v) > 1]
-            g[key] = {"n": len(y), "loo_r2": r2, "mean": float(y.mean()), "sd": float(y.std()),
+            pp = None
+            if pw in posts and not a.bulk_rows and abs(E - posts[pw]["E_sim"]) < 1e-6 * E:
+                S = posts[pw]["samples"]
+                P8 = [{"w_pp": q["w"], "w_pw": q["w"], "mu_pp": q["mu_pp"], "mu_pw": q["mu_pw"], "mur_pp": q["mur"],
+                       "mur_pw": q["mur"], "e_pp": q["e"], "e_pw": q["e"]} for q in S]
+                U = np.clip(np.array([to_unit(q, names, bounds) for q in P8]), 0, 1)
+                mu_s, sd_s = gp.predict(U, return_std=True)
+                mu_s = mu_s * ys + ym
+                pp = {"quantiles_5_50_95": [float(x) for x in np.quantile(mu_s, [0.05, 0.5, 0.95])],
+                      "emulator_sd_mean": float(np.mean(sd_s) * ys), "n_samples": len(S),
+                      "fit_E_sim": posts[pw]["E_sim"], "note": "spread of the emulator mean over posterior samples; "
+                      "add emulator_sd_mean and noise_sd for a single run's scatter"}
+            g[key] = {"n": len(y), "loo_r2": r2, "posterior_predictive": pp, "mean": float(y.mean()), "sd": float(y.std()),
                       "range": [float(y.min()), float(y.max())],
                       "noise_sd": float(math.sqrt(np.mean(nv))) if nv else None,
                       "S1": dict(zip(names, S1.round(4).tolist())), "ST": dict(zip(names, ST.round(4).tolist())),
