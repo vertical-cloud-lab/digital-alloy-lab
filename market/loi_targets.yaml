@@ -3957,6 +3957,11 @@ targets:
       Data on new printable aluminum alloys and fine RF features (corrugations, thin walls) from small monitored
       builds, to set against its AlSi10Mg and 6061-RAM2 processes.
     letter_part: Printed aluminum feed horns and waveguide parts (PolarCube 118.75 GHz horn as the benchmark)
+    letter_volume_hint: >-
+      Its Application Innovation Group printed 55 RF patch antennas per build, in bridge production on a DMP Flex 350,
+      for Fleet Space's Alpha satellites (more than 140 planned), and Fleet also bought its own DMP Flex 350 for its
+      Adelaide headquarters (Jul 2022):
+      https://3dprint.com/292820/3d-printed-antennas-enable-satellite-constellations-for-fleet-space/
     letter_they_provide: >-
       Printed comparison parts from its AS9100 process, RF materials data, and co-development time at Littleton
     likelihood: 3
@@ -3970,6 +3975,7 @@ targets:
     - https://www.3dsystems.com/aerospace-defense/radio-frequency-rf-passive-hardware
     - >-
       https://3dprintingindustry.com/news/aerospace-defense-set-to-become-3d-systems-fastest-growing-industrial-business-247905/
+    - https://3dprint.com/292820/3d-printed-antennas-enable-satellite-constellations-for-fleet-space/
     notes: >-
       Thread 1 names 3D Systems among the bureaus printing RF parts for satellites (with Airbus). Its RF page
       describes qualified processes and passive RF parts, on a DMP Factory 500, for the large antenna array of Airbus
