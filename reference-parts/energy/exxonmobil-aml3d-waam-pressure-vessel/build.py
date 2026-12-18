@@ -20,13 +20,19 @@ S = [
     Source("S2", "ASME Boiler and Pressure Vessel Code, Section VIII Division 1 (2:1 elliptical heads, UG-32)", "ASME", "2023",
            "https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1",
            "copyrighted, cited only", "2:1 elliptical head proportion used for the heads"),
+    Source("S3", "AML3D to WAM 3D print colossal eight tonne pressure vessel for ExxonMobil", "3D Printing Industry", "2022-07-05",
+           "https://3dprintingindustry.com/news/aml3d-to-wam-3d-print-colossal-eight-tonne-pressure-vessel-for-exxonmobil-211834/",
+           "copyrighted, cited only",
+           "an entire 8 m x 1.5 m pressure vessel, eight tonnes, printed in Adelaide on five of AML3D's eight ARCEMY systems from wire with "
+           "a yield strength above 450 MPa; hydrostatic pressure testing, verification for compliance with ASME VIII and API 20S under "
+           "AML3D's Lloyd's Register facility accreditation; lead time 12 weeks instead of 12 months, delivery deadline September 2022"),
 ]
 d = {
     "length": Dim(8000.0, "S1 (stated: about 8 m long, overall)", "+-300"),
     "mass_kg": Dim(8000.0, "S1 (stated: about 8 t)", "+-800", unit="kg"),
-    "od": Dim(1220.0, "est.: 48 in shell for a high-pressure piping vessel; not stated", "+-250"),
-    "wall": Dim(30.0, "est.: tuned so the model mass lands near the stated 8 t", "+-8"),
-    "head_depth": Dim(305.0, "S2 (2:1 elliptical head: depth = OD/4)", "+-5"),
+    "od": Dim(1500.0, "S3 (stated: 8 m x 1.5 m; the 1.5 m taken as the shell OD)", "+-50"),
+    "wall": Dim(24.0, "est.: tuned so the model mass, saddles included, lands near the stated 8 t", "+-6"),
+    "head_depth": Dim(375.0, "S2 (2:1 elliptical head: depth = OD/4)", "+-5"),
     "nozzle_od": Dim(273.1, "est.: two 10 in top nozzles", "+-30"),
     "nozzle_flange_od": Dim(420.0, "est.: Class 900 10 in flange", "+-30"),
     "manway_od": Dim(610.0, "est.: 24 in head manway", "+-60"),
@@ -98,17 +104,17 @@ for sx in (-2700, 2700):
 
 part = Part(
     slug="exxonmobil-aml3d-waam-pressure-vessel",
-    name="ExxonMobil / AML3D WAAM high-pressure piping vessel (about 8 m, about 8 t): outer form at true size",
+    name="ExxonMobil / AML3D WAAM high-pressure piping vessel (8 m x 1.5 m, about 8 t): outer form at true size",
     catalog_id="exxonmobil-aml3d-waam-pressure-vessel",
     material="Steel (grade not stated)",
     process="WAAM (AML3D Arcemy)",
     grade="D",
-    grade_reason="S1 states the length (about 8 m), the mass (about 8 t), the process and machine (WAAM on an Arcemy) and the certifier (LRQA); it gives no diameter, wall, head type, nozzle layout or alloy and no drawing. The model is a typical horizontal vessel at the stated length and mass: shell, 2:1 heads, three nozzles, a head manway and two saddles, outer form and wall only.",
+    grade_reason="S1 and S3 state the envelope (8 m x 1.5 m), the mass (about 8 t), the process and machines (WAAM on five Arcemy systems), the wire strength and the code routes (ASME VIII, API 20S, LRQA); no wall, head type, nozzle layout, alloy or drawing is public. The model is a typical horizontal vessel in that envelope with the wall set to the stated mass: shell, 2:1 heads, three nozzles, a head manway and two saddles, outer form and wall only.",
     sources=S,
     dims=d,
-    plausible=["1,220 mm OD and 30 mm wall (tuned to the stated 8 t)", "2:1 elliptical heads", "two 10 in top nozzles, one 4 in drain, one 24 in head manway", "two saddles under the shell", "no internals, no weld-bead texture, material not stated"],
-    pins_down=["about 8 m long, about 8 t, by wire arc AM on an AML3D Arcemy (S1)", "ExxonMobil Asia Pacific order, called the largest 3D printed pressure vessel; first version certified by LRQA (S1)"],
-    still_guessed=["diameter, wall and head type", "nozzle count, sizes and positions", "material (steel is assumed)", "whether the vessel is one piece or welded from printed sections"],
+    plausible=["24 mm wall (tuned to the stated 8 t)", "2:1 elliptical heads", "two 10 in top nozzles, one 4 in drain, one 24 in head manway", "two saddles under the shell", "no internals, no weld-bead texture, material not stated"],
+    pins_down=["8 m long and 1.5 m in diameter, about 8 t, by wire arc AM on five AML3D Arcemy systems from wire above 450 MPa yield (S1, S3)", "ExxonMobil Asia Pacific order, called the largest 3D printed pressure vessel; hydrostatic test and verification to ASME VIII and API 20S under Lloyd's Register accreditation; first version certified by LRQA (S1, S3)"],
+    still_guessed=["wall and head type", "nozzle count, sizes and positions", "material (steel is assumed)", "whether the vessel is one piece or welded from printed sections"],
     min_wall=T - 0.0,
     min_hole=round(d["drain_od"].value - 34, 1),
     section_axis="y",
@@ -116,14 +122,14 @@ part = Part(
     view=(0.6, -1.4, 0.55),
     role="High-pressure piping vessel for an ExxonMobil Asia Pacific site, ordered from AML3D as the largest 3D printed pressure vessel: the case is printed steel for pressure containment, with the first version certified by LRQA (S1).",
     method="""
-1. S1 gives about 8 m and about 8 t, WAAM on an Arcemy, certified by LRQA.
-2. A horizontal vessel at that length: 1,220 mm OD shell, 2:1 elliptical heads (S2), two 10 in nozzles on top, a 4 in bottom drain, a 24 in manway on one head, two saddles.
-3. The wall (30 mm) was tuned so the model's mass in steel lands near 8 t.
+1. S1 and S3 give 8 m x 1.5 m and about 8 t, WAAM on Arcemy systems, ASME VIII and API 20S verification and LRQA certification.
+2. A horizontal vessel in that envelope: 1,500 mm OD shell, 2:1 elliptical heads (S2), two 10 in nozzles on top, a 4 in bottom drain, a 24 in manway on one head, two saddles.
+3. The wall (24 mm) was tuned so the model's mass in steel lands near 8 t.
 """,
     section_suggestion="a 108 x 47 mm full-size axial slab (11 mm thick) through the shell wall at a nozzle neck and its weld transition on T3",
     print_note="""
 The vessel is 8 m long and does not scale to FT-1 (0.01x on T3). What is printable at full size is a slab through the
-shell wall and one nozzle neck, 30 mm wall by 108 mm, which shows the thick-wall form but is far from FT-1's resolution
+shell wall and one nozzle neck, 24 mm wall by 108 mm, which shows the thick-wall form but is far from FT-1's resolution
 limits; WAAM beads are about 5 to 8 mm wide, so LPBF is a different process from the real one.
 """,
 )

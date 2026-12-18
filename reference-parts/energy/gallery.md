@@ -301,13 +301,13 @@ Sources: [S1](https://www.sulzer.com/en/shared/case-studies/chevron-hybrid-machi
 
 Sources: [S1](https://www.metal-am.com/meltio-case-study-highlights-ded-success-at-exxonmobil-refinery/) Meltio case study highlights DED success at ExxonMobil refinery · [S2](https://www.digitalengineering247.com/article/exxonmobil-refinery-reduces-part-costs-by-42-with-titanium-3d-printing/additive-manufacturing) ExxonMobil refinery reduces part costs by 42% with titanium 3D printing
 
-### ExxonMobil / AML3D WAAM high-pressure piping vessel (about 8 m, about 8 t): outer form at true size
+### ExxonMobil / AML3D WAAM high-pressure piping vessel (8 m x 1.5 m, about 8 t): outer form at true size
 
 [<img src="exxonmobil-aml3d-waam-pressure-vessel/render.png" width="640" alt="render of exxonmobil-aml3d-waam-pressure-vessel">](exxonmobil-aml3d-waam-pressure-vessel/RECONSTRUCTION.md)
 
-**Grade D** · Wire arc additive manufacturing · Steel (grade not stated) · 8160 × 1280 × 1900 mm · FT-1: 0.0086x on T3 · status: development (order reported July 2022; installation not... · [`exxonmobil-aml3d-waam-pressure-vessel/`](exxonmobil-aml3d-waam-pressure-vessel/RECONSTRUCTION.md)
+**Grade D** · Wire arc additive manufacturing · Steel (grade not stated) · 8160 × 1560 × 2180 mm · FT-1: 0.0071x on T3 · status: development (order reported July 2022; installation not... · [`exxonmobil-aml3d-waam-pressure-vessel/`](exxonmobil-aml3d-waam-pressure-vessel/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprint.com/292418/exxonmobil-orders-worlds-largest-3d-printed-pressure-vessel-from-aml3d/) ExxonMobil Orders World's Largest 3D Printed Pressure Vessel From AML3D · [S2](https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1) ASME Boiler and Pressure Vessel Code, Section VIII Division 1 (2:1 elliptical heads, UG-32
+Sources: [S1](https://3dprint.com/292418/exxonmobil-orders-worlds-largest-3d-printed-pressure-vessel-from-aml3d/) ExxonMobil Orders World's Largest 3D Printed Pressure Vessel From AML3D · [S2](https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1) ASME Boiler and Pressure Vessel Code, Section VIII Division 1 (2:1 elliptical heads, UG-32 · [S3](https://3dprintingindustry.com/news/aml3d-to-wam-3d-print-colossal-eight-tonne-pressure-vessel-for-exxonmobil-211834/) AML3D to WAM 3D print colossal eight tonne pressure vessel for ExxonMobil
 
 ### ADNOC Gas printed air compressor impeller, Das Island (with Immensa, 2024)
 

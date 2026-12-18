@@ -1,13 +1,14 @@
 slug: exxonmobil-aml3d-waam-pressure-vessel
-part: 'ExxonMobil / AML3D WAAM high-pressure piping vessel (about 8 m, about 8 t): outer form at true size'
+part: 'ExxonMobil / AML3D WAAM high-pressure piping vessel (8 m x 1.5 m, about 8 t): outer form at true size'
 catalog_id: exxonmobil-aml3d-waam-pressure-vessel
-generated_utc: '2026-12-18T03:33:39Z'
+generated_utc: '2026-12-18T10:12:59Z'
 fidelity:
   grade: D
-  reason: 'S1 states the length (about 8 m), the mass (about 8 t), the process and machine (WAAM on an Arcemy) and
-    the certifier (LRQA); it gives no diameter, wall, head type, nozzle layout or alloy and no drawing. The model
-    is a typical horizontal vessel at the stated length and mass: shell, 2:1 heads, three nozzles, a head manway
-    and two saddles, outer form and wall only.'
+  reason: 'S1 and S3 state the envelope (8 m x 1.5 m), the mass (about 8 t), the process and machines (WAAM on five
+    Arcemy systems), the wire strength and the code routes (ASME VIII, API 20S, LRQA); no wall, head type, nozzle
+    layout, alloy or drawing is public. The model is a typical horizontal vessel in that envelope with the wall
+    set to the stated mass: shell, 2:1 heads, three nozzles, a head manway and two saddles, outer form and wall
+    only.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM (AML3D Arcemy)
@@ -29,6 +30,16 @@ sources:
     url: https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1
     license: copyrighted, cited only
     used_for: 2:1 elliptical head proportion used for the heads
+  S3:
+    title: AML3D to WAM 3D print colossal eight tonne pressure vessel for ExxonMobil
+    org: 3D Printing Industry
+    date: '2022-07-05'
+    url: https://3dprintingindustry.com/news/aml3d-to-wam-3d-print-colossal-eight-tonne-pressure-vessel-for-exxonmobil-211834/
+    license: copyrighted, cited only
+    used_for: an entire 8 m x 1.5 m pressure vessel, eight tonnes, printed in Adelaide on five of AML3D's eight
+      ARCEMY systems from wire with a yield strength above 450 MPa; hydrostatic pressure testing, verification for
+      compliance with ASME VIII and API 20S under AML3D's Lloyd's Register facility accreditation; lead time 12
+      weeks instead of 12 months, delivery deadline September 2022
 dimensions:
   length:
     value: 8000.0
@@ -41,17 +52,17 @@ dimensions:
     source: 'S1 (stated: about 8 t)'
     uncertainty: +-800
   od:
-    value: 1220.0
+    value: 1500.0
     unit: mm
-    source: 'est.: 48 in shell for a high-pressure piping vessel; not stated'
-    uncertainty: +-250
+    source: 'S3 (stated: 8 m x 1.5 m; the 1.5 m taken as the shell OD)'
+    uncertainty: +-50
   wall:
-    value: 30.0
+    value: 24.0
     unit: mm
-    source: 'est.: tuned so the model mass lands near the stated 8 t'
-    uncertainty: +-8
+    source: 'est.: tuned so the model mass, saddles included, lands near the stated 8 t'
+    uncertainty: +-6
   head_depth:
-    value: 305.0
+    value: 375.0
     unit: mm
     source: 'S2 (2:1 elliptical head: depth = OD/4)'
     uncertainty: +-5
@@ -81,61 +92,62 @@ dimensions:
     source: est.
     uncertainty: +-80
 plausible_features:
-- 1,220 mm OD and 30 mm wall (tuned to the stated 8 t)
+- 24 mm wall (tuned to the stated 8 t)
 - 2:1 elliptical heads
 - two 10 in top nozzles, one 4 in drain, one 24 in head manway
 - two saddles under the shell
 - no internals, no weld-bead texture, material not stated
 pins_down:
-- about 8 m long, about 8 t, by wire arc AM on an AML3D Arcemy (S1)
-- ExxonMobil Asia Pacific order, called the largest 3D printed pressure vessel; first version certified by LRQA
-  (S1)
+- 8 m long and 1.5 m in diameter, about 8 t, by wire arc AM on five AML3D Arcemy systems from wire above 450 MPa
+  yield (S1, S3)
+- ExxonMobil Asia Pacific order, called the largest 3D printed pressure vessel; hydrostatic test and verification
+  to ASME VIII and API 20S under Lloyd's Register accreditation; first version certified by LRQA (S1, S3)
 still_guessed:
-- diameter, wall and head type
+- wall and head type
 - nozzle count, sizes and positions
 - material (steel is assumed)
 - whether the vessel is one piece or welded from printed sections
 model:
   bbox_mm:
   - 8160.0
-  - 1280.0
-  - 1900.0
-  volume_mm3: 1000686218.9
+  - 1560.0
+  - 2180.0
+  volume_mm3: 1005117664.1
   valid_solid: true
-  mass_g_in_original_material: 7855386.8
-  mass_g_in_AlSi10Mg: 2671832.2
-  stl_triangles: 4688
+  mass_g_in_original_material: 7890173.7
+  mass_g_in_AlSi10Mg: 2683664.2
+  stl_triangles: 4604
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0086
+      scale: 0.0071
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 8160.0
-      - 1900.0
-      height_mm: 1280.0
+      - 2180.0
+      height_mm: 1560.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0044
       up_axis: y
       footprint_dia_mm: 8177.6
-      height_mm: 1280.0
+      height_mm: 1560.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0025
       up_axis: y
       footprint_dia_mm: 8177.6
-      height_mm: 1280.0
+      height_mm: 1560.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.0086
+  best_scale: 0.0071
   fine_features:
-  - 'smallest wall 0.258 mm at 0.0086 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  - 'smallest channel/hole 0.691 mm at 0.0086 scale: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: does not fit full size; best is 0.0086x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.17 mm at 0.0071 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.57 mm at 0.0071 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0071x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: exxonmobil-aml3d-waam-pressure-vessel.step
   stl: exxonmobil-aml3d-waam-pressure-vessel.stl
