@@ -29,7 +29,7 @@ S = [
            "EPOS coils 20-50 cm across"),
 ]
 d = {
-    "scale": Dim(6.5, "S2 fig. 2: the 10 cm bar spans 650 px between its end ticks", "+-0.1"),
+    "scale": Dim(6.5, "S2 fig. 2: the 10 cm bar spans 650 px between its end ticks", "+-0.1", unit="px/mm"),
     "outline": Dim(101.0, "S2 fig. 2: band centerline traced at 5 degree steps and fitted with 8 harmonics "
                    "(about 101 x 117 mm; 54 points, rms 0.9 mm)", "+-5"),
     "trench_w": Dim(3.2, "S1: trench 3.2 mm wide", "+-0"),
@@ -39,7 +39,7 @@ d = {
     "lift": Dim(10.0, "est.: out-of-plane lift of the loop where the band twists (S1's test-stand photo shows a clearly "
                 "non-planar loop; no side view to scale)", "+-6"),
     "twist": Dim(80.0, "est.: peak twist of the band, degrees, on the upper flank where S1's fig. 1 and S2's fig. 2 show "
-                 "the trench turned to face the camera", "+-20"),
+                 "the trench turned to face the camera", "+-20", unit="deg"),
     "plate_w": Dim(41.0, "S2 fig. 2: cold-head plate 268 px wide", "+-3"),
     "plate_h": Dim(28.0, "S2 fig. 2: plate about 180 px tall above the band (its lower edge sits on the band)", "+-3"),
     "plate_t": Dim(5.0, "est.: plate thickness", "+-2"),

@@ -1,7 +1,7 @@
 slug: epos-lpbf-steel-titanium-coil-frames
 part: 'EPOS non-planar coil frames: SLM 1.4404 steel and Ti-6Al-4V twins, scanned for manufacturing tolerances'
 catalog_id: epos-lpbf-steel-titanium-coil-frames
-generated_utc: '2026-12-18T10:07:21Z'
+generated_utc: '2026-12-18T10:17:11Z'
 fidelity:
   grade: C
   reason: the loop's outline, the cold-head plate and its holes and the blocks are traced from S1's photo of the
@@ -33,7 +33,7 @@ sources:
 dimensions:
   scale:
     value: 6.5
-    unit: mm
+    unit: px/mm
     source: 'S1 fig. 2: the 10 cm bar spans 650 px between its end ticks'
     uncertainty: +-0.1
   outline:
@@ -70,7 +70,7 @@ dimensions:
     uncertainty: +-6
   twist:
     value: 80.0
-    unit: mm
+    unit: deg
     source: 'est.: peak twist of the band, degrees, on the upper flank where S1''s fig. 2 and S2''s fig. 1 show
       the trench turned to face the camera'
     uncertainty: +-20

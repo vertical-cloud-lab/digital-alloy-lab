@@ -25,14 +25,14 @@ The band's centerline was traced on S2's fig. 2 photo of the printed steel frame
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `scale` | 6.5 mm | S2 fig. 2: the 10 cm bar spans 650 px between its end ticks | +-0.1 |
+| `scale` | 6.5 px/mm | S2 fig. 2: the 10 cm bar spans 650 px between its end ticks | +-0.1 |
 | `outline` | 101 mm | S2 fig. 2: band centerline traced at 5 degree steps and fitted with 8 harmonics (about 101 x 117 mm; 54 points, rms 0.9 mm) | +-5 |
 | `trench_w` | 3.2 mm | S1: trench 3.2 mm wide | +-0 |
 | `trench_d` | 5 mm | S1: trench 5 mm high | +-0 |
 | `wall` | 2 mm | est.: trench side walls (the band shows about 6-7 mm across in S2's photo) | +-0.5 |
 | `floor` | 1.5 mm | est.: band below the trench floor (band about 6 mm thick in S2's photo, end-on) | +-0.5 |
 | `lift` | 10 mm | est.: out-of-plane lift of the loop where the band twists (S1's test-stand photo shows a clearly non-planar loop; no side view to scale) | +-6 |
-| `twist` | 80 mm | est.: peak twist of the band, degrees, on the upper flank where S1's fig. 1 and S2's fig. 2 show the trench turned to face the camera | +-20 |
+| `twist` | 80 deg | est.: peak twist of the band, degrees, on the upper flank where S1's fig. 1 and S2's fig. 2 show the trench turned to face the camera | +-20 |
 | `plate_w` | 41 mm | S2 fig. 2: cold-head plate 268 px wide | +-3 |
 | `plate_h` | 28 mm | S2 fig. 2: plate about 180 px tall above the band (its lower edge sits on the band) | +-3 |
 | `plate_t` | 5 mm | est.: plate thickness | +-2 |
