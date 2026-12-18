@@ -102,8 +102,13 @@ SECTIONS = {
          "a 44 mm arc of the non-planar frame with its 3.2 x 5 mm trench, full size, in AlSi10Mg like the original"),
     ],
     "diii-d-am-tungsten-lithium-capillary-porous-structure": [
-        ("half-disk", "box", dict(x0=-25, x1=25, y0=0, y1=25, z0=-0.5, z1=8.5), 1.0,
-         "half of the stand-in cup with its six-layer woodpile (0.4 mm bars and pores, at FT-1's near-limit flags)"),
+        ("top-10mm-half-disk", "box", dict(x0=-25.5, x1=25.5, y0=0, y1=25.5, z0=15.2, z1=25.2), 1.0,
+         "the top 10 mm as a half disk, full size: the 1.5 mm cover (porous in the original, solid here), the 5 mm "
+         "layer of tapered channels narrowing to 0.5 mm, the 0.4 mm reservoir and the 7 mm rim; the cut face opens "
+         "one row of channels and the reservoir for powder removal; a steel surrogate for tungsten"),
+        ("axial-slab-10mm", "box", dict(x0=-25.5, x1=25.5, y0=-5, y1=5, z0=-0.1, z1=25.3), 1.0,
+         "a 10 mm slab through the axis, laid on a cut face: the whole outline (cove groove, neck, flange), the 45 "
+         "degree seat for the steel cone, the tube bore and thermocouple hole, and a row of channels"),
     ],
     "woodruff-am-plasma-diagnostic-components": [
         ("ridge-top-11mm", "box", dict(x0=-15, x1=15, y0=-11, y1=11, z0=5.0, z1=16.5), 1.0,

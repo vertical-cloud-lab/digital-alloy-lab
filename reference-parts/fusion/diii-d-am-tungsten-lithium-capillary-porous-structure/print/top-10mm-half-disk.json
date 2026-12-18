@@ -1,0 +1,30 @@
+{
+ "slug": "diii-d-am-tungsten-lithium-capillary-porous-structure",
+ "piece": "top-10mm-half-disk",
+ "scale": 1.0,
+ "tests": "the top 10 mm as a half disk, full size: the 1.5 mm cover (porous in the original, solid here), the 5 mm layer of tapered channels narrowing to 0.5 mm, the 0.4 mm reservoir and the 7 mm rim; the cut face opens one row of channels and the reservoir for powder removal; a steel surrogate for tungsten",
+ "extent_mm": [
+  50.0,
+  25.0,
+  10.0
+ ],
+ "volume_mm3": 9324.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25.5,
+  "x1": 25.5,
+  "y0": 0,
+  "y1": 25.5,
+  "z0": 15.2,
+  "z1": 25.2
+ }
+}

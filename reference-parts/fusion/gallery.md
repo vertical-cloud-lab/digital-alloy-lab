@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 17, D 20.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 18, D 19.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -70,6 +70,14 @@ Sources: [S1](https://repository.nottingham.ac.uk/handle/123456789/56410) Thermo
 
 Sources: [S1](https://webthesis.biblio.polito.it/41052/1/tesi.pdf) Design, manufacture, test and simulations of W7-X divertor tiles realized in Additive Manu · [S2](https://doi.org/10.1016/j.csite.2024.105405) Design of a 10 MW/m2-heat-flux removal system for a W7-X divertor tile using triply period · [S3](https://doi.org/10.1016/j.nme.2023.101506) Tungsten based divertor development for Wendelstein 7-X (Nucl. Mater. Energy 37, 101506)
 
+### DIII-D printed tungsten capillary porous structure for liquid lithium, DiMES head (grade C)
+
+[<img src="diii-d-am-tungsten-lithium-capillary-porous-structure/render.png" width="640" alt="render of diii-d-am-tungsten-lithium-capillary-porous-structure">](diii-d-am-tungsten-lithium-capillary-porous-structure/RECONSTRUCTION.md)
+
+**Grade C** · Laser powder-bed printing of tungsten: S2 names selective la · W · 50 × 50 × 25 mm · FT-1: 0.6x on D40 · status: tested in device (DIII-D DiMES) · [`diii-d-am-tungsten-lithium-capillary-porous-structure/`](diii-d-am-tungsten-lithium-capillary-porous-structure/RECONSTRUCTION.md)
+
+Sources: [S1](https://meetings-archive.aps.org/dpp/2025/ui04/5) Lithium transport and stability in capillary porous structures exposed to tokamak divertor · [S2](https://doi.org/10.1016/j.nme.2026.102064) Overview of advanced plasma-facing materials testing for Fusion Pilot Plants at DIII-D (Nu · [S3](https://doi.org/10.1088/1741-4326/ab0a76) Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal s
+
 ### FZJ / Fraunhofer IPT W plasma-facing mock-up with LMD-w (wire laser DED) tungsten armor layers, JUDITH 2 tested
 
 [<img src="fzj-ipt-lmdw-tungsten-deposit-pfc-mockups/render.png" width="640" alt="render of fzj-ipt-lmdw-tungsten-deposit-pfc-mockups">](fzj-ipt-lmdw-tungsten-deposit-pfc-mockups/RECONSTRUCTION.md)
@@ -117,14 +125,6 @@ Sources: [S1](https://conferences.iaea.org/event/392/contributions/35734/) Activ
 **Grade C** · LPBF (SLM) [S1] · Ti-6Al-4V · 115 × 65 × 120 mm · FT-1: 0.22x on D40 · status: prototype (manufacturing demonstration beside a milled twin) · [`demo-divertor-wishbone-slm-ti6al4v-mockup/`](demo-divertor-wishbone-slm-ti6al4v-mockup/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1007/978-3-031-15928-2_90) Experiences of additive manufacturing for nuclear fusion applications: the case of the wis
-
-### DIII-D printed tungsten capillary porous structure for liquid lithium (grade D stand-in)
-
-[<img src="diii-d-am-tungsten-lithium-capillary-porous-structure/render.png" width="640" alt="render of diii-d-am-tungsten-lithium-capillary-porous-structure">](diii-d-am-tungsten-lithium-capillary-porous-structure/RECONSTRUCTION.md)
-
-**Grade D** · Metal AM (printed tungsten porous structure) [S1] · W · 48 × 48 × 8 mm · FT-1: 0.98x on T3 · status: tested in device (DIII-D DiMES) · [`diii-d-am-tungsten-lithium-capillary-porous-structure/`](diii-d-am-tungsten-lithium-capillary-porous-structure/RECONSTRUCTION.md)
-
-Sources: [S1](https://meetings-archive.aps.org/dpp/2025/ui04/5) Lithium transport and stability in capillary porous structures exposed to tokamak plasmas  · [S2](https://doi.org/10.1016/j.nme.2026.102064) Overview of advanced plasma-facing materials testing for Fusion Pilot Plants at DIII-D (Nu
 
 ### DIII-D DiMES EB-PBF tungsten samples (6 mm top hats, flush and 10-degree angled)
 

@@ -18,7 +18,7 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 49 cataloged parts, each with a reconstruction (12 grade B, 17 C, 20 D); 14 of them
+**Status (2026-12-18, draft):** 49 cataloged parts, each with a reconstruction (12 grade B, 18 C, 19 D); 14 of them
 were installed or exposed in a fusion device, and 26 more were tested as components. FT-1 pieces are cut for 45 of
 them, and [`PRINT_FIRST.md`](PRINT_FIRST.md) picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three
 anchor part families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md);
