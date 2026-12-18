@@ -1,7 +1,9 @@
-"""Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test; RAMLAB). Grade D: the sources give no
-dimension; S1 mentions a printed weight close to 1,000 kg. Drawn as a forged-style hub with four curved round-section prongs. Issue 574.
+"""Huisman's first WAAM offshore crane hook: the prototype that passed its 80 t load test (announced January 2018; made
+with RAMLAB). Grade D: no dimension is published. S1's photo shows the hook in its load-test rig: a two-horn (ramshorn)
+hook printed as a flat profile, with a round shank. The outline is traced from that photo, and the scale comes from
+taking the nut on the shank as M64. Earlier versions of this model drew a four-prong hook of 1 m span, which is a
+different hook (see the notes). Issue 574.
 Run with the CadQuery env: python build.py"""
-import math
 import sys
 from pathlib import Path
 
@@ -13,78 +15,99 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 S = [
     Source("S1", "Huisman applies 3D printing technique to crane hook", "Offshore magazine", "2018-01-16",
            "https://offshore-mag.com/articles/2018/01/huisman-applies-3d-printing-technique-to-crane-hook.html", "copyrighted, cited only",
-           "'large four-prong hook', WAAM, printed weight close to 1,000 kg; photo 'Huisman 3D printed offshore crane hook'"),
+           "'the world's first 3D printed offshore crane hook', which 'has passed its 80-metric ton load test'; its photo "
+           "('Huisman 3D printed offshore crane hook', 600 x 800 px) shows the hook upside down in a load-test rig, pulled by two "
+           "round-bar slings through its horns, with the shank held by a yoke and a nut: a two-horn hook with a T-shaped body, "
+           "printed as a flat profile (its front face shows contour-parallel weld beads). Every proportion is traced from this "
+           "photo; the text's 'large four-prong hook, with a printed weight close to 1,000 kg' is a different hook"),
     Source("S2", "Huisman installs first 3D printed crane hook on offshore vessel", "3D Printing Industry", "2019-05-09",
            "https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/", "copyrighted, cited only",
-           "10-ton prototype hook taking 80 t in the load test; RAMLAB cross-section of a prong"),
+           "'a smaller 10 ton prototype version of its WAAM 3D printed hook, managing to take a load of 80 tons' (January 2018); "
+           "photo of a hollow prong's cross-section from 'one of the prototype WAAM hooks' (not this one)"),
     Source("S3", "Huisman and RAMLAB initiate consortium to produce world's heaviest 3D printed steel crane hook", "JPT / SPE", "2018-06-10",
            "https://jpt.spe.org/huisman-and-ramlab-initiate-consortium-produce-worlds-heaviest-3d-printed-steel-crane-hook", "copyrighted, cited only",
-           "80 t SWL hook; the rendering there is of a later hollow hook"),
+           "'successfully load-tested a 3D-printed offshore crane hook with an SWL of 80 metric tons' (S2 says a 10 t hook took "
+           "80 t); the rendering there is of the consortium's later hollow hook"),
     Source("S4", "Possible applications of additive manufacturing technologies in shipbuilding: a review (Ziolkowski and Dyl), Machines 8(4):84",
            "MDPI", "2020-11-27", "https://doi.org/10.3390/machines8040084", "CC BY 4.0",
-           "section 4.1: the RAMLAB hook for Huisman 'had four arms with a span of 1 m and its weight was 1 t', with empty spaces modeled in its "
-           "interior (a hollow shell), made with DNV GL, Bureau Veritas and ABS; Fig. 10 shows a hook in its first layers (no scale)"),
+           "section 4.1: a RAMLAB hook for Huisman with 'four arms with a span of 1 m' and a weight of 1 t, hollow inside: the "
+           "four-prong hook, not this one (used only to tell the two apart)"),
 ]
+# Photo coordinates: u across the hook from its center line, w from the body's flat edge toward the horn tips (in the
+# photo the hook hangs upside down, so w runs down the image; in service it runs up). Read on a 10 px grid at 4x zoom;
+# both horns were read and agree within about 3 px.
 d = {
-    "mass": Dim(1000.0, "S1 text: printed weight close to 1,000 kg; S4: 'its weight was 1 t' (S2 calls it a 10-ton prototype)", "+-20 %", unit="kg"),
-    "swl": Dim(80.0, "S3: 80 t (load test of the prototype)", "stated", unit="t"),
-    "hub_d": Dim(300.0, "est.: central hub about 2x the prong diameter", "+-30 %"),
-    "hub_h": Dim(260.0, "est.: hub height", "+-30 %"),
-    "eye_d": Dim(110.0, "est.: pin hole for the shackle, across the hub", "+-30 %"),
-    "prong_d": Dim(170.0, "est.: solid prongs about as heavy as the 1 t hook allows at a 1 m span (S4 says the real interior is hollow, so its prongs are likely fatter)", "+-30 %"),
-    "span": Dim(1000.0, "S4: 'four arms with a span of 1 m'", "stated (rounded)"),
-    "reach": Dim(420.0, "set so the four prongs span about 1.0 m (S4)", "+-5 %"),
-    "drop": Dim(727.0, "est.: scaled with the reach from the earlier 0.9 m drop, keeping the prong shape", "+-30 %"),
+    "px": Dim(2.0, "est.: mm per photo pixel, from the nut on the shank taken as M64 (95 mm across flats; it spans about "
+                   "50 px seen across two faces), a common thread for hooks of this size", "+-30 %", unit="mm/px"),
+    "span": Dim(426.0, "S1 photo: 213 px across the horns, times px", "+-30 %"),
+    "tip_rise": Dim(246.0, "S1 photo: 123 px from the body's flat edge to the horn tips, times px", "+-30 %"),
+    "saddle": Dim(114.0, "S1 photo: 57 px from the body's flat edge to the saddle (the inner contour's nearest point), times px", "+-30 %"),
+    "mouth": Dim(90.0, "S1 photo: about 45 px from a horn's inner edge to the shank, times px", "+-30 %"),
+    "shank_d": Dim(82.0, "S1 photo: 41 px, times px", "+-30 %"),
+    "shank_top": Dim(464.0, "est.: the shank runs 179 px into the rig's yoke in the photo; it is drawn to 232 px, under the washer", "+-30 %"),
+    "thread_d": Dim(64.0, "est.: M64, the nut assumed for the scale", "+-30 %"),
+    "thread_top": Dim(556.0, "S1 photo: the nut's far face, 278 px from the body's flat edge, times px", "+-30 %"),
+    "depth": Dim(90.0, "est.: thickness of the flat profile (the photo shows only its front face); a little more than the shank", "+-30 %"),
 }
 v = lambda k: float(d[k].value)
-R, Z = v("reach"), v("drop")
-# The bottom turn follows the circle through its three points (radius about 115 mm), with a point between each pair and
-# the tip leaving along that circle. The earlier spline turned on a 56 mm radius there, tighter than the 75 mm prong, so
-# the sweep folded over itself and the STL was not closed. Each prong starts 25 mm off the axis, inside the hub, so the
-# four sweeps' end caps no longer lie on the same planes.
-A_, B_, C_ = (R, -0.78 * Z), (0.80 * R, -Z), (0.52 * R, -0.93 * Z)
-_d = 2 * (A_[0] * (B_[1] - C_[1]) + B_[0] * (C_[1] - A_[1]) + C_[0] * (A_[1] - B_[1]))
-_ox = sum((P[0] ** 2 + P[1] ** 2) * (Q[1] - S_[1]) for P, Q, S_ in ((A_, B_, C_), (B_, C_, A_), (C_, A_, B_))) / _d
-_oz = sum((P[0] ** 2 + P[1] ** 2) * (S_[0] - Q[0]) for P, Q, S_ in ((A_, B_, C_), (B_, C_, A_), (C_, A_, B_))) / _d
-_r = math.hypot(A_[0] - _ox, A_[1] - _oz)
-_ang = [math.atan2(P[1] - _oz, P[0] - _ox) for P in (A_, B_, C_)]
-_on = lambda t: (_ox + _r * math.cos(t), _oz + _r * math.sin(t))
-pts = [(25.0, 0.0), (0.35 * R, -0.12 * Z), (0.85 * R, -0.45 * Z), A_, _on((_ang[0] + _ang[1]) / 2), B_,
-       _on((_ang[1] + _ang[2]) / 2), C_]
-_tip = cq.Vector(math.sin(_ang[2]), 0, -math.cos(_ang[2])).normalized()  # along the circle, away from B_
-sweep_path = cq.Edge.makeSpline([cq.Vector(x, 0, z) for x, z in pts], tangents=[cq.Vector(1, 0, 0), _tip])
-prong_proto = cq.Workplane(cq.Plane(origin=(0, 0, 0), xDir=(0, 1, 0), normal=(1, 0, 0))).circle(v("prong_d") / 2).sweep(cq.Workplane("XY").add(cq.Wire.assembleEdges([sweep_path])), transition="round")
-hub = cq.Workplane("XY").workplane(offset=-v("hub_h") * 0.55).circle(v("hub_d") / 2).extrude(v("hub_h"))
-s = hub
-for k in range(4):
-    s = s.union(prong_proto.rotate((0, 0, 0), (0, 0, 1), 90 * k))
-# shackle pin hole across the top, through a flat-sided top
-s = s.cut(cq.Workplane("XZ").workplane(offset=-v("hub_d")).center(0, v("hub_h") * 0.2).circle(v("eye_d") / 2).extrude(2 * v("hub_d")))
-SHAPE = s
+s = v("px")
+P = lambda u, w: (u * s, w * s)
+# Right half (u > 0): the outer contour from the end of the flat edge to the horn tip, then the inner contour from the
+# tip through the saddle to the shank. The left half mirrors it.
+R_OUT = [(52.0, 0.0), (82.25, 9.0), (97.25, 24.5), (104.75, 44.5), (106.5, 54.5), (103.5, 74.5), (97.25, 89.5),
+         (87.25, 104.5), (78.5, 115.75), (71.0, 123.0)]
+R_IN = [(71.0, 123.0), (66.5, 119.5), (64.25, 107.0), (62.75, 92.0), (60.25, 77.0), (56.0, 65.75), (48.5, 59.0),
+        (39.75, 57.0), (32.25, 59.0), (26.75, 65.75), (22.75, 77.0), (21.0, 89.5)]
+L_IN = [(-u, w) for (u, w) in reversed(R_IN)]
+L_OUT = [(-u, w) for (u, w) in reversed(R_OUT)]
+profile = (cq.Workplane("XZ").moveTo(*P(-52.0, 0.0)).lineTo(*P(52.0, 0.0))
+           .spline([P(*q) for q in R_OUT[1:]], includeCurrent=True)
+           .spline([P(*q) for q in R_IN[1:]], includeCurrent=True)
+           .lineTo(*P(-21.0, 89.5))
+           .spline([P(*q) for q in L_IN[1:]], includeCurrent=True)
+           .spline([P(*q) for q in L_OUT[1:]], includeCurrent=True)
+           .close())
+body = profile.extrude(v("depth") / 2, both=True)
+r1, r2 = v("shank_d") / 2, v("thread_d") / 2
+z0 = 80.0 * s  # the round shank starts inside the flat profile
+shank = (cq.Workplane("XZ").polyline([(0, z0), (r1, z0), (r1, v("shank_top")), (r2, v("shank_top")), (r2, v("thread_top")),
+                                      (0, v("thread_top"))]).close().revolve(360, (0, 0, 0), (0, 1, 0)))
+SHAPE = body.union(shank)
 
 part = Part(
     slug="huisman-waam-offshore-crane-hook-80t-prototype", sources=S, dims=d,
-    name="Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test)",
+    name="Huisman's first WAAM offshore crane hook: a two-horn prototype that passed an 80 t load test (2018)",
     catalog_id="huisman-waam-offshore-crane-hook-80t-prototype",
     material="HSLA steel",
     process="WAAM (wire-arc DED)",
     grade="D",
-    grade_reason="S1 to S4 give 'four-prong', the 80 t load test, a weight of 1 t and a span of 1 m (S4), but no other dimension and no photo that was scaled.",
-    plausible=["four round-section prongs curved out, down and in, on a cylindrical hub", "a single cross pin hole through the hub",
-               "all diameters and the drop (0.73 m)", "solid prongs (S4: the real hook has empty spaces in its interior)", "steel grade (S1: high-grade tensile steel)"],
-    pins_down=["four-prong hook, WAAM in steel, load tested to 80 t (S1, S2, S3)", "printed weight close to 1,000 kg (S1), 1 t (S4)",
-               "four arms with a span of 1 m (S4)"],
-    still_guessed=["the form of the prongs (a four-prong grapple is assumed)", "all sizes but the span", "internal structure (hollow per S4, not modeled)"],
-    min_wall=75.0, min_hole=110.0,
-    section_axis="z", section_at=-150.0, view=(1.0, -1.0, 0.8),
-    role="Load-bearing hook for the offshore cranes of Huisman; the first WAAM crane hook prototype made with RAMLAB, before the 36 t hook installed on OOS Serooskerke (S1, S2).",
-    method="A hub with a pin hole and four prongs, each a round bar swept along a spline that goes out, down and back in (its bottom turn follows a circle of "
-           "about 115 mm radius, wider than the 85 mm bar radius, so the sweep does not fold over itself), rotated 90 deg between prongs. The reach is set so the "
-           "prongs span about 1 m, the one dimension published (S4); the drop is scaled with it, and the prong diameter keeps the solid model near "
-           "0.8 t (S4 gives 1 t for the real, partly hollow hook).",
-    section_suggestion="a 170 mm prong cross-section is too big for FT-1 at full size; print the whole hook scaled to fit T3 or D40",
-    print_note="Full size is about 1.02 x 1.02 x 0.93 m. On FT-1 print the whole hook at about 0.016x on D40 as a shape demonstrator.",
-    notes="Mass and SWL are inconsistent across sources (see the catalog row); the model follows S1's 1,000 kg. The later 36 t hook is a separate row.",
+    grade_reason="the outline (two horns, T-shaped body, round shank) is traced from S1's photo of the hook in its load-test rig, "
+                 "but no dimension is published and nothing in the photo has a known size; the scale comes from taking the nut "
+                 "on the shank as M64.",
+    plausible=["the overall size (about 0.43 m across the horns), from the assumed M64 nut", "the profile's 90 mm thickness, which the photo does not show",
+               "the shank above the rig's yoke and its threaded end", "a flat, as-printed profile with square edges (the beads are not modeled)",
+               "solid section (S2's hollow prong is from another prototype)"],
+    pins_down=["the first WAAM offshore crane hook, which passed an 80 t load test and its quality checks (S1, January 2018; S3)",
+               "two horns curling back toward a round shank on a T-shaped body, printed as a flat profile (S1 photo)",
+               "every proportion: span, tip rise, saddle height, mouth and shank width (S1 photo)",
+               "rating: a 10 t prototype (S2); S3 gives an SWL of 80 t"],
+    still_guessed=["the absolute size", "the profile thickness", "the shank's length and thread", "the steel grade (S1: high grade tensile steel)"],
+    min_wall=20.0, min_hole=None,
+    section_axis="y", section_at=0.0, view=(0.8, -1.0, 0.6),
+    role="Load-bearing hook for Huisman's offshore cranes; the first WAAM crane hook, made with RAMLAB and load tested to 80 t "
+         "before the 36 t hook installed on OOS Serooskerke in 2019 (S1, S2).",
+    method="The outline was read from S1's photo on a 10 px grid at 4x zoom and drawn as splines through 22 points per side "
+           "(outer contour, horn tip, inner contour through the saddle), mirrored about the center line. The flat profile is "
+           "extruded 90 mm, and a revolved round shank with a threaded end is joined on. Photo pixels become millimeters at "
+           "2.0 mm/px, from the nut assumed to be M64.",
+    section_suggestion="a slab through the saddle and one horn shows the horn's taper from about 90 mm to its tip",
+    print_note="Full size is about 0.43 x 0.09 x 0.56 m. The flat profile prints well lying on its face: on FT-1 print the "
+               "whole hook scaled to fit T3 as a shape demonstrator.",
+    notes="S1 names the load-tested device 'the world's first 3D printed offshore crane hook' and shows it in the rig; in the "
+          "same text Huisman says it also prints 'a large four-prong hook, with a printed weight close to 1,000 kg', which a "
+          "2020 review gives as four arms spanning 1 m and 1 t (S4). Earlier versions of this model merged the two and drew "
+          "the four-prong hook. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The later 36 t hook "
+          "and the consortium's hollow hook are separate rows.",
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.5, angtol=0.3)

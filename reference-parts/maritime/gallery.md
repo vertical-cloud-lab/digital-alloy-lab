@@ -1062,11 +1062,11 @@ Sources: [S1](https://3dprintingindustry.com/news/huisman-installs-first-3d-prin
 
 Sources: [S1](https://cyprusshippingnews.com/2025/04/09/precision-engineering-marineshafts-expertise-in-heavy-equipment-repairs/) Precision Engineering: MarineShaft's expertise in heavy equipment repairs
 
-### Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test)
+### Huisman's first WAAM offshore crane hook: a two-horn prototype that passed an 80 t load test (2018)
 
 [<img src="huisman-waam-offshore-crane-hook-80t-prototype/render.png" width="640" alt="render of huisman-waam-offshore-crane-hook-80t-prototype">](huisman-waam-offshore-crane-hook-80t-prototype/RECONSTRUCTION.md)
 
-**Grade D** · WAAM (wire-arc DED) [S1] · HSLA steel · 1024 × 1024 × 933 mm · FT-1: 0.016x on D40 · status: tested, January 2018 [S1] · regulator: none stated · [`huisman-waam-offshore-crane-hook-80t-prototype/`](huisman-waam-offshore-crane-hook-80t-prototype/RECONSTRUCTION.md)
+**Grade D** · WAAM (wire-arc DED) [S1] · HSLA steel · 426 × 90 × 556 mm · FT-1: 0.11x on T3 · status: tested, January 2018 [S1] · regulator: none stated · [`huisman-waam-offshore-crane-hook-80t-prototype/`](huisman-waam-offshore-crane-hook-80t-prototype/RECONSTRUCTION.md)
 
 Sources: [S1](https://offshore-mag.com/articles/2018/01/huisman-applies-3d-printing-technique-to-crane-hook.html) Huisman applies 3D printing technique to crane hook · [S2](https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/) Huisman installs first 3D printed crane hook on offshore vessel · [S3](https://jpt.spe.org/huisman-and-ramlab-initiate-consortium-produce-worlds-heaviest-3d-printed-steel-crane-hook) Huisman and RAMLAB initiate consortium to produce world's heaviest 3D printed steel crane  · [S4](https://doi.org/10.3390/machines8040084) Possible applications of additive manufacturing technologies in shipbuilding: a review (Zi
 
