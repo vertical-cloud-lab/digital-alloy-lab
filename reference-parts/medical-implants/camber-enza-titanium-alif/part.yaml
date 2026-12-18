@@ -2,7 +2,7 @@ slug: camber-enza-titanium-alif
 part: ENZA 26 x 32 mm footprint, 11 mm tall, 8 deg; modeled 32 x 26 mm, 11 mm tall, 8 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: camber-enza-titanium-alif
-generated_utc: '2026-12-17T23:45:53Z'
+generated_utc: '2026-12-18T00:09:47Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -68,7 +68,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 32 (S3 (stated))
@@ -85,11 +85,11 @@ model:
   - 32.0
   - 26.0
   - 11.0
-  volume_mm3: 4639.7
+  volume_mm3: 4542.3
   valid_solid: true
-  mass_g_in_original_material: 20.6
-  mass_g_in_AlSi10Mg: 12.4
-  stl_triangles: 952
+  mass_g_in_original_material: 20.1
+  mass_g_in_AlSi10Mg: 12.1
+  stl_triangles: 1228
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

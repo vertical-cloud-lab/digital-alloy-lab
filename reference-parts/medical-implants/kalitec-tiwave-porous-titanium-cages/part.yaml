@@ -2,7 +2,7 @@ slug: kalitec-tiwave-porous-titanium-cages
 part: TiWAVE-C cervical cage 13 x 12 mm, 6 mm tall, 0 deg; modeled 13 x 12 mm, 6 mm tall, 0 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: kalitec-tiwave-porous-titanium-cages
-generated_utc: '2026-12-17T23:43:58Z'
+generated_utc: '2026-12-18T00:08:06Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -75,7 +75,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 13 (S4 GUDID 'Cervical cage, flat, 13mm x 12mm, 6mm, 0 degrees' (stated))
@@ -92,11 +92,11 @@ model:
   - 13.0
   - 12.0
   - 6.0
-  volume_mm3: 679.2
+  volume_mm3: 655.9
   valid_solid: true
-  mass_g_in_original_material: 3.0
+  mass_g_in_original_material: 2.9
   mass_g_in_AlSi10Mg: 1.8
-  stl_triangles: 760
+  stl_triangles: 1024
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

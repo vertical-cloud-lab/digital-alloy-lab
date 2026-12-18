@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="LPBF (selective laser melting)",
     grade="C", grade_reason="part of the envelope is stated (L, W, H); the rest is typical",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["L 15 (S1 (stated))", "W 14 (S1 (stated 14x15, 16x17, 14x17 mm))", "H 6 (S1 (stated 4-10 mm; 6 chosen))"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice", "lordosis"],
     min_wall=0.6, min_hole=3.0, section_axis="x",

@@ -25,6 +25,7 @@ d = {
     'win_l': Dim(8.0, 'est.: central graft window', '+-2'),
     'win_w': Dim(6.0, 'est.', '+-1.5'),
     'inserter_d': Dim(3.0, 'est.: inserter hole at the anterior face', '+-0.5'),
+    'inserter_depth': Dim(4.0, 'est.: through the anterior wall into the graft window', '+-1'),
     'tooth_pitch': Dim(1.0, 'est.: endplate teeth', '+-0.4'),
     'tooth_depth': Dim(0.6, 'est.', '+-0.2'),
 }
@@ -34,7 +35,11 @@ cage = medlib.interbody_cage(
     'rounded-rect', D["L"], D["W"], h_lo, D["H"], lord_axis='y', r=D["corner_r"],
     windows=[(0, 0.5, D["win_l"], D["win_w"], 1.5)],
     side_windows=[],
-    tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"], inserter_d=D["inserter_d"], inserter_side="+y")
+    tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"], inserter_d=0.0)
+# inserter hole in the anterior (+y) face, cut here with plain CadQuery: the library's +y/-y inserter cutter
+# lands outside the part, so it cut nothing
+cage = cage.cut(cq.Workplane("XZ").circle(D["inserter_d"] / 2).extrude(D["inserter_depth"] + 1.0)
+                .translate((0, D["W"] / 2 + 1.0, 0)))
 lat = medlib.Lattice('voronoi', {'pore_um': (450, 'S1 sell sheet: 400-500 um (midpoint)'), 'porosity_pct': (60, 'S1 sell sheet: 55-65 % (midpoint)')}, 'Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it')
 part = Part(
     slug=SLUG, name='Stryker Tritanium C cervical cage, 14 x 17 mm, 6 mm, 6 deg (AM Ti-6Al-4V)',
@@ -45,8 +50,8 @@ part = Part(
     pins_down=['14 x 17 mm footprint, 6 mm height, 6 deg (S1)', 'pore 400-500 um, porosity 55-65 % (S1)'],
     still_guessed=['window size', 'whether 6 mm is the anterior or the mean height', 'wall thickness'],
     min_wall=1.0, min_hole=0.4, section_axis='x',
-    method='Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; central window and teeth cut from it.',
-    print_note='Fits FT-1 at full size; print the whole cage and the lattice coupon.',
+    method='Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; central window, teeth and the anterior inserter hole cut from it.',
+    print_note='{fit} Print the whole cage lying flat, and the lattice coupon.',
     section_suggestion='Full part fits FT-1; print whole.',
     role='Placed from the front in the disc space of the neck (anterior cervical discectomy and fusion), it restores disc height and holds bone graft while two vertebrae fuse; usually with a plate or integrated screws.', view=(1, -1.3, 0.9),
 )

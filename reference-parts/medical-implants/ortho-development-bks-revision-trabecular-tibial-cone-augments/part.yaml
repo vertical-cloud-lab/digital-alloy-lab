@@ -1,0 +1,134 @@
+slug: ortho-development-bks-revision-trabecular-tibial-cone-augments
+part: Ortho Development BKS Revision Large Cone Flared, 52 mm M-L x 33 mm A-P (53 x 32.5 x 15 mm, printed Ti-6Al-4V)
+catalog_id: ortho-development-bks-revision-trabecular-tibial-cone-augments
+generated_utc: '2026-12-18T00:04:02Z'
+fidelity:
+  grade: B
+  reason: the length, width and height of this size are stated in GUDID (S2); the taper, flare band and wall are
+    estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; material to ASTM F3001)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K182085, Balanced Knee Revision System Trabecular Tibial Cone Augments
+    org: US FDA (510(k) summary)
+    date: '2018-10-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182085.pdf
+    license: US-gov public record
+    used_for: porous trabecular cone augments in Ti-6Al-4V (F136, F3001), cemented or uncemented, supporting the
+      tibial tray and stem
+  S2:
+    title: GUDID records for Balanced Knee Revision System cones (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=company_name:"Ortho Development"+AND+brand_name:"Balanced Knee
+      Revision System"+AND+device_description:cone
+    license: US-gov public record
+    used_for: 'GUDID 562-7252 Large Cone Flared 52mm M-L 33mm A-P: length 53, width 32.5, height 15 mm; 562-7752
+      non-flared: 52 x 31.5 x 15 mm; 13 sizes in all'
+dimensions:
+  L_top:
+    value: 53.0
+    unit: mm
+    source: 'S2 (stated: GUDID 562-7252 length 53 mm, M-L)'
+    uncertainty: +-0.5
+  W_top:
+    value: 32.5
+    unit: mm
+    source: 'S2 (stated: GUDID 562-7252 width 32.5 mm, A-P)'
+    uncertainty: +-0.5
+  height:
+    value: 15.0
+    unit: mm
+    source: 'S2 (stated: GUDID 562-7252 height 15 mm)'
+    uncertainty: +-0.5
+  L_body:
+    value: 52.0
+    unit: mm
+    source: 'S2 (stated: the non-flared twin 562-7752 is 52 mm long), taken as the top of the body under the flare'
+    uncertainty: +-0.5
+  W_body:
+    value: 31.5
+    unit: mm
+    source: 'S2 (stated: the non-flared twin is 31.5 mm wide)'
+    uncertainty: +-0.5
+  flare_h:
+    value: 2.0
+    unit: mm
+    source: 'est.: height of the flared top band'
+    uncertainty: +-1
+  taper:
+    value: 1.0
+    unit: mm
+    source: 'est.: the body narrows by 1 mm per side from the flare down to the bottom'
+    uncertainty: +-1
+  wall:
+    value: 4.5
+    unit: mm
+    source: 'est.: porous wall, leaving an oval opening for the stem and keel'
+    uncertainty: +-1.5
+plausible_features:
+- 1 mm per side taper toward the bottom
+- 2 mm flared top band
+- 4.5 mm wall
+- the porous body is drawn solid
+pins_down:
+- 53 x 32.5 x 15 mm (S2, 562-7252)
+- the non-flared twin is 52 x 31.5 x 15 mm, which sets the flare at about 0.5 mm per side (S2)
+- '13 sizes: central, small and large (flared or not) cones (S2)'
+still_guessed:
+- the taper and the shape of the flare
+- the opening and the wall
+- pore size and porosity
+model:
+  bbox_mm:
+  - 53.0
+  - 32.482
+  - 15.0
+  volume_mm3: 7701.1
+  valid_solid: true
+  mass_g_in_original_material: 34.1
+  mass_g_in_AlSi10Mg: 20.6
+  stl_triangles: 972
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.0
+      - 32.48
+      height_mm: 15.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6755
+      up_axis: z
+      footprint_dia_mm: 53.0
+      height_mm: 15.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3925
+      up_axis: z
+      footprint_dia_mm: 53.0
+      height_mm: 15.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ortho-development-bks-revision-trabecular-tibial-cone-augments.step
+  stl: ortho-development-bks-revision-trabecular-tibial-cone-augments.stl
+  render: render.png
+section_suggestion: the top 11 mm of the cone (about 53 x 32.5 x 11 mm, with the flare) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K182085 (2018-10-31)
+  site: knee
+  status: production; FDA cleared 2018-10 [S1][S2]

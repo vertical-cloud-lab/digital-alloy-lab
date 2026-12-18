@@ -1,0 +1,168 @@
+slug: naton-additive-manufacturing-matching-knee-prosthesis
+part: 'Naton AM matching knee: printed CoCrMo femoral component, mid size (about 65 x 60 mm; estimated, patient-matched)'
+catalog_id: naton-additive-manufacturing-matching-knee-prosthesis
+generated_utc: '2026-12-17T23:59:26Z'
+fidelity:
+  grade: D
+  reason: the NMPA notice (S1) gives the components, alloy and process but no dimensions, and every part is patient-matched;
+    the envelope is a typical mid-size femoral component
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser powder bed fusion (laser additive manufacturing of CoCrMo powder)
+material: CoCrMo
+sources:
+  S1:
+    title: Additive Manufacturing Matching Knee Prosthesis approved
+    org: NMPA (English site)
+    date: '2023-11-17'
+    url: https://english.nmpa.gov.cn/2023-11/17/c_964059.htm
+    license: government public notice, cited only
+    used_for: printed CoCrMo femoral condylar and tibial tray components, patient-matched to the osteotomy planes,
+      cemented, bionic joint surface (no dimensions)
+dimensions:
+  ML:
+    value: 65.0
+    unit: mm
+    source: 'est.: mediolateral width of a mid-size femoral component (adult sizes run about 55-78 mm); patient-matched,
+      no sizes published'
+    uncertainty: +-6
+  AP:
+    value: 60.5
+    unit: mm
+    source: 'est.: anteroposterior size from the posterior condyles to the anterior flange (about 0.93 of ML)'
+    uncertainty: +-6
+  t_distal:
+    value: 9.0
+    unit: mm
+    source: 'est.: distal condyle thickness (typical 8-10 mm)'
+    uncertainty: +-1
+  t_post:
+    value: 8.0
+    unit: mm
+    source: 'est.: posterior condyle thickness'
+    uncertainty: +-1
+  t_ant:
+    value: 5.5
+    unit: mm
+    source: 'est.: anterior flange thickness'
+    uncertainty: +-1
+  flange_h:
+    value: 44.0
+    unit: mm
+    source: 'est.: height of the anterior flange above the distal cut'
+    uncertainty: +-5
+  post_h:
+    value: 34.0
+    unit: mm
+    source: 'est.: height of the posterior condyles above the distal cut'
+    uncertainty: +-4
+  chamfer:
+    value: 9.5
+    unit: mm
+    source: 'est.: size of the 45 deg anterior and posterior chamfer cuts'
+    uncertainty: +-2
+  notch_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: intercondylar notch width (cruciate-retaining shape)'
+    uncertainty: +-3
+  notch_front:
+    value: 6.0
+    unit: mm
+    source: 'est.: notch runs forward to about the front of the distal cut (center of its rounded end)'
+    uncertainty: +-4
+  groove_depth:
+    value: 2.0
+    unit: mm
+    source: 'est.: trochlear groove depth on the anterior flange'
+    uncertainty: +-1
+  groove_r:
+    value: 14.0
+    unit: mm
+    source: 'est.: trochlear groove radius'
+    uncertainty: +-4
+  edge_r:
+    value: 8.0
+    unit: mm
+    source: 'est.: coronal rounding of the outer condyle edges'
+    uncertainty: +-3
+  peg_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: fixation peg diameter'
+    uncertainty: +-1
+  peg_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: fixation peg length above the distal cut'
+    uncertainty: +-3
+  peg_x:
+    value: 20.0
+    unit: mm
+    source: 'est.: pegs centered on each condyle'
+    uncertainty: +-3
+plausible_features:
+- 65 x 60 mm envelope
+- J-shaped sagittal profile over five bone cuts
+- cruciate-retaining intercondylar notch
+- trochlear groove
+- two fixation pegs
+- smooth cemented inner surfaces (no cement pockets drawn)
+pins_down:
+- printed CoCrMo femoral component, cemented, patient-matched to the osteotomy planes (S1)
+still_guessed:
+- every dimension and the articular curvature (the bionic surface of S1 is not published)
+- CR versus PS shape
+- peg layout
+- the printed tibial tray (not modeled)
+model:
+  bbox_mm:
+  - 65.0
+  - 61.039
+  - 53.25
+  volume_mm3: 42546.9
+  valid_solid: true
+  mass_g_in_original_material: 352.7
+  mass_g_in_AlSi10Mg: 113.6
+  stl_triangles: 2816
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2066
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 65.0
+      - 61.04
+      height_mm: 53.25
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2817
+      up_axis: z
+      footprint_dia_mm: 81.77
+      height_mm: 53.25
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2544
+      up_axis: z
+      footprint_dia_mm: 81.77
+      height_mm: 53.25
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2817
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.282x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: naton-additive-manufacturing-matching-knee-prosthesis.step
+  stl: naton-additive-manufacturing-matching-knee-prosthesis.stl
+  render: render.png
+section_suggestion: one distal condyle slab about 24 mm wide, cut 1 mm above the distal cut with its peg root, fits
+  D40 at full size
+field:
+  field: medical-implants
+  regulator: NMPA (China) Class III, 2023
+  site: knee
+  status: production; NMPA approved 2023 [S1]

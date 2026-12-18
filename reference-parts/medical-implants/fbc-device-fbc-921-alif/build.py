@@ -31,7 +31,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Additive manufacturing (powder bed fusion type not stated)",
     grade="C", grade_reason="part of the envelope is stated (lordosis, H); the rest is typical",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "integrated screw holes", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "integrated screw holes", "the porous lattice is drawn solid in the envelope"],
     pins_down=["lordosis 9 (S1 (stated))", "H 10 (S1 (stated 8, 10, 12, 14 mm))"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice", "L", "W", "screw angles and positions"],
     min_wall=0.6, min_hole=3.0, section_axis="x",

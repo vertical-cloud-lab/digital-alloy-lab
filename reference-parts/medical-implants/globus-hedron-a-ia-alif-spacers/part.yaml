@@ -1,7 +1,7 @@
 slug: globus-hedron-a-ia-alif-spacers
 part: Globus HEDRON A ALIF spacer, 24 x 35 mm, 13 mm, 8 deg (AM Ti-6Al-4V ELI)
 catalog_id: globus-hedron-a-ia-alif-spacers
-generated_utc: '2026-12-17T23:42:15Z'
+generated_utc: '2026-12-18T00:06:01Z'
 fidelity:
   grade: B
   reason: 24 x 35 mm, 13 mm and 8 deg are the stated size-table values (S1); the window, teeth and inserter are
@@ -118,11 +118,11 @@ model:
   - 34.966
   - 23.999
   - 12.999
-  volume_mm3: 4958.7
+  volume_mm3: 4851.7
   valid_solid: true
-  mass_g_in_original_material: 22.0
-  mass_g_in_AlSi10Mg: 13.2
-  stl_triangles: 2080
+  mass_g_in_original_material: 21.5
+  mass_g_in_AlSi10Mg: 13.0
+  stl_triangles: 2364
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

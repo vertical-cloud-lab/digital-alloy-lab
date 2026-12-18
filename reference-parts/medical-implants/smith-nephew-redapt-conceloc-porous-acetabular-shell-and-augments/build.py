@@ -1,6 +1,6 @@
 """Smith+Nephew REDAPT CONCELOC porous acetabular shell (additive Ti-6Al-4V, FDA 510(k) K181366).
-Reconstruction for issue 579 (grade D): the shell is fully porous and no dimensions are published, so the envelope is a
-typical 56 mm multi-hole shell. Lattice: S3's marketing pore range (228-633 um, midpoint 430 um) and about 80 % porosity.
+Reconstruction for issue 579 (grade B): the shell is fully porous; GUDID states the 56 mm size of the modeled REDAPT
+fully porous shell (S4, 71354233). The wall and hole layout are estimates. Lattice: S3's marketing pore range (228-633 um, midpoint 430 um) and about 80 % porosity.
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py .)
 """
 import math
@@ -13,14 +13,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 from refpart import Dim, Part  # noqa: E402
 import medlib  # noqa: E402
+import refpart  # noqa: E402
 import cadquery as cq  # noqa: E402
 
 SLUG = HERE.name
 S = medlib.sources_from_catalog(SLUG, used_for={'S1': 'Ti-6Al-4V additive shell',
  'S2': 'augments (not modeled)',
- 'S3': 'CONCELOC fully randomized structure, pore 228-633 um, porosity about 80 %'})
+ 'S3': 'CONCELOC fully randomized structure, pore 228-633 um, porosity about 80 %'},
+    extra=(refpart.Source('S4', 'GUDID record 71354233: REDAPT FULLY POROUS SHELL 56MM', 'US FDA (GUDID, via openFDA)', '2026-12',
+                          'https://api.fda.gov/device/udi.json?search=version_or_model_number:%2271354233%22', 'US-gov public record', 'the 56 mm outer diameter of the modeled shell'),))
 d = {
-    'od': Dim(56.0, 'est.: typical mid size; REDAPT shell sizes are not in S1 as numbers read here', '+-8'),
+    'od': Dim(56.0, 'S4 GUDID 71354233 (stated: REDAPT FULLY POROUS SHELL 56MM)', 'exact'),
     'wall': Dim(4.5, 'est.: fully porous wall, thicker than a 1.5 mm layer on a solid shell is not expected', '+-1.2'),
     'n_holes': Dim(8, 'est.: multi-hole shell', '+-4', unit='count'),
     'hole_d': Dim(6.9, 'est.: clearance for 6.5 mm bone screws', '+-0.3'),
@@ -43,14 +46,14 @@ lat = medlib.Lattice('voronoi', {'pore_um': (430, 'S3 (range 228-633 um, midpoin
 part = Part(
     slug=SLUG,
     name='Smith+Nephew REDAPT CONCELOC porous acetabular shell, 56 mm (additive Ti-6Al-4V, K181366)',
-    catalog_id=SLUG, material='Ti-6Al-4V', process='powder bed fusion (AM; process not named)', grade='D',
-    grade_reason='no dimensions are published; typical 56 mm multi-hole shell, lattice numbers are marketing values',
+    catalog_id=SLUG, material='Ti-6Al-4V', process='powder bed fusion (AM; process not named)', grade='B',
+    grade_reason='the 56 mm outer diameter is stated in the GUDID record of the modeled shell (S4); wall and hole layout are estimates, lattice numbers are marketing values',
     sources=S, dims=d,
-    plausible=['56 mm OD, 4.5 mm fully porous wall, eight holes', 'liner taper band'],
-    pins_down=['fully porous Ti-6Al-4V shell (S1)', 'pore range and 80 % porosity (S3)'],
-    still_guessed=['every dimension', 'hole layout'],
+    plausible=['4.5 mm fully porous wall, eight holes', 'liner taper band'],
+    pins_down=['56 mm OD (S4)', 'fully porous Ti-6Al-4V shell (S1)', 'pore range and 80 % porosity (S3)'],
+    still_guessed=['wall thickness', 'hole layout'],
     min_wall=0.3, min_hole=0.43, section_axis='y',
-    method='Typical hemispherical shell, 56 mm OD and 4.5 mm wall (estimates); the wall is porous throughout so the coupon is fully porous.',
+    method='Hemispherical shell at the 56 mm OD stated in GUDID (S4), 4.5 mm wall (estimate); the wall is porous throughout so the coupon is fully porous.',
     print_note='The shell does not fit FT-1 at full size. Print the polar cap as a full-size section (`print/pole-cap-36mm.stl`) and the lattice coupon (`print/lattice-coupon.stl`) at full scale.',
     section_suggestion='the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size',
     role='The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.',

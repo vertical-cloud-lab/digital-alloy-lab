@@ -1,7 +1,7 @@
 slug: medacta-mectalif-3d-metal
 part: MectaLIF Posterior 3D 11 x 22 x 10 mm, 10 deg; modeled 22 x 11 mm, 10 mm tall, 10 deg (3D-printed Ti-6Al-4V)
 catalog_id: medacta-mectalif-3d-metal
-generated_utc: '2026-12-17T23:44:10Z'
+generated_utc: '2026-12-18T00:08:18Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -74,7 +74,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 22 (S4 (stated))

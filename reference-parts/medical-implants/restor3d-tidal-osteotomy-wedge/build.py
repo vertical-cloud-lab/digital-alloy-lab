@@ -1,9 +1,10 @@
 """restor3d TiDAL osteotomy wedge (additively manufactured Ti-6Al-4V, single continuous piece, FDA 510(k) K191047).
 Reconstruction for issue 579 (grade B): S1 gives a round graft window, a porous body and a strike plate, but no millimeter
 values. GUDID lists the K191047 wedges as "restor3d Osteotomy Wedge" (Evans and Cotton, by footprint and thickness). This
-models 1101-20181018 (S2), "Wedge, Evans, Medium Footprint, 10mm Thickness": the 10 mm thickness is stated, and the
-20 x 18 mm footprint is read from the catalog number's size code (Small 1816, Medium 2018, Large 2220 for the Evans
-wedges). The thin end, window and strike plate are est. The porous body is drawn solid (type and sizes unpublished).
+models 1101-20181018 (S2), "Wedge, Evans, Medium Footprint, 10mm Thickness". restor3d's TIDAL osteotomy wedge brochure
+(S3) tabulates the Evans footprints (width x depth 16 x 18, 18 x 20 and 20 x 22 mm, 8-12 mm thick), which matches the
+catalog numbers' size codes (1816, 2018, 2220, depth first): the medium wedge is 18 mm wide, 20 mm deep and 10 mm thick.
+S3 also states laser powder bed fusion. The thin end, window and strike plate are est. The porous body is drawn solid.
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py .)
 """
 import math
@@ -25,11 +26,16 @@ GUDID = refpart.Source(
     "https://api.fda.gov/device/udi.json?search=version_or_model_number:%221101-20181018%22",
     "US-gov public record",
     "10 mm thickness (stated) and the 20 x 18 mm medium footprint (the catalog number's size code) of the modeled Evans wedge")
+BROCHURE = refpart.Source(
+    "S3", "TIDAL Osteotomy Wedge System, Evans and Cotton Wedges brochure (MKG-10019 Rev 00, sizing options); public copy hosted by The Spine Market Group",
+    "restor3d", "2021", "https://thespinemarketgroup.com/wp-content/uploads/2023/01/restor3d-osteotomy_wedges-brochure.restor3d.pdf",
+    "copyrighted, cited only",
+    "Evans wedge footprints (width x depth 16 x 18, 18 x 20, 20 x 22 mm; 8-12 mm thick in 2 mm steps); laser powder bed fusion of titanium alloy; central graft aperture")
 S = medlib.sources_from_catalog(SLUG, used_for={"S1": "510(k) summary: Ti-6Al-4V additive, circular graft window, varied footprints and heights"},
-                                extra=(GUDID,))
+                                extra=(GUDID, BROCHURE))
 d = {
-    "L": Dim(20.0, "S2 GUDID 1101-20181018: medium footprint, read from the size code 2018 in the catalog number (20 x 18 mm); taken along the taper", "+-1"),
-    "W": Dim(18.0, "S2 GUDID 1101-20181018: medium footprint, read from the size code 2018 in the catalog number; the width across", "+-1"),
+    "L": Dim(20.0, "S3 sizing table (stated: medium Evans depth 20 mm), the length along the taper; agrees with the size code 2018 of S2", "exact"),
+    "W": Dim(18.0, "S3 sizing table (stated: medium Evans width 18 mm), across the wedge", "exact"),
     "t_big": Dim(10.0, "S2 GUDID 1101-20181018 (stated: 10mm Thickness), taken at the thick end", "exact"),
     "t_small": Dim(3.0, "est.: thin edge (not in S1 or S2)", "+-1"),
     "win_d": Dim(8.0, "est.: round graft window diameter (S1: circular window)", "+-2"),
@@ -43,15 +49,15 @@ plate = cq.Workplane("XY").box(D["plate_t"], D["W"] * 0.6, D["t_big"] * 0.6).tra
 shape = body.union(plate)
 part = Part(
     slug=SLUG, name="restor3d TiDAL osteotomy wedge, Evans medium 1101-20181018, 20 x 18 x 10 mm (round window, strike plate, AM Ti-6Al-4V)",
-    catalog_id=SLUG, material="Ti-6Al-4V", process="additive manufacturing (process not named)", grade="B",
-    grade_reason="the GUDID record 1101-20181018 (S2) states the 10 mm thickness and the medium footprint, and its catalog "
-                 "number codes the footprint as 20 x 18 mm; the thin end, window and strike plate are est.",
+    catalog_id=SLUG, material="Ti-6Al-4V", process="LPBF (S3: laser powder bed fusion of titanium alloy)", grade="B",
+    grade_reason="the GUDID record 1101-20181018 (S2) states the 10 mm thickness of the medium Evans wedge and restor3d's "
+                 "sizing table (S3) states its 18 mm width and 20 mm depth; the thin end, window and strike plate are est.",
     sources=S, dims=d,
     plausible=["thin-end height (wedge angle)", "strike plate size", "window position and size", "porous body drawn solid"],
     pins_down=["single continuous additively manufactured Ti-6Al-4V piece with a circular graft window (S1)",
-               "Evans wedges in small, medium and large footprints, 8-12 mm thick; this one medium, 10 mm (S2)"],
-    still_guessed=["the thin-end height", "the footprint decoding (from the catalog number, not stated in words)",
-                   "window and strike plate"],
+               "Evans wedges in small, medium and large footprints, 8-12 mm thick; this one medium, 10 mm (S2)",
+               "medium Evans footprint 18 mm wide by 20 mm deep; made by laser powder bed fusion (S3)"],
+    still_guessed=["the thin-end height", "window and strike plate"],
     min_wall=2.5, min_hole=8.0, section_axis="y",
     method="Trapezoidal wedge from medlib.wedge, a round vertical bore for graft, and a small strike plate added on the thick end.",
     print_note="{fit} Lay it flat on its long face.",

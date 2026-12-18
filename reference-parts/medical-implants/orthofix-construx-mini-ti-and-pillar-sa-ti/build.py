@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="titanium alloy (grade not stated)", process="Additive manufacturing (powder bed fusion type not stated)",
     grade="C", grade_reason="part of the envelope is stated (L, lordosis, H); the rest is typical",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["L 15 (S6 (footprints 12x12, 15x12, 15x15, 17x15 mm; stated))", "lordosis 5 (S6 (parallel, 5, 10, 15 deg stated))", "H 8 (S6 (stated 5-12 mm for parallel and 5 deg; 6-12 mm for 10 and 15 deg; 8 chosen))"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice", "W"],
     min_wall=0.6, min_hole=3.0, section_axis="x",

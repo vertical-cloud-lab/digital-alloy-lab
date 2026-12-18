@@ -2,7 +2,7 @@ slug: osseus-pisces-standalone
 part: Pisces-SC 14 x 12 mm footprint, 6 mm tall, 6 deg; modeled 14 x 12 mm, 6 mm tall, 6 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: osseus-pisces-standalone
-generated_utc: '2026-12-17T23:46:39Z'
+generated_utc: '2026-12-18T00:09:21Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -92,7 +92,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - integrated screw holes
 - the porous lattice is drawn solid in the envelope
 pins_down:

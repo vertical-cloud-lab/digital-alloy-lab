@@ -20,6 +20,8 @@ for pd in sorted(p for p in field.iterdir() if (p / "part.yaml").exists()):
     md = (pd / "RECONSTRUCTION.md").read_text()
     m = re.search(r"## Printing it on FT-1\n(.*?)(\n## |\Z)", md, re.S)
     note = m.group(1) if m else ""
+    # medlib's generated fit sentence ("The whole part ... fit ...") agrees with the fit by construction
+    note = re.sub(r"The whole part (does not fit|fits) FT-1 at full size[^.]*\.(\d+x[^.]*\.)?", "", note)
     flags = []
     for pct in re.findall(r"(\d{2,3})\s?%\s*(?:scale)?", note):
         v = int(pct) / 100

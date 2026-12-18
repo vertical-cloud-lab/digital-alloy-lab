@@ -127,10 +127,9 @@ part = Part(
            "malleolar facets; ellipsoids added for the neck, the oval head (turned 20 deg medially), the posterior "
            "and lateral processes; a cylinder cut for the concave posterior calcaneal facet and a groove for the "
            "sulcus; scaled to the stated envelope, then a 2.5 mm suture hole drilled through the neck.",
-    print_note="About 54 x 38 x 29 mm, too tall for FT-1 at full size in any orientation that fits a bed (the "
-               "lowest is 29 mm against 11 or 15 mm). Print the whole talus at 0.5x on D40, or the 11 mm slab of the "
-               "lower body at full size flat on T3 (print/lower-slab-11mm.stl).",
-    section_suggestion="A 10 mm thick horizontal slab of the lower body, printed flat.",
+    print_note="{fit} For a full-size piece, print the 11 mm slab of the lower body, `print/lower-slab-11mm.stl`, "
+               "flat on T3.",
+    section_suggestion="An 11 mm thick horizontal slab of the lower body, printed flat.",
     role="Replaces a collapsed or necrotic talus between the tibia, calcaneus and navicular, with polished joint "
          "surfaces and porous regions where soft tissue is sutured on.",
     view=(1, -1.3, 0.8),

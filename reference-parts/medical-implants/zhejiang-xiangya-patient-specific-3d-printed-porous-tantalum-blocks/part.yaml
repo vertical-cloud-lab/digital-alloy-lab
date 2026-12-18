@@ -1,0 +1,145 @@
+slug: zhejiang-xiangya-patient-specific-3d-printed-porous-tantalum-blocks
+part: Patient-specific porous tantalum acetabular block (Paprosky III), about 45 x 35 x 25 mm (estimated envelope)
+catalog_id: zhejiang-xiangya-patient-specific-3d-printed-porous-tantalum-blocks
+generated_utc: '2026-12-18T00:07:21Z'
+fidelity:
+  grade: D
+  reason: the blocks are patient-specific and the abstracts (S1, S2) give no dimensions; the envelope and shape
+    are a typical acetabular augment
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named)
+material: Ta
+sources:
+  S1:
+    title: Early effectiveness of patient-specific three-dimensional-printed porous tantalum blocks for hip revision
+      in patients with Paprosky type III massive acetabular bone defects (Shi Y, Zhong G, Aierxiding Abulaiti, et
+      al.)
+    org: Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi 40(11):1734-1742
+    date: '2026-11-15'
+    url: https://doi.org/10.7507/1002-1892.202605083
+    license: copyrighted, cited only
+    used_for: patient-specific printed porous tantalum blocks for Paprosky III acetabular defects under a revision
+      cup, 17 hips (no dimensions)
+  S2:
+    title: Knee Reconstruction Using 3D-Printed Porous Tantalum Augment in the Treatment of Charcot Joint (Hua L,
+      Lei P, Hu Y)
+    org: Orthopaedic Surgery 14(11):3125-3128
+    date: '2022-09-02'
+    url: https://doi.org/10.1111/os.13484
+    license: open access, cited only
+    used_for: a customized printed tantalum knee augment for a Charcot knee (not modeled)
+dimensions:
+  L:
+    value: 45.0
+    unit: mm
+    source: 'est.: block length along the acetabular rim (patient-specific)'
+    uncertainty: +-15
+  W:
+    value: 35.0
+    unit: mm
+    source: 'est.: block depth from the cup seat to the bone face at its thick end'
+    uncertainty: +-10
+  T:
+    value: 25.0
+    unit: mm
+    source: 'est.: block height (patient-specific)'
+    uncertainty: +-10
+  taper_deg:
+    value: 12.0
+    unit: deg
+    source: 'est.: the bone face slopes so the block thins toward one end, like a wedge augment'
+    uncertainty: +-8
+  cup_od:
+    value: 62.0
+    unit: mm
+    source: 'est.: a revision cup typical of Paprosky III reconstructions (58-66 mm)'
+    uncertainty: +-4
+  seat_depth:
+    value: 8.0
+    unit: mm
+    source: 'est.: depth of the spherical cup seat at its center'
+    uncertainty: +-3
+  corner_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: corner rounding'
+    uncertainty: +-2
+  n_screws:
+    value: 2
+    unit: count
+    source: 'est.: augments of this kind take two or three screws'
+    uncertainty: +-1
+  hole_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: clearance for 6.5 mm cancellous screws'
+    uncertainty: +-1
+  hole_x:
+    value: 10.0
+    unit: mm
+    source: 'est.: screw holes 10 mm either side of the middle'
+    uncertainty: +-4
+plausible_features:
+- a wedge block about 45 x 35 x 25 mm
+- spherical seat for a 62 mm revision cup
+- two screw holes
+- the porous tantalum drawn solid
+pins_down:
+- printed porous tantalum blocks fill Paprosky III acetabular defects under a revision cup (S1)
+still_guessed:
+- the whole shape (patient-specific)
+- the screw count and positions
+- the lattice
+- the knee augment of S2 (not modeled)
+model:
+  bbox_mm:
+  - 45.0
+  - 34.43
+  - 25.0
+  volume_mm3: 27263.9
+  valid_solid: true
+  mass_g_in_original_material: 452.6
+  mass_g_in_AlSi10Mg: 72.8
+  stl_triangles: 1078
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.44
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 45.0
+      - 34.43
+      height_mm: 25.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6
+      up_axis: z
+      footprint_dia_mm: 53.01
+      height_mm: 25.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4041
+      up_axis: y
+      footprint_dia_mm: 51.48
+      height_mm: 34.43
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.6x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: zhejiang-xiangya-patient-specific-3d-printed-porous-tantalum-blocks.step
+  stl: zhejiang-xiangya-patient-specific-3d-printed-porous-tantalum-blocks.stl
+  render: render.png
+section_suggestion: an 11 mm slice of the block across its screw holes (about 45 x 35 x 11 mm) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: custom device, clinical case series (China); no registration stated
+  site: hip
+  status: in service; 17 hips revised 2022-2025, mean follow-up 22.1 months, no block migration or aseptic loosening
+    [S1]; one Charcot knee case, one-year follow-up [S2]

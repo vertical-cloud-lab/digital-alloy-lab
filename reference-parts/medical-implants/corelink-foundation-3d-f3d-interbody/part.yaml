@@ -2,7 +2,7 @@ slug: corelink-foundation-3d-f3d-interbody
 part: Foundation 3D anterior lumbar cage, 27 x 35 mm footprint, 12 mm tall, 8 deg; modeled 35 x 27 mm, 12 mm tall,
   8 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: corelink-foundation-3d-f3d-interbody
-generated_utc: '2026-12-17T23:42:04Z'
+generated_utc: '2026-12-18T00:05:24Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -97,7 +97,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 35 (S1 (stated footprint 27 x 35 mm))
@@ -114,11 +114,11 @@ model:
   - 35.0
   - 27.0
   - 12.0
-  volume_mm3: 5840.7
+  volume_mm3: 5739.5
   valid_solid: true
-  mass_g_in_original_material: 25.9
-  mass_g_in_AlSi10Mg: 15.6
-  stl_triangles: 960
+  mass_g_in_original_material: 25.4
+  mass_g_in_AlSi10Mg: 15.3
+  stl_triangles: 1222
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

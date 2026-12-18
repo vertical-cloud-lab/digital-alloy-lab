@@ -1,7 +1,7 @@
 slug: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
 part: Zimmer Biomet Vanguard 360 OsseoTi tibial sleeve (estimated envelope)
 catalog_id: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
-generated_utc: '2026-12-17T22:30:46Z'
+generated_utc: '2026-12-17T23:54:57Z'
 fidelity:
   grade: D
   reason: no dimensions are published; the shape is a class estimate
@@ -109,7 +109,7 @@ files:
   step: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment.step
   stl: zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment.stl
   render: render.png
-section_suggestion: the whole sleeve fits FT-1
+section_suggestion: an 11 mm ring sliced from the bottom of the sleeve fits T3 and D40 at full size
 field:
   field: medical-implants
   regulator: FDA 510(k) K140883 (2014-07-30)

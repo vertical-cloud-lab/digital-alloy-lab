@@ -1,0 +1,166 @@
+slug: maxx-freedom-porous-tibial-base-plate
+part: Maxx Freedom Porous Tibial Base Plate, size 4 (about 70 x 47 mm asymmetric, EBM Ti-6Al-4V ELI; estimated envelope)
+catalog_id: maxx-freedom-porous-tibial-base-plate
+generated_utc: '2026-12-17T23:54:26Z'
+fidelity:
+  grade: D
+  reason: only the size count and the asymmetry are published (S1, S3); the size-4 envelope is a typical asymmetric
+    tray and the keel a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM plus CNC machining
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K241597, Freedom Total Knee System - Porous Tibial Base Plate
+    org: US FDA (510(k) summary)
+    date: '2025-02-13'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241597.pdf
+    license: US-gov public record
+    used_for: EBM printing plus machining, Ti-6Al-4V ELI per ASTM F3001, eight asymmetric sizes left and right,
+      porous distal face
+  S2:
+    title: 510(k) summary K252777, Freedom Metaphyseal Cone Implants
+    org: US FDA (510(k) summary)
+    date: '2025-10-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252777.pdf
+    license: US-gov public record
+    used_for: the baseplate has fins/keel that pass through the Freedom cones' 12 mm relief slots; same vendor
+  S3:
+    title: GUDID records for Maxx Orthopedics Freedom porous base plates (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=company_name:"Maxx+Orthopedics"+AND+device_description:"porous"
+    license: US-gov public record
+    used_for: 'catalog numbers: Porous Tibial Base Plate, left and right, sizes 1-8 (no dimensions)'
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: mediolateral width of size 4 of 8 (adult trays run about 60-82 mm); no size table is published'
+    uncertainty: +-6
+  AP_med:
+    value: 47.0
+    unit: mm
+    source: 'est.: depth of the medial plateau (the deeper side of an asymmetric tray)'
+    uncertainty: +-5
+  AP_lat:
+    value: 42.0
+    unit: mm
+    source: 'est.: depth of the lateral plateau, about 10 % shorter than the medial one on asymmetric trays'
+    uncertainty: +-4
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness including the porous distal face'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.0
+    unit: mm
+    source: 'est.: lattice depth on the distal face (recorded only; drawn solid)'
+    uncertainty: +-0.5
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim that locks the tibial liner'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-0.5
+  notch_w:
+    value: 15.0
+    unit: mm
+    source: 'est.: posterior notch for the PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: notch depth'
+    uncertainty: +-3
+  keel_d:
+    value: 15.0
+    unit: mm
+    source: 'est.: keel diameter at the plate'
+    uncertainty: +-3
+  keel_len:
+    value: 32.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-8
+  wing_span:
+    value: 38.0
+    unit: mm
+    source: 'est.: span of the two fins at the plate (fins narrower than the cones'' 12 mm slots, S2)'
+    uncertainty: +-8
+  wing_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: fin thickness'
+    uncertainty: +-1
+plausible_features:
+- asymmetric outline 70 mm wide, medial plateau 47 mm deep, lateral 42 mm
+- 4 mm plate, 3 mm locking rim
+- central keel with two fins
+- the porous distal face is drawn solid
+pins_down:
+- eight asymmetric sizes, left and right (S1, S3)
+- EBM Ti-6Al-4V ELI with a porous distal face, machined after printing (S1, S2)
+- the baseplate carries fins/keel (S2)
+still_guessed:
+- every dimension
+- keel and fin geometry
+- lattice type, pore size and porosity
+- the liner locking detail
+model:
+  bbox_mm:
+  - 70.0
+  - 46.199
+  - 39.0
+  volume_mm3: 15293.6
+  valid_solid: true
+  mass_g_in_original_material: 67.8
+  mass_g_in_AlSi10Mg: 40.8
+  stl_triangles: 1534
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2821
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 46.2
+      height_mm: 39.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3846
+      up_axis: z
+      footprint_dia_mm: 70.2
+      height_mm: 39.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2963
+      up_axis: z
+      footprint_dia_mm: 70.2
+      height_mm: 39.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3846
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.385x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: maxx-freedom-porous-tibial-base-plate.step
+  stl: maxx-freedom-porous-tibial-base-plate.stl
+  render: render.png
+section_suggestion: the tray cut 4 mm below the plate (plate, rim and keel root, about 70 x 46 x 11 mm) fits T3
+  at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K241597 (2025-02-13)
+  site: knee
+  status: production; FDA cleared 2025-02 [S1]

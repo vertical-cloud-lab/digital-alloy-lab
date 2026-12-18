@@ -1,10 +1,11 @@
 slug: medicrea-impix-3d-and-unid-ib3d
-part: Medicrea IMPIX 3D Print cage, typical size (AM Ti-6Al-4V ELI)
+part: Medicrea IMPIX 3D Print IB3D TO cage B247C10062810, 10 x 28 mm, 10 mm, 6 deg (AM Ti-6Al-4V ELI)
 catalog_id: medicrea-impix-3d-and-unid-ib3d
-generated_utc: '2026-12-17T22:23:15Z'
+generated_utc: '2026-12-17T23:56:47Z'
 fidelity:
-  grade: D
-  reason: no size stated; typical envelope of the class
+  grade: B
+  reason: height, lordosis, length and width are one GUDID record's stated size (S4; order read from the IB3D list);
+    nose, window and teeth are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (AM; process not named)
@@ -16,7 +17,7 @@ sources:
     date: '2017-11-13'
     url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163595.pdf
     license: US-gov public record
-    used_for: 510(k) summary
+    used_for: 'IMPIX 3D Print cages: AM Ti-6Al-4V ELI per ASTM F3001'
   S2:
     title: UNiD IB3D ALIF 510(k) summary
     org: US FDA
@@ -31,29 +32,36 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K163595%22
     license: US-gov public record
     used_for: decision date and applicant
+  S4:
+    title: 'GUDID record B247C10062810: IMPIX 3D Print, IB3D TO (C) 10 x 06° x 28 x 10'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22B247C10062810%22
+    license: US-gov public record
+    used_for: height, lordosis, length and width of the modeled size
 dimensions:
   L:
-    value: 26.0
+    value: 28.0
     unit: mm
-    source: 'est.: typical lumbar cage length; none stated (S1)'
-    uncertainty: +-4
+    source: S4 GUDID B247C10062810 (stated 28 mm length)
+    uncertainty: exact
   W:
     value: 10.0
     unit: mm
-    source: est.
-    uncertainty: +-2
+    source: S4 GUDID B247C10062810 (stated 10 mm width)
+    uncertainty: exact
   H:
-    value: 11.0
+    value: 10.0
     unit: mm
-    source: est.
-    uncertainty: +-3
+    source: S4 GUDID B247C10062810 (stated 10 mm height); taken as the tall end, est.
+    uncertainty: exact
   lordosis:
     value: 6.0
     unit: deg
-    source: est.
-    uncertainty: +-6
+    source: S4 GUDID B247C10062810 (stated 6 deg)
+    uncertainty: exact
   window_l:
-    value: 13.0
+    value: 14.0
     unit: mm
     source: 'est.: central graft window, about 50 % of the length'
     uncertainty: +-3
@@ -77,20 +85,23 @@ plausible_features:
 - window
 - teeth
 pins_down:
-- material and process only (S1)
+- 10 x 28 mm, 10 mm, 6 deg (S4, GUDID B247C10062810)
+- AM Ti-6Al-4V ELI (S1)
 still_guessed:
-- all dimensions
+- the TO shape (drawn as a straight bullet)
+- whether 10 mm is the tall end
+- nose, window and teeth
 - patient-matched UNiD variants differ per patient
 model:
   bbox_mm:
-  - 26.0
+  - 28.0
   - 10.0
-  - 10.902
-  volume_mm3: 1490.9
+  - 10.0
+  volume_mm3: 1402.5
   valid_solid: true
-  mass_g_in_original_material: 6.6
-  mass_g_in_AlSi10Mg: 4.0
-  stl_triangles: 1580
+  mass_g_in_original_material: 6.2
+  mass_g_in_AlSi10Mg: 3.7
+  stl_triangles: 1012
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -98,21 +109,21 @@ ft1:
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 26.0
-      - 10.9
+      - 28.0
+      - 10.0
       height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.3208
+      scale: 1.2333
       up_axis: z
-      footprint_dia_mm: 27.1
-      height_mm: 10.9
+      footprint_dia_mm: 29.03
+      height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7674
+      scale: 0.7166
       up_axis: z
-      footprint_dia_mm: 27.1
-      height_mm: 10.9
+      footprint_dia_mm: 29.03
+      height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

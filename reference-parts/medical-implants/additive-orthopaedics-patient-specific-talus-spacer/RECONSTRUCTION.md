@@ -53,11 +53,11 @@ Talar body as the intersection of two rounding ellipsoids, a cylindrical trochle
   - D40 (39.8 mm, 15 mm tall): largest scale 0.502 (up axis z, height 29.91 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.414 (up axis z, height 29.91 mm)
 - Fine features: none flagged
-- Full-size section that fits: A 10 mm thick horizontal slab of the lower body, printed flat.
+- Full-size section that fits: An 11 mm thick horizontal slab of the lower body, printed flat.
 
 ## Printing it on FT-1
 
-About 50 x 38 x 30 mm, too tall for FT-1 at full size in any orientation that fits a bed (the lowest is 30 mm against 11 or 15 mm). Print the whole spacer at 0.5x on D40, or the 11 mm slab of the lower body at full size flat on T3 (print/lower-slab-11mm.stl).
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.50x, on D40 (39.8 mm, 15 mm tall). For a full-size piece, print the 11 mm slab of the lower body, `print/lower-slab-11mm.stl`, flat on T3.
 
 ## Regulatory route
 

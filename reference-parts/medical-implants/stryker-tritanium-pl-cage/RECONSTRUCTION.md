@@ -71,7 +71,7 @@ Bullet outline extruded and cut by the lordotic wedge; windows and teeth cut fro
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (T3 plate on its side, or D40 standing up). Print the whole cage and the lattice coupon.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole cage lying flat, and the lattice coupon.
 
 ## Regulatory route
 

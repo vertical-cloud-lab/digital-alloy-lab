@@ -2,7 +2,7 @@ slug: life-spine-ghost-spacer
 part: 'Ghost Spacer System: typical posterior lumbar interbody cage, 26 x 10 mm, 10 mm tall, 5 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: life-spine-ghost-spacer
-generated_utc: '2026-12-17T23:44:04Z'
+generated_utc: '2026-12-18T00:08:12Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -26,12 +26,12 @@ sources:
     license: US-gov public record
     used_for: K-numbers, decision dates, product codes
   S3:
-    title: GUDID records (openFDA UDI API)
-    org: US FDA / NLM AccessGUDID
-    date: '2026-12-17'
-    url: https://api.fda.gov/device/udi.json?search=brand_name:%22GHOST%22
-    license: US-gov public record
-    used_for: catalog sizes in device descriptions
+    title: Life Spine Announces FDA 510k Clearance for the GHOST 3D Printed Titanium Spacer System
+    org: Life Spine (Business Wire press release)
+    date: '2022-10-05'
+    url: https://www.businesswire.com/news/home/20221005005640/en/Life-Spine-Announces-FDA-510k-Clearance-for-the-GHOST-3D-Printed-Titanium-Spacer-System
+    license: copyrighted, cited only
+    used_for: maker announcement naming GHOST a 3D printed titanium spacer (title); page not read from the runner
 dimensions:
   L:
     value: 26
@@ -67,7 +67,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - 'none: no size is stated in the sources read'

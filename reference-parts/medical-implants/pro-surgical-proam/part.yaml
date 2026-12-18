@@ -2,7 +2,7 @@ slug: pro-surgical-proam
 part: ProAM fixated ALIF 3-hole 38 x 27 x 12 mm, 6 deg; modeled 38 x 27 mm, 12 mm tall, 6 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: pro-surgical-proam
-generated_utc: '2026-12-17T23:50:19Z'
+generated_utc: '2026-12-18T00:09:01Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -92,7 +92,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - integrated screw holes
 - the porous lattice is drawn solid in the envelope
 pins_down:
@@ -111,11 +111,11 @@ model:
   - 38.0
   - 27.0
   - 12.0
-  volume_mm3: 6132.0
+  volume_mm3: 6101.8
   valid_solid: true
-  mass_g_in_original_material: 27.2
-  mass_g_in_AlSi10Mg: 16.4
-  stl_triangles: 2198
+  mass_g_in_original_material: 27.0
+  mass_g_in_AlSi10Mg: 16.3
+  stl_triangles: 2470
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Additive manufacturing (powder bed fusion type not stated)",
     grade="B", grade_reason="the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["L 16 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)", "W 14 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)", "lordosis 14 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)", "H 8 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice"],
     min_wall=0.6, min_hole=3.0, section_axis="x",

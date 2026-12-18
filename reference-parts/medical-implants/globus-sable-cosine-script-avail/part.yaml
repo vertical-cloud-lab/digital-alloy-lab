@@ -2,7 +2,7 @@ slug: globus-sable-cosine-script-avail
 part: SABLE expandable spacer 10 x 26 mm footprint, 10-17 mm height range, 15 deg; modeled 26 x 10 mm, 10 mm tall,
   15 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: globus-sable-cosine-script-avail
-generated_utc: '2026-12-17T23:53:06Z'
+generated_utc: '2026-12-18T00:10:12Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 - drawn collapsed; the expansion mechanism is not modeled
 pins_down:

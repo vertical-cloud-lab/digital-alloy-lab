@@ -52,8 +52,7 @@ part = Part(
     min_wall=0.3, min_hole=0.3, section_axis="x",
     method="Triangular rod around the stated 7.0 mm inscribed core, 45 mm long, with a three-plane tip taper, a "
            "central cannula and windows through each face.",
-    print_note="Fits FT-1's T3 plate at full size lying on a face (12.1 mm triangle, 10.5 mm tall). Print the whole "
-               "implant and the lattice coupon (0.75 mm porous layer on a 2 mm dense disc).",
+    print_note='{fit} Lay it on one flat face and print the whole implant, and the lattice coupon (0.75 mm porous layer on a 2 mm dense disc).',
     role="Placed across the sacroiliac joint through the ilium into the sacrum (usually three implants), it stabilizes "
          "the joint while bone grows into its porous surface and fenestrations to fuse it.",
     view=(1, -1.2, 0.8),

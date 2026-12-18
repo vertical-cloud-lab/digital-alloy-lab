@@ -1,7 +1,7 @@
 slug: 4web-medical-ankle-truss-system
 part: 4WEB Medical ankle truss (cuboidal, 3 x 3 x 2 cell cubic truss with nail channel, AM Ti-6Al-4V)
 catalog_id: 4web-medical-ankle-truss-system
-generated_utc: '2026-12-17T22:25:48Z'
+generated_utc: '2026-12-17T23:56:14Z'
 fidelity:
   grade: D
   reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
@@ -22,7 +22,12 @@ dimensions:
   cell:
     value: 12.0
     unit: mm
-    source: 'est.: truss cell edge'
+    source: 'est.: edge of the outer truss cells'
+    uncertainty: +-3
+  cell_mid:
+    value: 16.0
+    unit: mm
+    source: 'est.: width of the central column of cells, wide enough that the nail channel clears its struts'
     uncertainty: +-3
   nx:
     value: 3
@@ -40,28 +45,28 @@ dimensions:
     source: 'est.: strut diameter (not published)'
     uncertainty: +-0.6
   channel:
-    value: 13.0
+    value: 12.0
     unit: mm
-    source: 'est.: central channel for a 10-12 mm TTC nail'
+    source: 'est.: central channel for a TTC nail of about 10-12 mm (S1 names the nails, not their size)'
     uncertainty: +-2
 plausible_features:
 - cubic cell with side diagonals
 - cell and strut size
-- round central nail channel
+- wider central cells around a round 12 mm nail channel
 pins_down:
 - a spherical or cuboidal open truss, patient matched, around an ankle fusion nail (S1)
 still_guessed:
-- all dimensions, the cell type and the block size
+- all dimensions, the cell type, the block size and the channel size
 model:
   bbox_mm:
-  - 37.8
-  - 37.8
+  - 41.8
+  - 41.8
   - 25.8
-  volume_mm3: 3668.5
+  volume_mm3: 4105.5
   valid_solid: true
-  mass_g_in_original_material: 16.3
-  mass_g_in_AlSi10Mg: 9.8
-  stl_triangles: 24490
+  mass_g_in_original_material: 18.2
+  mass_g_in_AlSi10Mg: 11.0
+  stl_triangles: 21816
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -69,21 +74,21 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 37.8
-      - 37.8
+      - 41.8
+      - 41.8
       height_mm: 25.8
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.5814
       up_axis: z
-      footprint_dia_mm: 52.71
+      footprint_dia_mm: 58.37
       height_mm: 25.8
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.3968
+      scale: 0.3589
       up_axis: x
-      footprint_dia_mm: 45.07
-      height_mm: 37.8
+      footprint_dia_mm: 48.45
+      height_mm: 41.8
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
@@ -96,7 +101,7 @@ files:
   step: 4web-medical-ankle-truss-system.step
   stl: 4web-medical-ankle-truss-system.stl
   render: render.png
-section_suggestion: The lower cell layer (12 mm tall) printed flat, scaled to fit.
+section_suggestion: The bottom 11 mm of the truss (about 42 x 42 mm), printed flat at full size on T3.
 field:
   field: medical-implants
   regulator: FDA 510(k) K230088 (2024-03-21)

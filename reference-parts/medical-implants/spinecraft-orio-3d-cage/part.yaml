@@ -2,7 +2,7 @@ slug: spinecraft-orio-3d-cage
 part: ORIO-3D Trabecular Ti cervical cage MD 12 x 15 x 7 mm, 15 deg; modeled 15 x 12 mm, 7 mm tall, 15 deg (3D-printed
   Ti-6Al-4V ELI)
 catalog_id: spinecraft-orio-3d-cage
-generated_utc: '2026-12-17T23:45:11Z'
+generated_utc: '2026-12-18T00:09:10Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -68,7 +68,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 15 (S3 (stated))

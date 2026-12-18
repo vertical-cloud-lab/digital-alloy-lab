@@ -47,12 +47,15 @@ cage = medlib.interbody_cage(
     "d-shape", D["L"], D["W"], h_low, D["H"], lord_axis="y",
     windows=[(0.0, D["window_y"], D["window_l"], D["window_w"], 2.0)],
     tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"])
-# integrated screw holes: they enter the convex anterior face (+y), run back through the anterior wall and leave
-# through an endplate; two caudal (down) at +-screw_x and one cranial (up) on the midline
+# integrated screw holes: each axis crosses the convex anterior face (+y) 0.5 mm off mid-height, runs back through the
+# anterior wall and leaves through an endplate; two caudal (down) at +-screw_x and one cranial (up) on the midline
 t = math.radians(D["screw_tilt"])
 for x, up in ((-D["screw_x"], -1), (D["screw_x"], -1), (0.0, 1)):
-    p0 = (x, D["W"] / 2 + 3.0 + 3.0 * math.cos(t), -up * (1.0 + 3.0 * math.sin(t)))
-    p1 = (x, p0[1] - 30.0 * math.cos(t), p0[2] + up * 30.0 * math.sin(t))
+    y_face = -D["W"] / 2 + D["W"] * (1 - (2 * x / D["L"]) ** 2) ** 0.375  # the d-shape outline at this x
+    f = (x, y_face, -up * 0.5)
+    v = (0.0, -math.cos(t), up * math.sin(t))
+    p0 = tuple(f[i] - 8.0 * v[i] for i in range(3))
+    p1 = tuple(f[i] + 25.0 * v[i] for i in range(3))
     cage = cage.cut(medlib.wp(medlib.cyl_between(p0, p1, D["screw_d"] / 2)))
 part = Part(
     slug=SLUG, name="Centinel Spine STALIF M FLX anterior lumbar integrated cage SMF331312-21, 33 x 21 mm, 13 mm, 12 deg (laser-sintered Ti-6Al-4V)",

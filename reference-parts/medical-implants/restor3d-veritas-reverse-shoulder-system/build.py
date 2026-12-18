@@ -40,9 +40,10 @@ d = {
                    unit="count"),
     "screw_d": Dim(4.75, "S4 (stated: 4.75 mm locking and compression screws)", "exact"),
     "hole_d": Dim(5.2, "est.: clearance for the 4.75 mm screws", "+-0.3"),
-    "seat_d": Dim(7.4, "est.: spherical seat for the screw heads in the plate's lateral face", "+-1"),
-    "hole_pcd": Dim(19.5, "est.: pitch circle of the screw holes (2.4 mm of metal to the rim)", "+-2"),
-    "boss_d": Dim(10.5, "est.: lateral taper boss for the glenosphere's taper lock (S3)", "+-2"),
+    "seat_d": Dim(6.8, "est.: spherical seat for the screw heads in the plate's lateral face", "+-1"),
+    "seat_depth": Dim(1.5, "est.: depth of the spherical seat", "+-0.5"),
+    "hole_pcd": Dim(19.0, "est.: pitch circle of the screw holes (at least 1.5 mm of metal to the rim and the boss)", "+-2"),
+    "boss_d": Dim(10.0, "est.: lateral taper boss for the glenosphere's taper lock (S3)", "+-2"),
     "boss_h": Dim(4.0, "est.", "+-1.5"),
     "boss_taper": Dim(3.0, "est.: boss taper half-angle (Morse-type)", "+-1", unit="deg"),
     "security_hole_d": Dim(4.0, "est.: threaded hole for the glenosphere's Ti security screw (S3)", "+-1"),
@@ -71,11 +72,14 @@ for k in range(int(D["screw_n"])):
     a = math.radians(90.0 * k)  # superior, anterior, inferior, posterior
     x, y = D["hole_pcd"] / 2 * math.cos(a), D["hole_pcd"] / 2 * math.sin(a)
     body = body.cut(cq.Workplane("XY").circle(D["hole_d"] / 2).extrude(D["plate_t"] + 2).translate((x, y, -1)))
-    body = body.cut(medlib.wp(cq.Solid.makeSphere(D["seat_d"] / 2, cq.Vector(x, y, D["plate_t"] + D["seat_d"] / 2 - 1.8))))
+    body = body.cut(medlib.wp(cq.Solid.makeSphere(D["seat_d"] / 2, cq.Vector(x, y, D["plate_t"] + D["seat_d"] / 2 - D["seat_depth"]),
+                                                angleDegrees1=-90, angleDegrees2=90)))
 # keep at least 1.5 mm of metal between the holes, and between each hole and the boss and rim
-gap_rim = R - D["hole_pcd"] / 2 - D["hole_d"] / 2
-gap_boss = D["hole_pcd"] / 2 - D["seat_d"] / 2 * 0.95 - D["boss_d"] / 2
-gap_holes = D["hole_pcd"] / 2 * math.sqrt(2) - D["seat_d"]
+sr = D["seat_d"] / 2
+seat_top_r = math.sqrt(sr ** 2 - (sr - D["seat_depth"]) ** 2)  # the seat's radius where it meets the lateral face
+gap_rim = R - D["hole_pcd"] / 2 - seat_top_r
+gap_boss = D["hole_pcd"] / 2 - seat_top_r - D["boss_d"] / 2
+gap_holes = D["hole_pcd"] / 2 * math.sqrt(2) - 2 * seat_top_r
 assert min(gap_rim, gap_boss, gap_holes) >= 1.5, (gap_rim, gap_boss, gap_holes)
 part = Part(
     slug=SLUG,

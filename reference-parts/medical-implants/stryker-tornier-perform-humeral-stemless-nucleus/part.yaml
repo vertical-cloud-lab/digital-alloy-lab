@@ -1,0 +1,144 @@
+slug: stryker-tornier-perform-humeral-stemless-nucleus
+part: Stryker Tornier Perform Humeral System - Stemless, size 1 four-fin nucleus (AM titanium, K220418)
+catalog_id: stryker-tornier-perform-humeral-stemless-nucleus
+generated_utc: '2026-12-18T00:03:25Z'
+fidelity:
+  grade: D
+  reason: S1 gives the four-fin design and S2 four sizes, but no dimensions are published; sizes are typical of
+    stemless humeral anchors
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (S1; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K220418, Tornier Perform Humeral System - Stemless
+    org: US FDA (510(k) summary)
+    date: '2022-09-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220418.pdf
+    license: US-gov public record
+    used_for: new titanium nucleus components, additively manufactured with a four-fin design; used with a humeral
+      head coupler and modular heads; cementless; tests (fatigue, displacement FEA, static nucleus, taper)
+  S2:
+    title: GUDID records for Tornier nucleus components (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=device_description:"nucleus"+AND+company_name:"Tornier"
+    license: US-gov public record
+    used_for: 'GUDID DWM001A-DWM004A: US Anatomic Nucleus, four sizes (no dimensions)'
+dimensions:
+  fin_n:
+    value: 4
+    unit: count
+    source: 'S1 (stated: four-fin design)'
+    uncertainty: exact
+  fin_span:
+    value: 28.0
+    unit: mm
+    source: 'est.: fin span at the humeral cut for size 1'
+    uncertainty: +-5
+  depth:
+    value: 18.0
+    unit: mm
+    source: 'est.: depth below the cut'
+    uncertainty: +-5
+  fin_tip_r:
+    value: 6.5
+    unit: mm
+    source: 'est.: radius the fins taper to at the nucleus'' tip'
+    uncertainty: +-1.5
+  fin_t:
+    value: 1.8
+    unit: mm
+    source: 'est.: fin thickness'
+    uncertainty: +-0.5
+  fin_window_d:
+    value: 2.8
+    unit: mm
+    source: 'est.: one round window in each fin for bone through-growth (at least 1.5 mm of metal all round it)'
+    uncertainty: +-1
+  core_top_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: core diameter at the cut'
+    uncertainty: +-2
+  core_tip_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: core diameter at the tip'
+    uncertainty: +-2
+  socket_d:
+    value: 7.5
+    unit: mm
+    source: 'est.: mouth of the female socket for the head coupler (S1)'
+    uncertainty: +-1.5
+  socket_depth:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+plausible_features:
+- a 28 mm fin span and 18 mm depth
+- a tapered 12 to 8 mm core with a female socket for the head coupler
+- fins with a sloped lower edge and one round window each
+- the alloy is taken as Ti-6Al-4V (S1 says titanium)
+pins_down:
+- four fins (S1)
+- additively manufactured titanium nucleus (S1)
+- four sizes (S2)
+- used with a head coupler and modular heads, cementless (S1)
+still_guessed:
+- every dimension
+- fin shape and windows
+- the coupler interface
+- any porous surface (not described)
+model:
+  bbox_mm:
+  - 28.0
+  - 28.0
+  - 18.01
+  volume_mm3: 1567.5
+  valid_solid: true
+  mass_g_in_original_material: 6.9
+  mass_g_in_AlSi10Mg: 4.2
+  stl_triangles: 2856
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6108
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.0
+      - 28.0
+      height_mm: 18.01
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8329
+      up_axis: z
+      footprint_dia_mm: 28.06
+      height_mm: 18.01
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7413
+      up_axis: z
+      footprint_dia_mm: 28.06
+      height_mm: 18.01
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.8329
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.833x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: stryker-tornier-perform-humeral-stemless-nucleus.step
+  stl: stryker-tornier-perform-humeral-stemless-nucleus.stl
+  render: render.png
+section_suggestion: the nucleus trimmed to the top 14.5 mm (28 mm across) fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K220418 (2022-09-14)
+  site: shoulder
+  status: production; FDA cleared 2022-09 [S1]

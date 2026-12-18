@@ -2,7 +2,7 @@ slug: spinal-elements-ventana-c-l-p-t
 part: Ventana C cervical interbody 14 x 11 x 6 mm, 7 deg; modeled 14 x 11 mm, 6 mm tall, 7 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: spinal-elements-ventana-c-l-p-t
-generated_utc: '2026-12-17T23:45:17Z'
+generated_utc: '2026-12-18T00:09:15Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -82,7 +82,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 14 (S5 GUDID '14MM X 11MM X 6MM 7 deg VENTANA C' (stated))

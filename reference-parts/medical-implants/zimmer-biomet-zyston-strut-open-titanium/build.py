@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V", process="powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)",
     grade="B", grade_reason="the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["L 26 (S1 (stated 21-38 mm; 26 chosen))", "W 10 (S1 (stated 10 and 11 mm))", "lordosis 0 (S1 (stated 0 and 10 deg))", "H 10 (S1 (stated 7-16 mm; 10 chosen))"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice"],
     min_wall=0.6, min_hole=3.0, section_axis="y",

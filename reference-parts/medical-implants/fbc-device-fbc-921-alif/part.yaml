@@ -2,7 +2,7 @@ slug: fbc-device-fbc-921-alif
 part: FBC 921 assembly 10 mm tall, 9 deg starting lordosis; modeled 36 x 27 mm, 10 mm tall, 9 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: fbc-device-fbc-921-alif
-generated_utc: '2026-12-17T23:44:27Z'
+generated_utc: '2026-12-18T00:06:56Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (lordosis, H); the rest is typical
@@ -70,7 +70,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - integrated screw holes
 - the porous lattice is drawn solid in the envelope
 pins_down:

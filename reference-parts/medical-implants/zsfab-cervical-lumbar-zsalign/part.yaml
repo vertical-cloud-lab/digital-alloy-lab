@@ -2,7 +2,7 @@ slug: zsfab-cervical-lumbar-zsalign
 part: 'ZSFab Cervical Interbody System: Cervical 16Dx18Wx10Hx0°_R; modeled 18 x 16 mm, 10 mm tall, 0 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: zsfab-cervical-lumbar-zsalign
-generated_utc: '2026-12-17T23:48:26Z'
+generated_utc: '2026-12-18T00:10:53Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 18 (S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R'...)
@@ -113,11 +113,11 @@ model:
   - 18.0
   - 16.0
   - 10.0
-  volume_mm3: 2141.1
+  volume_mm3: 2110.0
   valid_solid: true
-  mass_g_in_original_material: 9.5
-  mass_g_in_AlSi10Mg: 5.7
-  stl_triangles: 912
+  mass_g_in_original_material: 9.3
+  mass_g_in_AlSi10Mg: 5.6
+  stl_triangles: 1168
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

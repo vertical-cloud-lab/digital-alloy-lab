@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Powder bed fusion additive manufacturing (laser or electron beam not stated)",
     grade="B", grade_reason="the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible",
     sources=S, dims=d,
-    plausible=["outline", "graft windows and side windows", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft windows and side windows", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["L 55 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)", "W 26 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)", "lordosis 12 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)", "H 12 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice"],
     min_wall=0.6, min_hole=3.0, section_axis="x", section_at=11.00,

@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Additive manufacturing (powder bed fusion type not stated)",
     grade="C", grade_reason="part of the envelope is stated (L, W, H); the rest is typical",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["L 24 (S4 GUDID 'Ti3D CAGE 24L x 12W x 14H' (stated))", "W 12 (S4 (stated))", "H 14 (S4 (stated; lumbar heights 6-17 mm per S2))"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice", "lordosis"],
     min_wall=0.6, min_hole=3.0, section_axis="y",

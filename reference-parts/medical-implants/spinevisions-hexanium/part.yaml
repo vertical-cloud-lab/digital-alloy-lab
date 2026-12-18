@@ -2,7 +2,7 @@ slug: spinevisions-hexanium
 part: Hexanium TLIF small footprint 28 x 9 mm, 10 mm tall, 5 deg; modeled 28 x 9 mm, 10 mm tall, 5 deg (3D-printed
   Ti-6Al-4V ELI)
 catalog_id: spinevisions-hexanium
-generated_utc: '2026-12-17T23:48:10Z'
+generated_utc: '2026-12-18T00:10:39Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 28 (S1 (stated small footprint 28 x 9 mm))

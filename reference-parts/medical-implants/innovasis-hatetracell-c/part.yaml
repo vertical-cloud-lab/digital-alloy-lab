@@ -1,7 +1,7 @@
 slug: innovasis-hatetracell-c
 part: HAtetracell-C 15L x 17W x 6H mm x 8 deg; modeled 17 x 15 mm, 6 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: innovasis-hatetracell-c
-generated_utc: '2026-12-17T23:43:46Z'
+generated_utc: '2026-12-18T00:07:54Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -67,7 +67,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 17 (S3 (stated))

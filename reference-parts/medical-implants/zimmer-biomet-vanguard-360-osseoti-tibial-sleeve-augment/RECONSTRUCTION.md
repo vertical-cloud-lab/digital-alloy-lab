@@ -51,11 +51,11 @@ Elliptical frustum shell (medlib.frustum_shell), wide end up.
   - D40 (39.8 mm, 15 mm tall): largest scale 0.469 (up axis y, height 31.99 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.469 (up axis z, height 32.0 mm)
 - Fine features: smallest wall 0.188 mm at 0.469 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.188 mm at 0.469 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the whole sleeve fits FT-1
+- Full-size section that fits: an 11 mm ring sliced from the bottom of the sleeve fits T3 and D40 at full size
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (38 x 32 mm, 32 mm tall).
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.46x, on D40 (39.8 mm, 15 mm tall). Print the ring-slice-11mm piece (the sleeve's bottom 11 mm ring at full size, with the porous outer wall and the stem bore) on T3 or D40, and the lattice coupon at full size.
 
 ## Regulatory route
 
@@ -73,11 +73,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.85 x 1.85 x 1.85 mm, strut 0.283 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.1 %, pore size 476 um (mean local thickness), largest sphere 840 um, mean void intercept 809 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.283 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.476 mm full size: near FT-1's resolution (< 0.8 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/ring-slice-11mm.stl` ([preview](print/ring-slice-11mm.png)) | 31.4 x 26.7 x 10.8 | D40 | the sleeve's bottom 10.9 mm ring at full size: the porous outer wall and the stem bore |

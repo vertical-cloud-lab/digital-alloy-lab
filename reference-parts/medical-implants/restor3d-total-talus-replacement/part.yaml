@@ -1,7 +1,7 @@
 slug: restor3d-total-talus-replacement
 part: restor3d Total Talus Replacement, 100 % size with suture hole (generic adult talus shape, CoCr)
 catalog_id: restor3d-total-talus-replacement
-generated_utc: '2026-12-17T23:39:47Z'
+generated_utc: '2026-12-17T23:57:35Z'
 fidelity:
   grade: D
   reason: the sources give no dimensions (each implant replicates the patient's talus, and GUDID states sizes only
@@ -139,7 +139,7 @@ files:
   step: restor3d-total-talus-replacement.step
   stl: restor3d-total-talus-replacement.stl
   render: render.png
-section_suggestion: A 10 mm thick horizontal slab of the lower body, printed flat.
+section_suggestion: An 11 mm thick horizontal slab of the lower body, printed flat.
 field:
   field: medical-implants
   regulator: FDA HDE H230003 (2023-11-17)

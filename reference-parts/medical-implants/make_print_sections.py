@@ -82,24 +82,24 @@ SECTIONS = {
          "the sleeve's bottom 10.9 mm ring at full size: the porous outer wall and the stem bore"),
     ],
     "stryker-triathlon-tritanium-metal-backed-patella": [
-        ("back-and-pegs", "box", dict(x0=-20.0, x1=20.0, y0=-18.0, y1=18.0, z0=-7.1, z1=3.0), 1.0,
+        ("back-and-pegs", "box", dict(x0=-19.99, x1=20.0, y0=-18.0, y1=18.0, z0=-7.09, z1=3.11), 1.0,
          "the three pegs and the 3 mm metal back at full size, without the molded polyethylene dome: the part "
          "that is printed"),
     ],
     "additive-orthopaedics-patient-specific-talus-spacer": [
-        ("lower-slab-11mm", "box", dict(x0=-27.5, x1=27.5, y0=-19.5, y1=19.5, z0=-11.5, z1=-0.6), 1.0,
+        ("lower-slab-11mm", "box", dict(x0=-25.06, x1=25.91, y0=-19.47, y1=19.42, z0=-14.77, z1=-3.87), 1.0,
          'a 10.9 mm slab of the talus body at full size, printed flat: the curved underside that faces the calcaneus'),
     ],
     "restor3d-total-talus-replacement": [
-        ("lower-slab-11mm", "box", dict(x0=-27.5, x1=27.5, y0=-19.5, y1=19.5, z0=-11.5, z1=-0.6), 1.0,
+        ("lower-slab-11mm", "box", dict(x0=-27.03, x1=27.95, y0=-19.47, y1=19.42, z0=-14.28, z1=-3.38), 1.0,
          'a 10.9 mm slab of the talus body at full size, printed flat: the curved underside that faces the calcaneus'),
     ],
     "anatomics-csiro-titanium-calcaneus-2014": [
-        ("lower-slab-11mm", "box", dict(x0=-0.5, x1=80.5, y0=-20.0, y1=20.5, z0=-11.1, z1=-0.2), 1.0,
+        ("lower-slab-11mm", "box", dict(x0=-0.5, x1=80.5, y0=-17.14, y1=25.74, z0=-22.84, z1=-11.94), 1.0,
          'the bottom 10.9 mm of the calcaneus at full size, printed flat (heel to front)'),
     ],
     "4web-medical-ankle-truss-system": [
-        ("lower-truss-layer-11mm", "box", dict(x0=-19.5, x1=19.5, y0=-19.5, y1=19.5, z0=-13.0, z1=-2.1), 1.0,
+        ("lower-truss-layer-11mm", "box", dict(x0=-21.4, x1=21.4, y0=-21.4, y1=21.4, z0=-13.0, z1=-2.1), 1.0,
          'the bottom 10.9 mm of the truss cage at full size: struts and nodes cut open at the top face'),
     ],
     "additive-orthopaedics-patient-specific-3d-printed-bone-segments": [
@@ -107,19 +107,19 @@ SECTIONS = {
          'a 10.9 mm long ring of the shaft segment at full size, with its intramedullary bore'),
     ],
     "restor3d-kinos-axiom-total-ankle-tibial-implant": [
-        ("tray-and-stem-root-11mm", "box", dict(x0=-19.0, x1=19.0, y0=-17.0, y1=17.0, z0=-0.1, z1=10.8), 1.0,
+        ("tray-and-stem-root-11mm", "box", dict(x0=-14.5, x1=14.5, y0=-19.5, y1=19.5, z0=-0.1, z1=10.8), 1.0,
          'the tibial tray with the root of its stem at full size'),
     ],
     "paragon-28-apex-3d-total-ankle": [
-        ("tray-and-pegs-11mm", "box", dict(x0=-19.0, x1=19.0, y0=-17.0, y1=17.0, z0=-0.1, z1=10.8), 1.0,
+        ("tray-and-pegs-11mm", "box", dict(x0=-18.94, x1=18.94, y0=-17.0, y1=17.0, z0=-0.1, z1=10.8), 1.0,
          'the tibial tray with the roots of its pegs at full size'),
     ],
     "renovis-kyocera-tesera-cages": [
-        ("lower-half-11mm", "box", dict(x0=-25.5, x1=25.5, y0=-9.5, y1=9.5, z0=-10.0, z1=0.9), 1.0,
+        ("lower-half-11mm", "box", dict(x0=-25.5, x1=25.5, y0=-9.5, y1=9.5, z0=-10.1, z1=0.8), 1.0,
          'the lower half of the cage at full size: the porous endplate, teeth and graft window'),
     ],
     "spinal-elements-ventana-a": [
-        ("lower-half-11mm", "box", dict(x0=-17.5, x1=17.5, y0=-13.5, y1=13.5, z0=-7.0, z1=3.9), 1.0,
+        ("lower-half-11mm", "box", dict(x0=-19.0, x1=19.0, y0=-15.0, y1=15.0, z0=-8.1, z1=2.8), 1.0,
          'the lower 10.9 mm of the cage at full size: the endplate, teeth and graft window'),
     ],
     "4web-lateral-posterior-cervical-truss-systems": [
@@ -211,11 +211,11 @@ SECTIONS = {
          'half of the lateral cage at full size and full height: both toothed endplates, the graft window and the lattice walls'),
     ],
     "depuy-synthes-conduit-interbody-cages": [
-        ("lower-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-11.5, y1=11.5, z0=-7.9, z1=3.0), 1.0,
+        ("lower-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-11.5, y1=11.5, z0=-8.1, z1=2.8), 1.0,
          'the lower 10.9 mm of the cage at full size: the porous endplate, teeth and graft window'),
     ],
     "globus-hedron-a-ia-alif-spacers": [
-        ("lower-11mm", "box", dict(x0=-18.0, x1=18.0, y0=-12.5, y1=12.5, z0=-6.5, z1=4.4), 1.0,
+        ("lower-11mm", "box", dict(x0=-17.98, x1=17.98, y0=-12.5, y1=12.5, z0=-6.6, z1=4.3), 1.0,
          'the lower 10.9 mm of the cage at full size: the porous endplate, teeth and graft window'),
     ],
     "nexxt-spine-matrixx": [
@@ -231,7 +231,7 @@ SECTIONS = {
          'the lower 14.9 mm of the vertebral body at full size: its endplate and central channel'),
     ],
     "choicespine-hawkeye-vbr-titanium": [
-        ("end-slice-15mm", "box", dict(x0=-13.0, x1=13.0, y0=-10.3, y1=10.3, z0=-27.5, z1=-12.6), 1.0,
+        ("end-slice-15mm", "box", dict(x0=-8.5, x1=8.5, y0=-7.5, y1=7.5, z0=-28.1, z1=-13.2), 1.0,
          'a 14.9 mm end slice of the vertebral body replacement at full size: the serrated end face and one row of windows'),
     ],
     "limacorporate-smr-tt-metal-back-glenoid": [
@@ -336,6 +336,14 @@ SECTIONS = {
     ],
     "shanghai-sanyou-am-lumbar-cages": [
         ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "nuvasive-modulus-interbody-family": [
+        ("lower-slab-11mm", "box", dict(x0=-17.5, x1=17.5, y0=-14.5, y1=14.5, z0=-6.57, z1=4.43), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "restor3d-tidal-lumbar-interbody-fusion-system": [
+        ("lower-slab-11mm", "box", dict(x0=-18.0, x1=18.0, y0=-14.5, y1=14.5, z0=-7.59, z1=3.41), 1.0,
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
 }

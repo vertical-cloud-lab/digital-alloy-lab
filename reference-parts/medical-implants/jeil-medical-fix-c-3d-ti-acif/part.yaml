@@ -2,7 +2,7 @@ slug: jeil-medical-fix-c-3d-ti-acif
 part: 'FIX-C 3D Ti ACIF System: typical cervical interbody cage, 15 x 13 mm, 7 mm tall, 6 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: jeil-medical-fix-c-3d-ti-acif
-generated_utc: '2026-12-17T23:43:52Z'
+generated_utc: '2026-12-18T00:08:00Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -67,7 +67,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - 'none: no size is stated in the sources read'
@@ -85,11 +85,11 @@ model:
   - 15.0
   - 13.0
   - 7.0
-  volume_mm3: 902.5
+  volume_mm3: 877.2
   valid_solid: true
-  mass_g_in_original_material: 4.0
-  mass_g_in_AlSi10Mg: 2.4
-  stl_triangles: 848
+  mass_g_in_original_material: 3.9
+  mass_g_in_AlSi10Mg: 2.3
+  stl_triangles: 1104
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

@@ -1,7 +1,7 @@
 slug: degen-medical-impulse-am-latitude-c-am
 part: Impulse AM neutral spacer 10H x 22L x 10W mm; modeled 22 x 10 mm, 10 mm tall, 0 deg (3D-printed CP titanium)
 catalog_id: degen-medical-impulse-am-latitude-c-am
-generated_utc: '2026-12-17T23:42:29Z'
+generated_utc: '2026-12-18T00:06:22Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -81,7 +81,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 22 (S5 (stated))

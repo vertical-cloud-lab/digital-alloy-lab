@@ -29,7 +29,7 @@ part = Part(
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="EBM (electron beam melting)",
     grade="C", grade_reason="part of the envelope is stated (lordosis, H); the rest is typical",
     sources=S, dims=d,
-    plausible=["outline", "graft window", "endplate teeth", "inserter hole", "the porous lattice is drawn solid in the envelope"],
+    plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
     pins_down=["lordosis 8 (S3 (stated))", "H 8 (S3 GUDID 'EndoLIF Delta-Cage 08 8 deg' (size number read as height, est.))"],
     still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice", "L", "W"],
     min_wall=0.6, min_hole=3.0, section_axis="y",

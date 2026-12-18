@@ -1,0 +1,167 @@
+slug: materialise-glenius-personalized-glenoid-implant
+part: 'Materialise Glenius personalized glenoid implant, typical case: 29 mm plate with a 15 mm deep augment and
+  five screws (SLM titanium alloy)'
+catalog_id: materialise-glenius-personalized-glenoid-implant
+generated_utc: '2026-12-17T23:59:46Z'
+fidelity:
+  grade: D
+  reason: the implant is patient specific and no dimensions are published (S1, S2); this is a typical case of its
+    class, with the screw count from the published case
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (selective laser melting; S2)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Materialise Glenius
+    org: Materialise
+    date: '2026'
+    url: https://www.materialise.com/en/medical/shoulder-implants-glenius
+    license: copyrighted, cited only
+    used_for: Materialise 3D prints the implant (with bone models and guides); patient specific; markets and route
+  S2:
+    title: 'Case study: complex glenoid bone loss, 3D printing solution'
+    org: Materialise
+    date: '2024'
+    url: https://www.materialise.com/en/inspiration/cases/complex-glenoid-bone-loss-3d-printing-solution
+    license: copyrighted, cited only
+    used_for: metal implant made by selective laser melting with porous structures; the case's implant was fixed
+      with five screws
+  S3:
+    title: Materialise and Exactech collaborate to bring personalized implants to more patients
+    org: Materialise
+    date: '2023'
+    url: https://www.materialise.com/en/news/press-releases/exactech-collaboration-personalized-implants
+    license: copyrighted, cited only
+    used_for: distribution with Exactech; nothing geometric
+dimensions:
+  plate_d:
+    value: 29.0
+    unit: mm
+    source: 'est.: glenosphere-carrying plate diameter, typical of reverse baseplates (patient specific)'
+    uncertainty: +-4
+  plate_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  boss_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: taper boss for the CoCr glenosphere'
+    uncertainty: +-2
+  boss_h:
+    value: 3.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  aug_depth:
+    value: 15.0
+    unit: mm
+    source: 'est.: depth of the augment that fills a large central defect (patient specific)'
+    uncertainty: +-8
+  aug_end_a:
+    value: 10.0
+    unit: mm
+    source: 'est.: semi-axis (superior-inferior) of the augment where it reaches the remaining vault'
+    uncertainty: +-3
+  aug_end_b:
+    value: 7.0
+    unit: mm
+    source: 'est.: semi-axis (anterior-posterior) there'
+    uncertainty: +-2
+  aug_shift:
+    value: 2.0
+    unit: mm
+    source: 'est.: posterior shift of the augment''s deep end (the vault''s axis)'
+    uncertainty: +-2
+  back_R:
+    value: 30.0
+    unit: mm
+    source: 'est.: radius of the convex back of the augment'
+    uncertainty: +-10
+  screw_n:
+    value: 5
+    unit: count
+    source: 'S2 (stated: five screws in the published case)'
+    uncertainty: exact
+  hole_d:
+    value: 4.8
+    unit: mm
+    source: 'est.: clearance for 4.5 mm class screws'
+    uncertainty: +-0.6
+  hole_r:
+    value: 9.5
+    unit: mm
+    source: 'est.: radius of the four peripheral holes'' circle on the plate''s lateral face'
+    uncertainty: +-1.5
+  screw_tilt:
+    value: 12.0
+    unit: deg
+    source: 'est.: outward tilt of the peripheral screws from the implant''s axis'
+    uncertainty: +-8
+plausible_features:
+- a 29 mm plate with a taper boss for the glenosphere
+- a 15 mm deep augment tapering into the vault, shifted posteriorly, with a convex back
+- a central screw and four peripheral screws tilted 12 deg outward
+- the porous structure is drawn solid
+- the alloy is taken as Ti-6Al-4V (not named)
+pins_down:
+- patient-specific SLM titanium implant with porous structures (S1, S2)
+- five screws in the published case (S2)
+still_guessed:
+- every dimension and the augment's shape (patient specific)
+- screw positions and trajectories
+- the glenosphere interface
+- the porous structure (not published)
+model:
+  bbox_mm:
+  - 28.982
+  - 28.991
+  - 22.487
+  volume_mm3: 7670.2
+  valid_solid: true
+  mass_g_in_original_material: 34.0
+  mass_g_in_AlSi10Mg: 20.5
+  stl_triangles: 4868
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4892
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.98
+      - 28.99
+      height_mm: 22.49
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.667
+      up_axis: z
+      footprint_dia_mm: 29.0
+      height_mm: 22.49
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.667
+      up_axis: z
+      footprint_dia_mm: 29.0
+      height_mm: 22.49
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.667
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.667x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: materialise-glenius-personalized-glenoid-implant.step
+  stl: materialise-glenius-personalized-glenoid-implant.stl
+  render: render.png
+section_suggestion: the plate and boss with the top 7 mm of the augment (29 mm across, about 14.5 mm tall) fit D40
+  at full size
+field:
+  field: medical-implants
+  regulator: custom-made / personalized device (EU MDR, Australia)
+  site: shoulder
+  status: in service; custom implants since about 2013 (12+ years per maker) [S1]

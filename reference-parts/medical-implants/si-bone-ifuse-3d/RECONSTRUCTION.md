@@ -64,7 +64,7 @@ Triangular rod around the stated 7.0 mm inscribed core, 45 mm long, with a three
 
 ## Printing it on FT-1
 
-Fits FT-1's T3 plate at full size lying on a face (12.1 mm triangle, 10.5 mm tall). Print the whole implant and the lattice coupon (0.75 mm porous layer on a 2 mm dense disc).
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall). Lay it on one flat face and print the whole implant, and the lattice coupon (0.75 mm porous layer on a 2 mm dense disc).
 
 ## Regulatory route
 

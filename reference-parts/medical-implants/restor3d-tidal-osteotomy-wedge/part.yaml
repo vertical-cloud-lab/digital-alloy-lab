@@ -2,14 +2,14 @@ slug: restor3d-tidal-osteotomy-wedge
 part: restor3d TiDAL osteotomy wedge, Evans medium 1101-20181018, 20 x 18 x 10 mm (round window, strike plate, AM
   Ti-6Al-4V)
 catalog_id: restor3d-tidal-osteotomy-wedge
-generated_utc: '2026-12-17T23:52:42Z'
+generated_utc: '2026-12-18T00:03:49Z'
 fidelity:
   grade: B
-  reason: the GUDID record 1101-20181018 (S2) states the 10 mm thickness and the medium footprint, and its catalog
-    number codes the footprint as 20 x 18 mm; the thin end, window and strike plate are est.
+  reason: the GUDID record 1101-20181018 (S2) states the 10 mm thickness of the medium Evans wedge and restor3d's
+    sizing table (S3) states its 18 mm width and 20 mm depth; the thin end, window and strike plate are est.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: additive manufacturing (process not named)
+process: 'LPBF (S3: laser powder bed fusion of titanium alloy)'
 material: Ti-6Al-4V
 sources:
   S1:
@@ -28,19 +28,27 @@ sources:
     license: US-gov public record
     used_for: 10 mm thickness (stated) and the 20 x 18 mm medium footprint (the catalog number's size code) of the
       modeled Evans wedge
+  S3:
+    title: TIDAL Osteotomy Wedge System, Evans and Cotton Wedges brochure (MKG-10019 Rev 00, sizing options); public
+      copy hosted by The Spine Market Group
+    org: restor3d
+    date: '2021'
+    url: https://thespinemarketgroup.com/wp-content/uploads/2023/01/restor3d-osteotomy_wedges-brochure.restor3d.pdf
+    license: copyrighted, cited only
+    used_for: Evans wedge footprints (width x depth 16 x 18, 18 x 20, 20 x 22 mm; 8-12 mm thick in 2 mm steps);
+      laser powder bed fusion of titanium alloy; central graft aperture
 dimensions:
   L:
     value: 20.0
     unit: mm
-    source: 'S2 GUDID 1101-20181018: medium footprint, read from the size code 2018 in the catalog number (20 x
-      18 mm); taken along the taper'
-    uncertainty: +-1
+    source: 'S3 sizing table (stated: medium Evans depth 20 mm), the length along the taper; agrees with the size
+      code 2018 of S2'
+    uncertainty: exact
   W:
     value: 18.0
     unit: mm
-    source: 'S2 GUDID 1101-20181018: medium footprint, read from the size code 2018 in the catalog number; the width
-      across'
-    uncertainty: +-1
+    source: 'S3 sizing table (stated: medium Evans width 18 mm), across the wedge'
+    uncertainty: exact
   t_big:
     value: 10.0
     unit: mm
@@ -69,9 +77,9 @@ plausible_features:
 pins_down:
 - single continuous additively manufactured Ti-6Al-4V piece with a circular graft window (S1)
 - Evans wedges in small, medium and large footprints, 8-12 mm thick; this one medium, 10 mm (S2)
+- medium Evans footprint 18 mm wide by 20 mm deep; made by laser powder bed fusion (S3)
 still_guessed:
 - the thin-end height
-- the footprint decoding (from the catalog number, not stated in words)
 - window and strike plate
 model:
   bbox_mm:

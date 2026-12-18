@@ -1147,6 +1147,13 @@
   "k_number": "K172816",
   "product_code": "MAX"
  },
+ "K172888": {
+  "applicant": "Eit Emerging Implant Technologies GmbH",
+  "decision_date": "2017-12-15",
+  "device_name": "EIT Cellular Titanium\u00ae Cervical Cages, EIT Cellular Titanium\u00ae PLIF Cages, EIT Cellular Titanium\u00ae TLIF Cages, EIT Cellular Titanium\u00ae ALIF Cages",
+  "k_number": "K172888",
+  "product_code": "MAX"
+ },
  "K172941": {
   "applicant": "K2m",
   "decision_date": "2018-02-12",
@@ -1315,6 +1322,13 @@
   "k_number": "K180818",
   "product_code": "OUR"
  },
+ "K180962": {
+  "applicant": "KLS-Martin L.P.",
+  "decision_date": "2018-08-13",
+  "device_name": "KLS Martin Individual Patient Solutions",
+  "k_number": "K180962",
+  "product_code": "JEY"
+ },
  "K180990": {
   "applicant": "Captiva Spine, Inc.",
   "decision_date": "2018-08-13",
@@ -1384,6 +1398,13 @@
   "device_name": "Stable-C Interbody System",
   "k_number": "K181621",
   "product_code": "OVE"
+ },
+ "K181644": {
+  "applicant": "Eit Emerging Implant Technologies GmbH",
+  "decision_date": "2018-10-12",
+  "device_name": "EIT Cellular Titanium\u00ae Lumbar Cage LLIF",
+  "k_number": "K181644",
+  "product_code": "MAX"
  },
  "K181655": {
   "applicant": "Renovis Surgical Technologies",
@@ -1544,6 +1565,13 @@
   "decision_date": "2019-08-30",
   "device_name": "Triton Cage",
   "k_number": "K183407",
+  "product_code": "MAX"
+ },
+ "K183447": {
+  "applicant": "Eit Emerging Implant Technologies GmbH",
+  "decision_date": "2019-02-04",
+  "device_name": "EIT Cellular Titanium Lumbar Cage - T/PLIF",
+  "k_number": "K183447",
   "product_code": "MAX"
  },
  "K183588": {
@@ -2113,6 +2141,13 @@
   "k_number": "K201453",
   "product_code": "MAX"
  },
+ "K201605": {
+  "applicant": "Eit Emerging Implant Technologies GmbH",
+  "decision_date": "2020-07-15",
+  "device_name": "EIT Cellular Titanium Cervical Cage, EIT Cellular Titanium ALIF Cage, EIT Cellular Titanium TLIF Cage, EIT Cellular Titanium LLIF Cage, EIT Cellular Titanium T/PLIF Cage",
+  "k_number": "K201605",
+  "product_code": "MAX"
+ },
  "K201614": {
   "applicant": "Innovasis, Inc.",
   "decision_date": "2020-07-15",
@@ -2203,6 +2238,13 @@
   "device_name": "Reliance Cervical IBF System",
   "k_number": "K202266",
   "product_code": "ODP"
+ },
+ "K202373": {
+  "applicant": "Paragon 28, Inc.",
+  "decision_date": "2020-11-13",
+  "device_name": "APEX 3D Total Ankle Replacement System",
+  "k_number": "K202373",
+  "product_code": "HSN"
  },
  "K202398": {
   "applicant": "Zavation Medical Products, LLC",
@@ -2406,6 +2448,13 @@
   "device_name": "Hexanium TLIF",
   "k_number": "K210359",
   "product_code": "MAX"
+ },
+ "K210390": {
+  "applicant": "Paragon 28, Inc.",
+  "decision_date": "2021-03-06",
+  "device_name": "Apex 3D Total Ankle Replacement System",
+  "k_number": "K210390",
+  "product_code": "HSN"
  },
  "K210521": {
   "applicant": "Aurora Spine, Inc.",
@@ -2729,6 +2778,13 @@
   "k_number": "K213781",
   "product_code": "MBH"
  },
+ "K213785": {
+  "applicant": "Limacorporate",
+  "decision_date": "2022-05-13",
+  "device_name": "SMR TT Hybrid Glenoid, SMR 3-Pegs Cemented Glenoid",
+  "k_number": "K213785",
+  "product_code": "KWS"
+ },
  "K213791": {
   "applicant": "Edisoninno Co., Ltd.",
   "decision_date": "2022-08-05",
@@ -2861,6 +2917,13 @@
   "device_name": "HAcancellous PEEK-C Porous HA PEEK Cervical IBF System",
   "k_number": "K220875",
   "product_code": "ODP"
+ },
+ "K220953": {
+  "applicant": "Choice Spine, LLC",
+  "decision_date": "2022-09-13",
+  "device_name": "ChoiceSpine TigerShark\u0099 M, Modular Interbody System",
+  "k_number": "K220953",
+  "product_code": "MAX"
  },
  "K221047": {
   "applicant": "Aurora Spine, Inc.",
@@ -3064,6 +3127,13 @@
   "device_name": "MedCAD AccuPlan System",
   "k_number": "K223024",
   "product_code": "DZJ"
+ },
+ "K223105": {
+  "applicant": "Kyocera Medical Technologies, Inc.",
+  "decision_date": "2022-12-22",
+  "device_name": "Tesera-K SC System",
+  "k_number": "K223105",
+  "product_code": "OVE"
  },
  "K223146": {
   "applicant": "Evolution Spine",
@@ -3303,6 +3373,13 @@
   "k_number": "K230942",
   "product_code": "MAX"
  },
+ "K231099": {
+  "applicant": "Lima Corporate S.P.A.",
+  "decision_date": "2023-12-21",
+  "device_name": "SMR Hybrid Glenoid System",
+  "k_number": "K231099",
+  "product_code": "MBF"
+ },
  "K231140": {
   "applicant": "Carlsmed, Inc.",
   "decision_date": "2023-05-19",
@@ -3541,6 +3618,13 @@
   "k_number": "K233694",
   "product_code": "MAX"
  },
+ "K233712": {
+  "applicant": "Lima Corporate S.P.A.",
+  "decision_date": "2024-01-11",
+  "device_name": "PRIMA Humeral System; PRIMA TT Glenoid",
+  "k_number": "K233712",
+  "product_code": "MBF"
+ },
  "K233839": {
   "applicant": "Gbs Commonwealth Co., Ltd.",
   "decision_date": "2023-12-20",
@@ -3604,6 +3688,13 @@
   "k_number": "K240126",
   "product_code": "OVD"
  },
+ "K240259": {
+  "applicant": "Paragon 28, Inc.",
+  "decision_date": "2024-06-24",
+  "device_name": "APEX 3D Total Ankle Replacement System",
+  "k_number": "K240259",
+  "product_code": "HSN"
+ },
  "K240299": {
   "applicant": "Zimmer, Inc.",
   "decision_date": "2024-04-26",
@@ -3660,6 +3751,13 @@
   "k_number": "K240505",
   "product_code": "OUR"
  },
+ "K240566": {
+  "applicant": "SeaSpine Orthopedics Corporation",
+  "decision_date": "2024-04-26",
+  "device_name": "Reef L Interbody System; WaveForm L Interbody System",
+  "k_number": "K240566",
+  "product_code": "MAX"
+ },
  "K240591": {
   "applicant": "Restor3D, Inc.",
   "decision_date": "2024-04-29",
@@ -3702,6 +3800,13 @@
   "k_number": "K240749",
   "product_code": "MAX"
  },
+ "K240830": {
+  "applicant": "Orthofix Medical, Inc.",
+  "decision_date": "2024-06-20",
+  "device_name": "Reef TO/TA System; Regatta Lateral System; Explorer TO System; WaveForm C Interbody System; WaveForm TO Interbody System; WaveForm TA Interbody System; FORZA XP Expandable Spacer System; Shoreline ACS Interbody System; Shoreline RT Interbody System; Meridian Interbody System; WaveForm A Interbody System",
+  "k_number": "K240830",
+  "product_code": "MAX"
+ },
  "K241019": {
   "applicant": "Carlsmed",
   "decision_date": "2024-07-09",
@@ -3715,6 +3820,13 @@
   "device_name": "DeGen Medical Patient Specific Implant (PSI) System",
   "k_number": "K241077",
   "product_code": "OVD"
+ },
+ "K241164": {
+  "applicant": "Medicrea International S.A.S. (Medtronic)",
+  "decision_date": "2024-09-06",
+  "device_name": "IB3D\u0099 PL Spinal System",
+  "k_number": "K241164",
+  "product_code": "MAX"
  },
  "K241328": {
   "applicant": "Carlsmed, Inc.",
@@ -3749,6 +3861,13 @@
   "decision_date": "2024-09-11",
   "device_name": "Signus Tetris\u0099 St; Signus Tetris\u0099 R St",
   "k_number": "K241438",
+  "product_code": "MAX"
+ },
+ "K241466": {
+  "applicant": "SeaSpine Orthopedics Corporation",
+  "decision_date": "2024-06-20",
+  "device_name": "Shoreline ACS Interbody System; Shoreline RT Interbody System; Regatta Lateral System; Reef L Interbody System; Reef TO/TA System; Meridian Interbody System; WaveForm C Interbody System; WaveForm L Interbody System; WaveForm TO Interbody System; WaveForm TA Interbody System; WaveForm A Interbody System",
+  "k_number": "K241466",
   "product_code": "MAX"
  },
  "K241467": {
@@ -3912,6 +4031,13 @@
   "k_number": "K242868",
   "product_code": "HSN"
  },
+ "K242928": {
+  "applicant": "Kyocera Medical Technologies, Inc.",
+  "decision_date": "2025-04-10",
+  "device_name": "Tesera-k SC System",
+  "k_number": "K242928",
+  "product_code": "OVE"
+ },
  "K243188": {
   "applicant": "Signus Medizintechnik GmbH",
   "decision_date": "2025-02-11",
@@ -3995,6 +4121,13 @@
   "device_name": "EMPHASYS Acetabular System",
   "k_number": "K243977",
   "product_code": "LPH"
+ },
+ "K250072": {
+  "applicant": "Avalign Technologies, Inc.",
+  "decision_date": "2025-07-10",
+  "device_name": "CONDUIT\u0099 SYNFIX\u0099 Evolution Secured Spacer System",
+  "k_number": "K250072",
+  "product_code": "OVD"
  },
  "K250335": {
   "applicant": "K&J Consulting",
@@ -4107,6 +4240,13 @@
   "device_name": "IdentiTi II Cervical Interbody System",
   "k_number": "K251080",
   "product_code": "ODP"
+ },
+ "K251117": {
+  "applicant": "4Web Medical",
+  "decision_date": "2025-04-25",
+  "device_name": "Cervical Spine Truss System (CSTS)",
+  "k_number": "K251117",
+  "product_code": "OVE"
  },
  "K251241": {
   "applicant": "Encore Medical L.P.",
@@ -4262,12 +4402,26 @@
   "k_number": "K252894",
   "product_code": "ODP"
  },
+ "K252898": {
+  "applicant": "Howmedica Osteonics Corp., Dba Stryker Orthopaedics",
+  "decision_date": "2025-12-15",
+  "device_name": "Triathlon\u00ae Tritanium\u00ae Asymmetric Patella; Triathlon\u00ae Tritanium\u00ae Symmetric Patella; Triathlon\u00ae Symmetric Patella; Triathlon\u00ae Asymmetric Patella; Scorpio\u00ae Universal Dome Patella; Triathlon\u00ae Hinge Bumper",
+  "k_number": "K252898",
+  "product_code": "KRO"
+ },
  "K252958": {
   "applicant": "Meticuly Co., Ltd.",
   "decision_date": "2026-01-14",
   "device_name": "METICULY Patient-specific titanium mesh implant",
   "k_number": "K252958",
   "product_code": "GXN"
+ },
+ "K252982": {
+  "applicant": "Avalign Technologies, Inc.",
+  "decision_date": "2026-06-18",
+  "device_name": "CONDUIT\u0099 ZERO-P\u0099 VA Secured Spacer System",
+  "k_number": "K252982",
+  "product_code": "OVE"
  },
  "K253094": {
   "applicant": "SI-BONE, Inc.",
@@ -4276,12 +4430,33 @@
   "k_number": "K253094",
   "product_code": "OUR"
  },
+ "K253200": {
+  "applicant": "4Web Medical, Inc.",
+  "decision_date": "2025-12-11",
+  "device_name": "Cervical Spine Truss System - Stand Alone (CSTS-SA)",
+  "k_number": "K253200",
+  "product_code": "OVE"
+ },
+ "K253206": {
+  "applicant": "Meticuly Co., Ltd.",
+  "decision_date": "2026-07-25",
+  "device_name": "METICULY Patient-specific CMF solution",
+  "k_number": "K253206",
+  "product_code": "JEY"
+ },
  "K253260": {
   "applicant": "SpineCraft",
   "decision_date": "2026-04-16",
   "device_name": "ORIO-3D Cage System",
   "k_number": "K253260",
   "product_code": "ODP"
+ },
+ "K253308": {
+  "applicant": "Materialise NV",
+  "decision_date": "2026-01-07",
+  "device_name": "Materialise Personalized Guides and Models for Craniomaxillofacial Surgery CMF Titanium Guides; CMF Plastic Models",
+  "k_number": "K253308",
+  "product_code": "PPT"
  },
  "K253328": {
   "applicant": "Medacta International S.A.",
@@ -4296,6 +4471,13 @@
   "device_name": "SCRIPT\u0099 Implant System",
   "k_number": "K253401",
   "product_code": "OVD"
+ },
+ "K253420": {
+  "applicant": "SeaSpine Orthopedics Corporation",
+  "decision_date": "2026-07-01",
+  "device_name": "Admiral ACP System; Explorer TO System; Laminoplasty System; Manta Ray TDF Spacer; Meridian Interbody System; Meridian Anterior Plate System; Reef L Interbody System; Reef TO/TA System; Regatta Lateral System; Regatta Lateral Plate System; Shoreline ACS Interbody System; Shoreline Threaded TruProfile Plate; Shoreline RT Interbody System; Vu Mesh; WaveForm A Interbody System; WaveForm C Interbody System; WaveForm L Interbody System; WaveForm TA Interbody System; WaveForm TO Interbody Sy",
+  "k_number": "K253420",
+  "product_code": "MAX"
  },
  "K253488": {
   "applicant": "SI-BONE, Inc.",
@@ -4317,6 +4499,13 @@
   "device_name": "Ventana\u0099 A Anterior Lumbar Interbody System",
   "k_number": "K253559",
   "product_code": "OVD"
+ },
+ "K253577": {
+  "applicant": "Medicrea International S.A.S. (Medtronic)",
+  "decision_date": "2025-12-19",
+  "device_name": "IB3D\u0099 PL Spinal System (A24000000 / IB3D Universal Implant Inserter)",
+  "k_number": "K253577",
+  "product_code": "MAX"
  },
  "K253583": {
   "applicant": "Xenix Medical",
@@ -4388,6 +4577,13 @@
   "k_number": "K260102",
   "product_code": "PHX"
  },
+ "K260137": {
+  "applicant": "KLS-Martin L.P.",
+  "decision_date": "2026-08-17",
+  "device_name": "KLS Martin IPS Oral-Max Implants - MR Conditional; Individual Patient Solutions - Ti (IPS-Ti); Individual Patient Solutions - PEEK (IPS-PEEK); KLS Martin Individual Patient Solutions",
+  "k_number": "K260137",
+  "product_code": "JEY"
+ },
  "K260506": {
   "applicant": "Spinal Elements, Inc.",
   "decision_date": "2026-05-15",
@@ -4416,6 +4612,13 @@
   "k_number": "K260641",
   "product_code": "OVD"
  },
+ "K260913": {
+  "applicant": "Materialise NV",
+  "decision_date": "2026-10-09",
+  "device_name": "CMF Titanium Splints",
+  "k_number": "K260913",
+  "product_code": "DZJ"
+ },
  "K261020": {
   "applicant": "Medtronic Sofamor Danek USA, Inc.",
   "decision_date": "2026-07-14",
@@ -4429,6 +4632,13 @@
   "device_name": "BEE PLIF Cage",
   "k_number": "K261067",
   "product_code": "MAX"
+ },
+ "K261120": {
+  "applicant": "Paragon 28, Inc.",
+  "decision_date": "2026-10-07",
+  "device_name": "APEX 3D S Diamond Tibia",
+  "k_number": "K261120",
+  "product_code": "HSN"
  },
  "K261279": {
   "applicant": "Nexus Spine",
@@ -4527,6 +4737,13 @@
   "device_name": "EUROPA\u00ae SI Joint Fusion System",
   "k_number": "K262371",
   "product_code": "OUR"
+ },
+ "K262950": {
+  "applicant": "Alphatec Spine",
+  "decision_date": "2026-11-17",
+  "device_name": "IdentiTi\u0099 II Interbody System",
+  "k_number": "K262950",
+  "product_code": "MAX"
  },
  "K263049": {
   "applicant": "Elevation Spine",

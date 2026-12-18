@@ -2,7 +2,7 @@
 
 The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.
 
-Catalog row `implantcast-epore-xo-acetabular-cup` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V. **Fidelity D**: only the size range and hole configurations are stated (S1)
+Catalog row `implantcast-epore-xo-acetabular-cup` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V. **Fidelity B**: the outer diameter of the modeled size is stated in its GUDID record (S2); wall and hole positions are estimates
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `implantcast-epore-xo-acetabular-cup.step`, `implantcast-epore-xo-acetabular-cup.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -13,18 +13,19 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [510(k) summary K252451, EPORE XO cup system](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252451.pdf) (US FDA (510(k) summary), 2026-04-24) | US-gov public record | diameters 42-72 mm, three-hole and multi-hole configurations, additive porous cup |
+| S2 | [GUDID record 0220805600: EPORE XO cup cementless, Ø 56 mm / sz. D](https://api.fda.gov/device/udi.json?search=version_or_model_number:%220220805600%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | the 56 mm outer diameter of the modeled size (the plain cup, not the multi-hole one) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-Typical hemispherical three-hole cup at mid-range size (estimates).
+Hemispherical three-hole cup at the 56 mm OD stated in GUDID (S2); wall and holes are estimates.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `od` | 56 mm | est.: middle of S1's 42-72 mm range | +-14 |
+| `od` | 56 mm | S2 GUDID 0220805600 (stated: Ø 56 mm / sz. D) | exact |
 | `wall` | 5 mm | est.: comparable additive shells measure 5-6.4 mm overall | +-1 |
 | `n_holes` | 3 count | S1 (three-hole configuration; multi-hole also exists) | exact |
 | `hole_d` | 6.9 mm | est.: clearance for 6.5 mm bone screws | +-0.3 |
@@ -35,12 +36,14 @@ Typical hemispherical three-hole cup at mid-range size (estimates).
 
 ## What the evidence pins down
 
+- 56 mm OD of the modeled cup (S2)
 - 42-72 mm size range; three-hole and multi-hole variants (S1)
 
 ## Still guessed
 
 - wall, hole positions, alloy, lattice
-- **Plausible, not from evidence:** 56 mm OD (mid-range), 5 mm wall
+- **Plausible, not from evidence:** 5 mm wall
+- **Plausible, not from evidence:** three holes (the plain cup is taken to be the three-hole version)
 
 ## Model and FT-1
 
@@ -59,11 +62,3 @@ The cup does not fit FT-1 at full size. Print the polar cap as a full-size secti
 ## Regulatory route
 
 - Regulator: FDA 510(k) K252451 (2026-04-24)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 13.3 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

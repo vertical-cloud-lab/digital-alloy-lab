@@ -2,7 +2,7 @@ slug: acuity-surgical-align-family
 part: 'Align: Align Ti Lateral Interbody 22x40x13 7°; modeled 40 x 22 mm, 13 mm tall, 7 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: acuity-surgical-align-family
-generated_utc: '2026-12-17T23:50:38Z'
+generated_utc: '2026-12-18T00:05:35Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft windows and side windows
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 40 (S7 GUDID device_sizes of 'Align | Align Ti Lateral Interbody 22x40x13 7°' (stated))

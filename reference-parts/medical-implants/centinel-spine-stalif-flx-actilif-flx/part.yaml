@@ -2,7 +2,7 @@ slug: centinel-spine-stalif-flx-actilif-flx
 part: Centinel Spine STALIF M FLX anterior lumbar integrated cage SMF331312-21, 33 x 21 mm, 13 mm, 12 deg (laser-sintered
   Ti-6Al-4V)
 catalog_id: centinel-spine-stalif-flx-actilif-flx
-generated_utc: '2026-12-17T23:53:18Z'
+generated_utc: '2026-12-17T23:53:47Z'
 fidelity:
   grade: B
   reason: width, AP depth, height and lordosis are one GUDID record's stated size (S4); the outline, screw holes,
@@ -121,11 +121,11 @@ model:
   - 33.0
   - 21.0
   - 13.0
-  volume_mm3: 4043.7
+  volume_mm3: 3764.4
   valid_solid: true
-  mass_g_in_original_material: 17.9
-  mass_g_in_AlSi10Mg: 10.8
-  stl_triangles: 1794
+  mass_g_in_original_material: 16.7
+  mass_g_in_AlSi10Mg: 10.1
+  stl_triangles: 1970
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

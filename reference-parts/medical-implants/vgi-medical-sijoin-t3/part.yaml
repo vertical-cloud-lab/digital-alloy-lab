@@ -2,7 +2,7 @@ slug: vgi-medical-sijoin-t3
 part: 'SiJoin T3 Titanium: SiJoin T3 Titanium 22x40x5; modeled 40 x 22 mm, 5 mm tall, 0 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: vgi-medical-sijoin-t3
-generated_utc: '2026-12-17T23:48:19Z'
+generated_utc: '2026-12-18T00:10:47Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -68,7 +68,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 40 (S3 GUDID device_sizes of 'SiJoin T3 Titanium | SiJoin T3 Titanium 22x40x5' (stated))
@@ -85,11 +85,11 @@ model:
   - 40.0
   - 22.0
   - 5.0
-  volume_mm3: 3396.1
+  volume_mm3: 3325.4
   valid_solid: true
-  mass_g_in_original_material: 15.0
-  mass_g_in_AlSi10Mg: 9.1
-  stl_triangles: 1312
+  mass_g_in_original_material: 14.7
+  mass_g_in_AlSi10Mg: 8.9
+  stl_triangles: 1564
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

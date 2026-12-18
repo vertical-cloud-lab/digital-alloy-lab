@@ -2,7 +2,7 @@ slug: evolution-spine-e3d
 part: E3D-A static ALIF 38 x 28 mm, 9 mm tall, 8 deg; modeled 38 x 28 mm, 9 mm tall, 8 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: evolution-spine-e3d
-generated_utc: '2026-12-17T23:43:01Z'
+generated_utc: '2026-12-18T00:06:50Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 38 (S7 GUDID 'STATIC ALIF 38 X 28mm 8deg 9mm (P 4mm)' (stated))

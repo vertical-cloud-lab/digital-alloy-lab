@@ -2,7 +2,7 @@ slug: clariance-idys-3dti-cages
 part: Idys ALIF 3DTi 26 mm wide x 24 mm deep x 14 mm tall, 10 deg; modeled 26 x 24 mm, 14 mm tall, 10 deg (3D-printed
   Ti-6Al-4V ELI)
 catalog_id: clariance-idys-3dti-cages
-generated_utc: '2026-12-17T23:41:56Z'
+generated_utc: '2026-12-18T00:05:15Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 26 (S7 GUDID device_sizes, Idys-ALIF 3DTi 03700780631308 (stated))
@@ -113,11 +113,11 @@ model:
   - 26.0
   - 24.0
   - 14.0
-  volume_mm3: 4591.5
+  volume_mm3: 4501.9
   valid_solid: true
-  mass_g_in_original_material: 20.3
-  mass_g_in_AlSi10Mg: 12.3
-  stl_triangles: 892
+  mass_g_in_original_material: 19.9
+  mass_g_in_AlSi10Mg: 12.0
+  stl_triangles: 1160
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

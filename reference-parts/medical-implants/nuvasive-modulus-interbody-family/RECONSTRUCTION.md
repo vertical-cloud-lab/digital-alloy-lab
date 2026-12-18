@@ -70,7 +70,7 @@ D-shaped outline cut by a lordotic wedge from the stated 8 mm at the back to 12.
 
 ## Printing it on FT-1
 
-The whole part does not fit FT-1 at full size; the largest scale that fits is 0.93x, on D40 (39.8 mm, 15 mm tall). Lying flat it is taller at the front than T3's 11 mm build height. A full-size slice of the lower part (posterior wall, cavity and teeth) fits T3.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.93x, on D40 (39.8 mm, 15 mm tall). Lying flat it is taller at the front than T3's 11 mm build height, and its footprint is wider across than D40 takes. A full-size slice of the lower part (posterior wall, cavity and teeth) fits T3.
 
 ## Regulatory route
 

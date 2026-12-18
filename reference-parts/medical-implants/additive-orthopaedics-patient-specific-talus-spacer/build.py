@@ -123,10 +123,9 @@ part = Part(
            "malleolar facets; ellipsoids added for the neck, the oval head (turned 20 deg medially), the posterior "
            "and lateral processes; a cylinder cut for the concave posterior calcaneal facet and a groove for the "
            "sulcus; then scaled to the stated envelope. No holes: the spacer has no fixation.",
-    print_note="About 50 x 38 x 30 mm, too tall for FT-1 at full size in any orientation that fits a bed (the "
-               "lowest is 30 mm against 11 or 15 mm). Print the whole spacer at 0.5x on D40, or the 11 mm slab of "
-               "the lower body at full size flat on T3 (print/lower-slab-11mm.stl).",
-    section_suggestion="A 10 mm thick horizontal slab of the lower body, printed flat.",
+    print_note="{fit} For a full-size piece, print the 11 mm slab of the lower body, `print/lower-slab-11mm.stl`, "
+               "flat on T3.",
+    section_suggestion="An 11 mm thick horizontal slab of the lower body, printed flat.",
     role="Replaces a collapsed talus in the ankle, between the tibia above and the calcaneus and navicular below and "
          "in front, as a polished spacer with no fixation, so the joint keeps motion.",
     view=(1, -1.3, 0.8),

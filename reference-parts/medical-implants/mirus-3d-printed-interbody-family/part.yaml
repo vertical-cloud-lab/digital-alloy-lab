@@ -2,7 +2,7 @@ slug: mirus-3d-printed-interbody-family
 part: ANTARES 3DR stand-alone ALIF W40 x D30 x H14 mm, 12 deg; modeled 40 x 30 mm, 14 mm tall, 12 deg (3D-printed
   Ti-6Al-4V ELI)
 catalog_id: mirus-3d-printed-interbody-family
-generated_utc: '2026-12-17T23:44:36Z'
+generated_utc: '2026-12-18T00:08:31Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -107,7 +107,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - integrated screw holes
 - the porous lattice is drawn solid in the envelope
 pins_down:
@@ -126,11 +126,11 @@ model:
   - 40.0
   - 30.0
   - 14.0
-  volume_mm3: 7187.5
+  volume_mm3: 7149.6
   valid_solid: true
-  mass_g_in_original_material: 31.8
-  mass_g_in_AlSi10Mg: 19.2
-  stl_triangles: 2150
+  mass_g_in_original_material: 31.7
+  mass_g_in_AlSi10Mg: 19.1
+  stl_triangles: 2502
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

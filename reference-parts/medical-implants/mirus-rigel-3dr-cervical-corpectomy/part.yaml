@@ -2,7 +2,7 @@ slug: mirus-rigel-3dr-cervical-corpectomy
 part: 'RIGEL 3DR Anterior Cervical Corpectomy System: typical corpectomy cage, 16 x 13 mm, 30 mm tall, 0 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: mirus-rigel-3dr-cervical-corpectomy
-generated_utc: '2026-12-17T23:44:42Z'
+generated_utc: '2026-12-18T00:08:37Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -60,7 +60,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - 'none: no size is stated in the sources read'

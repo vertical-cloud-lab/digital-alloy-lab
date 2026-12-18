@@ -1,0 +1,134 @@
+slug: kls-martin-ips-forearm-system
+part: KLS Martin IPS Forearm patient-specific distal radius plate (typical shape; AM Ti-6Al-4V)
+catalog_id: kls-martin-ips-forearm-system
+generated_utc: '2026-12-18T00:04:23Z'
+fidelity:
+  grade: D
+  reason: the plates are patient specific and S1 gives no dimensions; the envelope is a typical distal radius corrective
+    osteotomy plate and the shape a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K250865, KLS Martin Individual Patient Solutions (IPS) Forearm System
+    org: US FDA (510(k) summary)
+    date: '2025-11-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250865.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: patient-specific AM Ti-6Al-4V (ASTM F136) radius and ulna plates, guides and models;
+      sizes inside the predicates'' ranges; used with KLS Martin screws'
+dimensions:
+  L:
+    value: 60.0
+    unit: mm
+    source: 'est.: typical distal radius corrective osteotomy plate (research hints)'
+    uncertainty: +-15
+  w_shaft:
+    value: 11.0
+    unit: mm
+    source: 'est.: shaft width (research hints)'
+    uncertainty: +-3
+  w_head:
+    value: 24.0
+    unit: mm
+    source: 'est.: distal head width, about the volar distal radius'
+    uncertainty: +-5
+  head_len:
+    value: 15.0
+    unit: mm
+    source: 'est.: distal head length'
+    uncertainty: +-4
+  t:
+    value: 2.2
+    unit: mm
+    source: 'est.: plate thickness (research hints)'
+    uncertainty: +-0.6
+  hole_d:
+    value: 2.8
+    unit: mm
+    source: 'est.: hole for a 2.5-2.7 mm locking screw'
+    uncertainty: +-0.4
+  csk_d:
+    value: 4.8
+    unit: mm
+    source: 'est.: countersink, 90 deg, 1 mm deep'
+    uncertainty: +-0.5
+  pin_d:
+    value: 1.3
+    unit: mm
+    source: 'est.: pin hole for a 1.2 mm wire that registers the cutting guide'
+    uncertainty: +-0.3
+  R:
+    value: 20.0
+    unit: mm
+    source: 'est.: radius the plate is curved to across its width (volar radius)'
+    uncertainty: +-6
+  n_holes:
+    value: 7
+    unit: count
+    source: 'est.: four shaft and three head holes (research hints: 8 +-3)'
+    uncertainty: +-3
+plausible_features:
+- shaft-and-head outline
+- hole count and layout
+- guide pin holes
+- curvature across the width
+- all dimensions
+pins_down:
+- patient-specific AM Ti-6Al-4V (ASTM F136) radius and ulna plates used with KLS Martin screws, with matching guides
+  and models (S1)
+still_guessed:
+- every dimension and the outline (each plate follows one patient's bone and plan)
+model:
+  bbox_mm:
+  - 60.0
+  - 24.0
+  - 6.853
+  volume_mm3: 1918.1
+  valid_solid: true
+  mass_g_in_original_material: 8.5
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 5268
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.6051
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 60.0
+      - 24.0
+      height_mm: 6.85
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5949
+      up_axis: y
+      footprint_dia_mm: 60.18
+      height_mm: 24.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3456
+      up_axis: y
+      footprint_dia_mm: 60.18
+      height_mm: 24.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: kls-martin-ips-forearm-system.step
+  stl: kls-martin-ips-forearm-system.stl
+  render: render.png
+section_suggestion: The whole plate.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K250865 (2025-11-14)
+  site: trauma
+  status: production; FDA cleared 2025-11 [S1]

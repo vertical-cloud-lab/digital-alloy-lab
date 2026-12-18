@@ -2,7 +2,7 @@ slug: additive-implants-suremax-cervical
 part: 'SureMAX-X: SureMAX-X Cervical Spacer, 14° Hyperlordotic Medium (14mm x 16mm)...; modeled 16 x 14 mm, 8 mm
   tall, 14 deg (3D-printed Ti-6Al-4V ELI)'
 catalog_id: additive-implants-suremax-cervical
-generated_utc: '2026-12-17T23:43:41Z'
+generated_utc: '2026-12-18T00:05:50Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -86,7 +86,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 16 (S5 GUDID device_sizes of 'SureMAX-X | SureMAX-X Cervical Spacer, 14° Hyperlordotic...)

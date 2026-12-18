@@ -1,7 +1,7 @@
 slug: additive-orthopaedics-patient-specific-talus-spacer
 part: Additive Orthopaedics Patient Specific Talus Spacer, nominal CoCr (generic adult talus shape)
 catalog_id: additive-orthopaedics-patient-specific-talus-spacer
-generated_utc: '2026-12-17T23:40:26Z'
+generated_utc: '2026-12-17T23:57:47Z'
 fidelity:
   grade: D
   reason: the sources give no dimensions (each spacer replicates the patient's talus, and GUDID states only Small,
@@ -130,7 +130,7 @@ files:
   step: additive-orthopaedics-patient-specific-talus-spacer.step
   stl: additive-orthopaedics-patient-specific-talus-spacer.stl
   render: render.png
-section_suggestion: A 10 mm thick horizontal slab of the lower body, printed flat.
+section_suggestion: An 11 mm thick horizontal slab of the lower body, printed flat.
 field:
   field: medical-implants
   regulator: FDA HDE H200001 (2021-02-17)

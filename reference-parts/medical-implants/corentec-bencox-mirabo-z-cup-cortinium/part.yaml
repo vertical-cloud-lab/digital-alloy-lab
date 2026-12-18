@@ -1,0 +1,160 @@
+slug: corentec-bencox-mirabo-z-cup-cortinium
+part: Corentec BENCOX Mirabo Z Cup Cortinium, 54 mm 3-hole (machined Ti-6Al-4V shell, DED porous CP Ti coating)
+catalog_id: corentec-bencox-mirabo-z-cup-cortinium
+generated_utc: '2026-12-18T00:10:25Z'
+fidelity:
+  grade: B
+  reason: the 54 mm outer diameter and the three holes are stated (S4), which fixes the envelope; the wall, coating,
+    flattened pole, hole positions and liner seat are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: machined Ti-6Al-4V shell; porous CP Ti coating by DED (laser metal deposition)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K210614, BENCOX Mirabo Z Cup Cortinium
+    org: US FDA (510(k) summary)
+    date: '2022-05-24'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210614.pdf
+    license: US-gov public record
+    used_for: machined Ti-6Al-4V (F136) non-hemispherical shell with an AM pure titanium (F1580) porous coating;
+      screw holes; XLPE liners
+  S2:
+    title: 510(k) summary K223223, BENCOX Mirabo Z Cup Cortinium (50 mm)
+    org: US FDA (510(k) summary)
+    date: '2023-02-27'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223223.pdf
+    license: US-gov public record
+    used_for: thinner 50 mm shell added, same AM process (context)
+  S3:
+    title: Corentec acetabular cup with 3D printed coating approved by FDA
+    org: Asia Economy (asiae.co.kr)
+    date: '2022-05-26'
+    url: https://www.asiae.co.kr/en/article/2022052611050159558
+    license: copyrighted, cited only
+    used_for: DED/DMT coating from the subsidiary; pore size 200-500 um (press)
+  S4:
+    title: GUDID records for BENCOX Mirabo Z Cup Cortinium (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=device_description:"Cortinium"
+    license: US-gov public record
+    used_for: 'GUDID H1.A23.1054: BENCOX Mirabo Z cup Cortinium - 3hole, D54 (3-hole cups D44-D74)'
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'S4 (stated: GUDID H1.A23.1054, 3-hole, D54)'
+    uncertainty: +-0.1
+  wall:
+    value: 4.5
+    unit: mm
+    source: 'est.: overall wall including the coating'
+    uncertainty: +-1
+  coating:
+    value: 0.6
+    unit: mm
+    source: 'est.: DED porous coating thickness (recorded only; drawn solid)'
+    uncertainty: +-0.3
+  pole_flat:
+    value: 1.0
+    unit: mm
+    source: 'est.: depth of the polar flat; S1 says non-hemispherical but not how'
+    uncertainty: +-0.7
+  n_holes:
+    value: 3
+    unit: count
+    source: 'S4 (stated: 3-hole)'
+    uncertainty: exact
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: threaded apical hole for the impactor'
+    uncertainty: +-1.5
+  rim_band:
+    value: 4.5
+    unit: mm
+    source: 'est.: liner seat band at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: seat taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 10
+    unit: count
+    source: 'est.: anti-rotation scallops for the liner'
+    uncertainty: +-4
+plausible_features:
+- 4.5 mm wall with a 0.6 mm coating (drawn solid)
+- a 1 mm polar flat standing in for the non-hemispherical shape
+- three cluster holes with 8.1 mm of metal between neighbors at the inner surface
+- apical hole, liner seat band and 10 scallops
+pins_down:
+- 54 mm outer diameter, three holes (S4)
+- non-hemispherical shell (S1)
+- machined Ti-6Al-4V shell with a DED CP Ti coating (S1, S3)
+- coating pores 200-500 um (S3, press)
+still_guessed:
+- how the shell departs from a hemisphere
+- wall and coating thickness
+- hole positions
+- liner locking geometry
+- coating porosity and strut size
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.0
+  volume_mm3: 16376.1
+  valid_solid: true
+  mass_g_in_original_material: 72.5
+  mass_g_in_AlSi10Mg: 43.7
+  stl_triangles: 3650
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4231
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5769
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5769
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.577x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: corentec-bencox-mirabo-z-cup-cortinium.step
+  stl: corentec-bencox-mirabo-z-cup-cortinium.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle (about 13 mm tall, with the flat and the apical hole)
+  fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K210614 (2022-05-24); K223223 (2023-02-27)
+  site: hip
+  status: production; FDA cleared 2022-05 [S1]

@@ -150,3 +150,68 @@ files:
   stl: stryker-triathlon-tritanium-tibial-baseplate.stl
   render: render.png
 section_suggestion: a 36 x 30 mm window of the plate with one peg fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K123486 (2013-05-03)
+  site: knee
+  status: production; FDA cleared 2013-05 [S1]; commercial launch 2014 [S3]
+lattice:
+  cell_type: voronoi
+  why_this_cell: Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it (S3)
+  sourced:
+    pore_um:
+      value: 458
+      source: S3 stated (Tritanium averages)
+    porosity_pct:
+      value: 64
+      source: S3 stated
+    porous_layer_mm:
+      value: 1.212
+      source: S3 stated (cone brochure averages; est. for the baseplate)
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.9089
+    - 1.9089
+    - 1.9089
+    strut_dia_mm: 0.3296
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 64.0
+      pore_mean_local_thickness_um: 460.0
+      pore_max_sphere_um: 805.0
+      pore_mean_intercept_um: 774.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 35.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: stryker-triathlon-tritanium-tibial-baseplate
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.91 mm cell, 0.33 mm struts) on a 1.0 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 2.2
+    volume_mm3: 71.8
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: T3 (112 x 51 mm, 11 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.33 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.46 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 2.2
+      base: 1.0

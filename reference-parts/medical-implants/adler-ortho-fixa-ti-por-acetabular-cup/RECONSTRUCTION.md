@@ -2,7 +2,7 @@
 
 The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.
 
-Catalog row `adler-ortho-fixa-ti-por-acetabular-cup` in [`../catalog.md`](../catalog.md). Process EBM, material Ti-6Al-4V. **Fidelity D**: only porous-structure numbers are published; the cup envelope is typical for the class
+Catalog row `adler-ortho-fixa-ti-por-acetabular-cup` in [`../catalog.md`](../catalog.md). Process EBM, material Ti-6Al-4V. **Fidelity B**: the size of the modeled cup is stated in its GUDID record (S2, size 52 = 52 mm OD); wall and holes are estimates
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `adler-ortho-fixa-ti-por-acetabular-cup.step`, `adler-ortho-fixa-ti-por-acetabular-cup.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -13,18 +13,19 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [A midterm comparison of highly porous titanium cups and hydroxyapatite-coated sockets in metachronous bilateral total hip arthroplasty](https://doi.org/10.1159/000500876) (Castagnini F, Bordini B, Yorifuji M, Giardina F, Natali S, Pardo F, Traina F; Med Princ Pract 28(6):559-565, 2019) | copyrighted, cited only | EBM Ti6Al4V, 0.4 mm spikes, 0.7 mm holes, 65 % porosity (comparison paper) |
+| S2 | [GUDID record 0793352: FIXA Ti-Por CUP Size 52 Group B](https://api.fda.gov/device/udi.json?search=catalog_number:%220793352%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | size 52, the outer diameter of the modeled cup in mm (sizes run 48-64 in 2 mm steps) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-Typical hemispherical cup (estimates); the spiked porous exterior is represented by the lattice coupon.
+Hemispherical cup at the stated size 52 (S2); wall and holes are estimates; the spiked porous exterior is represented by the lattice coupon.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `od` | 52 mm | est.: typical mid size; Ti-Por sizes are not stated in S1 | +-8 |
+| `od` | 52 mm | S2 GUDID 0793352 (stated: Size 52; cup sizes are the outer diameter in mm) | exact |
 | `wall` | 4.5 mm | est.: porous EBM exterior over a solid shell | +-1.2 |
 | `porous_layer` | 1.5 mm | est.: S1 describes a thick porous exterior without a number | +-0.7 |
 | `spike_h` | 0.4 mm | S1 (stated spike height) | +-0.1 |
@@ -37,14 +38,15 @@ Typical hemispherical cup (estimates); the spiked porous exterior is represented
 
 ## What the evidence pins down
 
+- size 52 (S2)
 - EBM Ti6Al4V (S1)
 - 0.4 mm spikes, 0.7 mm holes, 65 % porosity (S1)
 
 ## Still guessed
 
-- cup size, wall, holes
+- wall, holes
 - porous layer thickness
-- **Plausible, not from evidence:** 52 mm OD, 4.5 mm wall, three holes
+- **Plausible, not from evidence:** 4.5 mm wall, three holes
 - **Plausible, not from evidence:** liner taper band
 
 ## Model and FT-1
@@ -78,11 +80,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.65 x 1.65 x 1.65 mm, strut 0.343 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 64.4 %, pore size 694 um (mean local thickness), largest sphere 953 um, mean void intercept 614 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 5.5] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.343 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.694 mm full size: near FT-1's resolution (< 0.8 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 13.8 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

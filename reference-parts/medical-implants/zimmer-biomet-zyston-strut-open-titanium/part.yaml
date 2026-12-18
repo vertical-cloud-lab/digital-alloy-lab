@@ -2,7 +2,7 @@ slug: zimmer-biomet-zyston-strut-open-titanium
 part: Zyston Strut straight spacer 10 mm wide x 26 mm long x 10 mm tall, 0 deg; modeled 26 x 10 mm, 10 mm tall,
   0 deg (3D-printed Ti-6Al-4V)
 catalog_id: zimmer-biomet-zyston-strut-open-titanium
-generated_utc: '2026-12-17T23:45:46Z'
+generated_utc: '2026-12-18T00:09:41Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -61,7 +61,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 26 (S1 (stated 21-38 mm; 26 chosen))

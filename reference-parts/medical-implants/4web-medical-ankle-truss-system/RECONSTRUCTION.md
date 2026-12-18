@@ -18,17 +18,18 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-A 3 x 3 x 2 grid of cylindrical struts with side-face diagonals, fused, with a central channel bored for the nail.
+A 3 x 3 x 2 grid of cylindrical struts with side-face diagonals (outer cells 12 mm, central column 16 mm), fused, with a 12 mm central channel for the nail that clears every strut by at least 1 mm.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `cell` | 12 mm | est.: truss cell edge | +-3 |
+| `cell` | 12 mm | est.: edge of the outer truss cells | +-3 |
+| `cell_mid` | 16 mm | est.: width of the central column of cells, wide enough that the nail channel clears its struts | +-3 |
 | `nx` | 3 count | est.: cells across | exact |
 | `nz` | 2 count | est.: cells in height | exact |
 | `strut` | 1.8 mm | est.: strut diameter (not published) | +-0.6 |
-| `channel` | 13 mm | est.: central channel for a 10-12 mm TTC nail | +-2 |
+| `channel` | 12 mm | est.: central channel for a TTC nail of about 10-12 mm (S1 names the nails, not their size) | +-2 |
 
 ## What the evidence pins down
 
@@ -36,33 +37,25 @@ A 3 x 3 x 2 grid of cylindrical struts with side-face diagonals, fused, with a c
 
 ## Still guessed
 
-- all dimensions, the cell type and the block size
+- all dimensions, the cell type, the block size and the channel size
 - **Plausible, not from evidence:** cubic cell with side diagonals
 - **Plausible, not from evidence:** cell and strut size
-- **Plausible, not from evidence:** round central nail channel
+- **Plausible, not from evidence:** wider central cells around a round 12 mm nail channel
 
 ## Model and FT-1
 
-- Bounding box 37.8 × 37.8 × 25.8 mm, volume 3.7 cm³ (16.3 g in Ti-6Al-4V by handbook density; 9.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 41.8 × 41.8 × 25.8 mm, volume 4.1 cm³ (18.2 g in Ti-6Al-4V by handbook density; 11.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.581x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.426 (up axis z, height 25.8 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.581 (up axis z, height 25.8 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.397 (up axis x, height 37.8 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.359 (up axis x, height 41.8 mm)
 - Fine features: none flagged
-- Full-size section that fits: The lower cell layer (12 mm tall) printed flat, scaled to fit.
+- Full-size section that fits: The bottom 11 mm of the truss (about 42 x 42 mm), printed flat at full size on T3.
 
 ## Printing it on FT-1
 
-About 36 x 36 x 24 mm: too tall for FT-1 at full size; print at 0.55 scale or the lower cell layer (12 mm) as a section.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.58x, on D40 (39.8 mm, 15 mm tall). For a full-size piece, print `print/lower-truss-layer-11mm.stl` (the bottom 11 mm of the truss, with the nail channel), flat on T3.
 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K230088 (2024-03-21)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/lower-truss-layer-11mm.stl` ([preview](print/lower-truss-layer-11mm.png)) | 37.8 x 37.8 x 10.8 | T3 | the bottom 10.9 mm of the truss cage at full size: struts and nodes cut open at the top face |

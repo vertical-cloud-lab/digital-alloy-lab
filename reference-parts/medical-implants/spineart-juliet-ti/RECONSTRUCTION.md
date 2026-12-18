@@ -68,7 +68,7 @@ Bullet outline with a lordotic wedge along the length, window, teeth and inserte
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (8 mm tall lying flat): print the whole cage and the lattice coupon.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole cage lying flat, and the lattice coupon.
 
 ## Regulatory route
 

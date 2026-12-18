@@ -54,8 +54,7 @@ part = Part(
     still_guessed=["window sizes and the split between solid and porous regions"],
     min_wall=0.3, min_hole=0.4, section_axis="y",
     method="Bullet outline extruded and cut by the lordotic wedge; windows and teeth cut from it.",
-    print_note="Fits FT-1 at full size (T3 plate on its side, or D40 standing up). Print the whole cage and the "
-               "lattice coupon.",
+    print_note='{fit} Print the whole cage lying flat, and the lattice coupon.',
     role="Placed in the disc space from behind (posterior lumbar interbody fusion), usually in pairs, it restores disc "
          "height and lordosis and holds bone graft while the two vertebrae fuse; pedicle screws and rods carry most "
          "of the load.",

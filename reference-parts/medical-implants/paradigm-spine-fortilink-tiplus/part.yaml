@@ -2,7 +2,7 @@ slug: paradigm-spine-fortilink-tiplus
 part: 'Fortilink Cages with TiPlus Technology: Anterior Lumbar Cage; modeled 36 x 27 mm, 21 mm tall, 30 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: paradigm-spine-fortilink-tiplus
-generated_utc: '2026-12-17T23:46:54Z'
+generated_utc: '2026-12-18T00:09:32Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -67,7 +67,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - lordosis 30 (S3 GUDID device_sizes of 'Fortilink Cages with TiPlus Technology | Anterior Lumbar...)
@@ -84,11 +84,11 @@ model:
   - 36.0
   - 27.0
   - 21.0
-  volume_mm3: 8189.1
+  volume_mm3: 8087.8
   valid_solid: true
-  mass_g_in_original_material: 36.3
-  mass_g_in_AlSi10Mg: 21.9
-  stl_triangles: 976
+  mass_g_in_original_material: 35.8
+  mass_g_in_AlSi10Mg: 21.6
+  stl_triangles: 1254
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

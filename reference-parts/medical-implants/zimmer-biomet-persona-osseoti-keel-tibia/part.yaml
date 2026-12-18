@@ -1,7 +1,7 @@
 slug: zimmer-biomet-persona-osseoti-keel-tibia
 part: Zimmer Biomet Persona OsseoTi keeled tibial baseplate (estimated size 5 envelope)
 catalog_id: zimmer-biomet-persona-osseoti-keel-tibia
-generated_utc: '2026-12-17T22:26:08Z'
+generated_utc: '2026-12-17T23:53:38Z'
 fidelity:
   grade: D
   reason: no dimensions are published; the footprint is a class estimate and the keel is plausible
@@ -81,10 +81,10 @@ model:
   - 72.0
   - 46.548
   - 46.0
-  volume_mm3: 15915.5
+  volume_mm3: 15971.1
   valid_solid: true
-  mass_g_in_original_material: 70.5
-  mass_g_in_AlSi10Mg: 42.5
+  mass_g_in_original_material: 70.8
+  mass_g_in_AlSi10Mg: 42.6
   stl_triangles: 1350
 ft1:
   beds:

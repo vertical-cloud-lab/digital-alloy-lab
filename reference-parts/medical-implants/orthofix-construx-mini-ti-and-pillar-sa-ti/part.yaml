@@ -2,7 +2,7 @@ slug: orthofix-construx-mini-ti-and-pillar-sa-ti
 part: CONSTRUX Mini Ti 15 x 12 mm footprint, 8 mm tall, 5 deg lordotic; modeled 15 x 13 mm, 8 mm tall, 5 deg (3D-printed
   titanium alloy (grade not stated))
 catalog_id: orthofix-construx-mini-ti-and-pillar-sa-ti
-generated_utc: '2026-12-17T23:53:11Z'
+generated_utc: '2026-12-18T00:09:05Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (L, lordosis, H); the rest is typical
@@ -89,7 +89,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 15 (S6 (footprints 12x12, 15x12, 15x15, 17x15 mm; stated))
@@ -106,11 +106,11 @@ model:
   - 15.0
   - 13.0
   - 8.0
-  volume_mm3: 1071.5
+  volume_mm3: 1046.2
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 2.9
-  stl_triangles: 848
+  mass_g_in_AlSi10Mg: 2.8
+  stl_triangles: 1104
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

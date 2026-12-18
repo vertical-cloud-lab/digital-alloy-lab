@@ -265,7 +265,10 @@ def interbody_cage(kind, L, W, h_front, h_back, lord_axis="x", windows=(), side_
             body = body.cut(cq.Workplane("YZ").circle(inserter_d / 2).extrude(L * 0.25).translate((sgn * L / 2 - (L * 0.25 if sgn > 0 else 0) + (0.0), 0, 0)))
         else:
             sgn = -1 if inserter_side == "-y" else 1
-            body = body.cut(cq.Workplane("XZ").circle(inserter_d / 2).extrude(-W * 0.3 * sgn).translate((0, sgn * W / 2, 0)))
+            # the XZ workplane's normal is -y, so a positive extrude runs toward -y: the hole starts at the face
+            # (y = sgn * W / 2) and runs 30 % of the depth inward
+            body = body.cut(cq.Workplane("XZ").circle(inserter_d / 2).extrude(W * 0.3 * sgn)
+                            .translate((0, sgn * (W / 2 + 0.01), 0)))
     return body
 
 
@@ -290,7 +293,7 @@ def banana_sagitta(chord, W, radius=None):
 
 
 def cage_from_dims(kind, L, W, H, lordosis=0.0, tooth_pitch=1.5, tooth_depth=0.5, screws=0, screw_d=5.0,
-                   screw_angle=40.0, inserter_d=4.0):
+                   screw_angle=40.0, inserter_d=None):
     """A generic interbody cage of a given kind (see CAGE_KINDS) from its envelope: footprint L (x) by W (y), tallest
     height H, lordosis in degrees across the lordosis axis (the +y side, or the +x nose of a bullet, is the taller,
     anterior side). Adds a graft window (two on a lateral cage), side windows on lateral cages and corpectomy columns,
@@ -322,6 +325,8 @@ def cage_from_dims(kind, L, W, H, lordosis=0.0, tooth_pitch=1.5, tooth_depth=0.5
         side = [("y", -L * 0.2, lz, L * 0.18, 1.0), ("y", L * 0.2, lz, L * 0.18, 1.0)]
     elif kind == "column":
         side = [("y", 0.0, min(H * 0.45, h_low * 0.6), L * 0.4, 2.0), ("x", 0.0, min(H * 0.45, h_low * 0.6), W * 0.35, 2.0)]
+    if inserter_d is None:
+        inserter_d = 3.0 if kind in ("cervical", "flat") else 4.0
     use_ins = ins is not None and inserter_d > 0 and inserter_d < h_low - 2 * tooth_depth - 1.0
     body = interbody_cage(outline, L, W, h_low, H, lord_axis=lax, windows=win, side_windows=side,
                           tooth_pitch=tooth_pitch, tooth_depth=tooth_depth, teeth_axis=tax,

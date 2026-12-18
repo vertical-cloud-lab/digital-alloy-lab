@@ -2,7 +2,7 @@ slug: elevation-spine-saber
 part: 'SABER-XA System and SABER-C System: typical expandable lumbar cage, 28 x 11 mm, 8 mm tall, 0 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: elevation-spine-saber
-generated_utc: '2026-12-17T23:44:18Z'
+generated_utc: '2026-12-18T00:06:48Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -74,7 +74,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 - drawn collapsed; the expansion mechanism is not modeled
 pins_down:

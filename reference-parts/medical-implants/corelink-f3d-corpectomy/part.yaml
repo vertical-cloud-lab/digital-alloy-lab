@@ -2,7 +2,7 @@ slug: corelink-f3d-corpectomy
 part: F3D corpectomy cage 16 x 13 mm footprint, 46 mm tall, 0 deg; modeled 16 x 13 mm, 46 mm tall, 0 deg (3D-printed
   Ti-6Al-4V ELI)
 catalog_id: corelink-f3d-corpectomy
-generated_utc: '2026-12-17T23:42:10Z'
+generated_utc: '2026-12-18T00:05:33Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -68,7 +68,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 16 (S3 GUDID '16MM X 13MM X 46MM, 0 DEG' (stated; axis order not labeled))

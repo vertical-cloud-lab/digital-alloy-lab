@@ -57,7 +57,7 @@ D-shaped outline (flat posterior edge, convex anterior arc, posterior corners ro
 
 ## Model and FT-1
 
-- Bounding box 35.0 × 24.0 × 13.0 mm, volume 5.0 cm³ (22.0 g in Ti-6Al-4V ELI by handbook density; 13.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 35.0 × 24.0 × 13.0 mm, volume 4.9 cm³ (21.5 g in Ti-6Al-4V ELI by handbook density; 13.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.995x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.846 (up axis z, height 13.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.995 (up axis z, height 13.0 mm)
@@ -67,7 +67,7 @@ D-shaped outline (flat posterior edge, convex anterior arc, posterior corners ro
 
 ## Printing it on FT-1
 
-Does not fit FT-1 whole at full size: laid flat (35 x 24 mm) it is 13 mm tall, over T3's 11 mm, and its footprint needs a 36 mm circle, just over D40's 35.8 mm usable. Print the lower-11mm piece (print/lower-11mm.stl, 35 x 24 x 10.8 mm, full size on T3) and the lattice coupon, or the whole cage at 0.98x on D40.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.99x, on D40 (39.8 mm, 15 mm tall). Laid flat it is too tall for T3 and its footprint is just too wide for D40. Print the lower-11mm piece (print/lower-11mm.stl) at full size on T3, and the lattice coupon (print/lattice-coupon.stl).
 
 ## Regulatory route
 

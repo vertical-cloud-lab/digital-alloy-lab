@@ -2,7 +2,7 @@ slug: paonan-nest-interbody
 part: 'NEST Interbody System: NEST Interbody System; modeled 28 x 9 mm, 9 mm tall, 12 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: paonan-nest-interbody
-generated_utc: '2026-12-17T23:46:46Z'
+generated_utc: '2026-12-18T00:09:26Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -75,7 +75,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 28 (S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated))

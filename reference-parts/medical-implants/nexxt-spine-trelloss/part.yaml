@@ -2,7 +2,7 @@ slug: nexxt-spine-trelloss
 part: TrellOss-L MPF lateral 45L x 22W x 14H mm, 20 deg; modeled 45 x 22 mm, 14 mm tall, 20 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: nexxt-spine-trelloss
-generated_utc: '2026-12-17T23:48:19Z'
+generated_utc: '2026-12-18T00:10:40Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -68,7 +68,7 @@ plausible_features:
 - outline
 - graft windows and side windows
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 45 (S3 GUDID 'TrellOss-L MPF Lateral 45Lx22Wx14H 20 deg' (stated))

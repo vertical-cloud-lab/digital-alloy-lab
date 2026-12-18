@@ -2,7 +2,7 @@ slug: spineart-tryptik-ti-scarlet-ac-ti-al-t
 part: 'TRYPTIK ® TI: TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE LARGE; modeled 17 x 14 mm, 6 mm tall, 6 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: spineart-tryptik-ti-scarlet-ac-ti-al-t
-generated_utc: '2026-12-17T23:47:37Z'
+generated_utc: '2026-12-18T00:10:02Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (L, W, H); the rest is typical
@@ -95,7 +95,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 17 (S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE...)

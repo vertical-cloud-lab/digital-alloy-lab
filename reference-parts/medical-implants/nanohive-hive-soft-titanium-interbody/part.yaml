@@ -2,7 +2,7 @@ slug: nanohive-hive-soft-titanium-interbody
 part: Hive C cervical interbody 18W x 14L x 11H mm, 6 deg; modeled 18 x 14 mm, 11 mm tall, 6 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: nanohive-hive-soft-titanium-interbody
-generated_utc: '2026-12-17T23:52:56Z'
+generated_utc: '2026-12-18T00:08:48Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -103,7 +103,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 18 (S7 GUDID '18W x 14L x 11H, 6 deg' (stated))
@@ -120,11 +120,11 @@ model:
   - 18.0
   - 14.0
   - 11.0
-  volume_mm3: 1940.0
+  volume_mm3: 1912.8
   valid_solid: true
-  mass_g_in_original_material: 8.6
-  mass_g_in_AlSi10Mg: 5.2
-  stl_triangles: 852
+  mass_g_in_original_material: 8.5
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 1108
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

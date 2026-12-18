@@ -59,7 +59,7 @@ D-shaped outline extruded and cut by a lordotic wedge across the AP depth, with 
 
 ## Model and FT-1
 
-- Bounding box 33.0 × 21.0 × 13.0 mm, volume 4.0 cm³ (17.9 g in Ti-6Al-4V by handbook density; 10.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 33.0 × 21.0 × 13.0 mm, volume 3.8 cm³ (16.7 g in Ti-6Al-4V by handbook density; 10.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on D40 (39.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.846 (up axis z, height 13.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 1.05 (up axis z, height 13.0 mm)

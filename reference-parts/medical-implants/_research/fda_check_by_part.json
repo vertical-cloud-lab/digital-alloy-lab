@@ -195,11 +195,39 @@
    "k_number": "K192994",
    "product_code": "HSN"
   },
+  "K202373": {
+   "k_number": "K202373",
+   "applicant": "Paragon 28, Inc.",
+   "device_name": "APEX 3D Total Ankle Replacement System",
+   "decision_date": "2020-11-13",
+   "product_code": "HSN"
+  },
+  "K210390": {
+   "k_number": "K210390",
+   "applicant": "Paragon 28, Inc.",
+   "device_name": "Apex 3D Total Ankle Replacement System",
+   "decision_date": "2021-03-06",
+   "product_code": "HSN"
+  },
+  "K240259": {
+   "k_number": "K240259",
+   "applicant": "Paragon 28, Inc.",
+   "device_name": "APEX 3D Total Ankle Replacement System",
+   "decision_date": "2024-06-24",
+   "product_code": "HSN"
+  },
   "K250641": {
    "applicant": "Paragon 28, Inc.",
    "decision_date": "2025-05-01",
    "device_name": "APEX 3D Total Ankle Replacement System",
    "k_number": "K250641",
+   "product_code": "HSN"
+  },
+  "K261120": {
+   "k_number": "K261120",
+   "applicant": "Paragon 28, Inc.",
+   "device_name": "APEX 3D S Diamond Tibia",
+   "decision_date": "2026-10-07",
    "product_code": "HSN"
   }
  },
@@ -240,6 +268,34 @@
    "device_name": "KLS Martin Individual Patient Solutions",
    "k_number": "K163579",
    "product_code": "JEY"
+  },
+  "K180962": {
+   "k_number": "K180962",
+   "applicant": "KLS-Martin L.P.",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "decision_date": "2018-08-13",
+   "product_code": "JEY"
+  },
+  "K191028": {
+   "applicant": "KLS-Martin L.P.",
+   "decision_date": "2019-11-22",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "k_number": "K191028",
+   "product_code": "JEY"
+  },
+  "K210731": {
+   "applicant": "KLS-Martin L.P.",
+   "decision_date": "2022-07-18",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "k_number": "K210731",
+   "product_code": "JEY"
+  },
+  "K260137": {
+   "k_number": "K260137",
+   "applicant": "KLS-Martin L.P.",
+   "device_name": "KLS Martin IPS Oral-Max Implants - MR Conditional; Individual Patient Solutions - Ti (IPS-Ti); Individual Patient Solutions - PEEK (IPS-PEEK); KLS Martin Individual Patient Solutions",
+   "decision_date": "2026-08-17",
+   "product_code": "JEY"
   }
  },
  "materialise-trumatch-cmf-titanium-3d-printed-implant": {
@@ -256,6 +312,20 @@
    "device_name": "TruMatch CMF Titanium 3D Printed Implant",
    "k_number": "K173039",
    "product_code": "JEY"
+  },
+  "K253308": {
+   "k_number": "K253308",
+   "applicant": "Materialise NV",
+   "device_name": "Materialise Personalized Guides and Models for Craniomaxillofacial Surgery CMF Titanium Guides; CMF Plastic Models",
+   "decision_date": "2026-01-07",
+   "product_code": "PPT"
+  },
+  "K260913": {
+   "k_number": "K260913",
+   "applicant": "Materialise NV",
+   "device_name": "CMF Titanium Splints",
+   "decision_date": "2026-10-09",
+   "product_code": "DZJ"
   }
  },
  "meticuly-patient-specific-titanium-mesh-implants": {
@@ -286,6 +356,13 @@
    "device_name": "METICULY Patient-specific titanium mesh implant",
    "k_number": "K252958",
    "product_code": "GXN"
+  },
+  "K253206": {
+   "k_number": "K253206",
+   "applicant": "Meticuly Co., Ltd.",
+   "device_name": "METICULY Patient-specific CMF solution",
+   "decision_date": "2026-07-25",
+   "product_code": "JEY"
   }
  },
  "bioarchitects-patient-specific-cranial-craniofacial-plate": {
@@ -746,6 +823,20 @@
    "device_name": "Cervical Spine Truss System (CSTS) Interbody Fusion Device",
    "k_number": "K221266",
    "product_code": "ODP"
+  },
+  "K251117": {
+   "k_number": "K251117",
+   "applicant": "4Web Medical",
+   "device_name": "Cervical Spine Truss System (CSTS)",
+   "decision_date": "2025-04-25",
+   "product_code": "OVE"
+  },
+  "K253200": {
+   "k_number": "K253200",
+   "applicant": "4Web Medical, Inc.",
+   "device_name": "Cervical Spine Truss System - Stand Alone (CSTS-SA)",
+   "decision_date": "2025-12-11",
+   "product_code": "OVE"
   }
  },
  "si-bone-ifuse-3d": {
@@ -970,6 +1061,13 @@
    "device_name": "TRIATHLON TRITANIUM METAL-BACKED PATELLA",
    "k_number": "K132624",
    "product_code": "MBH"
+  },
+  "K252898": {
+   "k_number": "K252898",
+   "applicant": "Howmedica Osteonics Corp., Dba Stryker Orthopaedics",
+   "device_name": "Triathlon\u00ae Tritanium\u00ae Asymmetric Patella; Triathlon\u00ae Tritanium\u00ae Symmetric Patella; Triathlon\u00ae Symmetric Patella; Triathlon\u00ae Asymmetric Patella; Scorpio\u00ae Universal Dome Patella; Triathlon\u00ae Hinge Bumper",
+   "decision_date": "2025-12-15",
+   "product_code": "KRO"
   }
  },
  "stryker-triathlon-tritanium-cone-augments": {
@@ -1024,6 +1122,13 @@
    "k_number": "K192760",
    "product_code": "MAX"
   },
+  "K193593": {
+   "applicant": "Nu Vasive, Incorporated",
+   "decision_date": "2020-03-25",
+   "device_name": "NuVasive 3DP Interfixated ALIF System",
+   "k_number": "K193593",
+   "product_code": "OVD"
+  },
   "K201692": {
    "applicant": "Nu Vasive, Incorporated",
    "decision_date": "2020-10-29",
@@ -1068,6 +1173,41 @@
   }
  },
  "depuy-synthes-conduit-interbody-cages": {
+  "K170503": {
+   "applicant": "Eit Emerging Implant Technologies GmbH",
+   "decision_date": "2017-07-11",
+   "device_name": "EIT Cellular Titanium Cervical Cage, EIT Cellular Titanium PLIF Cages, EIT Cellular Titanium TLIF Cages, and EIT Cellular Titanium ALIF Cages",
+   "k_number": "K170503",
+   "product_code": "MAX"
+  },
+  "K172888": {
+   "k_number": "K172888",
+   "applicant": "Eit Emerging Implant Technologies GmbH",
+   "device_name": "EIT Cellular Titanium\u00ae Cervical Cages, EIT Cellular Titanium\u00ae PLIF Cages, EIT Cellular Titanium\u00ae TLIF Cages, EIT Cellular Titanium\u00ae ALIF Cages",
+   "decision_date": "2017-12-15",
+   "product_code": "MAX"
+  },
+  "K181644": {
+   "k_number": "K181644",
+   "applicant": "Eit Emerging Implant Technologies GmbH",
+   "device_name": "EIT Cellular Titanium\u00ae Lumbar Cage LLIF",
+   "decision_date": "2018-10-12",
+   "product_code": "MAX"
+  },
+  "K183447": {
+   "k_number": "K183447",
+   "applicant": "Eit Emerging Implant Technologies GmbH",
+   "device_name": "EIT Cellular Titanium Lumbar Cage - T/PLIF",
+   "decision_date": "2019-02-04",
+   "product_code": "MAX"
+  },
+  "K201605": {
+   "k_number": "K201605",
+   "applicant": "Eit Emerging Implant Technologies GmbH",
+   "device_name": "EIT Cellular Titanium Cervical Cage, EIT Cellular Titanium ALIF Cage, EIT Cellular Titanium TLIF Cage, EIT Cellular Titanium LLIF Cage, EIT Cellular Titanium T/PLIF Cage",
+   "decision_date": "2020-07-15",
+   "product_code": "MAX"
+  },
   "K222276": {
    "applicant": "Depuy Spine",
    "decision_date": "2022-10-15",
@@ -1081,6 +1221,20 @@
    "device_name": "CONDUIT\u0099 Lateral Lumbar Intervertebral Fusion Cage, CONDUIT\u0099 Instruments",
    "k_number": "K223688",
    "product_code": "MAX"
+  },
+  "K250072": {
+   "k_number": "K250072",
+   "applicant": "Avalign Technologies, Inc.",
+   "device_name": "CONDUIT\u0099 SYNFIX\u0099 Evolution Secured Spacer System",
+   "decision_date": "2025-07-10",
+   "product_code": "OVD"
+  },
+  "K252982": {
+   "k_number": "K252982",
+   "applicant": "Avalign Technologies, Inc.",
+   "device_name": "CONDUIT\u0099 ZERO-P\u0099 VA Secured Spacer System",
+   "decision_date": "2026-06-18",
+   "product_code": "OVE"
   }
  },
  "seaspine-waveform-interbody-family": {
@@ -1131,6 +1285,34 @@
    "decision_date": "2024-01-12",
    "device_name": "Meridian Interbody System; WaveForm A Interbody System",
    "k_number": "K233694",
+   "product_code": "MAX"
+  },
+  "K240566": {
+   "k_number": "K240566",
+   "applicant": "SeaSpine Orthopedics Corporation",
+   "device_name": "Reef L Interbody System; WaveForm L Interbody System",
+   "decision_date": "2024-04-26",
+   "product_code": "MAX"
+  },
+  "K240830": {
+   "k_number": "K240830",
+   "applicant": "Orthofix Medical, Inc.",
+   "device_name": "Reef TO/TA System; Regatta Lateral System; Explorer TO System; WaveForm C Interbody System; WaveForm TO Interbody System; WaveForm TA Interbody System; FORZA XP Expandable Spacer System; Shoreline ACS Interbody System; Shoreline RT Interbody System; Meridian Interbody System; WaveForm A Interbody System",
+   "decision_date": "2024-06-20",
+   "product_code": "MAX"
+  },
+  "K241466": {
+   "k_number": "K241466",
+   "applicant": "SeaSpine Orthopedics Corporation",
+   "device_name": "Shoreline ACS Interbody System; Shoreline RT Interbody System; Regatta Lateral System; Reef L Interbody System; Reef TO/TA System; Meridian Interbody System; WaveForm C Interbody System; WaveForm L Interbody System; WaveForm TO Interbody System; WaveForm TA Interbody System; WaveForm A Interbody System",
+   "decision_date": "2024-06-20",
+   "product_code": "MAX"
+  },
+  "K253420": {
+   "k_number": "K253420",
+   "applicant": "SeaSpine Orthopedics Corporation",
+   "device_name": "Admiral ACP System; Explorer TO System; Laminoplasty System; Manta Ray TDF Spacer; Meridian Interbody System; Meridian Anterior Plate System; Reef L Interbody System; Reef TO/TA System; Regatta Lateral System; Regatta Lateral Plate System; Shoreline ACS Interbody System; Shoreline Threaded TruProfile Plate; Shoreline RT Interbody System; Vu Mesh; WaveForm A Interbody System; WaveForm C Interbody System; WaveForm L Interbody System; WaveForm TA Interbody System; WaveForm TO Interbody Sy",
+   "decision_date": "2026-07-01",
    "product_code": "MAX"
   }
  },
@@ -1227,6 +1409,13 @@
    "device_name": "IdentiTi\u0099 II ALIF Standalone Interbody System; Transcend\u0099 ALIF Standalone Interbody System",
    "k_number": "K251575",
    "product_code": "OVD"
+  },
+  "K262950": {
+   "k_number": "K262950",
+   "applicant": "Alphatec Spine",
+   "device_name": "IdentiTi\u0099 II Interbody System",
+   "decision_date": "2026-11-17",
+   "product_code": "MAX"
   }
  },
  "camber-spira-open-matrix-family": {
@@ -1426,6 +1615,20 @@
    "device_name": "UNiD IB3D ALIF",
    "k_number": "K200316",
    "product_code": "MAX"
+  },
+  "K241164": {
+   "k_number": "K241164",
+   "applicant": "Medicrea International S.A.S. (Medtronic)",
+   "device_name": "IB3D\u0099 PL Spinal System",
+   "decision_date": "2024-09-06",
+   "product_code": "MAX"
+  },
+  "K253577": {
+   "k_number": "K253577",
+   "applicant": "Medicrea International S.A.S. (Medtronic)",
+   "device_name": "IB3D\u0099 PL Spinal System (A24000000 / IB3D Universal Implant Inserter)",
+   "decision_date": "2025-12-19",
+   "product_code": "MAX"
   }
  },
  "medtronic-artic-3d-ti-tionic-and-adaptix": {
@@ -1503,12 +1706,26 @@
    "k_number": "K212980",
    "product_code": "OVD"
   },
+  "K223105": {
+   "k_number": "K223105",
+   "applicant": "Kyocera Medical Technologies, Inc.",
+   "device_name": "Tesera-K SC System",
+   "decision_date": "2022-12-22",
+   "product_code": "OVE"
+  },
   "K242771": {
    "applicant": "Kyocera Medical Technologies, Inc.",
    "decision_date": "2025-03-20",
    "device_name": "Tesera-k PL System and Tesera-k XL System",
    "k_number": "K242771",
    "product_code": "MAX"
+  },
+  "K242928": {
+   "k_number": "K242928",
+   "applicant": "Kyocera Medical Technologies, Inc.",
+   "device_name": "Tesera-k SC System",
+   "decision_date": "2025-04-10",
+   "product_code": "OVE"
   },
   "K261353": {
    "applicant": "Kyocera Medical Technologies, Inc.",
@@ -1558,6 +1775,13 @@
    "decision_date": "2018-01-26",
    "device_name": "TiGer Shark\u0099 System",
    "k_number": "K172816",
+   "product_code": "MAX"
+  },
+  "K220953": {
+   "k_number": "K220953",
+   "applicant": "Choice Spine, LLC",
+   "device_name": "ChoiceSpine TigerShark\u0099 M, Modular Interbody System",
+   "decision_date": "2022-09-13",
    "product_code": "MAX"
   }
  },
@@ -1913,11 +2137,32 @@
    "k_number": "K200171",
    "product_code": "PHX"
   },
+  "K213785": {
+   "k_number": "K213785",
+   "applicant": "Limacorporate",
+   "device_name": "SMR TT Hybrid Glenoid, SMR 3-Pegs Cemented Glenoid",
+   "decision_date": "2022-05-13",
+   "product_code": "KWS"
+  },
   "K222427": {
    "applicant": "Lima Corporate S.P.A.",
    "decision_date": "2022-10-06",
    "device_name": "PRIMA TT Glenoid",
    "k_number": "K222427",
+   "product_code": "MBF"
+  },
+  "K231099": {
+   "k_number": "K231099",
+   "applicant": "Lima Corporate S.P.A.",
+   "device_name": "SMR Hybrid Glenoid System",
+   "decision_date": "2023-12-21",
+   "product_code": "MBF"
+  },
+  "K233712": {
+   "k_number": "K233712",
+   "applicant": "Lima Corporate S.P.A.",
+   "device_name": "PRIMA Humeral System; PRIMA TT Glenoid",
+   "decision_date": "2024-01-11",
    "product_code": "MBF"
   }
  },
@@ -4152,29 +4397,6 @@
    "product_code": "MAX"
   }
  },
- "nuvasive-3dp-interfixated-alif-and-mod-ex": {
-  "K170592": {
-   "applicant": "Nu Vasive, Incorporated",
-   "decision_date": "2017-04-26",
-   "device_name": "NuVasive BASE Interfixated Titanium System",
-   "k_number": "K170592",
-   "product_code": "OVD"
-  },
-  "K193593": {
-   "applicant": "Nu Vasive, Incorporated",
-   "decision_date": "2020-03-25",
-   "device_name": "NuVasive 3DP Interfixated ALIF System",
-   "k_number": "K193593",
-   "product_code": "OVD"
-  },
-  "K220478": {
-   "applicant": "Nu Vasive, Incorporated",
-   "decision_date": "2022-06-21",
-   "device_name": "NuVasive MOD-EX XLIF Interbody System, NuVasive MOD-EX XLIF Plated 2.0 Interbody System",
-   "k_number": "K220478",
-   "product_code": "MAX"
-  }
- },
  "orthofix-construx-mini-ti-and-pillar-sa-ti": {
   "K202666": {
    "applicant": "Orthofix, Inc.",
@@ -4682,84 +4904,84 @@
    "product_code": "HRS"
   },
   "K142724": {
-   "k_number": "K142724",
    "applicant": "Wrightmedicaltechnologyinc",
-   "device_name": "BIOFOAM Bone Wedge",
    "decision_date": "2015-05-20",
+   "device_name": "BIOFOAM Bone Wedge",
+   "k_number": "K142724",
    "product_code": "HRS"
   },
   "K162241": {
-   "k_number": "K162241",
    "applicant": "Paragon 28",
-   "device_name": "TITAN 3-D\u0099 Wedge System",
    "decision_date": "2017-04-03",
+   "device_name": "TITAN 3-D\u0099 Wedge System",
+   "k_number": "K162241",
    "product_code": "PLF"
   },
   "K231496": {
-   "k_number": "K231496",
    "applicant": "Paragon 28, Inc.",
-   "device_name": "TITAN 3-D Wedge System",
    "decision_date": "2023-08-22",
+   "device_name": "TITAN 3-D Wedge System",
+   "k_number": "K231496",
    "product_code": "PLF"
   }
  },
  "globus-actify-3d-total-knee-tibial-tray": {
   "K162222": {
-   "k_number": "K162222",
    "applicant": "Stelkast, Inc.",
-   "device_name": "GENflex2 Total Knee System",
    "decision_date": "2016-09-07",
+   "device_name": "GENflex2 Total Knee System",
+   "k_number": "K162222",
    "product_code": "JWH"
   },
   "K173849": {
-   "k_number": "K173849",
    "applicant": "Stryker Orthopaedics",
-   "device_name": "Triathlon Total Knee System",
    "decision_date": "2018-02-02",
+   "device_name": "Triathlon Total Knee System",
+   "k_number": "K173849",
    "product_code": "MBH"
   },
   "K240669": {
-   "k_number": "K240669",
    "applicant": "Globus Medical, Inc.",
-   "device_name": "ACTIFY\u0099 3D Total Knee System, ACTIFY\u0099 Total Knee System",
    "decision_date": "2024-06-20",
+   "device_name": "ACTIFY\u0099 3D Total Knee System, ACTIFY\u0099 Total Knee System",
+   "k_number": "K240669",
    "product_code": "JWH"
   },
   "K262251": {
-   "k_number": "K262251",
    "applicant": "Globus Medical, Inc.",
-   "device_name": "ACTIFY\u0099 Total Knee System, ACTIFY\u0099 3D Total Knee System (ACTIFY MC Tibial Insert)",
    "decision_date": "2026-07-31",
+   "device_name": "ACTIFY\u0099 Total Knee System, ACTIFY\u0099 3D Total Knee System (ACTIFY MC Tibial Insert)",
+   "k_number": "K262251",
    "product_code": "JWH"
   }
  },
  "exactech-equinoxe-laser-cage-glenoid": {
   "K111379": {
-   "k_number": "K111379",
    "applicant": "Exactech, Inc.",
-   "device_name": "EQUINOXE UHMWPE 12* POSTERIOR AUGMENT PEGGED GLENOID, SMALL / MEDIUM / LARGE / EXTRA-LARGE, LEFT / RIGHT",
    "decision_date": "2011-06-08",
+   "device_name": "EQUINOXE UHMWPE 12* POSTERIOR AUGMENT PEGGED GLENOID, SMALL / MEDIUM / LARGE / EXTRA-LARGE, LEFT / RIGHT",
+   "k_number": "K111379",
    "product_code": "KWS"
   },
   "K113309": {
-   "k_number": "K113309",
    "applicant": "Exactech, Inc.",
-   "device_name": "EXACTECH EQUINOXE CAGE GLENOIDS",
    "decision_date": "2011-12-08",
+   "device_name": "EXACTECH EQUINOXE CAGE GLENOIDS",
+   "k_number": "K113309",
    "product_code": "KWS"
   },
   "K121220": {
-   "k_number": "K121220",
    "applicant": "Exactech, Inc.",
-   "device_name": "EQUINOXE GLENOID, UHMWPE 16 PS=OSTERIOR AUGMENT PEGGED, SMALL, LEFT/RIGHT",
    "decision_date": "2012-11-20",
+   "device_name": "EQUINOXE GLENOID, UHMWPE 16 PS=OSTERIOR AUGMENT PEGGED, SMALL, LEFT/RIGHT",
+   "k_number": "K121220",
    "product_code": "KWS"
   },
   "K212356": {
-   "k_number": "K212356",
    "applicant": "Exactech, Inc.",
-   "device_name": "Exactech\u00ae Equinoxe\u00ae Laser Cage Glenoid",
    "decision_date": "2022-03-04",
+   "device_name": "Exactech\u00ae Equinoxe\u00ae Laser Cage Glenoid",
+   "k_number": "K212356",
    "product_code": "KWS"
   }
  },
@@ -4772,132 +4994,132 @@
    "product_code": "LPH"
   },
   "K112897": {
-   "k_number": "K112897",
    "applicant": "Renovis Surgical Technologies, LLC",
-   "device_name": "RENOVIS SURGICAL HIP JOINT REPLACEMENT PROSTHESIS",
    "decision_date": "2012-06-13",
+   "device_name": "RENOVIS SURGICAL HIP JOINT REPLACEMENT PROSTHESIS",
+   "k_number": "K112897",
    "product_code": "OQG"
   },
   "K132312": {
-   "k_number": "K132312",
    "applicant": "Renovis Surgical Technologies, LLC",
-   "device_name": "RENOVIS TESERA TRABECULAR TECHNOLOGY (T3) ACETABULAR SHELL SYSTEM",
    "decision_date": "2014-04-11",
+   "device_name": "RENOVIS TESERA TRABECULAR TECHNOLOGY (T3) ACETABULAR SHELL SYSTEM",
+   "k_number": "K132312",
    "product_code": "LPH"
   },
   "K200328": {
-   "k_number": "K200328",
    "applicant": "Kyocera Medical Technologies, Inc.",
-   "device_name": "Tesera Trabecular Technologies (T3) Acetabular Shell System, Porous Acetabular Cup System",
    "decision_date": "2020-03-11",
+   "device_name": "Tesera Trabecular Technologies (T3) Acetabular Shell System, Porous Acetabular Cup System",
+   "k_number": "K200328",
    "product_code": "OQG"
   },
   "K201660": {
-   "k_number": "K201660",
    "applicant": "Kyocera Medical Technologies, Inc.",
-   "device_name": "KMTI Hip Replacement System, Tesera Trabecular Technologies (T3) Acetabular Shell System, Porous Acetabular Cup System",
    "decision_date": "2020-07-16",
+   "device_name": "KMTI Hip Replacement System, Tesera Trabecular Technologies (T3) Acetabular Shell System, Porous Acetabular Cup System",
+   "k_number": "K201660",
    "product_code": "OQG"
   }
  },
  "microport-prime-dynasty-am-acetabular-shells": {
   "K202705": {
-   "k_number": "K202705",
    "applicant": "Microport Orthopedics, Inc.",
-   "device_name": "Prime and DYNASTY\u00ae Additive Manufacturing Shells",
    "decision_date": "2021-08-20",
+   "device_name": "Prime and DYNASTY\u00ae Additive Manufacturing Shells",
+   "k_number": "K202705",
    "product_code": "OQG"
   }
  },
  "additive-orthopaedics-hammertoe-correction-system": {
   "K050259": {
-   "k_number": "K050259",
    "applicant": "Arthrex, Inc.",
-   "device_name": "ARTHREX BIO-PIN",
    "decision_date": "2005-05-27",
+   "device_name": "ARTHREX BIO-PIN",
+   "k_number": "K050259",
    "product_code": "HTY"
   },
   "K133477": {
-   "k_number": "K133477",
    "applicant": "Synchro Medical",
-   "device_name": "TOEGRIP, IMPLANT FOR PROXIMAL INTER-PHALANGEAL ARTHRODESIS",
    "decision_date": "2014-02-10",
+   "device_name": "TOEGRIP, IMPLANT FOR PROXIMAL INTER-PHALANGEAL ARTHRODESIS",
+   "k_number": "K133477",
    "product_code": "HTY"
   },
   "K141420": {
-   "k_number": "K141420",
    "applicant": "MedShape, Inc.",
-   "device_name": "FASTFORWARD",
    "decision_date": "2014-12-18",
+   "device_name": "FASTFORWARD",
+   "k_number": "K141420",
    "product_code": "HTN"
   },
   "K160264": {
-   "k_number": "K160264",
    "applicant": "Additive Orthopaedics, LLC",
-   "device_name": "Additive Orthopaedics Hammertoe Correction System",
    "decision_date": "2016-06-01",
+   "device_name": "Additive Orthopaedics Hammertoe Correction System",
+   "k_number": "K160264",
    "product_code": "HTY"
   }
  },
  "additive-orthopaedics-bunion-system": {
   "K120157": {
-   "k_number": "K120157",
    "applicant": "Orthohelix Surgical Designs, Inc.",
-   "device_name": "MINI MAXLOCK EXTREME PLATING SYSTEM",
    "decision_date": "2012-04-10",
+   "device_name": "MINI MAXLOCK EXTREME PLATING SYSTEM",
+   "k_number": "K120157",
    "product_code": "HRS"
   },
   "K131061": {
-   "k_number": "K131061",
    "applicant": "Nextremity Solutions",
-   "device_name": "RESTORE BUNION CORRECTION SYSTEM",
    "decision_date": "2013-08-28",
+   "device_name": "RESTORE BUNION CORRECTION SYSTEM",
+   "k_number": "K131061",
    "product_code": "JDR"
   },
   "K131445": {
-   "k_number": "K131445",
    "applicant": "Osteomed LP",
-   "device_name": "OSTEOMED EXTREMILOCK FOOT PLATING SYSTEM",
    "decision_date": "2013-06-18",
+   "device_name": "OSTEOMED EXTREMILOCK FOOT PLATING SYSTEM",
+   "k_number": "K131445",
    "product_code": "HRS"
   },
   "K141784": {
-   "k_number": "K141784",
    "applicant": "Ortho Solutions Limited",
-   "device_name": "ORTHO SOLUTIONS ULTOS PLATING SYSTEM",
    "decision_date": "2014-07-23",
+   "device_name": "ORTHO SOLUTIONS ULTOS PLATING SYSTEM",
+   "k_number": "K141784",
    "product_code": "HRS"
   },
   "K163593": {
-   "k_number": "K163593",
    "applicant": "Additive Orthopaedics, LLC",
-   "device_name": "Additive Orthopaedics Bunion System",
    "decision_date": "2017-06-20",
+   "device_name": "Additive Orthopaedics Bunion System",
+   "k_number": "K163593",
    "product_code": "HRS"
   }
  },
  "zimmer-biomet-tithon-staple-osseoti": {
   "K142292": {
-   "k_number": "K142292",
    "applicant": "Biomedical Enterprises, Inc.",
-   "device_name": "Speed, Speed Shift, Speed Titan, Speed Arc",
    "decision_date": "2014-11-17",
+   "device_name": "Speed, Speed Shift, Speed Titan, Speed Arc",
+   "k_number": "K142292",
    "product_code": "JDR"
   },
   "K151615": {
-   "k_number": "K151615",
    "applicant": "Biomet Manufacturing Corp",
-   "device_name": "TiTHON Staple with OsseoTi Technology",
    "decision_date": "2015-10-02",
+   "device_name": "TiTHON Staple with OsseoTi Technology",
+   "k_number": "K151615",
    "product_code": "JDR"
   }
  },
  "restor3d-veritas-reverse-shoulder-system": {
   "K193373": {
-   "k_number": "K193373",
    "applicant": "Biomet, Inc.",
-   "device_name": "Comprehensive\u00ae Reverse Shoulder",
    "decision_date": "2020-04-15",
+   "device_name": "Comprehensive\u00ae Reverse Shoulder",
+   "k_number": "K193373",
    "product_code": "PHX"
   },
   "K240591": {
@@ -4908,31 +5130,31 @@
    "product_code": "HSN"
   },
   "K243643": {
-   "k_number": "K243643",
    "applicant": "Restor3D",
-   "device_name": "restor3d Reverse Total Shoulder Arthroplasty System",
    "decision_date": "2025-05-19",
+   "device_name": "restor3d Reverse Total Shoulder Arthroplasty System",
+   "k_number": "K243643",
    "product_code": "PHX"
   },
   "K253992": {
-   "k_number": "K253992",
    "applicant": "Restor3D",
-   "device_name": "Veritas Reverse Total Shoulder System",
    "decision_date": "2026-05-07",
+   "device_name": "Veritas Reverse Total Shoulder System",
+   "k_number": "K253992",
    "product_code": "PHX"
   },
   "K260556": {
-   "k_number": "K260556",
    "applicant": "Restor3D",
-   "device_name": "Veritas Shoulder System",
    "decision_date": "2026-07-01",
+   "device_name": "Veritas Shoulder System",
+   "k_number": "K260556",
    "product_code": "PHX"
   },
   "K263421": {
-   "k_number": "K263421",
    "applicant": "restor3d, inc.",
-   "device_name": "Veritas Shoulder System",
    "decision_date": "2026-10-22",
+   "device_name": "Veritas Shoulder System",
+   "k_number": "K263421",
    "product_code": "PHX"
   }
  },
@@ -4945,91 +5167,91 @@
    "product_code": "JEY"
   },
   "K191028": {
-   "k_number": "K191028",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin Individual Patient Solutions",
    "decision_date": "2019-11-22",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "k_number": "K191028",
    "product_code": "JEY"
   },
   "K193280": {
-   "k_number": "K193280",
    "applicant": "Medcad",
-   "device_name": "MedCAD\u00ae AccuPlate\u00ae Patient-Specific Plate",
    "decision_date": "2021-02-12",
+   "device_name": "MedCAD\u00ae AccuPlate\u00ae Patient-Specific Plate",
+   "k_number": "K193280",
    "product_code": "JEY"
   },
   "K203282": {
-   "k_number": "K203282",
    "applicant": "Industrias Medicas Sampedro S.A.S",
-   "device_name": "TECHFIT Patient-Specific Maxillofacial System",
    "decision_date": "2021-05-19",
+   "device_name": "TECHFIT Patient-Specific Maxillofacial System",
+   "k_number": "K203282",
    "product_code": "JEY"
   },
   "K210731": {
-   "k_number": "K210731",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin Individual Patient Solutions",
    "decision_date": "2022-07-18",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "k_number": "K210731",
    "product_code": "JEY"
   },
   "K230398": {
-   "k_number": "K230398",
    "applicant": "Medcad",
-   "device_name": "MedCAD\u00ae AccuPlate\u00ae 3DTi Patient-Specific Plating System",
    "decision_date": "2023-09-26",
+   "device_name": "MedCAD\u00ae AccuPlate\u00ae 3DTi Patient-Specific Plating System",
+   "k_number": "K230398",
    "product_code": "JEY"
   },
   "K953385": {
-   "k_number": "K953385",
    "applicant": "Walter Lorenz Surgical, Inc.",
-   "device_name": "LORENZ 1.0MM, 1.5MM, 2.0MM SYSTEM",
    "decision_date": "1995-09-28",
+   "device_name": "LORENZ 1.0MM, 1.5MM, 2.0MM SYSTEM",
+   "k_number": "K953385",
    "product_code": "JEY"
   }
  },
  "kls-martin-ips-forearm-system": {
   "K170124": {
-   "k_number": "K170124",
    "applicant": "KLS Martin L.P.",
-   "device_name": "Level One Hand Plating System",
    "decision_date": "2017-03-09",
+   "device_name": "Level One Hand Plating System",
+   "k_number": "K170124",
    "product_code": "HRS"
   },
   "K192979": {
-   "k_number": "K192979",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin Individual Patient Solutions (IPS) Planning System",
    "decision_date": "2020-03-11",
+   "device_name": "KLS Martin Individual Patient Solutions (IPS) Planning System",
+   "k_number": "K192979",
    "product_code": "PBF"
   },
   "K210731": {
-   "k_number": "K210731",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin Individual Patient Solutions",
    "decision_date": "2022-07-18",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "k_number": "K210731",
    "product_code": "JEY"
   },
   "K222624": {
-   "k_number": "K222624",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin LINOS Wrist System",
    "decision_date": "2023-05-25",
+   "device_name": "KLS Martin LINOS Wrist System",
+   "k_number": "K222624",
    "product_code": "HRS"
   },
   "K250865": {
-   "k_number": "K250865",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin IPS Forearm System",
    "decision_date": "2025-11-14",
+   "device_name": "KLS Martin IPS Forearm System",
+   "k_number": "K250865",
    "product_code": "HRS"
   }
  },
  "enovis-djo-porous-patella-e-plus": {
   "K113756": {
-   "k_number": "K113756",
    "applicant": "Encore Medical L.P.",
-   "device_name": "HIGHLY CROSS LINKED VE CENTRAL PEG PATELLA HIGHLY CROSS LINKED VE TRI-PEG PATELLA HIGHLY CROSS LINKED VE METAL BACKED PA",
    "decision_date": "2012-03-14",
+   "device_name": "HIGHLY CROSS LINKED VE CENTRAL PEG PATELLA HIGHLY CROSS LINKED VE TRI-PEG PATELLA HIGHLY CROSS LINKED VE METAL BACKED PA",
+   "k_number": "K113756",
    "product_code": "OIY"
   },
   "K132624": {
@@ -5040,17 +5262,17 @@
    "product_code": "MBH"
   },
   "K212941": {
-   "k_number": "K212941",
    "applicant": "Encore Medical, L.P. Dba Djo Surgical",
-   "device_name": "Porous Patella",
    "decision_date": "2022-01-20",
+   "device_name": "Porous Patella",
+   "k_number": "K212941",
    "product_code": "MBH"
   },
   "K932246": {
-   "k_number": "K932246",
    "applicant": "Encore Orthopedics, Inc.",
-   "device_name": "FOUNDATION METAL-BACKED PATELLA",
    "decision_date": "1994-07-22",
+   "device_name": "FOUNDATION METAL-BACKED PATELLA",
+   "k_number": "K932246",
    "product_code": "JWH"
   }
  },
@@ -5063,65 +5285,65 @@
    "product_code": "MBH"
   },
   "K241597": {
-   "k_number": "K241597",
    "applicant": "Maxx Orthopedics, Inc.",
-   "device_name": "Freedom\u00ae Total Knee System - Porous Tibial Base Plate",
    "decision_date": "2025-02-13",
+   "device_name": "Freedom\u00ae Total Knee System - Porous Tibial Base Plate",
+   "k_number": "K241597",
    "product_code": "MBH"
   }
  },
  "maxx-freedom-metaphyseal-cones": {
   "K241597": {
-   "k_number": "K241597",
    "applicant": "Maxx Orthopedics, Inc.",
-   "device_name": "Freedom\u00ae Total Knee System - Porous Tibial Base Plate",
    "decision_date": "2025-02-13",
+   "device_name": "Freedom\u00ae Total Knee System - Porous Tibial Base Plate",
+   "k_number": "K241597",
    "product_code": "MBH"
   },
   "K252777": {
-   "k_number": "K252777",
    "applicant": "Maxx Orthopedics, Inc.",
-   "device_name": "Freedom Metaphyseal Cone Implants (Metaphyseal Cones)",
    "decision_date": "2025-10-31",
+   "device_name": "Freedom Metaphyseal Cone Implants (Metaphyseal Cones)",
+   "k_number": "K252777",
    "product_code": "MBH"
   }
  },
  "depuy-synthes-inhance-hybrid-anatomic-glenoid": {
   "K052472": {
-   "k_number": "K052472",
    "applicant": "DePuy Orthopaedics, Inc.",
-   "device_name": "DEPUY GLOBAL SHOULDER CROSSLINK GLENOID",
    "decision_date": "2005-10-06",
+   "device_name": "DEPUY GLOBAL SHOULDER CROSSLINK GLENOID",
+   "k_number": "K052472",
    "product_code": "KWS"
   },
   "K060694": {
-   "k_number": "K060694",
    "applicant": "Biomet Manufacturing Corp",
-   "device_name": "MODULAR HYBRID GLENOID",
    "decision_date": "2006-12-11",
+   "device_name": "MODULAR HYBRID GLENOID",
+   "k_number": "K060694",
    "product_code": "KWS"
   },
   "K202716": {
-   "k_number": "K202716",
    "applicant": "Ignite Orthopedics, LLC",
-   "device_name": "Ignite Anatomic Shoulder System",
    "decision_date": "2021-05-20",
+   "device_name": "Ignite Anatomic Shoulder System",
+   "k_number": "K202716",
    "product_code": "MBF"
   },
   "K212933": {
-   "k_number": "K212933",
    "applicant": "Depuy Ireland UC",
-   "device_name": "INHANCETM Hybrid Anatomic Glenoid Implant",
    "decision_date": "2022-06-08",
+   "device_name": "INHANCETM Hybrid Anatomic Glenoid Implant",
+   "k_number": "K212933",
    "product_code": "MBF"
   }
  },
  "depuy-synthes-attune-revision-cones-affixium-3dp": {
   "K100391": {
-   "k_number": "K100391",
    "applicant": "DePuy Orthopaedics, Inc.",
-   "device_name": "DEPUY UNIVERSAL GRIPTION TF CONES",
    "decision_date": "2010-09-29",
+   "device_name": "DEPUY UNIVERSAL GRIPTION TF CONES",
+   "k_number": "K100391",
    "product_code": "JWH"
   },
   "K143393": {
@@ -5132,54 +5354,54 @@
    "product_code": "MBH"
   },
   "K212746": {
-   "k_number": "K212746",
    "applicant": "Depuy Ireland UC",
-   "device_name": "ATTUNE Revision Cones",
    "decision_date": "2022-10-17",
+   "device_name": "ATTUNE Revision Cones",
+   "k_number": "K212746",
    "product_code": "MBH"
   },
   "K230295": {
-   "k_number": "K230295",
    "applicant": "Depuy Ireland UC",
-   "device_name": "ATTUNE\u00ae Revision Cones",
    "decision_date": "2023-03-10",
+   "device_name": "ATTUNE\u00ae Revision Cones",
+   "k_number": "K230295",
    "product_code": "MBH"
   }
  },
  "depuy-synthes-inhance-ignite-stemless-humeral-implant": {
   "K143552": {
-   "k_number": "K143552",
    "applicant": "Tornier, Inc.",
-   "device_name": "Simpliciti Shoulder System",
    "decision_date": "2015-03-04",
+   "device_name": "Simpliciti Shoulder System",
+   "k_number": "K143552",
    "product_code": "PKC"
   },
   "K171858": {
-   "k_number": "K171858",
    "applicant": "Zimmer GmbH",
-   "device_name": "Sidus Stem-Free Shoulder",
    "decision_date": "2017-12-18",
+   "device_name": "Sidus Stem-Free Shoulder",
+   "k_number": "K171858",
    "product_code": "PKC"
   },
   "K182516": {
-   "k_number": "K182516",
    "applicant": "Biomet Manufacturing Corp",
-   "device_name": "Comprehensive Nano Stemless Shoulder",
    "decision_date": "2019-04-22",
+   "device_name": "Comprehensive Nano Stemless Shoulder",
+   "k_number": "K182516",
    "product_code": "PKC"
   },
   "K202716": {
-   "k_number": "K202716",
    "applicant": "Ignite Orthopedics, LLC",
-   "device_name": "Ignite Anatomic Shoulder System",
    "decision_date": "2021-05-20",
+   "device_name": "Ignite Anatomic Shoulder System",
+   "k_number": "K202716",
    "product_code": "MBF"
   },
   "K203108": {
-   "k_number": "K203108",
    "applicant": "Ignite Orthopedics, LLC",
-   "device_name": "Ignite Stemless Anatomic Shoulder System",
    "decision_date": "2021-07-16",
+   "device_name": "Ignite Stemless Anatomic Shoulder System",
+   "k_number": "K203108",
    "product_code": "PKC"
   }
  },
@@ -5192,47 +5414,47 @@
    "product_code": "JWH"
   },
   "K230169": {
-   "k_number": "K230169",
    "applicant": "Encore Medical, L.P Dba Enovis",
-   "device_name": "EMPOWR Revision VVC+ (Varus / Valgus Constrained), e+ Tibial Insert",
    "decision_date": "2023-04-06",
+   "device_name": "EMPOWR Revision VVC+ (Varus / Valgus Constrained), e+ Tibial Insert",
+   "k_number": "K230169",
    "product_code": "JWH"
   },
   "K240324": {
-   "k_number": "K240324",
    "applicant": "Encore Medical, L.P. (Dba Enovis)",
-   "device_name": "EMPOWR Revision Symmetric Knee Cones",
    "decision_date": "2024-04-26",
+   "device_name": "EMPOWR Revision Symmetric Knee Cones",
+   "k_number": "K240324",
    "product_code": "JWH"
   },
   "K251241": {
-   "k_number": "K251241",
    "applicant": "Encore Medical L.P.",
-   "device_name": "EMPOWR Revision Knee\u0099 (EMPOWR Revision Knee\u0099 Symmetric TT Cones)",
    "decision_date": "2025-07-02",
+   "device_name": "EMPOWR Revision Knee\u0099 (EMPOWR Revision Knee\u0099 Symmetric TT Cones)",
+   "k_number": "K251241",
    "product_code": "JWH"
   }
  },
  "restor3d-pin-implants": {
   "K050259": {
-   "k_number": "K050259",
    "applicant": "Arthrex, Inc.",
-   "device_name": "ARTHREX BIO-PIN",
    "decision_date": "2005-05-27",
+   "device_name": "ARTHREX BIO-PIN",
+   "k_number": "K050259",
    "product_code": "HTY"
   },
   "K143618": {
-   "k_number": "K143618",
    "applicant": "Zimmer, Inc.",
-   "device_name": "Kirschner Wires, Steinmann Pins",
    "decision_date": "2015-02-06",
+   "device_name": "Kirschner Wires, Steinmann Pins",
+   "k_number": "K143618",
    "product_code": "HTY"
   },
   "K181180": {
-   "k_number": "K181180",
    "applicant": "OSSIO , Ltd.",
-   "device_name": "OSSIO\u0099 Pin Product Family",
    "decision_date": "2019-01-10",
+   "device_name": "OSSIO\u0099 Pin Product Family",
+   "k_number": "K181180",
    "product_code": "HTY"
   },
   "K191047": {
@@ -5243,26 +5465,26 @@
    "product_code": "PLF"
   },
   "K211789": {
-   "k_number": "K211789",
    "applicant": "Restor3D",
-   "device_name": "restor3d Pin Implants",
    "decision_date": "2022-01-04",
+   "device_name": "restor3d Pin Implants",
+   "k_number": "K211789",
    "product_code": "HTY"
   }
  },
  "restor3d-axiom-psr-titanium-resection-guides": {
   "K193432": {
-   "k_number": "K193432",
    "applicant": "3D Systems",
-   "device_name": "Vantage PSI System",
    "decision_date": "2020-11-09",
+   "device_name": "Vantage PSI System",
+   "k_number": "K193432",
    "product_code": "OYK"
   },
   "K223326": {
-   "k_number": "K223326",
    "applicant": "Restor3D",
-   "device_name": "Axiom PSR System",
    "decision_date": "2023-03-30",
+   "device_name": "Axiom PSR System",
+   "k_number": "K223326",
    "product_code": "OYK"
   }
  },
@@ -5275,169 +5497,169 @@
    "product_code": "MBH"
   },
   "K113550": {
-   "k_number": "K113550",
    "applicant": "Biomet Manufacturing Corp",
-   "device_name": "VANGUARD COMPLETE KNEE SYSTEM",
    "decision_date": "2012-02-29",
+   "device_name": "VANGUARD COMPLETE KNEE SYSTEM",
+   "k_number": "K113550",
    "product_code": "JWH"
   },
   "K141934": {
-   "k_number": "K141934",
    "applicant": "Lima Corporate S.P.A.",
-   "device_name": "PHYSICA KR KNEE SYSTEM",
    "decision_date": "2015-04-02",
+   "device_name": "PHYSICA KR KNEE SYSTEM",
+   "k_number": "K141934",
    "product_code": "JWH"
   },
   "K193284": {
-   "k_number": "K193284",
    "applicant": "Lima Corporate S.P.A.",
-   "device_name": "Physica LMC Knee System",
    "decision_date": "2020-01-31",
+   "device_name": "Physica LMC Knee System",
+   "k_number": "K193284",
    "product_code": "JWH"
   },
   "K201084": {
-   "k_number": "K201084",
    "applicant": "Lima Corporate S.P.A.",
-   "device_name": "Physica system",
    "decision_date": "2020-12-14",
+   "device_name": "Physica system",
+   "k_number": "K201084",
    "product_code": "MBH"
   },
   "K210554": {
-   "k_number": "K210554",
    "applicant": "Lima Corporate S.P.A.",
-   "device_name": "Physica system",
    "decision_date": "2021-04-06",
+   "device_name": "Physica system",
+   "k_number": "K210554",
    "product_code": "MBH"
   },
   "K213381": {
-   "k_number": "K213381",
    "applicant": "Lima Corporate S.P.A.",
-   "device_name": "Physica system",
    "decision_date": "2021-12-17",
+   "device_name": "Physica system",
+   "k_number": "K213381",
    "product_code": "JWH"
   }
  },
  "stryker-tornier-perform-reversed-glenoid-adaptis": {
   "K052906": {
-   "k_number": "K052906",
    "applicant": "Zimmer, Inc.",
-   "device_name": "ZIMMER TRABECULAR METAL REVERSE SHOULDER SYSTEM",
    "decision_date": "2005-12-19",
+   "device_name": "ZIMMER TRABECULAR METAL REVERSE SHOULDER SYSTEM",
+   "k_number": "K052906",
    "product_code": "PHX"
   },
   "K110708": {
-   "k_number": "K110708",
    "applicant": "Exactech, Inc.",
-   "device_name": "EQUINOXE REVERSE SHOULDER COMPRESSION SCREW / 38MM AND 42MM GLENOSPHERE / SUPERIOR AUGMENT GLENOID PLATE, 10 DEGREES...",
    "decision_date": "2011-04-01",
+   "device_name": "EQUINOXE REVERSE SHOULDER COMPRESSION SCREW / 38MM AND 42MM GLENOSPHERE / SUPERIOR AUGMENT GLENOID PLATE, 10 DEGREES...",
+   "k_number": "K110708",
    "product_code": "PHX"
   },
   "K161742": {
-   "k_number": "K161742",
    "applicant": "Tornier, Inc.",
-   "device_name": "Aequalis PerFORM Reversed, Aequalis PerFORM+ Reversed Glenoid",
    "decision_date": "2016-11-15",
+   "device_name": "Aequalis PerFORM Reversed, Aequalis PerFORM+ Reversed Glenoid",
+   "k_number": "K161742",
    "product_code": "PHX"
   },
   "K183696": {
-   "k_number": "K183696",
    "applicant": "Tornier, Inc.",
-   "device_name": "Aequalis PerFORM Reversed Glenoid, Aequalis PerFORM + Reversed Glenoid",
    "decision_date": "2019-01-30",
+   "device_name": "Aequalis PerFORM Reversed Glenoid, Aequalis PerFORM + Reversed Glenoid",
+   "k_number": "K183696",
    "product_code": "PHX"
   },
   "K213124": {
-   "k_number": "K213124",
    "applicant": "Tornier, Inc.",
-   "device_name": "Tomier Perform\u0099 Reversed Glenoid Cannulated Glenospheres",
    "decision_date": "2021-10-26",
+   "device_name": "Tomier Perform\u0099 Reversed Glenoid Cannulated Glenospheres",
+   "k_number": "K213124",
    "product_code": "PHX"
   },
   "K252788": {
-   "k_number": "K252788",
    "applicant": "Tornier, Inc.",
-   "device_name": "Tornier Perform\u0099 Reversed Monopost Glenoid (Perform Mono)",
    "decision_date": "2026-01-08",
+   "device_name": "Tornier Perform\u0099 Reversed Monopost Glenoid (Perform Mono)",
+   "k_number": "K252788",
    "product_code": "PHX"
   },
   "K260102": {
-   "k_number": "K260102",
    "applicant": "Stryker Corporation (Tornier, Inc.)",
-   "device_name": "Tornier Perform Reversed Glenoid and Tornier Perform Reversed Augmented Glenoid Shoulder System",
    "decision_date": "2026-06-12",
+   "device_name": "Tornier Perform Reversed Glenoid and Tornier Perform Reversed Augmented Glenoid Shoulder System",
+   "k_number": "K260102",
    "product_code": "PHX"
   }
  },
  "stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id": {
   "K211359": {
-   "k_number": "K211359",
    "applicant": "Tornier, Inc.",
-   "device_name": "Tornier Perform\u0099 Patient-Matched Primary Reversed Glenoid and BLUEPRINT\u0099 Patient Specific Instrumentation",
    "decision_date": "2021-11-12",
+   "device_name": "Tornier Perform\u0099 Patient-Matched Primary Reversed Glenoid and BLUEPRINT\u0099 Patient Specific Instrumentation",
+   "k_number": "K211359",
    "product_code": "PHX"
   },
   "K241491": {
-   "k_number": "K241491",
    "applicant": "Stryker Corporation (Tornier, S.A.S.)",
-   "device_name": "Blueprint Patient-Specific Instrumentation; Shoulder iD Primary Reversed Glenoid",
    "decision_date": "2024-10-10",
+   "device_name": "Blueprint Patient-Specific Instrumentation; Shoulder iD Primary Reversed Glenoid",
+   "k_number": "K241491",
    "product_code": "PHX"
   }
  },
  "exactech-vantage-3d-tibial-plates": {
   "K152217": {
-   "k_number": "K152217",
    "applicant": "Exactech, Inc.",
-   "device_name": "Exactech Vantage Total Ankle System",
    "decision_date": "2016-03-10",
+   "device_name": "Exactech Vantage Total Ankle System",
+   "k_number": "K152217",
    "product_code": "HSN"
   },
   "K230717": {
-   "k_number": "K230717",
    "applicant": "Exactech, Inc.",
-   "device_name": "Exactech\u00ae Vantage\u00ae Total Ankle System",
    "decision_date": "2023-10-12",
+   "device_name": "Exactech\u00ae Vantage\u00ae Total Ankle System",
+   "k_number": "K230717",
    "product_code": "HSN"
   }
  },
  "exactech-equinoxe-stemless-humeral-component": {
   "K173388": {
-   "k_number": "K173388",
    "applicant": "Exactech, Inc.",
-   "device_name": "Exactech Equinoxe Stemless Shoulder",
    "decision_date": "2018-03-09",
+   "device_name": "Exactech Equinoxe Stemless Shoulder",
+   "k_number": "K173388",
    "product_code": "PKC"
   },
   "K192097": {
-   "k_number": "K192097",
    "applicant": "Exactech, Inc.",
-   "device_name": "Exactech\u00ae Equinoxe\u00ae Stemless Humeral Components",
    "decision_date": "2020-04-29",
+   "device_name": "Exactech\u00ae Equinoxe\u00ae Stemless Humeral Components",
+   "k_number": "K192097",
    "product_code": "PKC"
   },
   "K250713": {
-   "k_number": "K250713",
    "applicant": "Exactech, Inc.",
-   "device_name": "Equinoxe\u00ae Humeral Reconstruction Prosthesis; Equinoxe\u00ae Stemless Shoulder Implants",
    "decision_date": "2025-12-01",
+   "device_name": "Equinoxe\u00ae Humeral Reconstruction Prosthesis; Equinoxe\u00ae Stemless Shoulder Implants",
+   "k_number": "K250713",
    "product_code": "KWT"
   }
  },
  "stryker-tornier-perform-humeral-stemless-nucleus": {
   "K220418": {
-   "k_number": "K220418",
    "applicant": "Tornier, Inc.",
-   "device_name": "Tornier Perform Humeral System \u0096 Stemless",
    "decision_date": "2022-09-14",
+   "device_name": "Tornier Perform Humeral System \u0096 Stemless",
+   "k_number": "K220418",
    "product_code": "PKC"
   }
  },
  "corentec-bencox-mirabo-z-cup-cortinium": {
   "K120924": {
-   "k_number": "K120924",
    "applicant": "Corentec Co., Ltd.",
-   "device_name": "BENCOX MIRABO CUP BENCOX MIRABO INSERT (STANDARD& ELEVATED TYES) BENCOX MIRABO CUP SCREW HOLE PLUG",
    "decision_date": "2012-09-10",
+   "device_name": "BENCOX MIRABO CUP BENCOX MIRABO INSERT (STANDARD& ELEVATED TYES) BENCOX MIRABO CUP SCREW HOLE PLUG",
+   "k_number": "K120924",
    "product_code": "LPH"
   },
   "K150790": {
@@ -5448,105 +5670,105 @@
    "product_code": "LPH"
   },
   "K162127": {
-   "k_number": "K162127",
    "applicant": "Corentec Co., Ltd.",
-   "device_name": "Bencox M Stem Lateralized & Bencox Mirabo Cup System",
    "decision_date": "2016-12-05",
+   "device_name": "Bencox M Stem Lateralized & Bencox Mirabo Cup System",
+   "k_number": "K162127",
    "product_code": "LPH"
   },
   "K172806": {
-   "k_number": "K172806",
    "applicant": "Corentec Co., Ltd.",
-   "device_name": "Bencox Mirabo Cup System",
    "decision_date": "2017-10-17",
+   "device_name": "Bencox Mirabo Cup System",
+   "k_number": "K172806",
    "product_code": "LPH"
   },
   "K182221": {
-   "k_number": "K182221",
    "applicant": "Corentec Co., Ltd.",
-   "device_name": "Bencox Mirabo Cup Multi Hole",
    "decision_date": "2019-04-01",
+   "device_name": "Bencox Mirabo Cup Multi Hole",
+   "k_number": "K182221",
    "product_code": "LPH"
   },
   "K182502": {
-   "k_number": "K182502",
    "applicant": "Exactech, Inc.",
-   "device_name": "Alteon Acetabular Cup System",
    "decision_date": "2019-03-13",
+   "device_name": "Alteon Acetabular Cup System",
+   "k_number": "K182502",
    "product_code": "LPH"
   },
   "K210614": {
-   "k_number": "K210614",
    "applicant": "Corentec Co., Ltd.",
-   "device_name": "BENCOX Mirabo Z Cup Cortinium",
    "decision_date": "2022-05-24",
+   "device_name": "BENCOX Mirabo Z Cup Cortinium",
+   "k_number": "K210614",
    "product_code": "LPH"
   },
   "K223223": {
-   "k_number": "K223223",
    "applicant": "Corentec Co., Ltd.",
-   "device_name": "BENCOX Mirabo Z Cup Cortinium",
    "decision_date": "2023-02-27",
+   "device_name": "BENCOX Mirabo Z Cup Cortinium",
+   "k_number": "K223223",
    "product_code": "LPH"
   }
  },
  "kls-martin-ips-distraction": {
   "K010139": {
-   "k_number": "K010139",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "ZURICH DISTRACTION SYSTEM",
    "decision_date": "2001-06-29",
+   "device_name": "ZURICH DISTRACTION SYSTEM",
+   "k_number": "K010139",
    "product_code": "MQN"
   },
   "K161470": {
-   "k_number": "K161470",
    "applicant": "KLS Martin L.P.",
-   "device_name": "Internal Distraction - Sterile",
    "decision_date": "2016-12-01",
+   "device_name": "Internal Distraction - Sterile",
+   "k_number": "K161470",
    "product_code": "MQN"
   },
   "K191028": {
-   "k_number": "K191028",
    "applicant": "KLS-Martin L.P.",
-   "device_name": "KLS Martin Individual Patient Solutions",
    "decision_date": "2019-11-22",
+   "device_name": "KLS Martin Individual Patient Solutions",
+   "k_number": "K191028",
    "product_code": "JEY"
   },
   "K220050": {
-   "k_number": "K220050",
    "applicant": "KLS Martin L.P.",
-   "device_name": "KLS Martin IPS Distraction",
    "decision_date": "2022-08-11",
+   "device_name": "KLS Martin IPS Distraction",
+   "k_number": "K220050",
    "product_code": "MQN"
   }
  },
  "nvision-trigon-ti-stand-alone-wedge-fixation-system": {
   "K140531": {
-   "k_number": "K140531",
    "applicant": "Wrightmedicaltechnologyinc",
-   "device_name": "BIOFOAM BONE WEDGE",
    "decision_date": "2014-07-09",
+   "device_name": "BIOFOAM BONE WEDGE",
+   "k_number": "K140531",
    "product_code": "HRS"
   },
   "K151256": {
-   "k_number": "K151256",
    "applicant": "Arthex, Inc.",
-   "device_name": "Arthrex BioSync\u00ae Bone Wedge",
    "decision_date": "2015-08-12",
+   "device_name": "Arthrex BioSync\u00ae Bone Wedge",
+   "k_number": "K151256",
    "product_code": "PLF"
   },
   "K161037": {
-   "k_number": "K161037",
    "applicant": "Life Spine, Inc.",
-   "device_name": "Tarsa-Link Stand-Alone Wedge Fixation System",
    "decision_date": "2016-08-15",
+   "device_name": "Tarsa-Link Stand-Alone Wedge Fixation System",
+   "k_number": "K161037",
    "product_code": "HRS"
   },
   "K192645": {
-   "k_number": "K192645",
    "applicant": "Nvision Biomedical Technologies, Inc.",
-   "device_name": "Trigon\u0099 Ti Stand-Alone Wedge Fixation System",
    "decision_date": "2019-12-23",
+   "device_name": "Trigon\u0099 Ti Stand-Alone Wedge Fixation System",
+   "k_number": "K192645",
    "product_code": "PLF"
   }
  },
@@ -5566,26 +5788,26 @@
    "product_code": "PLF"
   },
   "K240461": {
-   "k_number": "K240461",
    "applicant": "Ames Medical Prosthetic Solutions, S.A.U.",
-   "device_name": "OsteoSinter\u00ae EVANS and COTTON wedges and related accessories",
    "decision_date": "2024-12-06",
+   "device_name": "OsteoSinter\u00ae EVANS and COTTON wedges and related accessories",
+   "k_number": "K240461",
    "product_code": "PLF"
   },
   "K251791": {
-   "k_number": "K251791",
    "applicant": "Auxano Medical, LLC",
-   "device_name": "Auxano\u00ae Wedge Fixation System",
    "decision_date": "2025-09-25",
+   "device_name": "Auxano\u00ae Wedge Fixation System",
+   "k_number": "K251791",
    "product_code": "PLF"
   }
  },
  "ortho-development-bks-revision-trabecular-tibial-cone-augments": {
   "K053340": {
-   "k_number": "K053340",
    "applicant": "Zimmer Trabecular",
-   "device_name": "TRABECULAR METAL TIBIAL AND FEMORAL CONE AUGMENTS",
    "decision_date": "2006-02-27",
+   "device_name": "TRABECULAR METAL TIBIAL AND FEMORAL CONE AUGMENTS",
+   "k_number": "K053340",
    "product_code": "MBH"
   },
   "K102896": {
@@ -5596,17 +5818,17 @@
    "product_code": "MBH"
   },
   "K132312": {
-   "k_number": "K132312",
    "applicant": "Renovis Surgical Technologies, LLC",
-   "device_name": "RENOVIS TESERA TRABECULAR TECHNOLOGY (T3) ACETABULAR SHELL SYSTEM",
    "decision_date": "2014-04-11",
+   "device_name": "RENOVIS TESERA TRABECULAR TECHNOLOGY (T3) ACETABULAR SHELL SYSTEM",
+   "k_number": "K132312",
    "product_code": "LPH"
   },
   "K182085": {
-   "k_number": "K182085",
    "applicant": "Ortho Development Corporation",
-   "device_name": "Balanced Knee Revision System Trabecular Tibial Cone Augments",
    "decision_date": "2018-10-31",
+   "device_name": "Balanced Knee Revision System Trabecular Tibial Cone Augments",
+   "k_number": "K182085",
    "product_code": "JWH"
   }
  },
@@ -5619,125 +5841,109 @@
    "product_code": "MBH"
   },
   "K191084": {
-   "k_number": "K191084",
    "applicant": "Optimotion Implants, LLC",
-   "device_name": "The Optimotion Blue Total Knee System",
    "decision_date": "2020-04-07",
+   "device_name": "The Optimotion Blue Total Knee System",
+   "k_number": "K191084",
    "product_code": "MBH"
   },
   "K220049": {
-   "k_number": "K220049",
    "applicant": "Optimotion Implants, LLC",
-   "device_name": "Optimotion Implants Porous Metal-Backed Patella",
    "decision_date": "2022-03-14",
+   "device_name": "Optimotion Implants Porous Metal-Backed Patella",
+   "k_number": "K220049",
    "product_code": "MBH"
   }
  },
  "3d-systems-vsp-system-titanium-cmf-surgical-guides": {
   "K192192": {
-   "k_number": "K192192",
    "applicant": "3D Systems",
-   "device_name": "VSP System",
    "decision_date": "2020-02-26",
+   "device_name": "VSP System",
+   "k_number": "K192192",
    "product_code": "DZJ"
   },
   "K210347": {
-   "k_number": "K210347",
    "applicant": "3D Systems",
-   "device_name": "VSP System",
    "decision_date": "2021-04-26",
+   "device_name": "VSP System",
+   "k_number": "K210347",
    "product_code": "DZJ"
   },
   "K261826": {
-   "k_number": "K261826",
    "applicant": "3D Systems, Inc.",
-   "device_name": "VSP System (Titanium Palatal Splint)",
    "decision_date": "2026-06-03",
+   "device_name": "VSP System (Titanium Palatal Splint)",
+   "k_number": "K261826",
    "product_code": "DZJ"
   }
  },
  "redpoint-medical-better-bunion-titanium-psi-guides": {
   "K211244": {
-   "k_number": "K211244",
    "applicant": "3D Systems",
-   "device_name": "VSP\u00ae Orthopedics System",
    "decision_date": "2021-11-10",
+   "device_name": "VSP\u00ae Orthopedics System",
+   "k_number": "K211244",
    "product_code": "PBF"
   },
   "K220717": {
-   "k_number": "K220717",
    "applicant": "Redpoint Medical, LLC",
-   "device_name": "RedPoint Medical's Better Bunion System",
    "decision_date": "2022-06-09",
+   "device_name": "RedPoint Medical's Better Bunion System",
+   "k_number": "K220717",
    "product_code": "PBF"
   }
  },
  "medcad-accuplan-accustride-titanium-psi-guides": {
   "K223024": {
-   "k_number": "K223024",
    "applicant": "Medcad",
-   "device_name": "MedCAD AccuPlan System",
    "decision_date": "2023-03-07",
+   "device_name": "MedCAD AccuPlan System",
+   "k_number": "K223024",
    "product_code": "DZJ"
   },
   "K223421": {
-   "k_number": "K223421",
    "applicant": "Medcad",
-   "device_name": "MedCAD AccuPlan Orthopedics System",
    "decision_date": "2023-09-20",
+   "device_name": "MedCAD AccuPlan Orthopedics System",
+   "k_number": "K223421",
    "product_code": "PBF"
   },
   "K241811": {
-   "k_number": "K241811",
    "applicant": "Medcad",
-   "device_name": "MedCAD\u00ae AccuStride\u0099 System",
    "decision_date": "2025-03-13",
+   "device_name": "MedCAD\u00ae AccuStride\u0099 System",
+   "k_number": "K241811",
    "product_code": "PBF"
   },
   "K251709": {
-   "k_number": "K251709",
    "applicant": "Medcad",
-   "device_name": "MedCAD\u00ae AccuStride\u0099 System",
    "decision_date": "2025-11-04",
+   "device_name": "MedCAD\u00ae AccuStride\u0099 System",
+   "k_number": "K251709",
    "product_code": "PBF"
   },
   "K252064": {
-   "k_number": "K252064",
    "applicant": "Medcad",
-   "device_name": "MedCAD\u00ae AccuStride\u0099 System",
    "decision_date": "2026-03-27",
+   "device_name": "MedCAD\u00ae AccuStride\u0099 System",
+   "k_number": "K252064",
    "product_code": "PBF"
-  }
- },
- "nuvasive-mod-ex-xlif-expandable": {
-  "K203714": {
-   "k_number": "K203714",
-   "applicant": "Nu Vasive, Incorporated",
-   "device_name": "NuVasive Thoracolumbar Interbody Systems: NuVasive CoRoent Thoracolumbar System, NuVasive CoRoent XL Interfixated System, Brigade System, Brigade Lateral System, BASE Interfixated Titanium System, Coalesce Thoracolumbar Interbody Fusion System, NuVasive Cohere Thoracolumbar Interbody System, NuVasive Modulus XLIF Interbody System, NuVasive Modulus TLIF Interbody System, NuVasive Modulus ALIF System, NuVasive Attrax Putty",
-   "decision_date": "2021-12-23",
-   "product_code": "MAX"
-  },
-  "K220478": {
-   "applicant": "Nu Vasive, Incorporated",
-   "decision_date": "2022-06-21",
-   "device_name": "NuVasive MOD-EX XLIF Interbody System, NuVasive MOD-EX XLIF Plated 2.0 Interbody System",
-   "k_number": "K220478",
-   "product_code": "MAX"
   }
  },
  "choicespine-tiger-shark-cervical-stealth-octane": {
   "K091531": {
-   "k_number": "K091531",
    "applicant": "Choice Spine, Llp",
-   "device_name": "CHOICE SPINE CERVICAL INTERBODY SPACER SYSTEM CHOICE SPINE CERVICAL INTERBODY SPACER",
    "decision_date": "2009-11-02",
+   "device_name": "CHOICE SPINE CERVICAL INTERBODY SPACER SYSTEM CHOICE SPINE CERVICAL INTERBODY SPACER",
+   "k_number": "K091531",
    "product_code": "ODP"
   },
   "K183397": {
-   "k_number": "K183397",
    "applicant": "Choicespine, LP",
-   "device_name": "ChoiceSpine Stealth Cervical Spacer System",
    "decision_date": "2019-03-06",
+   "device_name": "ChoiceSpine Stealth Cervical Spacer System",
+   "k_number": "K183397",
    "product_code": "ODP"
   },
   "K191621": {
@@ -5748,10 +5954,10 @@
    "product_code": "ODP"
   },
   "K201643": {
-   "k_number": "K201643",
    "applicant": "Choice Spine, LLC",
-   "device_name": "ChoiceSpine Tiger Shark Cervical Spacer System",
    "decision_date": "2020-12-22",
+   "device_name": "ChoiceSpine Tiger Shark Cervical Spacer System",
+   "k_number": "K201643",
    "product_code": "ODP"
   }
  }

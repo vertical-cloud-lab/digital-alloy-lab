@@ -2,7 +2,7 @@ slug: medtronic-titan-endoskeleton-am
 part: 'ENDOSKELETON® TL: Interbody Fusion Device 12 Degree 55 (M/L) 26 (A/P) 12 mm; modeled 55 x 26 mm, 12 mm tall,
   12 deg (3D-printed Ti-6Al-4V ELI)'
 catalog_id: medtronic-titan-endoskeleton-am
-generated_utc: '2026-12-17T23:45:36Z'
+generated_utc: '2026-12-18T00:08:31Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -102,7 +102,7 @@ plausible_features:
 - outline
 - graft windows and side windows
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 55 (S7 GUDID device_sizes of 'ENDOSKELETON® TL | Interbody Fusion Device 12 Degree 55...)

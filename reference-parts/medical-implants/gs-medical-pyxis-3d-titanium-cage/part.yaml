@@ -1,7 +1,7 @@
 slug: gs-medical-pyxis-3d-titanium-cage
 part: PYXIS 3D cervical cage, 6 mm tall, 4 deg; modeled 15 x 13 mm, 6 mm tall, 4 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: gs-medical-pyxis-3d-titanium-cage
-generated_utc: '2026-12-17T23:43:14Z'
+generated_utc: '2026-12-18T00:07:01Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (lordosis, H); the rest is typical
@@ -73,7 +73,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - lordosis 4 (S2 (stated 0, 4, 8 deg))
@@ -90,11 +90,11 @@ model:
   - 15.0
   - 13.0
   - 6.0
-  volume_mm3: 785.5
+  volume_mm3: 760.2
   valid_solid: true
-  mass_g_in_original_material: 3.5
-  mass_g_in_AlSi10Mg: 2.1
-  stl_triangles: 848
+  mass_g_in_original_material: 3.4
+  mass_g_in_AlSi10Mg: 2.0
+  stl_triangles: 1104
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

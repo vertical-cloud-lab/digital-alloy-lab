@@ -22,7 +22,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; central window and teeth cut from it.
+Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; central window, teeth and the anterior inserter hole cut from it.
 
 ## Dimensions
 
@@ -36,6 +36,7 @@ Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; centr
 | `win_l` | 8 mm | est.: central graft window | +-2 |
 | `win_w` | 6 mm | est. | +-1.5 |
 | `inserter_d` | 3 mm | est.: inserter hole at the anterior face | +-0.5 |
+| `inserter_depth` | 4 mm | est.: through the anterior wall into the graft window | +-1 |
 | `tooth_pitch` | 1 mm | est.: endplate teeth | +-0.4 |
 | `tooth_depth` | 0.6 mm | est. | +-0.2 |
 
@@ -57,7 +58,7 @@ Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; centr
 
 ## Model and FT-1
 
-- Bounding box 17.0 × 14.0 × 6.0 mm, volume 0.9 cm³ (3.9 g in Ti-6Al-4V by handbook density; 2.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 17.0 × 14.0 × 6.0 mm, volume 0.8 cm³ (3.8 g in Ti-6Al-4V by handbook density; 2.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 1.83 (up axis z, height 6.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 1.83 (up axis z, height 6.0 mm)
@@ -67,7 +68,7 @@ Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; centr
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size; print the whole cage and the lattice coupon.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall) and D25 (24.8 mm, 15 mm tall). Print the whole cage lying flat, and the lattice coupon.
 
 ## Regulatory route
 

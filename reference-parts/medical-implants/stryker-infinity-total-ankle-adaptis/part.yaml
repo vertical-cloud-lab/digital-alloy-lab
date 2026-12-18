@@ -1,11 +1,11 @@
 slug: stryker-infinity-total-ankle-adaptis
-part: Stryker Infinity total ankle with Adaptis, tibial tray (porous Ti, tray with two bars)
+part: Stryker INFINITY total ankle with ADAPTIS, tibial tray size 3 (porous Ti, tray with three pegs)
 catalog_id: stryker-infinity-total-ankle-adaptis
-generated_utc: '2026-12-17T22:19:14Z'
+generated_utc: '2026-12-17T23:59:31Z'
 fidelity:
   grade: D
-  reason: the sources give no dimensions; the tray is a typical total-ankle tibial component size and the fixation
-    features are plausible
+  reason: the sources give no tray dimensions (GUDID, S4, lists sizes 1-5 by number only); the tray is a typical
+    total-ankle tibial component size; the three-peg layout is stated (S3) but the peg sizes are est.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: 3D printing (powder bed fusion assumed; not named)
@@ -17,7 +17,7 @@ sources:
     date: '2025'
     url: https://www.stryker.com/us/en/foot-and-ankle/products/infinity.html
     license: copyrighted, cited only
-    used_for: 'company page: Adaptis porous metal, 3D printed monoblock tibial tray and talar dome options'
+    used_for: 'company page: ADAPTIS porous metal, 3D printed monoblock tibial tray and talar dome options'
   S2:
     title: openFDA INFINITY Total Ankle 510(k) records
     org: FDA
@@ -25,26 +25,36 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=device_name:%22infinity%22+AND+device_name:%22ankle%22
     license: US-gov public record
     used_for: supporting source
+  S3:
+    title: INFINITY with ADAPTIS Technology Total Ankle System, operative technique (p. 31, Tibial Peg Broaching)
+    org: Stryker
+    date: '2023'
+    url: https://www.stryker.com/content/dam/stryker/foot-and-ankle/products/infin/resources/Infinity-with-Adaptis-Technology-Operative-Technique.pdf
+    license: copyrighted, cited only
+    used_for: 'fixation: three tibial pegs, one posterior and two anterior (posterior and anterior peg broaches;
+      ''ensuring all three pegs'')'
+  S4:
+    title: 'GUDID record 33680003: INFINITY ADAPTIS Tibial Tray, Size: 3 (510(k) K181557)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2233680003%22
+    license: US-gov public record
+    used_for: modeled size 3; trays come in sizes 1-5 (long options for 3-5) with no millimeters; clearance K181557
 dimensions:
   ML:
     value: 38.0
     unit: mm
-    source: 'est.: tibial component width of a mid-size total ankle (typically 30-45 mm)'
+    source: 'est.: anterior width of a mid-size total ankle tibial tray (typically 30-45 mm)'
     uncertainty: +-6
-  AP_back:
-    value: 28.0
+  ML_post:
+    value: 31.0
     unit: mm
-    source: 'est.: posterior edge length'
+    source: 'est.: posterior width (the tray is a rounded trapezoid, wider in front)'
     uncertainty: +-5
   AP:
     value: 33.0
     unit: mm
     source: 'est.: anterior-posterior depth of the tray'
-    uncertainty: +-5
-  ML_post:
-    value: 31.0
-    unit: mm
-    source: 'est.: posterior width (the tray is a rounded trapezoid, wider in front)'
     uncertainty: +-5
   t:
     value: 4.0
@@ -56,62 +66,79 @@ dimensions:
     unit: mm
     source: 'est.: corner radius'
     uncertainty: +-2
-  bar_w:
-    value: 3.5
+  n_pegs:
+    value: 3
+    unit: count
+    source: 'S3 (stated): one posterior and two anterior tibial pegs'
+    uncertainty: exact
+  peg_d:
+    value: 5.0
     unit: mm
-    source: 'est.: fixation bar width'
-    uncertainty: +-1
-  bar_h:
-    value: 7.0
+    source: 'est.: peg diameter (not stated in S3)'
+    uncertainty: +-1.5
+  peg_len:
+    value: 6.5
     unit: mm
-    source: 'est.: fixation bar height above the tray'
+    source: 'est.: peg length above the tray'
     uncertainty: +-2
-  bar_x:
+  peg_ant_x:
+    value: 9.0
+    unit: mm
+    source: 'est.: anterior pegs either side of the midline'
+    uncertainty: +-3
+  peg_ant_y:
     value: 8.0
     unit: mm
-    source: 'est.: bar offset from the midline'
+    source: 'est.: anterior pegs set back from the anterior edge'
+    uncertainty: +-3
+  peg_post_y:
+    value: 7.0
+    unit: mm
+    source: 'est.: posterior peg on the midline, set in from the posterior edge'
     uncertainty: +-3
 plausible_features:
 - rounded-trapezoid tray
-- two fixation bars on the bone side
+- peg diameter, length and exact positions
 - material grade (est.)
 - porous scaffold drawn solid
 pins_down:
 - a 3D-printed single monoblock porous-metal tibial tray (S1)
+- 'three tibial pegs: one posterior on the midline and two anterior (S3)'
+- tibial trays in sizes 1-5, long options for 3-5, cleared under K181557 (S4)
 still_guessed:
-- every dimension (tray size, thickness, stem or peg size and position), and the material grade where marked est.
+- every dimension (tray size, thickness, peg size and position), and the material grade where marked est.
 model:
   bbox_mm:
   - 36.883
   - 33.0
-  - 10.99
-  volume_mm3: 5557.4
+  - 10.5
+  volume_mm3: 4835.3
   valid_solid: true
-  mass_g_in_original_material: 24.6
-  mass_g_in_AlSi10Mg: 14.8
-  stl_triangles: 796
+  mass_g_in_original_material: 21.4
+  mass_g_in_AlSi10Mg: 12.9
+  stl_triangles: 1786
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.0009
+      scale: 1.0476
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 36.88
       - 33.0
-      height_mm: 10.99
+      height_mm: 10.5
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 0.8183
       up_axis: z
       footprint_dia_mm: 43.75
-      height_mm: 10.99
+      height_mm: 10.5
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.4754
       up_axis: z
       footprint_dia_mm: 43.75
-      height_mm: 10.99
+      height_mm: 10.5
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:
@@ -125,7 +152,7 @@ files:
   step: stryker-infinity-total-ankle-adaptis.step
   stl: stryker-infinity-total-ankle-adaptis.stl
   render: render.png
-section_suggestion: The tray plate with 5 mm of the stem or pegs, printed flat.
+section_suggestion: The whole tray, lying flat with the pegs up.
 field:
   field: medical-implants
   regulator: FDA 510(k) (Adaptis K-number not identified)

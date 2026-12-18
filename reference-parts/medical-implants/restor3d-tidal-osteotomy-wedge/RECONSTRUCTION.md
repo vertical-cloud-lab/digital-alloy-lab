@@ -2,7 +2,7 @@
 
 Opened into a cut in the foot (an Evans calcaneal lengthening) and struck home by the plate on its thick end, it holds the correction while graft in the window and the porous body integrate.
 
-Catalog row `restor3d-tidal-osteotomy-wedge` in [`../catalog.md`](../catalog.md). Process additive manufacturing (process not named), material Ti-6Al-4V. **Fidelity B**: the GUDID record 1101-20181018 (S2) states the 10 mm thickness and the medium footprint, and its catalog number codes the footprint as 20 x 18 mm; the thin end, window and strike plate are est.
+Catalog row `restor3d-tidal-osteotomy-wedge` in [`../catalog.md`](../catalog.md). Process LPBF (S3: laser powder bed fusion of titanium alloy), material Ti-6Al-4V. **Fidelity B**: the GUDID record 1101-20181018 (S2) states the 10 mm thickness of the medium Evans wedge and restor3d's sizing table (S3) states its 18 mm width and 20 mm depth; the thin end, window and strike plate are est.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-tidal-osteotomy-wedge.step`, `restor3d-tidal-osteotomy-wedge.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -14,6 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [510(k) summary K191047 ADI TiDAL Osteotomy Wedge](https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191047.pdf) (FDA, 2019-11-05) | US-gov public record | 510(k) summary: Ti-6Al-4V additive, circular graft window, varied footprints and heights |
 | S2 | [GUDID record 1101-20181018: Titanium (Ti-6AI-4V) Wedge, Evans, Medium Footprint, 10mm Thickness (restor3d Osteotomy Wedge, K191047)](https://api.fda.gov/device/udi.json?search=version_or_model_number:%221101-20181018%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | 10 mm thickness (stated) and the 20 x 18 mm medium footprint (the catalog number's size code) of the modeled Evans wedge |
+| S3 | [TIDAL Osteotomy Wedge System, Evans and Cotton Wedges brochure (MKG-10019 Rev 00, sizing options); public copy hosted by The Spine Market Group](https://thespinemarketgroup.com/wp-content/uploads/2023/01/restor3d-osteotomy_wedges-brochure.restor3d.pdf) (restor3d, 2021) | copyrighted, cited only | Evans wedge footprints (width x depth 16 x 18, 18 x 20, 20 x 22 mm; 8-12 mm thick in 2 mm steps); laser powder bed fusion of titanium alloy; central graft aperture |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -25,8 +26,8 @@ Trapezoidal wedge from medlib.wedge, a round vertical bore for graft, and a smal
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `L` | 20 mm | S2 GUDID 1101-20181018: medium footprint, read from the size code 2018 in the catalog number (20 x 18 mm); taken along the taper | +-1 |
-| `W` | 18 mm | S2 GUDID 1101-20181018: medium footprint, read from the size code 2018 in the catalog number; the width across | +-1 |
+| `L` | 20 mm | S3 sizing table (stated: medium Evans depth 20 mm), the length along the taper; agrees with the size code 2018 of S2 | exact |
+| `W` | 18 mm | S3 sizing table (stated: medium Evans width 18 mm), across the wedge | exact |
 | `t_big` | 10 mm | S2 GUDID 1101-20181018 (stated: 10mm Thickness), taken at the thick end | exact |
 | `t_small` | 3 mm | est.: thin edge (not in S1 or S2) | +-1 |
 | `win_d` | 8 mm | est.: round graft window diameter (S1: circular window) | +-2 |
@@ -36,11 +37,11 @@ Trapezoidal wedge from medlib.wedge, a round vertical bore for graft, and a smal
 
 - single continuous additively manufactured Ti-6Al-4V piece with a circular graft window (S1)
 - Evans wedges in small, medium and large footprints, 8-12 mm thick; this one medium, 10 mm (S2)
+- medium Evans footprint 18 mm wide by 20 mm deep; made by laser powder bed fusion (S3)
 
 ## Still guessed
 
 - the thin-end height
-- the footprint decoding (from the catalog number, not stated in words)
 - window and strike plate
 - **Plausible, not from evidence:** thin-end height (wedge angle)
 - **Plausible, not from evidence:** strike plate size

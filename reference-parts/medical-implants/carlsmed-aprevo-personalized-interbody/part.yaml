@@ -2,7 +2,7 @@ slug: carlsmed-aprevo-personalized-interbody
 part: 'No catalog sizes: each device is made for one patient level; modeled 36 x 27 mm, 12 mm tall, 8 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: carlsmed-aprevo-personalized-interbody
-generated_utc: '2026-12-17T23:52:51Z'
+generated_utc: '2026-12-18T00:05:07Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -103,7 +103,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - 'none: no size is stated in the sources read'
@@ -121,11 +121,11 @@ model:
   - 36.0
   - 27.0
   - 12.0
-  volume_mm3: 6006.6
+  volume_mm3: 5905.4
   valid_solid: true
-  mass_g_in_original_material: 26.6
-  mass_g_in_AlSi10Mg: 16.0
-  stl_triangles: 960
+  mass_g_in_original_material: 26.2
+  mass_g_in_AlSi10Mg: 15.8
+  stl_triangles: 1238
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

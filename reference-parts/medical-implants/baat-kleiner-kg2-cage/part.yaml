@@ -2,7 +2,7 @@ slug: baat-kleiner-kg2-cage
 part: 'Kleiner KG2 System: typical posterior lumbar interbody cage, 26 x 10 mm, 10 mm tall, 5 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: baat-kleiner-kg2-cage
-generated_utc: '2026-12-17T23:43:53Z'
+generated_utc: '2026-12-18T00:06:05Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -67,7 +67,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - 'none: no size is stated in the sources read'

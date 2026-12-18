@@ -1,7 +1,7 @@
 slug: intelivation-advantage-c-ti3d
 part: Advantage-C Ti3D 10 x 14 x 8 mm, 0 deg; modeled 14 x 10 mm, 8 mm tall, 0 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: intelivation-advantage-c-ti3d
-generated_utc: '2026-12-17T23:43:25Z'
+generated_utc: '2026-12-18T00:07:11Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -67,7 +67,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 14 (S3 (stated))
@@ -84,11 +84,11 @@ model:
   - 14.0
   - 10.0
   - 8.0
-  volume_mm3: 839.1
+  volume_mm3: 819.7
   valid_solid: true
-  mass_g_in_original_material: 3.7
+  mass_g_in_original_material: 3.6
   mass_g_in_AlSi10Mg: 2.2
-  stl_triangles: 788
+  stl_triangles: 1044
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

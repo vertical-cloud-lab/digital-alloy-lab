@@ -1,11 +1,11 @@
 slug: medtronic-artic-3d-ti-tionic-and-adaptix
-part: Medtronic ARTiC-L 3D Ti TLIF/PLIF cage, 12 x 25 mm, 8 mm, 5 deg (AM Ti-6Al-4V ELI)
+part: Medtronic ARTiC-L 3D Ti cage 56301105, 12 x 30 mm, 11 mm, 5 deg (AM Ti-6Al-4V ELI)
 catalog_id: medtronic-artic-3d-ti-tionic-and-adaptix
-generated_utc: '2026-12-17T22:20:29Z'
+generated_utc: '2026-12-17T23:56:54Z'
 fidelity:
-  grade: C
-  reason: footprint, height and lordosis come from the GUDID description string (S4), whose number order is inferred;
-    nose, windows and teeth are plausible
+  grade: B
+  reason: width, length, height and lordosis are one GUDID record's stated size (S6); nose, windows and teeth are
+    plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (AM; process not named)
@@ -17,7 +17,7 @@ sources:
     date: '2017-10-05'
     url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171689.pdf
     license: US-gov public record
-    used_for: 510(k) summary
+    used_for: 'ARTiC-L 3D Ti with TiONIC: AM Ti-6Al-4V ELI per ASTM F3001'
   S2:
     title: ARTiC 3D Ti 510(k) summary
     org: US FDA
@@ -38,7 +38,7 @@ sources:
     date: 2026-12
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22ARTiC%22&limit=100
     license: US-gov public record
-    used_for: size strings
+    used_for: the ARTiC size list (brand search)
   S5:
     title: openFDA 510(k) database record for K171689 (decision date, applicant, product code)
     org: US FDA
@@ -46,29 +46,37 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K171689%22
     license: US-gov public record
     used_for: decision date and applicant
+  S6:
+    title: 'GUDID record 56301105: ARTiC-L 3D Ti Spinal System with TiONIC Technology, SPACER 56301105 12W 30MM
+      X 11MM 5 DG TI'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2256301105%22
+    license: US-gov public record
+    used_for: width, length, height and lordosis of the modeled size
 dimensions:
   L:
-    value: 25.0
+    value: 30.0
     unit: mm
-    source: S4 GUDID string (stated length 25-30 mm)
+    source: S6 GUDID 56301105 (stated 30 mm length)
     uncertainty: exact
   W:
     value: 12.0
     unit: mm
-    source: S4 GUDID string (stated width 12 mm)
+    source: S6 GUDID 56301105 (stated 12W)
     uncertainty: exact
   H:
-    value: 8.0
+    value: 11.0
     unit: mm
-    source: S4 GUDID string (8-15 mm high); taken as the tall (leading) end, est.
-    uncertainty: +-1
+    source: S6 GUDID 56301105 (stated 11 mm height); taken as the tall end, est.
+    uncertainty: exact
   lordosis:
     value: 5.0
     unit: deg
-    source: S4 GUDID string (stated)
+    source: S6 GUDID 56301105 (stated 5 deg)
     uncertainty: exact
   window_l:
-    value: 12.5
+    value: 15.0
     unit: mm
     source: 'est.: central graft window, about 50 % of the length'
     uncertainty: +-3
@@ -93,49 +101,50 @@ plausible_features:
 - endplate teeth
 - inserter hole
 pins_down:
-- 12 mm width, 25-30 mm length, 8-15 mm height, 5 deg (S4)
+- 12 mm wide, 30 mm long, 11 mm, 5 deg (S6, GUDID 56301105)
 still_guessed:
+- whether 11 mm is the tall end
 - nose shape
 - window sizes
 - porous endplate structure
 model:
   bbox_mm:
-  - 25.0
+  - 30.0
   - 12.0
-  - 7.919
-  volume_mm3: 1184.6
+  - 11.0
+  volume_mm3: 2127.4
   valid_solid: true
-  mass_g_in_original_material: 5.2
-  mass_g_in_AlSi10Mg: 3.2
-  stl_triangles: 1572
+  mass_g_in_original_material: 9.4
+  mass_g_in_AlSi10Mg: 5.7
+  stl_triangles: 1040
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.3891
+      scale: 1.0
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 25.0
+      - 30.0
       - 12.0
-      height_mm: 7.92
+      height_mm: 11.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.3427
+      scale: 1.1404
       up_axis: z
-      footprint_dia_mm: 26.66
-      height_mm: 7.92
+      footprint_dia_mm: 31.39
+      height_mm: 11.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.8013
-      up_axis: y
-      footprint_dia_mm: 25.96
-      height_mm: 12.0
+      scale: 0.6626
+      up_axis: z
+      footprint_dia_mm: 31.39
+      height_mm: 11.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:
   - T3 (112 x 51 mm, 11 mm tall)
   - D40 (39.8 mm, 15 mm tall)
-  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
   best_scale: 1.0
   fine_features:
   - none flagged

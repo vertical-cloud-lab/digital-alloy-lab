@@ -1,8 +1,8 @@
-# Corin Trinity EVO acetabular shell, 54 mm typical size (AM porous titanium alloy, K242744): reconstruction
+# Corin Trinity EVO acetabular shell, 54 mm, taper size 4 (AM porous titanium alloy, K242744): reconstruction
 
 The cementless acetabular component of a total hip: pressed into the reamed acetabulum and held by bone ingrowth into its porous (optionally calcium phosphate coated) outer layer and optional screws, it carries a polyethylene or CoCr dual-mobility liner for the femoral head.
 
-Catalog row `corin-trinity-evo-acetabular-shell` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additively manufactured porous outer structure; process and alloy grade not named), material Ti-6Al-4V. **Fidelity D**: only the size range is known (secondary listing; S1 says it matches the predicate), so the 54 mm shell is a typical part of its class; wall, holes and liner seat are plausible
+Catalog row `corin-trinity-evo-acetabular-shell` in [`../catalog.md`](../catalog.md). Process powder bed fusion (S1: additively manufactured porous outer structure; process and alloy grade not named), material Ti-6Al-4V. **Fidelity B**: the 54 mm outer diameter of the modeled shell is stated in its GUDID record (S3); wall, holes and liner seat are plausible
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `corin-trinity-evo-acetabular-shell.step`, `corin-trinity-evo-acetabular-shell.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -14,18 +14,19 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Trinity EVO Acetabular Shell 510(k) summary](https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242744.pdf) (US FDA, 2025-06-05) | US-gov public record | additively manufactured porous outer structure, optional calcium phosphate coating, size range identical to the predicate Trinity PLUS, liners and screws |
 | S2 | [GUDID record, Corin Trinity PLUS Acetabular Shell](https://accessgudid.nlm.nih.gov/devices/05055343898123) (US FDA / NLM, 2026-12) | US-gov public record | the predicate Trinity PLUS has a 48 mm shell (taper size 2); not used for the modeled size |
+| S3 | [GUDID record CO76.3253.000.00: Trinity EVO Cup Ø54mm Taper Size 4 uncoated](https://api.fda.gov/device/udi.json?search=version_or_model_number:%22CO76.3253.000.00%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | the 54 mm outer diameter of the modeled shell |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-Hemispherical shell, 54 mm OD (est.) with an estimated 3.5 mm wall, radial screw holes, an apical hole, a conical liner seat and anti-rotation scallops at the rim (medlib.acetabular_shell).
+Hemispherical shell, 54 mm OD (S3) with an estimated 3.5 mm wall, radial screw holes, an apical hole, a conical liner seat and anti-rotation scallops at the rim (medlib.acetabular_shell).
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `od` | 54 mm | est.: a mid size of the 46-71 mm range in the catalog row (maker's listing, secondary); S1 states only that the range matches the predicate | +-8 |
+| `od` | 54 mm | S3 GUDID CO76.3253.000.00 (stated: Trinity EVO Cup 54 mm, taper size 4) | exact |
 | `wall` | 3.5 mm | est.: overall wall (dense plus porous) of a press-fit modular shell; not published | +-1 |
 | `n_holes` | 3 count | est.: S1 lists screws; the hole layout is not published | +-2 |
 | `hole_d` | 6.9 mm | est.: clearance for 6.5 mm acetabular screws | +-0.5 |
@@ -40,16 +41,15 @@ Hemispherical shell, 54 mm OD (est.) with an estimated 3.5 mm wall, radial screw
 
 - hemispherical press-fit shell with an AM porous outer structure (S1)
 - size range identical to the Trinity PLUS predicate (S1)
+- 54 mm OD, taper size 4 (S3)
 
 ## Still guessed
 
-- the modeled size
 - alloy grade (assumed Ti-6Al-4V)
 - wall and porous-layer thickness
 - hole layout
 - liner locking geometry
 - the randomized porous structure (no numbers published)
-- **Plausible, not from evidence:** 54 mm size
 - **Plausible, not from evidence:** 3.5 mm overall wall
 - **Plausible, not from evidence:** three dome screw holes and an apical hole
 - **Plausible, not from evidence:** liner taper band and six anti-rotation scallops
@@ -72,11 +72,3 @@ The shell does not fit FT-1 at full size (54 mm). Print the polar cap as a full-
 ## Regulatory route
 
 - Regulator: FDA 510(k) K242744 (2025-06-05)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 11.5 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

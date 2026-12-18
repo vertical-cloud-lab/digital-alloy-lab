@@ -249,7 +249,7 @@ def write_build(slug, force=False):
                 f"                                     tooth_pitch=D[\"tooth_pitch\"], tooth_depth=D[\"tooth_depth\"]"
                 + (", screws=int(D[\"screws\"]), screw_d=D[\"screw_hole_d\"]" if screws else "") + ")\n")
         plausible = ["outline", "graft window" + ("s and side windows" if kind == "lateral" else ""), "endplate teeth",
-                     "inserter hole"] + (["integrated screw holes"] if screws else []) + \
+                     "inserter hole (where the wall is tall enough)"] + (["integrated screw holes"] if screws else []) + \
                     ["the porous lattice is drawn solid in the envelope"]
         if kind == "expandable":
             plausible.append("drawn collapsed; the expansion mechanism is not modeled")

@@ -67,7 +67,7 @@ Rounded rectangle, lordotic wedge across the width, two graft windows, teeth.
 
 ## Printing it on FT-1
 
-Does not fit FT-1 whole at full size: laid flat (55 x 22 mm) it is 15 mm tall, over T3's 11 mm, and its 57 mm diagonal is too wide for D40. Print the half-length piece (print/half-length.stl, about 28 x 22 x 15 mm, full size), or the whole cage at 0.7x on T3.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.73x, on T3 (112 x 51 mm, 11 mm tall). Laid flat it is too tall for T3 and too long for D40. Print the half-length piece (print/half-length.stl) at full size, and the lattice coupon (print/lattice-coupon.stl).
 
 ## Regulatory route
 

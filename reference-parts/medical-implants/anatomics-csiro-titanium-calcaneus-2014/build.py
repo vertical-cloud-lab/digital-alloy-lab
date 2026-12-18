@@ -108,9 +108,8 @@ part = Part(
            "the sustentaculum tali; sphere cuts for the concave cuboid face and the seat of the talar head (anterior "
            "and middle facets), with the sulcus calcanei as the low ground between seat and facet; then scaled to "
            "80 x 42 x 44 mm.",
-    print_note="About 80 x 42 x 44 mm, too tall for FT-1 at full size in every orientation (its smallest extent, "
-               "42 mm, is far over the 11 and 15 mm build heights). Print the whole bone at 0.35x on D40, or the lower "
-               "11 mm slab (heel to front) at full size flat on T3 (print/lower-slab-11mm.stl).",
+    print_note="{fit} For a full-size piece, print the lower 11 mm slab (heel to front), `print/lower-slab-11mm.stl`, "
+               "flat on T3.",
     section_suggestion="An 11 mm thick horizontal slab of the lower body (heel to front), printed flat.",
     role="Replaces the heel bone of a patient after a tumor or severe destruction: the Achilles tendon attaches at the "
          "back, the talus sits on its upper facets, and the cuboid meets its front face.",

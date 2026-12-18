@@ -2,7 +2,7 @@ slug: zavation-ti3z-interbody
 part: VariSync ALIF Ti3Z cage 30 mm x 12 mm x 15 deg; modeled 30 x 22.5 mm, 12 mm tall, 15 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: zavation-ti3z-interbody
-generated_utc: '2026-12-17T23:45:40Z'
+generated_utc: '2026-12-18T00:09:35Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (L, lordosis, H); the rest is typical
@@ -95,7 +95,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 30 (S7 GUDID 'VARISYNC ALIF, TI3Z CAGE - 30X12MMX15 deg' (stated; first value read as...)

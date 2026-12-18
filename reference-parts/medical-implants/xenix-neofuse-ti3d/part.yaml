@@ -2,7 +2,7 @@ slug: xenix-neofuse-ti3d
 part: NeoFuse Ti3D PLIF/TLIF cage 24L x 12W x 14H mm; modeled 24 x 12 mm, 14 mm tall, 5 deg (3D-printed Ti-6Al-4V
   ELI)
 catalog_id: xenix-neofuse-ti3d
-generated_utc: '2026-12-17T23:43:20Z'
+generated_utc: '2026-12-18T00:07:06Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (L, W, H); the rest is typical
@@ -74,7 +74,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 24 (S4 GUDID 'Ti3D CAGE 24L x 12W x 14H' (stated))

@@ -51,7 +51,7 @@ part = Part(
     still_guessed=['outline shape', 'window', 'whether 13 mm is the anterior or mean height'],
     min_wall=1.0, min_hole=0.4, section_axis='x',
     method='D-shaped outline (flat posterior edge, convex anterior arc, posterior corners rounded 2 mm) cut by a lordotic wedge across the AP depth; central window and teeth.',
-    print_note='Does not fit FT-1 whole at full size: laid flat (35 x 24 mm) it is 13 mm tall, over T3\'s 11 mm, and its footprint needs a 36 mm circle, just over D40\'s 35.8 mm usable. Print the lower-11mm piece (print/lower-11mm.stl, 35 x 24 x 10.8 mm, full size on T3) and the lattice coupon, or the whole cage at 0.98x on D40.',
+    print_note='{fit} Laid flat it is too tall for T3 and its footprint is just too wide for D40. Print the lower-11mm piece (print/lower-11mm.stl) at full size on T3, and the lattice coupon (print/lattice-coupon.stl).',
     section_suggestion='The lower 10.8 mm of the cage (35 x 24 mm: porous endplate, teeth and window) fits T3 at full size.',
     role="Placed from the front of the abdomen into the lower lumbar disc space (anterior lumbar interbody fusion); the IA version carries integrated anchors. It carries the spine's compression load while the vertebrae fuse.", view=(1, -1.3, 0.9),
 )

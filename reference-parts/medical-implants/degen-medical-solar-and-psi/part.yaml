@@ -2,7 +2,7 @@ slug: degen-medical-solar-and-psi
 part: Solar monolithic ALIF spacer 34W x 26D x 16H mm x 20 deg; modeled 34 x 26 mm, 16 mm tall, 20 deg (3D-printed
   CP titanium)
 catalog_id: degen-medical-solar-and-psi
-generated_utc: '2026-12-17T23:42:37Z'
+generated_utc: '2026-12-18T00:06:30Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
@@ -96,7 +96,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 34 (S7 GUDID '34W X 26D X 16H X 20 deg Solar Monolithic ALIF Spacer' (stated))
@@ -113,11 +113,11 @@ model:
   - 34.0
   - 26.0
   - 16.0
-  volume_mm3: 5920.0
+  volume_mm3: 5822.6
   valid_solid: true
-  mass_g_in_original_material: 26.7
-  mass_g_in_AlSi10Mg: 15.8
-  stl_triangles: 948
+  mass_g_in_original_material: 26.3
+  mass_g_in_AlSi10Mg: 15.5
+  stl_triangles: 1210
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

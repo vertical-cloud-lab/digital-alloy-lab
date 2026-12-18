@@ -1,7 +1,7 @@
 slug: silony-oyster-favo
 part: Oyster ACIF 14 x 15 mm footprint, 6 mm tall; modeled 15 x 14 mm, 6 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: silony-oyster-favo
-generated_utc: '2026-12-17T23:47:47Z'
+generated_utc: '2026-12-18T00:10:17Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (L, W, H); the rest is typical
@@ -73,7 +73,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 15 (S1 (stated))

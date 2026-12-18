@@ -66,7 +66,7 @@ Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outwa
 
 ## Printing it on FT-1
 
-The implant (72 x 103 mm across the flanges, 27 mm deep) does not fit FT-1 at full size: the cup alone is 27 mm deep, taller than FT-1's 11-15 mm build height in every orientation. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 0.40x on T3.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.40x, on T3 (112 x 51 mm, 11 mm tall). The cup alone is 27 mm deep, taller than FT-1's 11-15 mm build height in every orientation. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`).
 
 ## Regulatory route
 

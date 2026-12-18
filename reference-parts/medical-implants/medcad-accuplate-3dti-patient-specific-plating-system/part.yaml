@@ -1,0 +1,164 @@
+slug: medcad-accuplate-3dti-patient-specific-plating-system
+part: 'MedCAD AccuPlate 3DTi patient-specific plate, representative mandibular plate: 2.0 mm, 64 mm, eight holes
+  (3D printed Ti-6Al-4V ELI, K230398)'
+catalog_id: medcad-accuplate-3dti-patient-specific-plating-system
+generated_utc: '2026-12-18T00:09:34Z'
+fidelity:
+  grade: B
+  reason: the plate's thickness, widths, hole spacing and hole count follow limits stated in S1's design-envelope
+    table; its length and bend are chosen inside S1's stated ranges because each plate is patient specific
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printed (additive manufacturing; S1; process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K230398, MedCAD AccuPlate 3DTi Patient-Specific Plating System
+    org: US FDA (510(k) summary)
+    date: '2023-09-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230398.pdf
+    license: US-gov public record
+    used_for: '3D printed Ti-6Al-4V ELI; design envelope table for mandibular (non-continuity) plates: thickness
+      0.8-2.0 mm, width >= 4.5 mm around holes and >= 2.5 mm elsewhere, hole spacing >= 4.5 mm, >= 2 holes per side,
+      length 18-350 mm, curvature; non-locking screws 1.5-2.7 mm'
+  S2:
+    title: Dallas-Based MedCAD Introduces New 3D-Printed Facial Reconstruction Plates
+    org: Dallas Innovates
+    date: '2023'
+    url: https://dallasinnovates.com/dallas-based-medcad-introduces-new-3d%e2%80%91printed-facial-reconstruction-plates/
+    license: copyrighted, cited only
+    used_for: launch press; nothing geometric
+  S3:
+    title: 510(k) summary K193280, MedCAD AccuPlate Patient-Specific Plate
+    org: US FDA (510(k) summary)
+    date: '2021-02-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193280.pdf
+    license: US-gov public record
+    used_for: the earlier CP titanium, subtractively made AccuPlate; nothing taken
+dimensions:
+  plate_t:
+    value: 2.0
+    unit: mm
+    source: 'S1 table (stated: mandibular non-continuity plates 0.8-2.0 mm); the upper limit, usual for the mandible'
+    uncertainty: exact
+  lobe_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: lobe width around each hole, above S1''s stated minimum of 4.5 mm'
+    uncertainty: +-1
+  bridge_w:
+    value: 3.5
+    unit: mm
+    source: 'est.: bridge width between lobes, above S1''s stated minimum of 2.5 mm'
+    uncertainty: +-0.8
+  bar_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: solid bar across the osteotomy or fracture line'
+    uncertainty: +-1.5
+  screw_d:
+    value: 2.0
+    unit: mm
+    source: S1 (stated range 1.5-2.7 mm non-locking screws); 2.0 mm chosen
+    uncertainty: exact
+  hole_d:
+    value: 2.2
+    unit: mm
+    source: 'est.: clearance for the 2.0 mm screws'
+    uncertainty: +-0.2
+  hole_pitch:
+    value: 8.0
+    unit: mm
+    source: 'est.: hole spacing, above S1''s stated minimum of 4.5 mm'
+    uncertainty: +-2
+  holes_per_side:
+    value: 4
+    unit: count
+    source: 'est.: four holes each side (S1: at least two per side)'
+    uncertainty: +-2
+  gap_half:
+    value: 5.0
+    unit: mm
+    source: 'est.: half the hole-free span across the line'
+    uncertainty: +-2
+  arc_R:
+    value: 40.0
+    unit: mm
+    source: 'est.: radius of the mandibular body''s lateral surface that the plate follows'
+    uncertainty: +-10
+  csk_d:
+    value: 3.4
+    unit: mm
+    source: 'est.: countersink for the non-locking screw heads'
+    uncertainty: +-0.4
+  csk_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- a 64 mm strip bent on a 40 mm radius to follow the mandibular body
+- four holes each side of a hole-free 10 mm span across the line
+- 6 mm lobes, 3.5 mm bridges and a 6 mm bar
+- shallow countersinks
+pins_down:
+- 2.0 mm thickness at the stated upper limit (S1)
+- at least 4.5 mm around holes and 2.5 mm elsewhere (S1)
+- hole spacing at least 4.5 mm and at least two holes per side (S1)
+- non-locking 1.5-2.7 mm screws (S1)
+- 3D printed Ti-6Al-4V ELI (S1)
+still_guessed:
+- the plate's outline, length and bend (patient specific)
+- the defect's position
+- countersink size
+model:
+  bbox_mm:
+  - 57.539
+  - 13.608
+  - 6.0
+  volume_mm3: 536.0
+  valid_solid: true
+  mass_g_in_original_material: 2.4
+  mass_g_in_AlSi10Mg: 1.4
+  stl_triangles: 6668
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.54
+      - 13.61
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6222
+      up_axis: z
+      footprint_dia_mm: 57.54
+      height_mm: 6.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3615
+      up_axis: z
+      footprint_dia_mm: 57.54
+      height_mm: 6.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: medcad-accuplate-3dti-patient-specific-plating-system.step
+  stl: medcad-accuplate-3dti-patient-specific-plating-system.stl
+  render: render.png
+section_suggestion: the whole plate fits FT-1 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K230398 (2023-09-26)
+  site: cmf
+  status: production; FDA cleared 2023-09 [S1]

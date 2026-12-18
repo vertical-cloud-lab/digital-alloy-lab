@@ -54,7 +54,7 @@ A smooth loft of six elliptical sections from the tuberosity to the anterior pro
 
 ## Printing it on FT-1
 
-About 80 x 42 x 44 mm, too tall for FT-1 at full size in every orientation (its smallest extent, 42 mm, is far over the 11 and 15 mm build heights). Print the whole bone at 0.35x on D40, or the lower 11 mm slab (heel to front) at full size flat on T3 (print/lower-slab-11mm.stl).
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.35x, on D40 (39.8 mm, 15 mm tall). For a full-size piece, print the lower 11 mm slab (heel to front), `print/lower-slab-11mm.stl`, flat on T3.
 
 ## Regulatory route
 

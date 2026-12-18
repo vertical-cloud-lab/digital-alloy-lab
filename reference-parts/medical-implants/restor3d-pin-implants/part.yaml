@@ -1,0 +1,108 @@
+slug: restor3d-pin-implants
+part: restor3d pin implant (typical 3.0 x 20 mm; AM titanium alloy, porous surface)
+catalog_id: restor3d-pin-implants
+generated_utc: '2026-12-18T00:01:41Z'
+fidelity:
+  grade: D
+  reason: S1 gives no dimensions; the envelope is a typical small-bone pin and the shape a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K211789, restor3d Pin Implants
+    org: US FDA (510(k) summary)
+    date: '2022-01-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211789.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: printed titanium alloy pins with a porous surface, a range of diameters, no dimensions'
+dimensions:
+  dia:
+    value: 3.0
+    unit: mm
+    source: 'est.: typical small-bone fixation pin (research hints)'
+    uncertainty: +-1
+  L:
+    value: 20.0
+    unit: mm
+    source: 'est.: typical length (research hints)'
+    uncertainty: +-8
+  tip_len:
+    value: 3.0
+    unit: mm
+    source: 'est.: conical tip'
+    uncertainty: +-1
+  tip_d:
+    value: 0.6
+    unit: mm
+    source: 'est.: blunted point'
+    uncertainty: +-0.3
+  chamfer:
+    value: 0.4
+    unit: mm
+    source: 'est.: trailing-end chamfer'
+    uncertainty: +-0.2
+plausible_features:
+- 3.0 mm diameter and 20 mm length
+- conical tip and chamfer
+- the porous surface layer is drawn solid in the envelope
+pins_down:
+- straight printed titanium alloy pins with a porous surface in a range of diameters (S1)
+still_guessed:
+- every dimension
+- the porous surface's depth, cell and pore size
+- titanium alloy grade (Ti-6Al-4V assumed from restor3d's other filings)
+model:
+  bbox_mm:
+  - 2.998
+  - 2.999
+  - 20.0
+  volume_mm3: 128.2
+  valid_solid: true
+  mass_g_in_original_material: 0.6
+  mass_g_in_AlSi10Mg: 0.3
+  stl_triangles: 884
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.6689
+      up_axis: x
+      turn_deg: 55.0
+      footprint_mm:
+      - 17.19
+      - 12.72
+      height_mm: 3.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.7842
+      up_axis: y
+      footprint_dia_mm: 20.06
+      height_mm: 3.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0366
+      up_axis: y
+      footprint_dia_mm: 20.06
+      height_mm: 3.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: restor3d-pin-implants.step
+  stl: restor3d-pin-implants.stl
+  render: render.png
+section_suggestion: The whole pin, lying flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K211789 (2022-01-04)
+  site: foot-ankle
+  status: production; FDA cleared 2022-01 [S1]

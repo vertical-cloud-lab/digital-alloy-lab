@@ -67,7 +67,7 @@ part = Part(
     min_wall=1.0, min_hole=0.4, section_axis='x',
     method='D-shaped outline cut by a lordotic wedge from the stated 8 mm at the back to 12.9 mm at the front, '
            'central cavity, teeth and inserter hole.',
-    print_note="{fit} Lying flat it is taller at the front than T3's 11 mm build height. A full-size slice of the lower part (posterior wall, cavity and teeth) fits T3.",
+    print_note="{fit} Lying flat it is taller at the front than T3's 11 mm build height, and its footprint is wider across than D40 takes. A full-size slice of the lower part (posterior wall, cavity and teeth) fits T3.",
     section_suggestion='A full-size slice of the lower 10.8 mm (posterior wall, cavity and teeth) fits T3.',
     role='Anterior lumbar interbody spacer placed through the abdomen to hold disc height and graft until the vertebrae fuse.', view=(1, -1.3, 0.9),
 )

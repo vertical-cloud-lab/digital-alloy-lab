@@ -1,7 +1,7 @@
 slug: bespoke-tailored-c-tailored-h
 part: Tailored-C 14 x 16 mm footprint, 7 mm tall; modeled 16 x 14 mm, 7 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: bespoke-tailored-c-tailored-h
-generated_utc: '2026-12-17T23:43:59Z'
+generated_utc: '2026-12-18T00:06:11Z'
 fidelity:
   grade: C
   reason: part of the envelope is stated (L, W, H); the rest is typical
@@ -73,7 +73,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
 - L 16 (S1 (stated))
@@ -90,11 +90,11 @@ model:
   - 16.0
   - 14.0
   - 7.0
-  volume_mm3: 1023.7
+  volume_mm3: 996.5
   valid_solid: true
-  mass_g_in_original_material: 4.5
+  mass_g_in_original_material: 4.4
   mass_g_in_AlSi10Mg: 2.7
-  stl_triangles: 852
+  stl_triangles: 1108
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

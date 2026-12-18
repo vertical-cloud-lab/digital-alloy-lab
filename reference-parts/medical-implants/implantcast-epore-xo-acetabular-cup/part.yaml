@@ -1,10 +1,11 @@
 slug: implantcast-epore-xo-acetabular-cup
 part: implantcast EPORE XO acetabular cup, 56 mm three-hole (additive titanium, K252451)
 catalog_id: implantcast-epore-xo-acetabular-cup
-generated_utc: '2026-12-17T22:30:29Z'
+generated_utc: '2026-12-18T00:01:49Z'
 fidelity:
-  grade: D
-  reason: only the size range and hole configurations are stated (S1)
+  grade: B
+  reason: the outer diameter of the modeled size is stated in its GUDID record (S2); wall and hole positions are
+    estimates
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (AM; process not named)
@@ -17,12 +18,19 @@ sources:
     url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252451.pdf
     license: US-gov public record
     used_for: diameters 42-72 mm, three-hole and multi-hole configurations, additive porous cup
+  S2:
+    title: 'GUDID record 0220805600: EPORE XO cup cementless, Ø 56 mm / sz. D'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%220220805600%22
+    license: US-gov public record
+    used_for: the 56 mm outer diameter of the modeled size (the plain cup, not the multi-hole one)
 dimensions:
   od:
     value: 56.0
     unit: mm
-    source: 'est.: middle of S1''s 42-72 mm range'
-    uncertainty: +-14
+    source: 'S2 GUDID 0220805600 (stated: Ø 56 mm / sz. D)'
+    uncertainty: exact
   wall:
     value: 5.0
     unit: mm
@@ -59,8 +67,10 @@ dimensions:
     source: 'est.: none modeled'
     uncertainty: +-4
 plausible_features:
-- 56 mm OD (mid-range), 5 mm wall
+- 5 mm wall
+- three holes (the plain cup is taken to be the three-hole version)
 pins_down:
+- 56 mm OD of the modeled cup (S2)
 - 42-72 mm size range; three-hole and multi-hole variants (S1)
 still_guessed:
 - wall, hole positions, alloy, lattice
