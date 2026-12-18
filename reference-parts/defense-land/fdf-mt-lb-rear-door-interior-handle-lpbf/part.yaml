@@ -2,7 +2,7 @@ slug: fdf-mt-lb-rear-door-interior-handle-lpbf
 part: MT-LB armored personnel carrier rear door interior handle (bell-crank lever), LPBF printed by the Finnish
   Defence Forces
 catalog_id: fdf-mt-lb-rear-door-interior-handle-lpbf
-generated_utc: '2026-12-18T07:21:47Z'
+generated_utc: '2026-12-18T15:15:35Z'
 fidelity:
   grade: D
   reason: 'the shape is read from S1''s Picture 3(a), a render of the scanned handle: a hub on a keyed shaft, a
@@ -16,8 +16,7 @@ process: LPBF (SLM280 Twin or EOS M290)
 material: Maraging 300
 sources:
   S1:
-    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36,
-      Rautio and Valtonen)'
+    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36)'
     org: National Defence University (Finland) and Aalto University, in the Journal of Military Studies
     date: '2022'
     url: https://doi.org/10.2478/jms-2022-0003
@@ -27,7 +26,7 @@ sources:
       read as 316L), examined and installed; ''the average size of APC spare parts was 87.77 cm3'''
   S2:
     title: Simulation analysis of additive manufacturing support for military maintenance during operations (J.
-      Defense Modeling and Simulation, Rautio, Vehvilainen and Lehtonen)
+      Defense Modeling and Simulation)
     org: National Defence University (Finland), in SAGE's JDMS
     date: '2026-08-27'
     url: https://doi.org/10.1177/15485129261473305

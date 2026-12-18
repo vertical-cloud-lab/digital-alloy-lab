@@ -1,6 +1,6 @@
 """MT-LB armored personnel carrier rear door interior handle (a bell-crank lever on a keyed shaft), printed in metal by
 laser powder bed fusion by the Finnish Defence Forces, examined and installed. Reconstruction for issue 575 from
-Picture 3(a) of Rautio and Valtonen (2022), a render of the scanned handle. No dimension is published, so the size is
+Picture 3(a) of the 2022 Journal of Military Studies paper (S1), a render of the scanned handle. No dimension is published, so the size is
 a typical door lever's (grade D); the shape and proportions are read from the picture.
 Run with the CadQuery env: python build.py
 """
@@ -15,14 +15,14 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): "
-           "23-36, Rautio and Valtonen)", "National Defence University (Finland) and Aalto University, in the "
+           "23-36)", "National Defence University (Finland) and Aalto University, in the "
            "Journal of Military Studies", "2022", "https://doi.org/10.2478/jms-2022-0003",
            "CC BY-NC-ND 4.0 (not committed)",
            "Picture 3(a) 'Rear door interior handle' (a render of the scanned part: shape and proportions); the five "
            "parts printed on an SLM280 Twin and an EOS M290 in maraging steel 18Ni(300) or stainless steel ('361L', "
            "read as 316L), examined and installed; 'the average size of APC spare parts was 87.77 cm3'"),
     Source("S2", "Simulation analysis of additive manufacturing support for military maintenance during operations "
-           "(J. Defense Modeling and Simulation, Rautio, Vehvilainen and Lehtonen)", "National Defence University "
+           "(J. Defense Modeling and Simulation)", "National Defence University "
            "(Finland), in SAGE's JDMS", "2026-08-27", "https://doi.org/10.1177/15485129261473305",
            "CC BY (publisher refused the runner, HTTP 403; read through the Edison excerpts in S3)",
            "the MT-LB fleet and its printable spares (300 metal parts), 20 metal parts printed"),

@@ -1,7 +1,7 @@
 """MT-LB armored personnel carrier "fastener" (an angle bracket with two counterbored bolt holes, an upright back wall
 and a center rib), printed by the Finnish Defence Forces by laser powder bed fusion in a batch of 20 with no supports
 (2 h preparation, 33 h printing, 2 h post-processing), then examined and installed. Reconstruction for issue 575 from
-Picture 3(b) of Rautio and Valtonen (2022), the photo of the 20 printed fasteners on the build plate, scaled so the
+Picture 3(b) of the 2022 Journal of Military Studies paper (S1), the photo of the 20 printed fasteners on the build plate, scaled so the
 model's volume equals the stated 20.6 cm3 per fastener. Run with the CadQuery env: python build.py
 """
 import sys
@@ -14,7 +14,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): "
-           "23-36, Rautio and Valtonen)", "National Defence University (Finland) and Aalto University, in the "
+           "23-36)", "National Defence University (Finland) and Aalto University, in the "
            "Journal of Military Studies", "2022", "https://doi.org/10.2478/jms-2022-0003",
            "CC BY-NC-ND 4.0 (not committed)",
            "Picture 3(b), '20 printed Fasteners' on the build plate (shape and proportions); 'The fastener has optimal "
@@ -22,7 +22,7 @@ S = [
            "these spare parts was 20 x 20.6 cm3', no supports, 2 h + 33 h + 2 h; SLM280 Twin and EOS M290; maraging "
            "steel 18Ni(300) and stainless steel ('361L', read as 316L); parts examined and installed"),
     Source("S2", "Simulation analysis of additive manufacturing support for military maintenance during operations "
-           "(J. Defense Modeling and Simulation, Rautio, Vehvilainen and Lehtonen)", "National Defence University "
+           "(J. Defense Modeling and Simulation)", "National Defence University "
            "(Finland), in SAGE's JDMS", "2026-08-27", "https://doi.org/10.1177/15485129261473305",
            "CC BY (publisher refused the runner, HTTP 403; read through the Edison excerpts in S3)",
            "the MT-LB fleet of a mechanized battalion (77 vehicles); 18.5 % of the spare parts catalog judged printable, "

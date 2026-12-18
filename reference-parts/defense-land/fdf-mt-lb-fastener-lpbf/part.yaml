@@ -2,7 +2,7 @@ slug: fdf-mt-lb-fastener-lpbf
 part: MT-LB armored personnel carrier fastener (angle bracket), LPBF printed in a batch of 20 by the Finnish Defence
   Forces
 catalog_id: fdf-mt-lb-fastener-lpbf
-generated_utc: '2026-12-18T03:18:17Z'
+generated_utc: '2026-12-18T15:15:38Z'
 fidelity:
   grade: C
   reason: shape read from the photo of the 20 printed fasteners on the build plate (S1 Picture 3(b)) and sized so
@@ -15,8 +15,7 @@ process: LPBF (SLM280 Twin or EOS M290), 20 per build, no supports
 material: Maraging 300
 sources:
   S1:
-    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36,
-      Rautio and Valtonen)'
+    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36)'
     org: National Defence University (Finland) and Aalto University, in the Journal of Military Studies
     date: '2022'
     url: https://doi.org/10.2478/jms-2022-0003
@@ -27,7 +26,7 @@ sources:
       steel 18Ni(300) and stainless steel ('361L', read as 316L); parts examined and installed
   S2:
     title: Simulation analysis of additive manufacturing support for military maintenance during operations (J.
-      Defense Modeling and Simulation, Rautio, Vehvilainen and Lehtonen)
+      Defense Modeling and Simulation)
     org: National Defence University (Finland), in SAGE's JDMS
     date: '2026-08-27'
     url: https://doi.org/10.1177/15485129261473305
