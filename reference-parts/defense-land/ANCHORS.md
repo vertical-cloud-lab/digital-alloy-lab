@@ -74,8 +74,8 @@ review, a technical data package and its own tests.
 - **The Army is already pushing on this.** In March 2026 it reported that TACOM had qualified 61 parts in 57 days,
   against a goal of 60 in 60, and set 425 parts in 12 months as the next goal. The article does not say how many
   of them were printed, or in what [A18]. In May 2026 Army Materiel Command, now the Army's lead integrator for
-  advanced manufacturing, put the backlog to qualify a part at more than 1,000 days and expected its process
-  changes to cut that by about 60 % [A19].
+  advanced manufacturing, put the backlog to qualify a part at more than 1,000 days. Attendees of its planning
+  session estimated that its process changes "would accelerate parts qualification by 60%" [A19].
 - **A new alloy matters only for low-alloy steel originals:** parts that were 4140 or 4340-class forgings or
   castings, which common AM steels don't match after heat treatment. That leads to anchor 2.
 
