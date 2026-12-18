@@ -22,8 +22,9 @@ EFFECTS = {
     'baseline': [],
     'G1': [('G4', 'rate', 0.95, 'one bulkhead and valve fewer to leak')],
     'G2': [],
-    'G3': [('G4', 'rate', 2.0, 'box at exhaust suction: air drawn in at gaps, O2 excursions and failed purges'),
-           ('G4', 'kills', 1.2, 'an excursion mid-build stops it')],
+    'G3': [('G4', 'rate', 1.2, 'v2: the gas stream\'s leak model keeps the bed under 34 ppm even at -2 mbar suction; '
+                               'what is left is backflow when the argon stops'),
+           ('G4', 'kills', 1.1, 'an excursion mid-build stops it')],
     'G4': [('G5', 'rate', 1.3, 'no flow reading: argon use and a falling supply go unseen'),
            ('G4', 'fix', 1.2, 'a failed purge is slower to diagnose without the flow')],
     'G5': [('S1', 'rate', 0.95, 'two solenoids and two outputs fewer'),
@@ -55,9 +56,8 @@ EFFECTS = {
     'M3': [('R3', 'rate', 1.1, 'no acoustic cue of a strike')],
     'M4': [('G3', 'fix', 1.3, 'no second O2 reading to cross-check a drifting analyzer'),
            ('G3', 'kills', 1.2, 'a drifted analyzer is trusted longer')],
-    'M5': [('O2', 'rate', 1.5, 'no window thermocouple: WINDOW_HOT cannot trip'),
-           ('P1', 'rate', 1.2, 'no stage thermocouple'),
-           ('S1', 'rate', 0.9, 'fewer sensors to fail')],
+    'M5': [('P1', 'fix', 1.05, 'v2, stage thermocouple only: no decision reads it (fault injection: BOX_AIR_HOT catches a '
+                               'stage overheat at the same peak); its log no longer helps diagnosis')],
     'M6': [('G3', 'rate', 1.1, 'slower sample response')],
     'C1': [('S1', 'parts_wait', 1.2, 'no unused modules on the shelf as spares')],
     'B1': [('H1', 'rate', 1.3, 'the T3 bed takes 4.5x the powder a layer of the 40 mm bed')],

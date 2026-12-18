@@ -90,8 +90,9 @@ ab('O4', 'return_ring', 'Optics', 'Return ring (not in FT-1)', 'Add the return r
    status='absent', stream='optics_melt', methods='back-reflection trace (2^5)')
 
 # ---------------------------------------------------------------- Structure
-ab('S1', 'no_base_braces', 'Structure', 'No 45° base-frame supports',
-   'Drop the ten 80/20 45° supports (kits with their screws, washers and T-nuts).', {'B0002': 1},
+ab('S1', 'no_base_braces', 'Structure', 'No 45° base-frame supports (the front two knee braces stay)',
+   'Drop eight of the ten 80/20 30-2565 45° supports (kits with their screws and T-nuts): the base frame\'s eight. '
+   'The structure stream found the front two knee braces hold the frame (without them: 24 Hz, 79 um).', {'B0002': 0.8},
    stream='structure', methods='CalculiX modal -> spot error')
 ab('S2', 'no_foot_plates', 'Structure', 'No foot plates and fender washers', 'Drop the fender washers under the frame and cabinet.',
    {'B0021': 1, 'B0412': 1}, stream='structure', methods='CalculiX modal -> spot error')
@@ -127,9 +128,10 @@ ab('M3', 'no_acoustic', 'Monitoring', 'No acoustic-emission sensor and PicoScope
 ab('M4', 'no_exhaust_o2', 'Monitoring', 'No exhaust percent-O2 transmitter',
    'Drop the Macurco OX-6 on the exhaust; the trace analyzer samples the vent and the room monitor stays.',
    {'B0493': 1}, io=1, commission_h=1.0, status='deferred', stream='recoat_control', methods='ftctl decision check')
-ab('M5', 'fewer_thermocouples', 'Monitoring', 'Only the thermocouples that drive a decision',
-   'Drop the thermocouple channels no supervisor decision reads (the stream lists which).',
-   {'B0491': 1, 'B0492': 1, 'B0444': 1, 'B0445': 1, 'B0498': 1}, io=3, commission_h=1.0, stream='recoat_control',
+ab('M5', 'fewer_thermocouples', 'Monitoring', 'Only the thermocouples that drive a decision: drop the stage thermocouple',
+   'Drop the stage thermocouple (one patch thermocouple, its plug, socket and lead): the supervisor logs stage_C and never '
+   'compares it; a stage overheat is caught by BOX_AIR_HOT at the same peak. Every other channel feeds a decision.',
+   {'B0492': 0.5, 'B0444': 0.5, 'B0445': 0.5, 'B0498': 0.5}, io=1, commission_h=0.25, stream='recoat_control',
    methods='ftctl supervisor and fault injection')
 ab('M6', 'no_sample_pump', 'Monitoring', 'No sample pump for the trace analyzer',
    'Let the box\'s +5 mbar push the sample through the analyzer.', {'B0450': 1}, io=1, commission_h=1.0,

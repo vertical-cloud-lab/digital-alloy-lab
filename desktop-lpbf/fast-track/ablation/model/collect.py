@@ -85,10 +85,11 @@ def main():
         w.writeheader()
         w.writerows(rows)
     with open(RES / 'metrics.csv', 'w', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=['metric', 'unit', 'baseline', 'limit', 'sense', 'label', 'source'])
+        w = csv.DictWriter(fh, fieldnames=['metric', 'unit', 'baseline', 'limit', 'sense', 'label', 'credit', 'source'])
         w.writeheader()
         for m, d in METRICS.items():
-            w.writerow(dict(metric=m, **{k: ('' if d[k] is None else d[k]) for k in ('unit', 'baseline', 'limit', 'sense', 'label', 'source')}))
+            row = {k: ('' if d[k] is None else d[k]) for k in ('unit', 'baseline', 'limit', 'sense', 'label', 'source')}
+            w.writerow(dict(metric=m, credit='false' if d.get('credit') is False else 'true', **row))
     print(f'{len(lk)} lookup rows; {len(rows)} effects over {len({r["ablation_id"] for r in rows})} ablations and {len(METRICS)} metrics')
 
 

@@ -1,57 +1,306 @@
 {
  "_doc": "Issue 558. The system model's metrics and limits, and which stream row gives each ablation's effect on each metric. collect.py reads this file; every pick names the stream file, the stream's ablation id and variant, and the row's metric, so each number in results/effects.csv traces to one row. 'sense' max: the metric must stay at or below the limit; min: at or above. A limit of null means the metric is reported, not judged. Limits marked 'assumed' are this study's choice where the repo has none.",
  "metrics": {
-  "purge_box_100ppm_s": {"unit": "s", "baseline": 295.8, "limit": 900, "sense": "max", "label": "simulated",
-    "source": "gas CFD (box to 100 ppm, Ø40 box, 20 L/min); limit: README risk 3, 'soap-test the seals if > 15 min'"},
-  "argon_per_purge_L": {"unit": "L", "baseline": 98.62, "limit": null, "sense": "max", "label": "simulated",
-    "source": "gas CFD, argon used to reach 100 ppm in the box; reported, no limit"},
-  "o2_floor_bed_ppm": {"unit": "ppm", "baseline": 2.69, "limit": 1000, "sense": "max", "label": "model",
-    "source": "G3 0-D leak model, 2 L/min hold, 30 um x 20 mm seal defect; limit: ftctl o2_start_ppm"},
-  "coverage_pct": {"unit": "%", "baseline": 50.0, "limit": 45, "sense": "min", "label": "simulated",
-    "source": "issue 502 DEM, layers 7-10; limit assumed: within 5 points of the as-drawn silicone blade"},
-  "holes_pct": {"unit": "%", "baseline": 9.0, "limit": 14, "sense": "max", "label": "simulated",
-    "source": "issue 502 DEM, layers 7-10; limit assumed: within 5 points of the as-drawn silicone blade"},
-  "hopper_discharge_mg_mm_s": {"unit": "mg/mm/s", "baseline": 35.0, "limit": 2.3, "sense": "min", "label": "simulated",
-    "source": "DEM hopper slice (1.5 mm slit); limit estimate: a 2x dose of a 30 um Ø40 layer at 1.35 g/cm3 is 2.3 mg per mm of slit, given in about 1 s"},
-  "spot_err_office_um": {"unit": "um", "baseline": 47.0, "limit": 55, "sense": "max", "label": "model",
-    "source": "CalculiX modes -> 3-sigma head-to-bed error, ISO office floor (400 um/s); limit: half the 110 um spot (half the 76 um spot, 38 um, is already exceeded as drawn on this floor)"},
-  "curl_inbuild_um": {"unit": "um", "baseline": 14.32, "limit": 30, "sense": "max", "label": "simulated",
-    "source": "issue 503 CalculiX, T3 bars; limit: one 30 um layer, the recoater's clearance"},
-  "plate_bow_um": {"unit": "um", "baseline": 665.9, "limit": null, "sense": "max", "label": "simulated",
-    "source": "issue 503 CalculiX, plate bow after release; reported, no limit"},
-  "build_h_t3": {"unit": "h", "baseline": 9.62, "limit": 12.0, "sense": "max", "label": "model",
-    "source": "ftctl simulate, T3 three-bar build (366 layers); limit assumed: a quarter longer than as drawn"},
-  "availability_pct": {"unit": "%", "baseline": 58.63, "limit": 56.63, "sense": "min", "label": "model",
-    "source": "reliability Monte Carlo (job 16498051), 'ours' scenario; limit assumed: 2 points below as drawn"},
-  "lost_builds_per_year": {"unit": "builds/yr", "baseline": 61.0, "limit": 67.1, "sense": "max", "label": "model",
-    "source": "reliability Monte Carlo (job 16498051); limit assumed: 10 % above as drawn"}
+  "purge_box_100ppm_s": {
+   "unit": "s",
+   "baseline": 295.8,
+   "limit": 900,
+   "sense": "max",
+   "label": "simulated",
+   "source": "gas CFD (box to 100 ppm, Ø40 box, 20 L/min); limit: README risk 3, 'soap-test the seals if > 15 min'"
+  },
+  "argon_per_purge_L": {
+   "unit": "L",
+   "baseline": 98.62,
+   "limit": null,
+   "sense": "max",
+   "label": "simulated",
+   "source": "gas CFD, argon used to reach 100 ppm in the box; reported, no limit"
+  },
+  "o2_floor_bed_ppm": {
+   "unit": "ppm",
+   "baseline": 2.69,
+   "limit": 1000,
+   "sense": "max",
+   "label": "model",
+   "source": "G3 0-D leak model, 2 L/min hold, 30 um x 20 mm seal defect; limit: ftctl o2_start_ppm"
+  },
+  "coverage_pct": {
+   "unit": "%",
+   "baseline": 50.0,
+   "limit": 45,
+   "sense": "min",
+   "label": "simulated",
+   "source": "issue 502 DEM, layers 7-10; limit assumed: within 5 points of the as-drawn silicone blade"
+  },
+  "holes_pct": {
+   "unit": "%",
+   "baseline": 9.0,
+   "limit": 14,
+   "sense": "max",
+   "label": "simulated",
+   "source": "issue 502 DEM, layers 7-10; limit assumed: within 5 points of the as-drawn silicone blade"
+  },
+  "hopper_discharge_mg_mm_s": {
+   "unit": "mg/mm/s",
+   "baseline": 35.0,
+   "limit": 2.3,
+   "sense": "min",
+   "label": "simulated",
+   "source": "DEM hopper slice (1.5 mm slit); limit estimate: a 2x dose of a 30 um Ø40 layer at 1.35 g/cm3 is 2.3 mg per mm of slit, given in about 1 s"
+  },
+  "spot_err_office_um": {
+   "unit": "um",
+   "baseline": 47.0,
+   "limit": 55,
+   "sense": "max",
+   "label": "model",
+   "source": "CalculiX modes -> 3-sigma head-to-bed error, ISO office floor (400 um/s); limit: half the 110 um spot (half the 76 um spot, 38 um, is already exceeded as drawn on this floor)",
+   "credit": false
+  },
+  "curl_inbuild_um": {
+   "unit": "um",
+   "baseline": 14.32,
+   "limit": 30,
+   "sense": "max",
+   "label": "simulated",
+   "source": "issue 503 CalculiX, T3 bars; limit: one 30 um layer, the recoater's clearance"
+  },
+  "plate_bow_um": {
+   "unit": "um",
+   "baseline": 665.9,
+   "limit": null,
+   "sense": "max",
+   "label": "simulated",
+   "source": "issue 503 CalculiX, plate bow after release; reported, no limit"
+  },
+  "build_h_t3": {
+   "unit": "h",
+   "baseline": 9.62,
+   "limit": 12.0,
+   "sense": "max",
+   "label": "model",
+   "source": "ftctl simulate, T3 three-bar build (366 layers); limit assumed: a quarter longer than as drawn"
+  },
+  "availability_pct": {
+   "unit": "%",
+   "baseline": 58.63,
+   "limit": 56.63,
+   "sense": "min",
+   "label": "model",
+   "source": "reliability Monte Carlo (job 16498051), 'ours' scenario; limit assumed: 2 points below as drawn"
+  },
+  "lost_builds_per_year": {
+   "unit": "builds/yr",
+   "baseline": 61.0,
+   "limit": 67.1,
+   "sense": "max",
+   "label": "model",
+   "source": "reliability Monte Carlo (job 16498051); limit assumed: 10 % above as drawn"
+  }
  },
  "picks": [
-  {"ablation": "G3", "file": "gas", "stream_ablation": "G3", "variant": "suction_-2mbar", "baseline_variant": "valve_+5mbar",
-   "stream_metric": "O2_floor_bed_2lpm_30_um_x_20_mm_defect", "metric": "o2_floor_bed_ppm",
-   "why": "worst case: the exhaust duct at -2 mbar with the box's 2 L/min hold flow"},
-  {"ablation": "R1", "file": "recoat_control", "stream_ablation": "R1", "variant": "no_hopper_vibration", "stream_metric": "slit_discharge_d40", "metric": "hopper_discharge_mg_mm_s"},
-  {"ablation": "R2", "file": "recoat_control", "stream_ablation": "R2", "variant": "steel_blade", "stream_metric": "coverage_pct", "metric": "coverage_pct"},
-  {"ablation": "R2", "file": "recoat_control", "stream_ablation": "R2", "variant": "steel_blade", "stream_metric": "holes_pct", "metric": "holes_pct"},
-  {"ablation": "S1", "file": "structure", "stream_ablation": "S1", "variant": "no_base_knee_braces_only", "stream_metric": "spot_error_peak3sigma_um_office", "metric": "spot_err_office_um",
-   "why": "S1 as recommended: the eight base supports go, the two front knee braces stay (S1b, both gone, is 79 um)"},
-  {"ablation": "S2", "file": "structure", "stream_ablation": "S2", "variant": "no_foot_plates", "stream_metric": "spot_error_peak3sigma_um_office", "metric": "spot_err_office_um"},
-  {"ablation": "S6", "file": "structure", "stream_ablation": "S6", "variant": "generic_bench", "stream_metric": "spot_error_peak3sigma_um_office", "metric": "spot_err_office_um"},
-  {"ablation": "F2", "file": "structure", "stream_ablation": "F2", "variant": "welded_frame", "stream_metric": "spot_error_peak3sigma_um_office", "metric": "spot_err_office_um"},
-  {"ablation": "H1", "file": "structure", "stream_ablation": "H1", "variant": "T25_no_heater", "baseline_variant": "T200_heater_baseline", "stream_metric": "max_inbuild_curl_at_bar_ends_um", "metric": "curl_inbuild_um"},
-  {"ablation": "H1", "file": "structure", "stream_ablation": "H1", "variant": "T25_no_heater", "baseline_variant": "T200_heater_baseline", "stream_metric": "plate_bow_after_release_um", "metric": "plate_bow_um"},
-  {"ablation": "H1", "file": "recoat_control", "stream_ablation": "H1", "variant": "no_heater_band30", "baseline_variant": "baseline", "stream_metric": "total_h_t3_build", "metric": "build_h_t3",
-   "why": "the plate held within 30 K of its start; the default dwell gives 35.7 h, no dwell 5.7 h with the plate drifting from 25 to 179 C"}
+  {
+   "ablation": "G3",
+   "file": "gas",
+   "stream_ablation": "G3",
+   "variant": "suction_-2mbar",
+   "baseline_variant": "valve_+5mbar",
+   "stream_metric": "O2_floor_bed_2lpm_30_um_x_20_mm_defect",
+   "metric": "o2_floor_bed_ppm",
+   "why": "worst case: the exhaust duct at -2 mbar with the box's 2 L/min hold flow"
+  },
+  {
+   "ablation": "R1",
+   "file": "recoat_control",
+   "stream_ablation": "R1",
+   "variant": "no_hopper_vibration",
+   "stream_metric": "slit_discharge_d40",
+   "metric": "hopper_discharge_mg_mm_s"
+  },
+  {
+   "ablation": "R2",
+   "file": "recoat_control",
+   "stream_ablation": "R2",
+   "variant": "steel_blade",
+   "stream_metric": "coverage_pct",
+   "metric": "coverage_pct"
+  },
+  {
+   "ablation": "R2",
+   "file": "recoat_control",
+   "stream_ablation": "R2",
+   "variant": "steel_blade",
+   "stream_metric": "holes_pct",
+   "metric": "holes_pct"
+  },
+  {
+   "ablation": "S1",
+   "file": "structure",
+   "stream_ablation": "S1",
+   "variant": "no_base_knee_braces_only",
+   "stream_metric": "spot_error_peak3sigma_um_office",
+   "metric": "spot_err_office_um",
+   "why": "S1 as recommended: the eight base supports go, the two front knee braces stay (S1b, both gone, is 79 um)"
+  },
+  {
+   "ablation": "S2",
+   "file": "structure",
+   "stream_ablation": "S2",
+   "variant": "no_foot_plates",
+   "stream_metric": "spot_error_peak3sigma_um_office",
+   "metric": "spot_err_office_um"
+  },
+  {
+   "ablation": "S6",
+   "file": "structure",
+   "stream_ablation": "S6",
+   "variant": "generic_bench",
+   "stream_metric": "spot_error_peak3sigma_um_office",
+   "metric": "spot_err_office_um"
+  },
+  {
+   "ablation": "F2",
+   "file": "structure",
+   "stream_ablation": "F2",
+   "variant": "welded_frame",
+   "stream_metric": "spot_error_peak3sigma_um_office",
+   "metric": "spot_err_office_um"
+  },
+  {
+   "ablation": "H1",
+   "file": "structure",
+   "stream_ablation": "H1",
+   "variant": "T25_no_heater",
+   "baseline_variant": "T200_heater_baseline",
+   "stream_metric": "max_inbuild_curl_at_bar_ends_um",
+   "metric": "curl_inbuild_um"
+  },
+  {
+   "ablation": "H1",
+   "file": "structure",
+   "stream_ablation": "H1",
+   "variant": "T25_no_heater",
+   "baseline_variant": "T200_heater_baseline",
+   "stream_metric": "plate_bow_after_release_um",
+   "metric": "plate_bow_um"
+  },
+  {
+   "ablation": "H1",
+   "file": "recoat_control",
+   "stream_ablation": "H1",
+   "variant": "no_heater_band30",
+   "baseline_variant": "baseline",
+   "stream_metric": "total_h_t3_build",
+   "metric": "build_h_t3",
+   "why": "the plate held within 30 K of its start; the default dwell gives 35.7 h, no dwell 5.7 h with the plate drifting from 25 to 179 C"
+  }
  ],
  "lookups": [
-  {"factors": ["G1", "G2", "Gq"], "file": "gas", "stream_metric": "t100ppm_box", "metric": "purge_box_100ppm_s",
-   "levels": {"baseline": [0, 0, 0], "no_door_vent": [1, 0, 0], "bare_inlet": [0, 1, 0], "half_flow": [0, 0, 1],
-              "no_door_vent+bare_inlet": [1, 1, 0], "no_door_vent+half_flow": [1, 0, 1], "bare_inlet+half_flow": [0, 1, 1],
-              "no_door_vent+bare_inlet+half_flow": [1, 1, 1]}},
-  {"factors": ["G1", "G2", "Gq"], "file": "gas", "stream_metric": "argon_to_100ppm_box", "metric": "argon_per_purge_L",
-   "levels": {"baseline": [0, 0, 0], "no_door_vent": [1, 0, 0], "bare_inlet": [0, 1, 0], "half_flow": [0, 0, 1],
-              "no_door_vent+bare_inlet": [1, 1, 0], "no_door_vent+half_flow": [1, 0, 1], "bare_inlet+half_flow": [0, 1, 1],
-              "no_door_vent+bare_inlet+half_flow": [1, 1, 1]}}
+  {
+   "factors": [
+    "G1",
+    "G2",
+    "Gq"
+   ],
+   "file": "gas",
+   "stream_metric": "t100ppm_box",
+   "metric": "purge_box_100ppm_s",
+   "levels": {
+    "baseline": [
+     0,
+     0,
+     0
+    ],
+    "no_door_vent": [
+     1,
+     0,
+     0
+    ],
+    "bare_inlet": [
+     0,
+     1,
+     0
+    ],
+    "half_flow": [
+     0,
+     0,
+     1
+    ],
+    "no_door_vent+bare_inlet": [
+     1,
+     1,
+     0
+    ],
+    "no_door_vent+half_flow": [
+     1,
+     0,
+     1
+    ],
+    "bare_inlet+half_flow": [
+     0,
+     1,
+     1
+    ],
+    "no_door_vent+bare_inlet+half_flow": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "factors": [
+    "G1",
+    "G2",
+    "Gq"
+   ],
+   "file": "gas",
+   "stream_metric": "argon_to_100ppm_box",
+   "metric": "argon_per_purge_L",
+   "levels": {
+    "baseline": [
+     0,
+     0,
+     0
+    ],
+    "no_door_vent": [
+     1,
+     0,
+     0
+    ],
+    "bare_inlet": [
+     0,
+     1,
+     0
+    ],
+    "half_flow": [
+     0,
+     0,
+     1
+    ],
+    "no_door_vent+bare_inlet": [
+     1,
+     1,
+     0
+    ],
+    "no_door_vent+half_flow": [
+     1,
+     0,
+     1
+    ],
+    "bare_inlet+half_flow": [
+     0,
+     1,
+     1
+    ],
+    "no_door_vent+bare_inlet+half_flow": [
+     1,
+     1,
+     1
+    ]
+   }
+  }
  ],
  "not_used": {
   "F1": "The cost model thins screws only in low-load assemblies (cabinet, monitoring, safety chain, beam dump), which carry no frame load: no structural effect. The structure stream's F1 halves every frame joint's stiffness instead (55 um, at the limit): do not thin the frame's screws.",

@@ -25,7 +25,8 @@ def load_metrics():
     m = {}
     for r in csv.DictReader(open(RES / 'metrics.csv')):
         m[r['metric']] = dict(unit=r['unit'], baseline=float(r['baseline']), limit=float(r['limit']) if r['limit'] else None,
-                              sense=r['sense'], label=r['label'], source=r['source'])
+                              sense=r['sense'], label=r['label'], source=r['source'],
+                              credit=r.get('credit', 'true') != 'false')
     return m
 
 
@@ -79,7 +80,13 @@ class System:
             i = self.ix.get(e['a'])
             if i is None:
                 continue
-            Y[e['metric']] += X[:, i] * e['delta'] * (1.0 + e['s'] * (2.0 * U[:, i] - 1.0))
+            d = e['delta']
+            if not self.metrics[e['metric']]['credit']:
+                # no credit for improvements: they don't stack (the welded frame makes the braces moot), so only
+                # the adverse changes add up
+                good = d < 0 if self.metrics[e['metric']]['sense'] == 'max' else d > 0
+                d = 0.0 if good else d
+            Y[e['metric']] += X[:, i] * d * (1.0 + e['s'] * (2.0 * U[:, i] - 1.0))
         for t in self.lookups:
             idx = [self.ix[f] for f in t['factors']]
             base = t['table'][tuple(0 for _ in idx)]
@@ -141,29 +148,74 @@ def judged(v, p_max):
     return all(x['p_violate'] is None or x['p_violate'] <= p_max for x in v.values())
 
 
-def lean(out, p_max=0.10):
-    """OAT check of every candidate (now) and deferred (later) ablation, then the largest set that passes jointly.
+ARGON_USD_PER_L = 130.0 / 9400  # lean/prices.csv argon_refill: $110-150 for a size-300 cylinder, 9.3-9.5 std m3
+PURGES = 100                    # estimate: about two builds a week for a year
+
+
+def lean(out, p_max=0.10, limits=None):
+    """The lean FT-1: OAT check of every candidate (now) and deferred (later) ablation, then the largest set that
+    passes jointly. Rules, in order: (1) every judged metric inside its limit with probability >= 1 - p_max;
+    (2) the ablation must save money or pieces (a change that costs more, like the welded frame, is a trade, not
+    a removal); (3) the argon it adds over PURGES purges must not cost more than it saves; (4) candidates are tried
+    by `now` saving, then deferred items by `later` saving, each on top of the set so far, and everything rejected
+    is tried once more at the end, since a factorial interaction can make a pair pass where one alone fails.
     Ablations with no modeled effect pass by default; the README lists them as unmodeled, not as proven free."""
-    status = {r['id']: r['status'] for r in csv.DictReader(open(HERE.parent / 'candidates.csv'))}
-    cands = [i for i, s in status.items() if s in ('candidate', 'deferred')]
-    sysm = System(factors=sorted(set(System().factors) | set(cands)))
+    cand = {r['id']: r for r in csv.DictReader(open(HERE.parent / 'candidates.csv'))}
+    cost = {r['id']: r for r in csv.DictReader(open(RES / 'cost' / 'cost_parts.csv'))}
+    status = {i: r['status'] for i, r in cand.items()}
+    ids = [i for i, s_ in status.items() if s_ in ('candidate', 'deferred')]
+    sysm = System(factors=sorted(set(System().factors) | set(ids)))
+    for m, v in (limits or {}).items():
+        sysm.metrics[m]['limit'] = v
     oat = {f: sysm.violation_p([f]) for f in sysm.factors}
-    ok = [f for f in cands if judged(oat[f], p_max)]
-    # grow the set greedily (largest `now` saving first), checking the joint effect each time
-    cost = {r['id']: float(r['d_now_usd']) + float(r['d_later_usd']) for r in csv.DictReader(open(RES / 'cost' / 'cost_parts.csv'))}
-    order = sorted(ok, key=lambda f: -cost.get(f, 0.0))
-    chosen = []
-    for f in order:
+    now = {i: float(cost[i]['d_now_usd']) for i in ids}
+    later = {i: float(cost[i]['d_later_usd']) for i in ids}
+    pieces = {i: float(cost[i]['d_pieces']) for i in ids}
+    saves = [i for i in ids if now[i] + later[i] > 0 or pieces[i] > 0]
+    order = sorted([i for i in saves if status[i] == 'candidate'], key=lambda i: (-now[i], -pieces[i])) + \
+        sorted([i for i in saves if status[i] == 'deferred'], key=lambda i: (-later[i], -pieces[i]))
+    why, chosen = {}, []
+
+    def argon(sel):
+        return sysm.violation_p(sel, n=2000, seed=11)['argon_per_purge_L']['p50'] if 'argon_per_purge_L' in sysm.metrics else 0.0
+
+    def attempt(f):
         trial = chosen + [f]
         v = sysm.violation_p(trial, seed=len(trial))
-        if judged(v, p_max):
-            chosen = trial
+        if not judged(v, p_max):
+            bad = [m for m, x in v.items() if x['p_violate'] is not None and x['p_violate'] > p_max]
+            return False, 'fails ' + ', '.join(bad)
+        extra = (argon(trial) - argon(chosen)) * ARGON_USD_PER_L * PURGES
+        if extra > now[f] + later[f]:
+            return False, f'its extra argon (${extra:,.0f} over {PURGES} purges) outweighs the ${now[f] + later[f]:,.0f} it saves'
+        return True, ''
+
+    for f in order:
+        ok, w = attempt(f)
+        if ok:
+            chosen.append(f)
+        else:
+            why[f] = w
+    for f in [f for f in order if f not in chosen]:  # second pass: interactions
+        ok, w = attempt(f)
+        if ok:
+            chosen.append(f)
+            why[f] = 'passes only with the set: ' + why[f]
+        else:
+            why[f] = w
+    for i in ids:
+        if i not in saves:
+            bad = [m for m, x in oat[i].items() if x['p_violate'] is not None and x['p_violate'] > p_max]
+            why[i] = ('saves nothing (a rule or operating change)' if now[i] + later[i] == 0 and pieces[i] <= 0
+                      else 'costs more than it saves (a trade)') + ('; alone it fails ' + ', '.join(bad) if bad else '; passes alone')
     joint = sysm.violation_p(chosen, n=20000, seed=7)
     modeled = sorted({e['a'] for e in sysm.main} | {f for t in sysm.lookups for f in t['factors']})
-    Path(out).write_text(json.dumps(dict(p_max=p_max, status=status, modeled=modeled, oat=oat, acceptable_alone=ok,
-                                         lean=chosen, lean_joint=joint), indent=1))
-    print('acceptable alone:', ok)
+    Path(out).write_text(json.dumps(dict(p_max=p_max, limits={m: d['limit'] for m, d in sysm.metrics.items()},
+                                         argon_usd_per_L=ARGON_USD_PER_L, purges=PURGES, status=status,
+                                         modeled=modeled, oat=oat, lean=chosen, rejected=why, lean_joint=joint), indent=1))
     print('lean set:', chosen)
+    for f, w in why.items():
+        print(f'  not {f}: {w}')
 
 
 if __name__ == '__main__':
@@ -171,5 +223,7 @@ if __name__ == '__main__':
     ap.add_argument('cmd', choices=['screen', 'lean'])
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--out', default='out.json')
+    ap.add_argument('--limit', action='append', default=[], help='metric=value, to test a limit (sensitivity)')
     a = ap.parse_args()
-    screen(a.seed, a.out) if a.cmd == 'screen' else lean(a.out)
+    lim = {k: float(v) for k, v in (x.split('=') for x in a.limit)}
+    screen(a.seed, a.out) if a.cmd == 'screen' else lean(a.out, limits=lim)
