@@ -11,9 +11,9 @@ a check in the comparison.
 
 ## Top risks: shaky and consequential
 
-Ranked by what a wrong value would cost: safety first, then whether FT-1 can make a dense part, then money and time.
-Each risk lists the cheap measurement that would settle it (they're collected in the
-[day-0/1 list](#cheap-measurements-on-day-0-or-1) below).
+Ranked by what a wrong value would cost. Safety and whether FT-1 may run at all come first, then damage to the used
+laser, then whether FT-1 makes a dense part, then money and time. Each risk lists the cheap measurement that would
+settle it; they're collected in the [day-0/1 list](#cheap-measurements-on-day-0-or-1) below.
 
 1. **Argon: FT-1 has no cylinder that EHS's rule allows, and a three-bar T3 build needs 1.6-3 cylinders.**
    EHS's Oct 8 email allows at most two argon cylinders in the booth, not manifolded, with no dewar (EHS-18). The
@@ -35,7 +35,16 @@ Each risk lists the cheap measurement that would settle it (they're collected in
    accepts PL c with the daily proof test. **Settle it:** time the laser's emission-off at low power with a
    photodiode and a scope when the lid opens. Then run a burn test on a wall coupon at the stray-beam spot size,
    scaled down in power. Put both, and PR 500's PL finding, to the LSO.
-3. **The process window was checked at a 30 µm layer, but the powder makes about 60 µm, and the absorptivity
+3. **The chiller bought now has nothing holding the laser under IPG's 3.5 bar, and it may overload its 20 A
+   circuit.** The CW-6000DN's pump reaches 2.7 / 2.8-4 / 5.2 bar near shut-off (R13, C49). The cooling README
+   asks for a bypass under 3.5 bar. The PR 547/557 cut, though, moved the loop's relief valve, bypass and gauges to
+   `later` with L10w, and the chiller came in without them (THM-32). Open PR 500 adds a ball-valve bypass, but no
+   relief or gauge. TEYU lists 7.5-17.4 A for the DN against 16 A continuous on a 20 A circuit (THM-14, C48).
+   Cloudray lists it "Not in Stock, Consult", with no 30-day return on items of $1,000 or more (CST-11).
+   **Flips if:** the pump's dead-head pressure is under about 3.2 bar and the nameplate is 16 A or less.
+   **Settle it:** before connecting the laser, dead-head the pump into a $10-35 gauge and read the nameplate.
+   Clamp-meter it at full load.
+4. **The process window was checked at a 30 µm layer, but the powder makes about 60 µm, and the absorptivity
    could be higher than the model's.** At steady state the powder layer is the step divided by its packing:
    55/60/70 µm for a 30 µm step (R18, C64; the design's own powder notes agree). The process model tests lack of
    fusion at 30 µm (PW-04). Its Tang sum for the 255 W, 1.25 m/s, 0.10 mm set reaches 1.0 at about 66 µm, so the
@@ -45,7 +54,12 @@ Each risk lists the cheap measurement that would settle it (they're collected in
    fusion) or A is above 0.27 (keyhole). **Settle it:** weigh ten dry-spread layers on a tared plate to get the
    real packing and layer. Then run the first cube ladder across both edges (King 13-30, Tang 0.7-1.2) and
    section it.
-4. **$49 of headroom, against several open items that each cost more.** The `now` total is $34,950.98 (CST-01,
+5. **A cross-flow of 86 L/min is above the lift onset for AlSi10Mg.** R08 puts the onset at 66 L/min (52-83) at the
+   plate's leading edge. The design's own CFD has the shear over the pick-up band on part of the plate (GAS-14,
+   GAS-12, C32). Removal needs 63-92 L/min (C33), so the window is 63-83 L/min at best, and may be empty. For 316L,
+   86 L/min fits. **Flips if:** a spread layer stays put at 86 L/min. **Settle it:** blow test with the laser off.
+   Spread a layer, run 50, 65 and 86 L/min for a minute each, then photograph and weigh the layer.
+6. **$49 of headroom, against several open items that each cost more.** The `now` total is $34,950.98 (CST-01,
    CST-02). Still open: the Nilfisk vacuum's Group E approval for AlSi10Mg ($3,190 if it fails; EHS-26, CST-05,
    C67), a Windows PC if the XY2-100 controller misses its Jan 12 bench gate ($414.99, or $0 from CAEDM; CTL-35),
    PL d relays ($143-286), the chiller path's relief and gauge (about $125-160, THM-32) and the chiller's freight
@@ -53,20 +67,6 @@ Each risk lists the cheap measurement that would settle it (they're collected in
    **Flips if:** any one of these lands. **Settle it:** get Nilfisk's written approval for AlSi10Mg (and read the
    vacuum's nameplate), ask CAEDM for the loan PC now, and get Cloudray's freight and ship date in writing. The RTC4 card's live price
    ($340 with free shipping) frees about $69.
-5. **The chiller bought now has nothing holding the laser under IPG's 3.5 bar, and it may overload its 20 A
-   circuit.** The CW-6000DN's pump reaches 2.7 / 2.8-4 / 5.2 bar near shut-off (R13, C49). The cooling README
-   asks for a bypass under 3.5 bar. The PR 547/557 cut, though, moved the loop's relief valve, bypass and gauges to
-   `later` with L10w, and the chiller came in without them (THM-32). Open PR 500 adds a ball-valve bypass, but no
-   relief or gauge. TEYU lists 7.5-17.4 A for the DN against 16 A continuous on a 20 A circuit (THM-14, C48).
-   Cloudray lists it "Not in Stock, Consult", with no 30-day return on items of $1,000 or more (CST-11).
-   **Flips if:** the pump's dead-head pressure is under about 3.2 bar and the nameplate is 16 A or less.
-   **Settle it:** before connecting the laser, dead-head the pump into a $10-35 gauge and read the nameplate.
-   Clamp-meter it at full load.
-6. **A cross-flow of 86 L/min is above the lift onset for AlSi10Mg.** R08 puts the onset at 66 L/min (52-83) at the
-   plate's leading edge. The design's own CFD has the shear over the pick-up band on part of the plate (GAS-14,
-   GAS-12, C32). Removal needs 63-92 L/min (C33), so the window is 63-83 L/min at best, and may be empty. For 316L,
-   86 L/min fits. **Flips if:** a spread layer stays put at 86 L/min. **Settle it:** blow test with the laser off.
-   Spread a layer, run 50, 65 and 86 L/min for a minute each, then photograph and weigh the layer.
 7. **The T3 hopper is short, and the dose factor is about 2.1, not 1.8.** Once the denser melted layer over the bars
    is counted (they cover 71 % of the plate), the T3 build needs 198 g (157-255, R09, C35). That's above the
    hopper's ~175 g brim fill (POW-11). The real-size spreading run on ORC (PR 539, still running) lands 47-49 % of
@@ -325,7 +325,7 @@ The power at the plate (C01), the spot (C02), the focus shift (C03), the scan he
 scan and recoat times per layer (C54, C55), the IPG water window and heat (C15, C17), the heater current, hold power
 and warm-up (C20-C22), the eye MPE and eyewear (C40-C42), the booth's O₂ after one cylinder (C45), the 19.5 % alarm
 (C46), and the T3's plate-to-block conductance (C53). "Solid" means the number is right as stated, not that it
-is comfortable: CST-02's $49 of headroom is confirmed, and it is still risk 4. The full list:
+is comfortable: CST-02's $49 of headroom is confirmed, and it is still risk 6. The full list:
 
 <!-- BEGIN solid (written by make_readme.py) -->
 55 rows.
