@@ -21,12 +21,12 @@ parts:
       Element requirements or a releasable reference geometry, acceptance criteria (flow coefficient, CT
       flaw limits), cold-flow or hot-fire test time, and in-kind cost share.
   P2-tank:
-    name: SDL / Velo3D / ATI half-ESPA Ti-6Al-4V propellant tank with printed vane PMD
+    name: SDL / Velo3D half-ESPA Ti-6Al-4V propellant tank with printed vane PMD (paper co-authored with ATI)
     catalog_folder: sdl-velo3d-half-espa-titanium-propellant-tank
     ft1_piece: wall and vane coupon, T3 plate (PRINT_FIRST #6)
     letter_part: >-
       Printed Ti-6Al-4V conformal propellant tanks with integral vane propellant-management devices for
-      ESPA-class spacecraft, with the SDL/Velo3D/ATI half-ESPA tank (qualified 2024: 600 psi proof, 1,875 psi
+      ESPA-class spacecraft, with the SDL/Velo3D half-ESPA tank (qualified 2024: 600 psi proof, 1,875 psi
       burst, 1,005 cycles, 14.1 Grms) as the reference; first article the 3.2 mm wall-and-vane coupon at the
       fillet where the qualified tank failed, as predicted, in its burst-to-failure test.
     qualification_route: >-
@@ -562,11 +562,13 @@ targets:
     sector: university
     relation_to_part: >-
       designs and tests: with Velo3D, designed, analyzed, built and qualification-tested a printed Ti-6Al-4V half-ESPA
-      tank with an integral printed vane PMD, rated for 400 psi MEOP (SmallSat 2024 abstract), proof-tested to 600 psi,
-      cycled 1,005 times, vibrated at 14.1 Grms and burst to failure at 1,875 psi with leak before burst (the paper,
-      as the lab's reference-parts catalog recorded it on 2026-12-13); the team also printed and heat treated a full-ESPA
-      tank. Its shaker and thermal-vacuum chambers are offered for SDL's contracted missions only (SDL brochure, 2018
-      revision).
+      tank with an integral printed vane PMD, rated for 400 psi MEOP: proof-tested to 600 psi, held at 800 psi, cycled
+      1,005 times from 40 to 400 psi, vibrated at GEVS qualification levels of 14.1 Grms and burst to failure at
+      1,875 psi, leaking before burst through the sidewall fillet next to a vane rib, where its analysis predicted (the
+      paper, SSC24-XI-06). The paper names two gaps: the PMD's expulsion performance and use with real propellant are
+      not qualified. The team also designed and printed a full-ESPA tank (ATI, 122 hours on a Sapphire XC), with no
+      tests reported. Its shaker and thermal-vacuum chambers are offered for SDL's contracted missions only (SDL
+      brochure, 2018 revision).
     role_to_approach: propulsion tank principal investigator or SDL mechanical engineering lead
     public_speaker: Robert Fowler, first author of the SmallSat 2024 tank paper, USU Space Dynamics Laboratory (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -591,24 +593,24 @@ targets:
     value_reason: >-
       Co-designed the anchor part and holds its qualification data; its test chambers are for its contracted missions
       only, so outside use is not confirmed.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    - >-
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
     - https://www.sdl.usu.edu/downloads/brochures/space-qualification.pdf
     - https://www.sdl.usu.edu/
     - >-
       https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/sdl-velo3d-half-espa-titanium-propellant-tank/part.yaml
-    - https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/catalog.csv
     notes: >-
-      SDL is a University Affiliated Research Center of Utah State University (SDL site), not a national lab. Confirmed
-      from the digitalcommons abstract page: author list and affiliations (Fowler first, Space Dynamics Laboratory;
-      Raje, Velo3D; ATI Additive Manufacturing Products co-author), 400 psi MEOP, half-ESPA and full-ESPA tanks. The
-      paper PDF is behind a bot check and could not be reopened in this pass (2026-12-18), so the proof, cycling, vibration
-      and burst figures are kept as the lab's reference-parts catalog recorded them from the paper on 2026-12-13 (its
-      part.yaml and catalog.csv), and these were removed from the row: that ATI printed the full-ESPA tank on a Sapphire
-      XC and that it is not qualified, and the paper code SSC24-XI-06 (the page lists the paper in Session IX, so the
-      code is probably wrong). The earlier note that thermal cycling ran at ambient pressure is also unconfirmed. Score
-      5 if a BYU or USU contact can introduce the team.
+      SDL is a University Affiliated Research Center of Utah State University (SDL site), not a national lab. The
+      paper's PDF sits behind a bot check on digitalcommons, so it was read in full from the Internet Archive's copy
+      (captured 28 Nov 2026) on 18 Dec 2026: every figure in this row is from it, and its own header gives the code
+      SSC24-XI-06. Thermal cycling (12 cycles, -20 to +80 C) ran at ambient chamber pressure with the tank
+      pressurized. Six tanks were printed on Velo3D Sapphires: SN1 at a Texas service bureau, SN2 at one in Oklahoma
+      and SN3 to SN6 at Velo3D's development lab, which the paper says is not a production environment. The two
+      unqualified items are open work the paper says SDL wants to pursue, a natural topic for the letter. Score 5 if a
+      BYU or USU contact can introduce the team.
     originator: true
   - part_id: P2-tank
     target: Agile Space Industries
@@ -1304,7 +1306,7 @@ targets:
     likelihood_reason: large OEM that makes the part in-house
     value: 5
     value_reason: owns the anchor part and its production line
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/
@@ -1314,12 +1316,16 @@ targets:
       https://governor.alabama.gov/newsroom/2019/03/governor-ivey-announces-ge-aviation-to-boost-3-d-printing-in-auburn-with-milestone-expansion/
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     - https://fortune.com/2015/03/05/ge-engine-3d-printing/
+    - https://www.ge.com/news/reports/big-data-meets-3-d-printing-big-data-to-monitor
+    - >-
+      https://cdn.shopify.com/s/files/1/0608/1308/2817/files/GE_PDS_CoCrMo_DMLM_r1_19Aug2020.pdf
     notes: >-
       Speaker confirmed in the Aug 2021 article (plant leader, GE Aviation Auburn, quoted on the plant's fuel nozzle
-      work); the role may have changed, and no 2025-2026 page naming the current plant leader was found. The 2018 GE
-      report and Fortune (Mar 2015) do not name the alloy; CoCr is the catalog's material, not confirmed on these pages.
-      The Mar 2019 state release says GE planned to add a second printed engine part at Auburn. Newest source read is
-      Aug 2021; the plant's current output was not checked.
+      work); the role may have changed, and no 2025-2026 page naming the current plant leader was found. The alloy is
+      cobalt-chrome-molybdenum: GE Reports (Jun 2013) names it for the printed nozzle, and GE Additive's CoCrMo powder
+      data sheet (Aug 2020; ASTM F75 chemistry) cites its use in the LEAP fuel nozzle. The Mar 2019 state release says
+      GE planned to add a second printed engine part at Auburn. A search on 18 Dec 2026 found nothing on the plant's
+      output newer than Aug 2021.
   - part_id: P3-fuelnozzle
     target: Collins Aerospace (RTX)
     unit_or_program: >-
@@ -2170,7 +2176,7 @@ targets:
     relation_to_part: >-
       integrates: ran ground operations for MIT-led microwave-sounder CubeSats (MicroMAS in 2015, MiRaTA; Utah State
       researchers and students tested MicroMAS's radio, which L-3 built) and led the printed titanium propellant tank
-      qualification with Velo3D and ATI (2024). No RF horn work found.
+      qualification with Velo3D (2024; ATI printed the full-ESPA version). No RF horn work found.
     role_to_approach: Small-satellite program manager or RF and communications lead (role only)
     gain: Local printed aluminum RF and structural parts for small-satellite payloads.
     letter_part: Printed aluminum smallsat feed horn (PolarCube 118.75 GHz horn as the benchmark)
@@ -2476,9 +2482,10 @@ targets:
     region: national
     target_type: am-service-bureau
     relation_to_part: >-
-      makes: an engineer from ATI Additive Manufacturing Products co-authored the anchor tank paper (SmallSat 2024), and
-      the paper has ATI printing the full-ESPA scale-up tank on its Velo3D Sapphire XC (see the SDL row); the unit runs
-      a Sapphire XC near Fort Lauderdale, Florida, for Bechtel Plant Machinery's naval nuclear parts (Mar 2024).
+      makes: an engineer from ATI Additive Manufacturing Products co-authored the anchor tank paper (SmallSat 2024),
+      which says ATI joined to prove the design scales to full-ESPA tanks and printed that tank on ATI's Velo3D Sapphire
+      XC in 122 hours (eight lasers, 500 W recipe); the unit runs a Sapphire XC near Fort Lauderdale, Florida, for
+      Bechtel Plant Machinery's naval nuclear parts (Mar 2024).
     role_to_approach: additive manufacturing products general manager or space applications lead
     public_speaker: Jake Schwartzman, co-author of the SmallSat 2024 tank paper, ATI Additive Manufacturing Products (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -2497,14 +2504,17 @@ targets:
     likelihood_reason: Large metals company with no regional or BYU link.
     value: 4
     value_reason: Printed the anchor's full-ESPA scale-up and runs production-size machines.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    - >-
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
     - https://3dprint.com/307777/bechtel-ati-tap-velo3d-for-us-navy-3d-printing-facility-in-florida/
     notes: >-
-      The co-author's affiliation was read on the paper's page (Dec 2026). That ATI printed the full-ESPA tank comes
-      from the earlier reading of the paper for the SDL row; the PDF now sits behind a bot check and was not re-read.
-      ATI is not a lab partner.
+      The co-author's affiliation was read on the paper's page, and ATI's part in the work in the paper itself (the
+      Internet Archive's copy, read 18 Dec 2026), which gives the co-author's address in Connecticut. Internal research
+      funds from all three companies paid for the project. The full-ESPA tank had no tests reported. ATI is not a lab
+      partner.
     originator: true
   - part_id: P4-pylonbracket
     target: Howmet Aerospace (formerly Arconic Inc.)

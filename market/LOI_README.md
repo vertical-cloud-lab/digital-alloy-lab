@@ -67,8 +67,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P1:** no Utah maker of liquid-engine injectors (Northrop Grumman's Utah sites build solid motors). The nearest are
   in Colorado: Ursa Major, Sierra Space, and Agile. Rocket Lab prints all its injectors itself, and the RL10 has flown
   a printed injector since 2021 (Rocketdyne); both score low on likelihood.
-- **P2:** the tank's own team (SDL, Velo3D, and ATI as co-author), then Colorado's propulsion cluster: Agile makes
-  piston tanks; Orbit Fab, True Anomaly and Momentus use or make them. Northrop Grumman makes its own.
+- **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA scale-up), then Colorado's
+  propulsion cluster: Agile makes piston tanks; Orbit Fab, True Anomaly and Momentus use or make them. Northrop
+  Grumman makes its own. The tank paper leaves two items unqualified, the vanes' propellant expulsion and use with
+  real propellant, which SDL says it wants to pursue.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
   Parker's Ogden site makes flight-control actuation, and Beehive (Centennial, CO) names no printed injector.
   Honeywell (Phoenix) co-designed a printed combustor in the FAA's ASCENT Project 070.
@@ -115,11 +117,9 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Every row was read twice,** when written and again on 18 Dec against its own sources (pages that refuse the
   runner through the lab's browser route via a lab Pi). The second reading corrected dates, sites and wording in
-  most rows and changed five scores. `verified`: every fact stated in the row was read on a source page; open
-  questions and the lab's own proposals are marked as such in the notes. `partly verified` (three rows): the SDL
-  tank paper now sits behind a bot check, so SDL's test figures are as the reference-parts catalog recorded them on
-  13 Dec and ATI's share of the printing is from the first reading; GE's pages don't name the tip's alloy (CoCr is
-  the catalog's).
+  most rows and changed five scores. All 58 rows are `verified`: every fact stated in the row was read on a source
+  page; open questions and the lab's own proposals are marked as such in the notes. The SDL tank paper sits behind
+  a bot check, so it was read from the Internet Archive's copy; GE's own pages name the tip's alloy (CoCrMo).
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target. The file stays on thread 1's branch; rebuild with `--volumes <file> --volumes-ref
   <commit>`. In the letters the volume is a note for the drafter; the signer states their own need.

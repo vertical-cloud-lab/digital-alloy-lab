@@ -60,8 +60,9 @@ tanks. We have read the summary of "[proposal title]", in which BYU's Vertical C
 titanium tank-wall coupons on a desktop laser powder-bed fusion machine, with small lots of new alloys.
 
 **The part.** Our interest is printed Ti-6Al-4V conformal propellant tanks with integral vane propellant-management
-devices. The half-ESPA tank that Space Dynamics Laboratory, Velo3D and ATI qualified in 2024 (600 psi proof,
-burst to failure at 1,875 psi, 1,005 pressure cycles, 14.1 Grms random vibration) is the reference. As a first
+devices. The half-ESPA tank that Space Dynamics Laboratory and Velo3D qualified in 2024 (600 psi proof, burst to
+failure at 1,875 psi, 1,005 pressure cycles, 14.1 Grms random vibration), with ATI printing a full-ESPA version,
+is the reference. As a first
 article we would review the lab's coupon of the 3.2 mm wall with a 2 mm vane root: the fillet where that tank
 failed, as predicted, when it was burst to failure.
 
