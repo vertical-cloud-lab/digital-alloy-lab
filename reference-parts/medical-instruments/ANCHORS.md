@@ -221,9 +221,12 @@ handles, drills and trial or broach parts for joint replacement. Rows:
   https://www.grandviewresearch.com/industry-analysis/hand-held-surgical-instruments-market); about 64.5 % of the
   surgical scissors market is reusable (https://www.grandviewresearch.com/industry-analysis/surgical-scissors-market-report).
   Aggregator figure, rough.
-- **Volume [E]**: no sourced unit count. Arithmetic: a hip or knee instrument set holds 20 to 60 trays of
-  items, and the US performs on the order of a million joint replacements a year (not sourced here; confirm
-  against AAOS or AJRR data), each with its own set draw. The relevant annual demand for printed parts
+- **Procedure count [S]**: CDC's National Center for Health Statistics estimated 693,400 total knee replacements
+  (https://www.cdc.gov/nchs/products/databriefs/db210.htm) and 310,800 total hip replacements
+  (https://www.cdc.gov/nchs/products/databriefs/db186.htm) among US inpatients aged 45 and over in 2010, so about
+  a million hip and knee replacements a year, each drawing a set of trials, broaches and reamers.
+- **Volume [E]**: no sourced count of instruments. Arithmetic: a hip or knee instrument set holds 20 to 60 trays of
+  items, and each of the million procedures above draws a set. The relevant annual demand for printed parts
   is set by new-design launches and lighter-weight variants: perhaps hundreds to thousands of items per design,
   i.e. low volume, high mix, which suits AM. Price of a finished reusable instrument: tens to hundreds of
   dollars [E]; printed parts are a minority share today.
@@ -472,7 +475,6 @@ the hybrid printed-and-milled telescopic crowns (a variant of anchor 1), and the
   maker's price for TTA cages (two retail points are above) and for printed instrument parts.
 - The exact numeric thresholds in ISO 22674 Type 5, ISO 9693 and the instrument-reprocessing standards (paywalled);
   marked [V]. (The text of 21 CFR 878.4820 is now fetched and quoted above.)
-- US surgical-procedure counts for instrument demand (the million-joint-replacement figure is a recalled order of
-  magnitude, flagged to verify).
+- A count of instruments (not procedures) in use; the joint-replacement procedure count is now sourced (CDC, 2010).
 - Market-report headline figures are from aggregator pages; their scope differs widely and they are not
   defensible beyond order of magnitude.
