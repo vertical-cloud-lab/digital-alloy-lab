@@ -2,7 +2,7 @@ slug: wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves
 part: Piston head of a large-bore two-stroke engine, ring grooves rebuilt by robotized laser cladding (Wärtsilä
   QuantiServ QS 50K, 2018)
 catalog_id: wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves
-generated_utc: '2026-12-18T15:49:59Z'
+generated_utc: '2026-12-18T16:22:45Z'
 fidelity:
   grade: D
   reason: S1 gives only the class's envelope (pistons often 1 m across, up to 1,400 kg) and names the clad surfaces
@@ -25,8 +25,8 @@ sources:
       on a container ship and in power plants in Jamaica and the Canary Islands, where after '15,000 running hours,
       the results are very promising' ('excellent running behaviour and very low piston wear rates'); 'QS 50K stands
       for minimum 50,000 hours', against about 24,000 hours for chromium-6 plating; two-year warranty; 'The coating
-      procedure takes one day'; developed at the Reconditioning knowledge centre in Kruiningen, the Netherlands,
-      and offered in Dubai, Shanghai, Singapore, Canada and Genoa in 2018-2019
+      procedure takes one day'; developed at Wärtsilä's reconditioning center in Kruiningen, the Netherlands, and
+      offered in Dubai, Shanghai, Singapore, Canada and Genoa in 2018-2019
   S2:
     title: QuantiServ introduces robotised laser technology that drastically increases the lifespan of 2-stroke
       engine pistons

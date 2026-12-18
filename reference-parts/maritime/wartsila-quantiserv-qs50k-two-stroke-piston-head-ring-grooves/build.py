@@ -20,8 +20,8 @@ S = [
            "non-Wärtsilä ones'; pistons 'often one-metre in diameter and weigh up to 1,400 kg'; tested on a container ship and in "
            "power plants in Jamaica and the Canary Islands, where after '15,000 running hours, the results are very promising' "
            "('excellent running behaviour and very low piston wear rates'); 'QS 50K stands for minimum 50,000 hours', against "
-           "about 24,000 hours for chromium-6 plating; two-year warranty; 'The coating procedure takes one day'; developed at the "
-           "Reconditioning knowledge centre in Kruiningen, the Netherlands, and offered in Dubai, Shanghai, Singapore, Canada and "
+           "about 24,000 hours for chromium-6 plating; two-year warranty; 'The coating procedure takes one day'; developed at Wärtsilä's "
+           "reconditioning center in Kruiningen, the Netherlands, and offered in Dubai, Shanghai, Singapore, Canada and "
            "Genoa in 2018-2019"),
     Source("S2", "QuantiServ introduces robotised laser technology that drastically increases the lifespan of 2-stroke engine "
            "pistons", "Wärtsilä (press release)", "2018-01-15",

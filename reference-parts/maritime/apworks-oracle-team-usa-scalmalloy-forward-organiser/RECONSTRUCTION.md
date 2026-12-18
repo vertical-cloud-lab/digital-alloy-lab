@@ -1,8 +1,8 @@
-# Forward organiser of the wing sail's control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave organiser, size est.): reconstruction
+# Forward organizer of the wing sail's control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave organizer, size est.): reconstruction
 
-Organiser: leads several control lines of the wing sail side by side over sheaves to the deck or the hydraulic controls (est. from the name; S1 says it is part of the wing or sail control system).
+Organizer: leads several control lines of the wing sail side by side over sheaves to the deck or the hydraulic controls (est. from the name; S1 says it is part of the wing or sail control system).
 
-Catalog row `apworks-oracle-team-usa-scalmalloy-forward-organiser` in [`../catalog.md`](../catalog.md). Process LPBF (APWorks), Scalmalloy (S1), material Scalmalloy. **Fidelity D**: S1 names the part, its system, its alloy and its 57 % weight saving, but gives no dimension; its photo has nothing of known size. The form is a typical multi-sheave organiser.
+Catalog row `apworks-oracle-team-usa-scalmalloy-forward-organiser` in [`../catalog.md`](../catalog.md). Process LPBF (APWorks), Scalmalloy (S1), material Scalmalloy. **Fidelity D**: S1 names the part, its system, its alloy and its 57 % weight saving, but gives no dimension; its photo has nothing of known size. The form is a typical multi-sheave organizer.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `apworks-oracle-team-usa-scalmalloy-forward-organiser.step` and `apworks-oracle-team-usa-scalmalloy-forward-organiser.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Additively manufactured APWorks part goes on display at America's Cup exhibition](https://www.metal-am.com/additively-manufactured-apworks-part-goes-display-americas-cup-exhibition/) (Metal AM, 2017-06-09) | copyrighted, cited only | a metal AM forward organiser made by APWorks for ORACLE TEAM USA, a highly complex part of the system used to control a racing yacht's wing or sail; Scalmalloy; designed for AM, with much shorter production time than machining; 57 % lighter than the conventional alternative; shown in the America's Cup exhibition at the Mariners' Museum, Virginia; a photo with no scale |
+| S1 | [Additively manufactured APWorks part goes on display at America's Cup exhibition](https://www.metal-am.com/additively-manufactured-apworks-part-goes-display-americas-cup-exhibition/) (Metal AM, 2017-06-09) | copyrighted, cited only | a metal AM forward organizer made by APWorks for ORACLE TEAM USA, a highly complex part of the system used to control a racing yacht's wing or sail; Scalmalloy; designed for AM, with much shorter production time than machining; 57 % lighter than the conventional alternative; shown in the America's Cup exhibition at the Mariners' Museum, Virginia; a photo with no scale |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -36,7 +36,7 @@ Only the name and system are published. A base carries five cheeks with four she
 
 ## What the evidence pins down
 
-- a forward organiser in the system that controls ORACLE TEAM USA's wing sail, printed by APWorks in Scalmalloy, 57 % lighter than the conventional part (S1)
+- a forward organizer in the system that controls ORACLE TEAM USA's wing sail, printed by APWorks in Scalmalloy, 57 % lighter than the conventional part (S1)
 
 ## Still guessed
 

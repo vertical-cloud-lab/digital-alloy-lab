@@ -815,7 +815,7 @@ Sources: [S1](https://nmis.scot/what-we-do/case-studies/marilight2advancingsusta
 
 Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award) NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award · [S2](https://3dprintingindustry.com/news/interview-why-3d-printing-is-poised-to-accelerate-u-s-navy-shipbuilding-240965/) Interview: why 3D printing is poised to accelerate US Navy shipbuilding · [S3](https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/) NSWCPD honors employees at third quarter awards ceremony · [S4](https://news.usni.org/?p=123296) The Navy's Big 3-D Printing Bet
 
-### Forward organiser of the wing sail's control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave organiser, size est.)
+### Forward organizer of the wing sail's control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave organizer, size est.)
 
 [<img src="apworks-oracle-team-usa-scalmalloy-forward-organiser/render.png" width="640" alt="render of apworks-oracle-team-usa-scalmalloy-forward-organiser">](apworks-oracle-team-usa-scalmalloy-forward-organiser/RECONSTRUCTION.md)
 
