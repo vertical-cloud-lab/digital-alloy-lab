@@ -498,6 +498,10 @@ SECTIONS = {
         ("plate-and-post-15mm", "box", dict(x0=-13.0, x1=13.0, y0=-13.0, y1=13.0, z0=-9.7, z1=5.1), 1.0,
          'the whole 25 mm plate and the first 9.7 mm of the central post at full size, plate down: the screw holes, taper recess and post'),
     ],
+    "medtronic-anteralign-tl-ls-am-cages": [
+        ("lower-slab-11mm", "box", dict(x0=-25.5, x1=25.5, y0=-10.5, y1=10.5, z0=-7.1, z1=3.8), 1.0,
+         'the lower 10.9 mm of the cage at full size over its whole footprint: both graft windows, the side windows and one toothed endplate'),
+    ],
 }
 
 

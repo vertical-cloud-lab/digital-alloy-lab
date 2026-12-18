@@ -2771,6 +2771,13 @@
   "k_number": "K212356",
   "product_code": "KWS"
  },
+ "K212524": {
+  "applicant": "Medtronic Sofamor Danek USA, Inc.",
+  "decision_date": "2021-12-08",
+  "device_name": "Anteralign Spinal System with Titan nanoLOCK Surface Technology",
+  "k_number": "K212524",
+  "product_code": "MAX"
+ },
  "K212562": {
   "applicant": "Clariance, SA",
   "decision_date": "2021-10-12",
@@ -2945,6 +2952,13 @@
   "device_name": "PISCES-SA Standalone ALIF Interbody System",
   "k_number": "K213935",
   "product_code": "OVD"
+ },
+ "K214010": {
+  "applicant": "Medtronic Sofamor Danek USA",
+  "decision_date": "2022-04-12",
+  "device_name": "Anteralign Spinal System with Titan nanoLOCK Surface Technology",
+  "k_number": "K214010",
+  "product_code": "MAX"
  },
  "K214123": {
   "applicant": "Cutting Edge Spine, LLC",
@@ -3302,6 +3316,13 @@
   "device_name": "BENCOX Mirabo Z Cup Cortinium",
   "k_number": "K223223",
   "product_code": "LPH"
+ },
+ "K223231": {
+  "applicant": "Flospine",
+  "decision_date": "2023-02-24",
+  "device_name": "Ti-Largo Cervical Interbody System",
+  "k_number": "K223231",
+  "product_code": "ODP"
  },
  "K223251": {
   "applicant": "Spinevision, S.A.S.",
@@ -4108,6 +4129,13 @@
   "k_number": "K241636",
   "product_code": "LPH"
  },
+ "K241663": {
+  "applicant": "Eminent Spine",
+  "decision_date": "2025-04-28",
+  "device_name": "Eminent Spine 3D Titanium Pedicle Screw System",
+  "k_number": "K241663",
+  "product_code": "NKB"
+ },
  "K241738": {
   "applicant": "GS Medical Co., Ltd.",
   "decision_date": "2024-08-20",
@@ -4198,6 +4226,13 @@
   "device_name": "Tesera-k PL System and Tesera-k XL System",
   "k_number": "K242771",
   "product_code": "MAX"
+ },
+ "K242827": {
+  "applicant": "Allumin8, Inc.",
+  "decision_date": "2025-10-20",
+  "device_name": "A8 INTEGR8\u0099 Porous Pedicle Screws",
+  "k_number": "K242827",
+  "product_code": "NKB"
  },
  "K242868": {
   "applicant": "Restor3D",

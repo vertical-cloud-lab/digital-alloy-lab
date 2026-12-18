@@ -19,8 +19,8 @@ Network News.
 **What it is.** A spacer placed between two vertebrae after the disc is removed. It restores disc height and
 lordosis and holds bone graft while the vertebrae fuse; pedicle screws or a plate usually carry most of the load.
 Printed cages put a stochastic or regular titanium lattice (pores of roughly 300-700 um) at the endplates or through
-the whole body, so bone grows into the implant rather than only around it. The catalog has 117 printed interbody and
-corpectomy cage products from about 90 makers; 115 of them are cleared by FDA 510(k). The other two are printed vertebral bodies from China: AK Medical's, registered
+the whole body, so bone grows into the implant rather than only around it. The catalog has 119 printed interbody and
+corpectomy cage products from about 90 makers; 117 of them are cleared by FDA 510(k). The other two are printed vertebral bodies from China: AK Medical's, registered
 with the NMPA, and a custom C2 body implanted at Peking University Third Hospital.
 
 **Customers.** Spine device makers (Stryker, Globus Medical and NuVasive, Medtronic, J&J DePuy Synthes, Orthofix and
@@ -32,7 +32,7 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
 - In 2022, metal interbody devices (titanium and trabecular metal) were used in 65 % of interbody procedures in a
   244-hospital sample, PEEK in 21 % and allograft in 13 % [A2].
 - With one or two cages a level and some multilevel cases, that is **roughly 250,000-450,000 metal cages a year in
-  the US (est.)**. How many of them are printed is not published. The 117 printed products cataloged here, against few
+  the US (est.)**. How many of them are printed is not published. The 119 printed products cataloged here, against few
   new machined titanium launches, suggest most new titanium cages are printed (est.).
 - Price: no free source gives a per-cage price for metal or PEEK. A purchasing-data study says their average selling
   prices did not change significantly from 2013 to 2022, while allograft fell from $3,685 to $2,004 [A2]. **Est. $2,000-
@@ -54,8 +54,8 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
   510(k) with full material characterization, which is the case a qualification twin helps.
 
 **How it fits the lab.**
-- *FT-1.* Whole cages print at full size: 91 of the 117 cage reconstructions fit a bed whole. These include the
-  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other 26 have full-size slabs
+- *FT-1.* Whole cages print at full size: 92 of the 119 cage reconstructions fit a bed whole. These include the
+  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other 27 have full-size slabs
   or halves in their `print/` folders.
 - *FT-1 lattices.* The cage lattices solved to published numbers have 0.16-0.37 mm struts and 0.30-0.65 mm pores.
   That is at or below FT-1's estimated limits of 0.4 mm struts and 0.8 mm pores (see the chart in

@@ -105,7 +105,7 @@ Notes on the table:
 
 ## Why these ten
 
-1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (117 of its 249
+1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (119 of its 253
    products), and they are anchor 1 in [`ANCHORS.md`](ANCHORS.md). The PL cage's length, width,
    height and lordosis come from its FDA device-identifier (GUDID) records. It is small enough to print whole on either
    bed.
@@ -134,7 +134,7 @@ Notes on the table:
 
 ## Also cut and ready
 
-Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (126 pieces from 124 parts), and
+Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (127 pieces from 125 parts), and
 every part with a sourced lattice has a coupon (37 coupons). Each part's pieces are listed at the end of its
 `RECONSTRUCTION.md`; the lists below name the main groups.
 
@@ -149,7 +149,7 @@ every part with a sourced lattice has a coupon (37 coupons). Each part's pieces 
   - cone half-rings, the bottom 10.9 mm: the Triathlon, Medacta, Lima AMF, Link TrabecuLink and Optetrak cones;
   - ring slices: the OSS and Vanguard 360 sleeves.
 - **Spine:**
-  - lower 10.9 mm slabs: Tesera, Ventana-A, 4WEB lateral, CONDUIT, HEDRON A and MATRIXX;
+  - lower 10.9 mm slabs: Tesera, Ventana-A, 4WEB lateral, CONDUIT, HEDRON A, MATRIXX and Anteralign TL;
   - other pieces: the half-length Cascadia lateral cage, the C2 vertebral body, the Hawkeye vertebral body replacement
     end slice, and the 14.8 mm end of the iFuse Bedrock Granite;
   - the generated cage and SI builds that don't fit whole: a lower 10.9 mm slab or the end 14.9 mm of each,
