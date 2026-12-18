@@ -77,9 +77,9 @@ SECTIONS = {
          "both 6 mm top-hat samples (flush and 10-degree angled) at full size: small-feature accuracy only"),
     ],
     "jt60sa-lpbf-cucrzr-flat-tile-heat-sink": [
-        ("roof-and-fins-11mm", "box", dict(x0=-50, x1=50, y0=-23.5, y1=23.5, z0=19.0, z1=30.5), 1.0,
-         "the top 11 mm across the 40 mm channel: the roof under the armor and the fins hanging from it; print it "
-         "roof-down"),
+        ("heated-wall-and-chevrons-11mm", "box", dict(x0=-50, x1=50, y0=-16.5, y1=16.5, z0=2.0, z1=13.0), 1.0,
+         "the middle 100 mm of the hypervapotron's heated side, full size: 7 mm of the heated wall, the 3 mm chevron "
+         "fins with round-rooted grooves and the 1.5 mm side slots, heated face down as CEA built it"),
     ],
     "aug-slm-tungsten-liquid-tin-module": [
         ("porous-top-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-8.5, y1=8.5, z0=14.0, z1=25.5), 1.0,
