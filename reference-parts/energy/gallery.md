@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 5, D 56.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 5, D 55.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -430,6 +430,14 @@ Sources: [S1](https://doi.org/10.1115/1.4069021) Experimental validation of a hi
 
 4 parts.
 
+### ORNL/NETL 5 kW plate pin-fin sCO2 recuperator, Design #4 core (LPBF design; pins not modeled)
+
+[<img src="ornl-netl-plate-pin-fin-sco2-recuperator/render.png" width="640" alt="render of ornl-netl-plate-pin-fin-sco2-recuperator">](ornl-netl-plate-pin-fin-sco2-recuperator/RECONSTRUCTION.md)
+
+**Grade B** · LPBF (minimum feature 0.3 mm assumed) · 316L · 256 × 51 × 23 mm · FT-1: 0.45x on T3 · status: development (design study, 2022); an ORNL build and NETL... · [`ornl-netl-plate-pin-fin-sco2-recuperator/`](ornl-netl-plate-pin-fin-sco2-recuperator/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1016/j.energy.2022.123961) Design optimization of an additively manufactured prototype recuperator for supercritical  · [S2](https://www.osti.gov/biblio/1827887) Design optimization of an additively manufactured prototype recuperator for supercritical  · [S3](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+
 ### UMD IN718 manifold-microchannel gas-to-gas heat exchanger core (DMLS), 66 x 74 x 27 mm, 211 g
 
 [<img src="umd-in718-manifold-microchannel-hx/render.png" width="640" alt="render of umd-in718-manifold-microchannel-hx">](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md)
@@ -453,14 +461,6 @@ Sources: [S1](https://doi.org/10.3390/met13030617) Binder jet additive manufactu
 **Grade D** · LPBF · Haynes 282 · 70 × 40 × 28 mm · FT-1: 0.44x on D40 · status: rig test (subscale cores, 2024) · [`nrel-cmu-molten-salt-sco2-primary-hx-core/`](nrel-cmu-molten-salt-sco2-primary-hx-core/RECONSTRUCTION.md)
 
 Sources: [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
-
-### ORNL/NETL plate pin-fin sCO2 recuperator (5 kW prototype, LPBF), representative sector
-
-[<img src="ornl-netl-plate-pin-fin-sco2-recuperator/render.png" width="640" alt="render of ornl-netl-plate-pin-fin-sco2-recuperator">](ornl-netl-plate-pin-fin-sco2-recuperator/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (minimum feature 0.3 mm assumed) · Steel (grade not stated) · 56 × 40 × 22 mm · FT-1: 0.52x on D40 · status: rig test (2022) · [`ornl-netl-plate-pin-fin-sco2-recuperator/`](ornl-netl-plate-pin-fin-sco2-recuperator/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1016/j.energy.2022.123961) Design optimization of an additively manufactured prototype recuperator for supercritical  · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Geothermal
