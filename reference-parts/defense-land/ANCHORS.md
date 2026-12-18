@@ -90,6 +90,9 @@ Its sibling is ARL's AF-96 impeller fan for the Abrams powertrain:
 - **Engine maker:** the AGT1500's maker, as design authority for engine parts.
 - **Allied Abrams operators.**
 - The same pattern holds for the other tracked fleets in this catalog (Bradley, M113, CV90).
+- **Not the Marine Corps any more.** The Marine Corps, which had the impeller printed, gave up its tanks under Force
+  Design 2030 and transferred more than 400 of them to the Army [A13]. The US customer for Abrams spares is now the
+  Army.
 
 **Volume and price.**
 - **Volume:** one impeller per tank; about a few thousand Abrams in US service, with dusty deployments wearing
@@ -160,6 +163,18 @@ ARL's specified powders (its WIP bond and wear coats) cover some of these. A mat
 - **Aluminum work:** applies to aluminum armor and cab repairs.
 - **The gap:** repair qualification runs through each depot's materials laboratory, so it needs a depot partner.
 
+## For the next wave: market, letters of intent and digital twins
+
+What each anchor gives the later wave to start from. The organizations are where the catalog's sources place the
+demand and the approval. They are named as organizations only, and none has been contacted.
+
+| | 1. Small steel spares (M249 tool) | 2. Powertrain parts where the alloy matters (impeller) | 3. Depot repair powders (final drive saddle) |
+|---|---|---|---|
+| **Market questions** | How many AM part lines TACOM and the Marine Corps have approved, and each line's yearly demand (DLA's demand history) | Yearly demand for Abrams-family impellers and fans across the Army and allied fleets, and what an hour of erosion life is worth | Repairs per year at each depot, and the powder each repair uses |
+| **Letter-of-intent targets** | RIA-JMTC's Advanced Manufacturing Center of Excellence; TACOM's Integrated Logistics Support Center; DEVCOM Armaments Center and GVSC as engineering support activities; the Marine Corps' Advanced Manufacturing Operations Cell | PM Abrams and TACOM; Anniston Army Depot; DEVCOM GVSC and ARL | DEVCOM ARL's cold spray work; Letterkenny, Red River and Anniston Army Depots; National Guard field maintenance shops |
+| **Digital-twin campaign** | 316L and 17-4PH by LPBF: predict, then measure, distortion, flatness and hole position on the M249 tool and the MTVR strip, with tensile and hardness coupons from the same plates | Screen printable martensitic and AF-96-like steels (phases, hardness, printability) on atomizer lots, with erosion and fatigue as the targets | Substrate-matched powders from the atomizer: predict, then test, bond strength and porosity on 4340 at 40 to 44 HRC, the substrate of ARL's lug-shear test for the Letterkenny actuator repair (28 ksi) [A14] |
+| **First FT-1 piece** | the M249 tool, whole ([PRINT_FIRST](PRINT_FIRST.md) #1) | the impeller's blade slice (#3) | each repair part's `section_suggestion`, as a substrate coupon |
+
 ## Sources
 
 - [A1] US Army, "Army completes first additive manufacturing provisioned part" (2020-07-31):
@@ -185,3 +200,7 @@ ARL's specified powders (its WIP bond and wear coats) cover some of these. A mat
   https://www.army.mil/article/225994
 - [A12] US Army, "OIB Modernization in Action: The Impact of Cold Spray" (2025):
   https://www.army.mil/article/291282/oib_modernization_in_action_the_impact_of_cold_spray
+- [A13] Marine Corps Systems Command, "Force Design 2030: Divesting to meet the future threat" (2021):
+  https://www.marcorsyscom.marines.mil/News/Article/2856751/force-design-2030-divesting-to-meet-the-future-threat/
+- [A14] Army Research Laboratory, "Cold Spray Technology and Experience in Army Applications" (briefing,
+  Distribution A, hosted by the US NRC, 2020-12-07): https://www.nrc.gov/docs/ML2033/ML20339A653.pdf

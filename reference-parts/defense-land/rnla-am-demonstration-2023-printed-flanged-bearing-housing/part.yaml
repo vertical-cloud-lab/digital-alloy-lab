@@ -1,7 +1,7 @@
 slug: rnla-am-demonstration-2023-printed-flanged-bearing-housing
 part: Printed replica of a worn vehicle flanged housing (Royal Netherlands Army AM demonstration, 2023)
 catalog_id: rnla-am-demonstration-2023-printed-flanged-bearing-housing
-generated_utc: '2026-12-17T22:35:52Z'
+generated_utc: '2026-12-18T03:15:10Z'
 fidelity:
   grade: D
   reason: 'the front view in the Dutch Ministry of Defence photo (S1) gives the flange outline, the hole pattern
@@ -26,10 +26,10 @@ sources:
     title: Landmacht toont nieuwe methoden om gevechtsschade te repareren
     org: Netherlands Ministry of Defence (Defensie)
     date: '2023-06-16'
-    url: https://www.defensie.nl/actueel/nieuws/2023/06/16/landmacht-toont-nieuwe-methoden-om-gevechtsschade-te-repareren
+    url: http://web.archive.org/web/20260818022334/https://www.defensie.nl/actueel/nieuws/2023/06/16/landmacht-toont-nieuwe-methoden-om-gevechtsschade-te-repareren
     license: copyrighted, cited only
     used_for: 'event context: international demonstration with 15 countries, organized by the Royal Netherlands
-      Army'
+      Army (the page returned 404 on 2026-12-18, so the link goes to the Internet Archive''s copy of 2026-08-18)'
 dimensions:
   flange_w:
     value: 172.0

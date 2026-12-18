@@ -2,7 +2,7 @@ slug: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph
 part: Trojan armored engineer vehicle deck hatch handle (locking lever), printed by Metal Paste Deposition in 17-4PH
   stainless steel
 catalog_id: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph
-generated_utc: '2026-12-18T03:01:31Z'
+generated_utc: '2026-12-18T03:02:56Z'
 fidelity:
   grade: D
   reason: 'the shape is read from the one public photo (S1: the handle fitted on a vehicle deck, oblique), but nothing
@@ -197,5 +197,5 @@ files:
   step: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.step
   stl: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.stl
   render: render.png
-section_suggestion: 'an 11 mm slab of the hub and long arm (z 22 to 33 mm: the arm''s full thickness, the top of
-  the hub with the bore), x -22 to 86 mm, clipped to 47 mm wide, flat on T3'
+section_suggestion: 'an 11 mm slab of the hub and long arm, 108 x 47 x 11 mm (x -27.5 to 80.5, z 22 to 33 mm: the
+  arm''s full thickness, the bore and the hub-to-arm junction, the hub''s sides clipped), flat on T3'

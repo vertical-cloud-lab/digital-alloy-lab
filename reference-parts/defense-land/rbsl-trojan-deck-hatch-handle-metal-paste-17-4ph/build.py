@@ -150,14 +150,15 @@ part = Part(
 4. Built as a hub cylinder, a bar with a block for the long arm, and a ruled loft for the short arm, twisted
    12 deg at the tip; the tip's top is trimmed flat 2 mm above the hub's top plane.
 """,
-    section_suggestion="an 11 mm slab of the hub and long arm (z 22 to 33 mm: the arm's full thickness, the top of "
-                       "the hub with the bore), x -22 to 86 mm, clipped to 47 mm wide, flat on T3",
+    section_suggestion="an 11 mm slab of the hub and long arm, 108 x 47 x 11 mm (x -27.5 to 80.5, z 22 to 33 mm: the "
+                       "arm's full thickness, the bore and the hub-to-arm junction, the hub's sides clipped), flat on T3",
     print_note="""
-At about 200 x 54 x 46 mm (the hub 33 mm tall, the end block 13 mm above the arm) the lever fits FT-1 whole only at
-about a third of full size, limited by the T3 plate's 11 mm build height. The useful full-size piece is an 11 mm slab
-through the hub and the long arm (the arm's whole 11 mm thickness, the bore and the hub-to-arm junction, where a lever
-like this is loaded hardest), about 108 x 47 mm with the hub's sides clipped to the plate's usable width. The real
-part is paste-extruded and sintered 17-4PH; an LPBF copy in 17-4PH tests the geometry, not the process.
+At about 199 x 54 x 46 mm (the hub 33 mm tall, the end block 13 mm above the arm) the lever fits FT-1 whole only at
+about 0.24x, limited by the T3 plate's 11 mm build height. The useful full-size piece is an 11 mm slab through the hub
+and the long arm, 108 x 47 x 11 mm (x -27.5 to 80.5 mm, z 22 to 33 mm): the arm's whole 11 mm thickness, the 30 mm
+bore and the hub-to-arm junction, where a lever like this is loaded hardest, with the hub's sides clipped to the
+plate's usable width. The real part is paste-extruded and sintered 17-4PH; an LPBF copy in 17-4PH tests the geometry,
+not the process.
 """,
 )
 if __name__ == "__main__":

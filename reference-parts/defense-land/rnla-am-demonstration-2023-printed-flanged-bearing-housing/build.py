@@ -23,9 +23,10 @@ S = [
            "ring; 'A part can be printed within 15 minutes'"),
     Source("S2", "Landmacht toont nieuwe methoden om gevechtsschade te repareren", "Netherlands Ministry of Defence "
            "(Defensie)", "2023-06-16",
-           "https://www.defensie.nl/actueel/nieuws/2023/06/16/landmacht-toont-nieuwe-methoden-om-gevechtsschade-te-repareren",
+           "http://web.archive.org/web/20260818022334/https://www.defensie.nl/actueel/nieuws/2023/06/16/landmacht-toont-nieuwe-methoden-om-gevechtsschade-te-repareren",
            "copyrighted, cited only", "event context: international demonstration with 15 countries, organized by "
-           "the Royal Netherlands Army"),
+           "the Royal Netherlands Army (the page returned 404 on 2026-12-18, so the link goes to the Internet "
+           "Archive's copy of 2026-08-18)"),
 ]
 d = {
     "flange_w": Dim(172.0, "S1 photo: the flange spans about 320 px; the brochure under it, read as 210 mm wide (A4 "

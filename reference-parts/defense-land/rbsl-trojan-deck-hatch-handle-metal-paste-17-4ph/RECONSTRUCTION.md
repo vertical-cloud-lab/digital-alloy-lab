@@ -81,12 +81,13 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.178 (up axis y, height 53.99 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.104 (up axis y, height 53.99 mm)
 - Fine features: none flagged
-- Full-size section that fits: an 11 mm slab of the hub and long arm (z 22 to 33 mm: the arm's full thickness, the top of the hub with the bore), x -22 to 86 mm, clipped to 47 mm wide, flat on T3
+- Full-size section that fits: an 11 mm slab of the hub and long arm, 108 x 47 x 11 mm (x -27.5 to 80.5, z 22 to 33 mm: the arm's full thickness, the bore and the hub-to-arm junction, the hub's sides clipped), flat on T3
 
 ## Printing it on FT-1
 
-At about 200 x 54 x 46 mm (the hub 33 mm tall, the end block 13 mm above the arm) the lever fits FT-1 whole only at
-about a third of full size, limited by the T3 plate's 11 mm build height. The useful full-size piece is an 11 mm slab
-through the hub and the long arm (the arm's whole 11 mm thickness, the bore and the hub-to-arm junction, where a lever
-like this is loaded hardest), about 108 x 47 mm with the hub's sides clipped to the plate's usable width. The real
-part is paste-extruded and sintered 17-4PH; an LPBF copy in 17-4PH tests the geometry, not the process.
+At about 199 x 54 x 46 mm (the hub 33 mm tall, the end block 13 mm above the arm) the lever fits FT-1 whole only at
+about 0.24x, limited by the T3 plate's 11 mm build height. The useful full-size piece is an 11 mm slab through the hub
+and the long arm, 108 x 47 x 11 mm (x -27.5 to 80.5 mm, z 22 to 33 mm): the arm's whole 11 mm thickness, the 30 mm
+bore and the hub-to-arm junction, where a lever like this is loaded hardest, with the hub's sides clipped to the
+plate's usable width. The real part is paste-extruded and sintered 17-4PH; an LPBF copy in 17-4PH tests the geometry,
+not the process.
