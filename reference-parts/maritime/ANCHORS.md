@@ -308,8 +308,12 @@ via DVIDS above), depots such as the Marine Depot Maintenance Command, and navie
 - *Repeat buys and printing at sea (cited):* the Defense Logistics Agency placed a stock order for 30 printed metal
   air diffusers for Ohio-class submarines with a printing service provider (alloy not stated), the first repeat buy
   of this part type we found
-  ([SIB program, 2025 Year in Review](https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf);
-  read only as a search excerpt, because the page refuses the runner). The program's AM page counts "101 approved AM
+  ([Maritime Industrial Base program, 2025 Year in Review](https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf),
+  read through the lab's network because the page refuses the runner). DLA bought them through the normal stock
+  system on 29 April 2025, the first metal AM parts for a submarine bought that way; the report's point is that a
+  printed part only pays when it can be "replenished like any other stock item" in batches, not printed as a
+  one-off. The same report lists the first contract for printed Level I/SUBSAFE components, for USS *North
+  Carolina* (SSN 777), which bears on anchor 1. The program's AM page counts "101 approved AM
   parts installed on ships and submarines" ([SIB program](https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx); search
   excerpt, undated). At RIMPAC 2026 a cold spray printer made 32 metal parts, 8 of them aboard MV *Asterix* and 24
   ashore ([3D Printing Industry, Aug 2026](https://3dprintingindustry.com/news/us-joint-effort-tests-at-sea-metal-3d-printing-rimpac-2026-254255/)).

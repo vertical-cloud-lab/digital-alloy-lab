@@ -46,7 +46,8 @@ stated envelope (or a typical part of its class) and a plausible shape. FT-1's b
 ## Scope and screening
 
 - In scope: surface ships, the non-nuclear systems of submarines, offshore platforms and FPSOs (topside and subsea
-  production equipment), commercial shipping and its spare-part programs. Downhole oil and gas tools belong to the
+  production equipment), commercial shipping and its spare-part programs, and unmanned underwater vehicles (the
+  UUV propeller, Riptide's titanium tail section and ISE's titanium ballast tank). Downhole oil and gas tools belong to the
   energy thread (issue 578); aircraft parts flown from ships belong to the aerospace catalog.
 - Public sources only. Nothing marked CUI, distribution-limited, ITAR or export-controlled was used.
 - Naval nuclear propulsion is off-limits: parts in a reactor plant or its propulsion steam plant are not cataloged
@@ -57,7 +58,9 @@ stated envelope (or a typical part of its class) and a plausible shape. FT-1's b
   several points on the ship) and the PL114 copper-nickel angle valve for USS *Pennsylvania* (SSBN 735) (Seapower:
   the system is not named). If either turns out to be in the reactor or propulsion plant, it should be dropped. The
   cold spray repairs of hydraulic actuators on USS *Wyoming* (SSBN 742) and USS *Seawolf* (SSN 21) are kept on the
-  same basis: their sources say hydraulic actuators and nothing that places them in the propulsion plant. The USS
+  same basis: their sources say hydraulic actuators and nothing that places them in the propulsion plant. So is the
+  cold spray repair of a Navy valve actuator's aluminum bore, co-authored by Puget Sound Naval Shipyard, whose
+  sources name neither the ship nor the system. The USS
   *George H.W. Bush* pump shaft is screened out instead (below), because a carrier "water pump" could be a
   propulsion-plant pump.
 
@@ -164,6 +167,10 @@ around the vertical axis so the parts behind the manifold and pump show; every f
 | Lab, trial or process only: Tru-Marine's turbocharger nozzle ring (lab), the Royal Netherlands Navy's Zetamix trial, Kongsberg Ferrotech's subsea repair process (in qualification, no part named), a SPEE3D bronze propeller demonstrator | no part in service, qualified or in qualification testing | the retry's search notes; [Edison wave 3](edison/) |
 | Printers and programs, not parts: HMM's and HD Hyundai's onboard printers, KR's AM process certificate, Sembcorp Marine's AM certification, the hybrid printer on USS *Theodore Roosevelt*, NUWC Keyport's EOS M290 qualification, Norsk Titanium's Navy contract, SPEE3D's shipboard demonstrations, Austal's and AML3D's printers, NPS CAMRE, BlueForge | capability, not a part | the retry's search notes |
 | Petrobras P-58 printed part | not verified in a primary source | — |
+| Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
+| Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
+| Phalanx CIWS spares and a shipboard fan impeller studied in Naval Postgraduate School theses (2019, 2023) | candidates for printing at sea, not printed parts | Edison wave 5 |
+| First contract for printed Level I/SUBSAFE components for USS *North Carolina* (SSN 777), and a SUBSAFE repair part made afloat for USS *Topeka* (SSN 754) | no part named | [MIB program, 2025 Year in Review](https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf) |
 | Polymer and composite parts (scupper plugs, the Indian Navy's pump impeller printed by Think3D ([3D Printing Industry](https://3dprintingindustry.com/news/indian-navy-parnters-with-think3d-to-3d-print-spare-parts-on-demand-for-vessels-170632/)), a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts, a pump rotor at SERMC, fuse box covers for USS *Lake Erie*, a Coast Guard bow thruster repair, a Wärtsilä lifting tool, a handwheel on Petrobras P-74) | not metal | the research notes in the catalog rows |
 | Downhole oil and gas tools | belong to the energy thread (issue 578) | — |
 
