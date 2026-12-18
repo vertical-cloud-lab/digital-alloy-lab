@@ -1,0 +1,142 @@
+slug: friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026
+part: Friendly-fire prevention display mounting bracket, cold-spray printed on SPEE3D's EMU (Tennessee ARNG, 2026)
+catalog_id: friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026
+generated_utc: '2026-12-17T22:16:51Z'
+fidelity:
+  grade: D
+  reason: 'the brackets are named in one sentence (S1, S2); no photo, display model, count or dimension is public,
+    and none of the demonstration photos (S3) shows them. One bracket is drawn as a generic gusseted L-bracket with
+    base slots and a VESA 75 display pattern. The alloy is not stated: aluminum 6061, the EMU''s usual feedstock
+    for light brackets, is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D XSPEE3D in the EMU), heat treated and machined (est.)
+material: Al 6061
+sources:
+  S1:
+    title: University of Tennessee, Knoxville (DARC), Tennessee Army National Guard & DEVCOM Army Research Laboratory
+      (case study)
+    org: SPEE3D
+    date: '2026'
+    url: https://www.spee3d.com/case_study/tennessee-army-national-guard/
+    license: copyrighted, cited only
+    used_for: '''Multiple survivability-critical components produced on demand, including a MEDEVAC generator cover
+      and friendly-fire prevention mounting brackets''; the EMU (XSPEE3D printer and SPEE3Dcell post-processing)'
+  S2:
+    title: 'From six weeks to ten hours: SPEE3D is closing the U.S. Army''s forward logistics gap'
+    org: 3D Printing Industry
+    date: '2026-03-05'
+    url: https://3dprintingindustry.com/news/from-six-weeks-to-ten-hours-spee3d-is-closing-the-u-s-armys-forward-logistics-gap-249613/
+    license: copyrighted, cited only
+    used_for: '''mounting brackets for a friendly-fire prevention display, components that would traditionally require
+      ordering entire assemblies at a high cost'''
+  S3:
+    title: Critical components on demand (UT Tickle College of Engineering news)
+    org: University of Tennessee
+    date: 2026-04
+    url: https://tickle.utk.edu/news/critical-components-on-demand/
+    license: copyrighted, cited only
+    used_for: photos of the demonstration and a table of printed parts (small fittings, blocks, a slotted cover);
+      no part identifiable as the brackets
+dimensions:
+  width:
+    value: 100.0
+    unit: mm
+    source: 'est.: bracket width for a vehicle display of the tablet class'
+    uncertainty: +-35 %
+  base_d:
+    value: 60.0
+    unit: mm
+    source: 'est.: base depth on the vehicle mounting surface'
+    uncertainty: +-35 %
+  upright_h:
+    value: 100.0
+    unit: mm
+    source: 'est.: upright height, enough for a 75 mm hole square'
+    uncertainty: +-35 %
+  thick:
+    value: 6.0
+    unit: mm
+    source: 'est.: plate thickness for an as-sprayed and machined aluminum bracket'
+    uncertainty: +-35 %
+  gusset:
+    value: 45.0
+    unit: mm
+    source: 'est.: gusset legs'
+    uncertainty: +-35 %
+  vesa:
+    value: 75.0
+    unit: mm
+    source: 'est.: VESA MIS-D 75 mm hole square, common on vehicle displays'
+    uncertainty: +-25 mm
+  vesa_hole:
+    value: 5.5
+    unit: mm
+    source: M5 clearance (VESA 75 uses M4 or M5 screws)
+    uncertainty: +-1 mm
+  slot_w:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 clearance slots in the base, for adjustment on the vehicle'
+    uncertainty: +-2 mm
+  slot_l:
+    value: 20.0
+    unit: mm
+    source: 'est.: base slot length'
+    uncertainty: +-30 %
+plausible_features:
+- 'the whole shape: L-bracket, gussets, base slots, VESA pattern, cable pass'
+- every dimension
+- that the display mounts on a flat face (it could be a pole or rail clamp)
+pins_down:
+- mounting brackets for a friendly-fire prevention display, cold-spray printed on the EMU in the February 2026 Tennessee
+  demonstration instead of ordering a whole assembly (S1, S2)
+still_guessed:
+- the display and vehicle
+- shape, size, count and alloy
+model:
+  bbox_mm:
+  - 100.0
+  - 60.0
+  - 100.0
+  volume_mm3: 96725.9
+  valid_solid: true
+  mass_g_in_original_material: 261.2
+  mass_g_in_AlSi10Mg: 258.3
+  stl_triangles: 2112
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 100.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.25
+      up_axis: y
+      footprint_dia_mm: 141.42
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.15
+      up_axis: x
+      footprint_dia_mm: 116.62
+      height_mm: 100.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.25
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.step
+  stl: friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.stl
+  render: render.png
+section_suggestion: 'the corner with a gusset and one base slot: about 50 x 47 x 11 mm on T3, or the upright plate
+  (6 mm) flat'

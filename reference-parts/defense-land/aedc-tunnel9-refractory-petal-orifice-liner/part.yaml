@@ -1,0 +1,142 @@
+slug: aedc-tunnel9-refractory-petal-orifice-liner
+part: AEDC Hypervelocity Wind Tunnel 9 petal orifice liner (refractory metal, laser powder bed fusion)
+catalog_id: aedc-tunnel9-refractory-petal-orifice-liner
+generated_utc: '2026-12-17T22:02:49Z'
+fidelity:
+  grade: B
+  reason: outside and inside diameters and length are stated by the Air Force (S4, 'around' 3 in, 2 in and nominally
+    3 in); the four-lobed flared entry, the step and the small radial port are read from the public-domain close-up
+    (S4) and are proportions, not stated dimensions.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser powder bed fusion)
+material: Refractory metal (alloy not stated)
+sources:
+  S1:
+    title: 'Building upon success: Tunnel 9 team looks to take 3D printing program to next dimension'
+    org: Air Force Test Center (aftc.af.mil)
+    date: 2022-08
+    url: https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/
+    license: US-gov public domain
+    used_for: the part's role in Tunnel 9's double-diaphragm valve and its size
+  S2:
+    title: US Air Force explores hypersonics 3D printing at Arnold's base
+    org: 3DPrint.com
+    date: '2022'
+    url: https://3dprint.com/293433/us-air-force-explores-hypersonics-3d-printing-at-arnolds-base/
+    license: copyrighted, cited only
+    used_for: second account of the size and material
+  S3:
+    title: Tunnel 9 team adopts metal 3D printing for high Mach applications
+    org: Metal AM magazine
+    date: '2022'
+    url: https://www.metal-am.com/tunnel-9-teams-adopts-metal-3d-printing-for-high-mach-applications/
+    license: copyrighted, cited only
+    used_for: laser powder bed fusion
+  S4:
+    title: 'DVIDS photo 7370509: close-up of an additively manufactured petal orifice liner (U.S. Air Force photo)'
+    org: DVIDS
+    date: 2022-08
+    url: https://www.dvidshub.net/image/7370509/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension
+    license: US-gov public domain (not committed)
+    used_for: 'caption: ''refractive metal part'', ''around 3 inches'' OD, ''around 2 inches'' ID, ''nominally 3
+      inches in length'', reaches several thousand degrees; the photo looks down the bore: a faceted, four-lobed
+      flared entry, a step into the round bore and one small radial port in the bore wall'
+dimensions:
+  od:
+    value: 76.19999999999999
+    unit: mm
+    source: S4 caption, 'around 3 inches' outside diameter (stated)
+    uncertainty: +-5 %
+  id:
+    value: 50.8
+    unit: mm
+    source: S4 caption, 'around 2 inches' inside diameter (stated)
+    uncertainty: +-5 %
+  length:
+    value: 76.19999999999999
+    unit: mm
+    source: S4 caption, 'nominally 3 inches in length' (stated)
+    uncertainty: +-3 %
+  flare_d:
+    value: 69.85
+    unit: mm
+    source: S4 photo, the four-lobed entry flares out to about 0.92 of the outside diameter
+    uncertainty: +-0.15 in
+  flare_depth:
+    value: 22.86
+    unit: mm
+    source: S4 photo, the flare reaches about 0.3 of the length before the step into the bore (est. from the shading)
+    uncertainty: +-0.3 in
+  lobes:
+    value: 4
+    unit: lobes
+    source: S4 photo, four petal lobes around the entry (the diaphragm's petals fold into them, est.)
+    uncertainty: ''
+  step:
+    value: 1.5239999999999998
+    unit: mm
+    source: S4 photo, a small step where the flare meets the bore
+    uncertainty: +-0.03 in
+  port_d:
+    value: 1.5
+    unit: mm
+    source: S4 photo, one small radial port in the bore wall near the step (about 0.03 of the bore)
+    uncertainty: +-0.5 mm
+plausible_features:
+- the lobes as a square-section loft blending into the bore
+- the port's position and the flare depth
+pins_down:
+- a thick-walled refractory ring, about 3 in OD x 2 in ID x 3 in long (S4)
+- a flared, lobed entry at one end and a small port in the bore (S4 photo)
+- made by laser powder bed fusion (S3)
+still_guessed:
+- the refractory alloy
+- the lobe count and exact flare profile
+- any features at the hidden end
+model:
+  bbox_mm:
+  - 76.2
+  - 76.2
+  - 76.2
+  volume_mm3: 184059.1
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 491.4
+  stl_triangles: 2112
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1444
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 76.2
+      - 76.2
+      height_mm: 76.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1969
+      up_axis: x
+      footprint_dia_mm: 107.76
+      height_mm: 76.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1969
+      up_axis: z
+      footprint_dia_mm: 76.2
+      height_mm: 76.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1969
+  fine_features:
+  - 'smallest channel/hole 0.295 mm at 0.197 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aedc-tunnel9-refractory-petal-orifice-liner.step
+  stl: aedc-tunnel9-refractory-petal-orifice-liner.stl
+  render: render.png
+section_suggestion: the whole liner at 0.46x on the D40 plate, or a full-size 15 mm ring slice of the lobed entry
+  (76 mm OD) on the T3 plate at 0.6x

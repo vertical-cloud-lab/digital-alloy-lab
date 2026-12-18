@@ -1,0 +1,24 @@
+{
+ "slug": "usmc-aav-steel-yoke-shifter-dmls",
+ "piece": "whole-part-0.27x",
+ "scale": 0.27,
+ "tests": "the whole shift fork at 0.27x",
+ "extent_mm": [
+  33.5,
+  28.1,
+  10.8
+ ],
+ "volume_mm3": 949.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}
