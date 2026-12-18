@@ -1,0 +1,158 @@
+slug: sulzer-chevron-hybrid-lmd-cpt-pump-impeller
+part: Sulzer / Chevron CPT process-pump impeller built by laser metal deposition and 5-axis milling on a forged
+  core
+catalog_id: sulzer-chevron-hybrid-lmd-cpt-pump-impeller
+generated_utc: '2026-12-18T07:14:39Z'
+fidelity:
+  grade: D
+  reason: S1 gives the pump, the process chain and the service history, with photos of trials but no dimensions,
+    vane count or alloy. The model is a plausible closed CPT-class impeller; which features came from the forging
+    and which were deposited is not drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'Hybrid: forged core, then powder laser metal deposition alternating with 5-axis milling'
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: 'Chevron: hybrid machining (case study)'
+    org: Sulzer
+    date: n.d.
+    url: https://www.sulzer.com/en/shared/case-studies/chevron-hybrid-machining
+    license: copyrighted, cited only
+    used_for: Sulzer CPT pump in corrosive service; a forging machined to the impeller core, then laser metal deposition
+      of 50-100 um powder alternating with 5-axis CNC milling in one cell; built in days (a casting takes 15-20
+      weeks); tested at Sulzer, installed on site in 2019; dimensional and metallurgical inspection after removal
+      found it in excellent condition
+  S2:
+    title: Sulzer creates hybrid AM process for Chevron
+    org: Turbomachinery International
+    date: n.d.
+    url: https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/
+    license: copyrighted, cited only
+    used_for: same project (via search summary; not read)
+dimensions:
+  od:
+    value: 250.0
+    unit: mm
+    source: 'est.: impeller of a CPT-class chemical process pump (S1 gives no size)'
+    uncertainty: +-80
+  eye:
+    value: 105.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  hub:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-12
+  bore:
+    value: 45.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  hub_len:
+    value: 58.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+  b2:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  b1:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  shroud_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  n_vanes:
+    value: 6
+    unit: count
+    source: est.
+    uncertainty: +-2
+  vane_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  wrap:
+    value: 90.0
+    unit: deg
+    source: est.
+    uncertainty: +-25
+  r_in:
+    value: 56.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  ring_od:
+    value: 125.0
+    unit: mm
+    source: 'est.: front wear-ring land'
+    uncertainty: +-15
+plausible_features:
+- 250 mm closed impeller with a 105 mm eye
+- six backward-swept 5 mm vanes, 90 degrees of wrap, 16 mm outlet width
+- 5 mm shrouds, wear-ring land, keyed 45 mm bore
+pins_down:
+- impeller of a Sulzer CPT pump in corrosive service for Chevron (S1)
+- forged core, then laser metal deposition of 50-100 um powder alternating with 5-axis milling in one cell; built
+  in days against 15-20 weeks for a casting (S1)
+- installed 2019; excellent condition at the post-removal dimensional and metallurgical inspection (S1)
+still_guessed:
+- every dimension
+- the vane count and shape
+- the alloy
+- how much of the impeller is forging and how much is deposit
+model:
+  bbox_mm:
+  - 249.845
+  - 249.977
+  - 84.0
+  volume_mm3: 815967.5
+  valid_solid: true
+  mass_g_in_original_material: 6405.3
+  mass_g_in_AlSi10Mg: 2178.6
+  stl_triangles: 9214
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.131
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 249.84
+      - 249.98
+      height_mm: 84.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1432
+      up_axis: z
+      footprint_dia_mm: 250.0
+      height_mm: 84.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0832
+      up_axis: z
+      footprint_dia_mm: 250.0
+      height_mm: 84.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1432
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.143x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: sulzer-chevron-hybrid-lmd-cpt-pump-impeller.step
+  stl: sulzer-chevron-hybrid-lmd-cpt-pump-impeller.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.15x scale model on
+  D40

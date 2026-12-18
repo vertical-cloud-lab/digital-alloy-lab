@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-56 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+57 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 55.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 56.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -251,7 +251,7 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 
 ## Oil and gas: valves, pumps and compressors
 
-7 parts.
+8 parts.
 
 ### Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
 
@@ -260,6 +260,14 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 **Grade C** · LPBF (SLM) · Ti-6Al-4V · 230 × 230 × 60 mm · FT-1: 0.18x on T3 · status: installed (plant trial, 2022) · [`dow-tarragona-ti64-vacuum-pump-impeller/`](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md)
 
 Sources: [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares
+
+### Sulzer / Chevron CPT process-pump impeller built by laser metal deposition and 5-axis milling on a forged core
+
+[<img src="sulzer-chevron-hybrid-lmd-cpt-pump-impeller/render.png" width="640" alt="render of sulzer-chevron-hybrid-lmd-cpt-pump-impeller">](sulzer-chevron-hybrid-lmd-cpt-pump-impeller/RECONSTRUCTION.md)
+
+**Grade D** · powder DED (laser metal deposition, 50-100 um powder)... · Steel (grade not stated) · 250 × 250 × 84 mm · FT-1: 0.14x on D40 · status: in service (installed 2019), then removed and inspected in... · [`sulzer-chevron-hybrid-lmd-cpt-pump-impeller/`](sulzer-chevron-hybrid-lmd-cpt-pump-impeller/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sulzer.com/en/shared/case-studies/chevron-hybrid-machining) Chevron: hybrid machining (case study) · [S2](https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/) Sulzer creates hybrid AM process for Chevron
 
 ### Vallourec/TotalEnergies WAAM waterbushing (1.2 m, 220 kg, HP/HT well, Elgin-Franklin)
 
