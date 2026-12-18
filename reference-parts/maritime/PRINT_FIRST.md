@@ -67,6 +67,8 @@ Later in the same run, seven more were cut from grade C parts whose features sho
 
 The fourth attempt of the resume run (18 December 2026) cut one more, the first on the D40 plate: the [tip of MAN Energy Solutions' and DTU's fuel injection nozzle](man-es-dtu-am-marine-engine-fuel-injection-nozzle/print/tip-curved-holes-22x14.5.png) at full size (22 mm across, 14.5 mm tall), with its sac and five curved 0.9 mm spray holes, the feature a drill cannot make and the reason the nozzle was printed (Mar-M-247, engine-tested in 2021). The holes are close to FT-1's 0.8 mm channel limit, so the piece tests whether FT-1 can print and clear curved fine channels. The nozzle is grade D (its size is our estimate), so the piece tests the feature, not the real part's dimensions.
 
+The fifth attempt (18 December 2026) cut one more, from a part new to the catalog: an 11 mm radial slab of the [aluminum bronze junction box cover](rimpac2026-asterix-al-bronze-junction-box-cover/print/radial-slab-ear-64x24.png) that SPEE3D's cold spray unit made ashore and the crew installed on MV *Asterix* during RIMPAC 2026 (grade C, scaled from photos; 63 x 11 x 24 mm on T3). It runs from the axis out through a bolt ear, so it carries the domed top and the bowl under it, the gasket seat and the bolt hole. It ranks eighth of the 113 parts in `rank_print_candidates.py`.
+
 ## Why these ten
 
 [`rank_print_candidates.py`](rank_print_candidates.py) scores every reconstruction on its grade, its status

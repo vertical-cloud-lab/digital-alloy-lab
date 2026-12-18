@@ -185,6 +185,12 @@ SECTIONS = {
          "wall of the inclined leg tube where it meets the base, of a 316L spare printed for a Wallenius Wilhelmsen "
          "ship's engine; it prints as two pieces, because the leg's bore runs into the base"),
     ],
+    "rimpac2026-asterix-al-bronze-junction-box-cover": [
+        ("radial-slab-ear-64x24", "box", dict(x0=-2, x1=62, y0=-5.5, y1=5.5, z0=-1, z1=25), 1.0,
+         "an 11 mm radial slab at full size from just past the axis out through an ear: the domed top and the bowl "
+         "under it, the gasket seat and the M8 bolt hole of the aluminum bronze lid installed on MV Asterix at "
+         "RIMPAC 2026 (grade C), printed on its cut face"),
+    ],
 }
 
 
