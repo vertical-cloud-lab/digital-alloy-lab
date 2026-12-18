@@ -1,4 +1,4 @@
-# Controllable-pitch propeller hub and blade carriers (ZF) of a chemical tanker: blade seal areas rebuilt with bronze and carriers with Inconel 625 by laser cladding (ABS surveyor, about 2022): reconstruction
+# Controllable-pitch propeller hub and blade carriers (ZF) of a chemical tanker: blade seal areas rebuilt with bronze and carriers with Inconel 625 by laser cladding (ABS surveyor, 2022): reconstruction
 
 Hub of a controllable-pitch propeller, which holds the blades and turns them to change pitch, and the blade carriers that each blade bolts to (S1). The seal areas keep seawater out of the oil-filled hub.
 
@@ -13,6 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [MarineShaft Repaired Propeller Equipment for Chemical Tanker](https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/marineshaft-repaired-propeller-equipment/) (Ship Technology (MarineShaft press release), undated (images uploaded 2022-11)) | copyrighted, cited only | a chemical tanker's ZF controllable-pitch propeller: the shaft's hydraulic coupling had rotated and seized; a new coupling in 28Mn6, 'Ø750/510×650 mm'; the shaft cone's damage MAG-welded under ABS rules, heat treated and machined, NDT by FORCE Technology; 'We used laser cladding to rebuild the hub's blade seal areas to their original size. Two layers of bronze cladding was applied.'; 'The blade carriers were welded up by laser cladding and machined to fit the new dimension of the hub. For this, we used Inconel 625 material.'; blade feet and bolt areas machined clean; new sliding blocks from the maker; final measurements witnessed by an ABS surveyor |
+| S2 | [A chemical tanker incident required a new coupling and repair of the propeller equipment in a hurry](https://cyprusshippingnews.com/2022/11/10/a-chemical-tanker-incident-required-a-new-coupling-and-repair-of-the-propeller-equipment-in-a-hurry/) (Cyprus Shipping News (MarineShaft's case note), 2022-11-10) | copyrighted, cited only | the same case, dated: an unplanned docking at a Swedish shipyard; the new coupling made in 12 working days; '2 layers of bronze cladding was applied.'; 'For this, we used Inconel 625 material.'; 'LPI test carried out accordingly' |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -48,7 +49,7 @@ A hollow hub revolved about the shaft axis, with four blade ports and a machined
 
 - a ZF controllable-pitch propeller on a chemical tanker (S1)
 - the hub's blade seal areas rebuilt with two layers of bronze, and the blade carriers with Inconel 625, by laser cladding (S1)
-- the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); final measurements witnessed by an ABS surveyor (S1)
+- the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); LPI test (S2); final measurements witnessed by an ABS surveyor (S1)
 
 ## Still guessed
 

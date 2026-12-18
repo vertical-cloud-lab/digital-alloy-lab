@@ -1,0 +1,137 @@
+slug: marineshaft-dnv-rolldock-sea-rudder-stock-cone-in625
+part: Rudder stock of the heavy-lift ship M/V Rolldock Sea, cone rebuilt with three layers of Inconel 625 by laser
+  cladding (DNV-approved procedure, 2026)
+catalog_id: marineshaft-dnv-rolldock-sea-rudder-stock-cone-in625
+generated_utc: '2026-12-18T15:29:38Z'
+fidelity:
+  grade: D
+  reason: S1 names the part, the cladding and the approval but gives no size, so a typical rudder stock is drawn
+    (a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder laser cladding (DED) of Inconel 625, three layers, on the rudder stock's cone; machined and blue-fitted
+material: HSLA steel
+sources:
+  S1:
+    title: Keeping docking schedules on track
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2026-06-16'
+    url: https://cyprusshippingnews.com/2026/06/16/keeping-docking-schedules-on-track/
+    license: copyrighted, cited only
+    used_for: 'M/V Rolldock Sea, dry-docked in Portugal: the rudder stock cone''s blue fit was below class tolerance;
+      ''The repair included laser cladding of the rudder stock cone with three layers of Inconel 625''; ''The repair
+      procedure was approved by DNV.''; machined to original dimensions and blue-fitted to the rudder blade cone;
+      rudder stock sleeve replaced; NDT by FORCE Technology; complete in 11 days; a rudder repair for the sister
+      ship M/V Rolldock Sky followed (no details)'
+dimensions:
+  n_layers:
+    value: 3
+    unit: count
+    source: 'S1 stated: three layers of Inconel 625'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: 0.8 mm per layer, MarineShaft''s figure in other case notes'
+    uncertainty: +-0.3 mm
+  D:
+    value: 420.0
+    unit: mm
+    source: 'est.: rudder stock of a heavy-lift ship about 150 m long'
+    uncertainty: +-35 %
+  L:
+    value: 4800.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 %
+  cone_len:
+    value: 700.0
+    unit: mm
+    source: 'est.: lower cone into the rudder blade, about 1.7 D'
+    uncertainty: +-30 %
+  taper:
+    value: 0.08333333333333333
+    unit: ratio
+    source: 'est.: 1:12 on diameter'
+    uncertainty: 1:8 to 1:15
+  nut_d:
+    value: 260.0
+    unit: mm
+    source: 'est.: threaded end for the rudder nut'
+    uncertainty: +-20 %
+  nut_len:
+    value: 180.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  up_cone_len:
+    value: 450.0
+    unit: mm
+    source: 'est.: upper cone for the steering gear''s rotor'
+    uncertainty: +-30 %
+  up_taper:
+    value: 0.06666666666666667
+    unit: ratio
+    source: 'est.: 1:15 on diameter'
+    uncertainty: 1:10 to 1:20
+plausible_features:
+- 420 mm across and 4.8 m long (not stated)
+- a 700 mm lower cone at 1:12 above a nut thread, and a 1:15 upper cone for the steering gear
+- no keyways or bearing liners drawn
+- forged steel drawn as HSLA steel (7.85 g/cm3)
+pins_down:
+- the rudder stock cone of M/V Rolldock Sea, out of class tolerance at the blue fit (S1)
+- three layers of Inconel 625 by laser cladding, machined to the original size and blue-fitted to the rudder blade
+  (S1)
+- repair procedure approved by DNV; NDT by FORCE Technology; 11 days (S1)
+still_guessed:
+- every size of the stock and its cones
+- the stock's steel
+model:
+  bbox_mm:
+  - 4800.0
+  - 419.531
+  - 419.765
+  volume_mm3: 632331790.3
+  valid_solid: true
+  mass_g_in_original_material: 4963804.6
+  mass_g_in_AlSi10Mg: 1688325.9
+  stl_triangles: 1320
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0234
+      up_axis: y
+      turn_deg: 160.0
+      footprint_mm:
+      - 4621.52
+      - 1946.64
+      height_mm: 419.53
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0074
+      up_axis: y
+      footprint_dia_mm: 4811.4
+      height_mm: 419.53
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0043
+      up_axis: y
+      footprint_dia_mm: 4811.4
+      height_mm: 419.53
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0234
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0234x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-dnv-rolldock-sea-rudder-stock-cone-in625.step
+  stl: marineshaft-dnv-rolldock-sea-rudder-stock-cone-in625.stl
+  render: render.png
+notes: The same job replaced the rudder stock sleeve (not additive). The sister ship Rolldock Sky's rudder repair
+  is not described and is not cataloged.
+section_suggestion: a full-size 11 mm slab through the clad lower cone (Inconel 625 over the stock steel, about
+  100 x 40 x 11 mm) fits T3

@@ -1,8 +1,8 @@
 slug: marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625
 part: 'Controllable-pitch propeller hub and blade carriers (ZF) of a chemical tanker: blade seal areas rebuilt with
-  bronze and carriers with Inconel 625 by laser cladding (ABS surveyor, about 2022)'
+  bronze and carriers with Inconel 625 by laser cladding (ABS surveyor, 2022)'
 catalog_id: marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625
-generated_utc: '2026-12-18T15:18:01Z'
+generated_utc: '2026-12-18T15:31:40Z'
 fidelity:
   grade: D
   reason: S1 names the parts and the cladding but gives no size for the hub or the carriers; the only stated size,
@@ -27,6 +27,15 @@ sources:
       up by laser cladding and machined to fit the new dimension of the hub. For this, we used Inconel 625 material.'';
       blade feet and bolt areas machined clean; new sliding blocks from the maker; final measurements witnessed
       by an ABS surveyor'
+  S2:
+    title: A chemical tanker incident required a new coupling and repair of the propeller equipment in a hurry
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2022-11-10'
+    url: https://cyprusshippingnews.com/2022/11/10/a-chemical-tanker-incident-required-a-new-coupling-and-repair-of-the-propeller-equipment-in-a-hurry/
+    license: copyrighted, cited only
+    used_for: 'the same case, dated: an unplanned docking at a Swedish shipyard; the new coupling made in 12 working
+      days; ''2 layers of bronze cladding was applied.''; ''For this, we used Inconel 625 material.''; ''LPI test
+      carried out accordingly'''
 dimensions:
   shaft_d:
     value: 510.0
@@ -134,7 +143,8 @@ pins_down:
 - a ZF controllable-pitch propeller on a chemical tanker (S1)
 - the hub's blade seal areas rebuilt with two layers of bronze, and the blade carriers with Inconel 625, by laser
   cladding (S1)
-- the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); final measurements witnessed by an ABS surveyor (S1)
+- the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); LPI test (S2); final measurements witnessed by an ABS
+  surveyor (S1)
 still_guessed:
 - every size of the hub and the carriers
 - the number of blades

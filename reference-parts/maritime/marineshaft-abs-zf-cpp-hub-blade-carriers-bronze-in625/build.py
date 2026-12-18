@@ -1,6 +1,6 @@
 """Hub and blade carriers of a chemical tanker's ZF controllable-pitch propeller, rebuilt by MarineShaft: the hub's
 blade seal areas with two layers of bronze and the blade carriers with Inconel 625, both by laser cladding, then
-machined; the final measurements were witnessed by an ABS surveyor (case note, images dated November 2022). Grade D:
+machined; the final measurements were witnessed by an ABS surveyor (case note of 10 November 2022). Grade D:
 the source (S1) gives no size for the hub or the carriers. The only stated size is the new shaft coupling's
 (Ø750/510 x 650 mm), so the hub is sized from its 510 mm bore with typical proportions. Issue 574. Run with the
 CadQuery env: python build.py"""
@@ -23,6 +23,12 @@ S = [
            "'We used laser cladding to rebuild the hub's blade seal areas to their original size. Two layers of bronze cladding was applied.'; "
            "'The blade carriers were welded up by laser cladding and machined to fit the new dimension of the hub. For this, we used Inconel 625 "
            "material.'; blade feet and bolt areas machined clean; new sliding blocks from the maker; final measurements witnessed by an ABS surveyor"),
+    Source("S2", "A chemical tanker incident required a new coupling and repair of the propeller equipment in a hurry",
+           "Cyprus Shipping News (MarineShaft's case note)", "2022-11-10",
+           "https://cyprusshippingnews.com/2022/11/10/a-chemical-tanker-incident-required-a-new-coupling-and-repair-of-the-propeller-equipment-in-a-hurry/",
+           "copyrighted, cited only",
+           "the same case, dated: an unplanned docking at a Swedish shipyard; the new coupling made in 12 working days; '2 layers of "
+           "bronze cladding was applied.'; 'For this, we used Inconel 625 material.'; 'LPI test carried out accordingly'"),
 ]
 d = {
     "shaft_d": Dim(510.0, "S1 stated: the new shaft coupling is Ø750/510 x 650 mm, so the shaft is 510 mm where the coupling grips it "
@@ -82,7 +88,7 @@ SHAPE = cq.Workplane("XY").add(cq.Compound.makeCompound([hub.val()] + carriers))
 part = Part(
     slug="marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625", sources=S, dims=d,
     name="Controllable-pitch propeller hub and blade carriers (ZF) of a chemical tanker: blade seal areas rebuilt with bronze and "
-         "carriers with Inconel 625 by laser cladding (ABS surveyor, about 2022)",
+         "carriers with Inconel 625 by laser cladding (ABS surveyor, 2022)",
     catalog_id="marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625",
     material="NAB (C95800)",
     process="Powder laser cladding (DED): two layers of bronze on the hub's blade seal areas and Inconel 625 on the blade carriers; machined",
@@ -96,7 +102,7 @@ part = Part(
                "hub and carriers drawn in nickel-aluminum bronze (7.64 g/cm3); neither metal is stated"],
     pins_down=["a ZF controllable-pitch propeller on a chemical tanker (S1)",
                "the hub's blade seal areas rebuilt with two layers of bronze, and the blade carriers with Inconel 625, by laser cladding (S1)",
-               "the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); final measurements witnessed by an ABS surveyor (S1)"],
+               "the new shaft coupling is Ø750/510 x 650 mm in 28Mn6 (S1); LPI test (S2); final measurements witnessed by an ABS surveyor (S1)"],
     still_guessed=["every size of the hub and the carriers", "the number of blades", "the hub's and carriers' metals",
                    "where on the carriers the Inconel 625 went (S1 says they were machined to fit the hub's new size)"],
     min_wall=35.0, min_hole=56.0,
