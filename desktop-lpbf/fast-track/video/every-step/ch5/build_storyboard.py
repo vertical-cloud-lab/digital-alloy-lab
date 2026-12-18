@@ -245,7 +245,7 @@ beat(S0, "Installation in CB 154",
            "question is shown as a gap."), min_s=8)
 
 beat(S0, "What changed since v1",
-     "Since v1, almost every installation step changed. The bench is the room's own, if it passes, with an opening "
+     "Since the first version, almost every installation step changed. The bench is the room's own, if it passes, with an opening "
      "cut for the build drive. A chiller replaces the building water loop. The laser gets a 208 volt circuit that "
      "Facilities is adding, and FT-1 has one argon cylinder.",
      tbl("Installation, v1 against v2", ["", "v1 (Dec 13)", "v2 (now)"],
@@ -346,7 +346,7 @@ beat(S1, "What the LSO has asked for",
           L("Class 1 in operation", "not ruled", "gap"),
           L("Interlocks as drawn", "PL c, not PL d (PR 500)", "model")]),
      [F("Laser", "IPG YLR-400-SM-EOS, 400 W, 1070 nm", "source"),
-      F("LSO review", "5–15 working days", "estimate"),
+      F("LSO review", "5 working days (PR 505); risk if > 3 weeks", "estimate"),
       F("Drafts", "PR 505, not approved", "source")],
      "Open with the LSO: Class 1 in operation, and PL c with a daily proof test", min_s=8, prs=[561, 505, 500])
 
@@ -559,13 +559,18 @@ beat(S3, "B9: plates under the cabinet's stand and table",
 # --- the laser onto the bench -------------------------------------------------------------------------------------
 S4 = "The laser onto the bench"
 L1 = PARTS["L1"]
+CH_DIM = " × ".join(re.search(r"\((\d+) x (\d+) x (\d+) mm body", L1["notes"]).groups())
+L1_KG = rx(L1["notes"], r"(\d+) kg class")
+CRATE_LB = rx(L1["notes"], r"(\d+) lb crate")
+CRATE_IN = rx(L1["notes"], r"lb crate, ([\d x]+) in\.").replace(" x ", " × ")
 beat(S4, "The laser and its crate",
-     "The laser is a 6U, 19 inch chassis of about 50 kilograms. The seller lists its crate at 100 pounds, which "
-     "can't hold a 50 kilogram laser, so the plan takes the larger figure. Weigh the crate when it comes.",
+     f"The laser is a 19 inch rack chassis, six units tall, of about {L1_KG} kilograms. The seller's listing gives "
+     f"its crate as {CRATE_LB} pounds, too light for a {L1_KG} kilogram laser, so the plan takes the larger figure. "
+     f"Weigh the crate when it comes.",
      img(f"{REL}/img/lo-laser.png", "The IPG YLR-400-SM-EOS (L1) as the CAD draws it"),
-     [F("Chassis", "448 × 497 × 266 mm, water-cooled", "source"),
-      F("Mass", "about 50 kg (IPG's brochure)", "source"),
-      F("Crate (seller)", "100 lb, 26 × 30 × 16 in.", "source"),
+     [F("Chassis", f"{CH_DIM} mm, water-cooled", "source"),
+      F("Mass", f"about {L1_KG} kg (6U class)", "source"),
+      F("Crate (seller)", f"{CRATE_LB} lb, {CRATE_IN} in.", "source"),
       F("Its place", "the bench's left end, back to the wall", "model"),
       F("Real mass", "weigh it on arrival", "gap")], prs=[500])
 
@@ -964,13 +969,16 @@ beat(S8, "If the cylinder empties into the booth",
       F("EHS's 'no detection'", "assumed the open room", "source")],
      "Open with EHS: the O₂ monitor in the booth, not only the open room", prs=[561])
 
+N23 = PARTS["S23"]["notes"]
+O2_UP, O2_ARG = rx(N23, r"mounts it about (\d+ ft) up"), rx(N23, r"argon sensors at ([\d-]+ in\.)")
+AR_DENSE = rx((FT / "analysis/out/cfd/results.md").read_text(), r"Argon \(39\.95 g/mol\) is ([\d.]+)× as dense as air")
 beat(S8, "The room O₂ monitor: height and power",
      "The room oxygen monitor goes where the argon is, at a height EHS sets. Its relay closes the argon. It runs off "
      "the cabinet's 24 volts, so locking out the cabinet turns it off. PR 505 asks EHS for a supply no lockout "
      "touches.",
      lst("The room O₂ monitor (S4; PR 505 P-06f, energy E6; PR 561)",
-         [L("Macurco OX-6, now", OX6, "source"),
-          L("Height: 5 ft (Macurco) or 12–18 in. for argon?", "EHS", "gap"),
+         [L("Macurco OX-6, now (PR 562's price)", OX6, "source"),
+          L(f"Height: {O2_UP} (the manual) or {O2_ARG.replace('-', '–')} for argon?", "EHS", "gap"),
           L("Its relay closes the argon through K4"),
           L("ftctl: a room O₂ alarm stops the build"),
           L("Power: the cabinet's 24 V", "off in a cabinet lockout", "source"),
@@ -978,7 +986,8 @@ beat(S8, "The room O₂ monitor: height and power",
           L("Bump-test kit (S23)", "later, first month", "source"),
           L("Mount it before FT-1's cylinder comes in")]),
      [F("Alarm", "19.5 % O₂", "source"),
-      F("Argon vs air", "1.38 × as dense: pools low", "source"),
+      F("Argon vs air", f"{AR_DENSE} × as dense: pools low", "source"),
+      F("S4 in parts.csv (older)", part_cost("S4"), "source"),
       F("Who bump-tests", "not set", "gap")],
      "Open with EHS: the O₂ sensor's height, and a supply no lockout cuts", min_s=9, prs=[505, 561, 562])
 

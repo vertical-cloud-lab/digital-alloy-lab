@@ -20,7 +20,7 @@
    "id": "5.0002",
    "section": "Opening",
    "heading": "What changed since v1",
-   "say": "Since v1, almost every installation step changed. The bench is the room's own, if it passes, with an opening cut for the build drive. A chiller replaces the building water loop. The laser gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon cylinder.",
+   "say": "Since the first version, almost every installation step changed. The bench is the room's own, if it passes, with an opening cut for the build drive. A chiller replaces the building water loop. The laser gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon cylinder.",
    "visual": {
     "type": "table",
     "title": "Installation, v1 against v2",
@@ -411,7 +411,7 @@
     },
     {
      "k": "LSO review",
-     "v": "5–15 working days",
+     "v": "5 working days (PR 505); risk if > 3 weeks",
      "tag": "estimate"
     },
     {
@@ -1246,7 +1246,7 @@
    "id": "5.0024",
    "section": "The laser onto the bench",
    "heading": "The laser and its crate",
-   "say": "The laser is a 6U, 19 inch chassis of about 50 kilograms. The seller lists its crate at 100 pounds, which can't hold a 50 kilogram laser, so the plan takes the larger figure. Weigh the crate when it comes.",
+   "say": "The laser is a 19 inch rack chassis, six units tall, of about 50 kilograms. The seller's listing gives its crate as 100 pounds, too light for a 50 kilogram laser, so the plan takes the larger figure. Weigh the crate when it comes.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-laser.png",
@@ -1260,7 +1260,7 @@
     },
     {
      "k": "Mass",
-     "v": "about 50 kg (IPG's brochure)",
+     "v": "about 50 kg (6U class)",
      "tag": "source"
     },
     {
@@ -2745,12 +2745,12 @@
     "title": "The room O₂ monitor (S4; PR 505 P-06f, energy E6; PR 561)",
     "rows": [
      {
-      "text": "Macurco OX-6, now",
+      "text": "Macurco OX-6, now (PR 562's price)",
       "value": "$553.50",
       "tag": "source"
      },
      {
-      "text": "Height: 5 ft (Macurco) or 12–18 in. for argon?",
+      "text": "Height: 5 ft (the manual) or 12–18 in. for argon?",
       "value": "EHS",
       "tag": "gap"
      },
@@ -2789,6 +2789,11 @@
     {
      "k": "Argon vs air",
      "v": "1.38 × as dense: pools low",
+     "tag": "source"
+    },
+    {
+     "k": "S4 in parts.csv (older)",
+     "v": "$663–1,275",
      "tag": "source"
     },
     {
