@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 2, D 61.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 3, D 60.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -521,9 +521,9 @@ Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-th
 
 [<img src="shell-bonney-forge-in718-ball-valve/render.png" width="640" alt="render of shell-bonney-forge-in718-ball-valve">](shell-bonney-forge-in718-ball-valve/RECONSTRUCTION.md)
 
-**Grade D** · Powder bed fusion for metal parts; FDM for PEKK seats · IN718 · 216 × 165 × 196 mm · FT-1: 0.091x on D40 · status: development (December 2025) · [`shell-bonney-forge-in718-ball-valve/`](shell-bonney-forge-in718-ball-valve/RECONSTRUCTION.md)
+**Grade C** · Powder bed fusion for metal parts; FDM for PEKK seats · IN718 · 178 × 152 × 160 mm · FT-1: 0.099x on D40 · status: development (December 2025) · [`shell-bonney-forge-in718-ball-valve/`](shell-bonney-forge-in718-ball-valve/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-from-shell-bonney-forge-says-about-3dp-in-the-oil-gas-industry/) AM Demand Signals: What a Ball Valve From Shell, Bonney Forge Says About 3DP in Oil and Ga · [S2](https://www.wermac.org/valves/dim_valves_ff.html) ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac) · [S3](https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard) ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24) · [S4](https://www.iso.org/standard/71119.html) ISO 5211, Industrial valves: part-turn actuator attachments
+Sources: [S1](https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-from-shell-bonney-forge-says-about-3dp-in-the-oil-gas-industry/) AM Demand Signals: What a Ball Valve From Shell, Bonney Forge Says About 3DP in Oil and Ga · [S2](https://www.wermac.org/valves/dim_valves_ff.html) ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac) · [S3](https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard) ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24)
 
 ### Baker Hughes reverse-engineered refinery process-pump impeller (230 mm, closed, 3D printed metal, France)
 

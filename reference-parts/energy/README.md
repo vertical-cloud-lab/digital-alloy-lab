@@ -13,8 +13,8 @@ It follows [vertical-cloud-lab/aerospace-am-reference-parts](https://github.com/
 SGT-700 IN939 guide vanes and SGT-750 burner swirler) are not repeated here.
 
 <!-- status:begin -->
-**Status (2026-12-18 07:55 UTC, in progress):** 63 cataloged parts (counts by system, process, material and status
-are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 0, C 1, D 62. Nineteen parts
+**Status (2026-12-18 08:05 UTC, in progress):** 63 cataloged parts (counts by system, process, material and status
+are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 0, C 3, D 60. Nineteen parts
 have FT-1 print pieces in their `print/` folders; [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten to print first and
 the others that are cut and ready. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts and
 [`context/`](context/) the field's context view. The STEP and STL files are in
@@ -108,6 +108,7 @@ Directive, the plant owner or the OEM's own process).
 | Hitachi Energy GIS aluminum parts | feasibility study; no part made |
 | Mitsubishi Power hot-section parts | no specific printed part found in public sources |
 | Siemens SGT6-5000F vane inserts, GE Talamona burners, Batu hydrogen valve, Shell/LRQA pressure vessel (2021) | could not be verified from a readable source |
+| A printed metal part from Utah FORGE (the DOE geothermal test site named in the brief) | none found in public sources (the Edison geothermal search of 2026-12-17 and a web search on 2026-12-18). The nearest: the University of Oklahoma and Welltec printed small-scale packer prototypes in PLA and TPU, citing packer failures in FORGE well 58-32 ([Stanford Geothermal Workshop 2026](https://pangea.stanford.edu/ERE/db/GeoConf/papers/SGW/2026/Aramendiz.pdf)), which is polymer AM; ORNL, Senvol and Sandia's techno-economic study ([OSTI 1830138](https://www.osti.gov/biblio/1830138)) costs AM routes for downhole tools but names no printed part. The two geothermal parts cataloged are the ORNL/Sandia vane-motor rotor and DET's packer (a Geothermal Manufacturing Prize entry), neither tied to FORGE |
 
 Already in the aerospace catalog, so not repeated: Siemens SGT-400 blades, SGT-700/800 burner-tip repair, SGT-700
 IN939 guide vanes GV1/GV2, SGT-750 burner swirler, the GE LEAP fuel nozzle tip and the Conflux heat exchangers.
