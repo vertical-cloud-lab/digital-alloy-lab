@@ -67,10 +67,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   are Ursa Major, Sierra Space and Agile in Colorado. Rocket Lab and Rocketdyne print injectors themselves and
   score low on likelihood.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's cluster:
-  Agile makes piston tanks, Lockheed Martin printed titanium tank domes, Orbit Fab's shuttles and depots carry
-  propellant, and True Anomaly and MDA Space USA (formerly Blue Canyon) buy tanks or propulsion. Momentus
-  (California) designed its own printed tank. The tank paper leaves vane expulsion and use with real propellant
-  unqualified, and SDL says it wants to pursue both.
+  Agile's piston tanks, Lockheed Martin's printed titanium tank domes, Orbit Fab's shuttles and depots, and True
+  Anomaly and MDA Space USA (formerly Blue Canyon), which buy tanks or propulsion. Momentus (California) designed
+  its own printed tank. The tank paper leaves vane expulsion and use with real propellant unqualified, and SDL says
+  it wants to pursue both.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
   Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector. Honeywell (Phoenix)
   co-designed a printed combustor in the FAA's ASCENT Project 070.
@@ -79,12 +79,11 @@ Companies only (the `sector` column), best three per part, with where they are:
   L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is in Utah: the F-22 depot, the program office's leads and RAPID are at Hill, and KIHOMAC
   (Layton) reverse-engineers parts for aging aircraft.
-- **P6:** a printed feedhorn has already flown in this band. Weather Stream's first satellite (2019) carried CU's
-  MiniRad, PolarCube's radiometer, with what the company called the first printed feedhorn for millimeter-wave
-  radiometry in space. The horn's designers (CU Boulder) and testers (NIST) are nearby. The band also flies in
-  volume: Tomorrow.io has launched 11 TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18
-  from Blue Canyon's Boulder CubeSat factory (now MDA Space USA). Custom Microwave's printed feeds stop at about Ka
-  band, and Spire's new sounder has no 118 GHz channel.
+- **P6:** a printed feedhorn flew in this band in 2019, on Weather Stream's first satellite, and the horn's
+  designers (CU Boulder) and testers (NIST) are nearby. The band also flies in volume: Tomorrow.io has launched 11
+  TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18 from Blue Canyon's Boulder CubeSat
+  factory (now MDA Space USA). Custom Microwave's printed feeds stop at about Ka band, and Spire's new sounder skips
+  118 GHz.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its threads catalog printed parts for the Navy, land defense, fission, fusion,
@@ -115,11 +114,11 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Every row was read twice,** when written and again on 18 Dec against its own sources (pages that refuse the
-  runner through the lab's browser route), except the two P6 rows added on 18 Dec (Tomorrow.io and MDA Space USA),
-  read once. The second reading corrected most rows and changed five scores. All 60 rows are `verified`: every fact
-  in the row was read on a source page, and open questions and the lab's own proposals are marked in the notes. The
-  SDL tank paper was read from the Internet Archive's copy, since the original sits behind a bot check.
+- **58 of the 60 rows were read twice** against their own sources, when written and again on 18 Dec (pages that
+  refuse the runner through the lab's browser route, and the SDL tank paper from the Internet Archive's copy); the
+  second reading corrected most rows and changed five scores. The two P6 rows added on 18 Dec (Tomorrow.io and MDA
+  Space USA) were read once. All 60 are `verified`: every fact in a row was read on a source page, and open
+  questions and the lab's own proposals are marked in the notes.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
