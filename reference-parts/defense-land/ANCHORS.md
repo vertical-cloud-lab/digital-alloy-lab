@@ -57,8 +57,11 @@ Siblings in the catalog:
   on-demand fabrication [A4]. TACOM screened about 1,700 AM candidates, including more than 100 for the Abrams [A5].
 - **Per part:** tens to a few hundred pieces a year for a hand tool or small spare **(est.)**, from the M249 tool's
   50-piece qualification lot and the MTVR tool's 36-piece batches.
-- **Price:** about $50 to $500 per small printed steel part **(est.)**. The one sourced price fits that range: each
-  binder-jetted MTVR tool costs about $65 [A24].
+- **Price:** about $50 to $500 per small printed steel part **(est.)**. Two prices are sourced:
+  - each binder-jetted MTVR tool costs about $65 [A24];
+  - a regiment at a California training base printed a driver's night-vision hatch plug, a vehicle part no longer
+    made, in 17-4PH on a Markforged Metal X for $800. Reproducing the old part would have cost roughly $10,000 and
+    taken 3 months (the vendor's figures) [A25].
 - **The real value is lead time.** The MTVR tool replaced a slide hammer with a 25-day lead time that often broke
   the wheel [A2]. The M249 tool was sold only inside a larger kit [A1].
 
@@ -280,3 +283,8 @@ demand and the approval. They are named as organizations only, and none has been
 - [A24] ASME, "3D Printing Steers Marines toward Innovation" (2021-08-24):
   https://www.asme.org/Topics-Resources/Content/3D-Printing-Steers-Marines-toward-Innovation (the MTVR/LVSR steering
   wheel removal tool's cost per printed tool)
+- [A25] Markforged, "Staying Ahead with Durable, Versatile Parts on Demand", U.S. Army customer success story (vendor
+  case study, 2021-05-27; its file name names Fort Irwin's National Training Center):
+  https://www-objects.markforged.com/craft/common/Fort-Irwin-National-Training-Center-MF-Customer-Story.pdf ("the
+  regiment printed the hatch plug in Markforged Onyx material for $230, and then another using 17-4PH Stainless Steel
+  on the Metal X for $800"; "would cost roughly $10,000 to reproduce, not to mention the 3-month lead time")
