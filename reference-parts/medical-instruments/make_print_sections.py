@@ -51,6 +51,11 @@ SECTIONS = {
          "the jaw pair at full size (12 x 5 x 4.6 mm): 1 mm 90 deg teeth, the cable slot and the axle bore; "
          "a batch fits the D25 sleeve"),
     ],
+    "tudelft-bite-printed-2dof-laparoscopic-gripper": [
+        ("whole-jaw", "whole", {}, 1.0,
+         "the jaw (gripper 1) at full size, 24.3 x 5.0 x 5.0 mm: 0.5 mm teeth on a 1 mm pitch, a 1.7 mm head plate "
+         "with a 0.4 mm cable-guide layer and 0.3 mm helical gear waves, drawn to the thesis' dimensioned drawing"),
+    ],
     "tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks": [
         ("whole-jig-and-block", "whole", {}, 1.0,
          "the main jig and one cutting block at full size in 316L, FT-1's second powder: 1.2 mm saw slots "

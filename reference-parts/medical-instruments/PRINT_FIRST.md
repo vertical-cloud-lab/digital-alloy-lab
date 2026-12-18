@@ -74,6 +74,13 @@ Two parts from the second gap-fill search were cut on 2026-12-18 as well:
   stated), but it is a serial product printed in 17-4PH, one of FT-1's steels, so it is a quick check of curved thin
   steel against distortion.
 
+One more 5 mm instrument part was cut on 2026-12-18: the jaw of the
+[TU Delft 2-DOF laparoscopic gripper](tudelft-bite-printed-2dof-laparoscopic-gripper/print/whole-jaw.png)
+(24.3 x 5.0 x 5.0 mm lying on its side on T3 or D40; grade B, drawn from the dimensioned drawing in the thesis' appendix).
+Its 0.5 mm teeth, the 0.4 mm layer that carries the egg-shaped cable guide and the 0.3 mm waves of its helical gear
+were all designed so that mass finishing could polish them, which makes it a test of both FT-1's small features and
+the finishing step after it. The thesis printed its jaws at 20 or 60 degrees to the plate in 316L.
+
 Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. Both slots are stated, and
 the first has a published as-printed benchmark, so either is a quick first test of FT-1's slot accuracy:
 

@@ -2,7 +2,7 @@
 
 107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 16, D 75.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 17, C 16, D 74.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -444,6 +444,16 @@ Sources: [S1](https://www.jco-online.com/media/39940/2021_09_571_coleman.pdf) Ce
 
 21 parts.
 
+### Jaw (gripper 1) of an SLM 2-DOF laparoscopic gripper with a sinusoidal helical gear and an open cable guide, 5 mm (TU Delft thesis on designing for mass finishing)
+
+[<img src="tudelft-bite-printed-2dof-laparoscopic-gripper/render.png" width="640" alt="render of tudelft-bite-printed-2dof-laparoscopic-gripper">](tudelft-bite-printed-2dof-laparoscopic-gripper/RECONSTRUCTION.md)
+
+**Grade B** · LPBF (SLM) + centrifugal disc mass finishing [S1] · 316L stainless steel · 24 × 5 × 5 mm · FT-1: full size on T3, D40 · status: design study / MSc thesis (2021) · [`tudelft-bite-printed-2dof-laparoscopic-gripper/`](tudelft-bite-printed-2dof-laparoscopic-gripper/RECONSTRUCTION.md)
+
+Regulator: none: MSc design study, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. Manual surgical instruments for general use are FDA Class I, 21 CFR 878.4800, 510(k)-exempt [S3]; 
+
+Sources: [S1](https://resolver.tudelft.nl/uuid:7c2e5cc4-abf4-425e-98fa-f4ca5490529c) Designing for Post-Processing: A Case Study of a 3D Printed Surgical Instrument
+
 ### DMLS Ti-6Al-4V helical-slot front mass and integral needle of an ultrasonic bone needle (Cleary et al. 2021)
 
 [<img src="glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass/render.png" width="640" alt="render of glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass">](glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass/RECONSTRUCTION.md)
@@ -633,16 +643,6 @@ Sources: [S1](https://doi.org/10.1109/IROS.2017.8206072) 3D printing of improved
 Regulator: unknown; manual orthopedic instruments are FDA Class I exempt (21 CFR 888.4540)
 
 Sources: [S1](https://www.metal-am.com/one-click-metal-showcases-surgical-tools-made-with-additive-manufacturing/) One Click Metal showcases surgical tools made with Additive Manufacturing · [S2](https://www.metal-am.com/one-click-metal-enables-patient-specific-implants-at-lerdsin-hospital/) One Click Metal enables patient-specific implants at Lerdsin Hospital
-
-### SLM 2-DOF laparoscopic gripper wrist and jaws, 5 mm wide (TU Delft thesis on designing for post-processing)
-
-[<img src="tudelft-bite-printed-2dof-laparoscopic-gripper/render.png" width="640" alt="render of tudelft-bite-printed-2dof-laparoscopic-gripper">](tudelft-bite-printed-2dof-laparoscopic-gripper/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (SLM) + centrifugal disc mass finishing [S1] · 316L · 5 × 5 × 26 mm · FT-1: full size on T3, D40 · status: design study / MSc thesis (2021) · [`tudelft-bite-printed-2dof-laparoscopic-gripper/`](tudelft-bite-printed-2dof-laparoscopic-gripper/RECONSTRUCTION.md)
-
-Regulator: none: MSc design study, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. Manual surgical instruments for general use are FDA Class I, 21 CFR 878.4800, 510(k)-exempt [S3]; 
-
-Sources: [S1](https://resolver.tudelft.nl/uuid:7c2e5cc4-abf4-425e-98fa-f4ca5490529c) Designing for Post-Processing: A Case Study of a 3D Printed Surgical Instrument
 
 ### Curved dental elevator beak, DMLS CoCr, lightened variant with six 0.2 to 0.5 mm holes (UPB / Phenix)
 
