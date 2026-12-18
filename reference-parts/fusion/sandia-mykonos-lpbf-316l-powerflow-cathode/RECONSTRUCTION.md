@@ -1,8 +1,8 @@
-# Sandia fully LPBF 316L power-flow cathode (base and hollow tip) tested on the Mykonos LTD at about 800 kA (stand-in shape): reconstruction
+# Sandia fully LPBF 316L power-flow cathode (base and hollow tip) tested on the Mykonos LTD at about 800 kA (grade C): reconstruction
 
 Cathode of the experimental high-field region of a pulsed-power load: carries the full drive current.
 
-Catalog row `sandia-mykonos-lpbf-316l-powerflow-cathode` in [`../catalog.md`](../catalog.md). Process LPBF, material 316L. **Fidelity D**: the material, process, the hollow tip's 500 um wall, the ~1 mm walls of the printed bases and the shot currents are stated (S1); no dimensions are published, so the shape is a stand-in from the photos.
+Catalog row `sandia-mykonos-lpbf-316l-powerflow-cathode` in [`../catalog.md`](../catalog.md). Process LPBF, material 316L. **Fidelity C**: slide 11's SEM section sizes the hollow tip (its field width is printed on it), and the slide's section drawing of base and tip is scaled from that tube; the ribs, flange thickness and screw hole are estimates.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `sandia-mykonos-lpbf-316l-powerflow-cathode.step` and `sandia-mykonos-lpbf-316l-powerflow-cathode.stl` (in the [`reference-parts-fusion` release zip](../README.md#files), not committed), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -18,49 +18,55 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Stand-in: a 316L hollow cone 100 mm across and 45 mm long with a 1 mm wall and six 1 mm internal ribs, on a 110 mm flange with six bolt holes. An 8 mm neck and a short taper lead to a 3 mm tip, 25 mm long, hollow with a 0.5 mm wall and closed at its end.
+Scaled from slide 11: the SEM section's 4.702 mm field width sizes the hollow tube at 2.9 mm with a 2.0 mm bore, and the section drawing, scaled from that tube, gives a 316L hollow cone 104 mm across and 65 mm long (1 mm wall, from slide 10) narrowing to 9.4 mm, on a 109 mm lip. The tube runs 16 mm, flares over 7.7 mm and ends in the 8.4 mm rod the bracket clamps. Six internal ribs and the flange's bolt holes are estimates.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `tip_wall` | 0.5 mm | S1 slide 13: hollow tip with 500 um of 316L | +-0 |
+| `tip_d` | 2.9 mm | S1 slide 11 SEM section of the hollow tip, sized by its 4.702 mm field width | +-0.1 |
+| `tip_wall` | 0.45 mm | S1 slide 11 SEM: 2.0 mm bore in the 2.9 mm tube (slide 13 says 500 um of 316L) | +-0.05 |
+| `tip_l` | 16 mm | S1 slide 11 drawing, scaled from the 2.9 mm tube: tube length to the flare | +-2 |
+| `flare_l` | 7.7 mm | S1 slide 11 drawing, scaled: flare from the tube to the rod | +-1.5 |
+| `rod_d` | 8.4 mm | S1 slide 11 drawing, scaled: the rod the bracket clamps (slide 13 photo) | +-1 |
+| `rod_l` | 22 mm | S1 slide 11 drawing, scaled: rod length shown (the drawing is cut at the right) | +-4 |
+| `base_d` | 104 mm | S1 slide 11 drawing, scaled from the 2.9 mm tube: cone diameter at the base | +-10 |
+| `cone_l` | 65 mm | S1 slide 11 drawing, scaled: cone length | +-6 |
+| `apex_d` | 9.4 mm | S1 slide 11 drawing, scaled: cone diameter where the tube leaves it | +-1.5 |
 | `shell` | 1 mm | S1 slide 10: the fully LPBF 'thick' cathode base had ~1 mm walls (taken for this base, est.) | +-0.5 |
-| `base_d` | 100 mm | est.: cone base diameter from the slide photos | +-30 |
-| `cone_l` | 45 mm | est.: cone length | +-15 |
-| `apex_d` | 8 mm | est.: cone diameter at the neck | +-3 |
-| `neck_l` | 10 mm | est.: neck length | +-5 |
-| `tip_d` | 3 mm | est.: tip outer diameter (S1 slide 11 micrograph of the hollow tip) | +-1.5 |
-| `tip_l` | 25 mm | est.: tip length in the experimental high-field region | +-10 |
-| `flange_d` | 110 mm | est.: mounting flange | +-20 |
-| `flange_t` | 5 mm | est. | +-2 |
-| `n_ribs` | 6 count | est.: internal ribs seen in the section drawing (S1 slide 11) | +-2 |
+| `flange_d` | 109 mm | S1 slide 11 drawing, scaled: lip at the cone's base | +-10 |
+| `flange_t` | 4 mm | est. | +-2 |
+| `n_ribs` | 6 count | est.: internal ribs; the section drawing cuts webs near the base (S1 slide 11) | +-2 |
+| `cross_hole` | 3 mm | est.: hole for the bracket's clamping screw (slide 11 drawing, slide 13 photo) | +-1 |
 
 ## What the evidence pins down
 
 - base and tip printed by LPBF (S1)
 - hollow tip with 500 um of 316L, also printed solid (S1)
+- the tube is 2.9 mm across with a 2.0 mm bore (S1 slide 11 SEM)
+- a hollow cone about 104 mm across and 65 mm long, then the tube, a flare and a clamped rod (S1 slide 11 drawing, scaled)
 - transmitted about 800 kA on Mykonos, essentially non-perturbative (S1)
 - electropolished and mechanically polished to about 0.2 um Ra (S1)
 
 ## Still guessed
 
-- every outside dimension
-- rib layout
+- the base's internal webs
 - how the tip joins the base
-- **Plausible, not from evidence:** a 100 mm hollow cone with six internal ribs and a 110 mm flange
-- **Plausible, not from evidence:** a 3 mm hollow tip 25 mm long on a short neck
+- cone sizes to +-10 %
+- **Plausible, not from evidence:** six internal ribs
+- **Plausible, not from evidence:** the flange's thickness and bolt holes
+- **Plausible, not from evidence:** the rod's screw hole
 
 ## Model and FT-1
 
-- Bounding box 87.5 × 109.9 × 110.0 mm, volume 28.6 cm³ (227.2 g in 316L by handbook density; 76.3 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.171x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.126 (up axis x, height 87.5 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.171 (up axis x, height 87.5 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.171 (up axis x, height 87.5 mm)
-- Fine features: smallest wall 0.0857 mm at 0.171 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.343 mm at 0.171 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the neck and the hollow 3 mm tip, lying flat
+- Bounding box 114.7 × 108.9 × 109.0 mm, volume 31.0 cm³ (246.3 g in 316L by handbook density; 82.7 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.138x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.101 (up axis y, height 108.89 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.138 (up axis y, height 108.89 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.138 (up axis y, height 108.89 mm)
+- Fine features: smallest wall 0.062 mm at 0.138 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.276 mm at 0.138 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Full-size section that fits: the hollow 2.9 mm tube with its flare and rod, lying flat
 
 ## Printing it on FT-1
 
-Does not fit FT-1 whole (110 mm flange). A full-size piece of the neck and hollow tip is cut (print/), lying along the bed: it tests the 0.5 mm tube wall and the closed tip end, in 316L like the original.
+Does not fit FT-1 whole (109 mm across). A full-size piece of the tip, from the cone's apex through the hollow tube and flare to the rod, lies along the bed: it tests the 0.45 mm tube wall in 316L like the original.

@@ -64,9 +64,10 @@ SECTIONS = {
          "copper bar, full size (26.5 x 32 mm, about 10 mm tall, T3); a fit and look model of a DED repair layer"),
     ],
     "sandia-mykonos-lpbf-316l-powerflow-cathode": [
-        ("neck-and-hollow-tip", "box", dict(x0=46.0, x1=84.0, y0=-4.5, y1=4.5, z0=-4.5, z1=4.5), 1.0,
-         "the 8 mm neck, the taper and the hollow 3 mm tip with its 0.5 mm wall and closed end, full size, lying along "
-         "the bed (38 x 9 x 9 mm, T3); prints with supports under the round neck, in 316L like the original"),
+        ("hollow-tube-flare-rod", "box", dict(x0=62.0, x1=111.0, y0=-4.5, y1=4.5, z0=-4.5, z1=4.5), 1.0,
+         "the cone's apex, the hollow 2.9 mm tube with its 0.45 mm wall, the flare and the 8.4 mm rod with its screw "
+         "hole, full size, lying along the bed (49 x 9 x 9 mm, T3); prints with supports under the round rod, in 316L "
+         "like the original"),
     ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
