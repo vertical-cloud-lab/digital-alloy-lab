@@ -9,6 +9,7 @@ sources.json (the commit each field was read at). Outputs in anchors/:
 - anchor_scores.csv   sub-scores, weighted score, rank, pick, and how the rank moves under the weight changes
 - sensitivity.csv     the six picks under each of the 10 weight changes
 - judgment_check.csv  the six picks when one anchor's leverage or qualification difficulty moves one step
+- value_check.csv     the six picks when one anchor's annual value moves to the low or high end of its range
 - anchor_scores.png   weighted contributions per anchor, picks marked
 
 Rule. Each criterion becomes a sub-score from 0 to 1:
@@ -222,6 +223,33 @@ def main():
     print(f"judged-input steps: {len(flips)} cases, {len(changed)} change the picks")
     for f in changed:
         print("   ", f[0], f[1], f[2], "| dropped:", f[4], "| added:", f[5])
+
+    # values: move one anchor's annual value to the low or the high end of its range, at base weights
+    vcases = []
+    mids = {r["id"]: r["value_mid"] for r in rows}
+    for r in rows:
+        for end in ("value_low", "value_high"):
+            keep = dict(mids)
+            mids[r["id"]] = r[end]
+            lo, hi = math.log10(min(mids.values())), math.log10(max(mids.values()))
+            saved = {x["id"]: x["s_value"] for x in rows}
+            for x in rows:
+                x["s_value"] = (math.log10(mids[x["id"]]) - lo) / (hi - lo)
+            p = pick(ranking(score(rows, WEIGHTS)), field_of)
+            for x in rows:
+                x["s_value"] = saved[x["id"]]
+            mids = keep
+            vcases.append([r["id"], end.replace("value_", ""), round(r[end]), " ".join(p),
+                           " ".join(sorted(set(base["picks"]) - set(p))),
+                           " ".join(sorted(set(p) - set(base["picks"])))])
+    with open(OUT / "value_check.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["anchor", "value_end", "value_usd", "picks", "dropped", "added"])
+        w.writerows(vcases)
+    vchanged = [v for v in vcases if v[4]]
+    print(f"value-end cases: {len(vcases)}, {len(vchanged)} change the picks")
+    for v in vchanged:
+        print("   ", v[0], v[1], "| dropped:", v[4], "| added:", v[5])
 
     plot(order, base, in_picks)
     print("base picks:", base["picks"])

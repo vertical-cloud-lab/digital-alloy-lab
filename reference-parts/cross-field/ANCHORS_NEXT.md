@@ -108,6 +108,14 @@ up and down at the base weights: 74 cases ([`anchors/judgment_check.csv`](anchor
 the picks, and all four only swap the sixth slot. `N1` drops when its own leverage falls from 4 to 3, or when the
 leverage of `D1`, `T2` or `T3` rises from 3 to 4. The top five never move.
 
+### Do they hold when a value moves to the end of its range?
+
+Most values are estimates with wide ranges, so each anchor's annual value was moved to the low end of its range and
+then to the high end, one anchor at a time, at the base weights: 42 cases
+([`anchors/value_check.csv`](anchors/value_check.csv)). Two change the picks, and both only swap the sixth slot:
+`D1-steel-tools` or `T2-steel-instrument` at the high end of its range replaces `N1`. `E2-cooled-vane` stays in even
+at the low end of its range ($100 million a year).
+
 An earlier version of this rule judged lab fit on a 1 to 5 scale instead of computing it from the catalog and the
 field files. It gave the same top five, with `T3-vet-tta-cage` sixth instead of `N1`.
 
@@ -118,8 +126,8 @@ field files. It gave the same top five, with `T3-vet-tta-cage` sixth instead of 
   depend on one set of buyers. `E3-sour-valve-trim` (oil and gas, IN718) ranks just above `N1` and could replace
   `E2` if that matters more than the score. It is the named alternate for `E2` below.
 - **`E2` rests on weak inputs.** Every gas-turbine vane in the energy catalog is reconstructed to grade D, and its
-  value range spans a factor of 50. It still holds when the value weight is halved, because leverage, lab fit and
-  value all favor it.
+  value range, our own estimate, spans a factor of 50. The checks above keep it in anyway: with the value weight
+  halved, and with its value at the low end of the range.
 - **Four fields have no pick.** Their best anchors are `D1-steel-tools` (10th), `T3-vet-tta-cage` (8th),
   `M3-aluminum-spares` (14th) and `F3-hts-coil-frame` (18th). No Intermountain West buyer was found for any of the
   nine maritime, defense or fusion anchors, and their values are small (all nine under $10 million a year at the
@@ -158,7 +166,7 @@ These are the gaps.
   estimate with allograft's $2,004 as the floor. The catalog's 122 cleared cage products from about 90 makers can be
   counted by maker and state, which also finds the region's makers.
 - **Letters of intent.** The field names only national spine makers. Regional first: Xtant Medical (Belgrade,
-  Montana), which makes the printed Fortilink-TC. The ask is one lattice design and its worst-case build data, or
+  Montana), which sells the laser-melted Fortilink-TC. The ask is one lattice design and its worst-case build data, or
   help with ASTM F2077 tests.
 - **Twin.** The cage lattices have 0.16 to 0.37 mm struts, below FT-1's estimated 0.4 mm limit. The twin needs
   either a cage with coarser struts or a finer-spot partner machine, plus access to ASTM F2077 static and fatigue
@@ -195,9 +203,9 @@ These are the gaps.
   $10,000 to $25,000 is an estimate from a Canadian cranioplasty cost study. It also lacks the talus devices' annual
   distribution numbers under their HDEs.
 - **Letters of intent.** Paragon 28, in Englewood, Colorado and now part of Zimmer Biomet, holds the talus spacer's
-  HDE. The US Army's 3D
-  Medical Applications Center holds a 510(k) for printed cranial plates (K253116) and is a public maker. The ask: one
-  cleared device's design envelope (wall, lattice, mass limits) and the per-part inspection data they would accept.
+  HDE. The US Army's 3D Medical Applications Center holds a 510(k) for printed cranial plates (K253116) and is a
+  public maker. The ask: one cleared device's design envelope (wall, lattice, mass limits) and the per-part
+  inspection data they would accept.
 - **Twin.** Each patient is a lot of one, so the noise model treats every part as its own lot, and the envelope check
   is a pass-or-fail gate. The talus devices are cobalt-chromium (one has a titanium version), outside FT-1's two
   powders, so start with titanium CMF plates.
@@ -206,7 +214,8 @@ These are the gaps.
 
 - **Market.** The field counts US assemblies (7,561 a year) and the three US vendors but doesn't say which plants buy
   from which vendor. It needs a buyer table by unit, starting with Palo Verde (three Combustion Engineering units, on
-  Westinghouse and Framatome fuel), and the printed share Westinghouse expects once it reaches region-reload readiness, which it targets for 2028.
+  Westinghouse and Framatome fuel), and the printed share Westinghouse expects once it reaches region-reload
+  readiness, which it targets for 2028.
 - **Letters of intent.** The field's ask goes to fuel vendors only. A utility letter from Arizona Public Service on
   its debris-failure history and its interest in a finer filter at reload would add the buyer's side.
 - **Twin.** The field's go criterion is strut diameter within about 10 %. Debris capture and pressure drop need a
