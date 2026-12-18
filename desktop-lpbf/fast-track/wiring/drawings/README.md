@@ -114,7 +114,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 |---|---:|---:|---:|---|---|
 | P1 | 40.0 | 65.4 | 30 | RMC-104 inlet port (1/2 NPT) and its bushing pass through | model |
 | P2 | 40.0 | 376.6 | 30 | RMC-104 outlet port (1/2 NPT) and its fitting pass through | model |
-| P3 | 105.0 | 250.0 | 12.7 | main needle valve's panel nut (Swagelok 1 series class: 1/2 in. hole; check the valve's panel-hole size) | estimate |
+| P3 | 105.0 | 250.0 | 12.7 | main needle valve's bonnet nut (McMaster 7833K76, as the low-flow valve: 1/2 in. hole; check the nut on arrival) | estimate |
 | G1 | 290.0 | 282.4 | 3.6 | box pressure gauge: #6-32 surface-mount screw (check Dwyer's drawing) | estimate |
 | G2 | 244.6 | 203.8 | 3.6 | box pressure gauge: #6-32 surface-mount screw (check Dwyer's drawing) | estimate |
 | G3 | 335.4 | 203.8 | 3.6 | box pressure gauge: #6-32 surface-mount screw (check Dwyer's drawing) | estimate |

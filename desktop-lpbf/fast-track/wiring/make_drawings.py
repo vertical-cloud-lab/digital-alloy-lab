@@ -211,8 +211,8 @@ def gas_panel():
     p.ghost(X_RMC - 32.0, Z_RMC_IN - 30.0, X_RMC + 32.0, Z_RMC_OUT + 30.0, "RMC-104\n(face)")
     # the main needle valve's knob through the plate, beside the meter (panel nut)
     xn, zn = 105.0, 250.0
-    p.hole("P3", xn, zn, 12.7, "main needle valve's panel nut (Swagelok 1 series class: 1/2 in. hole; check the "
-           "valve's panel-hole size)", "estimate")
+    p.hole("P3", xn, zn, 12.7, "main needle valve's bonnet nut (McMaster 7833K76, as the low-flow valve: 1/2 in. "
+           "hole; check the nut on arrival)", "estimate")
     p.ghost(xn - 18.0, zn - 18.0, xn + 18.0, zn + 18.0, "main\nneedle")
     # the box pressure gauge (Magnehelic 2010 class) on the face: three surface-mount screws and a hole for its
     # back ports' tubing

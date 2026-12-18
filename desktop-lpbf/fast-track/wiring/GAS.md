@@ -27,7 +27,7 @@ The drawings are in [`drawings/`](drawings/README.md).
 ```
 cylinder/changeover -> regulator (30 psig, locked) -> 40 psig line relief (tee) -> hose (G10c)
   -> inlet adapter -> O'Keefe No. 81 orifice (flow cap) -> tee A
-       tee A -> G-01 (8077K237, main, NC) -> main needle valve (Cv ~0.3-0.4, knob through the panel) -> tee B
+       tee A -> G-01 (8077K237, main, NC) -> main needle valve (7833K76, Cv 0.42, knob through P3) -> tee B
        tee A -> low-flow needle valve (7833K76) -> G-02 (ASCO 8262G022, dwell, NC)               -> tee B
   tee B -> RMC-104 inlet (bottom) ... RMC-104 outlet (top) -> tee 3 (G-03 vent, NC) -> tee P
        tee P -> 3/8 in. feed -> box bulkhead -> T3 nozzle                       (always open)
@@ -44,9 +44,14 @@ cylinder/changeover -> regulator (30 psig, locked) -> 40 psig line relief (tee) 
   feed's drop, which is what `fast_track.rmc_reading()` assumes. The RMC-104 has no valve of its own (the valved
   model is the RMC-104-SSV; parts.csv G1b).
 - **The main needle valve** has to pass 72.5 std L/min from the 22.5 psig left after the orifice (model: the orifice
-  runs at 75% of its choked flow, a pressure ratio of about 0.82). Choked, that takes Cv 0.19, so pick a valve with
-  Cv 0.3-0.4 to work mid-stroke: Swagelok's 1-series regulating needle valve class (Cv about 0.37; estimate, check
-  the catalog), panel-mounted through hole P3.
+  runs at 75% of its choked flow, a pressure ratio of about 0.82). Choked, that takes Cv 0.19, so a valve with
+  Cv 0.3-0.4 works mid-stroke. **Bought now: a second McMaster 7833K76** (Cv 0.42, brass, 1/4 NPT female; source:
+  the budget's B0263 row, the low-flow branch's valve), held by its bonnet nut through hole P3 (check the nut's
+  size on arrival), with a brass 1/4 NPT hex nipple from G-01's outlet (W38, W39; $46).
+- **Without the main needle valve** the regulator can set the T3's flow through the orifice: 19.4 psig gives
+  72.5 std L/min (model), and the orifice stays choked while its outlet is under 21.3 kPa gauge, which the line
+  below it is (model). That is the fallback if the cap needs the valve's $46 back; the purge's 20 L/min then needs
+  the low-flow branch's valve opened up and set back for the dwell.
 - **The 2 L/min dwell** stays on the low-flow needle valve and G-02, as in G7.
 - **The meter** reads the dwell's 2 L/min as nothing: its scale starts at 17.7 L/min in the box (model). At 86 L/min
   it reads 184 SCFH of air, and 244 at the cap (model).
@@ -255,7 +260,8 @@ the door shut 10 min before, no draft.
 ## 8. What this leaves open
 
 - **O'Keefe's part number:** `E-81-SS` is inferred from their part scheme. Check it with O'Keefe.
-- **The main needle valve:** its make and Cv (0.3-0.4 wanted) aren't chosen. The 1-series figure is an estimate.
+- **The main needle valve's panel nut:** P3 is a 1/2 in. hole; check the 7833K76's bonnet nut on arrival.
+- **The panel's tube fittings:** not counted against the re-plumbed line (§1).
 - **The relief's accumulation:** the 1 mbar from lift to level is a judgment. Measure it (§3, step 4).
 - **The 40 psig line relief:** not chosen (the budget carries $40 for it, W12).
 - **The purge ball valve's handle switch:** the supervisor run's call.
@@ -281,5 +287,9 @@ From [`out/bom-rows.csv`](out/bom-rows.csv) (rows W11-W15 and W29) and the budge
 | B0267 | Purge diffuser, sintered 316, 1/4 NPT | $35 | the budget's row |
 | B0299 | Door-top vent ball valve, 3/8 in., 316 (Fastenal 922205827) | $40.45 | the budget's row |
 
-**Gap:** the main needle valve (§1) has no order row. parts.csv's G1b line names "a needle valve", but bom-full's
-order rows for G1b carry only the regulator, the RMC-104, its outlet connector and screws.
+| W38 (A65) | Main needle valve, McMaster 7833K76 (Cv 0.42), the same part as B0263 | $41.68 | source (B0263's row) |
+| W39 (A66) | Brass hex nipple, 1/4 NPT male x male, G-01 to the main needle valve | $4 | estimate |
+
+The main needle valve filled a gap: parts.csv's G1b line names "a needle valve", but bom-full's order rows for G1b
+carried only the regulator, the RMC-104, its outlet connector and screws. The tube fittings for the re-plumbed
+panel (§1) haven't been counted against G7's and G10's rows here.
