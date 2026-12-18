@@ -211,11 +211,13 @@ they did not say.
   year do you build, and how many are printed? What would you accept as first-article evidence: CT flaw size, flow
   coefficient, cold flow or hot fire? Could you offer stand time or a releasable element geometry?
 - **P2, tanks.** What MEOP, propellant and envelope do your tanks have, and what do tank cost and lead time do to
-  your schedule? Would a conformal printed tank with a vane PMD change a design? Which proof, burst, cycle and
-  vibration results would you need to see? Could you share load cases or test time?
+  your schedule? Would a conformal printed tank with a vane PMD change a design, or would printed domes or walls for
+  your current tanks come first? Which proof, burst, cycle and vibration results would you need to see? Could you
+  share load cases or test time?
 - **P3, nozzle tips.** Which tip features (swirl vanes, small ports, prefilmers) and which failures (coking,
-  cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What flow-number
-  tolerance and spray checks would a printed tip have to pass? Could you offer flow-bench or spray-rig time?
+  cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What flow-number tolerance
+  and spray checks would a printed tip have to pass, and must it be interchangeable with the current part (the bar
+  Solar Turbines set for its printed injector in 2024)? Could you offer flow-bench or spray-rig time?
 - **P4, titanium brackets.** Which brackets are machined from billet or forged today, and with what lead time and
   buy-to-fly? Which allowables path would you accept (your own specification, NCAMP or JMADD data, MMPDS)? Could
   you offer drawings, load cases or static and fatigue tests?
