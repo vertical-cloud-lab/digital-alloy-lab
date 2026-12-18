@@ -1,7 +1,7 @@
 slug: siemens-sgt-1000f-am-pilot-burner-head
 part: Siemens SGT-1000F pilot-burner head (fuel-air mixer), SLM
 catalog_id: siemens-sgt-1000f-am-pilot-burner-head
-generated_utc: '2026-12-18T07:41:17Z'
+generated_utc: '2026-12-18T11:20:06Z'
 fidelity:
   grade: D
   reason: the sources give the role, process, the 0.2 mm maximum deviation and the field hours, not a dimension
@@ -22,7 +22,8 @@ sources:
       against the design, better than the investment casting it replaced; 24 burners in the annular combustor; more
       than 8,000 equivalent operating hours at a Czech district-heating plant by 2017; size and mass not published'
   S2:
-    title: Improving the efficiency of gas turbines by additive manufacturing (Sheykhpoor et al.)
+    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive
+      manufacturing
     org: Int. J. Adv. Manuf. Technol., Fig. 7
     date: '2023'
     url: https://doi.org/10.1007/s00170-023-11396-z

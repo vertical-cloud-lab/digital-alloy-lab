@@ -19,7 +19,7 @@ S = [
            "SGT-1000F pilot-burner head made by SLM (Materials Solutions): maximum geometric deviation 0.2 mm against "
            "the design, better than the investment casting it replaced; 24 burners in the annular combustor; more "
            "than 8,000 equivalent operating hours at a Czech district-heating plant by 2017; size and mass not published"),
-    Source("S2", "Improving the efficiency of gas turbines by additive manufacturing (Sheykhpoor et al.)",
+    Source("S2", "Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing",
            "Int. J. Adv. Manuf. Technol., Fig. 7", "2023", "https://doi.org/10.1007/s00170-023-11396-z",
            "copyrighted, cited only", "Fig. 7 shows the SGT-1000F AM burner head (cited by the Edison answer; "
            "not scaled here)"),

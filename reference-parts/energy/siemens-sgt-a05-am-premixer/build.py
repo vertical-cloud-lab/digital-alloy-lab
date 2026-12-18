@@ -12,8 +12,7 @@ import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source("S1", "Improving efficiency of micro gas turbine systems by integration of combustor and recuperator by "
-           "additive manufacturing", "Int. J. Adv. Manuf. Technol. (springer)", "2023",
+    Source("S1", "Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing", "Int. J. Adv. Manuf. Technol. (Springer)", "2023",
            "https://doi.org/10.1007/s00170-023-11396-z", "copyrighted, cited only",
            "Fig. 7 photo of the SGT-A05 AM premixer (catalog row; photo has no scale and was not scaled)"),
     Source("S2", "Siemens achieves breakthrough with 3D printed combustion component for SGT-A05 (press release)",

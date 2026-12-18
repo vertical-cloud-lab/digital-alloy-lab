@@ -12,8 +12,8 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Industrialization and current field experience of additively manufactured gas turbine components (Navrotsky, Piegert, Andersson)]() (Siemens, ASME Turbo Expo paper (as cited in the Edison answer; pp. 4-5), 2018) | copyrighted, cited only | SGT-1000F pilot-burner head made by SLM (Materials Solutions): maximum geometric deviation 0.2 mm against the design, better than the investment casting it replaced; 24 burners in the annular combustor; more than 8,000 equivalent operating hours at a Czech district-heating plant by 2017; size and mass not published |
-| S2 | [Improving the efficiency of gas turbines by additive manufacturing (Sheykhpoor et al.)](https://doi.org/10.1007/s00170-023-11396-z) (Int. J. Adv. Manuf. Technol., Fig. 7, 2023) | copyrighted, cited only | Fig. 7 shows the SGT-1000F AM burner head (cited by the Edison answer; not scaled here) |
+| S1 | [Industrialization and current field experience of additively manufactured gas turbine components (Navrotsky, Piegert, Andersson)](../) (Siemens, ASME Turbo Expo paper (as cited in the Edison answer; pp. 4-5), 2018) | copyrighted, cited only | SGT-1000F pilot-burner head made by SLM (Materials Solutions): maximum geometric deviation 0.2 mm against the design, better than the investment casting it replaced; 24 burners in the annular combustor; more than 8,000 equivalent operating hours at a Czech district-heating plant by 2017; size and mass not published |
+| S2 | [Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing](https://doi.org/10.1007/s00170-023-11396-z) (Int. J. Adv. Manuf. Technol., Fig. 7, 2023) | copyrighted, cited only | Fig. 7 shows the SGT-1000F AM burner head (cited by the Edison answer; not scaled here) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

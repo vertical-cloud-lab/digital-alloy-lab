@@ -1,7 +1,7 @@
 slug: siemens-sgt-8000h-am-burner-swirler
 part: Siemens SGT5/6-8000H burner swirler, printed 16 to a build
 catalog_id: siemens-sgt-8000h-am-burner-swirler
-generated_utc: '2026-12-18T03:14:01Z'
+generated_utc: '2026-12-18T11:20:02Z'
 fidelity:
   grade: D
   reason: S1 shows 16 swirlers in one build but no scale and no dimension; the part is drawn as a typical axial
@@ -12,7 +12,7 @@ process: LPBF
 material: Ni-based (alloy not stated)
 sources:
   S1:
-    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator by additive
+    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive
       manufacturing
     org: Int. J. Adv. Manuf. Technol.
     date: '2023'

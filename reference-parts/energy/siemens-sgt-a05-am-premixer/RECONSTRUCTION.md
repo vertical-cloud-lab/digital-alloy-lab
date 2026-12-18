@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Improving efficiency of micro gas turbine systems by integration of combustor and recuperator by additive manufacturing](https://doi.org/10.1007/s00170-023-11396-z) (Int. J. Adv. Manuf. Technol. (springer), 2023) | copyrighted, cited only | Fig. 7 photo of the SGT-A05 AM premixer (catalog row; photo has no scale and was not scaled) |
+| S1 | [Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing](https://doi.org/10.1007/s00170-023-11396-z) (Int. J. Adv. Manuf. Technol. (Springer), 2023) | copyrighted, cited only | Fig. 7 photo of the SGT-A05 AM premixer (catalog row; photo has no scale and was not scaled) |
 | S2 | [Siemens achieves breakthrough with 3D printed combustion component for SGT-A05 (press release)](https://www.powermag.com/press-releases/siemens-achieves-breakthrough-with-3d-printed-combustion-component-for-sgt-a05/) (Siemens, mirrored by POWER magazine, 2018-08-08) | copyrighted, cited only | first AM combustion part certified for the SGT-A05 (catalog row) |
 | S3 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 

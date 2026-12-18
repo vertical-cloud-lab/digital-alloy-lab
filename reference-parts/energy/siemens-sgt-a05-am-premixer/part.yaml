@@ -1,7 +1,7 @@
 slug: siemens-sgt-a05-am-premixer
 part: Siemens SGT-A05 aeroderivative gas turbine premixer, made by AM
 catalog_id: siemens-sgt-a05-am-premixer
-generated_utc: '2026-12-18T03:12:32Z'
+generated_utc: '2026-12-18T11:20:11Z'
 fidelity:
   grade: D
   reason: Siemens states only that the premixer is the first AM combustion part certified for the SGT-A05 (S2) and
@@ -12,9 +12,9 @@ process: LPBF
 material: Ni-based (alloy not stated)
 sources:
   S1:
-    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator by additive
+    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive
       manufacturing
-    org: Int. J. Adv. Manuf. Technol. (springer)
+    org: Int. J. Adv. Manuf. Technol. (Springer)
     date: '2023'
     url: https://doi.org/10.1007/s00170-023-11396-z
     license: copyrighted, cited only
