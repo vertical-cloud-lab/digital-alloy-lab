@@ -370,10 +370,14 @@ def main():
     worst_core = max(r["core"] for r in every)     # a cat's eye (fix of 2026-12-18: the caps had been left out)
     # the fast level's worst case: the largest loads of any case for as long as the slowest core hazard takes to trip
     # through the fast RC (an upper bound)
+    # the relay backup starts when a level trips, so the fast filter's delay adds to it (fix of 2026-12-18)
+    sense = TIMING[0][1] + TIMING[1][1]
+    t_backup_worst = (t_fast_worst - fast) + sense + slow
     out["energy_before_trip_J"] = dict(fiber_end_fast=round(worst_fe * t_fast_worst, 3),
                                        core_fast=round(worst_core * t_fast_worst, 4),
-                                       fiber_end_backup=round(worst_fe * slow, 2),
-                                       core_backup=round(worst_core * slow, 3))
+                                       backup_s_after_step=round(t_backup_worst, 5),
+                                       fiber_end_backup=round(worst_fe * t_backup_worst, 2),
+                                       core_backup=round(worst_core * t_backup_worst, 3))
     out["volts"] = dict(floor=round(volts(floor), 4), trip=round(volts(k * P), 3), full=round(volts(P), 3),
                         push10_max=round(volts(max_push10), 4))
     (HERE / "out" / H.out_name("monitor", WHICH)).write_text(json.dumps(out, indent=1, default=str))
@@ -446,8 +450,9 @@ def main():
           f"{volts(P):.2f} V (swing {CHAIN['v_max']:.0f} V). Fast path {fast * 1e3:.2f} ms after the fast level "
           f"trips; with its RC, {t_fast_worst * 1e3:.1f} ms after a step to the smallest core hazard: at most "
           f"{worst_fe * t_fast_worst:.1f} J onto the fiber end and {worst_core * t_fast_worst:.2f} J into the core "
-          f"(the largest loads of any case for that long). The relay backup alone, {slow * 1e3:.0f} ms: "
-          f"{worst_fe * slow:.1f} J and {worst_core * slow:.2f} J."]
+          f"(the largest loads of any case for that long). The relay backup alone takes {slow * 1e3:.0f} ms after the "
+          f"level trips, {t_backup_worst * 1e3:.1f} ms after that step: {worst_fe * t_backup_worst:.1f} J and "
+          f"{worst_core * t_backup_worst:.2f} J."]
     (HERE / "out" / H.out_name("monitor", WHICH, ext=".md")).write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

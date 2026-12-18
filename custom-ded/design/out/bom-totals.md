@@ -9,17 +9,17 @@
 | Motion | 5 | 1,225 | 1,780 | 13,090 |
 | Controls | 9 | 1,329 | 2,289 | 5,029 |
 | Safety | 11 | 2,156 | 4,644 | 8,759 |
-| Return monitor | 8 | 445 | 538 | 2,055 |
+| Return monitor | 8 | 445 | 545 | 2,055 |
 | Enclosure (made) | 10 | 2,600 | 5,700 | 13,650 |
 | Heater | 3 | 362 | 480 | 1,280 |
 | Gas | 9 | 2,050 | 4,891 | 15,875 |
 | Cooling | 7 | 3,210 | 3,917 | 5,250 |
 | First month | 8 | 3,000 | 4,600 | 8,230 |
 | Facility (apart) | 3 | 2,000 | 5,250 | 13,000 |
-| **Machine, first month included** | | **24,257** | **48,910** | **157,968** |
-| Contingency 10 % of the machine | | 2,426 | 4,891 | 15,797 |
-| **Machine with contingency** | | **26,683** | **53,800** | **173,765** |
-| **With facility work** | | **28,683** | **59,050** | **186,765** |
+| **Machine, first month included** | | **24,257** | **48,917** | **157,968** |
+| Contingency 10 % of the machine | | 2,426 | 4,892 | 15,797 |
+| **Machine with contingency** | | **26,683** | **53,809** | **173,765** |
+| **With facility work** | | **28,683** | **59,059** | **186,765** |
 
 Rounded to the nearest $500: machine with contingency **$26,500 / $54,000 / $174,000** (low / expected / high); with facility work $28,500 / $59,000 / $187,000. Labor (BYU shop and students) is not costed.
 

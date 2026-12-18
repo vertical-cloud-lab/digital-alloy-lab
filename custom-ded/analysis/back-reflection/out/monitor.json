@@ -859,8 +859,9 @@
  "energy_before_trip_J": {
   "fiber_end_fast": 4.248,
   "core_fast": 0.5213,
-  "fiber_end_backup": 10.24,
-  "core_backup": 1.256
+  "backup_s_after_step": 0.01546,
+  "fiber_end_backup": 14.39,
+  "core_backup": 1.766
  },
  "volts": {
   "floor": 0.0339,

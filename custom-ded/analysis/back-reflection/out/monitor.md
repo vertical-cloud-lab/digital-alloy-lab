@@ -110,4 +110,4 @@ Loads over 100 W left on the head's walls with the tap under the trip (the photo
 
 Whole-pool tilts of a sloshing pool (run_ripple_frozen.py), the worst bead pushing at 10°, by RMS tilt: share of the time over 10 % unfiltered / mean reading (what the filtered level sees) / share over the fast level: 0.05 rad: 0.00 % / 8 W / 0.000 %; 0.1 rad: 0.56 % / 9 W / 0.027 %; 0.2 rad: 9.10 % / 25 W / 1.002 %.
 
-Photodiode (estimate chain): floor 0.034 V, trip 0.432 V, a full return 4.32 V (swing 5 V). Fast path 0.14 ms after the fast level trips; with its RC, 4.6 ms after a step to the smallest core hazard: at most 4.2 J onto the fiber end and 0.52 J into the core (the largest loads of any case for that long). The relay backup alone, 11 ms: 10.2 J and 1.26 J.
+Photodiode (estimate chain): floor 0.034 V, trip 0.432 V, a full return 4.32 V (swing 5 V). Fast path 0.14 ms after the fast level trips; with its RC, 4.6 ms after a step to the smallest core hazard: at most 4.2 J onto the fiber end and 0.52 J into the core (the largest loads of any case for that long). The relay backup alone takes 11 ms after the level trips, 15.5 ms after that step: 14.4 J and 1.77 J.

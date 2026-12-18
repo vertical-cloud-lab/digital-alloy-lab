@@ -22,7 +22,7 @@ scripts here, a sourced value (linked), or marked *estimate*.
   plate, on a wall or beside a pad) sends more than 1 W to the fiber end, and a polished plate sends none. Rough cold
   plates still scatter 18-100 W back.
   - A rippled pool adds a little: up to 35 W at the strongest ripple tried (an RMS slope of 0.2 rad, *estimate*),
-    10 W on Head C. The photodiode's mean reading stays at about half its trip or less (44-54 W against 100 W;
+    10 W on Head C. The photodiode's mean reading stays at about half its trip or less (44-53 W against 100 W;
     §2, §5).
   - The scan direction matters as much as the tilt. Dragging (the beam pointing back at the bead) returns up to
     550 W at 10°; moving across the track, up to 210 W. So deposition is unidirectional, within 45° of the push
@@ -47,7 +47,7 @@ scripts here, a sourced value (linked), or marked *estimate*.
   output-power signal** at two levels (§5):
   - **10 %, through a 500 ms filter,** for the fiber end, whose limit is thermal. Every one of the 247 over-limit
     cases passes it, rippled pools and powder included. It sits 1.9-2.25× above the highest mean reading in normal
-    work (a rippled pool pushing at 10°: 44 W in the facet model, 54 W averaged over frozen ripple patterns) and
+    work (a rippled pool pushing at 10°: 44 W in the facet model, 53 W averaged over frozen ripple patterns) and
     2.66× below the lowest hazard; any fiber-end hazard reads at least 2.55× it. The smallest hazard trips it in
     0.24 s, with 60 J onto the fiber end; a water-cooled plug is rated for 20 kJ.
   - **50 %, through a 5 ms filter,** for the core. Only a smooth cat's eye loads the core, and each reads at least
@@ -59,8 +59,9 @@ scripts here, a sourced value (linked), or marked *estimate*.
     times an hour, and a 50 ms filter on the 10 % level 800 times an hour if the pool sloshes at 50 Hz (4,900 at
     25 Hz). A 2.5-4 mm pool sloshes at about 20-85 Hz (*estimate*). Through 5 ms and 500 ms, no case trips at
     25-100 Hz, as long as the pool never tilts as a whole past 29°.
-  - A relay in the safety chain backs both up in about 11 ms. The board's parts come to about $160
-    (`trip_board.csv`).
+  - A relay in the safety chain backs both up, 11 ms after either level trips. The laser's power signal goes
+    through the same filters as the reading, so a ramp or a laser-off doesn't move the ratio. The board's parts
+    come to about $165 (`trip_board.csv`).
   - The same levels work for the CAD child's head (Head C), with margins of 5.7× and 2.8× on the 10 % level.
   - If a level head is ever used for deposition on Head B, the 10 % level has to go up to 20 %, with only a 1.35×
     margin.
@@ -336,7 +337,7 @@ W at 1 kW, the largest in each sector:
 
 - **Pushing, the ripple adds a little and the core stays under 0.03 W.** It tilts some facets back toward the beam,
   which the smooth pool's slope had turned away. At σ 0.2, the photodiode reads 44 W on Head B, floor included,
-  under half the 10 % trip (§5); averaged over frozen ripple patterns instead (below), 54 W.
+  under half the 10 % trip (§5); averaged over frozen ripple patterns instead (below), 53 W.
 - **Dragging or moving across, ripple mostly lowers the return** (on Head B at 10°, dragging, from 451 W to 163 W),
   because it spreads the smooth front's mirror over a wider cone. Not everywhere: on Head C, dragging at 6° rises
   from 154 W to 211 W at σ 0.05, and on Head B, moving across at 3°, from 86 W to 175 W. Those directions aren't
@@ -374,7 +375,7 @@ repeats them at 15° (`--tilt=15`: [`out/ripple_frozen_t15.md`](out/ripple_froze
 
 - **Short waves** (frozen random surfaces with a 0.25 mm correlation length, 12 patterns a case): one pattern can
   focus more than the mean. At σ 0.2 on Head B, the worst case averages 44 W on the fiber end over its patterns
-  (35 W in the facet model), and its largest pattern gives 103 W. The photodiode reads 54 W on average over those
+  (35 W in the facet model), and its largest pattern gives 103 W. The photodiode reads 53 W on average over those
   patterns, floor included, and up to 114 W, so 1 run of 324 passes 10 % unfiltered. On Head C it reads at most
   38 W, and at 15° at most 51 W on Head B and 22 W on Head C. No pattern at 15° passes 10 %.
 - **Long waves** (the pool sloshing). The waves are as long as the pool, so it tilts as a whole; the solid bead
@@ -397,8 +398,8 @@ repeats them at 15° (`--tilt=15`: [`out/ripple_frozen_t15.md`](out/ripple_froze
   | C, 15° | 0.2 rad | 0.73 % | 9 W | 0.24 % |
 
 - **So an unfiltered 10 % trip would stop builds** if the pool sloshes by 0.1 rad RMS or more: 0.6 % of the time
-  over it at 0.1 rad and 9 % at 0.2 rad, in bursts of a few milliseconds at the slosh's roughly 100 Hz
-  (*estimate*), while the mean stays far below. That is why the 10 % level is filtered; §5 runs the slosh through
+  over it at 0.1 rad and 9 % at 0.2 rad, in bursts of a few milliseconds at the slosh's 20-85 Hz
+  (*estimate*, §5), while the mean stays far below. That is why the 10 % level is filtered; §5 runs the slosh through
   the filters in time. At 15° the same slosh
   spends at most 2.2 % of the time over 10 % (0.73 % on Head C), so 15° is the quieter tilt for the trip.
 - **No measurement of a copper DED pool's slosh was found.** 0.05 rad is about ±60 µm across a 2.5 mm pool, and
@@ -552,7 +553,8 @@ on Head B, rippled pools and powder included). The tap also catches what lands o
 
 **The trip.** A comparator trips when the photodiode's reading passes a fraction k of the laser's own output-power
 signal: Raycus's analog power monitor, 0-8 V for 0-100 % ([R2](sources/laser-makers.md)). The ratio works at any
-power, so it also covers the probe and the ramp (§6).
+power, so it also covers the ramp (§6). Each level runs the power signal through the same filter as the reading
+(below).
 
 Head B, with smooth and rippled pools and powder (`out/monitor.md`):
 
@@ -576,7 +578,7 @@ Head B, with smooth and rippled pools and powder (`out/monitor.md`):
 - **Set the trip at 10 %.** The gap's geometric middle is 10.9 %, rounded down. That puts the trip 2.25× above the
   highest normal reading and 2.66× below the smallest hazard (2.55× below the bound). `out/monitor.md` tabulates
   every case at 10 %. Averaged over the frozen ripple patterns of the worst case instead (§2), normal work reads
-  54 W: the middle moves to 11.9 % and the margin above to 1.9×. Without the ripple, the pad sets the normal side
+  53 W: the middle moves to 11.9 % and the margin above to 1.9×. Without the ripple, the pad sets the normal side
   (32 W) and the middle is 9.2 %, so the choice doesn't hinge on it.
 - On Head C (the CAD child's head), the normal work reads at most 18 W (59 W with a level head), and the smallest
   hazard reads 279 W. So 10 % leaves margins of 5.7× and 2.8× (`out/monitor_headC.md`).
@@ -585,21 +587,37 @@ Head B, with smooth and rippled pools and powder (`out/monitor.md`):
   tilted, pushing.
 - **Detector-alive check:** while the laser emits, the reading must stay above 0.3 % of output, which is the ghost
   floor's 0.8 % less margin. A dead diode, a blocked port or an unplugged cable fails it.
+  It compares the unfiltered reading with the unfiltered power signal, after about 1 ms of blanking once the laser
+  comes on (*estimate*).
 
 **Two levels.** A sloshing pool sends brief bursts over both levels that carry little energy (§2), so each level has
 its own first-order filter, set from a simulated slosh (below). Both compare the same ratio and set the same latch:
 
 | Level | Filter | What it guards | Trips |
 |---|---|---|---|
-| **Fast: 50 %** of output | RC, τ 5 ms (10.7 kΩ × 0.47 µF film on the trip board) | the core. The only cases over 10 W into the core are smooth cat's eyes: 6 on Head B, the smallest reading 852 W (1.7× the level); 3 on Head C, from 756 W (1.5×) | 4.6 ms after a step to the smallest on Head B (5.6 ms on Head C), sooner for larger ones |
-| **Slow: 10 %** of output | RC, τ 500 ms (49.9 kΩ × 10 µF film; a small resistor, so the comparator's input current shifts the level little) | the fiber end, whose limit is thermal: every case over a limit, and alone for those that read under 50 % (146 on Head B, 74 on Head C) | 0.24 s after a step to the smallest hazard on Head B (0.22 s on Head C), sooner for larger ones |
+| **Fast: 50 %** of output | RC, τ 5 ms (10.7 kΩ × 0.47 µF film on the trip board), and a matched RC on the power signal | the core. The only cases over 10 W into the core are smooth cat's eyes: 6 on Head B, the smallest reading 852 W (1.7× the level); 3 on Head C, from 756 W (1.5×) | 4.6 ms after a step to the smallest on Head B (5.6 ms on Head C), sooner for larger ones |
+| **Slow: 10 %** of output | RC, τ 500 ms (49.9 kΩ × 10 µF film), and a matched RC on the power signal; both held while the laser is off and read through a buffer | the fiber end, whose limit is thermal: every case over a limit, and alone for those that read under 50 % (146 on Head B, 74 on Head C) | 0.24 s after a step to the smallest hazard on Head B (0.22 s on Head C), sooner for larger ones |
 
-- The slow level sees the mean: at most 33 W from a sloshing pool pushing at 10° on Head B, and 54 W from short
-  waves (§2), floor included. The fast level sits 9× above the highest mean reading in normal work (28× on Head C),
+- The slow level sees the mean: at most 33 W from a sloshing pool pushing at 10° on Head B (`out/ripple_frozen.json`, `tap_mean_on_map`), and
+  53 W from short waves (§2), floor included. The fast level sits 9× above the highest mean reading in normal work (28× on Head C),
   and 4.4× above the highest single short-wave pattern (114 W).
 - Before the fast level trips, a cat's eye puts about 0.5 J into the core (0.50 J on Head B, 0.52 J on Head C;
   0.02 J with no filter). Before the slow level trips, a hazard puts at most 60 J onto the fiber end and under
   0.1 J into the core. A water-cooled QBH plug is rated for 2 kW for 10 s, 20 kJ (§4).
+- **The power signal is filtered too.** Each level runs the laser's power signal through an RC matched to the
+  reading's, so both carry the same power history and their ratio stays the surface's through a ramp, the probe
+  and every laser-off. With an unfiltered power signal, the reference would fall to zero within about 0.1 ms of
+  every laser-off while the filtered reading lingered, and both levels would trip. The levels act only while the
+  laser emits ("emission present": the unfiltered power signal over 5 % of full scale), and each comparator needs
+  about 10 mV past its level (*estimate*), so neither trips near zero.
+- **The slow level holds between tracks.** An analog switch (U5) disconnects its two RCs while the laser is off,
+  and a buffer (U6) reads the held capacitors, so each track starts from the last track's filtered ratio. Without
+  the hold, the filter would average only over the time since the laser came on, for the first half second of
+  every track, and pass a slosh more easily. The simulation below runs the laser continuously, which is what the
+  hold reproduces. The fast level needs no hold: its window is a few milliseconds.
+- **The probe check.** A 20 ms probe shows the slow level only 4 % of a step (1 − e^(−20/500)), so the slow level
+  can't judge the probe. A separate comparator (U7) compares the unfiltered reading with 10 % of the unfiltered
+  power signal, enabled by the controller only during the probe, and sets the same latch (§6).
 
 **The filters, from a simulated slosh** (`run_slosh_trip.py`, [`out/slosh_trip.md`](out/slosh_trip.md)). §2's maps
 give the reading at every whole-pool tilt. Here the tilt moves in time, each axis a damped oscillator driven by
@@ -631,7 +649,7 @@ nothing trips.
   map's; interpolating cuts that to 0.32 %, as the peaks are narrower than the map's 0.05 rad spacing.
 - **Tilts past 29°.** The map stops at 0.5 rad. Counting every tilt past it as a full return, as §2 does, leaves up
   to 1,200 trips an hour on the fast level through 5 ms at 25 Hz (48 at 100 Hz), and none through 500 ms. A 29°
-  tilt across a 2.5 mm pool is a 1.4 mm rise from one side to the other, several times the pool's depth
+  tilt across a 2.5 mm pool is a 1.4 mm rise from one side to the other, 1.4-7× the pool's depth of 0.2-1 mm
   (*estimate*), so the map alone is the design case. The scope at commissioning checks it (step 5 below).
 
 **The chain** (every value an *estimate* until commissioning):
@@ -649,11 +667,14 @@ amplifier's 5 V rail.
 **Calibration at commissioning:**
 
 1. Fire the 100 W probe at a polished copper plate with the head level. The model says the tap is then 93 % of the
-   output, 93 W (floor included), so both levels trip, the fast one within 4 ms. Record the photodiode's step on
-   a scope from the board's BNC output.
+   output, 93 W (floor included), so the probe check and the fast level trip within about a millisecond of the
+   laser coming on (the fast level's two RCs start together from zero, so it sees the ratio at once). Record the
+   photodiode's step on a scope from the board's BNC output. The slow level can't see a 20 ms probe; step 3 checks
+   it.
 2. Set the gain so that this step is 1.86× the fast level and 9.3× the slow one.
 3. Check that the reading on the grit-blasted pad, pushing at 10°, is under a third of the slow level. Check the
-   filters' delays with steps from a signal generator: 3.9 ms for a step to 1.86× the fast level, and 0.24 s for a
+   filters' delays with steps from a signal generator into the reading's input, with a fixed voltage in place of
+   the laser's power signal (which also asserts emission present): 3.9 ms for a step to 1.86× the fast level, and 0.24 s for a
    step to 2.6× the slow one.
 4. Repeat step 1 with the head at 3°, 6° and 10°, and compare the readings with §11's table: the model's tilt
    dependence, checked on the real head.
@@ -667,7 +688,7 @@ amplifier's 5 V rail.
 |---|---|---|---|
 | Fast | the 5 ms filter reaching 50 % (4.4 ms after a step to the smallest cat's eye on Head B, 5.4 ms on Head C), then photodiode and amplifier (35 µs), comparator and latch (10 µs), laser off after MOD/EN go low (about 100 µs) | 4.6 ms (5.6 ms on Head C) | 4-5 J onto the fiber end, 0.5-0.7 J into the core (the largest loads of any case for that long) |
 | Slow level | the 500 ms filter reaching 10 % (0.24 s after a step to the smallest hazard on Head B, 0.22 s on Head C), then the fast path | 0.24 s | 60 J onto the fiber end, under 0.1 J into the core |
-| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level | 10 J onto the fiber end, 1.3 J into the core |
+| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level trips: 15.5 ms after a step to the smallest cat's eye on Head B (16.5 ms on Head C) | 14-15 J onto the fiber end, 1.8-2.0 J into the core |
 
 - The laser-off time is an *estimate*: Raycus modulates to 5 kHz (R2); IPG's YLR-1000-K switches in 30 µs typical
   and 50 µs max (I2). The 35 µs, 10 µs, 10 ms and 1 ms are *estimates* too (`run_monitor.py`).
@@ -717,13 +738,15 @@ The start is when the head sees bare metal: no pool yet, so the full mirror retu
     (`../../sim/meltpool/`).
 - **Ramp:**
   1. Fire a **probe at 10 % (100 W, the bottom of the Raycus's 10-100 % range, R2) for 20 ms**. It runs the
-     detector-alive check, and a surface that would trip at full power trips here first: the trip is a ratio.
+     detector-alive check, and the probe check (U7, §5) stops a surface that would trip at full power before the
+     ramp starts: the trip is a ratio.
   2. Then **ramp to full power in 50 ms**.
 
   The model ramps from zero to full power in 50 ms, without the probe, and the pool on the pad forms 13 ms in. The
   probe alone would take 0.86 s to melt the pad, so it doesn't in its 20 ms, and its 2 J leave the pad a little
   warm; with the ramp starting from the probe's 10 %, the pool forms sooner than 13 ms. If the fast path ever
-  failed, the ramp would hold the power low while the relay backup acts (11 ms in, about 30 % power).
+  failed, the ramp would keep the power low while the relay backup acts: it opens 11 ms after a level trips, about
+  16 ms after the return steps up, when a ramp that started at the same moment is at about 40 % power.
 - **No dwell.** Start the traverse with the probe, and have the controller refuse a dwell with the laser on. A pool
   parked under the beam is free to take the smooth, centered cap shapes of §2, the cat's eye; the LPBF study found its
   parked keyhole returned 150 W, and its controller now refuses slow marks. At the 3-20 mm/s that the melt-pool model
@@ -758,11 +781,11 @@ architecture.md §11's table is regenerated from it):
 | R03 | ND filter OD 2, 25 mm (Thorlabs NE20B), only if the splitter leaks more than ~1 % | $43.55 (list) | now |
 | R04 | 600-grit ground-glass diffuser, 25 mm (Thorlabs DG10-600) | $18.95 (list) | now |
 | R05 | C-mount to SM1 adapter and SM1 tube (Thorlabs SM1A9 + SM1L10) | $39.37 (list) | now |
-| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % through 5 ms, 10 % through 500 ms), latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $156.27 ($106.27 of parts from Mouser's API, $50 *estimate* for the PCB and passives) | now |
+| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % through 5 ms, 10 % through 500 ms, the signal filtered the same way), a probe check, latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $163.64 ($109.64 of parts from Mouser's API, $54 *estimate* for the PCB and passives) | now |
 | R07 | Two NC bimetal thermostats that open at 60 °C, TO-220 (Sensata 67L060), on the QBH receiver and the nozzle holder | $17.36 (Mouser's API, 2 × $8.68) | now |
 | R08 | Monitor cube, for a head without a camera port | $0 in the total ($300-800, *estimate*) | later |
 
-The subsystem comes to $538 expected, $445 low and about $2,000 high (`design/out/bom-totals.md`). The expected
+The subsystem comes to $545 expected, $445 low and about $2,000 high (`design/out/bom-totals.md`). The expected
 figure is inside the $500-1,500 that architecture.md §12 set aside; the high end, every row at its dearest, is not.
 It is CuDED-1's own BOM: FT-1's $35,000 hardware cap (the desktop LPBF, `desktop-lpbf/fast-track/budget-35k/` on
 PR 294's branch) doesn't cover it, and nothing here is added to FT-1.
@@ -770,9 +793,10 @@ PR 294's branch) doesn't cover it, and nothing here is added to FT-1.
 - Thorlabs prices were read through the lab Pi's tunnel on 2026-12-17 (the runner gets only a script stub).
 - R01 is Newark's price as listed on findchips.com (read 2026-12-17, 10:50Z); Newark had no G12180-010A in stock,
   and Mouser doesn't carry it.
-- R06 and R07 were read from Mouser's API on 2026-12-18 (01:44-01:52Z). `trip_board.csv` gives each of the trip
-  board's 18 lines: OPA2376 transimpedance amplifier, LM339 comparators (the fast and the filtered trip levels,
-  detector alive, emission present), 74HC74 latch that powers up tripped, 74HCT08 gate on MOD, AQY212EH PhotoMOS in series with EN, G6K-2F relay in
+- R06 and R07 were read from Mouser's API on 2026-12-18 (01:44-01:52Z; U5-U7 at 05:28Z). `trip_board.csv` gives
+  each of the trip board's 21 lines: OPA2376 transimpedance amplifier, LM339 comparators (the fast and the slow
+  trip levels, detector alive, emission present), a 74HC4066 that holds the slow level's RCs between tracks and a
+  second OPA2376 that buffers them, an LM393 for the probe check, 74HC74 latch that powers up tripped, 74HCT08 gate on MOD, AQY212EH PhotoMOS in series with EN, G6K-2F relay in
   safety relay 1's two channels, trimmers for the ratios, a 24-to-5 V regulator, terminals, DB25 and BNC, a 3 m RG58
   cable, a lit reset button and a Bud DMB-4772 DIN-rail box.
 - Digi-Key could not be read: on 2026-12-17 its pages showed a bot check through the tunnel and its API had used up
@@ -873,19 +897,20 @@ New for copper DED:
 From a search of papers, theses, makers' notes and patents, read on 2026-12-18; the quotes, translations and links
 are in [`sources/published-evidence.md`](sources/published-evidence.md).
 
-- **Nobody has published the power that copper sends back into the optics** in DED, cladding or deposition, and
-  none in watts or percent for welding either. So this study's numbers rest on the model alone, and §5's
+- **The search found no published measurement of the power that copper sends back into the optics** in DED,
+  cladding or deposition, and none in watts or percent for welding either. So this study's numbers rest on the model alone, and §5's
   calibration and the tilt test below are what check them.
 - **The nearest evidence is two copper-welding theses from the University of Stuttgart's IFSW**, both read in
   full:
   - [H2] tilts its 1:1, 200 mm optic **10°, with the beam pointing along the travel**, "to keep back reflections
     out of the optic", on every weld in the thesis (a 1,030 nm disk laser, fibers of 100-600 µm). That is this
     study's push at 10° (§7).
-  - [H1] tilted its optic about 12° and still had the 1 kW laser's own back-reflection sensor shut it off, "above
-    all at the start of the process", so it welded copper only up to about 900 W. That fits §2 and §6: about 10°
-    clears a flat plate and a smooth pool, but a pool that leans back by about the head's tilt undoes it (§2, long
-    waves), and the start on cold copper is the worst moment. Its optics differ (a 14 µm single-mode fiber, focused
-    on the surface), so it confirms the hazard and when it comes, not this study's watts. It gives no trip level.
+  - [H1] tilted its optic about 12°, and still a large share of the power came back, "above all at the start of the
+    process", and the 1 kW laser's own back-reflection sensor shut it off, so it welded copper only up to about
+    900 W. That is consistent with §2 and §6:
+    about 10° clears a flat plate and a smooth pool, but a pool that leans back by about the head's tilt undoes it
+    (§2, long waves), and the start on cold copper is the worst moment. Its optics differ (a 14 µm single-mode
+    fiber and a 14 µm focus), so it confirms the hazard and when it comes, not this study's watts. It gives no trip level.
 - **Copper's absorptance.** [H1] gives about 5 % at room temperature at 1 µm, stepping from about 8 % to about
   13 % across melting. This study uses 3 % polished, 5 % hot solid and 10 % liquid (§1), so it reflects more than
   that at every stage, which is conservative for the return. §6's finding that cold copper doesn't melt at 1 kW
@@ -910,8 +935,8 @@ included; from [`out/flat.json`](out/flat.json) and [`out/flat_headC.json`](out/
   neither row means the real nozzle and holder differ from both models: trace the real ones before relying on §7's
   blind-spot numbers.
 - As a share of the probe's output, the readings are 13 %, 66 % and 0.8 % on Head B, and 48 %, 0.8 % and 0.8 % on
-  Head C. So the probe trips the fast level at 6° on Head B and the slow level at 3° on both heads (Head C's 48 %
-  sits just under the fast level). Those trips are expected; one that doesn't come is the failure to look for. At
+  Head C. So the probe check (10 %, unfiltered) trips at 3° on both heads and at 6° on Head B, and the fast level trips
+  at 6° on Head B too (Head C's 48 % at 3° sits just under it). Those trips are expected; one that doesn't come is the failure to look for. At
   10° the reading should sit on the floor.
 
 ## Files

@@ -37,7 +37,7 @@ originals are quoted, with a translation.
     leaning forward so that the beam points along the travel, to keep back reflections out of the optic.) The same
     10° forward lean is on every result in the thesis ("Anstellwinkel 10° stechend"). No returned power is reported.
 
-Also seen, and not used in the README:
+Also seen; of these, only the Optomec quote is used in the README (§11):
 
 - A US patent of SPI Lasers (now TRUMPF Laser UK), US 9,233,434 B2 (priority 2010-08-16),
   <https://patents.google.com/patent/US9233434B2/en>, watches the light that comes back into the delivery fiber's
