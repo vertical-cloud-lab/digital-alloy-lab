@@ -108,7 +108,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys only |
-| `edison/` | the eight Edison Scientific literature searches behind the catalog (five topic searches, two gap checks and the allied land forces search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
+| `edison/` | the nine Edison Scientific literature searches behind the catalog (five topic searches, two gap checks, the allied land forces search and the hypersonic ground-test search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
 ## STEP and STL files
 
@@ -152,8 +152,11 @@ Most public land-defense AM parts are field and depot spares:
 - **Hypersonic ground-test hardware:** AEDC Tunnel 9's refractory petal orifice liner, Purdue's full-scale
   scramjet (drawn as an envelope only), and the fuel injector of Purdue Zucrow Laboratories' Mach 5-6 test
   combustor, printed in Hastelloy X by LPBF with Velo3D. Zucrow tested five flow-passage variants of the injector
-  in 2022. Industry ramjets and scramjets, missile engines, warheads and weapons-laboratory flight test vehicles
-  are cataloged only.
+  in 2022. The University of Virginia's strut-mounted cavity flameholder insert for its direct-connect scramjet
+  combustor was printed in Inconel 718 by LPBF on an EOS M290, with hollow cooling volumes behind 1.27 mm skins. It
+  held an ethylene flame at Mach 5 flight enthalpy for repeated cycles of up to an hour (2018). It is the field's
+  third grade B model: a 2018 dissertation dimensions its flow surface. Industry ramjets and scramjets, missile
+  engines, warheads and weapons-laboratory flight test vehicles are cataloged only.
 
 Many qualification details, part numbers and approval documents are not public. The Edison searches in `edison/`
 say so explicitly, and the catalog records what is published and labels the rest.
@@ -221,4 +224,17 @@ ElemX parts, printed aboard USS Essex, belong to the maritime field (574).
 - **A research coupon:** a DED maraging 300/316L graded armor plate, tested for depth of penetration and not tied
   to a vehicle;
 - **An aircraft part:** the UH-60's magnesium sump repaired by aluminum cold spray, outside this field.
+
+**Hypersonic ground-test leads left out.** The `edison/hypersonic-ground-test/` search (2026-12-18) covered wind
+tunnels, arc heaters, test-cell combustors and ground test articles. Beyond the University of Virginia insert, it
+found:
+- **Not yet built:** NASA Langley's GRCop-42 strut and ramp fuel injector blocks and actuated choke for the
+  modular direct-connect test articles of its High-Speed Flight Project. A 2026 paper takes them through critical
+  design review only;
+- **Outside the field:** a Pusan National University LPBF Inconel 718 nozzle, hot fired to measure emissivity. It
+  is a bipropellant thruster test, not test-facility hardware;
+- **Not confirmed:** NASA Langley's additively manufactured titanium wind-tunnel balances, with no stated
+  hypersonic use, and Texas A&M's variable Mach 5-8 nozzle, not stated to be printed.
+
+It found no printed part for any arc heater or arc jet facility.
 

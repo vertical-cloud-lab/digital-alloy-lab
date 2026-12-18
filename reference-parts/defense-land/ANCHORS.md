@@ -138,7 +138,9 @@ FT-1's own alloy and process.
   screening printable martensitic and AF-96-like compositions on small powder lots.
 - **FT-1:** prints full-size blade slices of this impeller in 316L ([print piece](usmc-m1a1-abv-air-cleaner-impeller/print/blade-slice-108x47x11.png))
   as erosion and geometry coupons.
-- **Nickel work:** fits the turbine-side repairs.
+- **Nickel work:** fits the turbine-side repairs. The field's one nickel part that FT-1 can test at full size is
+  hypersonic ground-test hardware, not powertrain: the University of Virginia's Inconel 718 scramjet flameholder
+  insert ([PRINT_FIRST](PRINT_FIRST.md) #5).
 - **The gap:** making whole rotating parts needs a larger printer and balance testing.
 
 ## 3. Depot repair powders for housings, actuators and armor: the Anniston M1 final drive saddle
