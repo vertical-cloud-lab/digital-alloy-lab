@@ -12,12 +12,12 @@
   "M6"
  ],
  "removed": {
-  "unique": 62,
+  "unique": 61,
   "pieces": 155.0,
   "pieces_with_spares": 171.0,
-  "now_usd": 1235.61,
+  "now_usd": 1234.77,
   "later_usd": 12124.43,
-  "assembly_h": 43.8,
+  "assembly_h": 43.7,
   "bom_rows": [
    "B0004",
    "B0002",
@@ -40,7 +40,6 @@
    "B0488",
    "B0497",
    "B0181",
-   "B0198",
    "B0495",
    "B0449",
    "B0451",
@@ -112,13 +111,13 @@
   "assembly_h_estimate": 134.0
  },
  "lean": {
-  "unique_parts": 384,
+  "unique_parts": 385,
   "pieces": 1788,
   "pieces_with_spares": 2065,
-  "now_hardware_usd": 32765.36,
-  "now_total_usd_estimate": 33695.75,
+  "now_hardware_usd": 32766.19,
+  "now_total_usd_estimate": 33696.6,
   "later_hardware_usd": 12821.8,
-  "assembly_h_estimate": 90.2
+  "assembly_h_estimate": 90.3
  },
  "notes": "now_total_usd_estimate takes the plan's sales tax off pro rata (estimate); shipping unchanged."
 }

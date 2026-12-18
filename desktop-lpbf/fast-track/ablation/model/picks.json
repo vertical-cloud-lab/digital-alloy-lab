@@ -244,7 +244,7 @@
    "variant": "al_standoffs",
    "stream_metric": "recoater_stage_temp_max_C[fan]",
    "metric": "recoater_stage_max_C",
-   "why": "H2 as costed: eight aluminum standoffs in place of the Macor and rope; steel standoffs give 41.6 C"
+   "why": "H2 as costed: eight aluminum standoffs in place of the Macor standoffs, the rope wiper kept; steel standoffs give 41.6 C"
   },
   {
    "ablation": "H1",

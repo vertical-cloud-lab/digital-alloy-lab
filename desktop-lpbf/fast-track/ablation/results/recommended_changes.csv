@@ -19,9 +19,8 @@ F1,MON5,B0484,Monitoring,"Thumb screw, nylon, M4 x 0.7, about 12 mm: presses the
 F1,MK-20,B0485,Monitoring,"Set screw, M6 x 1.0 x 10, 18-8 stainless, cup point: joins the post's M6 tap to MK-20a's M6 tap",1.0,0.5,0.0,0.21,reduce,"cost: half the screws, washers and nuts on low-load joints (cabinet, monitoring, safety chain, beam dump); not the frame"
 F1,MK-22,B0488,Monitoring,"Socket head screw, M4 x 0.7 x 10, 316 stainless, fully threaded: MK-22a into the standoffs",4.0,2.0,0.0,8.9,reduce,"cost: half the screws, washers and nuts on low-load joints (cabinet, monitoring, safety chain, beam dump); not the frame"
 F1,MK-21,B0497,Monitoring,"Flat washer, M3, 18-8 stainless: under the box-side lock nuts",12.0,6.0,0.0,0.35,reduce,"cost: half the screws, washers and nuts on low-load joints (cabinet, monitoring, safety chain, beam dump); not the frame"
-H2,H4,B0181,Bed and piston drive,"Machinable glass-mica ceramic (Macor) rod, 5/16 in. dia x 6 in., for the well blocks' standoffs (MK-03s, MK-24s: 12.7 lo",113.6,0.0,68.59,0.0,remove,No Macor insulation under the heated bed
-H2,H4,B0198,Bed and piston drive,"Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves",493.586,0.0,0.84,0.0,remove,No Macor insulation under the heated bed
-H2,(new),,,aluminum standoff,0,8,-12.0,0.0,add,No Macor insulation under the heated bed
+H2,H4,B0181,Bed and piston drive,"Machinable glass-mica ceramic (Macor) rod, 5/16 in. dia x 6 in., for the well blocks' standoffs (MK-03s, MK-24s: 12.7 lo",113.6,0.0,68.59,0.0,remove,No Macor thermal break under the heated bed
+H2,(new),,,aluminum standoff,0,8,-12.0,0.0,add,No Macor thermal break under the heated bed
 M3,MON5,B0440,Monitoring,"BNC male to BNC male cable, RG58C/U, 72 in. (Pomona): AE sensor to decoupler, decoupler to PicoScope, PDA36A2 to PicoSco",3.0,0.0,0.0,126.66,remove,deferred item: no supervisor decision uses acoustic emission; keep it off the later plan
 M3,MON8b,B0441,Monitoring,"L-com CA3A-90UB-1M USB 3.0 cable, straight A to up-angle B, 1 m",1.0,0.0,0.0,57.79,remove,deferred item: no supervisor decision uses acoustic emission; keep it off the later plan
 M3,MON5,B0449,Monitoring,AE 28 V decoupler (phantom power for the sensor's preamp) with its 28 V supply,1.0,0.0,0.0,75.0,remove,deferred item: no supervisor decision uses acoustic emission; keep it off the later plan

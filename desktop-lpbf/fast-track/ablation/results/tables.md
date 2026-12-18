@@ -12,7 +12,7 @@ Savings and assembly hours are estimates (cost model on `bom-full.csv` and `plan
 | G6 | Never add the recirculation loop (deferred item) | $0 | $0 | 0 | 0 | 0.0 | no modeled effect |  | not a removal: saves nothing (a rule or operating change) |
 | Gq | Purge at 10 L/min instead of 20 L/min | $0 | $0 | 0 | 0 | 0.0 | Purge, box to 100 ppm: 296 s → 465 s (≤ 900 s) | simulated | not a removal: saves nothing (a rule or operating change) |
 | H1 | No bed heater (plate at room temperature) | $1,314 | $0 | 10 | 24 | 9.5 | T3 build: 9.62 h → 16.3 h (≤ 12.0 h) | model | keep |
-| H2 | No Macor insulation under the heated bed | $57 | $0 | 1 | −8 | 0.1 | Recoater stage, max: 39.0 °C → 43.7 °C (≤ 50.0 °C) | simulated | remove |
+| H2 | No Macor thermal break under the heated bed | $57 | $0 | 0 | −8 | 0.0 | Recoater stage, max: 39.0 °C → 43.7 °C (≤ 50.0 °C) | simulated | remove |
 | H3 | Keep the chiller; never build the chilled-water loop (deferred item) | $0 | $3,472 | 33 | 46 | 10.0 | Availability: 58.6% → 58.6% (≥ 56.6%) | model | remove |
 | O1 | No cover slides | $245 | $0 | 1 | 2 | 0.8 | Power into the fiber core: 4.10 W → 4.69 W (≤ 4.10 W) | model | keep |
 | O3 | Ø50.8 mm window instead of Ø100 mm | $800 | $0 | 0 | 0 | 0.0 | Window margin, T3 cone: −4.63 mm → −44.0 mm (≥ −4.63 mm) | model | keep |
@@ -37,11 +37,11 @@ Savings and assembly hours are estimates (cost model on `bom-full.csv` and `plan
 
 | | FT-1 as drawn | Lean FT-1 | Change | Label |
 |---|---:|---:|---:|---|
-| Unique parts | 446 | 384 | −62 | count from `bom-full.csv` |
+| Unique parts | 446 | 385 | −61 | count from `bom-full.csv` |
 | Pieces | 1,943 | 1,788 | −155 | count |
 | Pieces with spares | 2,236 | 2,065 | −171 | count |
-| `now` hardware | $34,001 | $32,765 | −$1,236 | estimate (plan rows) |
-| `now` with tax and shipping | $34,951 | about $33,696 | | estimate |
+| `now` hardware | $34,001 | $32,766 | −$1,235 | estimate (plan rows) |
+| `now` with tax and shipping | $34,951 | about $33,697 | | estimate |
 | `later` hardware | $24,946 | $12,822 | −$12,124 | estimate |
 | Assembly and commissioning hours | 134 | 90 | −44 | estimate |
 

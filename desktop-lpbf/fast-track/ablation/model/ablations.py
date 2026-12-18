@@ -50,9 +50,10 @@ ab('H1', 'no_bed_heater', 'Heat', 'No bed heater (plate at room temperature)',
     'B0206': 1}, io=3, commission_h=4.0, stream='optics_melt+structure+recoat_control',
    methods='laserbeamFoam at 25 C; Eagar-Tsai window; CalculiX distortion (503); ftctl build hours; reliability',
    note='the CN708 is a safety limit for the heater: it goes only because the hazard goes')
-ab('H2', 'no_bed_insulation', 'Heat', 'No Macor insulation under the heated bed',
-   'Plain aluminum standoffs instead of the Macor standoffs and rod and the fiberglass rope.',
-   {'B0181': 1, 'B0198': 1}, add=[dict(desc='aluminum standoff', qty=8, unit_usd=1.5, phase='now', cat='standoff')],
+ab('H2', 'no_bed_insulation', 'Heat', 'No Macor thermal break under the heated bed',
+   'Plain aluminum standoffs instead of the Macor standoffs (MK-03s, MK-24s). The fiberglass rope in H4 stays: it is the '
+   'plate-edge powder wiper, not insulation.',
+   {'B0181': 1}, add=[dict(desc='aluminum standoff', qty=8, unit_usd=1.5, phase='now', cat='standoff')],
    stream='structure', methods='CalculiX thermal (ft_thermal.py)')
 ab('H3', 'never_chilled_loop', 'Heat', 'Keep the chiller; never build the chilled-water loop',
    'The L10w loop is already `later`; the TEYU chiller bought now stays.',
