@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 133 cataloged parts, each with a reconstruction (grade B 6, C 35, D 92; the aerospace catalog is 59 % grade D, this one 69 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), eleven Edison literature waves (22 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
+**Status (18 December 2026):** 133 cataloged parts, each with a reconstruction (grade B 6, C 35, D 92; the aerospace catalog is 59 % grade D, this one 69 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), twelve Edison literature waves (23 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
 <!-- status:end -->
 
 ## Layout
@@ -218,6 +218,7 @@ different ships. The close-up on the right has its own scale bar.
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
+| Ramén Valves' titanium Grade 5 ball sector control valves, made by additive manufacturing (EBM among other processes, the review says) with a four-week lead time | industrial valves sold to many industries; no vessel, installation or marine test named | Edison wave 12; [Ramén Valves](https://www.ramenvalves.com/about-us/innovation/3d-additive-manufacturing/), [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596) |
 | Phalanx CIWS spares and a shipboard fan impeller studied in Naval Postgraduate School theses (2019, 2023) | candidates for printing at sea, not printed parts | Edison wave 5 |
 | First contract for printed Level I/SUBSAFE components for USS *North Carolina* (SSN 777), and a SUBSAFE repair part made afloat for USS *Topeka* (SSN 754) | no part named | [MIB program, 2025 Year in Review](https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf) |
 | Polymer and composite parts (scupper plugs, the Indian Navy's pump impeller printed by Think3D ([3D Printing Industry](https://3dprintingindustry.com/news/indian-navy-parnters-with-think3d-to-3d-print-spare-parts-on-demand-for-vessels-170632/)), a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts, a pump rotor at SERMC, fuse box covers for USS *Lake Erie*, a Coast Guard bow thruster repair, a Wärtsilä lifting tool, a handwheel on Petrobras P-74) | not metal | the research notes in the catalog rows |
@@ -399,6 +400,21 @@ and deck gear, and fixed two mesh problems:
   query's list of cataloged parts names USS *Albany* for the cold-sprayed dive plane operating rod; the cataloged rod
   is USS *Virginia*'s (SSN 774). The L22 and 3AL.25 runs, the 1999 abstract and KIMI's profile were checked at the
   source; the 2015 and 2017 reviews and the Moog case are as the answer reports them.
+- **Edison wave 12** ([`edison/cruise-ferry-lng-icebreaker-dredger/`](edison/cruise-ferry-lng-icebreaker-dredger/answer.md),
+  retry of the fifth attempt) asked about the civil ship types the catalog barely covers: cruise ships, ferries, LNG
+  carriers and LNG-fueled ships, icebreakers and research vessels, fishing and fish-farm vessels, dredgers and inland
+  vessels, and the yards and equipment makers that build them. It found no new part. Its one result, *Epic Salina*'s
+  WAAM NAB blade (Kawasaki Heavy Industries and Pelagus 3D, 2024), is already cataloged; the answer found no class
+  society in the review it read, while the cataloged part cites an article in *To Vima* for its DNV-witnessed
+  certificate (DNV-ST-B203 AMC 2, EN 10204 3.2).
+  It lists what it searched for each type (6 cruise lines, 9 ferry operators, 6 LNG shipping and energy companies, 3
+  polar ships plus the NOAA and US Coast Guard fleets, 5 dredging companies, 9 shipyards and 7 equipment makers) and
+  found nothing installed, in service or in qualification. Its other leads are not parts on a ship:
+  Ramén Valves' titanium control valves (now under *Screened out*), Aidro's valves (the HD3-AMES valve is cataloged),
+  and two polymer items (the Green Ship of the Future pilot's printed knobs and caps, and Wärtsilä's carbon-fiber
+  cylinder-liner assembly tool). The Ramén passage was checked in the review it came from (Tang et al. 2026,
+  [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596)) and on Ramén's own page; the polymer items are as the
+  answer reports them.
 - **Web searches** (retry of the fifth attempt). Repair shops were searched by name: LaserBond, Hardchrome, Goltens,
   Damen, Wilhelmsen, KIMI, Gall & Seitz, WWG Engineering, Laser Cladding Singapore, Laser Cladding Venture, Stork and
   DCS Group. Other searches covered MarineShaft's remaining Ship Technology notes, searches in Dutch, German, Chinese
