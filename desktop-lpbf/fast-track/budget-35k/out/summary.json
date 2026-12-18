@@ -1,28 +1,28 @@
 {
   "cap": 35000.0,
-  "before_hardware_order_rows": 62054.49,
-  "before_hardware_with_dec17_reads": 62212.51,
+  "before_hardware_order_rows": 62074.49,
+  "before_hardware_with_dec17_reads": 62232.51,
   "services_order_rows": 9460.97,
-  "now_hardware": 34000.97,
+  "now_hardware": 34020.97,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7246.34,
   "now_sales_tax": 539.85,
-  "now_total": 34950.98,
-  "headroom": 49.02,
-  "now_total_if_tax_on_everything": 36944.2,
+  "now_total": 34970.98,
+  "headroom": 29.02,
+  "now_total_if_tax_on_everything": 36965.69,
   "later_hardware": 24946.23,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58947.2,
+  "full_machine_hardware": 58967.2,
   "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 12563.89,
+    "soon": 12583.89,
     "wait": 2513.32,
     "now": 15637.72
   },
   "order_now_total": 15637.72,
-  "order_soon_total": 12563.89,
+  "order_soon_total": 12583.89,
   "order_wait_total": 2513.32,
-  "order_list_total_now": 30714.93,
+  "order_list_total_now": 30734.93,
   "not_on_order_list_now": 3286.04,
   "byu_later_saves": [
     3601.0,
@@ -38,8 +38,8 @@
   ],
   "by_area": {
     "Lab safety equipment": {
-      "before": 12386.14,
-      "now": 3619.14,
+      "before": 12406.14,
+      "now": 3639.14,
       "later": 3861.0
     },
     "Monitoring": {

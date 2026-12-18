@@ -12,7 +12,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Pico Technology | 1 | $2,999 |
 | Cleatech | 1 | $2,730 |
 | eBay: OCO Industrial (El Paso TX) | 1 | $2,400 |
-| Uline | 15 | $1,994 |
+| Uline | 15 | $2,014 |
 | Digi-Key | 18 | $1,742 |
 | 80/20 Inc. | 17 | $1,596 |
 | eBay (Leander TX) | 1 | $1,286 |
@@ -249,7 +249,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | IPG YLR-400-SM-EOS (M6860) | 400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator | 1 x 1 each | $2,400 | $2,400 |  | B0073 | [link](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) |
 
-## Uline: $1,994
+## Uline: $2,014
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -257,7 +257,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | H-2509 | Wooden counter brush, 8 in., extra-fine horsehair | 2 x 1 each | $17.00 | $34.00 |  | B0530 | [link](https://www.uline.com/Product/Detail/H-2509) |
 | H-2569M | Flammable storage cabinet, countertop, manual door, 4 gal, double-wall steel, 17 x 17 x 22 in.: sealed powder storage | 1 x 1 each | $665 | $665 |  | B0501 | [link](https://www.uline.com/Product/Detail/H-2569M) |
 | H-3402 | Lockout/tagout kit, electrical: 3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts | 1 x 1 each | $215 | $215 |  | B0521 | [link](https://www.uline.com/Product/Detail/H-3402/Lockout-Tagout/Lockout-Tagout-Kit-Electrical) |
-| H-3435 | Electrical plug cover lockout, small: the laser's and the machine's 120 V plugs | 2 x 1 each | $20.00 | $40.00 |  | B0522 | [link](https://www.uline.com/Product/Detail/H-3435) |
+| H-3435 | Electrical plug cover lockout, small: the cabinet's, the stages' supply's and the chiller's 120 V plugs | 3 x 1 each | $20.00 | $60.00 |  | B0522 | [link](https://www.uline.com/Product/Detail/H-3435) |
 | H-4172 | Uline burn kit, single use | 1 x 1 each | $56.00 | $56.00 |  | B0523 | [link](https://www.uline.com/Product/Detail/H-4172) |
 | H-6470 | First aid kit, ANSI Z308.1 Class B, metal case (50 person) | 1 x 1 each | $155 | $155 |  | B0524 | [link](https://www.uline.com/Product/Detail/H-6470/First-Aid/Uline-ANSI-Approved-First-Aid-Kit-Class-B-50-person) |
 | H-9542 | Half-facepiece respirator, 3M 6502QL, medium (size at the fit test) | 2 x 1 each | $43.00 | $86.00 |  | B0512 | [link](https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium) |

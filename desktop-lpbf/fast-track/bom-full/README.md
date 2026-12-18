@@ -1,22 +1,22 @@
 # FT-1's full bill of materials, down to the screw
 
-**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, with the Ø40 and T3 beds (three sub-size E8 bars), buys about $34,500 of hardware with tax and shipping where known ($34,746). About $24,500 more waits for a later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for. BYU's own shop time stays outside the cap; bought services, such as an outside shop's EDM, count against it. Each row's `phase` column in [`bom-full.csv`](bom-full.csv) says now or later; the plan is in [`../budget-35k/README.md`](../budget-35k/README.md), and `check.py` fails if the now total passes $35,000.
+**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, with the Ø40 and T3 beds (three sub-size E8 bars), buys about $35,000 of hardware with tax and shipping where known ($34,971). About $25,000 more waits for a later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for. BYU's own shop time stays outside the cap; bought services, such as an outside shop's EDM, count against it. Each row's `phase` column in [`bom-full.csv`](bom-full.csv) says now or later; the plan is in [`../budget-35k/README.md`](../budget-35k/README.md), and `check.py` fails if the now total passes $35,000.
 
-**FT-1, with all three of its beds: 446 unique orderable parts, 1,943 pieces (2,236 with spares) and 61 parts bought by length. They cost $72,000 if the lab makes the made parts (the shop route, as parts.csv prices it), or $65,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.** PR 466's shop plan mixes the two piece by piece (25 made pieces made here, 38 bought outside): **$71,500** as [`order-rows.md`](order-rows.md) lists it, grouped by when each order goes in.
+**FT-1, with all three of its beds: 446 unique orderable parts, 1,944 pieces (2,237 with spares) and 61 parts bought by length. They cost $72,000 if the lab makes the made parts (the shop route, as parts.csv prices it), or $65,500 if they are ordered finished (the outside route). parts.csv gives $51,000-$81,000 for FT-1.** PR 466's shop plan mixes the two piece by piece (25 made pieces made here, 38 bought outside): **$71,500** as [`order-rows.md`](order-rows.md) lists it, grouped by when each order goes in.
 
 | | FT-1 | FT-0 | FT-1V |
 |---|---|---|---|
 | unique orderable parts | 446 | 384 | 436 |
-| pieces (parts sold by the piece, pair or set) | 1,943 | 1,788 | 1,930 |
-| pieces with spares | 2,236 | 2,039 | 2,219 |
+| pieces (parts sold by the piece, pair or set) | 1,944 | 1,789 | 1,931 |
+| pieces with spares | 2,237 | 2,040 | 2,220 |
 | parts bought by length (extrusion, tube, wire, stock) | 61 | 53 | 60 |
 | services and charges (shop time, outside EDM, 80/20 cuts and taps) | 7 | 5 | 5 |
-| **cost, shop route** | **$72,040** | $55,692 | $78,726 |
-| cost, outside route | $65,427 | $52,110 | $73,095 |
-| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $71,515 | | |
-| parts.csv, low-high | $48,305-$77,851 | $34,814-$57,538 | $54,630-$82,069 |
+| **cost, shop route** | **$72,060** | $55,712 | $78,746 |
+| cost, outside route | $65,447 | $52,130 | $73,115 |
+| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $71,535 | | |
+| parts.csv, low-high | $50,825-$80,871 | $37,334-$60,558 | $57,150-$85,089 |
 
-On the outside route FT-1 has 469 unique parts and 1,984 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
+On the outside route FT-1 has 469 unique parts and 1,985 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
 
 Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7786691386) and [its follow-up on PR 473](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/473), on the model as of this branch's base (`claude/desktop-lpbf-fast-track`, merged in on 2026-12-17 with PR 466's shop plan and order list and PR 477's every-step video).
 
@@ -67,7 +67,7 @@ Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-
 |---|---|---|
 | counted from the CAD entirely | 303 | $38,215 |
 | partly from the CAD (a drawn count plus undrawn extras) | 13 | $714 |
-| estimated (safety items, consumables, undrawn hardware, the cooling loop) | 130 | $19,784 |
+| estimated (safety items, consumables, undrawn hardware, the cooling loop) | 130 | $19,804 |
 | services and charges (shop time, EDM, 80/20 cuts and taps) | | $13,328 |
 
 Every estimated line says how it was counted in `count_basis`. Of the 183 empty holes the every-step video found in our made parts, the screws for 110 are counted (most from fab's hole tables, since the model doesn't draw them); the other 73 take no screw or are flagged ([`gaps.md`](gaps.md)).
@@ -146,7 +146,7 @@ Every parts.csv row with a quantity maps to the BOM lines that replace it ([`rec
 
 | | parts.csv FT-1 | BOM FT-1, shop route | BOM FT-1, outside route |
 |---|---|---|---|
-| total | $48,305-$77,851 | $72,040 | $65,427 |
+| total | $50,825-$80,871 | $72,060 | $65,447 |
 
 Largest differences against parts.csv's midpoint (FT-1, shop route):
 
@@ -175,16 +175,16 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 | section | rows | cost |
 |---|---|---|
-| A bought parts | 404 | $57,257 |
+| A bought parts | 404 | $57,277 |
 | B made pieces bought outside | 41 | $2,990 |
 | C stock for pieces made here | 30 | $1,007 |
 | D shop time and services | 2 | $10,261 |
-| **total** | **477** | **$71,515** |
+| **total** | **477** | **$71,535** |
 
 | order list group | rows | cost |
 |---|---|---|
 | now | 116 | $25,519 |
-| soon | 252 | $18,773 |
+| soon | 252 | $18,793 |
 | wait | 100 | $17,341 |
 | not on the order list | 8 | $422 |
 | shop time (not an order) | 1 | $9,461 |
@@ -198,7 +198,7 @@ Shop time follows the plan's hours (112.4 h for the pieces made here, 33.1 h of 
 ## Done
 
 - **Every instance counted from the model.** The fast-track model built in all seven states; every one of its parts is claimed by one of the 743 lines (`check.py`: 0 errors, 0 unclaimed). Where the model doesn't draw a screw, its made piece's hole table counts it.
-- **One row per unique orderable part, with its quantity:** [`bom-full.csv`](bom-full.csv), 446 for FT-1 (1,943 pieces, 2,236 with spares), with FT-0 and FT-1V as columns, the spares, packs and prices, the sub-assembly, and whether the count came from the CAD.
+- **One row per unique orderable part, with its quantity:** [`bom-full.csv`](bom-full.csv), 446 for FT-1 (1,944 pieces, 2,237 with spares), with FT-0 and FT-1V as columns, the spares, packs and prices, the sub-assembly, and whether the count came from the CAD.
 - **The cross-check against parts.csv's kits:** [`reconcile.md`](reconcile.md). Every kit row maps to the rows that replace it, with the cost difference; only H4b maps to nothing.
 - **The order rows:** [`order-rows.md`](order-rows.md), 477 rows following PR 466's shop plan and order list, checked against the order list's 100 rows.
 - **The every-step video's gaps (PR 477, chapter 3):** all 183 empty holes resolved one by one, and its 51 gaps answered ([`gaps.md`](gaps.md)). 4 screws were lengthened (MK-15c's M6 x 40) and 2 added with standoffs (MK-22a); the snug joints get a table of all 493 screws by thread size.

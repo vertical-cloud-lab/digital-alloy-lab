@@ -1,0 +1,2 @@
+build_id,date,time,event,person,second_person,where,what_seen,o2_ppm,argon_gauge,window_ring_C,notes
+(example) B0001,2026-12-17,09:00,start,(initials),"(initials, or none)",at the machine,purge started,,"(cylinder gauge, bar or psi)",,"events: start, check, handover, hold, safe stop, safe to open, end. window_ring_C stays blank until MON6's thermocouples come (later). Example row: delete when the first real row is added"

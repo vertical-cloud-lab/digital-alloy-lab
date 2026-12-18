@@ -10,8 +10,8 @@ person, or reviewed by BYU's Laser Safety Officer (LSO) or EHS.
 in an Al alloy: the smallest result that shows a working LPBF machine.
 
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1, with the Ø40 bed
-for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $34,500 of hardware with tax and
-shipping where known ($34,746, $254 under; [`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from
+for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $35,000 of hardware with tax and
+shipping where known ($34,971, $29 under; [`budget-35k/`](budget-35k/README.md) and [`t3.md`](budget-35k/t3.md)). That needs the T3 block from
 Xometry with its bore, and the Nilfisk vacuum and EHS's OK on a second cylinder to pass. About $24,500 more waits for a
 later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
 BYU's own shop time (about $9,500) is labor and sits outside the cap; bought services count. The cut plan is in
@@ -1084,6 +1084,20 @@ the supervisor doesn't read SIGN_LIT.
 
 **Ordering.** Every safety line goes on a card now, and nothing in the kit needs a requisition. The schedule allows
 2–5 working days for the safety parts (was 3–10), and no milestone moves (`out/summary.md`).
+
+### 3.7b Written procedures (issue 491, 2026-12-17: drafts for EHS and the LSO)
+
+[`procedures/`](procedures/README.md) holds the procedures the every-step video showed as missing, each marked as a
+draft for review with EHS and the laser safety officer before the first aluminum build: receiving (P-01); the
+operating SOP, the service procedure and training records (P-06a to P-06c); the powder steps from filling the hopper to
+passivating fines, the disc's fitting and reuse limit, and an attendance rule (P-07a to P-07i); the HEPA change, the
+dust hazard analysis input and the incident plan (P-08a to P-08c). The LSO's e-mail of Dec 16 asked for four things,
+and each has its own draft: alignment (P-06d), alignment training and its records (P-06c's level L and the alignment
+log), the emission light and signs (P-06e), and lockout/tagout wherever maintenance has a shock hazard (P-06f). They are
+written for the `now` machine under the $35,000 cap (glove bag, one argon cylinder, the room's Class D, the lab's
+respirators and vacuum once checked), and their tools add nothing to the `now` total
+([`procedures/tools-and-supplies.csv`](procedures/tools-and-supplies.csv)). The questions only EHS or the LSO can
+answer are in [`procedures/questions-ehs-lso.md`](procedures/questions-ehs-lso.md).
 
 ### 3.8 Parts and cost
 

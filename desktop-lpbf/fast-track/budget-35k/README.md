@@ -13,7 +13,8 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,951), with tax and shipping where known.** That leaves $49 under the cap.
+- **Now: about $35,000 of hardware ($34,971), with tax and shipping where known.** That leaves $29 under the cap
+  (the procedures' third plug lockout, issue 491, added $20 to $34,951).
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
@@ -83,18 +84,18 @@ the tables give each sum to the dollar.
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,001** | |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,074 | $9,461 |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,233 | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,021** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,246; ME Orders and POs are exempt) | $540 | |
-| **Now, total against the $35,000 cap** | **$34,951** | |
-| Headroom under the cap | $49 | |
-| Now, if tax were charged on everything | $36,944 | |
+| **Now, total against the $35,000 cap** | **$34,971** | |
+| Headroom under the cap | $29 | |
+| Now, if tax were charged on everything | $36,966 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$24,946** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,855-21,345 | |
-| **Full machine, now + later** | **$58,947** | |
+| **Full machine, now + later** | **$58,967** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -300,7 +301,7 @@ the respirators and filters ($131) and the powder cabinet ($665).
 <!-- BEGIN areas -->
 | sub-assembly | before | now | later |
 |---|---:|---:|---:|
-| Lab safety equipment | $12,386 | $3,619 | $3,861 |
+| Lab safety equipment | $12,406 | $3,639 | $3,861 |
 | Monitoring | $11,312 | $666 | $10,647 |
 | Control cabinet and wiring | $6,076 | $4,315 | $415 |
 | Laser and beam path | $5,715 | $5,715 | $0 |
@@ -317,7 +318,7 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
 | Added lines (substitutes) | $0 | $3,981 | $0 |
-| **total** | **$62,213** | **$34,001** | **$24,946** |
+| **total** | **$62,233** | **$34,021** | **$24,946** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

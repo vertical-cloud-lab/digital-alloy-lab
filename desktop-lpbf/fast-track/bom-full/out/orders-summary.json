@@ -3,7 +3,7 @@
  "by_section": {
   "A bought parts": {
    "rows": 404,
-   "usd": 57256.87
+   "usd": 57276.87
   },
   "B made pieces bought outside": {
    "rows": 41,
@@ -25,7 +25,7 @@
   },
   "soon": {
    "rows": 252,
-   "usd": 18772.67
+   "usd": 18792.67
   },
   "wait": {
    "rows": 100,
@@ -44,14 +44,14 @@
    "usd": 9460.97
   }
  },
- "total_usd": 71515.46,
+ "total_usd": 71535.46,
  "made_pieces_FT-1": 63,
  "made_here": 25,
  "bought_outside": 38,
  "hours_here": 112.4,
  "hours_bench_on_bought": 33.1,
- "bom_shop_route_usd": 72040.25,
- "bom_outside_route_usd": 65427.17,
+ "bom_shop_route_usd": 72060.25,
+ "bom_outside_route_usd": 65447.17,
  "plan_outside_pieces_usd": 2875.18,
  "bom_outside_price_same_pieces_usd": 3419.51,
  "bom_shop_time_usd": 12379.24,
@@ -861,7 +861,7 @@
    "order_list_usd": 215.0,
    "estimate": "",
    "bom_rows": 2,
-   "bom_usd": 255.0
+   "bom_usd": 275.0
   },
   {
    "id": "S5",
