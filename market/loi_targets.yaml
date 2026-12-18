@@ -1201,12 +1201,13 @@ targets:
     - https://www.wichita.edu/industry_and_defense/NIAR/Documents/JMADD_and_JMADX-SAMPE_2025_v2.pdf
     notes: >-
       HQ: Metal AM (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000
-      sq ft, two engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name for the area), so Centennial is used. Sites: Knoxville is the additive center and the
-      Cincinnati-area machine shops (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post,
-      Jul 2026); a $70M Ohio expansion was announced in Jul 2026 (3D Printing Industry). JMADD: the NIAR deck (May 2025)
-      lists Beehive as 'specimen fabrication' with 6 Beehive builds (an EOS M290). Beehive prints aluminum RL10 parts
-      with ORNL (ORNL, Apr 2025). Not found: any public Beehive fuel injector or combustor part. The 2026 Businesswire
-      releases returned 403 and were not read; the Cincinnati facts are from the Defense Post.
+      sq ft, two engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name
+      for the area), so Centennial is used. Sites: Knoxville is the additive center and the Cincinnati-area machine
+      shops (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post, Jul 2026); a $70M Ohio
+      expansion was announced in Jul 2026 (3D Printing Industry). JMADD: the NIAR deck (May 2025) lists Beehive as
+      'specimen fabrication' with 6 Beehive builds (an EOS M290). Beehive prints aluminum RL10 parts with ORNL (ORNL,
+      Apr 2025). Not found: any public Beehive fuel injector or combustor part. The 2026 Businesswire releases returned
+      403 and were not read; the Cincinnati facts are from the Defense Post.
   - part_id: P3-fuelnozzle
     target: Honeywell Aerospace
     unit_or_program: Engines and APUs, Phoenix complex; metal additive manufacturing program
@@ -2727,9 +2728,10 @@ targets:
     likelihood_reason: >-
       Changed owners in Nov 2026, and the sounder design is its customer's (licensed from MIT Lincoln Laboratory), so
       a letter goes through corporate review and may need Tomorrow.io's consent.
-    value: 4
+    value: 3
     value_reason: >-
-      Builds sounder CubeSats with 118.75 GHz channels, payload elements included, in Boulder at constellation volume.
+      Integrates sounder CubeSats with 118.75 GHz channels in Boulder at constellation volume, but whether it buys the
+      horns is not public (rubric: an integrator).
     confidence: verified
     sources:
     - https://mdaspaceusa.com/?p=3329
