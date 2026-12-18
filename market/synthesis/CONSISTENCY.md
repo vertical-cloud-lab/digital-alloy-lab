@@ -16,11 +16,16 @@ files at the commits in [`inputs/sources.json`](inputs/sources.json).*
 
 - **Thread 5 read the final files.** Its copies of thread 1's volumes and thread 3's test matrix are byte for byte the
   final ones, and it used no placeholders in the reported runs ([C3](#c3-thread-5s-market-and-test-inputs-match-the-final-files)).
-  Its own modeling choices are another matter. Where it checks properties that thread 3 does not test, or at other
-  temperatures or baselines, the twin's results would change, mostly for P6 and P5
-  ([C5](#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6)). It also makes 5 powder lots for P3
-  where thread 3 asks for 10 ([C6](#c6-the-twin-makes-5-powder-lots-for-p3-where-thread-3-asks-for-10)). The rerun
-  request is at the end.
+  Its own modeling choices are another matter. For P1, P3, P5 and P6 the twin checks properties that thread 3 does
+  not test, or at other temperatures or baselines ([C5](#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6)). For P3 it
+  also makes 5 powder lots where thread 3 asks for 10
+  ([C6](#c6-the-twin-makes-5-powder-lots-for-p3-where-thread-3-asks-for-10)). A quick local run of P6 with thread 3's
+  check ([below](#a-quick-local-check-for-p6)) shows that the results change, and not all in the expected
+  direction. Every arm reaches its coupon screen sooner. BOFN and the standard GP reach approval 69 and
+  109 days sooner at the median seed, and pKGFN's median does not move, so pKGFN's lead over the other two
+  arms on P6 disappears. The conventional lab reaches approval in 6 of 24 seeds instead of 10. So
+  the horn's gap between the vertical lab and the conventional lab holds, and widens. The rerun request is at the
+  end.
 - **Threads 1 and 2 built on thread 3's superseded draft** (PR 585). For thread 1 that moves its qualification
   columns and its value of a faster qualification ([C1](#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft)).
   For thread 2 it changes the test animations of P1, P2 and P3
@@ -181,16 +186,52 @@ it is the qualification route, and the twin already runs thread 3's rows for day
 minima can stay stand-ins where thread 3 gives no number, but they should check the same properties.
 
 **What changes downstream.**
-- **P6:** the twin's results would change. Dropping fatigue and conductivity from D2 and G3 makes both easier for
-  every arm. The conventional lab now fails the design values about twice per campaign (thread 5), so it would gain
-  most. Its print window (D1, day 658 at the median seed, against 164-204 days for the other five parts) does not
-  depend on properties, so part of its gap would remain. "P6 is where the network pays" needs the rerun to stand.
-- **P5:** checking against the aluminum part's values makes the screen easier for every arm and moves D2, G3 and G4
-  earlier. G5 still waits for the in-service evaluation.
+- **P6: the results change, and the horn's gap holds.** In the quick check below, tensile is the only check, and
+  every arm reaches its coupon screen (D2) sooner. At the median of seeds 0-11, BOFN then reaches approval (G5) on
+  day 540 instead of 609 and the standard GP on day 507 instead of 616, while pKGFN's
+  median stays where it was (day 515 against 516). The three arms now finish within about a month of
+  each other, so pKGFN's lead on P6 in thread 5's benchmark (505 days to G4 against 579-627) rests on the two checks
+  that thread 3 does not have. The conventional lab goes the other way. It
+  reaches the screen on day 620 instead of 1,073, but it reaches approval in 6 of 24 seeds
+  instead of 10. More of the candidates that pass its lighter screen fail the design values later: a median
+  of 4 failures per campaign, against 2. Its print window moves too (D1 on day 441 instead of 658), so the checks
+  reach back to D1. "P6 is where the network pays" stands, with a wider gap at approval.
+- **P5:** checking against the aluminum part's values makes the screen easier for every arm, so D2 comes sooner.
+  The P6 check shows that a lighter screen can move the later gates either way, so the effect on G3 and G4 needs the
+  rerun. G5 still waits for the in-service evaluation.
 - **P1 and P3:** smaller and of uncertain sign. IN625 is stronger at 538 C than at 650 C, so P1 gets slightly easier.
   P3 gets harder at 870 C and easier at 650 C.
 - **This synthesis:** the ranking does not use the twin's days except in one variant (`rule-time`), where the order
   holds.
+
+### A quick local check for P6
+
+This runs thread 5's engine at `4cd5c94`, unchanged, on this PR's runner, with
+[`twin_check/check.py`](twin_check/check.py) ([how](twin_check/README.md)). The one change is the horn's property
+checks: tensile only, as in thread 3's P6-M02, instead of tensile, fatigue and thermal conductivity. The horizon,
+seeds and inputs are those of thread 5's benchmark. Each cell gives the days from funding at the median seed, in
+bold, and how many seeds reached the gate within 1,826 days.
+
+<!-- BEGIN generated: twin_check -->
+| Arm | Property checks | Seeds | D1 print window | D2 coupon screen | D3 first article (FT-1) | G3 design values in hand | G4 part qualified | G5 approved for flight or service | Design values failed per campaign, median | Same days as thread 5's log |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pKGFN (vertical lab) | as reported (tensile, fatigue, conductivity) | 0-11 | **153** (12/12) | **287** (12/12) | **360** (12/12) | **404** (12/12) | **494** (12/12) | **516** (12/12) | 0 | 5 of 12 |
+| pKGFN (vertical lab) | thread 3's (tensile only) | 0-11 | **153** (12/12) | **248** (12/12) | **352** (12/12) | **406** (12/12) | **493** (12/12) | **515** (12/12) | 0 | - |
+| BOFN (vertical lab) | as reported (tensile, fatigue, conductivity) | 0-11 | **133** (12/12) | **292** (12/12) | **445** (12/12) | **502** (12/12) | **591** (12/12) | **609** (12/12) | 0 | 9 of 12 |
+| BOFN (vertical lab) | thread 3's (tensile only) | 0-11 | **138** (12/12) | **252** (12/12) | **361** (12/12) | **415** (12/12) | **516** (12/12) | **540** (12/12) | 0 | - |
+| standard GP (vertical lab) | as reported (tensile, fatigue, conductivity) | 0-11 | **167** (12/12) | **328** (12/12) | **468** (12/12) | **503** (12/12) | **592** (12/12) | **616** (12/12) | 0 | 10 of 12 |
+| standard GP (vertical lab) | thread 3's (tensile only) | 0-11 | **123** (12/12) | **223** (12/12) | **329** (12/12) | **384** (12/12) | **481** (12/12) | **507** (12/12) | 0 | - |
+| conventional lab | as reported (tensile, fatigue, conductivity) | 0-23 | **658** (23/24) | **1,073** (23/24) | **1,349** (23/24) | **not reached** (12/24) | **not reached** (11/24) | **not reached** (10/24) | 2 | 24 of 24 |
+| conventional lab | thread 3's (tensile only) | 0-23 | **441** (24/24) | **620** (21/24) | **807** (21/24) | **not reached** (7/24) | **not reached** (6/24) | **not reached** (6/24) | 4 | - |
+<!-- END generated: twin_check -->
+
+- **The conventional lab's rows with the reported checks are thread 5's own runs.** All 24 reproduce its log
+  exactly. The optimizer arms are not exact from one machine to another: their Gaussian-process fits differ in the
+  last digits, and some campaigns then take another path (the last column). So each optimizer arm's two rows were
+  both run here, on the same seeds.
+- **It is a check, not the rerun.** It changes only P6, and it runs 12 seeds for the optimizer arms where the
+  benchmark runs 24. It used 3.5 CPU-hours on this PR's runner, and nothing from it is in byu-vcl. P5, P1 and
+  P3 are not checked.
 
 ## C6. The twin makes 5 powder lots for P3, where thread 3 asks for 10
 
@@ -279,7 +320,12 @@ random numbers across arms.
 Inputs to change (twin/parts6/network.py and sources_map.py):
 1. P6-horn: needs = ("tensile",). Check yield and elongation against ASTM F3318 (thread 3's P6-M02, 12 specimens),
    with density and defects as now. Drop the fatigue (70 MPa) and thermal-conductivity (130 W/m-K) checks;
-   thread 3 tests neither for G3, and vibration is the part-level test P6-T06.
+   thread 3 tests neither for G3, and vibration is the part-level test P6-T06. A quick local run of this change
+   (DAL PR 629, market/synthesis/twin_check/, seeds 0-11 for the optimizer arms) moved every arm's coupon screen
+   earlier. It brought BOFN's and the standard GP's approval 69 and 109 days earlier and left
+   pKGFN's where it was, so pKGFN's lead on P6 disappeared. It cut the conventional lab's seeds reaching approval
+   from 10 to 6 of 24, with a median of 4 design-value failures per campaign against 2. Confirm
+   this on the full grid.
 2. P5-kickbracket: check tensile and fatigue against the aluminum part it replaces, as thread 3's P5-M02 and
    P5-M03 do (equivalence: mean and R90 life above 80% of the baseline), instead of Ti-6Al-4V's F2924 minima. If
    the original bracket's alloy is not public, use a labeled stand-in for a wrought aluminum bracket and say which.
@@ -295,8 +341,9 @@ Report:
 - the G4 and G5 benchmark tables before and after, per part and arm (median seed, 25th-75th percentile, seeds
   reaching the gate);
 - the across-arm table and the value of the speed-up;
-- what drives the conventional lab's P6 print window (D1 at day 658 at the median seed, against 164-204 days for
-  the other parts), since it does not depend on the property checks.
+- why the conventional lab's P6 campaigns take so long to find a print window (D1 at day 658 at the median seed,
+  against 164-204 days for the other parts, and day 441 with tensile only in the quick run), and why its
+  design-value failures rise when its screen checks less.
 
 Work on a new branch from claude/issue-579-20261217-2131 with a PR into it, or push to PR 580's branch if that is
 still open for this thread. Push nothing to PR 427's or PR 318's branches. End with done and not-done lists.

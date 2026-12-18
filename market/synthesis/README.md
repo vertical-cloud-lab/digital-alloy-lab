@@ -24,10 +24,11 @@ same three parts stayed on top in 35. The horn loses first place only if its own
 ($1.17M a year instead of $9.76M), or if the injector's or the bracket's market is at its high end. On thread 5's
 twin, the vertical lab with pKGFN reaches approval (G5) before the conventional lab for all six parts, at the median
 of 24 seeds. For the horn it gets there on day 527, while the conventional lab's median seed has still not arrived
-after five years; for the injector it is 677 days sooner. The cross-check found one problem that bears on the horn's
-gap. The twin checks two properties of the horn, fatigue and thermal conductivity, that thread 3's qualification
-does not test, and the conventional lab fails the horn's design-value gate about twice per campaign. A rerun with
-thread 3's checks is drafted for byu-vcl PR 580 and has not been posted. The other checks pass or have small
+after five years; for the injector it is 677 days sooner. The cross-check found that the twin checks two properties
+of the horn that thread 3's qualification does not test: fatigue and thermal conductivity. A quick local run with
+thread 3's tensile check alone keeps the horn's gap and widens it. The vertical lab's three arms reach approval
+between day 507 and day 540 at the median seed, while the conventional lab reaches it in 6
+of 24 seeds instead of 10. A full rerun is drafted for byu-vcl PR 580 and has not been posted. The other checks pass or have small
 effects. Thread 5 read the final market and test files, and all 141 volume figures in the letters match thread 1.
 Threads 1 and 2 built on thread 3's superseded draft, which moves thread 1's qualification columns and three of
 thread 2's test animations but not this ranking ([CONSISTENCY.md](CONSISTENCY.md)).
@@ -168,7 +169,9 @@ which one is right and why, and what changes downstream.
 - **Thread 5's inputs match the final files.** Its copies of thread 1's volumes and thread 3's test matrix are the
   final ones, byte for byte, and its reported runs use no placeholders.
 - **The twin's own property checks differ from thread 3's tests** for P1, P3, P5 and P6. It also makes 5 powder lots
-  for P3, where thread 3 asks for 10. The twin's results would change, most for P6 and P5.
+  for P3, where thread 3 asks for 10. A [quick local run for P6](CONSISTENCY.md#a-quick-local-check-for-p6) with
+  thread 3's check shows that the results change, but the horn's gap holds: the conventional lab reaches approval in
+  6 of 24 seeds instead of 10.
 - **Threads 1 and 2 built on thread 3's superseded draft** (PR 585). That moves thread 1's qualification columns
   (P1's value of a faster qualification by 18%) and the test order in thread 2's animations for P1, P2 and P3.
 - **The letters agree with thread 1:** 141 of 141 volume figures match. For P3 and P4, though, the top regional
@@ -210,6 +213,7 @@ clone. None of the child branches is merged into this one.
 | [`build_synthesis.py`](build_synthesis.py) | Fetches the threads' files, then builds every table, figure and generated block |
 | [`pages.py`](pages.py), [`consistency.py`](consistency.py) | The part pages and the consistency tables (the prose of both lives here) |
 | [`inputs/`](inputs/) | The extracts read by the build, and `sources.json` |
+| [`twin_check/`](twin_check/README.md) | The quick local run of thread 5's twin for P6 with thread 3's check: the driver and every campaign's result |
 
 To rebuild, run these from the repository root:
 

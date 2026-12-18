@@ -103,12 +103,15 @@ NOTES = {
                "vacuum."),
         twin=("The only part FT-1 prints in its own alloy. The twin's design-value gate (G3) also checks fatigue "
               "(70 MPa) and thermal conductivity (130 W/m-K), which thread 3's matrix does not test. The conventional "
-              "lab fails that gate about twice per campaign (thread 5's README); thread 5 does not report which "
-              "property fails."),
+              "lab fails that gate about twice per campaign (thread 5's README). In a quick local run with tensile "
+              "only (CONSISTENCY.md), every arm reaches its coupon screen sooner. The vertical lab's three arms "
+              "reach G5 between day 507 and day 540 (pKGFN unchanged, BOFN and the standard GP sooner), and "
+              "the conventional lab reaches G5 in 6 of 24 seeds instead of 10."),
         issues=[("c1", "small for P6: thread 1's value of a faster qualification moves 1%."),
                 ("c5", "the twin adds fatigue and thermal-conductivity checks that thread 3 does not test, and the "
-                       "conventional lab fails the design values about twice per campaign. Whether the conventional "
-                       "lab misses G5 needs the rerun."),
+                       "conventional lab fails the design values about twice per campaign. A quick local run with "
+                       "thread 3's check alone keeps the gap: the vertical lab's arms reach G5 as soon or sooner, and the "
+                       "conventional lab reaches it in 6 of 24 seeds instead of 10."),
                 ("c7", "thread 3's P6-M01 row cites issue 279 for the 319-type alloy, which is issue 480; Optisys is "
                        "in Salt Lake City (thread 4) or West Jordan (thread 1).")],
     ),
@@ -446,9 +449,10 @@ TAKEAWAY: dict = {
         "Its market is mid-sized, about 2,440 satellite "
         "feed horns a year worth $9.76M at printed prices (thread 1). It has the most regional letter targets, 12 of "
         "15, led by Weather Stream, Optisys and CU Boulder (thread 4). On the twin pKGFN reaches G5 on day 527, "
-        "while the conventional lab's median seed misses the five-year horizon (thread 5). Part of that gap may come "
-        "from two property checks the twin adds that thread 3's matrix does not have; see "
-        "[C5](CONSISTENCY.md#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6)."),
+        "while the conventional lab's median seed misses the five-year horizon (thread 5). The twin also checks two "
+        "properties that thread 3 does not test. A quick local run with thread 3's check alone keeps the gap: the "
+        "conventional lab reaches approval in 6 of 24 seeds instead of 10 (see "
+        "[C5](CONSISTENCY.md#a-quick-local-check-for-p6))."),
 }
 
 
