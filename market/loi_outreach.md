@@ -223,5 +223,6 @@ they did not say.
   engineering authority for a substitution, and under which bulletin? Would your office sign a Government
   Engagement Memorandum if the solicitation asks for one? Could you offer fit checks at the next depot visit?
 - **P6, feed horns and waveguides.** Which bands and horn types do you build, and what surface roughness and
-  dimensional limits matter at those bands? What do machined or electroformed horns cost you in lead time? Could
-  you offer antenna-range time or a horn design to print?
+  dimensional limits matter at those bands? What do machined or electroformed horns cost you in lead time? For a
+  constellation, how many horns does each satellite carry, and how many satellites a year? Could you offer
+  antenna-range time or a horn design to print?
