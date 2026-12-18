@@ -1,0 +1,36 @@
+part_id,row_id,gate,sequence,test
+P1-injector,P1-T03,G4,1,"CT and first article inspection of each article (passages, trapped powder, dimensions)"
+P1-injector,P1-T04,G4,6,"Pre-production article cut-up: metallography of posts, manifolds and face"
+P1-injector,P1-T05,G4,2,Proof pressure and helium leak test of each circuit
+P1-injector,P1-T06,G4,3,"Water cold-flow calibration: flow coefficient per circuit, element uniformity"
+P1-injector,P1-T07,G4,4,Hot-fire qualification campaign (starts and seconds to 2x or more the duty cycle)
+P1-injector,P1-T08,G4,5,"Post-fire CT, flow re-check and sectioning of one unit"
+P2-tank,P2-T03,G4,1,"CT, dimensions and internal volume of each tank"
+P2-tank,P2-T04,G4,2,"Proof test at 1.5x MEOP (600 psi), each tank"
+P2-tank,P2-T05,G4,3,"Helium leak test, each tank"
+P2-tank,P2-T06,G4,4,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, 70% water fill at 400 psi"
+P2-tank,P2-T07,G4,5,"Pressure cycling 40-400 psi (SDL: 1,005 cycles on SN2)"
+P2-tank,P2-T08,G4,6,"Burst: hold 2x MEOP (800 psi), then to failure (SDL: 1,875 psi, leak before burst)"
+P2-tank,P2-T09,G4,7,Post-test CT and fractography of the burst origin against the predicted fillet
+P3-fuelnozzle,P3-T03,G4,1,CT and first article inspection
+P3-fuelnozzle,P3-T04,G4,2,Proof pressure and leak test of each nozzle
+P3-fuelnozzle,P3-T05,G4,3,Flow number and spray pattern (patternation) of each nozzle
+P3-fuelnozzle,P3-T06,G4,4,Component vibration endurance on a shaker
+P3-fuelnozzle,P3-T07,G4,5,"Combustor sector rig: ignition, lean blowout, emissions, pattern factor"
+P3-fuelnozzle,P3-T08,G4,6,Fuel coking and thermal cycling durability rig
+P3-fuelnozzle,P3-T09,G4,7,"Engine tests: 150-h endurance, initial maintenance inspection test, teardown"
+P4-pylonbracket,P4-T03,G4,1,CT and first article inspection
+P4-pylonbracket,P4-T04,G4,2,"Static test: limit load (no yield) and ultimate load (1.5x limit, no failure)"
+P4-pylonbracket,P4-T05,G4,3,Part fatigue test to 2-3 design lives
+P4-pylonbracket,P4-T06,G4,4,Installation and fit check on the pylon
+P5-kickbracket,P5-T01,G4,1,"First article inspection, CT and fit check against the kick panel"
+P5-kickbracket,P5-T02,G4,2,"Static (""stress"") test of the bracket to limit and ultimate load"
+P5-kickbracket,P5-T03,G4,3,Durability test of the bracket (only if the part category calls for it)
+P5-kickbracket,P5-T05,G5,4,Trial installation on one aircraft and in-service monitoring until it returns to depot
+P6-horn,P6-T02,G4,1,CT and dimensional check of corrugations and aperture
+P6-horn,P6-T03,G4,2,Surface roughness of the bore and corrugations
+P6-horn,P6-T04,G4,3,"Return loss (S11), WR-08 band"
+P6-horn,P6-T05,G4,4,Gain and far-field patterns at 118.75 GHz
+P6-horn,P6-T06,G4,5,Random vibration at protoflight level (component or CubeSat level)
+P6-horn,P6-T07,G4,6,Thermal vacuum cycling
+P6-horn,P6-T08,G4,7,Post-environment RF re-check (S11 and pattern cut)

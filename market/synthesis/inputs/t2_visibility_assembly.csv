@@ -1,0 +1,7 @@
+part_id,shot,station,frames,min_visible,at_frame,mean_visible,frames_below_0p5,last_frame_visible,min_in_frame,min_screen_fraction
+P1-injector,assembly,,120,0.763,24,0.954,0,1.0,1.0,0.0067
+P2-tank,assembly,,120,0.418,62,0.991,1,1.0,1.0,0.0123
+P3-fuelnozzle,assembly,,120,0.368,53,0.895,21,1.0,1.0,0.0007
+P4-pylonbracket,assembly,,120,0.35,61,0.955,1,0.958,1.0,0.0
+P5-kickbracket,assembly,,120,0.889,99,0.982,0,0.903,1.0,0.0
+P6-horn,assembly,,120,0.857,46,0.998,0,1.0,1.0,0.0018

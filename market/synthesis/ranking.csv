@@ -1,0 +1,7 @@
+rank,part_id,score,annual_value_usd_mid,qual_cost_usd_mid,value_per_qual_dollar,loi_targets_intermountain_west
+1,P6-horn,977.8,9760000,119780,81.48,12
+2,P1-injector,257.5,47250000,1100800,42.92,6
+3,P5-kickbracket,180.9,7500000,290180,25.85,7
+4,P2-tank,42.2,3400000,725330,4.69,9
+5,P3-fuelnozzle,30.9,84000000,13579580,6.19,5
+6,P4-pylonbracket,13.6,1314400,481760,2.73,5

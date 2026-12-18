@@ -1,0 +1,598 @@
+"""Synthesis of DAL issue 568's five threads: one picture per anchor part.
+
+Two steps:
+
+    python market/synthesis/build_synthesis.py fetch   # re-read the five threads' files at the pinned commits
+    python market/synthesis/build_synthesis.py         # build everything in market/synthesis/ from inputs/
+
+``fetch`` reads each thread's files from GitHub at the commit pinned in ``PINS`` (both repositories are public), records
+each file's sha256 in ``inputs/sources.json`` and writes small extracts to ``inputs/``. Nothing from the child branches
+is merged here; the extracts keep only the columns this synthesis uses, so every number on the pages can be traced to
+a thread file and a commit. The build step reads only ``inputs/`` and writes:
+
+- ``summary.csv`` and ``summary.png``: one row per part;
+- ``ranking.csv``, ``sensitivity.csv`` and ``sensitivity.png``: the ranking rule and how it holds up;
+- ``P1-injector.md`` ... ``P6-horn.md``: one page per part, same layout;
+- the generated blocks in ``README.md`` and ``CONSISTENCY.md`` (between ``<!-- BEGIN generated: x -->`` markers).
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import statistics
+import sys
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+INP = HERE / "inputs"
+
+DAL = "vertical-cloud-lab/digital-alloy-lab"
+BYU = "vertical-cloud-lab/byu-vcl"
+
+# The final PR of each thread and the commit read (issue 568's synthesis comment names the PRs).
+PINS = {
+    "t1": dict(repo=DAL, pr=591, issue=570, branch="claude/issue-570-20261217-2131",
+               commit="8d8776629c996e4cd09d6052139b1fd93646607f", title="Thread 1: customers and market volumes"),
+    "t2": dict(repo=DAL, pr=598, issue=571, branch="claude/issue-571-20261217-2131",
+               commit="356a47e207f240fe9fe938a4171881def130000a", title="Thread 2: assemblies and test renders"),
+    "t3": dict(repo=DAL, pr=590, issue=572, branch="claude/retry-issue-572-20261217-2207",
+               commit="a92010e16296af06452385784465d8bce1ec8ca3", title="Thread 3: qualification"),
+    "t4": dict(repo=DAL, pr=626, issue=573, branch="claude/retry-issue-573-20261218-1534",
+               commit="465716691d3c7fe0cf6e3973bb0cb98e2ec57d38", title="Thread 4: letters of intent"),
+    "t5": dict(repo=BYU, pr=580, issue=579, branch="claude/issue-579-20261217-2131",
+               commit="4cd5c94de294a4aee0a33070e93f898ed97f9fda", title="Thread 5: twin campaigns"),
+    # thread 3's superseded drafts (PR 585), which threads 1 and 2 read; used only by CONSISTENCY.md
+    "t3_draft_t2": dict(repo=DAL, pr=585, issue=572, branch="claude/issue-572-20261217-2132",
+                        commit="0799ca6ee1e3bb89a875200dcd493e978cae2cb5", title="Thread 3 draft read by thread 2"),
+    "t3_draft_t1": dict(repo=DAL, pr=585, issue=572, branch="claude/issue-572-20261217-2132",
+                        commit="32523ee832f99345ec76e4968584c8ab4a9e1d68", title="Thread 3 draft read by thread 1"),
+}
+
+PARTS = ["P1-injector", "P2-tank", "P3-fuelnozzle", "P4-pylonbracket", "P5-kickbracket", "P6-horn"]
+NAMES = {
+    "P1-injector": "NASA 1.2K LOX/GH2 shear-coax injector PC020",
+    "P2-tank": "SDL / Velo3D half-ESPA propellant tank",
+    "P3-fuelnozzle": "GE LEAP fuel nozzle tip",
+    "P4-pylonbracket": "Arconic A350 XWB pylon bracket",
+    "P5-kickbracket": "F-22 cockpit kick-panel bracket",
+    "P6-horn": "PolarCube 118.75 GHz corrugated feed horn",
+}
+SHORT = {"P1-injector": "LOX/H2 main injector", "P2-tank": "Ti propellant tank", "P3-fuelnozzle": "LEAP fuel nozzle tip",
+         "P4-pylonbracket": "A350 pylon bracket", "P5-kickbracket": "F-22 kick-panel bracket",
+         "P6-horn": "mm-wave feed horn (Al)"}
+MATERIAL = {"P1-injector": "Inconel 625", "P2-tank": "Ti-6Al-4V", "P3-fuelnozzle": "CoCr (Co-28Cr-6Mo)",
+            "P4-pylonbracket": "Ti-6Al-4V", "P5-kickbracket": "titanium (Ti-6Al-4V assumed), replacing aluminum",
+            "P6-horn": "AlSi10Mg"}
+ARMS = ["pkgfn", "bofn", "gp", "conventional"]
+ARM_LABEL = {"pkgfn": "pKGFN (vertical lab)", "bofn": "BOFN (vertical lab)", "gp": "standard GP (vertical lab)",
+             "conventional": "conventional lab"}
+GATES = ["D1", "D2", "D3", "G1", "G2", "G3", "G4", "G5"]
+DAYS_PER_MONTH = 30.44          # thread 1's conversion
+HORIZON = 1826                  # thread 5's five-year horizon, days
+REGIONAL = ("utah", "intermountain-west")
+STRONG = 12                     # thread 4's likelihood x value; 12 and up is its upper tier
+
+# Thread 2's media. The per-part cuts are assets of a draft release (visible to repository members only); the full
+# cut is on YouTube, unlisted, with these chapter times (six-parts-full-cut.chapters.txt on that draft release).
+YOUTUBE = "https://www.youtube.com/watch?v=pXD0CqHUCnk"
+T2_MEDIA = {
+    "P1-injector": (27, "0:27", "the injector at the head of the chamber"),
+    "P2-tank": (120, "2:00", "the tank on the propulsion deck"),
+    "P3-fuelnozzle": (225, "3:45", "the tip in its swirler cup"),
+    "P4-pylonbracket": (293, "4:53", "the bracket on a pylon rib, holding a harness clamp"),
+    "P5-kickbracket": (364, "6:04", "the bracket on the floor against the left kick panel"),
+    "P6-horn": (432, "7:12", "the horn on the receiver, facing the reflector"),
+}
+T2_RELEASE = f"https://github.com/{DAL}/releases"
+
+
+# ------------------------------------------------------------------------------------------------- helpers
+def url_blob(key: str, path: str) -> str:
+    p = PINS[key]
+    return f"https://github.com/{p['repo']}/blob/{p['commit']}/{path}"
+
+
+def url_raw(key: str, path: str) -> str:
+    p = PINS[key]
+    return f"https://raw.githubusercontent.com/{p['repo']}/{p['commit']}/{path}"
+
+
+def url_pr(key: str) -> str:
+    p = PINS[key]
+    return f"https://github.com/{p['repo']}/pull/{p['pr']}"
+
+
+def read_csv(path: Path) -> list[dict]:
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path: Path, rows: list[dict], cols: list[str] | None = None) -> None:
+    cols = cols or list(rows[0].keys())
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+
+
+def num(x, default=None):
+    try:
+        if x is None or str(x).strip() == "":
+            return default
+        return float(str(x).replace(",", ""))
+    except ValueError:
+        return default
+
+
+def money(x, digits=3) -> str:
+    """$47.2M, $725K, $9,500. Three significant figures by default."""
+    if x is None:
+        return "n/a"
+    x = float(x)
+    sign = "-" if x < 0 else ""
+    x = abs(x)
+    if x >= 1e9:
+        return f"{sign}${x / 1e9:.{max(0, digits - 1 - int(math.log10(x / 1e9)))}f}B"
+    if x >= 1e6:
+        v = x / 1e6
+        return f"{sign}${v:.{max(0, digits - 1 - int(math.log10(v)))}f}M"
+    if x >= 1e4:
+        v = x / 1e3
+        return f"{sign}${v:.{max(0, digits - 1 - int(math.log10(v)))}f}K"
+    return f"{sign}${x:,.0f}"
+
+
+def n0(x) -> str:
+    return "n/a" if x is None else f"{float(x):,.0f}"
+
+
+def months(days) -> float:
+    return days / DAYS_PER_MONTH
+
+
+def replace_block(text: str, name: str, body: str) -> str:
+    """Replace the text between <!-- BEGIN generated: name --> and <!-- END generated: name -->."""
+    pat = re.compile(rf"(<!-- BEGIN generated: {re.escape(name)} -->\n).*?(<!-- END generated: {re.escape(name)} -->)",
+                     re.S)
+    if not pat.search(text):
+        raise KeyError(f"no generated block '{name}'")
+    return pat.sub(lambda m: m.group(1) + body.rstrip("\n") + "\n" + m.group(2), text)
+
+
+# ------------------------------------------------------------------------------------------------- fetch
+def _get(key: str, path: str) -> bytes:
+    req = urllib.request.Request(url_raw(key, path), headers={"User-Agent": "dal-synthesis"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def fetch() -> None:
+    INP.mkdir(exist_ok=True)
+    srcs: dict = {}
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+    def take(key, path):
+        data = _get(key, path)
+        srcs.setdefault(key, dict(PINS[key], files={}))["files"][path] = dict(
+            sha256=hashlib.sha256(data).hexdigest(), bytes=len(data), read_utc=now, url=url_blob(key, path))
+        return data
+
+    def rows_of(data: bytes) -> list[dict]:
+        return list(csv.DictReader(io.StringIO(data.decode("utf-8"))))
+
+    # thread 1: market/part_volumes.csv (every row, the columns used here)
+    t1 = rows_of(take("t1", "market/part_volumes.csv"))
+    t1_cols = ["part_id", "part_short", "counted_short", "part", "market_family", "scope", "customer_type", "role",
+               "counts_in_total", "example_buyers", "material", "incumbent_supplier_process", "unit_counted",
+               "units_low", "units_mid", "units_high", "price_am_usd_low", "price_am_usd_mid", "price_am_usd_high",
+               "price_conv_usd_low", "price_conv_usd_mid", "price_conv_usd_high", "lead_am_weeks_low",
+               "lead_am_weeks_high", "lead_conv_weeks_low", "lead_conv_weeks_high", "annual_spend_usd_low",
+               "annual_spend_usd_mid", "annual_spend_usd_high", "am_savings_vs_conv_usd_per_yr_mid",
+               "qual_difficulty_1to5", "qual_cost_usd_low", "qual_cost_usd_high", "qual_time_months_low",
+               "qual_time_months_high", "benefit_usd_per_yr_mid", "value_per_month_earlier_usd_mid",
+               "faster_qual_value_usd_mid", "status"]
+    write_csv(INP / "t1_part_volumes.csv", t1, t1_cols)
+    take("t1", "market/README.md")
+    take("t1", "market/build_part_volumes.py")
+
+    # thread 2: test order and visibility; the stills are linked, not copied
+    write_csv(INP / "t2_test_order.csv", rows_of(take("t2", "assemblies/test_order.csv")))
+    vis = [r for r in rows_of(take("t2", "assemblies/visibility_summary.csv")) if r["shot"] == "assembly"]
+    write_csv(INP / "t2_visibility_assembly.csv", vis)
+    take("t2", "assemblies/README.md")
+    take("t2", "assemblies/scripts/narration.py")
+
+    # thread 3: summary, gates and the test matrix (the columns used here)
+    s3 = rows_of(take("t3", "qualification/summary.csv"))
+    write_csv(INP / "t3_summary.csv", s3, [c for c in s3[0] if not c.startswith("critical_path_")] + ["critical_path_mid"])
+    write_csv(INP / "t3_gates.csv", rows_of(take("t3", "qualification/gates.csv")))
+    tm_cols = ["part_id", "row_id", "level", "kind", "gate", "sequence", "test", "standard", "specimens",
+               "specimens_unit", "route", "cost_low_usd", "cost_high_usd", "days_low", "days_high", "byu_or_outside",
+               "lab", "depends_on"]
+    write_csv(INP / "t3_tests.csv", rows_of(take("t3", "qualification/test_matrix.csv")), tm_cols)
+    take("t3", "qualification/README.md")
+    # the drafts threads 1 and 2 read
+    d2 = rows_of(take("t3_draft_t2", "qualification/test_matrix.csv"))
+    write_csv(INP / "t3_draft_sequence.csv", [r for r in d2 if r["sequence"]],
+              ["part_id", "row_id", "gate", "sequence", "test"])
+    d1 = rows_of(take("t3_draft_t1", "qualification/summary.csv"))
+    write_csv(INP / "t3_draft_summary.csv", d1, ["part_id", "rows", "cost_low", "cost_high", "days_low", "days_high"])
+
+    # thread 4: the ranked targets, without named people or e-mail drafts
+    t4 = rows_of(take("t4", "market/loi_targets.csv"))
+    write_csv(INP / "t4_targets.csv", t4,
+              ["rank", "score", "part_id", "part_rank", "target", "unit_or_program", "location", "region",
+               "target_type", "sector", "relation_to_part", "role_to_approach", "gain", "letter_qualification_route",
+               "letter_they_provide", "likelihood", "value", "confidence"])
+    take("t4", "market/LOI_README.md")
+    take("t4", "market/loi_letters.md")
+
+    # thread 5: summary.json flattened, the inputs it copied, its network definitions
+    s5 = json.loads(take("t5", "vertical-lab/out/parts6/summary.json"))
+    gates, parts = [], []
+    for pid, arms in s5["parts"].items():
+        for arm, a in arms.items():
+            for g, d in a["gates"].items():
+                gates.append(dict(part_id=pid, arm=arm, gate=g, n=d["n"], reached=d["reached"], median=d["median"],
+                                  p25=d["p25"], p75=d["p75"], min=d["min"], max=d["max"], usd_median=d["usd_median"]))
+            parts.append(dict(part_id=pid, arm=arm, **{k: v for k, v in a.items() if k not in ("gates", "value_source")}))
+    write_csv(INP / "t5_gates.csv", gates)
+    write_csv(INP / "t5_arms.csv", parts)
+    for p in ("vertical-lab/out/parts6/sources/sources.json", "vertical-lab/out/parts6/sources/part_volumes.csv",
+              "vertical-lab/out/parts6/sources/test_matrix.csv", "vertical-lab/out/parts6/tables.md",
+              "vertical-lab/out/parts6/README.md", "vertical-lab/twin/parts6/network.py",
+              "vertical-lab/twin/parts6/sources_map.py"):
+        take("t5", p)
+    (INP / "sources.json").write_text(json.dumps(srcs, indent=1) + "\n")
+    print("fetched", sum(len(v["files"]) for v in srcs.values()), "files")
+
+
+# ------------------------------------------------------------------------------------------------- load
+def load() -> dict:
+    t1 = read_csv(INP / "t1_part_volumes.csv")
+    D = dict(
+        t1=t1,
+        t1_total={r["part_id"]: r for r in t1 if r["customer_type"] == "all (total)"},
+        t2_order=read_csv(INP / "t2_test_order.csv"),
+        t2_vis={r["part_id"]: r for r in read_csv(INP / "t2_visibility_assembly.csv")},
+        t3_sum={r["part_id"]: r for r in read_csv(INP / "t3_summary.csv")},
+        t3_gates=read_csv(INP / "t3_gates.csv"),
+        t3_tests=read_csv(INP / "t3_tests.csv"),
+        t3_draft_seq=read_csv(INP / "t3_draft_sequence.csv"),
+        t3_draft_sum={r["part_id"]: r for r in read_csv(INP / "t3_draft_summary.csv")},
+        t4=read_csv(INP / "t4_targets.csv"),
+        t5_gates=read_csv(INP / "t5_gates.csv"),
+        t5_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_arms.csv")},
+        sources=json.loads((INP / "sources.json").read_text()),
+    )
+    D["t5"] = {(r["part_id"], r["arm"], r["gate"]): r for r in D["t5_gates"]}
+    return D
+
+
+def t5_cell(D, pid, arm, gate) -> dict:
+    r = D["t5"][(pid, arm, gate)]
+    n, reached = int(r["n"]), int(r["reached"])
+    med = num(r["median"])
+    return dict(n=n, reached=reached, median=med, p25=num(r["p25"]), p75=num(r["p75"]),
+                usd=num(r["usd_median"]), hit=med is not None and med <= HORIZON)
+
+
+def fmt_cell(c: dict) -> str:
+    def d(x):
+        return "not reached" if x is None or x > HORIZON else f"{x:,.0f}"
+    head = f"**{d(c['median'])}**"
+    return f"{head} ({d(c['p25'])}-{d(c['p75'])}; {c['reached']}/{c['n']})"
+
+
+def targets_of(D, pid) -> list[dict]:
+    return sorted([r for r in D["t4"] if r["part_id"] == pid], key=lambda r: int(r["part_rank"]))
+
+
+# ------------------------------------------------------------------------------------------------- summary
+def summary_rows(D) -> list[dict]:
+    out = []
+    for pid in PARTS:
+        t1 = D["t1_total"][pid]
+        s3 = D["t3_sum"][pid]
+        tg = targets_of(D, pid)
+        reg = [r for r in tg if r["region"] in REGIONAL]
+        vert = {a: t5_cell(D, pid, a, "G5") for a in ("pkgfn", "bofn", "gp")}
+        conv = t5_cell(D, pid, "conventional", "G5")
+        g4p, g4c = t5_cell(D, pid, "pkgfn", "G4"), t5_cell(D, pid, "conventional", "G4")
+        vmeds = [c["median"] for c in vert.values() if c["hit"]]
+        out.append(dict(
+            part_id=pid, part=NAMES[pid], material=MATERIAL[pid],
+            units_counted=t1["counted_short"],
+            units_low=n0(num(t1["units_low"])).replace(",", ""), units_mid=n0(num(t1["units_mid"])).replace(",", ""),
+            units_high=n0(num(t1["units_high"])).replace(",", ""),
+            price_am_usd_mid=n0(num(t1["price_am_usd_mid"])).replace(",", ""),
+            annual_value_usd_low=t1["annual_spend_usd_low"], annual_value_usd_mid=t1["annual_spend_usd_mid"],
+            annual_value_usd_high=t1["annual_spend_usd_high"],
+            benefit_new_alloy_usd_per_yr_mid=t1["benefit_usd_per_yr_mid"],
+            qual_cost_usd_low=s3["cost_low"], qual_cost_usd_mid=s3["cost_mid"], qual_cost_usd_high=s3["cost_high"],
+            qual_months_low=f"{months(num(s3['days_low'])):.1f}", qual_months_mid=f"{months(num(s3['days_mid'])):.1f}",
+            qual_months_high=f"{months(num(s3['days_high'])):.1f}",
+            qual_rows=s3["rows"], qual_rows_byu=s3["rows_byu"], qual_rows_byu_outside=s3["rows_byu_outside"],
+            qual_cost_share_byu_mid=f"{(num(s3['cost_mid_byu']) + num(s3['cost_mid_byu_outside'])) / num(s3['cost_mid']):.2f}",
+            twin_g5_days_vertical_pkgfn=f"{vert['pkgfn']['median']:.0f}" if vert["pkgfn"]["hit"] else "",
+            twin_g5_days_vertical_pkgfn_p25=f"{vert['pkgfn']['p25']:.0f}" if vert["pkgfn"]["p25"] else "",
+            twin_g5_days_vertical_pkgfn_p75=(f"{vert['pkgfn']['p75']:.0f}" if vert["pkgfn"]["p75"] and
+                                             vert["pkgfn"]["p75"] <= HORIZON else ""),
+            twin_g5_seeds_vertical_pkgfn=f"{vert['pkgfn']['reached']}/{vert['pkgfn']['n']}",
+            twin_g5_days_vertical_fastest_arm=f"{min(vmeds):.0f}" if vmeds else "",
+            twin_g5_vertical_fastest_arm=min(vert, key=lambda a: vert[a]["median"] if vert[a]["hit"] else 1e9),
+            twin_g5_days_vertical_slowest_arm=f"{max(vmeds):.0f}" if vmeds else "",
+            twin_g5_days_conventional=f"{conv['median']:.0f}" if conv["hit"] else "",
+            twin_g5_seeds_conventional=f"{conv['reached']}/{conv['n']}",
+            twin_g4_days_vertical_pkgfn=f"{g4p['median']:.0f}" if g4p["hit"] else "",
+            twin_g4_days_conventional=f"{g4c['median']:.0f}" if g4c["hit"] else "",
+            loi_targets_ranked=len(tg), loi_targets_utah=sum(r["region"] == "utah" for r in tg),
+            loi_targets_intermountain_west=len(reg),
+            loi_targets_regional_score12=sum(int(r["score"]) >= STRONG for r in reg),
+            loi_top_target=tg[0]["target"], loi_top_score=tg[0]["score"],
+        ))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------- ranking
+RULE = ("Score = annual value (units x printed price, mid) / qualification cost (mid) x letter-of-intent targets in "
+        "Utah and the rest of the Intermountain West; pursue the highest score first.")
+
+
+def rank_order(scores: dict) -> list[str]:
+    return sorted(scores, key=lambda p: -scores[p])
+
+
+def score_parts(inp: dict) -> dict:
+    return {p: inp[p]["value"] / inp[p]["cost"] * inp[p]["targets"] for p in inp}
+
+
+def base_inputs(D) -> dict:
+    out = {}
+    for p in PARTS:
+        t1, s3 = D["t1_total"][p], D["t3_sum"][p]
+        tg = targets_of(D, p)
+        reg = [r for r in tg if r["region"] in REGIONAL]
+        out[p] = dict(
+            value=num(t1["annual_spend_usd_mid"]), value_low=num(t1["annual_spend_usd_low"]),
+            value_high=num(t1["annual_spend_usd_high"]),
+            cost=num(s3["cost_mid"]), cost_low=num(s3["cost_low"]), cost_high=num(s3["cost_high"]),
+            targets=len(reg), targets_low=sum(int(r["score"]) >= STRONG for r in reg), targets_high=len(tg),
+            benefit=num(t1["benefit_usd_per_yr_mid"]), share=len(reg) / len(tg),
+            g5_years=t5_cell(D, p, "pkgfn", "G5")["median"] / 365.25,
+            units=num(t1["units_mid"]), price=num(t1["price_am_usd_mid"]),
+        )
+    return out
+
+
+def ranking(D) -> tuple[list[dict], list[dict]]:
+    base = base_inputs(D)
+    s0 = score_parts(base)
+    order0 = rank_order(s0)
+    rows = []
+    for i, p in enumerate(order0, 1):
+        b = base[p]
+        rows.append(dict(rank=i, part_id=p, score=f"{s0[p]:.1f}", annual_value_usd_mid=f"{b['value']:.0f}",
+                         qual_cost_usd_mid=f"{b['cost']:.0f}", value_per_qual_dollar=f"{b['value'] / b['cost']:.2f}",
+                         loi_targets_intermountain_west=b["targets"]))
+
+    scen = []
+
+    def add(sid, group, what, inp, part="", inp_name="", level=""):
+        sc = score_parts(inp)
+        order = rank_order(sc)
+        scen.append(dict(scenario=sid, group=group, description=what, part_moved=part, input=inp_name, level=level,
+                         order=" > ".join(o.split("-")[0] for o in order),
+                         top1_holds=order[0] == order0[0], top3_holds=set(order[:3]) == set(order0[:3]),
+                         order_holds=order == order0,
+                         **{f"rank_{p.split('-')[0]}": order.index(p) + 1 for p in PARTS},
+                         **{f"score_{p.split('-')[0]}": f"{sc[p]:.1f}" for p in PARTS}))
+
+    add("base", "base", "every input at its mid estimate", base)
+    labels = dict(value="annual value (thread 1 low or high)", cost="qualification cost (thread 3 low or high)",
+                  targets="regional targets (low: only those scoring 12 or more; high: every target, any region)")
+    for p in PARTS:
+        for key in ("value", "cost", "targets"):
+            for lev in ("low", "high"):
+                inp = {q: dict(base[q]) for q in PARTS}
+                inp[p][key] = base[p][f"{key}_{lev}"]
+                add(f"oat-{p.split('-')[0]}-{key}-{lev}", "one at a time",
+                    f"{p} {labels[key].split(' (')[0]} at its {lev} estimate", inp, p, key, lev)
+    # every input of one part at its end least favorable to that part, then most favorable
+    for p in PARTS:
+        for lev, (v, c, t) in (("worst", ("value_low", "cost_high", "targets_low")),
+                               ("best", ("value_high", "cost_low", "targets_high"))):
+            inp = {q: dict(base[q]) for q in PARTS}
+            inp[p].update(value=base[p][v], cost=base[p][c], targets=base[p][t])
+            add(f"joint-{p.split('-')[0]}-{lev}", "all three inputs of one part",
+                f"{p}: annual value, qualification cost and regional targets all at the end {lev} for it", inp, p,
+                "all", lev)
+    # variants of the rule
+    inp = {q: dict(base[q], value=base[q]["benefit"]) for q in PARTS}
+    add("rule-benefit", "rule variant", "value = thread 1's yearly benefit of a qualified new alloy or process, "
+        "instead of the annual value", inp)
+    inp = {q: dict(base[q], targets=base[q]["share"]) for q in PARTS}
+    add("rule-share", "rule variant", "weight = share of the part's targets that are regional, instead of their "
+        "count", inp)
+    inp = {q: dict(base[q], targets=base[q]["targets_low"]) for q in PARTS}
+    add("rule-strong", "rule variant", "weight = regional targets scoring 12 or more only (every part at once)", inp)
+    inp = {q: dict(base[q], cost=base[q]["cost"] * base[q]["g5_years"]) for q in PARTS}
+    add("rule-time", "rule variant", "also divide by the twin's years to G5 (pKGFN median seed)", inp)
+    # the consistency fixes (CONSISTENCY.md), each on its own
+    inp = {q: dict(base[q]) for q in PARTS}
+    inp["P2-tank"]["value"] = base["P2-tank"]["units"] * 60000.0
+    add("fix-P2-price", "consistency fix", "P2 at SDL's 2025 price of under $60,000 a tank (thread 3's source) "
+        "instead of $40,000", inp, "P2-tank", "value", "fix")
+    eng = [r for r in D["t3_tests"] if r["part_id"] == "P3-fuelnozzle" and r["row_id"] == "P3-T09"][0]
+    eng_mid = (num(eng["cost_low_usd"]) + num(eng["cost_high_usd"])) / 2
+    inp = {q: dict(base[q]) for q in PARTS}
+    inp["P3-fuelnozzle"]["cost"] = base["P3-fuelnozzle"]["cost"] - eng_mid
+    add("fix-P3-engine", "consistency fix", f"P3 without the engine tests (P3-T09, {money(eng_mid)} mid), which "
+        "P1's matrix leaves to the engine program", inp, "P3-fuelnozzle", "cost", "fix")
+    return rows, scen
+
+
+# ------------------------------------------------------------------------------------------------- figures
+def fig_summary(rows: list[dict], rank: list[dict], path: Path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    matplotlib.rcParams["text.parse_math"] = False      # dollar signs are text, not math
+    TXT, TXT2, RULE_C, ZEBRA, ACC = "#191919", "#666666", "#d9d9d9", "#f5f5f5", "#257de0"
+    rk = {r["part_id"]: r["rank"] for r in rank}
+    cols = [("Part", 0.0, "left"), ("Annual value\nunits \u00d7 price, mid", 0.315, "right"),
+            ("Qualification cost\nmid (range)", 0.43, "right"), ("Months to qualify\nmid (range)", 0.555, "right"),
+            ("Twin: days to G5\nvertical lab (pKGFN)", 0.68, "right"), ("Twin: days to G5\nconventional lab", 0.795, "right"),
+            ("Letter targets\nranked / regional", 0.905, "right"), ("Rank", 0.97, "right")]
+    fig = plt.figure(figsize=(13.6, 5.6), dpi=150)
+    ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    ax.text(0.0, 0.975, "Six anchor parts, five threads: the summary", fontsize=15, color=TXT, weight="bold", va="top")
+    ax.text(0.0, 0.915, "Market (thread 1), qualification (thread 3), simulated campaigns on the twin (thread 5) and "
+            "letters of intent (thread 4). Days count from the day the money arrives.", fontsize=9.5, color=TXT2,
+            va="top")
+    top, row_h = 0.80, 0.105
+    for name, x, ha in cols:
+        ax.text(x + (0.0 if ha == "left" else 0.0), top, name, fontsize=9, color=TXT2, ha=ha, va="bottom",
+                linespacing=1.25)
+    ax.plot([0, 0.975], [top - 0.012, top - 0.012], color="#bdbdbd", lw=0.8)
+    for i, r in enumerate(sorted(rows, key=lambda r: rk[r["part_id"]])):
+        y = top - 0.012 - (i + 0.5) * row_h
+        if i % 2 == 1:
+            ax.add_patch(plt.Rectangle((0, y - row_h / 2), 0.975, row_h, color=ZEBRA, lw=0, zorder=0))
+        first = rk[r["part_id"]] == 1
+        ax.text(0.0, y + 0.017, r["part_id"], fontsize=10.5, color=TXT, weight="bold", va="center")
+        ax.text(0.0, y - 0.022, SHORT[r["part_id"]] + ", " + r["material"].split(" (")[0].split(",")[0],
+                fontsize=8.5, color=TXT2, va="center")
+        conv = r["twin_g5_days_conventional"]
+        conv_txt = f"{int(conv):,}" if conv else f"> {HORIZON:,}"
+        conv_sub = f"{r['twin_g5_seeds_conventional']} seeds"
+        cells = [
+            (money(num(r["annual_value_usd_mid"])), f"{int(r['units_mid']):,} \u00d7 {money(num(r['price_am_usd_mid']))}"),
+            (money(num(r["qual_cost_usd_mid"])),
+             f"{money(num(r['qual_cost_usd_low']))}-{money(num(r['qual_cost_usd_high']))}"),
+            (f"{float(r['qual_months_mid']):.0f}", f"{float(r['qual_months_low']):.0f}-{float(r['qual_months_high']):.0f}"),
+            (f"{int(r['twin_g5_days_vertical_pkgfn']):,}", f"{r['twin_g5_seeds_vertical_pkgfn']} seeds"),
+            (conv_txt, conv_sub),
+            (f"{r['loi_targets_ranked']} / {r['loi_targets_intermountain_west']}",
+             f"{r['loi_targets_utah']} in Utah"),
+            (f"{rk[r['part_id']]}", ""),
+        ]
+        for (name, x, ha), (main, sub) in zip(cols[1:], cells):
+            ax.text(x, y + 0.017, main, fontsize=10.5, color=ACC if (first and name == "Rank") else TXT, ha=ha,
+                    va="center", weight="bold" if name == "Rank" else "normal")
+            if sub:
+                ax.text(x, y - 0.022, sub, fontsize=8, color=TXT2, ha=ha, va="center")
+    yb = top - 0.012 - 6 * row_h
+    ax.plot([0, 0.975], [yb, yb], color=RULE_C, lw=0.8)
+    ax.text(0.0, yb - 0.03, "Rank: " + RULE.replace(" x ", " × ").replace(" / ", " ÷ ") +
+            "\nRegional = Utah plus the rest of the Intermountain West (thread 4's region column). Qualification: "
+            "thread 3's mid case; twin: median seed of 24, five-year horizon (1,826 days). Every number is an estimate "
+            "or a simulation.\n\"> 1,826\": the median seed did not reach G5 within the five years; P5's G5 includes thread 3's "
+            "in-service evaluation (365-2,190 days).", fontsize=8.3, color=TXT2, va="top", linespacing=1.35)
+    fig.savefig(path, dpi=150, facecolor="white")
+    plt.close(fig)
+
+
+def fig_sensitivity(scen: list[dict], rank: list[dict], path: Path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    matplotlib.rcParams["text.parse_math"] = False
+    TXT, TXT2, GRID, RANGE, ACC = "#191919", "#666666", "#e6e6e6", "#b6d5f8", "#257de0"
+    order = [r["part_id"] for r in rank]
+    use = [s for s in scen if s["group"] in ("one at a time", "all three inputs of one part")]
+    fig, ax = plt.subplots(figsize=(8.6, 4.2), dpi=150)
+    for i, p in enumerate(order):
+        k = f"rank_{p.split('-')[0]}"
+        rs = [s[k] for s in use]
+        oat = [s[k] for s in use if s["group"] == "one at a time"]
+        y = len(order) - 1 - i
+        ax.plot([min(rs), max(rs)], [y, y], color=RANGE, lw=7, solid_capstyle="round", zorder=1)
+        ax.plot([min(oat), max(oat)], [y, y], color="#6aabf1", lw=7, solid_capstyle="round", zorder=2)
+        ax.scatter([i + 1], [y], s=90, color=ACC, zorder=3, edgecolors="white", linewidths=2)
+        ax.text(0.45, y, f"{p}", ha="right", va="center", fontsize=10, color=TXT)
+        n_same = sum(s[k] == i + 1 for s in use if s["group"] == "one at a time")
+        ax.text(6.55, y, f"same rank in {n_same} of 36", ha="left", va="center", fontsize=8.5, color=TXT2)
+    ax.set_xlim(-0.9, 8.1)
+    ax.set_ylim(-0.7, len(order) - 0.3)
+    ax.set_xticks(range(1, 7))
+    ax.set_xticklabels([f"{i}" for i in range(1, 7)], color=TXT2, fontsize=9)
+    ax.set_yticks([])
+    for x in range(1, 7):
+        ax.axvline(x, color=GRID, lw=0.8, zorder=0)
+    for s in ("top", "right", "left", "bottom"):
+        ax.spines[s].set_visible(False)
+    ax.set_xlabel("rank (1 = pursue first)", color=TXT2, fontsize=9)
+    ax.set_title("How the ranking holds when inputs move to their low or high estimates", loc="left", fontsize=11,
+                 color=TXT)
+    fig.text(0.05, 0.035, "Dot: rank at the mid estimates. Dark band: ranks across the 36 one-at-a-time moves (one "
+             "input of one part to its low or high).\nLight band: also the 12 joint moves (all three inputs of one "
+             "part at the end worst, then best, for it).", fontsize=8, color=TXT2, va="bottom")
+    fig.subplots_adjust(left=0.05, right=0.98, top=0.9, bottom=0.3)
+    fig.savefig(path, dpi=150, facecolor="white")
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------------------------------------- markdown
+def md_summary(rows: list[dict], rank: list[dict]) -> str:
+    rk = {r["part_id"]: r["rank"] for r in rank}
+    L = ["| Rank | Part | Annual value, mid (units \u00d7 printed price) | Qualification cost, mid (low-high) | "
+         "Months to qualify, mid (low-high) | Twin: days to G5, vertical lab (pKGFN) | Twin: days to G5, "
+         "conventional lab | Letter targets: ranked / Utah + Intermountain West / Utah |",
+         "|---|---|---|---|---|---|---|---|"]
+    for r in sorted(rows, key=lambda r: rk[r["part_id"]]):
+        pid = r["part_id"]
+        conv = r["twin_g5_days_conventional"]
+        conv_txt = (f"{int(conv):,}" if conv else f"not reached by day {HORIZON:,}") + \
+            f" ({r['twin_g5_seeds_conventional']} seeds reach it)"
+        L.append(
+            f"| {rk[pid]} | [`{pid}`]({pid}.md) {SHORT[pid]} | {money(num(r['annual_value_usd_mid']))} "
+            f"({int(r['units_mid']):,} \u00d7 {money(num(r['price_am_usd_mid']))}) | "
+            f"{money(num(r['qual_cost_usd_mid']))} ({money(num(r['qual_cost_usd_low']))}-"
+            f"{money(num(r['qual_cost_usd_high']))}) | {float(r['qual_months_mid']):.0f} "
+            f"({float(r['qual_months_low']):.0f}-{float(r['qual_months_high']):.0f}) | "
+            f"{int(r['twin_g5_days_vertical_pkgfn']):,} ({r['twin_g5_seeds_vertical_pkgfn']} seeds) | {conv_txt} | "
+            f"{r['loi_targets_ranked']} / {r['loi_targets_intermountain_west']} / {r['loi_targets_utah']} |")
+    return "\n".join(L) + "\n"
+
+
+def fill(path: Path, blocks: dict) -> None:
+    text = path.read_text()
+    for k, v in blocks.items():
+        text = replace_block(text, k, v)
+    path.write_text(text)
+
+
+# ------------------------------------------------------------------------------------------------- build
+def build() -> None:
+    D = load()
+    rows = summary_rows(D)
+    write_csv(HERE / "summary.csv", rows)
+    rank, scen = ranking(D)
+    write_csv(HERE / "ranking.csv", rank)
+    write_csv(HERE / "sensitivity.csv", scen)
+    fig_summary(rows, rank, HERE / "summary.png")
+    fig_sensitivity(scen, rank, HERE / "sensitivity.png")
+    blocks = {"summary": md_summary(rows, rank)}
+    fill(HERE / "README.md", blocks)
+    print("built", len(rows), "rows;", len(scen), "scenarios")
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(HERE))
+    if len(sys.argv) > 1 and sys.argv[1] == "fetch":
+        fetch()
+    else:
+        build()
