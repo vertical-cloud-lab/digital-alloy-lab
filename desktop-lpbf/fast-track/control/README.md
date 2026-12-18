@@ -996,8 +996,9 @@ Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five th
 it:
 - the argon valves close (they are normally closed), so the box sits sealed while air leaks in at its leak rate;
 - the plate cools;
-- the state file still says `running`, so `resume` takes the build up from the layer that was in progress, if the
-  file is on the data drive ([`recovery.md`](recovery.md) §3.1).
+- the state file still says `running`, so `resume` takes the build up from the layer that was in progress. The
+  file is on a partition of the Pi's card that the read-only root leaves writable ([`recovery.md`](recovery.md)
+  §3.1), so it outlives the cut.
 
 How long the cut lasted is up to a person to judge, from the state file's UTC time: the 10 h limit isn't counted with
 no process running. The 5PX is line-interactive. It switches to battery in a few ms, which the hold-up times of the
@@ -1153,13 +1154,13 @@ callback, and `monthly_checks` writes `monthly-<date>.json` with a ready `downti
 - **No operator UI:** prompts are console messages and log events.
 - **The resume's steps at the machine aren't in the written procedures yet.** That is the key turned off and on, the
   pump's START, and SAFETY RESET within 15 min (§14.1). PR 505 (procedures, open on 2026-12-18) should add them, with
-  [`recovery.md`](recovery.md)'s `findmnt /srv/ft1` start-of-day check.
+  [`recovery.md`](recovery.md)'s start-of-day checks: `findmnt /srv/ft1` and the last upload's time.
 - **No command runs a build on the machine yet.** `simulate` builds the supervisor from the simulated backends; a `run`
   command that builds it from the real ones (the Pi node, the stages, the laser, and under the cap PR 556's `Xy2Scan`)
   is still to write. [`recovery.md`](recovery.md)'s `--out /srv/ft1/builds` is meant for it.
-- **Recovery:** imaging the Pi's SD card (and the fallback PC's disk), a read-only root on the Pi with the build data
-  on a drive of their own, the node as a service, the Pi's hardware watchdog and the spares are in
-  [`recovery.md`](recovery.md).
+- **Recovery:** imaging the Pi's SD card (and the fallback PC's disk), a read-only root on the Pi, the build data on a
+  partition of the card that stays writable and copied to the cloud every 5 min, the node as a service, the Pi's
+  hardware watchdog and the spares are in [`recovery.md`](recovery.md).
 
 ## 15. FT-1 under the $35,000 cap (issue 544): the screw piston, the used X-LSM150A, and what waits (2026-12-17)
 
@@ -1170,7 +1171,7 @@ in `tests/test_now_set_544.py` (20).
 
 | Under the cap | `now_set()` | What ftctl does |
 |---|---|---|
-| no PC (C1: later); issue 551's scan controller (add A30) drives the head | nothing yet: the scan card is PR 556's `Xy2Scan` (§15.3) | runs on the Pi 5 beside its I/O node (127.0.0.1:5055), with its logs and state files on a drive of their own ([`recovery.md`](recovery.md) §3.1) |
+| no PC (C1: later); issue 551's scan controller (add A30) drives the head | nothing yet: the scan card is PR 556's `Xy2Scan` (§15.3) | runs on the Pi 5 beside its I/O node (127.0.0.1:5055), with its logs and state files on a writable partition of its card, copied to the cloud every 5 min ([`recovery.md`](recovery.md) §3.1) |
 | the BYU-built screw piston (adds A07-A16) in place of the X-VSR20A-E01 | `stages.piston = "screw"` | drives it through its Teensy (§15.1) |
 | the used X-LSM150A (add A17) in place of the X-LSM150B-E03 | `stages.recoater = "X-LSM150A"`, `spread_speed` 26 mm/s | caps it and checks its drift on the home sensor (§15.2) |
 | no layer camera or its lights (MON1, MON2: later) | `camera = False`, `spread.enabled = False` | no frames and no spread check: spreading is judged by eye through the door on the test layers |
@@ -1290,7 +1291,7 @@ None added: the drift check and the scale's lag are STROKE_LOAD, the driver's fl
 
 ### 15.6 What the issue 490 features need that the cap doesn't buy now
 
-[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each issue 490 feature needs: 25 rows, each with its phase,
+[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each issue 490 feature needs: 23 rows, each with its phase,
 and with `already_in` naming any row of `bom-full` or `parts.csv` that has it already, so `new_usd` counts nothing
 twice.
 
@@ -1299,8 +1300,9 @@ twice.
   aren't in
   [`../budget-35k/adds.csv`](../budget-35k/adds.csv) yet. They fit in its $49 of headroom, and belong with A11 (the
   Teensy) the next time `budget.py` runs. The beam-tube switch's NO needs nothing new: S5 buys two D4NS-2CF. The
-  build data's USB drive ([`recovery.md`](recovery.md) §3.1) comes from the lab's stock.
-- **Later: about $2,000 of new rows ($1,831),** $1,138 of it the UPS. The input module (R490-06, $24) and the two
+  build data and the card's images need no drive of their own: the data sit on a partition of the Pi's card, and
+  both go up to the lab's cloud storage ([`recovery.md`](recovery.md) §1, §3.1).
+- **Later: about $2,000 of new rows ($1,756),** $1,138 of it the UPS. The input module (R490-06, $24) and the two
   contact blocks are the cheapest to bring forward: with them a trip names the open contact. The layer camera, the
   PicoScope, the SHT45, K6 and the bump-test kit are already `later` rows in `bom-full` or `parts.csv`.
 - **`bom-full/check.py --cap` still passes:** $34,951 against $35,000, as on the base branch after issue 551's board
