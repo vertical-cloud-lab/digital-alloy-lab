@@ -86,11 +86,11 @@ Companies only (the `sector` column), best three per part, with where they are:
   118 GHz.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
-- **Beyond aerospace:** DAL #569 and its threads catalog printed parts for the Navy, land defense, fission, fusion,
-  power generation and medical devices, and plan a later wave of letters that can reuse this YAML, rubric and
-  e-mails. Solar Turbines (P3) is this list's one energy target, and ATI (P2) runs a Sapphire XC, the model that
-  printed the full-ESPA tank, for Bechtel Plant Machinery's naval nuclear parts (2024), a lead for #569's Navy and
-  fission threads.
+- **Beyond aerospace:** DAL #569 and its threads (#574 to #580) catalog printed parts for the Navy, land defense,
+  fission, fusion, power generation and medical devices, and plan a later wave of letters that can reuse this YAML,
+  rubric and e-mails. This list has two leads for them: Solar Turbines (P3), its one energy target, for power
+  generation (#578); and ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel
+  Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576) threads.
 
 ## Alternates: keep the six anchors
 
