@@ -2890,6 +2890,8 @@ targets:
     - https://weatherstream.com/gems/
     - https://spacenews.com/orbital-micro-systems-and-thomas-keating-forge-weather-data-pact/
     - https://www.weatherstream.com/nasa-aos/
+    - >-
+      https://www.nesdis.noaa.gov/news/noaanesdis-awards-commercial-microwave-sounder-data-buy-award-announcement
     notes: >-
       Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026), and its CEO announced
       GEMS2-Amethyst's first light on 29 Jun 2026 (Business Wire release, reprinted). The 2019 feedhorn claim is the
@@ -2906,6 +2908,8 @@ targets:
       and submillimeter radiometer for the Atmosphere Observing System, where finer horns would matter. Open: who ran
       the printer (the dissertation names only the machine, and NIST's 2017 paper thanks CU's PolarCube team for
       providing the horn without naming a printer).
+      NOAA also gave it a $2.7 million Commercial Data Program contract (announced 18 Jun 2026) to buy passive microwave
+      sounder data from Oct 2026 to Sep 2027, a study meant to lead to sustained data purchases (NESDIS).
   - part_id: P6-horn
     target: University of Colorado Boulder
     unit_or_program: >-
@@ -3283,6 +3287,8 @@ targets:
     - https://www.tomorrow.io/space/deepsky/microwave-sounder/
     - https://payloadspace.com/tomorrow-io-unveils-next-gen-weather-forecasting-instruments/
     - https://space.skyrocket.de/doc_sdat/tomorrow-r1.htm
+    - >-
+      https://www.nesdis.noaa.gov/news/noaanesdis-awards-commercial-microwave-sounder-data-buy-award-announcement
     notes: >-
       Launches are from Gunter's Space Page (updated 14 Dec 2026): Tomorrow-S12 and S13 on 1 Oct 2026, S14 and S15 on
       20 Oct 2026, and S16 to S18 with no date, each a sounder built by Tomorrow.io on a Blue Canyon 6U bus; WMO OSCAR
@@ -3301,3 +3307,6 @@ targets:
       Keating Ltd (UK) for MIT Lincoln Laboratory; it mentions two pairs, so whether they cover every TROPICS
       satellite is not stated. Thomas Keating was not added as a target because it is outside the US. Open: who makes
       the horns for the sounder Tomorrow.io builds, and whether DeepSky's sounder keeps a 118 GHz channel.
+      In the same NOAA Commercial Data Program round (announced 18 Jun 2026), Tomorrow.io won $7.3 million to supply
+      passive microwave sounder data from Jul 2026 to Mar 2027, a study meant to lead to sustained data purchases
+      (NESDIS).
