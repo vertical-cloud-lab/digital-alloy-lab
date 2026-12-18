@@ -19,14 +19,14 @@ builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they 
 
 | | 1. CuNi seawater fittings for submarines | 2. Valve bodies that replace sand castings | 3. Aluminum sustainment parts |
 |---|---|---|---|
-| **Lead parts** | 2-inch CuNi tailpiece, the first printed SUBSAFE Level I part (shipped Oct 2026); SSN 802 deck drain; Seawolf flushing-water PRV body | Marotta MV286A chilled-water valve body (IN625, USS *Sampson*, the first printed parts with NSNs); Valland compact DBB valve (super duplex, offshore) | ventilation diffusers (USS *Nevada*, USS *Kentucky*); phone cap and air test fitting printed aboard USS *San Diego* |
+| **Lead parts** | 2-inch CuNi tailpiece, the first printed SUBSAFE Level I part (shipped Oct 2026); SSN 802 deck drain; Seawolf flushing-water PRV body | Marotta MV286A chilled-water valve body (IN625, USS *Sampson*, the first printed parts with NSNs); Valland compact DBB valve (super duplex, offshore) | ventilation diffusers (USS *Nevada*, USS *Kentucky*); phone cap and air test fitting printed aboard USS *San Diego*; the French Navy's shaft-bearing oil scraper (AddUp, tested aboard) |
 | **Buyers** | the Navy's submarine and maritime industrial base offices and its AM center in Danville; Electric Boat, Newport News and the four public yards; module builders; valve makers that print for the Navy | Navy program offices and fleet maintenance, DLA once a body has an NSN; Navy and offshore valve makers; offshore operators with obsolete valves | submarine and surface maintenance activities, ships with printers aboard, Marine Corps depots, allied navies |
 | **Volume a year** (estimate) | about 100 to 300 parts for new boats, plus a similar number of repair spares | tens to low hundreds of bodies in the surface fleet, plus a similar number offshore | a few hundred to a few thousand small parts |
 | **Price each** (estimate) | $2,000 to $20,000 (more for valve bodies) | $3,000 to $15,000 | $300 to $3,000 |
 | **Cited demand signal** | castings take about 17 months, printed tailpieces under five weeks; PPD 802-8436658 (Aug 2026) opens cast-to-printed substitution | the printed body cut a 29-week lead time by 70 % and passed shock and vibration tests | a 40-week quote replaced by a part delivered in 19 days; ten diffusers were "the first significant Navy procurement of metal additive parts" |
 | **New alloy would** | widen the supplier base: a CuNi 70/30 or 90/10 powder and process that meet the existing specification and print dense at modest laser power | cut cost against IN625: super duplex, Ni-Cu or titanium bodies for seawater; NACE-compliant nickel alloys for sour gas | let printed aluminum go where AlSi10Mg is not accepted: an Al-Mg(-Sc/Zr) alloy with 5xxx seawater resistance |
 | **Faster qualification would** | qualify a family of fittings once (one alloy, one wall range) instead of part by part | qualify a body family on one twin-campaign data package | keep printers aboard and ashore consistent; approval is already local |
-| **Lab fit** | atomizer CuNi powder; full-size FT-1 slabs of the tailpiece, deck drain and PRV body (T3) | the nickel work (IN625, IN718) and 316L, FT-1's second powder; full-size slabs of the MV286A, Valland and PRV bodies (T3) | AlSi10Mg is FT-1's first powder; whole parts at 0.75x to 0.93x; atomizer for Al-Mg-Sc/Zr |
+| **Lab fit** | atomizer CuNi powder; full-size FT-1 slabs of the tailpiece, deck drain and PRV body (T3) | the nickel work (IN625, IN718) and 316L, FT-1's second powder; full-size slabs of the MV286A, Valland and PRV bodies (T3) | AlSi10Mg is FT-1's first powder; whole parts at 0.75x to 0.93x and a full-size slab of the oil scraper (T3); atomizer for Al-Mg-Sc/Zr |
 
 Volumes and prices marked estimate are ours, with the reasoning in each section; the rest are cited there.
 
@@ -97,15 +97,16 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
 
 **How it fits the lab.** The atomizer can make CuNi 70/30 and 90/10 powder (a simple binary that melts at
 about 1,100 to 1,240 °C, depending on grade), so the lab could supply and characterize its own feedstock, which is where the
-specification gap is. FT-1 can print full-size sections of these parts (the deck drain's strainer cross and lip,
-a flange segment, the PRV body's seat partition) as coupons for density, CT and seawater erosion-corrosion tests;
+specification gap is. FT-1 can print full-size sections of these parts (the SUBSAFE tailpiece's flange, land and spigot, the deck
+drain's strainer cross and lip, a flange segment, the PRV body's seat partition) as coupons for density, CT and seawater erosion-corrosion tests;
 whole parts need a larger machine. The nickel work carries over (CuNi sits between the lab's nickel alloys and
 copper). The risk is FT-1's laser on a copper-rich alloy: test CuNi 70/30 first, since it absorbs better than
 90/10.
 
 **First steps for the next wave.** Ask the SIB Additive Manufacturing Center of Excellence and one public shipyard
 which CuNi part numbers are on their substitution lists and what acceptance data they need; print CuNi 70/30
-coupons and the deck drain's lip section on FT-1 from atomizer powder; run a twin campaign on one fitting family.
+coupons, the tailpiece slab ([`PRINT_FIRST.md`](PRINT_FIRST.md) #9) and the deck drain's lip section on FT-1 from
+atomizer powder; run a twin campaign on one fitting family.
 
 ---
 
@@ -207,14 +208,15 @@ via DVIDS above), depots such as the Marine Depot Maintenance Command, and navie
   aluminum), and the gain from a twin campaign is consistency between printers aboard and ashore.
 
 **How it fits the lab.** This is the closest fit with FT-1 today: AlSi10Mg is its first powder, and most of these
-parts, or full-size sections of them (a diffuser's vane pack, a bracket, the phone cap), fit its beds. The atomizer
+parts, or full-size sections of them (a diffuser's vane pack, a bracket, the phone cap, the oil scraper's profile),
+fit its beds. The atomizer
 can make the Al-Mg-Sc/Zr powders for the alloy campaign (aluminum needs care in atomization: oxide and hydrogen
 pick-up). The same diffuser or bracket printed in AlSi10Mg and in a new Al-Mg alloy is a direct, testable
 comparison (salt fog, galvanic coupling to steel, fatigue of the vanes).
 
 **First steps for the next wave.** Ask NSWC Philadelphia and a refit facility which diffuser and bracket part
-numbers are obsolete and what tests they ran on the Nevada diffusers; print one diffuser vane pack on FT-1 in
-AlSi10Mg; start the Al-Mg alloy screening with atomizer powder.
+numbers are obsolete and what tests they ran on the Nevada diffusers; print the oil scraper's profile slab
+([`PRINT_FIRST.md`](PRINT_FIRST.md) #8) and one diffuser vane pack on FT-1 in AlSi10Mg; start the Al-Mg alloy screening with atomizer powder.
 
 ---
 
