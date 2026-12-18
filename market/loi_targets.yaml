@@ -308,11 +308,17 @@ targets:
       https://www.satellitetoday.com/launch/2026/02/26/phantom-space-acquires-ip-from-defunct-vector-launch/
     - >-
       https://newspaceeconomy.ca/2026/11/19/phantom-space-s-daytona-rocket-family-and-laguna-launch-plans.md
+    - https://patents.google.com/patent/US10316795B2/en
     notes: >-
       Not yet launched; a Nov 2026 report targets Daytona's first flight in the second half of 2027. The same report
       says Ursa Major supplies Hadley and Ripley engines (citing the 2022 agreement) and that Daytona II would use one
       Ripley in place of nine Hadleys. The Nov 2022 hot-fire is from that report; the SpaceDaily page refused the runner.
-      That the supplier relationship is still current in 2026 rests on that report only.
+      That the supplier relationship is still current in 2026 rests on that report only. Vector Launch's injector patent
+      US 10,316,795 B2 (granted Jun 2019; read on Google Patents through the lab's browser route, 18 Dec) claims a
+      LOX/propylene injector whose manifold, feed stubs and injection face are printed as one body, with an aluminum
+      example. Its USPTO record shows it lapsed for unpaid maintenance fees (effective Jun 2023), with no later
+      assignment, so its design is free to use whatever the Feb 2026 purchase ('design elements, engineering data, and
+      proprietary technologies', per Via Satellite) included.
   - part_id: P1-injector
     target: United Launch Alliance
     unit_or_program: Vulcan Centaur V upper stage (two RL10s per stage); propulsion supply chain
@@ -1246,8 +1252,11 @@ targets:
       The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Woodward co-authored X-ray
       studies of fuel sprays from a non-proprietary pressure-swirl atomizer with Argonne National Laboratory (AIAA
       SciTech, Jan 2025; ASME Turbo Expo, Jun 2025; titles, authors' affiliations and the Turbo Expo abstract read
-      through Crossref), so it does atomizer research with outside labs. Open: whether Woodward runs its own
-      combustion rig tests, and whether Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014 release).
+      through Crossref), so it does atomizer research with outside labs. Its tip patent US 11,149,950 B2 (filed Jun
+      2018, granted Oct 2021) was read in full on Google Patents through the lab's browser route (18 Dec): a dependent
+      claim has at least part of the swirler formed by additive manufacturing, and the description says the tip body
+      and swirler may be printed as one piece. Open: whether Woodward runs its own combustion rig tests, and whether
+      Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014 release).
       Region set by the Fort Collins HQ; the nozzle plant itself is national.
   - part_id: P3-fuelnozzle
     target: Beehive Industries
@@ -1260,15 +1269,17 @@ targets:
     relation_to_part: >-
       makes: designs and builds small turbojets (Frenzy) for drones and missiles under USAF contracts, with engines
       made largely by metal additive manufacturing (a Jul 2026 report says Frenzy has entered full-rate manufacturing);
-      a specimen-fabrication partner in AFRL's L-PBF material database program (JMADD). Printed fuel injectors are not
-      named publicly.
+      a specimen-fabrication partner in AFRL's L-PBF material database program (JMADD). Its 2026 patent applications
+      cover a combustor printed in one piece and fuel-metering holes finer than direct printing can make; no printed
+      fuel injector is named publicly.
     role_to_approach: head of additive manufacturing or combustor and fuel-system design lead
     email_hook: >-
-      Beehive builds its Frenzy turbojets largely by metal printing, now at full rate, so you know which features
-      limit printed combustor parts.
+      Beehive's Frenzy turbojets are largely printed, and it has applied for patents on one-piece printed combustors
+      and fuel-metering holes below 0.33 mm, so you know what limits printed combustor parts.
     gain: >-
-      Rapid screening of new alloys and parameters for printed injectors and combustor parts, plus in-situ monitoring
-      data to speed qualification of expendable engines.
+      Rapid screening of new alloys and parameters for printed injectors and combustor parts, data on the finest fuel
+      passages that print true (its own 2026 application puts the limit of direct printing at 0.013 in, about 0.33 mm),
+      and in-situ monitoring data to speed qualification of expendable engines.
     letter_part: >-
       printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
     letter_volume_hint: >-
@@ -1282,7 +1293,9 @@ targets:
     likelihood: 4
     likelihood_reason: Colorado-based startup that publicly partners with research labs (ORNL) and the Air Force.
     value: 3
-    value_reason: Prints engine parts in volume for expendable engines, but no printed fuel injector is named publicly
+    value_reason: >-
+      Prints engine parts in volume and has filed on a printed combustor and fine fuel-metering holes (2026), but names
+      no printed fuel injector.
     confidence: verified
     sources:
     - https://ornl.gov/news/how-beehive-industries-ornl-are-advancing-aerospace-additive-manufacturing
@@ -1296,6 +1309,8 @@ targets:
     - >-
       https://3dprintingindustry.com/news/beehive-industries-expands-ohio-operations-with-70m-investment-200-new-jobs-253395/
     - https://www.wichita.edu/industry_and_defense/NIAR/Documents/JMADD_and_JMADX-SAMPE_2025_v2.pdf
+    - https://patents.google.com/patent/WO2026143109A1/en
+    - https://patents.google.com/patent/WO2026147947A1/en
     notes: >-
       HQ: Metal AM (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000
       sq ft, two engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name
@@ -1303,8 +1318,14 @@ targets:
       shops (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post, Jul 2026); a $70M Ohio
       expansion was announced in Jul 2026 (3D Printing Industry). JMADD: the NIAR deck (May 2025) lists Beehive as
       'specimen fabrication' with 6 Beehive builds (an EOS M290). Beehive prints aluminum RL10 parts with ORNL (ORNL,
-      Apr 2025). Not found: any public Beehive fuel injector or combustor part. The 2026 Businesswire releases returned
-      403 and were not read; the Cincinnati facts are from the Defense Post.
+      Apr 2025). Patent applications, both pending (read on Google Patents through the lab's browser route, 18 Dec):
+      WO 2026/143109 A1 (filed Dec 2025, published Jul 2026) covers an annular combustor fed by a centrifugal compressor
+      and printed from metal powder as one piece, with cold-side scoops at its dilution ports and printed effusion
+      cooling holes that 'may number in the thousands'; its fuel injector may be of any type (pressure-atomizing, air
+      blast, vaporizing or premix). WO 2026/147947 A1 (filed Dec 2025, published Jul 2026) says metal AM cannot print a
+      hole under 0.013 in directly, though fuel and oil metering orifices often need one, and claims stacking offset
+      hexagonal grids to form smaller effective holes. Not found: a public Beehive fuel injector. The 2026 Businesswire
+      releases returned 403 and were not read; the Cincinnati facts are from the Defense Post.
   - part_id: P3-fuelnozzle
     target: Honeywell Aerospace
     unit_or_program: Engines and APUs, Phoenix complex; metal additive manufacturing program

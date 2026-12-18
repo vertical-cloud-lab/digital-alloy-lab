@@ -101,7 +101,7 @@ welded parts with one. The exit end of the dual-fuel nozzle tip in Delavan's pat
 review.
 
 **Why it matters to us.** [Braze joints and machined passages set our cost and scrap rate.] [Coking or cracking
-at the tip sets our overhaul interval.]
+at the tip sets our overhaul interval.] [The finest fuel passage we can print true limits our designs.]
 
 **Volume.** <!-- VOL:P3-fuelnozzle -->[Drafter's note, delete before sending: LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed: 27,300-57,800 (mid 42,000) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> A LEAP engine carries 19 nozzles. If printed
 tips meet the requirements below, we expect to need about [N] a year for [engine], from about [year].

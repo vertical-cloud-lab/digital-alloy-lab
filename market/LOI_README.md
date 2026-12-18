@@ -72,7 +72,8 @@ Companies only (the `sector` column), best three per part, with where they are:
   own printed titanium tank in 2026, and says it held pressure in its flight test. The tank paper leaves vane
   expulsion and use with real propellant unqualified, and SDL says it wants to pursue both.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
-  Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector. Honeywell (Phoenix)
+  Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector (its 2026 patent
+  applications cover a one-piece printed combustor and fuel-metering holes below 0.33 mm). Honeywell (Phoenix)
   co-designed a printed combustor in the FAA's ASCENT Project 070. Nationally, Solar Turbines (San Diego)
   engine-tested a printed injector made to be interchangeable with its production one (2024).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still prints it. Utah's
@@ -127,9 +128,9 @@ then the higher value).
   through the lab's browser route or an Internet Archive copy). That reading corrected most rows and changed five
   scores, and three more changed later that day as sources turned up: BAE's and MDA Space USA's P6 values fell by
   one, and Solar Turbines' rose by one. All 60 rows are `verified`: every fact was read on a source page, and open
-  questions and the lab's own proposals are marked in the notes. All 262 source links were checked on 18 Dec (215
-  from a script, the rest through an archive copy, a fetch or the DOI's metadata); only BAE's two WSF-M pages could
-  not be reached.
+  questions and the lab's own proposals are marked in the notes. All 265 source links were checked on 18 Dec (215
+  from a script, the rest through an archive copy, the lab's browser route, a fetch or the DOI's metadata); only
+  BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.

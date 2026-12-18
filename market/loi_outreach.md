@@ -215,9 +215,11 @@ they did not say.
   your current tanks come first? Which proof, burst, cycle and vibration results would you need to see? Could you
   share load cases or test time?
 - **P3, nozzle tips.** Which tip features (swirl vanes, small ports, prefilmers) and which failures (coking,
-  cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What flow-number tolerance
-  and spray checks would a printed tip have to pass, and must it be interchangeable with the current part (the bar
-  Solar Turbines set for its printed injector in 2024)? Could you offer flow-bench or spray-rig time?
+  cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What is the smallest port
+  or metering hole you need printed (Beehive's 2026 patent application says direct printing stops at about 0.33
+  mm)? What flow-number tolerance and spray checks would a printed tip have to pass, and must it be interchangeable
+  with the current part (the bar Solar Turbines set for its printed injector in 2024)? Could you offer flow-bench or
+  spray-rig time?
 - **P4, titanium brackets.** Which brackets are machined from billet or forged today, and with what lead time and
   buy-to-fly? Which allowables path would you accept (your own specification, NCAMP or JMADD data, MMPDS)? Could
   you offer drawings, load cases or static and fatigue tests?
