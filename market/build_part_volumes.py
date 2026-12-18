@@ -22,22 +22,42 @@ HERE = Path(__file__).resolve().parent
 # A faster, model- and data-driven route is taken to cut qualification calendar time by 40 % and its
 # cost by 20 %: the goals of DARPA's Open Manufacturing rapid-qualification work (Peralta et al. 2016,
 # source key peralta2016). The conventional time and cost per part come from thread 3
-# (qualification/summary.csv on DAL issue 572's branch; snapshot in THREAD3 below).
+# (qualification/summary.csv of DAL issue 572's final PR 590; snapshot in THREAD3 below).
 TIME_CUT = 0.40
 COST_CUT = 0.20
 DAYS_PER_MONTH = 30.44
 
-# Thread 3 (DAL issue 572, PR 585), qualification/summary.csv at commit 32523ee8 (2026-12-17 22:01 UTC; same values as 0799ca6e):
-# total cost (sum of all test rows) and calendar days (critical path), low and high, per part.
+# Thread 3's final matrix (DAL issue 572, PR 590), qualification/summary.csv at commit a92010e
+# (2026-12-17 22:50 UTC): total cost (sum of all test rows; cost_low, cost_high) and calendar days
+# (critical path; days_low, days_high), low and high, per part. This replaced a snapshot of PR 585's
+# superseded draft (32523ee8) after the consistency check of DAL PR 629 (C1).
+THREAD3_COMMIT = "a92010e16296af06452385784465d8bce1ec8ca3"
 THREAD3 = {
-    "P1-injector": (760870, 4212400, 227, 641),
-    "P2-tank": (259470, 1207500, 181, 550),
-    "P3-fuelnozzle": (2724970, 24216300, 365, 1060),
-    "P4-pylonbracket": (130670, 845300, 157, 481),
-    "P5-kickbracket": (57910, 366800, 492, 2601),
-    "P6-horn": (47910, 228500, 75, 292),
+    "P1-injector": (354100, 1847500, 293, 811),
+    "P2-tank": (258060, 1192600, 178, 542),
+    "P3-fuelnozzle": (2869760, 24289400, 395, 1140),
+    "P4-pylonbracket": (120320, 843200, 157, 481),
+    "P5-kickbracket": (83060, 497300, 510, 2680),
+    "P6-horn": (51360, 188200, 75, 292),
 }
-THREAD3_REF = "thread 3 qualification/summary.csv @32523ee8"
+THREAD3_REF = "thread 3 qualification/summary.csv @a92010e (final, PR 590)"
+
+
+def check_thread3_snapshot():
+    """Compare THREAD3 with thread 3's file at THREAD3_COMMIT, if this clone has that commit."""
+    import subprocess
+    try:
+        text = subprocess.run(["git", "show", f"{THREAD3_COMMIT}:qualification/summary.csv"], cwd=HERE,
+                              capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        print(f"thread 3 snapshot: commit {THREAD3_COMMIT[:7]} not in this clone, not checked")
+        return
+    rows = {r["part_id"]: r for r in csv.DictReader(text.splitlines())}
+    for pid, vals in THREAD3.items():
+        want = tuple(int(rows[pid][k]) for k in ("cost_low", "cost_high", "days_low", "days_high"))
+        if want != vals:
+            raise SystemExit(f"THREAD3[{pid}] = {vals}, but thread 3's summary.csv @{THREAD3_COMMIT[:7]} says {want}")
+    print(f"thread 3 snapshot matches qualification/summary.csv @{THREAD3_COMMIT[:7]}")
 
 COLUMNS = [
     "part_id", "part_short", "counted_short", "part", "market_family", "scope", "customer_type", "role", "counts_in_total",
@@ -229,4 +249,5 @@ def update_readme(rows):
 if __name__ == "__main__":
     from market_data import load  # noqa: E402  (the typed-in numbers live in market_data.py)
     load(SOURCES, ROWS, NONAERO)
+    check_thread3_snapshot()
     write()

@@ -116,10 +116,10 @@ SOURCES = {
         url="https://doi.org/10.1186/s40192-016-0052-5",
         used_for="goal of 'reducing the overall qualification process time by 40 % and qualification process cost by 20 %' (abstract); used as the faster-qualification cuts"),
     "thread3_qual": dict(
-        title="How each part gets qualified: tests, specimen counts, standards, cost and time (DAL issue 572, PR 585), qualification/summary.csv",
+        title="How each part gets qualified: tests, specimen counts, standards, cost and time (DAL issue 572, final PR 590), qualification/summary.csv",
         org="vertical-cloud-lab/digital-alloy-lab, thread 3 of issue 568", date="2026-12-17",
-        url="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/32523ee8/qualification/summary.csv",
-        used_for="per-part conventional qualification cost (sum of test rows) and calendar time (critical path), low and high; snapshot at commit 32523ee8 (values unchanged since 0799ca6e)"),
+        url="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv",
+        used_for="per-part conventional qualification cost (sum of test rows) and calendar time (critical path), low and high; snapshot of the final matrix at commit a92010e (replaces PR 585's superseded draft at 32523ee8; DAL PR 629, C1)"),
     "laureijs2017": dict(
         title="Metal additive manufacturing: cost competitive beyond low volumes (J. Manuf. Sci. Eng. 139:081010)",
         org="Carnegie Mellon University", date="2017",

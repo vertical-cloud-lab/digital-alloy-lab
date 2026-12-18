@@ -6,12 +6,14 @@ folder estimates who buys each one (by customer type), how many a year, the pric
 price and lead time, the incumbent supplier and process, how hard qualification is, and what a new alloy or a
 faster qualification would be worth. A wider table puts the same customer types outside aerospace in context.
 
-**Status: draft (2026-12-17).** Every number carries a source key and a method; estimates say "est." and show
-their arithmetic. See [Open questions](#open-questions) for what is still weak.
+**Status: draft (2026-12-17; qualification inputs moved to thread 3's final matrix on 2026-12-18).** Every number
+carries a source key and a method; estimates say "est." and show their arithmetic. See
+[Open questions](#open-questions) for what is still weak.
 
 Sibling threads: [#571](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/571) (renders and test
-animations), [#572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572) (qualification; its
-`qualification/summary.csv` sets the qualification cost and time used here),
+animations), [#572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572) (qualification; the
+`qualification/summary.csv` of its final PR, [#590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590)
+at `a92010e`, sets the qualification cost and time used here),
 [#573](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/573) (letters of intent) and
 [byu-vcl#579](https://github.com/vertical-cloud-lab/byu-vcl/issues/579) (twin campaigns, which read
 `part_volumes.csv` from this branch).
@@ -41,12 +43,12 @@ prices are in 2025-2026 US dollars per part; older figures are converted with CP
 <!-- summary:start -->
 | Part | Units/yr (low / **mid** / high) | Printed price per part | Conventional price | Lead time, printed vs conventional | Annual spend, mid | Qualification difficulty (1-5) | Yearly benefit of a qualified new alloy or process, mid | Value of a 40% faster qualification, mid |
 |---|---|---|---|---|---|---|---|---|
-| `P1-injector` LOX injector<br>*counts main injectors, any route* | 500 / **900** / 1,300 | $20K / **$52.5K** / $200K | $40K / **$105K** / $400K | 3-12 wk vs 26-78 wk | $47.2M | 4 | $7.09M/yr | $3.33M |
-| `P2-tank` Ti propellant tank<br>*counts ESPA-class and smaller tanks, any route* | 46 / **85** / 136 | $30K / **$40K** / $80K | $100K / **$200K** / $500K | 8-13 wk vs 35-104 wk | $3.4M | 3 | $1.95M/yr | $784K |
-| `P3-fuelnozzle` LEAP fuel nozzle tip<br>*counts the exact part* | 27,300 / **42,000** / 57,800 | $700 / **$2K** / $3K | $1K / **$2.9K** / $4.3K | 2-6 wk vs 52-78 wk | $84M | 5 | $5.14M/yr | $5.12M |
-| `P4-pylonbracket` A350 pylon bracket<br>*counts printed Ti brackets on A350 and 787* | 291 / **530** / 1,356 | $800 / **$2.48K** / $4.19K | $520 / **$1.25K** / $3K | 2-8 wk vs 8-39 wk | $1.31M | 4 | $828K/yr | $317K |
-| `P5-kickbracket` F-22 kick bracket<br>*counts printed military aircraft spares* | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5K | $600 / **$3K** / $10K | 0.4-3 wk vs 17-121 wk | $7.5M | 2 | $6.56M/yr | $8.17M |
-| `P6-horn` mm-wave feed horn (Al)<br>*counts satellite feed horns, any route* | 1,170 / **2,440** / 4,880 | $1K / **$4K** / $10K | $1.5K / **$6K** / $20K | 2-9 wk vs 4-48 wk | $9.76M | 2 | $878K/yr | $164K |
+| `P1-injector` LOX injector<br>*counts main injectors, any route* | 500 / **900** / 1,300 | $20K / **$52.5K** / $200K | $40K / **$105K** / $400K | 3-12 wk vs 26-78 wk | $47.2M | 4 | $7.09M/yr | $3.94M |
+| `P2-tank` Ti propellant tank<br>*counts ESPA-class and smaller tanks, any route* | 46 / **85** / 136 | $30K / **$60K** / $80K | $100K / **$200K** / $500K | 8-16 wk vs 35-104 wk | $5.1M | 3 | $1.78M/yr | $714K |
+| `P3-fuelnozzle` LEAP fuel nozzle tip<br>*counts the exact part* | 27,300 / **42,000** / 57,800 | $700 / **$2K** / $3K | $1K / **$2.9K** / $4.3K | 2-6 wk vs 52-78 wk | $84M | 5 | $5.14M/yr | $5.45M |
+| `P4-pylonbracket` A350 pylon bracket<br>*counts printed Ti brackets on A350 and 787* | 291 / **530** / 1,356 | $800 / **$2.48K** / $4.19K | $520 / **$1.25K** / $3K | 2-8 wk vs 8-39 wk | $1.31M | 4 | $828K/yr | $314K |
+| `P5-kickbracket` F-22 kick bracket<br>*counts printed military aircraft spares* | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5K | $600 / **$3K** / $10K | 0.4-3 wk vs 17-121 wk | $7.5M | 2 | $6.56M/yr | $8.45M |
+| `P6-horn` mm-wave feed horn (Al)<br>*counts satellite feed horns, any route* | 1,170 / **2,440** / 4,880 | $1K / **$4K** / $10K | $1.5K / **$6K** / $20K | 2-9 wk vs 4-48 wk | $9.76M | 2 | $878K/yr | $163K |
 <!-- summary:end -->
 
 ![Units per year, price per part (printed vs conventional) and annual spend for the six anchor parts](figures/part_market_summary.png)
@@ -65,16 +67,16 @@ prices are in 2025-2026 US dollars per part; older figures are converted with CP
    qualification reaches these buyers as a qualified material or process for their own machines. It does not
    reach them as part orders. Service bureaus mostly see startups' injectors and development hardware.
 2. **The merchant markets are smaller and more scattered.** At printed prices, satellite feed horns (P6) come to
-   about $10M a year, military aircraft spares (P5) to $7.5M and tanks for ESPA-class spacecraft (P2) to $3.4M.
+   about $10M a year, military aircraft spares (P5) to $7.5M and tanks for ESPA-class spacecraft (P2) to $5.1M.
    Most of these parts are still made the conventional way, so today's spend is higher. For tanks it is about $17M
    (85 x $200K). Many buyers order these parts from outside suppliers, in lots of one to a few hundred, so a new
    supplier can enter these markets one part at a time.
 3. **A faster qualification is worth most where qualification is slowest.** Thread 3 supplies the qualification
-   times and costs. On those, a 40% faster qualification is worth most for P5, about $8M. Thread 3 puts
-   sustainment approvals at 16-85 months, and while one is pending the depots keep conventional stock on the
-   shelf. P3 comes next at about $5M: an engine part takes one to three years and $3M-$24M to qualify. A faster
-   qualification is worth least for P6 and P4, about $0.2M and $0.3M. P6's qualification is already short and
-   cheap. P4's printed brackets cost more than machined ones, and the fuel they save is modest at Laureijs et
+   times and costs. On those, a 40% faster qualification is worth most for P5, about $8.5M. Thread 3 puts
+   sustainment approvals at 17-88 months, and while one is pending the depots keep conventional stock on the
+   shelf. P3 comes next at about $5.5M: an engine part takes one to three years and $3M-$24M to qualify. P1
+   follows at about $4M. A faster qualification is worth least for P6 and P4, about $0.2M and $0.3M. P6's
+   qualification is already short and cheap. P4's printed brackets cost more than machined ones, and the fuel they save is modest at Laureijs et
    al.'s fuel values.
 4. **Printing is not always cheaper.** At the mid estimates a printed titanium bracket (P4) costs about twice what
    a conventional one does: $2,480 against $1,250, both estimates. Its row shows a loss per part. Its value lies
@@ -104,8 +106,11 @@ reusable engines.
 tanks for ESPA-class and smaller spacecraft. The buyers are satellite makers (ESPA-class bus makers), defense primes
 and startups. The incumbents forge, machine and weld titanium tanks with welded-in propellant management devices:
 Northrop Grumman (the former PSI), L3Harris (ARDE), MT Aerospace, ArianeGroup, Rafael, Nammo, IHI and Moog. Their
-prices are not public, and lead times run from 8 months to 2 years. SDL estimates the printed half-ESPA tank at under
-$40K in 8-12 weeks. The volume uses Edison's inputs. About 150-240 microsatellites of 10-180 kg were launched in 2024,
+prices are not public, and lead times run from 8 months to 2 years; SDL puts a conventional small tank at more than
+$200K and 18-24 months or more ("often"). SDL's 2025 presentation (SDL/25-3921) offers its qualified, heat-treated
+half-ESPA tank for "less than $60k in about 16 weeks", and the row uses $60K as its mid price. SDL's 2024 paper
+estimated under $40K in 8-12 weeks. The 2025 figure is the later one and is stated for the qualified design, so the
+$40K is kept as an estimate at the low end of the range. The volume uses Edison's inputs. About 150-240 microsatellites of 10-180 kg were launched in 2024,
 and 20-40% of them carry liquid chemical propulsion at about 1.25 tanks each. CubeSat tanks add 8-16 more. Together
 that gives 46-136 tanks a year. Tanks for larger smallsats (180-1,200 kg) are bigger products and are left out.
 Counting them, as an earlier draft did, gives 75-600 tanks, 1.6-4.4 times this range. Tanks are pressure vessels under range-safety rules, so
@@ -172,7 +177,7 @@ an adjacent family. They are listed but not added to the total.
 | `P1-injector` | market family | defense primes | end buyer and maker | 25 | L3Harris (Aerojet Rocketdyne: RL10 for ULA and NASA, RS-25 for NASA); Northrop Grumman (propulsion) | contract values (primary); injector share is an estimate |
 | `P1-injector` | market family | startups | end buyer | 80 | Ursa Major, Firefly, Stoke Space, Vaya Space, Vast (ex-Launcher), X-Bow (liquid programs), university spinouts | trade press; units and prices estimates |
 | `P1-injector` | market family | AM service bureaus | maker for others (subset; not added) | 110 | Directed Manufacturing (NASA's 2013 injectors), Velo3D Rapid Production Solutions (e.g. a $4M two-year deal with Vaya Space covering injectors), other LPBF bureaus | trade press; estimate |
-| `P2-tank` | exact part | satellite makers | end buyer | 5 | ESPA-class buses: York Space, Apex, Terran Orbital (Lockheed Martin), Blue Canyon (RTX), Millennium (Boeing), SDL's own missions | SDL estimate (price); units estimate (no orders disclosed) |
+| `P2-tank` | exact part | satellite makers | end buyer | 5 | ESPA-class buses: York Space, Apex, Terran Orbital (Lockheed Martin), Blue Canyon (RTX), Millennium (Boeing), SDL's own missions | SDL's published price for the qualified tank (2025; mid and high) and its 2024 estimate (low); units estimate (no orders disclosed) |
 | `P2-tank` | market family | satellite makers | end buyer | 38 | commercial Earth-observation and science smallsat makers; NASA and university missions | estimate from the family total |
 | `P2-tank` | market family | defense primes | end buyer and maker | 21 | Lockheed Martin, Northrop Grumman, L3Harris (ARDE tanks), Boeing Millennium, RTX (Blue Canyon), for tactical and government ESPA-class spacecraft (Lockheed's printed Ti tank domes are for the larger LM 2100 GEO bus, outside this family) | estimate |
 | `P2-tank` | market family | startups | end buyer | 21 | orbital transfer and in-space mobility startups (Momentus flew a Velo3D-printed tank on Vigoride 7; Impulse Space; Starfish Space); propulsion startups (Benchmark, Dawn Aerospace offer printed Ti or Inconel tanks) | trade press; estimate |
@@ -247,7 +252,8 @@ machined, forged, cast or brazed. Lead times are in weeks, from order (or start 
 - savings from printing = units (mid) x (conventional price - printed price), at the mid estimates;
 - value of one month sooner = yearly benefit / 12;
 - value of a 40% faster qualification = 0.4 x qualification time x yearly benefit / 12 + 0.2 x qualification cost,
-  where qualification time (months) and cost are the geometric means of thread 3's low and high values for the part.
+  where qualification time (months) and cost are the geometric means of thread 3's low and high values for the part
+  (its final `summary.csv`, PR 590 at `a92010e`).
 
 **Yearly benefit** (`benefit_usd_per_yr_mid`) is what a qualified new alloy or process would be worth to the part's
 buyers each year. It is a part-specific estimate, with its arithmetic in `benefit_method`:
@@ -273,7 +279,9 @@ buyers each year. It is a part-specific estimate, with its arithmetic in `benefi
 The 40% and 20% are a goal, not a result. In 2022 NIST wrote that AM had "not resulted in faster or cheaper
 qualification of AM" (`benedict2022`). Read the faster-qualification column as the value of reaching that goal.
 
-Thread 3 (DAL issue 572) supplies the qualification cost and time; this thread does not estimate them again.
+Thread 3 (DAL issue 572) supplies the qualification cost and time; this thread does not estimate them again. They
+come from thread 3's final matrix (PR 590, commit `a92010e`). Until 2026-12-18 this thread read PR 585's superseded
+draft; [what moved](#what-the-synthesiss-consistency-check-changed) is listed below.
 
 **Evidence.** The `evidence` column says which numbers come from a primary source (an OEM, an agency or a paper),
 which are derived from primary numbers, and which are estimates. Estimates carry "est." and their arithmetic in
@@ -367,14 +375,14 @@ and 2x its mid, over 10,000 draws:
 <!-- sensitivity:start -->
 | Part | Annual spend, P10 / P50 / P90 | Value of a 40% faster qualification, P10 / P50 / P90 | Ranks first by that value | Input that moves the value most |
 |---|---|---|---|---|
-| `P1-injector` LOX injector | $37M / $74M / $137M | $2.7M / $3.7M / $5.1M | 0.3% | yearly benefit |
-| `P2-tank` Ti propellant tank | $2.9M / $4.3M / $6.3M | $632K / $877K / $1.2M | 0.0% | yearly benefit |
-| `P3-fuelnozzle` LEAP fuel nozzle tip | $49M / $79M / $112M | $4.3M / $5.6M / $7.2M | 7.7% | yearly benefit |
-| `P4-pylonbracket` A350 pylon bracket | $913K / $1.7M / $2.9M | $260K / $350K / $471K | 0.0% | yearly benefit |
-| `P5-kickbracket` F-22 kick bracket | $6M / $16M / $38M | $6.3M / $9.2M / $13M | 92.0% | qualification time |
-| `P6-horn` mm-wave feed horn (Al) | $6.4M / $13M / $23M | $132K / $185K / $252K | 0.0% | yearly benefit |
+| `P1-injector` LOX injector | $37M / $74M / $137M | $3.1M / $4.4M / $6.2M | 1.2% | yearly benefit |
+| `P2-tank` Ti propellant tank | $3.3M / $4.9M / $6.9M | $578K / $797K / $1.1M | 0.0% | yearly benefit |
+| `P3-fuelnozzle` LEAP fuel nozzle tip | $49M / $79M / $112M | $4.6M / $6M / $7.7M | 8.7% | yearly benefit |
+| `P4-pylonbracket` A350 pylon bracket | $913K / $1.7M / $2.9M | $257K / $347K / $468K | 0.0% | yearly benefit |
+| `P5-kickbracket` F-22 kick bracket | $6M / $16M / $38M | $6.5M / $9.6M / $14M | 90.1% | qualification time |
+| `P6-horn` mm-wave feed horn (Al) | $6.4M / $13M / $23M | $130K / $183K / $251K | 0.0% | yearly benefit |
 
-With every other input at its mid value, P5 ranks above P3 whenever P5's qualification time is above 23 months (thread 3's range for P5 is 16-85 months).
+With every other input at its mid value, P5 ranks above P3 whenever P5's qualification time is above 25 months (thread 3's range for P5 is 17-88 months).
 <!-- sensitivity:end -->
 
 Two things follow for thread 5:
@@ -382,8 +390,8 @@ Two things follow for thread 5:
 - **The medians sit above the mid estimates.** For five of the six parts the median spend is above units mid x
   price mid, because their ranges reach further above the mid than below it. A sweep should use the low and high columns, not
   only the mid.
-- **The one assumption that reorders the parts is P5's qualification time.** Thread 3 puts it at 16-85 months.
-  Above about 23 months P5 ranks first. Below that it drops to second, behind P3. For the other five parts, the
+- **The one assumption that reorders the parts is P5's qualification time.** Thread 3 puts it at 17-88 months.
+  Above about 25 months P5 ranks first. Below that it drops to second, behind P3. For the other five parts, the
   yearly benefit matters most. P5's value also rests on its benefit: conventional stock that printing on demand
   would no longer need, valued at the conventional price.
 <!-- edison:end -->
@@ -398,29 +406,76 @@ Two things follow for thread 5:
 It flagged only rounding in the prose: P3's conventional price is rounded to $100, P4's to $10, and some benefits are
 written to two significant figures.
 
+Both Edison audits ran before the two changes below. Those changes are to inputs only, and the formulas they checked
+are the same.
+
+## What the synthesis's consistency check changed
+
+The synthesis of DAL issue 568 ([PR 629](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/629),
+`market/synthesis/CONSISTENCY.md`) found two things to fix in this thread. Both are fixed here (2026-12-18).
+
+**C1: qualification cost and time now come from thread 3's final matrix.** `THREAD3` in `build_part_volumes.py`
+held a copy of `qualification/summary.csv` from PR 585 (`32523ee`), a draft that PR 590 superseded. It now holds the
+final file (`a92010e`). The value formula is unchanged (geometric means of the low and high values), so the values
+below are the ones the check recomputed:
+
+| Part | Qualification cost, low-high: draft → final | Months, low-high: draft → final | Value of a 40% faster qualification, mid |
+|---|---|---|---|
+| `P1-injector` | $761K-$4.21M → $354K-$1.85M | 7.5-21.1 → 9.6-26.6 | $3.33M → $3.94M (+18%) |
+| `P2-tank` | $259K-$1.21M → $258K-$1.19M | 5.9-18.1 → 5.8-17.8 | $784K → $771K (-2%); $714K with C4 |
+| `P3-fuelnozzle` | $2.72M-$24.2M → $2.87M-$24.3M | 12.0-34.8 → 13.0-37.5 | $5.12M → $5.45M (+6%) |
+| `P4-pylonbracket` | $131K-$845K → $120K-$843K | 5.2-15.8 (same) | $317K → $314K (-1%) |
+| `P5-kickbracket` | $57.9K-$367K → $83.1K-$497K | 16.2-85.4 → 16.8-88.0 | $8.17M → $8.45M (+4%) |
+| `P6-horn` | $47.9K-$228K → $51.4K-$188K | 2.5-9.6 (same) | $164K → $163K (-1%) |
+
+P1 moves most: its cost range roughly halves, but its time grows, and time carries more weight in the value. The
+order by value does not change (P5, P3, P1, P2, P4, P6). In the Monte Carlo, P5 ranks first in 90.1% of draws
+(was 92.0%), P3 in 8.7% and P1 in 1.2%. P5 now ranks above P3 when its qualification time is above about 25 months,
+up from 23.
+
+**C4: P2's printed price is now $60K at the mid estimate.** Thread 1 had $40K, from SDL's 2024 estimate; thread 3
+cites SDL's 2025 presentation, "less than $60k in about 16 weeks" for the qualified tank. The check ruled for the 2025
+figure, which is the later statement and the one for the qualified, heat-treated design. The $40K is kept, labeled
+as SDL's 2024 estimate, at the low end of the range:
+
+- total row: printed price $30K / **$40K** / $80K → $30K / **$60K** / $80K, and printed lead time 8-13 → 8-16 weeks
+  (C7 of the check);
+- exact-part row: $30K / **$40K** / $60K → $40K / **$60K** / $60K;
+- annual spend, mid: $3.4M → $5.1M; savings from printing against conventional tanks: $13.6M → $11.9M a year;
+- yearly benefit: $1.95M → $1.78M (the conversion part falls from 0.10 x 85 x ($200K - $40K) = $1.36M to
+  0.10 x 85 x ($200K - $60K) = $1.19M; the mass part stays $0.59M);
+- value of a month sooner: $163K → $148K; value of a 40% faster qualification: $771K → $714K.
+
+Nothing else moved: units, the other parts' prices, spend and benefits, and every segment sum are as before. Thread 5
+(byu-vcl issue 579) reads each total row's units, printed price, annual spend, yearly benefit and value of a month
+sooner, so its copy from `8d87766` is now out of date for P2; it does not use the qualification columns. The
+synthesis's own copy (`market/synthesis/inputs/t1_part_volumes.csv` on PR 629) is also the old file.
+
 ## Open questions
 
 - **Prices without a public source.** No price is published for a production injector (P1), a LEAP nozzle tip (P3)
   or the A350 bracket (P4). All three are estimates built from engine mixes, cost models and an FAA directive's
   parts cost.
-- **P2's price.** SDL's figure of under $40K for a printed tank is its own estimate, not a sale. No price for a
-  conventional small tank is public.
+- **P2's price.** SDL's $60K (2025) is the price it offers for its qualified tank, and its earlier under-$40K (2024)
+  was an estimate; neither is a recorded sale. No price for a conventional small tank is public beyond SDL's remark
+  that one often costs more than $200K.
 - **P4's volume.** How many printed parts each aircraft carries, and whether the 2017 Arconic bracket is still made,
   are not public.
 - **P5's family volume** has no published total. Counts of printed part numbers from DLA and the services would pin
   it down.
 - **What the values leave out.** Readiness and launch schedule are not priced, so the values for P1, P2 and P5
   are low bounds.
-- **P5's qualification time** (thread 3: 16-85 months) is the one input that reorders the parts. Finding out how
+- **P5's qualification time** (thread 3: 17-88 months) is the one input that reorders the parts. Finding out how
   long the Air Force's engineering approval of a printed secondary bracket takes would settle P5's rank.
 - **Edison's literature puts qualification costs above thread 3's.**
-  - P1: $1-5M, against thread 3's $0.76-4.21M.
-  - P2: $0.5-2M, against $0.26-1.21M.
-  - P6: EUR 0.5-2M for a full RF unit, against $48K-229K. Edison also gives more than $1M for the allowables of one
+  - P1: $1-5M, against thread 3's $0.35-1.85M.
+  - P2: $0.5-2M, against $0.26-1.19M.
+  - P6: EUR 0.5-2M for a full RF unit, against $51K-188K. Edison also gives more than $1M for the allowables of one
   material and process alone, which is more than thread 3's whole range for P4-P6. If Edison is right, every
   faster-qualification value here is low. That question is for thread 3 (DAL issue 572).
-- **Thread 3's numbers are drafts.** The value columns move with them. To refresh, update `THREAD3` in
-  `build_part_volumes.py` and rebuild.
+- **Thread 3's numbers are its final matrix** (PR 590, `a92010e`). If thread 3 changes again, the value columns
+  move with it: update `THREAD3` and `THREAD3_COMMIT` in `build_part_volumes.py` and rebuild. The builder checks the
+  snapshot against thread 3's file whenever that commit is in the clone.
 - **What the counts leave out.** Chinese engines and satellites are excluded from P1, P2 and P6, and so are
   Starlink-type broadband constellations.
 
@@ -507,15 +562,16 @@ Every source cited in the CSVs or in this README, with what it was used for (als
 - `rocketlab2025`: [Rocket Lab successfully launches for iQPS, ends 2025 with 21 launches and 100% mission success](https://www.barchart.com/story/news/36733390/rocket-lab-successfully-launches-for-iqps-ends-2025-with-21-launches-and-100-mission-success). Rocket Lab (press release, syndicated), 2025-12. *Used for:* 21 Electron launches in 2025 (incl. 3 HASTE), 16 in 2024; each Electron flies 10 printed Rutherford engines (9 + 1)
 - `satnews_geo2026`: [Commercial geostationary satellite orders rebound to 14 in 2026](https://satnews.com/2026/09/21/commercial-geostationary-satellite-orders-rebound-to-14-in-2026-driven-by-spectrum-transitions/). Satnews, 2026-09-21. *Used for:* commercial GEO orders 6-8 (2024), 10 (2025), 14 (2026 to date); historical norm 15-20 a year
 - `sauber_am`: [Additive Industries and Sauber F1 Team extend technology partnership for metal 3D printing](https://3dprint.com/227804/additive-industries-and-sauber-f1-team-extend-technology-partnership-for-metal-3d-printing/). 3DPrint.com, 2021. *Used for:* 143 metal printed parts on the 2020 car, 304 on the 2021 car; about 1,000 metal AM parts a month (700 AlSi10Mg, 300 Ti64) incl. wind-tunnel and third-party work
+- `sdl_2025`: [Qualification of Titanium 3D-Printed Volume-Optimized Propulsion Tanks for Small Satellites (SDL/25-3921, SDL presentation, Space Dynamics Laboratory Publications 386)](https://digitalcommons.usu.edu/sdl_pubs/386). Space Dynamics Laboratory (Utah State University), 2025. *Used for:* 'Qualified 3D printed tank, more delta-V, for less than $60k in about 16 weeks' (also 'for less than $60k and in less than 16 weeks'), for the heat-treated, qualified half-ESPA design; conventional SmallSat tanks 'Often >$200k' with lead times 'Often 18-24+ months'. P2's printed price mid ($60K) and the high end of its printed lead time (16 weeks), per the ruling in DAL PR 629 (C4). The PDF shows a bot check to the runner; its text was read in thread 3's Edison trajectory (qualification/edison/trajectory.json at a92010e: the $60k and 16-week lines in the pages 33-38 chunk, pqac-00000025; the $200k and 18-24+ month lines in the pages 1-7 chunk, pqac-00000016)
 - `sdl_brochure`: [Small satellite propulsion tanks: volume-optimized metal AM solutions (SDL/24-3291)](https://www.sdl.usu.edu/downloads/brochures/small-satellite-propulsion-tanks.pdf). Space Dynamics Laboratory, 2024. *Used for:* half-ESPA tank 11 L, 400 psi MEOP, 'qualification tested and ready for AI&T'; full-ESPA 50 L; challenges named: 'cost, long lead times'; Velo3D machines and ATI part production
-- `sdl_ssc24`: [Qualification of 3D-printed titanium volume-optimized propulsion tanks for small satellites (SmallSat 2024, SSC24-XI-06)](https://digitalcommons.usu.edu/smallsat/2024/all2024/128). Space Dynamics Laboratory, Velo3D, ATI Additive Manufacturing Products, 2024-08-07. *Used for:* qualification campaign (600 psi proof, 1,875 psi burst, 1,005 cycles, 14.1 Grms), 7.12 kg tank; SDL's estimate of half-ESPA tanks under $40K in 8-12 weeks, from the full paper (viewcontent.cgi?article=5934) as read by the reference-parts catalog through the lab network on 2026-12-13 (catalog P104, source S2); the PDF shows a bot check to the runner, so this thread re-read only the abstract ('significantly faster lead times, yielding a much lower cost')
+- `sdl_ssc24`: [Qualification of 3D-printed titanium volume-optimized propulsion tanks for small satellites (SmallSat 2024, SSC24-XI-06)](https://digitalcommons.usu.edu/smallsat/2024/all2024/128). Space Dynamics Laboratory, Velo3D, ATI Additive Manufacturing Products, 2024-08-07. *Used for:* qualification campaign (600 psi proof, 1,875 psi burst, 1,005 cycles, 14.1 Grms), 7.12 kg tank; SDL's 2024 estimate of half-ESPA tanks under $40K in 8-12 weeks, from the full paper (viewcontent.cgi?article=5934) as read by the reference-parts catalog through the lab network on 2026-12-13 (catalog P104, source S2); the PDF shows a bot check to the runner, so this thread re-read only the abstract ('significantly faster lead times, yielding a much lower cost'). Since DAL PR 629 (C4) the $40K and the 8-12 weeks are kept as an earlier estimate at the low end of P2's printed price and lead time; the mid comes from sdl_2025
 - `spacex_rideshare`: [SpaceX rideshare pricing (rideshare page; 2026 pricing coverage)](https://newspaceeconomy.ca/2026/02/27/spacex-rideshare-pricing-as-of-february-2026-what-it-costs-whats-included-and-how-buyers-budget-a-mission/). SpaceX; New Space Economy, 2025-2026. *Used for:* SSO rideshare $6,000/kg (SpaceX page) to $7,000/kg (2026 missions); used as the value of a kilogram on orbit
 - `stryker_trident`: [Stryker launches next generation Trident II acetabular system](https://stryker.com/us/en/about/news/2018/stryker-launches-next-generation-trident--ii-acetabular-system.html). Stryker, 2018. *Used for:* Tritanium (printed) cup: FDA clearance Oct 2016, limited release 2017, full launch 2018
 - `swissto12_ng`: [SWISSto12 supplies radio frequency products for Northrop Grumman's GEOStar-3 commercial satellite program](https://satnews.com/2024/05/21/swissto12-supplies-radio-frequency-products-for-northrop-grummans-geostar-3-commercial-satellite-program/). Satnews, 2024-05-21. *Used for:* printed one-piece RF feed chains for a GEO prime, qualified Jan 2024
 - `tamu_semi2024`: [Technology in 3D: how additive manufacturing benefits semiconductors](https://engineering.tamu.edu/news/2024/11/technology-in-3d-how-additive-manufacturing-benefits-semiconductors.html). Texas A&M Engineering, 2024-11. *Used for:* AM used in semiconductor equipment by ASML, Applied Materials, Lam Research and Nikon
 - `tank_market_reports`: [Satellite propellant tanks market (Fortune Business Insights; MarketsandMarkets)](https://www.marketsandmarkets.com/Market-Reports/satellite-propellant-tanks-market-195002624.html). market research firms (summaries), 2025-2026. *Used for:* satellite propellant tank market about $0.46B (2025) to $0.73B (2026) a year; scope varies, low-quality source, used only as a cross-check
 - `tepylo2019`: [Laser-based additive manufacturing technologies for aerospace applications (Advanced Engineering Materials, 2019)](https://doi.org/10.1002/adem.201900617). N. Tepylo, X. Huang, P. C. Patnaik (National Research Council Canada), 2019-09. *Used for:* Navy: conventional acquisition of AM-candidate parts 8-28 months, AM target 2-7 weeks (via Edison p5, pages 20-23)
-- `thread3_qual`: [How each part gets qualified: tests, specimen counts, standards, cost and time (DAL issue 572, PR 585), qualification/summary.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/32523ee8/qualification/summary.csv). vertical-cloud-lab/digital-alloy-lab, thread 3 of issue 568, 2026-12-17. *Used for:* per-part conventional qualification cost (sum of test rows) and calendar time (critical path), low and high; snapshot at commit 32523ee8 (values unchanged since 0799ca6e)
+- `thread3_qual`: [How each part gets qualified: tests, specimen counts, standards, cost and time (DAL issue 572, final PR 590), qualification/summary.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv). vertical-cloud-lab/digital-alloy-lab, thread 3 of issue 568, 2026-12-17. *Used for:* per-part conventional qualification cost (sum of test rows) and calendar time (critical path), low and high; snapshot of the final matrix at commit a92010e (replaces PR 585's superseded draft at 32523ee8; DAL PR 629, C1)
 - `tinker_tf33`: [Tinker AFB units produce first 3D printed engine component](https://www.af.mil/News/Article-Display/Article/2298254/tinker-afb-units-produce-first-3d-printed-engine-component/). US Air Force (af.mil), 2020. *Used for:* TF33 anti-ice gasket: administrative lead time 120-136 days conventional against 14-21 days printed (search summary)
 - `velo3d_10k`: [Velo3D annual reports on Form 10-K, FY2021 and FY2023](https://www.sec.gov/Archives/edgar/data/1825079/000182507924000008/velo-20231231.htm). Velo3D (SEC filings), 2022-2024. *Used for:* SpaceX was 28.4% of Velo3D revenue in 2022 and 4.0% in 2023; SpaceX bought about 26 Sapphire systems in 2018-2021 (est., summed from the FY2021 filing)
 - `voestalpine_cc`: [Case study: conformal cooling for a medical container mold](https://voestalpine.com/highperformancemetals/app/uploads/sites/63/2020/01/voestalpine_case-study-medical-container.pdf). voestalpine High Performance Metals, 2020. *Used for:* tool costs of about $28K to $146K per mold depending on volume; 25.6% shorter cycle with conformal cooling
