@@ -30,10 +30,11 @@ dla.mil, aftc.af.mil, metal-am.com and SIG's pages), and the source's note says 
 with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison's excerpts. The few still marked
 as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
-One cell still rests on an Edison summary alone: the standards of WIWeB's paper, whose publisher refuses the runner.
+No cell rests on an Edison summary alone. The last one, the standards of WIWeB's paper, now cites the paper itself,
+through its open copy in the University of the Bundeswehr Munich's repository (its publisher refuses the runner).
 On 2026-12-18 every stored quote was checked against its source, after eight reworded or paraphrased ones were
-replaced with the page's own words. `check_quotes.py --archive` finds 454 of the 531 word for word: 346 on the
-live page and 108 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
+replaced with the page's own words. `check_quotes.py --archive` finds 466 of the 543 word for word: 346 on the
+live page and 120 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
 runner or holds no full text (an Internet Archive snapshot of the same page, or the open full text behind a DOI
 or repository landing page). The same matching finds all 45 quotes from the 2022 MT-LB paper in its open-access
 PDF, which its new host serves only to browser-like clients, and 10 of the 20 from SAGE's 2026 MT-LB paper in the
@@ -42,9 +43,8 @@ excerpts too, split by the paper's second column, and were checked by eye, as wa
 its PDF. Three more were read on the live page through a fetch tool (BAE Systems' spare-parts story and an army.mil
 cold spray story). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
 three on two pages this check couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
-an SME exhibitor page behind a login. Of the 243 web sources cited, five store no quote: a screenshot, Meltio's
-defense page (which doesn't name its part), two papers the runner can't open (Taylor & Francis, which shows a bot
-check even through the lab's tunnel, and Elsevier), and UPI's story, which refuses the runner and has no usable
+an SME exhibitor page behind a login. Of the 243 web sources cited, four store no quote: a screenshot, Meltio's
+defense page (which doesn't name its part), an Elsevier paper the runner can't open, and UPI's story, which refuses the runner and has no usable
 archive copy. `check_numbers.py` then compares the numbers each cell attributes to a
 source with that source's text. Apart from unit conversions, dates, paywalled full texts and numbers read off a
 figure (the AGT1500 repair costs, from a table drawn as an image in the 2023 review's Fig. 4), it found two that
