@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-53 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+54 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 52.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 53.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -198,7 +198,7 @@ Sources: [S1](https://press.siemens.com/global/en/feature/siemens-sets-innovatio
 
 ## Oil and gas: downhole
 
-5 parts.
+6 parts.
 
 ### Baker Hughes LPBF filter screen for a downhole fluid analysis tool (100 um walls)
 
@@ -229,6 +229,14 @@ Sources: [S1](https://bakerhughes.com/case-study/formation-testing-buffer-tube) 
 [<img src="halliburton-hydraulic-manifold-test-valve/render.png" width="640" alt="render of halliburton-hydraulic-manifold-test-valve">](halliburton-hydraulic-manifold-test-valve/RECONSTRUCTION.md)
 
 **Grade D** · Metal AM (type not stated) · Steel (grade not stated) · 84 × 50 × 50 mm · FT-1: 0.3x on D40 · status: development (2016 report; field status not stated) · [`halliburton-hydraulic-manifold-test-valve/`](halliburton-hydraulic-manifold-test-valve/RECONSTRUCTION.md)
+
+Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3D Printing in the Oil Field Kicks Into Production Mode
+
+### Schlumberger (SLB) printed sensor-array housing (about 30% of the forged mass)
+
+[<img src="schlumberger-sensor-array-housing/render.png" width="640" alt="render of schlumberger-sensor-array-housing">](schlumberger-sensor-array-housing/RECONSTRUCTION.md)
+
+**Grade D** · Metal AM (type not stated) · Steel (grade not stated) · 140 × 70 × 70 mm · FT-1: 0.21x on D40 · status: development (2016 report; status not stated) · [`schlumberger-sensor-array-housing/`](schlumberger-sensor-array-housing/RECONSTRUCTION.md)
 
 Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3D Printing in the Oil Field Kicks Into Production Mode
 
