@@ -142,7 +142,8 @@ cracking, gamma-prime fraction and stress-rupture.
   built six times, two trims per build, in six locations ([row](imi-critical-in718-choke-valve-cage/), grade C).
 - Shell printed a 1.5 in Class 150 gate valve in 316L. DNV certified it under the Pressure Equipment Directive with a
   Particular Material Appraisal ([row](shell-bonney-forge-gate-valve-1p5-in-class150/)).
-- Vallourec qualified a WAAM crossover to API 5C5 ([row](vallourec-waam-vam21-crossover-api5c5/)).
+- Vallourec qualified a WAAM crossover to API 5C5 CAL-IV ([row](vallourec-waam-vam21-crossover-api5c5/), grade C, its VAM 21
+  ends from the connection's data sheet).
 - Saipem and Vallourec printed an 11 in. API 6A 10,000 psi welding-neck subsea flange by WAAM in an A694 F65 equivalent
   steel and tested it to DNVGL-ST-B203 AMC 3 ([row](waam-subsea-flange-otc-32364/), grade B from API 6A's table).
 - Baker Hughes has run printed parts in downhole tools since 2016 ([row](baker-hughes-formation-testing-buffer-tube/)).
