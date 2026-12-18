@@ -116,11 +116,13 @@ targets:
     target_type: engine-oem
     relation_to_part: >-
       makes: designs, 3D-prints and hot-fires its own liquid rocket engines in Colorado; its founder said about 2,500
-      printed parts had been integrated into engines and hot-fire tested (2024).
+      printed parts had been integrated into engines and hot-fire tested (2024). Its site now calls its engines and
+      motors more than 80% printed by mass, with thrust chambers, rotating machinery, igniters and solid-motor cases
+      printed in-house (Dec 2026), and says Hadley has flown more than 10 hypersonic test missions.
     role_to_approach: head of additive manufacturing or liquid-engine combustion devices lead
     email_hook: >-
-      Ursa Major prints and hot-fires its own engines, with about 2,500 printed parts hot-fire tested by 2024, so you
-      know which of these features matter.
+      Ursa Major's engines are more than 80% printed by mass, and Hadley has flown more than 10 hypersonic missions,
+      so you know which of these features matter.
     gain: >-
       Small-lot screening of fine printed features (sub-0.5 mm annular gaps, thin posts) with in-situ monitoring and
       Bayesian process optimization could shorten its injector-face development and give defect-versus-parameter data
@@ -139,8 +141,8 @@ targets:
       slot
     likelihood: 4
     likelihood_reason: >-
-      Regional (Colorado) and AM-centric, but likely to treat injector designs as proprietary, and has changed CEOs
-      twice since 2024 (Aug 2024 and early 2026).
+      Regional (Colorado) and AM-centric, but likely to treat injector designs as proprietary, has changed CEOs twice
+      since 2024, and is now focused on defense work while it goes public (2026).
     value: 4
     value_reason: >-
       Makes printed engine hardware (about 2,500 printed parts hot-fire tested by 2024) and is building its own engine
@@ -156,14 +158,23 @@ targets:
     - https://ursamajor.com/blog/meet-draper-ursa-majors-newest-engine
     - >-
       https://aviationweek.com/space/launch-vehicles-propulsion/sierra-space-names-ex-ursa-major-leader-new-ceo
+    - https://ursamajor.com/operations/
+    - https://ursamajor.com/hypersonics/
+    - https://ursamajor.com/media/press-release/ursa-major-to-go-public/
+    - https://ursamajor.com/media/blog/the-avionics-behind-ursa-majors-liquid-engines-and-missile-systems/
     notes: >-
       Active: six sites, and a Longmont site opened 20 Aug 2026. H13, the newest Hadley version, was reported through
       its first hot-fire tests in Mar 2026. The 2024 interview cited was given by the founder, who stepped down as CEO
       in Aug 2024, so no name is given; the next CEO left to lead Sierra Space on 2 Mar 2026. Hadley is LOX/kerosene,
       not LOX/H2 or LOX/CH4. Draper (about 4,000 lbf, hydrogen peroxide/kerosene) is described on Ursa Major's blog
-      only as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL contract.
-      Printed injectors specifically were not confirmed. USPTO's Patent Public Search (18 Dec) lists no US patent or
-      application assigned to Ursa Major, so it has not published its engine designs that way either.
+      only as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL
+      contract. Printed injectors specifically were not confirmed. USPTO's Patent Public Search (18 Dec) lists no US
+      patent or application assigned to Ursa Major, so it has not published its engine designs that way either. Its
+      site (read 18 Dec 2026) now presents it as a weapons and space systems company (hypersonics, solid rocket
+      motors, space mobility) with additive manufacturing in Youngstown, Ohio; in Aug 2026 it agreed to go public by
+      merging with a SPAC, Bleichroeder Acquisition Corp. III, and its Dec 2026 blog still describes in-house liquid
+      engines (Draper). Its operations page lists printed thrust chambers, rotating machinery, igniters and motor
+      cases, but not injectors.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
