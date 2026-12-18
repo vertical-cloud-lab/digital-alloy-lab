@@ -96,7 +96,13 @@ Manufacturing, 2018, now *Requirements for Additive Manufacturing*,
 DNV ([DNV-ST-B203](https://www.dnv.com/energy/standards-guidelines/dnv-st-b203-additive-manufacturing-of-metallic-parts/),
 first issued 2019, latest edition 2025-11), Lloyd's Register
 ([Guidance Notes for the manufacture, testing and certification of AM metallic parts](https://www.lr.org/en/knowledge/lloyds-register-rules/guidance-notes/guidance-notes-for-the-manufacture-testing-and-certification-of-additive-manufactured-metallic-parts/)),
-and Bureau Veritas, which certified the first printed propellers (the WAAMpeller in 2017 and the *Andromède* propeller in 2021). In the catalog, `regulator` names
+and Bureau Veritas, which certified the first printed propellers (the WAAMpeller in 2017 and the *Andromède* propeller in 2021). Since March 2025
+the class societies also share a common baseline, IACS
+[Rec. 186](https://www.iacs.org.uk/resolutions/recommendations/181-200/rec-186), *Additively manufactured metallic
+parts for marine and offshore applications*. It covers powder bed fusion, DED and binder jetting, sorts parts into
+three testing levels (AM Levels 1 to 3) by criticality, and builds on ISO/ASTM 52900, AWS D20.1 and IACS's welding
+and materials requirements (UR W) ([VoxelMatters, 2025-03-31](https://www.voxelmatters.com/iacs-publishes-new-recommendation-for-marine-3d-printing/)).
+It is a recommendation, which each society adopts into its own rules. In the catalog, `regulator` names
 NAVSEA, the class society, or "none stated".
 
 ## Service conditions by system
