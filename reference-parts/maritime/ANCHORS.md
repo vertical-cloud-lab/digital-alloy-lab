@@ -21,9 +21,9 @@ builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they 
 |---|---|---|---|
 | **Lead parts** | 2-inch CuNi tailpiece, the first printed SUBSAFE Level I part (shipped Oct 2026); SSN 802 deck drain; Seawolf flushing-water PRV body | Marotta MV286A chilled-water valve body (IN625, USS *Sampson*, the first printed parts with NSNs); Valland compact DBB valve (super duplex, offshore) | ventilation diffusers (USS *Nevada*, USS *Kentucky*); phone cap and air test fitting printed aboard USS *San Diego*; the French Navy's shaft-bearing oil scraper (AddUp, tested aboard) |
 | **Buyers** | the Navy's submarine and maritime industrial base offices and its AM center in Danville; Electric Boat, Newport News and the four public yards; module builders; valve makers that print for the Navy | Navy program offices and fleet maintenance, DLA once a body has an NSN; Navy and offshore valve makers; offshore operators with obsolete valves | submarine and surface maintenance activities, ships with printers aboard, Marine Corps depots, allied navies |
-| **Volume a year** (estimate) | about 100 to 300 parts for new boats, plus a similar number of repair spares | tens to low hundreds of bodies in the surface fleet, plus a similar number offshore | a few hundred to a few thousand small parts |
-| **Price each** (estimate) | $2,000 to $20,000 (more for valve bodies) | $3,000 to $15,000 | $300 to $3,000 |
-| **Cited demand signal** | castings take about 17 months, printed tailpieces under five weeks; PPD 802-8436658 (Aug 2026) opens cast-to-printed substitution | the printed body cut a 29-week lead time by 70 % and passed shock and vibration tests | a 40-week quote replaced by a part delivered in 19 days; ten diffusers were "the first significant Navy procurement of metal additive parts" |
+| **Volume a year** (estimate) | about 100 to 300 parts for new boats, plus a similar number of repair spares; the Navy forecasts about 1,600 printed parts a year by 2030 across all alloys (company-reported letter of intent) | tens to low hundreds of bodies in the surface fleet, plus a similar number offshore | a few hundred to a few thousand small parts; DLA has stocked 30 printed diffusers for Ohio-class boats |
+| **Price each** (estimate) | $2,000 to $20,000 for small fittings (more for valve bodies); published orders for large wire-arc CuNi and NAB parts work out to about $120,000 to $370,000 each | $3,000 to $15,000 | $300 to $3,000 |
+| **Cited demand signal** | castings take about 17 months, printed tailpieces under five weeks; PPD 802-8436658 (Aug 2026) opens cast-to-printed substitution; about 70 % of critical submarine suppliers are single or sole sources | the printed body cut a 29-week lead time by 70 % and passed shock and vibration tests; NAVSEA's three printed-alloy specifications (Jan 2026) cut testing by more than 60 % | a 40-week quote replaced by a part delivered in 19 days; ten diffusers were "the first significant Navy procurement of metal additive parts" |
 | **New alloy would** | widen the supplier base: a CuNi 70/30 or 90/10 powder and process that meet the existing specification and print dense at modest laser power | cut cost against IN625: super duplex, Ni-Cu or titanium bodies for seawater; NACE-compliant nickel alloys for sour gas | let printed aluminum go where AlSi10Mg is not accepted: an Al-Mg(-Sc/Zr) alloy with 5xxx seawater resistance |
 | **Faster qualification would** | qualify a family of fittings once (one alloy, one wall range) instead of part by part | qualify a body family on one twin-campaign data package | keep printers aboard and ashore consistent; approval is already local |
 | **Lab fit** | atomizer CuNi powder; full-size FT-1 slabs of the tailpiece, deck drain and PRV body (T3) | the nickel work (IN625, IN718) and 316L, FT-1's second powder; full-size slabs of the MV286A, Valland and PRV bodies (T3) | AlSi10Mg is FT-1's first powder; whole parts at 0.75x to 0.93x and a full-size slab of the oil scraper (T3); atomizer for Al-Mg-Sc/Zr |
@@ -105,13 +105,45 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
   from start to finish under the Navy's new AM standards, and is backed by underwater-explosion shock tests of a
   separate printed tailpiece
   ([3DPrinting.com, Nov 2026](https://3dprinting.com/news/fairbanks-morse-defense-ships-first-3d-printed-subsafe-level-i-submarine-part/)).
+- *How many, so far (cited):*
+  - Two printed metal parts were installed on submarines before 2024 and eight in 2024, and 33 were planned for
+    USS *Michigan*'s 2025 overhaul, according to a Navy program official
+    ([Breaking Defense, Nov 2024](https://breakingdefense.com/2024/11/navy-needs-industry-all-in-on-3d-printing-parts-for-subs-or-else/)).
+  - The Danville center had printed more than 270 parts by April 2025 (more than 350 in the written statement, with
+    over 900 days of delay saved and 50 more parts planned for 2025). The same testimony says about 70 % of the
+    submarine program's critical suppliers are single or sole sources
+    ([Senate Seapower hearing, 8 Apr 2025](https://www.govinfo.gov/content/pkg/CHRG-119shrg62647/html/CHRG-119shrg62647.htm)).
+  - In June 2026 the Chief of Naval Operations said the Navy had "placed nearly 120 additive manufacturing parts into
+    development, installed 20", eliminating more than 1,400 days of delay
+    ([DVIDS, 30 Jun 2026](https://www.dvidshub.net/news/569018)).
+- *How many, planned (cited, company-reported):* a non-binding Navy letter of intent to AML3D (27 June 2025) forecasts
+  "approximately 1,600 additively manufactured components annually by 2030", about 400 in FY2026 if the materials are
+  certified, and up to 100 large metal printers in bronze, nickel, stainless steel and titanium
+  ([3D Printing Industry, Jul 2025](https://3dprintingindustry.com/news/us-navy-outlines-additive-manufacturing-expansion-with-aml3d-in-letter-of-intent-241563/)).
+  We have not seen it in a Navy document. It covers the whole maritime industrial base and every alloy, so it is an
+  upper bound for copper-nickel; a later report words it as "up to 1,600 different components", which may mean part
+  numbers rather than parts.
+- *Published order values (cited; the per-part figures are our division):*
+  - three large high-pressure CuNi fluid-control parts for Austal USA, about AU$0.5 million (about US$358,000), so
+    about US$120,000 each ([Defence Connect, Sep 2026](https://www.defenceconnect.com.au/naval/18883-aml3d-signs-initial-production-parts-order-for-us-navy-submarines));
+  - five obsolete, "high demand, non-safety critical" NAB parts, AU$2.61 million (US$1.84 million), about
+    US$370,000 each ([AML3D ASX announcement, 26 Mar 2026](https://announcements.asx.com.au/asxpdf/20260326/pdf/06xtqd98nvwtk6.pdf));
+  - one NAB prototype of about a tonne for BlueForge Alliance, US$0.6 million
+    ([3D Printing Industry, Oct 2023](https://3dprintingindustry.com/news/aml3d-announces-a-new-0-6-million-component-order-to-support-the-us-navys-submarine-program-225121/)).
+
+  These are wire-arc parts of hundreds of kilograms, so they bound the top of the price range; they say little about
+  small fittings. The January 2025 tailpiece order gives no part count. DoD has put more than $10 billion into the
+  submarine industrial base since FY2018 ([GAO-26-109068, Apr 2026](https://files.gao.gov/reports/GAO-26-109068/index.html)),
+  but we found no budget line for printed parts alone, and no public count of castings or CuNi fittings per boat.
 - *Volume (estimate):* a submarine's seawater systems are copper-nickel throughout; we assume a few thousand cast or
   forged CuNi and bronze fittings, flanges, strainers and valve bodies per boat. If 1 to 2 % of them move to printed
   parts, that is about 30 to 100 parts per new boat, or roughly 100 to 300 a year at three boats a year, plus a
-  similar number of overhaul and repair spares for the roughly 65 submarines in service (approximate).
-- *Price (estimate):* $2,000 to $20,000 per printed, machined and inspected fitting (5 to 30 kg of CuNi, machine
-  hours, radiography or CT, first-article paperwork), more for valve bodies. That puts the addressable spend at
-  roughly $1 million to $10 million a year at first, growing with the substitution rate.
+  similar number of overhaul and repair spares for the roughly 65 submarines in service (approximate). That is about
+  a tenth of the 1,600-a-year forecast above, which fits CuNi being one of several alloys.
+- *Price (estimate):* $2,000 to $20,000 per small printed, machined and inspected fitting (5 to 30 kg of CuNi, machine
+  hours, radiography or CT, first-article paperwork), more for valve bodies, against roughly $120,000 to $370,000
+  for the large wire-arc parts above. That puts the addressable spend for small fittings at roughly $1 million to
+  $10 million a year at first, growing with the substitution rate.
 
 **What a new alloy or faster qualification would change.**
 - *Alloy.* The parts are CuNi 70/30 (C71500) or 90/10 (C70600) to replace cast or wrought parts of the same
@@ -165,6 +197,12 @@ operators replacing obsolete or long-lead valves (Vår Energi, Woodside, TotalEn
   ([Marotta, July 2025](https://marotta.com/marotta-reduces-lead-time-70-with-first-additive-manufactured-valve-aboard-a-u-s-navy-destroyer/)).
   USS *Sampson* operates three of them, and they were the first printed parts to receive manufacturer part numbers
   and National Stock Numbers (MIB program via DVIDS, above).
+- *Cited, offshore:* Equinor needed five hydraulic valve blocks for the Oseberg Field Centre, about 40 weeks to make
+  conventionally against 10 printed, and its printed Norne flange went from 40 weeks to 10
+  ([Equinor, May 2023](https://equinor.com/magazine/3d-printing)). Equinor's page does not say how many part numbers
+  it screened or printed.
+- *Not found:* how many valves a DDG 51 carries, DLA demand for cast valve bodies, or any published price for a printed
+  valve body, so the volume and price below stay estimates.
 - *Volume (estimate):* the Arleigh Burke class has about 70 ships in service (approximate), each with dozens of small chilled-water,
   seawater and hydraulic valves whose cast bodies are going obsolete; we assume tens to low hundreds of printed
   valve bodies a year across the surface fleet once one body type has an NSN, plus a similar number offshore.
@@ -181,7 +219,11 @@ operators replacing obsolete or long-lead valves (Vår Energi, Woodside, TotalEn
   usually costs more per kilogram than IN625, but the body weighs about half as much.
 - *Qualification.* The Navy route is now proven for one body (shock, vibration, part number, NSN). Qualifying a
   family of bodies (one alloy, one process, a range of wall thicknesses and port sizes) on a twin-campaign data
-  package, instead of one part number at a time, is the change that would turn three valves into hundreds.
+  package, instead of one part number at a time, is the change that would turn three valves into hundreds. NAVSEA is
+  moving that way: in January 2026 it released three material specifications for printed alloys (MIL-PRF-32802,
+  -32803 and -32804) and cut its testing requirements by more than 60 %
+  ([DVIDS, 21 Jan 2026](https://www.dvidshub.net/news/printable/556479)). A twin campaign that shows a new alloy or
+  process meets one of those specifications would reach every body in the family at once.
 
 **How it fits the lab.** IN625 and IN718 are in the lab's nickel work, and 316L is FT-1's second powder. The MV286A
 body (125 x 74 x 83 mm in our model) is larger than FT-1's beds, so the test piece is an 11 mm slab through the flow
@@ -222,10 +264,18 @@ via DVIDS above), depots such as the Marine Depot Maintenance Command, and navie
   The hangar-door proximity-switch bracket shows the lead-time case for small sustainment parts: a 40-week quote
   replaced by a part designed, tested and delivered in 19 days
   ([NSWC Philadelphia via DVIDS](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award)).
+- *Repeat buys and printing at sea (cited):* the Defense Logistics Agency placed a stock order for 30 printed metal
+  air diffusers for Ohio-class submarines with a printing service provider (alloy not stated), the first repeat buy
+  of this part type we found
+  ([SIB program, 2025 Year in Review](https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf);
+  read only as a search excerpt, because the page refuses the runner). The program's AM page counts "101 approved AM
+  parts installed on ships and submarines" ([SIB program](https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx); search
+  excerpt, undated). At RIMPAC 2026 a cold spray printer made 32 metal parts, 8 of them aboard MV *Asterix* and 24
+  ashore ([3D Printing Industry, Aug 2026](https://3dprintingindustry.com/news/us-joint-effort-tests-at-sea-metal-3d-printing-rimpac-2026-254255/)).
 - *Volume (estimate):* a submarine's ventilation system has on the order of a hundred supply and exhaust diffusers
   and grilles; obsolete castings and stampings among them, across about 65 submarines plus the surface fleet's
   habitability spares, suggest a few hundred to a few thousand small aluminum parts a year once one design is on
-  contract.
+  contract. DLA's stock order of 30 diffusers is consistent with the low end of that range for a single part type.
 - *Price (estimate):* $300 to $3,000 per diffuser or bracket; small parts, but many of them, and each one that waits
   for a casting keeps a space or a system out of service.
 

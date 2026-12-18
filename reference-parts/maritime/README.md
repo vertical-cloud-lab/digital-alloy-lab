@@ -55,7 +55,11 @@ stated envelope (or a typical part of its class) and a plausible shape. FT-1's b
 - Two parts on nuclear-powered ships are kept because their sources place them outside the propulsion plant or say
   nothing that ties them to it: the CVN 80 valve manifold (HII: a pump-room manifold that distributes one fluid to
   several points on the ship) and the PL114 copper-nickel angle valve for USS *Pennsylvania* (SSBN 735) (Seapower:
-  the system is not named). If either turns out to be in the reactor or propulsion plant, it should be dropped.
+  the system is not named). If either turns out to be in the reactor or propulsion plant, it should be dropped. The
+  cold spray repairs of hydraulic actuators on USS *Wyoming* (SSBN 742) and USS *Seawolf* (SSN 21) are kept on the
+  same basis: their sources say hydraulic actuators and nothing that places them in the propulsion plant. The USS
+  *George H.W. Bush* pump shaft is screened out instead (below), because a carrier "water pump" could be a
+  propulsion-plant pump.
 
 ## Context: who approves a printed part at sea
 
@@ -154,6 +158,7 @@ around the vertical axis so the parts behind the manifold and pump show; every f
 | Pressure-regulating valve body for VACCO (Penn United, July 2026) | same maker, copper-nickel and program as the cataloged Seawolf PL-30 PRV body; no hull or part number to tell them apart | trade press |
 | Parts not named: Babcock's Project Tampa parts, the hatch knob printed aboard MV *Asterix* at RIMPAC 2026 (installation not stated), Wärtsilä's "critical engine component", the POSH *Teal* trial (planned), Navantia's ventilation grilles on *Monte Udala* (material not stated), the Spanish Navy's Rota center, ABB Turbocharging's printed spares, the cold spray repairs on USS *Hyman G. Rickover*, USS *North Dakota*, USS *Virginia* (a "deck plate") and USS *San Francisco* (a "seawater component"), the "30+ parts installed" by the Navy's AM Center of Excellence, APL's wire-laser DED part for an amphibious ship, and a sanitation-system valve at Bangor that was only scheduled for installation | no part, ship or status named well enough to catalog or reconstruct | the retry's search notes (issue 574) |
 | Shore-side or onshore parts: 3D Metalforge heat-exchanger tubes at Shell's Jurong Island site, an Equinor/Fieldmade fan, a Shell clamp | not on a ship or offshore installation (or the site is not stated). A 2022 trade article says the Shell heat-exchanger parts went to "one of its offshore facilities" without naming it, so they stay out until a source names an offshore unit | the retry's search notes; [3D Printing Industry, 2022](https://3dprintingindustry.com/news/shell-reaps-cost-and-lead-time-benefits-of-3d-printing-obsolete-parts-207955/) |
+| Five hydraulic valve blocks for Equinor's Oseberg Field Centre (2023: about 40 weeks conventionally, 10 printed) | maker, process, material and installation not stated; the page shows only a polymer replica used to check the model | [Equinor, May 2023](https://equinor.com/magazine/3d-printing) |
 | Guide bar, Wilhelmsen Ships Service with Ivaldi (2018) | cast from a 3D printed pattern, not printed in metal (Wilhelmsen's flyer compares a printed pattern with a wooden one); a 2020 review describes it as printed low-alloy steel | [Wilhelmsen/Ivaldi flyer, 2018](https://wilhelmsen.com/contentassets/e377d35e1a7b41f8a7648b2833c644bd/wss_ivaldi_3d-printing-flyer_apr-2018.pdf); [Ziółkowski and Dyl, 2020](https://doi.org/10.3390/machines8040084) |
 | Hatch grates printed by Navantia | no ship, material or status stated; DNV says only that Navantia prints them because iron casting costs too much | [DNV](https://www.dnv.com/expert-story/maritime-impact/Additive-manufacturing-makes-spare-parts-easily-available-for-yachts/) |
 | Lab, trial or process only: Tru-Marine's turbocharger nozzle ring (lab), the Royal Netherlands Navy's Zetamix trial, Kongsberg Ferrotech's subsea repair process (in qualification, no part named), a SPEE3D bronze propeller demonstrator | no part in service, qualified or in qualification testing | the retry's search notes; [Edison wave 3](edison/) |
@@ -206,6 +211,17 @@ The resume run (18 December 2026) went after sources not in English and the part
   RAMLAB bollards (the installed photo, scaled) went from grade D to C, and the Kawasaki MMA connector was redrawn to
   the form its photo shows. Most other grade D parts were checked again for a photo with a known scale; the reasons
   they stay at D are in each `RECONSTRUCTION.md`.
+
+The second attempt of the resume run (18 December 2026) searched for demand figures for the anchors and for parts
+announced from October to December 2026 (24 web searches by one research subagent, listed in the PR thread). It found
+no new catalogable part: the Portsmouth flange, the FMD tailpiece, the AML3D and Austal CuNi parts, QinetiQ's work
+for HMS *Anson*, the hatch knob made aboard *Asterix* and the Pelagus standpipe for *Tysla* were already cataloged
+or screened out, Portsmouth's bulb remover is polymer, and AML3D's printers for Northrop Grumman and Newport News are
+machines, not parts. Equinor's Oseberg valve blocks are screened out above. Pages on navy.mil, navsea.navy.mil,
+secnav.navy.mil, news.usni.org, metal-am.com and marinelink.com refused the runner, so a few figures in
+[`ANCHORS.md`](ANCHORS.md) come from search excerpts and say so. Edison wave 5 asked for published data on printed
+copper-nickel and for parts described in NSRP, ASNE, SNAME and fleet maintenance symposium papers, Naval
+Postgraduate School theses and patents ([`edison/`](edison/)).
 
 Still thin:
 
