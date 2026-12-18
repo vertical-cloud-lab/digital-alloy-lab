@@ -20,22 +20,26 @@
   "source": "out/monitor.md, out/monitor_headC.md; BOM rows R01-R05"
  },
  "seal_plate_underside": {
-  "W_pushing_at_10deg": 542,
-  "band_radius_mm": [117, 155],
-  "band_azimuth_deg_from_push": [-38, 38],
-  "W_pushing_at_15deg": 111,
-  "band_radius_mm_at_15deg": [88, 155],
+  "W_pushing_at_10deg_most": 703,
+  "W_pushing_at_10deg_straight_low_bead": 542,
+  "band_radius_mm": [118, 155],
+  "band_azimuth_deg_from_push": [-50, 56],
+  "W_pushing_at_15deg_most": 180,
+  "band_radius_mm_at_15deg": [86, 155],
+  "band_azimuth_deg_from_push_at_15deg": [-62, 66],
   "advice": "a dump in that band: metal, heat-sunk or water-cooled, dark and rough (black anodize or a ceramic coat), not a mirror; or work at 15 deg",
-  "source": "out/cad_clearance_headC.json (cad_clearance.py; parts simplified: estimate)"
+  "source": "out/cad_clearance_headC.json, push_sector (all 27 push beads, p1-p99 of the plate hits; cad_clearance.py; parts simplified: estimate)"
  },
- "keep_out_cone": {
+ "keep_out_zone": {
   "apex": "the pool (the powder focus)",
-  "polar_deg_from_vertical": [15, 45],
-  "azimuth_deg_from_push": [-60, 60],
-  "escaping_light_pushing_at_10deg_p1_p99": {"polar_deg": [23.1, 36.7], "azimuth_deg": [-49.2, 49.9], "W": 869},
+  "polar_deg_from_vertical": [15, 90],
+  "azimuth_deg_from_push": [-110, 110],
+  "escaping_light_push_sector_p1_p99": {"10deg": {"polar_deg": [24, 88], "azimuth_deg": [-88, 105]}, "15deg": {"polar_deg": [18, 89], "azimuth_deg": [-86, 101]}},
+  "near_horizontal": {"over_60deg_from_vertical_most_W_one_bead": 694, "peak_W_per_cm2_at_300mm": 91, "from": "tall beads (1.8 x 0.8 mm), the kind a thin wall needs"},
   "bare_polished_plate_at_10deg": {"W": 811, "polar_deg": [28.0, 32.7], "azimuth_deg": [-5.4, 5.4], "peak_W_per_cm2_at_300mm": 217},
-  "rule": "no polymer (hoses, boot, bellows, cable) inside the cone below the seal plate; route the -X side's hoses up along the head body; the chamber wall the cone reaches needs a dump",
-  "source": "out/cad_clearance_headC.json; the cone's margins are an estimate"
+  "rule": "no polymer (hoses, cables, boot, bellows) in the zone below the seal plate; route the -X side's hoses up along the head body; the chamber wall the zone reaches, at and above the work's height on the push side, needs a dump; a viewing window there must be rated for the irradiance",
+  "replaces": "the 15-45 deg, +-60 deg keep-out cone given earlier, which covered only the low bead on a plate",
+  "source": "out/cad_clearance_headC.json, push_sector; the zone's margins are an estimate"
  },
  "thermostats": {
   "where": ["QBH receiver", "nozzle holder (its 34 mm bore can take 850 W from a smooth pool dish at 10 deg, 696 W at 15 deg, and 170-540 W from the same dishes rippled, none of which the photodiode sees)"],

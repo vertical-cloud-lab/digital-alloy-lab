@@ -195,23 +195,30 @@ def main():
           f"outside {KEEP_OUT['polar'][0]:.0f}-{KEEP_OUT['polar'][1]:.0f}° from vertical and ±{KEEP_OUT['azimuth']:.0f}° "
           "of the push direction (README §7's keep-out cone).\n",
           "| Tilt | Escaping, mean (W) | Escaping: polar p1 / p50 / p99 | azimuth p1 / p50 / p99 | Outside the cone: "
-          "pooled / worst bead | Worst bead for it | Most on the seal plate, one bead (W) | Most on the head body | "
-          "Most on the boot and collar |",
-          "|---:|---:|---|---|---|---|---:|---:|---:|"]
+          "pooled / worst bead | Worst bead for it | Over 60° from vertical: pooled / most, one bead | Peak at 300 mm, "
+          "one bead (W/cm2) | Most on the seal plate, one bead (W) | Most on the head body | Most on the boot and "
+          "collar |",
+          "|---:|---:|---|---|---|---|---|---:|---:|---:|---:|"]
     for t in sector:
         L.append(f"| {t['tilt']}° | {t['escaping_mean_W']:.0f} | "
                  + " / ".join(f"{x:.0f}" for x in t["escaping_polar_deg_p1_p50_p99"]) + " | "
                  + " / ".join(f"{x:.0f}" for x in t["escaping_azimuth_deg_p1_p50_p99"]) + " | "
                  f"{t['outside_cone_share_pooled'] * 100:.1f} % / {t['outside_cone_worst']['share'] * 100:.0f} % "
                  f"({t['outside_cone_worst']['W']:.0f} W) | {t['outside_cone_worst']['bead']} | "
+                 f"{t['over_60deg_share_pooled'] * 100:.1f} % / {t['over_60deg_most_W']:.0f} W | "
+                 f"{t['peak_W_per_cm2_at_300mm_most']:.0f} | "
                  f"{t['most_W']['seal plate']:.0f} | {t['most_W']['head body']:.0f} | "
                  f"{t['most_W']['boot'] + t['most_W']['boot collar']:.0f} |")
-    L += ["", "By setting (escaping light, pooled over shapes and directions): polar p1 / p50 / p99, and the share "
-          "outside the cone:", ""]
+    L += [""] + [f"- {t['tilt']}°: on the seal plate, pooled over the beads: radius "
+                 + " / ".join(f"{x:.0f}" for x in t["plate_hit_r_mm_p1_p50_p99"]) + " mm, azimuth "
+                 + " / ".join(f"{x:.0f}" for x in t["plate_hit_azimuth_deg_p1_p50_p99"]) + "° (p1 / p50 / p99)"
+                 for t in sector if t["plate_hit_r_mm_p1_p50_p99"]]
+    L += ["", "By setting and by shape (escaping light, pooled over the rest): polar p1 / p50 / p99, the share outside "
+          "the cone, and the share over 60° from vertical:", ""]
     for t in sector:
         L.append(f"- {t['tilt']}°: " + "; ".join(
-            f"{m}: {' / '.join(f'{x:.0f}' for x in v['polar_p1_p50_p99'])}°, {v['outside_cone_share'] * 100:.1f} %"
-            for m, v in t["by_setting"].items()))
+            f"{m}: {' / '.join(f'{x:.0f}' for x in v['polar_p1_p50_p99'])}°, {v['outside_cone_share'] * 100:.0f} %, "
+            f"{v['over_60deg_share'] * 100:.0f} %" for m, v in t["by_group"].items()))
     (HERE / "out" / H.out_name("cad_clearance", WHICH, ext=".md")).write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
@@ -223,6 +230,7 @@ def push_sector(h, cu):
     seed = 900
     for tilt in (10, 15):
         pol_all, az_all, w_all, per, by_set = [], [], [], [], {}
+        pr_all, pa_all, pw_all = [], [], []               # where the light meets the seal plate, pooled
         for mode in MODES:
             for shape in SHAPES:
                 for az0 in SECTOR_AZIMS:
@@ -231,7 +239,7 @@ def push_sector(h, cu):
                                   hatch=1.2, tilt_deg=tilt, azim_deg=az0, **SHAPES[shape])
                     tal, ex = H.run(h, work, n=N_SECTOR, seed=seed, record=True)
                     esc = ex["escape"]
-                    lab, d_s, _ = classify(esc, work, h)
+                    lab, d_s, at_plate = classify(esc, work, h)
                     up = d_s[:, 2] > 0
                     # azimuth from the push direction (the travel), as in the named cases: 0 = the way the beam points
                     beam = work.to_s(np.array([[0.0, 0.0, -1.0]]))[0]
@@ -243,15 +251,29 @@ def push_sector(h, cu):
                              (np.abs(az) <= KEEP_OUT["azimuth"])
                     parts = {k: float(esc.w[(lab == k) & up].sum())
                              for k in ("head body", "boot collar", "boot", "seal plate", "clear")}
+                    # irradiance 300 mm from the pool, all the escaping light: 2° x 2° direction bins, as above
+                    hb, _, _ = np.histogram2d(pol, az, bins=[np.arange(0, 92, 2), np.arange(-180, 182, 2)], weights=w)
+                    area_cm2 = (300 * math.radians(2)) ** 2 / 100 * np.sin(np.radians(np.arange(1, 91, 2)))[:, None]
+                    low = pol > 60.0                              # near the horizontal: under the plate's rim, out
                     per.append(dict(bead=f"{mode}, {shape}, {az0}°", escaping_W=round(float(w.sum()), 1),
                                     outside_W=round(float(w[~inside].sum()), 1),
                                     outside_share=round(float(w[~inside].sum() / max(w.sum(), 1e-9)), 4),
+                                    over_60deg_W=round(float(w[low].sum()), 1),
+                                    peak_W_per_cm2_at_300mm=round(float((hb / np.maximum(area_cm2, 1e-9)).max()), 1),
                                     parts_W={k: round(v, 1) for k, v in parts.items()}))
                     pol_all.append(pol), az_all.append(az), w_all.append(w)
-                    b = by_set.setdefault(mode, dict(pol=[], w=[], out=0.0, tot=0.0))
-                    b["pol"].append(pol), b["w"].append(w)
-                    b["out"] += float(w[~inside].sum())
-                    b["tot"] += float(w.sum())
+                    mp = (lab == "seal plate") & up
+                    if mp.any():
+                        xy = at_plate[mp]
+                        pr_all.append(np.hypot(xy[:, 0], xy[:, 1]))
+                        pa_all.append((np.degrees(np.arctan2(xy[:, 1], xy[:, 0]) - phi_b) + 180.0) % 360.0 - 180.0)
+                        pw_all.append(esc.w[mp])
+                    for key, grp in (("setting", mode), ("shape", shape)):
+                        b = by_set.setdefault((key, grp), dict(pol=[], w=[], out=0.0, tot=0.0, low=0.0))
+                        b["pol"].append(pol), b["w"].append(w)
+                        b["out"] += float(w[~inside].sum())
+                        b["tot"] += float(w.sum())
+                        b["low"] += float(w[low].sum())
         pol, az, w = np.concatenate(pol_all), np.concatenate(az_all), np.concatenate(w_all)
         inside = (pol >= KEEP_OUT["polar"][0]) & (pol <= KEEP_OUT["polar"][1]) & (np.abs(az) <= KEEP_OUT["azimuth"])
         worst = max(per, key=lambda r: r["outside_W"])
@@ -261,13 +283,21 @@ def push_sector(h, cu):
             escaping_azimuth_deg_p1_p50_p99=[round(x, 1) for x in wpct(az, w, (0.01, 0.5, 0.99))],
             outside_cone_share_pooled=round(float(w[~inside].sum() / w.sum()), 4),
             outside_cone_worst=dict(bead=worst["bead"], W=worst["outside_W"], share=worst["outside_share"]),
+            over_60deg_share_pooled=round(float(w[pol > 60.0].sum() / w.sum()), 4),
+            plate_hit_r_mm_p1_p50_p99=[round(x, 0) for x in wpct(np.concatenate(pr_all), np.concatenate(pw_all),
+                                                                  (0.01, 0.5, 0.99))] if pr_all else None,
+            plate_hit_azimuth_deg_p1_p50_p99=[round(x, 0) for x in wpct(np.concatenate(pa_all), np.concatenate(pw_all),
+                                                                         (0.01, 0.5, 0.99))] if pr_all else None,
+            over_60deg_most_W=max(r["over_60deg_W"] for r in per),
+            peak_W_per_cm2_at_300mm_most=max(r["peak_W_per_cm2_at_300mm"] for r in per),
             most_W={k: round(max(r["parts_W"][k] for r in per), 1)
                     for k in ("head body", "boot collar", "boot", "seal plate", "clear")},
-            by_setting={m: dict(polar_p1_p50_p99=[round(x, 1) for x in wpct(np.concatenate(v["pol"]),
-                                                                              np.concatenate(v["w"]),
-                                                                              (0.01, 0.5, 0.99))],
-                                outside_cone_share=round(v["out"] / max(v["tot"], 1e-9), 4))
-                        for m, v in by_set.items()},
+            by_group={f"{k[0]} {k[1]}": dict(polar_p1_p50_p99=[round(x, 1) for x in wpct(np.concatenate(v["pol"]),
+                                                                                         np.concatenate(v["w"]),
+                                                                                         (0.01, 0.5, 0.99))],
+                                             outside_cone_share=round(v["out"] / max(v["tot"], 1e-9), 4),
+                                             over_60deg_share=round(v["low"] / max(v["tot"], 1e-9), 4))
+                      for k, v in by_set.items()},
             beads_detail=per))
         print(f"push sector {tilt}°: pooled outside the cone {res[-1]['outside_cone_share_pooled'] * 100:.1f} %, "
               f"worst {worst}", flush=True)

@@ -65,9 +65,11 @@ scripts here, a sourced value (linked), or marked *estimate*.
   warms about 440 K, conduction only.
   - The return at most doubles that, and pushing at 10° adds nothing.
   - The copper nozzle absorbs at most 95 W, under 1 K on its cooling water.
-  - 600-900 W leaves the head region into the chamber in every deposition case. On the CAD child's head, in a 10°
-    push, about 540 W of it lands on the seal plate's underside, in a band 117-155 mm from the axis. That calls
-    for a dump there, or a 15° tilt (110 W) (§3, §7).
+  - 600-900 W leaves the head region into the chamber in every deposition case. Where it goes depends on the
+    bead. On the CAD child's head, pushing at 10°, a low, wide bead sends up to 700 W onto the seal plate's
+    underside, in a band 118-155 mm from the axis; that calls for a dump there, or a 15° tilt (at most 180 W). A
+    tall bead, the kind a wall needs, sends most of it out within 30° of the horizontal instead: up to 690 W, at
+    up to 90 W/cm² 300 mm away. So everything ahead of and beside the pool, below the plate, must be metal (§3, §7).
 - **For the coaxial-head CAD (PR 531):** a 10° working tilt, on a mount that reaches 0-15°. With the CAD's positive
   tilt (head top toward +X), deposit toward −X. Keep the photodiode in the splitter's side port at 368 mm, as
   drawn (§7).
@@ -388,7 +390,8 @@ From `run_design.py` ([`out/design.md`](out/design.md)), which reruns the cases 
     trip. On Head B, those come only at 0-6° (caps sending 790-870 W onto the tube below the focus lens), and the
     design doesn't deposit at those tilts.
 - **Where the rest goes.** In every deposition case, 600-900 W leaves the nozzle region into the chamber. Pushing at
-  10°, 873 W leaves toward the travel direction at 22-30° from vertical (5th to 95th percentile).
+  10°, it leaves toward the travel direction, at an angle set by the bead: from the low bead on a plate, 873 W at
+  22-30° from vertical (5th to 95th percentile); from a tall bead, mostly within 30° of the horizontal (below).
 
 `cad_clearance.py` follows that light into the parts the coaxial-head CAD child draws around Head C
 ([`out/cad_clearance_headC.md`](out/cad_clearance_headC.md); its parts simplified to solids of revolution,
@@ -405,13 +408,29 @@ direction, which with the CAD's positive tilt is world −X.
 | start pad, grit-blasted 316 | 10° | 254 | 22 | 232 | 30 / 48 / 84 | −171 / 171 | 105 / 139 / 155 | −71 / 71 |
 | bare polished Cu plate, no pad | 10° | 811 | 3 | 808 | 28 / 30 / 33 | −5 / 5 | 152 / 155 / 155 | −8 / 8 |
 
-Escaping, seal plate and clear are in W. Before any CAD part, all the escaping light pushing at 10° lies 23-37°
-from vertical and within ±50° of the push direction (p1-p99); at 15°, 18-38° and ±44°.
+Escaping, seal plate and clear are in W. Before any CAD part, all the escaping light from that bead pushing at 10°
+lies 23-37° from vertical and within ±50° of the push direction (p1-p99); at 15°, 18-38° and ±44°.
+
+**Every push bead.** The rows above use one bead, the low one on a plate, pushing straight. A second pass traces all
+27 push beads (3 settings × 3 shapes × 3 directions within ±45° of the push) at 10° and 15°, with 20,000 rays each:
+
+| Tilt | Escaping light, polar p1 / p50 / p99 | azimuth p1 / p50 / p99 | Over 60° from vertical: pooled / most from one bead | Peak 300 mm away, one bead | Most on the seal plate, one bead | where on the plate: radius, azimuth (p1-p99) |
+|---:|---|---|---|---:|---:|---|
+| 10° | 24 / 47 / 88° | −88 / 4 / 105° | 29 % / 694 W | 91 W/cm² | 703 W | 118-155 mm, −50 to 56° |
+| 15° | 18 / 50 / 89° | −86 / 4 / 101° | 27 % / 653 W | 88 W/cm² | 180 W | 86-155 mm, −62 to 66° |
+
+- **The bead's shape sets the direction.** At 10°, the low bead (2.5 × 0.3 mm) sends its light up at 24-55° from
+  vertical, into the seal plate: 700 W when its scan direction is 30° off the push. The tall bead (1.8 × 0.8 mm),
+  which a thin wall needs, sends 82 % of it beyond 60° from vertical, under the plate's rim and out toward the
+  chamber's walls at the work's height.
+- 59 % of the escaping light, pooled over the beads, falls outside the keep-out cone that this README first gave
+  the CAD child (15-45° from vertical, ±60°). §7 now gives a keep-out zone that covers it.
+- The head body, the boot and its collar still take nothing from any push bead.
 
 The silicone boot, its collar and the head's own body take nothing in any case, because the plate and the head's
 lower modules shadow them. The bellows sits above the plate and is shielded by it. The light that misses the plate
 goes on to the chamber's walls and roof at up to 217 W/cm² (300 mm from the pool, bare polished plate), so anything
-in that cone must be metal.
+it can reach must be metal.
 
 ## 4. What the lasers tolerate
 
@@ -618,10 +637,10 @@ For `custom-ded/cad/coaxial_head.py` on PR 531's branch (read at 96bf6a80). The 
 | Tilt pivot | the powder focus, 14 mm below the tip (as drawn) | the spot and stand-off don't move |
 | Deposition direction | with the CAD's positive tilt (head top toward +X), **travel toward −X**, within ±45°; unidirectional rasters, laser off on the return stroke | the beam must point along the travel (push) |
 | Photodiode | **the splitter's side port, 368 mm above the tip, −x face, as drawn.** From the port: ND (only if needed), FELH1000 longpass, DG10-600 diffuser, then the G12180-010A on the axis behind the diffuser | the port sees only the up-going return and the 0.8 % ghost floor (§5) |
-| Seal plate's underside | **Takes about 540 W pushing at 10°**: 117-155 mm from the plate's center (median 148), within ±38° of the push direction (−X). At 15°, 110 W (88-155 mm, ±43°). Make that band a dump: metal, heat-sunk or water-cooled, with a dark, rough finish (black anodize or a ceramic coat), not a mirror. Or work at 15° | `cad_clearance.py` (§3) |
-| Keep-out cone | From the pool: **15-45° from vertical, within ±60° of −X**. All the escaping light falls inside it when pushing at 10-15° (18-38° and ±50°, p1-p99) or moving across within ±45° (24-38°). A bare polished plate sends 811 W in a pencil at 28-33° and ±5°: 217 W/cm² 300 mm away. Anything in the cone below the seal plate must be metal, and the chamber wall the rest reaches needs a dump | `cad_clearance.py` (§3) |
+| Seal plate's underside | **Takes up to about 700 W pushing at 10°** (a low, wide bead, its scan 30° off the push; 540 W pushing straight), in a band **118-155 mm from the plate's center, within about ±55° of the push direction (−X)**. At 15°, at most 180 W (86-155 mm, ±65°). Make that band a dump: metal, heat-sunk or water-cooled, with a dark, rough finish (black anodize or a ceramic coat), not a mirror. Or work at 15° | `cad_clearance.py`, every push bead (§3) |
+| Keep-out zone | From the pool: **15-90° from vertical, within ±110° of −X**, that is, the half-space ahead of the pool from 15° off vertical down to the horizontal, below the seal plate and out to the chamber wall. Over all 27 push beads at 10-15°, the escaping light spans 18-89° and −88° to +105° (p1-p99). Low beads send it up into the plate; tall beads send most of it within 30° of the horizontal, up to 690 W at up to 91 W/cm² 300 mm away. A bare polished plate sends 811 W in a pencil at 28-33° and ±5°: 217 W/cm² 300 mm away. Anything in the zone must be metal, and the chamber wall it reaches, at and above the work's height on the push side, needs a dump. (The 15-45°, ±60° cone this README first gave covered only the low bead) | `cad_clearance.py`, every push bead (§3) |
 | Thermostats | one on the QBH receiver, one on the **nozzle holder** (its bore can take 850 W at 10° and 700 W at 15° that the photodiode can't see, §3) | R07, Sensata 67L060 (TO-220, one M3 screw) |
-| Polymer | the boot and bellows get nothing in any case traced; keep hoses (powder, water, gas) out of the keep-out cone, and route the −X side's hoses up along the head body rather than outward | |
+| Polymer | the boot and bellows get nothing in any case traced; keep hoses (powder, water, gas) and cables out of the keep-out zone, and route the −X side's hoses up along the head body rather than outward. A viewing window on the push side at the work's height needs to be rated for the irradiance above | |
 
 ## 8. BOM rows
 

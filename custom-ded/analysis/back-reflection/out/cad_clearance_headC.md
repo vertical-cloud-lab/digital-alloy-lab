@@ -9,5 +9,20 @@ Head C, 1 kW, focus 19 mm above the work. 'Escaping' = what leaves the nozzle re
 | depositing, head leaning across the track | 10° | 2 | 700 | 0 | 0 | 0 | 203 | 497 | 28 / 33 / 39 | 1 / 34 / 52 | 88 | 123 / 143 / 155 | 11 / 43 / 51 |
 | depositing, dragging (the wrong way) | 10° | 508 | 83 | 0 | 0 | 0 | 43 | 40 | 28 / 31 / 48 | -82 / 6 / 82 | 3 | 107 / 126 / 155 | -52 / -7 / 52 |
 | depositing with a level head | 0° | 24 | 588 | 0 | 0 | 0 | 8 | 580 | 37 / 48 / 54 | -74 / 0 / 74 | 22 | 133 / 142 / 154 | -90 / -59 / 87 |
-| start pad: grit-blasted 316 | 10° | 6 | 249 | 0 | 0 | 0 | 23 | 226 | 30 / 47 / 84 | -170 / 1 / 170 | 0 | 103 / 139 / 155 | -70 / -1 / 71 |
+| start pad: grit-blasted 316 | 10° | 5 | 254 | 0 | 0 | 0 | 22 | 232 | 30 / 48 / 84 | -171 / 1 / 171 | 0 | 105 / 139 / 155 | -71 / -1 / 71 |
 | bare polished Cu plate (no start pad) | 10° | 0 | 811 | 0 | 0 | 0 | 3 | 808 | 28 / 30 / 33 | -5 / 0 / 5 | 217 | 152 / 155 / 155 | -8 / 0 / 8 |
+
+**The push sector, every bead** (20,000 rays each): the 27 beads of run_bead.py (3 settings x 3 shapes x 3 directions within 45° of the push), the escaping light pooled. 'Outside the cone' = escaping light outside 15-45° from vertical and ±60° of the push direction (README §7's keep-out cone).
+
+| Tilt | Escaping, mean (W) | Escaping: polar p1 / p50 / p99 | azimuth p1 / p50 / p99 | Outside the cone: pooled / worst bead | Worst bead for it | Over 60° from vertical: pooled / most, one bead | Peak at 300 mm, one bead (W/cm2) | Most on the seal plate, one bead (W) | Most on the head body | Most on the boot and collar |
+|---:|---:|---|---|---|---|---|---:|---:|---:|---:|
+| 10° | 802 | 24 / 47 / 88 | -88 / 4 / 105 | 58.8 % / 90 % (763 W) | plate, tall, 300° | 28.8 % / 694 W | 91 | 703 | 0 | 0 |
+| 15° | 781 | 18 / 50 / 89 | -86 / 4 / 101 | 59.3 % / 87 % (766 W) | pad, nominal, 270° | 26.7 % / 653 W | 88 | 180 | 0 | 0 |
+
+- 10°: on the seal plate, pooled over the beads: radius 118 / 146 / 155 mm, azimuth -50 / 3 / 56° (p1 / p50 / p99)
+- 15°: on the seal plate, pooled over the beads: radius 86 / 127 / 155 mm, azimuth -62 / 4 / 66° (p1 / p50 / p99)
+
+By setting and by shape (escaping light, pooled over the rest): polar p1 / p50 / p99, the share outside the cone, and the share over 60° from vertical:
+
+- 10°: setting plate: 24 / 47 / 87°, 54 %, 28 %; shape low: 24 / 29 / 55°, 12 %, 1 %; shape nominal: 27 / 49 / 86°, 80 %, 14 %; shape tall: 28 / 80 / 89°, 91 %, 82 %; setting wall: 25 / 49 / 89°, 62 %, 30 %; setting pad: 25 / 47 / 87°, 61 %, 29 %
+- 15°: setting plate: 18 / 48 / 90°, 55 %, 24 %; shape low: 19 / 34 / 58°, 12 %, 1 %; shape nominal: 18 / 54 / 86°, 87 %, 17 %; shape tall: 18 / 78 / 90°, 89 %, 77 %; setting wall: 24 / 51 / 89°, 60 %, 30 %; setting pad: 18 / 50 / 89°, 63 %, 27 %
