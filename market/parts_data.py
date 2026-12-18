@@ -383,7 +383,7 @@ P3_COMMON = dict(
     material="cobalt-chrome",
     incumbent_supplier_process="LPBF, made in-house by GE Aerospace at Auburn, AL (more than 40 printers by 2018); a captive part. The nozzle assembly around it is restored under CFM's maintenance manual",
     qual_difficulty_1to5=5,
-    qual_route="FAA 14 CFR Part 33 type design (certified with the LEAP in 2015-2016); AC 33.15-3 for powder-bed material and process; SAE AMS7003 process specification; engine and rig testing",
+    qual_route="FAA 14 CFR Part 33 type design (certified with the LEAP in 2015-2016); AC 33.15-3 for powder-bed material and process; SAE AMS7003 process specification; component and rig tests of the part, then the engine program's tests (33.87 endurance, 33.90 initial maintenance inspection), which thread 3's cost and time leave out, as they leave out P1's engine-level hot fire",
 )
 
 P4_COMMON = dict(
@@ -567,7 +567,12 @@ PART_SOURCES.update({
         title="3D metal AM allows 100-to-1 parts reduction for satellite maker Optisys",
         org="Laser Focus World", date="2017",
         url="https://www.laserfocusworld.com/lasers-sources/article/16569481/3d-metal-am-allows-100-to-1-parts-reduction-for-satellite-maker-optisys",
-        used_for="Optisys (West Jordan, UT): lead time 'from 11 to 2 months', 95% lighter, 100 parts to 1, production cost down 20-25%, non-recurring cost down 75%"),
+        used_for="Optisys (in West Jordan, UT, in 2017; now Salt Lake City, see optisys_contact): lead time 'from 11 to 2 months', 95% lighter, 100 parts to 1, production cost down 20-25%, non-recurring cost down 75%"),
+    "optisys_contact": dict(
+        title="Contact Optisys (company contact page)",
+        org="Optisys", date="2026-12-18",
+        url="https://www.optisys.com/contact",
+        used_for="Optisys's location (page read 2026-12-18): Salt Lake City, UT, as thread 4 lists it (DAL PR 626; DAL PR 629, C7). The 2017 article (optisys_lfw2017) gives West Jordan, also in Salt Lake County"),
     "swissto12_ng": dict(
         title="SWISSto12 supplies radio frequency products for Northrop Grumman's GEOStar-3 commercial satellite program",
         org="Satnews", date="2024-05-21",
@@ -605,7 +610,7 @@ P6_COMMON = dict(
     part="NIST / CU Boulder PolarCube 118.75 GHz corrugated feed horn, printed AlSi10Mg (aperture 13.91 mm)",
     market_family="feed horns for satellites (printed share small but growing); adjacent: waveguides and RF filters",
     material="AlSi10Mg (family also Scalmalloy, AlSi7Mg, Ti-6Al-4V, Invar; conventional: aluminum and electroformed copper)",
-    incumbent_supplier_process="Conventional: split-block machining and electroforming (catalog horn makers such as Eravant, Mi-Wave, Pasternack; in-house at satellite primes). Printed: SWISSto12 (feed chains for Northrop Grumman GEOStar-3, Thales Alenia Space, Inmarsat-8), Optisys (West Jordan, UT), Airbus with 3D Systems, Maxar (printed waveguide flown 2021)",
+    incumbent_supplier_process="Conventional: split-block machining and electroforming (catalog horn makers such as Eravant, Mi-Wave, Pasternack; in-house at satellite primes). Printed: SWISSto12 (feed chains for Northrop Grumman GEOStar-3, Thales Alenia Space, Inmarsat-8), Optisys (Salt Lake City, UT), Airbus with 3D Systems, Maxar (printed waveguide flown 2021)",
     qual_difficulty_1to5=2,
     qual_route="RF performance (gain, pattern, return loss), random vibration, thermal vacuum and thermal cycling (GEVS or ECSS), multipaction (ECSS-E-ST-20-01C) and passive intermodulation for high-power feeds",
 )
@@ -675,7 +680,7 @@ PART_ROWS += [
                          "(2) alloy: a printable aluminum alloy with higher conductivity and finer corrugations saves plating, finishing and scrap worth 20% of the printed price on the 20% of horns printed today, 0.20 x 488 x $4,000 = $0.39M/yr; total $0.88M/yr"),
          evidence="satellite counts primary (BryceTech, Satnews); feeds per satellite from published beam counts; prices from a catalog and a 2011 paper, flight prices estimates",
          status="estimate",
-         sources="bryce_smallsats2026;satnews_geo2026;ads_3dsys_filter;pasternack_wr8;leech2011;optisys_lfw2017;swissto12_ng;esa_waveguide;nist_polarcube2017;lm_d5_2016;edison_p6",
+         sources="bryce_smallsats2026;satnews_geo2026;ads_3dsys_filter;pasternack_wr8;leech2011;optisys_lfw2017;optisys_contact;swissto12_ng;esa_waveguide;nist_polarcube2017;lm_d5_2016;edison_p6",
          method=("units est.: GEO multibeam satellites x feeds (one per beam; ViaSat-1 72, KA-SAT about 82) + non-megaconstellation smallsats x horns: low 10 x 70 + 940 x 0.5 = 1,170; mid 15 x 100 + 940 x 1 = 2,440; high 20 x 150 + 940 x 2 = 4,880. "
                  "940 = 4,466 smallsats in 2025 x 21% outside broadband megaconstellations. "
                  "Price: a commercial machined W-band horn lists at $2,310 (Pasternack, 2026) and a ~1 mm corrugated horn costs $1,000-2,000 (2011); space-qualified feeds with plating, CT and RF data est. 3-10x more. Printed est. $1K-10K flight-grade (prototype $300-1,500). "
@@ -712,10 +717,10 @@ PART_ROWS += [
          sources="ads_3dsys_filter;esa_waveguide",
          method="est.: a KA-SAT-class satellite carries about 500 filters and 600 waveguides; 10-20 GEO satellites a year at a few hundred printable parts each, plus smallsats"),
     dict(P6_COMMON, scope="market family", customer_type="AM service bureaus", role="maker for others (subset; not added)", counts_in_total=0,
-         example_buyers="SWISSto12, Optisys (West Jordan, UT), 3D Systems, Sintavia and other aluminum LPBF bureaus",
+         example_buyers="SWISSto12, Optisys (Salt Lake City, UT), 3D Systems, Sintavia and other aluminum LPBF bureaus",
          unit_counted="printed horns made for satellite makers a year (share of the rows above)",
          units_low=120, units_mid=480, units_high=1500,
          evidence="estimate", status="estimate",
-         sources="swissto12_ng;optisys_lfw2017",
+         sources="swissto12_ng;optisys_lfw2017;optisys_contact",
          method="est.: printed share of horns 10-30% (0.2 x 2,400 = 480)"),
 ]

@@ -72,16 +72,21 @@ def main():
             print(f"{k:16s} spend P10/P50/P90 ${row['spend_p10']/1e6:.2f}M/${row['spend_p50']/1e6:.2f}M/${row['spend_p90']/1e6:.2f}M"
                   f"  value ${row['faster_qual_value_p10']/1e6:.2f}M/${row['faster_qual_value_p50']/1e6:.2f}M/${row['faster_qual_value_p90']/1e6:.2f}M"
                   f"  first {row['share_ranked_first']:.1%}  driver {row['biggest_driver']}")
-    # Where would P5 overtake P3 if only P5's qualification time moved?
+    # Order at the mid values, and how often the Monte Carlo keeps the second and third parts in that order.
+    order = sorted(rows, key=lambda r: -float(r["faster_qual_value_usd_mid"]))
+    second, third = order[1]["part_id"], order[2]["part_id"]
+    kept = sum(draws[second]["value"][i] > draws[third]["value"][i] for i in range(N)) / N
+    print(f"{second} ranks above {third} in {kept:.1%} of draws")
+    # Where would P5 lose first place if only P5's qualification time moved? To the runner-up at mid values.
     r5 = next(r for r in rows if r["part_id"].startswith("P5"))
-    r3 = next(r for r in rows if r["part_id"].startswith("P3"))
-    v3 = float(r3["faster_qual_value_usd_mid"])
+    runner = max((r for r in rows if r is not r5), key=lambda r: float(r["faster_qual_value_usd_mid"]))
+    v_runner = float(runner["faster_qual_value_usd_mid"])
     b5 = float(r5["benefit_usd_per_yr_mid"])
     c5 = math.sqrt(float(r5["qual_cost_usd_low"]) * float(r5["qual_cost_usd_high"]))
-    t_cross = (v3 - COST_CUT * c5) / (TIME_CUT * b5 / 12)
-    print(f"P5 overtakes P3 (at mid values) when its qualification time passes {t_cross:.1f} months")
+    t_cross = (v_runner - COST_CUT * c5) / (TIME_CUT * b5 / 12)
+    print(f"P5 ranks above {runner['part_id']} (the runner-up at mid values) when its qualification time passes {t_cross:.1f} months")
     print("wrote", out.relative_to(HERE.parent))
-    update_readme(out, t_cross)
+    update_readme(out, t_cross, runner["part_id"], (second, third, kept))
 
 
 def money(v):
@@ -91,7 +96,7 @@ def money(v):
     return f"${v:,.0f}"
 
 
-def update_readme(csv_path, t_cross):
+def update_readme(csv_path, t_cross, runner_id, second_third):
     """Write the sensitivity table into README.md between its marker comments."""
     readme = HERE / "README.md"
     rows = {r["part_id"]: r for r in csv.DictReader((HERE / "part_volumes.csv").open()) if r["customer_type"] == "all (total)"}
@@ -107,8 +112,11 @@ def update_readme(csv_path, t_cross):
     lines.append("")
     r5 = rows[next(k for k in rows if k.startswith("P5"))]
     lo, hi = float(r5["qual_time_months_low"]), float(r5["qual_time_months_high"])
-    lines.append(f"With every other input at its mid value, P5 ranks above P3 whenever P5's qualification time is above {t_cross:.0f} months"
-                 f" (thread 3's range for P5 is {lo:.0f}-{hi:.0f} months).")
+    short = lambda k: k.split("-")[0]  # noqa: E731
+    second, third, kept = second_third
+    lines.append(f"With every other input at its mid value, P5 ranks above {short(runner_id)}, the runner-up, whenever P5's qualification"
+                 f" time is above {t_cross:.0f} months (thread 3's range for P5 is {lo:.0f}-{hi:.0f} months)."
+                 f" In the draws, {short(second)} ranks above {short(third)} in {kept:.0%} of them.")
     text = readme.read_text()
     start, end = "<!-- sensitivity:start -->", "<!-- sensitivity:end -->"
     if start in text and end in text:

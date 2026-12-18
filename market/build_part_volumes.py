@@ -27,20 +27,22 @@ TIME_CUT = 0.40
 COST_CUT = 0.20
 DAYS_PER_MONTH = 30.44
 
-# Thread 3's final matrix (DAL issue 572, PR 590), qualification/summary.csv at commit a92010e
-# (2026-12-17 22:50 UTC): total cost (sum of all test rows; cost_low, cost_high) and calendar days
-# (critical path; days_low, days_high), low and high, per part. This replaced a snapshot of PR 585's
-# superseded draft (32523ee8) after the consistency check of DAL PR 629 (C1).
-THREAD3_COMMIT = "a92010e16296af06452385784465d8bce1ec8ca3"
+# Thread 3's final matrix (DAL issue 572, PR 590), qualification/summary.csv at commit 0270678
+# (2026-12-18 19:39 UTC): total cost (sum of all test rows; cost_low, cost_high) and calendar days
+# (critical path; days_low, days_high), low and high, per part. At this commit P3's engine-level tests
+# (row P3-T09) are left to the engine program, as P1's always were. History, both after the consistency
+# check of DAL PR 629: a snapshot of PR 585's superseded draft (32523ee8) gave way to a92010e (C1), and
+# a92010e, whose P3 row still counted the engine tests at $2.87M-$24.3M and 395-1,140 days, to 0270678 (C10).
+THREAD3_COMMIT = "0270678da69721d73c7b0a1a928796b9d20801d1"
 THREAD3 = {
     "P1-injector": (354100, 1847500, 293, 811),
     "P2-tank": (258060, 1192600, 178, 542),
-    "P3-fuelnozzle": (2869760, 24289400, 395, 1140),
+    "P3-fuelnozzle": (869760, 4289400, 275, 775),
     "P4-pylonbracket": (120320, 843200, 157, 481),
     "P5-kickbracket": (83060, 497300, 510, 2680),
     "P6-horn": (51360, 188200, 75, 292),
 }
-THREAD3_REF = "thread 3 qualification/summary.csv @a92010e (final, PR 590)"
+THREAD3_REF = "thread 3 qualification/summary.csv @0270678 (final, PR 590)"
 
 
 def check_thread3_snapshot():
