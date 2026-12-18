@@ -213,6 +213,7 @@ different ships. The close-up on the right has its own scale bar.
 | DEME's laser-clad cutter teeth ("incisors") for cutter suction dredgers, by Laser Cladding Venture, a VITO spin-off (2015 pilot, then a three-year agreement) | a wear-resistant coating on new teeth, not a rebuilt part, and no dredger named | [Marine Link, 2016-03-03](https://www.marinelink.com/news/dredging-invests-flemish406073) |
 | DCS Group's (Singapore) in-situ repair of a MAN B&W 70MC-C engine's camshaft bearing housing at a Singapore shipyard, rebuilt by laser cladding and line bored to standard size (LinkedIn, about August 2026). A web search also returned a DCS post on in-situ laser cladding of a Sulzer 12ZV40/48 main engine's crankpins with a "class-approved process"; that post was not opened | LinkedIn posts that name no vessel, date or class society | [LinkedIn post](https://www.linkedin.com/posts/dcs-group-international_congratulations-to-a-success-in-situ-restore-activity-7485651025434005504-4kBz) |
 | Chinese papers on laser cladding repairs of ship and naval parts: a steering gear's tiller fork (转舵叉) repaired by laser cladding (*Metallurgical Engineering*, 2020), and the in-situ repair of a flange on "a certain type" (某型) of shipborne equipment (2024, title only) | the 2020 abstract says only that the method was "successfully applied to the repair key parts of ships and naval vessels", naming no ship, size or approval; the full texts sit behind bot checks or were not opened | [doi:10.12677/meng.2020.72017](https://doi.org/10.12677/meng.2020.72017), [NAPSTIC record](https://search.napstic.cn/literature/periodical/010hljkjxx202407004) |
+| Hyliion's additively manufactured KARNO generator cores (heat-driven linear generators; four 200 kW cores in a keel-cooled 800 kW system) for the uncrewed USX-1 *Defiant* | development under ONR funding: land-based tests on simulated Navy load profiles (first phase done, January 2026); sea trials scheduled for 2027; the articles do not say which components are printed | [Metal AM, 2026-05-26](https://www.metal-am.com/hyliions-additively-manufactured-karno-selected-for-us-navy-usx-1-trials/), [Metal AM, 2026-01-08](https://www.metal-am.com/hyliion-tests-karno-power-module-on-us-navy-load-profile/) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
@@ -490,7 +491,8 @@ Still thin:
   notes cannot be found this way;
 - heat exchangers and coolers, which the brief names: one part (the *Polar Endeavour* ejector nozzle), because
   Edison wave 10 and the web searches found no printed heat-transfer part in service or in qualification on a ship
-  or offshore unit, only laboratory and process work.
+  or offshore unit, only laboratory and process work. The nearest to watch is Hyliion's printed KARNO generator
+  cores (keel cooled), due for sea trials on the uncrewed USX-1 *Defiant* in 2027 (under *Screened out*).
 
 ## Rebuilding
 
