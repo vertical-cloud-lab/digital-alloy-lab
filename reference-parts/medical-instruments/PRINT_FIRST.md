@@ -74,17 +74,17 @@ Two parts from the second gap-fill search were cut on 2026-12-18 as well:
   stated), but it is a serial product printed in 17-4PH, one of FT-1's steels, so it is a quick check of curved thin
   steel against distortion.
 
-Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. They are grade D overall,
-but their slots are stated, and the first has a published as-printed benchmark, so either is a quick first test of
-FT-1's slot accuracy:
+Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. Both slots are stated, and
+the first has a published as-printed benchmark, so either is a quick first test of FT-1's slot accuracy:
 
 - the [FastForm DeskFab X1 premolar bracket](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/print/whole-bracket.png)
-  (3.2 x 2.4 x 3.8 mm on any bed). Its slot is 0.48 x 0.66 mm and 2.00 mm long. The study printed 36 of them in CoCr
+  (grade C, 5.0 x 2.7 x 4.7 mm on any bed; the pad and body scaled from the paper's design figure against the slot).
+  Its slot is 0.48 x 0.66 mm and 2.00 mm long. The study printed 36 of them in CoCr
   at 50 um layers, standing at 90 degrees with the lateral surface down, and measured the slots at 0.421 +- 0.032 mm
   high, 12 % under the design. A plate of these brackets printed the same way and measured the same way gives a direct
   comparison with that result.
 - the [double-slotted lingual bracket](nguyen-slm-cocr-customized-double-slot-lingual-bracket/print/whole-bracket.png)
-  (6.0 x 3.5 x 5.0 mm on any bed). It has two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved base,
+  (grade D, 6.0 x 3.5 x 5.0 mm on any bed). It has two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved base,
   printed near 90 degrees with no supports on the base, as the case report did.
 
 ## Why these twelve

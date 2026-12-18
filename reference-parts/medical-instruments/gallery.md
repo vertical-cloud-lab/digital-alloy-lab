@@ -2,7 +2,7 @@
 
 107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 13, D 78.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 14, D 77.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -289,6 +289,16 @@ Regulator: research only. A clinical version would combine a custom crown in a d
 
 Sources: [S1](https://doi.org/10.3390/ma19081584) Mechanical Performance of a Monolithic 3D-Printed Orthodontic Bracket-Crown System: An In-
 
+### Personalized second-premolar bracket printed by SLM in CoCr (FastForm DeskFab X1; in-vitro slot study)
+
+[<img src="fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/render.png" width="640" alt="render of fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro">](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (SLM): 300 W CW fiber laser, 60 um spot, 50 um layers [ · CoCr · 5 × 3 × 5 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro), 2026 [S1] · [`fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/`](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md)
+
+Regulator: research prototype, no regulatory route
+
+Sources: [S1](https://doi.org/10.1038/s41598-025-34810-w) Slot fidelity and ligation-dependent tribology in personalized brackets made by casting ve
+
 ### WIN-vSL lingual bracket with an SLM-built body, upper canine (DW Lingual Systems)
 
 [<img src="dw-lingual-systems-win-slm-custom-lingual-bracket/render.png" width="640" alt="render of dw-lingual-systems-win-slm-custom-lingual-bracket">](dw-lingual-systems-win-slm-custom-lingual-bracket/RECONSTRUCTION.md)
@@ -408,16 +418,6 @@ Sources: [S1](https://doi.org/10.1016/j.ajodo.2017.06.016) Computer-aided design
 Regulator: US: custom orthodontic appliance made on prescription; orthodontic appliance and accessories, 21 CFR 872.5410: 'Class I (general controls)', exempt from premarket notification subject to 872.9 (read at law.cornell.edu); 
 
 Sources: [S1](https://doi.org/10.4103/apos.apos_115_17) Direct printed metal devices - the next level of computer-aided design and computer-aided  · [S2](https://doi.org/10.1016/j.ajodo.2018.07.013) CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances  · [S3](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
-
-### Personalized second-premolar bracket printed by SLM in CoCr (FastForm DeskFab X1; in-vitro slot study)
-
-[<img src="fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/render.png" width="640" alt="render of fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro">](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (SLM): 300 W CW fiber laser, 60 um spot, 50 um layers [ · CoCr · 3 × 2 × 4 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro), 2026 [S1] · [`fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/`](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md)
-
-Regulator: research prototype, no regulatory route
-
-Sources: [S1](https://doi.org/10.1038/s41598-025-34810-w) Slot fidelity and ligation-dependent tribology in personalized brackets made by casting ve
 
 ### Laser-melted CoCr removable Herbst sleep appliance (Great Lakes Dental Technologies): upper and lower thin metal overlays with buccal pivot bosses
 

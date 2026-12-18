@@ -1,13 +1,14 @@
 slug: fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro
 part: Personalized second-premolar bracket printed by SLM in CoCr (FastForm DeskFab X1; in-vitro slot study)
 catalog_id: fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro
-generated_utc: '2026-12-18T03:01:58Z'
+generated_utc: '2026-12-18T08:41:55Z'
 fidelity:
-  grade: D
+  grade: C
   reason: 'The slot, the part that matters, is stated in S1''s Methods (0.48 mm high, 0.66 mm deep, 2.00 mm long),
-    as are the machine, the laser settings, the build orientation and the supports. The bracket around it came from
-    a software library and is not dimensioned or shown to scale, so the pad and body are a typical premolar bracket:
-    D for the part, with a B-quality slot.'
+    as are the machine, the laser settings, the build orientation and the supports. The pad outline and the bracket
+    body''s blocks are scaled from S1''s fig. 1A (the design seen from the facial side) against the 2.00 mm slot
+    length; the slot opening then reads 0.45 mm against the stated 0.48 mm. Only the in-out depths (pad thickness,
+    wing and ledge projection) are estimates, since no side view is shown: grade C.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: SLM (LPBF)
@@ -19,19 +20,22 @@ sources:
     org: Nguyen VA, Tran MN, Pham NTM, Ha TBN, Hoang V, Vuong TQT
     date: '2026'
     url: https://doi.org/10.1038/s41598-025-34810-w
-    license: CC BY 4.0 (text read through PMC12873377; no figure reproduced)
+    license: CC BY 4.0 (text read through PMC12873377; fig. 1 and 2 measured from the publisher's image files, not
+      reproduced)
     used_for: 'Methods: a second-premolar personalized bracket designed from a premolar crown in the Autolign library;
       nominal slot height 480 um (0.0189 in), depth 660 um (0.0260 in), mesiodistal slot length 2.00 mm; 72 brackets
       from one design. SLM: cobalt-chromium powder on a DeskFab X1 (FastForm 3D Technology), single 300 W CW fiber
       laser, 60 um spot, 950 mm/s, 50 um hatch, 50 um layers; built at 90 degrees with the lateral surface down
       and 0.4 mm support struts on it; stress-relief heat treatment; supports removed and the lateral surface deburred;
       72 h rotary tumbling. Results: SLM slot height 421.47 +- 32.03 um against 480 um nominal (cast 480.88 +- 73.90
-      um); slot-wall angle error larger on the supported side'
+      um); slot-wall angle error larger on the supported side. Fig. 1A (the casting-pattern design, facial view):
+      the pad outline, the two wings either side of the slot, the D-shaped end of one wing and a lower ledge beside
+      the other, measured at 78 px/mm'
 dimensions:
   slot_h:
     value: 0.48
     unit: mm
-    source: 'S1 Methods (stated): nominal slot height 480 um (0.0189 in)'
+    source: 'S1 Methods (stated): nominal slot height 480 um (0.0189 in); fig. 1A at 78 px/mm reads 0.45 mm'
     uncertainty: exact (design); as printed 0.421 +- 0.032 mm (S1 Results)
   slot_d:
     value: 0.66
@@ -41,91 +45,108 @@ dimensions:
   slot_l:
     value: 2.0
     unit: mm
-    source: 'S1 Methods (stated): mesiodistal slot length 2.00 mm; the body is drawn as wide as the slot'
+    source: 'S1 Methods (stated): mesiodistal slot length 2.00 mm; fig. 1A shows the slot running the body''s full
+      width, so the body is 2.00 mm mesiodistally (the scale for the rest)'
     uncertainty: exact (design)
-  pad_w:
-    value: 3.2
+  pad_md:
+    value: 5.0
     unit: mm
-    source: 'est.: pad width mesiodistally, a usual premolar bracket base (S1 gives none)'
-    uncertainty: +-0.5 mm
-  pad_h:
-    value: 3.8
+    source: 'S1 fig. 1A, scaled from the slot length: the pad outline spans 390 px mesiodistally (traced, a rounded
+      outline from the premolar crown it was designed on)'
+    uncertainty: +-0.4 mm
+  pad_og:
+    value: 4.7
     unit: mm
-    source: 'est.: pad height occlusogingivally'
-    uncertainty: +-0.5 mm
+    source: 'S1 fig. 1A, scaled: 366 px occlusogingivally'
+    uncertainty: +-0.4 mm
   pad_t:
     value: 0.4
     unit: mm
-    source: 'est.: pad thickness of a personalized printed base'
+    source: 'est.: pad thickness of a personalized printed base (a side view is not shown)'
     uncertainty: +-0.15 mm
   pad_r:
     value: 9.0
     unit: mm
     source: 'est.: radius of the premolar''s buccal convexity the pad follows (mesiodistal)'
     uncertainty: +-3 mm
-  stem_h:
-    value: 2.0
+  wing_a:
+    value: 0.96
     unit: mm
-    source: 'est.: stem height (occlusogingival) between pad and tie wings'
-    uncertainty: +-0.4 mm
-  wing_h:
-    value: 3.0
+    source: 'S1 fig. 1A, scaled: the wing on the step side of the slot, 75 px'
+    uncertainty: +-0.15 mm
+  wing_b:
+    value: 1.48
     unit: mm
-    source: 'est.: tie-wing span occlusogingivally'
-    uncertainty: +-0.4 mm
-  stem_y:
-    value: 0.7
+    source: 'S1 fig. 1A, scaled: the wing on the other side of the slot, 117 px, its outer corners rounded (a D-shaped
+      end)'
+    uncertainty: +-0.15 mm
+  wing_b_r:
+    value: 0.55
     unit: mm
-    source: 'est.: stem projection from the pad before the tie wings start'
+    source: 'S1 fig. 1A, scaled: the D end''s corner radius, about 43 px'
+    uncertainty: +-0.15 mm
+  step_w:
+    value: 0.64
+    unit: mm
+    source: 'S1 fig. 1A, scaled: a lower ledge beside the first wing, 50 px'
+    uncertainty: +-0.15 mm
+  step_y:
+    value: 1.0
+    unit: mm
+    source: 'est.: the ledge''s projection from the pad (it reads lower than the wings in fig. 1A''s shading; no
+      side view is shown)'
     uncertainty: +-0.3 mm
   body_y:
     value: 1.9
     unit: mm
-    source: 'est.: bracket body projection from the pad''s outer face to the labial face (in-out)'
+    source: 'est.: wing projection from the pad''s outer face to the labial face (in-out; no side view)'
     uncertainty: +-0.4 mm
 plausible_features:
-- the pad (3.2 x 3.8 x 0.4 mm, curved to a 9 mm radius)
-- 'the body: a 2.0 mm stem and tie wings 3.0 mm across, 1.9 mm from the pad to the labial face'
-- the slot running the body's full width
+- the pad's 0.4 mm thickness and its 9 mm mesiodistal curvature (the real base copies the premolar's surface)
+- the wings' 1.9 mm projection from the pad and the ledge's 1.0 mm
+- 'no tie-wing undercuts are drawn: the facial view cannot show them'
 pins_down:
 - 'the slot: 0.48 x 0.66 mm, 2.00 mm long (S1), printed 0.421 +- 0.032 mm high (S1 Results)'
+- 'the pad outline, 5.0 x 4.7 mm, traced from fig. 1A; the body 3.6 mm across: a 0.64 mm ledge, a 0.96 mm wing,
+  the slot and a 1.48 mm wing with a D-shaped end (fig. 1A, scaled)'
 - 'the build: DeskFab X1, 300 W, 60 um spot, 950 mm/s, 50 um layers, at 90 degrees with the lateral surface down
   on 0.4 mm struts (S1)'
 still_guessed:
-- the Autolign library bracket's outline, base and wing shape
-- the premolar's buccal contour
+- every in-out depth (no side view)
+- the premolar's buccal contour under the pad
+- which side is occlusal
 model:
   bbox_mm:
-  - 3.2
-  - 2.363
-  - 3.8
-  volume_mm3: 14.0
+  - 5.0
+  - 2.682
+  - 4.692
+  volume_mm3: 18.9
   valid_solid: true
-  mass_g_in_original_material: 0.1
-  mass_g_in_AlSi10Mg: 0.0
-  stl_triangles: 1076
+  mass_g_in_original_material: 0.2
+  mass_g_in_AlSi10Mg: 0.1
+  stl_triangles: 1020
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 4.6544
+      scale: 4.1016
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 3.2
-      - 3.8
-      height_mm: 2.36
+      - 5.0
+      - 4.69
+      height_mm: 2.68
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 6.3469
+      scale: 5.5931
       up_axis: y
-      footprint_dia_mm: 4.97
-      height_mm: 2.36
+      footprint_dia_mm: 5.5
+      height_mm: 2.68
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 4.6875
-      up_axis: x
-      footprint_dia_mm: 4.15
-      height_mm: 3.2
+      scale: 3.784
+      up_axis: y
+      footprint_dia_mm: 5.5
+      height_mm: 2.68
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:
@@ -141,4 +162,4 @@ files:
   step: fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro.step
   stl: fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro.stl
   render: render.png
-section_suggestion: the whole bracket (about 3 x 2.5 x 4 mm) at full size
+section_suggestion: the whole bracket (5.0 x 2.7 x 4.7 mm) at full size
