@@ -425,7 +425,7 @@ Sources: [S1](https://doi.org/10.4103/apos.apos_115_17) Direct printed metal dev
 
 **Grade D** · laser melting / 'laser sintering' of CoCr (both terms used)  · CoCr · 67 × 35 × 22 mm · FT-1: 0.54x on D40 · status: commercial lab product, described 2020 [S1] · [`great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance/`](great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance/RECONSTRUCTION.md)
 
-Regulator: US: intraoral device for snoring/obstructive sleep apnea, 21 CFR 872.5570, Class II with special controls (search snippet of the CFR); custom lab fabrication on prescription
+Regulator: US: intraoral device for snoring/obstructive sleep apnea, 21 CFR 872.5570, Class II (special controls), read in eCFR on 2026-12-18; custom lab fabrication on prescription
 
 Sources: [S1](https://dentalsleeppractice.com/laser-sintering-new-life-into-your-sleep-appliances/) Laser Sintering New Life into Your Sleep Appliances (Dental Sleep Practice) · [S2](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
 
