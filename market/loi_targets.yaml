@@ -1837,6 +1837,10 @@ targets:
       Data from a small-bed printer with in-situ monitoring against its allowables, testing whether small builds stay
       equivalent.
     letter_part: L-PBF Ti-6Al-4V pylon bracket (A350 XWB reference) and its witness coupons built to ND-ME 004
+    letter_volume_hint: >-
+      JMADD's first qualification round defined about 1,733 Ti-6Al-4V specimens, built on EOS M290s at three sites
+      (Beehive, Boeing Commercial Airplanes and NIAR) from 19 powder lots (Feb 2024):
+      https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
     letter_qualification_route: >-
       NCAMP equivalency to ND-ME 004 and the JMADD allowables (references AMS7028 for HIPed L-PBF Ti-6Al-4V)
     letter_they_provide: specs, equivalency test plans, coupon testing
@@ -2312,6 +2316,8 @@ targets:
     gain: >-
       A Utah supply-chain story for printed sustainment spares near Hill, and member companies that could produce them.
     letter_part: F-22 cockpit kick-panel bracket, as a Utah printed-spares demonstrator
+    letter_volume_hint: >-
+      More than 200 member companies, universities and public partners (Nov 2026): https://www.47g.org/press-releases
     letter_qualification_route: None of its own; points to Hill depot engineering approval.
     letter_they_provide: >-
       Introductions to Hill suppliers and Utah AM firms, workforce partners, support to state and federal funders.
@@ -2658,6 +2664,10 @@ targets:
       A domestic research-scale route to reprint and iterate its horn designs and to test alloy and surface effects
       at 118 GHz.
     letter_part: PolarCube 118.75 GHz corrugated feed horn with tilted WR-08 transition (AlSi10Mg, LPBF)
+    letter_volume_hint: >-
+      Its printed horn design went into two MiniRad radiometers built at CU: PolarCube's (launched Jan 2021) and
+      GEMS-01A's for Orbital Micro Systems (deployed 2019) (dissertation, 2019):
+      https://scholar.colorado.edu/downloads/kk91fk84m
     letter_qualification_route: >-
       Repeat the 2017 NIST CROMMA gain and pattern measurement (reference gain 20.32 dB +-0.5 dB) on the new print.
     letter_they_provide: Horn design and drawings, RF test history, student and lab collaboration.
