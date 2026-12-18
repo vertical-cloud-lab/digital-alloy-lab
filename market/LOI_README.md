@@ -107,11 +107,12 @@ Companies only (the `sector` column), best three per part, with where they are:
   Grumman (no printed injector work found), and Vaya Space, Vast and X-Bow (no link to the lab); the P5 primes and
   the Navy and Army depots (other fleets or engines); and the bureaus Directed Manufacturing, Sintavia and
   Carpenter Additive.
-- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines and GE Vernova, which sells a printed fuel
-  nozzle for 7E and 9E turbines, for power generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant
-  Machinery (2024), for the Navy (#574) and fission (#576); Norsk Titanium, on a submarine contract (2026), for the
-  Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data would serve
-  a medical wave too. The template fits any part, so those threads can reuse it for their own letters.
+- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines, GE Vernova, which sells a printed fuel
+  nozzle for 7E and 9E turbines, and Boom, whose 42 MW Superpower turbine shares its engine's technology, for power
+  generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant Machinery (2024), for the Navy (#574)
+  and fission (#576); Norsk Titanium, on a submarine contract (2026), for the Navy. Printed titanium implants cite
+  ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data would serve a medical wave too. The template fits
+  any part, so those threads can reuse it for their own letters.
 
 ## Alternates: keep the six anchors
 
