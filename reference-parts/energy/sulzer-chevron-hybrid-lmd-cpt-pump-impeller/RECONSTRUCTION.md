@@ -64,8 +64,8 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.143 (up axis z, height 84.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0832 (up axis z, height 84.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.15x scale model on D40
+- Full-size section that fits: a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.14x scale model on D40
 
 ## Printing it on FT-1
 
-The impeller is about 250 mm across: a 0.15x model on D40 or a full-size slab through a vane passage on T3. FT-1 cannot reproduce the hybrid deposit-and-mill route, but the slab shows the closed passage that the deposition had to build between milling passes.
+The impeller is about 250 mm across: a 0.14x model on D40 or a full-size slab through a vane passage on T3. FT-1 cannot reproduce the hybrid deposit-and-mill route, but the slab shows the closed passage that the deposition had to build between milling passes.

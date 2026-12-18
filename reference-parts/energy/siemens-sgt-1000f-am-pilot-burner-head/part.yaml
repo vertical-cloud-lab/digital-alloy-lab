@@ -1,7 +1,7 @@
 slug: siemens-sgt-1000f-am-pilot-burner-head
 part: Siemens SGT-1000F pilot-burner head (fuel-air mixer), SLM
 catalog_id: siemens-sgt-1000f-am-pilot-burner-head
-generated_utc: '2026-12-18T03:02:39Z'
+generated_utc: '2026-12-18T07:41:17Z'
 fidelity:
   grade: D
   reason: the sources give the role, process, the 0.2 mm maximum deviation and the field hours, not a dimension
@@ -148,5 +148,5 @@ files:
   step: siemens-sgt-1000f-am-pilot-burner-head.step
   stl: siemens-sgt-1000f-am-pilot-burner-head.stl
   render: render.png
-section_suggestion: the whole head at about 0.4 scale on D40, or a full-size 11 mm slice through the swirler vanes
+section_suggestion: the whole head at about 0.2 scale on D40, or a full-size 11 mm slice through the swirler vanes
   (z 12 to 23) on the T3 plate

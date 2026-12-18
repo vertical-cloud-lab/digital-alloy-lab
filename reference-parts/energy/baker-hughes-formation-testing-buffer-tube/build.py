@@ -115,10 +115,10 @@ part = Part(
 3. Everything inside is plausible: the real part may use a serpentine or a different volume; only the existence of enclosed channels is sourced.
 """,
     section_suggestion="the 22 mm body cut lengthwise into a 104 x 22 mm half (11 mm thick) on T3, opening the helix; or a 15 mm "
-                       "length of the coil standing up on D25",
+                       "length of the coil standing up on D40",
     print_note="""
-The tube is 150 mm long, too long for any FT-1 bed standing up, but a full-size 15 mm length of the coil fits D25 and a
-lengthwise half fits T3 lying down. The piece that matters is the enclosed 2 mm helical channel: S1 says the channels had
+The tube is 150 mm long, too long for any FT-1 bed standing up, but a full-size 15 mm length of the coil fits D40 (the 22 mm
+body is just too wide for D25's 20.8 mm circle) and a lengthwise half fits T3 lying down. The piece that matters is the enclosed 2 mm helical channel: S1 says the channels had
 to be free of powder before heat treatment, so a printed coil that can be blown or flushed clean, then sectioned or CT'd,
 is the test.
 """,

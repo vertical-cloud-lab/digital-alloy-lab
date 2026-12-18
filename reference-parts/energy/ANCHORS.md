@@ -12,9 +12,9 @@ conversation with them.
 
 | | Anchor | Alloys | Catalog parts behind it | Why now |
 |---|---|---|---|---|
-| 1 | Hydrogen-ready premix burner tips and premixers | IN625, Hastelloy X, IN718; 321/316L for colder parts | [Siemens SGT-600/700/800 burner](siemens-sgt-600-700-800-am-dle-burner/), [GE DLN 2.6e premixer](ge-vernova-ha-dln26e-am-premixer/), [Baker Hughes NovaLT H2 burner](baker-hughes-novalt-am-h2-premix-burner/), [Doosan nozzle](doosan-eos-gas-turbine-combustor-nozzle/), [SGT-1000F pilot head](siemens-sgt-1000f-am-pilot-burner-head/), [Solar injector](solar-turbines-am-fuel-injector/), [McGill micromix array](mcgill-nrc-premix-micromix-h2-injector-array/), [Stuttgart micro-injector](stuttgart-am-micro-injector-porous-pilot/) | record turbine orders and hydrogen co-firing targets; every OEM already prints burners |
-| 2 | Cooled first-stage vanes, nozzle sectors and heat shields | printable gamma-prime Ni superalloys (IN939, ABD-900AM, NP110 class) | [SGT-800 vane 1](siemens-sgt-800-am-vane-1/), [vane 2](siemens-sgt-800-am-vane-2/), [heat shield 1](siemens-sgt-800-am-heat-shield-1/), [NovaLT12 S1N](baker-hughes-novalt12-am-s1n-nozzle-sector/), [PSM GTOP7 vane](psm-gtop7-abd900-am-row1-vane/), [GE GT13E2 heat shield](ge-gt13e2-amp-first-stage-stator-heat-shield/), [Siemens V64.3 vane 1](siemens-energy-v64-3-vane-1-in-wall-cooling/) | printed vanes have field hours (more than 25,000 h); the alloy limits how hot they can run |
-| 3 | Sour-service valve trim and pressure parts for oil and gas | Alloy 718, 316L, carbon steel (WAAM) | [IMI Critical choke cage](imi-critical-in718-choke-valve-cage/), [Shell/Bonney Forge gate valve](shell-bonney-forge-gate-valve-1p5-in-class150/), [Shell/Bonney Forge 718 ball valve](shell-bonney-forge-in718-ball-valve/), [Vallourec API 5C5 crossover](vallourec-waam-vam21-crossover-api5c5/), [Baker Hughes downhole parts](baker-hughes-formation-testing-buffer-tube/) | API 20S and DNV-ST-B203 exist, but printed 718 is not yet in NACE MR0175 |
+| 1 | Hydrogen-ready premix burner tips and premixers | IN625, Hastelloy X, IN718; 321/316L for colder parts | [Siemens SGT-600/700/800 burner](siemens-sgt-600-700-800-am-dle-burner/), [GE DLN 2.6e premixer](ge-vernova-ha-dln26e-am-premixer/), [Baker Hughes NovaLT H2 burner](baker-hughes-novalt-am-h2-premix-burner/), [Doosan nozzle](doosan-eos-gas-turbine-combustor-nozzle/), [SGT-1000F pilot head](siemens-sgt-1000f-am-pilot-burner-head/), [Solar injector](solar-turbines-am-fuel-injector/), [McGill micromix array](mcgill-nrc-premix-micromix-h2-injector-array/), [Stuttgart micro-injector](stuttgart-am-micro-injector-porous-pilot/), [HYFLEXPOWER SGT-400 hydrogen burner](siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner/) | record turbine orders and hydrogen co-firing targets; every OEM already prints burners |
+| 2 | Cooled first-stage vanes, nozzle sectors and heat shields | printable gamma-prime Ni superalloys (IN939, ABD-900AM, NP110 class) | [SGT-800 vane 1](siemens-sgt-800-am-vane-1/), [vane 2](siemens-sgt-800-am-vane-2/), [heat shield 1](siemens-sgt-800-am-heat-shield-1/), [NovaLT12 S1N](baker-hughes-novalt12-am-s1n-nozzle-sector/), [PSM GTOP7 vane](psm-gtop7-abd900-am-row1-vane/), [GE GT13E2 heat shield](ge-gt13e2-amp-first-stage-stator-heat-shield/), [Siemens V64.3 vane 1](siemens-energy-v64-3-vane-1-in-wall-cooling/), [MAN MGT6100 guide vanes](man-mgt6100-am-guide-vane-segments/), [SGT-600 HybridTech blade tips](siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair/) | printed vanes have field hours (more than 25,000 h); the alloy limits how hot they can run |
+| 3 | Sour-service valve trim and pressure parts for oil and gas | Alloy 718, 316L, carbon steel (WAAM) | [IMI Critical choke cage](imi-critical-in718-choke-valve-cage/), [Shell/Bonney Forge gate valve](shell-bonney-forge-gate-valve-1p5-in-class150/), [Shell/Bonney Forge 718 ball valve](shell-bonney-forge-in718-ball-valve/), [Vallourec API 5C5 crossover](vallourec-waam-vam21-crossover-api5c5/), [Baker Hughes downhole parts](baker-hughes-formation-testing-buffer-tube/), [Aker Solutions tubing hanger protector](aker-solutions-tubing-hanger-protector/), [Chevron/Lincoln Electric furnace part](chevron-lincoln-electric-hydrogen-furnace-pressure-components/), [Equinor 718 nozzle holder](equinor-troll-a-in718-lifeboat-diesel-nozzle/) | API 20S and DNV-ST-B203 exist, but printed 718 is not yet in NACE MR0175 |
 
 ## 1. Hydrogen-ready premix burner tips and premixers
 
@@ -24,7 +24,9 @@ Siemens' SGT-600/700/800 burner replaced 13 machined parts and 18 welds, with a 
 ([catalog row](siemens-sgt-600-700-800-am-dle-burner/)). GE removed thousands of brazed joints from its HA mixing
 nozzle and printed more than 30 premixer concepts for the DLN 2.6e. Baker Hughes rig-tests a one-piece four-channel
 burner on pure hydrogen. Doosan prints gas-turbine nozzles in STS 321 on an EOS M 400-4, with 50% shorter lead time
-([row](doosan-eos-gas-turbine-combustor-nozzle/)).
+([row](doosan-eos-gas-turbine-combustor-nozzle/)). In the EU HYFLEXPOWER project, Siemens Energy ran an SGT-400 on
+100% hydrogen in 2023 with a printed burner; the project simulated about 1,000 design iterations and made and
+rig-tested 26 burner variants ([row](siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner/)).
 
 **Customer types.**
 - Gas-turbine OEM combustion and supply-chain groups (Siemens Energy, GE Vernova, Mitsubishi Power, Baker Hughes,
@@ -86,6 +88,11 @@ over the first blade row. Printing puts cooling channels inside the wall, near t
 - Five Baker Hughes NP110 nozzle sectors passed 20,000 h in a commercial NovaLT12
   ([row](baker-hughes-novalt12-am-s1n-nozzle-sector/)).
 - GE prints 40 heat shields per row for the GT13E2 upgrade ([row](ge-gt13e2-amp-first-stage-stator-heat-shield/)).
+- MAN has printed MGT6100 guide vane segments in serial production since 2017
+  ([row](man-mgt6100-am-guide-vane-segments/)).
+- Repair is the same market: Siemens Energy's HybridTech prints new tips with integrated cooling onto used
+  SGT-600-class blades (2021, [row](siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair/)), and Liburdi
+  rebuilds blade tips by laser DED ([row](liburdi-laser-ded-igt-blade-tip-repair/)).
 
 **Customer types.**
 - OEM hot-section engineering (Siemens Energy, GE Vernova, Baker Hughes, Mitsubishi Power).
@@ -135,6 +142,13 @@ cracking, gamma-prime fraction and stress-rupture.
   Particular Material Appraisal ([row](shell-bonney-forge-gate-valve-1p5-in-class150/)).
 - Vallourec qualified a WAAM crossover to API 5C5 ([row](vallourec-waam-vam21-crossover-api5c5/)).
 - Baker Hughes has run printed parts in downhole tools since 2016 ([row](baker-hughes-formation-testing-buffer-tube/)).
+- Aker Solutions prints subsea tubing hanger protectors from steel powder made mostly (over 80%) from its own scrap,
+  under DNV-ST-B203 and DNV-SE-0568 at API level 1: 13 kg of powder per part against 227 kg of steel
+  ([row](aker-solutions-tubing-hanger-protector/)).
+- Chevron installed wire-arc printed nickel-alloy parts for a refinery hydrogen furnace in 2022, each about 0.9 m long
+  and printed by Lincoln Electric in about a month ([row](chevron-lincoln-electric-hydrogen-furnace-pressure-components/)).
+- Equinor printed an obsolete Inconel 718 nozzle holder for a Troll A lifeboat engine and delivered it by drone in
+  2020 ([row](equinor-troll-a-in718-lifeboat-diesel-nozzle/)).
 
 **Customer types.**
 - Valve and wellhead OEMs: IMI Critical, BFE Bonney Forge, SLB (Cameron), Baker Hughes, Emerson.
@@ -186,3 +200,12 @@ against Laves and delta phase, grain size, hardness (22-40 HRC sour limits) and 
   sCO2 plants are built.
 - **Large WAAM parts** (Vallourec waterbushing, Andritz Pelton runner, EPRI wicket gate): real and in service, but
   far outside FT-1 and the lab's powder route.
+- **Pump and compressor impellers as printed spares** ([KSB](ksb-eam-goettingen-condensate-pump-impellers/),
+  [Sulzer LNG](sulzer-lng-plant-slm-condensate-pump-impeller/), [Sulzer/Chevron](sulzer-chevron-hybrid-lmd-cpt-pump-impeller/),
+  [Shell/Baker Hughes Rotterdam](shell-baker-hughes-rotterdam-pump-impellers/),
+  [ADNOC Gas Das Island](adnoc-gas-das-island-air-compressor-impellers/), [Dow](dow-tarragona-ti64-vacuum-pump-impeller/)):
+  installed at several plants, and the clearest digital-warehouse use (Shell puts the cost of holding spares at about
+  100,000 USD per pump). But the value is
+  lead time on obsolete castings in ordinary stainless steels, the buyers pay service bureaus per part, and a new
+  alloy changes little. The impellers (200-280 mm) are also far larger than FT-1, which can only print rim slabs.
+  A good fit for the steel work as test pieces, not an anchor.

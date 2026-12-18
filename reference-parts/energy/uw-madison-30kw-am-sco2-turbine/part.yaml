@@ -1,7 +1,7 @@
 slug: uw-madison-30kw-am-sco2-turbine
 part: UW-Madison 30 kW internally cooled sCO2 turbine wheel (Haynes 282, metal AM), plausible radial-inflow reconstruction
 catalog_id: uw-madison-30kw-am-sco2-turbine
-generated_utc: '2026-12-18T03:33:56Z'
+generated_utc: '2026-12-18T07:50:17Z'
 fidelity:
   grade: D
   reason: S1 states the 30 kW class, the Haynes 282 AM wheel, internal cooling, and the 800 C and 11 MPa design
@@ -88,8 +88,8 @@ dimensions:
 plausible_features:
 - 72 mm tip diameter, 42 mm tall, 13 constant-thickness blades (the real blades are 3D-twisted)
 - an unshrouded blade ring trimmed to a meridional envelope
-- a ring cavity in the disc, fed by twelve 1 mm radial holes from the bore, with twelve blind 1 mm holes up toward
-  the blade roots
+- a 3.6 x 3 mm annular cavity in the disc at 48 mm diameter, fed by twelve 1 mm radial holes from the bore, with
+  twelve blind 1 mm holes up toward the blade roots
 - 11 mm bore
 pins_down:
 - internally cooled 30 kW sCO2 turbine wheel in Haynes 282 for the middle expansion stage of a recompression Brayton
@@ -106,11 +106,11 @@ model:
   - 71.982
   - 71.988
   - 42.0
-  volume_mm3: 83476.8
+  volume_mm3: 81849.4
   valid_solid: true
-  mass_g_in_original_material: 692.0
-  mass_g_in_AlSi10Mg: 222.9
-  stl_triangles: 13818
+  mass_g_in_original_material: 678.5
+  mass_g_in_AlSi10Mg: 218.5
+  stl_triangles: 13512
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

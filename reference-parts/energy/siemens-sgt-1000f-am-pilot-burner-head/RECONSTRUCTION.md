@@ -66,7 +66,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.214 (up axis z, height 70.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.214 (up axis z, height 70.0 mm)
 - Fine features: smallest channel/hole 0.171 mm at 0.214 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the whole head at about 0.4 scale on D40, or a full-size 11 mm slice through the swirler vanes (z 12 to 23) on the T3 plate
+- Full-size section that fits: the whole head at about 0.2 scale on D40, or a full-size 11 mm slice through the swirler vanes (z 12 to 23) on the T3 plate
 
 ## Printing it on FT-1
 

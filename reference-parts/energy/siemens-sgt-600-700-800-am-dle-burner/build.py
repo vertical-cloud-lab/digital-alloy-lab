@@ -129,7 +129,7 @@ part = Part(
                        "cross holes, on the T3 plate",
     print_note="""
 At 170 x 170 x 272 mm the burner section is far beyond FT-1. A full-size 11 mm slice of the vane row through two
-vanes (3.2 mm bores, 1.0 mm holes) fits the T3 plate. Whole part at about 0.2 scale fits D40, losing the holes.
+vanes (3.2 mm bores, 1.0 mm holes) fits the T3 plate. Whole part at about 0.09 scale fits D40, losing the holes.
 """,
 )
 

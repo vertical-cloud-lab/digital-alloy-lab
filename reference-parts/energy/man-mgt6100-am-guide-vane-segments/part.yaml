@@ -1,7 +1,7 @@
 slug: man-mgt6100-am-guide-vane-segments
 part: MAN MGT6100 printed turbine guide vane segment (serial production since 2017)
 catalog_id: man-mgt6100-am-guide-vane-segments
-generated_utc: '2026-12-18T07:03:48Z'
+generated_utc: '2026-12-18T07:41:49Z'
 fidelity:
   grade: D
   reason: S1 gives the part, the engine and its serial-production status only; S2 gives the engine's power class.
@@ -141,5 +141,5 @@ files:
   step: man-mgt6100-am-guide-vane-segments.step
   stl: man-mgt6100-am-guide-vane-segments.stl
   render: render.png
-section_suggestion: the full segment scaled to 0.5x, or a full-size 11 mm slice across the airfoils at midspan (the
-  two airfoil sections with the 0.7 mm trailing edges) on T3
+section_suggestion: the full segment at about 0.24x on D40, or a full-size 11 mm slice across the airfoils at midspan
+  (the two airfoil sections with the 0.7 mm trailing edges) on T3

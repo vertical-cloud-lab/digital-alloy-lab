@@ -1,7 +1,7 @@
 slug: alstom-ansaldo-gt26-am-reheat-burner-front-panel
 part: Alstom/Ansaldo GT26 reheat (SEV) burner front panel printed in one piece
 catalog_id: alstom-ansaldo-gt26-am-reheat-burner-front-panel
-generated_utc: '2026-12-18T03:11:03Z'
+generated_utc: '2026-12-18T07:41:12Z'
 fidelity:
   grade: D
   reason: 'Only the abstract of GT2016-57458 was readable: three brazed layers become one AM part. Size, layer thicknesses,
@@ -140,5 +140,5 @@ files:
   step: alstom-ansaldo-gt26-am-reheat-burner-front-panel.step
   stl: alstom-ansaldo-gt26-am-reheat-burner-front-panel.stl
   render: render.png
-section_suggestion: a 108 x 47 mm piece cut across the full thickness (22.5 mm) is too tall for T3 (11 mm); print
-  the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at 0.4x
+section_suggestion: a 108 x 47 mm piece cut across the full thickness (18.5 mm) is too tall for T3 (11 mm); print
+  the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at about 0.25x on T3

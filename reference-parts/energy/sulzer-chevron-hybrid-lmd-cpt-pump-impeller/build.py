@@ -59,9 +59,9 @@ part = Part(
 1. S1 gives the pump, the hybrid process and the history; no dimension is public.
 2. The model uses this folder's closed-impeller generator (`_lib/impeller.py`): a 250 mm back shroud with hub, a conical front shroud with a wear-ring land, six backward-swept vanes and a keyed bore. In the real part, the hub and back shroud would come from the machined forging and the vanes and front shroud from the deposit (our reading of S1).
 """,
-    section_suggestion='a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.15x scale model on D40',
+    section_suggestion='a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.14x scale model on D40',
     print_note="""
-The impeller is about 250 mm across: a 0.15x model on D40 or a full-size slab through a vane passage on T3. FT-1 cannot reproduce the hybrid deposit-and-mill route, but the slab shows the closed passage that the deposition had to build between milling passes.
+The impeller is about 250 mm across: a 0.14x model on D40 or a full-size slab through a vane passage on T3. FT-1 cannot reproduce the hybrid deposit-and-mill route, but the slab shows the closed passage that the deposition had to build between milling passes.
 """,
 )
 

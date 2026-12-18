@@ -63,10 +63,10 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.242 (up axis x, height 62.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.187 (up axis x, height 62.0 mm)
 - Fine features: smallest wall 0.169 mm at 0.242 scale: BELOW FT-1's resolution (< 0.2 mm, est.)
-- Full-size section that fits: the full segment scaled to 0.5x, or a full-size 11 mm slice across the airfoils at midspan (the two airfoil sections with the 0.7 mm trailing edges) on T3
+- Full-size section that fits: the full segment at about 0.24x on D40, or a full-size 11 mm slice across the airfoils at midspan (the two airfoil sections with the 0.7 mm trailing edges) on T3
 
 ## Printing it on FT-1
 
-The segment is about 62 x 90 x 70 mm, so it doesn't fit FT-1 whole at full size. A midspan slice 11 mm thick, laid flat on T3,
+The segment is about 62 x 94 x 77 mm, so it doesn't fit FT-1 whole at full size (about 0.24x on D40). A midspan slice 11 mm thick, laid flat on T3,
 carries both airfoil sections and their 0.7 mm trailing edges, which is the feature that stresses the process (thin, sharp
 edges at the near-limit wall size).

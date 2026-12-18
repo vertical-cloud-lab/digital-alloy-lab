@@ -22,7 +22,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 1. S1 gives the 30 kW class, alloy, design point and loop validation; the wheel's geometry is proprietary.
 2. A 72 mm radial-inflow wheel: a revolved hub with a bore, 13 backward-swept 1.6 mm blades trimmed to a meridional
    envelope that turns the flow from radial to axial.
-3. Plausible cooling: a ring cavity in the disc fed by twelve radial 1 mm holes from the bore, with twelve blind holes
+3. Plausible cooling: a 3.6 x 3 mm annular cavity in the disc fed by twelve radial 1 mm holes from the bore, with twelve blind holes
    toward the blade roots.
 
 ## Dimensions
@@ -54,12 +54,12 @@ No third-party image that is not public domain or openly licensed is committed; 
 - manufacturing process
 - **Plausible, not from evidence:** 72 mm tip diameter, 42 mm tall, 13 constant-thickness blades (the real blades are 3D-twisted)
 - **Plausible, not from evidence:** an unshrouded blade ring trimmed to a meridional envelope
-- **Plausible, not from evidence:** a ring cavity in the disc, fed by twelve 1 mm radial holes from the bore, with twelve blind 1 mm holes up toward the blade roots
+- **Plausible, not from evidence:** a 3.6 x 3 mm annular cavity in the disc at 48 mm diameter, fed by twelve 1 mm radial holes from the bore, with twelve blind 1 mm holes up toward the blade roots
 - **Plausible, not from evidence:** 11 mm bore
 
 ## Model and FT-1
 
-- Bounding box 72.0 × 72.0 × 42.0 mm, volume 83.5 cm³ (692.0 g in Haynes 282 by handbook density; 222.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 72.0 × 72.0 × 42.0 mm, volume 81.8 cm³ (678.5 g in Haynes 282 by handbook density; 218.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.262 (up axis z, height 42.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.357 (up axis z, height 42.0 mm)
@@ -69,5 +69,5 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-The wheel (72 mm, 42 mm tall) does not fit FT-1 whole: print at 0.5x on D40 or cut a full-size 15 mm slab through the disc
+The wheel (72 mm, 42 mm tall) does not fit FT-1 whole: print at 0.36x on D40 or cut a full-size 15 mm slab through the disc
 with the cooling ring. 1 mm cooling holes sit near FT-1's powder-clearing threshold; Haynes 282 is not an FT-1 alloy.

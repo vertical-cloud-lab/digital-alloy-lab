@@ -124,10 +124,10 @@ part = Part(
 2. The model is a doublet of a 36-vane row: two cambered airfoils (circular-arc camber line turning 70 degrees, NACA thickness at 20%, 0.7 mm trailing edge) between cylindrical inner and outer platforms, with two outer hooks and an inner rail.
 3. Everything is plausible for the class; the airfoils are drawn solid.
 """,
-    section_suggestion="the full segment scaled to 0.5x, or a full-size 11 mm slice across the airfoils at midspan (the two airfoil sections "
+    section_suggestion="the full segment at about 0.24x on D40, or a full-size 11 mm slice across the airfoils at midspan (the two airfoil sections "
                        "with the 0.7 mm trailing edges) on T3",
     print_note="""
-The segment is about 62 x 90 x 70 mm, so it doesn't fit FT-1 whole at full size. A midspan slice 11 mm thick, laid flat on T3,
+The segment is about 62 x 94 x 77 mm, so it doesn't fit FT-1 whole at full size (about 0.24x on D40). A midspan slice 11 mm thick, laid flat on T3,
 carries both airfoil sections and their 0.7 mm trailing edges, which is the feature that stresses the process (thin, sharp
 edges at the near-limit wall size).
 """,

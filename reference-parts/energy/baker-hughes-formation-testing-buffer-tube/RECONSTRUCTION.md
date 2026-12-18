@@ -66,11 +66,11 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.237 (up axis y, height 22.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.138 (up axis y, height 22.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the 22 mm body cut lengthwise into a 104 x 22 mm half (11 mm thick) on T3, opening the helix; or a 15 mm length of the coil standing up on D25
+- Full-size section that fits: the 22 mm body cut lengthwise into a 104 x 22 mm half (11 mm thick) on T3, opening the helix; or a 15 mm length of the coil standing up on D40
 
 ## Printing it on FT-1
 
-The tube is 150 mm long, too long for any FT-1 bed standing up, but a full-size 15 mm length of the coil fits D25 and a
-lengthwise half fits T3 lying down. The piece that matters is the enclosed 2 mm helical channel: S1 says the channels had
+The tube is 150 mm long, too long for any FT-1 bed standing up, but a full-size 15 mm length of the coil fits D40 (the 22 mm
+body is just too wide for D25's 20.8 mm circle) and a lengthwise half fits T3 lying down. The piece that matters is the enclosed 2 mm helical channel: S1 says the channels had
 to be free of powder before heat treatment, so a printed coil that can be blown or flushed clean, then sectioned or CT'd,
 is the test.

@@ -44,6 +44,19 @@ Also cut and ready: the [Sandia fractal CSP receiver tube slice](sandia-fractal-
 (51 x 15.8 x 11 mm on T3; on-sun tested by 2015) and the [Liburdi laser-DED blade tip region](liburdi-laser-ded-igt-blade-tip-repair/print/tip-region-11mm.png)
 (55.6 x 35.1 x 10.5 mm on T3; squealer rim, tip cap and cooling holes of a production repair).
 
+Cut on 2026-12-18 from the parts added that day (all grade D, so they test a class of feature, not the maker's
+geometry):
+
+| Part | Status | Piece (full size) | Bed | What it tests |
+|---|---|---|---|---|
+| [Siemens Energy HYFLEXPOWER SGT-400 hydrogen burner](siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner/RECONSTRUCTION.md) | engine demonstration on 100% hydrogen (2023) | [pilot-face slab, 104 x 46 x 11 mm](siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner/print/pilot-face-slab-11mm.png) | T3 | sixteen 0.8 mm radial cooling channels under the pilot face, at the edge of FT-1's estimated limit, with their feed and outlets |
+| [Baker Hughes fluid analysis tool filter screen](baker-hughes-fluid-analysis-tool-filter-screen/RECONSTRUCTION.md) | in service (2016) | [whole screen, 16 x 16 x 2 mm](baker-hughes-fluid-analysis-tool-filter-screen/print/whole-screen.png) | D25, D40 or T3 | 0.30 mm openings between 0.10 mm walls, below FT-1's estimated limits: shows where walls merge or openings close |
+| [Baker Hughes formation testing buffer tube](baker-hughes-formation-testing-buffer-tube/RECONSTRUCTION.md) | production (from 2016) | [coil length, 14.5 x 22 x 17 mm](baker-hughes-formation-testing-buffer-tube/print/coil-length-14mm.png) | D40 | an enclosed 2 mm helical channel that must be cleared of powder before heat treatment (the source's own warning) |
+| [Siemens Energy SGT-600 HybridTech blade tip](siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair/RECONSTRUCTION.md) | first hybrid blades with integrated cooling (2021) | [printed tip, 42.1 x 28.9 x 11 mm](siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair/print/printed-tip-11mm.png) | T3 | a thin cooled tip cap with a 0.8 mm channel and a squealer rim; registering on a cast stub would need a fixture |
+| [Halliburton hydraulic manifold (test valve)](halliburton-hydraulic-manifold-test-valve/RECONSTRUCTION.md) | development (2016) | [mid-plane slab, 84 x 46 x 11 mm](halliburton-hydraulic-manifold-test-valve/print/passage-slab-11mm.png) | T3 | curved 2.5 mm hydraulic passages that replace cross-drilled holes |
+| [Equinor Troll A lifeboat diesel nozzle holder](equinor-troll-a-in718-lifeboat-diesel-nozzle/RECONSTRUCTION.md) | delivered to the platform (2020) | [axial slab, 11 x 31.5 x 85 mm](equinor-troll-a-in718-lifeboat-diesel-nozzle/print/passage-slab-11mm.png) | T3 | a 2.5 mm offset fuel passage, side inlet and spring chamber of an obsolete spare in Inconel 718 |
+| [KSB / EAM Göttingen condensate pump impeller](ksb-eam-goettingen-condensate-pump-impellers/RECONSTRUCTION.md) | installed (2020) | [rim slab, 50 x 11 x 45.5 mm](ksb-eam-goettingen-condensate-pump-impellers/print/rim-slab-11mm.png) | T3 | the closed passage between hub disc and shroud of a pump impeller; the down-facing shroud is the hard part |
+
 ## Why these ten
 
 1. **UTK/ORNL bipolar plate.** The only part here printed in 316L, FT-1's second powder, so a print compares

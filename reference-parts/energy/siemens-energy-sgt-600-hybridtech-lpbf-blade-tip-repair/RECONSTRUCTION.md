@@ -63,10 +63,10 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.519 (up axis y, height 28.9 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.395 (up axis z, height 38.0 mm)
 - Fine features: smallest channel/hole 0.6 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.311 mm at 0.519 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the whole tip region (48 x 22 x 38 mm) fits D40 lying down at full size; or the top 11 mm (the printed tip and the cut-down plane) on T3
+- Full-size section that fits: the top 11 mm (the printed tip and the cut-down plane, 42 x 29 mm) on T3 at full size; or the whole tip region at about 0.5x on D40
 
 ## Printing it on FT-1
 
-The modeled tip region is about 48 x 22 x 38 mm. Its top 11 mm (the cut-down plane, the printed cap with the 0.8 mm channel
-and the 1 mm squealer rim) fits T3 or D40 at full size. On FT-1 this tests printing a thin cooled cap and rim; the
+The modeled tip region is about 42 x 29 x 38 mm. Its top 11 mm (the cut-down plane, the printed cap with the 0.8 mm channel
+and the 1 mm squealer rim) fits T3 at full size; it is too wide for D40's 35.8 mm circle, where the whole region fits at about 0.5x. On FT-1 this tests printing a thin cooled cap and rim; the
 HybridTech step of registering a print on an existing part would need a fixture holding a cast stub in the bed.

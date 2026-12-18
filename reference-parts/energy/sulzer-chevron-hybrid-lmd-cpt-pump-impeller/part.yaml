@@ -2,7 +2,7 @@ slug: sulzer-chevron-hybrid-lmd-cpt-pump-impeller
 part: Sulzer / Chevron CPT process-pump impeller built by laser metal deposition and 5-axis milling on a forged
   core
 catalog_id: sulzer-chevron-hybrid-lmd-cpt-pump-impeller
-generated_utc: '2026-12-18T07:14:39Z'
+generated_utc: '2026-12-18T07:42:00Z'
 fidelity:
   grade: D
   reason: S1 gives the pump, the process chain and the service history, with photos of trials but no dimensions,
@@ -154,5 +154,5 @@ files:
   step: sulzer-chevron-hybrid-lmd-cpt-pump-impeller.step
   stl: sulzer-chevron-hybrid-lmd-cpt-pump-impeller.stl
   render: render.png
-section_suggestion: a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.15x scale model on
+section_suggestion: a full-size 11 mm slab through the hub and one vane passage on T3; or a 0.14x scale model on
   D40

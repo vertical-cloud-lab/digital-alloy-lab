@@ -19,7 +19,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 ## Method
 
 1. S1's abstract gives the three-layer brazed construction and its one-piece AM replacement; nothing else is public.
-2. A 260 x 190 mm panel, 22.5 mm thick in three layers (hot plate with 0.8 mm effusion holes, impingement plate with
+2. A 260 x 190 mm panel, 18.5 mm thick (24.5 mm with the collar) in three layers (hot plate with 0.8 mm effusion holes, impingement plate with
    1.5 mm holes, cold plate with two feed slots) with a 90 mm burner opening; all sizes are plausible.
 
 ## Dimensions
@@ -64,9 +64,9 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.111 (up axis z, height 24.5 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0789 (up axis y, height 190.0 mm)
 - Fine features: smallest channel/hole 0.198 mm at 0.247 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: a 108 x 47 mm piece cut across the full thickness (22.5 mm) is too tall for T3 (11 mm); print the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at 0.4x
+- Full-size section that fits: a 108 x 47 mm piece cut across the full thickness (18.5 mm) is too tall for T3 (11 mm); print the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at about 0.25x on T3
 
 ## Printing it on FT-1
 
-The panel is 22.5 mm thick, over FT-1's 11 mm build height; a full-size 108 x 47 mm piece of the hot plate and gap
+The panel is 18.5 mm thick (24.5 mm with the collar), over FT-1's 11 mm build height; a full-size 108 x 47 mm piece of the hot plate and gap
 (about 10 mm) fits the T3 plate. The 0.8 mm effusion holes are at FT-1's limit.

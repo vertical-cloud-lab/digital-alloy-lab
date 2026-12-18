@@ -136,11 +136,11 @@ part = Part(
 2. The cast blade is a NACA-thickness airfoil on a circular-arc camber line with two internal passages, kept up to a cut-down plane 30 mm above the model's base.
 3. The printed tip adds 8 mm: a 2.4 mm cap, a squealer rim and a 0.8 mm chordwise channel inside the cap region, fed from both passages and venting through the cap and the trailing edge.
 """,
-    section_suggestion="the whole tip region (48 x 22 x 38 mm) fits D40 lying down at full size; or the top 11 mm (the printed tip and the "
-                       "cut-down plane) on T3",
+    section_suggestion="the top 11 mm (the printed tip and the cut-down plane, 42 x 29 mm) on T3 at full size; or the whole tip region "
+                       "at about 0.5x on D40",
     print_note="""
-The modeled tip region is about 48 x 22 x 38 mm. Its top 11 mm (the cut-down plane, the printed cap with the 0.8 mm channel
-and the 1 mm squealer rim) fits T3 or D40 at full size. On FT-1 this tests printing a thin cooled cap and rim; the
+The modeled tip region is about 42 x 29 x 38 mm. Its top 11 mm (the cut-down plane, the printed cap with the 0.8 mm channel
+and the 1 mm squealer rim) fits T3 at full size; it is too wide for D40's 35.8 mm circle, where the whole region fits at about 0.5x. On FT-1 this tests printing a thin cooled cap and rim; the
 HybridTech step of registering a print on an existing part would need a fixture holding a cast stub in the bed.
 """,
 )

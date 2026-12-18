@@ -106,7 +106,7 @@ part = Part(
    1.5 mm holes, cold plate with two feed slots) with a 90 mm burner opening; all sizes are plausible.
 """,
     section_suggestion="a 108 x 47 mm piece cut across the full thickness (18.5 mm) is too tall for T3 (11 mm); print "
-                       "the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at 0.4x",
+                       "the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at about 0.25x on T3",
     print_note="""
 The panel is 18.5 mm thick (24.5 mm with the collar), over FT-1's 11 mm build height; a full-size 108 x 47 mm piece of the hot plate and gap
 (about 10 mm) fits the T3 plate. The 0.8 mm effusion holes are at FT-1's limit.

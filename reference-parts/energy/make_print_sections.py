@@ -1,4 +1,4 @@
-"""Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
+"""Cut the FT-1 print pieces for the parts in PRINT_FIRST.md, and a few more, out of their reconstructions.
 
 Energy field (digital-alloy-lab issue 578); copied from vertical-cloud-lab/aerospace-am-reference-parts@561a5fa
 (`make_print_sections.py`). Changes: the SECTIONS table names the energy parts' pieces, and a "cyl" piece may be
@@ -73,6 +73,42 @@ SECTIONS = {
         ("tip-region-11mm", "box", dict(x0=-32, x1=26, y0=-22, y1=14, z0=33.5, z1=44.5), 1.0,
          "the rebuilt blade tip at full size: squealer rim, tip cap and cooling holes; the deposit zone of the repair"),
     ],
+    # pieces for parts added on 2026-12-18 (second resume of issue 578)
+    "baker-hughes-fluid-analysis-tool-filter-screen": [
+        ("whole-screen", "whole", {}, 1.0,
+         "the whole 16 mm screen at full size: 0.30 mm openings between 0.10 mm walls, below FT-1's estimated "
+         "resolution, so it shows where the walls merge or the openings close"),
+    ],
+    "baker-hughes-formation-testing-buffer-tube": [
+        ("coil-length-14mm", "box", dict(x0=67.75, x1=82.25, y0=-12, y1=12, z0=-12, z1=12), 1.0,
+         "a 14.5 mm length of the 22 mm body standing on its axis on D40: about two and a half turns of the "
+         "enclosed 2 mm helical channel, open at both cut faces so it can be blown or flushed clean"),
+    ],
+    "siemens-energy-hyflexpower-sgt-400-am-hydrogen-burner": [
+        ("pilot-face-slab-11mm", "box", dict(x0=-52, x1=52, y0=-23, y1=23, z0=17.5, z1=28.5), 1.0,
+         "an 11 mm slab of the base plate under the pilot face at full size: the 4 mm central feed, the sixteen "
+         "0.8 mm radial cooling channels and their outlet holes, with the roots of the swirler vanes"),
+    ],
+    "halliburton-hydraulic-manifold-test-valve": [
+        ("passage-slab-11mm", "box", dict(x0=-0.5, x1=84.5, y0=-23, y1=23, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm slab through the manifold's mid-plane at full size: three of the curved 2.5 mm passages cross "
+         "it and are cut open where they leave it, which is also how the powder gets out"),
+    ],
+    "siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair": [
+        ("printed-tip-11mm", "box", dict(x0=-25, x1=19, y0=-19, y1=12, z0=27, z1=38.5), 1.0,
+         "the top 11 mm of the blade at full size: the cut-down plane, the printed tip cap with its 0.8 mm "
+         "cooling channel and the squealer rim"),
+    ],
+    "equinor-troll-a-in718-lifeboat-diesel-nozzle": [
+        ("passage-slab-11mm", "box", dict(x0=-5.5, x1=5.5, y0=-12, y1=21, z0=-0.5, z1=85.5), 1.0,
+         "an 11 mm slab through the holder's axis at full size, lying on its side: the side inlet, the 2.5 mm "
+         "offset fuel passage and the 8 mm spring chamber, in Inconel 718 as the original"),
+    ],
+    "ksb-eam-goettingen-condensate-pump-impellers": [
+        ("rim-slab-11mm", "box", dict(x0=70, x1=121, y0=-5.5, y1=5.5, z0=-0.5, z1=45.5), 1.0,
+         "an 11 mm radial slab of the closed impeller's outer 50 mm at full size, lying on its side: hub disc, "
+         "shroud and the vane passage between them, the down-facing shroud being the hard part"),
+    ],
 }
 
 
@@ -119,6 +155,9 @@ def main(slugs):
                 m.merge_vertices()
                 if m.is_watertight:
                     m.export(stl)
+            if not m.is_watertight:  # a fresh boolean result can mesh with T-junctions; the STEP read back meshes clean
+                cq.exporters.export(cq.importers.importStep(str(step)), str(stl), tolerance=tol, angularTolerance=0.15)
+                m = trimesh.load(stl, force="mesh")
             fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
             img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
             import matplotlib

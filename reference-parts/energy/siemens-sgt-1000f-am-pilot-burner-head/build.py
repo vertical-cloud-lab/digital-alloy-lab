@@ -106,7 +106,7 @@ part = Part(
    tube for pilot gas, a shell, 8 axial swirler vanes at 40 deg and a fuel gallery in the shell with 16 injection
    holes. All sizes are estimates.
 """,
-    section_suggestion="the whole head at about 0.4 scale on D40, or a full-size 11 mm slice through the swirler vanes "
+    section_suggestion="the whole head at about 0.2 scale on D40, or a full-size 11 mm slice through the swirler vanes "
                        "(z 12 to 23) on the T3 plate",
     print_note="""
 At 84 x 84 x 70 mm the head does not fit FT-1's D40 bed whole. A full-size 11 mm slice through the vane row on the

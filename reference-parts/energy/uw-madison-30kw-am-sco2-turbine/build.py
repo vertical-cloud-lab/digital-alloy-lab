@@ -77,22 +77,20 @@ def make_blade(k):
             .spline(Rk[::-1][1:], includeCurrent=True).close().extrude(50).intersect(env))
 
 
-body = hub
-for k in range(NB):
-    body = body.union(make_blade(k))
+# all blades in one fuse (no clean): with the cooling cuts below, this is the order that stays a valid solid
+body = cq.Workplane().add(hub.val().fuse(*[make_blade(k).val() for k in range(NB)]))
 # internal cooling: 12 radial holes from the bore to a ring cavity in the disc, and 12 blind holes up toward the blade roots
 rc, zc = 24.0 * sc, 4.5
-ring = cq.Workplane("XZ").center(rc, zc).circle(1.8).revolve(360, (-rc, -zc, 0), (-rc, 1 - zc, 0))
-cool = [ring.val()]
+# the ring cavity is a 3.6 x 3 mm annular slot: the earlier revolved round ring was not a valid solid and its cut removed
+# nothing, and a torus cut failed where the holes meet it
+cool = [cq.Workplane("XY").workplane(offset=zc - 1.5).circle(rc + 1.8).circle(rc - 1.8).extrude(3.0).val()]
 for k in range(nc):
     a = 2 * math.pi * k / nc
     cool.append(cq.Solid.makeCylinder(dcl / 2, rc - rbore + 1.0, V((rbore - 0.5) * math.cos(a), (rbore - 0.5) * math.sin(a), zc), V(math.cos(a), math.sin(a), 0)))
     a2 = a + math.pi / nc
     cool.append(cq.Solid.makeCylinder(dcl / 2, 7.0, V(rc * math.cos(a2), rc * math.sin(a2), zc)))
-c0 = cq.Workplane().add(cool[0])
-for t in cool[1:]:
-    c0 = c0.union(cq.Workplane().add(t))
-body = body.cut(c0)
+for t in cool:  # one at a time: a fused cooling tool came out invalid (CadQuery 2.8), and so did the part cut by it
+    body = body.cut(cq.Workplane().add(t))
 
 part = Part(
     slug="uw-madison-30kw-am-sco2-turbine",
@@ -104,7 +102,7 @@ part = Part(
     grade_reason="S1 states the 30 kW class, the Haynes 282 AM wheel, internal cooling, and the 800 C and 11 MPa design point; the geometry is proprietary and no dimension was read. A typical 72 mm radial-inflow wheel with 13 blades and plausible internal cooling passages is drawn.",
     sources=S,
     dims=d,
-    plausible=["72 mm tip diameter, 42 mm tall, 13 constant-thickness blades (the real blades are 3D-twisted)", "an unshrouded blade ring trimmed to a meridional envelope", "a ring cavity in the disc, fed by twelve 1 mm radial holes from the bore, with twelve blind 1 mm holes up toward the blade roots", "11 mm bore"],
+    plausible=["72 mm tip diameter, 42 mm tall, 13 constant-thickness blades (the real blades are 3D-twisted)", "an unshrouded blade ring trimmed to a meridional envelope", "a 3.6 x 3 mm annular cavity in the disc at 48 mm diameter, fed by twelve 1 mm radial holes from the bore, with twelve blind 1 mm holes up toward the blade roots", "11 mm bore"],
     pins_down=["internally cooled 30 kW sCO2 turbine wheel in Haynes 282 for the middle expansion stage of a recompression Brayton cycle (S1)", "design point 800 C and 11 MPa; test loop validated to 700 C, 9 MPa, 0.40 kg/s with an orifice; turbine test pending (S1)"],
     still_guessed=["every dimension", "blade shape", "the cooling-passage layout", "manufacturing process"],
     min_wall=2.0,
@@ -117,7 +115,7 @@ part = Part(
 1. S1 gives the 30 kW class, alloy, design point and loop validation; the wheel's geometry is proprietary.
 2. A 72 mm radial-inflow wheel: a revolved hub with a bore, 13 backward-swept 1.6 mm blades trimmed to a meridional
    envelope that turns the flow from radial to axial.
-3. Plausible cooling: a ring cavity in the disc fed by twelve radial 1 mm holes from the bore, with twelve blind holes
+3. Plausible cooling: a 3.6 x 3 mm annular cavity in the disc fed by twelve radial 1 mm holes from the bore, with twelve blind holes
    toward the blade roots.
 """,
     section_suggestion="a 35.8 mm circle, 15 mm tall, cut from the wheel through the ring cavity and two blades, full size on D40",

@@ -2,7 +2,7 @@ slug: baker-hughes-formation-testing-buffer-tube
 part: Baker Hughes pressure-temperature buffer tube for a wireline formation tester (printed, one metal, 7 parts
   in 1)
 catalog_id: baker-hughes-formation-testing-buffer-tube
-generated_utc: '2026-12-18T06:58:48Z'
+generated_utc: '2026-12-18T07:41:44Z'
 fidelity:
   grade: D
   reason: S1 gives the function, the 7-to-1 consolidation, the enclosed channels and the powder removal before heat
@@ -163,4 +163,4 @@ files:
   stl: baker-hughes-formation-testing-buffer-tube.stl
   render: render.png
 section_suggestion: the 22 mm body cut lengthwise into a 104 x 22 mm half (11 mm thick) on T3, opening the helix;
-  or a 15 mm length of the coil standing up on D25
+  or a 15 mm length of the coil standing up on D40

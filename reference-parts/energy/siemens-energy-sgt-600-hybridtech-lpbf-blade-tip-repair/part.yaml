@@ -2,7 +2,7 @@ slug: siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair
 part: 'Siemens Energy HybridTech: LPBF tip printed onto a cast turbine blade, with internal tip cooling (SGT-600
   class; tip region)'
 catalog_id: siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair
-generated_utc: '2026-12-18T07:05:20Z'
+generated_utc: '2026-12-18T07:41:27Z'
 fidelity:
   grade: D
   reason: S1 describes the repair chain and the integrated tip cooling and shows photos, with no dimensions. The
@@ -144,5 +144,5 @@ files:
   step: siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair.step
   stl: siemens-energy-sgt-600-hybridtech-lpbf-blade-tip-repair.stl
   render: render.png
-section_suggestion: the whole tip region (48 x 22 x 38 mm) fits D40 lying down at full size; or the top 11 mm (the
-  printed tip and the cut-down plane) on T3
+section_suggestion: the top 11 mm (the printed tip and the cut-down plane, 42 x 29 mm) on T3 at full size; or the
+  whole tip region at about 0.5x on D40
