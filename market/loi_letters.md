@@ -203,7 +203,9 @@ Tomorrow.io's order for 18) can state a horn count per satellite (TROPICS uses t
 Boulder) and for NIST, use the P1 NASA variant's wording: a useful reference, and what they could offer (drawings,
 range time). NIST's letter can state an intent to collaborate but not an endorsement (5 CFR 2635.702(c)). For NASA
 JPL, Custom Microwave and Frontgrade, lead with the one-piece horn: for INCUS (2025), JPL found printed AlSi10Mg
-horns met its requirements but chose a one-piece cast feed, with less mass and no fasteners.
+horns met its requirements but chose a one-piece cast feed, with less mass and no fasteners. If a signer asks why
+alloys beyond AlSi10Mg matter, Lockheed Martin qualified its printed GPS III omni antenna in a 6061-based aluminum
+with repeatable RF properties (Feb 2023; see its row).
 
 [Organization] [builds antennas, waveguides and feeds / builds microwave radiometers and payloads] for [missions
 or products]. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print
