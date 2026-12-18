@@ -1,0 +1,163 @@
+"""Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
+
+Maritime copy (issue 574) of vertical-cloud-lab/aerospace-am-reference-parts@561a5fa make_print_sections.py; only
+the SECTIONS table differs.
+
+    python make_print_sections.py <slug> [<slug> ...]     (CadQuery env; one part per call keeps memory bounded)
+
+For each slug in SECTIONS this imports `<slug>/<slug>.step`, keeps the part inside a box or cylinder given in the
+model's own coordinates (or the whole part), scales it if asked, and writes `<slug>/print/<name>.step`, `.stl`, a
+preview `.png` and `<name>.json` (size, FT-1 bed and fit, fine features). The pieces are geometry for test prints:
+cut faces are flat and open any internal channels they cross, which is what lets the powder out of a coupon.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "_lib"))
+import cadquery as cq  # noqa: E402
+from refpart import _vtk_render, ft1_fit  # noqa: E402
+
+# name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
+SECTIONS = {
+    "marotta-ddg102-mv286a-chilled-water-valve": [
+        ("flow-axis-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=-25, z1=22), 1.0,
+         "an 11 mm slab through the flow axis at full size: both bores, the seat tube and partition, and the bowl and "
+         "block walls of the IN625 body that replaced a sand-cast brass one; built flat, the bores print as open channels"),
+    ],
+    "sib-seawolf-pl30-flushing-water-prv-body": [
+        ("port-axes-slab-108x47", "box", dict(x0=-62, x1=46, y0=-5.5, y1=5.5, z0=36, z1=83), 1.0,
+         "an 11 mm slab through the port axes at full size: the seat partition, the outlet port and the lower end of the "
+         "inclined inlet gooseneck, the features that made the casting hard to source"),
+    ],
+    "hii-nns-gdeb-ssn802-cuni-deck-drain": [
+        ("mouth-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=31.2, z1=78.2), 1.0,
+         "an 11 mm slab through the mouth at full size: the tilted lip, the funnel wall and the strainer cup with its "
+         "cross and post"),
+    ],
+    "lhd5-dbac-sprayer-plate": [
+        ("horn-gallery-slice-108x47", "box", dict(x0=-30.5, x1=77.5, y0=0, y1=47, z0=0.5, z1=11.5), 1.0,
+         "one horn and half the bar at full size, 11 mm thick around the 5 mm oil gallery, the 4 mm horn passage and "
+         "the 2 mm jets: tests whether LPBF can make the passages the crew had to drill in stainless aboard"),
+    ],
+    "uscg-wmec911-fin-stabilizer-seal-housing": [
+        ("flange-arc-2-holes", "box", dict(x0=144, x1=190.5, y0=-9, y1=98, z0=0, z1=11), 1.0,
+         "an arc of the flange at full size, 11 mm from the hull-side face, with two countersunk screw holes: flatness "
+         "of a thin wide ring segment and countersink geometry"),
+    ],
+    "man-truck-bus-replique-bronze-cooling-water-manifold": [
+        ("flange-plate-slice", "box", dict(x0=-23.5, x1=23.5, y0=-47.8, y1=47.8, z0=0, z1=11), 1.0,
+         "the mounting flange at full size (both bolt lobes, the 25 mm bore and the root of the boss): a grade B part "
+         "with stated dimensions, so the print can be checked against numbers"),
+    ],
+    "woodside-okha-fpso-seawater-lift-pump-inducer": [
+        ("vane-tip-slice", "box", dict(x0=60, x1=117.5, y0=-23.5, y1=23.5, z0=60, z1=71), 1.0,
+         "an 11 mm slice through the hub wall and a vane out to its tip at full size: thin helical vane sections "
+         "printed flat, with their overhanging faces"),
+    ],
+    "fdrmc-ddg51-vcht-eductor": [
+        ("neck-chamber-slab", "box", dict(x0=108, x1=155, y0=-5.5, y1=5.5, z0=-54, z1=54), 1.0,
+         "an 11 mm slab through the axis where the motive-inlet neck enters the suction chamber, at full size: the "
+         "neck wall around the 40 mm motive bore and the cap of the 8 mm spherical chamber wall, from the stainless "
+         "eductor that replaced a cast bronze one"),
+    ],
+    "valland-var-energi-pvt-compact-dbb-valve": [
+        ("hub-bosses-slab", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=-1, z1=46), 1.0,
+         "an 11 mm slab through the hub and two bosses at full size: the drilled channels between the block and bleed "
+         "ports of a super duplex body that replaced a multi-part assembly offshore"),
+    ],
+    "tkms-submarine-hydraulic-block": [
+        ("gallery-slab", "box", dict(x0=-54, x1=54, y0=-40, y1=7, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm slab through the horizontal gallery at full size: port bosses cut through their bores and the branch "
+         "tubes to the gallery, the free-form hydraulic routing that LPBF makes possible"),
+    ],
+    "fmd-hunt-valve-subsafe-level-i-cuni-tailpiece": [
+        ("flange-land-spigot-slab", "box", dict(x0=-88, x1=-24, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
+         "an 11 mm slab on the spigot's axis at full size, from the flange edge to the bore: the square flange's full "
+         "thickness, the raised land and the spigot wall down to the 2-inch bore, the thick stepped sections a CuNi "
+         "coupon program would test first"),
+    ],
+    "hii-nns-316l-am-pipefittings": [
+        ("cone-wall-slab", "box", dict(x0=10.2, x1=57.2, y0=-5.5, y1=5.5, z0=25, z1=133), 1.0,
+         "one wall of the NPS 4 x 3 reducer through its axis at full size: both straight bands and the S-shaped cone, "
+         "the wall-thickness transition HII had to qualify for its 316L fittings"),
+    ],
+    "lpd22-elemx-sound-powered-phone-cap": [
+        ("whole-part-0.93x", "whole", {}, 0.93,
+         "the whole cap at 0.93x: a real part printed aboard USS San Diego (11-lobe scalloped rim, recessed face, "
+         "central boss), small enough to print whole"),
+    ],
+    "lpd22-elemx-low-pressure-air-test-fitting": [
+        ("whole-part-0.75x", "whole", {}, 0.75,
+         "the whole fitting at 0.75x, laid on its side: nose, groove, collar and hex of a part printed aboard USS San Diego"),
+    ],
+}
+
+
+def cut_piece(slug, name, kind, p, scale):
+    shape = cq.importers.importStep(str(HERE / slug / f"{slug}.step"))
+    if kind == "box":
+        tool = cq.Workplane("XY").box(p["x1"] - p["x0"], p["y1"] - p["y0"], p["z1"] - p["z0"], centered=False) \
+            .translate((p["x0"], p["y0"], p["z0"]))
+        shape = shape.intersect(tool)
+    elif kind == "cyl":
+        tool = cq.Workplane("XY").workplane(offset=p["z0"]).circle(p["r"]).extrude(p["z1"] - p["z0"])
+        shape = shape.intersect(tool)
+    solid = shape.val()
+    if abs(scale - 1.0) > 1e-9:
+        solid = solid.scale(scale)
+    return cq.Workplane("XY").add(solid)
+
+
+def main(slugs):
+    import trimesh
+    import yaml
+    for slug in slugs:
+        meta = yaml.safe_load((HERE / slug / "part.yaml").read_text())
+        import re
+        ff = " ".join(meta.get("ft1", {}).get("fine_features", []))
+        mw = re.search(r"smallest wall ([0-9.]+) mm full size", ff)
+        mh = re.search(r"smallest channel/hole ([0-9.]+) mm full size", ff)
+        mw, mh = (float(mw.group(1)) if mw else None), (float(mh.group(1)) if mh else None)
+        out = HERE / slug / "print"
+        out.mkdir(exist_ok=True)
+        for name, kind, p, scale, what in SECTIONS[slug]:
+            piece = cut_piece(slug, name, kind, p, scale)
+            step, stl, png = out / f"{name}.step", out / f"{name}.stl", out / f"{name}.png"
+            cq.exporters.export(piece, str(step))
+            bb = piece.val().BoundingBox()
+            tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
+            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
+            m = trimesh.load(stl, force="mesh")
+            if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
+                m.merge_vertices()
+                m.update_faces(m.nondegenerate_faces(height=1e-9))
+                m.remove_unreferenced_vertices()
+                m.merge_vertices()
+                if m.is_watertight:
+                    m.export(stl)
+            fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
+            img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=100)
+            ax.imshow(img)
+            ax.set_axis_off()
+            ext = (m.bounds[1] - m.bounds[0]).round(1).tolist()
+            ax.set_title(f"{slug}\n{name}: {ext[0]} x {ext[1]} x {ext[2]} mm; {fit['verdict'][:60]}", fontsize=7)
+            fig.tight_layout()
+            fig.savefig(png, facecolor="white")
+            plt.close(fig)
+            rec = {"slug": slug, "piece": name, "scale": scale, "tests": what, "extent_mm": ext,
+                   "volume_mm3": round(float(piece.val().Volume()), 1), "watertight": bool(m.is_watertight),
+                   "ft1_verdict": fit["verdict"], "ft1_best_bed": fit["best_bed"],
+                   "fits_full_size_on": fit["fits_full_size_on"], "fine_features": fit["fine_features"],
+                   "cut": {"kind": kind, **p}}
+            (out / f"{name}.json").write_text(json.dumps(rec, indent=1))
+            print(slug, name, ext, "watertight" if m.is_watertight else "NOT watertight", "|", fit["verdict"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or list(SECTIONS))

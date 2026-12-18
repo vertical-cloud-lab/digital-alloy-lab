@@ -1,0 +1,133 @@
+slug: kongsberg-fleximan-waterjet-impeller-2205-lmd
+part: Waterjet impeller demonstrator in 2205 duplex stainless steel, laser metal deposition (FlexiMan, with Kongsberg
+  Maritime)
+catalog_id: kongsberg-fleximan-waterjet-impeller-2205-lmd
+generated_utc: '2026-12-17T23:18:55Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 name the part, alloy and process; neither shows or sizes the impeller, so a 420 mm five-blade
+    mixed-flow jet impeller is drawn from typical proportions.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser metal deposition (powder DED), 2205 duplex
+material: Duplex 2205
+sources:
+  S1:
+    title: 'FlexiMan project: news and events'
+    org: SINTEF (FlexiMan, MarTERA)
+    date: '2023'
+    url: https://www.sintef.no/projectweb/fleximan/news-and-events/
+    license: copyrighted, cited only
+    used_for: water jet impeller demonstrator by laser metal deposition in 2205 duplex; Kongsberg Maritime a partner
+  S2:
+    title: 'FlexiMan project: publications'
+    org: SINTEF (FlexiMan)
+    date: '2023'
+    url: https://www.sintef.no/projectweb/fleximan/publications/
+    license: copyrighted, cited only
+    used_for: 2205 duplex impeller by LMD; the reference part is cast and machined in the same grade (not verified
+      here)
+dimensions:
+  D:
+    value: 420.0
+    unit: mm
+    source: 'est.: diameter of a waterjet impeller for a 30-40 knot patrol craft'
+    uncertainty: +-40 %
+  blades:
+    value: 5
+    unit: count
+    source: 'est.: five blades, as most jet impellers'
+    uncertainty: +-1
+  hub_d:
+    value: 190.0
+    unit: mm
+    source: 'est.: large hub of a mixed-flow impeller, 0.45 D'
+    uncertainty: +-15 %
+  hub_len:
+    value: 250.0
+    unit: mm
+    source: 'est.: hub length'
+    uncertainty: +-20 %
+  bore:
+    value: 80.0
+    unit: mm
+    source: 'est.: shaft bore'
+    uncertainty: +-20 mm
+  pitch_ratio:
+    value: 1.4
+    unit: mm
+    source: 'est.: high pitch of a waterjet impeller'
+    uncertainty: +-0.3
+  bar:
+    value: 1.0
+    unit: mm
+    source: 'est.: high solidity of an axial-mixed flow jet impeller'
+    uncertainty: +-0.2
+  skew:
+    value: 0.0
+    unit: deg
+    source: 'est.: unskewed'
+    uncertainty: +-10
+  rake:
+    value: 12.0
+    unit: deg
+    source: 'est.: some blade rake'
+    uncertainty: +-8
+plausible_features:
+- diameter, blade count, pitch, solidity, rake, hub shape and bore
+- shaft bore with no keyway
+- 2205 as stated; the same grade as the cast reference (S2, not verified)
+pins_down:
+- a waterjet impeller made by laser metal deposition in 2205 duplex stainless steel (S1, S2)
+- a demonstrator of the FlexiMan project with Kongsberg Maritime (S1)
+still_guessed:
+- all dimensions
+- the blade form and hub
+- how it is split into deposited and machined volume
+model:
+  bbox_mm:
+  - 250.0
+  - 406.229
+  - 392.098
+  volume_mm3: 4414017.3
+  valid_solid: true
+  mass_g_in_original_material: 34429.3
+  mass_g_in_AlSi10Mg: 11785.4
+  stl_triangles: 14780
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.044
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 406.23
+      - 392.1
+      height_mm: 250.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.06
+      up_axis: x
+      footprint_dia_mm: 413.7
+      height_mm: 250.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0503
+      up_axis: x
+      footprint_dia_mm: 413.7
+      height_mm: 250.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.06
+  fine_features:
+  - 'smallest wall 0.12 mm at 0.06 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.06x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kongsberg-fleximan-waterjet-impeller-2205-lmd.step
+  stl: kongsberg-fleximan-waterjet-impeller-2205-lmd.stl
+  render: render.png
+notes: No geometry is public; the model shows the class (open mixed-flow jet impeller) only.
+section_suggestion: a full-size 11 mm tangential slice through a blade root and the hub wall (about 100 x 45 mm)
+  fits T3 and tests thick-to-thin transitions in 2205

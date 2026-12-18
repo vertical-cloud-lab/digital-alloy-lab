@@ -1,0 +1,146 @@
+slug: ssbn733-nevada-am-ventilation-diffusers
+part: 'Ventilation diffuser (one of ten), USS Nevada (SSBN 733): metal AM, typical round multi-cone diffuser'
+catalog_id: ssbn733-nevada-am-ventilation-diffusers
+generated_utc: '2026-12-17T22:28:33Z'
+fidelity:
+  grade: D
+  reason: no photo, dimension, alloy or process is published (S1-S3); the shape is a typical round multi-cone supply
+    diffuser for a 6 in duct.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated)
+material: 316L
+sources:
+  S1:
+    title: Navy's MIB Program Celebrates Year of Focused Effort to Strengthen Maritime Industrial Capability and
+      Capacity
+    org: Maritime Industrial Base Program via DVIDS
+    date: '2025-10-02'
+    url: https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-year-focused-effort-strengthen-maritime-industrial-capability-and-capacity
+    license: US-gov public domain
+    used_for: '''installation of 10 additively manufactured diffusers on USS Nevada (SSBN 733)'''
+  S2:
+    title: Navy removes bureaucratic barriers to accelerate 3D printing and accelerate sub ...
+    org: US Navy (navy.mil)
+    date: '2026-08-21'
+    url: https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4580193/navy-removes-bureaucratic-barriers-to-accelerate-3d-printing-and-accelerate-sub/
+    license: US-gov public domain
+    used_for: AM metal parts in service aboard USS Washington and USS Nevada (parts not named)
+  S3:
+    title: NSWCPD Honors Employees at Third Quarter Awards Ceremony
+    org: NAVSEA (NSWC Philadelphia Division)
+    date: '2025-06-11'
+    url: https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/
+    license: US-gov public domain
+    used_for: '''Ventilation Diffusors'' provisioned among the first metal AM parts in the supply system (link to
+      Nevada inferred)'
+dimensions:
+  neck_od:
+    value: 152.39999999999998
+    unit: mm
+    source: 'est.: a 6 in round supply duct, common for compartment terminals'
+    uncertainty: +-50 mm
+  neck_h:
+    value: 45.0
+    unit: mm
+    source: 'est.: collar that slips over the duct'
+    uncertainty: +-15 mm
+  face_od:
+    value: 254.0
+    unit: mm
+    source: 'est.: face about 1.7x the neck, typical of round multi-cone diffusers'
+    uncertainty: +-60 mm
+  depth:
+    value: 40.0
+    unit: mm
+    source: 'est.: cone stack below the ceiling line'
+    uncertainty: +-15 mm
+  n_cones:
+    value: 3
+    unit: cones
+    source: 'est.: outer cone and two inner cones'
+    uncertainty: +-1
+  sheet_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: printed cone wall (sheet-metal diffusers use 1-1.5 mm)'
+    uncertainty: +-0.8 mm
+  n_vanes:
+    value: 4
+    unit: vanes
+    source: 'est.: radial vanes tying the cones together'
+    uncertainty: +-2
+  hub_d:
+    value: 24.0
+    unit: mm
+    source: 'est.: center disc with a hole for the hanger rod or screw'
+    uncertainty: +-8 mm
+  hole:
+    value: 6.5
+    unit: mm
+    source: 'est.: M6 clearance'
+    uncertainty: +-1 mm
+  screw_holes:
+    value: 4.5
+    unit: mm
+    source: 'est.: four #8 screw holes in the collar'
+    uncertainty: +-1 mm
+plausible_features:
+- round multi-cone diffuser, 6 in neck, 10 in face, three cones, four vanes, center hub
+- 2 mm printed walls
+- 316L as a stand-in alloy (not stated)
+pins_down:
+- ten AM diffusers installed on USS Nevada (SSBN 733), the first significant Navy procurement of metal AM parts
+  (S1); AM metal parts in service on Nevada (S2)
+still_guessed:
+- the whole geometry
+- alloy and process
+- whether these are the 'Ventilation Diffusors' NSWCPD provisioned (S3)
+model:
+  bbox_mm:
+  - 257.84
+  - 257.92
+  - 85.0
+  volume_mm3: 171092.8
+  valid_solid: true
+  mass_g_in_original_material: 1360.2
+  mass_g_in_AlSi10Mg: 456.8
+  stl_triangles: 4806
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1294
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 257.84
+      - 257.92
+      height_mm: 85.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1388
+      up_axis: z
+      footprint_dia_mm: 258.0
+      height_mm: 85.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0806
+      up_axis: z
+      footprint_dia_mm: 258.0
+      height_mm: 85.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1388
+  fine_features:
+  - 'smallest wall 0.278 mm at 0.139 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.625 mm at 0.139 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.139x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ssbn733-nevada-am-ventilation-diffusers.step
+  stl: ssbn733-nevada-am-ventilation-diffusers.stl
+  render: render.png
+notes: 'A placeholder until a photo or drawing appears: replace the stand-in with the real shape then.'
+section_suggestion: the whole diffuser (254 mm) is far wider than T3; a full-size 100 x 45 mm wedge of the cone
+  stack, 11 mm of its depth, fits T3

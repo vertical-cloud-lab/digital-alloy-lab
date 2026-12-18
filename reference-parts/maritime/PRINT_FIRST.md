@@ -1,0 +1,61 @@
+# Ten maritime reference parts to print first on FT-1
+
+Issue 574. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
+([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)
+in this repo). Each one is a real part that is installed on a ship, in service offshore, or was printed aboard a ship.
+Its geometry comes from a dimensioned drawing or scaled photos (grade B or C, not a guessed envelope), and its piece
+fits FT-1's T3 plate at full size, except the two small aluminum parts printed aboard USS *San Diego*, which are
+printed whole at 0.93x and 0.75x.
+
+Almost every printed maritime part is far larger than FT-1's beds (most are valve bodies, pump parts and fittings of
+100 to 400 mm, and the propellers and crane hooks are metres across). So, unlike the aerospace list, most pieces here
+are **full-size 11 mm slabs** cut through the features that make the part hard to cast or machine: seat partitions,
+drilled oil galleries, thin vanes and wall transitions. The pieces are already cut out of the models by
+[`make_print_sections.py`](make_print_sections.py); each part's `print/` folder has a preview and a JSON record of the
+fit, and the STEP and STL are in the release zip (see the [README](README.md#cad-files-step-and-stl)). The cut faces
+are flat and open any channels they cross, which also lets the powder out.
+
+**Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Four of the ten were printed in stainless
+steel (#2, #7) or Al-Si aluminum (#3, #10), so FT-1 can print those pieces in the real part's alloy family. The others
+are copper alloys (CuSn10 bronze, 70/30 copper-nickel), IN625 and super duplex: printed in AlSi10Mg or 316L they test
+the geometry (resolution, overhangs, powder removal, distortion), not the real part's strength or seawater
+resistance. They are also the alloy targets in [`ANCHORS.md`](ANCHORS.md): CuNi pieces from atomizer powder (anchor 1)
+and IN625 and super duplex valve bodies (anchor 2).
+
+**Beds** (from `refpart.py`, with a 2 mm margin at each edge): the T3 plate is 112 x 51 mm with 11 mm builds; the D40
+plate is 39.8 mm across with 15 mm builds. The thresholds for fine features are our estimates from the 76 um spot,
+not FT-1 measurements: a wall under 0.4 mm is near the limit, and a channel under 0.8 mm is near it. None of these
+pieces has a feature that small at full size; their difficulty is size (108 x 47 mm footprints at 11 mm), internal
+channels and overhangs.
+
+| # | Part | Grade | Status | Piece (full size unless noted) | Bed | What it tests |
+|---|---|---|---|---|---|---|
+| 1 | [Bronze cooling-water manifold for a marine diesel (MAN Truck & Bus, Replique)](man-truck-bus-replique-bronze-cooling-water-manifold/RECONSTRUCTION.md) | B | in service; 20 units made (2023) | [mounting flange slice, 47 x 96 x 11 mm](man-truck-bus-replique-bronze-cooling-water-manifold/print/flange-plate-slice.png) | T3 | both bolt lobes, the 25 mm bore and the boss root of a grade B part, so the print can be checked against the drawing's numbers |
+| 2 | [Sprayer plate for a de-ballast air compressor, USS *Bataan* (LHD 5)](lhd5-dbac-sprayer-plate/RECONSTRUCTION.md) | C | installed (2023) | [horn and gallery slice, 108 x 47 x 11 mm](lhd5-dbac-sprayer-plate/print/horn-gallery-slice-108x47.png) | T3 | a 5 mm oil gallery, a 4 mm passage and 2 mm spray jets in stainless, the holes the crew had to drill aboard |
+| 3 | [Sound-powered phone cap, USS *San Diego* (LPD 22)](lpd22-elemx-sound-powered-phone-cap/RECONSTRUCTION.md) | C | printed aboard (2024) | [whole part at 0.93x, 47 x 47 x 9 mm](lpd22-elemx-sound-powered-phone-cap/print/whole-part-0.93x.png) | T3 | a whole real part printed aboard ship: an 11-lobe scalloped rim, a recessed face and a boss, in an Al-Si alloy like the 4008 wire it was printed from |
+| 4 | [Marotta MV286A chilled-water valve body, USS *Sampson* (DDG 102)](marotta-ddg102-mv286a-chilled-water-valve/RECONSTRUCTION.md) | C | installed (2025); the first printed parts with NSNs | [flow-axis slab, 108 x 11 x 47 mm](marotta-ddg102-mv286a-chilled-water-valve/print/flow-axis-slab-108x47.png) | T3 | both bores, the seat tube and partition, and the bowl and block walls of the IN625 body that replaced a sand-cast brass one |
+| 5 | [Flushing-water pressure-reducing valve body, Seawolf-class submarine](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md) | C | installed (2026) | [port-axes slab, 99 x 11 x 47 mm](sib-seawolf-pl30-flushing-water-prv-body/print/port-axes-slab-108x47.png) | T3 | the seat partition, the outlet port and the inclined inlet gooseneck of a CuNi body that replaced a casting nobody would make |
+| 6 | [Copper-nickel deck drain, USS *Oklahoma* (SSN 802)](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md) | C | installed on a new-construction submarine | [mouth slab, 89 x 11 x 47 mm](hii-nns-gdeb-ssn802-cuni-deck-drain/print/mouth-slab-108x47.png) | T3 | the tilted lip, the funnel wall and the strainer cup with its cross and post: thin walls and overhangs |
+| 7 | [Fin stabilizer seal housing, USCGC *Forward* (WMEC 911)](uscg-wmec911-fin-stabilizer-seal-housing/RECONSTRUCTION.md) | C | installed (2025) | [flange arc with two holes, 46 x 107 x 11 mm](uscg-wmec911-fin-stabilizer-seal-housing/print/flange-arc-2-holes.png) | T3 | flatness of a thin, wide ring segment and two countersunk screw holes, in 316L |
+| 8 | [Compact double block and bleed valve, Vår Energi (Valland)](valland-var-energi-pvt-compact-dbb-valve/RECONSTRUCTION.md) | C | in service offshore | [hub and bosses slab, 108 x 11 x 47 mm](valland-var-energi-pvt-compact-dbb-valve/print/hub-bosses-slab.png) | T3 | drilled channels between the block and bleed ports of a super duplex body that replaced a multi-part assembly |
+| 9 | [Seawater lift pump inducer, Woodside Okha FPSO](woodside-okha-fpso-seawater-lift-pump-inducer/RECONSTRUCTION.md) | C | in service since May 2022 | [vane tip slice, 50 x 21 x 11 mm](woodside-okha-fpso-seawater-lift-pump-inducer/print/vane-tip-slice.png) | T3 | a thin helical vane section printed flat, with its overhanging faces, from a super duplex inducer |
+| 10 | [Low-pressure air test fitting, USS *San Diego* (LPD 22)](lpd22-elemx-low-pressure-air-test-fitting/RECONSTRUCTION.md) | C | printed aboard (2024) | [whole part at 0.75x, 12 x 11 x 36 mm](lpd22-elemx-low-pressure-air-test-fitting/print/whole-part-0.75x.png) | T3 | a whole small turned part laid on its side: nose, groove, collar and hex, with a 4.5 mm bore at this scale |
+
+Also cut and ready: the [DDG 51 eductor's neck and chamber wall](fdrmc-ddg51-vcht-eductor/print/neck-chamber-slab.png)
+(installed 2025, laser-wire DED stainless; 47 x 11 x 106 mm), the [tkMS submarine hydraulic block's gallery slab](tkms-submarine-hydraulic-block/print/gallery-slab.png)
+(a 2020 demonstrator; free-form hydraulic routing, 108 x 47 x 11 mm) and the [HII 316L reducer's cone wall](hii-nns-316l-am-pipefittings/print/cone-wall-slab.png)
+(vendor and part-type approval, 2023; a 6 mm wall through an S-shaped cone, 19 x 11 x 108 mm).
+
+## Why these ten
+
+[`rank_print_candidates.py`](rank_print_candidates.py) scores every reconstruction on its grade, its status
+(installed, in service or approved scores highest), its FT-1 fit, its material (FT-1's AlSi10Mg and 316L score
+higher) and fine features near FT-1's limits. The ten above are the top of that ranking with two changes: parts too
+large for any useful full-size piece (the ferry propeller shaft, the Sch 160 reducer, the propellers and crane hooks)
+were passed over for the next part with a good piece, and the two small *San Diego* parts were moved up because they
+are the only whole, real shipboard parts that fit FT-1 at nearly full size.
+
+**Not on the list, though small:** the grade D parts that would fit FT-1 at half scale or better (the Kawasaki
+spring base and the Servogear tool from Wilhelmsen's spare-parts program, the ElemX handwheel, brackets and hose
+wrench from USS *Essex*, the duplex bolt) are guessed shapes. They are useful for print behavior and mass, not as
+copies of the real part, so they wait for better geometry.

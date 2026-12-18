@@ -1,0 +1,145 @@
+slug: wartsila-moss-inert-gas-system-nozzle
+part: Nozzle with cap for an inert gas system (Wartsila Moss, LPBF)
+catalog_id: wartsila-moss-inert-gas-system-nozzle
+generated_utc: '2026-12-17T22:59:57Z'
+fidelity:
+  grade: D
+  reason: DNV shows the nozzle and its cap in product images and states one dimension (a 0.375 mm ridge); no overall
+    size is given, so the nozzle is drawn at a typical gas-nozzle size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting)
+material: 316L
+sources:
+  S1:
+    title: Testing the potential of additive manufacturing
+    org: DNV
+    date: '2019-06-04'
+    url: https://dnv.com/expert-story/maritime-impact/testing-the-potential-of-additive-manufacturing
+    license: copyrighted, cited only
+    used_for: images of the AM nozzle ('fuel nozzle' alt text) and a nozzle-and-cap assembly; LPBF stainless steel;
+      a 0.375 mm ridge halfway up the build
+dimensions:
+  stem_d:
+    value: 24.0
+    unit: mm
+    source: 'est.: threaded stem (M24 class) of a gas nozzle; no dimension published'
+    uncertainty: +-40 %
+  stem_l:
+    value: 40.0
+    unit: mm
+    source: 'est.: stem length'
+    uncertainty: +-40 %
+  hex_af:
+    value: 36.0
+    unit: mm
+    source: 'est.: hex across flats'
+    uncertainty: +-40 %
+  hex_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: hex height'
+    uncertainty: +-40 %
+  bore:
+    value: 10.0
+    unit: mm
+    source: 'est.: central gas passage'
+    uncertainty: +-40 %
+  head_d:
+    value: 32.0
+    unit: mm
+    source: 'est.: nozzle head diameter under the cap'
+    uncertainty: +-40 %
+  head_h:
+    value: 24.0
+    unit: mm
+    source: 'est.: head height'
+    uncertainty: +-40 %
+  cap_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: cap outer diameter'
+    uncertainty: +-40 %
+  cap_h:
+    value: 28.0
+    unit: mm
+    source: 'est.: cap height'
+    uncertainty: +-40 %
+  cap_wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: cap wall'
+    uncertainty: +-40 %
+  n_orif:
+    value: 8.0
+    unit: count
+    source: 'est.: radial orifices in the cap'
+    uncertainty: +-3
+  orif_d:
+    value: 2.5
+    unit: mm
+    source: 'est.: orifice diameter'
+    uncertainty: +-40 %
+  ridge:
+    value: 0.375
+    unit: mm
+    source: 'S1 text: ridge of 0.375 mm about halfway up the build (a print-quality finding; not drawn)'
+    uncertainty: stated
+plausible_features:
+- threaded stem, hex, head and a capped swirl head with eight radial orifices
+- all diameters
+- '316L as the alloy (S1: stainless steel)'
+pins_down:
+- LPBF stainless steel nozzle with a separate cap, for a vital component of an inert gas system, made by Wartsila
+  Moss with DNV (S1)
+still_guessed:
+- every dimension
+- orifice pattern
+- whether the cap is printed on the nozzle or fitted
+model:
+  bbox_mm:
+  - 41.569
+  - 40.0
+  - 86.0
+  volume_mm3: 64275.0
+  valid_solid: true
+  mass_g_in_original_material: 511.0
+  mass_g_in_AlSi10Mg: 171.6
+  stl_triangles: 8202
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.275
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 41.57
+      - 86.0
+      height_mm: 40.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.375
+      up_axis: y
+      footprint_dia_mm: 90.22
+      height_mm: 40.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2306
+      up_axis: x
+      footprint_dia_mm: 90.22
+      height_mm: 41.57
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.375
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.375x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wartsila-moss-inert-gas-system-nozzle.step
+  stl: wartsila-moss-inert-gas-system-nozzle.stl
+  render: render.png
+notes: DNV's alt text calls it a fuel nozzle; the article calls it a component of an inert gas system.
+section_suggestion: the whole nozzle (40 mm across, about 90 mm tall) is too tall for FT-1; print its upper 15 mm
+  (cap and head) on D40, or the whole at 0.15x

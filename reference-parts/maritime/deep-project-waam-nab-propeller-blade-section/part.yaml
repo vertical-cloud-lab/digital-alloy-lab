@@ -1,0 +1,112 @@
+slug: deep-project-waam-nab-propeller-blade-section
+part: 'WAAM nickel aluminum bronze propeller blade section, as printed (UK D.E.E.P. project: Enki Marine, Stone
+  Marine Propulsion, DEEP Manufacturing)'
+catalog_id: deep-project-waam-nab-propeller-blade-section
+generated_utc: '2026-12-17T22:34:20Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; the shape is read from S1's photo and the size is scaled from the welding torch's
+    gas nozzle, which is not at the part's depth.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), as printed; partly machined in S1's close-up
+material: NAB (C95800)
+sources:
+  S1:
+    title: D.E.E.P. project completes WAAM 3D printed marine propeller blade section
+    org: 3D Printing Industry
+    date: '2026-04-29'
+    url: https://3dprintingindustry.com/news/d-e-e-p-project-completes-waam-3d-printed-marine-propeller-blade-section-advancing-digitally-enabled-propulsion-systems-251088/
+    license: copyrighted, cited only
+    used_for: 'NAB blade section by WAAM in a seven-month Innovate UK feasibility project; photo 1 (DEEP Manufacturing):
+      the as-printed section on the robot cell''s table, open top showing two cells; photo 2: close-up of the layered
+      and machined surfaces'
+dimensions:
+  H:
+    value: 430.0
+    unit: mm
+    source: 'est.: S1 photo 1, about 305 px tall at about 1.4 mm/px, scaled from the torch''s gas nozzle (about
+      15 px, taken as 22 mm); the nozzle is not at the part''s depth'
+    uncertainty: +-35 %
+  c_top:
+    value: 575.0
+    unit: mm
+    source: 'S1 photo 1: top section about 410 px wide'
+    uncertainty: +-35 %
+  c_bot:
+    value: 420.0
+    unit: mm
+    source: 'S1 photo 1: bottom about 300 px wide (the chord grows with height)'
+    uncertainty: +-35 %
+  t_c:
+    value: 0.16
+    unit: ''
+    source: 'est.: thickness-to-chord ratio of an inner-radius propeller blade section (the top is seen nearly edge-on)'
+    uncertainty: +-0.04
+  wall:
+    value: 11.0
+    unit: mm
+    source: 'S1 photo 1: the walls at the open top about 8 px thick'
+    uncertainty: +-5 mm
+  web_x:
+    value: 0.45
+    unit: of chord
+    source: 'S1 photo 1: one internal web near mid-chord divides the section into two cells'
+    uncertainty: +-0.1
+plausible_features:
+- NACA-type symmetric sections (a propeller section is cambered)
+- straight, untwisted taper between two sections
+- size from the torch nozzle (scales every length)
+pins_down:
+- an upright, hollow airfoil-section shell with one internal web (two cells), chord growing with height, printed
+  in NAB by WAAM (S1 photo 1)
+- seven-month Innovate UK feasibility project, completed April 2026; next a full-size propeller (S1)
+still_guessed:
+- size
+- section shape, camber and twist
+- wall thickness
+model:
+  bbox_mm:
+  - 575.456
+  - 91.23
+  - 430.0
+  volume_mm3: 3164219.1
+  valid_solid: true
+  mass_g_in_original_material: 24174.6
+  mass_g_in_AlSi10Mg: 8448.5
+  stl_triangles: 600
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1093
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 575.46
+      - 430.0
+      height_mm: 91.23
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0529
+      up_axis: y
+      footprint_dia_mm: 676.65
+      height_mm: 91.23
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0349
+      up_axis: z
+      footprint_dia_mm: 575.46
+      height_mm: 430.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1093
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.109x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: deep-project-waam-nab-propeller-blade-section.step
+  stl: deep-project-waam-nab-propeller-blade-section.stl
+  render: render.png
+section_suggestion: a full-size 108 x 47 x 11 mm slab through the trailing-edge wall and the web fits T3

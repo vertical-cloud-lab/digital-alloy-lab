@@ -1,0 +1,132 @@
+slug: lpd25-ro-pump-drive-bushing
+part: 'Reverse osmosis pump drive bushing, USS Somerset (LPD 25): flanged hollow cylinder printed and machined aboard
+  (size est.)'
+catalog_id: lpd25-ro-pump-drive-bushing
+generated_utc: '2026-12-17T23:03:00Z'
+fidelity:
+  grade: D
+  reason: S2's photos show the form (a short hollow cylinder that fits into a toothed pulley's center bore) but
+    no dimension or reference to scale it; every size is an estimate and the flange and key are plausible. Secondary
+    reports say stainless steel; no primary source does.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal hybrid additive/subtractive machine (wire deposition, est.), cut from its baseplate and machined
+  aboard (S1, S2)
+material: 316L
+sources:
+  S1:
+    title: 3D printer solves engineering challenges onboard USS Somerset
+    org: US Navy via DVIDS
+    date: '2024-07-19'
+    url: https://www.dvidshub.net/news/476635/3d-printer-solves-engineering-challenges-onboard-uss-somerset
+    license: US-gov public domain
+    used_for: a critical component of the reverse osmosis pump shattered; metal hybrid machine; no dimensions
+  S2:
+    title: Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS image 8537212)
+    org: US Navy via DVIDS
+    date: '2024-07-16'
+    url: https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset
+    license: US-gov public domain
+    used_for: the printed part fitted into the center bore of a large toothed pulley, with a smaller toothed pulley
+      on the deck; also images 8537198 and 8537207
+dimensions:
+  od:
+    value: 90.0
+    unit: mm
+    source: 'S2 photos: cylinder fits the pulley''s center bore; the large pulley is about 400 mm across (est.),
+      the bore about a quarter of that'
+    uncertainty: +-25 mm
+  id:
+    value: 60.0
+    unit: mm
+    source: 'est.: shaft bore, about two thirds of the OD'
+    uncertainty: +-15 mm
+  len:
+    value: 80.0
+    unit: mm
+    source: 'S2/8537198: about as tall as it is wide'
+    uncertainty: +-20 mm
+  flange_od:
+    value: 115.0
+    unit: mm
+    source: 'est.: retaining flange on one end (typical for a pulley bushing)'
+    uncertainty: +-20 mm
+  flange_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  key_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: standard key for a 60 mm shaft is 18 mm; a small 8 mm key is used for the smaller drive'
+    uncertainty: +-3 mm
+  key_d:
+    value: 3.5
+    unit: mm
+    source: est.
+    uncertainty: +-1 mm
+  bolts:
+    value: 4
+    unit: '-'
+    source: 'est.: flange screws'
+    uncertainty: ''
+plausible_features:
+- 60 mm bore with a small keyway
+- a retaining flange with four screw holes
+- '316L (secondary reports: stainless steel)'
+pins_down:
+- a shattered RO pump drive component was replaced by a metal part printed on a hybrid machine and machined aboard
+  (S1)
+- the printed part is a short cylinder that fits into the center bore of a toothed pulley (S2)
+still_guessed:
+- every dimension
+- whether it is hollow with a keyway and flange
+- alloy
+model:
+  bbox_mm:
+  - 114.929
+  - 114.964
+  - 80.0
+  volume_mm3: 311914.8
+  valid_solid: true
+  mass_g_in_original_material: 2479.7
+  mass_g_in_AlSi10Mg: 832.8
+  stl_triangles: 1784
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 114.93
+      - 114.96
+      height_mm: 80.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1875
+      up_axis: z
+      footprint_dia_mm: 115.0
+      height_mm: 80.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1809
+      up_axis: z
+      footprint_dia_mm: 115.0
+      height_mm: 80.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1875
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lpd25-ro-pump-drive-bushing.step
+  stl: lpd25-ro-pump-drive-bushing.stl
+  render: render.png
+notes: A placeholder; the size should be refined if the sailors' drawing or a better photo is published.
+section_suggestion: the whole bushing (115 x 115 x 80 mm) is too big for FT-1; a full-size 40 x 40 x 11 mm sector
+  of the wall and flange, with the keyway, fits T3 or D40

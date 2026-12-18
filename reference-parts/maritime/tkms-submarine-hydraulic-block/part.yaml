@@ -1,0 +1,169 @@
+slug: tkms-submarine-hydraulic-block
+part: Printed hydraulic block for a thyssenkrupp Marine Systems submarine (2.1 kg instead of 14 kg)
+catalog_id: tkms-submarine-hydraulic-block
+generated_utc: '2026-12-17T22:34:29Z'
+fidelity:
+  grade: C
+  reason: port layout, boss sizes, struts and the top boss are scaled from tkMS's photo of the block in a hand (S1),
+    with a thumb as the scale (+-25 %); the stated 2.1 kg checks it; the channels behind the face are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM, likely LPBF (process not stated)
+material: 316L
+sources:
+  S1:
+    title: Additive Fertigung von U-Boot-Komponenten
+    org: ES&T (esut.de)
+    date: '2020-02-27'
+    url: https://esut.de/2020/02/meldungen/industrie/19094/additive-fertigung-von-u-boot-komponenten/
+    license: copyrighted, cited only
+    used_for: 'hydraulic block for a submarine, 14 kg to 2.1 kg (83 %); photo RS236839 (tkMS, 1068 x 713 px): the
+      printed block held in a hand, used for the port layout and sizes'
+dimensions:
+  envelope_w:
+    value: 150.0
+    unit: mm
+    source: 'S1 photo: about 460 px across at 0.33 mm/px (thumb as the scale)'
+    uncertainty: +-25 %
+  envelope_h:
+    value: 120.0
+    unit: mm
+    source: 'S1 photo: about 365 px tall'
+    uncertainty: +-25 %
+  n_front_ports:
+    value: 11
+    unit: ports
+    source: 'S1 photo: eleven threaded bosses face the camera'
+    uncertainty: +-1
+  boss_od_range:
+    value: 36.0
+    unit: mm
+    source: 'S1 photo: bosses 50-110 px across, so 16.5-36 mm (largest given)'
+    uncertainty: +-25 %
+  bore_ratio:
+    value: 0.72
+    unit: ''
+    source: 'S1 photo: threaded bores about 0.75 of the boss OD; drawn at the thread minor diameter'
+    uncertainty: +-0.05
+  thread_depth:
+    value: 18.0
+    unit: mm
+    source: 'est.: ISO 1179 / ISO 228 G-port thread depth for 1/4-3/4 in ports'
+    uncertainty: +-4 mm
+  spine_y:
+    value: 12.0
+    unit: mm
+    source: 'est.: plane behind the face where the boss backs join'
+    uncertainty: +-8 mm
+  spine_od:
+    value: 20.0
+    unit: mm
+    source: 'plausible: gallery tube joining the ports'
+    uncertainty: +-5 mm
+  spine_bore:
+    value: 10.0
+    unit: mm
+    source: 'plausible: main gallery'
+    uncertainty: +-3 mm
+  link_od:
+    value: 12.0
+    unit: mm
+    source: 'plausible: branch tubes from each boss to the gallery'
+    uncertainty: +-3 mm
+  link_bore:
+    value: 6.0
+    unit: mm
+    source: 'plausible: branch channels'
+    uncertainty: +-2 mm
+  strut_d:
+    value: 6.0
+    unit: mm
+    source: 'S1 photo: thin struts between neighboring bosses, about 18 px'
+    uncertainty: +-2 mm
+  cart_od:
+    value: 29.4
+    unit: mm
+    source: 'S1 photo: larger boss on top, about 90 px across (29.4 rather than 30 avoids a tangency OCC cannot
+      resolve)'
+    uncertainty: +-8 mm
+  cart_h:
+    value: 40.0
+    unit: mm
+    source: S1 photo
+    uncertainty: +-10 mm
+  side_od:
+    value: 24.0
+    unit: mm
+    source: 'S1 photo: a boss facing right behind the largest port'
+    uncertainty: +-6 mm
+  bottom_od:
+    value: 14.0
+    unit: mm
+    source: 'S1 photo: two small ports facing down under the block'
+    uncertainty: +-4 mm
+  mass_printed:
+    value: 2.1
+    unit: kg
+    source: 'S1 (stated: 2.1 kg printed, 14 kg conventional)'
+    uncertainty: ''
+plausible_features:
+- a gallery spine behind the face with branch tubes to every port (the photo shows only the front)
+- G-thread ports drawn at their minor diameter, 18 mm deep
+- 316L (the TechCenter's approval covers austenitic stainless)
+pins_down:
+- a cluster of eleven threaded bosses facing one way, joined by thin struts, with a larger boss on top, one facing
+  sideways and small ports underneath (S1 photo)
+- 2.1 kg printed versus 14 kg machined, for a submarine's hydraulic system (S1)
+still_guessed:
+- absolute size (+-25 %)
+- every internal channel and which ports connect
+- thread sizes
+- the alloy and process
+model:
+  bbox_mm:
+  - 153.497
+  - 62.0
+  - 134.0
+  volume_mm3: 257140.3
+  valid_solid: true
+  mass_g_in_original_material: 2044.3
+  mass_g_in_AlSi10Mg: 686.6
+  stl_triangles: 18800
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1774
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 153.5
+      - 134.0
+      height_mm: 62.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2287
+      up_axis: y
+      footprint_dia_mm: 156.55
+      height_mm: 62.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1329
+      up_axis: y
+      footprint_dia_mm: 156.55
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2287
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.229x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: tkms-submarine-hydraulic-block.step
+  stl: tkms-submarine-hydraulic-block.stl
+  render: render.png
+notes: tkMS named neither the boat class nor the process; its 2020 statement says printed plastic parts were already
+  in service and metal ones planned for new builds and spares (S1).
+section_suggestion: a full-size 11 mm slab through the gallery plane (about 108 x 47 mm of the port cluster) fits
+  T3; the whole block is about 0.3x on D40

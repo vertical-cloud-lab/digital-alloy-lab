@@ -1,0 +1,140 @@
+slug: mx3d-km-yachtbuilders-waam-aluminum-keel
+part: WAAM aluminum keel fin with integral ribs and beams (KM Yachtbuilders, MX3D)
+catalog_id: mx3d-km-yachtbuilders-waam-aluminum-keel
+generated_utc: '2026-12-17T23:08:28Z'
+fidelity:
+  grade: D
+  reason: S1 gives the length (4 m), the mass (180 kg) and the integral ribs and beams; the fin section, chords
+    and skin are drawn as a typical tapered keel fin.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED)
+material: Al 5183
+sources:
+  S1:
+    title: Review of additive manufacturing in marine and offshore applications (Metals 16:596)
+    org: MDPI Metals
+    date: 2026-05
+    url: https://doi.org/10.3390/met16060596
+    license: CC BY 4.0
+    used_for: MX3D WAAM aluminum keel, 4 m, 180 kg, integral ribs and beams in place of welded joints
+  S2:
+    title: Edison Scientific search summary (this repo)
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: edison/commercial-offshore-class/answer.md
+    license: search summary (this repo)
+    used_for: table row on the keel
+  S3:
+    title: Airfoil NACA 0012 section (open standard definition)
+    org: NACA
+    date: '1933'
+    url: https://ntrs.nasa.gov/citations/19930091108
+    license: US-gov public domain
+    used_for: symmetric section thickness distribution, used for the fin section
+dimensions:
+  span:
+    value: 4000.0
+    unit: mm
+    source: 'S1 text: 4 m long (read as the fin''s length along its span)'
+    uncertainty: stated
+  mass:
+    value: 180.0
+    unit: kg
+    source: 'S1 text: 180 kg'
+    uncertainty: stated
+  chord_root:
+    value: 900.0
+    unit: mm
+    source: 'est.: root chord about 0.22 of the span, a usual keel fin'
+    uncertainty: +-30 %
+  chord_tip:
+    value: 500.0
+    unit: mm
+    source: 'est.: tip chord'
+    uncertainty: +-30 %
+  tc:
+    value: 0.12
+    unit: ratio
+    source: 'S3: NACA 0012 thickness ratio (assumed section)'
+    uncertainty: +-0.03
+  skin:
+    value: 14.0
+    unit: mm
+    source: 'est.: skin thickness fitted so the model''s mass comes near 180 kg (the aluminum alloy is a guess,
+      5183 class)'
+    uncertainty: +-40 %
+  rib_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: rib thickness'
+    uncertainty: +-40 %
+  n_rib:
+    value: 9.0
+    unit: count
+    source: 'est.: ribs along the span'
+    uncertainty: +-3
+  web_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: two spar webs at 30 % and 65 % of the chord'
+    uncertainty: +-40 %
+plausible_features:
+- tapered symmetric NACA 0012 fin, 900 mm root chord and 500 mm tip
+- hollow skin of 14 mm fitted to the 180 kg mass with 9 ribs and 2 spar webs
+- 'Al 5183-class alloy (S1: grade not published)'
+pins_down:
+- 4 m long, 180 kg, WAAM aluminum, integral ribs and beams replacing a welded assembly, KM Yachtbuilders and MX3D
+  (S1)
+still_guessed:
+- chord, taper, thickness
+- rib and beam layout
+- alloy
+- whether a bulb or a mounting flange is part of the printed piece
+model:
+  bbox_mm:
+  - 4000.0
+  - 107.979
+  - 900.0
+  volume_mm3: 66219633.7
+  valid_solid: true
+  mass_g_in_original_material: 176144.2
+  mass_g_in_AlSi10Mg: 176806.4
+  stl_triangles: 2136
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.027
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 4000.0
+      - 900.0
+      height_mm: 107.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0089
+      up_axis: z
+      footprint_dia_mm: 4000.95
+      height_mm: 900.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0052
+      up_axis: z
+      footprint_dia_mm: 4000.95
+      height_mm: 900.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.027
+  fine_features:
+  - 'smallest wall 0.27 mm at 0.027 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.027x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: mx3d-km-yachtbuilders-waam-aluminum-keel.step
+  stl: mx3d-km-yachtbuilders-waam-aluminum-keel.stl
+  render: render.png
+notes: S1 says '4 m long'; whether that is the span or the chord length of a long fin is not stated; span is assumed.
+section_suggestion: a full-size skin-and-rib coupon (about 45 x 14 x 11 mm, cut at the maximum thickness) fits T3;
+  the whole fin at 0.027x fits T3

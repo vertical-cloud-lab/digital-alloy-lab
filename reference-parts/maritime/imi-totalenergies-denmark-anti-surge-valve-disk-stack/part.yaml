@@ -1,0 +1,141 @@
+slug: imi-totalenergies-denmark-anti-surge-valve-disk-stack
+part: IMI Retrofit3D DRAG disk stack for TotalEnergies EP Denmark anti-surge valves (LPBF nickel alloy, sour gas)
+catalog_id: imi-totalenergies-denmark-anti-surge-valve-disk-stack
+generated_utc: '2026-12-17T22:22:19Z'
+fidelity:
+  grade: D
+  reason: no dimension or photo of the part is published (S1's photos are test specimens); a typical DRAG multi-stage,
+    multi-path disk stack of a 6 in anti-surge valve is drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF, proprietary sour-service heat treatment
+material: Nickel alloy (grade not named)
+sources:
+  S1:
+    title: IMI and TotalEnergies qualify printed nickel alloy trims for sour gas
+    org: 3D Printing Industry
+    date: '2026-10-30'
+    url: https://3dprintingindustry.com/news/imi-and-totalenergies-qualify-printed-nickel-alloy-trims-for-sour-gas-256076/
+    license: copyrighted, cited only
+    used_for: IMI Retrofit3D, multi-stage DRAG trim, LPBF nickel alloy, seven anti-surge valves; photos show test
+      specimens only
+  S2:
+    title: IMI and TotalEnergies Successfully Deploy 3D-Printed Anti-Surge Valve Components for Sour-Gas Applications
+    org: The Machine Maker
+    date: '2026-10-30'
+    url: https://themachinemaker.com/news/imi-and-totalenergies-successfully-deploy-3d-printed-anti-surge-valve-components-for-sour-gas-applications/
+    license: copyrighted, cited only
+    used_for: '''nickel-based alloy disk stacks'', DNV-ST-B203 AMC level 3, H2S partial pressure up to 3.3 kPa'
+dimensions:
+  od:
+    value: 200.0
+    unit: mm
+    source: 'est.: disk stack of a 6 in anti-surge globe valve (anti-surge valves run about 4-24 in; size not stated)'
+    uncertainty: +-80 mm
+  id:
+    value: 120.0
+    unit: mm
+    source: 'est.: plug bore about 0.6 of the stack OD'
+    uncertainty: +-40 mm
+  n_levels:
+    value: 12
+    unit: levels
+    source: 'est.: number of disk levels in the active stroke'
+    uncertainty: +-6
+  level_pitch:
+    value: 10.0
+    unit: mm
+    source: 'est.: one ''disk'' per 10 mm (wrought DRAG disks are thinner, but AM can merge them)'
+    uncertainty: +-4 mm
+  end_ring:
+    value: 8.0
+    unit: mm
+    source: 'est.: solid ring above and below the active disks'
+    uncertainty: +-4 mm
+  n_paths:
+    value: 20
+    unit: paths
+    source: 'est.: passages per level'
+    uncertainty: +-8
+  n_turns:
+    value: 10
+    unit: turns
+    source: 'est.: right-angle turns per passage (five jogs), each a pressure-drop stage'
+    uncertainty: +-4
+  path_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: passage width'
+    uncertainty: +-1 mm
+  path_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: passage height within each level'
+    uncertainty: +-1 mm
+  jog_deg:
+    value: 6.0
+    unit: deg
+    source: 'est.: tangential jog of each stage'
+    uncertainty: +-2
+plausible_features:
+- monolithic annular stack (wrought DRAG stacks are brazed thin disks)
+- 20 passages per level, each with five tangential jogs (ten right-angle turns), staggered level to level
+- 200 mm OD, 120 mm bore, 12 active levels
+pins_down:
+- multi-stage, multi-path DRAG trim (disk stack) printed in a nickel alloy by LPBF (S1, S2)
+- seven anti-surge valves in sour-gas compressor service, DNV-ST-B203 AMC level 3, H2S to 3.3 kPa (S2)
+- only the trim is replaced; valve bodies and pipework stay (S1)
+still_guessed:
+- valve size and every dimension
+- passage count, turn count and section
+- the nickel alloy grade
+model:
+  bbox_mm:
+  - 199.93
+  - 199.938
+  - 136.0
+  volume_mm3: 2557600.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 6828.8
+  stl_triangles: 28416
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0809
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 199.93
+      - 199.94
+      height_mm: 136.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1103
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 136.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.104
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 136.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1103
+  fine_features:
+  - 'smallest wall 0.331 mm at 0.11 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.331 mm at 0.11 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.11x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: imi-totalenergies-denmark-anti-surge-valve-disk-stack.step
+  stl: imi-totalenergies-denmark-anti-surge-valve-disk-stack.stl
+  render: render.png
+notes: Neither source names the installation; TotalEnergies EP Denmark operates in the Danish North Sea, so offshore
+  service is likely but not stated. The nickel alloy is not named (sour service suggests 625 or 718); no density
+  key is set, so part.yaml gives no mass in the original alloy.
+section_suggestion: a full-size 11 mm slab containing one level of passages (a 108 x 47 mm sector of the ring) fits
+  T3; or the whole stack at 0.08x

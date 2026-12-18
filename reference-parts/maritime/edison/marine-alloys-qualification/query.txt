@@ -1,0 +1,42 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, nickel and titanium alloys. To pick
+realistic test pieces, it is cataloging REAL maritime and naval parts (surface ships, the non-nuclear systems of
+submarines, offshore platforms and commercial shipping) that have been made by metal additive manufacturing: LPBF
+first but also DED (powder and wire, including WAAM, EBAM and laser-wire), cold spray, binder jetting and others. It
+will make CAD reconstructions of each from public geometry (papers, Navy and shipyard releases, DVIDS, class-society
+approvals, patents, company case studies, photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the navy / shipyard / OEM / shipowner / supplier, and the ship class, hull or platform it is on;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material (e.g. nickel-aluminum bronze, 70/30 or 90/10 copper-nickel, duplex or
+   super-duplex stainless, 316L, Inconel 625, Monel K-500, Ti-6Al-4V), and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. what it replaced (a casting, a forging, an obsolete spare) and the savings in lead time, cost or mass;
+6. performance requirements: seawater corrosion, pressure (e.g. submarine depth, piping class), temperature,
+   shock (e.g. MIL-S-901D), vibration, fatigue, cavitation and erosion;
+7. qualification and certification: NAVSEA technical warrant or approval (e.g. NAVSEA Technical Publication
+   T9074-AX-GIB-010/100), Level I / SUBSAFE status if public, class-society approval (ABS, DNV, Lloyd's Register,
+   Bureau Veritas, ClassNK, KR), standards used (e.g. ASTM F3184, F3187, AWS D20.1, ISO/ASTM 52900 series, DNV-ST-B203,
+   ABS Guide for Additive Manufacturing), test results (tensile, fatigue, corrosion, hydrostatic, shock), CT/NDE;
+8. status (development, tested, installed aboard for evaluation, approved, in service, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (NAVSEA, NAVSEA warfare centers, DVIDS and navy.mil releases, shipyard and OEM statements,
+class-society releases, journal and conference papers, patents). Say clearly when a number is not published. Skip
+anything marked CUI, distribution-limited, ITAR or export-controlled, and skip naval nuclear propulsion entirely
+(reactor plant and its propulsion steam plant). Be exhaustive: list as many distinct real parts as you can find, as
+a table first and then a short paragraph per part.
+
+Scope: the marine alloys and the qualification records behind real printed parts. Nickel-aluminum bronze (C95800,
+C63000; LPBF, WAAM, laser-wire DED and cold spray), 70/30 and 90/10 copper-nickel (C71500, C70600), Monel 400 and
+K-500, duplex 2205 and super-duplex 2507 stainless steels (including printed valves, pumps and flanges for
+offshore), 316L and 17-4PH in shipboard use, Inconel 625 and 718 in exhaust and seawater service, Ti-6Al-4V and CP
+titanium for seawater piping, hull fittings and sonar parts, HSLA-65/80/100 and HY-80/100 steels by WAAM,
+aluminum 5xxx alloys for hull structures. For each alloy, name the specific parts that were printed and qualified
+(not just coupons), what the Navy or class society measured (tensile, fatigue, corrosion in seawater, galvanic and
+cavitation behavior, shock, hydrostatic or burst tests, CT), and the specifications or technical publications used
+(NAVSEA T9074-AX-GIB-010/100, NAVSEA Technical Publication on welding and allied processes, MIL-DTL, ASTM B and F
+standards, ABS and DNV AM guides, AWS D20.1). Include the Navy's ONR and NAVSEA-funded programs (e.g. America Makes
+projects, Penn State ARL, the Navy's digital twin and qualification efforts), Lincoln Electric and Sciaky large
+WAAM/EBAM naval parts, and university work on printed NAB propellers and CuNi piping fittings.

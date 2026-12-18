@@ -1,0 +1,152 @@
+slug: abs-polar-endeavour-msd-pump-flexible-coupling
+part: Printed jaw hub of the flexible coupling for the MSD effluent pump of the tanker Polar Endeavour (3D Metalforge,
+  Sembcorp Marine, ABS)
+catalog_id: abs-polar-endeavour-msd-pump-flexible-coupling
+generated_utc: '2026-12-17T22:30:21Z'
+fidelity:
+  grade: D
+  reason: S3's photo fixes the hub's form and proportions (three sector jaws, keyed bore, set-screw hole), but nothing
+    in it has a known size; the 64 mm hub is the size of a common jaw coupling for a small pump.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not stated; 3D Metalforge runs LPBF and DED), bore and keyway machined
+material: 17-4PH
+sources:
+  S1:
+    title: ABS Approves 3D Printed Spare Parts After Successful Testing on an Oil Tanker
+    org: ABS (American Bureau of Shipping)
+    date: '2021-11-24'
+    url: https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare-parts-after-successful-testing-on-an-oil-tanker
+    license: copyrighted, cited only
+    used_for: 'flexible coupling for the MSD pump: metal coupling sleeves with a non-metallic spider; six months
+      in service, crew inspection, remote ABS survey'
+  S2:
+    title: 3D printed marine parts validated after successful tests on board Endeavour oil tanker
+    org: 3D Printing Industry
+    date: '2021-11-28'
+    url: https://3dprintingindustry.com/news/3d-printed-marine-parts-validated-after-successful-tests-on-board-endeavour-oil-tanker-200328/
+    license: copyrighted, cited only
+    used_for: 3D Metalforge and Sembcorp Marine; validated in good working condition
+  S3:
+    title: 3D Printed Parts Installed on Oil Tanker
+    org: MarineLink
+    date: '2021-02-16'
+    url: https://www.marinelink.com/news/3d-printed-parts-installed-on-oil-tanker-485345
+    license: copyrighted, cited only
+    used_for: 'ABS image, panel ''Full Flexible Coupling for Marine Sanitation Devices (MSDs) Effluent Pump'': a
+      black six-leg spider and the metal hub with three jaws, keyed bore and a set-screw hole (all proportions here)'
+  S4:
+    title: Polar Tankers trials 3D-printed pump parts on tanker
+    org: The Maritime Executive
+    date: '2021-02-16'
+    url: https://maritime-executive.com/article/polar-tankers-trials-3d-printed-pump-parts-on-tanker
+    license: copyrighted, cited only
+    used_for: '''a full flexible coupling for an effluent pump''; the shop''s print materials: stainless steel,
+      maraging steel, bronze, Inconel'
+dimensions:
+  OD:
+    value: 64.0
+    unit: mm
+    source: 'est.: about the size of a commercial jaw coupling for a few-kW pump motor; nothing in S3''s photo has
+      a known size'
+    uncertainty: +-30 %
+  bore:
+    value: 24.0
+    unit: mm
+    source: 'S3 photo: bore about 0.36 of the hub diameter (120 px against 330 px)'
+    uncertainty: +-15 %
+  L_hub:
+    value: 30.0
+    unit: mm
+    source: 'S3 photo: hub body about 0.45 of its diameter long below the jaws'
+    uncertainty: +-20 %
+  jaw_h:
+    value: 18.0
+    unit: mm
+    source: 'S3 photo: jaws stand about 0.28 hub diameters'
+    uncertainty: +-20 %
+  jaw_ang:
+    value: 50.0
+    unit: deg
+    source: 'S3 photo: three sector jaws, each a little under a sixth of the circle (room for the mating hub''s
+      jaws and six spider legs)'
+    uncertainty: +-8
+  jaw_ri:
+    value: 18.0
+    unit: mm
+    source: 'S3 photo: jaws start about 0.55 of the radius out, past a ring around the bore'
+    uncertainty: +-3 mm
+  key_w:
+    value: 8.0
+    unit: mm
+    source: 'standard: DIN 6885 key for a 24 mm shaft (8 x 7, hub groove 3.3 mm)'
+    uncertainty: +-1 mm
+  key_t:
+    value: 3.3
+    unit: mm
+    source: 'standard: DIN 6885 hub groove depth'
+    uncertainty: +-0.5 mm
+  set_d:
+    value: 5.0
+    unit: mm
+    source: 'S3 photo: radial set-screw hole through the keyway; drawn as an M6 tap drill'
+    uncertainty: +-1 mm
+plausible_features:
+- 17-4PH as the alloy (not disclosed; S4 lists stainless steel, maraging steel, bronze and Inconel)
+- hub diameter 64 mm (scales every length)
+- DIN 6885 keyway for a 24 mm shaft, M6 set screw
+pins_down:
+- 'a jaw-type flexible coupling: metal hubs with three sector jaws, keyed bores and set screws, and a six-leg non-metallic
+  spider (S1, S3 photo)'
+- ABS approval after six months in service on Polar Endeavour, 2021 (S1)
+still_guessed:
+- absolute size, bore and jaw dimensions
+- alloy and process
+- whether both hubs were printed
+model:
+  bbox_mm:
+  - 64.0
+  - 64.0
+  - 48.0
+  volume_mm3: 97807.8
+  valid_solid: true
+  mass_g_in_original_material: 762.9
+  mass_g_in_AlSi10Mg: 261.1
+  stl_triangles: 1352
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2292
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 64.0
+      - 64.0
+      height_mm: 48.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3125
+      up_axis: z
+      footprint_dia_mm: 64.0
+      height_mm: 48.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3125
+      up_axis: z
+      footprint_dia_mm: 64.0
+      height_mm: 48.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3125
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.312x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: abs-polar-endeavour-msd-pump-flexible-coupling.step
+  stl: abs-polar-endeavour-msd-pump-flexible-coupling.stl
+  render: render.png
+notes: S3's photo shows the spider printed too, in a black polymer; the row's metal-part count is not stated (S1).
+section_suggestion: a full-size 11 mm slice through the jaws (64 mm across) fits T3; the whole hub at 0.3x fits
+  D40

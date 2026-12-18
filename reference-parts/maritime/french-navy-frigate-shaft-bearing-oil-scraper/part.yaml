@@ -1,0 +1,135 @@
+slug: french-navy-frigate-shaft-bearing-oil-scraper
+part: Oil scraper for propeller shaft-line bearings of a French Navy ship, LPBF aluminum alloy (AddUp)
+catalog_id: french-navy-frigate-shaft-bearing-oil-scraper
+generated_utc: '2026-12-17T23:20:55Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 show a drawing and a photo of the part but no dimensions are in the text (only +-0.4 mm); the
+    scraper is drawn as a typical oil scraper of 150 mm collar radius, so form class is right but size is a guess.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (AddUp), aluminum alloy; reverse engineered from a scan and a manual drawing
+material: AlSi10Mg
+sources:
+  S1:
+    title: French Navy oil scraper case study
+    org: AddUp
+    date: '2023'
+    url: https://addupsolutions.com/applications/french-navy-scraper
+    license: copyrighted, cited only
+    used_for: aluminum LPBF scraper for propeller shaft-line bearings, replacing an out-of-stock cast-and-machined
+      part; +-0.4 mm; first test because it carries no critical stress
+  S2:
+    title: Oil scraper case study (PDF)
+    org: AddUp
+    date: 2023-10
+    url: https://addupsolutions.com/wp-content/uploads/2023/10/Oil-Scraper-Case-Study_French.pdf
+    license: copyrighted, cited only
+    used_for: scan and manual drawing used to reverse engineer the part
+dimensions:
+  r_in:
+    value: 75.0
+    unit: mm
+    source: 'est.: scrapes a shaft collar or slinger ring of about 150 mm; no size in S1/S2'
+    uncertainty: +-40 %
+  arc:
+    value: 150.0
+    unit: deg
+    source: 'est.: scraper wraps about 150 deg of the collar'
+    uncertainty: +-40 deg
+  width:
+    value: 36.0
+    unit: mm
+    source: 'est.: axial width of the scraper'
+    uncertainty: +-40 %
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: radial thickness of the curved body'
+    uncertainty: +-2 mm
+  lip_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: scraping lip thickness'
+    uncertainty: +-0.5 mm
+  scoop_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: oil guide scoop standing off the body'
+    uncertainty: +-8 mm
+  lug_w:
+    value: 22.0
+    unit: mm
+    source: 'est.: mounting lug width'
+    uncertainty: +-6 mm
+  lug_hole:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 clearance hole in each lug'
+    uncertainty: +-1 mm
+  tol:
+    value: 0.4
+    unit: mm
+    source: 'S1 text: tolerance +-0.4 mm'
+    uncertainty: stated
+plausible_features:
+- every dimension (radius, arc, width, wall, lip, scoop)
+- AlSi10Mg as the alloy (S1 says aluminum alloy only)
+- two lugs with M8 holes
+- the scoop and its end rib
+pins_down:
+- an oil scraper for the shaft-line bearings, replacing a cast-and-machined original that was out of stock (S1)
+- LPBF in an aluminum alloy; tolerance +-0.4 mm; reverse engineered from a scan and a drawing (S1, S2)
+- wears on the splash plate and the bearing housing (S1)
+still_guessed:
+- all dimensions and the actual outline
+- alloy grade
+- the lug layout
+model:
+  bbox_mm:
+  - 186.427
+  - 90.766
+  - 36.0
+  volume_mm3: 73497.5
+  valid_solid: true
+  mass_g_in_original_material: 196.2
+  mass_g_in_AlSi10Mg: 196.2
+  stl_triangles: 1692
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3056
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 186.43
+      - 90.77
+      height_mm: 36.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1902
+      up_axis: z
+      footprint_dia_mm: 188.19
+      height_mm: 36.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1105
+      up_axis: z
+      footprint_dia_mm: 188.19
+      height_mm: 36.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3056
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.306x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: french-navy-frigate-shaft-bearing-oil-scraper.step
+  stl: french-navy-frigate-shaft-bearing-oil-scraper.stl
+  render: render.png
+notes: Size is a guess; the first test was selected because the part carries no critical mechanical stress for ship
+  safety (S1).
+section_suggestion: the whole scraper is about 160 x 120 x 36 mm; a full-size 11 mm slice through the arc and lip
+  (36 x 60 x 11 mm) fits T3

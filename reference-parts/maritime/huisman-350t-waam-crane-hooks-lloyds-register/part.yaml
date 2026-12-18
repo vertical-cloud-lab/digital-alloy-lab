@@ -1,0 +1,172 @@
+slug: huisman-350t-waam-crane-hooks-lloyds-register
+part: Huisman 350 t SWL WAAM double crane hook, about 170 x 130 cm and 1,700 kg (four certified by Lloyd's Register)
+catalog_id: huisman-350t-waam-crane-hooks-lloyds-register
+generated_utc: '2026-12-17T22:35:49Z'
+fidelity:
+  grade: C
+  reason: outline, pin hole and tip holes scaled from a face-on photo (S2) using the stated 170 cm width (S1); thickness
+    solved from the stated 1,700 kg (S1).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), about 90 km of wire per hook; machined
+material: HSLA steel
+sources:
+  S1:
+    title: Hooked on additive manufacturing
+    org: Lloyd's Register
+    date: '2021-09-18'
+    url: https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2021/hooked-on-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: four 350 t hooks, about 170 x 130 cm and 1,700 kg each, about 90 km of wire per hook, LR certification,
+      Sviadnov facility
+  S2:
+    title: Huisman Scales Up 3D Printing
+    org: MarineLink
+    date: '2021-07-13'
+    url: https://marinelink.com/news/huisman-scales-d-printing-489145
+    license: copyrighted, cited only
+    used_for: 'photo (credit Huisman, 800 x 519 px) of a printed double hook face-on: outline, pin hole and tip
+      holes scaled from it'
+  S3:
+    title: Huisman Manufactures 3D Printed Crane Hooks With 350-Ton Lifting Capacity
+    org: 3Dnatives
+    date: '2021-07-19'
+    url: https://www.3dnatives.com/en/huisman-crane-190720215/
+    license: copyrighted, cited only
+    used_for: cover photo of a printed hook; 350 t, 1,700 kg
+  S4:
+    title: Huisman goes large with 3D printed hooks
+    org: KHL / International Cranes and Specialized Transport
+    date: '2021-07-15'
+    url: https://www.khl.com/news/huisman-goes-large-with-3d-printed-hooks/8013616.article
+    license: copyrighted, cited only
+    used_for: 350 t capacity, 1,700 kg
+dimensions:
+  width:
+    value: 1700.0
+    unit: mm
+    source: 'S1 (stated: approx. 170 cm), read as the outer width across the two horns'
+    uncertainty: +-5 %
+  height:
+    value: 1300.0
+    unit: mm
+    source: 'S1 (stated: approx. 130 cm), read as the height including the shank stub'
+    uncertainty: +-5 %
+    note: the S2 photo's width-to-body-height ratio (1.68) fits 170 cm wide; the other reading would need a 93 cm
+      shank
+  mass:
+    value: 1700.0
+    unit: kg
+    source: 'S1 (stated: 1,700 kg each)'
+    uncertainty: +-3 %
+  scale:
+    value: 2.833
+    unit: mm/px
+    source: 'S2 photo: traced outer width 600 px = 1,700 mm'
+    uncertainty: +-5 %
+  shank_w:
+    value: 303
+    unit: mm
+    source: 'S2 photo: shank 107 px wide'
+    uncertainty: +-10 %
+  hole_d:
+    value: 272
+    unit: mm
+    source: 'S2 photo: pin hole about 96 px across'
+    uncertainty: +-10 %
+  hole_z:
+    value: 269
+    unit: mm
+    source: 'S2 photo: pin hole center 95 px above the bottom'
+    uncertainty: +-10 %
+  seat_x:
+    value: 264
+    unit: mm
+    source: 'S2 photo: seat bottoms 93 px either side of the load line; each seat a U about 125 px wide'
+    uncertainty: +-10 %
+  seat_z:
+    value: 476
+    unit: mm
+    source: 'S2 photo: seat bottoms 168 px above the bottom'
+    uncertainty: +-10 %
+  tip_z:
+    value: 963
+    unit: mm
+    source: 'S2 photo: horn tips 340 px above the bottom'
+    uncertainty: +-5 %
+  tip_hole:
+    value: 45.0
+    unit: mm
+    source: 'S2 photo: small hole at each horn tip (latch or tag line), about 15 px'
+    uncertainty: +-15 mm
+  t:
+    value: 179.0
+    unit: mm
+    source: 'S1 mass: plate thickness solved so the solid weighs 1,700 kg'
+    uncertainty: +-15 %
+    note: filled in at build time
+  edge_r:
+    value: 60.0
+    unit: mm
+    source: 'S2 photo: well-rounded edges (radius est.; not drawn, OCC fails to fillet the spline outline)'
+    uncertainty: +-30 mm
+plausible_features:
+- flat plate hook of constant thickness (the photo shows flat faces); its rounded edges are drawn sharp
+- shank stub ending at the 130 cm height (the photo crops the shank; the crosshead or nut is not drawn)
+pins_down:
+- 350 t SWL, about 170 x 130 cm, 1,700 kg, about 90 km of wire, four hooks certified by LR in 2021 (S1, S4)
+- double (ramshorn) hook with a pin hole below the shank and small holes at the horn tips (S2 photo)
+still_guessed:
+- which stated dimension is width and which height (see notes)
+- thickness (solved from the mass)
+- shank length and top connection
+- edge radius
+model:
+  bbox_mm:
+  - 1700.0
+  - 179.0
+  - 1300.0
+  volume_mm3: 215983801.9
+  valid_solid: true
+  mass_g_in_original_material: 1695472.8
+  mass_g_in_AlSi10Mg: 576676.8
+  stl_triangles: 4768
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0362
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1700.0
+      - 1300.0
+      height_mm: 179.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.021
+      up_axis: y
+      footprint_dia_mm: 1706.39
+      height_mm: 179.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0122
+      up_axis: y
+      footprint_dia_mm: 1706.39
+      height_mm: 179.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0362
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0362x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: huisman-350t-waam-crane-hooks-lloyds-register.step
+  stl: huisman-350t-waam-crane-hooks-lloyds-register.stl
+  render: render.png
+notes: S1 gives 'approx. 170 x 130 cm' without saying which is the width. In S2 the width is 1.68 times the height
+  from the bottom to the horn tips, which fits a 170 cm width (horns about 100 cm tall, plus a 30 cm shank stub);
+  reading 130 cm as the width would need a shank about 93 cm long above the horns.
+section_suggestion: a full-size slice of a horn tip (11 mm slab, about 108 x 47 mm of the tip with its hole) fits
+  T3; the whole hook at 0.03x

@@ -1,0 +1,160 @@
+slug: wilhelmsen-servogear-electric-motor-flange
+part: Servogear electric motor flange (propulsion system), LPBF AlSi, Wilhelmsen AM use case
+catalog_id: wilhelmsen-servogear-electric-motor-flange
+generated_utc: '2026-12-17T22:32:55Z'
+fidelity:
+  grade: C
+  reason: envelope stated on the slide (about 268 x 266 x 113 mm, S1); bore, ring flange, corner posts and the wavy-slotted
+    side walls scaled from the slide's CAD render.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF, machined faces and bore
+material: AlSi10Mg
+sources:
+  S1:
+    title: 'On-demand manufacturing of spare parts: Wilhelmsen''s approach to solving supply chain issues for customers
+      using AM (NAMC 2023)'
+    org: Wilhelmsen (slides hosted by SINTEF)
+    date: '2023'
+    url: https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf
+    license: copyrighted, cited only
+    used_for: 'slide 8: ''Flange for Electric Motor (Servogear)'', propulsion system, L-PBF, AlSi, size approx.
+      268 x 266 x 113 mm, with a CAD render (325 x 382 px) used for the bore, ring flange, corner posts and side-wall
+      pattern'
+dimensions:
+  W:
+    value: 268.0
+    unit: mm
+    source: 'S1 slide 8 (stated: approx. 268)'
+    uncertainty: +-2 mm
+  Hh:
+    value: 266.0
+    unit: mm
+    source: 'S1 slide 8 (stated: approx. 266)'
+    uncertainty: +-2 mm
+  L:
+    value: 113.0
+    unit: mm
+    source: 'S1 slide 8 (stated: approx. 113)'
+    uncertainty: +-2 mm
+  bore:
+    value: 210.0
+    unit: mm
+    source: 'S1 render: bore about 0.78 of the width'
+    uncertainty: +-12 mm
+  tube_wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: inner tube wall of an LPBF aluminum adapter'
+    uncertainty: +-2 mm
+  ring_od:
+    value: 250.0
+    unit: mm
+    source: 'S1 render: front ring flange nearly as wide as the body (about 0.93 of the width)'
+    uncertainty: +-10 mm
+  ring_t:
+    value: 12.0
+    unit: mm
+    source: 'S1 render: front ring about a tenth of the depth'
+    uncertainty: +-4 mm
+  register:
+    value: 3.0
+    unit: mm
+    source: 'S1 render: raised register ring on the front face (height est.)'
+    uncertainty: +-2 mm
+  back_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: back mounting plate (back face not shown)'
+    uncertainty: +-4 mm
+  post_d:
+    value: 24.0
+    unit: mm
+    source: 'S1 render: rounded corner posts about 0.09 of the width'
+    uncertainty: +-6 mm
+  bolt:
+    value: 11.0
+    unit: mm
+    source: 'S1 render: four corner bolt holes (M10 clearance est.)'
+    uncertainty: +-2 mm
+  skin_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: side skin of the lightweight walls'
+    uncertainty: +-1 mm
+  slots:
+    value: 7
+    unit: per side
+    source: 'S1 render: about seven wavy bands per side'
+    uncertainty: +-2
+  slot_w:
+    value: 6.0
+    unit: mm
+    source: 'S1 render: slot about as wide as the strip between slots'
+    uncertainty: +-2 mm
+  wave:
+    value: 4.0
+    unit: mm
+    source: 'S1 render: wave amplitude about 4 mm, wavelength about 40 mm'
+    uncertainty: +-2 mm
+plausible_features:
+- back face as a plain square mounting plate (not shown in the render)
+- side walls as a 3 mm skin with seven wavy slots and one web per side; the real walls are a wavy lattice
+- AlSi10Mg for the stated 'AlSi'
+pins_down:
+- about 268 x 266 x 113 mm, AlSi, L-PBF, motor flange in a Servogear propulsion system (S1)
+- square body with a large through bore, a front ring flange with four corner bolt lugs, rounded corner posts and
+  lightweight patterned side walls (S1 render)
+still_guessed:
+- bore, spigot and bolt sizes
+- inner lattice of the side walls
+- back face layout
+model:
+  bbox_mm:
+  - 268.0
+  - 116.0
+  - 266.0
+  volume_mm3: 1384664.1
+  valid_solid: true
+  mass_g_in_original_material: 3697.1
+  mass_g_in_AlSi10Mg: 3697.1
+  stl_triangles: 8604
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0948
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 268.0
+      - 266.0
+      height_mm: 116.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0948
+      up_axis: y
+      footprint_dia_mm: 377.6
+      height_mm: 116.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0564
+      up_axis: z
+      footprint_dia_mm: 290.85
+      height_mm: 266.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0948
+  fine_features:
+  - 'smallest wall 0.284 mm at 0.0948 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.569 mm at 0.0948 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0948x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: wilhelmsen-servogear-electric-motor-flange.step
+  stl: wilhelmsen-servogear-electric-motor-flange.stl
+  render: render.png
+notes: 'The same slide lists two other Wilhelmsen use cases in this catalog: the Servogear tool for differential
+  pressure and the Kawasaki spring base.'
+section_suggestion: a full-size 11 mm slab of one corner (post, lug, ring and two skins, about 100 x 47 mm) fits
+  T3; the whole flange only at 0.04x

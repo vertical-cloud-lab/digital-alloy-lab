@@ -1,0 +1,112 @@
+slug: wilhelmsen-kawasaki-diesel-engine-spring-base
+part: Spring base for Kawasaki diesel engines (Wilhelmsen printed spare, Ti-6Al-4V)
+catalog_id: wilhelmsen-kawasaki-diesel-engine-spring-base
+generated_utc: '2026-12-17T23:10:52Z'
+fidelity:
+  grade: D
+  reason: 'only the envelope is stated (S1: 65 x 35 mm, Ti64, LPBF); the round form with a spring pocket, a tapered
+    body and a base flange is a typical part of its class, not read from a photo or drawing, so grade D under the
+    aerospace rules (a stated envelope and a plausible shape).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
+    org: Wilhelmsen / SINTEF
+    date: '2023'
+    url: https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf
+    license: copyrighted, cited only
+    used_for: 'slide 8: spring base for diesel engines, Kawasaki, LPBF, Ti64, 65 x 35 mm'
+dimensions:
+  D:
+    value: 65.0
+    unit: mm
+    source: 'S1 slide 8 (stated): 65 x 35 mm; read as the diameter (a round seat is assumed)'
+    uncertainty: stated
+  H:
+    value: 35.0
+    unit: mm
+    source: S1 slide 8 (stated)
+    uncertainty: stated
+  base_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: base flange thickness'
+    uncertainty: +-30 %
+  pocket_d:
+    value: 46.0
+    unit: mm
+    source: 'est.: spring seat pocket, for a spring about 44 mm OD'
+    uncertainty: +-30 %
+  pocket_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: pocket depth'
+    uncertainty: +-30 %
+  hole_d:
+    value: 18.0
+    unit: mm
+    source: 'est.: central through hole for the valve stem or rod'
+    uncertainty: +-30 %
+  stem_od:
+    value: 40.0
+    unit: mm
+    source: 'est.: waist (outer diameter of the tapered body above the base flange)'
+    uncertainty: +-30 %
+plausible_features:
+- 65 mm as the diameter and 35 mm as the height
+- a base flange, tapered body, 46 mm spring pocket and 18 mm center hole
+pins_down:
+- 65 x 35 mm, LPBF, Ti64, spring base for Kawasaki diesel engines (S1)
+still_guessed:
+- shape (round seat assumed)
+- pocket and hole sizes
+model:
+  bbox_mm:
+  - 65.0
+  - 64.98
+  - 35.0
+  volume_mm3: 48987.4
+  valid_solid: true
+  mass_g_in_original_material: 217.0
+  mass_g_in_AlSi10Mg: 130.8
+  stl_triangles: 3150
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3143
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 65.0
+      - 64.98
+      height_mm: 35.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4286
+      up_axis: z
+      footprint_dia_mm: 65.0
+      height_mm: 35.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.32
+      up_axis: z
+      footprint_dia_mm: 65.0
+      height_mm: 35.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4286
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.429x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wilhelmsen-kawasaki-diesel-engine-spring-base.step
+  stl: wilhelmsen-kawasaki-diesel-engine-spring-base.stl
+  render: render.png
+notes: The 65 x 35 mm reading as diameter and height is the catalog row's estimate.
+section_suggestion: the whole part at 0.42x fits D40; a full-size 11 mm slice of the base flange and waist (65 mm
+  wide) fits T3

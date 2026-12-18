@@ -1,0 +1,160 @@
+slug: abs-polar-endeavour-boiler-fuel-pump-gear-shaft
+part: Printed drive gear-shaft for the boiler fuel supply pump of the tanker Polar Endeavour (3D Metalforge, Sembcorp
+  Marine, ABS)
+catalog_id: abs-polar-endeavour-boiler-fuel-pump-gear-shaft
+generated_utc: '2026-12-17T22:28:24Z'
+fidelity:
+  grade: D
+  reason: S3's photo fixes the layout and proportions (a 12-tooth spur gear on a long shaft with a shoulder), but
+    no dimension is published and nothing in the photo has a known size; the 60 mm gear is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not stated; 3D Metalforge runs LPBF and DED), machined
+material: 17-4PH
+sources:
+  S1:
+    title: ABS Approves 3D Printed Spare Parts After Successful Testing on an Oil Tanker
+    org: ABS (American Bureau of Shipping)
+    date: '2021-11-24'
+    url: https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare-parts-after-successful-testing-on-an-oil-tanker
+    license: copyrighted, cited only
+    used_for: the gear set and gear shaft for the boiler fuel supply pump; six months in service, crew inspection,
+      remote ABS survey
+  S2:
+    title: 3D printed marine parts validated after successful tests on board Endeavour oil tanker
+    org: 3D Printing Industry
+    date: '2021-11-28'
+    url: https://3dprintingindustry.com/news/3d-printed-marine-parts-validated-after-successful-tests-on-board-endeavour-oil-tanker-200328/
+    license: copyrighted, cited only
+    used_for: 3D Metalforge and Sembcorp Marine; validated in good working condition
+  S3:
+    title: 3D Printed Parts Installed on Oil Tanker
+    org: MarineLink
+    date: '2021-02-16'
+    url: https://www.marinelink.com/news/3d-printed-parts-installed-on-oil-tanker-485345
+    license: copyrighted, cited only
+    used_for: 'ABS image of the four printed parts; panel ''Gear Set with Shaft for Centrifugal Pump'': two spur
+      gear-shafts, one with a short shaft and one with a long shaft (all proportions here)'
+  S4:
+    title: Polar Tankers trials 3D-printed pump parts on tanker
+    org: The Maritime Executive
+    date: '2021-02-16'
+    url: https://maritime-executive.com/article/polar-tankers-trials-3d-printed-pump-parts-on-tanker
+    license: copyrighted, cited only
+    used_for: 'same ABS image (gear set and ejector nozzle); the shop''s print materials: stainless steel, maraging
+      steel, bronze, Inconel'
+dimensions:
+  da:
+    value: 60.0
+    unit: mm
+    source: 'est.: tip diameter of a boiler fuel-oil gear pump''s gears (a few m3/h); nothing in S3''s photo has
+      a known size'
+    uncertainty: +-30 %
+  z:
+    value: 12
+    unit: teeth
+    source: 'S3 photo: about seven tooth ridges across the visible half of each gear'
+    uncertainty: +-2
+  m:
+    value: 4.0
+    unit: mm
+    source: 'est.: module that gives the 60 mm tip with 12 teeth and +0.5 profile shift (long-addendum pump gear)'
+    uncertainty: +-1 mm
+  x:
+    value: 0.5
+    unit: ''
+    source: 'est.: profile shift, usual for low-tooth-count pump gears'
+    uncertainty: +-0.2
+  b:
+    value: 55.0
+    unit: mm
+    source: 'S3 photo: face width about 0.91 of the tip diameter (105 px against 115 px)'
+    uncertainty: +-15 %
+  ds:
+    value: 24.0
+    unit: mm
+    source: 'S3 photo: shaft about 0.39 of the tip diameter (45 px against 115 px)'
+    uncertainty: +-15 %
+  L_drive:
+    value: 240.0
+    unit: mm
+    source: 'S3 photo: long gear-shaft about 4.0 tip diameters long (560 px at 1.22x nearer the camera)'
+    uncertainty: +-15 %
+  stub:
+    value: 35.0
+    unit: mm
+    source: 'S3 photo: shaft stubs beside the gears about 0.6 tip diameters'
+    uncertainty: +-8 mm
+  d_end:
+    value: 22.0
+    unit: mm
+    source: 'S3 photo: a shoulder on the long shaft about one tip diameter from the gear; est. 2 mm smaller beyond
+      it'
+    uncertainty: +-2 mm
+  key_w:
+    value: 8.0
+    unit: mm
+    source: 'standard: DIN 6885 key for a 22 mm shaft (8 x 7, shaft groove 4 mm)'
+    uncertainty: +-1 mm
+plausible_features:
+- 17-4PH as the alloy (not disclosed; S4 lists stainless steel, maraging steel, bronze and Inconel)
+- tip diameter 60 mm (scales every length)
+- module 4 with +0.5 profile shift, 20 deg involute teeth
+- keyway on the drive end, 2 mm step at the shoulder
+pins_down:
+- 'the long gear-shaft of an external gear pump: a gear of about 12 teeth with a short stub on one side and a long
+  drive shaft with a shoulder on the other, about four tip diameters long overall (S3 photo)'
+- ABS approval after six months in service on Polar Endeavour, 2021 (S1)
+still_guessed:
+- absolute size, module and tooth form
+- drive-end details (keyway, shoulder)
+- alloy and process
+model:
+  bbox_mm:
+  - 240.0
+  - 59.989
+  - 59.989
+  volume_mm3: 187442.3
+  valid_solid: true
+  mass_g_in_original_material: 1462.0
+  mass_g_in_AlSi10Mg: 500.5
+  stl_triangles: 1824
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1834
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 240.0
+      - 59.99
+      height_mm: 59.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1485
+      up_axis: z
+      footprint_dia_mm: 241.1
+      height_mm: 59.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0863
+      up_axis: z
+      footprint_dia_mm: 241.1
+      height_mm: 59.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1834
+  fine_features:
+  - 'smallest wall 0.202 mm at 0.183 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.183x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: abs-polar-endeavour-boiler-fuel-pump-gear-shaft.step
+  stl: abs-polar-endeavour-boiler-fuel-pump-gear-shaft.stl
+  render: render.png
+notes: This is the long gear-shaft from the same photo as the catalog's gear-set row (`abs-polar-endeavour-boiler-fuel-pump-gear-set`),
+  which models it meshing with the short idler gear-shaft. Some sources call the pump centrifugal (S3, S4); the
+  photo shows gear-pump gears.
+section_suggestion: a full-size 11 mm slice across the gear (60 mm tip circle with the shaft) fits T3; the whole
+  shaft at 0.18x fits T3 lying down

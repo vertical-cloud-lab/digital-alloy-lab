@@ -1,0 +1,149 @@
+slug: nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket
+part: 'Helicopter hangar door proximity switch bracket (DDG 97, DDG 111): typical right-angle bracket for an M18
+  sensor'
+catalog_id: nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket
+generated_utc: '2026-12-17T23:04:19Z'
+fidelity:
+  grade: D
+  reason: S1-S4 name the part, its job and its lead times and the alloy family and process (S4) but publish no photo
+    or dimension; the model is a typical L bracket with a gusset, an M18 sensor hole and two slots.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser powder bed fusion (S4)
+material: 316L
+sources:
+  S1:
+    title: NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award
+    org: NSWC Philadelphia Division via DVIDS
+    date: '2026-07-20'
+    url: https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award
+    license: US-gov public domain
+    used_for: the proximity switch bracket failure on DDG 97 and DDG 111, 19-day delivery, provisioned in the Navy's
+      supply system; no geometry
+  S2:
+    title: 'Interview: why 3D printing is poised to accelerate US Navy shipbuilding'
+    org: 3D Printing Industry
+    date: '2025-06-19'
+    url: https://3dprintingindustry.com/news/interview-why-3d-printing-is-poised-to-accelerate-u-s-navy-shipbuilding-240965/
+    license: copyrighted, cited only
+    used_for: 40-week quoted lead time; installed in just over two weeks; design file inventoried
+  S3:
+    title: NSWCPD honors employees at third quarter awards ceremony
+    org: NAVSEA (NSWC Philadelphia Division)
+    date: '2025-06-11'
+    url: https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/
+    license: US-gov public domain
+    used_for: '''Helo Hanger Door Bracket'' provisioned as one of the first metal parts in the supply system'
+  S4:
+    title: The Navy's Big 3-D Printing Bet
+    org: USNI News
+    date: 2026-04
+    url: https://news.usni.org/?p=123296
+    license: copyrighted, cited only
+    used_for: 'USS Halsey''s hangar door bracket: a stainless steel replacement bracket, built and certified in
+      21 days on a laser powder bed printer; text only, no photo'
+dimensions:
+  base_w:
+    value: 70.0
+    unit: mm
+    source: 'est.: foot plate of a switch bracket'
+    uncertainty: +-15 mm
+  base_d:
+    value: 45.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  arm_h:
+    value: 55.0
+    unit: mm
+    source: 'est.: height of the switch arm'
+    uncertainty: +-15 mm
+  arm_w:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  t:
+    value: 5.0
+    unit: mm
+    source: 'est.: sheet-like thickness for a failed stamped bracket''s replacement'
+    uncertainty: +-1.5 mm
+  switch_hole:
+    value: 18.5
+    unit: mm
+    source: 'est.: M18 inductive proximity switch clearance (standard M18 x 1 sensor)'
+    uncertainty: +-0.5 mm
+  slot_w:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 mounting slots in the foot'
+    uncertainty: +-1 mm
+  slot_l:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  gusset:
+    value: 25.0
+    unit: mm
+    source: 'est.: gusset leg length'
+    uncertainty: +-8 mm
+plausible_features:
+- 70 x 45 mm foot with two slotted holes, a 40 x 55 mm upright with the M18 hole, a gusset
+- 5 mm thickness
+- '316L (S4: stainless steel; the grade is not stated)'
+pins_down:
+- a bracket that mounts a proximity switch on the helicopter hangar door of DDG 97 and DDG 111, replaced in 19 days
+  (S1)
+- a metal part, provisioned in the Navy's supply system (S3)
+- stainless steel, laser powder bed fusion, built and certified in 21 days (S4)
+still_guessed:
+- every dimension and the sensor size
+- the stainless grade
+model:
+  bbox_mm:
+  - 70.0
+  - 45.0
+  - 55.0
+  volume_mm3: 25535.2
+  valid_solid: true
+  mass_g_in_original_material: 203.0
+  mass_g_in_AlSi10Mg: 68.2
+  stl_triangles: 998
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2444
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 55.0
+      height_mm: 45.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3333
+      up_axis: y
+      footprint_dia_mm: 78.0
+      height_mm: 45.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2667
+      up_axis: y
+      footprint_dia_mm: 78.0
+      height_mm: 45.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket.step
+  stl: nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket.stl
+  render: render.png
+notes: A placeholder until a photo appears. Individuals named in the sources are omitted.
+section_suggestion: the whole bracket (70 x 50 x 55 mm) is too tall for T3's 11 mm build; print it at 0.33x on D40,
+  or a full-size 11 mm slab through the foot and gusset base

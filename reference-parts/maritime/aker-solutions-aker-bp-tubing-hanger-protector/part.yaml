@@ -1,0 +1,133 @@
+slug: aker-solutions-aker-bp-tubing-hanger-protector
+part: Tubing hanger protector for a subsea well (Aker Solutions for Aker BP, LPBF)
+catalog_id: aker-solutions-aker-bp-tubing-hanger-protector
+generated_utc: '2026-12-17T23:05:06Z'
+fidelity:
+  grade: D
+  reason: S1 gives the powder mass (13 kg against 227 kg forged) and the function; no dimension was published, so
+    a thin-walled cap sized to about 13 kg is drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF from recycled steel powder
+material: 316L
+sources:
+  S1:
+    title: The resource savings in a 3D printing partnership
+    org: Aker Solutions
+    date: '2023-09-06'
+    url: https://www.akersolutions.com/news/news-archive/2023/the-resource-savings-in-a-3d-printing-partnership
+    license: copyrighted, cited only
+    used_for: 13 kg of steel powder per protector against 227 kg for the forged route; recycled powder from workshop
+      waste; photo of the protector
+  S2:
+    title: Norwegian oil leader 3D prints critical subsea part
+    org: 3DPrint.com
+    date: '2023-09-22'
+    url: https://3dprint.com/303280/norwegian-oil-leader-3d-prints-critical-subsea-part/
+    license: copyrighted, cited only
+    used_for: LPBF; the protector shields the tubing hanger's hydraulic and electrical controls during tubing installation;
+      photo
+dimensions:
+  mass:
+    value: 13.0
+    unit: kg
+    source: 'S1 text: 13 kg of powder per protector (taken as the part''s mass)'
+    uncertainty: stated
+  OD:
+    value: 260.0
+    unit: mm
+    source: 'est.: a cap over the tubing hanger neck, sized so the shell and ribs come to 13 kg; not published'
+    uncertainty: +-35 %
+  H:
+    value: 150.0
+    unit: mm
+    source: 'est.: cap height'
+    uncertainty: +-35 %
+  wall:
+    value: 9.0
+    unit: mm
+    source: 'est.: shell wall for a printed steel cap'
+    uncertainty: +-35 %
+  top_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: top plate thickness'
+    uncertainty: +-35 %
+  bore:
+    value: 120.0
+    unit: mm
+    source: 'est.: central opening for the running tool and tubing'
+    uncertainty: +-35 %
+  eye_d:
+    value: 30.0
+    unit: mm
+    source: 'est.: lifting eye hole diameter'
+    uncertainty: +-35 %
+  win_w:
+    value: 50.0
+    unit: mm
+    source: 'est.: window width for the hydraulic and electrical control-line connections'
+    uncertainty: +-35 %
+  win_h:
+    value: 60.0
+    unit: mm
+    source: 'est.: window height'
+    uncertainty: +-35 %
+plausible_features:
+- cylindrical thin-walled cap with a top plate, six ribs, a bottom rim and two lifting lugs
+- three windows for the control-line connections
+- 'stainless steel as the alloy (S1: steel powder from scrap; conventional protectors are stainless)'
+pins_down:
+- LPBF protector using 13 kg of steel powder versus 227 kg for the forged route; shields the tubing hanger's hydraulic
+  and electrical controls during tubing installation (S1, S2)
+still_guessed:
+- all dimensions
+- the real interface to the hanger
+- alloy
+model:
+  bbox_mm:
+  - 272.0
+  - 272.0
+  - 202.0
+  volume_mm3: 1515822.0
+  valid_solid: true
+  mass_g_in_original_material: 12050.8
+  mass_g_in_AlSi10Mg: 4047.2
+  stl_triangles: 2942
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0545
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 272.0
+      - 272.0
+      height_mm: 202.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0743
+      up_axis: z
+      footprint_dia_mm: 272.0
+      height_mm: 202.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0743
+      up_axis: z
+      footprint_dia_mm: 272.0
+      height_mm: 202.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0743
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0743x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aker-solutions-aker-bp-tubing-hanger-protector.step
+  stl: aker-solutions-aker-bp-tubing-hanger-protector.stl
+  render: render.png
+notes: Overlaps the downhole and well-tools thread.
+section_suggestion: a full-size 11 mm ring segment of the shell and top plate (wall 9 mm, rim) fits T3 for testing
+  thin steel walls; the whole cap at 0.07x fits D40

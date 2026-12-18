@@ -1,0 +1,124 @@
+slug: lhd2-elemx-fire-hose-spanner-wrench
+part: 'Fire hose spanner wrench, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical universal hose spanner, size
+  est.)'
+catalog_id: lhd2-elemx-fire-hose-spanner-wrench
+generated_utc: '2026-12-17T23:05:17Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 list the tool only; no photo or size. The model is a typical universal spanner shape with every
+    dimension estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1, S2)
+material: AlSi10Mg
+sources:
+  S1:
+    title: Navy ship gets large metal printer (Stars and Stripes)
+    org: Stars and Stripes
+    date: '2022-07-22'
+    url: https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-printer-elemx-rimpac-6729038.html
+    license: copyrighted, cited only
+    used_for: USS Essex printed 4008 aluminum parts aboard on an ADDiTEC ElemX; lists the parts; no part photo
+  S2:
+    title: Navy ship gets large metal printer (Popular Science)
+    org: Popular Science
+    date: '2022-07-22'
+    url: https://www.popsci.com/technology/navy-ship-gets-large-metal-printer/
+    license: copyrighted, cited only
+    used_for: the Navy spokesperson names the printed parts; no part photo
+dimensions:
+  handle_len:
+    value: 180.0
+    unit: mm
+    source: 'est.: typical universal hose spanner is about 250 mm; shortened for the printer'
+    uncertainty: +-40 mm
+  handle_w:
+    value: 24.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  t:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  head_ri:
+    value: 30.0
+    unit: mm
+    source: 'est.: inner radius of the hooked head over a hose coupling lug ring'
+    uncertainty: +-6 mm
+  head_ro:
+    value: 42.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  head_arc:
+    value: 150.0
+    unit: deg
+    source: 'est.: head sweep'
+    uncertainty: +-30 deg
+  pin_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: lug pin diameter'
+    uncertainty: +-2 mm
+  pin_h:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+plausible_features:
+- a curved head with two lug pins and a flat handle
+- 180 mm length, 7 mm thickness
+- AlSi10Mg as the closest density key for 4008 aluminum
+pins_down:
+- a fire hose spanner wrench was among the metal parts printed aboard USS Essex (S1, S2)
+still_guessed:
+- its shape and size
+model:
+  bbox_mm:
+  - 81.138
+  - 210.235
+  - 16.0
+  volume_mm3: 37627.5
+  valid_solid: true
+  mass_g_in_original_material: 100.5
+  mass_g_in_AlSi10Mg: 100.5
+  stl_triangles: 1096
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5137
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 210.24
+      - 81.14
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1702
+      up_axis: x
+      footprint_dia_mm: 210.35
+      height_mm: 81.14
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0989
+      up_axis: x
+      footprint_dia_mm: 210.35
+      height_mm: 81.14
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5137
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.514x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lhd2-elemx-fire-hose-spanner-wrench.step
+  stl: lhd2-elemx-fire-hose-spanner-wrench.stl
+  render: render.png
+notes: A typical tool shape; there is no published photo.
+section_suggestion: the whole wrench (about 81 x 210 x 16 mm) is too long for T3's 112 x 51; the head and the first
+  60 mm of handle, full size, 81 x 80 mm laid flat (7 mm high, without pins) fits T3

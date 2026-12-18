@@ -1,0 +1,213 @@
+# Three candidate anchor parts: maritime and naval
+
+Issue 574. A later wave runs market, letter-of-intent and twin-campaign work on these, so each one names its
+reference parts in this catalog, the customers, a rough annual volume and price, what a new alloy or faster
+qualification would change, and how it fits the lab (FT-1, the atomizer, and the aluminum, steel, nickel and
+titanium work). **Numbers marked *estimate* are ours, with the reasoning given; the rest are cited.** No partner
+quotes or prices are used; the order values below are the ones the companies published.
+
+Why these three: the US Navy has moved from demonstrations to buying printed metal parts with part numbers, and its
+submarine program office now has a written path for swapping castings for printed parts
+([navy.mil, 21 Aug 2026](https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4580193/navy-removes-bureaucratic-barriers-to-accelerate-3d-printing-and-accelerate-sub/)).
+The three families below are where the catalog shows parts already installed, the same part needed many times
+over, and a material the lab can make or print: copper-nickel (the atomizer and the nickel work), valve bodies in
+nickel alloy and stainless steel (the nickel and steel work), and aluminum (FT-1's first powder and the aluminum
+alloy work). Large propellers and crane hooks are the field's most visible printed parts, but they are wire-arc
+builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they stay in the catalog as context.
+
+---
+
+## 1. Copper-nickel seawater fittings for submarines (deck drains, flanges, tailpieces, valve bodies)
+
+**Reference parts in this catalog**
+
+| Part | Status | Reconstruction |
+|---|---|---|
+| Deck drain, Virginia-class SSN 802 *Oklahoma* (HII Newport News, GD Electric Boat) | printed 2023, installed by Sept 2025 | [grade C](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md) |
+| Welded CuNi flange, USS *Washington* (SSN 787), Portsmouth Naval Shipyard | installed 18 March 2026 | [grade D](pnsy-ssn787-cuni-welded-flange/RECONSTRUCTION.md) |
+| Flushing-water pressure-reducing valve body, Seawolf class (CuNi LPBF) | installed 2026 | [grade C](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md) |
+| CuNi tailpieces for a Virginia-class boat (AML3D, wire-arc) | prototypes delivered for trials, Jan 2025 | [grade D](aml3d-virginia-cuni-tailpiece-prototypes/RECONSTRUCTION.md) |
+| CuNi valve assembly (Hunt Valve with Lincoln Electric) | contract to make it for installation, April 2024 | [grade C](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md) |
+| CuNi angle valve (PL114) for USS *Pennsylvania* (SSBN 735), LPBF on an EOS M400 at the Navy's AM Center of Excellence | printed (the center's 100th part, August 2024), requested by Puget Sound Naval Shipyard | [grade D](amcoe-ssbn735-cuni-angle-valve-pl114/RECONSTRUCTION.md) |
+| Metal bilge strainer for attack submarines (alloy not published) | approved by NAVSEA (January 2023 briefing) | [grade D](navsea-ssn-am-metal-bilge-strainer/RECONSTRUCTION.md) |
+| 2-inch angled CuNi tailpiece (Fairbanks Morse Defense / Hunt Valve, with Lincoln Electric), the first printed part to meet SUBSAFE Level I | shipped 30 Oct 2026, replacing a casting | [grade C](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/RECONSTRUCTION.md) |
+| CuNi ship service ball valves (wire-arc), trim and drain valve tailpiece, Austal CuNi fluid-control parts | produced or on order, 2025-2026 | see the catalog |
+
+**Customers.** The Navy's Maritime Industrial Base (MIB) and Submarine Industrial Base (SIB) program offices and
+their Additive Manufacturing Center of Excellence in Danville, Virginia, which buy printed parts for the two
+submarine builders (Electric Boat and Newport News) and for the public shipyards (Portsmouth, Norfolk, Puget Sound,
+Pearl Harbor) that overhaul and repair the fleet; module builders such as Austal USA; and the valve makers that now
+print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
+
+**Volume and price.**
+- *Why now (cited):* the submarine industrial base must deliver one Columbia-class and two Virginia-class
+  submarines every year by 2028
+  ([MIB program via DVIDS, Oct 2025](https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-year-focused-effort-strengthen-maritime-industrial-capability-and-capacity)),
+  and castings are a bottleneck: the same release reports a $30 million Navy investment to qualify one more steel
+  casting supplier. AML3D's printed CuNi tailpieces took under five weeks against an average 17-month lead time,
+  on an order of about AU$156,000 (about US$100,000)
+  ([Metal AM, Jan 2025](https://www.metal-am.com/aml3d-delivers-am-components-for-testing-on-us-virginia-class-nuclear-submarines/)).
+  PPD 802-8436658 (August 2026) gives a repeatable path to "substitute legacy cast and wrought parts with
+  3D-printed metallic materials" (navy.mil, above). The Danville center had printed its 100th part (the PL114 CuNi
+  angle valve) by August 2024, toward PEO SSBN's challenge to install 100 printed parts on Navy vessels by the end of
+  2024 ([Seapower, Aug 2024](https://seapowermagazine.org/austal-usa-expands-advanced-technology-operations/)), and
+  by November 2026 it reported more than 1,100 items made and over 30 parts installed on Navy and Coast Guard vessels
+  ([Metal AM, Nov 2026](https://www.metal-am.com/austal-usa-reports-over-1100-additively-manufactured-items-at-us-navy-centre/)).
+  In October 2026 Fairbanks Morse Defense shipped the first printed part to meet SUBSAFE Level I, the submarine
+  program's tightest tier: a 2-inch CuNi tailpiece that replaces a casting, met Government Contract Quality Assurance
+  from start to finish under the Navy's new AM standards, and is backed by underwater-explosion shock tests of a
+  separate printed tailpiece
+  ([3DPrinting.com, Nov 2026](https://3dprinting.com/news/fairbanks-morse-defense-ships-first-3d-printed-subsafe-level-i-submarine-part/)).
+- *Volume (estimate):* a submarine's seawater systems are copper-nickel throughout; we assume a few thousand cast or
+  forged CuNi and bronze fittings, flanges, strainers and valve bodies per boat. If 1 to 2 % of them move to printed
+  parts, that is about 30 to 100 parts per new boat, or roughly 100 to 300 a year at three boats a year, plus a
+  similar number of overhaul and repair spares for the roughly 65 submarines in service (approximate).
+- *Price (estimate):* $2,000 to $20,000 per printed, machined and inspected fitting (5 to 30 kg of CuNi, machine
+  hours, radiography or CT, first-article paperwork), more for valve bodies. That puts the addressable spend at
+  roughly $1 million to $10 million a year at first, growing with the substitution rate.
+
+**What a new alloy or faster qualification would change.**
+- *Alloy.* The parts are CuNi 70/30 (C71500) or 90/10 (C70600) to replace cast or wrought parts of the same
+  grade, so the near-term need is not a new composition but powder and a process that meet the existing
+  specification with wrought-like properties and soundness. Copper-rich alloys absorb little of a 1 µm laser and
+  conduct heat away fast, so the process window is narrow; a CuNi variant within the specification limits (iron,
+  manganese and trace additions tuned for melt-pool stability and grain refinement) that prints dense on modest
+  laser power would widen the supplier base. Printed CuNi with higher strength than cast C96400 would also let a
+  part be thinner and lighter.
+- *Qualification.* Today each part number is qualified on its own (first article, NDE, a weld qualification for
+  welded parts, as Portsmouth did for the flange). A twin campaign that ties in-process monitoring and a calibrated
+  process model to a family of similar fittings (one alloy, one wall-thickness range) could qualify the family
+  once, which is what the PPD's "repeatable pathway" invites. Cutting the 17-month lead time to weeks is the value;
+  cutting the per-part qualification from months to days is what makes the substitution rate grow.
+
+**How it fits the lab.** The atomizer can make CuNi 70/30 and 90/10 powder (a simple binary that melts at
+about 1,100 to 1,240 °C, depending on grade), so the lab could supply and characterize its own feedstock, which is where the
+specification gap is. FT-1 can print full-size sections of these parts (the deck drain's strainer cross and lip,
+a flange segment, the PRV body's seat partition) as coupons for density, CT and seawater erosion-corrosion tests;
+whole parts need a larger machine. The nickel work carries over (CuNi sits between the lab's nickel alloys and
+copper). The risk is FT-1's laser on a copper-rich alloy: test CuNi 70/30 first, since it absorbs better than
+90/10.
+
+**First steps for the next wave.** Ask the SIB Additive Manufacturing Center of Excellence and one public shipyard
+which CuNi part numbers are on their substitution lists and what acceptance data they need; print CuNi 70/30
+coupons and the deck drain's lip section on FT-1 from atomizer powder; run a twin campaign on one fitting family.
+
+---
+
+## 2. Shipboard valve bodies that replace sand castings (nickel alloy and stainless steel)
+
+**Reference parts in this catalog**
+
+| Part | Status | Reconstruction |
+|---|---|---|
+| Marotta MV286A chilled-water solenoid valve body, IN625 LPBF, USS *Sampson* (DDG 102) | installed 2025; three valves aboard; first printed parts with manufacturer part numbers and NSNs | [grade C](marotta-ddg102-mv286a-chilled-water-valve/RECONSTRUCTION.md) |
+| Flushing-water PRV body, Seawolf class (CuNi LPBF) | installed 2026 | [grade C](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md) |
+| Compact double block and bleed valve, Vår Energi (Valland, LPBF) | in service | [grade C](valland-var-energi-pvt-compact-dbb-valve/RECONSTRUCTION.md) |
+| Monoflange DBB valve, Woodside Goodwyn A platform | in service since 2022 | [grade D](woodside-goodwyn-a-monoflange-dbb-valve/RECONSTRUCTION.md) |
+| Anti-surge valve disk stack, TotalEnergies Denmark (IMI, nickel alloy) | installed 2026 (sour gas) | [grade D](imi-totalenergies-denmark-anti-surge-valve-disk-stack/RECONSTRUCTION.md) |
+
+**Customers.** Navy program offices and fleet maintenance (the Marotta valve was funded through MSTIC, a Navy
+other-transaction consortium), with the Defense Logistics Agency stocking the part now that it has a National Stock
+Number; valve makers (Marotta, VACCO, Hunt Valve on the Navy side; Valland, IMI and others offshore); offshore
+operators replacing obsolete or long-lead valves (Vår Energi, Woodside, TotalEnergies, Equinor).
+
+**Volume and price.**
+- *Cited:* the MV286A body replaced a sand-cast brass body with a 29-week lead time and cut it by 70 %; it passed
+  MIL-S-901E shock and MIL-STD-167-1 vibration
+  ([Marotta, July 2025](https://marotta.com/marotta-reduces-lead-time-70-with-first-additive-manufactured-valve-aboard-a-u-s-navy-destroyer/)).
+  USS *Sampson* operates three of them, and they were the first printed parts to receive manufacturer part numbers
+  and National Stock Numbers (MIB program via DVIDS, above).
+- *Volume (estimate):* the Arleigh Burke class has about 70 ships in service (approximate), each with dozens of small chilled-water,
+  seawater and hydraulic valves whose cast bodies are going obsolete; we assume tens to low hundreds of printed
+  valve bodies a year across the surface fleet once one body type has an NSN, plus a similar number offshore.
+- *Price (estimate):* $3,000 to $15,000 per small valve body after machining and testing; the value to the buyer is
+  the lead time (29 weeks to under 9), not the unit price.
+
+**What a new alloy or faster qualification would change.**
+- *Alloy.* IN625 works (corrosion resistant, prints well, passes shock), but it is costly powder and heavy for a
+  part that was brass. A cheaper printable alloy with the same seawater and chilled-water resistance (316L or a
+  duplex grade for chilled water; super duplex 2507 or a printable nickel-copper alloy such as a Monel K-500 variant
+  for seawater) would cut material cost by about half. Offshore, sour-gas trims need nickel alloys that meet
+  NACE MR0175 as printed and heat treated. Titanium is the seawater-proof option: RAMEN's Ti-6Al-4V control valve
+  body (electron beam powder bed fusion, a development part in this catalog) shows the route; titanium powder
+  usually costs more per kilogram than IN625, but the body weighs about half as much.
+- *Qualification.* The Navy route is now proven for one body (shock, vibration, part number, NSN). Qualifying a
+  family of bodies (one alloy, one process, a range of wall thicknesses and port sizes) on a twin-campaign data
+  package, instead of one part number at a time, is the change that would turn three valves into hundreds.
+
+**How it fits the lab.** IN625 and IN718 are in the lab's nickel work, and 316L is FT-1's second powder. The MV286A
+body (125 x 74 x 83 mm in our model) is larger than FT-1's beds, so the test piece is an 11 mm slab through the flow
+axis and seat at full size on the T3 plate (the 5 mm walls, the seat partition and both bores), or the whole body at
+about 0.2x on the Ø40 plate; the reconstructions list both. The atomizer can make the nickel and duplex powders for
+an alloy campaign; super duplex and nickel-copper alloys are natural extensions of the steel and nickel work, and
+the titanium work covers a Ti-6Al-4V body for the most corrosive seawater duty.
+
+**First steps for the next wave.** Ask a Navy valve maker and an offshore operator for their top ten obsolete cast
+valve bodies and the tests a printed replacement must pass; print MV286A slab sections in 316L and IN625 on FT-1;
+plan a twin campaign around one body family.
+
+---
+
+## 3. Aluminum shipboard sustainment parts (ventilation diffusers, brackets, caps and handwheels)
+
+**Reference parts in this catalog**
+
+| Part | Status | Reconstruction |
+|---|---|---|
+| Ten printed ventilation diffusers, USS *Nevada* (SSBN 733) (alloy not published) | installed; "the first significant Navy procurement of metal additive parts" | [grade D](ssbn733-nevada-am-ventilation-diffusers/RECONSTRUCTION.md) |
+| Vent diffuser cover for USS *Kentucky* (SSBN 737), aluminum LPBF (Marine Depot Maintenance Command) | delivered 2023 | [grade D](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md) |
+| Valve handwheel, antenna seal band bracket, light bracket and fire-hose spanner wrench, USS *Essex* (LHD 2), aluminum liquid-metal jetting | printed aboard, RIMPAC 2022 | see the catalog |
+| Sound-powered phone cap and low-pressure air test fitting, USS *San Diego* (LPD 22) | printed aboard, 2024 | see the catalog |
+| Shaft-bearing oil scraper, French Navy frigates, aluminum LPBF (AddUp) | tested aboard; AddUp is now a listed supplier | [grade D](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md) |
+
+**Customers.** Submarine and surface-ship maintenance activities (Trident Refit Facility Bangor received the
+Kentucky cover; NSWC Philadelphia provisioned printed ventilation diffusers in the supply system), the ships themselves (the MIB
+program funded its first 11 printer installations aboard ships and at overseas facilities in its first year, MIB
+via DVIDS above), depots such as the Marine Depot Maintenance Command, and navies abroad (France).
+
+**Volume and price.**
+- *Cited:* the ten Nevada diffusers were "the first significant Navy procurement of metal additive parts", and the
+  Navy says printed metal parts are now performing aboard *Washington* and *Nevada* (MIB via DVIDS and navy.mil,
+  above). NSWC Philadelphia counts "Ventilation Diffusors" (with a hangar-door bracket) among the first metal parts
+  provisioned in the supply system; linking those to the Nevada diffusers is our inference
+  ([NAVSEA, June 2025](https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/)).
+  The hangar-door proximity-switch bracket shows the lead-time case for small sustainment parts: a 40-week quote
+  replaced by a part designed, tested and delivered in 19 days
+  ([NSWC Philadelphia via DVIDS](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award)).
+- *Volume (estimate):* a submarine's ventilation system has on the order of a hundred supply and exhaust diffusers
+  and grilles; obsolete castings and stampings among them, across about 65 submarines plus the surface fleet's
+  habitability spares, suggest a few hundred to a few thousand small aluminum parts a year once one design is on
+  contract.
+- *Price (estimate):* $300 to $3,000 per diffuser or bracket; small parts, but many of them, and each one that waits
+  for a casting keeps a space or a system out of service.
+
+**What a new alloy or faster qualification would change.**
+- *Alloy.* LPBF aluminum today is mostly AlSi10Mg, a casting-type alloy; ships are built from 5xxx (Al-Mg) and 6061
+  aluminum because they resist seawater and marine air. A printable Al-Mg alloy that matches 5083/5086 corrosion
+  resistance (for example with scandium or zirconium for crack-free printing and strength) would let printed parts
+  go where AlSi10Mg is not accepted, and is squarely the lab's aluminum alloy work. The ElemX parts were printed from
+  a 4008 (Al-Si) wire, which has the same limitation.
+- *Qualification.* These are low-criticality parts that the Navy's risk-tiered route lets a waterfront activity
+  approve, so qualification is fast already; the gain from a new alloy is reach (more part types allowed in
+  aluminum), and the gain from a twin campaign is consistency between printers aboard and ashore.
+
+**How it fits the lab.** This is the closest fit with FT-1 today: AlSi10Mg is its first powder, and most of these
+parts, or full-size sections of them (a diffuser's vane pack, a bracket, the phone cap), fit its beds. The atomizer
+can make the Al-Mg-Sc/Zr powders for the alloy campaign (aluminum needs care in atomization: oxide and hydrogen
+pick-up). The same diffuser or bracket printed in AlSi10Mg and in a new Al-Mg alloy is a direct, testable
+comparison (salt fog, galvanic coupling to steel, fatigue of the vanes).
+
+**First steps for the next wave.** Ask NSWC Philadelphia and a refit facility which diffuser and bracket part
+numbers are obsolete and what tests they ran on the Nevada diffusers; print one diffuser vane pack on FT-1 in
+AlSi10Mg; start the Al-Mg alloy screening with atomizer powder.
+
+---
+
+## Runner-up: nickel-aluminum bronze propulsor and pump parts
+
+NAB is the signature naval copper alloy, and the catalog's most visible parts are NAB propellers and blades printed
+by wire-arc (the Damen/RAMLAB WAAMpeller, Naval Group's *Andromède* propeller, the *Epic Salina* blade), plus AML3D's
+NAB production orders for the submarine industrial base. A print-native NAB (composition and heat treatment set for
+the fast-cooled microstructure of LPBF and DED) would serve pump impellers and small propellers as well. It is left
+as a runner-up because the parts are large wire-arc builds and NAB powder is harder to atomize cleanly (aluminum
+oxide); coupons and small impellers on FT-1 are the bridge if the next wave wants it.

@@ -1,0 +1,155 @@
+slug: mencast-waam-bronze-propeller-lr-abs
+part: Wire-arc printed bronze propeller certified by Lloyd's Register and ABS (Mencast Marine, A*STAR, NAMIC, SUTD)
+catalog_id: mencast-waam-bronze-propeller-lr-abs
+generated_utc: '2026-12-17T22:25:46Z'
+fidelity:
+  grade: D
+  reason: no diameter or blade count is published; the four-blade ducted Ka-type form follows S1's photo, and the
+    size is set by the 200 kg of S1's carbon comparison.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED, large-format robotic cell and SUTD's hybrid H-WAAM), machined
+material: NAB (C95800)
+sources:
+  S1:
+    title: Mencast Marine's WAAM propeller earns dual class certification
+    org: 3D Printing Industry
+    date: '2026-10-01'
+    url: https://3dprintingindustry.com/news/mencast-marines-waam-propeller-earns-dual-class-certification-255241/
+    license: copyrighted, cited only
+    used_for: LR and ABS certification; WAAM halves production time; carbon footprint of 'a 200 kg propeller' cut
+      by 36 %; photo (Mencast Marine / EDB Singapore) of a four-blade ducted propeller in its nozzle, captioned
+      as the 2023 printed propeller; photo of the robotic WAAM cell
+  S2:
+    title: ABS Sets Sight on Ambitious Project to Class 3D-Printed Propeller
+    org: ABS
+    date: '2023-10-24'
+    url: https://ww2.eagle.org/en/newsdetail.500d3be2.html
+    license: copyrighted, cited only
+    used_for: 'the 2023 project: Mencast, SUTD''s hybrid WAAM platform (H-WAAM), NAMIC; support-free prints to ABS
+      propeller rules'
+  S3:
+    title: The Wageningen Propeller Series (G. Kuiper)
+    org: MARIN
+    date: '1992'
+    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    license: copyrighted, cited only
+    used_for: section conventions behind the blade (shape of its class)
+dimensions:
+  mass:
+    value: 200.0
+    unit: kg
+    source: S1 (the 200 kg propeller of the carbon comparison; taken as this propeller)
+    uncertainty: +-20 %
+  D:
+    value: 1250.0
+    unit: mm
+    source: 'est.: the diameter at which this four-blade ducted form weighs about 200 kg in NAB'
+    uncertainty: +-15 %
+  Z:
+    value: 4
+    unit: blades
+    source: S1 photo 1 (four blades)
+    uncertainty: exact
+  hub_d:
+    value: 250.0
+    unit: mm
+    source: 'S1 photo 1: hub about 0.2 of the tip circle (hub cap about 55 px of about 325 px)'
+    uncertainty: +-15 %
+  hub_len:
+    value: 300.0
+    unit: mm
+    source: 'est.: about 1.2 hub diameters'
+    uncertainty: +-60 mm
+  bore_d:
+    value: 100.0
+    unit: mm
+    source: 'est.: shaft taper bore drawn straight'
+    uncertainty: +-20 mm
+  bar:
+    value: 0.7
+    unit: ''
+    source: 'S1 photo 1: wide Kaplan-type blades that nearly close the disc in the nozzle'
+    uncertainty: +-0.1
+  pitch_ratio:
+    value: 1.0
+    unit: ''
+    source: 'est.: typical P/D of a ducted tug propeller'
+    uncertainty: +-0.2
+  skew:
+    value: 10.0
+    unit: deg
+    source: 'S1 photo 1: nearly symmetric blades, slight skew'
+    uncertainty: +-8
+  t_root:
+    value: 55.0
+    unit: mm
+    source: 'est.: about 0.044 D at the root (with t_tip, sets the 200 kg)'
+    uncertainty: +-12 mm
+  t_tip:
+    value: 9.0
+    unit: mm
+    source: 'est.: truncated Ka-type tip working inside the nozzle'
+    uncertainty: +-3 mm
+plausible_features:
+- NAB as the 'bronze alloy' (S1 names no grade)
+- diameter 1.25 m from the 200 kg mass
+- Ka-type chords, flat-face circular-arc sections, constant pitch P/D 1.0
+pins_down:
+- fully WAAM-printed bronze propeller, certified by Lloyd's Register and ABS (S1); 2023 ABS project with SUTD's
+  H-WAAM (S2)
+- about 200 kg, the propeller of the carbon comparison (S1)
+- four wide blades working in a nozzle (S1 photo 1)
+still_guessed:
+- diameter, hub and blade geometry
+- whether S1's photo shows the certified propeller itself
+model:
+  bbox_mm:
+  - 306.713
+  - 1189.792
+  - 1189.792
+  volume_mm3: 27687291.5
+  valid_solid: true
+  mass_g_in_original_material: 211530.9
+  mass_g_in_AlSi10Mg: 73925.1
+  stl_triangles: 60292
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0359
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 1189.79
+      - 1189.79
+      height_mm: 306.71
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0271
+      up_axis: x
+      footprint_dia_mm: 1319.46
+      height_mm: 306.71
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0158
+      up_axis: x
+      footprint_dia_mm: 1319.46
+      height_mm: 306.71
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0359
+  fine_features:
+  - 'smallest wall 0.323 mm at 0.0359 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0359x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: mencast-waam-bronze-propeller-lr-abs.step
+  stl: mencast-waam-bronze-propeller-lr-abs.stl
+  render: render.png
+notes: S1's propeller photo shows a worker in front of the propeller and its nozzle; scaled from him, the nozzle
+  is nearly 3 m across, which would weigh far more than 200 kg. Either that photo shows a larger propeller than
+  the certified one, or the 200 kg propeller is only S1's example for the carbon figures. The model follows the
+  stated mass.
+section_suggestion: a 108 x 47 x 11 mm slab across the outer blade (about 0.85 R, 10-20 mm thick) fits T3 at full
+  size

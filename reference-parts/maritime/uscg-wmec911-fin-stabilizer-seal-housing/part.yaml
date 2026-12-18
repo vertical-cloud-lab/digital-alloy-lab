@@ -1,0 +1,135 @@
+slug: uscg-wmec911-fin-stabilizer-seal-housing
+part: 'Fin stabilizer seal housing, USCGC Forward (WMEC 911): stainless steel LPBF (Navy AM Center of Excellence)'
+catalog_id: uscg-wmec911-fin-stabilizer-seal-housing
+generated_utc: '2026-12-17T22:18:52Z'
+fidelity:
+  grade: C
+  reason: the 15 in OD is stated (S1); the collar, bore and heights are scaled from the build-plate photo and the
+    screw circle from the installed photo (S1).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Navy AM Center of Excellence), machined
+material: 316L
+sources:
+  S1:
+    title: 'CGC Forward to the Future: The First ''Critical'' Metal Additively Manufactured (AM) Part'
+    org: US Coast Guard DCMS (Gear & Grit blog)
+    date: '2025-04-24'
+    url: https://www.dcms.uscg.mil/Gear-Grit-Blog-View/Article/4165725/cgc-forward-to-the-future-the-first-critical-metal-additively-manufactured-am-p/
+    license: US-gov public domain
+    used_for: '''15-inch stainless steel seal housing'', LPBF at the Navy''s AM CoE, installed 20 Jan 2025; photo
+      250424-G-IF123-1000 (the part on its build plate, 3024 x 4032 px) for the collar, bore and heights; photo
+      250424-G-IF123-1001 (installed in the hull, 2826 x 3355 px) for the face, the bore ratio and the 12 countersunk
+      screws'
+dimensions:
+  flange_od:
+    value: 381.0
+    unit: mm
+    source: 'S1 (stated: ''15-inch seal housing''), taken as the flange OD'
+    uncertainty: +-3 mm
+  collar_od:
+    value: 320.6
+    unit: mm
+    source: 'S1 photo 1000: collar 600 px across at 0.534 mm/px'
+    uncertainty: +-8 mm
+  bore:
+    value: 257.6
+    unit: mm
+    source: 'S1 photo 1000: bore 482 px across; photo 1001 gives face OD / bore = 1.52, which agrees (381 / 257
+      = 1.48)'
+    uncertainty: +-8 mm
+  collar_h:
+    value: 47.0
+    unit: mm
+    source: 'S1 photo 1000: collar''s front face about 80 px tall, /0.91 for the view angle'
+    uncertainty: +-8 mm
+  flange_t:
+    value: 26.4
+    unit: mm
+    source: 'S1 photo 1000: flange edge about 45 px tall, /0.91'
+    uncertainty: +-6 mm
+  n_screws:
+    value: 12
+    unit: screws
+    source: 'S1 photo 1001: about 12 countersunk socket screws around the face'
+    uncertainty: +-1
+  screw_bc:
+    value: 352.0
+    unit: mm
+    source: 'S1 photo 1001: screw centers about 25 px inside the 650 px face edge (0.92 of the OD)'
+    uncertainty: +-8 mm
+  screw_hole:
+    value: 11.0
+    unit: mm
+    source: 'est.: M10 clearance; the heads are about 30 px (18 mm) in photo 1001'
+    uncertainty: +-2 mm
+  csk_d:
+    value: 20.0
+    unit: mm
+    source: 'est.: 90 deg countersink for an M10 flat socket head'
+    uncertainty: +-3 mm
+plausible_features:
+- M10 countersunk screws (head size scaled, thread assumed)
+- 316L (S1 says stainless steel only)
+- 'plain bore: seal grooves or lands inside it are not visible and not drawn'
+pins_down:
+- 'stepped ring: wide flange and a narrower collar with a large through bore, printed collar-up (S1 photo 1000)'
+- flange face flush with the hull plating around the fin shaft, about 12 countersunk screws (S1 photo 1001)
+- 15 in, stainless steel, LPBF, installed 20 Jan 2025, the first NAVSEA-'critical' AM part on a military surface
+  ship (S1)
+still_guessed:
+- seal grooves, lands and any internal step in the bore
+- screw size and whether the holes are drilled after printing
+model:
+  bbox_mm:
+  - 380.763
+  - 380.882
+  - 73.4
+  volume_mm3: 2943137.4
+  valid_solid: true
+  mass_g_in_original_material: 23397.9
+  mass_g_in_AlSi10Mg: 7858.2
+  stl_triangles: 6876
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1234
+      up_axis: z
+      turn_deg: 70.0
+      footprint_mm:
+      - 380.88
+      - 380.76
+      height_mm: 73.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.094
+      up_axis: z
+      footprint_dia_mm: 381.0
+      height_mm: 73.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0546
+      up_axis: z
+      footprint_dia_mm: 381.0
+      height_mm: 73.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1234
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.123x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: uscg-wmec911-fin-stabilizer-seal-housing.step
+  stl: uscg-wmec911-fin-stabilizer-seal-housing.stl
+  render: render.png
+notes: The Coast Guard's photos are US-government works; one is committed, cropped. The part was to be checked at
+  the ship's next dry docking (S1).
+section_suggestion: a 100 x 45 mm arc of the ring at full height (73 mm) is too tall for T3's 11 mm; an 11 mm slice
+  of the flange with two countersunk holes (100 x 45 x 11 mm) fits T3
+committed_images:
+- file: ref-on-build-plate.jpg
+  source: S1
+  license: US-gov public domain (US Coast Guard photo 250424-G-IF123-1000, cropped)
+  shows: the as-printed housing on its build plate, collar up

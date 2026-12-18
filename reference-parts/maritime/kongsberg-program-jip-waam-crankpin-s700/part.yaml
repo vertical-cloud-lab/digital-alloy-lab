@@ -1,0 +1,125 @@
+slug: kongsberg-program-jip-waam-crankpin-s700
+part: Crankpin by WAAM in S700 low-alloy steel (Kongsberg Maritime, ProGRAM JIP case study)
+catalog_id: kongsberg-program-jip-waam-crankpin-s700
+generated_utc: '2026-12-17T23:20:49Z'
+fidelity:
+  grade: D
+  reason: S1 names the part, the process and the S700 wire, with no photo or dimensions; the pin is drawn as a plausible
+    stepped pin with a flanged head.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), S700 low-alloy steel wire, machined
+material: HSLA steel
+sources:
+  S1:
+    title: Oil and gas industry consortium completes two projects to accelerate adoption of AM
+    org: 3D Printing Industry
+    date: '2020-03-13'
+    url: https://3dprintingindustry.com/news/oil-and-gas-industry-consortium-completes-two-projects-to-accelerate-adoption-of-am-169056/
+    license: copyrighted, cited only
+    used_for: 'one of four WAAM case studies of the ProGRAM JIP: a Kongsberg crankpin in S700 low-alloy steel wire;
+      no photo or dimensions'
+dimensions:
+  pin_d:
+    value: 50.0
+    unit: mm
+    source: 'est.: pin of a mid-size CPP crank mechanism (S1 gives no size)'
+    uncertainty: +-30 %
+  pin_len:
+    value: 110.0
+    unit: mm
+    source: 'est.: working length of the pin in the sliding block'
+    uncertainty: +-30 %
+  head_d:
+    value: 80.0
+    unit: mm
+    source: 'est.: head flange diameter'
+    uncertainty: +-25 %
+  head_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: head thickness'
+    uncertainty: +-6 mm
+  neck_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: relief/thread neck at the free end'
+    uncertainty: +-8 mm
+  neck_len:
+    value: 28.0
+    unit: mm
+    source: 'est.: neck length'
+    uncertainty: +-10 mm
+  lube_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: axial lube bore with a cross hole'
+    uncertainty: +-3 mm
+  bolts:
+    value: 4
+    unit: count
+    source: 'est.: bolts through the head flange'
+    uncertainty: +-1
+  bolt_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: M8 clearance'
+    uncertainty: +-1.5 mm
+plausible_features:
+- every dimension
+- flanged head with four bolt holes, a neck and an axial lube bore with a cross hole
+- HSLA steel (S700) as the density key
+pins_down:
+- a crankpin made by WAAM from S700 low-alloy steel wire, one of four WAAM case studies in the Kongsberg part of
+  the ProGRAM JIP (S1)
+still_guessed:
+- all dimensions
+- how the pin is mounted
+- its function in the hub (our reading)
+model:
+  bbox_mm:
+  - 79.95
+  - 79.975
+  - 154.0
+  volume_mm3: 322289.1
+  valid_solid: true
+  mass_g_in_original_material: 2530.0
+  mass_g_in_AlSi10Mg: 860.5
+  stl_triangles: 2940
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1376
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 79.98
+      - 154.0
+      height_mm: 79.95
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1876
+      up_axis: x
+      footprint_dia_mm: 165.69
+      height_mm: 79.95
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1255
+      up_axis: y
+      footprint_dia_mm: 165.69
+      height_mm: 79.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1876
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kongsberg-program-jip-waam-crankpin-s700.step
+  stl: kongsberg-program-jip-waam-crankpin-s700.stl
+  render: render.png
+notes: Crankpins are machined parts; the WAAM would make a near-net bar, and the model shows the finished form.
+section_suggestion: a full-size 11 mm axial slice of the pin through its lube bore (about 50 x 154 mm; the head
+  and half the pin, 110 x 50 mm) fits T3

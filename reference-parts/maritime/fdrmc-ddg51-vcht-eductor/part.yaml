@@ -1,0 +1,156 @@
+slug: fdrmc-ddg51-vcht-eductor
+part: 'VCHT sewage-system eductor (jet pump), USS Arleigh Burke (DDG 51): stainless steel laser-wire DED for FDRMC'
+catalog_id: fdrmc-ddg51-vcht-eductor
+generated_utc: '2026-12-17T22:26:02Z'
+fidelity:
+  grade: C
+  reason: outline scaled from the Navy's photo of the part being printed (S1), with the base flange taken as an
+    NPS 3 Class 150 flange (its edge thickness agrees); the internal bore and walls are those of an eductor this
+    size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser-wire DED (robot-held coaxial head), machined, welded in
+material: 316L
+sources:
+  S1:
+    title: Low-Risk AM Process Improving Readiness Generation
+    org: NAVSEA via navy.mil
+    date: '2025-06-12'
+    url: https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4215492/low-risk-am-process-improving-readiness-generation/
+    license: US-gov public domain
+    used_for: two eductors for DDG 51's VCHT system, stainless-steel wire, scanned, printed, machined and welded;
+      cast bronze originals take almost a year; photo 250512-N-EV669-1000 (the eductor being printed upright by
+      a robot-held laser-wire head, 1012 x 1491 px) used for the outline
+dimensions:
+  flange:
+    value: 190.5
+    unit: mm
+    source: 'standard: ASME B16.5 Class 150 NPS 3 (OD 190.5, 23.9 thick, 8 x 19.1 on 152.4); S1 photo base flange
+      104 px'
+    uncertainty: assumed
+  neck_od:
+    value: 56.0
+    unit: mm
+    source: 'S1 photo: neck about 30 px across'
+    uncertainty: +-10 mm
+  sphere_d:
+    value: 140.0
+    unit: mm
+    source: 'S1 photo: suction chamber 75-80 px across'
+    uncertainty: +-20 mm
+  sphere_z:
+    value: 201.0
+    unit: mm
+    source: 'S1 photo: chamber center about 110 px above the plate'
+    uncertainty: +-25 mm
+  tube_od0:
+    value: 73.0
+    unit: mm
+    source: 'S1 photo: diffuser about 40 px across just above the chamber'
+    uncertainty: +-12 mm
+  tube_od1:
+    value: 84.0
+    unit: mm
+    source: 'S1 photo: about 46 px across below the lip'
+    uncertainty: +-12 mm
+  lip_od:
+    value: 135.0
+    unit: mm
+    source: 'S1 photo: top lip about 74 px across'
+    uncertainty: +-20 mm
+  lip_t:
+    value: 27.0
+    unit: mm
+    source: 'S1 photo: about 15 px'
+    uncertainty: +-8 mm
+  height:
+    value: 662.0
+    unit: mm
+    source: 'S1 photo: 362 px from the plate to the top of the lip (still being printed)'
+    uncertainty: +-90 mm
+  motive_bore:
+    value: 40.0
+    unit: mm
+    source: 'est.: bore of the motive inlet, nozzle insert not drawn'
+    uncertainty: +-10 mm
+  throat_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: mixing throat at the bottom of the diffuser'
+    uncertainty: +-10 mm
+  diffuser_exit:
+    value: 68.0
+    unit: mm
+    source: 'est.: about a 3 in discharge bore'
+    uncertainty: +-10 mm
+  wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: laser-wire DED wall after machining'
+    uncertainty: +-3 mm
+plausible_features:
+- motive bore, 8 mm chamber wall, 40 mm throat and a conical diffuser to a 68 mm exit
+- NPS 3 Class 150 bolt pattern on the base flange
+- '316L (S1: corrosion-resistant stainless-steel wire)'
+pins_down:
+- base flange, short neck, spherical suction chamber, long slightly tapered diffuser and a top lip, printed upright
+  (S1 photo)
+- two made in stainless wire to replace leaking cast-bronze eductors, scanned, printed, machined, welded and installed
+  in about two months (S1)
+still_guessed:
+- absolute size (+-15 %; the scale is an assumed flange size)
+- the suction branch (not visible in the photo; it may be on the far side or welded on afterwards) and the motive
+  nozzle insert
+- final length above the lip
+model:
+  bbox_mm:
+  - 662.0
+  - 190.441
+  - 190.382
+  volume_mm3: 2403253.4
+  valid_solid: true
+  mass_g_in_original_material: 19105.9
+  mass_g_in_AlSi10Mg: 6416.7
+  stl_triangles: 7396
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0578
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 662.0
+      - 190.44
+      height_mm: 190.38
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0525
+      up_axis: y
+      footprint_dia_mm: 682.29
+      height_mm: 190.44
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0305
+      up_axis: y
+      footprint_dia_mm: 682.29
+      height_mm: 190.44
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0578
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0578x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: fdrmc-ddg51-vcht-eductor.step
+  stl: fdrmc-ddg51-vcht-eductor.stl
+  render: render.png
+notes: The photo shows the part mid-build, so the lip may not be the finished end. Only the printed body is drawn.
+section_suggestion: an 11 mm slab through the axis of the chamber and throat, trimmed to 108 x 47 mm, fits T3 at
+  full size; the whole eductor is 0.06x
+committed_images:
+- file: ref-printing.jpg
+  source: S1
+  license: US-gov public domain (US Navy photo 250512-N-EV669-1000, cropped)
+  shows: the eductor being printed upright by a robot-held laser-wire head

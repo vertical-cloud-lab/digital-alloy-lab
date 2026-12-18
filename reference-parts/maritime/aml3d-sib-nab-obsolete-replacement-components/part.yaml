@@ -1,0 +1,116 @@
+slug: aml3d-sib-nab-obsolete-replacement-components
+part: 'Nickel-aluminum-bronze replacement component for an obsolete submarine part (one of five, AML3D WAM): typical
+  NPS 3 flanged tee'
+catalog_id: aml3d-sib-nab-obsolete-replacement-components
+generated_utc: '2026-12-17T23:05:40Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 give the alloy, process, count and 'non-safety-critical' only; the model is a typical flanged
+    tee in NAB, a stand-in for an unnamed seawater component.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc additive manufacturing (AML3D ARCEMY), S1
+material: NAB (C95800)
+sources:
+  S1:
+    title: AML3D lands US Navy contract for obsolete submarine components
+    org: 3D Printing Industry
+    date: '2026-03-31'
+    url: https://3dprintingindustry.com/news/aml3d-lands-us-navy-contract-for-obsolete-submarine-components-250387/
+    license: copyrighted, cited only
+    used_for: five non-safety-critical NAB replacement components for active submarines; ARCEMY WAM; hydrostatic
+      testing; no geometry
+  S2:
+    title: AML3D expands US Navy submarine additive manufacturing with nickel-aluminium-bronze prototype order
+    org: Metal AM magazine
+    date: '2023-09-19'
+    url: https://www.metal-am.com/aml3d-expands-us-navy-submarine-additive-manufacturing-with-nickel-aluminium-bronze-prototype-order/
+    license: copyrighted, cited only
+    used_for: an earlier NAB order including an approximately 1-tonne prototype; parts not named
+  S3:
+    title: ASME B16.5 Class 150 flange table and ASME B36.10 pipe OD (standard tables, as coded in _lib/marine_shapes.py)
+    org: ASME
+    date: n/a
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: NPS 3 flange and pipe dimensions
+dimensions:
+  nps:
+    value: 3.0
+    unit: in
+    source: 'est.: typical seawater branch size; S1 and S2 give none'
+    uncertainty: NPS 2-8
+  run_len:
+    value: 300.0
+    unit: mm
+    source: 'est.: B16.5-style flanged tee run length for NPS 3'
+    uncertainty: +-60 mm
+  branch_len:
+    value: 150.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 mm
+  wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: NAB casting-equivalent wall'
+    uncertainty: +-3 mm
+plausible_features:
+- a flanged tee as the stand-in shape
+- NPS 3 and Class 150 flanges
+- 'C95800 NAB (S1: ''nickel-aluminum-bronze'')'
+pins_down:
+- five non-safety-critical NAB replacements for obsolete submarine components, WAM on an ARCEMY, Navy-spec NAB,
+  after hydrostatic testing (S1)
+still_guessed:
+- what the five parts are
+- their size, shape and system
+- NAB grade
+model:
+  bbox_mm:
+  - 300.0
+  - 189.967
+  - 245.25
+  volume_mm3: 2326285.7
+  valid_solid: true
+  mass_g_in_original_material: 17772.8
+  mass_g_in_AlSi10Mg: 6211.2
+  stl_triangles: 3284
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0579
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 300.0
+      - 245.25
+      height_mm: 189.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.079
+      up_axis: y
+      footprint_dia_mm: 355.37
+      height_mm: 189.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0586
+      up_axis: z
+      footprint_dia_mm: 355.09
+      height_mm: 245.25
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.079
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.079x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aml3d-sib-nab-obsolete-replacement-components.step
+  stl: aml3d-sib-nab-obsolete-replacement-components.stl
+  render: render.png
+notes: A placeholder; the sources describe five different parts, none shown. The earlier 1-tonne NAB prototype (S2)
+  is far bigger.
+section_suggestion: the whole tee (about 300 x 190 x 245 mm) is too big for FT-1; a full-size 100 x 45 mm slice
+  through a flange, the tee junction and the wall, 11 mm thick, fits T3

@@ -1,0 +1,134 @@
+slug: pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair
+part: 'Port dive plane operating rod, USS Virginia (SSN 774): typical clevis-end rod with a cold-spray repair band
+  (repair, not a new part)'
+catalog_id: pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair
+generated_utc: '2026-12-17T23:01:43Z'
+fidelity:
+  grade: D
+  reason: S1 says only that a port dive plane operating rod was restored by cold spray; every dimension, the alloy
+    and the repaired zone are estimates, and the model is a typical operating rod.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray additive repair of an existing rod, SUBSAFE certified (S1)
+material: 17-4PH
+sources:
+  S1:
+    title: Navy's MIB Program celebrates year of focused effort to strengthen maritime industrial capability and
+      capacity
+    org: Maritime Industrial Base Program via DVIDS
+    date: '2025-10-02'
+    url: https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-year-focused-effort-strengthen-maritime-industrial-capability-and-capacity
+    license: US-gov public domain
+    used_for: the first SUBSAFE-certified cold spray repair, on the port dive plane operating rod of USS Virginia;
+      saved 30 to 45 days; no geometry
+dimensions:
+  rod_d:
+    value: 65.0
+    unit: mm
+    source: 'est.: operating rod of a dive plane actuator'
+    uncertainty: +-20 mm
+  rod_len:
+    value: 600.0
+    unit: mm
+    source: 'est.: stroke plus ends'
+    uncertainty: +-200 mm
+  bore:
+    value: 20.0
+    unit: mm
+    source: 'est.: axial lubrication or sensor bore'
+    uncertainty: +-8 mm
+  clevis_w:
+    value: 90.0
+    unit: mm
+    source: 'est.: clevis head width'
+    uncertainty: +-20 mm
+  clevis_len:
+    value: 90.0
+    unit: mm
+    source: 'est.: clevis head length'
+    uncertainty: +-20 mm
+  pin_d:
+    value: 32.0
+    unit: mm
+    source: 'est.: clevis pin hole'
+    uncertainty: +-8 mm
+  slot_w:
+    value: 34.0
+    unit: mm
+    source: 'est.: clevis slot width'
+    uncertainty: +-8 mm
+  repair_len:
+    value: 110.0
+    unit: mm
+    source: 'est.: worn or corroded zone restored by cold spray (S1 does not say where)'
+    uncertainty: +-50 mm
+  repair_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: build-up before the repair is machined back to size'
+    uncertainty: +-1 mm
+  repair_at:
+    value: 250.0
+    unit: mm
+    source: 'est.: position of the repair zone from the clevis end'
+    uncertainty: +-150 mm
+plausible_features:
+- 65 mm x 600 mm rod with a clevis head and a pin hole
+- a 110 mm repair band with a 1.5 mm build-up (drawn proud; the real repair is machined flush)
+- an axial bore
+- 17-4PH as a stand-in (not stated)
+pins_down:
+- the part is the port dive plane operating rod of USS Virginia, in the non-nuclear ship control system
+- restored by cold spray, the first SUBSAFE-certified cold spray repair, saving 30 to 45 days (S1)
+still_guessed:
+- every dimension and the rod's form
+- alloy
+- where on the rod the damage and repair were
+model:
+  bbox_mm:
+  - 90.0
+  - 76.5
+  - 690.0
+  volume_mm3: 2228373.7
+  valid_solid: true
+  mass_g_in_original_material: 17381.3
+  mass_g_in_AlSi10Mg: 5949.8
+  stl_triangles: 1220
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1438
+      up_axis: y
+      turn_deg: 69.0
+      footprint_mm:
+      - 671.94
+      - 319.63
+      height_mm: 76.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0516
+      up_axis: x
+      footprint_dia_mm: 693.63
+      height_mm: 90.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.03
+      up_axis: x
+      footprint_dia_mm: 693.63
+      height_mm: 90.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1438
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.144x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair.step
+  stl: pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair.stl
+  render: render.png
+notes: An additive repair of an existing part. The model draws the repair band as a separate layer fused to the
+  rod.
+section_suggestion: the whole rod (65 x 90 x 690 mm) is far too long for FT-1; a full-size 40 mm-diameter ring cut
+  from the repair zone, 11 mm long, with the 1.5 mm sprayed layer, fits D40

@@ -1,0 +1,144 @@
+slug: totalenergies-vallourec-ramlab-elgin-waam-waterbushing
+part: WAAM waterbushing for the HPHT EIG well, Elgin-Franklin field (Vallourec, RAMLAB, TotalEnergies)
+catalog_id: totalenergies-vallourec-ramlab-elgin-waam-waterbushing
+generated_utc: '2026-12-17T22:58:03Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the height (about 1.2 m) and the mass (220 kg); the stepped, flanged tube is a typical well
+    tubular shape with diameters and bore fitted to that mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), heat treated, machined
+material: HSLA steel
+sources:
+  S1:
+    title: Wire arc additive manufacturing review (Materials 18:3353)
+    org: MDPI Materials
+    date: 2025-07
+    url: https://doi.org/10.3390/ma18143353
+    license: CC BY 4.0
+    used_for: 'WAAM waterbushing, about 1.2 m high, 220 kg, EIG well, February 2021, more than 150 tests: height
+      and mass'
+  S2:
+    title: Edison Scientific search summary (this repo)
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: edison/more-parts-asia-offshore-repair/answer.md
+    license: search summary (this repo)
+    used_for: table row 4 and paragraph
+dimensions:
+  H:
+    value: 1200.0
+    unit: mm
+    source: 'S1 text: ''about 1.2 m high'''
+    uncertainty: +-5 %
+  mass:
+    value: 220.0
+    unit: kg
+    source: 'S1 text: 220 kg'
+    uncertainty: stated
+  body_od:
+    value: 244.5
+    unit: mm
+    source: 'est.: 9-5/8 in casing OD, a usual size for HPHT well tubulars; no dimension of the part is published'
+    uncertainty: +-25 %
+  collar_od:
+    value: 330.0
+    unit: mm
+    source: 'est.: upper load collar about 1.35 x the body OD'
+    uncertainty: +-25 %
+  collar_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: collar about 0.3 body OD thick'
+    uncertainty: +-30 %
+  foot_od:
+    value: 219.1
+    unit: mm
+    source: 'est.: lower spigot, one pipe size down (8-5/8 in)'
+    uncertainty: +-25 %
+  foot_h:
+    value: 160.0
+    unit: mm
+    source: 'est.: lower spigot length'
+    uncertainty: +-40 %
+  bore:
+    value: 176.0
+    unit: mm
+    source: 'est.: fitted so the solid''s mass matches S1''s 220 kg (wall about 30 mm on the body)'
+    uncertainty: +-20 %
+  bore_up:
+    value: 200.0
+    unit: mm
+    source: 'est.: upper counterbore (landing and seal profile area), 25 mm deeper than the bore'
+    uncertainty: +-20 %
+  bore_up_h:
+    value: 220.0
+    unit: mm
+    source: 'est.: depth of the upper counterbore'
+    uncertainty: +-40 %
+  port_d:
+    value: 25.0
+    unit: mm
+    source: 'est.: four radial test and relief ports in the collar'
+    uncertainty: +-30 %
+plausible_features:
+- stepped tube with an upper load collar, a lower spigot and a bore with an upper counterbore
+- four radial ports in the collar
+- 'steel grade (S1: not published; low-alloy steel drawn)'
+- all diameters (a 9-5/8 in casing size is assumed)
+pins_down:
+- WAAM, about 1.2 m high, 220 kg, pressure-containing, deployed on the EIG HPHT well in February 2021 (S1)
+- more than 150 tests, heat treatment verified (S1)
+still_guessed:
+- every diameter and the bore
+- the internal profile
+- steel grade
+model:
+  bbox_mm:
+  - 330.0
+  - 330.0
+  - 1200.0
+  volume_mm3: 26644230.1
+  valid_solid: true
+  mass_g_in_original_material: 209157.2
+  mass_g_in_AlSi10Mg: 71140.1
+  stl_triangles: 3044
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0333
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 330.0
+      - 1200.0
+      height_mm: 330.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0291
+      up_axis: y
+      footprint_dia_mm: 1230.69
+      height_mm: 330.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0169
+      up_axis: y
+      footprint_dia_mm: 1230.69
+      height_mm: 330.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0333x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: totalenergies-vallourec-ramlab-elgin-waam-waterbushing.step
+  stl: totalenergies-vallourec-ramlab-elgin-waam-waterbushing.stl
+  render: render.png
+notes: 'Material is a guess (S1: steel, grade not published); the density used is that of a low-alloy steel. Possibly
+  overlaps the energy thread (issue 578).'
+section_suggestion: 'a full-size 11 mm ring slice of the collar (330 mm OD) is wider than T3''s 51 mm; print a 1:8
+  model of the whole part (about 150 mm tall: too tall), or a 1:12 model (100 mm) on D40'

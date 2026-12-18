@@ -1,0 +1,137 @@
+slug: kongsberg-program-jip-waam-crank-disc-carbon-steel
+part: Crank disc by WAAM from DNV type-approved carbon-steel wire (Kongsberg Maritime, ProGRAM JIP)
+catalog_id: kongsberg-program-jip-waam-crank-disc-carbon-steel
+generated_utc: '2026-12-17T23:20:45Z'
+fidelity:
+  grade: D
+  reason: S1 names the part, the process and the type-approved wire; there is no image or size, so a plausible 300
+    mm disc is drawn, the same design class as the LPBF Inconel disk.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), solid carbon-steel wire (voestalpine Bohler Welding), machined
+material: Low-carbon steel
+sources:
+  S1:
+    title: Additive manufacturing enters the maritime mainstream
+    org: DNV
+    date: '2022-03-24'
+    url: https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/
+    license: copyrighted, cited only
+    used_for: Kongsberg Maritime crank disc by WAAM from DNV type-approved carbon-steel wire (voestalpine Bohler
+      Welding); no image or dimensions
+dimensions:
+  od:
+    value: 300.0
+    unit: mm
+    source: 'est.: crank disc of a mid-size CPP hub (S1 gives no size)'
+    uncertainty: +-40 %
+  t:
+    value: 55.0
+    unit: mm
+    source: 'est.: disc thickness'
+    uncertainty: +-30 %
+  stock:
+    value: 3.0
+    unit: mm
+    source: 'est.: machining stock left on the WAAM near-net shape (WAAM practice)'
+    uncertainty: +-1.5 mm
+  boss_d:
+    value: 180.0
+    unit: mm
+    source: 'est.: boss'
+    uncertainty: +-25 %
+  boss_h:
+    value: 12.0
+    unit: mm
+    source: 'est.: boss height'
+    uncertainty: +-5 mm
+  bolts:
+    value: 8
+    unit: count
+    source: 'est.: bolts on the boss'
+    uncertainty: +-2
+  bolt_d:
+    value: 17.0
+    unit: mm
+    source: 'est.: M20 tap drill'
+    uncertainty: +-3 mm
+  bolt_circle:
+    value: 140.0
+    unit: mm
+    source: 'est.: bolt circle'
+    uncertainty: +-20 mm
+  pin_bore:
+    value: 50.0
+    unit: mm
+    source: 'est.: eccentric crankpin bore'
+    uncertainty: +-15 mm
+  pin_off:
+    value: 95.0
+    unit: mm
+    source: 'est.: crankpin offset'
+    uncertainty: +-25 mm
+  ctr_bore:
+    value: 30.0
+    unit: mm
+    source: 'est.: central bore'
+    uncertainty: +-15 mm
+plausible_features:
+- every dimension
+- boss, bolts, eccentric pin bore and central bore
+- pin bore left 3 mm undersize on the radius as machining stock
+- the same design as the LPBF disk (the sources do not say)
+pins_down:
+- a crank disc made by WAAM from DNV type-approved solid carbon-steel wire made by voestalpine Bohler Welding (S1)
+- Kongsberg Maritime's ProGRAM JIP case study (S1)
+still_guessed:
+- all dimensions
+- the features
+- the grade of the wire (only 'carbon steel')
+model:
+  bbox_mm:
+  - 299.814
+  - 299.907
+  - 67.0
+  volume_mm3: 4003975.7
+  valid_solid: true
+  mass_g_in_original_material: 31431.2
+  mass_g_in_AlSi10Mg: 10690.6
+  stl_triangles: 3168
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1568
+      up_axis: z
+      turn_deg: 10.0
+      footprint_mm:
+      - 299.91
+      - 299.81
+      height_mm: 67.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1193
+      up_axis: z
+      footprint_dia_mm: 300.0
+      height_mm: 67.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0693
+      up_axis: z
+      footprint_dia_mm: 300.0
+      height_mm: 67.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1568
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: kongsberg-program-jip-waam-crank-disc-carbon-steel.step
+  stl: kongsberg-program-jip-waam-crank-disc-carbon-steel.stl
+  render: render.png
+notes: 'The part is a near-net WAAM shape: the model leaves 3 mm of stock on the pin bore; the real stock is not
+  stated.'
+section_suggestion: a full-size 11 mm slice through the boss and pin bore (about 110 x 67 mm; fits T3 cut to size)
+  tests a thick low-alloy steel section

@@ -1,0 +1,139 @@
+slug: aml3d-dn400-dn300-sch160-reducer-lr
+part: AML3D WAAM concentric reducer DN400 x DN300 Schedule 160 (Lloyd's Register witnessed pressure test)
+catalog_id: aml3d-dn400-dn300-sch160-reducer-lr
+generated_utc: '2026-12-17T22:58:12Z'
+fidelity:
+  grade: B
+  reason: S1 states length (850 mm), diameter (450 mm) and wall (41 mm), and the pipe sizes are standard (S3); the
+    transition contour and the straight lands are drawn as a standard concentric reducer would be.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (AML3D WAM), as-deposited blank with machined weld ends
+material: Low-carbon steel
+sources:
+  S1:
+    title: Review of wire arc additive manufacturing (Materials 19(21):4631)
+    org: MDPI Materials
+    date: 2026-10
+    url: https://doi.org/10.3390/ma19214631
+    license: CC BY 4.0
+    used_for: AML3D reducer, 940 kg, 850 x 450 mm, 41 mm wall, 35 MPa for 60 min, LR witnessed
+  S2:
+    title: Edison Scientific search summary (this repo)
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: edison/navy-surface-submarine/answer.md
+    license: search summary (this repo)
+    used_for: table row on the AML3D reducer
+  S3:
+    title: ASME B36.10M welded and seamless wrought steel pipe (standard tables)
+    org: ASME
+    date: '2018'
+    url: https://www.asme.org/codes-standards/find-codes-standards/b36-10-welded-seamless-wrought-steel-pipe
+    license: copyrighted, cited only
+    used_for: NPS 16 OD 406.4 mm, Sch 160 wall 40.5 mm; NPS 12 OD 323.9 mm, Sch 160 wall 33.3 mm
+dimensions:
+  L:
+    value: 850.0
+    unit: mm
+    source: 'S1 text: 850 mm long'
+    uncertainty: stated
+  D_big:
+    value: 450.0
+    unit: mm
+    source: 'S1 text: 450 mm diameter (read as the large-end outside diameter, bigger than the 406.4 mm NPS 16 pipe:
+      weld stock)'
+    uncertainty: stated
+  wall:
+    value: 41.0
+    unit: mm
+    source: 'S1 text: 41 mm wall'
+    uncertainty: stated
+  D_small:
+    value: 340.0
+    unit: mm
+    source: 'S3: NPS 12 OD 323.9 mm plus 8 mm stock per side, so that a 41 mm wall leaves the NPS 12 Sch 160 bore
+      (257.4 mm)'
+    uncertainty: +-3 mm
+  L_end_big:
+    value: 100.0
+    unit: mm
+    source: 'est.: straight length at the large end, a weld-end land'
+    uncertainty: +-30 mm
+  L_end_small:
+    value: 100.0
+    unit: mm
+    source: 'est.: straight length at the small end'
+    uncertainty: +-30 mm
+  bevel:
+    value: 37.5
+    unit: deg
+    source: ASME B16.25 standard weld bevel angle
+    uncertainty: +-2.5
+  mass:
+    value: 940.0
+    unit: kg
+    source: 'S1 text: 940 kg (stated; see notes: the stated envelope gives about a third of it)'
+    uncertainty: stated
+plausible_features:
+- a straight conical transition with 100 mm straight lands at each end
+- constant 41 mm wall (S1 gives one wall value)
+- 'steel grade (S1: not published; low-carbon steel density used)'
+- weld bevels not drawn
+pins_down:
+- 850 mm long, 450 mm diameter, 41 mm wall, DN400 to DN300 Schedule 160, 940 kg, WAAM by AML3D, tested to 35 MPa
+  for 60 min with Lloyd's Register (S1)
+still_guessed:
+- the transition contour (concentric cone assumed)
+- end-land lengths
+- small-end outside diameter
+- why 940 kg (see notes)
+model:
+  bbox_mm:
+  - 450.0
+  - 450.0
+  - 850.0
+  volume_mm3: 38757514.4
+  valid_solid: true
+  mass_g_in_original_material: 304246.5
+  mass_g_in_AlSi10Mg: 103482.6
+  stl_triangles: 2688
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0244
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 450.0
+      - 850.0
+      height_mm: 450.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0333
+      up_axis: x
+      footprint_dia_mm: 939.26
+      height_mm: 450.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0221
+      up_axis: x
+      footprint_dia_mm: 939.26
+      height_mm: 450.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aml3d-dn400-dn300-sch160-reducer-lr.step
+  stl: aml3d-dn400-dn300-sch160-reducer-lr.stl
+  render: render.png
+notes: 'Mass mismatch: the model weighs about 300 kg against the 940 kg in S1; the difference is probably stock
+  or a thicker wall in the as-printed blank. Row says the review cites AML3D''s release; the release itself was
+  not read.'
+section_suggestion: an 11 mm full-size ring slice (wall 41 mm, 450 mm OD) is too wide for T3 or D40; print a 41
+  x 11 mm wall coupon cut from the cone
