@@ -8,8 +8,8 @@
   12.1,
   4.0
  ],
- "volume_mm3": 81.1,
- "watertight": false,
+ "volume_mm3": 85.7,
+ "watertight": true,
  "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
  "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
  "fits_full_size_on": [

@@ -32,6 +32,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `bond_gap` | 0.06 mm | S1 Methods (stated): cement space 0.06 mm | exact |
 | `loop_len` | 7 mm | S1 Methods (stated): loop length 7 mm (fracture-test design; 10 mm in the bond test) — taken as the length from the band's mesial surface to the loop's end | +-0.5 mm |
 | `loop_d` | 1 mm | S1 Methods (stated): loop thickness 1.0 mm (F2; the F3 group is 1.5 mm), drawn as a round wire since the cross-section shape is not stated | +-0.05 mm |
+| `loop_r` | 1 mm | est.: corner radius of the loop's centerline (not stated; drawn rounded so the loop is one smooth wire) | +-0.5 mm |
 | `loop_w` | 7 mm | est.: loop spans most of the adjacent tooth's buccolingual width (not stated) | +-1.5 mm |
 | `band_h` | 4 mm | est.: usual molar band height (not stated) | +-1.0 mm |
 | `md` | 10 mm | S2 (mean maxillary first molar mesiodistal width) | +-1 mm |
@@ -56,7 +57,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 - Bounding box 17.6 × 12.1 × 4.0 mm, volume 0.1 cm³ (0.7 g in CoCr by handbook density; 0.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 2.75 (up axis z, height 4.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.95 (up axis z, height 4.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.99 (up axis z, height 4.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 1.17 (up axis y, height 12.12 mm)
 - Fine features: none flagged
 - Full-size section that fits: the whole appliance at full size

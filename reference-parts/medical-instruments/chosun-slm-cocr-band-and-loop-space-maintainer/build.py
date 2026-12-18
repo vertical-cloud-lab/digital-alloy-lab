@@ -10,7 +10,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
-import dental  # noqa: E402
 
 S = [
     Source("S1", "Comparison of Mechanical Performance Between Conventional Stainless Steel and 3D-Printed "
@@ -33,26 +32,14 @@ d = {
                     "+-0.5 mm", note="taken as the length from the band's mesial surface to the loop's end"),
     "loop_d": Dim(1.0, "S1 Methods (stated): loop thickness 1.0 mm (F2; the F3 group is 1.5 mm), drawn as a round "
                        "wire since the cross-section shape is not stated", "+-0.05 mm"),
+    "loop_r": Dim(1.0, "est.: corner radius of the loop's centerline (not stated; drawn rounded so the loop is one "
+                  "smooth wire)", "+-0.5 mm"),
     "loop_w": Dim(7.0, "est.: loop spans most of the adjacent tooth's buccolingual width (not stated)", "+-1.5 mm"),
     "band_h": Dim(4.0, "est.: usual molar band height (not stated)", "+-1.0 mm"),
     "md": Dim(10.0, "S2 (mean maxillary first molar mesiodistal width)", "+-1 mm"),
     "bl": Dim(11.0, "S2 (mean maxillary first molar buccolingual width)", "+-1 mm"),
 }
 v = lambda k: float(d[k].value)
-
-
-def wire3d(pts, dia):
-    """Round wire of diameter dia through 3D points: cylinders with a full ball at every joint and both ends."""
-    r = dia / 2
-    out = None
-    for i in range(len(pts) - 1):
-        a, b = cq.Vector(*pts[i]), cq.Vector(*pts[i + 1])
-        seg = cq.Workplane("XY").add(cq.Solid.makeCylinder(r, (b - a).Length, a, (b - a).normalized()))
-        out = seg if out is None else out.union(seg)
-    for p in pts:
-        out = out.union(cq.Workplane("XY").add(cq.Solid.makeSphere(r, cq.Vector(*p), angleDegrees1=-90,
-                                                                   angleDegrees2=90)))
-    return out
 
 
 def ring_on_tooth(x, y, ang, md, bl, gap, t, z0, h):
@@ -62,25 +49,11 @@ def ring_on_tooth(x, y, ang, md, bl, gap, t, z0, h):
     return outer.cut(inner).rotate((0, 0, 0), (0, 0, 1), ang).translate((x, y, z0))
 
 
-def make_arch(W, Dp, P):
-    teeth = {(s, n): (x, y, a, md, bl, h) for s, n, x, y, a, md, bl, h, t in
-             dental.place_teeth_on_arch(dental.MAX_TEETH, W, Dp, P)}
-
-    def inward(x, y, dist):
-        t = 2 * x / W
-        e = 1e-4
-        xa, ya = dental.arch_point(t - e, W, Dp, P)
-        xb, yb = dental.arch_point(t + e, W, Dp, P)
-        L = math.hypot(xb - xa, yb - ya)
-        nx, ny = (yb - ya) / L, -(xb - xa) / L
-        return x + dist * nx, y + dist * ny
-    return teeth, inward
-
-
 def one_solid(body):
     sols = body.solids().vals()
     assert len(sols) == 1, f"{len(sols)} separate solids"
     return cq.Workplane("XY").add(sols[0])
+
 
 g, bt, wd = v("bond_gap"), v("band_t"), v("loop_d")
 md, bl, bh = v("md"), v("bl"), v("band_h")
@@ -91,9 +64,22 @@ y0 = v("loop_w") / 2
 x0 = -a_ * math.sqrt(1 - (y0 / b_) ** 2)  # wire starts on the band wall's outer surface, mesial side
 x1 = -a_ * math.sqrt(1 - (y0 / b_) ** 2) - v("loop_len")
 body = band
-for s in (1, -1):
-    body = body.union(wire3d([(x0, s * y0, zm), (x1, s * y0, zm)], wd))
-body = body.union(wire3d([(x1, y0, zm), (x1, -y0, zm)], wd))
+# the loop as one swept wire: an arm from the band, a rounded corner, the cross wire, a second corner and an arm back
+# to the band. The arms start 0.25 mm inside the band wall (flat ends, so nothing reaches the tooth side). Cylinders
+# joined by balls at the corners, or arms placed exactly on the band's surface, made the union drop the loop or leave
+# the mesh open at the corners; one sweep has no internal seams.
+sink, rb = 0.25, v("loop_r")
+P = lambda x, y: cq.Vector(x, y, zm)  # noqa: E731
+c45 = 1 - math.sqrt(0.5)
+edges = [cq.Edge.makeLine(P(x0 + sink, y0), P(x1 + rb, y0)),
+         cq.Edge.makeThreePointArc(P(x1 + rb, y0), P(x1 + rb * c45, y0 - rb * c45), P(x1, y0 - rb)),
+         cq.Edge.makeLine(P(x1, y0 - rb), P(x1, -y0 + rb)),
+         cq.Edge.makeThreePointArc(P(x1, -y0 + rb), P(x1 + rb * c45, -y0 + rb * c45), P(x1 + rb, -y0)),
+         cq.Edge.makeLine(P(x1 + rb, -y0), P(x0 + sink, -y0))]
+path = cq.Wire.assembleEdges(edges)
+prof = cq.Workplane(cq.Plane(origin=P(x0 + sink, y0), xDir=(0, 0, 1), normal=(-1, 0, 0))).circle(wd / 2)
+loop = prof.sweep(cq.Workplane("XY").add(path), transition="round")
+body = body.union(loop)
 shape = one_solid(body)
 
 part = Part(

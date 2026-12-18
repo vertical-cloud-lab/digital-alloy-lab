@@ -1,7 +1,7 @@
 slug: chosun-slm-cocr-band-and-loop-space-maintainer
 part: SLM CoCr band-and-loop space maintainer on a maxillary first permanent molar (Song et al. 2026)
 catalog_id: chosun-slm-cocr-band-and-loop-space-maintainer
-generated_utc: '2026-12-17T22:35:33Z'
+generated_utc: '2026-12-18T03:20:12Z'
 fidelity:
   grade: B
   reason: 'the band thickness (0.5 mm), cement space (0.06 mm), loop length (7 mm) and loop thickness (1.0 mm) are
@@ -55,6 +55,12 @@ dimensions:
     source: 'S1 Methods (stated): loop thickness 1.0 mm (F2; the F3 group is 1.5 mm), drawn as a round wire since
       the cross-section shape is not stated'
     uncertainty: +-0.05 mm
+  loop_r:
+    value: 1.0
+    unit: mm
+    source: 'est.: corner radius of the loop''s centerline (not stated; drawn rounded so the loop is one smooth
+      wire)'
+    uncertainty: +-0.5 mm
   loop_w:
     value: 7.0
     unit: mm
@@ -91,11 +97,11 @@ model:
   - 17.599
   - 12.12
   - 4.0
-  volume_mm3: 81.1
+  volume_mm3: 85.7
   valid_solid: true
   mass_g_in_original_material: 0.7
   mass_g_in_AlSi10Mg: 0.2
-  stl_triangles: 10198
+  stl_triangles: 18938
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -108,9 +114,9 @@ ft1:
       height_mm: 4.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.9524
+      scale: 1.9859
       up_axis: z
-      footprint_dia_mm: 18.34
+      footprint_dia_mm: 18.03
       height_mm: 4.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
