@@ -350,14 +350,12 @@ python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_to
 
 ## Slack #lpbf-build (`SLACK_LPBF_BOT_TOKEN`)
 
-The people who will build the desktop LPBF printer follow Slack #lpbf-build. They don't follow GitHub.
-`SLACK_LPBF_BOT_TOKEN` (job env) is the lab's LPBF bot: it can post to and read that channel, and
-nothing else. When a run uploads an LPBF video, or settles a build or assembly question (PR 294,
-PR 266, issue 260 and the threads stacked on them), post it there before the run ends. Post sparingly:
-at most one top-level message per run, and none for progress notes or research-only threads. Post
-only through `scripts/lpbf_slack.py`, and follow the `lpbf-slack` skill (`.claude/skills/lpbf-slack/`).
-YouTube comments on the LPBF videos are logged in issue 487 (`scripts/yt_feedback.py`, same skill).
-Never print the token.
+Slack #lpbf-build is a notification feed for the people who will build the desktop LPBF printer, not a
+place for discussion. `SLACK_LPBF_BOT_TOKEN` (job env) is the lab's LPBF bot. When a run uploads an LPBF
+video, post one line there at the end of the run: a 4-6 word description plus links to the video, the
+request and your reply. Post only through `scripts/lpbf_slack.py notify` and follow the `lpbf-slack`
+skill (`.claude/skills/lpbf-slack/`). Post nothing else to Slack. YouTube comments on the LPBF videos
+are logged in issue 487 (`scripts/yt_feedback.py`, same skill). Never print the token.
 
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
 
