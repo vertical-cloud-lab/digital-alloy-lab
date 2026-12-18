@@ -163,8 +163,10 @@ def single_line():
     ax.axis("off")
     ax.set_title("FT-1 power: the room's circuits to every load (power-budget.csv). The E-stop acts through the G9SE "
                  "(laser) and K1 (heaters); mains stay on so the PC, Pi, O2 monitors and argon keep working.", fontsize=10)
-    box(ax, 0.3, 14.2, 5.2, 2.6, "Circuit A\n208 or 240 V, 1-phase, L1-L2-PE\n2-pole 15 A breaker (IPG: <= 20 A)\n"
-        "lockable disconnect within reach", fc="#fde0dd", fs=8)
+    # Facilities' walkthrough, 2026-12-17 (#455): 208 V single-phase is the design voltage (220/240 V needs a
+    # transformer); install/power.md section 2a
+    box(ax, 0.3, 14.2, 5.2, 2.6, "Circuit A (Facilities)\n208 V, 1-phase, L1-L2-PE\n20 A 2-pole (IPG: <= 20 A)\n"
+        "lockable disconnect in reach\nL6-20R suggested; 12/3 cord", fc="#fde0dd", fs=8)
     box(ax, 7.0, 14.6, 6.0, 1.8, "IPG YLR-400-SM-EOS\nlabel: 200-240 VAC 10 A max\n~1.4 kW at 400 W out (estimate)",
         fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 15.5), (7.0, 15.5), RED, "", lw=2.2)
@@ -193,7 +195,7 @@ def single_line():
     ax.text(22.8, 13.45, "typical / max", fontsize=7.5, color=GREY)
     # Under the $35,000 cap (budget-35k) the chiller (C) is in the now build; the building-water loop L10w and its
     # pump (F) wait for Facilities and a later budget
-    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (now: the chiller)\n120 V, 20 A, dedicated",
+    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (now: the chiller)\n120 V, 20 A, dedicated\n(requested 2026-12-17)",
         fc="#fde0dd", fs=8)
     box(ax, 7.0, 3.85, 9.5, 1.2, "chiller TEYU CW-6000DN, 3.14 kW cooling (now):\n~0.8 kW typical "
         "(estimate), up to 17.4 A at 110 V", fc="#fff5eb", fs=8)
@@ -206,7 +208,8 @@ def single_line():
     box(ax, 17.5, 2.6, 12.2, 2.4, "Door sign (#412): any 120 V receptacle by the strip doors -> door-sign box\n(F2 1 A, K5 NO; "
         "K5's coil on the G9SE's X1) -> Thorlabs LSS10 lit sign, 8-15 W\nlit only while the safety outputs are closed; "
         "its interlock relay -> Pi SIGN_LIT", fc="#fde0dd", fs=7.5)
-    ax.text(0.3, 0.1, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V: a 15 A "
+    ax.text(0.3, 0.1, "Room must provide: A (208 V 1-phase, 20 A 2-pole, dedicated, lockable disconnect within reach; "
+            "Facilities, 2026-12-17), B (120 V: a 15 A "
             "receptacle or a 20 A circuit; Q1 15 A), C (120 V 20 A, dedicated: the chiller, now); F (5 A, not B) only with "
             "the loop, later; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\n[UPS]: on the controls' "
             "UPS once it is bought (later; install/ups.md). Inrush coordination, "
