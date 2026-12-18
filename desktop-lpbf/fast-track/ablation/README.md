@@ -347,7 +347,7 @@ Everything below is either committed here or bundled from ORC. A file counts as 
 |---|---|---:|---:|
 | `(top level)` | README, design, candidates, Slack draft | 3 | 14.1 kB |
 | `figures/` | README figures | 3 | 430.2 kB |
-| `model/` | system model, cost model, tables, figures | 14 | 105.2 kB |
+| `model/` | system model, cost model, tables, figures | 14 | 105.3 kB |
 | `orc/` | job wrapper, provenance, sbatch files, bundler, uploader | 9 | 24.5 kB |
 | `results/cost/` | cost and part counts per ablation, the lean set | 3 | 12.1 kB |
 | `results/` | effects, metrics, lookups, lean set, tables, recommended changes | 6 | 98.6 kB |
