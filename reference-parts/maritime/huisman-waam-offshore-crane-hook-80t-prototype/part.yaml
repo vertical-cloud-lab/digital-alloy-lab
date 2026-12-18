@@ -1,7 +1,7 @@
 slug: huisman-waam-offshore-crane-hook-80t-prototype
 part: 'Huisman''s first WAAM offshore crane hook: a two-horn prototype that passed an 80 t load test (2018)'
 catalog_id: huisman-waam-offshore-crane-hook-80t-prototype
-generated_utc: '2026-12-18T17:04:28Z'
+generated_utc: '2026-12-18T17:05:02Z'
 fidelity:
   grade: D
   reason: the outline (two horns, T-shaped body, round shank) is traced from S1's photo of the hook in its load-test
@@ -168,6 +168,7 @@ notes: 'S1 names the load-tested device ''the world''s first 3D printed offshore
   rig; in the same text Huisman says it also prints ''a large four-prong hook, with a printed weight close to 1,000
   kg'', which a 2020 review gives as four arms spanning 1 m and 1 t (S4). It matches the consortium''s hollow hook
   (SWL 325 t, over 1 x 1 m, almost 1,000 kg), a separate row; earlier versions of this model merged the two and
-  drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The later 36 t hook is a separate
-  row too.'
+  drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The scale rests on the nut being
+  M64, a size for a hook of about 10 t; if the SWL was 80 t, the hook is larger than drawn. The later 36 t hook
+  is a separate row too.'
 section_suggestion: a slab through the saddle and one horn shows the horn's taper from about 90 mm to its tip

@@ -108,7 +108,8 @@ part = Part(
     notes="S1 names the load-tested device 'the world's first 3D printed offshore crane hook' and shows it in the rig; in the "
           "same text Huisman says it also prints 'a large four-prong hook, with a printed weight close to 1,000 kg', which a "
           "2020 review gives as four arms spanning 1 m and 1 t (S4). It matches the consortium's hollow hook (SWL 325 t, over "
-          "1 x 1 m, almost 1,000 kg), a separate row; earlier versions of this model merged the two and drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The later 36 t hook "
+          "1 x 1 m, almost 1,000 kg), a separate row; earlier versions of this model merged the two and drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The scale rests on the nut being M64, a size "
+          "for a hook of about 10 t; if the SWL was 80 t, the hook is larger than drawn. The later 36 t hook "
           "is a separate row too.",
 )
 if __name__ == "__main__":
