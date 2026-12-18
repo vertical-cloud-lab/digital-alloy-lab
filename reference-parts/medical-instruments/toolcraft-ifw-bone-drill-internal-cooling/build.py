@@ -23,8 +23,8 @@ S = [
            "schematic of the inflow and outflow channels joined near the tip"),
     Source("S2", "3D printed medical drills keep bone cool during surgery", "Additive Manufacturing (Gardner)", "2017-09-22",
            "https://additivemanufacturing.media/articles/3d-printed-medical-drills-keep-bone-cool-during-surgery",
-           "copyrighted, cited only", "introduction read (the rest needs an account); search snippet: 1.2 mm circular "
-           "cooling channels"),
+           "copyrighted, cited only", "full text read on 2026-12-18 (earlier runs saw only the introduction): internal "
+           "circular cooling channels of 1.2 mm diameter; 1.4404 (316L) stainless steel"),
 ]
 # S1's photo: the 6 mm bit is 9.25 px across, so 0.65 mm/px along the drill
 d = {

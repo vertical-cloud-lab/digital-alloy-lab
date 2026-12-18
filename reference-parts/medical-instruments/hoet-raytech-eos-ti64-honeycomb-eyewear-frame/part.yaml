@@ -1,7 +1,7 @@
 slug: hoet-raytech-eos-ti64-honeycomb-eyewear-frame
 part: Titanium honeycomb spectacle frame (Hoet / Raytech, EOS M 290, Ti64; typical adult frame size)
 catalog_id: hoet-raytech-eos-ti64-honeycomb-eyewear-frame
-generated_utc: '2026-12-18T03:05:49Z'
+generated_utc: '2026-12-18T11:11:32Z'
 fidelity:
   grade: D
   reason: 'stated: EOS M 290, EOS Titanium Ti64, honeycomb structure (S1). No dimension was found; the frame size
@@ -25,7 +25,7 @@ sources:
     date: '2013'
     url: https://3dprintingindustry.com/news/seeing-world-3d-printed-frames-19688/
     license: copyrighted
-    used_for: '(search snippet); quotes: (search snippet) the first glasses to be made from 3D printed metal'
+    used_for: 'read in full on 2026-12-18; quotes: the first glasses to be made from 3D printed metal'
   S3:
     title: 21 CFR 886.5842 Spectacle frame
     org: eCFR / FDA

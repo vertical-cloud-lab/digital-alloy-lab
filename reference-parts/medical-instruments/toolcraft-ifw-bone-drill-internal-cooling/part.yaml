@@ -1,7 +1,7 @@
 slug: toolcraft-ifw-bone-drill-internal-cooling
 part: Internally cooled 6 mm surgical bone drill (Toolcraft / IFW, 1.4404 stainless, laser melted then ground)
 catalog_id: toolcraft-ifw-bone-drill-internal-cooling
-generated_utc: '2026-12-18T08:05:40Z'
+generated_utc: '2026-12-18T11:11:48Z'
 fidelity:
   grade: C
   reason: The 6 mm bit is stated (S1) and the 1.2 mm channels come from a search snippet (S2); the fluted length
@@ -29,7 +29,8 @@ sources:
     date: '2017-09-22'
     url: https://additivemanufacturing.media/articles/3d-printed-medical-drills-keep-bone-cool-during-surgery
     license: copyrighted, cited only
-    used_for: 'introduction read (the rest needs an account); search snippet: 1.2 mm circular cooling channels'
+    used_for: 'full text read on 2026-12-18 (earlier runs saw only the introduction): internal circular cooling
+      channels of 1.2 mm diameter; 1.4404 (316L) stainless steel'
 dimensions:
   drill_dia:
     value: 6.0

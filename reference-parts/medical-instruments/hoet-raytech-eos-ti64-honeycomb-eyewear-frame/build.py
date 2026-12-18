@@ -13,7 +13,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Metal 3D printing for glasses frames (Hoet customer story)", "EOS GmbH", "n.d.", "https://www.eos.info/en-us/industries/customer-success-stories/hoet-additive-manufacturing-for-lifestyle-products-3d-printed-glasses-frames", "copyrighted", "photos of honeycomb titanium frames; quotes: eyeglass frames with a honeycomb structure made of titanium using the EOS M 290 / EOS Titanium Ti64"),
-    Source("S2", "Seeing the world through 3D printed frames", "3D Printing Industry", "2013", "https://3dprintingindustry.com/news/seeing-world-3d-printed-frames-19688/", "copyrighted", "(search snippet); quotes: (search snippet) the first glasses to be made from 3D printed metal"),
+    Source("S2", "Seeing the world through 3D printed frames", "3D Printing Industry", "2013", "https://3dprintingindustry.com/news/seeing-world-3d-printed-frames-19688/", "copyrighted", "read in full on 2026-12-18; quotes: the first glasses to be made from 3D printed metal"),
     Source("S3", "21 CFR 886.5842 Spectacle frame", "eCFR / FDA", "2025", "https://www.ecfr.gov/current/title-21/section-886.5842", "US-gov public domain", "classification; quotes: A spectacle frame is a device made of metal or plastic intended to hold prescription spectacle lenses"),
 ]
 d = {
