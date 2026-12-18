@@ -469,7 +469,7 @@ and deck gear, and fixed two mesh problems:
   abstracts were read on OpenAlex instead), and ResearchGate refuses the MAN nozzle's DOI. The retry of the fifth
   attempt checked the 26 links it added: all load but ASM's page for the 1999 Germanischer Lloyd paper (its abstract
   was read on Crossref and OpenAlex) and Ship Technology's MarineShaft notes, which were read with a fetch tool. A last
-  check of the 13 links added after that found all of them loading, directly or through the lab's network, except
+  check of the 16 links added after that found all of them loading, directly or through the lab's network, except
   Ship Technology's. All 1,489 relative links in the Markdown files outside `edison/` resolve. No grade changes: the boiler
   wallbox article's only photo is a portrait, and the full SNA 2023 slides hold the bilge strainer's photo at only
   177 × 135 px, with no readable scale, so both stay at grade D. Every one of the 1,293 dimensions in the 113
