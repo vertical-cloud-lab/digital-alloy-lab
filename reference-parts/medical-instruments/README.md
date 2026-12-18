@@ -34,7 +34,7 @@ reconstructions.*
 
 | In this field | Left to the medical-implants thread (579) |
 |---|---|
-| crowns, copings, bridges, removable partial denture frameworks and clasps, implant-supported bars and suprastructures, abutments, posts and cores, obturator frameworks | dental implant fixtures, subperiosteal implants and every other human implant |
+| crowns, copings, bridges, removable partial denture frameworks and clasps, implant-supported bars and suprastructures, abutments, posts and cores, obturator frameworks | dental implant fixtures, subperiosteal implants and every other human implant (the Edison searches also turned up printed titanium middle-ear prostheses and a steel chest-wall bar bracket; those are implants too) |
 | orthodontic expanders, Herbst and other functional appliances, distalizers, brackets, bands, retainers | patient-specific surgical guides and cutting guides (human) |
 | surgical instruments and their parts, generic (not patient-specific) orthopedic instruments and trials, robotic and steerable instrument parts | patient-specific human implants (cranial, maxillofacial, spinal, joint) |
 | imaging and radiotherapy hardware (collimators, anti-scatter grids, brachytherapy shields), hearing-aid shells, prosthetic-limb and orthotic parts, other device parts | |
