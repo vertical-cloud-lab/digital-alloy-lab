@@ -432,9 +432,10 @@ def check_letters(limit=LETTER_MAX_WORDS):
 
 
 def check_docs():
-    """The README, letters, template and e-mails must hold no e-mail address, phone number or street address."""
+    """The README, letters, template, e-mails and coverage list must hold no e-mail address, phone number or street
+    address."""
     errors = []
-    for name in ("LOI_README.md", "loi_letters.md", "loi_template.md", "loi_outreach.md"):
+    for name in ("LOI_README.md", "loi_letters.md", "loi_template.md", "loi_outreach.md", "loi_coverage.md"):
         path = HERE / name
         if not path.exists():
             continue

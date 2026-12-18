@@ -1,0 +1,34 @@
+# Who else was checked
+
+*DAL issue 573 (letters of intent). Companies and programs checked for a letter and left out of
+[`loi_targets.csv`](loi_targets.csv), and the buyers that thread 1's `part_volumes.csv` names (issue 570, PR #591)
+without a row of their own, each with its reason. Checked 17 and 18 Dec 2026.*
+
+## Checked and left out
+
+| Who | Part | Why |
+|---|---|---|
+| SpaceX | P1 | prints Raptor 3 parts in-house on licensed Velo3D technology ([2024](https://www.metal-am.com/spacex-debuts-raptor-3-engine-further-enhanced-with-metal-additive-manufacturing/)); no link to the lab |
+| York Space Systems | P2 | its buses use Hall-effect electric propulsion, not liquid tanks |
+| Impulse Space, Benchmark | P2 | no public printed tank |
+| Keystone Engineering | P2 | makes welded rolling-diaphragm tanks (named in Moog's patent), but no company page could be found to cite |
+| Sierra Turbines | P3 | a printed microturbine with a lattice fuel injector, but in California, and nothing recent was found |
+| StandardAero, Delta TechOps | P3 | licensed LEAP shops outside the region, and the tip is GE's in-house part; StandardAero's LEAP work is [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network) |
+| Moog | P5 | its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html); Moog is a P2 row |
+| Spire | P6 | its sounder (receivers from RAL Space in the UK) has no channel near 118 GHz |
+| Makers and buyers outside the US | all | the brief asks for regional, then national, targets: Thomas Keating (UK; TROPICS' horns), Golden Devices (Germany; its cast feed won INCUS's flight hardware), Safran and the LEAP shops abroad, ESA, and thread 1's Premium Aerotec, Liebherr, Thales Alenia Space, SWISSto12, Fleet Space, Kepler and Dawn Aerospace |
+
+## Thread 1's other buyers, without a row
+
+They would get their part's first e-mail from [`loi_outreach.md`](loi_outreach.md), as the ranked rows do.
+
+| Who | Part | Why no row |
+|---|---|---|
+| Apex, Millennium, Terran Orbital, Starfish Space | P2 | bus and satellite makers; operators buy through them |
+| Northrop Grumman, Lanteris (formerly Maxar), Boeing, radar and Earth-observation startups | P6 | the same; operators such as Viasat, Intelsat and SES buy through them |
+| L3Harris | P1 | kept the RS-25; Marshall's row covers RAMPT's RS-25 work |
+| Northrop Grumman's propulsion business | P1 | no printed injector work found |
+| Vaya Space, Vast, X-Bow | P1 | no link to the lab |
+| Directed Manufacturing | P1 | a bureau: NASA's [Jul 2013 article](https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/hot-fire-tests-show-3-d-printed-rocket-parts-rival-traditionally-manufactured-parts/) says Marshall printed the anchor's injectors itself, and Directed Manufacturing a different injector and liner assembly |
+| Sintavia, Carpenter Additive | all | bureaus that made no anchor part |
+| The P5 primes (Boeing, GE, Pratt & Whitney, Northrop Grumman), and the Navy and Army depots | P5 | other fleets or engines |
