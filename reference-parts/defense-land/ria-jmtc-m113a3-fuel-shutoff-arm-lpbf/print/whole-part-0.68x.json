@@ -2,7 +2,7 @@
  "slug": "ria-jmtc-m113a3-fuel-shutoff-arm-lpbf",
  "piece": "whole-part-0.68x",
  "scale": 0.68,
- "tests": "the whole arm at 0.68x in AlSi10Mg, the alloy Rock Island printed it in by LPBF: the split clamp boss, the arm and the two lugs with their cross holes",
+ "tests": "the whole arm at 0.68x in AlSi10Mg (Rock Island printed it by LPBF to replace a cast aluminum arm; the printed alloy is not stated): the split clamp boss, the arm and the two lugs with their cross holes",
  "extent_mm": [
   71.4,
   35.3,

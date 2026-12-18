@@ -86,9 +86,9 @@ Also cut and ready:
 - the [AAV yoke shifter at 0.27x](usmc-aav-steel-yoke-shifter-dmls/print/whole-part-0.27x.png) (grade D). It was the
   Marine Corps' first printed steel part, installed and driven on an AAV in 2017.
 - the [M113A3 fuel shut-off arm, whole at 0.68x](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.png)
-  (grade D), printed by LPBF at Rock Island in a 2025 training trial. It was #5 until the hinge replaced it: it is
-  the field's closest match to FT-1's process and first powder, but no photo of it is public, so its shape is a
-  generic lever;
+  (grade D), printed by LPBF at Rock Island in a 2025 training trial to replace a cast aluminum arm (the printed
+  alloy is not stated). It was #5 until the hinge replaced it: no photo of it is public, so its shape is a generic
+  lever;
 - the ASLAV gunner's ratchet's [jaw end, 78 x 46 x 10 mm](aslav-m242-gunners-ratchet-spee3d-1cssb-2020/print/jaw-end-78x47x10.png)
   and [ratchet head, 51 x 46 x 10 mm](aslav-m242-gunners-ratchet-spee3d-1cssb-2020/print/ratchet-head-51x46x10.png)
   (grade C). The 1st Combat Service Support Battalion cold sprayed this M242 maintenance tool in 2020;

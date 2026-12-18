@@ -44,8 +44,8 @@ SECTIONS = {
     ],
     "ria-jmtc-m113a3-fuel-shutoff-arm-lpbf": [
         ("whole-part-0.68x", "whole", {}, 0.68,
-         "the whole arm at 0.68x in AlSi10Mg, the alloy Rock Island printed it in by LPBF: the split clamp boss, the "
-         "arm and the two lugs with their cross holes"),
+         "the whole arm at 0.68x in AlSi10Mg (Rock Island printed it by LPBF to replace a cast aluminum arm; the "
+         "printed alloy is not stated): the split clamp boss, the arm and the two lugs with their cross holes"),
     ],
     "m113-wheel-bearing-cover-spee3d-australian-army-2021": [
         ("flange-corner-46x46x11", "box", dict(x0=9, x1=56, y0=9, y1=56, z0=-1, z1=11), 1.0,
