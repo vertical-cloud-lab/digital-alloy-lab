@@ -88,11 +88,10 @@ def main():
     md.append('Everything below is either committed here or bundled from ORC. A file counts as kept once a copy with the '
               'same sha256 is off ORC.')
     md.append('')
-    zen = (ROOT / 'orc-data' / 'BUNDLES').exists()
     md.append(f'**Committed in this repo** ({len(rows)} files, {size(total)}). The sha256 of every file is in '
-              '[`data/repo_files.csv`](data/repo_files.csv).' + (
-                  ' [`orc-data/`](orc-data/) holds `MANIFEST.csv`, `REVIEW.json` and `BUNDLES` for `orc-data.yml`, '
-                  'which publishes these folders on Zenodo once Sterling dispatches it.' if zen else ''))
+              '[`data/repo_files.csv`](data/repo_files.csv). [`orc-data/`](orc-data/) holds `MANIFEST.csv`, '
+              '`REVIEW.json` and `BUNDLES` for `orc-data.yml`, which publishes the `results`, `sims`, `model`, `orc`, '
+              '`figures` and `data` folders on Zenodo once Sterling dispatches it.')
     md.append('')
     md.append('| Folder | What | Files | Size |')
     md.append('|---|---|---:|---:|')
@@ -122,8 +121,12 @@ def main():
         md.append('')
         md.append('| Bundle | Jobs | Size | sha256 | Box | OneDrive | Artifact |')
         md.append('|---|---|---:|---|:---:|:---:|:---:|')
+        def jobs(v):
+            ids = v.split()
+            return v if len(ids) <= 4 else ' '.join(ids[:3]) + f' … ({len(ids)} jobs, all in `bundles.csv`)'
+
         for r in b:
-            md.append(f"| `{col(r, 'bundle')}` | {col(r, 'jobs', 'jobs_(slurm_ids)')} | {size(col(r, 'size_bytes', 'bytes') or 0)} "
+            md.append(f"| `{col(r, 'bundle')}` | {jobs(col(r, 'jobs', 'jobs_(slurm_ids)'))} | {size(col(r, 'size_bytes', 'bytes') or 0)} "
                       f"| `{col(r, 'sha256')[:16]}…` | {ok(col(r, 'box'))} | {ok(col(r, 'onedrive'))} | {ok(col(r, 'artifact'))} |")
         md.append('')
     else:
@@ -134,8 +137,10 @@ def main():
     if run.exists():
         rr = list(csv.DictReader(open(run, newline='')))
         if rr:
-            md.append('**Jobs still running when this session ended.** Their outputs are only on ORC until a later session '
-                      'bundles them:')
+            import datetime as _dt
+            when = _dt.datetime.fromtimestamp(run.stat().st_mtime, _dt.timezone.utc).strftime('%H:%M UTC')
+            md.append(f'**Jobs still running at {when}** (2026-12-18), when this table was written. Their outputs are only '
+                      'on ORC until a later session bundles them:')
             md.append('')
             md.append('| Job | Name | What | State | Folder on ORC |')
             md.append('|---|---|---|---|---|')

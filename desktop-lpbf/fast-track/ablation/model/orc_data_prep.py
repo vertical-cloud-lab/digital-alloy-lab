@@ -62,7 +62,7 @@ def secrets_to_find():
             rb'(/run/user/' + uid.encode() + rb'\b|uid[=: ]+' + uid.encode() + rb'\b)')
     pats['/run/user path'] = re.compile(rb'/run/user/\d+')
     pats['home path'] = re.compile(rb'(?<![~\w])/(?:home|zhome|grphome|fslhome)/[A-Za-z0-9_.-]+')
-    pats['absolute nobackup path'] = re.compile(rb'(?<![~\w])/nobackup/')
+    pats['absolute nobackup path'] = re.compile(rb'(?<![~\w])/no' + rb'backup/')  # split so this file doesn't match itself
     pats['e-mail address'] = re.compile(rb'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}')
     return pats, bool(user and host and uid)
 
