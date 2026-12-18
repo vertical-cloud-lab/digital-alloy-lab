@@ -2,7 +2,7 @@
 
 67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 15, D 46.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 16, D 45.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -269,6 +269,14 @@ Sources: [S1](https://doi.org/10.3390/ma18143353) Research and applications of a
 
 Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealand/article/14223264/vallourec-delivers-3dprinted-plugs-for-offshore-australia-intervention) Vallourec delivers 3D-printed plugs for offshore Australia intervention · [S2](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D prints WAAM downhole part to American Petroleum Institute standards · [S3](https://www.vallourec.com/app/uploads/sites/2/2023/11/Weatherford-Vallourec-AM-success_story.pdf) Vallourec 3D-printed lifting plug deployed in Timor Sea (success story)
 
+### Baker Hughes topology-optimized closed 3D centrifugal-compressor impeller (IN718, LPBF, EOS M400)
+
+[<img src="baker-hughes-am-centrifugal-compressor-impeller/render.png" width="640" alt="render of baker-hughes-am-centrifugal-compressor-impeller">](baker-hughes-am-centrifugal-compressor-impeller/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (DMLS) · IN718 · 390 × 390 × 126 mm · FT-1: 0.092x on D40 · status: prototype (manufactured by 2020) · [`baker-hughes-am-centrifugal-compressor-impeller/`](baker-hughes-am-centrifugal-compressor-impeller/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1109/ACCESS.2020.2982841) A general framework for designing 3D impellers using topology optimization and additive ma · [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas
+
 ### Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
 
 [<img src="dow-tarragona-ti64-vacuum-pump-impeller/render.png" width="640" alt="render of dow-tarragona-ti64-vacuum-pump-impeller">](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md)
@@ -324,14 +332,6 @@ Sources: [S1](https://3dprint.com/292418/exxonmobil-orders-worlds-largest-3d-pri
 **Grade D** · AM (process not stated) · Steel (grade not stated) · 260 × 260 × 95 mm · FT-1: 0.14x on D40 · status: installed (reported October 2024) · [`adnoc-gas-das-island-air-compressor-impellers/`](adnoc-gas-das-island-air-compressor-impellers/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.voxelmatters.com/adnoc-gas-3d-prints-critical-replacement-parts-on-demand/) ADNOC Gas 3D prints critical replacement parts on demand
-
-### Baker Hughes topology-optimized closed centrifugal-compressor impeller (IN718, LPBF, EOS M400)
-
-[<img src="baker-hughes-am-centrifugal-compressor-impeller/render.png" width="640" alt="render of baker-hughes-am-centrifugal-compressor-impeller">](baker-hughes-am-centrifugal-compressor-impeller/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (DMLS) · IN718 · 250 × 250 × 95 mm · FT-1: 0.14x on D40 · status: prototype (manufactured by 2020) · [`baker-hughes-am-centrifugal-compressor-impeller/`](baker-hughes-am-centrifugal-compressor-impeller/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1109/ACCESS.2020.2982841) A general framework for designing 3D impellers using topology optimization and additive ma · [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas
 
 ### Chevron / Lincoln Electric WAAM nickel-alloy hydrogen-furnace part (one of eight; drawn as a header tee)
 
