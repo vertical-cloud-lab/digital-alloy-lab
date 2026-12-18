@@ -17,9 +17,9 @@ weapon parts and programs) were cataloged without a model. Of the 21 candidate a
 one stated rule picks six for the next wave: `E1-h2-burner`, `I1-interbody-cage`, `E2-cooled-vane`,
 `N2-irradiation-capsule`, `I3-patient-specific` and `N1-debris-filter`. The first five hold when any weight is
 halved or raised by half, when any judged input moves one step, when any value moves to either end of its range,
-and when any anchor gains a regional buyer. The sixth is a close call against
-`T3-vet-tta-cage`. [`ANCHORS_NEXT.md`](ANCHORS_NEXT.md) gives the reasons, what each next-wave thread needs, and a
-five-thread hand-off plan ready to post. It has not been posted.
+and when any anchor gains a regional buyer. The sixth is a close call against `T3-vet-tta-cage`.
+[`ANCHORS_NEXT.md`](ANCHORS_NEXT.md) gives the reasons, what each next-wave thread needs, and a five-thread
+hand-off plan ready to post. It has not been posted.
 
 ## What's here
 
@@ -60,8 +60,8 @@ manufactured without naming the process.
 ![Parts by field and process](views/field_x_process.png)
 
 **Reconstruction grade by field** ([CSV](views/grades_by_field.csv)). The fidelity grade each field thread gave its
-CAD reconstruction, from A (best) to D. Medical implants have the most grade B models (138 of 275, half the catalog),
-and fusion the next highest share (13 of 51).
+CAD reconstruction, from A (best) to D. Medical implants have the most grade B models (138 of their 275 parts, about
+half), and fusion the next highest share (13 of 51).
 
 ![Reconstruction grades by field](views/grades_by_field.png)
 
