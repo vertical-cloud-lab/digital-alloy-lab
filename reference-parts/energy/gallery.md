@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-55 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+56 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 54.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 55.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -475,7 +475,7 @@ Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-th
 
 ## Power-plant spares and repairs
 
-4 parts.
+5 parts.
 
 ### Shell / B.F.E. Bonney Forge floating ball valve: printed Inconel 718 body, closure, ball and stem (PEKK seats not modeled)
 
@@ -508,4 +508,12 @@ Sources: [S1](https://www.ksb.com/en-at/magazine/news-on-applications/ksb-suprem
 **Grade D** · Metal AM (type not stated) · 316L · 165 × 127 × 127 mm · FT-1: 0.12x on D40 · status: installed (certificate October 2023; to be installed at... · [`shell-bonney-forge-gate-valve-1p5-in-class150/`](shell-bonney-forge-gate-valve-1p5-in-class150/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dnv.com/news/2023/dnv-supports-b-f-e-bonney-forge-on-the-ce-marking-for-a-pressure-vessel-printed-with-am-technology-by-shell-247845/) DNV supports B.F.E. Bonney Forge on the CE marking for a pressure vessel printed with AM t · [S2](https://www.metal-am.com/certification-for-shells-gate-valve-expected-to-boost-use-of-additive-manufacturing-for-pressure-components-in-energy-sector/) Certification for Shell's gate valve expected to boost use of AM for pressure components i · [S3](https://www.wermac.org/valves/dim_valves_ff.html) ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac, NSW · [S4](https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard) ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24)
+
+### Sulzer SLM stainless-steel condensate pump impeller for an LNG plant (reverse-engineered, replaces cast iron)
+
+[<img src="sulzer-lng-plant-slm-condensate-pump-impeller/render.png" width="640" alt="render of sulzer-lng-plant-slm-condensate-pump-impeller">](sulzer-lng-plant-slm-condensate-pump-impeller/RECONSTRUCTION.md)
+
+**Grade D** · LPBF (selective laser melting, up to 99.9% relative density) · Steel (grade not stated) · 200 × 200 × 71 mm · FT-1: 0.18x on D40 · status: delivered (one impeller; installation date not stated) · [`sulzer-lng-plant-slm-condensate-pump-impeller/`](sulzer-lng-plant-slm-condensate-pump-impeller/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sulzer.com/en/shared/case-studies/reducing-critical-spare-replacement-lead-time) Reducing critical spare replacement lead time (case study)
 
