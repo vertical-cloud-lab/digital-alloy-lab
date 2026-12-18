@@ -1174,6 +1174,9 @@ targets:
       data to speed qualification of expendable engines.
     letter_part: >-
       printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
+    letter_volume_hint: >-
+      Building toward more than 8,000 engines a year as its Frenzy engine enters full-rate production (Jul 2026):
+      https://3dprintingindustry.com/news/beehive-industries-buys-two-cincinnati-machine-shops-252831/
     letter_qualification_route: >-
       USAF engine qualification and airworthiness for expendable engines (AFLCMC/AFRL test), with L-PBF material allowables
       of the JMADD type
