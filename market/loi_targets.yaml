@@ -331,7 +331,7 @@ targets:
       116 RL10E-1 engines on ULA's latest contract, two per Vulcan upper stage (Nov 2024): https://l3harris.com/newsroom/press-release/2024/11/l3harris-delivers-new-generation-rl10-rocket-engines
       ; ULA targets 18 to 22 launches of its two rockets (Atlas V and Vulcan) in 2026 (Feb 2026): https://aviationweek.com/space/commercial-space/ula-sees-bright-future-18-22-launches-2026
     letter_qualification_route: Through the engine OEM's RL10 qualification and acceptance; NASA-STD-6030 for NASA missions
-    letter_they_provide: statement of need and volume; requirements flow down through L3Harris
+    letter_they_provide: statement of need and volume; requirements flow down through Rocketdyne
     likelihood: 2
     likelihood_reason: >-
       Large buyer that does not make injectors; a letter would likely route through Rocketdyne, the RL10's maker since
