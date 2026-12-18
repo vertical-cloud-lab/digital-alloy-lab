@@ -72,12 +72,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   own printed titanium tank in 2026, and says it held pressure in its flight test. The tank paper leaves vane
   expulsion and use with real propellant unqualified, and SDL says it wants to pursue both.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
-  Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector (its 2026 patent
-  applications cover a one-piece printed combustor and fuel-metering holes below 0.33 mm). Honeywell (Phoenix)
+  Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector. Honeywell (Phoenix)
   co-designed a printed combustor in the FAA's ASCENT Project 070. Nationally, Parker scores highest: AA TECH, its
-  venture with GE in Clyde, NY, builds LEAP nozzles around the tips GE prints in Auburn (2014), and Parker holds a
-  2023 patent on an airblast nozzle whose fuel and air swirlers are printed as one body. Solar Turbines (San Diego)
-  engine-tested a printed injector made to be interchangeable with its production one (2024).
+  venture with GE in Clyde, NY, builds LEAP nozzles around the tips GE prints in Auburn (2014). Solar Turbines (San
+  Diego) engine-tested a printed injector made to be interchangeable with its production one (2024).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still prints it. Utah's
   titanium shops form and machine; Wencor develops replacement (PMA) parts in Provo; Wichita State's NIAR leads the
   L-PBF Ti-6Al-4V allowables work.
