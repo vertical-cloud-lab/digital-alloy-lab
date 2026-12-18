@@ -98,7 +98,8 @@ Companies only (the `sector` column; issue 568 asks for letters "more on the com
   for the Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data
   would serve a medical wave too. Those threads can reuse the template.
 - **Who else was checked:** [`loi_coverage.md`](loi_coverage.md) lists the makers and buyers left out (SpaceX, York,
-  StandardAero, Spire, those outside the US and others) and thread 1's buyers without a row, each with its reason.
+  Kratos, StandardAero, Tendeg, America Makes, those outside the US and others) and thread 1's buyers without a row,
+  each with its reason.
 
 ## Alternates: keep the six anchors
 
