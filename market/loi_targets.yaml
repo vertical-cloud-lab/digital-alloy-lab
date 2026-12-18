@@ -119,7 +119,7 @@ targets:
       printed parts had been integrated into engines and hot-fire tested (2024). Its site now calls its engines and
       motors more than 80% printed by mass, with thrust chambers, rotating machinery, igniters and solid-motor cases
       printed in-house (Dec 2026), and says Hadley has flown more than 10 hypersonic test missions.
-    role_to_approach: head of additive manufacturing or liquid-engine combustion devices lead
+    role_to_approach: Head of additive manufacturing or liquid-engine combustion devices lead
     email_hook: >-
       Ursa Major's engines are more than 80% printed by mass, and Hadley has flown more than 10 hypersonic missions,
       so you know which of these features matter.
@@ -137,7 +137,7 @@ targets:
       CT and water cold-flow of printed elements, then subscale hot-fire on Ursa Major's Colorado stands; NASA-STD-6030
       part classification as the reference
     letter_they_provide: >-
-      element requirements (gap, post, tolerance), alloy choice, CT or flow tests of returned coupons, possibly a hot-fire
+      Element requirements (gap, post, tolerance), alloy choice, CT or flow tests of returned coupons, possibly a hot-fire
       slot
     likelihood: 4
     likelihood_reason: >-
@@ -189,7 +189,7 @@ targets:
       stands in Durango that also test outside engines (Firefly's Spectre, Nov 2025). Its published patent application
       (Dec 2024) covers additively manufacturing a thruster's injector integrally with its combustion chamber, then
       cold- and hot-fire tests.
-    role_to_approach: chief engineer or head of Agile Additive
+    role_to_approach: Chief engineer or head of Agile Additive
     public_speaker: Chris Pearson, CEO (2023)
     public_speaker_source: >-
       https://3dprint.com/305220/sierra-spaces-new-engine-uses-agile-spaces-3d-printed-preburner-for-better-propulsion/
@@ -211,7 +211,7 @@ targets:
       because Agile's Durango vacuum stands run hydrazine, MMH, MON and M20 (Animas: more than 300 up to 6,000 lbf;
       Sunshine: up to 1,000 lbf); NASA-STD-6030
     letter_they_provide: >-
-      hot-fire support on its hypergolic stands, injector requirements, CT, comparison coupons printed at Agile Additive
+      Hot-fire support on its hypergolic stands, injector requirements, CT, comparison coupons printed at Agile Additive
       (cold-flow support and coupon printing are not confirmed offers)
     likelihood: 4
     likelihood_reason: >-
@@ -276,7 +276,7 @@ targets:
       CT and cold-flow of printed elements, then subscale LOX/H2 hot-fire in Sierra's own test cells (it sells test
       time, 1 to 150,000 lbf) or at AFRL Edwards; NASA-STD-6030
     letter_they_provide: >-
-      injector-element requirements, LOX/H2 hot-fire test time and spray diagnostics, a route into its AFRL-funded
+      Injector-element requirements, LOX/H2 hot-fire test time and spray diagnostics, a route into its AFRL-funded
       engine maturation
     likelihood: 3
     likelihood_reason: >-
@@ -311,7 +311,7 @@ targets:
     relation_to_part: >-
       buys: ordered more than 200 Ursa Major engines (Hadley and Ripley) for Daytona and Laguna (2022), hot-fired a
       single-Hadley pathfinder stage at Spaceport America (Nov 2022), and bought Vector Launch's IP in Feb 2026.
-    role_to_approach: head of propulsion
+    role_to_approach: Head of propulsion
     email_hook: >-
       Phantom Space ordered more than 200 Ursa Major engines for Daytona, so printed engine hardware sits on your
       schedule.
@@ -323,7 +323,7 @@ targets:
     letter_volume_hint: >-
       More than 200 engines ordered from Ursa Major (May 2022): https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
     letter_qualification_route: Engine supplier's hot-fire acceptance; stage tests at Spaceport America (NM)
-    letter_they_provide: requirements and a letter of interest; stage-test data
+    letter_they_provide: Requirements and a letter of interest; stage-test data
     likelihood: 4
     likelihood_reason: Regional (Arizona) founder-led startup; it buys its engines from Ursa Major.
     value: 3
@@ -363,13 +363,13 @@ targets:
       Lower-cost and second-source options for printed injector faces in its RL10 supply chain, plus process-monitoring
       data its supplier could use in acceptance.
     letter_part: >-
-      printed LOX/H2 main-injector face as used in the RL10 (test article: LPBF shear-coax injector face core (36 mm,
+      Printed LOX/H2 main-injector face as used in the RL10 (test article: LPBF shear-coax injector face core (36 mm,
       12 coax elements, 0.35 mm annular gaps), modeled on NASA MSFC's 1.2K lbf LOX/GH2 PC020 injector)
     letter_volume_hint: >-
       116 RL10E-1 engines on ULA's latest contract, two per Vulcan upper stage (Nov 2024): https://l3harris.com/newsroom/press-release/2024/11/l3harris-delivers-new-generation-rl10-rocket-engines
       ; ULA targets 18 to 22 launches of its two rockets (Atlas V and Vulcan) in 2026 (Feb 2026): https://aviationweek.com/space/commercial-space/ula-sees-bright-future-18-22-launches-2026
     letter_qualification_route: Through the engine OEM's RL10 qualification and acceptance; NASA-STD-6030 for NASA missions
-    letter_they_provide: statement of need and volume; requirements flow down through Rocketdyne
+    letter_they_provide: Statement of need and volume; requirements flow down through Rocketdyne
     likelihood: 2
     likelihood_reason: >-
       Large buyer that does not make injectors; a letter would likely route through Rocketdyne, the RL10's maker since
@@ -424,7 +424,7 @@ targets:
       NASA-STD-6030 (AM requirements for spaceflight systems); MSFC cold-flow and hot-fire; CT (NASA CT-scanned its
       printed injectors before test in 2013)
     letter_they_provide: >-
-      public PC020 data and hot-fire history, requirements, test support under a Space Act Agreement or RAMPT-style
+      Public PC020 data and hot-fire history, requirements, test support under a Space Act Agreement or RAMPT-style
       partnership (partners contribute up to 25% of costs for access to results)
     likelihood: 3
     likelihood_reason: >-
@@ -478,7 +478,7 @@ targets:
       lbf LOX/GH2 PC020 injector
     letter_qualification_route: >-
       Hot-fire at the AFRL Rocket Lab (Edwards); NSSL upper-stage engine maturation; DoD SBIR/STTR topic route
-    letter_they_provide: customer memorandum for SBIR/STTR or AFWERX, requirements, test support
+    letter_they_provide: Customer memorandum for SBIR/STTR or AFWERX, requirements, test support
     likelihood: 3
     likelihood_reason: Government customer that routinely supports SBIR/STTR proposals; role only.
     value: 4
@@ -518,14 +518,14 @@ targets:
       Fine-feature process windows and in-situ defect data from small coupons could cut iteration on printed injector
       faces as RL10 output rises.
     letter_part: >-
-      printed LOX/H2 main-injector face (test article: LPBF shear-coax injector face core (36 mm, 12 coax elements,
+      Printed LOX/H2 main-injector face (test article: LPBF shear-coax injector face core (36 mm, 12 coax elements,
       0.35 mm annular gaps), modeled on NASA MSFC's 1.2K lbf LOX/GH2 PC020 injector)
     letter_volume_hint: >-
       Ramping from 16-18 to about 40 RL10s a year (2023): https://spaceflightnow.com/2023/11/28/aerojet-rocketdyne-ula-mark-60th-anniversary-of-rl10-rocket-engine/
       ; 116 RL10E-1 for ULA (2024): https://l3harris.com/newsroom/press-release/2024/11/l3harris-delivers-new-generation-rl10-rocket-engines
     letter_qualification_route: >-
       RL10 engine qualification and acceptance hot-fire; NASA-STD-6030 for NASA programs (SLS with Centaur V)
-    letter_they_provide: element requirements, alloy and inspection specs; drawings unlikely
+    letter_they_provide: Element requirements, alloy and inspection specs; drawings unlikely
     likelihood: 2
     likelihood_reason: >-
       Large engine maker whose RL10 flies a printed injector and chamber; rarely signs outside letters; new owners since
@@ -561,7 +561,7 @@ targets:
       makes: prints the Rutherford engine's injector, thrust chamber, pumps and main valves; its CEO said in 2019 that
       it prints all of its injectors. Archimedes, Neutron's LOX/methane staged-combustion engine, has printed
       preburner and main-chamber components, turbopump and valve housings (May 2024), tested at NASA Stennis.
-    role_to_approach: head of propulsion manufacturing or additive manufacturing lead, Long Beach
+    role_to_approach: Head of propulsion manufacturing or additive manufacturing lead, Long Beach
     public_speaker: Peter Beck, CEO and CTO, Rocket Lab (2019)
     public_speaker_source: >-
       https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
@@ -572,14 +572,14 @@ targets:
       Small-lot alloy and parameter screening for printed injector faces, with in-situ monitoring data, without taking
       production printers off the engine line.
     letter_part: >-
-      printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm annular
+      Printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm annular
       gaps, modeled on NASA MSFC's PC020)
     letter_volume_hint: >-
       1,000th Rutherford built in Long Beach (reported May 2026), ten per Electron launch: https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
     letter_qualification_route: >-
       Rocket Lab's own engine acceptance: CT and flow of printed parts, then hot fire on its test stands; NASA-STD-6030
       for NASA missions
-    letter_they_provide: element requirements and acceptance criteria; drawings unlikely
+    letter_they_provide: Element requirements and acceptance criteria; drawings unlikely
     likelihood: 2
     likelihood_reason: Large public company that prints its injectors in-house.
     value: 4
@@ -614,7 +614,7 @@ targets:
       New Glenn, so you know which of these features matter.
     gain: Fine-feature and alloy data for printed LOX/H2 injector faces from small, monitored builds.
     letter_part: >-
-      printed LOX/H2 main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35
+      Printed LOX/H2 main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35
       mm annular gaps, modeled on NASA MSFC's PC020)
     letter_volume_hint: >-
       Two BE-3U per New Glenn 7x2 upper stage and four per 9x4: https://www.blueorigin.com/new-glenn/9x4 ; Amazon
@@ -622,7 +622,7 @@ targets:
       BE-3U for the new order alone, as only the first stage is reused:
       https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal
     letter_qualification_route: Blue Origin's engine acceptance under its NASA Human Landing System contract; NASA-STD-6030
-    letter_they_provide: element requirements; drawings unlikely
+    letter_they_provide: Element requirements; drawings unlikely
     likelihood: 2
     likelihood_reason: Large company that prints in-house and rarely signs outside letters; no regional or BYU link
       found.
@@ -679,7 +679,7 @@ targets:
       Small-lot alloy and parameter trials for printed injector faces, with in-situ monitoring data, as Aeon R moves
       from qualification to production.
     letter_part: >-
-      printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
+      Printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
       annular gaps, modeled on NASA MSFC's PC020)
     letter_volume_hint: >-
       13 Aeon R and one vacuum engine per Terran R (Mar 2025):
@@ -687,7 +687,7 @@ targets:
       options to 70, from as early as 2028 (Dec 2026):
       https://satnews.com/2026/12/11/amazon-leo-contracts-relativity-space-for-up-to-70-terran-r-launches/
     letter_qualification_route: Relativity's own engine qualification and acceptance hot fire at NASA Stennis
-    letter_they_provide: element requirements and acceptance criteria; drawings unlikely
+    letter_they_provide: Element requirements and acceptance criteria; drawings unlikely
     likelihood: 2
     likelihood_reason: >-
       Prints its engines in-house and is working toward a first flight; no regional or BYU link found.
@@ -721,7 +721,7 @@ targets:
       shield cooled by liquid hydrogen; in Feb 2025 Stoke said it had improved the thruster injector design. It
       designs and 3D prints its first- and second-stage thrust chambers in-house, in a high-conductivity copper alloy
       with built-in manifolds and cooling channels (2024).
-    role_to_approach: engine and fluid systems lead or additive manufacturing lead, Kent
+    role_to_approach: Engine and fluid systems lead or additive manufacturing lead, Kent
     email_hook: >-
       Stoke prints the copper thrust chambers of its 24-thruster LOX/hydrogen upper-stage engine in-house, so you know
       which of these features matter.
@@ -729,13 +729,13 @@ targets:
       Process and alloy data for small printed LOX/H2 injector elements from monitored builds, without tying up its
       own printers.
     letter_part: >-
-      printed LOX/H2 injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
+      Printed LOX/H2 injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
       annular gaps, modeled on NASA MSFC's PC020)
     letter_volume_hint: >-
       24 thrusters per Andromeda 2 engine (Feb 2025): https://www.stokespace.com/news/introducing-andromeda ; the
       stage is built to be reused, so few engines are made a year
     letter_qualification_route: Stoke's own engine acceptance, with hot fire at its Moses Lake test site
-    letter_they_provide: element requirements and acceptance criteria; drawings unlikely
+    letter_they_provide: Element requirements and acceptance criteria; drawings unlikely
     likelihood: 2
     likelihood_reason: Prints its thrust chambers in-house; no regional or BYU link found.
     value: 4
@@ -777,7 +777,7 @@ targets:
       MSFC's 1.2K lbf PC020 injector, and subscale injectors for its own test motors
     letter_qualification_route: >-
       Cold flow, then subscale hot fire in USU's BLAST facility (Logan), before full-scale tests on a customer's stand
-    letter_they_provide: cold-flow and subscale hot-fire test time, test data, student collaboration
+    letter_they_provide: Cold-flow and subscale hot-fire test time, test data, student collaboration
     likelihood: 4
     likelihood_reason: >-
       Utah university lab with long NASA ties and on-campus hot-fire cells; its long-time lead is now emeritus, so ask
@@ -818,7 +818,7 @@ targets:
       not qualified. The team also designed and printed a full-ESPA tank (ATI, 122 hours on a Sapphire XC), with no
       tests reported. Its shaker and thermal-vacuum chambers are offered for SDL's contracted missions only (SDL
       brochure, 2018 revision).
-    role_to_approach: propulsion tank principal investigator or SDL mechanical engineering lead
+    role_to_approach: Propulsion tank principal investigator or SDL mechanical engineering lead
     public_speaker: Robert Fowler, first author of the SmallSat 2024 tank paper, USU Space Dynamics Laboratory (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     email_hook: >-
@@ -828,7 +828,7 @@ targets:
       A low-cost way to map how process settings and in-situ signals drive porosity and fatigue at the vane-to-wall
       fillet before printing whole tanks, from a Utah AM partner.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       Six half-ESPA tanks printed for the 2024 qualification campaign, about 100 hours each (SN1 qualified, SN2 and SN6
@@ -839,7 +839,7 @@ targets:
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as planned in the SmallSat
       2024 tank paper
     letter_they_provide: >-
-      coupon geometry and requirements from its own design, and possibly proof, burst, cycling and vibration test support
+      Coupon geometry and requirements from its own design, and possibly proof, burst, cycling and vibration test support
       (not confirmed as an offer to outside work), matching effort
     likelihood: 4
     likelihood_reason: >-
@@ -882,7 +882,7 @@ targets:
       manufactured titanium tanks developed with NASA, up to 36 in across with walls as thin as 0.007 in. Its 2024
       patent application gives the piston tank a machined titanium barrel and Ti-6Al-4V domes, but its products page
       (Dec 2026) lists only Zero Slosh Piston Tanks, built of aluminum with PTFE seals.
-    role_to_approach: tank product lead or head of Agile Additive
+    role_to_approach: Tank product lead or head of Agile Additive
     public_speaker: Chris Pearson, CEO (Feb 2026)
     public_speaker_source: https://payloadspace.com/agile-space-industries-closes-17m-series-a/
     email_hook: >-
@@ -892,7 +892,7 @@ targets:
       Coupon data on printed titanium tank walls and vane joints, and small-lot alloy trials, for its printed titanium
       tanks.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       Orders for its propulsion tanks 'growing rapidly' (Mar 2026); more than 165 employees (Sep 2026): https://ruralinnovation.us/blog/agile-space-industries-scales-with-confidence/
@@ -901,7 +901,7 @@ targets:
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as planned in the SmallSat
       2024 SDL/Velo3D tank paper; engine-level tests on Agile's Durango stands
     letter_they_provide: >-
-      tank requirements (MEOP, wall thickness, propellant) for its printed or piston tanks, and system-level engine test
+      Tank requirements (MEOP, wall thickness, propellant) for its printed or piston tanks, and system-level engine test
       support (pressure testing of tanks is not confirmed)
     likelihood: 4
     likelihood_reason: Regional (Colorado), AM-friendly, growing tank line.
@@ -957,7 +957,7 @@ targets:
       Volume-shaped printed tanks with integral PMDs could add propellant inside Jackal's fixed envelope; coupon data
       de-risks that choice.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       GravityWorks, its 35,000 sq ft Centennial factory, was built to turn out a fully tested, mission-ready Jackal
@@ -967,7 +967,7 @@ targets:
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as planned in the SmallSat
       2024 SDL/Velo3D tank paper; Space Systems Command mission assurance
-    letter_they_provide: envelope and load requirements, letter of interest
+    letter_they_provide: Envelope and load requirements, letter of interest
     likelihood: 4
     likelihood_reason: Regional (Colorado), fast-growing space company.
     value: 3
@@ -992,21 +992,21 @@ targets:
     relation_to_part: >-
       designs: plans propellant-carrying shuttles (RAVEN holds 150-200 kg) and depots (NEST) for on-orbit refueling,
       so propellant tanks are core hardware (an inference; the release does not describe the tanks).
-    role_to_approach: chief engineer or fluids and propulsion lead
+    role_to_approach: Chief engineer or fluids and propulsion lead
     email_hook: >-
       Orbit Fab's RAVEN shuttles and NEST depots carry propellant by design, so tanks are core hardware for you.
     gain: >-
       Printed, volume-shaped tanks with integral PMDs could raise RAVEN's propellant load in a small envelope; fillet
       coupon data supports that trade.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       RAVEN carries 150 to 200 kg of propellant (2026): https://www.orbitfab.com/news/orbit-fab-unveils-raven-shuttle-nest-depot-for-in-space-refueling-network/
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper
-    letter_they_provide: tank requirements, letter of interest, possible flight-like test articles
+    letter_they_provide: Tank requirements, letter of interest, possible flight-like test articles
     likelihood: 4
     likelihood_reason: Regional startup whose product is propellant storage and transfer.
     value: 3
@@ -1037,13 +1037,13 @@ targets:
     gain: >-
       Cheaper, faster tanks shaped to ESPA envelopes would add maneuver capability to its rideshare missions.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024
       tank paper; SSC mission assurance and range safety; possible STP flight slot
-    letter_they_provide: customer memorandum, requirements, possible flight opportunity
+    letter_they_provide: Customer memorandum, requirements, possible flight opportunity
     likelihood: 3
     likelihood_reason: >-
       Government program office that builds and flies ESPA-class satellites; a letter or memo needs its approval chain;
@@ -1077,7 +1077,7 @@ targets:
       makes: printed and self-funded the qualification of 46 in titanium propellant-tank domes in Denver (2018), cutting
       the delivery timeline from two years to three months; Lockheed Martin said it then offered the tank as a standard
       option on the LM 2100 bus.
-    role_to_approach: additive manufacturing lead for spacecraft propulsion hardware
+    role_to_approach: Additive manufacturing lead for spacecraft propulsion hardware
     email_hook: >-
       Lockheed Martin printed and qualified 46-inch titanium tank domes in 2018, cutting delivery from two years to
       three months.
@@ -1085,12 +1085,12 @@ targets:
       Coupon-scale process and monitoring data on thin Ti-6Al-4V walls with integral vanes could support printed, shaped
       tanks for its smaller buses.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_qualification_route: >-
       LM internal qualification to NASA performance and reliability requirements (as for its 2018 domes); AIAA S-080;
       NASA-STD-6030
-    letter_they_provide: requirements, materials data, possibly coupon testing
+    letter_they_provide: Requirements, materials data, possibly coupon testing
     likelihood: 2
     likelihood_reason: Large prime that prints tank parts in-house, though regional.
     value: 4
@@ -1123,7 +1123,7 @@ targets:
       Volume-shaped printed tanks could add propellant to ESPA-class platforms; coupon data lowers the risk of adopting
       them.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       Three LDPE missions flown (STP-3 Dec 2021, USSF-44 Nov 2022, USSF-67 Jan 2023): https://spacenews.com/?p=205784
@@ -1132,7 +1132,7 @@ targets:
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper; Space
       Systems Command mission assurance
-    letter_they_provide: requirements; letter through business development
+    letter_they_provide: Requirements; letter through business development
     likelihood: 2
     likelihood_reason: Large prime that also makes its own propulsion tanks; letters go through corporate review.
     value: 4
@@ -1166,7 +1166,7 @@ targets:
       makes: co-authored the SDL/Velo3D half-ESPA tank paper (SmallSat 2024) and partnered with SDL to develop the
       printed tanks; it also made a fuel tank designed by Momentus, which flew on Vigoride-7 (launched Mar 2026) and,
       by Momentus's account, held pressure in its flight test.
-    role_to_approach: space and defense applications lead
+    role_to_approach: Space and defense applications lead
     public_speaker: Sid Raje, co-author of the SmallSat 2024 tank paper, Velo3D (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     email_hook: >-
@@ -1175,7 +1175,7 @@ targets:
       Coupon-scale maps of process settings against defects at vane-to-wall junctions could carry over to its parameter
       sets and in-situ monitoring.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       Four of the campaign's six half-ESPA tanks (SN3 to SN6) printed in its development lab, about 100 hours each
@@ -1185,7 +1185,7 @@ targets:
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024
       tank paper
-    letter_they_provide: print parameters, full-size comparison coupons, CT data
+    letter_they_provide: Print parameters, full-size comparison coupons, CT data
     likelihood: 3
     likelihood_reason: Mid-size co-author of the anchor part; recovering financially (new equity in Dec 2025 and Apr
       2026).
@@ -1224,7 +1224,7 @@ targets:
       designs: designed a printed titanium fuel tank (made by Velo3D) and said it plans to qualify itself as a
       supplier of space-rated tanks (Jan 2026); the tank flew on Vigoride-7 (launched Mar 30, 2026, on SpaceX's
       Transporter 16) and held pressure in its flight test (Jul 2026).
-    role_to_approach: propulsion engineering lead
+    role_to_approach: Propulsion engineering lead
     public_speaker: John Rood, CEO (2026)
     public_speaker_source: >-
       https://3dprint.com/323055/velo3ds-space-hardware-win-comes-just-weeks-after-30-million-capital-raise/
@@ -1234,14 +1234,14 @@ targets:
     gain: >-
       Coupon data on printed tank walls and internal features would support its plan to sell printed tanks.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       One printed tank, flown on Vigoride-7 and holding pressure in its flight test (Jul 2026):
       https://satnews.com/2026/07/30/momentus-vigoride-7-completes-orbital-altitude-adjustments-as-hosted-payload-testing-progresses/
     letter_qualification_route: >-
       Its Vigoride-7 flight test (done), then AIAA S-080 and NASA-STD-6030 qualification for customers
-    letter_they_provide: requirements, flight data, letter of interest
+    letter_they_provide: Requirements, flight data, letter of interest
     likelihood: 3
     likelihood_reason: Small public company courting tank customers and partners; financial position uncertain.
     value: 3
@@ -1321,7 +1321,7 @@ targets:
       which says ATI joined to prove the design scales to full-ESPA tanks and printed that tank on ATI's Velo3D Sapphire
       XC in 122 hours (eight lasers, 500 W recipe); the unit runs a Sapphire XC near Fort Lauderdale, Florida, for
       Bechtel Plant Machinery's naval nuclear parts (Mar 2024).
-    role_to_approach: additive manufacturing products general manager or space applications lead
+    role_to_approach: Additive manufacturing products general manager or space applications lead
     public_speaker: Jake Schwartzman, co-author of the SmallSat 2024 tank paper, ATI Additive Manufacturing Products (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     email_hook: >-
@@ -1330,7 +1330,7 @@ targets:
       Thin-wall and vane-fillet coupon data from small monitored builds, to set parameters for printed titanium tanks
       on its large-format machines.
     letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
       One full-ESPA tank, printed in 122 hours on its Sapphire XC (2024):
@@ -1339,7 +1339,7 @@ targets:
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper
     letter_they_provide: >-
-      build parameters for the scale-up tank where releasable, comparison coupons from a production machine, CT data
+      Build parameters for the scale-up tank where releasable, comparison coupons from a production machine, CT data
     likelihood: 2
     likelihood_reason: Large metals company with no regional or BYU link.
     value: 4
@@ -1368,7 +1368,7 @@ targets:
       in Mar 2025; a 100,000 sq ft addition with 316 new jobs backed by Ogden and state incentives in 2025). The FJ44
       combustor gets fuel through a rotating fuel nozzle (slinger-type) system, and Williams holds patents on rotary
       and slinger fuel injection.
-    role_to_approach: combustion and fuel-systems engineering manager, or head of advanced manufacturing, Ogden plant
+    role_to_approach: Combustion and fuel-systems engineering manager, or head of advanced manufacturing, Ogden plant
     email_hook: >-
       Williams designs and builds small turbofans and their combustors in Ogden, so you know which features limit
       printed combustor parts.
@@ -1376,7 +1376,7 @@ targets:
       A Utah research partner to trial printed fuel-injection and combustor details in CoCr and Ni alloys, with in-situ
       monitoring and small-lot alloy screening, plus a BYU hiring pipeline for its Ogden expansion.
     letter_part: >-
-      printed fuel injector or nozzle tip for a small turbofan combustor (GE LEAP CoCr tip and the Delavan patent tip
+      Printed fuel injector or nozzle tip for a small turbofan combustor (GE LEAP CoCr tip and the Delavan patent tip
       as reference geometry)
     letter_volume_hint: >-
       GAMA counts 133 new Citation M2 Gen2, CJ3+, CJ4 Gen2 and Pilatus PC-24 jets delivered in 2025, all twin FJ44
@@ -1386,7 +1386,7 @@ targets:
       14 CFR 33 engine certification with FAA AC 33.15-3 for powder-bed-fusion material, after flow and spray rig tests
       to Williams' internal specs
     letter_they_provide: >-
-      small-engine injector requirements, flow or spray rig testing, engine-test path; in-kind engineering time
+      Small-engine injector requirements, flow or spray rig testing, engine-test path; in-kind engineering time
     likelihood: 4
     likelihood_reason: Utah engine OEM; regional, but no BYU or University of Utah link confirmed.
     value: 3
@@ -1439,7 +1439,7 @@ targets:
       made PW1000G geared-turbofan nozzles at Zeeland (2014 release) where it set up an AM area (2021), and holds a
       pre-swirl pressure atomizing tip patent (granted 2021) that says the swirler may be additively manufactured.
     role_to_approach: >-
-      fuel nozzle engineering manager or additive manufacturing lead, Zeeland; aerospace technology office at the Fort
+      Fuel nozzle engineering manager or additive manufacturing lead, Zeeland; aerospace technology office at the Fort
       Collins HQ
     email_hook: >-
       Woodward builds aero fuel nozzles and patented a pressure-atomizing tip whose swirler may be printed, so you
@@ -1447,15 +1447,15 @@ targets:
     gain: >-
       Fast alloy and parameter screening for printed swirlers and tips (fine 0.5-0.8 mm passages) with in-situ defect
       monitoring, cutting development lead time.
-    letter_part: printed fuel nozzle tip and swirler (LEAP CoCr tip and Delavan patent tip as reference geometry)
+    letter_part: Printed fuel nozzle tip and swirler (LEAP CoCr tip and Delavan patent tip as reference geometry)
     letter_volume_hint: >-
       Its Zeeland plant had a 280-person workforce on fuel nozzles and afterburners and was setting aside 15,000 sq ft
       for laser powder bed fusion, expected to ship production parts by Jan 2022 (May 2021):
       https://thelakeshorewm.com/lakeshore/features/Woodward_expands_manufacturing.aspx
     letter_qualification_route: >-
-      engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for PBF
+      Engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for PBF
       material, combustion rig tests
-    letter_they_provide: tip requirements, flow-stand or spray testing, design review
+    letter_they_provide: Tip requirements, flow-stand or spray testing, design review
     likelihood: 3
     likelihood_reason: >-
       Colorado HQ is regional and it advertises AM nozzle designs, but it is a large supplier whose nozzle work is in
@@ -1504,7 +1504,7 @@ targets:
       Beehive also casts fuel nozzles in ceramic molds it prints. A specimen-fabrication partner in AFRL's L-PBF
       material database program (JMADD). Its 2026 patent applications cover a combustor printed in one piece and
       fuel-metering holes finer than direct printing can make.
-    role_to_approach: head of additive manufacturing or combustor and fuel-system design lead
+    role_to_approach: Head of additive manufacturing or combustor and fuel-system design lead
     email_hook: >-
       Beehive prints Frenzy's fuel nozzles and manifold into one center-frame part, and has applied for patents on
       fuel-metering holes below 0.33 mm, so you know what limits printed fuel passages.
@@ -1515,14 +1515,14 @@ targets:
       passages that print true (its 2026 application puts the limit at about 0.33 mm), and in-situ monitoring data for
       qualifying expendable engines.
     letter_part: >-
-      printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
+      Printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
     letter_volume_hint: >-
       Building toward more than 8,000 engines a year as its Frenzy engine enters full-rate production (Jul 2026):
       https://3dprintingindustry.com/news/beehive-industries-buys-two-cincinnati-machine-shops-252831/
     letter_qualification_route: >-
       USAF engine qualification and airworthiness for expendable engines (AFLCMC/AFRL test), with L-PBF material allowables
       of the JMADD type
-    letter_they_provide: injector requirements, engine or rig test opportunities, possible cost share on an STTR/AFWERX
+    letter_they_provide: Injector requirements, engine or rig test opportunities, possible cost share on an STTR/AFWERX
       topic
     likelihood: 4
     likelihood_reason: Colorado-based startup that publicly partners with research labs (ORNL) and the Air Force.
@@ -1580,7 +1580,7 @@ targets:
       test combustor runs Honeywell APU fuel injectors supplied by Honeywell, and Honeywell did the CFD and mechanical
       design of a new single-piece printed combustor in Haynes 282. No printed Honeywell fuel nozzle is public.
     role_to_approach: >-
-      director of additive manufacturing, Honeywell Aerospace Phoenix; combustion and fuel-systems engineering lead
+      Director of additive manufacturing, Honeywell Aerospace Phoenix; combustion and fuel-systems engineering lead
     email_hook: >-
       Honeywell certified a flight-critical printed engine part in 2020 and co-designed a printed combustor in FAA
       ASCENT 070, so you know which features limit a printed tip.
@@ -1588,7 +1588,7 @@ targets:
       Small-lot CoCr and Ni-alloy coupon and tip trials with in-situ monitoring that feed its AM qualification work
       without tying up production machines.
     letter_part: >-
-      printed fuel nozzle tip or injector for a Honeywell turbofan or APU combustor (LEAP CoCr tip as reference)
+      Printed fuel nozzle tip or injector for a Honeywell turbofan or APU combustor (LEAP CoCr tip as reference)
     letter_volume_hint: >-
       More than 95,000 APUs built and more than 36,000 in service (its APU page, read Dec 2026); the ASCENT 070 test
       combustor runs Honeywell APU fuel injectors:
@@ -1597,7 +1597,7 @@ targets:
       FAA Part 33 under AC 33.15-3, following the path of Honeywell's 2020 certified printed bearing housing; Honeywell
       AM supplier approval
     letter_they_provide: >-
-      requirements, material allowables targets, access to its supplier-qualification process; possible test support
+      Requirements, material allowables targets, access to its supplier-qualification process; possible test support
     likelihood: 4
     likelihood_reason: >-
       Regional (Phoenix) and works with outside printers (Sintavia, Velo3D) and a university (ASCENT 070); a large OEM
@@ -1661,7 +1661,7 @@ targets:
     letter_qualification_route: >-
       GE/CFM engineering approval within the FAA/EASA-certified LEAP type design; GE-approved repair procedures for
       overhaul; customer approval for industrial nozzles
-    letter_they_provide: nozzle requirements, flow and spray test support, repair findings
+    letter_they_provide: Nozzle requirements, flow and spray test support, repair findings
     likelihood: 3
     likelihood_reason: >-
       Needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles, and GE shares
@@ -1726,7 +1726,7 @@ targets:
       poster 2015, review Apr 2016) and with Penn State on a fuel injector design method using hybrid additive
       manufacturing (Oct 2019 to Sep 2022, extended to Sep 2024). Whether printed injectors are now sold is not
       public.
-    role_to_approach: combustion engineering manager or materials and processes manager for fuel injectors
+    role_to_approach: Combustion engineering manager or materials and processes manager for fuel injectors
     public_speaker: Ryan Ehlig, first author of Solar Turbines' 2024 paper on its interchangeable printed injector
     public_speaker_source: https://doi.org/10.1115/GT2024-122064
     email_hook: >-
@@ -1736,7 +1736,7 @@ targets:
       Small-lot alloy and parameter screening for printed injector tips with in-situ monitoring, extending its own
       printed-injector work and DOE projects to new alloys.
     letter_part: >-
-      additively manufactured fuel injector tip for an industrial gas turbine (Delavan patent tip and LEAP tip as reference)
+      Additively manufactured fuel injector tip for an industrial gas turbine (Delavan patent tip and LEAP tip as reference)
     letter_volume_hint: >-
       More than 18,000 Solar units installed in more than 100 countries, with more than 3 billion operating hours (its
       About page, Nov 2026), up from 14,500 in 2016 (EWI's DOE review); injectors per engine not public:
@@ -1744,7 +1744,7 @@ targets:
     letter_qualification_route: >-
       Rig tests, then Solar's own full-scale engine verification, the route its 2024 paper used for its printed
       injector.
-    letter_they_provide: injector requirements, combustion rig access, cost share as in its DOE projects
+    letter_they_provide: Injector requirements, combustion rig access, cost share as in its DOE projects
     likelihood: 3
     likelihood_reason: Routinely partners with universities on DOE turbine projects (EWI, Penn State) and gives cost
       share
@@ -1805,10 +1805,10 @@ targets:
     letter_volume_hint: >-
       18-19 nozzles per LEAP engine; GE Auburn shipped its 100,000th printed tip in summer 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
     letter_qualification_route: >-
-      part of the FAA-certified LEAP engine (GE's 2018 report says the FAA certified the part); FAA AC 33.15-3 is the
+      Part of the FAA-certified LEAP engine (GE's 2018 report says the FAA certified the part); FAA AC 33.15-3 is the
       agency's guidance for powder bed fusion engine parts. GE's internal AM specifications and any EASA route were
       not confirmed.
-    letter_they_provide: requirements and test data at most; drawings unlikely
+    letter_they_provide: Requirements and test data at most; drawings unlikely
     likelihood: 2
     likelihood_reason: Large OEM that makes the part in-house
     value: 5
@@ -1856,12 +1856,12 @@ targets:
       Parameter and alloy screening plus in-situ monitoring for printed nozzle tips with fine passages, off its production
       machines.
     letter_part: >-
-      additively manufactured fuel nozzle tip (Delavan US 2014/0367494 nozzle body; LEAP tip as the certified analog)
+      Additively manufactured fuel nozzle tip (Delavan US 2014/0367494 nozzle body; LEAP tip as the certified analog)
     letter_volume_hint: >-
       More than 25,000 engine nozzles shipped a month (Sep 2026):
       https://www.rtx.com/news/news-center/2026/09/29/collins-aerospace-to-expand-engine-components-facility-to-support-growth-and-cust
-    letter_qualification_route: engine OEM approval under each engine type certificate; FAA AC 33.15-3 for PBF material
-    letter_they_provide: requirements, flow test support; drawings unlikely
+    letter_qualification_route: Engine OEM approval under each engine type certificate; FAA AC 33.15-3 for PBF material
+    letter_they_provide: Requirements, flow test support; drawings unlikely
     likelihood: 2
     likelihood_reason: >-
       Large RTX business that has built printing capacity in-house (2023 expansion; Sep 2026 facility expansion)
@@ -1908,7 +1908,7 @@ targets:
       A path to printed replacements for hard-to-source engine fuel-system parts, with in-situ monitoring evidence to
       shorten depot qualification.
     letter_part: >-
-      printed fuel nozzle tip or swirler for a sustained military engine (LEAP CoCr tip as the certified commercial
+      Printed fuel nozzle tip or swirler for a sustained military engine (LEAP CoCr tip as the certified commercial
       analog)
     letter_volume_hint: >-
       REACT printed 30 TF33 anti-ice gaskets and cut administrative lead time from 120-136 to 14-21 days (Aug 2020):
@@ -1916,7 +1916,7 @@ targets:
     letter_qualification_route: >-
       Delegated engineering authority and AFLCMC propulsion engineering input, then an engine acceptance test run, as
       used for the TF33 gasket (the 2020 article names these steps).
-    letter_they_provide: part requirements, legacy drawings where releasable, test-cell support
+    letter_they_provide: Part requirements, legacy drawings where releasable, test-cell support
     likelihood: 3
     likelihood_reason: Government depot open to AM; letters may need endorsement review
     value: 3
@@ -1959,14 +1959,14 @@ targets:
       Faster qualification of printed Ti replacement brackets, using in-situ monitoring records and small-coupon data
       from a Utah lab.
     letter_part: >-
-      printed Ti-6Al-4V airframe bracket (A350 XWB pylon bracket as reference; F-22 kick-panel bracket as their own
+      Printed Ti-6Al-4V airframe bracket (A350 XWB pylon bracket as reference; F-22 kick-panel bracket as their own
       analog)
     letter_volume_hint: >-
       at least five more metal printed parts were planned for validation after the F-22 bracket (https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/)
     letter_qualification_route: >-
       Engineering changes to the prints and stress testing, in-service monitoring and inspection at depot return, then
       fleet install if validated, as for the 2019 F-22 bracket (af.mil Jan 2019).
-    letter_they_provide: bracket requirements, legacy part data where releasable, depot fit checks
+    letter_they_provide: Bracket requirements, legacy part data where releasable, depot fit checks
     likelihood: 4
     likelihood_reason: Utah depot with an active AM program; letters may need endorsement review
     value: 4
@@ -2004,18 +2004,18 @@ targets:
       makes: engine, nacelle and airframe precision components (complex fabrication, new product introduction); its
       Ogden page lists pylon fairing assemblies among its parts, and superplastic forming, diffusion bonding, titanium
       (alloyed and commercially pure) and nickel alloys among its capabilities.
-    role_to_approach: new product introduction engineering manager, Ogden
+    role_to_approach: New product introduction engineering manager, Ogden
     email_hook: >-
       Barnes' Ogden site makes titanium pylon fairing assemblies by superplastic forming and diffusion bonding, so
       you'd know where a printed bracket saves money.
     gain: >-
       A low-cost route to add printed Ti brackets and fittings to its formed pylon and nacelle assemblies, with local
       test coupons and monitoring data.
-    letter_part: printed Ti-6Al-4V pylon fairing or nacelle bracket (A350 XWB pylon bracket as reference)
+    letter_part: Printed Ti-6Al-4V pylon fairing or nacelle bracket (A350 XWB pylon bracket as reference)
     letter_qualification_route: >-
       OEM source approval and first-article inspection to the OEM's AM material spec (a general route, not stated by
       Barnes).
-    letter_they_provide: bracket requirements from its assemblies, fit and assembly trials
+    letter_they_provide: Bracket requirements from its assemblies, fit and assembly trials
     likelihood: 4
     likelihood_reason: Utah supplier focused on new product introduction
     value: 3
@@ -2039,16 +2039,16 @@ targets:
       makes: machined hard-metal aircraft structures and assemblies (door surrounds, floor beams, leading-edge assemblies);
       its site page says it can take large forgings and castings in aluminum, stainless steel and titanium, the route
       printed brackets replace.
-    role_to_approach: engineering or business-development manager, Spanish Fork
+    role_to_approach: Engineering or business-development manager, Spanish Fork
     email_hook: >-
       Your Spanish Fork site machines titanium structures from large forgings and castings, the route a printed
       bracket would replace.
     gain: Near-net printed Ti preforms and brackets that cut buy-to-fly and machining time, tested locally.
-    letter_part: printed Ti-6Al-4V bracket or fitting preform, finish-machined (A350 XWB pylon bracket as reference)
+    letter_part: Printed Ti-6Al-4V bracket or fitting preform, finish-machined (A350 XWB pylon bracket as reference)
     letter_qualification_route: >-
-      customer (OEM) source approval and first-article inspection; the site page says its special processing is 'Nadcap
+      Customer (OEM) source approval and first-article inspection; the site page says its special processing is 'Nadcap
       and customer approved'
-    letter_they_provide: machining of printed preforms, inspection, bracket requirements from customer programs
+    letter_they_provide: Machining of printed preforms, inspection, bracket requirements from customer programs
     likelihood: 3
     likelihood_reason: Utah site, but a large corporate parent
     value: 3
@@ -2076,20 +2076,20 @@ targets:
       2027 (Oct 2012), and Northrop Grumman's 2023 overview still lists fuselage stringers and frames in its commercial
       segment. A Utah supplier to the anchor's airplane (its 100,000th A350 part shipped in Sep 2016, and more than 200,000
       by Oct 2018), though of composites, not printed Ti; whether A350 work continues is not public.
-    role_to_approach: aerostructures advanced manufacturing lead, Clearfield
+    role_to_approach: Aerostructures advanced manufacturing lead, Clearfield
     email_hook: >-
       Northrop Grumman's Clearfield site has built A350 fuselage stringers and frames, so you know that airplane's
       supply chain.
     gain: >-
       Printed Ti clips and brackets for metallic fittings next to its composite structure, with local process data.
-    letter_part: printed Ti-6Al-4V bracket for A350 XWB structure (pylon bracket as reference)
+    letter_part: Printed Ti-6Al-4V bracket for A350 XWB structure (pylon bracket as reference)
     letter_volume_hint: >-
       More than 200,000 A350 parts (composite fuselage stringers and frames for the -900 and -1000) delivered from
       Clearfield by Oct 2018: https://www.assemblymag.com/articles/94538-airbus-northrop-grumman-partner-on-wing-assembly
       ; the 100,000th (more than 140 shipsets) in Sep 2016:
       https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
     letter_qualification_route: Airbus supplier qualification under Airbus material and process specs
-    letter_they_provide: interface requirements, A350 program context, possible test support
+    letter_they_provide: Interface requirements, A350 program context, possible test support
     likelihood: 3
     likelihood_reason: Utah site of a large prime
     value: 3
@@ -2125,7 +2125,7 @@ targets:
       Wencor develops PMA parts at its Provo Innovation Center, more than 350 new parts a year, so you know which
       brackets are worth replacing.
     gain: A low-cost way to test printed Ti PMA brackets, using monitoring data toward FAA PMA approval.
-    letter_part: printed Ti-6Al-4V replacement bracket for PMA (A350 pylon bracket as reference geometry)
+    letter_part: Printed Ti-6Al-4V replacement bracket for PMA (A350 pylon bracket as reference geometry)
     letter_volume_hint: >-
       More than 7,000 PMAs, and more than 350 new parts a year (2025):
       https://www.wencor.com/wp-content/uploads/2025/05/WEN-24-055_PMA_SellSheet_FINAL_2025_web.pdf
@@ -2175,7 +2175,7 @@ targets:
       https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
     letter_qualification_route: >-
       NCAMP equivalency to ND-ME 004 and the JMADD allowables (references AMS7028 for HIPed L-PBF Ti-6Al-4V)
-    letter_they_provide: specs, equivalency test plans, coupon testing
+    letter_they_provide: Specs, equivalency test plans, coupon testing
     likelihood: 4
     likelihood_reason: University institute that works with outside builders
     value: 4
@@ -2208,7 +2208,7 @@ targets:
     gain: >-
       Small-lot alloy and process studies, with monitoring data, comparing powder-bed and wire-fed Ti for bracket-scale
       features.
-    letter_part: printed Ti-6Al-4V A350 XWB bracket (pylon bracket as reference)
+    letter_part: Printed Ti-6Al-4V A350 XWB bracket (pylon bracket as reference)
     letter_volume_hint: >-
       More than 2,000 of its printed structural parts installed on aircraft (its site, Dec 2026):
       https://www.norsktitanium.com/ ; 56 parts in serial production, with recurring deliveries to Boeing and Airbus
@@ -2264,7 +2264,7 @@ targets:
       https://www.ch-aviation.com/news/162656-airbus-delivered-793-commercial-jets-in-2025
     letter_qualification_route: >-
       Airbus design and production organization approval under Airbus material and process specs (EASA/FAA)
-    letter_they_provide: requirements; drawings unlikely
+    letter_they_provide: Requirements; drawings unlikely
     likelihood: 2
     likelihood_reason: Large foreign OEM; US units are production sites
     value: 5
@@ -2298,18 +2298,18 @@ targets:
       Ti-6Al-4V build sites. In Dec 2018 Spirit announced its first printed titanium structural part for the 787: a
       back-up fitting for an access-door latch in the forward fuselage, printed by Norsk Titanium and machined and
       finished in Wichita.
-    role_to_approach: propulsion structures manufacturing engineering lead, Wichita; Boeing additive manufacturing lead
+    role_to_approach: Propulsion structures manufacturing engineering lead, Wichita; Boeing additive manufacturing lead
     email_hook: >-
       Spirit, now Boeing, finished its first printed titanium 787 fitting in Wichita in 2018 and builds the 787 pylons
       there; Boeing also builds JMADD's Ti-6Al-4V specimens.
     gain: >-
       Printed Ti pylon brackets and fittings studied at small scale with monitoring data, before committing production
       machines.
-    letter_part: printed Ti-6Al-4V engine-pylon bracket (A350 XWB pylon bracket as the certified analog)
+    letter_part: Printed Ti-6Al-4V engine-pylon bracket (A350 XWB pylon bracket as the certified analog)
     letter_volume_hint: >-
       Spirit delivered its 10,000th 737 shipset, which includes the pylon, in Feb 2018 (https://www.spiritaero.com/company/programs)
     letter_qualification_route: Boeing material and process specs and FAA approval; NCAMP/JMADD allowables
-    letter_they_provide: bracket requirements, coupon testing
+    letter_they_provide: Bracket requirements, coupon testing
     likelihood: 2
     likelihood_reason: Large OEM still integrating Spirit (Wichita sites joined Boeing Dec 2025)
     value: 4
@@ -2346,16 +2346,16 @@ targets:
       makes: as Arconic, it printed the anchor bracket (Ti-6Al-4V, laser powder bed, then machined) at its Austin, Texas
       AM facility, under a partnership with Airbus for printed titanium and nickel parts (Dec 2017 report); Airbus installed
       the bracket on a series A350 XWB pylon in Sep 2017. No public source shows Howmet still printing it.
-    role_to_approach: additive manufacturing technology lead or titanium structures engineering lead
+    role_to_approach: Additive manufacturing technology lead or titanium structures engineering lead
     email_hook: >-
       As Arconic, your Austin plant printed it for Airbus in 2017, so you know what it took to qualify.
     gain: >-
       Alloy and process data on printed Ti-6Al-4V bracket sections from small monitored builds, next to its forging
       and hybrid work (Ampliforge: a printed preform, then forged).
     letter_part: >-
-      printed Ti-6Al-4V engine-pylon bracket: the A350 XWB pylon bracket it printed in 2017, first article a full-size
+      Printed Ti-6Al-4V engine-pylon bracket: the A350 XWB pylon bracket it printed in 2017, first article a full-size
       section or the whole bracket at 0.292x
-    letter_they_provide: bracket requirements and releasable process history, forged comparison coupons
+    letter_they_provide: Bracket requirements and releasable process history, forged comparison coupons
     likelihood: 2
     likelihood_reason: Large supplier with no regional or BYU link; its current printing of the bracket is not public.
     value: 4
