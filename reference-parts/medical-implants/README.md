@@ -17,14 +17,16 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 (surgical instruments, dental and veterinary devices are covered there, not here).
 
 <!-- status:begin -->
-**Status (2026-12-17):**
+**Status (2026-12-18):**
 
-- **Catalog:** 100 products.
-- **Reconstructions:** all 100, graded 21 B, 12 C and 67 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`.
-- **Lattices:** 33 products have a solved lattice and a full-scale FT-1 coupon.
-- **FT-1 pieces:** every part that doesn't fit FT-1 whole has a full-size piece (67 in all).
+- **Catalog:** 240 products: 116 spine, 26 knee, 25 foot and ankle, 22 hip, 19 sacroiliac joint, 11 shoulder, 10 cranio-maxillofacial, 5 pelvic reconstruction, and 6 others (cranial, limb salvage, thorax, trauma).
+- **Reconstructions:** all 240, graded 101 B, 16 C, 123 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
+  publishes CAD for these implants, so there are no A grades.
+- **Lattices:** 36 products have a solved lattice and a full-scale FT-1 lattice coupon.
+- **FT-1:** 133 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
+  are 117 pieces from 115 parts in all.
 - **Write-ups:** [`PRINT_FIRST.md`](PRINT_FIRST.md) and [`ANCHORS.md`](ANCHORS.md).
-- **STEP and STL files:** in the zip on the draft release `reference-parts-medical-implants`.
+- **STEP and STL files:** in the zip on the draft release [`reference-parts-medical-implants`](RELEASE_URL_PENDING).
 <!-- status:end -->
 
 ## Layout
@@ -91,8 +93,8 @@ software reports as trabecular separation); the largest inscribed sphere and the
 ASTM F1854) are reported too, because makers measure pore size in different ways. The cell type (dodecahedral,
 diamond, hexagonal, octet, or a stochastic Voronoi foam) follows the maker's description where there is one, and is
 labeled as an estimate where there is not. Each porous product gets a full-scale FT-1 lattice coupon
-(`print/lattice-coupon.stl`): the porous layer at its published thickness on a dense base. The solved struts run from
-0.16 to 0.44 mm and the pores from 0.30 to 1.0 mm. Most sit at or below FT-1's estimated limits
+(`print/lattice-coupon.stl`): the porous layer at its published thickness on a dense base. Apart from Onkos My3D's
+typical values, the solved struts run from 0.16 to 0.44 mm and the pores from 0.30 to 1.0 mm. Most sit at or below FT-1's estimated limits
 ([`lattice-limits.png`](lattice-limits.png)), which is what makes them good test pieces. A cell with 60 or fewer struts
 also gets a STEP file (`lattice/cell.step`). Stochastic Voronoi cells are meshes only (`lattice/cell.stl`), because
 the boolean union of hundreds of struts is too slow.

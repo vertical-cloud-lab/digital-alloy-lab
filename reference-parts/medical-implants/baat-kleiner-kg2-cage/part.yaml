@@ -1,11 +1,12 @@
 slug: baat-kleiner-kg2-cage
-part: 'Kleiner KG2 System: typical posterior lumbar interbody cage, 26 x 10 mm, 10 mm tall, 5 deg (3D-printed Ti-6Al-4V
+part: 'Kleiner KG2 Static Lordotic: posterior lumbar cage 02-92310, 32 x 11 mm, 10 mm tall, 6 deg (3D-printed Ti-6Al-4V
   ELI)'
 catalog_id: baat-kleiner-kg2-cage
-generated_utc: '2026-12-18T00:06:05Z'
+generated_utc: '2026-12-18T00:26:14Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: B
+  reason: the modeled size's width, length, height and lordosis are stated in its GUDID record (S4, 02-92310); windows,
+    teeth and holes are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Additive manufacturing (powder bed fusion type not stated)
@@ -32,27 +33,36 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22Kleiner%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record 02-92310 (KG2 Static Lordotic 11x32x10x6°): KG2 Static Lordotic'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=catalog_number:%2202-92310%22
+    license: US-gov public record
+    used_for: width (11 mm), length (32 mm), height (10 mm) and lordosis (6 deg) of the modeled size; the brand's
+      implant records (KG2 Static Parallel and Lordotic) name no PEEK version, and S1 describes the KG2 cage as
+      AM Ti-6Al-4V ELI
 dimensions:
   L:
-    value: 26
+    value: 32
     unit: mm
-    source: 'est.: a typical bullet footprint'
-    uncertainty: +-20 %
+    source: 'S4 GUDID 02-92310 (stated: 11x32x10x6°, the length)'
+    uncertainty: exact
   W:
-    value: 10
+    value: 11
     unit: mm
-    source: 'est.: a typical bullet footprint'
-    uncertainty: +-20 %
+    source: 'S4 GUDID 02-92310 (stated: 11x32x10x6°, the width)'
+    uncertainty: exact
   lordosis:
-    value: 5
+    value: 6
     unit: deg
-    source: 'est.: a typical bullet lordosis'
-    uncertainty: +-4
+    source: 'S4 GUDID 02-92310 (stated: 6°)'
+    uncertainty: exact
   H:
     value: 10
     unit: mm
-    source: 'est.: a typical bullet height'
-    uncertainty: +-20 %
+    source: 'S4 GUDID 02-92310 (stated: 10 mm; modeled as the tallest, anterior height)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.5
     unit: mm
@@ -70,54 +80,54 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 32 and W 11 (S4 GUDID 02-92310: 11x32x10x6°)'
+- H 10 (S4)
+- lordosis 6 deg (S4)
 still_guessed:
+- bullet nose and outline
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
+- whether the stated height is the anterior height (modeled as the tallest)
 model:
   bbox_mm:
-  - 26.0
+  - 32.0
+  - 11.0
   - 10.0
-  - 10.0
-  volume_mm3: 1490.2
+  volume_mm3: 1907.5
   valid_solid: true
-  mass_g_in_original_material: 6.6
-  mass_g_in_AlSi10Mg: 4.0
-  stl_triangles: 982
+  mass_g_in_original_material: 8.5
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 1108
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 1.1
-      up_axis: y
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 26.0
-      - 10.0
+      - 32.0
+      - 11.0
       height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.3224
+      scale: 1.0831
       up_axis: z
-      footprint_dia_mm: 27.07
+      footprint_dia_mm: 33.05
       height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7684
+      scale: 0.6293
       up_axis: z
-      footprint_dia_mm: 27.07
+      footprint_dia_mm: 33.05
       height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:
   - T3 (112 x 51 mm, 11 mm tall)
   - D40 (39.8 mm, 15 mm tall)
-  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
   best_scale: 1.0
   fine_features:
   - none flagged

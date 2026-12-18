@@ -1,11 +1,12 @@
 slug: addivation-medical-cervical-interbody
-part: 'Addivation Medical Cervical Interbody System: typical cervical interbody cage, 15 x 13 mm, 7 mm tall, 6 deg
-  (3D-printed titanium alloy (grade not stated))'
+part: 'Addivation Medical Cervical Interbody Device: cervical cage AOCS6148, 14 x 16 mm footprint, 8 mm tall, 6
+  deg (EBM titanium alloy)'
 catalog_id: addivation-medical-cervical-interbody
-generated_utc: '2026-12-18T00:05:58Z'
+generated_utc: '2026-12-18T00:25:38Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: B
+  reason: the modeled size's footprint, height and lordosis are stated in its GUDID record (S4, AOCS6148); windows,
+    teeth and holes are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: EBM (electron beam melting)
@@ -32,27 +33,35 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=company_name:%22Addivation%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record AOCS6148: Cervical Spine Interbody Device. 14 x 16mm footprint, 8mm height, 6 degrees lordosis.'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22AOCS6148%22
+    license: US-gov public record
+    used_for: footprint (14 x 16 mm), height (8 mm) and lordosis (6 deg) of the modeled size; the brand's 16 records
+      are all under K190291, the EBM titanium device
 dimensions:
   L:
-    value: 15
+    value: 16
     unit: mm
-    source: 'est.: a typical cervical footprint'
-    uncertainty: +-20 %
+    source: 'S4 GUDID AOCS6148 (stated: 14 x 16mm footprint; the larger side, taken as the mediolateral width)'
+    uncertainty: exact
   W:
-    value: 13
+    value: 14
     unit: mm
-    source: 'est.: a typical cervical footprint'
-    uncertainty: +-20 %
+    source: 'S4 GUDID AOCS6148 (stated: 14 x 16mm footprint; the smaller side, taken as the AP depth)'
+    uncertainty: exact
   lordosis:
     value: 6
     unit: deg
-    source: 'est.: a typical cervical lordosis'
-    uncertainty: +-4
+    source: 'S4 GUDID AOCS6148 (stated: 6 degrees lordosis)'
+    uncertainty: exact
   H:
-    value: 7
+    value: 8
     unit: mm
-    source: 'est.: a typical cervical height'
-    uncertainty: +-20 %
+    source: 'S4 GUDID AOCS6148 (stated: 8mm height; modeled as the tallest, anterior height)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.2
     unit: mm
@@ -70,48 +79,47 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 16 and W 14 (S4 GUDID AOCS6148: 14 x 16mm footprint)'
+- 'H 8 (S4: 8mm height)'
+- 'lordosis 6 deg (S4: 6 degrees lordosis)'
 still_guessed:
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
+- which footprint side is AP and whether the stated height is the anterior height (modeled as the tallest)
 model:
   bbox_mm:
-  - 15.0
-  - 13.0
-  - 7.0
-  volume_mm3: 877.2
+  - 16.0
+  - 14.0
+  - 8.0
+  volume_mm3: 1170.3
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 2.3
-  stl_triangles: 1104
+  mass_g_in_AlSi10Mg: 3.1
+  stl_triangles: 1108
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.5714
+      scale: 1.375
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 15.0
-      - 13.0
-      height_mm: 7.0
+      - 16.0
+      - 14.0
+      height_mm: 8.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 2.0197
+      scale: 1.875
       up_axis: z
-      footprint_dia_mm: 17.73
-      height_mm: 7.0
+      footprint_dia_mm: 18.97
+      height_mm: 8.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 1.1735
+      scale: 1.0966
       up_axis: z
-      footprint_dia_mm: 17.73
-      height_mm: 7.0
+      footprint_dia_mm: 18.97
+      height_mm: 8.0
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:

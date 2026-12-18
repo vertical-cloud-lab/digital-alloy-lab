@@ -105,7 +105,7 @@ Notes on the table:
 
 ## Why these ten
 
-1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (32 of its 100
+1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (115 of its 240
    products), and they are anchor 1 in [`ANCHORS.md`](ANCHORS.md). The PL cage's length, width,
    height and lordosis come from its FDA device-identifier (GUDID) records. It is small enough to print whole on either
    bed.

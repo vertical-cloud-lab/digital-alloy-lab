@@ -41,6 +41,8 @@ FAMILY = {
     "nexxt-spine-matrixx": ("Nexxt MATRIXX (octet)", False, False),
     "onkos-surgical-my3d-personalized-pelvic-reconstruction": ("Onkos My3D (typical values)", False, False),
     "limacorporate-delta-revision-tt-cup-cage": ("Lima Delta Revision TT (hexagonal)", False, False),
+    "army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones": ("Army Medical University tantalum buttress (octet)", False, False),
+    "permedica-jump-system-traser-acetabular-cup": ("Permedica TRASER (Voronoi)", False, False),
 }
 # label positions in data units (x, y, ha) for the labeled points, placed by hand to avoid collisions; a thin leader
 # line is drawn when the label sits away from its point
