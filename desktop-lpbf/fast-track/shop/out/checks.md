@@ -1,6 +1,6 @@
 # Envelope and material checks (`route.py`)
 
-195 steps on 79 pieces; **0 fail**. Envelopes and no-lists are machines.csv's. A mill step checks the piece's two largest sizes against X and Y travel and its smallest against Z less 200 mm for the holder and tool; a lathe step checks the swing (a square plate's diagonal) and length; a router, laser or printer step checks the bed or build volume. Steps off the list (saw, hand, vendors) aren't checked.
+198 steps on 80 pieces; **0 fail**. Envelopes and no-lists are machines.csv's. A mill step checks the piece's two largest sizes against X and Y travel and its smallest against Z less 200 mm for the holder and tool; a lathe step checks the swing (a square plate's diagonal) and length; a router, laser or printer step checks the bed or build volume. Steps off the list (saw, hand, vendors) aren't checked.
 
 | Piece | Machine | Fits | Check |
 |---|---|---|---|
@@ -78,3 +78,4 @@
 | MK-29c | ST-25Y | yes | Ø25 x 24 in Ø298 x 572 |
 | MK-29d | DM-1 | yes | 18 x 7 x 7 in 508 x 406 x 394 |
 | MK-30 | DM-1 | yes | 61 x 22 x 10 in 508 x 406 x 394 |
+| MK-31 | DM-1 | yes | 89 x 89 x 28 in 508 x 406 x 394 |

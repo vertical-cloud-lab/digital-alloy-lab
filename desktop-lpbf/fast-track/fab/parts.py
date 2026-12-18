@@ -126,6 +126,17 @@ def slot_xy(x0, x1, y0, y1, z0, z1):
     return s.val()
 
 
+def hull2(r1, c1, r2, c2, z0, z1):
+    """the convex hull of two vertical cylinders (radius r1 at c1, r2 at c2), z0 to z1: a web joining them"""
+    (x1, y1), (x2, y2) = c1, c2
+    a = math.atan2(y2 - y1, x2 - x1)
+    th = math.acos((r1 - r2) / math.hypot(x2 - x1, y2 - y1))   # the outer tangents touch both at a +- th
+    pts = [(x + r * math.cos(a + sg * th), y + r * math.sin(a + sg * th))
+           for sg, ends in ((1, ((x1, y1, r1), (x2, y2, r2))), (-1, ((x2, y2, r2), (x1, y1, r1)))) for (x, y, r) in ends]
+    web = cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(z1 - z0).val()
+    return web.fuse(cyl(r1, z0, z1, x1, y1)).fuse(cyl(r2, z0, z1, x2, y2)).clean()
+
+
 def polar(r, deg):
     a = math.radians(deg)
     return (r * math.cos(a), r * math.sin(a))
@@ -230,10 +241,14 @@ class Piece:
         self.features.append(dict(kind=kind, name=name, axis=axis, tool=tool, probe=list(probe), note=note,
                                   z_top=z_top))
 
-    def boss(self, name, probe, z_base, axis="-z", tool=2):
+    def boss(self, name, probe, z_base, axis="-z", tool=2, more=()):
         """material round a boss that stands up from a face: Adaptive outside the boss's top face (probe = a point on
-        it, part frame) down to z_base (the face round it, along the axis). The piece solid already has the boss."""
+        it, part frame) down to z_base (the face round it, along the axis). The piece solid already has the boss.
+        more = a point on each other top the same Adaptive must go round (separate bosses on one face, MK-31's legs):
+        with one probe only, the Adaptive clears every other boss down to z_base."""
         self.features.append(dict(kind="boss", name=name, axis=axis, tool=tool, probe=list(probe), z_base=z_base))
+        if more:
+            self.features[-1]["more"] = [list(q) for q in more]
 
     def opening(self, name, solid, probe, z_exit, axis="-z", tool=3):
         """a through opening (non-round): profiled round its inside. probe = a point on the entry face next to it;
@@ -251,12 +266,15 @@ class Piece:
         self.features.append(dict(kind="bore", name=name, axis=axis, tool=tool, r=r, xy=[x, y], z_top=z_top,
                                   z_bot=z_bot, finish=finish))
 
-    def setup(self, up, *, face=None, outline=None, label="", hold="", stock_note="", repeat=1):
+    def setup(self, up, *, face=None, outline=None, label="", hold="", stock_note="", repeat=1, face_all=False):
         """face: (tool, z_to) in the setup frame; outline: (tool, z_to) adaptive outside of the setup's top face;
-        repeat: the same program run this many times (an indexed feature)"""
+        repeat: the same program run this many times (an indexed feature); face_all: face every face at the top
+        (separate bosses' tops, MK-31), not only the box round the largest one"""
         n = "ABCDEFG"[len(self.setups)]
         self.setups.append(dict(name="%s_%s" % (self.pid, n), up=up, face=face, outline=outline, label=label,
                                 hold=hold, stock_note=stock_note, repeat=repeat))
+        if face_all:
+            self.setups[-1]["face_all"] = True
 
     def lathe_op(self, what, minutes):
         self.lathe.append((what, round(minutes, 2)))
@@ -1065,8 +1083,9 @@ def mk06(which, bed="d40"):
                material="304 seamless tube 1/2 x 0.035 in.", qty=1, route="cut-off saw + lathe + CNC mill",
                state=("FT-0" if which == "box" else "FT-1V") if bed == "d40" else "FT-1T3",
                stock="seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut %.0f long" % (ln + 4),
-               stock_pn="McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is "
-                        "the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
+               stock_pn="Speedy Metals pc-4469 (304 tube 1/2 in. OD x 0.035 in. wall, cut to length; bom-full B0565). "
+                        "Measure the OD on arrival: under 12.65 mm, use McMaster 89895K744 (seamless, +/-0.005 in.; "
+                        "supply/README.md 6)",
                blank=blank_cyl(P["rod_od"] / 2, -2.0, ln + 2.0),
                pos="part z 0 = rod bottom end; z %.1f = top end in the plate socket" % ln)
     ro, ri = P["rod_od"] / 2, P["rod_od"] / 2 - P["rod_wall"]
@@ -1761,7 +1780,8 @@ def mk22_adapter():
                material="6061-T6511", qty=1, route="CNC mill + saw slit", state="S1",
                stock="6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a "
                      "2-1/2 or 3 in. bar no longer covers it)",
-               stock_pn="6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
+               stock_pn="Speedy Metals p-2507 (6061-T6511 3-1/2 in. square bar, cut to length; bom-full B0560); "
+                        "or McMaster 8975K571 (3-1/2 in. cube; supply/README.md 6)",
                blank=blank_box(-44.45, 44.45, -44.45, 44.45, -2.0, ze + 2.0),
                pos="part z 0 = the input plate's top face (world z %.1f in S1 to FT-1, %.1f in FT-1V), +z = world +z; "
                    "the bore's axis on the plate's Ø48.7 port at world (%.1f, %.1f); part +x = world -x, +y = world -y"
@@ -1844,7 +1864,8 @@ def mk10_tube(which):
         hr = W3["window"][1] + 2.5                                      # the box ring's height (ft_model)
         ln = (L["lens_bot"] - 10.0) - (L["roof_out"] + hr + 6.0)
         ro, ri = mm(3.75) / 2, mm(3.75) / 2 - mm(0.125)                 # 95.25 x 3.18 wall: ID 88.9
-        stock = "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)"
+        stock = ("6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 (neither Speedy "
+                 "nor McMaster stocks a 3-3/4 x 1/8 in. 6061 tube)")
         o_cl = 20.0
     else:
         ln = beam_tube_len(L)
@@ -1858,7 +1879,10 @@ def mk10_tube(which):
                % ("long (box)" if box_ else "short (cube)", 2 * ro, ln),
                material="6061-T6 tube %s" % ("3-3/4 x 0.125 in." if box_ else "2-3/8 x 0.125 in."), qty=1,
                route="saw + lathe + CNC mill + slitting saw", state="S2" if box_ else "FT-1V",
-               stock=stock, stock_pn="6061 round tube (PN not read)", blank=blank_cyl(ro, -2.0, ln + 2.0),
+               stock=stock, stock_pn=("Speedy Metals p-4630 (6061-T6 round tube 4 in. OD x 0.250 in. wall, cut to length; "
+                                      "bom-full B0564); or McMaster 9056K51 (1/2 ft; supply/README.md 6)"
+                                      if box_ else "6061 round tube (PN not read)"),
+               blank=blank_cyl(ro, -2.0, ln + 2.0),
                pos="part z 0 = bottom end on the window flange's spigot; the halves slide off along %s" % split)
     turned = ring(ro, ri, 0, ln)
     if box_:                                        # ft_model d82410f: a counterbore over the flange's Ø91 spigot
@@ -1934,7 +1958,9 @@ def mk10_collar(which="box"):
     pc = Piece("MK-10c" if box_ else "MK-10d", "MK-10",
                "Lens collar with the tube's upper spigot Ø%.0f (%s)" % (2 * sp_r, "box" if box_ else "cube"),
                material="6061-T651", qty=1, route="CNC mill", state="S2" if box_ else "FT-1V",
-               stock="1-3/4 in. 6061 plate (44.45), 140 x 140", stock_pn="1-3/4 in. 6061-T651 plate (PN not read)",
+               stock="1-3/4 in. 6061 plate (44.45), 140 x 140",
+               stock_pn="Speedy Metals p-2335 (6061-T6511 flat bar 1-3/4 x 5-1/2 in., cut to length; bom-full "
+                        "B0550); or McMaster 89155K974 (plate 1-3/4 x 6 x 6 in.; supply/README.md 6)",
                blank=blank_box(-70, 70, -70, 70, -3.7, 40.75),
                pos="part (x, y) = from the lens axis; part z 0 = the floor's underside (world z %.1f); the spigot "
                    "hangs 3 below at (%.0f, %.0f)" % (lb - 10.0, tx, ty))
@@ -2241,8 +2267,10 @@ def mk15_clamp():
     z_rod = 16.0                                     # ft_model: the rod bore from 16 up; the rod's end at rod_end_z
     pc = Piece("MK-15c", "MK-15", "Rod-end block: rod clamp, lead pocket, AE face", material="6061-T6511", qty=1,
                route="CNC mill + saw slit", state="FT-1",
-               stock="6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long",
-               stock_pn="6061 bar 1-3/4 x 2-3/4 in. (PN not read)", blank=blank_box(-34.9, 34.9, -22.2, 22.2, -1.5, 41.5),
+               stock="6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (neither Speedy nor McMaster stocks 1-3/4 x 2-3/4 in. bar)",
+               stock_pn="Speedy Metals p-2501 (6061-T6511 1-3/4 in. square bar, cut to length; bom-full B0558); or "
+                        "McMaster 9008K51 (1/2 ft; supply/README.md 6)",
+               blank=blank_box(-34.9, 34.9, -22.2, 22.2, -1.5, 41.5),
                pos="part z 0 = underside on the X-VSR20A platform; the rod on the z axis")
     pc.solid = box(-32, 32, -20, 20, 0, bh)
     pc.bore("rod bore 12.95", THROAT / 2, 0, 0, bh, z_rod, tool=3)
@@ -2385,6 +2413,11 @@ def mk17_bracket():
     return pc
 
 
+# the port blocks' rod stock (issue 495, supply/README.md 6): the BOM's Speedy row, the deferred set it goes with,
+# and McMaster's rod as the fallback
+STOCK_ROD = {2.0: ("p-2464", "B0555", "MON1", "8974K71"), 2.5: ("p-2467", "B0556", "MON2", "8974K77")}
+
+
 def _tilted_port(pid, mk, name, qty, angles, blk_fn, stations_fn, boss_d, flange, groove_name, note, bar_in, collar):
     """MK-19b and MK-21a (issue 353): a flange on the enclosure's face and a boss bored along a line of sight, the
     window seat and an SM1 thread in the boss (cad/vendor/monitoring/mon_parts.py). Turned coaxially with the boss from
@@ -2395,7 +2428,11 @@ def _tilted_port(pid, mk, name, qty, angles, blk_fn, stations_fn, boss_d, flange
     bar = mm(bar_in)
     pc = Piece(pid, mk, name, material="6061-T6511, black anodized", qty=qty, route="lathe + sine plate on the mill",
                state="FT-0", seal=True, stock="6061 round bar %g in. (%.1f), 50 long each" % (bar_in, bar),
-               stock_pn="6061 round bar %g in. (PN not read)" % bar_in, blank=blank_cyl(bar / 2, -16.0, s_end + 12.0),
+               stock_pn=("Speedy Metals %s (6061-T6511 round bar %g in., cut to length; bom-full %s), later with "
+                         "%s; or McMaster %s (1/2 ft; supply/README.md 6)"
+                         % ((STOCK_ROD[bar_in][0], bar_in) + STOCK_ROD[bar_in][1:])
+                         if bar_in in STOCK_ROD else "6061 round bar %g in. (PN not read)" % bar_in),
+               blank=blank_cyl(bar / 2, -16.0, s_end + 12.0),
                pos="part z 0 = the face on the enclosure (the boss's axis through its center, tilted %.1f deg)" % a0)
     pc.solid = blk_fn(a0)[0]
     L = s_end + 28.0
@@ -3349,6 +3386,78 @@ def mk30():
     return pc
 
 
+# ====================================================================================================================
+# MK-31, the S2 dump stand (issue 495; the model's lo_parts.dump_stand(), #348). The EKSMA 990-0820 beam dump stands
+# aperture up on three legs, its banjo bolts' heads over two holes, its M6 (6.5 deep, "M6x6 deep" on EKSMA's drawing)
+# pulled down by the BOM's M6 x 30 flat head (B0330) through a boss. Flush under the plate that screw would reach 2 mm
+# into the M6 (30 - 28), so its head sits in a recess: 5 mm of thread, 1 mm short of the thread's end.
+# ====================================================================================================================
+DUMP_BAR_IN = 3.5                  # Speedy p-2472, 6061-T6511 round bar 3-1/2 in., $9.43/in. (bom-full reads.csv, Dec 16)
+DUMP_RECESS = (14.0, 2.5)          # the flat head's recess under the plate: diameter, depth
+DUMP_SCREW_L = 30.0                # B0330: Bolt Depot 6690, M6 x 30 flat head (DIN 7991: head Ø12, 90 deg)
+
+
+def mk31():
+    """the S2 dump stand (ft_model MK-31): one piece from round bar, the plate as extruded"""
+    E = M.LO.EKS
+    d_model, t, hl = E["stand"]                          # the model's Ø100 x 6 plate and 22 legs
+    mx = E["m6"][0]                                      # the dump's M6, x -25 on the banjos' line
+    H = t + hl                                           # 28: the dump's back face
+    R = DUMP_BAR_IN * 25.4 / 2                           # 44.45
+    legs = [polar(36.0, a) for a in (45.0, 165.0, 285.0)]   # as the model: between the banjos' barbs
+    rd, hd = DUMP_RECESS
+    csk_mouth = hd                                       # the countersink starts at the recess's floor
+    head_top = csk_mouth + (T.CSK["M6"] - 12.0) / 2      # a Ø12 head seats 0.5 above the countersink's mouth
+    reach = head_top + DUMP_SCREW_L - H
+    deck_top = M.levels("S2")["deck_top"]                # as ft_model places the stand (zd - 28)
+    pc = Piece("MK-31", "MK-31", "Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump)",
+               material="6061-T6511", qty=1, route="CNC mill", state="S2",
+               stock="6061 round bar 3-1/2 in. (88.9), the OD as extruded, sawn 31 long",
+               stock_pn="Speedy Metals p-2472 (6061-T6511 round bar 3-1/2 in., cut to length, 2 in.; bom-full B0557, with MK-02f's 4 in. on FT-1V)",
+               blank=blank_cyl(R, -1.5, H + 1.5),
+               pos="part (x, y) = world (x, y): the dump's axis at the origin, its M6 at x %.0f, its banjos at x %.0f "
+                   "and %.0f; part z 0 = the deck's top in S2 (world z %.1f), +z = world +z; the dump's back face at "
+                   "z %.0f" % (mx, E["barb"][0], E["barb"][1], deck_top, H))
+    pc.solid = cyl(R, 0.0, t)
+    for (x, y) in legs:
+        pc.solid = pc.solid.fuse(cyl(6.0, t - 0.01, H, x, y))
+    pc.solid = pc.solid.fuse(cyl(5.0, t - 0.01, H, mx, 0.0)).clean()
+    # the 165 deg leg and the M6 boss stand 2.5 apart, too close for the 12.7 end mill to pass between them: a web
+    # joins them (their hull), one island for the Adaptive (without it the cutter leaves the gap full anyway)
+    pc.solid = pc.solid.fuse(hull2(6.0, legs[1], 5.0, (mx, 0.0), t - 0.01, H)).clean()
+    pc.boss("three legs Ø12 and the M6 boss Ø10, 22 tall, the boss joined to the 165 deg leg by a web: Adaptive "
+            "round the three islands to the plate's top (all tops at z %.0f)" % H, (legs[0][0], legs[0][1], H), t,
+            tool=2, more=[(x, y, H) for (x, y) in legs[1:]])      # each a point on one island's top (the web's: a leg)
+    for bx in E["barb"]:
+        pc.bore("banjo bolt head clearance Ø16 through the plate (the hex 12 heads stand 2 above it)", 8.0, bx, 0.0,
+                t, 0.0, tool=2)
+    pc.bore("recess Ø%.0f x %.1f under the plate for the flat head" % (rd, hd), rd / 2, mx, 0.0, 0.0, hd, axis="+z",
+            tool=2)
+    pc.hole("B", "csk", "M6", [(mx, 0.0, csk_mouth)], axis="+z", through=True,
+            note="from below, at the recess's floor: the M6 x 30 flat head (B0330) up through the boss into the dump's "
+                 "M6, %.1f of thread in its 6.5 deep hole; snug only" % reach)
+    pc.setup("-Z", face=(2, 0.0), label="bottom up: face; the recess, the c'sink and the Ø6.6 through (peck, 4.7 D)",
+             hold="vise with V or soft jaws on the bar's OD")
+    pc.setup("+Z", face=(2, H), label="top up: face to height %.0f; Adaptive round the legs and the boss to z %.0f; "
+             "the two Ø16 holes (helix)" % (H, t),
+             hold="soft jaws on the plate's OD (its lower 5 mm at most: the Adaptive's last pass runs at z 6, out past "
+                  "the OD), the base on parallels", face_all=True)
+    pc.manual.append(("saw the 2 in. piece to 31 long", 5.0))
+    pc.tol += ["height %.2f +-0.05: the dump's aperture as S2's checks place it" % H,
+               "the legs' and the boss's tops in one plane, parallel to the base within 0.05",
+               "the M6 hole at x %.1f +-0.1 from the legs' circle's center (the dump's M6 on EKSMA's drawing)" % mx]
+    pc.changes += ["new (issue 495): ft_model's MK-31 had no fab entry (bom-full gaps.md)",
+                   "plate Ø%.1f, the 3-1/2 in. bar as extruded, not the model's Ø%.0f: the legs (r 36 + 6) stay %.2f "
+                   "inside its edge, and the bar costs less than 4 in. bar" % (2 * R, d_model, R - 42.0),
+                   "the M6 x 30 flat head sits in a Ø%.0f x %.1f recess: flush under the plate it would reach %.0f mm "
+                   "into the dump's M6, here %.1f" % (rd, hd, DUMP_SCREW_L - H, reach)]
+    pc.notes += ["CAM (issue 495): 2 setups, 8 operations in FreeCAD 1.0.2, 9.1 min by the recount; the voxel check "
+                 "removes all of blank - piece with no gouge. Its first post cut away two legs and the boss: the "
+                 "Adaptive went round only the probe's top (hence Piece.boss's more) and the facing only that top's "
+                 "box (Piece.setup's face_all)"]
+    return pc
+
+
 def build_all():
     pcs = [mk01(), mk01_cube(), *mk02_box(), mk02_ring(), mk02_flange(), *mk02_holder(), mk02_drop(), *mk03(), mk04(),
            mk05(), mk06("box"), mk06("cube"), mk06("box", "t3"), mk06("box", "d25"), mk07(), *mk08_hopper(), mk08_clamp(), mk08_arm("box"), mk08_arm("cube"),
@@ -3356,7 +3465,7 @@ def build_all():
            mk10_tube("long"), mk10_tube("short"), mk10_collar("box"), mk10_collar("cube"), mk11_nozzle(),
            mk11_collector(), mk12("box"), mk12("cube"), mk13(), mk14(), mk15_plate(), mk15_riser(), mk15_clamp(), mk15_ae_hold_down(), mk16(),
            mk17_buy(), mk17_bracket(), *mk18(), mk19b_block(), mk21a_block(), *mk20_parts(), mk21_cube(), mk22_cage(), mk22_adapter(),
-           *mk24(), mk25(), mk26(), *mk27(), *mk28(), *mk29(), mk30()]
+           *mk24(), mk25(), mk26(), *mk27(), *mk28(), *mk29(), mk30(), mk31()]
     return pcs
 
 

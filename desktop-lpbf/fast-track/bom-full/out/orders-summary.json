@@ -1,21 +1,22 @@
 {
- "rows": 477,
+ "rows": 498,
+ "order_list_rows": 112,
  "by_section": {
   "A bought parts": {
-   "rows": 404,
-   "usd": 57256.87
+   "rows": 424,
+   "usd": 67204.54
   },
   "B made pieces bought outside": {
    "rows": 41,
    "usd": 2990.18
   },
   "C stock for pieces made here": {
-   "rows": 30,
-   "usd": 1007.44
+   "rows": 31,
+   "usd": 1026.3
   },
   "D shop time and services": {
    "rows": 2,
-   "usd": 10260.97
+   "usd": 10501.47
   }
  },
  "by_group": {
@@ -24,12 +25,12 @@
    "usd": 25519.37
   },
   "soon": {
-   "rows": 252,
-   "usd": 18772.67
+   "rows": 267,
+   "usd": 22008.76
   },
   "wait": {
-   "rows": 100,
-   "usd": 17340.7
+   "rows": 106,
+   "usd": 24071.14
   },
   "dropped": {
    "rows": 0,
@@ -41,17 +42,17 @@
   },
   "shop time (not an order)": {
    "rows": 1,
-   "usd": 9460.97
+   "usd": 9701.47
   }
  },
- "total_usd": 71515.46,
- "made_pieces_FT-1": 63,
- "made_here": 25,
+ "total_usd": 81722.49,
+ "made_pieces_FT-1": 64,
+ "made_here": 26,
  "bought_outside": 38,
- "hours_here": 112.4,
+ "hours_here": 116.1,
  "hours_bench_on_bought": 33.1,
- "bom_shop_route_usd": 72040.25,
- "bom_outside_route_usd": 65427.17,
+ "bom_shop_route_usd": 82006.78,
+ "bom_outside_route_usd": 75374.84,
  "plan_outside_pieces_usd": 2875.18,
  "bom_outside_price_same_pieces_usd": 3419.51,
  "bom_shop_time_usd": 12379.24,
@@ -414,6 +415,16 @@
    "bom_usd": 531.71
   },
   {
+   "id": "C3b",
+   "item": "MCC 118 analog HAT (8 inputs, +/-10 V, 12-bit) for the cylinder transducers (io-list G-14, G-15) and the HEPA ",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 102.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 102.0
+  },
+  {
    "id": "C4",
    "item": "K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor)",
    "group": "soon",
@@ -500,8 +511,8 @@
    "via": "ME Orders",
    "order_list_usd": 475.0,
    "estimate": "",
-   "bom_rows": 57,
-   "bom_usd": 1784.47
+   "bom_rows": 58,
+   "bom_usd": 1803.33
   },
   {
    "id": "G1",
@@ -554,6 +565,16 @@
    "bom_usd": 400.0
   },
   {
+   "id": "G2d",
+   "item": "Cylinder pressure transducers, one a cylinder at the changeover's inlets (0-3,000 psig, 4-20 mA; io-list G-14,",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 381.0,
+   "estimate": "yes",
+   "bom_rows": 3,
+   "bom_usd": 381.0
+  },
+  {
    "id": "G3",
    "item": "Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exhaust check valve",
    "group": "soon",
@@ -574,6 +595,36 @@
    "bom_usd": 178.84
   },
   {
+   "id": "G4b",
+   "item": "HEPA pressure-drop transmitter with LCD across the exhaust HEPA housing (0-5 in. w.c., 4-20 mA; io-list G-17),",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 382.26,
+   "estimate": "yes",
+   "bom_rows": 2,
+   "bom_usd": 299.8
+  },
+  {
+   "id": "G5b",
+   "item": "Certified span gas for the trace O2 analyzer: 500 ppm O2 in N2, 105 L, C-10, +/-2 %, with a stainless fixed-fl",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 530.94,
+   "estimate": "yes",
+   "bom_rows": 2,
+   "bom_usd": 530.94
+  },
+  {
+   "id": "G5c",
+   "item": "Spare trace O2 cell for the Alpha Omega Series 3000",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 572.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 572.0
+  },
+  {
    "id": "G6",
    "item": "Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer stops at 10,000 ppm",
    "group": "soon",
@@ -582,6 +633,16 @@
    "estimate": "",
    "bom_rows": 3,
    "bom_usd": 569.38
+  },
+  {
+   "id": "G6b",
+   "item": "Box pressure transmitter with LCD, bidirectional +/-15 in. w.c. (+/-37 mbar), 4-20 mA (io-list G-16), teed int",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 254.8,
+   "estimate": "yes",
+   "bom_rows": 1,
+   "bom_usd": 254.8
   },
   {
    "id": "G7",
@@ -722,6 +783,26 @@
    "estimate": "",
    "bom_rows": 1,
    "bom_usd": 57.79
+  },
+  {
+   "id": "P4",
+   "item": "Milligram balance for weighing out each build's powder and for the dose calibration: 220 g x 0.001 g, runs on ",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 889.99,
+   "estimate": "yes",
+   "bom_rows": 1,
+   "bom_usd": 889.99
+  },
+  {
+   "id": "P5",
+   "item": "Sieve for recovered powder: 8 in. all-stainless No. 230 (63 \u00b5m) ASTM E11 test sieve, full height, with its pan",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 186.7,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 186.7
   },
   {
    "id": "S10",
@@ -924,6 +1005,16 @@
    "bom_usd": 480.0
   },
   {
+   "id": "G2c",
+   "item": "Automatic changeover for two size-300 argon cylinders (semi-automatic switchover: one cylinder a side, CGA 580",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 1973.99,
+   "estimate": "yes",
+   "bom_rows": 1,
+   "bom_usd": 1973.99
+  },
+  {
    "id": "G3b",
    "item": "FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 feed tube and bulkhead, 3/8 in. stubs and SS-810-6-6",
    "group": "wait",
@@ -1004,6 +1095,36 @@
    "bom_usd": 2730.0
   },
   {
+   "id": "P2",
+   "item": "Build powder for the first builds: AlSi10Mg, 20-63 \u00b5m, gas-atomized (Carpenter Additive PowderRange AlSi10Mg),",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 930.0,
+   "estimate": "yes",
+   "bom_rows": 2,
+   "bom_usd": 930.0
+  },
+  {
+   "id": "P3",
+   "item": "Vacuum drying oven for the powder (25 L, to 200 C, KF25 port, leak valve for venting) and a two-stage rotary-v",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 2598.0,
+   "estimate": "yes",
+   "bom_rows": 2,
+   "bom_usd": 2598.0
+  },
+  {
+   "id": "P6",
+   "item": "Glass-bead blast cabinet for the substrate discs and plates (bench-top on its stand, suction feed, dust collec",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 1228.45,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 1228.45
+  },
+  {
    "id": "S20",
    "item": "Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's air-powered vacuum, if",
    "group": "wait",
@@ -1048,7 +1169,7 @@
    "item": "Room O2-deficiency monitor",
    "group": "wait",
    "via": "ME Orders",
-   "order_list_usd": 747.45,
+   "order_list_usd": 553.5,
    "estimate": "",
    "bom_rows": 1,
    "bom_usd": 553.5

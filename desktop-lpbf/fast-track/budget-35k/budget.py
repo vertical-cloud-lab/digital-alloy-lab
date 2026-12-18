@@ -11,6 +11,9 @@ Inputs (all in the repo):
   digikey-2026-12-17.csv       order rows' prices
   reads-2026-12-17.csv         this run's second pass through the lab Pi rig; rows with a bom_id and use_price=yes
                                (in-stock distributors for parts Digi-Key quotes months out) are laid over last
+  bom-guard.csv                the part number (or the start of the description) each bom-keyed decision expects on
+                               its row: bom_full.py numbers rows by sort order, so a line added to an earlier
+                               sub-assembly shifts every later bom_id (issue 495)
 
 Outputs:
   out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
@@ -21,7 +24,8 @@ Outputs:
   README.md            the tables between the BEGIN/END markers
 
   python3 budget.py          write everything
-  python3 budget.py --check  also exit 1 if the now total (hardware, plus tax and shipping where known) is over the cap
+  python3 budget.py --check  also exit 1 if the now total (hardware, plus tax and shipping where known) is over the cap,
+                             or if a bom-keyed decision's row no longer matches bom-guard.csv
   python3 budget.py --mark   also write the phase columns (phase, phase_when, phase_note, price_status) into
                              ../parts.csv and ../bom-full/bom-full.csv
 """
@@ -46,6 +50,7 @@ ADDS = HERE / "adds.csv"
 MCMASTER = HERE / "mcmaster-2026-12-17.csv"
 DIGIKEY = HERE / "digikey-2026-12-17.csv"
 READS = HERE / "reads-2026-12-17.csv"
+GUARD = HERE / "bom-guard.csv"
 BYU = HERE / "byu-built.csv"  # Sterling's follow-up of Dec 17 06:35 UTC: BYU-built options, like the screw piston
 
 # Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
@@ -80,6 +85,26 @@ def usd500(x):
 def read(path):
     with open(path, newline="") as fh:
         return list(csv.DictReader(fh))
+
+
+def check_bom_keys(rows, decisions):
+    """The bom-keyed decisions whose order row no longer carries the part bom-guard.csv expects (bom_ids follow
+    bom_full.py's sort order, so a line added earlier in the BOM moves them onto other rows)."""
+    guard = {g["bom_id"]: g for g in read(GUARD)} if GUARD.exists() else {}
+    by = {r["bom_id"]: r for r in rows}
+    bad = []
+    for d in decisions:
+        if d["match"] != "bom":
+            continue
+        g, r, what = guard.get(d["key"]), by.get(d["key"]), f"{d['key']} ({d['cut'][:50]})"
+        if not g:
+            bad.append(f"{what}: no row in bom-guard.csv")
+        elif not r:
+            bad.append(f"{what}: not in the order rows")
+        elif r["part_number"] != g["part_number"] or not r["description"].startswith(g["description_start"]):
+            bad.append(f"{what}: bom-guard.csv expects {g['part_number'] or '-'} / {g['description_start']!r}, "
+                       f"the row is {r['part_number'] or '-'} / {r['description'][:40]!r}")
+    return bad
 
 
 def is_byu_shop(r):
@@ -444,7 +469,8 @@ def md_summary(t, prow):
         f"| Now, if tax were charged on everything | {usd(t['now_total_if_tax_on_everything'])} | |",
         f"| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | "
         f"**{usd(t['later_hardware'])}** | |",
-        f"| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | "
+        f"| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet, "
+        f"the balance, the sieve, the glass-bead cabinet) | "
         f"{usd(t['later_if_owned_items_fail_checks'])} | |",
         f"| **Full machine, now + later** | **{usd(t['full_machine_hardware'])}** | |",
     ]
@@ -577,7 +603,8 @@ def order_now_section(t, on, adds):
     later_now = ids(lambda o: o["group_dec16"] == "now" and o["status"].startswith("later"))
     later_soon = ids(lambda o: o["group_dec16"] == "soon" and o["status"].startswith("later"))
     lab = ids(lambda o: o["status"] == "already in the lab")
-    part_lab = ids(lambda o: o["status"] == "buy now, trimmed (part in the lab)")
+    # startswith: a trimmed row can also carry an added line (S21: the cans, issue 495)
+    part_lab = ids(lambda o: o["status"].startswith("buy now, trimmed (part in the lab)"))
     subs = ids(lambda o: o["status"].startswith("substitute"))
     head = f"""## Under the $35,000 cap (issue 544)
 
@@ -605,10 +632,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
     "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** {lab}. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In {part_lab}, buy
-    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+    only what the lab doesn't have (S21: six steel cans, McMaster 4084T66 in place of Uline's carton of 34, and not the
+    cabinet).
   - **Substituted:** {subs}: see the table.
   - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
-    Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
+    Sterling's question of 07:52 UTC). It adds about $800 to the now list ($776, with G2b waiting):
     - **Order now:** G1b and G10c (the 86 L/min regulator, the RMC-104 flowmeter and its hose) in place of FT-0's G1
       and G10d. They serve both beds, for about $25 more. And G3b, the box's gas line, moves up from "wait": its argon
       main valve (G-01), feed and exhaust bulkheads, tee, reducers and check valve are FT-0's purge path on Jan 12,
@@ -617,10 +645,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
       Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
       ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
       card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
-    - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
-      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
-      Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
-      (variant (c) in t3.md, about $33,500).
+    - **Later:** G2b (the two-cylinder header) and G2's second cylinder ($680), the build powder's matching cut
+      (issue 495). FT-1's one cylinder is already a third in CB 154, pending EHS, so a second on a manifold waits for
+      the College industrial hygienist (issue 190, Oct 8: at most two cylinders in the booth, not manifolded). Until
+      then a T3 build changes cylinders partway. If the Nilfisk check fails, the T3 lines move to later and the now
+      build is the Ø40 bed alone (variant (c) in t3.md, now about $34,000).
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
   - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
     stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
@@ -816,8 +845,16 @@ def main(argv):
     print(f"later: {usd(t['later_hardware'])} (+{usd(t['later_if_owned_items_fail_checks'])} if owned items fail); "
           f"full machine {usd(t['full_machine_hardware'])}; shop time and services apart: {usd(t['services_order_rows'])}")
     print(f"before: {usd(t['before_hardware_order_rows'])} hardware (order rows)")
+    bad = check_bom_keys(read(ORDER_ROWS), decisions)
+    n = sum(d["match"] == "bom" for d in decisions)
+    print(f"bom-keyed decisions: {n - len(bad)} of {n} on the rows bom-guard.csv expects")
+    for b in bad:
+        print(f"  moved? {b}", file=sys.stderr)
     if "--check" in argv and not t["passes"]:
         print(f"FAIL: the now total {usd(t['now_total'])} is over the {usd(CAP)} hardware cap", file=sys.stderr)
+        return 1
+    if "--check" in argv and bad:
+        print("FAIL: a bom-keyed decision no longer matches its row (bom-guard.csv)", file=sys.stderr)
         return 1
     return 0
 

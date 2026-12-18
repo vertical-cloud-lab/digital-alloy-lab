@@ -111,8 +111,9 @@ on issue 455 that evening.
     which moves no assembly date. Economy is made outside the US, so allow for customs; made in the US (domestic
     economy), the six cost about $2,000 with the same date. Set MK-05's quantity to 10 before checkout: the quote ended
     at 1. Each piece is too tight for SendCutSend, and the shop couldn't finish it before assembly needs it.
-  - **Made in 117 EB from Wed Jan 6: MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a and MK-15c.** That is about
-    40 h, CAM and bench work included.
+  - **Made in 117 EB from Wed Jan 6: MK-22b, MK-10a, MK-10c, MK-31, MK-06a, MK-03s and MK-15c.** That is about 36 h,
+    CAM and bench work included. MK-19b and MK-21a wait with the layer camera and the raking lights, whose bars the
+    $35,000 plan defers (issue 495).
     - MK-22b's bore is cut to the collimator as measured.
     - Xometry has no Macor for MK-03s.
     - The shop finishes each of the others within 2 working days of the date assembly needs it. Buying one of them in
@@ -226,10 +227,10 @@ table shows that this moves no assembly date.
 | Date | In person | 117 EB machines (pieces, expected h) | Bench, prints and assembly | Remote and desk |
 |---|---|---|---|---|
 | Thu Dec 17 | Chris | - | H2D prints MK-18a; bench: MK-18a (Chris); fit-check prints (Chris) | CAM MK-22b, MK-10a, MK-10c (Chris); orders (Sterling); bookings (Chris) |
-| Fri Dec 18 | Chris | - | H2D prints MK-17b, MK-20a, MK-20c; hand-off (Chris) | CAM MK-10c, MK-06a (Chris) |
+| Fri Dec 18 | Chris | - | hand-off (Chris) | CAM MK-10c, MK-31 (Chris) |
 | Sat Dec 19 | - | - | - | review (remote) (Brandon); prep (remote) (Audrey) |
 | Sun Dec 20 | - | - | - | CAM review (remote) (Brandon); prep (remote) (Audrey) |
-| Mon Dec 21 | Josh, Audrey | - | bench: MK-17b, MK-20a, MK-20c (Josh); 101 CTB favor session (Josh (if 101 CTB agrees)); CB 154 prep (Audrey); receiving (Audrey) | CAM MK-15c, MK-12 (Audrey); CAM MK-06a, MK-03s, MK-15c (Josh); video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
+| Mon Dec 21 | Josh, Audrey | - | H2D prints MK-17b, MK-20a, MK-20c; bench: MK-17b, MK-20a, MK-20c (Josh); 101 CTB favor session (Josh (if 101 CTB agrees)); CB 154 prep (Audrey); receiving (Audrey) | CAM MK-15c, MK-12 (Audrey); CAM MK-31, MK-06a, MK-03s, MK-15c (Josh); video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
 | Tue Dec 22 | Josh, Audrey | - | **assembly: cabinet rails** (Josh); receiving (Audrey) | video and CAM review (remote) (Brandon) |
 | Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); video and CAM review (remote) (Brandon) |
 | Thu Dec 24 | BYU holiday | | | |
@@ -241,9 +242,9 @@ table shows that this moves no assembly date.
 | Fri Jan 1 | BYU holiday | | | |
 | Mon Jan 4 | Chris, Audrey | - | **assembly: gas panel** (Chris); receiving (Audrey) | video and CAM review (remote) (Brandon) |
 | Tue Jan 5 | Chris, Josh, Audrey | - | bench: MK-02a, MK-02b, MK-04, MK-03, MK-05, MK-07 (Chris); **assembly: S1 frame** (Chris, Josh); **assembly: cabinet wiring** (Josh, Audrey); receiving (Josh) | video review (remote) (Ronnie); video and CAM review (remote) (Brandon) |
-| Wed Jan 6 | Chris, Josh, Audrey, Ronnie | ST-25Y MK-06a, MK-10a (3.7 h, Chris, Josh, Ronnie); DM-1 MK-22b (2.6 h, Chris); VF-4 E1 box, MK-10a, MK-10c (7.0 h, Audrey, Josh) | bench: MK-22b (Chris); bench: MK-10a, E1 box (Audrey); bench: E1 box (Ronnie) | video and CAM review (remote) (Brandon) |
-| Thu Jan 7 | Chris, Josh, Audrey, Ronnie | ST-25Y MK-03s, MK-06a, MK-19b, MK-21a (4.1 h, Chris, Josh); VF-4 MK-10c, MK-19b, MK-21a (4.5 h, Audrey, Chris, Josh); DM-1 MK-15c (2.4 h, Ronnie) | bench: MK-10c (Chris); bench: MK-06a, MK-03s, MK-19b, MK-21a (Audrey); bench: MK-21a (Ronnie); **assembly: cabinet wiring** (Ronnie) | video and CAM review (remote) (Brandon) |
-| Fri Jan 8 | Chris, Josh, Audrey | DM-1 MK-15c (1.1 h, Audrey) | bench: MK-15c (Audrey); **assembly: S1 optics** (Chris, Josh, Audrey) | video and CAM review (remote) (Brandon) |
+| Wed Jan 6 | Chris, Josh, Audrey, Ronnie | ST-25Y MK-06a, MK-10a (1.8 h, Chris, Josh, Ronnie); DM-1 MK-22b, MK-31 (4.2 h, Audrey, Chris, Ronnie); VF-4 E1 box, MK-10a, MK-10c (7.0 h, Audrey, Josh) | bench: MK-22b (Chris); bench: MK-10a, E1 box, MK-31 (Ronnie) | video and CAM review (remote) (Brandon) |
+| Thu Jan 7 | Chris, Josh, Audrey, Ronnie | ST-25Y MK-03s, MK-06a (4.0 h, Chris, Josh); VF-4 MK-10c (1.9 h, Chris); DM-1 MK-15c (3.5 h, Audrey, Ronnie) | bench: MK-10c (Chris); bench: MK-06a, MK-03s (Josh); bench: MK-15c (Ronnie); **assembly: cabinet wiring** (Josh, Audrey) | video and CAM review (remote) (Brandon) |
+| Fri Jan 8 | Chris, Josh, Audrey | - | **assembly: S1 optics** (Chris, Josh, Audrey) | video and CAM review (remote) (Brandon) |
 | Mon Jan 11 | Chris, Josh, Audrey, Ronnie | - | **assembly: S2 box and interlocks** (Chris, Josh, Audrey, Ronnie) | video and CAM review (remote) (Brandon) |
 | Tue Jan 12 | Chris, Josh, Audrey | - | **assembly: FT-0 in the box** (Chris, Josh, Audrey) | video and CAM review (remote) (Brandon) |
 | Wed Jan 13 | Chris, Josh | - | **assembly: FT-0 purge and heat** (Chris, Josh) | video and CAM review (remote) (Brandon) |
@@ -410,7 +411,7 @@ prices and dates, and the reason for its call.
 |---|---|---|---|
 | SendCutSend, on Sterling's card Dec 17 by 1 pm Mountain (12:00 PM Pacific) | MK-09c (4), MK-09g (2) | $627.36 (the Dec 16 live price) | Tue Dec 22; through ME Orders, Wed Dec 23 (Mon Dec 28 if the office misses Friday's cut-off) |
 | Xometry, quote Q45-2968-7519 (Dec 17), through ME Orders | MK-02a, MK-02b, MK-03, MK-04, MK-05 (10), MK-07, all on the economy tier | $1,334.81 (made in the US, domestic economy: $2,031.44, same date) | Tue Jan 5; Mon Jan 4 on the card |
-| 117 EB from Wed Jan 6 | MK-22b, MK-10a, MK-10c, MK-06a, MK-03s (4), MK-19b (2), MK-21a (2), MK-15c | about 40 h, CAM and bench work included | Jan 6-8 |
+| 117 EB from Wed Jan 6 | MK-22b, MK-10a, MK-10c, MK-31, MK-06a, MK-03s (4), MK-15c | about 36 h, CAM and bench work included | Jan 6-7 |
 
 - **SendCutSend** machines 6061-T6 only, from the model, to ±.005″ overall ("We do not offer specialized or custom
   tolerancing for milled parts"), and doesn't tap unless asked.
@@ -430,9 +431,9 @@ prices and dates, and the reason for its call.
     showed every price as 30-43 % off a list price with no code entered, so check the total at checkout.
 - **MK-22b stays in the shop, whatever the price.** Its bore is cut to the collimator's measured diameter + 0.10, and
   the collimator comes with the laser.
-- **MK-19b and MK-21a are anodized black for stray light.** The plan counts them done at their last shop session and
-  anodizes them after first tracks; the route masks the O-ring groove and the seat. That is a decision to confirm
-  (Chris). Otherwise FT-0 waits for an anodizer.
+- **MK-19b and MK-21a wait with the layer camera and the raking lights** (issue 495: the $35,000 plan defers their
+  bars, budget-35k decisions B0555 and B0556). When they're made, they're anodized black for stray light, with the
+  O-ring groove and the seat masked.
 - **A middle way, not costed:** SendCutSend could cut a tight 6061 piece from a model with stock left on its tight
   features, and the shop would finish those features in January.
 
@@ -461,7 +462,7 @@ take 25-50 % longer.
   - MK-03s: Macor dust on a borrowed lathe needs the lab's OK, and the piece needs lapping.
   - MK-04 and MK-07: too tight for a manual day, and bought from Xometry anyway.
   - MK-22b: it needs the collimator, which comes about Dec 30.
-  - MK-19b and MK-21a: ±.0005″ bores, so they go to 117 EB in January.
+  - MK-19b and MK-21a: they wait with the camera and the lights (and their ±.0005″ bores need 117 EB).
 
 **Tooling to bring.** Codes like K11 are rows of the gauge list in
 [`order-now.md` section 7](order-now.md#7-gauges-for-the-shops-checks). Most of the rest is in `../fab/`'s tooling list
@@ -534,26 +535,26 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
 <!-- scenarios:start (break_plan.py fills this in) -->
 | Plan | People | Hours | S1 | S2 | FT-0 | FT-1 | Assembly done by Jan 15 |
 |---|---|---|---|---|---|---|---|
-| C: buy as out/cnc-compare.md says (the plan) | Chris + Josh | low | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Wed Jan 13; FT-0 in the box Thu Jan 14; FT-0 purge and heat Fri Jan 15 |
-| C: buy as out/cnc-compare.md says (the plan) | Chris + Josh | expected | Wed Jan 6 | Thu Jan 7 | Mon Jan 11 | Thu Jan 14 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 12; gas panel Mon Jan 4; S1 optics Thu Jan 14 |
-| C: buy as out/cnc-compare.md says (the plan) | Chris + Josh | high | Wed Jan 6 | Fri Jan 8 | Wed Jan 13 | after Jan 15 (2 h left) | S1 frame Wed Jan 13; cabinet rails Mon Dec 28; cabinet wiring Fri Jan 15; gas panel Mon Jan 4 |
-| C: buy as out/cnc-compare.md says (the plan) | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy as out/cnc-compare.md says (the plan) | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: buy as out/cnc-compare.md says (the plan) | + Audrey (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
-| C: buy as out/cnc-compare.md says (the plan) | + Audrey + one more | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy as out/cnc-compare.md says (the plan) | + Audrey + one more | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy as out/cnc-compare.md says (the plan) | + Audrey + one more | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
-| C: make every CNC piece from Jan 6 | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: make every CNC piece from Jan 6 | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Mon Jan 11 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
-| C: make every CNC piece from Jan 6 | + Audrey (the plan) | high | Thu Jan 7 | Fri Jan 8 | Wed Jan 13 | Thu Jan 14 | S1 frame Tue Jan 5; cabinet rails Mon Dec 28; cabinet wiring Wed Jan 13; gas panel Mon Jan 4; S1 optics Thu Jan 14 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy as out/cnc-compare.md says (the plan) | Chris + Josh | low | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
+| C: buy as out/cnc-compare.md says (the plan) | Chris + Josh | expected | Wed Jan 6 | Fri Jan 8 | Fri Jan 8 | Wed Jan 13 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Wed Jan 13; S2 box and interlocks Fri Jan 15 |
+| C: buy as out/cnc-compare.md says (the plan) | Chris + Josh | high | Wed Jan 6 | Mon Jan 11 | Tue Jan 12 | after Jan 15 (4 h left) | S1 frame Wed Jan 13; cabinet rails Mon Dec 28; cabinet wiring Thu Jan 14; gas panel Mon Jan 4 |
+| C: buy as out/cnc-compare.md says (the plan) | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy as out/cnc-compare.md says (the plan) | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
+| C: buy as out/cnc-compare.md says (the plan) | + Audrey (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Wed Jan 13 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Wed Jan 13; FT-0 in the box Thu Jan 14; FT-0 purge and heat Fri Jan 15 |
+| C: buy as out/cnc-compare.md says (the plan) | + Audrey + one more | low | Wed Jan 6 | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
+| C: buy as out/cnc-compare.md says (the plan) | + Audrey + one more | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy as out/cnc-compare.md says (the plan) | + Audrey + one more | high | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
+| C: make every CNC piece from Jan 6 | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: make every CNC piece from Jan 6 | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Mon Jan 11 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Wed Dec 23; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
+| C: make every CNC piece from Jan 6 | + Audrey (the plan) | high | Thu Jan 7 | Fri Jan 8 | Wed Jan 13 | Wed Jan 13 | S1 frame Tue Jan 5; cabinet rails Tue Dec 29; cabinet wiring Wed Jan 13; gas panel Mon Jan 4; S1 optics Thu Jan 14 |
+| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
 | C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
-| C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Thu Jan 14 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Mon Jan 11; gas panel Mon Jan 11; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
+| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey (the plan) | high | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Wed Jan 13; FT-0 in the box Thu Jan 14; FT-0 purge and heat Fri Jan 15 |
+| C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey (the plan) | low | Wed Jan 6 | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
+| C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Tue Jan 12 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Fri Jan 8; gas panel Mon Jan 11; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
 | A: before the follow-up (117 EB open all break, all made here) | + Audrey (the plan) | low | Wed Dec 30 | Mon Jan 4 | Wed Dec 30 | Wed Dec 30 | S1 frame Tue Jan 5; cabinet rails Mon Dec 28; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
-| A: before the follow-up (117 EB open all break, all made here) | + Audrey (the plan) | expected | Wed Dec 30 | Mon Jan 4 | Wed Dec 30 | Wed Jan 6 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
+| A: before the follow-up (117 EB open all break, all made here) | + Audrey (the plan) | expected | Wed Dec 30 | Mon Jan 4 | Wed Dec 30 | Mon Jan 4 | S1 frame Tue Jan 5; cabinet rails Wed Dec 30; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
 | A: before the follow-up (117 EB open all break, all made here) | + Audrey (the plan) | high | Wed Dec 30 | Mon Jan 4 | Wed Jan 6 | Thu Jan 14 | S1 frame Thu Jan 7; cabinet rails Fri Jan 8; cabinet wiring Mon Jan 11; gas panel Fri Jan 8; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
 <!-- scenarios:end -->
 
@@ -577,8 +578,7 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
 ## Open questions, short enough to paste into Slack
 
 - **Chris:**
-  - Can you book 117 EB's ST-25Y, DM-1 and VF-4 for Jan 6-15 on Thu Dec 17? The plan uses Jan 6-8.
-  - Is it OK to anodize MK-19b and MK-21a after first tracks? Otherwise FT-0 waits for an anodizer.
+  - Can you book 117 EB's ST-25Y, DM-1 and VF-4 for Jan 6-15 on Thu Dec 17? The plan uses Jan 6-7.
   - When the laser lands (Dec 28 - Jan 5, through the ELLB freight dock), can someone measure the collimator, so
     MK-22b's bore is set before Jan 6? The plan has Josh check it in on Wed Dec 30, or the day it lands.
   - How many hours a day can you give from Jan 6? The plan assumes 4.

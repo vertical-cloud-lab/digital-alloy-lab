@@ -669,7 +669,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Raw stock for made parts
 
-34 lines, $1,241 in FT-1.
+34 lines, $1,260 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -697,7 +697,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | Speedy Metals | p-2453 | 8 in | 8 | 8 | $18.88 | CAD | B0554 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | Speedy Metals | p-2464 | 3 in | 3 | 3 | $9.24 | CAD | B0555 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | Speedy Metals | p-2467 | 7 in | 5 | 5 | $33.67 | CAD | B0556 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 0 in | 0 | 4 | $0.00 | CAD | B0557 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 2 in | 2 | 6 | $18.86 | CAD | B0557 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | Speedy Metals | p-2501 | 13 in | 0 | 6 | $36.79 | CAD | B0558 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | Speedy Metals | p-2505 | 3 in | 3 | 3 | $17.34 | CAD | B0559 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | Speedy Metals | p-2507 | 2 in | 2 | 2 | $22.70 | CAD | B0560 |
@@ -733,4 +733,38 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | none | consumable | Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each) | MSC Industrial Supply | 13606645 | 1 box | 1 | 1 | $25.56 | estimate | B0574 |
 | none | consumable | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | MSC Industrial Supply | 68739192 | 1 roll | 1 | 1 | $137 | estimate | B0576 |
 | none | consumable | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | MSC Industrial Supply | 43243005 | 1 each | 1 | 1 | $21.28 | estimate | B0575 |
+
+## Gas monitoring and changeover
+
+11 lines, $4,115 in FT-1.
+
+| parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
+|---|---|---|---|---|---|---|---|---|---|---|
+| G2d | cable | M12 axial female cordset to pigtail, 4-pin, 2 m, PVC (AutomationDirect CD12L-0B-020-A0), for each cylinder transducer | AutomationDirect | CD12L-0B-020-A0 | 2 each | 0 | 0 | $25.00 | estimate | B0579 |
+| G5b | consumable | Certified span gas: 500 ppm O2 in N2, 105 L disposable cylinder, C-10, +/-2 % (GASCO 105ES-159-500) | Zoro (GASCO) | 105ES-159-500 | 1 each | 1 | 1 | $121 | estimate | B0581 |
+| G5c | consumable | Spare trace O2 sensor cell for the Alpha Omega Series 3000 (3SEN) | Instrumart | 3SEN | 1 each | 0 | 1 | $572 | estimate | B0580 |
+| C3b | controller | MCC 118 analog input DAQ HAT for Raspberry Pi (8 single-ended inputs, +/-10 V, 12-bit) for the cylinder transducers (io-list G-14, G-15), stacked on the Pi I/O node with its own address, with two 250 ohm shunts | Digilent | 6069-410-000 | 1 each | 0 | 0 | $102 | estimate | B0582 |
+| G4b | fitting | Pressure tap: brass 1/2 NPT tee with a 1/8 NPT branch and a 1/8 NPT x 1/8 in. barb, one each side of the HEPA housing (part numbers not chosen) | McMaster | (not chosen) | 2 each | 2 | 2 | $45.00 | estimate | B0583 |
+| G2d | fitting | Street tee, 1/4 NPT, 316 stainless (Swagelok SS-4-ST), between each pigtail and the switchover inlet, the transducer in the branch | a Swagelok distributor | SS-4-ST | 2 each | 0 | 0 | $90.00 | estimate | B0584 |
+| G6b | instrument | Box pressure transmitter, bidirectional +/-15 in. w.c., 4-20 mA two-wire, LCD, wall mount (Dwyer MSX-W24-IN-LCD; io-list G-16) | Kele or DwyerOmega (Dwyer) | MSX-W24-IN-LCD | 1 each | 1 | 1 | $255 | estimate | B0586 |
+| G4b | instrument | HEPA pressure-drop transmitter, 0-5 in. w.c. (ranges 1, 2, 3, 5), 4-20 mA two-wire, LCD (Dwyer MSX-W12-IN-LCD; io-list G-17) | Kele (Dwyer) | MSX-W12-IN-LCD | 1 each | 1 | 1 | $255 | estimate | B0585 |
+| G5b | regulator | Calibration-gas regulator, stainless, fixed 0.5 L/min, C-10 (GASCO 70-SS-0.5) | Darley (GASCO) | 70-SS-0.5 | 1 each | 1 | 1 | $410 | estimate | B0587 |
+| G2c | regulator | Semi-automatic switchover for two size-300 argon cylinders, CGA 580, 24 in. pigtails with check valves, wall panel and line regulator (Harris SG 900 BR 1R 1L 580) | Harris (Lincoln Electric), through a distributor or the local gas supplier | SG 900 BR 1R 1L 580 | 1 each | 0 | 0 | $1,974 | estimate | B0588 |
+| G2d | sensor | Pressure transmitter, 0-3,000 psig, 4-20 mA two-wire, 1/4 NPT male, M12 (AutomationDirect ProSense SPTD25-20-3000H): one on each cylinder (io-list G-14, G-15) | AutomationDirect | SPTD25-20-3000H | 2 each | 0 | 0 | $266 | estimate | B0589 |
+
+## Powder and lab tools
+
+9 lines, $5,833 in FT-1.
+
+| parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P2 | consumable | Build powder: AlSi10Mg, 20-63 µm, VIM and nitrogen gas atomized (Carpenter Additive PowderRange AlSi10Mg), 10 kg as 2 x 5 kg sealed containers, lot certificate on request | Additive Plus (Carpenter Additive) | PowderRange AlSi10Mg 20-63 µm, 10 kg | 1 each | 1 | 1 | $830 | estimate | B0590 |
+| P4 | instrument | Balance, 220 g x 0.001 g, AC adapter or 4 AA cells (Ohaus Scout STX223, 30253006) | Zoro, Transcat or Fisher (Ohaus) | STX223 (30253006) | 1 each | 1 | 1 | $890 | estimate | B0593 |
+| P3 | instrument | Two-stage rotary-vane vacuum pump with a KF25 hose and an oil-mist filter, for the oven (not chosen) | (not chosen) | (not chosen) | 1 each | 1 | 1 | $800 | estimate | B0591 |
+| P3 | instrument | Vacuum drying oven, 25 L, RT+10 to 200 C, KF25 port, leak valve, 110 V ETL (MTI DZF-6020, DZF6020V110) | MTI | DZF6020V110 | 1 each | 1 | 1 | $1,798 | estimate | B0592 |
+| P2 | other | Hazmat ground freight for P2's 10 kg of aluminum powder from Gardena, CA (UN 1309 or UN 1396, as the SDS says) | Additive Plus (Carpenter Additive) | hazmat ground freight | 1 each | 1 | 1 | $100 | estimate | B0594 |
+| P6 | tool | Bench-top abrasive blast cabinet on a steel stand, suction feed, dust collector, 10 lb of 100-mesh glass bead included (McMaster 3464K11) | McMaster-Carr | 3464K11 | 1 each | 1 | 1 | $1,228 | estimate | B0598 |
+| P5 | tool | Sieve cover, 8 in., all stainless (Gilson V8SFXCV) | Gilson | V8SFXCV | 1 each | 1 | 1 | $26.80 | estimate | B0596 |
+| P5 | tool | Sieve pan, 8 in., all stainless, full height (Gilson V8SFXPN) | Gilson | V8SFXPN | 1 each | 1 | 1 | $50.10 | estimate | B0597 |
+| P5 | tool | Test sieve, 8 in., all stainless, full height, No. 230 (63 µm), ASTM E11 (Gilson V8SF #230) | Gilson | V8SF #230 | 1 each | 1 | 1 | $110 | estimate | B0595 |
 

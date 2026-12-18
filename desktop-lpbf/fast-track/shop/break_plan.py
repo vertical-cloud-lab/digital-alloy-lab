@@ -186,8 +186,12 @@ def pieces_and_hours(outsource=None, skip=()):
     return out
 
 
-# pieces that wait on a decision, as in order_list.py (OUTSIDE_WAIT): not ordered, so not scheduled
-WAIT_PIECES = {**{f"MK-08{x}": "the feed piston (issue 422)" for x in "abcde"}, "MK-15d": "MON5 (acoustic emission)"}
+# pieces that wait on a decision, as in order_list.py (OUTSIDE_WAIT): not ordered, so not scheduled. MK-19b and MK-21a
+# wait with the layer camera and the raking lights, whose bars the $35,000 plan defers (budget-35k decisions B0555 and
+# B0556, issue 495): scheduled in January, they took shop time from pieces that are needed (MK-15c)
+WAIT_PIECES = {**{f"MK-08{x}": "the feed piston (issue 422)" for x in "abcde"}, "MK-15d": "MON5 (acoustic emission)",
+               "MK-19b": "MON1 (the layer camera; its bar waits, B0555)",
+               "MK-21a": "MON2 (the raking lights; its 4 in. of bar waits, B0556)"}
 
 
 def queue_order(P):

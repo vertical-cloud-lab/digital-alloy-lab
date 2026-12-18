@@ -93,17 +93,21 @@ def g3b_split(bom):
 
 
 MERGED = HERE / "merged"   # PR 547's decisions.csv and adds.csv as merged into claude/desktop-lpbf-fast-track
+# ... and the order rows these tables were computed from (bom-full/order-rows.csv at 5c0722c5, Dec 17 08:24 UTC).
+# PR 547's decisions never saw the rows added after that (issue 495's gas-monitoring, powder and lab-tool lines,
+# most of them later or already in the lab), so read against today's order rows they would all count as bought now.
 
 
 def merged_plan():
-    """The merged plan (PR 547) as it stood: its decisions and added lines, with every service outside the cap."""
-    saved = (budget.DECISIONS, budget.ADDS, budget.is_byu_shop)
+    """The merged plan (PR 547) as it stood: its decisions, added lines and order rows, every service outside the cap."""
+    saved = (budget.DECISIONS, budget.ADDS, budget.ORDER_ROWS, budget.is_byu_shop)
     budget.DECISIONS, budget.ADDS = MERGED / "decisions.csv", MERGED / "adds.csv"
+    budget.ORDER_ROWS = MERGED / "order-rows.csv"
     budget.is_byu_shop = lambda r: r["section"].startswith("D")
     try:
         return budget.compute()
     finally:
-        budget.DECISIONS, budget.ADDS, budget.is_byu_shop = saved
+        budget.DECISIONS, budget.ADDS, budget.ORDER_ROWS, budget.is_byu_shop = saved
 
 
 def main():

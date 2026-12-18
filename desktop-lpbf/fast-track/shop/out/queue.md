@@ -17,6 +17,7 @@ States in build order; 'needed by' is `../fab/out/plan.md`'s date for the state'
 |---|---|---:|
 | ST-25Y | MK-02a (1.8), MK-02b (1.8), MK-10a (1.2) | 4.8 |
 | VF-4 | MK-10a (2.1), MK-10c (2.8) | 4.9 |
+| DM-1 | MK-31 (1.7) | 1.7 |
 | OSH Cut (flat), then the bench | MK-02c (0.8), MK-02e (0.8) | 1.5 |
 | SendCutSend (flat), then the bench | MK-02d (0.9) | 0.9 |
 

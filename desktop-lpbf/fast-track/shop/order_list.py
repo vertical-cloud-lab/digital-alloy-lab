@@ -115,6 +115,11 @@ WAIT = {
     "S28": "what CB 154 already has (EHS)", "P1": "a glovebox free in the lab",
     "G8": "the sample-flow test on G5 (box pressure alone may be enough)",
     "MON5": "acoustic emission: not needed for first coupons", "C1": "a spare PC with a free PCIe slot in the lab",
+    # #495 (supply/README.md): the changeover is FT-1T3's; the powder waits on EHS (NFPA 660's 5 lb), the oven and the
+    # blast cabinet on what the lab and 117 EB already have
+    "G2c": "the T3 bed", "P2": "EHS: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan "
+                                 "from 5 lb); in stock, ships the next day",
+    "P3": "a vacuum oven to 200 C in the lab already (MTI shows 1 left)", "P6": "a blast cabinet in 117 EB already",
 }
 DROPPED = {"L10": "dropped: the laser is cooled from the building's chilled water (Sterling, 2026-12-16), so the "
                   "L10w loop replaces it"}
@@ -151,7 +156,7 @@ VIA_WHY = {
     "L4": "eBay; as L3", "L5b": "eBay; as L3", "G5": "eBay, 'LAST ITEM AVAILABLE'; as L3",
 }
 HEAVY = {"L1": "100 lb, LTL freight", "B1": "a 72 x 36 in. maple bench, freight", "G10b": "a steel cylinder stand",
-         "P1": "a glovebox, freight"}   # over 70 lb: to BYU's freight dock at the ELLB, then 350 EB
+         "P1": "a glovebox, freight", "P6": "a blast cabinet on its stand, freight"}   # over 70 lb: to BYU's freight dock at the ELLB, then 350 EB
 VIA_ORDER = {"quote or PO": 0, "Sterling's card": 1, "ME Orders": 2}
 # the made pieces' outside cuts (route.py's recommended mix): what waits, and on what
 OUTSIDE_WAIT = {"MK-08a": "the feed piston (issue 422)", "MK-08b": "the feed piston (issue 422)",
@@ -178,7 +183,8 @@ LATE_NAME = {"G10b": "the gas-cylinder process stand", "MON1": "the layer camera
              "M2": "the piston stage", "E4": "the scan-head frame's 80/20", "B10": "80/20 knee braces",
              "L12": "the fiber mast's 80/20", "C6b": "the cabinet table's 80/20", "B5": "the fiber mast base",
              "B2": "the front-post foot plates", "B9": "the cabinet stand's base plates", "MON6": "extra thermocouples",
-             "C7": "thermocouple extensions"}
+             "C7": "thermocouple extensions", "G5b": "the O2 analyzer's span gas",
+             "G2d": "the cylinder pressure transducers"}
 LATE_NOTE = {
     "G10b": "Justrite says 'Usually ships in 60 business days'. Until it comes, S22's wall brackets (or a plain McMaster "
             "stand) hold the cylinders and the gas panel goes on the wall.",
@@ -199,6 +205,9 @@ LATE_NOTE = {
           "adapter shows no ship time). The cabinet wiring (Jan 5) can go ahead without the board, and S2's "
           "interlocks (Jan 11) need it.",
     "MON6": "From the UK (Labfacility), 5-10 business days.", "C7": "From the UK, as MON6.",
+    "G5b": "Darley says the GASCO regulator 'Typically ships in 2 weeks'. Ask Darley or another GASCO distributor for "
+           "one in stock: the cylinder is no use without it.",
+    "G2d": "AutomationDirect shows the transducer 'Backordered', with 45 more by Dec 30. Not late for FT-1 (Jan 11).",
     "MON4": "The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks, and the photodiode "
             "(PDA36A2) is on lead time with no date shown. The rest is in stock. Fit the coaxial branch after S1's "
             "checks, and ask Thorlabs for dates.",
@@ -245,7 +254,9 @@ def fnum(x, d=None):
 
 
 READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv",   # Dec 17: the critical-path rows, read again
-         "live-reads-2026-12-17-pi.csv")   # Dec 17, 03:14-03:33 UTC: the rows that blocked the runner, read through the Pi
+         "live-reads-2026-12-17-pi.csv",   # Dec 17, 03:14-03:33 UTC: the rows that blocked the runner, read through the Pi
+         "live-reads-2026-12-17-supply.csv",   # Dec 17: #495's gas, powder and tool rows and the shop's stock
+         "live-reads-2026-12-18-supply.csv")   # Dec 18: #495's vendor reconciliation (S4 from JMAC, the BOM's vendor)
 
 
 def load_live():
@@ -795,7 +806,12 @@ def write_doc(rows, outside, live, T):
     utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-16"))
     t0, t1 = utc[0], utc[-1]
     is17 = lambda x: x["read_utc"].startswith("2026-12-17") and x["read_utc"] < "2026-12-17T03"   # 00:56-02:07 UTC
-    isPi = lambda x: x["read_utc"] >= "2026-12-17T03"   # the Pi re-read, 03:14-03:33 UTC
+    # the Pi re-read, 03:14-03:33 UTC; #495's supply reads followed (03:46-04:48 UTC, their own file), and Dec 18's
+    # reads are apart from both
+    isPi = lambda x: "2026-12-17T03" <= x["read_utc"] < "2026-12-17T03:40"
+    is495 = lambda x: "2026-12-17T03:40" <= x["read_utc"] < "2026-12-18"
+    re495 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if is495(x))
+    re495_ids = sorted({x["id"] for v in live.values() for x in v if is495(x)})
     re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if is17(x))
     re17_ids = {x["id"] for v in live.values() for x in v if is17(x)}
     rePi = sorted(x["read_utc"][11:16] for v in live.values() for x in v if isPi(x))
@@ -846,6 +862,8 @@ only in part; section 9 lists them. The critical-path pages that could be read w
 6-10 days (section 9). The rows that blocked the runner then were read through the lab Pi at {rePi[0]}-{rePi[-1]} UTC
 ({mt17(rePi[0])}-{mt17(rePi[-1])} pm Mountain on Wed Dec 16): {len(rePi)} lines of {', '.join(rePi_ids)}. **Every first
 choice is still listed, at Dec 16's price and delivery**; McMaster refused the Pi, so its Dec 16 reads stand (section 9).
+Issue 495's supply rows were read after that, at {re495[0]}-{re495[-1]} UTC: {len(re495)} lines of {', '.join(re495_ids)}
+([`out/live-reads-2026-12-17-supply.csv`](out/live-reads-2026-12-17-supply.csv)).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
@@ -1101,13 +1119,17 @@ check the total at checkout. The other pieces keep their Dec 11 quotes.
 
 ## 6. Stock for the pieces made in the shop
 
-Approve this from McMaster on Dec 17; the office places it Friday, so it is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4
-if 350 EB is closed). It is needed by Wed Jan 6, when 117 EB opens. If 101 CTB's Dec 21 session happens, MK-06a's 304
-tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only Sterling's card on Thursday can get them there.
-Neither tube's delivery date was read, so check that the page says "Delivers tomorrow" before paying. The pieces now
-bought outside (section 5b) and those printed on the lab's H2D need no stock. Every McMaster page that was read on
-Dec 16 said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
-them on McMaster's 6061 bar and plate pages, which list cut lengths.
+Approve this on Dec 17. The part numbers are Speedy Metals' cut-to-length bars, as `bom-full`'s stock rows have them
+and the $35,000 cap counts them; McMaster's, read in the last column, are the fallback and cost more (issue 495,
+[`../supply/README.md`](../supply/README.md) §6-7). It is needed by Wed Jan 6, when 117 EB opens. Speedy's lead wasn't
+read: check it at checkout, and order McMaster's number for any size that can't make Jan 6. From McMaster, an order the
+office places Friday is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4 if 350 EB is closed). If 101 CTB's Dec 21 session
+happens, MK-06a's 304 tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only McMaster on Sterling's card on
+Thursday can get them there. Neither tube's delivery date was read, so check that the page says "Delivers tomorrow"
+before paying. The pieces now bought outside (section 5b) and those printed on the lab's H2D need no stock. Every
+McMaster page that was read on Dec 16 said "Delivers tomorrow". Under the cap, the camera's and the lights' port blocks
+(MK-19b, MK-21a) are made later, with the camera and the lights (`../lean/README.md`), so p-2464 waits and p-2467 is
+cut 3 in. long now, for MK-29a's sleeve ([`../budget-35k/decisions.csv`](../budget-35k/decisions.csv)).
 
 {T['stock']}
 
@@ -1125,6 +1147,23 @@ those holes with an M5 screw, or add K7 to the order.
 The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec 21-23, Dec 28-30 and Jan 4-6.
 
 {HOLIDAY_TABLE}
+
+## 8b. Receiving and storage (issue 495)
+
+Where each delivery goes and where it waits, from [`../supply/README.md`](../supply/README.md) §8-9 (BYU's receiving
+rules: `byu_orders.py`). The receiving procedure itself (packing slips, counts, damage checks, the log) is the
+written-procedures run's.
+
+| what | ship to | then store it |
+|---|---|---|
+| parcels: most rows | Department of Mechanical Engineering, 350 Engineering Building (350 EB), Brigham Young University, Provo, UT 84602; "Attn:" whoever placed the order, and "for CB 154, desktop LPBF". Carriers deliver through BYU Mail Services (closed Dec 24-25 and Dec 31 - Jan 1) | CB 154: optics boxed, with desiccant, away from the powder; electronics in their antistatic bags; fasteners in labeled bags; the used one-offs (L1, L3, L4, L5b, G5) boxed until their 30-day checks pass |
+| freight over 70 lb, and LTL: the laser (L1) and the bench (B1) | the ELLB freight dock, 2350 N. Freedom Blvd, Provo, with the same attention line | CB 154 |
+| argon (G2) | the gas supplier delivers to CB 154 on the lab's account. FT-1's one cylinder is a third in CB 154, beside the atomizer's two, pending EHS (Sterling, Dec 17); the second (G2b) is `later` | upright on S22's wall bracket, strapped twice, capped whenever no regulator is on, tagged FULL, IN USE or EMPTY |
+| build powder (P2): a hazmat parcel, UN 1309 or UN 1396 as its SDS says | ask EHS first: through Mail Services to 350 EB, or straight to CB 154 | sealed, in the atomizer's powder storage in CB 154 (S21's own cabinet is bought only if EHS asks for one); opened only under argon in the glove bag, bonded to ground; reused powder in S21's steel cans, one lot a can; each opening logged in [`../supply/powder-lot-record.md`](../supply/powder-lot-record.md) |
+| metal stock, Macor and the gauges | parcels, as above | 117 EB's stock rack, tagged with the piece ids (section 6) |
+
+Ask EHS, with the day-0 questions: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan from
+5 lb), whether a hazmat parcel may come through Mail Services, and whether FT-1's cylinder may be CB 154's third.
 
 ## 9. Method and caveats
 

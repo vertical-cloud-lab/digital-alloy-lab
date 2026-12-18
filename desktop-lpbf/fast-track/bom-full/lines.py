@@ -57,6 +57,8 @@ SUBASSEMBLIES = [
     "Bed and piston drive", "Recoater", "Gas panel and argon supply", "Gas nozzle and exhaust",
     "Beam dump and cooling water", "Control cabinet and wiring", "Safety chain", "Monitoring",
     "Lab safety equipment", "Raw stock for made parts", "Services", "Build consumables",
+    # issue 495 (gas-monitoring/, supply/): added last, so the rows above keep their bom_ids
+    "Gas monitoring and changeover", "Powder and lab tools",
 ]
 CATEGORIES = [
     "screw", "nut", "washer", "t-nut", "insert", "pin", "standoff", "rivet", "anchor", "bracket", "extrusion",

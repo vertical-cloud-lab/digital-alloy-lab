@@ -11151,6 +11151,183 @@
    "total_min": 0.1,
    "freecad_cycle_min": 0.13,
    "freecad_job_cycle": "00:00:08"
+  },
+  {
+   "pid": "MK-31",
+   "setup": "MK-31_A",
+   "up": "-Z",
+   "label": "bottom up: face; the recess, the c'sink and the \u00d86.6 through (peck, 4.7 D)",
+   "repeat": 1,
+   "g0_links_to_g1": 0,
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "stock_box_setup": [
+    -44.45,
+    -44.45,
+    -29.5,
+    88.9,
+    88.9,
+    31.0
+   ],
+   "gcode": "gcode/MK-31_A.ngc",
+   "ops": [
+    {
+     "label": "Face top 1.50 to z 0.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:43",
+     "commands": 31,
+     "cut_min": 0.67,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "recess \u00d814 x 2.5 under the plate for the flat head, helix z 0.00 to -2.50",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "bore",
+     "freecad_cycle_time": "00:00:02",
+     "commands": 21,
+     "cut_min": 0.01,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill 1 x 6.60 M6, z -2.50 to -30.48",
+     "tool": 33,
+     "tool_name": "6.60 mm drill, jobber (69 mm flutes)",
+     "feed_mm_min": 1215.0,
+     "kind": "drill",
+     "holes": 1,
+     "freecad_cycle_time": "00:00:03",
+     "commands": 9,
+     "cut_min": 0.03,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "Countersink 1 x 13.00 , z -2.50 to -9.00",
+     "tool": 7,
+     "tool_name": "1/2 in. 90 deg carbide spot drill (spotting, countersinks, chamfers)",
+     "feed_mm_min": 320.0,
+     "kind": "csk",
+     "holes": 1,
+     "freecad_cycle_time": "00:00:08",
+     "commands": 9,
+     "cut_min": 0.03,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 3,
+   "cut_min": 0.74,
+   "rapid_min": 0.01,
+   "total_min": 0.75,
+   "freecad_cycle_min": 0.93,
+   "freecad_job_cycle": "00:00:56"
+  },
+  {
+   "pid": "MK-31",
+   "setup": "MK-31_B",
+   "up": "+Z",
+   "label": "top up: face to height 28; Adaptive round the legs and the boss to z 6; the two \u00d816 holes (helix)",
+   "repeat": 1,
+   "g0_links_to_g1": 1352,
+   "rotation": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "stock_box_setup": [
+    -44.45,
+    -44.45,
+    -1.5,
+    88.9,
+    88.9,
+    31.0
+   ],
+   "gcode": "gcode/MK-31_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 29.50 to z 28.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:32",
+     "commands": 27,
+     "cut_min": 0.46,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "three legs \u00d812 and the M6 boss \u00d810, 22 tall, the boss joined to the 165 deg leg by a web: Adaptive round the three islands to the plate's top, all tops at z 28, adaptive outside to z 6.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "boss",
+     "safe_z": 32.5,
+     "freecad_cycle_time": "00:10:51",
+     "commands": 12810,
+     "cut_min": 7.76,
+     "rapid_min": 0.04
+    },
+    {
+     "label": "banjo bolt head clearance \u00d816 through the plate, the hex 12 heads stand 2 above it, helix z 6.00 to -0.50",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "bore",
+     "freecad_cycle_time": "00:00:11",
+     "commands": 29,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "banjo bolt head clearance \u00d816 through the plate, the hex 12 heads stand 2 above it, helix z 6.00 to -0.051",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "bore",
+     "freecad_cycle_time": "00:00:08",
+     "commands": 29,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
+    }
+   ],
+   "errors": [],
+   "tool_changes": 1,
+   "cut_min": 8.33,
+   "rapid_min": 0.05,
+   "total_min": 8.38,
+   "freecad_cycle_min": 11.7,
+   "freecad_job_cycle": "00:11:42"
   }
  ]
 }

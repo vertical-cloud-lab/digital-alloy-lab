@@ -1,29 +1,29 @@
 {
   "cap": 35000.0,
-  "before_hardware_order_rows": 62054.49,
-  "before_hardware_with_dec17_reads": 62212.51,
-  "services_order_rows": 9460.97,
-  "now_hardware": 34000.97,
+  "before_hardware_order_rows": 72021.02,
+  "before_hardware_with_dec17_reads": 72179.04,
+  "services_order_rows": 9701.47,
+  "now_hardware": 34007.39,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7246.34,
   "now_sales_tax": 539.85,
-  "now_total": 34950.98,
-  "headroom": 49.02,
-  "now_total_if_tax_on_everything": 36944.2,
-  "later_hardware": 24946.23,
-  "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58947.2,
+  "now_total": 34957.4,
+  "headroom": 42.6,
+  "now_total_if_tax_on_everything": 36951.1,
+  "later_hardware": 32367.24,
+  "later_if_owned_items_fail_checks": 7211.14,
+  "full_machine_hardware": 66374.63,
   "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 12563.89,
-    "wait": 2513.32,
-    "now": 15637.72
+    "soon": 12250.53,
+    "wait": 2963.32,
+    "now": 15646.46
   },
-  "order_now_total": 15637.72,
-  "order_soon_total": 12563.89,
-  "order_wait_total": 2513.32,
-  "order_list_total_now": 30714.93,
-  "not_on_order_list_now": 3286.04,
+  "order_now_total": 15646.46,
+  "order_soon_total": 12250.53,
+  "order_wait_total": 2963.32,
+  "order_list_total_now": 30860.31,
+  "not_on_order_list_now": 3147.08,
   "byu_later_saves": [
     3601.0,
     4091.0
@@ -33,13 +33,13 @@
     34.0
   ],
   "later_hardware_if_byu_built": [
-    20855.23,
-    21345.23
+    28276.24,
+    28766.24
   ],
   "by_area": {
     "Lab safety equipment": {
       "before": 12386.14,
-      "now": 3619.14,
+      "now": 3463.14,
       "later": 3861.0
     },
     "Monitoring": {
@@ -51,6 +51,11 @@
       "before": 6075.83,
       "now": 4314.83,
       "later": 414.99
+    },
+    "Powder and lab tools": {
+      "before": 5833.14,
+      "now": 930.0,
+      "later": 2598.0
     },
     "Laser and beam path": {
       "before": 5714.65,
@@ -67,6 +72,11 @@
       "now": 882.81,
       "later": 3472.22
     },
+    "Gas monitoring and changeover": {
+      "before": 4114.53,
+      "now": 0.0,
+      "later": 4114.53
+    },
     "Recoater": {
       "before": 3343.37,
       "now": 339.37,
@@ -74,8 +84,8 @@
     },
     "Gas panel and argon supply": {
       "before": 2970.6,
-      "now": 2448.12,
-      "later": 522.48
+      "now": 1768.12,
+      "later": 1202.48
     },
     "Box enclosure": {
       "before": 2382.36,
@@ -103,9 +113,9 @@
       "later": 0.0
     },
     "Raw stock for made parts": {
-      "before": 864.55,
-      "now": 812.29,
-      "later": 0.0
+      "before": 883.41,
+      "now": 802.67,
+      "later": 28.48
     },
     "Services": {
       "before": 800.0,
@@ -114,12 +124,12 @@
     },
     "Build consumables": {
       "before": 397.76,
-      "now": 397.76,
+      "now": 258.8,
       "later": 0.0
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 3980.96,
+      "now": 4041.96,
       "later": 0.0
     }
   },
@@ -159,6 +169,14 @@
       ]
     },
     {
+      "cut": "Automatic changeover (G2c)",
+      "saved_now": 1973.99,
+      "risk": 1,
+      "categories": [
+        "defer (issue 495, new row)"
+      ]
+    },
+    {
       "cut": "Coaxial photodiode branch (MON4, MK-22)",
       "saved_now": 1916.12,
       "risk": 1,
@@ -176,7 +194,7 @@
     },
     {
       "cut": "Raking lights (MON2, MK-21)",
-      "saved_now": 1440.44,
+      "saved_now": 1459.68,
       "risk": 1,
       "categories": [
         "defer"
@@ -188,6 +206,14 @@
       "risk": 2,
       "categories": [
         "substitute"
+      ]
+    },
+    {
+      "cut": "Vacuum drying oven and pump (P3)",
+      "saved_now": 2598.0,
+      "risk": 2,
+      "categories": [
+        "defer (issue 495, new row)"
       ]
     },
     {
@@ -231,11 +257,27 @@
       ]
     },
     {
+      "cut": "Milligram balance (P4): the lab's",
+      "saved_now": 889.99,
+      "risk": 1,
+      "categories": [
+        "already in the lab (issue 495, new row)"
+      ]
+    },
+    {
       "cut": "Layer camera and its port windows (MON1, MK-19, MK-20)",
-      "saved_now": 1570.11,
+      "saved_now": 1579.35,
       "risk": 2,
       "categories": [
         "defer"
+      ]
+    },
+    {
+      "cut": "Blast cabinet (P6): a BYU shop's",
+      "saved_now": 1228.45,
+      "risk": 2,
+      "categories": [
+        "already at BYU (issue 495, new row)"
       ]
     },
     {
@@ -244,6 +286,14 @@
       "risk": 3,
       "categories": [
         "substitute"
+      ]
+    },
+    {
+      "cut": "Cylinder pressure transducers (G2d, C3b)",
+      "saved_now": 483.0,
+      "risk": 1,
+      "categories": [
+        "defer (issue 495, new row)"
       ]
     },
     {
@@ -263,6 +313,14 @@
       ]
     },
     {
+      "cut": "The powder's matching cut: G2b's second cylinder and header wait for EHS",
+      "saved_now": 680.0,
+      "risk": 2,
+      "categories": [
+        "defer (issue 495: the powder's matching cut)"
+      ]
+    },
+    {
       "cut": "O2 monitor bump-test kit (S23)",
       "saved_now": 670.0,
       "risk": 2,
@@ -276,6 +334,14 @@
       "risk": 2,
       "categories": [
         "already in the lab"
+      ]
+    },
+    {
+      "cut": "HEPA pressure-drop transmitter (G4b)",
+      "saved_now": 299.8,
+      "risk": 1,
+      "categories": [
+        "defer (issue 495, new row)"
       ]
     },
     {
@@ -295,6 +361,14 @@
       ]
     },
     {
+      "cut": "Spare trace O2 cell (G5c)",
+      "saved_now": 572.0,
+      "risk": 2,
+      "categories": [
+        "defer (issue 495, new row)"
+      ]
+    },
+    {
       "cut": "Exhaust percent-O2 transmitter (G6)",
       "saved_now": 569.38,
       "risk": 2,
@@ -303,11 +377,35 @@
       ]
     },
     {
+      "cut": "Span gas and its regulator (G5b)",
+      "saved_now": 530.94,
+      "risk": 2,
+      "categories": [
+        "defer (issue 495, new row)"
+      ]
+    },
+    {
+      "cut": "Box pressure transmitter (G6b)",
+      "saved_now": 254.8,
+      "risk": 1,
+      "categories": [
+        "defer (issue 495, new row)"
+      ]
+    },
+    {
       "cut": "Cylinder stand (G10b): S22's wall bracket and two wall rails",
       "saved_now": 440.0,
       "risk": 2,
       "categories": [
         "substitute"
+      ]
+    },
+    {
+      "cut": "63 \u00b5m sieve (P5): the lab's",
+      "saved_now": 186.7,
+      "risk": 1,
+      "categories": [
+        "already in the lab (issue 495, new row)"
       ]
     },
     {
@@ -324,6 +422,22 @@
       "risk": 1,
       "categories": [
         "already in the lab"
+      ]
+    },
+    {
+      "cut": "Isopropyl alcohol (B0577): one McMaster pint in place of MSC's carton of 12",
+      "saved_now": 130.22,
+      "risk": 1,
+      "categories": [
+        "substitute (issue 495: the merge's matching cut)"
+      ]
+    },
+    {
+      "cut": "Powder cans (S21's B0500): six McMaster cans in place of Uline's carton of 34",
+      "saved_now": 103.74,
+      "risk": 1,
+      "categories": [
+        "substitute (issue 495: the merge's matching cut)"
       ]
     }
   ]

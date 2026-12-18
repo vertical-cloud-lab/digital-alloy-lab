@@ -167,6 +167,11 @@ for pid, what in DM1.items():
     route(pid, [("saw", "blank"), ("DM-1", what + ": the posted programs"), ("hand", "taps, deburr")],
           fallback="VF-4 (same programs and holders if both are 40-taper; check the DM-1's taper)",
           why="fits the DM-1's 20 x 16 x 15.5 in. travel; its 10,000 rpm, above the programs' 8,100, suits the small cutters")
+route("MK-31", [("saw", "the 2 in. piece of 3-1/2 in. bar to 31 long"),
+                ("DM-1", "dump stand: both faces, Adaptive round the three legs and the boss, the two Ø16 holes, the M6's "
+                         "recess, c'sink and Ø6.6 through: the posted programs (fab/gcode/MK-31_A, _B)"),
+                ("hand", "deburr")],
+      fallback="VF-4", why="a Ø88.9 x 28 piece in two vise setups (issue 495); 9.1 min of programs, voxel-checked")
 R["MK-02e"]["why"] += "; design not settled: 26.6 mm tall in the model, programs for 10.9 (../fab/README.md, #363)"
 R["MK-02j"]["why"] = R["MK-02e"]["why"]
 route("MK-03", [("saw", "blank"), ("DM-1", "outline, top face, heater and thermocouple holes as programmed; the "

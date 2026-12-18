@@ -10,10 +10,12 @@ person, or reviewed by BYU's Laser Safety Officer (LSO) or EHS.
 in an Al alloy: the smallest result that shows a working LPBF machine.
 
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1, with the Ø40 bed
-for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $34,500 of hardware with tax and
-shipping where known ($34,746, $254 under; [`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from
-Xometry with its bore, and the Nilfisk vacuum and EHS's OK on a second cylinder to pass. About $24,500 more waits for a
-later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
+for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $35,000 of hardware with tax and
+shipping where known ($34,957 with issue 551's scan controller board and issue 495's build powder, $43 under;
+[`budget-35k/README.md`](budget-35k/README.md), [`budget-35k/t3.md`](budget-35k/t3.md)).
+That needs the T3 block from Xometry with its bore, and the Nilfisk vacuum to pass. The second cylinder and its header
+wait for EHS, so a T3 build changes cylinders partway until then. About $32,500 more waits for a later budget: the
+monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
 BYU's own shop time (about $9,500) is labor and sits outside the cap; bought services count. The cut plan is in
 [`budget-35k/`](budget-35k/README.md), each row of `parts.csv` and `bom-full/bom-full.csv` carries a `phase` column
 (`now`, `later`), and `bom-full/check.py` fails if the `now` total passes $35,000. The cost ranges further down are
@@ -45,7 +47,7 @@ BYU's own shop time (about $9,500) is labor and sits outside the cap; bought ser
 | [§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), [`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), [`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md) | FT-1T3 (2026-12-09): three tensile bars a build on FT-1, with its gas CFD, thermal FE and optics checks |
 | [`flat/`](flat/README.md), [`quotes/`](quotes/README.md) | 2026-12-11: FT-1's made parts redesigned as laser-cut, bent and stacked flat parts (DXF, STEP, checks, hours), instant quotes from OSH Cut and SendCutSend, and a 3-week schedule on the fastest options |
 | [`day0/safety-equipment.md`](day0/safety-equipment.md), [`cad/ft_safety.py`](cad/ft_safety.py) | 2026-12-12 (#412), trimmed 2026-12-13 for a sealed Class 1 machine: the safety equipment (eyewear, signs, powder, argon, heat, lockout, first aid; no service barrier, with two fallbacks and the lit sign as the LSO's options), the full-power step audit, and the LSO's and EHS's questions, drawn in the CAD and the video's room model |
-| [`budget-35k/`](budget-35k/README.md) | 2026-12-17 (issue 544): FT-1 under the $35,000 hardware cap: what is bought now (about $34,500 with tax and shipping, with the Ø40 and T3 beds; `t3.md` has the three variants), what waits and when (about $24,500), the cut list ranked by dollars per unit of risk, and the order list re-marked |
+| [`budget-35k/`](budget-35k/README.md) | 2026-12-17 (issue 544): FT-1 under the $35,000 hardware cap: what is bought now ($34,957 with tax and shipping, $43 under, with the Ø40 and T3 beds; `t3.md` has the three variants), what waits and when (about $32,500), the cut list ranked by dollars per unit of risk, and the order list re-marked |
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
 | [`../analysis/optics/back-reflection/`](../analysis/optics/back-reflection/README.md) | issue 451 (2026-12-15): how much of the beam comes back into the laser and where the rest lands. The first study's return model, then a ray trace of the whole beam path with the melt pool, the keyhole, stray light and ghosts; the ranked changes ([§10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)) |
 | [`analysis/out/fea/fixturing.md`](analysis/out/fea/fixturing.md) | 2026-12-12 (#409): how the machine is held to its bench and the room (the bench and B1–B10, in the CAD and `parts.csv`), the gantry and the fiber mast on their real fixturing (CalculiX), and the tip, push, earthquake and cylinder checks |
@@ -157,8 +159,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
     FreeCAD CAM: **81–164 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost under the $35,000 hardware cap (issue 544):** about $34,500 now for FT-1 with the Ø40 and T3 beds, with
-    tax and shipping where known, and about $24,500 later ([`budget-35k/`](budget-35k/README.md),
+  - **Cost under the $35,000 hardware cap (issue 544):** $34,957 now for FT-1 with the Ø40 and T3 beds, with
+    tax and shipping where known, and about $32,500 later ([`budget-35k/`](budget-35k/README.md),
     [`budget-35k/t3.md`](budget-35k/t3.md)); BYU's own shop time apart. The ranges that follow are `parts.csv`'s for the whole FT-1, labor included.
   - **Cost:** **$51,000–81,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
     digitizer) and FT-1T3's bed, **$44,000–72,000 without the monitoring set** (nearest $500, `out/summary.md`,
@@ -1172,7 +1174,7 @@ hours left out most of the CAM and setup time. Most of it is CAM and setups, not
 cutting in all). Nothing needs a 4th axis, a long tool, honing or welding. At 5–8 shop hours a working day the shop,
 not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1 weeks at 12 shop hours a day.
 
-- **Matched to the shop's machine list** ([`shop/`](shop/), issue 455): a route for each of the 79 pieces on the
+- **Matched to the shop's machine list** ([`shop/`](shop/), issue 455): a route for each of the 80 pieces on the
   ST-25Y, DM-1, VF-4, routers, press brake and printers, checked against each machine's envelope and materials, with
   hours per machine and the assembly order by state.
 - **The shop calendar** ([`fab/out/plan.md`](fab/out/plan.md), round 3 on v2) puts each state's pieces against the
