@@ -3251,8 +3251,8 @@ targets:
       on multi-satellite constellations); printed an aluminum orthomode transducer on an SLM500 for NRAO (partnership
       announced Feb 2022); holds a US patent (granted May 2025) on dual-band printed antenna feeds, a coaxial horn
       around a circular horn made as one piece by metal additive manufacturing.
-    role_to_approach: CEO or chief engineer
-    public_speaker: Janos Opra, CEO, Optisys (2022)
+    role_to_approach: CEO, or the CTO, who leads its RF and antenna design (team page, Dec 2026)
+    public_speaker: Janos Opra, CEO, Optisys (2022; still CEO on its team page, Dec 2026)
     public_speaker_source: https://public.nrao.edu/news/nrao-optisys-produce-3d-devices-radio-astronomy/
     email_hook: >-
       Optisys prints horn arrays for constellations and says its process holds RF tolerances to 110 GHz, so you know
@@ -3285,6 +3285,7 @@ targets:
     - https://patents.google.com/patent/US12316003B2/en
     - https://www.optisys.com/faqs
     - https://www.optisys.com/horn-array-case-study
+    - https://www.optisys.com/team
     notes: >-
       Its own contact page (read Dec 2026) gives Salt Lake City; NRAO (Feb 2022) gave West Valley City and a NAVAIR
       profile West Jordan, so it may have moved. Nikon announced an investment on Sep 14, 2022 (stake not stated;
@@ -3292,10 +3293,11 @@ targets:
       aerospace-grade aluminum alloys by powder bed fusion, holds low-loss RF tolerances up to 110 GHz and tests in
       its own anechoic chamber; its horn-array case study describes a design family from L-band to Ka-band, flown on
       multi-satellite constellations and delivered in batches of dozens. The NRAO page also names aluminum. Opra's
-      quote is from the 2022 NRAO release. The patent is US 12,316,003 B2, 'Dual-band integrated printed antenna feed'
-      (granted 27 May 2025, priority Jan 2018), assigned to Optisys: feeds with a lower-frequency coaxial horn around
-      a higher-frequency circular horn, 'fabricated as a single piece using metal additive manufacturing'; the text
-      read names no bands. Frame the lab as an alloy and process partner, not a rival supplier.
+      quote is from the 2022 NRAO release; its team page (read 18 Dec 2026) still lists Opra as CEO. The patent is US
+      12,316,003 B2, 'Dual-band integrated printed antenna feed' (granted 27 May 2025, priority Jan 2018), assigned to
+      Optisys: feeds with a lower-frequency coaxial horn around a higher-frequency circular horn, 'fabricated as a
+      single piece using metal additive manufacturing'; the text read names no bands. Frame the lab as an alloy and
+      process partner, not a rival supplier.
   - part_id: P6-horn
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory
