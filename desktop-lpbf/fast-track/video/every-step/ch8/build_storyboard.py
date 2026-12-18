@@ -803,10 +803,10 @@ def chart_chiller():
     ax.grid(axis="x", color=GRID, lw=1)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
-    f.text(0.03, 0.93, "The chiller can push past the laser's 3.5 bar: a bypass holds it, no relief valve",
+    f.text(0.03, 0.93, f"The pump can push past the laser's {IPG_BAR.split('-')[1]} bar; a bypass holds it",
            fontsize=21, color=FG, weight="bold")
-    f.text(0.03, 0.885, f"Assumptions audit (PR 561) risk {RISK_RANK['chiller']}; PR 500's ball-valve bypass is "
-           f"bought now; the relief valve and gauges wait with the loop", fontsize=15.5, color=DIM)
+    f.text(0.03, 0.885, f"Assumptions audit (PR 561) risk {RISK_RANK['chiller']}; PR 500 adds the ball-valve bypass; "
+           f"the relief valve waits", fontsize=15.5, color=DIM)
     foot(f, "Sources: PR 561 assumptions.csv THM-07, THM-32, README risk 3; PR 500 install/chilled-water.md §0 (model)")
     save(plt, f, "chiller-pressure.png")
 
@@ -826,8 +826,9 @@ def chart_argon():
         y = len(rows) - 1 - i
         col = C_PARTS if b <= USABLE else C_SERV
         ax.barh(y, b, height=0.6, color=col, edgecolor=BG)
-        ax.text(b + 0.3, y, f"{a:g}–{b:g}", va="center", fontsize=18, color=FG)
-    ax.axvline(USABLE, color=FG, lw=2.5, ls="--")
+        ax.text(b + 0.3, y, f"{a:g}–{b:g}", va="center", fontsize=18, color=FG, zorder=4,
+                bbox=dict(facecolor=BG, edgecolor="none", pad=1.5))
+    ax.axvline(USABLE, color=FG, lw=2.5, ls="--", zorder=3)
     ax.text(USABLE + 0.25, len(rows) - 0.45, f"one cylinder: about {USABLE:g} usable\n({CYL_FULL[0]} std m³ full)",
             fontsize=16, color=FG, va="bottom")
     ax.set_yticks(range(len(rows)))
@@ -859,8 +860,8 @@ def copies():
     sec_.crop((380, 430, 860, 960)).resize((960, 1060)).save(ASSETS / "module-seals.png")
     Image.open(prf(562, f"{FT}/build-modules/cad/out/iso-below.png")).convert("RGB").save(ASSETS / "drive-below.png")
     psl = Image.open(prf(500, f"{FT}/control/diagrams/power-single-line.png")).convert("RGB")
-    psl.thumbnail((1840, 880))
-    psl.save(ASSETS / "power-single-line-pr500.png")
+    # the circuits and their loads, without the title and footer lines (they run past the crop)
+    psl.crop((150, 60, 1900, 970)).save(ASSETS / "power-single-line-pr500.png")
 
 
 GROUP_CHARTS = {"fault-x4.png": ["X4"], "fault-window.png": ["O1", "O2"], "fault-laser.png": ["L1", "L2"],
@@ -998,13 +999,14 @@ CYL_TALL = f"{B_V40['cylinders_low'][0]:g}–{B_V40['cylinders_full'][1]:g}"
 CYL_TALL_LOW = r2(B_V40["cylinders_low"])
 PL_D_RELAYS = rx(AUD, r"PL d needs one or two Dold LG5925 relays \((\$[\d-]+)\)")
 LAS23 = AROWS["LAS-23"]["value"]
-SP_CAP = {"Cover slides": f"{SLIDES_NOW} with the window; the 20 later", "Chamber window": "later",
-          "f-theta lens": "later", "Scan head": "later", "Scan card": "now: the fallback scan path",
+SP_CAP = {"Cover slides": f"{SLIDES_NOW} now; 20 later", "Chamber window": "later",
+          "f-theta lens": "later", "Scan head": "later", "Scan card": "now: the fallback",
           "XY2-100 cable and ±15 V supply": "later", "Single-mode fiber laser": "later",
           "Tongue switch with key": "later", "Safety relay": "later", "HEPA elements": "later, with G4b",
           "Box fan": "later", "Trace-analyzer cell": f"later: G5c, {G5C}", "Door gasket": "later",
           "Silicone cord": "later", "Plate": "later", "Cartridge heaters": "later", "Thermocouples": "later",
           "Hopper and blade clamp": "later", "Sieve screen": "later", "Raspberry Pi 5 with SD card": f"later: {PI_COST} + {SD_COST}",
+          "Raspberry Pi 5, SD card": f"later: {PI_COST} + {SD_COST}",
           "MCC 134 or MCC 128 HAT for the Pi": "later",
           "SSD for the PC's disk image": "not needed: images go to the cloud"}
 
@@ -1185,7 +1187,7 @@ def build_beats():
           F("Set point", f"{CHILLER_C:g} °C, constant mode", CHILLER_C_T),
           F("Laser's water", f"{IPG_BAR} bar", "source"), F("Pump near shut-off", f"{PUMP_BAR} bar", "source"),
           F("Bypass, on its gauge", f"{BYPASS_SET} bar ({BYPASS_LO}–{BYPASS_HI})", "model"),
-          F("Gauge for the dead-head test", GAUGE_COST, "estimate")],
+          F("Dead-head test gauge", GAUGE_COST, "estimate")],
          gap="Not bought under the cap: a relief valve on the chiller's outlet (PR 561, THM-32)",
          prs=[500, 510, 561])
     beat("Before each build: a bead-blasted plate",
@@ -1501,7 +1503,10 @@ def build_beats():
         out, tags = [], []
         for r in rs:
             name = re.sub(r"\s*\([^)]*\)", "", r[0].split(";")[0]).replace(", used", " (used)")
-            out.append([name.replace(", tested on arrival", "")[:52], r[1], r[3], SP_CAP.get(sp_key(r[0]), "later")])
+            name = name.replace(", tested on arrival", "")
+            while len(name) > 42 and ", " in name:
+                name = name.rsplit(", ", 1)[0]
+            out.append([name, r[1], r[3], SP_CAP.get(sp_key(r[0]), "later")])
             tags.append("source" if "parts.csv" in r[4] else "estimate")
         return out, tags
     # 22 rows: the SSD for the PC's image isn't needed (recovery.md keeps the images in the cloud), and the Pi and
@@ -1509,7 +1514,7 @@ def build_beats():
     sp = [r for r in SPARES if not r[0].startswith("SSD")]
     pi = next(i for i, r in enumerate(sp) if r[0].startswith("Raspberry Pi 5"))
     hat = sp.pop(pi + 1)
-    sp[pi] = ["Raspberry Pi 5 with SD card; an MCC HAT", f"{sp[pi][1]} + {hat[1]}", "",
+    sp[pi] = ["Raspberry Pi 5, SD card and MCC HAT", f"{sp[pi][1]} + {hat[1]}", "",
               f"{sp[pi][3]} + {hat[3]}", sp[pi][4], sp[pi][5]]
     a_, at = sp_rows(sp[:10])
     b_, bt = sp_rows(sp[10:])
@@ -1612,7 +1617,7 @@ def build_beats():
          "would reach the operator as faults: argon running out, interlocks the laser safety officer may not "
          "accept, the chiller's pressure, the rails, soot, the scan board and the recoater's speed.",
          tbl(f"The assumptions audit (PR 561, {N_AUD} rows): risks that become faults",
-             ["Assumption", "Value", "If wrong", "Rank or row"], aud_rows,
+             ["Assumption", "Value", "If wrong", "Ref."], aud_rows,
              ["model", "source", "source", "estimate", "estimate", "gap", "source"], full=True), prs=[561, 562], min_s=12)
 
     sec("2 · Window, cover slide and lens")

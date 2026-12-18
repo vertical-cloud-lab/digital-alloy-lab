@@ -713,7 +713,7 @@
      "tag": "model"
     },
     {
-     "k": "Gauge for the dead-head test",
+     "k": "Dead-head test gauge",
      "v": "$10-35",
      "tag": "estimate"
     }
@@ -2139,13 +2139,13 @@
     ],
     "rows": [
      [
-      "Cover slides, Ø100 × 1 mm fused silica, JGS2",
+      "Cover slides, Ø100 × 1 mm fused silica",
       "20",
       "$490-600",
-      "2 with the window; the 20 later"
+      "2 now; 20 later"
      ],
      [
-      "Chamber window, Ø100 × 5 mm fused silica, NIR II coa",
+      "Chamber window, Ø100 × 5 mm fused silica",
       "1",
       "$905",
       "later"
@@ -2166,7 +2166,7 @@
       "Scan card (used)",
       "1",
       "$400",
-      "now: the fallback scan path"
+      "now: the fallback"
      ],
      [
       "XY2-100 cable and ±15 V supply",
@@ -2262,7 +2262,7 @@
       "later"
      ],
      [
-      "Plate and well block, made with the first batch",
+      "Plate and well block",
       "1",
       "$250-650",
       "later"
@@ -2292,7 +2292,7 @@
       "later"
      ],
      [
-      "Raspberry Pi 5 with SD card",
+      "Raspberry Pi 5, SD card and MCC HAT",
       "1 + 1",
       "$100-140 + $153-199",
       "later: $110 + $22"
@@ -2648,7 +2648,7 @@
      "Assumption",
      "Value",
      "If wrong",
-     "Rank or row"
+     "Ref."
     ],
     "rows": [
      [
