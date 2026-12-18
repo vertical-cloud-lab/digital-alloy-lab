@@ -766,11 +766,11 @@ targets:
       with built-in manifolds and cooling channels (2024).
     role_to_approach: Engine and fluid systems lead or additive manufacturing lead, Kent
     email_hook: >-
-      Stoke prints the copper thrust chambers of its 24-thruster LOX/hydrogen upper-stage engine in-house, so you know
-      which of these features matter.
+      Stoke worked with QuesTek on a printable, burn-resistant nickel superalloy for its Zenith engine (2025), so you
+      know what a new alloy must prove.
     gain: >-
-      Process and alloy data for small printed LOX/H2 injector elements from monitored builds, without tying up its
-      own printers.
+      Small-lot alloy screening and process data for printed injector elements in LOX/H2 and oxygen-rich service, from
+      monitored builds, without tying up its own printers.
     letter_part: >-
       Printed LOX/H2 injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
       annular gaps, modeled on NASA MSFC's PC020)
@@ -779,8 +779,10 @@ targets:
       stage is built to be reused, so few engines are made a year
     letter_qualification_route: Stoke's own engine acceptance, with hot fire at its Moses Lake test site
     letter_they_provide: Element requirements and acceptance criteria; drawings unlikely
-    likelihood: 2
-    likelihood_reason: Prints its thrust chambers in-house; no regional or BYU link found.
+    likelihood: 3
+    likelihood_reason: >-
+      Prints in-house, but QuesTek developed a printable superalloy for its Zenith engine (2025); no regional or BYU
+      link found.
     value: 4
     value_reason: >-
       Makes a LOX/H2 engine, the anchor's propellants, with 24 thrusters whose injector design it reworked in 2025.
@@ -790,13 +792,19 @@ targets:
     - https://www.stokespace.com/nova/
     - https://3dprint.com/308305/stoke-space-deploys-solukons-automated-depowdering-solution-for-reusable-rockets/
     - https://www.stokespace.com/news/
+    - >-
+      https://www.prnewswire.com/news-releases/questek-innovations-delivers-breakthrough-burn-resistant-alloy-for-stoke-spaces-reusable-rocket-engines-302418536.html
     notes: >-
-      The 2024 depowdering article quotes Stoke's head of engine and fluid systems on depowdering, not on injectors,
-      so the row gives the role only. Stage 1's engine burns LNG and LOX in a full-flow staged-combustion cycle (Nova
-      page). Stoke's news page (Dec 2026) lists Nova Stage 1 proto-qualification testing (Jun 2026), a multi-launch
-      agreement with Planet (Nov 2026) and its pathfinder reaching the launch site (Nov 2026). Not confirmed: whether
-      Stoke prints its injectors, and in what alloy (the 2024 article names only the copper thrust chambers). Read 18
-      Dec 2026.
+      Score change 18 Dec: likelihood 2 to 3 after QuesTek's release of 2 Apr 2025 (PR Newswire), which says QuesTek
+      developed, with Stoke, a nickel superalloy designed for additive manufacturing and for high-pressure,
+      high-temperature oxygen, 'fully qualified' for the Zenith engine's full-flow staged-combustion cycle and
+      'production-printable', in months with its ICMD software; the claims are QuesTek's, and the release quotes only
+      QuesTek staff. So Stoke has worked with an outside alloy developer, the kind of partner the lab would be. The 2024 depowdering article
+      quotes Stoke's head of engine and fluid systems on depowdering, not on injectors, so the row gives the role
+      only. Stage 1's engine burns LNG and LOX in a full-flow staged-combustion cycle (Nova page). Stoke's news page
+      (Dec 2026) lists Nova Stage 1 proto-qualification testing (Jun 2026), a multi-launch agreement with Planet (Nov
+      2026) and its pathfinder reaching the launch site (Nov 2026). Not confirmed: whether Stoke prints its injectors,
+      and in what alloy (the 2024 article names only the copper thrust chambers). Read 18 Dec 2026.
   - part_id: P1-injector
     target: Firefly Aerospace
     unit_or_program: Reaver and Lightning engines (Alpha) and Miranda engines (Eclipse)

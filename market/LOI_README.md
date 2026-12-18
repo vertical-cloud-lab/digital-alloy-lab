@@ -68,9 +68,10 @@ Companies only (the `sector` column; issue 568 asks for letters "more on the com
 
 - **P1:** no Utah injector maker was found. The nearest are Ursa Major, Sierra Space (which sells LOX and hydrogen
   hot-fire time) and Agile in Colorado; USU's Propulsion Research Laboratory could test subscale injectors in Utah.
-  The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Stoke, Blue Origin) print in-house, so
-  they rank low. NASA's own tests make the case for new injector alloys: an Inconel 625 injector eroded heavily after
-  10 starts, while printed GRX-810 ones ran up to 84 (Jun 2026).
+  The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Blue Origin) print in-house, so they rank
+  low; Stoke (12) does too, but QuesTek developed a printable superalloy for its Zenith engine (2025). NASA's own
+  tests make the case for new injector alloys: an Inconel 625 injector eroded heavily after 10 starts, while printed
+  GRX-810 ones ran up to 84 (Jun 2026).
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about. Nationally, Moog has printed and
@@ -136,9 +137,9 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
+- **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed eleven
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 354 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 355 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
