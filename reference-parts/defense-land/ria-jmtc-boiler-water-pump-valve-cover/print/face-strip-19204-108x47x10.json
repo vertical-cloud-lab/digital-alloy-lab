@@ -1,0 +1,35 @@
+{
+ "slug": "ria-jmtc-boiler-water-pump-valve-cover",
+ "piece": "face-strip-19204-108x47x10",
+ "scale": 1.0,
+ "tests": "a full-size strip of the flange face through the raised '19204' (the CAGE code), 10 mm deep: the machined rim, the 3 mm recessed as-printed band and its 19 mm characters raised 1.5 mm, which test lettering on a downward-facing recess when printed face down, or plain relief face up (the real cover is printed stainless; FT-1 prints it in 316L)",
+ "extent_mm": [
+  108.0,
+  47.0,
+  10.0
+ ],
+ "volume_mm3": 41546.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -43,
+  "x1": 65,
+  "y0": 131,
+  "y1": 178,
+  "z0": -1,
+  "z1": 10,
+  "view": [
+   0.5,
+   -0.6,
+   -1.0
+  ]
+ }
+}

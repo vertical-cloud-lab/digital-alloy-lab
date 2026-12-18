@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE / "_lib"))
 import cadquery as cq  # noqa: E402
 from refpart import _vtk_render, ft1_fit  # noqa: E402
 
-# name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
+# name, kind ("whole" | "box" | "cyl"), params (model mm; an optional "view" sets the preview direction), scale, what it tests
 SECTIONS = {
     "ria-jmtc-m249-sight-adjustment-tool": [
         ("whole-part", "whole", {}, 1.0,
@@ -153,6 +153,13 @@ SECTIONS = {
          "hole's axis vertical), the side walls left beside it and the chamfered octagon corners (the real tool is "
          "wire-laser DED 17-4PH, machined; FT-1 prints the geometry in 316L or 17-4PH)"),
     ],
+    "ria-jmtc-boiler-water-pump-valve-cover": [
+        ("face-strip-19204-108x47x10", "box", dict(x0=-43, x1=65, y0=131, y1=178, z0=-1, z1=10, view=(0.5, -0.6, -1.0)), 1.0,
+         "a full-size strip of the flange face through the raised '19204' (the CAGE code), 10 mm deep: the machined "
+         "rim, the 3 mm recessed as-printed band and its 19 mm characters raised 1.5 mm, which test lettering on a "
+         "downward-facing recess when printed face down, or plain relief face up (the real cover is printed "
+         "stainless; FT-1 prints it in 316L)"),
+    ],
     "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
         ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
          "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 "
@@ -206,7 +213,8 @@ def main(slugs):
                 if m.is_watertight:
                     m.export(stl)
             fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
-            img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
+            # a piece may set "view" in its params to show a feature on its underside; the cut ignores it
+            img, _ = _vtk_render(stl, tuple(p.get("view", (1.0, -1.2, 0.9))), size=(520, 420))
             import matplotlib
             matplotlib.use("Agg")
             import matplotlib.pyplot as plt
