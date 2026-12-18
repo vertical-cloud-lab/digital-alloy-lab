@@ -34,6 +34,12 @@ SECTIONS = {
          "a 20 x 20 mm column through the whole channel, both shells included (13 mm tall, D40 plate): the roof "
          "printed over the gyroid without supports, open at the four cut faces for powder removal"),
     ],
+    "ukaea-nottingham-lpbf-in718-gyroid-hive-test-structures": [
+        ("roof-and-gyroid-11mm", "hook", dict(x0=-15, x1=15, y0=-25, y1=25, z0=9, z1=20, angtol=0.6), 1.0,
+         "the full 30 x 50 mm body from 9 mm up to the tile line: the 3 mm roof, the top 8 mm of the 0.7 mm gyroid "
+         "sheets in 10 mm cells, the 2.5 mm side walls and the tops of the four thermocouple sleeves; open at both "
+         "ends and the bottom for powder removal; print it roof-down"),
+    ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
          "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "

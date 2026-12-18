@@ -49,6 +49,15 @@ def gyroid_level_for_thickness(thickness, cell, n=60):
     return thickness * gmean / 2.0
 
 
+def gyroid_level_for_fraction(fraction, cell, n=72):
+    """Level t such that the sheet |f| <= t fills the given volume fraction of a cell (bisection on an n^3 grid)."""
+    a, b, c = cell
+    g = np.linspace(0, 1, n, endpoint=False)
+    X, Y, Z = np.meshgrid(g * a, g * b, g * c, indexing="ij")
+    af = np.abs(gyroid(X, Y, Z, cell)).ravel()
+    return float(np.quantile(af, fraction))
+
+
 def _rdp(pts, eps):
     """Ramer-Douglas-Peucker on an open polyline (N x 2)."""
     if len(pts) < 3:
@@ -97,8 +106,10 @@ def _ring(pts, eps):
     return [(float(x), float(y)) for x, y in ring]
 
 
-def layer_polygons(xr, yr, z, cell, level, res=0.1, eps=0.02, phase=(0.0, 0.0, 0.0)):
-    """Filled polygons (outer ring, [hole rings]) of the sheet |f| <= level at height z, clipped to the rectangle."""
+def layer_polygons(xr, yr, z, cell, level, res=0.1, eps=0.02, phase=(0.0, 0.0, 0.0), keepout=()):
+    """Filled polygons (outer ring, [hole rings]) of the sheet |f| <= level at height z, clipped to the rectangle.
+
+    keepout: circles (x, y, r, z0, z1) left empty (for sleeves or holes that pass through the lattice)."""
     import contourpy
     nx = max(int(round((xr[1] - xr[0]) / res)) + 1, 3)
     ny = max(int(round((yr[1] - yr[0]) / res)) + 1, 3)
@@ -106,6 +117,10 @@ def layer_polygons(xr, yr, z, cell, level, res=0.1, eps=0.02, phase=(0.0, 0.0, 0
     ys = np.linspace(yr[0], yr[1], ny)
     Xg, Yg = np.meshgrid(xs, ys)
     g = np.abs(gyroid(Xg, Yg, z, cell, phase)) - level
+    for cx, cy, cr, cz0, cz1 in keepout:
+        if cz0 <= z <= cz1:
+            d = cr - np.hypot(Xg - cx, Yg - cy)  # > 0 inside the circle
+            g = np.maximum(g, d)
     gen = contourpy.contour_generator(xs, ys, g, fill_type=contourpy.FillType.OuterOffset)
     pts_list, offs_list = gen.filled(-1e9, 0.0)
     polys = []
@@ -212,7 +227,7 @@ def _face(outer, holes, spline=False, bounds=None, step=0.6):
 
 
 def gyroid_sheet_layers(xr, yr, zr, cell, level, dz=0.5, res=0.1, eps=0.02, phase=(0.0, 0.0, 0.0), spline=False,
-                        step=0.6, fuse=False):
+                        step=0.6, fuse=False, keepout=()):
     """Stair-stepped sheet-gyroid solid filling the box xr x yr x zr (mm), as one compound of layer prisms.
 
     spline=True traces each ring with B-splines through points `step` mm apart, and straight lines where the ring runs
@@ -223,7 +238,7 @@ def gyroid_sheet_layers(xr, yr, zr, cell, level, dz=0.5, res=0.1, eps=0.02, phas
     h = (zr[1] - zr[0]) / nlay
     for k in range(nlay):
         z0 = zr[0] + k * h
-        for outer, holes in layer_polygons(xr, yr, z0 + h / 2, cell, level, res, eps, phase):
+        for outer, holes in layer_polygons(xr, yr, z0 + h / 2, cell, level, res, eps, phase, keepout):
             try:
                 f = _face(outer, holes, spline, (xr[0], xr[1], yr[0], yr[1]), step)
                 s = cq.Solid.extrudeLinear(f, cq.Vector(0, 0, h)).translate(cq.Vector(0, 0, z0))

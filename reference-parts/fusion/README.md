@@ -143,7 +143,6 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
   *Employing additive manufacturing for fusion high heat flux structures* (thesis, 2018), as summarized in
   [`edison/blanket-structural-steels/answer.md`](edison/blanket-structural-steels/answer.md) (entries 16-19). The
   copper-tungsten HIVE comparator that was tested is the AMAZE element in the catalog.
-- UKAEA HIVE Inconel 718 gyroid and pin-fin cooling articles: no heat-flux test found.
 - Forschungszentrum Jülich E-PBF tungsten monoblocks: demonstrators only.
 - DTT ECRH: a second LPBF CuCrZr transmission-line mirror with TPMS cooling, made to study printability and powder
   removal, and an AM AISI 316 launcher mirror (M2) with a TPMS layer that was analyzed but not heat-tested; the team
