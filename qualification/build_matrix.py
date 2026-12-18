@@ -578,7 +578,7 @@ add(P, "P2-T10", "part", "review", "G5", "", "Range-safety and qualification dat
 # Scope, as for P1: the program ends with the part's own tests (pressure, flow, vibration, the combustor
 # and coking rigs) and the compliance findings on them. The engine-level tests (33.87 endurance, 33.90
 # initial maintenance inspection, teardown) belong to the engine program and are not counted here, as
-# P1's engine-level hot fire is not (DAL PR 629, consistency check C9). Until commit a92010e, row P3-T09
+# P1's engine-level hot fire is not (DAL PR 629, consistency check C9). Up to commit a92010e, row P3-T09
 # carried a notional engine share ($2M-$20M, rate R-ENGINE); README, "Engine-level tests".
 # =============================================================================================
 P = "P3-fuelnozzle"

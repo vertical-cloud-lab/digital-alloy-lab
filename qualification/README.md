@@ -89,7 +89,7 @@ build modules for tensile bars ([PR 562](https://github.com/vertical-cloud-lab/d
 | Surface roughness | Keyence VHX-7000 (focus variation) | Yes |
 | Printing | FT-1 (AlSi10Mg first, 316L); Aconity MIDI at the University of Utah (170 mm plate, 200-1,000 W, open parameters) | FT-1: `P6-horn` and FT-1 coupon pieces. Aconity MIDI could print the injector face, nozzle tip and both brackets for development; none of the six parts' qualification builds would be on a qualified production machine at BYU today. |
 | Heat treatment | Lab furnaces above | Stress relief of aluminum yes; HIP, and vacuum heat treatment of titanium and nickel to aerospace specs (AMS 2801, AMS 2774), outside |
-| Proof, leak, burst, pressure cycling, vibration, thermal vacuum, hot fire, combustor rigs, engine tests, millimeter-wave ranges | None | Outside |
+| Proof, leak, burst, pressure cycling, vibration, thermal vacuum, hot fire, combustor rigs, millimeter-wave ranges | None | Outside |
 
 BYU's share of the cost is small for every part except the two that FT-1 and the BYU frames can carry
 (`P6-horn`, and the brackets' coupon and static tests): see the [who-runs-it figure](figures/who_runs_it.png).
@@ -139,7 +139,7 @@ LOX/CH4 main injectors) would need.
   - acceptance hot fire of every engine.
 
   The matrix counts the component-level hot fire of two units; the engine-level campaign belongs to the engine
-  program.
+  program ([Engine-level tests](#engine-level-tests-p1-and-p3)).
 
 **Reduced route.** A second supplier registers its QMP to an existing IN625 MPS (6030 Table 17). That takes only
 Table 13's QMP-A counts: 15 tensile, 5 restart tensile, 10 HCF, 5 LCF, 5 restart fatigue, 3 KIc, 6 elevated- or
@@ -245,7 +245,7 @@ years for Ti-6Al-4V on one machine model (see [Costs](#costs-and-durations-how-t
 ### `P3-fuelnozzle`: GE LEAP fuel nozzle tip (CoCr), printed as the Delavan exit end
 
 **The real part.** GE's LEAP fuel nozzle tip replaced 20 welded parts with one printed cobalt-chrome piece:
-25% lighter and five times more durable, by GE's account, with 19 nozzles per engine. It was certified with the
+25% lighter and five times more durable, by GE's account, with 18 or 19 nozzles per engine. It was certified with the
 LEAP-1A engine type certificate (joint EASA and FAA, 20 November 2015), after 34 test engines ran more than 6,500 h
 and 13,450 cycles. GE notes that every new machine has to be calibrated to the material, and that the procedure is
 repeated each time a machine is added. Nozzle-level test counts, allowables and FAA issue papers are not public.
@@ -279,13 +279,22 @@ Aircraft Engine Parts*, June 2023).
   planned counts use MMPDS Volume II's C-basis (T99) sampling: 100 per orientation from 10 powder heats, 20 lots,
   5 machines and 20 builds.
 
+**Scope, as for `P1`.** The matrix counts the part's own tests: proof, flow, burst and vibration of the tips, the
+combustor rig and the coking rig, and the FAA's compliance findings on them (P3-T10). The engine-level tests of
+33.87 and 33.90 belong to the engine program and are not counted, just as P1's engine-level hot fire is not
+([Engine-level tests](#engine-level-tests-p1-and-p3)).
+
 **Reduced route.** A change to an existing type design, with component tests carrying the substantiation and an
 S-basis-size coupon set (30 per property from 3 heats, 3 lots, 3 machines and 3 builds). The precedent is the
 GE90-94B T25 sensor housing. It is also cobalt-chrome and was the first printed part FAA-certified in a GE
 commercial engine: final design in October 2014, certification in February 2015, retrofit to more than 400 engines.
 
-**Where the money goes.** Rig and engine testing dominate. The engine row is a notional share of an engine
-program, because the nozzle's share cannot be separated out, so it is the least certain number in the matrix.
+**Where the money goes.** The two rigs are almost half of it: the combustor rig ($850k in the mid case, priced from
+NASA Glenn's full-annular campaign) and the coking rig ($350k). Validating the process on five machines comes next
+(machine qualification, builds, heat treatment and the CT technique, about $540k), then the material tests at MMPDS
+Volume II C-basis scale (about $400k). Up to commit `a92010e` the matrix also counted a notional share of the engine
+tests (row P3-T09, $2M-$20M), which put P3 at $13.6M in the mid case. It is now outside the totals, as P1's
+engine-level campaign always was ([Engine-level tests](#engine-level-tests-p1-and-p3)).
 
 <!-- BEGIN generated: specimens P3-fuelnozzle -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
@@ -455,9 +464,10 @@ not fracture critical.
 - Elsewhere: CT on the University of Utah's Versa 620; the millimeter-wave range, vibration and thermal vacuum go
   outside.
 
-**Tie to [issue 279](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/279).** A 319-type alloy in place
-of AlSi10Mg would need its own powder acceptance and QMP-C. Class C asks for no allowables, so the alloy change costs
-a few tensile bars and builds, not a database.
+**Tie to [issue 480](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/480)
+([PR 481](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/481)).** There the lab atomizes a 319-type
+Al-Si-Cu alloy for an outside academic group. Printed in place of AlSi10Mg, it would need its own powder acceptance
+and QMP-C. Class C asks for no allowables, so the alloy change costs a few tensile bars and builds, not a database.
 
 <!-- BEGIN generated: specimens P6-horn -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
@@ -553,8 +563,8 @@ for program costs and timelines, but two of its specimen claims fail against the
   rate it used.
 - **BYU and outside.** For `BYU+outside` rows the low cost is BYU's (internal rates, student labor), and the high
   cost is an accredited lab's.
-- **Rows priced as a whole.** Machine qualification, finishing trials, reviews and the engine share are each priced
-  as a whole, with the reasoning in `estimate_method`.
+- **Rows priced as a whole.** Machine qualification, finishing trials and reviews are each priced as a whole, with
+  the reasoning in `estimate_method`.
 - **Durations** are lab queue plus run time, by judgment. Published anchors:
   - Measurlabs quotes two weeks for tensile.
   - Commercial fatigue programs take 4 to 12 weeks.
@@ -578,8 +588,28 @@ for program costs and timelines, but two of its specimen claims fail against the
 
 The matrix's totals sit inside these ranges. `P2-tank` and `P4-pylonbracket` come close to the NPS figure for one
 titanium part on one machine. `P1-injector` is higher because Class A1 asks for a lot-mature property set, special
-NDE and hot fire. `P3-fuelnozzle` is far higher because of rig and engine testing, and a full MMPDS database like
-JMADD's would add about $4M to any of them.
+NDE and hot fire. `P3-fuelnozzle` is higher again, mostly because of its two rigs, and a full MMPDS database like
+JMADD's would add about $4M to any of them. Neither engine part counts engine-level tests
+([Engine-level tests](#engine-level-tests-p1-and-p3)).
+
+## Engine-level tests (P1 and P3)
+
+Two of the six parts go into engines: the injector (`P1`) and the fuel nozzle tip (`P3`). For both, the matrix
+stops at the part's own tests and the certifying authority's findings on them. The engine-level campaign that
+follows belongs to the engine program, and neither part's totals include it. Up to commit `a92010e`, `P3` carried a
+notional share of it and `P1` did not; consistency check C9 of the issue 568 synthesis
+([PR 629](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/629)) found the mismatch, and `P3` is now
+scoped as `P1` is.
+
+| Part | Last part-level tests in the matrix | Engine-level tests left to the engine program | What a real engine program ran | The part's share (not in the totals) |
+|---|---|---|---|---|
+| `P1-injector` | hot fire of two units (P1-T07), qualification pressure test (P1-T11), qualification review (P1-T09) | NASA-STD-5012C qualification hot fire to twice the service life on 6 engines for a pump-fed engine (at least 1 for a pressure-fed one); acceptance hot fire of every engine | no public program figure found | not estimated |
+| `P3-fuelnozzle` | burst (P3-T11), vibration (P3-T06), combustor rig (P3-T07), coking rig (P3-T08), FAA compliance findings (P3-T10) | 14 CFR 33.87 150-h endurance test (a 6-h sequence run 25 times), 33.90 initial maintenance inspection test, teardown | LEAP-1A type certificate: 34 engines, more than 6,500 h and 13,450 cycles; GE9X: 9 engines, about 5,000 h and 8,000 cycles | a notional $2M-$20M and 120-365 days (`R-ENGINE` in [`rates.csv`](rates.csv)); no public figure separates a nozzle's share |
+
+With that notional share added back, `P3` would take 395 / 768 / 1,140 days and cost $2.9M / $13.6M / $24.3M (low /
+mid / high), against 275 / 525 / 775 days and $870k / $2.6M / $4.3M without it. A new nozzle in an existing engine
+may need much less engine testing than a new engine's type certificate: the GE90 T25 housing went through as a change
+to the type design in about four months.
 
 ## Alternates considered
 
@@ -599,7 +629,7 @@ IDs.
   - The backshell flew first and fits FT-1 full size, but its route runs through the Navy's Strategic Systems
     Programs and is not public.
   - The horn's route is public (GEVS, and the NASA-STD-6030 or ECSS-Q-ST-70-80C classes), NIST published its RF
-    measurements, and it ties to FT-1's AlSi10Mg and to issue 279.
+    measurements, and it ties to FT-1's AlSi10Mg and to the 319-type alloy of issue 480.
 
 ## Limits
 
@@ -611,6 +641,8 @@ IDs.
   path. First AM qualifications rarely pass every gate the first time.
 - **One part number, one machine (except `P3`), one powder supplier.** A second machine or powder source needs its
   own machine qualification and an equivalence check against the first; that check is what the reduced counts are.
+- **No engine-level tests.** The injector's and the nozzle tip's engine-level campaigns belong to the engine program
+  and are not in the totals ([Engine-level tests](#engine-level-tests-p1-and-p3)).
 - **Some rows are only needed in some cases**: hydrogen and LOX compatibility, the brackets' damage-tolerance
   coupons, the kick bracket's durability test. They are in the totals, and a program that shows it does not need
   them saves their cost.
