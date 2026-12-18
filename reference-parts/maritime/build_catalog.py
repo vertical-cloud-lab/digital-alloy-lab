@@ -234,7 +234,8 @@ def main():
               "**C** figures or photos scaled from a known dimension, **D** an envelope or plausible shape. Fields the "
               "row's sources don't give are listed under *Not stated in the cited sources* (in the CSV the cell says "
               "so); where the size or mass is missing, the reconstruction's own value is given instead, marked "
-              "(est.) with the model's grade.\n")
+              "(est.) with the model's grade. Where a part's requirements are not stated, the README's *Service conditions by "
+              "system* table gives the conditions and standards its system is held to (system-level, not part-level).\n")
     def counts(key, title):
         c = Counter(o[key] for o, _, _ in out_rows)
         md.append(f"\n**By {title}:** " + ", ".join(f"{k} {v}" for k, v in c.most_common()) + "\n")
@@ -269,7 +270,11 @@ def main():
             if v and k not in ("system_category",) and k not in blanks:
                 md.append(f"- **{label}:** {v}")
         if blanks:
-            md.append("- **Not stated in the cited sources:** " + "; ".join(BLANK_LABELS.get(k, labels[k].lower()) for k in blanks))
+            # maritime copy: rows whose sources give no requirements point to the system-level table in the README
+            sysnote = (" (the conditions this part's system is held to are in the README's [service conditions by system]"
+                       "(README.md#service-conditions-by-system))") if any(k.startswith("req_") for k in blanks) else ""
+            md.append("- **Not stated in the cited sources:** " + "; ".join(BLANK_LABELS.get(k, labels[k].lower()) for k in blanks)
+                      + sysnote)
         md.append(f"- **FT-1:** {o['ft1_fit']}" + (f"; {o['ft1_scale_or_section']}" if o["ft1_scale_or_section"] else ""))
         if o["ft1_fine_features"]:
             md.append(f"- **Fine features:** {o['ft1_fine_features']}")
