@@ -224,15 +224,18 @@ targets:
     - >-
       https://www.agilespaceindustries.com/press/agile-space-industries-expands-leadership-structure-to-support-next-phase-of-growth
     - https://patents.google.com/patent/US20240401547A1/en
+    - https://www.agilespaceindustries.com/manufacturing
     notes: >-
       Propellants on Agile's stands are hypergolic (hydrazine, MMH, MON, M20), not LOX/H2, so a LOX/GH2 injector face
-      could not be hot-fired there as is; Open: whether Agile Additive still prints for the company, and whether Agile
-      would print coupons. Pearson spoke on the printed AX19 preburner (Nov 2023); he was still CEO in Sep 2026. Value
-      lowered from 4 to 3 for the propellant mismatch and no volume source. The patent application is US 2024/0401547
-      A1 (priority Aug 2021, published 5 Dec 2024, assigned to Agile Space Industries; read in part on Google
-      Patents): an injector additively manufactured integral with the combustion chamber, with propellant management
-      structures, cold- and hot-fire tests that measure thrust and impulse, and MMH among the propellants. Also a P2
-      target (it makes tanks).
+      could not be hot-fired there as is; Agile's manufacturing page (read 18 Dec 2026) places its metal printing in
+      Mt. Pleasant, PA, where Tronix3D (renamed Agile Additive) was, says all its thruster designs use additive
+      manufacturing, and lists printed chambers, reactors, injectors, nozzles and thin-wall pressure vessels. Open:
+      whether Agile would print coupons. Pearson spoke on the printed AX19 preburner (Nov 2023); he was still CEO in
+      Sep 2026. Value lowered from 4 to 3 for the propellant mismatch and no volume source. The patent application is
+      US 2024/0401547 A1 (priority Aug 2021, published 5 Dec 2024, assigned to Agile Space Industries; read in part on
+      Google Patents): an injector additively manufactured integral with the combustion chamber, with propellant
+      management structures, cold- and hot-fire tests that measure thrust and impulse, and MMH among the propellants.
+      Also a P2 target (it makes tanks).
   - part_id: P1-injector
     target: Sierra Space
     unit_or_program: >-
@@ -721,13 +724,15 @@ targets:
     - >-
       https://www.agilespaceindustries.com/press/agile-space-industries-expands-leadership-structure-to-support-next-phase-of-growth
     - https://patents.google.com/patent/US20240401547A1/en
+    - https://www.agilespaceindustries.com/manufacturing
     notes: >-
       Its tanks are piston-to-stem (anti-slosh) types, not vane PMDs. Its patent application US 2024/0401547 A1
       (published 5 Dec 2024; read in part on Google Patents) gives the piston tank a machined wrought titanium barrel,
       a machined piston and Ti-6Al-4V domes, so its tanks are machined, not printed; a printed Ti-6Al-4V dome is the
-      lab's own idea to raise. Pearson described the piston tank to Payload (Feb 2026) and was still CEO in Sep 2026;
-      the P1 row cites him on printed preburners. Value lowered from 4 to 3: 'volume' and 'owns test capability' were
-      overstated for tanks. Open: whether Agile can pressure-test tanks.
+      lab's own idea to raise. Its manufacturing page (read 18 Dec 2026) does list thin-wall pressure vessels among
+      the parts it prints in Mt. Pleasant, PA, without naming a tank. Pearson described the piston tank to Payload
+      (Feb 2026) and was still CEO in Sep 2026; the P1 row cites him on printed preburners. Value lowered from 4 to 3:
+      'volume' and 'owns test capability' were overstated for tanks. Open: whether Agile can pressure-test tanks.
   - part_id: P2-tank
     target: True Anomaly
     unit_or_program: Jackal autonomous orbital vehicle; GravityWorks factory
