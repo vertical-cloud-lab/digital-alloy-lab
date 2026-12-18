@@ -1,0 +1,165 @@
+slug: wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves
+part: Piston head of a large-bore two-stroke engine, ring grooves rebuilt by robotized laser cladding (Wärtsilä
+  QuantiServ QS 50K, 2018)
+catalog_id: wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves
+generated_utc: '2026-12-18T15:49:59Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the class's envelope (pistons often 1 m across, up to 1,400 kg) and names the clad surfaces
+    (the ring grooves), so a typical crown of that envelope is drawn (a stated envelope and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Robotized powder laser cladding (DED) of the piston ring grooves, in place of hard chromium plating; machined
+  after cladding (est.)
+material: HSLA steel
+sources:
+  S1:
+    title: Doubling the lifetime of a piston head
+    org: Wärtsilä (company article)
+    date: '2018-03-29'
+    url: https://www.wartsila.com/insights/article/doubling-the-lifetime-of-a-piston-head
+    license: copyrighted, cited only
+    used_for: QS 50K, by 'robotised laser cladding technology', 'fuses a new and longer lasting coating to the surface
+      of the piston ring grooves', applied 'as a powder and fused with lasers', for piston heads disassembled from
+      an engine 'even non-Wärtsilä ones'; pistons 'often one-metre in diameter and weigh up to 1,400 kg'; tested
+      on a container ship and in power plants in Jamaica and the Canary Islands, where after '15,000 running hours,
+      the results are very promising' ('excellent running behaviour and very low piston wear rates'); 'QS 50K stands
+      for minimum 50,000 hours', against about 24,000 hours for chromium-6 plating; two-year warranty; 'The coating
+      procedure takes one day'; developed at the Reconditioning knowledge centre in Kruiningen, the Netherlands,
+      and offered in Dubai, Shanghai, Singapore, Canada and Genoa in 2018-2019
+  S2:
+    title: QuantiServ introduces robotised laser technology that drastically increases the lifespan of 2-stroke
+      engine pistons
+    org: Wärtsilä (press release)
+    date: '2018-01-15'
+    url: https://www.wartsila.com/media/news/15-01-2018-quantiserv-introduces-robotised-laser-technology-that-drastically-increases-the-lifespan-of-2-stroke-engine-pistons-2100946
+    license: copyrighted, cited only
+    used_for: '''recondition large bore 2-stroke engine pistons using robot-controlled lasers''; it ''replaces the
+      old chromium layer''s galvanic application'' and causes ''less thermal shock to the base material''; ''We
+      have field-tested the new technology on container vessels, and after 15,000 running hours, the results are
+      very promising''; available in a number of Wärtsilä''s remanufacturing workshops in 2018 (also reported by
+      The Maritime Executive, 2018-01-15)'
+dimensions:
+  D:
+    value: 1000.0
+    unit: mm
+    source: 'S1 stated: pistons ''often one-metre in diameter'''
+    uncertainty: +-15 % (often)
+  mass:
+    value: 1400.0
+    unit: kg
+    source: 'S1 stated: ''weigh up to 1,400 kg'' (an upper bound; used to check the model)'
+    uncertainty: upper bound
+  H:
+    value: 450.0
+    unit: mm
+    source: 'est.: crown height'
+    uncertainty: +-25 %
+  cav_d:
+    value: 800.0
+    unit: mm
+    source: 'est.: cooling space under the crown, open below'
+    uncertainty: +-15 %
+  cav_h:
+    value: 350.0
+    unit: mm
+    source: 'est.: cooling space height, leaving a 60 to 100 mm crown'
+    uncertainty: +-20 %
+  dish:
+    value: 40.0
+    unit: mm
+    source: 'est.: depth of the crown''s shallow combustion dish'
+    uncertainty: +-50 %
+  dish_d:
+    value: 800.0
+    unit: mm
+    source: 'est.: dish diameter'
+    uncertainty: +-15 %
+  n_grooves:
+    value: 4
+    unit: count
+    source: 'est.: ring grooves (often four or five on large two-stroke pistons)'
+    uncertainty: 4 to 5
+  top_land:
+    value: 60.0
+    unit: mm
+    source: 'est.: crown top to the first groove'
+    uncertainty: +-40 %
+  groove_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: ring groove height'
+    uncertainty: +-30 %
+  groove_pitch:
+    value: 45.0
+    unit: mm
+    source: 'est.: groove to groove'
+    uncertainty: +-30 %
+  groove_depth:
+    value: 25.0
+    unit: mm
+    source: 'est.: radial depth of each groove'
+    uncertainty: +-30 %
+plausible_features:
+- a 1,000 mm crown 450 mm tall with an 800 mm cooling space under it and a 40 mm dish on top (not stated)
+- four ring grooves 20 mm high and 25 mm deep at 45 mm pitch below a 60 mm top land
+- no piston rod flange, bolt holes or cooling-oil passages drawn
+- crown steel drawn as HSLA steel (7.85 g/cm3); large two-stroke crowns are usually CrMo steel (not stated)
+pins_down:
+- robotized laser cladding of the piston ring grooves of large-bore two-stroke engines, replacing chromium plating
+  (S1, S2)
+- pistons 'often one-metre in diameter and weigh up to 1,400 kg' (S1)
+- field-tested on a container ship for 15,000 running hours with very low wear; minimum 50,000 hours claimed against
+  about 24,000 for chromium-6 plating; two-year warranty; one day to coat (S1, S2)
+still_guessed:
+- the crown's shape and every size but the diameter
+- the cladding alloy and thickness
+- which engines were field-tested
+model:
+  bbox_mm:
+  - 1000.0
+  - 1000.0
+  - 450.0
+  volume_mm3: 164656399.3
+  valid_solid: true
+  mass_g_in_original_material: 1292552.7
+  mass_g_in_AlSi10Mg: 439632.6
+  stl_triangles: 4714
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0244
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1000.0
+      - 1000.0
+      height_mm: 450.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0333
+      up_axis: z
+      footprint_dia_mm: 1000.0
+      height_mm: 450.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0208
+      up_axis: z
+      footprint_dia_mm: 1000.0
+      height_mm: 450.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves.step
+  stl: wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves.stl
+  render: render.png
+notes: The sources name no vessel, engine or class society. The same coating was tested in two power plants (S1);
+  only the container ship counts here.
+section_suggestion: a full-size 11 mm radial slab through one clad ring groove and its lands (about 100 x 50 x 11
+  mm) fits T3

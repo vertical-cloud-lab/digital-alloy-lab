@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-129 reconstructions of the 129 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+130 reconstructions of the 130 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 88.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 89.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -539,7 +539,7 @@ Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/
 
 ## machinery
 
-19 parts.
+20 parts.
 
 ### MAN marine engine cooling-water manifold (elbow distributor), LPBF bronze re-make by Replique
 
@@ -604,6 +604,14 @@ Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa64
 **Grade D** · High-pressure cold spray repair (VRC Gen III, 45 degree nozz · Al 6061 · 220 × 220 × 250 mm · FT-1: 0.068x on D40 · status: Qualified as an approved repair and in service (2015-2016) [ · regulator: NAVSEA · [`psns-navy-valve-actuator-6061-cold-spray-bore-repair/`](psns-navy-valve-actuator-6061-cold-spray-bore-repair/RECONSTRUCTION.md)
 
 Sources: [S1](https://asm.confex.com/asm/itsc15/webprogram/Paper39053.html) Navy valve actuator repair using cold spray (Widener, Hrabe, Stamey, Hoiland, Carter, Cham · [S2](https://doi.org/10.1007/s11666-015-0366-4) Application of high-pressure cold spray for an internal bore repair of a Navy valve actuat
+
+### Piston head of a large-bore two-stroke engine, ring grooves rebuilt by robotized laser cladding (Wärtsilä QuantiServ QS 50K, 2018)
+
+[<img src="wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves/render.png" width="640" alt="render of wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves">](wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves/RECONSTRUCTION.md)
+
+**Grade D** · DED (robotized powder laser cladding of the ring grooves) [S · HSLA steel · 1000 × 1000 × 450 mm · FT-1: 0.033x on D40 · status: In service: field-tested 15,000 running hours on a container · regulator: none stated · [`wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves/`](wartsila-quantiserv-qs50k-two-stroke-piston-head-ring-grooves/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.wartsila.com/insights/article/doubling-the-lifetime-of-a-piston-head) Doubling the lifetime of a piston head · [S2](https://www.wartsila.com/media/news/15-01-2018-quantiserv-introduces-robotised-laser-technology-that-drastically-increases-the-lifespan-of-2-stroke-engine-pistons-2100946) QuantiServ introduces robotised laser technology that drastically increases the lifespan o
 
 ### Helicopter hangar door valve subplate (DDG 86, 91, 103): typical D05-size four-port hydraulic subplate (stand-in, 316L)
 

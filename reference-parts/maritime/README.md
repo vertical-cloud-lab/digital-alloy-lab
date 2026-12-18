@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 129 cataloged parts, each with a reconstruction (grade B 6, C 35, D 88; the aerospace catalog is 59 % grade D, this one 68 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
+**Status (18 December 2026):** 130 cataloged parts, each with a reconstruction (grade B 6, C 35, D 89; the aerospace catalog is 59 % grade D, this one 68 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
 <!-- status:end -->
 
 ## Layout
@@ -200,6 +200,7 @@ different ships. The close-up on the right has its own scale bar.
 | MarineShaft's nine thruster seal flanges (laser cladding, re-machined to size) and a rudder blade's micro-welded scratches | no ship, material or size given for the flanges; micro welding is a weld repair, not additive | [Ship Technology](https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/repair-cases-laser-cladding-micro-welding) |
 | Metalock Engineering's mobile laser cladding of a cargo ship's two rudder bearing seats, on site in dry dock (February 2025), and of a marine engine's bearing-cap contact surfaces (May 2024) | no ship, engine, material, size or class approval given | [Metalock, bearing seats](https://www.metalockengineering.com/en/metalock-engineering-germany/metalock-in-action/repair-of-bearing-seats-mobile-laser-cladding), [bearing caps](https://www.metalockengineering.com/en/metalock-engineering-germany/metalock-in-action/contact-surfaces-of-bearing-caps-mobile-laser-cladding) |
 | The intermediate shaft (Ø390 x 7,450 mm) of the ferry M/F *Paglia Orba*, cold straightened with its propeller shaft (2021) | the article says the propeller shaft's journals were clad but not that the intermediate shaft was; the propeller shaft is cataloged | [FineEngineering, 2026-04-24](https://fineeng.eu/?p=41903) |
+| HMS *Protector*'s propeller shaft coupling end and its blades' sealing surfaces (MarineShaft, about 2020) | the coupling end was rebuilt by micro welding, a weld repair, not additive; the blades were only machined | [Ship Technology](https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/hdms-peter-willemoes-f362-2-uk-naval-hms-protector) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
@@ -409,7 +410,11 @@ and deck gear, and fixed two mesh problems:
   *Stena Saga*'s four Wärtsilä-Pielstick 12PC2.5V main engines, whose 12 liner sealing surfaces, about 6 mm under size,
   were rebuilt in situ with Inconel 625 (2020; no class named). All but the seal liners are grade D: their notes give at
   most a diameter, a length or a mass. Metalock Engineering's two marine laser-cladding cases (a cargo ship's rudder
-  bearing seats and an engine's bearing caps) name no ship, size or approval, so they are under *Screened out*. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
+  bearing seats and an engine's bearing caps) name no ship, size or approval, so they are under *Screened out*, as is
+  HMS *Protector*'s propeller shaft coupling end (micro welding). Engine makers' own cladding was searched too:
+  Wärtsilä's QuantiServ centers rebuild the ring grooves of large-bore two-stroke piston heads by robotized laser
+  cladding in place of chromium plating (QS 50K, 2018; field-tested for 15,000 running hours on a container ship), now
+  cataloged at grade D from the stated 1 m and 1,400 kg. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
   copies load. The nine thruster seal flanges and a rudder's micro-welded scratches are under *Screened out*.
 
 Still thin:
