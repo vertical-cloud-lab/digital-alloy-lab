@@ -124,13 +124,18 @@ support leg, whose print notes say a piece would not test anything useful.
 
 [`rank_print_candidates.py`](rank_print_candidates.py) scores every reconstruction on geometry grade, test or
 qualification status, FT-1 fit (whole part, scale or section), features near FT-1's limits and alloy;
-[`make_print_sections.py`](make_print_sections.py) holds the cuts. The ten above come from the top fourteen of that
-ranking. The ASDEX Upgrade liquid-tin module and the DTT ECRH mirror rank high but are listed in the second table: the
+[`make_print_sections.py`](make_print_sections.py) holds the cuts. The ten above come from the top seventeen of that
+ranking, rescored after the 2026-12-18 upgrades. The ASDEX Upgrade liquid-tin module and the DTT ECRH mirror rank high but are listed in the second table: the
 tin module's piece is a plain block, because its 1.5 mm porous layer isn't modeled, and the mirror's piece, a channel
 under a flat face, tests the same thing as the W7-X heat sink's. The DTT hog-horn antenna is a bench-tested design
 prototype, and the AMAZE copper element's piece is a flat face over a ligament, a baseline for surface finish rather
 than a feature test; both are in the second table. The EPOS frame takes tenth place because it is the one tested part
 made in AlSi10Mg (the CSX bobbin is AlSi10Mg too, but its model is an estimate and its arc only fits at 0.99x).
+The DIII-D lithium CPS (9th) and the KAERI mock-up (14th) entered the top fourteen with their upgrades but stay in the
+second table: the CPS piece draws the 1.5 mm porous cover solid, as the tin module's does, so it can't test the wicking
+the part was built for, and the KAERI piece, a block of a DED aluminum-bronze part with two 6 mm bores, has nothing a
+powder bed finds hard. The ORNL tube (15th) and the EPOS frame (tied 16th) keep their places for their match to FT-1's
+own alloys, 316L and AlSi10Mg.
 
 The list was redrawn twice on 2026-12-18. The first time, the JT-60SA row took CEA's published chevron design (grade B,
 was a D envelope), and the ORNL tube, the DIII-D horns and the EU-DEMO lattice target replaced the DIII-D capillary
