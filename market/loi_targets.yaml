@@ -3699,8 +3699,11 @@ targets:
     - >-
       https://3dprintingindustry.com/news/aerospace-defense-set-to-become-3d-systems-fastest-growing-industrial-business-247905/
     notes: >-
-      Thread 1 names 3D Systems among the bureaus printing RF parts for satellites (with Airbus); the Airbus work was
-      not checked here. Which site prints its RF flight parts was not found: the Littleton center is named for
+      Thread 1 names 3D Systems among the bureaus printing RF parts for satellites (with Airbus). Its RF page
+      describes qualified processes and passive RF parts, on a DMP Factory 500, for the large antenna array of Airbus
+      Defence and Space's first fully reconfigurable satellite, quoting Airbus's OneSat antenna program manager, and
+      process development, bridge production and technology transfer of printed patch antennas for Fleet Space (both
+      customers are abroad). Which site prints its RF flight parts was not found: the Littleton center is named for
       aerospace and defense application development and production (3D Printing Industry, 8 Jan 2026). The JPL antenna
       is from the RF page, which cites a 2021 IEEE book chapter. Frame the lab as a source of alloy and process data,
       not a rival printer. The page says its two production sites are AS/EN9100 certified.
