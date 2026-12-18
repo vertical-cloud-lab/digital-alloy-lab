@@ -142,10 +142,11 @@ Most public land-defense AM parts are field and depot spares:
   welded, all in 17-4PH.
 - **Cold spray structural repair of armor:** ARL's repair of Stryker high-hard steel panels, the one grade B
   repair, with ballistic V50 results.
-- **A few LPBF parts:**
+- **A few LPBF and other powder bed parts:**
   - Rock Island Arsenal JMTC's M249 sight adjustment tool, which in July 2020 was the Army's first AM part
-    qualified and provisioned for ordering;
-  - the M113A3 fuel shut-off arm, and the BDR&F eye link rod and bearing cover;
+    qualified and provisioned for ordering, and its BDR&F eye link rod and bearing cover. Rock Island does not
+    name their process; the BDR&F parts look powder-bed made;
+  - Rock Island's M113A3 fuel shut-off arm, printed by LPBF;
   - five Finnish Defence Forces MT-LB spares;
   - Eaton's AlSi10Mg vane-pump port plate, LCF-tested under a GVSC-sponsored project;
   - the Bundeswehr WIWeB's AlSi10Mg legacy spares.
