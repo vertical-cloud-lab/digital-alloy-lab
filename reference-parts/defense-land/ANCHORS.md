@@ -46,7 +46,9 @@ Siblings in the catalog:
 - **Makers:** Rock Island Arsenal JMTC (the Army's organic AM center), the Marine Corps' Advanced Manufacturing
   Operations Cell, and DLA, which manages and buys most consumable spares.
 - **Users:** the depots and field maintenance units, and allied armies that run the same vehicles (the British
-  Army's REME and the Australian Army appear in this catalog).
+  Army's REME and the Australian Army appear in this catalog). Divisions are starting to buy small LPBF printers:
+  in March 2026 the 1st Armored Division's Iron Foundry at Fort Bliss showed an Xact Metal XM200G, a small-format LPBF
+  machine of the class FT-1 belongs to, producing vehicle parts [A20].
 - **Design authorities:** the vehicle makers (GDLS, BAE Systems, Oshkosh), whose drawings control most of these
   parts.
 
@@ -67,7 +69,9 @@ review, a technical data package and its own tests.
   scratch. That would move BDRF temporary-use parts to provisioned items much faster.
 - **The Army is already pushing on this.** In March 2026 it reported that TACOM had qualified 61 parts in 57 days,
   against a goal of 60 in 60, and set 425 parts in 12 months as the next goal. The article does not say how many
-  of them were printed, or in what [A18].
+  of them were printed, or in what [A18]. In May 2026 Army Materiel Command, now the Army's lead integrator for
+  advanced manufacturing, put the backlog to qualify a part at more than 1,000 days and expected its process
+  changes to cut that by about 60 % [A19].
 - **A new alloy matters only for low-alloy steel originals:** parts that were 4140 or 4340-class forgings or
   castings, which common AM steels don't match after heat treatment. That leads to anchor 2.
 
@@ -237,3 +241,7 @@ demand and the approval. They are named as organizations only, and none has been
   2019; reissued as SAE Technical Paper 2024-01-3814): https://doi.org/10.4271/2024-01-3814
 - [A18] US Army, "Printing the future fight: Army overhauls supply chain with advanced manufacturing" (2026-03-31):
   https://www.army.mil/article/291473
+- [A19] US Army, "Army accelerating parts qualification as AMC designated advanced manufacturing lead integrator and
+  lifecycle manager" (2026-05-18): https://www.army.mil/article/292565
+- [A20] 1st Armored Division via DVIDS, image 9588059 (2026-03-26):
+  https://www.dvidshub.net/image/9588059/1ad-dsb-hold-tour-smart-motor-pool-and-iron-foundry
