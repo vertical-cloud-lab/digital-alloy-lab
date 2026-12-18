@@ -216,6 +216,11 @@ handles, drills and trial or broach parts for joint replacement. Rows:
   ETH Zurich's steerable tip for minimally invasive instruments, 17-4PH (H900) on a TruPrint 1000 with a 30 um spot:
   a 3.4 mm stack of square rings with 80 um beams and 100 um wire holes, printed in one piece with no assembly
   (grade C). It shows what instrument makers gain from finer optics than FT-1's 76 um spot.
+- [tudelft-bite-printed-2dof-laparoscopic-gripper](tudelft-bite-printed-2dof-laparoscopic-gripper/): TU Delft's
+  5 mm, two-DOF laparoscopic grasper redesigned so that every part can be printed in 316L by SLM and then polished by
+  centrifugal disc mass finishing: sinusoidal helical gear arches instead of involute teeth, and open cable guides on
+  the outside of each part. The jaw is grade B, from the thesis' dimensioned drawing. It is the clearest case here of
+  designing the part around the finishing step, which is where qualifying a printed instrument usually gets stuck.
 - [polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/)
   (43 % lighter hollow stem, 18 mm across and 52.5 mm long, grade C) and
   [polimi-aidro-binder-jet-broach-and-trial-shell](polimi-aidro-binder-jet-broach-and-trial-shell/) (36 mm printed

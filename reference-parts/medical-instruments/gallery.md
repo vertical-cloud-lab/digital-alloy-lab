@@ -248,7 +248,7 @@ Sources: [S1](https://doi.org/10.1016/j.prosdent.2018.02.010) Discrepancy of com
 
 [<img src="slm-ti6al4v-pin-retained-implant-abutment-kalman-2021/render.png" width="640" alt="render of slm-ti6al4v-pin-retained-implant-abutment-kalman-2021">](slm-ti6al4v-pin-retained-implant-abutment-kalman-2021/RECONSTRUCTION.md)
 
-**Grade D** · SLM / LPBF · Ti-6Al-4V · 6 × 6 × 6 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro, 2021) [S1] · [`slm-ti6al4v-pin-retained-implant-abutment-kalman-2021/`](slm-ti6al4v-pin-retained-implant-abutment-kalman-2021/RECONSTRUCTION.md)
+**Grade D** · SLM / LPBF · Ti-6Al-4V · 6 × 6 × 12 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro, 2021) [S1] · [`slm-ti6al4v-pin-retained-implant-abutment-kalman-2021/`](slm-ti6al4v-pin-retained-implant-abutment-kalman-2021/RECONSTRUCTION.md)
 
 Regulator: abutments are FDA Class II, 21 CFR 872.3630 (product code NHA); this prototype is not cleared
 

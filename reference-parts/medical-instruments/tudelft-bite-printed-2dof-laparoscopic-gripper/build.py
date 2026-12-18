@@ -137,7 +137,7 @@ part = Part(
                  "uses, and the model follows those dimensions. The egg-shaped cable guide, the channel wall under it and the "
                  "center of the R4.50 arc are dimensioned by radii without located centers, so they were traced from the "
                  "drawing (+-0.05 mm). The 0.2 mm inside radius of the cable path and edge breaks are left out. It is one of the "
-                 "instrument's printed parts; the centre bodies, shaft and handle are not modeled.",
+                 "instrument's printed parts; the center bodies, shaft and handle are not modeled.",
     sources=S, dims=d,
     plausible=["the hand of the 30 deg gear helix (the drawing gives the angle; the twist direction here was not checked)",
                "the traced egg and channel outlines between the dimensioned radii"],
