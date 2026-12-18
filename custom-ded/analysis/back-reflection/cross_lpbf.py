@@ -19,8 +19,13 @@ functions on CuDED-1's cases, unchanged except for the constants each case sets,
 The LPBF's two files are read with `git show` at a pinned commit into a temporary directory, and imported under
 other names so they don't shadow this study's surfaces.py and powder.py.
 
-    python cross_lpbf.py        # about 3 min
-Writes out/cross_lpbf.json and out/cross_lpbf.md.
+The LPBF's trace stops after 40 bounces and counts the rays still bouncing as absorbed. `--bounces` reruns the
+LPBF's deep bed (seed 7, 15,000 rays) with its cap at 40 and at 400 against this study's tracer, to see how much
+of the two codes' gap on deep beds that cap explains.
+
+    python cross_lpbf.py             # about 16 min
+    python cross_lpbf.py --bounces   # about 3 min
+Writes out/cross_lpbf.json and out/cross_lpbf.md (`--bounces`: out/cross_lpbf_bounces.json).
 """
 from __future__ import annotations
 
@@ -190,5 +195,31 @@ def main():
     print("\n".join(L))
 
 
+def bounces(seed=7, n=15_000):
+    """The LPBF's deep bed with its trace's bounce cap at 40 (its default) and at 400, against this study's tracer."""
+    import functools
+    t0 = time.time()
+    LS, LP = load_lpbf()
+    cu = M.states("Cu")["polished"]
+    Cl, Rl, covl, mtopl = LP.deposit(np.random.default_rng(seed), depth=100.0)
+    cell = LP.CELL / 1e3
+    C = np.c_[Cl[:, :2] / 1e3 - cell / 2, Cl[:, 2] / 1e3]
+    R = Rl / 1e3
+    out = dict(bed="LPBF deep bed (its deposit(), 20-63 um, Cu optics)", seed=seed, n_rays=n, particles=int(len(R)),
+               this_study=ded_trace(C, R, cell, cu, n, seed=300 + seed))
+    orig = LP.trace
+    try:
+        for mb in (40, 400):
+            LP.trace = functools.partial(orig, max_bounce=mb)
+            out[f"lpbf_max_bounce_{mb}"] = lpbf_trace(LP, LS, C, R, cell, cu, n, seed=400 + seed)
+    finally:
+        LP.trace = orig
+    out["gap_R_total"] = {str(mb): round(out["this_study"]["R_total"] - out[f"lpbf_max_bounce_{mb}"]["R_total"], 4)
+                          for mb in (40, 400)}
+    out["seconds"] = round(time.time() - t0, 1)
+    (HERE / "out" / "cross_lpbf_bounces.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    main()
+    bounces() if "--bounces" in sys.argv else main()

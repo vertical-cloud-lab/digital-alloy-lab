@@ -655,6 +655,21 @@ inside its core within its NA. So its code doesn't carry over, and `head.py` is 
 split into core, cladding and holder, and the powder bed dropped particle by particle after Boley et al. 2015, as
 in the LPBF's `powder.py`. `check.py` holds it to closed forms (§1).
 
+**Its code where the physics is shared** (`cross_lpbf.py`, [`out/cross_lpbf.md`](out/cross_lpbf.md)). The LPBF's
+own `sim/surfaces.py` and `sim/powder.py`, read at a pinned commit (169c14bc on its branch), were run on this
+study's cases:
+
+- **Fresnel:** its `fresnel_metal` and this study's `fresnel_R` agree to 8 × 10⁻¹⁶ over 29 indices and 179 angles.
+- **Powder:** on the same nine CuDED-1 beds (sprinkle, monolayer and two layers, three seeds each), lit by the same
+  beam with the same reflectance, the two tracers agree on the reflected total to 0.003 and on the share sent back
+  within 50-200 mrad of the reversed beam to 0.005.
+- **On the LPBF's own deep beds** (20-63 µm spheres, about 1,000 of them), this study's code reflects 0.012 more.
+  The LPBF's `trace` stops at 40 bounces and counts the rays still bouncing as absorbed. With its cap at 400, the
+  gap on the same bed closes from 0.019 to 0.004 (15,000 rays; `python cross_lpbf.py --bounces`,
+  `out/cross_lpbf_bounces.json`). So that cap under-counts a deep copper bed's reflection by about 1.5 % of the
+  beam; aluminum, which absorbs more a bounce, loses less. This study's own `powder.py` had the same kind of cap
+  until the second review (§1). The LPBF's code is left as it is: that is for its own thread.
+
 Carried over, and confirmed here:
 
 - **The front of the pool, not its top, decides the return, and the scan direction relative to the tilt can cancel
@@ -671,7 +686,9 @@ Carried over, and confirmed here:
   CuNi 90/10.
 - **A rippled pool can return more than a smooth one** (the LPBF's §10.4). Here, pushing at 10°, it raises the fiber
   end from 0.6 W to 36 W at the strongest ripple tried. It also blurs a cat's eye: the worst cap's 117 W into the
-  core falls to 1-3 W. So in this head ripple raises the floor of normal work and lowers the peaks (§2).
+  core falls to 1-3 W. So in this head ripple raises the floor of normal work and lowers the peaks (§2). Frozen
+  patterns and whole-pool tilts, as the LPBF did, give the spread around that mean: a sloshing pool sends brief
+  bursts over 10 %, which is why the 10 % level is filtered (§5).
 - **No maker publishes a limit;** the trip has to be the machine's own.
 
 New for copper DED:
@@ -692,9 +709,10 @@ New for copper DED:
 - **Shapes.** The pool, bead and powder shapes are idealized and static: no keyhole, no spatter, no plume, no moving
   pool. Each was run over a range (radius, width, offset, shape, setting, direction, cover), and the tables give the
   largest value found.
-- **Ripple.** It is a facet model with an RMS slope of 0.05-0.2 rad (*estimate*), which gives the mean over ripple
-  patterns. One frozen pattern can focus light (a caustic) where the mean doesn't, so a real pool's return
-  fluctuates around these means; the trip has 2.2× of headroom for that on Head B.
+- **Ripple and slosh.** The ripple's RMS slope and the slosh's RMS whole-pool tilt (0.05-0.2 rad each) are
+  *estimates*: no measurement of a copper DED pool's surface was found. The frozen patterns and tilt maps cover the
+  27 push beads at 10° in Cu. How long a burst lasts comes from the pool's size (a slosh of about 100 Hz,
+  *estimate*), and the 50 ms filter rests on it; the scope at commissioning (§5) checks it.
 - **Reflectances.** The liquid's R 0.90 for Cu is the high end (*estimate*); NAB and CuNi 90/10 come within 3 % of
   Cu. The nozzle's R 0.90 is an *estimate*: clean copper is 0.97, and spatter lowers it.
 - **The head.** It is a catalog-class head, with lens shapes derived from focal length and thickness, not from a
@@ -727,7 +745,7 @@ New for copper DED:
 | `trip_board.csv` | the trip board's (R06) parts, priced from Mouser's API | |
 | `cad_clearance.py` | the escaping light against the CAD child's head body, boot and seal plate (Head C) | 1 min |
 | `for_cad.json` | §7's numbers for the coaxial-head CAD child, machine-readable | |
-| `cross_lpbf.py` | the LPBF study's own Fresnel and powder code (pinned commit, read with `git show`) on this study's powder beds | 5 min |
+| `cross_lpbf.py` | the LPBF study's own Fresnel and powder code (pinned commit, read with `git show`) on this study's powder beds; `--bounces`: its bounce cap | 16 min; 3 min |
 | `summarize.py` | `out/summary.md`, the tables in this README | 1 s |
 | `plot_summary.py` | `out/fig_direction_tilt.png`, the figure in §2 | 2 s |
 
