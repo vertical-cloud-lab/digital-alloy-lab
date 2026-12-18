@@ -1291,7 +1291,8 @@ targets:
       https://satnews.com/2026/07/30/momentus-vigoride-7-completes-orbital-altitude-adjustments-as-hosted-payload-testing-progresses/
     - >-
       https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
-    - https://ir.velo3d.com/news-events/press-releases/detail/204/velo3d-inc-announces-closing-of-50-million-underwritten
+    - >-
+      https://ir.velo3d.com/news-events/press-releases/detail/204/velo3d-inc-announces-closing-of-50-million-underwritten
     notes: >-
       Status: listed on Nasdaq (VELO); new equity announced in Dec 2025 (3DPrint.com, Jan 2026), and a registered direct
       offering of about $50 million closed on 28 Apr 2026 for working capital (its release). Confirmed co-author Sid
@@ -2514,7 +2515,7 @@ targets:
     sources:
     - >-
       https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
-    - https://howmet.com/?p=13344
+    - https://www.howmet.com/financial-release/2017-09-19/arconic-and-airbus-achieve-3d-printing-first/
     - >-
       https://militaryaerospace.com/commercial-aerospace/article/55336981/boeing-and-airbus-close-acquisitions-of-major-spirit-aerosystems-operations
     - >-
@@ -2815,10 +2816,10 @@ targets:
     value_reason: Credible maker of parts for aging aircraft, but no public metal AM or F-22 link.
     confidence: verified
     sources:
-    - https://www.kihomac.com/?p=1307
+    - https://www.kihomac.com/who-we-are/
     - >-
       https://www.utahbusiness.com/press-releases/2026/09/11/kihomac-expands-manufacturing-operation-layton-utah-davis-county/
-    - https://kihomac.com/?p=35115
+    - https://www.kihomac.com/news/kihomac-expands-horizons-with-acquisition-of-ssai/
     - https://www.kihomac.com/news/kihomac-navcom-acquisition-electronic-assemblies/
     notes: >-
       Not acquired; it is the acquirer: NavCom Systems (Georgia electronics, Jun 1, 2021) and Support Systems Associates
@@ -3177,7 +3178,7 @@ targets:
       around a circular horn made as one piece by metal additive manufacturing.
     role_to_approach: CEO or chief engineer
     public_speaker: Janos Opra, CEO, Optisys (2022)
-    public_speaker_source: https://public.nrao.edu/?p=22503
+    public_speaker_source: https://public.nrao.edu/news/nrao-optisys-produce-3d-devices-radio-astronomy/
     email_hook: >-
       Optisys prints horn arrays for constellations and says its process holds RF tolerances to 110 GHz, so you know
       how fine a horn must be.
@@ -3199,7 +3200,7 @@ targets:
       Makes the part family for space customers and holds a 2025 patent on one-piece printed dual-band feeds.
     confidence: verified
     sources:
-    - https://public.nrao.edu/?p=22503
+    - https://public.nrao.edu/news/nrao-optisys-produce-3d-devices-radio-astronomy/
     - https://www.optisys.com/
     - https://www.optisys.com/contact
     - https://www.navair.navy.mil/osbp/node/5656
@@ -3371,7 +3372,8 @@ targets:
     public_speaker: >-
       Michael Hurowitz, CEO (Jun 2026); as chief technology officer in Aug 2019, Hurowitz described IOD-1 GEMS's
       printed feedhorn
-    public_speaker_source: https://satnews.com/2019/08/20/earth-observation-breakthroughs-achieved-by-orbital-micro-systems/
+    public_speaker_source: >-
+      https://satnews.com/2019/08/20/earth-observation-breakthroughs-achieved-by-orbital-micro-systems/
     email_hook: >-
       Your IOD-1 GEMS flew what you called the first 3D-printed feedhorn for millimeter-wave radiometry in space, made
       in the same batch as PolarCube's.
@@ -3601,7 +3603,8 @@ targets:
     public_speaker: >-
       Clency Lee-Yow, chief technology officer of Vitesse Systems (about Apr 2024), who described its first printed
       satellite antenna and co-authored Custom Microwave's 2023 paper on printed feeds
-    public_speaker_source: https://www.d2pmagazine.com/?p=20715
+    public_speaker_source: >-
+      https://www.d2pmagazine.com/2024/04/09/aerospace-and-defense-supplier-uses-additive-manufacturing-to-optimize-development-of-complex-satellite-antenna/
     email_hook: >-
       Custom Microwave builds space feed horns, including printed Ka-band feeds and an 80 GHz corrugated horn for
       NASA.
@@ -3633,7 +3636,8 @@ targets:
       https://vitessesys.com/wp-content/uploads/2023/12/013-WAMS2023_3D-Manufactured-Antennas_Paper_Rao_28Jan23.pdf
     - https://vitessesys.com/news/trive-backed-vitesse-systems-acquires-custom-microwave-inc/
     - https://govtribe.com/vendors/custom-microwave-inc-dot-5y549
-    - https://www.d2pmagazine.com/?p=20715
+    - >-
+      https://www.d2pmagazine.com/2024/04/09/aerospace-and-defense-supplier-uses-additive-manufacturing-to-optimize-development-of-complex-satellite-antenna/
     - >-
       https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
     - https://space.oscar.wmo.int/satellites/view/tomorrow_r1
@@ -3855,9 +3859,10 @@ targets:
       in Boulder, and a cheaper horn for future sounder orders.
     letter_part: 118.75 GHz corrugated feed horn for sounder CubeSats (PolarCube horn as the benchmark), AlSi10Mg
     letter_volume_hint: >-
-      18 sounder CubeSats ordered by Tomorrow.io (Aug 2022): https://mdaspaceusa.com/?p=3329 ; 15 launched by 20 Oct
-      2026, each on a Blue Canyon 6U bus, with three still to fly (Gunter's Space Page, Dec 2026):
-      https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm
+      18 sounder CubeSats ordered by Tomorrow.io (Aug 2022):
+      https://mdaspaceusa.com/news/blue-canyon-technologies-wins-largest-constellation-to-date-with-tomorrow-io-contract/
+      ; 15 launched by 20 Oct 2026, each on a Blue Canyon 6U bus, with three still to fly (Gunter's Space Page, Dec
+      2026): https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm
     letter_qualification_route: >-
       Gain and pattern test against the 2017 NIST reference, then the satellite's environmental tests, which it runs
       for Tomorrow.io.
@@ -3873,7 +3878,8 @@ targets:
       horns is not public (rubric: an integrator).
     confidence: verified
     sources:
-    - https://mdaspaceusa.com/?p=3329
+    - >-
+      https://mdaspaceusa.com/news/blue-canyon-technologies-wins-largest-constellation-to-date-with-tomorrow-io-contract/
     - https://space.oscar.wmo.int/instruments/view/tms_1_1_tomorrow
     - https://www.nanosats.eu/sat/tomorrow-s
     - https://coloradobiz.com/mda-space-acquires-colorado-blue-canyon-technologies/
@@ -3918,8 +3924,10 @@ targets:
     letter_volume_hint: >-
       15 sounder satellites launched by 20 Oct 2026, with three of the 18 still to fly (Gunter's Space Page, Dec
       2026): https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm ; 18 sounder CubeSats ordered from Blue Canyon (Aug
-      2022): https://mdaspaceusa.com/?p=3329 ; TROPICS feeds its reflector with two horns per satellite (one for 90 to
-      119 GHz, one for 183 to 206 GHz), so 18 satellites of that layout need 36 (2018):
+      2022):
+      https://mdaspaceusa.com/news/blue-canyon-technologies-wins-largest-constellation-to-date-with-tomorrow-io-contract/
+      ; TROPICS feeds its reflector with two horns per satellite (one for 90 to 119 GHz, one for 183 to 206 GHz), so
+      18 satellites of that layout need 36 (2018):
       https://ntrs.nasa.gov/api/citations/20190001205/downloads/20190001205.pdf
     letter_qualification_route: >-
       Gain and pattern test against the 2017 NIST reference and against one of its own horns, then the satellite's
@@ -3943,10 +3951,12 @@ targets:
     - https://seraphim.vc/news/tomorrowio-first-constellation
     - >-
       https://satellitetoday.com/imagery-and-sensing/2026/01/22/tomorrow-io-plans-new-weather-monitoring-constellation-called-deepsky/
-    - https://mdaspaceusa.com/?p=3329
+    - >-
+      https://mdaspaceusa.com/news/blue-canyon-technologies-wins-largest-constellation-to-date-with-tomorrow-io-contract/
     - https://www.nanosats.eu/sat/tomorrow-s
     - https://news.mit.edu/2026/how-tiny-satellites-help-track-hurricanes-0121
-    - https://www.d2pmagazine.com/?p=20715
+    - >-
+      https://www.d2pmagazine.com/2024/04/09/aerospace-and-defense-supplier-uses-additive-manufacturing-to-optimize-development-of-complex-satellite-antenna/
     - https://www.tomorrow.io/llms.txt
     - https://ntrs.nasa.gov/api/citations/20190001205/downloads/20190001205.pdf
     - https://mmwave.wp.st-andrews.ac.uk/?p=976
