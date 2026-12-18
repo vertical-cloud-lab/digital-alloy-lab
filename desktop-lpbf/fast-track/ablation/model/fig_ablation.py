@@ -34,8 +34,8 @@ METRIC_SHORT = {
     'coverage_pct': 'coverage', 'holes_pct': 'holes', 'hopper_discharge_mg_mm_s': 'hopper flow',
     'spot_err_office_um': 'spot error', 'curl_inbuild_um': 'curl', 'plate_bow_um': 'plate bow',
     'build_h_t3': 'build hours', 'availability_pct': 'availability', 'lost_builds_per_year': 'lost builds',
-    'recoater_stage_max_C': 'stage temp.', 'tang_ft_point': 'lack of fusion', 'window_needed_t3_mm': 'window aperture',
-    'fiber_core_W': 'fiber core W',
+    'recoater_stage_max_C': 'stage temp.', 'tang_ft_point': 'lack of fusion', 'window_margin_t3_mm': 'window',
+    'fiber_core_W': 'fiber core W', 'fiber_cladding_W': 'cladding W',
 }
 
 
@@ -56,14 +56,18 @@ def headroom_used(oat, limits, metrics):
         if L is None or v['p_violate'] is None:
             continue
         b = metrics[m]['baseline']
-        u = (v['p50'] - b) / (L - b)
+        if abs(L - b) < 1e-12:  # 'no worse than as drawn' limits: any worsening breaks them
+            worse = (v['p50'] - b) * (1 if metrics[m]['sense'] == 'max' else -1)
+            u = 99.0 if worse > 1e-9 else 0.0
+        else:
+            u = (v['p50'] - b) / (L - b)
         if u > worst:
             worst, which = u, m
     return worst, which
 
 
 def verdicts(lean, cost):
-    metrics = {r['metric']: dict(baseline=float(r['baseline'])) for r in csv.DictReader(open(RES / 'metrics.csv'))}
+    metrics = {r['metric']: dict(baseline=float(r['baseline']), sense=r['sense']) for r in csv.DictReader(open(RES / 'metrics.csv'))}
     rows = []
     for a, st in lean['status'].items():
         if st not in ('candidate', 'deferred') or a not in cost:
@@ -86,8 +90,8 @@ def verdicts(lean, cost):
     return rows
 
 
-NAMES = ['Remove (lean FT-1)', 'Keep: fails a limit alone', 'Keep: fits alone, not with the rest',
-         'Trade, rule or capability (not a removal)']
+NAMES = ['Remove (lean FT-1)', 'Keep: breaks a limit alone',
+         'Keep: passes alone, but a function, the shared budget or argon says keep', 'Trade, rule or capability (not a removal)']
 
 
 def scatter(lean, cost):
@@ -119,8 +123,9 @@ def scatter(lean, cost):
         a2.scatter([u], [yy], s=40, color=c, edgecolor='white', linewidth=1.5, zorder=3,
                    marker='>' if r['used'] > 3 else 'o')
         if r['used'] > 0.05:
-            a2.text(u + 0.08, yy, f"{r['used']:.2f} {METRIC_SHORT.get(r['metric'], r['metric'])}", va='center',
-                    fontsize=7.5, color=INK)
+            ms = METRIC_SHORT.get(r['metric'], r['metric'])
+            txt = f'{ms}: worse than as drawn' if r['used'] == 99.0 else f"{r['used']:.2f}, {ms}"
+            a2.text(u + 0.08, yy, txt, va='center', fontsize=7.5, color=INK)
     a1.set_yticks(ys)
     a1.set_yticklabels([f"{r['id']} {SHORT.get(r['id'], '')}" for r in rows], fontsize=8, color=INK)
     a1.invert_yaxis()
@@ -129,7 +134,7 @@ def scatter(lean, cost):
     a1.set_xlabel('Saved, $ (`now`; `later` where marked; estimate)', color=INK2, fontsize=9)
     a2.axvline(1.0, color=INK2, lw=1, ls='--', zorder=1)
     a2.text(1.02, ys[0] - 0.9, 'limit', color=INK2, fontsize=8, va='bottom')
-    a2.set_xlim(0, 4.3)
+    a2.set_xlim(0, 5.4)
     a2.set_xticks([0, 0.5, 1, 2, 3])
     a2.set_xlabel('Headroom used on the worst metric (1 = at the limit)', color=INK2, fontsize=9)
     from matplotlib.patches import Patch
@@ -178,7 +183,7 @@ def heatmap():
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=8, colors=INK2)
     cb.set_label('Sobol total-effect index (model)', fontsize=8.5, color=INK2)
-    ax.set_title('Which ablations move which metric: one or two per metric, few interactions',
+    ax.set_title('One or two ablations drive each metric; the door vent and diffuser interact',
                  loc='left', color=INK, fontsize=11, pad=10)
     fig.tight_layout()
     fig.savefig(FIG / 'sobol-total-effects.png')

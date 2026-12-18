@@ -23,7 +23,7 @@
    "limit": 1000,
    "sense": "max",
    "label": "model",
-   "source": "G3 0-D leak model, 2 L/min hold, 30 um x 20 mm seal defect; limit: ftctl o2_start_ppm"
+   "source": "G3 0-D leak model, 2 L/min hold, 30 µm x 20 mm seal defect; limit: ftctl o2_start_ppm"
   },
   "coverage_pct": {
    "unit": "%",
@@ -47,7 +47,7 @@
    "limit": 2.3,
    "sense": "min",
    "label": "simulated",
-   "source": "DEM hopper slice (1.5 mm slit); limit estimate: a 2x dose of a 30 um Ø40 layer at 1.35 g/cm3 is 2.3 mg per mm of slit, given in about 1 s"
+   "source": "DEM hopper slice (1.5 mm slit); limit estimate: a 2x dose of a 30 µm Ø40 layer at 1.35 g/cm3 is 2.3 mg per mm of slit, given in about 1 s"
   },
   "spot_err_office_um": {
    "unit": "um",
@@ -55,7 +55,7 @@
    "limit": 55,
    "sense": "max",
    "label": "model",
-   "source": "CalculiX modes -> 3-sigma head-to-bed error, ISO office floor (400 um/s); limit: half the 110 um spot (half the 76 um spot, 38 um, is already exceeded as drawn on this floor)",
+   "source": "CalculiX modes -> 3-sigma head-to-bed error, ISO office floor (400 µm/s); limit: half the 110 µm spot (half the 76 µm spot, 38 µm, is already exceeded as drawn on this floor)",
    "credit": false
   },
   "curl_inbuild_um": {
@@ -64,7 +64,7 @@
    "limit": 30,
    "sense": "max",
    "label": "simulated",
-   "source": "issue 503 CalculiX, T3 bars; limit: one 30 um layer, the recoater's clearance"
+   "source": "issue 503 CalculiX, T3 bars; limit: one 30 µm layer, the recoater's clearance"
   },
   "plate_bow_um": {
    "unit": "um",
@@ -104,7 +104,7 @@
    "limit": 50,
    "sense": "max",
    "label": "simulated",
-   "source": "structure stream H2 thermal (ft_thermal.py, T3 bed at 200 C, box fan on); limit: the X-LSM stage's 50 C rating"
+   "source": "structure stream H2 thermal (ft_thermal.py, T3 bed at 200 C, box fan on); limit: the X-LSM stage's 50 °C rating"
   },
   "tang_ft_point": {
    "unit": "",
@@ -112,7 +112,7 @@
    "limit": 1.0,
    "sense": "max",
    "label": "model",
-   "source": "optics_melt stream: Eagar-Tsai calibrated to issue 503's laserbeamFoam, Tang sum at the FT-1 point (255 W, 1.25 m/s, 0.10 mm hatch, 30 um layer, A 0.14); Tang <= 1 means no lack of fusion"
+   "source": "optics_melt stream: Eagar-Tsai calibrated to issue 503's laserbeamFoam, Tang sum at the FT-1 point (255 W, 1.25 m/s, 0.10 mm hatch, 30 µm layer, A 0.14); limit: Tang ≤ 1, no lack of fusion"
   },
   "fiber_core_W": {
    "unit": "W",

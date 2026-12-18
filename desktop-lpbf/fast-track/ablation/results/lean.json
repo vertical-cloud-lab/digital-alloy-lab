@@ -3112,31 +3112,31 @@
   "S6",
   "S1",
   "G3",
-  "G4",
-  "G5",
-  "H2",
   "F1",
-  "S2",
-  "M5",
+  "H2",
   "M3",
   "H3",
   "M2",
-  "M6",
-  "M4"
+  "M4",
+  "M6"
  ],
  "rejected": {
+  "O3": "fails window_margin_t3_mm",
   "H1": "fails build_h_t3, tang_ft_point",
-  "O3": "fails availability_pct, lost_builds_per_year, window_margin_t3_mm",
   "O1": "fails availability_pct, fiber_core_W",
-  "R1": "fails hopper_discharge_mg_mm_s, availability_pct, lost_builds_per_year",
-  "G1": "fails purge_box_100ppm_s",
   "G2": "its extra argon ($141 over 100 purges) outweighs the $35 it saves",
+  "G1": "fails purge_box_100ppm_s",
+  "R1": "fails hopper_discharge_mg_mm_s, availability_pct, lost_builds_per_year",
   "M1": "fails lost_builds_per_year",
   "Gq": "saves nothing (a rule or operating change); passes alone",
+  "G4": "keep for a function the metrics miss: the rotameter is the only argon flow reading (G1b is a pressure regulator): it is how the purge and cross-flow are set, even though ftctl never reads it; passes the metrics alone",
+  "G5": "keep for a function the metrics miss: the solenoids let ftctl vent only below a 60 C plate (hot condensate meets air slowly) and keep the trace cell isolated above 1.5 % O2; manual valves hand both to the operator; passes the metrics alone",
   "G6": "saves nothing (a rule or operating change); passes alone",
   "R2": "costs more than it saves (a trade); alone it fails coverage_pct, holes_pct, lost_builds_per_year",
+  "S2": "keep for a function the metrics miss: the fender washers are what clamps the M6 screws over the cabinet's 11.1 mm foot holes; without them the heads pull through; passes the metrics alone",
   "S4": "saves nothing (a rule or operating change); passes alone",
   "F2": "costs more than it saves (a trade); passes alone",
+  "M5": "keep for a function the metrics miss: the structure stream's H2 run puts the recoater stage at 64-67 C in still air, over its 50 C rating: give the stage thermocouple a trip instead of removing it; passes the metrics alone",
   "C1": "saves nothing (a rule or operating change); passes alone",
   "B1": "capability, not a removal: dropping the \u00d840 bed leaves only T3 (4.5x the powder a layer) for first coupons and commissioning; passes alone"
  },
@@ -3179,9 +3179,9 @@
   },
   "spot_err_office_um": {
    "p_violate": 0.0,
-   "p50": 52.25560923802463,
-   "p10": 50.80336322465642,
-   "p90": 53.7592625887692
+   "p50": 47.0,
+   "p10": 47.0,
+   "p90": 47.0
   },
   "curl_inbuild_um": {
    "p_violate": 0.0,
@@ -3203,15 +3203,15 @@
   },
   "availability_pct": {
    "p_violate": 0.0,
-   "p50": 57.361779778556496,
-   "p10": 57.21438237472369,
-   "p90": 57.51069722030483
+   "p50": 57.81482270574503,
+   "p10": 57.70268292912944,
+   "p90": 57.925287444223756
   },
   "lost_builds_per_year": {
    "p_violate": 0.0,
-   "p50": 64.3918603452507,
-   "p10": 63.861514058471094,
-   "p90": 64.91170703905577
+   "p50": 63.25620908980552,
+   "p10": 62.91828939261304,
+   "p90": 63.600860492225
   },
   "recoater_stage_max_C": {
    "p_violate": 0.0,

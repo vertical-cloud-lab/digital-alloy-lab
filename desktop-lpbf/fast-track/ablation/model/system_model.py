@@ -149,6 +149,17 @@ def judged(v, p_max):
 
 
 CAPABILITY = {'B1': 'dropping the Ø40 bed leaves only T3 (4.5x the powder a layer) for first coupons and commissioning'}
+# Removals the metrics pass but that take out a function no metric covers (engineering judgment, stated in the README)
+FUNCTION = {
+    'G4': 'the rotameter is the only argon flow reading (G1b is a pressure regulator): it is how the purge and '
+          'cross-flow are set, even though ftctl never reads it',
+    'G5': 'the solenoids let ftctl vent only below a 60 C plate (hot condensate meets air slowly) and keep the trace '
+          'cell isolated above 1.5 % O2; manual valves hand both to the operator',
+    'S2': 'the fender washers are what clamps the M6 screws over the cabinet\'s 11.1 mm foot holes; without them '
+          'the heads pull through',
+    'M5': 'the structure stream\'s H2 run puts the recoater stage at 64-67 C in still air, over its 50 C rating: give '
+          'the stage thermocouple a trip instead of removing it',
+}
 ARGON_USD_PER_L = 130.0 / 9400  # lean/prices.csv argon_refill: $110-150 for a size-300 cylinder, 9.3-9.5 std m3
 PURGES = 100                    # estimate: about two builds a week for a year
 
@@ -158,7 +169,8 @@ def lean(out, p_max=0.10, limits=None):
     passes jointly. Rules, in order: (1) every judged metric inside its limit with probability >= 1 - p_max;
     (2) the ablation must save money or pieces (a change that costs more, like the welded frame, is a trade, not
     a removal); (3) the argon it adds over PURGES purges must not cost more than it saves; (4) candidates are tried
-    by `now` saving, then deferred items by `later` saving, each on top of the set so far, and everything rejected
+    by `now` saving per unit of headroom used alone, then deferred items by `later` saving per unit of headroom, each
+    on top of the set so far, and everything rejected
     is tried once more at the end, since a factorial interaction can make a pair pass where one alone fails.
     Ablations with no modeled effect pass by default; the README lists them as unmodeled, not as proven free."""
     cand = {r['id']: r for r in csv.DictReader(open(HERE.parent / 'candidates.csv'))}
@@ -174,9 +186,20 @@ def lean(out, p_max=0.10, limits=None):
     pieces = {i: float(cost[i]['d_pieces']) for i in ids}
     # a removal must save money; a change that costs more but cuts pieces (the welded frame) is a trade, and a
     # capability (the Ø40 bed: the cheap path to first coupons, a quarter of T3's powder a layer) is the plan's call
-    saves = [i for i in ids if now[i] + later[i] > 0 and i not in CAPABILITY]
-    order = sorted([i for i in saves if status[i] == 'candidate'], key=lambda i: (-now[i], -pieces[i])) + \
-        sorted([i for i in saves if status[i] == 'deferred'], key=lambda i: (-later[i], -pieces[i]))
+    saves = [i for i in ids if now[i] + later[i] > 0 and i not in CAPABILITY and i not in FUNCTION]
+    def used(i):  # the most headroom the ablation uses alone on any judged metric (its claim on the shared limits)
+        u = 0.0
+        for m, x in oat[i].items():
+            L = sysm.metrics[m]['limit']
+            b = sysm.metrics[m]['baseline']
+            if L is None or L == b:
+                continue
+            u = max(u, (x['p50'] - b) / (L - b))
+        return max(u, 0.02)
+    # most saving per unit of headroom first, so a large saving that eats the shared availability budget doesn't
+    # crowd out several that barely touch it
+    order = sorted([i for i in saves if status[i] == 'candidate'], key=lambda i: -now[i] / used(i)) + \
+        sorted([i for i in saves if status[i] == 'deferred'], key=lambda i: -later[i] / used(i))
     why, chosen = {}, []
 
     def argon(sel):
@@ -207,7 +230,10 @@ def lean(out, p_max=0.10, limits=None):
         else:
             why[f] = w
     for i in ids:
-        if i in CAPABILITY:
+        if i in FUNCTION:
+            bad = [m for m, x in oat[i].items() if x['p_violate'] is not None and x['p_violate'] > p_max]
+            why[i] = 'keep for a function the metrics miss: ' + FUNCTION[i] + ('; alone it also fails ' + ', '.join(bad) if bad else '; passes the metrics alone')
+        elif i in CAPABILITY:
             bad = [m for m, x in oat[i].items() if x['p_violate'] is not None and x['p_violate'] > p_max]
             why[i] = 'capability, not a removal: ' + CAPABILITY[i] + ('; alone it fails ' + ', '.join(bad) if bad else '; passes alone')
         elif i not in saves:
