@@ -141,8 +141,8 @@ targets:
       slot
     likelihood: 4
     likelihood_reason: >-
-      Regional (Colorado) and AM-centric, but likely to treat injector designs as proprietary, has changed CEOs twice
-      since 2024, and is now focused on defense work while it goes public (2026).
+      Regional (Colorado) and AM-centric, but likely to keep injector designs in-house, has changed CEOs twice since
+      2024, and now focuses on defense while going public.
     value: 4
     value_reason: >-
       Makes printed engine hardware (about 2,500 printed parts hot-fire tested by 2024) and is building its own engine
@@ -1460,8 +1460,8 @@ targets:
       Needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles; JV work is GE-controlled
     value: 5
     value_reason: >-
-      AA TECH, its venture with GE, receives the printed LEAP tips and builds them into nozzles (2014); Parker also
-      has a printed-nozzle contract (2019) and a one-piece printed airblast nozzle patent (2023).
+      Its venture with GE, AA TECH, builds the printed LEAP tips into nozzles (2014); Parker also patented a one-piece
+      printed airblast nozzle (2023).
     confidence: verified
     sources:
     - >-
