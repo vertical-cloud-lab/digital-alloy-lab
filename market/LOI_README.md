@@ -93,12 +93,14 @@ Companies only (the `sector` column), best three per part, with where they are:
   York (electric propulsion), Impulse Space and Benchmark (no public printed tank); Sierra Turbines (nothing recent);
   StandardAero and Delta TechOps (licensed LEAP shops outside the region; StandardAero's LEAP work is
   [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network));
-  Moog for P5 (its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html));
-  Spire (no channel near 118 GHz); and makers outside the US (Thomas Keating, Golden Devices, whose cast feed won
-  INCUS, and seven of thread 1's). Thread 1's other buyers would get their part's e-mail without a row: bus and
-  satellite makers (Apex, Millennium, Terran Orbital and Starfish Space for P2; Northrop Grumman, Lanteris, formerly
-  Maxar, and Boeing for P6), Vaya Space, Vast and X-Bow (no link to the lab), the P5 primes and the Navy and Army
-  depots (other fleets or engines), and the bureaus Sintavia and Carpenter Additive.
+  Moog for P5 (its Utah site
+  [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html)); Spire (no
+  channel near 118 GHz); and companies outside the US (Thomas Keating; Golden Devices, whose cast feed won INCUS;
+  Safran, CFM's other parent, and the foreign LEAP shops; and thread 1's other makers abroad). Thread 1's other
+  buyers would get their part's e-mail without a row: bus and satellite makers (Apex, Millennium, Terran Orbital and
+  Starfish Space for P2; Northrop Grumman, Lanteris, formerly Maxar, and Boeing for P6), Vaya Space, Vast and X-Bow
+  (no link to the lab), the P5 primes and the Navy and Army depots (other fleets or engines), and the bureaus
+  Sintavia and Carpenter Additive.
 - **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines and GE Vernova, which sells a printed fuel
   nozzle for 7E and 9E turbines, for power generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant
   Machinery (2024), for the Navy (#574) and fission (#576); Norsk Titanium, on a submarine contract (2026), for the
