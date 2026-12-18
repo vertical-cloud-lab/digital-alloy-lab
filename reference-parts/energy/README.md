@@ -81,7 +81,7 @@ our own work.
    geothermal, hydro, wind, grid and plant spares; and qualification routes (API 20S, DNV-ST-B203, ASME, NACE, OEM).
    They gave 29 rows (`_from: edison`).
 2. A manual search of company pages, trade press, conference papers and patents for parts Edison missed (`_from:
-   manual search`), 38 rows in three passes (the third, on 2026-12-18, added four Vallourec WAAM parts). Pages that refused the runner (Metal AM magazine) were read through the CubXL Pi's network
+   manual search`), 39 rows in three passes (the third, on 2026-12-18, added four Vallourec WAAM parts and the Lancaster fuel-cell plate). Pages that refused the runner (Metal AM magazine) were read through the CubXL Pi's network
    tunnel, as CLAUDE.md describes; one (a Weatherford paper) refused that route too and was skipped.
 3. Each row names its own sources (`S1`, `S2`...) with what each shows. Where a fact comes only from an Edison answer
    or a search summary, the row says so. On 2026-12-18 the DOI-cited titles were checked against Crossref, and
