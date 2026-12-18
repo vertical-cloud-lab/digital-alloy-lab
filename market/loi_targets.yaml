@@ -1345,8 +1345,8 @@ targets:
       Product line manager for propellant tanks and diaphragms, or additive manufacturing engineering lead, Space and
       Defense Group
     email_hook: >-
-      Moog prints a titanium smallsat tank with its expulsion diaphragm built into the shell, so you know what a
-      printed tank wall has to survive.
+      Moog has printed and tested a titanium tank with its diaphragm built into the shell, so you know what a printed
+      tank wall has to survive.
     gain: >-
       Burst and fatigue data on thin printed Ti-6Al-4V features where they join the shell (the anchor tank failed at
       such a fillet), and small-lot alloy options, from monitored builds.
@@ -1362,7 +1362,7 @@ targets:
       no tank work.
     value: 4
     value_reason: >-
-      Makes printed titanium smallsat tanks with a built-in expulsion device; tested, with no flight announced.
+      Has printed and tested titanium smallsat tanks with a built-in expulsion device, with no flight announced.
     confidence: verified
     sources:
     - https://moog.com/news/blog/sdg/3d-printed-rmd.html
