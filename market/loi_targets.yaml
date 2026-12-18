@@ -845,6 +845,9 @@ targets:
     letter_part: >-
       LPBF Inconel 625 shear-coax injector face core (36 mm, 12 coax elements, 0.35 mm annular gaps), modeled on NASA
       MSFC's 1.2K lbf PC020 injector, and subscale injectors for its own test motors
+    letter_volume_hint: >-
+      More than 1,200 hot-fire tests of hybrid, solid, bipropellant and jet engines in its on-campus BLAST facility
+      (lab page, read Dec 2026): https://engineering.usu.edu/mae/research/labs/propulsion-research-laboratory
     letter_qualification_route: >-
       Cold flow, then subscale hot fire in USU's BLAST facility (Logan), before full-scale tests on a customer's stand
     letter_they_provide: Cold-flow and subscale hot-fire test time, test data, student collaboration
