@@ -240,10 +240,13 @@ blankets, and codes and standards).
   ([`edison/companies-labs-programs/answer.md`](edison/companies-labs-programs/answer.md)).
 - ARPA-E-funded ODS steel made by gas-atomization reaction synthesis and friction consolidation: stock for coupons, not
   a printed part.
-- Coupons: cold-sprayed W and Ta coatings on steel taken to 4 MW/m2 steady state and about 40 MW/m2 transients; Plasma
+- Coupons: cold-sprayed W and Ta coatings on steel taken to 4 MW/m2 steady state and about 40 MW/m2 transients, and
+  IPP's cold-sprayed W (with 3 wt% 316L) for ITER's temporary first wall, 100-200 um thick on 80 x 80 mm samples
+  tested in GLADIS ([27th PSI, poster 3.091](https://plan.events.mpg.de/event/187/contributions/2462/)); Plasma
   Processes' AM IN625 ICRF electrodes with a Mo coating, sent for breakdown tests with no results published (OSTI
   1508337); UIUC's AM tungsten samples exposed in the HIDRA stellarator (up to 10,000 s; 27th PSI, poster 2.117), whose
-  process and shape are not stated.
+  process and shape are not stated; the University of Birmingham's L-PBF and electron-beam W samples exposed in the
+  PSI-2 linear plasma device ([27th PSI, poster 2.112](https://plan.events.mpg.de/event/187/contributions/2962/)).
 
 **Organizations with no public metal AM fusion part found** (beyond what is cataloged)
 
