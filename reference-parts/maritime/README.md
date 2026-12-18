@@ -85,6 +85,39 @@ first issued 2019, latest edition 2025-11), Lloyd's Register
 and Bureau Veritas, which certified the first printed propellers (the WAAMpeller in 2017 and the *Andromède* propeller in 2021). In the catalog, `regulator` names
 NAVSEA, the class society, or "none stated".
 
+## Service conditions by system
+
+Most sources about these parts give no design pressure, temperature or fatigue life, so the catalog's `req_*`
+columns are mostly "not stated". The table below gives the conditions and standards each shipboard system is held to,
+as a guide for test plans and twin campaigns. It is **system-level, not part-level**: a part's own specification
+governs. Facts tagged [R1] to [R9] are cited below; numbers marked *screening* come from Edison wave 4
+([`edison/shipboard-service-requirements/`](edison/shipboard-service-requirements/answer.md)) with no primary source,
+and are typical values only.
+
+| System (catalog `system_category`, parts) | Service conditions | Requirements, standards and tests | Seen in this catalog |
+|---|---|---|---|
+| Seawater piping and valves (`seawater-piping-valves`, 18) | Aerated, often chlorinated seawater at about -2 to 35 °C. Erosion-corrosion limits flow: typical maximum 3.5 m/s for 90/10 CuNi and 4.0 m/s for 70/30 in pipework, about 1 to 1.5 m/s less with sand; 70/30 is preferred for submarine service for its strength and higher allowed flow [R1]. Super duplex up to about 40 °C at no more than 0.7 mg/L residual chlorine [R2]. Design pressure from the ship specification; *screening* 1.0 to 1.4 MPa | US Navy: shock to MIL-DTL-901E (Grade A, essential to the ship's safety and combat capability; Grade B, must not become a hazard) [R3] and vibration to MIL-STD-167-1A (Type I environmental, Type II internally excited) [R4]; LPBF parts to NAVSEA S9074-A2-GIB-010/AM-PBF; NDT to T9074-AS-GIB-010/271 with MIL-STD-2035 acceptance [R5]; on submarines, parts inside the SUBSAFE boundary (the hull and the sea-connected systems that keep the boat watertight) also need SUBSAFE certification, at Level I for the tightest tier | hydrostatic tests (AML3D parts), a full weld qualification (PNSY flange), underwater-explosion shock tests (the SUBSAFE Level I tailpiece), MIL-S-901E shock and MIL-STD-167-1 vibration (Marotta valve) |
+| Chilled and fresh water (within the same category) | Treated fresh water; chilled water about 5 to 15 °C (*screening*), so chloride attack is milder than seawater; *screening* pressure 0.5 to 1.0 MPa | the same shock and vibration standards where the ship specification invokes them; ASTM F3056 (PBF alloy 625) and F3184 (PBF 316L) for printed material [R5] | the IN625 MV286A body passed shock and vibration |
+| Hydraulics (`machinery`, 16 machinery parts in all) | Navy hydraulic fluid (MIL-PRF-17672); *screening* 21 to 35 MPa (3,000 to 5,000 psi); pressure cycles drive fatigue, and porosity can leak [R5] | proof, burst and pressure-fatigue tests, leak tests, CT of pressure walls; DNV-ST-B203 sorts printed parts into rising criticality classes [R6] | hydraulic blocks and valves (tkMS, AIDRO, the America's Cup manifold), cold spray actuator repairs |
+| Pumps (`pumps`, 7) | Seawater with high local velocity: cavitation and erosion-corrosion at the vane inlets and tips; nickel-aluminum bronze (NAB) is chosen for its cavitation resistance [R7] | cavitation-erosion tests (ASTM G32), balance (MIL-STD-167-1A Type II), performance and NPSH tests [R5] | the Okha inducer (printed in one piece, so it has no vane-to-hub weld, where fabricated inducers can crack in fatigue) |
+| Propulsion (`propulsion`, 28) | Blades bend cyclically in the wake in seawater (corrosion fatigue) and cavitate; propulsion shafting vibration is covered by MIL-STD-167-2 [R4] | class rules for propellers (DNV-RU-SHIP Pt.4 Ch.5 and the DNV-CG-0039 fatigue method; ABS, LR, BV equivalents) [R5]; blades are inspected by severity zone, A (high stress) to C [R6]; WAAM NAB has reached 332 MPa yield, 723 MPa tensile strength and 21 % elongation, above cast-NAB minima [R8] | BV-certified printed propellers (WAAMpeller 2017, *Andromède* 2021, whose blades had to meet fatigue and shock requirements) |
+| Lifting gear and mooring (`hull-deck`, 8; `offshore-topside` hooks) | Static and dynamic lifting loads, salt air, fatigue at the hook throat | Navy lifting attachments are proof-tested to twice the safe working load with no permanent set, and rigging is certified under NAVFAC P-307 [R9]; hooks follow ASME B30.10 and class lifting-appliance rules | Huisman's 36 t hook tested at more than twice its SWL; the 80 t prototype load-tested; the Keppel chock tested to 20 % above design load; Lloyd's Register-certified 350 t hooks |
+| Offshore topside and subsea (`offshore-topside`, 11; `subsea`, 1) | Hydrocarbon process fluids, some sour (H2S) | DNV-ST-B203 qualification of printed parts; NACE MR0175 / ISO 15156 for sour service | the IMI anti-surge trim (H2S partial pressure up to 3.3 kPa), the Valland DBB valve (DNV-ST-B203 AMC Level 2), the Goodwyn monoflange (three years of tests, then approval for pressure-containing critical service) |
+| Ventilation and habitability (`habitability`, 3) | Air at low pressure (*screening* under 3.4 kPa); humidity and salt air | Grade B shock where a loose part would be a hazard [R3]; fire performance (MIL-STD-1623) where it applies [R5] | the *Nevada* and *Kentucky* diffusers |
+
+Sources: [R1] Copper Development Association,
+[Seawater system design](https://www.copper.org/applications/marine/cuni/applications/seawater_system_design/); [R2]
+R. Francis and G. Byrne, *Duplex stainless steels: alloys for the 21st century*, Metals 11 (2021) 836,
+[doi:10.3390/met11050836](https://doi.org/10.3390/met11050836); [R3] [MIL-S-901](https://en.wikipedia.org/wiki/MIL-S-901)
+(MIL-DTL-901E, 2017); [R4] [MIL-STD-167-1A](https://everyspec.com/MIL-STD/MIL-STD-0100-0299/MIL-STD-167-1A_22418/)
+(2005); [R5] Edison wave 4, [`answer.md`](edison/shipboard-service-requirements/answer.md) (standards named there; the
+standards themselves were not read); [R6] E. Junghans et al., *Certification of additively manufactured materials for
+maritime application*, [doi:10.1002/mdp2.144](https://doi.org/10.1002/mdp2.144) (2020); [R7] A. H. Tuthill,
+*Guidelines for the use of copper alloys in seawater* (Nickel Development Institute, 1987); [R8] R. B. Govindaraj,
+*Characterisation of marine components produced by wire arc additive manufacturing* (Linnaeus University, 2025),
+[doi:10.15626/lnulic.52.2025](https://doi.org/10.15626/lnulic.52.2025); [R9] NAVSEA TS500-AU-SPN-010, *US Navy general
+specification for the design, construction and repair of diving and hyperbaric equipment* (2006), as quoted by Edison.
+
 ## Context view
 
 ![Printed parts in a generic shipboard pump room](context/pump-room-context.png)
