@@ -1,5 +1,10 @@
 # Follow-up requests drafted by the run that made the video (issue #476)
 
+> **These are v1's (Dec 16).** Pings 4-10 became issues 485-492 and PRs 498-511 (the consistency fixes and the
+> remaining gaps became issues 493-495); v2 reads the open ones at their pinned heads (`V2.md`). Ping 1 was run
+> through the YouTube workflow (v1's captions, Dec 17), and ping 2 became issue 496. v2's own open items are in its
+> final comment on issue 476.
+
 Each block is ready to paste as a comment, on the thread named above it. The first three are about the video
 itself. The rest turn the video's biggest gap clusters ([`GAPS.md`](GAPS.md)) into design work, so the next cut can
 show the steps instead of red banners.

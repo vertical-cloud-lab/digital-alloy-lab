@@ -3,7 +3,8 @@
 chN/storyboard.json, and speaks each sentence that has no cached WAV yet, a batch at a time inside a heavy slot
 (released between batches so the other heavy jobs get turns). Runs until --until (UTC HH:MM) or until killed.
 
-    python tts_worker.py --until 03:00 [--batch 30]
+    python tts_worker.py --until 03:00 [--batch 30] [--chapters 0,1,2,3]
+    ES_TTS_THREADS=2 python tts_worker.py --chapters 5,6,8     # a second worker on the other chapters
 """
 import argparse
 import json
@@ -38,10 +39,10 @@ def still_v1(n: int, p: Path) -> bool:
     return bool(_V1[n]) and p.read_bytes() == _V1[n]
 
 
-def pending():
+def pending(chapters=range(0, 9)):
     todo, seen = [], set()
     for rank, r in enumerate(roots()):
-        for n in range(0, 9):
+        for n in chapters:
             p = r / es.REL / f"ch{n}" / "storyboard.json"
             if not p.exists():
                 continue
@@ -68,7 +69,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--until", default="03:30")
     ap.add_argument("--batch", type=int, default=30)
+    ap.add_argument("--chapters", default="0,1,2,3,4,5,6,7,8",
+                    help="only these chapters (run two workers on disjoint sets to narrate faster)")
     a = ap.parse_args()
+    chs = [int(x) for x in a.chapters.split(",") if x.strip()]
     hh, mm = map(int, a.until.split(":"))
     done = 0
     t_start = time.time()
@@ -77,7 +81,7 @@ def main():
         if (now.tm_hour, now.tm_min) >= (hh, mm):
             print("time's up", flush=True)
             return
-        todo = pending()
+        todo = pending(chs)
         if not todo:
             time.sleep(45)
             continue
