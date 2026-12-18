@@ -417,15 +417,17 @@ They are too few and too varied to anchor a campaign, but they show how a new al
 
 ## Also worth watching: powder for class-approved cladding repairs (not an anchor)
 
-Twenty of the catalog's parts are worn ship parts rebuilt by laser cladding (DED), not new parts: propeller,
+Twenty-one of the catalog's parts are worn ship parts rebuilt by laser cladding (DED), not new parts: propeller,
 intermediate and thruster shafts, rudder stocks, a crankshaft end, a controllable-pitch hub, stabilizer parts, an
 anchor-handling frame, an engine frame's liner seats, exhaust valve cages and faces, and piston ring grooves
-(MarineShaft's sixteen notes, the Roussakis ferry shaft, Wärtsilä QuantiServ, DES Marine Engineering and the *Dar
-Młodzieży* trial). Thirteen name a class society or navy that approved the repair plan or witnessed the result
+(MarineShaft's sixteen notes, the Roussakis ferry shaft, Stork's tug shaft, Wärtsilä QuantiServ, DES Marine Engineering
+and the *Dar Młodzieży* trial). Thirteen name a class society or navy that approved the repair plan or witnessed the result
 (Lloyd's Register, Bureau Veritas, RINA, DNV, ABS, the Royal Danish Navy), and twelve name Inconel 625 as the
 cladding. This is a market for powder rather than for printed parts:
 
-- **Approval is per procedure and base material, not per part.** MarineShaft's class approvals cover laser cladding
+- **Approval is per procedure and base material, not per part.** Class approval of laser cladding for marine engine
+  parts goes back at least to 1999, when Germanischer Lloyd approved BIAS Bremen's and SLV Rostock's process
+  ([doi:10.31399/asm.cp.itsc1999p0418](https://doi.org/10.31399/asm.cp.itsc1999p0418)). MarineShaft's class approvals cover laser cladding
   by base material (stainless steel, carbon steel, bronze, cast iron), and DES Marine Engineering's valve-seat
   procedure was qualified to DIN EN ISO 15614-7 for Inconel 625 on GGG40 cast iron (both cited in their rows). A new
   cladding powder therefore enters through one procedure qualification per base material, far faster than a printed
@@ -436,7 +438,7 @@ cladding. This is a market for powder rather than for printed parts:
   a cobalt-free valve-face alloy, would be the new-alloy case here.
 - **Volume** (estimate): a few kilograms for a valve seat or a set of ring grooves, up to hundreds of kilograms for a
   large shaft (the Roussakis ferry shaft took about 300 kg in its row). Buyers are repair shops (MarineShaft,
-  Metalock, DES Marine Engineering), engine makers' service networks (Wärtsilä QuantiServ) and yards. DES's case
+  Metalock, Stork, DES Marine Engineering), engine makers' service networks (Wärtsilä QuantiServ) and yards. DES's case
   study puts the cladding process at EUR 250 to 383 per kg deposited and the yearly saving at EUR 125,000 to 200,000
   for a fleet refurbishing 50 to 80 valves ([doi:10.17402/677](https://doi.org/10.17402/677); the paper's estimates).
 - **Lab fit.** The atomizer and the nickel work: laser cladding feeds coarser powder than LPBF (typically about 45 to

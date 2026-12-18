@@ -1,0 +1,153 @@
+slug: stork-heerema-husky-tug-9m-shaft-laser-clad
+part: 9 m shaft of Heerema's anchor-handling tug Husky, laser clad by Stork Gears & Services during a 43-day overhaul
+  at Damen Shipyard Rotterdam
+catalog_id: stork-heerema-husky-tug-9m-shaft-laser-clad
+generated_utc: '2026-12-18T16:14:25Z'
+fidelity:
+  grade: D
+  reason: S1 states the length (9 m) and the process but not which shaft it was, its diameter or its ends, so a
+    controllable-pitch propeller shaft sized from the tug's power (S2) and the class-rule formula (S4) is drawn
+    (a stated length and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser cladding (DED) in Stork's workshop; machined after cladding (the alloy and layers are not stated)
+material: HSLA steel
+sources:
+  S1:
+    title: Overhaul project of Husky tugboat (reference page)
+    org: Stork (Stork Gears & Services)
+    date: undated (archived 2025-03-22)
+    url: https://web.archive.org/web/20250322194157/https://www.stork.com/en/industries/references/overhaul-project-of-husky-tugboat
+    license: copyrighted, cited only (the live page now returns 404; read from the Internet Archive's copy)
+    used_for: 'Client ''Heerema Shipping'', region ''Europe; Damen Shipyard Rotterdam'', capability ''Gearboxes'';
+      ''Heerema Shipping contacted Stork Gears & Services for preventive maintenance of the Balders'' tugboat, called
+      "Husky MV". The Balder had to set sail for Africa for a one year project, fast overhaul was neccessary in
+      order to set sail in time.''; ''Lasercladding of the 9 metres shaft took place in our own workshop. We worked
+      24 hours a day, in order to complete the whole overhaul project within the fixed timeline of 43 days!''; scope:
+      ''Overhaul of towing winches; Overhaul of level winders; Gearbox repair and replacement of bearings and Shaft
+      repair through lasercladding'''
+  S2:
+    title: Husky - IMO 7708974
+    org: Scheepvaartwest
+    date: '2014-04-08'
+    url: https://scheepvaartwest.be/CMS/index.php/tugs/4131-husky-imo-7708974
+    license: copyrighted, cited only
+    used_for: anchor-handling tug launched as Triton by Niestern Sander, Delfzijl (yard 497), 18 March 1978, completed
+      17 May 1978; owner Heerema Marine Contractors; 60.46 m overall, 15.32 m breadth, 6.27 m draught; two MaK 16M453AK
+      diesels of 12,000 bhp (8,826 kW) in all at 600 rpm; two controllable-pitch propellers in nozzles; 160 t bollard
+      pull
+  S3:
+    title: Heerema names second newbuild tug
+    org: Offshore magazine
+    date: '2013-12-05'
+    url: https://www.offshore-mag.com/vessels/article/16772281/heerema-names-second-newbuild-tug
+    license: copyrighted, cited only
+    used_for: 'the newbuild tugs Kolga and Bylgia: ''Both were commissioned to replace Heerema''s Husky and Retriever
+      tugs, which had been in service for more than 30 years.'' (bounds the overhaul''s date)'
+  S4:
+    title: 'Unified Requirements, machinery (UR M68: dimensions of propulsion shafts)'
+    org: IACS
+    date: current
+    url: https://iacs.org.uk/resolutions/unified-requirements/ur-m
+    license: IACS, cited only
+    used_for: the class-rule minimum diameter of a propulsion shaft, d = F k [(P/n0) (560/(UTS + 160))]^(1/3) mm
+      for a solid shaft, with F = 100 for diesel installations and k = 1.22 for a propeller shaft with a flange-mounted
+      propeller; used only for this model's estimated diameter
+dimensions:
+  L:
+    value: 9000.0
+    unit: mm
+    source: 'S1 stated: ''the 9 metres shaft'''
+    uncertainty: stated
+  D:
+    value: 320
+    unit: mm
+    source: 'est.: the class-rule shaft formula (S4) for one engine''s 4,413 kW (S2) at an assumed 180 rpm propeller
+      speed and 600 MPa forged steel gives about 320 mm; the real shaft may be larger (class margins, ice class,
+      or the rule for a keyed or tapered end)'
+    uncertainty: +-25 %
+  flange_od:
+    value: 700.0
+    unit: mm
+    source: 'est.: an aft flange for the controllable-pitch hub, about 2.2 times the shaft (the Paglia Orba shaft''s
+      flange is 2.5 times)'
+    uncertainty: +-25 %
+  flange_t:
+    value: 130.0
+    unit: mm
+    source: 'est.: flange thickness, about 0.19 of its diameter'
+    uncertainty: +-40 %
+  bore:
+    value: 110.0
+    unit: mm
+    source: 'est.: central bore for a controllable-pitch propeller''s oil tube'
+    uncertainty: +-30 %
+plausible_features:
+- 'drawn as a controllable-pitch propeller shaft: S1 says only ''the 9 metres shaft'', and Husky has two controllable-pitch
+  propellers (S2); its towing winches and gearbox were overhauled in the same job (S1)'
+- Ø320 mm from the class-rule formula (S4) for one engine's 4,413 kW at an assumed 180 rpm and 600 MPa steel
+- a 700 x 130 mm aft hub flange, a 110 mm oil-tube bore and a plain forward end (none stated)
+- journals drawn at the body diameter; which surfaces were clad is not stated
+- forged steel drawn as HSLA steel (7.85 g/cm3); not stated
+pins_down:
+- a 9 m shaft of Heerema's tug Husky, laser clad in Stork Gears & Services' workshop as part of the tug's overhaul
+  at Damen Shipyard Rotterdam, done in 43 days so that Balder could sail for a one-year project in Africa (S1)
+- 'Husky: a 60.46 m anchor-handling tug of 1978, two MaK 16M453AK engines (12,000 bhp in all), two controllable-pitch
+  propellers in nozzles, 160 t bollard pull (S2)'
+- the overhaul came before Heerema replaced Husky and Retriever with two newbuild tugs, named in 2013 (S3)
+still_guessed:
+- which shaft it was
+- its diameter, flange and bore
+- the cladding alloy and the clad surfaces
+- the year
+- whether a class surveyor was involved (S1 names none)
+model:
+  bbox_mm:
+  - 9000.0
+  - 700.0
+  - 700.0
+  volume_mm3: 677797497.4
+  valid_solid: true
+  mass_g_in_original_material: 5320710.4
+  mass_g_in_AlSi10Mg: 1809719.3
+  stl_triangles: 512
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0126
+      up_axis: y
+      turn_deg: 21.0
+      footprint_mm:
+      - 8584.83
+      - 3701.02
+      height_mm: 700.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.004
+      up_axis: y
+      footprint_dia_mm: 9016.43
+      height_mm: 700.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0023
+      up_axis: y
+      footprint_dia_mm: 9016.43
+      height_mm: 700.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0126
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0126x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: stork-heerema-husky-tug-9m-shaft-laser-clad.step
+  stl: stork-heerema-husky-tug-9m-shaft-laser-clad.stl
+  render: render.png
+notes: Stork's reference page is undated and now returns 404 on stork.com (its certificate names another company);
+  the Internet Archive copy of March 2025 was read. A second Stork reference, a fast pinion shaft repair for a Renk
+  reduction gearbox, could not be read (the archive was offline), so whether it was marine or laser clad is unknown.
+  The shaft's mass in the model (about 5.3 t) follows from the estimated diameter.
+section_suggestion: a full-size 11 mm slab through a clad journal (cladding over the shaft steel, about 100 x 40
+  x 11 mm) fits T3

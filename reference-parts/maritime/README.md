@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 132 cataloged parts, each with a reconstruction (grade B 6, C 35, D 91; the aerospace catalog is 59 % grade D, this one 69 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
+**Status (18 December 2026):** 133 cataloged parts, each with a reconstruction (grade B 6, C 35, D 92; the aerospace catalog is 59 % grade D, this one 69 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), eleven Edison literature waves (22 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
 <!-- status:end -->
 
 ## Layout
@@ -122,7 +122,7 @@ and are typical values only.
 | Chilled and fresh water (within the same category) | Treated fresh water; chilled water about 5 to 15 °C (*screening*), so chloride attack is milder than seawater; *screening* pressure 0.5 to 1.0 MPa | the same shock and vibration standards where the ship specification invokes them; ASTM F3056 (PBF alloy 625) and F3184 (PBF 316L) for printed material [R5] | the IN625 MV286A body passed shock and vibration |
 | Hydraulics (`machinery`, 22 machinery parts in all) | Navy hydraulic fluid (MIL-PRF-17672); *screening* 21 to 35 MPa (3,000 to 5,000 psi); pressure cycles drive fatigue, and porosity can leak [R5] | proof, burst and pressure-fatigue tests, leak tests, CT of pressure walls; DNV-ST-B203 sorts printed parts into rising criticality classes [R6] | hydraulic blocks and valves (tkMS, AIDRO, the America's Cup manifold), cold spray actuator repairs; the other machinery parts include laser-clad engine parts (piston ring grooves, exhaust valve seats and faces, an engine frame's liner seats) |
 | Pumps (`pumps`, 8) | Seawater with high local velocity: cavitation and erosion-corrosion at the vane inlets and tips; nickel-aluminum bronze (NAB) is chosen for its cavitation resistance [R7] | cavitation-erosion tests (ASTM G32), balance (MIL-STD-167-1A Type II), performance and NPSH tests [R5] | the Okha inducer (printed in one piece, so it has no vane-to-hub weld, where fabricated inducers can crack in fatigue); Wärtsilä's IN718 engine-pump impeller with an internal lattice, run more than 500 h in a laboratory engine at 120 °C |
-| Propulsion (`propulsion`, 38) | Blades bend cyclically in the wake in seawater (corrosion fatigue) and cavitate; propulsion shafting vibration is covered by MIL-STD-167-2 [R4] | class rules for propellers (DNV-RU-SHIP Pt.4 Ch.5 and the DNV-CG-0039 fatigue method; ABS, LR, BV equivalents) [R5]; blades are inspected by severity zone, A (high stress) to C [R6]; WAAM NAB has reached 332 MPa yield, 723 MPa tensile strength and 21 % elongation, above cast-NAB minima [R8] | BV-certified printed propellers (WAAMpeller 2017, *Andromède* 2021, whose blades had to meet fatigue and shock requirements); propeller shafts and controllable-pitch hub parts rebuilt by laser cladding under a class surveyor (MarineShaft) |
+| Propulsion (`propulsion`, 39) | Blades bend cyclically in the wake in seawater (corrosion fatigue) and cavitate; propulsion shafting vibration is covered by MIL-STD-167-2 [R4] | class rules for propellers (DNV-RU-SHIP Pt.4 Ch.5 and the DNV-CG-0039 fatigue method; ABS, LR, BV equivalents) [R5]; blades are inspected by severity zone, A (high stress) to C [R6]; WAAM NAB has reached 332 MPa yield, 723 MPa tensile strength and 21 % elongation, above cast-NAB minima [R8] | BV-certified printed propellers (WAAMpeller 2017, *Andromède* 2021, whose blades had to meet fatigue and shock requirements); propeller shafts and controllable-pitch hub parts rebuilt by laser cladding, most under a class surveyor (MarineShaft, Stork) |
 | Lifting gear, mooring, hull and rigging fittings (`hull-deck`, 22; `offshore-topside` hooks) | Static and dynamic lifting loads, salt air, fatigue at the hook throat; fittings in decks and tanks must stay tight at the tank's test pressure | Navy lifting attachments are proof-tested to twice the safe working load with no permanent set, and rigging is certified under NAVFAC P-307 [R9]; hooks follow ASME B30.10 and class lifting-appliance rules | Huisman's 36 t hook tested at more than twice its SWL; the 80 t prototype load-tested; the Keppel chock tested to 20 % above design load; Lloyd's Register-certified 350 t hooks; the MariLight 2 tapping ring for a deck or tank opening, hydrostatic and leak tested with Lloyd's Register witnessing; titanium and Scalmalloy rigging, sail-control and foil fittings for America's Cup and Olympic racing yachts, built to class rules with no class society |
 | Offshore topside and subsea (`offshore-topside`, 11; `subsea`, 5) | Hydrocarbon process fluids, some sour (H2S); for the uncrewed vehicles' parts, external pressure at depth (about 15 MPa at the Riptide micro-UUV's 1,500 m) | DNV-ST-B203 qualification of printed parts; NACE MR0175 / ISO 15156 for sour service | the IMI anti-surge trim (H2S partial pressure up to 3.3 kPa), the Valland DBB valve (DNV-ST-B203 AMC Level 2), the Goodwyn monoflange (three years of tests, then approval for pressure-containing critical service); ISE's printed titanium ballast tank, which passed the same qualification as the forged tank it replaced; Saipem's WAAM 11 in API 6A 10,000 psi flange (made and tested to DNVGL-ST-B203 AMC 3) and WAAM tee branch (qualified to the contractor's requirements under DNV-ST-B203) |
 | Ventilation and habitability (`habitability`, 3) | Air at low pressure (*screening* under 3.4 kPa); humidity and salt air | Grade B shock where a loose part would be a hazard [R3]; fire performance (MIL-STD-1623) where it applies [R5] | the *Nevada* and *Kentucky* diffusers |
@@ -203,6 +203,11 @@ different ships. The close-up on the right has its own scale bar.
 | HMS *Protector*'s propeller shaft coupling end and its blades' sealing surfaces (MarineShaft, about 2020) | the coupling end was rebuilt by micro welding, a weld repair, not additive; the blades were only machined | [Ship Technology](https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/hdms-peter-willemoes-f362-2-uk-naval-hms-protector) |
 | Titomic's agreement with DNV (May 2025) to qualify its cold spray process for maritime and oil and gas parts, under NORSOK M-501 | a qualification program; no part named | [3DPrint.com](https://3dprint.com/318004/titomic-partners-with-dnv-to-advance-cold-spray-am-in-oil-gas/), [Marine Link, 2025-05-25](https://www.marinelink.com/news/cold-spray-technology-parts-production-526137) |
 | A ship propeller repaired by laser and arc DED in a life cycle assessment by SINTEF, VTT and Fraunhofer authors (2025) | the abstract compares repair and replacement scenarios over a usage period and names no ship, propeller or approval; the full text refused the runner and the lab network (bot checks), so it was not read | [doi:10.1007/s40964-025-01316-w](https://doi.org/10.1007/s40964-025-01316-w) |
+| KIMI S.A.'s "class-approved crankshaft repair with laser cladding" (Perama, Greece) | the supplier profile names no engine, ship, size or class society | [ShipServ profile](https://www.shipserv.com/supplier/profile/s/kimi-sa-75376) |
+| Germanischer Lloyd's approval (1999) of BIAS Bremen's and SLV Rostock's powder-fed laser cladding for "certain engine components" | a process approval; the abstract names no component or engine | [doi:10.31399/asm.cp.itsc1999p0418](https://doi.org/10.31399/asm.cp.itsc1999p0418) |
+| Laser-clad exhaust valve faces run about 210 hours each in an L22 two-stroke and a 3AL.25 four-stroke engine (Gdańsk group) | no ship or operator named; the same paper's *Dar Młodzieży* trial is cataloged | [doi:10.12913/22998624/124074](https://doi.org/10.12913/22998624/124074) |
+| Moog's cold spray repair of a corroded 6061 aluminum actuator for a naval vessel | no vessel, actuator or date named (Edison wave 11, from a 2022 review); may be a cataloged Navy actuator | [doi:10.1007/s11666-022-01382-4](https://doi.org/10.1007/s11666-022-01382-4) |
+| Stork's fast pinion shaft repair for a Renk reduction gearbox | the reference page could not be read (the Internet Archive was offline), so neither a ship nor laser cladding is confirmed | Stork reference page (stork.com, now 404) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
@@ -362,6 +367,31 @@ and deck gear, and fixed two mesh problems:
   ([doi:10.3390/jmmp10100428](https://doi.org/10.3390/jmmp10100428)) whose naval metal parts are all cataloged
   already. Web searches found only development work, now listed under *Screened out*: Rosswag's printed recuperators
   for the MultiSchIBZ shipboard fuel cell, and two Navy-funded copper-nickel heat-exchanger process programs.
+- **Edison wave 11** ([`edison/cladding-ded-cold-spray-repairs/`](edison/cladding-ded-cold-spray-repairs/answer.md),
+  retry of the fifth attempt) asked for laser cladding, DED and cold spray repairs of named ship, offshore and
+  marine-engine parts that went back into service or were approved, in any language, beyond the 20 already cataloged.
+  It found no new one that met every test. Its leads:
+  - Stork Gears & Services, which the answer says a 2015 review
+    ([doi:10.1016/j.proeng.2015.01.405](https://doi.org/10.1016/j.proeng.2015.01.405)) lists as offering on-site shaft
+    laser cladding. Stork's own reference pages, read after the wave, gave the *Husky* tug's 9 m shaft, now cataloged;
+  - the same review's KIMI (Greece) and Gall & Seitz (Germany), and Riga Technical University's in-situ crankshaft
+    cladding rig, tested only in the lab. KIMI's supplier profile claims a class-approved crankshaft repair by laser
+    cladding but names no engine or ship; these are under *Screened out*;
+  - a 1999 paper whose abstract says Germanischer Lloyd approved BIAS Bremen's and SLV Rostock's powder-fed laser
+    cladding for "certain engine components", which it does not name
+    ([doi:10.31399/asm.cp.itsc1999p0418](https://doi.org/10.31399/asm.cp.itsc1999p0418)). It is the earliest class
+    approval of laser cladding for marine engine parts found here;
+  - the Gdańsk group's laser-clad valve faces on two engines with no ship named (an L22 two-stroke and a 3AL.25
+    four-stroke, about 210 hours each), from the paper behind the cataloged *Dar Młodzieży* trial;
+  - Moog's cold spray repair of a corroded aluminum actuator for an unnamed naval vessel, from a 2022 review
+    ([doi:10.1007/s11666-022-01382-4](https://doi.org/10.1007/s11666-022-01382-4)), which may be one of the Navy actuator
+    repairs already cataloged.
+
+  Offshore drilling and riser parts, turbochargers, deck machinery, steering gear, rudders and propeller blades gave
+  nothing new, and a 2017 Korean review describes that country's marine-engine repairs as arc and plasma welding. The
+  query's list of cataloged parts names USS *Albany* for the cold-sprayed dive plane operating rod; the cataloged rod
+  is USS *Virginia*'s (SSN 774). The L22 and 3AL.25 runs, the 1999 abstract and KIMI's profile were checked at the
+  source; the 2015 and 2017 reviews and the Moog case are as the answer reports them.
 - **Features that had dropped out** (fifth attempt). A check ran every `build.py` with CadQuery's `cut` and `union`
   wrapped to log any step that left the volume unchanged, and a contact sheet of the 73 grade D renders was read by eye.
   Three models had lost a feature without an error:
@@ -413,7 +443,11 @@ and deck gear, and fixed two mesh problems:
   were rebuilt in situ with Inconel 625 (2020; no class named). All but the seal liners are grade D: their notes give at
   most a diameter, a length or a mass. Metalock Engineering's two marine laser-cladding cases (a cargo ship's rudder
   bearing seats and an engine's bearing caps) name no ship, size or approval, so they are under *Screened out*, as is
-  HMS *Protector*'s propeller shaft coupling end (micro welding).
+  HMS *Protector*'s propeller shaft coupling end (micro welding). One other shop has a documented case: Stork Gears &
+  Services laser clad a 9 m shaft of Heerema's anchor-handling tug *Husky* in its Dutch workshop, within a 43-day
+  overhaul at Damen Shipyard Rotterdam (undated, before Heerema replaced the tug in 2013; no class society named). It is
+  grade D: the page gives only the length, so it is drawn as one of the tug's two controllable-pitch propeller shafts,
+  with the diameter from the class-rule shaft formula for one engine's power.
 - **Engine parts rebuilt by laser cladding** (retry of the fifth attempt). Engine makers' service shops and the marine
   engineering literature added three, all grade D:
   - Wärtsilä QuantiServ's QS 50K: the ring grooves of large-bore two-stroke piston heads, rebuilt by robotized laser
@@ -438,8 +472,10 @@ Still thin:
 - LinkedIn posts, which were not fetched;
 - paywalled trade press;
 - the unnamed parts above, which may become catalogable when their makers publish more;
-- repair shops other than MarineShaft, Roussakis and Metalock that clad shafts under class approval, which were not
-  searched one by one;
+- repair shops other than MarineShaft, Roussakis, Metalock and Stork that clad shafts under class approval: Edison
+  wave 11 and web searches by name (LaserBond, Hardchrome, Goltens, Damen, Wilhelmsen, KIMI, Gall & Seitz, WWG Engineering and
+  Laser Cladding Singapore, a joint venture with Yanmar) found no other case naming a ship, but shops that publish no case
+  notes cannot be found this way;
 - heat exchangers and coolers, which the brief names: one part (the *Polar Endeavour* ejector nozzle), because
   Edison wave 10 and the web searches found no printed heat-transfer part in service or in qualification on a ship
   or offshore unit, only laboratory and process work.
