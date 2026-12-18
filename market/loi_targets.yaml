@@ -637,7 +637,103 @@ targets:
       reported (May 2026) that Blue Moon Mark 1 finished thermal-vacuum testing; launch date unconfirmed (one listing
       says early 2027). Not confirmed: where BE-7 is built (Kent is the headquarters), that the injector is printed,
       and any Blue Origin statement on printed BE-7 parts beyond 'additively manufactured'.
-  # ---------------------------------------------------------------- P2-tank
+  - part_id: P1-injector
+    target: Relativity Space
+    unit_or_program: Aeon R engines for Terran R (13 on the first stage, one vacuum version on the second)
+    location: Long Beach, CA (headquarters and engine build); engine tests at NASA Stennis Space Center, MS
+    region: national
+    target_type: launch-propulsion
+    relation_to_part: >-
+      makes: Terran R's first stage has 13 3D-printed Aeon R engines burning LOX and methane in a gas-generator cycle,
+      built in Long Beach with powder-bed fusion and wire-arc printing (Mar 2025). Its vice president of propulsion
+      said printing lets the team quickly change the combustion chamber, the injector and the pump (Mar 2025); the
+      qualification engine's injector assembly passed acceptance testing that year, and the engines fire at NASA
+      Stennis. Aeon R is named in this part's market family.
+    role_to_approach: Aeon R combustion devices lead or additive manufacturing lead, Long Beach
+    public_speaker: James Harris, vice president of propulsion, Relativity Space (2025)
+    public_speaker_source: https://www.nasaspaceflight.com/2025/03/terran-r-update/
+    email_hook: >-
+      Relativity prints its Aeon R engines, and its propulsion lead has said printing lets the team change the
+      injector quickly, so you know which of these features matter.
+    gain: >-
+      Small-lot alloy and parameter trials for printed injector faces, with in-situ monitoring data, as Aeon R moves
+      from qualification to production.
+    letter_part: >-
+      printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
+      annular gaps, modeled on NASA MSFC's PC020)
+    letter_volume_hint: >-
+      13 Aeon R and one vacuum engine per Terran R (Mar 2025):
+      https://www.relativityspace.com/press-release/2025/3/7/rycbar123 ; Amazon booked 28 firm Terran R launches, with
+      options to 70, from as early as 2028 (Dec 2026):
+      https://satnews.com/2026/12/11/amazon-leo-contracts-relativity-space-for-up-to-70-terran-r-launches/
+    letter_qualification_route: Relativity's own engine qualification and acceptance hot fire at NASA Stennis
+    letter_they_provide: element requirements and acceptance criteria; drawings unlikely
+    likelihood: 2
+    likelihood_reason: >-
+      Prints its engines in-house and is working toward a first flight; no regional or BYU link found.
+    value: 4
+    value_reason: >-
+      Builds printed LOX/methane engines named in this part's family, and Amazon has booked 28 firm Terran R launches
+      (Dec 2026).
+    confidence: verified
+    sources:
+    - https://www.relativityspace.com/press-release/2025/3/7/rycbar123
+    - https://www.nasaspaceflight.com/2025/03/terran-r-update/
+    - https://www.nasaspaceflight.com/2025/06/relativity-update-061925/
+    - https://www.relativityspace.com/press-release/2025/6/6/may-2025-company-update
+    - https://satnews.com/2026/12/11/amazon-leo-contracts-relativity-space-for-up-to-70-terran-r-launches/
+    notes: >-
+      Harris spoke for Relativity in Mar 2025 on printing the injector, chamber and pump; his role in Dec 2026 was not
+      checked. NASASpaceFlight (Mar 2025) gives the propellants as LOX and liquefied natural gas; Relativity's release
+      says LOX-methane. Relativity's May 2025 update says the qualification engine was built in Long Beach and fired
+      at NASA Stennis. Terran R had not flown by Dec 2026: Relativity targets 2027 for its first flight, and Amazon's
+      missions are to start as early as 2028 (SatNews, Dec 2026). Relativity is also one of the 24 vendors in DLA's
+      JAM-A IV pilot (Mar 2026; see the DLA row). Not confirmed: whether the production injector is printed, and in
+      what alloy. Read 18 Dec 2026.
+  - part_id: P1-injector
+    target: Stoke Space
+    unit_or_program: Andromeda 2, the LOX/LH2 upper-stage engine of its fully reusable Nova rocket
+    location: Kent, WA (headquarters); engine tests at Moses Lake, WA
+    region: national
+    target_type: launch-propulsion
+    relation_to_part: >-
+      makes: Andromeda 2 is a LOX/LH2 expander-cycle engine of more than 25,000 lbf, with 24 thrusters around a heat
+      shield cooled by liquid hydrogen; in Feb 2025 Stoke said it had improved the thruster injector design. It
+      designs and 3D prints its first- and second-stage thrust chambers in-house, in a high-conductivity copper alloy
+      with built-in manifolds and cooling channels (2024).
+    role_to_approach: engine and fluid systems lead or additive manufacturing lead, Kent
+    email_hook: >-
+      Stoke prints the copper thrust chambers of its 24-thruster LOX/hydrogen upper-stage engine in-house, so you know
+      which of these features matter.
+    gain: >-
+      Process and alloy data for small printed LOX/H2 injector elements from monitored builds, without tying up its
+      own printers.
+    letter_part: >-
+      printed LOX/H2 injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
+      annular gaps, modeled on NASA MSFC's PC020)
+    letter_volume_hint: >-
+      24 thrusters per Andromeda 2 engine (Feb 2025): https://www.stokespace.com/news/introducing-andromeda ; the
+      stage is built to be reused, so few engines are made a year
+    letter_qualification_route: Stoke's own engine acceptance, with hot fire at its Moses Lake test site
+    letter_they_provide: element requirements and acceptance criteria; drawings unlikely
+    likelihood: 2
+    likelihood_reason: Prints its thrust chambers in-house; no regional or BYU link found.
+    value: 4
+    value_reason: >-
+      Makes a LOX/H2 engine, the anchor's propellants, with 24 thrusters whose injector design it reworked in 2025.
+    confidence: verified
+    sources:
+    - https://www.stokespace.com/news/introducing-andromeda
+    - https://www.stokespace.com/nova/
+    - https://3dprint.com/308305/stoke-space-deploys-solukons-automated-depowdering-solution-for-reusable-rockets/
+    - https://www.stokespace.com/news/
+    notes: >-
+      The 2024 depowdering article quotes Stoke's head of engine and fluid systems on depowdering, not on injectors,
+      so the row gives the role only. Stage 1's engine burns LNG and LOX in a full-flow staged-combustion cycle (Nova
+      page). Stoke's news page (Dec 2026) lists Nova Stage 1 proto-qualification testing (Jun 2026), a multi-launch
+      agreement with Planet (Nov 2026) and its pathfinder reaching the launch site (Nov 2026). Not confirmed: whether
+      Stoke prints its injectors, and in what alloy (the 2024 article names only the copper thrust chambers). Read 18
+      Dec 2026.
   - part_id: P1-injector
     target: Utah State University, Propulsion Research Laboratory
     short_name: USU's Propulsion Research Laboratory
@@ -682,6 +778,7 @@ targets:
       tested supports the Human Landing System and the Plume Surface Interaction project (USU, Jun 2025). The only
       Utah row for P1; the Space Dynamics Laboratory (P2) is also part of USU. Open: who runs BLAST now, whether it
       can burn LOX or hydrogen, and its largest thrust.
+  # ---------------------------------------------------------------- P2-tank
   - part_id: P2-tank
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory
