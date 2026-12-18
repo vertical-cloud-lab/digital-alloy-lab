@@ -108,7 +108,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys only |
-| `edison/` | the nine Edison Scientific literature searches behind the catalog (five topic searches, two gap checks, the allied land forces search and the hypersonic ground-test search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
+| `edison/` | the ten Edison Scientific literature searches behind the catalog (five topic searches, two gap checks, the allied land forces search, the hypersonic ground-test search and a search of university, laboratory and consortium reports): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
 ## STEP and STL files
 
@@ -248,4 +248,26 @@ found:
   hypersonic use, and Texas A&M's variable Mach 5-8 nozzle, not stated to be printed.
 
 It found no printed part for any arc heater or arc jet facility.
+
+**University, laboratory and consortium reports.** The `edison/research-built-parts/` search (2026-12-18) read
+theses, dissertations and DTIC, ORNL, ARL, GVSC, NCMS and America Makes reports for land-system parts that were
+built and then tested or installed, with this catalog's 94 parts as a skip list. It found no new part: every part
+these sources name as built and tested is already a row. Its new near misses are left out:
+- **Not built:** the Bv206 steering link, topology-optimized for wire-arc AM in a 2026 Swedish thesis that leaves
+  printing and testing as future work;
+- **Built but never tested:** Wright State University's printed surrogate inlet for the HIFiRE-6 configuration
+  (2022 thesis, AFRL public release SAF-PA-2022-0629). The sponsor judged its post-processing too long, and a
+  machined model was ordered for the wind tunnel instead;
+- **No part named:**
+  - ORNL's 2016 report on large-scale wire-arc AM for military vehicles
+    ([doi:10.2172/1569396](https://doi.org/10.2172/1569396)), which beyond the Willys Jeep bumper (already a row)
+    reports only test blocks and specimens;
+  - a 2026 review's metal parts made on site for an M113 ([doi:10.3390/jmmp10100428](https://doi.org/10.3390/jmmp10100428));
+  - a 2023 Naval Postgraduate School report on Marine Corps metal AM (NPS-LM-23-263), which describes equipment;
+- **Material only:** a 2022 dissertation on additive friction stir deposited aluminum for prospective jointless
+  hulls.
+
+Its other near misses (the Hägglunds manifold and 2022 thesis, and the polymer brake-fluid reservoir) are listed
+above. The search's own conclusion: most land-system work in the open literature stops at process development or
+design studies, and many tested parts are documented only in distribution-limited reports.
 
