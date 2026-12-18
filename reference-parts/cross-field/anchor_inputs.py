@@ -140,7 +140,8 @@ ANCHORS = [
         lab_note="316L and IN718; FT-1 prints the filter strip at full size",
         qual_difficulty=5, qual_why="NRC-licensed fuel: lead use assemblies and years of in-reactor evidence",
         imw=1, imw_names="Arizona Public Service (Palo Verde, Arizona; Westinghouse and Framatome fuel)",
-        imw_sources="https://www.world-nuclear-news.org/ (Next-generation fuel for Palo Verde); NRC ML19331A361",
+        imw_sources="https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde ; "
+                    "https://www.nrc.gov/docs/ML1933/ML19331A361.pdf",
         imw_watch="",
     ),
     dict(
@@ -171,7 +172,7 @@ ANCHORS = [
         lab_note="mixed alloys (cast stainless, bronze, cast aluminum); the impeller fits FT-1 only scaled",
         qual_difficulty=4, qual_why="commercial-grade dedication under 10 CFR 50 Appendix B and Part 21",
         imw=1, imw_names="Arizona Public Service (Palo Verde, Arizona), as an operating plant",
-        imw_sources="NRC ML19331A361", imw_watch="no printed spare at Palo Verde found",
+        imw_sources="https://www.nrc.gov/docs/ML1933/ML19331A361.pdf", imw_watch="no printed spare at Palo Verde found",
     ),
     # ------------------------------------------------------------------ fusion (issue 577, PR 616)
     dict(
@@ -250,10 +251,10 @@ ANCHORS = [
         leverage=5, leverage_why="crack-free printable superalloys and new cooling geometry against long-lead castings",
         lab_note="nickel, but the vanes are large: FT-1 prints sections only",
         qual_difficulty=5, qual_why="hot-gas-path life evidence from engine operation",
-        imw=1, imw_names="Intermountain Power Agency (owner of the M501JAC units; hot-gas-path parts come "
-                         "through the OEM)",
+        imw=1, imw_names="Intermountain Power Agency (owner of the M501JAC units, whose first-stage vanes are this "
+                         "part family)",
         imw_sources="https://power.mhi.com/regions/amer/references/IPP-Renewed",
-        imw_watch="the tie is through the turbine owner, not a direct buy",
+        imw_watch="the tie is ownership of the turbines; no source shows it buying vanes directly",
     ),
     dict(
         id="E3-sour-valve-trim", field="energy",
@@ -284,7 +285,7 @@ ANCHORS = [
                                  "the design envelope speeds that",
         lab_note="Ti-6Al-4V is the lab's titanium work; the cage prints whole at full size on FT-1",
         qual_difficulty=3, qual_why="510(k) with predicates under FDA's guidance on additively manufactured devices",
-        imw=1, imw_names="Xtant Medical (Belgrade, Montana: Fortilink-TC, SLM Ti6Al4V)",
+        imw=1, imw_names="Xtant Medical (based in Belgrade, Montana): Fortilink-TC, a laser-melted Ti6Al4V cage",
         imw_sources="https://xtantmedical.com/?p=4203",
         imw_watch="Highridge (Colorado) and Ortho Development (Utah) not confirmed for printed cages",
     ),
@@ -312,8 +313,8 @@ ANCHORS = [
         leverage=5, leverage_why="every part is a new geometry, so qualification is the product",
         lab_note="CP Ti and Ti-6Al-4V; the plate prints whole at full size on FT-1",
         qual_difficulty=4, qual_why="HDE for the talus devices; patient-matched design envelopes",
-        imw=1, imw_names="Paragon 28 (Englewood, Colorado; now Zimmer Biomet): HDE H200001, Patient Specific Talus "
-                         "Spacer, production moved to Colorado in 2024",
+        imw=1, imw_names="Paragon 28 (Englewood, Colorado; now part of Zimmer Biomet): holder of HDE H200001 for the "
+                         "printed Patient Specific Talus Spacer (2021)",
         imw_sources="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001 ; "
                     "https://paragon28.com/?p=12695",
         imw_watch="",
