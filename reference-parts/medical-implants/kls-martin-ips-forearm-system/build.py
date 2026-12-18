@@ -70,7 +70,7 @@ part = Part(
     min_wall=1.5, min_hole=1.3, section_axis="x", section_at=L / 2 - 5.5,
     method="Shaft-and-head outline extruded through a cylindrical shell so the plate curves across its width; screw "
            "holes with countersinks and two pin holes.",
-    print_note="{fit} Print the whole plate on its convex outer face, with light supports under the curved underside.",
+    print_note="{fit} Print the whole plate arched up (bone side down), with light supports under the arch.",
     section_suggestion="The whole plate.",
     role="Holds a distal radius corrective osteotomy (or fracture) in the planned position: the screws go into the "
          "radius on both sides of the cut through holes placed from the patient's CT plan.",

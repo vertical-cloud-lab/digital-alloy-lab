@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [510(k) summary K251791, Auxano Wedge Fixation System](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251791.pdf) (US FDA (510(k) summary), 2025-09-25) | US-gov public record | 510(k) summary: Ti-6Al-4V ELI per ASTM F3001; footprints 16 x 11 to 22 x 22 mm and heights 4.5-12 mm; hollow, fenestrated, open proximal face, packed with graft |
-| S2 | [GUDID record 02-12008: ARKEO Evan's Wedge, 20x20x08](https://api.fda.gov/device/udi.json?search=company_name:%22Auxano%22&limit=100) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | the modeled size: 20 x 20 mm footprint, 8 mm height (the brand name in GUDID is ARKEO, Wedge Fixation System) |
+| S2 | [GUDID record 02-12008: ARKEO Evan's Wedge, 20x20x08](https://api.fda.gov/device/udi.json?search=version_or_model_number:%2202-12008%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | the modeled size: 20 x 20 mm footprint, 8 mm height (the brand name in GUDID is ARKEO, Wedge Fixation System) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -60,11 +60,11 @@ medlib.wedge minus an inner wedge offset by the wall and open through the thick 
   - D40 (39.8 mm, 15 mm tall): largest scale 1.34 (up axis z, height 8.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.781 (up axis z, height 8.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: The whole wedge, on its open end.
+- Full-size section that fits: The whole wedge, lying on one bone face.
 
 ## Printing it on FT-1
 
-The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole wedge standing on its open thick end, so the cavity and fenestrations build without internal support.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole wedge lying on one bone face; the 1 mm roof over the cavity needs support, which can be cleared out through the open end and the fenestrations.
 
 ## Regulatory route
 

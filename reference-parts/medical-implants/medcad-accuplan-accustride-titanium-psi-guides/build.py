@@ -87,9 +87,9 @@ part = Part(
     min_wall=1.5, min_hole=1.0, section_axis="x", section_at=0.0,
     method="A strip on a 40 mm plan arc with a lip under the bone's lower border, two flanges with radial 1.0 mm slots "
            "that stop below the top band so the guide stays one piece, and radial screw holes beyond each slot.",
-    print_note="{fit} Worth printing at full size: one slot flange with about 10 mm of strip on each side, lying on "
-               "the strip's outer face, to check that the 1.0 mm slot stays open.",
-    section_suggestion="One flanged slot with 10 mm of strip either side, lying flat.",
+    print_note="{fit} Worth printing at full size: one flanged slot with about 10 mm of strip on each side, cut off "
+               "just above the lip and standing on the flange's outer face, to check that the 1.0 mm slot stays open.",
+    section_suggestion="One flanged slot with 10 mm of strip either side, above the lip, standing on the flange.",
     role="Screwed onto the patient's jaw (or, in the AccuStride version, a foot or ankle bone) during surgery, it "
          "guides the saw along the planned resection cuts so the reconstruction plate and graft fit as planned, then "
          "is removed.",

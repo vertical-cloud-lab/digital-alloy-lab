@@ -32,11 +32,11 @@ S = medlib.sources_from_catalog(SLUG, used_for={
 })
 d = {
     "plate_t": Dim(2.0, "S1 table (stated: mandibular non-continuity plates 0.8-2.0 mm); the upper limit, usual for the "
-                        "mandible", "exact"),
+                        "mandible", "chosen in 0.8-2.0"),
     "lobe_d": Dim(6.0, "est.: lobe width around each hole, above S1's stated minimum of 4.5 mm", "+-1"),
     "bridge_w": Dim(3.5, "est.: bridge width between lobes, above S1's stated minimum of 2.5 mm", "+-0.8"),
     "bar_w": Dim(6.0, "est.: solid bar across the osteotomy or fracture line", "+-1.5"),
-    "screw_d": Dim(2.0, "S1 (stated range 1.5-2.7 mm non-locking screws); 2.0 mm chosen", "exact"),
+    "screw_d": Dim(2.0, "S1 (stated range 1.5-2.7 mm non-locking screws); 2.0 mm chosen", "chosen in 1.5-2.7"),
     "hole_d": Dim(2.2, "est.: clearance for the 2.0 mm screws", "+-0.2"),
     "hole_pitch": Dim(8.0, "est.: hole spacing, above S1's stated minimum of 4.5 mm", "+-2"),
     "holes_per_side": Dim(4, "est.: four holes each side (S1: at least two per side)", "+-2", unit="count"),

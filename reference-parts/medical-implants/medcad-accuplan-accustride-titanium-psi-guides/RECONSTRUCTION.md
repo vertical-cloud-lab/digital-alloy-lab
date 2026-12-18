@@ -59,11 +59,11 @@ A strip on a 40 mm plan arc with a lip under the bone's lower border, two flange
   - D40 (39.8 mm, 15 mm tall): largest scale 0.799 (up axis z, height 17.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.464 (up axis z, height 17.0 mm)
 - Fine features: smallest channel/hole 0.799 mm at 0.799 scale: near FT-1's resolution (< 0.8 mm, est.)
-- Full-size section that fits: One flanged slot with 10 mm of strip either side, lying flat.
+- Full-size section that fits: One flanged slot with 10 mm of strip either side, above the lip, standing on the flange.
 
 ## Printing it on FT-1
 
-The whole part does not fit FT-1 at full size; the largest scale that fits is 0.79x, on D40 (39.8 mm, 15 mm tall). Worth printing at full size: one slot flange with about 10 mm of strip on each side, lying on the strip's outer face, to check that the 1.0 mm slot stays open.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.79x, on D40 (39.8 mm, 15 mm tall). Worth printing at full size: one flanged slot with about 10 mm of strip on each side, cut off just above the lip and standing on the flange's outer face, to check that the 1.0 mm slot stays open.
 
 ## Regulatory route
 

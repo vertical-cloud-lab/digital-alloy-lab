@@ -40,11 +40,11 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 | `context/` | the field's context view: a total hip with its printed cup in place, and an L4-L5 segment with two printed cages, bone ghosted (`hip-and-spine.png`, `hip-turntable.gif`) |
 | `<slug>/` | one folder per product: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit, the lattice), `RECONSTRUCTION.md`, `render.png` (isometric view and half section, with a scale bar) and, where the product is porous, `lattice.png` |
 | `<slug>/lattice/`, `<slug>/print/` | the representative unit cell and the FT-1 pieces (lattice coupon, full-size sections); their STEP and STL files are in the release zip |
-| `_lib/refpart.py`, `_lib/runbuild.py` | copied unchanged from the aerospace repository (`_lib/` at `561a5fa`) |
+| `_lib/refpart.py`, `_lib/runbuild.py` | copied from the aerospace repository (`_lib/` at `561a5fa`). `runbuild.py` is unchanged. `refpart.py` has one change, marked in the code: the render fits its zoom to the part's projected size, because the fixed 0.92 zoom clipped long screws and rods |
 | `_lib/medlib.py` | this field's additions: implant envelopes (acetabular shell, interbody cage, tibial baseplate, cone, SI implant, wedge, plates) and the lattice solver |
 | `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | copied from the aerospace repository at `561a5fa`, with the changes listed in each file's docstring |
-| `lattice_chart.py`, `note_print_pieces.py` | this field's: the lattice-limits chart, and the list of cut FT-1 pieces at the end of each `RECONSTRUCTION.md` |
-| `_research/` | how the rows were checked: `merge_rows.py`, `merge_part_sources.py` (sources a build adds, copied into its row), `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), and `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources) |
+| `lattice_chart.py`, `note_print_pieces.py`, `check_print_notes.py` | this field's: the lattice-limits chart; the list of cut FT-1 pieces at the end of each `RECONSTRUCTION.md`; and a check that no part's print note contradicts its computed FT-1 fit |
+| `_research/` | how the rows were checked: `merge_rows.py`, `merge_part_sources.py` (sources a build adds, copied into its row), `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), `add_later_clearances.py` (later clearances for products already listed), and `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources). `gen_wave3_builds.py` wrote the `build.py` of the 95 spine and SI products added in the third search wave, from each product's own stated sizes (see [Generated builds](#generated-builds)) |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 
 STEP and STL files are not in git (see `.gitignore`); they are in one zip on the draft release
@@ -97,6 +97,12 @@ labeled as an estimate where there is not. Each porous product gets a full-scale
 also gets a STEP file (`lattice/cell.step`). Stochastic Voronoi cells are meshes only (`lattice/cell.stl`), because
 the boolean union of hundreds of struts is too slow.
 
+## Generated builds
+
+The third search wave added 95 spine and SI products, most of them cages from small makers documented only by a 510(k) summary and their GUDID records. Rather than hand-write 95 near-identical builds, [`_research/gen_wave3_builds.py`](_research/gen_wave3_builds.py) writes one short `build.py` per product. Each calls `medlib.cage_from_dims` (eight outline kinds: ALIF, cervical, lateral, bullet, banana, expandable, corpectomy column, flat) or `medlib.threaded_si_screw` with the product's own stated length, width, height and lordosis. Where a value is not stated, it uses a typical size for the kind, marked `est.`. The grade follows: B when the footprint, height and lordosis are all stated, C when some are, D when none are.
+
+These builds are templates. They get the envelope, the class of shape, the graft windows, the teeth and any integrated screw holes right, but not each maker's own window pattern or surface texture. A `build.py` that already exists is left alone unless `--force` is given, so hand edits survive.
+
 ## FT-1 fit
 
 `ft1_fit()` in `_lib/refpart.py` (unchanged) tries every face down and every 1 degree turn on each of FT-1's beds,
@@ -117,6 +123,7 @@ python make_print_sections.py <slug>  # that part's full-size print/ sections
 python note_print_pieces.py           # list the cut pieces in each RECONSTRUCTION.md (rerun after any rebuild)
 python rank_print_candidates.py       # print-first ranking
 python lattice_chart.py               # lattice-limits.png and .csv
+python check_print_notes.py           # no print note may contradict its part's computed FT-1 fit
 ```
 
 ## Sources, images and privacy

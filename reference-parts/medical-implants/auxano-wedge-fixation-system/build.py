@@ -25,7 +25,7 @@ S = medlib.sources_from_catalog(
                     "4.5-12 mm; hollow, fenestrated, open proximal face, packed with graft"},
     extra=(refpart.Source(
         "S2", "GUDID record 02-12008: ARKEO Evan's Wedge, 20x20x08", "US FDA (GUDID, via openFDA)", "2026-12",
-        "https://api.fda.gov/device/udi.json?search=company_name:%22Auxano%22&limit=100", "US-gov public record",
+        "https://api.fda.gov/device/udi.json?search=version_or_model_number:%2202-12008%22", "US-gov public record",
         "the modeled size: 20 x 20 mm footprint, 8 mm height (the brand name in GUDID is ARKEO, Wedge Fixation "
         "System)"),),
 )
@@ -71,9 +71,9 @@ part = Part(
     min_wall=1.0, min_hole=2.5, section_axis="y",
     method="medlib.wedge minus an inner wedge offset by the wall and open through the thick end; square fenestrations "
            "cut through both bone faces and rounded slots through the side walls.",
-    print_note="{fit} Print the whole wedge standing on its open thick end, so the cavity and fenestrations build "
-               "without internal support.",
-    section_suggestion="The whole wedge, on its open end.",
+    print_note="{fit} Print the whole wedge lying on one bone face; the 1 mm roof over the cavity needs support, "
+               "which can be cleared out through the open end and the fenestrations.",
+    section_suggestion="The whole wedge, lying on one bone face.",
     role="Holds an Evans calcaneal lengthening (or a Cotton cuneiform) opening-wedge osteotomy open while it fuses; "
          "its hollow, fenestrated body is packed with bone graft and a plate fixes the osteotomy.",
     view=(1.2, -1.0, 0.9),

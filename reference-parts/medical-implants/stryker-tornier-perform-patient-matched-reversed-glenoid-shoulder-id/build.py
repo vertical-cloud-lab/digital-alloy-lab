@@ -116,7 +116,7 @@ part = Part(
     print_note="{fit} The baseplate with its augment is the piece worth printing at full size: cut the post just below "
                "the augment and print the plate lateral face down, so the patient-matched back is the top surface.",
     section_suggestion="the plate and augment with the post cut off at the augment's deepest point (25 mm across, 9 mm "
-                       "tall) fit D40 and D25 at full size",
+                       "tall) fit D40 at full size",
     role="The scapular half of a reverse total shoulder planned from the patient's CT: its augmented back fills the worn "
          "glenoid without reaming, the post and peripheral screws fix it, and it carries the glenosphere.",
     view=(1, -1.2, -0.45),

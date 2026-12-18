@@ -60,7 +60,7 @@ Shaft-and-head outline extruded through a cylindrical shell so the plate curves 
 
 ## Printing it on FT-1
 
-The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall). Print the whole plate on its convex outer face, with light supports under the curved underside.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall). Print the whole plate arched up (bone side down), with light supports under the arch.
 
 ## Regulatory route
 

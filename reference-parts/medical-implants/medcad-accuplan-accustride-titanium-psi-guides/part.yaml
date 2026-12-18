@@ -1,7 +1,7 @@
 slug: medcad-accuplan-accustride-titanium-psi-guides
 part: MedCAD AccuPlan titanium mandibular resection guide (typical shape; AM Ti-6Al-4V ELI)
 catalog_id: medcad-accuplan-accustride-titanium-psi-guides
-generated_utc: '2026-12-18T00:10:53Z'
+generated_utc: '2026-12-18T00:12:53Z'
 fidelity:
   grade: D
   reason: each guide is patient specific and the sources give no dimensions; the envelope is a typical mandibular
@@ -144,7 +144,7 @@ files:
   step: medcad-accuplan-accustride-titanium-psi-guides.step
   stl: medcad-accuplan-accustride-titanium-psi-guides.stl
   render: render.png
-section_suggestion: One flanged slot with 10 mm of strip either side, lying flat.
+section_suggestion: One flanged slot with 10 mm of strip either side, above the lip, standing on the flange.
 field:
   field: medical-implants
   regulator: FDA 510(k) K223024 (2023-03-07); K223421 (2023-09-20); K241811 (2025-03-13)

@@ -58,7 +58,7 @@ Lobed outline (circles at the holes, joined by a waist) intersected with a cylin
 
 ## Printing it on FT-1
 
-The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole plate on its convex outer face with light supports under the curved underside, or bow-up on the build plate.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole plate arched up (bone side down), with light supports under the arch.
 
 ## Regulatory route
 

@@ -49,7 +49,7 @@ R = D["plate_d"] / 2
 plate = cq.Workplane("XY").circle(R).extrude(D["plate_t"]).faces(">Z").edges().fillet(1.0)
 boss = medlib.wp(cq.Solid.makeCone(D["boss_d"] / 2, D["boss_d"] / 2 - 0.25, D["boss_h"], cq.Vector(0, 0, D["plate_t"] - 0.01),
                                    cq.Vector(0, 0, 1)))
-aug = (cq.Workplane("XY").workplane(offset=0.01).ellipse(R - 0.3, R - 0.3)
+aug = (cq.Workplane("XY").workplane(offset=0.01).ellipse(R - 1.5, R - 1.5)  # a 1.5 mm ledge shows the plate's rim
        .workplane(offset=-(D["aug_depth"] + 0.01)).center(-D["aug_shift"], 0).ellipse(D["aug_end_b"], D["aug_end_a"])
        .loft(combine=True))
 zc = -D["aug_depth"] + D["back_R"]

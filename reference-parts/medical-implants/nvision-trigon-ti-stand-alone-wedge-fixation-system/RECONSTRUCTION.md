@@ -63,11 +63,11 @@ medlib.wedge with a central graft window; two inclined 2.7 mm holes with counter
   - D40 (39.8 mm, 15 mm tall): largest scale 1.71 (up axis z, height 8.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.992 (up axis z, height 8.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: The whole wedge, on its thick end face.
+- Full-size section that fits: The whole wedge, lying on one bone face.
 
 ## Printing it on FT-1
 
-The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole wedge standing on its thick end face, so the screw holes and window build without support inside.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole wedge lying on one bone face; the window builds straight up and the small inclined screw holes are usually self-supporting.
 
 ## Regulatory route
 

@@ -1,7 +1,7 @@
 slug: naton-additive-manufacturing-matching-knee-prosthesis
 part: 'Naton AM matching knee: printed CoCrMo femoral component, mid size (about 65 x 60 mm; estimated, patient-matched)'
 catalog_id: naton-additive-manufacturing-matching-knee-prosthesis
-generated_utc: '2026-12-17T23:59:26Z'
+generated_utc: '2026-12-18T00:14:16Z'
 fidelity:
   grade: D
   reason: the NMPA notice (S1) gives the components, alloy and process but no dimensions, and every part is patient-matched;

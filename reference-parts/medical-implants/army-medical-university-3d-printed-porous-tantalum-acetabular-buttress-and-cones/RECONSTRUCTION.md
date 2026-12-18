@@ -4,7 +4,7 @@ Rebuilds a massive superior acetabular defect in complex hip arthroplasty: screw
 
 Catalog row `army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones` in [`../catalog.md`](../catalog.md). Process EBM (electron beam powder bed fusion, Sailong Y150), material Ta. **Fidelity D**: the buttress is patient-matched and S1 gives no dimensions; only the paired cup size, the screw count and the lattice ranges are stated, so the envelope is a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step`, `army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step`](army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step), [`army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl`](army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 
@@ -65,21 +65,4 @@ The part of a thick spherical shell (inner radius the cup radius plus a cement g
 
 ## Printing it on FT-1
 
-The whole part does not fit FT-1 at full size; the largest scale that fits is 0.49x, on D40 (39.8 mm, 15 mm tall). Worth printing at full size: the 11 mm slice next to the cup rim, laid on its flat rim-side face, with three screw holes, plus the lattice coupon.
-
-## Regulatory route
-
-- Regulator: custom device under hospital ethics approval (China); no registration stated
-
-## Lattice (representative unit cell)
-
-The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
-
-![lattice](lattice.png)
-
-- Cell type: **dodecahedron** (est.: S1 gives pore and strut ranges but no cell type; a regular dodecahedral strut cell stands in)
-- Sourced pore um: 400 (S1, middle of the 250-550 um design pore range)
-- Sourced strut um: 350 (S1, middle of the 250-450 um design strut range)
-- Modeled: cell 1.15 x 1.15 x 1.15 mm, strut 0.35 mm (cell size solved so the computed pore size matches the sourced one at the sourced strut size)
-- Computed on the model: porosity 39.1 %, pore size 418 um (mean local thickness), largest sphere 556 um, mean void intercept 350 um
-- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.35 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.418 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+{fit} Worth printing at full size: the 11 mm slice next to the cup rim, laid on its flat rim-side face, with three screw holes, plus the lattice coupon.

@@ -61,7 +61,7 @@ Plate outline (straight posterior border, widening forward toward the angle) ext
   - D40 (39.8 mm, 15 mm tall): largest scale 0.497 (up axis x, height 15.43 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.289 (up axis x, height 15.43 mm)
 - Fine features: none flagged
-- Full-size section that fits: the plate alone, without the neck and head, fits T3 at full size laid flat
+- Full-size section that fits: the whole component fits T3 at full size laid flat
 
 ## Printing it on FT-1
 

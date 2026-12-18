@@ -59,7 +59,7 @@ A filleted disc with a taper boss; below it, a loft from the disc's outline to a
 
 ## Model and FT-1
 
-- Bounding box 29.0 × 29.0 × 22.5 mm, volume 7.7 cm³ (34.0 g in Ti-6Al-4V by handbook density; 20.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 29.0 × 29.0 × 22.5 mm, volume 7.1 cm³ (31.4 g in Ti-6Al-4V by handbook density; 18.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.667x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.489 (up axis z, height 22.49 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.667 (up axis z, height 22.49 mm)

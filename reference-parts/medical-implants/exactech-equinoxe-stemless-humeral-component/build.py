@@ -81,8 +81,8 @@ part = Part(
     method="A chamfered collar disc; a central cylinder with a chamfered tip, hollow below a solid hub, with two "
            "staggered rows of round-ended windows (the cage); four quadrilateral fins in radial planes from the collar's "
            "rim to the cage; a 3 deg female taper bored into the hub (plain CadQuery).",
-    print_note="{fit} Print it collar down, cage and fins up: the fins then grow as sloping walls and the cage's windows "
-               "as short arches.",
+    print_note="{fit} At full size, cut it 12 mm below the collar's top and print that piece collar down, cage and fins "
+               "up: the fins then grow as sloping walls and the cage's windows as short arches.",
     section_suggestion="the collar with the top 12 mm of the anchor (30 mm across) fits D40 at full size",
     role="The humeral half of a stemless anatomic total shoulder: impacted into the metaphysis of the cut humerus, held "
          "by bone growing into its porous regions and cage, it carries the CoCr humeral head on its taper.",

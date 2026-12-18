@@ -72,7 +72,7 @@ A filleted disc with a taper recess on its lateral face; below it, the disc's ou
   - D40 (39.8 mm, 15 mm tall): largest scale 0.789 (up axis z, height 19.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.789 (up axis z, height 19.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the plate and augment with the post cut off at the augment's deepest point (25 mm across, 9 mm tall) fit D40 and D25 at full size
+- Full-size section that fits: the plate and augment with the post cut off at the augment's deepest point (25 mm across, 9 mm tall) fit D40 at full size
 
 ## Printing it on FT-1
 

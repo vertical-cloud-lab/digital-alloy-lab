@@ -2,7 +2,7 @@ slug: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id
 part: 'Stryker Tornier Perform Patient-Matched Primary Reversed Glenoid (Shoulder iD), typical case: 25 mm baseplate,
   centered 15 mm post, 5 mm Adaptis augment (3D printed titanium alloy, K211359)'
 catalog_id: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id
-generated_utc: '2026-12-17T23:57:03Z'
+generated_utc: '2026-12-18T00:12:41Z'
 fidelity:
   grade: B
   reason: the diameter (25 mm), post length (15 mm) and augment thickness (5 mm) that set the envelope are stated
@@ -187,7 +187,7 @@ files:
   stl: stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id.stl
   render: render.png
 section_suggestion: the plate and augment with the post cut off at the augment's deepest point (25 mm across, 9
-  mm tall) fit D40 and D25 at full size
+  mm tall) fit D40 at full size
 field:
   field: medical-implants
   regulator: FDA 510(k) K211359 (2021-11-12); K241491 (2024-10-10)

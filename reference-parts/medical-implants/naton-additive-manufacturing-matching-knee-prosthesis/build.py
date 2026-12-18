@@ -95,6 +95,6 @@ part = Part(
     print_note="{fit} Worth printing at full size: one condyle's distal slab (the distal cut with its peg and the outer condyle surface below it), laid on the flat cut face.",
     section_suggestion="one distal condyle slab about 24 mm wide, cut 1 mm above the distal cut with its peg root, fits D40 at full size",
     role="The femoral component of a cemented total knee: it caps the resected distal femur, its condyles roll and slide on the polyethylene insert on the tibial tray, and its anterior flange carries the patella in the trochlear groove.",
-    view=(1, -1.2, -0.6),
+    view=(1, 1.3, -0.45),
 )
 medlib.finish_implant(part, body, HERE, lattice=None, field_meta=medlib.field_meta(SLUG))

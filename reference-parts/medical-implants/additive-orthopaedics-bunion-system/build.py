@@ -59,8 +59,7 @@ part = Part(
     min_wall=1.6, min_hole=2.8, section_axis="x", section_at=xs[1],
     method="Lobed outline (circles at the holes, joined by a waist) intersected with a cylindrical shell so the plate "
            "curves across its width; through holes with countersinks.",
-    print_note="{fit} Print the whole plate on its convex outer face with light supports under the curved underside, "
-               "or bow-up on the build plate.",
+    print_note="{fit} Print the whole plate arched up (bone side down), with light supports under the arch.",
     section_suggestion="The whole plate.",
     role="Fixes the first-metatarsal osteotomy of a bunion (hallux valgus) correction: two screws on each side of the "
          "cut hold the corrected fragment to the shaft while it heals.",

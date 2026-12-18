@@ -1,7 +1,7 @@
 slug: exactech-vantage-3d-tibial-plates
 part: Exactech Vantage 3D+ tibial plate 03-PML-10-0001, size 1 left, 25 x 33 mm, 10 mm cage (AM Ti-6Al-4V ELI)
 catalog_id: exactech-vantage-3d-tibial-plates
-generated_utc: '2026-12-18T00:02:51Z'
+generated_utc: '2026-12-18T00:12:48Z'
 fidelity:
   grade: B
   reason: width, length and cage height are one GUDID record's stated size (S2); the outline's taper, the plate
@@ -142,7 +142,7 @@ files:
   step: exactech-vantage-3d-tibial-plates.step
   stl: exactech-vantage-3d-tibial-plates.stl
   render: render.png
-section_suggestion: The plate with the cage cut 6 mm above the bone face.
+section_suggestion: The plate with the cage cut 5 mm above the bone face, rails down.
 field:
   field: medical-implants
   regulator: FDA 510(k) K230717 (2023-10-12)

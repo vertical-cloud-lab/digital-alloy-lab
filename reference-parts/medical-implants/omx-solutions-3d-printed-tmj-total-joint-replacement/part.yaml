@@ -1,7 +1,7 @@
 slug: omx-solutions-3d-printed-tmj-total-joint-replacement
 part: OMX Solutions 3D printed TMJ total joint replacement, condylar component, typical adult case (taken as Ti-6Al-4V)
 catalog_id: omx-solutions-3d-printed-tmj-total-joint-replacement
-generated_utc: '2026-12-18T00:08:02Z'
+generated_utc: '2026-12-18T00:12:46Z'
 fidelity:
   grade: D
   reason: the component is patient matched or custom and the papers read give no dimensions or material; this is
@@ -142,7 +142,7 @@ files:
   step: omx-solutions-3d-printed-tmj-total-joint-replacement.step
   stl: omx-solutions-3d-printed-tmj-total-joint-replacement.stl
   render: render.png
-section_suggestion: the plate alone, without the neck and head, fits T3 at full size laid flat
+section_suggestion: the whole component fits T3 at full size laid flat
 field:
   field: medical-implants
   regulator: Australia (TGA/ARTG status not verified in a primary source)

@@ -6,9 +6,9 @@
  "extent_mm": [
   27.6,
   22.0,
-  14.9
+  15.0
  ],
- "volume_mm3": 4712.2,
+ "volume_mm3": 4701.9,
  "watertight": true,
  "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
  "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",

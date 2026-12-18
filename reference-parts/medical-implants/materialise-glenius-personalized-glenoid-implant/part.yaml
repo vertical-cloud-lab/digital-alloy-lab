@@ -2,7 +2,7 @@ slug: materialise-glenius-personalized-glenoid-implant
 part: 'Materialise Glenius personalized glenoid implant, typical case: 29 mm plate with a 15 mm deep augment and
   five screws (SLM titanium alloy)'
 catalog_id: materialise-glenius-personalized-glenoid-implant
-generated_utc: '2026-12-17T23:59:46Z'
+generated_utc: '2026-12-18T00:13:34Z'
 fidelity:
   grade: D
   reason: the implant is patient specific and no dimensions are published (S1, S2); this is a typical case of its
@@ -119,11 +119,11 @@ model:
   - 28.982
   - 28.991
   - 22.487
-  volume_mm3: 7670.2
+  volume_mm3: 7095.8
   valid_solid: true
-  mass_g_in_original_material: 34.0
-  mass_g_in_AlSi10Mg: 20.5
-  stl_triangles: 4868
+  mass_g_in_original_material: 31.4
+  mass_g_in_AlSi10Mg: 18.9
+  stl_triangles: 4856
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

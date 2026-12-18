@@ -79,9 +79,9 @@ part = Part(
     min_wall=1.5, min_hole=4.0, section_axis="x",
     method="Trapezoidal plate extruded down from the bone face with rounded corners; a hollow cylindrical cage with "
            "four windows rises from the bone face; two rails and a posterior stop underneath hold the bearing.",
-    print_note="{fit} Worth printing at full size: the plate with the cage cut 6 mm above the bone face, flat on its "
-               "bearing side so the rails rest on the plate.",
-    section_suggestion="The plate with the cage cut 6 mm above the bone face.",
+    print_note="{fit} Worth printing at full size: the plate with the cage cut 5 mm above the bone face, on T3 with "
+               "its bearing rails down on the build plate.",
+    section_suggestion="The plate with the cage cut 5 mm above the bone face, rails down.",
     role="The tibial half of a total ankle replacement: it sits on the cut end of the tibia with its cage in the bone "
          "and holds the polyethylene bearing that slides on the talar component.",
     view=(1, -1.3, 0.9),

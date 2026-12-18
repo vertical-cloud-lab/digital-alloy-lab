@@ -68,7 +68,7 @@ A chamfered collar disc; a central cylinder with a chamfered tip, hollow below a
 
 ## Printing it on FT-1
 
-The whole part does not fit FT-1 at full size; the largest scale that fits is 0.88x, on D40 (39.8 mm, 15 mm tall). Print it collar down, cage and fins up: the fins then grow as sloping walls and the cage's windows as short arches.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.88x, on D40 (39.8 mm, 15 mm tall). At full size, cut it 12 mm below the collar's top and print that piece collar down, cage and fins up: the fins then grow as sloping walls and the cage's windows as short arches.
 
 ## Regulatory route
 

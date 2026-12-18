@@ -65,7 +65,7 @@ medlib.acetabular_shell from the stated 54 mm OD and an estimated 4.5 mm wall, w
   - D40 (39.8 mm, 15 mm tall): largest scale 0.577 (up axis z, height 26.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.385 (up axis z, height 26.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the polar cap inside a 35.8 mm circle (about 13 mm tall, with the flat and the apical hole) fits D40 at full size
+- Full-size section that fits: the polar cap inside a 35.8 mm circle (about 12 mm tall, with the flat and the apical hole) fits D40 at full size
 
 ## Printing it on FT-1
 

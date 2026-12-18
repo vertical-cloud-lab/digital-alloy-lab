@@ -26,11 +26,11 @@ Two curved strips (3.5 mm bridges along the plate and a 6 mm bar across the line
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `plate_t` | 2 mm | S1 table (stated: mandibular non-continuity plates 0.8-2.0 mm); the upper limit, usual for the mandible | exact |
+| `plate_t` | 2 mm | S1 table (stated: mandibular non-continuity plates 0.8-2.0 mm); the upper limit, usual for the mandible | chosen in 0.8-2.0 |
 | `lobe_d` | 6 mm | est.: lobe width around each hole, above S1's stated minimum of 4.5 mm | +-1 |
 | `bridge_w` | 3.5 mm | est.: bridge width between lobes, above S1's stated minimum of 2.5 mm | +-0.8 |
 | `bar_w` | 6 mm | est.: solid bar across the osteotomy or fracture line | +-1.5 |
-| `screw_d` | 2 mm | S1 (stated range 1.5-2.7 mm non-locking screws); 2.0 mm chosen | exact |
+| `screw_d` | 2 mm | S1 (stated range 1.5-2.7 mm non-locking screws); 2.0 mm chosen | chosen in 1.5-2.7 |
 | `hole_d` | 2.2 mm | est.: clearance for the 2.0 mm screws | +-0.2 |
 | `hole_pitch` | 8 mm | est.: hole spacing, above S1's stated minimum of 4.5 mm | +-2 |
 | `holes_per_side` | 4 count | est.: four holes each side (S1: at least two per side) | +-2 |

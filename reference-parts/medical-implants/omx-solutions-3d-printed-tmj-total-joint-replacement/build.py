@@ -85,7 +85,7 @@ part = Part(
            "of metal between holes and to the posterior border.",
     print_note="{fit} Lay it flat, bone face down; the neck and head then print lying along the bed, and the head needs "
                "support under it.",
-    section_suggestion="the plate alone, without the neck and head, fits T3 at full size laid flat",
+    section_suggestion="the whole component fits T3 at full size laid flat",
     role="The mandibular half of a total temporomandibular joint replacement: screwed to the ramus, it replaces the "
          "condyle, and its head articulates in the fossa component fixed to the skull base.",
     view=(1, -1.4, 0.5),

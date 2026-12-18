@@ -2,7 +2,7 @@ slug: kls-martin-ips-distraction
 part: KLS Martin IPS Distraction, representative pair of patient-specific mandibular distraction footplates (Ti-6Al-4V,
   printed route; K220050)
 catalog_id: kls-martin-ips-distraction
-generated_utc: '2026-12-18T00:10:46Z'
+generated_utc: '2026-12-18T00:14:03Z'
 fidelity:
   grade: D
   reason: S1 states only the thickness range, materials and screw sizes; the footplates are patient specific and
@@ -50,7 +50,7 @@ dimensions:
     value: 2.0
     unit: mm
     source: S1 (stated range 1.0-2.3 mm); 2.0 mm chosen
-    uncertainty: exact
+    uncertainty: chosen in 1.0-2.3
   hole_d:
     value: 2.1
     unit: mm

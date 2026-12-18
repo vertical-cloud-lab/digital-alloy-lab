@@ -2,7 +2,7 @@ slug: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and
 part: Army Medical University patient-matched porous tantalum acetabular buttress for a 56 mm cup (EBM Ta; estimated
   envelope)
 catalog_id: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones
-generated_utc: '2026-12-18T00:04:07Z'
+generated_utc: '2026-12-18T00:14:24Z'
 fidelity:
   grade: D
   reason: the buttress is patient-matched and S1 gives no dimensions; only the paired cup size, the screw count
@@ -139,67 +139,3 @@ files:
   render: render.png
 section_suggestion: the 11 mm slice of the buttress next to the rim plane (about 70 x 36 x 11 mm, three screw holes)
   fits T3 at full size
-field:
-  field: medical-implants
-  regulator: custom device under hospital ethics approval (China); no registration stated
-  site: hip
-  status: in service; three hip patients reported (2025) [S1]; six knee revision patients with printed tantalum
-    cones, 2017-2020, mean follow-up 26.3 months [S2]
-lattice:
-  cell_type: dodecahedron
-  why_this_cell: 'est.: S1 gives pore and strut ranges but no cell type; a regular dodecahedral strut cell stands
-    in'
-  sourced:
-    pore_um:
-      value: 400
-      source: S1, middle of the 250-550 um design pore range
-    strut_um:
-      value: 350
-      source: S1, middle of the 250-450 um design strut range
-  model:
-    cell_type: dodecahedron
-    cell_mm:
-    - 1.1497
-    - 1.1497
-    - 1.1497
-    strut_dia_mm: 0.35
-    how: cell size solved so the computed pore size matches the sourced one at the sourced strut size
-    computed:
-      porosity_pct: 39.1
-      pore_mean_local_thickness_um: 418.0
-      pore_max_sphere_um: 556.0
-      pore_mean_intercept_um: 350.0
-    matched_pore_metric: pore_mean_local_thickness
-    cell_solid_volume_fraction_pct: 59.2
-  files:
-    cell_step: null
-    cell_stl: lattice/cell.stl
-    coupon_stl: print/lattice-coupon.stl
-    render: lattice.png
-  coupon:
-    slug: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones
-    piece: lattice-coupon
-    scale: 1.0
-    tests: the dodecahedron lattice at full scale (1.15 mm cell, 0.35 mm struts) on a 0.8 mm solid base
-    extent_mm:
-    - 8.0
-    - 8.0
-    - 4.0
-    volume_mm3: 137.2
-    watertight: true
-    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
-      tall)
-    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
-    fits_full_size_on:
-    - T3 (112 x 51 mm, 11 mm tall)
-    - D40 (39.8 mm, 15 mm tall)
-    - D25 (24.8 mm, 15 mm tall)
-    fine_features:
-    - 'smallest wall 0.35 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
-    - 'smallest channel/hole 0.418 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
-    cut:
-      kind: lattice coupon
-      shape: cylinder
-      dia: 8.0
-      height: 4.0
-      base: 0.8

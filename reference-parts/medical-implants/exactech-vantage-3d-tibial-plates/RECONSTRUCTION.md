@@ -63,11 +63,11 @@ Trapezoidal plate extruded down from the bone face with rounded corners; a hollo
   - D40 (39.8 mm, 15 mm tall): largest scale 0.942 (up axis z, height 15.49 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.6 (up axis x, height 25.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: The plate with the cage cut 6 mm above the bone face.
+- Full-size section that fits: The plate with the cage cut 5 mm above the bone face, rails down.
 
 ## Printing it on FT-1
 
-The whole part does not fit FT-1 at full size; the largest scale that fits is 0.94x, on D40 (39.8 mm, 15 mm tall). Worth printing at full size: the plate with the cage cut 6 mm above the bone face, flat on its bearing side so the rails rest on the plate.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.94x, on D40 (39.8 mm, 15 mm tall). Worth printing at full size: the plate with the cage cut 5 mm above the bone face, on T3 with its bearing rails down on the build plate.
 
 ## Regulatory route
 

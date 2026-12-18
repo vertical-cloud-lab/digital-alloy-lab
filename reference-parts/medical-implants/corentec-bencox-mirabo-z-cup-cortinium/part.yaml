@@ -1,7 +1,7 @@
 slug: corentec-bencox-mirabo-z-cup-cortinium
 part: Corentec BENCOX Mirabo Z Cup Cortinium, 54 mm 3-hole (machined Ti-6Al-4V shell, DED porous CP Ti coating)
 catalog_id: corentec-bencox-mirabo-z-cup-cortinium
-generated_utc: '2026-12-18T00:10:25Z'
+generated_utc: '2026-12-18T00:14:20Z'
 fidelity:
   grade: B
   reason: the 54 mm outer diameter and the three holes are stated (S4), which fixes the envelope; the wall, coating,
@@ -151,7 +151,7 @@ files:
   step: corentec-bencox-mirabo-z-cup-cortinium.step
   stl: corentec-bencox-mirabo-z-cup-cortinium.stl
   render: render.png
-section_suggestion: the polar cap inside a 35.8 mm circle (about 13 mm tall, with the flat and the apical hole)
+section_suggestion: the polar cap inside a 35.8 mm circle (about 12 mm tall, with the flat and the apical hole)
   fits D40 at full size
 field:
   field: medical-implants

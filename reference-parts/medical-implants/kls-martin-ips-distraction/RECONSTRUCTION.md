@@ -29,7 +29,7 @@ Each footplate is medlib.curved_plate (a rounded-rectangle outline cut from a 1.
 | `plate_w` | 11 mm | est.: footplate width | +-4 |
 | `corner_r` | 3 mm | est.: corner radius | +-1.5 |
 | `contour_R` | 60 mm | est.: radius of the bone surface the footplate is contoured to (patient specific) | +-25 |
-| `screw_d` | 2 mm | S1 (stated range 1.0-2.3 mm); 2.0 mm chosen | exact |
+| `screw_d` | 2 mm | S1 (stated range 1.0-2.3 mm); 2.0 mm chosen | chosen in 1.0-2.3 |
 | `hole_d` | 2.1 mm | est.: clearance for the 2.0 mm screws | +-0.2 |
 | `holes` | 4 count | est.: four screws per footplate | +-2 |
 | `gap` | 7 mm | est.: space between the footplates' inner ends across the osteotomy at the start of distraction | +-4 |

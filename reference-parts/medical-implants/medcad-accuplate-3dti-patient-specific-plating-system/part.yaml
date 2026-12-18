@@ -2,7 +2,7 @@ slug: medcad-accuplate-3dti-patient-specific-plating-system
 part: 'MedCAD AccuPlate 3DTi patient-specific plate, representative mandibular plate: 2.0 mm, 64 mm, eight holes
   (3D printed Ti-6Al-4V ELI, K230398)'
 catalog_id: medcad-accuplate-3dti-patient-specific-plating-system
-generated_utc: '2026-12-18T00:09:34Z'
+generated_utc: '2026-12-18T00:14:09Z'
 fidelity:
   grade: B
   reason: the plate's thickness, widths, hole spacing and hole count follow limits stated in S1's design-envelope
@@ -40,7 +40,7 @@ dimensions:
     value: 2.0
     unit: mm
     source: 'S1 table (stated: mandibular non-continuity plates 0.8-2.0 mm); the upper limit, usual for the mandible'
-    uncertainty: exact
+    uncertainty: chosen in 0.8-2.0
   lobe_d:
     value: 6.0
     unit: mm
@@ -60,7 +60,7 @@ dimensions:
     value: 2.0
     unit: mm
     source: S1 (stated range 1.5-2.7 mm non-locking screws); 2.0 mm chosen
-    uncertainty: exact
+    uncertainty: chosen in 1.5-2.7
   hole_d:
     value: 2.2
     unit: mm

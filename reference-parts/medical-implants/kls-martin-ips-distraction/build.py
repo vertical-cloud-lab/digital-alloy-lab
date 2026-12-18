@@ -30,7 +30,7 @@ d = {
     "plate_w": Dim(11.0, "est.: footplate width", "+-4"),
     "corner_r": Dim(3.0, "est.: corner radius", "+-1.5"),
     "contour_R": Dim(60.0, "est.: radius of the bone surface the footplate is contoured to (patient specific)", "+-25"),
-    "screw_d": Dim(2.0, "S1 (stated range 1.0-2.3 mm); 2.0 mm chosen", "exact"),
+    "screw_d": Dim(2.0, "S1 (stated range 1.0-2.3 mm); 2.0 mm chosen", "chosen in 1.0-2.3"),
     "hole_d": Dim(2.1, "est.: clearance for the 2.0 mm screws", "+-0.2"),
     "holes": Dim(4, "est.: four screws per footplate", "+-2", unit="count"),
     "gap": Dim(7.0, "est.: space between the footplates' inner ends across the osteotomy at the start of distraction",

@@ -65,9 +65,9 @@ part = Part(
     min_wall=1.5, min_hole=2.7, section_axis="y", section_at=D["screw_y"],
     method="medlib.wedge with a central graft window; two inclined 2.7 mm holes with counterbores enter the thick end "
            "face and leave through the top and bottom faces.",
-    print_note="{fit} Print the whole wedge standing on its thick end face, so the screw holes and window build "
-               "without support inside.",
-    section_suggestion="The whole wedge, on its thick end face.",
+    print_note="{fit} Print the whole wedge lying on one bone face; the window builds straight up and the small "
+               "inclined screw holes are usually self-supporting.",
+    section_suggestion="The whole wedge, lying on one bone face.",
     role="Holds a Cotton (medial cuneiform) or Evans opening-wedge osteotomy open while it fuses, fixed by its own two "
          "screws into the bone on either side (stand-alone) or with a plate.",
     view=(1, -1.3, 0.9),

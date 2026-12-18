@@ -1,7 +1,7 @@
 slug: nvision-trigon-ti-stand-alone-wedge-fixation-system
 part: Nvision Trigon Ti stand-alone Cotton wedge, 16 x 16 mm, 8 mm (AM titanium)
 catalog_id: nvision-trigon-ti-stand-alone-wedge-fixation-system
-generated_utc: '2026-12-17T23:54:03Z'
+generated_utc: '2026-12-18T00:12:38Z'
 fidelity:
   grade: D
   reason: S1 states only footprint and thickness ranges and the screw size; the modeled size is the smallest stated
@@ -141,7 +141,7 @@ files:
   step: nvision-trigon-ti-stand-alone-wedge-fixation-system.step
   stl: nvision-trigon-ti-stand-alone-wedge-fixation-system.stl
   render: render.png
-section_suggestion: The whole wedge, on its thick end face.
+section_suggestion: The whole wedge, lying on one bone face.
 field:
   field: medical-implants
   regulator: FDA 510(k) K192645 (2019-12-23)

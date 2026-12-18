@@ -2,7 +2,7 @@ slug: xenix-lux-expandable-lumbar
 part: 'LUX Expandable Lumbar Interbody System: typical expandable lumbar cage, 28 x 11 mm, 8 mm tall, 0 deg (3D-printed
   Ti-6Al-4V ELI)'
 catalog_id: xenix-lux-expandable-lumbar
-generated_utc: '2026-12-17T23:49:47Z'
+generated_utc: '2026-12-18T00:11:24Z'
 fidelity:
   grade: D
   reason: no size is stated in the sources read; a typical envelope for this kind of implant
@@ -60,7 +60,7 @@ plausible_features:
 - outline
 - graft window
 - endplate teeth
-- inserter hole
+- inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 - drawn collapsed; the expansion mechanism is not modeled
 pins_down:
