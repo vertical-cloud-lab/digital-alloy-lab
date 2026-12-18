@@ -296,7 +296,7 @@ quarter-turn latch), which is both the Class 1 enclosure and the argon box (X2),
 |---|---|---|---|
 | Gas | OpenFOAM v2506 `rhoReactingBuoyantFoam` purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, a medium-mesh and Courant checks, the baseline within 1 % and 3 % of issue 503's LES (to 1000 and 100 ppm), results.md's wall vent reproduced (3.1 min to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511, 16500912, 16503209 | simulated; the leak model is model |
 | Structure | CalculiX 2.24 modal on the repo's fixture model (13 cases plus a mesh check), base-excitation modal superposition to head-to-bed spot error on VC-A and ISO office floors; the bed thermal for H2; issue 503's CalculiX for H1 | 16499270, 16499473, 16498582, 16498773–16498777 | modes simulated, spot error model |
-| Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, partial) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772 | simulated (DEM), model (`ftctl`) |
+| Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, partial) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772, 16503608 | simulated (DEM), model (`ftctl`) |
 | Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985, 16502369 | model; laserbeamFoam simulated |
 | Reliability | The repo's availability Monte Carlo (`desktop-lpbf/reliability/`), 28 variants × 5 seeds × 200,000 years on common random numbers; v2 reran G3 and M5 once the gas and control streams had numbers | 16498051, 16499867 | model |
 | Cost and part count | [`model/cost_parts.py`](model/cost_parts.py) on `bom-full.csv` and `budget-35k/out/plan-rows.csv`; part counts follow `bom_full.py` | runner | estimate |
@@ -407,8 +407,10 @@ Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC 
 - **The purge CFD** is laminar and isothermal, with Sc = 1, no leaks and no powder; the vent and port sizes are the
   repo's assumptions. The T3 box uses an older CAD (23.1 L), because the T3 geometry script fails on today's CAD.
 - **The DEM on issue 501's powder** is partial: 0.5 mm × 6 layers and one seed instead of 502's 1 mm × 10 layers, cut
-  to fit the session, with 3–5 layers done when it was read. The bed was still building up, so compare it layer
-  against layer, not with 502's late-layer numbers. Restitution was set by scaling the damping (model).
+  to fit the session. At the last read (05:10 UTC, post-processing job 16503608) the cord had 5 layers, the steel blade
+  6 and the two-sided recoat 5. Over their settled layers, they give 41, 39 and 38 % coverage and 17, 23 and 19 % holes
+  (simulated). The bed was still building up, so compare it layer against layer, not with 502's late-layer numbers.
+  Restitution was set by scaling the damping (model).
 - **The bench (S6)** rests on a softer support model whose low modes move head and bed together (mode share 0.42–0.45,
   just under the 0.5 line). A tap test decides.
 - Costs are the plan rows' `now` and `later` dollars; tax is taken off pro rata, and shipping is unchanged.

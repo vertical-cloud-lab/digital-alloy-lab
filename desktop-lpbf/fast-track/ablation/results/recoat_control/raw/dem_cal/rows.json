@@ -10,7 +10,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -23,7 +23,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -36,7 +36,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -49,7 +49,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -62,7 +62,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -75,7 +75,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -88,7 +88,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -101,7 +101,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -114,7 +114,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -127,7 +127,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -140,7 +140,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -153,7 +153,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -166,7 +166,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -179,7 +179,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -192,7 +192,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
@@ -205,7 +205,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -218,7 +218,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -231,7 +231,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -244,7 +244,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -257,7 +257,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -270,7 +270,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -283,7 +283,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -296,7 +296,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R3",
@@ -309,7 +309,7 @@
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
   "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 3 layers finished, 3 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
  },
  {
   "ablation_id": "R2",
