@@ -2,7 +2,7 @@
 
 Head C, 1 kW. 'Tap' = the return leaving the focus lens upward plus the forward ghosts (7.9 W at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end 250 W, core 10 W, continuous.
 
-Largest tap pushing at 10°: 16.9 W (at 10-15°: 16.9 W; at 6°, not a working tilt: 23.8 W), rippled pools included; with a level head 59.2 W; on the grit-blasted 316 start pad 16.2 W. Cases over a limit: 81. The tap is at least 1.02 x the fiber-end load wherever that load is over 20 W.
+Largest tap pushing at 10°: 16.9 W (at 10-15°: 16.9 W; at 6°, not a working tilt: 23.8 W), rippled pools included; with a level head 59.2 W; on the grit-blasted 316 start pad 16.2 W. Cases over a limit: 81. The tap is 1.02-1.41 x the fiber-end load wherever that load is over 20 W (439 cases).
 
 Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: 0 rad 7.9 W, 0.05 rad 8.0 W, 0.1 rad 9.3 W, 0.2 rad 16.9 W. Rippled caps over a limit: 10 of 45.
 

@@ -102,6 +102,8 @@
  "cases_over_limits_missed": [],
  "nuisance_trips_push10": 0,
  "tap_over_fiber_end_min": 1.018,
+ "tap_over_fiber_end_max": 1.412,
+ "tap_over_fiber_end_cases": 439,
  "bead_table": [
   {
    "tilt": 0,

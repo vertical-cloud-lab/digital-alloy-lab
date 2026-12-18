@@ -248,6 +248,8 @@ def main():
     fe = np.array([r["fiber_end"] for r in rows])
     tp = np.array([r["tap"] for r in rows])
     out["tap_over_fiber_end_min"] = round(float(np.min(tp[fe > 20] / fe[fe > 20])), 3)
+    out["tap_over_fiber_end_max"] = round(float(np.max(tp[fe > 20] / fe[fe > 20])), 3)
+    out["tap_over_fiber_end_cases"] = int(np.sum(fe > 20))
 
     # per tilt and sector: the largest tap and fiber end
     tab = []
@@ -301,8 +303,9 @@ def main():
          f"Largest tap pushing at 10°: {max_push10:.1f} W (at 10-15°: {max_push:.1f} W; at 6°, not a working tilt: "
          f"{max(r['tap'] for r in push6):.1f} W){', rippled pools included' if rip else ''}; with a level head "
          f"{max(r['tap'] for r in level):.1f} W; on the grit-blasted 316 start pad {max(r['tap'] for r in pad):.1f} "
-         f"W. Cases over a limit: {len(hot)}. The tap is at least {out['tap_over_fiber_end_min']:.2f} x the "
-         "fiber-end load wherever that load is over 20 W.\n",
+         f"W. Cases over a limit: {len(hot)}. The tap is {out['tap_over_fiber_end_min']:.2f}-"
+         f"{out['tap_over_fiber_end_max']:.2f} x the fiber-end load wherever that load is over 20 W "
+         f"({out['tap_over_fiber_end_cases']} cases).\n",
          ("Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: "
           + ", ".join(f"{sg} rad {v:.1f} W" for sg, v in out["ripple_push10_tap_max_W"].items())
           + f". Rippled caps over a limit: {sum(1 for r in hot if r['src'] == 'ripple cap')} of {len(rip_caps)}.\n"
