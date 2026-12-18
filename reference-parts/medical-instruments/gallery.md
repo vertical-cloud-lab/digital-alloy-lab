@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real metal-AM medical instruments, dental and other devices
 
-98 reconstructions of the 100 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+98 reconstructions of the 104 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 7, D 78.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 14, C 7, D 77.
 
 **FT-1:** 46 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -53,6 +53,16 @@ Sources: [S1](https://doi.org/10.4103/jips.jips_88_17) Marginal and internal fit
 Regulator: FDA: base metal alloy 21 CFR 872.3710 (EJH), Class II; no K number found for SP2
 
 Sources: [S1](https://doi.org/10.1007/s00784-025-06221-8) Comparison of the overall fit of three-unit posterior fixed dental prostheses fabricated w · [S2](https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (me · [S3](https://www.eos.info/en-us/metal-solutions/metal-materials) EOS CobaltChrome SP2 material data sheet (dental crown and bridge alloy)
+
+### Laser-sintered CoCr half-round dumbbell clasp-arm fatigue specimen (3D Systems ProX, Sint-Tech ST2724G)
+
+[<img src="3dsystems-cocr-rpd-clasp-fatigue-specimen/render.png" width="640" alt="render of 3dsystems-cocr-rpd-clasp-fatigue-specimen">](3dsystems-cocr-rpd-clasp-fatigue-specimen/RECONSTRUCTION.md)
+
+**Grade B** · LPBF (DMP) · CoCr · 36 × 5 × 5 mm · FT-1: full size on T3 · status: research prototype (in vitro) [S1] · [`3dsystems-cocr-rpd-clasp-fatigue-specimen/`](3dsystems-cocr-rpd-clasp-fatigue-specimen/RECONSTRUCTION.md)
+
+Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical clasp: if marketed in the US, the alloy is a base metal alloy, FDA Class I
+
+Sources: [S1](https://doi.org/10.1002/cre2.645) Fatigue behavior of removable partial denture cast and laser-sintered cobalt-chromium (CoC
 
 ### SLM CoCr Akers clasp with occlusal rest and holding bar, lower first molar (BEGO Wirobond C+, Concept Laser M2 cusing; in-vitro retention and fit study)
 
@@ -143,16 +153,6 @@ Sources: [S1](https://doi.org/10.25122/jml-2024-0017) Combination of CAD/CAM tec
 Regulator: commercial dental lab work (custom-made crowns); if marketed in the US, the alloy is a base metal alloy, FDA Class II, 21 CFR 872.3710 (product code EJH), 510(k)-exempt subject to § 872.9 [S2][S3]; EU MDR: tooth crowns a
 
 Sources: [S1](https://trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing) Telescopic crowns produced by hybrid manufacturing (example part) and 'Smart solution for  · [S2](https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (me
-
-### Laser-sintered CoCr half-round dumbbell clasp-arm fatigue specimen (3D Systems ProX, Sint-Tech ST2724G)
-
-[<img src="3dsystems-cocr-rpd-clasp-fatigue-specimen/render.png" width="640" alt="render of 3dsystems-cocr-rpd-clasp-fatigue-specimen">](3dsystems-cocr-rpd-clasp-fatigue-specimen/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (DMP) · CoCr · 52 × 5 × 2 mm · FT-1: full size on T3 · status: research prototype (in vitro) [S1] · [`3dsystems-cocr-rpd-clasp-fatigue-specimen/`](3dsystems-cocr-rpd-clasp-fatigue-specimen/RECONSTRUCTION.md)
-
-Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical clasp: if marketed in the US, the alloy is a base metal alloy, FDA Class I
-
-Sources: [S1](https://doi.org/10.1002/cre2.645) Fatigue behavior of removable partial denture cast and laser-sintered cobalt-chromium (CoC
 
 ### SLM Ti-6Al-4V mandibular implant overdenture bar, internal-lattice version (ADEISS workflow, Renishaw AM 400)
 
