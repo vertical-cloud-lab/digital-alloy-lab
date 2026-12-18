@@ -42,7 +42,7 @@ excerpts too, split by the paper's second column, and were checked by eye, as wa
 its PDF. Three more were read on the live page through a fetch tool (BAE Systems' spare-parts story and an army.mil
 cold spray story). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
 three on two pages this check couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
-an SME exhibitor page behind a login. Of the 242 web sources cited, nine store no quote: a video, a screenshot,
+an SME exhibitor page behind a login. Of the 243 web sources cited, nine store no quote: a video, a screenshot,
 Meltio's defense page (which doesn't name its part), two papers the runner can't open (Taylor & Francis and
 Elsevier), and four press or company pages that refuse the runner and have no usable archive copy (UPI and three
 SPEE3D pages). `check_numbers.py` then compares the numbers each cell attributes to a
