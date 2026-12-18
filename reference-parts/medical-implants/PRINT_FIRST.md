@@ -105,7 +105,7 @@ Notes on the table:
 
 ## Why these ten
 
-1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (122 of its 274
+1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (122 of its 275
    products), and they are anchor 1 in [`ANCHORS.md`](ANCHORS.md). The PL cage's length, width,
    height and lordosis come from its FDA device-identifier (GUDID) records. It is small enough to print whole on either
    bed.
@@ -134,7 +134,7 @@ Notes on the table:
 
 ## Also cut and ready
 
-Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (139 pieces from 137 parts), and
+Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (140 pieces from 138 parts), and
 every part with a sourced lattice has a coupon (37 coupons). Each part's pieces are listed at the end of its
 `RECONSTRUCTION.md`; the lists below name the main groups.
 
@@ -146,7 +146,7 @@ every part with a sourced lattice has a coupon (37 coupons). Each part's pieces 
     My3D and the Fan 2015 pelvic cup.
 - **Tibial trays with the root of the keel (T3):** Persona OsseoTi, LEGION CONCELOC, ATTUNE Affixium, GMK 3D Metal,
   Truliant, iTotal Identity and EVOLUTION AM BIOFOAM.
-- **Femoral component and limb salvage (T3):** the Triathlon Gold femoral component's distal condyles, the ELEOS
+- **Femoral component and limb salvage (T3):** the Triathlon Gold and iTotal CR femoral components' distal condyles, the ELEOS
   BIOGRIP proximal tibia's plateau slab and the Pantheon proximal femur's distal ring.
 - **Cones and sleeves:**
   - cone half-rings, the bottom 10.9 mm: the Triathlon, Medacta, Lima AMF, Link TrabecuLink and Optetrak cones;

@@ -5299,10 +5299,10 @@
    "product_code": "MBH"
   },
   "K253314": {
-   "k_number": "K253314",
    "applicant": "Maxx Orthopedics, Inc.",
-   "device_name": "Freedom Infinia\u0099 Total Knee System",
    "decision_date": "2025-10-29",
+   "device_name": "Freedom Infinia\u0099 Total Knee System",
+   "k_number": "K253314",
    "product_code": "JWH"
   }
  },
@@ -6500,10 +6500,10 @@
  },
  "met-one-wrist-fracture-system": {
   "K251732": {
-   "k_number": "K251732",
    "applicant": "Met One Technologies, LLC",
-   "device_name": "Wrist Fracture System",
    "decision_date": "2026-02-12",
+   "device_name": "Wrist Fracture System",
+   "k_number": "K251732",
    "product_code": "HRS"
   }
  },
@@ -6516,56 +6516,86 @@
    "product_code": "MBH"
   },
   "K253728": {
-   "k_number": "K253728",
    "applicant": "Microport Orthopedics, Inc.",
-   "device_name": "EVOLUTION\u00ae AM BIOFOAM\u00ae Tibial System",
    "decision_date": "2026-08-21",
+   "device_name": "EVOLUTION\u00ae AM BIOFOAM\u00ae Tibial System",
+   "k_number": "K253728",
    "product_code": "MBH"
   }
  },
  "corelink-m3-stand-alone-anterior-lumbar-cage": {
   "K180814": {
-   "k_number": "K180814",
    "applicant": "Corelink, LLC",
-   "device_name": "CoreLink\u00ae M3\u0099 Stand-Alone Anterior Lumbar System",
    "decision_date": "2018-08-10",
+   "device_name": "CoreLink\u00ae M3\u0099 Stand-Alone Anterior Lumbar System",
+   "k_number": "K180814",
    "product_code": "OVD"
   }
  },
  "nvision-biomedical-vortex5-tailors-bunion-correction-system": {
   "K260291": {
-   "k_number": "K260291",
    "applicant": "Nvision Biomedical Technologies, Inc.",
-   "device_name": "Vortex5 Tailor's Bunion Correction System",
    "decision_date": "2026-03-25",
+   "device_name": "Vortex5 Tailor's Bunion Correction System",
+   "k_number": "K260291",
    "product_code": "HRS"
   }
  },
  "choicespine-harrier-sa-lumbar-interbody": {
   "K180519": {
-   "k_number": "K180519",
    "applicant": "Choicespine, LP",
-   "device_name": "HARRIER-SA\u0099 Lumbar Interbody System",
    "decision_date": "2018-05-16",
+   "device_name": "HARRIER-SA\u0099 Lumbar Interbody System",
+   "k_number": "K180519",
    "product_code": "OVD"
   }
  },
  "auxano-intreped-intraosseous-fusion-device": {
   "K231649": {
-   "k_number": "K231649",
    "applicant": "Auxano Medical, LLC",
-   "device_name": "Intraosseous Fusion Device System",
    "decision_date": "2023-09-29",
+   "device_name": "Intraosseous Fusion Device System",
+   "k_number": "K231649",
    "product_code": "HWC"
   }
  },
  "medyssey-necktune-sa-cervical-cage-plate": {
   "K262726": {
-   "k_number": "K262726",
    "applicant": "Medyssey Co., Ltd.",
-   "device_name": "NeckTune\u0099 SA Cervical Cage",
    "decision_date": "2026-09-29",
+   "device_name": "NeckTune\u0099 SA Cervical Cage",
+   "k_number": "K262726",
    "product_code": "OVE"
+  }
+ },
+ "conformis-itotal-cr-additive-cocr-femoral-component": {
+  "K122870": {
+   "k_number": "K122870",
+   "applicant": "Conformis, Inc.",
+   "device_name": "ITOTAL CRUCIATE RETAINING (CR) KNEE REPLACEMENT SYSTEM",
+   "decision_date": "2013-01-14",
+   "product_code": "JWH"
+  },
+  "K131019": {
+   "k_number": "K131019",
+   "applicant": "Conformis, Inc.",
+   "device_name": "ITOTAL CRUCIATE RETAINING (C) KNEE REPLACEMENT SYSTEM",
+   "decision_date": "2013-05-24",
+   "product_code": "JWH"
+  },
+  "K131467": {
+   "k_number": "K131467",
+   "applicant": "Conformis, Inc.",
+   "device_name": "ITOTAL CRUCIATE RETAINING (CR) KNEE REPLACEMENT SYSTEM",
+   "decision_date": "2013-07-18",
+   "product_code": "JWH"
+  },
+  "K133560": {
+   "k_number": "K133560",
+   "applicant": "Conformis, Inc.",
+   "device_name": "ITOTAL CRUCIATE RETAINING KNEE REPLACMENT SYSTEM",
+   "decision_date": "2014-03-28",
+   "product_code": "JWH"
   }
  }
 }

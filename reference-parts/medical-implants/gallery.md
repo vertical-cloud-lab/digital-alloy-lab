@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real metal-AM medical implants
 
-274 reconstructions of the 274 products in [`catalog.md`](catalog.md) (issue 579). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+275 reconstructions of the 275 products in [`catalog.md`](catalog.md) (issue 579). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 138, C 35, D 101.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 138, C 35, D 102.
 
 **FT-1:** 146 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -263,7 +263,7 @@ Sources: [S1](https://academic.oup.com/rb/article/doi/10.1093/rb/rbae057/7687072
 
 ## knee
 
-30 parts.
+31 parts.
 
 ### Enovis (DJO) Porous Patella e+, 35 mm: printed Ti-6Al-4V backing with three pegs (polyethylene dome not modeled)
 
@@ -510,6 +510,14 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221479.pdf) 510(k)
 [<img src="zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment/lattice.png" width="480" alt="lattice of zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment">](zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140883.pdf) 510(k) summary K140883, Vanguard 360 OsseoTi Tibial Sleeve Augments · [S2](https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html) OsseoTi Porous Metal Technology
+
+### Conformis iTotal CR patient-specific femoral component, typical medium (about 66 x 60 mm, est.; AM CoCr, K133560)
+
+[<img src="conformis-itotal-cr-additive-cocr-femoral-component/render.png" width="640" alt="render of conformis-itotal-cr-additive-cocr-femoral-component">](conformis-itotal-cr-additive-cocr-femoral-component/RECONSTRUCTION.md)
+
+**Grade D** · additive manufacturing from CoCr alloy powder (machine and e · CoCr alloy · 66 × 61 × 53 mm · FT-1: 0.28x on D40 · status: cleared 2014 · FDA 510(k) K133560 (2014-03-28) · [`conformis-itotal-cr-additive-cocr-femoral-component/`](conformis-itotal-cr-additive-cocr-femoral-component/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf13/K133560.pdf) 510(k) summary K133560, iTotal Cruciate Retaining Knee Replacement System (modified: addit · [S2](https://api.fda.gov/device/510k.json?search=k_number:K133560) openFDA 510(k) record K133560
 
 ### MicroPort EVOLUTION AM BIOFOAM tibial base, size 4 without screw holes (one piece with keel, printed Ti-6Al-4V; estimated envelope)
 

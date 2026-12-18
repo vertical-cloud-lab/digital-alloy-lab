@@ -548,6 +548,10 @@ SECTIONS = {
         ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.5, y1=14.5, z0=-6.6, z1=4.3), 1.0,
          'the lower 10.9 mm of the titanium spacer over its whole 36 x 28 mm footprint: the graft window, one toothed endplate and the lower screw holes'),
     ],
+    "conformis-itotal-cr-additive-cocr-femoral-component": [
+        ("lower-slab-11mm", "box", dict(x0=-33.5, x1=33.5, y0=-23.38, y1=23.42, z0=-9.35, z1=1.55), 1.0,
+         'both distal condyles of the femoral component'),
+    ],
 }
 
 
