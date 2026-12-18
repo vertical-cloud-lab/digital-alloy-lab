@@ -78,22 +78,35 @@ Component grades per scene (from each shot's `scene.json`; the mesh bundle's GLB
 
 ## Test order
 
-The order comes from thread 3's draft matrix, `qualification/test_matrix.csv` at `0799ca6e` on
-[`claude/issue-572-20261217-2132`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-572-20261217-2132/qualification)
-([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572)), which landed before the test
-animations were rendered, so no provisional order was used; re-polled about every 30 minutes until the cuts were made (last at 00:17 UTC on December 18), it had not changed. [`scripts/test_order.py`](scripts/test_order.py) reads
-the matrix's part-level rows with a sequence number and writes [`test_order.csv`](test_order.csv); if the matrix is
-missing it falls back to this thread's own order and labels every row "provisional". Each frame of a test animation
-names its source.
+The order comes from thread 3's final matrix, `qualification/test_matrix.csv` at `a92010e` on
+[`claude/retry-issue-572-20261217-2207`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/retry-issue-572-20261217-2207/qualification)
+([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), issue 572).
+[`scripts/test_order.py`](scripts/test_order.py) reads the matrix's part-level rows with a sequence number and writes
+[`test_order.csv`](test_order.csv); if the matrix is missing it falls back to this thread's own order and labels every
+row "provisional". Each frame of a test animation names its source.
 
-| Part | Stations in order (matrix row) |
-|---|---|
-| `P1-injector` | CT and first article (T03), proof and helium leak (T05), water cold flow (T06), hot fire (T07), post-fire CT and flow re-check (T08), cut-up and metallography (T04) |
-| `P2-tank` | CT and volume (T03), proof at 600 psi (T04), helium leak (T05), random vibration at 14.1 Grms (T06), cycling 40 to 400 psi (T07), burst (T08), post-test CT and fractography (T09) |
-| `P3-fuelnozzle` | CT and first article (T03), proof and leak (T04), flow number and spray pattern (T05), vibration endurance (T06), combustor sector rig (T07), coking and thermal cycling (T08), engine tests (T09) |
-| `P4-pylonbracket` | CT and first article (T03), static to limit and ultimate (T04), fatigue to 2 to 3 lives (T05), fit check on the pylon (T06) |
-| `P5-kickbracket` | first article, CT and fit (T01), static (T02), durability (T03), trial installation and monitoring (T05) |
-| `P6-horn` | CT (T02), surface roughness (T03), return loss (T04), gain and patterns (T05), random vibration (T06), thermal vacuum (T07), post-environment RF check (T08) |
+The first cuts (17 and 18 December) followed thread 3's first draft, `0799ca6e` on PR 585, which PR 590 superseded.
+This thread re-polled PR 585's branch, so it missed the final; the synthesis on
+[PR 629](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/629) caught it (check C2 in its
+`market/synthesis/CONSISTENCY.md`). On 18 December the three parts whose order changed, P1, P2 and P3, were
+re-rendered and re-narrated, and their videos and the full cut were rebuilt around the new test sequences with
+[`scripts/splice.py`](scripts/splice.py), which keeps every other second of the released cuts as it was. P4, P5 and
+P6 have the same order in both matrices and were not re-cut, so their test frames still name `0799ca6e`. The final
+rewords some of their rows: P4-T04's static test is "no detrimental deformation" at limit load and ultimate load
+"held 3 s", where the P4 narration says "with no yield"; P6-T04, T06, T07 and T08 add detail (near 118.75 GHz;
+14.1 Grms for 1 min per axis; protoflight margins; "a pattern cut").
+
+| Part | Stations in order (matrix row) | Changed from the draft |
+|---|---|---|
+| `P1-injector` | CT and first article (T03), proof at 1.2x and helium leak (T05), water cold flow (T06), hot fire of two units to 2x service life (T07), post-fire CT, flow re-check and sectioning (T08), cut-up of the pre-production article (T04), a third unit held at 1.5x MEOP, then taken to failure (T11) | T11 added |
+| `P2-tank` | SDL's campaign. On SN1: CT (T03), proof at 600 psi (T04), 800 psi hold (T08), 80 cycles from 50 to 400 psi (T07), random vibration at 14.1 Grms, pressurized and 70% full of water (T06), 12 thermal cycles from -20 to 80 &deg;C (T11), leak tests (T05), CT again (T09). SN2 cycled to failure: more than 1,000 cycles (1,005) against the 80 required (T12). SN6 taken to failure at 1,875 psi, 4.7x MEOP, by a crack through the 0.125 in wall (leak before burst), then fractography (T13) | reordered; T11, T12 and T13 added; T08 is now a hold, not the burst; T09 is CT, not the cut-up |
+| `P3-fuelnozzle` | CT and first article (T03), proof and leak (T04), flow number and spray pattern (T05), burst test of three tips, which hold without bursting (T11), vibration endurance (T06), combustor sector rig (T07), coking and thermal cycling (T08), engine tests (T09) | T11 added |
+| `P4-pylonbracket` | CT and first article (T03), static to limit and ultimate (T04), fatigue to 2 to 3 lives (T05), fit check on the pylon (T06) | none (not re-cut) |
+| `P5-kickbracket` | first article, CT and fit (T01), static (T02), durability (T03), trial installation and monitoring (T05) | none (not re-cut) |
+| `P6-horn` | CT (T02), surface roughness (T03), return loss (T04), gain and patterns (T05), random vibration (T06), thermal vacuum (T07), post-environment RF check (T08) | none (not re-cut) |
+
+One mesh plays every article in a sequence. Where the matrix tests a different unit, the caption and the narration
+say so (P1's third unit; P2's SN2 and SN6), and P1's unit arrives whole at T11 after the cut-up.
 
 ## Visibility
 
@@ -190,7 +203,13 @@ thermal vacuum chamber for P6; NASA Glenn printing GRX-810 (2023) opens the full
 ## Narration and captions
 
 Text in [`scripts/narration.py`](scripts/narration.py), spoken by [Piper](https://github.com/rhasspy/piper) with
-the LJSpeech voice (public domain). Captions are burned in and also shipped as `.srt` files next to each video.
+the LJSpeech voice (public domain). Captions are burned in and also shipped as `.srt` files next to each video. The
+test lines of P1, P2 and P3 were rewritten from the final matrix for the re-cut, with the same voice; the rest of the
+narration is as first released.
+
+While a narration line runs longer than its station's clip, the re-cut test sequences (P1, P2, P3) hold on the
+station's action: the flame, the spray, the rupture. The released P4, P5 and P6 sequences hold on each station's last
+frame, where some stations have already stopped.
 
 ## Rebuild
 
@@ -201,14 +220,25 @@ blender -b -P shot.py  -- --part p1_injector --shot exploded --out /tmp/dal571/o
 blender -b -P shot.py  -- --part p1_injector --shot assembly --out /tmp/dal571/out/p1_injector/assembly --measure
 blender -b -P tests.py -- --part p1_injector --out /tmp/dal571/out/p1_injector/tests --measure
 blender -b -P shot.py  -- --part p1_injector --shot export --out /tmp/dal571/bundle   # GLB of the assembled scene
-python test_order.py          # test order from thread 3's matrix
+python test_order.py          # test order from thread 3's matrix (default: the final, a92010e)
 python compose.py stills      # labeled exploded stills
 python compose.py part p1_injector && python compose.py full   # narrated, captioned videos
 python summary.py             # visibility_summary.csv
 ```
 
-Renders: Cycles on the runner's 4-core CPU with at most 3 Blender workers at once. Stills 1600 x 900 at 32 samples;
-animations 960 x 540 at 6 samples with OpenImageDenoise, 12 frames per second, upscaled to 720p in the cut.
+The re-cut against the final matrix rendered only P1's, P2's and P3's test sequences, and spliced them into the
+released videos (in `$DAL571_OLD`) in place of the old ones:
+
+```bash
+blender -b -P tests.py -- --part p2_tank --out /tmp/dal571/out/p2_tank/tests --measure --save-blend
+python compose.py segment tests:p2_tank    # the narrated test sequence alone (and segment credits)
+python splice.py part p2_tank              # P2-tank.mp4 and .srt: the release with the new sequence in place
+python splice.py full                      # the full cut, its .srt and chapters
+```
+
+Renders: Cycles on the runner's 4-core CPU (the first cuts ran at most 3 Blender workers at once; the re-cut ran one,
+Blender 4.5.5). Stills 1600 x 900 at 32 samples; animations 960 x 540 at 6 samples with OpenImageDenoise, 12 frames
+per second, upscaled to 720p in the cut.
 
 ## What an Unreal pass on BYU's supercomputer would add
 

@@ -226,8 +226,9 @@ def st_thermal(s):
     s.add(lib.box("th_floor", (4.6 * u, 3.0 * u, 0.25 * u), M("paint_gray"), loc=(0, 0, -0.125 * u)))
     s.add(lib.box("th_back", (3.2 * u, 0.2 * u, 3.0 * u), M("paint_white"), loc=(0, 1.5 * u, 1.4 * u)))
     s.add(lib.box("th_top", (3.2 * u, 3.2 * u, 0.2 * u), M("paint_white"), loc=(0, 0, 2.9 * u)))
-    s.add(lib.box("th_side", (0.2 * u, 3.2 * u, 3.0 * u), M("paint_white"), loc=(1.6 * u, 0, 1.4 * u)))
-    s.add(lib.box("th_side2", (0.2 * u, 3.2 * u, 3.0 * u), M("paint_white"), loc=(-1.6 * u, 0, 1.4 * u)))
+    # the side walls are ghosted: the part travels in and out through them
+    ghost([s.add(lib.box("th_side", (0.2 * u, 3.2 * u, 3.0 * u), M("paint_white"), loc=(1.6 * u, 0, 1.4 * u))),
+           s.add(lib.box("th_side2", (0.2 * u, 3.2 * u, 3.0 * u), M("paint_white"), loc=(-1.6 * u, 0, 1.4 * u)))])
     ghost([s.add(lib.box("th_door", (3.2 * u, 0.06 * u, 3.0 * u), M("glass"), loc=(0, -1.55 * u, 1.4 * u)))])
     s.add(lib.box("th_shelf", (2.6 * u, 2.4 * u, 0.08 * u), M("steel"), loc=(0, 0, 0.1 * u)))
     wall_mat = lib.emissive("th_wall", (0.2, 0.45, 1.0), 0.7)
@@ -238,14 +239,17 @@ def st_thermal(s):
     s.add(lib.box("th_logger_screen", (0.6 * u, 0.02 * u, 0.3 * u), lib.emissive("logger", (0.2, 0.8, 0.4), 1.0),
                   loc=(2.4 * u, -0.91 * u, 0.3 * u)))
     s.add(lib.cyl("th_n2_bottle", 0.28 * u, 2.2 * u, M("paint_blue"), loc=(-2.4 * u, 0.6 * u, 0)))
-    s.add(lib.pipe("th_n2_line", [(-2.4 * u, 0.6 * u, 2.2 * u), (-2.0 * u, 0.4 * u, 2.5 * u), (-1.6 * u, 0.2 * u, 1.6 * u),
-                                  (-0.3 * u, 0.0, 0.9 * u)], 0.04 * u, M("steel")))
-    # thermocouple leads from points on the tank to the logger (13 in SDL's test; five drawn)
+    # the nitrogen line and the thermocouple leads (13 in SDL's test; five drawn) are hooked up only while the tank
+    # is in the chamber
+    leads = [s.add(lib.pipe("th_n2_line", [(-2.4 * u, 0.6 * u, 2.2 * u), (-2.0 * u, 0.4 * u, 2.5 * u),
+                                           (-1.6 * u, 0.2 * u, 1.6 * u), (-0.3 * u, 0.0, 0.9 * u)], 0.04 * u,
+                            M("steel")))]
     for k, (x, y, z) in enumerate(((0.35, -0.3, 0.6), (-0.3, -0.35, 0.8), (0.0, -0.4, 1.1), (0.4, 0.1, 1.2),
                                    (-0.4, 0.2, 0.5))):
-        s.add(lib.pipe(f"th_tc{k}", [(x * u, y * u, z * u), ((x + 0.6) * u, (y - 0.4) * u, (z + 0.6) * u),
-                                     (1.5 * u, -0.6 * u, 1.2 * u), (2.4 * u, -0.6 * u, 0.5 * u)], 0.012 * u,
-                       M("paint_yellow")))
+        leads.append(s.add(lib.pipe(f"th_tc{k}", [(x * u, y * u, z * u), ((x + 0.6) * u, (y - 0.4) * u, (z + 0.6) * u),
+                                                  (1.5 * u, -0.6 * u, 1.2 * u), (2.4 * u, -0.6 * u, 0.5 * u)],
+                                    0.012 * u, M("paint_yellow"))))
+    noocc(leads)
     s.mount = Vector((0, 0, 0.14 * u))
     s.cam = dict(az=-66, el=18, fill=0.85, tz=0.2 * u)
     em = wall_mat.node_tree.nodes["Emission"]
@@ -254,6 +258,10 @@ def st_thermal(s):
         cols = [(0.2, 0.45, 1.0, 1), (1.0, 0.35, 0.1, 1)] * 3 + [(0.2, 0.45, 1.0, 1)]
         for k, col in enumerate(cols):
             key_socket(em.inputs["Color"], col, f0 + int(k * (f1 - f0) / (len(cols) - 1)))
+        for ob in leads:
+            for fr, hide in ((1, True), (f0 + 1, False), (f1, True)):
+                ob.hide_render = hide
+                ob.keyframe_insert("hide_render", frame=fr)
     s.anim = anim
 
 

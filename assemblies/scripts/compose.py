@@ -205,7 +205,7 @@ def chart_points(kind, pid, p):
         tag = "failed after 1,005 (SDL)" if p >= 0.9 else f"cycle {n:,}"
         return t, y, "time", "pressure", ["SN2, cycled to failure", f"{tag}; 80 required"], log
     if kind == "thermal":
-        y = 0.5 + 0.38 * np.sign(np.sin(2 * np.pi * 6 * t + 0.3))
+        y = 0.5 + 0.38 * np.sign(np.sin(2 * np.pi * 12 * t + 0.3))
         return t, y, "time", "temperature", ["12 cycles, -20 to 80 \u00b0C, at MEOP (N2)", "13 thermocouples (SDL)"], log
     if kind == "burst" and pid == "P3-fuelnozzle":
         y = np.clip(t / 0.35, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.08, 0, 1)
