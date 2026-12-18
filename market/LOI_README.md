@@ -24,7 +24,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill personnel |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed and qualified the anchor tank with Velo3D (2024) |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn made in the same batch as the anchor on its first satellite (2019) and builds its sounders in-house; NOAA award in Aug 2026 |
-| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides, and patented one-piece printed dual-band feeds (2025); pitch the lab as an alloy and process partner, not a rival |
+| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum horn arrays in batches for constellations, says its process holds RF tolerances to 110 GHz (the anchor is at 118.75) and patented one-piece printed dual-band feeds (2025); pitch the lab as an alloy and process partner, not a rival |
 | 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream, which its professor helped found |
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines (more than 80% printed by mass), now mostly for defense and while going public (2026); ask for requirements and test data, since it keeps injector designs in-house |
 | 7 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
@@ -38,7 +38,7 @@ and can introduce the lab to its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-60 targets (43 companies); 37 in Utah or the Intermountain West; 17 with a named public speaker; 48 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+60 targets (43 companies); 37 in Utah or the Intermountain West; 17 with a named public speaker; 49 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -136,7 +136,7 @@ then the higher value).
 - **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
   changed nine scores (each is in the commit history). All 60 rows are `verified`: every fact was read on a source
   page (through the lab's browser route, an Internet Archive copy or USPTO's patent search where a page refuses the
-  runner), and open questions and the lab's own proposals are marked in the notes. All 278 source links were checked
+  runner), and open questions and the lab's own proposals are marked in the notes. All 280 source links were checked
   on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
