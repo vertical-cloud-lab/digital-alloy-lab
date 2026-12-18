@@ -13,7 +13,10 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,951), with tax and shipping where known.** That leaves $49 under the cap.
+- **Now: about $35,000 of hardware ($34,929), with tax and shipping where known.** That leaves $71 under the cap.
+  Issue 494's run booked the chiller's hookup, the heater breaker F1 and the laser's 208 V cord, all missing. To fit
+  them it moved the laser branch's FS-150 to later and took A30's own two-assembled-boards option (Sterling's call;
+  [`../install/README.md`](../install/README.md#under-the-35000-cap)).
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
@@ -23,9 +26,11 @@ the tables give each sum to the dollar.
   - a used Zaber recoater and a BYU-built screw piston;
   - the scan controller board and its enclosure (issue 551), in place of a Windows PC.
 - **Scan path without Windows (issue 551, [`../control/scan-controller/`](../control/scan-controller/README.md)):**
-  - **Board (A30):** 5 boards assembled by JLCPCB, $552.69 delivered: $387.50 for the boards, the parts and the
-    assembly, $29.57 of UPS shipping and JLC's 35 % tariff. It is an estimate built from live reads: JLC's checkout
-    total needs a sign-in. The board is the PCB form of issue 549's Pico 2 XY2-100 controller.
+  - **Board (A30):** 5 boards made by JLCPCB, 2 of them assembled (one in FT-1, one on the bench) and 3 left bare
+    as spares: $406.92 delivered (estimate), against $552.69 with all five assembled. That is $279.52 for the
+    boards, the parts and the assembly, $29.57 of UPS shipping and JLC's 35 % tariff. Issue 494's run took this
+    option, which A30 offered if headroom was needed; Sterling decides. It is an estimate built from live reads:
+    JLC's checkout total needs a sign-in. The board is the PCB form of issue 549's Pico 2 XY2-100 controller.
   - **Enclosure (A31):** a Hammond 1590D die-cast aluminum box with a hood, EMC glands and a ground stud: $97.93
     ($77.44 quoted, $20.49 estimated). BYU cuts its openings and bends the hood (labor).
   - **Windows PC (C1):** moves to later, as in issue 549's plan. The refurbished OptiPlex ($415) or CAEDM's PC ($0)

@@ -10,9 +10,10 @@ person, or reviewed by BYU's Laser Safety Officer (LSO) or EHS.
 in an Al alloy: the smallest result that shows a working LPBF machine.
 
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1, with the Ø40 bed
-for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $34,500 of hardware with tax and
-shipping where known ($34,979, $21 under, with the chiller's hookup and F1 booked by issue 494's run;
-[`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from
+for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $35,000 of hardware with tax and
+shipping where known ($34,929, $71 under, with the chiller's hookup, F1 and the laser's 208 V cord booked by
+issue 494's run, which moved the laser branch's FS-150 to later and took A30's two-assembled-boards option;
+[`budget-35k/t3.md`](budget-35k/t3.md), [`install/README.md`](install/README.md#under-the-35000-cap)). That needs the T3 block from
 Xometry with its bore, and the Nilfisk vacuum and EHS's OK on a second cylinder to pass. About $24,500 more waits for a
 later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
 BYU's own shop time (about $9,500) is labor and sits outside the cap; bought services count. The cut plan is in

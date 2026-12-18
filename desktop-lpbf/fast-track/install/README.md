@@ -7,43 +7,54 @@ measured, or reviewed by an electrician, BYU's laser safety officer, EHS or Faci
 
 ## Under the $35,000 cap
 
-FT-1's hardware has a hard $35,000 cap (issue 544's [`../budget-35k/`](../budget-35k/README.md)). This run booked what
-FT-1 can't run without and left the rest for later. The cap check
-([`../bom-full/check.py`](../bom-full/check.py)) still passes. The `now` list comes to about $35,000 ($34,979), $21
-under the cap. It was $254 under before.
+FT-1's hardware has a hard $35,000 cap (issue 544's [`../budget-35k/`](../budget-35k/README.md)). This branch books what
+FT-1 can't run without and leaves the rest for later. The cap check ([`../bom-full/check.py`](../bom-full/check.py))
+passes: the `now` list comes to about $35,000 ($34,929), $71 under the cap.
 
-**Booked now** (budget-35k `adds.csv` A494-1 to A494-6, and `decisions.csv`; renumbered from A23–A29, which PR 562
-also uses):
+Fast-track's last merge (PRs 554 and 555, the scan controller board) left $49 of headroom, and this branch's adds came to
+$233, so the merge put the total $184 over. This run (Dec 18) closed that and booked the laser's cord as well:
+
+- **The FS-150 goes to later.** The laser branch's FS-150 (B0338) is machine protection, not a safety function.
+- **One 12/3 cord serves two plugs.** The 20 ft cut makes both the cabinet's cord and the laser's.
+- **A30 takes its own two-board option.** The scan controller is ordered with 2 boards assembled and 3 left bare. The
+  row offered this "if headroom is needed", and Sterling decides it: putting all five back costs $146.
+
+**Booked now** (budget-35k `adds.csv` A494-1 to A494-8, and `decisions.csv`):
 
 | What | Cost | In place of | Where |
 |---|---:|---|---|
-| The chiller's hookup: one FS-150 flow switch (B0338, one of the loop's two), one ball valve as the bypass (B0345, one of ten), fittings ($75, estimate) and the first fill's distilled water | +$231 | nothing: the chiller (A06) was booked, its hookup wasn't | [`chilled-water.md`](chilled-water.md) §0 |
-| F1, an Eaton FAZ-B20-1-NA-L-SP (in stock; the C-curve twin first booked is backordered), and its 10 AWG lead ($15, estimate) | +$44 | nothing: F1 was in no BOM row | [`power.md`](power.md) §1 |
-| Q1–Q3 on Eaton's 240 VAC FAZ-NA-L instead of the 480 VAC FAZ-NA, with Q1 at 15 A instead of 20 A. Q4 stays bom-full's FAZ-C10-1-NA-SP: its FAZ-NA-L twin is backordered | −$42 | B0354, B0355 ($159 → $117) | [`power.md`](power.md) §2 |
-| **Net** | **+$233** | | |
+| The chiller's hookup: one ball valve as the bypass (B0345, one of ten), its fittings ($65, estimate) and the first fill's distilled water | +$84 | nothing: the chiller (A06) was booked, its hookup wasn't | [`chilled-water.md`](chilled-water.md) §0 |
+| F1, an Eaton FAZ-B20-1-NA-L-SP ($29, 221 in stock, read 2026-12-18), and its 10 AWG lead ($15, estimate) | +$44 | nothing: F1 was in no BOM row | [`power.md`](power.md) §1 |
+| Q1–Q3 on Eaton's 240 VAC FAZ-NA-L, with Q1 at 15 A (both in stock, read 2026-12-18). Q4 stays bom-full's FAZ-C10-1-NA-SP ($40, in stock): its FAZ-NA-L twin is backordered to Jan 7 | −$42 | B0354, B0355 ($159 → $117) | [`power.md`](power.md) §2 |
+| The laser's 208 V cord: a Bryant L6-20P (Fastenal, $23.76) on 12/3 SJOOW. The same 20 ft cut ($40.80) makes the cabinet's 1 m cord, in place of B0357's 20 ft of 14/3 ($27) | +$38 | nothing: the laser's cord was in no BOM row | [`power.md`](power.md) §2a |
+| **This branch's adds, net** | **+$123** | | |
+| A30, the scan controller: 2 of its 5 boards assembled, 3 left bare (estimate from its own cost rows) | −$146 | A30 with all 5 assembled ($553) | `budget-35k/adds.csv` A30 |
 
-AutomationDirect's live pages (read 2026-12-17 10:08 UTC) confirm every booked breaker's price and stock. The two
-that were out of stock, and take no backorders, were swapped as above.
+AutomationDirect's and Fastenal's prices were read live through the lab Pi rig on 2026-12-18 at 01:58–02:00 UTC.
 
-**Waiting** (marked `later` in [`bom-rows.csv`](bom-rows.csv)'s new `phase` column, or not bought at all):
+**Waiting** (marked `later` in [`bom-rows.csv`](bom-rows.csv)'s `phase` column, or not bought at all):
 
 | What | Cost | Until then | Where |
 |---|---:|---|---|
+| The laser branch's FS-150 flow switch (B0338) | $137 | Commissioning fills a bucket from the laser's return to check its flow (≥ 4.5 L/min). The laser's own overheat protection (`LASER_FAULT`) is the backstop in a build. WATER_OK still has the head's switch and the chiller's alarm. | [`chilled-water.md`](chilled-water.md) §0 |
 | The UPS: an Eaton 5PX1500RTG2, its second cord, gland and relay cable | $1,193 | A power cut ends the build, as it does today. A cheaper unit would do (about $240). | [`ups.md`](ups.md#under-the-cap) |
 | The recoater's breakaway flap and strip brush, with spares | $103, or $148 with a force gauge (bom-rows' midpoints) | The stall-force limit is a setting, so it is done now. | [`recoater.md`](recoater.md#under-the-cap) |
 | Relays for the beam tube's switches (PL d): one Dold LG5925 ($143, in stock) if one switch guards both half-shells, two if PR 506 keeps a switch on each | $143 or $286 | PL c as drawn, and the daily proof test. The one listed offset is PR 506's cabinet enclosure, built at BYU ($172–292): Sterling's call | [`safety-pl.md`](safety-pl.md) |
-| The building loop's changes: the D-spring bypass, three bleeds and a tank vent; the FS-200 only if the bought FS-150 fails its check | $177, plus $300 for the FS-200 | The chiller, with its own hookup (§0) | [`chilled-water.md`](chilled-water.md) §1–4 |
+| The building loop's changes: the D-spring bypass, three bleeds and a tank vent; the adjustable FS-200 | $177, plus $300 for the FS-200 | The chiller, with its own hookup (§0) | [`chilled-water.md`](chilled-water.md) §1–4 |
 | A 25 A F1 with two 13 A zone breakers (the first pass's design) | $87 | The 20 A F1 | [`power.md`](power.md) §1 |
 | A lift cart | about $313 | Borrow one from a BYU shop | [`laser-lift.md`](laser-lift.md#under-the-cap) |
 | The lift's foam, straps and shims | $15–30 | Lab stock | [`laser-lift.md`](laser-lift.md#under-the-cap) |
 
 The bench's stiffness fix and the reel's wall mount went to issue 544's build-modules run (Sterling, 2026-12-17), so
-nothing is booked for them here. Two things could still cost money now:
+nothing is booked for them here. Three things could still cost money now:
 
 - **The heater legs** (power.md §1). If the wiring run (PR 506) picks two 10 A zone breakers over 12 AWG legs from
-  PSC stock, that is $58 against the $21 left, so it needs a cut.
-- **The chiller's price.** Cloudray's listing says it is out of stock, and doesn't show freight; the budget assumes
-  $200 (budget-35k).
+  PSC stock, that is $58 against the $71 left.
+- **The chiller's price.** Cloudray's page (read 2026-12-18) shows every CW-6000 variant sold out ("Not in Stock,
+  Consult before your purchase"), with shipping calculated at checkout. It also says products not marked for its US
+  warehouse ship from China. The budget assumes $200 of freight (A21, an estimate), with no duty.
+- **Circuit A's receptacle.** If Facilities picks something other than an L6-20R, the plug changes (an L6-15P or a
+  hardwired whip costs the same or less).
 
 ## The gaps and their answers
 
