@@ -1,8 +1,10 @@
 """Narration and caption text for the six parts (caption text; ``SAY`` rewrites it for the TTS voice).
 
 Every number here is from the catalog entry's sources or thread 3's test matrix; see ../README.md for links. The test
-lines for P1, P2 and P3 follow thread 3's final matrix (``a92010e``, PR 590); P4, P5 and P6 were cut from its draft
-(``0799ca6e``), whose order for them is the same.
+lines for P1, P2 and P3 follow thread 3's final matrix (PR 590). P3's follow its head, ``0270678`` (the matrix last
+changed at ``155a475``), which leaves P3's engine tests to the engine program; P1's and P2's were written from
+``a92010e``, whose rows for them are the same. P4, P5 and P6 were cut from its draft (``0799ca6e``), whose order for
+them is the same.
 """
 
 INTRO = ("Six metal printed parts: where each one sits in its rocket, spacecraft, engine or aircraft, and the tests "
@@ -72,9 +74,8 @@ PARTS = {
                        "pressure, 1.5 times the maximum working pressure, or the maximum possible plus 5 psi."),
             "P3-T06": "Vibration endurance on a shaker.",
             "P3-T07": "A combustor sector rig: ignition, lean blowout, emissions and exit temperature pattern.",
-            "P3-T08": "Fuel coking and thermal-cycling durability.",
-            "P3-T09": ("And engine tests: the 150-hour endurance run, the initial maintenance inspection test, and "
-                       "teardown."),
+            "P3-T08": ("And last, fuel coking and thermal-cycling durability. The engine tests that follow belong to "
+                       "the engine program, as the injector's do."),
         },
         evidence=("GE's photos are copyrighted and linked. Shown: the Delavan patent's section drawing, and a "
                   "combustor rig at NASA's Lewis center, now Glenn."),

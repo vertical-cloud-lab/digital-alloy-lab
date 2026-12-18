@@ -1,11 +1,12 @@
 """Write ../test_order.csv: the order each anchor part sees its part-level tests, and the station that shows each.
 
 The order comes from thread 3's ``qualification/test_matrix.csv`` (issue 572): the rows with a ``sequence`` number,
-sorted. The default ref is thread 3's final matrix, ``a92010e`` on PR 590's branch
-(``claude/retry-issue-572-20261217-2207``); its first draft, ``0799ca6e`` on PR 585, is superseded. Run it against
-another ref, or ``main`` once thread 3 lands:
+sorted. The default ref is thread 3's head, ``0270678`` on PR 590's branch (``claude/retry-issue-572-20261217-2207``),
+whose matrix last changed at ``155a475``: that commit dropped P3-T09, P3's engine tests, which now belong to the engine
+program, as P1's do. Earlier refs are superseded: ``a92010e`` (PR 590, still with P3-T09) and the first draft,
+``0799ca6e`` on PR 585. Run it against another ref, or ``main`` once thread 3 lands:
 
-    python test_order.py [git-ref]     # default: a92010e (fetch PR 590's branch first if the commit is missing)
+    python test_order.py [git-ref]     # default: 0270678 (fetch PR 590's branch first if the commit is missing)
 
 If the matrix can't be read, a provisional order (this thread's own reading of the sources) is written instead and
 every row is marked ``provisional``.
@@ -18,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "test_order.csv")
-REF = sys.argv[1] if len(sys.argv) > 1 else "a92010e"
+REF = sys.argv[1] if len(sys.argv) > 1 else "0270678"
 
 # which animated station shows each matrix row (this thread's choice). Rows of thread 3's draft (0799ca6e) that the
 # final matrix renumbered or reworded keep their own key, so an older ref still maps.
@@ -28,7 +29,8 @@ STATION = {
     "P2-T03": "ct", "P2-T04": "proof", "P2-T05": "leak", "P2-T06": "vibe", "P2-T07": "cycle",
     "P2-T11": "thermal", "P2-T12": "cycle_fail", "P2-T13": "burst",
     "P3-T03": "ct", "P3-T04": "proof", "P3-T05": "flow", "P3-T06": "vibe", "P3-T07": "rig", "P3-T08": "coking",
-    "P3-T09": "engine", "P3-T11": "burst",               # final: burst test of three tips
+    "P3-T11": "burst",                                   # final: burst test of three tips
+    "P3-T09": "engine",       # engine tests: in a92010e and earlier only; 155a475 left them to the engine program
     "P4-T03": "ct", "P4-T04": "static", "P4-T05": "fatigue", "P4-T06": "fit",
     "P5-T01": "ct", "P5-T02": "static", "P5-T03": "fatigue", "P5-T05": "fit",
     "P6-T02": "ct", "P6-T03": "rough", "P6-T04": "s11", "P6-T05": "pattern", "P6-T06": "vibe", "P6-T07": "tvac",
@@ -59,7 +61,7 @@ PROVISIONAL = {
                 ("leak", "Helium leak test", "ASTM E499"), ("vibe", "Random vibration, 14.1 Grms", "GSFC-STD-7000"),
                 ("cycle", "Pressure cycling", "AIAA S-080"), ("burst", "Burst", "AIAA S-080")],
     "P3-fuelnozzle": [("ct", "CT and first article inspection", "ASTM E1570"), ("flow", "Flow and spray pattern", "OEM"),
-                      ("rig", "Combustor rig", "OEM rig plan"), ("engine", "Engine tests", "14 CFR 33")],
+                      ("rig", "Combustor rig", "OEM rig plan")],      # engine tests: the engine program's, as for P1
     "P4-pylonbracket": [("ct", "CT and first article inspection", "ASTM E1570"), ("static", "Static test", "14 CFR 25.305"),
                         ("fatigue", "Fatigue test", "14 CFR 25.571")],
     "P5-kickbracket": [("ct", "CT and fit check", "AS9102"), ("static", "Static test", "MIL-STD-1530D"),

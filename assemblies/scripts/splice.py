@@ -1,9 +1,15 @@
 """Re-cut the released videos around new test sequences, keeping everything else exactly as released.
 
-Thread 3's final test matrix (``a92010e``, PR 590) changed the test order of P1, P2 and P3 only, so only their test
-sequences, and the closing credits that name the matrix, are new. Everything else (the intro, each part's title,
-assembly shot, exploded still, footage and evidence, and all of P4, P5 and P6) is cut from the previous release's
-videos, whose frames are not kept in git, at boundaries found from their own captions:
+Two splices so far, each from the release before it:
+
+1. 18 December, ``OLD_REF = "356a47e2"``: thread 3's final test matrix (``a92010e``, PR 590) changed the test order of
+   P1, P2 and P3, so their test sequences were new.
+2. 18 December, ``OLD_REF = "65be096d"`` (this file's settings): thread 3's head, ``0270678`` (matrix ``155a475``),
+   dropped P3-T09, P3's engine tests, which belong to the engine program as P1's do. Only P3's test sequence is new.
+
+Each time, the closing credits that name the matrix are new too. Everything else (the intro, each part's title,
+assembly shot, exploded still, footage and evidence, and the other parts' test sequences) is cut from the previous
+release's videos, whose frames are not kept in git, at boundaries found from their own captions:
 
 - a part starts one frame (its title card) before its assembly narration, which starts 0.25 s after the frame;
 - its test sequence starts 0.25 s before the first test line, and ends 0.25 s before the footage narration (or the
@@ -12,11 +18,12 @@ videos, whose frames are not kept in git, at boundaries found from their own cap
 
 Every boundary is checked to fall on a 12 fps frame and between captions, never inside one.
 
-    python compose.py segment tests:p1_injector   # ... and p2_tank, p3_fuelnozzle, credits
-    python splice.py part p1_injector             # new P1-injector.mp4 and .srt in $DAL571_OUT/video
-    python splice.py full                         # new six-parts-full-cut.mp4, .srt and .chapters.txt
+    python compose.py segment tests:p3_fuelnozzle  # ... and credits (the first splice also made p1_injector, p2_tank)
+    python splice.py part p3_fuelnozzle            # new P3-fuelnozzle.mp4 and .srt in $DAL571_OUT/video
+    python splice.py full                          # new six-parts-full-cut.mp4, .srt and .chapters.txt
 
-$DAL571_OLD holds the previous release's videos and captions; OLD_REF is the commit whose narration they used.
+$DAL571_OLD holds the previous release's videos and captions; OLD_REF is the commit whose narration and test order
+they used, and NEW_KEYS the parts whose test sequences are replaced.
 """
 import json
 import os
@@ -28,8 +35,8 @@ sys.path.insert(0, HERE)
 import compose as C  # noqa: E402
 
 OLD = os.environ.get("DAL571_OLD", "/tmp/dal571/rel_old")
-OLD_REF = "356a47e2"     # narration.py as released on 2026-12-18 (draft order, 0799ca6e)
-NEW_KEYS = ["p1_injector", "p2_tank", "p3_fuelnozzle"]
+OLD_REF = "65be096d"     # narration.py and test_order.csv as released on 2026-12-18 at 21:02 UTC (a92010e)
+NEW_KEYS = ["p3_fuelnozzle"]
 SEG = os.path.join(C.OUT, "segments")
 VID = os.path.join(C.OUT, "video")
 FPS = C.FPS

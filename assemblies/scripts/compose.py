@@ -685,11 +685,11 @@ def cmd_part(key):
 
 def credits_card():
     return title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
-                      "Test order: thread 3's final matrix (a92010e, PR 590); parts 4 to 6 were cut from its draft "
-                      "(0799ca6e), whose order for them is the same. Narration: Piper TTS, LJSpeech voice (public "
-                      "domain). Images and test footage: NASA, U.S. Air Force, U.S. Space Force (public domain); A350 "
-                      "pylon photos: Julian Herzog (CC BY 4.0, resized); NASA/JPL-Caltech (credited); the catalog's "
-                      "own reconstructions (MIT).")
+                      "Test order: thread 3's final matrix (155a475, PR 590); parts 1 and 2 were cut from a92010e and "
+                      "parts 4 to 6 from its draft (0799ca6e), whose order for them is the same. Narration: Piper TTS, "
+                      "LJSpeech voice (public domain). Images and test footage: NASA, U.S. Air Force, U.S. Space Force "
+                      "(public domain); A350 pylon photos: Julian Herzog (CC BY 4.0, resized); NASA/JPL-Caltech "
+                      "(credited); the catalog's own reconstructions (MIT).")
 
 
 def add_credits(cut):

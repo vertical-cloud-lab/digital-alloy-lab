@@ -573,11 +573,16 @@ def st_hotsection(s, mode):
         em = glow_mat.node_tree.nodes["Emission"]
 
         def anim(f0, f1, part_local, st):
-            for k in range(5):
-                key_socket(em.inputs["Strength"], 0.3 if k % 2 == 0 else 4.0, f0 + int(k * (f1 - f0) / 4))
+            # the furnace glows and cools about once a second, however long the dwell (two cycles in the usual 26
+            # frames; eight in P3's longer last dwell)
+            n = max(4, 2 * round((f1 - f0) / 13))
+            for k in range(n + 1):
+                key_socket(em.inputs["Strength"], 0.3 if k % 2 == 0 else 4.0, f0 + int(k * (f1 - f0) / n))
         s.anim = anim
     else:
-        # engine test: a ghosted core engine at true scale with the nozzle tip at its combustor
+        # engine test: a ghosted core engine at true scale with the nozzle tip at its combustor. Thread 3 dropped it
+        # (P3-T09) at 155a475: the engine-level tests belong to the engine program, as P1's do. Kept so that the
+        # order of a92010e and earlier still builds.
         k = 0.03 / u if u > 0 else 1
         s.add(lib.box("e_floor", (5.0, 3.0, 0.05), M("concrete"), loc=(0.4, 0, -1.25)))
         eng = s.add(lib.lathe("e_case", [(0.95, -1.6), (1.0, -1.55), (0.98, -0.6), (0.55, 0.0), (0.42, 0.6),
@@ -644,6 +649,12 @@ POSE = {
     ("P6-horn", "tvac"): Euler((0, 0, 0)),
 }
 
+# the dwell (frames) of a last station whose narration runs long, so the shot keeps moving through it instead of
+# holding one frame: P3's coking rig, whose line also says who runs the engine tests
+LAST_DWELL = {
+    ("P3-fuelnozzle", "coking"): 104,
+}
+
 
 def read_order(pid):
     rows = list(csv.DictReader(open(os.path.join(HERE, "..", "test_order.csv"))))
@@ -701,7 +712,10 @@ def main():
     timeline = []
     f = 1
     for i, s in enumerate(stations):
-        f0, f1 = f, f + getattr(s, "dwell", DWELL)
+        dwell = getattr(s, "dwell", DWELL)
+        if i == len(stations) - 1:
+            dwell = LAST_DWELL.get((pid, s.kind), dwell)
+        f0, f1 = f, f + dwell
         if (pid, s.kind) in POSE:
             s.pose = POSE[(pid, s.kind)]
         zmin, zmax = extents(s.pose)
