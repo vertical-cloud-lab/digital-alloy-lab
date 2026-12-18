@@ -10,36 +10,47 @@ is labeled an estimate. Prices over $1,000 are rounded to the nearest $500 in pr
 
 ## The answer
 
-**Two circuits already in CB 154 may serve both machines, and one Facilities visit can settle them.** The aluminum
-LPBF (FT-1, PR 294) needs circuits in the same room, and BYU Facilities (a staff member and an electrician) visited on
-the morning of 2026-12-17, so the request now covers both machines and starts by asking what the visit found. Every cost
-below is an estimate from public contractor, wage and distributor data ([`out/routes.md`](out/routes.md),
-[`out/circuits.md`](out/circuits.md)), not a quote.
+**Facilities' walkthrough settled FT-1's circuits, and the twist-lock at the sink now decides the DED's.** BYU
+Facilities (their electrical designer and an electrician) walked CB 154 on the morning of 2026-12-17 ([issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166)):
+208 V is the design voltage, since 220/240 V would need a transformer, and FT-1's laser gets a new 208 V circuit through
+an existing conduit, about $1,000 and a day of work. Sterling's work order for FT-1 (Dec 17–18) asks for a 20 A two-pole
+breaker on it, a lockable disconnect near the machine and a dedicated 120 V 20 A circuit for FT-1's chiller; Facilities
+picks the laser's receptacle from its cut sheet (NEMA L6-20R was suggested). Every cost below is an estimate from public
+contractor, wage and distributor data ([`out/routes.md`](out/routes.md), [`out/circuits.md`](out/circuits.md)), not a
+quote, given both as the model's expected value and scaled to Facilities' figure.
 
 - **What's there:** the PI's videos of 2026-12-16 (byu-vcl PR 441) show the atomizer's transformer at **45 kVA by
   its nameplate** (E1.0 drew 30 kVA), fed from panel 1LH. They show a blank cover on the box where E1.0 puts 1PA-3,5's
-  receptacle, and a 30 A 120/208 V three-phase twist-lock at the sink that isn't on E1.0. The transformer's 40 A
-  secondary fuses leave only 6.4 A for the DED while the atomizer runs.
+  receptacle, and a 30 A 120/208 V three-phase twist-lock at the sink that isn't on E1.0, 208 V as Facilities
+  confirmed. The transformer's 40 A secondary fuses leave only 6.4 A for the DED while the atomizer runs.
 - **Who gets what** ([`out/circuits.md`](out/circuits.md)):
-  - FT-1's laser goes on 1PA-3,5 if that circuit is live. IPG wants a breaker of 20 A or less, which 1PA-3,5's assumed
-    20 A meets and the twist-lock's 30 A doesn't.
-  - The twist-lock goes to the DED, the only machine that can use a 30 A three-phase circuit.
-  - FT-1's chiller gets a new 120 V 20 A circuit in every case.
-
-  Two answers pick one of four plans: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free (A7).
-  Both machines together cost **about $5,000 with one new breaker space if both answers are yes, up to about $8,500
-  and five spaces if both are no**, in one visit. FT-1's share is about $3,500–5,000, or up to $6,500 if 1PA-12 isn't free.
+  - FT-1's laser and chiller get the work order's two new circuits, so FT-1 no longer needs 1PA-3,5. Its laser wants a
+    breaker of 20 A or less (IPG), which the twist-lock's 30 A isn't.
+  - The twist-lock goes to the DED if it is free (question A7), since the DED is the only machine that can use a 30 A
+    three-phase circuit. Otherwise the DED gets a new 208 V two-pole circuit.
+  - 1PA-12, if it is free (A9), takes the rest of FT-1. 1PA-3,5, if it is live, is nobody's: it could take the DED's
+    own chiller if the chilled-water tie-in is refused.
+- **The cost model against Facilities' figure** ([`out/circuits.md`](out/circuits.md) §5): for the job Facilities
+  priced, the model gives $900–4,500, about $2,500 expected. Facilities' $1,000 sits at its low case: an in-house rate
+  of about $55/h, no design hours and no permit. So each cost here is also given scaled to that figure, at 0.41 of the
+  model's expected value. One data point, so these are estimates too.
 - **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.7 kW from the wall with
-  every load at its maximum: a JPT or IPG laser (3.0 or 2.5 kW) fits. It costs about $1,500 ($600–3,000) and takes a
-  few weeks, including a run of about 9 m into the enclosure. It doesn't carry the BOM's Raycus RFL-C1000, which draws
-  4.0 kW. Being at a sink, the twist-lock may be on a GFCI breaker, which can trip on a laser's leakage; moved into the
-  enclosure, it needs none (question A7).
+  every load at its maximum: a JPT or IPG laser (3.0 or 2.5 kW) fits. It costs about $1,500 ($600–3,000) by the
+  model, about $700 scaled, and takes a few weeks, including a run of about 9 m into the enclosure. It doesn't carry
+  the BOM's Raycus RFL-C1000, which draws 4.0 kW. Being at a sink, the twist-lock may be on a GFCI breaker, which can
+  trip on a laser's leakage; moved into the enclosure, it needs none (question A7).
 - **If the twist-lock is taken,** the DED needs one of these:
   - a new 208 V two-pole circuit: 40 A (b') for a JPT- or IPG-class laser, about $4,500; 50 A (b'50) for the BOM's
-    RFL-C1000, about $4,500; or 60 A (b'60) for a 1.5 kW laser, about $5,000.
+    RFL-C1000, about $4,500; or 60 A (b'60) for a 1.5 kW laser, about $5,000. Scaled, each is about $2,000, and about
+    $1,500 if it can share the conduit FT-1's circuit uses (A11). Its receptacle is Facilities' pick from the laser's
+    cut sheet: a 50 A one (NEMA 14-50R, or the locking CS6369) or a hardwired feed through the lockable disconnect.
   - a share of the atomizer's receptacle, never running at the same time (c'1), about $600 plus the DED's plug, if
     question B3 allows it. At the receptacle's likely 30 A listing it carries a 1 kW laser but not a 1.5 kW Raycus.
-  - both machines at once on the 45 kVA transformer (c''), about $16,000 ($9,500–24,500) and 4–12 weeks.
+  - both machines at once on the 45 kVA transformer (c''), about $16,000 ($9,500–24,500) and 4–12 weeks. The
+    atomizer's transformer is the room's one 231 V supply; everything else is 208 V, as Facilities said.
+- **Riding on FT-1's visit** saves the DED's trip: about $600 for the twist-lock, or $1,500 for a new 40 A circuit,
+  scaled. Or the DED's circuit can wait for its own work order; every 208 V route is under PF's $5,000 approval line
+  scaled, and by the model too except the 60 A circuit, at about $5,000.
 - **Cooling now bears on power.** FT-1 has moved to a chiller of its own, so the chilled-water tie-in is the DED's
   request alone. If Facilities refuses it, TEYU's CWFL-1000BNP (3.25 kW and 15.6 A at most, 220–240 V) needs a
   two-pole 20 A circuit of its own (about $2,500), or a circuit for the whole DED of 60 A with a JPT- or IPG-class
@@ -48,31 +59,31 @@ below is an estimate from public contractor, wage and distributor data ([`out/ro
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
 - **How Facilities takes it on** (PF's work-order pages, read through the lab's BYU network link because they refuse
   the runner): the college's representative files a work order and PF's estimate is free. Work over $5,000 needs the
-  dean's or director's and a vice president's approval as a priority project, so plans II–IV would likely need it and
-  plan I is at the line. The request asks for the estimate early, since that step adds time to every plan.
+  dean's or director's and a vice president's approval as a priority project; the walkthrough put FT-1's circuit at
+  about $1,000, under that line, so it skips most of the approval and estimate steps.
 - **FT-1's $35,000 hardware cap:** nothing here adds FT-1 hardware. Its circuits are Facilities' work, outside the cap
-  (PR 294's `budget-35k/README.md`), and the request asks Facilities to price FT-1's part separately.
+  (PR 294's `budget-35k/README.md`), and Facilities picks the laser's receptacle to suit its cord.
 
-The one-page message to Facilities is [`facilities-request.md`](facilities-request.md). Its answers go into
-`power_budget.py`'s `FACILITY` table, and rerunning the scripts below updates every number here. Setting
-`circuit_1pa35_live` (A2), `twistlock_free` (A7) and `circuit_1pa12_free` (A9) to `True` or `False` makes
-`circuits.py` name the plan that applies and drop the others from the request's table.
+The one-page message to Facilities is [`facilities-request.md`](facilities-request.md), now the DED's alone. Its answers
+go into `power_budget.py`'s `FACILITY` table, and rerunning the scripts below updates every number here. Setting
+`twistlock_free` (A7) and `circuit_1pa12_free` (A9) to `True` or `False` makes `circuits.py` name the plan that
+applies and drop the other from the request's table.
 
 ## What is here
 
 | File | What it is |
 |---|---|
 | [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities, for both machines, following up the Dec 17 visit: the message to send |
-| [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in four plans set by the answers to A2 and A7: new spaces in panel 1PA, load per phase, one-visit cost and FT-1's share, heat into the room |
-| [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, and the circuits each plan adds for FT-1 and the DED |
+| [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in two plans set by the answer to A7, after Facilities' walkthrough: new spaces in panel 1PA, load per phase, FT-1's work order and the DED's cost (the model, and scaled to Facilities' figure), a shared-conduit check, heat into the room |
+| [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, FT-1's work-order circuits, and what each plan adds for the DED |
 | [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 55 numbers typed in the requests, this README and the questions against the models (a row in `../check_all.py`) |
-| [`check_answers.py`](check_answers.py) | Sets A2, A7 and A9 in `FACILITY` to yes, no or open (27 combinations) in a scratch copy, and checks that the generators run, that the request's table keeps only the plans the answers allow, and that `circuits.py` names the plan; it also lists the hand-typed numbers each answer would make wrong (a row in `../check_all.py`) |
+| [`check_answers.py`](check_answers.py) | Sets A7 and A9 in `FACILITY` to yes, no or open (9 combinations) in a scratch copy, and checks that the generators run, that the request's table keeps only the plans the answers allow, and that `circuits.py` names the plan; it also lists the hand-typed numbers each answer would make wrong (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
 | [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
 | [`lso_numbers.py`](lso_numbers.py) → [`lso-numbers.md`](lso-numbers.md) | CuDED-1's hazard numbers at 1 and 1.5 kW, 1,080 nm |
 | [`cb154-doors.md`](cb154-doors.md) | What is recorded about CB 154's doors, and what the 850 mm frame needs |
-| [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | Digi-Key API reads (fuses, breakers, switches, receptacles) behind `routes.py`'s prices |
+| [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv), [`digikey-2026-12-18.csv`](digikey-2026-12-18.csv) | Digi-Key API reads (fuses, breakers, switches, receptacles, the L6-20R and CS6369) behind `routes.py`'s prices |
 | [`../design/power_budget.py`](../design/power_budget.py) | The power budget, now with every CB 154 fact and its status in one table (`FACILITY`) |
 
 ## How to re-run
@@ -81,17 +92,26 @@ The one-page message to Facilities is [`facilities-request.md`](facilities-reque
 python custom-ded/design/power_budget.py   # < 1 s: the scenarios, from the FACILITY table
 python custom-ded/day0/routes.py           # < 1 s: sizing, cost and lead time of each route; fills the tables
                                            #        in facilities-questions.md and facilities-request.md
-python custom-ded/day0/circuits.py         # < 1 s: both machines' circuits, four plans; fills the request's
+python custom-ded/day0/circuits.py         # < 1 s: both machines' circuits, two plans; fills the request's
                                            #        allocation table
 python custom-ded/day0/lso_numbers.py      # < 1 s: the LSO's hazard numbers
 python custom-ded/day0/one_line.py --png   # ~2 s: out/one-line.svg, and the PNG with headless Chrome
 python custom-ded/day0/check_day0.py       # < 1 s: outputs current? prose numbers = models? (writes nothing)
-python custom-ded/day0/check_answers.py    # ~25 s: every combination of the answers A2, A7, A9 (writes nothing)
+python custom-ded/day0/check_answers.py    # ~10 s: every combination of the answers A7, A9 (writes nothing)
 ```
 
 ## Open items for the rest of the study
 
 Found here, but in files this ping doesn't own:
+
+- **1PA-3,5 may be free again.** Since the walkthrough, FT-1's laser gets a new circuit, so 1PA-3,5 is nobody's if it
+  is live (question A2), unless Facilities builds FT-1's new circuit from its breaker or conduit. `../README.md`,
+  `../compare/README.md`, `../design/architecture.md` and the `FW-1PA35` option in `../fast-track/` and `../pareto/`
+  still describe PR 294 claiming it. It carries only the study's low-power options (about 3.3 kW at 208 V, 16 A
+  continuous), not a 1 kW laser with the rest of the machine.
+- **PR 294's `control/power-budget.csv` row A** still reads "208/240 V 1-phase, 15 A 2-pole". The walkthrough and the
+  work order make it a 208 V circuit with a 20 A two-pole breaker, a lockable disconnect and the receptacle Facilities
+  picks (L6-20R suggested), as issue 455 notes. That file is the LPBF's.
 
 - **The Digi-Key secrets start with a byte-order mark.** `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET` each begin
   with U+FEFF, so `scripts/vendor_api.py` gets "Invalid clientId" (HTTP 401). With the mark stripped (a wrapper in

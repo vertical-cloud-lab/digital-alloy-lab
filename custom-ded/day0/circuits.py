@@ -277,6 +277,33 @@ def phase_loads(items: list[tuple[str, tuple[float, ...]]]) -> list[float]:
     return ph
 
 
+# NEC Chapter 9 Table 5 (THHN/THWN-2 areas, in2), Table 4 (EMT, 40 % fill for three or more conductors, in2),
+# Table 310.16's 90 C column (THHN, for derating) and 310.15(C)(1)'s adjustment for more than three current-carrying
+# conductors in a raceway.
+THHN_AREA_IN2 = {"12": 0.0133, "10": 0.0211, "8": 0.0366, "6": 0.0507}
+EMT_40PCT_IN2 = {"1/2": 0.122, "3/4": 0.213, "1": 0.346, "1-1/4": 0.598}
+AMPACITY_90C = {"12": 30, "10": 40, "8": 55, "6": 75}
+ADJUST = [(3, 1.0), (6, 0.8), (9, 0.7), (20, 0.5)]   # up to n current-carrying conductors: factor
+
+
+def shared_conduit(ded_ocpd: int = 40, ded_size: str = "8") -> dict:
+    """The DED's two-pole circuit with a neutral (two hots and a neutral of size ded_size, a #10 ground) in the same
+    conduit as FT-1's laser circuit (two #10 hots and a #10 ground, sized by Facilities for about 30 A): the smallest
+    EMT at 40 % fill, and the DED's conductors' ampacity after derating. The neutral counts as current-carrying: it is
+    the common conductor of two phases of a 4-wire wye (NEC 310.15(E)(2)). With the chiller's circuit (#12, three
+    wires) too, as a second case."""
+    def case(extra):
+        wires = [("10", 3)] + [(ded_size, 3), ("10", 1)] + extra
+        area = sum(THHN_AREA_IN2[s] * n for s, n in wires)
+        emt = next(k for k, a in EMT_40PCT_IN2.items() if a >= area)
+        ccc = 2 + 3 + (2 if extra else 0)
+        f = next(x for n, x in ADJUST if ccc <= n)
+        amp = AMPACITY_90C[ded_size] * f
+        lim = min(amp, RT.AMPACITY_75C[ded_size])       # 75 C terminations (NEC 110.14(C))
+        return dict(area=area, emt=emt, ccc=ccc, factor=f, ampacity=amp, usable=lim, ok=lim >= ded_ocpd)
+    return dict(ded_ocpd=ded_ocpd, ded_size=ded_size, laser=case([]), with_chiller=case([("12", 3)]))
+
+
 def ded_costs(route: str) -> dict:
     """The DED's route on its own visit and added to FT-1's (no trip of its own), from the model, and both scaled to
     Facilities' figure; the 208 V routes also in an existing conduit, if one with room reaches the DED (A11)."""
@@ -419,9 +446,19 @@ def write_md(rows: list[dict]) -> str:
                  f"{money(c1['alone'][1])} by the model.")
         if "conduit" in r["ded"]:
             c = r["ded"]["conduit"]
+            s40, s50 = shared_conduit(40, "8"), shared_conduit(50, "8")
+            a, b = s40["laser"], s40["with_chiller"]
+            not50 = "" if s50["laser"]["ok"] else " but not for 50 A, so (b'50) would need #6"
+            short = "" if b["ok"] else ", short of 40 A, so #6"
             L.append(f"- Plan {p['key']}: if the DED's 40 A circuit can share an existing conduit (A11), as FT-1's "
                      f"does, about {money(c[1])} by the model ({RT.money_range(c[0], c[2])}), "
-                     f"{money(r['ded']['conduit_k'])} scaled.")
+                     f"{money(r['ded']['conduit_k'])} scaled. With FT-1's laser circuit (three #10), the DED's three "
+                     f"#8 and a #10 ground fill {a['area']:.3f} in2: a {a['emt']} in. EMT or larger at 40 % (NEC "
+                     f"Chapter 9, Tables 4 and 5); {b['emt']} in. with the chiller's circuit too. {a['ccc']} "
+                     f"current-carrying conductors take {a['factor'] * 100:.0f} % (NEC 310.15(C)(1)): #8 THHN carries "
+                     f"{a['ampacity']:.0f} A, enough for 40 A{not50}; with the chiller's two as well, {b['ccc']} take "
+                     f"{b['factor'] * 100:.0f} %, so {b['ampacity']:.1f} A{short} (no next-size-up, as in routes.py). "
+                     "Facilities' call.")
     L += ["- In every plan, a new run from 1PA could carry the new circuits for both machines in one conduit; that "
           "saves labor but derates the conductors (NEC 310.15(C)(1)), so it is Facilities' call.",
           "- **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces "

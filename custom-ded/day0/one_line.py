@@ -1,8 +1,8 @@
 """One-line diagram of CB 154's circuits for the two laser machines (issue 512).
 
-Draws what byu-vcl PR 441's inventory saw (and what sheet E1.0 draws but nobody has seen), and the circuits
-that circuits.py's plans I-IV and routes.py's routes would add for FT-1 (the desktop LPBF) and CuDED-1 (the
-copper DED). Standard library only: it writes out/one-line.svg. With --png it also renders out/one-line.png with
+Draws what byu-vcl PR 441's inventory saw (and what sheet E1.0 draws but nobody has seen), FT-1's two new
+circuits from its work order after Facilities' walkthrough of 2026-12-17 (issue 455), and the circuits that
+circuits.py's plans I and II and routes.py's routes would add for CuDED-1 (the copper DED). Standard library only: it writes out/one-line.svg. With --png it also renders out/one-line.png with
 headless Chrome or Chromium, the copy sent with the Facilities request, and records the SVG's sha256 in
 out/one-line.png.svg-sha256, so check_day0.py can tell when the PNG lags the SVG:
 
@@ -116,17 +116,18 @@ def spaces_range() -> tuple[int, int]:
 def draw() -> str:
     s = Svg()
     s.add('<title id="t">CB 154 one-line: the circuits for FT-1 and CuDED-1</title>')
-    s.add('<desc id="d">Panel 1LH feeds the 45 kVA transformer and the atomizer. Panel 1PA has 1PA-3,5 (to a '
-          'blank box, maybe live), 1PA-12 and in-use receptacle circuits; new circuits for FT-1\'s laser, chiller '
-          'and the rest of FT-1, and for CuDED-1, are dashed. The sink\'s 30 A twist-lock, on an unknown panel, '
-          'can be extended to the DED.</desc>')
+    s.add('<desc id="d">Panel 1LH feeds the 45 kVA transformer and the atomizer. Panel 1PA (208Y/120 V, as '
+          'Facilities confirmed) has 1PA-3,5 (to a blank box, maybe live, no longer needed by FT-1), 1PA-12 and '
+          'in-use receptacle circuits. FT-1\'s work order adds a 2-pole 20 A circuit for its laser and a 1-pole 20 A '
+          'circuit for its chiller; the rest of FT-1 and CuDED-1\'s circuits are dashed too. The sink\'s 30 A '
+          '208 V twist-lock, on an unknown panel, can be extended to the DED.</desc>')
 
     # Title
-    s.text(24, 34, "CB 154 one-line: what is there, and what the plans add for FT-1 and CuDED-1", 20, INK,
-           weight="bold")
-    s.text(24, 56, "From byu-vcl PR 441's electrical inventory (videos) and sheet E1.0 as summarized there; "
-                   "plans I-IV are circuits.py's, routes b'' / b' / c are routes.py's. As of 2026-12-17: the "
-                   "findings of Facilities' Dec 17 visit are not in yet.", 12, INK2)
+    s.text(24, 34, "CB 154 one-line: what is there, FT-1's work order, and what the plans add for CuDED-1", 20,
+           INK, weight="bold")
+    s.text(24, 56, "From byu-vcl PR 441's electrical inventory (videos), sheet E1.0 as summarized there, and "
+                   "Facilities' walkthrough of 2026-12-17 (issue 455); plans I and II are circuits.py's, routes "
+                   "b'' / b' / c are routes.py's. As of 2026-12-18.", 12, INK2)
 
     # ---- Row 0: 480 V -> 45 kVA -> 400Y/231 V -> atomizer ----------------------------------------------------
     y = Y0
@@ -166,12 +167,12 @@ def draw() -> str:
     # ---- Panel 1PA and its branches ------------------------------------------------------------------------
     lo, hi = spaces_range()
     p_top, p_bot = ROWS[0] - 24, ROWS[-1] + 24
-    s.add(f'<g><title>Panel 1PA, 208Y/120 V assumed (question A1): on E1.0, not seen in the videos. Its rating, '
-          f'load and free spaces are question A3</title><rect x="{PANEL_X0}" y="{p_top}" width="{PANEL_X1 - PANEL_X0}" '
+    s.add(f'<g><title>Panel 1PA, 208Y/120 V (Facilities, 2026-12-17): on E1.0, not seen in the videos. Its '
+          f'rating, load and free spaces are question A3</title><rect x="{PANEL_X0}" y="{p_top}" width="{PANEL_X1 - PANEL_X0}" '
           f'height="{p_bot - p_top}" rx="4" fill="#ffffff" stroke="{V208}" stroke-width="2"/></g>')
-    for i, (t, sz, c, wgt) in enumerate([("Panel 1PA", 12.5, INK, "bold"), ("208Y/120 V?", 11, INK, "normal"),
-                                         ("assumed (A1); on", 10.5, INK2, "normal"),
-                                         ("E1.0, not seen", 10.5, INK2, "normal"),
+    for i, (t, sz, c, wgt) in enumerate([("Panel 1PA", 12.5, INK, "bold"), ("208Y/120 V", 11, INK, "normal"),
+                                         ("(Facilities, Dec 17);", 10.5, INK2, "normal"),
+                                         ("on E1.0, not seen", 10.5, INK2, "normal"),
                                          ("rating, load and", 10.5, INK2, "normal"),
                                          ("free spaces: A3", 10.5, INK2, "normal"),
                                          ("", 6, INK2, "normal"),
@@ -184,20 +185,20 @@ def draw() -> str:
     la, lc, lb, dc = NEED["L-A"], NEED["L-C"], NEED["L-B"], NEED["D-C"]
     branches = [
         # (row, breaker main, breaker sub, new?, device main, device sub, plan tag, note, to)
-        (0, "1PA-3,5", "2P, 20 A assumed (E1.0)", False, "blank-covered box C3", "beside the heat exchanger",
-         "plans I, II", "pulled to the box, and live? (A2)", "ft_laser"),
-        (1, "new 2P 15 A", "IPG allows up to 20 A", True, "lockable disconnect", "within reach of FT-1",
-         "plans III, IV", "if 1PA-3,5 isn't there or is taken", "ft_laser_or"),
+        (0, "new 2P 20 A", "IPG asks for 20 A or less", True, "lockable disconnect", "L6-20R suggested; Facilities' pick",
+         "work order, Dec 17-18", "existing conduit; about $1,000, a day (Facilities)", "ft_laser"),
+        (1, "1PA-3,5", "2P, 20 A assumed (E1.0)", False, "blank-covered box C3", "beside the heat exchanger",
+         "FT-1 no longer needs it", "pulled to the box, and live? (A2)", "stub"),
         (2, "new 1P 20 A", "25-30 A by the nameplate (A8)", True, "dedicated receptacle", "per the chiller's MCA",
-         "every plan", "E1.0's seven 120 V circuits are all assigned", "ft_chiller"),
+         "work order, Dec 17-18", "E1.0's seven 120 V circuits are all assigned", "ft_chiller"),
         (3, "1PA-12", "1P 20 A (E1.0)", False, "NEMA 5-20R", "drawn for a planned printer",
          "if it is free", "the printer bought? (A9)", "ft_rest"),
         (4, "new 1P 20 A", "", True, "NEMA 5-20R at FT-1", "", "if 1PA-12 is taken", "", "ft_rest_or"),
         (5, "1PA-4, 10, 14, 16, 18, 20", "(E1.0)", False, "5-20R receptacles, GFCI", "in use", "", "", None),
         (6, "new 2P 20 A", "25 A for a CWFL-1500", True, "buck-boost to 230 V", "and its receptacle",
          "only if the tie-in is refused", "", "ded_chiller"),
-        (7, "new 2P 40 A", "50 A Raycus, 60 A 1.5 kW", True, "lockable disconnect", "at the DED",
-         "route b': plans II, IV", "", "ded_machine"),
+        (7, "new 2P 40 A", "50 A Raycus, 60 A 1.5 kW", True, "lockable disconnect", "50 A receptacle or hardwired",
+         "route b': plan II", "or in FT-1's conduit, if it has room (A11)", "ded_machine"),
     ]
     for row, bm, bs, new, dm, ds, plan, note, to in branches:
         y = ROWS[row]
@@ -207,15 +208,15 @@ def draw() -> str:
         s.box(DEV_X0, y, DEV_X1, dm, ds, dashed=new, color=V208 if new else INK)
         if to is None:
             continue
-        end = MERGE_X if to.endswith("_or") else MACH_X0
+        end = MERGE_X if to.endswith("_or") else (DEV_X1 + 40 if to == "stub" else MACH_X0)
         s.line(DEV_X1, y, end, y, V208, dashed=new)
+        if to == "stub":
+            s.add(f'<line x1="{end}" y1="{y - 7}" x2="{end}" y2="{y + 7}" stroke="{V208}" stroke-width="2"/>')
         if plan:
             s.text(910, y - 7, plan, 11.5, INK, "middle", "bold")
         if note:
             s.text(910, y + 16, note, 10.5, INK2, "middle")
     # Alternatives join their input just before the machine
-    s.line(MERGE_X, ROWS[1], MERGE_X, ROWS[0], V208, dashed=True)
-    s.dot(MERGE_X, ROWS[0], V208)
     s.line(MERGE_X, ROWS[4], MERGE_X, ROWS[3], V208, dashed=True)
     s.dot(MERGE_X, ROWS[3], V208)
 
@@ -226,11 +227,11 @@ def draw() -> str:
     s.line(PANEL_X1, y, BRK_X0, y, V208)
     s.box(BRK_X0, y, BRK_X1, "3P, 30 A ?", "breaker not seen")
     s.line(BRK_X1, y, DEV_X0, y, V208)
-    s.box(DEV_X0, y, DEV_X1, "L21-30R twist-lock", "at the sink: 120/208 V 3Ø 5W",
+    s.box(DEV_X0, y, DEV_X1, "L21-30R twist-lock", "at the sink: 208 V 3Ø 5W (Facilities)",
           title="Hubbell 30 A twist-lock in the sink backsplash, plate '120/208V 3Ø 5W'; not on E1.0")
     s.line(DEV_X1, y, 860, y, V208, dashed=True)
     s.text(785, y - 7, "about 9 m of EMT", 11.5, INK, "middle", "bold")
-    s.text(785, y + 16, "route b'': plans I, III", 10.5, INK2, "middle")
+    s.text(785, y + 16, "route b'': plan I", 10.5, INK2, "middle")
     s.box(860, y, 1060, "L21-30R at the DED", "the sink's one blanked", dashed=True, color=V208)
     s.line(1060, y, MERGE_X, y, V208, dashed=True)
     s.line(MERGE_X, y, MERGE_X, ROWS[7], V208, dashed=True)
@@ -268,18 +269,18 @@ def draw() -> str:
         s.line(x, y + 8, x + 34, y + 8, color, dashed=dashed, width=2.5)
         s.text(x + 42, y + 12, label, 12, INK)
         x += 42 + 7.0 * len(label) + 28
-    s.text(24, y + 36, "A2, A3, A7 to A9, B3, C1: questions in facilities-questions.md. Solid boxes exist; "
+    s.text(24, y + 36, "A2, A3, A7 to A9, A11, B3, C1: questions in facilities-questions.md. Solid boxes exist; "
                        "dashed blue boxes are new work.", 11, INK2)
-    plans = [("I", "1PA-3,5 is live and the twist-lock is free"), ("II", "1PA-3,5 is live; the twist-lock is taken"),
-             ("III", "no 1PA-3,5; the twist-lock is free"), ("IV", "neither")]
+    plans = [("I", "the twist-lock is free: the DED on it (b'')"),
+             ("II", "the twist-lock is taken: a new 2P 40 A for the DED (b')")]
     s.text(24, y + 62, "Plans (circuits.py), by what Facilities finds:", 11.5, INK, weight="bold")
     x = 300
     for k, t in plans:
         s.text(x, y + 62, f"{k}: {t}", 11.5, INK2)
         x += 5.9 * len(f"{k}: {t}") + 26
-    s.text(24, y + 86, "FT-1's chiller always gets a new circuit; FT-1's laser goes on 1PA-3,5 when it is live "
-                       "(IPG asks for a breaker of 20 A or less), and the DED takes the twist-lock when it is free.",
-           11, INK2)
+    s.text(24, y + 86, "FT-1's work order (Dec 17-18) gives its laser a new 2P 20 A circuit (IPG asks for 20 A or "
+                       "less) and its chiller a new 1P 20 A circuit in both plans; the DED takes the twist-lock when "
+                       "it is free (A7). 208 V everywhere but the atomizer's 400Y/231 V.", 11, INK2)
     return s.render()
 
 

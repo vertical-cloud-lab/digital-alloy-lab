@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1010" viewBox="0 0 1480 1010" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img" aria-labelledby="t d">
 <rect width="1480" height="1010" fill="#ffffff"/>
 <title id="t">CB 154 one-line: the circuits for FT-1 and CuDED-1</title>
-<desc id="d">Panel 1LH feeds the 45 kVA transformer and the atomizer. Panel 1PA has 1PA-3,5 (to a blank box, maybe live), 1PA-12 and in-use receptacle circuits; new circuits for FT-1's laser, chiller and the rest of FT-1, and for CuDED-1, are dashed. The sink's 30 A twist-lock, on an unknown panel, can be extended to the DED.</desc>
-<text x="24" y="34" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">CB 154 one-line: what is there, and what the plans add for FT-1 and CuDED-1</text>
-<text x="24" y="56" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">From byu-vcl PR 441&#x27;s electrical inventory (videos) and sheet E1.0 as summarized there; plans I-IV are circuits.py&#x27;s, routes b&#x27;&#x27; / b&#x27; / c are routes.py&#x27;s. As of 2026-12-17: the findings of Facilities&#x27; Dec 17 visit are not in yet.</text>
+<desc id="d">Panel 1LH feeds the 45 kVA transformer and the atomizer. Panel 1PA (208Y/120 V, as Facilities confirmed) has 1PA-3,5 (to a blank box, maybe live, no longer needed by FT-1), 1PA-12 and in-use receptacle circuits. FT-1's work order adds a 2-pole 20 A circuit for its laser and a 1-pole 20 A circuit for its chiller; the rest of FT-1 and CuDED-1's circuits are dashed too. The sink's 30 A 208 V twist-lock, on an unknown panel, can be extended to the DED.</desc>
+<text x="24" y="34" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">CB 154 one-line: what is there, FT-1&#x27;s work order, and what the plans add for CuDED-1</text>
+<text x="24" y="56" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">From byu-vcl PR 441&#x27;s electrical inventory (videos), sheet E1.0 as summarized there, and Facilities&#x27; walkthrough of 2026-12-17 (issue 455); plans I and II are circuits.py&#x27;s, routes b&#x27;&#x27; / b&#x27; / c are routes.py&#x27;s. As of 2026-12-18.</text>
 <line x1="160" y1="150" x2="527" y2="150" stroke="#f47230" stroke-width="2.0" stroke-linecap="round"/>
 <line x1="593" y1="150" x2="1140" y2="150" stroke="#00b894" stroke-width="2.0" stroke-linecap="round"/>
 <g><title>Panel 1LH: named on the disconnect&#x27;s hand label; E1.0 calls it 1LA</title><rect x="40" y="130.0" width="120" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
@@ -36,40 +36,41 @@
 <text x="1430" y="239.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;2 a double-throw switch after the VH362</text>
 <text x="1430" y="254.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;3 a panel with key-interlocked breakers</text>
 <text x="1430" y="268.5" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">c&#x27;&#x27; both at once: 60 A fuses, 60 A primary breaker, a panel</text>
-<g><title>Panel 1PA, 208Y/120 V assumed (question A1): on E1.0, not seen in the videos. Its rating, load and free spaces are question A3</title><rect x="40" y="296" width="130" height="482" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/></g>
+<g><title>Panel 1PA, 208Y/120 V (Facilities, 2026-12-17): on E1.0, not seen in the videos. Its rating, load and free spaces are question A3</title><rect x="40" y="296" width="130" height="482" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="2"/></g>
 <text x="105.0" y="318" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">Panel 1PA</text>
-<text x="105.0" y="333" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">208Y/120 V?</text>
-<text x="105.0" y="348" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">assumed (A1); on</text>
-<text x="105.0" y="363" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">E1.0, not seen</text>
+<text x="105.0" y="333" font-size="11" fill="#191919" text-anchor="middle" font-weight="normal">208Y/120 V</text>
+<text x="105.0" y="348" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">(Facilities, Dec 17);</text>
+<text x="105.0" y="363" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">on E1.0, not seen</text>
 <text x="105.0" y="378" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">rating, load and</text>
 <text x="105.0" y="393" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">free spaces: A3</text>
 <text x="105.0" y="408" font-size="6" fill="#666666" text-anchor="middle" font-weight="normal"></text>
 <text x="105.0" y="423" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">the plans need</text>
-<text x="105.0" y="438" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="bold">1 to 6 new spaces</text>
+<text x="105.0" y="438" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="bold">3 to 6 new spaces</text>
 <text x="105.0" y="453" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">(2 more for the</text>
 <text x="105.0" y="468" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">DED&#x27;s own chiller)</text>
 <line x1="170" y1="320" x2="210" y2="320" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
-<g><rect x="210" y="300.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
-<text x="300.0" y="317" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">1PA-3,5</text>
-<text x="300.0" y="332" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">2P, 20 A assumed (E1.0)</text>
-<line x1="390" y1="320" x2="450" y2="320" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
-<g><rect x="450" y="300.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
-<text x="580.0" y="317" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">blank-covered box C3</text>
-<text x="580.0" y="332" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">beside the heat exchanger</text>
-<line x1="710" y1="320" x2="1140" y2="320" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
-<text x="910" y="313" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">plans I, II</text>
-<text x="910" y="336" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">pulled to the box, and live? (A2)</text>
+<g><rect x="210" y="300.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
+<text x="300.0" y="317" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">new 2P 20 A</text>
+<text x="300.0" y="332" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">IPG asks for 20 A or less</text>
+<line x1="390" y1="320" x2="450" y2="320" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
+<g><rect x="450" y="300.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
+<text x="580.0" y="317" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">lockable disconnect</text>
+<text x="580.0" y="332" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">L6-20R suggested; Facilities&#x27; pick</text>
+<line x1="710" y1="320" x2="1140" y2="320" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
+<text x="910" y="313" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">work order, Dec 17-18</text>
+<text x="910" y="336" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">existing conduit; about $1,000, a day (Facilities)</text>
 <line x1="170" y1="382" x2="210" y2="382" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
-<g><rect x="210" y="362.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
-<text x="300.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">new 2P 15 A</text>
-<text x="300.0" y="394" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">IPG allows up to 20 A</text>
-<line x1="390" y1="382" x2="450" y2="382" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
-<g><rect x="450" y="362.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
-<text x="580.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">lockable disconnect</text>
-<text x="580.0" y="394" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">within reach of FT-1</text>
-<line x1="710" y1="382" x2="1110" y2="382" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
-<text x="910" y="375" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">plans III, IV</text>
-<text x="910" y="398" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">if 1PA-3,5 isn&#x27;t there or is taken</text>
+<g><rect x="210" y="362.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
+<text x="300.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">1PA-3,5</text>
+<text x="300.0" y="394" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">2P, 20 A assumed (E1.0)</text>
+<line x1="390" y1="382" x2="450" y2="382" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
+<g><rect x="450" y="362.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
+<text x="580.0" y="379" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">blank-covered box C3</text>
+<text x="580.0" y="394" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">beside the heat exchanger</text>
+<line x1="710" y1="382" x2="750" y2="382" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="750" y1="375" x2="750" y2="389" stroke="#257de0" stroke-width="2"/>
+<text x="910" y="375" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">FT-1 no longer needs it</text>
+<text x="910" y="398" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">pulled to the box, and live? (A2)</text>
 <line x1="170" y1="444" x2="210" y2="444" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
 <g><rect x="210" y="424.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
 <text x="300.0" y="441" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">new 1P 20 A</text>
@@ -79,7 +80,7 @@
 <text x="580.0" y="441" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">dedicated receptacle</text>
 <text x="580.0" y="456" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">per the chiller&#x27;s MCA</text>
 <line x1="710" y1="444" x2="1140" y2="444" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
-<text x="910" y="437" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">every plan</text>
+<text x="910" y="437" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">work order, Dec 17-18</text>
 <text x="910" y="460" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">E1.0&#x27;s seven 120 V circuits are all assigned</text>
 <line x1="170" y1="506" x2="210" y2="506" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
 <g><rect x="210" y="486.0" width="180" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
@@ -125,11 +126,10 @@
 <line x1="390" y1="754" x2="450" y2="754" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
 <g><rect x="450" y="734.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
 <text x="580.0" y="751" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">lockable disconnect</text>
-<text x="580.0" y="766" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">at the DED</text>
+<text x="580.0" y="766" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">50 A receptacle or hardwired</text>
 <line x1="710" y1="754" x2="1140" y2="754" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
-<text x="910" y="747" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">route b&#x27;: plans II, IV</text>
-<line x1="1110" y1="382" x2="1110" y2="320" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
-<circle cx="1110" cy="320" r="4" fill="#257de0"/>
+<text x="910" y="747" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">route b&#x27;: plan II</text>
+<text x="910" y="770" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">or in FT-1&#x27;s conduit, if it has room (A11)</text>
 <line x1="1110" y1="568" x2="1110" y2="506" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
 <circle cx="1110" cy="506" r="4" fill="#257de0"/>
 <g><title>Which panel and breaker feed the sink&#x27;s twist-lock is question A7; it may be 1PA</title><rect x="40" y="816.0" width="130" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/></g>
@@ -142,10 +142,10 @@
 <line x1="390" y1="836" x2="450" y2="836" stroke="#257de0" stroke-width="2.0" stroke-linecap="round"/>
 <g><title>Hubbell 30 A twist-lock in the sink backsplash, plate &#x27;120/208V 3Ø 5W&#x27;; not on E1.0</title><rect x="450" y="816.0" width="260" height="40" rx="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/></g>
 <text x="580.0" y="833" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">L21-30R twist-lock</text>
-<text x="580.0" y="848" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">at the sink: 120/208 V 3Ø 5W</text>
+<text x="580.0" y="848" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">at the sink: 208 V 3Ø 5W (Facilities)</text>
 <line x1="710" y1="836" x2="860" y2="836" stroke="#257de0" stroke-width="2.0" stroke-dasharray="7 5" stroke-linecap="round"/>
 <text x="785" y="829" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="bold">about 9 m of EMT</text>
-<text x="785" y="852" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">route b&#x27;&#x27;: plans I, III</text>
+<text x="785" y="852" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">route b&#x27;&#x27;: plan I</text>
 <g><rect x="860" y="816.0" width="200" height="40" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.5" stroke-dasharray="7 5"/></g>
 <text x="960.0" y="833" font-size="12.5" fill="#191919" text-anchor="middle" font-weight="bold">L21-30R at the DED</text>
 <text x="960.0" y="848" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal">the sink&#x27;s one blanked</text>
@@ -179,11 +179,9 @@
 <text x="451.0" y="912" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">exists: seen in PR 441&#x27;s videos, or drawn on E1.0</text>
 <line x1="822.0" y1="908" x2="856.0" y2="908" stroke="#666666" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
 <text x="864.0" y="912" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">new work</text>
-<text x="24" y="936" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">A2, A3, A7 to A9, B3, C1: questions in facilities-questions.md. Solid boxes exist; dashed blue boxes are new work.</text>
+<text x="24" y="936" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">A2, A3, A7 to A9, A11, B3, C1: questions in facilities-questions.md. Solid boxes exist; dashed blue boxes are new work.</text>
 <text x="24" y="962" font-size="11.5" fill="#191919" text-anchor="start" font-weight="bold">Plans (circuits.py), by what Facilities finds:</text>
-<text x="300" y="962" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">I: 1PA-3,5 is live and the twist-lock is free</text>
-<text x="591.5" y="962" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">II: 1PA-3,5 is live; the twist-lock is taken</text>
-<text x="877.1" y="962" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">III: no 1PA-3,5; the twist-lock is free</text>
-<text x="1133.2" y="962" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">IV: neither</text>
-<text x="24" y="986" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">FT-1&#x27;s chiller always gets a new circuit; FT-1&#x27;s laser goes on 1PA-3,5 when it is live (IPG asks for a breaker of 20 A or less), and the DED takes the twist-lock when it is free.</text>
+<text x="300" y="962" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">I: the twist-lock is free: the DED on it (b&#x27;&#x27;)</text>
+<text x="597.4000000000001" y="962" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal">II: the twist-lock is taken: a new 2P 40 A for the DED (b&#x27;)</text>
+<text x="24" y="986" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">FT-1&#x27;s work order (Dec 17-18) gives its laser a new 2P 20 A circuit (IPG asks for 20 A or less) and its chiller a new 1P 20 A circuit in both plans; the DED takes the twist-lock when it is free (A7). 208 V everywhere but the atomizer&#x27;s 400Y/231 V.</text>
 </svg>
