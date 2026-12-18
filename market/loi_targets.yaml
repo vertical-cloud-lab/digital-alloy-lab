@@ -867,7 +867,7 @@ targets:
       (Jul 2024); its larger VR3500 engine for cargo landers was fired at Marshall in 2020.
     role_to_approach: Propulsion engineering lead for the VR900 and VR3500 engines
     email_hook: >-
-      Intuitive Machines designs, prints and tests its LOX/methane lander engines in-house, so you know which of these
+      Intuitive Machines designs, prints and tests its LOX/methane lander engine in-house, so you know which of these
       features matter.
     gain: >-
       Small-lot alloy and parameter screening for printed LOX/methane injector elements, with in-situ monitoring data,
@@ -884,7 +884,7 @@ targets:
     letter_they_provide: Element requirements and acceptance criteria; CT or flow checks of returned coupons
     likelihood: 2
     likelihood_reason: >-
-      Public company that prints and tests its engines in-house; no regional or BYU link found.
+      Public company that prints and tests its lander engine in-house; no regional or BYU link found.
     value: 4
     value_reason: >-
       Makes printed LOX/methane engines in this part's family, which have taken two landers to the Moon (2024 and 2025).
@@ -899,13 +899,14 @@ targets:
       https://www.space.com/the-universe/moon/private-intuitive-machines-moon-lander-fell-over-inside-crater-at-lunar-south-pole-photo-reveals
     notes: >-
       Intuitive Machines' release of 16 Jul 2024, read through SatNews because the company's own news pages refuse
-      scripts, says the IM-2 VR900 was designed, 3D-printed and tested in-house, that IM-1's engine made the first
-      deep-space ignition of its kind and several restarts, and that the design changes carry into its larger engine;
-      the VR3500 was fired on Marshall's Test Stand 115 in 2020 under a human landing system study contract. TechCrunch
-      (29 Feb 2024) says IM built the VR900 and that it burns liquid oxygen and liquid methane. Not confirmed: whether
-      the injector itself is printed (the release says the engine was), and in what alloy. It fits the LOX/CH4 half of
-      this part's family, not the hydrogen half. IM-2 reached the Moon on 6 Mar 2025 but landed on its side (Space.com);
-      IM-3 (Lunar Vertex) is listed for early 2027 on NASA's page (read 18 Dec 2026).
+      scripts, says the IM-2 VR900 was designed, 3D-printed and tested in-house, that IM-1 first validated its
+      propulsion system "through the first-ever deep space ignition, followed by multiple restarts", and that the design
+      changes carry into its larger engine; the VR3500 was fired on Marshall's Test Stand 115 in 2020 under a human
+      landing system study contract. TechCrunch (29 Feb 2024) says IM built the VR900 and that it burns liquid oxygen
+      and liquid methane. Not confirmed: whether the injector itself is printed (the release says the engine was), and
+      in what alloy. It fits the LOX/CH4 half of this part's family, not the hydrogen half. IM-2 reached the Moon on 6
+      Mar 2025 but landed on its side (Space.com); IM-3 (Lunar Vertex) is listed for early 2027 on NASA's page (read 18
+      Dec 2026).
   - part_id: P1-injector
     target: Utah State University, Propulsion Research Laboratory
     short_name: USU's Propulsion Research Laboratory
@@ -1193,12 +1194,13 @@ targets:
       that is filled again in orbit must survive.
     gain: >-
       Coupon data on printed titanium tank walls and vane joints, fatigue included, for refuelers whose tanks are filled
-      and emptied many times in orbit.
+      and emptied repeatedly in orbit.
     letter_part: >-
       Printed Ti-6Al-4V propellant tank with an integral vane propellant-management device for a refueling spacecraft
       (the SDL/Velo3D half-ESPA tank as the reference; first article the 3.2 mm wall-and-vane coupon)
     letter_volume_hint: >-
-      One refillable hydrazine tank per refueler; the first flies on a Space Force mission planned for 2027:
+      A refillable hydrazine tank on each refueler (Astroscale, Apr 2025); the first refueler flies on a Space Force
+      mission planned for 2027:
       https://satnews.com/2026/09/26/u-s-space-force-schedules-2027-on-orbit-servicing-missions-with-astroscale-u-s-and-starfish-space/
     letter_qualification_route: >-
       AIAA S-080 metallic pressure vessels and range safety (SSCMAN 91-710 Vol. 3); coupon tensile, fatigue and crack
@@ -1207,7 +1209,7 @@ targets:
     letter_they_provide: Tank requirements (propellant, MEOP, fill cycles) and test support if it offers any
     likelihood: 4
     likelihood_reason: >-
-      Regional company whose business is moving propellant between spacecraft; no BYU or Utah link found.
+      Regional company building a refueling spacecraft for the Space Force; no BYU or Utah link found.
     value: 3
     value_reason: >-
       Buys a refillable tank for each refueler, but another firm builds the bus and the tank's maker is not public.
@@ -1225,7 +1227,8 @@ targets:
       satellite, refill from Orbit Fab's depot on the same rocket and refuel a second. SatNews (26 Sep 2026) reports
       Space Systems Command's plan to fly it in 2027, moving hydrazine or a green propellant and refilling its own
       internal tanks at a commercial depot. Ask once with Orbit Fab, its depot partner. Not confirmed: who makes the
-      tank, its alloy, and how many refuelers would follow the demonstration.
+      tank (the release says a tank, SatNews internal tanks), its alloy, and how many refuelers would follow the
+      demonstration.
   - part_id: P2-tank
     target: U.S. Space Force, Space Systems Command
     unit_or_program: >-
