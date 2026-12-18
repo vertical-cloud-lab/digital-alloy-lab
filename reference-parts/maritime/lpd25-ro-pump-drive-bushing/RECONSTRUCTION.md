@@ -32,7 +32,7 @@ S2's photos show a short cylinder as tall as it is wide and, fitted by two peopl
 | `flange_t` | 8 mm | est. | +-3 mm |
 | `key_w` | 8 mm | est.: standard key for a 60 mm shaft is 18 mm; a small 8 mm key is used for the smaller drive | +-3 mm |
 | `key_d` | 3.5 mm | est. | +-1 mm |
-| `bolts` | 4 - | est.: flange screws |  |
+| `bolts` | 4 - | est.: flange screws | +-2 |
 
 ## What the evidence pins down
 

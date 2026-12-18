@@ -27,7 +27,7 @@ d = {
     "flange_t": Dim(8.0, "est.", "+-3 mm"),
     "key_w": Dim(8.0, "est.: standard key for a 60 mm shaft is 18 mm; a small 8 mm key is used for the smaller drive", "+-3 mm"),
     "key_d": Dim(3.5, "est.", "+-1 mm"),
-    "bolts": Dim(4, "est.: flange screws", "", unit="-"),
+    "bolts": Dim(4, "est.: flange screws", "+-2", unit="-"),
 }
 v = lambda k: float(d[k].value)
 body = cq.Workplane("XY").circle(v("od") / 2).extrude(v("len"))
