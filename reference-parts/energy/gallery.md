@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-61 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+62 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 60.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 61.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -251,7 +251,7 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 
 ## Oil and gas: valves, pumps and compressors
 
-10 parts.
+11 parts.
 
 ### Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
 
@@ -284,6 +284,14 @@ Sources: [S1](https://doi.org/10.3390/ma18143353) Research and applications of a
 **Grade D** · Wire arc additive manufacturing, then machining and VAM... · Steel (grade not stated) · 576 × 281 × 281 mm · FT-1: 0.053x on D40 · status: in service (January 2022) · [`vallourec-weatherford-viv-ttr-hw-lifting-plug/`](vallourec-weatherford-viv-ttr-hw-lifting-plug/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealand/article/14223264/vallourec-delivers-3dprinted-plugs-for-offshore-australia-intervention) Vallourec delivers 3D-printed plugs for offshore Australia intervention · [S2](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D prints WAAM downhole part to American Petroleum Institute standards
+
+### ExxonMobil Baton Rouge anti-wicking device for thermocouple wiring, Ti-6Al-4V by wire-laser DED (Meltio M600): body and lid
+
+[<img src="exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device/render.png" width="640" alt="render of exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device">](exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device/RECONSTRUCTION.md)
+
+**Grade D** · laser-wire DED (Meltio laser metal deposition) · Ti-6Al-4V · 114 × 44 × 71 mm · FT-1: 0.31x on D40 · status: production (in use at the refinery, 2026 case study) · [`exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device/`](exxonmobil-baton-rouge-meltio-ti64-anti-wicking-device/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.metal-am.com/meltio-case-study-highlights-ded-success-at-exxonmobil-refinery/) Meltio case study highlights DED success at ExxonMobil refinery · [S2](https://www.digitalengineering247.com/article/exxonmobil-refinery-reduces-part-costs-by-42-with-titanium-3d-printing/additive-manufacturing) ExxonMobil refinery reduces part costs by 42% with titanium 3D printing
 
 ### ExxonMobil / AML3D WAAM high-pressure piping vessel (about 8 m, about 8 t): outer form at true size
 
