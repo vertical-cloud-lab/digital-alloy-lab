@@ -1,0 +1,517 @@
+{
+ "read": "2026-12-17",
+ "walkthrough": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166",
+ "applicable": {
+  "plans": [
+   "I",
+   "II"
+  ],
+  "b": [
+   "1PA-12",
+   "new"
+  ],
+  "open": [
+   "A7",
+   "A9"
+  ],
+  "note": "plans I, II (A7, A9 not answered yet)",
+  "plans_text": "plans I and II"
+ },
+ "calibration": {
+  "model": [
+   598.9444940944882,
+   2000.9890523622046,
+   3940.5144531496057
+  ],
+  "facilities": 1000,
+  "ratio": 0.49975285912708095,
+  "model_with_disc": [
+   886.7894940944881,
+   2425.0803023622047,
+   4543.114453149606
+  ],
+  "ratio_with_disc": 0.41235747905994175,
+  "hours": 8.25935433070866,
+  "material": [
+   251.81102362204726,
+   450.1696062992126,
+   648.5281889763779
+  ],
+  "implied_rate": [
+   42.55439310998363,
+   90.58686023387465
+  ],
+  "rate": 100.0,
+  "design": 271.36,
+  "permit": 125.0
+ },
+ "needs": [
+  {
+   "key": "L-A",
+   "machine": "LPBF",
+   "what": "FT-1's laser, IPG YLR-400-SM-EOS (label: 1/N/PE 200-240 VAC, 10 A)",
+   "volts": 208,
+   "poles": 2,
+   "amps": 10.0,
+   "circuit": "a new 208 V two-pole circuit through an existing conduit with a 20 A breaker (IPG: 20 A or less), a lockable disconnect near the machine, and the receptacle Facilities picks from the laser's cut sheet (NEMA L6-20R suggested): in Sterling's work order of Dec 17-18",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row A; [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166) (Facilities' walkthrough, 2026-12-17); [Sterling's follow-up in issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512#issuecomment-7810837835)"
+  },
+  {
+   "key": "L-C",
+   "machine": "LPBF",
+   "what": "FT-1's chiller, TEYU CW-6000DN (110 V 60 Hz, 7.5-17.4 A at 110 V)",
+   "volts": 120,
+   "poles": 1,
+   "amps": 17.4,
+   "circuit": "120 V 20 A, dedicated, in the same work order (or larger, by the chiller's nameplate: 17.4 A is over 80 % of 20 A; question A8)",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row C; [budget-35k/README.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/budget-35k/README.md) \"Cooling\"; [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166) (Facilities' walkthrough, 2026-12-17)"
+  },
+  {
+   "key": "L-B",
+   "machine": "LPBF",
+   "what": "the rest of FT-1: PC, scan-head and heater supplies, controls (15.2 A peak)",
+   "volts": 120,
+   "poles": 1,
+   "amps": 15.2,
+   "circuit": "120 V 20 A with nothing else on it (not in the work order)",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row B"
+  },
+  {
+   "key": "D-1",
+   "machine": "DED",
+   "what": "CuDED-1: the 1 kW laser and the rest of the machine (routes.py)",
+   "volts": 208,
+   "poles": null,
+   "amps": null,
+   "circuit": "one of routes.py's routes (below), at 208 V",
+   "src": "[`routes.md`](routes.md); [`../design/out/power-budget.md`](../../design/out/power-budget.md)"
+  },
+  {
+   "key": "D-C",
+   "machine": "DED",
+   "what": "CuDED-1's own chiller, TEYU CWFL-1000BNP, only if Facilities refuses the chilled-water tie-in (220-240 V, 2.3-15.6 A at 60 Hz, 3.25 kW at most)",
+   "volts": 208,
+   "poles": 2,
+   "amps": 15.6,
+   "circuit": "208 V two-pole 20 A; a buck-boost unless 208 V holds (A6)",
+   "src": "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7, from TEYU's page"
+  }
+ ],
+ "existing": [
+  {
+   "key": "existing conduit",
+   "what": "the conduit Facilities will pull FT-1's new laser circuit through; which one isn't recorded (perhaps the one E1.0 drew for 1PA-3,5 to box C3: an inference)",
+   "where": "from the panel into the enclosure",
+   "unknown": "its size and fill, and whether it has room for the DED's circuit too",
+   "q": "A11",
+   "fact": "new_208_circuit_usd"
+  },
+  {
+   "key": "1PA-3,5",
+   "what": "two-pole circuit, 20 A assumed; E1.0 drew it for the atomizer heat exchanger's 230 V 10 A Type F receptacle, which was never installed. FT-1 no longer needs it",
+   "where": "the blank-covered box C3 beside the heat exchanger, inside the enclosure (x 1.05 m, y 0.03 m, 0.32 m up)",
+   "unknown": "whether it was pulled to that box and is live, and its breaker",
+   "q": "A2",
+   "fact": "circuit_1pa35_amps"
+  },
+  {
+   "key": "twist-lock",
+   "what": "Hubbell 30 A twist-lock, plate \"120/208V 3\u00d8 5W\" (NEMA L21-30R), 208 V as Facilities confirmed on Dec 17; not on E1.0",
+   "where": "the sink backsplash, outside the enclosure (x 7.85 m, y 1.95 m, 1.1 m up)",
+   "unknown": "its panel and breaker, what it was installed for, whether it is free, and whether it is on a GFCI breaker",
+   "q": "A7",
+   "fact": "twistlock_amps"
+  },
+  {
+   "key": "1PA-12",
+   "what": "NEMA 5-20R on 1PA-12, drawn for a planned 120 V metal printer whose maker asked for 35 A",
+   "where": "not traced in the videos",
+   "unknown": "whether the printer was bought and the circuit is free",
+   "q": "A9",
+   "fact": "circuit_1pa12_free"
+  },
+  {
+   "key": "IEC 60309",
+   "what": "the atomizer's red 400Y/231 V receptacle on the 45 kVA transformer, fused at 40 A",
+   "where": "the enclosure's page-top wall behind the vacuum pump (x 4.0 m)",
+   "unknown": "its listed rating; whether a second machine may share the secondary",
+   "q": "B3, C1",
+   "fact": "xfmr_kva"
+  }
+ ],
+ "kva_at_most": {
+  "ft1": 5.992,
+  "ded_jpt": 6.354605263157895,
+  "ded_raycus": 7.407236842105263
+ },
+ "plans": [
+  {
+   "plan": "I",
+   "when": "the twist-lock is free",
+   "b": "1PA-12",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A (work order)",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "the twist-lock, route (b''): a JPT- or IPG-class laser",
+     "b''"
+    ]
+   ],
+   "alt": "",
+   "keys": [
+    "lpbf_a_wo",
+    "lpbf_c_new",
+    "b''",
+    "lpbf_b_1pa12"
+   ],
+   "spaces": 3,
+   "spaces_ft1": 3,
+   "ft1": {
+    "laser": 1000,
+    "work_order": 2152.9514028490335,
+    "rest": [
+     64.6875,
+     197.65624999999997,
+     390.99999999999994
+    ],
+    "rest_k": 98.77927606183708,
+    "expected": 2251.7306789108707
+   },
+   "ded": {
+    "alone": [
+     590.0843175853017,
+     1678.0366259842517,
+     3248.2962178477687
+    ],
+    "added": [
+     526.8343175853017,
+     1505.5366259842517,
+     2903.2962178477687
+    ],
+    "alone_k": 838.60360155559,
+    "added_k": 752.3962333561685,
+    "saved_k": 86.20736819942147
+   },
+   "both_k": 3004.126912267039,
+   "ded_lead": [
+    0.5,
+    3
+   ],
+   "ded_route": "b''",
+   "ded_cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    30.515476539582302,
+    34.99878748341848,
+    40.718168883207575
+   ],
+   "phases_lpbf": [
+    17.4,
+    25.2,
+    10.0
+   ]
+  },
+  {
+   "plan": "I",
+   "when": "the twist-lock is free",
+   "b": "new",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A (work order)",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "the twist-lock, route (b''): a JPT- or IPG-class laser",
+     "b''"
+    ]
+   ],
+   "alt": "",
+   "keys": [
+    "lpbf_a_wo",
+    "lpbf_c_new",
+    "b''",
+    "lpbf_b_new"
+   ],
+   "spaces": 4,
+   "spaces_ft1": 4,
+   "ft1": {
+    "laser": 1000,
+    "work_order": 2152.9514028490335,
+    "rest": [
+     342.8156791338581,
+     895.1858749999999,
+     1818.6302834645667
+    ],
+    "rest_k": 447.37170048142764,
+    "expected": 2600.323103330461
+   },
+   "ded": {
+    "alone": [
+     590.0843175853017,
+     1678.0366259842517,
+     3248.2962178477687
+    ],
+    "added": [
+     526.8343175853017,
+     1505.5366259842517,
+     2903.2962178477687
+    ],
+    "alone_k": 838.60360155559,
+    "added_k": 752.3962333561685,
+    "saved_k": 86.20736819942147
+   },
+   "both_k": 3352.7193366866295,
+   "ded_lead": [
+    0.5,
+    3
+   ],
+   "ded_route": "b''",
+   "ded_cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    30.515476539582302,
+    34.99878748341848,
+    40.718168883207575
+   ],
+   "phases_lpbf": [
+    17.4,
+    25.2,
+    10.0
+   ]
+  },
+  {
+   "plan": "II",
+   "when": "the twist-lock is taken",
+   "b": "1PA-12",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A (work order)",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus",
+     "b'"
+    ]
+   ],
+   "alt": "the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser",
+   "keys": [
+    "lpbf_a_wo",
+    "lpbf_c_new",
+    "b'",
+    "lpbf_b_1pa12"
+   ],
+   "spaces": 5,
+   "spaces_ft1": 3,
+   "ft1": {
+    "laser": 1000,
+    "work_order": 2152.9514028490335,
+    "rest": [
+     64.6875,
+     197.65624999999997,
+     390.99999999999994
+    ],
+    "rest_k": 98.77927606183708,
+    "expected": 2251.7306789108707
+   },
+   "ded": {
+    "alone": [
+     1559.2094667322833,
+     4308.413582906824,
+     9059.14758195538
+    ],
+    "added": [
+     1432.7094667322833,
+     3963.4135829068236,
+     8369.14758195538
+    ],
+    "alone_k": 2153.142006359636,
+    "added_k": 1980.727269960793,
+    "saved_k": 172.41473639884316,
+    "conduit": [
+     1233.3225572834647,
+     3345.3357449803148,
+     6888.873467782151
+    ],
+    "conduit_k": 1671.8411032939357,
+    "conduit_size": "8"
+   },
+   "both_k": 4232.457948871664,
+   "ded_lead": [
+    2,
+    8
+   ],
+   "ded_route": "b'",
+   "ded_cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    40.67865564438414,
+    39.4241021432035,
+    32.599999999999994
+   ],
+   "phases_lpbf": [
+    40.67865564438414,
+    39.4241021432035,
+    32.599999999999994
+   ]
+  },
+  {
+   "plan": "II",
+   "when": "the twist-lock is taken",
+   "b": "new",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A (work order)",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus",
+     "b'"
+    ]
+   ],
+   "alt": "the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser",
+   "keys": [
+    "lpbf_a_wo",
+    "lpbf_c_new",
+    "b'",
+    "lpbf_b_new"
+   ],
+   "spaces": 6,
+   "spaces_ft1": 4,
+   "ft1": {
+    "laser": 1000,
+    "work_order": 2152.9514028490335,
+    "rest": [
+     342.8156791338581,
+     895.1858749999999,
+     1818.6302834645667
+    ],
+    "rest_k": 447.37170048142764,
+    "expected": 2600.323103330461
+   },
+   "ded": {
+    "alone": [
+     1559.2094667322833,
+     4308.413582906824,
+     9059.14758195538
+    ],
+    "added": [
+     1432.7094667322833,
+     3963.4135829068236,
+     8369.14758195538
+    ],
+    "alone_k": 2153.142006359636,
+    "added_k": 1980.727269960793,
+    "saved_k": 172.41473639884316,
+    "conduit": [
+     1233.3225572834647,
+     3345.3357449803148,
+     6888.873467782151
+    ],
+    "conduit_k": 1671.8411032939357,
+    "conduit_size": "8"
+   },
+   "both_k": 4581.050373291254,
+   "ded_lead": [
+    2,
+    8
+   ],
+   "ded_route": "b'",
+   "ded_cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    40.67865564438414,
+    39.4241021432035,
+    32.599999999999994
+   ],
+   "phases_lpbf": [
+    40.67865564438414,
+    39.4241021432035,
+    32.599999999999994
+   ]
+  }
+ ],
+ "heat": [
+  [
+   "FT-1's chiller (TEYU CW-6000DN)",
+   1900,
+   2500,
+   "[budget-35k/README.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/budget-35k/README.md): \"puts 1.9-2.5 kW into the room\""
+  ],
+  [
+   "the rest of FT-1, typical",
+   558,
+   558,
+   "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row B typical"
+  ],
+  [
+   "CuDED-1 on the chilled-water tie-in, a water-cooled 1 kW laser",
+   1455,
+   1575,
+   "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 4 (IPG to Raycus)"
+  ]
+ ],
+ "heat_ded_chiller": [
+  "CuDED-1 with a chiller of its own instead, in place of the line above (everything the DED and its chiller draw stays in the room)",
+  4635,
+  5835,
+  "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7"
+ ]
+}

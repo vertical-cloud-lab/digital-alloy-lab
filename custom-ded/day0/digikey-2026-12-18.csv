@@ -1,0 +1,7 @@
+query,mpn,maker,description,min_qty,unit_price_at_min_qty,price_breaks,stock,lead_weeks,status,url,read_utc
+AHCL620R,AHCL620R,Eaton Wiring Devices,CCL RECP 20A 250V 2P3W BL&BK,1,28.74,1: $28.74; 10: $24.426; 30: $22.60367; 50: $21.8038; 100: $20.764,49,4,Active,https://www.digikey.com/en/products/detail/eaton-wiring-devices/AHCL620R/27573935,2026-12-18T01:44Z
+1301470048,1301470048,Molex,AC RCPT NEMA L6-20R,1,72.71,1: $72.71,90,3,Active,https://www.digikey.com/en/products/detail/molex/1301470048/2076874,2026-12-18T01:44Z
+L0620RL,L0620RL,ELEGRP,L6-20R Locking Receptacle,1,15.99,1: $15.99; 5: $14.998; 10: $13.999; 20: $12.95; 50: $10.98,200,0,Active,https://www.digikey.com/en/products/detail/elegrp/L0620RL/28538925,2026-12-18T01:44Z
+CS6369,CS6369,Eaton Wiring Devices,RECP 50A 125/250V 3P4W H/L BK,10,83.868,10: $83.868,,2,Active,https://www.digikey.com/en/products/detail/eaton-wiring-devices/CS6369/27678720,2026-12-18T01:44Z
+CS6369,CS6369,AC Connectors,AC RCPT NON-NEMA,1,73.94,1: $73.94; 5: $72.83; 10: $71.72; 25: $70.24; 100: $66.54,103,0,Active,https://www.digikey.com/en/products/detail/ac-connectors/CS6369/21345024,2026-12-18T01:44Z
+AHCL620P,AHCL620P,Eaton Wiring Devices,CCL PLUG 20A 250V 2P3W-BL&BK,1,21.84,1: $21.84; 10: $18.56; 25: $17.398; 50: $16.5678; 100: $15.7775,12,4,Active,https://www.digikey.com/en/products/detail/eaton-wiring-devices/AHCL620P/27513971,2026-12-18T01:44Z

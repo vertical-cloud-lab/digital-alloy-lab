@@ -30,7 +30,7 @@ Largest expected lines:
 | H01 | Coaxial powder cladding head: QBH receiver, collimator f 100, focus f  | 4,500 | estimate | - |
 | L01 | CW fiber laser, 1 kW, 1080 nm, QBH, 50 um core, water-cooled, 230 VAC | 4,450 | listing | https://www.ebay.com/itm/365783905821 |
 | L03 | Laser power meter for 1-1.5 kW (water-cooled thermal head + display) | 3,500 | estimate | - |
-| F02 | New 208 V 40 A two-pole circuit with lockable disconnect (scenario b') | 2,500 | estimate | - |
+| F02 | A circuit for the laser: the existing 30 A three-phase twist-lock if f | 2,500 | estimate | - |
 | P01 | Argon, size-300 cylinder refills (about 9.5 m3 each), welding grade 99 | 1,600 | estimate | https://www.airgas.com/product/Gases/Argon/p/AR%20UHP300 |
 | E04 | Outsourced laser cutting and bending (if the BYU shop can't) | 1,500 | estimate | - |
 | F03 | Duct from the machine's HEPA exhaust to the building exhaust | 1,500 | estimate | - |

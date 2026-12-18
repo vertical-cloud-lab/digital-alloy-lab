@@ -1,0 +1,20 @@
+query,mpn,maker,description,min_qty,unit_price_at_min_qty,price_breaks,stock,lead_weeks,status,url,read_utc
+FRS-R-60,FRS-R-60,Eaton Bussmann,FUSE CARTRIDGE 60A 600VAC/250VDC,1,96.49,1: $96.49; 5: $80.03; 10: $73.806; 50: $61.064; 100: $56.2271,8,5,Active,https://www.digikey.com/en/products/detail/eaton-bussmann-electrical-division/FRS-R-60/5434939,2026-12-17T09:05Z
+FRS-R-40,FRS-R-40,Eaton Bussmann,FUSE CARTRIDGE 40A 600VAC/250VDC,1,109.98,1: $109.98; 5: $91.206; 10: $84.108; 50: $69.5752; 100: $64.0576,5,5,Active,https://www.digikey.com/en/products/detail/eaton-bussmann-electrical-division/FRS-R-40/5434925,2026-12-17T09:05Z
+BR120,BR120,Eaton,CIR BRKR THRM MAG 20A 240V,1,18.0,1: $18.0; 5: $14.932; 10: $13.777; 50: $11.4182; 100: $10.5251; 250: $9.44356,,4,Active,https://www.digikey.com/en/products/detail/eaton-electrical/BR120/29777222,2026-12-17T09:05Z
+BR220,BR220,Eaton,CIR BRKR THRM MAG 20A 240V,1,40.25,1: $40.25; 5: $33.39; 10: $30.802; 50: $25.5096; 100: $23.503; 250: $21.07136,,4,Active,https://www.digikey.com/en/products/detail/eaton-electrical/BR220/29777221,2026-12-17T09:05Z
+BR240,BR240,Eaton,TYPE BR BREAKER 40A/2 POLE 120/2,1,40.25,1: $40.25,,4,Active,https://www.digikey.com/en/products/detail/eaton-electrical/BR240/29777108,2026-12-17T09:05Z
+QOB240,QOB240,Square D (Schneider Electric),CIR BRKR THRM MAG 40A 240V 48V,1,91.54,1: $91.54,,5,Active,https://www.digikey.com/en/products/detail/schneider-electric/QOB240/22025822,2026-12-17T09:05Z
+DU221RB,DU221RB,Square D (Schneider Electric),SWITCH NOT FUSIBLE GD 240V 30A 2,1,177.0,1: $177.0,2,3,Active,https://www.digikey.com/en/products/detail/schneider-electric/DU221RB/28256427,2026-12-17T09:05Z
+DU222RB,DU222RB,Square D (Schneider Electric),SWITCH NOT FUSIBLE GD 240V 60A 2,1,353.0,1: $353.0,2,3,Active,https://www.digikey.com/en/products/detail/schneider-electric/DU222RB/28256289,2026-12-17T09:05Z
+BR215,BR215,Eaton,CIR BRKR THRM MAG 15A 240V,1,40.25,1: $40.25; 5: $33.39; 10: $30.802; 50: $25.5096; 100: $23.503; 250: $21.07136,,4,Active,https://www.digikey.com/en/products/detail/eaton-electrical/BR215/29777112,2026-12-17T09:05Z
+BR230,BR230,Eaton,TYPE BR BREAKER 30A/2 POLE 120/2,1,40.25,1: $40.25,,4,Active,https://www.digikey.com/en/products/detail/eaton-electrical/BR230/29777130,2026-12-17T09:05Z
+QOB260,QOB260,Square D (Schneider Electric),CIR BRKR THRM MAG 60A 240V 48V,1,91.54,1: $91.54,,5,Active,https://www.digikey.com/en/products/detail/schneider-electric/QOB260/22027093,2026-12-17T09:05Z
+QOB220,QOB220,Square D (Schneider Electric),CIR BRKR THRM MAG 20A 240V 48V,1,91.54,1: $91.54,,5,Active,https://www.digikey.com/en/products/detail/schneider-electric/QOB220/22023550,2026-12-17T09:05Z
+QOB120,QOB120,Square D (Schneider Electric),CIR BRKR THRM MAG 20A 240V 48V,1,39.8,1: $39.8,,5,Active,https://www.digikey.com/en/products/detail/schneider-electric/QOB120/22033640,2026-12-17T09:05Z
+DU322RB,DU322RB,Square D (Schneider Electric),SWITCH NOT FUSIBLE GD 240V 60A 3,1,443.0,1: $443.0,2,3,Active,https://www.digikey.com/en/products/detail/schneider-electric/DU322RB/28256415,2026-12-17T09:05Z
+keyword: L21-30R,AHIGL2130R,Eaton Wiring Devices,RECP SGL IG 30A 120/208V 3PH 4P5,50,30.8,50: $30.8,,,,https://www.digikey.com/en/products/detail/eaton-wiring-devices/AHIGL2130R/27681718,2026-12-17T09:10Z
+keyword: L21-30R,L2130RW,Eaton Wiring Devices,RCP SGL WT 30A120/208VV 3PH 4P5W,10,70.286,10: $70.286,,,,https://www.digikey.com/en/products/detail/eaton-wiring-devices/L2130RW/27678324,2026-12-17T09:10Z
+keyword: NEMA L21-30 receptacle,AHCL2130P,Eaton Wiring Devices,CCL PLUG 30A 120/208V 3PH 4P5W-B,10,27.353,10: $27.353,,,,https://www.digikey.com/en/products/detail/eaton-wiring-devices/AHCL2130P/27679311,2026-12-17T09:10Z
+keyword: NEMA 5-20R receptacle single,1877A,Eaton Wiring Devices,RECP SINGLE 20A 125V 2P3W SWIRE,100,3.9155,100: $3.9155,,,,https://www.digikey.com/en/products/detail/eaton-wiring-devices/1877A/27678235,2026-12-17T09:10Z
+keyword: NEMA 6-20R receptacle,1876A,Eaton Wiring Devices,RECP SINGLE 20A 250V 2P3W SWIRE,100,4.8054,100: $4.8054,,,,https://www.digikey.com/en/products/detail/eaton-wiring-devices/1876A/27679105,2026-12-17T09:10Z

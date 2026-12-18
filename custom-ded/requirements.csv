@@ -14,7 +14,7 @@ R12,Feedstock: can the AMAZEMET rePOWDER (to 1300 C) make copper-alloy powder; p
 R13,Robot arms: UR12e on MiR250 carrying a DED head vs a gantry or a CNC conversion,same,custom-ded/lab-fit/robots.md; custom-ded/cad/out/checks.md,done
 R14,"Architecture and BOM: head, source, feeders, motion, enclosure or local shielding, gas, cooling, controls and interlocks",same,custom-ded/design/architecture.md; custom-ded/design/bom.csv; custom-ded/design/audit/bom_audited.csv,done
 R15,"Cooling: CB 154 building chilled water, no chiller",same,custom-ded/design/cooling.md; custom-ded/design/out/cooling-sizing.md,done
-R16,"Power: 30 kVA transformer, ~11 A per phase at 231 V after the atomizer; maybe no free 208/240 V circuit",same,custom-ded/design/power_budget.py; custom-ded/design/out/power-budget.md,done
+R16,"Power: 30 kVA transformer, ~11 A per phase at 231 V after the atomizer; maybe no free 208/240 V circuit",same,"custom-ded/design/power_budget.py; custom-ded/design/out/power-budget.md (the transformer is 45 kVA by its nameplate); custom-ded/day0/facilities-request.md and out/routes.md (the routes, priced; awaiting Facilities)",partial
 R17,"Live prices and part numbers through the Pi (McMaster, Digikey, Thorlabs, laser and welding vendors) and the used market (eBay, LabX)",same,custom-ded/design/audit/ (41 of 75 lines carry a live or reused read; 34 still estimates); custom-ded/design/used-market.csv; custom-ded/survey/used-market.csv,partial
 R18,"Round prices over $1,000 to the nearest $500 in prose",same,all prose; linted by custom-ded/check_all.py,done
 R19,CadQuery CAD with vendor CAD where it exists,same,"custom-ded/cad/ (CadQuery, 101 parts; no vendor CAD used yet: fidelity 12 B, 58 D, see custom-ded/cad/FIDELITY.md)",partial
