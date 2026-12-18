@@ -20,4 +20,4 @@ The LPBF's `sim/surfaces.py` and `sim/powder.py` at 169c14bc (branch `claude/des
 | LPBF deep bed (its deposit(), 20-63 um, Cu optics) | 7 | 978 | 0.98 | 0.7643 | 0.7518 | 0.0231 / 0.0294 / 0.0544 | 0.0233 / 0.0295 / 0.0526 |
 | LPBF deep bed (its deposit(), 20-63 um, Cu optics) | 8 | 1031 | 0.98 | 0.7583 | 0.7462 | 0.0215 / 0.0278 / 0.0506 | 0.0227 / 0.0285 / 0.0509 |
 
-Largest difference in the reflected total: 0.0126. 957 s
+Largest difference in the reflected total: 0.0126. 618 s

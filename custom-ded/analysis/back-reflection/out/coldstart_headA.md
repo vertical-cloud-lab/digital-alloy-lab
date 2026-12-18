@@ -8,27 +8,27 @@
 | Cu polished | 400 °C | 0.030 | never | never | never | 925 | 26 | 326 | 1 | 865 |
 | Cu oxidized, smooth | cold | 0.100 | never | never | never | 856 | 24 | 301 | 1 | 799 |
 | Cu oxidized, smooth | 400 °C | 0.100 | never | never | never | 856 | 24 | 301 | 1 | 799 |
-| Cu grit-blasted | cold | 0.100 | never | never | never | 29 | 25 | 24 | 22 | 39 |
-| Cu grit-blasted | 400 °C | 0.100 | never | never | never | 29 | 25 | 24 | 22 | 39 |
+| Cu grit-blasted | cold | 0.100 | never | never | never | 23 | 23 | 23 | 21 | 32 |
+| Cu grit-blasted | 400 °C | 0.100 | never | never | never | 23 | 23 | 23 | 21 | 32 |
 | NAB polished | cold | 0.050 | never | never | never | 903 | 25 | 318 | 1 | 844 |
 | NAB polished | 400 °C | 0.050 | never | never | never | 903 | 25 | 318 | 1 | 844 |
 | NAB oxidized, smooth | cold | 0.150 | never | never | never | 808 | 22 | 286 | 1 | 755 |
 | NAB oxidized, smooth | 400 °C | 0.150 | 32 ms | 61 ms | 888 ms | 808 | 22 | 286 | 1 | 755 |
-| NAB grit-blasted | cold | 0.150 | never | never | never | 27 | 23 | 24 | 20 | 36 |
-| NAB grit-blasted | 400 °C | 0.150 | 32 ms | 61 ms | 888 ms | 27 | 23 | 24 | 20 | 36 |
+| NAB grit-blasted | cold | 0.150 | never | never | never | 21 | 22 | 22 | 19 | 30 |
+| NAB grit-blasted | 400 °C | 0.150 | 32 ms | 61 ms | 888 ms | 21 | 22 | 22 | 19 | 30 |
 | CuNi 90/10 polished | cold | 0.060 | never | never | never | 894 | 25 | 316 | 1 | 835 |
 | CuNi 90/10 polished | 400 °C | 0.060 | never | never | never | 894 | 25 | 316 | 1 | 835 |
 | CuNi 90/10 oxidized, smooth | cold | 0.150 | never | never | never | 808 | 22 | 287 | 1 | 755 |
 | CuNi 90/10 oxidized, smooth | 400 °C | 0.150 | 26 ms | 57 ms | 858 ms | 808 | 22 | 287 | 1 | 755 |
-| CuNi 90/10 grit-blasted | cold | 0.150 | never | never | never | 27 | 23 | 23 | 21 | 37 |
-| CuNi 90/10 grit-blasted | 400 °C | 0.150 | 26 ms | 57 ms | 858 ms | 27 | 23 | 23 | 21 | 37 |
+| CuNi 90/10 grit-blasted | cold | 0.150 | never | never | never | 22 | 22 | 20 | 20 | 31 |
+| CuNi 90/10 grit-blasted | 400 °C | 0.150 | 26 ms | 57 ms | 858 ms | 22 | 22 | 20 | 20 | 31 |
 | CuNi 70/30 polished | cold | 0.085 | never | never | never | 871 | 24 | 306 | 1 | 813 |
 | CuNi 70/30 polished | 400 °C | 0.085 | never | never | never | 871 | 24 | 306 | 1 | 813 |
 | CuNi 70/30 oxidized, smooth | cold | 0.200 | 14 ms | 48 ms | 738 ms | 761 | 21 | 270 | 1 | 712 |
 | CuNi 70/30 oxidized, smooth | 400 °C | 0.200 | 5 ms | 38 ms | 589 ms | 761 | 21 | 270 | 1 | 712 |
-| CuNi 70/30 grit-blasted | cold | 0.200 | 14 ms | 48 ms | 738 ms | 26 | 22 | 23 | 19 | 34 |
-| CuNi 70/30 grit-blasted | 400 °C | 0.200 | 5 ms | 38 ms | 589 ms | 26 | 22 | 23 | 19 | 34 |
+| CuNi 70/30 grit-blasted | cold | 0.200 | 14 ms | 48 ms | 738 ms | 21 | 21 | 20 | 18 | 29 |
+| CuNi 70/30 grit-blasted | 400 °C | 0.200 | 5 ms | 38 ms | 589 ms | 21 | 21 | 20 | 18 | 29 |
 | 316 stainless polished | cold | 0.370 | 1 ms | 20 ms | 230 ms | 599 | 16 | 212 | 1 | 560 |
 | 316 stainless polished | 400 °C | 0.370 | 1 ms | 16 ms | 175 ms | 599 | 16 | 212 | 1 | 560 |
-| 316 stainless grit-blasted | cold | 0.650 | 0 ms | 13 ms | 135 ms | 11 | 9 | 10 | 8 | 16 |
-| 316 stainless grit-blasted | 400 °C | 0.650 | 0 ms | 11 ms | 108 ms | 11 | 9 | 10 | 8 | 16 |
+| 316 stainless grit-blasted | cold | 0.650 | 0 ms | 13 ms | 135 ms | 9 | 9 | 9 | 8 | 13 |
+| 316 stainless grit-blasted | 400 °C | 0.650 | 0 ms | 11 ms | 108 ms | 9 | 9 | 9 | 8 | 13 |

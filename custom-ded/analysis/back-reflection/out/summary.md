@@ -26,15 +26,15 @@ Fiber end (core + cladding + holder + QBH face), W, at 1 kW, focus 19 mm above t
 | Plate | 0° | 3° | 6° | 10° | 15° | Nozzle at 10° (absorbed) | Chamber at 10° | Head walls at 3° |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Cu polished | 925 [3.4 / 173] | 26 | 326 | 1 | 0 | 95 | 833 | 865 |
-| Cu machined | 243 [0.2 / 15] | 209 | 141 | 43 | 2 | 91 | 771 | 361 |
-| Cu blasted | 29 [0.0 / 1] | 25 | 24 | 22 | 18 | 38 | 762 | 39 |
+| Cu machined | 241 [0.2 / 15] | 209 | 140 | 43 | 2 | 91 | 771 | 361 |
+| Cu blasted | 23 [0.0 / 1] | 23 | 23 | 21 | 18 | 37 | 767 | 32 |
 | NAB polished | 903 [3.1 / 169] | 25 | 318 | 1 | 0 | 93 | 793 | 844 |
-| NAB blasted | 27 [0.0 / 1] | 23 | 24 | 20 | 17 | 36 | 706 | 36 |
+| NAB blasted | 21 [0.0 / 1] | 22 | 22 | 19 | 16 | 34 | 711 | 30 |
 | CuNi90 polished | 894 [3.1 / 166] | 25 | 316 | 1 | 0 | 92 | 776 | 835 |
-| CuNi90 blasted | 27 [0.0 / 1] | 23 | 23 | 21 | 17 | 36 | 704 | 37 |
+| CuNi90 blasted | 22 [0.0 / 1] | 22 | 20 | 20 | 17 | 34 | 709 | 31 |
 | CuNi70 polished | 871 [3.1 / 162] | 24 | 306 | 1 | 0 | 90 | 736 | 813 |
 | steel polished | 599 [2.1 / 111] | 16 | 212 | 1 | 0 | 62 | 348 | 560 |
-| steel blasted | 11 [0.0 / 0] | 9 | 10 | 8 | 7 | 14 | 237 | 16 |
+| steel blasted | 9 [0.0 / 0] | 9 | 9 | 8 | 7 | 13 | 242 | 13 |
 
 Focus 19 mm below the plate instead, polished Cu: 0° 939 W, 3° 56 W, 6° 323 W, 10° 0 W, 15° 0 W.
 
@@ -85,25 +85,25 @@ Worst cases rerun with 4x the rays in Cu, NAB and CuNi 90/10 (fiber end, W): pla
 
 Largest value over 3 bead shapes, 3 settings (on a plate, on a thin wall, beside the last track of a pad), both focus signs and the scan directions in each sector (12 directions, every 30°). Push: the beam points along the travel (within 45°); drag: it points back at the bead; across: the head leans across the track. Cu pool (liquid, R 0.90), hot solid bead. W at 1 kW.
 
-| Tilt | Sector | Cases | Fiber end | Core | Cladding | Head walls | Nozzle | Chamber (mean) |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 0° | level | 18 | 39 | 0.41 | 6.5 | 50 | 91 | 812 |
-| 3° | push | 54 | 14 | 0.66 | 5.7 | 23 | 89 | 831 |
-| 3° | across | 108 | 34 | 0.09 | 2.3 | 100 | 95 | 814 |
-| 3° | drag | 54 | 183 | 0.30 | 32.2 | 123 | 176 | 758 |
-| 6° | push | 54 | 8 | 0.00 | 0.0 | 13 | 88 | 840 |
-| 6° | across | 108 | 186 | 0.04 | 2.7 | 81 | 98 | 811 |
-| 6° | drag | 54 | 399 | 1.22 | 57.0 | 583 | 84 | 665 |
-| 10° | push | 54 | 3 | 0.00 | 0.0 | 4 | 43 | 871 |
-| 10° | across | 108 | 135 | 0.07 | 3.5 | 115 | 106 | 814 |
-| 10° | drag | 54 | 387 | 0.63 | 66.7 | 352 | 123 | 662 |
-| 15° | push | 54 | 0 | 0.00 | 0.0 | 2 | 19 | 880 |
-| 15° | across | 108 | 143 | 0.23 | 12.3 | 98 | 88 | 833 |
-| 15° | drag | 54 | 214 | 0.09 | 5.0 | 157 | 88 | 722 |
+| Tilt | Sector | Cases | Fiber end | Core | Cladding | Head walls | Nozzle | Chamber (mean) | Tap |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0° | level | 18 | 39 | 0.41 | 6.5 | 50 | 91 | 809 | 39 |
+| 3° | push | 54 | 14 | 0.66 | 5.7 | 23 | 89 | 828 | 14 |
+| 3° | across | 108 | 34 | 0.09 | 2.3 | 100 | 95 | 811 | 35 |
+| 3° | drag | 54 | 183 | 0.30 | 32.2 | 123 | 176 | 755 | 187 |
+| 6° | push | 54 | 8 | 0.00 | 0.0 | 13 | 88 | 837 | 8 |
+| 6° | across | 108 | 186 | 0.04 | 2.7 | 81 | 98 | 808 | 188 |
+| 6° | drag | 54 | 399 | 1.22 | 57.0 | 583 | 84 | 662 | 412 |
+| 10° | push | 54 | 3 | 0.00 | 0.0 | 4 | 43 | 868 | 3 |
+| 10° | across | 108 | 135 | 0.07 | 3.4 | 114 | 106 | 811 | 137 |
+| 10° | drag | 54 | 387 | 0.63 | 66.7 | 352 | 123 | 659 | 402 |
+| 15° | push | 54 | 0 | 0.00 | 0.0 | 2 | 19 | 877 | 0 |
+| 15° | across | 108 | 143 | 0.23 | 12.3 | 98 | 88 | 830 | 161 |
+| 15° | drag | 54 | 214 | 0.09 | 5.0 | 157 | 88 | 719 | 216 |
 
 At 10°, push sector, by setting (largest fiber end, W): plate 2.3, wall 1.1, pad 2.7.
 
-Worst cases rerun with 4x the rays in Cu, NAB and CuNi 90/10 (fiber end, W): plate low 0° az 0: Cu 18, NAB 17, CuNi90 18; plate low 3° az 90: Cu 183, NAB 178, CuNi90 178; plate low 6° az 90: Cu 400, NAB 392, CuNi90 392; plate low 10° az 90: Cu 331, NAB 323, CuNi90 325; plate tall 15° az 90: Cu 28, NAB 27, CuNi90 28; wall low 0° az 0: Cu 4, NAB 4, CuNi90 4; wall low 3° az 120: Cu 33, NAB 32, CuNi90 33; wall low 6° az 30: Cu 47, NAB 45, CuNi90 45; wall low 10° az 90: Cu 155, NAB 151, CuNi90 150; wall low 15° az 150: Cu 114, NAB 112, CuNi90 112; pad nominal 0° az 0: Cu 5, NAB 5, CuNi90 5; pad low 3° az 90: Cu 105, NAB 103, CuNi90 103; pad low 6° az 90: Cu 275, NAB 270, CuNi90 270; pad low 10° az 90: Cu 288, NAB 282, CuNi90 279; pad low 15° az 0: Cu 142, NAB 139, CuNi90 140.
+Worst cases rerun with 4x the rays in Cu, NAB and CuNi 90/10 (fiber end, W): plate low 0° az 0: Cu 18, NAB 17, CuNi90 18; plate low 3° az 90: Cu 183, NAB 178, CuNi90 178; plate low 6° az 90: Cu 400, NAB 392, CuNi90 392; plate low 10° az 90: Cu 331, NAB 323, CuNi90 325; plate tall 15° az 90: Cu 28, NAB 27, CuNi90 28; wall low 0° az 0: Cu 4, NAB 4, CuNi90 4; wall low 3° az 120: Cu 33, NAB 32, CuNi90 33; wall low 6° az 30: Cu 46, NAB 45, CuNi90 45; wall low 10° az 90: Cu 155, NAB 151, CuNi90 150; wall low 15° az 150: Cu 113, NAB 111, CuNi90 111; pad nominal 0° az 0: Cu 5, NAB 5, CuNi90 5; pad low 3° az 90: Cu 105, NAB 103, CuNi90 103; pad low 6° az 90: Cu 275, NAB 270, CuNi90 270; pad low 10° az 90: Cu 288, NAB 282, CuNi90 279; pad low 15° az 0: Cu 142, NAB 139, CuNi90 140.
 
 ### Realistic beads, head C (the CAD child's head (Edinburgh OE CL100, 2 inch))
 

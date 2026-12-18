@@ -64,7 +64,8 @@ scripts here, a sourced value (linked), or marked *estimate*.
 - **Heat.** A clean window warms 15 K from the forward beam alone. A fumed one (0.3 % absorbed a pass, *estimate*)
   warms about 440 K, conduction only.
   - The return at most doubles that, and pushing at 10° adds nothing.
-  - The copper nozzle absorbs at most 95 W, under 1 K on its cooling water.
+  - The copper nozzle absorbs at most 95 W on Head B and 144 W on Head C (a level head), under 1.5 K on its cooling
+    water.
   - 600-900 W leaves the head region into the chamber in every deposition case. Where it goes depends on the
     bead. On the CAD child's head, pushing at 10°, a low, wide bead sends up to 700 W onto the seal plate's
     underside, in a band 118-155 mm from the axis; that calls for a dump there, or a 15° tilt (at most 180 W). A
@@ -130,7 +131,7 @@ Christy), scaled to the melt-pool model's absorptances (`../../sim/meltpool/`). 
 polished, oxidized, hot solid and liquid. The liquid pool uses the high end, R 0.90 for Cu (*estimate*); NAB and
 CuNi 90/10 come within 3 % of Cu in every rerun.
 
-**Checks** (`python check.py`, all pass, 25 s):
+**Checks** (`python check.py`, all pass, about 20 s):
 
 - the materials match the melt-pool model, and energy closes in 12 cases;
 - a mirror at the focus, and a dome centered on the focus, send exactly the closed-form power back to the fiber end
@@ -141,7 +142,10 @@ CuNi 90/10 come within 3 % of Cu in every rerun.
   collimated ray crosses the axis at the set focus, for all three heads with ideal and real lenses;
 - the real biconvex train with a low-NA fiber gives the closed-form cat's eye (958.8 W against 958.8 W);
 - tilt sign and azimuth don't matter on a flat plate;
-- bead hits lie on the surface, with no self-hits.
+- bead hits lie on the surface, with no self-hits;
+- the rough-surface sampler: its facets' RMS slope is the σ asked for, and at 75° incidence the area-weighted
+  mean slope matches its closed form within one standard error, with no draw falling back to the mean normal
+  (the sampler before the second review's fix missed it by 130 standard errors at σ 0.5).
 
 An independent review of the tracer (a separate agent with the code and no conclusions) checked the biconvex
 geometry, the cover glass, the forward-ghost floor, the frame rotations and the window model. Its fixes are in.
@@ -371,7 +375,7 @@ From `run_design.py` ([`out/design.md`](out/design.md)), which reruns the cases 
     alone, and needs replacing before it gets there. The return can double its load in a bad case.
 - **Nozzle.** It absorbs at most 95 W (a flat polished plate at 6-10°), which raises its 1.5 L/min cooling water by
   0.9 K. In deposition, it absorbs at most 17 W pushing at 10°, and up to 107 W dragging. On Head C it takes up to
-  125 W (a level head).
+  144 W (a level head over a bead), 1.4 K on its water.
 - **Head walls (Head B).** The worst is 789 W on the lower tube, from a polished plate at 3°; dragging at 6-10° puts
   280-310 W there. Nothing in the push sector at 10° puts more than 9 W on a wall.
 - **Head C's drawer.** Head C is the CAD child's head: a 34 mm bore in the nozzle holder runs 85 mm up to the
@@ -763,7 +767,7 @@ New for copper DED:
 | File | What it does | Time |
 |---|---|---|
 | `head.py`, `surfaces.py`, `powder.py`, `materials.py` | the tracer, the work surfaces, the powder bed, the optical constants | |
-| `check.py` | the checks above | 25 s |
+| `check.py` | the checks above | about 20 s |
 | `run_flat.py` | flat cold plates: 5 alloys and 316 stainless, 4 finishes, 5 tilts, both focus signs, ideal and real lenses | 6-10 min |
 | `run_pool_scan.py` | smooth pool caps: 15 radii × 11 offsets × 2 widths × 5 tilts × 2 focus signs, then the worst again with real lenses | 20 min |
 | `run_bead.py` | realistic beads: 3 settings × 3 shapes × 2 focus signs × 5 tilts × 12 directions; worst cases again in NAB and CuNi 90/10 | 7 min |

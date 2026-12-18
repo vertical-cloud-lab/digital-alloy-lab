@@ -452,94 +452,94 @@
    "alpha_m2s": 9.313469136719901e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.035,
-     "cladding": 1.331,
-     "fiber_end": 29.082,
-     "head_walls": 34.851,
-     "window": 0.188,
-     "nozzle": 42.794,
-     "chamber": 742.922
+     "core": 0.009,
+     "cladding": 0.574,
+     "fiber_end": 23.242,
+     "head_walls": 32.727,
+     "window": 0.164,
+     "nozzle": 41.279,
+     "chamber": 753.464
     },
     "+19/3": {
-     "core": 0.009,
-     "cladding": 0.783,
-     "fiber_end": 24.642,
-     "head_walls": 38.682,
-     "window": 0.186,
-     "nozzle": 42.723,
-     "chamber": 743.682
+     "core": 0.017,
+     "cladding": 0.592,
+     "fiber_end": 22.767,
+     "head_walls": 32.056,
+     "window": 0.161,
+     "nozzle": 40.887,
+     "chamber": 755.179
     },
     "+19/6": {
      "core": 0.009,
-     "cladding": 0.539,
-     "fiber_end": 24.424,
-     "head_walls": 32.606,
-     "window": 0.168,
-     "nozzle": 41.586,
-     "chamber": 751.72
+     "cladding": 0.583,
+     "fiber_end": 22.541,
+     "head_walls": 31.196,
+     "window": 0.158,
+     "nozzle": 39.256,
+     "chamber": 758.995
     },
     "+19/10": {
-     "core": 0.009,
-     "cladding": 0.644,
-     "fiber_end": 21.551,
-     "head_walls": 31.012,
-     "window": 0.153,
-     "nozzle": 38.277,
-     "chamber": 761.542
+     "core": 0.017,
+     "cladding": 0.731,
+     "fiber_end": 20.821,
+     "head_walls": 29.708,
+     "window": 0.147,
+     "nozzle": 36.559,
+     "chamber": 766.555
     },
     "+19/15": {
      "core": 0.0,
-     "cladding": 0.478,
-     "fiber_end": 17.661,
-     "head_walls": 25.318,
-     "window": 0.125,
-     "nozzle": 32.28,
-     "chamber": 780.861
+     "cladding": 0.487,
+     "fiber_end": 17.883,
+     "head_walls": 24.442,
+     "window": 0.123,
+     "nozzle": 31.034,
+     "chamber": 783.627
     },
     "-19/0": {
      "core": 0.009,
-     "cladding": 1.2,
-     "fiber_end": 35.794,
-     "head_walls": 28.013,
-     "window": 0.188,
-     "nozzle": 43.028,
-     "chamber": 742.604
+     "cladding": 0.705,
+     "fiber_end": 29.616,
+     "head_walls": 26.798,
+     "window": 0.166,
+     "nozzle": 41.043,
+     "chamber": 753.418
     },
     "-19/3": {
-     "core": 0.009,
-     "cladding": 0.94,
-     "fiber_end": 31.193,
-     "head_walls": 31.283,
-     "window": 0.184,
-     "nozzle": 42.946,
-     "chamber": 743.983
+     "core": 0.0,
+     "cladding": 0.809,
+     "fiber_end": 29.632,
+     "head_walls": 26.118,
+     "window": 0.164,
+     "nozzle": 41.267,
+     "chamber": 753.584
     },
     "-19/6": {
      "core": 0.009,
-     "cladding": 1.035,
-     "fiber_end": 32.152,
-     "head_walls": 26.303,
-     "window": 0.171,
-     "nozzle": 41.336,
-     "chamber": 750.785
+     "cladding": 0.992,
+     "fiber_end": 28.759,
+     "head_walls": 24.827,
+     "window": 0.157,
+     "nozzle": 39.496,
+     "chamber": 758.698
     },
     "-19/10": {
      "core": 0.0,
-     "cladding": 0.835,
-     "fiber_end": 28.583,
-     "head_walls": 24.079,
-     "window": 0.153,
-     "nozzle": 38.088,
-     "chamber": 761.714
+     "cladding": 0.687,
+     "fiber_end": 27.508,
+     "head_walls": 23.316,
+     "window": 0.148,
+     "nozzle": 36.754,
+     "chamber": 765.887
     },
     "-19/15": {
-     "core": 0.009,
-     "cladding": 0.731,
-     "fiber_end": 23.628,
-     "head_walls": 20.232,
-     "window": 0.128,
-     "nozzle": 32.261,
-     "chamber": 779.921
+     "core": 0.017,
+     "cladding": 0.67,
+     "fiber_end": 22.895,
+     "head_walls": 19.469,
+     "window": 0.123,
+     "nozzle": 31.162,
+     "chamber": 783.258
     }
    }
   },
@@ -560,94 +560,94 @@
    "alpha_m2s": 8.638774592154277e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.035,
-     "cladding": 1.331,
-     "fiber_end": 29.082,
-     "head_walls": 34.851,
-     "window": 0.188,
-     "nozzle": 42.794,
-     "chamber": 742.922
+     "core": 0.009,
+     "cladding": 0.574,
+     "fiber_end": 23.242,
+     "head_walls": 32.727,
+     "window": 0.164,
+     "nozzle": 41.279,
+     "chamber": 753.464
     },
     "+19/3": {
-     "core": 0.009,
-     "cladding": 0.783,
-     "fiber_end": 24.642,
-     "head_walls": 38.682,
-     "window": 0.186,
-     "nozzle": 42.723,
-     "chamber": 743.682
+     "core": 0.017,
+     "cladding": 0.592,
+     "fiber_end": 22.767,
+     "head_walls": 32.056,
+     "window": 0.161,
+     "nozzle": 40.887,
+     "chamber": 755.179
     },
     "+19/6": {
      "core": 0.009,
-     "cladding": 0.539,
-     "fiber_end": 24.424,
-     "head_walls": 32.606,
-     "window": 0.168,
-     "nozzle": 41.586,
-     "chamber": 751.72
+     "cladding": 0.583,
+     "fiber_end": 22.541,
+     "head_walls": 31.196,
+     "window": 0.158,
+     "nozzle": 39.256,
+     "chamber": 758.995
     },
     "+19/10": {
-     "core": 0.009,
-     "cladding": 0.644,
-     "fiber_end": 21.551,
-     "head_walls": 31.012,
-     "window": 0.153,
-     "nozzle": 38.277,
-     "chamber": 761.542
+     "core": 0.017,
+     "cladding": 0.731,
+     "fiber_end": 20.821,
+     "head_walls": 29.708,
+     "window": 0.147,
+     "nozzle": 36.559,
+     "chamber": 766.555
     },
     "+19/15": {
      "core": 0.0,
-     "cladding": 0.478,
-     "fiber_end": 17.661,
-     "head_walls": 25.318,
-     "window": 0.125,
-     "nozzle": 32.28,
-     "chamber": 780.861
+     "cladding": 0.487,
+     "fiber_end": 17.883,
+     "head_walls": 24.442,
+     "window": 0.123,
+     "nozzle": 31.034,
+     "chamber": 783.627
     },
     "-19/0": {
      "core": 0.009,
-     "cladding": 1.2,
-     "fiber_end": 35.794,
-     "head_walls": 28.013,
-     "window": 0.188,
-     "nozzle": 43.028,
-     "chamber": 742.604
+     "cladding": 0.705,
+     "fiber_end": 29.616,
+     "head_walls": 26.798,
+     "window": 0.166,
+     "nozzle": 41.043,
+     "chamber": 753.418
     },
     "-19/3": {
-     "core": 0.009,
-     "cladding": 0.94,
-     "fiber_end": 31.193,
-     "head_walls": 31.283,
-     "window": 0.184,
-     "nozzle": 42.946,
-     "chamber": 743.983
+     "core": 0.0,
+     "cladding": 0.809,
+     "fiber_end": 29.632,
+     "head_walls": 26.118,
+     "window": 0.164,
+     "nozzle": 41.267,
+     "chamber": 753.584
     },
     "-19/6": {
      "core": 0.009,
-     "cladding": 1.035,
-     "fiber_end": 32.152,
-     "head_walls": 26.303,
-     "window": 0.171,
-     "nozzle": 41.336,
-     "chamber": 750.785
+     "cladding": 0.992,
+     "fiber_end": 28.759,
+     "head_walls": 24.827,
+     "window": 0.157,
+     "nozzle": 39.496,
+     "chamber": 758.698
     },
     "-19/10": {
      "core": 0.0,
-     "cladding": 0.835,
-     "fiber_end": 28.583,
-     "head_walls": 24.079,
-     "window": 0.153,
-     "nozzle": 38.088,
-     "chamber": 761.714
+     "cladding": 0.687,
+     "fiber_end": 27.508,
+     "head_walls": 23.316,
+     "window": 0.148,
+     "nozzle": 36.754,
+     "chamber": 765.887
     },
     "-19/15": {
-     "core": 0.009,
-     "cladding": 0.731,
-     "fiber_end": 23.628,
-     "head_walls": 20.232,
-     "window": 0.128,
-     "nozzle": 32.261,
-     "chamber": 779.921
+     "core": 0.017,
+     "cladding": 0.67,
+     "fiber_end": 22.895,
+     "head_walls": 19.469,
+     "window": 0.123,
+     "nozzle": 31.162,
+     "chamber": 783.258
     }
    }
   },
@@ -1100,94 +1100,94 @@
    "alpha_m2s": 2.343413641263017e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.008,
-     "cladding": 1.265,
-     "fiber_end": 27.202,
-     "head_walls": 32.566,
-     "window": 0.175,
-     "nozzle": 40.169,
-     "chamber": 686.497
+     "core": 0.0,
+     "cladding": 0.534,
+     "fiber_end": 20.762,
+     "head_walls": 31.278,
+     "window": 0.152,
+     "nozzle": 38.661,
+     "chamber": 697.33
     },
     "+19/3": {
      "core": 0.0,
-     "cladding": 0.6,
-     "fiber_end": 23.089,
-     "head_walls": 36.104,
-     "window": 0.173,
-     "nozzle": 40.127,
-     "chamber": 687.356
+     "cladding": 0.518,
+     "fiber_end": 22.079,
+     "head_walls": 30.486,
+     "window": 0.153,
+     "nozzle": 38.526,
+     "chamber": 697.034
     },
     "+19/6": {
      "core": 0.008,
-     "cladding": 0.616,
-     "fiber_end": 24.061,
-     "head_walls": 31.172,
-     "window": 0.162,
-     "nozzle": 39.3,
-     "chamber": 692.763
+     "cladding": 0.608,
+     "fiber_end": 21.722,
+     "head_walls": 29.785,
+     "window": 0.151,
+     "nozzle": 37.279,
+     "chamber": 700.628
     },
     "+19/10": {
-     "core": 0.016,
-     "cladding": 0.509,
-     "fiber_end": 20.113,
-     "head_walls": 28.568,
-     "window": 0.141,
-     "nozzle": 35.616,
-     "chamber": 706.438
+     "core": 0.008,
+     "cladding": 0.468,
+     "fiber_end": 19.33,
+     "head_walls": 27.466,
+     "window": 0.136,
+     "nozzle": 34.23,
+     "chamber": 711.239
     },
     "+19/15": {
      "core": 0.0,
-     "cladding": 0.312,
-     "fiber_end": 17.016,
-     "head_walls": 24.948,
-     "window": 0.121,
-     "nozzle": 30.09,
-     "chamber": 724.164
+     "cladding": 0.411,
+     "fiber_end": 16.266,
+     "head_walls": 24.495,
+     "window": 0.117,
+     "nozzle": 28.995,
+     "chamber": 727.488
     },
     "-19/0": {
      "core": 0.0,
-     "cladding": 1.158,
-     "fiber_end": 34.814,
-     "head_walls": 26.193,
-     "window": 0.179,
-     "nozzle": 40.608,
-     "chamber": 684.516
+     "cladding": 0.92,
+     "fiber_end": 28.673,
+     "head_walls": 24.626,
+     "window": 0.155,
+     "nozzle": 38.491,
+     "chamber": 696.585
     },
     "-19/3": {
-     "core": 0.041,
-     "cladding": 1.019,
-     "fiber_end": 30.323,
-     "head_walls": 28.934,
-     "window": 0.175,
-     "nozzle": 40.083,
-     "chamber": 687.298
+     "core": 0.025,
+     "cladding": 0.764,
+     "fiber_end": 28.7,
+     "head_walls": 23.738,
+     "window": 0.154,
+     "nozzle": 38.775,
+     "chamber": 696.798
     },
     "-19/6": {
      "core": 0.008,
-     "cladding": 0.83,
-     "fiber_end": 30.477,
-     "head_walls": 25.555,
-     "window": 0.164,
-     "nozzle": 39.271,
-     "chamber": 692.028
+     "cladding": 0.707,
+     "fiber_end": 27.151,
+     "head_walls": 25.063,
+     "window": 0.152,
+     "nozzle": 37.262,
+     "chamber": 699.941
     },
     "-19/10": {
-     "core": 0.033,
-     "cladding": 0.674,
-     "fiber_end": 26.293,
-     "head_walls": 22.359,
-     "window": 0.142,
-     "nozzle": 35.863,
-     "chamber": 705.982
+     "core": 0.025,
+     "cladding": 0.633,
+     "fiber_end": 25.031,
+     "head_walls": 21.743,
+     "window": 0.136,
+     "nozzle": 34.269,
+     "chamber": 711.061
     },
     "-19/15": {
      "core": 0.008,
-     "cladding": 0.641,
-     "fiber_end": 22.672,
-     "head_walls": 19.776,
-     "window": 0.124,
-     "nozzle": 30.127,
-     "chamber": 723.471
+     "cladding": 0.559,
+     "fiber_end": 21.692,
+     "head_walls": 19.191,
+     "window": 0.119,
+     "nozzle": 29.145,
+     "chamber": 727.01
     }
    }
   },
@@ -1208,94 +1208,94 @@
    "alpha_m2s": 2.5709868263378002e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.008,
-     "cladding": 1.265,
-     "fiber_end": 27.202,
-     "head_walls": 32.566,
-     "window": 0.175,
-     "nozzle": 40.169,
-     "chamber": 686.497
+     "core": 0.0,
+     "cladding": 0.534,
+     "fiber_end": 20.762,
+     "head_walls": 31.278,
+     "window": 0.152,
+     "nozzle": 38.661,
+     "chamber": 697.33
     },
     "+19/3": {
      "core": 0.0,
-     "cladding": 0.6,
-     "fiber_end": 23.089,
-     "head_walls": 36.104,
-     "window": 0.173,
-     "nozzle": 40.127,
-     "chamber": 687.356
+     "cladding": 0.518,
+     "fiber_end": 22.079,
+     "head_walls": 30.486,
+     "window": 0.153,
+     "nozzle": 38.526,
+     "chamber": 697.034
     },
     "+19/6": {
      "core": 0.008,
-     "cladding": 0.616,
-     "fiber_end": 24.061,
-     "head_walls": 31.172,
-     "window": 0.162,
-     "nozzle": 39.3,
-     "chamber": 692.763
+     "cladding": 0.608,
+     "fiber_end": 21.722,
+     "head_walls": 29.785,
+     "window": 0.151,
+     "nozzle": 37.279,
+     "chamber": 700.628
     },
     "+19/10": {
-     "core": 0.016,
-     "cladding": 0.509,
-     "fiber_end": 20.113,
-     "head_walls": 28.568,
-     "window": 0.141,
-     "nozzle": 35.616,
-     "chamber": 706.438
+     "core": 0.008,
+     "cladding": 0.468,
+     "fiber_end": 19.33,
+     "head_walls": 27.466,
+     "window": 0.136,
+     "nozzle": 34.23,
+     "chamber": 711.239
     },
     "+19/15": {
      "core": 0.0,
-     "cladding": 0.312,
-     "fiber_end": 17.016,
-     "head_walls": 24.948,
-     "window": 0.121,
-     "nozzle": 30.09,
-     "chamber": 724.164
+     "cladding": 0.411,
+     "fiber_end": 16.266,
+     "head_walls": 24.495,
+     "window": 0.117,
+     "nozzle": 28.995,
+     "chamber": 727.488
     },
     "-19/0": {
      "core": 0.0,
-     "cladding": 1.158,
-     "fiber_end": 34.814,
-     "head_walls": 26.193,
-     "window": 0.179,
-     "nozzle": 40.608,
-     "chamber": 684.516
+     "cladding": 0.92,
+     "fiber_end": 28.673,
+     "head_walls": 24.626,
+     "window": 0.155,
+     "nozzle": 38.491,
+     "chamber": 696.585
     },
     "-19/3": {
-     "core": 0.041,
-     "cladding": 1.019,
-     "fiber_end": 30.323,
-     "head_walls": 28.934,
-     "window": 0.175,
-     "nozzle": 40.083,
-     "chamber": 687.298
+     "core": 0.025,
+     "cladding": 0.764,
+     "fiber_end": 28.7,
+     "head_walls": 23.738,
+     "window": 0.154,
+     "nozzle": 38.775,
+     "chamber": 696.798
     },
     "-19/6": {
      "core": 0.008,
-     "cladding": 0.83,
-     "fiber_end": 30.477,
-     "head_walls": 25.555,
-     "window": 0.164,
-     "nozzle": 39.271,
-     "chamber": 692.028
+     "cladding": 0.707,
+     "fiber_end": 27.151,
+     "head_walls": 25.063,
+     "window": 0.152,
+     "nozzle": 37.262,
+     "chamber": 699.941
     },
     "-19/10": {
-     "core": 0.033,
-     "cladding": 0.674,
-     "fiber_end": 26.293,
-     "head_walls": 22.359,
-     "window": 0.142,
-     "nozzle": 35.863,
-     "chamber": 705.982
+     "core": 0.025,
+     "cladding": 0.633,
+     "fiber_end": 25.031,
+     "head_walls": 21.743,
+     "window": 0.136,
+     "nozzle": 34.269,
+     "chamber": 711.061
     },
     "-19/15": {
      "core": 0.008,
-     "cladding": 0.641,
-     "fiber_end": 22.672,
-     "head_walls": 19.776,
-     "window": 0.124,
-     "nozzle": 30.127,
-     "chamber": 723.471
+     "cladding": 0.559,
+     "fiber_end": 21.692,
+     "head_walls": 19.191,
+     "window": 0.119,
+     "nozzle": 29.145,
+     "chamber": 727.01
     }
    }
   },
@@ -1748,94 +1748,94 @@
    "alpha_m2s": 2.0013951337488678e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.016,
-     "cladding": 1.323,
-     "fiber_end": 27.416,
-     "head_walls": 32.756,
-     "window": 0.176,
-     "nozzle": 40.367,
-     "chamber": 685.728
+     "core": 0.008,
+     "cladding": 0.654,
+     "fiber_end": 22.196,
+     "head_walls": 30.774,
+     "window": 0.154,
+     "nozzle": 38.738,
+     "chamber": 696.277
     },
     "+19/3": {
-     "core": 0.041,
-     "cladding": 0.764,
-     "fiber_end": 23.415,
-     "head_walls": 36.974,
-     "window": 0.177,
-     "nozzle": 39.871,
-     "chamber": 686.72
+     "core": 0.016,
+     "cladding": 0.674,
+     "fiber_end": 21.736,
+     "head_walls": 31.115,
+     "window": 0.154,
+     "nozzle": 38.25,
+     "chamber": 697.51
     },
     "+19/6": {
      "core": 0.0,
-     "cladding": 0.526,
-     "fiber_end": 22.683,
-     "head_walls": 32.307,
-     "window": 0.16,
-     "nozzle": 38.848,
-     "chamber": 694.153
+     "cladding": 0.592,
+     "fiber_end": 20.389,
+     "head_walls": 30.076,
+     "window": 0.146,
+     "nozzle": 37.039,
+     "chamber": 702.111
     },
     "+19/10": {
-     "core": 0.008,
-     "cladding": 0.46,
-     "fiber_end": 20.736,
-     "head_walls": 29.701,
-     "window": 0.146,
-     "nozzle": 35.931,
-     "chamber": 704.178
+     "core": 0.0,
+     "cladding": 0.411,
+     "fiber_end": 19.909,
+     "head_walls": 28.181,
+     "window": 0.139,
+     "nozzle": 34.478,
+     "chamber": 709.452
     },
     "+19/15": {
-     "core": 0.025,
-     "cladding": 0.419,
-     "fiber_end": 17.302,
-     "head_walls": 24.494,
-     "window": 0.121,
-     "nozzle": 30.08,
-     "chamber": 724.199
+     "core": 0.016,
+     "cladding": 0.378,
+     "fiber_end": 16.583,
+     "head_walls": 24.704,
+     "window": 0.12,
+     "nozzle": 29.298,
+     "chamber": 726.349
     },
     "-19/0": {
-     "core": 0.016,
-     "cladding": 1.043,
-     "fiber_end": 35.011,
-     "head_walls": 25.935,
-     "window": 0.179,
-     "nozzle": 40.682,
-     "chamber": 684.281
+     "core": 0.0,
+     "cladding": 0.797,
+     "fiber_end": 28.438,
+     "head_walls": 25.173,
+     "window": 0.157,
+     "nozzle": 39.028,
+     "chamber": 694.958
     },
     "-19/3": {
      "core": 0.0,
-     "cladding": 1.093,
-     "fiber_end": 30.055,
-     "head_walls": 30.079,
-     "window": 0.176,
-     "nozzle": 40.105,
-     "chamber": 686.186
+     "cladding": 0.838,
+     "fiber_end": 28.991,
+     "head_walls": 24.527,
+     "window": 0.156,
+     "nozzle": 38.413,
+     "chamber": 696.253
     },
     "-19/6": {
      "core": 0.008,
-     "cladding": 0.624,
-     "fiber_end": 30.918,
-     "head_walls": 24.456,
-     "window": 0.163,
-     "nozzle": 38.9,
-     "chamber": 693.651
+     "cladding": 0.608,
+     "fiber_end": 27.409,
+     "head_walls": 23.2,
+     "window": 0.148,
+     "nozzle": 37.288,
+     "chamber": 701.451
     },
     "-19/10": {
-     "core": 0.0,
-     "cladding": 0.69,
-     "fiber_end": 26.342,
-     "head_walls": 23.297,
-     "window": 0.144,
-     "nozzle": 35.892,
-     "chamber": 704.854
+     "core": 0.016,
+     "cladding": 0.592,
+     "fiber_end": 25.661,
+     "head_walls": 22.474,
+     "window": 0.14,
+     "nozzle": 34.435,
+     "chamber": 709.42
     },
     "-19/15": {
-     "core": 0.016,
-     "cladding": 0.476,
-     "fiber_end": 22.801,
-     "head_walls": 19.984,
-     "window": 0.124,
-     "nozzle": 30.503,
-     "chamber": 722.356
+     "core": 0.008,
+     "cladding": 0.575,
+     "fiber_end": 21.942,
+     "head_walls": 18.999,
+     "window": 0.119,
+     "nozzle": 29.463,
+     "chamber": 726.266
     }
    }
   },
@@ -1856,94 +1856,94 @@
    "alpha_m2s": 2.1274212178681366e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.016,
-     "cladding": 1.323,
-     "fiber_end": 27.416,
-     "head_walls": 32.756,
-     "window": 0.176,
-     "nozzle": 40.367,
-     "chamber": 685.728
+     "core": 0.008,
+     "cladding": 0.654,
+     "fiber_end": 22.196,
+     "head_walls": 30.774,
+     "window": 0.154,
+     "nozzle": 38.738,
+     "chamber": 696.277
     },
     "+19/3": {
-     "core": 0.041,
-     "cladding": 0.764,
-     "fiber_end": 23.415,
-     "head_walls": 36.974,
-     "window": 0.177,
-     "nozzle": 39.871,
-     "chamber": 686.72
+     "core": 0.016,
+     "cladding": 0.674,
+     "fiber_end": 21.736,
+     "head_walls": 31.115,
+     "window": 0.154,
+     "nozzle": 38.25,
+     "chamber": 697.51
     },
     "+19/6": {
      "core": 0.0,
-     "cladding": 0.526,
-     "fiber_end": 22.683,
-     "head_walls": 32.307,
-     "window": 0.16,
-     "nozzle": 38.848,
-     "chamber": 694.153
+     "cladding": 0.592,
+     "fiber_end": 20.389,
+     "head_walls": 30.076,
+     "window": 0.146,
+     "nozzle": 37.039,
+     "chamber": 702.111
     },
     "+19/10": {
-     "core": 0.008,
-     "cladding": 0.46,
-     "fiber_end": 20.736,
-     "head_walls": 29.701,
-     "window": 0.146,
-     "nozzle": 35.931,
-     "chamber": 704.178
+     "core": 0.0,
+     "cladding": 0.411,
+     "fiber_end": 19.909,
+     "head_walls": 28.181,
+     "window": 0.139,
+     "nozzle": 34.478,
+     "chamber": 709.452
     },
     "+19/15": {
-     "core": 0.025,
-     "cladding": 0.419,
-     "fiber_end": 17.302,
-     "head_walls": 24.494,
-     "window": 0.121,
-     "nozzle": 30.08,
-     "chamber": 724.199
+     "core": 0.016,
+     "cladding": 0.378,
+     "fiber_end": 16.583,
+     "head_walls": 24.704,
+     "window": 0.12,
+     "nozzle": 29.298,
+     "chamber": 726.349
     },
     "-19/0": {
-     "core": 0.016,
-     "cladding": 1.043,
-     "fiber_end": 35.011,
-     "head_walls": 25.935,
-     "window": 0.179,
-     "nozzle": 40.682,
-     "chamber": 684.281
+     "core": 0.0,
+     "cladding": 0.797,
+     "fiber_end": 28.438,
+     "head_walls": 25.173,
+     "window": 0.157,
+     "nozzle": 39.028,
+     "chamber": 694.958
     },
     "-19/3": {
      "core": 0.0,
-     "cladding": 1.093,
-     "fiber_end": 30.055,
-     "head_walls": 30.079,
-     "window": 0.176,
-     "nozzle": 40.105,
-     "chamber": 686.186
+     "cladding": 0.838,
+     "fiber_end": 28.991,
+     "head_walls": 24.527,
+     "window": 0.156,
+     "nozzle": 38.413,
+     "chamber": 696.253
     },
     "-19/6": {
      "core": 0.008,
-     "cladding": 0.624,
-     "fiber_end": 30.918,
-     "head_walls": 24.456,
-     "window": 0.163,
-     "nozzle": 38.9,
-     "chamber": 693.651
+     "cladding": 0.608,
+     "fiber_end": 27.409,
+     "head_walls": 23.2,
+     "window": 0.148,
+     "nozzle": 37.288,
+     "chamber": 701.451
     },
     "-19/10": {
-     "core": 0.0,
-     "cladding": 0.69,
-     "fiber_end": 26.342,
-     "head_walls": 23.297,
-     "window": 0.144,
-     "nozzle": 35.892,
-     "chamber": 704.854
+     "core": 0.016,
+     "cladding": 0.592,
+     "fiber_end": 25.661,
+     "head_walls": 22.474,
+     "window": 0.14,
+     "nozzle": 34.435,
+     "chamber": 709.42
     },
     "-19/15": {
-     "core": 0.016,
-     "cladding": 0.476,
-     "fiber_end": 22.801,
-     "head_walls": 19.984,
-     "window": 0.124,
-     "nozzle": 30.503,
-     "chamber": 722.356
+     "core": 0.008,
+     "cladding": 0.575,
+     "fiber_end": 21.942,
+     "head_walls": 18.999,
+     "window": 0.119,
+     "nozzle": 29.463,
+     "chamber": 726.266
     }
    }
   },
@@ -2396,94 +2396,94 @@
    "alpha_m2s": 1.5021526124318004e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.039,
-     "cladding": 1.361,
-     "fiber_end": 26.22,
-     "head_walls": 30.495,
-     "window": 0.166,
-     "nozzle": 37.546,
-     "chamber": 631.348
+     "core": 0.008,
+     "cladding": 0.623,
+     "fiber_end": 20.515,
+     "head_walls": 28.779,
+     "window": 0.144,
+     "nozzle": 36.164,
+     "chamber": 641.988
     },
     "+19/3": {
      "core": 0.0,
-     "cladding": 0.719,
-     "fiber_end": 21.529,
-     "head_walls": 33.786,
-     "window": 0.162,
-     "nozzle": 37.2,
-     "chamber": 633.612
+     "cladding": 0.565,
+     "fiber_end": 20.97,
+     "head_walls": 28.762,
+     "window": 0.145,
+     "nozzle": 35.688,
+     "chamber": 642.706
     },
     "+19/6": {
      "core": 0.0,
-     "cladding": 0.588,
-     "fiber_end": 22.51,
-     "head_walls": 28.691,
-     "window": 0.149,
-     "nozzle": 36.556,
-     "chamber": 639.248
+     "cladding": 0.449,
+     "fiber_end": 20.018,
+     "head_walls": 27.708,
+     "window": 0.139,
+     "nozzle": 34.693,
+     "chamber": 647.22
     },
     "+19/10": {
-     "core": 0.0,
-     "cladding": 0.456,
-     "fiber_end": 18.627,
-     "head_walls": 27.555,
-     "window": 0.134,
-     "nozzle": 33.629,
-     "chamber": 650.61
+     "core": 0.008,
+     "cladding": 0.417,
+     "fiber_end": 17.84,
+     "head_walls": 26.751,
+     "window": 0.129,
+     "nozzle": 32.238,
+     "chamber": 655.472
     },
     "+19/15": {
-     "core": 0.008,
-     "cladding": 0.518,
-     "fiber_end": 16.691,
-     "head_walls": 23.06,
-     "window": 0.115,
-     "nozzle": 28.263,
-     "chamber": 669.55
+     "core": 0.0,
+     "cladding": 0.479,
+     "fiber_end": 16.053,
+     "head_walls": 22.606,
+     "window": 0.111,
+     "nozzle": 27.465,
+     "chamber": 672.529
     },
     "-19/0": {
-     "core": 0.031,
-     "cladding": 1.083,
-     "fiber_end": 32.713,
-     "head_walls": 24.35,
-     "window": 0.168,
-     "nozzle": 37.741,
-     "chamber": 630.479
+     "core": 0.023,
+     "cladding": 0.711,
+     "fiber_end": 26.615,
+     "head_walls": 22.633,
+     "window": 0.144,
+     "nozzle": 36.287,
+     "chamber": 641.604
     },
     "-19/3": {
-     "core": 0.039,
-     "cladding": 0.673,
-     "fiber_end": 27.772,
-     "head_walls": 27.87,
-     "window": 0.163,
-     "nozzle": 37.497,
-     "chamber": 632.416
+     "core": 0.031,
+     "cladding": 0.619,
+     "fiber_end": 26.413,
+     "head_walls": 23.019,
+     "window": 0.144,
+     "nozzle": 36.088,
+     "chamber": 641.913
     },
     "-19/6": {
      "core": 0.0,
-     "cladding": 0.711,
-     "fiber_end": 28.668,
-     "head_walls": 23.223,
-     "window": 0.152,
-     "nozzle": 36.582,
-     "chamber": 638.399
+     "cladding": 0.735,
+     "fiber_end": 26.631,
+     "head_walls": 21.832,
+     "window": 0.142,
+     "nozzle": 34.918,
+     "chamber": 645.656
     },
     "-19/10": {
-     "core": 0.015,
-     "cladding": 0.789,
-     "fiber_end": 25.429,
-     "head_walls": 21.298,
-     "window": 0.137,
-     "nozzle": 33.52,
-     "chamber": 650.214
+     "core": 0.023,
+     "cladding": 0.665,
+     "fiber_end": 24.297,
+     "head_walls": 20.702,
+     "window": 0.131,
+     "nozzle": 32.107,
+     "chamber": 655.385
     },
     "-19/15": {
-     "core": 0.0,
-     "cladding": 0.58,
-     "fiber_end": 21.263,
-     "head_walls": 18.659,
-     "window": 0.116,
-     "nozzle": 28.532,
-     "chamber": 668.476
+     "core": 0.023,
+     "cladding": 0.634,
+     "fiber_end": 20.856,
+     "head_walls": 18.248,
+     "window": 0.113,
+     "nozzle": 27.669,
+     "chamber": 671.531
     }
    }
   },
@@ -2504,94 +2504,94 @@
    "alpha_m2s": 1.664406633599451e-05,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.039,
-     "cladding": 1.361,
-     "fiber_end": 26.22,
-     "head_walls": 30.495,
-     "window": 0.166,
-     "nozzle": 37.546,
-     "chamber": 631.348
+     "core": 0.008,
+     "cladding": 0.623,
+     "fiber_end": 20.515,
+     "head_walls": 28.779,
+     "window": 0.144,
+     "nozzle": 36.164,
+     "chamber": 641.988
     },
     "+19/3": {
      "core": 0.0,
-     "cladding": 0.719,
-     "fiber_end": 21.529,
-     "head_walls": 33.786,
-     "window": 0.162,
-     "nozzle": 37.2,
-     "chamber": 633.612
+     "cladding": 0.565,
+     "fiber_end": 20.97,
+     "head_walls": 28.762,
+     "window": 0.145,
+     "nozzle": 35.688,
+     "chamber": 642.706
     },
     "+19/6": {
      "core": 0.0,
-     "cladding": 0.588,
-     "fiber_end": 22.51,
-     "head_walls": 28.691,
-     "window": 0.149,
-     "nozzle": 36.556,
-     "chamber": 639.248
+     "cladding": 0.449,
+     "fiber_end": 20.018,
+     "head_walls": 27.708,
+     "window": 0.139,
+     "nozzle": 34.693,
+     "chamber": 647.22
     },
     "+19/10": {
-     "core": 0.0,
-     "cladding": 0.456,
-     "fiber_end": 18.627,
-     "head_walls": 27.555,
-     "window": 0.134,
-     "nozzle": 33.629,
-     "chamber": 650.61
+     "core": 0.008,
+     "cladding": 0.417,
+     "fiber_end": 17.84,
+     "head_walls": 26.751,
+     "window": 0.129,
+     "nozzle": 32.238,
+     "chamber": 655.472
     },
     "+19/15": {
-     "core": 0.008,
-     "cladding": 0.518,
-     "fiber_end": 16.691,
-     "head_walls": 23.06,
-     "window": 0.115,
-     "nozzle": 28.263,
-     "chamber": 669.55
+     "core": 0.0,
+     "cladding": 0.479,
+     "fiber_end": 16.053,
+     "head_walls": 22.606,
+     "window": 0.111,
+     "nozzle": 27.465,
+     "chamber": 672.529
     },
     "-19/0": {
-     "core": 0.031,
-     "cladding": 1.083,
-     "fiber_end": 32.713,
-     "head_walls": 24.35,
-     "window": 0.168,
-     "nozzle": 37.741,
-     "chamber": 630.479
+     "core": 0.023,
+     "cladding": 0.711,
+     "fiber_end": 26.615,
+     "head_walls": 22.633,
+     "window": 0.144,
+     "nozzle": 36.287,
+     "chamber": 641.604
     },
     "-19/3": {
-     "core": 0.039,
-     "cladding": 0.673,
-     "fiber_end": 27.772,
-     "head_walls": 27.87,
-     "window": 0.163,
-     "nozzle": 37.497,
-     "chamber": 632.416
+     "core": 0.031,
+     "cladding": 0.619,
+     "fiber_end": 26.413,
+     "head_walls": 23.019,
+     "window": 0.144,
+     "nozzle": 36.088,
+     "chamber": 641.913
     },
     "-19/6": {
      "core": 0.0,
-     "cladding": 0.711,
-     "fiber_end": 28.668,
-     "head_walls": 23.223,
-     "window": 0.152,
-     "nozzle": 36.582,
-     "chamber": 638.399
+     "cladding": 0.735,
+     "fiber_end": 26.631,
+     "head_walls": 21.832,
+     "window": 0.142,
+     "nozzle": 34.918,
+     "chamber": 645.656
     },
     "-19/10": {
-     "core": 0.015,
-     "cladding": 0.789,
-     "fiber_end": 25.429,
-     "head_walls": 21.298,
-     "window": 0.137,
-     "nozzle": 33.52,
-     "chamber": 650.214
+     "core": 0.023,
+     "cladding": 0.665,
+     "fiber_end": 24.297,
+     "head_walls": 20.702,
+     "window": 0.131,
+     "nozzle": 32.107,
+     "chamber": 655.385
     },
     "-19/15": {
-     "core": 0.0,
-     "cladding": 0.58,
-     "fiber_end": 21.263,
-     "head_walls": 18.659,
-     "window": 0.116,
-     "nozzle": 28.532,
-     "chamber": 668.476
+     "core": 0.023,
+     "cladding": 0.634,
+     "fiber_end": 20.856,
+     "head_walls": 18.248,
+     "window": 0.113,
+     "nozzle": 27.669,
+     "chamber": 671.531
     }
    }
   },
@@ -2828,94 +2828,94 @@
    "alpha_m2s": 5.108490017872035e-06,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.003,
-     "cladding": 0.48,
-     "fiber_end": 11.268,
-     "head_walls": 14.394,
-     "window": 0.072,
-     "nozzle": 15.461,
-     "chamber": 223.618
+     "core": 0.0,
+     "cladding": 0.22,
+     "fiber_end": 9.063,
+     "head_walls": 13.529,
+     "window": 0.062,
+     "nozzle": 14.861,
+     "chamber": 230.143
     },
     "+19/3": {
      "core": 0.003,
-     "cladding": 0.22,
-     "fiber_end": 9.336,
-     "head_walls": 15.908,
-     "window": 0.071,
-     "nozzle": 15.394,
-     "chamber": 224.454
+     "cladding": 0.233,
+     "fiber_end": 8.983,
+     "head_walls": 13.337,
+     "window": 0.062,
+     "nozzle": 14.788,
+     "chamber": 230.548
     },
     "+19/6": {
      "core": 0.0,
-     "cladding": 0.233,
-     "fiber_end": 9.876,
-     "head_walls": 14.182,
-     "window": 0.066,
-     "nozzle": 15.041,
-     "chamber": 228.227
+     "cladding": 0.216,
+     "fiber_end": 8.577,
+     "head_walls": 13.527,
+     "window": 0.06,
+     "nozzle": 14.213,
+     "chamber": 234.566
     },
     "+19/10": {
-     "core": 0.007,
-     "cladding": 0.159,
-     "fiber_end": 8.359,
-     "head_walls": 12.368,
-     "window": 0.057,
-     "nozzle": 13.88,
-     "chamber": 237.455
+     "core": 0.003,
+     "cladding": 0.156,
+     "fiber_end": 7.945,
+     "head_walls": 11.842,
+     "window": 0.054,
+     "nozzle": 13.283,
+     "chamber": 241.84
     },
     "+19/15": {
-     "core": 0.003,
-     "cladding": 0.196,
-     "fiber_end": 7.117,
-     "head_walls": 11.035,
-     "window": 0.049,
-     "nozzle": 11.806,
-     "chamber": 252.468
+     "core": 0.0,
+     "cladding": 0.159,
+     "fiber_end": 6.914,
+     "head_walls": 10.844,
+     "window": 0.048,
+     "nozzle": 11.405,
+     "chamber": 255.103
     },
     "-19/0": {
      "core": 0.013,
-     "cladding": 0.497,
-     "fiber_end": 14.433,
-     "head_walls": 11.147,
-     "window": 0.072,
-     "nozzle": 15.368,
-     "chamber": 224.304
+     "cladding": 0.281,
+     "fiber_end": 11.774,
+     "head_walls": 10.824,
+     "window": 0.063,
+     "nozzle": 14.799,
+     "chamber": 230.611
     },
     "-19/3": {
-     "core": 0.013,
-     "cladding": 0.348,
-     "fiber_end": 12.752,
-     "head_walls": 12.696,
-     "window": 0.071,
-     "nozzle": 15.332,
-     "chamber": 224.788
+     "core": 0.01,
+     "cladding": 0.352,
+     "fiber_end": 11.85,
+     "head_walls": 10.866,
+     "window": 0.063,
+     "nozzle": 14.718,
+     "chamber": 230.915
     },
     "-19/6": {
      "core": 0.007,
-     "cladding": 0.294,
-     "fiber_end": 12.24,
-     "head_walls": 10.789,
-     "window": 0.064,
-     "nozzle": 15.032,
-     "chamber": 228.528
+     "cladding": 0.298,
+     "fiber_end": 11.147,
+     "head_walls": 10.428,
+     "window": 0.06,
+     "nozzle": 14.33,
+     "chamber": 233.88
     },
     "-19/10": {
-     "core": 0.007,
-     "cladding": 0.338,
-     "fiber_end": 10.96,
-     "head_walls": 10.35,
-     "window": 0.058,
-     "nozzle": 13.877,
-     "chamber": 237.148
+     "core": 0.003,
+     "cladding": 0.287,
+     "fiber_end": 10.443,
+     "head_walls": 10.003,
+     "window": 0.056,
+     "nozzle": 13.315,
+     "chamber": 241.28
     },
     "-19/15": {
-     "core": 0.003,
-     "cladding": 0.261,
-     "fiber_end": 9.323,
-     "head_walls": 8.95,
-     "window": 0.049,
-     "nozzle": 11.967,
-     "chamber": 251.375
+     "core": 0.0,
+     "cladding": 0.23,
+     "fiber_end": 9.231,
+     "head_walls": 8.735,
+     "window": 0.048,
+     "nozzle": 11.614,
+     "chamber": 253.632
     }
    }
   },
@@ -2936,94 +2936,94 @@
    "alpha_m2s": 5.5644552094893075e-06,
    "returns_1kW": {
     "+19/0": {
-     "core": 0.003,
-     "cladding": 0.48,
-     "fiber_end": 11.268,
-     "head_walls": 14.394,
-     "window": 0.072,
-     "nozzle": 15.461,
-     "chamber": 223.618
+     "core": 0.0,
+     "cladding": 0.22,
+     "fiber_end": 9.063,
+     "head_walls": 13.529,
+     "window": 0.062,
+     "nozzle": 14.861,
+     "chamber": 230.143
     },
     "+19/3": {
      "core": 0.003,
-     "cladding": 0.22,
-     "fiber_end": 9.336,
-     "head_walls": 15.908,
-     "window": 0.071,
-     "nozzle": 15.394,
-     "chamber": 224.454
+     "cladding": 0.233,
+     "fiber_end": 8.983,
+     "head_walls": 13.337,
+     "window": 0.062,
+     "nozzle": 14.788,
+     "chamber": 230.548
     },
     "+19/6": {
      "core": 0.0,
-     "cladding": 0.233,
-     "fiber_end": 9.876,
-     "head_walls": 14.182,
-     "window": 0.066,
-     "nozzle": 15.041,
-     "chamber": 228.227
+     "cladding": 0.216,
+     "fiber_end": 8.577,
+     "head_walls": 13.527,
+     "window": 0.06,
+     "nozzle": 14.213,
+     "chamber": 234.566
     },
     "+19/10": {
-     "core": 0.007,
-     "cladding": 0.159,
-     "fiber_end": 8.359,
-     "head_walls": 12.368,
-     "window": 0.057,
-     "nozzle": 13.88,
-     "chamber": 237.455
+     "core": 0.003,
+     "cladding": 0.156,
+     "fiber_end": 7.945,
+     "head_walls": 11.842,
+     "window": 0.054,
+     "nozzle": 13.283,
+     "chamber": 241.84
     },
     "+19/15": {
-     "core": 0.003,
-     "cladding": 0.196,
-     "fiber_end": 7.117,
-     "head_walls": 11.035,
-     "window": 0.049,
-     "nozzle": 11.806,
-     "chamber": 252.468
+     "core": 0.0,
+     "cladding": 0.159,
+     "fiber_end": 6.914,
+     "head_walls": 10.844,
+     "window": 0.048,
+     "nozzle": 11.405,
+     "chamber": 255.103
     },
     "-19/0": {
      "core": 0.013,
-     "cladding": 0.497,
-     "fiber_end": 14.433,
-     "head_walls": 11.147,
-     "window": 0.072,
-     "nozzle": 15.368,
-     "chamber": 224.304
+     "cladding": 0.281,
+     "fiber_end": 11.774,
+     "head_walls": 10.824,
+     "window": 0.063,
+     "nozzle": 14.799,
+     "chamber": 230.611
     },
     "-19/3": {
-     "core": 0.013,
-     "cladding": 0.348,
-     "fiber_end": 12.752,
-     "head_walls": 12.696,
-     "window": 0.071,
-     "nozzle": 15.332,
-     "chamber": 224.788
+     "core": 0.01,
+     "cladding": 0.352,
+     "fiber_end": 11.85,
+     "head_walls": 10.866,
+     "window": 0.063,
+     "nozzle": 14.718,
+     "chamber": 230.915
     },
     "-19/6": {
      "core": 0.007,
-     "cladding": 0.294,
-     "fiber_end": 12.24,
-     "head_walls": 10.789,
-     "window": 0.064,
-     "nozzle": 15.032,
-     "chamber": 228.528
+     "cladding": 0.298,
+     "fiber_end": 11.147,
+     "head_walls": 10.428,
+     "window": 0.06,
+     "nozzle": 14.33,
+     "chamber": 233.88
     },
     "-19/10": {
-     "core": 0.007,
-     "cladding": 0.338,
-     "fiber_end": 10.96,
-     "head_walls": 10.35,
-     "window": 0.058,
-     "nozzle": 13.877,
-     "chamber": 237.148
+     "core": 0.003,
+     "cladding": 0.287,
+     "fiber_end": 10.443,
+     "head_walls": 10.003,
+     "window": 0.056,
+     "nozzle": 13.315,
+     "chamber": 241.28
     },
     "-19/15": {
-     "core": 0.003,
-     "cladding": 0.261,
-     "fiber_end": 9.323,
-     "head_walls": 8.95,
-     "window": 0.049,
-     "nozzle": 11.967,
-     "chamber": 251.375
+     "core": 0.0,
+     "cladding": 0.23,
+     "fiber_end": 9.231,
+     "head_walls": 8.735,
+     "window": 0.048,
+     "nozzle": 11.614,
+     "chamber": 253.632
     }
    }
   }

@@ -344,6 +344,38 @@ def check_heightfield():
        f"{self_hits} of {n_ref} reflected rays re-hit within 1 um")
 
 
+def check_facets():
+    """The rough-surface facet sampler (Work._facets). At normal incidence its facets' RMS total slope is the sigma
+    asked for. At grazing incidence each facet is drawn in proportion to the area it shows the ray, so the mean slope
+    along the plane of incidence has a closed form: with p ~ N(0, s^2) per axis (s = sigma / sqrt 2) and weight
+    max(cos i + p sin i, 0), E[p] = (a s phi(c) + b s^2 (c phi(c) + Q(c))) / (a Q(c) + b s phi(c)), a = cos i,
+    b = sin i, c = -a / (b s), Q the upper normal tail. The sampler before the 2026-12-18 fix missed it by 130
+    standard errors at 75 deg and sigma 0.5 (0.239 against 0.309), and fell back to the mean normal for 0.3-0.9 %
+    of draws."""
+    print("\nfacet sampler")
+    w = S.Work()
+    w.rng = np.random.default_rng(1)
+    n = 200_000
+    n0 = np.tile([0.0, 0.0, 1.0], (n, 1))
+    sig = 0.05
+    m = w._facets(np.tile([0.0, 0.0, -1.0], (n, 1)), n0, np.full(n, sig))
+    rms = math.sqrt(np.mean((m[:, 0] ** 2 + m[:, 1] ** 2) / m[:, 2] ** 2))
+    ok("facets: RMS slope at normal incidence", abs(rms / sig - 1) < 0.02, f"{rms:.4f} for sigma {sig}")
+    for th_deg, sig in ((75, 0.2), (75, 0.5)):
+        th = math.radians(th_deg)
+        a, b, s = math.cos(th), math.sin(th), sig / math.sqrt(2.0)
+        c = -a / (b * s)
+        phi, Q = math.exp(-c * c / 2) / math.sqrt(2 * math.pi), 0.5 * math.erfc(c / math.sqrt(2))
+        exact = (a * s * phi + b * s * s * (c * phi + Q)) / (a * Q + b * s * phi)
+        m = w._facets(np.tile([b, 0.0, -a], (n, 1)), n0, np.full(n, sig))
+        p = -m[:, 0] / m[:, 2]
+        se = p.std() / math.sqrt(n)
+        fell = np.mean(np.all(m == n0, axis=1))
+        ok(f"facets: area-weighted mean slope, {th_deg} deg, sigma {sig}", abs(p.mean() - exact) < 4 * se,
+           f"{p.mean():.4f} vs {exact:.4f} exact (standard error {se:.4f})")
+        ok(f"facets: no draw falls back to the mean normal, {th_deg} deg, sigma {sig}", fell < 1e-4, f"{fell:.1e}")
+
+
 if __name__ == "__main__":
     check_materials()
     check_energy()
@@ -353,5 +385,6 @@ if __name__ == "__main__":
     check_layout()
     check_symmetry()
     check_heightfield()
+    check_facets()
     print("\nall checks pass" if not FAILS else f"\nFAILED: {FAILS}")
     sys.exit(1 if FAILS else 0)
