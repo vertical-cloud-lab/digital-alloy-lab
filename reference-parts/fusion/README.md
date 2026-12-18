@@ -76,9 +76,9 @@ of this repository (tag `reference-parts-fusion`; a draft's link changes when it
 [`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
 The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
 The current zip (2026-12-18, after the upgrades of the DTT grid, the DIII-D lithium CPS and tungsten tiles, the ITER
-beam, the KAERI mock-up, Sandia's cathode and both EPOS frames, the redrawn TU/e - DIFFER target, the new APOLLO
-flow plate and the new ITER ICRF strap) holds all 51 parts and the 52 pieces cut from 47 of them: 206 files, 109 MB
-zipped, sha256 `7ecefa5a4b43e3c2f5d69064523cc2264a1d60966c26ecf7bd8e69a7b83e98f1`.
+beam, the KAERI mock-up, Sandia's cathode and both EPOS frames, the redrawn TU/e - DIFFER target, and the new APOLLO
+flow plate, ITER ICRF strap and ASIPP blanket mock-up) holds all 52 parts and the 53 pieces cut from 48 of them: 210
+files, 109 MB zipped, sha256 `83881a7e8e96b634c24bdbc582a1f6bc733bc68622b53ea0bd29188a724ddb04`.
 
 ## Where the tools came from
 
