@@ -68,7 +68,9 @@ def test_lid_opened_mid_scan_is_held_then_resumed(rig):
     assert seen and all(p <= z3 + 1e-9 for p in seen) and 0.0 in seen       # homed, then up to layer 3 only
     # SAFETY RESET and LASER START by hand again
     prompts = [e["code"] for e in r.log.events if e["kind"] == "prompt"]
-    assert prompts.count("safety_reset") == 2 and prompts.count("laser_start") == 2 and "HOLD" in prompts
+    assert prompts.count("laser_start") == 2 and "HOLD" in prompts
+    # the lid had opened the chain already, so no key turn: SAFETY RESET in the hold, then LASER START in arm()
+    assert prompts[prompts.index("HOLD"):] == ["HOLD", "RESUME_RESET", "laser_start"]
 
 
 def test_hold_is_off_by_default(rig):

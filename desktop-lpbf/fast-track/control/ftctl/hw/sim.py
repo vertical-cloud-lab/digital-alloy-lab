@@ -132,6 +132,7 @@ class SimWorld:
         self._timers: List[tuple] = []
         self._layer_hooks: Dict[int, List[Callable]] = {}
         self.operator_delay_s = 3.0
+        self.answers_key_off = True        # False: nobody at the machine turns the key for a resume (a remote resume)
 
     # --------------------------------------------------------------- fault injection and the simulated operator
     def at(self, t: float, fn: Callable) -> None:
@@ -152,6 +153,9 @@ class SimWorld:
             self.at(t, lambda w: w.press_pump_start())
         elif kind == "hold" and self.auto_resume_s is not None:
             self.at(self.clock.now() + self.auto_resume_s, lambda w: w.press_resume())
+        elif kind == "resume_key_off" and self.answers_key_off:     # issue 490 review: the resume's key turn
+            self.at(t, lambda w: setattr(w, "key_on", False))
+            self.at(t + 1.0, lambda w: setattr(w, "key_on", True))
 
     def press_reset(self):
         if self.chain_closed():

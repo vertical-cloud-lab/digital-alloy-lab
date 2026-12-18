@@ -52,7 +52,7 @@ from .field import check_layer as field_check_layer, check_program as field_chec
 from .hw.interfaces import Machine
 from .logger import BuildLog
 from .hw.sht45 import dew_point_C
-from .runlock import RunLock
+from .runlock import RunLock, write_durably
 from .scanprog import ScanProgram
 from .states import S, StateMachine
 from .stroke import StrokeWatch
@@ -140,6 +140,7 @@ class Supervisor:
         self._recoater_homed = False
         self.hold_request: Optional[str] = None
         self.resume_request = False
+        self._chain_watch = False       # a resume's chain, closed by hand, must stay closed until armed (_check)
         self.held = False
         self.holds = []                 # one dict a hold: layer, code, message, t_start, t_end, s
         self._holds_on: Dict[int, int] = {}
@@ -184,11 +185,17 @@ class Supervisor:
         print(f"[operator] {kind}: see the prompt in the log")
 
     def set_out(self, name: str, on: bool) -> None:
+        """Write one of the Pi's outputs. An off is recorded before the write: if it doesn't reach the Pi (its watchdog
+        drops the outputs it owns), the record still says off, so _reassert_outputs never turns it back on."""
+        on = bool(on)
+        was = self.outputs.get(name, False)
+        if not on:
+            self.outputs[name] = False
         self.m.io.set(name, on)
-        if name == "TRACE_SAMPLE" and bool(on) != self.outputs.get(name, False):
+        if name == "TRACE_SAMPLE" and on != was:
             self._trace_t = self.clock.now() if on else None
             self._trace_open_ppm = self._trace_max = None
-        self.outputs[name] = bool(on)
+        self.outputs[name] = on
 
     def ask(self, kind: str, message: str, cond: Callable[[], bool], timeout: float) -> None:
         self.log.event("prompt", kind, message)
@@ -361,9 +368,10 @@ class Supervisor:
         elif self._battery_since is not None:
             self._battery_since = None
             self.log.event("info", "MAINS_BACK", "the UPS is off battery")
-        if self.hold_request and self._in_build and not self.held:
-            why, self.hold_request = self.hold_request, None
-            raise Fault(Code.OPERATOR_HOLD, why, t)
+        if self._chain_watch and not self.armed and not s["SAFETY_OK"]:
+            # issue 490 review: a resume closed the chain by hand before anything moved, and it stays closed until
+            # the laser is armed again: the box opened in the resume's purge, heat or home holds the build again
+            raise self._chain_fault(t, s)
         if t - self._t_dew >= 10.0:
             self._t_dew = t
             self._dew(t, s, arming=False)
@@ -630,6 +638,7 @@ class Supervisor:
             self.set_out("VIBRATOR", True)
         else:
             off["t"] = t_on
+        done = False
         try:
             if pulse and mo.dose_s is not None:
                 self.after(mo.dose_s, brake)
@@ -639,9 +648,19 @@ class Supervisor:
                 raise Fault(Code.INTERNAL_ERROR, f"parked dose: the vibrator still on {lead:.2f} s after it went on",
                             self.clock.now())
             self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed, watch="spread")
+            done = True
         finally:
             self._oneshots = [o for o in self._oneshots if o[1] is not brake]
-            self.set_out("VIBRATOR", False)
+            try:
+                self.set_out("VIBRATOR", False)
+            except Exception as e:                               # noqa: BLE001
+                # the Pi isn't answering (its watchdog drops the vibrator). Raised only if nothing else is: the fault
+                # already on its way out (IO_LINK_LOST, say) is the one to hold or stop on (issue 490 review)
+                if done:
+                    raise Fault(Code.IO_LINK_LOST, f"the vibrator's off didn't reach the Pi: {e}",
+                                self.clock.now()) from e
+                self.log.event("error", "VIBRATOR_OFF", f"the vibrator's off didn't reach the Pi ({e!r}); its "
+                                                        "watchdog drops it")
         return off.get("t", self.clock.now()) - t_on
 
     def heaters(self, on: bool) -> None:
@@ -680,6 +699,8 @@ class Supervisor:
         t0 = self.clock.now()
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.set_out("ARGON", True)
+        if resume_layer is not None and not g.loop:     # a resume: the purge's flow replaces the hold's idle flow
+            self.set_out("ARGON_LOW", False)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
 
@@ -746,8 +767,12 @@ class Supervisor:
                    f"home both stages hot, then the piston to layer {resume_layer}'s height, {z0:.3f} mm")
         if resume_layer is not None and self._drift_api() and self._recoater_homed:
             self._recoater_drift("before the resume's home", judge=False)
-        self.m.piston.home(wait=False)
-        self.m.recoater.home(wait=False)
+        self._clear_latches("start-up" if resume_layer is None else f"the resume of layer {resume_layer}")
+        for ax in (self.m.piston, self.m.recoater):
+            try:
+                ax.home(wait=False)
+            except RuntimeError as e:                   # the controller refused the home (hw/stepdir.py: ER ...)
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {e}", self.clock.now()) from e
         self._recoater_homed = True
         if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
             raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
@@ -757,6 +782,20 @@ class Supervisor:
         self.arm()
         self.sm.go(S.READY, "armed")
         self.times["startup_s"] = self.clock.now() - t0
+
+    def _clear_latches(self, why: str) -> None:
+        """A stage's latched faults (Axis.LATCHES: the screw piston's FA, FE, FW, FH) would refuse or fault its home
+        (issue 490 review). They are cleared where a person is at the machine: at start-up, or in a resume whose chain
+        was closed by hand. A cause still there latches again at once (the CL42T's ALM), and the home fails on it."""
+        for ax in (self.m.piston, self.m.recoater):
+            latches = getattr(ax, "LATCHES", ())
+            if not latches or not hasattr(ax, "clear_flags"):
+                continue
+            bad = sorted(f for f in ax.flags() if f in latches)
+            if bad:
+                ax.clear_flags()
+                self.log.event("warning", "STAGE_LATCH_CLEARED", f"{ax.name}: {', '.join(bad)} cleared at {why} "
+                               f"({ax.describe_flags(bad) if hasattr(ax, 'describe_flags') else bad})")
 
     def layer_z(self, k: int) -> float:
         return self.cfg.motion.piston_build_start_mm - (k + 1) * self.prog.layer_mm
@@ -823,6 +862,7 @@ class Supervisor:
         if not (hs.get("power") and hs.get("temp")):
             raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}", self.clock.now())
         self.armed = True
+        self._chain_watch = False
         self.log.event("armed", "EMON", "emission enabled; the RTC5's LASERON gates the beam")
 
     # ------------------------------------------------------------------ the layer loop
@@ -1012,15 +1052,19 @@ class Supervisor:
                         resume, first = False, True        # the hopper is at the left park again
                     self._layer(k, first)
                 except Fault as f:
-                    if not self._holdable(f, k):
+                    if self._last_scanned(k, i, len(layers)) or not self._holdable(f, k):
                         raise
+                    if self._scanned(k):                     # only the dwell after k's scan was cut: on with k + 1
+                        i += 1
                     self._hold(f, k, layers[i:])
                     resume = True
                     continue
                 except Exception as e:                       # noqa: BLE001 (a device's own exception)
                     f = Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now())
-                    if not self._holdable(f, k):
+                    if self._last_scanned(k, i, len(layers)) or not self._holdable(f, k):
                         raise
+                    if self._scanned(k):
+                        i += 1
                     self._hold(f, k, layers[i:])
                     resume = True
                     continue
@@ -1030,6 +1074,16 @@ class Supervisor:
         finally:
             self._in_build = False
         self.sm.go(S.DONE, "all layers scanned")
+
+    def _scanned(self, k: int) -> bool:
+        """Layer k's scan has finished (its row is complete): a fault now is in the dwell after it."""
+        return self.row is not None and self.row.get("layer") == k and bool(self.row.get("complete"))
+
+    def _last_scanned(self, k: int, i: int, n: int) -> bool:
+        """The build's last layer is scanned: a fault in the dwell after it ends the build, with no layer left to hold
+        for (HELD only goes on to PURGE). A held build otherwise goes on with k's next layer once k is scanned (issue
+        490 review: a fault in the dwell after a scan made the resume scan the whole layer again)."""
+        return self._scanned(k) and i + 1 >= n
 
     def _block_offset(self) -> None:
         th = self.cfg.thermal
@@ -1044,6 +1098,9 @@ class Supervisor:
         lm = self.prog.layer_mm
         if self.stop_request == "graceful":
             raise Fault(Code.OPERATOR_STOP, "graceful stop between layers", self.clock.now())
+        if self.hold_request and not self.held:          # issue 490: a person's hold, at the layer boundary
+            why, self.hold_request = self.hold_request, None
+            raise Fault(Code.OPERATOR_HOLD, why, self.clock.now())
         layer = self.prog.layer(k)
         z = self.layer_z(k)
         if z < mo.piston_min_mm:
@@ -1231,6 +1288,18 @@ class Supervisor:
         if r and self.row is not None:
             self.row["scope_samples"] = float(r.get("samples", 0))
 
+    def _rec_abort(self, k: int) -> None:
+        """A hold or a safe stop: stop the PicoScope's stream now, without _rec_stop's post_s wait (issue 490 review:
+        that wait polls, the poll raised the same fault again, and the stream was left running through the hold)."""
+        rec = self.m.recorder
+        if rec is None or not self._rec_armed:
+            return
+        self._rec_armed = False
+        try:
+            rec.stop(k, self.clock.now())
+        except Exception as e:                                    # noqa: BLE001
+            self._warn("RECORDER", f"layer {k}: the PicoScope didn't stop cleanly ({e!r})")
+
     # ------------------------------------------------------------------ issue 490: hold and resume
     def request_hold(self, why: str = "a person asked for a hold") -> None:
         """Hold the build at the next poll (OPERATOR_HOLD), as a fault in Hold.codes would. Ignored (with a warning)
@@ -1272,22 +1341,38 @@ class Supervisor:
         return True
 
     def _hold(self, f: Fault, k: int, remaining) -> None:
-        """Hold: the beam off and the list stopped, the stages and the vibrator stopped, the argon at the idle flow
-        (the loop at rest), the heaters on while O2 < Hold.heat_max_ppm; then wait for a person. Returns when a resume
-        is asked for; raises (ending the build) on a stop, a fault in the hold, Hold.timeout_s, or the UPS's
-        shutdown_after_s on battery."""
+        """Hold: the beam off and the list stopped, the stages and the vibrator stopped, the PicoScope stopped, the argon
+        at the idle flow (the loop at rest), the heaters on while O2 < Hold.heat_max_ppm; then wait for a person.
+
+        Returns once a resume has been asked for (`python -m ftctl resume`, or request_resume()) and finished by hand at
+        the machine: the key turned off, so SAFETY_OK and LASER_PS_ACTIVE both read low, then the chain closed again
+        with SAFETY RESET (_gate_step). Only then does anything move, heat up or emit again; arm() then asks for LASER
+        START. Raises (ending the build) on a stop, a fault in the hold, Hold.timeout_s, the UPS's shutdown_after_s on
+        battery, or an EMOFF the laser didn't take. remaining starts at the layer to do next: k itself, or the one
+        after it when k's scan had finished and only the dwell after it was cut short (build())."""
         h, g, ups = self.cfg.hold, self.cfg.gas, self.cfg.ups
         t0 = self.clock.now()
         f.t = f.t or t0
+        nxt = int(remaining[0]) if len(remaining) else None
         self._holds_on[k] = self._holds_on.get(k, 0) + 1
         self.fault = None
+        self._chain_watch = False
         self.log.event("fault", f.code.value, f.message, held=True, layer=k, **f.data)
         self.scanning = False
-        steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", lambda: self.m.laser.emission(False)),
+        self.resume_request = False
+        self._clear_request_file()                 # a request written before this hold is stale (issue 490 review)
+        emoff = {}
+
+        def emission_off():
+            try:
+                self.m.laser.emission(False)
+            except Exception as e:                               # noqa: BLE001
+                emoff["error"] = e
+                raise
+
+        steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", emission_off),
                  ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
-                 ("vibrator off", lambda: self.set_out("VIBRATOR", False))]
-        if self._rec_armed:
-            steps.append(("recorder.stop", lambda: self._rec_stop(k)))
+                 ("vibrator off", lambda: self.set_out("VIBRATOR", False)), ("recorder.stop", lambda: self._rec_abort(k))]
         if g.loop:
             steps.append(("the loop at rest", self._loop_rest))
         else:
@@ -1303,17 +1388,25 @@ class Supervisor:
             self.row.update(t_end=self.clock.now(), held=1.0)
             self.log.layer(self.row)
             self.row = None
+        if "error" in emoff:
+            # never hold for hours with emission perhaps still on: end the build (safe_stop sends EMOFF again)
+            raise Fault(Code.LASER_FAULT, f"the EMOFF of a hold on layer {k} didn't reach the laser "
+                                          f"({emoff['error']!r}), so the build ends instead ({f.code.value}: "
+                                          f"{f.message})", self.clock.now())
         self.held = True
-        self.sm.go(S.HELD, f"{f.code.value} on layer {k}")
-        rec = dict(layer=k, code=f.code.value, message=f.message, t_start=round(t0, 3))
+        if self.sm.state != S.HELD:
+            self.sm.go(S.HELD, f"{f.code.value} on layer {k}")
+        rec = dict(layer=k, code=f.code.value, message=f.message, t_start=round(t0, 3), next_layer=nxt)
         self.holds.append(rec)
         self._save_state("held", remaining, fault=f)
+        then = ("the layer is redone from its spread" if nxt == k else
+                f"layer {k} was scanned, so the build goes on with layer {nxt}")
         self.log.event("prompt", "HOLD", f"build held on layer {k}: {f.message}. Clear the cause, look at the last "
-                       "frame, then resume (python -m ftctl resume) or stop. The layer is redone from its spread; the "
-                       f"hold ends the build after {h.timeout_s / 3600:.1f} h")
+                       "frame, then resume (python -m ftctl resume; then, at the machine, the key off and on and SAFETY "
+                       f"RESET) or stop; {then}. The hold ends the build after {h.timeout_s / 3600:.1f} h")
         self.operator("hold")
-        self.resume_request = False
         lost_since = None
+        gate = None
         try:
             while True:
                 now = self.clock.now()
@@ -1331,19 +1424,38 @@ class Supervisor:
                     if now - lost_since > h.link_wait_s:
                         raise
                 self._run_due()
-                req = self._take_request()
-                if req == "resume":
-                    break
-                if req == "stop":
-                    raise Fault(Code.OPERATOR_STOP, f"stopped in the hold on layer {k}", now)
+                if lost_since is not None:
+                    # the Pi isn't answering: a stop is taken, a resume waits for the link (issue 490 review: one
+                    # taken with the link down failed in its first output write and ended the build)
+                    if self.stop_request:
+                        raise Fault(Code.OPERATOR_STOP, f"stopped in the hold on layer {k}", now)
+                    if gate is not None:
+                        self.log.event("warning", "RESUME_GATE", "the Pi stopped answering during the resume: once "
+                                                                 "it is back, ask for the resume again")
+                        gate = None
+                else:
+                    req = self._take_request()
+                    if req == "stop":
+                        raise Fault(Code.OPERATOR_STOP, f"stopped in the hold on layer {k}", now)
+                    if req == "resume" and gate is None:
+                        gate = self._gate_start(k)
+                    if gate is not None:
+                        if self._gate_step(gate):
+                            break
+                        if now - gate["t"] > h.gate_timeout_s:
+                            self.log.event("warning", "RESUME_GATE", f"the resume wasn't finished at the machine in "
+                                                                     f"{h.gate_timeout_s:.0f} s (the key off and on, "
+                                                                     "then SAFETY RESET): still held; ask again")
+                            gate = None
                 if (ups.fitted and self._battery_since is not None
                         and now - self._battery_since >= ups.shutdown_after_s):
                     raise Fault(Code.POWER_LOST, f"on battery for {now - self._battery_since:.0f} s: the build ends "
-                                                 "so the PC can shut down cleanly; resume from the state file", now)
+                                                 "so the computer can shut down cleanly; resume from the state file",
+                                now)
                 if ups.fitted and self._battery_since is not None and self.snap.get("LOW_BATTERY"):
                     raise Fault(Code.POWER_LOST, f"the UPS's battery is low after {now - self._battery_since:.0f} s "
-                                                 "on it: the build ends so the PC can shut down cleanly; resume from "
-                                                 "the state file", now)
+                                                 "on it: the build ends so the computer can shut down cleanly; resume "
+                                                 "from the state file", now)
                 if now - t0 >= h.timeout_s:
                     raise Fault(Code.HOLD_TIMEOUT, f"held {now - t0:.0f} s on layer {k} ({f.code.value}): past "
                                                    f"{h.timeout_s / 3600:.1f} h the part's properties may change "
@@ -1353,7 +1465,73 @@ class Supervisor:
             rec["t_end"] = round(self.clock.now(), 3)
             rec["s"] = round(rec["t_end"] - t0, 3)
         self.held = False
-        self.log.event("hold", "RESUME", f"layer {k}: resume asked for after {rec['s']:.0f} s")
+        self._chain_watch = True
+        self._clear_request_file()
+        self._save_state("resuming", remaining, fault=f)
+        self.log.event("hold", "RESUME", f"layer {k}: resumed after {rec['s']:.0f} s, the chain closed by hand")
+
+    def _clear_request_file(self) -> None:
+        try:
+            self.request_path.unlink()
+        except OSError:
+            pass
+
+    def _gate_start(self, k: int) -> dict:
+        """A resume asked for: the person at the machine turns the key off and on (unless the chain is open already, as
+        after the lid or the E-stop), then presses SAFETY RESET (_gate_step)."""
+        return dict(t=self.clock.now(), k=k, off=False, asked=False)
+
+    def _gate_step(self, gate: dict) -> bool:
+        """The resume's gate, on the last poll (issue 490 review): True once SAFETY_OK and LASER_PS_ACTIVE have both read
+        low (the key off, or the chain already open) and SAFETY_OK has then read high again (SAFETY RESET with the
+        lid, the beam tube, the E-stop and the key all closed). With the chilled-water loop, K6 is in the chain, so the
+        loop's pump runs first (its START, after a power cut). A remote resume alone moves nothing."""
+        s = self.snap
+        if not gate["off"]:
+            if s.get("SAFETY_OK") or s.get("LASER_PS_ACTIVE"):
+                if not gate["asked"]:
+                    gate["asked"] = True
+                    self.log.event("prompt", "RESUME_KEY_OFF", f"resume of layer {gate['k']}: at the machine, turn the "
+                                                               "key off (the chain and the laser's supply drop) and on "
+                                                               "again")
+                    self.operator("resume_key_off")
+                return False
+            gate["off"] = True
+        co = self.cfg.cooling
+        if co.water_loop and self.cfg.contacts.monitored and s.get("DI_OK", True):
+            if not s.get("PUMP_ON"):
+                if not gate.get("pump"):
+                    gate["pump"] = True
+                    self.log.event("prompt", "pump_start", "Start the chilled-water loop: press the pump's START (look "
+                                                           "in the drip tray first if it dropped)")
+                    self.operator("pump_start")
+                return False
+            if not s.get("WATER_OK") and self.clock.now() - gate.setdefault("t_pump", self.clock.now()) < 30.0:
+                return False                         # the flow switches, as in arm()
+        if not gate.get("reset"):
+            gate["reset"] = True
+            names = contacts_mod.open_contacts(s, self.cfg)
+            self.log.event("prompt", "RESUME_RESET", ("Open: " + "; ".join(names) + ". " if names else "")
+                           + "Close the lid and the beam tube, turn the key on, press SAFETY RESET")
+            self.operator("safety_reset")
+            return False
+        return bool(s.get("SAFETY_OK"))
+
+    def _await_gate(self, k: int) -> None:
+        """A build taken up from its state file (run(resume_layer=k)): the same gate, before anything moves or heats."""
+        h = self.cfg.hold
+        gate = self._gate_start(k)
+        while True:
+            self.poll()
+            if self._gate_step(gate):
+                break
+            if self.clock.now() - gate["t"] > h.gate_timeout_s:
+                raise Fault(Code.INTERLOCK_OPEN, f"the take-up of layer {k} wasn't finished at the machine in "
+                                                 f"{h.gate_timeout_s:.0f} s (the key off and on, then SAFETY RESET)",
+                            self.clock.now())
+            self.clock.sleep(h.poll_s)
+        self._chain_watch = True
+        self.log.event("hold", "RESUME", f"layer {k}: the chain closed by hand at the machine")
 
     def _hold_heaters(self) -> None:
         """In a hold: the heaters on only while the box's O2 (the percent sensor) is under Hold.heat_max_ppm."""
@@ -1369,6 +1547,9 @@ class Supervisor:
             self.log.event("hold", "HEAT_ON", f"O2 {ppm:.0f} ppm in the hold: heaters on")
 
     def _reassert_outputs(self) -> None:
+        """The Pi is back after a link loss in a hold: write each output as last set. The vibrator only ever goes off
+        here: its stroke ended with the hold, whatever the record says (issue 490 review)."""
+        self.outputs["VIBRATOR"] = False
         for name, on in list(self.outputs.items()):
             try:
                 self.m.io.set(name, on)
@@ -1376,14 +1557,13 @@ class Supervisor:
                 self.log.event("error", "REASSERT", f"{name}: {e}")
 
     def _resume(self, k: int) -> None:
-        """After a hold: purge back under o2_start_ppm, heat, home both stages hot, the piston to layer k's height,
-        SAFETY RESET and LASER START by hand (arm), READY; then the layer from its spread."""
+        """After a hold whose resume was finished by hand (_hold): purge back under o2_start_ppm, heat, home both stages
+        hot, the piston to layer k's height, LASER START by hand (arm: the key's turn dropped the laser's supply),
+        READY; then the layer from its spread. The chain is watched until the laser is armed (_chain_watch). The
+        purge's flow replaces the hold's idle flow in startup(), after the state has left HELD."""
         saved = dict(self.times)
         t0 = self.clock.now()
-        self.log.event("hold", "RESUMING", f"layer {k}: purge, heat, home hot, arm by hand, then the layer again")
-        if not self.cfg.gas.loop:                       # the purge's flow replaces the hold's idle flow
-            self.set_out("ARGON", True)
-            self.set_out("ARGON_LOW", False)
+        self.log.event("hold", "RESUMING", f"layer {k}: purge, heat, home hot, LASER START by hand, then the layer")
         self.startup(resume_layer=k)
         self._block_offset()
         self.times = saved
@@ -1401,9 +1581,7 @@ class Supervisor:
                  log_dir=str(self.log.dir), name=self.log.name,
                  fault=None if fault is None else dict(code=fault.code.value, message=fault.message))
         try:
-            tmp = self.state_path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(d, indent=1, default=str))
-            os.replace(tmp, self.state_path)
+            write_durably(self.state_path, json.dumps(d, indent=1, default=str))
         except OSError as e:
             self._warn("STATE_FILE", f"the state file wasn't written: {e}")
 
@@ -1468,8 +1646,8 @@ class Supervisor:
         if fault.code == Code.ROOM_O2_LOW:
             steps += [("argon off", lambda: self.set_out("ARGON", False)),
                       ("argon low off", lambda: self.set_out("ARGON_LOW", False))]
-        if self._rec_armed:
-            steps.insert(5, ("recorder.stop", lambda: self._rec_stop(-1 if self.row is None else self.row["layer"])))
+        if self._rec_armed:            # at once: _rec_stop's post_s wait polls, and the poll would raise again
+            steps.insert(5, ("recorder.stop", lambda: self._rec_abort(-1 if self.row is None else self.row["layer"])))
         for name, fn in steps:
             try:
                 fn()
@@ -1477,10 +1655,15 @@ class Supervisor:
                 self.log.event("error", "SAFE_STOP_STEP", f"{name}: {e}")
         self.armed = False
         self.held = False
+        self._chain_watch = False
         if self._plan is not None and self.sm.state not in (S.DONE, S.COOLDOWN, S.VENT, S.SAFE_TO_OPEN):
-            # issue 490: mid-build, so the state file says which layer to redo (python -m ftctl resume)
+            # issue 490: mid-build, so the state file says which layer to redo (python -m ftctl resume). A layer
+            # whose scan finished counts as done: only the dwell after it was cut (issue 490 review)
             k = self.row["layer"] if self.row is not None else None
             done = {int(r["layer"]) for r in self.log.layers if r.get("complete")}
+            if k is not None and self.row.get("complete"):
+                done.add(int(k))
+                k = None
             rem = [x for x in self._plan if x not in done] if k is None else self._plan[self._plan.index(k):]
             self._save_state("ended", rem, fault=fault)
         if self.row is not None:
@@ -1563,6 +1746,8 @@ class Supervisor:
         try:
             self.connect()
             self.check_recipe(layers)                      # before the purge, the heaters and arming
+            if startup and resume_layer is not None:
+                self._await_gate(resume_layer)             # a take-up: the key off and on and SAFETY RESET first
             if startup:
                 self.startup(resume_layer=resume_layer)
             t_b = self.clock.now()

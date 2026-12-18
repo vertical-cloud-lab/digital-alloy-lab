@@ -433,9 +433,11 @@ class Hold:
     """Hold and resume (issue 490; reliability/maintenance-plan.md "If the build is held"). After a fault in Hold.codes
     during the layer loop the build is held, not ended: the list stopped, EMOFF, the stages stopped, the argon on
     (the idle flow), the heaters on while the box O2 is under heat_max_ppm. A person clears the fault, looks at the
-    last camera frame and asks for the resume; the supervisor purges back under o2_start_ppm, heats, re-homes both
-    stages hot, asks for SAFETY RESET and LASER START by hand, and redoes the interrupted layer from its spread (the
-    plate at that layer's height; the part of a layer already scanned is scanned again). The layer and the pause go
+    last camera frame and asks for the resume, then turns the key off and on and presses SAFETY RESET at the machine
+    (within gate_timeout_s): nothing moves, heats or emits before that. The supervisor then purges back under
+    o2_start_ppm, heats, re-homes both stages hot, asks for LASER START by hand, and redoes the interrupted layer from
+    its spread (the plate at that layer's height; the part of a layer already scanned is scanned again). A fault in
+    the dwell after a layer's scan goes on with the next layer. The layer and the pause go
     in the log and the summary: keep held builds out of fatigue tests unless the mark is machined away.
     Off by default until the first builds and the LSO's and EHS's review: then every fault ends the build, as before."""
     enabled: bool = False
@@ -450,6 +452,8 @@ class Hold:
     link_wait_s: float = 300.0          # the Pi lost in a hold: wait this long for it (its service restarts) before
     #                                     ending the build (estimate)
     poll_s: float = 1.0                 # the hold's poll period
+    gate_timeout_s: float = 900.0       # a resume asked for must be finished at the machine within this (the key off
+    #                                     and on, then SAFETY RESET), or the build stays held (estimate)
 
 
 @dataclass
