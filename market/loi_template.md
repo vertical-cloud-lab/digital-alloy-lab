@@ -82,7 +82,9 @@ Sincerely,
   the memo's content, and company letters count only as support.
 - **NSF and DOE calls may allow only short letters.** NSF's PAPPG (24-1, II.D.2.i(iii)) limits letters of
   collaboration to the intent to collaborate, with no endorsement, and returns proposals with letters of support the
-  solicitation did not ask for ([PAPPG](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation)). The
+  solicitation did not ask for ([PAPPG](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation)). NSF
+  says its Guidance on Financial Assistance replaces PAPPG 24-1 in early 2027
+  ([NSF](https://nsf.gov/policies/pappg), read 18 Dec 2026); for later calls, check its letter rules. The
   lab's Genesis Mission application (DOE, DE-FOA-0003612, Apr 2026) could include only letters of commitment from
   team members and two-sentence letters of collaboration or access ("If your application ... is selected for
   funding ..., it is my intent to collaborate in this research by [one sentence]. Thank you for the opportunity to
