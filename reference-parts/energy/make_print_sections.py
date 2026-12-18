@@ -59,8 +59,8 @@ SECTIONS = {
          "an 11 mm slice of the five light-trapping tubes at full size"),
     ],
     "mcgill-nrc-premix-micromix-h2-injector-array": [
-        ("one-injector-24mm", "box", dict(x0=-12, x1=12, y0=-12, y1=12, z0=-0.5, z1=14.5), 1.0,
-         "one premix/micromix injector at full size with its bore and fuel passages, in the D40 circle"),
+        ("exit-wall-14mm", "box", dict(x0=3.0, x1=12.5, y0=-12.5, y1=12.5, z0=-14.5, z1=0.5), 1.0,
+         "a segment of the center injector's exit wall at full size: micromix gallery, 0.6 mm jets and the feed passage"),
     ],
     "ge-gt13e2-amp-first-stage-stator-heat-shield": [
         ("midaxial-slab-11mm", "box", dict(x0=-2.5, x1=25.5, y0=-52, y1=52, z0=-5.5, z1=5.5), 1.0,
