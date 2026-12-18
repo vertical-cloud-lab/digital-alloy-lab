@@ -15,13 +15,17 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 S = [
     Source("S1", "Robo-turtle receives species' first 3D printed jaw implant", "3D Printing Industry", "2015-05-14", "https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/", "copyrighted", "text; quotes: the 45-kg turtle / medical-grade titanium"),
     Source("S2", "Injured sea turtle gets his bite back", "NBC News", "2015-05", "https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251", "copyrighted", "read in full on 2026-12-18: CT scans of the skull, a custom-fitted titanium jaw and beak (quote: printed a custom-fitted jaw and beak out of titanium). The 18-bolt count is not in it: it came from a search snippet across other 2015 coverage"),
+    Source("S3", "3-D Printer Used To Create Titanium Turtle Jaw", "Scuba Diving", "2015-09-16",
+           "https://www.scubadiving.com/3-d-printer-used-to-create-titanium-turtle-jaw", "copyrighted",
+           "read on 2026-12-18 in the Wayback copy of 2025-08-21: a series of 18 titanium bolts fixes the "
+           "prosthesis to the remaining jaw bone; two-and-a-half hour surgery"),
 ]
 d = {
     "len": Dim(55.0, "est.: beak length of a 45 kg loggerhead (head about 100 mm wide)", "+-25 %"),
     "wid": Dim(80.0, "est.: beak width at the base", "+-25 %"),
     "height": Dim(32.0, "est.: beak height", "+-25 %"),
     "wall": Dim(3.0, "est.: shell wall", "+-1 mm"),
-    "n_bolts": Dim(18, "search snippet across 2015 coverage (a series of 18 titanium bolts); not in S2, read in full", "exact", unit="count"),
+    "n_bolts": Dim(18, "S3 (stated): a series of 18 titanium bolts connects the prosthesis to the remaining bone", "exact", unit="count"),
     "bolt_hole": Dim(3.0, "est.: bolt hole diameter", "+-0.8 mm"),
     "flange_t": Dim(5.0, "est.: rear flange thickness", "+-1.5 mm"),
 }
@@ -62,19 +66,19 @@ part = Part(
     name="3D-printed titanium beak prosthesis, loggerhead sea turtle Akut-3 (BTech Innovation; typical 45 kg turtle)",
     catalog_id="btech-innovation-akut3-loggerhead-titanium-jaw", material="titanium (grade not stated; drawn as Ti-6Al-4V)",
     process="metal 3D printing (process not named)", grade="D",
-    grade_reason="stated: medical-grade titanium, 18 bolts (S2, a search snippet), CT-based design, 45 kg turtle (S1). No dimension "
+    grade_reason="stated: medical-grade titanium, 18 bolts (S3), CT-based design, 45 kg turtle (S1). No dimension "
                  "was published; beak size, wall and flange are estimated, and the real implant replaces both jaws.",
     sources=S, dims=d,
     plausible=["a half-spheroid shell with a hooked tip standing in for the upper beak (the real implant also has a "
                "lower jaw)", "a rear half-ring flange carrying the 18 bolt holes",
                "3 mm shell, 55 x 80 x 32 mm size"],
-    pins_down=["titanium; fixed to the remaining jaw bone with 18 bolts (S2)"],
+    pins_down=["titanium; fixed to the remaining jaw bone with 18 bolts (S3)"],
     still_guessed=["size", "wall", "bolt position and diameter", "tip shape", "lower jaw"],
     min_wall=w, min_hole=v("bolt_hole"), section_axis="y", section_at=0.4, view=(1.2, 1.2, 0.7),
     role="Replaces the beak a loggerhead lost to a boat propeller so it can bite and feed itself again; it bolts to the "
          "remaining jaw bone and moves with the skull (S1).",
     method="""
-1. S2 gives the fixation (18 titanium bolts) and S1 the material and the turtle's mass (45 kg); a loggerhead of that size has
+1. S3 gives the fixation (18 titanium bolts) and S1 the material and the turtle's mass (45 kg); a loggerhead of that size has
    a head about 100 mm wide, so a 55 x 80 x 32 mm upper beak is drawn.
 2. The beak is a 3 mm half-spheroid shell with a 12 mm hooked tip and a 5 mm half-ring flange at the rear holding 18 holes
    of 3 mm.

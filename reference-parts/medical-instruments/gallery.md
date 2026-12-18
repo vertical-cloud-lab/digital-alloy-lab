@@ -1032,7 +1032,7 @@ Sources: [S1](https://www.uoguelph.ca/news/archive/2018/09/3d-printing-research-
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/) Robo-turtle receives species' first 3D printed jaw implant · [S2](https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251) Injured sea turtle gets his bite back
+Sources: [S1](https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/) Robo-turtle receives species' first 3D printed jaw implant · [S2](https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251) Injured sea turtle gets his bite back · [S3](https://www.scubadiving.com/3-d-printer-used-to-create-titanium-turtle-jaw) 3-D Printer Used To Create Titanium Turtle Jaw
 
 ### Patient-specific 3D-printed titanium thoracolumbar plate for dogs (Guirguis et al. 2024; representative mean-size plate)
 

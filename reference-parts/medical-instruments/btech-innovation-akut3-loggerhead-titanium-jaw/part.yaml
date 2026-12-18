@@ -1,11 +1,11 @@
 slug: btech-innovation-akut3-loggerhead-titanium-jaw
 part: 3D-printed titanium beak prosthesis, loggerhead sea turtle Akut-3 (BTech Innovation; typical 45 kg turtle)
 catalog_id: btech-innovation-akut3-loggerhead-titanium-jaw
-generated_utc: '2026-12-18T11:07:06Z'
+generated_utc: '2026-12-18T11:54:26Z'
 fidelity:
   grade: D
-  reason: 'stated: medical-grade titanium, 18 bolts (S2, a search snippet), CT-based design, 45 kg turtle (S1).
-    No dimension was published; beak size, wall and flange are estimated, and the real implant replaces both jaws.'
+  reason: 'stated: medical-grade titanium, 18 bolts (S3), CT-based design, 45 kg turtle (S1). No dimension was published;
+    beak size, wall and flange are estimated, and the real implant replaces both jaws.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: metal 3D printing (process not named)
@@ -27,6 +27,14 @@ sources:
     used_for: 'read in full on 2026-12-18: CT scans of the skull, a custom-fitted titanium jaw and beak (quote:
       printed a custom-fitted jaw and beak out of titanium). The 18-bolt count is not in it: it came from a search
       snippet across other 2015 coverage'
+  S3:
+    title: 3-D Printer Used To Create Titanium Turtle Jaw
+    org: Scuba Diving
+    date: '2015-09-16'
+    url: https://www.scubadiving.com/3-d-printer-used-to-create-titanium-turtle-jaw
+    license: copyrighted
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2025-08-21: a series of 18 titanium bolts fixes the prosthesis
+      to the remaining jaw bone; two-and-a-half hour surgery'
 dimensions:
   len:
     value: 55.0
@@ -51,7 +59,7 @@ dimensions:
   n_bolts:
     value: 18
     unit: count
-    source: search snippet across 2015 coverage (a series of 18 titanium bolts); not in S2, read in full
+    source: 'S3 (stated): a series of 18 titanium bolts connects the prosthesis to the remaining bone'
     uncertainty: exact
   bolt_hole:
     value: 3.0
@@ -68,7 +76,7 @@ plausible_features:
 - a rear half-ring flange carrying the 18 bolt holes
 - 3 mm shell, 55 x 80 x 32 mm size
 pins_down:
-- titanium; fixed to the remaining jaw bone with 18 bolts (S2)
+- titanium; fixed to the remaining jaw bone with 18 bolts (S3)
 still_guessed:
 - size
 - wall
