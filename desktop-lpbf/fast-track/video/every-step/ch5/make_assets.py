@@ -1152,10 +1152,11 @@ def main():
     OUT.mkdir(exist_ok=True)
     only = set(sys.argv[1:])
     if "--v1" in only:                 # v1's stills that v2 still shows (committed; redraw only if their sources change)
+        bench_b1()
         plan_b9()
         plan_laser()
         clip_b7()
-        return
+        return                         # v1's loop drawings (loop, trip, plan_overview) are no longer shown or committed
     for f in V2:
         if not only or f.__name__ in only:
             f()
