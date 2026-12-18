@@ -1,0 +1,172 @@
+slug: rimpac2026-asterix-al-bronze-hatch-knob
+part: 'Hatch knob (T-handle of a deck hatch dog), MV Asterix at RIMPAC 2026: aluminum bronze, cold spray printed
+  at sea'
+catalog_id: rimpac2026-asterix-al-bronze-hatch-knob
+generated_utc: '2026-12-18T13:23:30Z'
+fidelity:
+  grade: D
+  reason: the shape is read from two SPEE3D photos (S2, S3), but nothing of known size is beside the knob, so every
+    dimension is an estimate (+-30 %).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: cold spray (SPEE3D XSPEE3D, part of CAMRE NPS's Expeditionary Manufacturing Unit, aboard MV Asterix), machined
+  (S1, S2)
+material: CuAl8 (C61000)
+sources:
+  S1:
+    title: SPEE3D joint-force partners use cold spray to produce parts at sea
+    org: SPEE3D
+    date: '2026-08-25'
+    url: https://www.spee3d.com/spee3d-joint-force-partners-use-cold-spray-to-produce-parts-at-sea/
+    license: copyrighted, cited only
+    used_for: 'eight parts printed at sea aboard MV Asterix on the EMU; captions: the aluminium bronze hatch knob
+      printed with CAMRE NPS''s XSPEE3D on MV Asterix, and CAMRE NPS and TNARNG making it on board'
+  S2:
+    title: 'Photo: CAMRE NPS and TNARNG manufacture an aluminium bronze hatch knob on MV Asterix'
+    org: SPEE3D
+    date: 2026-08
+    url: https://www.spee3d.com/wp-content/uploads/2026/08/CAMRE-NPS-and-TNARNG-manufacture-Aluminium-Bronze-Hatch-Knob-on-MV-Asterix-1200x904.jpeg
+    license: copyrighted, cited only
+    used_for: 'the machined knob fitted on a deck hatch''s dog pad beside an original ball-ended handle (Marine
+      Link''s caption: ''Left: original. Right: SPEE3D EMU version.'')'
+  S3:
+    title: 'Photo: aluminium bronze hatch knob printed with the CAMRE NPS XSPEE3D on MV Asterix'
+    org: SPEE3D
+    date: 2026-08
+    url: https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-Hatch-Knob-printed-with-CAMRE-NPS-XSPEE3D-on-the-MV-Asterix-at-RIMPAC-2026-1200x904.jpeg
+    license: copyrighted, cited only
+    used_for: the knob as sprayed on the build plate inside the printer, the T-bar flat on the plate and the hub
+      standing up from it
+  S4:
+    title: Cold spray metal 3D printing goes to sea
+    org: Marine Link
+    date: '2026-08-19'
+    url: https://www.marinelink.com/news/cold-spray-metal-d-printing-goes-sea-542225
+    license: copyrighted, cited only
+    used_for: the photos with captions; 29 of the 32 parts were heat treated and machined
+  S5:
+    title: SPEE3D takes cold spray printing to sea
+    org: Metal Tech News
+    date: '2026-08-28'
+    url: https://www.metaltechnews.com/story/2026/09/02/tech-bytes/spee3d-takes-cold-spray-printing-to-sea/2934.html
+    license: copyrighted, cited only
+    used_for: the knob was manufactured directly aboard the vessel while it was underway
+  S6:
+    title: Aluminum Bronze (material page)
+    org: SPEE3D
+    date: accessed 2026-12-18
+    url: https://www.spee3d.com/material/cual8-2/
+    license: copyrighted, cited only
+    used_for: Al 7-8 %, Cu balance; heat treated properties
+dimensions:
+  span:
+    value: 150.0
+    unit: mm
+    source: 'S2 photo: arm about 167 px from the hub axis at an estimated 0.45 mm/px'
+    uncertainty: +-30 %
+  hub_d:
+    value: 30.0
+    unit: mm
+    source: 'S2 photo: about 67 px, est. 0.45 mm/px'
+    uncertainty: +-30 %
+  hub_h:
+    value: 34.0
+    unit: mm
+    source: 'S2 photo: hub height about half the arm length; est.'
+    uncertainty: +-30 %
+  arm_h_root:
+    value: 18.0
+    unit: mm
+    source: 'S2 photo: arm depth at the hub about 0.6 of the hub width'
+    uncertainty: +-30 %
+  arm_t_root:
+    value: 16.0
+    unit: mm
+    source: 'S2 photo: arm thickness at the hub; est.'
+    uncertainty: +-30 %
+  arm_h_tip:
+    value: 13.0
+    unit: mm
+    source: 'S2 photo: the arms taper toward the tips'
+    uncertainty: +-30 %
+  arm_t_tip:
+    value: 13.0
+    unit: mm
+    source: 'S2 photo: the arms taper toward the tips; est.'
+    uncertainty: +-30 %
+  bore_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: socket for the hatch dog''s spindle (not visible)'
+    uncertainty: +-4 mm
+  bore_depth:
+    value: 22.0
+    unit: mm
+    source: 'est.: socket depth'
+    uncertainty: +-6 mm
+  top_hole:
+    value: 7.0
+    unit: mm
+    source: 'S2 photo: small hole in the top of the hub (a screw or pin into the spindle; est.)'
+    uncertainty: +-2 mm
+plausible_features:
+- 150 mm span, 30 mm hub, 34 mm tall
+- a 16 mm spindle socket and a 7 mm screw hole through the top
+- 'CuAl8 (C61000) as the density key: S1 says aluminium bronze, and SPEE3D''s aluminum bronze is Al 7-8 %, Cu balance
+  (S6)'
+pins_down:
+- a round hub with a T-bar of two tapered arms, flush on top, and a small hole in the top (S2)
+- printed with the T-bar flat on the build plate and the hub standing up (S3)
+- aluminium bronze, printed at sea aboard MV Asterix during RIMPAC 2026 (S1, S5), shown fitted on a hatch dog pad
+  (S2)
+still_guessed:
+- every dimension (+-30 %)
+- the socket and how it is fixed to the spindle
+- the alloy's exact grade
+model:
+  bbox_mm:
+  - 150.0
+  - 30.0
+  - 34.0
+  volume_mm3: 45892.8
+  valid_solid: true
+  mass_g_in_original_material: 357.0
+  mass_g_in_AlSi10Mg: 122.5
+  stl_triangles: 1476
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3667
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 150.0
+      - 34.0
+      height_mm: 30.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2382
+      up_axis: z
+      footprint_dia_mm: 150.27
+      height_mm: 34.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1384
+      up_axis: z
+      footprint_dia_mm: 150.27
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3667
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.367x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rimpac2026-asterix-al-bronze-hatch-knob.step
+  stl: rimpac2026-asterix-al-bronze-hatch-knob.stl
+  render: render.png
+notes: Earlier runs screened this knob out because its installation was not stated; S2 shows it fitted on the hatch.
+  The cover box made for the same ship by reachback ashore is cataloged separately.
+section_suggestion: an 11 mm-thick slice through the hub axis and one arm (75 x 34 mm) fits T3 at full size

@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-111 reconstructions of the 111 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+113 reconstructions of the 113 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 5, C 34, D 72.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 5, C 35, D 73.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -621,7 +621,7 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 ## hull-deck
 
-17 parts.
+18 parts.
 
 ### Copper-nickel deck drain assembly, Virginia-class submarine Oklahoma (SSN 802), Newport News Shipbuilding
 
@@ -743,6 +743,14 @@ Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-
 
 Sources: [S1](https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-printer-elemx-rimpac-6729038.html) Navy ship gets large metal printer (Stars and Stripes) · [S2](https://www.popsci.com/technology/navy-ship-gets-large-metal-printer/) Navy ship gets large metal printer (Popular Science)
 
+### Hatch knob (T-handle of a deck hatch dog), MV Asterix at RIMPAC 2026: aluminum bronze, cold spray printed at sea
+
+[<img src="rimpac2026-asterix-al-bronze-hatch-knob/render.png" width="640" alt="render of rimpac2026-asterix-al-bronze-hatch-knob">](rimpac2026-asterix-al-bronze-hatch-knob/RECONSTRUCTION.md)
+
+**Grade D** · cold spray (supersonic deposition) [S1] · CuAl8 (C61000) · 150 × 30 × 34 mm · FT-1: 0.37x on T3 · status: Printed at sea aboard MV Asterix while underway during RIMPA · regulator: none stated (shipboard fabrication) · [`rimpac2026-asterix-al-bronze-hatch-knob/`](rimpac2026-asterix-al-bronze-hatch-knob/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.spee3d.com/spee3d-joint-force-partners-use-cold-spray-to-produce-parts-at-sea/) SPEE3D joint-force partners use cold spray to produce parts at sea · [S2](https://www.spee3d.com/wp-content/uploads/2026/08/CAMRE-NPS-and-TNARNG-manufacture-Aluminium-Bronze-Hatch-Knob-on-MV-Asterix-1200x904.jpeg) Photo: CAMRE NPS and TNARNG manufacture an aluminium bronze hatch knob on MV Asterix · [S3](https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-Hatch-Knob-printed-with-CAMRE-NPS-XSPEE3D-on-the-MV-Asterix-at-RIMPAC-2026-1200x904.jpeg) Photo: aluminium bronze hatch knob printed with the CAMRE NPS XSPEE3D on MV Asterix · [S4](https://www.marinelink.com/news/cold-spray-metal-d-printing-goes-sea-542225) Cold spray metal 3D printing goes to sea · [S5](https://www.metaltechnews.com/story/2026/09/02/tech-bytes/spee3d-takes-cold-spray-printing-to-sea/2934.html) SPEE3D takes cold spray printing to sea · [S6](https://www.spee3d.com/material/cual8-2/) Aluminum Bronze (material page)
+
 ### Rudder stock of USS Essex (LHD 2): typical forged-steel stock with two cold-sprayed bearing journal bands (repair, not a new part)
 
 [<img src="swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray/render.png" width="640" alt="render of swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray">](swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray/RECONSTRUCTION.md)
@@ -762,7 +770,15 @@ Sources: [S1](https://www.materialise.com/en/inspiration/cases/am-automation-sof
 
 ## electrical-sensors
 
-3 parts.
+4 parts.
+
+### Junction box cover ('cover box'), MV Asterix at RIMPAC 2026: aluminum bronze, cold spray printed and machined ashore
+
+[<img src="rimpac2026-asterix-al-bronze-junction-box-cover/render.png" width="640" alt="render of rimpac2026-asterix-al-bronze-junction-box-cover">](rimpac2026-asterix-al-bronze-junction-box-cover/RECONSTRUCTION.md)
+
+**Grade C** · cold spray (supersonic deposition) [S1] · CuAl8 (C61000) · 122 × 95 × 24 mm · FT-1: 0.46x on T3 · status: Installed on MV Asterix during RIMPAC 2026 (June-July 2026)  · regulator: none stated · [`rimpac2026-asterix-al-bronze-junction-box-cover/`](rimpac2026-asterix-al-bronze-junction-box-cover/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.spee3d.com/spee3d-joint-force-partners-use-cold-spray-to-produce-parts-at-sea/) SPEE3D joint-force partners use cold spray to produce parts at sea · [S2](https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-cover-box_RIMPAC-2026-TNARNG-UTK-DARC-1200x1600.jpg) Photo: aluminium bronze cover box installed on MV Asterix (RIMPAC 2026) · [S3](https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-cover-box_RIMPAC-2026-TNARNG-UTK-DARC-2.jpg) Photo: the cover in a hand beside the opened junction box · [S4](https://www.spee3d.com/material/cual8-2/) Aluminum Bronze (material page) · [S5](https://www.marinelink.com/news/cold-spray-metal-d-printing-goes-sea-542225) Cold spray metal 3D printing goes to sea · [S6](https://3dadept.com/spee3ds-cold-spray-am-helps-to-produce-32-mission-critical-parts-at-sea/) SPEE3D's cold spray AM helps to produce 32 mission-critical parts at sea
 
 ### Sound-powered phone cap, USS San Diego (LPD 22): aluminum on an ElemX (scalloped round cap, size from a photo)
 
