@@ -91,6 +91,49 @@ def decay_seconds(leak_lpm_at_10: float, p_hi=12.0, p_lo=8.0, v_l=None) -> float
     return 2 * (math.sqrt(p_hi) - math.sqrt(p_lo)) * v_l / (p_amb_mbar * k)
 
 
+# --- the purge branch as bought (issue 488, budget row W15): a tee after G-03's tee and a 2-way ball valve to the
+# diffuser, in place of the 3-way valve. The nozzle's path stays open, so with the branch valve open the flow splits
+# between the two paths by their drops (model, with the branch's run an estimate).
+BRANCH_L_M = 1.0                           # the panel to the left wall's low bulkhead (estimate)
+BRANCH_K = (("tee, run to branch", 1.0), ("two tube bends", 2 * 0.4), ("bulkhead union", 0.5),
+            ("exit through the muffler", 1.0))                 # Crane TP-410 class (estimate)
+BRANCH_CV = 3.0                            # a 3/8 in. brass ball valve (estimate: such valves list Cv 2.5-6)
+
+
+def nozzle_path_pa(q_box_lpm: float) -> float:
+    """The T3 path's drop (Pa) at q_box_lpm: the feed (fast_track._feed) and the distributor holes (mid K)."""
+    if q_box_lpm <= 0:
+        return 0.0
+    fd = ft._feed(q_box_lpm)
+    n_h, d_h = ft.NOZZLE_HOLES
+    rho_box = (P_AMB + 1.0) * 1000 * 0.039948 / (8.314 * ft.T_BOX_K)
+    v_h = fd["m_dot"] / (rho_box * n_h * ft._area(d_h))
+    return fd["dp_fr"] + fd["dp_k"] + sum(ft.K_HOLE) / 2 * ft._qd(v_h, rho_box)
+
+
+def branch_path_pa(q_box_lpm: float) -> float:
+    """The diffuser branch's drop (Pa) at q_box_lpm: its 3/8 in. run, fittings and the ball valve."""
+    if q_box_lpm <= 0:
+        return 0.0
+    fd = ft._feed(q_box_lpm)
+    return (fd["dp_fr"] * BRANCH_L_M / ft.FEED_L_M + sum(k for _, k in BRANCH_K) * ft._qd(fd["v"], fd["rho"])
+            + ball_valve_drop_mbar(BRANCH_CV, q_box_lpm, 2.0) * 100)
+
+
+def purge_split(q_total: float) -> dict:
+    """How q_total (L/min in the box) divides with the branch valve open: equal drops on both paths (bisection)."""
+    lo, hi = 0.0, q_total
+    for _ in range(60):
+        q_d = (lo + hi) / 2
+        if branch_path_pa(q_d) > nozzle_path_pa(q_total - q_d):
+            hi = q_d
+        else:
+            lo = q_d
+    q_d = (lo + hi) / 2
+    return dict(total_Lpm=q_total, diffuser_Lpm=round(q_d, 1), nozzle_Lpm=round(q_total - q_d, 1),
+                diffuser_share=round(q_d / q_total, 2), drop_mbar=round(branch_path_pa(q_d) / 100, 1))
+
+
 def main():
     g = ft.gas_line()
     std = ft.t3_std_factor()
@@ -134,6 +177,8 @@ def main():
         swagelok_40G_cv=1.5, purge_drop_mbar=round(ball_valve_drop_mbar(1.5, ft.PURGE_LPM, 2.0), 2),
         at_T3_drop_mbar=round(ball_valve_drop_mbar(1.5, ft.T3_LPM, 5.0), 1),
         bulkhead_bore_mm=7.7)
+    res["purge_split"] = dict(branch_length_m=BRANCH_L_M, branch_cv=BRANCH_CV,
+                              rows=[purge_split(ft.PURGE_LPM), purge_split(ft.T3_LPM)])
     # 4. the decay test
     res["decay"] = dict(gas_L=round(ft.GAS_L, 1), rows=[
         dict(leak_Lpm_at_10mbar=q, s_12_to_8=round(decay_seconds(q)), s_12_to_6=round(decay_seconds(q, 12, 6)),
@@ -178,6 +223,12 @@ def write_md(res, chosen, cap_slpm, cap_box):
          "## Door-top vent", "",
          f"A Cv {v['swagelok_40G_cv']} ball valve drops {v['purge_drop_mbar']} mbar at the {res['model']['purge_box_Lpm']:g}"
          f" L/min purge and {v['at_T3_drop_mbar']} mbar at the T3's 86 L/min.", "",
+         "## Purge branch: a tee and a ball valve (budget row W15)", "",
+         f"With the branch valve open, the flow divides between the T3 path and the diffuser branch (a "
+         f"{res['purge_split']['branch_length_m']:g} m run and a Cv {res['purge_split']['branch_cv']:g} ball valve, "
+         f"both estimates):", "",
+         md_table(res["purge_split"]["rows"], ["total_Lpm", "diffuser_Lpm", "nozzle_Lpm", "diffuser_share",
+                                               "drop_mbar"]), "",
          "## Pressure-decay test (feed shut, every port capped)", "",
          md_table(d["rows"], ["leak_Lpm_at_10mbar", "s_12_to_8", "s_12_to_6", "s_5_to_3_inwc"]), "",
          f"A change of 1 K in the box's gas moves its pressure {d['kelvin_mbar']} mbar.", "",

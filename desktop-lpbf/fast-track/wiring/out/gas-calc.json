@@ -118,6 +118,26 @@
   "at_T3_drop_mbar": 23.4,
   "bulkhead_bore_mm": 7.7
  },
+ "purge_split": {
+  "branch_length_m": 1.0,
+  "branch_cv": 3.0,
+  "rows": [
+   {
+    "total_Lpm": 20.0,
+    "diffuser_Lpm": 12.0,
+    "nozzle_Lpm": 8.0,
+    "diffuser_share": 0.6,
+    "drop_mbar": 1.4
+   },
+   {
+    "total_Lpm": 86.0,
+    "diffuser_Lpm": 49.3,
+    "nozzle_Lpm": 36.7,
+    "diffuser_share": 0.57,
+    "drop_mbar": 25.2
+   }
+  ]
+ },
  "decay": {
   "gas_L": 23.5,
   "rows": [

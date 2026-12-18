@@ -36,6 +36,15 @@ The cap at 30 psig is 114.6 L/min in the box; with the regulator up to a 40 psig
 
 A Cv 1.5 ball valve drops 1.22 mbar at the 20 L/min purge and 23.4 mbar at the T3's 86 L/min.
 
+## Purge branch: a tee and a ball valve (budget row W15)
+
+With the branch valve open, the flow divides between the T3 path and the diffuser branch (a 1 m run and a Cv 3 ball valve, both estimates):
+
+| total_Lpm | diffuser_Lpm | nozzle_Lpm | diffuser_share | drop_mbar |
+|---|---|---|---|---|
+| 20.0 | 12.0 | 8.0 | 0.6 | 1.4 |
+| 86.0 | 49.3 | 36.7 | 0.57 | 25.2 |
+
 ## Pressure-decay test (feed shut, every port capped)
 
 | leak_Lpm_at_10mbar | s_12_to_8 | s_12_to_6 | s_5_to_3_inwc |

@@ -14,12 +14,12 @@ The drawings are in [`drawings/`](drawings/README.md).
 | Item | Decision | Basis |
 |---|---|---|
 | Main valve G-01 | Goes **between the flow-cap orifice and the main needle valve**, ahead of the flowmeter. At 30 psig it drops 0.67 psi there; after the meter it drops 163 mbar and skews the reading. | model (`gas_line()`) |
-| Flow cap | **O'Keefe No. 81 metal orifice** (0.081 in., 303 SS, 1/4 NPT male hex nipple: `E-81-SS` in O'Keefe's part scheme), right after the regulator. 96.7 std L/min of argon at 30 psig in Provo, which is 114.6 L/min in the box. | source (O'Keefe Cat. 11 chart) + model |
-| Regulator | Set to 30 psig and **locked**: a tamper cap, or the knob wired. A **40 psig line relief** follows it, so the cap can't exceed 119 std L/min (142 L/min in the box). | estimate |
-| Box relief (E6) | **A dead-weight pallet relief on the door's top, set to R = 18.5 mbar.** Seat Ø32, pallet 161 g, trimmed by washers at 8.7 g/mbar. It lifts 0.62 mm at the cap. If a ~0.03 psi check valve replaces the CB75, re-trim it to 15 mbar. No catalog valve publishes its flow at these pressures. | model + estimate |
-| Door-top vent | A 3/8 in. bulkhead union at the door's highest point, then a **3/8 in. tube ball valve, Cv about 1.5** (Swagelok 40G class, SS-43GS6). It drops 1.2 mbar at the 20 L/min purge. | source (Swagelok: Cv 1.5) + model |
-| Purge diffuser | A **sintered 316 muffler (1/4 NPT, about 40 µm)** low on the box's left wall, fed by a **manual 3-way ball valve** that switches the meter's outlet between the T3 nozzle and the diffuser. | CFD R3.3 + estimate |
-| Box pressure gauge | **Dwyer Magnehelic 2010** (0-10 in. w.c., i.e. 0-24.9 mbar, minor division 0.2 in. = 0.5 mbar, ±2% FS) on the gas panel's face. Its high port goes to a tap high on the box's back wall. PR 517's G6b transmitter tees into the same line. | source (Dwyer, Global Test Supply) |
+| Flow cap | **O'Keefe No. 81 metal orifice** (0.081 in., 303 SS, 1/4 NPT male hex nipple: `E-81-SS` in O'Keefe's part scheme), right after the regulator. 96.7 std L/min of argon at 30 psig in Provo, which is 114.6 L/min in the box. Bought now (budget row W11, $30, estimate). | source (O'Keefe Cat. 11 chart) + model |
+| Regulator | Set to 30 psig and **locked**: a tamper cap, or the knob wired. A **40 psig line relief** follows it, so the cap can't exceed 119 std L/min (142 L/min in the box). The relief is bought now (W12, $40, estimate; make not chosen). | estimate |
+| Box relief (E6) | **A dead-weight pallet relief on the door's top, set to R = 18.5 mbar,** made at BYU (W29: stock, $30, estimate; it replaces the bought relief valve or bubbler of B0101). Seat Ø32, pallet 161 g, trimmed by washers at 8.7 g/mbar. It lifts 0.62 mm at the cap. If a ~0.03 psi check valve replaces the CB75, re-trim it to 15 mbar. No catalog valve publishes its flow at these pressures. | model + estimate |
+| Door-top vent | A 3/8 in. bulkhead union at the door's highest point, then a **3/8 in. ball valve** (the budget's B0299, a 316 stainless valve from Fastenal; the drop below is for Cv 1.5, Swagelok's 40G class). It drops 1.2 mbar at the 20 L/min purge. | source (Swagelok: Cv 1.5) + model |
+| Purge diffuser | A **sintered 316 muffler (1/4 NPT, about 40 µm;** B0267) low on the box's left wall. A **tee after G-03's tee and a 3/8 in. brass ball valve** feed it (W15, $30, estimate). They replace the 3-way valve this page first drew. The T3's path stays open, so with the valve open, 60% of the 20 L/min purge goes through the diffuser and 40% through the nozzle. | CFD R3.3 + model + estimate |
+| Box pressure gauge | **Dwyer Magnehelic 2010** (0-10 in. w.c., i.e. 0-24.9 mbar, minor division 0.2 in. = 0.5 mbar, ±2% FS) on the gas panel's face (W13, $79 at Global Test Supply). Its high port goes to a tap high on the box's back wall (W14, $15, estimate). PR 517's G6b transmitter, which PR 517 puts off for now on the strength of this gauge, tees into the same line later. | source (Dwyer, Global Test Supply) |
 | Decay test | Plug the exhaust and raise the box to +5.0 in. w.c. Pass: **at least 83 s to fall to +3.0 in. w.c.**, a leak of ≤ 0.1 L/min at +10 mbar (5% of the 2 L/min dwell flow). The final pass mark belongs to the commissioning run. | model + estimate |
 
 ## 1. The argon line, re-plumbed
@@ -29,9 +29,10 @@ cylinder/changeover -> regulator (30 psig, locked) -> 40 psig line relief (tee) 
   -> inlet adapter -> O'Keefe No. 81 orifice (flow cap) -> tee A
        tee A -> G-01 (8077K237, main, NC) -> main needle valve (Cv ~0.3-0.4, knob through the panel) -> tee B
        tee A -> low-flow needle valve (7833K76) -> G-02 (ASCO 8262G022, dwell, NC)               -> tee B
-  tee B -> RMC-104 inlet (bottom) ... RMC-104 outlet (top) -> tee 3 (G-03 vent, NC) -> 3-way purge valve
-       3-way: RUN  -> 3/8 in. feed -> box bulkhead -> T3 nozzle
-              PURGE -> 3/8 in. tube -> box bulkhead (left wall, low) -> sintered diffuser
+  tee B -> RMC-104 inlet (bottom) ... RMC-104 outlet (top) -> tee 3 (G-03 vent, NC) -> tee P
+       tee P -> 3/8 in. feed -> box bulkhead -> T3 nozzle                       (always open)
+       tee P -> purge ball valve (shut for every build) -> 3/8 in. tube -> box bulkhead (left wall, low)
+                -> sintered diffuser
 ```
 
 - **Why G-01 moves ahead of the meter.** At 86 L/min, the 8077K237 (Cv 0.58, max 55 psi; source) drops
@@ -74,7 +75,7 @@ choked flow is 0.903 of air's in standard volume, and Provo's 30 psig is 0.949 o
   119 std L/min at 40 psig, 154 at G-01's 55 psi limit (model). The 25GX regulator turns to 145 psig, so:
   - **lock its knob at 30 psig**, with a tamper cap or the knob wired;
   - **fit a 40 psig line relief after it**: a brass 1/4 NPT ASME pop-safety valve preset to 40 psig, for inert
-    gas (class part, not chosen; estimate $30-60).
+    gas (class part, not chosen; estimate $30-60; the budget carries $40 as W12).
 
   A failed-open regulator seat is beyond this. A 1/4 in. pop-safety valve passes on the order of the 25GX's seat
   (about 950 std L/min at Cv 0.042 from 2000 psig, model), so the line relief also covers a regulator failure in
@@ -135,7 +136,7 @@ cap:
 
 **Setting and proving it (bench, before fitting):**
 1. Weigh the pallet with its stem, disc and washers. Trim to the table's mass ±1 g (±0.1 mbar).
-2. On the box, cap the exhaust at the HEPA outlet. Close the vent and the 3-way valve's PURGE side.
+2. On the box, cap the exhaust at the HEPA outlet. Close the vent and the purge ball valve.
 3. Raise the flow on the main needle valve to the full cap: open it wide. The O'Keefe orifice limits it.
 4. Read the Magnehelic. **Pass: the box levels off under +20 mbar (8.0 in. w.c.).** It should lift at
    18.5 ± 0.5 mbar (7.4 in. w.c.) and level off within about 1 mbar over that (estimate).
@@ -154,7 +155,8 @@ The CFD (analysis/out/cfd/results.md R3.3) puts the purge vent at the door's hig
 - **Parts (estimate, Swagelok class):**
   - a 3/8 in. tube bulkhead union through the door's top (SS-600-61 class), with a 14.6 mm panel hole (source:
     Brennan's N2700-LN-06-06 drill size; check the Swagelok part's own);
-  - then a 3/8 in. tube ball valve (SS-43GS6: 40G series, Cv 1.5; source, Swagelok's page);
+  - then a 3/8 in. ball valve. The budget buys B0299 (Fastenal 922205827, 316 stainless) now. Its Cv isn't read
+    here, so the drop below is for Swagelok's 40G class (SS-43GS6, Cv 1.5; source, Swagelok's page);
   - then a 50 mm tube stub to the side;
   - brass (Brennan N2700-LN-06-06-B) and a brass ball valve are fine at these pressures.
 - **Drop:** 1.22 mbar at the 20 L/min purge (model). Open, the vent would pass a T3's 86 L/min at 23 mbar. It is
@@ -176,12 +178,20 @@ The CFD (analysis/out/cfd/results.md R3.3) puts the purge vent at the door's hig
     at 0.21 m/s.
   - These mufflers pass tens of SCFM at 90-100 psi (sources disagree: 66-87 SCFM). At 20 L/min their drop is
     negligible (estimate).
-- **The 3-way valve:** a manual 3/8 in. tube 3-way ball valve (Swagelok 40G three-way class, SS-43GXS6; Cv about
-  0.9, estimate) on the meter's outlet, after G-03's tee. RUN feeds the T3 nozzle, PURGE feeds the diffuser.
-  - Left on PURGE, it starves the nozzle. The written procedure checks it before ARM.
-  - The supervisor run decides whether to add a limit switch on its handle (none drawn here).
-  - Its drop at 86 L/min, about 50 mbar (model, Cv 0.9 at about 1 bar), sits downstream of the meter. It adds to the
-    feed's own 10.6 kPa and shifts the meter's reading by under 3% (model).
+- **The purge branch (as bought, W15):** a 3/8 in. brass union tee on the meter's outlet, after G-03's tee, and a
+  3/8 in. brass ball valve on the tee's branch to the diffuser. It replaces the 3-way ball valve (Swagelok 40G
+  three-way class) this page first drew, which cost more. The T3's path has no valve, so:
+  - **During the purge (valve open)** the 20 L/min splits by the two paths' drops: **12.0 L/min through the diffuser
+    and 8.0 through the nozzle** (model, `gas_calc.purge_split()`, with a 1 m branch run and a Cv 3 valve, both
+    estimates). The CFD's case had the nozzle off, so its 3.1 / 4.9 min is not the case as bought. The AO3000
+    measures the real purge at commissioning.
+  - **Left open during a build,** the valve sends 49 of the 86 L/min to the diffuser and leaves the nozzle 37
+    (model). The meter still reads the full 86, so nothing flags it. The written procedure checks the valve is
+    shut before ARM. The supervisor run decides whether to add a limit switch on its handle (none drawn here).
+  - No position shuts the nozzle off, so the nozzle can't be starved outright, as a 3-way left on PURGE would do.
+  - A second ball valve on the T3's path (about $15, estimate) would restore the CFD's nozzle-off purge, at the
+    cost of a valve that starves the nozzle if left shut. It isn't bought; decide after the AO3000's purge
+    times.
 
 ## 6. The box pressure gauge
 
@@ -193,12 +203,12 @@ The CFD (analysis/out/cfd/results.md R3.3) puts the purge vent at the door's hig
   - $79-92 (source: Global Test Supply, Instrumart, 2026-12-17).
 - **Where:** on the gas panel's face, right of the RMC-104 (drawing: holes G1-G4). The operator then sees the box's
   pressure while turning the main needle valve.
-- **The line:**
-  - a 1/4 in. tube bulkhead (SS-400-61 class) high on the box's back wall, clear of the T3 jet and the exhaust
+- **The line (as bought, W14):**
+  - a 1/8 NPT brass bulkhead with a 3/16 in. barb high on the box's back wall, clear of the T3 jet and the exhaust
     collector (position estimate);
-  - 1/4 in. OD tube to the panel;
-  - a tee: one branch to the gauge's high port (back), the other to PR 517's G6b transmitter (Dwyer
-    MSX-W24-IN-LCD);
+  - 3/16 in. ID tubing to the panel (5 ft), onto the gauge's high port (back) through the 1/8 NPT tubing adapters
+    the Magnehelic ships with;
+  - later, a barbed tee for PR 517's G6b transmitter (Dwyer MSX-W24-IN-LCD), when PR 517 adds it;
   - both low ports open to the room.
 
   A 0.4 mbar restrictor (a capillary or a 0.010 in. orifice; estimate) in the gauge's branch would damp the needle
@@ -229,7 +239,7 @@ the door shut 10 min before, no draft.
 1. **Seal the box.** Door shut and latched, both toggle clamps on.
    - Exhaust: unscrew the HEPA housing's outlet fitting and fit a pipe plug. Hang a red tag on the panel: **EXHAUST
      PLUGGED**.
-   - Door-top vent shut, 3-way valve on RUN.
+   - Door-top vent shut, purge ball valve shut.
    - G-01, G-02 and G-03 shut (de-energized), G-04 shut.
 2. **Raise the box.** Turn the low-flow branch on (G-02, 2 L/min). The box rises about 1.2 mbar/s (model). At
    +5.5 in. w.c., turn G-02 off.
@@ -247,8 +257,29 @@ the door shut 10 min before, no draft.
 - **O'Keefe's part number:** `E-81-SS` is inferred from their part scheme. Check it with O'Keefe.
 - **The main needle valve:** its make and Cv (0.3-0.4 wanted) aren't chosen. The 1-series figure is an estimate.
 - **The relief's accumulation:** the 1 mbar from lift to level is a judgment. Measure it (§3, step 4).
-- **The 40 psig line relief:** not chosen.
-- **The 3-way valve's handle switch:** the supervisor run's call.
+- **The 40 psig line relief:** not chosen (the budget carries $40 for it, W12).
+- **The purge ball valve's handle switch:** the supervisor run's call.
+- **The purge split:** 60 / 40 between the diffuser and the nozzle is a model with an estimated branch. Measure the
+  purge with the AO3000, then decide on a second ball valve (§5).
 - **The box tap's place** on the back wall: check it against the CAD's back-wall glands and the exhaust branch.
 - **PR 517** owns the transmitters, the HEPA change point and the changeover. This run owns the gauge, its tap and
   the relief.
+
+## 9. What the budget buys now for these details
+
+From [`out/bom-rows.csv`](out/bom-rows.csv) (rows W11-W15 and W29) and the budget's order rows
+([`../budget-35k/`](../budget-35k/README.md)):
+
+| Row | Item | Price | Label |
+|---|---|---|---|
+| W11 (A50) | O'Keefe No. 81 orifice, `E-81-SS` (inferred) | $30 | estimate |
+| W12 (A51) | 40 psig line relief, brass 1/4 NPT, inert gas | $40 | estimate |
+| W13 (A52) | Dwyer Magnehelic 2010 (Global Test Supply) | $79 | source, read 2026-12-17 |
+| W14 (A53) | Box tap: 1/8 NPT brass bulkhead with a 3/16 in. barb, 5 ft of 3/16 in. ID tubing | $15 | estimate |
+| W15 (A54) | Purge branch: 3/8 in. brass union tee and 3/8 in. brass ball valve | $30 | estimate |
+| W29 (A64) | Pallet relief, BYU-built from stock (in place of B0101's $100) | $30 | estimate |
+| B0267 | Purge diffuser, sintered 316, 1/4 NPT | $35 | the budget's row |
+| B0299 | Door-top vent ball valve, 3/8 in., 316 (Fastenal 922205827) | $40.45 | the budget's row |
+
+**Gap:** the main needle valve (§1) has no order row. parts.csv's G1b line names "a needle valve", but bom-full's
+order rows for G1b carry only the regulator, the RMC-104, its outlet connector and screws.
