@@ -507,6 +507,26 @@ charged-particle therapy system (21 CFR 892.5050) [S]. If single-energy (FLASH-r
 modulators reaches the clinic, each treated field would need its own modulator [E], which would make this the most
 direct production use of FT-1 in the field.
 
+Cyclotron target hardware for medical radionuclides is a third runner-up (added 2026-12-18 from manual search), and
+the closest link to the nuclear side of the lab's interests: Sir Charles Gairdner Hospital's SLM A357 solid target
+holder for an IBA Cyclone 18/18
+([scgh-perth-a357-slm-cyclotron-solid-target-holder](scgh-perth-a357-slm-cyclotron-solid-target-holder/)), the
+proof-of-concept holder of a new 64Cu target station in Perth that a cast sterling silver copy replaced in 2019, and
+INFN Legnaro's LPBF pure copper heat-sink mockups for the LARAMED target
+([infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup](infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup/)).
+Printing earns its place behind the target, where water channels, fins and swirl inserts that cannot be machined carry
+up to kilowatts of beam heat away [S]. The customers are the facilities themselves: 42 cyclotrons made radionuclides in
+Germany, Austria and Switzerland at the end of 2021, and GE Healthcare announced its 400th medical cyclotron in 2018
+([Zippel et al. 2022, doi:10.3389/fnume.2022.850414](https://doi.org/10.3389/fnume.2022.850414)) [S]; the IAEA's
+database lists about 1,300 of the more than 1,500 cyclotron facilities worldwide (IAEA news text, read only as a search
+snippet because the page sits behind a bot check) [V]. A target holder is production equipment, not a medical device,
+so no device clearance applies; the radiopharmaceuticals it helps make are regulated as drugs (in the US,
+[21 CFR Part 212](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-212), good manufacturing practice
+for PET drugs) [S]. The Perth group paid USD 650 for its silver copy, printed and lost-wax cast [S], so prices per
+part are modest, and a facility needs a few holders a year [E]. It is set aside because the parts that matter most are
+copper or silver for heat transfer, which FT-1 does not print yet, and the A357 holder was replaced for exactly that
+reason; an aluminum FT-1 holder would copy the 2016 design [S] and serve as a demonstration rather than a product.
+
 ## Not sourced yet
 
 - A US count of metal dental restorations per year and the CoCr share (single crowns in all materials are now
