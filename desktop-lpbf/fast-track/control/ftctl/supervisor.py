@@ -88,6 +88,15 @@ def trapezoid_time(d: float, v: float, a: float) -> float:
     return d / v + v / a if d >= v * v / a else 2.0 * math.sqrt(d / a)
 
 
+def _take_up_rule(f: Fault) -> dict:
+    """What `python -m ftctl resume` may do with a build this fault ended (issue 490 review). final: never taken up,
+    since HOLD_TIMEOUT means the part sat past Hold.timeout_s. inspect: only with --inspected, once a person has looked
+    at the plate and the layer: BACK_REFLECTION (faults.py), or a layer that reached Hold.max_per_layer."""
+    final = f.code == Code.HOLD_TIMEOUT
+    inspect = f.code == Code.BACK_REFLECTION or "hold_limit" in f.data
+    return dict(final=final, inspect=inspect and not final)
+
+
 class Supervisor:
     def __init__(self, machine: Machine, cfg: Config, program: ScanProgram, log: BuildLog, clock: Clock,
                  operator: Optional[Callable[[str], None]] = None, envelope: Optional[Envelope] = None,
@@ -1337,6 +1346,7 @@ class Supervisor:
         if self._holds_on.get(k, 0) >= h.max_per_layer:
             self.log.event("warning", "HOLD_LIMIT", f"layer {k} has been held {self._holds_on[k]} time(s): "
                                                     f"{f.code.value} ends the build")
+            f.data["hold_limit"] = k            # the state file marks it: `resume` takes it up only once inspected
             return False
         return True
 
@@ -1579,7 +1589,8 @@ class Supervisor:
                  holds=self.holds, t=round(self.clock.now(), 3),
                  utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                  log_dir=str(self.log.dir), name=self.log.name,
-                 fault=None if fault is None else dict(code=fault.code.value, message=fault.message))
+                 fault=None if fault is None else dict(code=fault.code.value, message=fault.message,
+                                                       **_take_up_rule(fault)))
         try:
             write_durably(self.state_path, json.dumps(d, indent=1, default=str))
         except OSError as e:

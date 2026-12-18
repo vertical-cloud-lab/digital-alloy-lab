@@ -182,11 +182,14 @@ def cmd_simulate(a):
 
 def cmd_resume(a):
     """Issue 490. A build held (its state file says 'held') by a supervisor that is still running: write 'resume' (or
-    'stop') to its request file, which that supervisor reads in its hold. A build whose supervisor is gone ('ended';
-    or 'running', 'held' or 'starting' with nobody holding its <name>.lock: a crash, or a power cut that took the PC
-    down, runlock.py): take it up again from the layer it was on, in a new run named <name>-r<N> (here in the
-    simulation; on the machine the same Supervisor.run(layers, resume_layer=k))."""
-    from .runlock import held_elsewhere
+    'stop') to its request file, which that supervisor reads in its hold; the resume is then finished at the machine
+    (the key off and on, SAFETY RESET). A build whose supervisor is gone ('ended'; or 'running', 'held' or 'starting'
+    with nobody holding its <name>.lock: a crash, or a power cut that took the computer down, runlock.py): take it up
+    again from the layer it was on, in a new run named <name>-r<N> (here in the simulation; on the machine the same
+    Supervisor.run(layers, resume_layer=k)), once: the state file is marked taken_up_by under the build's lock, so a
+    second resume refuses (issue 490 review). HOLD_TIMEOUT ends are never taken up; BACK_REFLECTION ends and a layer
+    that reached Hold.max_per_layer only with --inspected."""
+    from .runlock import RunLock, held_elsewhere, write_durably
     out = pathlib.Path(a.out)
     sp = out / f"{a.name}-state.json"
     if not sp.exists():
@@ -196,32 +199,59 @@ def cmd_resume(a):
     status = st.get("status")
     if held_elsewhere(out / f"{a.name}.lock"):
         if status == "held":
-            (out / f"{a.name}-request").write_text("stop\n" if a.stop else "resume\n")
-            print(f"asked the supervisor holding layer {st['next_layer']} to {'stop' if a.stop else 'resume'}; it "
-                  "purges, heats and homes, then asks for SAFETY RESET and LASER START at the machine")
+            write_durably(out / f"{a.name}-request", "stop\n" if a.stop else "resume\n")
+            print(f"asked the supervisor holding layer {st['next_layer']} to {'stop' if a.stop else 'resume'}" +
+                  ("" if a.stop else ". At the machine: turn the key off and on (unless the chain is open already), "
+                   "then press SAFETY RESET; it then purges, heats and homes, and asks for LASER START"))
         else:
             print(f"build '{a.name}' is running ({status}): nothing to resume")
         return 0
-    if status in ("running", "held", "starting"):
-        print(f"build '{a.name}' was {status} when its supervisor stopped (a crash, or a power cut that took the PC "
-              "down)" + (": it never reached its first layer" if status == "starting" else ""))
-        status = "ended"
-    if status != "ended" or st.get("next_layer") is None:
-        print(f"the build's state is '{status}': nothing to resume")
-        return 0
-    if a.stop:
-        print("the build has already ended")
-        return 0
-    k = int(st["next_layer"])
-    n = 1
-    while (out / f"{a.name}-r{n}-state.json").exists():
-        n += 1
+    lock = RunLock(out / f"{a.name}.lock")
+    if not lock.acquire():
+        print(f"build '{a.name}' is being taken up by another command", file=sys.stderr)
+        return 1
+    try:
+        st = json.loads(sp.read_text())                  # again, under the lock
+        status = st.get("status")
+        if st.get("taken_up_by"):
+            print(f"build '{a.name}' was taken up already, as {st['taken_up_by']} (python -m ftctl resume --name "
+                  f"{st['taken_up_by']})", file=sys.stderr)
+            return 1
+        if status in ("running", "held", "starting"):
+            print(f"build '{a.name}' was {status} when its supervisor stopped (a crash, or a power cut that took the "
+                  "computer down)" + (": it never reached its first layer" if status == "starting" else ""))
+            status = "ended"
+        if status != "ended" or st.get("next_layer") is None:
+            print(f"the build's state is '{status}': nothing to resume")
+            return 0
+        if a.stop:
+            print("the build has already ended")
+            return 0
+        fault = st.get("fault") or {}
+        if fault.get("final"):
+            print(f"build '{a.name}' ended on {fault.get('code')} ({fault.get('message')}): it isn't taken up; "
+                  "start a new build", file=sys.stderr)
+            return 1
+        if fault.get("inspect") and not a.inspected:
+            print(f"build '{a.name}' ended on {fault.get('code')} ({fault.get('message')}): inspect the plate and "
+                  "the layer first, then resume with --inspected", file=sys.stderr)
+            return 1
+        k = int(st["next_layer"])
+        n = 1
+        while (out / f"{a.name}-r{n}-state.json").exists():
+            n += 1
+        st["taken_up_by"] = f"{a.name}-r{n}"
+        st["taken_up_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        write_durably(sp, json.dumps(st, indent=1, default=str))
+    finally:
+        lock.release()
     src = pathlib.Path(str(st.get("program", "")))
     a.program = a.program or (str(src) if src.suffix == ".npz" and src.exists() else "synthetic")
     a.name, a.layers, a.height = f"{a.name}-r{n}", max(st["layers"]) + 1, 0.0
     a.first_layer, a.layer_list, a.resume_layer = k, [int(x) for x in st["layers"]], k
-    print(f"taking up {sp.name} at layer {k} ({len(st['layers'])} layers left; fault "
-          f"{(st.get('fault') or {}).get('code')}) as {a.name}")
+    print(f"taking up {sp.name} at layer {k} ({len(st['layers'])} layers left; fault {fault.get('code')}) as "
+          f"{a.name}. At the machine: turn the key off and on (unless the chain is open already), then press SAFETY "
+          "RESET; nothing moves or heats before that")
     return cmd_simulate(a)
 
 
@@ -332,6 +362,9 @@ def main(argv=None):
     rs.add_argument("--out", default="/tmp/ft-control/sim")
     rs.add_argument("--name", default="build")
     rs.add_argument("--stop", action="store_true", help="end a held build instead")
+    rs.add_argument("--inspected", action="store_true",
+                    help="the plate and the layer were inspected: take up a build that ended on BACK_REFLECTION or "
+                         "on a layer held Hold.max_per_layer times")
     rs.add_argument("--program", default=None, help="the build's NPZ (default: the one in the state file)")
     for k, v in dict(state="FT-1", bed=None, speed=0.0, seed=1, no_startup=False, no_finish=True, no_vent=False,
                      loop=False, low_between_scans=False, fault=None, envelope=None, envelope_sha256=None, mode=0,
