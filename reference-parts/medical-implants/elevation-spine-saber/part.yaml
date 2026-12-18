@@ -1,11 +1,13 @@
 slug: elevation-spine-saber
-part: 'SABER-XA System and SABER-C System: typical expandable lumbar cage, 28 x 11 mm, 8 mm tall, 0 deg (3D-printed
+part: 'SABER-C Body (PT) CBT-4767-P: cervical interbody spacer, 14 x 17 mm, 7 mm tall, 6 deg (3D-printed porous
   Ti-6Al-4V ELI)'
 catalog_id: elevation-spine-saber
-generated_utc: '2026-12-18T00:06:48Z'
+generated_utc: '2026-12-18T01:04:22Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: B
+  reason: 'the modeled size''s width, depth, height and lordosis are stated in its GUDID record (S5, CBT-4767-P:
+    Saber-C Body (PT), 14x17x7 6 deg.); windows, teeth and the porous lattice are plausible. The build models the
+    SABER-C porous 3D-printed titanium spacer (S2); the SABER-XA expandable lumbar cage (S1) has no GUDID record'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Additive manufacturing (powder bed fusion type not stated)
@@ -39,34 +41,45 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22SABER%22+AND+company_name:%22Elevation%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S5:
+    title: 'GUDID record CBT-4767-P: Saber-C Body (PT), 14x17x7 6 deg. (sterile)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22CBT-4767-P%22
+    license: US-gov public record
+    used_for: width (14 mm), depth (17 mm), height (7 mm) and lordosis (6 deg) of the modeled size. (PT) is read
+      as the porous 3D-printed titanium spacer that S2 describes, beside the (P) PEEK and (T) solid titanium bodies;
+      the matching (T) records' brand reads 14 (w) X 17 (d), which gives the order of width and depth. The record
+      lists no 510(k) number
 dimensions:
   L:
-    value: 28
+    value: 14
     unit: mm
-    source: 'est.: a typical expandable footprint'
-    uncertainty: +-20 %
+    source: 'S5 GUDID CBT-4767-P (stated: 14x17x7; 14 is the width, as in the matching (T) records'' brand 14 (w)
+      X 17 (d))'
+    uncertainty: exact
   W:
-    value: 11
+    value: 17
     unit: mm
-    source: 'est.: a typical expandable footprint'
-    uncertainty: +-20 %
+    source: 'S5 GUDID CBT-4767-P (stated: 14x17x7; 17 is the front-to-back depth, drawn along the lordosis axis)'
+    uncertainty: exact
   lordosis:
-    value: 0
+    value: 6
     unit: deg
-    source: 'est.: a typical expandable lordosis'
-    uncertainty: +-4
+    source: 'S5 GUDID CBT-4767-P (stated: 6 deg.)'
+    uncertainty: exact
   H:
-    value: 8
+    value: 7
     unit: mm
-    source: 'est.: a typical expandable height'
-    uncertainty: +-20 %
+    source: 'S5 GUDID CBT-4767-P (stated: 14x17x7; 7 is the height, drawn as the tallest height)'
+    uncertainty: exact
   tooth_pitch:
-    value: 1.5
+    value: 1.2
     unit: mm
-    source: 'est.: endplate teeth'
+    source: 'est.: endplate teeth of a cervical spacer'
     uncertainty: +-0.4
   tooth_depth:
-    value: 0.5
+    value: 0.4
     unit: mm
     source: est.
     uncertainty: +-0.2
@@ -76,60 +89,63 @@ plausible_features:
 - endplate teeth
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
-- drawn collapsed; the expansion mechanism is not modeled
+- the spike or screw fixation is not modeled
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 14 (width) and W 17 (depth) (S5 GUDID CBT-4767-P: 14x17x7)'
+- H 7 (S5)
+- 'lordosis 6 deg (S5: 6 deg.)'
+- porous 3D-printed titanium spacer, footprints 12 x 15 to 15 x 18 mm, heights 5-10 mm (S2)
 still_guessed:
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
+- the spike or screw fixation
+- that (PT) means the porous printed titanium spacer
+- whether 7 mm is the anterior (tallest) height
 model:
   bbox_mm:
-  - 28.0
-  - 11.0
-  - 8.0
-  volume_mm3: 1779.0
+  - 14.0
+  - 17.0
+  - 7.0
+  volume_mm3: 1023.0
   valid_solid: true
-  mass_g_in_original_material: 7.9
-  mass_g_in_AlSi10Mg: 4.7
-  stl_triangles: 1284
+  mass_g_in_original_material: 4.5
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 1192
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.375
+      scale: 1.5714
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 28.0
-      - 11.0
-      height_mm: 8.0
+      - 14.0
+      - 17.0
+      height_mm: 7.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.2345
+      scale: 1.8117
       up_axis: z
-      footprint_dia_mm: 29.0
-      height_mm: 8.0
+      footprint_dia_mm: 19.76
+      height_mm: 7.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7172
-      up_axis: z
-      footprint_dia_mm: 29.0
-      height_mm: 8.0
-      fits_full_size: false
+      scale: 1.0714
+      up_axis: x
+      footprint_dia_mm: 18.09
+      height_mm: 14.0
+      fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:
   - T3 (112 x 51 mm, 11 mm tall)
   - D40 (39.8 mm, 15 mm tall)
-  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
   best_scale: 1.0
   fine_features:
   - none flagged
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
 files:
   step: elevation-spine-saber.step
   stl: elevation-spine-saber.stl

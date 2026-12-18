@@ -1,11 +1,13 @@
 slug: renovis-kyocera-s-series-cages
-part: 'Renovis / KMTI S128 and S134 ALIF, S180 LLIF and S141 lumbar...: typical anterior lumbar interbody cage,
-  36 x 27 mm, 12 mm tall, 8 deg (3D-printed Ti-6Al-4V)'
+part: 'S128 ALIF Implant 1031-423-215: anterior lumbar interbody cage, 42 x 32 mm, 15 mm tall, 7 deg (3D-printed
+  Ti-6Al-4V)'
 catalog_id: renovis-kyocera-s-series-cages
-generated_utc: '2026-12-18T00:10:01Z'
+generated_utc: '2026-12-18T00:58:54Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: B
+  reason: the modeled size's footprint (42 x 32 mm), height (15 mm) and lordosis (7 deg) are stated in its GUDID
+    record (S6, catalog 1031-423-215, S128 Ti-6Al-4V ALIF implant); windows, teeth, holes and the porous lattice
+    are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Powder bed fusion additive manufacturing (laser or electron beam not stated)
@@ -46,27 +48,36 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=applicant:%22Renovis%20Surgical%20Technologies%22
     license: US-gov public record
     used_for: K-numbers, decision dates, product codes
+  S6:
+    title: 'GUDID record catalog 1031-423-215 (model S 128): Ti-6Al-4V ALIF Implant 42 X 32, 15mm Height 7° Lordosis
+      (sterile)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=catalog_number:%221031-423-215%22
+    license: US-gov public record
+    used_for: footprint (42 x 32 mm), height (15 mm) and lordosis (7 deg) of the modeled size; the record is filed
+      under K180502 (S2), the S128 ALIF system, and names the titanium alloy (the PEEK S128 records say PEEK)
 dimensions:
   L:
-    value: 36
+    value: 42
     unit: mm
-    source: 'est.: a typical alif footprint'
-    uncertainty: +-20 %
+    source: 'S6 GUDID 1031-423-215 (stated: 42 X 32; 42 read as the width, the larger footprint size)'
+    uncertainty: exact
   W:
-    value: 27
+    value: 32
     unit: mm
-    source: 'est.: a typical alif footprint'
-    uncertainty: +-20 %
+    source: 'S6 GUDID 1031-423-215 (stated: 42 X 32; 32 read as the front-to-back depth)'
+    uncertainty: exact
   lordosis:
-    value: 8
+    value: 7
     unit: deg
-    source: 'est.: a typical alif lordosis'
-    uncertainty: +-4
+    source: 'S6 GUDID 1031-423-215 (stated: 7° Lordosis)'
+    uncertainty: exact
   H:
-    value: 12
+    value: 15
     unit: mm
-    source: 'est.: a typical alif height'
-    uncertainty: +-20 %
+    source: 'S6 GUDID 1031-423-215 (stated: 15mm Height; drawn as the tallest, anterior height)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.5
     unit: mm
@@ -84,56 +95,56 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 42 and W 32 (S6 GUDID 1031-423-215: 42 X 32)'
+- 'H 15 (S6: 15mm Height)'
+- 'lordosis 7 deg (S6: 7° Lordosis)'
 still_guessed:
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
+- D-shaped outline
+- whether 15 mm is the anterior (tallest) height
 model:
   bbox_mm:
-  - 36.0
-  - 27.0
-  - 12.0
-  volume_mm3: 5905.4
+  - 42.0
+  - 32.0
+  - 15.0
+  volume_mm3: 10770.8
   valid_solid: true
-  mass_g_in_original_material: 26.2
-  mass_g_in_AlSi10Mg: 15.8
-  stl_triangles: 1238
+  mass_g_in_original_material: 47.7
+  mass_g_in_AlSi10Mg: 28.8
+  stl_triangles: 1290
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.9167
+      scale: 0.7333
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 36.0
-      - 27.0
-      height_mm: 12.0
+      - 42.0
+      - 32.0
+      height_mm: 15.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.9179
+      scale: 0.782
       up_axis: z
-      footprint_dia_mm: 39.0
-      height_mm: 12.0
+      footprint_dia_mm: 45.78
+      height_mm: 15.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.5556
+      scale: 0.4688
       up_axis: y
-      footprint_dia_mm: 36.97
-      height_mm: 27.0
+      footprint_dia_mm: 43.49
+      height_mm: 32.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.9179
+  best_scale: 0.782
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.918x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.782x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: renovis-kyocera-s-series-cages.step
   stl: renovis-kyocera-s-series-cages.stl
