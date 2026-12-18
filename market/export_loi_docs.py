@@ -4,7 +4,8 @@ The Markdown files stay the source. This script only re-typesets them, so a draf
 to edit and put on their letterhead. Page 1 of each .docx is the letter (Times New Roman 11 pt, 1-inch margins, US
 Letter, brackets highlighted for the signer to fill or strike). Page 2 holds the drafter's notes (who the letter fits,
 the volume estimate, any variant) and must be deleted before sending. The .xlsx adds each target's first e-mail: its
-draft from loi_outreach.md with the row's own opening sentence. The files go to a draft release, not to git.
+draft from loi_outreach.md with the row's own opening sentence, and a tracker sheet with a status for each target.
+The files go to a draft release, not to git.
 
     pip install python-docx openpyxl
     python market/export_loi_docs.py --out /tmp/loi_docs [--ref <commit>]
@@ -26,6 +27,7 @@ from docx.shared import Inches, Pt
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "loi_template.md"
@@ -218,6 +220,35 @@ def first_email(mail, hook):
     return re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL).replace("**", "").strip()
 
 
+STATUSES = ("not contacted", "e-mailed", "call held", "letter drafted", "letter signed", "declined", "no reply")
+
+
+def add_tracker(wb, rows):
+    """A sheet to run the outreach from: each target's rank, part, role and draft, then blank columns to fill in."""
+    head = rows[0]
+    keep = ["rank", "part_id", "target", "role_to_approach", "outreach_email"]
+    blank = ["status", "last_contact", "next_step", "notes"]
+    ws = wb.create_sheet("tracker")
+    ws.append(keep + blank)
+    for r in rows[1:]:
+        ws.append([int(r[head.index("rank")])] + [r[head.index(k)] for k in keep[1:]] + [STATUSES[0], None, None, None])
+    widths = {"rank": 6, "part_id": 15, "target": 30, "role_to_approach": 50, "outreach_email": 24, "status": 15,
+              "last_contact": 13, "next_step": 36, "notes": 48}
+    for j, name in enumerate(keep + blank, start=1):
+        col = get_column_letter(j)
+        ws.column_dimensions[col].width = widths[name]
+        ws[f"{col}1"].font = Font(bold=True)
+    for row in ws.iter_rows(min_row=2):
+        for c in row:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    status = get_column_letter(len(keep) + 1)
+    dv = DataValidation(type="list", formula1='"' + ",".join(STATUSES) + '"', allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add(f"{status}2:{status}{len(rows)}")
+    ws.freeze_panes = "D2"
+    ws.auto_filter.ref = ws.dimensions
+
+
 def export_xlsx(out, ref):
     rows = list(csv.reader(TARGETS.open(encoding="utf-8")))
     drafts, head = outreach_drafts(), rows[0]
@@ -242,6 +273,7 @@ def export_xlsx(out, ref):
             c.alignment = Alignment(wrap_text=True, vertical="top")
     ws.freeze_panes = "F2"
     ws.auto_filter.ref = ws.dimensions
+    add_tracker(wb, rows)
     about = wb.create_sheet("about")
     for line in [
         "Letter-of-intent targets for the six anchor parts (DAL issue 573, thread 4 of issue 568).",
@@ -250,6 +282,8 @@ def export_xlsx(out, ref):
         "Research only: nobody was contacted, and nothing was sent or signed. No contact details by design.",
         "outreach_email names the draft in loi_outreach.md; email_hook replaces its bracketed sentence about the reader.",
         "first_email is that draft with the row's email_hook in place; fill or strike its remaining brackets.",
+        "tracker has one row per target for the outreach itself; its status column has a list to pick from.",
+        "A filled-in copy holds contacts and replies: keep it in the proposal's private folder, never in the repo or a release.",
     ]:
         about.append([line])
     about.column_dimensions["A"].width = 120

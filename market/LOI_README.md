@@ -13,7 +13,7 @@ for. Targets buy, make, sustain or test the part or its family: Utah first, then
 | [`loi_letters.md`](loi_letters.md) | each part's letter, in the signer's voice |
 | [`loi_template.md`](loi_template.md) | the one-page template, and the solicitation rules to check first |
 | [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type, and the questions for the first call |
-| [`export_loi_docs.py`](export_loi_docs.py) | writes the letters and the template as .docx (drafter's notes on page 2) and the targets as .xlsx, with each target's first e-mail, for the draft release |
+| [`export_loi_docs.py`](export_loi_docs.py) | writes the letters and the template as .docx (drafter's notes on page 2) and the targets as .xlsx, with each target's first e-mail and a tracker sheet, for the draft release |
 | [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details, an e-mail of 170 words or more, or a letter longer than a page |
 
 ## Ten to ask first
