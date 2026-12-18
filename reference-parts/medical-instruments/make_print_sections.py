@@ -121,6 +121,18 @@ SECTIONS = {
          "by a 0.5 mm cross that turns half a turn over 18 mm, under 0.26 mm skins; powder removal from the 44 helical "
          "sub-channels is the test (the original is pure copper; FT-1 would use one of its alloys)"),
     ],
+    "grosbois-3d-medical-racehorse-cervical-plate-and-cage": [
+        ("screw-end-block", "box", dict(x0=31.9, x1=51.0, y0=-14.0, y1=14.0, z0=-11.0, z1=5.0), 1.0,
+         "one screw end of the equine cervical plate at full size: the 11 mm deep block with its 8.8 mm foot, the "
+         "outer pair of 7 mm screw holes through it and the rounded end, cut just past the inner screw; the deep "
+         "block and the rounded underside are the test (the original is LPBF titanium, HIP-treated)"),
+    ],
+    "massey-ram-great-dane-titanium-radius-implant": [
+        ("porous-slice-14.4mm", "box", dict(x0=149.3, x1=163.7, y0=-12.0, y1=12.0, z0=-21.0, z1=1.0), 1.0,
+         "a 14.4 mm slice of the Great Dane radius implant's porous body with its plate at full size, cut midway "
+         "between channel rows: three pitches of the 4.8 mm channel lattice with its open side and caudal pores under "
+         "the 6 mm plate (a stand-in for the real honeycomb; the original is SLM Ti-6Al-4V)"),
+    ],
     "scgh-perth-a357-slm-cyclotron-solid-target-holder": [
         ("front-head-10.9mm", "box", dict(x0=-8.45, x1=2.45, y0=-20.0, y1=20.0, z0=-20.0, z1=20.0), 1.0,
          "the front 10.9 mm of the A357 holder's head at full size, 33.6 mm round, standing on its cut face: the 16.6 mm "

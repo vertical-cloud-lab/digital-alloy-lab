@@ -1,0 +1,30 @@
+{
+ "slug": "grosbois-3d-medical-racehorse-cervical-plate-and-cage",
+ "piece": "screw-end-block",
+ "scale": 1.0,
+ "tests": "one screw end of the equine cervical plate at full size: the 11 mm deep block with its 8.8 mm foot, the outer pair of 7 mm screw holes through it and the rounded end, cut just past the inner screw; the deep block and the rounded underside are the test (the original is LPBF titanium, HIP-treated)",
+ "extent_mm": [
+  18.1,
+  26.0,
+  12.6
+ ],
+ "volume_mm3": 3763.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 31.9,
+  "x1": 51.0,
+  "y0": -14.0,
+  "y1": 14.0,
+  "z0": -11.0,
+  "z1": 5.0
+ }
+}

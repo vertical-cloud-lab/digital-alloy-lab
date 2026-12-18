@@ -119,7 +119,7 @@ the first has a published as-printed benchmark, so either is a quick first test 
 
 ## Every cut piece
 
-All 26 pieces cut so far, sorted by grade, with the beds each fits at full size (read from each piece's
+All 28 pieces cut so far, sorted by grade, with the beds each fits at full size (read from each piece's
 `print/<piece>.json` on 2026-12-18; sizes in mm as cut, full size unless noted). The STEP and STL files are in the
 draft release's zip.
 
@@ -141,6 +141,8 @@ draft release's zip.
 | [Micro-LPBF 17-4PH compliant continuum mechanism](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/RECONSTRUCTION.md) | C | [segment-24bb-x3](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/print/segment-24bb-x3.png) (at 3x) | 16.8 x 7.7 x 7.7 | T3, D40, D25 | 17-4PH |
 | [Personalized second-premolar bracket printed by SLM in CoCr](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md) | C | [whole-bracket](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/print/whole-bracket.png) | 5 x 2.7 x 4.7 | T3, D40, D25 | CoCr |
 | [DMLS Ti-6Al-4V planar twice-folded front mass of a miniature...](glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/RECONSTRUCTION.md) | C | [whole-front-mass](glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/print/whole-front-mass.png) | 26.5 x 10 x 10 | T3, D40 | Ti-6Al-4V |
+| [3D Medical equine cervical plate and cage](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md) | C | [screw-end-block](grosbois-3d-medical-racehorse-cervical-plate-and-cage/print/screw-end-block.png) | 18.1 x 26 x 12.6 | D40 | Ti-6Al-4V |
+| [Patient-specific porous titanium radius endoprosthesis](massey-ram-great-dane-titanium-radius-implant/RECONSTRUCTION.md) | C | [porous-slice-14.4mm](massey-ram-great-dane-titanium-radius-implant/print/porous-slice-14.4mm.png) | 14.4 x 22 x 20 | D40 | Ti-6Al-4V |
 | [Canine trochlear ridge prosthesis](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md) | C | [whole-trp](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/print/whole-trp.png) | 18.5 x 11.3 x 2 | T3, D40, D25 | Ti-6Al-4V |
 | [Lightweight hollow trial femoral stem, 18 mm size, shorter of the...](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/RECONSTRUCTION.md) | C | [distal-14mm](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/print/distal-14mm.png) | 14 x 18 x 18 | D40, D25 | 17-4PH |
 | [TTA RAPID cage, size 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/RECONSTRUCTION.md) | C | [proximal-14mm](rita-leibinger-tta-rapid-cpti-porous-cage/print/proximal-14mm.png) | 20 x 16 x 14 | D40 | CP-Ti |

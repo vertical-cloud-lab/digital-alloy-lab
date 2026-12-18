@@ -1,0 +1,30 @@
+{
+ "slug": "massey-ram-great-dane-titanium-radius-implant",
+ "piece": "porous-slice-14.4mm",
+ "scale": 1.0,
+ "tests": "a 14.4 mm slice of the Great Dane radius implant's porous body with its plate at full size, cut midway between channel rows: three pitches of the 4.8 mm channel lattice with its open side and caudal pores under the 6 mm plate (a stand-in for the real honeycomb; the original is SLM Ti-6Al-4V)",
+ "extent_mm": [
+  14.4,
+  22.0,
+  20.0
+ ],
+ "volume_mm3": 4044.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 149.3,
+  "x1": 163.7,
+  "y0": -12.0,
+  "y1": 12.0,
+  "z0": -21.0,
+  "z1": 1.0
+ }
+}
