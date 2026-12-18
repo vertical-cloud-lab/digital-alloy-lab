@@ -2437,6 +2437,12 @@ targets:
       A low-cost route to add printed Ti brackets and fittings to its formed pylon and nacelle assemblies, with local
       test coupons and monitoring data.
     letter_part: Printed Ti-6Al-4V pylon fairing or nacelle bracket (A350 XWB pylon bracket as reference)
+    letter_volume_hint: >-
+      Boeing's CEO said in May 2026 that the FAA had approved a 737 MAX rate of 47 a month (The Seattle Times, via
+      AviationPros):
+      https://www.aviationpros.com/aircraft-maintenance-technology/aircraft-technology/news/55380491/faa-approves-boeings-next-max-production-increase-ceo-ortberg-says
+      ; Barnes makes formed titanium nacelle parts for the 737 MAX under its 2018 agreement, but how many go on each
+      airplane is not public
     letter_qualification_route: >-
       OEM source approval and first-article inspection to the OEM's AM material spec (a general route, not stated by
       Barnes).
@@ -2451,6 +2457,8 @@ targets:
     - https://barnesaero.com/what-we-make/
     - >-
       https://www.airframer.com/news/release/barnes-aerospace-announces-long-term-agreement-with-boeing-for-737-max
+    - >-
+      https://www.aviationpros.com/aircraft-maintenance-technology/aircraft-technology/news/55380491/faa-approves-boeings-next-max-production-increase-ceo-ortberg-says
     - >-
       https://barnesaero.com/blog/barnes-completes-separation-into-two-companies-barnes-aerospace-and-the-industrial-solutions-group/
     notes: >-
