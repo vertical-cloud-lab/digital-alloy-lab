@@ -57,7 +57,8 @@ Siblings in the catalog:
   on-demand fabrication [A4]. TACOM screened about 1,700 AM candidates, including more than 100 for the Abrams [A5].
 - **Per part:** tens to a few hundred pieces a year for a hand tool or small spare **(est.)**, from the M249 tool's
   50-piece qualification lot and the MTVR tool's 36-piece batches.
-- **Price:** about $50 to $500 per small printed steel part **(est.)**.
+- **Price:** about $50 to $500 per small printed steel part **(est.)**. The one sourced price fits that range: each
+  binder-jetted MTVR tool costs about $65 [A24].
 - **The real value is lead time.** The MTVR tool replaced a slide hammer with a 25-day lead time that often broke
   the wheel [A2]. The M249 tool was sold only inside a larger kit [A1].
 
@@ -276,3 +277,6 @@ demand and the approval. They are named as organizations only, and none has been
   Overhaul Applications - Phase I", CTMA Project 140209 (undated project summary, posted 2021-02-05):
   https://ncms.org/?p=29936 ("Anniston saved approximately $6M the first year repairing various turbine components
   previously unreparable")
+- [A24] ASME, "3D Printing Steers Marines toward Innovation" (2021-08-24):
+  https://www.asme.org/Topics-Resources/Content/3D-Printing-Steers-Marines-toward-Innovation (the MTVR/LVSR steering
+  wheel removal tool's cost per printed tool)
