@@ -31,6 +31,14 @@ candidates that were searched but left out are listed [below](#searched-not-cata
 printed tungsten tile pair and the DiMES sample holder in place. Conventional tiles and the floor are ghosted; the
 radii, tile pitch, DiMES position and head size are estimates.*
 
+![DIII-D poloidal cross-section, schematic, marking the nine printed parts: the tungsten tile pair and the DiMES sample head in the lower divertor, the GRCop-84 lower-hybrid launcher and reflectometer horns on the center post, the Inconel helicon striplines on the outer wall above the midplane and the Inconel LLAMA head below it](context/diii-d-map.png)
+
+*Where DIII-D's nine printed parts sit ([`context/build_diiid_map.py`](context/build_diiid_map.py)), colored by the
+printed alloy. DIII-D holds 9 of the 14 parts that went into a fusion device. The positions the sources state are the
+launcher's top at the midplane, the horns in a center-post tile, the helicon antenna on the outer wall just above the
+midplane, and LLAMA's views 77 cm below it. The vessel outline, the plasma shape and the other positions are
+estimates, and the parts sit at different toroidal angles.*
+
 ## Layout
 
 | Path | What |
@@ -40,7 +48,7 @@ radii, tile pitch, DiMES position and head size are estimates.*
 | `gallery.md` | every render, grouped by system, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
 | `PRINT_FIRST.md` | the parts to print first on FT-1, with the reasons and links to the cut pieces |
 | `ANCHORS.md` | three candidate anchor part families: buyers, volume and price (sourced or estimated), what a new alloy or faster qualification would change, and the fit to the lab |
-| `context/` | the context view above and the script that renders it |
+| `context/` | the two context views above and the scripts that render them |
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` (what is known, what was assumed, grade) and `render.png` (an isometric view and a half section, with a scale bar) |
 | `<slug>/print/` | where present: FT-1-sized pieces cut from the reconstruction (preview `.png` and a `.json` with size, bed and fine features) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code and the build runner, copied from the aerospace repo |
@@ -136,6 +144,7 @@ python build_gallery.py                 # gallery.md
 python make_print_sections.py <slug>    # that part's print/ pieces
 python rank_print_candidates.py         # print-first ranking
 python context/build_context.py         # context/context.png (after diii-d-ebpbf-tungsten-divertor-tiles is built)
+python context/build_diiid_map.py       # context/diii-d-map.png (matplotlib only)
 ```
 
 ## Searched, not cataloged
