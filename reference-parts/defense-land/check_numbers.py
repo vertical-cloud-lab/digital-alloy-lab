@@ -67,7 +67,7 @@ def main():
                     continue
                 t, sid = " ".join(parts), "][".join(sids)
                 for n in NUM.findall(clause):
-                    if len(n.replace(",", "").replace(".", "")) < 2 or n in t or n.replace(",", "") in t:
+                    if len(n.replace(",", "").replace(".", "")) < 2 or n in t or n.replace(",", "") in t or n.replace(",", " ") in t:
                         continue
                     flags += 1
                     print(f"{r['slug'][:48]:48} {field:16} [{sid}] {n!r}: ...{clause.strip()[-100:]}")
@@ -87,7 +87,7 @@ def main():
             t = " ".join(parts)
             clean = re.sub(r"\[A\d+\]|\(est\.\)[^.;]*|\]\([^)]*\)|#\d+|anchor \d+", " ", unit)
             for n in NUM.findall(clean):
-                if len(n.replace(",", "").replace(".", "")) < 2 or n in t or n.replace(",", "") in t:
+                if len(n.replace(",", "").replace(".", "")) < 2 or n in t or n.replace(",", "") in t or n.replace(",", " ") in t:
                     continue
                 flags += 1
                 print(f"ANCHORS.md [{']['.join(tags)}] {n!r}: {' '.join(unit.split())[:110]}")
