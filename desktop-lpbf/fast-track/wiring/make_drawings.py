@@ -197,7 +197,7 @@ def cabinet_body():
 # =====================================================================================================================
 PANEL_W, PANEL_H, PANEL_T = 380.0, 460.0, 6.35          # model (gv_model.gas_panel)
 X_RMC = 40.0                                             # the RMC-104's axis from the plate's left edge (model)
-Z_RMC_IN, Z_RMC_OUT = 65.4, 376.6                        # its back ports' centres from the plate's bottom (model)
+Z_RMC_IN, Z_RMC_OUT = 65.4, 376.6                        # its back ports' centers from the plate's bottom (model)
 
 
 def gas_panel():
@@ -302,7 +302,7 @@ def gas_brackets():
 # =====================================================================================================================
 def stack_plate():
     p = Part("stack-light-plate", "Stack-light plate: PATLITE LR4 on the back-right gantry post (80/20 45-4545)",
-             "3 mm 6061-T6 (or 0.125 in. 5052)", 1, "the post's centre (x toward the light, +x in the model)",
+             "3 mm 6061-T6 (or 0.125 in. 5052)", 1, "the post's center (x toward the light, +x in the model)",
              "model: ft_electrical.stack()")
     p.rect(-15.0, -25.0, 70.0, 25.0)
     p.hole("A", 0.0, 0.0, 13.0, "M12 x 20 button head + washer into the post's core (80/20 45-4545's 10.00 bore, "
@@ -318,7 +318,7 @@ def stack_plate():
 
 
 # =====================================================================================================================
-# 4. The lid switch (D4NS-2CF on the box's latch-side wall) and its key bracket on the door
+# 4. The lid switch (D4NS-4CF on the box's latch-side wall) and its key bracket on the door
 # =====================================================================================================================
 D4NS = dict(top=41.0, holes=((-10.0, 0.0), (10.0, 0.0)), slot_pitch=15.0)     # source: Omron CSM1235 (ef_safety.py)
 
@@ -328,11 +328,11 @@ def lid_switch():
              "the box wall: 14 ga 304 (1.905)", 1, "the wall's top edge at the box's right end (x left along "
              "the wall, y down)", "model: ef_parts.box_interlock(); Omron D4NS datasheet (ef_safety.py)")
     p.rect(0, -110.0, 120.0, 0.0)
-    xc, zd = 43.0, -56.0                                    # the switch's centre 43 in from the right end; datum 56 down
+    xc, zd = 43.0, -56.0                                    # the switch's center 43 in from the right end; datum 56 down
     for k, (dx, _) in enumerate(D4NS["holes"]):
         p.hole(f"W{k + 1}", xc + dx, zd, 6.0, "M4 closed-end (sealed) rivet nut, 304, grip 0.5-3.0: the switch's "
                "figure-8 holes' lower lobes, 20 apart", "source (Omron) + estimate (rivet nut)")
-    p.ghost(xc - 15.5, zd - 55.0, xc + 15.5, zd + 41.0, "D4NS-2CF\nhead up")
+    p.ghost(xc - 15.5, zd - 55.0, xc + 15.5, zd + 41.0, "D4NS-4CF\nhead up")
     p.save()
     k = Part("lid-switch-key-bracket", "Lid switch key bracket (D4DS-K1 on the door's top), flat pattern",
              "cut 30 wide from 1-1/2 x 1-1/2 x 1/8 in. 6061-T6 angle", 1,
@@ -354,10 +354,10 @@ def lid_switch():
 # 5. The beam-tube switch: a bracket on the lens collar, a sliding keeper carrying the key, two tabs on the shells
 # =====================================================================================================================
 def beam_tube_switch():
-    """Two D4NS-2CF, one per half-shell: each key rides on its own half and leaves its switch along +-x as the half
-    slides out (the tube's centre section splits in the y-z plane; ft_model MK-10). Both switches lie on their sides
+    """Two D4NS-4CF, one per half-shell: each key rides on its own half and leaves its switch along +-x as the half
+    slides out (the tube's center section splits in the y-z plane; ft_model MK-10). Both switches lie on their sides
     on one plate at the +y seam, hung from the lens collar; their NC contacts run in series, channel by channel."""
-    b = Part("tube-switch-bracket", "Beam-tube switch bracket: two D4NS-2CF at the +y seam, hung from the lens "
+    b = Part("tube-switch-bracket", "Beam-tube switch bracket: two D4NS-4CF at the +y seam, hung from the lens "
              "collar; flat pattern (the foot bends 90 deg toward the tube)", "3 mm 5052-H32 sheet (or 6061-T6 "
              "plate and a bolted 1 x 1 x 1/8 in. angle for the foot)", 1,
              "the tube's axis (x along the model's x, y up = the model's z, from the collar's underside z 285)",
@@ -406,7 +406,7 @@ def ts_saddles():
            "N m: check the 67L075 data sheet)", "estimate")
     s.save()
     w = Part("ts-window-ring", "67L075 on the window ring: two M3 taps in the ring's top face (MK-02)",
-             "the window ring (6061)", 1, "the ring's centre, seen from above (x toward +x, y toward +y)",
+             "the window ring (6061)", 1, "the ring's center, seen from above (x toward +x, y toward +y)",
              "the switches lie flat on the ring's annulus outside the retaining flange; channel 1 at -x, "
              "channel 2 at +x")
     w.poly([(60.0 * math.cos(a), 60.0 * math.sin(a)) for a in [i * math.pi / 36 for i in range(72)]])

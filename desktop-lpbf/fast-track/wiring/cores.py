@@ -4,6 +4,7 @@ make_wiring.py writes these to out/core-maps.csv and out/tables.md. Each row: (c
 note). "Core" is the cable's printed core number; G/Y is its green/yellow core. Cabinet-end references are the wire
 list's (X3/X4 terminals, device terminals); far-end references are the device's own terminal names where its maker
 prints them (Omron D4NS: 11-12, 21-22, 33-34; IDEC HW contact blocks: 1-2 NC or 3-4 NO, by the block's position;
+Schneider ZBE101 (the XB5AG21 key switch's blocks): 13-14 NO;
 Macurco OX-6: its terminal labels; Alpha Omega Series 3000: 12/13 and 29/30, io-list G-05).
 
 The laser's end of every laser cable is OPEN until the 2015 YLR-400-SM-EOS arrives: the pin numbers given are the
@@ -14,25 +15,27 @@ Sources and labels: the terminal names are from the makers' documents cited in i
 allocations are this design (model of the wiring, no estimate involved) unless a row says "estimate".
 """
 
-STATION = "IDEC FB3W-512Z station (5 x Ø22: E-stop, key, RESET, START, EMISSION lamp)"
+STATION = ("IDEC FB3W-512Z station (5 x Ø22: E-stop, key (Schneider XB5AG21 + 2 ZBE101: NO1-NO3), RESET, START, "
+           "EMISSION lamp)")
 
 CORES = {
     # ---------------------------------------------------------------------------------------------------------------
     "station": dict(
-        cable="Interlock-station cable, 18 cores x 0.5 mm2 (17 numbered + G/Y), oil resistant",
+        cable="Interlock-station cable, 18 cores x 0.5 mm2 (17 numbered + G/Y), oil resistant (AutomationDirect "
+              "L602018-1, Lapp OLFLEX 190)",
         ends=("cabinet X4 (rail B), M20 gland 'station'", STATION + ", M20 gland in its knockout"),
         rows=[
             ("1", "X4:1 (A1 T11 -> chain 1 out)", "E-stop NC1 (1)", "safety chain 1, out",
-             "inside the station, link E-stop NC1 (2) -> key NO1 (3) with 0.5 mm2 wire"),
-            ("2", "X4:2 (-> lid core 1)", "key NO1 (4)", "safety chain 1, back", ""),
+             "inside the station, link E-stop NC1 (2) -> key NO1 (13) with 0.5 mm2 wire"),
+            ("2", "X4:2 (-> lid core 1)", "key NO1 (14)", "safety chain 1, back", ""),
             ("3", "X4:5 (A1 T21 -> chain 2 out)", "E-stop NC2 (1)", "safety chain 2, out",
-             "link E-stop NC2 (2) -> key NO2 (3)"),
-            ("4", "X4:6 (-> lid core 3)", "key NO2 (4)", "safety chain 2, back", ""),
+             "link E-stop NC2 (2) -> key NO2 (13)"),
+            ("4", "X4:6 (-> lid core 3)", "key NO2 (14)", "safety chain 2, back", ""),
             ("5", "X4:9 (+24 V)", "E-stop NC3 (1)", "+24 V to the E-stop's third contact", ""),
             ("6", "X4:10 (-> KA6 COM, K1 coil)", "E-stop NC3 (2)", "K1 coil circuit (io-list S-08: NC3 in K1's "
              "coil circuit)", ""),
-            ("7", "X4:13 (-> laser status core 5)", "key NO3 (3)", "laser remote key, a", "io-list L-08"),
-            ("8", "X4:14 (-> laser status core 6)", "key NO3 (4)", "laser remote key, b", ""),
+            ("7", "X4:13 (-> laser status core 5)", "key NO3 (13)", "laser remote key, a", "io-list L-08"),
+            ("8", "X4:14 (-> laser status core 6)", "key NO3 (14)", "laser remote key, b", ""),
             ("9", "X4:11 (A1 T31)", "RESET NO (3)", "G9SE manual reset, out", "io-list S-04"),
             ("10", "X4:12 (-> A1 T32)", "RESET NO (4)", "G9SE manual reset, back", ""),
             ("11", "X4:15 (-> laser status core 7)", "START NO (3)", "laser remote START, a", "io-list L-09, S-14"),
@@ -40,18 +43,20 @@ CORES = {
             ("13", "X4:19 (laser Emission ON)", "EMISSION lamp +", "red EMISSION lamp, driven by the laser's "
              "Emission ON output", "io-list S-15"),
             ("14", "X4:20 (laser common)", "EMISSION lamp -", "lamp return to the laser's common", ""),
-            ("15", "X4:22 (+24 V monitor common)", "E-stop NC4 (1) and key NO4 (3), linked", "+24 V to the two "
+            ("15", "X4:22 (+24 V monitor common)", "E-stop NC4 (1) and key NO4 (13), linked", "+24 V to the two "
              "monitor contacts", "the supervisor run's per-contact inputs (PR 510: S-18, S-21)"),
             ("16", "X4:25 (reserved -> ESTOP_OK)", "E-stop NC4 (2)", "E-stop monitor (reserved)",
              "a fourth clip-on NC block on the E-stop (PR 510 S-18)"),
-            ("17", "X4:26 (reserved -> KEY_ON)", "key NO4 (4)", "key monitor (reserved)",
-             "a fourth NO block on the key switch (PR 510 S-21)"),
+            ("17", "X4:26 (reserved -> KEY_ON)", "key NO4 (14)", "key monitor (reserved)",
+             "PR 510 S-21. OPEN: the XB5AG21 takes three blocks (NO1-NO3 used); a fourth contact needs a double "
+             "block in one slot (Schneider ZBE205 class, to check) or a second operator"),
             ("G/Y", "PE (X1:12 group)", "cut back and insulated", "not used: the station is polycarbonate and "
              "every circuit is 24 V", "G/Y is never used for a signal"),
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "laser_status": dict(
-        cable="Laser status and remote cable, 12 cores x 0.5 mm2, overall shield",
+        cable="Laser status and remote cable, 12 cores x 20 AWG (0.5 mm2), overall shield (AutomationDirect "
+              "A3092012-1; if core 12 is a G/Y, it is the spare)",
         ends=("cabinet X4, M20 gland 'laser_status' (shield to the shield bar)", "the laser's control socket: "
               "connector and pins OPEN until the 2015 laser arrives"),
         rows=[
@@ -89,9 +94,9 @@ CORES = {
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "lid": dict(
-        cable="Lid switch cable, 7 cores x 0.5 mm2 (6 numbered + G/Y)",
-        ends=("cabinet X4, M16 gland 'lid'", "Omron D4NS-2CF on the box's latch-side wall, G1/2 conduit entry "
-              "with a G1/2 to M20 adapter and an M20 gland (estimate: the adapter is not chosen)"),
+        cable="Lid switch cable, 18 cores x 0.5 mm2 (17 numbered + G/Y), from the station's reel (L602018-1)",
+        ends=("cabinet X4, M20 gland 'lid'", "Omron D4NS-4CF on the box's latch-side wall, its M20 entry with a "
+              "Bimed BMSPX-23-W gland (10-14 mm)"),
         rows=[
             ("1", "X4:2 (from station core 2)", "NC 11", "safety chain 1, in", ""),
             ("2", "X4:3 (-> J1 trunk core 1)", "NC 12", "safety chain 1, out", ""),
@@ -102,11 +107,12 @@ CORES = {
              "U10.8; PR 510 moves it to the input module's in 2. The D4NS's NO is closed with the key OUT (its NC "
              "pair, the direct-opening contacts, is closed with the key in): so the signal named LID_CLOSED is true "
              "when the lid is open; ftctl reads it inverted, or the name changes (BENCH-TESTS.md 1.1 confirms)"),
+            ("7-17", "cut back, insulated", "cut back", "spare", ""),
             ("G/Y", "PE (X1:12 group)", "the switch's housing is resin: cut back", "not used", ""),
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "j1_trunk": dict(
-        cable="Gantry safety trunk, 12 cores x 0.5 mm2 (11 numbered + G/Y)",
+        cable="Gantry safety trunk, 18 cores x 0.5 mm2 (17 numbered + G/Y), from the station's reel (L602018-1)",
         ends=("cabinet X4, M20 gland 'j1_trunk'", "J1: a small junction box on the gantry beside the beam-tube "
               "switch (8 x 2-level terminals on a mini rail)"),
         rows=[
@@ -120,7 +126,7 @@ CORES = {
             ("8", "spare, as core 7", "J1:12", "spare", ""),
             ("9", "-", "-", "spare, cut back both ends", ""),
             ("10", "-", "-", "spare", ""),
-            ("11", "-", "-", "spare", ""),
+            ("11-17", "-", "-", "spare", ""),
             ("G/Y", "PE", "J1's PE terminal -> the gantry's frame", "bond", "the gantry is bonded anyway; this is "
              "a second path"),
         ]),
@@ -130,11 +136,11 @@ CORES = {
         ends=("J1 terminals", "the devices"),
         rows=[
             ("J1:1-2", "chain 1 in", "beam-tube switch 1 (+x half) NC 11 -> 12, then switch 2 (-x half) NC 11 -> 12",
-             "", "each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the switch's G1/2 entry takes "
-             "an M16 adapter (estimate); both switches sit on the fixed bracket under the lens collar "
+             "", "each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the D4NS-4CF's M20 entry "
+             "takes a BMSPX-23-W over the lead built up with heat-shrink to 10 mm (estimate); both switches sit on the fixed bracket under the lens collar "
              "(drawings/tube-switch-bracket), so only their keys leave with the half-shells"),
             ("J1:2-3", "", "TS-T1 (67L075 on the beam tube), its two leads", "", "the tube's two 67L075 plug in "
-             "through a 4-pin M8 connector at J1, so the tube's centre section comes off whole"),
+             "through a 4-pin M8 connector at J1, so the tube's center section comes off whole"),
             ("J1:3-4", "", "TS-W1 (67L075 on the window ring)", "chain 1 back to the cabinet", ""),
             ("J1:5-6", "chain 2 in", "switch 1 NC 21 -> 22, then switch 2 NC 21 -> 22", "", "only 11-12 and 21-22 "
              "have direct opening on the 2NC/1NO type (Omron D4NS datasheet)"),
@@ -162,7 +168,7 @@ CORES = {
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "valve_g01": dict(
-        cable="Valve cable G-01, 3 x 0.75 mm2 (2 + G/Y)",
+        cable="Valve cable G-01, SJOOW 16/3 (AutomationDirect H11131603-1; core 1 black, 2 white, G/Y green)",
         ends=("cabinet X3, M16 gland 'valve_g01'", "G-01's DIN 43650-A plug (8077K237)"),
         rows=[
             ("1", "X3:19 (V1+, from KA1 via K4)", "DIN plug 1", "coil +", "io-list G-01"),
@@ -171,7 +177,7 @@ CORES = {
             ("G/Y", "X1 PE", "DIN plug earth", "the valve body", ""),
         ]),
     "valve_g02": dict(
-        cable="Valve cable G-02, 3 x 0.75 mm2 (2 + G/Y), to J2",
+        cable="Valve cable G-02, SJOOW 16/3 (core 1 black, 2 white, G/Y green), to J2",
         ends=("cabinet X3, M16 gland 'valve_g02'", "J2 on the gas panel's back"),
         rows=[
             ("1", "X3:20 (V2+, from KA2 via K4)", "J2:1 -> ASCO 8262G022 coil lead 1", "coil +", "io-list G-02"),
@@ -179,7 +185,7 @@ CORES = {
             ("G/Y", "X1 PE", "J2 PE -> the valve's green lead", "the valve body", ""),
         ]),
     "valve_g03": dict(
-        cable="Valve cable G-03, 3 x 0.75 mm2 (2 + G/Y), to J2",
+        cable="Valve cable G-03, SJOOW 16/3 (core 1 black, 2 white, G/Y green), to J2",
         ends=("cabinet X3, M16 gland 'valve_g03'", "J2 on the gas panel's back"),
         rows=[
             ("1", "X3:21 (V3+, from KA3)", "J2:3 -> coil lead 1", "coil +", "io-list G-03"),
@@ -196,7 +202,7 @@ CORES = {
             ("J2:PE", "both cables' G/Y", "both valves' green leads and the gas panel plate (a ring lug)", "", ""),
         ]),
     "valve_g04": dict(
-        cable="Valve cable G-04, 3 x 0.75 mm2 (2 + G/Y), to J3",
+        cable="Valve cable G-04, SJOOW 16/3 (core 1 black, 2 white, G/Y green), to J3",
         ends=("cabinet X3, M16 gland 'valve_g04'", "J3: a 1/2 in. conduit body on G-04's hub, with a gland"),
         rows=[
             ("1", "X3:22 (V4+, from KA4)", "coil lead 1 (Wago 221 lever splice in J3)", "coil +", "io-list G-04"),
@@ -205,7 +211,7 @@ CORES = {
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "o2_room": dict(
-        cable="Room O2 monitor G-07 (Macurco OX-6), 7 x 0.5 mm2, overall shield",
+        cable="Room O2 monitor G-07 (Macurco OX-6), 12 x 20 AWG (0.5 mm2), overall shield (A3092012-1)",
         ends=("cabinet X3, M20 gland 'o2_room'", "the OX-6's terminals, in its 4 x 4 box on the gas panel's face"),
         rows=[
             ("1", "X3:34 (+24 V)", "OX-6 power +", "supply", "io-list G-07: 12-32 VDC, 3 W"),
@@ -215,7 +221,7 @@ CORES = {
             ("5", "X3:45 (-> K4 coil)", "alarm relay 1 NC (closed = O2 OK)", "argon permit", "io-list G-07, G-08: "
              "set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the "
              "OX-6 manual's relay setting)"),
-            ("6", "-", "-", "spare", ""),
+            ("6-11", "-", "-", "spare", ""),
             ("G/Y", "PE", "the OX-6 box's ground screw", "", ""),
             ("shield", "shield bar", "not connected", "", ""),
         ]),
@@ -230,31 +236,39 @@ CORES = {
             ("shield", "shield bar", "not connected", "", ""),
         ]),
     "ao3000": dict(
-        cable="Trace O2 analyzer G-05 (Alpha Omega Series 3000), 5 x 0.5 mm2, overall shield",
-        ends=("cabinet X3, M16 gland 'ao3000'", "the analyzer's rear terminals, through its own cord grip"),
+        cable="Trace O2 analyzer G-05 (Alpha Omega Series 3000), 12 x 20 AWG (0.5 mm2), overall shield (A3092012-1)",
+        ends=("cabinet X3 and X4, M20 gland 'ao3000'", "the analyzer's rear terminals, through its own cord grip"),
         rows=[
             ("1", "X3:36 (+24 V)", "terminal 29 (+)", "supply, 18-32 VDC", "io-list G-05"),
             ("2", "X3:41 (0V-AI)", "terminal 30 (-)", "supply return", ""),
             ("3", "X3:44 (AI-AO -> MCC 128 CH0)", "terminal 12 (mA +)", "box O2, 4-20 mA = 0-10,000 ppm", ""),
             ("4", "X3:41 (0V-AI)", "terminal 13 (mA -)", "loop return to the shunt's reference", ""),
+            ("5", "X3:36 (+24 V; twin ferrule with core 1)", "alarm relay COM", "+24 V into the alarm contact",
+             "issue 551: the scan controller's IN1"),
+            ("6", "X4:27 (SC_O2 -> scan status core 1)", "alarm relay contact, closed while O2 is OK", "O2_OK",
+             "set the alarm (fail-safe, NO or NC) from the analyzer's manual on arrival: OPEN"),
+            ("7-11", "-", "-", "spare", ""),
             ("G/Y", "PE", "the analyzer's ground terminal", "", ""),
             ("shield", "shield bar", "not connected", "", ""),
         ]),
     # ---------------------------------------------------------------------------------------------------------------
     "water": dict(
-        cable="Head cooling-water flow switch (H-03), 3 x 0.5 mm2 (2 + G/Y)",
+        cable="Head cooling-water flow switch (H-03), 4 x 20 AWG + shield (A3092004-1, B0423's reel with the "
+              "laser interlock cable)",
         ends=("cabinet X3, M16 gland 'water'", "the flow switch in the head's return hose (switch not chosen)"),
         rows=[
             ("1", "X3:38 (+24 V)", "switch C", "+24 V", "io-list H-03"),
             ("2", "X3:17 (-> U10.7 WATER_OK)", "switch NO (closed at flow)", "water flow OK", "PR 510 puts this "
              "switch in K6's coil string instead (cooling)"),
+            ("3", "-", "-", "spare", ""),
             ("G/Y", "PE", "the switch's body, if metal", "", ""),
+            ("shield", "shield bar", "not connected", "", ""),
         ]),
     "led_trig": dict(
         cable="LED drivers' trigger, 2 x 0.75 mm2, overall shield",
         ends=("cabinet X3, M16 gland 'led_trig'", "a BNC tee at the two Thorlabs LEDD1B drivers"),
         rows=[
-            ("1", "X3:24 (LED+, +5 V from KA7)", "BNC centre", "trigger (TTL high = on)", "io-list P-06"),
+            ("1", "X3:24 (LED+, +5 V from KA7)", "BNC center", "trigger (TTL high = on)", "io-list P-06"),
             ("2", "X3:32 (LED-, Pi GND)", "BNC shell", "trigger return", ""),
             ("shield", "shield bar", "not connected", "", ""),
         ]),
@@ -278,6 +292,27 @@ CORES = {
             ("4", "X3:48 (SIGN -> U10.10)", "the sign's interlock NO (ring)", "SIGN_LIT", "io-list S-17"),
             ("G/Y", "PE", "the door-sign box's PE", "", "the box also carries the sign's 120 V through K5 and F2"),
         ]),
+    "scan_status": dict(
+        cable="Scan controller STATUS IN (issue 551's J4), 12 x 20 AWG, overall shield (A3092012-1)",
+        ends=("cabinet X4:27-30, 32, M20 gland 'scan_status'", "the scan controller's J4 (Hammond 1590D at P3)"),
+        rows=[
+            ("1", "X4:27 (SC_O2, from ao3000 core 6)", "J4 IN1", "O2_OK: the AO3000's alarm contact", "issue 551"),
+            ("2", "X4:28 (SC_TS, from X3:22)", "J4 IN2", "TRACE_SAMPLE: G-04's coil voltage", ""),
+            ("3", "X4:29 (SC_SOK, from A1 X1)", "J4 IN3", "SAFETY_OK", ""),
+            ("4", "X4:30 (SC_HB)", "J4 IN4", "the host's heartbeat, >= 20 Hz", "the USB GPIO adapter is issue 549's "
+             "pick: OPEN"),
+            ("5", "X4:32 (0 V; twin ferrule with scan 24 V core 2)", "J4 0V_F", "the inputs' return", ""),
+            ("6-11", "-", "-", "spare", ""),
+            ("shield", "shield bar", "not connected", "one end only", ""),
+        ]),
+    "scan_24v": dict(
+        cable="Scan controller 24 V (issue 551's J1), 5 x 20 AWG (H62023-1, the stack light's reel)",
+        ends=("cabinet X4:31-32, M16 gland 'scan_24v'", "the scan controller's J1"),
+        rows=[
+            ("1", "X4:31 (+24 V from X2:3)", "J1 +24 V", "supply", "its input protection is on the board"),
+            ("2", "X4:32 (0 V)", "J1 0 V", "return", ""),
+            ("3-5", "-", "-", "spare", ""),
+        ]),
     "vibrator": dict(
         cable="Vibration motor (M3) cable: the drawn Kabeltronik 2 x 0.14 mm2 rolling-loop cable, one length from "
               "the motor to the cabinet",
@@ -300,7 +335,7 @@ PR510_DELTA = [
      "U12 in 8 (ON_BATTERY)", "the cooling run's and the UPS's wires"),
     ("(cabinet)", "U10.7, U10.8 fitted", "U10.7 and U10.8 not fitted (or kept as spares)", ""),
     ("(cabinet)", "-", "U12 (Waveshare Modbus RTU IO 8CH) on a 150 mm DIN rail on the door's inside, under the "
-     "controllers: no rail on the back panel has room (rail A 4.8 mm free, B 13.6, C 14.2, D none; model); 24 V "
+     "controllers: no rail on the back panel has room (rail A 4.8 mm free, B 8.2, C 14.2, D none; model); 24 V "
      "from X2:4 and its eight inputs cross the hinge in the door loop (a 12 x 0.5 mm2 flexible lead, estimate)",
      "on the door it sits on the SOLOs' RS-485 bus: U11 -> A3 -> A4 -> U12, the 120 ohm moved to U12 (address 3)"),
 ]

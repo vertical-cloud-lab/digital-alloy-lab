@@ -33,18 +33,18 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | R20 | 468.5 | 119.1 | 5 | M6 x 1.0 tap, drill 5.0 mm: DIN rail C screw (M6 x 12 pan + DIN 125 washer) | model (positions.json) |
 | R21 | 294.5 | 33.1 | 5 | M6 x 1.0 tap, drill 5.0 mm: DIN rail D screw (M6 x 12 pan + DIN 125 washer) | model (positions.json) |
 | R22 | 394.5 | 33.1 | 5 | M6 x 1.0 tap, drill 5.0 mm: DIN rail D screw (M6 x 12 pan + DIN 125 washer) | model (positions.json) |
-| D1 | 72.0 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D2 | 198.6 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D3 | 325.2 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D4 | 451.8 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D5 | 40.0 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D6 | 177.3 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D7 | 314.5 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D8 | 451.8 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D9 | 40.0 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D10 | 177.3 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D11 | 314.5 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D12 | 451.8 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
+| D1 | 72.0 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D2 | 198.6 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D3 | 325.2 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D4 | 451.8 | 511.8 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D5 | 40.0 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D6 | 177.3 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D7 | 314.5 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D8 | 451.8 | 346.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D9 | 40.0 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D10 | 177.3 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D11 | 314.5 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D12 | 451.8 | 187.1 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
 | D13 | 511.8 | 72.0 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'vertical' (M4 x 8 pan + washer) | estimate, as above |
 | D14 | 511.8 | 201.3 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'vertical' (M4 x 8 pan + washer) | estimate, as above |
 | D15 | 511.8 | 330.5 | 3.3 | M4 x 0.7 tap, drill 3.3 mm: wiring duct 'vertical' (M4 x 8 pan + washer) | estimate, as above |
@@ -87,8 +87,8 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | laser_status | 45.0 | 45.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | j1_trunk | 85.0 | 45.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | o2_room | 125.0 | 45.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
-| lid | 165.0 | 45.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
-| ao3000 | 45.0 | 90.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| lid | 165.0 | 45.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| ao3000 | 45.0 | 90.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | o2_exh | 80.0 | 90.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | water | 115.0 | 90.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | valve_g01 | 150.0 | 90.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
@@ -101,6 +101,8 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | tc_ch2 | 115.0 | 180.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | tc_ch3 | 150.0 | 180.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | door_sign | 45.0 | 225.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| scan_status | 80.0 | 225.0 | 20.5 | M20 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| scan_24v | 115.0 | 225.0 | 16.5 | M16 gland (new) | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 
 ## Gas panel plate, front view (re-plumbed: G-01 and the flow cap ahead of the RMC-104)
 
@@ -200,7 +202,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 
 ![stack-light-plate](stack-light-plate.png)
 
-[`stack-light-plate.dxf`](stack-light-plate.dxf) · material: 3 mm 6061-T6 (or 0.125 in. 5052) · qty 1 · origin: the post's centre (x toward the light, +x in the model). model: ft_electrical.stack()
+[`stack-light-plate.dxf`](stack-light-plate.dxf) · material: 3 mm 6061-T6 (or 0.125 in. 5052) · qty 1 · origin: the post's center (x toward the light, +x in the model). model: ft_electrical.stack()
 
 | id | x | y | Ø or width | what | basis |
 |---|---:|---:|---:|---|---|
@@ -235,7 +237,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 | D1 (slot) | -7.5 to -7.5 | 20.0 to 30.0 | 4.5 | M4 into a closed-end rivet nut in the door's top: slotted 10 mm to set the key's stand-off (0.5-3 mm off the head) | estimate |
 | D2 (slot) | 7.5 to 7.5 | 20.0 to 30.0 | 4.5 | M4 into a closed-end rivet nut in the door's top: slotted 10 mm to set the key's stand-off (0.5-3 mm off the head) | estimate |
 
-## Beam-tube switch bracket: two D4NS-2CF at the +y seam, hung from the lens collar; flat pattern (the foot bends 90 deg toward the tube)
+## Beam-tube switch bracket: two D4NS-4CF at the +y seam, hung from the lens collar; flat pattern (the foot bends 90 deg toward the tube)
 
 ![tube-switch-bracket](tube-switch-bracket.png)
 
@@ -277,7 +279,7 @@ DXF (layers CUT, HOLES, BEND, MOUNTED, NOTES; mm) and a PNG of each. Labels: *mo
 
 ![ts-window-ring](ts-window-ring.png)
 
-[`ts-window-ring.dxf`](ts-window-ring.dxf) · material: the window ring (6061) · qty 1 · origin: the ring's centre, seen from above (x toward +x, y toward +y). the switches lie flat on the ring's annulus outside the retaining flange; channel 1 at -x, channel 2 at +x
+[`ts-window-ring.dxf`](ts-window-ring.dxf) · material: the window ring (6061) · qty 1 · origin: the ring's center, seen from above (x toward +x, y toward +y). the switches lie flat on the ring's annulus outside the retaining flange; channel 1 at -x, channel 2 at +x
 
 | id | x | y | Ø or width | what | basis |
 |---|---:|---:|---:|---|---|

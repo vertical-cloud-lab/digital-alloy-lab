@@ -100,4 +100,10 @@ X4,22,lower,MON+,"+24 V (X2:3) + station core 15 (twin ferrule, internal side) -
 X4,23,upper,LID,lid core 6 (NO 33-34) -> U10.8 LID_CLOSED
 X4,24,lower,BTMON,J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input
 X4,25,upper,ESMON,station core 16 (E-stop NO block): reserved for the supervisor run
-X4,26,lower,KYMON,"station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"
+X4,26,lower,KYMON,"station core 17 (key switch's 4th contact, NO): reserved for the supervisor run (the XB5AG21 takes three blocks: open)"
+X4,27,upper,SC_O2,"field side: ao3000 core 6 (the AO3000's alarm contact, +24 V when O2 is OK) + scan status core 1 (J4 IN1 O2_OK) (twin ferrule)"
+X4,28,lower,SC_TS,"X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2)"
+X4,29,upper,SC_SOK,A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3)
+X4,30,lower,SC_HB,"the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4)"
+X4,31,upper,SC24+,+24 V from X2:3 -> scan 24 V core 1 (J1 +24 V)
+X4,32,lower,SC0V,0 V from X2:7 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)

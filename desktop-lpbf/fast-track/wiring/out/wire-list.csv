@@ -36,8 +36,8 @@ PE-6,PE,X1:12,shield bar,14 AWG,green/yellow,2.5 mm2,520.0,PE: the field cables'
 201-4,201,X2:6,G6:Vin-,18 AWG,white/blue,1.0 mm2,340.0,12 V converter in -,
 200-5,200,X2:3,X3:33,18 AWG,blue,1.0 mm2,690.0,+24 V to the field group (X3 33-38),
 201-5,201,X2:7,X3:25,18 AWG,white/blue,1.0 mm2,710.0,0 V to the field group (X3 25-30),
-201-6,201,X2:7,X4:20,18 AWG,white/blue,1.0 mm2,610.0,"0 V to the laser common (X4:20, twin ferrule with laser core 4)",
-200-6,200,X2:3,X4:22,18 AWG,blue,1.0 mm2,620.0,+24 V to the monitor contacts' common (X4:22),
+201-6,201,X2:7,X4:20,18 AWG,white/blue,1.0 mm2,620.0,"0 V to the laser common (X4:20, twin ferrule with laser core 4)",
+200-6,200,X2:3,X4:22,18 AWG,blue,1.0 mm2,630.0,+24 V to the monitor contacts' common (X4:22),
 200-7,200,X2:3,X4:9,18 AWG,blue,1.0 mm2,660.0,+24 V to the E-stop's NC3 (K1's coil circuit),
 200-8,200,X2:4,K4:11,18 AWG,blue,1.0 mm2,1170.0,+24 V to K4's contact (argon permit),
 200-9,200,K4:11,KA3:11,18 AWG,blue,1.0 mm2,340.0,+24 V link to the VENT relay's COM,
@@ -50,7 +50,7 @@ PE-6,PE,X1:12,shield bar,14 AWG,green/yellow,2.5 mm2,520.0,PE: the field cables'
 201-8,201,X2:8,KA1:A2,18 AWG,white/blue,1.0 mm2,970.0,"0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)",
 201-9,201,X2:8,K1:A2,18 AWG,white/blue,1.0 mm2,990.0,0 V to K1's coil,
 201-10,201,K1:A2,K2:A2,18 AWG,white/blue,1.0 mm2,350.0,0 V link to K2's coil,
-201-11,201,X2:7,U10.1:A2,18 AWG,white/blue,1.0 mm2,880.0,0 V to the opto modules' A2 (bridged U10.1-U10.10 with a Finder 093.16 jumper link),
+201-11,201,X2:7,U10.1:IN-,18 AWG,white/blue,1.0 mm2,880.0,0 V to the opto board's input common (one terminal for all 12 channels),
 200-15,200,X2:4,A3:12,18 AWG,blue,1.0 mm2,1650.0,SOLO plate: power + (door loop),
 201-12,201,X2:8,A3:11,18 AWG,white/blue,1.0 mm2,1630.0,SOLO plate: power 0 V (door loop),
 200-16,200,A3:12,A4:12,18 AWG,blue,1.0 mm2,220.0,SOLO block: power + (on the door),
@@ -81,8 +81,8 @@ TC-B-1,TC-B,block cable TC +,A4:4,"type K, block cable pair",yellow/red,,,block 
 310-1,310,X4:10,KA6:11,18 AWG,blue,1.0 mm2,980.0,E-stop NC3 -> HEAT_EN relay COM,
 320-1,320,KA6:14,K1:A1,18 AWG,blue,1.0 mm2,600.0,HEAT_EN relay NO -> K1 coil,
 330-1,330,A1:X1,K3:A1,18 AWG,blue,1.0 mm2,510.0,G9SE aux output (PNP) -> K3 coil,
-330-2,330,K3:A1,U10.1:A1,18 AWG,blue,1.0 mm2,430.0,-> opto SAFETY_OK,
-330-3,330,U10.1:A1,X3:46,18 AWG,blue,1.0 mm2,620.0,-> door-sign relay K5 (option #412),
+330-2,330,K3:A1,U10.1:IN+,18 AWG,blue,1.0 mm2,430.0,-> opto SAFETY_OK,
+330-3,330,U10.1:IN+,X3:46,18 AWG,blue,1.0 mm2,620.0,-> door-sign relay K5 (option #412),
 200-19,200,X2:3,X3:18,18 AWG,blue,1.0 mm2,770.0,+24 V for the door sign's interlock contact (option #412),
 201-15,201,X3:47,X3:25,18 AWG,white/blue,1.0 mm2,450.0,K5 coil return to the 0 V field group (option #412),
 201-16,201,X2:8,K3:A2,18 AWG,white/blue,1.0 mm2,990.0,K3 coil 0 V (bridged with KA1-KA8 A2),
@@ -97,7 +97,7 @@ TC-B-1,TC-B,block cable TC +,A4:4,"type K, block cable pair",yellow/red,,,block 
 200-20,200,X2:3,X3:37,18 AWG,blue,1.0 mm2,670.0,+24 V to the room OX-6 alarm relay's COM (X3:37 is in the bridged 33-38 group),covered by the bridge; listed so the relay's feed is explicit
 230-1,230,K4:14,KA1:11,18 AWG,blue,1.0 mm2,330.0,argon permit (K4 NO) -> ARGON relay COM,
 230-2,230,KA1:11,KA2:11,18 AWG,blue,1.0 mm2,330.0,argon permit -> ARGON_LOW relay COM,
-230-3,230,KA2:11,U10.6:A1,18 AWG,blue,1.0 mm2,730.0,argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: K4 is drawn with one CO),
+230-3,230,KA2:11,U10.6:IN+,18 AWG,blue,1.0 mm2,730.0,argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: K4 is drawn with one CO),
 400-1,400,G5:+V,F1:1,12 AWG,red,4 mm2,320.0,heater supply + -> F1,
 401-1,401,F1:2,K1:1,12 AWG,red,4 mm2,480.0,F1 -> K1 pole 1 (line),
 402-1,402,K1:2,K2:1,12 AWG,red,4 mm2,1310.0,K1 pole 1 (load) -> K2 pole 1 (line),
@@ -137,26 +137,26 @@ GND-1,GND,X5:6,U1:IN-,22 AWG,black,0.34 mm2,550.0,Pi GND -> MOS modules' input c
 528-1,528,X2:15,KA7:11,22 AWG,red,0.34 mm2,1060.0,+5 V on the LEDS relay's COM (the LEDD1B trigger is TTL; README.md 3.6),
 529-1,529,KA7:14,X3:24,22 AWG,red,0.34 mm2,920.0,LEDS -> the drivers' trigger,
 206-2,206,X2:16,X3:32,22 AWG,black,0.34 mm2,630.0,trigger return (Pi GND),
-530-1,530,KA8:14,X4:21,18 AWG,blue,1.0 mm2,960.0,BEACON -> stack green (SAFE TO OPEN),
-621-1,621,U10.1:13+,X5:8,22 AWG,violet,0.34 mm2,500.0,"opto 1 output 13+ -> GPIO 14 SAFETY_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-602-1,602,X4:18,U10.2:A1,18 AWG,orange,1.0 mm2,590.0,LASER_PS_ACTIVE -> opto 2 input +,"orange: the laser's own 24 V, live with the cabinet off"
-622-1,622,U10.2:13+,X5:10,22 AWG,violet,0.34 mm2,490.0,"opto 2 output 13+ -> GPIO 15 LASER_PS_ACTIVE (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-603-1,603,X4:19,U10.3:A1,18 AWG,orange,1.0 mm2,590.0,LASER_EMISSION -> opto 3 input +,"orange: the laser's own 24 V, live with the cabinet off"
-623-1,623,U10.3:13+,X5:36,22 AWG,violet,0.34 mm2,490.0,"opto 3 output 13+ -> GPIO 16 LASER_EMISSION (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-604-1,604,X4:17,U10.4:A1,18 AWG,orange,1.0 mm2,580.0,LASER_READY -> opto 4 input +,"orange: the laser's own 24 V, live with the cabinet off"
-624-1,624,U10.4:13+,X5:35,22 AWG,violet,0.34 mm2,480.0,"opto 4 output 13+ -> GPIO 19 LASER_READY (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-605-1,605,K2:14,U10.5:A1,18 AWG,blue,1.0 mm2,420.0,LIMIT_OK -> opto 5 input +,
-625-1,625,U10.5:13+,X5:38,22 AWG,violet,0.34 mm2,470.0,"opto 5 output 13+ -> GPIO 20 LIMIT_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-626-1,626,U10.6:13+,X5:40,22 AWG,violet,0.34 mm2,470.0,"opto 6 output 13+ -> GPIO 21 ROOM_O2_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-607-1,607,X3:17,U10.7:A1,18 AWG,blue,1.0 mm2,430.0,WATER_OK -> opto 7 input +,
-627-1,627,U10.7:13+,X5:3,22 AWG,violet,0.34 mm2,460.0,"opto 7 output 13+ -> GPIO 2 WATER_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-608-1,608,X4:23,U10.8:A1,18 AWG,blue,1.0 mm2,570.0,LID_CLOSED -> opto 8 input +,
-628-1,628,U10.8:13+,X5:5,22 AWG,violet,0.34 mm2,450.0,"opto 8 output 13+ -> GPIO 3 LID_CLOSED (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-609-1,609,K1:14,U10.9:A1,18 AWG,blue,1.0 mm2,490.0,K1_ON -> opto 9 input +,
-629-1,629,U10.9:13+,X5:26,22 AWG,violet,0.34 mm2,440.0,"opto 9 output 13+ -> GPIO 7 K1_ON (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-610-1,610,X3:48,U10.10:A1,18 AWG,blue,1.0 mm2,560.0,SIGN_LIT -> opto 10 input +,
-630-1,630,U10.10:13+,X5:29,22 AWG,violet,0.34 mm2,440.0,"opto 10 output 13+ -> GPIO 5 SIGN_LIT (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-GND-2,GND,X5:9,U10.1:14,22 AWG,black,0.34 mm2,500.0,Pi GND -> the opto outputs' 14 (bridged U10.1-U10.10 with a second 093.16),
+530-1,530,KA8:14,X4:21,18 AWG,blue,1.0 mm2,970.0,BEACON -> stack green (SAFE TO OPEN),
+621-1,621,U10.1:C,X5:8,22 AWG,violet,0.34 mm2,500.0,"opto 1 collector -> GPIO 14 SAFETY_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+602-1,602,X4:18,U10.2:IN+,18 AWG,orange,1.0 mm2,580.0,LASER_PS_ACTIVE -> opto 2 input +,"orange: the laser's own 24 V, live with the cabinet off"
+622-1,622,U10.2:C,X5:10,22 AWG,violet,0.34 mm2,490.0,"opto 2 collector -> GPIO 15 LASER_PS_ACTIVE (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+603-1,603,X4:19,U10.3:IN+,18 AWG,orange,1.0 mm2,580.0,LASER_EMISSION -> opto 3 input +,"orange: the laser's own 24 V, live with the cabinet off"
+623-1,623,U10.3:C,X5:36,22 AWG,violet,0.34 mm2,490.0,"opto 3 collector -> GPIO 16 LASER_EMISSION (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+604-1,604,X4:17,U10.4:IN+,18 AWG,orange,1.0 mm2,570.0,LASER_READY -> opto 4 input +,"orange: the laser's own 24 V, live with the cabinet off"
+624-1,624,U10.4:C,X5:35,22 AWG,violet,0.34 mm2,480.0,"opto 4 collector -> GPIO 19 LASER_READY (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+605-1,605,K2:14,U10.5:IN+,18 AWG,blue,1.0 mm2,420.0,LIMIT_OK -> opto 5 input +,
+625-1,625,U10.5:C,X5:38,22 AWG,violet,0.34 mm2,470.0,"opto 5 collector -> GPIO 20 LIMIT_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+626-1,626,U10.6:C,X5:40,22 AWG,violet,0.34 mm2,470.0,"opto 6 collector -> GPIO 21 ROOM_O2_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+607-1,607,X3:17,U10.7:IN+,18 AWG,blue,1.0 mm2,430.0,WATER_OK -> opto 7 input +,
+627-1,627,U10.7:C,X5:3,22 AWG,violet,0.34 mm2,460.0,"opto 7 collector -> GPIO 2 WATER_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+608-1,608,X4:23,U10.8:IN+,18 AWG,blue,1.0 mm2,560.0,LID_CLOSED -> opto 8 input +,
+628-1,628,U10.8:C,X5:5,22 AWG,violet,0.34 mm2,450.0,"opto 8 collector -> GPIO 3 LID_CLOSED (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+609-1,609,K1:14,U10.9:IN+,18 AWG,blue,1.0 mm2,490.0,K1_ON -> opto 9 input +,
+629-1,629,U10.9:C,X5:26,22 AWG,violet,0.34 mm2,440.0,"opto 9 collector -> GPIO 7 K1_ON (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+610-1,610,X3:48,U10.10:IN+,18 AWG,blue,1.0 mm2,560.0,SIGN_LIT -> opto 10 input +,
+630-1,630,U10.10:C,X5:29,22 AWG,violet,0.34 mm2,440.0,"opto 10 collector -> GPIO 5 SIGN_LIT (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+GND-2,GND,X5:9,U10.1:E,22 AWG,black,0.34 mm2,500.0,Pi GND -> the opto board's emitter common (one terminal),
 PU-1,PU,X5:8,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 14 (SAFETY_OK) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
 PU-2,PU,X5:10,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 15 (LASER_PS_ACTIVE) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
 PU-3,PU,X5:36,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 16 (LASER_EMISSION) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
@@ -180,6 +180,11 @@ TC3-1,TC3,stage-body TC extension,A2:MCC134 CH3,type K extension,green,,,stage b
 205-2,205,G4:+V,X2:15,18 AWG,red,1.0 mm2,920.0,+5 V to X2:15 (twin ferrule at G4:+V),
 206-4,206,G4:-V,X2:16,18 AWG,black,1.0 mm2,910.0,Pi GND to X2:16 (twin ferrule at G4:-V),
 206-5,206,X2:16,A2:MCC128 AGND,18 AWG,black,1.0 mm2,910.0,Pi GND = AGND: tied to the instruments' 0 V through 709 and to the control 0 V at X2,the single 0 V / PE bond is X2:8 -> X1:9
+524-2,524,X3:22,X4:28,18 AWG,blue,1.0 mm2,460.0,TRACE_SAMPLE coil sense -> the scan controller's IN2,
+330-4,330,A1:X1,X4:29,18 AWG,blue,1.0 mm2,940.0,"SAFETY_OK -> the scan controller's IN3 (one more load on X1: about 5 mA, estimate)",
+851-1,851,"(USB GPIO adapter, issue 549)",X4:30,22 AWG,violet,0.34 mm2,,host heartbeat (>= 20 Hz) -> the scan controller's IN4,the adapter is issue 549's choice: open
+200-21,200,X2:3,X4:31,18 AWG,blue,1.0 mm2,610.0,+24 V -> the scan controller's J1 (its own input protection: issue 551),
+201-18,201,X2:7,X4:32,18 AWG,white/blue,1.0 mm2,590.0,0 V -> the scan controller's J1 and J4 0V_F,
 810-1,810,X4:24,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: beam-tube switch NO 33-34 (BEAM_TUBE_IN),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 811-1,811,X4:25,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: E-stop NO block (ESTOP_OK),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 812-1,812,X4:26,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: key switch NO4 (KEY_ON),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)

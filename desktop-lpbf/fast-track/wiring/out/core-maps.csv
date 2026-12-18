@@ -1,21 +1,21 @@
 cable,core,cabinet_end,far_end,signal,note
-station,1,X4:1 (A1 T11 -> chain 1 out),E-stop NC1 (1),"safety chain 1, out","inside the station, link E-stop NC1 (2) -> key NO1 (3) with 0.5 mm2 wire"
-station,2,X4:2 (-> lid core 1),key NO1 (4),"safety chain 1, back",
-station,3,X4:5 (A1 T21 -> chain 2 out),E-stop NC2 (1),"safety chain 2, out",link E-stop NC2 (2) -> key NO2 (3)
-station,4,X4:6 (-> lid core 3),key NO2 (4),"safety chain 2, back",
+station,1,X4:1 (A1 T11 -> chain 1 out),E-stop NC1 (1),"safety chain 1, out","inside the station, link E-stop NC1 (2) -> key NO1 (13) with 0.5 mm2 wire"
+station,2,X4:2 (-> lid core 1),key NO1 (14),"safety chain 1, back",
+station,3,X4:5 (A1 T21 -> chain 2 out),E-stop NC2 (1),"safety chain 2, out",link E-stop NC2 (2) -> key NO2 (13)
+station,4,X4:6 (-> lid core 3),key NO2 (14),"safety chain 2, back",
 station,5,X4:9 (+24 V),E-stop NC3 (1),+24 V to the E-stop's third contact,
 station,6,"X4:10 (-> KA6 COM, K1 coil)",E-stop NC3 (2),K1 coil circuit (io-list S-08: NC3 in K1's coil circuit),
-station,7,X4:13 (-> laser status core 5),key NO3 (3),"laser remote key, a",io-list L-08
-station,8,X4:14 (-> laser status core 6),key NO3 (4),"laser remote key, b",
+station,7,X4:13 (-> laser status core 5),key NO3 (13),"laser remote key, a",io-list L-08
+station,8,X4:14 (-> laser status core 6),key NO3 (14),"laser remote key, b",
 station,9,X4:11 (A1 T31),RESET NO (3),"G9SE manual reset, out",io-list S-04
 station,10,X4:12 (-> A1 T32),RESET NO (4),"G9SE manual reset, back",
 station,11,X4:15 (-> laser status core 7),START NO (3),"laser remote START, a","io-list L-09, S-14"
 station,12,X4:16 (-> laser status core 8),START NO (4),"laser remote START, b",
 station,13,X4:19 (laser Emission ON),EMISSION lamp +,"red EMISSION lamp, driven by the laser's Emission ON output",io-list S-15
 station,14,X4:20 (laser common),EMISSION lamp -,lamp return to the laser's common,
-station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (3), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21)"
+station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (13), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21)"
 station,16,X4:25 (reserved -> ESTOP_OK),E-stop NC4 (2),E-stop monitor (reserved),a fourth clip-on NC block on the E-stop (PR 510 S-18)
-station,17,X4:26 (reserved -> KEY_ON),key NO4 (4),key monitor (reserved),a fourth NO block on the key switch (PR 510 S-21)
+station,17,X4:26 (reserved -> KEY_ON),key NO4 (14),key monitor (reserved),"PR 510 S-21. OPEN: the XB5AG21 takes three blocks (NO1-NO3 used); a fourth contact needs a double block in one slot (Schneider ZBE205 class, to check) or a second operator"
 station,G/Y,PE (X1:12 group),cut back and insulated,not used: the station is polycarbonate and every circuit is 24 V,G/Y is never used for a signal
 laser_status,1,X4:17 (-> U10.4 LASER_READY),Error/Ready output (24-pin gen.: 19),laser ready (low = error),io-list L-10
 laser_status,2,"X4:18 (-> U10.2, stack amber)",Power supply active (24-pin gen.: 23),LASER ARMED,io-list L-11
@@ -41,6 +41,7 @@ lid,3,X4:6 (from station core 4),NC 21,"safety chain 2, in",
 lid,4,X4:7 (-> J1 trunk core 3),NC 22,"safety chain 2, out",
 lid,5,X4:22 (+24 V monitor common),NO 33,+24 V to the lid's NO,
 lid,6,X4:23 (-> LID_CLOSED),NO 34,on (24 V) when the lid is OPEN,"io-list S-09: GPIO 3 through U10.8; PR 510 moves it to the input module's in 2. The D4NS's NO is closed with the key OUT (its NC pair, the direct-opening contacts, is closed with the key in): so the signal named LID_CLOSED is true when the lid is open; ftctl reads it inverted, or the name changes (BENCH-TESTS.md 1.1 confirms)"
+lid,7-17,"cut back, insulated",cut back,spare,
 lid,G/Y,PE (X1:12 group),the switch's housing is resin: cut back,not used,
 j1_trunk,1,X4:3 (from lid core 2),J1:1,"safety chain 1, in",
 j1_trunk,2,X4:4 (-> A1 T12),J1:4,"safety chain 1, back",
@@ -52,10 +53,10 @@ j1_trunk,7,"spare: full length, insulated, coiled",J1:11,spare,
 j1_trunk,8,"spare, as core 7",J1:12,spare,
 j1_trunk,9,-,-,"spare, cut back both ends",
 j1_trunk,10,-,-,spare,
-j1_trunk,11,-,-,spare,
+j1_trunk,11-17,-,-,spare,
 j1_trunk,G/Y,PE,J1's PE terminal -> the gantry's frame,bond,the gantry is bonded anyway; this is a second path
-J1,J1:1-2,chain 1 in,"beam-tube switch 1 (+x half) NC 11 -> 12, then switch 2 (-x half) NC 11 -> 12",,"each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the switch's G1/2 entry takes an M16 adapter (estimate); both switches sit on the fixed bracket under the lens collar (drawings/tube-switch-bracket), so only their keys leave with the half-shells"
-J1,J1:2-3,,"TS-T1 (67L075 on the beam tube), its two leads",,"the tube's two 67L075 plug in through a 4-pin M8 connector at J1, so the tube's centre section comes off whole"
+J1,J1:1-2,chain 1 in,"beam-tube switch 1 (+x half) NC 11 -> 12, then switch 2 (-x half) NC 11 -> 12",,"each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the D4NS-4CF's M20 entry takes a BMSPX-23-W over the lead built up with heat-shrink to 10 mm (estimate); both switches sit on the fixed bracket under the lens collar (drawings/tube-switch-bracket), so only their keys leave with the half-shells"
+J1,J1:2-3,,"TS-T1 (67L075 on the beam tube), its two leads",,"the tube's two 67L075 plug in through a 4-pin M8 connector at J1, so the tube's center section comes off whole"
 J1,J1:3-4,,TS-W1 (67L075 on the window ring),chain 1 back to the cabinet,
 J1,J1:5-6,chain 2 in,"switch 1 NC 21 -> 22, then switch 2 NC 21 -> 22",,only 11-12 and 21-22 have direct opening on the 2NC/1NO type (Omron D4NS datasheet)
 J1,J1:6-7,,TS-T2 (beam tube),,
@@ -86,7 +87,7 @@ o2_room,2,X3:39 (0V-AI),OX-6 power -,supply return = the analog reference,
 o2_room,3,X3:42 (AI-O2R -> MCC 128 CH2),OX-6 4-20 mA out,"room O2, 4-20 mA = 0-25 %",
 o2_room,4,X3:37 (+24 V),alarm relay 1 COM,+24 V into the alarm contact,
 o2_room,5,X3:45 (-> K4 coil),alarm relay 1 NC (closed = O2 OK),argon permit,"io-list G-07, G-08: set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the OX-6 manual's relay setting)"
-o2_room,6,-,-,spare,
+o2_room,6-11,-,-,spare,
 o2_room,G/Y,PE,the OX-6 box's ground screw,,
 o2_room,shield,shield bar,not connected,,
 o2_exh,1,X3:35 (+24 V),OX-6 power +,supply,io-list G-06
@@ -98,12 +99,17 @@ ao3000,1,X3:36 (+24 V),terminal 29 (+),"supply, 18-32 VDC",io-list G-05
 ao3000,2,X3:41 (0V-AI),terminal 30 (-),supply return,
 ao3000,3,X3:44 (AI-AO -> MCC 128 CH0),terminal 12 (mA +),"box O2, 4-20 mA = 0-10,000 ppm",
 ao3000,4,X3:41 (0V-AI),terminal 13 (mA -),loop return to the shunt's reference,
+ao3000,5,X3:36 (+24 V; twin ferrule with core 1),alarm relay COM,+24 V into the alarm contact,issue 551: the scan controller's IN1
+ao3000,6,X4:27 (SC_O2 -> scan status core 1),"alarm relay contact, closed while O2 is OK",O2_OK,"set the alarm (fail-safe, NO or NC) from the analyzer's manual on arrival: OPEN"
+ao3000,7-11,-,-,spare,
 ao3000,G/Y,PE,the analyzer's ground terminal,,
 ao3000,shield,shield bar,not connected,,
 water,1,X3:38 (+24 V),switch C,+24 V,io-list H-03
 water,2,X3:17 (-> U10.7 WATER_OK),switch NO (closed at flow),water flow OK,PR 510 puts this switch in K6's coil string instead (cooling)
+water,3,-,-,spare,
 water,G/Y,PE,"the switch's body, if metal",,
-led_trig,1,"X3:24 (LED+, +5 V from KA7)",BNC centre,trigger (TTL high = on),io-list P-06
+water,shield,shield bar,not connected,,
+led_trig,1,"X3:24 (LED+, +5 V from KA7)",BNC center,trigger (TTL high = on),io-list P-06
 led_trig,2,"X3:32 (LED-, Pi GND)",BNC shell,trigger return,
 led_trig,shield,shield bar,not connected,,
 k3_stop,pair 1 black,K3:11 (COM),A6 -> RTC4 LASER pin 9 (/STOP),/STOP,"io-list R-04, S-13; hw/rtc4.py"
@@ -115,5 +121,15 @@ door_sign,2,"X3:47 (K5-, 0 V)",K5 coil A2,,
 door_sign,3,X3:18 (+24 V),"the sign's interlock contact, common (tip of its 2.5 mm jack)",+24 V,
 door_sign,4,X3:48 (SIGN -> U10.10),the sign's interlock NO (ring),SIGN_LIT,io-list S-17
 door_sign,G/Y,PE,the door-sign box's PE,,the box also carries the sign's 120 V through K5 and F2
+scan_status,1,"X4:27 (SC_O2, from ao3000 core 6)",J4 IN1,O2_OK: the AO3000's alarm contact,issue 551
+scan_status,2,"X4:28 (SC_TS, from X3:22)",J4 IN2,TRACE_SAMPLE: G-04's coil voltage,
+scan_status,3,"X4:29 (SC_SOK, from A1 X1)",J4 IN3,SAFETY_OK,
+scan_status,4,X4:30 (SC_HB),J4 IN4,"the host's heartbeat, >= 20 Hz",the USB GPIO adapter is issue 549's pick: OPEN
+scan_status,5,X4:32 (0 V; twin ferrule with scan 24 V core 2),J4 0V_F,the inputs' return,
+scan_status,6-11,-,-,spare,
+scan_status,shield,shield bar,not connected,one end only,
+scan_24v,1,X4:31 (+24 V from X2:3),J1 +24 V,supply,its input protection is on the board
+scan_24v,2,X4:32 (0 V),J1 0 V,return,
+scan_24v,3-5,-,-,spare,
 vibrator,1,"X3:23 (VIB+, KA5 COM)",motor +,12 V on,io-list G-09
 vibrator,2,"X3:31 (VIB-, 12 V return)",motor -,return; KA5's NC shorts the motor when off (brake),

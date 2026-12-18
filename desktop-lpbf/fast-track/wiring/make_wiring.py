@@ -11,7 +11,7 @@ Conventions (README.md section 1):
 - wire numbers name the node: every conductor on one node carries the same number, with a suffix for each piece;
 - device designations follow ft_electrical's names (Q1-Q4, K1-K4, SSR1-2) and add G1-G6 for the supplies, A1 for the
   G9SE, A2 for the Pi node, A3-A5 for the door's controllers, KA1-KA8 for the Pi's output relays, U1-U8 for the MOS
-  modules, U10.1-U10.10 for the opto inputs, U11 for the USB-RS485 adapter, F1 for the heater fuse, X1-X5 for the
+  modules, U10.1-U10.10 for the opto inputs (channels of the BYU-built LTV-847 board), U11 for the USB-RS485 adapter, F1 for the heater fuse, X1-X5 for the
   terminal strips, J1-J3 for the small junction boxes outside the cabinet;
 - the cabinet frame is ft_electrical's: cab(u, v, w) -> world (437 + w, -180 + u, 140 + v); u runs from the hinge
   side, v up from the bottom, w out from the back.
@@ -88,8 +88,8 @@ for _i in range(8):
     MODEL_DEV[f"KA{_i + 1}"] = ("Pi output relays (8 x PLC-RSC-24DC/21)", _i, 8, "Phoenix PLC-RSC-24DC/21, 1 CO")
     MODEL_DEV[f"U{_i + 1}"] = ("Pi output interface: 8 x Weidm", _i, 8, "Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)")
 for _i in range(10):     # the ten opto inputs take the drawn 16-ch board's 70 mm on rail B (README.md 2.2)
-    MODEL_DEV[f"U10.{_i + 1}"] = ("16-channel opto input board", _i, 10, "Finder 38.81.7.024.7048 opto module "
-                                  "(6.2 mm; A1/A2 in, 13+/14 out); alternate Phoenix PLC-OSC-24DC/48DC/100, 2966728")
+    MODEL_DEV[f"U10.{_i + 1}"] = ("16-channel opto input board", _i, 10, "BYU-built opto board (3 x Lite-On "
+                                  "LTV-847, 12 channels): IN+/IN- in, C to the GPIO, E to Pi GND (io-list P-04)")
 
 DOOR = {"A3", "A4", "A5"}
 SIDE_TOP = {"A", "B"}        # which duct a device's top / bottom terminals open into, by rail
@@ -145,9 +145,12 @@ def _add_new():
     LAYOUT["railC_free"] = round(POS["rails"]["C"]["u1"] - (x3["u1"] + 1.0 + 9.0), 1)
 
 
-X5_W = 91.4      # Winford BRKG2X20-L-DIN: 3.6 in along the rail (source: winford.com drawing, README.md 4.3)
-X4_PITCH = 6.0   # AutomationDirect DN-D10-A double-level block: 6 mm wide, 75 mm tall (source: AD catalog tTBL-99)
-X4_END = 2.0     # DN-DEC10 end cover (estimate: its thickness is not printed)
+X5_W = 91.4      # the BYU-built GPIO breakout (2 x 20 header, screw terminals, pull-up pads) on a printed DIN carrier,
+#                  cut to the Winford BRKG2X20-L-DIN's 3.6 in. along the rail (winford.com drawing; the Winford is the
+#                  later option, bom-rows W33)
+X4_PITCH = 5.2   # Phoenix UTTB 2,5 double-level block (3044636): 5.2 mm wide (source: Phoenix); 75 mm across the rail
+#                  as drawn for the DN-D10 (estimate)
+X4_END = 2.2     # Phoenix D-UTTB 2,5 end plate (3047455; estimate: 2.2 mm)
 
 # ------------------------------------------------------------------------------------------------------------------
 # 2. Terminal strips
@@ -233,7 +236,17 @@ X4 = [
     ("23", "LID", "lid core 6 (NO 33-34) -> U10.8 LID_CLOSED"),
     ("24", "BTMON", "J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input"),
     ("25", "ESMON", "station core 16 (E-stop NO block): reserved for the supervisor run"),
-    ("26", "KYMON", "station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"),
+    ("26", "KYMON", "station core 17 (key switch's 4th contact, NO): reserved for the supervisor run (the XB5AG21 "
+     "takes three blocks: open)"),
+    # 27-32: the XY2-100 scan controller (issues 549, 551): its J4 STATUS IN and J1 24 V. With the RTC4 fallback, K3
+    # and the k3_stop cable serve instead and these stay unwired.
+    ("27", "SC_O2", "field side: ao3000 core 6 (the AO3000's alarm contact, +24 V when O2 is OK) + scan status core 1 "
+     "(J4 IN1 O2_OK) (twin ferrule)"),
+    ("28", "SC_TS", "X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2)"),
+    ("29", "SC_SOK", "A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3)"),
+    ("30", "SC_HB", "the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4)"),
+    ("31", "SC24+", "+24 V from X2:3 -> scan 24 V core 1 (J1 +24 V)"),
+    ("32", "SC0V", "0 V from X2:7 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)"),
 ]
 # spare cores are not landed: left full length, insulated and coiled in the duct (cores.py)
 
@@ -303,8 +316,8 @@ w(201, "X2:8", "U1:0V", "18 AWG", DC0, "0 V to the MOS modules' output side (bri
 w(201, "X2:8", "KA1:A2", "18 AWG", DC0, "0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)")
 w(201, "X2:8", "K1:A2", "18 AWG", DC0, "0 V to K1's coil")
 w(201, "K1:A2", "K2:A2", "18 AWG", DC0, "0 V link to K2's coil")
-w(201, "X2:7", "U10.1:A2", "18 AWG", DC0, "0 V to the opto modules' A2 (bridged U10.1-U10.10 with a Finder 093.16 "
-  "jumper link)")
+w(201, "X2:7", "U10.1:IN-", "18 AWG", DC0, "0 V to the opto board's input common (one terminal for all 12 "
+  "channels)")
 # --- 210: the door's controllers (through the hinge loop)
 w(200, "X2:4", "A3:12", "18 AWG", DCP, "SOLO plate: power + (door loop)")
 w(201, "X2:8", "A3:11", "18 AWG", DC0, "SOLO plate: power 0 V (door loop)")
@@ -341,8 +354,8 @@ w(312, "X4:12", "A1:T32", "18 AWG", DCP, "reset: back from the RESET button (no 
 w(310, "X4:10", "KA6:11", "18 AWG", DCP, "E-stop NC3 -> HEAT_EN relay COM")
 w(320, "KA6:14", "K1:A1", "18 AWG", DCP, "HEAT_EN relay NO -> K1 coil")
 w(330, "A1:X1", "K3:A1", "18 AWG", DCP, "G9SE aux output (PNP) -> K3 coil")
-w(330, "K3:A1", "U10.1:A1", "18 AWG", DCP, "-> opto SAFETY_OK")
-w(330, "U10.1:A1", "X3:46", "18 AWG", DCP, "-> door-sign relay K5 (option #412)")
+w(330, "K3:A1", "U10.1:IN+", "18 AWG", DCP, "-> opto SAFETY_OK")
+w(330, "U10.1:IN+", "X3:46", "18 AWG", DCP, "-> door-sign relay K5 (option #412)")
 w(200, "X2:3", "X3:18", "18 AWG", DCP, "+24 V for the door sign's interlock contact (option #412)")
 w(201, "X3:47", "X3:25", "18 AWG", DC0, "K5 coil return to the 0 V field group (option #412)")
 w(201, "X2:8", "K3:A2", "18 AWG", DC0, "K3 coil 0 V (bridged with KA1-KA8 A2)")
@@ -360,7 +373,7 @@ w(200, "X2:3", "X3:37", "18 AWG", DCP, "+24 V to the room OX-6 alarm relay's COM
   "covered by the bridge; listed so the relay's feed is explicit")
 w(230, "K4:14", "KA1:11", "18 AWG", DCP, "argon permit (K4 NO) -> ARGON relay COM")
 w(230, "KA1:11", "KA2:11", "18 AWG", DCP, "argon permit -> ARGON_LOW relay COM")
-w(230, "KA2:11", "U10.6:A1", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: "
+w(230, "KA2:11", "U10.6:IN+", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: "
   "K4 is drawn with one CO)")
 # --- 400: heater power (12 AWG; the T3 bed's 16.7 A; F1's size belongs to the installation and power run)
 w(400, "G5:+V", "F1:1", "12 AWG", "red", "heater supply + -> F1")
@@ -403,15 +416,15 @@ INS = [(1, 14, "SAFETY_OK", "A1:X1 (wired above)"), (2, 15, "LASER_PS_ACTIVE", "
        (7, 2, "WATER_OK", "X3:17"), (8, 3, "LID_CLOSED", "X4:23"), (9, 7, "K1_ON", "K1:14"), (10, 5, "SIGN_LIT", "X3:48")]
 for k, g, nm, src in INS:
     if not src.endswith("(wired above)"):
-        w(600 + k, src, f"U10.{k}:A1", "18 AWG", EXT if src in ("X4:17", "X4:18", "X4:19") else DCP,
+        w(600 + k, src, f"U10.{k}:IN+", "18 AWG", EXT if src in ("X4:17", "X4:18", "X4:19") else DCP,
           f"{nm} -> opto {k} input +", "orange: the laser's own 24 V, live with the cabinet off" if src in
           ("X4:17", "X4:18", "X4:19") else "")
-    w(620 + k, f"U10.{k}:13+", f"X5:{PIN_OF[g]}", "22 AWG", LOG, f"opto {k} output 13+ -> GPIO {g} {nm} (pulled low "
+    w(620 + k, f"U10.{k}:C", f"X5:{PIN_OF[g]}", "22 AWG", LOG, f"opto {k} collector -> GPIO {g} {nm} (pulled low "
       "when the input is on; ftctl reads it active-low, pull_up=True)")
-w("GND", "X5:9", "U10.1:14", "22 AWG", "black", "Pi GND -> the opto outputs' 14 (bridged U10.1-U10.10 with a second "
-  "093.16)")
-# pull-ups: the Finder module's output is rated down to 0.05 mA; the Pi's own ~50 kOhm pull-up gives only ~50-66 uA,
-# so each input gets 10 kOhm to 3.3 V (0.33 mA) on the breakout's solder pads. GPIO 2 and 3 already have the Pi's
+w("GND", "X5:9", "U10.1:E", "22 AWG", "black", "Pi GND -> the opto board's emitter common (one terminal)")
+# pull-ups: the Pi's own ~50 kOhm pull-up gives only ~50-66 uA, too weak against noise on a 0.3 m lead, so each input
+# gets 10 kOhm to 3.3 V (0.33 mA) on the breakout's solder pads; the LTV-847 sinks 2.4 mA at its 50 % minimum CTR with
+# 4.9 mA in (source: Lite-On data sheet; estimate for the input current). GPIO 2 and 3 already have the Pi's
 # 1.8 kOhm pull-ups (README.md 2.2)
 for k, g, nm, src in INS:
     if g in (2, 3):
@@ -439,6 +452,14 @@ w(205, "G4:+V", "X2:15", "18 AWG", "red", "+5 V to X2:15 (twin ferrule at G4:+V)
 w(206, "G4:-V", "X2:16", "18 AWG", "black", "Pi GND to X2:16 (twin ferrule at G4:-V)")
 w(206, "X2:16", "A2:MCC128 AGND", "18 AWG", "black", "Pi GND = AGND: tied to the instruments' 0 V through 709 and "
   "to the control 0 V at X2", "the single 0 V / PE bond is X2:8 -> X1:9")
+# --- 850: the XY2-100 scan controller's STATUS IN and 24 V (issues 549, 551; README.md 3.8)
+w(524, "X3:22", "X4:28", "18 AWG", DCP, "TRACE_SAMPLE coil sense -> the scan controller's IN2")
+w(330, "A1:X1", "X4:29", "18 AWG", DCP, "SAFETY_OK -> the scan controller's IN3 (one more load on X1: about 5 mA, "
+  "estimate)")
+w(851, "(USB GPIO adapter, issue 549)", "X4:30", "22 AWG", LOG, "host heartbeat (>= 20 Hz) -> the scan controller's IN4",
+  "the adapter is issue 549's choice: open")
+w(200, "X2:3", "X4:31", "18 AWG", DCP, "+24 V -> the scan controller's J1 (its own input protection: issue 551)")
+w(201, "X2:7", "X4:32", "18 AWG", DC0, "0 V -> the scan controller's J1 and J4 0V_F")
 # --- reserved for the supervisor run (an input per safety contact; README.md 2.4)
 for i, (term, what) in enumerate((("X4:24", "beam-tube switch NO 33-34 (BEAM_TUBE_IN)"),
                                   ("X4:25", "E-stop NO block (ESTOP_OK)"), ("X4:26", "key switch NO4 (KEY_ON)"),
@@ -472,7 +493,7 @@ def side(dev, t):
     if dev.startswith("KA") or dev in ("K3", "K4"):
         return "bottom" if t0 in ("A1", "A2") else "top"
     if dev.startswith("U10."):
-        return "bottom" if t0 in ("A1", "A2") else "top"
+        return "bottom" if t0 in ("IN+", "IN-") else "top"
     if dev == "U11":
         return "top" if t0 == "USB" else "bottom"
     if dev.startswith("U"):
@@ -576,14 +597,15 @@ for g in GLANDS.values():
 # new glands (this design): the right side face (+y), 2-4 rows, inside they open into the vertical duct's foot
 NEW_GLANDS = [
     ("laser_status", "right", 45.0, 45.0, "M20"), ("j1_trunk", "right", 45.0, 85.0, "M20"),
-    ("o2_room", "right", 45.0, 125.0, "M20"), ("lid", "right", 45.0, 165.0, "M16"),
-    ("ao3000", "right", 90.0, 45.0, "M16"), ("o2_exh", "right", 90.0, 80.0, "M16"),
+    ("o2_room", "right", 45.0, 125.0, "M20"), ("lid", "right", 45.0, 165.0, "M20"),
+    ("ao3000", "right", 90.0, 45.0, "M20"), ("o2_exh", "right", 90.0, 80.0, "M16"),
     ("water", "right", 90.0, 115.0, "M16"), ("valve_g01", "right", 90.0, 150.0, "M16"),
     ("valve_g02", "right", 135.0, 45.0, "M16"), ("valve_g03", "right", 135.0, 80.0, "M16"),
     ("valve_g04", "right", 135.0, 115.0, "M16"), ("vibrator", "right", 135.0, 150.0, "M16"),
     ("led_trig", "right", 180.0, 45.0, "M16"), ("k3_stop", "right", 180.0, 80.0, "M16"),
     ("tc_ch2", "right", 180.0, 115.0, "M16"), ("tc_ch3", "right", 180.0, 150.0, "M16"),
-    ("door_sign", "right", 225.0, 45.0, "M16"), ("camera", "bottom", None, None, "M32"),
+    ("door_sign", "right", 225.0, 45.0, "M16"), ("scan_status", "right", 225.0, 80.0, "M20"),
+    ("scan_24v", "right", 225.0, 115.0, "M16"), ("camera", "bottom", None, None, "M32"),
 ]
 for name, face, v, wv, th in NEW_GLANDS:
     if face == "bottom":
@@ -635,7 +657,7 @@ def drawn(key_name, gland, inside_to, notes=""):
 def build_field():
     drawn("Interlock-station cable", "station", "X4:1",
           "now 18 x 0.5 mm2 (17 + G/Y), not 12 x 0.5: 14 cores used, 3 for the supervisor run's monitor contacts "
-          "(cores.py; README section 3)")
+          "(cores.py; README section 3); AutomationDirect L602018-1, one 24 ft reel with the J1 trunk and the lid")
     drawn("Stack-light cable", "stack", "X4:21")
     drawn("Laser interlock cable", "interlock", "A1:13", "lands on the G9SE's 13-14, 23-24 directly; the laser end is "
           "open until the 2015 laser arrives")
@@ -651,27 +673,27 @@ def build_field():
     # --- the new cables
     ls = (-350.0, 300.0, LZ)                        # the laser's control socket (position est.; pins open on arrival)
     fc("laser_status", "Laser status and remote cable: Error/Ready, PS active, emission ON, common; remote key; remote "
-       "START", "LAPP OELFLEX CLASSIC 110 CY 12G0.5 (1135012)", 11.3, True, "laser_status", "X4:17",
+       "START", "AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel)", 11.4, True, "laser_status", "X4:17",
        "laser control socket (connector and pins open until the 2015 laser arrives)",
        [ls, (-200.0, 300.0, LZ), (-200.0, 300.0, 25.0), (30.0, 300.0, 25.0), (120.0, 300.0, -60.0),
         (430.0, 300.0, -60.0), (430.0, 470.0, -60.0)], STOCK_M,
        notes="beside the interlock cable as far as x 430, then behind the cabinet to its right face")
     fc("j1_trunk", "Gantry safety trunk: J1 (beam-tube switch, four temperature switches) to the cabinet",
-       "LAPP OELFLEX CLASSIC 110 12G0.5 (1119012)", 8.9, False, "j1_trunk", "X4:3",
+       "AutomationDirect L602018-1 (Lapp OLFLEX 190, 18 x 20 AWG incl. G/Y; the station's reel)", 12.4, False, "j1_trunk", "X4:3",
        "J1 junction box on the gantry beside the beam-tube switch (position est.)",
        [(140.0, -30.0, 300.0), (240.0, -30.0, 300.0), (240.0, 212.0, 300.0), (260.0, 212.0, 300.0),
         (260.0, 212.0, 50.0), (260.0, 470.0, 50.0)], STOCK_M,
        notes="down the back-right post with the +-15 V cable")
-    lid = bbox("Lid interlock: Omron D4NS-2CF")
+    lid = bbox("Lid interlock: Omron D4NS-2CF")      # the model's name; bought as the D4NS-4CF (M20 entry)
     fc("lid", "Lid switch cable: D4NS NC1, NC2 to the chain, NO to LID_CLOSED",
-       "LAPP OELFLEX CLASSIC 110 7G0.5 (1119007)", 6.7, False, "lid", "X4:2", "lid switch D4NS, conduit entry (model)",
+       "AutomationDirect L602018-1 (Lapp OLFLEX 190, 18 x 20 AWG incl. G/Y; the station's reel)", 12.4, False, "lid", "X4:2", "lid switch D4NS, conduit entry (model)",
        [((lid[0] + lid[3]) / 2, (lid[1] + lid[4]) / 2, lid[2]), (200.0, -122.0, lid[2]), (200.0, -122.0, -235.0),
         (350.0, -122.0, -235.0), (350.0, 230.0, -235.0), (350.0, 230.0, -75.0), (350.0, 470.0, -75.0)], STOCK_M,
        notes="with the heater harness along the bench front and up behind the PC")
     g01 = bbox("Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din plug")
     o2r = bbox("Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4")
     gp_run = [(-380.0, -300.0, -200.0), (-380.0, -300.0, -260.0), (430.0, -300.0, -260.0), (430.0, 470.0, -260.0)]
-    fc("valve_g01", "Valve cable G-01 (argon main, DIN plug)", "LAPP OELFLEX CLASSIC 110 3G0.75 (1119103)", 5.7, False,
+    fc("valve_g01", "Valve cable G-01 (argon main, DIN plug)", "AutomationDirect H11131603-1 (SJOOW 16/3; one reel)", 8.6, False,
        "valve_g01", "X3:19", "G-01's DIN 43650-A plug (model)",
        [(g01[3], (g01[1] + g01[4]) / 2, (g01[2] + g01[5]) / 2), (-380.0, -220.0, 160.0), (-380.0, -300.0, 160.0)]
        + gp_run, STOCK_M, notes="down the gas panel's right edge, along the bench's front under the base frame, "
@@ -679,29 +701,24 @@ def build_field():
     j2 = (-470.0, -305.0, -100.0)                   # J2 on the gas panel's back face (position est.)
     for k, (nm, ref) in enumerate((("G-02 (argon low flow)", "Gas panel: argon low-flow valve G-02"),
                                    ("G-03 (vent)", "Gas panel: vent valve G-03"))):
-        fc(f"valve_g0{k + 2}", f"Valve cable {nm}: from J2 on the gas panel", "LAPP OELFLEX CLASSIC 110 3G0.75 "
-           "(1119103)", 5.7, False, f"valve_g0{k + 2}", f"X3:{20 + k}", "J2 junction box on the gas panel (the "
+        fc(f"valve_g0{k + 2}", f"Valve cable {nm}: from J2 on the gas panel", "AutomationDirect H11131603-1 (SJOOW 16/3; one reel)", 8.6, False, f"valve_g0{k + 2}", f"X3:{20 + k}", "J2 junction box on the gas panel (the "
            "coil's 18 in. leads come to it in liquid-tight conduit)", [j2, (-380.0, -305.0, -100.0)] + gp_run, STOCK_M)
     g04 = bbox("Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): conduit hub")
-    fc("valve_g04", "Valve cable G-04 (trace-cell isolation): from J3 at the valve", "LAPP OELFLEX CLASSIC 110 3G0.75 "
-       "(1119103)", 5.7, False, "valve_g04", "X3:22", "J3 junction box on G-04's conduit hub (model hub)",
+    fc("valve_g04", "Valve cable G-04 (trace-cell isolation): from J3 at the valve", "AutomationDirect H11131603-1 (SJOOW 16/3; one reel)", 8.6, False, "valve_g04", "X3:22", "J3 junction box on G-04's conduit hub (model hub)",
        [((g04[0] + g04[3]) / 2, g04[4], (g04[2] + g04[5]) / 2), (-205.0, 470.0, -175.0), (430.0, 470.0, -175.0)],
        STOCK_M, notes="along the bench's back behind the analyzer and the exhaust line")
-    fc("o2_room", "Room O2 monitor G-07 (OX-6): 24 V, 4-20 mA, alarm relay", "LAPP OELFLEX CLASSIC 110 CY 7G0.5 "
-       "(1135007)", 8.9, True, "o2_room", "X3:42", "OX-6's 4 x 4 box on the gas panel's face (model)",
+    fc("o2_room", "Room O2 monitor G-07 (OX-6): 24 V, 4-20 mA, alarm relay", "AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel)", 11.4, True, "o2_room", "X3:42", "OX-6's 4 x 4 box on the gas panel's face (model)",
        [((o2r[0] + o2r[3]) / 2, o2r[4], o2r[2]), (-380.0, -300.0, o2r[2])] + gp_run, STOCK_M)
     o2e = bbox("Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4")
-    fc("o2_exh", "Exhaust O2 transmitter G-06 (OX-6): 24 V, 4-20 mA", "LAPP OELFLEX CLASSIC 110 CY 4G0.5 (1135004)",
-       7.9, True, "o2_exh", "X3:43", "OX-6's 4 x 4 box on its stand by the HEPA (model)",
+    fc("o2_exh", "Exhaust O2 transmitter G-06 (OX-6): 24 V, 4-20 mA", "AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; with G6)",
+       8.0, True, "o2_exh", "X3:43", "OX-6's 4 x 4 box on its stand by the HEPA (model)",
        [((o2e[0] + o2e[3]) / 2, o2e[4], o2e[5]), ((o2e[0] + o2e[3]) / 2, 400.0, o2e[5]), (430.0, 400.0, o2e[5]),
-        (430.0, 470.0, o2e[5])], STOCK_M)
+        (430.0, 470.0, o2e[5])], STOCK_M, status="later (G6)")
     ao = bbox("Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): cord grips")
-    fc("ao3000", "Trace O2 analyzer G-05 (AO3000): 24 V (29, 30), 4-20 mA (12, 13)", "LAPP OELFLEX CLASSIC 110 CY "
-       "5G0.5 (1135005)", 8.4, True, "ao3000", "X3:44", "AO3000's rear cord grips (model)",
+    fc("ao3000", "Trace O2 analyzer G-05 (AO3000): 24 V (29, 30), 4-20 mA (12, 13)", "AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel)", 11.4, True, "ao3000", "X3:44", "AO3000's rear cord grips (model)",
        [((ao[0] + ao[3]) / 2, ao[4], (ao[2] + ao[5]) / 2), ((ao[0] + ao[3]) / 2, 470.0, (ao[2] + ao[5]) / 2),
         (430.0, 470.0, (ao[2] + ao[5]) / 2)], STOCK_M)
-    fc("water", "Head cooling-water flow switch (H-03), in the return hose", "LAPP OELFLEX CLASSIC 110 3G0.5 "
-       "(1119003)", 5.1, False, "water", "X3:17", "flow switch in the return hose at the bench's front right (est.)",
+    fc("water", "Head cooling-water flow switch (H-03), in the return hose", "AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; B0423's reel)", 8.0, True, "water", "X3:17", "flow switch in the return hose at the bench's front right (est.)",
        [(290.0, -300.0, -150.0), (350.0, -300.0, -150.0), (350.0, 230.0, -150.0), (350.0, 230.0, -75.0),
         (350.0, 470.0, -75.0)], STOCK_M, notes="the flow switch itself is not chosen (io-list H-03)")
     vb = bbox("Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)")
@@ -716,19 +733,30 @@ def build_field():
        "LAPP OELFLEX CLASSIC 110 CY 2X0.75 (1135802)", 7.4, True, "led_trig", "X3:24",
        "a BNC tee at the drivers, then two RG58 jumpers to MOD IN (model: drivers on the bench front)",
        [((led[0] + led[3]) / 2, led[4], led[5]), (350.0, led[4], led[5]), (350.0, 230.0, -150.0),
-        (350.0, 470.0, -150.0)], STOCK_M)
+        (350.0, 470.0, -150.0)], STOCK_M, status="later (MON2, MON3)")
     pc_rtc = (583.0, 330.0, BENCH + 31.0)            # A6: the RTC breakout box behind the PC (position est.)
     fc("k3_stop", "K3 to the RTC4's /STOP: one shielded pair to the RTC breakout box (A6)", "Belden 8723 (2 pairs "
        "22 AWG, foil)", 4.1, True, "k3_stop", "K3:11", "A6, the RTC breakout box behind the PC (est.)",
-       [pc_rtc, (583.0, 470.0, pc_rtc[2])], STOCK_M)
+       [pc_rtc, (583.0, 470.0, pc_rtc[2])], STOCK_M, status="fallback (RTC4)",
+       notes="only with the RTC4 fallback (issue 551); bom-rows W36")
+    sc = (560.0, 300.0, BENCH + 60.0)              # the scan controller's 1590D at P3 on the bench (issue 551; est.)
+    fc("scan_status", "Scan controller STATUS IN (J4): IN1 O2_OK, IN2 TRACE_SAMPLE, IN3 SAFETY_OK, IN4 heartbeat, 0V_F",
+       "AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel)", 11.4, True, "scan_status",
+       "X4:27", "the scan controller's J4 (Hammond 1590D at P3; position est.)",
+       [sc, (560.0, 470.0, sc[2])], STOCK_M, notes="room for issue 551's board; the RTC4 fallback uses k3_stop instead")
+    fc("scan_24v", "Scan controller 24 V in (J1)", "AutomationDirect H62023-1 (Helukabel, 5 x 20 AWG; the stack "
+       "light's reel, B0424)", 8.1, False, "scan_24v", "X4:31", "the scan controller's J1 (P3; position est.)",
+       [sc, (560.0, 470.0, sc[2])], STOCK_M)
     bx = bbox("Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)")
     fc("tc_ch2", "Type K extension, box-air probe to the MCC 134 ch2", "Labfacility XS-752-D (as C7)", 4.0, False,
        "tc_ch2", "A2:MCC134", "box-air probe's cold end behind the back wall (model) + IM-K-F socket",
-       [((bx[0] + bx[3]) / 2, bx[4], bx[5]), (240.0, bx[4], 35.0), (240.0, 470.0, 35.0)], (5000, 10000))
+       [((bx[0] + bx[3]) / 2, bx[4], bx[5]), (240.0, bx[4], 35.0), (240.0, 470.0, 35.0)], (5000, 10000),
+       status="later (MON6)")
     zs = bbox("Zaber X-VSR20A knob, M8 receptacles, terminal block, LED")
     fc("tc_ch3", "Type K extension, stage-body patch to the MCC 134 ch3 (patch not drawn: position est.)",
        "Labfacility XS-752-D (as C7)", 4.0, False, "tc_ch3", "A2:MCC134", "a patch TC on the vertical stage (est.)",
-       [((zs[0] + zs[3]) / 2, zs[4], zs[5]), (240.0, 290.5, -150.0), (240.0, 470.0, -150.0)], (5000, 10000))
+       [((zs[0] + zs[3]) / 2, zs[4], zs[5]), (240.0, 290.5, -150.0), (240.0, 470.0, -150.0)], (5000, 10000),
+       status="later (MON)")
     fc("door_sign", "Door-sign cable (option #412): K5 coil from G9SE X1, SIGN_LIT back", "LAPP OELFLEX CLASSIC 110 "
        "5G0.5 (1119005)", 6.4, False, "door_sign", "X3:48", "the door-sign box by the strip doors (room layout: "
        "measure)", None, (5000, 7500, 10000), status="option", notes="length set by the room: measure before "
@@ -738,7 +766,7 @@ def build_field():
        "(est.)", 7.0, True, "camera", "A2:CAM0", "the HQ camera on its post (model)",
        [((cam[0] + cam[3]) / 2, cam[4], cam[5]), (-128.0, 212.0, cam[5]), (260.0, 212.0, cam[5]),
         (260.0, 212.0, 50.0), (537.0, 212.0, 50.0)], (2000, 3000, 5000),
-       notes="a ribbon would need ~2.5 m: too long for CSI-2 on FPC; the HDMI plug passes the M32 gland's body before "
+       status="later (MON1)", notes="a ribbon would need ~2.5 m: too long for CSI-2 on FPC; the HDMI plug passes the M32 gland's body before "
        "its seal goes on (README 3.7)")
 
 
@@ -885,7 +913,7 @@ def back_panel_holes():
             u = dd["u0"] + 40.0 + i * (dd["u1"] - dd["u0"] - 80.0) / 3
             rows.append(dict(id=f"D{k}", x_mm=round(u - PX0, 1), y_mm=round(dd["v"] - PY0, 1), feature=TAP["M4"],
                              what=f"wiring duct '{d}' (M4 x 8 pan + washer through the duct's floor)",
-                             basis="estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"))
+                             basis="estimate: 4 a run, 40 mm in from the ends, on the duct's center line"))
     vd = POS["ducts"]["vertical"]
     for i in range(4):
         k += 1

@@ -125,38 +125,44 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 23 | upper | LID | lid core 6 (NO 33-34) -> U10.8 LID_CLOSED |
 | 24 | lower | BTMON | J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input |
 | 25 | upper | ESMON | station core 16 (E-stop NO block): reserved for the supervisor run |
-| 26 | lower | KYMON | station core 17 (key switch's 4th contact, NO): reserved for the supervisor run |
+| 26 | lower | KYMON | station core 17 (key switch's 4th contact, NO): reserved for the supervisor run (the XB5AG21 takes three blocks: open) |
+| 27 | upper | SC_O2 | field side: ao3000 core 6 (the AO3000's alarm contact, +24 V when O2 is OK) + scan status core 1 (J4 IN1 O2_OK) (twin ferrule) |
+| 28 | lower | SC_TS | X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2) |
+| 29 | upper | SC_SOK | A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3) |
+| 30 | lower | SC_HB | the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4) |
+| 31 | upper | SC24+ | +24 V from X2:3 -> scan 24 V core 1 (J1 +24 V) |
+| 32 | lower | SC0V | 0 V from X2:7 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule) |
 
 ## 2. Core maps
 
 The laser's end of every laser cable is **open until the 2015 laser arrives**: the 24-pin generation's pins are shown only to orient the reader.
 
-### station: Interlock-station cable, 18 cores x 0.5 mm2 (17 numbered + G/Y), oil resistant
+### station: Interlock-station cable, 18 cores x 0.5 mm2 (17 numbered + G/Y), oil resistant (AutomationDirect L602018-1, Lapp OLFLEX 190)
 
-Cabinet end: cabinet X4 (rail B), M20 gland 'station'. Far end: IDEC FB3W-512Z station (5 x Ø22: E-stop, key, RESET, START, EMISSION lamp), M20 gland in its knockout.
+Cabinet end: cabinet X4 (rail B), M20 gland 'station'. Far end: IDEC FB3W-512Z station (5 x Ø22: E-stop, key (Schneider XB5AG21 + 2 ZBE101: NO1-NO3), RESET, START, EMISSION lamp), M20 gland in its knockout.
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| 1 | X4:1 (A1 T11 -> chain 1 out) | E-stop NC1 (1) | safety chain 1, out | inside the station, link E-stop NC1 (2) -> key NO1 (3) with 0.5 mm2 wire |
-| 2 | X4:2 (-> lid core 1) | key NO1 (4) | safety chain 1, back |  |
-| 3 | X4:5 (A1 T21 -> chain 2 out) | E-stop NC2 (1) | safety chain 2, out | link E-stop NC2 (2) -> key NO2 (3) |
-| 4 | X4:6 (-> lid core 3) | key NO2 (4) | safety chain 2, back |  |
+| 1 | X4:1 (A1 T11 -> chain 1 out) | E-stop NC1 (1) | safety chain 1, out | inside the station, link E-stop NC1 (2) -> key NO1 (13) with 0.5 mm2 wire |
+| 2 | X4:2 (-> lid core 1) | key NO1 (14) | safety chain 1, back |  |
+| 3 | X4:5 (A1 T21 -> chain 2 out) | E-stop NC2 (1) | safety chain 2, out | link E-stop NC2 (2) -> key NO2 (13) |
+| 4 | X4:6 (-> lid core 3) | key NO2 (14) | safety chain 2, back |  |
 | 5 | X4:9 (+24 V) | E-stop NC3 (1) | +24 V to the E-stop's third contact |  |
 | 6 | X4:10 (-> KA6 COM, K1 coil) | E-stop NC3 (2) | K1 coil circuit (io-list S-08: NC3 in K1's coil circuit) |  |
-| 7 | X4:13 (-> laser status core 5) | key NO3 (3) | laser remote key, a | io-list L-08 |
-| 8 | X4:14 (-> laser status core 6) | key NO3 (4) | laser remote key, b |  |
+| 7 | X4:13 (-> laser status core 5) | key NO3 (13) | laser remote key, a | io-list L-08 |
+| 8 | X4:14 (-> laser status core 6) | key NO3 (14) | laser remote key, b |  |
 | 9 | X4:11 (A1 T31) | RESET NO (3) | G9SE manual reset, out | io-list S-04 |
 | 10 | X4:12 (-> A1 T32) | RESET NO (4) | G9SE manual reset, back |  |
 | 11 | X4:15 (-> laser status core 7) | START NO (3) | laser remote START, a | io-list L-09, S-14 |
 | 12 | X4:16 (-> laser status core 8) | START NO (4) | laser remote START, b |  |
 | 13 | X4:19 (laser Emission ON) | EMISSION lamp + | red EMISSION lamp, driven by the laser's Emission ON output | io-list S-15 |
 | 14 | X4:20 (laser common) | EMISSION lamp - | lamp return to the laser's common |  |
-| 15 | X4:22 (+24 V monitor common) | E-stop NC4 (1) and key NO4 (3), linked | +24 V to the two monitor contacts | the supervisor run's per-contact inputs (PR 510: S-18, S-21) |
+| 15 | X4:22 (+24 V monitor common) | E-stop NC4 (1) and key NO4 (13), linked | +24 V to the two monitor contacts | the supervisor run's per-contact inputs (PR 510: S-18, S-21) |
 | 16 | X4:25 (reserved -> ESTOP_OK) | E-stop NC4 (2) | E-stop monitor (reserved) | a fourth clip-on NC block on the E-stop (PR 510 S-18) |
-| 17 | X4:26 (reserved -> KEY_ON) | key NO4 (4) | key monitor (reserved) | a fourth NO block on the key switch (PR 510 S-21) |
+| 17 | X4:26 (reserved -> KEY_ON) | key NO4 (14) | key monitor (reserved) | PR 510 S-21. OPEN: the XB5AG21 takes three blocks (NO1-NO3 used); a fourth contact needs a double block in one slot (Schneider ZBE205 class, to check) or a second operator |
 | G/Y | PE (X1:12 group) | cut back and insulated | not used: the station is polycarbonate and every circuit is 24 V | G/Y is never used for a signal |
 
-### laser_status: Laser status and remote cable, 12 cores x 0.5 mm2, overall shield
+### laser_status: Laser status and remote cable, 12 cores x 20 AWG (0.5 mm2), overall shield (AutomationDirect A3092012-1; if core 12 is a G/Y, it is the spare)
 
 Cabinet end: cabinet X4, M20 gland 'laser_status' (shield to the shield bar). Far end: the laser's control socket: connector and pins OPEN until the 2015 laser arrives.
 
@@ -188,9 +194,9 @@ Cabinet end: cabinet: the G9SE's 13-14, 23-24 directly, M16 gland 'interlock'. F
 | 4 | A1:24 | interlock channel 2, b (24-pin gen.: 3) | safety output 2, return |  |
 | shield | shield bar | not connected | one end only |  |
 
-### lid: Lid switch cable, 7 cores x 0.5 mm2 (6 numbered + G/Y)
+### lid: Lid switch cable, 18 cores x 0.5 mm2 (17 numbered + G/Y), from the station's reel (L602018-1)
 
-Cabinet end: cabinet X4, M16 gland 'lid'. Far end: Omron D4NS-2CF on the box's latch-side wall, G1/2 conduit entry with a G1/2 to M20 adapter and an M20 gland (estimate: the adapter is not chosen).
+Cabinet end: cabinet X4, M20 gland 'lid'. Far end: Omron D4NS-4CF on the box's latch-side wall, its M20 entry with a Bimed BMSPX-23-W gland (10-14 mm).
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
@@ -200,9 +206,10 @@ Cabinet end: cabinet X4, M16 gland 'lid'. Far end: Omron D4NS-2CF on the box's l
 | 4 | X4:7 (-> J1 trunk core 3) | NC 22 | safety chain 2, out |  |
 | 5 | X4:22 (+24 V monitor common) | NO 33 | +24 V to the lid's NO |  |
 | 6 | X4:23 (-> LID_CLOSED) | NO 34 | on (24 V) when the lid is OPEN | io-list S-09: GPIO 3 through U10.8; PR 510 moves it to the input module's in 2. The D4NS's NO is closed with the key OUT (its NC pair, the direct-opening contacts, is closed with the key in): so the signal named LID_CLOSED is true when the lid is open; ftctl reads it inverted, or the name changes (BENCH-TESTS.md 1.1 confirms) |
+| 7-17 | cut back, insulated | cut back | spare |  |
 | G/Y | PE (X1:12 group) | the switch's housing is resin: cut back | not used |  |
 
-### j1_trunk: Gantry safety trunk, 12 cores x 0.5 mm2 (11 numbered + G/Y)
+### j1_trunk: Gantry safety trunk, 18 cores x 0.5 mm2 (17 numbered + G/Y), from the station's reel (L602018-1)
 
 Cabinet end: cabinet X4, M20 gland 'j1_trunk'. Far end: J1: a small junction box on the gantry beside the beam-tube switch (8 x 2-level terminals on a mini rail).
 
@@ -218,7 +225,7 @@ Cabinet end: cabinet X4, M20 gland 'j1_trunk'. Far end: J1: a small junction box
 | 8 | spare, as core 7 | J1:12 | spare |  |
 | 9 | - | - | spare, cut back both ends |  |
 | 10 | - | - | spare |  |
-| 11 | - | - | spare |  |
+| 11-17 | - | - | spare |  |
 | G/Y | PE | J1's PE terminal -> the gantry's frame | bond | the gantry is bonded anyway; this is a second path |
 
 ### J1: J1 inside: the two beam-tube switches (one per half-shell) and the four 75 C switches, per channel in series
@@ -227,8 +234,8 @@ Cabinet end: J1 terminals. Far end: the devices.
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| J1:1-2 | chain 1 in | beam-tube switch 1 (+x half) NC 11 -> 12, then switch 2 (-x half) NC 11 -> 12 |  | each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the switch's G1/2 entry takes an M16 adapter (estimate); both switches sit on the fixed bracket under the lens collar (drawings/tube-switch-bracket), so only their keys leave with the half-shells |
-| J1:2-3 |  | TS-T1 (67L075 on the beam tube), its two leads |  | the tube's two 67L075 plug in through a 4-pin M8 connector at J1, so the tube's centre section comes off whole |
+| J1:1-2 | chain 1 in | beam-tube switch 1 (+x half) NC 11 -> 12, then switch 2 (-x half) NC 11 -> 12 |  | each switch: a 6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the D4NS-4CF's M20 entry takes a BMSPX-23-W over the lead built up with heat-shrink to 10 mm (estimate); both switches sit on the fixed bracket under the lens collar (drawings/tube-switch-bracket), so only their keys leave with the half-shells |
+| J1:2-3 |  | TS-T1 (67L075 on the beam tube), its two leads |  | the tube's two 67L075 plug in through a 4-pin M8 connector at J1, so the tube's center section comes off whole |
 | J1:3-4 |  | TS-W1 (67L075 on the window ring) | chain 1 back to the cabinet |  |
 | J1:5-6 | chain 2 in | switch 1 NC 21 -> 22, then switch 2 NC 21 -> 22 |  | only 11-12 and 21-22 have direct opening on the 2NC/1NO type (Omron D4NS datasheet) |
 | J1:6-7 |  | TS-T2 (beam tube) |  |  |
@@ -247,7 +254,7 @@ Cabinet end: cabinet X4, M16 gland 'stack'. Far end: PATLITE LR4-302WJNW-RYG's o
 | 4 | - | (no buzzer: the N in LR4-302WJNW means none) | spare | source: AutomationDirect's LR4 page |
 | 5 | X4:20 (common) | the tower's power lead (yellow or gray: check PATLITE's manual for the no-buzzer model) | 0 V (the laser's common) | the LR4 is non-polar (NPN or PNP wiring, AutomationDirect), so +24 V on each tier's wire and 0 V on the common works; 40 mA per tier; the tower's 1300 mm, 24 AWG pigtail ends in the small box on the plate |
 
-### valve_g01: Valve cable G-01, 3 x 0.75 mm2 (2 + G/Y)
+### valve_g01: Valve cable G-01, SJOOW 16/3 (AutomationDirect H11131603-1; core 1 black, 2 white, G/Y green)
 
 Cabinet end: cabinet X3, M16 gland 'valve_g01'. Far end: G-01's DIN 43650-A plug (8077K237).
 
@@ -257,7 +264,7 @@ Cabinet end: cabinet X3, M16 gland 'valve_g01'. Far end: G-01's DIN 43650-A plug
 | 2 | X3:25 (0 V) | DIN plug 2 | coil - | a flyback diode or an LED-suppressor plug at the valve (estimate: the DIN plug's type is the order's choice) |
 | G/Y | X1 PE | DIN plug earth | the valve body |  |
 
-### valve_g02: Valve cable G-02, 3 x 0.75 mm2 (2 + G/Y), to J2
+### valve_g02: Valve cable G-02, SJOOW 16/3 (core 1 black, 2 white, G/Y green), to J2
 
 Cabinet end: cabinet X3, M16 gland 'valve_g02'. Far end: J2 on the gas panel's back.
 
@@ -267,7 +274,7 @@ Cabinet end: cabinet X3, M16 gland 'valve_g02'. Far end: J2 on the gas panel's b
 | 2 | X3:26 (0 V) | J2:2 -> coil lead 2 | coil - |  |
 | G/Y | X1 PE | J2 PE -> the valve's green lead | the valve body |  |
 
-### valve_g03: Valve cable G-03, 3 x 0.75 mm2 (2 + G/Y), to J2
+### valve_g03: Valve cable G-03, SJOOW 16/3 (core 1 black, 2 white, G/Y green), to J2
 
 Cabinet end: cabinet X3, M16 gland 'valve_g03'. Far end: J2 on the gas panel's back.
 
@@ -287,7 +294,7 @@ Cabinet end: J2 terminals. Far end: the valves.
 | J2:3-4 | valve_g03 cores 1, 2 | G-03's coil leads, the same way |  |  |
 | J2:PE | both cables' G/Y | both valves' green leads and the gas panel plate (a ring lug) |  |  |
 
-### valve_g04: Valve cable G-04, 3 x 0.75 mm2 (2 + G/Y), to J3
+### valve_g04: Valve cable G-04, SJOOW 16/3 (core 1 black, 2 white, G/Y green), to J3
 
 Cabinet end: cabinet X3, M16 gland 'valve_g04'. Far end: J3: a 1/2 in. conduit body on G-04's hub, with a gland.
 
@@ -297,7 +304,7 @@ Cabinet end: cabinet X3, M16 gland 'valve_g04'. Far end: J3: a 1/2 in. conduit b
 | 2 | X3:28 (0 V) | coil lead 2 | coil - |  |
 | G/Y | X1 PE | the valve's green lead |  |  |
 
-### o2_room: Room O2 monitor G-07 (Macurco OX-6), 7 x 0.5 mm2, overall shield
+### o2_room: Room O2 monitor G-07 (Macurco OX-6), 12 x 20 AWG (0.5 mm2), overall shield (A3092012-1)
 
 Cabinet end: cabinet X3, M20 gland 'o2_room'. Far end: the OX-6's terminals, in its 4 x 4 box on the gas panel's face.
 
@@ -308,7 +315,7 @@ Cabinet end: cabinet X3, M20 gland 'o2_room'. Far end: the OX-6's terminals, in 
 | 3 | X3:42 (AI-O2R -> MCC 128 CH2) | OX-6 4-20 mA out | room O2, 4-20 mA = 0-25 % |  |
 | 4 | X3:37 (+24 V) | alarm relay 1 COM | +24 V into the alarm contact |  |
 | 5 | X3:45 (-> K4 coil) | alarm relay 1 NC (closed = O2 OK) | argon permit | io-list G-07, G-08: set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the OX-6 manual's relay setting) |
-| 6 | - | - | spare |  |
+| 6-11 | - | - | spare |  |
 | G/Y | PE | the OX-6 box's ground screw |  |  |
 | shield | shield bar | not connected |  |  |
 
@@ -324,9 +331,9 @@ Cabinet end: cabinet X3, M16 gland 'o2_exh'. Far end: the OX-6 on its stand by t
 | G/Y | PE | the OX-6 box's ground screw |  |  |
 | shield | shield bar | not connected |  |  |
 
-### ao3000: Trace O2 analyzer G-05 (Alpha Omega Series 3000), 5 x 0.5 mm2, overall shield
+### ao3000: Trace O2 analyzer G-05 (Alpha Omega Series 3000), 12 x 20 AWG (0.5 mm2), overall shield (A3092012-1)
 
-Cabinet end: cabinet X3, M16 gland 'ao3000'. Far end: the analyzer's rear terminals, through its own cord grip.
+Cabinet end: cabinet X3 and X4, M20 gland 'ao3000'. Far end: the analyzer's rear terminals, through its own cord grip.
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
@@ -334,10 +341,13 @@ Cabinet end: cabinet X3, M16 gland 'ao3000'. Far end: the analyzer's rear termin
 | 2 | X3:41 (0V-AI) | terminal 30 (-) | supply return |  |
 | 3 | X3:44 (AI-AO -> MCC 128 CH0) | terminal 12 (mA +) | box O2, 4-20 mA = 0-10,000 ppm |  |
 | 4 | X3:41 (0V-AI) | terminal 13 (mA -) | loop return to the shunt's reference |  |
+| 5 | X3:36 (+24 V; twin ferrule with core 1) | alarm relay COM | +24 V into the alarm contact | issue 551: the scan controller's IN1 |
+| 6 | X4:27 (SC_O2 -> scan status core 1) | alarm relay contact, closed while O2 is OK | O2_OK | set the alarm (fail-safe, NO or NC) from the analyzer's manual on arrival: OPEN |
+| 7-11 | - | - | spare |  |
 | G/Y | PE | the analyzer's ground terminal |  |  |
 | shield | shield bar | not connected |  |  |
 
-### water: Head cooling-water flow switch (H-03), 3 x 0.5 mm2 (2 + G/Y)
+### water: Head cooling-water flow switch (H-03), 4 x 20 AWG + shield (A3092004-1, B0423's reel with the laser interlock cable)
 
 Cabinet end: cabinet X3, M16 gland 'water'. Far end: the flow switch in the head's return hose (switch not chosen).
 
@@ -345,7 +355,9 @@ Cabinet end: cabinet X3, M16 gland 'water'. Far end: the flow switch in the head
 |---|---|---|---|---|
 | 1 | X3:38 (+24 V) | switch C | +24 V | io-list H-03 |
 | 2 | X3:17 (-> U10.7 WATER_OK) | switch NO (closed at flow) | water flow OK | PR 510 puts this switch in K6's coil string instead (cooling) |
+| 3 | - | - | spare |  |
 | G/Y | PE | the switch's body, if metal |  |  |
+| shield | shield bar | not connected |  |  |
 
 ### led_trig: LED drivers' trigger, 2 x 0.75 mm2, overall shield
 
@@ -353,7 +365,7 @@ Cabinet end: cabinet X3, M16 gland 'led_trig'. Far end: a BNC tee at the two Tho
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| 1 | X3:24 (LED+, +5 V from KA7) | BNC centre | trigger (TTL high = on) | io-list P-06 |
+| 1 | X3:24 (LED+, +5 V from KA7) | BNC center | trigger (TTL high = on) | io-list P-06 |
 | 2 | X3:32 (LED-, Pi GND) | BNC shell | trigger return |  |
 | shield | shield bar | not connected |  |  |
 
@@ -379,6 +391,30 @@ Cabinet end: cabinet X3, M16 gland 'door_sign'. Far end: the door-sign box by th
 | 3 | X3:18 (+24 V) | the sign's interlock contact, common (tip of its 2.5 mm jack) | +24 V |  |
 | 4 | X3:48 (SIGN -> U10.10) | the sign's interlock NO (ring) | SIGN_LIT | io-list S-17 |
 | G/Y | PE | the door-sign box's PE |  | the box also carries the sign's 120 V through K5 and F2 |
+
+### scan_status: Scan controller STATUS IN (issue 551's J4), 12 x 20 AWG, overall shield (A3092012-1)
+
+Cabinet end: cabinet X4:27-30, 32, M20 gland 'scan_status'. Far end: the scan controller's J4 (Hammond 1590D at P3).
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| 1 | X4:27 (SC_O2, from ao3000 core 6) | J4 IN1 | O2_OK: the AO3000's alarm contact | issue 551 |
+| 2 | X4:28 (SC_TS, from X3:22) | J4 IN2 | TRACE_SAMPLE: G-04's coil voltage |  |
+| 3 | X4:29 (SC_SOK, from A1 X1) | J4 IN3 | SAFETY_OK |  |
+| 4 | X4:30 (SC_HB) | J4 IN4 | the host's heartbeat, >= 20 Hz | the USB GPIO adapter is issue 549's pick: OPEN |
+| 5 | X4:32 (0 V; twin ferrule with scan 24 V core 2) | J4 0V_F | the inputs' return |  |
+| 6-11 | - | - | spare |  |
+| shield | shield bar | not connected | one end only |  |
+
+### scan_24v: Scan controller 24 V (issue 551's J1), 5 x 20 AWG (H62023-1, the stack light's reel)
+
+Cabinet end: cabinet X4:31-32, M16 gland 'scan_24v'. Far end: the scan controller's J1.
+
+| core | cabinet end | far end | signal | note |
+|---|---|---|---|---|
+| 1 | X4:31 (+24 V from X2:3) | J1 +24 V | supply | its input protection is on the board |
+| 2 | X4:32 (0 V) | J1 0 V | return |  |
+| 3-5 | - | - | spare |  |
 
 ### vibrator: Vibration motor (M3) cable: the drawn Kabeltronik 2 x 0.14 mm2 rolling-loop cable, one length from the motor to the cabinet
 
@@ -409,7 +445,7 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | key | part | od_mm | gland | thread | gland_status | route_mm | inside_mm | need_mm | stock_mm | change |
 |---|---|---|---|---|---|---|---|---|---|---|
 | station | (as drawn) |  | station | M20 | drawn | 1307 | 690 | 2397 | 3000 | stock 2000 -> 3000 |
-| stack | (as drawn) |  | stack | M16 | drawn | 1047 | 560 | 1987 | 2000 |  |
+| stack | (as drawn) |  | stack | M16 | drawn | 1047 | 568 | 1996 | 2000 |  |
 | interlock | (as drawn) |  | interlock | M16 | drawn | 1176 | 829 | 2405 | 3000 |  |
 | heater | (as drawn) |  | heater | M25 | drawn | 1194 | 488 | 2066 | 3000 |  |
 | heater | (as drawn) |  | block | M20 | drawn | 677 | 483 | 1518 | 3000 |  |
@@ -419,20 +455,22 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | mains_cab | (as drawn) |  | mains | M20 | drawn | 655 | 390 | 1397 | 3000 |  |
 | tc_ext | (as drawn) |  | tc_ch0 | M16 | drawn | 438 | 0 | 1284 | 5000 |  |
 | tc_ext | (as drawn) |  | tc_ch1 | M16 | drawn | 438 | 0 | 1258 | 5000 |  |
-| laser_status | LAPP OELFLEX CLASSIC 110 CY 12G0.5 (1135012) | 11.3 | laser_status | M20 | new | 1420 | 520 | 2337 | 3000 | new |
-| j1_trunk | LAPP OELFLEX CLASSIC 110 12G0.5 (1119012) | 8.9 | j1_trunk | M20 | new | 1165 | 562 | 2113 | 3000 | new |
-| lid | LAPP OELFLEX CLASSIC 110 7G0.5 (1119007) | 6.7 | lid | M16 | new | 1606 | 568 | 2583 | 3000 | new |
-| valve_g01 | LAPP OELFLEX CLASSIC 110 3G0.75 (1119103) | 5.7 | valve_g01 | M16 | new | 2715 | 301 | 3467 | 5000 | new |
-| valve_g02 | LAPP OELFLEX CLASSIC 110 3G0.75 (1119103) | 5.7 | valve_g02 | M16 | new | 2368 | 311 | 3113 | 5000 | new |
-| valve_g03 | LAPP OELFLEX CLASSIC 110 3G0.75 (1119103) | 5.7 | valve_g03 | M16 | new | 2372 | 306 | 3112 | 5000 | new |
-| valve_g04 | LAPP OELFLEX CLASSIC 110 3G0.75 (1119103) | 5.7 | valve_g04 | M16 | new | 1140 | 301 | 1813 | 2000 | new |
-| o2_room | LAPP OELFLEX CLASSIC 110 CY 7G0.5 (1135007) | 8.9 | o2_room | M20 | new | 2448 | 230 | 3112 | 5000 | new |
-| o2_exh | LAPP OELFLEX CLASSIC 110 CY 4G0.5 (1135004) | 7.9 | o2_exh | M16 | new | 868 | 180 | 1400 | 2000 | new |
-| ao3000 | LAPP OELFLEX CLASSIC 110 CY 5G0.5 (1135005) | 8.4 | ao3000 | M16 | new | 1057 | 175 | 1594 | 2000 | new |
-| water | LAPP OELFLEX CLASSIC 110 3G0.5 (1119003) | 5.1 | water | M16 | new | 1271 | 311 | 1961 | 2000 | new |
+| laser_status | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | laser_status | M20 | new | 1420 | 527 | 2344 | 3000 | new |
+| j1_trunk | AutomationDirect L602018-1 (Lapp OLFLEX 190, 18 x 20 AWG incl. G/Y; the station's reel) | 12.4 | j1_trunk | M20 | new | 1165 | 563 | 2114 | 3000 | new |
+| lid | AutomationDirect L602018-1 (Lapp OLFLEX 190, 18 x 20 AWG incl. G/Y; the station's reel) | 12.4 | lid | M20 | new | 1606 | 568 | 2583 | 3000 | new |
+| valve_g01 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g01 | M16 | new | 2715 | 301 | 3467 | 5000 | new |
+| valve_g02 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g02 | M16 | new | 2368 | 311 | 3113 | 5000 | new |
+| valve_g03 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g03 | M16 | new | 2372 | 306 | 3112 | 5000 | new |
+| valve_g04 | AutomationDirect H11131603-1 (SJOOW 16/3; one reel) | 8.6 | valve_g04 | M16 | new | 1140 | 301 | 1813 | 2000 | new |
+| o2_room | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | o2_room | M20 | new | 2448 | 230 | 3112 | 5000 | new |
+| o2_exh | AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; with G6) | 8.0 | o2_exh | M16 | new | 868 | 180 | 1400 | 2000 | new |
+| ao3000 | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | ao3000 | M20 | new | 1057 | 175 | 1594 | 2000 | new |
+| water | AutomationDirect A3092004-1 (LUTZE Silflex, 4 x 20 AWG, overall shield; B0423's reel) | 8.0 | water | M16 | new | 1271 | 311 | 1961 | 2000 | new |
 | vibrator | Kabeltronik PURtronic Highflex 2 x 0.14 mm2 (as drawn inside the box) | 4.0 | vibrator | M16 | new | 1047 | 296 | 1710 | 2000 | new |
 | led_trig | LAPP OELFLEX CLASSIC 110 CY 2X0.75 (1135802) | 7.4 | led_trig | M16 | new | 1383 | 336 | 2105 | 3000 | new |
 | k3_stop | Belden 8723 (2 pairs 22 AWG, foil) | 4.1 | k3_stop | M16 | new | 706 | 771 | 1851 | 2000 | new |
+| scan_status | AutomationDirect A3092012-1 (LUTZE Silflex, 12 x 20 AWG, overall shield; one reel) | 11.4 | scan_status | M20 | new | 749 | 321 | 1424 | 2000 | new |
+| scan_24v | AutomationDirect H62023-1 (Helukabel, 5 x 20 AWG; the stack light's reel, B0424) | 8.1 | scan_24v | M16 | new | 748 | 310 | 1411 | 2000 | new |
 | tc_ch2 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch2 | M16 | new | 789 | 562 | 1719 | 5000 | new |
 | tc_ch3 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch3 | M16 | new | 1110 | 562 | 2056 | 5000 | new |
 | door_sign | LAPP OELFLEX CLASSIC 110 5G0.5 (1119005) | 6.4 | door_sign | M16 | new |  | 260 |  |  | new |
@@ -480,18 +518,18 @@ From the panel's lower-left corner, seen from the front (the component side), x 
 | R20 | 468.5 | 119.1 | M6 x 1.0 tap, drill 5.0 mm | DIN rail C screw (M6 x 12 pan + DIN 125 washer) | model (positions.json) |
 | R21 | 294.5 | 33.1 | M6 x 1.0 tap, drill 5.0 mm | DIN rail D screw (M6 x 12 pan + DIN 125 washer) | model (positions.json) |
 | R22 | 394.5 | 33.1 | M6 x 1.0 tap, drill 5.0 mm | DIN rail D screw (M6 x 12 pan + DIN 125 washer) | model (positions.json) |
-| D1 | 72.0 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D2 | 198.6 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D3 | 325.2 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D4 | 451.8 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D5 | 40.0 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D6 | 177.3 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D7 | 314.5 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D8 | 451.8 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D9 | 40.0 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D10 | 177.3 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D11 | 314.5 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
-| D12 | 451.8 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's centre line |
+| D1 | 72.0 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D2 | 198.6 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D3 | 325.2 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D4 | 451.8 | 511.8 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'top' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D5 | 40.0 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D6 | 177.3 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D7 | 314.5 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D8 | 451.8 | 346.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D9 | 40.0 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D10 | 177.3 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D11 | 314.5 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
+| D12 | 451.8 | 187.1 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor) | estimate: 4 a run, 40 mm in from the ends, on the duct's center line |
 | D13 | 511.8 | 72.0 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'vertical' (M4 x 8 pan + washer) | estimate, as above |
 | D14 | 511.8 | 201.3 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'vertical' (M4 x 8 pan + washer) | estimate, as above |
 | D15 | 511.8 | 330.5 | M4 x 0.7 tap, drill 3.3 mm | wiring duct 'vertical' (M4 x 8 pan + washer) | estimate, as above |
@@ -523,8 +561,8 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | laser_status | M20 | 20.5 | right side | 45.0 | 45.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | j1_trunk | M20 | 20.5 | right side | 45.0 | 85.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | o2_room | M20 | 20.5 | right side | 45.0 | 125.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
-| lid | M16 | 16.5 | right side | 45.0 | 165.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
-| ao3000 | M16 | 16.5 | right side | 90.0 | 45.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| lid | M20 | 20.5 | right side | 45.0 | 165.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| ao3000 | M20 | 20.5 | right side | 90.0 | 45.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | o2_exh | M16 | 16.5 | right side | 90.0 | 80.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | water | M16 | 16.5 | right side | 90.0 | 115.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | valve_g01 | M16 | 16.5 | right side | 90.0 | 150.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
@@ -537,10 +575,12 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | tc_ch2 | M16 | 16.5 | right side | 180.0 | 115.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | tc_ch3 | M16 | 16.5 | right side | 180.0 | 150.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 | door_sign | M16 | 16.5 | right side | 225.0 | 45.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| scan_status | M20 | 20.5 | right side | 225.0 | 80.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
+| scan_24v | M16 | 16.5 | right side | 225.0 | 115.0 | new | this design (make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand |
 
 ## 6. Wire list
 
-187 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
+192 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
 
 | wire | from | to | size | color | ferrule | length_mm |
 |---|---|---|---|---|---|---|
@@ -581,8 +621,8 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 201-4 | X2:6 | G6:Vin- | 18 AWG | white/blue | 1.0 mm2 | 340.0 |
 | 200-5 | X2:3 | X3:33 | 18 AWG | blue | 1.0 mm2 | 690.0 |
 | 201-5 | X2:7 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 710.0 |
-| 201-6 | X2:7 | X4:20 | 18 AWG | white/blue | 1.0 mm2 | 610.0 |
-| 200-6 | X2:3 | X4:22 | 18 AWG | blue | 1.0 mm2 | 620.0 |
+| 201-6 | X2:7 | X4:20 | 18 AWG | white/blue | 1.0 mm2 | 620.0 |
+| 200-6 | X2:3 | X4:22 | 18 AWG | blue | 1.0 mm2 | 630.0 |
 | 200-7 | X2:3 | X4:9 | 18 AWG | blue | 1.0 mm2 | 660.0 |
 | 200-8 | X2:4 | K4:11 | 18 AWG | blue | 1.0 mm2 | 1170.0 |
 | 200-9 | K4:11 | KA3:11 | 18 AWG | blue | 1.0 mm2 | 340.0 |
@@ -595,7 +635,7 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 201-8 | X2:8 | KA1:A2 | 18 AWG | white/blue | 1.0 mm2 | 970.0 |
 | 201-9 | X2:8 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
 | 201-10 | K1:A2 | K2:A2 | 18 AWG | white/blue | 1.0 mm2 | 350.0 |
-| 201-11 | X2:7 | U10.1:A2 | 18 AWG | white/blue | 1.0 mm2 | 880.0 |
+| 201-11 | X2:7 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 880.0 |
 | 200-15 | X2:4 | A3:12 | 18 AWG | blue | 1.0 mm2 | 1650.0 |
 | 201-12 | X2:8 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1630.0 |
 | 200-16 | A3:12 | A4:12 | 18 AWG | blue | 1.0 mm2 | 220.0 |
@@ -626,8 +666,8 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 310-1 | X4:10 | KA6:11 | 18 AWG | blue | 1.0 mm2 | 980.0 |
 | 320-1 | KA6:14 | K1:A1 | 18 AWG | blue | 1.0 mm2 | 600.0 |
 | 330-1 | A1:X1 | K3:A1 | 18 AWG | blue | 1.0 mm2 | 510.0 |
-| 330-2 | K3:A1 | U10.1:A1 | 18 AWG | blue | 1.0 mm2 | 430.0 |
-| 330-3 | U10.1:A1 | X3:46 | 18 AWG | blue | 1.0 mm2 | 620.0 |
+| 330-2 | K3:A1 | U10.1:IN+ | 18 AWG | blue | 1.0 mm2 | 430.0 |
+| 330-3 | U10.1:IN+ | X3:46 | 18 AWG | blue | 1.0 mm2 | 620.0 |
 | 200-19 | X2:3 | X3:18 | 18 AWG | blue | 1.0 mm2 | 770.0 |
 | 201-15 | X3:47 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 450.0 |
 | 201-16 | X2:8 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
@@ -642,7 +682,7 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 200-20 | X2:3 | X3:37 | 18 AWG | blue | 1.0 mm2 | 670.0 |
 | 230-1 | K4:14 | KA1:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 230-2 | KA1:11 | KA2:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
-| 230-3 | KA2:11 | U10.6:A1 | 18 AWG | blue | 1.0 mm2 | 730.0 |
+| 230-3 | KA2:11 | U10.6:IN+ | 18 AWG | blue | 1.0 mm2 | 730.0 |
 | 400-1 | G5:+V | F1:1 | 12 AWG | red | 4 mm2 | 320.0 |
 | 401-1 | F1:2 | K1:1 | 12 AWG | red | 4 mm2 | 480.0 |
 | 402-1 | K1:2 | K2:1 | 12 AWG | red | 4 mm2 | 1310.0 |
@@ -682,26 +722,26 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 528-1 | X2:15 | KA7:11 | 22 AWG | red | 0.34 mm2 | 1060.0 |
 | 529-1 | KA7:14 | X3:24 | 22 AWG | red | 0.34 mm2 | 920.0 |
 | 206-2 | X2:16 | X3:32 | 22 AWG | black | 0.34 mm2 | 630.0 |
-| 530-1 | KA8:14 | X4:21 | 18 AWG | blue | 1.0 mm2 | 960.0 |
-| 621-1 | U10.1:13+ | X5:8 | 22 AWG | violet | 0.34 mm2 | 500.0 |
-| 602-1 | X4:18 | U10.2:A1 | 18 AWG | orange | 1.0 mm2 | 590.0 |
-| 622-1 | U10.2:13+ | X5:10 | 22 AWG | violet | 0.34 mm2 | 490.0 |
-| 603-1 | X4:19 | U10.3:A1 | 18 AWG | orange | 1.0 mm2 | 590.0 |
-| 623-1 | U10.3:13+ | X5:36 | 22 AWG | violet | 0.34 mm2 | 490.0 |
-| 604-1 | X4:17 | U10.4:A1 | 18 AWG | orange | 1.0 mm2 | 580.0 |
-| 624-1 | U10.4:13+ | X5:35 | 22 AWG | violet | 0.34 mm2 | 480.0 |
-| 605-1 | K2:14 | U10.5:A1 | 18 AWG | blue | 1.0 mm2 | 420.0 |
-| 625-1 | U10.5:13+ | X5:38 | 22 AWG | violet | 0.34 mm2 | 470.0 |
-| 626-1 | U10.6:13+ | X5:40 | 22 AWG | violet | 0.34 mm2 | 470.0 |
-| 607-1 | X3:17 | U10.7:A1 | 18 AWG | blue | 1.0 mm2 | 430.0 |
-| 627-1 | U10.7:13+ | X5:3 | 22 AWG | violet | 0.34 mm2 | 460.0 |
-| 608-1 | X4:23 | U10.8:A1 | 18 AWG | blue | 1.0 mm2 | 570.0 |
-| 628-1 | U10.8:13+ | X5:5 | 22 AWG | violet | 0.34 mm2 | 450.0 |
-| 609-1 | K1:14 | U10.9:A1 | 18 AWG | blue | 1.0 mm2 | 490.0 |
-| 629-1 | U10.9:13+ | X5:26 | 22 AWG | violet | 0.34 mm2 | 440.0 |
-| 610-1 | X3:48 | U10.10:A1 | 18 AWG | blue | 1.0 mm2 | 560.0 |
-| 630-1 | U10.10:13+ | X5:29 | 22 AWG | violet | 0.34 mm2 | 440.0 |
-| GND-2 | X5:9 | U10.1:14 | 22 AWG | black | 0.34 mm2 | 500.0 |
+| 530-1 | KA8:14 | X4:21 | 18 AWG | blue | 1.0 mm2 | 970.0 |
+| 621-1 | U10.1:C | X5:8 | 22 AWG | violet | 0.34 mm2 | 500.0 |
+| 602-1 | X4:18 | U10.2:IN+ | 18 AWG | orange | 1.0 mm2 | 580.0 |
+| 622-1 | U10.2:C | X5:10 | 22 AWG | violet | 0.34 mm2 | 490.0 |
+| 603-1 | X4:19 | U10.3:IN+ | 18 AWG | orange | 1.0 mm2 | 580.0 |
+| 623-1 | U10.3:C | X5:36 | 22 AWG | violet | 0.34 mm2 | 490.0 |
+| 604-1 | X4:17 | U10.4:IN+ | 18 AWG | orange | 1.0 mm2 | 570.0 |
+| 624-1 | U10.4:C | X5:35 | 22 AWG | violet | 0.34 mm2 | 480.0 |
+| 605-1 | K2:14 | U10.5:IN+ | 18 AWG | blue | 1.0 mm2 | 420.0 |
+| 625-1 | U10.5:C | X5:38 | 22 AWG | violet | 0.34 mm2 | 470.0 |
+| 626-1 | U10.6:C | X5:40 | 22 AWG | violet | 0.34 mm2 | 470.0 |
+| 607-1 | X3:17 | U10.7:IN+ | 18 AWG | blue | 1.0 mm2 | 430.0 |
+| 627-1 | U10.7:C | X5:3 | 22 AWG | violet | 0.34 mm2 | 460.0 |
+| 608-1 | X4:23 | U10.8:IN+ | 18 AWG | blue | 1.0 mm2 | 560.0 |
+| 628-1 | U10.8:C | X5:5 | 22 AWG | violet | 0.34 mm2 | 450.0 |
+| 609-1 | K1:14 | U10.9:IN+ | 18 AWG | blue | 1.0 mm2 | 490.0 |
+| 629-1 | U10.9:C | X5:26 | 22 AWG | violet | 0.34 mm2 | 440.0 |
+| 610-1 | X3:48 | U10.10:IN+ | 18 AWG | blue | 1.0 mm2 | 560.0 |
+| 630-1 | U10.10:C | X5:29 | 22 AWG | violet | 0.34 mm2 | 440.0 |
+| GND-2 | X5:9 | U10.1:E | 22 AWG | black | 0.34 mm2 | 500.0 |
 | PU-1 | X5:8 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
 | PU-2 | X5:10 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
 | PU-3 | X5:36 | X5:1 | 10 kOhm 0.25 W resistor | - |  |  |
@@ -725,6 +765,11 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 205-2 | G4:+V | X2:15 | 18 AWG | red | 1.0 mm2 | 920.0 |
 | 206-4 | G4:-V | X2:16 | 18 AWG | black | 1.0 mm2 | 910.0 |
 | 206-5 | X2:16 | A2:MCC128 AGND | 18 AWG | black | 1.0 mm2 | 910.0 |
+| 524-2 | X3:22 | X4:28 | 18 AWG | blue | 1.0 mm2 | 460.0 |
+| 330-4 | A1:X1 | X4:29 | 18 AWG | blue | 1.0 mm2 | 940.0 |
+| 851-1 | (USB GPIO adapter, issue 549) | X4:30 | 22 AWG | violet | 0.34 mm2 |  |
+| 200-21 | X2:3 | X4:31 | 18 AWG | blue | 1.0 mm2 | 610.0 |
+| 201-18 | X2:7 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 590.0 |
 | 810-1 | X4:24 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 811-1 | X4:25 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 812-1 | X4:26 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |

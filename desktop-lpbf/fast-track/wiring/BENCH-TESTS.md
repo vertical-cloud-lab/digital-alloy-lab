@@ -12,9 +12,9 @@ readings, pass or fail. Labels: **source** is a maker's document, **estimate** i
   will do.
 - Thermal compound. An aluminum block, 40 × 40 × 10, drilled for the thermocouple and tapped M3.
 
-## 1. Omron D4NS-2CF safety switches: lid (S-09) and beam tube (two, J1)
+## 1. Omron D4NS-4CF safety switches: lid (S-09) and beam tube (two, J1)
 
-Each D4NS-2CF has two NC contacts (11-12, 21-22) and one NO (33-34). Only 11-12 and 21-22 have Omron's direct
+Each D4NS-4CF (the M20-entry D4NS-2CF) has two NC contacts (11-12, 21-22) and one NO (33-34). Only 11-12 and 21-22 have Omron's direct
 opening mechanism (source: Omron D4NS datasheet, CSM_D4NS_DS_E_5_2).
 
 | Step | Do | Pass |
@@ -33,7 +33,7 @@ opening mechanism (source: Omron D4NS datasheet, CSM_D4NS_DS_E_5_2).
 - key screws 2.4-2.8 N·m;
 - head screws 0.5-0.6 N·m;
 - terminal screws 0.6-0.8 N·m;
-- the G1/2 conduit adapter to an M16 gland: tight by hand plus a quarter turn (estimate).
+- the Bimed BMSPX-23-W gland in the M20 entry: tight by hand plus a quarter turn (estimate).
 
 **On the machine**, with both beam-tube switches fitted ([`drawings/tube-switch-bracket`](drawings/README.md)):
 1. Take off each half-shell alone, the other in place. The G9SE's channel LEDs (or the chain's continuity at J1) go
@@ -70,19 +70,26 @@ test must heat the tab, as the machine will.
   ring's two in M3 taps in its top face (`drawings/ts-window-ring`), each with thermal compound under the tab.
 - With a heat gun on each in turn, the chain opens and the G9SE drops.
 
-## 3. The opto modules (U10.1-U10.10): their on-state drop into the Pi's inputs
+## 3. The BYU-built opto board (U10.1-U10.10) and the GPIO breakout (X5)
 
-The Finder 38.81 and the Phoenix PLC-OSC-24DC/48DC/100 both state their on-state drop as ≤ 1 V at their rated
-current (source). The Pi 5's inputs see the output through a 10 kΩ pull-up to 3.3 V, about 0.3 mA. At that current
-the drop should be much lower, but no datasheet gives a figure. So measure it:
+The board is three Lite-On LTV-847s (4 channels each, PC817 class), each input through 4.7 kΩ 0.5 W with a 1N4148
+across the LED (reverse polarity) and an indicator LED; each output's collector goes to a GPIO on X5, with a 10 kΩ
+pull-up to 3.3 V on X5's pads, and the emitters to Pi GND (io-list P-04). The LTV-847 gives a CTR of 50 % minimum at
+5 mA (source: Lite-On data sheet), so 4.9 mA in (24 V, estimate) sinks at least 2.4 mA, against 0.33 mA from the
+pull-up, or 1.8 mA on GPIO 2 and 3, which carry the Pi's own 1.8 kΩ pull-ups.
 
-1. Wire one module as on the panel: input A1+ / A2- from 24 V; output to a 10 kΩ pull-up to 3.3 V.
-2. Input on: the output's voltage to 0 V. **Pass: ≤ 0.5 V** (estimate: well under the Pi's input low threshold).
-3. Input at 16.8 V (the module's "must operate" voltage; source): it still switches on.
-4. Input at 10 V: off (source: drops out at 10 V).
+1. Power the board's inputs from the bench supply, outputs pulled up as on the panel (10 kΩ to 3.3 V).
+2. Each channel at 24 V: the output to 0 V. **Pass: ≤ 0.4 V** (estimate: under the Pi 5's input low threshold
+   with margin) and the channel's LED on.
+3. Each channel at 16 V (24 V less a third, estimate): still on, ≤ 0.4 V.
+4. Each channel at 5 V: off (output ≥ 3.0 V). Leakage from a field contact's suppressor must not turn a channel on.
+5. Channels 7 and 8 (GPIO 2 and 3) with a 1.8 kΩ pull-up in place of 10 kΩ: on, ≤ 0.4 V. If either fails, move
+   those signals to spare channels 11 and 12 and free GPIO pins (README 2.2), or drop the input resistor to 3.3 kΩ
+   (6.9 mA, 0.15 W).
+6. Reverse 24 V on one input: no damage, the output stays off (the 1N4148).
+7. Hi-pot is not needed (24 V on both sides), but check with a meter that no input pin connects to the Pi side.
 
-Test one module of each lot. If it fails 2, fit the alternate module or a 2.2 kΩ pull-up: 1.5 mA, still inside the
-module's 0.05 mA minimum (source).
+Test every channel once after the build: it's a hand-built board.
 
 ## 4. Macurco OX-6 alarm relay: what it does with the power off (G-07, ROOM_O2_OK)
 
