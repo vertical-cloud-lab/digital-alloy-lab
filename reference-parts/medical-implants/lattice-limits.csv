@@ -2,6 +2,7 @@ lattice,cell,strut_mm,pore_mm,porosity_pct,inputs,on_lattice_plate,products
 Onkos My3D (typical values),voronoi,1.077,1.3,60.0,"range midpoint, threshold or estimate",no,onkos-surgical-my3d-personalized-pelvic-reconstruction
 Medacta Mpact 3D Metal (octet),octet,0.382,1.0,79.3,stated,yes,medacta-mpact-3d-metal-acetabular-shell
 Lima Trabecular Titanium (hexagonal),hexagonal,0.438,0.841,70.9,stated,yes,limacorporate-delta-tt-acetabular-cup limacorporate-smr-tt-metal-back-glenoid
+link-mobilelink-trabeculink-acetabular-shell,dodecahedron,0.291,0.716,67.4,"range midpoint, threshold or estimate",no,link-mobilelink-trabeculink-acetabular-shell
 Link TrabecuLink (diamond),diamond,0.383,0.715,69.1,"range midpoint, threshold or estimate",no,link-trabeculink-tibial-and-femoral-cones
 AK Medical 3D ACT (Voronoi),voronoi,0.291,0.697,79.9,"range midpoint, threshold or estimate",no,ak-medical-3d-act-acetabular-cup
 Adler Fixa Ti-Por (dodecahedron),dodecahedron,0.343,0.694,64.4,stated,yes,adler-ortho-fixa-ti-por-acetabular-cup

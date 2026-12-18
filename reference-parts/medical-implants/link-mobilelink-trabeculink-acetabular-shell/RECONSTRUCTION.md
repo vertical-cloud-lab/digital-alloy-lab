@@ -90,3 +90,11 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.47 x 1.47 x 1.47 mm, strut 0.291 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 67.4 %, pore size 716 um (mean local thickness), largest sphere 875 um, mean void intercept 552 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.291 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.716 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 12.3 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

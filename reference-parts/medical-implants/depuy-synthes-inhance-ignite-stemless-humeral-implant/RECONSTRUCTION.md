@@ -73,3 +73,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K203108 (2021-07-16)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/collar-and-crown-15mm.stl` ([preview](print/collar-and-crown-15mm.png)) | 35.7 x 35.7 x 14.7 | D40 | the implant at full size inside a 35.7 mm circle (the outer 0.15 mm of the 36 mm collar trimmed) and without the last 1.8 mm of the crown's tip, collar down: the windowed crown and the taper hub |

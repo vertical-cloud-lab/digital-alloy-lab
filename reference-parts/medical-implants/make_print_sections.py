@@ -182,9 +182,6 @@ SECTIONS = {
     "exactech-truliant-porous-tibial-tray": [
         ("tray-and-keel-root-11mm", "box", dict(x0=-36.0, x1=36.0, y0=-23.1, y1=23.5, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
     ],
-    "microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell": [
-        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.6, y1=23.0, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
-    ],
     "restor3d-itotal-identity-cr-3dp-porous-knee": [
         ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.7, y1=23.5, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
     ],
@@ -285,7 +282,7 @@ SECTIONS = {
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
     "innovasis-txti-axti-titanium-ibf": [
-        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+        ("lower-slab-11mm", "box", dict(x0=-14.5, x1=14.5, y0=-5.5, y1=5.5, z0=-6.1, z1=4.9), 1.0,
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
     "mirus-3d-printed-interbody-family": [
@@ -367,8 +364,8 @@ SECTIONS = {
          'the plate, its boss and the upper half of the patient-matched augment at full size: the angled screw tunnels'),
     ],
     "depuy-synthes-inhance-ignite-stemless-humeral-implant": [
-        ("collar-and-crown-15mm", "box", dict(x0=-14.5, x1=14.5, y0=-14.5, y1=14.5, z0=-14.7, z1=0.1), 1.0,
-         "the implant at full size without the last 1.8 mm of the crown's tip, collar down: the windowed crown and the taper hub"),
+        ("collar-and-crown-15mm", "cyl", dict(r=17.85, z0=-14.7, z1=0.1), 1.0,
+         "the implant at full size inside a 35.7 mm circle (the outer 0.15 mm of the 36 mm collar trimmed) and without the last 1.8 mm of the crown's tip, collar down: the windowed crown and the taper hub"),
     ],
     "exactech-equinoxe-stemless-humeral-component": [
         ("collar-cage-and-fins-15mm", "box", dict(x0=-15.5, x1=15.5, y0=-15.5, y1=15.5, z0=-14.7, z1=0.1), 1.0,
@@ -475,6 +472,23 @@ SECTIONS = {
     "sail-fusion-bowtie-si": [
         ("lower-slab-11mm", "box", dict(x0=-0.5, x1=40.5, y0=-6.5, y1=6.5, z0=-7.1, z1=3.8), 1.0,
          'the lower 10.9 mm of the implant at full size, cut flat: one lobe, the waist, the tapered nose and the graft windows'),
+    ],
+    "microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.93, z1=-12.03), 1.0, POLE),
+    ],
+    "link-mobilelink-trabeculink-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.93, z1=-12.03), 1.0, POLE),
+    ],
+    "medacta-mpact-3d-metal-foam-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.94, z1=-13.04), 1.0, POLE),
+    ],
+    "medacta-mpact-3d-metal-augments-ii": [
+        ("lower-slab-11mm", "box", dict(x0=6.29, x1=43.5, y0=-23.4, y1=23.4, z0=-39.07, z1=-28.17), 1.0,
+         'the lower 10.9 mm of the augment at full size, cut flat and trimmed to the T3 plate: its porous body and screw holes'),
+    ],
+    "4web-medical-si-joint-truss-system-sjts": [
+        ("end-15mm", "box", dict(x0=-6.5, x1=6.5, y0=-6.5, y1=6.5, z0=-0.1, z1=14.8), 1.0,
+         'the lowest 14.9 mm of the implant at full size, printed standing on its cut face: the truss windows, thread fins and the end of the shell'),
     ],
 }
 

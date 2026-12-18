@@ -68,3 +68,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K242232 (2025-04-23)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-slab-11mm.stl` ([preview](print/lower-slab-11mm.png)) | 24.9 x 46.8 x 10.8 | T3 | the lower 10.9 mm of the augment at full size, cut flat and trimmed to the T3 plate: its porous body and screw holes |
