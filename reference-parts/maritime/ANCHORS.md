@@ -135,7 +135,10 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
   PPD 802-8436658 (August 2026) gives a repeatable path to "substitute legacy cast and wrought parts with
   3D-printed metallic materials" (navy.mil, above). The Danville center had printed its 100th part (the PL114 CuNi
   angle valve) by August 2024, toward PEO SSBN's challenge to install 100 printed parts on Navy vessels by the end of
-  2024 ([Seapower, Aug 2024](https://seapowermagazine.org/austal-usa-expands-advanced-technology-operations/)), and
+  2024 ([Seapower, Aug 2024](https://seapowermagazine.org/austal-usa-expands-advanced-technology-operations/)). The
+  program's AM page gives the same boat's case in numbers: when "a critical valve body" was needed and the original
+  maker quoted nine months, the center made a replacement in about seven weeks
+  ([SIB program](https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx); that it is the PL114 is our inference). And
   by November 2026 it reported more than 1,100 items made and over 30 parts installed on Navy and Coast Guard vessels
   ([Metal AM, Nov 2026](https://www.metal-am.com/austal-usa-reports-over-1100-additively-manufactured-items-at-us-navy-centre/)).
   In October 2026 Fairbanks Morse Defense shipped the first printed part to meet SUBSAFE Level I, the submarine
@@ -314,8 +317,8 @@ via DVIDS above), depots such as the Marine Depot Maintenance Command, and navie
   printed part only pays when it can be "replenished like any other stock item" in batches, not printed as a
   one-off. The same report lists the first contract for printed Level I/SUBSAFE components, for USS *North
   Carolina* (SSN 777), which bears on anchor 1. The program's AM page counts "101 approved AM
-  parts installed on ships and submarines" ([SIB program](https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx); search
-  excerpt, undated). At RIMPAC 2026 a cold spray printer made 32 metal parts, 8 of them aboard MV *Asterix* and 24
+  parts installed on ships and submarines", and four metal printers installed on ships
+  ([SIB program](https://www.secnav.navy.mil/rda/sib/Pages/AM.aspx), undated, read through the lab's network). At RIMPAC 2026 a cold spray printer made 32 metal parts, 8 of them aboard MV *Asterix* and 24
   ashore ([3D Printing Industry, Aug 2026](https://3dprintingindustry.com/news/us-joint-effort-tests-at-sea-metal-3d-printing-rimpac-2026-254255/)).
 - *Volume (estimate):* a submarine's ventilation system has on the order of a hundred supply and exhaust diffusers
   and grilles; obsolete castings and stampings among them, across about 65 submarines plus the surface fleet's

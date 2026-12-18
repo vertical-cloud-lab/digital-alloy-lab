@@ -110,6 +110,24 @@ SECTIONS = {
          "the whole cap at 0.93x: a real part printed aboard USS San Diego (11-lobe scalloped rim, recessed face, "
          "central boss), small enough to print whole"),
     ],
+    "riptide-darpa-deep-uuv-printed-titanium-tail-section": [
+        ("endplate-hub-wall-slab-86x47", "box", dict(x0=0, x1=108, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
+         "an 11 mm slab at full size, from the hub bore to the outside wall, through the 12 mm end plate, the hub root and the wall of the titanium tail that "
+         "passed 1,500 m pressure tests: the wall-to-end-plate corner is the pressure-critical region; printed in "
+         "Ti-6Al-4V it is a titanium coupon, in AlSi10Mg or 316L a geometry check"),
+    ],
+    "toray-in718-pump-casing-integrated-guide-vanes": [
+        ("volute-vane-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=1.5, z1=48.5), 1.0,
+         "an 11 mm slab through the axis at full size: the volute wall, the ring of integral guide vanes and the "
+         "internal passage whose roughness Toray finished from Ra 3.2 to 1.1 um; an IN718 coupon for the nickel work. "
+         "Laid flat it prints as several separate pieces (the cut crosses the hollow volute and the vanes)"),
+    ],
+    "ran-armidale-hmas-broome-camlock-fitting": [
+        ("coupler-half-profile-108x47", "box", dict(x0=0, x1=108, y0=-5.5, y1=5.5, z0=0.5, z1=47.5), 1.0,
+         "an 11 mm slab of one side of the fitting at full size: the cam-groove coupler wall, a cam ear and the start "
+         "of the hose shank of the 50 mm Type C camlock sprayed in 6061 aboard an Armidale-class boat; printed in "
+         "AlSi10Mg it compares FT-1's aluminum with the cold-sprayed part"),
+    ],
     "lpd22-elemx-low-pressure-air-test-fitting": [
         ("whole-part-0.75x", "whole", {}, 0.75,
          "the whole fitting at 0.75x, laid on its side: nose, groove, collar and hex of a part printed aboard USS San Diego"),

@@ -52,7 +52,13 @@ reached grade C in this run are cut too, though no source says they went aboard 
 [Aidro HD3-AMES valve body's spool and ports slab](aidro-hd3-ames-316l-directional-valve/print/spool-ports-slab-75x46.png)
 (316L, a commercial product; 74 x 11 x 45 mm, in two pieces because the cut crosses the spool bore) and the
 [Kawasaki spring base's axial slab](wilhelmsen-kawasaki-diesel-engine-spring-base/print/axial-slab-36x66.png)
-(Ti-6Al-4V; 35 x 11 x 65 mm).
+(Ti-6Al-4V; 35 x 11 x 65 mm). The third resume run cut three more, one for each of the lab's titanium, nickel and
+aluminum lines: the [Riptide UUV tail section's end plate, hub and wall](riptide-darpa-deep-uuv-printed-titanium-tail-section/print/endplate-hub-wall-slab-86x47.png)
+(printed titanium for 1,500 m, past its seal and pressure tests; 86 x 11 x 47 mm), the
+[Toray IN718 pump casing's volute and vane ring](toray-in718-pump-casing-integrated-guide-vanes/print/volute-vane-slab-108x47.png)
+(a development part; 108 x 11 x 47 mm, in several pieces because the cut crosses the hollow volute) and the
+[HMAS *Broome* camlock's coupler wall](ran-armidale-hmas-broome-camlock-fitting/print/coupler-half-profile-108x47.png)
+(cold-sprayed 6061, pressure-tested and used by the crew on a fire pump; 108 x 11 x 26 mm, to print in AlSi10Mg).
 
 ## Why these ten
 

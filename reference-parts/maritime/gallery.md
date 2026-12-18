@@ -561,7 +561,7 @@ Sources: [S1](https://www.dvidshub.net/news/printable/404761) NNSY Cold Spray Te
 
 [<img src="pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair/render.png" width="640" alt="render of pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair">](pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair/RECONSTRUCTION.md)
 
-**Grade D** · Cold spray additive repair [S1] · 17-4PH · 90 × 76 × 690 mm · FT-1: 0.14x on T3 · status: Repaired and returned to service (reported 2025) [S1] · regulator: NAVSEA (SUBSAFE) · [`pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair/`](pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair/RECONSTRUCTION.md)
+**Grade D** · Cold spray additive repair [S1] · 17-4PH · 90 × 76 × 690 mm · FT-1: 0.14x on T3 · status: Repaired 30 June 2025 and returned to service [S2] · regulator: NAVSEA (SUBSAFE) · [`pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair/`](pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-year-focused-effort-strengthen-maritime-industrial-capability-and-capacity) Navy's MIB Program celebrates year of focused effort to strengthen maritime industrial cap
 

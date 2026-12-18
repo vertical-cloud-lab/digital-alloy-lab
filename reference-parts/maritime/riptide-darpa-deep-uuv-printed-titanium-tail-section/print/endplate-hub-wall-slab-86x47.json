@@ -1,0 +1,30 @@
+{
+ "slug": "riptide-darpa-deep-uuv-printed-titanium-tail-section",
+ "piece": "endplate-hub-wall-slab-86x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab at full size, from the hub bore to the outside wall, through the 12 mm end plate, the hub root and the wall of the titanium tail that passed 1,500 m pressure tests: the wall-to-end-plate corner is the pressure-critical region; printed in Ti-6Al-4V it is a titanium coupon, in AlSi10Mg or 316L a geometry check",
+ "extent_mm": [
+  85.7,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 24095.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 0,
+  "x1": 108,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 0,
+  "z1": 47
+ }
+}
