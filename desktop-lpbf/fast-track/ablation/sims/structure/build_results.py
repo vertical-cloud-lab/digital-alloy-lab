@@ -10,12 +10,13 @@ RES = HERE.parent.parent / "results" / "structure"
 JS = RES / "modal_json"
 JOB = "16499270"
 CASES = [l.strip() for l in (HERE / "cases.txt").read_text().split() if l.strip()]
+EXTRA = {"baseline_h9_18": "16499473"}
 SPOT_FT1, SPOT_ALT = 76.0, 110.0
 LIMIT_FRAC = 0.5       # assumed acceptance: peak (3 sigma) head-to-bed error <= half the spot (repo: coupled/README Q4 flags 37 um = half a spot)
 FLOORS = (("VC-A", 0.050), ("office", 0.400))
 # ablation id, variant label, case
 ROWS = [
-    ("baseline", "baseline", "baseline"),
+    ("baseline", "baseline", "baseline"), ("baseline", "baseline_fine_mesh_9_18mm", "baseline_h9_18"),
     ("S1", "no_braces", "S1_no_braces"), ("S1", "no_base_knee_braces_only", "S1a_no_base_knee"),
     ("S1", "no_front_knee_braces_only", "S1b_no_front_knee"),
     ("S2", "no_foot_plates", "S2_no_foot_plates"),
@@ -52,10 +53,11 @@ def metrics(case):
 
 
 def main():
-    M = {c: metrics(c) for c in CASES if (JS / f"{c}.json").exists()}
+    M = {c: metrics(c) for c in CASES + list(EXTRA) if (JS / f"{c}.json").exists()}
     base = M["baseline"]
     rows = []
     jobid = {c: f"{JOB}_{i}" for i, c in enumerate(CASES)}
+    jobid.update(EXTRA)
 
     def add(aid, var, metric, val, unit, bval, label, source, job, notes=""):
         d = "" if bval in ("", None) or val in ("", None) else round(val - bval, 4)

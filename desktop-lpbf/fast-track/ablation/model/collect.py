@@ -1,8 +1,8 @@
 """Merge the streams' results into the system model's inputs and the ablation table (issue 558).
 
-Reads results/cost/cost_parts.csv, results/reliability/reliability_runs.csv and each stream's
-results/<stream>/<stream>_results.csv, keeps the one-at-a-time effect of each ablation on each metric (and the
-two-way interaction terms the factorials measured, from results/interactions.csv), and writes
+Reads results/reliability/reliability_runs.csv and the stream rows that model/picks.json names, keeps the
+one-at-a-time effect of each ablation on each metric, copies the full factorials picks.json lists into
+results/lookups.csv (read whole by the system model, so their interactions are exact), and writes
 results/effects.csv and results/metrics.csv for system_model.py.
 
     python3 desktop-lpbf/fast-track/ablation/model/collect.py
@@ -14,12 +14,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / 'results'
 
-# metric -> unit, baseline, limit, sense (max: must stay below; min: must stay above), label, source.
-# Baselines and limits are filled from the streams' READMEs; see the README's metric table.
-METRICS = json.loads((HERE / 'metrics.json').read_text())
+PICKS = json.loads((HERE / 'picks.json').read_text())
+METRICS = PICKS['metrics']
 
-# stream metric names -> system-model metric names
-ALIASES = json.loads((HERE / 'aliases.json').read_text()) if (HERE / 'aliases.json').exists() else {}
+
+def stream_rows(name):
+    return list(csv.DictReader(open(RES / name / f'{name}_results.csv')))
 
 
 def reliability():
@@ -30,46 +30,53 @@ def reliability():
         b = base[r['seed']]
         acc[r['variant']]['availability_pct'].append(100 * (float(r['avail_mean']) - float(b['avail_mean'])))
         acc[r['variant']]['lost_builds_per_year'].append(float(r['lost_builds_per_run_year']) - float(b['lost_builds_per_run_year']))
-        acc[r['variant']]['down_days_per_year'].append(float(r['down_days_mean']) - float(b['down_days_mean']))
     out = []
     for v, d in acc.items():
         if v == 'baseline':
             continue
         for m, xs in d.items():
-            if abs(st.mean(xs)) > 1e-9:
+            if m in METRICS and abs(st.mean(xs)) > 1e-9:
                 out.append(dict(ablation_id=v, metric=m, delta=st.mean(xs), label='model',
-                                source='reliability Monte Carlo (job 16498051) on estimated cause changes'))
+                                source='reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes'))
     return out
 
 
-def streams():
+def picks():
+    out, cache = [], {}
+    for p in PICKS['picks']:
+        rows = cache.setdefault(p['file'], stream_rows(p['file']))
+        sel = [r for r in rows if r['ablation_id'] == p['stream_ablation'] and r['metric'] == p['stream_metric']]
+        row = next(r for r in sel if r['variant'] == p['variant'])
+        if p.get('baseline_variant'):
+            b = float(next(r for r in sel if r['variant'] == p['baseline_variant'])['value'])
+        else:
+            b = float(row['baseline_value'])
+        out.append(dict(ablation_id=p['ablation'], metric=p['metric'], delta=float(row['value']) - b, label=row['label'],
+                        source=f"{p['file']}: {p['stream_ablation']}/{p['variant']} {p['stream_metric']} ({row.get('job_id', '')})".replace(' ()', '')))
+    return out
+
+
+def lookups():
     out = []
-    for p in sorted(RES.glob('*/*_results.csv')):
-        for r in csv.DictReader(open(p)):
-            if r.get('variant', '') == 'baseline' or not r.get('ablation_id'):
-                continue
-            m = ALIASES.get(f"{r['ablation_id']}:{r['metric']}", ALIASES.get(r['metric'], r['metric']))
-            if m not in METRICS:
-                continue
-            try:
-                d = float(r['delta']) if r.get('delta', '') not in ('', 'nan', 'NA') else float(r['value']) - float(r['baseline_value'])
-            except ValueError:
-                continue
-            out.append(dict(ablation_id=r['ablation_id'], metric=m, delta=d, label=r.get('label', 'estimate'),
-                            source=f"{p.parent.name}: {r.get('source', '')} {r.get('job_id', '')}".strip(), variant=r.get('variant', '')))
+    for t in PICKS['lookups']:
+        rows = [r for r in stream_rows(t['file']) if r['metric'] == t['stream_metric']]
+        for v, lv in t['levels'].items():
+            r = next(x for x in rows if x['variant'] == v)
+            out.append(dict(factors='|'.join(t['factors']), levels='|'.join(map(str, lv)), metric=t['metric'],
+                            value=r['value'], label=r['label'], source=f"{t['file']}: {v} {t['stream_metric']}"))
     return out
 
 
 def main():
-    eff = reliability() + streams()
-    keep = {}
-    for e in eff:  # one effect per (ablation, metric): the OAT variant named in aliases.json, else the first seen
-        key = (e['ablation_id'], e['metric'])
-        pick = ALIASES.get('variant:' + e['ablation_id'])
-        if key not in keep or (pick and e.get('variant') == pick):
-            keep[key] = e
+    eff = reliability() + picks()
+    keep = {(e['ablation_id'], e['metric']): e for e in eff}
     rows = [dict(ablation_id=a, **{'with': ''}, metric=m, delta=round(e['delta'], 6), label=e['label'], source=e['source'])
             for (a, m), e in sorted(keep.items())]
+    lk = lookups()
+    with open(RES / 'lookups.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['factors', 'levels', 'metric', 'value', 'label', 'source'])
+        w.writeheader()
+        w.writerows(lk)
     inter = RES / 'interactions.csv'
     if inter.exists():
         rows += list(csv.DictReader(open(inter)))
@@ -81,8 +88,8 @@ def main():
         w = csv.DictWriter(fh, fieldnames=['metric', 'unit', 'baseline', 'limit', 'sense', 'label', 'source'])
         w.writeheader()
         for m, d in METRICS.items():
-            w.writerow(dict(metric=m, **d))
-    print(f'{len(rows)} effects over {len({r["ablation_id"] for r in rows})} ablations and {len(METRICS)} metrics')
+            w.writerow(dict(metric=m, **{k: ('' if d[k] is None else d[k]) for k in ('unit', 'baseline', 'limit', 'sense', 'label', 'source')}))
+    print(f'{len(lk)} lookup rows; {len(rows)} effects over {len({r["ablation_id"] for r in rows})} ablations and {len(METRICS)} metrics')
 
 
 if __name__ == '__main__':

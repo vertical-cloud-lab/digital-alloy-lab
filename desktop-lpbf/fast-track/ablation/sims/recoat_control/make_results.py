@@ -180,7 +180,7 @@ pair("R3", "two_sided_recoat", "T3_build_h_change_if_scan_paced_upper_bound", ro
      "366 layers x 1.455 s (MuJoCo return stroke)", "", "the most a build can save when the scan and recoat, not the plate's heat, set the layer time")
 
 # ---------------------------------------------------------------------------- DEM with issue 501's calibrated powder
-for f in sorted(glob.glob(str(RAW / "dem_cal" / "*.json"))):
+for f in sorted(glob.glob(str(RAW / "dem_cal" / "rows*.json"))):
     d = json.load(open(f))
     for r in d:
         rows.append({c: r.get(c, "") for c in COLS})
