@@ -1,0 +1,193 @@
+slug: diii-d-llama-am-inconel-septum-and-shutter
+part: 'DIII-D LLAMA Lyman-alpha camera head: printed Inconel septum with an embedded 6 mm water loop, and its printed
+  Inconel shutter'
+catalog_id: diii-d-llama-am-inconel-septum-and-shutter
+generated_utc: '2026-12-18T03:07:50Z'
+fidelity:
+  grade: C
+  reason: the 6 mm cooling loop and the pinhole sizes are stated in S1 and S2; the septum's length, width and thickness,
+    the tube diameter, the loop path and the shutter are scaled from S1 fig. 1 (2.5 cm scale bar).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not stated; LPBF, est.)
+material: Inconel (grade not stated)
+sources:
+  S1:
+    title: A 1D Lyman-alpha profile camera for plasma edge neutral studies on the DIII-D tokamak (Rev. Sci. Instrum.
+      92, 033523)
+    org: MIT Plasma Science and Fusion Center; Princeton Plasma Physics Laboratory
+    date: 2021-03
+    url: https://doi.org/10.1063/5.0024115
+    license: 'copyrighted, cited only (DOE accepted manuscript: https://www.osti.gov/biblio/1779094)'
+    used_for: 'sec. II: printed Inconel septum with an embedded 6 mm cooling loop welded into the flange, 850 kPa
+      water; curved printed Inconel shutter driven by a pneumatic actuator through the septum; 2 x 8 mm pinhole;
+      fig. 1b-d CAD (2.5 cm scale bar) and photo; fig. 3 air side'
+  S2:
+    title: Upgrade of the Lyman-alpha diagnostic system on DIII-D for main chamber edge neutral studies (Rev. Sci.
+      Instrum. 95)
+    org: MIT Plasma Science and Fusion Center and partners
+    date: '2024'
+    url: https://doi.org/10.1063/5.0219488
+    license: 'copyrighted, cited only (DOE accepted manuscript: https://www.osti.gov/biblio/2447387)'
+    used_for: ALPACA head about 43 cm x 7 cm in vacuum on a 4 5/8 in ConFlat, same printed Inconel septum design;
+      HFS pinhole 1 x 8 mm; two LLAMA heads swapped between campaigns
+dimensions:
+  len:
+    value: 150.0
+    unit: mm
+    source: 'est.: S1 fig. 1b-c, flange face to the front cap, scaled from the 2.5 cm bar (147-158 mm)'
+    uncertainty: +-15
+  tube_d:
+    value: 48.0
+    unit: mm
+    source: 'est.: S1 fig. 1c, head height with the fig. 1b scale bar'
+    uncertainty: +-6
+  wid:
+    value: 44.0
+    unit: mm
+    source: 'est.: the septum spans the tube bore (tube minus about 2 x 2 mm wall)'
+    uncertainty: +-6
+  thk:
+    value: 12.0
+    unit: mm
+    source: 'est.: edge-on width in S1 fig. 1b; must enclose the 6 mm loop'
+    uncertainty: +-3
+  loop_d:
+    value: 6.0
+    unit: mm
+    source: 'S1 sec. II: embedded 6 mm cooling loop'
+    uncertainty: +-0
+  loop_edge:
+    value: 6.5
+    unit: mm
+    source: 'est.: loop legs along the long edges (S1 fig. 1c, blue path)'
+    uncertainty: +-3
+  loop_front:
+    value: 10.0
+    unit: mm
+    source: 'est.: loop turns across the plate behind the front cap'
+    uncertainty: +-5
+  stub_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: tube ends past the plate, welded into the flange (S1)'
+    uncertainty: +-6
+  stub_od:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  rod_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: channel for the shutter push rod along the septum (S1)'
+    uncertainty: +-1.5
+  cap_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: front end cap (S1 fig. 1b)'
+    uncertainty: +-2
+  pin_w:
+    value: 2.0
+    unit: mm
+    source: 'S1 sec. II: LFS pinhole 2 x 8 mm (pinholes are waterjet cut in rotatable mounts)'
+    uncertainty: +-0
+  pin_h:
+    value: 8.0
+    unit: mm
+    source: S1 sec. II, S2 table I
+    uncertainty: +-0
+  mount_x:
+    value: 130.0
+    unit: mm
+    source: 'est.: pinhole and mirror region near the front (S1 fig. 1b)'
+    uncertainty: +-10
+  box_l:
+    value: 34.0
+    unit: mm
+    source: 'est.: detector-box seat, mid-length (S1 fig. 1b)'
+    uncertainty: +-8
+  box_w:
+    value: 26.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  box_x:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+  shut_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: shutter band, S1 fig. 1b-c'
+    uncertainty: +-3
+  shut_t:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  shut_arc:
+    value: 150.0
+    unit: deg
+    source: 'est.: band wraps the pinhole side of the tube'
+    uncertainty: +-30
+plausible_features:
+- U-shaped loop along both long edges
+- front end cap printed with the septum
+- detector-box seats and pinhole bosses as simple pads and recesses
+- shutter band arc and width
+pins_down:
+- printed Inconel septum with an embedded 6 mm water loop, pressurized to 850 kPa, tube ends welded into the flange
+  (S1)
+- curved printed Inconel shutter, slid by a pneumatic actuator through the septum (S1)
+- in DIII-D since 2019; two heads swapped between campaigns; ALPACA twin installed 2024 (S1, S2)
+still_guessed:
+- the overall plate size (scaled, +-10 %)
+- loop routing
+- mirror and detector mounts
+model:
+  bbox_mm:
+  - 166.0
+  - 47.969
+  - 50.228
+  volume_mm3: 75057.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 200.4
+  stl_triangles: 2886
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2293
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 166.0
+      - 50.23
+      height_mm: 47.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2118
+      up_axis: y
+      footprint_dia_mm: 169.03
+      height_mm: 47.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1231
+      up_axis: y
+      footprint_dia_mm: 169.03
+      height_mm: 47.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2293
+  fine_features:
+  - 'smallest channel/hole 0.459 mm at 0.229 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.229x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: diii-d-llama-am-inconel-septum-and-shutter.step
+  stl: diii-d-llama-am-inconel-septum-and-shutter.stl
+  render: render.png
+section_suggestion: a 100 x 44 x 11 mm slab of the septum with both loop legs and the rod channel

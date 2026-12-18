@@ -116,6 +116,21 @@ SECTIONS = {
          "a 100 x 45 mm slab of the 7.5 mm mirror plate across the center, full size: the spiral's half-circular 7 mm "
          "channel crossings 1.5 mm under the face and the central inlet; print it face down"),
     ],
+    "diii-d-grcop84-reflectometer-horn-antennas": [
+        ("center-slab-11mm", "box", dict(x0=-5.5, x1=5.5, y0=-12, y1=12, z0=-0.5, z1=42), 1.0,
+         "an 11 mm slab through the horn's center, laid on its cut face: both exponential ridges, the 1.74 mm slot and "
+         "the flare at full size; GRCop-84 in the original"),
+    ],
+    "diii-d-llama-am-inconel-septum-and-shutter": [
+        ("loop-slab-11mm", "box", dict(x0=20, x1=120, y0=-23, y1=23, z0=-5.5, z1=5.5), 1.0,
+         "a 100 mm slab of the septum's middle, full size: both 6 mm water-loop legs and the 4 mm rod channel inside "
+         "12 mm of metal, cut open at both ends so the powder can come out"),
+    ],
+    "kstar-pppl-am-316-steady-state-ech-fixed-mirror": [
+        ("face-and-channels-11mm", "box", dict(x0=-50, x1=50, y0=-23.5, y1=23.5, z0=8.0, z1=19.5), 1.0,
+         "the face side of the printed block, full size: six 8 mm channels under a 2.4 mm web, opened at both cut "
+         "ends; print it face down, in 316L like the original"),
+    ],
 }
 
 
