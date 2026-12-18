@@ -3152,10 +3152,13 @@ targets:
     region: utah
     target_type: industry-consortium
     relation_to_part: >-
-      convenes: Utah's aerospace, defense and cyber association, which absorbed the state's advanced-materials institute;
-      its 2024 membership included aerospace and defense firms such as Boeing and Northrop Grumman (KSL, May 2024),
-      and by Nov 2026 it reports more than 200 member companies, universities and public partners. The 2024 release
-      says the merged institute would pursue federal investment for workforce training, industry development and research.
+      convenes: Utah's aerospace, defense and cyber association, which absorbed the state's advanced-materials
+      institute; its 2024 membership included aerospace and defense firms such as Boeing and Northrop Grumman (KSL, May
+      2024), and by Nov 2026 it reports more than 200 member companies, universities and public partners. The 2024
+      release says the merged institute would pursue federal investment for workforce training, industry development and
+      research. Before the merger, UAMMI led one of the seven projects in America Makes' 2018 round of MAMLS, the Air
+      Force Research Laboratory's program for printing spare parts at its depots: a composite printing process for
+      low-criticality parts.
     role_to_approach: >-
       President of 47G: the interim president in office since 16 Dec 2026, or the successor
     email_hook: >-
@@ -3180,11 +3183,16 @@ targets:
     - https://www.ksl.com/article/51011625/will-this-merger-remake-utahs-defense-industry
     - https://www.47g.org/
     - https://www.47g.org/press-releases
+    - >-
+      https://aerospacemanufacturinganddesign.com/news/america-makes-selects-project-call-awardees-042518
     notes: >-
-      UAMMI no longer stands alone. Named people in the 2024 merger articles and the Nov 2026 release did not speak
-      on printed spares, so role only. The 47G home page (Dec 2026) no longer uses the UAMMI name; whether the Institute
+      UAMMI no longer stands alone. Named people in the 2024 merger articles and the Nov 2026 release did not speak on
+      printed spares, so role only. The 47G home page (Dec 2026) no longer uses the UAMMI name; whether the Institute
       entity or the Weber State office still exists was not confirmed. The Nov 2026 release announced the leadership
-      change for Dec 15-16, 2026.
+      change for Dec 15-16, 2026. Aerospace Manufacturing and Design (25 Apr 2018) lists UAMMI's MAMLS Phase 3 project,
+      with Impossible Objects and the Utah Composites Lab, under 'Emerging Process Technology for Low Criticality Part
+      Families': composite-based printing of non-critical, non-structural parts for the Air Force and its sustainment
+      community. It was not metal, so the value score stays at 2.
   - part_id: P5-kickbracket
     target: Air Force Rapid Sustainment Office
     unit_or_program: >-

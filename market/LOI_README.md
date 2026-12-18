@@ -126,7 +126,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources twice, the second time on 18 Dec (eleven scores changed),
   through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open questions and the
-  lab's own proposals are marked in the notes. All 369 source links were checked on 18 Dec.
+  lab's own proposals are marked in the notes. All 370 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
 - **Qualification routes** use the standards in thread 3's `qualification/test_matrix.csv` (issue 572, at
