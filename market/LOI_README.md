@@ -68,9 +68,9 @@ Companies only (the `sector` column), best three per part, with where they are:
   score low on likelihood.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's cluster:
   Agile's piston tanks, Lockheed Martin's printed titanium tank domes, Orbit Fab's shuttles and depots, and True
-  Anomaly and MDA Space USA (formerly Blue Canyon), which buy tanks or propulsion. Momentus (California) designed
-  its own printed tank. The tank paper leaves vane expulsion and use with real propellant unqualified, and SDL says
-  it wants to pursue both.
+  Anomaly and MDA Space USA (formerly Blue Canyon), which buy tanks or propulsion. Momentus (California) flew its
+  own printed titanium tank in 2026, and says it held pressure in its flight test. The tank paper leaves vane
+  expulsion and use with real propellant unqualified, and SDL says it wants to pursue both.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
   Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector. Honeywell (Phoenix)
   co-designed a printed combustor in the FAA's ASCENT Project 070.

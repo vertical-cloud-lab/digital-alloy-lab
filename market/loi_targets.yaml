@@ -30,11 +30,10 @@ parts:
       burst, 1,005 cycles, 14.1 Grms) as the reference; first article the 3.2 mm wall-and-vane coupon at the
       fillet where the qualified tank failed, as predicted, in its burst-to-failure test.
     qualification_route: >-
-      AIAA S-080 metallic pressure vessels, NASA-STD-6030 and NASA-STD-5019 fracture control, range safety
-      (SSCMAN 91-710 Vol. 3, 2022, which replaced the AFSPCMAN 91-710 that SDL followed); Ti-6Al-4V powder-bed
-      specification ASTM F2924; coupon tensile, fatigue,
-      toughness and crack growth, then proof, burst, pressure cycling and GEVS random vibration (full test list:
-      qualification/test_matrix.csv, DAL issue 572).
+      AIAA S-080 metallic pressure vessels, NASA-STD-6030 and NASA-STD-5019 fracture control, range safety (SSCMAN
+      91-710 Vol. 3, 2022, which replaced the AFSPCMAN 91-710 that SDL followed); Ti-6Al-4V powder-bed specification
+      ASTM F2924; coupon tensile, fatigue, toughness and crack growth, then proof, burst, pressure cycling and GEVS
+      random vibration (full test list: qualification/test_matrix.csv, DAL issue 572).
     they_provide: >-
       Tank requirements (MEOP, propellant, envelope), the vane-to-wall load cases, proof, burst and
       vibration test time, and in-kind engineering.
@@ -79,13 +78,12 @@ parts:
       Squadron installed in December 2018) and similar small titanium or aluminum sustainment spares; FT-1
       prints the whole bracket at 0.6x on the T3 plate.
     qualification_route: >-
-      USAF substitution of a new material and process on a certified weapon system: the path in Airworthiness
-      Bulletin AWB-1015, with the part classed under the AFLCMC structures bulletins EZ-SB-13-001A
-      (substitution) and EZ-SB-19-01 (AM durability; normal controls is the likely class for secondary
-      structure like this, though the bracket's class is not public); stress
-      analysis, Ti-6Al-4V coupons (ASTM F2924, E8, E466), fit check, then install and inspect at the next
-      depot visit, as in 2018; MIL-HDBK-516C, MIL-STD-1530D and DoDI 5000.93 frame the rest (full test list:
-      qualification/test_matrix.csv, DAL issue 572).
+      USAF substitution of a new material and process on a certified weapon system: the path in Airworthiness Bulletin
+      AWB-1015, with the part classed under the AFLCMC structures bulletins EZ-SB-13-001A (substitution) and
+      EZ-SB-19-01 (AM durability; normal controls is the likely class for secondary structure like this, though the
+      bracket's class is not public); stress analysis, Ti-6Al-4V coupons (ASTM F2924, E8, E466), fit check, then
+      install and inspect at the next depot visit, as in 2018; MIL-HDBK-516C, MIL-STD-1530D and DoDI 5000.93 frame the
+      rest (full test list: qualification/test_matrix.csv, DAL issue 572).
     they_provide: >-
       The legacy drawing or a reverse-engineering data package, loads, fit-check and installation support
       at depot, and a signed customer memorandum where the solicitation asks for one.
@@ -541,9 +539,8 @@ targets:
     confidence: verified
     notes: >-
       Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, so it is not named in this part's family; Archimedes
-      (LOX/CH4) is, but the May 2024 release does not say whether its injector is printed. Beck's quote is from 2019 and
-      is about printing injectors, which fits the
-      part.
+      (LOX/CH4) is, but the May 2024 release does not say whether its injector is printed. Beck's quote is from 2019
+      and is about printing injectors, which fits the part.
   - part_id: P1-injector
     target: Blue Origin
     unit_or_program: BE-7 LOX/LH2 lunar lander engine (Blue Moon)
@@ -974,25 +971,26 @@ targets:
     region: national
     target_type: in-space-propulsion
     relation_to_part: >-
-      designs: designed a printed fuel tank (made by Velo3D) for a flight test on Vigoride-7, and said it plans to qualify
-      itself as a supplier of space-rated tanks (Jan 2026); Vigoride-7 launched Mar 30, 2026 (the launch release does
-      not mention the tank).
+      designs: designed a printed titanium fuel tank (made by Velo3D) and said it plans to qualify itself as a
+      supplier of space-rated tanks (Jan 2026); the tank flew on Vigoride-7 (launched Mar 30, 2026, on SpaceX's
+      Transporter 16) and held pressure in its flight test (Jul 2026).
     role_to_approach: propulsion engineering lead
     public_speaker: John Rood, CEO (2026)
     public_speaker_source: >-
       https://3dprint.com/323055/velo3ds-space-hardware-win-comes-just-weeks-after-30-million-capital-raise/
     email_hook: >-
-      Momentus designed a printed fuel tank for a Vigoride-7 flight test and plans to qualify as a supplier of
-      space-rated tanks.
+      Momentus flew its printed titanium fuel tank on Vigoride-7, where it held pressure in flight testing, and plans
+      to qualify as a supplier of space-rated tanks.
     gain: >-
       Coupon data on printed tank walls and internal features would support its plan to sell printed tanks.
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
-      One printed tank, designed for a Vigoride-7 flight test (Jan 2026):
-      https://3dprint.com/323055/velo3ds-space-hardware-win-comes-just-weeks-after-30-million-capital-raise/
-    letter_qualification_route: Flight test on Vigoride-7, then AIAA S-080 and NASA-STD-6030 qualification for customers
+      One printed tank, flown on Vigoride-7 and holding pressure in its flight test (Jul 2026):
+      https://satnews.com/2026/07/30/momentus-vigoride-7-completes-orbital-altitude-adjustments-as-hosted-payload-testing-progresses/
+    letter_qualification_route: >-
+      Its Vigoride-7 flight test (done), then AIAA S-080 and NASA-STD-6030 qualification for customers
     letter_they_provide: requirements, flight data, letter of interest
     likelihood: 3
     likelihood_reason: Small public company courting tank customers and partners; financial position uncertain.
@@ -1005,10 +1003,13 @@ targets:
     - >-
       https://www.businesswire.com/news/home/20260328031741/en/Momentus-Launches-Vigoride-7-Orbital-Service-Vehicle-on-SpaceX-Transporter16-Mission
     - https://en.wikipedia.org/wiki/Momentus_space
+    - >-
+      https://satnews.com/2026/07/30/momentus-vigoride-7-completes-orbital-altitude-adjustments-as-hosted-payload-testing-progresses/
     notes: >-
-      Result of the tank flight test not found; the Mar 2026 launch release lists ten payloads and does not name the
-      tank, so that the tank flew is not confirmed. Vigoride uses water propellant (Wikipedia). Rood was CEO as of Mar
-      2026 and spoke on the tank in Jan 2026 (3DPrint.com).
+      The Mar 2026 launch release lists ten payloads without naming the tank; Satnews (Jul 30, 2026) reports
+      Momentus's update that the in-house titanium printed tank demonstrated successful pressure containment in flight
+      testing. Both are the company's own account; no independent data was found. Vigoride uses water propellant
+      (Wikipedia). Rood was CEO as of Mar 2026 and spoke on the tank in Jan 2026 (3DPrint.com).
   - part_id: P2-tank
     target: MDA Space USA (formerly Blue Canyon Technologies)
     short_name: MDA Space USA (Blue Canyon)
