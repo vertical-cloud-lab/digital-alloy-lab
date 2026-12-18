@@ -82,6 +82,11 @@ scripts here, a sourced value (linked), or marked *estimate*.
 - **For the coaxial-head CAD (PR 531):** a 10° working tilt, on a mount that reaches 0-15°. With the CAD's positive
   tilt (head top toward +X), deposit toward −X. Keep the photodiode in the splitter's side port at 368 mm, as
   drawn (§7).
+- **No published measurement tests these numbers.** Nobody has published how much power copper sends back into the
+  optics in DED or cladding. The nearest are two copper-welding theses from the University of Stuttgart's IFSW: one
+  tilts its optic 10° with the beam along the travel to keep reflections out, as here; the other tilted about 12°
+  and still had its 1 kW laser shut itself off at the start of welds, so it welded copper only up to about 900 W.
+  A tilt test at commissioning checks the model on the real head (§11).
 
 ## 1. The model
 
@@ -620,6 +625,8 @@ amplifier's 5 V rail.
 2. Set the gain so that this step is 1.86× the fast level and 9.3× the slow one.
 3. Check that the reading on the grit-blasted pad, pushing at 10°, is under a third of the slow level. Check the
    slow level's delay with a step from a signal generator: 24 ms for a step to 2.6× the level.
+4. Repeat step 1 with the head at 3°, 6° and 10°, and compare the readings with §11's table: the model's tilt
+   dependence, checked on the real head.
 
 **Timing:**
 
@@ -822,6 +829,52 @@ New for copper DED:
   power its laser tolerates.
 - **The clearance check** stops at the first CAD part each ray meets, and doesn't follow light reflected off that
   part, or light that leaves the nozzle region going down (§3).
+
+## 11. What published work shows
+
+From a search of papers, theses, makers' notes and patents, read on 2026-12-18; the quotes, translations and links
+are in [`sources/published-evidence.md`](sources/published-evidence.md).
+
+- **Nobody has published the power that copper sends back into the optics** in DED, cladding or deposition, and
+  none in watts or percent for welding either. So this study's numbers rest on the model alone, and §5's
+  calibration and the tilt test below are what check them.
+- **The nearest evidence is two copper-welding theses from the University of Stuttgart's IFSW**, both read in
+  full:
+  - [H2] tilts its 1:1, 200 mm optic **10°, with the beam pointing along the travel**, "to keep back reflections
+    out of the optic", on every weld in the thesis (a 1,030 nm disk laser, fibers of 100-600 µm). That is this
+    study's push at 10° (§7).
+  - [H1] tilted its optic about 12° and still had the 1 kW laser's own back-reflection sensor shut it off, "above
+    all at the start of the process", so it welded copper only up to about 900 W. That fits §2 and §6: about 10°
+    clears a flat plate and a smooth pool, but a pool that leans back by about the head's tilt undoes it (§2, long
+    waves), and the start on cold copper is the worst moment. Its optics differ (a 14 µm single-mode fiber, focused
+    on the surface), so it confirms the hazard and when it comes, not this study's watts. It gives no trip level.
+- **Copper's absorptance.** [H1] gives about 5 % at room temperature at 1 µm, stepping from about 8 % to about
+  13 % across melting. This study uses 3 % polished, 5 % hot solid and 10 % liquid (§1), so it reflects more than
+  that at every stage, which is conservative for the return. §6's finding that cold copper doesn't melt at 1 kW
+  holds at those values too: it would take an absorptance of 0.73.
+- **Makers of DED heads say the same in words.** A trade article quotes Optomec: "Laser energy reflects directly back
+  up through the optics train and fibre cable, and back to the laser, which can damage it", and "Most infrared
+  lasers will just shut down, requiring field personnel to come and reset or restart the laser". No numbers.
+
+**A tilt test at commissioning.** It checks the model's strongest prediction, that the return depends sharply on
+tilt and on the nozzle's bore. After §5's step 1 (the 100 W probe on polished copper, head level), repeat it with the
+head at 3°, 6° and 10° (on a bare plate the travel direction doesn't matter), and record each step on the scope.
+The model predicts these readings as a fraction of the level-head reading (focus 19 mm above the plate, floor
+included; from [`out/flat.json`](out/flat.json) and [`out/flat_headC.json`](out/flat_headC.json)):
+
+| Head | 3° | 6° | 10° |
+|---|---:|---:|---:|
+| B (the sourced head) | 0.14 | 0.71 | 0.008 |
+| C (the CAD child's head) | 0.51 | 0.008 | 0.008 |
+
+- On Head B the reading rises again at 6°, where the nozzle's bore turns the return back up; on Head C the light at
+  6° goes into the nozzle holder's bore instead, which the photodiode can't see (§3). A reading at 6° that matches
+  neither row means the real nozzle and holder differ from both models: trace the real ones before relying on §7's
+  blind-spot numbers.
+- As a share of the probe's output, the readings are 13 %, 66 % and 0.8 % on Head B, and 48 %, 0.8 % and 0.8 % on
+  Head C. So the probe trips the fast level at 6° on Head B and the slow level at 3° on both heads (Head C's 48 %
+  sits just under the fast level). Those trips are expected; one that doesn't come is the failure to look for. At
+  10° the reading should sit on the floor.
 
 ## Files
 
