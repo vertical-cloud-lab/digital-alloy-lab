@@ -73,8 +73,9 @@ which `lines/` file it would go in), with the $35,000 plan's phase columns. Thei
 pages on 2026-12-17 (*source*: each row's `price_source`).
 
 **None of them adds to the `now` total,** so `bom-full/check.py --cap` still passes at $34,971, $29 under the cap
-(*source*: the check, run 2026-12-18, after the scan controller board and its enclosure came into `now`, issue 551). The one change the procedures made in `bom-full/` itself is a third plug
-lockout for the chiller's plug (S26, B0522, +$20; [P-06f](06f-lockout-tagout.md) §8).
+(*source*: the check, run 2026-12-18, after the scan controller board and its enclosure came into `now`, issue 551).
+The one change the procedures made in `bom-full/` itself is a third plug lockout for the chiller's plug (S26, B0522,
++$20; [P-06f](06f-lockout-tagout.md) §8).
 
 - **Borrowed** (`lab`, 8 rows): the 0.001 g balance; the feeler set, straightedge, micrometer and engraver, from BYU's
   shops; a small funnel and small closed cans, from the atomizer lab; and a vacuum oven at zero quantity. Bought, they
@@ -130,30 +131,30 @@ Found while drafting; not changed here, because each belongs to another run.
 8. **The chain's proof test: daily.** `control/ftctl/commission.py` says daily, the maintenance plan monthly (beat
    8.0008). The SOP takes daily, as PR 509 (issue 493, still open) settles it.
 9. **The operator's screen and commands aren't written.** The SOP names `ftctl`'s states and prompts, not buttons.
-10. **`ftctl` needs the exhaust's percent-O₂ reading that the $35,000 plan defers** (G6, `budget-35k/README.md` cut 20:
-    "the lid opens after a timed air purge"). `ftctl` reads it (`o2_pct`) in three places: the vent waits for 19.5 %
-    before SAFE TO OPEN (`supervisor.py`), a lost signal faults (O2_HIGH), and the trace cell (G5) is opened to the
-    exhaust only once the percent sensor reads under 1.5 %, so the cell never sees air. Without G6, `ftctl` needs a
-    timed vent and another way to keep the trace cell out of air. For the supervisor thread (issue 490, PR 510) and the
-    budget thread (issue 544). P-06b §3 marks it as a gap.
+10. **`ftctl` needs the exhaust's percent-O₂ reading that the $35,000 plan defers** (G6, `budget-35k/README.md`, the
+    G6 cut: "the lid opens after a timed air purge"). `ftctl` reads it (`o2_pct`) in three places: the vent waits for
+    19.5 % before SAFE TO OPEN (`supervisor.py`), a lost signal faults (O2_HIGH), and the trace cell (G5) is opened to
+    the exhaust only once the percent sensor reads under 1.5 %, so the cell never sees air. Without G6, `ftctl` needs
+    a timed vent and another way to keep the trace cell out of air. For the supervisor thread (issue 490, PR 510) and
+    the budget thread (issue 544). P-06b §3 marks it as a gap.
 11. **The stack light's green tier has two names:** READY in `cad/ft_electrical.py`, SAFE TO OPEN in
     `control/io-list.csv` and `ftctl` (BEACON at SAFE_TO_OPEN). [P-06e](06e-emission-light-signs.md) uses SAFE TO
     OPEN. For the CAD and wiring thread.
 12. **`ftctl` doesn't check the emission indicator's own signal.** `arm()` waits for the laser's status bit after EMON,
     not for LASER_EMISSION, the opto input on the output that lights the red lamp; waiting for both would catch a
     broken indicator wire before the first layer ([P-06e](06e-emission-light-signs.md) §7). For the supervisor thread.
-13. **`ftctl` expects the thermocouples the $35,000 plan defers** (MON6 and C7, `budget-35k/README.md` cut 19, after
-    the first coupons). `supervisor.py` faults TC_OPEN when the window ring's, the beam tube's or the box air's
-    thermocouple reads open (the MCC 134's channels 0 to 2, `control/io-list.csv` P-02), so as written it won't run
-    without them. Three watches go with them: the window ring's warning at 55 °C and stop at 65 °C (a fouled cover
-    slide), the beam tube's STRAY_BEAM at 60 °C, and the box air's hold at 45 °C and stop at 50 °C, which keep the
-    Zaber stages inside their 50 °C rating (`config.py`). The 75 °C bimetal switches on the tube and the ring (S6)
-    stay in the chain as the backstop (io-list S-12). Either `ftctl` gets a setting for the missing channels and the
-    stages' temperature is watched another way, or the two patches with their plugs, sockets and cable (B0492, B0444,
-    B0445, B0498: $168.64) come back into `now` with a matching cut: they fitted the $234 left on 2026-12-17, but not
-    the $29 left since the scan controller board came in (2026-12-18). The box-air probe and its union (B0491, B0448)
-    add $120 more. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17),
-    so `later` means months. For the budget thread (issue 544) and the supervisor thread (issue 490, PR 510).
+13. **`ftctl` expects the thermocouples the $35,000 plan defers** (MON6 and C7, `budget-35k/README.md`, the extra
+    thermocouples' cut, after the first coupons). `supervisor.py` faults TC_OPEN when the window ring's, the beam
+    tube's or the box air's thermocouple reads open (the MCC 134's channels 0 to 2, `control/io-list.csv` P-02), so as
+    written it won't run without them. Three watches go with them: the window ring's warning at 55 °C and stop at 65
+    °C (a fouled cover slide), the beam tube's STRAY_BEAM at 60 °C, and the box air's hold at 45 °C and stop at 50 °C,
+    which keep the Zaber stages inside their 50 °C rating (`config.py`). The 75 °C bimetal switches on the tube and
+    the ring (S6) stay in the chain as the backstop (io-list S-12). Either `ftctl` gets a setting for the missing
+    channels and the stages' temperature is watched another way, or the two patches with their plugs, sockets and
+    cable (B0492, B0444, B0445, B0498: $168.64) come back into `now` with a matching cut: they fitted the $234 left on
+    2026-12-17, but not the $29 left since the scan controller board came in (2026-12-18). The box-air probe and its
+    union (B0491, B0448) add $120 more. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17), so `later`
+    means months. For the budget thread (issue 544) and the supervisor thread (issue 490, PR 510).
     [P-06a](06a-operating-sop.md) §5 marks it as a gap.
 14. **What closes the camera and light ports' places until their blocks come?** The $35,000 plan defers the port
     blocks, windows and seals (MK-19, MK-20, MK-21: "the port places stay clear"; `lean/README.md` "Keep the ports'
@@ -174,13 +175,14 @@ Found while drafting; not changed here, because each belongs to another run.
     So [P-08a](08a-hepa-change.md) §4 step 8 has no argon for the bag, and the element isn't changed after an aluminum
     build until that is settled (question EHS-H5). For the gas and filtration thread (issue 495, PR 517) and EHS.
 17. **The glove bag may not last.** The plan buys one AtmosBag (`budget-35k/adds.csv` A01) and calls it "single use"
-    (`budget-35k/README.md` cut 5), but the drafts use it every session: weighing out before each build (P-07a),
-    depowdering after it (P-07e), sieving (P-07f), passivating (P-07h) and the HEPA change (P-08a). If one bag lasts one
-    session, the bags cost about $130 a session (*estimate*: A01's price), outside the `now` total. How many sessions a
-    bag lasts is a *gap*; it is looked over before each use (P-07a §7). For the budget thread (issue 544).
+    (`budget-35k/README.md`, the glovebox's cut), but the drafts use it every session: weighing out before each build
+    (P-07a), depowdering after it (P-07e), sieving (P-07f), passivating (P-07h) and the HEPA change (P-08a). If one
+    bag lasts one session, the bags cost about $130 a session (*estimate*: A01's price), outside the `now` total. How
+    many sessions a bag lasts is a *gap*; it is looked over before each use (P-07a §7). For the budget thread (issue
+    544).
 18. **The chiller's loss-of-water time isn't modeled.** Beat 8.0068's 1.6 to 2.9 min before the laser stops is for the
-    building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller in its place (`budget-35k/adds.csv` A06)
-    ([P-07i](07i-attendance.md) §2.C). For the cooling thread.
+    building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller in its place
+    (`budget-35k/adds.csv` A06) ([P-07i](07i-attendance.md) §2.C). For the cooling thread.
 
 ## 5. What these drafts don't settle
 
