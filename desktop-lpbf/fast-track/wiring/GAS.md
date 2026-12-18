@@ -273,7 +273,7 @@ the door shut 10 min before, no draft.
 
 ## 9. What the budget buys now for these details
 
-From [`out/bom-rows.csv`](out/bom-rows.csv) (rows W11-W15 and W29) and the budget's order rows
+From [`out/bom-rows.csv`](out/bom-rows.csv) (rows W11-W15, W29, W38 and W39) and the budget's order rows
 ([`../budget-35k/`](../budget-35k/README.md)):
 
 | Row | Item | Price | Label |
@@ -286,7 +286,6 @@ From [`out/bom-rows.csv`](out/bom-rows.csv) (rows W11-W15 and W29) and the budge
 | W29 (A64) | Pallet relief, BYU-built from stock (in place of B0101's $100) | $30 | estimate |
 | B0267 | Purge diffuser, sintered 316, 1/4 NPT | $35 | the budget's row |
 | B0299 | Door-top vent ball valve, 3/8 in., 316 (Fastenal 922205827) | $40.45 | the budget's row |
-
 | W38 (A65) | Main needle valve, McMaster 7833K76 (Cv 0.42), the same part as B0263 | $41.68 | source (B0263's row) |
 | W39 (A66) | Brass hex nipple, 1/4 NPT male x male, G-01 to the main needle valve | $4 | estimate |
 
