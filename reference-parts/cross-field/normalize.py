@@ -194,6 +194,9 @@ def materials(row):
         names = [n for n in names if n != "ODS alloy (base not stated)"]
     specific_fams = {_fam_of(n) for n in names if "not stated" not in n}
     names = [n for n in names if not ("not stated" in n and _fam_of(n) in specific_fams)]
+    # "stainless steel" says more than "steel"
+    if "stainless steel (grade not stated)" in names:
+        names = [n for n in names if n != "steel (grade not stated)"]
     cls_fam = CLASS_FAMILY.get((row.get("material_class") or "").strip())
     named_fams = [_fam_of(n) for n in names if "not stated" not in n]
     if cls_fam and cls_fam != "not stated" and named_fams and cls_fam not in [_fam_of(n) for n in names]:
