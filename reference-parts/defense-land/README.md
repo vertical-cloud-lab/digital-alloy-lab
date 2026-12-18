@@ -33,9 +33,10 @@ Edison searches (`edison/`) found leads; each part's facts come from the primary
 
 <!-- status:begin -->
 **Status (2026-12-18):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
-counted at the top of [`catalog.md`](catalog.md) and [`gallery.md`](gallery.md). Every row now fills the
-requirement columns, `certification` and `test_history`, each from its own sources or labeled `(est.)` or "none
-reported".
+counted at the top of [`catalog.md`](catalog.md) and [`gallery.md`](gallery.md). No cell is blank: each comes
+from the row's own sources, is labeled `(est.)`, or says "not stated in the cited sources", the aerospace
+catalog's wording. `qual_data` gives the test evidence the sources report. Where no size or mass is published, a
+modeled row gives its reconstruction's, labeled with its grade as an estimate.
 - [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten parts to print first, with FT-1 pieces cut and ready.
 - [`ANCHORS.md`](ANCHORS.md) gives three candidate anchor parts.
 - [`context-view/context.png`](context-view/context.png) puts printed spares in place on a tracked vehicle's running
