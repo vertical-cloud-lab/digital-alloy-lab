@@ -118,15 +118,20 @@ piston and the recoater are moved only with hands out of the box ([P-07a](07a-ho
 7. **Close the lid,** latch it, and check the beam tube is on.
 8. **Before the Class 1 check has passed only:** post the NOTICE sign (S10) at the strip doors, and everyone inside
    the strip doors puts on LG1 eyewear (S2) before step 9 (*source*: `day0/safety-equipment.md` §1).
-9. **Start the build in `ftctl`.** It purges, heats, homes and then asks you to arm (*source*:
-   `control/ftctl/supervisor.py`):
+9. **Start the build in `ftctl`.** First, with the box still in air, check that the P1 BYPASS test plug is out: the
+   alignment log's last row says so (`permit_bypass`), and the board reports P1 not made ([P-06d](06d-alignment.md)
+   rule 12; *gap*: `ftctl` doesn't show the board's permits yet). `ftctl` purges, heats, homes and then asks you to
+   arm (*source*: `control/ftctl/supervisor.py`; *gap*: with the exhaust's percent O₂ transmitter, G6, cut to `later`,
+   `ftctl` as written faults on its missing signal and never opens the trace analyzer's sample valve, so it can't
+   purge; [README](README.md) §4 finding 20):
    - "Close the lid, turn the key on, press SAFETY RESET";
    - "Press LASER START".
-   The scan controller board's permit latch also needs its RESET (the board's SW2 or its panel button): it sets only
-   while every permit holds (the trace analyzer's O₂ relay and the sample valve, the host heartbeat), and it starts off
-   at power-up (*source*: `control/scan-controller/design/spec.md` §3a). No station has the panel button yet, so the
-   RESET is SW2 inside the board's box (*gap*; question LSO-L5). After the latch drops mid-build, find and log the
-   cause before pressing it (§7 step 4).
+   Then press PERMIT RESET, the scan controller board's panel button on J9. The board's permit sets only while every
+   permit holds (the trace analyzer's O₂ relay and the sample valve, the host heartbeat), and it starts off at
+   power-up (*source*: `control/scan-controller/design/spec.md` §3a). **No station has the button yet** (*gap*), and
+   the board's own RESET, SW2, is inside a box that [P-06f](06f-lockout-tagout.md) §4 opens only under lockout, with
+   the board off. So until the button is wired, no build runs unless the LSO agrees another way (question LSO-L5;
+   P-06d rule 14). After the permit drops mid-build, find and log the cause before pressing it (§7 step 4).
    It won't arm with a contact in the chain open, or with the laser's back-reflection alarm standing (issue 451). The
    operator's screen and commands are still to be written (*gap*); this SOP names `ftctl`'s states, not buttons.
    **Watch the lights at the day's first arm:** amber at LASER START, then the red tier and the red EMISSION ON lamp

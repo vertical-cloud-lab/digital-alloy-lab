@@ -102,7 +102,7 @@ is E2's lockout and meter test.
 | Take off the beam tube, the collimator or the scan head; route the fiber | E1; E2 (the ±15 V head supply and the scan controller board); tell the LSO before ([P-06b](06b-service.md) §6) | C, and L for the re-alignment ([P-06d](06d-alignment.md) A16) |
 | Work on the chain: a tongue switch, the G9SE-201, the stray-beam thermostats, the E-stop, the key switch, the emission lamps | E1; E2; tell the LSO before (question LSO-V3) | C |
 | Anything inside the control cabinet | E1; E2; the meter test and the backfeed test (§5 step 7) | C, with the qualified person for the test |
-| The scan controller board: opening its box, the JP1 (SERVICE) and JP2 (longer dwell) jumpers, new firmware, its cables | the key out; E1; E2 (for new firmware the board can run from the laptop's USB, with E1 still locked); tell the LSO before (question LSO-V3). Log both jumpers' state and the firmware version. JP1 off before any emission; JP2 fitted only for the T3 bed, whose bars' contours run 293 ms against the 100 ms limit without it (*source*: `control/scan-controller/design/spec.md`, P3). Then [P-06d](06d-alignment.md) A4 and the chain's proof test | C, and L for A4 |
+| The scan controller board: opening its box, the JP1 (SERVICE) and JP2 (longer dwell) jumpers, new firmware, its cables, the P1 BYPASS test plug ([P-06d](06d-alignment.md) rule 12) | the key out; E1; E8 bled before E2 is locked (§5 step 3); E2 (for new firmware the board can run from the laptop's USB, with E1 still locked); tell the LSO before (question LSO-V3). Log both jumpers' state, the firmware version and whether the P1 plug is in (the alignment log's `permit_bypass`). The board's own PERMIT RESET (SW2) is inside this box, so it can't set the permit for a run: the board is off while E2 is locked (P-06d rule 14). JP1 off before any emission; JP2 fitted only for the T3 bed, whose bars' contours run 293 ms against the 100 ms limit without it (*source*: `control/scan-controller/design/spec.md`, P3). Then [P-06d](06d-alignment.md) A4 and the chain's proof test | C, and L for A4 |
 | Heaters, thermocouples, the CN708 limit controller | E2; cold (E9) | C |
 | The stages, the recoater's blade, the piston, the vibrator | E2; E4; the piston lowered (E10) | C |
 | The gas panel, the solenoid valves, the O₂ analyzers | E8, bled before E2 is locked; E2 if their wiring is touched (the room monitor goes dark with it, E6) | C |
@@ -156,9 +156,9 @@ is E2's lockout and meter test.
    - re-energize: the chiller first (E5), then the cabinet and the stages (E2 to E4), the laser last (E1); open the
      argon (E8) when the next build needs it;
    - after E2 is back on: the room O₂ monitor reads about 20.9 % again (E6), and tell the people in CB 154;
-   - the scan controller board's beam permit starts latched off at power-up: a level B user presses its RESET only when
-     the next emission is about to run (*source*: `control/scan-controller/design/spec.md`, P1 to P3;
-     [P-06a](06a-operating-sop.md) §4.2 step 9);
+   - the scan controller board's beam permit starts latched off at power-up: a level B user presses PERMIT RESET (the
+     panel button on J9, not wired yet; [P-06d](06d-alignment.md) rule 14) only when the next emission is about to run
+     (*source*: `control/scan-controller/design/spec.md`, P1 to P3; [P-06a](06a-operating-sop.md) §4.2 step 9);
    - the checks after service ([P-06b](06b-service.md) §5): the chain's proof test, the emission light's check
      ([P-06e](06e-emission-light-signs.md) §3) and whatever the task touched.
 10. **Close the service log row**, with the lockout points and the times locked and released.

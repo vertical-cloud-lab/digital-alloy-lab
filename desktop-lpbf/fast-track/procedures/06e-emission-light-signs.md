@@ -62,12 +62,13 @@ procedure uses SAFE TO OPEN, which is what lights it (§7, finding 1).
 `control/ftctl/supervisor.py`): the operator presses SAFETY RESET, then LASER START (amber lights), then `ftctl` sends
 EMON (red lights), checks the head, and only then starts the layer loop. The beam fires only through the scan
 controller board's gate (GATE_FINAL): the host's gate request, AND the board's ARM (its sync and heartbeat good), AND
-its beam permit, which starts latched off at power-up and after any permit drop until a person presses PERMIT RESET
-(SW2 inside the board's box, or a panel button on J9 that isn't fitted yet; *source*:
-`control/scan-controller/design/spec.md` §3a; question LSO-L5). So amber, then red, come on at least one operator
-step, the permit's RESET and one spread stroke before the first vector (*source* for the order; the seconds between
-them aren't measured, *gap*). **Never jumper the laser's START or remote-key pins**, or the gate's input: the order
-above is the warning.
+its beam permit, which starts latched off at power-up and after any permit drop until a person presses PERMIT RESET (a
+panel button on J9, not fitted yet: the board's own SW2 is inside its box, which is opened only under lockout, so
+until the button is wired nothing fires; *source*: `control/scan-controller/design/spec.md` §3a;
+[P-06d](06d-alignment.md) rule 14; question LSO-L5). So amber, then red, come on at least one operator step, the
+permit's RESET and one spread stroke before the first vector (*source* for the order; the seconds between them aren't
+measured, *gap*). **Never jumper the laser's START or remote-key pins**, or the gate's input: the order above is the
+warning.
 
 **Seen through the eyewear and from the doors** ((f)(5)(iv), (v)). The LG1 glasses pass 59 % of visible light
 (*source*: parts.csv S2), so a red LED should show through them (*estimate*). Whether the stack light can be seen
@@ -139,10 +140,12 @@ where the cylinder stands. Those are EHS's and the fire marshal's, not the LSO's
    LASER_EMISSION stays low) would catch a dead output or its feed before the first layer, not a dead lamp or the
    lamp's own wire. For the supervisor thread (issue 490, PR 510).
 3. **The `now` station has no LASER START and no PERMIT RESET.** B0426 is a four-hole box: the E-stop, the key, SAFETY
-   RESET (B0434) and the EMISSION ON lamp. The key bought (B0435) is 1 NO + 1 NC, where io-list S-11 needs 3 NO (two to
-   the chain, one to the laser's remote key). PR 506 (open, read 02:20 UTC 2026-12-18) fixes the first two inside its
-   own cap check: a white START button (`wiring/out/bom-rows.csv` W08), a five-hole station (W17) and a 3-NO key (W16),
-   all `now`. The board's J9 PERMIT RESET is still on no station (*source*: `control/scan-controller/design/spec.md`;
-   `enclosure/README.md`). For the wiring thread (PR 506) and issue 551: the PERMIT RESET button, inside the cap or as a
-   named cut. Until then, PERMIT RESET is SW2 inside the board's box, whose lid is held by six screws, so the box would
-   be opened at every power-up (question LSO-L5). Nobody jumpers the laser's START or key pins (§2).
+   RESET (B0434) and the EMISSION ON lamp. The key bought (B0435) is 1 NO + 1 NC, where io-list S-11 needs 3 NO (two
+   to the chain, one to the laser's remote key). PR 506 (open, read 02:20 UTC 2026-12-18) fixes the first two inside
+   its own cap check: a white START button (`wiring/out/bom-rows.csv` W08), a five-hole station (W17) and a 3-NO key
+   (W16), all `now`. The board's J9 PERMIT RESET is still on no station (*source*:
+   `control/scan-controller/design/spec.md`; `enclosure/README.md`). For the wiring thread (PR 506) and issue 551: the
+   PERMIT RESET button, inside the cap or as a named cut. Until then, the only RESET is SW2 inside the board's box
+   (six screws), which [P-06f](06f-lockout-tagout.md) §4 opens only under lockout, with the board off: so nothing
+   fires until the button is wired or the LSO agrees another way ([P-06d](06d-alignment.md) rule 14; question LSO-L5).
+   Nobody jumpers the laser's START or key pins (§2).

@@ -211,22 +211,34 @@ Found while drafting; not changed here, because each belongs to another run.
     room with none, the atomizer's argon included. [P-06f](06f-lockout-tagout.md) §3 E6 bleeds the argon before the
     cabinet is locked and uses no argon while the monitor is dark (EHS-O8). For the wiring thread (PR 506): a supply no
     FT-1 lockout touches.
-20. **The scan controller board can't permit the beam at S2.** Its permit P1 needs the trace O₂ analyzer's relay and
-    the sample valve's coil (`control/scan-controller/design/spec.md`, P1). At S2 neither exists (`cad/README.md`:
-    the gas comes at FT-0), and from FT-0 on the sample valve opens only once G6 reads under 1.5 %, and G6 is cut.
-    [P-06d](06d-alignment.md) allows only an LSO-approved, labeled test plug on the permit's inputs (LSO-L4), never a
-    function generator or a jumper on the laser's modulation input, as PR 556's plan for the laser's 30-day check
-    drafts. For issue 551 and PR 556.
-21. **The power ladder holds the gate past the board's dwell limit.** PR 508's `power_ladder` circles the dump in 5 s
-    lists with the gate on, and the board ends any single gate-on after about 100 ms (430 ms with JP2), latching the
-    permit off. The lists need breaking into short gates, with the duty in the calorimetric power. PR 508's burned
-    grid also includes 8 crosses inside the 15 mm back-reflection keep-out. For the commissioning thread (PR 508).
+20. **The scan controller board can't permit the beam at S2, and `ftctl` can't purge without G6.** The board's permit
+    P1 needs the trace O₂ analyzer's relay and the sample valve's coil (`control/scan-controller/design/spec.md`, P1).
+    At S2 neither exists (`cad/README.md`: the gas comes at FT-0). From FT-0 on, `ftctl` opens the sample valve only
+    once the exhaust's percent O₂ transmitter (G6) reads under 1.5 %, and faults O2_HIGH when G6's signal is missing
+    (a 4-20 mA loop under 3.6 mA). G6 is `later` (`budget-35k/README.md`, item 19), so as written
+    (`control/ftctl/supervisor.py`, on this branch and on PR 510's, read 02:50 UTC 2026-12-18) no build can purge, and
+    P1 is never made. `ftctl` needs a way to run without G6 (the sample valve opened after a timed purge, say) before
+    the first build, or G6 goes back to `now`. [P-06d](06d-alignment.md) allows only an LSO-approved, labeled test
+    plug on the permit's inputs (LSO-L4), never a function generator or a jumper on the laser's modulation input, as
+    PR 556's plan for the laser's 30-day check drafts. For issue 551, the supervisor thread (PR 510), the budget
+    thread (issue 544) and PR 556.
+21. **The power ladder holds the gate past the board's dwell limit, and PR 556's grid crosses the keep-out.** PR 508's
+    `power_ladder` circles the dump in 5 s lists with the gate on, and the board ends any single gate-on after about
+    100 ms (430 ms with JP2), latching the permit off. The lists need breaking into short gates, with the duty in the
+    calorimetric power (PR 508's burned grid already leaves out the crosses near the lens axis). PR 556's correXion
+    grid (`control/ftctl/fieldcal.py` on its branch: a 5 mm pitch over Ø60 about the plate's center, 113 crosses) puts
+    12 crosses within 15 mm of the lens axis at (0, −30), one of them on it, where [P-06d](06d-alignment.md) §2 rule 9
+    allows no vector. For the commissioning thread (PR 508) and the scan controller's software thread (PR 556).
 22. **The operator station is short of buttons.** The `now` box (B0426) has four holes: the E-stop, the key, SAFETY
-    RESET and the EMISSION ON lamp. There is no LASER START (io-list S-14), the key bought (B0435) is 1 NO + 1 NC where
-    io-list S-11 needs 3 NO, and the board's J9 PERMIT RESET is on no station, so a RESET means opening the board's
-    box ([P-06e](06e-emission-light-signs.md) §7 finding 3; LSO-L5). PR 506 (open, read 02:20 UTC 2026-12-18) adds
-    START, a five-hole station and a 3-NO key in `now`; the PERMIT RESET button is left. For the wiring thread (PR 506)
-    and issue 551, inside the cap or as a named cut.
+    RESET and the EMISSION ON lamp. There is no LASER START (io-list S-14), the key bought (B0435) is 1 NO + 1 NC
+    where io-list S-11 needs 3 NO, and the board's J9 PERMIT RESET is on no station, while its own SW2 is inside a box
+    opened only under lockout, so nothing can fire until the button is wired ([P-06d](06d-alignment.md) rule 14;
+    [P-06e](06e-emission-light-signs.md) §7 finding 3; LSO-L5). PR 506 (open, read 02:20 UTC 2026-12-18) adds START, a
+    five-hole station and a 3-NO key in `now`; the PERMIT RESET button is left. For the wiring thread (PR 506) and
+    issue 551, inside the cap or as a named cut.
+23. **`ftctl` can't open one argon valve by hand.** A lockout of the cabinet needs the argon line bled first, while
+    the 24 V valves can still open ([P-06f](06f-lockout-tagout.md) §5 step 3), and the vent after a safe stop is by
+    hand (finding 2). For the supervisor thread (PR 510).
 24. **PR 506 cuts a plug lockout that P-06f needs.** Its branch drops B0522 from two to one, since "the laser is
     locked out at Facilities' lockable disconnect" (W32). The laser's disconnect never used one; P-06f needs one for
     each of the three 120 V plugs: the cabinet's, the stages' supply's and the chiller's (this branch has three, +$20).
@@ -236,9 +248,11 @@ Found while drafting; not changed here, because each belongs to another run.
     two-pole disconnect requested and an L6-20 plug booked. On 208 V both supply terminals are live, so the laser is
     isolated at the two-pole disconnect, never at its own switch ([P-06f](06f-lockout-tagout.md) §3 E1).
     `control/README.md` §3 on this branch still says 15 A. For the install thread (PR 500).
-23. **`ftctl` can't open one argon valve by hand.** A lockout of the cabinet needs the argon line bled first, while
-    the 24 V valves can still open ([P-06f](06f-lockout-tagout.md) §5 step 3), and the vent after a safe stop is by
-    hand (finding 2). For the supervisor thread (PR 510).
+26. **Two notes on the fast-track branch plan steps P-06d rules out.** `process/README.md` §6 burns the telecentricity
+    crosses at r = 10 mm from the lens axis, inside the 15 mm keep-out, and leaves r = 50 mm for the T3 plate, though
+    along +y it lands at (0, +20), inside S2's Ø62.1 field ([P-06d](06d-alignment.md) A12 uses r = 20, 30 and 50 mm).
+    `control/README.md` §5 tests the laser's gate input with a function generator, the beam on (P-06d §2 rule 12: only
+    the board gates the beam). For the process and control threads.
 
 ## 5. What these drafts don't settle
 
@@ -261,7 +275,7 @@ Version 0.1 was reviewed by four reviewers who hadn't written it, each reading t
 sibling PRs: the receiving, the SOP, the service procedure, the questions and the forms (30 findings); chapter 7
 (21); chapter 8, the tools list and this index (28); and the LSO's four, P-06c to P-06f, with their forms (30, six of
 them must-fix). Version 0.2 of each draft is the result. The findings that change how FT-1 is run, rather than how a
-draft reads, are §4's items 19 to 23, the questions they raised (EHS-O8, EHS-R4, EHS-W5, LSO-L4 to LSO-L7, LSO-S5
+draft reads, are §4's items 19 to 23 and 26, the questions they raised (EHS-O8, EHS-R4, EHS-W5, LSO-L4 to LSO-L7, LSO-S5
 and others), and these:
 - the hopper is filled in the box, not in the glove bag; powder is weighed out in the glove bag
   ([P-06a](06a-operating-sop.md), [P-07a](07a-hopper-fill.md));
