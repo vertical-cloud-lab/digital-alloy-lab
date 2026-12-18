@@ -30,6 +30,11 @@ dla.mil, aftc.af.mil, metal-am.com and SIG's pages), and the source's note says 
 with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison's excerpts. The few still marked
 as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
+On 2026-12-18 every stored quote was checked by script against its page (`check_quotes.py`, then the browser
+route for pages that refuse it): 352 of the 399 quotes were found word for word, after eight reworded or
+paraphrased ones were replaced with the page's own words. Nine more come from full texts behind DOI or
+repository landing pages, read in earlier runs. The other 38 are on seven pages that refuse both routes (bot
+checks, paid or login gates) and are unconfirmed.
 
 <!-- status:begin -->
 **Status (2026-12-18):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
@@ -116,6 +121,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `make_print_sections.py` | cuts the `print/` pieces; its `SECTIONS` table says which box or whole part each piece keeps, and at what scale |
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
+| `check_quotes.py` | fetches each cited page and checks that every quote in `catalog_source.jsonl` appears in it word for word |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys only |
 | `edison/` | the ten Edison Scientific literature searches behind the catalog (five topic searches, two gap checks, the allied land forces search, the hypersonic ground-test search and a search of university, laboratory and consortium reports): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
