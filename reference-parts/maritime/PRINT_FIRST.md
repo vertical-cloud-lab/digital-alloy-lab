@@ -82,5 +82,5 @@ spare-parts use case with no ship or installation stated, so it fails the list's
 [`ANCHORS.md`](ANCHORS.md). Both pieces are cut and listed above.
 
 **Not on the list, though small:** the grade D parts that would fit FT-1 at half scale or better (the ElemX
-handwheel, brackets and hose wrench from USS *Essex*, and the duplex bolt) are guessed shapes. They are useful for
+handwheel, brackets and hose wrench from USS *Essex*) are guessed shapes. They are useful for
 print behavior and mass, not as copies of the real part, so they wait for better geometry.

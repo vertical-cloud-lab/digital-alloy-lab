@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-101 reconstructions of the 101 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+100 reconstructions of the 100 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 64.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 63.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -748,7 +748,7 @@ Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-wit
 
 ## offshore-topside
 
-11 parts.
+10 parts.
 
 ### AML3D WAAM concentric reducer DN400 x DN300 Schedule 160 (Lloyd's Register witnessed pressure test)
 
@@ -813,14 +813,6 @@ Sources: [S1](https://offshore-mag.com/business-briefs/equipment-engineering/art
 **Grade D** · WAAM (wire-arc DED) [S1] · HSLA steel · 628 × 150 × 830 mm · FT-1: 0.073x on T3 · status: installed, 2019 [S1][S2] · regulator: ABS · [`huisman-oos-serooskerke-36t-waam-crane-hook/`](huisman-oos-serooskerke-36t-waam-crane-hook/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/) Huisman installs first 3D printed crane hook on offshore vessel · [S2](https://maritime-executive.com/article/video-world-s-first-installed-3d-printed-crane-hook) Video: World's First Installed 3D-Printed Crane Hook · [S3](https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2021/hooked-on-additive-manufacturing/) Hooked on additive manufacturing
-
-### Duplex 2205 hex bolt made by coaxial wire-laser DED (offshore demonstrator)
-
-[<img src="offshore-2205-duplex-bolt-wire-laser-ded/render.png" width="640" alt="render of offshore-2205-duplex-bolt-wire-laser-ded">](offshore-2205-duplex-bolt-wire-laser-ded/RECONSTRUCTION.md)
-
-**Grade D** · DED (coaxial wire and laser beam) [S1] · Duplex 2205 · 28 × 24 × 170 mm · FT-1: 0.46x on T3 · status: development demonstrator; not adopted for production (cost)  · regulator: none stated · [`offshore-2205-duplex-bolt-wire-laser-ded/`](offshore-2205-duplex-bolt-wire-laser-ded/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1007/s11665-025-11152-2) 2205 duplex bolt by coaxial wire-laser DED (J. Mater. Eng. Perform. 35:20770-20790) · [S2](edison/more-parts-asia-offshore-repair/answer.md) Edison Scientific search summary (this repo) · [S3](https://www.iso.org/standard/50386.html) ISO 4014 / ISO 4017 hexagon head bolts (standard dimensions)
 
 ### Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test)
 
