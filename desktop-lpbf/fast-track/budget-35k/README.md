@@ -13,7 +13,7 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,951), with tax and shipping where known.** That leaves $49 under the cap.
+- **Now: about $35,000 of hardware ($34,950), with tax and shipping where known.** That leaves $50 under the cap.
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
@@ -34,6 +34,13 @@ the tables give each sum to the dollar.
   - **Effect:** now rises by $207, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
     bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
     these rows; each of its `now` totals is $207 higher with them.
+- **Wiring and gas details (issue 488, [`../wiring/`](../wiring/README.md)):** the parts the wire list and the gas
+  notes found missing, $490 in all (A40-A64; [`../wiring/out/bom-rows.csv`](../wiring/out/bom-rows.csv)). They are the
+  station's 18-core cable, the shielded status and O₂ cables, the valve cords, glands, X4's terminals, START, a third
+  door switch and key, the laser's serial cable and L6-20P plug, the flow-cap orifice, the 40 psig line relief, the
+  Magnehelic and its tap, and the purge branch. Paying for them: the same parts from in-stock sellers (G9SE-201,
+  pilot light, RESET, keys), Phoenix DIN rails and end brackets, an in-stock key switch, a BYU-built opto board and
+  pallet relief, and the PC link and second plug lockout moving to later. The now total goes from $34,951 to $34,950.
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
@@ -84,17 +91,17 @@ the tables give each sum to the dollar.
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,001** | |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,127 | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,000** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,246; ME Orders and POs are exempt) | $540 | |
-| **Now, total against the $35,000 cap** | **$34,951** | |
-| Headroom under the cap | $49 | |
-| Now, if tax were charged on everything | $36,944 | |
-| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$24,946** | |
+| **Now, total against the $35,000 cap** | **$34,950** | |
+| Headroom under the cap | $50 | |
+| Now, if tax were charged on everything | $36,943 | |
+| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,032** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
-| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,855-21,345 | |
-| **Full machine, now + later** | **$58,947** | |
+| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,941-21,431 | |
+| **Full machine, now + later** | **$59,032** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -137,10 +144,15 @@ in the BOM, marked with its phase.
 | 17 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $595 | 2 | $298 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
 | 18 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
 | 19 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
-| 20 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
-| 21 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $359 | 2 | $180 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
-| 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$28,212** | | | |
+| 20 | Cabinet rails, end brackets, jumpers and tags (C6; issue 488) | cheaper source, defer, trim | $257 | 1 | $257 | never: 10 CLIPFIX 35; if printed labels won't do (DN-LA100 is backordered anyway); never: one 2 m Phoenix NS 35/15 rail; never: one pack; never: one 2 m Phoenix rail |
+| 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
+| 22 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $359 | 2 | $180 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
+| 23 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
+| 24 | PC link and the second plug lockout (C2, S26; issue 488) | trim, defer | $40 | 1 | $40 | with the PC (C1), if the XY2-100 controller's fallback is used |
+| 25 | Box relief (E6; issue 488): the BYU-built dead-weight pallet | substitute | $70 | 2 | $35 |  |
+| 26 | Station and door switches (S1, S5; issue 488): in-stock parts, a 5-hole box for START, three D4NS | substitute | $48 | 2 | $24 |  |
+| 27 | Pi input board (C3; issue 488): a BYU-built opto board on the Pi's pins | substitute | $5 | 2 | $2 | never: the BYU-built board replaces it |
+| | **all cuts** | | **$28,630** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -165,9 +177,14 @@ What each cut gives up:
 17. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($595, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
 18. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
 19. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
-20. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
-21. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($359, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
-22. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
+20. **Cabinet rails, end brackets, jumpers and tags (C6; issue 488)** ($257, risk 1): Nothing: 8 brackets are needed. Snap-in tags: terminal numbers are printed on B0386's labels or the lab's label printer. Nothing: rail A takes 480 mm of a 1.5 mm rail, as #408 asks. The two spare jumpers. Nothing: rails B, C, D take 1.171 m.
+21. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
+22. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($359, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
+23. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
+24. **PC link and the second plug lockout (C2, S26; issue 488)** ($40, risk 1): The laser's plug cover: Facilities' lockable disconnect locks the laser out (walkthrough, Dec 17). Nothing now: the PC moved to later (issue 551).
+25. **Box relief (E6; issue 488): the BYU-built dead-weight pallet** ($70, risk 2): A bought relief valve or bubbler: BYU makes the dead-weight pallet relief on the door's top (drawings/relief-*).
+26. **Station and door switches (S1, S5; issue 488): in-stock parts, a 5-hole box for START, three D4NS** ($48, risk 2): IDEC's HW1K key switch (none in stock, 27 weeks): Schneider's XB5AG21 with two more ZBE101 blocks gives 3 NO in the same 22 mm hole; a fourth contact (the key-monitor input kept for the supervisor run) needs a second operator.
+27. **Pi input board (C3; issue 488): a BYU-built opto board on the Pi's pins** ($5, risk 2): The UM 72 carrier: it held the eletechsup board; the BYU board is on a printed carrier.
 <!-- END gives-up -->
 
 ## Kept: what a safety review requires
@@ -285,9 +302,11 @@ Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,
 | MON6 | 4 | $236 | after first coupons |
 | S27 | 2 | $211 | if EHS asks |
 | MON1b | 2 | $176 | after first coupons |
+| B0385 | 1 | $66 | if printed labels won't do (DN-LA100 is backordered anyway) |
 | MON8b | 1 | $58 | after first coupons |
 | C7 | 2 | $53 | after first coupons |
 | MK-22 | 3 | $44 | after first coupons |
+| B0356 | 1 | $20 | with the PC (C1), if the XY2-100 controller's fallback is used |
 | MK-21 | 3 | $13 | after first coupons |
 | MK-20 | 1 | $0 | after first coupons |
 <!-- END later -->
@@ -300,24 +319,24 @@ the respirators and filters ($131) and the powder cabinet ($665).
 <!-- BEGIN areas -->
 | sub-assembly | before | now | later |
 |---|---:|---:|---:|
-| Lab safety equipment | $12,386 | $3,619 | $3,861 |
+| Lab safety equipment | $12,386 | $3,599 | $3,861 |
 | Monitoring | $11,312 | $666 | $10,647 |
-| Control cabinet and wiring | $6,076 | $4,315 | $415 |
+| Control cabinet and wiring | $6,076 | $3,931 | $500 |
 | Laser and beam path | $5,715 | $5,715 | $0 |
 | Bed and piston drive | $5,563 | $2,396 | $3,025 |
 | Beam dump and cooling water | $4,355 | $883 | $3,472 |
 | Recoater | $3,343 | $339 | $3,004 |
 | Gas panel and argon supply | $2,971 | $2,448 | $522 |
-| Box enclosure | $2,382 | $2,382 | $0 |
+| Box enclosure | $2,382 | $2,282 | $0 |
 | Bench and base frame | $1,711 | $1,711 | $0 |
 | Gas nozzle and exhaust | $1,661 | $1,661 | $0 |
 | Scan-head frame | $1,454 | $1,454 | $0 |
-| Safety chain | $1,221 | $1,221 | $0 |
+| Safety chain | $1,135 | $580 | $0 |
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $3,981 | $0 |
-| **total** | **$62,213** | **$34,001** | **$24,946** |
+| Added lines (substitutes) | $0 | $5,124 | $0 |
+| **total** | **$62,127** | **$34,000** | **$25,032** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull
@@ -385,7 +404,7 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 |---|---|
 | [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub, trim), category, risk, when it's bought later, what it gives up, evidence |
-| [`adds.csv`](adds.csv) | the 19 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
+| [`adds.csv`](adds.csv) | the 45 lines bought now, in place of cut ones or added (issue 488), with vendor, part number, price basis, read time and returns |
 | [`t3.md`](t3.md), [`t3.py`](t3.py) | the T3 bed in the now build (Sterling's question of 07:52 UTC): three priced variants, every T3-only cost, the schedule and the order-now changes; `t3.py` computes them from PR 547's decisions and added lines, kept in [`merged/`](merged/), and writes [`out/t3-variants.json`](out/t3-variants.json) |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine, and Digi-Key's API reads from his follow-up (Digi-Key is the data source) |
 | [`byu-built.csv`](byu-built.csv) | the BYU-built options (Sterling's follow-up of 06:35 UTC): bought price, BYU-built parts and their basis, build hours, risk, whether a safety review needs the bought one, verdict |

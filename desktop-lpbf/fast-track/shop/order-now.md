@@ -14,8 +14,8 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $34,001 of hardware, $34,951 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,946, waits for a later budget.
+- **All of it: $34,000 of hardware, $34,950 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $25,032, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
@@ -59,18 +59,18 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,766 | $14,987 |
-| soon | 59 | $18,925 | $12,564 |
+| now | 23 | $22,683 | $14,918 |
+| soon | 59 | $18,922 | $12,609 |
 | wait | 17 | $17,225 | $2,513 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,916** | **$30,064** |
+| **total** | **100** | **$58,830** | **$30,041** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
 | C5 | Power supplies | now | buy now | $252 | $0 |  |
 | E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter | now | buy now | $722 | $0 |  |
 | G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, con | now | substitute now: Unistrut P1000 strut channel, 10 ft, cut into tw; this row later | $82 | $522 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
-| G1b | Argon regulator and flowmeter for 86 L/min | now | buy now | $362 | $0 |  |
+| G1b | Argon regulator and flowmeter for 86 L/min | now | buy now + 40 psig line relief after the regulator; Flow cap | $432 | $0 |  |
 | G5 | Trace O2 analyzer | now | buy now | $650 | $0 |  |
 | H2 | Heater control | now | not ordered for FT-1: FT-0's heater supply; FT-1 uses H2b | $0 | $0 |  |
 | H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) | $1,297 | $0 |  |
@@ -87,7 +87,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | MON1 | Layer camera | now | later | $0 | $819 | after first coupons |
 | MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg) | now | later | $0 | $1,428 | after first coupons |
 | MON4 | Coaxial photodiode | now | later | $0 | $1,872 | after first coupons |
-| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now | $976 | $0 |  |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now + 18-core control cable, 20 AWG, unshielded, oil-r; Key switch, 2 positions, maintained, key out in ; START push button, white, flush, 1 NO (IDEC HW1B; Station box, 5 holes for 22 mm operators (IDEC F | $838 | $0 |  |
 | S17 | Grounding and bonding | now | buy now | $222 | $0 |  |
 | S19 | Powder spill kit | now | buy now | $796 | $0 |  |
 | B1 | Workbench | soon | buy now | $769 | $0 |  |
@@ -100,19 +100,19 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | B7 | Bench floor anchors | soon | buy now | $29 | $0 |  |
 | B8 | Threaded inserts for the maple top | soon | buy now | $32 | $0 |  |
 | B9 | Cabinet stand and table base plates | soon | buy now | $45 | $0 |  |
-| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V sup | soon | buy now | $192 | $0 |  |
-| C3 | Pi I/O node | soon | buy now | $691 | $0 |  |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V sup | soon | buy now, trimmed (rest later) | $173 | $20 | with the PC (C1), if the XY2-100 controller's fallback is used |
+| C3 | Pi I/O node | soon | buy now + BYU-built Pi input board; USB to RS-232 cable for the laser's serial port  | $721 | $0 |  |
 | C4 | K3, K4 | soon | buy now | $200 | $0 |  |
-| C6 | Control cabinet | soon | buy now (bulk wire from PSC stock) | $2,351 | $0 |  |
+| C6 | Control cabinet | soon | buy now, trimmed (rest later) + 12-core shielded control cable, 20 AWG (LUTZE Si; DIN rail 35 x 15, perforated, 1.5 mm, 2 m (Phoen; DIN rail 35 x 7.5, perforated, 2 m (Phoenix NS 3; DIN rail end bracket Phoenix CLIPFIX 35 x 10 (wi; Double-level feed-through terminal block, 2.5 mm; End plate for X4 (Phoenix D-UTTB 2,5, blue; the ; M16 x 1.5 cable glands, 5-10 mm, locknut include; M20 x 1.5 cable glands, 10-14 mm, locknut includ; SJOOW 16/3 cord for the four valve cables G-01 t; Terminal block jumpers DN-24J2Y, one pack of 5 ( | $2,326 | $66 |  |
 | C6b | Cabinet fixes (#408) | soon | buy now | $3 | $0 |  |
 | C7 | Thermocouple extensions | soon | later | $0 | $53 | after first coupons |
 | E4 | Scan-head frame, 80/20 | soon | buy now | $448 | $0 |  |
-| E6 | Door hold-down and relief | soon | buy now | $138 | $0 |  |
+| E6 | Door hold-down and relief | soon | buy now + BYU-built dead-weight pallet relief on the door' | $68 | $0 |  |
 | E7 | 120 mm box fan | soon | buy now | $79 | $0 |  |
 | E8 | Dump water-line glands | soon | buy now | $24 | $0 |  |
 | F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,092 | $621 | after first coupons |
 | G1 | Argon regulator / flowmeter (0-70 scfh) | soon | not ordered for FT-1: G1b (the 86 L/min regulator and RMC-104 flowmeter) serves the Ø40 bed too, so FT-0's 27 L/min line isn't bought again for FT-1 (t3.md) | $0 | $0 |  |
-| G10 | Gas panel hardware | soon | buy now | $344 | $0 |  |
+| G10 | Gas panel hardware | soon | buy now + Box pressure gauge; Box tap and gauge line | $438 | $0 |  |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters | soon | buy now | $35 | $0 |  |
 | G10d | FT-0's and FT-1V's panel inlet adapter | soon | not ordered for FT-1: G10c (the RMC-104's hose and CGA 022 adapter) replaces it (t3.md) | $0 | $0 |  |
 | G2 | Argon cylinder rental and first fill (UHP, size 300) | soon | buy now | $400 | $0 |  |
@@ -120,7 +120,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | G4 | Exhaust HEPA housing and element | soon | buy now | $179 | $0 |  |
 | G6 | Percent-range O2 transmitter on the exhaust (4-20 mA) | soon | later | $0 | $569 | after first coupons |
 | G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slo | soon | buy now | $660 | $0 |  |
-| G9 | Purge diffuser low on one wall and a vent with a ball valve  | soon | buy now | $237 | $0 |  |
+| G9 | Purge diffuser low on one wall and a vent with a ball valve  | soon | buy now + Purge branch to the diffuser | $267 | $0 |  |
 | H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed | soon | buy now | $300 | $0 |  |
 | H2c | LRS-350-24 shelf (#408) | soon | not ordered for FT-1: FT-0's shelf for H2 | $0 | $0 |  |
 | H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-tempe | soon | buy now | $186 | $0 |  |
@@ -146,8 +146,8 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S23 | O2 monitor bump-test kit | soon | later | $0 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
 | S24 | Heat | soon | buy now | $56 | $0 |  |
 | S25 | Laser warning labels for the machine | soon | buy now | $40 | $0 |  |
-| S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
-| S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
+| S26 | Lockout/tagout | soon | buy now | $235 | $0 |  |
+| S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now + Operation key Omron D4DS-K1, the third (the beam; Safety door switch Omron D4NS-4CF (2NC/1NO, M20  | $267 | $0 |  |
 | S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | later | $0 | $415 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | substitute now: T3 well block MK-24-S from Xometry, 6061, bore 1; this row dropped | $257 | $0 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
