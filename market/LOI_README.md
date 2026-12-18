@@ -84,6 +84,12 @@ Companies only (the `sector` column), best three per part, with where they are:
   TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18 from Blue Canyon's Boulder CubeSat
   factory (now MDA Space USA). TROPICS uses two feed horns per satellite, and the ones St Andrews describes were
   made in the UK. Custom Microwave's printed feeds stop at about Ka band, and Spire's new sounder skips 118 GHz.
+- **Checked and left out:** York Space Systems (P2: its buses use Hall-effect electric propulsion), Spire (P6: its
+  sounder has no channel near 118 GHz) and Thomas Keating (P6: it made the TROPICS feedhorns, but it is in the UK),
+  each explained in a row's notes; and Moog (P5), whose Salt Lake County site assembles a turreted weapon system
+  ([2018](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html)) and whose [sustainment
+  page](https://www.moog.com/markets/defense/sustainment.html) lists additive manufacturing only as a service, with
+  depot support at Hill.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its threads (#574 to #580) catalog printed parts for the Navy, land defense,
