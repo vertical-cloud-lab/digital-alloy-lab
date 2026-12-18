@@ -26,7 +26,9 @@ grains' spin diverge (6 of the first 22 runs at 1 MPa stopped with "max velocity
 is set aside as invalid); the tool now sweeps the whole plate (the old travel stopped its lowest
 point short of the measuring window, so the window held the pushed pile: phi_layer 1.03 in the smoke test); tapping
 runs in chunks with a packing measurement after each (convergence curve); spread reports phi_layer_eff (packing within
-the deposited layer's own mean thickness) and n_above_gap.
+the deposited layer's own mean thickness) and n_above_gap. From 01:10 UTC the heap test puts walls on the domain box
+(domain_bc "all"): six heap runs diverged about 0.08 s after release, when a free-rolling set's grains left the box;
+the spread test gets the same walls and more room at both ends of the lane (spread run s07 diverged the same way).
 
 Usage: python dem_multi.py cfg.json outdir [--device 0]
 cfg: {"mode", "psd", "E", "nu", "rho", "sets": [{w_pp, w_pw, mu_pp, mu_pw, mur_pp, mur_pw, e_pp, e_pw}, ...], "geom", ...}
@@ -394,10 +396,15 @@ class Sim:
         o.SetFamily(family)
         return o
 
-    def common_setup(self, box, vmax=2.0):
+    def common_setup(self, box, vmax=2.0, bc="none"):
         s = self.solver
         s.InstructBoxDomainDimension(tuple(L(box[0])), tuple(L(box[1])), tuple(L(box[2])))
-        s.InstructBoxDomainBoundingBC("none", self.mat_w)
+        # "all" puts walls (wall material) on the six faces of the box. DEME stores positions as voxel indices inside
+        # the box, so a grain that leaves it can wrap to a garbage position and blow up the run: free-rolling sets in
+        # the heap test reach the box edge about 0.08 s after release, which is where six heap runs diverged.
+        bc = self.cfg.get("domain_bc", bc)
+        s.InstructBoxDomainBoundingBC(bc, self.mat_w)
+        self.meta["domain_bc"] = bc
         s.SetTimeStepSize(self.dt * UT)
         s.SetGravitationalAcceleration([0, 0, -9.81 * UA])
         s.SetExpandSafetyType("auto")
@@ -681,7 +688,7 @@ def mode_bulk(sim):
     s.SetFamilyPrescribedAngVel(F_TAP, "0", "0", "0")
     top = float(pos[:, 2].max()) + d50
     span = R + g.get("runout_H", 3.0) * H if test == "heap" else 1.3 * R
-    sim.common_setup([(-span, span), (-span, span), (-0.5e-3, top * 1.15)])
+    sim.common_setup([(-span, span), (-span, span), (-0.5e-3, top * 1.15)], bc="all" if test == "heap" else "none")
     sim.initialize()
     ts = c.get("t_scale", 1.0)
     t1, v1 = sim.run_until_settled(c.get("t_fill_max", 0.08) * ts, c.get("chunk", 0.005) * ts, c.get("v_tol", 5e-3),
@@ -775,8 +782,11 @@ def mode_spread(sim):
     top = float(pos[:, 2].max()) + d50
     zt = max(top * 1.2, 2.2 * Rt + gap)
     x_end = Lp + g.get("overrun", 1.0e-3)       # tool center stops here: past the plate end, pile beyond the window
-    sim.common_setup([(-2 * Rt - 0.2e-3, x_end + 2 * Rt + 0.5e-3), (-W / 2 - 0.05e-3, W / 2 + 0.05e-3), (-0.1e-3, zt)],
-                     vmax=max(2.0, 5 * v))
+    # walls on the box (domain_bc "all") with room behind the start for a slumping pile and past the end for the pushed
+    # one: a free-flowing set left the old box ([-2 Rt - 0.2 mm, x_end + 2 Rt + 0.5 mm]) and blew up spread run s07.
+    # Neither end is near the measuring window.
+    sim.common_setup([(-2 * Rt - g.get("back_room", 1.5e-3), x_end + 2 * Rt + g.get("end_room", 3.0e-3)),
+                      (-W / 2 - 0.05e-3, W / 2 + 0.05e-3), (-0.1e-3, zt)], vmax=max(2.0, 5 * v), bc="all")
     sim.initialize()
     ts = c.get("t_scale", 1.0)
     t1, v1 = sim.run_until_settled(c.get("t_pile_max", 0.05) * ts, c.get("chunk", 0.002) * ts, c.get("v_tol", 5e-3),

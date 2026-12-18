@@ -1,0 +1,34 @@
+{
+ "mode": "bulk",
+ "test": "heap",
+ "psd": "psd/alsi10mg_ref.json",
+ "E": 1000000.0,
+ "nu": 0.33,
+ "rho": 2670.0,
+ "seed": 1,
+ "verbosity": "WARNING",
+ "campaign": "heapscale",
+ "powder": "alsi10mg_ref",
+ "test_name": "heap",
+ "set_labels": [
+  "high_friction"
+ ],
+ "geom": {
+  "R_d50": 32,
+  "H_d50": 64
+ },
+ "t_scale": 1.5,
+ "sets": [
+  {
+   "w_pp": 0.00057,
+   "w_pw": 0.00057,
+   "mu_pp": 0.55,
+   "mu_pw": 0.55,
+   "mur_pp": 0.19,
+   "mur_pw": 0.19,
+   "e_pp": 0.47,
+   "e_pw": 0.47
+  }
+ ],
+ "scale": 2
+}

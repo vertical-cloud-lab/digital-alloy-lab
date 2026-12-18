@@ -23,7 +23,7 @@ LABEL = {"w": "w (J/m²)", "mu_pp": "μ particle-particle", "mu_pw": "μ particl
          "e": "restitution e", "w_pp": "w p-p", "w_pw": "w p-wall", "mur_pp": "μ_r p-p", "mur_pw": "μ_r p-wall",
          "e_pp": "e p-p", "e_pw": "e p-wall"}
 RLABEL = {"pack:phi_poured": "poured packing φ", "pack:phi_tapped": "tapped packing φ",
-          "heap:heap_angle_deg": "heap flank angle (°)", "pack:hausner": "Hausner ratio"}
+          "heap:heap_angle_deg": "heap flank angle (°)", "heap:heap_angle_hr_deg": "heap angle, atan(h/r) (°)", "pack:hausner": "Hausner ratio"}
 
 
 def fig_cal(rows, fit, out, title):

@@ -1,32 +1,34 @@
 # DEM calibration of the lab's powders at real particle size (issue 501)
 
-> **Status, 2026-12-18 00:45 UTC: in progress** (ORC session 3, started 23:26 UTC on 2026-12-17).
-> [`params/posterior_v1.json`](params/posterior_v1.json) rev 1 is in. Rev 2, which adds the heap angle, is due about
-> 01:20 UTC. The spreading sensitivity, the stiffness ladder and the lab lots' bulk maps are running on ORC.
-> Every number below is labeled: *simulated* (this DEM), *measured* (lab data), *literature*, *model* (a formula)
-> or *estimate*.
+> **Status, 2026-12-18 01:20 UTC: in progress** (ORC session 3, started 23:26 UTC on 2026-12-17).
+> [`params/posterior_v1.json`](params/posterior_v1.json) rev 2 is in (AlSi10Mg at 1 MPa, packing and heap angle).
+> Rev 3 adds the last five heap runs. The spreading sensitivity, the stiffness ladder and the lab lots' bulk maps are
+> running on ORC. Every number below is labeled: *simulated* (this DEM), *measured* (lab data), *literature*,
+> *model* (a formula) or *estimate*.
 
 ## The answer so far
 
 **Which parameters.** Commercial gas-atomized AlSi10Mg (20–63 µm, the lab's reference powder), simulated at real
-particle size with the full size distribution, in 3D, at E_sim = 1 MPa, fitted to its apparent and tapped density
-(literature, vendor data):
+particle size with the full size distribution, in 3D, at E_sim = 1 MPa, fitted to its apparent density, tap density
+and angle of repose (literature):
 
 | parameter | median | 5–95 % | v0 prior range | pinned by |
 |---|---|---|---|---|
-| work of adhesion w (mJ/m²) | **0.57** | 0.19–1.07 | 0.02–2 | apparent and tapped density |
-| sliding friction μ, particle–particle | 0.38 | 0.22–0.57 | 0.2–0.6 | not yet (heap angle, rev 2) |
-| sliding friction μ, particle–wall | 0.39 | 0.22–0.58 | 0.2–0.6 | not yet |
-| rolling resistance μ_r | 0.085 | 0.016–0.19 | 0.01–0.2 | weakly (Hausner ratio) |
-| restitution e | 0.47 | 0.31–0.67 | 0.3–0.7 | nothing (and nothing needs it) |
+| work of adhesion w (mJ/m²) | **0.40** | 0.19–0.66 | 0.02–2 | apparent and tap density, heap angle |
+| sliding friction μ, particle–particle | **0.46** | 0.29–0.59 | 0.2–0.6 | heap angle (partly) |
+| sliding friction μ, particle–wall | 0.41 | 0.22–0.58 | 0.2–0.6 | nothing yet |
+| rolling resistance μ_r | **0.11** | 0.02–0.19 | 0.01–0.2 | heap angle, Hausner ratio (partly) |
+| restitution e | 0.45 | 0.31–0.66 | 0.3–0.7 | nothing (and nothing needs it) |
 
-*Simulated (GP emulators of 68 real-size DEM rows, MCMC) against literature targets.* E, ν and ρ are the real
-values except E, which is softened to 1 MPa (below).
+*Simulated (GP emulators of 116 real-size DEM rows, MCMC) against literature targets.* ν and ρ are the real values;
+E is softened to 1 MPa (below). The posterior predicts poured packing 0.536 (0.51–0.56), tapped packing 0.586
+(0.57–0.61) and a heap angle of 33° (25–43°) against targets of 0.506, 0.599 and 32° *(simulated)*.
 
-**How sure we are.** The packing pins w: its posterior variance (in log w) is 83 % smaller than the prior's. Packing
-hardly depends on anything else: over the design box, w carries a total Sobol index of 0.86 for poured packing and
-0.92 for tapped packing *(simulated)*. Friction and rolling resistance are still close to their priors; the heap
-angle (rev 2) is the test that should pin them. Three caveats:
+**How sure we are.** w is pinned: the data remove 92 % of its prior variance (in log w). Particle–particle friction
+and rolling resistance lose a third of theirs; wall friction and restitution nothing. w and μ_r trade off
+(posterior correlation −0.51): more rolling resistance with less cohesion fits nearly as well. μ_r leans to the top
+of its v0 range; widening that range to 0.32 moves μ_r's median to 0.15 and w's to 0.35 mJ/m², so w is robust and
+μ_r is not *(simulated)*. Four caveats:
 
 1. **The targets are literature values for a commercial powder**, not measurements of our lots. Every lab lot keeps
    the v0 prior until it has its own apparent density, tap density and angle of repose (cheap tests below).
@@ -35,7 +37,20 @@ angle (rev 2) is the test that should pin them. Three caveats:
    ladder (running) says how far bulk responses move between 1 MPa and 5 GPa at fixed w.
 3. **The simulated tap test compacts less than the real one.** 20 taps at 3 g give a Hausner ratio of at most 1.13
    in the whole design box *(simulated)*; the vendor's numbers give 1.18 (1.09–1.24, *literature*) from a standard
-   tap test, which taps until the volume stops changing. The fit carries a model-discrepancy term of 0.02 on each packing target for this.
+   tap test, which taps until the volume stops changing. The fit carries a model-discrepancy term of 0.02 on each
+   packing target for this, and still lands 0.03 above the apparent density.
+4. **The DEM heap is small.** Its column is 1.3 mm tall; literature heaps are tens of mm, and cohesion steepens a
+   small heap more. Above w ≈ 1 mJ/m² the 1.3 mm column doesn't collapse at all (63–69°) *(simulated)*. A heap-scale
+   check at twice the size is running; until it is in, the heap target carries a 5° model discrepancy.
+
+![Calibration design](figures/cal_alsi10mg_E1M.png)
+
+*Simulated responses of the 64-point design against w, colored by rolling resistance; the band is the target ± 2σ
+(measurement and model discrepancy). Packing falls and the heap steepens with w; at w > 1 mJ/m² the column stands.*
+
+![Posterior](figures/post_alsi10mg_E1M.png)
+
+*Posterior samples (v1 rev 2) over the v0 prior range (gray).*
 
 **What changes from the old DEM** ([`powder-spreading.md` §3](../../powder-spreading.md#3-dem-liggghts-38-one-core),
 LIGGGHTS 3.8 on one core):
