@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+64 reconstructions of the 64 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 9, D 48.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 10, D 48.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -251,7 +251,7 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 
 ## Oil and gas: valves, pumps and compressors
 
-11 parts.
+12 parts.
 
 ### Vallourec/TotalEnergies WAAM waterbushing (1.2 m, 220 kg, HP/HT well, Elgin-Franklin)
 
@@ -268,6 +268,14 @@ Sources: [S1](https://doi.org/10.3390/ma18143353) Research and applications of a
 **Grade C** · LPBF (SLM) · Ti-6Al-4V · 230 × 230 × 60 mm · FT-1: 0.18x on T3 · status: installed (plant trial, 2022) · [`dow-tarragona-ti64-vacuum-pump-impeller/`](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md)
 
 Sources: [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares
+
+### Vallourec WAAM circulating head, DNV GL AM JIP demonstrator (about 1.2 m, tested to 9,000 psi)
+
+[<img src="vallourec-dnv-gl-jip-waam-circulating-head/render.png" width="640" alt="render of vallourec-dnv-gl-jip-waam-circulating-head">](vallourec-dnv-gl-jip-waam-circulating-head/RECONSTRUCTION.md)
+
+**Grade C** · WAAM · Steel (grade not stated) · 1097 × 190 × 190 mm · FT-1: 0.058x on T3 · status: demonstrator (full-scale part made to raise WAAM's... · [`vallourec-dnv-gl-jip-waam-circulating-head/`](vallourec-dnv-gl-jip-waam-circulating-head/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.vallourec.com/app/uploads/sites/2/2023/11/CBMADi_Vallourec_article.pdf) Evaluation of high strength low alloy carbon steel produced with wire arc additive manufac
 
 ### Sulzer / Chevron CPT process-pump impeller built by laser metal deposition and 5-axis milling on a forged core
 
