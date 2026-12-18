@@ -220,7 +220,6 @@ different ships. The close-up on the right has its own scale bar.
 | Pelagus 3D's steering gear hydraulic valve block with an integrated heat exchanger: an assembly of about 45 kg redesigned as one 6.3 kg part in 316L by laser powder bed fusion, made in three weeks (described at ONS 2026) | no vessel, operator, date or approval named, and the article does not say it was installed | [Offshore magazine, 2026-08-19](https://www.offshore-mag.com/production/article/55399071/ons-2026-aging-offshore-assets-heighten-concerns-over-spare-parts-availability) |
 | Aker Solutions' parts printed for Equinor's *Johan Castberg* FPSO: more than 7,000, 60 % plastic and 40 % steel | no part, size or function named | [Aker Solutions, 2025](https://www.akersolutions.com/news/news-archive/2025/aker-solutions-opens-new-3d-printing-center/) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
-| Ramén Valves' titanium Grade 5 ball sector control valves, made by additive manufacturing (EBM among other processes, the review says) with a four-week lead time | industrial valves sold to many industries; no vessel, installation or marine test named | Edison wave 12; [Ramén Valves](https://www.ramenvalves.com/about-us/innovation/3d-additive-manufacturing/), [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596) |
 | Phalanx CIWS spares and a shipboard fan impeller studied in Naval Postgraduate School theses (2019, 2023) | candidates for printing at sea, not printed parts | Edison wave 5 |
 | First contract for printed Level I/SUBSAFE components for USS *North Carolina* (SSN 777), and a SUBSAFE repair part made afloat for USS *Topeka* (SSN 754) | no part named | [MIB program, 2025 Year in Review](https://www.secnav.navy.mil/rda/sib/Documents/2025%20Year%20in%20Review%20Report.pdf) |
 | Polymer and composite parts (scupper plugs, the Indian Navy's pump impeller printed by Think3D ([3D Printing Industry](https://3dprintingindustry.com/news/indian-navy-parnters-with-think3d-to-3d-print-spare-parts-on-demand-for-vessels-170632/)), a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts, a pump rotor at SERMC, fuse box covers for USS *Lake Erie*, a Coast Guard bow thruster repair, a Wärtsilä lifting tool, a handwheel on Petrobras P-74) | not metal | the research notes in the catalog rows |
@@ -412,9 +411,9 @@ and deck gear, and fixed two mesh problems:
   certificate (DNV-ST-B203 AMC 2, EN 10204 3.2).
   It lists what it searched for each type (6 cruise lines, 9 ferry operators, 6 LNG shipping and energy companies, 3
   polar ships plus the NOAA and US Coast Guard fleets, 5 dredging companies, 9 shipyards and 7 equipment makers) and
-  found nothing installed, in service or in qualification. Its other leads are not parts on a ship:
-  Ramén Valves' titanium control valves (now under *Screened out*), Aidro's valves (the HD3-AMES valve is cataloged),
-  and two polymer items (the Green Ship of the Future pilot's printed knobs and caps, and Wärtsilä's carbon-fiber
+  found nothing installed, in service or in qualification. Its other leads add nothing: Ramén Valves' titanium
+  control valves and Aidro's HD3-AMES valve are already cataloged, Aidro's other valves name no marine installation,
+  and two items are polymer (the Green Ship of the Future pilot's printed knobs and caps, and Wärtsilä's carbon-fiber
   cylinder-liner assembly tool). The Ramén passage was checked in the review it came from (Tang et al. 2026,
   [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596)) and on Ramén's own page, and the two polymer items in
   the 2020 review behind them ([doi:10.3390/machines8040084](https://doi.org/10.3390/machines8040084)): nine FDM printers
