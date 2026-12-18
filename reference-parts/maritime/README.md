@@ -29,11 +29,12 @@ method, tools and columns of
 ## CAD files (STEP and STL)
 
 The STEP and STL files are not kept in git, to keep this folder small. They are in one zip on the **draft** release
-[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-7184e97344f2bfe2abe9)
+[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-651ac34ede89074f7983)
 of this repository: every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
 `<slug>/print/<piece>.step` and `.stl`, at the same paths as here, with `MANIFEST.sha256` (one line per file) and a
 `README.txt` naming the commit the zip was built from. The zip's own sha256 is in `reference-parts-maritime.zip.sha256`
-beside it. A draft release is visible only to members of the repository; once it is published, the link becomes
+beside it. The current upload was built on 18 December 2026 from commit `25d8eb0`: 100 reconstructions and 21 print
+pieces, 32.1 MB, zip sha256 `1879c2b910742d8b…`. A draft release is visible only to members of the repository; once it is published, the link becomes
 `releases/tag/reference-parts-maritime`. Every `build.py` regenerates its own files (see *Rebuilding*).
 
 ## Grades and FT-1 fit
