@@ -61,11 +61,18 @@ class SerialLink:
         self.ser.reset_input_buffer()
 
     def request(self, line: str) -> str:
+        """A late reply to a request that timed out would answer the next one (issue 490 review): the input is
+        flushed first, and a reply of the wrong kind (S for ?, else OK or ER) is skipped."""
+        self.ser.reset_input_buffer()
         self.ser.write((line + "\n").encode("ascii"))
-        reply = self.ser.readline().decode("ascii", "replace").strip()
-        if not reply:
-            raise TimeoutError(f"step/direction controller: no reply to {line!r}")
-        return reply
+        want = ("S ",) if line.strip() == "?" else ("OK", "ER")
+        for _ in range(3):
+            reply = self.ser.readline().decode("ascii", "replace").strip()
+            if not reply:
+                break
+            if reply.startswith(want):
+                return reply
+        raise TimeoutError(f"step/direction controller: no reply to {line!r}")
 
     def close(self) -> None:
         self.ser.close()
@@ -81,6 +88,10 @@ def parse_status(reply: str) -> Dict[str, int]:
 
 class StepDirAxis(Axis):
     """The screw piston as an Axis (mm, from home at the bottom of the stroke, up positive)."""
+
+    # the flags the controller latches until C (or, for FW and FH, a home): the supervisor clears them before a home
+    # with a person at the machine (Supervisor._clear_latches; issue 490 review)
+    LATCHES = frozenset({"FA", "FE", "FW", "FH"})
 
     def __init__(self, link, cfg, name: str = "piston", sleep: Callable[[float], None] = time.sleep):
         self.link = link
@@ -384,6 +395,7 @@ class FakeController:
         if op == "H":
             self._home_args = (float(p[1]), float(p[2]), int(p[3]))
             self.homed = False
+            self.err = 0                    # a stale watchdog or home-not-found code (issue 490 review)
             self.home_phase = "fast"
             self._start(self.posf - 1.5 * self.top_um / self.upp, float(p[1]), float(p[1]) * 10)
             return "OK"

@@ -178,6 +178,7 @@ static void handle(char *cmd) {
   int n = sscanf(cmd + 1, "%ld %ld %ld", &a, &b, &c);
   char out[120];
   if (op == '?') {
+    readScale();                  // fresh, not up to 0.5 ms old: the lag is read against this pos (issue 490 review)
     noInterrupts();
     int32_t p = pos, t = target;
     bool busy = moving || homePhase != H_IDLE;
@@ -212,6 +213,7 @@ static void handle(char *cmd) {
   } else if (op == 'H' && n == 3) {
     homeFast = a; homeSlow = b; homeBack = c;
     homed = false;
+    err = E_NONE;                 // a stale watchdog or home-not-found code (issue 490 review)
     homeHit = false;
     homePhase = H_FAST;
     noInterrupts();
