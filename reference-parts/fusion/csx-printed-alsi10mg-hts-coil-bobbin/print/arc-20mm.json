@@ -1,0 +1,28 @@
+{
+ "slug": "csx-printed-alsi10mg-hts-coil-bobbin",
+ "piece": "arc-20mm",
+ "scale": 1.0,
+ "tests": "a 20 mm arc of the bobbin at the loop's long side, full size: the 5 mm web, both 5 x 10 mm channels and the 3 mm separator; print it on its inner face so the channels open upward, in AlSi10Mg like the original",
+ "extent_mm": [
+  20.0,
+  15.2,
+  26.5
+ ],
+ "volume_mm3": 3340.5,
+ "watertight": true,
+ "ft1_verdict": "does not fit full size; best is 0.987x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -10,
+  "x1": 10,
+  "y0": 80,
+  "y1": 130,
+  "z0": -30,
+  "z1": 30
+ }
+}

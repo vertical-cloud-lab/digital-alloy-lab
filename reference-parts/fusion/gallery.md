@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real fusion metal-AM parts
 
-44 reconstructions of the 44 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+45 reconstructions of the 45 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 13, D 19.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 13, D 20.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -232,7 +232,15 @@ Sources: [S1](https://info.ornl.gov/sites/publications/Files/Pub205707.pdf) Adva
 
 ## magnet
 
-4 parts.
+5 parts.
+
+### Columbia Stellarator eXperiment (CSX) prototype P2: printed AlSi10Mg bobbin of a non-planar no-insulation HTS coil (four sections, double-pancake channels; tested at 77 K and 20 K)
+
+[<img src="csx-printed-alsi10mg-hts-coil-bobbin/render.png" width="640" alt="render of csx-printed-alsi10mg-hts-coil-bobbin">](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)
+
+**Grade D** · Metal 3D printing, process not named (AlSi10Mg implies LPBF) · AlSi10Mg · 365 × 225 × 87 mm · FT-1: 0.13x on T3 · status: tested (77 K and 20 K coil tests of P1 and P2) · [`csx-printed-alsi10mg-hts-coil-bobbin/`](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)
+
+Sources: [S1](https://arxiv.org/abs/2510.07042) Experimental Results from Early Non-Planar NI-HTS Magnet Prototypes for the Columbia Stell
 
 ### EPOS non-planar ReBCO test coil: SLM AlSi10Mg winding frame (strain-optimized, 10-cm scale)
 

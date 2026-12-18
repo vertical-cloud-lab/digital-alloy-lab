@@ -40,6 +40,11 @@ SECTIONS = {
          "sheets in 10 mm cells, the 2.5 mm side walls and the tops of the four thermocouple sleeves; open at both "
          "ends and the bottom for powder removal; print it roof-down"),
     ],
+    "csx-printed-alsi10mg-hts-coil-bobbin": [
+        ("arc-20mm", "box", dict(x0=-10, x1=10, y0=80, y1=130, z0=-30, z1=30), 1.0,
+         "a 20 mm arc of the bobbin at the loop's long side, full size: the 5 mm web, both 5 x 10 mm channels and the 3 mm "
+         "separator; print it on its inner face so the channels open upward, in AlSi10Mg like the original"),
+    ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
          "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "
