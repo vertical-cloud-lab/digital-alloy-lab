@@ -18,12 +18,12 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   One BYU-built screw drive with 120 mm of stroke moves all three. Each module's rod is cut so that its end meets
   the drive's clamp at the same height.
 - **Cost of each piece, bought now:**
-  - the shared interface: **$196**, plus $120 later for a dead-leg purge valve, only if the first swap shows it's
+  - the shared interface: **$207**, plus $120 later for a dead-leg purge valve, only if the first swap shows it's
     needed;
   - the tall Ø40: **$348**;
   - the T3: **$823**, plus $680 later for the two-cylinder header and the second cylinder;
   - the shallow Ø40: $856, already in the fast-track plan.
-- **All three fit under the cap: about $34,000 with shipping and tax ($33,868), about $1,000 left ($1,132).** The
+- **All three fit under the cap: about $34,000 with shipping and tax ($33,879), about $1,000 left ($1,121).** The
   fast-track branch as merged (PR 557's T3 plan and issue 551's scan controller) stands at $34,951, with $49 left. What
   pays for the tall Ø40 and leaves room:
   - the bench already in CB 154, in place of the $769 one;
@@ -32,9 +32,9 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   - the KMTS50E piston brackets and the AE hold-down wait ($179);
   - the dead-leg valve waits ($120): `ftctl` flushes the tall module's tube by stroking the bare plate in the purge.
 
-  If the CB 154 bench fails its checks, buying the $769 bench still leaves $363.
+  If the CB 154 bench fails its checks, buying the $769 bench still leaves $352.
 - **The Nilfisk check still decides whether any of this fits.** If the lab's vacuum fails its check, buying the
-  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,058). Even the shallow Ø40 alone would be about $1,000
+  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,069). Even the shallow Ø40 alone would be about $1,000
   over ($1,062). So read the Nilfisk's nameplate before ordering, as PR 557 said.
 - **One module for both orientations (a tall T3) loses on every count:**
   - about 1.5 kg of powder per vertical build: three 0.5 kg lots and eight refills of T3's hopper;
@@ -87,7 +87,7 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
 <!-- BEGIN pieces -->
 | piece | bought now | what it is | made at BYU (labor, outside the cap) |
 |---|---:|---|---|
-| shared interface | $196 now + $120 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), risers if the bench can't be cut; the dead-leg purge valve waits (`ftctl` strokes the bare plate instead) | drive frame, rod clamp, port plate T, risers |
+| shared interface | $207 now + $120 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), risers if the bench can't be cut; the dead-leg purge valve waits (`ftctl` strokes the bare plate instead) | drive frame, rod clamp, port plate T, risers |
 | Ø40 shallow (in PR 557) | $856 | Xometry's MK-03 well, MK-04 heater plate, MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |
 | tall Ø40 (new) | $348 | a 6061 well with a Ø52 tube bored Ø40.00 through (150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 4 cartridges, a thermocouple, the MK-41 hopper (about 275 cm3) | well and tube, plate, discs, gland cap |
 | T3 (in PR 557) | $823 now + $680 later | Xometry's MK-24-S block, the T3 stock and hardware (F1t), 8 cartridges, the 86 L/min regulator and flowmeter, the hopper set; the header and second cylinder wait | platen, substrates, nozzle and collector (37-83 h) |
@@ -104,8 +104,8 @@ Jan 5; most are estimates, to be read before ordering):
 | A40 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | later: 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
 | A41 | interface | Build-module interface: module plugs for the carriage side and the shallow Ø40's and T3's module sides, each 3 | 49.96 | Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,64 |
 | A42 | interface | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-r | 40.00 | estimate |
-| A43 | interface | Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod  | 55.00 | estimate from A15's stock price (1/2 x 6 in. bar) |
-| A44 | interface | Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench t | 35.00 | estimate |
+| A43 | interface | Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod  | 45.78 | Speedy Metals product pages, read from the runner Dec 18 00:12 UTC: 1/2 x 4 $2.18 per inch (12 in. $26.16), 1/ |
+| A44 | interface | Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench t | 55.50 | Speedy Metals product page, read from the runner Dec 18 00:12 UTC: 2 in. square $3.70 per inch, 15 in. (six 60 |
 | A45 | v40 | Tall Ø40 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its Ø52 tube, bored Ø40.00 thr | 79.45 | bom-full B0560: $11.35 per in. |
 | A46 | v40 | Tall Ø40 module: 6061 2-1/2 in. round bar, 4 in., for its Ø39.6 heater plate, ten Ø39.6 substrates and the gla | 19.24 | bom-full B0556: $4.81 per in. |
 | A47 | v40 | Tall Ø40 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565) | 7.32 | bom-full B0565: $0.61 per in. |
@@ -140,24 +140,24 @@ eBay buys):
 | variant | now: hardware + known shipping + tax | under $35,000? | if the Nilfisk fails its check (+$3,190 for the vacuum) |
 |---|---:|---|---|
 | fast-track as merged (PR 557's shallow Ø40 + T3, issue 551's scan controller) | $34,951 | yes, $49 left | **no, $3,141 over** |
-| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,868 | yes, $1,132 left | **no, $2,058 over** |
-| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,637 | yes, $363 left | **no, $2,827 over** |
-| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,416 | yes, $1,584 left | **no, $1,606 over** |
+| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,879 | yes, $1,121 left | **no, $2,069 over** |
+| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,648 | yes, $352 left | **no, $2,838 over** |
+| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,427 | yes, $1,573 left | **no, $1,617 over** |
 | V3: shallow Ø40 + T3 now, tall Ø40 later (fast-track with the offsets) | $33,325 | yes, $1,675 left | **no, $1,514 over** |
 | V0: shallow Ø40 alone, with the offsets (the fallback) | $32,873 | yes, $2,127 left | **no, $1,062 over** |
-| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,313-$35,913 | only at the low end | **no** |
+| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,325-$35,925 | only at the low end | **no** |
 <!-- END variants -->
 
-- **V1 is the recommendation.** It keeps about $1,000 of headroom ($1,132), and $363 if the bench has to be bought.
-- **V2 (T3 later)** would keep about $1,500 ($1,584). It gives up the flat bars until the next budget, and saves only
+- **V1 is the recommendation.** It keeps about $1,000 of headroom ($1,121), and $352 if the bench has to be bought.
+- **V2 (T3 later)** would keep about $1,500 ($1,573). It gives up the flat bars until the next budget, and saves only
   the T3's $823 now, less the Ø40's own gas line that comes back without it.
 - **V3** is the fast-track plan with the offsets: it has no vertical bars.
 - **V0, the shallow Ø40 alone,** is the fallback, but if the Nilfisk fails even it is about $1,000 over.
 - **V4, one tall T3 for both,** is over the cap at the high end of the EDM estimate. It also brings back the header
   and the second cylinder (+$680) for every vertical build.
 - **Issue 552's piston and hopper board isn't in these totals yet.** Its own cap check
-  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,016 with the board, $34,085 with the 24 V branch
-  fuses too, so $915 left.
+  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,027 with the board, $34,096 with the 24 V branch
+  fuses too, so $904 left.
 - **Other offsets still open,** if a price comes in high:
   - 2 assembled scan controller boards and 3 bare ones in place of 5 assembled (about $140, issue 551);
   - the BYU-built control cabinet enclosure ($172-292 less);
@@ -202,7 +202,7 @@ The machine keeps:
 (Crydom D1D20, 20 A) and the limit controller for the T3's 16.7 A (H2b), and every module draws less. One 20 A fuse
 in the heater line covers all three.
 
-### The shared interface ($196 now, $120 later)
+### The shared interface ($207 now, $120 later)
 
 1. **Drive.** The BYU-built screw piston (A07-A16) gets a 250 mm SFU1204 screw (A07, was 200 mm) and 200 mm MGN12
    rails (A08, was 150 mm). That gives about 150 mm of travel with the nut and the BK10/BF10 supports, which covers the
@@ -537,6 +537,7 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
   The MK-41 hopper isn't drawn.
 - **No new FE run.** The issue 409 cases above already answer "frame or bench" and "one plate under both"; a case
   with the front posts bolted to extended base rails would land between the 35.6 and 37.2 Hz cases.
-- **Most new lines are estimates** (A40, A42-A44, A50, A51, and the wire in A52), as are the length changes to A07 and
-  A08. The plugs (A41, A52) were read live through the Mouser and Digi-Key APIs on Dec 18. McMaster, Amazon and eBay
-  refuse the runner, so the rest wait for a read through the Pi rig or by hand before ordering.
+- **Most new lines are estimates** (A40, A42, A50, A51, and the wire in A52), as are the length changes to A07 and
+  A08. Read live on Dec 18: the plugs (A41, A52) through the Mouser and Digi-Key APIs, and the bar stock (A43, A44) on
+  Speedy Metals' pages. McMaster blocked the rig on Dec 16, and Amazon told a run on Dec 17 that reads by an AI agent
+  break its terms, so A07, A08, A42 and A50 are read by hand before ordering.

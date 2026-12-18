@@ -378,7 +378,7 @@
   ],
   "pieces": {
     "interface": {
-      "now": 195.96,
+      "now": 207.24,
       "later": 120.0,
       "lines": [
         {
@@ -417,15 +417,15 @@
         {
           "id": "A43",
           "item": "Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod clamp) and port plate T: 1/2 x 4 in. bar, 12 in., and 1/2 x 6 in. bar, 6 in.",
-          "usd": 55.0,
-          "basis": "estimate from A15's stock price (1/2 x 6 in. bar)",
+          "usd": 45.78,
+          "basis": "Speedy Metals product pages, read from the runner Dec 18 00:12 UTC: 1/2 x 4 $2.18 per inch (12 in. $26.16), 1/2 x 6 $3.27 per inch (6 in. $19.62); shipping with the other Speedy Metals rows",
           "later": false
         },
         {
           "id": "A44",
           "item": "Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench top can't take a \u00d875 hole under the rod (6061 2 x 2 in. square bar, 15 in.)",
-          "usd": 35.0,
-          "basis": "estimate",
+          "usd": 55.5,
+          "basis": "Speedy Metals product page, read from the runner Dec 18 00:12 UTC: 2 in. square $3.70 per inch, 15 in. (six 60 mm risers and the saw kerfs)",
           "later": false
         }
       ]
@@ -694,11 +694,11 @@
       "if_owned_fail": 4906.0
     },
     "plan": {
-      "now_hardware": 32916.82,
+      "now_hardware": 32928.1,
       "shipping": 410.16,
       "tax": 541.04,
-      "now_total": 33868.02,
-      "headroom": 1131.98,
+      "now_total": 33879.3,
+      "headroom": 1120.7,
       "later": 25924.88,
       "if_owned_fail": 5675.0,
       "passes": true
@@ -708,21 +708,21 @@
   "variants": {
     "V1": {
       "name": "shallow \u00d840 + tall \u00d840 + T3, the interface (recommended)",
-      "now": 33868.02,
-      "headroom": 1131.98,
-      "headroom_if_nilfisk_fails": -2057.8
+      "now": 33879.3,
+      "headroom": 1120.7,
+      "headroom_if_nilfisk_fails": -2069.08
     },
     "V1b": {
       "name": "V1 with the bought bench (the CB 154 bench fails its checks)",
-      "now": 34637.02,
-      "headroom": 362.98,
-      "headroom_if_nilfisk_fails": -2826.8
+      "now": 34648.3,
+      "headroom": 351.7,
+      "headroom_if_nilfisk_fails": -2838.08
     },
     "V2": {
       "name": "shallow \u00d840 + tall \u00d840 now, T3 later",
-      "now": 33416.15,
-      "headroom": 1583.85,
-      "headroom_if_nilfisk_fails": -1605.93
+      "now": 33427.43,
+      "headroom": 1572.57,
+      "headroom_if_nilfisk_fails": -1617.21
     },
     "V3": {
       "name": "shallow \u00d840 + T3 now, tall \u00d840 later (fast-track with the offsets)",
@@ -739,17 +739,17 @@
     "V4": {
       "name": "one tall T3 module for both, in place of the tall \u00d840 and T3",
       "now": [
-        34313.49,
-        35913.49
+        34324.77,
+        35924.77
       ],
       "note": "plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now",
       "headroom": [
-        -913.49,
-        686.51
+        -924.77,
+        675.23
       ],
       "headroom_if_nilfisk_fails": [
-        -4103.27,
-        -2503.27
+        -4114.55,
+        -2514.55
       ]
     }
   }
