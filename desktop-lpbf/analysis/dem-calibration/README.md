@@ -105,6 +105,26 @@ target's uncertainty, the model discrepancy, the seed-to-seed noise and the emul
 bootstrap ranges), `sim/sensitivity.py`. Spreading uses its own 128-point design in 8 dimensions (particle–particle
 and particle–wall parameters separate).
 
+## The powder-doser data
+
+The powder-doser repo has the only flow measurements of these powders. They are used here as a consistency check,
+not as calibration targets, for two reasons:
+
+- **A real-size twin of the doser is out of reach.** Its tube (Ø21 mm bore, 10.4 mm pitch flight around an Ø8 mm
+  core, about 8 turns) holds about 47 million AlSi10Mg grains *(estimate)*, days of GPU time per revolution.
+- **The AlSi10Mg doser data hardly depend on cohesion.** At 30 rpm AlSi10Mg doses 48.9, 230.9 and 338.9 mg/rev at
+  0, 22.5 and 45° tilt *(measured, n = 6 each)*. Normalized to 45°, that is 0.14 / 0.68 / 1, against 0.15 / 0.65 / 1
+  for table salt, which is not cohesive *(measured)*. The tilt response is set by how full the flights run, not by the
+  contacts, so it can't pin w or μ.
+
+What the doser does show is the clogging of lot 9fxeqt (as atomized): 0.17 g/s for the first 7 s, then 0.011 g/s
+as chunks block the exit, and nothing at 10–15° tilt *(measured)*. Its exit is an annulus 1.07 mm wide, which is
+6.6 × 9fxeqt's volume D50 and 3.6 × its largest grains, against 26 × and 15 × for AlSi10Mg *(calc)*. Silo
+experiments with spheres jam often when the orifice is below about 5 grain diameters
+([Zuriguel 2005](https://doi.org/10.1103/PhysRevE.71.051303)), and agglomerates are larger still, so 9fxeqt's clog
+is plausibly geometric as much as cohesive. A real-size DEM of the last few millimetres of the cone (about 44k–125k
+grains of 9fxeqt, *estimate*) would separate the two; it is not in this session.
+
 ## Forces left out, with numbers
 
 Per pair of equal 42 µm AlSi10Mg grains *(model, `params/posterior_v0.json` → `cohesion_estimates`)*: weight

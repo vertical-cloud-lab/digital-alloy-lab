@@ -44,8 +44,7 @@ def fig_cal(rows, fit, out, title):
         ax.set_xscale("log")
         ax.set_xlabel(LABEL["w"])
         ax.set_ylabel(RLABEL.get(k, k) + " (simulated)")
-        ax.text(0.02, 0.97, f"target {t['value']:g} ± {2 * tot:.2g} (2σ)", transform=ax.transAxes, va="top",
-                fontsize=8, color=INK)
+        ax.set_title(f"target {t['value']:g} ± {2 * tot:.2g} (2σ, literature)", fontsize=8.5, color=INK, loc="left")
     cb = fig.colorbar(sc, ax=axs, shrink=0.85)
     cb.set_label("log10 μ_r")
     fig.suptitle(title, fontsize=10, color=INK)
