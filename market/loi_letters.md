@@ -97,9 +97,9 @@ is a printed fuel nozzle for a small expendable engine, whose volume follows eng
 engines in 2027); Parker Aerospace's fuel-nozzle division and AA TECH, its joint venture with GE, which builds LEAP
 nozzles around GE's printed tips (Parker's 2023 patent claims an airblast nozzle printed in one piece); regionally,
 Williams International (Ogden, UT), Woodward (Fort Collins, CO), Boom Supersonic (Denver, CO), which rig-tests its
-own prototype fuel nozzle for the engine whose technology also drives its 42 MW Superpower turbine, and Honeywell
-Aerospace (Phoenix, AZ); and Solar Turbines, which engine-tested a printed injector interchangeable with its
-production one (2024), for a DOE proposal. Williams's FJ44 uses a rotating fuel nozzle, so for Williams widen
+own prototype fuel nozzle (its 42 MW Superpower turbine is built on the same technology as its Symphony engine), and
+Honeywell Aerospace (Phoenix, AZ); and Solar Turbines, which engine-tested a printed injector interchangeable with
+its production one (2024), for a DOE proposal. Williams's FJ44 uses a rotating fuel nozzle, so for Williams widen
 "fuel-nozzle tips" to printed combustor and fuel-system parts. If a signer asks why new alloys matter for nozzles,
 NASA developed its GRX-810 alloy for a printed combustor fuel nozzle and dome running above 1,093 °C (NASA's GRX-810
 slides, Jun 2026, also cited in Marshall's row).
