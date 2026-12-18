@@ -69,7 +69,7 @@ is cut again. Until then, this table maps each of its chapter 2 banners to the w
 | 2.0050 | The collar's radial holes on the 4th axis | [`rotary.py`](rotary.py): O31031, O31041 |
 | 2.0055 | No slitting program or fixture for the tube | [`rotary.py`](rotary.py): O31011, O31021; FX-2 in [`fixtures.py`](fixtures.py) |
 | 2.0060 | MK-09d's power-in slot and its notch | `fab/parts.py` (commit 6f88028c) |
-| 2.0071 | The port blocks' tilted flange planes | [`ports.py`](ports.py), [`ports/`](ports/), FX-3 |
+| 2.0071 | The port blocks' tilted flange planes | [`ports.py`](ports.py), [`ports/`](ports/) (two ops per block, and Op 2's soft jaws O31900 and O32100), FX-3 |
 | 2.0075 | The wedge angles disagree | MK-20c settled at the model's 1.42, 2.87 and 2.48°, ±0.2° (commits 7cc6aa68, e4376a73) |
 | 2.0078 | MK-02e's height | Settled at the model's 26.6 mm, and MK-02j at 10.9 mm (commit e2869e1b) |
 | 2.0097 | The ten-pocket fixture plate FX-1 | [`fixtures.py`](fixtures.py), `haas/O10506` |
