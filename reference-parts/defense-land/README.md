@@ -23,6 +23,11 @@ The method, tools and grading follow
 at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/561a5fa). Parts
 already in that catalog are left out here.
 
+**Sources.** Every source is public, and copyrighted photos are linked, not copied. Many news and agency pages refuse
+the runner. Those were read from their Internet Archive copies where one exists, and the source's note says so. The
+few still marked as read through a search summary have no archived copy, or their copy holds only the page frame.
+Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
+
 <!-- status:begin -->
 **Status (2026-12-18):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
 counted at the top of [`catalog.md`](catalog.md) and [`gallery.md`](gallery.md). Every row now fills the
