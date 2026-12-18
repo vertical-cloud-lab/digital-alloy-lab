@@ -19,20 +19,21 @@ for. Targets buy, make, sustain or test the part or its family: Utah first, then
 
 ## Ten to ask first
 
-The best-scoring regional targets, covering all six parts (likelihood x value in brackets).
+The best-scoring regional targets, covering all six parts (likelihood x value in brackets), and what to ask each
+for (the CSV's `letter_they_provide` column has every row's).
 
-| # | Target | Parts | Why first |
-|---|---|---|---|
-| 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its AM lab) | P5 (20), P4 (16) | installed the anchor bracket in 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill |
-| 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed and qualified the anchor tank with Velo3D (2024) |
-| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn from the anchor's own batch (2019) and builds its sounders in-house |
-| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum horn arrays for constellations; pitch the lab as an alloy and process partner, not a rival |
-| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream |
-| 6 | Ursa Major, Berthoud | P1 (16) | prints its own engines, and found in 2022 that printed fluid holes flow differently from machine to machine |
-| 7 | Beehive Industries, Centennial | P3 (16) | prints its turbojets' fuel nozzles and manifold into one part, in full-rate production (2026), and expects 3,000 to 5,000 engines in 2027 |
-| 8 | AFLCMC F-22 Division (its program director and product support manager moved to Hill in 2020) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
-| 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and, it says, titanium tanks developed with NASA; its stands are hypergolic, so ask for coupon tests |
-| 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies, with no printing yet |
+| # | Target | Parts | Why first | Ask them for |
+|---|---|---|---|---|
+| 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its AM lab) | P5 (20), P4 (16) | installed the anchor bracket in 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill | a statement of need, the aluminum bracket's failure history, depot fit checks, and an end-user contact for an AFWERX Phase II memorandum |
+| 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed and qualified the anchor tank with Velo3D (2024) | coupon geometry and requirements from its own tank, and test support if it offers any |
+| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn from the anchor's own batch (2019) and builds its sounders in-house | horn requirements and drawings, RF tests and flight data |
+| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum horn arrays for constellations; pitch the lab as an alloy and process partner, not a rival | comparison prints, measurements in its anechoic chamber, and cost share |
+| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream | the horn's design and drawings, and its RF test history |
+| 6 | Ursa Major, Berthoud | P1 (16) | prints its own engines, and found in 2022 that printed fluid holes flow differently from machine to machine | element requirements, an alloy choice, and CT or flow tests of coupons the lab sends |
+| 7 | Beehive Industries, Centennial | P3 (16) | prints its turbojets' fuel nozzles and manifold into one part, in full-rate production, and expects 3,000 to 5,000 engines in 2027 | fuel-nozzle requirements, rig or engine test slots, and cost share on an STTR or AFWERX topic |
+| 8 | AFLCMC F-22 Division (its program director and product support manager moved to Hill in 2020) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket | the primary-customer signature on that memorandum, requirements and technical data |
+| 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and, it says, titanium tanks developed with NASA; its stands are hypergolic | injector and tank requirements, CT, and comparison coupons printed at Agile Additive |
+| 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies, with no printing yet | bracket requirements from its assemblies, and fit trials |
 
 Just outside the ten: Williams International (Ogden, 12; its FJ44 uses a slinger nozzle, so ask about printed
 combustor parts in general); KIHOMAC (Layton) and Kitco Defense (Provo), 12 each, which could sign for P5 alongside
@@ -139,9 +140,8 @@ then the higher value).
 2. Ask for 20 minutes first (questions at the end of `loi_outreach.md`), then send the part's letter from
    `loi_letters.md` as a draft to edit (a .docx of each is in the draft release). Thread 2's animations of where
    each part sits and how it is tested (PR #598) and thread 5's simulated campaigns (byu-vcl PR 580) can go with it.
-3. Check the solicitation's rules on letters first (`loi_template.md`): AFWERX Phase I needs no letter; Phase II
-   needs a Government Engagement Memorandum with one CAC signature from the Air Force customer, and its new
-   Strategic Breakthrough Awards will also ask for 1:1 matching funds and a written follow-on funding commitment.
-   NSF and DOE calls may take only short collaboration letters, plus commitment letters from team members.
+3. Check the solicitation's rules on letters first. `loi_template.md` sums up AFWERX's (Phase I needs no letter;
+   Phase II needs a customer memorandum with one CAC signature; its new Strategic Breakthrough Awards need 1:1
+   matching funds), NSF's and DOE's (short collaboration letters only).
 4. Track each ask in the .xlsx's tracker sheet. Signed letters, contact details and the filled-in tracker go in the
    proposal's private folder, never in this repo.
