@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-52 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+53 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 51.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 52.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -198,13 +198,21 @@ Sources: [S1](https://press.siemens.com/global/en/feature/siemens-sets-innovatio
 
 ## Oil and gas: downhole
 
-4 parts.
+5 parts.
 
 ### Baker Hughes LPBF filter screen for a downhole fluid analysis tool (100 um walls)
 
 [<img src="baker-hughes-fluid-analysis-tool-filter-screen/render.png" width="640" alt="render of baker-hughes-fluid-analysis-tool-filter-screen">](baker-hughes-fluid-analysis-tool-filter-screen/RECONSTRUCTION.md)
 
 **Grade D** · Laser-melted metal powder (LPBF) · Steel (grade not stated) · 16 × 16 × 2 mm · FT-1: full size on T3, D40, D25 · status: in service (reported July 2016; status not dated further) · [`baker-hughes-fluid-analysis-tool-filter-screen/`](baker-hughes-fluid-analysis-tool-filter-screen/RECONSTRUCTION.md)
+
+Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3D Printing in the Oil Field Kicks Into Production Mode
+
+### Baker Hughes topology-optimized acoustic receiver prongs for an LWD tool ('wriggling worms')
+
+[<img src="baker-hughes-lwd-acoustic-receiver-prongs/render.png" width="640" alt="render of baker-hughes-lwd-acoustic-receiver-prongs">](baker-hughes-lwd-acoustic-receiver-prongs/RECONSTRUCTION.md)
+
+**Grade D** · Metal AM (type not stated) · Steel (grade not stated) · 34 × 16 × 28 mm · FT-1: 0.86x on D40 · status: in service (reported 2016; status not dated) · [`baker-hughes-lwd-acoustic-receiver-prongs/`](baker-hughes-lwd-acoustic-receiver-prongs/RECONSTRUCTION.md)
 
 Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3D Printing in the Oil Field Kicks Into Production Mode
 
