@@ -140,11 +140,17 @@ def cases():
                              f"{w['y0']:g})", w["defocus"],
                              S.Cap(Rc, w["w"], st["liquid_hi"], st["polished"], y0=w["y0"], tilt_deg=tilt), tilt))
     bead = json.loads((HERE / "out" / H.out_name("bead", SEL)).read_text())
+
+    def sector(az):        # as run_monitor.py, run_ripple.py and summarize.py (fix of 2026-12-18: single azimuths
+        az = az % 360      # here understated the across sector's loads up to 3.4x; second code review)
+        return "push" if 225 <= az <= 315 else "drag" if 45 <= az <= 135 else "across"
+
     for tilt in TILTS:
-        for label, azs in (("bead, beam pointing back at the bead (drag)", (90,)),
-                           ("bead, beam pointing along the travel (push)", (270,)),
-                           ("bead, head leaning across the track", (0, 180))):
-            sub = [r for r in bead["rows"] if r["tilt"] == tilt and (r["azim"] in azs or tilt == 0)]
+        for label, sec in (("bead, beam pointing back at the bead (drag)", "drag"),
+                           ("bead, beam pointing along the travel (push)", "push"),
+                           ("bead, head leaning across the track", "across")):
+            sub = [r for r in bead["rows"] if r["tilt"] == tilt and r.get("alloy", "Cu") == "Cu"
+                   and (tilt == 0 or sector(r["azim"]) == sec)]
             r = max(sub, key=lambda r: r["core"] + r["cladding"] + r["ferrule"] + r["qbh_face"] + r["fiber_unguided"])
             out.append((f"{label}: {r['mode']}, {r['shape']}", r["defocus"],
                         S.Bead(mat_pool=cu["liquid_hi"], mat_solid=cu["hot"], mat_sub=cu["oxidized"], mode=r["mode"],

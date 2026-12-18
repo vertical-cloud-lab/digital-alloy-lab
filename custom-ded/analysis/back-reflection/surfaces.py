@@ -102,10 +102,15 @@ class Work:
         return Rays(qh, self.to_h(dout[keep]), wout[keep])
 
     def _facets(self, ds, n0, sig):
-        """Facet normals about n0 with Gaussian slopes (total RMS slope sig), chosen in proportion to the projected
-        area each presents to the ray (rejection sampling, up to 6 tries)."""
+        """Facet normals about n0 with Gaussian slopes (total RMS slope sig), chosen in proportion to the area each
+        presents to the ray. Slopes drawn from the Gaussian are already weighted by their area on the mean plane, so a
+        facet m is kept with probability proportional to max(-d.m, 0) / (m.n0), the area it shows the ray per unit
+        of mean plane, which is cos(theta_i) plus sin(theta_i) times the slope along the ray's tangential direction
+        (rejection sampling, redrawn until kept). Fix of 2026-12-18, from the second code review: the weight was
+        max(-d.m, 0), which under-weights steep facets by m.n0, and a ray not kept in 6 tries fell back to n0, a
+        specular reflection that re-formed a rippled cat's eye."""
         k = len(ds)
-        out = np.empty_like(n0)
+        out = n0.copy()
         todo = np.ones(k, bool)
         # local tangent frame
         t1 = np.cross(n0, np.array([0.0, 1.0, 0.0]))
@@ -113,19 +118,20 @@ class Work:
         t1[bad] = np.cross(n0[bad], np.array([1.0, 0.0, 0.0]))
         t1 = norm(t1)
         t2 = np.cross(n0, t1)
-        for _ in range(6):
+        cos_i = np.clip(-np.sum(ds * n0, axis=1), 0.0, 1.0)
+        sin_i = np.sqrt(1.0 - cos_i ** 2)
+        bound = cos_i + sin_i * 4.5 * sig / math.sqrt(2.0) + 1e-9     # the weight's bound, out to 4.5 sigma
+        for _ in range(400):
             idx = np.nonzero(todo)[0]
             if len(idx) == 0:
                 break
             s = sig[idx] / math.sqrt(2.0)
             sx, sy = self.rng.normal(0, 1, len(idx)) * s, self.rng.normal(0, 1, len(idx)) * s
             nf = norm(n0[idx] - sx[:, None] * t1[idx] - sy[:, None] * t2[idx])
-            proj = -np.sum(ds[idx] * nf, axis=1)
-            proj0 = -np.sum(ds[idx] * n0[idx], axis=1)
-            accept = self.rng.random(len(idx)) * np.maximum(proj0, 1e-3) * 1.6 < np.maximum(proj, 0)
+            weight = np.maximum(-np.sum(ds[idx] * nf, axis=1), 0.0) / np.sum(nf * n0[idx], axis=1)
+            accept = self.rng.random(len(idx)) * bound[idx] < weight
             out[idx[accept]] = nf[accept]
             todo[idx[accept]] = False
-        out[todo] = n0[todo]
         return out
 
 
@@ -340,9 +346,11 @@ class Bead(HeightField):
     def _local(self, qs):
         n = len(qs)
         nrm = self._normal_s(qs)
-        x, y, zq = qs[:, 0], qs[:, 1], qs[:, 2]
+        x, y = qs[:, 0], qs[:, 1]
         new = self.H(x) * self._prof(y, self.wb)
-        on_new = (np.abs(y) < self.wb / 2) & (zq > -1e-3)
+        # on the new layer wherever it has height (fix of 2026-12-18, from the second code review: a test on z > 0
+        # labeled the pool's sides solid in wall mode, where the new layer sits on the old one's parabola, below 0)
+        on_new = (np.abs(y) < self.wb / 2) & (new > 1e-6)
         if self.mode == "pad":
             prev = self.h * self._prof(y + self.hatch, self.wb)
             on_new &= new >= prev - 1e-9

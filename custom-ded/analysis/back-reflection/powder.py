@@ -130,7 +130,8 @@ class PowderLayer(Work):
         wcur = w.copy()
         alive = np.ones(len(w), bool)
         out_p, out_d, out_w = [], [], []
-        for _ in range(40):
+        for _ in range(400):           # passes: hits, side wraps and exits (40 was too few once wraps counted;
+                                       # fix of 2026-12-18, from the second code review)
             idx = np.nonzero(alive)[0]
             if len(idx) == 0:
                 break
