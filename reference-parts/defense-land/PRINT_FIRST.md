@@ -65,7 +65,7 @@ same paths: `<slug>/print/<piece>.step` and `.stl`. The cut faces are flat.
 | 7 | [MT-LB fastener (Finnish Defence Forces)](fdf-mt-lb-fastener-lpbf/RECONSTRUCTION.md) | C | printed by LPBF in a batch of 20, examined and installed on an MT-LB (2018 study, reported 2022) | [back wall, 42 x 11 x 40 mm](fdf-mt-lb-fastener-lpbf/print/back-wall-42x11x40.png) | T3 | an LPBF field spare at full size, lying on its back: the upright wall with its two small holes and rounded corners, and the root of the rib |
 | 8 | [M109 specialist bolt tool (Project Convergence 2022)](spee3d-pc22-m109-specialist-bolt-tool/RECONSTRUCTION.md) | C | designed, printed and heat treated in the field at Project Convergence 2022 | [socket ring segment, 31 x 47 x 11 mm](spee3d-pc22-m109-specialist-bolt-tool/print/ring-segment-55x47x11.png) | T3 | a thick aluminum section with two hex flats: distortion and flatness |
 | 9 | [BDR&F four-lug bearing cover (Rock Island Arsenal JMTC)](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md) | C | a Battle Damage Repair and Fabrication part for temporary use, made at RIA-JMTC (photographed 2024) | [lug strip, 47 x 57 x 11 mm](ria-jmtc-bdrf-four-lug-bearing-cover/print/lug-strip-47x57x11.png) | T3 | a full-size radial strip: the bore's edge, the flange with the foot of the machined spigot, and a lug with its bolt hole |
-| 10 | [Titanium cable guard (GDLS with GE Additive)](gdls-titanium-cable-guard-ebm/RECONSTRUCTION.md) | C | moving from prototype to production for a US ground combat vehicle (2019) | [whole part at 0.17x, 29 x 14 x 16 mm](gdls-titanium-cable-guard-ebm/print/whole-part-0.17x.png) | D40 | a bent thin-walled tube (about 0.5 mm wall at this scale) on a flanged base, built with no internal supports |
+| 10 | [Titanium cable guard (GDLS with GE Additive)](gdls-titanium-cable-guard-ebm/RECONSTRUCTION.md) | C | transitioned to production for a US ground combat vehicle (2019) | [whole part at 0.17x, 29 x 14 x 16 mm](gdls-titanium-cable-guard-ebm/print/whole-part-0.17x.png) | D40 | a bent thin-walled tube (about 0.5 mm wall at this scale) on a flanged base, built with no internal supports |
 
 Also cut and ready:
 - the [Land Rover alternator mount's foot slice, 108 x 45 x 11 mm](land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/print/foot-slice-108x45x11.png)
@@ -181,8 +181,8 @@ armor panel (a flat 7.3 mm plate), the Humvee lift baseplate (its floor, rim, ri
    Excellence: printed, then machined on its spigot and bore. TACOM approves BDR&F parts for temporary use.
    - The lug strip is full size: flange, spigot foot, lug and bolt hole. The model is scaled from the thumb of the
      soldier holding it in DVIDS's photo.
-10. **GDLS titanium cable guard.** One EBM part replaced an 18-piece steel assembly; GDLS said it was moving to
-    production in 2019.
+10. **GDLS titanium cable guard.** One EBM part replaced an 18-piece welded steel assembly and weighs 85 % less;
+    GDLS said in 2019 that it had moved the guard to production.
     - At 0.17x its tube wall comes down to about 0.5 mm.
 
 ## What was left out, and why
