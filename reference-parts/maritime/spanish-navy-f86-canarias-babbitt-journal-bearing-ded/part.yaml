@@ -1,156 +1,195 @@
 slug: spanish-navy-f86-canarias-babbitt-journal-bearing-ded
-part: Shaft-line journal bearing of the frigate Canarias (F-86), Babbitt lining redeposited by wire-laser DED on
-  an AISI 316 shell
+part: Propulsion shaft-line bearing shell (lower half) of the frigate Canarias (F-86), Babbitt lining redeposited
+  by wire-laser DED
 catalog_id: spanish-navy-f86-canarias-babbitt-journal-bearing-ded
-generated_utc: '2026-12-17T22:57:59Z'
+generated_utc: '2026-12-18T07:54:38Z'
 fidelity:
-  grade: D
-  reason: S1 states the lining (about 2 mm, beads 2 x 4 mm, 40 % overlap) and the shell alloy but not the bearing's
-    size; the 320 mm bore and length are a typical size for a frigate shaft line, drawn as a one-piece bush with
-    flange.
+  grade: B
+  reason: 'S3''s Figure 1 is a dimensioned drawing: the bore (280.32 mm), body (332.16 mm) and rib (412.36 mm) diameters,
+    the 585 mm length, the 452 mm lined length and the 28 mm flanges come from it. The drawing is schematic (not
+    to scale), and the rib count and width, flange width, bolt holes and notch depth are read off its unscaled 3D
+    view.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: Wire-laser DED (Meltio), Babbitt on an AISI 316 shell, machined to the bore
+process: Wire-laser DED (Meltio) of tin Babbitt on the steel shell, then machined to the bore
 material: 316L
 sources:
   S1:
-    title: Wire-laser DED remetalization of Babbitt shaft-line bearings, frigate Canarias (F-86)
-    org: Progress in Additive Manufacturing 11:11707-11722 (Spanish Navy, Meltio and research partners)
+    title: Repair and remetalization of naval journal bearings using DED-Lw (Diaz de Baldasano et al.)
+    org: Progress in Additive Manufacturing 11:11707-11722
     date: 2026-10
     url: https://doi.org/10.1007/s40964-026-01952-w
     license: copyrighted, cited only
-    used_for: Babbitt (about 89 Sn, 3 Cu wt%) on an AISI 316 shell, coating about 2 mm, beads about 2 x 4 mm with
-      40 % overlap, 1.6 mm wire; sea trial 88-131 rpm, bearing 46-48 C (limit 121 C)
+    used_for: 'the journal version of S3: Babbitt (about 89 Sn, 3 Cu wt%) by DED-Lw, coating about 2 mm, sea trial
+      88-131 rpm, 46-48 C'
   S2:
     title: Edison literature summary, more parts (Asia, offshore, repair)
     org: Edison Scientific (this repo; edison/more-parts-asia-offshore-repair/answer.md)
     date: '2026-12-17'
-    url: https://doi.org/10.1007/s40964-026-01952-w
+    url: edison/more-parts-asia-offshore-repair/answer.md
     license: search summary (this repo)
     used_for: table row and paragraph on Canarias; no bearing dimensions
+  S3:
+    title: Repair and remetalization of naval journal bearings using DED-Lw (preprint, version 1)
+    org: Research Square
+    date: '2026-03-20'
+    url: https://doi.org/10.21203/rs.3.rs-8801170/v1
+    license: CC BY 4.0
+    used_for: 'Figure 1, a dimensioned drawing: (b) diameters 280.32, 332.16 and 412.36 mm and a 47.44 mm offset;
+      (c) section A-A, lengths 585.00 and 452.00 mm, 28.00 mm, and 170.00, 40.00 and 20.00 mm along the flange;
+      (a) a 3D view of a half shell with outer ribs and bolted split-line flanges. Section 2.1.3: a semi-cylindrical
+      bearing shell from a Santa Maria-class (F-80) frigate; section 3.3: installed aboard F-86 Canarias, ultrasonic
+      (ISO 16811), radial loads, Prussian blue (API 686), sea trial 8 July 2025 at 88-131 rpm, 46-48 C against a
+      121 C limit'
+  S4:
+    title: 'Edison literature search: published dimensions for grade D maritime parts (wave 6)'
+    org: Edison Scientific (this repo)
+    date: '2026-12-18'
+    url: edison/d-grade-part-dimensions/answer.md
+    license: search summary (this repo)
+    used_for: 'part 8: points to Figure 1 of S1/S3 and lists its numbers'
 dimensions:
   bore:
-    value: 320.0
+    value: 280.32
     unit: mm
-    source: 'est.: finished bore of a frigate shaft-line bearing; shaft about 300 mm for a 4 MW-class twin-shaft
-      frigate at 88-131 rpm (S1 gives the speeds only)'
-    uncertainty: +-25 %
+    source: 'S3 Fig. 1b: diameter 280.32 mm, the bore (our reading: the finished Babbitt bore after machining)'
+    uncertainty: +-0.5 mm
+  body_od:
+    value: 332.16
+    unit: mm
+    source: 'S3 Fig. 1b: diameter 332.16 mm (our reading: the shell body''s outside, the hatched wall in the end
+      view)'
+    uncertainty: +-2 mm
+  rib_od:
+    value: 412.36
+    unit: mm
+    source: 'S3 Fig. 1b: diameter 412.36 mm (our reading: the outer ribs seen beyond the section)'
+    uncertainty: +-2 mm
   length:
-    value: 320.0
+    value: 585.0
     unit: mm
-    source: 'est.: L/D about 1 for a slow-speed Babbitt journal bearing'
-    uncertainty: +-25 %
+    source: 'S3 Fig. 1c: overall length 585.00 mm'
+    uncertainty: +-1 mm
+  lined_length:
+    value: 452.0
+    unit: mm
+    source: 'S3 Fig. 1c: 452.00 mm (our reading: the Babbitt-lined bore length, centered)'
+    uncertainty: +-5 mm
+  flange_t:
+    value: 28.0
+    unit: mm
+    source: 'S3 Fig. 1c: 28.00 mm (our reading: thickness of the split-line flanges)'
+    uncertainty: +-2 mm
   babbitt_t:
     value: 2.0
     unit: mm
-    source: 'S1 text: coating about 2 mm thick (finished lining after machining, our reading)'
+    source: 'S3 section 2.1.3: coating about 2 mm thick before final machining'
     uncertainty: +-0.5 mm
-  shell_t:
-    value: 30.0
+  flange_r:
+    value: 236.0
     unit: mm
-    source: 'est.: AISI 316 shell wall under the lining'
-    uncertainty: +-10 mm
-  flange_od:
-    value: 520.0
-    unit: mm
-    source: 'est.: mounting flange of the shell'
-    uncertainty: +-20 %
-  flange_t:
-    value: 30.0
-    unit: mm
-    source: 'est.: flange thickness'
-    uncertainty: +-10 mm
-  n_bolts:
-    value: 8
+    source: 'est.: outer edge of the split-line flanges, from their proportion to the ribs in S3 Fig. 1b (the drawing
+      is not to scale)'
+    uncertainty: +-15 mm
+  n_ribs:
+    value: 4
     unit: count
-    source: 'est.: bolts on the flange'
-    uncertainty: +-2
-  bolt_d:
-    value: 26.0
+    source: 'est.: ribs counted in S3 Fig. 1a''s 3D view'
+    uncertainty: +-1
+  rib_w:
+    value: 30.0
     unit: mm
-    source: 'est.: M24 clearance'
-    uncertainty: +-2 mm
-  oil_groove_w:
-    value: 24.0
+    source: 'est.: rib width (not dimensioned in S3)'
+    uncertainty: +-10 mm
+  notch_x:
+    value: 170.0
     unit: mm
-    source: 'est.: axial oil distribution groove in the lining at the top'
+    source: 'S3 Fig. 1c: 170.00 mm from the end to the flange feature (our reading: a notch in each flange)'
+    uncertainty: +-5 mm
+  notch_w:
+    value: 40.0
+    unit: mm
+    source: 'S3 Fig. 1c: 40.00 mm (our reading: the notch width)'
+    uncertainty: +-5 mm
+  notch_d:
+    value: 15.0
+    unit: mm
+    source: 'est.: notch depth into the flange (not dimensioned)'
     uncertainty: +-8 mm
-  oil_port_d:
-    value: 16.0
+  n_bolts:
+    value: 3
+    unit: count
+    source: 'est.: holes per flange in S3 Fig. 1a (two near one end, one at the other)'
+    uncertainty: +-1
+  bolt_d:
+    value: 22.0
     unit: mm
-    source: 'est.: lube oil feed hole through the shell'
+    source: 'est.: bolt hole diameter (not dimensioned)'
     uncertainty: +-4 mm
-  bead_h:
-    value: 2.0
-    unit: mm
-    source: 'S1 text: beads about 2 mm high'
-    uncertainty: +-0.2 mm
-  bead_w:
-    value: 4.0
-    unit: mm
-    source: 'S1 text: beads about 4 mm wide, 40 % overlap'
-    uncertainty: +-0.3 mm
 plausible_features:
-- bore 320 mm, length 320 mm, shell wall, flange and bolts (S1 gives none)
-- axial oil groove and the feed hole
-- shell material 316L stands for AISI 316; the lining (89 Sn, 3 Cu Babbitt, about 7.4 g/cm3) is modeled in the same
-  solid
+- which feature each diameter and length labels (our reading of Fig. 1, stated per dimension)
+- 4 ribs 30 mm wide, the flanges' outer edge at 236 mm from the axis, 3 bolt holes of 22 mm per flange, a 15 mm
+  deep notch
+- material key 316L for the shell (S3 uses AISI 316 as its substrate; the real shell's alloy is not stated separately);
+  the Babbitt (about 7.4 g/cm3) is modeled in the same solid
 pins_down:
-- 'a plain journal bearing of the shaft line: a steel shell with a thin tin Babbitt sliding layer (S1)'
-- the lining is about 2 mm thick, laid in beads about 2 mm high and 4 mm wide with 40 % overlap from 1.6 mm wire
-  (S1)
-- sea trial July 2025 at 88-131 rpm, 46-48 C against a 121 C limit (S1)
+- a semi-cylindrical (half) bearing shell of a propulsion shaft line, with a tin Babbitt sliding layer (S3 2.1.3)
+- bore 280.32 mm, body 332.16 mm and ribs 412.36 mm in diameter, 585 mm long, lined for 452 mm, 28 mm split-line
+  flanges (S3 Fig. 1)
+- lining about 2 mm, deposited from 1.6 mm wire in beads about 2 x 4 mm with 40 % overlap (S3 2.1)
+- installed aboard Canarias; sea trial 8 July 2025 at 88-131 rpm, 46-48 C against a 121 C limit (S3 3.3)
 still_guessed:
-- bearing bore, length and shell geometry
-- whether the real bearing is split
-- oil groove layout
+- rib count and width
+- flange width, bolt holes and notch depth
+- the 47.44 mm offset in Fig. 1b (perhaps a pin or oil hole), not modeled
+- the upper half, which S3 does not describe
 model:
   bbox_mm:
-  - 519.677
-  - 519.838
-  - 320.0
-  volume_mm3: 14059672.0
+  - 585.0
+  - 472.0
+  - 205.928
+  volume_mm3: 11938436.1
   valid_solid: true
-  mass_g_in_original_material: 111774.4
-  mass_g_in_AlSi10Mg: 37539.3
-  stl_triangles: 3124
+  mass_g_in_original_material: 94910.6
+  mass_g_in_AlSi10Mg: 31875.6
+  stl_triangles: 2816
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0344
+      scale: 0.0534
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 519.68
-      - 519.84
-      height_mm: 320.0
+      - 585.0
+      - 472.0
+      height_mm: 205.93
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0469
+      scale: 0.0476
       up_axis: z
-      footprint_dia_mm: 520.0
-      height_mm: 320.0
+      footprint_dia_mm: 751.67
+      height_mm: 205.93
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.04
-      up_axis: z
-      footprint_dia_mm: 520.0
-      height_mm: 320.0
+      scale: 0.0318
+      up_axis: y
+      footprint_dia_mm: 620.19
+      height_mm: 472.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0469
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0534
   fine_features:
-  - 'smallest wall 0.0938 mm at 0.0469 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.75 mm at 0.0469 scale: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: does not fit full size; best is 0.0469x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.107 mm at 0.0534 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0534x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: spanish-navy-f86-canarias-babbitt-journal-bearing-ded.step
   stl: spanish-navy-f86-canarias-babbitt-journal-bearing-ded.stl
   render: render.png
-notes: 'The part is a repair: the Babbitt volume in the solid (the 2 mm sleeve) is what the Meltio head deposited,
-  redone from the centrifugally cast lining (S1). Material key 316L stands for the AISI 316 shell; the Babbitt (about
-  7.4 g/cm3) is lighter, so the mass is slightly high.'
-section_suggestion: a full-size 11 mm axial slice of the lining and shell wall (about 110 mm of the 320 mm arc)
-  fits T3 and tests a 2 mm Babbitt-thin wall on a steel backing
+notes: 'The part is a repair: the Babbitt volume in the solid (the 2 mm lining) is what the Meltio head deposited,
+  replacing the centrifugally cast lining (S3). Canarias (F-86) is a Santa Maria-class (F-80) frigate, which is
+  how S3 identifies the bearing. Material key 316L stands for the steel shell; the Babbitt is lighter, so the mass
+  is slightly high.'
+section_suggestion: 'a full-size 11 mm-thick slice across the wall at the bottom of the shell (2 mm lining, 24 mm
+  shell, 40 mm rib: about 66 x 100 mm) fits T3 and tests the thin lining on a thick backing'

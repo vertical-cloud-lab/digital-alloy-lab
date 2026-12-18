@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 100 cataloged parts, each with a reconstruction (grade B 3, C 34, D 63; the aerospace catalog is 59 % grade D, this one 63 %), 22 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, five Edison literature waves, and the STEP and STL files on the draft release (below). Work continues in [PR 614](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/614).
+**Status (18 December 2026):** 100 cataloged parts, each with a reconstruction (grade B 4, C 34, D 62; the aerospace catalog is 59 % grade D, this one 62 %), 22 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, five Edison literature waves, and the STEP and STL files on the draft release (below). Work continues in [PR 614](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/614).
 <!-- status:end -->
 
 ## Layout
