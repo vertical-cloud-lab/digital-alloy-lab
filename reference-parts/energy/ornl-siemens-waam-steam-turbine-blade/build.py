@@ -112,7 +112,7 @@ part = Part(
     pins_down=["large rotating steam turbine blade, steel, WAAM with a robotic arm and Lincoln Electric wire-arc "
                "equipment (S1)", "12 h print, about two weeks to finish with machining (S1)", "mass over 25 lb (S1)"],
     still_guessed=["all dimensions", "root form", "the steel grade", "how much is machined away"],
-    min_wall=3.0, min_hole=None, section_axis="z", section_at=pf + 0.85 * L, view=(1.0, -1.3, 0.6),
+    min_wall=3.0, min_hole=None, section_axis="y", section_at=None, view=(1.0, -1.3, 0.6),
     role="Rotating blade of a steam turbine, here a prototype that ORNL printed with Siemens by wire arc AM in steel "
          "(about two weeks including machining, over 25 lb) to show that large blade forms can be built near net "
          "shape (S1).",

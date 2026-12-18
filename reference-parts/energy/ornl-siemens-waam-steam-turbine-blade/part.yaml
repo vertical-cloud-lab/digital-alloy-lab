@@ -1,7 +1,7 @@
 slug: ornl-siemens-waam-steam-turbine-blade
 part: ORNL/Siemens wire-arc AM steam turbine blade (steel), as built and ready to machine
 catalog_id: ornl-siemens-waam-steam-turbine-blade
-generated_utc: '2026-12-18T03:19:33Z'
+generated_utc: '2026-12-18T03:25:08Z'
 fidelity:
   grade: D
   reason: ORNL states the mass (over 25 lb), the material class, the process and the times, with photos but no dimension;
