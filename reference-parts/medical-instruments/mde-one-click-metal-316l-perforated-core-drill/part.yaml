@@ -1,0 +1,148 @@
+slug: mde-one-click-metal-316l-perforated-core-drill
+part: 316L core drill for tissue sampling with a perforated cup (printed by One Click Metal for MDE)
+catalog_id: mde-one-click-metal-316l-perforated-core-drill
+generated_utc: '2026-12-18T11:41:09Z'
+fidelity:
+  grade: D
+  reason: S1 gives the alloy (316L), the use and the 6-hour build, and its photo shows the shape, but no size or
+    scale is published. The shape follows the photo; every size comes from an assumed 2.35 mm shank and is an estimate,
+    as are the hole count and the wall.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: One Click Metal showcases surgical tools made with Additive Manufacturing
+    org: Metal AM magazine
+    date: '2026-01-06'
+    url: https://www.metal-am.com/one-click-metal-showcases-surgical-tools-made-with-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2026-01-09 (metal-am.com refuses the runner): a 316L stainless
+      steel core drill for MDE, additively made in 6 hours; core drills take cylindrical specimens for histological
+      examination; MDE chose AM for the complex cutting edges and internal geometry; one photo (no scale): a cup
+      with a solid top and a side wall perforated by staggered rows of rounded holes, on a central shank'
+dimensions:
+  shank_d:
+    value: 2.35
+    unit: mm
+    source: 'est.: the common straight-handpiece shank size, assumed; it sets the photo''s scale at 13.2 px/mm'
+    uncertainty: +-0.7 mm
+  shank_len:
+    value: 14.4
+    unit: mm
+    source: 'S1 photo, est. scale: about 190 px'
+    uncertainty: +-5 mm
+  cup_od:
+    value: 11.0
+    unit: mm
+    source: 'S1 photo, est. scale: 145 px'
+    uncertainty: +-3.5 mm
+  cup_h:
+    value: 8.2
+    unit: mm
+    source: 'S1 photo, est. scale: about 108 px'
+    uncertainty: +-2.5 mm
+  wall:
+    value: 0.6
+    unit: mm
+    source: 'est.: cup wall thickness (not visible)'
+    uncertainty: +-0.2 mm
+  top_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: thickness of the cup''s closed top'
+    uncertainty: +-0.4 mm
+  band_h:
+    value: 2.0
+    unit: mm
+    source: 'S1 photo, est. scale: solid band at the top of the side wall, about a quarter of its height'
+    uncertainty: +-0.7 mm
+  rim_h:
+    value: 0.5
+    unit: mm
+    source: 'S1 photo, est.: thin solid rim at the open (cutting) end'
+    uncertainty: +-0.3 mm
+  rows:
+    value: 6
+    unit: count
+    source: 'S1 photo: about 6 staggered rows of holes'
+    uncertainty: +-1
+  per_row:
+    value: 26
+    unit: count
+    source: 'S1 photo: about 13 holes across the front half'
+    uncertainty: +-3
+  hole_w:
+    value: 1.0
+    unit: mm
+    source: 'S1 photo, est. scale: hole width around the cup (about 13 px)'
+    uncertainty: +-0.3 mm
+  hole_h:
+    value: 0.6
+    unit: mm
+    source: 'est.: hole height, leaving webs of about 0.35 mm between the rows'
+    uncertainty: +-0.2 mm
+plausible_features:
+- every dimension, from the assumed shank
+- the cup hollow and open at the bottom, where the core enters
+- 26 holes in each of 6 rows, alternate rows shifted half a pitch
+- a 0.6 mm wall
+- LPBF as the process (One Click Metal makes LPBF machines; S1 does not name the process for this part)
+pins_down:
+- 316L stainless steel, additively made in 6 hours for MDE (S1)
+- a core drill that removes cylindrical tissue specimens for histological examination (S1)
+- 'the shape (S1 photo): a cup with a solid top band and a perforated side wall, on a central shank'
+still_guessed:
+- all dimensions
+- the cutting edge at the open end (not visible)
+- whether the holes cut (a rasp-like wall) or are windows
+- the cup's inside
+- the shank's fitting
+model:
+  bbox_mm:
+  - 11.0
+  - 11.0
+  - 22.6
+  volume_mm3: 254.5
+  valid_solid: true
+  mass_g_in_original_material: 2.0
+  mass_g_in_AlSi10Mg: 0.7
+  stl_triangles: 152420
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 11.0
+      - 22.6
+      height_mm: 11.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3636
+      up_axis: y
+      footprint_dia_mm: 23.99
+      height_mm: 11.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.867
+      up_axis: x
+      footprint_dia_mm: 23.99
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: mde-one-click-metal-316l-perforated-core-drill.step
+  stl: mde-one-click-metal-316l-perforated-core-drill.stl
+  render: render.png
+section_suggestion: the whole drill at full size, standing on its cup
