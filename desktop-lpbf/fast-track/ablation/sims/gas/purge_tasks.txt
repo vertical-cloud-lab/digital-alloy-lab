@@ -1,0 +1,12 @@
+# task bed vent inlet lpm t_end res np
+base_door_dif_20 d40 door diffuser 20 720 coarse 16
+base_door_dif_10 d40 door diffuser 10 1200 coarse 16
+G2_door_bare_20 d40 door bare 20 720 coarse 16
+G2_door_bare_10 d40 door bare 10 1200 coarse 16
+G1_none_dif_20 d40 none diffuser 20 900 coarse 16
+G1_none_dif_10 d40 none diffuser 10 1500 coarse 16
+G1G2_none_bare_20 d40 none bare 20 900 coarse 16
+G1G2_none_bare_10 d40 none bare 10 1500 coarse 16
+ref_wall_dif_20 d40 wall diffuser 20 720 coarse 16
+fine_door_dif_20 d40 door diffuser 20 720 medium 32
+fine_wall_dif_20 d40 wall diffuser 20 720 medium 32

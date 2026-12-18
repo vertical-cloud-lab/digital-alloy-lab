@@ -403,15 +403,11 @@ def geometry(case, zb):
     geo = J.g3_geometry(extra)
     if case.get("no_front_knee"):
         # BOM row 3 (B0002): ten 30-2565 45-degree supports = B10's eight base knee braces + the two front gantry knee braces
-        keep, drop = [], []
-        for g_ in geo["G"]:
-            if g_["kind"] == "brace" and g_["name"].startswith("knee brace") and g_["env"][0] == "cyl" and \
-                    0.5 * (g_["env"][1][0][1] + g_["env"][1][1][1]) < 0:
-                drop.append(g_["name"])
-            else:
-                keep.append(g_)
-        print("  front knee braces removed:", drop, flush=True)
-        assert len(drop) == 2, drop
+        kn = [g_ for g_ in geo["G"] if g_["kind"] == "brace" and g_["name"].startswith("knee brace")]
+        drop = [g_["name"] for g_ in kn[-2:]]      # the two front knee braces are the last brace solids g3_geometry appends
+        print("  front knee braces removed:", drop, [0.5 * (g_["env"][1][0][1] + g_["env"][1][1][1]) for g_ in kn[-2:]], flush=True)
+        assert all(0.5 * (g_["env"][1][0][1] + g_["env"][1][1][1]) < 0 for g_ in kn[-2:])
+        keep = [g_ for g_ in geo["G"] if g_["name"] not in drop]
         geo["G"] = keep
     if case.get("no_plates"):
         eq45 = S.equivalent_tube(S.I_TSLOT45, S.A_TSLOT45, s=45.0)

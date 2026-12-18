@@ -99,7 +99,7 @@ def main():
     for A in (0.14, 0.199):
         for T0 in (25.0, 200.0):
             key = f"A{A}_T{T0:g}"
-            m = mp.pv_map(MAT, A, T0, LAYER * 1e-3, HATCH * 1e-3, w0=W0, P_grid=P_GRID, v_grid=V_GRID)
+            m = mp.pv_map(MAT, A, T0, LAYER, HATCH, w0=W0, P_grid=P_GRID, v_grid=V_GRID)
             res["maps"][key] = window(m)
             arrays[key] = dict(lof=m["lof"].tolist(), keyhole=m["keyhole"].tolist(), balling=m["balling"].tolist())
             res["point"][key] = point(A, T0, P_FT, V_FT)

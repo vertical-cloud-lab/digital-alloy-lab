@@ -7,7 +7,7 @@ module load apptainer 2>/dev/null
 W=$(readlink -f .); CASE=$W/case
 $ABL_PY $ABL_RUN/gas/make_variant.py --cfd $ABL_CODE/desktop-lpbf/fast-track/analysis/cfd --geom $ABL_RUN/gas/geom/$BED --out $CASE \
   --vent $VENT --inlet $INLET --lpm $LPM --res $RES --t-end $TEND || exit 2
-SOLVE='mpirun -np '$NP' rhoReactingBuoyantFoam -parallel'
+SOLVE='mpirun --oversubscribe -np '$NP' rhoReactingBuoyantFoam -parallel'
 apptainer exec --bind $W:$W $OF_SIF bash -c '. /usr/lib/openfoam/openfoam2506/etc/bashrc; export TMPDIR=/tmp OMPI_MCA_btl_vader_single_copy_mechanism=none; set -x; cd '$CASE'
 blockMesh > log.blockMesh 2>&1; surfaceFeatureExtract > log.surfaceFeatureExtract 2>&1
 snappyHexMesh -overwrite > log.snappyHexMesh 2>&1; topoSet > log.topoSet 2>&1
