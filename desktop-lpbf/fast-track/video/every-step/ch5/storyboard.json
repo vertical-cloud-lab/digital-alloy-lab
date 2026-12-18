@@ -6,11 +6,11 @@
    "id": "5.0001",
    "section": "Opening",
    "heading": "Installation in CB 154",
-   "say": "Chapter 5: installation in CB 154. It connects FT-1 to the room and the building. Anything still open with Facilities, the LSO or EHS shows as a gap.",
+   "say": "Chapter five: installation in CB 154. It ties FT-1 to the room and the building: the bench, the laser's lift, the circuits, the chiller and the argon cylinder. Anything still open with Facilities, EHS or the LSO shows as a red gap.",
    "visual": {
     "type": "title",
-    "text": "Installation in CB 154",
-    "sub": "The bench and its anchors, the fiber mast, building chilled water, the circuits and the room's safety kit. Every open question is shown as a gap."
+    "text": "5 · Installation in CB 154",
+    "sub": "The bench and its opening, anchoring, the lift, the 208 V circuit, the chiller, the cylinder. Every open question is shown as a gap."
    },
    "facts": [],
    "gap": "",
@@ -19,83 +19,156 @@
   {
    "id": "5.0002",
    "section": "Opening",
-   "heading": "When these steps happen, against the build",
-   "say": "FT-1 is built on this bench, in this room, so these steps weave through chapter 3's build. The bench is anchored first; power and water come before the laser first emits.",
+   "heading": "What changed since v1",
+   "say": "Since v1, almost every installation step changed. The bench is the room's own, if it passes, with an opening cut for the build drive. A chiller replaces the building water loop. The laser gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon cylinder.",
    "visual": {
     "type": "table",
-    "title": "Installation steps and when they happen (mock schedule)",
+    "title": "Installation, v1 against v2",
+    "cols": [
+     "",
+     "v1 (Dec 13)",
+     "v2 (now)"
+    ],
+    "rows": [
+     [
+      "Bench",
+      "buy Global's 72 × 36 in. bench",
+      "CB 154's own, if it passes 8 checks"
+     ],
+     [
+      "Bench top",
+      "through-bolts only",
+      "+ a 141 × 117 mm opening for the drive"
+     ],
+     [
+      "Frame target",
+      "60 Hz head-to-bed",
+      "set by the floor: 25–40 Hz"
+     ],
+     [
+      "Laser circuit",
+      "208/240 V, 15 A, requested",
+      "208 V, 20 A two-pole, Facilities adding it"
+     ],
+     [
+      "Cooling",
+      "building chilled-water loop",
+      "TEYU CW-6000DN chiller; the loop later"
+     ],
+     [
+      "Argon",
+      "two cylinders on a stand",
+      "one cylinder, the booth's third spot"
+     ],
+     [
+      "Laser lift",
+      "not planned",
+      "a lift cart and three people"
+     ],
+     [
+      "Anchors, torques, level",
+      "gaps",
+      "answered (PR 500)"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    500,
+    517,
+    562
+   ],
+   "min_s": 11
+  },
+  {
+   "id": "5.0003",
+   "section": "Opening",
+   "heading": "When these steps happen",
+   "say": "The order matters more than the dates. The bench and floor checks come first, because they decide the bench. Facilities expects the laser's circuit before the end of the year. The chiller and the room's oxygen monitor must be in before the laser first emits and the first cylinder arrives.",
+   "visual": {
+    "type": "table",
+    "title": "The installation's order (dates: PR 562's schedule and estimates)",
     "cols": [
      "Step",
      "When"
     ],
     "rows": [
      [
-      "Requests to the LSO, EHS, Facilities",
-      "day 0"
+      "Bench and floor checks (PR 562 §D)",
+      "now"
      ],
      [
-      "Measure the room; the electrician's visit",
-      "week 0–1"
+      "Facilities' walkthrough of CB 154",
+      "Dec 17 (done)"
      ],
      [
-      "Bench in, leveled, anchored (B1, B7)",
+      "Circuits A (208 V) and C (the chiller)",
+      "before the year's end (Facilities)"
+     ],
+     [
+      "BYU's shops closed",
+      "Dec 18 – Jan 5"
+     ],
+     [
+      "Bench placed, opening cut, leveled, anchored",
       "before S1's first bolt"
      ],
      [
-      "Frame held to the bench (B2, B3, B10)",
-      "S1, once the frame is level"
-     ],
-     [
-      "Laser on the bench and chocked (B4, B8)",
+      "Laser onto the bench, chocked",
       "S1"
      ],
      [
-      "Cabinet stand plates and table (B9)",
-      "S1, before the cabinet hangs"
+      "Chiller hooked up and commissioned",
+      "before the laser emits (S2)"
      ],
      [
-      "Fiber mast: base plate, wall tie (B5)",
-      "S1"
+      "Room O₂ monitor mounted; then the cylinder",
+      "before the first argon"
      ],
      [
-      "Circuit A live; LSO approval",
-      "end of week 2"
-     ],
-     [
-      "Water: loop (or chiller) running",
-      "before the laser emits, S2"
-     ],
-     [
-      "Signs and safety kit; argon; powder",
-      "S2; week 3; week 4"
+      "First tracks, shallow Ø40",
+      "about Jan 14"
      ]
     ],
     "tags": [
+     "source",
+     "source",
+     "estimate",
+     "source",
      "estimate",
      "estimate",
      "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
+     "source",
      "estimate"
     ]
    },
    "facts": [],
    "gap": "",
-   "min_s": 11
+   "prs": [
+    500,
+    562
+   ],
+   "min_s": 10
   },
   {
-   "id": "5.0003",
+   "id": "5.0004",
    "section": "Opening",
-   "heading": "CB 154: the lab's powder room",
-   "say": "CB 154 is the lab's powder room, with a 2026 enclosure and the gas atomizer inside. The floor plan places no equipment, so every position here is assumed.",
+   "heading": "CB 154 as the design assumes it",
+   "say": "In plan: the laser at the bench's left end, the machine in the middle over the drive's opening, the cabinet on the right. The chiller stands on the floor, but where is not set yet, and neither is the wall behind the bench.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-cooling.png",
-    "caption": "The room as the CAD assumes it: the atomizer (gray), the bench, the skid"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/plan-v2.png"
    },
    "facts": [
     {
@@ -104,615 +177,749 @@
      "tag": "source"
     },
     {
-     "k": "Renovation",
-     "v": "work order R4939 (2026)",
-     "tag": "source"
-    },
-    {
      "k": "Enclosure air",
-     "v": "337–391 CFM, 15–18.5 changes an hour",
+     "v": "337–391 CFM, MERV 13",
      "tag": "source"
     },
     {
-     "k": "Atomizer",
-     "v": "400 V 3-phase, 32 A; about 300 kg",
+     "k": "Bench top",
+     "v": "72 × 36 in., at 36 in.",
      "tag": "source"
     },
     {
-     "k": "Layout",
-     "v": "assumed: the plan places no equipment",
+     "k": "Wall gap",
+     "v": "146 mm (assumed)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Opening",
+     "v": "141 × 117 mm, under the bed",
+     "tag": "model"
+    },
+    {
+     "k": "Chiller's place",
+     "v": "not set",
      "tag": "gap"
     }
    ],
-   "gap": "Not measured: the room's layout. The public floor plan places no equipment"
+   "gap": "Not measured: the wall behind the bench, and where the chiller and the cylinder stand",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "5.0004",
+   "id": "5.0005",
    "section": "Before it comes in",
-   "heading": "Four requests go out on day 0",
-   "say": "Four requests go out on day 0, from a BYU account: to the LSO, to EHS and the Fire Marshal, to Facilities, and to Purchasing. None has been sent yet.",
+   "heading": "Facilities walked CB 154 on Dec 17",
+   "say": "Facilities walked the room with the lab on December 17. A new 208 volt single-phase circuit is feasible before the end of the year, through an existing conduit, for about $1,000 and a day of work. 240 volts would need a transformer, so 208 is the design voltage.",
    "visual": {
     "type": "list",
-    "title": "The day-0 requests (day0/README.md)",
+    "title": "Facilities' walkthrough (PR 500, power.md §2a)",
     "rows": [
      {
-      "text": "Laser safety (BYU Risk Management and Safety)",
-      "value": "the LSO"
+      "text": "A new 208 V single-phase circuit: feasible",
+      "value": "before the year's end",
+      "tag": "source"
      },
      {
-      "text": "Aluminum powder and argon",
-      "value": "EHS, Fire Marshal"
+      "text": "It runs inside the enclosure, in an existing conduit"
      },
      {
-      "text": "The laser's circuit; chilled water",
-      "value": "Facilities"
+      "text": "Cost and time (Facilities' estimate)",
+      "value": "about $1,000, a day",
+      "tag": "estimate"
      },
      {
-      "text": "Can eBay listings go on a purchasing card?",
-      "value": "Purchasing"
+      "text": "Outside the $35,000 hardware cap",
+      "value": "Facilities' work",
+      "tag": "source"
      },
      {
-      "text": "Status: drafted in the repo, not sent",
-      "value": "gap",
-      "tag": "gap"
+      "text": "220 or 240 V would need a transformer: 208 V it is"
+     },
+     {
+      "text": "Facilities picks the receptacle",
+      "value": "L6-20R suggested",
+      "tag": "source"
+     },
+     {
+      "text": "The room's 208 V twist-lock: in the sink's backsplash"
      }
     ]
    },
    "facts": [
     {
-     "k": "Who sends",
-     "v": "a person the lab names, from a BYU account",
+     "k": "Who",
+     "v": "Facilities, with the lab",
      "tag": "source"
     },
     {
      "k": "When",
-     "v": "day 0",
-     "tag": "estimate"
+     "v": "2026-12-17",
+     "tag": "source"
     },
     {
-     "k": "Sent so far",
-     "v": "none",
-     "tag": "gap"
+     "k": "Laser label",
+     "v": "1/N/PE 200–240 V, 10 A",
+     "tag": "source"
+    },
+    {
+     "k": "Design voltage",
+     "v": "208 V",
+     "tag": "source"
     }
    ],
-   "gap": "Not sent yet: the LSO, EHS and Facilities requests (day0/README.md)"
+   "gap": "",
+   "prs": [
+    500
+   ],
+   "min_s": 8
   },
   {
-   "id": "5.0005",
+   "id": "5.0006",
    "section": "Before it comes in",
-   "heading": "The LSO's request",
-   "say": "The LSO gets the laser data, the interlocks and the hazard numbers. We ask whether the closed machine counts as Class 1, with open-box service on the guide laser only.",
+   "heading": "One work order, three things",
+   "say": "The request went on one work order: the laser's circuit on a 20 amp two-pole breaker, a lockable disconnect near the machine, and a dedicated 120 volt, 20 amp circuit for the chiller. This one-line shows every circuit and what it feeds.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/pr500-one-line.png",
+    "caption": "PR 500's power one-line (control/diagrams): circuits A, B, C, D and F (later)",
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0007",
+   "section": "Before it comes in",
+   "heading": "The industrial hygienist's cylinder rule",
+   "say": "The College's industrial hygienist allows at most two argon cylinders in the booth, not manifolded, without asking first. The atomizer has two, so FT-1's is a third. Ask in writing, and mount the room's oxygen monitor before FT-1's cylinder comes in.",
    "visual": {
     "type": "list",
-    "title": "Send, and ask (day0/README.md §1)",
+    "title": "Cylinders in CB 154 (PR 562 §C; PR 561 risk 1)",
     "rows": [
      {
-      "text": "Send: the description, laser data, interlocks"
+      "text": "The rule (Oct 8 email)",
+      "value": "≤ 2 cylinders, not manifolded",
+      "tag": "source"
      },
      {
-      "text": "Send: the hazard numbers (lso-numbers.md)"
+      "text": "No dewar; no O₂ detection needed under that rule"
      },
      {
-      "text": "Ask: registration, SOP template, training"
+      "text": "The atomizer's cylinders in the booth",
+      "value": "2",
+      "tag": "source"
      },
      {
-      "text": "Ask: Class 1 in operation? which measurement?"
+      "text": "FT-1's one cylinder (B0247, qty 1 of 2)",
+      "value": "the third",
+      "tag": "source"
      },
      {
-      "text": "Ask: open-box service on the guide laser only?"
+      "text": "Ask: a third cylinder, not manifolded, with an OX-6"
      },
      {
-      "text": "Ask: eyewear; is the room a controlled area?"
+      "text": "A fourth, on a header (T3, 3 bars)",
+      "value": "later",
+      "tag": "source"
      },
      {
-      "text": "Ask: NOTICE sign, or the lit door sign?"
+      "text": "If EHS says no: no FT-1 argon until one leaves"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Status",
+     "v": "pending EHS, not answered",
+     "tag": "gap"
+    },
+    {
+     "k": "Room O₂ monitor",
+     "v": "OX-6 (S4), $553.50, now",
+     "tag": "source"
+    },
+    {
+     "k": "Asked by",
+     "v": "Sterling, Dec 17",
+     "tag": "source"
+    }
+   ],
+   "gap": "Open with EHS: a third argon cylinder in the booth",
+   "prs": [
+    517,
+    561,
+    562
+   ],
+   "min_s": 9
+  },
+  {
+   "id": "5.0008",
+   "section": "Before it comes in",
+   "heading": "What the LSO has asked for",
+   "say": "The LSO's email of December 16 asked for an emission light, signs, written alignment and maintenance procedures, training records, and lockout. PR 505 drafts them. Whether the closed machine counts as Class 1 is not ruled yet.",
+   "visual": {
+    "type": "list",
+    "title": "The LSO's asks, Dec 16 (PR 561's audit; PR 505)",
+    "rows": [
+     {
+      "text": "An emission light",
+      "value": "the panel lamp",
+      "tag": "source"
+     },
+     {
+      "text": "Signs",
+      "value": "S10, at the strip doors",
+      "tag": "source"
+     },
+     {
+      "text": "Written alignment and maintenance procedures",
+      "value": "P-06b, P-06d",
+      "tag": "source"
+     },
+     {
+      "text": "Alignment training and records",
+      "value": "P-06c",
+      "tag": "source"
+     },
+     {
+      "text": "Lockout and tagout",
+      "value": "P-06f",
+      "tag": "source"
+     },
+     {
+      "text": "Class 1 in operation",
+      "value": "not ruled",
+      "tag": "gap"
+     },
+     {
+      "text": "Interlocks as drawn",
+      "value": "PL c, not PL d (PR 500)",
+      "tag": "model"
      }
     ]
    },
    "facts": [
     {
      "k": "Laser",
-     "v": "IPG YLR-400-SM-EOS, used (L1)",
+     "v": "IPG YLR-400-SM-EOS, 400 W, 1070 nm",
      "tag": "source"
     },
     {
-     "k": "Output",
-     "v": "400 W CW at 1070 nm",
-     "tag": "source"
-    },
-    {
-     "k": "Class",
-     "v": "4, in a closed, interlocked box",
-     "tag": "source"
-    },
-    {
-     "k": "Needed by",
-     "v": "end of week 2",
+     "k": "LSO review",
+     "v": "5–15 working days",
      "tag": "estimate"
+    },
+    {
+     "k": "Drafts",
+     "v": "PR 505, not approved",
+     "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Open with the LSO: Class 1 in operation, and PL c with a daily proof test",
+   "prs": [
+    500,
+    505,
+    561
+   ],
    "min_s": 8
-  },
-  {
-   "id": "5.0006",
-   "section": "Before it comes in",
-   "heading": "The hazard numbers the LSO will check",
-   "say": "The bare beam is hazardous out to about 10 km, and through the lens to over 100 m. So it stays enclosed from fiber to plate, and eyewear needs optical density 5.3 or more.",
-   "visual": {
-    "type": "table",
-    "title": "lso_numbers.py: 400 W, 1070 nm, M² 1.1, f = 254 mm",
-    "cols": [
-     "Quantity",
-     "Value"
-    ],
-    "rows": [
-     [
-      "Eye exposure limit, 10 s or more",
-      "5.0 mW/cm²"
-     ],
-     [
-      "Focused spot",
-      "76 µm"
-     ],
-     [
-      "Peak irradiance at focus",
-      "1.8 × 10⁷ W/cm²"
-     ],
-     [
-      "Hazard distance, collimated beam",
-      "10.6 km"
-     ],
-     [
-      "Hazard distance, through the f-theta lens",
-      "162 m"
-     ],
-     [
-      "Hazard distance, diffuse off powder (ρ 0.5)",
-      "1.13 m"
-     ],
-     [
-      "Eyewear optical density, direct 400 W",
-      "≥ 5.3"
-     ],
-     [
-      "Energy before the beam stops, 20 ms relay",
-      "8.0 J"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model"
-    ]
-   },
-   "facts": [],
-   "gap": "",
-   "min_s": 9
-  },
-  {
-   "id": "5.0007",
-   "section": "Before it comes in",
-   "heading": "EHS and the Fire Marshal",
-   "say": "EHS has approved the lab's aluminum work; we ask them to confirm it covers FT-1's powder. We also ask about the oxygen monitor, the cylinders, lockout, and a field evaluation.",
-   "visual": {
-    "type": "list",
-    "title": "Ask EHS and the Fire Marshal (day0/README.md §2)",
-    "rows": [
-     {
-      "text": "Confirm the approval covers FT-1's powder steps"
-     },
-     {
-      "text": "The dust hazard analysis (NFPA 660, 2025)"
-     },
-     {
-      "text": "Does the lab's powder reach the 5 lb notice line?",
-      "value": "5 lb",
-      "tag": "source"
-     },
-     {
-      "text": "A UL 2011 field evaluation before powder?"
-     },
-     {
-      "text": "Respirators: required or voluntary; fit tests"
-     },
-     {
-      "text": "O₂ sensor height for argon; who bump-tests it"
-     },
-     {
-      "text": "Cylinders: does 'double fastened' mean two straps?"
-     },
-     {
-      "text": "Lockout: is a locked plug enough?"
-     },
-     {
-      "text": "A hot-work permit for laser melting?"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Approval so far",
-     "v": "the lab's aluminum work",
-     "tag": "source"
-    },
-    {
-     "k": "Powder",
-     "v": "AlSi10Mg first, 20–63 µm",
-     "tag": "source"
-    },
-    {
-     "k": "Argon needed by",
-     "v": "week 3",
-     "tag": "estimate"
-    },
-    {
-     "k": "Powder needed by",
-     "v": "week 4",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "Open with EHS: field evaluation, O₂ sensor height, lockout rule, cylinder restraint",
-   "min_s": 9
-  },
-  {
-   "id": "5.0008",
-   "section": "Before it comes in",
-   "heading": "Facilities: the laser's own circuit",
-   "say": "Facilities gets the circuit request: a dedicated 208 or 240 V, 15 A two-pole circuit at the bench, with a lockable disconnect. The electrician matches the receptacle to the laser's cord.",
-   "visual": {
-    "type": "list",
-    "title": "The request (day0/README.md §3; control/README.md §3)",
-    "rows": [
-     {
-      "text": "A dedicated two-pole circuit at the bench",
-      "value": "208/240 V, 15 A",
-      "tag": "source"
-     },
-     {
-      "text": "Breaker no larger than IPG asks",
-      "value": "≤ 20 A",
-      "tag": "source"
-     },
-     {
-      "text": "Lockable disconnect within reach, marked as the laser's"
-     },
-     {
-      "text": "Receptacle: from the laser's cord, on arrival",
-      "value": "gap",
-      "tag": "gap"
-     },
-     {
-      "text": "Send the chilled-water questions with it"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Laser label",
-     "v": "1/N/PE 200–240 V AC, 10 A, 50/60 Hz",
-     "tag": "source"
-    },
-    {
-     "k": "Typical draw",
-     "v": "about 1.4 kW",
-     "tag": "estimate"
-    },
-    {
-     "k": "Needed by",
-     "v": "end of week 2",
-     "tag": "estimate"
-    },
-    {
-     "k": "In R4939",
-     "v": "no such circuit planned",
-     "tag": "source"
-    }
-   ],
-   "gap": "Open with Facilities: the laser's 208/240 V two-pole circuit (none planned in R4939)"
   },
   {
    "id": "5.0009",
    "section": "Before it comes in",
-   "heading": "What the renovation planned in CB 154",
-   "say": "The renovation planned the atomizer's 400 V supply and seven 120 V circuits. Nothing at 208 or 240 V for a laser, and all six 20 A instrument circuits are already assigned.",
-   "visual": {
-    "type": "table",
-    "title": "R4939's electrical sheet E1.0 (cb154-facility.md)",
-    "cols": [
-     "Equipment",
-     "Supply",
-     "Circuit"
-    ],
-    "rows": [
-     [
-      "Atomizer (induction)",
-      "400 V 3-phase, 32 A",
-      "30 kVA transformer"
-     ],
-     [
-      "Atomizer's heat exchanger",
-      "230 V, 10 A, Type F",
-      "1PA-3,5 (two-pole)"
-     ],
-     [
-      "Planned 120 V metal printer",
-      "120 V, NEMA 5-20",
-      "1PA-12"
-     ],
-     [
-      "Particle sizer",
-      "120 V, NEMA 5-20",
-      "1PA-14"
-     ],
-     [
-      "Tensile tester",
-      "120 V, NEMA 5-20",
-      "1PA-10"
-     ],
-     [
-      "Glovebox",
-      "120 V, NEMA 5-20",
-      "1PA-16"
-     ],
-     [
-      "Explosion-proof vacuum",
-      "120 V, NEMA 5-20",
-      "1PA-4"
-     ],
-     [
-      "Dehumidifier",
-      "120 V, NEMA 5-20",
-      "1PA-18"
-     ],
-     [
-      "Counter",
-      "120 V, GFCI",
-      "1PA-20"
-     ],
-     [
-      "FT-1's laser",
-      "none planned",
-      "—"
-     ]
-    ],
-    "tags": [
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "gap"
-    ]
-   },
-   "facts": [],
-   "gap": "",
-   "min_s": 11
-  },
-  {
-   "id": "5.0010",
-   "section": "Before it comes in",
-   "heading": "Three ways to get the laser's circuit",
-   "say": "Three ways: reuse the atomizer heat exchanger's two-pole circuit, which may be unused; add a new one from the same panel; or a small panel off the atomizer's transformer, Facilities' call.",
+   "heading": "Measure the room before anything is cut",
+   "say": "Before anything is cut or drilled, measure the room: the wall behind the bench, the slab and what is buried in it, the chiller's spot, the booth's third cylinder spot, and the room's temperature and humidity.",
    "visual": {
     "type": "list",
-    "title": "Options (cb154-facility.md)",
+    "title": "Measure on site (PR 500 §'Still open'; PR 562 §D; PR 561 day 0)",
     "rows": [
-     {
-      "text": "1. Reuse 1PA-3,5 if its Type F receptacle is unused"
-     },
-     {
-      "text": "   change the receptacle, confirm the breaker"
-     },
-     {
-      "text": "2. A new two-pole circuit from panel 1PA"
-     },
-     {
-      "text": "3. A small panel on the transformer's secondary",
-      "value": "400Y/231 V",
-      "tag": "source"
-     },
-     {
-      "text": "   about 8 kVA spare of its 30 kVA",
-      "value": "8 kVA",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Panel 1PA",
-     "v": "most likely 208Y/120 V",
-     "tag": "estimate"
-    },
-    {
-     "k": "Across two poles",
-     "v": "208 V",
-     "tag": "estimate"
-    },
-    {
-     "k": "Atomizer's share",
-     "v": "about 22 of 30 kVA",
-     "tag": "estimate"
-    },
-    {
-     "k": "Who decides",
-     "v": "Facilities (a revision to R4939)",
-     "tag": "source"
-    }
-   ],
-   "gap": "Open with Facilities: is 1PA-3,5 unused? 1PA's voltage, spare spaces, the breaker on 3,5"
-  },
-  {
-   "id": "5.0011",
-   "section": "Before it comes in",
-   "heading": "Chilled water: the questions that decide it",
-   "say": "The chilled-water questions go with it. The first seven decide between a building-water loop and a chiller: spare flow, supply temperature, pressure, shutdowns, the tap point, and who makes the tie-in.",
-   "visual": {
-    "type": "list",
-    "title": "Questions 1–7 (day0/chilled-water-questions.md)",
-    "rows": [
-     {
-      "text": "1. Spare flow while the atomizer runs",
-      "value": "3–8 L/min",
-      "tag": "source"
-     },
-     {
-      "text": "2. Supply temperature, summer and winter"
-     },
-     {
-      "text": "3. Minimum return temperature or ΔT"
-     },
-     {
-      "text": "4. Supply-to-return pressure at the branch",
-      "value": "≥ 0.1 bar",
-      "tag": "source"
-     },
-     {
-      "text": "5. Plant shutdowns, notice, winter operation"
-     },
-     {
-      "text": "6. The tap point: upstream of the atomizer's valves?"
-     },
-     {
-      "text": "7. Who makes the tie-in; work order, time, cost"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Atomizer draws",
-     "v": "15 L/min, 10 kW",
-     "tag": "source"
-    },
-    {
-     "k": "Laser loop, full load",
-     "v": "up to 2.5 kW",
-     "tag": "model"
-    },
-    {
-     "k": "Questions 8–12",
-     "v": "materials, treatment, metering, HVAC",
-     "tag": "source"
-    },
-    {
-     "k": "Answered",
-     "v": "none",
-     "tag": "gap"
-    }
-   ],
-   "gap": "Open with Facilities: chilled-water questions 1–7, none answered",
-   "min_s": 8
-  },
-  {
-   "id": "5.0012",
-   "section": "Before it comes in",
-   "heading": "Measure the room before ordering",
-   "say": "Then measure the room, because the design assumes it: the wall behind the bench, the slab, whether it's at grade, the doorway, and where the atomizer stands.",
-   "visual": {
-    "type": "list",
-    "title": "Measure on site (cb154-facility.md; fixturing.md §7)",
-    "rows": [
-     {
-      "text": "The receptacle, the wall space beside it, the route"
-     },
      {
       "text": "The wall behind the bench",
       "value": "146 mm assumed",
       "tag": "estimate"
      },
      {
-      "text": "What the enclosure's walls are made of",
-      "value": "gap",
+      "text": "The slab: thickness, grade, post-tension, buried lines"
+     },
+     {
+      "text": "Is CB 154 at grade? (anchor margin 3.15 or 1.04)",
+      "value": "not checked",
       "tag": "gap"
      },
      {
-      "text": "The slab's thickness and strength",
-      "value": "2,500 psi assumed",
+      "text": "Where the chiller goes: floor space, airflow",
+      "value": "not set",
+      "tag": "gap"
+     },
+     {
+      "text": "The booth's third spot: a restraint at two heights?",
+      "value": "not checked",
+      "tag": "gap"
+     },
+     {
+      "text": "Where circuit A's receptacle and disconnect land",
+      "value": "Facilities",
+      "tag": "gap"
+     },
+     {
+      "text": "Room temperature and humidity at the bench",
+      "value": "a $15 hygrometer",
       "tag": "estimate"
      },
      {
-      "text": "Is CB 154 at grade? (sets the earthquake load)",
-      "value": "gap",
-      "tag": "gap"
-     },
-     {
-      "text": "The strip doors' size",
-      "value": "4 × 7 ft drawn",
+      "text": "Floor vibration where the bench stands",
+      "value": "a phone, 60 s",
       "tag": "estimate"
-     },
-     {
-      "text": "The atomizer's place and its valves' height",
-      "value": "gap",
-      "tag": "gap"
-     },
-     {
-      "text": "Floor space under the bench",
-      "value": "gap",
-      "tag": "gap"
      }
     ]
    },
    "facts": [],
-   "gap": "Not measured: wall, slab, grade, doorway, atomizer position (all assumed)",
+   "gap": "Not measured: the slab, the wall, the chiller's spot, the booth's third spot",
+   "prs": [
+    500,
+    561,
+    562
+   ],
    "min_s": 9
   },
   {
-   "id": "5.0013",
-   "section": "Before it comes in",
-   "heading": "The gates, and when each must close",
-   "say": "In the mock schedule, the LSO and circuit A close by week 2, so the laser is checked inside its 30-day return window. Argon needs EHS by week 3, powder by week 4.",
+   "id": "5.0010",
+   "section": "The bench and its opening",
+   "heading": "Which bench: CB 154's own, if it passes",
+   "say": "FT-1 goes on the bench already in CB 154 if it passes eight checks. It must be free, big enough, stiff to a knock, and able to take the drive's opening. If it fails the first five, buy the 72 by 36 inch bench, $769.",
    "visual": {
     "type": "table",
-    "title": "execution-plan.md §4.5 (mock schedule)",
+    "title": "PR 562's checks on the CB 154 bench (§D; a phone and a tape, about 20 min)",
     "cols": [
-     "Gate",
-     "Needed for",
-     "By"
+     "#",
+     "Check",
+     "Pass if"
     ],
     "rows": [
      [
-      "LSO: registration, SOP, Class 1 plan",
-      "the laser's first emission (S2)",
-      "end of week 2"
+      "1",
+      "Is it free?",
+      "not the atomizer's (the inventory found it in use)"
      ],
      [
-      "Facilities: circuit A, 208/240 V",
-      "the laser's emission check",
-      "end of week 2"
+      "2",
+      "Top: material and thickness",
+      "noted"
      ],
      [
-      "Water: loop or chiller",
-      "the laser's first emission",
-      "before S2"
+      "3",
+      "Size",
+      "at least 60 × 30 in."
      ],
      [
-      "EHS: O₂ alarm, argon, cylinders",
-      "the first argon flow",
-      "week 3"
+      "4",
+      "Frame and legs",
+      "braced, leveling feet; anchored?"
      ],
      [
-      "EHS, Fire Marshal: dust analysis, permit",
-      "the first powder",
-      "week 4"
+      "5",
+      "Knock test (a phone's spectrum)",
+      "first peak ≥ 15 Hz, rings < 0.5 s, no racking"
      ],
      [
-      "The laser's return window",
-      "closes 30 days after delivery",
-      "about week 6"
+      "6",
+      "The floor, 60 s",
+      "largest 20–60 Hz peak < 0.01 m/s²"
+     ],
+     [
+      "7",
+      "Room under the bed",
+      "141 × 117 mm opening, 160 mm clear below"
+     ],
+     [
+      "8",
+      "The cylinder spot",
+      "a restraint at two heights"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "CB 154's bench",
+     "v": "already in the lab: $0",
+     "tag": "source"
+    },
+    {
+     "k": "If 1–5 fail",
+     "v": "buy B0004, $769",
+     "tag": "source"
+    },
+    {
+     "k": "If 6 fails",
+     "v": "the frame, not the bench",
+     "tag": "source"
+    },
+    {
+     "k": "Checks done",
+     "v": "not yet",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not done yet: the eight checks on CB 154's bench",
+   "prs": [
+    562
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "5.0011",
+   "section": "The bench and its opening",
+   "heading": "The floor sets the frame's target",
+   "say": "The old 60 hertz minimum is gone. What matters is how much the floor shakes at the frame's mode. A frame at 33.7 hertz, as drawn on this bench, is fine on a floor up to about 80 microns a second.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/floor.png"
+   },
+   "facts": [
+    {
+     "k": "Spot budget",
+     "v": "8–11 µm, 10 % of the spot",
+     "tag": "model"
+    },
+    {
+     "k": "25 Hz frame",
+     "v": "floor ≤ 61 µm/s",
+     "tag": "model"
+    },
+    {
+     "k": "33.7 Hz (as drawn)",
+     "v": "floor ≤ 82 µm/s",
+     "tag": "model"
+    },
+    {
+     "k": "40 Hz frame",
+     "v": "floor ≤ 97 µm/s",
+     "tag": "model"
+    },
+    {
+     "k": "The floor",
+     "v": "not measured",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not measured: the floor's vibration where the bench stands",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "5.0012",
+   "section": "The bench and its opening",
+   "heading": "The frame and the bench matter about equally",
+   "say": "The bench costs ten to fifteen hertz whatever the frame. Welded steel gains twenty or more. PR 561's audit notes three targets in three places; PR 562's floor-based one is the newest and most specific, so the video uses it.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/frame-modes.png"
+   },
+   "facts": [
+    {
+     "k": "As drawn, on this bench",
+     "v": "33.7 Hz",
+     "tag": "model"
+    },
+    {
+     "k": "Welded steel, on this bench",
+     "v": "56.5 Hz",
+     "tag": "model"
+    },
+    {
+     "k": "New target",
+     "v": "≥ 25 / 33 / 40 Hz by floor",
+     "tag": "model"
+    },
+    {
+     "k": "Spread to scan",
+     "v": "≥ 0.3 s (0.5 s under 30 Hz)",
+     "tag": "model"
+    },
+    {
+     "k": "Base; PR 500",
+     "v": "60 Hz (superseded)",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500,
+    561,
+    562
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "5.0013",
+   "section": "The bench and its opening",
+   "heading": "The drive needs a 141 × 117 mm opening",
+   "say": "The new build drive hangs under the bench top. Its motor reaches 157 millimeters below the top, so the top needs a rectangular opening at least 141 by 117 millimeters, offset toward the drive's side.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/pr562-iso-below.png",
+    "caption": "PR 562's CAD: FT-1 from below, the bench top translucent, cut for the drive"
+   },
+   "facts": [
+    {
+     "k": "Opening",
+     "v": "140.7 × 117.0 mm",
+     "tag": "model"
+    },
+    {
+     "k": "About the well's axis",
+     "v": "x −112 to +29, y ±59 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Motor below the top",
+     "v": "157 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Clear below it",
+     "v": "160 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Motor to the bench frame",
+     "v": "244 mm",
+     "tag": "model"
+    },
+    {
+     "k": "A Ø75 hole, or 60 mm risers",
+     "v": "clash",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "5.0014",
+   "section": "The bench and its opening",
+   "heading": "How deep each part of the drive hangs",
+   "say": "Part by part: the rails and their bases pass through the top itself. The supports, the coupler and the bracket go deeper, and the closed-loop motor deepest. Nothing may sit in the 160 millimeters below the opening: no drawer, shelf or cross rail.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/drive-depth.png"
+   },
+   "facts": [
+    {
+     "k": "Bench top",
+     "v": "1-3/4 in. (44.5 mm) maple",
+     "tag": "source"
+    },
+    {
+     "k": "Deepest part",
+     "v": "the motor, 157 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Clear below",
+     "v": "160 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Check",
+     "v": "no drawer, shelf or rail there",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "5.0015",
+   "section": "The bench and its opening",
+   "heading": "Cutting the opening",
+   "say": "Mark the opening from the well's axis, with the machine's footprint taped on the top. If neither bench top may be cut, the fallback is six risers, 162 millimeters tall, which lower the frame's mode, so they come last.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/pr562-section-drive.png",
+    "caption": "PR 562's section through the screw: the drive below the bench top (tan)"
+   },
+   "facts": [
+    {
+     "k": "Opening",
+     "v": "141 × 117 mm, through the top",
+     "tag": "model"
+    },
+    {
+     "k": "Tools, method",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Fallback",
+     "v": "6 risers, 162 mm (A44)",
+     "tag": "model"
+    },
+    {
+     "k": "Risers' cost",
+     "v": "$144, later",
+     "tag": "source"
+    },
+    {
+     "k": "Who decides",
+     "v": "the bench's owner (CB 154's)",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not written: how the opening is laid out and cut, and who may cut CB 154's bench",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "5.0016",
+   "section": "The bench and its opening",
+   "heading": "If it's the bought bench: assembly",
+   "say": "If the bench is bought, PR 500 gives the order. Build it upside down on blankets, legs at the 36 inch hole, square it, turn it over with three people, place it, level it, anchor it, then torque and mark every bolt.",
+   "visual": {
+    "type": "list",
+    "title": "Bench assembly, in order (PR 500, bench-assembly.md §1)",
+    "rows": [
+     {
+      "text": "Unpack; leave the maple a day or two to settle",
+      "value": "15 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Top face down; legs and top rails, at 36 in.",
+      "value": "914.4 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Lower rails 6 in. up; diagonals equal",
+      "value": "within 3 mm",
+      "tag": "estimate"
+     },
+     {
+      "text": "Torque the frame in two passes, crosswise"
+     },
+     {
+      "text": "Turn it over: the top alone",
+      "value": "about 52 kg, 3 people",
+      "tag": "model"
+     },
+     {
+      "text": "Place it, level on the glides, fit the B7 clips"
+     },
+     {
+      "text": "Re-level: a clip can pull a leg"
+     },
+     {
+      "text": "Torque everything; paint-pen stripe on each nut"
+     },
+     {
+      "text": "Re-torque the through-maple bolts",
+      "value": "after 1 week, 1 month",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Who",
+     "v": "2 people (3 to turn it)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "about 1.5 h, plus drilling",
+     "tag": "estimate"
+    },
+    {
+     "k": "Global's sheet",
+     "v": "in the box; not in the repo",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "5.0017",
+   "section": "The bench and its opening",
+   "heading": "Torques for the bench and its fixings",
+   "say": "The torques are set by what gives first. In the thin steel tube, keep to two-thirds of the usual values. Through the maple, the washers bearing on the wood set the limit: about six newton meters for an M8.",
+   "visual": {
+    "type": "table",
+    "title": "Torques (PR 500, bench-assembly.md §2; estimates unless Global's sheet gives one)",
+    "cols": [
+     "Joint",
+     "Fastener",
+     "Torque"
+    ],
+    "rows": [
+     [
+      "Bench frame",
+      "5/16-18; 3/8-16, Grade 5",
+      "10–12; 18–20 ft-lb"
+     ],
+     [
+      "B7: clip to leg",
+      "3/8-16 × 4 in.",
+      "18–20 ft-lb"
+     ],
+     [
+      "B7: clip to slab",
+      "Titen HD 3/8 × 3 in.",
+      "≤ 50 ft-lb (Simpson)"
+     ],
+     [
+      "Glides' jam nuts",
+      "1/2-13",
+      "15–20 ft-lb"
+     ],
+     [
+      "B2: front-post plates",
+      "8 × M8 × 80",
+      "6 N·m"
+     ],
+     [
+      "B3: base-rail hold-downs",
+      "6 × M6 × 60",
+      "3–4 N·m"
+     ],
+     [
+      "B9: cabinet stand plates",
+      "12 × M8 × 80",
+      "6 N·m"
+     ],
+     [
+      "B4: laser chocks",
+      "1/4-20; #10-24",
+      "3; 2 N·m"
      ]
     ],
     "tags": [
      "estimate",
+     "estimate",
+     "source",
      "estimate",
      "estimate",
      "estimate",
@@ -720,257 +927,73 @@
      "estimate"
     ]
    },
-   "facts": [],
-   "gap": "",
-   "min_s": 8
-  },
-  {
-   "id": "5.0014",
-   "section": "Moving in",
-   "heading": "What comes into the room",
-   "say": "Loaded, the bench carries about 282 kg. The heaviest single piece is the laser, about 50 kg, which arrives by freight in a 100 lb crate.",
-   "visual": {
-    "type": "table",
-    "title": "On the bench (stability.json, ft_stability.py)",
-    "cols": [
-     "Item",
-     "Mass"
-    ],
-    "rows": [
-     [
-      "Bench, with a lower shelf (est.)",
-      "110.6 kg"
-     ],
-     [
-      "IPG laser, 6U chassis; crate 26 × 30 × 16 in.",
-      "50 kg"
-     ],
-     [
-      "Machine: gantry, base frame, box, head, stages",
-      "48 kg"
-     ],
-     [
-      "Control cabinet on its stand and table",
-      "47.6 kg"
-     ],
-     [
-      "PC",
-      "10 kg"
-     ],
-     [
-      "Gas panel",
-      "6 kg"
-     ],
-     [
-      "Trace O₂ analyzer",
-      "6 kg"
-     ],
-     [
-      "Fiber mast, boom, drop and reel",
-      "4.1 kg"
-     ],
-     [
-      "All of it",
-      "282.3 kg (622 lb)"
-     ]
-    ],
-    "tags": [
-     "estimate",
-     "source",
-     "estimate",
-     "model",
-     "estimate",
-     "estimate",
-     "estimate",
-     "model",
-     "model"
-    ]
-   },
    "facts": [
     {
-     "k": "Laser crate",
-     "v": "100 lb, 26 × 30 × 16 in.",
-     "tag": "source"
-    },
-    {
-     "k": "Laser freight",
-     "v": "LTL, $300–600",
+     "k": "Why so low",
+     "v": "the 14 ga tube dents first",
      "tag": "estimate"
     },
     {
-     "k": "Heaviest lift",
-     "v": "the laser, about 50 kg",
-     "tag": "source"
-    },
-    {
-     "k": "Lift plan",
-     "v": "none in the repo",
-     "tag": "gap"
-    }
-   ],
-   "gap": "Not planned: how the 50 kg laser is lifted onto the 36 in. bench",
-   "min_s": 10
-  },
-  {
-   "id": "5.0015",
-   "section": "Moving in",
-   "heading": "Where everything stands",
-   "say": "In plan: the bench 146 mm off the wall, the laser at the left, the machine in the middle, the cabinet and PC at the right, and the cooling skid below the laser.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/plan-overview.png"
-   },
-   "facts": [
-    {
-     "k": "Bench top",
-     "v": "72 × 36 in. (1829 × 914 mm)",
-     "tag": "source"
-    },
-    {
-     "k": "Top height",
-     "v": "36 in. (914 mm)",
-     "tag": "source"
-    },
-    {
-     "k": "Wall gap",
-     "v": "146 mm (WALL_Y 700, assumed)",
-     "tag": "estimate"
-    },
-    {
-     "k": "Skid tray",
-     "v": "24 × 36 in., on the floor",
-     "tag": "source"
-    },
-    {
-     "k": "Positions",
-     "v": "centers of mass, ft_stability.py",
+     "k": "Maple's limit",
+     "v": "≈ 5 MPa under the washer",
      "tag": "model"
-    }
-   ],
-   "gap": "Not measured: the wall's position behind the bench"
-  },
-  {
-   "id": "5.0016",
-   "section": "Bench and anchors",
-   "heading": "The bench: a 72 × 36 in. maple-top bench",
-   "say": "The bench is a 72 by 36 inch production bench: a maple top on bolted steel legs, with leveling glides and anchoring listed. The legs are set at 36 inches.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/bench-b1.png"
-   },
-   "facts": [
-    {
-     "k": "Bench",
-     "v": "Global Industrial 606987BL (B1)",
-     "tag": "source"
     },
     {
-     "k": "Top",
-     "v": "1-3/4 in. maple butcher block",
-     "tag": "source"
-    },
-    {
-     "k": "Legs",
-     "v": "2 in. square, 14 ga, bolted",
-     "tag": "source"
-    },
-    {
-     "k": "Height",
-     "v": "30–42 in.; set at 36 in.",
-     "tag": "source"
-    },
-    {
-     "k": "Rating",
-     "v": "5,000 lb, evenly spread",
-     "tag": "source"
-    },
-    {
-     "k": "Cost",
-     "v": "$769 (read 2026-12-12)",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0017",
-   "section": "Bench and anchors",
-   "heading": "Assemble and level the bench",
-   "say": "Assemble it by the maker's sheet, which the repository doesn't have yet. The gas lines are drawn to the 36 inch height. Then level the top on its four glides, along and across.",
-   "visual": {
-    "type": "list",
-    "title": "B1, step by step",
-    "rows": [
-     {
-      "text": "Unbox; count the legs, rails and bolts",
-      "value": "maker's list",
-      "tag": "gap"
-     },
-     {
-      "text": "Bolt the legs to the top rails and lower rails"
-     },
-     {
-      "text": "Set every leg at the same hole",
-      "value": "36 in.",
-      "tag": "source"
-     },
-     {
-      "text": "Top on, screwed to the frame by the maker's sheet"
-     },
-     {
-      "text": "Lower shelf (B3781742): only if the floor allows",
-      "value": "not counted",
-      "tag": "source"
-     },
-     {
-      "text": "Stand it in place, back edge to the wall",
-      "value": "146 mm",
-      "tag": "estimate"
-     },
-     {
-      "text": "Level along and across on the glides, 24 in. level",
-      "value": "tolerance not set",
-      "tag": "gap"
-     },
-     {
-      "text": "Chapter 3 levels the frame on top",
-      "value": "about 0.5 mm/m",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Height",
-     "v": "914.4 mm, the gas lines' floor drop",
-     "tag": "source"
-    },
-    {
-     "k": "Glides",
-     "v": "1/2-13 stud, Ø2 in. pad",
-     "tag": "source"
-    },
-    {
-     "k": "Tools",
-     "v": "per the maker's sheet",
-     "tag": "gap"
-    },
-    {
-     "k": "Who",
-     "v": "two people",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "about 1.5 h",
+     "k": "Then",
+     "v": "re-torque after a week and a month",
      "tag": "estimate"
     }
    ],
-   "gap": "Not in the repo: the bench's assembly sheet and torques, and a level tolerance for its top"
+   "gap": "",
+   "prs": [
+    500
+   ],
+   "min_s": 9
   },
   {
    "id": "5.0018",
-   "section": "Bench and anchors",
+   "section": "The bench and its opening",
+   "heading": "Level the top: three checks",
+   "say": "Level the top within 1 millimeter per meter, along and across. Strings across the diagonals check that the corners lie in one plane, within 1.5. Under the machine, a straightedge checks it is flat within 0.5 millimeters.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/level.png"
+   },
+   "facts": [
+    {
+     "k": "Level",
+     "v": "within 1 mm/m",
+     "tag": "estimate"
+    },
+    {
+     "k": "Twist (corners)",
+     "v": "within 1.5 mm",
+     "tag": "estimate"
+    },
+    {
+     "k": "Flat under the machine",
+     "v": "within 0.5 mm",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tools",
+     "v": "level, strings, 1 m straightedge, feelers",
+     "tag": "source"
+    },
+    {
+     "k": "Then",
+     "v": "the frame to 0.5 mm/m on shims (ch. 3)",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0019",
+   "section": "The bench and its opening",
    "heading": "Why the bench must be anchored",
    "say": "Provo is in seismic design category D. At about 622 pounds, the loaded bench is over the code's 400 pound exemption, and unanchored it overturns in the design earthquake.",
    "visual": {
@@ -984,10 +1007,6 @@
      [
       "10° tilt, doors closed",
       "2.21 (pass)"
-     ],
-     [
-      "10° tilt, doors and lid open",
-      "2.16 (pass)"
      ],
      [
       "250 N push at 2 m (IEC 61010-1 7.4)",
@@ -1011,7 +1030,6 @@
      "model",
      "model",
      "model",
-     "model",
      "model"
     ]
    },
@@ -1028,52 +1046,47 @@
     },
     {
      "k": "Seismic force",
-     "v": "Fp 872 N (0.315 W)",
+     "v": "Fp 872 N",
      "tag": "model"
-    },
-    {
-     "k": "Friction",
-     "v": "may not count (ASCE 7 13.4)",
-     "tag": "source"
     }
    ],
    "gap": "",
-   "min_s": 8
+   "min_s": 7
   },
   {
-   "id": "5.0019",
-   "section": "Bench and anchors",
-   "heading": "B7: four anchor clips into the slab",
-   "say": "Four steel angle clips sit under the bench, one inside each leg. A bolt goes through the leg and the clip, and an anchor goes through the clip into the slab.",
+   "id": "5.0020",
+   "section": "The bench and its opening",
+   "heading": "B7: four clips, anchored into the slab",
+   "say": "Four steel angle clips sit inside the legs. Use each clip as the drill template: a three-eighths inch carbide bit, a hole at least two and three-quarter inches deep, blown clean, and the anchor driven until its head seats.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/clip-b7.png"
    },
    "facts": [
     {
-     "k": "Clips",
-     "v": "4 × 3 × 3 × 3/8 in. A36 angle, 2-1/2 in. wide",
+     "k": "Anchor",
+     "v": "Titen HD 3/8 × 3 in., 2-1/2 in. deep",
      "tag": "source"
     },
     {
-     "k": "Leg bolts",
-     "v": "4 × 3/8-16 × 4 in., nylon-insert nuts",
+     "k": "Bit; hole",
+     "v": "3/8 in. carbide; ≥ 2-3/4 in.",
      "tag": "source"
-    },
-    {
-     "k": "Anchors",
-     "v": "4 × Titen HD 3/8 × 3 in., 2-1/2 in. deep",
-     "tag": "source"
-    },
-    {
-     "k": "Tools",
-     "v": "hammer drill; 9/16 in. socket",
-     "tag": "estimate"
     },
     {
      "k": "Torque",
-     "v": "not given in the repo",
-     "tag": "gap"
+     "v": "≤ 50 ft-lb, or impact ≤ 150 ft-lb",
+     "tag": "source"
+    },
+    {
+     "k": "Edge; spacing; slab",
+     "v": "≥ 1-3/4 in.; ≥ 3 in.; ≥ 4 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Dust",
+     "v": "shroud on a HEPA vacuum",
+     "tag": "source"
     },
     {
      "k": "Cost",
@@ -1081,115 +1094,38 @@
      "tag": "estimate"
     }
    ],
-   "gap": "Open with EHS: confirm the anchoring. Drill size and depth are not in the repo"
-  },
-  {
-   "id": "5.0020",
-   "section": "Bench and anchors",
-   "heading": "B7, step by step",
-   "say": "With the bench level in place: clip to the leg, mark, drill the leg and the slab, set the anchor, bolt the leg. The maker's drilling and torque figures are a gap.",
-   "visual": {
-    "type": "list",
-    "title": "Fitting B7 (ef_fixture.bench_floor_anchors)",
-    "rows": [
-     {
-      "text": "Bench level, in its final place"
-     },
-     {
-      "text": "Clip on the floor, against the leg's inner face"
-     },
-     {
-      "text": "Mark the leg bolt through the slot",
-      "value": "55 mm up",
-      "tag": "model"
-     },
-     {
-      "text": "Mark the anchor hole",
-      "value": "47.5 mm from the face",
-      "tag": "model"
-     },
-     {
-      "text": "Drill the leg; is it pre-drilled?",
-      "value": "gap",
-      "tag": "gap"
-     },
-     {
-      "text": "Drill the slab per Simpson's instructions",
-      "value": "gap",
-      "tag": "gap"
-     },
-     {
-      "text": "Drive the anchor through the clip",
-      "value": "2-1/2 in. deep",
-      "tag": "source"
-     },
-     {
-      "text": "Bolt through the leg: spacers, nylon-insert nut"
-     },
-     {
-      "text": "Check: still level; anchors snug",
-      "value": "no torque given",
-      "tag": "gap"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Anchors",
-     "v": "Titen HD THD37300H",
-     "tag": "source"
-    },
-    {
-     "k": "Concrete",
-     "v": "cracked, 2,500 psi (assumed)",
-     "tag": "estimate"
-    },
-    {
-     "k": "Who",
-     "v": "per EHS and Facilities",
-     "tag": "gap"
-    },
-    {
-     "k": "Time",
-     "v": "about 1.5 h",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "",
-   "min_s": 9
+   "gap": "Open with EHS and Facilities: the slab, what's buried in it, and who drills",
+   "prs": [
+    500
+   ]
   },
   {
    "id": "5.0021",
-   "section": "Bench and anchors",
+   "section": "The bench and its opening",
    "heading": "Anchored, the bench passes",
-   "say": "Anchored, the margin is about 3 at ground level. If the room were at roof level it would fall to 1.04, so check that CB 154 is at grade.",
+   "say": "Anchored, the margin is about three at ground level. If the room were at roof level it would fall to 1.04, so check that CB 154 is at grade, and scan the slab before drilling if anyone is unsure.",
    "visual": {
     "type": "table",
     "title": "ft_stability.py: the anchored bench (B7)",
     "cols": [
      "Check",
-     "Demand",
      "Margin"
     ],
     "rows": [
      [
-      "Anchors at grade, each",
-      "T 467 N, V 305 N",
+      "Anchors, CB 154 at grade",
       "3.15 (pass)"
      ],
      [
-      "Anchors if at roof level",
-      "T 1553 N, V 731 N",
+      "The same anchors at roof level",
       "1.04 (pass)"
      ],
      [
       "The clip's floor leg, bending",
-      "61 MPa",
       "2.43 (pass)"
      ],
      [
       "The clip's bolt, bearing on the leg",
-      "1716 N",
       "7.84 (pass)"
      ]
     ],
@@ -1202,18 +1138,18 @@
    },
    "facts": [
     {
-     "k": "Anchor, seismic",
-     "v": "1868 N allowable, each",
-     "tag": "source"
-    },
-    {
      "k": "At grade?",
      "v": "assumed, not checked",
      "tag": "gap"
     },
     {
+     "k": "Post-tensioned?",
+     "v": "not known",
+     "tag": "gap"
+    },
+    {
      "k": "Slab thickness",
-     "v": "not measured",
+     "v": "≥ 4 in. needed; not measured",
      "tag": "gap"
     }
    ],
@@ -1221,314 +1157,81 @@
   },
   {
    "id": "5.0022",
-   "section": "Bench and anchors",
-   "heading": "B8: threaded inserts in the maple top",
-   "say": "Brass threaded inserts go into the maple where the laser's chocks will screw down, rated with the maker's lower, mahogany pull-out figure.",
-   "visual": {
-    "type": "list",
-    "title": "B8 (parts.csv)",
-    "rows": [
-     {
-      "text": "E-Z Lok E-Z Knife 400-4: 1/4-20, brass",
-      "value": "25-pack",
-      "tag": "source"
-     },
-     {
-      "text": "A pack for #10-24",
-      "value": "estimate",
-      "tag": "estimate"
-     },
-     {
-      "text": "Pull-out in mahogany",
-      "value": "700 lb",
-      "tag": "source"
-     },
-     {
-      "text": "Pull-out in white oak",
-      "value": "1,215 lb",
-      "tag": "source"
-     },
-     {
-      "text": "Where: around the laser's footprint (B4's screws)"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Cost",
-     "v": "$15–35",
-     "tag": "estimate"
-    },
-    {
-     "k": "Inserts",
-     "v": "8 × 1/4-20, 4 × #10-24 (B4's screws)",
-     "tag": "source"
-    },
-    {
-     "k": "Tool",
-     "v": "per E-Z Lok's instructions",
-     "tag": "gap"
-    },
-    {
-     "k": "Time",
-     "v": "20 min",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0023",
    "section": "Held to the bench",
    "heading": "The frame's fixings, as the build reaches them",
-   "say": "These fixings go in during chapter 3. Issue 409 put the front posts on thick plates, bolted through the bench, where version 4 had L feet on wood screws.",
+   "say": "These go in during chapter three, through the top: plates under the front posts, hold-downs for the base rails, knee braces, and plates under the cabinet's stand. Now each has a torque, from PR 500.",
    "visual": {
     "type": "table",
-    "title": "Issue 409's fixings (parts.csv B2–B10)",
+    "title": "Issue 409's fixings (parts.csv; torques: PR 500)",
     "cols": [
      "Line",
      "What",
-     "Cost"
+     "Cost",
+     "Torque"
     ],
     "rows": [
      [
       "B2",
       "front-post foot plates",
-      "$110–180"
+      "$110–180",
+      "6 N·m"
      ],
      [
       "B3",
-      "base-frame hold-downs",
-      "$15–30"
+      "base-rail hold-downs",
+      "$15–30",
+      "3–4 N·m"
      ],
      [
-      "B4",
-      "laser chocks",
-      "$40–80"
-     ],
-     [
-      "B5",
-      "fiber mast base and wall tie",
-      "$150–230"
-     ],
-     [
-      "B6",
-      "argon stand anchors, second restraint",
-      "$100–140"
+      "B10",
+      "knee braces, two a post",
+      "$217.84",
+      "snug"
      ],
      [
       "B9",
       "cabinet stand and table plates",
-      "$200–340"
+      "$200–340",
+      "6 N·m"
      ],
      [
-      "B10",
-      "base-frame knee braces",
-      "$217.84"
+      "B8",
+      "threaded inserts in the maple",
+      "$15–35",
+      "—"
      ],
      [
-      "B1–B10",
-      "all, a machine",
-      "$1,707–2,162"
+      "B4",
+      "laser chocks",
+      "$40–80",
+      "3 / 2 N·m"
+     ],
+     [
+      "B5",
+      "fiber mast base and wall tie",
+      "$150–230",
+      "6 N·m"
      ]
     ],
     "tags": [
      "estimate",
      "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
      "source",
-     "source"
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
     ]
    },
    "facts": [],
    "gap": "",
+   "prs": [
+    500
+   ],
    "min_s": 9
   },
   {
-   "id": "5.0024",
-   "section": "Held to the bench",
-   "heading": "B2: front-post foot plates",
-   "say": "Each front post stands on a five-eighths inch aluminum plate, bolted through the top. A flat-head screw pulls the post down, and two brackets tie its sides.",
-   "visual": {
-    "type": "list",
-    "title": "B2, a post",
-    "rows": [
-     {
-      "text": "Plate: 5/8 in. 6061-T651, 150 × 130 mm",
-      "value": "1 a post",
-      "tag": "source"
-     },
-     {
-      "text": "Drill the top through the plate's 4 holes",
-      "value": "9 mm",
-      "tag": "model"
-     },
-     {
-      "text": "M8 × 80 class 8.8 bolts, fender washers, lock nuts",
-      "value": "4",
-      "tag": "source"
-     },
-     {
-      "text": "M12 × 35 flat head up into the post's end tap",
-      "value": "1",
-      "tag": "source"
-     },
-     {
-      "text": "30-4302 brackets on the post's sides, M6 × 16",
-      "value": "2",
-      "tag": "source"
-     },
-     {
-      "text": "Torque",
-      "value": "snug; none given",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Tools",
-     "v": "13 mm wrench and socket; 8 mm hex key",
-     "tag": "source"
-    },
-    {
-     "k": "Bracket screws",
-     "v": "4 mm hex key (M6 button head)",
-     "tag": "estimate"
-    },
-    {
-     "k": "Cost",
-     "v": "$110–180",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "about 40 min for both",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0025",
-   "section": "Held to the bench",
-   "heading": "B3: the base rails held down",
-   "say": "Six M6 screws come up through the top into T-nuts in the base rails, three a rail. Before this, the base frame stood loose on the bench.",
-   "visual": {
-    "type": "list",
-    "title": "B3 (ef_fixture.base_rail_bolts)",
-    "rows": [
-     {
-      "text": "Drill 6 holes through the 44 mm top at the rails",
-      "value": "6.6 mm",
-      "tag": "estimate"
-     },
-     {
-      "text": "Drop a 13117 T-nut into each rail's bottom slot",
-      "value": "6",
-      "tag": "source"
-     },
-     {
-      "text": "M6 × 60 socket head up through the top, fender washer",
-      "value": "6",
-      "tag": "source"
-     },
-     {
-      "text": "Positions along each rail from the frame's center",
-      "value": "−250, 0, +250 mm",
-      "tag": "model"
-     },
-     {
-      "text": "Torque",
-      "value": "snug; none given",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Tool",
-     "v": "5 mm hex key (M6 socket head)",
-     "tag": "source"
-    },
-    {
-     "k": "Access",
-     "v": "from under the top",
-     "tag": "source"
-    },
-    {
-     "k": "Cost",
-     "v": "$15–30",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "30 min",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0026",
-   "section": "Held to the bench",
-   "heading": "B10: knee braces on the support posts",
-   "say": "Two knee braces go on each short support post. They stiffen the frame's sway from 18 to 32 Hz, but not the mode where the head moves against the bed.",
-   "visual": {
-    "type": "list",
-    "title": "B10 (parts.csv; ft_fixture.py)",
-    "rows": [
-     {
-      "text": "80/20 30-2565 45° supports, 2 a post",
-      "value": "8",
-      "tag": "source"
-     },
-     {
-      "text": "Each: 2 × M8 × 16 socket head, washers, 13025 T-nuts",
-      "value": "16 screws",
-      "tag": "source"
-     },
-     {
-      "text": "Upper frame's sway on its base, rigid bench",
-      "value": "18 → 32 Hz",
-      "tag": "model"
-     },
-     {
-      "text": "First head-against-bed mode, rigid bench",
-      "value": "48.3 → 46.5 Hz",
-      "tag": "model"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Tool",
-     "v": "6 mm hex key (M8 socket head)",
-     "tag": "source"
-    },
-    {
-     "k": "Cost",
-     "v": "$217.84",
-     "tag": "source"
-    },
-    {
-     "k": "Torque",
-     "v": "snug; none given",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "30 min",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0027",
+   "id": "5.0023",
    "section": "Held to the bench",
    "heading": "B9: plates under the cabinet's stand and table",
    "say": "Four half-inch plates carry the cabinet's stand and table, bolted through the top. Fit them and build the table before the cabinet goes on: unbolted, a push would tip it.",
@@ -1544,22 +1247,12 @@
     },
     {
      "k": "Through-bolts",
-     "v": "12 × M8 × 80, class 8.8",
-     "tag": "source"
-    },
-    {
-     "k": "Brackets",
-     "v": "7 × 30-4302, 4 × 30-4336",
-     "tag": "source"
+     "v": "12 × M8 × 80, class 8.8, 6 N·m",
+     "tag": "estimate"
     },
     {
      "k": "Unbolted, 86 N push",
      "v": "0.77 (bolts needed)",
-     "tag": "model"
-    },
-    {
-     "k": "Bolted, far bolt",
-     "v": "10 N, margin 748",
      "tag": "model"
     },
     {
@@ -1568,90 +1261,276 @@
      "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0024",
+   "section": "The laser onto the bench",
+   "heading": "The laser and its crate",
+   "say": "The laser is a 6U, 19 inch chassis of about 50 kilograms. The seller lists its crate at 100 pounds, which can't hold a 50 kilogram laser, so the plan takes the larger figure. Weigh the crate when it comes.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/lo-laser.png",
+    "caption": "The IPG YLR-400-SM-EOS (L1) as the CAD draws it"
+   },
+   "facts": [
+    {
+     "k": "Chassis",
+     "v": "448 × 497 × 266 mm, water-cooled",
+     "tag": "source"
+    },
+    {
+     "k": "Mass",
+     "v": "about 50 kg (IPG's brochure)",
+     "tag": "source"
+    },
+    {
+     "k": "Crate (seller)",
+     "v": "100 lb, 26 × 30 × 16 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Its place",
+     "v": "the bench's left end, back to the wall",
+     "tag": "model"
+    },
+    {
+     "k": "Real mass",
+     "v": "weigh it on arrival",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0025",
+   "section": "The laser onto the bench",
+   "heading": "Why not a two-person carry",
+   "say": "Carried straight from the crate, each of two people takes about 25 kilograms. The NIOSH equation allows 13.7 for this lift, a lifting index of 1.8. So nobody lifts it more than a few inches: a lift cart does the climb.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/niosh.png"
+   },
+   "facts": [
+    {
+     "k": "Limit per person",
+     "v": "13.7 kg",
+     "tag": "model"
+    },
+    {
+     "k": "Each carries",
+     "v": "25 kg",
+     "tag": "model"
+    },
+    {
+     "k": "Lifting index",
+     "v": "1.8 (over 1: raised risk)",
+     "tag": "model"
+    },
+    {
+     "k": "Team lifts",
+     "v": "NIOSH has no equation: an approximation",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0026",
+   "section": "The laser onto the bench",
+   "heading": "The lift plan, in elevation",
+   "say": "A double-scissor cart, raised five to ten millimeters above the bench top, rolls against its front edge. Two people push the chassis straight back across the maple, about 200 newtons, while a third minds the fiber.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/lift.png"
+   },
+   "facts": [
+    {
+     "k": "Cart",
+     "v": "double scissor, ≥ 500 lb, rises past 36 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Buy one",
+     "v": "about $313, later; borrow one now",
+     "tag": "source"
+    },
+    {
+     "k": "People",
+     "v": "3: two move, one minds the fiber",
+     "tag": "source"
+    },
+    {
+     "k": "Push",
+     "v": "about 200 N",
+     "tag": "model"
+    },
+    {
+     "k": "Time",
+     "v": "about 30 min",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0027",
+   "section": "The laser onto the bench",
+   "heading": "Steps 0 to 4: crate to cart",
+   "say": "Before delivery, the bench is anchored, the inserts are in and the laser's outline is taped. Photograph the crate before signing. Open it, secure the fiber, then slide the laser out onto the cart's table.",
+   "visual": {
+    "type": "list",
+    "title": "The lift, steps 0–4 (PR 500, laser-lift.md §1)",
+    "rows": [
+     {
+      "text": "0. Bench anchored; B8 inserts in; outline taped; cart in"
+     },
+     {
+      "text": "1. Photograph the crate and its tip labels; sign",
+      "value": "LTL",
+      "tag": "source"
+     },
+     {
+      "text": "   Bring it in on a pallet jack, to the bench's front"
+     },
+     {
+      "text": "2. Lid and top foam off; open a side panel if screwed"
+     },
+     {
+      "text": "3. Coil the fiber; strap it on foam to the chassis",
+      "value": "≥ 400 mm across",
+      "tag": "source"
+     },
+     {
+      "text": "   Cap the water ports"
+     },
+     {
+      "text": "4. Cart's table to the crate floor; casters locked"
+     },
+     {
+      "text": "   Slide it out, or a short lift",
+      "value": "15–25 cm, two people",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Hold it by",
+     "v": "the bottom edges, not the rack handles",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fiber radius",
+     "v": "≥ 200 mm under tension (IPG)",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ],
+   "min_s": 9
   },
   {
    "id": "5.0028",
-   "section": "Held to the bench",
-   "heading": "The laser onto the bench",
-   "say": "The laser goes at the left end, its back to the wall, where its lines leave. At about 50 kg it's a two-person lift, and there's no lifting plan yet.",
+   "section": "The laser onto the bench",
+   "heading": "Steps 5 to 8: raise, slide, chock, route",
+   "say": "Raise the table just above the top, lock the casters, and slide the chassis back to its outline. Fit the six chocks two millimeters off it with shims as spacers, then route the fiber. No water and no power yet.",
+   "visual": {
+    "type": "list",
+    "title": "The lift, steps 5–8 (PR 500, laser-lift.md §1)",
+    "rows": [
+     {
+      "text": "5. Table above the bench top",
+      "value": "5–10 mm over 914 mm",
+      "tag": "source"
+     },
+     {
+      "text": "   Roll it to the bench's front edge; lock it"
+     },
+     {
+      "text": "6. Push it straight back to the taped outline",
+      "value": "about 200 N",
+      "tag": "model"
+     },
+     {
+      "text": "   A hand on the fiber coil the whole way"
+     },
+     {
+      "text": "7. B4 chocks, 2 mm shims as spacers; shims out",
+      "value": "3 / 2 N·m",
+      "tag": "estimate"
+     },
+     {
+      "text": "8. Route the fiber along the CAD's path",
+      "value": "bends at R145",
+      "tag": "model"
+     },
+     {
+      "text": "   No water and no power yet"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Without a cart",
+     "v": "two stages via an 18 in. platform",
+     "tag": "source"
+    },
+    {
+     "k": "That route",
+     "v": "needs EHS's agreement",
+     "tag": "source"
+    },
+    {
+     "k": "IPG's handling guide",
+     "v": "read it on arrival",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "5.0029",
+   "section": "The laser onto the bench",
+   "heading": "B4: six chocks around the laser",
+   "say": "Six angle chocks surround the chassis, two millimeters off it, screwed into the inserts in the maple. They don't clamp it, so it lifts straight out, but they stop it sliding in an earthquake.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/plan-laser.png"
    },
    "facts": [
     {
-     "k": "Laser",
-     "v": "6U 19 in. chassis, water-cooled",
+     "k": "Chocks",
+     "v": "4 × 2 in. and 2 × 1 in. 6061 angle",
      "tag": "source"
     },
     {
-     "k": "Body",
-     "v": "448 × 497 × 266 mm",
+     "k": "Screws",
+     "v": "8 × 1/4-20, 4 × #10-24, into B8",
      "tag": "source"
     },
     {
-     "k": "Mass",
-     "v": "about 50 kg",
-     "tag": "source"
-    },
-    {
-     "k": "Place",
-     "v": "left end, 11 mm in from the edge",
-     "tag": "model"
-    },
-    {
-     "k": "Lift",
-     "v": "two people or a lift table",
+     "k": "Torque",
+     "v": "3 N·m; 2 N·m",
      "tag": "estimate"
-    }
-   ],
-   "gap": "Not planned: lifting the 50 kg laser onto the bench"
-  },
-  {
-   "id": "5.0029",
-   "section": "Held to the bench",
-   "heading": "B4: six chocks around the laser",
-   "say": "Six angle chocks surround the chassis, 2 mm off it, screwed into the inserts. They don't clamp it, so it lifts straight out, but they stop it sliding in an earthquake.",
-   "visual": {
-    "type": "list",
-    "title": "B4 (ef_fixture.laser_chocks)",
-    "rows": [
-     {
-      "text": "6061 angle, 2 × 2 × 1/4 in., 80 mm long",
-      "value": "4",
-      "tag": "source"
-     },
-     {
-      "text": "6061 angle, 1 × 1 × 1/8 in., 80 mm long",
-      "value": "2",
-      "tag": "source"
-     },
-     {
-      "text": "1/4-20 × 3/4 button heads into B8",
-      "value": "8",
-      "tag": "source"
-     },
-     {
-      "text": "#10-24 × 5/8 button heads into B8",
-      "value": "4",
-      "tag": "source"
-     },
-     {
-      "text": "Gap to the chassis, each chock",
-      "value": "2 mm",
-      "tag": "source"
-     },
-     {
-      "text": "Check: the chassis lifts straight out"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Tools",
-     "v": "5/32 in. and 1/8 in. hex keys",
-     "tag": "source"
     },
     {
      "k": "No chocks, earthquake",
@@ -1667,194 +1546,32 @@
      "k": "Cost",
      "v": "$40–80",
      "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "30 min",
-     "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    500
+   ]
   },
   {
    "id": "5.0030",
-   "section": "Held to the bench",
-   "heading": "Stiffness on this bench: under 60 Hz",
-   "say": "One result fails: on this bench, the head-against-bed mode is about 34 Hz, against a 60 Hz minimum. We build as drawn for the first coupons, and tap-test it in chapter 6.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-fixture-summary.png"
-   },
-   "facts": [
-    {
-     "k": "Minimum",
-     "v": "60 Hz, head against bed",
-     "tag": "source"
-    },
-    {
-     "k": "As drawn, anchored bench",
-     "v": "33.7 Hz",
-     "tag": "model"
-    },
-    {
-     "k": "As drawn, rigid base",
-     "v": "46.5 Hz",
-     "tag": "model"
-    },
-    {
-     "k": "Best on this bench",
-     "v": "56.5 Hz: welded steel, 2 in. plate",
-     "tag": "model"
-    },
-    {
-     "k": "Passes",
-     "v": "welded steel on a rigid stand, 70.1 Hz",
-     "tag": "model"
-    },
-    {
-     "k": "Fans' and pump's band",
-     "v": "23–40 Hz",
-     "tag": "source"
-    }
-   ],
-   "gap": "Below the 60 Hz minimum on this bench (33.7 Hz). Decision 9's fix isn't priced",
-   "min_s": 10
-  },
-  {
-   "id": "5.0031",
    "section": "Fiber mast",
-   "heading": "The fiber mast, as first drawn",
-   "say": "The mast carries the fiber up and over to the head, with the spare on a reel. As first drawn it stood on two wood screws, and swayed at about 2 Hz.",
+   "heading": "B5: the mast's base plate and wall tie",
+   "say": "The fiber mast stands on a half-inch plate bolted through the top. A strut channel on the wall and a steel angle tie back the boom's end. The wall's material is still unknown, so its anchors aren't chosen.",
    "visual": {
     "type": "list",
-    "title": "L12 as drawn before issue 409",
+    "title": "B5 (parts.csv; ef_fixture.mast_base, boom_wall_tie)",
     "rows": [
      {
-      "text": "80/20 30-3030 mast, boom and drop",
-      "value": "L12",
+      "text": "Plate: 1/2 in. 6061-T651, 152 × 145 mm",
+      "value": "4 × M8 × 80",
       "tag": "source"
      },
      {
-      "text": "The fiber's high run above the bench",
-      "value": "1139.7 mm",
-      "tag": "model"
+      "text": "M8 × 25 flat head up into the mast; 2 more brackets"
      },
      {
-      "text": "The fiber's route, laser to collimator",
-      "value": "1869.3 mm",
-      "tag": "model"
-     },
-     {
-      "text": "Spare on the reel, slack",
-      "value": "3.1 m of 5 m",
-      "tag": "model"
-     },
-     {
-      "text": "Foot: 2 brackets, one #10 wood screw each",
-      "tag": "source"
-     },
-     {
-      "text": "250 N push at 2 m, a screw",
-      "value": "5430 vs 1530 N",
-      "tag": "model"
-     },
-     {
-      "text": "First mode",
-      "value": "2.3 Hz",
-      "tag": "model"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Push margin",
-     "v": "0.28 (fail)",
-     "tag": "model"
-    },
-    {
-     "k": "Mast mass",
-     "v": "4.1 kg with the reel",
-     "tag": "model"
-    },
-    {
-     "k": "Cost, L12",
-     "v": "$150–250",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0032",
-   "section": "Fiber mast",
-   "heading": "B5: the mast's base plate",
-   "say": "Now it stands on a half-inch plate bolted through the top, with a flat head pulling the mast down and two more brackets on its sides.",
-   "visual": {
-    "type": "list",
-    "title": "B5, the foot (ef_fixture.mast_base)",
-    "rows": [
-     {
-      "text": "Plate: 1/2 in. 6061-T651, 152 × 145 mm, tapped",
-      "value": "1",
-      "tag": "source"
-     },
-     {
-      "text": "M8 × 80 through the top, washers, lock nuts",
-      "value": "4",
-      "tag": "source"
-     },
-     {
-      "text": "M8 × 25 flat head up into the mast's end",
-      "value": "1",
-      "tag": "source"
-     },
-     {
-      "text": "30-4302 brackets with 13117 T-nuts",
-      "value": "2 more",
-      "tag": "source"
-     },
-     {
-      "text": "Torque",
-      "value": "snug; none given",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Tools",
-     "v": "13 mm wrench; 5 mm hex key",
-     "tag": "source"
-    },
-    {
-     "k": "Push, a bolt",
-     "v": "6.13 (pass)",
-     "tag": "model"
-    },
-    {
-     "k": "Mast bending at its foot",
-     "v": "1.63 (pass)",
-     "tag": "model"
-    },
-    {
-     "k": "Time",
-     "v": "30 min",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0033",
-   "section": "Fiber mast",
-   "heading": "B5: the wall tie, the drop tie and the reel disc",
-   "say": "A strut channel on the wall and a steel angle tie back the boom's end; two screws stop it twisting. A drop tie and a thicker reel disc close the frame.",
-   "visual": {
-    "type": "list",
-    "title": "B5's wall tie (ef_fixture.boom_wall_tie), and L12 as fixed by issue 409",
-    "rows": [
-     {
-      "text": "Unistrut P1000 channel on the wall",
+      "text": "Unistrut channel on the wall",
       "value": "300 mm",
       "tag": "source"
      },
@@ -1864,33 +1581,11 @@
       "tag": "gap"
      },
      {
-      "text": "Steel angle, 2 × 2 × 1/4 in., to the boom's end",
-      "value": "60 mm wide",
-      "tag": "source"
+      "text": "Steel angle to the boom's end; 2 bolts; yaw screws"
      },
      {
-      "text": "1/2-13 bolts into P1010 spring nuts",
-      "value": "2",
-      "tag": "source"
-     },
-     {
-      "text": "M6 screws into the boom's top slot (holds yaw)",
-      "value": "2",
-      "tag": "source"
-     },
-     {
-      "text": "Drop tie: 30-3030, one bracket an end",
-      "value": "1",
-      "tag": "source"
-     },
-     {
-      "text": "Reel disc: 1/4 in. 5052, on 4 × M6",
-      "value": "was 3 mm",
-      "tag": "source"
-     },
-     {
-      "text": "Spare fiber's inside radius on the reel",
-      "value": "162 mm",
+      "text": "Spare fiber on the reel",
+      "value": "162 mm inside radius",
       "tag": "model"
      },
      {
@@ -1907,21 +1602,6 @@
      "tag": "estimate"
     },
     {
-     "k": "No wall there",
-     "v": "a floor post takes the channel",
-     "tag": "source"
-    },
-    {
-     "k": "Without the yaw hold",
-     "v": "16.1 Hz first mode",
-     "tag": "model"
-    },
-    {
-     "k": "Tools",
-     "v": "3/4 in. wrench; 4 and 3 mm hex keys",
-     "tag": "estimate"
-    },
-    {
      "k": "Cost, B5",
      "v": "$150–230",
      "tag": "estimate"
@@ -1932,1343 +1612,139 @@
      "tag": "estimate"
     }
    ],
-   "gap": "Not known: the enclosure wall's material, so the wall anchors aren't chosen",
-   "min_s": 9
+   "gap": "Not known: the wall's material, so the wall anchors aren't chosen",
+   "min_s": 8
   },
   {
-   "id": "5.0034",
+   "id": "5.0031",
    "section": "Fiber mast",
-   "heading": "The mast's modes, fixed",
-   "say": "With all four changes, the first mode rises from about 2 Hz to about 34. It's the reel flapping, in the fans' band, which matters little: the mast carries fiber, not the beam.",
+   "heading": "The mast's modes, and the reel on the wall",
+   "say": "With all four of issue 409's fixes, the mast's first mode is about 34 hertz: the reel flapping, in the fans' band. With the reel on the wall it rises to about 294. That fix went to the build-modules run, which doesn't take it up.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-mast-fixed409-modes.png",
-    "caption": "First mode 2.3 Hz as drawn; 5.9 on the plate alone; 14.1 tied at the top; 33.6 Hz with all four (model)",
-    "full": true
-   },
-   "facts": [],
-   "gap": "Not done: damping the reel or moving it to the wall (33.6 Hz, in the fans' band)"
-  },
-  {
-   "id": "5.0035",
-   "section": "Argon stand",
-   "heading": "B6: the argon stand anchored",
-   "say": "The argon stand stood loose and tipped under a push. Four anchors, set three and a quarter inches deep, now hold it, and chains restrain each cylinder. Chapter 4 connects the gas.",
-   "visual": {
-    "type": "table",
-    "title": "ft_stability.py: the argon stand",
-    "cols": [
-     "Case",
-     "Margin"
-    ],
-    "rows": [
-     [
-      "Loose: 10° tilt",
-      "0.75 (fail)"
-     ],
-     [
-      "Loose: 250 N push at its top",
-      "0.34 (fail)"
-     ],
-     [
-      "Anchored: the same push",
-      "4.08 (pass)"
-     ],
-     [
-      "Earthquake at grade",
-      "2.02 (pass)"
-     ],
-     [
-      "Upper bound, 2-1/2 in. embedment",
-      "0.78 (fail)"
-     ],
-     [
-      "Upper bound, 3-1/4 in. (specified)",
-      "1.70 (pass)"
-     ],
-     [
-      "BYU: each cylinder double fastened",
-      "1.00 (pass)"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model"
-    ]
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/mast.png"
    },
    "facts": [
     {
-     "k": "Anchors",
-     "v": "4 × Titen HD 3/8 × 4 in., 3-1/4 in. deep",
-     "tag": "source"
-    },
-    {
-     "k": "Stand's holes",
-     "v": "0.406 in. drilled out to 1/2 in.",
-     "tag": "source"
-    },
-    {
-     "k": "Second restraint",
-     "v": "3/16 in. chain, 2 snap hooks a cylinder",
-     "tag": "source"
-    },
-    {
-     "k": "Cost",
-     "v": "$100–140",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "Open with EHS: the stand (B6), wall brackets (S22) or R4939's racks?",
-   "min_s": 9
-  },
-  {
-   "id": "5.0036",
-   "section": "Chilled water",
-   "heading": "Building chilled water for the laser",
-   "say": "Next, the water.",
-   "visual": {
-    "type": "title",
-    "text": "Building chilled water for the laser",
-    "sub": "A closed loop of its own, on the chilled water that feeds the atomizer, if Facilities agrees"
-   },
-   "facts": [],
-   "gap": ""
-  },
-  {
-   "id": "5.0037",
-   "section": "Chilled water",
-   "heading": "Why the laser needs water",
-   "say": "FT-1's listed laser is water-cooled. It sheds up to one and a half kilowatts into water at 21 to 25 °C, and the scan head and beam dump need water too.",
-   "visual": {
-    "type": "list",
-    "title": "The water loads (cooling/README.md §1; parts.csv L1)",
-    "rows": [
-     {
-      "text": "Laser: water in and out on its rear block",
-      "value": "1.0–1.6 kW",
-      "tag": "estimate"
-     },
-     {
-      "text": "Laser inlet, above the dew point",
-      "value": "21–25 °C",
-      "tag": "source"
-     },
-     {
-      "text": "Laser: pressure; flow",
-      "value": "1.5–3.5 bar; ≥ 3.5 L/min",
-      "tag": "source"
-     },
-     {
-      "text": "Scan head (hurrySCAN 25)",
-      "value": "60–190 W, 5 L/min",
-      "tag": "estimate"
-     },
-     {
-      "text": "Beam dump, power checks only",
-      "value": "400–500 W, 2 L/min",
-      "tag": "estimate"
-     },
-     {
-      "text": "Loop sized for",
-      "value": "2.5 kW at 11.5 L/min",
-      "tag": "model"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Laser",
-     "v": "YLR-400-SM-EOS (L1), 6U",
-     "tag": "source"
-    },
-    {
-     "k": "Cooling",
-     "v": "water: no fans or vents",
-     "tag": "source"
-    },
-    {
-     "k": "cooling.py sizes",
-     "v": "FT-0 to FT-1V, all on L1",
-     "tag": "model"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0038",
-   "section": "Chilled water",
-   "heading": "Loop or chiller: the decision",
-   "say": "A loop on building chilled water costs about $4,000 to $5,500 and needs no new circuit. A chiller costs about $2,000 to $4,500 and needs one. The parts list counts the loop; the chiller is the fallback.",
-   "visual": {
-    "type": "table",
-    "title": "cooling/README.md §3.1 (with the Facilities work each needs)",
-    "cols": [
-     "",
-     "Building loop",
-     "Chiller (CW-6000DN)"
-    ],
-    "rows": [
-     [
-      "Cost",
-      "$4,000–5,500",
-      "$2,000–4,500"
-     ],
-     [
-      "New circuit",
-      "none",
-      "120 V, 20 A, dedicated"
-     ],
-     [
-      "Heat into the room",
-      "0.3 kW",
-      "1.9–2.5 kW"
-     ],
-     [
-      "Lead time",
-      "days, plus Facilities' tie-in",
-      "days, plus the circuit"
-     ],
-     [
-      "If the building water stops",
-      "safe stop in 1.6–2.9 min",
-      "no effect"
-     ],
-     [
-      "In parts.csv for FT-1",
-      "L10w, $3,500–5,500",
-      "L10, at 0 since Dec 16"
-     ]
-    ],
-    "tags": [
-     "estimate",
-     "source",
-     "model",
-     "estimate",
-     "model",
-     "source"
-    ]
-   },
-   "facts": [],
-   "gap": "Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback",
-   "min_s": 9
-  },
-  {
-   "id": "5.0039",
-   "section": "Chilled water",
-   "heading": "Why not the atomizer's own loop",
-   "say": "Why not share the atomizer's loop? It runs only with the atomizer, a leak on our side would trip it, and it's the maker's system. So FT-1 gets its own tee.",
-   "visual": {
-    "type": "list",
-    "title": "cooling/README.md §2.1",
-    "rows": [
-     {
-      "text": "Runs only while the atomizer runs: its SOP shuts it"
-     },
-     {
-      "text": "Low level shuts the whole atomizer down"
-     },
-     {
-      "text": "Its flow sensor trips under 2 L/min",
-      "value": "2 L/min",
-      "tag": "source"
-     },
-     {
-      "text": "The maker's system, under its warranty"
-     },
-     {
-      "text": "Set for the atomizer, not IPG's 21–25 °C",
-      "value": "21–25 °C",
-      "tag": "source"
-     },
-     {
-      "text": "So: our own tee, upstream of the atomizer's valves"
-     }
-    ]
-   },
-   "facts": [],
-   "gap": ""
-  },
-  {
-   "id": "5.0040",
-   "section": "Chilled water",
-   "heading": "The loop, end to end",
-   "say": "Building water passes a strainer, valves and a plate heat exchanger. On the other side, a pump drives distilled water through the exchanger to the laser, the head and the dump.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-overview.png"
-   },
-   "facts": [
-    {
-     "k": "Loop held at",
-     "v": "22 °C",
-     "tag": "source"
-    },
-    {
-     "k": "Design load",
-     "v": "2.5 kW",
+     "k": "As first drawn",
+     "v": "2.3 Hz",
      "tag": "model"
     },
     {
-     "k": "Loop flow",
-     "v": "11.5 L/min",
+     "k": "All four fixes",
+     "v": "33.6 Hz",
      "tag": "model"
     },
     {
-     "k": "Building water, full load",
-     "v": "2.82 L/min at 7 °C",
+     "k": "Reel on the wall",
+     "v": "294 Hz",
      "tag": "model"
     },
     {
-     "k": "Parts",
-     "v": "34 bought lines, about $3,500",
-     "tag": "source"
-    },
-    {
-     "k": "Building water",
-     "v": "never enters the laser",
+     "k": "It carries",
+     "v": "fiber, not the beam",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "Not decided: moving the reel to the wall (33.6 Hz, in the fans' band)",
+   "prs": [
+    500,
+    562
+   ]
   },
   {
-   "id": "5.0041",
-   "section": "Chilled water",
-   "heading": "Step 1: Facilities' tie-in",
-   "say": "Facilities makes the tie-in: a tee with two ball valves on each line, upstream of the atomizer's own valves, so closing those after a run leaves the laser's water on.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-tie.png"
-   },
-   "facts": [
-    {
-     "k": "Tee",
-     "v": "3/4 in., 2 ball valves each line",
-     "tag": "source"
-    },
-    {
-     "k": "Where",
-     "v": "upstream of the atomizer's valves",
-     "tag": "source"
-    },
-    {
-     "k": "Atomizer's valves",
-     "v": "hand-set 20–30° open: untouched",
-     "tag": "source"
-    },
-    {
-     "k": "Who",
-     "v": "Facilities, or the lab from their valves",
-     "tag": "gap"
-    },
-    {
-     "k": "Cost",
-     "v": "$500–2,000 allowance",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "Open with Facilities: who makes the tie-in, the work order, time and cost (question 7)"
-  },
-  {
-   "id": "5.0042",
-   "section": "Chilled water",
-   "heading": "Step 2: the line to the skid",
-   "say": "About 9 meters of three-quarter inch line runs each way to the skid. The water can be 5.5 °C, so 13 mm of foam keeps the surface dry up to 70 percent humidity.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-cooling.png",
-    "caption": "Route from the atomizer's valves to the skid (layout assumed)"
-   },
-   "facts": [
-    {
-     "k": "Length",
-     "v": "8.74 m supply, 8.58 m return",
-     "tag": "model"
-    },
-    {
-     "k": "Pipe",
-     "v": "3/4 in. PEX, or copper if required",
-     "tag": "estimate"
-    },
-    {
-     "k": "Insulation",
-     "v": "13 mm elastomeric foam, about 60 ft",
-     "tag": "source"
-    },
-    {
-     "k": "Surface, 5.5 °C water",
-     "v": "20.0 °C with 13 mm (bare: sweats)",
-     "tag": "model"
-    },
-    {
-     "k": "Line loss",
-     "v": "0.02 bar over 17 m",
-     "tag": "model"
-    }
-   ],
-   "gap": "Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen"
-  },
-  {
-   "id": "5.0043",
-   "section": "Chilled water",
-   "heading": "Step 3: the skid on its drip tray",
-   "say": "The skid stands on a drip tray on the floor under the laser, off the bench, so the pump doesn't shake the machine. A leak probe lies in the tray.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-cooling-skid.png",
-    "caption": "The skid (cad/ft_cooling.py): tank, pump, filter, exchanger, valve train"
-   },
-   "facts": [
-    {
-     "k": "Tray",
-     "v": "24 × 36 × 4.75 in., 18 gal",
-     "tag": "source"
-    },
-    {
-     "k": "Leak detector",
-     "v": "24 V, two contacts",
-     "tag": "source"
-    },
-    {
-     "k": "Base",
-     "v": "HDPE or plywood board",
-     "tag": "estimate"
-    },
-    {
-     "k": "Place",
-     "v": "on the floor, off the bench",
-     "tag": "source"
-    },
-    {
-     "k": "Cost",
-     "v": "tray $100, detector $57",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0044",
-   "section": "Chilled water",
-   "heading": "Building side 1: valve, strainer, solenoid",
-   "say": "In fitting order: a ball valve, a strainer, then a normally closed solenoid that shuts whenever the loop stops or the leak probe trips. Every thread gets PTFE tape.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-b1.png"
-   },
-   "facts": [
-    {
-     "k": "Ball valves",
-     "v": "3/4 in. full port, lead-free brass",
-     "tag": "source"
-    },
-    {
-     "k": "Strainer",
-     "v": "Watts LF777SI, 3/4 in., 20 mesh",
-     "tag": "source"
-    },
-    {
-     "k": "Solenoid",
-     "v": "Burkert 6213, 1/2 in., NC, 24 V DC",
-     "tag": "source"
-    },
-    {
-     "k": "Solenoid lead time",
-     "v": "made to order: weeks",
-     "tag": "source"
-    },
-    {
-     "k": "In-stock fallback",
-     "v": "ASCO 8210G002, if the tap gives ≥ 0.5 bar",
-     "tag": "model"
-    },
-    {
-     "k": "Sealant",
-     "v": "PTFE tape",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0045",
-   "section": "Chilled water",
-   "heading": "Building side 2: the flow cap and control valve",
-   "say": "Next, a globe valve set once to cap our draw at 8 L/min, so the atomizer keeps its share. Then the control valve, which holds the loop at 22 °C.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-b2.png"
-   },
-   "facts": [
-    {
-     "k": "Globe valve",
-     "v": "1/2 in. brass: caps the draw at 8 L/min",
-     "tag": "estimate"
-    },
-    {
-     "k": "Control valve",
-     "v": "Belimo B209, 1/2 in., Cv 0.8",
-     "tag": "source"
-    },
-    {
-     "k": "Actuator",
-     "v": "Belimo CQB24-SR-R, 24 V, 0–10 V",
-     "tag": "source"
-    },
-    {
-     "k": "Opening at design",
-     "v": "20–47 % of its Kv",
-     "tag": "model"
-    },
-    {
-     "k": "Least tap pressure",
-     "v": "0.09 bar (0.57 at half U)",
-     "tag": "model"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0046",
-   "section": "Chilled water",
-   "heading": "Building side 3: exchanger, rotameter, check valve",
-   "say": "Then the plate heat exchanger, a rotameter for the building flow, and a check valve on the return. Two ball valves allow back-flushing. Wrap it all in foam.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-b3.png"
-   },
-   "facts": [
-    {
-     "k": "Exchanger",
-     "v": "Duda B3-12A, 40 plates, 0.48 m²",
-     "tag": "source"
-    },
-    {
-     "k": "Ports; rating",
-     "v": "3/4 in. NPT; 10 bar",
-     "tag": "source"
-    },
-    {
-     "k": "Plates",
-     "v": "304 stainless, copper brazed",
-     "tag": "source"
-    },
-    {
-     "k": "Rotameter",
-     "v": "Dwyer VFB, 0.6–5 gpm",
-     "tag": "source"
-    },
-    {
-     "k": "Check valve",
-     "v": "3/4 in. brass spring check",
-     "tag": "estimate"
-    },
-    {
-     "k": "Back-flush",
-     "v": "2 ball valves around the exchanger",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0047",
-   "section": "Chilled water",
-   "heading": "Loop side 1: tank, level switch, pump",
-   "say": "On the loop side, a 5 gallon tank with a low-level float switch feeds a rotary-vane pump, which makes about 12 L/min at a little over 2 bar.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-l1.png"
-   },
-   "facts": [
-    {
-     "k": "Tank",
-     "v": "5 gal closed-top HDPE, 2 × 1/2 in. bulkheads",
-     "tag": "source"
-    },
-    {
-     "k": "Bulkheads",
-     "v": "not confirmed with the tank",
-     "tag": "gap"
-    },
-    {
-     "k": "Level switch",
-     "v": "Madison M5600 float, 316 stainless",
-     "tag": "source"
-    },
-    {
-     "k": "Pump",
-     "v": "Procon rotary vane, 190 gph",
-     "tag": "source"
-    },
-    {
-     "k": "Motor",
-     "v": "1/4 hp, 115 V, 5.0 A, V-band clamp",
-     "tag": "source"
-    },
-    {
-     "k": "Pump output",
-     "v": "2.28 bar, 12.2 L/min",
-     "tag": "model"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0048",
-   "section": "Chilled water",
-   "heading": "Loop side 2: bypass, relief, gauges",
-   "say": "A bypass valve returns the surplus to the tank and sets the pressure, and a relief valve at 3.1 bar keeps it under the laser's and the head's limits.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-l2.png"
-   },
-   "facts": [
-    {
-     "k": "Bypass",
-     "v": "Procon 10820, back to the tank",
-     "tag": "source"
-    },
-    {
-     "k": "Its range",
-     "v": "not read: must reach 30 psi",
-     "tag": "gap"
-    },
-    {
-     "k": "Relief",
-     "v": "Watts 530C, set 3.1 bar (45 psi)",
-     "tag": "estimate"
-    },
-    {
-     "k": "Limits",
-     "v": "laser 3.5 bar, head 4 bar",
-     "tag": "source"
-    },
-    {
-     "k": "Gauges",
-     "v": "2 × 0–100 psi, liquid-filled",
-     "tag": "source"
-    }
-   ],
-   "gap": "Not checked: the bypass valve's range (it must reach down to 30 psi)"
-  },
-  {
-   "id": "5.0049",
-   "section": "Chilled water",
-   "heading": "Loop side 3: filter, sensor, controller",
-   "say": "Then a 5 micron filter, covered against algae, the exchanger, and a platinum sensor feeding the controller: 22 °C, with fail-safe alarms at 20.5 and 25.5 °C.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-l3.png"
-   },
-   "facts": [
-    {
-     "k": "Filter",
-     "v": "10 in. housing, 5 µm cartridge, covered",
-     "tag": "source"
-    },
-    {
-     "k": "Sensor",
-     "v": "Pt100, 1/4 in. NPT, after the exchanger",
-     "tag": "estimate"
-    },
-    {
-     "k": "Controller",
-     "v": "SOLO SL4848-LR PID",
-     "tag": "source"
-    },
-    {
-     "k": "Set point",
-     "v": "22 °C",
-     "tag": "source"
-    },
-    {
-     "k": "Alarm 1, low",
-     "v": "20.5 °C, fail-safe",
-     "tag": "source"
-    },
-    {
-     "k": "Alarm 2, high",
-     "v": "25.5 °C, fail-safe",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0050",
-   "section": "Chilled water",
-   "heading": "Loop side 4: the manifold and three branches",
-   "say": "The manifold feeds three branches. The laser's and the head's each have a flow switch and a rotameter; the dump's has a needle valve and its own meter.",
-   "visual": {
-    "type": "table",
-    "title": "The branches (cooling.py; cooling-route.json)",
-    "cols": [
-     "Branch",
-     "Flow",
-     "Switch",
-     "Hose, each way"
-    ],
-    "rows": [
-     [
-      "Laser",
-      "4.5 L/min",
-      "Gems FS-150, 1.0 gpm",
-      "1.59 / 1.26 m"
-     ],
-     [
-      "Scan head",
-      "5.0 L/min",
-      "Gems FS-150, 1.0 gpm",
-      "1.59 / 1.82 m"
-     ],
-     [
-      "Beam dump (power checks)",
-      "2.0 L/min",
-      "none (L9's flow meter)",
-      "S2's lines"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model"
-    ]
-   },
-   "facts": [
-    {
-     "k": "Manifold",
-     "v": "2.06 bar",
-     "tag": "model"
-    },
-    {
-     "k": "Laser inlet",
-     "v": "2.0 bar (IPG: 1.5–3.5)",
-     "tag": "model"
-    },
-    {
-     "k": "Hose",
-     "v": "1/2 in. ID EPDM, 30 ft",
-     "tag": "source"
-    },
-    {
-     "k": "Trim",
-     "v": "3 needle valves, 3/8 in. brass",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling"
-  },
-  {
-   "id": "5.0051",
-   "section": "Chilled water",
-   "heading": "The trip string: water faults stop the laser",
-   "say": "The flow switches, the level switch, both alarms and the leak probe hold one relay in series. Any break opens both laser interlock loops. Chapter 4 wires it; chapter 6 tests it.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-trip.png"
-   },
-   "facts": [
-    {
-     "k": "Relay",
-     "v": "Omron G7SA, 2 NO + 1 NC (named K5)",
-     "tag": "estimate"
-    },
-    {
-     "k": "NO contacts",
-     "v": "in both of the G9SE's channels",
-     "tag": "source"
-    },
-    {
-     "k": "NC contact",
-     "v": "to the Pi's WATER_OK input",
-     "tag": "source"
-    },
-    {
-     "k": "Leak, 2nd contact",
-     "v": "drops the solenoid and the pump",
-     "tag": "source"
-    },
-    {
-     "k": "Air-cooled laser",
-     "v": "flow switch 1 jumpered",
-     "tag": "source"
-    }
-   ],
-   "gap": "Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor"
-  },
-  {
-   "id": "5.0052",
-   "section": "Chilled water",
-   "heading": "Leak check: pressure-test the skid",
-   "say": "Pressure-test the skid with water in two parts, 30 minutes each. The building side goes to 5 bar. The loop side, with the laser and head valved off, goes to 2.8 bar, so the relief stays shut. It passes if the gauge holds and every joint stays dry.",
-   "visual": {
-    "type": "list",
-    "title": "Pressure test (cooling/README.md §2.7, step 1)",
-    "rows": [
-     {
-      "text": "Facilities tests its side of the tie-in",
-      "value": "their method",
-      "tag": "gap"
-     },
-     {
-      "text": "Building side: water at 5 bar",
-      "value": "30 min",
-      "tag": "source"
-     },
-     {
-      "text": "Its lowest rating: the rotameter",
-      "value": "6.9 bar",
-      "tag": "source"
-     },
-     {
-      "text": "Loop side: laser and head valved off",
-      "value": "2.8 bar, 30 min",
-      "tag": "source"
-     },
-     {
-      "text": "Relief opens at",
-      "value": "3.1 bar",
-      "tag": "estimate"
-     },
-     {
-      "text": "Laser's limit; head's limit",
-      "value": "3.5; 4 bar",
-      "tag": "source"
-     },
-     {
-      "text": "Pass: no fall on the gauge, every joint dry",
-      "value": "each 30 min",
-      "tag": "source"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Tool",
-     "v": "hand test pump and gauge",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "2 × 30 min holds, 1.5 h in all",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "Open with Facilities: their test of the tie-in, and whether they set ours (question 8)",
-   "min_s": 8
-  },
-  {
-   "id": "5.0053",
-   "section": "Chilled water",
-   "heading": "Fill, bleed and flush",
-   "say": "Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the bypass to purge air. Flush, change the cartridge, then connect the laser and the head.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-fill.png"
-   },
-   "facts": [
-    {
-     "k": "Water",
-     "v": "distilled, 5 gal",
-     "tag": "source"
-    },
-    {
-     "k": "Inhibitor",
-     "v": "OptiShield II; dose by its label",
-     "tag": "estimate"
-    },
-    {
-     "k": "Loop volume",
-     "v": "16.6 L",
-     "tag": "model"
-    },
-    {
-     "k": "Bleed point; tank vent",
-     "v": "none in the parts list",
-     "tag": "gap"
-    },
-    {
-     "k": "Flush",
-     "v": "on the bypass, then a new cartridge",
-     "tag": "source"
-    },
-    {
-     "k": "Laser and head",
-     "v": "2 ball valves each",
-     "tag": "source"
-    }
-   ],
-   "gap": "Not designed: a bleed valve at the high points, and a vent on the closed tank"
-  },
-  {
-   "id": "5.0054",
-   "section": "Chilled water",
-   "heading": "Flow check: set the three branches",
-   "say": "Set the needle valves for 4.5 L/min to the laser, 5 to the head and 2 to the dump, then the bypass for 2 bar at the laser's inlet, inside IPG's window.",
-   "visual": {
-    "type": "table",
-    "title": "Flow check (cooling/README.md §2.7, step 3)",
-    "cols": [
-     "Setting",
-     "Target",
-     "Read on"
-    ],
-    "rows": [
-     [
-      "Laser branch",
-      "4.5 L/min",
-      "its rotameter"
-     ],
-     [
-      "Scan head branch",
-      "5.0 L/min",
-      "its rotameter"
-     ],
-     [
-      "Dump branch (from S2)",
-      "2.0 L/min",
-      "L9's flow meter"
-     ],
-     [
-      "Laser inlet",
-      "2.0 bar",
-      "the inlet gauge"
-     ],
-     [
-      "Pump outlet",
-      "about 2.28 bar",
-      "the outlet gauge"
-     ],
-     [
-      "Back through the bypass",
-      "0.7 L/min (2.7 with no dump)",
-      "computed"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model"
-    ]
-   },
-   "facts": [
-    {
-     "k": "Pass if",
-     "v": "each branch at its flow; laser inlet 1.5–3.5 bar",
-     "tag": "source"
-    },
-    {
-     "k": "Tool",
-     "v": "flat screwdriver or wrench for the needle valves",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "30 min",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "",
-   "min_s": 7
-  },
-  {
-   "id": "5.0055",
-   "section": "Chilled water",
-   "heading": "Temperature check, and the full-load setting",
-   "say": "Check it holds 22 °C on today's load, the scan head. The full-load setting needs the laser firing into the dump, so chapter 6 sets the globe valve then.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-b2.png"
-   },
-   "facts": [
-    {
-     "k": "Pass if",
-     "v": "holds 22 °C, no alarm",
-     "tag": "source"
-    },
-    {
-     "k": "Full load: building flow",
-     "v": "2.82 L/min at 7 °C",
-     "tag": "model"
-    },
-    {
-     "k": "… with half the heat transfer",
-     "v": "7.29 L/min",
-     "tag": "model"
-    },
-    {
-     "k": "Cap",
-     "v": "under 8 L/min",
-     "tag": "source"
-    },
-    {
-     "k": "Warmest supply that holds",
-     "v": "10.5 °C at 2.5 kW, 4 L/min",
-     "tag": "model"
-    },
-    {
-     "k": "Full-load setting",
-     "v": "chapter 6, with the dump",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0056",
-   "section": "Chilled water",
-   "heading": "Staying above the dew point",
-   "say": "The water must stay above the room's dew point. At 22 °C there's margin up to 24 °C and 70 percent humidity. Beyond that, a humidity check should block arming, but it isn't written.",
-   "visual": {
-    "type": "table",
-    "title": "Dew point, °C (cooling.py, Magnus formula)",
-    "cols": [
-     "Room",
-     "50 % RH",
-     "60 % RH",
-     "70 % RH"
-    ],
-    "rows": [
-     [
-      "22 °C",
-      "11.1",
-      "13.9",
-      "16.3"
-     ],
-     [
-      "24 °C",
-      "12.9",
-      "15.8",
-      "18.2"
-     ],
-     [
-      "26 °C",
-      "14.8",
-      "17.6",
-      "20.1"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model"
-    ]
-   },
-   "facts": [
-    {
-     "k": "Loop",
-     "v": "22 °C; low trip 20.5 °C",
-     "tag": "source"
-    },
-    {
-     "k": "Margin at 26 °C, 70 %",
-     "v": "0.4 K at the low trip",
-     "tag": "model"
-    },
-    {
-     "k": "Room sensor",
-     "v": "SHT45 on the Pi",
-     "tag": "estimate"
-    },
-    {
-     "k": "Arming check",
-     "v": "within 2 K: refuse (design)",
-     "tag": "source"
-    },
-    {
-     "k": "In ftctl",
-     "v": "not yet",
-     "tag": "gap"
-    }
-   ],
-   "gap": "Not in ftctl yet: the dew-point arming check (SHT45)"
-  },
-  {
-   "id": "5.0057",
-   "section": "Chilled water",
-   "heading": "Run it with the atomizer heating",
-   "say": "Then run it while the atomizer heats. We take about a fifth of its flow at full load. If the atomizer's coolant runs warmer than without us, tell Facilities.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-cooling.png",
-    "caption": "The atomizer (gray, left) and FT-1 share the building branch"
-   },
-   "facts": [
-    {
-     "k": "Atomizer",
-     "v": "15.0 L/min, 10 kW",
-     "tag": "source"
-    },
-    {
-     "k": "Our draw, full load",
-     "v": "2.82 L/min (19 %)",
-     "tag": "model"
-    },
-    {
-     "k": "Our heat",
-     "v": "25 % of the atomizer's",
-     "tag": "model"
-    },
-    {
-     "k": "Shared branch's loss",
-     "v": "+41 % while both run",
-     "tag": "model"
-    },
-    {
-     "k": "Pass if",
-     "v": "the atomizer's coolant no warmer",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0058",
-   "section": "Chilled water",
-   "heading": "If the building water stops",
-   "say": "If the building water stops, the high alarm stops the laser within two to three minutes. That's safe, but the build is lost, so builds avoid the plant's shutdowns.",
-   "visual": {
-    "type": "table",
-    "title": "Ride-through (cooling.py)",
-    "cols": [
-     "Load",
-     "Warms",
-     "To the 25.5 °C trip"
-    ],
-    "rows": [
-     [
-      "design 2.5 kW",
-      "2.16 K/min",
-      "1.6 min"
-     ],
-     [
-      "steady build 1.4 kW",
-      "1.21 K/min",
-      "2.9 min"
-     ],
-     [
-      "air-cooled laser 0.2 kW",
-      "0.16 K/min",
-      "21.3 min"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model"
-    ]
-   },
-   "facts": [
-    {
-     "k": "Loop water",
-     "v": "16.6 L",
-     "tag": "model"
-    },
-    {
-     "k": "Result",
-     "v": "a safe stop; the build is lost",
-     "tag": "source"
-    },
-    {
-     "k": "Plant schedule",
-     "v": "unknown",
-     "tag": "gap"
-    }
-   ],
-   "gap": "Open with Facilities: plant shutdowns, notice and winter operation (question 5)"
-  },
-  {
-   "id": "5.0059",
-   "section": "Chilled water",
-   "heading": "If Facilities says no: the chiller",
-   "say": "If the loop isn't possible, a 3 kW chiller goes on the floor, on its own 20 A circuit. The power budget lists it as circuit C. A smaller chiller wouldn't keep up.",
-   "visual": {
-    "type": "list",
-    "title": "The fallback (cooling/README.md §3)",
-    "rows": [
-     {
-      "text": "TEYU CW-6000DN: cooling",
-      "value": "3.14 kW",
-      "tag": "source"
-     },
-     {
-      "text": "Its draw at 110 V",
-      "value": "7.5–17.4 A",
-      "tag": "source"
-     },
-     {
-      "text": "Circuit C: a dedicated 120 V circuit",
-      "value": "20 A",
-      "tag": "source"
-     },
-     {
-      "text": "Price (eBay snippets)",
-      "value": "$1,700–2,333",
-      "tag": "source"
-     },
-     {
-      "text": "Heat into the room",
-      "value": "1.9–2.5 kW",
-      "tag": "model"
-     },
-     {
-      "text": "A CW-5200 for this laser: too weak",
-      "value": "1.43 < 1.8 kW",
-      "tag": "model"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "With the circuit",
-     "v": "$2,000–4,500",
-     "tag": "estimate"
-    },
-    {
-     "k": "Lead time",
-     "v": "days, plus the circuit",
-     "tag": "estimate"
-    },
-    {
-     "k": "power-budget.csv, circuit C",
-     "v": "17.4 A",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "5.0060",
+   "id": "5.0032",
    "section": "Power",
-   "heading": "The machine's circuits",
-   "say": "Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, if Facilities refuses the loop, and D only for the lit sign. The loop's pump takes an ordinary outlet.",
+   "heading": "Each circuit's draw against its limit",
+   "say": "Circuit A is the laser's own, at 208 volts. B is the rest of FT-1, at 120. C is only the chiller. The chiller can draw up to 17.4 amps, over 80 percent of 20, so its nameplate decides whether 20 amps is enough.",
    "visual": {
-    "type": "table",
-    "title": "control/power-budget.csv",
-    "cols": [
-     "Circuit",
-     "Feeds",
-     "Typical",
-     "Max"
-    ],
-    "rows": [
-     [
-      "A: 208/240 V, 2-pole, 15 A",
-      "the laser",
-      "1,400 W",
-      "10.0 A"
-     ],
-     [
-      "B: 120 V, 20 A",
-      "PC, head, heaters, 24 V, stages, Pi",
-      "558 W",
-      "15.2 A"
-     ],
-     [
-      "C: 120 V, 20 A, dedicated",
-      "the chiller, if the loop is refused",
-      "825 W",
-      "17.4 A"
-     ],
-     [
-      "D: any 120 V outlet by the doors",
-      "the lit sign, if the LSO wants it",
-      "12 W",
-      "0.1 A"
-     ],
-     [
-      "F: an outlet, not B",
-      "the loop's pump (W3)",
-      "325 W",
-      "5.0 A"
-     ]
-    ],
-    "tags": [
-     "estimate",
-     "estimate",
-     "estimate",
-     "source",
-     "source"
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/circuits.png"
    },
    "facts": [
     {
-     "k": "Circuit A",
-     "v": "dedicated, lockable disconnect",
+     "k": "A: the laser",
+     "v": "7.1–10.5 A at 208 V",
+     "tag": "model"
+    },
+    {
+     "k": "B: FT-1, warm-up",
+     "v": "14.0 A; 10.8 A held",
+     "tag": "model"
+    },
+    {
+     "k": "C: the chiller",
+     "v": "7.5–17.4 A (TEYU)",
      "tag": "source"
     },
     {
-     "k": "Circuit B, in CB 154",
-     "v": "which circuit: not settled",
+     "k": "D: a door sign",
+     "v": "not for FT-1 now",
+     "tag": "source"
+    },
+    {
+     "k": "F: the loop's pump",
+     "v": "later, with the loop",
+     "tag": "source"
+    },
+    {
+     "k": "Chiller nameplate",
+     "v": "MCA and MOP: read on arrival",
      "tag": "gap"
-    },
-    {
-     "k": "Mains",
-     "v": "the E-stop doesn't cut it",
-     "tag": "source"
     }
    ],
-   "gap": "Open with Facilities: which 120 V 20 A circuit feeds B (all six NEMA 5-20s are assigned)",
-   "min_s": 8
+   "gap": "Open with Facilities: which CB 154 circuits carry B and C",
+   "prs": [
+    500,
+    561
+   ]
   },
   {
-   "id": "5.0061",
+   "id": "5.0033",
    "section": "Power",
-   "heading": "Circuits A and B at the bench",
-   "say": "Once circuit A is in, check it reads 200 to 240 V and the disconnect locks. Circuit B feeds a fused strip, peaking near 15 A. The emergency stop doesn't cut mains.",
+   "heading": "Circuit A: 208 V on a 20 A two-pole breaker",
+   "say": "Circuit A: a 20 amp two-pole breaker, which IPG allows, on 12 gauge wire. Facilities picks the receptacle; a 20 amp locking one was suggested. The laser's cord is 12 gauge with a matching plug, both booked.",
    "visual": {
     "type": "list",
-    "title": "Circuit A (the laser) and circuit B (the rest)",
+    "title": "Circuit A (PR 500, power.md §2a; power.json)",
     "rows": [
      {
-      "text": "A: two-pole breaker",
-      "value": "15 A (IPG: ≤ 20 A)",
-      "tag": "source"
-     },
-     {
-      "text": "A: disconnect within reach, lockable, labeled"
-     },
-     {
-      "text": "A: receptacle to match the laser's cord",
-      "value": "gap",
-      "tag": "gap"
-     },
-     {
-      "text": "A: measure across the poles",
-      "value": "200–240 V",
-      "tag": "source"
-     },
-     {
-      "text": "A: panel 1PA across two poles",
-      "value": "208 V likely",
-      "tag": "estimate"
-     },
-     {
-      "text": "B: typical draw",
-      "value": "558 W",
-      "tag": "estimate"
-     },
-     {
-      "text": "B: peak, power-budget.csv",
-      "value": "15.2 A of 16 A",
-      "tag": "estimate"
-     },
-     {
-      "text": "B: peak, configurations study (warm-up)",
-      "value": "14.0 A",
+      "text": "The laser's current at 208 V",
+      "value": "7.1 A typ, 10.5 A max",
       "tag": "model"
      },
      {
-      "text": "B: a power strip with per-load fuses"
+      "text": "Its label",
+      "value": "200–240 V, 10 A",
+      "tag": "source"
+     },
+     {
+      "text": "Breaker: 20 A two-pole (IPG: ≤ 20 A)",
+      "value": "125 % of 10 A = 12.5 A",
+      "tag": "source"
+     },
+     {
+      "text": "Branch",
+      "value": "12 AWG or larger",
+      "tag": "source"
+     },
+     {
+      "text": "Receptacle: Facilities' pick",
+      "value": "L6-20R suggested",
+      "tag": "source"
+     },
+     {
+      "text": "Not an L6-15R on a 20 A circuit (NEC 210.21(B)(1))"
+     },
+     {
+      "text": "Cord: 12/3 SJOOW, about 3 m, L6-20P",
+      "value": "25 A cord",
+      "tag": "source"
+     },
+     {
+      "text": "Cord and plug: booked (A494-7, A494-8)",
+      "value": "$24 + part of $41",
+      "tag": "source"
      }
     ]
    },
@@ -3279,39 +1755,314 @@
      "tag": "source"
     },
     {
-     "k": "Tool",
-     "v": "a multimeter",
-     "tag": "estimate"
-    },
-    {
-     "k": "Pass if",
-     "v": "200–240 V; disconnect locks",
+     "k": "Disconnect",
+     "v": "lockable, near the machine",
      "tag": "source"
     },
     {
-     "k": "B's receptacle",
-     "v": "NEMA 5-20",
-     "tag": "estimate"
-    },
-    {
-     "k": "B's circuit in CB 154",
-     "v": "not settled",
+     "k": "Receptacle",
+     "v": "Facilities' choice",
      "tag": "gap"
-    },
-    {
-     "k": "E-stop",
-     "v": "through the G9SE and K1, not mains",
-     "tag": "source"
     }
    ],
-   "gap": "Not settled: which CB 154 circuit carries B (all six 20 A circuits are assigned)",
+   "gap": "",
+   "prs": [
+    500
+   ],
    "min_s": 9
   },
   {
-   "id": "5.0062",
+   "id": "5.0034",
+   "section": "Power",
+   "heading": "208 V leaves only 4 % of margin",
+   "say": "208 volts is only 4 percent over the laser's 200 volt minimum. At a nominal 208, the laser sees about 204 to 207. If the building sits at the bottom of its band, it sees 193 to 197, under the label.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/volts.png"
+   },
+   "facts": [
+    {
+     "k": "At 208 V, 50 ft of 12 AWG",
+     "v": "205.6 V",
+     "tag": "model"
+    },
+    {
+     "k": "At 197.6 V service",
+     "v": "195.2 V",
+     "tag": "model"
+    },
+    {
+     "k": "Label minimum",
+     "v": "200 V",
+     "tag": "source"
+    },
+    {
+     "k": "Service band",
+     "v": "±5 % (as usually quoted)",
+     "tag": "estimate"
+    },
+    {
+     "k": "If under 200 V",
+     "v": "ask IPG; or a buck-boost",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not measured: circuit A's voltage under load (at commissioning)",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0035",
+   "section": "Power",
+   "heading": "The cord, the disconnect and the lockout",
+   "say": "On 208 volts, both of the laser's supply terminals are live, each at 120 volts to ground, and its own switch may open only one. So switch it off at the two-pole disconnect, never at its own switch. The disconnect is also its lockout point.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/cord.png"
+   },
+   "facts": [
+    {
+     "k": "Lockout device",
+     "v": "S26 padlock through a hasp",
+     "tag": "source"
+    },
+    {
+     "k": "If no disconnect",
+     "v": "a twist-lock plug lockout",
+     "tag": "gap"
+    },
+    {
+     "k": "Procedure",
+     "v": "P-06f, energy E1 (draft)",
+     "tag": "source"
+    },
+    {
+     "k": "Discharge time",
+     "v": "IPG's manual, on arrival",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not bought: a plug lockout for the L6-20 plug, if Facilities fits no disconnect",
+   "prs": [
+    500,
+    505
+   ]
+  },
+  {
+   "id": "5.0036",
+   "section": "Power",
+   "heading": "GFCI, leakage and fault current",
+   "say": "Three things only Facilities can settle. If the new receptacle falls under the GFCI rule, the laser must leak under about 4 milliamps. The panel's fault current is assumed under 2.8 kiloamps. And a short at the laser must trip the panel's breaker at once.",
+   "visual": {
+    "type": "table",
+    "title": "PR 500, power.md §3–6 (estimates until Facilities gives the panel's data)",
+    "cols": [
+     "Check",
+     "Value"
+    ],
+    "rows": [
+     [
+      "GFCI: within 6 ft of a sink (NEC 210.8(B))",
+      "may apply"
+     ],
+     [
+      "A Class A GFCI may trip at",
+      "about 4 mA"
+     ],
+     [
+      "Leakage on circuit B",
+      "about 2.4 mA"
+     ],
+     [
+      "The laser's, on 208 V vs 230 V",
+      "about half"
+     ],
+     [
+      "Available fault current",
+      "≤ 2.8 kA (breakers: 10 kA)"
+     ],
+     [
+      "A short at the laser, 100 ft of 12 AWG",
+      "≥ 375 A"
+     ],
+     [
+      "Its panel breaker's instant trip",
+      "about 200 A"
+     ],
+     [
+      "Inrush: power up one breaker at a time",
+      "measure"
+     ]
+    ],
+    "tags": [
+     "source",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Ask Facilities",
+     "v": "the panel's fault current",
+     "tag": "gap"
+    },
+    {
+     "k": "Ask IPG",
+     "v": "the laser's leakage and inrush",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open with Facilities: the panel's fault current, and whether circuit A needs GFCI",
+   "prs": [
+    500
+   ],
+   "min_s": 9
+  },
+  {
+   "id": "5.0037",
+   "section": "Power",
+   "heading": "Circuit B: the cabinet on a 15 A plug",
+   "say": "FT-1 draws 14.0 amps at its warm-up peak and 10.8 held. The cabinet's own plug carries 8.5 of that. The PC and the stage supply plug into a second receptacle, because a 15 amp receptacle on a shared circuit may carry only 12.",
+   "visual": {
+    "type": "list",
+    "title": "Circuit B (PR 500, power.md §2)",
+    "rows": [
+     {
+      "text": "FT-1 at its warm-up peak; held",
+      "value": "14.0 A; 10.8 A",
+      "tag": "model"
+     },
+     {
+      "text": "The cabinet's plug and Q1: peak; held",
+      "value": "8.5 A; 5.3 A",
+      "tag": "model"
+     },
+     {
+      "text": "Beside it: the PC and the Zaber supply",
+      "value": "5.5 A",
+      "tag": "model"
+     },
+     {
+      "text": "A 15 A receptacle on a shared circuit",
+      "value": "12 A",
+      "tag": "source"
+     },
+     {
+      "text": "Q1: 2-pole 15 A, C curve (booked)",
+      "value": "was 20 A",
+      "tag": "source"
+     },
+     {
+      "text": "Cord: 12/3, cut from the laser's 20 ft",
+      "value": "1 m",
+      "tag": "source"
+     },
+     {
+      "text": "Which CB 154 circuit carries B",
+      "value": "not settled",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "E-stop",
+     "v": "doesn't cut mains",
+     "tag": "source"
+    },
+    {
+     "k": "Measure",
+     "v": "a clamp meter at warm-up (PR 561)",
+     "tag": "source"
+    },
+    {
+     "k": "Pass",
+     "v": "≤ 16 A on 20 A; ≤ 12 A on 15 A",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not settled: which CB 154 circuit carries B",
+   "prs": [
+    500,
+    561
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "5.0038",
+   "section": "Power",
+   "heading": "Commissioning the circuits",
+   "say": "At first power: read circuit A unloaded and again with the laser at full power, close one breaker at a time, measure the leakage, and clamp-meter circuit B at warm-up. Read the chiller's nameplate before it's plugged in.",
+   "visual": {
+    "type": "list",
+    "title": "At first power (PR 500 §2a–4; PR 561's day-0 list)",
+    "rows": [
+     {
+      "text": "Circuit A at the receptacle, unloaded",
+      "value": "≥ 200 V",
+      "tag": "source"
+     },
+     {
+      "text": "Circuit A with the laser at full power",
+      "value": "≥ 200 V",
+      "tag": "source"
+     },
+     {
+      "text": "Under 200 V: ask IPG before running at full power"
+     },
+     {
+      "text": "Close one breaker at a time; watch each"
+     },
+     {
+      "text": "Leakage at first power-up",
+      "value": "B ≈ 2.4 mA",
+      "tag": "estimate"
+     },
+     {
+      "text": "Circuit B at warm-up, clamp meter",
+      "value": "≤ 16 A",
+      "tag": "source"
+     },
+     {
+      "text": "The chiller's nameplate full-load amps",
+      "value": "≤ 16 A",
+      "tag": "source"
+     },
+     {
+      "text": "An electrician reviews the cabinet's power side"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Tools",
+     "v": "multimeter, clamp meter",
+     "tag": "estimate"
+    },
+    {
+     "k": "Electrician's review",
+     "v": "not arranged",
+     "tag": "gap"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500,
+    561
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "5.0039",
    "section": "Power",
    "heading": "Bonding to ground",
-   "say": "For the aluminum powder, the box, stages and frame are bonded to building ground, at a tenth of an ohm or less. The ground point hasn't been found yet.",
+   "say": "For the aluminum powder, the box, stages and frame are bonded to building ground, at a tenth of an ohm or less. The building's ground point hasn't been found yet.",
    "visual": {
     "type": "list",
     "title": "Grounding and bonding (S17; control/README.md §3)",
@@ -3343,11 +2094,6 @@
    },
    "facts": [
     {
-     "k": "Parts",
-     "v": "DENIOS M320076W; 2 × Justrite 08496",
-     "tag": "source"
-    },
-    {
      "k": "Cost",
      "v": "$222.12",
      "tag": "source"
@@ -3366,195 +2112,723 @@
    "gap": "Not identified: the building ground point for the grounding wires"
   },
   {
-   "id": "5.0063",
-   "section": "Power",
-   "heading": "Lockout",
-   "say": "The lockout kit has padlocks, hasps, tags and two plug lockouts. Whether a locked plug is enough, and whether each person needs a lock, is EHS's call.",
+   "id": "5.0040",
+   "section": "The chiller",
+   "heading": "A chiller now, the building loop later",
+   "say": "The budget picked a TEYU chiller over the building water loop: about $1,000 with freight, against $3,500 of loop parts plus a tie-in. It needs its own circuit and puts about two kilowatts into the room, but nothing waits on chilled-water questions.",
    "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-safety-inside.png",
-    "caption": "The lockout kit on its shelf inside the strip doors (red)"
+    "type": "table",
+    "title": "Chiller or loop (cooling/README.md §3.1; budget-35k)",
+    "cols": [
+     "",
+     "CW-6000DN (now)",
+     "Building loop (later)"
+    ],
+    "rows": [
+     [
+      "Cost",
+      "$999 + $200 freight",
+      "$3,472 parts + tie-in"
+     ],
+     [
+      "Circuit",
+      "C: 120 V, 20 A, dedicated",
+      "none new"
+     ],
+     [
+      "Heat into the room",
+      "1.9–2.5 kW",
+      "0.3 kW"
+     ],
+     [
+      "If the building water stops",
+      "no effect",
+      "safe stop in 1.6–2.9 min"
+     ],
+     [
+      "Facilities' work",
+      "an electrical work order",
+      "a plumbing tie-in"
+     ],
+     [
+      "Water through the laser",
+      "a closed loop",
+      "a closed loop"
+     ],
+     [
+      "Once-through building water",
+      "—",
+      "not recommended: 5.5–10 °C"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "model",
+     "model",
+     "source",
+     "source",
+     "source"
+    ]
    },
    "facts": [
     {
-     "k": "Kit",
-     "v": "3 keyed-alike padlocks, hasps, 12 tags",
+     "k": "Cloudray's listing",
+     "v": "not in stock: ask first",
      "tag": "source"
     },
     {
-     "k": "Plug lockouts",
-     "v": "2: the laser's and the machine's",
-     "tag": "source"
-    },
-    {
-     "k": "Rule",
-     "v": "BYU College of Engineering: lock out",
-     "tag": "source"
-    },
-    {
-     "k": "Cost",
-     "v": "$255",
-     "tag": "source"
-    }
-   ],
-   "gap": "Open with EHS: is a locked plug enough? One lock per person?"
-  },
-  {
-   "id": "5.0064",
-   "section": "Signs and safety kit",
-   "heading": "Outside the strip doors",
-   "say": "Outside the strip doors: the NOTICE sign, the posted procedures and user list, and the eyewash. The LSO may want other wording, or a sign on CB 154's door.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-safety-door.png"
-   },
-   "facts": [
-    {
-     "k": "NOTICE sign",
-     "v": "Thorlabs LSS10N, 10 × 14 in.",
-     "tag": "source"
-    },
-    {
-     "k": "Its price",
-     "v": "$29.92",
-     "tag": "source"
-    },
-    {
-     "k": "Procedures holder",
-     "v": "two pockets: not chosen",
+     "k": "Freight",
+     "v": "$200 assumed",
      "tag": "estimate"
     },
     {
-     "k": "Eyewash",
-     "v": "self-contained, 15 min",
-     "tag": "source"
-    },
-    {
-     "k": "Eyewash price",
-     "v": "$0–250",
-     "tag": "source"
-    },
-    {
-     "k": "Doors",
-     "v": "drawn 4 × 7 ft",
-     "tag": "estimate"
+     "k": "Ship date",
+     "v": "not confirmed",
+     "tag": "gap"
     }
    ],
-   "gap": "Open with the LSO: the sign's wording; a sign on CB 154's own door too?"
+   "gap": "Not confirmed: the chiller's stock, freight and ship date (Cloudray)",
+   "min_s": 9
   },
   {
-   "id": "5.0065",
-   "section": "Signs and safety kit",
-   "heading": "Inside, by the doors",
-   "say": "Inside: three pairs of eyewear, the Class D extinguisher, first aid, the lockout kit, the spill kit and the powder cabinet. The eyewear covers first light, before the Class 1 check.",
+   "id": "5.0041",
+   "section": "The chiller",
+   "heading": "The datasheet against FT-1's heat",
+   "say": "TEYU rates the CW-6000DN at 3.14 kilowatts. A typical build puts about one kilowatt into the water, a hard one about two, and a power check into the beam dump about 2.3. So it has margin, if the laser's own heat estimate holds.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-safety-inside.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/capacity.png"
    },
    "facts": [
     {
-     "k": "Eyewear",
-     "v": "3 × Thorlabs LG1, OD 7+ at 1070 nm",
+     "k": "Rated cooling",
+     "v": "3.14 kW",
      "tag": "source"
     },
     {
-     "k": "Eyewear price",
-     "v": "$652",
+     "k": "Laser to water",
+     "v": "1,060 / 1,790 W",
+     "tag": "estimate"
+    },
+    {
+     "k": "Its draw",
+     "v": "7.5–17.4 A at 110 V",
      "tag": "source"
     },
     {
-     "k": "Class D extinguisher",
-     "v": "$920; top ≤ 1.53 m up",
+     "k": "Laser inlet",
+     "v": "21–25 °C, ≥ 3.5 L/min",
      "tag": "source"
     },
     {
-     "k": "Spill kit",
-     "v": "Met-L-X 50 lb, bronze dustpan",
+     "k": "Laser pressure",
+     "v": "1.5–3.5 bar",
      "tag": "source"
     },
     {
-     "k": "Powder cabinet",
-     "v": "double-wall steel, 1 gal cans",
+     "k": "Room heat",
+     "v": "1.9–2.5 kW",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    561
+   ]
+  },
+  {
+   "id": "5.0042",
+   "section": "The chiller",
+   "heading": "Placing the chiller",
+   "say": "The chiller stands on the floor, off the bench, within its two meter hoses of the machine. Its compressor hums at 57.5 hertz, which reaches the frame through the floor at about a tenth of a micron. Where exactly it goes isn't settled.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/plan-v2.png",
+    "caption": "The chiller's box is drawn where it might go: its place is not set"
+   },
+   "facts": [
+    {
+     "k": "Hoses",
+     "v": "3/8 in. Push-Lok, 2 m each way",
      "tag": "source"
     },
     {
-     "k": "First aid",
-     "v": "$0–211",
+     "k": "Its vibration at the spot",
+     "v": "0.112 µm at 33.7 Hz",
+     "tag": "model"
+    },
+    {
+     "k": "Heat into the room",
+     "v": "1.9–2.5 kW",
+     "tag": "model"
+    },
+    {
+     "k": "Airflow clearance",
+     "v": "TEYU's manual: not read",
+     "tag": "gap"
+    },
+    {
+     "k": "Its place",
+     "v": "with EHS and whoever measures",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not settled: where the chiller stands, and its airflow clearance",
+   "prs": [
+    500,
+    562
+   ]
+  },
+  {
+   "id": "5.0043",
+   "section": "The chiller",
+   "heading": "The hookup",
+   "say": "At the chiller: adapters from its British threads to NPT, a tee on each port, and a ball valve across them as a bypass. Two meters of 3/8 inch hose each way to the machine, then three branches: the laser, the scan head, and the beam dump.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/hookup.png"
+   },
+   "facts": [
+    {
+     "k": "Ports",
+     "v": "Rp1/2 (BSPP): adapters, not NPT",
+     "tag": "source"
+    },
+    {
+     "k": "Bypass",
+     "v": "3/4 in. ball valve (B0345), one of ten",
+     "tag": "source"
+    },
+    {
+     "k": "Branches",
+     "v": "laser 4.5, head 5, dump 2 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "Hose loss, 11.5 L/min",
+     "v": "0.384 bar",
+     "tag": "model"
+    },
+    {
+     "k": "Fittings, booked",
+     "v": "$65 (A494-5)",
+     "tag": "estimate"
+    },
+    {
+     "k": "First fill",
+     "v": "5 gal distilled, $10 (A494-6)",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0044",
+   "section": "The chiller",
+   "heading": "Why the chiller needs its bypass",
+   "say": "TEYU doesn't say which pump the DN has. If it is the 0.6 kilowatt one, our branches alone leave it near shutoff, about 3.91 bar, over IPG's 3.5. The bypass passes about 36 liters a minute back and holds the gauge at 2.5 bar.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/bypass.png"
+   },
+   "facts": [
+    {
+     "k": "0.6 kW pump, no bypass",
+     "v": "3.91 bar",
+     "tag": "model"
+    },
+    {
+     "k": "0.37 kW pump, no bypass",
+     "v": "2.64 bar",
+     "tag": "model"
+    },
+    {
+     "k": "IPG's limit",
+     "v": "3.5 bar",
+     "tag": "source"
+    },
+    {
+     "k": "Gauge set to",
+     "v": "2.5 bar (2.0–3.0 fine)",
+     "tag": "model"
+    },
+    {
+     "k": "PR 561's recompute",
+     "v": "2.7 to 5.2 bar at shutoff",
+     "tag": "model"
+    },
+    {
+     "k": "Day 0",
+     "v": "read it dead-headed: < 3.2 bar?",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "Not measured: the chiller's dead-head pressure (no relief valve is in the now set)",
+   "prs": [
+    500,
+    561
+   ]
   },
   {
-   "id": "5.0066",
-   "section": "Signs and safety kit",
-   "heading": "On the machine: labels",
-   "say": "On the machine: a Class 4 danger label, warning labels on the lid and the beam tube, and hot-surface labels by the 200 °C plate, with heat-resistant gloves nearby.",
+   "id": "5.0045",
+   "section": "The chiller",
+   "heading": "Keep the scan head's tube short",
+   "say": "The scan head's 6 millimeter tube has a 4 millimeter bore and loses about 1.4 bar a meter at 5 liters a minute. With 2 meters of it the head gets about 4.5 liters a minute; with 4 meters, only 3. Run the larger hose to within a meter.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/headtube.png"
+   },
+   "facts": [
+    {
+     "k": "6 mm tube, 5 L/min",
+     "v": "1.4 bar a meter",
+     "tag": "model"
+    },
+    {
+     "k": "2 m of tube",
+     "v": "4.5 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "4 m of tube",
+     "v": "3 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "SCANLAB",
+     "v": "5 L/min typical",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0046",
+   "section": "The chiller",
+   "heading": "Fill, then find the alarm contact",
+   "say": "Fill the tank with distilled water to the green band. Before the machine's hoses go on, cap the tee outlets, start the chiller, and close the bypass for a few seconds: the contact that opens on its flow alarm is the one for the cooling string.",
    "visual": {
     "type": "list",
-    "title": "Labels and heat (S24, S25)",
+    "title": "Commissioning, steps 1–2 (PR 500, chilled-water.md §0.3)",
     "rows": [
      {
-      "text": "Class 4 DANGER label on the machine",
-      "value": "not chosen",
+      "text": "1. Distilled water into the fill port, slowly",
+      "value": "to the green band",
+      "tag": "source"
+     },
+     {
+      "text": "   Tank and lines",
+      "value": "12 L tank, about 14 L in all",
       "tag": "estimate"
      },
      {
-      "text": "'When open' labels: the lid, the beam tube",
-      "value": "not chosen",
+      "text": "2. Adapters, tees and bypass on; tee outlets capped"
+     },
+     {
+      "text": "   Bypass open; start the chiller"
+     },
+     {
+      "text": "   Close the bypass: the flow alarm sounds"
+     },
+     {
+      "text": "   The contact that opens goes in the string"
+     },
+     {
+      "text": "   Open the bypass at once",
+      "value": "seconds, not minutes",
       "tag": "estimate"
      },
      {
-      "text": "Rule: 21 CFR 1040.10(g); ANSI Z535.4",
-      "tag": "source"
-     },
-     {
-      "text": "The laser's own IPG labels",
-      "value": "on it",
-      "tag": "source"
-     },
-     {
-      "text": "WARNING HOT SURFACE on the box door",
-      "value": "200 °C plate",
-      "tag": "source"
-     },
-     {
-      "text": "Heat-resistant gloves, to 500 °F",
-      "value": "2 pairs",
-      "tag": "source"
+      "text": "Capped outlets keep shutoff pressure off the laser",
+      "value": "3.9 bar",
+      "tag": "model"
      }
     ]
    },
    "facts": [
     {
-     "k": "Labels cost",
-     "v": "$20–60",
-     "tag": "estimate"
+     "k": "Coolant",
+     "v": "distilled water",
+     "tag": "source"
     },
     {
-     "k": "Heat kit cost",
-     "v": "$56.03",
+     "k": "Contacts",
+     "v": "< 5 A, < 300 V (TEYU)",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "about an hour, laser off",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ],
+   "min_s": 9
+  },
+  {
+   "id": "5.0047",
+   "section": "The chiller",
+   "heading": "Connect, bleed the air, set 2.5 bar",
+   "say": "Connect the machine's hoses with the bypass fully open, start, and check every joint at once. The first run carries the air back to the tank, so top it up. Then close the bypass slowly until the front gauge reads 2.5 bar. Never close it fully.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/hookup.png"
+   },
+   "facts": [
+    {
+     "k": "Run",
+     "v": "10 min; top up as the level drops",
+     "tag": "source"
+    },
+    {
+     "k": "Air",
+     "v": "back to the tank at ≥ 1 m/s",
+     "tag": "model"
+    },
+    {
+     "k": "Gauge",
+     "v": "2.5 bar (2.0–3.0)",
+     "tag": "model"
+    },
+    {
+     "k": "Laser inlet",
+     "v": "0.2–0.4 bar below the gauge",
+     "tag": "model"
+    },
+    {
+     "k": "Bypass fully shut",
+     "v": "about 3.9 bar: never",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0048",
+   "section": "The chiller",
+   "heading": "Measure the laser's flow with a bucket",
+   "say": "The laser branch has no flow switch for now, so measure its flow by hand. Stop the chiller, put the laser's return hose in a graduated bucket, and run 30 seconds: 2.25 liters is 4.5 liters a minute, the pass mark.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/bucket.png"
+   },
+   "facts": [
+    {
+     "k": "Pass",
+     "v": "≥ 4.5 L/min",
+     "tag": "source"
+    },
+    {
+     "k": "IPG's minimum",
+     "v": "3.5 L/min",
+     "tag": "source"
+    },
+    {
+     "k": "If under",
+     "v": "close the bypass toward 3.0 bar",
+     "tag": "source"
+    },
+    {
+     "k": "Repeat",
+     "v": "after any hose or bypass change",
+     "tag": "source"
+    },
+    {
+     "k": "Flow switch (FS-150)",
+     "v": "later, $137",
      "tag": "source"
     }
    ],
-   "gap": "Not chosen: the machine's laser labels (S25). Does the LSO supply them?"
+   "gap": "",
+   "prs": [
+    500
+   ]
   },
   {
-   "id": "5.0067",
-   "section": "Signs and safety kit",
-   "heading": "The room's oxygen monitor",
-   "say": "The room's oxygen monitor goes near the bench, at a height EHS picks. Its relay shuts the argon, and the machine stops. A kit bump-tests it with 17 percent oxygen.",
+   "id": "5.0049",
+   "section": "The chiller",
+   "heading": "The cooling string",
+   "say": "The scan head's flow switch and the chiller's alarm contact go in series on the Pi's water OK input, so any fault stops the laser. The laser branch's own flow switch waits; until then, the laser's overheat status is the backstop.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/string.png"
+   },
+   "facts": [
+    {
+     "k": "In series",
+     "v": "the head's switch, the chiller's alarm",
+     "tag": "source"
+    },
+    {
+     "k": "Fault",
+     "v": "COOLING_FAULT, as now",
+     "tag": "source"
+    },
+    {
+     "k": "Later",
+     "v": "the laser branch's flow switch",
+     "tag": "source"
+    },
+    {
+     "k": "Backstop",
+     "v": "the laser's own overheat status",
+     "tag": "source"
+    },
+    {
+     "k": "Kind",
+     "v": "machine protection, not safety",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "5.0050",
+   "section": "The chiller",
+   "heading": "22 °C, constant mode, above the dew point",
+   "say": "Set the chiller to constant temperature at 22 degrees, inside IPG's window. Its intelligent mode tracks the room, which can take the water out of that window. At 26 degrees and 70 percent humidity the dew point is 20.1, too close.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/dew.png"
+   },
+   "facts": [
+    {
+     "k": "Set point",
+     "v": "22 °C, constant mode",
+     "tag": "source"
+    },
+    {
+     "k": "IPG's window",
+     "v": "21–25 °C, above the dew point",
+     "tag": "source"
+    },
+    {
+     "k": "Dew point, 24 °C, 70 %",
+     "v": "18.2 °C",
+     "tag": "model"
+    },
+    {
+     "k": "Dew point, 26 °C, 70 %",
+     "v": "20.1 °C",
+     "tag": "model"
+    },
+    {
+     "k": "Room sensor",
+     "v": "none in the now set",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not in the now set: a room humidity sensor (a hygrometer reading before arming)",
+   "prs": [
+    500,
+    561
+   ]
+  },
+  {
+   "id": "5.0051",
+   "section": "Argon",
+   "heading": "Argon a build, against one cylinder",
+   "say": "Once-through, a build's argon goes out the exhaust. On one cylinder, the coupons and a single flat bar fit. The tall module's three vertical bars fit only with the low flow between scans, about 0.62 of a cylinder, against 1.56 without it.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/argon.png"
+   },
+   "facts": [
+    {
+     "k": "Tall Ø40, 3 bars",
+     "v": "0.62 / 1.56 cylinder",
+     "tag": "model"
+    },
+    {
+     "k": "T3, 1 bar",
+     "v": "0.61 / 1.13",
+     "tag": "model"
+    },
+    {
+     "k": "T3, 3 bars",
+     "v": "1.67 / 2.18",
+     "tag": "model"
+    },
+    {
+     "k": "Low flow",
+     "v": "off in ftctl until a build proves it",
+     "tag": "source"
+    },
+    {
+     "k": "Recirculating loop",
+     "v": "later (issue 426)",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    561,
+    562
+   ]
+  },
+  {
+   "id": "5.0052",
+   "section": "Argon",
+   "heading": "The cylinder in the booth's third spot",
+   "say": "FT-1's one size 300 cylinder stands in the booth's third spot, strapped to the wall twice, at a third and two thirds of its height. The cap stays on whenever the regulator is off, and it moves only on a cylinder cart.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/cylinder.png"
+   },
+   "facts": [
+    {
+     "k": "Cylinder",
+     "v": "1 × size 300, UHP (G2, B0247)",
+     "tag": "source"
+    },
+    {
+     "k": "Restraint",
+     "v": "S22 wall bracket, 2 straps",
+     "tag": "source"
+    },
+    {
+     "k": "If the spot has its own",
+     "v": "skip S22 (−$134)",
+     "tag": "source"
+    },
+    {
+     "k": "Tags",
+     "v": "FULL, IN USE, EMPTY",
+     "tag": "estimate"
+    },
+    {
+     "k": "Stand (G10b)",
+     "v": "later; wall brackets now",
+     "tag": "source"
+    },
+    {
+     "k": "Rental and fill",
+     "v": "$100–300",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    517,
+    562
+   ]
+  },
+  {
+   "id": "5.0053",
+   "section": "Argon",
+   "heading": "The regulator and the line to the gas panel",
+   "say": "The regulator is set to 30 psig and locked, with a 40 psig line relief after it. A hose runs to the gas panel, where a fixed orifice caps the flow at about 115 liters a minute in the box. Read the inlet gauge before every build.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/gas-vacuum/before-after-supply-ft-1.png",
+    "caption": "Drawn (#351) with two cylinders and the header; FT-1 now has one, the header later"
+   },
+   "facts": [
+    {
+     "k": "Regulator",
+     "v": "30 psig, locked (tamper cap)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Line relief",
+     "v": "40 psig",
+     "tag": "estimate"
+    },
+    {
+     "k": "Flow cap",
+     "v": "No. 81 orifice: 96.7 std L/min",
+     "tag": "model"
+    },
+    {
+     "k": "In the box",
+     "v": "114.6 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "Before each build",
+     "v": "read the inlet gauge (PR 517)",
+     "tag": "source"
+    },
+    {
+     "k": "Changeover, transducers",
+     "v": "later",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    506,
+    517
+   ]
+  },
+  {
+   "id": "5.0054",
+   "section": "Argon",
+   "heading": "If the cylinder empties into the booth",
+   "say": "PR 561's audit checks the worst case. One size 300 cylinder emptied into the booth takes it to about 16.2 percent oxygen, and a broken line gets it under 19.5 percent in 10-23 seconds. In the open room it would barely move.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/o2dump.png"
+   },
+   "facts": [
+    {
+     "k": "Booth volume",
+     "v": "about 37 m³",
+     "tag": "model"
+    },
+    {
+     "k": "One cylinder, full dump",
+     "v": "16.2 % O₂",
+     "tag": "model"
+    },
+    {
+     "k": "A broken 1/4 in. line",
+     "v": "under 19.5 % in 10-23 s",
+     "tag": "model"
+    },
+    {
+     "k": "EHS's 'no detection'",
+     "v": "assumed the open room",
+     "tag": "source"
+    }
+   ],
+   "gap": "Open with EHS: the O₂ monitor in the booth, not only the open room",
+   "prs": [
+    561
+   ]
+  },
+  {
+   "id": "5.0055",
+   "section": "Argon",
+   "heading": "The room O₂ monitor: height and power",
+   "say": "The room oxygen monitor goes where the argon is, at a height EHS sets. Its relay closes the argon. It runs off the cabinet's 24 volts, so locking out the cabinet turns it off. PR 505 asks EHS for a supply no lockout touches.",
    "visual": {
     "type": "list",
-    "title": "The room O₂ monitor (S4, S23; control/README.md §2.1)",
+    "title": "The room O₂ monitor (S4; PR 505 P-06f, energy E6; PR 561)",
     "rows": [
      {
-      "text": "Macurco OX-6 on the wall near the bench",
-      "value": "S4",
+      "text": "Macurco OX-6, now",
+      "value": "$553.50",
       "tag": "source"
      },
      {
-      "text": "Height for argon: about 5 ft, or 12–18 in.?",
+      "text": "Height: 5 ft (Macurco) or 12–18 in. for argon?",
       "value": "EHS",
       "tag": "gap"
      },
@@ -3562,29 +2836,37 @@
       "text": "Its relay closes the argon through K4"
      },
      {
-      "text": "ftctl: ROOM_O2_LOW → SAFE_STOP"
+      "text": "ftctl: a room O₂ alarm stops the build"
      },
      {
-      "text": "Bump test: OX-FTK, 17.0 % O₂",
-      "value": "S23",
+      "text": "Power: the cabinet's 24 V",
+      "value": "off in a cabinet lockout",
       "tag": "source"
      },
      {
-      "text": "Argon while lasing (FT-1T3)",
-      "value": "86 L/min",
+      "text": "A supply no FT-1 lockout touches (EHS-O8)",
+      "value": "asked",
+      "tag": "gap"
+     },
+     {
+      "text": "Bump-test kit (S23)",
+      "value": "later, first month",
       "tag": "source"
+     },
+     {
+      "text": "Mount it before FT-1's cylinder comes in"
      }
     ]
    },
    "facts": [
     {
-     "k": "Monitor price",
-     "v": "$663–1,275",
+     "k": "Alarm",
+     "v": "19.5 % O₂",
      "tag": "source"
     },
     {
-     "k": "Bump kit price",
-     "v": "$670",
+     "k": "Argon vs air",
+     "v": "1.38 × as dense: pools low",
      "tag": "source"
     },
     {
@@ -3593,165 +2875,61 @@
      "tag": "gap"
     }
    ],
-   "gap": "Open with EHS: the O₂ sensor's height for argon, its set point, who bump-tests it"
-  },
-  {
-   "id": "5.0068",
-   "section": "Signs and safety kit",
-   "heading": "What CB 154 may already have, and the cost",
-   "say": "The records show a vacuum and cylinder racks in the room, but not their ratings. The trimmed kit costs about $7,500 to $11,500, or about $4,000 if the room has the shared items.",
-   "visual": {
-    "type": "table",
-    "title": "day0/safety-equipment.md §3.4",
-    "cols": [
-     "Item",
-     "The records say",
-     "Priced at"
-    ],
-    "rows": [
-     [
-      "Dust vacuum (S20)",
-      "the room has one; Group E?",
-      "$0–3,190"
-     ],
-     [
-      "Class D extinguisher (S3)",
-      "unknown",
-      "$920"
-     ],
-     [
-      "Room O₂ monitor (S4)",
-      "unknown",
-      "$663–1,275"
-     ],
-     [
-      "O₂ bump-test kit (S23)",
-      "unknown",
-      "$670"
-     ],
-     [
-      "Eyewash (S28)",
-      "unknown",
-      "$0–250"
-     ],
-     [
-      "First aid (S27)",
-      "unknown",
-      "$0–211"
-     ],
-     [
-      "Cylinder places (S22)",
-      "R4939 has racks; free?",
-      "$134"
-     ],
-     [
-      "Powder storage (S21)",
-      "unknown",
-      "$821"
-     ]
-    ],
-    "tags": [
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source",
-     "source"
-    ]
-   },
-   "facts": [
-    {
-     "k": "Trimmed kit, FT-1",
-     "v": "$7,326–11,669",
-     "tag": "source"
-    },
-    {
-     "k": "If the room has the shared items",
-     "v": "about $4,000",
-     "tag": "source"
-    },
-    {
-     "k": "Option: door curtain (S9a)",
-     "v": "$2,000–3,000",
-     "tag": "source"
-    },
-    {
-     "k": "Option: barrier (S9b), 5 weeks",
-     "v": "$3,720",
-     "tag": "source"
-    },
-    {
-     "k": "Option: lit door sign (S7, S8)",
-     "v": "about $500",
-     "tag": "source"
-    },
-    {
-     "k": "Options' quantity",
-     "v": "0 until the LSO picks one",
-     "tag": "source"
-    }
+   "gap": "Open with EHS: the O₂ sensor's height, and a supply no lockout cuts",
+   "prs": [
+    505,
+    561,
+    562
    ],
-   "gap": "Open with EHS: what CB 154 already has (S3, S4, S20–S23, S27, S28)",
    "min_s": 9
   },
   {
-   "id": "5.0069",
-   "section": "Hand-over",
-   "heading": "Ready for chapter 6: the checklist",
-   "say": "Before chapter 6 powers up: bench anchored; machine, laser and mast held; cylinders restrained; water at temperature; circuits live and lockable; everything bonded; kit in place.",
+   "id": "5.0056",
+   "section": "Argon",
+   "heading": "The exhaust to the building exhaust",
+   "say": "Once-through, the box's exhaust passes the HEPA filter and a check valve to the building exhaust. CB 154 has exhaust close by, but it still has to be run to the machine, and where it connects isn't settled.",
    "visual": {
-    "type": "list",
-    "title": "Installed (this chapter)",
-    "rows": [
-     {
-      "text": "Bench level and anchored (B1, B7)"
-     },
-     {
-      "text": "Frame on B2, B3, B10; laser chocked (B4); cabinet on B9"
-     },
-     {
-      "text": "Mast on its plate, boom tied to the wall (B5)"
-     },
-     {
-      "text": "Argon stand anchored, cylinders double-restrained (B6)"
-     },
-     {
-      "text": "Loop tested, filled, flushed; flows set",
-      "value": "4.5 / 5 / 2 L/min",
-      "tag": "model"
-     },
-     {
-      "text": "Loop holding its set point",
-      "value": "22 °C",
-      "tag": "source"
-     },
-     {
-      "text": "Circuit A live and lockable; circuit B on its strip"
-     },
-     {
-      "text": "Box, stages and frame bonded",
-      "value": "≤ 0.1 Ω",
-      "tag": "source"
-     },
-     {
-      "text": "Signs, eyewear, extinguisher, spill kit, O₂ monitor"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/gas-vacuum/before-after-exhaust-ft-1.png",
+    "caption": "The exhaust tee, check valve, HEPA on its cradle and the O₂ analyzer (#351)"
    },
-   "facts": [],
-   "gap": "",
-   "min_s": 10
+   "facts": [
+    {
+     "k": "Path",
+     "v": "HEPA, check valve, building exhaust",
+     "tag": "source"
+    },
+    {
+     "k": "HEPA",
+     "v": "McMaster 5169K72 + 9179K14",
+     "tag": "source"
+    },
+    {
+     "k": "The room",
+     "v": "exhaust nearby, not run (R4939)",
+     "tag": "source"
+    },
+    {
+     "k": "The filter",
+     "v": "a fire hazard: change it under argon",
+     "tag": "source"
+    },
+    {
+     "k": "Tie-in point",
+     "v": "not settled",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open with Facilities: where FT-1's exhaust joins the building exhaust"
   },
   {
-   "id": "5.0070",
+   "id": "5.0057",
    "section": "Hand-over",
    "heading": "Still open with Facilities, EHS and the LSO",
-   "say": "Still open: the circuits and the chilled water with Facilities; anchoring, cylinders, lockout and the oxygen monitor with EHS; Class 1, signs and labels with the LSO; and the site measurements.",
+   "say": "Still open: the receptacle, the panel's data and the chiller's circuit with Facilities; the third cylinder, the slab and the oxygen monitor with EHS; Class 1 with the LSO; and the room itself, which nobody has measured yet.",
    "visual": {
     "type": "table",
-    "title": "The chapter's gaps",
+    "title": "The chapter's open items",
     "cols": [
      "Who",
      "Open"
@@ -3759,43 +2937,43 @@
     "rows": [
      [
       "Facilities",
-      "the laser's 208/240 V circuit; which circuit feeds B"
+      "circuit A's receptacle, length, voltage under load"
      ],
      [
       "Facilities",
-      "chilled water questions 1–7; the tie-in; shutdowns"
+      "which circuits carry B and C; the panel's fault current"
      ],
      [
       "Facilities",
-      "PEX or copper; backflow; insulation"
+      "the exhaust's tie-in; GFCI on circuit A"
      ],
      [
       "EHS",
-      "anchoring; cylinder restraint; lockout rule"
+      "a third cylinder in the booth; the O₂ sensor's height and supply"
      ],
      [
-      "EHS",
-      "O₂ sensor height; what the room already has"
-     ],
-     [
-      "EHS, Fire Marshal",
-      "dust analysis; permit; field evaluation"
+      "EHS, Facilities",
+      "the slab: grade, thickness, what's buried; who drills"
      ],
      [
       "LSO",
-      "Class 1 in operation; sign wording; labels"
+      "Class 1 in operation; PL c with a daily proof test"
      ],
      [
       "On site",
-      "wall, slab, grade, doorway, atomizer position"
+      "the 8 bench checks; the floor; the wall; the chiller's spot"
+     ],
+     [
+      "Vendors",
+      "the chiller's ship date; IPG's handling and leakage data"
      ],
      [
       "The design",
-      "dew-point check; cooling relay; pump contactor; bleed"
+      "how the opening is cut; the reel on the wall"
      ],
      [
-      "The design",
-      "laser lift plan"
+      "The budget",
+      "a lift cart (borrow); a relief on the chiller path"
      ]
     ],
     "tags": [
@@ -3813,17 +2991,74 @@
    },
    "facts": [],
    "gap": "",
+   "prs": [
+    500,
+    561,
+    562
+   ],
    "min_s": 11
   },
   {
-   "id": "5.0071",
+   "id": "5.0058",
+   "section": "Hand-over",
+   "heading": "Ready for chapter 6: the checklist",
+   "say": "Before chapter six powers up: the bench checked, cut, leveled and anchored; the machine, laser and mast held; the circuits live and lockable; the chiller filled and set; the oxygen monitor mounted; then the cylinder.",
+   "visual": {
+    "type": "list",
+    "title": "Installed (this chapter)",
+    "rows": [
+     {
+      "text": "Bench checked, opening cut, level, anchored"
+     },
+     {
+      "text": "Frame on B2, B3, B10; cabinet on B9; laser chocked (B4)"
+     },
+     {
+      "text": "Mast on its plate; boom tied to the wall (B5)"
+     },
+     {
+      "text": "Circuit A: 208 V, disconnect lockable",
+      "value": "≥ 200 V",
+      "tag": "source"
+     },
+     {
+      "text": "Circuit B on its receptacles; circuit C for the chiller"
+     },
+     {
+      "text": "Chiller filled, gauge at 2.5 bar, laser ≥ 4.5 L/min",
+      "value": "2.5 bar",
+      "tag": "model"
+     },
+     {
+      "text": "Cooling string trips on each contact"
+     },
+     {
+      "text": "Box, stages and frame bonded",
+      "value": "≤ 0.1 Ω",
+      "tag": "source"
+     },
+     {
+      "text": "O₂ monitor mounted; then the cylinder, strapped twice"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    500,
+    562
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "5.0059",
    "section": "Hand-over",
    "heading": "Chapter 6 picks up from here",
-   "say": "Chapter 6 picks up from here: first power-on, the interlock proof with each cooling contact, the tap test, the full-load water setting, and the LSO's Class 1 check.",
+   "say": "Chapter six picks up from here: first power-on, the interlock proof, the tap test on the bench, the laser's first light into the dump, and the LSO's Class 1 check.",
    "visual": {
     "type": "title",
     "text": "Next: chapter 6, testing and commissioning",
-    "sub": "First power-on · the interlock proof, with each cooling contact · the tap test on the bench · the full-load water setting with the dump · the LSO's Class 1 check"
+    "sub": "First power-on · the interlock proof · the tap test on the bench and the floor reading · first light into the dump · the LSO's Class 1 check"
    },
    "facts": [],
    "gap": "",
