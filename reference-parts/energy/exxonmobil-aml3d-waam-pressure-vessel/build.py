@@ -23,7 +23,7 @@ S = [
     Source("S3", "AML3D to WAM 3D print colossal eight tonne pressure vessel for ExxonMobil", "3D Printing Industry", "2022-07-05",
            "https://3dprintingindustry.com/news/aml3d-to-wam-3d-print-colossal-eight-tonne-pressure-vessel-for-exxonmobil-211834/",
            "copyrighted, cited only",
-           "an entire 8 m x 1.5 m pressure vessel, eight tonnes, printed in Adelaide on five of AML3D's eight ARCEMY systems from wire with "
+           "an entire 8 m x 1.5 m pressure vessel, eight metric tons, printed in Adelaide on five of AML3D's eight ARCEMY systems from wire with "
            "a yield strength above 450 MPa; hydrostatic pressure testing, verification for compliance with ASME VIII and API 20S under "
            "AML3D's Lloyd's Register facility accreditation; lead time 12 weeks instead of 12 months, delivery deadline September 2022"),
 ]
