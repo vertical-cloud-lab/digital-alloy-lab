@@ -162,14 +162,19 @@ R = [
      "tunnel", 39.37, 60.00),
     ("Return monitor", "Trip board: photodiode amplifier, comparator against a set fraction of the laser's own "
      "0-8 V output-power signal, latch, outputs to the laser's MOD and EN inputs, a relay contact in safety relay 1's "
-     "chain. Now", "", "", 1, 150.00,
-     "estimate", "", "", "weeks",
-     "parts, a small PCB and a DIN-rail case (estimate; Digi-Key was not readable: its API returned 401 and its "
-     "pages a bot check; its API was out of its day's quota on the retry)", 80.00, 400.00),
+     "chain. Now", "BYU-built (parts from Mouser)", "see analysis/back-reflection/trip_board.csv", 1, 156.27,
+     "listing", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/custom-ded/analysis/"
+     "back-reflection/trip_board.csv", "2026-12-18T01:52Z", "days",
+     "18 lines in analysis/back-reflection/trip_board.csv: $106.27 of parts read from Mouser's API (OPA2376 TIA, "
+     "LM339 comparators, 74HC74 latch, 74HCT08 MOD gate, AQY212EH on EN, G6K-2F relay, trimmers, 24-to-5 V "
+     "regulator, terminals, DB25, BNC and a 3 m RG58 cable, reset button, Bud DMB-4772 DIN-rail box) and $50 "
+     "estimated (bare PCB, passives). Digi-Key's API rejected its client ID on 2026-12-18. Low: a 1.5 m cable and a "
+     "plain button (estimate); high: a respin or a bought limit-alarm module (estimate)", 120.00, 400.00),
     ("Return monitor", "Bimetal thermostats, normally closed (open on rise), about 60 C, TO-220, one M3 screw each, "
      "on the QBH receiver and the nozzle holder, in the laser-enable chain. Now", "Sensata (Airpax)", "67L060", 2,
-     9.68, "listing", "https://www.findchips.com/search/67L060", "2026-12-17T10:52Z", "days",
-     "Newark $8.29-9.68, 1,112 in stock (findchips.com's listing). They catch slow heating the photodiode cannot "
+     8.68, "listing", "https://www.mouser.com/en/ProductDetail/AIRPAX/67L060", "2026-12-18T01:44Z", "days",
+     "Mouser $8.68 each, 197 in stock (Mouser's API); Newark $8.29-9.68, 1,112 in stock (findchips.com's listing, "
+     "2026-12-17). They catch slow heating the photodiode cannot "
      "see: on the CL100-class head a pool dish can put 850 W into the nozzle holder's bore at 10 deg, 700 W at 15 deg "
      "(analysis/back-reflection). Set point at commissioning, 20-30 K above each part's running temperature (the "
      "67L series comes in other set points; estimate). High: screw-on disc types with leads (estimate)", 16.58,

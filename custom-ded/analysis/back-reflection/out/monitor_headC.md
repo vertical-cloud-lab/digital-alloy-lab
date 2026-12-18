@@ -2,21 +2,23 @@
 
 Head C, 1 kW. 'Tap' = the return leaving the focus lens upward plus the forward ghosts (7.9 W at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end 250 W, core 10 W, continuous.
 
-Largest tap pushing at 10°: 7.9 W (at 6-15°: 8.0 W); with a level head 58.3 W; on the grit-blasted 316 start pad 16.2 W. Cases over a limit: 69. The tap is at least 1.02 x the fiber-end load wherever that load is over 20 W.
+Largest tap pushing at 10°: 16.9 W (at 10-15°: 16.9 W; at 6°, not a working tilt: 23.8 W), rippled pools included; with a level head 59.2 W; on the grit-blasted 316 start pad 16.2 W. Cases over a limit: 81. The tap is at least 1.02 x the fiber-end load wherever that load is over 20 W.
+
+Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: 0 rad 7.9 W, 0.05 rad 8.0 W, 0.1 rad 9.3 W, 0.2 rad 16.9 W. Rippled caps over a limit: 10 of 45.
 
 | Trip at (% of output) | Hazards missed | Nuisance trips: 10° push | level head | start pad |
 |---:|---:|---:|---:|---:|
-| 3 | 0 of 69 | 0 of 54 | 6 of 18 | 0 of 10 |
-| 5 | 0 of 69 | 0 of 54 | 1 of 18 | 0 of 10 |
-| 10 | 0 of 69 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 15 | 0 of 69 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 20 | 0 of 69 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 25 | 0 of 69 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 30 | 0 of 69 | 0 of 54 | 0 of 18 | 0 of 10 |
+| 3 | 0 of 81 | 0 of 135 | 18 of 45 | 0 of 10 |
+| 5 | 0 of 81 | 0 of 135 | 6 of 45 | 0 of 10 |
+| 10 | 0 of 81 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 15 | 0 of 81 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 20 | 0 of 81 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 25 | 0 of 81 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 30 | 1 of 81 | 0 of 135 | 0 of 45 | 0 of 10 |
 
-With level-head deposition counted as normal work, the middle would be 13.5 % of the laser's output (the geometric middle of the gap: normal work, level head included, reads at most 58 W, the smallest hazard 314 W, 2.32x margin each side). With rasters and the start pad alone (no level-head work) the middle is 7.1 %, 4.40x margin each side.
+With level-head deposition counted as normal work, the middle would be 12.9 % of the laser's output (the geometric middle of the gap: normal work, level head included, reads at most 59 W, the smallest hazard 280 W, 2.17x margin each side). With rasters and the start pad alone (no level-head work) the middle is 6.9 %, 4.07x margin each side.
 
-**The design's trip, used in the tables below: 10 % of output** (deposition only tilted and pushing): 6.17x above rasters and the start pad, 3.14x below the smallest hazard.
+**The design's trip, used in the tables below: 10 % of output** (deposition only tilted and pushing): 5.93x above rasters and the start pad, 2.80x below the smallest hazard.
 
 | Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |
 |---:|---|---:|---:|---:|---:|---:|
@@ -107,5 +109,26 @@ Loads over 100 W left on the head's walls with the tap under the trip (the photo
 | bead, head leaning across the track: pad, low | 6° | 112.8 | 112.8 | 99.6 | 25.7 |
 | bead, head leaning across the track: pad, low | 10° | 171.0 | 171.0 | 87.0 | 50.6 |
 | bead, beam pointing back at the bead (drag): plate, nominal | 15° | 356.0 | 356.0 | 43.5 | 99.1 |
+| rippled cap, core pick (Rc 19 mm, 2.5 mm wide, 0 mm off), RMS slope 0.2 | 0° | 241.8 | 241.8 | 76.8 | 72.6 |
+| rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, -1 mm off), RMS slope 0.05 | 0° | 552.7 | 552.7 | 54.8 | 94.5 |
+| rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, -1 mm off), RMS slope 0.2 | 0° | 198.6 | 198.6 | 72.0 | 71.4 |
+| rippled cap, core pick (Rc -19 mm, 4 mm wide, 1 mm off), RMS slope 0.2 | 3° | 252.4 | 252.4 | 75.0 | 70.9 |
+| rippled cap, fiber end pick (Rc -26 mm, 4 mm wide, 0.5 mm off), RMS slope 0.2 | 3° | 239.9 | 239.9 | 73.5 | 70.1 |
+| rippled cap, head's walls pick (Rc -35 mm, 4 mm wide, -0.5 mm off), RMS slope 0.2 | 3° | 224.3 | 224.3 | 71.2 | 66.7 |
+| rippled cap, core pick (Rc 15 mm, 4 mm wide, -1.5 mm off), RMS slope 0.2 | 6° | 334.3 | 334.3 | 65.1 | 63.0 |
+| rippled cap, fiber end pick (Rc -17 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2 | 6° | 220.5 | 220.5 | 79.4 | 65.5 |
+| rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.05 | 6° | 762.3 | 762.3 | 19.5 | 51.1 |
+| rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.1 | 6° | 608.1 | 608.1 | 31.5 | 69.7 |
+| rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.2 | 6° | 475.6 | 475.6 | 39.8 | 41.5 |
+| rippled cap, core pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2 | 10° | 218.6 | 218.6 | 69.3 | 64.0 |
+| rippled cap, fiber end pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2 | 10° | 218.7 | 218.7 | 69.2 | 63.8 |
+| rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.05 | 10° | 547.4 | 547.4 | 41.3 | 45.7 |
+| rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.1 | 10° | 354.1 | 354.1 | 51.2 | 87.5 |
+| rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.2 | 10° | 198.8 | 198.8 | 58.4 | 54.0 |
+| rippled cap, core pick (Rc 5 mm, 4 mm wide, -1 mm off), RMS slope 0.2 | 15° | 194.9 | 194.9 | 60.7 | 56.1 |
+| rippled cap, fiber end pick (Rc 5 mm, 4 mm wide, -1 mm off), RMS slope 0.2 | 15° | 194.8 | 194.8 | 60.9 | 55.9 |
+| rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.05 | 15° | 453.7 | 453.7 | 48.4 | 37.1 |
+| rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.1 | 15° | 305.6 | 305.6 | 53.7 | 71.5 |
+| rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2 | 15° | 174.9 | 174.9 | 55.2 | 48.4 |
 
 Photodiode (estimate chain): floor 0.023 V, trip 0.297 V, a full return 2.97 V (swing 10 V). Fast path 0.14 ms: 0.14 J onto the fiber end and 0.001 J into the core in the worst case before emission stops; the relay backup alone, 11 ms: 10.3 J and 0.04 J.

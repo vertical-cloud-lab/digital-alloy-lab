@@ -12,7 +12,8 @@ opposite side. So a photodiode in the camera port sees the return that has come 
   1. traces the forward beam's own ghosts off the faces below the splitter (focus lens and window, ar_R each): the
      floor every reading sits on, proportional to the laser's output;
   2. collects the tap in every case run: out/bead.json (deposition, every scan direction and tilt), out/flat.json
-     (cold plates) and out/design.json (the hazards and the start pad);
+     (cold plates), out/design.json (the hazards and the start pad) and, when run_ripple.py has run, out/ripple.json
+     (the same beads with a rippled pool, and the worst smooth caps rippled);
   3. picks the trip as a fraction k of the laser's own output signal, checks that no deposition case in the push
      sector reaches it and that every case with a high fiber-end load does;
   4. converts to volts through the detector chain and works out the timing budget.
@@ -150,6 +151,8 @@ def main():
     bead = json.loads((HERE / "out" / H.out_name("bead", WHICH)).read_text())
     flat = json.loads((HERE / "out" / H.out_name("flat", WHICH)).read_text())
     design = json.loads((HERE / "out" / H.out_name("design", WHICH)).read_text())
+    rip_path = HERE / "out" / H.out_name("ripple", WHICH)
+    rip = json.loads(rip_path.read_text()) if rip_path.exists() else None
 
     # every deposition case: tap (plus the ghost floor) against the fiber-end load
     rows = []
@@ -157,16 +160,24 @@ def main():
         rows.append(dict(src="bead", mode=r["mode"], shape=r["shape"], tilt=r["tilt"], azim=r["azim"],
                          defocus=r["defocus"], sector=sector(r["azim"]) if r["tilt"] else "level",
                          tap=r["mon_tap"] + floor, fiber_end=fiber_end(r), core=r["core"]))
+    if rip:                                            # the same beads with the pool rippled (run_ripple.py)
+        for r in rip["rows"]:
+            rows.append(dict(src="ripple", mode=r["mode"], shape=r["shape"], tilt=r["tilt"], azim=r["azim"],
+                             defocus=19.0, sigma=r["sigma"], sector=sector(r["azim"]) if r["tilt"] else "level",
+                             tap=r["mon_tap"] + floor, fiber_end=fiber_end(r), core=r["core"]))
     for r in flat["rows"]:
         if r["lens"] == "ideal":
             continue
         rows.append(dict(src="flat", mode=f"{r['alloy']} {r['finish']}", shape="plate", tilt=r["tilt"], azim=None,
                          defocus=r["defocus"], sector="plate", tap=r["mon_tap"] + floor, fiber_end=fiber_end(r),
                          core=r["core"]))
-    # normal work: rasters at 10° pushing, deposition with a level head, and the grit-blasted 316 start pad
-    push = [r for r in rows if r["src"] == "bead" and r["sector"] == "push" and r["tilt"] in (6, 10, 15)]
+    # normal work: rasters pushing at the mount's working tilts (10° and 15°; README §7: no deposition at 3-6°),
+    # smooth or rippled, deposition with a level head, and the grit-blasted 316 start pad
+    dep = ("bead", "ripple")
+    push = [r for r in rows if r["src"] in dep and r["sector"] == "push" and r["tilt"] in (10, 15)]
     push10 = [r for r in push if r["tilt"] == 10]
-    level = [r for r in rows if r["src"] == "bead" and r["tilt"] == 0]
+    push6 = [r for r in rows if r["src"] in dep and r["sector"] == "push" and r["tilt"] == 6]
+    level = [r for r in rows if r["src"] in dep and r["tilt"] == 0]
     pad = [r for r in rows if r["src"] == "flat" and r["mode"] == "steel blasted"]
     max_push10 = max(r["tap"] for r in push10)
     max_push = max(r["tap"] for r in push)
@@ -175,6 +186,22 @@ def main():
         if r["fiber_end"] > LIM_FIBER_END or r["core"] > LIM_CORE:
             hot.append(dict(src="design", mode=r["case"], tilt=r["tilt"], tap=r["tap"] + floor,
                             fiber_end=r["fiber_end"], core=r["core"]))
+    rip_caps = []                                      # the worst smooth caps with the pool rippled (sigma > 0)
+    if rip:
+        for r in rip["cap_rows"]:
+            if r["sigma"] == 0:                        # the smooth cap again: already among the design cases
+                continue
+            rc = "flat" if r["Rc"] is None else f"{r['Rc']:g}"
+            c = dict(src="ripple cap", mode=f"rippled cap, {r['pick']} pick (Rc {rc} mm, {r['w']:g} mm wide, "
+                     f"{r['y0']:g} mm off), RMS slope {r['sigma']:g}", tilt=r["tilt"], tap=r["mon_tap"] + floor,
+                     fiber_end=fiber_end(r), core=r["core"],
+                     walls_all=sum(r[x] for x in ("collimator_housing", "collimator_mount", "upper_tube",
+                                                  "focus_mount", "lower_tube", "window_mount", "drawer")),
+                     walls_below_focus=sum(r[x] for x in ("focus_mount", "lower_tube", "window_mount", "drawer")),
+                     drawer=r["drawer"], nozzle=r["bore"] + r["tip_face"] + r["outer_cone"])
+            rip_caps.append(c)
+            if c["fiber_end"] > LIM_FIBER_END or c["core"] > LIM_CORE:
+                hot.append(c)
     sweep = []
     for kk in (0.03, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30):
         sweep.append(dict(k=kk, missed=sum(r["tap"] < kk * P for r in hot),
@@ -208,7 +235,11 @@ def main():
                                    rasters_only=None if m_raster is None else round(m_raster, 2))
     missed = [r for r in hot if r["tap"] < k * P]
     nuis = [r for r in push10 if r["tap"] >= k * P]
-    out["deposition_push_tap_max_W"] = dict(tilt10=round(max_push10, 2), tilt6_10_15=round(max_push, 2))
+    out["deposition_push_tap_max_W"] = dict(tilt10=round(max_push10, 2), tilt10_15=round(max_push, 2),
+                                            tilt6_not_a_working_tilt=round(max(r["tap"] for r in push6), 2))
+    if rip:
+        out["ripple_push10_tap_max_W"] = {f"{sg:g}": round(max(r["tap"] for r in push10 if r.get("sigma", 0.0) == sg),
+                                                            2) for sg in [0.0] + rip["sigmas"]}
     out["cases_over_limits"] = len(hot)
     out["cases_over_limits_missed"] = [dict(r, tap=round(r["tap"], 1), fiber_end=round(r["fiber_end"], 1))
                                        for r in missed]
@@ -243,6 +274,10 @@ def main():
                    walls_below_focus=round(r["walls_below_focus"], 1), nozzle=round(r["nozzle"], 1),
                    tap=round(r["tap"] + floor, 1))
               for r in design["rows"] if r["walls_all"] > LIM_WALLS and r["tap"] + floor < k * P]
+    unseen += [dict(case=r["mode"], tilt=r["tilt"], walls=round(r["walls_all"], 1),
+                    walls_below_focus=round(r["walls_below_focus"], 1), nozzle=round(r["nozzle"], 1),
+                    tap=round(r["tap"], 1))
+               for r in rip_caps if r["walls_all"] > LIM_WALLS and r["tap"] < k * P]
     out["unseen_wall_loads"] = unseen
 
     # timing
@@ -263,10 +298,15 @@ def main():
          "at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + "
          "cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end "
          f"{LIM_FIBER_END:.0f} W, core {LIM_CORE:.0f} W, continuous.\n",
-         f"Largest tap pushing at 10°: {max_push10:.1f} W (at 6-15°: {max_push:.1f} W); with a level head "
+         f"Largest tap pushing at 10°: {max_push10:.1f} W (at 10-15°: {max_push:.1f} W; at 6°, not a working tilt: "
+         f"{max(r['tap'] for r in push6):.1f} W){', rippled pools included' if rip else ''}; with a level head "
          f"{max(r['tap'] for r in level):.1f} W; on the grit-blasted 316 start pad {max(r['tap'] for r in pad):.1f} "
          f"W. Cases over a limit: {len(hot)}. The tap is at least {out['tap_over_fiber_end_min']:.2f} x the "
          "fiber-end load wherever that load is over 20 W.\n",
+         ("Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: "
+          + ", ".join(f"{sg} rad {v:.1f} W" for sg, v in out["ripple_push10_tap_max_W"].items())
+          + f". Rippled caps over a limit: {sum(1 for r in hot if r['src'] == 'ripple cap')} of {len(rip_caps)}.\n"
+          if rip else "No out/ripple.json: rippled pools not included.\n"),
          "| Trip at (% of output) | Hazards missed | Nuisance trips: 10° push | level head | start pad |",
          "|---:|---:|---:|---:|---:|"] + [
          f"| {x['k'] * 100:.0f} | {x['missed']} of {len(hot)} | {x['nuisance_push10']} of {len(push10)} | "

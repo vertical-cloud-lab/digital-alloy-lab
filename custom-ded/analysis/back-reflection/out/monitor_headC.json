@@ -25,14 +25,14 @@
    "k": 0.03,
    "missed": 0,
    "nuisance_push10": 0,
-   "nuisance_level": 6,
+   "nuisance_level": 18,
    "nuisance_pad": 0
   },
   {
    "k": 0.05,
    "missed": 0,
    "nuisance_push10": 0,
-   "nuisance_level": 1,
+   "nuisance_level": 6,
    "nuisance_pad": 0
   },
   {
@@ -65,33 +65,40 @@
   },
   {
    "k": 0.3,
-   "missed": 0,
+   "missed": 1,
    "nuisance_push10": 0,
    "nuisance_level": 0,
    "nuisance_pad": 0
   }
  ],
  "normal_tap_max_W": {
-  "with_level_head": 58.3,
-  "rasters_and_pad": 16.2
+  "with_level_head": 59.2,
+  "rasters_and_pad": 16.9
  },
- "hazard_tap_min_W": 313.6,
+ "hazard_tap_min_W": 279.7,
  "trip_fraction": 0.1,
  "trip_margin_at_design": {
-  "below": 6.17,
-  "above": 3.14
+  "below": 5.93,
+  "above": 2.8
  },
- "trip_fraction_with_level_head": 0.135,
- "trip_fraction_rasters_only": 0.071,
+ "trip_fraction_with_level_head": 0.129,
+ "trip_fraction_rasters_only": 0.069,
  "margin_each_side": {
-  "with_level_head": 2.32,
-  "rasters_only": 4.4
+  "with_level_head": 2.17,
+  "rasters_only": 4.07
  },
  "deposition_push_tap_max_W": {
-  "tilt10": 7.9,
-  "tilt6_10_15": 7.98
+  "tilt10": 16.85,
+  "tilt10_15": 16.85,
+  "tilt6_not_a_working_tilt": 23.76
  },
- "cases_over_limits": 69,
+ "ripple_push10_tap_max_W": {
+  "0": 7.9,
+  "0.05": 7.95,
+  "0.1": 9.3,
+  "0.2": 16.85
+ },
+ "cases_over_limits": 81,
  "cases_over_limits_missed": [],
  "nuisance_trips_push10": 0,
  "tap_over_fiber_end_min": 1.018,
@@ -801,6 +808,174 @@
    "walls_below_focus": 356.0,
    "nozzle": 43.5,
    "tap": 99.1
+  },
+  {
+   "case": "rippled cap, core pick (Rc 19 mm, 2.5 mm wide, 0 mm off), RMS slope 0.2",
+   "tilt": 0,
+   "walls": 241.8,
+   "walls_below_focus": 241.8,
+   "nozzle": 76.8,
+   "tap": 72.6
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, -1 mm off), RMS slope 0.05",
+   "tilt": 0,
+   "walls": 552.7,
+   "walls_below_focus": 552.7,
+   "nozzle": 54.8,
+   "tap": 94.5
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, -1 mm off), RMS slope 0.2",
+   "tilt": 0,
+   "walls": 198.6,
+   "walls_below_focus": 198.6,
+   "nozzle": 72.0,
+   "tap": 71.4
+  },
+  {
+   "case": "rippled cap, core pick (Rc -19 mm, 4 mm wide, 1 mm off), RMS slope 0.2",
+   "tilt": 3,
+   "walls": 252.4,
+   "walls_below_focus": 252.4,
+   "nozzle": 75.0,
+   "tap": 70.9
+  },
+  {
+   "case": "rippled cap, fiber end pick (Rc -26 mm, 4 mm wide, 0.5 mm off), RMS slope 0.2",
+   "tilt": 3,
+   "walls": 239.9,
+   "walls_below_focus": 239.9,
+   "nozzle": 73.5,
+   "tap": 70.1
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -35 mm, 4 mm wide, -0.5 mm off), RMS slope 0.2",
+   "tilt": 3,
+   "walls": 224.3,
+   "walls_below_focus": 224.3,
+   "nozzle": 71.2,
+   "tap": 66.7
+  },
+  {
+   "case": "rippled cap, core pick (Rc 15 mm, 4 mm wide, -1.5 mm off), RMS slope 0.2",
+   "tilt": 6,
+   "walls": 334.3,
+   "walls_below_focus": 334.3,
+   "nozzle": 65.1,
+   "tap": 63.0
+  },
+  {
+   "case": "rippled cap, fiber end pick (Rc -17 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
+   "tilt": 6,
+   "walls": 220.5,
+   "walls_below_focus": 220.5,
+   "nozzle": 79.4,
+   "tap": 65.5
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.05",
+   "tilt": 6,
+   "walls": 762.3,
+   "walls_below_focus": 762.3,
+   "nozzle": 19.5,
+   "tap": 51.1
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.1",
+   "tilt": 6,
+   "walls": 608.1,
+   "walls_below_focus": 608.1,
+   "nozzle": 31.5,
+   "tap": 69.7
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.2",
+   "tilt": 6,
+   "walls": 475.6,
+   "walls_below_focus": 475.6,
+   "nozzle": 39.8,
+   "tap": 41.5
+  },
+  {
+   "case": "rippled cap, core pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
+   "tilt": 10,
+   "walls": 218.6,
+   "walls_below_focus": 218.6,
+   "nozzle": 69.3,
+   "tap": 64.0
+  },
+  {
+   "case": "rippled cap, fiber end pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
+   "tilt": 10,
+   "walls": 218.7,
+   "walls_below_focus": 218.7,
+   "nozzle": 69.2,
+   "tap": 63.8
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.05",
+   "tilt": 10,
+   "walls": 547.4,
+   "walls_below_focus": 547.4,
+   "nozzle": 41.3,
+   "tap": 45.7
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.1",
+   "tilt": 10,
+   "walls": 354.1,
+   "walls_below_focus": 354.1,
+   "nozzle": 51.2,
+   "tap": 87.5
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.2",
+   "tilt": 10,
+   "walls": 198.8,
+   "walls_below_focus": 198.8,
+   "nozzle": 58.4,
+   "tap": 54.0
+  },
+  {
+   "case": "rippled cap, core pick (Rc 5 mm, 4 mm wide, -1 mm off), RMS slope 0.2",
+   "tilt": 15,
+   "walls": 194.9,
+   "walls_below_focus": 194.9,
+   "nozzle": 60.7,
+   "tap": 56.1
+  },
+  {
+   "case": "rippled cap, fiber end pick (Rc 5 mm, 4 mm wide, -1 mm off), RMS slope 0.2",
+   "tilt": 15,
+   "walls": 194.8,
+   "walls_below_focus": 194.8,
+   "nozzle": 60.9,
+   "tap": 55.9
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.05",
+   "tilt": 15,
+   "walls": 453.7,
+   "walls_below_focus": 453.7,
+   "nozzle": 48.4,
+   "tap": 37.1
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.1",
+   "tilt": 15,
+   "walls": 305.6,
+   "walls_below_focus": 305.6,
+   "nozzle": 53.7,
+   "tap": 71.5
+  },
+  {
+   "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
+   "tilt": 15,
+   "walls": 174.9,
+   "walls_below_focus": 174.9,
+   "nozzle": 55.2,
+   "tap": 48.4
   }
  ],
  "timing": {
@@ -846,6 +1021,6 @@
   "floor": 0.0233,
   "trip": 0.297,
   "full": 2.97,
-  "push10_max": 0.0235
+  "push10_max": 0.0501
  }
 }

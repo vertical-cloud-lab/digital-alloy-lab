@@ -2,21 +2,23 @@
 
 Head B, 1 kW. 'Tap' = the return leaving the focus lens upward plus the forward ghosts (7.8 W at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end 250 W, core 10 W, continuous.
 
-Largest tap pushing at 10°: 9.1 W (at 6-15°: 25.9 W); with a level head 129.2 W; on the grit-blasted 316 start pad 34.7 W. Cases over a limit: 137. The tap is at least 1.02 x the fiber-end load wherever that load is over 20 W.
+Largest tap pushing at 10°: 44.9 W (at 10-15°: 44.9 W; at 6°, not a working tilt: 68.2 W), rippled pools included; with a level head 147.0 W; on the grit-blasted 316 start pad 34.7 W. Cases over a limit: 193. The tap is at least 1.02 x the fiber-end load wherever that load is over 20 W.
+
+Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: 0 rad 9.1 W, 0.05 rad 12.2 W, 0.1 rad 20.1 W, 0.2 rad 44.9 W. Rippled caps over a limit: 32 of 45.
 
 | Trip at (% of output) | Hazards missed | Nuisance trips: 10° push | level head | start pad |
 |---:|---:|---:|---:|---:|
-| 3 | 0 of 137 | 0 of 54 | 10 of 18 | 5 of 10 |
-| 5 | 0 of 137 | 0 of 54 | 3 of 18 | 0 of 10 |
-| 10 | 0 of 137 | 0 of 54 | 1 of 18 | 0 of 10 |
-| 15 | 0 of 137 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 20 | 0 of 137 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 25 | 0 of 137 | 0 of 54 | 0 of 18 | 0 of 10 |
-| 30 | 8 of 137 | 0 of 54 | 0 of 18 | 0 of 10 |
+| 3 | 0 of 193 | 4 of 135 | 26 of 45 | 5 of 10 |
+| 5 | 0 of 193 | 0 of 135 | 15 of 45 | 0 of 10 |
+| 10 | 0 of 193 | 0 of 135 | 6 of 45 | 0 of 10 |
+| 15 | 0 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 20 | 0 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 25 | 0 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 30 | 22 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
 
-With level-head deposition counted as normal work, the middle would be 18.4 % of the laser's output (the geometric middle of the gap: normal work, level head included, reads at most 129 W, the smallest hazard 262 W, 1.42x margin each side). With rasters and the start pad alone (no level-head work) the middle is 9.5 %, 2.75x margin each side.
+With level-head deposition counted as normal work, the middle would be 19.6 % of the laser's output (the geometric middle of the gap: normal work, level head included, reads at most 147 W, the smallest hazard 262 W, 1.34x margin each side). With rasters and the start pad alone (no level-head work) the middle is 10.8 %, 2.42x margin each side.
 
-**The design's trip, used in the tables below: 10 % of output** (deposition only tilted and pushing): 2.88x above rasters and the start pad, 2.62x below the smallest hazard.
+**The design's trip, used in the tables below: 10 % of output** (deposition only tilted and pushing): 2.23x above rasters and the start pad, 2.62x below the smallest hazard.
 
 | Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |
 |---:|---|---:|---:|---:|---:|---:|
