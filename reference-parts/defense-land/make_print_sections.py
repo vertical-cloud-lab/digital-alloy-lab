@@ -113,6 +113,22 @@ SECTIONS = {
          "a front corner of the cover at full size, standing on its gasket face: the 4.5 mm wall, the lip and a "
          "corner bolt boss with its hole, in AlSi10Mg like the WIWeB part (its size is an estimate)"),
     ],
+    "rbsl-challenger-3-counterbored-block-metal-paste-17-4ph": [
+        ("center-47x47x11", "box", dict(x0=-23.5, x1=23.5, y0=-23.5, y1=23.5, z0=3, z1=15), 1.0,
+         "the middle of the center block at full size, the top 11 mm: the shallow counterbore and the through hole, "
+         "as RBSL printed them in 17-4PH paste (sizes estimated)"),
+    ],
+    "rbsl-challenger-3-bossed-plate-metal-paste-17-4ph": [
+        ("whole-part-0.7x", "whole", {}, 0.7,
+         "the whole plate at 0.7x: four holes, two of them in the raised bosses on one edge"),
+        ("boss-corner-25x25x14", "box", dict(x0=15.5, x1=40.5, y0=6.5, y1=31.5, z0=-1, z1=15), 1.0,
+         "one boss corner at full size: the 6.5 mm boss wall around an 11 mm hole, standing on the 5 mm plate"),
+    ],
+    "rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections": [
+        ("pad-corner-46x27x10", "box", dict(x0=-6, x1=41, y0=-31, y1=-3, z0=-1, z1=11), 1.0,
+         "a corner of the pad at full size: the 3.5 mm rim and eight 6 mm holes through the 3 mm floor, the kind of "
+         "section RBSL printed and welded"),
+    ],
 }
 
 def cut_piece(slug, name, kind, p, scale):
