@@ -183,6 +183,9 @@ The ablations in it: S6, S1, G3, F1, H2, M3, H3, M2, M4, M6.
 | Window margin, T3 cone | −4.63 mm | −4.63 mm (−4.63 mm) | ≥ −4.63 mm (absolute: 0.000 mm, exceeded as drawn) | model | no worse than as drawn; as drawn the Ø100 window (90 mm clear) is 4.6 mm short at k 0.58 and clears at k 0.72-0.86 |
 <!-- /tables:lean -->
 
+**If the door seam fails its leak test,** the check valve stays (G3). The lean FT-1 then has 388 unique parts and
+1,791 pieces, and saves $1,052 of the `now` hardware (estimate).
+
 **How it was picked** ([`model/system_model.py`](model/system_model.py) `lean`):
 1. Every candidate goes through the system model alone, then the set is grown one ablation at a time, keeping each one
    only if every judged metric stays inside its limit with at least 90 % probability over the labels' uncertainty.
