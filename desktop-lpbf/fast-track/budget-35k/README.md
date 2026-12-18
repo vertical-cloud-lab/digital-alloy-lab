@@ -14,8 +14,8 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $34,000 of hardware ($33,897), with tax and shipping where known.** That leaves about $1,000 under the
-  cap ($1,103). It buys a working FT-1 with three swappable heated build modules on one BYU-built screw drive
+- **Now: about $34,000 of hardware ($33,868), with tax and shipping where known.** That leaves about $1,000 under the
+  cap ($1,132). It buys a working FT-1 with three swappable heated build modules on one BYU-built screw drive
   ([`../build-modules/README.md`](../build-modules/README.md), Sterling's follow-ups of Dec 17 08:31-08:35 UTC):
   - the shallow Ø40 bed for first tracks and first coupons;
   - the T3 bed for three flat sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of
@@ -42,7 +42,7 @@ the tables give each sum to the dollar.
     bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
     these rows; each of its `now` totals is $207 higher with them.
 - **The build modules (issue 544's follow-ups of 08:31-08:35 UTC):**
-  - **Cost now:** the shared interface $221, the tall Ø40 $351.
+  - **Cost now:** the shared interface $196, the tall Ø40 $348.
   - **What pays for them:**
     - the bench already in CB 154 in place of B1 ($769), if it passes the checks in the module README;
     - one argon cylinder now, FT-1's own and the booth's third ($200);
@@ -65,7 +65,7 @@ the tables give each sum to the dollar.
 
   About $5,500 more is needed only if an owned item fails its check (the vacuum above all, and now the bench).
   - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $2,000
-    over ($2,086). Moving both bar modules back to `later` (the shallow Ø40 alone) still leaves about $1,000 over
+    over ($2,058). Moving both bar modules back to `later` (the shallow Ø40 alone) still leaves about $1,000 over
     ($1,062).
     [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
     - an existing bench;
@@ -105,16 +105,16 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
-| **Now:** bought for the first working FT-1 (the shallow Ø40, tall Ø40 and T3 modules) | **$32,945** | |
+| **Now:** bought for the first working FT-1 (the shallow Ø40, tall Ø40 and T3 modules) | **$32,917** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,262; ME Orders and POs are exempt) | $541 | |
-| **Now, total against the $35,000 cap** | **$33,897** | |
-| Headroom under the cap | $1,103 | |
-| Now, if tax were charged on everything | $35,810 | |
+| **Now, total against the $35,000 cap** | **$33,868** | |
+| Headroom under the cap | $1,132 | |
+| Now, if tax were charged on everything | $35,779 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,925** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $5,675 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $21,834-22,324 | |
-| **Full machine, now + later** | **$58,870** | |
+| **Full machine, now + later** | **$58,842** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -351,8 +351,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $4,553 | $120 |
-| **total** | **$62,213** | **$32,945** | **$25,925** |
+| Added lines (substitutes) | $0 | $4,524 | $120 |
+| **total** | **$62,213** | **$32,917** | **$25,925** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

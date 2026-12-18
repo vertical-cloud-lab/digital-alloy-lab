@@ -12,7 +12,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1 has three
 swappable heated build modules on one BYU-built screw drive: the shallow Ø40 for first coupons, the T3 for three flat
 sub-size E8 bars, and a tall Ø40 (120 mm stroke) for three vertical ones. It buys about $34,000 of hardware with tax
-and shipping where known ($33,897, $1,103 under; [`build-modules/`](build-modules/README.md),
+and shipping where known ($33,868, $1,132 under; [`build-modules/`](build-modules/README.md),
 [`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from Xometry with its bore, the bench already in
 CB 154, the Nilfisk vacuum to pass its check, and EHS's OK on FT-1's own cylinder, the booth's third. About $26,000
 more waits for a later budget: the monitoring, the chilled-water loop, the Zaber upgrades, the T3's header and the

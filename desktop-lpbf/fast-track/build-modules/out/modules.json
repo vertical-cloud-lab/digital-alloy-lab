@@ -378,7 +378,7 @@
   ],
   "pieces": {
     "interface": {
-      "now": 221.0,
+      "now": 195.96,
       "later": 120.0,
       "lines": [
         {
@@ -402,9 +402,9 @@
         },
         {
           "id": "A41",
-          "item": "Build-module interface: module plugs: the carriage side and the shallow \u00d840's and T3's module sides, each 2 Anderson Powerpole 45 A pairs (two heater zones), 2 mini type-K thermocouple plugs and a 2-pin ID plug with its resistor",
-          "usd": 75.0,
-          "basis": "estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10",
+          "item": "Build-module interface: module plugs for the carriage side and the shallow \u00d840's and T3's module sides, each 3 Anderson Powerpole PP15/45 pairs (two heater zones and the ID, 9 red 1327 and 9 black 1327G6 housings, 18 PP15 1332 contacts for 16-20 AWG), 2 Labfacility mini type K connectors (2 IM-K-FS sockets on the carriage, 4 IM-K-M plugs on the modules) and the 1 % ID resistors",
+          "usd": 49.96,
+          "basis": "Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,647); Digi-Key API Dec 18 00:00 UTC: XE-1100-001 $4.778 at 5 (2,680), XE-1102-001 $4.97 (239); resistors $0.75 (estimate)",
           "later": false
         },
         {
@@ -526,7 +526,7 @@
       ]
     },
     "v40": {
-      "now": 351.01,
+      "now": 347.54,
       "lines": [
         {
           "id": "A45",
@@ -579,9 +579,9 @@
         },
         {
           "id": "A52",
-          "item": "Tall \u00d840 module: its module plug (2 Powerpole pairs, 2 mini type-K plugs, the ID resistor) and 1 m of high-temperature hookup wire",
-          "usd": 25.0,
-          "basis": "estimate, as A41",
+          "item": "Tall \u00d840 module: its module plug (3 Powerpole pairs: 3 red 1327, 3 black 1327G6, 6 PP15 1332 contacts; 2 Labfacility IM-K-M mini type K plugs; the 10 k ID resistor) and 1 m of PTFE high-temperature hookup wire",
+          "usd": 21.53,
+          "basis": "Mouser and Digi-Key APIs Dec 18 00:00 UTC, as A41 ($16.53 of connectors); the wire $5.00 (estimate)",
           "later": false
         }
       ]
@@ -694,11 +694,11 @@
       "if_owned_fail": 4906.0
     },
     "plan": {
-      "now_hardware": 32945.33,
+      "now_hardware": 32916.82,
       "shipping": 410.16,
       "tax": 541.04,
-      "now_total": 33896.53,
-      "headroom": 1103.47,
+      "now_total": 33868.02,
+      "headroom": 1131.98,
       "later": 25924.88,
       "if_owned_fail": 5675.0,
       "passes": true
@@ -708,21 +708,21 @@
   "variants": {
     "V1": {
       "name": "shallow \u00d840 + tall \u00d840 + T3, the interface (recommended)",
-      "now": 33896.53,
-      "headroom": 1103.47,
-      "headroom_if_nilfisk_fails": -2086.31
+      "now": 33868.02,
+      "headroom": 1131.98,
+      "headroom_if_nilfisk_fails": -2057.8
     },
     "V1b": {
       "name": "V1 with the bought bench (the CB 154 bench fails its checks)",
-      "now": 34665.53,
-      "headroom": 334.47,
-      "headroom_if_nilfisk_fails": -2855.31
+      "now": 34637.02,
+      "headroom": 362.98,
+      "headroom_if_nilfisk_fails": -2826.8
     },
     "V2": {
       "name": "shallow \u00d840 + tall \u00d840 now, T3 later",
-      "now": 33444.66,
-      "headroom": 1555.34,
-      "headroom_if_nilfisk_fails": -1634.44
+      "now": 33416.15,
+      "headroom": 1583.85,
+      "headroom_if_nilfisk_fails": -1605.93
     },
     "V3": {
       "name": "shallow \u00d840 + T3 now, tall \u00d840 later (fast-track with the offsets)",
@@ -739,17 +739,17 @@
     "V4": {
       "name": "one tall T3 module for both, in place of the tall \u00d840 and T3",
       "now": [
-        34338.53,
-        35938.53
+        34313.49,
+        35913.49
       ],
       "note": "plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now",
       "headroom": [
-        -938.53,
-        661.47
+        -913.49,
+        686.51
       ],
       "headroom_if_nilfisk_fails": [
-        -4128.31,
-        -2528.31
+        -4103.27,
+        -2503.27
       ]
     }
   }
