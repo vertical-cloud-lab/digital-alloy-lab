@@ -31,12 +31,17 @@ upgrade, for $87 later (§1).
   which takes two wires of 18–10 AWG (source).
 - **The heater legs need a look.** bom-full's are 16 AWG (B0207, B0208), and a 20 A F1 protects 12 AWG, not 16 AWG
   (10 A, NEC 240.4(D)). The first pass's 13 A zone breakers didn't protect them either. Run the zones in 12 AWG up
-  to the bed's terminal strip (PSC stock, like the cabinet's other 12 AWG), or put each zone behind a 10 A breaker
-  (+$58). The wiring run (PR 506) decides.
+  to the bed's terminal strip (PSC stock, like the cabinet's other 12 AWG), or put each zone behind a 10 A breaker.
+  Two breakers cost $58 once the FAZ-C10-1-NA-L-SP is back in stock (backordered to Jan 7), or $80 with the in-stock
+  FAZ-C10-1-NA-SP, more than the $71 left under the cap. The wiring run (PR 506) decides.
 - **The outlet: build the cabinet for a 15 A plug, so it runs on either circuit.** FT-1 draws 14.0 A at its warm-up
-  peak and 10.8 A held (model). Both fit a 15 A receptacle's limits: 15 A, and 12 A for a continuous load. Change
-  Q1 from 20 A to an Eaton **FAZ-C15-2-NA-L** (booked, $59) to match the 14 AWG cord and the NEMA 5-15P plug. Which
-  CB 154 circuit carries B stays open with Facilities. The chiller needs circuit C, its own 120 V 20 A receptacle
+  peak and 10.8 A held (model), counting the PC and the Zaber supply, which plug in beside the cabinet. The cabinet's
+  own plug and Q1 carry 8.5 A and 5.3 A. On a 15 A circuit, the held 10.8 A is inside the 12 A continuous limit and
+  the peak inside 15 A. **Plug the cabinet into one receptacle and the PC and the Zaber supply into another:** on a
+  circuit with more than one receptacle, a 15 A receptacle may carry 12 A at most (NEC Table 210.21(B)(2)). Change
+  Q1 from 20 A to an Eaton **FAZ-C15-2-NA-L** (booked, $59) to protect the cabinet's 14 AWG wiring. The cabinet's
+  cord is now 12/3 SJOOW, cut from the laser's (A494-8), with the NEMA 5-15P, so either branch breaker protects it.
+  Which CB 154 circuit carries B stays open with Facilities. The chiller needs circuit C, its own 120 V 20 A receptacle
   (up to 17.4 A at 110 V; source: TEYU), now.
 - **Circuit A, the laser: 208 V single-phase on a 20 A two-pole breaker** (§2a). Facilities proposed a new 208 V
   circuit inside the enclosure on Dec 17. Sterling asked for that breaker, a lockable disconnect near the machine and
@@ -46,7 +51,7 @@ upgrade, for $87 later (§1).
   not be). 208 V is 4 % over the laser's 200 V minimum: measure it at commissioning. At up to 17.4 A the chiller is
   87 % of circuit C's 20 A, so its nameplate decides whether 20 A is enough.
 - **Inrush: no breaker should trip, but power up in steps and measure.** Every cabinet breaker's instantaneous
-  release needs 6–34 times more I²t than the supplies' inrush delivers (estimate). The peaks behind the two C6
+  release needs 3–34 times more I²t than the supplies' inrush delivers (estimate). The peaks behind the two C6
   breakers, though, are twice their lowest release current. So close Q1 first, then Q4, Q3 and Q2 one at a time,
   with a peak-hold clamp meter on the line. If a C6 trips, fit the D-curve FAZ-D6-1-NA-L-SP. The laser's inrush
   isn't published: measure it at first power-up.
@@ -54,8 +59,8 @@ upgrade, for $87 later (§1).
   of IEC 61010-1. It is also 59 % of the 4 mA at which a GFCI may trip. The controls' UPS adds about 0.5 mA, which
   makes 2.85 mA, or 71 % ([`ups.md`](ups.md) §8). If circuit B's receptacle has a GFCI, measure
   the protective-conductor current on day 1. The laser's leakage is unknown.
-- **Available fault current at the cabinet: 2.2 kA at most (estimate).** That bound takes a 22 kA panel and a 10 ft
-  branch of 12 AWG. The FAZ-NA-L breakers interrupt 10 kA a pole at 240 VAC (source). On the 24 V side, the supply
+- **Available fault current at the cabinet: 2.8 kA at most (estimate).** That bound takes a 22 kA panel whose
+  impedance is all reactance, a 10 ft branch of 12 AWG and the 12/3 cord. The FAZ-NA-L breakers interrupt 10 kA a pole at 240 VAC (source). On the 24 V side, the supply
   limits its own current to 36.5 A at most. Facilities' panel data turns the bound into a number.
 
 ## 1. F1 and the 24 V heater bus
@@ -108,13 +113,17 @@ zone (F1a, F1b: FAZ-C13-1-NA-L-SP), $87, so that a fault in one zone leaves the 
   heaters are resistive, with no inrush to ride through. The D-curve FAZ-D20-1-NA-L-SP ($29, in stock) would also
   do. PR 506 calls
   F1 a fuse on rail C; a fuse holder and a 20 A fuse rated for 32 VDC or more would do the same job.
-- **The wire between the supply and F1 must carry the supply's limit.** At a fault the HRP-600-24 holds up to
-  36.5 A. F1 is a breaker at 1.46 × its rating, so it trips thermally and may take minutes. Use 10 AWG with 90 °C or
-  105 °C insulation (UL 1015 or MTW): it is good for 40 A (source: NEC Table 310.16, copper, 90 °C column). Keep the
-  supply-to-F1 leads under 0.3 m.
-- **A short in a zone** draws up to 36.5 A through F1, 1.8 × its rating: a thermal trip within about 2 min (a UL 489
-  breaker of 30 A or less must trip at 200 % within 2 min; our reading of the standard's calibration test). 12 AWG
-  with 105 °C insulation takes that. Both zones go off together, which stops the build either way.
+- **The wire between the supply and F1 must carry the supply's limit.** At a fault the HRP-600-24 holds its output
+  at 28–36.5 A (105–135 % of 27 A; source: Mean Well), 1.4–1.8 × F1's rating, so F1 trips thermally and may take
+  minutes. Use 10 AWG with 90 °C or 105 °C insulation (UL 1015 or MTW). It is good for 40 A (source: NEC Table 310.16,
+  copper, 90 °C column), or 34.8 A at the cabinet's 45 °C (× 0.87, NEC Table 310.15(B)(1)): 5 % under the supply's
+  36.5 A, and only until F1 trips. Keep the supply-to-F1 leads under 0.3 m, and have the electrician's review
+  (§6) confirm the gauge.
+- **A short in a zone** draws the supply's limit through F1: 28–36.5 A, 1.4–1.8 × its rating. That trips F1
+  thermally, but below the 200 % at which UL 489 requires a breaker of 30 A or less to trip within 2 min, so it may
+  take several minutes (up to an hour at 135 %; our reading of the standard's calibration tests). F1 at 20 A is the
+  protection NEC 240.4(D) asks for on 12 AWG, and the supply's limit keeps the current under 40 A meanwhile. Both
+  zones go off together, which stops the build either way.
 - **K1 and K2, one pole a zone.** As drawn, one pole of each carries the whole bus. At 16.7 A that is 93 % of the
   18 A DC-1 rating, and K1 opens it under load whenever the E-stop is pressed. With a pole a zone it is 46 %. The
   third pole stays spare.
@@ -134,28 +143,36 @@ zone (F1a, F1b: FAZ-C13-1-NA-L-SP), $87, so that a fault in one zone leaves the 
 |---|---|---|
 | FT-1, every heater on (the warm-up, minutes) | **14.0 A** | model: `cad/out/electrical.md` (with the PC's 3.0 A and the Zaber supply's 2.5 A at their maximum input) |
 | FT-1, heaters held (hours: a continuous load) | **10.8 A** | model: the same |
+| Through the cabinet's plug and Q1: warm-up / held | **8.5 A / 5.3 A** | model: the same, less the PC and the Zaber supply, which plug in beside the cabinet (§3) |
 | The control budget's peak | 15.2 A | estimate: `control/power-budget.csv` (the heater supply at its rated input) |
 | The supplies' rated inputs, summed | 24.6 A | source: nameplates; no state draws them all at once |
 
 | Circuit B | Held 10.8 A against the continuous limit (80 %, NEC 210.19(A), 210.20(A)) | Peak 14.0 A against the rating | What the machine needs |
 |---|---|---|---|
-| a 15 A receptacle (5-15R) | 10.8 of 12 A: passes | 14.0 of 15 A: passes, with nothing else on the circuit | the cord and plug as drawn (14/3 SJOOW, 5-15P); **Q1 → FAZ-C15-2-NA-L** |
+| a 15 A circuit (5-15R) | 10.8 of 12 A: passes | 14.0 of 15 A: passes, with nothing else on the circuit | the cabinet's plug on one receptacle (8.5 A, under a 15 A receptacle's 12 A) and the PC and the Zaber supply on another (5.5 A); 12/3 SJOOW cord, 5-15P; **Q1 → FAZ-C15-2-NA-L** |
 | a 20 A circuit (5-20R) | 10.8 of 16 A: passes | 14.0 of 20 A: passes | the same build works: a 5-15P fits a 5-20R |
 
-- **Q1's 20 A against 14 AWG** (the video's "ask the electrician"). A 20 A main breaker doesn't protect a 15 A plug
-  or 14 AWG wiring on the cabinet's line side (NEC 240.4(D)). Swap it for the 15 A 2-pole FAZ-C15-2-NA-L
-  ($59 in AutomationDirect's catalog PDF and on its live page; booked as `adds.csv` A494-1). With FT-1 at 14.0 A peak, that is 93 % of 15 A,
-  but only for the warm-up. The cabinet runs at about 40 °C, the FAZ's UL calibration temperature (source: the spec
-  sheet), and a UL 489 breaker carries its rating there. Held, the load is 72 %.
+- **Q1's 20 A against 14 AWG** (the video's "ask the electrician"). A 20 A main breaker doesn't protect the
+  cabinet's 14 AWG wiring downstream of it (NEC 240.4(D)). Swap it for the 15 A 2-pole FAZ-C15-2-NA-L
+  ($59 in AutomationDirect's catalog PDF and on its live page; booked as `adds.csv` A494-1). Q1 carries the cabinet's
+  8.5 A at the warm-up peak, 57 % of 15 A, and 5.3 A held, 35 %. At the cabinet's 45 °C, Eaton's table gives a 15 A
+  FAZ about 14.7 A (§1's derating), still far above the load.
+- **Two receptacles, not one.** On a circuit with more than one receptacle, a 15 A receptacle may carry 12 A of
+  cord-and-plug load and a 20 A one 16 A (NEC Table 210.21(B)(2)). The whole machine's 14.0 A peak on one 15 A
+  receptacle would be over that, so the cabinet's plug (8.5 A) goes in one receptacle and the PC, the monitor and
+  the Zaber supply (5.5 A) in another, for example the other half of the duplex.
 - **t3.md's 15.2 A.** The budget's T3 note says circuit B "reaches 15.2 A of its 16 A". That is
   `control/power-budget.csv`'s estimate, with the heater supply at its rated input, against a 20 A circuit's
   continuous limit. The model's 14.0 A is for the T3 bed's 400 W of heaters on a 600 W supply, and is the figure to
   hold against a 15 A receptacle. On a 20 A circuit both pass.
-- **Only build for 20 A if loads are added.** That means a 12/3 SJOOW cord, a 5-20P plug, Q1 back at C20 and 12 AWG
-  on the line side. With the loop option's canned blower (`control/power-budget.csv` row L) the budget reaches
+- **Only build for 20 A if loads are added.** That means a 5-20P plug, Q1 back at C20 and 12 AWG inside the cabinet;
+  the 12/3 cord already suits it. With the loop option's canned blower (`control/power-budget.csv` row L) the budget reaches
   16.6 A, past a 15 A plug.
-- **The cord.** 14/3 SJOOW with two current-carrying conductors is rated 18 A (NEC Table 400.5(A)(1), column B), so
-  it is protected by the branch breaker either way.
+- **The cord.** The cabinet's cord is now 12/3 SJOOW, cut from the same 20 ft as the laser's (A494-8, in place of
+  B0357's 14/3). With two current-carrying conductors it is rated 25 A (NEC Table 400.5(A)(1), column B), so a 15 A
+  or a 20 A branch breaker protects it. 14/3 (18 A) would be protected only on a 15 A circuit. Q1 sits downstream of
+  the cord and protects the cabinet, not the cord. Check that B0362's 5-15P grips the 12/3's larger jacket when it
+  arrives.
 - **The chiller stays off circuit B.** It goes on circuit C, its own 120 V 20 A receptacle (up to 17.4 A at 110 V;
   source: TEYU), needed now. At up to 17.4 A its plug must be a 20 A one; check the plug when it arrives. The loop's
   pump (circuit F) waits with the loop.
@@ -179,7 +196,7 @@ The numbers are from [`power_calc.py`](power_calc.py) (`circuit_a` in [`out/powe
 | Check | Value | Basis |
 |---|---|---|
 | The laser's current at 208 V | 7.1 A typical, 10.5 A at most; the label says 10 A | source: L1's label (1/N/PE 200–240 VAC, 10 A); estimate: 1.4 kW typical and 2.08 kW at most (`control/power-budget.csv` row A), power factor 0.95 |
-| The breaker | 20 A two-pole: IPG asks for 20 A or less, and 125 % of the label's 10 A is 12.5 A | source: IPG's guide (`../control/README.md` §3); NEC 210.19(A)(1) |
+| The breaker | 20 A two-pole: IPG asks for 20 A or less, and 125 % of the label's 10 A is 12.5 A | source: IPG's guide (`../control/README.md` §3); NEC 210.20(A) (the breaker) and 210.19(A)(1) (the conductors) |
 | The branch | 12 AWG or larger | source: NEC 240.4(D) |
 | The receptacle | an L6-20R. A single receptacle on a 20 A individual branch circuit must be rated 20 A, so not an L6-15R | source: NEC 210.21(B)(1) |
 | The cord and plug (booked: A494-7, A494-8) | 12/3 SJOOW, about 3 m, with an L6-20P. It carries 25 A with two current-carrying conductors, so the 20 A breaker protects it; 14/3 (18 A) wouldn't be | source: NEC Table 400.5(A)(1) column B, 240.5(A); estimate: 3 m |
@@ -198,8 +215,8 @@ The numbers are from [`power_calc.py`](power_calc.py) (`circuit_a` in [`out/powe
   own switch alone. The disconnect is also its lockout point, with S26's padlocks.
 - **If Facilities wires the laser from the disconnect instead** (a whip, no receptacle), drop A494-7. The 12/3 cut
   still makes the cabinet's cord.
-- **GFCI.** Since 2020 the NEC's 210.8(B) asks for GFCI on 250 V receptacles too, when the circuit is 150 V or less
-  to ground, as 208 V is, in some places, such as within 6 ft of a sink. (The room's existing 208 V twist-lock is in
+- **GFCI.** NEC 2023's 210.8(B), the edition the execution plan cites, asks for GFCI on receptacles up to 250 V too,
+  when the circuit is 150 V or less to ground, as 208 V is, in some places, such as within 6 ft of a sink. (The room's existing 208 V twist-lock is in
   the sink's backsplash; issue 455.) If the new receptacle falls under the rule, the laser's leakage has to stay
   under about 4 mA, where a Class A GFCI may start to trip: ask IPG for it, or measure it at first power-up (§4).
 - **Circuit C, the chiller.** It is requested on the same work order: a dedicated 120 V 20 A receptacle.
@@ -216,17 +233,18 @@ Each supply charges its input capacitor through an NTC when power comes on. The 
 peak at 115 V (source: Mean Well HRP-600, SDR-240, HDR-150 and HDR-60 SPEC sheets, read 2026-12-17). A miniature
 breaker's instantaneous release (IEC 60898-1: B 3–5 ×, C 5–10 ×, D 10–20 × its rating) responds to the current
 over about a half-cycle. So the comparison that matters is the pulse's I²t against the release threshold's over
-8.3 ms. That is an estimate: the pulse is taken as an exponential with a 1 ms time constant.
+8.3 ms. That is an estimate: the pulse is taken as an exponential with a 1 ms time constant. The supplies behind one
+breaker switch on together, so their currents add before the I²t is taken.
 
 | Breaker | Behind it | Inrush peak, summed | Instantaneous release | Peak ÷ lowest release | I²t: inrush / release (A²s) | Margin |
 |---|---|---|---|---|---|---|
-| Q2 (C6) | 2 × HDR-150-15 (±15 V for the head) | 70 A | 30–60 A | 2.33 | 1.2 / 8 | 6 |
-| Q3 (C6) | SDR-240-24 (24 V control), HDR-60-5 (the Pi's 5 V) | 63 A | 30–60 A | 2.10 | 1.0 / 8 | 8 |
+| Q2 (C6) | 2 × HDR-150-15 (±15 V for the head) | 70 A | 30–60 A | 2.33 | 2.5 / 8 | 3 |
+| Q3 (C6) | SDR-240-24 (24 V control), HDR-60-5 (the Pi's 5 V) | 63 A | 30–60 A | 2.10 | 2.0 / 8 | 4 |
 | Q4 (C10) | HRP-600-24 (heaters) | 35 A | 50–100 A | 0.70 | 0.6 / 21 | 34 |
-| Q1 (C20, as first drawn) | all of them at once | 168 A | 100–200 A | 1.68 | 2.8 / 83 | 29 |
-| Q1 (C15, booked) | all of them at once | 168 A | 75–150 A | 2.24 | 2.8 / 47 | 17 |
-| panel breaker, 15 A (Facilities) | the cabinet | 168 A | 150–300 A (thermal-magnetic, 10–20 ×: estimate) | 1.12 | 2.8 / 188 | 66 |
-| panel breaker, 20 A (Facilities) | the cabinet | 168 A | 200–400 A (estimate) | 0.84 | 2.8 / 333 | 118 |
+| Q1 (C20, as first drawn) | all of them at once | 168 A | 100–200 A | 1.68 | 14.1 / 83 | 6 |
+| Q1 (C15, booked) | all of them at once | 168 A | 75–150 A | 2.24 | 14.1 / 47 | 3 |
+| panel breaker, 15 A (Facilities) | the cabinet | 168 A | 150–300 A (thermal-magnetic, 10–20 ×: estimate) | 1.12 | 14.1 / 188 | 13 |
+| panel breaker, 20 A (Facilities) | the cabinet | 168 A | 200–400 A (estimate) | 0.84 | 14.1 / 333 | 24 |
 
 What to do:
 
@@ -263,31 +281,32 @@ What to do:
   it with the clamp at first power-up. On 208 V across two legs it should be about half what IPG quotes for 230 V
   line-to-neutral (§2a; estimate). Over 3.5 mA (IEC 61010-1's single-fault limit), ask the electrician what the
   earth connection needs (a warning label, a permanent connection or an industrial plug). Over 10 mA,
-  IEC 60204-1 8.2.8 asks for a protective conductor of at least 10 mm² copper, or a second one. 208/240 V
-  receptacles within 6 ft of a sink need GFCI too under NEC 210.8(B) since 2020 (150 V to ground or less).
+  IEC 60204-1 8.2.8 asks for a protective conductor of at least 10 mm² copper, or a second one. 208 V
+  receptacles within 6 ft of a sink need GFCI too under NEC 2023's 210.8(B) (150 V to ground or less; §2a).
 
 ## 5. Available fault current
 
 The current a short at the cabinet would draw depends on the panel and on the branch's length and gauge, all of
-them Facilities' data. So the calculation sweeps them. The source impedance is taken as purely resistive, V ÷ AFC
-line to neutral, which overstates the current. Conductor resistances come from NEC Chapter 9 Table 8: at 20 °C for
-the most current, at 75 °C for the least. The machine's cord is 1 m of 14 AWG.
+them Facilities' data. So the calculation sweeps them. The source impedance is V ÷ AFC line to neutral. For the
+most current it is taken as pure reactance, which adds to the conductors' resistance as a vector; for the least, as
+resistance, which adds directly. Conductor resistances come from NEC Chapter 9 Table 8: at 20 °C for the most
+current, at 75 °C for the least. The machine's cord is 1 m of 12 AWG (the 12/3 SJOOW, A494-8).
 
 | Panel AFC | Branch, one way | Most at Q1 (cold) | Least at Q1 (hot) | Q1 C15 trips instantly (≥ 150 A) |
 |---|---|---|---|---|
-| 2 kA | 25 ft of 12 AWG | 758 A | 668 A | yes |
-| 2 kA | 100 ft of 14 AWG | 202 A | 169 A | yes |
-| 10 kA | 10 ft of 12 AWG | 1,951 A | 1,662 A | yes |
-| 10 kA | 50 ft of 12 AWG | 626 A | 520 A | yes |
-| 22 kA | 10 ft of 12 AWG | **2,183 A** (the bound) | 1,828 A | yes |
-| 22 kA | 100 ft of 14 AWG | 223 A | 183 A | yes |
+| 2 kA | 25 ft of 12 AWG | 1,092 A | 698 A | yes |
+| 2 kA | 100 ft of 14 AWG | 226 A | 171 A | yes |
+| 10 kA | 10 ft of 12 AWG | 2,674 A | 1,858 A | yes |
+| 10 kA | 50 ft of 12 AWG | 690 A | 538 A | yes |
+| 22 kA | 10 ft of 12 AWG | **2,753 A** (the bound) | 2,067 A | yes |
+| 22 kA | 100 ft of 14 AWG | 228 A | 186 A | yes |
 
 (All 32 combinations are in [`out/power.json`](out/power.json).)
 
-- **Interrupting duty: covered.** At most about 2.2 kA reaches Q1. The FAZ-NA-L interrupts 10 kA a pole at 240 VAC
+- **Interrupting duty: covered.** At most about 2.8 kA reaches Q1. The FAZ-NA-L interrupts 10 kA a pole at 240 VAC
   (source: the spec sheet).
 - **Clearing a short: the least current still trips Q1 instantly** with Q1 at C15 (75–150 A), as booked. With the
-  drawn C20 (100–200 A), a 100 ft branch of 14 AWG gives 169–183 A, inside the release band: that's not a sure
+  drawn C20 (100–200 A), a 100 ft branch of 14 AWG gives 171–186 A, inside the release band: that's not a sure
   instantaneous trip, though the panel's 15 A breaker would still clear it. One more reason for C15.
 - **The 24 V side:** the HRP-600-24 limits to 36.5 A, so a fault there draws no more than that (source). The FAZ
   breakers' 10 kA at 48 VDC is far more than needed.

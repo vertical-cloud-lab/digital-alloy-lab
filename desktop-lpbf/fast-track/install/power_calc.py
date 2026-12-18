@@ -52,8 +52,13 @@ HELD_W = (24.1 + 62.7, "model: analysis/out/fea/thermal_t3.md via cad/out/electr
           "the end of the first hour")
 
 # The mains loads on circuit B (cad/out/electrical.md, FT-1, at 115 VAC): warm-up peak and held
-MAINS = dict(peak=14.0, held=10.8, basis="model: cad/out/electrical.md (ft_electrical.py check), FT-1 at 115 VAC: "
-             "every heater on 14.0 A, held 10.8 A; with the PC (3.0 A max input) and the Zaber supply (2.5 A)")
+MAINS = dict(peak=14.0, held=10.8, beside_q1=3.0 + 2.5,
+             basis="model: cad/out/electrical.md (ft_electrical.py check), FT-1 at 115 VAC: "
+             "every heater on 14.0 A, held 10.8 A; with the PC (3.0 A max input) and the Zaber supply (2.5 A), which "
+             "plug in beside the cabinet, not through Q1 (section 3)")
+MAINS.update(q1_peak=round(MAINS["peak"] - MAINS["beside_q1"], 1), q1_held=round(MAINS["held"] - MAINS["beside_q1"], 1))
+# NEC Table 210.21(B)(2): the most cord-and-plug load on one receptacle of a multi-outlet circuit
+RECEPTACLE_MAX_A = ({15: 12.0, 20: 16.0}, "source: NEC Table 210.21(B)(2), circuits with two or more receptacles")
 BUDGET = dict(peak=15.2, rated_sum=24.6, basis="estimate: control/power-budget.csv circuit B (peak load 15.2 A; the "
               "supplies' rated inputs sum to 24.6 A with the PC and monitor)")
 
@@ -92,6 +97,7 @@ TOUCH_LIMIT_MA = (3.5, "source: IEC/UL 61010-1 6.3.2, single-fault touch current
 PANEL_AFC_KA = [2.0, 5.0, 10.0, 22.0]              # Facilities: the panel's available fault current (swept)
 BRANCH_FT = [10.0, 25.0, 50.0, 100.0]             # Facilities: one-way length panel to receptacle (swept)
 CORD_M = (1.0, "source: cad/out/electrical.md: 0.86 m needed, 3 m stock; 1 m used here")
+CORD_AWG = (12, "budget-35k adds.csv A494-8: 12/3 SJOOW, cut from the laser's cord (was 14/3, B0357)")
 
 
 def faz_capacity(In, t_c):
@@ -140,6 +146,9 @@ def f1_design():
                                          cost_usd=87.0),
                             k_pole_use=round(Iz / K_POLE_DC1[0], 2), k_pole_use_if_one_pole=round(I / K_POLE_DC1[0], 2),
                             ssr_use=round(Iz / SSR_A[0], 2), bus_10awg_ampacity_90c_a=40,
+                            # NEC Table 310.15(B)(1): 90 C insulation at 41-45 C ambient, x 0.87
+                            bus_10awg_ampacity_90c_at_45c_a=round(40 * 0.87, 1),
+                            f1_overload_x=[round(x / chosen, 2) for x in lim],
                             dv_bus_v=round(dv_bus, 3), dv_zone_v=round(dv_zone, 3),
                             heater_power_loss_pct=round(100 * (1 - ((V_BUS - dv_bus - dv_zone) / V_BUS) ** 2), 2)),
                 basis=[HEATERS["basis"], PSU["basis"], K_POLE_DC1[1], SSR_A[1], "source: NEC 240.4(D)",
@@ -159,14 +168,16 @@ def inrush():
         In, cv, what, _ = BREAKERS[q]
         lo, hi = CURVE[cv]
         peak = sum(n * pk for _, n, pk in units)
-        i2t_in = sum(n * pk ** 2 * TAU_S / 2 for _, n, pk in units)        # exponential decay: I^2 tau / 2
+        # the supplies switch on together, so their pulses overlap: the currents add, then square
+        # (exponential decay with one tau: (sum of peaks)^2 tau / 2)
+        i2t_in = peak ** 2 * TAU_S / 2
         i2t_trip = (lo * In) ** 2 * HALF_CYCLE_S                            # the release's threshold over a half-cycle
         out.append(dict(breaker=q, In=In, curve=cv, what=what, units=[f"{n} x {nm}" for nm, n, _ in units],
                         peak_sum_a=peak, release_a=[lo * In, hi * In], peak_over_release_low=round(peak / (lo * In), 2),
                         i2t_inrush=round(i2t_in, 2), i2t_release=round(i2t_trip, 1),
                         margin_i2t=round(i2t_trip / i2t_in, 1)))
     peak = sum(n * pk for _, n, pk, _, _ in INRUSH)
-    i2t_in = sum(n * pk ** 2 * TAU_S / 2 for _, n, pk, _, _ in INRUSH)
+    i2t_in = peak ** 2 * TAU_S / 2
     for label, In in (("Q1", BREAKERS["Q1"][0]), ("Q1 (C20, as first drawn)", 20.0)):
         lo, hi = CURVE["C"]
         out.append(dict(breaker=label, In=In, curve="C", what="main, every supply at once", units=["all of the above"],
@@ -195,22 +206,25 @@ def fault_current():
     V = 120.0
     rows = []
     for afc in PANEL_AFC_KA:
-        z_src = V / (afc * 1e3)                                  # line-neutral source impedance at the panel (resistive est.)
+        z_src = V / (afc * 1e3)                                  # line-neutral source impedance at the panel
         for L in BRANCH_FT:
             for awg in (14, 12):
                 zb20 = 2 * L * R20[awg] / 1000
                 zb75 = 2 * L * R75[awg] / 1000
-                zc20 = 2 * CORD_M[0] * FT_PER_M * R20[14] / 1000
-                zc75 = 2 * CORD_M[0] * FT_PER_M * R75[14] / 1000
-                imax = V / (z_src + zb20 + zc20)                 # cold conductors: the most current (interrupting duty)
-                imin = V / (z_src + zb75 + zc75)                 # hot conductors: the least (does Q1 trip magnetically?)
+                zc20 = 2 * CORD_M[0] * FT_PER_M * R20[CORD_AWG[0]] / 1000
+                zc75 = 2 * CORD_M[0] * FT_PER_M * R75[CORD_AWG[0]] / 1000
+                # the most current (interrupting duty): cold conductors, the source all reactance (vector sum)
+                imax = V / math.hypot(z_src, zb20 + zc20)
+                # the least (does Q1 trip magnetically?): hot conductors, the source all resistance (plain sum)
+                imin = V / (z_src + zb75 + zc75)
                 rows.append(dict(panel_ka=afc, branch_ft=L, branch_awg=awg, at_q1_max_a=round(imax), at_q1_min_a=round(imin),
                                  q1_magnetic_sure=imin >= CURVE["C"][1] * BREAKERS["Q1"][0]))
-    return dict(V=V, rows=rows, cord=CORD_M, upper_bound_a=round(max(r["at_q1_max_a"] for r in rows)),
+    return dict(V=V, rows=rows, cord=CORD_M, cord_awg=CORD_AWG, upper_bound_a=round(max(r["at_q1_max_a"] for r in rows)),
                 basis=["Facilities: the panel's available fault current and the branch's length and gauge (swept here)",
-                       "source: NEC Ch. 9 Table 8 resistances", "estimate: the source impedance taken resistive and "
-                       "line-to-neutral equal to V / AFC (an upper bound on current: reactance and the neutral's "
-                       "share would lower it)"])
+                       "source: NEC Ch. 9 Table 8 resistances", "estimate: the source impedance line to neutral "
+                       "equal to V / AFC. The most current takes it as pure reactance, added to the conductors' "
+                       "resistance as vectors; the least takes it as resistance, added directly. The neutral's share "
+                       "would lower both"])
 
 
 # ---------------------------------------------------------------------------------------------------------------

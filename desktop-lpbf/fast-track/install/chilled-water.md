@@ -89,7 +89,7 @@ pressure test's criterion, and the relay and `ftctl` code for the trip string (P
 
   A cheaper route is to keep the FS-150, measure its falling point on the loop, and keep it only if it opens at
   3.6 L/min or more. FT-1's laser is the water-cooled YLR-400-SM-EOS (`parts.csv` L1), so this applies to the
-  chiller's laser branch now (§0) as well as to the loop.
+  chiller's laser branch too, once its FS-150 is bought (§0), as well as to the loop.
 - **Bleeds and vent: three bleed valves and a vented tank, about $70–110 (estimate).** The bleeds go at the loop's
   three high points: the scan head's return, the laser's water block return, and the heat exchanger's upper
   loop-side port. The tank gets a third bulkhead on top, with a screened breather vent. The returns already drop into
@@ -109,7 +109,7 @@ chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2
 ```
 
 - **At the chiller:** BSPP-to-NPT adapters in its Rp1/2 ports (don't screw NPT straight into BSPP threads), a tee on
-  each, and the bypass ball valve across the two tees. With the bypass at the chiller, the hoses to the machine carry
+  each, and the bypass ball valve (B0345, 3/4 in. NPT, on 3/4 × 1/2 in. reducing bushings) across the two tees. With the bypass at the chiller, the hoses to the machine carry
   only the branch flow.
 - **To the machine:** the 2 m pair of 3/8 in. Push-Lok already in B0313, and branch tees at the machine. At 11.5 L/min
   the pair loses about 0.38 bar (model).
@@ -119,9 +119,9 @@ chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2
 - **The head:** 3/8 in. hose to within a meter of the head, then the 6 mm PU tube (B0084) on reducers. Its switch,
   H-03, stays in the return as the I/O list has it.
 - **The dump:** as L9 has it, with its FT-110 turbine meter. It flows only during power checks.
-- **Parts:** `adds.csv` A494-5 lists the fittings (the adapters, tees, nipples, clamps and tape; $65, estimate; the
-  FS-150's barb adapters wait with it) and A494-6 the first fill (distilled water, 5 gal, $10). The chiller's 12 L
-  tank and the lines take about 14 L (estimate).
+- **Parts:** `adds.csv` A494-5 lists the fittings (the adapters, tees, nipples, reducing bushings, barbs, clamps and
+  tape; $65, estimate; the FS-150's barb adapters wait with it) and A494-6 the first fill (distilled water, 5 gal,
+  $10). The chiller's 12 L tank and the lines take about 14 L (estimate).
 
 ### 0.2 Wiring the cooling string
 
@@ -277,8 +277,8 @@ FS-4 line, not the FS-150. On the same tolerances it would need about 7 L/min in
 
 **FT-1's laser is water-cooled,** the YLR-400-SM-EOS (`parts.csv` L1, bom-full B0073; the control README and
 `io-list.csv` agree). An earlier plan put FT-1 on the air-cooled YLR-300-AC with this switch position jumpered; that
-laser is now only the 120 V option L1v1. So the laser branch needs its switch on the chiller now (§0) and on the
-loop later.
+laser is now only the 120 V option L1v1. So the laser branch needs its switch: on the chiller once the FS-150 is
+bought (it waits under the cap; §0), and on the loop later.
 
 ## 3. Bleeds at the high points and a vent on the tank (beat 5.0053)
 

@@ -79,6 +79,11 @@
    "k_pole_use_if_one_pole": 0.93,
    "ssr_use": 0.42,
    "bus_10awg_ampacity_90c_a": 40,
+   "bus_10awg_ampacity_90c_at_45c_a": 34.8,
+   "f1_overload_x": [
+    1.42,
+    1.82
+   ],
    "dv_bus_v": 0.136,
    "dv_zone_v": 0.162,
    "heater_power_loss_pct": 2.47
@@ -103,7 +108,10 @@
  "mains": {
   "peak": 14.0,
   "held": 10.8,
-  "basis": "model: cad/out/electrical.md (ft_electrical.py check), FT-1 at 115 VAC: every heater on 14.0 A, held 10.8 A; with the PC (3.0 A max input) and the Zaber supply (2.5 A)",
+  "beside_q1": 5.5,
+  "basis": "model: cad/out/electrical.md (ft_electrical.py check), FT-1 at 115 VAC: every heater on 14.0 A, held 10.8 A; with the PC (3.0 A max input) and the Zaber supply (2.5 A), which plug in beside the cabinet, not through Q1 (section 3)",
+  "q1_peak": 8.5,
+  "q1_held": 5.3,
   "budget": {
    "peak": 15.2,
    "rated_sum": 24.6,
@@ -125,9 +133,9 @@
     60.0
    ],
    "peak_over_release_low": 2.33,
-   "i2t_inrush": 1.23,
+   "i2t_inrush": 2.45,
    "i2t_release": 7.5,
-   "margin_i2t": 6.1
+   "margin_i2t": 3.1
   },
   {
    "breaker": "Q3",
@@ -144,9 +152,9 @@
     60.0
    ],
    "peak_over_release_low": 2.1,
-   "i2t_inrush": 0.99,
+   "i2t_inrush": 1.98,
    "i2t_release": 7.5,
-   "margin_i2t": 7.5
+   "margin_i2t": 3.8
   },
   {
    "breaker": "Q4",
@@ -180,9 +188,9 @@
     150.0
    ],
    "peak_over_release_low": 2.24,
-   "i2t_inrush": 2.83,
+   "i2t_inrush": 14.11,
    "i2t_release": 46.9,
-   "margin_i2t": 16.6
+   "margin_i2t": 3.3
   },
   {
    "breaker": "Q1 (C20, as first drawn)",
@@ -198,9 +206,9 @@
     200.0
    ],
    "peak_over_release_low": 1.68,
-   "i2t_inrush": 2.83,
+   "i2t_inrush": 14.11,
    "i2t_release": 83.3,
-   "margin_i2t": 29.4
+   "margin_i2t": 5.9
   },
   {
    "breaker": "panel 15 A (Facilities)",
@@ -216,9 +224,9 @@
     300.0
    ],
    "peak_over_release_low": 1.12,
-   "i2t_inrush": 2.83,
+   "i2t_inrush": 14.11,
    "i2t_release": 187.5,
-   "margin_i2t": 66.2
+   "margin_i2t": 13.3
   },
   {
    "breaker": "panel 20 A (Facilities)",
@@ -234,9 +242,9 @@
     400.0
    ],
    "peak_over_release_low": 0.84,
-   "i2t_inrush": 2.83,
+   "i2t_inrush": 14.11,
    "i2t_release": 333.3,
-   "margin_i2t": 117.7
+   "margin_i2t": 23.6
   }
  ],
  "leakage": {
@@ -298,256 +306,256 @@
     "panel_ka": 2.0,
     "branch_ft": 10.0,
     "branch_awg": 14,
-    "at_q1_max_a": 933,
-    "at_q1_min_a": 837,
+    "at_q1_max_a": 1387,
+    "at_q1_min_a": 884,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 10.0,
     "branch_awg": 12,
-    "at_q1_max_a": 1096,
-    "at_q1_min_a": 998,
+    "at_q1_max_a": 1622,
+    "at_q1_min_a": 1066,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 25.0,
     "branch_awg": 14,
-    "at_q1_max_a": 582,
-    "at_q1_min_a": 505,
+    "at_q1_max_a": 789,
+    "at_q1_min_a": 522,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 25.0,
     "branch_awg": 12,
-    "at_q1_max_a": 758,
-    "at_q1_min_a": 668,
+    "at_q1_max_a": 1092,
+    "at_q1_min_a": 698,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 50.0,
     "branch_awg": 14,
-    "at_q1_max_a": 358,
-    "at_q1_min_a": 304,
+    "at_q1_max_a": 436,
+    "at_q1_min_a": 310,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 50.0,
     "branch_awg": 12,
-    "at_q1_max_a": 501,
-    "at_q1_min_a": 431,
+    "at_q1_max_a": 654,
+    "at_q1_min_a": 443,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 100.0,
     "branch_awg": 14,
-    "at_q1_max_a": 202,
-    "at_q1_min_a": 169,
+    "at_q1_max_a": 226,
+    "at_q1_min_a": 171,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 2.0,
     "branch_ft": 100.0,
     "branch_awg": 12,
-    "at_q1_max_a": 298,
-    "at_q1_min_a": 252,
+    "at_q1_max_a": 351,
+    "at_q1_min_a": 256,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 10.0,
     "branch_awg": 14,
-    "at_q1_max_a": 1296,
-    "at_q1_min_a": 1117,
+    "at_q1_max_a": 1797,
+    "at_q1_min_a": 1202,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 10.0,
     "branch_awg": 12,
-    "at_q1_max_a": 1633,
-    "at_q1_min_a": 1425,
+    "at_q1_max_a": 2426,
+    "at_q1_min_a": 1567,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 25.0,
     "branch_awg": 14,
-    "at_q1_max_a": 706,
-    "at_q1_min_a": 595,
+    "at_q1_max_a": 846,
+    "at_q1_min_a": 619,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 25.0,
     "branch_awg": 12,
-    "at_q1_max_a": 981,
-    "at_q1_min_a": 836,
+    "at_q1_max_a": 1261,
+    "at_q1_min_a": 882,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 50.0,
     "branch_awg": 14,
-    "at_q1_max_a": 401,
-    "at_q1_min_a": 335,
+    "at_q1_max_a": 445,
+    "at_q1_min_a": 342,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 50.0,
     "branch_awg": 12,
-    "at_q1_max_a": 589,
-    "at_q1_min_a": 495,
+    "at_q1_max_a": 685,
+    "at_q1_min_a": 511,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 100.0,
     "branch_awg": 14,
-    "at_q1_max_a": 215,
-    "at_q1_min_a": 178,
+    "at_q1_max_a": 227,
+    "at_q1_min_a": 180,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 5.0,
     "branch_ft": 100.0,
     "branch_awg": 12,
-    "at_q1_max_a": 327,
-    "at_q1_min_a": 272,
+    "at_q1_max_a": 356,
+    "at_q1_min_a": 277,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 10.0,
     "branch_awg": 14,
-    "at_q1_max_a": 1489,
-    "at_q1_min_a": 1258,
+    "at_q1_max_a": 1891,
+    "at_q1_min_a": 1367,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 10.0,
     "branch_awg": 12,
-    "at_q1_max_a": 1951,
-    "at_q1_min_a": 1662,
+    "at_q1_max_a": 2674,
+    "at_q1_min_a": 1858,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 25.0,
     "branch_awg": 14,
-    "at_q1_max_a": 759,
-    "at_q1_min_a": 633,
+    "at_q1_max_a": 855,
+    "at_q1_min_a": 659,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 25.0,
     "branch_awg": 12,
-    "at_q1_max_a": 1087,
-    "at_q1_min_a": 912,
+    "at_q1_max_a": 1292,
+    "at_q1_min_a": 968,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 50.0,
     "branch_awg": 14,
-    "at_q1_max_a": 418,
-    "at_q1_min_a": 346,
+    "at_q1_max_a": 446,
+    "at_q1_min_a": 354,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 50.0,
     "branch_awg": 12,
-    "at_q1_max_a": 626,
-    "at_q1_min_a": 520,
+    "at_q1_max_a": 690,
+    "at_q1_min_a": 538,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 100.0,
     "branch_awg": 14,
-    "at_q1_max_a": 220,
-    "at_q1_min_a": 182,
+    "at_q1_max_a": 228,
+    "at_q1_min_a": 184,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 10.0,
     "branch_ft": 100.0,
     "branch_awg": 12,
-    "at_q1_max_a": 338,
-    "at_q1_min_a": 280,
+    "at_q1_max_a": 357,
+    "at_q1_min_a": 285,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 10.0,
     "branch_awg": 14,
-    "at_q1_max_a": 1621,
-    "at_q1_min_a": 1350,
+    "at_q1_max_a": 1918,
+    "at_q1_min_a": 1477,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 10.0,
     "branch_awg": 12,
-    "at_q1_max_a": 2183,
-    "at_q1_min_a": 1828,
+    "at_q1_max_a": 2753,
+    "at_q1_min_a": 2067,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 25.0,
     "branch_awg": 14,
-    "at_q1_max_a": 792,
-    "at_q1_min_a": 656,
+    "at_q1_max_a": 858,
+    "at_q1_min_a": 684,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 25.0,
     "branch_awg": 12,
-    "at_q1_max_a": 1156,
-    "at_q1_min_a": 960,
+    "at_q1_max_a": 1301,
+    "at_q1_min_a": 1022,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 50.0,
     "branch_awg": 14,
-    "at_q1_max_a": 428,
-    "at_q1_min_a": 353,
+    "at_q1_max_a": 446,
+    "at_q1_min_a": 361,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 50.0,
     "branch_awg": 12,
-    "at_q1_max_a": 648,
-    "at_q1_min_a": 536,
+    "at_q1_max_a": 691,
+    "at_q1_min_a": 554,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 100.0,
     "branch_awg": 14,
-    "at_q1_max_a": 223,
-    "at_q1_min_a": 183,
+    "at_q1_max_a": 228,
+    "at_q1_min_a": 186,
     "q1_magnetic_sure": true
    },
    {
     "panel_ka": 22.0,
     "branch_ft": 100.0,
     "branch_awg": 12,
-    "at_q1_max_a": 345,
-    "at_q1_min_a": 284,
+    "at_q1_max_a": 357,
+    "at_q1_min_a": 290,
     "q1_magnetic_sure": true
    }
   ],
@@ -555,11 +563,15 @@
    1.0,
    "source: cad/out/electrical.md: 0.86 m needed, 3 m stock; 1 m used here"
   ],
-  "upper_bound_a": 2183,
+  "cord_awg": [
+   12,
+   "budget-35k adds.csv A494-8: 12/3 SJOOW, cut from the laser's cord (was 14/3, B0357)"
+  ],
+  "upper_bound_a": 2753,
   "basis": [
    "Facilities: the panel's available fault current and the branch's length and gauge (swept here)",
    "source: NEC Ch. 9 Table 8 resistances",
-   "estimate: the source impedance taken resistive and line-to-neutral equal to V / AFC (an upper bound on current: reactance and the neutral's share would lower it)"
+   "estimate: the source impedance line to neutral equal to V / AFC. The most current takes it as pure reactance, added to the conductors' resistance as vectors; the least takes it as resistance, added directly. The neutral's share would lower both"
   ]
  },
  "circuit_a": {
