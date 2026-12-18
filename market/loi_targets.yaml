@@ -755,6 +755,51 @@ targets:
       Stoke prints its injectors, and in what alloy (the 2024 article names only the copper thrust chambers). Read 18
       Dec 2026.
   - part_id: P1-injector
+    target: Firefly Aerospace
+    unit_or_program: Reaver and Lightning engines (Alpha) and Miranda engines (Eclipse)
+    location: North of Austin, TX (headquarters); engines built and tested at its Rocket Ranch, Briggs, TX
+    region: national
+    target_type: launch-propulsion
+    relation_to_part: >-
+      makes: its Miranda and Reaver engines include 3D-printed injector heads and combustion chambers, and its teams
+      print engine parts, valves and small thrusters (Oct 2025). Alpha flies four Reaver engines and one Lightning,
+      and Eclipse will fly seven Miranda engines on its first stage; all burn LOX and RP-1 in a tap-off cycle, like
+      the Rutherford class in this part's family.
+    role_to_approach: Combustion devices lead for Reaver and Miranda, or additive manufacturing lead, Briggs
+    email_hook: >-
+      Firefly prints the injector heads of its Reaver and Miranda engines, so you know which of these features matter.
+    gain: >-
+      Small-lot alloy and parameter screening for printed injector heads, with in-situ monitoring data, as Miranda
+      production starts for Eclipse.
+    letter_part: >-
+      Printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm
+      annular gaps, modeled on NASA MSFC's PC020)
+    letter_volume_hint: >-
+      Four Reaver and one Lightning per Alpha: https://fireflyspace.com/alpha/ ; seven Miranda on each Eclipse first
+      stage, first flight no earlier than 2027: https://fireflyspace.com/eclipse/
+    letter_qualification_route: >-
+      Firefly's own acceptance testing of each critical component and engine, at its Texas Rocket Ranch
+    letter_they_provide: Element requirements and acceptance criteria; drawings unlikely
+    likelihood: 2
+    likelihood_reason: >-
+      Public company (Aug 2025 IPO) that prints its injector heads in-house; no regional or BYU link found.
+    value: 4
+    value_reason: >-
+      Makes printed injector heads for two engine families, kerosene engines like the Rutherford class in this part's
+      family.
+    confidence: verified
+    sources:
+    - https://3dprint.com/321416/firefly-aerospace-buys-scitec-expanding-into-defense-and-data/
+    - https://fireflyspace.com/alpha/
+    - https://fireflyspace.com/eclipse/
+    - https://fireflyspace.com/about/
+    notes: >-
+      3DPrint.com's article on its purchase of SciTec (Oct 2025) carries the printing facts; Firefly's own pages give
+      the engine counts, the tap-off cycle and the sites (read 18 Dec 2026). Its About page puts the headquarters in
+      Cedar Park and engine production and testing at the Rocket Ranch in Briggs, 30 minutes north; another page names
+      Leander, also north of Austin, so the row says only that. Thread 1 names Firefly among this part's buyers. Not
+      confirmed: the injector type and alloy, and Alpha's 2026 flight rate.
+  - part_id: P1-injector
     target: Utah State University, Propulsion Research Laboratory
     short_name: USU's Propulsion Research Laboratory
     unit_or_program: Mechanical and Aerospace Engineering; the on-campus BLAST hot-fire facility

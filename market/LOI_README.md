@@ -40,11 +40,11 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-65 targets (46 companies); 39 in Utah or the Intermountain West; 20 with a named public speaker; 53 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+66 targets (47 companies); 39 in Utah or the Intermountain West; 20 with a named public speaker; 54 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| `P1-injector` (13) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
+| `P1-injector` (14) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
@@ -67,8 +67,8 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 - **P1:** no Utah injector maker; the nearest are Ursa Major, Sierra Space (which sells hot-fire time on cells set up
   for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale
-  injectors in Utah. The national engine makers (Rocket Lab, Rocketdyne, Relativity, Stoke, Blue Origin) print
-  in-house, so they rank low.
+  injectors in Utah. The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Stoke, Blue Origin)
+  print in-house, so they rank low.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about.
@@ -122,7 +122,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 319 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 323 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
