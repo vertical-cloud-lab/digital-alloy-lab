@@ -116,7 +116,8 @@ def main():
         if v_ == 3:
             note = ': ' + why.split(';')[0].replace('capability, not a removal: ', 'a capability: ')
         elif v_ == 2:
-            note = ': ' + plain(why)
+            w = plain(why)
+            note = (' for' + w[len('keep for'):]) if w.startswith('keep for ') else ': ' + w
         title = r['title'] + (' (deferred item)' if st == 'deferred' else '')
         print(f"| {a} | {title} | {money(float(r['d_now_usd']))} | {money(float(r['d_later_usd']))} | {neg(r['d_unique'])} | "
               f"{neg(r['d_pieces'])} | {float(r['d_assembly_h']):.1f} | {cell} | {lab} | {VERDICT[v_]}{note}"
