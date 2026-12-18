@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-66 reconstructions of the 66 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 13, D 47.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 13, D 48.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -251,7 +251,7 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 
 ## Oil and gas: valves, pumps and compressors
 
-12 parts.
+13 parts.
 
 ### Vallourec/TotalEnergies WAAM waterbushing (1.2 m, 220 kg, HP/HT well, Elgin-Franklin)
 
@@ -348,6 +348,14 @@ Sources: [S1](https://www.laserfocusworld.com/industrial-laser-solutions/article
 **Grade D** · LPBF · Ti-6Al-4V · 100 × 100 × 60 mm · FT-1: 0.25x on D40 · status: qualification (type approval in progress, 2018) · [`safer-plug-ti64-isolation-tool-manifold/`](safer-plug-ti64-isolation-tool-manifold/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1039/C8RA03194K) A review on additive manufacturing and its way into the oil and gas industry · [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas
+
+### Vallourec WAAM on-stream leak-sealing clamp for a pipe elbow (refineries, petrochemical plants), 700 x 400 mm
+
+[<img src="vallourec-waam-refinery-leak-sealing-clamp/render.png" width="640" alt="render of vallourec-waam-refinery-leak-sealing-clamp">](vallourec-waam-refinery-leak-sealing-clamp/RECONSTRUCTION.md)
+
+**Grade D** · WAAM · Steel (grade not stated) · 400 × 700 × 250 mm · FT-1: 0.051x on D40 · status: example part · [`vallourec-waam-refinery-leak-sealing-clamp/`](vallourec-waam-refinery-leak-sealing-clamp/RECONSTRUCTION.md)
+
+Sources: [S1](https://solutions.vallourec.com/oil-gas/octg/products/additive-manufacturing-solutions) Additive manufacturing solutions (WAAM part examples: repair clamp)
 
 
 ## Subsea
