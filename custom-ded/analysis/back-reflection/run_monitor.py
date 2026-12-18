@@ -50,25 +50,31 @@ LIM_WALLS = 100.0       # W left on the head's walls (tubes, mounts, the nozzle 
 #      and the smallest hazard: Head B's geometric middle (out/monitor.md), rounded down to 10 %, and the same 10 % is
 #      used on every head.
 TRIP_DESIGN = 0.10
-# ---- two levels (README §5). A sloshing pool tilts as a whole and sends brief returns over 10 % (run_ripple_frozen.py),
-#      so the 10 % level is filtered (a first-order RC of time constant TAU_SLOW, which spans the pool's sloshing: its
-#      fundamental is about 100 Hz for a 2.5 mm Cu pool, estimate) and guards the fiber end, whose limit is thermal.
-#      An unfiltered level at TRIP_FAST catches the cat's eyes, the only cases that load the core, in the fast path.
+# ---- two levels (README §5). A sloshing pool tilts as a whole and sends brief returns over both levels
+#      (run_ripple_frozen.py maps them; run_slosh_trip.py runs them through the filters in time), so each level has a
+#      first-order RC. The 50 % level (TRIP_FAST, through TAU_FAST) catches the cat's eyes, the only cases that load
+#      the core; the 10 % level (through TAU_SLOW) guards the fiber end, whose limit is thermal. A 2.5-4 mm pool's
+#      capillary fundamental is about 20-85 Hz (estimate). In run_slosh_trip.py (the map alone), a 0.2 rad slosh at
+#      25 Hz trips a 3 ms fast filter 17 times an hour and a 200 ms slow one 4 times on Head B at 10°; 5 ms and 500 ms
+#      trip none in any case run. So both are set there (fix of 2026-12-18: the fast level was unfiltered and the slow
+#      one 50 ms, which a 50 Hz slosh trips 800 times an hour).
 TRIP_FAST = 0.50
-TAU_SLOW = 0.05          # s (estimate; RC 100 kOhm x 0.47 uF on the trip board)
+TAU_FAST = 5e-3          # s (RC 10.7 kOhm x 0.47 uF film on the trip board)
+TAU_SLOW = 0.5           # s (RC 49.9 kOhm x 10 uF film on the trip board: a small resistor, so the comparator's input
+                         # bias current shifts the level little)
 
 # ---- the detector chain (each an estimate unless a source is given)
 CHAIN = dict(
     R_split=0.005,      # the camera splitter's reflectance at 1,080 nm, 45°: a dichroic made to pass the beam
                         # (T > 99 % typical), so 0.1-2 % (estimate; measured at commissioning)
     T_longpass=0.90,    # Thorlabs FELH1000 in its passband (estimate from the family's spec; not re-read)
-    T_nd=1.0,           # no ND unless the splitter leaks more than ~2 % (then Thorlabs NE20B, OD 2)
-    f_geom=1.1e-3,      # share of the port's light on a 1 mm detector behind a 600-grit diffuser that fills a 30 mm
-                        # port: 0.785 / 707 mm2 (estimate)
+    T_nd=1.0,           # no ND unless the splitter leaks more than ~1 % (then Thorlabs NE20B, OD 2)
+    f_geom=1.6e-3,      # share of the port's light on a 1 mm detector behind a 600-grit diffuser that fills the
+                        # port's 25 mm (1 inch, SM1) tube: 0.785 / 491 mm2 (estimate; fix of 2026-12-18: it was 30 mm)
     resp=0.60,          # InGaAs at 1,080 nm, A/W (Hamamatsu G12180-010A, read by the coaxial-head CAD child,
                         # custom-ded/cad/coaxial_head.py on PR 531's branch: about 0.6 A/W at 1,064-1,080 nm)
     gain=1.0e3,         # the trip board's transimpedance, V/A (estimate; set at commissioning)
-    v_max=10.0,         # the amplifier's swing on a +-12 V or 15 V supply, V (estimate)
+    v_max=5.0,          # the trip board's OPA2376 runs on its 5 V regulator (trip_board.csv), V
 )
 
 # ---- the timing budget, seconds
@@ -311,19 +317,34 @@ def main():
     # timing
     fast = sum(t for _, t, _ in TIMING)
     slow = sum(t for _, t, _ in BACKUP)
-    out["timing"] = dict(fast_s=fast, backup_s=slow, fast_parts=TIMING, backup_parts=BACKUP)
+    out["timing"] = dict(fast_s=fast, backup_s=slow, fast_parts=TIMING, backup_parts=BACKUP, tau_fast_s=TAU_FAST,
+                         tau_slow_s=TAU_SLOW)
+
+    def t_fast(tap):
+        """Seconds from a step to `tap` until emission stops, through the fast level's RC and the fast path."""
+        if tap <= TRIP_FAST * P:
+            return math.inf
+        return -TAU_FAST * math.log(1.0 - TRIP_FAST * P / tap) + fast
 
     # the two levels: the fast level against the core hazards, the filtered one against the rest
     core_haz = [r for r in hot if r["core"] > LIM_CORE]
     slow_only = [r for r in hot if r["tap"] < TRIP_FAST * P]
-    two = dict(fast_fraction=TRIP_FAST, slow_fraction=k, tau_slow_s=TAU_SLOW, core_hazards=len(core_haz),
+    two = dict(fast_fraction=TRIP_FAST, slow_fraction=k, tau_fast_s=TAU_FAST, tau_slow_s=TAU_SLOW,
+               core_hazards=len(core_haz),
                core_hazard_tap_min_W=round(min(r["tap"] for r in core_haz), 1) if core_haz else None,
                core_hazards_missed_by_fast=sum(r["tap"] < TRIP_FAST * P for r in core_haz),
                hazards_left_to_the_filtered_level=len(slow_only),
                normal_tap_max_W=round(normal_raster, 1),
                fast_margin_above_normal=round(TRIP_FAST * P / normal_raster, 2))
+    t_fast_worst = fast
     if core_haz:
         two["fast_margin_below_core_hazards"] = round(min(r["tap"] for r in core_haz) / (TRIP_FAST * P), 2)
+        t_fast_worst = t_fast(min(r["tap"] for r in core_haz))
+        two["fast_trip_time_ms_smallest_core_hazard"] = round(1e3 * t_fast_worst, 2)
+        worst_c = max(core_haz, key=lambda r: r["core"] * t_fast(r["tap"]))
+        two["fast_trip_worst_core_energy_J"] = dict(case=str(worst_c.get("mode")), tilt=worst_c.get("tilt"),
+                                                    core_W=round(worst_c["core"], 1),
+                                                    J=round(worst_c["core"] * t_fast(worst_c["tap"]), 3))
     if slow_only:
         # time for the filtered reading to reach the level after a step to each such hazard, and the energy onto the
         # fiber end meanwhile (plus the fast path's own delay)
@@ -347,7 +368,10 @@ def main():
     every = rows + [dict(fiber_end=r["fiber_end"], core=r["core"]) for r in design["rows"]] + rip_caps
     worst_fe = max(r["fiber_end"] for r in every)
     worst_core = max(r["core"] for r in every)     # a cat's eye (fix of 2026-12-18: the caps had been left out)
-    out["energy_before_trip_J"] = dict(fiber_end_fast=round(worst_fe * fast, 3), core_fast=round(worst_core * fast, 4),
+    # the fast level's worst case: the largest loads of any case for as long as the slowest core hazard takes to trip
+    # through the fast RC (an upper bound)
+    out["energy_before_trip_J"] = dict(fiber_end_fast=round(worst_fe * t_fast_worst, 3),
+                                       core_fast=round(worst_core * t_fast_worst, 4),
                                        fiber_end_backup=round(worst_fe * slow, 2),
                                        core_backup=round(worst_core * slow, 3))
     out["volts"] = dict(floor=round(volts(floor), 4), trip=round(volts(k * P), 3), full=round(volts(P), 3),
@@ -398,10 +422,13 @@ def main():
                  f"| {r['tap']:.1f} |")
     if not unseen:
         L.append("| none | | | | | |")
-    L += ["", f"**Two levels.** Unfiltered at {TRIP_FAST * 100:.0f} % of output: {len(core_haz)} core hazards (over "
+    L += ["", f"**Two levels.** At {TRIP_FAST * 100:.0f} % of output through a {TAU_FAST * 1e3:.0f} ms RC: "
+          f"{len(core_haz)} core hazards (over "
           f"{LIM_CORE:.0f} W into the core), the smallest reading "
           + (f"{two['core_hazard_tap_min_W']:.0f} W ({two['fast_margin_below_core_hazards']:.2f}x the level), "
-             f"{two['core_hazards_missed_by_fast']} missed" if core_haz else "none")
+             f"{two['core_hazards_missed_by_fast']} missed, tripping {t_fast_worst * 1e3:.1f}"
+             f" ms after a step to the smallest; at most {two['fast_trip_worst_core_energy_J']['J']:.2f} J into the "
+             "core before emission stops" if core_haz else "none")
           + f"; normal work reads {normal_raster:.0f} W at most, {two['fast_margin_above_normal']:.1f}x below. "
           f"Filtered (RC, {TAU_SLOW * 1e3:.0f} ms) at {k * 100:.0f} %: every hazard, and alone for the "
           f"{len(slow_only)} that read under {TRIP_FAST * 100:.0f} %"
@@ -416,10 +443,11 @@ def main():
                   f"{sg} rad: {v['worst_share_over_10pct_unfiltered'] * 100:.2f} % / {v['worst_mean_tap_W']:.0f} W / "
                   f"{v['worst_share_over_fast'] * 100:.3f} %" for sg, v in two["sloshing"].items()) + "."]
     L += ["", f"Photodiode (estimate chain): floor {volts(floor):.3f} V, trip {volts(k * P):.3f} V, a full return "
-          f"{volts(P):.2f} V (swing {CHAIN['v_max']:.0f} V). Fast path {fast * 1e3:.2f} ms: "
-          f"{worst_fe * fast:.2f} J onto the fiber end and {worst_core * fast:.3f} J into the core in the worst case "
-          f"before emission stops; the relay backup alone, {slow * 1e3:.0f} ms: {worst_fe * slow:.1f} J and "
-          f"{worst_core * slow:.2f} J."]
+          f"{volts(P):.2f} V (swing {CHAIN['v_max']:.0f} V). Fast path {fast * 1e3:.2f} ms after the fast level "
+          f"trips; with its RC, {t_fast_worst * 1e3:.1f} ms after a step to the smallest core hazard: at most "
+          f"{worst_fe * t_fast_worst:.1f} J onto the fiber end and {worst_core * t_fast_worst:.2f} J into the core "
+          f"(the largest loads of any case for that long). The relay backup alone, {slow * 1e3:.0f} ms: "
+          f"{worst_fe * slow:.1f} J and {worst_core * slow:.2f} J."]
     (HERE / "out" / H.out_name("monitor", WHICH, ext=".md")).write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

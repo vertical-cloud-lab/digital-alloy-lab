@@ -4,10 +4,10 @@
   "R_split": 0.005,
   "T_longpass": 0.9,
   "T_nd": 1.0,
-  "f_geom": 0.0011,
+  "f_geom": 0.0016,
   "resp": 0.6,
   "gain": 1000.0,
-  "v_max": 10.0
+  "v_max": 5.0
  },
  "limits": {
   "fiber_end_W": 250.0,
@@ -237,7 +237,7 @@
    "tap": 932.5,
    "fiber_end": 915.4,
    "core": 3.49,
-   "volts": 2.769,
+   "volts": 4.028,
    "trips": true
   },
   {
@@ -246,7 +246,7 @@
    "tap": 60.2,
    "fiber_end": 51.1,
    "core": 0.01,
-   "volts": 0.179,
+   "volts": 0.26,
    "trips": false
   },
   {
@@ -255,7 +255,7 @@
    "tap": 28.5,
    "fiber_end": 20.2,
    "core": 0.0,
-   "volts": 0.085,
+   "volts": 0.123,
    "trips": false
   },
   {
@@ -264,7 +264,7 @@
    "tap": 130.3,
    "fiber_end": 121.2,
    "core": 0.03,
-   "volts": 0.387,
+   "volts": 0.563,
    "trips": true
   },
   {
@@ -273,7 +273,7 @@
    "tap": 60.3,
    "fiber_end": 51.1,
    "core": 0.01,
-   "volts": 0.179,
+   "volts": 0.261,
    "trips": false
   },
   {
@@ -282,7 +282,7 @@
    "tap": 28.2,
    "fiber_end": 19.9,
    "core": 0.01,
-   "volts": 0.084,
+   "volts": 0.122,
    "trips": false
   },
   {
@@ -291,7 +291,7 @@
    "tap": 663.8,
    "fiber_end": 649.3,
    "core": 0.0,
-   "volts": 1.971,
+   "volts": 2.867,
    "trips": true
   },
   {
@@ -300,7 +300,7 @@
    "tap": 59.3,
    "fiber_end": 50.2,
    "core": 0.01,
-   "volts": 0.176,
+   "volts": 0.256,
    "trips": false
   },
   {
@@ -309,7 +309,7 @@
    "tap": 27.6,
    "fiber_end": 19.3,
    "core": 0.0,
-   "volts": 0.082,
+   "volts": 0.119,
    "trips": false
   },
   {
@@ -318,7 +318,7 @@
    "tap": 7.8,
    "fiber_end": 0.0,
    "core": 0.0,
-   "volts": 0.023,
+   "volts": 0.034,
    "trips": false
   },
   {
@@ -327,7 +327,7 @@
    "tap": 54.7,
    "fiber_end": 45.7,
    "core": 0.02,
-   "volts": 0.163,
+   "volts": 0.236,
    "trips": false
   },
   {
@@ -336,7 +336,7 @@
    "tap": 26.3,
    "fiber_end": 18.0,
    "core": 0.01,
-   "volts": 0.078,
+   "volts": 0.113,
    "trips": false
   },
   {
@@ -345,7 +345,7 @@
    "tap": 7.8,
    "fiber_end": 0.0,
    "core": 0.0,
-   "volts": 0.023,
+   "volts": 0.034,
    "trips": false
   },
   {
@@ -354,7 +354,7 @@
    "tap": 49.0,
    "fiber_end": 40.2,
    "core": 0.0,
-   "volts": 0.146,
+   "volts": 0.212,
    "trips": false
   },
   {
@@ -363,7 +363,7 @@
    "tap": 23.6,
    "fiber_end": 15.3,
    "core": 0.0,
-   "volts": 0.07,
+   "volts": 0.102,
    "trips": false
   },
   {
@@ -372,7 +372,7 @@
    "tap": 877.4,
    "fiber_end": 860.9,
    "core": 114.22,
-   "volts": 2.606,
+   "volts": 3.79,
    "trips": true
   },
   {
@@ -381,7 +381,7 @@
    "tap": 902.3,
    "fiber_end": 885.6,
    "core": 1.5,
-   "volts": 2.68,
+   "volts": 3.898,
    "trips": true
   },
   {
@@ -390,7 +390,7 @@
    "tap": 882.1,
    "fiber_end": 865.5,
    "core": 1.55,
-   "volts": 2.62,
+   "volts": 3.811,
    "trips": true
   },
   {
@@ -399,7 +399,7 @@
    "tap": 878.7,
    "fiber_end": 862.2,
    "core": 1.47,
-   "volts": 2.61,
+   "volts": 3.796,
    "trips": true
   },
   {
@@ -408,7 +408,7 @@
    "tap": 46.3,
    "fiber_end": 38.1,
    "core": 0.0,
-   "volts": 0.138,
+   "volts": 0.2,
    "trips": false
   },
   {
@@ -417,7 +417,7 @@
    "tap": 877.3,
    "fiber_end": 860.8,
    "core": 106.72,
-   "volts": 2.605,
+   "volts": 3.79,
    "trips": true
   },
   {
@@ -426,7 +426,7 @@
    "tap": 877.5,
    "fiber_end": 861.0,
    "core": 7.02,
-   "volts": 2.606,
+   "volts": 3.791,
    "trips": true
   },
   {
@@ -435,7 +435,7 @@
    "tap": 858.1,
    "fiber_end": 841.8,
    "core": 6.7,
-   "volts": 2.549,
+   "volts": 3.707,
    "trips": true
   },
   {
@@ -444,7 +444,7 @@
    "tap": 857.8,
    "fiber_end": 841.5,
    "core": 6.72,
-   "volts": 2.548,
+   "volts": 3.706,
    "trips": true
   },
   {
@@ -453,7 +453,7 @@
    "tap": 11.5,
    "fiber_end": 3.6,
    "core": 0.0,
-   "volts": 0.034,
+   "volts": 0.05,
    "trips": false
   },
   {
@@ -462,7 +462,7 @@
    "tap": 872.7,
    "fiber_end": 852.3,
    "core": 15.16,
-   "volts": 2.592,
+   "volts": 3.77,
    "trips": true
   },
   {
@@ -471,7 +471,7 @@
    "tap": 872.5,
    "fiber_end": 852.0,
    "core": 15.35,
-   "volts": 2.591,
+   "volts": 3.769,
    "trips": true
   },
   {
@@ -480,7 +480,7 @@
    "tap": 853.5,
    "fiber_end": 833.1,
    "core": 15.45,
-   "volts": 2.535,
+   "volts": 3.687,
    "trips": true
   },
   {
@@ -489,7 +489,7 @@
    "tap": 852.1,
    "fiber_end": 831.9,
    "core": 15.26,
-   "volts": 2.531,
+   "volts": 3.681,
    "trips": true
   },
   {
@@ -498,7 +498,7 @@
    "tap": 69.2,
    "fiber_end": 60.7,
    "core": 0.0,
-   "volts": 0.205,
+   "volts": 0.299,
    "trips": false
   },
   {
@@ -507,7 +507,7 @@
    "tap": 469.8,
    "fiber_end": 456.7,
    "core": 0.0,
-   "volts": 1.395,
+   "volts": 2.029,
    "trips": true
   },
   {
@@ -516,7 +516,7 @@
    "tap": 719.3,
    "fiber_end": 691.1,
    "core": 0.0,
-   "volts": 2.136,
+   "volts": 3.107,
    "trips": true
   },
   {
@@ -525,7 +525,7 @@
    "tap": 703.7,
    "fiber_end": 676.0,
    "core": 0.0,
-   "volts": 2.09,
+   "volts": 3.04,
    "trips": true
   },
   {
@@ -534,7 +534,7 @@
    "tap": 703.4,
    "fiber_end": 676.4,
    "core": 0.0,
-   "volts": 2.089,
+   "volts": 3.039,
    "trips": true
   },
   {
@@ -543,7 +543,7 @@
    "tap": 469.4,
    "fiber_end": 456.3,
    "core": 0.0,
-   "volts": 1.394,
+   "volts": 2.028,
    "trips": true
   },
   {
@@ -552,7 +552,7 @@
    "tap": 371.3,
    "fiber_end": 354.7,
    "core": 0.09,
-   "volts": 1.103,
+   "volts": 1.604,
    "trips": true
   },
   {
@@ -561,7 +561,7 @@
    "tap": 542.6,
    "fiber_end": 507.3,
    "core": 0.0,
-   "volts": 1.612,
+   "volts": 2.344,
    "trips": true
   },
   {
@@ -570,7 +570,7 @@
    "tap": 534.3,
    "fiber_end": 499.7,
    "core": 0.0,
-   "volts": 1.587,
+   "volts": 2.308,
    "trips": true
   },
   {
@@ -579,7 +579,7 @@
    "tap": 532.6,
    "fiber_end": 497.9,
    "core": 0.0,
-   "volts": 1.582,
+   "volts": 2.301,
    "trips": true
   },
   {
@@ -588,7 +588,7 @@
    "tap": 428.8,
    "fiber_end": 408.9,
    "core": 0.22,
-   "volts": 1.274,
+   "volts": 1.852,
    "trips": true
   },
   {
@@ -597,7 +597,7 @@
    "tap": 128.8,
    "fiber_end": 119.2,
    "core": 0.52,
-   "volts": 0.383,
+   "volts": 0.557,
    "trips": true
   },
   {
@@ -606,7 +606,7 @@
    "tap": 130.5,
    "fiber_end": 120.7,
    "core": 0.52,
-   "volts": 0.388,
+   "volts": 0.564,
    "trips": true
   },
   {
@@ -615,7 +615,7 @@
    "tap": 128.8,
    "fiber_end": 119.1,
    "core": 0.54,
-   "volts": 0.383,
+   "volts": 0.556,
    "trips": true
   },
   {
@@ -624,7 +624,7 @@
    "tap": 570.4,
    "fiber_end": 555.6,
    "core": 0.04,
-   "volts": 1.694,
+   "volts": 2.464,
    "trips": true
   },
   {
@@ -633,7 +633,7 @@
    "tap": 36.1,
    "fiber_end": 27.9,
    "core": 0.0,
-   "volts": 0.107,
+   "volts": 0.156,
    "trips": false
   },
   {
@@ -642,7 +642,7 @@
    "tap": 203.4,
    "fiber_end": 188.5,
    "core": 0.0,
-   "volts": 0.604,
+   "volts": 0.879,
    "trips": true
   },
   {
@@ -651,7 +651,7 @@
    "tap": 609.1,
    "fiber_end": 585.4,
    "core": 1.54,
-   "volts": 1.809,
+   "volts": 2.631,
    "trips": true
   },
   {
@@ -660,7 +660,7 @@
    "tap": 25.0,
    "fiber_end": 16.2,
    "core": 0.0,
-   "volts": 0.074,
+   "volts": 0.108,
    "trips": false
   },
   {
@@ -669,7 +669,7 @@
    "tap": 349.3,
    "fiber_end": 332.1,
    "core": 0.0,
-   "volts": 1.037,
+   "volts": 1.509,
    "trips": true
   },
   {
@@ -678,7 +678,7 @@
    "tap": 576.6,
    "fiber_end": 546.6,
    "core": 0.19,
-   "volts": 1.712,
+   "volts": 2.491,
    "trips": true
   },
   {
@@ -687,7 +687,7 @@
    "tap": 8.8,
    "fiber_end": 0.5,
    "core": 0.0,
-   "volts": 0.026,
+   "volts": 0.038,
    "trips": false
   },
   {
@@ -696,7 +696,7 @@
    "tap": 227.1,
    "fiber_end": 214.1,
    "core": 0.02,
-   "volts": 0.674,
+   "volts": 0.981,
    "trips": true
   },
   {
@@ -705,7 +705,7 @@
    "tap": 439.7,
    "fiber_end": 422.2,
    "core": 0.0,
-   "volts": 1.306,
+   "volts": 1.9,
    "trips": true
   },
   {
@@ -714,7 +714,7 @@
    "tap": 7.8,
    "fiber_end": 0.0,
    "core": 0.0,
-   "volts": 0.023,
+   "volts": 0.034,
    "trips": false
   },
   {
@@ -723,7 +723,7 @@
    "tap": 209.7,
    "fiber_end": 195.7,
    "core": 0.26,
-   "volts": 0.623,
+   "volts": 0.906,
    "trips": true
   },
   {
@@ -732,7 +732,7 @@
    "tap": 147.1,
    "fiber_end": 137.1,
    "core": 1.4,
-   "volts": 0.437,
+   "volts": 0.635,
    "trips": true
   },
   {
@@ -741,7 +741,7 @@
    "tap": 39.6,
    "fiber_end": 30.8,
    "core": 0.0,
-   "volts": 0.118,
+   "volts": 0.171,
    "trips": false
   }
  ],
@@ -802,12 +802,15 @@
     0.001,
     "Raycus: 'immediately interrupt the light' (R2); estimate"
    ]
-  ]
+  ],
+  "tau_fast_s": 0.005,
+  "tau_slow_s": 0.5
  },
  "two_level": {
   "fast_fraction": 0.5,
   "slow_fraction": 0.1,
-  "tau_slow_s": 0.05,
+  "tau_fast_s": 0.005,
+  "tau_slow_s": 0.5,
   "core_hazards": 6,
   "core_hazard_tap_min_W": 852.1,
   "core_hazards_missed_by_fast": 0,
@@ -815,12 +818,19 @@
   "normal_tap_max_W": 44.4,
   "fast_margin_above_normal": 11.26,
   "fast_margin_below_core_hazards": 1.7,
-  "slow_trip_time_ms_smallest_hazard": 23.6,
+  "fast_trip_time_ms_smallest_core_hazard": 4.56,
+  "fast_trip_worst_core_energy_J": {
+   "case": "smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0)",
+   "tilt": 0,
+   "core_W": 114.2,
+   "J": 0.498
+  },
+  "slow_trip_time_ms_smallest_hazard": 235.8,
   "slow_trip_worst_energy_J": {
    "case": "pad",
    "tilt": 15,
    "fiber_end_W": 260.5,
-   "J": 6.0,
+   "J": 60.0,
    "core_J": 0.0
   },
   "sloshing": {
@@ -847,15 +857,15 @@
   }
  },
  "energy_before_trip_J": {
-  "fiber_end_fast": 0.135,
-  "core_fast": 0.0166,
+  "fiber_end_fast": 4.248,
+  "core_fast": 0.5213,
   "fiber_end_backup": 10.24,
   "core_backup": 1.256
  },
  "volts": {
-  "floor": 0.0233,
-  "trip": 0.297,
-  "full": 2.97,
-  "push10_max": 0.1319
+  "floor": 0.0339,
+  "trip": 0.432,
+  "full": 4.32,
+  "push10_max": 0.1918
  }
 }
