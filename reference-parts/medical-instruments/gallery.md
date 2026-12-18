@@ -1088,7 +1088,7 @@ Sources: [S1](https://www.livescience.com/cat-titanium-prosthetic-paws.html) Cat
 
 [<img src="utrecht-3d-systems-husky-titanium-skull-roof/render.png" width="640" alt="render of utrecht-3d-systems-husky-titanium-skull-roof">](utrecht-3d-systems-husky-titanium-skull-roof/RECONSTRUCTION.md)
 
-**Grade D** · metal 3D printing (3D Systems; process not named) [S2] · titanium (grade not stated; drawn as Ti-6Al-4V) · 70 × 56 × 13 mm · FT-1: 0.83x on T3 · status: clinical cases: husky operated late 2018 (first in Europe pe · [`utrecht-3d-systems-husky-titanium-skull-roof/`](utrecht-3d-systems-husky-titanium-skull-roof/RECONSTRUCTION.md)
+**Grade D** · LPBF (direct metal printing) on a 3D Systems ProX DMP 320 [S · Ti-6Al-4V ELI (grade 23) · 79 × 66 × 21 mm · FT-1: 0.52x on T3 · status: clinical cases: husky operated late 2018 (first in Europe pe · [`utrecht-3d-systems-husky-titanium-skull-roof/`](utrecht-3d-systems-husky-titanium-skull-roof/RECONSTRUCTION.md)
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
