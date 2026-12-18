@@ -17,11 +17,13 @@ from shapely.ops import unary_union  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source("S1", "Max Power Life Sciences uses Binder Jetting for Hartmann pliers", "Metal AM magazine", "2026-05",
+    Source("S1", "Max Power Life Sciences uses Binder Jetting for Hartmann pliers", "Metal AM magazine", "2026-05-08",
            "https://www.metal-am.com/max-power-life-sciences-uses-binder-jetting-for-hartmann-pliers/",
            "copyrighted, cited only",
-           "search snippets only (the page blocks the runner): handles in 17-4PH (tensile strength above 1,200 N/mm2), "
-           "honeycomb interior, about 40 % weight reduction; the photos were not viewed"),
+           "text and photo read on 2026-12-18 in the Wayback copy of 2026-05-18 (the live page blocks the runner): "
+           "handles in 17-4PH (tensile strength over 1,200 N/mm2) made by metal binder jetting, hollow with a "
+           "honeycomb interior, about 40 % lighter; the photo shows one handle, a closed finger ring on a straight "
+           "arm that ends in a thin tang with a small hole, with no scale"),
 ]
 d = {
     "ring_od_x": Dim(34.0, "est.: finger-ring outer width of a Hartmann forceps handle (conventional instrument)", "+-4 mm"),
@@ -105,13 +107,13 @@ part = Part(
     name="Hollow honeycomb handle for Hartmann pliers (ENT grasping forceps), binder-jet 17-4PH",
     catalog_id="max-power-hartmann-pliers-honeycomb-handle", material="17-4PH", process="binder jet",
     grade="D",
-    grade_reason="Only the claims in S1's snippets are known: a 17-4PH binder-jet handle with a honeycomb interior and "
-                 "about 40 % less weight than a solid one. Every dimension (the finger-ring and arm outline, the "
-                 "thickness, the skin, the cell size and web) is estimated from a conventional Hartmann forceps, and the "
-                 "photos in S1 were not seen. The cell size is chosen to come near the stated 40 % saving (this model reaches about 33 %), not measured.",
+    grade_reason="Only S1's text and one unscaled photo are known: a 17-4PH binder-jet handle with a honeycomb "
+                 "interior, about 40 % lighter than a solid one, shaped as a finger ring on a straight arm. Every "
+                 "dimension (the finger-ring and arm outline, the thickness, the skin, the cell size and web) is "
+                 "estimated from a conventional Hartmann forceps, since the photo has no scale. The cell size is chosen to come near the stated 40 % saving (this model reaches about 33 %), not measured.",
     sources=S, dims=d,
     plausible=["the whole outline and its proportions", "the 7 mm handle thickness", "closed 1.2 mm skin and a flat-sided "
-               "hexagonal honeycomb through the thickness", "no box-joint, screw hole or serrations on the arm"],
+               "hexagonal honeycomb through the thickness", "the arm ends square: the thin tang with a small hole that S1's photo shows at the jaw end is left out"],
     pins_down=["a hollow handle with a honeycomb interior in 17-4PH, made by binder jetting (S1)",
                "the mass is about 40 % under a solid handle's (S1): this model is about a third under a solid handle of the same outline "
                "(about 4.6 cm3 against 6.8 cm3, est.), so its cells are a little heavy"],
@@ -121,8 +123,8 @@ part = Part(
     role="One finger-ring handle of a manual ENT grasping forceps. Making it hollow with a honeycomb core cuts its weight "
          "so the surgeon holds a lighter instrument, while the skin and webs keep it stiff.",
     method="""
-1. S1 names only the material, process, hollow handle with honeycomb and the 40 % saving, so the outline is a typical
-   Hartmann forceps handle: a 34 x 28 mm finger ring with a 24 x 18 mm opening and a 60 mm tapered arm.
+1. S1 names the material, process, hollow handle with honeycomb and the 40 % saving, and its photo (no scale) shows a
+   closed finger ring on a straight arm, so the outline is a typical Hartmann forceps handle: a 34 x 28 mm finger ring with a 24 x 18 mm opening and a 60 mm tapered arm.
 2. The handle is extruded 7 mm. The inside, eroded by a 1.2 mm skin in plan and 1.2 mm top and bottom, is cut into
    hexagonal cells 4 mm across flats, leaving 0.8 mm webs.
 3. The 40 % lighter claim is a check on the cell size: the model is about 33 % lighter than a solid handle of the same outline.

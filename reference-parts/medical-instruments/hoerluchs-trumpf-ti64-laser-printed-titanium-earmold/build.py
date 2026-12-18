@@ -24,7 +24,8 @@ S = [
     Source('S3', 'Custom earmoulds (example part)',
            'TRUMPF', '',
            'https://www.trumpf.com/en_GB/solutions/example-parts/custom-earmoulds/', 'copyrighted',
-           'search snippet only (page returned 404 when fetched): Ti6Al4V, credited to Hörluchs, TruPrint 1000'),
+           'read on 2026-12-18 in the Wayback copy of 2025-09-07 (the live page blocks the runner): Ti6Al4V, created by '
+           'Hörluchs, TruPrint 1000, printed walls half as thick as plastic earmolds'),
 ]
 d = {
     "wall": Dim(0.45, "S1, S2 (stated): walls of 0.4 mm (CIC shells) to 0.5 mm (generally); 0.45 mm used", "+-0.05 mm"),
@@ -90,7 +91,7 @@ part = Part(
     catalog_id="hoerluchs-trumpf-ti64-laser-printed-titanium-earmold", material="Ti-6Al-4V",
     process="LPBF",
     grade="D",
-    grade_reason="S1 and S2 state wall thicknesses of 0.4 to 0.5 mm, S3 (search snippet) says Ti-6Al-4V on a TRUMPF "
+    grade_reason="S1 and S2 state wall thicknesses of 0.4 to 0.5 mm, S3 says Ti-6Al-4V on a TRUMPF "
                  "TruPrint 1000; every earmold is patient-specific. The outline here is a typical adult canal earmold "
                  "(about 20 mm long) with a 0.45 mm wall, a 1.5 mm sound bore and an open concha end, all estimates: D.",
     sources=S, dims=d,

@@ -608,7 +608,7 @@ Sources: [S1](https://doi.org/10.1016/j.wneu.2020.05.105) Three-Dimensional Prin
 
 [<img src="max-power-hartmann-pliers-honeycomb-handle/render.png" width="640" alt="render of max-power-hartmann-pliers-honeycomb-handle">](max-power-hartmann-pliers-honeycomb-handle/RECONSTRUCTION.md)
 
-**Grade D** · Metal binder jetting (search snippet) [S1] · 17-4PH · 91 × 28 × 7 mm · FT-1: full size on T3 · status: product development / showcase (2026-05) · [`max-power-hartmann-pliers-honeycomb-handle/`](max-power-hartmann-pliers-honeycomb-handle/RECONSTRUCTION.md)
+**Grade D** · Metal binder jetting [S1] · 17-4PH · 91 × 28 × 7 mm · FT-1: full size on T3 · status: product development / showcase (2026-05) · [`max-power-hartmann-pliers-honeycomb-handle/`](max-power-hartmann-pliers-honeycomb-handle/RECONSTRUCTION.md)
 
 Regulator: unknown; manual ENT instruments are typically FDA Class I exempt (21 CFR 874.4420 ENT manual surgical instrument)
 

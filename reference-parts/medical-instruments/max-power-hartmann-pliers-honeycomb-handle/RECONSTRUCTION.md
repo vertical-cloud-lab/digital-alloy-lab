@@ -2,7 +2,7 @@
 
 One finger-ring handle of a manual ENT grasping forceps. Making it hollow with a honeycomb core cuts its weight so the surgeon holds a lighter instrument, while the skin and webs keep it stiff.
 
-Catalog row `max-power-hartmann-pliers-honeycomb-handle` in [`../catalog.md`](../catalog.md). Process binder jet, material 17-4PH. **Fidelity D**: Only the claims in S1's snippets are known: a 17-4PH binder-jet handle with a honeycomb interior and about 40 % less weight than a solid one. Every dimension (the finger-ring and arm outline, the thickness, the skin, the cell size and web) is estimated from a conventional Hartmann forceps, and the photos in S1 were not seen. The cell size is chosen to come near the stated 40 % saving (this model reaches about 33 %), not measured.
+Catalog row `max-power-hartmann-pliers-honeycomb-handle` in [`../catalog.md`](../catalog.md). Process binder jet, material 17-4PH. **Fidelity D**: Only S1's text and one unscaled photo are known: a 17-4PH binder-jet handle with a honeycomb interior, about 40 % lighter than a solid one, shaped as a finger ring on a straight arm. Every dimension (the finger-ring and arm outline, the thickness, the skin, the cell size and web) is estimated from a conventional Hartmann forceps, since the photo has no scale. The cell size is chosen to come near the stated 40 % saving (this model reaches about 33 %), not measured.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`max-power-hartmann-pliers-honeycomb-handle.step`](max-power-hartmann-pliers-honeycomb-handle.step), [`max-power-hartmann-pliers-honeycomb-handle.stl`](max-power-hartmann-pliers-honeycomb-handle.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,14 +12,14 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Max Power Life Sciences uses Binder Jetting for Hartmann pliers](https://www.metal-am.com/max-power-life-sciences-uses-binder-jetting-for-hartmann-pliers/) (Metal AM magazine, 2026-05) | copyrighted, cited only | search snippets only (the page blocks the runner): handles in 17-4PH (tensile strength above 1,200 N/mm2), honeycomb interior, about 40 % weight reduction; the photos were not viewed |
+| S1 | [Max Power Life Sciences uses Binder Jetting for Hartmann pliers](https://www.metal-am.com/max-power-life-sciences-uses-binder-jetting-for-hartmann-pliers/) (Metal AM magazine, 2026-05-08) | copyrighted, cited only | text and photo read on 2026-12-18 in the Wayback copy of 2026-05-18 (the live page blocks the runner): handles in 17-4PH (tensile strength over 1,200 N/mm2) made by metal binder jetting, hollow with a honeycomb interior, about 40 % lighter; the photo shows one handle, a closed finger ring on a straight arm that ends in a thin tang with a small hole, with no scale |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-1. S1 names only the material, process, hollow handle with honeycomb and the 40 % saving, so the outline is a typical
-   Hartmann forceps handle: a 34 x 28 mm finger ring with a 24 x 18 mm opening and a 60 mm tapered arm.
+1. S1 names the material, process, hollow handle with honeycomb and the 40 % saving, and its photo (no scale) shows a
+   closed finger ring on a straight arm, so the outline is a typical Hartmann forceps handle: a 34 x 28 mm finger ring with a 24 x 18 mm opening and a 60 mm tapered arm.
 2. The handle is extruded 7 mm. The inside, eroded by a 1.2 mm skin in plan and 1.2 mm top and bottom, is cut into
    hexagonal cells 4 mm across flats, leaving 0.8 mm webs.
 3. The 40 % lighter claim is a check on the cell size: the model is about 33 % lighter than a solid handle of the same outline.
@@ -54,7 +54,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 - **Plausible, not from evidence:** the whole outline and its proportions
 - **Plausible, not from evidence:** the 7 mm handle thickness
 - **Plausible, not from evidence:** closed 1.2 mm skin and a flat-sided hexagonal honeycomb through the thickness
-- **Plausible, not from evidence:** no box-joint, screw hole or serrations on the arm
+- **Plausible, not from evidence:** the arm ends square: the thin tang with a small hole that S1's photo shows at the jaw end is left out
 
 ## Model and FT-1
 

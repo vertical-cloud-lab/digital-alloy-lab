@@ -1,6 +1,6 @@
 """Toolcraft / IFW (Leibniz University Hannover) laser-melted 1.4404 (316L) surgical bone drill with a closed internal
-cooling loop. Reconstruction for digital-alloy-lab issue 580. The 6 mm bit is stated, the 1.2 mm channels come from a
-search snippet, and the fluted and shank lengths are scaled from Metal AM's photo of the drill using the 6 mm bit
+cooling loop. Reconstruction for digital-alloy-lab issue 580. The 6 mm bit is stated, the 1.2 mm channels are stated in
+the Additive Manufacturing article, and the fluted and shank lengths are scaled from Metal AM's photo of the drill using the 6 mm bit
 (grade C); the flute shape, helix and port positions are estimated.
 Run with the CadQuery env: python build.py
 """
@@ -29,7 +29,7 @@ S = [
 # S1's photo: the 6 mm bit is 9.25 px across, so 0.65 mm/px along the drill
 d = {
     "drill_dia": Dim(6.0, "S1 (stated): modeled on a conventional bone drill with a 6 mm diameter bit", "+-0.05 mm"),
-    "channel_dia": Dim(1.2, "S2 search snippet: internal circular cooling channels 1.2 mm in diameter", "+-0.1 mm"),
+    "channel_dia": Dim(1.2, "S2 (stated): internal circular cooling channels with a diameter of 1.2 mm", "+-0.1 mm"),
     "channel_offset": Dim(1.2, "est.: channel axes 1.2 mm off the drill axis so two 1.2 mm channels clear the flutes", "+-0.3 mm"),
     "flute_len": Dim(89.0, "S1 photo, scaled from the 6 mm bit: fluted part 137 px from the point at 0.65 mm/px", "+-10 mm"),
     "shank_len": Dim(47.0, "S1 photo, scaled: plain shank 73 px from the flutes to the holder's collar", "+-6 mm"),
@@ -100,7 +100,7 @@ part = Part(
     name="Internally cooled 6 mm surgical bone drill (Toolcraft / IFW, 1.4404 stainless, laser melted then ground)",
     catalog_id="toolcraft-ifw-bone-drill-internal-cooling", material="316L", process="LPBF, then ground",
     grade="C",
-    grade_reason="The 6 mm bit is stated (S1) and the 1.2 mm channels come from a search snippet (S2); the fluted "
+    grade_reason="The 6 mm bit is stated (S1) and the 1.2 mm channels are stated in S2; the fluted "
                  "length (89 mm) and shank (47 mm) are scaled from S1's photo of the drill using the 6 mm bit, and "
                  "the closed coolant loop (in along the helix, back to the holder) follows S1's text and schematic. "
                  "The flute shape, helix angle, point and port positions are estimates.",
@@ -108,7 +108,7 @@ part = Part(
     plausible=["flute shape (two circular notches) and a 30 deg helix (2.7 turns)",
                "inflow and outflow ports 8 and 16 mm from the shank end, in 1.5 mm ring grooves",
                "the cross-bore joining the two channels 4.5 mm behind the point", "118 deg point"],
-    pins_down=["6 mm bit (S1) and 1.2 mm channels (S2 snippet)", "1.4404 (316L), additively made then machined (S1)",
+    pins_down=["6 mm bit (S1) and 1.2 mm channels (S2)", "1.4404 (316L), additively made then machined (S1)",
                "a closed loop: coolant goes in along the helix and back to the holder, none reaches the wound (S1)",
                "about 136 mm of drill outside the holder: 89 mm fluted, 47 mm shank (S1 photo, scaled)"],
     still_guessed=["channel paths and port positions", "flute and point geometry", "the shank inside the holder"],
@@ -118,7 +118,7 @@ part = Part(
          "so the drill stays cool without fluid entering the wound. In IFW's tests on artificial and bovine bone it "
          "cut the temperature by around 70 %.",
     method="""
-1. S1 states the 6 mm bit and describes a closed loop (in along the helix, back to the holder); S2's snippet gives
+1. S1 states the 6 mm bit and describes a closed loop (in along the helix, back to the holder); S2 states
    1.2 mm channels. S1's photo shows the drill in its holder: the 6 mm bit is 9.25 px across, so the fluted part
    (137 px) is about 89 mm and the plain shank (73 px) about 47 mm.
 2. The fluted part is a 6 mm round with two flute notches swept along a helix of 2.7 turns (a 30 deg helix, est.);

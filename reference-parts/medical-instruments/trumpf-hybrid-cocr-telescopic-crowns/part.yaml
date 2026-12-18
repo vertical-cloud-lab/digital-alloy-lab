@@ -2,7 +2,7 @@ slug: trumpf-hybrid-cocr-telescopic-crowns
 part: Hybrid LPBF + milled CoCr telescopic (secondary) crown, typical upper premolar (TRUMPF TruPrint 1000 hybrid
   workflow)
 catalog_id: trumpf-hybrid-cocr-telescopic-crowns
-generated_utc: '2026-12-17T22:42:54Z'
+generated_utc: '2026-12-18T11:28:14Z'
 fidelity:
   grade: D
   reason: S1 shows telescopic crowns in photos and gives no dimensions; its page was not readable by the runner,
@@ -20,9 +20,10 @@ sources:
     date: 2020s
     url: https://www.trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing/
     license: copyrighted, cited only
-    used_for: that telescopic (secondary) crowns are printed in CoCr on a TruPrint 1000 (100 mm diameter x 100 mm
-      build cylinder) and milled on the fitted areas; the page itself returned 404 to the runner, so this comes
-      from search snippets; no dimensions
+    used_for: that telescopic crowns are printed in cobalt-chrome and re-milled on the fitted areas, that the TruPrint
+      1000 (100 mm diameter x 100 mm build cylinder) suits the process, and a build time of 12 minutes per part
+      on a TruPrint 2000; read on 2026-12-18 in the Wayback copy of 2025-09-07 (the live page blocks the runner);
+      no dimensions
   S2:
     title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (mean crown sizes)
     org: Nelson SJ (Elsevier)

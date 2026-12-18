@@ -2,7 +2,7 @@
 
 A bone-drilling instrument with a closed coolant loop inside it: water runs down one channel along the helix to just behind the cutting edge and back up the other to a non-rotating attachment on the spindle, so the drill stays cool without fluid entering the wound. In IFW's tests on artificial and bovine bone it cut the temperature by around 70 %.
 
-Catalog row `toolcraft-ifw-bone-drill-internal-cooling` in [`../catalog.md`](../catalog.md). Process LPBF, then ground, material 316L. **Fidelity C**: The 6 mm bit is stated (S1) and the 1.2 mm channels come from a search snippet (S2); the fluted length (89 mm) and shank (47 mm) are scaled from S1's photo of the drill using the 6 mm bit, and the closed coolant loop (in along the helix, back to the holder) follows S1's text and schematic. The flute shape, helix angle, point and port positions are estimates.
+Catalog row `toolcraft-ifw-bone-drill-internal-cooling` in [`../catalog.md`](../catalog.md). Process LPBF, then ground, material 316L. **Fidelity C**: The 6 mm bit is stated (S1) and the 1.2 mm channels are stated in S2; the fluted length (89 mm) and shank (47 mm) are scaled from S1's photo of the drill using the 6 mm bit, and the closed coolant loop (in along the helix, back to the holder) follows S1's text and schematic. The flute shape, helix angle, point and port positions are estimates.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`toolcraft-ifw-bone-drill-internal-cooling.step`](toolcraft-ifw-bone-drill-internal-cooling.step), [`toolcraft-ifw-bone-drill-internal-cooling.stl`](toolcraft-ifw-bone-drill-internal-cooling.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -19,7 +19,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-1. S1 states the 6 mm bit and describes a closed loop (in along the helix, back to the holder); S2's snippet gives
+1. S1 states the 6 mm bit and describes a closed loop (in along the helix, back to the holder); S2 states
    1.2 mm channels. S1's photo shows the drill in its holder: the 6 mm bit is 9.25 px across, so the fluted part
    (137 px) is about 89 mm and the plain shank (73 px) about 47 mm.
 2. The fluted part is a 6 mm round with two flute notches swept along a helix of 2.7 turns (a 30 deg helix, est.);
@@ -32,7 +32,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
 | `drill_dia` | 6 mm | S1 (stated): modeled on a conventional bone drill with a 6 mm diameter bit | +-0.05 mm |
-| `channel_dia` | 1.2 mm | S2 search snippet: internal circular cooling channels 1.2 mm in diameter | +-0.1 mm |
+| `channel_dia` | 1.2 mm | S2 (stated): internal circular cooling channels with a diameter of 1.2 mm | +-0.1 mm |
 | `channel_offset` | 1.2 mm | est.: channel axes 1.2 mm off the drill axis so two 1.2 mm channels clear the flutes | +-0.3 mm |
 | `flute_len` | 89 mm | S1 photo, scaled from the 6 mm bit: fluted part 137 px from the point at 0.65 mm/px | +-10 mm |
 | `shank_len` | 47 mm | S1 photo, scaled: plain shank 73 px from the flutes to the holder's collar | +-6 mm |
@@ -47,7 +47,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## What the evidence pins down
 
-- 6 mm bit (S1) and 1.2 mm channels (S2 snippet)
+- 6 mm bit (S1) and 1.2 mm channels (S2)
 - 1.4404 (316L), additively made then machined (S1)
 - a closed loop: coolant goes in along the helix and back to the holder, none reaches the wound (S1)
 - about 136 mm of drill outside the holder: 89 mm fluted, 47 mm shank (S1 photo, scaled)

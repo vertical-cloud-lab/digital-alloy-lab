@@ -1,13 +1,13 @@
 slug: toolcraft-ifw-bone-drill-internal-cooling
 part: Internally cooled 6 mm surgical bone drill (Toolcraft / IFW, 1.4404 stainless, laser melted then ground)
 catalog_id: toolcraft-ifw-bone-drill-internal-cooling
-generated_utc: '2026-12-18T11:11:48Z'
+generated_utc: '2026-12-18T11:28:08Z'
 fidelity:
   grade: C
-  reason: The 6 mm bit is stated (S1) and the 1.2 mm channels come from a search snippet (S2); the fluted length
-    (89 mm) and shank (47 mm) are scaled from S1's photo of the drill using the 6 mm bit, and the closed coolant
-    loop (in along the helix, back to the holder) follows S1's text and schematic. The flute shape, helix angle,
-    point and port positions are estimates.
+  reason: The 6 mm bit is stated (S1) and the 1.2 mm channels are stated in S2; the fluted length (89 mm) and shank
+    (47 mm) are scaled from S1's photo of the drill using the 6 mm bit, and the closed coolant loop (in along the
+    helix, back to the holder) follows S1's text and schematic. The flute shape, helix angle, point and port positions
+    are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF, then ground
@@ -40,7 +40,7 @@ dimensions:
   channel_dia:
     value: 1.2
     unit: mm
-    source: 'S2 search snippet: internal circular cooling channels 1.2 mm in diameter'
+    source: 'S2 (stated): internal circular cooling channels with a diameter of 1.2 mm'
     uncertainty: +-0.1 mm
   channel_offset:
     value: 1.2
@@ -104,7 +104,7 @@ plausible_features:
 - the cross-bore joining the two channels 4.5 mm behind the point
 - 118 deg point
 pins_down:
-- 6 mm bit (S1) and 1.2 mm channels (S2 snippet)
+- 6 mm bit (S1) and 1.2 mm channels (S2)
 - 1.4404 (316L), additively made then machined (S1)
 - 'a closed loop: coolant goes in along the helix and back to the holder, none reaches the wound (S1)'
 - 'about 136 mm of drill outside the holder: 89 mm fluted, 47 mm shank (S1 photo, scaled)'

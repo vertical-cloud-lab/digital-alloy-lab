@@ -2,7 +2,7 @@
 
 Seals and holds a hearing-aid receiver or sound tube in the ear canal; the 0.4 to 0.5 mm titanium wall leaves more room for the receiver than a resin earmold (S1, S2).
 
-Catalog row `hoerluchs-trumpf-ti64-laser-printed-titanium-earmold` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V. **Fidelity D**: S1 and S2 state wall thicknesses of 0.4 to 0.5 mm, S3 (search snippet) says Ti-6Al-4V on a TRUMPF TruPrint 1000; every earmold is patient-specific. The outline here is a typical adult canal earmold (about 20 mm long) with a 0.45 mm wall, a 1.5 mm sound bore and an open concha end, all estimates: D.
+Catalog row `hoerluchs-trumpf-ti64-laser-printed-titanium-earmold` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V. **Fidelity D**: S1 and S2 state wall thicknesses of 0.4 to 0.5 mm, S3 says Ti-6Al-4V on a TRUMPF TruPrint 1000; every earmold is patient-specific. The outline here is a typical adult canal earmold (about 20 mm long) with a 0.45 mm wall, a 1.5 mm sound bore and an open concha end, all estimates: D.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`hoerluchs-trumpf-ti64-laser-printed-titanium-earmold.step`](hoerluchs-trumpf-ti64-laser-printed-titanium-earmold.step), [`hoerluchs-trumpf-ti64-laser-printed-titanium-earmold.stl`](hoerluchs-trumpf-ti64-laser-printed-titanium-earmold.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Titanium earmoulds](https://hoerluchs.com/en/?p=24184) (Hörluchs (maker page), 2026) | copyrighted | product lines, in-house 3D laser production, wall thickness, ISO 13485, lead time; 0.4 and 0.5 mm wall values used |
 | S2 | [Titan-Otoplastiken (product flyer)](https://www.euha.org/content/uploads/2022/03/horlichs-titan-otoplastiken.pdf?x72458) (Hörluchs, distributed via EUHA, 2021) | copyrighted | wall thickness, in-house titanium line, CIC shells for Signia Active Pro, titanium ITE power shells, Smart Socket |
-| S3 | [Custom earmoulds (example part)](https://www.trumpf.com/en_GB/solutions/example-parts/custom-earmoulds/) (TRUMPF, ) | copyrighted | search snippet only (page returned 404 when fetched): Ti6Al4V, credited to Hörluchs, TruPrint 1000 |
+| S3 | [Custom earmoulds (example part)](https://www.trumpf.com/en_GB/solutions/example-parts/custom-earmoulds/) (TRUMPF, ) | copyrighted | read on 2026-12-18 in the Wayback copy of 2025-09-07 (the live page blocks the runner): Ti6Al4V, created by Hörluchs, TruPrint 1000, printed walls half as thick as plastic earmolds |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
