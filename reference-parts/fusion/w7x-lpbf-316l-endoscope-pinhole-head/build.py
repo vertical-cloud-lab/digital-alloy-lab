@@ -52,6 +52,14 @@ S = [
            "immersion tube is water cooled to keep the front head and cold aperture below 150 C; prototype pinhole 10 mm, "
            "the OP2 design uses a larger pinhole; optics thermally and mechanically isolated from the water-cooled head; "
            "shutter closes the pinhole after discharges and during conditioning; fig. 10 OP2 endoscope CAD"),
+    Source("S5", "Rosswag produces AM cooling heads for Wendelstein 7-X fusion reactor (Metal AM; also Additive "
+           "Manufacturing Media, 'Experimental fusion reactor to use Rosswag AM cooling heads')", "Metal AM magazine",
+           "2022 (est.)", "https://www.metal-am.com/rosswag-produces-am-cooling-heads-for-wendelstein-7-x-fusion-reactor/",
+           "copyrighted, cited only",
+           "both pages refused the runner (HTTP 403), so read through search summaries: Rosswag Engineering (Pfinztal, "
+           "Germany) makes the plasma-exposed water-cooled heads that serve the thermal monitoring of W7-X's divertors "
+           "and protect the mirrors inside, with printing, CNC machining and material analysis all in house; the heads "
+           "had to meet corrosion, tolerance, magnetic, heat and radiation requirements"),
 ]
 d = {
     "wall": Dim(8.0, "S1: six parallel cooling channels within the 8 mm wall thickness", "+-0"),
@@ -121,7 +129,7 @@ part = Part(
                "the six channels straight across the front plate at 5.5 mm pitch, three each side of the pinhole, "
                "between two manifolds", "an outward 120 degree flare around the pinhole (the field of view, S3)",
                "5 mm feed bores running up the side wall to the 10 mm supply pipes at the back"],
-    pins_down=["printed in EN 1.4404 (316L) by SLM, voxel about 50 um (S1, S2)",
+    pins_down=["printed in EN 1.4404 (316L) by SLM, voxel about 50 um (S1, S2); made by Rosswag Engineering (S5)",
                "six parallel 3.4-3.5 mm cooling channels in the 8 mm wall, summed cross section matching the 10 mm "
                "supply line (S1)", "elliptical pinhole 10 x 28 mm (S1 table 1)",
                "pressure loss at 0.2 l/s: 1.3 bar by CFD, 2 bar measured on a full-scale AlSi10Mg prototype (S1)",
