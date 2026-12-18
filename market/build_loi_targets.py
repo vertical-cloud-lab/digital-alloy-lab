@@ -214,6 +214,8 @@ PART_EMAIL = {"P1-injector": "1", "P2-tank": "2", "P3-fuelnozzle": "3", "P4-pylo
 def outreach_for(target):
     """Which draft in loi_outreach.md fits this row: by part, type, and whether it made the anchor part."""
     kind = target["target_type"]
+    if target.get("outreach"):  # an explicit choice in the YAML wins
+        return OUTREACH[str(target["outreach"])]
     if target.get("originator"):
         return OUTREACH["7"]
     if target["part_id"] in ("P4-pylonbracket", "P5-kickbracket") and kind in ("defense-depot", "defense-program-office"):

@@ -2203,6 +2203,7 @@ targets:
     location: Wichita, Kansas
     region: national
     target_type: university
+    outreach: '8'  # an allowables institute: the consortia-and-institutes draft, not the airframe makers' one
     relation_to_part: >-
       tests: leads JMADD (L-PBF Ti-6Al-4V; AFRL agreement, with OSD ManTech funding through America Makes) toward A-
       and B-basis allowables, and issued spec ND-ME 004 in Aug 2025.

@@ -3,7 +3,7 @@
 *DAL issue 573. Drafts only: none has been sent. The `outreach_email` column of
 [`loi_targets.csv`](loi_targets.csv) names the draft for each target, picked by part and target type: the part's
 own designers, testers and printers get draft 7, Air Force offices asked about titanium brackets get draft 5,
-consortia get draft 8, and everyone else gets their part's draft. Each draft has one bracketed sentence about the
+consortia and Wichita State's NIAR get draft 8, and everyone else gets their part's draft. Each draft has one bracketed sentence about the
 reader (marked `<!-- hook -->` in the source): replace it with the target's `email_hook` from the CSV, a sentence
 on what that target makes, buys or tests, taken from the row's sources. Every draft, and every target's e-mail with
 its hook in place, is under 170 words (checked by `python market/build_loi_targets.py`). Fill the other brackets,
@@ -18,7 +18,7 @@ keep the public source the e-mail points to, and send from a lab or BYU address.
 | [5. Air Force depots and program offices](#5-air-force-depots-and-program-offices) | `defense-depot` and `defense-program-office` rows of P4 and P5 | P4, P5 |
 | [6. RF hardware and instrument makers](#6-rf-hardware-and-instrument-makers) | every P6 row except the horn's own team | P6 |
 | [7. The part's own designers, testers and printers](#7-the-parts-own-designers-testers-and-printers) | NASA Marshall (P1); SDL, Velo3D and ATI (P2); Howmet, formerly Arconic (P4); CU Boulder and NIST (P6) | P1, P2, P4, P6 |
-| [8. Consortia and institutes](#8-consortia-and-institutes) | `industry-consortium` rows | P5 |
+| [8. Consortia and institutes](#8-consortia-and-institutes) | `industry-consortium` rows, and Wichita State's NIAR | P4, P5 |
 
 <!-- BEGIN:emails -->
 ## 1. Rocket engine and thruster makers
@@ -184,15 +184,15 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer with
-small-lot alloy powders and in-situ monitoring, and we're testing it on six real aerospace parts, among them the
-titanium F-22 kick-panel bracket installed at Hill AFB in 2018.
+small-lot alloy powders and in-situ monitoring, and we're testing it on six real aerospace parts, among them two
+titanium brackets: Airbus's A350 pylon bracket (2017) and the F-22 kick-panel bracket installed at Hill AFB in 2018.
 
-<!-- hook -->[Organization] [represents or convenes] [members], so you'd know who has the right parts.<!-- /hook --> We're
-applying to [program] and would like a short letter saying how this work fits [your members' or your programs']
-needs, and anything you could offer: introductions, a seat on a project review, or in-kind support. We'd draft it
-for you to edit.
+<!-- hook -->[Organization] [convenes or tests for] [members], so you'd know [who has the right parts, or what data
+they need].<!-- /hook --> We're applying to [program] and would like a short letter saying how this work fits [your
+members' or your programs'] needs, and anything you could offer: introductions, a seat on a project review, a test
+plan, or in-kind support. We'd draft it for you to edit.
 
-You'd get early results, and a Utah capability to point members to.
+You'd get early results, and a Utah capability to point members and partners to.
 
 Could we talk for 20 minutes before [date]?
 
