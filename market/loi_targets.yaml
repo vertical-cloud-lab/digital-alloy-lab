@@ -1954,8 +1954,8 @@ targets:
     relation_to_part: >-
       supplies: builds composite fuselage stringers and frames at Clearfield; the A350 XWB contract was extended through
       2027 (Oct 2012), and Northrop Grumman's 2023 overview still lists fuselage stringers and frames in its commercial
-      segment. A Utah supplier to the anchor's airplane (its 100,000th A350 part shipped in Sep 2016), though of composites,
-      not printed Ti; whether A350 work continues is not public.
+      segment. A Utah supplier to the anchor's airplane (its 100,000th A350 part shipped in Sep 2016, and more than 200,000
+      by Oct 2018), though of composites, not printed Ti; whether A350 work continues is not public.
     role_to_approach: aerostructures advanced manufacturing lead, Clearfield
     email_hook: >-
       Northrop Grumman's Clearfield site has built A350 fuselage stringers and frames, so you know that airplane's
@@ -1964,14 +1964,16 @@ targets:
       Printed Ti clips and brackets for metallic fittings next to its composite structure, with local process data.
     letter_part: printed Ti-6Al-4V bracket for A350 XWB structure (pylon bracket as reference)
     letter_volume_hint: >-
-      100,000th A350 composite part (stringers and frames, more than 140 shipsets) in Sep 2016 (Orbital ATK release,
-      https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone)
+      More than 200,000 A350 parts (composite fuselage stringers and frames for the -900 and -1000) delivered from
+      Clearfield by Oct 2018: https://www.assemblymag.com/articles/94538-airbus-northrop-grumman-partner-on-wing-assembly
+      ; the 100,000th (more than 140 shipsets) in Sep 2016:
+      https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
     letter_qualification_route: Airbus supplier qualification under Airbus material and process specs
     letter_they_provide: interface requirements, A350 program context, possible test support
     likelihood: 3
     likelihood_reason: Utah site of a large prime
     value: 3
-    value_reason: A350 supplier through at least 2016, but of composites, not Ti brackets
+    value_reason: A350 supplier through at least 2018, but of composites, not Ti brackets
     confidence: verified
     sources:
     - https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
@@ -1980,11 +1982,14 @@ targets:
     - >-
       https://cdn.northropgrumman.com/-/media/wp-content/uploads/Northrop-Grumman-Aerospace-Structures-Overview.pdf
     - https://aiaa.org/2026/09/22/northrop-grumman-adds-utah-manufacturing-capacity-for-b-21-raider/
+    - https://www.assemblymag.com/articles/94538-airbus-northrop-grumman-partner-on-wing-assembly
     notes: >-
       Contract extension to 2027 is from Oct 2012. The 2023 overview (about 2,100 employees, 615,000 sq ft Clearfield
-      plant, automated stiffener forming, CNC milling) names stringers and frames but does not name the A350, so current
-      A350 production is not confirmed. No titanium or metal-AM work at Clearfield found. A Sep 2026 article shows Layton
-      and Clearfield growing for the B-21, a military program.
+      plant, automated stiffener forming, CNC milling; read 18 Dec 2026) names stringers and frames but does not name the
+      A350, so current A350 production is not confirmed. Assembly (Oct 2018) gives the 200,000-part figure and a
+      three-year Wing of Tomorrow program with Airbus on automated forming of composite wing stiffeners. No titanium or
+      metal-AM work at Clearfield found. A Sep 2026 article shows Layton and Clearfield growing for the B-21, a military
+      program.
   - part_id: P4-pylonbracket
     target: Wencor (HEICO Flight Support Group)
     unit_or_program: 'PMA engineering: Innovation Center in Provo, Utah, with engineering in Utah and Georgia'
