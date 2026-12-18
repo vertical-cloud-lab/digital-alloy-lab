@@ -2,7 +2,7 @@ slug: massey-ram-great-dane-titanium-radius-implant
 part: Patient-specific porous titanium radius endoprosthesis (Massey / RAM, Great Dane; 350 mm plate with a porous
   bone-replacement body)
 catalog_id: massey-ram-great-dane-titanium-radius-implant
-generated_utc: '2026-12-18T10:30:38Z'
+generated_utc: '2026-12-18T11:08:48Z'
 fidelity:
   grade: C
   reason: The layout is scaled from the post-operative lateral radiograph S2 shows, set at 0.953 mm/px by the stated
@@ -36,12 +36,13 @@ sources:
       mm/px for the stated 350 mm; the film''s 3 cm marker reads 33 px (0.906 mm/px), which would make it 333 mm,
       5 % shorter, inside the ''about'' of the statement'
   S3:
-    title: Custom titanium implants a Kiwi first (search snippet)
+    title: Custom titanium implants a Kiwi first
     org: Newshub
-    date: 2016-04
-    url: https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
+    date: '2016-04-09'
+    url: https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
     license: copyrighted
-    used_for: 'search snippet; quotes: selective laser melting instrument'
+    used_for: 'archived copy (2024-10-06; Newshub closed in 2024) read in full; quotes: selective laser melting
+      instrument'
   S4:
     title: 'Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors of the mandible,
       radius, or tibia: 12 cases (2013-2016)'

@@ -972,7 +972,7 @@ Sources: [S1](https://doi.org/10.1111/vsu.70014) Ex vivo biomechanical testing o
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://www.rnz.co.nz/news/national/315090/3d-printing-gives-the-dog-a-bone-implant) 3D printing gives the dog a bone implant · [S2](https://3dprint.com/151769/great-dane-3d-printed-leg/) Great Dane gets 3D printed leg (3DPrint.com) · [S3](https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) Custom titanium implants a Kiwi first (search snippet) · [S4](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors o
+Sources: [S1](https://www.rnz.co.nz/news/national/315090/3d-printing-gives-the-dog-a-bone-implant) 3D printing gives the dog a bone implant · [S2](https://3dprint.com/151769/great-dane-3d-printed-leg/) Great Dane gets 3D printed leg (3DPrint.com) · [S3](https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) Custom titanium implants a Kiwi first · [S4](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors o
 
 ### Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium on a TruPrint 2000 (Nicetto and Longo)
 
@@ -1012,7 +1012,7 @@ Sources: [S1](https://doi.org/10.1186/s12917-020-02343-1) Schedule feasibility a
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://www.uoguelph.ca/news/archive/2018/09/3d-printing-research-opens-new-possibilities-for-cancer-surgeries) 3-D printing research opens new possibilities for cancer surgeries · [S2](https://amp.cbc.ca/lite/story/1.4835250) Ontario researchers 3D-print piece of new skull for dog with cancer (search snippet) · [S3](https://doi.org/10.1186/s12917-020-02343-1) Schedule feasibility and workflow for additive manufacturing of titanium plates for cranio
+Sources: [S1](https://www.uoguelph.ca/news/archive/2018/09/3d-printing-research-opens-new-possibilities-for-cancer-surgeries) 3-D printing research opens new possibilities for cancer surgeries · [S2](https://amp.cbc.ca/lite/story/1.4835250) Ontario researchers 3D-print piece of new skull for dog with cancer · [S3](https://doi.org/10.1186/s12917-020-02343-1) Schedule feasibility and workflow for additive manufacturing of titanium plates for cranio
 
 ### 3D-printed titanium beak prosthesis, loggerhead sea turtle Akut-3 (BTech Innovation; typical 45 kg turtle)
 
@@ -1022,7 +1022,7 @@ Sources: [S1](https://www.uoguelph.ca/news/archive/2018/09/3d-printing-research-
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/) Robo-turtle receives species' first 3D printed jaw implant · [S2](https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251) Injured sea turtle gets his bite back (search snippet across 2015 NBC/IFLScience/Fox cover
+Sources: [S1](https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/) Robo-turtle receives species' first 3D printed jaw implant · [S2](https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251) Injured sea turtle gets his bite back
 
 ### Patient-specific 3D-printed titanium thoracolumbar plate for dogs (Guirguis et al. 2024; representative mean-size plate)
 
@@ -1072,7 +1072,7 @@ Sources: [S1](https://doi.org/10.3389/fvets.2021.755572) Case report: spinal sta
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors o · [S2](https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) Custom titanium implants a Kiwi first (search snippet)
+Sources: [S1](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors o · [S2](https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) Custom titanium implants a Kiwi first
 
 ### Titanium intraosseous transcutaneous limb implant (Tomsk Polytechnic / BEST clinic, cat; one limb, mean size)
 
@@ -1082,7 +1082,7 @@ Sources: [S1](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of pati
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://www.livescience.com/cat-titanium-prosthetic-paws.html) Cat with 4 frostbitten paws gets new feet made of titanium (search snippet) · [S2](https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet) Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)
+Sources: [S1](https://www.livescience.com/cat-titanium-prosthetic-paws.html) Cat with 4 frostbitten paws gets new feet made of titanium · [S2](https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet) Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)
 
 ### Patient-specific titanium skull roof with porous edge (Utrecht / 3D Systems, husky; representative size)
 
@@ -1102,7 +1102,7 @@ Sources: [S1](https://doi.org/10.1055/s-0042-1758679) Additive manufacturing of 
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://doi.org/10.1055/s-0043-1769011) Additive titanium manufacturing to repair critically sized antebrachial bone defects in tw · [S2](https://www.mdpi.com/1422-0067/23/3/1045) Active materials for 3D printing in small animals: current modalities and future direction
+Sources: [S1](https://doi.org/10.1055/s-0043-1769011) Additive titanium manufacturing to repair critically sized antebrachial bone defects in tw
 
 ### CSIRO 3D-printed titanium racehorse shoe (typical thoroughbred racing plate, representative size)
 

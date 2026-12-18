@@ -2,7 +2,7 @@ slug: rita-leibinger-tta-rapid-cpti-porous-cage
 part: TTA RAPID cage, size 9/16 (Rita Leibinger Medical; laser-melted porous CP titanium tibial tuberosity advancement
   cage)
 catalog_id: rita-leibinger-tta-rapid-cpti-porous-cage
-generated_utc: '2026-12-18T07:09:28Z'
+generated_utc: '2026-12-18T11:08:41Z'
 fidelity:
   grade: C
   reason: 'stated (S1): the 9 mm width and 16 mm depth of size 9/16, the 2.4 mm screws, and a lattice bound on four
@@ -43,8 +43,9 @@ sources:
     date: '2025'
     url: https://northamerica.covetrus.com/Product?sku=078863
     license: copyrighted, cited only
-    used_for: commercially pure titanium powder, 'selective laser sintering' (retailer wording for the laser powder-bed
-      process); sizes 6/13, 7.5/13, 9/16, 12/19 sold
+    used_for: 'commercially pure titanium powder, ''selective laser sintering'' (retailer wording for the laser
+      powder-bed process); sizes 6/13, 7.5/13, 9/16, 12/19 sold. Read as search snippets: the listing renders in
+      JavaScript and its print view returned ''Product Not Found'' on 2026-12-18'
   S4:
     title: 3D printed titanium implants for man's best friend (reprint of a 3D Systems release)
     org: Digital Engineering 24/7

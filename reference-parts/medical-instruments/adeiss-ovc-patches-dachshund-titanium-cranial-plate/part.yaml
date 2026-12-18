@@ -1,7 +1,7 @@
 slug: adeiss-ovc-patches-dachshund-titanium-cranial-plate
 part: Patient-specific titanium skull cap, dachshund (Guelph OVC / ADEISS; typical dachshund skull)
 catalog_id: adeiss-ovc-patches-dachshund-titanium-cranial-plate
-generated_utc: '2026-12-18T03:05:29Z'
+generated_utc: '2026-12-18T11:06:57Z'
 fidelity:
   grade: D
   reason: 'stated: about 70 % of the top of the skull, fit without shaping (S1). The skull size, curvature, thickness
@@ -20,13 +20,13 @@ sources:
     used_for: 'text only; quotes: about 70 per cent of the top surface / asleep for about five hours / fit into
       place perfectly'
   S2:
-    title: Ontario researchers 3D-print piece of new skull for dog with cancer (search snippet)
+    title: Ontario researchers 3D-print piece of new skull for dog with cancer
     org: CBC News / Canadian Press
     date: 2018-09
     url: https://amp.cbc.ca/lite/story/1.4835250
     license: copyrighted
-    used_for: 'search snippet only; quotes: It took two hours to map out the plans and send them to the printer,
-      and within two weeks, the titanium skull cap was ready.'
+    used_for: 'read in full on 2026-12-18; quotes: It took two hours to map out the plans and send them to the printer,
+      and within two weeks, the titanium skull cap was ready'
   S3:
     title: Schedule feasibility and workflow for additive manufacturing of titanium plates for cranioplasty in canine
       skull tumors

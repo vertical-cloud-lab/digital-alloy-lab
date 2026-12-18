@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Robo-turtle receives species' first 3D printed jaw implant](https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/) (3D Printing Industry, 2015-05-14) | copyrighted | text; quotes: the 45-kg turtle / medical-grade titanium |
-| S2 | [Injured sea turtle gets his bite back (search snippet across 2015 NBC/IFLScience/Fox coverage; outlet not pinned)](https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251) (NBC News, 2015-05) | copyrighted | search snippet; quotes: a series of 18 titanium bolts |
+| S2 | [Injured sea turtle gets his bite back](https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251) (NBC News, 2015-05) | copyrighted | read in full on 2026-12-18: CT scans of the skull, a custom-fitted titanium jaw and beak (quote: printed a custom-fitted jaw and beak out of titanium). The 18-bolt count is not in it: it came from a search snippet across other 2015 coverage |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -32,7 +32,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `wid` | 80 mm | est.: beak width at the base | +-25 % |
 | `height` | 32 mm | est.: beak height | +-25 % |
 | `wall` | 3 mm | est.: shell wall | +-1 mm |
-| `n_bolts` | 18 count | S2 (stated, search snippet): a series of 18 titanium bolts | exact |
+| `n_bolts` | 18 count | search snippet across 2015 coverage (a series of 18 titanium bolts); not in S2, read in full | exact |
 | `bolt_hole` | 3 mm | est.: bolt hole diameter | +-0.8 mm |
 | `flange_t` | 5 mm | est.: rear flange thickness | +-1.5 mm |
 

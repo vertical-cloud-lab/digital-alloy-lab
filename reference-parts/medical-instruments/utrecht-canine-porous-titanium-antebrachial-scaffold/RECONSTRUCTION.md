@@ -13,7 +13,6 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Additive titanium manufacturing to repair critically sized antebrachial bone defects in two dogs](https://doi.org/10.1055/s-0043-1769011) (Janssens S, Willemsen K, Magre J, Meij B, VCOT Open 6(1):e75-e83, 2023) | CC BY 4.0 | full text read in Utrecht University's repository copy: both implants press-fit porous Ti-6Al-4V ELI (grade 23), 70 % porous, 500-600 um pores, dodecahedron unit cell, printed on a 3D Systems ProX DMP 320; dog 1's implant 20 mm long and 18 mm wide with two central canals for graft (Fig. 2A photo, Fig. 2D micro-CT), held by two commercial plates; dog 2's defect about 12 mm, its implant a porous bridging part (one graft hole, two holes for 2.4 mm screws) joined to a printed 6-hole 2.7 mm plate on the caudal side, fixed with five 2.7 mm and two 2.4 mm screws (Fig. 4B render, Fig. 5A), polished and HIP-treated |
-| S2 | [Active materials for 3D printing in small animals: current modalities and future directions for orthopedic applications](https://www.mdpi.com/1422-0067/23/3/1045) (Int J Mol Sci 23(3):1045, 2022) | CC BY 4.0 | review text naming the same ulnar implant as selective laser melted porous Ti-6Al-4V |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

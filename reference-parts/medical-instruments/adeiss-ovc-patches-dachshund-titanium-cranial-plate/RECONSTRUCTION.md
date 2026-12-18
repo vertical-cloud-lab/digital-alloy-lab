@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [3-D printing research opens new possibilities for cancer surgeries](https://www.uoguelph.ca/news/archive/2018/09/3d-printing-research-opens-new-possibilities-for-cancer-surgeries) (University of Guelph news, 2018-09-24) | copyrighted | text only; quotes: about 70 per cent of the top surface / asleep for about five hours / fit into place perfectly |
-| S2 | [Ontario researchers 3D-print piece of new skull for dog with cancer (search snippet)](https://amp.cbc.ca/lite/story/1.4835250) (CBC News / Canadian Press, 2018-09) | copyrighted | search snippet only; quotes: It took two hours to map out the plans and send them to the printer, and within two weeks, the titanium skull cap was ready. |
+| S2 | [Ontario researchers 3D-print piece of new skull for dog with cancer](https://amp.cbc.ca/lite/story/1.4835250) (CBC News / Canadian Press, 2018-09) | copyrighted | read in full on 2026-12-18; quotes: It took two hours to map out the plans and send them to the printer, and within two weeks, the titanium skull cap was ready |
 | S3 | [Schedule feasibility and workflow for additive manufacturing of titanium plates for cranioplasty in canine skull tumors](https://doi.org/10.1186/s12917-020-02343-1) (BMC Vet Res 16:180 (James J, Oblak ML, zur Linden AR, et al.), 2020-06-06) | CC BY 4.0 | workflow and plate CAD for 3 dogs (see row adeiss-ovc-canine-cranioplasty-ti64-plate-workflow); quotes: Total planning time was approximately 2 h with a manufacturing time of 2 weeks |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

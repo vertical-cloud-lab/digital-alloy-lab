@@ -18,9 +18,11 @@ S = [
            "2017", "https://doi.org/10.2460/javma.251.5.566", "copyrighted, cited only",
            "abstract only: selective laser melting in Ti-6Al-4V; 6 mandibular cases; screws of appropriate size and "
            "length into the remaining mandible; thermoplastic cutting jig"),
-    Source("S2", "Custom titanium implants a Kiwi first (search snippet)", "Newshub", "2016-04",
-           "https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html",
-           "copyrighted, cited only", "implant for a Doberman's mandible printed in New Zealand (no dimensions)"),
+    Source("S2", "Custom titanium implants a Kiwi first", "Newshub", "2016-04-09",
+           "https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html",
+           "copyrighted, cited only", "archived copy (2024-10-06; Newshub closed in 2024) read in full: a Doberman's jaw "
+           "section replaced by a 3D-printed titanium implant made in New Zealand (no dimensions); quotes: one of only "
+           "eight animals (six dogs, two cats) / selective laser melting instrument"),
 ]
 d = {
     "gap": Dim(60.0, "est.: segmental mandibulectomy length in a large dog (catalog row: 60 mm, not stated)",

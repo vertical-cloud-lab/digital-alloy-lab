@@ -14,7 +14,7 @@ import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source("S1", "Cat with 4 frostbitten paws gets new feet made of titanium (search snippet)", "Live Science (relaying Tomsk Polytechnic University)", "2020-02", "https://www.livescience.com/cat-titanium-prosthetic-paws.html", "copyrighted", "search snippet; quotes: calcium phosphate coating / fused to the cat's leg bones"),
+    Source("S1", "Cat with 4 frostbitten paws gets new feet made of titanium", "Live Science (relaying Tomsk Polytechnic University)", "2020-01-31", "https://www.livescience.com/cat-titanium-prosthetic-paws.html", "copyrighted", "read in full on 2026-12-18; quotes: 3D-printed prosthetics made from titanium / a coating made of calcium phosphate to help mount the titanium implants that were inserted and fused into her leg bones"),
     Source("S2", "Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)", "Fox News", "2020-02", "https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet", "copyrighted", "search snippet"),
 ]
 d = {

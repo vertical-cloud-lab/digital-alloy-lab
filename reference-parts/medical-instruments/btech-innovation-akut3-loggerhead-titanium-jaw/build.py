@@ -14,14 +14,14 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Robo-turtle receives species' first 3D printed jaw implant", "3D Printing Industry", "2015-05-14", "https://3dprintingindustry.com/news/robo-turtle-receives-species-1st-3d-printed-jaw-implant-49051/", "copyrighted", "text; quotes: the 45-kg turtle / medical-grade titanium"),
-    Source("S2", "Injured sea turtle gets his bite back (search snippet across 2015 NBC/IFLScience/Fox coverage; outlet not pinned)", "NBC News", "2015-05", "https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251", "copyrighted", "search snippet; quotes: a series of 18 titanium bolts"),
+    Source("S2", "Injured sea turtle gets his bite back", "NBC News", "2015-05", "https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251", "copyrighted", "read in full on 2026-12-18: CT scans of the skull, a custom-fitted titanium jaw and beak (quote: printed a custom-fitted jaw and beak out of titanium). The 18-bolt count is not in it: it came from a search snippet across other 2015 coverage"),
 ]
 d = {
     "len": Dim(55.0, "est.: beak length of a 45 kg loggerhead (head about 100 mm wide)", "+-25 %"),
     "wid": Dim(80.0, "est.: beak width at the base", "+-25 %"),
     "height": Dim(32.0, "est.: beak height", "+-25 %"),
     "wall": Dim(3.0, "est.: shell wall", "+-1 mm"),
-    "n_bolts": Dim(18, "S2 (stated, search snippet): a series of 18 titanium bolts", "exact", unit="count"),
+    "n_bolts": Dim(18, "search snippet across 2015 coverage (a series of 18 titanium bolts); not in S2, read in full", "exact", unit="count"),
     "bolt_hole": Dim(3.0, "est.: bolt hole diameter", "+-0.8 mm"),
     "flange_t": Dim(5.0, "est.: rear flange thickness", "+-1.5 mm"),
 }

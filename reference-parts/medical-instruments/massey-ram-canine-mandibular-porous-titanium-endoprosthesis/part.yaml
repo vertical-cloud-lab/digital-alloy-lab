@@ -2,7 +2,7 @@ slug: massey-ram-canine-mandibular-porous-titanium-endoprosthesis
 part: Patient-specific porous Ti-6Al-4V mandibular endoprosthesis (Massey University / RAM, canine, mean large-dog
   mandible)
 catalog_id: massey-ram-canine-mandibular-porous-titanium-endoprosthesis
-generated_utc: '2026-12-17T22:50:54Z'
+generated_utc: '2026-12-18T11:07:48Z'
 fidelity:
   grade: D
   reason: 'stated (S1): Ti-6Al-4V by selective laser melting, porous zones, screws into the remaining mandible.
@@ -23,12 +23,14 @@ sources:
     used_for: 'abstract only: selective laser melting in Ti-6Al-4V; 6 mandibular cases; screws of appropriate size
       and length into the remaining mandible; thermoplastic cutting jig'
   S2:
-    title: Custom titanium implants a Kiwi first (search snippet)
+    title: Custom titanium implants a Kiwi first
     org: Newshub
-    date: 2016-04
-    url: https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
+    date: '2016-04-09'
+    url: https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
     license: copyrighted, cited only
-    used_for: implant for a Doberman's mandible printed in New Zealand (no dimensions)
+    used_for: 'archived copy (2024-10-06; Newshub closed in 2024) read in full: a Doberman''s jaw section replaced
+      by a 3D-printed titanium implant made in New Zealand (no dimensions); quotes: one of only eight animals (six
+      dogs, two cats) / selective laser melting instrument'
 dimensions:
   gap:
     value: 60.0

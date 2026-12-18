@@ -22,9 +22,6 @@ S = [
            "micro-CT), held by two commercial plates; dog 2's defect about 12 mm, its implant a porous bridging part "
            "(one graft hole, two holes for 2.4 mm screws) joined to a printed 6-hole 2.7 mm plate on the caudal "
            "side, fixed with five 2.7 mm and two 2.4 mm screws (Fig. 4B render, Fig. 5A), polished and HIP-treated"),
-    Source("S2", "Active materials for 3D printing in small animals: current modalities and future directions for "
-           "orthopedic applications", "Int J Mol Sci 23(3):1045", "2022", "https://www.mdpi.com/1422-0067/23/3/1045",
-           "CC BY 4.0", "review text naming the same ulnar implant as selective laser melted porous Ti-6Al-4V"),
 ]
 d = {
     "pore": Dim(0.55, "S1 (stated 500-600 um pores); drawn at a coarse pitch, see cell", "+-0.05 mm"),

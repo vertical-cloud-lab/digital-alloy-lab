@@ -1,7 +1,7 @@
 slug: btech-innovation-akut3-loggerhead-titanium-jaw
 part: 3D-printed titanium beak prosthesis, loggerhead sea turtle Akut-3 (BTech Innovation; typical 45 kg turtle)
 catalog_id: btech-innovation-akut3-loggerhead-titanium-jaw
-generated_utc: '2026-12-18T03:05:40Z'
+generated_utc: '2026-12-18T11:07:06Z'
 fidelity:
   grade: D
   reason: 'stated: medical-grade titanium, 18 bolts (S2, a search snippet), CT-based design, 45 kg turtle (S1).
@@ -19,13 +19,14 @@ sources:
     license: copyrighted
     used_for: 'text; quotes: the 45-kg turtle / medical-grade titanium'
   S2:
-    title: Injured sea turtle gets his bite back (search snippet across 2015 NBC/IFLScience/Fox coverage; outlet
-      not pinned)
+    title: Injured sea turtle gets his bite back
     org: NBC News
     date: 2015-05
     url: https://www.nbcnews.com/tech/innovation/injured-sea-turtle-gets-his-bite-back-3-d-printed-n362251
     license: copyrighted
-    used_for: 'search snippet; quotes: a series of 18 titanium bolts'
+    used_for: 'read in full on 2026-12-18: CT scans of the skull, a custom-fitted titanium jaw and beak (quote:
+      printed a custom-fitted jaw and beak out of titanium). The 18-bolt count is not in it: it came from a search
+      snippet across other 2015 coverage'
 dimensions:
   len:
     value: 55.0
@@ -50,7 +51,7 @@ dimensions:
   n_bolts:
     value: 18
     unit: count
-    source: 'S2 (stated, search snippet): a series of 18 titanium bolts'
+    source: search snippet across 2015 coverage (a series of 18 titanium bolts); not in S2, read in full
     uncertainty: exact
   bolt_hole:
     value: 3.0

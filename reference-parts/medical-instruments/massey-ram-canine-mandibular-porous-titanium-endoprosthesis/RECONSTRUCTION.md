@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors of the mandible, radius, or tibia: 12 cases (2013-2016)](https://doi.org/10.2460/javma.251.5.566) (Bray JP et al., J Am Vet Med Assoc 251(5):566-579, 2017) | copyrighted, cited only | abstract only: selective laser melting in Ti-6Al-4V; 6 mandibular cases; screws of appropriate size and length into the remaining mandible; thermoplastic cutting jig |
-| S2 | [Custom titanium implants a Kiwi first (search snippet)](https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) (Newshub, 2016-04) | copyrighted, cited only | implant for a Doberman's mandible printed in New Zealand (no dimensions) |
+| S2 | [Custom titanium implants a Kiwi first](https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) (Newshub, 2016-04-09) | copyrighted, cited only | archived copy (2024-10-06; Newshub closed in 2024) read in full: a Doberman's jaw section replaced by a 3D-printed titanium implant made in New Zealand (no dimensions); quotes: one of only eight animals (six dogs, two cats) / selective laser melting instrument |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

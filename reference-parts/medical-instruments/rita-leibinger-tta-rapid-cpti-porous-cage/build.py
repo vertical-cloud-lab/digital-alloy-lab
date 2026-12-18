@@ -33,7 +33,8 @@ S = [
     Source("S3", "TTA Rapid Cage listings (9/16 and 12/19, Titanium)", "Covetrus North America (supplied by "
            "Veterinary Instrumentation)", "2025", "https://northamerica.covetrus.com/Product?sku=078863",
            "copyrighted, cited only", "commercially pure titanium powder, 'selective laser sintering' (retailer "
-           "wording for the laser powder-bed process); sizes 6/13, 7.5/13, 9/16, 12/19 sold"),
+           "wording for the laser powder-bed process); sizes 6/13, 7.5/13, 9/16, 12/19 sold. Read as search snippets: the "
+           "listing renders in JavaScript and its print view returned 'Product Not Found' on 2026-12-18"),
     Source("S4", "3D printed titanium implants for man's best friend (reprint of a 3D Systems release)",
            "Digital Engineering 24/7", "2015-03-11",
            "https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources",

@@ -20,7 +20,9 @@ S = [
            "porous, almost honey-comb structure. The radiograph is scaled here: the implant spans 367 px tip to tip, "
            "so 0.953 mm/px for the stated 350 mm; the film's 3 cm marker reads 33 px (0.906 mm/px), which would make "
            "it 333 mm, 5 % shorter, inside the 'about' of the statement"),
-    Source("S3", "Custom titanium implants a Kiwi first (search snippet)", "Newshub", "2016-04", "https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html", "copyrighted", "search snippet; quotes: selective laser melting instrument"),
+    Source("S3", "Custom titanium implants a Kiwi first", "Newshub", "2016-04-09",
+           "https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html", "copyrighted",
+           "archived copy (2024-10-06; Newshub closed in 2024) read in full; quotes: selective laser melting instrument"),
     Source("S4", "Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors of the mandible, radius, or tibia: 12 cases (2013-2016)", "J Am Vet Med Assoc 251(5):566-579 (Bray JP et al.); abstract read via Europe PMC", "2017", "https://doi.org/10.2460/javma.251.5.566", "copyrighted", "abstract (figures not read); quotes: printed by means of selective laser melting in titanium-6 aluminum-4 vanadium alloy / 6 dogs with mandibular tumors, 5 with tumors of the distal aspect of the radius, and 1 with a tumor in the distal aspect of the tibia / major complications resulted in revision of the implant or amputation of the limb in 5 dogs / at least 3 of these complications were considered a consequence of faulty implant design or manufacturing"),
 ]
 RG = "S2's radiograph, scaled at 0.953 mm/px from the stated 350 mm"
