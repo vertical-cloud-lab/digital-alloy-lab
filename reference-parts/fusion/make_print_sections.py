@@ -131,6 +131,18 @@ SECTIONS = {
          "the face side of the printed block, full size: six 8 mm channels under a 2.4 mm web, opened at both cut "
          "ends; print it face down, in 316L like the original"),
     ],
+    "kaeri-ded-al-bronze-divertor-cooling-mockups": [
+        ("heated-side-11mm", "box", dict(x0=-50, x1=50, y0=-20, y1=20, z0=14.2, z1=25.5), 1.0,
+         "the heated side of the block at full size: the 98 x 35 mm face over both 6 mm bores, opened at the cut ends"),
+    ],
+    "eu-demo-lpbf-tungsten-lattice-limiter-targets": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole 11 mm lattice target at full size: 0.5 mm struts and 0.4 mm pores at FT-1's resolution limit"),
+    ],
+    "diii-d-helicon-am-inconel-stripline-inner-conductor": [
+        ("split-11mm", "box", dict(x0=-55, x1=50, y0=-23.5, y1=23.5, z0=-7.0, z1=4.5), 1.0,
+         "the split of the stand-in conductor with the top of the quarter-wave stub, flat; thin flat conductors only"),
+    ],
 }
 
 

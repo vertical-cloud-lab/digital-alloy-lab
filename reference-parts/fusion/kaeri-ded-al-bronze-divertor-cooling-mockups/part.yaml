@@ -1,0 +1,138 @@
+slug: kaeri-ded-al-bronze-divertor-cooling-mockups
+part: 'KAERI DED aluminum-bronze divertor cooling mock-up (enhanced: integral printed tubes), KoHLT-EB tested'
+catalog_id: kaeri-ded-al-bronze-divertor-cooling-mockups
+generated_utc: '2026-12-18T03:13:15Z'
+fidelity:
+  grade: D
+  reason: only the 98 x 35 mm heated area is stated (S2); the block, the two tubes and their positions are estimated
+    from undimensioned photos (S1 fig. 3).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED
+material: aluminum bronze
+sources:
+  S1:
+    title: Manufacturing and High Heat Load Testing of 3D Printed Divertor Mockups for Nuclear Fusion Reactor (KNS
+      Spring Meeting 2018)
+    org: Korea Atomic Energy Research Institute (KAERI)
+    date: 2018-05
+    url: https://kns.org/files/pre_paper/39/18S-367%EA%B9%80%EC%84%9D%EA%B6%8C.pdf
+    license: copyrighted, cited only
+    used_for: 'DED-printed Al-bronze mock-ups; fig. 3 enhanced mock-up photos (two tubes each end); fig. 4 optimized
+      mock-up with a swirl tape (CAD cut-away); KoHLT-EB: 485 C at 5 MW/m2'
+  S2:
+    title: Fabrication and Qualification Testing of Plasma Facing Components for the Nuclear Fusion Research (KNS
+      Autumn Meeting 2018)
+    org: Korea Atomic Energy Research Institute (KAERI)
+    date: 2018-10
+    url: https://kns.org/files/pre_paper/40/18A-383%EA%B9%80%EC%84%9D%EA%B6%8C.pdf
+    license: copyrighted, cited only
+    used_for: 'table 1: 98 x 35 mm target area, water 0.22 kg/s at 8.5 bar; enhanced and optimized mock-ups to 6.5
+      MW/m2'
+dimensions:
+  heated_len:
+    value: 98.0
+    unit: mm
+    source: 'S2 table 1: target area 98 x 35 mm'
+    uncertainty: +-0
+  heated_w:
+    value: 35.0
+    unit: mm
+    source: 'S2 table 1: target area 98 x 35 mm'
+    uncertainty: +-0
+  block_l:
+    value: 100.0
+    unit: mm
+    source: 'est.: just longer than the 98 mm heated length (S1 fig. 3)'
+    uncertainty: +-10
+  block_w:
+    value: 40.0
+    unit: mm
+    source: 'est.: just wider than the 35 mm heated width'
+    uncertainty: +-5
+  block_h:
+    value: 25.0
+    unit: mm
+    source: 'est.: S1 fig. 3 end view'
+    uncertainty: +-8
+  tube_od:
+    value: 10.0
+    unit: mm
+    source: 'est.: S1 fig. 3, tubes about a quarter of the block width'
+    uncertainty: +-3
+  tube_id:
+    value: 6.0
+    unit: mm
+    source: 'est.: KAERI''s earlier printed-tube design used 6 mm ID and a 2 mm wall (KNS 2016)'
+    uncertainty: +-2
+  tube_pitch:
+    value: 20.0
+    unit: mm
+    source: 'est.: two tubes side by side (S1 fig. 3)'
+    uncertainty: +-5
+  tube_depth:
+    value: 7.0
+    unit: mm
+    source: 'est.: tube axis under the heated face'
+    uncertainty: +-3
+  tube_len:
+    value: 120.0
+    unit: mm
+    source: 'est.: S1 fig. 3, tubes about as long as the block on each side'
+    uncertainty: +-40
+plausible_features:
+- 100 x 40 x 25 mm block
+- two 10/6 mm tubes 20 mm apart, 7 mm under the heated face
+- 120 mm tube stubs at each end
+- the 0.2 mm pad that marks the heated footprint
+pins_down:
+- DED-printed aluminum bronze, tubes printed integral with the block (S1)
+- heated area 98 x 35 mm; water 0.22 kg/s at 8.5 bar; tested to 6.5 MW/m2 in KoHLT-EB (S1, S2)
+still_guessed:
+- every dimension except the heated area
+- the swirl tape of the optimized mock-up (not modeled)
+model:
+  bbox_mm:
+  - 340.0
+  - 40.0
+  - 25.2
+  volume_mm3: 119158.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 318.2
+  stl_triangles: 1548
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.326
+      up_axis: z
+      turn_deg: 19.0
+      footprint_mm:
+      - 331.24
+      - 139.06
+      height_mm: 25.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1052
+      up_axis: y
+      footprint_dia_mm: 340.15
+      height_mm: 40.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0612
+      up_axis: y
+      footprint_dia_mm: 340.15
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.326
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.326x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: kaeri-ded-al-bronze-divertor-cooling-mockups.step
+  stl: kaeri-ded-al-bronze-divertor-cooling-mockups.stl
+  render: render.png
+section_suggestion: a 100 x 40 x 11 mm slab of the heated side with both bores
