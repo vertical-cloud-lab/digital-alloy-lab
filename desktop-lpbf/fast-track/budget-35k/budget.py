@@ -631,11 +631,14 @@ a little from the single prices in the sections below. Prose rounds to the neare
     Sterling's follow-ups of Dec 17 08:31-08:35 UTC): vertical E8 sub-size bars, on the same machine as the T3's flat
     ones. About $600 more now, paid for by the CB 154 bench in place of B1 ($769), one cylinder, the header and the
     KMTS50E brackets (MK-15a/b) waiting:
-    - **Order soon** (ME Orders by Fri Dec 18, or the card by Jan 4): A41-A52, the module plugs, port seals, risers,
-      the tall module's stock, heaters, thermocouple, rod seals and the MK-41 hopper (most are estimates, to be read
-      before ordering), and the BYU piston's screw and rails at 250 and 200 mm (A07, A08) in place of 200 and 150.
-    - **Later:** A40, the dead-leg valve set ($120): `ftctl` strokes the bare plate instead. MK-15a/b and MK-15d wait
-      with the X-VSR20A and MON5.
+    - **Order soon** (ME Orders by Fri Dec 18, or the card by Jan 4): A41-A43 and A45-A52, the module plugs, port
+      seals, the drive's and ports' stock (as drawn in build-modules/cad), the tall module's stock, heaters,
+      thermocouple, rod seals and the MK-41 hopper (several are estimates, to be read before ordering), and the BYU
+      piston's screw and rails at 250 and 200 mm (A07, A08) in place of 200 and 150; mount the screw flipped, the
+      BK10 and the motor at the bottom.
+    - **Later:** A40, the dead-leg valve set ($120): `ftctl` strokes the bare plate instead. A44, 162 mm risers
+      ($144), only if no bench top can take the drive's 141 x 117 mm opening. MK-15a/b and MK-15d wait with the
+      X-VSR20A and MON5.
     - **MK-01, the deck (OSH Cut, Fri Dec 18): order it as drawn.** BYU's shop opens its Ø57 port, with the four M5
       taps and two Ø6 dowel holes, when it makes the tall module in January, and cuts the same port in the box floor.
     - **If the Nilfisk fails its check,** buying the vacuum puts the plan about $2,000 over, and even the Ø40 bed alone

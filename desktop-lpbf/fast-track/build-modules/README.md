@@ -18,12 +18,12 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   One BYU-built screw drive with 120 mm of stroke moves all three. Each module's rod is cut so that its end meets
   the drive's clamp at the same height.
 - **Cost of each piece, bought now:**
-  - the shared interface: **$207**, plus $120 later for a dead-leg purge valve, only if the first swap shows it's
-    needed;
+  - the shared interface: **$215**, plus $264 later: a dead-leg purge valve, only if the first swap shows it's
+    needed, and risers, only if no bench can take the drive's opening;
   - the tall Ø40: **$348**;
   - the T3: **$823**, plus $680 later for the two-cylinder header and the second cylinder;
   - the shallow Ø40: $856, already in the fast-track plan.
-- **All three fit under the cap: about $34,000 with shipping and tax ($33,879), about $1,000 left ($1,121).** The
+- **All three fit under the cap: about $34,000 with shipping and tax ($33,887), about $1,000 left ($1,113).** The
   fast-track branch as merged (PR 557's T3 plan and issue 551's scan controller) stands at $34,951, with $49 left. What
   pays for the tall Ø40 and leaves room:
   - the bench already in CB 154, in place of the $769 one;
@@ -32,9 +32,9 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   - the KMTS50E piston brackets and the AE hold-down wait ($179);
   - the dead-leg valve waits ($120): `ftctl` flushes the tall module's tube by stroking the bare plate in the purge.
 
-  If the CB 154 bench fails its checks, buying the $769 bench still leaves $352.
+  If the CB 154 bench fails its checks, buying the $769 bench still leaves $344.
 - **The Nilfisk check still decides whether any of this fits.** If the lab's vacuum fails its check, buying the
-  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,069). Even the shallow Ø40 alone would be about $1,000
+  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,077). Even the shallow Ø40 alone would be about $1,000
   over ($1,062). So read the Nilfisk's nameplate before ordering, as PR 557 said.
 - **One module for both orientations (a tall T3) loses on every count:**
   - about 1.5 kg of powder per vertical build: three 0.5 kg lots and eight refills of T3's hopper;
@@ -53,6 +53,17 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   - the blank: 104 mm tall, 13 × 8 mm, on a 3 mm base, 3,567 layers at 30 µm.
 
   Three blanks fit in a row on a Ø39.6 plate, with 3.45 mm to the edge.
+- **The CAD ([`cad/`](cad/README.md)) fits the tall module and its port, but not the drive as first planned:**
+  - **The tube** clears the Ø57 port by 2.5 mm a side. At either end of the stroke it touches nothing except the
+    shallow Ø40's overflow cup, MK-16. So the tall well top gets its own slot and cup outside the port, and port
+    plate S gets a boss that keeps MK-16's floor.
+  - **The drive's motor** hangs 157 mm under the bench top, so the bench needs a 141 × 117 mm opening, not a Ø75 hole.
+    The 60 mm risers are dropped; 162 mm risers wait as the last resort.
+  - **The screw kit mounts flipped,** the BK10 and the motor at the bottom: there's no room for the motor above a BK10
+    at the box.
+  - **The gland cap's purge port** goes on its underside, plugged, so the module lifts out upward.
+  - **The rod** is 137 mm free, not 159, so its buckling margin is larger (14.7 kN). Its bore holds 13 mL of air that
+    the purge can't sweep, so pot its top end.
 - **Cylinders:** FT-1's own cylinder is the third in the inert-gas booth. The industrial hygienist's Oct 8 rule allows
   two, not manifolded, so **ask now**. The Macurco OX-6 room monitor (S4) is already in the now total. It is the
   likely condition, so order it with the first cylinder, not in "wait". No new stand: the third spot takes FT-1's
@@ -87,7 +98,7 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
 <!-- BEGIN pieces -->
 | piece | bought now | what it is | made at BYU (labor, outside the cap) |
 |---|---:|---|---|
-| shared interface | $207 now + $120 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), risers if the bench can't be cut; the dead-leg purge valve waits (`ftctl` strokes the bare plate instead) | drive frame, rod clamp, port plate T, risers |
+| shared interface | $215 now + $264 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails) hung beside the well, a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), a 141 x 117 mm opening in the bench top for the drive; the dead-leg purge valve and the 162 mm risers (only if no bench can be cut) wait | drive frame, carriage arm, rod clamp, port plates T and S, the bench opening |
 | Ø40 shallow (in PR 557) | $856 | Xometry's MK-03 well, MK-04 heater plate, MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |
 | tall Ø40 (new) | $348 | a 6061 well with a Ø52 tube bored Ø40.00 through (150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 4 cartridges, a thermocouple, the MK-41 hopper (about 275 cm3) | well and tube, plate, discs, gland cap |
 | T3 (in PR 557) | $823 now + $680 later | Xometry's MK-24-S block, the T3 stock and hardware (F1t), 8 cartridges, the 86 L/min regulator and flowmeter, the hopper set; the header and second cylinder wait | platen, substrates, nozzle and collector (37-83 h) |
@@ -104,14 +115,14 @@ Jan 5; most are estimates, to be read before ordering):
 | A40 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | later: 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
 | A41 | interface | Build-module interface: module plugs for the carriage side and the shallow Ø40's and T3's module sides, each 3 | 49.96 | Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,64 |
 | A42 | interface | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-r | 40.00 | estimate |
-| A43 | interface | Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod  | 45.78 | Speedy Metals product pages, read from the runner Dec 18 00:12 UTC: 1/2 x 4 $2.18 per inch (12 in. $26.16), 1/ |
-| A44 | interface | Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench t | 55.50 | Speedy Metals product page, read from the runner Dec 18 00:12 UTC: 2 in. square $3.70 per inch, 15 in. (six 60 |
+| A43 | interface | Build-module interface: 6061 stock for the tall drive and the ports, as drawn in build-modules/cad: 1/2 x 4 in | 109.27 | Speedy Metals product pages, read from the runner Dec 18: 1/2 x 4 $2.18 per inch (00:12 UTC; 30 in. $65.40), 1 |
+| A44 | interface | Build-module interface: six 162 mm risers under the base rails and the front gantry posts' feet, only if neith | later: 144.30 | Speedy Metals product page, read from the runner Dec 18 00:12 UTC: 2 in. square $3.70 per inch, 39 in. (six 16 |
 | A45 | v40 | Tall Ø40 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its Ø52 tube, bored Ø40.00 thr | 79.45 | bom-full B0560: $11.35 per in. |
 | A46 | v40 | Tall Ø40 module: 6061 2-1/2 in. round bar, 4 in., for its Ø39.6 heater plate, ten Ø39.6 substrates and the gla | 19.24 | bom-full B0556: $4.81 per in. |
 | A47 | v40 | Tall Ø40 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565) | 7.32 | bom-full B0565: $0.61 per in. |
 | A48 | v40 | Tall Ø40 module: 4 cartridge heaters, 24 V 50 W, Ø6 x 20 mm (2 in the plate, 2 in the well top), as B0149 | 80.00 | order rows B0149: $20.00 each |
 | A49 | v40 | Tall Ø40 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6) | 45.00 | bom-full B0202: $45.00 |
-| A50 | v40 | Tall Ø40 module: 2 AS568-112 FKM rod seals for the gland cap, its 1/8 NPT purge-port fitting, and 0.5 m of 3 m | 20.00 | estimate; the O-rings are B0199 ($0.26 each at MSC) |
+| A50 | v40 | Tall Ø40 module: 2 AS568-112 FKM rod seals for the gland cap, a 1/8 NPT flush plug for its purge port (on the  | 20.00 | estimate; the O-rings are B0199 ($0.26 each at MSC) |
 | A51 | v40 | Tall Ø40 module: MK-41 hopper, about 275 cm3 (40 mm in x, 46 mm in y at the blade, widening above the nozzle a | 75.00 | estimate: the T3 hopper set MK-28 is $58.64 |
 | A52 | v40 | Tall Ø40 module: its module plug (3 Powerpole pairs: 3 red 1327, 3 black 1327G6, 6 PP15 1332 contacts; 2 Labfa | 21.53 | Mouser and Digi-Key APIs Dec 18 00:00 UTC, as A41 ($16.53 of connectors); the wire $5.00 (estimate) |
 <!-- END lines -->
@@ -140,24 +151,24 @@ eBay buys):
 | variant | now: hardware + known shipping + tax | under $35,000? | if the Nilfisk fails its check (+$3,190 for the vacuum) |
 |---|---:|---|---|
 | fast-track as merged (PR 557's shallow Ø40 + T3, issue 551's scan controller) | $34,951 | yes, $49 left | **no, $3,141 over** |
-| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,879 | yes, $1,121 left | **no, $2,069 over** |
-| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,648 | yes, $352 left | **no, $2,838 over** |
-| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,427 | yes, $1,573 left | **no, $1,617 over** |
+| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,887 | yes, $1,113 left | **no, $2,077 over** |
+| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,656 | yes, $344 left | **no, $2,846 over** |
+| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,435 | yes, $1,565 left | **no, $1,625 over** |
 | V3: shallow Ø40 + T3 now, tall Ø40 later (fast-track with the offsets) | $33,325 | yes, $1,675 left | **no, $1,514 over** |
 | V0: shallow Ø40 alone, with the offsets (the fallback) | $32,873 | yes, $2,127 left | **no, $1,062 over** |
-| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,325-$35,925 | only at the low end | **no** |
+| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,333-$35,933 | only at the low end | **no** |
 <!-- END variants -->
 
-- **V1 is the recommendation.** It keeps about $1,000 of headroom ($1,121), and $352 if the bench has to be bought.
-- **V2 (T3 later)** would keep about $1,500 ($1,573). It gives up the flat bars until the next budget, and saves only
+- **V1 is the recommendation.** It keeps about $1,000 of headroom ($1,113), and $344 if the bench has to be bought.
+- **V2 (T3 later)** would keep about $1,500 ($1,565). It gives up the flat bars until the next budget, and saves only
   the T3's $823 now, less the Ø40's own gas line that comes back without it.
 - **V3** is the fast-track plan with the offsets: it has no vertical bars.
 - **V0, the shallow Ø40 alone,** is the fallback, but if the Nilfisk fails even it is about $1,000 over.
 - **V4, one tall T3 for both,** is over the cap at the high end of the EDM estimate. It also brings back the header
   and the second cylinder (+$680) for every vertical build.
 - **Issue 552's piston and hopper board isn't in these totals yet.** Its own cap check
-  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,027 with the board, $34,096 with the 24 V branch
-  fuses too, so $904 left.
+  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,035 with the board, $34,104 with the 24 V branch
+  fuses too, so $896 left.
 - **Other offsets still open,** if a price comes in high:
   - 2 assembled scan controller boards and 3 bare ones in place of 5 assembled (about $140, issue 551);
   - the BYU-built control cabinet enclosure ($172-292 less);
@@ -173,7 +184,7 @@ A module is everything above the drive's clamp:
 
 - the well;
 - its plate stack: the substrate, the heater plate with its cartridges, and its thermocouple;
-- its rod, with the pigtail potted in it;
+- its rod, with the pigtail potted in it at both ends;
 - the seal where it passes the box floor: port plate S or T;
 - for the tall Ø40, its own hopper (MK-41).
 
@@ -202,14 +213,19 @@ The machine keeps:
 (Crydom D1D20, 20 A) and the limit controller for the T3's 16.7 A (H2b), and every module draws less. One 20 A fuse
 in the heater line covers all three.
 
-### The shared interface ($207 now, $120 later)
+### The shared interface ($215 now, $264 later)
 
 1. **Drive.** The BYU-built screw piston (A07-A16) gets a 250 mm SFU1204 screw (A07, was 200 mm) and 200 mm MGN12
-   rails (A08, was 150 mm). That gives about 150 mm of travel with the nut and the BK10/BF10 supports, which covers the
-   tall module's 120 mm plus over-travel switches.
+   rails (A08, was 150 mm). The CAD ([`cad/`](cad/README.md)) has 149.3 mm between the hard stops: the tall module's
+   120 mm, 22 mm over the top and 7.3 mm under the bottom.
 
-   The screw sits beside the tall tube, with its BK10 support near the box underside. A carriage arm reaches under
-   the tube to a **quick rod clamp**: a split collar on the rod end, 20 mm tall in place of the 40 mm rod-end block.
+   The screw sits 72 mm beside the tall tube, on a tower plate hung from both support rails by a hanger plate (A43).
+   A one-piece carriage arm reaches under the tube to a **quick rod clamp**: a split collar on the rod end, 20 mm tall
+   in place of the 40 mm rod-end block.
+
+   **Mount the kit flipped:** the BF10 at the top, 7 mm under the box, and the BK10 with the motor at the bottom.
+   There's no room for the motor above a BK10 at the box. This keeps the kit's standard ends, at the same depth as the
+   CAD's drawing, which put the motor at the BF10 end. The motor then hangs 157 mm under the bench top (item 6).
 
    Every module's rod is cut so that its end is at the clamp's top position when its plate is at the top of its
    stroke. The shallow modules use only the top 20 mm of the drive's travel.
@@ -217,10 +233,15 @@ in the heater line covers all three.
    The X-VSR20A (20 mm of travel) can never drive the tall module. It stays in "later" only as the shallow modules'
    upgrade, if the BYU drive's steps fall short. MK-15a/b, the brackets drawn for the KMTS50E, wait with it.
 2. **The floor port.** A Ø57 hole through the deck (MK-01) and the box floor, with four tapped holes and two dowel
-   holes around it. Make it a drawing change before MK-01 is ordered and before BYU cuts the box. Each module type
-   seals the port from below:
-   - **port plate S:** MK-07, the rod gland plate, redrawn as a Ø100 flange with a face O-ring;
-   - **port plate T:** a 6061 ring with two radial FKM O-rings on the tall tube's Ø52.
+   holes around it. MK-01 is ordered as drawn. BYU's shop cuts the port in January, in the deck and in the box
+   floor. Each module type seals the port from below:
+   - **port plate S:** MK-07, the rod gland plate, redrawn as a Ø100 flange with a face O-ring. It also gets **a boss
+     that fills the port up to the floor of the deck's pocket**. The port takes 47 % of the floor under MK-16, the
+     shallow Ø40's overflow cup, so without the boss the cup loses its floor (the CAD).
+   - **port plate T:** a 6061 ring, Ø100 × 20, with two radial FKM O-rings on the tall tube's Ø52. It can't pass the
+     port, so it comes off downward.
+   - **The tall module's overflow:** MK-03's slot (x 22-29 mm) would land on the tube's wall, and MK-16 clashes with
+     the tube (1,079 mm³). The tall well top (MK-40) gets its own slot and cup outside r 28.5, the port's edge.
 3. **The module plug** (A41, A52). The heater and thermocouple pigtail already leaves through the hollow rod's lower
    end, outside the gas boundary. It gets a plug on the carriage:
    - three Anderson Powerpole PP15/45 pairs, dovetailed into one six-pole block so that the ID pair can never meet a
@@ -234,6 +255,9 @@ in the heater line covers all three.
    Powerpole crimper. If the lab has none, a third-party ratchet crimper for PP15/30/45 is well under $100 (estimate,
    not in the lines); Anderson's own hand tools are about $375 (Mouser, Dec 18).
 4. **The dead-leg flush.** Under the tall module's plate, at the top of the stroke, is 0.14 L of air after a swap.
+   The CAD gives 0.138 L around the rod. It also finds 13 mL inside the rod: the bore opens under the plate through
+   the lead grooves and is closed at the potted plug. The strokes don't sweep that pocket, so pot the rod's top end
+   around the leads too, as at the bottom.
    Mixed into the box's 23.5 L, that would be about 1,200 ppm O₂. `ftctl` flushes it in the purge, with the plate
    bare, once the box reads below 1.5 % O₂: it strokes the plate to 2 mm off the gland cap and back three times. Each
    stroke down pushes the gas under the plate out through the rope wiper into the box being purged, and each stroke
@@ -249,10 +273,18 @@ in the heater line covers all three.
    the powder at 26 mm/s and lift the bed.
 5. **Locating and clamping.** Every well sits on the same Macor standoffs on the deck with the same screws, so the
    powder plane is the same for all three. The port plates use two Ø6 dowels and four M5 screws.
-6. **Under the bench top.** At the bottom of the tall stroke, the rod clamp's underside is at z = −302 mm (with the
-   40 mm block, −322). The bench top is at −272.6, so the clamp ends 29 mm below it. Two ways to make room:
-   - a Ø75 hole through the bench top under the rod, if the CB 154 bench can be cut;
-   - six 60 mm risers (A44, $35) under the base rails and the front gantry posts' feet.
+6. **Under the bench top.** The first pass checked only the rod clamp, which ends 29 mm under the bench top
+   (z −272.6) at the bottom of the stroke. The CAD found that the drive itself goes much deeper:
+   - the BF10 sits 49 mm below the bench top;
+   - the coupler 81 mm;
+   - the tower plate and motor bracket 89 mm;
+   - the motor 157 mm.
+
+   So a Ø75 hole and the 60 mm risers first priced aren't enough. The drive needs **a rectangular opening of at least
+   141 × 117 mm through the bench top** (x −112 to +29 and y ±59 about the well's axis), with about 160 mm clear below
+   it. Through it, the motor stays 244 mm clear of the bought bench's frame. If neither the CB 154 bench nor the
+   bought bench's maple top can be cut, the fallback is 162 mm risers (A44, later, $144). They come last because
+   raising the machine that far lowers its head-to-bed mode.
 
 ### The swap
 
@@ -261,8 +293,13 @@ Swaps happen cold. Each takes about 30 min, plus the purge.
 1. **Clear the bed.** With the plate under 50 °C and the box open, vacuum the powder out (NFPA 484 vacuum).
 2. **Release the module.** Unscrew the well from the standoffs. From below, open the rod clamp, unplug the module and
    take out the four port-plate screws.
-3. **Take it out.** The plate stack passes the Ø57 port. A shallow module's plate, rod and port plate S come out
-   downward. The tall module comes out upward.
+3. **Take it out.** The plate stack passes the Ø57 port.
+   - **A shallow module:** drive the arm to the bottom first, so there is 217 mm under the box for its 187 mm of plate
+     stack and rod. Its plate, rod and port plate S then come out downward, then sideways toward +x, away from the
+     drive (arithmetic, not swept).
+   - **The tall module:** it comes out upward. It must rise 129 mm, and nothing touches up to 140 mm (the CAD's sweep).
+     That holds only because its gland cap's purge port is on the cap's underside, plugged (A50): a radial fitting
+     hits the box floor at 90 mm. Port plate T can't pass the port, so it comes off downward afterward.
 4. **Fit the new module.**
    - Seat its well on the standoffs.
    - Fit its port plate, its rod in the clamp and its plug.
@@ -377,14 +414,17 @@ layer. It includes the purge (the Ø40's CFD, or T3's allowance) and the cool-do
 
 - **The well:**
   - the tube's bottom is at −147 mm, and the gland cap's bottom at −159;
-  - 94 mm of tube hang under the box (underside −64.61).
+  - 82 mm of tube hang under the box (underside −64.61), 94 mm with the gland cap.
 - **The drive:**
   - the rod clamp's top is at −162 at the top of the stroke;
-  - its bottom is at −302 at the bottom of the stroke: 29 mm under the bench top, hence the hole or the risers.
+  - its bottom is at −302 at the bottom of the stroke: 29 mm under the bench top. The drive's static parts go
+    deeper, to 157 mm for the motor, hence the bench opening (interface item 6).
 
 **Checks:**
 
-- **Rod buckling and stiffness.** The rod is 1/2 in. × 0.035 in. 304 tube, with 159 mm free under the plate.
+- **Rod buckling and stiffness.** The rod is 1/2 in. × 0.035 in. 304 tube, with 159 mm free under the plate. The
+  CAD has 137 mm free, from the plate's underside to the collar's top, and 14.7 kN, so the numbers below are
+  conservative.
   - Buckling as a fixed-free column: 10.9 kN, against T3's worst piston load of 62 N with two O-rings (176×).
   - Compression under that load: 1.5 µm.
   - Heat matters more than load: 100 K over the rod's top 50 mm grows it 86 µm. Let the plate reach temperature
@@ -529,8 +569,9 @@ finds the head-to-bed mode near the modeled 30-35 Hz. Welded steel is the fix if
    - Over 0.02 m/s²: noisy for this frame. Look for the source (a pump on the same slab) or plan the welded frame.
 
    A phone is near its noise floor here. For a firm number, borrow a vibration meter or a piezo accelerometer.
-7. **Room under the bed:** can a Ø75 hole go through the top under the bed? Is there nothing (a drawer, a shelf, a
-   cross rail) within 80 mm below it? If not, use the risers (A44).
+7. **Room under the bed:** can a rectangular opening of at least 141 × 117 mm be cut through the top under the
+   bed, offset toward the drive's side (interface item 6)? Is there nothing (a drawer, a shelf, a cross rail) within
+   160 mm below it? If not, the bought bench's maple top can be cut. The 162 mm risers (A44, later) come last.
 8. **The cylinder spot:** does the booth's third spot have its own restraint at two heights? If so, S22 isn't needed.
 
 If the bench fails 1-5, buy B0004 ($769). The plan stays under the cap (V1b). If the floor fails 6, the bench doesn't
@@ -553,9 +594,16 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
 
 ## Not done yet in this PR
 
-- **The CAD of the interface and the tall module** (in progress, Dec 18): the well, port plate T, the drive and the
-  clamp under the box, and their fit against the box floor, the base frame, the bench and the cover-slide holder.
-  The MK-41 hopper isn't drawn.
+- **Drawings from the CAD's choices** ([`cad/`](cad/README.md) checks fit; it isn't a set of shop drawings):
+  - MK-40's own overflow slot and cup, outside r 28.5;
+  - port plate S's boss;
+  - the tower, hanger and carriage-arm plates;
+  - the rod potted at its top;
+  - a seat for MON5's AE sensor on the arm or the collar (it sat on the old rod-end block).
+
+  The MK-41 hopper isn't drawn. The shallow module's removal downward is worked out by hand, not swept in the CAD.
+- **The drive's stock:** A43 is sized from the CAD's parts. A15's 1/2 × 6 in. bar doesn't make the CAD's 31 mm rail
+  bases, so re-cut the drive's stock list (A15, A43) from the drawings before ordering.
 - **No new FE run.** The issue 409 cases above already answer "frame or bench" and "one plate under both"; a case
   with the front posts bolted to extended base rails would land between the 35.6 and 37.2 Hz cases.
 - **Most new lines are estimates** (A40, A42, A50, A51, and the wire in A52), as are the length changes to A07 and

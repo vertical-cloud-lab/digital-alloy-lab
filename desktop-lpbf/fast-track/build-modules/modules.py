@@ -495,10 +495,11 @@ def md_pieces(res):
     p = res["pieces"]
     lines = ["| piece | bought now | what it is | made at BYU (labor, outside the cap) |", "|---|---:|---|---|"]
     lines.append(f"| shared interface | {u(p['interface']['now'])} now + {u(p['interface']['later'])} later | one BYU "
-                 "screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box "
-                 "floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two "
-                 "thermocouples, an ID resistor), risers if the bench can't be cut; the dead-leg purge valve waits "
-                 "(`ftctl` strokes the bare plate instead) | drive frame, rod clamp, port plate T, risers |")
+                 "screw drive with 120 mm of stroke (250 mm screw, 200 mm rails) hung beside the well, a Ø57 port "
+                 "through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two "
+                 "heater zones, two thermocouples, an ID resistor), a 141 x 117 mm opening in the bench top for the "
+                 "drive; the dead-leg purge valve and the 162 mm risers (only if no bench can be cut) wait | drive "
+                 "frame, carriage arm, rod clamp, port plates T and S, the bench opening |")
     lines.append(f"| Ø40 shallow (in PR 557) | {u(p['d40']['now'])} | Xometry's MK-03 well, MK-04 heater plate, "
                  "MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |")
     lines.append(f"| tall Ø40 (new) | {u(p['v40']['now'])} | a 6061 well with a Ø52 tube bored Ø40.00 through "
