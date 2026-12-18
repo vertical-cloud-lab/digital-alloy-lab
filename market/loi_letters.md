@@ -14,12 +14,11 @@ signature); only the body is written out here.*
 ## P1-injector: printed injector cores
 
 **Fits:** rocket engine and thruster makers that print engine hardware, and launch companies that buy their engines.
-Top targets: Ursa Major (Berthoud, CO), Sierra Space (Louisville, CO), Phantom Space (Tucson, AZ; it buys its
-engines, so pick "buys" in the first paragraph), Agile Space Industries (Durango, CO; its 2024 patent application
-covers printed thruster injectors, but its stands burn hypergolic propellants, so ask for CT or cold-flow checks
-rather than a hot-fire). Whether Ursa Major and Sierra Space print their injectors is not public; ask on the call.
-For NASA Marshall, which made the PC020, use the variant at the end. No Utah maker of liquid-engine injectors was
-found.
+Top targets: Ursa Major (Berthoud, CO), Sierra Space (Louisville, CO), Phantom Space (Tucson, AZ; it buys its engines,
+so pick "buys" in the first paragraph), Agile Space Industries (Durango, CO; it prints its own injectors, per its site
+and a 2024 patent application, but its stands burn hypergolic propellants, so ask for CT or cold-flow checks rather
+than a hot-fire). Whether Ursa Major and Sierra Space print their injectors is not public; ask on the call. For NASA
+Marshall, which made the PC020, use the variant at the end. No Utah maker of liquid-engine injectors was found.
 
 [Organization] [designs and builds / buys] [liquid rocket engines / thrusters] whose injectors are [printed in
 nickel alloys / candidates for printing]. We have read the summary of "[proposal title]", in which BYU's Vertical
@@ -53,11 +52,12 @@ technical review or test time, if the center can offer either. No purchase langu
 ## P2-tank: printed titanium tank walls and vanes
 
 **Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it co-designed and
-qualified the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank
-with Velo3D", name the two items its paper left for later (vane expulsion, and a hydrazine compatibility test, for
-which printed coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for
-others), Agile Space Industries (Durango, CO; its tanks are machined titanium piston types, not vane PMDs, so offer
-printed domes or walls), Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO).
+qualified the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank with
+Velo3D", name the two items its paper left for later (vane expulsion, and a hydrazine compatibility test, for which
+printed coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for others),
+Agile Space Industries (Durango, CO; its tanks are machined piston types, not vane PMDs, and its products page says
+aluminum where its 2024 patent application says titanium, so ask which alloy and offer printed titanium domes or
+walls), Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO).
 
 [Organization] builds [ESPA-class spacecraft / propulsion systems] that carry hydrazine or green-propellant
 tanks. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test
