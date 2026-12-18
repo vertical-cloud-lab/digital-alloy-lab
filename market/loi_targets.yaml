@@ -379,14 +379,18 @@ targets:
       Printed LOX/H2 main-injector face as used in the RL10 (test article: LPBF shear-coax injector face core (36 mm,
       12 coax elements, 0.35 mm annular gaps), modeled on NASA MSFC's 1.2K lbf LOX/GH2 PC020 injector)
     letter_volume_hint: >-
-      116 RL10E-1 engines on ULA's latest contract, two per Vulcan upper stage (Nov 2024): https://l3harris.com/newsroom/press-release/2024/11/l3harris-delivers-new-generation-rl10-rocket-engines
-      ; ULA targets 18 to 22 launches of its two rockets (Atlas V and Vulcan) in 2026 (Feb 2026): https://aviationweek.com/space/commercial-space/ula-sees-bright-future-18-22-launches-2026
+      116 RL10E-1 engines on ULA's latest contract, two per Vulcan upper stage (Nov 2024):
+      https://l3harris.com/newsroom/press-release/2024/11/l3harris-delivers-new-generation-rl10-rocket-engines ; ULA
+      had targeted 18 to 22 launches of Atlas V and Vulcan in 2026 (Feb 2026):
+      https://aviationweek.com/space/commercial-space/ula-sees-bright-future-18-22-launches-2026 , but Vulcan flew
+      only twice in 2026 and is grounded after losing its 15 Nov payload, with no return date (Nov 2026):
+      https://aviationweek.com/space/launch-vehicles-propulsion/ulas-vulcan-rocket-grounded-third-time
     letter_qualification_route: Through the engine OEM's RL10 qualification and acceptance; NASA-STD-6030 for NASA missions
     letter_they_provide: Statement of need and volume; requirements flow down through Rocketdyne
     likelihood: 2
     likelihood_reason: >-
       Large buyer that does not make injectors; a letter would likely route through Rocketdyne, the RL10's maker since
-      Aug 2026 (formerly part of L3Harris).
+      Aug 2026 (formerly part of L3Harris); Vulcan has been grounded since a failed launch in Nov 2026.
     value: 3
     value_reason: >-
       Credible end user with RL10 demand; it buys the engines from their maker rather than making injectors.
@@ -399,13 +403,18 @@ targets:
     - https://aiaa.org/2026/03/09/nasa-taps-ulas-centaur-v-to-power-future-sls-upper-stage/
     - https://aviationweek.com/space/commercial-space/ula-sees-bright-future-18-22-launches-2026
     - https://en.wikipedia.org/wiki/RL10
+    - https://aviationweek.com/space/launch-vehicles-propulsion/ulas-vulcan-rocket-grounded-third-time
     notes: >-
       NASA picked Centaur V as the SLS upper stage from Artemis IV, no earlier than early 2028 (AIAA, Mar 2026),
       adding RL10 demand. ULA's longtime CEO left in 2025-26 (Aviation Week, Feb 2026). Corrected: the 2026 launch
       target covers Atlas V and Vulcan together, not 16 to 18 Vulcan launches. Removed the BE-4 claim (no page read).
       Open: whether ULA holds any injector data or test hardware. The RL10 business passed from L3Harris to
       Rocketdyne, majority-owned by AE Industrial, in Aug 2026 (see the Rocketdyne row); the Nov 2024 contract figure
-      is from L3Harris's release.
+      is from L3Harris's release. Vulcan in 2026 (Aviation Week, 25 Nov 2026): its 12 Feb launch had a solid-booster
+      problem that grounded it for nine months, and its return to flight on 15 Nov failed about 10 minutes after
+      liftoff, which ULA put down to inadequate fuel supply to the first stage's BE-4 engines, not their performance;
+      the shorter, LEO-optimized Centaur V could not make up the loss. The RL10s were not blamed. The Space Force had
+      already moved six national security missions to SpaceX, and the return-to-flight date is uncertain.
   - part_id: P1-injector
     target: NASA Marshall Space Flight Center
     short_name: NASA Marshall
@@ -567,6 +576,7 @@ targets:
     - https://www.airandspaceforces.com/private-investors-buy-l3harris-space-propulsion-business/
     - https://www.rocketdyne.com/about
     - https://www.rocketdyne.com/capabilities
+    - https://aviationweek.com/space/launch-vehicles-propulsion/ulas-vulcan-rocket-grounded-third-time
     notes: >-
       Maus spoke for Aerojet Rocketdyne in 2023 on the RL10's additively manufactured injector and chamber; Maus's
       role after the 2026 sale was not checked. AE Industrial bought a majority stake (L3Harris keeps 40% and the
@@ -575,7 +585,9 @@ targets:
       propulsion (the upper-stage engine) in Jupiter, FL, additive manufacturing in Daytona Beach, FL, in-space
       propulsion in Redmond, WA, electronics in Mason, OH and power in Los Angeles; West Palm Beach is from the
       2023-2024 sources. The 60% figure is implied by L3Harris's 40% stake. Open: whether the RL10's injectors are
-      printed in-house at Daytona Beach (Aerojet printed chambers there).
+      printed in-house at Daytona Beach (Aerojet printed chambers there). RL10 demand: Vulcan, which flies two per
+      upper stage, was grounded again after its 15 Nov 2026 failure, which ULA traced to the first stage's fuel
+      supply, not the RL10s (Aviation Week, 25 Nov 2026).
   - part_id: P1-injector
     target: Rocket Lab
     unit_or_program: Rutherford (Electron) and Archimedes (Neutron) engine production
