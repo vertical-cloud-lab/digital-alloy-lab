@@ -95,10 +95,11 @@ prints its Frenzy turbojets' fuel nozzles and manifold into one center-frame par
 is a printed fuel nozzle for a small expendable engine, whose volume follows engine output (it expects 3,000 to 5,000
 engines in 2027); Parker Aerospace's fuel-nozzle division and AA TECH, its joint venture with GE, which builds LEAP
 nozzles around GE's printed tips (Parker's 2023 patent claims an airblast nozzle printed in one piece); regionally,
-Williams International (Ogden, UT), Woodward (Fort Collins, CO) and Honeywell Aerospace (Phoenix, AZ); and Solar
-Turbines, which engine-tested a printed injector interchangeable with its production one (2024), for a DOE proposal.
-Williams's FJ44 uses a rotating fuel nozzle, so for Williams widen "fuel-nozzle tips" to printed combustor and
-fuel-system parts.
+Williams International (Ogden, UT), Woodward (Fort Collins, CO), Boom Supersonic (Denver, CO), which rig-tests its
+own prototype fuel nozzle for the engine whose technology also drives its 42 MW Superpower turbine, and Honeywell
+Aerospace (Phoenix, AZ); and Solar Turbines, which engine-tested a printed injector interchangeable with its
+production one (2024), for a DOE proposal. Williams's FJ44 uses a rotating fuel nozzle, so for Williams widen
+"fuel-nozzle tips" to printed combustor and fuel-system parts.
 
 [Organization] [makes fuel nozzles / builds gas-turbine engines / overhauls engines] for [engines or fleet]. We
 have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print fine-featured

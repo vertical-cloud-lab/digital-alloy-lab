@@ -41,13 +41,13 @@ lab to its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-73 targets, 53 of them at 49 companies; 42 in Utah or the Intermountain West; 22 with a named public speaker; 59 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+74 targets, 54 of them at 50 companies; 43 in Utah or the Intermountain West; 22 with a named public speaker; 60 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `P1-injector` (14) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
 | `P2-tank` (13) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
-| `P3-fuelnozzle` (10) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
+| `P3-fuelnozzle` (11) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Boom Supersonic (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
 | `P6-horn` (15) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
@@ -74,9 +74,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about. Nationally, Moog has printed and
   tested a titanium tank with its diaphragm built in (no flight announced).
-- **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, and Woodward
-  builds nozzles in Michigan. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's printed tips, and
-  Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
+- **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, Woodward
+  builds nozzles in Michigan, and Boom (Denver) rig-tests its own prototype nozzle for an engine whose technology
+  also drives its 42 MW Superpower turbine. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's
+  printed tips, and Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still does. Utah's titanium
   shops form and machine; Wichita State's NIAR leads the L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is at Hill: the F-22 depot, the program office's leads and RAPID. KIHOMAC (Layton) and Kitco
@@ -137,7 +138,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 346 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 350 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.

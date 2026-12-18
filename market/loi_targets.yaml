@@ -1756,6 +1756,63 @@ targets:
       feature sizes and flow tests, which the articles don't give. The 2026 Businesswire releases returned 403 and
       were not read; the Cincinnati facts are from the Defense Post.
   - part_id: P3-fuelnozzle
+    target: Boom Supersonic
+    unit_or_program: >-
+      Symphony engine for the Overture airliner, and Superpower, a 42 MW natural gas turbine that the same technology
+      drives
+    location: Denver, Colorado (headquarters)
+    region: intermountain-west
+    target_type: engine-oem
+    relation_to_part: >-
+      designs and tests: fired its prototype combustor in Oct 2025 on a custom-built rig that tests the effectiveness
+      and durability of a prototype fuel nozzle, and has since run dozens of combustion tests on the nozzle (its 2025
+      review). It prints test hardware for Symphony's sprint core in-house (193 parts in Haynes 282 on a four-laser
+      EOS printer, turbine blades and vanes among them, none meant to fly; Jun 2025), and says the same technology
+      drives Superpower (Dec 2025).
+    role_to_approach: Combustor or fuel-system design lead, or head of additive manufacturing
+    email_hook: >-
+      Boom rig-tested its own prototype fuel nozzle in 2025 and prints its test hardware in Haynes 282, so you know
+      what limits a printed nozzle.
+    gain: >-
+      Quick small-lot prints of prototype nozzle tips and swirlers in new alloys for its combustion rig, with in-situ
+      monitoring data, without tying up its own printer.
+    letter_part: >-
+      Printed fuel-nozzle tip and swirler for a new engine and its 42 MW turbine (LEAP CoCr tip and Delavan patent tip
+      as reference)
+    letter_volume_hint: >-
+      About 250 MW of Superpower turbines (42 MW each) to deliver in 2027 and 1 GW targeted for 2028 (its CEO, Sep
+      2026): https://techcrunch.com/2026/09/25/crusoe-abandons-1-25b-plan-to-use-boom-turbines-at-ai-data-centers/ ;
+      total turbine production planned to pass 4 GW a year by 2030 (Dec 2025):
+      https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers
+    letter_qualification_route: >-
+      For Superpower, its own combustion rig and core tests (a stationary turbine has no FAA step); for Symphony, the
+      engine's FAA type certificate, with AC 33.15-3 for powder-bed material; SAE AMS7003 for the process
+    letter_they_provide: Nozzle requirements, combustion rig tests, design review
+    likelihood: 4
+    likelihood_reason: >-
+      Regional (Denver) startup that designs and rig-tests its own fuel nozzle and prints test parts in-house; it lost
+      its turbine launch customer in Sep 2026.
+    value: 3
+    value_reason: >-
+      Designs and rig-tests a fuel nozzle for a new engine whose technology also drives a 42 MW turbine, but has no
+      production yet.
+    confidence: verified
+    sources:
+    - https://boomsupersonic.com/flyby/boom-year-in-review-2025
+    - >-
+      https://boomsupersonic.com/flyby/turning-powder-into-power-how-boom-is-using-3d-printing-to-accelerate-symphony-engine-testing
+    - https://boomsupersonic.com/press-release/boom-supersonic-to-power-ai-data-centers
+    - https://techcrunch.com/2026/09/25/crusoe-abandons-1-25b-plan-to-use-boom-turbines-at-ai-data-centers/
+    notes: >-
+      Its Jun 2025 post says the sprint core's printed parts are for testing and will be replaced by conventionally
+      made parts on the final Symphony engine, so no printed production nozzle is public; the prototype nozzle's
+      process and alloy are not stated. The post names the lead of Boom's additive manufacturing, who speaks on
+      printed turbine parts rather than nozzles, so the row gives roles only. Crusoe, the launch customer for 29
+      Superpower turbines (1.21 GW, Dec 2025), ended the partnership on 25 Sep 2026 (TechCrunch); Boom's CEO said
+      other customers were in its pipeline. The Dec 2025 release slated Symphony testing for 2026 at Boom's Colorado
+      test facility. Headquarters from its 2025 review (XB-1 retired to Boom's Denver headquarters). Read 18 Dec 2026.
+      Like Solar Turbines and GE Vernova, it also fits the power-generation thread (#578).
+  - part_id: P3-fuelnozzle
     target: Honeywell Aerospace
     unit_or_program: Engines and APUs, Phoenix complex; metal additive manufacturing program
     location: Phoenix, Arizona
