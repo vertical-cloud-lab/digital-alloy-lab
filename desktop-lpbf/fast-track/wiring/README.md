@@ -101,6 +101,20 @@ The hookup wire comes from PSC stock at no cost (Dec 17 follow-up), so [`out/tab
 [`out/hookup-cuts.csv`](out/hookup-cuts.csv) give **cut lengths, not spools**: 116 m over 166 wires, 151 m with 20%
 for routing (model + estimate). The biggest is 18 AWG blue: 45 m.
 
+The budget's PSC rows (B0207-B0208, B0415-B0422) name these colors:
+- 12 AWG black and red;
+- 14 AWG black, green/yellow and white;
+- 16 AWG black and red;
+- 18 AWG blue and white/blue;
+- 22 AWG in several colors.
+
+The cut list also wants a few wires in other colors: 14 AWG blue, red, violet and white/blue; 18 AWG black,
+orange, red and green/yellow. That's 18 wires, 16 m in all. If PSC's spools lack a color:
+- cut the same size in a stocked color, and mark both ends with heat-shrink in the color the list names
+  (estimate);
+- but keep green/yellow insulation for PE. Cut the one 18 AWG green/yellow wire, the 0 V-to-PE bond, from the
+  14 AWG green/yellow.
+
 **Two conductors to a clamp at most.** Every terminal has two clamps, one each side. Where two conductors share a
 clamp, crimp them into one twin ferrule. No terminal takes more than four conductors (checked over the wire list
 and the core maps):
