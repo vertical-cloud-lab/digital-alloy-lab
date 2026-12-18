@@ -197,11 +197,11 @@ Found while drafting; not changed here, because each belongs to another run.
     building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller in its place
     (`budget-35k/adds.csv` A06) ([P-07i](07i-attendance.md) §2.C). For the cooling thread.
 19. **The room O₂ monitor runs on FT-1's cabinet supply.** S4 (a Macurco OX-6) is on the cabinet's 24 V
-    (`control/power-budget.csv`, "2 x OX-6"; io-list G-07), and it is CB 154's only O₂ monitor (S4's note), so locking
-    out or unplugging the cabinet, or a power cut (PR 500's `install/ups.md`), leaves the room with none, the
-    atomizer's argon included. [P-06f](06f-lockout-tagout.md) §3 E6 bleeds the argon before the cabinet is locked and
-    uses no argon while the monitor is dark (EHS-O8). For the wiring thread (PR 506): a supply no FT-1 lockout
-    touches.
+    (`control/power-budget.csv`, "2 x OX-6"; io-list G-07), and it is the only O₂ monitor in CB 154 that the repo knows
+    of (S4's note), so locking out or unplugging the cabinet, or a power cut (PR 500's `install/ups.md`), leaves the
+    room with none, the atomizer's argon included. [P-06f](06f-lockout-tagout.md) §3 E6 bleeds the argon before the
+    cabinet is locked and uses no argon while the monitor is dark (EHS-O8). For the wiring thread (PR 506): a supply no
+    FT-1 lockout touches.
 20. **The scan controller board can't permit the beam at S2.** Its permit P1 needs the trace O₂ analyzer's relay and
     the sample valve's coil (`control/scan-controller/design/spec.md`, P1). At S2 neither exists (`cad/README.md`:
     the gas comes at FT-0), and from FT-0 on the sample valve opens only once G6 reads under 1.5 %, and G6 is cut.
