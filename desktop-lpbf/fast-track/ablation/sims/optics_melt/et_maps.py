@@ -10,7 +10,7 @@ calibration to 15 published tracks). Window = no lack of fusion (Tang (H/W)^2 + 
 normalized enthalpy < 30); the strict window also drops balling (L/W > pi). Area in W*m/s (1 cell = 5 W x 0.05 m/s).
 Slides removed (O1): bed power for the same laser power rises by T(window) / T(window + slide): 1.071 (uncoated
 slide, the BOM's, 0.915 -> 0.980) or 1.005 (V-coated, 0.975 -> 0.980), from fast-track/process/out/ft1t3-optics.md.
-Calibration: E-T width and depth against laserbeamFoam's AlSi10Mg tracks (503's meltpool_summary.csv, 200 C) at the
+Calibration: E-T width and depth (laserbeamFoam depth + the 30 um layer, as 503 forms Tang's sum; D_sub alone is also given) against laserbeamFoam's AlSi10Mg tracks (503's meltpool_summary.csv, 200 C) at the
 absorptivity laserbeamFoam computed itself (A_sim) and at 0.14 and 0.199; depth scale = median(D_lbf / D_ET).
 """
 from __future__ import annotations
@@ -95,12 +95,37 @@ def main():
     res = dict(w0_um=W0 * 1e6, hatch_mm=HATCH, layer_mm=LAYER, ft_point=dict(P=P_FT, v=V_FT), maps={}, point={},
                margins={}, transmission=dict(window_uncoated_slide=T_UNC, window_vcoat_slide=T_V, window_only=T_WIN,
                                              gain_uncoated=T_WIN / T_UNC, gain_vcoat=T_WIN / T_V))
+    rows = list(csv.DictReader(open(a.lbf_summary)))
+    res["calibration_200C"] = calibration(rows)
+    if a.extra_lbf and pathlib.Path(a.extra_lbf).exists():
+        res["calibration_extra"] = calibration(list(csv.DictReader(open(a.extra_lbf))))
+    cal = [c for c in res["calibration_200C"] if not c["case"].startswith("ladder")]
+    ratio = lambda k: [(c["D_lbf"] + LAYER * 1e3) / c[k] for c in cal if c[k] > 0]       # 503's Tang depth: D_sub + layer
+    ratio_sub = lambda k: [c["D_lbf"] / c[k] for c in cal if c[k] > 0]                     # fused depth below the substrate
+    res["calibration_summary"] = dict(
+        n=len(cal),
+        D_ratio_median={k: float(np.median(ratio(f"D_ET_{k}"))) for k in ("Asim", "0.14", "0.199")},
+        D_sub_ratio_median={k: float(np.median(ratio_sub(f"D_ET_{k}"))) for k in ("Asim", "0.14", "0.199")},
+        W_ratio_median={k: float(np.median([c["W_lbf"] / c[f"W_ET_{k}"] for c in cal])) for k in ("Asim", "0.14", "0.199")})
+    cs = res["calibration_summary"]
     arrays = {}
     for A in (0.14, 0.199):
         for T0 in (25.0, 200.0):
             key = f"A{A}_T{T0:g}"
             m = mp.pv_map(MAT, A, T0, LAYER, HATCH, w0=W0, P_grid=P_GRID, v_grid=V_GRID)
             res["maps"][key] = window(m)
+            sW, sD = cs["W_ratio_median"][f"{A:g}"], cs["D_ratio_median"][f"{A:g}"]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                tang_c = np.where(m["D"] > 0, (HATCH * 1e3 / (sW * np.maximum(m["W"], 1e-9))) ** 2 +
+                                  (LAYER * 1e3 / (sD * np.maximum(m["D"], 1e-9))) ** 2, np.inf)
+            lof_c = tang_c > 1.0
+            res["maps"][key]["calibrated"] = dict(
+                W_scale=sW, D_scale=sD, window_area_Wms=float((~lof_c & ~m["keyhole"]).sum() * CELL),
+                lof_area_Wms=float(lof_c.sum() * CELL))
+            i255, j125 = int(np.argmin(abs(P_GRID - P_FT))), int(np.argmin(abs(V_GRID - V_FT)))
+            res["maps"][key]["calibrated"]["tang_at_ft_point"] = float(tang_c[i255, j125])
+            Pmin = [float(P) for P, t in zip(P_GRID, tang_c[:, j125]) if t <= 1.0]
+            res["maps"][key]["calibrated"]["P_min_no_lof_at_1.25"] = Pmin[0] if Pmin else None
             arrays[key] = dict(lof=m["lof"].tolist(), keyhole=m["keyhole"].tolist(), balling=m["balling"].tolist())
             res["point"][key] = point(A, T0, P_FT, V_FT)
             res["margins"][key] = power_margins(A, T0, V_FT)
@@ -108,16 +133,6 @@ def main():
                 res["point"][f"{key}_{lab}"] = point(A, T0, P_FT * gain, V_FT)
             print(key, res["maps"][key], res["point"][key], res["margins"][key], flush=True)
     res["grid"] = dict(P=P_GRID.tolist(), v=V_GRID.tolist(), arrays=arrays)
-    rows = list(csv.DictReader(open(a.lbf_summary)))
-    res["calibration_200C"] = calibration(rows)
-    if a.extra_lbf and pathlib.Path(a.extra_lbf).exists():
-        res["calibration_extra"] = calibration(list(csv.DictReader(open(a.extra_lbf))))
-    cal = [c for c in res["calibration_200C"] if not c["case"].startswith("ladder")]
-    ratio = lambda k: [c["D_lbf"] / c[k] for c in cal if c[k] > 0]
-    res["calibration_summary"] = dict(
-        n=len(cal),
-        D_ratio_median={k: float(np.median(ratio(f"D_ET_{k}"))) for k in ("Asim", "0.14", "0.199")},
-        W_ratio_median={k: float(np.median([c["W_lbf"] / c[f"W_ET_{k}"] for c in cal])) for k in ("Asim", "0.14", "0.199")})
     pathlib.Path(a.out).write_text(json.dumps(res, default=float))
     print(json.dumps(res["calibration_summary"]))
 

@@ -77,7 +77,8 @@ rep('''    for k, s_ in enumerate(S.part(parts, "Front-post foot plates").shape.
 rep('''FIX = M.FIX\n''', '''FIX = M.FIX
 SOFT_TOP = False       # set per case in run_case, before anything is built
 NO_PLATES = False
-NMODES = int(os.environ.get("ABL_NMODES", "40"))
+NMODES = int(os.environ.get("ABL_NMODES", "30"))
+MASS_K = 1.0e7        # N/mm: spring holding each lumped mass to its rigid body (5 kHz or more against 7-15 kg)
 ''')
 
 # 4. mesh cache key
@@ -116,10 +117,18 @@ def modal_data(m, blk, refs):
         mt = kg * 1e-3
         mtot += mt
         k = pos.get(int(n_))
+        if int(n_) in refs["eq_refs"]:
+            continue                      # equipment REF nodes are not in the .frd: fitted from their footprints below
         if k is None:
             miss += mt
             continue
         u = blk["vals"][k][:3]
+        num_phi = num_phi + mt * u
+        den += mt * float(u @ u)
+    for kg, c_, mem in refs["eq_members"]:
+        mt = kg * 1e-3
+        mtot += mt
+        u, _t = ref_motion(blk, mem, c_)
         num_phi = num_phi + mt * u
         den += mt * float(u @ u)
     sc = 1.0 / math.sqrt(den)
@@ -130,6 +139,41 @@ def modal_data(m, blk, refs):
     db = ub + np.cross(tb, spot - np.asarray(refs["box_c"]))
     return dict(gamma=(num_phi * sc).tolist(), rel=((dh - db) * sc).tolist(), m_total_t=mtot, m_missing_t=miss)
 '''
+# ccx 2.24 stops with "add_bo_st: coefficient should be 0" when *MASS elements (or any element) sit on the extra
+# dependent nodes of a rigid body (found by dropping blocks from the .inp: masses on the REF nodes alone run). So the head
+# and the box are each ONE point mass on their rigid body's REF node, at the center of mass of the original 8-point
+# sets; their own rotary inertia (about 1 % of m r^2 at the levers that matter) is dropped.
+rep('''    htags = []
+    for p_, kg in hpts:
+        n_ = node(p_)
+        htags.append(n_)
+        mass_el(n_, kg)
+    head_ref = rigid("HEAD", list(foot) + htags, cm)''', '''    htags = []
+    mt_h = sum(kg for _, kg in hpts)
+    cm = sum(np.asarray(p_, float) * kg for p_, kg in hpts) / mt_h
+    head_ref = rigid("HEAD", list(foot), cm)
+    nm_h = node(cm)
+    mass_el(nm_h, mt_h)
+    for d_ in (1, 2, 3):
+        add_spring("MH", d_, MASS_K, head_ref[0], nm_h)''')
+rep('''    btags = []
+    for p_, kg in bpts:
+        n_ = node(p_)
+        btags.append(n_)
+        mass_el(n_, kg)''', '    btags = []')
+rep('''    box_ref = rigid("BOX", btags, bc)''', '''    box_ref = rigid("BOX", btags, bc)
+    nm_b = node(bc)
+    mass_el(nm_b, BOX_KG)
+    for d_ in (1, 2, 3):
+        add_spring("MB", d_, MASS_K, box_ref[0], nm_b)''')
+rep('''            r1, _ = rigid(f"EQ{k}", ids, c)
+            mass_el(r1, kg)''', '''            r1, _ = rigid(f"EQ{k}", ids, c)
+            mass_el(r1, kg)
+            eq_list.append((kg, c, [int(i_) for i_ in ids], r1))''')
+rep('''    L_nodes, L_extra, L_bc = [], [], []
+''', '''    L_nodes, L_extra, L_bc = [], [], []
+    eq_list = []
+''')
 # more modes
 rep('f.write("*STEP\\n*FREQUENCY, SOLVER=SPOOLES\\n12, 1.0\\n*NODE FILE\\nU\\n*END STEP\\n")',
     'f.write(f"*STEP\\n*FREQUENCY, SOLVER=SPOOLES\\n{NMODES}, 1.0\\n*NODE FILE\\nU\\n*END STEP\\n")')
@@ -140,7 +184,7 @@ rep('''    def mass_el(n, kg):
     def mass_el(n, kg):
         nonlocal el
         mass_list.append((int(n), float(kg)))\n''')
-rep('return dict(head_ref=head_ref,', 'return dict(mass_list=mass_list, mat_rho=[mt["rho"] for mt in mats], head_ref=head_ref,')
+rep('return dict(head_ref=head_ref,', 'return dict(eq_members=[(kg, c, members(ids)) for kg, c, ids, r1 in eq_list], eq_refs=[int(r1) for _, _, _, r1 in eq_list], mass_list=mass_list, mat_rho=[mt["rho"] for mt in mats], head_ref=head_ref,')
 rep('for k, blk in enumerate(blocks[:12]):', 'for k, blk in enumerate(blocks[:NMODES]):')
 rep('''    case = CASES[name]
     zb = P["bench_z"]

@@ -1,0 +1,45 @@
+{
+ "study": "FT-1 ablation (issue 558)",
+ "slurm_job_id": null,
+ "slurm_array_job_id": null,
+ "slurm_array_task_id": null,
+ "partition": null,
+ "cpus": null,
+ "node_type": {
+  "cpu": "Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz",
+  "gpu": "Tesla T4, 580.196.11"
+ },
+ "utc_start": "2026-12-18T01:13:04Z",
+ "utc_end": "2026-12-18T01:13:07Z",
+ "exit_code": 0,
+ "commit": "b38e490e65791308315b2840e4f5f3d3d94c05e4",
+ "command": "~/nobackup/autodelete/dal_hpc/runs/558-50012939154/venv/bin/python ~/nobackup/archive/dal_hpc/runs/558-50184435306/control/mujoco_recoat.py",
+ "env_lock": {
+  "file": "envlock/env-lock.txt",
+  "sha256": "874c31b7ae9a7c2a546f56533969fe40ad09b56c8888a1e4f6b0189a6641172f"
+ },
+ "inputs": [
+  {
+   "path": "control/mujoco_recoat.py",
+   "bytes": 2770,
+   "sha256": "0853d9280913b9cd88ae7db1f26dc634aba71d62e7e2f5381f71cb9c52bb193a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/control-mujoco/recoat/mujoco_recoat.json",
+   "bytes": 1662,
+   "sha256": "32a90e45eb962ff9110a7d7127976367bae314420f852c93d7e2d7c658d17784"
+  },
+  {
+   "path": "out/control-mujoco/recoat/stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/control-mujoco/recoat/stdout.log",
+   "bytes": 296,
+   "sha256": "9007a421825b48f9d4b19c2aeccbbde1aa4f68048f25ddcf4e2148285defc939"
+  }
+ ]
+}

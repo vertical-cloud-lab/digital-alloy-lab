@@ -8,5 +8,5 @@ mkdir -p bin scratch; ln -sf "$CCX_BIN" bin/ccx; export PATH=$PWD/bin:$PATH
 export ABL_FEA=$ABL_CODE/desktop-lpbf/fast-track/analysis/fea
 export ABL_OUT=$PWD/out FT_STRUCT_RUN=$PWD/scratch/struct
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8} OMP_STACKSIZE=512M
-export ABL_NMODES=${ABL_NMODES:-40}
-$ABL_PY $ABL_RUN/structure/sims/abl_fixture.py run $CASE 12 25
+export ABL_NMODES=${ABL_NMODES:-30}
+$ABL_PY $ABL_RUN/structure/sims/abl_fixture.py run $CASE ${HMAX:-12} ${HBENCH:-25}

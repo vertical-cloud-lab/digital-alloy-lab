@@ -69,7 +69,8 @@ M, P = S.M, S.P
 FIX = M.FIX
 SOFT_TOP = False       # set per case in run_case, before anything is built
 NO_PLATES = False
-NMODES = int(os.environ.get("ABL_NMODES", "40"))
+NMODES = int(os.environ.get("ABL_NMODES", "30"))
+MASS_K = 1.0e7        # N/mm: spring holding each lumped mass to its rigid body (5 kHz or more against 7-15 kg)
 _build = M.build
 _cache = {}
 
@@ -586,6 +587,7 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
     nxt = int(m["ntags"].max()) + 1
     el = ne + 1
     L_nodes, L_extra, L_bc = [], [], []
+    eq_list = []
     springs = {}
 
     extra_xyz = {}
@@ -643,20 +645,18 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
         c_x = cm + np.array(MK09_DCG) * MK09_KG / m_x
         hpts += box_points(c_x, (60.0, 60.0, 60.0), m_x)
     htags = []
-    for p_, kg in hpts:
-        n_ = node(p_)
-        htags.append(n_)
-        mass_el(n_, kg)
-    head_ref = rigid("HEAD", list(foot) + htags, cm)
+    mt_h = sum(kg for _, kg in hpts)
+    cm = sum(np.asarray(p_, float) * kg for p_, kg in hpts) / mt_h
+    head_ref = rigid("HEAD", list(foot), cm)
+    nm_h = node(cm)
+    mass_el(nm_h, mt_h)
+    for d_ in (1, 2, 3):
+        add_spring("MH", d_, MASS_K, head_ref[0], nm_h)
     # the box: a rigid body on four M6 bolts in the support rails (each a patch on springs, pinned)
     bb = geo["parts_box"]
     bc = ((bb.xmin + bb.xmax) / 2, (bb.ymin + bb.ymax) / 2, (bb.zmin + bb.zmax) / 2)
     bpts = box_points(bc, (bb.xlen, bb.ylen, bb.zlen), BOX_KG)
     btags = []
-    for p_, kg in bpts:
-        n_ = node(p_)
-        btags.append(n_)
-        mass_el(n_, kg)
     import ef_saginaw as SG
     hy, hx = SG.S["holes"][0] / 2, SG.S["holes"][1] / 2
     xc, yc = P["deck_c"]
@@ -679,6 +679,10 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
                 add_spring("BX", d, BOX_BOLT_KT, r1, n_box)
             bolt_nodes.append(n_box)
     box_ref = rigid("BOX", btags, bc)
+    nm_b = node(bc)
+    mass_el(nm_b, BOX_KG)
+    for d_ in (1, 2, 3):
+        add_spring("MB", d_, MASS_K, box_ref[0], nm_b)
     # equipment on the bench top: rigid masses on their footprints
     gb = [gi for gi, g in enumerate(G) if g["kind"] == "bench"][0]
     eq_used = {}
@@ -703,6 +707,7 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
             c = (zc[0], zc[1], zb + zc[2]) if isinstance(zc, tuple) else ((x0 + x1) / 2, (y0 + y1) / 2, zb + zc)
             r1, _ = rigid(f"EQ{k}", ids, c)
             mass_el(r1, kg)
+            eq_list.append((kg, c, [int(i_) for i_ in ids], r1))
             eq_used[nm] = dict(kg=kg, nodes=int(len(ids)))
     # joints between groups
     for j, jt in enumerate(joints):
@@ -801,7 +806,7 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
             elif t < len(m["idx"]) and m["idx"][t] >= 0:
                 out.append((t, tuple(m["xyz"][m["idx"][t]])))
         return out
-    return dict(mass_list=mass_list, mat_rho=[mt["rho"] for mt in mats], head_ref=head_ref, box_ref=box_ref, head_cm=cm, box_c=bc, equipment=eq_used,
+    return dict(eq_members=[(kg, c, members(ids)) for kg, c, ids, r1 in eq_list], eq_refs=[int(r1) for _, _, _, r1 in eq_list], mass_list=mass_list, mat_rho=[mt["rho"] for mt in mats], head_ref=head_ref, box_ref=box_ref, head_cm=cm, box_c=bc, equipment=eq_used,
                 head_members=members(list(foot) + htags), box_members=members(btags))
 
 
@@ -1077,10 +1082,18 @@ def modal_data(m, blk, refs):
         mt = kg * 1e-3
         mtot += mt
         k = pos.get(int(n_))
+        if int(n_) in refs["eq_refs"]:
+            continue                      # equipment REF nodes are not in the .frd: fitted from their footprints below
         if k is None:
             miss += mt
             continue
         u = blk["vals"][k][:3]
+        num_phi = num_phi + mt * u
+        den += mt * float(u @ u)
+    for kg, c_, mem in refs["eq_members"]:
+        mt = kg * 1e-3
+        mtot += mt
+        u, _t = ref_motion(blk, mem, c_)
         num_phi = num_phi + mt * u
         den += mt * float(u @ u)
     sc = 1.0 / math.sqrt(den)

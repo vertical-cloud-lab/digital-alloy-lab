@@ -72,7 +72,8 @@ def main():
                                  min_r_mm=float(np.array(c["r_axis"])[m].min()))
                         for basis in ("rule", "any"):
                             for metric, key in (("core", "core"), ("cladding", "cladding_ring" if ring else "cladding"),
-                                                ("housing", "housing_ring" if ring else "housing")):
+                                                ("housing", "housing_ring" if ring else "housing"),
+                                                ("mirrors", "mirrors")):
                                 v, at = worst(c, basis, key, m)
                                 r[f"{metric}_W_{basis}"] = v
                                 if metric == "core":

@@ -82,3 +82,24 @@ if __name__ == "__main__":
         for nm, v in (("VC-A", 0.050), ("office", 0.400)):
             q = response(r["modes"], v)
             print(p, nm, f"rms {q['rms_um']:.3f} um", "by dir", [round(x, 3) for x in q["by_dir_um"]])
+
+
+def harmonic_band_peak(modes, lo, hi, a0=9.81, zeta=ZETA):
+    """Largest in-plane head-to-bed amplitude (um) over lo..hi Hz for a harmonic floor acceleration a0 (mm/s^2; 9.81 = 1 mg)
+    applied along one axis at a time (the worst axis is returned)."""
+    w = 2 * math.pi * F
+    best = 0.0
+    sel = (F >= lo) & (F <= hi)
+    for d in range(3):
+        Rx = np.zeros(len(F), complex)
+        Ry = np.zeros(len(F), complex)
+        for md in modes:
+            if md["f_hz"] is None or md["f_hz"] > 200:
+                continue
+            wi = 2 * math.pi * md["f_hz"]
+            H = 1.0 / (wi ** 2 - w ** 2 + 2j * zeta * wi * w)
+            Rx += md["modal"]["rel"][0] * md["modal"]["gamma"][d] * H
+            Ry += md["modal"]["rel"][1] * md["modal"]["gamma"][d] * H
+        amp = np.sqrt(np.abs(Rx) ** 2 + np.abs(Ry) ** 2) * a0 * 1e3
+        best = max(best, float(amp[sel].max()))
+    return best

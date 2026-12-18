@@ -1,6 +1,6 @@
 """H2 no_bed_insulation: run ft_thermal's T3 set-point cases with the Macor standoffs and fiberglass rope replaced by metal.
 Usage: python h2_run.py <variant> <ft_thermal.py path>   (cwd = output folder; nothing in the repo copy is edited)
-Patch = monkeypatching ft_thermal's tables before main-like steady runs (no source edit):
+Patch (plus a gmsh workaround for the platform body, see below) = monkeypatching ft_thermal's tables before main-like steady runs (no source edit):
   standoffs: MAT['macor'] <- ss304 or al6061 properties, EPS['macor'] <- 0.30 (steel) / 0.10 (bare Al)
   rope:      MAT['rope']  <- same metal, EPS['rope'] likewise; H_CONTACT rope pairs 200 (kept) or 1000 (metal, firm contact)
 Cases: MK-27 as drawn (as_drawn=True, the current CAD), fan / still air x argon on / off, set point 200 C."""
@@ -22,6 +22,19 @@ if rope:
     F.MAT["rope"] = dict(F.MAT[rope]); F.EPS["rope"] = EPSM[rope]
     F.H_CONTACT[("heater plate", "rope")] = hr; F.H_CONTACT[("block", "rope")] = hr
 F.BED = "t3"
+# gmsh 4.15 (the ORC venv) aborts ("munmap_chunk(): invalid pointer") in HXT (Algorithm3D 10) on the X-VSR20A platform's
+# BREP; mesh that one body with Delaunay (Algorithm3D 1), the script's own fallback algorithm. All other bodies unchanged.
+import gmsh
+_mb, _sn = F.mesh_body, gmsh.option.setNumber
+def mesh_body(b, scale=1.0):
+    if b["name"] != "platform":
+        return _mb(b, scale)
+    gmsh.option.setNumber = lambda k, v: _sn(k, 1 if (k == "Mesh.Algorithm3D" and v == 10) else v)
+    try:
+        return _mb(b, scale)
+    finally:
+        gmsh.option.setNumber = _sn
+F.mesh_body = mesh_body
 R = {"variant": variant, "steady": {}}
 for air in ("fan", "still"):
     for gas in (True, False):

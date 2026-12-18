@@ -38,7 +38,7 @@ KS = (0.58, 0.86)
 RING_R = 6.0
 HOUSING = B.BINS.index("port and collimator housing")
 FIBER = B.BINS.index("fiber end: core + cladding")
-METRICS = ("core", "cladding", "cladding_ring", "housing", "housing_ring")
+METRICS = ("core", "cladding", "cladding_ring", "housing", "housing_ring", "mirrors")
 
 
 def remove_slide():
@@ -78,7 +78,7 @@ def points():
 
 
 def trace(cfg, surf, xy, n_rays, seed, chunk=60):
-    """core, cladding, housing (with and without the ring) per point for one surface realization."""
+    """core, cladding, housing (with and without the ring) and the watts on the Y mirror per point for one surface realization."""
     rng = np.random.default_rng(seed)
     out = {m: np.zeros(len(xy)) for m in METRICS}
     T = RT.stack_T(cfg)
@@ -118,6 +118,7 @@ def trace(cfg, surf, xy, n_rays, seed, chunk=60):
         out["cladding_ring"][sl] = np.maximum(f_ring - core, 0.0)
         out["housing"][sl] = h_all
         out["housing_ring"][sl] = h_ring
+        out["mirrors"][sl] = tot(res["on_Y"])
     return out
 
 
