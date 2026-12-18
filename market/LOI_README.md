@@ -124,7 +124,9 @@ then the higher value).
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
 - **Qualification routes** name the main standards only, the same ones as thread 3's `qualification/test_matrix.csv`
-  (issue 572), which has the tests, specimen counts, cost and time.
+  (issue 572, at `a92010e`), which has the tests, specimen counts, cost and time. P4 adds two it doesn't list: 14
+  CFR Part 21 subpart K for a replacement part (PMA), and SAE AMS7028 (HIPed L-PBF Ti-6Al-4V, Dec 2024), which
+  NIAR's specification cites.
 
 ## Using it
 
