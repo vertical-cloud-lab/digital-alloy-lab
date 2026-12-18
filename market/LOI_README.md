@@ -92,7 +92,9 @@ Companies only (the `sector` column), best three per part, with where they are:
   [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network),
   component repair [in Ohio, Florida and Ireland](https://standardaero.com/wp-content/uploads/2025/02/SA_CFMLeap-1A1B_ComponentRepairServicesGuide.pdf))
   and Moog (P5: its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html),
-  and it [offers AM only as a service](https://www.moog.com/markets/defense/sustainment.html)).
+  and it [offers AM only as a service](https://www.moog.com/markets/defense/sustainment.html)). Thread 1 also names
+  makers outside the US (Premium Aerotec, Liebherr, Thales Alenia Space, SWISSto12, Fleet Space, Kepler, Dawn
+  Aerospace); the brief asks for regional, then national, targets.
 - **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines for power generation (#578); ATI, which
   prints naval nuclear parts for Bechtel Plant Machinery (2024), for the Navy (#574) and fission (#576); Norsk
   Titanium, on a submarine contract (2026), for the Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579,
