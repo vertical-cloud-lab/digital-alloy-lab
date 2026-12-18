@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 31 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, nine Edison literature waves (20 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
+**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, nine Edison literature waves (20 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
 <!-- status:end -->
 
 ## Layout
@@ -337,6 +337,8 @@ and deck gear, and fixed two mesh problems:
   The 31 print pieces were checked the same way, by eye and for loose fragments. Two slabs through hollow valve
   bodies (the Seawolf PRV and Hunt Valve bodies) carried a sliver too thin to print (0.8 and 2.4 mm), now dropped with a
   new optional `min_island` setting in `make_print_sections.py`.
+- **Two print pieces from grade B parts** (fifth attempt): a slab through the Saipem flange's BX-158 ring groove and
+  one through the Spanish Navy F86 bearing's shell and rib, both full size on T3; see [`PRINT_FIRST.md`](PRINT_FIRST.md).
 
 Still thin:
 

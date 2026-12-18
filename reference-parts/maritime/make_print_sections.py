@@ -186,6 +186,19 @@ SECTIONS = {
          "wall of the inclined leg tube where it meets the base, of a 316L spare printed for a Wallenius Wilhelmsen "
          "ship's engine; it prints as two pieces, because the leg's bore runs into the base"),
     ],
+    "saipem-vallourec-waam-11in-api6a-subsea-flange": [
+        ("bx158-groove-slab-108x46", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=-1, z1=46), 1.0,
+         "an 11 mm radial slab at full size from the 11 in bore out past the ring groove, 46 mm deep from the face: the "
+         "API 6A BX-158 groove (29.2 mm wide, 14.2 mm deep, 23 deg walls, from the standard's table) and the thick WAAM "
+         "flange wall the qualification tested; the groove's walls and corners show whether FT-1 holds a sealing "
+         "profile that would otherwise be machined"),
+    ],
+    "spanish-navy-f86-canarias-babbitt-journal-bearing-ded": [
+        ("shell-rib-slab-66x46", "box", dict(x0=-115.5, x1=-69.5, y0=-5.5, y1=5.5, z0=-207.5, z1=-139.5), 1.0,
+         "an 11 mm slab at full size across the bottom of the shell through one rib (from the drawn diameters): the 2 mm "
+         "bore lining, the 24 mm shell and the 40 mm rib, 66 mm radially and 46 mm along the axis; one alloy on FT-1, so "
+         "it tests the thick DED wall and rib rather than the lining's bond"),
+    ],
     "rimpac2026-asterix-al-bronze-junction-box-cover": [
         ("radial-slab-ear-64x24", "box", dict(x0=-2, x1=62, y0=-5.5, y1=5.5, z0=-1, z1=25), 1.0,
          "an 11 mm radial slab at full size from just past the axis out through an ear: the domed top and the bowl "

@@ -69,6 +69,8 @@ The fourth attempt of the resume run (18 December 2026) cut one more, the first 
 
 The fifth attempt (18 December 2026) cut one more, from a part new to the catalog: an 11 mm radial slab of the [aluminum bronze junction box cover](rimpac2026-asterix-al-bronze-junction-box-cover/print/radial-slab-ear-64x24.png) that SPEE3D's cold spray unit made ashore and the crew installed on MV *Asterix* during RIMPAC 2026 (grade C, scaled from photos; 63 x 11 x 24 mm on T3). It runs from the axis out through a bolt ear, so it carries the domed top and the bowl under it, the gasket seat and the bolt hole. It ranks eighth of the 113 parts in `rank_print_candidates.py`.
 
+The same run cut two more from grade B parts, whose sizes come from a standard's table or a dimensioned drawing rather than a photo. The [Saipem/Vallourec 11 in API 6A flange](saipem-vallourec-waam-11in-api6a-subsea-flange/print/bx158-groove-slab-108x46.png) slab runs from the bore out past the BX-158 ring groove (29.2 mm wide, 14.2 mm deep, 23 degree walls, from API 6A's table; 106 x 11 x 46 mm on T3), so it shows whether FT-1 holds a sealing-groove profile that is normally machined. The [Spanish Navy F86 journal bearing](spanish-navy-f86-canarias-babbitt-journal-bearing-ded/print/shell-rib-slab-66x46.png) slab crosses the bottom of the shell through one rib (2 mm lining, 24 mm shell, 40 mm rib; 66 x 46 x 11 mm on T3). The bearing ranks second in `rank_print_candidates.py` and had no piece before.
+
 ## Why these ten
 
 [`rank_print_candidates.py`](rank_print_candidates.py) scores every reconstruction on its grade, its status
