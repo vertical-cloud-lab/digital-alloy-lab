@@ -84,9 +84,10 @@ for a_h, kind in ((a0 + 0.28 * ang, "cb"), (a1 - 0.22 * ang, "tap")):
         body = body.cut(cq.Workplane("XY").workplane(offset=T - 8).center(hx, hy).circle(v("cbore") / 2).extrude(9))
     else:
         body = body.cut(cq.Workplane("XY").workplane(offset=T - 14).center(hx, hy).circle(v("tap") / 2).extrude(15))
-# shallow relief on the underside over the middle third
-rel = (cq.Workplane("XY").moveTo(*P(ri - 1, am - ang / 6)).lineTo(*P(ro + 1, am - ang / 6))
-       .lineTo(*P(ro + 1, am + ang / 6)).lineTo(*P(ri - 1, am + ang / 6)).close().extrude(v("relief"))
+# shallow relief on the underside over the middle third. The cutter's ends are straight chords, so it reaches
+# 5 mm past both edges: a chord 1 mm out sagged 0.4 mm inside the outer arc and left a sliver lip (fixed 2026-12-18)
+rel = (cq.Workplane("XY").moveTo(*P(ri - 5, am - ang / 6)).lineTo(*P(ro + 5, am - ang / 6))
+       .lineTo(*P(ro + 5, am + ang / 6)).lineTo(*P(ri - 5, am + ang / 6)).close().extrude(v("relief"))
        .translate((0, 0, -0.01)))
 body = body.cut(rel)
 

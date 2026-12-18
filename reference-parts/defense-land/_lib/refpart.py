@@ -126,6 +126,33 @@ def mesh_points(stl_path):
     return m
 
 
+def export_stl_watertight(shape, stl_path, tol, angtol, tries=3):
+    """Export an STL that is closed (every edge shared by exactly two triangles), as slicers expect.
+
+    Added in this field; the aerospace repo's copy exports once. Three of this field's models had open STLs while
+    their STEP solids were valid: OCC left stray single triangles beside an otherwise closed surface (at the sphere
+    patches where three fillets meet), or small cracks. Each try first drops components of fewer than four
+    triangles if what remains is closed, then halves both tolerances and exports again. If no try closes the mesh,
+    the export at the original tolerances is kept, so the file does not grow. Returns the tolerances used."""
+    import trimesh
+    tol0, angtol0 = tol, angtol
+    for _ in range(tries):
+        cq.exporters.export(shape, str(stl_path), tolerance=tol, angularTolerance=angtol)
+        m = mesh_points(stl_path)
+        if m.is_watertight:
+            return tol, angtol
+        parts = m.split(only_watertight=False)
+        keep = [p for p in parts if len(p.faces) >= 4]
+        if 0 < len(keep) < len(parts):
+            kept = trimesh.util.concatenate(keep)
+            if kept.is_watertight:
+                kept.export(str(stl_path))
+                return tol, angtol
+        tol, angtol = tol / 2, angtol / 2
+    cq.exporters.export(shape, str(stl_path), tolerance=tol0, angularTolerance=angtol0)
+    return tol0, angtol0
+
+
 def _min_enclosing_circle(pts):
     """Welzl-free approximation good to <0.5 %: iterative farthest-point refinement over the hull."""
     from scipy.spatial import ConvexHull
@@ -403,7 +430,7 @@ def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, se
     step = here / f"{part.slug}.step"
     stl = here / f"{part.slug}.stl"
     cq.exporters.export(shape, str(step))
-    cq.exporters.export(shape, str(stl), tolerance=tol, angularTolerance=angtol)
+    tol, angtol = export_stl_watertight(shape, stl, tol, angtol)
     solid = shape.val()
     vol = float(solid.Volume())
     m = mesh_points(stl)

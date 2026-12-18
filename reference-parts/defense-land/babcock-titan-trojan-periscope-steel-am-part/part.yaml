@@ -1,7 +1,7 @@
 slug: babcock-titan-trojan-periscope-steel-am-part
 part: Titan / Trojan periscope clamp, additively manufactured in steel (Babcock, 2023)
 catalog_id: babcock-titan-trojan-periscope-steel-am-part
-generated_utc: '2026-12-18T14:46:17Z'
+generated_utc: '2026-12-18T15:46:15Z'
 fidelity:
   grade: D
   reason: 'outline read from Babcock''s photo of the printed parts held in gloved hands (S3): a small stepped L-shaped
@@ -108,7 +108,7 @@ model:
   valid_solid: true
   mass_g_in_original_material: 174.3
   mass_g_in_AlSi10Mg: 58.5
-  stl_triangles: 14658
+  stl_triangles: 14648
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

@@ -1,7 +1,7 @@
 slug: spee3d-pc22-m109-specialist-bolt-tool
 part: M109 howitzer specialist tool (hex socket wrench), cold-spray printed in Al 6061 at Project Convergence 2022
 catalog_id: spee3d-pc22-m109-specialist-bolt-tool
-generated_utc: '2026-12-17T21:49:50Z'
+generated_utc: '2026-12-18T15:46:24Z'
 fidelity:
   grade: C
   reason: shape and size read from SPEE3D's photo of the tool held over the fastener, scaled from the hand in the
@@ -80,7 +80,7 @@ model:
   valid_solid: true
   mass_g_in_original_material: 676.9
   mass_g_in_AlSi10Mg: 669.4
-  stl_triangles: 3802
+  stl_triangles: 3800
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
