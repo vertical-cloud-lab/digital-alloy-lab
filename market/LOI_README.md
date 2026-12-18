@@ -86,7 +86,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
 - **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz),
-  Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, and nothing recent found) and Moog (P5: its
+  Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, and nothing recent found), StandardAero (P3:
+  licensed by CFM for LEAP work in San Antonio, [2023](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network),
+  with LEAP component repair in Ohio, Florida and Ireland,
+  [2025](https://standardaero.com/wp-content/uploads/2025/02/SA_CFMLeap-1A1B_ComponentRepairServicesGuide.pdf)) and Moog (P5: its
   Salt Lake County site assembles a turret, [2018](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html),
   and its [sustainment page](https://www.moog.com/markets/defense/sustainment.html) offers AM only as a service).
 - **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines for power generation (#578); ATI, which
