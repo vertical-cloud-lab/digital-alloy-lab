@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-133 reconstructions of the 133 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+134 reconstructions of the 134 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 92.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 93.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -547,7 +547,7 @@ Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/
 
 ## machinery
 
-22 parts.
+23 parts.
 
 ### MAN marine engine cooling-water manifold (elbow distributor), LPBF bronze re-make by Replique
 
@@ -692,6 +692,14 @@ Sources: [S1](https://www.navy.mil/Press-Office/News-Stories/display-news/Articl
 **Grade D** · Cold spray repair, robot-applied on a turntable; 3-D printed · 17-4PH · 320 × 150 × 132 mm · FT-1: 0.1x on D40 · status: Repaired and returned to PSNS & IMF; the availability was co · regulator: NAVSEA · [`nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair/`](nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/printable/404761) NNSY Cold Spray Team repairs hydraulic actuators for USS Seawolf
+
+### Steering gear hydraulic valve block with an integrated heat exchanger, printed as one part (Pelagus 3D)
+
+[<img src="pelagus-steering-gear-valve-block-integrated-heat-exchanger/render.png" width="640" alt="render of pelagus-steering-gear-valve-block-integrated-heat-exchanger">](pelagus-steering-gear-valve-block-integrated-heat-exchanger/RECONSTRUCTION.md)
+
+**Grade D** · Laser powder bed fusion (LPBF) [S1] · 316L stainless steel · 365 × 194 × 112 mm · FT-1: 0.098x on T3 · status: produced, lead time three weeks; described August 2026 [S1]; · regulator: none stated · [`pelagus-steering-gear-valve-block-integrated-heat-exchanger/`](pelagus-steering-gear-valve-block-integrated-heat-exchanger/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.offshore-mag.com/production/article/55399071/ons-2026-aging-offshore-assets-heighten-concerns-over-spare-parts-availability) ONS 2026: Aging offshore assets heighten concerns over spare-parts availability
 
 ### Port dive plane operating rod, USS Virginia (SSN 774): typical clevis-end rod with a cold-spray repair band (repair, not a new part)
 
