@@ -172,7 +172,7 @@ different ships. The close-up on the right has its own scale bar.
 
 | Part | Why it is not in the catalog | Source |
 |---|---|---|
-| Steam-system drain strainer orifice, USS *Harry S. Truman* (CVN 75), NAVSEA's first approved metal AM shipboard part (2017) | in a nuclear carrier's propulsion steam plant (naval nuclear propulsion) | [NAVSEA](https://www.navsea.navy.mil/Media/News/Article/1659370/navsea-approves-first-metal-additively-manufactured-component-for-shipboard-use/), [HII](https://hii.com/news/first-transformational-3d-printed-part-delivered) |
+| Steam-system drain strainer orifice, USS *Harry S. Truman* (CVN 75), NAVSEA's first approved metal AM shipboard part (approved October 2018; HII delivered it in January 2019) | in a nuclear carrier's propulsion steam plant (naval nuclear propulsion) | [NAVSEA](https://www.navsea.navy.mil/Media/News/Article/1659370/navsea-approves-first-metal-additively-manufactured-component-for-shipboard-use/), [HII](https://hii.com/news/first-transformational-3d-printed-part-delivered) |
 | Qualified submarine pump impeller component (Bechtel Plant Machinery, Curtiss-Wright, Sintavia) | naval nuclear propulsion | [3DPrint.com](https://3dprint.com/315024/bechtel-and-sintavia-3d-print-impeller-for-nuclear-sub-with-curtiss-wright/) |
 | Large printed propulsion parts made by Lincoln Electric for Bechtel Plant Machinery | naval nuclear propulsion | [Maritime Executive](https://maritime-executive.com/article/u-s-navy-scales-up-additive-manufacturing-for-critical-sub-parts) |
 | Printed pressure-boundary strainer for submarine propulsion plants | naval nuclear propulsion (an NRC briefing; not read) | [NRC ML20344A012](https://www.nrc.gov/docs/ML2034/ML20344A012.pdf) |
