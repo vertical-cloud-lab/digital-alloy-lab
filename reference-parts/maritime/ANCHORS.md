@@ -41,12 +41,17 @@ at 0.2 % offset.
 
 | Anchor | Material the printed part replaces or is judged against | Tensile, min | Yield, min | Elongation, min | Source |
 |---|---|---|---|---|---|
-| 1 | 70/30 CuNi sand casting, C96400 (ASTM B369; also MIL-C-20159) | 60 ksi (415 MPa) | 32 ksi (220 MPa) | 20 % | ASTM B369/B369M-20, from a search summary of its [preview](https://cdn.standards.iteh.ai/samples/105935/66d24a5e8d8d40b6906b11faf7613c60/ASTM-B369-B369M-20.pdf); [Johnson Centrifugal](https://johnsoncentrifugal.com/metal-alloys/high-copper/jc-70-30) lists the same figures for its B369 C96400 alloy (as typical values) |
-| 1 | 90/10 CuNi sand casting, C96200 (ASTM B369) | 45 ksi (310 MPa) | 25 ksi (170 MPa) | 20 % | the same search summary of ASTM B369 |
+| 1 | 70/30 CuNi sand casting, C96400 (ASTM B369; also MIL-C-20159) | 60 ksi (415 MPa) | 32 ksi (220 MPa) | 20 % | ASTM B369/B369M-20, from a search summary of its [preview](https://cdn.standards.iteh.ai/samples/105935/66d24a5e8d8d40b6906b11faf7613c60/ASTM-B369-B369M-20.pdf); the Copper Development Association's [C96400 sheet](https://alloys.copper.org/alloy/C96400) (read through the lab's network) gives the same 60 ksi and 20 % minimums for sand castings but no yield minimum; [Johnson Centrifugal](https://johnsoncentrifugal.com/metal-alloys/high-copper/jc-70-30) lists the same figures for its B369 C96400 alloy (as typical values) |
+| 1 | 90/10 CuNi sand casting, C96200 (ASTM B369) | 45 ksi (310 MPa) | 25 ksi (170 MPa) | 20 % | the same search summary of ASTM B369; the Copper Development Association's [C96200 sheet](https://alloys.copper.org/alloy/C96200) (read through the lab's network) gives the same 45 ksi and 20 % minimums |
 | 1 | 70/30 CuNi continuous casting, C96400 (ASTM B505) | 65 ksi (448 MPa) | 35 ksi (241 MPa) | 25 % | [Concast, C96400](https://www.concast.com/c96400.php) (page read) |
 | 2 | cast valve brass, for example leaded red brass C83600 (ASTM B505; B62 is similar). Marotta says only that the MV286A body it replaced was sand-cast brass | 36 ksi (248 MPa) | 19 ksi (131 MPa) | 15 % | [Concast, C83600](https://www.concast.com/c83600.php) (page read) |
 | 2 | wrought alloy 625, annealed (ASTM B446 Grade 1, up to 4 in.), the usual yardstick for printed IN625 | 120 ksi (827 MPa) | 60 ksi (414 MPa) | 30 % | ASTM B446-00e1 (superseded), from a search summary of its [preview](https://cdn.standards.iteh.ai/samples/15835/edd2a47dabef48659017314bc503a0ab/ASTM-B446-00e1.pdf) |
 | 3 | aluminum sand castings, 356.0-T6 and A356.0-T6 (ASTM B26) | 30 and 34 ksi (207 and 234 MPa) | 20 and 24 ksi (138 and 165 MPa) | 3 and 3.5 % | ASTM B26, from a search summary of copies of its table (separately cast test bars; properties cut from a casting can be lower) |
+
+The Copper Development Association's sheets also give typical values for sand-cast C96400: 68 ksi (469 MPa)
+tensile, 37 ksi (255 MPa) yield, 28 % elongation, a Charpy V-notch energy of 78 ft-lb (106 J) and a fatigue strength
+of 18 ksi (124 MPa) at 10⁸ cycles. For C96200 they give 13 ksi (90 MPa) fatigue strength, and a niobium limit of
+0.40 % when the casting is to be welded.
 
 These floors are a starting line, not the bar a printed part will be held to: NAVSEA's AM publications and the class
 rules add NDE and part-specific tests, and the Navy may ask a printed part to match the wrought grade rather than
@@ -79,6 +84,10 @@ What this means for anchor 1:
   above C96400's 415 MPa (B369) and 448 MPa (B505), and 638 MPa after a short heat treatment. In another, bars built
   flat came close to B369's floor (404 to 419 MPa against 415, with yield and elongation well above it), but bars
   built upright fell well short (about 353 MPa). So orientation matters, and the twin campaign should test both.
+- **Fatigue looks favorable, but the comparison isn't like for like.** Printed C96400's fully reversed fatigue
+  strength at long lives, about 204 to 241 MPa (Roshan), is well above the 124 MPa that the Copper Development
+  Association gives as typical for sand-cast C96400 at 10⁸ cycles. The test methods and run-out lives differ, so the
+  twin campaign should test cast and printed bars in the same rig before claiming it.
 - **The niobium in C96400 is a lever.** C96400 carries 0.50 to 1.50 % niobium
   ([Concast, C96400](https://www.concast.com/c96400.php)), and printed C96400 forms Nb-rich precipitates when heat
   treated, which raise strength (Anjum; Roshan). Gao's chromium additions improved static corrosion. This is the
