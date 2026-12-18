@@ -581,6 +581,7 @@ targets:
       reported (May 2026) that Blue Moon Mark 1 finished thermal-vacuum testing; launch date unconfirmed (one listing
       says early 2027). Not confirmed: where BE-7 is built (Kent is the headquarters), that the injector is printed,
       and any Blue Origin statement on printed BE-7 parts beyond 'additively manufactured'.
+  # ---------------------------------------------------------------- P2-tank
   - part_id: P2-tank
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory
@@ -1052,6 +1053,53 @@ targets:
       letter would state the bus maker's need, and its tank suppliers would make the part. Open: whether the Dawn arrangement still holds in 2026 (source is May 2022), and whether Saturn-400 is ESPA-class
       (the RTX release does not say). York Space Systems (Colorado) was considered and left out: its buses use Hall-effect
       electric propulsion (it bought Orbion in March 2026), not liquid-propellant tanks.
+  - part_id: P2-tank
+    target: ATI (ATI Additive Manufacturing Products)
+    short_name: ATI Additive Manufacturing Products
+    unit_or_program: Additive manufacturing products unit; co-author of the anchor tank paper (SmallSat 2024)
+    location: Fort Lauderdale, FL area (AM facility)
+    region: national
+    target_type: am-service-bureau
+    relation_to_part: >-
+      makes: an engineer from ATI Additive Manufacturing Products co-authored the anchor tank paper (SmallSat 2024),
+      which says ATI joined to prove the design scales to full-ESPA tanks and printed that tank on ATI's Velo3D Sapphire
+      XC in 122 hours (eight lasers, 500 W recipe); the unit runs a Sapphire XC near Fort Lauderdale, Florida, for
+      Bechtel Plant Machinery's naval nuclear parts (Mar 2024).
+    role_to_approach: additive manufacturing products general manager or space applications lead
+    public_speaker: Jake Schwartzman, co-author of the SmallSat 2024 tank paper, ATI Additive Manufacturing Products (2024)
+    public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    email_hook: >-
+      Your team printed its full-ESPA version on a Sapphire XC in 122 hours, so you know how the design scales.
+    gain: >-
+      Thin-wall and vane-fillet coupon data from small monitored builds, to set parameters for printed titanium tanks
+      on its large-format machines.
+    letter_part: >-
+      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_volume_hint: >-
+      One full-ESPA tank, printed in 122 hours on its Sapphire XC (2024):
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
+    letter_qualification_route: >-
+      AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
+      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper
+    letter_they_provide: >-
+      build parameters for the scale-up tank where releasable, comparison coupons from a production machine, CT data
+    likelihood: 2
+    likelihood_reason: Large metals company with no regional or BYU link.
+    value: 4
+    value_reason: Printed the anchor's full-ESPA scale-up and runs production-size machines.
+    confidence: verified
+    sources:
+    - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    - >-
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
+    - https://3dprint.com/307777/bechtel-ati-tap-velo3d-for-us-navy-3d-printing-facility-in-florida/
+    notes: >-
+      The co-author's affiliation was read on the paper's page, and ATI's part in the work in the paper itself (the
+      Internet Archive's copy, read 18 Dec 2026), which gives the co-author's address in Connecticut. Internal research
+      funds from all three companies paid for the project. The full-ESPA tank had no tests reported. ATI is not a lab
+      partner.
+    originator: true
   # ---------------------------------------------------------------- P3-fuelnozzle
   - part_id: P3-fuelnozzle
     target: Williams International
@@ -1926,6 +1974,46 @@ targets:
       strut work (777, 747-8, KC-46A, A220) without naming the site, so strut making in Wichita is not confirmed. Military
       Aerospace (Dec 9, 2025) says A220 pylon production moves from Wichita to Toulouse, France, with no transfer date.
       The Spirit page is undated; the 10,000th 737 shipset (Feb 2018) is on it.
+  - part_id: P4-pylonbracket
+    target: Howmet Aerospace (formerly Arconic Inc.)
+    short_name: Howmet Aerospace
+    unit_or_program: >-
+      Arconic's printed-parts partnership with Airbus (titanium and nickel parts for the A320 and A350 XWB); Arconic
+      Inc. was renamed Howmet Aerospace in 2020
+    location: Pittsburgh, PA (headquarters); the bracket was printed in Austin, TX (2017)
+    region: national
+    target_type: aerostructure-supplier
+    relation_to_part: >-
+      makes: as Arconic, it printed the anchor bracket (Ti-6Al-4V, laser powder bed, then machined) at its Austin, Texas
+      AM facility, under a partnership with Airbus for printed titanium and nickel parts (Dec 2017 report); Airbus installed
+      the bracket on a series A350 XWB pylon in Sep 2017. No public source shows Howmet still printing it.
+    role_to_approach: additive manufacturing technology lead or titanium structures engineering lead
+    email_hook: >-
+      As Arconic, your Austin plant printed it for Airbus in 2017, so you know what it took to qualify.
+    gain: >-
+      Alloy and process data on printed Ti-6Al-4V bracket sections from small monitored builds, next to its forging
+      and hybrid work (Ampliforge: a printed preform, then forged).
+    letter_part: >-
+      printed Ti-6Al-4V engine-pylon bracket: the A350 XWB pylon bracket it printed in 2017, first article a full-size
+      section or the whole bracket at 0.292x
+    letter_they_provide: bracket requirements and releasable process history, forged comparison coupons
+    likelihood: 2
+    likelihood_reason: Large supplier with no regional or BYU link; its current printing of the bracket is not public.
+    value: 4
+    value_reason: >-
+      Printed the anchor part for Airbus; its engine and structural parts fly on a large share of commercial aircraft.
+    confidence: verified
+    sources:
+    - >-
+      https://aerospacemanufacturinganddesign.com/article/arconic-3d-prints-part-for-airbus-production-aircraft
+    - >-
+      https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
+    - https://www.fabbaloo.com/news/the-additive-edge-howmets-role-in-reinventing-aerospace-manufacturing
+    notes: >-
+      The 2020 renaming, Pittsburgh headquarters, a 2016 powder plant near Pittsburgh and Ampliforge are from Fabbaloo's
+      Jul 2025 overview, read through the lab's browser route. Ask what it prints today before asking for a letter.
+    originator: true
+  # ---------------------------------------------------------------- P5-kickbracket
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
     short_name: Ogden ALC, 574th AMXS (F-22 depot)
@@ -2351,7 +2439,6 @@ targets:
       "work orders since Feb 2026" were wrong: JAMA stands for Joint Additive Manufacturing Acceptability, and the July
       2025 article gives the application window, not a start of task orders. DLA Aviation (Richmond) also posted a
       sources-sought for laser powder-bed capability for NAVAIR in Dec 2025.
-
   # ---------------------------------------------------------------- P6-horn
   - part_id: P6-horn
     target: Optisys
@@ -2853,89 +2940,3 @@ targets:
       (undated, about Apr 2024), quoting Vitesse's CTO, who said Vitesse began working with Tomorrow.io in 2020; it
       flew on a radar satellite, not a sounder. Open: who makes its feed horns, and whether its next constellation
       keeps the 118 GHz band.
-  - part_id: P2-tank
-    target: ATI (ATI Additive Manufacturing Products)
-    short_name: ATI Additive Manufacturing Products
-    unit_or_program: Additive manufacturing products unit; co-author of the anchor tank paper (SmallSat 2024)
-    location: Fort Lauderdale, FL area (AM facility)
-    region: national
-    target_type: am-service-bureau
-    relation_to_part: >-
-      makes: an engineer from ATI Additive Manufacturing Products co-authored the anchor tank paper (SmallSat 2024),
-      which says ATI joined to prove the design scales to full-ESPA tanks and printed that tank on ATI's Velo3D Sapphire
-      XC in 122 hours (eight lasers, 500 W recipe); the unit runs a Sapphire XC near Fort Lauderdale, Florida, for
-      Bechtel Plant Machinery's naval nuclear parts (Mar 2024).
-    role_to_approach: additive manufacturing products general manager or space applications lead
-    public_speaker: Jake Schwartzman, co-author of the SmallSat 2024 tank paper, ATI Additive Manufacturing Products (2024)
-    public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
-    email_hook: >-
-      Your team printed its full-ESPA version on a Sapphire XC in 122 hours, so you know how the design scales.
-    gain: >-
-      Thin-wall and vane-fillet coupon data from small monitored builds, to set parameters for printed titanium tanks
-      on its large-format machines.
-    letter_part: >-
-      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
-      meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
-    letter_volume_hint: >-
-      One full-ESPA tank, printed in 122 hours on its Sapphire XC (2024):
-      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
-    letter_qualification_route: >-
-      AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
-      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in the SmallSat 2024 tank paper
-    letter_they_provide: >-
-      build parameters for the scale-up tank where releasable, comparison coupons from a production machine, CT data
-    likelihood: 2
-    likelihood_reason: Large metals company with no regional or BYU link.
-    value: 4
-    value_reason: Printed the anchor's full-ESPA scale-up and runs production-size machines.
-    confidence: verified
-    sources:
-    - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
-    - >-
-      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
-    - https://3dprint.com/307777/bechtel-ati-tap-velo3d-for-us-navy-3d-printing-facility-in-florida/
-    notes: >-
-      The co-author's affiliation was read on the paper's page, and ATI's part in the work in the paper itself (the
-      Internet Archive's copy, read 18 Dec 2026), which gives the co-author's address in Connecticut. Internal research
-      funds from all three companies paid for the project. The full-ESPA tank had no tests reported. ATI is not a lab
-      partner.
-    originator: true
-  - part_id: P4-pylonbracket
-    target: Howmet Aerospace (formerly Arconic Inc.)
-    short_name: Howmet Aerospace
-    unit_or_program: >-
-      Arconic's printed-parts partnership with Airbus (titanium and nickel parts for the A320 and A350 XWB); Arconic
-      Inc. was renamed Howmet Aerospace in 2020
-    location: Pittsburgh, PA (headquarters); the bracket was printed in Austin, TX (2017)
-    region: national
-    target_type: aerostructure-supplier
-    relation_to_part: >-
-      makes: as Arconic, it printed the anchor bracket (Ti-6Al-4V, laser powder bed, then machined) at its Austin, Texas
-      AM facility, under a partnership with Airbus for printed titanium and nickel parts (Dec 2017 report); Airbus installed
-      the bracket on a series A350 XWB pylon in Sep 2017. No public source shows Howmet still printing it.
-    role_to_approach: additive manufacturing technology lead or titanium structures engineering lead
-    email_hook: >-
-      As Arconic, your Austin plant printed it for Airbus in 2017, so you know what it took to qualify.
-    gain: >-
-      Alloy and process data on printed Ti-6Al-4V bracket sections from small monitored builds, next to its forging
-      and hybrid work (Ampliforge: a printed preform, then forged).
-    letter_part: >-
-      printed Ti-6Al-4V engine-pylon bracket: the A350 XWB pylon bracket it printed in 2017, first article a full-size
-      section or the whole bracket at 0.292x
-    letter_they_provide: bracket requirements and releasable process history, forged comparison coupons
-    likelihood: 2
-    likelihood_reason: Large supplier with no regional or BYU link; its current printing of the bracket is not public.
-    value: 4
-    value_reason: >-
-      Printed the anchor part for Airbus; its engine and structural parts fly on a large share of commercial aircraft.
-    confidence: verified
-    sources:
-    - >-
-      https://aerospacemanufacturinganddesign.com/article/arconic-3d-prints-part-for-airbus-production-aircraft
-    - >-
-      https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
-    - https://www.fabbaloo.com/news/the-additive-edge-howmets-role-in-reinventing-aerospace-manufacturing
-    notes: >-
-      The 2020 renaming, Pittsburgh headquarters, a 2016 powder plant near Pittsburgh and Ampliforge are from Fabbaloo's
-      Jul 2025 overview, read through the lab's browser route. Ask what it prints today before asking for a letter.
-    originator: true
