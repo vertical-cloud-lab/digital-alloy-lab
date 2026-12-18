@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 111 cataloged parts, each with a reconstruction (grade B 5, C 34, D 72; the aerospace catalog is 59 % grade D, this one 65 %), 30 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, eight Edison literature waves (18 tasks), and the STEP and STL files on the draft release (below). Work continues in [PR 622](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/622).
+**Status (18 December 2026):** 111 cataloged parts, each with a reconstruction (grade B 5, C 34, D 72; the aerospace catalog is 59 % grade D, this one 65 %), 30 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, eight Edison literature waves (18 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
 <!-- status:end -->
 
 ## Layout
@@ -29,13 +29,13 @@ method, tools and columns of
 ## CAD files (STEP and STL)
 
 The STEP and STL files are not kept in git, to keep this folder small. They are in one zip on the **draft** release
-[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-bfbac45c0455ac7692f2)
+[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-a8984c58773d04d40a72)
 of this repository (a draft's link changes whenever the release is edited; if it has, the draft is at the top of the
 repository's [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) page): every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
 `<slug>/print/<piece>.step` and `.stl`, at the same paths as here, with `MANIFEST.sha256` (one line per file) and a
 `README.txt` naming the commit the zip was built from. The zip's own sha256 is in `reference-parts-maritime.zip.sha256`
-beside it. The current upload was built on 18 December 2026 from commit `8c9f109`: 101 reconstructions and 22 print
-pieces, 32.5 MB, zip sha256 `eeddbbe8e07754c7…`. A draft release is visible only to members of the repository; once it is published, the link becomes
+beside it. The current upload was built on 18 December 2026 from commit `16634cd`: 111 reconstructions and 30 print
+pieces, 45.5 MB, zip sha256 `6cc3cfb283ad0d67…`, and every STL in it is watertight. A draft release is visible only to members of the repository; once it is published, the link becomes
 `releases/tag/reference-parts-maritime`. Every `build.py` regenerates its own files (see *Rebuilding*).
 
 ## Grades and FT-1 fit
