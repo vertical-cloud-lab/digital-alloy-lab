@@ -28,6 +28,11 @@ SECTIONS = {
          "the top 15 mm at full size: 19 micro-tubes (0.2 mm walls, 0.4 mm bores) with 342 holes of 250 um, below FT-1's "
          "limits; a resolution and powder-removal benchmark"),
     ],
+    "lancaster-slm-316l-pemfc-bipolar-plate": [
+        ("whole-plate-46mm", "box", dict(x0=-24, x1=24, y0=-24, y1=24, z0=-1, z1=6), 1.0,
+         "the whole fuel-cell bipolar plate at full size: the 1 mm serpentine on one face and 1 mm air grooves on the "
+         "other, in 316L as the original"),
+    ],
     "utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate": [
         ("flow-field-46mm", "box", dict(x0=-23, x1=23, y0=-23, y1=23, z0=-1, z1=6), 1.0,
          "a 46 mm square of the cathode plate through the parallel flow field at full size, in 316L as the original"),
