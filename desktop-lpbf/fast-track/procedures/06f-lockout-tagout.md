@@ -107,7 +107,7 @@ is E2's lockout and meter test.
 | The stages, the recoater's blade, the piston, the vibrator | E2; E4; the piston lowered (E10) | C |
 | The gas panel, the solenoid valves, the O₂ analyzers | E8, bled before E2 is locked; E2 if their wiring is touched (the room monitor goes dark with it, E6) | C |
 | The chiller loop: hoses, the flow switch, the head's or the dump's water | E5; E1 (no laser without cooling); E11 | C |
-| The HEPA element ([P-08a](08a-hepa-change.md)) | E8, bled before E2 is locked; E2 (the stages and heaters can't start while the housing is off). The room monitor goes dark with E2 (E6) | D |
+| The HEPA element ([P-08a](08a-hepa-change.md)) | E8, bled before E2 is locked; E2 (the heaters, the Pi and the board can't start while the housing is off); E4, since the stages run off their own plug (*estimate*: nothing in the box moves while its exhaust is open). The room monitor goes dark with E2 (E6) | D, with a level B person (P-08a §4) |
 | The 208/240 V circuit or its disconnect; the room's outlets | not us: Physical Facilities (question EHS-V2) | Facilities |
 | Inside the laser or the chiller | not us: IPG, TEYU | – |
 
