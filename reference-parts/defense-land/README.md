@@ -78,7 +78,9 @@ The Bradley 25 mm gun mount is also cataloged only, under a conservative reading
 what was repaired.
 
 **No part to draw.** Some rows name no specific part ("about 200 parts", "the components"). Others give no size,
-photo or material for the part they name: the night-vision mount, the Bradley shroud plate and the Patriot mast tube.
+photo or material for the part they name: the Bradley shroud plate and the Patriot mast tube. Fort Irwin's
+driver's night-vision hatch plug has a vendor photo and a material (17-4PH), but the photo shows the assembled plug
+without saying which of its four components are printed, and nothing in it gives a scale.
 
 **Envelope only.** The Purdue scramjet, a university ground test article, is drawn as an envelope only: its outside
 size and a plain duct, with no cooling channels, injectors or combustor shaping.
