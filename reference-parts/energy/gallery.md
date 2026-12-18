@@ -2,7 +2,7 @@
 
 67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 13, D 48.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 14, D 47.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -491,6 +491,14 @@ Sources: [S1](https://doi.org/10.3390/met13030617) Binder Jet Additive Manufactu
 
 2 parts.
 
+### ORNL/Sandia Auto Indexer vane-motor rotor (18Ni300 maraging steel, LPBF, topology optimized)
+
+[<img src="ornl-sandia-auto-indexer-vane-motor-rotor/render.png" width="640" alt="render of ornl-sandia-auto-indexer-vane-motor-rotor">](ornl-sandia-auto-indexer-vane-motor-rotor/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · Maraging 300 · 255 × 76 × 76 mm · FT-1: 0.14x on T3 · status: prototype (dynamometer tests planned, 2021) · [`ornl-sandia-auto-indexer-vane-motor-rotor/`](ornl-sandia-auto-indexer-vane-motor-rotor/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.2172/1888139) Additive manufacturing case study (2021 Geothermal Rising Conference slides) · [S2](https://doi.org/10.2172/1778076) Study of additive manufacturing applications to geothermal technologies: final project rep · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares · [S4](https://www.osti.gov/biblio/1838582) Auto indexer for percussive hammers: final report (SAND2022-0046)
+
 ### DET Diamond ETIP all-metal geothermal packer: printed Inconel 718 sleeve (482.6 mm tall, OD 119.4 mm)
 
 [<img src="det-diamond-etip-all-metal-geothermal-packer/render.png" width="640" alt="render of det-diamond-etip-all-metal-geothermal-packer">](det-diamond-etip-all-metal-geothermal-packer/RECONSTRUCTION.md)
@@ -498,14 +506,6 @@ Sources: [S1](https://doi.org/10.3390/met13030617) Binder Jet Additive Manufactu
 **Grade D** · DMLS · IN718 · 119 × 119 × 483 mm · FT-1: 0.092x on T3 · status: prototype (no field test reported) · [`det-diamond-etip-all-metal-geothermal-packer/`](det-diamond-etip-all-metal-geothermal-packer/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.protolabs.com/resources/success-stories/downhole-emerging-technologies/) Metal 3D printing provides design freedom, durability in geothermal energy application
-
-### ORNL/Sandia Auto Indexer vane-motor rotor (18Ni300 maraging steel, LPBF, topology optimized)
-
-[<img src="ornl-sandia-auto-indexer-vane-motor-rotor/render.png" width="640" alt="render of ornl-sandia-auto-indexer-vane-motor-rotor">](ornl-sandia-auto-indexer-vane-motor-rotor/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · Maraging 300 · 60 × 60 × 134 mm · FT-1: 0.25x on D40 · status: prototype (dynamometer tests planned, 2021) · [`ornl-sandia-auto-indexer-vane-motor-rotor/`](ornl-sandia-auto-indexer-vane-motor-rotor/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.2172/1888139) Geothermal additive manufacturing case study (Geothermal Rising 2021; Polsky et al.) · [S2](https://doi.org/10.2172/1778076) Study of additive manufacturing applications to geothermal technologies: final project rep · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares
 
 
 ## Hydropower

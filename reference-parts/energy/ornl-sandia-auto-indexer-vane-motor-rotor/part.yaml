@@ -1,34 +1,37 @@
 slug: ornl-sandia-auto-indexer-vane-motor-rotor
 part: ORNL/Sandia Auto Indexer vane-motor rotor (18Ni300 maraging steel, LPBF, topology optimized)
 catalog_id: ornl-sandia-auto-indexer-vane-motor-rotor
-generated_utc: '2026-12-18T03:27:33Z'
+generated_utc: '2026-12-18T10:29:21Z'
 fidelity:
-  grade: D
-  reason: S1 (a US government work) states the process, alloy, machine, post-processing, the topology-optimization
-    goal (about 50% less rotational inertia) and that printed masses were within 1.6% of CAD. No overall size or
-    drawing was read; a 60 mm x 90 mm slotted rotor with lightening voids is a typical vane-motor rotor shape, with
-    the voids standing in for the optimized topology.
+  grade: C
+  reason: 'Sandia''s Auto Indexer final report (S4) states the 3 in. rotor, its six vanes and its bore, and its
+    cross-section and exploded-view figures, scaled from that 3 in., give the bore, slots, body length and both
+    ends (S2''s Fig. 58a shows the same rotor). The topology-optimized interior is not published: closed cells sized
+    to the stated halving of the polar moment (S1, S2) stand in for it, and the spline count is plausible.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (AddUp FormUp 350)
 material: Maraging 300
 sources:
   S1:
-    title: Geothermal additive manufacturing case study (Geothermal Rising 2021; Polsky et al.)
+    title: Additive manufacturing case study (2021 Geothermal Rising Conference slides)
     org: ORNL and Sandia National Laboratories, OSTI
-    date: '2021'
+    date: 2021-10
     url: https://doi.org/10.2172/1888139
-    license: US government work
-    used_for: topology-optimized Auto Indexer vane-motor rotor; LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300
-      maraging steel; post-machined and nitrided; about 50% lower rotational inertia; printed masses within 1.6%
-      of CAD; read through the Edison literature answer
+    license: DOE report on OSTI, cited only (figures measured, not copied)
+    used_for: 'slides read in full: the Auto Indexer (an elastomer-free downhole vane motor that turns a percussion
+      hammer''s bit) and its rotor, redesigned by topology optimization to cut rotating mass and inertia; LPBF on
+      an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel, machined after printing and nitrided; masses of
+      both parts within 1.6% of the solid models; testing on a Sandia dynamometer planned'
   S2:
     title: 'Study of additive manufacturing applications to geothermal technologies: final project report'
-    org: ORNL and Sandia, OSTI
+    org: ORNL and Sandia National Laboratories, OSTI
     date: '2021'
     url: https://doi.org/10.2172/1778076
-    license: US government work
-    used_for: 'context: AM for geothermal drilling tools'
+    license: DOE report on OSTI, cited only (figures measured, not copied)
+    used_for: 'section 8.7 and Fig. 58: the original and the topology-optimized rotor of a vane motor in a drilling
+      tool; polar moment of inertia roughly half the original, rotor speed up 27% and the motor''s maximum speed
+      up 5%'
   S3:
     title: 'Edison literature search: geothermal, hydropower, wind, grid and plant spares'
     org: this repository, edison/geothermal-hydro-plant-spares/answer.md
@@ -36,120 +39,193 @@ sources:
     url: edison/geothermal-hydro-plant-spares/answer.md
     license: search summary (ours)
     used_for: summary
+  S4:
+    title: 'Auto indexer for percussive hammers: final report (SAND2022-0046)'
+    org: Sandia National Laboratories, OSTI
+    date: 2022-01
+    url: https://www.osti.gov/biblio/1838582
+    license: DOE report on OSTI, cited only (figures measured, not copied)
+    used_for: 'section 8.3: a 3 in. (~7.6 cm) rotor with 6 vanes; section 8.2: the rotor is hollow to carry the
+      hammer''s air; Fig. 7.1 (motor cross-section) and Fig. 8.16 (exploded view) measured for the bore, vane slots,
+      body length and the threaded and splined ends; Fig. 7.4: a 6.0 in. long vane motor in the modeling; Table
+      9.2: a 3 in. vane motor tested in Sandia''s HOT facility'
 dimensions:
-  rotor_dia:
-    value: 60.0
+  body_dia:
+    value: 76.2
     unit: mm
-    source: 'est.: downhole vane motor for a ~100 mm tool'
-    uncertainty: +-25 %
-  rotor_len:
-    value: 90.0
-    unit: mm
-    source: est.
-    uncertainty: +-25 %
-  stub_dia:
-    value: 28.0
-    unit: mm
-    source: est.
-    uncertainty: +-6
-  stub_len:
-    value: 22.0
-    unit: mm
-    source: est.
-    uncertainty: +-8
-  vane_slots:
+    source: 'S4 sec. 8.3: a 3 in. (~7.6 cm) rotor with 6 vanes (stated)'
+    uncertainty: +-0.5
+  vanes:
     value: 6
     unit: count
-    source: plausible
+    source: S4 sec. 8.3 (stated); six in S4 Fig. 7.1
+    uncertainty: exact
+  body_len:
+    value: 144.0
+    unit: mm
+    source: 'S4 Fig. 8.16: the vane edge spans 242 px along the axis against a 134 px body diameter; the end faces
+      (minor/major about 0.28) put the axis about 74 deg from the line of sight, so 242/0.96 = 252 px; S4''s modeling
+      (Fig. 7.4) used a 6.0 in. (152 mm) motor'
+    uncertainty: +-8
+  bore_body:
+    value: 26.4
+    unit: mm
+    source: 'S4 Fig. 7.1: a 133 px bore in the 384 px rotor (0.346 of 76.2)'
     uncertainty: +-2
   slot_w:
-    value: 3.2
+    value: 4.0
     unit: mm
-    source: plausible
-    uncertainty: +-0.6
+    source: 'S4 Fig. 7.1: vane slots 20 px wide (0.052 of 76.2)'
+    uncertainty: +-0.5
   slot_d:
-    value: 11.0
+    value: 16.7
     unit: mm
-    source: plausible
-    uncertainty: +-3
-  lighten_holes:
-    value: 6
-    unit: count
-    source: 'plausible: stand-in for the topology-optimized voids'
+    source: 'S4 Fig. 7.1: slots 84 px deep (0.219 of 76.2)'
+    uncertainty: +-1.5
+  thread_end_dia:
+    value: 34.1
+    unit: mm
+    source: 'S4 Fig. 8.16: 60 px against the 134 px body'
     uncertainty: +-2
-  lighten_dia:
-    value: 14.0
+  thread_end_len:
+    value: 40.7
     unit: mm
-    source: plausible
+    source: 'S4 Fig. 8.16: 69 px along the axis (0.593 mm per px after the tilt)'
     uncertainty: +-4
-  lighten_pcd:
-    value: 34.0
+  drive_end_dia:
+    value: 38.7
+    unit: mm
+    source: 'S4 Fig. 8.16: 68 px'
+    uncertainty: +-2
+  drive_end_len:
+    value: 56.9
+    unit: mm
+    source: 'S4 Fig. 8.16: 96 px, a plain journal then splines'
+    uncertainty: +-4
+  spline_len:
+    value: 35.6
+    unit: mm
+    source: 'S4 Fig. 8.16: 60 px'
+    uncertainty: +-4
+  splines:
+    value: 8
+    unit: count
+    source: 'plausible: four slots show on the near half in S4 Fig. 8.16'
+    uncertainty: +-2
+  tip_dia:
+    value: 33.0
+    unit: mm
+    source: 'S4 Fig. 8.16: 58 px'
+    uncertainty: +-2
+  tip_len:
+    value: 13.6
+    unit: mm
+    source: 'S4 Fig. 8.16: 23 px'
+    uncertainty: +-3
+  bore_ends:
+    value: 22.0
+    unit: mm
+    source: 'S4 Fig. 8.16: the open end shows a bore about two-thirds of the 33 mm tip'
+    uncertainty: +-3
+  inertia_ratio:
+    value: 0.5
+    unit: ratio
+    source: 'S2 sec. 8.7: polar moment roughly half the original (stated); the cells below are sized to it'
+    uncertainty: +-0.1
+  cell_rows:
+    value: 5
+    unit: count
+    source: 'plausible: S2 Fig. 58b shows a lattice of round cells along the body'
+    uncertainty: +-2
+  skin:
+    value: 3.0
     unit: mm
     source: plausible
-    uncertainty: +-6
-  inertia_saving:
-    value: 50.0
-    unit: '%'
-    source: S1 (stated, topology optimization)
-    uncertainty: +-10
+    uncertainty: +-1
+  web:
+    value: 2.0
+    unit: mm
+    source: 'plausible: wall each side of a vane slot'
+    uncertainty: +-1
+  end_wall:
+    value: 6.0
+    unit: mm
+    source: plausible
+    uncertainty: +-2
+  rib:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  drain_hole:
+    value: 4.0
+    unit: mm
+    source: 'plausible: one depowdering channel per cell column, out through both end faces, plugged after printing'
+    uncertainty: +-1
 plausible_features:
-- 60 mm rotor, 90 mm long, with 28 mm journals
-- six 3.2 mm vane slots 11 mm deep
-- six 14 mm lightening cavities with 4 mm radial depowdering ports
-- 6 mm shaft bore
+- 'the interior: six columns of five closed cells (3 mm skin, 3.8 mm over the bore, 2 mm walls beside each slot,
+  3 mm ribs, 6 mm end walls) and a 4 mm depowdering channel per column, sized so the polar moment is about half
+  the solid rotor''s'
+- eight 4.5 mm x 2 mm spline slots
+- two 2 mm grooves next to the threaded end's chamfer
+- the 22 mm bore through both ends
 pins_down:
-- topology-optimized rotor of the Auto Indexer downhole vane motor, which turns a percussion bit between blows (S1)
-- LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel (S1)
-- machined and nitrided after printing (S1)
-- about 50% lower rotational inertia; printed masses within 1.6% of CAD (S1)
+- rotor of the Auto Indexer, Sandia's elastomer-free downhole vane motor that turns a percussion hammer's bit (S1,
+  S4)
+- 3 in. (76.2 mm) rotor with six vanes, hollow to pass the hammer's air (S4)
+- bore, vane slots, body length, threaded end and splined drive end scaled from S4's Figs. 7.1 and 8.16
+- LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel, machined after printing and nitrided (S1)
+- polar moment of inertia roughly half the original, rotor speed up 27% (S2); printed masses within 1.6% of the
+  models (S1)
 still_guessed:
-- all dimensions
-- the optimized voids' shape
-- vane slot count and geometry
-- journal and shaft details
+- the optimized interior's real topology
+- the spline count and size
+- thread form and grooves
+- the body length to about 8 mm (S4's figure is drawn at an angle)
 model:
   bbox_mm:
-  - 59.995
-  - 60.0
-  - 134.0
-  volume_mm3: 188225.4
+  - 255.2
+  - 76.095
+  - 76.2
+  volume_mm3: 337652.6
   valid_solid: true
-  mass_g_in_original_material: 1505.8
-  mass_g_in_AlSi10Mg: 502.6
-  stl_triangles: 6720
+  mass_g_in_original_material: 2701.2
+  mass_g_in_AlSi10Mg: 901.5
+  stl_triangles: 16944
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1833
-      up_axis: x
+      scale: 0.1446
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 60.0
-      - 134.0
-      height_mm: 60.0
+      - 255.2
+      - 76.2
+      height_mm: 76.09
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.25
-      up_axis: x
-      footprint_dia_mm: 136.89
-      height_mm: 60.0
+      scale: 0.1393
+      up_axis: y
+      footprint_dia_mm: 257.08
+      height_mm: 76.09
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1519
+      scale: 0.0809
       up_axis: y
-      footprint_dia_mm: 136.89
-      height_mm: 60.0
+      footprint_dia_mm: 257.08
+      height_mm: 76.09
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.25
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1446
   fine_features:
-  - none flagged
-  verdict: does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.289 mm at 0.145 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.578 mm at 0.145 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.145x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: ornl-sandia-auto-indexer-vane-motor-rotor.step
   stl: ornl-sandia-auto-indexer-vane-motor-rotor.stl
   render: render.png
-section_suggestion: a 35.8 mm circle, 15 mm tall, cut from the rotor's cross-section through the slots and cavities,
-  full size on D40 (the rotor is 60 mm across, so cut a 15 mm slab and trim)
+section_suggestion: a full-size 120 deg sector of a cross-section slab through a cell row (two cells, one vane slot
+  and the bore), 66 x 38 mm and 11 mm tall, on T3

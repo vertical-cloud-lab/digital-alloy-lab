@@ -1,7 +1,10 @@
 """ORNL / Sandia Auto Indexer vane-motor rotor for geothermal percussion drilling, topology optimized for low rotational
-inertia (about 50% less), LPBF in 18Ni300 maraging steel on an AddUp FormUp 350, then machined and nitrided. Reconstruction
-for issue 578 (grade D): the OSTI report (S1, US government work) gives the process, alloy, the inertia saving and that
-printed masses agree with CAD within 1.6%; no dimension was read. Run through the build wrapper only.
+inertia (polar moment about half the original), LPBF in 18Ni300 maraging steel on an AddUp FormUp 350, then machined and
+nitrided. Reconstruction for issue 578 (grade C): Sandia's Auto Indexer final report (S4) states the 3 in. rotor with six
+vanes and that it is hollow; its cross-section (Fig. 7.1) and exploded view (Fig. 8.16, the same rotor as S2's Fig. 58a)
+are scaled from that 3 in. for the bore, slots, body length and both ends. The optimized interior is not published: six
+columns of closed cells, sized so the polar moment comes out about half the solid rotor's (S2), stand in for it.
+Run through the build wrapper only.
 """
 import math
 import sys
@@ -12,50 +15,109 @@ sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
+LIC = "DOE report on OSTI, cited only (figures measured, not copied)"
 S = [
-    Source("S1", "Geothermal additive manufacturing case study (Geothermal Rising 2021; Polsky et al.)", "ORNL and Sandia National Laboratories, OSTI", "2021",
-           "https://doi.org/10.2172/1888139", "US government work",
-           "topology-optimized Auto Indexer vane-motor rotor; LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel; post-machined and nitrided; about 50% lower rotational inertia; printed masses within 1.6% of CAD; read through the Edison literature answer"),
-    Source("S2", "Study of additive manufacturing applications to geothermal technologies: final project report", "ORNL and Sandia, OSTI", "2021",
-           "https://doi.org/10.2172/1778076", "US government work", "context: AM for geothermal drilling tools"),
+    Source("S1", "Additive manufacturing case study (2021 Geothermal Rising Conference slides)", "ORNL and Sandia National Laboratories, OSTI", "2021-10",
+           "https://doi.org/10.2172/1888139", LIC,
+           "slides read in full: the Auto Indexer (an elastomer-free downhole vane motor that turns a percussion hammer's bit) and its rotor, redesigned by topology optimization to cut rotating mass and inertia; LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel, machined after printing and nitrided; masses of both parts within 1.6% of the solid models; testing on a Sandia dynamometer planned"),
+    Source("S2", "Study of additive manufacturing applications to geothermal technologies: final project report", "ORNL and Sandia National Laboratories, OSTI", "2021",
+           "https://doi.org/10.2172/1778076", LIC,
+           "section 8.7 and Fig. 58: the original and the topology-optimized rotor of a vane motor in a drilling tool; polar moment of inertia roughly half the original, rotor speed up 27% and the motor's maximum speed up 5%"),
     Source("S3", "Edison literature search: geothermal, hydropower, wind, grid and plant spares",
            "this repository, edison/geothermal-hydro-plant-spares/answer.md", "2026-12-17",
            "edison/geothermal-hydro-plant-spares/answer.md", "search summary (ours)", "summary"),
+    Source("S4", "Auto indexer for percussive hammers: final report (SAND2022-0046)", "Sandia National Laboratories, OSTI", "2022-01",
+           "https://www.osti.gov/biblio/1838582", LIC,
+           "section 8.3: a 3 in. (~7.6 cm) rotor with 6 vanes; section 8.2: the rotor is hollow to carry the hammer's air; Fig. 7.1 (motor cross-section) and Fig. 8.16 (exploded view) measured for the bore, vane slots, body length and the threaded and splined ends; Fig. 7.4: a 6.0 in. long vane motor in the modeling; Table 9.2: a 3 in. vane motor tested in Sandia's HOT facility"),
 ]
 d = {
-    "rotor_dia": Dim(60.0, "est.: downhole vane motor for a ~100 mm tool", "+-25 %"),
-    "rotor_len": Dim(90.0, "est.", "+-25 %"),
-    "stub_dia": Dim(28.0, "est.", "+-6"),
-    "stub_len": Dim(22.0, "est.", "+-8"),
-    "vane_slots": Dim(6, "plausible", "+-2", unit="count"),
-    "slot_w": Dim(3.2, "plausible", "+-0.6"),
-    "slot_d": Dim(11.0, "plausible", "+-3"),
-    "lighten_holes": Dim(6, "plausible: stand-in for the topology-optimized voids", "+-2", unit="count"),
-    "lighten_dia": Dim(14.0, "plausible", "+-4"),
-    "lighten_pcd": Dim(34.0, "plausible", "+-6"),
-    "inertia_saving": Dim(50.0, "S1 (stated, topology optimization)", "+-10", unit="%"),
+    "body_dia": Dim(76.2, "S4 sec. 8.3: a 3 in. (~7.6 cm) rotor with 6 vanes (stated)", "+-0.5"),
+    "vanes": Dim(6, "S4 sec. 8.3 (stated); six in S4 Fig. 7.1", "exact", unit="count"),
+    "body_len": Dim(144.0, "S4 Fig. 8.16: the vane edge spans 242 px along the axis against a 134 px body diameter; the end faces "
+                    "(minor/major about 0.28) put the axis about 74 deg from the line of sight, so 242/0.96 = 252 px; "
+                    "S4's modeling (Fig. 7.4) used a 6.0 in. (152 mm) motor", "+-8"),
+    "bore_body": Dim(26.4, "S4 Fig. 7.1: a 133 px bore in the 384 px rotor (0.346 of 76.2)", "+-2"),
+    "slot_w": Dim(4.0, "S4 Fig. 7.1: vane slots 20 px wide (0.052 of 76.2)", "+-0.5"),
+    "slot_d": Dim(16.7, "S4 Fig. 7.1: slots 84 px deep (0.219 of 76.2)", "+-1.5"),
+    "thread_end_dia": Dim(34.1, "S4 Fig. 8.16: 60 px against the 134 px body", "+-2"),
+    "thread_end_len": Dim(40.7, "S4 Fig. 8.16: 69 px along the axis (0.593 mm per px after the tilt)", "+-4"),
+    "drive_end_dia": Dim(38.7, "S4 Fig. 8.16: 68 px", "+-2"),
+    "drive_end_len": Dim(56.9, "S4 Fig. 8.16: 96 px, a plain journal then splines", "+-4"),
+    "spline_len": Dim(35.6, "S4 Fig. 8.16: 60 px", "+-4"),
+    "splines": Dim(8, "plausible: four slots show on the near half in S4 Fig. 8.16", "+-2", unit="count"),
+    "tip_dia": Dim(33.0, "S4 Fig. 8.16: 58 px", "+-2"),
+    "tip_len": Dim(13.6, "S4 Fig. 8.16: 23 px", "+-3"),
+    "bore_ends": Dim(22.0, "S4 Fig. 8.16: the open end shows a bore about two-thirds of the 33 mm tip", "+-3"),
+    "inertia_ratio": Dim(0.5, "S2 sec. 8.7: polar moment roughly half the original (stated); the cells below are sized to it", "+-0.1", unit="ratio"),
+    "cell_rows": Dim(5, "plausible: S2 Fig. 58b shows a lattice of round cells along the body", "+-2", unit="count"),
+    "skin": Dim(3.0, "plausible", "+-1"),
+    "web": Dim(2.0, "plausible: wall each side of a vane slot", "+-1"),
+    "end_wall": Dim(6.0, "plausible", "+-2"),
+    "rib": Dim(3.0, "plausible", "+-1"),
+    "drain_hole": Dim(4.0, "plausible: one depowdering channel per cell column, out through both end faces, plugged after printing", "+-1"),
 }
-Dr, L, Ds, Ls = d["rotor_dia"].value, d["rotor_len"].value, d["stub_dia"].value, d["stub_len"].value
-ns, sw, sd = int(d["vane_slots"].value), d["slot_w"].value, d["slot_d"].value
-nh, dh, pcd = int(d["lighten_holes"].value), d["lighten_dia"].value, d["lighten_pcd"].value
 V = cq.Vector
-body = cq.Workplane("XY").circle(Dr / 2).extrude(L)
-body = body.union(cq.Workplane("XY").circle(Ds / 2).extrude(Ls + 1).translate((0, 0, -Ls)))
-body = body.union(cq.Workplane("XY").circle(Ds / 2).extrude(Ls + 1).translate((0, 0, L - 1)))
-slots = []
-for k in range(ns):
-    a = math.radians(360.0 * k / ns)
-    s = cq.Workplane("XY").box(sd + 3.0, sw, L - 12.0, centered=(False, True, False)).translate((Dr / 2 - sd, 0, 6.0))
-    slots.append(s.rotate((0, 0, 0), (0, 0, 1), 360.0 * k / ns).val() if False else
-                 cq.Solid.makeBox(sd + 3.0, sw, L - 12.0, V(Dr / 2 - sd, -sw / 2, 6.0)).rotate(V(0, 0, 0), V(0, 0, 1), 360.0 * k / ns))
-body = body.cut(cq.Workplane().add(cq.Compound.makeCompound(slots)))
-holes = [cq.Solid.makeCylinder(dh / 2, L - 24.0 + 0.0, V(pcd / 2 * math.cos(math.radians(30 + 360.0 * k / nh)), pcd / 2 * math.sin(math.radians(30 + 360.0 * k / nh)), 12.0)) for k in range(nh)]
-body = body.cut(cq.Workplane().add(cq.Compound.makeCompound(holes)))
-# lightening cavities get a 4 mm radial depowdering port each, out through the land between two slots (plugged after printing)
-ports = [cq.Solid.makeCylinder(2.0, Dr / 2, V(0, 0, L / 2), V(math.cos(math.radians(30 + 360.0 * k / nh)), math.sin(math.radians(30 + 360.0 * k / nh)), 0)) for k in range(nh)]
-body = body.cut(cq.Workplane().add(cq.Compound.makeCompound(ports)))
-# through bore for the drive shaft
-body = body.cut(cq.Workplane("XY").circle(6.0).extrude(L + 2 * Ls + 2).translate((0, 0, -Ls - 1)))
+Rb, Lb = d["body_dia"].value / 2, d["body_len"].value
+ri_b, ri_e = d["bore_body"].value / 2, d["bore_ends"].value / 2
+sw, sd, nv = d["slot_w"].value, d["slot_d"].value, int(d["vanes"].value)
+rt, Lt = d["thread_end_dia"].value / 2, d["thread_end_len"].value
+rd, Ld, Lsp, nsp = d["drive_end_dia"].value / 2, d["drive_end_len"].value, d["spline_len"].value, int(d["splines"].value)
+rp, Lp = d["tip_dia"].value / 2, d["tip_len"].value
+skin, web, ew, rib, dh = d["skin"].value, d["web"].value, d["end_wall"].value, d["rib"].value, d["drain_hole"].value
+rows = int(d["cell_rows"].value)
+z_b0, z_b1 = Lt, Lt + Lb
+z_d1 = z_b1 + Ld
+z_end = z_d1 + Lp
+
+# outer profile (r, z) revolved about z; the threaded end gets two grooves next to its chamfer
+g = 1.5
+pts = [(ri_e, 0.0), (rt - 1.5, 0.0), (rt, 1.5), (rt, 4.0), (rt - g, 4.0), (rt - g, 6.0), (rt, 6.0), (rt, 9.0), (rt - g, 9.0),
+       (rt - g, 11.0), (rt, 11.0), (rt, z_b0), (Rb - 1.0, z_b0), (Rb, z_b0 + 1.0), (Rb, z_b1 - 1.0), (Rb - 1.0, z_b1),
+       (rd, z_b1), (rd, z_d1), (rp, z_d1), (rp, z_end - 1.0), (rp - 1.0, z_end),
+       (ri_e, z_end), (ri_e, z_b1), (ri_b, z_b1), (ri_b, z_b0), (ri_e, z_b0)]
+solid = cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0))
+
+# six radial vane slots over the body's length, at 30 + 60k deg so a y = 0 section runs through two cell columns
+slot_ang = [30.0 + 360.0 * k / nv for k in range(nv)]
+slots = [cq.Solid.makeBox(sd + 2.0, sw, Lb + 2.0, V(Rb - sd, -sw / 2, z_b0 - 1.0)).rotate(V(0, 0, 0), V(0, 0, 1), a) for a in slot_ang]
+solid = solid.cut(cq.Workplane().add(cq.Compound.makeCompound(slots)))
+
+# drive end: eight milled spline slots with round ends, 4.5 mm wide and 2 mm deep, on the outer part of the journal
+sp_w, sp_d = 4.5, 2.0
+zc = z_d1 - Lsp / 2
+spl = []
+for k in range(nsp):
+    s_ = (cq.Workplane("YZ", origin=(rd - sp_d, 0, zc)).slot2D(Lsp, sp_w, angle=90).extrude(sp_d + 2.0)
+          .rotate((0, 0, 0), (0, 0, 1), 360.0 * k / nsp))
+    spl.append(s_.val())
+solid = solid.cut(cq.Workplane().add(cq.Compound.makeCompound(spl)))
+original = solid  # the solid rotor's envelope (S2 Fig. 58a, S4 Fig. 8.16), kept for the inertia ratio
+
+# topology-optimized interior (not published): six columns of closed cells between the vane slots, each column split by
+# ribs into rows, skinned 3 mm under the rotor's surface and 3.8 mm over the bore, with 2 mm walls beside each slot
+r_in, r_out = ri_b + 3.8, Rb - skin
+cell_len = (Lb - 2 * ew - (rows - 1) * rib) / rows
+cells = []
+for j in range(rows):
+    z0 = z_b0 + ew + j * (cell_len + rib)
+    ring = cq.Workplane("XY").circle(r_out).circle(r_in).extrude(cell_len).translate((0, 0, z0))
+    spokes = [cq.Solid.makeBox(2 * r_out + 4, sw + 2 * web, cell_len + 2, V(-2.0, -(sw + 2 * web) / 2, z0 - 1.0))
+              .rotate(V(0, 0, 0), V(0, 0, 1), a) for a in slot_ang]
+    cells.append(ring.cut(cq.Workplane().add(cq.Compound.makeCompound(spokes))).val())
+solid = solid.cut(cq.Workplane().add(cq.Compound.makeCompound(cells)))
+rc = (r_in + r_out) / 2
+drains = [cq.Solid.makeCylinder(dh / 2, Lb + 2.0, V(rc * math.cos(math.radians(a - 30.0)), rc * math.sin(math.radians(a - 30.0)), z_b0 - 1.0))
+          for a in slot_ang]
+solid = solid.cut(cq.Workplane().add(cq.Compound.makeCompound(drains)))
+
+
+def jz(shape):
+    return cq.Shape.matrixOfInertia(shape)[2][2]
+
+
+ratio = jz(solid.val()) / jz(original.val())
+print(f"polar moment ratio (cells / solid) = {ratio:.3f}")
+body = cq.Workplane("XY").add(solid.val().rotate(V(0, 0, 0), V(0, 1, 0), 90))  # laid along x for the render
 
 part = Part(
     slug="ornl-sandia-auto-indexer-vane-motor-rotor",
@@ -63,30 +125,47 @@ part = Part(
     catalog_id="ornl-sandia-auto-indexer-vane-motor-rotor",
     material="Maraging 300",
     process="LPBF (AddUp FormUp 350)",
-    grade="D",
-    grade_reason="S1 (a US government work) states the process, alloy, machine, post-processing, the topology-optimization goal (about 50% less rotational inertia) and that printed masses were within 1.6% of CAD. No overall size or drawing was read; a 60 mm x 90 mm slotted rotor with lightening voids is a typical vane-motor rotor shape, with the voids standing in for the optimized topology.",
+    grade="C",
+    grade_reason="Sandia's Auto Indexer final report (S4) states the 3 in. rotor, its six vanes and its bore, and its cross-section and "
+                 "exploded-view figures, scaled from that 3 in., give the bore, slots, body length and both ends (S2's Fig. 58a shows the same "
+                 "rotor). The topology-optimized interior is not published: closed cells sized to the stated halving of the polar moment "
+                 "(S1, S2) stand in for it, and the spline count is plausible.",
     sources=S,
     dims=d,
-    plausible=["60 mm rotor, 90 mm long, with 28 mm journals", "six 3.2 mm vane slots 11 mm deep", "six 14 mm lightening cavities with 4 mm radial depowdering ports", "6 mm shaft bore"],
-    pins_down=["topology-optimized rotor of the Auto Indexer downhole vane motor, which turns a percussion bit between blows (S1)", "LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel (S1)", "machined and nitrided after printing (S1)", "about 50% lower rotational inertia; printed masses within 1.6% of CAD (S1)"],
-    still_guessed=["all dimensions", "the optimized voids' shape", "vane slot count and geometry", "journal and shaft details"],
-    min_wall=round(d["rotor_dia"].value / 2 - (pcd / 2 + dh / 2), 1),
-    min_hole=4.0,
-    section_axis="x",
+    plausible=["the interior: six columns of five closed cells (3 mm skin, 3.8 mm over the bore, 2 mm walls beside each slot, 3 mm ribs, "
+               "6 mm end walls) and a 4 mm depowdering channel per column, sized so the polar moment is about half the solid rotor's",
+               "eight 4.5 mm x 2 mm spline slots", "two 2 mm grooves next to the threaded end's chamfer", "the 22 mm bore through both ends"],
+    pins_down=["rotor of the Auto Indexer, Sandia's elastomer-free downhole vane motor that turns a percussion hammer's bit (S1, S4)",
+               "3 in. (76.2 mm) rotor with six vanes, hollow to pass the hammer's air (S4)",
+               "bore, vane slots, body length, threaded end and splined drive end scaled from S4's Figs. 7.1 and 8.16",
+               "LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel, machined after printing and nitrided (S1)",
+               "polar moment of inertia roughly half the original, rotor speed up 27% (S2); printed masses within 1.6% of the models (S1)"],
+    still_guessed=["the optimized interior's real topology", "the spline count and size", "thread form and grooves",
+                   "the body length to about 8 mm (S4's figure is drawn at an angle)"],
+    min_wall=web,
+    min_hole=dh,
+    section_axis="y",
     section_at=0.0,
-    view=(1.0, -1.1, 0.7),
-    role="Rotor of the Auto Indexer, a downhole vane motor in a geothermal percussion-drilling tool: it rotates the bit between hammer blows, and topology optimization cut the inertia by about half (S1, S3).",
-    method="""
-1. S1 gives the process, alloy and the inertia result; the rotor's size and shape are not read.
-2. A 60 mm x 90 mm cylinder with 28 mm journals at both ends carries six axial vane slots and a shaft bore.
-3. Six 14 mm lightening cavities (with 4 mm radial depowdering ports through the lands) stand in for the topology-optimized voids.
+    view=(1.0, -1.3, 0.5),
+    role="Rotor of the Auto Indexer, a downhole vane motor in a geothermal percussion-drilling tool: air drives its six vanes, it turns "
+         "the hammer's bit between blows, and its hollow core passes the hammer's air. Topology optimization roughly halved its "
+         "polar moment of inertia (S1, S2, S4).",
+    method=f"""
+1. S4 (Sandia's Auto Indexer final report) states a 3 in. (76.2 mm) rotor with 6 vanes, hollow to carry the hammer's air.
+2. S4 Fig. 7.1 (the motor's cross-section, rotor 384 px across) gives the 26.4 mm bore and the 4.0 mm x 16.7 mm vane slots.
+3. S4 Fig. 8.16 (the exploded view; the same rotor is S2's Fig. 58a) gives the 144 mm body, the 34 mm threaded end (41 mm long),
+   the 38.7 mm splined drive end (57 mm) and the 33 mm tip (14 mm), scaled from the 134 px body diameter. The view is about
+   16 deg off side-on (from its end ellipses), so lengths along the axis are divided by 0.96.
+4. The interior is plausible: six columns of five closed cells between the slots, with a depowdering channel each, sized so
+   the polar moment is {ratio:.2f} of the same rotor solid (S2 states roughly half). The real optimized topology is not published.
 """,
-    section_suggestion="a 35.8 mm circle, 15 mm tall, cut from the rotor's cross-section through the slots and cavities, full size on D40 (the rotor is 60 mm across, so cut a 15 mm slab and trim)",
+    section_suggestion="a full-size 120 deg sector of a cross-section slab through a cell row (two cells, one vane slot and the bore), 66 x 38 mm and 11 mm tall, on T3",
     print_note="""
-The rotor (60 mm across, 90 mm long) does not fit FT-1 whole. The most useful print is a 15 mm slab of the rotor, trimmed
-to the D40 circle, with the cavities and slots at full size, standing on its axis. 18Ni300 maraging steel is close to FT-1's
-steel targets (316L and 17-4PH first). Cavities of 14 mm with 4 mm ports are easy for FT-1.
+The rotor (76 mm across, 255 mm long) does not fit FT-1 whole at a useful scale. The most useful print is a full-size 120 deg
+sector of a slab cut across the body through a row of cells, 66 x 38 mm and 11 mm tall on T3: it carries one 4.0 mm x 16.7 mm
+vane slot, two closed cells with 2 mm walls and 3 mm skins, and part of the 26.4 mm bore. 18Ni300 maraging steel is close
+to FT-1's steel targets (316L and 17-4PH first).
 """,
 )
 if __name__ == "__main__":
-    finish(part, cq.Workplane("XY").add(body.val()), HERE, tol=0.04, angtol=0.2)
+    finish(part, body, HERE, tol=0.04, angtol=0.2)
