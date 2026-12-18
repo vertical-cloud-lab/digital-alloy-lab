@@ -1,6 +1,7 @@
 # P-07d The substrate disc: fitting, flatness check, reconditioning and reuse limit
 
-> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
+> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.2, 2026-12-18
+> (independent review fixes, issue 491).
 > Closes the every-step video's gaps at 2:45:06 (beat 7.0025: "Not written: the disc's screw torque, fitting order
 > and flatness check") and 2:56:30 (beat 7.0069: "Not written: the reuse limit for a disc").
 > **The torque value is the fasteners run's** (issue 476's follow-up 4; issue 485, PR 498, still open on 2026-12-17).
@@ -40,16 +41,20 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 
 ## 3. Fitting it in FT-1 (Ø40)
 
-**Preconditions:** the laser key out; the heaters off and the plate under 60 °C (*estimate*: `ftctl`'s open-plate
-limit, beat 7.0057); the lid open ([P-07a](07a-hopper-fill.md) §5.3). Powder PPE is needed only if there is loose
-powder in the box (after a build, [P-07e](07e-depowder.md) has already cleared it).
+**Preconditions:** the laser key out; `ftctl` in IDLE (or SAFE TO OPEN) with no motion command queued or running; the
+heaters off and the plate under 60 °C (*estimate*: `ftctl`'s open-plate limit, beat 7.0057); the lid open
+([P-07a](07a-hopper-fill.md) §5.3). Powder PPE is needed only if there is loose powder in the box (after a build,
+[P-07e](07e-depowder.md) has already cleared it). **The piston is moved only with hands out of the box** (steps 1 and
+7), and hands go back in only once it has stopped. Anything beyond these steps (a piston that sticks, the rod's gland)
+is [P-06f](06f-lockout-tagout.md)'s lockout of the stages (E4).
 
 **The piston** in the `now` set is the BYU-built screw piston (issue 435); the Zaber X-VSR20A (M2) is `later`
 (`budget-35k/README.md`, "Motion"). The steps below move it with `ftctl` (*gap*: `ftctl` has only a Zaber backend,
 `control/ftctl/hw/zaber.py`, and still carries the X-VSR20A's 20 mm travel in `config.py`; the screw piston's
 step/direction backend isn't written yet).
 
-1. **Raise the piston** with `ftctl` so the heater plate's face is reachable through the lid (*source*: beat 7.0025).
+1. **Hands out of the box, raise the piston** with `ftctl` so the heater plate's face is reachable through the lid
+   (*source*: beat 7.0025).
 2. **Clean the heater plate's face and its three M2 holes:** brush, then a lint-free wipe with isopropanol. A 63 µm
    grain under the disc tilts its face by about two layers (*estimate*: 63 µm against 30 µm layers).
 3. **Check the screws:** three M2 × 8 flat heads, 316 stainless, ISO 10642 (*source*: PR 498's
@@ -58,28 +63,34 @@ step/direction backend isn't written yet).
 4. **Set the disc on,** its countersinks over the holes.
 5. **Fitting order,** cold (the plate under 60 °C): number the screws 1, 2, 3 round the disc.
    1. Start all three by hand, two turns each.
-   2. Run each down until its head just touches, in the order 1-2-3, with the 1.3 mm hex key (ISO 10642's for M2,
-      *source* PR 498's SUB40) held by its short arm.
+   2. Run each down until its head just touches, in the order 1-2-3, with the 1.3 mm hex key held by its short arm
+      (ISO 10642's socket for M2; *source*: PR 498's `fasteners/schedule.csv`, SUB40. Bolt Depot's page for the screw,
+      24863, refused the runner's read on 2026-12-18, so the delivered screws are checked, below).
    3. Tighten to 0.10 N·m, 1-2-3: the torque screwdriver's lowest setting, about two-thirds of the final.
    4. Tighten to the final torque, 1-2-3, then go round once more at the final torque: a screw that still turns was
       not seated.
    - **Final torque: 0.15 N·m, set cold and never re-torqued hot** (*model*: PR 498's `fasteners/torques.csv`, class
      AL-M2-FH-HOT, VDI 2230's short form with the preload capped for the M2 thread at 200 °C; PR 498 is still open).
      **Tool:** TD-1, a Wera 7430 adjustable torque screwdriver, 0.10-0.34 N·m, with a 1/4 in. hex-shank bit of
-     1.27 mm (0.050 in.) (*source*: PR 498's `fasteners/bom-rows.csv`). Until PR 498 merges, check the value there;
-     the flatness check below still decides whether the disc is fitted well.
+     1.27 mm (0.050 in.) (*source*: PR 498's bit set, `bom-full` B0584; its `bom-rows.csv` was folded into `bom-full`).
+     Until PR 498 merges, check the value there; the flatness check below still decides whether the disc is fitted well.
+   - **The bit is 0.03 mm under the 1.3 mm socket** (*model*), and a loose bit at 0.15 N·m can cam out and round a
+     316 screw's small socket. When the screws arrive (Bolt Depot 24863, PR 498's B0193), measure one's socket and try
+     the bit in it. **If the bit rocks in the socket, stop:** fit no disc until a 1.3 mm bit for the 1/4 in. holder is
+     found (*gap*: PR 498's set has none).
 6. **Heads below the face:** lay the straightedge across each head. A head standing above the face catches the
    blade's cord, which runs over it on every stroke. Each head should sit 0.05-0.2 mm below the face (*estimate*); one
-   that is proud means the countersink needs recutting (§4).
+   that is proud means the countersink needs recutting (§4). Log the shallowest head (disc log, `head_below_mm`).
 7. **Level and flatness check, in the well:**
-   1. Bring the disc's face level with the well top with `ftctl` (its build start, 15.5 mm, is an estimate set at
-      commissioning, *source* `control/ftctl/config.py`), **then lower it 0.05 mm** (*estimate*), so every gap falls
-      on the feeler set's 0.03-0.10 mm leaves, which step by 0.01 mm (Mitutoyo 184-307S, *source*: Penn Tool's page,
-      read 2026-12-17; borrowed from BYU's shops, a row in [`tools-and-supplies.csv`](tools-and-supplies.csv)).
+   1. Hands out of the box, bring the disc's face level with the well top with `ftctl` (its build start, 15.5 mm, is
+      an estimate set at commissioning, *source* `control/ftctl/config.py`), **then lower it 0.05 mm** (*estimate*),
+      so every gap falls on the feeler set's 0.03-0.10 mm leaves, which step by 0.01 mm (Mitutoyo 184-307S, *source*:
+      Penn Tool's page, read 2026-12-17; borrowed from BYU's shops, a row in
+      [`tools-and-supplies.csv`](tools-and-supplies.csv)).
    2. Lay the straightedge across the well top over the disc, along x and then along y.
    3. With the feeler gauges, find the gap at the center and near each edge of the Ø30 build area: the thickest leaf
-      that slides in with a light drag. If the straightedge rocks on the disc, the face is proud: lower it another
-      0.05 mm and count that in step 5.
+      that slides in with a light drag. If the straightedge rocks on the disc, the face is proud: hands out, lower it
+      another 0.05 mm and count that in step 5.
    4. **Pass if every gap is within ±0.02 mm of their mean** (*estimate*: two-thirds of a 30 µm layer, and the blasted
       disc's own 0.02 mm, *source* beat 7.0024). If not, take the disc off, clean both faces again, and refit. If it
       fails twice, check it on the surface plate (§2.4).
@@ -97,7 +108,8 @@ Once the coupons are off ([P-07g](07g-coupon-removal.md)):
    of how much the build stressed the disc.
 2. **Skim the top face** on the ST-25Y or a mill, taking off the coupons' stubs and the fused layer under them: about
    0.3 mm below the old face (*estimate*: the first layers melt into the disc; measure the fusion depth on the first
-   sectioned coupons and correct this). Hold the face flat to 0.02 mm and parallel to the underside.
+   sectioned coupons and correct this). Hold the face flat to 0.02 mm and parallel to the underside. Log the depth taken
+   off (disc log, `skimmed_mm`).
 3. **Recut the three countersinks** so the heads sit 0.05-0.2 mm below the new face (§3.6). Skimming the face makes
    the heads stand proud by the depth removed.
 4. **Blast, clean, check, measure and log** (§2).
@@ -119,10 +131,11 @@ has what's needed.
 
 ## 5. T3 substrate (summary)
 
-The plate and the rod come out together, lifted 104 mm out of the bore once the cover-slide holder is off (*source*:
-beat 7.0071 and README §3.3), and the substrate is unscrewed from below on the bench. Fit it on the bench, cold, in
+The plate and the rod come out together, lifted 104 mm out of the bore (*source*: README §3.3; the CAD's bed swap
+lifts them clear with the cover-slide holder on, which beat 7.0071 has off: only the T3 block needs it off), and the
+substrate is unscrewed from below on the bench ([P-07e](07e-depowder.md) §3, the T3 bed). Fit it on the bench, cold, in
 the same order as §3.5 (by hand; seated; part torque; full torque, crosswise over the four), over its two dowels:
 four M3 × 25 socket heads, 316, at 0.45 N·m with TD-2, a Wera 7440 (0.3-1.2 N·m), and a 2.5 mm hex bit; the part
-torque is 0.3 N·m, TD-2's lowest setting (*model*: PR 498's `fasteners/torques.csv`, class AL-M3-SH-HOT, joint
-T3-SUB; still open). The level check (§3.7) and the reuse limit (§4) are the same, over the 104 × 13 mm bar blanks
-instead of the Ø30 area.
+torque is 0.3 N·m, TD-2's lowest setting (*estimate*, as PR 498 labels it: `fasteners/torques.csv`, class
+AL-M3-SH-HOT, joint T3-SUB; still open). The level check (§3.7) and the reuse limit (§4) are the same, over the
+104 × 13 mm bar blanks instead of the Ø30 area.

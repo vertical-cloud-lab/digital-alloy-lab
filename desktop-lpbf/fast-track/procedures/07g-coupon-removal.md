@@ -1,6 +1,7 @@
 # P-07g Taking the coupons off the disc
 
-> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
+> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.2, 2026-12-18
+> (independent review fixes, issue 491).
 > Closes the every-step video's gap at 2:56:03 (beat 7.0067): "Not chosen: how the coupons come off the disc (saw or
 > wire EDM), or who does it". **The coupons' acceptance test is the commissioning run's** (issue 476's follow-up 7;
 > issue 489, PR 508, still open on 2026-12-17); this draft only gets the coupons off in a state that test can use.
@@ -14,7 +15,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 | Case | How | Where and who | Why |
 |---|---|---|---|
 | **Ø40 cubes, routine (the default)** | Abrasive cut-off saw, the cut parallel to the disc's face about 1 mm above it (*estimate*) | The ME Project Support Center's cut-off saw in CB 104 or CB 121, in the lab's own building; by an FT-1 operator the Center has trained on it (15-120 min of training per machine, *source*: `pareto/byu-built/research/shops_notes.md`) | In the building, no program, no outside order; a metallographic cut-off saw cuts small aluminum pieces cleanly under coolant |
-| **Bases that must be flat and undistorted, and the T3's bars** | Wire EDM | PF Manufacturing (CTB 108) by work order, staff-run, last published at $65/h; or MFGEN 101's TA-run wire EDM, by consultation (*source*: `shops_notes.md`). The same two are the $35,000 plan's own wire EDMs (`budget-35k/README.md` cut 18) | Thin bars distort under a saw (*estimate*); wire EDM is the usual way to free tensile bars from a plate (*estimate*) |
+| **Bases that must be flat and undistorted, and the T3's bars** | Wire EDM | PF Manufacturing (CTB 108) by work order, staff-run, last published at $65/h for academic departments (*source*: `pareto/byu-built/research/shops_notes.md`, from a Wayback copy of the PML's old rate page, 2021-01-14; the 2026 PF page publishes no rate); or MFGEN 101's TA-run wire EDM, by consultation (*source*: `shops_notes.md`). The same two are the $35,000 plan's own wire EDMs (`budget-35k/README.md`, the outside wire EDM cut, F1e) | Thin bars distort under a saw (*estimate*); wire EDM is the usual way to free tensile bars from a plate (*estimate*) |
 | **Fallback** | Band saw, the disc in a vise by its rim | EB 117's or the CTB shop's band saw (*source*: `pareto/byu-built/research/inventory_notes.md`), under that shop's sign-off | Rougher, a wider kerf, and a small disc is awkward to hold; only if neither of the above is available |
 
 **Who decides:** the lab (Sterling) confirms the default and books the Center's training for the operators
@@ -30,6 +31,12 @@ T3 bed's first build.
 **Why 1 mm above the face:** it keeps the saw off the disc, so the disc can be skimmed and reused
 ([P-07d](07d-substrate-disc.md) §4), and the first ~33 layers it takes off the coupons are not representative anyway
 (about the first 10 layers aren't steady, *source*: README §3.11 rung 4; 1 mm is 33 layers of 30 µm, *model*).
+
+**What the cut costs each coupon, by its height:** the first build's five cubes, the 10 × 10 mm A, B and C and the
+5 × 5 mm d and e, are all 15 mm tall (*source*: PR 508's `commissioning/README.md` §17, open; process README), so each
+keeps 14 mm, enough for the Archimedes test and an XZ section, and PR 508's first 0.3 mm stays in the stub. A shorter
+build loses more: on a 5 mm build (one of PR 511's cases) the cut takes a fifth of every coupon's height. For coupons
+under about 5 mm tall, cut at about 0.5 mm (*estimate*), or by wire EDM if the saw can't hold that over the disc.
 
 ## 2. Before cutting
 
