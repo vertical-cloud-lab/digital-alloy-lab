@@ -307,6 +307,21 @@ sharing a P100 with a full-plate case.
 On 18 December, post-processing ran on the GitHub runner. The case folders were copied over ssh without their frames,
 post.py, collect.py and figures.py ran there, and the text outputs went into [`out/cases/`](out/cases/).
 
+## GPU cost
+
+- **Used so far:** 362 GPU-hours over 132 GPU tasks, nearly all on P100s (`m9g`), by 01:00 UTC 18 Dec (measured, from
+  Slurm's accounting of this campaign's jobs).
+- **Still to come for what is running and queued:** about 650-850 GPU-hours (estimate: the m1 cases need 3-10 h more
+  each, the full plates 1-2 days, the reruns, 26 mm/s and posterior cases 10-30 h each). Their time limits allow at
+  most 1,814 more for the running tasks.
+- **One case:** a 10-layer case on the 12 mm section, 1 mm wide (0.2-0.4 M particles), takes 1.4-13.7 h on a shared P100; the
+  full Ø40 plate on the same 1 mm strip takes about 29 h (measured, `wall.json` and `progress.tsv`).
+- **The full width of the bed is not run.** The strip is a 1 mm slice along the stroke between mirror walls, as in #346.
+  The whole Ø40 bed is about 31 times the strip's area: roughly 12 M particles, about 900 P100-hours or 300-450
+  L40S-hours for 10 layers (estimate, scaling the strip's measured throughput). The T3's whole plate is about ten times
+  that again, past one GPU. Since the 12 mm section already matches the full-length Ø40 strip within a few points, the
+  width would add cost, not answers, unless the edges of the bed matter.
+
 ## Jobs on ORC
 
 As of 18 December 2026, 01:00 UTC. The run folder is `~/nobackup/archive/dal_hpc/runs/502-49981033648` (scratch);
@@ -345,9 +360,9 @@ Where each copy is:
 |---|---:|---|:-:|:-:|:-:|:-:|
 | `502_b1_s3d.tar.zst` (78 stopped cases) | 2.17 GB | `6c9b1462…` | yes | yes | yes | yes |
 | `502_b1_records.tar.zst` (logs, jobs, env, snapshots) | 1.2 MB | `c0d0c948…` | yes | yes | yes | yes |
-| `502_b1_hopper_1.tar.zst` | 3.84 GB | `d5930e85…` | yes | yes | UPLOAD_H1 | yes |
-| `502_b1_hopper_2.tar.zst` | 3.67 GB | `7276d7fd…` | yes | yes | UPLOAD_H2 | next batch |
-| `502_b1_hopper_3.tar.zst` | 3.81 GB | `02de7753…` | yes | yes | UPLOAD_H3 | next batch |
+| `502_b1_hopper_1.tar.zst` | 3.84 GB | `d5930e85…` | yes | yes | yes | yes |
+| `502_b1_hopper_2.tar.zst` | 3.67 GB | `7276d7fd…` | yes | yes | yes | next batch |
+| `502_b1_hopper_3.tar.zst` | 3.81 GB | `02de7753…` | yes | yes | yes | next batch |
 
 Full hashes are in [`out/orc/SHA256SUMS_b1.txt`](out/orc/SHA256SUMS_b1.txt). The artifact, `orc-data-50179127637`, is
 age-encrypted to the ORC data key and the transcript key. It holds the three bundles marked, with their member list,

@@ -80,8 +80,9 @@ def onedrive(pg, path, shots, timeout_s, first, last):
                                 r"upload more files|uploaded \d+ file", re.I))
 
 
-def wait_done(pg, shots, tag, timeout_s, ok):
-    t0, last = time.time(), ""
+def wait_done(pg, shots, tag, timeout_s, ok, stall_s=240):
+    """True when the page confirms; False on an error, a stall (the percent unchanged for stall_s) or the timeout."""
+    t0, last, t_last = time.time(), "", time.time()
     while time.time() - t0 < timeout_s:
         pg.wait_for_timeout(15000)
         txt = guard(pg)
@@ -97,7 +98,12 @@ def wait_done(pg, shots, tag, timeout_s, ok):
         now = pct[-1] if pct else ""
         if now != last or int(time.time() - t0) % 300 < 15:
             log(f"{tag}: {time.time() - t0:.0f} s, {now or 'no percent shown'}")
-            last = now
+        if now != last:
+            last, t_last = now, time.time()
+        elif now and time.time() - t_last > stall_s:
+            shot(pg, shots, f"{tag}_stalled")
+            log(f"{tag}: stalled at {now} for {stall_s} s")
+            return False
     shot(pg, shots, f"{tag}_timeout")
     log(f"{tag}: no confirmation after {timeout_s} s")
     return False
@@ -111,6 +117,7 @@ def main():
     ap.add_argument("--timeout", type=float, default=3600, help="seconds to wait for each file")
     ap.add_argument("--first", default="Claude")
     ap.add_argument("--last", default="ORC issue 502")
+    ap.add_argument("--tries", type=int, default=3, help="attempts per file (a stalled upload is retried)")
     a = ap.parse_args()
     url = os.environ.get(VARS[a.where], "")
     if not url:
@@ -120,17 +127,20 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", headless=True)
         for f in a.files:
-            ctx = b.new_context(viewport={"width": 1280, "height": 1000})
-            pg = ctx.new_page()
-            r = pg.goto(url, wait_until="load", timeout=120000)
-            pg.wait_for_timeout(8000)
-            log(f"{a.where}: page {r.status if r else '?'} on {pg.url.split('/')[2]}; {os.path.basename(f)} "
-                f"({os.path.getsize(f) / 1e9:.2f} GB)")
-            guard(pg)
-            ok = box(pg, f, a.shots, a.timeout) if a.where == "box" else \
-                onedrive(pg, f, a.shots, a.timeout, a.first, a.last)
+            for attempt in range(1, a.tries + 1):
+                ctx = b.new_context(viewport={"width": 1280, "height": 1000})
+                pg = ctx.new_page()
+                r = pg.goto(url, wait_until="load", timeout=120000)
+                pg.wait_for_timeout(8000)
+                log(f"{a.where}: page {r.status if r else '?'} on {pg.url.split('/')[2]}; {os.path.basename(f)} "
+                    f"({os.path.getsize(f) / 1e9:.2f} GB), attempt {attempt}")
+                guard(pg)
+                ok = box(pg, f, a.shots, a.timeout) if a.where == "box" else \
+                    onedrive(pg, f, a.shots, a.timeout, a.first, a.last)
+                ctx.close()
+                if ok:
+                    break
             bad += not ok
-            ctx.close()
         b.close()
     sys.exit(1 if bad else 0)
 
