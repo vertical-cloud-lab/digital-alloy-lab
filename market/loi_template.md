@@ -80,11 +80,14 @@ Sincerely,
   Strategic Breakthrough awards (its PY26.3.2 FAQ, Aug 2026) are follow-on Phase II awards of up to $30M over at
   most 48 months, for a small business that has completed a Phase II. They need 1:1 matching funds (at least 20% of
   the match from new DoW funds outside SBIR/STTR), market research, and a written commitment of acquisition or
-  follow-on funding from an official with Program Acquisition Executive authority or higher
+  follow-on funding from an official with Program Acquisition Executive (PAE) authority or higher, confirming a
+  high-priority operational need and that the technology will enter the component's planning and budgeting
   ([FAQ](https://afwerx.com/wp-content/uploads/00b-Final-PA-Approved-PY26.3.2-SBT-FAQs.pdf)). A customer's letter
   of need is the market evidence AFWERX asks for; only such an official can give that commitment.
   For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
-  the memo's content, and company letters count only as support.
+  the memo's content, and company letters count only as support. AFLCMC's Fighters and Advanced Aircraft
+  Directorate page now shows a Portfolio Acquisition Executive above the F-22 Division (read Dec 2026); ask AFWERX
+  whether that office is the PAE its FAQ means.
 - **NSF and DOE calls may allow only short letters.** NSF's PAPPG (24-1, II.D.2.i(iii)) limits letters of
   collaboration to the intent to collaborate, with no endorsement, and returns proposals with letters of support the
   solicitation did not ask for ([PAPPG](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation)). NSF
