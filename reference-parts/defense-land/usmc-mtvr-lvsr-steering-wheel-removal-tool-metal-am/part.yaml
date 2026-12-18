@@ -1,16 +1,16 @@
 slug: usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am
 part: MTVR/LVSR steering wheel removal device (puller plate), metal binder-jet printed for the Marine Corps
 catalog_id: usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am
-generated_utc: '2026-12-18T13:34:13Z'
+generated_utc: '2026-12-18T14:16:20Z'
 fidelity:
   grade: C
-  reason: 'shape read from DVIDS''s photo of four green puller plates under gloved hands (S2), scaled from the glove
-    fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit''s other printed pieces
-    seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The alloy is not published: 17-4PH,
-    a common binder-jet stainless for tools, is assumed for the mass.'
+  reason: shape read from DVIDS's photo of four green puller plates under gloved hands (S2), scaled from the glove
+    fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit's other printed pieces
+    seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The alloy is 17-4 stainless steel
+    (S5).
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: Metal binder jetting (green part, debind, sinter) at an industry partner
+process: Metal binder jetting on an HP Metal Jet (green part, debind, sinter) at an industry partner (S5)
 material: 17-4PH
 sources:
   S1:
@@ -51,6 +51,14 @@ sources:
     url: https://www.thefabricator.com/additivereport/news/additive/marine-logistics-team-3d-prints-a-device-that-stops-steering-wheels-from-breaking-during-maintenance-operations
     license: copyrighted, cited only
     used_for: 'second account, read from its Internet Archive copy: a reprint of the Marine Corps news release (S1)'
+  S5:
+    title: 3D Printing Steers Marines toward Innovation
+    org: ASME
+    date: '2021-08-24'
+    url: https://www.asme.org/Topics-Resources/Content/3D-Printing-Steers-Marines-toward-Innovation
+    license: copyrighted, cited only
+    used_for: 'the alloy and the printer: ''the final tool, printed using 17-4 stainless steel, popped off a steering
+      wheel on the first try''; an HP Metal Jet at a manufacturing partner; batches of 36 a day, about $65 a tool'
 dimensions:
   green_d:
     value: 100.0
@@ -121,10 +129,10 @@ pins_down:
 - 'metal binder jetting: green parts decaked from the build unit, debound and sintered at an industry partner in
   Petaluma, California, May 2021 (S2, S3)'
 - 36 devices per batch, about a day per batch (S1)
+- 17-4 stainless steel on an HP Metal Jet, about $65 a tool (S5)
 still_guessed:
 - absolute size (glove scale and an assumed shrinkage)
 - the bolt size and pitch, which must match the wheel hub's threaded holes
-- the alloy
 - how the threaded tube and flat bars complete the puller
 model:
   bbox_mm:

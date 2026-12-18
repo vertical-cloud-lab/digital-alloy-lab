@@ -38,6 +38,11 @@ S = [
            "https://www.thefabricator.com/additivereport/news/additive/marine-logistics-team-3d-prints-a-device-that-stops-steering-wheels-from-breaking-during-maintenance-operations",
            "copyrighted, cited only", "second account, read from its Internet Archive copy: a reprint of the Marine "
            "Corps news release (S1)"),
+    Source("S5", "3D Printing Steers Marines toward Innovation", "ASME", "2021-08-24",
+           "https://www.asme.org/Topics-Resources/Content/3D-Printing-Steers-Marines-toward-Innovation",
+           "copyrighted, cited only",
+           "the alloy and the printer: 'the final tool, printed using 17-4 stainless steel, popped off a steering wheel "
+           "on the first try'; an HP Metal Jet at a manufacturing partner; batches of 36 a day, about $65 a tool"),
 ]
 d = {
     "green_d": Dim(100.0, "S2 photo: the green plate spans about 5.4 gloved finger widths (a gloved adult finger is "
@@ -78,21 +83,21 @@ part = Part(
     slug="usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am",
     name="MTVR/LVSR steering wheel removal device (puller plate), metal binder-jet printed for the Marine Corps",
     catalog_id="usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am", material="17-4PH",
-    process="Metal binder jetting (green part, debind, sinter) at an industry partner",
+    process="Metal binder jetting on an HP Metal Jet (green part, debind, sinter) at an industry partner (S5)",
     grade="C",
     grade_reason="shape read from DVIDS's photo of four green puller plates under gloved hands (S2), scaled from the "
                  "glove fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit's other "
                  "printed pieces seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The "
-                 "alloy is not published: 17-4PH, a common binder-jet stainless for tools, is assumed for the mass.",
+                 "alloy is 17-4 stainless steel (S5).",
     sources=S, dims=d,
     plausible=["plain (untapped) bores; the forcing screw or bolts may thread into the plate after sintering",
                "the edge chamfers", "a concentric hub (S2's view is oblique, about 45 deg)"],
     pins_down=["a round puller plate with a raised hub, two tubular bolt bosses and a center hole between them (S2, "
                "S3)", "metal binder jetting: green parts decaked from the build unit, debound and sintered at an "
                "industry partner in Petaluma, California, May 2021 (S2, S3)", "36 devices per batch, about a day per "
-               "batch (S1)"],
+               "batch (S1)", "17-4 stainless steel on an HP Metal Jet, about $65 a tool (S5)"],
     still_guessed=["absolute size (glove scale and an assumed shrinkage)", "the bolt size and pitch, which must match "
-                   "the wheel hub's threaded holes", "the alloy", "how the threaded tube and flat bars complete the "
+                   "the wheel hub's threaded holes", "how the threaded tube and flat bars complete the "
                    "puller"],
     min_wall=(v("boss_od") - v("bolt_hole")) / 2, min_hole=v("center_hole"), section_axis="y", view=(1.0, -1.3, 1.0),
     role="Maintenance tool for the steering wheel of the Marine Corps' MTVR and LVSR trucks: mechanics take the wheel "

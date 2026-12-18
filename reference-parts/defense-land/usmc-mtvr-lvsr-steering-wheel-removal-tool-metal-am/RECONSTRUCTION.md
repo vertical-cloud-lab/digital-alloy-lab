@@ -2,7 +2,7 @@
 
 Maintenance tool for the steering wheel of the Marine Corps' MTVR and LVSR trucks: mechanics take the wheel off to reach the column wiring when chasing lighting faults, and the issued 10-way slide hammer often cracked the column or warped the wheel (25-day lead time for a new wheel). A motor transport chief's puller, refined in polymer with 1st Supply Battalion and approved as an enterprise-wide green-bin part, is printed in metal 36 at a time (S1).
 
-Catalog row `usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am` in [`../catalog.md`](../catalog.md). Process Metal binder jetting (green part, debind, sinter) at an industry partner, material 17-4PH. **Fidelity C**: shape read from DVIDS's photo of four green puller plates under gloved hands (S2), scaled from the glove fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit's other printed pieces seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The alloy is not published: 17-4PH, a common binder-jet stainless for tools, is assumed for the mass.
+Catalog row `usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am` in [`../catalog.md`](../catalog.md). Process Metal binder jetting on an HP Metal Jet (green part, debind, sinter) at an industry partner (S5), material 17-4PH. **Fidelity C**: shape read from DVIDS's photo of four green puller plates under gloved hands (S2), scaled from the glove fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit's other printed pieces seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The alloy is 17-4 stainless steel (S5).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step`](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step), [`usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl`](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -16,6 +16,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S2 | [Marines create innovative vehicle maintenance tool using additive manufacturing [Image 2 of 2] (DVIDS photo 6693659)](https://www.dvidshub.net/image/6693659) (US Marine Corps (courtesy photo, via DVIDS), 2021-05-26) | US-gov public domain | caption: Marines 'stacking the green parts to prepare the items debinding and sintering at an additive manufacturing industry partner in Petaluma, California ... The end result is the final polymer-free metal steering wheel removal tool'; the photo shows four green puller plates under gloved hands (a disc with a raised hub, two tubular bosses and a center hole), plus flat bars with a hole at one end and tubes with an external thread at one end in a tray; the shape and proportions are read from it |
 | S3 | [Marines create innovative vehicle maintenance tool using additive manufacturing [Image 1 of 2] (DVIDS photo 6693658)](https://www.dvidshub.net/image/6693658) (US Marine Corps (courtesy photo, via DVIDS), 2021-05-26) | US-gov public domain | caption: a Marine 'decaking the green parts from the build unit' before debinding and sintering (so the process is metal binder jetting); the plate's flat underside shows three through holes in a row |
 | S4 | [Marine logistics team 3D prints a device that stops steering wheels from breaking during maintenance operations](https://www.thefabricator.com/additivereport/news/additive/marine-logistics-team-3d-prints-a-device-that-stops-steering-wheels-from-breaking-during-maintenance-operations) (The Fabricator (Additive Report), 2021) | copyrighted, cited only | second account, read from its Internet Archive copy: a reprint of the Marine Corps news release (S1) |
+| S5 | [3D Printing Steers Marines toward Innovation](https://www.asme.org/Topics-Resources/Content/3D-Printing-Steers-Marines-toward-Innovation) (ASME, 2021-08-24) | copyrighted, cited only | the alloy and the printer: 'the final tool, printed using 17-4 stainless steel, popped off a steering wheel on the first try'; an HP Metal Jet at a manufacturing partner; batches of 36 a day, about $65 a tool |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -51,12 +52,12 @@ No third-party image that is not public domain or openly licensed is committed; 
 - a round puller plate with a raised hub, two tubular bolt bosses and a center hole between them (S2, S3)
 - metal binder jetting: green parts decaked from the build unit, debound and sintered at an industry partner in Petaluma, California, May 2021 (S2, S3)
 - 36 devices per batch, about a day per batch (S1)
+- 17-4 stainless steel on an HP Metal Jet, about $65 a tool (S5)
 
 ## Still guessed
 
 - absolute size (glove scale and an assumed shrinkage)
 - the bolt size and pitch, which must match the wheel hub's threaded holes
-- the alloy
 - how the threaded tube and flat bars complete the puller
 - **Plausible, not from evidence:** plain (untapped) bores; the forcing screw or bolts may thread into the plate after sintering
 - **Plausible, not from evidence:** the edge chamfers
