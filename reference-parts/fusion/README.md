@@ -66,8 +66,9 @@ of this repository (tag `reference-parts-fusion`; a draft's link changes when it
 [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) if it fails). A draft is visible only to the repository's maintainers; once published, the release moves to
 [`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
 The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
-The current zip (2026-12-18, after the endoscope head's upgrade to grade C) holds all 49 parts and the pieces of 45:
-192 files, 129 MB zipped, sha256 `7b85443bc70a1f4e80dd22f02e7ada21762b62f2604c88a0108706337d7a5c56`.
+The current zip (2026-12-18, after the upgrades of the DTT grid, the DIII-D lithium CPS and tungsten tiles, the ITER
+beam, the KAERI mock-up, Sandia's cathode and both EPOS frames) holds all 49 parts and the 50 pieces cut from 45 of them:
+198 files, 102 MB zipped, sha256 `660b9327ec70b9da3ec3deae74f8297af02bcfa1636f78c3a6849adcd3a97f1a`.
 
 ## Where the tools came from
 
