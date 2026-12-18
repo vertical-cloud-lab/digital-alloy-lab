@@ -348,7 +348,7 @@ targets:
       2013 CT section of the part
     letter_they_provide: >-
       public PC020 data and hot-fire history, requirements, test support under a Space Act Agreement or RAMPT-style
-      partnership (partners contribute up to 25 % of costs for access to results)
+      partnership (partners contribute up to 25% of costs for access to results)
     likelihood: 3
     likelihood_reason: >-
       Owns the part and invites public-private partnerships, but NASA letters for outside proposals face endorsement
@@ -397,8 +397,8 @@ targets:
     target: Rocketdyne (formerly L3Harris Aerojet Rocketdyne)
     short_name: Rocketdyne (RL10)
     unit_or_program: >-
-      RL10 program; AE Industrial bought 60 % of L3Harris's space propulsion business in Aug 2026 and renamed it
-      Rocketdyne (L3Harris keeps 40 % and the RS-25)
+      RL10 program; AE Industrial bought 60% of L3Harris's space propulsion business in Aug 2026 and renamed it
+      Rocketdyne (L3Harris keeps 40% and the RS-25)
     location: Melbourne, FL (headquarters); West Palm Beach, FL (RL10)
     region: national
     target_type: engine-oem
@@ -1139,7 +1139,7 @@ targets:
     target_type: engine-oem
     relation_to_part: >-
       makes: prints the anchor part, the LEAP fuel nozzle tip, in production since 2015 (one piece instead of about
-      20 welded and brazed parts, 25 % lighter).
+      20 welded and brazed parts, 25% lighter).
     role_to_approach: Auburn plant leader or GE Aerospace additive manufacturing general manager
     public_speaker: Andrea McAllister, plant leader, GE Aviation Auburn (2021)
     public_speaker_source: >-
@@ -1355,15 +1355,16 @@ targets:
     region: utah
     target_type: aerostructure-supplier
     relation_to_part: >-
-      supplies: builds composite fuselage frames and stringers for the A350 XWB (a 2021 overview: 60 % of frames,
-      100 % of stringers), so it is a Utah supplier on the anchor's airplane, though not of printed Ti.
+      supplies: builds composite fuselage stringers and frames at Clearfield; the A350 XWB contract was extended through
+      2027 (Oct 2012), and Northrop Grumman's 2023 overview still lists fuselage stringers and frames in its commercial
+      segment. A Utah supplier on the anchor's airplane, though not of printed Ti.
     role_to_approach: aerostructures advanced manufacturing lead, Clearfield
     gain: >-
       Printed Ti clips and brackets for metallic fittings next to its composite structure, with local process data.
     letter_part: printed Ti-6Al-4V bracket for A350 XWB structure (pylon bracket as reference)
     letter_volume_hint: >-
-      100,000th A350 composite part in 2016 and more than 200,000 by 2018 (Orbital ATK releases, https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone;
-      page not opened)
+      100,000th A350 composite part (stringers and frames, more than 140 shipsets) in Sep 2016 (Orbital ATK release,
+      https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone)
     letter_qualification_route: Airbus supplier qualification under Airbus material and process specs
     letter_they_provide: interface requirements, A350 program context, possible test support
     likelihood: 3
@@ -1372,14 +1373,17 @@ targets:
     value_reason: A350 supplier, but composites, not Ti brackets
     confidence: partly verified
     sources:
-    - >-
-      https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
-    - https://compositesworld.com/articles/atk-aerospace-structures-clearfield-utah
-    - >-
-      https://www.slideshare.net/slideshow/northrop-grumman-aerospace-structures-overvi-pdf/269729840
+    - https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
     - >-
       https://www.airframer.com/news/release/atk-earns-contract-extension-and-expansion-on-a350-xwb-program
-    notes: A350 contract ran through 2027 per 2012 extension; current status not found.
+    - >-
+      https://cdn.northropgrumman.com/-/media/wp-content/uploads/Northrop-Grumman-Aerospace-Structures-Overview.pdf
+    - https://aiaa.org/2026/09/22/northrop-grumman-adds-utah-manufacturing-capacity-for-b-21-raider/
+    notes: >-
+      Contract extension to 2027 is from Oct 2012. The 2023 overview (about 2,100 employees, 615,000 sq ft Clearfield
+      plant, automated stiffener forming, CNC milling) names stringers and frames but does not name the A350, so current
+      A350 production is not confirmed. No titanium or metal-AM work at Clearfield found. A Sep 2026 article shows Layton
+      and Clearfield growing for the B-21, a military program.
   - part_id: P4-pylonbracket
     target: Wencor (HEICO Flight Support Group)
     unit_or_program: PMA engineering and manufacturing, Springville site
@@ -1387,27 +1391,32 @@ targets:
     region: utah
     target_type: aftermarket-pma
     relation_to_part: >-
-      makes: FAA-approved PMA replacement parts (over 6,000 PMAs); parent HEICO reportedly prints some PMA parts.
+      makes: FAA-approved PMA replacement parts (Wencor says over 7,000 PMAs in stock and 350+ new parts a year, with
+      an FAA ODA); owned by HEICO since Aug 2023. Wencor's PMA engineering is split between Peachtree City, Georgia
+      and Springville, Utah (2015).
     role_to_approach: PMA engineering manager
-    gain: >-
-      A low-cost way to test printed Ti PMA brackets, using monitoring data toward FAA PMA approval.
+    gain: A low-cost way to test printed Ti PMA brackets, using monitoring data toward FAA PMA approval.
     letter_part: printed Ti-6Al-4V replacement bracket for PMA (A350 pylon bracket as reference geometry)
     letter_qualification_route: FAA PMA approval under Wencor's FAA delegation
     letter_they_provide: PMA requirements, FAA-approval know-how
     likelihood: 3
-    likelihood_reason: Utah site but HEICO-owned; HQ functions in Georgia
+    likelihood_reason: Utah PMA engineering office, but HEICO-owned; global HQ in Georgia
     value: 2
-    value_reason: 'indirect: no public printed or Ti-bracket PMA found'
+    value_reason: 'indirect: no printed or Ti-bracket PMA found'
     confidence: partly verified
     sources:
-    - https://mergr.com/heico-acquires-wencor-group
+    - >-
+      https://www.accessnewswire.com/newsroom/en/aerospace-and-defense/heico-corporation-completes-wencor-group-acquisition-772365
     - >-
       https://www.areadevelopment.com/newsitems/10-19-2015/wencor-group-global-headquarters-peachtree-city-georgia891843.shtml
-    - https://www.wencor.com/pma
-    - https://www.fabbaloo.com/?p=223308
+    - https://www.wencor.com/pma/
+    - https://www.wencor.com/
     notes: >-
-      HEICO closed the purchase in Aug 2023. Global HQ moved to Peachtree City, Georgia (2015); the Springville site
-      is from listings only. HEICO printing claim is secondary.
+      HEICO closed the Wencor purchase on Aug 4, 2023 ($2.05 billion). Wencor's site lists its address in Peachtree
+      City, Georgia; the 2015 Area Development item says its PMA engineering and product development support customers
+      from both Peachtree City and Springville, Utah. What Springville does today is not confirmed (Wencor's site does
+      not say). HEICO or Wencor printing metal PMA parts is not confirmed: the HEICO 2025 annual report has no additive-manufacturing
+      mention, and the only claim is a secondary blog that could not be opened.
   - part_id: P4-pylonbracket
     target: Wichita State University, National Institute for Aviation Research (NIAR)
     short_name: Wichita State's NIAR
@@ -1506,15 +1515,15 @@ targets:
       Arconic printed the bracket in Austin, Texas; no evidence its successor Howmet still runs that site.
   - part_id: P4-pylonbracket
     target: Boeing (formerly Spirit AeroSystems)
-    unit_or_program: Wichita propulsion structures (engine struts and pylons)
+    unit_or_program: Wichita propulsion structures (engine pylons; strut work on several programs)
     location: Wichita, Kansas
     region: national
     target_type: airframe-oem
     relation_to_part: >-
-      makes: Spirit, Boeing-owned since Dec 2025, builds engine struts and pylons for Boeing airplanes in Wichita
-      (787 pylons, 737 pylon); Boeing Commercial Airplanes is also a JMADD L-PBF Ti-6Al-4V build site.
-    role_to_approach: >-
-      propulsion structures manufacturing engineering lead, Wichita; Boeing additive manufacturing lead
+      makes: Spirit, Boeing-owned since Dec 8, 2025, builds the 787 engine pylons in Wichita and the 737 pylon (part
+      of the 737 shipset, a model built in Wichita); Boeing Commercial Airplanes is also one of the JMADD L-PBF Ti-6Al-4V
+      build sites.
+    role_to_approach: propulsion structures manufacturing engineering lead, Wichita; Boeing additive manufacturing lead
     gain: >-
       Printed Ti pylon brackets and fittings studied at small scale with monitoring data, before committing production
       machines.
@@ -1524,12 +1533,12 @@ targets:
     letter_qualification_route: Boeing material and process specs and FAA approval; NCAMP/JMADD allowables
     letter_they_provide: bracket requirements, coupon testing
     likelihood: 2
-    likelihood_reason: large OEM still integrating Spirit
+    likelihood_reason: large OEM still integrating Spirit (Wichita sites joined Boeing Dec 2025)
     value: 4
-    value_reason: makes engine pylons in volume
+    value_reason: makes 787 and 737 engine pylons in volume
     confidence: partly verified
     sources:
-    - https://www.spiritaero.com/company/programs
+    - https://www.spiritaero.com/company/programs/
     - >-
       https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx
     - >-
@@ -1537,9 +1546,11 @@ targets:
     - >-
       https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
     notes: >-
-      Strut and pylon claims are Spirit's own. A220 pylon work is moving from Wichita to Toulouse.
-
-  # ---------------------------------------------------------------- P5-kickbracket
+      Boeing's release is dated Dec 8, 2025 and says Spirit's commercial operations in Wichita, Dallas, Tulsa and Prestwick
+      begin integrating into Boeing. Spirit's program page says the 787 engine pylons are built in Wichita; it lists
+      strut work (777, 747-8, KC-46A, A220) without naming the site, so strut making in Wichita is not confirmed. Military
+      Aerospace (Dec 9, 2025) says A220 pylon production moves from Wichita to Toulouse, France, with no transfer date.
+      The Spirit page is undated; the 10,000th 737 shipset (Feb 2018) is on it.
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
     short_name: Ogden ALC, 574th AMXS (F-22 depot)
@@ -1688,9 +1699,10 @@ targets:
     region: utah
     target_type: aftermarket-pma
     relation_to_part: >-
-      makes: reverse-engineers and manufactures replacement parts for aging weapon systems, with facilities at all
-      three Air Force sustainment centers and a 142,000 sq ft plant outside Hill AFB; no public metal-AM or F-22 work
-      found.
+      makes: reverse-engineers and re-engineers parts for aging weapon systems and manufactures their systems and assemblies;
+      the Layton site is a 142,000 sq ft Center for Advanced Manufacturing outside Hill AFB (specialty machining, aerospace-grade
+      composites, build to print or from part), and the company runs 200,000 sq ft across all three Air Force sustainment
+      centers. No public metal-AM or F-22 work found.
     role_to_approach: Vice president of engineering or reverse-engineering program manager
     gain: >-
       A route to add qualified small-lot metal printing to its reverse-engineered depot spares, starting from a part
@@ -1703,18 +1715,23 @@ targets:
     letter_they_provide: >-
       Reverse-engineering, machining and inspection support, industry cost share, a commercialization path.
     likelihood: 4
-    likelihood_reason: Regional mid-size veteran-owned firm next to Hill, growing in Utah.
+    likelihood_reason: Regional veteran-owned firm (about 350 employees) with its Utah plant next to Hill, growing in
+      Utah.
     value: 3
-    value_reason: Credible maker of depot spares, but no public metal AM or F-22 link.
-    confidence: partly verified
+    value_reason: Credible maker of parts for aging aircraft, but no public metal AM or F-22 link.
+    confidence: verified
     sources:
     - https://www.kihomac.com/?p=1307
     - >-
       https://www.utahbusiness.com/press-releases/2026/09/11/kihomac-expands-manufacturing-operation-layton-utah-davis-county/
     - https://kihomac.com/?p=35115
+    - https://www.kihomac.com/news/kihomac-navcom-acquisition-electronic-assemblies/
     notes: >-
-      Not acquired; it is the acquirer (NavCom Systems 2021, SSAI 2024). Military aftermarket rather than FAA PMA;
-      type is the closest fit.
+      Not acquired; it is the acquirer: NavCom Systems (Georgia electronics, Jun 1, 2021) and Support Systems Associates
+      (rotary-wing and special operations support, Aug 9, 2024). Headquartered in Reston, Virginia; Layton is its main
+      manufacturing site. Sep 11, 2026 release: 177 new jobs and $36 million capital investment, to grow engineering
+      and advanced manufacturing; it does not say what is built or mention Hill. Military aftermarket rather than FAA
+      PMA; type is the closest fit. KIHOMAC's pages do not mention metal AM, F-22 or spares by name (searched, not found).
   - part_id: P5-kickbracket
     target: Lockheed Martin Aeronautics, F-22 Sustainment
     short_name: Lockheed Martin F-22 Sustainment
@@ -1903,24 +1920,25 @@ targets:
   - part_id: P6-horn
     target: Optisys
     unit_or_program: Metal 3D-printed antennas, horn arrays and waveguide assemblies
-    location: West Valley City, Utah
+    location: Salt Lake County, Utah (West Valley City per NRAO 2022; West Jordan per NAVAIR)
     region: utah
     target_type: rf-component-maker
     relation_to_part: >-
-      makes: prints all-metal aluminum antennas and integrated waveguide parts (1-50 GHz) for LEO and aerospace payloads
-      on SLM machines, and partnered with NRAO on a printed orthomode transducer (2022).
+      makes: metal-printed antennas and integrated waveguide parts (company says 1-50 GHz, LEO and space-rated systems);
+      printed an aluminum orthomode transducer on an SLM500 for NRAO (partnership announced Feb 2022).
     role_to_approach: CEO or chief engineer
     public_speaker: Janos Opra, CEO, Optisys (2022)
     public_speaker_source: https://public.nrao.edu/?p=22503
     gain: >-
       Alloy and process data beyond AlSi10Mg (such as the lab's 319-type alloy) and a test of corrugation resolution
       above its 50 GHz range.
-    letter_part: >-
-      118.75 GHz corrugated feed horn and scaled printed horns, in AlSi10Mg and new aluminum alloys
+    letter_part: 118.75 GHz corrugated feed horn and scaled printed horns, in AlSi10Mg and new aluminum alloys
     letter_qualification_route: Its own RF test plus customer space qualification, compared with the 2017 NIST data.
     letter_they_provide: Comparison prints, RF measurement, industry cost share.
     likelihood: 4
-    likelihood_reason: Regional small firm built on printed aluminum RF; may see the lab partly as a competitor.
+    likelihood_reason: >-
+      Regional small firm built on printed metal RF, partly owned by Nikon (which also owns SLM Solutions) since Sep
+      2022; may see the lab partly as a competitor.
     value: 4
     value_reason: Makes the part family for space customers.
     confidence: partly verified
@@ -1928,10 +1946,15 @@ targets:
     - https://public.nrao.edu/?p=22503
     - https://www.optisys.com/
     - https://www.navair.navy.mil/osbp/node/5656
-    - https://marketplace.aviationweek.com/suppliers/optisys-llc
+    - https://www.nikon.com/news/2022/0914_02.htm
+    - >-
+      https://3dprint.com/294209/nikon-spending-spree-continues-with-investment-in-3d-printed-antenna-firm-optisys/
     notes: >-
-      Privately held per Aviation Week; no acquisition found. NRAO (2022) gives West Valley City, a NAVAIR profile
-      gives West Jordan. Opra's quote is from 2022. Frame the lab as an alloy and process partner, not a rival supplier.
+      NRAO (Feb 16, 2022) gives West Valley City; the NAVAIR profile gives West Jordan; its own address is not on the
+      pages read. Not confirmed to be independent: Nikon announced an investment on Sep 14, 2022 (stake size not stated;
+      a 3dprint.com report says Optisys runs a fleet of SLM platforms). Its own site mentions aluminum only indirectly;
+      the NRAO page names aluminum. Opra's quote is from the 2022 NRAO release. Frame the lab as an alloy and process
+      partner, not a rival supplier.
   - part_id: P6-horn
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory
@@ -1940,12 +1963,15 @@ targets:
     region: utah
     target_type: spacecraft-instrument
     relation_to_part: >-
-      integrates: built UHF radios and ran ground operations for MIT-led microwave-sounder CubeSats (MicroMAS, MiRaTA)
-      and qualified a printed titanium propellant tank with Velo3D (2024); no RF horn work found.
+      integrates: ran ground operations for MIT-led microwave-sounder CubeSats (MicroMAS in 2015, MiRaTA) and tested
+      the USU-side radio work (MicroMAS's transceiver was built by L-3); led the printed titanium propellant tank qualification
+      with Velo3D and ATI (2024). No RF horn work found.
     role_to_approach: Small-satellite program manager or RF and communications lead (role only)
     gain: Local printed aluminum RF and structural parts for small-satellite payloads.
     letter_part: Printed aluminum smallsat feed horn (PolarCube 118.75 GHz horn as the benchmark)
-    letter_qualification_route: Vibration and thermal-vacuum testing of a printed horn at SDL.
+    letter_qualification_route: >-
+      Vibration and thermal-vacuum testing of a printed horn at SDL (its brochure lists a 13,000 lbf shaker and TVAC
+      chambers up to 12.5 ft, offered for SDL's contracted missions).
     letter_they_provide: Environmental test, mission requirements.
     likelihood: 4
     likelihood_reason: Regional, USU-affiliated, already qualifies printed space hardware.
@@ -1956,39 +1982,42 @@ targets:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     - https://www.nasa.gov/feature/goddard/2017/cubesat-to-test-miniaturized-weather-satellite
     - https://sfdev.usu.edu/today/story/ground-control-to-utah-state
+    - https://www.sdl.usu.edu/downloads/brochures/space-qualification.pdf
     notes: >-
-      A university-affiliated research center (UARC) at Utah State, not a national lab or an existing partner. No
-      SDL staff were found speaking on horn work, so this row gives a role; the P2 row names the tank paper's author.
+      A university-affiliated research center (UARC) at Utah State, not a national lab or an existing partner. Corrected:
+      SDL did not build the MicroMAS radio (L-3 did; USU researchers and students tested it, per a Mar 2015 USU story).
+      SDL's MiRaTA role is ground station and mission operations (NASA, 2017). TEMPEST-D and TROPICS roles were not
+      found and are removed. SDL's test pages say vibration and TVAC are available for SDL's contracted missions, so
+      whether it takes an outside test-only job is not confirmed. No SDL staff were found speaking on horn work, so
+      this row gives a role.
   - part_id: P6-horn
     target: L3Harris Technologies
-    unit_or_program: >-
-      Salt Lake City site: networked and satellite communications, RF technology and antenna solutions
+    unit_or_program: 'Salt Lake City site: networked and satellite communications, RF technology and antenna solutions'
     location: Salt Lake City, Utah
     region: utah
     target_type: rf-component-maker
     relation_to_part: >-
-      makes: designs and manufactures communications systems and antenna solutions in Salt Lake City (June 2026 fact
-      sheet); no printed horn work found.
+      makes: in Salt Lake City, develops, designs, manufactures and integrates secure networked communications, with
+      RF technology and antenna solutions (June 2026 fact sheet). Named programs there: Link 16 data links, NGJ-LB jamming
+      pod, piezoelectric ceramics, RASOR and P25 radio systems; no feed horns or waveguides named, and no printed horn
+      work found.
     role_to_approach: Antenna engineering manager or manufacturing engineering manager
     gain: Local small-lot printing of aluminum RF parts (horns, waveguide runs) for prototypes.
     letter_part: Printed aluminum feed horn and waveguide section (PolarCube horn as the benchmark)
     letter_volume_hint: >-
       2,800 Utah employees, 1,160 engineers and scientists (June 2026): https://www.l3harris.com/sites/default/files/2026-09/L3Harris-Utah-Fact-Sheet.pdf
-    letter_qualification_route: Internal RF test on its antenna ranges, then program qualification.
+    letter_qualification_route: Its own RF test, then program qualification.
     letter_they_provide: Requirements, RF test.
     likelihood: 2
     likelihood_reason: Large prime.
     value: 3
     value_reason: Credible regional user of the family; no public horn volume.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://www.l3harris.com/sites/default/files/2026-09/L3Harris-Utah-Fact-Sheet.pdf
-    - >-
-      https://l3harris.com/all-capabilities/anechoic-chambers-low-rcs-testing-and-characterization
-    - >-
-      https://www.ksl.com/article/50460430/heres-what-a-new-military-communications-manufacturing-facility-will-bring-to-utah
     notes: >-
-      The fact sheet confirms antenna and RF work in Salt Lake City but not which antenna products are built there.
+      The fact sheet (dated 06/2026) confirms antenna and RF work in Salt Lake City but does not say which antenna products
+      are built there. Employee figures in the volume hint are from the same sheet.
   - part_id: P6-horn
     target: Orbital Micro Systems (doing business as Weather Stream)
     short_name: Weather Stream (Orbital Micro Systems)
@@ -2130,8 +2159,8 @@ targets:
     region: intermountain-west
     target_type: spacecraft-instrument
     relation_to_part: >-
-      makes: prime for the Space Force WSF-M satellite and its passive microwave imager (first launched April 2024;
-      second due 2026-2027).
+      makes: prime for the Space Force WSF-M satellites and their passive microwave imager (Ball built the first, launched
+      Apr 11, 2024; BAE Systems holds the contract for the second).
     role_to_approach: Microwave radiometer payload engineering lead
     gain: >-
       Lighter printed aluminum feeds and waveguide parts with shorter lead times for future microwave radiometers.
@@ -2148,7 +2177,12 @@ targets:
     - >-
       https://www.baesystems.com/en-us/article/bae-systems-built-weather-satellite-launches-as-part-of-us-space-force-environmental-monitoring-program
     - https://www.airandspaceforces.com/weapons/wsf-m/
-    notes: WSF-M2 date differs by source (end 2026 vs 2027).
+    - https://spacelaunchnow.app/launch/falcon-9-block-5-wsf-m2-blaze-2-ussf-178
+    notes: >-
+      WSF-M2 date differs by source: BAE (Apr 2024) expected the satellite complete in 2026; Air & Space Forces says
+      launch by the end of 2026 (article undated); a launch tracker lists WSF-M2 on Falcon 9 as no earlier than early
+      2027 (updated Aug, year not shown). Treat it as planned for 2027, not firm. The pages read do not mention Boulder;
+      the Boulder location is not confirmed here. The imager's channels are not given.
   - part_id: P6-horn
     target: Muon Space
     unit_or_program: Microwave sounding instrument under NOAA TMATE
@@ -2156,7 +2190,8 @@ targets:
     region: national
     target_type: spacecraft-instrument
     relation_to_part: >-
-      makes: won $11M from NOAA (Aug 2026) to develop, launch and operate its own microwave sounding instrument.
+      makes: won $11M from NOAA (announced Aug 26, 2026) to develop, launch and operate its own microwave sounding instrument
+      for temperature and water vapor.
     role_to_approach: Microwave payload lead
     gain: Low-cost printed feeds and waveguide parts for a new sounder line.
     letter_part: Corrugated feed horn for a microwave sounder (PolarCube 118.75 GHz horn as the benchmark)
@@ -2172,4 +2207,85 @@ targets:
     sources:
     - >-
       https://www.nesdis.noaa.gov/news/noaa-teams-three-companies-advance-satellite-technology-tracking-severe-weather
-    notes: Whether its sounder uses the 118 GHz band is not stated.
+    - >-
+      https://www.satellitetoday.com/government-military/2026/08/26/noaa-contracts-muon-space-weather-stream-and-spire-for-tmate-project/
+    - https://www.executivegov.com/articles/noaa-muon-space-weather-stream-spire-global
+    notes: >-
+      Not confirmed: whether its sounder uses 118 GHz or 183 GHz. NOAA's release, Via Satellite and ExecutiveGov do
+      not state bands, and Muon's home page has nothing on it. A sounder measuring temperature and water vapor would
+      normally use oxygen and water-vapor bands, but that is inference.
+  - part_id: P2-tank
+    target: ATI (ATI Additive Manufacturing Products)
+    short_name: ATI Additive Manufacturing Products
+    unit_or_program: Additive manufacturing products unit; co-author of the anchor tank paper (SSC24-XI-06)
+    location: Fort Lauderdale, FL area (AM facility)
+    region: national
+    target_type: am-service-bureau
+    relation_to_part: >-
+      makes: an engineer from ATI Additive Manufacturing Products co-authored the anchor tank paper (SSC24-XI-06), and
+      the paper has ATI printing the full-ESPA scale-up tank on its Velo3D Sapphire XC (see the SDL row); the unit runs
+      a Sapphire XC near Fort Lauderdale, Florida, for Bechtel Plant Machinery's naval nuclear parts (Mar 2024).
+    role_to_approach: additive manufacturing products general manager or space applications lead
+    public_speaker: Jake Schwartzman, co-author of SSC24-XI-06, ATI Additive Manufacturing Products (2024)
+    public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    gain: >-
+      Thin-wall and vane-fillet coupon data from small monitored builds, to set parameters for printed titanium tanks
+      on its large-format machines.
+    letter_part: >-
+      wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
+      meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_qualification_route: >-
+      AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
+      vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in SSC24-XI-06
+    letter_they_provide: >-
+      build parameters for the scale-up tank where releasable, comparison coupons from a production machine, CT data
+    likelihood: 2
+    likelihood_reason: Large metals company with no regional or BYU link.
+    value: 4
+    value_reason: Printed the anchor's full-ESPA scale-up and runs production-size machines.
+    confidence: partly verified
+    sources:
+    - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    - https://3dprint.com/307777/bechtel-ati-tap-velo3d-for-us-navy-3d-printing-facility-in-florida/
+    notes: >-
+      The co-author's affiliation was read on the paper's page (Dec 2026). That ATI printed the full-ESPA tank comes
+      from the earlier reading of the paper for the SDL row; the PDF now sits behind a bot check and was not re-read.
+      ATI is not a lab partner.
+    originator: true
+  - part_id: P4-pylonbracket
+    target: Howmet Aerospace (formerly Arconic Inc.)
+    short_name: Howmet Aerospace
+    unit_or_program: >-
+      Arconic's printed-parts partnership with Airbus (titanium and nickel parts for the A320 and A350 XWB); Arconic
+      Inc. was renamed Howmet Aerospace in 2020
+    location: Pittsburgh, PA (headquarters); the bracket was printed in Austin, TX (2017)
+    region: national
+    target_type: aerostructure-supplier
+    relation_to_part: >-
+      makes: as Arconic, it printed the anchor bracket (Ti-6Al-4V, laser powder bed, then machined) at its Austin, Texas
+      AM facility, under a partnership with Airbus for printed titanium and nickel parts (Dec 2017 report); Airbus installed
+      the bracket on a series A350 XWB pylon in Sep 2017. No public source shows Howmet still printing it.
+    role_to_approach: additive manufacturing technology lead or titanium structures engineering lead
+    gain: >-
+      Alloy and process data on printed Ti-6Al-4V bracket sections from small monitored builds, next to its forging
+      and hybrid work (Ampliforge: a printed preform, then forged).
+    letter_part: >-
+      printed Ti-6Al-4V engine-pylon bracket: the A350 XWB pylon bracket it printed in 2017, first article a full-size
+      section or the whole bracket at 0.292x
+    letter_they_provide: bracket requirements and releasable process history, forged comparison coupons
+    likelihood: 2
+    likelihood_reason: Large supplier with no regional or BYU link; its current printing of the bracket is not public.
+    value: 4
+    value_reason: >-
+      Printed the anchor part for Airbus; its engine and structural parts fly on a large share of commercial aircraft.
+    confidence: verified
+    sources:
+    - >-
+      https://aerospacemanufacturinganddesign.com/article/arconic-3d-prints-part-for-airbus-production-aircraft
+    - >-
+      https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
+    - https://www.fabbaloo.com/news/the-additive-edge-howmets-role-in-reinventing-aerospace-manufacturing
+    notes: >-
+      The 2020 renaming, Pittsburgh headquarters, a 2016 powder plant near Pittsburgh and Ampliforge are from Fabbaloo's
+      Jul 2025 overview, read through the lab's browser route. Ask what it prints today before asking for a letter.
+    originator: true

@@ -15,7 +15,7 @@ BYU address. Say what the target itself makes; don't send two targets the same p
 | [4. Airframe, aerostructure and replacement-part makers](#4-airframe-aerostructure-and-replacement-part-makers) | company rows of P4 and P5 | P4, P5 |
 | [5. Air Force depots and program offices](#5-air-force-depots-and-program-offices) | `defense-depot` and `defense-program-office` rows of P4 and P5 | P4, P5 |
 | [6. RF hardware and instrument makers](#6-rf-hardware-and-instrument-makers) | every P6 row except the horn's own team | P6 |
-| [7. The part's own designers, testers and printers](#7-the-parts-own-designers-testers-and-printers) | NASA Marshall (P1); SDL and Velo3D (P2); CU Boulder and NIST (P6) | P1, P2, P6 |
+| [7. The part's own designers, testers and printers](#7-the-parts-own-designers-testers-and-printers) | NASA Marshall (P1); SDL, Velo3D and ATI (P2); Howmet, formerly Arconic (P4); CU Boulder and NIST (P6) | P1, P2, P4, P6 |
 | [8. Consortia and institutes](#8-consortia-and-institutes) | `industry-consortium` rows | P5 |
 
 <!-- BEGIN:emails -->

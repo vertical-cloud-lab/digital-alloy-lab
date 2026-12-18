@@ -34,7 +34,7 @@ to need about [N] a year for [engine], from about [year].
 
 **Qualification route.** For flight hardware, NASA-STD-6030 Class A1 (fracture critical under NASA-STD-5019A) with
 NASA-STD-6033 machine and facility controls, NASA-STD-5012C engine margins, and ASTM F3056 for the IN625 material.
-For the first articles: CT to [flaw size], water flow within [x] % of the design flow coefficient, then [cold flow
+For the first articles: CT to [flaw size], water flow within [x]% of the design flow coefficient, then [cold flow
 / hot fire] on our stand at [site].
 
 **What we would provide.** [Element requirements or a releasable reference geometry]; [acceptance criteria];
@@ -61,7 +61,7 @@ burst to failure at 1,875 psi, 1,005 pressure cycles, 14.1 Grms random vibration
 article we would review the lab's coupon of the 3.2 mm wall with a 2 mm vane root: the fillet where that tank
 yielded first in burst.
 
-**Why it matters to us.** [A conformal tank in our envelope gives about N % more delta-V than spheres.] [Tank lead
+**Why it matters to us.** [A conformal tank in our envelope gives about N% more delta-V than spheres.] [Tank lead
 time sets our schedule.]
 
 **Volume.** <!-- VOL:P2-tank -->[Drafter's note, delete before sending: liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route: 46-136 (mid 85); satellite makers, half-ESPA-class printed tanks a year (exact design and close variants): 2-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If tanks of this kind meet the requirements below, we expect
@@ -164,7 +164,7 @@ E466), a fit check, then installation and inspection at the next depot visit, as
 ## P6-horn: printed aluminum feed horns and waveguides
 
 **Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
-Boulder, CO; 118 and 183 GHz sounders, NOAA award in Aug 2026), Optisys (West Valley City, UT), Custom Microwave
+Boulder, CO; 118 and 183 GHz sounders, NOAA award in Aug 2026), Optisys (Salt Lake County, UT), Custom Microwave
 (Longmont, CO). For the horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful
 reference, and what they could offer (drawings, range time).
 

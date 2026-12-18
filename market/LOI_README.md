@@ -24,10 +24,10 @@ are likelihood x value.
 | # | Target | Parts | Why first |
 |---|---|---|---|
 | 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's five-year Educational Partnership Agreement with the Air Force (Sept 2022) covers work with Hill personnel |
-| 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also built radios for microwave-sounder CubeSats and can run vibration and thermal-vacuum tests |
+| 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also ran ground operations for microwave-sounder CubeSats, and has vibration and thermal-vacuum chambers for its own missions |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
 | 4 | Agile Space Industries, Durango | P1 (16), P2 (16) | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
-| 5 | Optisys, West Valley City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
+| 5 | Optisys, Salt Lake County | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
 | 6 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 NIST measurement |
 | 7 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
 | 8 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
@@ -40,14 +40,14 @@ because its letter would be general, but it is an easy ask and can introduce the
 ## Top targets per part
 
 <!-- BEGIN:top -->
-56 targets; 36 in Utah or the Intermountain West; 14 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+58 targets; 36 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `P1-injector` (10) | Agile Space Industries (16) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Phantom Space (12) |
-| `P2-tank` (10) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
+| `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Parker Aerospace (12) | Solar Turbines (12) |
-| `P4-pylonbracket` (9) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
+| `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
 | `P6-horn` (9) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 <!-- END:top -->
@@ -56,16 +56,17 @@ because its letter would be general, but it is an easy ask and can introduce the
 
 - **P1:** no Utah target (Northrop Grumman's Utah sites build solid motors only). The nearest injector makers are
   in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and Rocketdyne (the RL10 maker, sold by L3Harris in Aug 2026) print injectors in volume, but in-house.
-- **P2:** the tank's designer, SDL, plus Colorado's propulsion cluster. Agile also makes tanks; Orbit Fab, True
-  Anomaly and Momentus use or make them.
+- **P2:** the tank's designer, SDL, and its printers, Velo3D and ATI, plus Colorado's propulsion cluster. Agile also
+  makes tanks; Orbit Fab, True Anomaly and Momentus use or make them.
 - **P3:** the Utah link is weak. Williams (Ogden) may use rotary injection rather than nozzle tips, Woodward builds
   its nozzles in Michigan, and Parker's Utah sites make flight controls (its GE joint venture, AA TECH, builds LEAP
   nozzles in New York).
-- **P4:** no evidence that Arconic's Austin site, which printed the bracket, still runs under Howmet. Utah's
+- **P4:** Arconic printed the bracket in Austin in 2017 and is now Howmet, but no public source shows Howmet still
+  printing it. Utah's
   titanium makers (Barnes, and PCC Aerostructures, formerly Klune) form and machine. Wichita State's NIAR leads the
   JMADD allowables for L-PBF Ti-6Al-4V (spec ND-ME 004, Aug 2025).
 - **P5:** the customer is in Utah. The F-22 program director and product support manager moved to Hill in 2020, RAPID
-  prints metal parts on base, and KIHOMAC reverse-engineers spares in Layton.
+  prints metal parts on base, and KIHOMAC reverse-engineers and builds parts for aging aircraft in Layton.
 - **P6:** Weather Stream's NOAA award (Aug 2026) covers 118 and 183 GHz sounders, the horn's band, and the horn's
   designers (CU Boulder) and testers (NIST) are nearby.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC-enabled
