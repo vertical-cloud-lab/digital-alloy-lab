@@ -20,7 +20,7 @@
    "id": "6.0002",
    "section": "Overview",
    "heading": "The ladder the checks climb",
-   "say": "The checks climb a ladder. First the scan controller board on the bench. Then S1, the optics bench with the guide laser only, and S2, the box closed around the beam. FT-0 adds gas and heat, FT-1 the screw piston and the recoater, and last come the tall module and the T3, for bars.",
+   "say": "The checks climb a ladder: the scan controller board on the bench, then S1, the optics bench with the guide laser only, and S2, the box closed around the beam. FT-0 adds gas and heat, FT-1 the screw piston, and last come the two bar modules.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/ladder.png"
@@ -56,7 +56,7 @@
    "id": "6.0003",
    "section": "Overview",
    "heading": "What changed since the first version",
-   "say": "Much has changed since the first version. A scan controller board on the Raspberry Pi replaces the scan card's Windows PC, and a screw piston built at BYU carries three build modules. Open pull requests now set most of the missing pass marks, add holds, and draft the procedures. Each beat that rests on one says so.",
+   "say": "Much has changed since the first version. A scan controller board replaces the scan card's Windows PC, and a BYU-built screw piston carries three build modules. Open pull requests now set most pass marks, add holds and draft the procedures; each beat that rests on one says so.",
    "visual": {
     "type": "list",
     "title": "Since v1, for commissioning",
@@ -123,50 +123,8 @@
   {
    "id": "6.0004",
    "section": "Overview",
-   "heading": "What this chapter leaves to others",
-   "say": "Some of this belongs to other chapters. Each bought part's incoming test, inside its return window, is chapter 1's. Wiring is chapter 4, the room's circuits and the chiller are chapter 5, and the first full build is chapter 7. Here they appear only where commissioning picks them up.",
-   "visual": {
-    "type": "list",
-    "title": "Covered elsewhere",
-    "rows": [
-     {
-      "text": "Incoming tests, return windows",
-      "value": "chapter 1"
-     },
-     {
-      "text": "The boards and the enclosure, made",
-      "value": "chapter 2"
-     },
-     {
-      "text": "Wiring, interlock harness, gas panel",
-      "value": "chapter 4"
-     },
-     {
-      "text": "The 208 V circuit, the chiller, the bench",
-      "value": "chapter 5"
-     },
-     {
-      "text": "The first full build, start to finish",
-      "value": "chapter 7"
-     },
-     {
-      "text": "Faults and recovery in service",
-      "value": "chapter 8"
-     }
-    ],
-    "full": true
-   },
-   "facts": [],
-   "gap": "",
-   "prs": [
-    563
-   ]
-  },
-  {
-   "id": "6.0005",
-   "section": "Overview",
    "heading": "Nothing here is measured yet",
-   "say": "Nothing in this chapter has been measured. Most parts are ordered, but none has arrived, and nothing has been reviewed by the LSO or EHS. Each pass mark comes from a file, from a model such as ftctl's simulation, or from judgment, and its tag says which. A red gap means nobody has set it.",
+   "say": "Nothing in this chapter has been measured yet, and nothing has been reviewed by the LSO or EHS. Each pass mark comes from a file, from a model such as ftctl's simulation, or from judgment, and its tag says which. Red means nobody has set it.",
    "visual": {
     "type": "list",
     "title": "How each number is tagged",
@@ -216,10 +174,10 @@
    ]
   },
   {
-   "id": "6.0006",
+   "id": "6.0005",
    "section": "Overview",
    "heading": "Commissioning inside the return windows",
-   "say": "Here is the calendar, all estimates. Several bought parts can go back within 30 days, so their first tests must come first. The scan head and the RTC4 card are tested Dec 29 in a borrowed PC, the board's gate is Jan 12, and the laser's first emission about Jan 13. First coupons come Jan 26–27, and flat bars Feb 2–10.",
+   "say": "Here is the calendar, all estimates. Several parts can go back within 30 days, so their tests come first: the scan head and the RTC4 card Dec 29, in a borrowed PC, the board's gate Jan 12, and the laser's first emission about Jan 13. First coupons follow, Jan 26–27.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/calendar.png",
@@ -235,10 +193,10 @@
    "min_s": 10
   },
   {
-   "id": "6.0007",
+   "id": "6.0006",
    "section": "Overview",
    "heading": "One rule: power only in the closed box",
-   "say": "One rule covers every step. Anything that fires the laser above the guide laser runs in the closed, interlocked box. With the box open, only the red guide laser may shine, and ftctl has no mode that emits with a guard open. The procedures repeat it: no emission on their strength until the LSO signs.",
+   "say": "One rule covers every step. Anything that fires the laser above the guide laser runs in the closed, interlocked box. With the box open, only the red guide laser may shine, and ftctl has no mode that emits with a guard open.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-s2.png",
@@ -272,57 +230,7 @@
    ]
   },
   {
-   "id": "6.0008",
-   "section": "Overview",
-   "heading": "Five sign-offs at every stage",
-   "say": "Edison's review of the assembly asks for five sign-offs at each stage: mechanical, dead wiring and bonding, containment with gas and cooling, guide-only alignment with the process laser inhibited, and last the LSO's and EHS's approval before any process trial. Every swap repeats the sign-offs it touched.",
-   "visual": {
-    "type": "list",
-    "title": "Stage exit sign-offs (Edison, fix 40)",
-    "rows": [
-     {
-      "text": "a",
-      "value": "safe support, alignment, reachable joints, safe motion"
-     },
-     {
-      "text": "b",
-      "value": "dead wiring, protective bonding, independent protection"
-     },
-     {
-      "text": "c",
-      "value": "containment, airflow and O₂, cooling, leak checks"
-     },
-     {
-      "text": "d",
-      "value": "process laser inhibited; guide-only alignment"
-     },
-     {
-      "text": "e",
-      "value": "LSO's optical commissioning; EHS's powder approval"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Source",
-     "v": "Edison's review of v4's order"
-    },
-    {
-     "k": "Repeat",
-     "v": "after every module swap"
-    },
-    {
-     "k": "Records",
-     "v": "PR 505's forms, kept with the machine"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    505
-   ]
-  },
-  {
-   "id": "6.0009",
+   "id": "6.0007",
    "section": "People gates",
    "heading": "The laser safety officer",
    "say": "The first gates are people. The LSO registers the laser before any emission, answers the procedures' open questions, and authorizes the named commissioning team, in writing, for each alignment step. The LSO also decides which measurement will accept the closed machine as Class 1.",
@@ -359,10 +267,10 @@
    ]
   },
   {
-   "id": "6.0010",
+   "id": "6.0008",
    "section": "People gates",
    "heading": "EHS: argon, then powder",
-   "say": "EHS has approved the lab's aluminum work, so the request asks them to confirm it covers this machine: the dust hazard analysis, the powder plan, the argon and the room O2 monitor. No argon flows until EHS clears the alarm and the cylinder, and no powder enters until the hazard analysis is done.",
+   "say": "EHS has approved the lab's aluminum work, so the request asks them to confirm it covers this machine: the dust hazard analysis, the argon and the room O2 monitor. No argon flows until EHS clears the alarm and the cylinder.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/video-room-safety.png",
@@ -397,7 +305,7 @@
    ]
   },
   {
-   "id": "6.0011",
+   "id": "6.0009",
    "section": "People gates",
    "heading": "The laser's 208 volt circuit",
    "say": "The laser gets its own circuit. Facilities walked the room on December 17: a new 208 volt circuit on a 20 amp two-pole breaker, with a lockable disconnect. Measure the receptacle unloaded and at full power: 208 volts is only 4 percent over the laser's minimum.",
@@ -445,7 +353,7 @@
    ]
   },
   {
-   "id": "6.0012",
+   "id": "6.0010",
    "section": "People gates",
    "heading": "Written procedures, in draft",
    "say": "Before the first emission, the procedures exist and the people are trained. An open pull request drafts them: receiving, the operating SOP, service, training records, alignment, signs, lockout, nine powder-handling steps, the filter change and the incident plan. All are drafts until the LSO and EHS sign them.",
@@ -482,7 +390,7 @@
    ]
   },
   {
-   "id": "6.0013",
+   "id": "6.0011",
    "section": "People gates",
    "heading": "The people gates, and when each closes",
    "say": "Here is every people gate. Purchasing first, which is done. Then the LSO and the laser's circuit, before the first emission. EHS's argon rules before the first purge, and the powder sign-off before rung 2.",
@@ -547,10 +455,10 @@
    "min_s": 8
   },
   {
-   "id": "6.0014",
+   "id": "6.0012",
    "section": "The scan controller and the bench gate",
    "heading": "The scan path: Pi, board, head",
-   "say": "The scan path has changed. ftctl runs on the Raspberry Pi, and a board built around a Pico 2 speaks the head's XY2-100 protocol and gates the laser. The used RTC4 card is bought as returnable insurance, with no PC for it. The board must pass a bench gate before it runs the laser.",
+   "say": "The scan path has changed. ftctl runs on the Raspberry Pi, and a board built around a Pico 2 speaks the head's XY2-100 protocol and gates the laser. The used RTC4 card is bought as returnable insurance. The board must pass a bench gate first.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/hero-iso.png",
@@ -584,7 +492,7 @@
    ]
   },
   {
-   "id": "6.0015",
+   "id": "6.0013",
    "section": "The scan controller and the bench gate",
    "heading": "The board in its box",
    "say": "The board lives in a cast aluminum box that BYU cuts and bends, on the bench next to the head. Before any test, check the box: the board on its standoffs, the cable glands tight, and the head's cable within its five meters.",
@@ -618,7 +526,7 @@
    "gap": ""
   },
   {
-   "id": "6.0016",
+   "id": "6.0014",
    "section": "The scan controller and the bench gate",
    "heading": "What the simulations already checked",
    "say": "The board has been checked in simulation only. When the frames stop, the gate drops in 27 to 38 microseconds. When the firmware hangs but frames still run, the heartbeat one-shot drops it in 3.3 to 6.1 milliseconds. The bench tests have to show both on the real board.",
@@ -652,7 +560,7 @@
    "gap": "The requirement and the board disagree: 30 µs asked, 27–38 µs simulated"
   },
   {
-   "id": "6.0017",
+   "id": "6.0015",
    "section": "The scan controller and the bench gate",
    "heading": "The head's link over the cable",
    "say": "The link to the head is differential, and SPICE says it works over five meters of cable with the weakest driver: the eye stays 3.7 volts open, 9.2 times the receiver's threshold. On the bench, a logic analyzer checks the same frames.",
@@ -686,10 +594,10 @@
    "gap": ""
   },
   {
-   "id": "6.0018",
+   "id": "6.0016",
    "section": "The scan controller and the bench gate",
    "heading": "Bring-up on the bench, step by step",
-   "say": "Bring-up runs on the bench with the guide beam only. Flash the firmware and read the frames on the logic analyzer. Command small moves: the spot should move a few millimeters, not jump to the edge. Find the head's status bits, then calibrate the power output with a meter. The board has 24 test points for this.",
+   "say": "Bring-up runs with the guide beam only. Flash the firmware and read the frames on the logic analyzer. Command small moves: the spot should move a few millimeters, not jump to the edge. Then find the head's status bits, and calibrate the power output with a meter.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/schematic/03_mcu_06_logic-test-points.png",
@@ -728,10 +636,10 @@
    ]
   },
   {
-   "id": "6.0019",
+   "id": "6.0017",
    "section": "The scan controller and the bench gate",
    "heading": "The firmware's tests, so far in software",
-   "say": "The firmware already has 103 tests, none on hardware: 6 hold the C core to the Python reference frame by frame, 60 test the driver, and 6 run the frame generator in an emulator. The firmware also refuses lists above a power ceiling or below a speed floor, set with a jumper on the board.",
+   "say": "The firmware already has 103 tests, none on hardware: 37 hold its C core to the Python reference frame by frame, 60 test the driver, and 6 run the frame generator in an emulator. It also refuses any list above a power ceiling or below a speed floor.",
    "visual": {
     "type": "list",
     "title": "Open PR 556: the firmware",
@@ -786,7 +694,7 @@
    ]
   },
   {
-   "id": "6.0020",
+   "id": "6.0018",
    "section": "The scan controller and the bench gate",
    "heading": "Three watchdog tests",
    "say": "Then the tests that matter most for safety. With the chain open and a scope on the gate, pull the USB cable, pull the power, and stall the firmware. Each time the gate must drop, and stay down until a person resets the permit.",
@@ -828,10 +736,10 @@
    ]
   },
   {
-   "id": "6.0021",
+   "id": "6.0019",
    "section": "The scan controller and the bench gate",
    "heading": "The RTC4, tested once in a borrowed PC",
-   "say": "The RTC4 card is tested once anyway, inside its return window, in a borrowed Windows PC. It must load its driver, and the head must trace a square with good status. In the same session, its frames for one jump are captured: they become the reference the board must match, bit for bit. Keep or return it by Jan 15.",
+   "say": "The RTC4 card is tested once anyway, inside its return window, in a borrowed Windows PC: it must load its driver, and the head must trace a square with good status. Its frames for one jump are captured as the reference the board must match. Keep or return it by Jan 15.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-head.png",
@@ -871,7 +779,7 @@
    ]
   },
   {
-   "id": "6.0022",
+   "id": "6.0020",
    "section": "The scan controller and the bench gate",
    "heading": "The Jan 12 bench gate",
    "say": "On Jan 12, the board must reproduce the RTC4's frames bit for bit, trace the calibration grid with the guide beam, and drop the gate on all three watchdog tests. Then it runs S2 and the coupons, and the card is the spare. If not, the card goes into a Windows PC, and the coupons keep their date.",
@@ -954,10 +862,10 @@
    "min_s": 8
   },
   {
-   "id": "6.0023",
+   "id": "6.0021",
    "section": "The scan controller and the bench gate",
    "heading": "The piston and hopper board's bench checks",
-   "say": "The second board drives the screw piston and the hopper's vibrator. Its bench checks include a stroke-current test with a current sensor, and its watchdog: if the Pi is silent for 0.5 seconds during a move, the firmware stops the piston, and a supervisor chip resets the Pico after 0.9-2.5 seconds without a toggle.",
+   "say": "The second board drives the screw piston and the hopper's vibrator. On the bench, its stroke current is read with a Hall sensor, and its watchdog is tested: if the Pi goes quiet for 0.5 seconds during a move, the firmware stops the piston.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/custom-pcbs/img/phb-block.png",
@@ -988,10 +896,10 @@
    "gap": ""
   },
   {
-   "id": "6.0024",
+   "id": "6.0022",
    "section": "S1 · arrival, no emission",
    "heading": "The laser arrives: the no-emission check",
-   "say": "The used laser's incoming test is chapter 1's. Its window closes Jan 27 – Feb 4, so commissioning carries on straight after: power on, read its status, alarms, hours and fault log over the serial port, and confirm the red guide laser shows through the collimator. No emission until the LSO registers it.",
+   "say": "The laser's incoming test is chapter 1's, and its window closes Jan 27 – Feb 4. Commissioning carries straight on: read its status, alarms, hours and fault log over the serial port, and confirm the red guide laser shows through the collimator. No emission until the LSO registers it.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-laser.png",
@@ -1029,10 +937,10 @@
    ]
   },
   {
-   "id": "6.0025",
+   "id": "6.0023",
    "section": "S1 · arrival, no emission",
    "heading": "The laser's interface, measured",
-   "say": "This 2015 unit was built for EOS, with its own connector strip, so its pins are measured, not assumed. Unpowered first: which interlock pins pair up, that the two loops share no conductor, and their isolation to the chassis. Then powered with the key off: the voltages on the interlock and on the status outputs.",
+   "say": "This 2015 unit was built for EOS, with its own connector strip, so its pins are measured, not assumed. Unpowered first: which interlock pins pair up, and that the two loops share no conductor. Then powered, key off: the voltages on the interlock and the status outputs.",
    "visual": {
     "type": "list",
     "title": "What IPG's guide says to look for",
@@ -1087,10 +995,10 @@
    "gap": "Unknown until measured: this unit's pins, and whether it has an analog power input"
   },
   {
-   "id": "6.0026",
+   "id": "6.0024",
    "section": "S1 · arrival, no emission",
    "heading": "Inrush and earth leakage, measured",
-   "say": "Before the laser is powered, close the cabinet's breakers one at a time with a peak-hold clamp meter on the line, and read the protective-conductor current with a leakage clamp. The model expects 2.4 milliamps, under the 3.5 milliamp limit. The laser's own figures aren't published, so its first power-up measures them.",
+   "say": "Before the laser is powered, close the cabinet's breakers one at a time with a peak-hold clamp meter on the line, and read the earth leakage with a leakage clamp. The model expects 2.4 milliamps, under the 3.5 milliamp limit. The laser's own figures are measured at its first power-up.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-train.png",
@@ -1128,10 +1036,10 @@
    ]
   },
   {
-   "id": "6.0027",
+   "id": "6.0025",
    "section": "S1 · arrival, no emission",
    "heading": "The 2003 scan head on the bench",
-   "say": "The scan head came with no manual. Check its power pins by continuity against the maker's current sheet, then power it from a bench supply limited to half an amp, and raise the limit only once it behaves. Before any beam, the controller must read the head's power and temperature bits as good.",
+   "say": "The scan head came with no manual. Check its power pins by continuity against the maker's sheet, then power it from a bench supply limited to half an amp. Before any beam, the controller must read the head's power and temperature bits as good.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-head.png",
@@ -1167,10 +1075,10 @@
    ]
   },
   {
-   "id": "6.0028",
+   "id": "6.0026",
    "section": "S1 · arrival, no emission",
    "heading": "S1: the guide laser over the field",
-   "say": "S1 uses the red guide laser only, with the laser's interlock loops open. The controller steers the spot over a printed grid at the powder plane. It passes when the axes run as configured, a 40 millimeter square is within 2 percent in scale, each grid point is within 0.5 millimeters of its best fit, and the lens axis is within 2 millimeters of where it is drawn.",
+   "say": "S1 uses the red guide laser only. The controller steers the spot over a printed grid at the powder plane. It passes when a 40 millimeter square is within 2 percent in scale, each point within 0.5 millimeters of its best fit, and the lens axis within 2 millimeters of where it is drawn.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-s1.png",
@@ -1203,7 +1111,8 @@
     },
     {
      "k": "Instrument",
-     "v": "printed 1 mm grid, loupe or phone"
+     "v": "printed 1 mm grid, loupe or phone",
+     "tag": "source"
     }
    ],
    "gap": "",
@@ -1212,10 +1121,10 @@
    ]
   },
   {
-   "id": "6.0029",
+   "id": "6.0027",
    "section": "S1 · arrival, no emission",
    "heading": "A faint guide spot is expected",
-   "say": "Expect the guide spot to be faint. The scanner's gold-looking mirror reflects red poorly, and the photodiode's dichroic sends most visible light out the back. Find it with a camera or a sensitive card, never with the main laser. If the guide laser won't light with the loops open, stop and ask IPG and the LSO.",
+   "say": "Expect the guide spot to be faint: the scanner's gold-looking mirror reflects red poorly, and the dichroic sends most visible light out the back. Find it with a camera or a sensitive card, never the main laser. If the guide won't light with the loops open, ask IPG and the LSO.",
    "visual": {
     "type": "list",
     "title": "Finding the guide spot",
@@ -1246,16 +1155,17 @@
    "facts": [
     {
      "k": "Source",
-     "v": "safety-equipment.md §2, step 3"
+     "v": "safety-equipment.md §2, step 3",
+     "tag": "source"
     }
    ],
    "gap": "Open with the LSO: how to run S1 if the guide laser needs the loops made"
   },
   {
-   "id": "6.0030",
+   "id": "6.0028",
    "section": "S1 · arrival, no emission",
    "heading": "S1 hold point: the frame, and a tap test",
-   "say": "S1 ends at a hold point with nothing energized: the frame square and level, every joint reached and tight. Then tap-test the frame with the head on. The 60 hertz rule is gone: the first head-to-bed mode must reach at least 2 hertz on a floor under 5 micrometers a second, and more on a livelier floor.",
+   "say": "S1 ends at a hold point with nothing energized: the frame square, every joint tight. Then tap-test the frame with the head on. The 60 hertz rule is gone: the first head-to-bed mode must reach 25 hertz on a quiet floor, and more on a livelier one.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -1278,7 +1188,7 @@
     },
     {
      "k": "Pass, quiet floor",
-     "v": "≥ 2 Hz under 5 µm/s",
+     "v": "≥ 25 Hz under 60 µm/s",
      "tag": "model"
     },
     {
@@ -1298,10 +1208,10 @@
    ]
   },
   {
-   "id": "6.0031",
+   "id": "6.0029",
    "section": "S2 · earth and interlocks",
    "heading": "Protective earth before any mains",
-   "say": "S2 starts with protective earth, before any mains is landed. A four-wire low-resistance ohmmeter measures from the earth bar to the frame, the box, its door and every metal assembly: each bond 0.1 ohms or less. A ground stud isn't a bond, and anodized joints and hinges don't count. An electrician reviews the power side first.",
+   "say": "S2 starts with protective earth, before any mains is landed. A four-wire ohmmeter measures from the earth bar to the frame, the box, its door and every metal assembly: each bond 0.1 ohms or less. Anodized joints and hinges don't count.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -1344,10 +1254,10 @@
    ]
   },
   {
-   "id": "6.0032",
+   "id": "6.0030",
    "section": "S2 · earth and interlocks",
    "heading": "The chain being proven",
-   "say": "Here is what gets proven next. The E-stop, the lid switch, the beam-tube switch, the key and two thermostats sit in series on each of two channels into a safety relay. Its outputs are the laser's two interlock loops and the scan controller's gate. On one open branch, each contact also has its own input, so ftctl can name the one that opened.",
+   "say": "Here is what gets proven next. The E-stop, the lid, the beam tube, the key and two thermostats sit in series on two channels into a safety relay, whose outputs are the laser's two interlock loops and the controller's gate. On one open branch, each contact also has its own input.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/chain.png"
@@ -1385,7 +1295,7 @@
    ]
   },
   {
-   "id": "6.0033",
+   "id": "6.0031",
    "section": "S2 · earth and interlocks",
    "heading": "The chain, checked in a model",
    "say": "ftctl's contact-level model checks the chain over about a million transitions. It never emits with a contact open, and none of 16 single faults leaves the beam on. It also showed why the lid has one switch: two in series hide each other's stuck contacts. This checks the design, not the wiring.",
@@ -1446,10 +1356,10 @@
    "min_s": 7
   },
   {
-   "id": "6.0034",
+   "id": "6.0032",
    "section": "S2 · earth and interlocks",
    "heading": "Dead test: each device opens the chain",
-   "say": "Now the real chain, with the laser unable to emit. Open each device alone and watch the relay's status drop, and, with per-contact inputs, only that device's input. The 75 degree thermostats are warmed in place with a hot-air tool: the chain must open before the probe reads 80, and stay open until the reset.",
+   "say": "Now the real chain, with the laser unable to emit. Open each device alone and watch the relay drop, and only that device's input. Warm each 75 degree thermostat in place with hot air: the chain must open before the probe reads 80, and stay open until the reset.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/chain.png"
@@ -1487,7 +1397,7 @@
    ]
   },
   {
-   "id": "6.0035",
+   "id": "6.0033",
    "section": "S2 · earth and interlocks",
    "heading": "Timing the drop",
    "say": "Then time it. With a scope on the laser's power-supply-active output, start the laser's supply but keep emission off, and open the lid, then the beam tube. The supply must drop within 500 milliseconds. The lab's own digitizer waits, so a department scope is borrowed for this.",
@@ -1523,7 +1433,7 @@
    "gap": ""
   },
   {
-   "id": "6.0036",
+   "id": "6.0034",
    "section": "S2 · earth and interlocks",
    "heading": "Safe states for gas and heat",
    "say": "The same day, prove the safe states that don't involve the laser. A bump test of the room O2 monitor must close both argon valves through its relay, within 120 seconds, with no software. The E-stop must drop the heater contactor, and if the Pi's link drops, the heaters go off.",
@@ -1576,10 +1486,10 @@
    ]
   },
   {
-   "id": "6.0037",
+   "id": "6.0035",
    "section": "S2 · earth and interlocks",
    "heading": "The scan signals, key off",
-   "say": "With the key still off, connect the controller's gate and analog power lines to the laser and run a test list. On the scope, check the levels and the delays against the list. At a reset of the Pico, the analog output must clamp to near zero, which the simulation says it does.",
+   "say": "With the key still off, connect the controller's gate and analog lines to the laser and run a test list. On the scope, check the levels and the delays. At a reset of the Pico, the analog output must clamp to near zero.",
    "visual": {
     "type": "list",
     "title": "On the scope",
@@ -1627,10 +1537,10 @@
    ]
   },
   {
-   "id": "6.0038",
+   "id": "6.0036",
    "section": "S2 · earth and interlocks",
    "heading": "Every day: the chain proof test",
-   "say": "From now on this runs before every day's work. With the laser off, ftctl prompts the operator to open the E-stop, the key, the lid and the beam tube one at a time, checks that the chain opens each time, and waits for the reset. A few minutes a day catches a stuck contact the day it happens.",
+   "say": "From now on this runs before every day's work. With the laser off, ftctl prompts the operator to open the E-stop, the key, the lid and the beam tube one at a time, checks that the chain opens each time, and waits for the reset.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/chain.png"
@@ -1665,10 +1575,10 @@
    ]
   },
   {
-   "id": "6.0039",
+   "id": "6.0037",
    "section": "S2 · earth and interlocks",
    "heading": "The LSO signs off; eyewear on",
-   "say": "The LSO signs off the chain before any process emission. Until the LSO's Class 1 check passes at full power, the operators and the LSO wear the laser eyewear while S2 runs, and the NOTICE sign is posted at the strip doors. The eyewear is a backup: it holds the collimated beam only up to 98 watts, so the beam never leaves the box.",
+   "say": "The LSO signs off the chain before any process emission. Until the Class 1 check passes, everyone in the room wears the laser eyewear while S2 runs. It is a backup: it holds the collimated beam only up to 98 watts, so the beam never leaves the box.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-safety-inside.png",
@@ -1699,7 +1609,7 @@
    "gap": "Not agreed yet: the LSO's acceptance of the closed box for first light"
   },
   {
-   "id": "6.0040",
+   "id": "6.0038",
    "section": "S2 · first emission and power",
    "heading": "S2: into the water-cooled dump",
    "say": "S2 is the box closed around the beam, with a water-cooled dump under the window at the focus. The scan field is limited to the dump's mouth, 62 millimeters across. At every power-up, ftctl reads the laser's STA word and logs it, and won't arm if the back-reflection bit is set.",
@@ -1733,10 +1643,10 @@
    "gap": "Ask IPG with the serial number: is back-reflection protection fitted, and when does it trip?"
   },
   {
-   "id": "6.0041",
+   "id": "6.0039",
    "section": "S2 · first emission and power",
    "heading": "First emission, at the 40 watt floor",
-   "say": "The first emission is S2's first step: low power, straight into the dump, box closed. ftctl's lowest setpoint is 10 percent, 40 watts. Then 10, 25 and 50 percent, watching the STA word and the dump's water. It must happen inside the laser's return window, about Jan 13, and only after the LSO signs.",
+   "say": "The first emission is low power, straight into the dump, box closed: ftctl's floor, 40 watts. Then 10, 25 and 50 percent, watching the STA word and the dump's water. It comes about Jan 13, inside the laser's return window, and only after the LSO signs.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-s2.png",
@@ -1775,10 +1685,10 @@
    ]
   },
   {
-   "id": "6.0042",
+   "id": "6.0040",
    "section": "S2 · first emission and power",
    "heading": "The calorimetric power check",
-   "say": "Now measure what the laser delivers. Water runs through the dump at 2 liters a minute, timed into a bucket, and two type T probes in series opposition read its rise. At full power the rise is only 2.88 kelvin, and at 40 watts 0.29, so the probes' zero must hold to 0.03 kelvin over five minutes.",
+   "say": "Now measure what the laser delivers. Water runs through the dump at 2 liters a minute, timed into a bucket, and two type T probes in series opposition read its rise: only 2.88 kelvin at full power, and 0.29 at 40 watts. So the zero must hold to 0.03 kelvin.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/calorimetry.png"
@@ -1816,10 +1726,10 @@
    ]
   },
   {
-   "id": "6.0043",
+   "id": "6.0041",
    "section": "S2 · first emission and power",
    "heading": "The power ladder sets ftctl's table",
-   "say": "Step the setpoint up from 10 to 100 percent in 10 percent steps, then back down through 75, 50 and 25, holding each at least 120 seconds and averaging the last minute. The result replaces ftctl's straight-line table. Monthly, one open branch wants 300 watts within 5 percent; another, three powers within 10.",
+   "say": "Step the setpoint up in 10 percent steps, then back down through 75, 50 and 25, holding each at least 120 seconds. The result replaces ftctl's straight-line table. For the monthly check, the two open branches disagree: 300 watts within 5 percent, or three powers within 10.",
    "visual": {
     "type": "list",
     "title": "The ladder (open PR 508)",
@@ -1880,10 +1790,10 @@
    ]
   },
   {
-   "id": "6.0044",
+   "id": "6.0042",
    "section": "S2 · first emission and power",
    "heading": "Step responses into the dump",
-   "say": "While S2 runs into the dump, a fast photodiode at the dump's mouth times how the laser follows its inputs. The gate must rise in 20 microseconds and still modulate 90 percent at 50 kilohertz; the analog input must step in 100. This also shows whether this unit has a usable analog input.",
+   "say": "A fast photodiode at the dump's mouth times how the laser follows its inputs. The gate must rise in 20 microseconds and still modulate 90 percent at 50 kilohertz; the analog input must step in 100. This also shows whether the unit has a usable analog input.",
    "visual": {
     "type": "list",
     "title": "Step responses (open PR 508, check 6)",
@@ -1928,10 +1838,10 @@
    ]
   },
   {
-   "id": "6.0045",
+   "id": "6.0043",
    "section": "S2 · first emission and power",
    "heading": "Cooling: the chiller",
-   "say": "The laser, the head and the dump are now cooled by a TEYU chiller instead of building water. Set its bypass, then time a bucket fill: 30 seconds and read the volume: 2.25 L is 4.5 L/min passes, over IPG's minimum. Then open each contact in the cooling string and check that both laser loops drop. The room's dew point sensor waits, so ftctl warns that it can't check condensation.",
+   "say": "The laser, the head and the dump are cooled by a chiller now, not building water. Set its bypass, then time a bucket fill from the laser's return: 4.5 liters a minute or more passes. Then open each contact in the cooling string and check that both laser loops drop.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-cooling-skid.png",
@@ -1950,7 +1860,7 @@
     },
     {
      "k": "Bucket test",
-     "v": "30 seconds and read the volume: 2.25 L is 4.5 L/min",
+     "v": "≥ 4.5 L/min (IPG: 3.5)",
      "tag": "source"
     },
     {
@@ -1971,7 +1881,7 @@
    ]
   },
   {
-   "id": "6.0046",
+   "id": "6.0044",
    "section": "S2 · first emission and power",
    "heading": "The Class 1 check with the LSO",
    "say": "Last at S2, the LSO measures every seam and window of the closed box with the laser at full power. This check makes the machine Class 1 in operation, and ends the eyewear rule. Which meter, which positions and what limit are the LSO's to set; nobody has set them yet.",
@@ -2003,7 +1913,7 @@
    "gap": "Open with the LSO: the meter, the positions and the limit for the Class 1 check"
   },
   {
-   "id": "6.0047",
+   "id": "6.0045",
    "section": "S2 · focus, field, back reflection",
    "heading": "Why back reflection has its own checks",
    "say": "Aluminum is shiny at 1070 nanometers. A polished plate at focus, square to the beam, would send most of the beam back toward the fiber. So the lens axis sits 30 millimeters off the plate, every plate is bead-blasted, and ftctl refuses risky marks. Commissioning checks those protections before trusting them.",
@@ -2037,7 +1947,7 @@
    "gap": ""
   },
   {
-   "id": "6.0048",
+   "id": "6.0046",
    "section": "S2 · focus, field, back reflection",
    "heading": "First light: the focus ladder",
    "say": "The ladders need a plate at the powder plane: the anodized target on metal standoffs, never the printed stand. First light is a focus ladder: five lines at 50 watts and 500 millimeters a second, each at a height from 1 millimeter low to 1 high. The narrowest line marks the focus.",
@@ -2070,45 +1980,17 @@
      "k": "Widths",
      "v": "by microscope",
      "tag": "estimate"
+    },
+    {
+     "k": "A tilted plate",
+     "v": "lean it away: 10° toward returns 217–225 W",
+     "tag": "model"
     }
    ],
    "gap": ""
   },
   {
-   "id": "6.0049",
-   "section": "S2 · focus, field, back reflection",
-   "heading": "If the ladder plate is tilted",
-   "say": "If the ladder plate is tilted to stretch the range, its normal must lean away from the lens axis. Tilted 10 degrees toward the axis, it sends over 200 watts back into the fiber; tilted sideways, the pool still returns 23 watts. ftctl can't see a tilt, so this rule lives in the procedure.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/analysis/optics/back-reflection/img/tilted_ladder_plate.png",
-    "caption": "10° toward the axis (left) and away (right)"
-   },
-   "facts": [
-    {
-     "k": "Toward the axis, 10°",
-     "v": "217–225 W into the core",
-     "tag": "model"
-    },
-    {
-     "k": "Sideways",
-     "v": "23 W from the pool",
-     "tag": "model"
-    },
-    {
-     "k": "Away",
-     "v": "3.2 W from the pool",
-     "tag": "model"
-    },
-    {
-     "k": "Checked by",
-     "v": "the procedure only"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "6.0050",
+   "id": "6.0047",
    "section": "S2 · focus, field, back reflection",
    "heading": "The burned grid and its acceptance",
    "say": "Then burn a calibration grid: 9 by 9 crosses, 5 millimeters apart, leaving out those in the keep-out. After correction, a check grid must land within 50 micrometers, 25 RMS. The controller's branch asks 30 RMS and 75 at any point, so the two open branches disagree.",
@@ -2167,10 +2049,10 @@
    ]
   },
   {
-   "id": "6.0051",
+   "id": "6.0048",
    "section": "S2 · focus, field, back reflection",
    "heading": "Measure the field's lean",
-   "say": "Next, measure how the beam leans across the field. Burn the same crosses at two plate heights 2 millimeters apart, at 10 and 30 millimeters from the center. The shift between them gives the lean, and the lean sets the keep-out around the lens axis: at the lowest expected lean, 15.1 millimeters, a hair over ftctl's 15.",
+   "say": "Next, measure how the beam leans across the field: burn the same crosses at two plate heights 2 millimeters apart, at 10 and 30 millimeters from the center. The lean sets the keep-out around the lens axis; at the lowest expected lean it needs 15.1 millimeters, a hair over ftctl's 15.",
    "visual": {
     "type": "list",
     "title": "The lean, k (study §5.4, process §6)",
@@ -2211,7 +2093,7 @@
    "gap": ""
   },
   {
-   "id": "6.0052",
+   "id": "6.0049",
    "section": "S2 · focus, field, back reflection",
    "heading": "The galvos' drift over a build",
    "say": "The galvos date from 2003. A reference cross on the plate's margin, at the start and the end of each build, shows any drift. Up to 0.15 millimeters passes. Up to 0.5, the build stands and the head is checked. Beyond that, the build fails and the head is out of service.",
@@ -2259,10 +2141,10 @@
    ]
   },
   {
-   "id": "6.0053",
+   "id": "6.0050",
    "section": "S2 · focus, field, back reflection",
    "heading": "Only if fitted: the head tilt's sign",
-   "say": "If the proposed 1 degree head tilt is ever fitted, check its sign with the guide beam first. Hold one galvo command and mark the spot on a card on the plate, then on a card 50 millimeters higher. Tilted the right way, the offset grows by 0.87 millimeters; if it shrinks, the sign is wrong, and the wrong sign returns 12 watts into the core.",
+   "say": "If the proposed 1 degree head tilt is ever fitted, check its sign with the guide beam first: mark the spot on a card on the plate and on one 50 millimeters higher. Tilted the right way, the offset grows by 0.87 millimeters. The wrong sign returns 12 watts into the core.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/tilt-sign.png"
@@ -2300,10 +2182,10 @@
    ]
   },
   {
-   "id": "6.0054",
+   "id": "6.0051",
    "section": "S2 · focus, field, back reflection",
    "heading": "The back-reflection test, then the ramp",
-   "say": "Now the test Edison ranked first. Lines at 50 watts on a bead-blasted plate, off the field's center, while ftctl watches the back-reflection bit. If it stays clear, ramp the power up step by step. If the bit ever trips, stop: note the plate, the position and the power, and work out the geometry before resetting.",
+   "say": "Now the test Edison ranked first: lines at 50 watts on a bead-blasted plate, off the field's center, while ftctl watches the back-reflection bit. If it stays clear, ramp the power up. If it ever trips, stop and work out the geometry before resetting.",
    "visual": {
     "type": "list",
     "title": "Edison's rank 1 check (README §3.2 item 6)",
@@ -2342,7 +2224,8 @@
    "facts": [
     {
      "k": "Pass if",
-     "v": "STA bit 3 never set"
+     "v": "STA bit 3 never set",
+     "tag": "source"
     },
     {
      "k": "Ramp steps",
@@ -2353,10 +2236,10 @@
    "gap": "Not set: the back-reflection ramp's steps (the back-reflection thread's)"
   },
   {
-   "id": "6.0055",
+   "id": "6.0052",
    "section": "S2 · focus, field, back reflection",
    "heading": "ftctl's back-reflection limits",
-   "say": "These are the limits ftctl enforces, on the whole recipe before the purge and again on each layer. Nothing within 15 millimeters of the lens axis, no mark slower than 100 millimeters a second, and every hatch line turned toward the axis. The controller's firmware adds its own speed floor and power ceiling, but not the keep-out.",
+   "say": "These are the limits ftctl enforces on every recipe and every layer: nothing within 15 millimeters of the lens axis, no mark slower than 100 millimeters a second, and every hatch line turned toward the axis. The controller's firmware adds its own speed floor and power ceiling.",
    "visual": {
     "type": "table",
     "title": "config.BackReflection, backref.py and the controller",
@@ -2421,7 +2304,7 @@
    "min_s": 8
   },
   {
-   "id": "6.0056",
+   "id": "6.0053",
    "section": "FT-0 · gas and oxygen",
    "heading": "FT-0 hold point: gas before powder",
    "say": "FT-0 brings gas and heat, and starts with a hold point. The gas lines are leak-checked, the O2 analyzer spanned, the heater cutout proven, and a hot test run with no powder. EHS approves the exhaust and the powder handling before the first tracks.",
@@ -2451,7 +2334,7 @@
    "gap": ""
   },
   {
-   "id": "6.0057",
+   "id": "6.0054",
    "section": "FT-0 · gas and oxygen",
    "heading": "The box's leak and pressure-decay test",
    "say": "Leak-check the gas panel on the bench, then the box at low pressure: its door starts lifting off the gasket at about 22 millibar. One open branch fills the closed box to plus 10 millibar and shuts the argon: over ten minutes it may lose 5 millibar. Another branch's mark is seven times looser.",
@@ -2495,10 +2378,10 @@
    ]
   },
   {
-   "id": "6.0058",
+   "id": "6.0055",
    "section": "FT-0 · gas and oxygen",
    "heading": "Span the trace O₂ analyzer",
-   "say": "FT-1 as bought has one O2 sensor, the trace analyzer; the percent-range transmitter waits. Span it with 500 ppm gas, then time a step from argon both ways: the system's t90 must be 30 seconds or less. Check its sample flow too: 0.5 to 1 liters a minute at the box's 5 millibar, or the sample pump is bought.",
+   "say": "FT-1 as bought has one O2 sensor, the trace analyzer. Span it with 500 ppm gas, then time a step from argon both ways: 30 seconds or less. Its sample flow must reach 0.5 to 1 liters a minute at the box's 5 millibar, or the sample pump is bought.",
    "visual": {
     "type": "list",
     "title": "The trace analyzer (open PR 508, check 9)",
@@ -2548,7 +2431,8 @@
    "facts": [
     {
      "k": "Instrument",
-     "v": "span gas, 0–5 SCFH rotameter"
+     "v": "span gas, 0–5 SCFH rotameter",
+     "tag": "source"
     }
    ],
    "gap": "",
@@ -2558,10 +2442,10 @@
    ]
   },
   {
-   "id": "6.0059",
+   "id": "6.0056",
    "section": "FT-0 · gas and oxygen",
    "heading": "The first purge",
-   "say": "The first purge is a measurement. Argon at 20 liters a minute enters low through a diffuser and leaves by a vent at the top. The CFD of that layout reaches 1000 ppm in about 3.1 minutes in the box, and 3.4 at the exhaust, where the analyzer samples. The audit calls that figure stale, so the first purge's log settles it.",
+   "say": "The first purge is a measurement. Argon at 20 liters a minute enters low through a diffuser and leaves by a vent at the top. The CFD reaches 1000 ppm in about 3.1 minutes in the box, and 3.4 at the exhaust. The audit calls that stale, so this log settles it.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/analysis/out/cfd/purge_sections_v2.png",
@@ -2605,7 +2489,7 @@
    ]
   },
   {
-   "id": "6.0060",
+   "id": "6.0057",
    "section": "FT-0 · gas and oxygen",
    "heading": "The purge: pass and fail",
    "say": "The purge passes when the box is under 1000 ppm, the level a layer may start at. Record the times to 500 and 100 ppm too. Over 15 minutes, soap-test the seals. If it stalls above about 500, change the gasket first. The plan's earlier 13 to 31 minutes is gone.",
@@ -2643,71 +2527,10 @@
    "gap": ""
   },
   {
-   "id": "6.0061",
-   "section": "FT-0 · gas and oxygen",
-   "heading": "ftctl's oxygen limits",
-   "say": "Here are ftctl's O2 limits, from air down. The lid opens only above 19.5 percent. The heaters may start below 1 percent. A layer starts below 1000 ppm and is aborted above 1500. A hold that can't get back under 1000 within ten minutes is a fault.",
-   "visual": {
-    "type": "list",
-    "title": "config.Gas",
-    "rows": [
-     {
-      "text": "Air",
-      "value": "20.9 %",
-      "tag": "source"
-     },
-     {
-      "text": "Lid may open; room alarm",
-      "value": "≥ 19.5 %",
-      "tag": "source"
-     },
-     {
-      "text": "Trace cell's valve opens",
-      "value": "< 1.5 %",
-      "tag": "source"
-     },
-     {
-      "text": "Heaters may start",
-      "value": "< 1 %",
-      "tag": "estimate"
-     },
-     {
-      "text": "A running layer aborts",
-      "value": "> 1500 ppm",
-      "tag": "estimate"
-     },
-     {
-      "text": "A layer may start",
-      "value": "< 1000 ppm",
-      "tag": "source"
-     },
-     {
-      "text": "A hold must recover within",
-      "value": "10 min",
-      "tag": "estimate"
-     },
-     {
-      "text": "The purge must finish within",
-      "value": "60 min",
-      "tag": "source"
-     },
-     {
-      "text": "Leak floor at the purge flow",
-      "value": "150 ppm",
-      "tag": "estimate"
-     }
-    ],
-    "full": true
-   },
-   "facts": [],
-   "gap": "",
-   "min_s": 9
-  },
-  {
-   "id": "6.0062",
+   "id": "6.0058",
    "section": "FT-0 · gas and oxygen",
    "heading": "The cross-flow nozzle and collector",
-   "say": "The cross-flow sweeps fume off the 40 millimeter plate: a slot nozzle on one side, a collector on the other, at 27 liters a minute. The CFD puts it at 2.5 meters a second, 3 millimeters up. Measured, the mean must sit within 30 percent of that, and a ten-minute blow test must move no powder.",
+   "say": "The cross-flow sweeps fume off the 40 millimeter plate: a slot nozzle on one side, a collector on the other, at 27 liters a minute. Measured 3 millimeters up, the mean must sit within 30 percent of the CFD's 2.5 meters a second, and a ten-minute blow test must move no powder.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/analysis/out/cfd/cross_jet_section.png",
@@ -2746,10 +2569,10 @@
    ]
   },
   {
-   "id": "6.0063",
+   "id": "6.0059",
    "section": "FT-0 · gas and oxygen",
    "heading": "Once-through argon from the cylinder",
-   "say": "The argon runs once through, from one cylinder, out the exhaust; the recirculating loop waits. Set the regulator and the rotameter, and log what each step uses. On the 40 millimeter module that is two to four builds a cylinder. The T3 at 86 liters a minute needs about two cylinders a build, and EHS allows no manifold yet.",
+   "say": "The argon runs once through, from one cylinder; the recirculating loop waits. Set the regulator and the rotameter, and log what each step uses. The 40 millimeter module gets two to four builds a cylinder. Three T3 bars at 86 liters a minute need about two, and EHS allows no manifold yet.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/analysis/out/cfd/ft1t3_speed_3mm.png",
@@ -2789,10 +2612,10 @@
    ]
   },
   {
-   "id": "6.0064",
+   "id": "6.0060",
    "section": "FT-0 · gas and oxygen",
    "heading": "The vent, and safe to open",
-   "say": "Commission the end of a build too, on the empty box. With the plate under 60 °C, the argon stops and air comes in slowly through the inlet filter at about 10 liters a minute. Without the percent sensor, ftctl times the vent instead of reading it, and a person checks the room's O2 monitor before opening.",
+   "say": "Commission the end of a build too, on the empty box. With the plate under 60 °C, the argon stops and air comes in slowly through the inlet filter. Without the percent sensor, ftctl times the vent, and a person checks the room's O2 monitor before opening.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
@@ -2826,7 +2649,7 @@
    ]
   },
   {
-   "id": "6.0065",
+   "id": "6.0061",
    "section": "FT-0 · heat",
    "heading": "Thermocouples before any heat",
    "say": "Before the heaters run, check every thermocouple. Each must read within its class in ice water and in boiling water, which boils at 95.3 °C here. A warm fingertip must move only its own channel, the right way, and a pulled lead must raise the open thermocouple fault.",
@@ -2867,7 +2690,7 @@
    ]
   },
   {
-   "id": "6.0066",
+   "id": "6.0062",
    "section": "FT-0 · heat",
    "heading": "Prove the heater cutout",
    "say": "The heaters have a limit that doesn't need the computer: a separate controller on its own thermocouple opens a contactor at 240 °C and latches. To prove it, set it to 100 °C and heat: it must trip at 100 plus or minus 5, latch, and need a manual reset. A second person restores the setting.",
@@ -2919,10 +2742,10 @@
    ]
   },
   {
-   "id": "6.0067",
+   "id": "6.0063",
    "section": "FT-0 · heat",
    "heading": "First heat, in three steps",
-   "say": "Now the first heat, with no powder, logging O2 the whole time. Step to 100, then 150, then 200 °C, holding 10, 10 and 30 minutes once each is ready. At each step, the plate, the block and the limit controller agree within 5 degrees, the box air stays under 45 and the window ring under 55.",
+   "say": "Now the first heat, with no powder, logging O2 throughout. Step to 100, 150, then 200 °C, holding 10, 10 and 30 minutes once each is ready. At each step the plate, the block and the limit controller agree within 5 degrees, and the box air stays under 45.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-section-ft-0.png",
@@ -2961,7 +2784,7 @@
    ]
   },
   {
-   "id": "6.0068",
+   "id": "6.0064",
    "section": "FT-0 · heat",
    "heading": "Measure how the plate sheds heat",
    "say": "While it's hot, measure the number the build time hangs on. Hold the block at 200 °C, push the plate 20 degrees above it, and fit how fast it falls back. ftctl's models expect a time constant of 113 to 150 seconds; the audit's conductance makes it 35 to 69. This settles a real disagreement.",
@@ -3003,7 +2826,7 @@
    ]
   },
   {
-   "id": "6.0069",
+   "id": "6.0065",
    "section": "FT-0 · heat",
    "heading": "Cover-slide fouling at full power",
    "say": "Edison's fifth risk is the cover slide fouling with fume. Scan a hatch at full power on aluminum under argon for five minutes, then measure what the slide still passes. Keep the loss under 1 percent; at 2 percent the focus moves 2.36 millimeters and the peak drops by a quarter, so retire it.",
@@ -3051,7 +2874,7 @@
    ]
   },
   {
-   "id": "6.0070",
+   "id": "6.0066",
    "section": "FT-0 · rung 1, bare plate",
    "heading": "Rung 1: laser, scanner, interlocks together",
    "say": "Rung 1 is the first time the laser, the scanner and the interlocks work together on real metal. 18 tracks go on bare, bead-blasted 6061 at room temperature, in the closed box under argon: two lines at 50 watts as the back-reflection check, then 100 to 400 watts at four speeds. There's no powder yet.",
@@ -3062,7 +2885,8 @@
    "facts": [
     {
      "k": "Plate",
-     "v": "bead-blasted 6061 disc"
+     "v": "bead-blasted 6061 disc",
+     "tag": "source"
     },
     {
      "k": "Temperature",
@@ -3087,7 +2911,7 @@
    "gap": ""
   },
   {
-   "id": "6.0071",
+   "id": "6.0067",
    "section": "FT-0 · rung 1, bare plate",
    "heading": "Rung 1: pass and fail",
    "say": "The rung passes when the lines sit where the program put them, within 0.3 millimeters, the back-reflection bit stayed clear, the widths rise with power, and one absorptivity fits every melted line: an RMS log error of 0.25 or less, with the absorptivity between 0.05 and 0.6.",
@@ -3141,7 +2965,7 @@
    ]
   },
   {
-   "id": "6.0072",
+   "id": "6.0068",
    "section": "FT-0 · rung 1, bare plate",
    "heading": "The riskiest number: absorptivity",
    "say": "That fit matters more than anything else here. The audit ranks the melt-pool model's absorptivity first of all its numbers: the model uses 0.20, a recompute says about 0.35, and the window flips to keyhole near 0.27. Rung 1 and the first cubes, sectioned, settle it before the coupons' parameters are trusted.",
@@ -3182,7 +3006,7 @@
    ]
   },
   {
-   "id": "6.0073",
+   "id": "6.0069",
    "section": "FT-0 · rungs 2–3, one layer, pads",
    "heading": "Gate: powder enters the lab",
    "say": "Before rung 2, powder enters the lab, and that needs its own sign-off. The dust hazard analysis is approved, the Class D extinguisher mounted, and the powder procedures in place. Powder is handled in a glove bag; the glovebox waits. Each lot's record starts here.",
@@ -3218,7 +3042,7 @@
    ]
   },
   {
-   "id": "6.0074",
+   "id": "6.0070",
    "section": "FT-0 · rungs 2–3, one layer, pads",
    "heading": "Rung 2: one hand-spread layer",
    "say": "Rung 2 spreads one 50 micrometer layer by hand with the spreader bar on the 40 millimeter disc. Dry the powder in a vacuum oven first: for aluminum, water matters more than O2. The program lays 25 tracks, each 9 millimeters long, at five powers and five speeds.",
@@ -3261,7 +3085,7 @@
    "gap": ""
   },
   {
-   "id": "6.0075",
+   "id": "6.0071",
    "section": "FT-0 · rungs 2–3, one layer, pads",
    "heading": "Rungs 2 and 3: what the model expects",
    "say": "The melt-pool model expects most of the grid to give continuous tracks. The low-power, fast corner should be too shallow to bond, and the high-power, slow corner should go into keyhole mode. Rung 3 repeats the grid at 200 °C, where pools grow about a quarter. Its widths and depths re-fit the absorptivity.",
@@ -3294,7 +3118,7 @@
    "gap": ""
   },
   {
-   "id": "6.0076",
+   "id": "6.0072",
    "section": "FT-0 · rungs 2–3, one layer, pads",
    "heading": "Measuring the tracks",
    "say": "Widths are read from above under a microscope, and depths need each track cut, polished, etched and measured in section, at BYU's metallography lab. The layer camera is a later line, so no layer is imaged now: every judgment comes from the parts themselves.",
@@ -3331,7 +3155,7 @@
    ]
   },
   {
-   "id": "6.0077",
+   "id": "6.0073",
    "section": "FT-0 · rungs 2–3, one layer, pads",
    "heading": "Single-layer pads",
    "say": "Between tracks and coupons come single-layer pads: six 5 by 5 millimeter squares at the cube set and its neighbors. Each must be continuous over 95 percent of its area, with no balling, and bonded. In section, Tang's lack-of-fusion number must be 0.6 or less; the model already expects the widest hatch to fail.",
@@ -3372,10 +3196,10 @@
    ]
   },
   {
-   "id": "6.0078",
+   "id": "6.0074",
    "section": "FT-1 · screw piston and modules",
    "heading": "FT-1 hold point: motion without powder",
-   "say": "FT-1 adds the screw piston under the box and the hopper on the recoater. It starts at a hold point: both axes moved with no powder, checking the limits, the home direction and the cable travel. The two open branches disagree on where the screw drive homes, up or down, so read the drive before the first home.",
+   "say": "FT-1 adds the screw piston under the box and the hopper on the recoater. Its hold point moves both axes with no powder, checking the limits, the home and the cable travel. The two open branches disagree on where the screw drive homes, up or down, so check before the first home.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -3414,7 +3238,7 @@
    ]
   },
   {
-   "id": "6.0079",
+   "id": "6.0075",
    "section": "FT-1 · screw piston and modules",
    "heading": "The screw piston and its stroke",
    "say": "The BYU-built screw drive sits under the bench, and one module at a time rides on it. The tall module needs the full 120 millimeter stroke; the shallow ones, 20. Commissioning runs each module's full stroke cold, then hot, and reads the scale against the pulses all the way.",
@@ -3456,7 +3280,7 @@
    ]
   },
   {
-   "id": "6.0080",
+   "id": "6.0076",
    "section": "FT-1 · screw piston and modules",
    "heading": "The stroke-load check",
    "say": "A screw can't stall gently, so ftctl watches the scale instead: if it lags the pulses by 4 micrometers it warns, and at 10 it stops, about 200 newtons. In the simulation, a piston that binds at layer 4 holds the build at layer 5 for 5 minutes, until a person clears the gap.",
@@ -3486,8 +3310,8 @@
      "tag": "estimate"
     },
     {
-     "k": "Audit",
-     "v": "rank 49: measure it",
+     "k": "Audit, backlash and drag",
+     "v": "rank 49",
      "tag": "source"
     }
    ],
@@ -3498,7 +3322,7 @@
    ]
   },
   {
-   "id": "6.0081",
+   "id": "6.0077",
    "section": "FT-1 · screw piston and modules",
    "heading": "Three modules, one plug each",
    "say": "Each module carries an ID resistor in its plug, and ftctl reads it before the purge. The shallow 40 reads 0.30 volts, the T3 1.05, and the tall 40 1.65. Commission each module by plugging it in and reading its voltage against its window.",
@@ -3539,7 +3363,7 @@
    ]
   },
   {
-   "id": "6.0082",
+   "id": "6.0078",
    "section": "FT-1 · screw piston and modules",
    "heading": "MODULE_MISMATCH: the wrong module refused",
    "say": "Then prove the refusal. In ftctl's simulation, a recipe for the T3 with the shallow 40 plugged in stops before the purge, and so do an empty plug, a recipe taller than the module, and a tall-module recipe hotter than its seals. Nothing moves or heats. On the machine, try each once.",
@@ -3553,7 +3377,7 @@
     "rows": [
      [
       "T3 recipe, shallow Ø40 in",
-      "the shallow Ø40 (first tracks and coupons) is in the machi"
+      "shallow Ø40 is in; the recipe is for the T3"
      ],
      [
       "nothing plugged in",
@@ -3561,11 +3385,11 @@
      ],
      [
       "510 layers on the shallow Ø40",
-      "the recipe is 15.30 mm tall (510 layers); the shallow Ø40 "
+      "15.30 mm tall; the module builds at most 15.0 mm"
      ],
      [
       "tall Ø40 at 250 °C",
-      "eals (port plate T, the gland cap) allow 200 C"
+      "well at 250 °C; its FKM seals allow 200 °C"
      ]
     ],
     "tags": [
@@ -3584,7 +3408,7 @@
    "min_s": 8
   },
   {
-   "id": "6.0083",
+   "id": "6.0079",
    "section": "FT-1 · screw piston and modules",
    "heading": "The tall module's own checks",
    "say": "The tall module has two checks of its own. Its seals limit the well to 200 °C. And after a swap, its tube holds air under the plate, so once the box is under 1.5 percent O2, ftctl strokes the bare plate 3 times to flush it: 38 seconds in the simulation. The first swap's O2 check shows whether that works.",
@@ -3630,7 +3454,7 @@
    ]
   },
   {
-   "id": "6.0084",
+   "id": "6.0080",
    "section": "FT-1 · screw piston and modules",
    "heading": "The recoater's drift check",
    "say": "The used recoater stage has no encoder, so a lost step goes unseen. Every 5 layers, ftctl drives it to its home sensor and reads what it lost; over 50 micrometers, the blade has hit something and the build holds. At commissioning, set its current to the lowest that loses nothing in 50 strokes.",
@@ -3671,7 +3495,7 @@
    ]
   },
   {
-   "id": "6.0085",
+   "id": "6.0081",
    "section": "FT-1 · screw piston and modules",
    "heading": "Dose calibration, for each lot",
    "say": "Before any layers, set the dose on the bench with the lot to be used: three strokes at each of six pulse lengths, each weighed in the overflow cup. The balance reads 2 milligrams, checked with a 100 milligram weight. The pulse that gives two layers' worth, 0.1 grams, goes into ftctl's settings.",
@@ -3712,7 +3536,7 @@
    ]
   },
   {
-   "id": "6.0086",
+   "id": "6.0082",
    "section": "FT-1 · screw piston and modules",
    "heading": "Does the lot run free?",
    "say": "The strokes with no pulse also show whether the lot pours through the slit on its own. Over half a layer's worth, 25 milligrams, and the pulse can't control the dose, so the backup shutter goes in. The model says the base aluminum lot is fine, and 316L steel runs free.",
@@ -3740,7 +3564,7 @@
    "gap": ""
   },
   {
-   "id": "6.0087",
+   "id": "6.0083",
    "section": "FT-1 · screw piston and modules",
    "heading": "Dose and spread: 20 cycles",
    "say": "Then confirm it with 20 full dose-and-spread cycles, lowering the plate one layer each time and weighing what reaches the overflow cup. The coefficient of variation must be under 15 percent. With no layer camera, each layer is photographed by hand under raking light.",
@@ -3785,10 +3609,10 @@
    ]
   },
   {
-   "id": "6.0088",
+   "id": "6.0084",
    "section": "FT-1 · screw piston and modules",
    "heading": "A fault can now hold a build",
-   "say": "Until now, every fault ended the build. On one open branch, ftctl can hold instead: the beam and the axes stop, the argon idles, and the heaters stay on while the box is inert, until a person clears the cause and resumes. In the simulation an opened lid held the build 5 minutes. Holds stay off until the LSO and EHS review them.",
+   "say": "Until now every fault ended the build. On one open branch, ftctl can hold instead: the beam and the axes stop, the argon idles, and the heaters stay on while the box is inert, until a person clears the cause and resumes. Holds stay off until the LSO and EHS review them.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/holds.png"
@@ -3826,7 +3650,7 @@
    ]
   },
   {
-   "id": "6.0089",
+   "id": "6.0085",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "Rung 4: the first coupon build",
    "say": "Rung 4 is the first multi-layer build, on the shallow 40 millimeter module: three 10 millimeter cubes and two 5 millimeter cubes, in AlSi10Mg. The starting set is 255 watts at 1.25 meters a second with a 0.1 millimeter hatch, turned 67 degrees each layer. One cube tries a wider hatch, one a slower speed.",
@@ -3867,7 +3691,7 @@
    ]
   },
   {
-   "id": "6.0090",
+   "id": "6.0086",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "Checks before the first layer",
    "say": "Before anything moves, ftctl reads the module's ID, checks the whole recipe against the module, the scan field and the back-reflection rules, and turns the hatch toward the lens axis. Then it purges, heats, homes the axes hot, and waits for the operator to reset the chain and start the laser's supply.",
@@ -3900,7 +3724,7 @@
    ]
   },
   {
-   "id": "6.0091",
+   "id": "6.0087",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "What ftctl watches every layer",
    "say": "During the build, these limits are checked at every poll. Any of the 26 fault codes on the base ends in the same safe stop, or, with holds on, a hold: the list stopped, emission off, the axes halted where they are, and the argon kept flowing unless the room's O2 is low.",
@@ -3964,7 +3788,7 @@
    "min_s": 9
   },
   {
-   "id": "6.0092",
+   "id": "6.0088",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "The simulated build: the yardstick",
    "say": "ftctl's simulation of a 2 millimeter build gives the first real one a yardstick: purge to 1000 ppm in under 4 minutes, ready at 17, then 67 layers in 34 minutes, cooling and venting. About two hours from start to safe-to-open. Every real number gets logged against these.",
@@ -4003,7 +3827,7 @@
    "gap": ""
   },
   {
-   "id": "6.0093",
+   "id": "6.0089",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "Judging the coupons",
    "say": "The coupons are judged on the three nominal cubes. Each must reach 98.5 percent of 2.67 grams per cubic centimeter by Archimedes' method. Then cube A is sectioned: at most 1.5 percent porosity above its first 0.3 millimeters, and no cracks. The wider hatch and the slower speed are scored, not judged.",
@@ -4046,7 +3870,7 @@
    ]
   },
   {
-   "id": "6.0094",
+   "id": "6.0090",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "Then the tall module: vertical bars",
    "say": "With the coupons' parameters, the tall module goes in by hand, cold. Its own checks come first: the plug names it, the seal limit holds the well to 200 °C, and the first swap's O2 check tests the flush. Then three vertical tensile bars, Jan 30 – Feb 5.",
@@ -4087,7 +3911,7 @@
    ]
   },
   {
-   "id": "6.0095",
+   "id": "6.0091",
    "section": "FT-1 · rung 4, coupons, then bars",
    "heading": "Then the T3: flat bars",
    "say": "Then the T3 module, for flat bars, Feb 2–10. It needs its own nozzle, collector and hopper, and its 86 liter a minute gas line, commissioned with the same cross-flow and O2 checks as the 40. On one cylinder it builds one bar at a time; three a build wait for the industrial hygienist.",
@@ -4130,10 +3954,10 @@
    ]
   },
   {
-   "id": "6.0096",
+   "id": "6.0092",
    "section": "Wrap-up",
    "heading": "The riskiest numbers commissioning settles",
-   "say": "The assumptions audit ranks every load-bearing number by what happens if it's wrong. These are the ones commissioning measures first: the absorptivity, the purge time, the piston's seal drag, the T3's gas flow and its pull on the powder, and the box's leak mark.",
+   "say": "The assumptions audit ranks every load-bearing number by what happens if it's wrong. These are the ones commissioning measures first: the absorptivity, the T3's gas flow and its pull on the powder, the piston's drag, the box's leak mark, the purge time and the plate's conductance.",
    "visual": {
     "type": "table",
     "title": "Open PR 561: what commissioning must confirm",
@@ -4146,42 +3970,49 @@
     "rows": [
      [
       "1",
-      "absorptivity of AlSi10Mg for the melt-pool mod",
+      "absorptivity, melt-pool model",
       "0.20 (0.199 fit)",
-      "rung 1, first cubes"
-     ],
-     [
-      "106",
-      "start-up purge time to 1000 ppm O2 (box averag",
-      "3.1",
-      "the first purge's log"
-     ],
-     [
-      "49",
-      "piston backlash vs net load sign on down-steps",
-      "< 35 unloaded; < 10 at",
-      "the hot stroke"
+      "rung 1, the first cubes"
      ],
      [
       "4",
-      "FT-1T3 cross-flow rate while lasing",
-      "86",
+      "the T3's cross-flow",
+      "86 L/min",
       "the T3's gas line"
      ],
      [
+      "5",
+      "bed shear vs powder pick-up",
+      "0.118 Pa",
+      "the blow test"
+     ],
+     [
+      "49",
+      "piston backlash and seal drag",
+      "drag 7–45 N",
+      "the hot stroke"
+     ],
+     [
       "100",
-      "box leak-tightness acceptance (pressure-decay ",
-      "PR 506: >= 83 s from +",
+      "the box's leak mark",
+      "PR 506 vs PR 510",
       "the leak test"
      ],
      [
-      "5",
-      "bed shear against powder pick-up (upper limit ",
-      "0.118 (upper edge of t",
-      "the blow test"
+      "106",
+      "purge time to 1000 ppm",
+      "3.1 min",
+      "the first purge's log"
+     ],
+     [
+      "157",
+      "plate-to-block conductance",
+      "0.9 W/K (Ø40)",
+      "the decay test"
      ]
     ],
     "tags": [
+     "source",
      "source",
      "source",
      "source",
@@ -4199,7 +4030,7 @@
    "min_s": 9
   },
   {
-   "id": "6.0097",
+   "id": "6.0093",
    "section": "Wrap-up",
    "heading": "The gaps still open",
    "say": "These are the gaps still open in this chapter. Most of v1's missing pass marks now have one from an open pull request; what's left are people's decisions, a few instruments nobody has priced, and two branches that disagree.",
@@ -4267,7 +4098,7 @@
    "min_s": 10
   },
   {
-   "id": "6.0098",
+   "id": "6.0094",
    "section": "Wrap-up",
    "heading": "",
    "say": "That's commissioning, from the scan controller's bench gate to the first coupons and bars. Chapter 7 runs the first full build on the shallow module, from loading the powder to taking the coupons off the disc.",
