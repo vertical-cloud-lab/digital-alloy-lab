@@ -211,6 +211,13 @@ SECTIONS = {
          "on the top of the strut; the plate's overhangs need supports (the real part is LPBF IN718; FT-1's 316L "
          "tests the geometry)"),
     ],
+    # added 2026-12-18
+    "arl-m1-abrams-af96-turbine-impeller-fan": [
+        ("hub-slice-108x47x11", "box", dict(x0=-54, x1=54, y0=-23.5, y1=23.5, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm slice across the middle of the hub at full size: the keyed 25 mm bore, the hub wall and the roots "
+         "of the blades that cross the strip, cut where they lean at 50 degrees (a generic fan, grade D; the real "
+         "one was a 2019 LPBF proof of concept in AF96 steel, the alloy family anchor 2's campaign screens)"),
+    ],
 }
 
 def cut_piece(slug, name, kind, p, scale):

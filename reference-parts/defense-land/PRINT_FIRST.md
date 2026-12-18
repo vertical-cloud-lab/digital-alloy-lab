@@ -140,6 +140,10 @@ Also cut and ready:
 
   With the fastener's piece, they make a set of five field spares that FT-1 can print by the process they were
   made by in service, one piece per T3 plate.
+- ARL's AF-96 Abrams impeller fan: a [hub slice, 108 x 47 x 11 mm](arl-m1-abrams-af96-turbine-impeller-fan/print/hub-slice-108x47x11.png)
+  (grade D, a generic fan), with the keyed 25 mm bore and the roots of the blades cut where they lean at 50 degrees.
+  ARL printed the real fan by LPBF in AF-96 steel as a 2019 proof of concept. It is the first geometry for anchor 2's
+  AF-96-like powders ([`ANCHORS.md`](ANCHORS.md)).
 
 Four grade B and C models have no piece, because an 11 mm slice of them is a plain plate or block: ARL's Stryker
 armor panel (a flat 7.3 mm plate), the Humvee lift baseplate (its floor, rim, ribs and hub are all thicker than

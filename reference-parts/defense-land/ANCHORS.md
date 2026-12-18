@@ -101,7 +101,10 @@ Its sibling is ARL's AF-96 impeller fan for the Abrams powertrain:
 - printed in AF-96, a high-strength Air Force steel that ARL called "about 50 percent stronger than anything
   commercially available";
 - a printed proof of concept that ARL said is "not a qualified part" [A8];
-- intended for erosive sand-and-dust service, with a harder surface as a design goal [A4].
+- intended for erosive sand-and-dust service, with a harder surface as a design goal [A4];
+- its model is generic (grade D), but a full-size [hub slice](arl-m1-abrams-af96-turbine-impeller-fan/print/hub-slice-108x47x11.png)
+  (108 x 47 x 11 mm: the keyed bore and the inclined blade roots) is cut for FT-1, as a first geometry for an
+  AF-96-like powder from the atomizer.
 
 An aluminum sibling shows the same route working under fatigue. Under the Ground Vehicle Systems Center's AM of
 Critical Components project, Eaton redesigned a vane-pump port and pressure plate (P/N 859339) for LPBF in
@@ -223,7 +226,7 @@ demand and the approval. They are named as organizations only, and none has been
 | **Market questions** | How many AM part lines TACOM and the Marine Corps have approved, and each line's yearly demand (DLA's demand history) | Yearly demand for Abrams-family impellers and fans across the Army and allied fleets, and what an hour of erosion life is worth | Repairs per year at each depot, and the powder each repair uses (Anniston's turbine-part laser repairs alone saved about $6 million in their first year [A23]) |
 | **Letter-of-intent targets** | RIA-JMTC's Advanced Manufacturing Center of Excellence; TACOM's Integrated Logistics Support Center; DEVCOM Armaments Center and GVSC as engineering support activities; the Marine Corps' Advanced Manufacturing Operations Cell | PM Abrams and TACOM; Anniston Army Depot; DEVCOM GVSC and ARL | DEVCOM ARL's cold spray work; Letterkenny, Red River and Anniston Army Depots; PM Stryker and TACOM engineering, for the armor panel repair; National Guard field maintenance shops |
 | **Digital-twin campaign** | 316L and 17-4PH by LPBF: predict, then measure, distortion, flatness and hole position on the M249 tool and the MTVR strip, with tensile and hardness coupons from the same plates | Screen printable martensitic and AF-96-like steels (phases, hardness, printability) on atomizer lots, with erosion and fatigue as the targets | Substrate-matched powders from the atomizer: predict, then test, bond strength and porosity on 4340 at 40 to 44 HRC, the substrate of ARL's lug-shear test for the Letterkenny actuator repair (28 ksi) [A14], plus the tensile and wear tests TACOM asks of each depot repair [A22] |
-| **First FT-1 piece** | the M249 tool, whole ([PRINT_FIRST](PRINT_FIRST.md) #1); then the BDR&F bearing cover's lug strip and the Finnish MT-LB fastener's back wall, both full size | the impeller's blade slice (#3), and the Eaton port plate's pressure-face strip in AlSi10Mg | each repair part's `section_suggestion`, as a substrate coupon |
+| **First FT-1 piece** | the M249 tool, whole ([PRINT_FIRST](PRINT_FIRST.md) #1); then the BDR&F bearing cover's lug strip and the Finnish MT-LB fastener's back wall, both full size | the impeller's blade slice (#3), ARL's AF-96 fan hub slice, and the Eaton port plate's pressure-face strip in AlSi10Mg | each repair part's `section_suggestion`, as a substrate coupon |
 
 ## Sources
 
