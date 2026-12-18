@@ -24,9 +24,11 @@ below), so the other prices are estimates. Customers are named only as organizat
 MW/m2 on tungsten armor, cooled through a copper-alloy (usually CuCrZr) heat sink. Printing lets the heat sink carry
 fins, swirl or lattice structures that raise heat transfer and cut joints. The catalog's strongest result is the
 [IPP / Fraunhofer IGCV W-Cu lattice](ipp-igcv-w-cu-lattice-composite-heat-sink-mockups/RECONSTRUCTION.md): 500 pulses at
-20 MW/m2 in GLADIS with no loss of heat removal. Printed CuCrZr heat sinks for W7-X and JT-60SA are in qualification
-([W7-X](w7x-lpbf-cucrzr-target-module-heat-sink/RECONSTRUCTION.md),
-[JT-60SA](jt60sa-lpbf-cucrzr-flat-tile-heat-sink/RECONSTRUCTION.md)). On the armor side, DIII-D ran full-size E-PBF
+20 MW/m2 in GLADIS with no loss of heat removal. Printed CuCrZr heat sinks for W7-X and JT-60SA are in qualification:
+W7-X's 146 x 57 x 26 mm heat sink took 24 MW/m2 in JUDITH-2 without critical heat flux
+([row](w7x-lpbf-cucrzr-target-module-heat-sink/RECONSTRUCTION.md)), and CEA's 260 mm chevron hypervapotron for
+JT-60SA took 100 cycles each at 10 and 15 MW/m2 in HADES, then 25 MW/m2
+([row](jt60sa-lpbf-cucrzr-flat-tile-heat-sink/RECONSTRUCTION.md)). On the armor side, DIII-D ran full-size E-PBF
 tungsten tiles through 74 H-mode discharges in 2026 ([tiles](diii-d-ebpbf-tungsten-divertor-tiles/RECONSTRUCTION.md)).
 
 **Customers.** Device builders buy targets through their procurement agencies, and private developers buy them
@@ -51,9 +53,11 @@ aren't stated. A small printed CuCrZr heat sink like W7-X's 146 x 57 x 26 mm one
 transition (200-600 C; [arXiv 2607.23400](https://arxiv.org/abs/2607.23400)). The densest printed tungsten in the
 catalog came from electron-beam machines with hot powder beds (above 99.5 %), against about 97 % from a laser machine. A tungsten alloy that a laser machine can print dense and crack-free
 would widen the supplier base; LPBF W-10Ta is already being tested in DIII-D
-([row](diii-d-dimes-lpbf-w10ta-samples/RECONSTRUCTION.md)). On the copper side, the CEA team reports that LPBF
-CuCrZr after HIP and aging stayed below the ITER hardness criterion (cited in the Edison answer
-[`edison/heatsinks-copper-cooling`](edison/heatsinks-copper-cooling/answer.md); not read here). A printable copper
+([row](diii-d-dimes-lpbf-w10ta-samples/RECONSTRUCTION.md)). On the copper side, CEA's LPBF CuCrZr reached 99.6 % density
+after HIP, but after the gas quench a HIP vessel can give (150 C/min) and aging it measured 83 HV10, against 103 for
+forged CuCrZr on the same route, below the line the paper draws for ITER's 150 MPa yield criterion; only
+water-quenched LPBF material met it ([Nucl. Mater. Energy 2025, fig. 6](https://doi.org/10.1016/j.nme.2025.102030),
+CC BY). A printable copper
 alloy that meets ITER's CuCrZr criteria as built would let printed heat sinks into ITER-type acceptance. Every target
 design is qualified by high-heat-flux tests on mock-ups, which take facility time per article. A process-to-property
 model that predicts which builds will pass would cut the number of mock-ups.
@@ -151,8 +155,11 @@ atomizer could make small batches of aluminum alloys designed for cryogenic serv
 
 ## Not chosen
 
-- **Heating and diagnostic parts** (the DTT grid and mirrors, DIII-D's printed Inconel and copper-alloy RF and camera
-  parts, Woodruff Scientific's tungsten probe heads). They are real and tested, but each is a one-off for one machine.
+- **Heating and diagnostic parts** (the DTT grid and ECRH mirror, KSTAR's printed 316 ECH mirror, DIII-D's GRCop-84
+  reflectometer horns and LHCD launcher, its printed Inconel LLAMA camera septum and helicon stripline, Woodruff
+  Scientific's tungsten probe heads). They are real, and several have run in devices for years, but each is a one-off
+  for one machine. The exception to watch is ECRH mirrors: each DTT cluster needs at least 80 to carry its 8 beams to the
+  plasma, and the baseline mirror is printed CuCrZr with a spiral channel ([row](dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror/RECONSTRUCTION.md)).
 - **Inertial-fusion target parts** (First Light Fusion's printed tantalum amplifier). Volume could be very large if a
   power plant fires targets continuously (est.), but no plant design with printed targets is public, and the material
   is tantalum.
