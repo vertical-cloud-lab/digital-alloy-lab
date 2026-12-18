@@ -9,10 +9,10 @@ rest of the Intermountain West (AZ, CO, ID, MT, NV, NM, WY), then the rest of th
 
 | File | What it is |
 |---|---|
-| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value, with the role to approach, what they'd gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with reasons, sources and a confidence flag |
+| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value, with the role to approach, the opening sentence for its e-mail, what they'd gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with reasons, sources and a confidence flag |
 | [`loi_letters.md`](loi_letters.md) | letter text for each part, in the signer's voice |
 | [`loi_template.md`](loi_template.md) | the one-page template, and the solicitation rules to check first |
-| [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type (each under 170 words) and the questions for the first call |
+| [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type, under 170 words even with the target's own opening sentence, and the questions for the first call |
 | [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the source of the CSV and its build, which also refreshes the tables below and fails on contact details or an e-mail over 170 words |
 
 ## Ten to ask first
@@ -128,7 +128,8 @@ then the higher value).
 
 ## Using it
 
-1. Pick a target from the CSV; its `outreach_email` column names the draft in `loi_outreach.md`.
+1. Pick a target from the CSV; its `outreach_email` column names the draft in `loi_outreach.md`, and its
+   `email_hook` replaces the draft's bracketed sentence about the reader.
 2. Ask for 20 minutes first (the questions are at the end of `loi_outreach.md`), then send the part's letter from
    `loi_letters.md` as a draft for them to edit.
 3. Check the solicitation's rules on letters before drafting (`loi_template.md`).

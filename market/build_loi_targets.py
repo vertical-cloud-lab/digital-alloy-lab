@@ -88,6 +88,7 @@ COLUMNS = [
     "relation_to_part",
     "role_to_approach",
     "outreach_email",
+    "email_hook",
     "public_speaker",
     "public_speaker_source",
     "gain",
@@ -234,6 +235,7 @@ def row_for(target, parts, volumes):
         "relation_to_part": target["relation_to_part"],
         "role_to_approach": target["role_to_approach"],
         "outreach_email": outreach_for(target),
+        "email_hook": target.get("email_hook", "") or "",
         "_short": (target.get("short_name") or target["target"]).strip(),
         "public_speaker": target.get("public_speaker", "") or "",
         "public_speaker_source": target.get("public_speaker_source", "") or "",
@@ -309,6 +311,13 @@ def validate(rows, parts):
                 errors.append(f"{tag}: {k} empty")
         if not r["sources"].strip():
             errors.append(f"{tag}: no sources")
+        hook = r["email_hook"].strip()
+        if not hook:
+            errors.append(f"{tag}: email_hook empty")
+        elif "[" in hook or "]" in hook:
+            errors.append(f"{tag}: email_hook still has a bracket to fill")
+        elif _words(hook) > HOOK_MAX_WORDS:
+            errors.append(f"{tag}: email_hook has {_words(hook)} words (limit {HOOK_MAX_WORDS})")
         if r["public_speaker"] and not r["public_speaker_source"].startswith("http"):
             errors.append(f"{tag}: public_speaker without a source link")
         if r["public_speaker"] and r["target_type"] in ROLE_ONLY_TYPES:
@@ -326,26 +335,54 @@ def validate(rows, parts):
     return errors
 
 
+HOOK_MAX_WORDS = 32
+HOOK_RE = re.compile(r"<!-- hook -->(.*?)<!-- /hook -->", re.DOTALL)
+
+
+def _words(text):
+    """Words as the e-mail limit counts them: HTML comments and the bold Subject label left out."""
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL).replace("**Subject:**", "")
+    return len(re.findall(r"[A-Za-z0-9][\w'.,/-]*", text))
+
+
 def check_outreach(limit=170):
     """Each outreach e-mail (subject line through sign-off) must stay under `limit` words."""
     path = HERE / "loi_outreach.md"
     if not path.exists():
-        return [], {}
+        return [], {}, {}
     text = path.read_text(encoding="utf-8")
     begin, end = "<!-- BEGIN:emails -->", "<!-- END:emails -->"
     if begin not in text or end not in text:
-        return [f"{path.name}: missing the BEGIN/END:emails markers"], {}
+        return [f"{path.name}: missing the BEGIN/END:emails markers"], {}, {}
     body = text.split(begin, 1)[1].split(end, 1)[0]
-    errors, counts = [], {}
+    errors, counts, mails = [], {}, {}
     for block in ("\n" + body).split("\n## ")[1:]:
         title, _, mail = block.partition("\n")
-        words = len(re.findall(r"[A-Za-z0-9][\w'.,/-]*", mail.replace("**Subject:**", "")))
+        words = _words(mail)
         counts[title.strip()] = words
+        mails[title.strip()] = mail
+        if len(HOOK_RE.findall(mail)) != 1:
+            errors.append(f"{path.name}: '{title.strip()}' needs exactly one <!-- hook --> sentence")
         if words >= limit:
             errors.append(f"{path.name}: '{title.strip()}' has {words} words (limit {limit})")
         if EMAIL_RE.search(mail) or PHONE_RE.search(mail):
             errors.append(f"{path.name}: '{title.strip()}' holds an e-mail address or phone number")
-    return errors, counts
+    return errors, counts, mails
+
+
+def check_hooks(rows, mails, limit=170):
+    """Each target's e-mail, with its own hook in place of the draft's, must also stay under `limit` words."""
+    errors, longest = [], {}
+    for r in rows:
+        mail = mails.get(r["outreach_email"])
+        if mail is None or not r["email_hook"].strip():
+            continue
+        words = _words(HOOK_RE.sub(lambda m: r["email_hook"], mail))
+        key = r["outreach_email"].split(".")[0]
+        longest[key] = max(longest.get(key, 0), words)
+        if words >= limit:
+            errors.append(f"{r['part_id']} / {r['target']}: e-mail with its hook has {words} words (limit {limit})")
+    return errors, longest
 
 
 def check_docs():
@@ -467,10 +504,13 @@ def main():
         vol_note = "placeholders until thread 1's `part_volumes.csv` lands"
     rows = rank([row_for(t, parts, volumes) for t in targets])
     errors = validate(rows, parts)
-    mail_errors, mail_counts = check_outreach()
-    errors += mail_errors + check_docs()
+    mail_errors, mail_counts, mails = check_outreach()
+    hook_errors, hook_longest = check_hooks(rows, mails)
+    errors += mail_errors + hook_errors + check_docs()
     if mail_counts:
         print("outreach words: " + ", ".join(f"{k.split('.')[0]}: {v}" for k, v in mail_counts.items()))
+    if hook_longest:
+        print("longest with a target's hook: " + ", ".join(f"{k}: {v}" for k, v in sorted(hook_longest.items())))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)

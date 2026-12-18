@@ -1,11 +1,13 @@
 # Outreach e-mails, one per target type
 
-*DAL issue 573. Drafts only: none has been sent. Each is under 170 words (counted by
-`python market/build_loi_targets.py`). The `outreach_email` column of [`loi_targets.csv`](loi_targets.csv) names
-the draft for each target, picked by part and target type: the part's own designers, testers and printers get
-draft 7, Air Force offices asked about titanium brackets get draft 5, consortia get draft 8, and everyone else
-gets their part's draft. Fill the brackets, keep the public source the e-mail points to, and send from a lab or
-BYU address. Say what the target itself makes; don't send two targets the same paragraph.*
+*DAL issue 573. Drafts only: none has been sent. The `outreach_email` column of
+[`loi_targets.csv`](loi_targets.csv) names the draft for each target, picked by part and target type: the part's
+own designers, testers and printers get draft 7, Air Force offices asked about titanium brackets get draft 5,
+consortia get draft 8, and everyone else gets their part's draft. Each draft has one bracketed sentence about the
+reader (marked `<!-- hook -->` in the source): replace it with the target's `email_hook` from the CSV, a sentence
+on what that target makes, buys or tests, taken from the row's sources. Every draft, and every target's e-mail with
+its hook in place, is under 170 words (checked by `python market/build_loi_targets.py`). Fill the other brackets,
+keep the public source the e-mail points to, and send from a lab or BYU address.*
 
 | Draft | Who gets it | Parts |
 |---|---|---|
@@ -29,14 +31,14 @@ I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small la
 to find where printed injector faces stop working. Our test piece reconstructs the 36 mm core of NASA's public 1.2K
 lbf shear-coax injector (PC020): 12 coax elements with 0.35 mm fuel gaps, in Inconel 625.
 
-[Organization] [prints / buys] [engine or thruster], so you know which of these features matter. We're applying to
-[program] and would like a short, non-binding letter that names the part, about how many you build a year, how
-you would qualify it, and anything you could offer, such as requirements, test time or a releasable geometry.
-We'd draft it for you to edit.
+<!-- hook -->[Organization] [prints / buys] [engine or thruster], so you know which of these features matter.<!-- /hook --> We're applying to
+[program] and would like a short, non-binding letter naming the part, about how many you build a year, how you'd
+qualify it, and anything you could offer: requirements, test time or a releasable geometry. We'd draft it for you
+to edit.
 
 You'd get our feature-limit and alloy data on that piece.
 
-Could we have 20 minutes in the next two weeks? The proposal is due [date].
+Could we have 20 minutes before [date]?
 
 Thanks,
 [name]
@@ -52,7 +54,7 @@ and process studies. One of our first test pieces reconstructs the wall-and-vane
 tank that Space Dynamics Laboratory and Velo3D qualified in 2024: the fillet where that tank failed, as
 predicted, in its burst test.
 
-[Organization] [builds spacecraft that carry / makes] propellant tanks. We're applying to [program] and would like
+<!-- hook -->[Organization] [builds spacecraft that carry / makes] propellant tanks.<!-- /hook --> We're applying to [program] and would like
 a short, non-binding letter: the tank you'd want, roughly how many a year, how you'd qualify it, and anything you
 could offer, such as requirements, test time or a design to print. We'd draft it for you to edit.
 
@@ -74,7 +76,7 @@ fine features print in cobalt-chrome and nickel alloys. Our test piece reconstru
 nozzle tip in Delavan's patent application US 2014/0367494: swirl vanes, 0.6 mm ports and a fuel prefilmer, the
 same class as the printed LEAP tip.
 
-[Organization] makes [fuel nozzles or engines], so you know which features limit a printed tip. We're applying
+<!-- hook -->[Organization] makes [fuel nozzles or engines], so you know which features limit a printed tip.<!-- /hook --> We're applying
 to [program] and would like a short, non-binding letter naming the part family, a rough yearly volume, the
 qualification route you'd require, and anything you could offer: requirements, flow-bench time or a releasable
 geometry. We'd draft it for you to edit.
@@ -96,8 +98,8 @@ I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small la
 and process work. One test part is our reconstruction of the titanium A350 XWB pylon bracket that Arconic printed
 for Airbus in 2017, printed in section at full size.
 
-[Organization] [makes, supplies or replaces] titanium airframe parts, so you'd know where a printed bracket saves
-money and what it takes to qualify one. We're applying to [program] and would like a short, non-binding letter
+<!-- hook -->[Organization] [makes, supplies or replaces] titanium airframe parts, so you'd know where a printed bracket saves
+money and what it takes to qualify one.<!-- /hook --> We're applying to [program] and would like a short, non-binding letter
 naming a bracket family, a rough yearly volume, the route you'd use (your customer's process approval or an FAA
 PMA), and anything you could offer: a drawing, load cases or test support. We'd draft it for you to edit.
 
@@ -115,13 +117,14 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
-and process work. One of our first test parts is our reconstruction of the titanium F-22 cockpit kick-panel
-bracket that the 574th AMXS installed at Hill in December 2018.
+and process work. One of our first test parts reconstructs the titanium F-22 cockpit kick-panel bracket
+installed at Hill in December 2018.
 
-We're applying to [program and topic] and would like a short memorandum stating the need: small titanium or
-aluminum spares with long lead times or corrosion problems, how [your office] would accept them, and what you
-could provide, such as a part list, drawings or a reverse-engineering package, and fit checks. It is not a
-commitment to buy, and we'd draft it in the format the topic asks for.
+<!-- hook -->[Your office] [sustains or buys] [fleet or parts], so you know which spares are hard to get.<!-- /hook --> We're applying
+to [program and topic] and would like a short memorandum stating the need: small titanium or aluminum spares with
+long lead times or corrosion problems, how [your office] would accept them, and what you could provide, such as a
+part list, drawings and fit checks. It is not a commitment to buy, and we'd draft it in the format the topic asks
+for.
 
 You'd get printed first articles and coupon data on parts you choose, made in Utah.
 
@@ -140,12 +143,12 @@ I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small la
 AlSi10Mg, and working on new aluminum alloys for space. Our first print reconstructs the aperture end of the PolarCube
 118.75 GHz corrugated feed horn that CU Boulder and NIST measured in 2017: 0.28 mm teeth on a 0.84 mm pitch.
 
-[Organization] builds [antennas, radiometers or payloads], so you know how fine a printed horn has to be. We're
+<!-- hook -->[Organization] builds [antennas, radiometers or payloads], so you know how fine a printed horn has to be.<!-- /hook --> We're
 applying to [program] and would like a short, non-binding letter: the horns or waveguides you'd want, roughly how
-many a year, how you'd accept them (RF range, vibration, thermal vacuum), and what you could offer, such as RF
-requirements, a design to print or range time. We'd draft it for you to edit.
+many a year, how you'd accept them (RF range, vibration, thermal vacuum), and what you could offer: requirements,
+a design to print or range time. We'd draft it for you to edit.
 
-You'd get our print, dimensional and surface-roughness data on that horn.
+You'd get our print and its dimensional and roughness data.
 
 Could we talk for 20 minutes before [date]?
 
@@ -160,7 +163,7 @@ Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
 and process studies, and your [part] is one of our first test pieces, reconstructed from [the public paper or
-release]. It's the best-documented part of its kind we found.
+release]. <!-- hook -->It's the best-documented part of its kind we found.<!-- /hook -->
 
 We're applying to [program] and would like a short letter saying the part is a useful reference and what you
 could offer, if anything: a check of our reconstruction, test time ([hot-fire stand, antenna range, or proof and
@@ -184,9 +187,10 @@ I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small la
 small-lot alloy powders and in-situ monitoring, and we're testing it on six real aerospace parts, among them the
 titanium F-22 kick-panel bracket installed at Hill AFB in 2018.
 
-We're applying to [program] and would like a short letter saying how this work fits [your members' or your
-programs'] needs, and anything you could offer: introductions to members with the right parts, a seat on a
-project review, or in-kind support. We'd draft it for you to edit.
+<!-- hook -->[Organization] [represents or convenes] [members], so you'd know who has the right parts.<!-- /hook --> We're
+applying to [program] and would like a short letter saying how this work fits [your members' or your programs']
+needs, and anything you could offer: introductions, a seat on a project review, or in-kind support. We'd draft it
+for you to edit.
 
 You'd get early results, and a Utah capability to point members to.
 
