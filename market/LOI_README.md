@@ -34,8 +34,9 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies, with no printing yet |
 
 Just outside the ten: Williams International (Ogden, 12), whose FJ44 uses a slinger fuel nozzle, so ask about printed
-combustor parts in general; and 47G, Utah's aerospace and defense association (10), which can introduce the lab to
-its more than 200 members.
+combustor parts in general; KIHOMAC (Layton) and Kitco Defense (Provo), 12 each, which make parts for aging aircraft
+and could sign for P5 alongside Hill; and 47G, Utah's aerospace and defense association (10), which can introduce the
+lab to its more than 200 members.
 
 ## Top targets per part
 
