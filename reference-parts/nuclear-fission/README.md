@@ -38,6 +38,7 @@ top nozzle are ghosted.*
 | `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | the aerospace repo's scripts at commit `561a5fa`, adapted for this field (each says what changed in its header) |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) and `run_edison.py` |
 | `_research/recon_hints.jsonl` | the dimension notes gathered for each reconstruction, before modeling |
+| [`_research/search_trail.md`](_research/search_trail.md) | how the parts were found, what was left out and why (naval, marine, space, fusion, non-metal), sources that could not be read, and leads for a follow-up search |
 
 The shared library is `../_lib/refpart.py` and `../_lib/runbuild.py`: byte-for-byte copies of the aerospace repo's
 files at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/561a5fa56a93718f6a9e7147e54f46e1080f60ee/_lib),
