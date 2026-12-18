@@ -44,7 +44,7 @@ and can introduce the lab to its more than 200 members.
 |---|---|---|---|---|---|
 | `P1-injector` (10) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
-| `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) | Parker Aerospace (12) |
+| `P3-fuelnozzle` (9) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
 | `P6-horn` (11) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
@@ -55,7 +55,7 @@ Companies only (the `sector` column), best three per part, with where they are:
 |---|---|---|---|
 | `P1-injector` | Ursa Major, CO (16) | Sierra Space, CO (12) | Agile Space Industries, CO (12) |
 | `P2-tank` | Agile Space Industries, CO (12) | Orbit Fab, CO (12) | True Anomaly, CO (12) |
-| `P3-fuelnozzle` | Williams International, UT (12) | Woodward, CO (12) | Beehive Industries, CO (12) |
+| `P3-fuelnozzle` | Parker Aerospace, OH (15) | Williams International, UT (12) | Woodward, CO (12) |
 | `P4-pylonbracket` | Barnes Aerospace, UT (12) | Norsk Titanium, NY (12) | Airbus, NC (10) |
 | `P5-kickbracket` | KIHOMAC, UT (12) | Lockheed Martin F-22 Sustainment, UT (10) |  |
 | `P6-horn` | Weather Stream (Orbital Micro Systems), CO (20) | Optisys, UT (16) | Custom Microwave, CO (12) |
@@ -74,9 +74,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
   Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector (its 2026 patent
   applications cover a one-piece printed combustor and fuel-metering holes below 0.33 mm). Honeywell (Phoenix)
-  co-designed a printed combustor in the FAA's ASCENT Project 070. Nationally, Solar Turbines (San Diego)
-  engine-tested a printed injector made to be interchangeable with its production one (2024), and Parker holds a
-  2023 patent on an airblast nozzle whose fuel and air swirlers are printed as one body.
+  co-designed a printed combustor in the FAA's ASCENT Project 070. Nationally, Parker scores highest: AA TECH, its
+  venture with GE in Clyde, NY, builds LEAP nozzles around the tips GE prints in Auburn (2014), and Parker holds a
+  2023 patent on an airblast nozzle whose fuel and air swirlers are printed as one body. Solar Turbines (San Diego)
+  engine-tested a printed injector made to be interchangeable with its production one (2024).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still prints it. Utah's
   titanium shops form and machine; Wencor develops replacement (PMA) parts in Provo; Wichita State's NIAR leads the
   L-PBF Ti-6Al-4V allowables work.
@@ -133,9 +134,9 @@ then the higher value).
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
-  changed eight scores (each is in the commit history). All 60 rows are `verified`: every fact was read on a source
+  changed nine scores (each is in the commit history). All 60 rows are `verified`: every fact was read on a source
   page (through the lab's browser route, an Internet Archive copy or USPTO's patent search where a page refuses the
-  runner), and open questions and the lab's own proposals are marked in the notes. All 270 source links were checked
+  runner), and open questions and the lab's own proposals are marked in the notes. All 271 source links were checked
   on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the

@@ -1408,18 +1408,19 @@ targets:
     target_type: engine-component-supplier
     relation_to_part: >-
       makes: AA TECH, the 50-50 Parker-GE joint venture formed in Nov 2012 to make fuel nozzles for GE's commercial
-      engines, builds them at Parker's Clyde, NY site (its undated profile names LEAP, GE9X and GEnx, and an aftermarket
-      site in Glendale, AZ); Parker's Gas Turbine Fuel Systems Division (Mentor, Ohio) repairs fuel nozzles (Aug 2026)
-      and in 2019 announced Parker's first contract to produce 3D printed fuel nozzles (Vericor TF50F). Parker holds a
-      2023 US patent whose first claim is an airblast fuel nozzle with its fuel swirler and outer air swirler printed
-      together as one body.
+      engines, builds them at Parker's Clyde, NY site, LEAP, GE9X and GEnx nozzles among them: GE prints each LEAP tip
+      in Auburn, Alabama, and AA TECH assembles and tests the nozzle in Clyde (New York State release, Oct 2014). Its
+      aftermarket site is in Glendale, AZ. Parker's Gas Turbine Fuel Systems Division (Mentor, Ohio) repairs fuel
+      nozzles (Aug 2026) and in 2019 announced Parker's first contract to produce 3D printed fuel nozzles (Vericor
+      TF50F). Parker holds a 2023 US patent whose first claim is an airblast fuel nozzle with its fuel swirler and
+      outer air swirler printed together as one body.
     role_to_approach: AA TECH engineering or aftermarket (Glendale) manager; Parker GTFSD additive manufacturing lead
     public_speaker: Steve O'Connor, general manager, Gas Turbine Fuel Systems PowerGen Division (2019)
     public_speaker_source: >-
       https://3dprintingindustry.com/news/vericors-gas-turbine-to-use-parker-aerospace-3d-printed-parts-157390/
     email_hook: >-
-      Parker builds fuel nozzles for GE's engines through AA TECH and patented a one-piece printed airblast nozzle in
-      2023, so you know which features limit a printed tip.
+      Parker's AA TECH venture builds LEAP fuel nozzles around GE's printed tips, and Parker patented a one-piece
+      printed airblast nozzle (2023), so you know which features limit a printed tip.
     gain: >-
       Repair and replacement data for printed CoCr tips (defect maps, in-situ monitoring, small-lot alloy trials) for
       nozzle overhaul, and faster development of printed industrial nozzles.
@@ -1436,10 +1437,10 @@ targets:
     likelihood: 3
     likelihood_reason: >-
       Needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles; JV work is GE-controlled
-    value: 4
+    value: 5
     value_reason: >-
-      Builds and repairs the anchor's nozzle assemblies, and has its own printed-nozzle contract (2019) and a patent on
-      a one-piece printed airblast nozzle (2023).
+      AA TECH, its venture with GE, receives the printed LEAP tips and builds them into nozzles (2014); Parker also
+      has a printed-nozzle contract (2019) and a one-piece printed airblast nozzle patent (2023).
     confidence: verified
     sources:
     - >-
@@ -1455,24 +1456,31 @@ targets:
       https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/
     - https://patents.google.com/patent/US11655979B2/en
     - https://patents.google.com/patent/US20220099290A1/en
+    - >-
+      https://www.manufacturing.net/home/news/13232197/new-york-governor-announces-expansion-of-advanced-atomization-technologies
     notes: >-
-      Confirmed: JV formed Nov 2012, 50-50, located in Parker's Clyde, NY facility (GE release); AA TECH is headquartered
-      and manufactures in Clyde, with aftermarket in Glendale, AZ (its employer profile; the text still calls LEAP 'being
-      developed', so it is old). Mentor, Ohio: JobsOhio (Aug 2026) says the division invested $10M in nozzle repair
-      capacity there. Parker's Ogden sites: a Jan 2018 state release says the Ogden operation is the Control Systems
-      Division, 'flight control actuation equipment', with repair work moved there from California; so no nozzle work
-      is shown in Utah. 19 nozzles per LEAP (Fortune, Mar 2015) and the 100,000th printed tip at GE Auburn (Aug 2021)
-      are confirmed. Open question: whether AA TECH assembles GE's printed tips into LEAP nozzles (likely from its role,
-      not stated). The speaker quote is from a 19 Jun 2019 article (3D Printing Industry), which gives his title as
-      general manager of the Gas Turbine Fuel Systems PowerGen Division and places Parker Aerospace in California; no
-      newer source was found, so his role may be out of date. Parker's own pages refused the runner. The 3DPI article
-      says the TF50F nozzle and manifold use electron-beam welding, so how much of the Vericor part is printed is not
-      clear. Patents (full text read in USPTO's Patent Public Search, 18 Dec): US 11,655,979 B2 'Airblast fuel nozzle'
-      (filed Jun 2022, granted May 2023), whose claim 1 has the fuel swirler body and the outer air swirler body
-      'additively manufactured together to form a unitary body', with a unitary fuel prefilmer in claim 2, the same
-      features as the Delavan tip's exit end; the text adds that printed internal passages can have a roughness that
-      helps balance the flow between them. Its application 'Aircraft fuel nozzle' (US 2022/0099290 A1, filed Sep 2021;
-      no grant found) forms the fuel manifold inside the nozzle body by additive manufacturing, to keep the fuel cool.
+      Confirmed: JV formed Nov 2012, 50-50, located in Parker's Clyde, NY facility (GE release); AA TECH is
+      headquartered and manufactures in Clyde, with aftermarket in Glendale, AZ (its employer profile; the text still
+      calls LEAP 'being developed', so it is old). Mentor, Ohio: JobsOhio (Aug 2026) says the division invested $10M
+      in nozzle repair capacity there. Parker's Ogden sites: a Jan 2018 state release says the Ogden operation is the
+      Control Systems Division, 'flight control actuation equipment', with repair work moved there from California; so
+      no nozzle work is shown in Utah. 19 nozzles per LEAP (Fortune, Mar 2015) and the 100,000th printed tip at GE
+      Auburn (Aug 2021) are confirmed. New York State's Oct 2014 release on AA TECH's expansion (Manufacturing.net's
+      copy, read through the Internet Archive because the page refuses the runner) says the LEAP tip is printed at
+      GE's Auburn plant and then sent to AA TECH, which assembles and tests the nozzle in Clyde, where it made GEnx,
+      LEAP and GE9X nozzles with 350 staff; no newer source says otherwise. Value raised from 4 to 5 (18 Dec):
+      receiving the printed tip for assembly counts as buying the anchor part under the rubric; likelihood stays 3,
+      since GE shares control of the venture. The speaker quote is from a 19 Jun 2019 article (3D Printing Industry),
+      which gives his title as general manager of the Gas Turbine Fuel Systems PowerGen Division and places Parker
+      Aerospace in California; no newer source was found, so his role may be out of date. Parker's own pages refused
+      the runner. The 3DPI article says the TF50F nozzle and manifold use electron-beam welding, so how much of the
+      Vericor part is printed is not clear. Patents (full text read in USPTO's Patent Public Search, 18 Dec): US
+      11,655,979 B2 'Airblast fuel nozzle' (filed Jun 2022, granted May 2023), whose claim 1 has the fuel swirler body
+      and the outer air swirler body 'additively manufactured together to form a unitary body', with a unitary fuel
+      prefilmer in claim 2, the same features as the Delavan tip's exit end; the text adds that printed internal
+      passages can have a roughness that helps balance the flow between them. Its application 'Aircraft fuel nozzle'
+      (US 2022/0099290 A1, filed Sep 2021; no grant found) forms the fuel manifold inside the nozzle body by additive
+      manufacturing, to keep the fuel cool.
   - part_id: P3-fuelnozzle
     target: Solar Turbines (Caterpillar)
     short_name: Solar Turbines
