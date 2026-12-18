@@ -180,6 +180,22 @@ SECTIONS = {
          "an 11 mm slab through the axis, laid on its cut face: both 1.5 mm walls, the 11.5 mm edge radius and end "
          "face, and the central tube with its 4 mm impingement gap and two webs, full size; GRCop-42 in the original"),
     ],
+    "dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna": [
+        ("front-slab-11mm", "box", dict(x0=-0.6, x1=10.5, y0=-21, y1=21, z0=-77, z1=23.5), 1.0,
+         "the front 11 mm of the block, laid face-down: both mouths, the 0.5 mm septum between them (near FT-1's "
+         "limit) and the lower part of both 45-degree mirrors, with the flares opened as channels on the cut face; "
+         "maraging steel in the original"),
+    ],
+    "jet-slm-inconel718-iter-like-first-mirror-aperture-cones": [
+        ("funnel-a-slab-11mm", "box", dict(x0=-6, x1=100, y0=-5.5, y1=5.5, z0=36, z1=81), 1.0,
+         "an 11 mm slab through funnel A's axis, laid flat: the 6 mm plate, the throat and the first 100 mm of the "
+         "funnel's two 3 mm walls as they diverge; Inconel 718 in the original"),
+    ],
+    "scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole 25 mm stand-in at full size: where the 0.3 mm capillaries (below FT-1's resolution) stop "
+         "clearing; tungsten in the original"),
+    ],
     "type-one-hts-stellarator-coil-printed-radial-plates": [
         ("ring-slab-11mm", "box", dict(x0=-41, x1=41, y0=-5.5, y1=5.5, z0=13, z1=40.25), 1.0,
          "an 11 mm slab across the lower plate's ring at the middle of the straight side: both cable grooves, the "

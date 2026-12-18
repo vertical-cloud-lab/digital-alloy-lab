@@ -1,0 +1,201 @@
+slug: jet-slm-inconel718-iter-like-first-mirror-aperture-cones
+part: 'JET ITER-like first mirror test: multi-cone aperture block (SLM Inconel 718)'
+catalog_id: jet-slm-inconel718-iter-like-first-mirror-aperture-cones
+generated_utc: '2026-12-18T03:48:46Z'
+fidelity:
+  grade: C
+  reason: The layout (a plate with two trapezoidal funnels and an orifice cone) and the shapes are taken from S1's
+    labeled CAD (fig. 1) and in-vessel photo (fig. 4), scaled against the stated 13-15 cm recess of the mirrors
+    (S2); the 3 mm wall is stated (S1). Mouth, throat and plate sizes are scaled or estimated, and funnel B is not
+    visible in the figures.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: Engineering design and analysis of an ITER-like first mirror test assembly on JET (EUROfusion pre-print
+      NJOC-CP(16) 15442; SOFT 2016, Fusion Engineering and Design, 2017)
+    org: CCFE (now UKAEA) with the ITER Organization and partner universities
+    date: '2016'
+    url: https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/NJOCCP16_15442_submitted.pdf
+    license: EUROfusion open pre-print; journal version https://doi.org/10.1016/j.fusengdes.2016.12.016
+    used_for: 'fig. 1: exploded CAD (base plate, support, mirror housing, multi-cone apertures in Inconel 718; 8.75
+      kg); fig. 4: the assembly in JET; text: cone walls no thinner than 3 mm (peak near 1000 C at 300 kW/m2 for
+      20 s), SLM on an M270 machine (270 x 270 mm table, about 30 um layers), cones chosen for SLM because they
+      could not be machined; tensile, fatigue, outgassing and porosity qualification'
+  S2:
+    title: First mirror erosion-deposition studies in JET using an ITER-like mirror test assembly (Nuclear Fusion
+      61 (2021) 046022)
+    org: KTH with JET contributors (EUROfusion)
+    date: 2021-03
+    url: https://doi.org/10.1088/1741-4326/abdb92
+    license: CC BY
+    used_for: three apertures (A and B trapezoidal, C a simple orifice) in front of six Mo mirrors; mirrors 13-15
+      cm behind the assembly's front edge; exposure through ILW-3 (4416 pulses, 23.4 h of plasma)
+dimensions:
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'S1: cone walls cannot be thinner than 3 mm (peak temperature near 1000 C)'
+    uncertainty: +-0 (stated minimum)
+  recess:
+    value: 140.0
+    unit: mm
+    source: 'S2: mirrors 13-15 cm behind the assembly''s front edge; the funnels reach about this far in front of
+      the plate'
+    uncertainty: +-10
+  plate_w:
+    value: 100.0
+    unit: mm
+    source: 'scaled from S1 figs. 1 and 4: back plate about as wide as the mirror housing'
+    uncertainty: +-20
+  plate_h:
+    value: 160.0
+    unit: mm
+    source: scaled from S1 figs. 1 and 4 against the 140 mm recess
+    uncertainty: +-30
+  plate_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: back plate bolted to the mirror housing, at least the 3 mm wall'
+    uncertainty: +-3
+  tilt:
+    value: 35.0
+    unit: deg
+    source: 'est.: funnel axes tilted from the plate normal (A up, B toroidally, C down), from S1 fig. 1'
+    uncertainty: +-10
+  a_len:
+    value: 130.0
+    unit: mm
+    source: 'scaled: funnel A''s length along its axis, so its front edge is about 125 mm in front of the plate
+      (S2''s recess less the housing)'
+    uncertainty: +-25
+  a_long:
+    value: 100.0
+    unit: mm
+    source: 'scaled from S1 fig. 4: long side of A''s trapezoidal mouth'
+    uncertainty: +-30
+  a_short:
+    value: 60.0
+    unit: mm
+    source: 'scaled from S1 fig. 4: short side of A''s mouth'
+    uncertainty: +-20
+  a_h:
+    value: 60.0
+    unit: mm
+    source: 'scaled from S1 fig. 1: A''s mouth height'
+    uncertainty: +-20
+  b_len:
+    value: 100.0
+    unit: mm
+    source: 'est.: funnel B (not visible in S1''s figures), smaller than A'
+    uncertainty: +-30
+  b_long:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  b_short:
+    value: 36.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+  b_h:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+  c_len:
+    value: 100.0
+    unit: mm
+    source: 'scaled from S1 figs. 1 and 4: the lower cone'
+    uncertainty: +-25
+  c_dia:
+    value: 70.0
+    unit: mm
+    source: 'scaled from S1 figs. 1 and 4: the lower cone''s mouth (a half-disk in the photo)'
+    uncertainty: +-20
+  throat_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: pinhole size not stated (S1 says only that it is ITER-relevant)'
+    uncertainty: +-5
+  throat_h:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  throat_dia:
+    value: 10.0
+    unit: mm
+    source: 'est.: orifice C'
+    uncertainty: +-5
+  bolt:
+    value: 6.6
+    unit: mm
+    source: 'est.: four clearance holes for M6 screws into the mirror housing'
+    uncertainty: +-1
+plausible_features:
+- funnel B's size and direction (S2 says only that it is trapezoidal and looks toward the outer poloidal limiter)
+- the throat sizes (pinholes 10 x 5 mm and 10 mm)
+- funnel C drawn as a half cone closed by a flat wall, as the photo suggests
+- the 35-degree axis tilts
+- the four bolt holes
+pins_down:
+- 'one SLM Inconel 718 piece carrying three apertures: two trapezoidal (A up, B toroidal) and one simple orifice
+  (C, down), in front of six Mo mirrors (S1, S2)'
+- walls no thinner than 3 mm, near 1000 C at the 300 kW/m2, 20 s design load (S1)
+- mirrors 13-15 cm behind the assembly's front edge (S2)
+- 'no cooling: the block radiates to the 200 C vessel (S1)'
+still_guessed:
+- every outer size (scaled from figures, +-20-30 %)
+- the throat (pinhole) sizes
+- how the funnels meet the plate
+- the mirror housing and holders behind the plate (not part of this piece)
+model:
+  bbox_mm:
+  - 131.418
+  - 137.39
+  - 280.043
+  volume_mm3: 226991.3
+  valid_solid: true
+  mass_g_in_original_material: 1859.1
+  mass_g_in_AlSi10Mg: 606.1
+  stl_triangles: 2244
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0837
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 137.39
+      - 280.04
+      height_mm: 131.42
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1141
+      up_axis: x
+      footprint_dia_mm: 290.09
+      height_mm: 131.42
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0739
+      up_axis: y
+      footprint_dia_mm: 281.38
+      height_mm: 137.39
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1141
+  fine_features:
+  - 'smallest wall 0.342 mm at 0.114 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.571 mm at 0.114 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.114x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: jet-slm-inconel718-iter-like-first-mirror-aperture-cones.step
+  stl: jet-slm-inconel718-iter-like-first-mirror-aperture-cones.stl
+  render: render.png
+section_suggestion: 'an 11 mm slab through funnel A''s axis (108 x 47 mm): plate, throat and both 3 mm walls'
