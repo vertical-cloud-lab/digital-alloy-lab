@@ -1417,33 +1417,38 @@ targets:
     region: national
     target_type: engine-oem
     relation_to_part: >-
-      designs: industrial gas turbine maker (14,500 units installed per its 2016 DOE review) that took part in DOE-funded
-      projects on printed fuel injectors: with EWI on laser powder bed fusion of a nickel-alloy injector tip (DOE poster
-      2015, review Apr 2016) and with Penn State on a fuel injector design method using hybrid additive manufacturing
-      (Oct 2019 to Sep 2022, extended to Sep 2024). In both Solar was the industry partner. No printed injector in production
-      is public.
+      designs: industrial gas turbine maker (14,500 units installed per its 2016 DOE review) whose engineers reported
+      in 2024 (ASME Turbo Expo, GT2024-122064) an injector printed by laser powder bed fusion to be fully
+      interchangeable with its production dry low-emissions (DLE) injector, verified in rig and full-scale engine
+      tests, using in-house methods not bound by the 45-degree overhang rule. It was also the industry partner in
+      DOE-funded printed-injector projects: with EWI on laser powder bed fusion of a nickel-alloy injector tip (DOE
+      poster 2015, review Apr 2016) and with Penn State on a fuel injector design method using hybrid additive
+      manufacturing (Oct 2019 to Sep 2022, extended to Sep 2024). Whether printed injectors are now sold is not
+      public.
     role_to_approach: combustion engineering manager or materials and processes manager for fuel injectors
     email_hook: >-
-      Solar Turbines worked on DOE-funded printed fuel injectors with EWI and Penn State, so you know which features
-      limit a printed tip.
+      Your team printed an injector interchangeable with your production DLE injector and verified it in rig and
+      full-scale engine tests (Turbo Expo 2024).
     gain: >-
-      Small-lot alloy and parameter screening for printed injector tips with in-situ monitoring, extending its DOE injector
-      work to new alloys.
+      Small-lot alloy and parameter screening for printed injector tips with in-situ monitoring, extending its own
+      printed-injector work and DOE projects to new alloys.
     letter_part: >-
       additively manufactured fuel injector tip for an industrial gas turbine (Delavan patent tip and LEAP tip as reference)
     letter_volume_hint: >-
       More than 18,000 Solar units installed in more than 100 countries, with more than 3 billion operating hours (its
       About page, Nov 2026), up from 14,500 in 2016 (EWI's DOE review); injectors per engine not public:
       https://www.solarturbines.com/en_US/about-us.html
-    letter_qualification_route: DOE-funded rig tests, then Solar's internal engine qualification
+    letter_qualification_route: >-
+      Rig tests, then Solar's own full-scale engine verification, the route its 2024 paper used for its printed
+      injector.
     letter_they_provide: injector requirements, combustion rig access, cost share as in its DOE projects
     likelihood: 3
     likelihood_reason: Routinely partners with universities on DOE turbine projects (EWI, Penn State) and gives cost
       share
-    value: 3
+    value: 4
     value_reason: >-
-      An industrial gas turbine maker that has worked on printed injector tips; no production use of printed injectors
-      found
+      Builds industrial gas turbines with production DLE injectors and has rig- and engine-tested its own printed
+      injector (2024), so it owns the qualifying tests.
     confidence: verified
     sources:
     - >-
@@ -1454,20 +1459,24 @@ targets:
     - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_OConnor.pdf
     - https://www.solarturbines.com/en_US/about-us.html
     - https://www.osti.gov/servlets/purl/1133114
+    - https://doi.org/10.1115/GT2024-122064
     notes: >-
       Confirmed from the DOE documents (read as PDFs): the EWI 2015 poster (EWI and Solar authors; injector tip is
       hard to cast with long lead time; powders, AM parameters, heat treatment), the Apr 2016 EWI annual review (tip
       in 'Alloy X', a Ni-Cr-Fe-Mo alloy; Solar at San Diego, 7,000 employees), the Penn State final report (Solar as
       industry cost-share partner, advising on manufacturing and combustion) and the Penn State reviews of Oct 2023
       and Sep 2024 (project Oct 2019 to Sep 2022, extended to Sep 2024; printed Inconel 718 injector geometries per a
-      search summary). Newest public source on its AM work: Sep 2024. No evidence that printed injectors are in production at Solar;
-      the projects are DOE-funded development. Value lowered from 4 to 3 because the 'makes injectors in volume and
-      owns the rig tests' claim was not found: Solar is the industry partner and the rig work in the Penn State
-      project is at the university. Strong fit for a DOE proposal. The installed-base figure (more than 18,000 units)
-      is from its About page, read in the Internet Archive's copy of 17 Nov 2026 because the site refuses the runner;
-      a search-engine summary gave 16,000, which the page does not say. The Oct 2013 DOE final report on its Titan 130
-      combustor for hydrogen-rich fuels (OSTI 1133114) describes a complete injector set for a full annular rig but
-      gives no count.
+      search summary). Newest public source on its AM work: Sep 2024. Solar's own ASME Turbo Expo paper
+      (GT2024-122064, London, Jun 2024; four Solar authors; title and abstract read through Crossref, the full text
+      not read) reports the printed injector: designed, printed and verified to match the legacy DLE production
+      injector, so customers could use stock injectors, injectors printed on demand, or both; it does not say whether
+      printed injectors are sold yet. The second reading had lowered value from 4 to 3 because no rig work run by
+      Solar was found (the Penn State rig work is at the university); the paper's rig and full-scale engine tests
+      restore it to 4. DAL #578's energy catalog had named the paper. Strong fit for a DOE proposal. The
+      installed-base figure (more than 18,000 units) is from its About page, read in the Internet Archive's copy of 17
+      Nov 2026 because the site refuses the runner; a search-engine summary gave 16,000, which the page does not say.
+      The Oct 2013 DOE final report on its Titan 130 combustor for hydrogen-rich fuels (OSTI 1133114) describes a
+      complete injector set for a full annular rig but gives no count.
   - part_id: P3-fuelnozzle
     target: GE Aerospace
     unit_or_program: Auburn additive manufacturing plant (LEAP fuel nozzle tips)

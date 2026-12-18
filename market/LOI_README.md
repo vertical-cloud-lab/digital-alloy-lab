@@ -73,7 +73,8 @@ Companies only (the `sector` column), best three per part, with where they are:
   expulsion and use with real propellant unqualified, and SDL says it wants to pursue both.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
   Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector. Honeywell (Phoenix)
-  co-designed a printed combustor in the FAA's ASCENT Project 070.
+  co-designed a printed combustor in the FAA's ASCENT Project 070. Nationally, Solar Turbines (San Diego)
+  engine-tested a printed injector made to be interchangeable with its production one (2024).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still prints it. Utah's
   titanium shops form and machine; Wencor develops replacement (PMA) parts in Provo; Wichita State's NIAR leads the
   L-PBF Ti-6Al-4V allowables work.
@@ -96,9 +97,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **Beyond aerospace:** DAL #569 and its threads (#574 to #580) catalog printed parts for the Navy, land defense,
   fission, fusion, power generation and medical devices, and plan a later wave of letters that can reuse this YAML,
   rubric and e-mails. This list has three leads for them: Solar Turbines (P3), its one energy target, for power
-  generation (#578); ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel
-  Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576) threads; and Norsk Titanium
-  (P4), which began deliveries on a development contract for submarine applications in 2026, for the Navy thread.
+  generation (#578, which also lists its printed injector); ATI (P2), which runs a Sapphire XC, the model that
+  printed the full-ESPA tank, for Bechtel Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and
+  fission (#576) threads; and Norsk Titanium (P4), which began deliveries on a development contract for submarine
+  applications in 2026, for the Navy thread.
 
 ## Alternates: keep the six anchors
 
@@ -127,11 +129,12 @@ then the higher value).
 - **Every row was read twice** against its own sources: when written, and again on 18 Dec (pages that refuse the
   runner through the lab's browser route, and the SDL tank paper from the Internet Archive's copy). The two P6 rows
   added on 18 Dec (Tomorrow.io and MDA Space USA) had their second reading the same day. The second reading
-  corrected most rows and changed five scores, and two more values fell by one later on 18 Dec: BAE's WSF-M row,
-  once WMO OSCAR showed its bands, and MDA Space USA's P6 row, by the rubric. All 60 are `verified`: every fact in a
-  row was read on a source page, and open questions and the lab's own proposals are marked in the notes. All 255
-  source links were checked on 18 Dec: 214 open from a script, 30 of the rest through an Internet Archive copy and 9
-  by fetch or search; only BAE's two WSF-M pages (product page and fact sheet) could not be reached from the runner.
+  corrected most rows and changed five scores. Later on 18 Dec two values fell by one (BAE's WSF-M row, once WMO
+  OSCAR showed its bands, and MDA Space USA's P6 row, by the rubric) and one rose (Solar Turbines', once its own
+  2024 paper showed rig and engine tests of a printed injector). All 60 are `verified`: every fact in a row was read
+  on a source page, and open questions and the lab's own proposals are marked in the notes. All 256 source links
+  were checked on 18 Dec: 214 open from a script, 30 of the rest through an Internet Archive copy and 10 by fetch or
+  search; only BAE's two WSF-M pages (product page and fact sheet) could not be reached from the runner.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
