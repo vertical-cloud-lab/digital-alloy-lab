@@ -2,7 +2,7 @@ slug: aslav-m242-gunners-ratchet-spee3d-1cssb-2020
 part: Gunner's ratchet (M242 gun service multitool, ASLAV), cold-spray printed by the Australian Army's 1CSSB, Mount
   Bundey 2020
 catalog_id: aslav-m242-gunners-ratchet-spee3d-1cssb-2020
-generated_utc: '2026-12-18T07:00:11Z'
+generated_utc: '2026-12-18T13:34:01Z'
 fidelity:
   grade: C
   reason: outline read from SPEE3D's face-on photo of the printed ratchet held in a hand (S1), scaled from the gripping
@@ -30,7 +30,9 @@ sources:
     date: '2020-08-18'
     url: https://www.defence.gov.au/news-events/releases/2020-08-18/australian-army-push-engineering-boundaries-their-latest-metal-3d-printing-field-trial
     license: copyrighted, cited only
-    used_for: names the gunner's ratchet as a trial part (search-result summary only; the page refused the runner)
+    used_for: 'trial context, read from its Internet Archive copy (the page refuses the runner): 1CSSB''s second
+      WarpSPEE3D deployment, 17 to 28 August 2020, with a field machine shop for post-print machining and heat treatment;
+      it does not name the ratchet'
 dimensions:
   length:
     value: 275.6

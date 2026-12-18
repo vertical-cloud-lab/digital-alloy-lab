@@ -1,7 +1,7 @@
 slug: gdls-titanium-cable-guard-ebm
 part: Titanium cable guard for a US ground combat vehicle, EBM printed (GDLS with GE Additive, 2019)
 catalog_id: gdls-titanium-cable-guard-ebm
-generated_utc: '2026-12-17T22:23:52Z'
+generated_utc: '2026-12-18T13:34:07Z'
 fidelity:
   grade: C
   reason: 'shape read from GE Additive''s floor photo of the printed guard beside the 18-part steel guard (S1):
@@ -31,7 +31,9 @@ sources:
     date: 2019-05
     url: https://www.metal-am.com/ge-additive-to-assist-general-dynamics-land-systems-with-metal-additive-manufacturing-incorporation/
     license: copyrighted, cited only
-    used_for: 'second account (not read: blocked); reported 85 % weight reduction (search summary)'
+    used_for: 'second account, read from its Internet Archive copy (the site blocks the runner): replaces an 18-piece
+      welded steel component with an 85 % weight saving; built on Arcam EBM Q20plus systems at GE Additive''s Pittsburgh
+      facility'
 dimensions:
   flange_w:
     value: 85.0

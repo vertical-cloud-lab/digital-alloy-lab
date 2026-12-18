@@ -20,7 +20,8 @@ S = [
     Source("S2", "SPEE3D successfully participates in annual US Marine Corps Integrated Training Exercise 4-23",
            "SPEE3D (GlobeNewswire)", "2023-08-03",
            "https://www.globenewswire.com/news-release/2023/08/03/2718114/0/en/SPEE3D-SUCCESSFULLY-PARTICIPATES-IN-ANNUAL-US-MARINE-CORPS-INTEGRATED-TRAINING-EXERCISE-4-23.html",
-           "copyrighted, cited only", "press release (not read: blocked); same account"),
+           "copyrighted, cited only", "press release, read from its Internet Archive copy: WarpSPEE3D at ITX 4-23 "
+           "printing broken parts 'in a matter of hours'; it does not mention the baseplate"),
     Source("S3", "SPEE3D successfully participates in annual US Marines Corps Integrated Training Exercise 4-23",
            "SPEE3D", "2023-08",
            "https://www.spee3d.com/spee3d-successfully-participates-in-annual-us-marines-corps-integrated-training-exercise-4-23/",

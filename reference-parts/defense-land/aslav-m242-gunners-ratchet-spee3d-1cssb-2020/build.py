@@ -27,8 +27,10 @@ S = [
     Source("S2", "Australian Army push engineering boundaries in their latest metal 3D printing field trial",
            "Australian Department of Defence", "2020-08-18",
            "https://www.defence.gov.au/news-events/releases/2020-08-18/australian-army-push-engineering-boundaries-their-latest-metal-3d-printing-field-trial",
-           "copyrighted, cited only", "names the gunner's ratchet as a trial part (search-result summary only; the "
-                                      "page refused the runner)"),
+           "copyrighted, cited only", "trial context, read from its Internet Archive copy (the page refuses the "
+                                      "runner): 1CSSB's second WarpSPEE3D deployment, 17 to 28 August 2020, with a field "
+                                      "machine shop for post-print machining and heat treatment; it does not name the "
+                                      "ratchet"),
 ]
 
 # Scale. In S1 the three gripping fingertips stack at about 62-65 px pitch; a curled adult finger is about 18-20 mm

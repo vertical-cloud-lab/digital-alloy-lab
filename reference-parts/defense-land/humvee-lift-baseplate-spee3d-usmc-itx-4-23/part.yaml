@@ -1,7 +1,7 @@
 slug: humvee-lift-baseplate-spee3d-usmc-itx-4-23
 part: Aluminum jack base plate used to lift a Humvee, cold-spray printed at Marine Corps ITX 4-23 (NPS CAMRE)
 catalog_id: humvee-lift-baseplate-spee3d-usmc-itx-4-23
-generated_utc: '2026-12-17T22:18:31Z'
+generated_utc: '2026-12-18T13:34:10Z'
 fidelity:
   grade: C
   reason: 'shape and size read from SPEE3D''s photo of a Marine drilling the as-sprayed plate (S3): a ribbed disc
@@ -28,7 +28,8 @@ sources:
     date: '2023-08-03'
     url: https://www.globenewswire.com/news-release/2023/08/03/2718114/0/en/SPEE3D-SUCCESSFULLY-PARTICIPATES-IN-ANNUAL-US-MARINE-CORPS-INTEGRATED-TRAINING-EXERCISE-4-23.html
     license: copyrighted, cited only
-    used_for: 'press release (not read: blocked); same account'
+    used_for: 'press release, read from its Internet Archive copy: WarpSPEE3D at ITX 4-23 printing broken parts
+      ''in a matter of hours''; it does not mention the baseplate'
   S3:
     title: SPEE3D successfully participates in annual US Marines Corps Integrated Training Exercise 4-23
     org: SPEE3D

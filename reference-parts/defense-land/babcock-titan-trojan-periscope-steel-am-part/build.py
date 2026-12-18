@@ -21,7 +21,9 @@ S = [
            "carrying its bridge: the part itself is not visible in it"),
     Source("S2", "Babcock installs first AM parts in active British Army vehicles", "Metal AM magazine", "2023-01",
            "https://www.metal-am.com/babcock-installs-first-3d-printed-parts-in-active-british-army-vehicles/",
-           "copyrighted, cited only", "second account (not read: blocked)"),
+           "copyrighted, cited only", "second account, read from its Internet Archive copy (the site blocks the "
+           "runner): steel components, the first AM parts supplied to the MOD, fitted to in-service Titan and Trojan "
+           "vehicles as part of a periscope system"),
     Source("S3", "Babcock produces first 3D metal parts for British Army Titan and Trojan vehicle fleets",
            "Military Leak", "2023-01-14",
            "https://militaryleak.com/2023/01/14/babcock-produces-first-3d-metal-parts-for-british-army-titan-and-trojan-vehicle-fleets",

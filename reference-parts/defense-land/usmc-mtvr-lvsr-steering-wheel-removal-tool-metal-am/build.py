@@ -36,7 +36,8 @@ S = [
     Source("S4", "Marine logistics team 3D prints a device that stops steering wheels from breaking during maintenance "
            "operations", "The Fabricator (Additive Report)", "2021",
            "https://www.thefabricator.com/additivereport/news/additive/marine-logistics-team-3d-prints-a-device-that-stops-steering-wheels-from-breaking-during-maintenance-operations",
-           "copyrighted, cited only", "second account (not read)"),
+           "copyrighted, cited only", "second account, read from its Internet Archive copy: a reprint of the Marine "
+           "Corps news release (S1)"),
 ]
 d = {
     "green_d": Dim(100.0, "S2 photo: the green plate spans about 5.4 gloved finger widths (a gloved adult finger is "

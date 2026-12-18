@@ -24,7 +24,9 @@ S = [
     Source("S2", "GE Additive to assist General Dynamics Land Systems with metal Additive Manufacturing incorporation",
            "Metal AM magazine", "2019-05",
            "https://www.metal-am.com/ge-additive-to-assist-general-dynamics-land-systems-with-metal-additive-manufacturing-incorporation/",
-           "copyrighted, cited only", "second account (not read: blocked); reported 85 % weight reduction (search summary)"),
+           "copyrighted, cited only", "second account, read from its Internet Archive copy (the site blocks the "
+           "runner): replaces an 18-piece welded steel component with an 85 % weight saving; built on Arcam EBM Q20plus "
+           "systems at GE Additive's Pittsburgh facility"),
 ]
 # Scale: in S1's hand-held photo the fingers (about 18-20 mm) span about 15 px and the thumb (about 21 mm) about 13
 # px, so about 1.3 mm/px (+-25 %). There the printed guard's flange spans about 63 px (about 82 mm) and its tube about
