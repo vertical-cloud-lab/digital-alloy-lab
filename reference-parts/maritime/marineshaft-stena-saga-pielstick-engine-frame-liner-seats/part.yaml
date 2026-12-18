@@ -1,0 +1,199 @@
+slug: marineshaft-stena-saga-pielstick-engine-frame-liner-seats
+part: Welded frame of a Wärtsilä-Pielstick 12PC2.5V main engine of the ferry Stena Saga, 12 cylinder-hole sealing
+  surfaces rebuilt in situ by laser cladding with Inconel 625 (2020)
+catalog_id: marineshaft-stena-saga-pielstick-engine-frame-liner-seats
+generated_utc: '2026-12-18T15:44:52Z'
+fidelity:
+  grade: D
+  reason: The sources name the engine (a 12PC2.5V, so 12 cylinders of 400 mm bore) and the worn depth but give no
+    size of the frame or its holes, so a typical V12 frame of that bore is drawn (a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Robotic powder laser cladding (DED) in situ of Inconel 625, 0.8 mm a layer, on 12 worn sealing surfaces
+  about 6 mm under size; machined back to the original dimensions in situ
+material: Low-carbon steel
+sources:
+  S1:
+    title: Using Robotic Laser Cladding to Repair Engine Sealing Surfaces
+    org: The Maritime Executive (MarineShaft's release)
+    date: '2020-03-31'
+    url: https://maritime-executive.com/features/using-robotic-laser-cladding-to-repair-engine-sealing-surfaces
+    license: copyrighted, cited only
+    used_for: ferry Stena Saga, during a planned docking at Öresund Dry Docks, Sweden; one of four main engines,
+      'a Wärtsilä Pielstick engine'; wear at 'sealing surfaces at cylinder holes on welded frames'; 'about 6 mm
+      under original dimension', too much for planing; filler material Inconel 625, 0.8 mm per layer; 'the 12 surfaces
+      at the cylinder holes' machined back to the original dimensions in situ; the ship 'went out of dock as planned';
+      Stena Line to decide on the other three engines at later dockings. No class society is named
+  S2:
+    title: Laser cladding repair M/F Stena Saga
+    org: Ship Technology (MarineShaft's press release)
+    date: ''
+    url: https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/laser-cladding-repair-m-f-stena-saga
+    license: copyrighted, cited only
+    used_for: 'the same repair: M/F Stena Saga at Öresund Dry Docks in Landskrona; ''There was wear at sealing surfaces
+      at cylinder holes on welded frames of a Wärtsilä Pielstick engine''; about 6 mm under the original dimension;
+      Inconel 625; ''Each layer thickness is 0.8mm''; 12 surfaces re-machined'
+  S3:
+    title: MS Stena Saga
+    org: Wikipedia
+    date: ''
+    url: https://en.wikipedia.org/wiki/MS_Stena_Saga
+    license: CC BY-SA 4.0
+    used_for: installed power '4 × Wärtsilä-Pielstick 12PC2.5V', 22,948 kW combined; built 1981 as Silvia Regina;
+      166.10 m
+  S4:
+    title: SEMT Pielstick
+    org: Wikipedia
+    date: ''
+    url: https://en.wikipedia.org/wiki/SEMT_Pielstick
+    license: CC BY-SA 4.0
+    used_for: the PC2 'kept the same 400 mm bore' as the PC1; the PC2.3, PC2.5 and PC2.6 are its later versions
+dimensions:
+  n_cyl:
+    value: 12
+    unit: count
+    source: 'S1, S3: 12 surfaces at the cylinder holes; the engines are 12PC2.5V (a V12, so one surface per cylinder)'
+    uncertainty: stated
+  worn:
+    value: 6.0
+    unit: mm
+    source: 'S1 stated: about 6 mm under original dimension, rebuilt with Inconel 625'
+    uncertainty: about
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'S1, S2 stated: 0.8 mm per layer'
+    uncertainty: stated
+  bore:
+    value: 400.0
+    unit: mm
+    source: 'S4: the PC2 family''s 400 mm bore (the liner''s inside, not drawn)'
+    uncertainty: stated for the PC2 family
+  hole_d:
+    value: 540.0
+    unit: mm
+    source: 'est.: the frame''s cylinder hole for the liner, about 1.35 times the bore'
+    uncertainty: +-15 %
+  seat_d:
+    value: 600.0
+    unit: mm
+    source: 'est.: the sealing surface (liner collar seat) around each hole'
+    uncertainty: +-15 %
+  seat_depth:
+    value: 30.0
+    unit: mm
+    source: 'est.: depth of the collar seat below the deck'
+    uncertainty: +-50 %
+  pitch:
+    value: 640.0
+    unit: mm
+    source: 'est.: cylinder pitch, about 1.6 times the bore'
+    uncertainty: +-15 %
+  end:
+    value: 350.0
+    unit: mm
+    source: 'est.: frame beyond the end cylinders'
+    uncertainty: +-40 %
+  vee:
+    value: 45.0
+    unit: deg
+    source: 'est.: angle between the two banks'
+    uncertainty: +-10 deg
+  bank_w:
+    value: 820.0
+    unit: mm
+    source: 'est.: width of each bank''s cylinder block across its axis'
+    uncertainty: +-20 %
+  deck_h:
+    value: 1600.0
+    unit: mm
+    source: 'est.: crank axis to the top deck along a bank''s axis'
+    uncertainty: +-20 %
+  case_w:
+    value: 1900.0
+    unit: mm
+    source: 'est.: crankcase width'
+    uncertainty: +-20 %
+  case_top:
+    value: 750.0
+    unit: mm
+    source: 'est.: crankcase top above the crank axis'
+    uncertainty: +-30 %
+  case_bot:
+    value: 900.0
+    unit: mm
+    source: 'est.: sump flange below the crank axis'
+    uncertainty: +-30 %
+  crank_d:
+    value: 1300.0
+    unit: mm
+    source: 'est.: crank space drawn as one cylinder around the crank axis'
+    uncertainty: +-20 %
+plausible_features:
+- 'a 4.5 m frame: two banks of six 540 mm cylinder holes at 640 mm pitch, 45 degrees apart, over a 1.9 m crankcase
+  (not stated)'
+- a 600 mm collar seat 30 mm deep around each hole, standing for the clad sealing surface
+- the banks drawn without an offset along the crank axis
+- the crank space as one 1.3 m cylinder
+- the frame drawn solid between its bores; the real welded frame is a box of plates, so the model is much heavier
+  than the frame (whose mass is not stated)
+- welded steel drawn as low-carbon steel; not stated
+pins_down:
+- the welded frame of one of Stena Saga's four Wärtsilä-Pielstick main engines (S1, S2), 12PC2.5V (S3)
+- 12 sealing surfaces at the cylinder holes, worn about 6 mm under size (S1)
+- rebuilt in situ by robotic laser cladding with Inconel 625, 0.8 mm a layer, and machined to the original dimension;
+  the ship left dock as planned (S1, S2)
+- the PC2 family's 400 mm bore (S4)
+still_guessed:
+- every size of the frame, its holes and its seats
+- the V angle and the cylinder pitch
+- which face of each hole seals (drawn as the collar seat at the deck)
+- the number of clad layers (about 8 for 6 mm at 0.8 mm a layer, if each surface was built up by the full depth)
+model:
+  bbox_mm:
+  - 4540.0
+  - 1982.168
+  - 2535.107
+  volume_mm3: 12009534911.8
+  valid_solid: true
+  mass_g_in_original_material: 94274849.1
+  mass_g_in_AlSi10Mg: 32065458.2
+  stl_triangles: 5320
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0055
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 4540.0
+      - 2535.11
+      height_mm: 1982.17
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0069
+      up_axis: y
+      footprint_dia_mm: 5199.84
+      height_mm: 1982.17
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0042
+      up_axis: z
+      footprint_dia_mm: 4953.85
+      height_mm: 2535.11
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0069
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0069x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-stena-saga-pielstick-engine-frame-liner-seats.step
+  stl: marineshaft-stena-saga-pielstick-engine-frame-liner-seats.stl
+  render: render.png
+notes: S1 and S2 name no class society. The ship has since been renamed and laid up (S3). The other three engines'
+  frames were left for later dockings (S1) and are not cataloged.
+section_suggestion: a full-size 11 mm slab through a seat's clad lip (Inconel 625 over the frame steel, about 100
+  x 40 x 11 mm) fits T3

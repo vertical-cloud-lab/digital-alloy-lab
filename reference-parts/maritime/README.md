@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 126 cataloged parts, each with a reconstruction (grade B 6, C 35, D 85; the aerospace catalog is 59 % grade D, this one 67 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
+**Status (18 December 2026):** 129 cataloged parts, each with a reconstruction (grade B 6, C 35, D 88; the aerospace catalog is 59 % grade D, this one 68 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
 <!-- status:end -->
 
 ## Layout
@@ -198,6 +198,8 @@ different ships. The close-up on the right has its own scale bar.
 | 3D printed titanium hardware on Hinckley's Dasher electric yacht (2017) | no part named | [3DPrint.com, 2017-09-15](https://3dprint.com/187865/hinckley-dasher-3d-print-parts/) |
 | Metal pieces Hodgdon Tenders prints for its yacht tenders (light fixtures, door latches, actuator mounting brackets; 2024) | no single part, alloy, tender or installation named | [Heesen Yachts, 2024-04-04](https://heesenyachts.com/articles/how-3d-printing-is-revolutionizing-yachting) |
 | MarineShaft's nine thruster seal flanges (laser cladding, re-machined to size) and a rudder blade's micro-welded scratches | no ship, material or size given for the flanges; micro welding is a weld repair, not additive | [Ship Technology](https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/repair-cases-laser-cladding-micro-welding) |
+| Metalock Engineering's mobile laser cladding of a cargo ship's two rudder bearing seats, on site in dry dock (February 2025), and of a marine engine's bearing-cap contact surfaces (May 2024) | no ship, engine, material, size or class approval given | [Metalock, bearing seats](https://www.metalockengineering.com/en/metalock-engineering-germany/metalock-in-action/repair-of-bearing-seats-mobile-laser-cladding), [bearing caps](https://www.metalockengineering.com/en/metalock-engineering-germany/metalock-in-action/contact-surfaces-of-bearing-caps-mobile-laser-cladding) |
+| The intermediate shaft (Ø390 x 7,450 mm) of the ferry M/F *Paglia Orba*, cold straightened with its propeller shaft (2021) | the article says the propeller shaft's journals were clad but not that the intermediate shaft was; the propeller shaft is cataloged | [FineEngineering, 2026-04-24](https://fineeng.eu/?p=41903) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
@@ -389,7 +391,7 @@ and deck gear, and fixed two mesh problems:
   `part.yaml` files has a value, a source and an uncertainty, and all 1,284 relative links in the folder's Markdown
   files resolve.
 - **Class-approved laser-cladding repairs** (fifth attempt). MarineShaft, a Danish shaft-line repair shop, publishes
-  case notes on repairs by powder laser cladding (DED), most done under a class society's approval or survey. Thirteen
+  case notes on repairs by powder laser cladding (DED), most done under a class society's approval or survey. Sixteen
   are cataloged. The first seven: the duplex seal liners of a tunnel thruster's shaft (all three sizes stated, grade B); propeller shafts
   rebuilt with two layers of Inconel 625 under Lloyd's Register, Bureau Veritas and RINA approval; a crankshaft's
   coupling end rebuilt with 16 layers of Inconel 625 and approved by DNV; a chemical tanker's ZF controllable-pitch
@@ -400,7 +402,14 @@ and deck gear, and fixed two mesh problems:
   Sea*'s rudder stock cone (three layers of Inconel 625 under a DNV-approved procedure, 2026), M/S *Finlandia*'s new
   stabilizer gland ring clad with Inconel 625 (returned with Bureau Veritas approval, 2026), and the anchor-handling
   vessel *Skandi Vega*'s 55 t anchor-handling frame, its arms and bearing boss clad before DNV class-approved it (2025).
-  All but the seal liners are grade D: their notes give at most a diameter, a length or a mass. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
+  The retry of the fifth attempt found three more in MarineShaft's older notes: the rudder stock of the polar research ship
+  RRS *Sir David Attenborough* (Ø639 × 5,720 mm; lower cone and upper journal clad, NDT to Lloyd's Register's rules, 2022),
+  Corsica Linea's ferry M/F *Paglia Orba*'s controllable-pitch propeller shaft (Ø1058/421 × 18,875 mm; bent in 2021, cold
+  straightened and its journals clad, NDT under a Bureau Veritas surveyor), and the welded frame of one of the ferry
+  *Stena Saga*'s four Wärtsilä-Pielstick 12PC2.5V main engines, whose 12 liner sealing surfaces, about 6 mm under size,
+  were rebuilt in situ with Inconel 625 (2020; no class named). All but the seal liners are grade D: their notes give at
+  most a diameter, a length or a mass. Metalock Engineering's two marine laser-cladding cases (a cargo ship's rudder
+  bearing seats and an engine's bearing caps) name no ship, size or approval, so they are under *Screened out*. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
   copies load. The nine thruster seal flanges and a rudder's micro-welded scratches are under *Screened out*.
 
 Still thin:
@@ -410,8 +419,8 @@ Still thin:
 - LinkedIn posts, which were not fetched;
 - paywalled trade press;
 - the unnamed parts above, which may become catalogable when their makers publish more;
-- repair shops other than MarineShaft and Roussakis that clad shafts under class approval, which were not searched
-  one by one;
+- repair shops other than MarineShaft, Roussakis and Metalock that clad shafts under class approval, which were not
+  searched one by one;
 - heat exchangers and coolers, which the brief names: one part (the *Polar Endeavour* ejector nozzle), because
   Edison wave 10 and the web searches found no printed heat-transfer part in service or in qualification on a ship
   or offshore unit, only laboratory and process work.
