@@ -1,0 +1,139 @@
+slug: uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate
+part: 'UIUC / Tokamak Energy APOLLO free-surface lithium PFC: 3D-printed tantalum ordered-mesh flow plate (7.5 cm
+  wide; stand-in)'
+catalog_id: uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate
+generated_utc: '2026-12-18T11:09:56Z'
+fidelity:
+  grade: D
+  reason: only the 7.5 cm width, the tantalum and the ordered-mesh form are published (S1, S2); the length, base,
+    mesh height, strut and pitch are stand-ins.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (3D-printed; process not stated)
+material: Ta
+sources:
+  S1:
+    title: Deuterium Implantation and Thermal Extraction in the Actively Pumped Open-Surface Lithium LOop (APOLLO)
+      (27th PSI conference, 2026, poster 2.063 abstract)
+    org: University of Illinois Urbana-Champaign, Tokamak Energy
+    date: '2026'
+    url: https://plan.events.mpg.de/event/187/contributions/2905/
+    license: abstract, cited only
+    used_for: a computationally optimized distributor spreads lithium from an inlet pipe across a 7.5 cm-wide, additively
+      manufactured refractory metal ordered mesh in a free-surface flow channel; up to 10 cm/s and 12 g/s under
+      an ECR H/D plasma; HyDE distillation at up to 700 C
+  S2:
+    title: APOLLO doctoral dissertation (University of Illinois, 2025; IDEALS item 139569)
+    org: University of Illinois Urbana-Champaign
+    date: '2025'
+    url: https://www.ideals.illinois.edu/items/139569
+    license: thesis, cited only (read via search summary; the repository refuses the runner)
+    used_for: a new 3D ordered-mesh flow plate printed from tantalum and installed in the APOLLO PFC, wetted over
+      its whole surface; APOLLO commissioned January 2024
+  S3:
+    title: PFC Distributor Design and Testing for Integration in a Flowing Liquid Lithium Loop (APS DPP 2023, TO08.4)
+    org: University of Illinois Urbana-Champaign
+    date: '2023'
+    url: https://meetings-archive.aps.org/dpp/2023/to08/4
+    license: copyrighted, cited only (read via search summary; the page shows the runner a browser check)
+    used_for: the earlier distributor was printed in 316 stainless steel by DMLS
+  S4:
+    title: Recent Results from the Actively Pumped Open-surface Lithium Loop (APOLLO) (APS DPP 2024, PO05.7)
+    org: University of Illinois Urbana-Champaign
+    date: '2024'
+    url: https://meetings-archive.aps.org/dpp/2024/po05/7
+    license: copyrighted, cited only (read via search summary; the page shows the runner a browser check)
+    used_for: 24 h of continuous flow as of July 2024; a 3D ordered foam flow plate for TEMHD drive
+dimensions:
+  width:
+    value: 75.0
+    unit: mm
+    source: 'S1: 7.5 cm-wide ordered mesh (3 in in the 2025 APS abstract)'
+    uncertainty: +-1
+  length:
+    value: 150.0
+    unit: mm
+    source: 'est.: stand-in length of the flow plate along the flow (not published)'
+    uncertainty: +-50
+  base_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: base under the mesh'
+    uncertainty: +-1
+  mesh_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: one cell of mesh above the base'
+    uncertainty: +-2
+  strut:
+    value: 1.0
+    unit: mm
+    source: 'est.: strut size borrowed from UIUC''s printed LiMIT lattices (1 mm struts)'
+    uncertainty: +-0.5
+  pitch:
+    value: 3.0
+    unit: mm
+    source: 'est.: pitch borrowed from UIUC''s printed LiMIT lattices (3 mm)'
+    uncertainty: +-1
+  rim:
+    value: 2.0
+    unit: mm
+    source: 'est.: solid rim around the mesh'
+    uncertainty: +-1
+plausible_features:
+- a 150 mm long plate
+- one cell of simple cubic mesh, 1 mm struts at 3 mm pitch
+- a 2 mm base and rim
+pins_down:
+- a 3D-printed refractory-metal ordered mesh, 7.5 cm wide, in a free-surface lithium flow channel (S1)
+- printed from tantalum and installed in the APOLLO PFC, where lithium wetted the whole plate (S2)
+- lithium flowed at up to 10 cm/s and 12 g/s under an ECR H/D plasma (S1)
+still_guessed:
+- the plate's length and outline
+- the mesh's cell type, strut size, pitch and height
+- how the plate mounts in the channel and meets the distributor
+model:
+  bbox_mm:
+  - 150.0
+  - 75.0
+  - 6.0
+  volume_mm3: 40736.0
+  valid_solid: true
+  mass_g_in_original_material: 676.2
+  mass_g_in_AlSi10Mg: 108.8
+  stl_triangles: 36776
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6267
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 150.0
+      - 75.0
+      height_mm: 6.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2135
+      up_axis: z
+      footprint_dia_mm: 167.71
+      height_mm: 6.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1387
+      up_axis: y
+      footprint_dia_mm: 150.01
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6267
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.627x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate.step
+  stl: uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate.stl
+  render: render.png
+section_suggestion: a 36 x 36 mm corner of the mesh with its base, 6 mm tall

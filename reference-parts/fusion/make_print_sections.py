@@ -50,6 +50,11 @@ SECTIONS = {
          "a 36 x 36 mm piece of the Af zone, full size: 0.5 mm square struts at 3 mm pitch, three cells tall, on the top "
          "1.5 mm of the base plate (11 mm in all, T3); print it base down, same alloy as FT-1's 316L"),
     ],
+    "uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate": [
+        ("mesh-corner-6mm", "box", dict(x0=39, x1=76, y0=1.5, y1=38.5, z0=-0.5, z1=6.5), 1.0,
+         "a full-size 36 x 36 mm corner of the stand-in mesh with its 2 mm base: 1 mm struts bridging 2 mm pores, the "
+         "open lattice a lithium flow plate needs (the strut and pitch are stand-ins, so it tests the form)"),
+    ],
     "w7x-lpbf-316l-endoscope-pinhole-head": [
         ("six-channel-band-26x80", "box", dict(x0=31, x1=57.5, y0=-40, y1=40, z0=0, z1=8), 1.0,
          "a 26.5 x 80 x 8 mm band of the front plate, full size: all six 3.45 mm channels at 5.5 mm pitch inside the "

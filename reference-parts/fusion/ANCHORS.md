@@ -51,7 +51,9 @@ structures through hydraulic and induction-heating tests in HIVE
 ([row](ukaea-nottingham-lpbf-in718-gyroid-hive-test-structures/RECONSTRUCTION.md)). Liquid-metal targets use printed
 porous or lattice structures to hold tin or lithium: ASDEX Upgrade's SLM tungsten tin module
 ([row](aug-slm-tungsten-liquid-tin-module/RECONSTRUCTION.md)) and UIUC's DMLS 316L lattice plate, which took
-6.8 MW/m2 under flowing lithium ([row](uiuc-limit-dmls-316l-ordered-foam-lithium-plate/RECONSTRUCTION.md)).
+6.8 MW/m2 under flowing lithium ([row](uiuc-limit-dmls-316l-ordered-foam-lithium-plate/RECONSTRUCTION.md)); the same
+group's APOLLO loop, built with Tokamak Energy, runs lithium over a printed tantalum mesh
+([row](uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate/RECONSTRUCTION.md)).
 
 **Customers.** Device builders buy targets through their procurement agencies, and private developers buy them
 directly. F4E supplies ITER's 54 inner vertical targets plus 4 spares, each armored with 1,104 tungsten monoblocks. It

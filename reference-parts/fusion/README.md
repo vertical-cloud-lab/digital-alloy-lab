@@ -18,8 +18,8 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 49 cataloged parts, each with a reconstruction (13 grade B, 23 C, 13 D); 14 of them
-were installed or exposed in a fusion device, and 26 more were tested as components. FT-1 pieces are cut for 45 of
+**Status (2026-12-18, draft):** 50 cataloged parts, each with a reconstruction (13 grade B, 23 C, 14 D); 14 of them
+were installed or exposed in a fusion device, and 27 more were tested as components. FT-1 pieces are cut for 46 of
 them, and [`PRINT_FIRST.md`](PRINT_FIRST.md) picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three
 anchor part families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md);
 candidates that were searched but left out are listed [below](#searched-not-cataloged).
@@ -76,9 +76,9 @@ of this repository (tag `reference-parts-fusion`; a draft's link changes when it
 [`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
 The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
 The current zip (2026-12-18, after the upgrades of the DTT grid, the DIII-D lithium CPS and tungsten tiles, the ITER
-beam, the KAERI mock-up, Sandia's cathode and both EPOS frames, and the redrawn TU/e - DIFFER target) holds all 49 parts
-and the 50 pieces cut from 45 of them: 198 files, 103 MB zipped, sha256
-`5f907d7f48b9b3cd8e1154a10e30247cfdb02f93a7cfddd61d0a006a48b6986c`.
+beam, the KAERI mock-up, Sandia's cathode and both EPOS frames, the redrawn TU/e - DIFFER target and the new APOLLO
+flow plate) holds all 50 parts and the 51 pieces cut from 46 of them: 202 files, 109 MB zipped, sha256
+`f5caac96674788a55d75d27c15a6bf94d612f921b093a773444b662045bc0ca2`.
 
 ## Where the tools came from
 

@@ -12,7 +12,7 @@ grow as overhangs.
 The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py): each part's
 `print/` folder has a preview and a JSON record of the fit, and the STEP and STL files are in the release zip (see
 the [README](README.md)). The cut faces are flat and open any channels they cross, which also lets the powder out.
-Pieces are cut for 45 of the 49 parts; the 35 not in the top ten are in the second table below. The other four get no pieces: First Light's tantalum amplifier is a stand-in with no published geometry, the ORNL/CFS magnet support leg (WAAM) and STEP's cassette section (metal deposition, about 1.1 m across) are deposition-scale parts with no powder-bed detail to test, and the W7-X manometer tube is only an envelope.
+Pieces are cut for 46 of the 50 parts; the 36 not in the top ten are in the second table below. The other four get no pieces: First Light's tantalum amplifier is a stand-in with no published geometry, the ORNL/CFS magnet support leg (WAAM) and STEP's cassette section (metal deposition, about 1.1 m across) are deposition-scale parts with no powder-bed detail to test, and the W7-X manometer tube is only an envelope.
 
 **Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only #10 was made in AlSi10Mg. #5 and #6 were
 made the way FT-1 would make them, in 316L by laser powder-bed fusion, and #4 in Inconel 718, a nickel alloy the lab
@@ -41,7 +41,7 @@ channel under 0.8 mm is near the limit and under 0.4 mm is below it.
 
 ## Also cut and ready
 
-The other 35 parts with pieces, in the order [`rank_print_candidates.py`](rank_print_candidates.py) ranks them. Four
+The other 36 parts with pieces, in the order [`rank_print_candidates.py`](rank_print_candidates.py) ranks them. Four
 parts have no piece: the First Light amplifier, the W7-X manometer tube, the STEP cassette section and the ORNL / CFS
 support leg, whose print notes say a piece would not test anything useful.
 
@@ -75,6 +75,7 @@ support leg, whose print notes say a piece would not test anything useful.
 | [KIT SLM Eurofer97 stiffening plate and flow distributor](kit-slm-eurofer-stiffening-plate-flow-distributor/RECONSTRUCTION.md) | C | [inlet-corner-11mm, 62 x 46 x 11 mm](kit-slm-eurofer-stiffening-plate-flow-distributor/print/inlet-corner-11mm.png) | T3 | the inlet corner of the manifold band at stub height: the three 8.5 mm stubs, the manifold behind them and the start of the parallel channels, all opened at the cut faces |
 | [ITER first-wall beam mock-ups (SLM and EBM 316L(N))](iter-first-wall-beam-slm-ebm-316ln-mockups/RECONSTRUCTION.md) | C | [nozzle-slice-32x73-11mm, 32 x 73 x 11 mm](iter-first-wall-beam-slm-ebm-316ln-mockups/print/nozzle-slice-32x73-11mm.png) | T3 | the bottom 11 mm of the rectangular nozzle in the bottom pocket, full size: a 3 mm floor and two 3 mm walls 60 mm long standing free in the pocket, joined to the block behind it, the bore open at both ends; built floor-down in 316L, FT-1's second powder, like the original |
 | [W7-X LPBF CuCrZr heat sink (146 mm small-scale)](w7x-lpbf-cucrzr-target-module-heat-sink/RECONSTRUCTION.md) | C | [skin-and-channels-11mm, 100 x 47 x 10.5 mm](w7x-lpbf-cucrzr-target-module-heat-sink/print/skin-and-channels-11mm.png) | T3 | the top 11 mm of the 146 x 57 x 26 mm heat sink, full size: eleven 3 mm channels at 5 mm pitch under a 2 mm skin, opened at both cut ends so the powder can come out; print it face up, channels horizontal |
+| [UIUC / Tokamak Energy APOLLO printed tantalum mesh flow plate](uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate/RECONSTRUCTION.md) | D | [mesh-corner-6mm, 36 x 36 x 6 mm](uiuc-apollo-printed-tantalum-ordered-mesh-lithium-flow-plate/print/mesh-corner-6mm.png) | T3 | a full-size 36 x 36 mm corner of the stand-in mesh with its 2 mm base: 1 mm struts bridging 2 mm pores, the open lattice a lithium flow plate needs (the strut and pitch are stand-ins, so it tests the form) |
 | [ORNL / CFS WAAM vacuum-vessel half ring](ornl-cfs-waam-vacuum-vessel-toroidal-segment/RECONSTRUCTION.md) | C | [lip-and-arm-slab-11mm, 11 x 54.9 x 47.3 mm](ornl-cfs-waam-vacuum-vessel-toroidal-segment/print/lip-and-arm-slab-11mm.png) | T3 | an 11 mm slab of the half ring at 90 degrees: the end lip and the top of the 7.5 mm diagonal arm, full size; print it lying on the cut face |
 | [KSTAR / PPPL printed 316 ECH fixed mirror](kstar-pppl-am-316-steady-state-ech-fixed-mirror/RECONSTRUCTION.md) | C | [face-and-channels-11mm, 100 x 47 x 11 mm](kstar-pppl-am-316-steady-state-ech-fixed-mirror/print/face-and-channels-11mm.png) | T3 | the face side of the printed block, full size: six 8 mm channels under a 2.4 mm web, opened at both cut ends; print it face down, in 316L like the original |
 | [EU-DEMO divertor cassette wishbone (SLM Ti-6Al-4V)](demo-divertor-wishbone-slm-ti6al4v-mockup/RECONSTRUCTION.md) | C | [head-slice-11mm, 108 x 47 x 11 mm](demo-divertor-wishbone-slm-ti6al4v-mockup/print/head-slice-11mm.png) | T3 | the head with both 30 mm pin bores, full size, trimmed to the middle 47 mm of its depth |
@@ -141,5 +142,5 @@ The list was redrawn twice on 2026-12-18. The first time, the JT-60SA row took C
 was a D envelope), and the ORNL tube, the DIII-D horns and the EU-DEMO lattice target replaced the DIII-D capillary
 structure, the Woodruff probe head and the EU-DEMO wishbone. The second time, with 49 parts, the W7-X gyroid specimen,
 the IN718 gyroid structure and the LiMIT lattice plate replaced the AMAZE element, the TU/e - DIFFER target and the KIT
-flow-channel insert, which stay cut and listed in the second table. The DTT grid ranks low because every grid
-dimension is estimated.
+flow-channel insert, which stay cut and listed in the second table. The DTT grid still ranks low (31st) after its
+upgrade to grade C: its status is a printed prototype, and its plate and pitches are scaled from a photo.
