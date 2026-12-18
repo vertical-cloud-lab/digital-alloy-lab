@@ -1,7 +1,7 @@
 slug: pelagus-steering-gear-valve-block-integrated-heat-exchanger
 part: Steering gear hydraulic valve block with an integrated heat exchanger, printed as one part (Pelagus 3D)
 catalog_id: pelagus-steering-gear-valve-block-integrated-heat-exchanger
-generated_utc: '2026-12-18T17:13:58Z'
+generated_utc: '2026-12-18T17:17:13Z'
 fidelity:
   grade: D
   reason: no dimension is published; the layout follows S1's photo, and the sizes come from an assumed 1-1/2 in
@@ -9,7 +9,7 @@ fidelity:
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (laser powder bed fusion)
-material: 316L stainless steel
+material: 316L
 sources:
   S1:
     title: 'ONS 2026: Aging offshore assets heighten concerns over spare-parts availability'
@@ -99,7 +99,7 @@ model:
   - 112.0
   volume_mm3: 904430.2
   valid_solid: true
-  mass_g_in_original_material: null
+  mass_g_in_original_material: 7190.2
   mass_g_in_AlSi10Mg: 2414.8
   stl_triangles: 8464
 ft1:

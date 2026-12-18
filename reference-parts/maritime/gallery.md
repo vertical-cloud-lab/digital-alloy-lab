@@ -697,7 +697,7 @@ Sources: [S1](https://www.dvidshub.net/news/printable/404761) NNSY Cold Spray Te
 
 [<img src="pelagus-steering-gear-valve-block-integrated-heat-exchanger/render.png" width="640" alt="render of pelagus-steering-gear-valve-block-integrated-heat-exchanger">](pelagus-steering-gear-valve-block-integrated-heat-exchanger/RECONSTRUCTION.md)
 
-**Grade D** · Laser powder bed fusion (LPBF) [S1] · 316L stainless steel · 365 × 194 × 112 mm · FT-1: 0.098x on T3 · status: produced, lead time three weeks; described August 2026 [S1]; · regulator: none stated · [`pelagus-steering-gear-valve-block-integrated-heat-exchanger/`](pelagus-steering-gear-valve-block-integrated-heat-exchanger/RECONSTRUCTION.md)
+**Grade D** · Laser powder bed fusion (LPBF) [S1] · 316L · 365 × 194 × 112 mm · FT-1: 0.098x on T3 · status: produced, lead time three weeks; described August 2026 [S1]; · regulator: none stated · [`pelagus-steering-gear-valve-block-integrated-heat-exchanger/`](pelagus-steering-gear-valve-block-integrated-heat-exchanger/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.offshore-mag.com/production/article/55399071/ons-2026-aging-offshore-assets-heighten-concerns-over-spare-parts-availability) ONS 2026: Aging offshore assets heighten concerns over spare-parts availability
 

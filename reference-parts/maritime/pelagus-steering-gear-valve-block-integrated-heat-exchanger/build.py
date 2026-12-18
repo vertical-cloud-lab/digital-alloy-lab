@@ -80,7 +80,7 @@ part = Part(
     slug="pelagus-steering-gear-valve-block-integrated-heat-exchanger", sources=S, dims=d,
     name="Steering gear hydraulic valve block with an integrated heat exchanger, printed as one part (Pelagus 3D)",
     catalog_id="pelagus-steering-gear-valve-block-integrated-heat-exchanger",
-    material="316L stainless steel",
+    material="316L",
     process="LPBF (laser powder bed fusion)",
     grade="D",
     grade_reason="no dimension is published; the layout follows S1's photo, and the sizes come from an assumed 1-1/2 in four-bolt "

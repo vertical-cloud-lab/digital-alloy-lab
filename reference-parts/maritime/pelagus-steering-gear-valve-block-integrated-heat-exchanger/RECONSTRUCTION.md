@@ -2,7 +2,7 @@
 
 Hydraulic valve block of a ship or offshore unit's steering gear, with the oil cooler built in; a legacy spare that Pelagus 3D redesigned so one printed part replaces a tubed assembly (S1).
 
-Catalog row `pelagus-steering-gear-valve-block-integrated-heat-exchanger` in [`../catalog.md`](../catalog.md). Process LPBF (laser powder bed fusion), material 316L stainless steel. **Fidelity D**: no dimension is published; the layout follows S1's photo, and the sizes come from an assumed 1-1/2 in four-bolt flange, checked against the stated 6.3 kg (the model weighs about 7.2 kg).
+Catalog row `pelagus-steering-gear-valve-block-integrated-heat-exchanger` in [`../catalog.md`](../catalog.md). Process LPBF (laser powder bed fusion), material 316L. **Fidelity D**: no dimension is published; the layout follows S1's photo, and the sizes come from an assumed 1-1/2 in four-bolt flange, checked against the stated 6.3 kg (the model weighs about 7.2 kg).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `pelagus-steering-gear-valve-block-integrated-heat-exchanger.step` and `pelagus-steering-gear-valve-block-integrated-heat-exchanger.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -53,7 +53,7 @@ Plain solids from the photo's layout: a round chamber (150 mm, 4 mm wall) with a
 
 ## Model and FT-1
 
-- Bounding box 365.0 × 194.0 × 112.0 mm, volume 904.4 cm³ (no handbook density for 316L stainless steel; 2414.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 365.0 × 194.0 × 112.0 mm, volume 904.4 cm³ (7190.2 g in 316L by handbook density; 2414.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0982x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0982 (up axis z, height 112.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0914 (up axis z, height 112.0 mm)
