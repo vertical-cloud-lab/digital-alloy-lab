@@ -1,0 +1,144 @@
+slug: shukla-medical-xtract-all-spine-helicopter-socket
+part: Helicopter socket for the Xtract-All Spine implant removal system (17-4PH prototype, generic reconstruction)
+catalog_id: shukla-medical-xtract-all-spine-helicopter-socket
+generated_utc: '2026-12-17T22:35:40Z'
+fidelity:
+  grade: D
+  reason: 'No dimension of the socket is published: the only source is a magazine article whose photo is not dimensioned
+    and whose page text names the part and its material and process. The shape and every number are estimated from
+    the class of revision-spine extraction instruments (a socket that closes over the pedicle-screw head and rod,
+    a quick-connect stem and wings to turn it), so this is a plausible stand-in, not a reconstruction of the Shukla
+    design.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: bound-metal extrusion + sinter (Markforged Metal X; not powder bed)
+material: 17-4PH
+sources:
+  S1:
+    title: Surgical Tool Prototypes Developed With Additive Manufacturing
+    org: Leduc Z, Assembly Magazine
+    date: '2020'
+    url: https://www.assemblymag.com/articles/95436-surgical-tool-prototypes-developed-with-additive-manufacturing
+    license: copyrighted, cited only
+    used_for: 'text: Shukla Medical prototypes the Xtract-All Spine removal system sockets (helicopter sockets that
+      allow total screw construct removal) in 17-4 PH on a Markforged Metal X; the photo is not dimensioned and
+      was not reproduced'
+dimensions:
+  head_dia:
+    value: 12.0
+    unit: mm
+    source: 'est.: typical polyaxial tulip head 11-13 mm across (general class knowledge, no source cited)'
+    uncertainty: +-1.5 mm
+  rod_dia:
+    value: 5.5
+    unit: mm
+    source: 'est.: standard spinal rod 5.5 mm (general class knowledge, no source cited)'
+    uncertainty: +-0.5 mm
+  bore_dia:
+    value: 12.6
+    unit: mm
+    source: 'est.: head diameter plus 0.3 mm clearance per side'
+    uncertainty: +-0.5 mm
+  bore_depth:
+    value: 14.0
+    unit: mm
+    source: 'est.: socket depth over the tulip'
+    uncertainty: +-3 mm
+  body_dia:
+    value: 20.0
+    unit: mm
+    source: 'est.: body diameter for a 3.5 mm wall around the bore'
+    uncertainty: +-3 mm
+  body_len:
+    value: 26.0
+    unit: mm
+    source: 'est.: socket body length'
+    uncertainty: +-6 mm
+  rod_slot_w:
+    value: 6.2
+    unit: mm
+    source: 'est.: 5.5 mm rod plus clearance, slot through the side wall for the connecting rod'
+    uncertainty: +-0.5 mm
+  rod_slot_depth:
+    value: 10.0
+    unit: mm
+    source: 'est.: slot depth from the open end'
+    uncertainty: +-3 mm
+  stem_dia:
+    value: 10.0
+    unit: mm
+    source: 'est.: quick-connect stem diameter'
+    uncertainty: +-2 mm
+  stem_len:
+    value: 18.0
+    unit: mm
+    source: 'est.: quick-connect stem length'
+    uncertainty: +-4 mm
+  wing_w:
+    value: 5.0
+    unit: mm
+    source: 'est.: helicopter wing (handle lug) width'
+    uncertainty: +-1 mm
+  wing_span:
+    value: 44.0
+    unit: mm
+    source: 'est.: tip-to-tip span of the two wings, for a finger grip'
+    uncertainty: +-8 mm
+plausible_features:
+- every dimension
+- the wing lugs as a through-bar, the rod slot, the ring groove and the square recess
+- that the socket is a plain round bore (the real one probably has engaging internal features)
+pins_down:
+- the instrument is a 17-4PH socket with a quick connection used to extract a screw construct (S1)
+- it was made as a bound-metal prototype, sintered, not powder-bed (S1)
+still_guessed:
+- all dimensions
+- the engagement geometry and the quick-connect form
+- wing shape
+- the sinter shrinkage compensation
+model:
+  bbox_mm:
+  - 44.0
+  - 19.994
+  - 44.0
+  volume_mm3: 7767.3
+  valid_solid: true
+  mass_g_in_original_material: 60.6
+  mass_g_in_AlSi10Mg: 20.7
+  stl_triangles: 3740
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5502
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 44.0
+      - 44.0
+      height_mm: 19.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7502
+      up_axis: y
+      footprint_dia_mm: 46.57
+      height_mm: 19.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4466
+      up_axis: y
+      footprint_dia_mm: 46.57
+      height_mm: 19.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.7502
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.75x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: shukla-medical-xtract-all-spine-helicopter-socket.step
+  stl: shukla-medical-xtract-all-spine-helicopter-socket.stl
+  render: render.png
+section_suggestion: the bore end of the socket, a 14 mm tall slice of the 20 mm body with its 6.2 mm rod slot, at
+  full size on the D25 sleeve

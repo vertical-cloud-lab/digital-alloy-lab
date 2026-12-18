@@ -1,0 +1,191 @@
+slug: dentsply-atlantis-am-suprastructure-k193064
+part: 'Atlantis AM suprastructure (Dentsply Sirona, K193064): typical four-implant mandibular Hybrid framework drawn
+  to the 510(k)''s AM design limits'
+catalog_id: dentsply-atlantis-am-suprastructure-k193064
+generated_utc: '2026-12-17T22:00:38Z'
+fidelity:
+  grade: D
+  reason: 'S1 gives design limits, not a part: max span 40 mm, max cantilever 15 mm and the 4.0 x 3.0 mm minimum
+    section, which the model uses as its bar section all round. The arch form and size, the four implant positions,
+    the 12 mm cantilevers, the cylinders, screw channels and retention pins are a typical full-arch layout (estimated),
+    so this is a typical part of its class within the stated rules.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (AM, per K193064)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'K193064 Atlantis suprastructures: 510(k) clearance letter and summary'
+    org: US FDA (Dentsply Sirona submission)
+    date: '2020-03-03'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K193064.pdf
+    license: US-gov public domain
+    used_for: 'AM variants are Bridge and Hybrid, from Ti alloy or CoCr powder (ISO 22674); Table 5.2 AM design
+      limits: max span between implants 40 mm, max cantilever 15 mm, min connection section 4.0 mm high x 3.0 mm
+      wide; Ti-6Al-4V ELI fixation screws; optional pin or cell retention for veneering; internal or external connections
+      to many implant systems. No figure of a part'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://www.elsevier.com/books/T/A/9780323263238
+    license: copyrighted, cited only
+    used_for: mean mandibular crown widths (via dental.MAND_TEETH), used to check the arch length to the first molars
+dimensions:
+  arch_width:
+    value: 46.0
+    unit: mm
+    source: 'est.: mandibular ridge-crest width at the distal of the first molars (a typical adult edentulous arch)'
+    uncertainty: +-5 mm
+  arch_depth:
+    value: 30.0
+    unit: mm
+    source: 'est.: midline to the line through the framework''s distal ends; with the 46 mm width and p = 2.6 the
+      half arch is 40.8 mm long, close to the 42.5 mm of mean crown widths from the central incisor to the first
+      molar (S2)'
+    uncertainty: +-4 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent (rounded anterior arch)'
+    uncertainty: +-0.4
+  s_anterior:
+    value: 9.0
+    unit: mm
+    source: 'est.: anterior implants about 9 mm from the midline along the arch (lateral incisor to canine region),
+      as in common four-implant full-arch layouts'
+    uncertainty: +-3 mm
+  cantilever:
+    value: 12.0
+    unit: mm
+    source: 'est.: distal extension past the posterior implants to the first molar, inside S1''s 15 mm AM limit'
+    uncertainty: +-3 mm
+  max_cantilever:
+    value: 15.0
+    unit: mm
+    source: 'S1 Table 5.2 (stated): max cantilever, AM Bridge and Hybrid'
+    uncertainty: limit
+    note: checked, not drawn
+  max_span:
+    value: 40.0
+    unit: mm
+    source: 'S1 Table 5.2 (stated): max span between implants, AM Bridge and Hybrid'
+    uncertainty: limit
+    note: 'checked, not drawn: the model''s longest span is about 20 mm'
+  bar_h:
+    value: 4.0
+    unit: mm
+    source: 'S1 Table 5.2 (stated): min connection section height for AM, used as the bar height all round'
+    uncertainty: limit (min)
+  bar_w:
+    value: 3.0
+    unit: mm
+    source: 'S1 Table 5.2 (stated): min connection section width for AM, used as the bar width all round'
+    uncertainty: limit (min)
+  bar_edge_r:
+    value: 0.8
+    unit: mm
+    source: 'est.: rounded top edges of the bar section'
+    uncertainty: +-0.4 mm
+  cyl_od:
+    value: 5.0
+    unit: mm
+    source: 'est.: framework cylinder over a 4.8 mm multi-unit abutment platform'
+    uncertainty: +-0.5 mm
+  cyl_h:
+    value: 6.0
+    unit: mm
+    source: 'est.: cylinder height above the abutment platform, carrying the screw channel up through the acrylic'
+    uncertainty: +-1.5 mm
+  access_dia:
+    value: 2.5
+    unit: mm
+    source: 'est.: screw access for a multi-unit prosthetic screw head'
+    uncertainty: +-0.3 mm
+  shank_dia:
+    value: 1.6
+    unit: mm
+    source: 'est.: clearance for an M1.4 prosthetic screw'
+    uncertainty: +-0.2 mm
+  seat_z:
+    value: 1.5
+    unit: mm
+    source: 'est.: screw-head seat above the abutment platform'
+    uncertainty: +-0.5 mm
+  pin_dia:
+    value: 0.8
+    unit: mm
+    source: 'est.: retention pins for the acrylic (S1 names pin retention as an option; size not stated)'
+    uncertainty: +-0.3 mm
+  pin_h:
+    value: 1.0
+    unit: mm
+    source: 'est.: retention pin height above the bar'
+    uncertainty: +-0.5 mm
+  pin_pitch:
+    value: 3.5
+    unit: mm
+    source: 'est.: spacing of the retention pins along the bar'
+    uncertainty: +-1.5 mm
+plausible_features:
+- the mandibular arch (46 mm wide, 30 mm deep, p = 2.6) and the four-implant layout
+- parallel abutments with their platforms in one plane (real tilted posterior implants put the platforms at different
+  heights and angles)
+- the cylinders, screw channels and flat seats on multi-unit abutments (no engaging feature drawn)
+- a row of 0.8 mm retention pins along the bar (S1 names pin retention, without sizes)
+pins_down:
+- 'the AM variant''s limits: spans between implants up to 40 mm, cantilevers up to 15 mm, sections no smaller than
+  4.0 mm high x 3.0 mm wide (S1 Table 5.2); the model sits inside all three'
+- Ti alloy or CoCr powder to ISO 22674, Ti-6Al-4V ELI fixation screws (S1)
+still_guessed:
+- 'every patient framework differs: arch, implant count and positions come from the clinician''s case (S1 states
+  none)'
+- the bar's real section (likely larger than the minimum in most cases)
+- the AM process and machine (S1 says only that the AM variants start from powder)
+model:
+  bbox_mm:
+  - 48.877
+  - 31.932
+  - 6.0
+  volume_mm3: 1112.6
+  valid_solid: true
+  mass_g_in_original_material: 4.9
+  mass_g_in_AlSi10Mg: 3.0
+  stl_triangles: 9878
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.4719
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 48.88
+      - 31.93
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7097
+      up_axis: z
+      footprint_dia_mm: 50.45
+      height_mm: 6.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4246
+      up_axis: y
+      footprint_dia_mm: 48.98
+      height_mm: 31.93
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: dentsply-atlantis-am-suprastructure-k193064.step
+  stl: dentsply-atlantis-am-suprastructure-k193064.stl
+  render: render.png
+section_suggestion: one anterior cylinder with 10 mm of bar either side (about 22 x 6 x 6 mm), or the whole framework
+  at full size on the T3 plate

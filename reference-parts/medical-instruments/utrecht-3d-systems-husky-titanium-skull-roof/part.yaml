@@ -1,0 +1,173 @@
+slug: utrecht-3d-systems-husky-titanium-skull-roof
+part: Patient-specific titanium skull roof with porous edge (Utrecht / 3D Systems, husky; representative size)
+catalog_id: utrecht-3d-systems-husky-titanium-skull-roof
+generated_utc: '2026-12-18T10:50:08Z'
+fidelity:
+  grade: D
+  reason: S1, read in full, states the features (a press-fit body with five extensions over intact bone carrying
+    the holes for six 2.0 mm screws, a porous mesh border of 70 % porosity, 500-600 um pores and Diamond cells,
+    a midline ridge with suture holes) and the build (Ti-6Al-4V ELI on a ProX DMP 320), but no dimension of the
+    implant, and its CT slices and photos have no scale. Size, curvature, thickness, the extensions' positions and
+    the ridge are estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (direct metal printing, 3D Systems ProX DMP 320)
+material: Ti-6Al-4V ELI (grade 23)
+sources:
+  S1:
+    title: Additive manufacturing of titanium implants for skull reconstruction in 2 dogs after bone tumour excision
+    org: VCOT Open 6(1):e61-e66 (van den Brink E, Grinwis G, Willemsen K, Driessen F, Boroffka S, Meij B)
+    date: '2023'
+    url: https://doi.org/10.1055/s-0042-1758679
+    license: CC BY 4.0
+    used_for: 'full text read in Utrecht University''s repository copy: press-fit cranioplasty implant with five
+      extensions over intact bone carrying screw holes, fixed with six 2.0 mm self-tapping titanium screws 6-8 mm
+      long; a porous mesh border (70 % porous, 500-600 um pores, Diamond unit cell); a midline ridge with holes
+      for suturing the temporal muscle fascia (four used); Ti-6Al-4V ELI grade 23 on a 3D Systems ProX DMP 320;
+      polished, cleaned and sterilized (the second dog''s implant: polished body, unpolished mesh edge); the osteoma
+      measured about 4.2 x 4.4 x 5.1 cm, and resecting its recurrences with 10 mm margins took more than half of
+      the calvarium. Figures (CT, surgical photos) have no scale'
+  S2:
+    title: Dog fitted with new 3D-printed skull roof
+    org: Utrecht University news
+    date: '2019-02-04'
+    url: https://www.uu.nl/en/news/dog-fitted-with-new-3d-printed-skull-roof
+    license: copyrighted
+    used_for: 'text, photo; quotes: a porous titanium edge can be printed / 3D systems from Leuven, Belgium'
+dimensions:
+  len:
+    value: 70.0
+    unit: mm
+    source: 'est.: craniectomy plus rim over a large-dog calvarium'
+    uncertainty: +-25 %
+  wid:
+    value: 56.0
+    unit: mm
+    source: 'est.: same'
+    uncertainty: +-25 %
+  R:
+    value: 58.0
+    unit: mm
+    source: 'est.: calvarium radius of a husky-size dog (spherical stand-in)'
+    uncertainty: +-25 %
+  t:
+    value: 1.2
+    unit: mm
+    source: 'est.: shell thickness of a cranial plate'
+    uncertainty: +-0.5 mm
+  band:
+    value: 7.0
+    unit: mm
+    source: 'est.: width of the porous edge band (S2 states a porous edge, not its width)'
+    uncertainty: +-3 mm
+  pore_d:
+    value: 1.6
+    unit: mm
+    source: 'est.: representative pore (the real lattice cell size is not published)'
+    uncertainty: +-0.6 mm
+  pore_pitch:
+    value: 3.0
+    unit: mm
+    source: 'est.: representative pore pitch'
+    uncertainty: +-1 mm
+  n_ext:
+    value: 5
+    unit: count
+    source: 'S1 (stated): five extensions over intact bone, with screw holes'
+    uncertainty: exact
+  n_screw:
+    value: 6
+    unit: count
+    source: 'S1 (stated): six 2.0 mm screws; drawn as one hole in four extensions and two in the fifth'
+    uncertainty: exact
+  screw_d:
+    value: 2.2
+    unit: mm
+    source: 'est.: clearance for S1''s 2.0 mm screws'
+    uncertainty: +-0.2 mm
+  ext:
+    value: 7.0
+    unit: mm
+    source: 'est.: how far each extension reaches past the outline'
+    uncertainty: +-3 mm
+  ext_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: extension width'
+    uncertainty: +-2 mm
+  ridge_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: midline ridge width (S1 states the ridge, not its size)'
+    uncertainty: +-1.5 mm
+  ridge_h:
+    value: 2.0
+    unit: mm
+    source: 'est.: ridge height above the shell'
+    uncertainty: +-1 mm
+  suture_d:
+    value: 1.4
+    unit: mm
+    source: 'est.: suture hole diameter (S1: four holes used for the fascia)'
+    uncertainty: +-0.4 mm
+plausible_features:
+- spherical cap standing in for the husky skull
+- elliptic outline, 70 x 56 mm
+- a perforated band of 1.6 mm round pores as the porous border (the real border is a Diamond-cell lattice with 0.5-0.6
+  mm pores)
+- five extensions at estimated positions, one hole in four of them and two in the fifth
+- a 4 x 2 mm midline ridge with four 1.4 mm suture holes across it
+pins_down:
+- five screw extensions, six 2.0 mm screws, a porous border (70 %, 500-600 um, Diamond cell), a midline ridge with
+  suture holes, Ti-6Al-4V ELI on a ProX DMP 320 (S1)
+still_guessed:
+- size, curvature and thickness
+- the real lattice
+- extension and screw positions
+- the ridge's size and its holes
+model:
+  bbox_mm:
+  - 79.09
+  - 66.305
+  - 20.956
+  volume_mm3: 4496.5
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 12.0
+  stl_triangles: 85654
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5249
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 79.09
+      - 66.31
+      height_mm: 20.96
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4406
+      up_axis: z
+      footprint_dia_mm: 81.26
+      height_mm: 20.96
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.256
+      up_axis: z
+      footprint_dia_mm: 81.26
+      height_mm: 20.96
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5249
+  fine_features:
+  - 'smallest channel/hole 0.735 mm at 0.525 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.525x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: utrecht-3d-systems-husky-titanium-skull-roof.step
+  stl: utrecht-3d-systems-husky-titanium-skull-roof.stl
+  render: render.png
+section_suggestion: the whole shell at reduced scale, or a 40 mm piece of the porous edge with an extension at full
+  size

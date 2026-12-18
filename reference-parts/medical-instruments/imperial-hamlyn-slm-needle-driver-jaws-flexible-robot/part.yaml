@@ -1,0 +1,128 @@
+slug: imperial-hamlyn-slm-needle-driver-jaws-flexible-robot
+part: SLM needle-grasping jaw pair with a cross-hatched gripping surface (Imperial College flexible robot)
+catalog_id: imperial-hamlyn-slm-needle-driver-jaws-flexible-robot
+generated_utc: '2026-12-17T22:48:01Z'
+fidelity:
+  grade: D
+  reason: 'Only the abstract was read; it names the process (direct SLM) and that gripping-surface features were
+    compared. No dimension, alloy or drawing is available: the jaw size, the cross-hatch pitch and depth and the
+    pivot are estimates for a typical 3-4 mm needle driver.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: 316L
+sources:
+  S1:
+    title: 3D printing of improved needle grasping instrument for flexible robotic surgery
+    org: Seneci CA, Gras G, Wisanuvej P, Shang J, Yang G-Z, IEEE/RSJ IROS 2017, pp. 2524-2530
+    date: '2017'
+    url: https://doi.org/10.1109/IROS.2017.8206072
+    license: copyrighted, cited only
+    used_for: 'abstract only: improved needle-grasping jaws for flexible robotic instruments, produced directly
+      by selective laser melting; several gripping-surface feature designs compared'
+dimensions:
+  jaw_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: needle-driver jaw length for a 3-4 mm flexible-robot instrument'
+    uncertainty: +-2 mm
+  jaw_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: jaw width, fits inside a 3.5 mm instrument'
+    uncertainty: +-0.5 mm
+  jaw_t:
+    value: 1.4
+    unit: mm
+    source: 'est.: jaw thickness each'
+    uncertainty: +-0.3 mm
+  hub_r:
+    value: 1.5
+    unit: mm
+    source: 'est.: pivot boss radius equal to half the jaw width'
+    uncertainty: +-0.3 mm
+  pivot_d:
+    value: 0.8
+    unit: mm
+    source: 'est.: pivot pin bore'
+    uncertainty: +-0.2 mm
+  groove_pitch:
+    value: 0.5
+    unit: mm
+    source: 'est.: cross-hatch pitch on the gripping face (feature compared in S1)'
+    uncertainty: +-0.2 mm
+  groove_depth:
+    value: 0.2
+    unit: mm
+    source: 'est.: cross-hatch depth, 0.2 mm above FT-1''s finest ''below'' line'
+    uncertainty: +-0.1 mm
+  cable_d:
+    value: 0.5
+    unit: mm
+    source: 'est.: tendon through-hole at the hub'
+    uncertainty: +-0.1 mm
+  gap:
+    value: 0.15
+    unit: mm
+    source: 'est.: clearance between closed jaws'
+    uncertainty: +-0.05 mm
+plausible_features:
+- all sizes
+- cross-hatch as the gripping feature
+- 316L as the alloy
+- a bare pivot bore without the hub details
+- jaws drawn closed with 0.15 mm gap
+pins_down:
+- jaws printed directly by SLM, not machined, with a needle-gripping surface feature (S1)
+still_guessed:
+- all dimensions
+- the actual feature designs compared
+- alloy
+model:
+  bbox_mm:
+  - 9.5
+  - 2.95
+  - 3.0
+  volume_mm3: 70.4
+  valid_solid: true
+  mass_g_in_original_material: 0.6
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 4240
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.7288
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 9.5
+      - 3.0
+      height_mm: 2.95
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 3.6769
+      up_axis: y
+      footprint_dia_mm: 9.74
+      height_mm: 2.95
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 2.1363
+      up_axis: y
+      footprint_dia_mm: 9.74
+      height_mm: 2.95
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: imperial-hamlyn-slm-needle-driver-jaws-flexible-robot.step
+  stl: imperial-hamlyn-slm-needle-driver-jaws-flexible-robot.stl
+  render: render.png
+section_suggestion: the whole jaw pair at full size (about 9.5 x 3.1 x 3 mm), a dozen on the D25 sleeve

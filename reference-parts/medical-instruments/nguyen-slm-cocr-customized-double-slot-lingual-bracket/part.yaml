@@ -1,0 +1,146 @@
+slug: nguyen-slm-cocr-customized-double-slot-lingual-bracket
+part: Customized double-slotted lingual bracket, upper central incisor, SLM CoCr (Nguyen and Nguyen 2023)
+catalog_id: nguyen-slm-cocr-customized-double-slot-lingual-bracket
+generated_utc: '2026-12-18T03:02:02Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the slots (two, 0.018 x 0.025 in), the alloy, the NCL-M1100 printer, the build angle and the
+    finishing, and shows the design (fig. 5) without a scale. The base is the patient''s own lingual surface and
+    the body a library bracket, neither dimensioned: drawn as a typical lingual bracket on a mean upper central
+    incisor, so D (with stated slots).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'Digital workflows for 3D-printed customised double-slotted lingual appliances: a case report (Australas
+      Orthod J 39(2):100-112)'
+    org: Nguyen VA, Nguyen TA
+    date: '2023'
+    url: https://doi.org/10.2478/aoj-2023-0029
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: a virtual double-slotted lingual bracket set from the software library placed on the setup; the base
+      made by selecting the lingual tooth surface and extruding or offsetting it, the stock base removed and the
+      body joined to it (Meshmixer); printed in a cobalt-chromium alloy by selective laser melting on an NCL-M1100
+      (Chamlion, Nanjing); sandblasted with 50 um aluminum oxide at 3 bar and polished; 0.018 x 0.025 in double-slotted
+      brackets; the two slots engage two archwires in two directions; build angle near 90 degrees and no supports
+      on the bonding base (fig. 15)
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: 'mean maxillary central incisor crown: 8.5 mm mesiodistal, 7.0 mm labiolingual, 10.5 mm tall'
+dimensions:
+  slot_h:
+    value: 0.457
+    unit: mm
+    source: 'S1 (stated): 0.018 in slot'
+    uncertainty: exact (design)
+  slot_d:
+    value: 0.635
+    unit: mm
+    source: 'S1 (stated): 0.025 in slot depth'
+    uncertainty: exact (design)
+  pad_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: base covers most of the incisor''s lingual surface mesiodistally (8.5 mm crown, S2)'
+    uncertainty: +-1 mm
+  pad_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: base height from the cingulum toward the incisal third'
+    uncertainty: +-1 mm
+  pad_t:
+    value: 0.4
+    unit: mm
+    source: 'est.: base thickness offset from the tooth surface'
+    uncertainty: +-0.15 mm
+  pad_r:
+    value: 6.0
+    unit: mm
+    source: 'est.: radius of the lingual surface''s mesiodistal curvature the base follows'
+    uncertainty: +-2 mm
+  body_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: body width mesiodistally, a usual lingual bracket'
+    uncertainty: +-0.5 mm
+  body_h:
+    value: 3.2
+    unit: mm
+    source: 'est.: body height (gingival to incisal)'
+    uncertainty: +-0.5 mm
+  body_y:
+    value: 2.4
+    unit: mm
+    source: 'est.: body projection lingually from the base'
+    uncertainty: +-0.4 mm
+  vslot_y:
+    value: 0.9
+    unit: mm
+    source: 'est.: vertical slot''s inner wall 0.9 mm from the base'
+    uncertainty: +-0.3 mm
+plausible_features:
+- 'which tooth: an upper central incisor, drawn as the example'
+- the base as a 6 x 5 x 0.4 mm shell curved to a 6 mm radius
+- the body (3.0 x 2.4 x 3.2 mm) and its ligature grooves
+- 'where the two slots sit: horizontal at mid height opening lingually, vertical near the base opening incisally'
+pins_down:
+- two slots, 0.018 x 0.025 in, one per direction (S1)
+- SLM CoCr on an NCL-M1100, sandblasted with 50 um alumina at 3 bar and polished (S1)
+- printed near 90 degrees with no supports on the bonding base (S1 fig. 15)
+still_guessed:
+- the library bracket's real body and wing shape
+- the base outline, which follows each tooth
+model:
+  bbox_mm:
+  - 6.0
+  - 3.524
+  - 5.0
+  volume_mm3: 31.8
+  valid_solid: true
+  mass_g_in_original_material: 0.3
+  mass_g_in_AlSi10Mg: 0.1
+  stl_triangles: 1560
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.1216
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 6.0
+      - 5.0
+      height_mm: 3.52
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 4.2567
+      up_axis: y
+      footprint_dia_mm: 7.16
+      height_mm: 3.52
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 3.0
+      up_axis: z
+      footprint_dia_mm: 6.21
+      height_mm: 5.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.457 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: nguyen-slm-cocr-customized-double-slot-lingual-bracket.step
+  stl: nguyen-slm-cocr-customized-double-slot-lingual-bracket.stl
+  render: render.png
+section_suggestion: the whole bracket at full size (about 6 x 3 x 5 mm)

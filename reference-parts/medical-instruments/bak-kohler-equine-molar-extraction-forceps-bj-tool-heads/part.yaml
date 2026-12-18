@@ -1,0 +1,169 @@
+slug: bak-kohler-equine-molar-extraction-forceps-bj-tool-heads
+part: 'Equine molar extraction forceps, grasping tool head #1 (BAK Kohler Medical; binder-jet 17-4PH insert)'
+catalog_id: bak-kohler-equine-molar-extraction-forceps-bj-tool-heads
+generated_utc: '2026-12-18T08:13:12Z'
+fidelity:
+  grade: C
+  reason: 'The case study states the 38 cm forceps length, 17-4PH and the printed-then-milled process. Its photo
+    of the forceps on a centimeter ruler (p. 5) scales the head''s side profile: 22.9 mm of jaw beyond the handle,
+    12.1 mm from the outer edge to the toothed face, a 14.3 mm toothed face; its close-up of head #1 (p. 7) gives
+    about 13 rows of teeth and the obround stub. The width, the block inside the handle and the stub''s size are
+    estimated from the close-up''s proportions.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: binder jet
+material: 17-4PH
+sources:
+  S1:
+    title: 'Hybrid Manufacturing of Surgical Instruments: BAK Kohler Medical combines metal binder jetting and CNC
+      machining (case study DM_CST_BAK_240712)'
+    org: Desktop Metal, Inc.
+    date: 2024-07
+    url: https://desktopmetal.com/uploads/240712_DM_CST_BAK-Kohler-Medical.pdf
+    license: copyrighted, cited only
+    used_for: 'p. 5: the 38 cm forceps lying on a centimeter ruler (scales the jaws); p. 6: the interchangeable
+      heads in and out of the handles; p. 7: close-ups of grasping tool head #1 (pyramid-toothed face circled blue,
+      connection geometry circled red), the full set of heads, and heads held in a palm; 17-4PH; heads printed on
+      the Shop System, connection milled afterwards'
+dimensions:
+  jaw_len:
+    value: 22.9
+    unit: mm
+    source: 'S1 p. 5 ruler photo, scaled: 176 px from the handle''s front end to the tip'
+    uncertainty: +-1 mm
+  jaw_depth:
+    value: 12.1
+    unit: mm
+    source: 'S1 p. 5 ruler photo, scaled: 93 px from the outer edge (flush with the handle) to the toothed face'
+    uncertainty: +-0.7 mm
+  tooth_len:
+    value: 14.3
+    unit: mm
+    source: 'S1 p. 5 ruler photo, scaled: the toothed face is 110 px long, ending at the tip'
+    uncertainty: +-0.7 mm
+  relief:
+    value: 3.7
+    unit: mm
+    source: 'S1 p. 5 ruler photo, scaled: behind the teeth the inner face steps back 28 px'
+    uncertainty: +-0.7 mm
+  tip_r:
+    value: 6.0
+    unit: mm
+    source: 'S1 p. 5 ruler photo, scaled: the outer front corner is rounded over about 46 px'
+    uncertainty: +-1.5 mm
+  n_ridges:
+    value: 13
+    unit: count
+    source: 'S1 p. 7 close-up of head #1: 13 to 14 transverse rows of teeth'
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.1
+    unit: mm
+    source: 14.3 mm toothed face / 13 rows
+    uncertainty: +-0.1 mm
+  tooth_depth:
+    value: 0.55
+    unit: mm
+    source: 'est.: 90 deg V-grooves at the 1.1 mm pitch'
+    uncertainty: +-0.2 mm
+  col_pitch:
+    value: 1.6
+    unit: mm
+    source: 'est.: about five pyramids along each row in the close-up (p. 7)'
+    uncertainty: +-0.4 mm
+  width:
+    value: 8.0
+    unit: mm
+    source: 'S1 p. 7 close-up, scaled from the 14.3 mm toothed face: each row of teeth is about 0.54 of its length
+      (perspective not corrected)'
+    uncertainty: +-2 mm
+  block_len:
+    value: 8.1
+    unit: mm
+    source: 'est.: the block behind the visible jaw, inside the handle''s pocket, so the head is about 31 mm long
+      (close-up proportions; the palm photo suggests about 3 cm)'
+    uncertainty: +-3 mm
+  stub_out:
+    value: 9.0
+    unit: mm
+    source: 'S1 p. 7 close-up proportions, scaled from the toothed face: the obround connection stub stands out
+      sideways about 1.1 widths (est.)'
+    uncertainty: +-3 mm
+  stub_long:
+    value: 8.0
+    unit: mm
+    source: 'S1 p. 7 close-up proportions: obround stub section about 8 x 6 mm (est.)'
+    uncertainty: +-2 mm
+  stub_short:
+    value: 6.0
+    unit: mm
+    source: S1 p. 7 close-up proportions (est.)
+    uncertainty: +-2 mm
+  forceps_length:
+    value: 380.0
+    unit: mm
+    source: 'S1 p. 5 caption (stated): forceps 38 cm long (context only, not drawn)'
+    uncertainty: +-5 mm
+plausible_features:
+- 8 mm width (close-up proportions)
+- a 31 mm overall length, with 8 mm of block inside the handle's pocket
+- an 8 x 6 mm obround stub standing out 9 mm sideways, flush with the outer face
+- 90 deg transverse V-grooves with shallower lengthwise ones (about five pyramids per row)
+pins_down:
+- a toothed jaw 22.9 mm long beyond the handle, 12.1 mm deep, with a 14.3 mm toothed face ending at a rounded tip
+  and a 3.7 mm step behind the teeth (S1 p. 5, scaled from the ruler)
+- about 13 rows of pyramid teeth on a 1.1 mm pitch (S1 p. 7)
+- an obround connection stub at right angles to the jaw (S1 p. 7)
+- 17-4PH by binder jetting, with the connection milled after sintering (S1)
+still_guessed:
+- the width and the block inside the handle
+- the stub's size and its milled fit
+- the exact tooth form
+- the handle (not drawn; only its length, 38 cm, is stated)
+- the other three grasping heads and the cutting-pliers head
+model:
+  bbox_mm:
+  - 31.0
+  - 17.0
+  - 12.1
+  volume_mm3: 2799.5
+  valid_solid: true
+  mass_g_in_original_material: 21.8
+  mass_g_in_AlSi10Mg: 7.5
+  stl_triangles: 1432
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9091
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 31.0
+      - 17.0
+      height_mm: 12.1
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0139
+      up_axis: z
+      footprint_dia_mm: 35.31
+      height_mm: 12.1
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6287
+      up_axis: y
+      footprint_dia_mm: 33.08
+      height_mm: 17.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: bak-kohler-equine-molar-extraction-forceps-bj-tool-heads.step
+  stl: bak-kohler-equine-molar-extraction-forceps-bj-tool-heads.stl
+  render: render.png
+section_suggestion: the whole head (31 x 17 x 12.1 mm) on D40, teeth up

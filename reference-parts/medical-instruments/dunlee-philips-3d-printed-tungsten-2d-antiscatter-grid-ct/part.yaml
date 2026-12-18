@@ -1,0 +1,142 @@
+slug: dunlee-philips-3d-printed-tungsten-2d-antiscatter-grid-ct
+part: Dunlee (Philips) 3D-printed pure-tungsten 2D anti-scatter grid for CT detectors (module-size patch, 32 x 24
+  cells; real products up to 230 x 230 x 200 mm)
+catalog_id: dunlee-philips-3d-printed-tungsten-2d-antiscatter-grid-ct
+generated_utc: '2026-12-17T22:26:49Z'
+fidelity:
+  grade: D
+  reason: Only the wall (0.1 mm), the maximum product size (230 x 230 x 200 mm), the aspect ratio (up to 1:300),
+    and the process are stated (S1, S2). The pitch (1 mm), height (20 mm), focal distance (1040 mm), the module
+    size and the focusing in both directions are estimates from CT practice and from Philips' own research grids
+    (S3). Only a 32 x 24 mm patch of the septa is drawn; the full product is up to 230 x 230 mm, so the patch is
+    representative, not the whole part.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: W
+sources:
+  S1:
+    title: When the journey into the unknown begins once again (Dunlee and EOS unlock the potential of 3D tungsten
+      structures)
+    org: EOS GmbH
+    date: '2024'
+    url: https://www.eos.info/content/blog/2024/dunlee-and-eos-unlock-the-potential-of-3D-tungsten-structures
+    license: copyrighted, cited only
+    used_for: walls as thin as 100 um; tolerances +-15 um; over 100,000 grids per year; EOS M 270/M 290
+  S2:
+    title: Anti-scatter grids for CT (3D metal printing offer)
+    org: Dunlee / Philips
+    date: n.d.
+    url: https://www.dunlee.com/a-w/3d-metal-printing/our-offer/anti-scatter-grids-for-ct.html
+    license: copyrighted, cited only
+    used_for: maximum product size 230 x 230 x 200 mm; aspect ratio 1:300; positional accuracy 25 um; 100 % tungsten
+  S3:
+    title: Evaluation of scatter rejection and correction performance of 2D antiscatter grids in cone beam computed
+      tomography (Park et al.)
+    org: Park, Alexeev, Miller, Miften, Altunbas
+    date: '2020'
+    url: https://arxiv.org/abs/2008.12861
+    license: copyrighted, cited only
+    used_for: 'the closest dimensioned proxy: Philips-printed focused tungsten 2D grids, 0.1 mm septa, 2 mm pitch,
+      air interspace'
+dimensions:
+  septum:
+    value: 0.1
+    unit: mm
+    source: 'S1, S2 (stated): walls as thin as 100 um'
+    uncertainty: '+-0.015 mm (S1: tolerance +-15 um)'
+  pitch:
+    value: 1.0
+    unit: mm
+    source: 'est.: CT detector pixels are about 1 mm, and a 2D grid has one cell per pixel; S3''s Philips research
+      grids use 2 mm'
+    uncertainty: +-0.3 mm
+  height:
+    value: 20.0
+    unit: mm
+    source: 'est.: typical CT anti-scatter grid 15-25 mm; S2''s 1:300 aspect ratio allows up to 30 mm at 0.1 mm'
+    uncertainty: +-30 %
+  focal:
+    value: 1040.0
+    unit: mm
+    source: 'est.: typical CT source-to-detector distance about 1 m'
+    uncertainty: +-10 %
+  ncx:
+    value: 32
+    unit: cells
+    source: 'est.: a 32 mm module along the channel (fan) direction at 1 mm pitch'
+    uncertainty: est.
+  ncy:
+    value: 24
+    unit: cells
+    source: 'est.: a 24 mm module along z at 1 mm pitch'
+    uncertainty: est.
+  offset:
+    value: 100.0
+    unit: mm
+    source: 'est.: module 100 mm off the central ray, so its septa lean visibly'
+    uncertainty: est.
+  max_product:
+    value: 230.0
+    unit: mm
+    source: 'S2 (stated): maximum product size 230 x 230 x 200 mm (the real products are built up to this size;
+      a patch is drawn)'
+    uncertainty: stated envelope
+plausible_features:
+- pitch, height and focal distance (see dims)
+- focusing in both directions (S3's Philips grids are focused 2D; CT grids are often focused in the fan direction
+  only)
+- no frame, mounting rim or datum features (the module frame is not published)
+- a 32 x 24 cell patch stands for the module; a full grid has thousands of cells
+pins_down:
+- pure tungsten, LPBF, walls 0.1 mm, tolerance +-15 um, up to 230 x 230 x 200 mm (S1, S2)
+still_guessed:
+- pitch, height, focal distance, module size, frame, whether septa are focused in one or two directions
+model:
+  bbox_mm:
+  - 34.023
+  - 24.1
+  - 20.0
+  volume_mm3: 3037.8
+  valid_solid: true
+  mass_g_in_original_material: 58.6
+  mass_g_in_AlSi10Mg: 8.1
+  stl_triangles: 16536
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.55
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 34.02
+      - 24.1
+      height_mm: 20.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.75
+      up_axis: z
+      footprint_dia_mm: 41.69
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.527
+      up_axis: y
+      footprint_dia_mm: 39.47
+      height_mm: 24.1
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.75
+  fine_features:
+  - 'smallest wall 0.1 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest wall 0.075 mm at 0.75 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.675 mm at 0.75 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.75x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: dunlee-philips-3d-printed-tungsten-2d-antiscatter-grid-ct.step
+  stl: dunlee-philips-3d-printed-tungsten-2d-antiscatter-grid-ct.stl
+  render: render.png
+section_suggestion: 'the whole patch at full size (33 x 25 mm, 20 mm tall: too tall for D40''s 15 mm, so print the
+  lower 10 mm)'

@@ -1,0 +1,142 @@
+slug: uchicago-uic-hand-fracture-bone-reduction-clamp
+part: Metal-printed novel bone reduction clamp for hand fractures (University of Illinois at Chicago)
+catalog_id: uchicago-uic-hand-fracture-bone-reduction-clamp
+generated_utc: '2026-12-17T22:46:26Z'
+fidelity:
+  grade: D
+  reason: 'Only the abstract and a citing sentence were read: a CAD-designed clamp, final prototype printed from
+    the CAD file and used in the operating room, metal SLM per S2. No dimension, alloy or drawing was available,
+    so a scissor-type pointed reduction clamp is drawn with estimated sizes.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: 316L
+sources:
+  S1:
+    title: Application of 3-dimensional printing in hand surgery for production of a novel bone reduction clamp
+    org: Fuller SM, Butz DR, Vevang CB, Makhlouf MV, J Hand Surg Am 39:1840-1845
+    date: '2014'
+    url: https://doi.org/10.1016/j.jhsa.2014.06.009
+    license: copyrighted, cited only
+    used_for: 'abstract only: a novel clamp designed in CAD, prototyped, and a final prototype printed from the
+      CAD file was used in the operating room'
+  S2:
+    title: 3D printer-driven design of a non-assembly titanium surgical instrument using compliant lattice flexures
+    org: Lussenburg K et al., Materials & Design 240:112845
+    date: '2024'
+    url: https://doi.org/10.1016/j.matdes.2024.112845
+    license: CC BY 4.0
+    used_for: introduction lists the clamp [11] among SLM surgical-instrument applications (metal)
+dimensions:
+  overall_len:
+    value: 120.0
+    unit: mm
+    source: 'est.: hand-surgery pointed reduction clamps are 100-140 mm'
+    uncertainty: +-20 mm
+  pivot_to_tip:
+    value: 35.0
+    unit: mm
+    source: 'est.: jaw length from the pivot to the point'
+    uncertainty: +-10 mm
+  pivot_to_ring:
+    value: 52.0
+    unit: mm
+    source: 'est.: handle length from the pivot to the ring center'
+    uncertainty: +-15 mm
+  arm_w:
+    value: 5.0
+    unit: mm
+    source: 'est.: arm bar width'
+    uncertainty: +-1.5 mm
+  arm_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: arm thickness (one layer of the crossing pair)'
+    uncertainty: +-1 mm
+  ring_od:
+    value: 16.0
+    unit: mm
+    source: 'est.: finger ring outer diameter'
+    uncertainty: +-4 mm
+  ring_id:
+    value: 11.0
+    unit: mm
+    source: 'est.: finger ring inner diameter'
+    uncertainty: +-3 mm
+  half_angle:
+    value: 14.0
+    unit: deg
+    source: 'est.: half angle between the arms at the pivot, handles open'
+    uncertainty: +-5 deg
+  prong_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: inward-bent pointed prong at each jaw tip'
+    uncertainty: +-3 mm
+  pivot_pin_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: pivot pin diameter'
+    uncertainty: +-0.5 mm
+  tip_d:
+    value: 1.0
+    unit: mm
+    source: 'est.: prong tip width'
+    uncertainty: +-0.4 mm
+plausible_features:
+- scissor geometry and every dimension
+- pointed inward prongs on each jaw
+- 316L as the alloy
+- the two arms drawn in two layers with a plain pivot collar (a real clamp has a box-lock or a pin)
+pins_down:
+- a metal clamp printed straight from CAD for use on hand-fracture reduction (S1, S2)
+still_guessed:
+- all dimensions and the jaw form (S1's full text has step-by-step CAD figures)
+- alloy
+- locking mechanism
+model:
+  bbox_mm:
+  - 101.251
+  - 43.821
+  - 6.0
+  volume_mm3: 3408.0
+  valid_solid: true
+  mass_g_in_original_material: 27.1
+  mass_g_in_AlSi10Mg: 9.1
+  stl_triangles: 2560
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 101.25
+      - 43.82
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3457
+      up_axis: z
+      footprint_dia_mm: 103.54
+      height_mm: 6.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2051
+      up_axis: y
+      footprint_dia_mm: 101.43
+      height_mm: 43.82
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: uchicago-uic-hand-fracture-bone-reduction-clamp.step
+  stl: uchicago-uic-hand-fracture-bone-reduction-clamp.stl
+  render: render.png
+section_suggestion: the whole clamp at full size (about 100 x 45 x 6 mm) on the T3 plate

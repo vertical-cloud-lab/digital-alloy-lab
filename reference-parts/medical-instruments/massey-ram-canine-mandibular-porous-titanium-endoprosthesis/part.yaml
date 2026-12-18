@@ -1,0 +1,148 @@
+slug: massey-ram-canine-mandibular-porous-titanium-endoprosthesis
+part: Patient-specific porous Ti-6Al-4V mandibular endoprosthesis (Massey University / RAM, canine, mean large-dog
+  mandible)
+catalog_id: massey-ram-canine-mandibular-porous-titanium-endoprosthesis
+generated_utc: '2026-12-18T11:07:48Z'
+fidelity:
+  grade: D
+  reason: 'stated (S1): Ti-6Al-4V by selective laser melting, porous zones, screws into the remaining mandible.
+    No dimension of any implant was found (the full text is paywalled), so the gap length, mandible section, flanges,
+    screws and lattice are all estimated on a mean large-dog mandible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors of the mandible,
+      radius, or tibia: 12 cases (2013-2016)'
+    org: Bray JP et al., J Am Vet Med Assoc 251(5):566-579
+    date: '2017'
+    url: https://doi.org/10.2460/javma.251.5.566
+    license: copyrighted, cited only
+    used_for: 'abstract only: selective laser melting in Ti-6Al-4V; 6 mandibular cases; screws of appropriate size
+      and length into the remaining mandible; thermoplastic cutting jig'
+  S2:
+    title: Custom titanium implants a Kiwi first
+    org: Newshub
+    date: '2016-04-09'
+    url: https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
+    license: copyrighted, cited only
+    used_for: 'archived copy (2024-10-06; Newshub closed in 2024) read in full: a Doberman''s jaw section replaced
+      by a 3D-printed titanium implant made in New Zealand (no dimensions); quotes: one of only eight animals (six
+      dogs, two cats) / selective laser melting instrument'
+dimensions:
+  gap:
+    value: 60.0
+    unit: mm
+    source: 'est.: segmental mandibulectomy length in a large dog (catalog row: 60 mm, not stated)'
+    uncertainty: +-50 %
+  body_h:
+    value: 26.0
+    unit: mm
+    source: 'est.: dorso-ventral height of a large-dog (Doberman) mandibular body, mean of typical values'
+    uncertainty: +-20 %
+  body_w:
+    value: 13.0
+    unit: mm
+    source: 'est.: medio-lateral width of the mandibular body'
+    uncertainty: +-20 %
+  collar:
+    value: 6.0
+    unit: mm
+    source: 'est.: solid collar at each end of the porous segment, where it meets cut bone'
+    uncertainty: +-2 mm
+  flange_len:
+    value: 22.0
+    unit: mm
+    source: 'est.: plate flange length along the remaining mandible, three screws'
+    uncertainty: +-5 mm
+  flange_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: flange thickness, a 2.7 mm-class plate'
+    uncertainty: +-0.5 mm
+  flange_w:
+    value: 9.0
+    unit: mm
+    source: 'est.: flange width'
+    uncertainty: +-2 mm
+  screw_hole:
+    value: 2.9
+    unit: mm
+    source: 'est.: 2.7 mm cortical screw clearance (S1 states only ''screws of appropriate size'')'
+    uncertainty: +-0.3 mm
+  screw_pitch:
+    value: 7.0
+    unit: mm
+    source: 'est.: hole pitch on the flange'
+    uncertainty: +-1 mm
+  cell:
+    value: 2.4
+    unit: mm
+    source: 'est.: representative lattice pitch (the real honeycomb cell size is not published)'
+    uncertainty: +-1 mm
+  pore:
+    value: 1.4
+    unit: mm
+    source: 'est.: pore width of the representative lattice'
+    uncertainty: +-0.5 mm
+  skin:
+    value: 1.0
+    unit: mm
+    source: 'est.: dense outer skin over the porous core'
+    uncertainty: +-0.5 mm
+plausible_features:
+- a straight segment; real implants follow each dog's own curved mandible from CT
+- a representative cubic channel lattice (2.4 mm pitch, 1.4 mm pores) in a 1 mm dense skin, standing in for the
+  honeycomb zones
+- one lateral flange with three screw holes at each end
+pins_down:
+- material, process, porous zones and screw fixation to the remaining mandible (S1)
+still_guessed:
+- 'every dimension: gap length, mandible size, flange and screw size, lattice cell'
+model:
+  bbox_mm:
+  - 92.0
+  - 14.8
+  - 26.0
+  volume_mm3: 13164.9
+  valid_solid: true
+  mass_g_in_original_material: 58.3
+  mass_g_in_AlSi10Mg: 35.2
+  stl_triangles: 35356
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7432
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 92.0
+      - 26.0
+      height_mm: 14.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.389
+      up_axis: z
+      footprint_dia_mm: 92.02
+      height_mm: 26.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.226
+      up_axis: z
+      footprint_dia_mm: 92.02
+      height_mm: 26.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7432
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.743x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: massey-ram-canine-mandibular-porous-titanium-endoprosthesis.step
+  stl: massey-ram-canine-mandibular-porous-titanium-endoprosthesis.stl
+  render: render.png
+section_suggestion: a 30 mm length of the porous segment with one flange, at full size

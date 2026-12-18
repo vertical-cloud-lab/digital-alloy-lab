@@ -1,0 +1,162 @@
+slug: adeiss-renishaw-ti64-overdenture-bars
+part: SLM Ti-6Al-4V mandibular implant overdenture bar, internal-lattice version (ADEISS workflow, Renishaw AM 400)
+catalog_id: adeiss-renishaw-ti64-overdenture-bars
+generated_utc: '2026-12-17T22:41:34Z'
+fidelity:
+  grade: D
+  reason: S1 states two dimensions (2 mm implant through-holes, 0.75 mm drainage holes) and the construction (hollow
+    bar, circular-section internal lattice, drainage holes in the anterior walls), but not the bar's length, section,
+    implant count or lattice cell. Those are estimated on a mean-size lower arch with four implants. S1's Figs.
+    2-3 were not scaled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: '3D fabrication workflow: solid and lattice-structured titanium alloy dental implant overdenture bars
+      (Dental Tribune, from Oral Health / CAD/CAM International 14(1), 2023)'
+    org: Kalman L
+    date: '2023-09-07'
+    url: https://www.dental-tribune.com/news/3d-fabrication-workflow-solid-and-lattice-structured-titanium-alloy-dental-implant-overdenture-bars/
+    license: copyrighted, cited only
+    used_for: 'text: bar for a patient''s lower jaw, milled from Ti-6Al-4V; the AM design was thickened for post-processing
+      and given 2 mm through-holes for the implants; the lattice version has circular-section internal lattice struts
+      and 0.75 mm drainage holes in the anterior walls; Renishaw AM 400, 30-50 um powder; 18 bars (12 solid, 6 lattice)
+      in 7 h 6 min; polished to Ra under 1 um. Figs. 2-3 (lattice, front, top and section views) were not scaled.
+      The number of implants and the bar''s size are not stated'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (mean arch size, via _lib/dental.py)
+    org: Nelson SJ
+    date: '2015'
+    url: https://www.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-1-4557-2848-1
+    license: copyrighted, cited only
+    used_for: mean mandibular arch for the bar's curve
+dimensions:
+  screw_hole:
+    value: 2.0
+    unit: mm
+    source: 'S1 (stated): 2 mm through-holes for the implant screws'
+    uncertainty: +-0.1 mm
+  drain_hole:
+    value: 0.75
+    unit: mm
+    source: 'S1 (stated): 0.75 mm drainage holes in the anterior walls of the lattice bar'
+    uncertainty: +-0.05 mm
+  arch_width:
+    value: 50.0
+    unit: mm
+    source: 'est.: lower arch through the implant sites, narrower than the 56 mm tooth arch (S2)'
+    uncertainty: +-5 mm
+  arch_depth:
+    value: 30.0
+    unit: mm
+    source: 'est.: depth of that arch'
+    uncertainty: +-4 mm
+  arch_exp:
+    value: 2.6
+    unit: ''
+    source: 'est.: arch curve exponent'
+    uncertainty: +-0.4
+  t_span:
+    value: 0.78
+    unit: ''
+    source: 'est.: bar runs over t = +-0.78 of the arch half-width (an arc of about 50 mm), with a short cantilever
+      beyond the distal implants'
+    uncertainty: +-0.1
+  implant_t:
+    value: 0.5
+    unit: ''
+    source: 'est.: four implants at t = +-0.20 and +-0.50 (an All-on-4-type layout; S1 gives no count)'
+    uncertainty: +-0.1
+  bar_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: bar width, ''thickened'' relative to a 3 mm milled bar (S1)'
+    uncertainty: +-0.5 mm
+  bar_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: bar height'
+    uncertainty: +-0.7 mm
+  wall:
+    value: 0.9
+    unit: mm
+    source: 'est.: outer wall of the hollow lattice bar'
+    uncertainty: +-0.2 mm
+  sleeve_od:
+    value: 3.4
+    unit: mm
+    source: 'est.: tube around each screw hole (2 mm hole plus 0.7 mm wall)'
+    uncertainty: +-0.3 mm
+  strut_d:
+    value: 0.6
+    unit: mm
+    source: 'est.: lattice strut diameter (circular section, S1)'
+    uncertainty: +-0.1 mm
+  cell:
+    value: 1.6
+    unit: mm
+    source: 'est.: lattice cell length along the bar'
+    uncertainty: +-0.4 mm
+plausible_features:
+- a 50 mm arc, 4.0 x 5.0 mm bar with four implants at t = +-0.2 and +-0.5
+- a 0.9 mm outer wall and two crossing diagonal struts of 0.6 mm per station every 1.6 mm, standing in for S1's
+  unspecified lattice (representative, not the real cell)
+- 3.4 mm tubes keep the screw holes separate from the cavity
+- five 0.75 mm drainage holes spaced along the labial wall
+pins_down:
+- a hollow Ti-6Al-4V implant bar with an internal circular-strut lattice (S1)
+- 2 mm screw through-holes and 0.75 mm drainage holes in the anterior walls (S1)
+- Renishaw AM 400, 30-50 um powder, 400 W, 70 um spot; 18 bars in 7 h 6 min; polished to Ra under 1 um (S1)
+still_guessed:
+- the bar's length, section and implant count
+- the lattice cell and strut size
+- the exact position and number of the drainage holes
+- build orientation and supports
+model:
+  bbox_mm:
+  - 42.61
+  - 18.604
+  - 5.0
+  volume_mm3: 815.7
+  valid_solid: true
+  mass_g_in_original_material: 3.6
+  mass_g_in_AlSi10Mg: 2.2
+  stl_triangles: 18510
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.2
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 42.61
+      - 18.6
+      height_mm: 5.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8402
+      up_axis: z
+      footprint_dia_mm: 42.61
+      height_mm: 5.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4881
+      up_axis: z
+      footprint_dia_mm: 42.61
+      height_mm: 5.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.75 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: adeiss-renishaw-ti64-overdenture-bars.step
+  stl: adeiss-renishaw-ti64-overdenture-bars.stl
+  render: render.png
+section_suggestion: the whole bar at full size (about 43 x 19 x 5 mm), on the T3 plate

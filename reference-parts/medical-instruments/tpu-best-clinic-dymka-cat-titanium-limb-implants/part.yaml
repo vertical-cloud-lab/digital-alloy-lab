@@ -1,0 +1,139 @@
+slug: tpu-best-clinic-dymka-cat-titanium-limb-implants
+part: Titanium intraosseous transcutaneous limb implant (Tomsk Polytechnic / BEST clinic, cat; one limb, mean size)
+catalog_id: tpu-best-clinic-dymka-cat-titanium-limb-implants
+generated_utc: '2026-12-18T11:48:03Z'
+fidelity:
+  grade: D
+  reason: 'stated: CT-based titanium implants fused to the bones with a calcium-phosphate coating, carrying an external
+    paw (S1). No dimension was found; stem, flange and post are estimated for a cat.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal 3D printing (process not named)
+material: titanium (drawn as Ti-6Al-4V)
+sources:
+  S1:
+    title: Cat with 4 frostbitten paws gets new feet made of titanium
+    org: Live Science (relaying Tomsk Polytechnic University)
+    date: '2020-01-31'
+    url: https://www.livescience.com/cat-titanium-prosthetic-paws.html
+    license: copyrighted
+    used_for: 'read in full on 2026-12-18; quotes: 3D-printed prosthetics made from titanium / a coating made of
+      calcium phosphate to help mount the titanium implants that were inserted and fused into her leg bones'
+  S2:
+    title: Frostbitten cat gets new lease on life thanks to titanium paws
+    org: Fox News
+    date: '2020-02-03'
+    url: https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet
+    license: copyrighted
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2024-04-14: paws printed in titanium, calcium phosphate
+      coating by micro-arc oxidation'
+dimensions:
+  stem_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: stem diameter, a little under the canal of a cat tibia or radius (about 6-7 mm)'
+    uncertainty: +-1.5 mm
+  stem_len:
+    value: 45.0
+    unit: mm
+    source: 'est.: intraosseous stem length'
+    uncertainty: +-15 mm
+  rib_pitch:
+    value: 5.0
+    unit: mm
+    source: 'est.: pitch of the anchoring ribs'
+    uncertainty: +-1.5 mm
+  rib_h:
+    value: 0.8
+    unit: mm
+    source: 'est.: rib height on each side'
+    uncertainty: +-0.3 mm
+  flange_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: skin-bone flange diameter'
+    uncertainty: +-4 mm
+  flange_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: flange thickness'
+    uncertainty: +-0.5 mm
+  n_flange_holes:
+    value: 8
+    unit: count
+    source: 'est.: tissue-ingrowth holes in the flange'
+    uncertainty: +-3
+  flange_hole:
+    value: 1.5
+    unit: mm
+    source: 'est.: flange hole diameter'
+    uncertainty: +-0.5 mm
+  post_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: external post diameter'
+    uncertainty: +-2 mm
+  post_len:
+    value: 22.0
+    unit: mm
+    source: 'est.: external post length carrying the paw'
+    uncertainty: +-8 mm
+  pin_hole:
+    value: 2.5
+    unit: mm
+    source: 'est.: cross-hole for pinning the printed paw to the post'
+    uncertainty: +-0.5 mm
+plausible_features:
+- a round ribbed stem (the real stems follow each cat's canal from CT)
+- an 16 mm flange with eight 1.5 mm holes at the skin line
+- a plain post with one cross-pin hole for the printed paw
+- the micro-arc oxidation coating is a surface treatment and is not modeled
+pins_down:
+- titanium, CT-based, calcium-phosphate coating, stem in the bone with an external paw (S1)
+still_guessed:
+- every dimension
+model:
+  bbox_mm:
+  - 16.0
+  - 15.995
+  - 69.0
+  volume_mm3: 2490.1
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 6.6
+  stl_triangles: 17808
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6877
+      up_axis: y
+      turn_deg: 14.0
+      footprint_mm:
+      - 22.52
+      - 68.16
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5174
+      up_axis: x
+      footprint_dia_mm: 69.19
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3006
+      up_axis: x
+      footprint_dia_mm: 69.19
+      height_mm: 16.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6877
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.688x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: tpu-best-clinic-dymka-cat-titanium-limb-implants.step
+  stl: tpu-best-clinic-dymka-cat-titanium-limb-implants.stl
+  render: render.png
+section_suggestion: the whole implant at full size

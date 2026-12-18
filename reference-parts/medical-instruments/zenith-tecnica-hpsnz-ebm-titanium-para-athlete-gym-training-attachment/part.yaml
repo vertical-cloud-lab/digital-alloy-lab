@@ -1,0 +1,138 @@
+slug: zenith-tecnica-hpsnz-ebm-titanium-para-athlete-gym-training-attachment
+part: Para-athlete gym training attachment, EBM titanium (HPSNZ / Zenith Tecnica), placeholder hook terminal
+catalog_id: zenith-tecnica-hpsnz-ebm-titanium-para-athlete-gym-training-attachment
+generated_utc: '2026-12-18T11:48:11Z'
+fidelity:
+  grade: D
+  reason: 'S1 and S2 state only that the attachment is EBM titanium (Arcam Q10plus and Q20plus) for upper-limb gym
+    training; there are no dimensions and no shape. This is a placeholder: a socket-adapter disk with a stud, a
+    stem and an open hook for a 25 mm barbell grip, all estimated. It is not a copy of the real device: D. The alloy
+    grade is not stated (Ti-6Al-4V is an estimate).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Kiwi companies build 3D printed training prosthetics for female para athletes
+    org: 3DPrint.com
+    date: '2019-04-10'
+    url: https://3dprint.com/240973/kiwi-companies-build-3d-printed-training-prosthetics-for-female-para-athletes/
+    license: copyrighted
+    used_for: maker, process, machines, purpose; photos; process and machines used; nothing on shape
+  S2:
+    title: Zenith Tecnica and HPSNZ collaborate on AM equipment for para athletes
+    org: Metal AM magazine
+    date: '2019-04-12'
+    url: https://www.metal-am.com/zenith-tecnica-and-hpsnz-collaborate-on-am-equipment-for-para-athletes/
+    license: copyrighted
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2025-10-14: EBAM titanium prosthetics for two para athletes,
+      for training'
+dimensions:
+  bar_d:
+    value: 25.0
+    unit: mm
+    source: 'est.: women''s Olympic barbell grip diameter (25 mm); S1 gives no bar, no size'
+    uncertainty: +-3 mm
+  disk_d:
+    value: 50.0
+    unit: mm
+    source: 'est.: socket-adapter disk diameter'
+    uncertainty: +-10 mm
+  disk_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: disk thickness'
+    uncertainty: +-2 mm
+  stud_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: threaded stud (socket attachment), shown as a plain cylinder'
+    uncertainty: +-3 mm
+  stud_l:
+    value: 12.0
+    unit: mm
+    source: 'est.: stud length'
+    uncertainty: +-4 mm
+  stem_d:
+    value: 20.0
+    unit: mm
+    source: 'est.: stem diameter'
+    uncertainty: +-4 mm
+  stem_l:
+    value: 36.0
+    unit: mm
+    source: 'est.: stem length'
+    uncertainty: +-10 mm
+  hook_wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: hook radial wall (C ring)'
+    uncertainty: +-2 mm
+  hook_w:
+    value: 25.0
+    unit: mm
+    source: 'est.: hook width along the bar'
+    uncertainty: +-5 mm
+  bolt_d:
+    value: 4.5
+    unit: mm
+    source: 'est.: four socket bolt holes on a 34 mm circle'
+    uncertainty: +-0.5 mm
+plausible_features:
+- 'the whole form: a disk with stud, a stem and a sideways-open C hook'
+- a 25 mm bar and a 27 mm hook bore
+- four socket bolt holes on a 34 mm circle
+pins_down:
+- EBM titanium on Arcam Q10plus and Q20plus (S1)
+- a one-off gym-training attachment for para-athletes (S1, S2)
+still_guessed:
+- the whole geometry, which S1 and S2 do not give
+- 'what it holds: a bar, a handle or a strap'
+- the alloy grade
+model:
+  bbox_mm:
+  - 50.0
+  - 50.0
+  - 93.991
+  volume_mm3: 39330.2
+  valid_solid: true
+  mass_g_in_original_material: 174.2
+  mass_g_in_AlSi10Mg: 105.0
+  stl_triangles: 2932
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.22
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 93.99
+      height_mm: 50.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3
+      up_axis: x
+      footprint_dia_mm: 96.02
+      height_mm: 50.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2204
+      up_axis: y
+      footprint_dia_mm: 94.38
+      height_mm: 50.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.3x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: zenith-tecnica-hpsnz-ebm-titanium-para-athlete-gym-training-attachment.step
+  stl: zenith-tecnica-hpsnz-ebm-titanium-para-athlete-gym-training-attachment.stl
+  render: render.png
+section_suggestion: the whole placeholder, about 50 x 50 x 94 mm; print the 6 mm disk with stem root on the D40
+  plate

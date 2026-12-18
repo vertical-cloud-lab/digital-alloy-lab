@@ -1,0 +1,196 @@
+slug: massey-ram-great-dane-titanium-radius-implant
+part: Patient-specific porous titanium radius endoprosthesis (Massey / RAM, Great Dane; 350 mm plate with a porous
+  bone-replacement body)
+catalog_id: massey-ram-great-dane-titanium-radius-implant
+generated_utc: '2026-12-18T11:08:48Z'
+fidelity:
+  grade: C
+  reason: The layout is scaled from the post-operative lateral radiograph S2 shows, set at 0.953 mm/px by the stated
+    350 mm length; the film's 3 cm marker gives 0.906 mm/px, within the 5 % that 'about 350mm' allows. That fixes
+    the plate's thickness, where the porous body starts and ends, its depth, and the positions of the fourteen screws.
+    The radiograph is 320 x 400 px, so every scaled size is good to about 1-2 mm. The widths are not in a lateral
+    view and are estimated, the honeycomb is drawn as a channel lattice at the pitch its pattern shows, and the
+    implant's bow (it follows the leg) is straightened.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 3D printing gives the dog a bone implant
+    org: RNZ
+    date: '2016-10-07'
+    url: https://www.rnz.co.nz/news/national/315090/3d-printing-gives-the-dog-a-bone-implant
+    license: copyrighted
+    used_for: 'text, photo; quotes: about 60 to 70 percent of the dog''s radius bone had to be removed / just over
+      three weeks'
+  S2:
+    title: Great Dane gets 3D printed leg (3DPrint.com)
+    org: 3DPrint.com
+    date: 2016-10
+    url: https://3dprint.com/151769/great-dane-3d-printed-leg/
+    license: copyrighted, cited only (radiograph not reproduced)
+    used_for: 'text and a post-operative lateral radiograph of the implanted limb (credited to Veterinary Specialists
+      Auckland), 320 x 400 px; quotes: It was about 350mm long / weighed about 300 grams / The implant is porous,
+      almost honey-comb structure. The radiograph is scaled here: the implant spans 367 px tip to tip, so 0.953
+      mm/px for the stated 350 mm; the film''s 3 cm marker reads 33 px (0.906 mm/px), which would make it 333 mm,
+      5 % shorter, inside the ''about'' of the statement'
+  S3:
+    title: Custom titanium implants a Kiwi first
+    org: Newshub
+    date: '2016-04-09'
+    url: https://web.archive.org/web/20241006163842/https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
+    license: copyrighted
+    used_for: 'archived copy (2024-10-06; Newshub closed in 2024) read in full; quotes: selective laser melting
+      instrument'
+  S4:
+    title: 'Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors of the mandible,
+      radius, or tibia: 12 cases (2013-2016)'
+    org: J Am Vet Med Assoc 251(5):566-579 (Bray JP et al.); abstract read via Europe PMC
+    date: '2017'
+    url: https://doi.org/10.2460/javma.251.5.566
+    license: copyrighted
+    used_for: 'abstract (figures not read); quotes: printed by means of selective laser melting in titanium-6 aluminum-4
+      vanadium alloy / 6 dogs with mandibular tumors, 5 with tumors of the distal aspect of the radius, and 1 with
+      a tumor in the distal aspect of the tibia / major complications resulted in revision of the implant or amputation
+      of the limb in 5 dogs / at least 3 of these complications were considered a consequence of faulty implant
+      design or manufacturing'
+dimensions:
+  L:
+    value: 350.0
+    unit: mm
+    source: 'S2 (stated): about 350 mm long; sets the radiograph''s scale'
+    uncertainty: +-5 %
+  mass:
+    value: 300.0
+    unit: g
+    source: 'S2 (stated): about 300 g (a check, not drawn to)'
+    uncertainty: +-10 %
+  plate_t:
+    value: 6.0
+    unit: mm
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: the plate, seen edge-on along the cranial
+      side, is 7 px thick distally (about 1 px of that is blur)'
+    uncertainty: +-1.5 mm
+  plate_w:
+    value: 20.0
+    unit: mm
+    source: 'est.: the plate''s width is not in a lateral view'
+    uncertainty: +-5 mm
+  body_x0:
+    value: 117.1
+    unit: mm
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: the porous body starts 123 px from
+      the distal tip'
+    uncertainty: +-3 mm
+  porous_x1:
+    value: 228.5
+    unit: mm
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: the honeycomb pattern ends 240 px from
+      the distal tip'
+    uncertainty: +-3 mm
+  body_x1:
+    value: 257.1
+    unit: mm
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: a solid length runs on to the first
+      proximal screw, 270 px from the tip'
+    uncertainty: +-3 mm
+  body_depth:
+    value: 20.0
+    unit: mm
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: 20-22 px from the plate''s outer face
+      to the body''s caudal face'
+    uncertainty: +-2 mm
+  body_w:
+    value: 22.0
+    unit: mm
+    source: 'est.: medio-lateral width of a giant-breed radius shaft (not in a lateral view)'
+    uncertainty: +-4 mm
+  hole_d:
+    value: 3.6
+    unit: mm
+    source: 'est.: clearance for 3.5 mm screws (the screws read 2-3 px wide, too blurred to size)'
+    uncertainty: +-0.5 mm
+  cell:
+    value: 4.8
+    unit: mm
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: the honeycomb''s dot pattern repeats
+      about every 5 px; the cell form is not resolved'
+    uncertainty: +-1.5 mm
+  pore:
+    value: 2.6
+    unit: mm
+    source: 'est.: representative pore width in a cubic channel lattice standing in for the honeycomb'
+    uncertainty: +-1 mm
+  skin:
+    value: 1.5
+    unit: mm
+    source: 'est.: dense skin over the lattice'
+    uncertainty: +-0.5 mm
+  screws:
+    value: 14
+    unit: count
+    source: 'S2''s radiograph, scaled at 0.953 mm/px from the stated 350 mm: eight screws into the carpus and metacarpus
+      at 13.2, 19.9, 39.9, 46.1, 69.9, 88, 94.7, 112.8 mm and six into the proximal radius at 257.1, 279, 295.7,
+      303.6, 318.8, 331 mm from the distal tip'
+    uncertainty: +-2 mm each
+plausible_features:
+- a 20 mm wide plate and a 22 mm wide body (no width is visible in a lateral radiograph)
+- a cubic channel lattice (4.8 mm pitch, 2.6 mm channels) standing in for the honeycomb
+- all screws on the center line, square to the plate
+- a straight implant; in the radiograph it bows about 20 mm over its length, following the leg
+pins_down:
+- overall length about 350 mm; mass about 300 g (S2); porous honeycomb; SLM titanium (S2, S4)
+- 'from the radiograph: a 6 mm plate the full length, a body 20 mm deep from 117 to 257 mm, porous to 228.5 mm,
+  eight distal and six proximal screws at measured positions'
+still_guessed:
+- plate and body widths
+- the honeycomb cell
+- screw size and angles
+- the bow and twist
+model:
+  bbox_mm:
+  - 350.0
+  - 22.0
+  - 20.0
+  volume_mm3: 67866.5
+  valid_solid: true
+  mass_g_in_original_material: 300.6
+  mass_g_in_AlSi10Mg: 181.2
+  stl_triangles: 10328
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3305
+      up_axis: y
+      turn_deg: 158.0
+      footprint_mm:
+      - 326.76
+      - 136.68
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1023
+      up_axis: z
+      footprint_dia_mm: 350.02
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0594
+      up_axis: z
+      footprint_dia_mm: 350.02
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3305
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.331x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: massey-ram-great-dane-titanium-radius-implant.step
+  stl: massey-ram-great-dane-titanium-radius-implant.stl
+  render: render.png
+section_suggestion: a 14 mm slice of the porous body with the plate (22 x 20 mm in section) standing on the D40
+  bed, full size

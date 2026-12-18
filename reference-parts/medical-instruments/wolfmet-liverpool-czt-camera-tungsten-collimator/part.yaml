@@ -1,0 +1,124 @@
+slug: wolfmet-liverpool-czt-camera-tungsten-collimator
+part: SLM tungsten parallel-hole collimator for a CZT camera (585 round 0.6 mm holes; Wolfmet / Liverpool DEPICT)
+catalog_id: wolfmet-liverpool-czt-camera-tungsten-collimator
+generated_utc: '2026-12-17T22:49:38Z'
+fidelity:
+  grade: D
+  reason: the one stated dimension is the 0.6 mm hole size (S1). The septum, hole length, active area, rim and hole
+    layout are estimated; the JINST paper was not reachable in full text.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: W
+sources:
+  S1:
+    title: Development of tungsten collimators may advance medical imaging
+    org: Imaging Technology News
+    date: '2019-09-04'
+    url: https://www.itnonline.com/article/development-tungsten-collimators-may-advance-medical-imaging
+    license: copyrighted, cited only
+    used_for: 'text: parallel-hole collimator for a CZT detector ''with an active area comprising an array of 0.6
+      mm holes''; Wolfmet SLM, alloy 90-97 % tungsten; for the DEPICT molecular-radiotherapy dosimetry imager. Photo
+      (not copied) shows a small square block'
+  S2:
+    title: Characterisation of a CZT detector for dosimetry of molecular radiotherapy (JINST 12 P03001)
+    org: University of Liverpool
+    date: '2017-03-01'
+    url: https://doi.org/10.1088/1748-0221/12/03/P03001
+    license: copyrighted, cited only
+    used_for: 'context: the CZT detector the collimator serves (abstract only; not read in full)'
+  S3:
+    title: 21 CFR 892.1100 Scintillation (gamma) camera
+    org: eCFR / US FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-892.1100
+    license: US-gov public domain
+    used_for: classification (Class I)
+dimensions:
+  hole_d:
+    value: 0.6
+    unit: mm
+    source: 'S1 text (stated): array of 0.6 mm holes'
+    uncertainty: +-0.05 mm
+  septum:
+    value: 0.3
+    unit: mm
+    source: 'est.: a septum about half the hole size, as in the Wolfmet / ICR SLM collimator (0.2 mm on 1.3 mm holes)
+      and enough to stop I-131 and Tc-99m photons at oblique angles'
+    uncertainty: +-0.1 mm
+  thickness:
+    value: 20.0
+    unit: mm
+    source: 'est.: hole length-to-diameter of about 30 for a high-resolution collimator'
+    uncertainty: +-40 %
+  active:
+    value: 20.0
+    unit: mm
+    source: 'est.: active area of a small pixelated CZT detector (20 x 20 mm class)'
+    uncertainty: +-30 %
+  rim:
+    value: 3.0
+    unit: mm
+    source: 'est.: solid rim around the hole field'
+    uncertainty: +-2 mm
+plausible_features:
+- a hexagonal hole array (S1 says an array)
+- the 0.3 mm septum
+- 20 mm length
+- square 20 mm active area, 26 mm block
+- no mounting holes or chamfers
+pins_down:
+- round 0.6 mm parallel holes in an SLM tungsten-alloy block for a CZT detector (S1)
+still_guessed:
+- septum, length and outer size
+- hole pattern and count
+- mounting features
+- alloy grade (90-97 % W)
+model:
+  bbox_mm:
+  - 26.0
+  - 26.0
+  - 20.0
+  volume_mm3: 10211.9
+  valid_solid: true
+  mass_g_in_original_material: 197.1
+  mass_g_in_AlSi10Mg: 27.3
+  stl_triangles: 149772
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.55
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 26.0
+      - 26.0
+      height_mm: 20.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.75
+      up_axis: z
+      footprint_dia_mm: 36.77
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5769
+      up_axis: x
+      footprint_dia_mm: 32.8
+      height_mm: 26.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.75
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.225 mm at 0.75 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.45 mm at 0.75 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.75x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wolfmet-liverpool-czt-camera-tungsten-collimator.step
+  stl: wolfmet-liverpool-czt-camera-tungsten-collimator.stl
+  render: render.png
+section_suggestion: the full 26 x 26 mm footprint at 11 mm height on the T3 plate

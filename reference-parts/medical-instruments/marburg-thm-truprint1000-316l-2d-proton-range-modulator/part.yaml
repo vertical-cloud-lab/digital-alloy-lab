@@ -1,0 +1,184 @@
+slug: marburg-thm-truprint1000-316l-2d-proton-range-modulator
+part: Laser-melted 316L 2D range modulator for scanned proton therapy, 19 x 19 pyramid pins (THM Giessen / GSI /
+  Marburg Ion-Beam Therapy Center; TRUMPF TruPrint 1000)
+catalog_id: marburg-thm-truprint1000-316l-2d-proton-range-modulator
+generated_utc: '2026-12-18T07:40:30Z'
+fidelity:
+  grade: B
+  reason: S1 states the pin count (19 x 19), the 3 mm pin base, the 1 mm base plate, the 3 mm walls, the overall
+    66 x 69 x 60 mm and the stopping-power factor that sets the pin height (50 mm / 5.60 = 8.93 mm). The pin profile
+    is digitized from S1's published plot (S2 fig. 7). Only the bar heights, widths and notches are estimated from
+    the photo.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: Monte Carlo simulations and dose measurements of 2D range-modulators for scanned particle therapy (Z
+      Med Phys 31 (2021) 203-214)
+    org: Simeonov, Weber, Schuy, Engenhart-Cabillic, Penchev, Durante, Zink (THM Giessen, GSI, Marburg Ion-Beam
+      Therapy Center)
+    date: '2021'
+    url: https://doi.org/10.1016/j.zemedi.2020.06.008
+    license: copyrighted (read in the thesis S2, which reprints it)
+    used_for: 'sec. 2.1-2.2: 19 x 19 pins on a 3 x 3 mm pin base, 1 mm base plate, 3 mm side walls, positioning
+      bars; 316L at 7.95 g/cm3 on a TRUMPF TruPrint 1000; steel RM 66 x 69 x 60 mm, about 7 h build; pin heights
+      scaled by a water-equivalent stopping power of 5.60; fig. 2 pin profile; fig. 4 photo'
+  S2:
+    title: Development, manufacturing and validation of 2D and 3D range-modulators for scanned particle therapy
+      (doctoral thesis, Philipps-Universitaet Marburg)
+    org: Y. Simeonov
+    date: '2024'
+    url: https://doi.org/10.17192/z2024.0170
+    license: open access thesis (cited; figures not reproduced)
+    used_for: 'fig. 7 (= S1 fig. 2): improved pin profile, height 0-50 mm water equivalent vs half pin base 0-1.5
+      mm; fig. 8 (= S1 fig. 4): photo of the steel RM with its wall and three positioning bars'
+dimensions:
+  n_pins:
+    value: 19
+    unit: per side
+    source: 'S1 sec. 2.1 (stated): 19 x 19 pins'
+    uncertainty: exact
+  pitch:
+    value: 3.0
+    unit: mm
+    source: 'S1 sec. 2.1 (stated): pin base increased to 3 mm x 3 mm'
+    uncertainty: exact (design)
+  base_plate:
+    value: 1.0
+    unit: mm
+    source: 'S1 sec. 2.1 (stated): 1 mm thick base plate'
+    uncertainty: design
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'S1 sec. 2.1 (stated): 3 mm thick side walls'
+    uncertainty: design
+  sobp_wet:
+    value: 50.0
+    unit: mm
+    source: 'S1 fig. 2 / S2 fig. 7 (stated): pin optimized for a 5 cm SOBP, 50 mm water-equivalent tall'
+    uncertainty: design
+  rsp:
+    value: 5.6
+    unit: '-'
+    source: 'S1 sec. 2.1 (stated): water-equivalent relative stopping power of 316L, 5.60, used to scale the pin
+      height'
+    uncertainty: FLUKA value
+  pin_h:
+    value: 8.93
+    unit: mm
+    source: 'computed: 50 mm / 5.60'
+    uncertainty: +-0.1 mm
+  base_half:
+    value: 1.228
+    unit: mm
+    source: 'S2 fig. 7(a), digitized: half-width at the pin foot (groove 0.54 mm wide)'
+    uncertainty: +-0.02 mm
+  tip_half:
+    value: 0.245
+    unit: mm
+    source: 'S2 fig. 7(a), digitized: flat tip, half-width 0.245 mm'
+    uncertainty: +-0.02 mm
+  overall_x:
+    value: 69.0
+    unit: mm
+    source: 'S1 sec. 2.2 (stated): steel RM 66 x 69 x 60 mm; 57 mm of pins + 2 x 3 mm walls + 2 x 3 mm side bars
+      = 69 mm (our reading of the three numbers)'
+    uncertainty: stated
+  overall_y:
+    value: 66.0
+    unit: mm
+    source: S1 sec. 2.2 (stated); 57 + 2 x 3 mm walls + 3 mm back bar = 66 mm (our reading)
+    uncertainty: stated
+  overall_z:
+    value: 60.0
+    unit: mm
+    source: 'S1 sec. 2.2 (stated): taken as the top of the center positioning bar'
+    uncertainty: stated
+  wall_h:
+    value: 10.0
+    unit: mm
+    source: 'est.: walls just above the pin tips (1 mm plate + 8.93 mm pins) as in S1 fig. 4'
+    uncertainty: +-1 mm
+  bar_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: makes the stated 66 and 69 mm add up (see overall_x, overall_y)'
+    uncertainty: +-1 mm
+  bar_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: S1 fig. 4, bar width about a tenth of the frame width'
+    uncertainty: +-2 mm
+  side_bar_h:
+    value: 42.0
+    unit: mm
+    source: 'est.: S1 fig. 4, side bars about 0.7 of the center bar''s height'
+    uncertainty: +-8 mm
+  notch:
+    value: 2.0
+    unit: mm
+    source: 'est.: S1 fig. 4, laser-alignment notch near the top of each side bar and a cross-slot on the center
+      bar'
+    uncertainty: +-1 mm
+plausible_features:
+- positioning-bar heights, widths and notches (photo, S1 fig. 4)
+- wall height just above the pin tips
+- pins as polyhedra through 17 digitized squares
+pins_down:
+- a 57 x 57 mm field of 361 pyramid pins on a 3 mm pitch, 8.9 mm tall, on a 1 mm plate (S1)
+- 'the pin profile: 2.46 mm square at the foot (0.54 mm grooves), 0.49 mm flat tip (S1 fig. 2)'
+- the 66 x 69 x 60 mm envelope and the 7 h build on a TruPrint 1000 in 316L (S1)
+still_guessed:
+- bar heights and notch shapes
+- wall height
+- any support or build-plate features
+model:
+  bbox_mm:
+  - 69.0
+  - 66.0
+  - 60.0
+  volume_mm3: 20878.7
+  valid_solid: true
+  mass_g_in_original_material: 166.0
+  mass_g_in_AlSi10Mg: 55.7
+  stl_triangles: 49260
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 69.0
+      - 66.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.25
+      up_axis: z
+      footprint_dia_mm: 89.1
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2335
+      up_axis: z
+      footprint_dia_mm: 89.1
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.25
+  fine_features:
+  - 'smallest wall 0.122 mm at 0.25 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.54 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.135 mm at 0.25 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: marburg-thm-truprint1000-316l-2d-proton-range-modulator.step
+  stl: marburg-thm-truprint1000-316l-2d-proton-range-modulator.stl
+  render: render.png
+section_suggestion: a 34 mm disk of the pin field with its 1 mm plate on the D40 plate (10 mm tall)

@@ -1,0 +1,145 @@
+slug: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade
+part: endoCupcut 17-4PH acetabular cup extraction blade insert (Endocon / Weber-KP), 54 mm long blade
+catalog_id: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade
+generated_utc: '2026-12-18T11:48:07Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the blades are 17-4PH, printed on a Concept Laser Mlab, and sized 44 to 72 mm to match the
+    cup diameter. The maker''s catalog (S4) shows the form of every insert, a block with a pin hole carrying a hook-shaped
+    blade curved in two directions, and fixes the blade''s curvature by the size label, but it gives no other dimension
+    and its images are too small to scale. Thickness, width, wrap and block are estimates: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLM)
+material: 17-4PH
+sources:
+  S1:
+    title: endoCupcut 3D printed blades (3DPrint.com article; title from URL)
+    org: 3DPrint.com
+    date: '2018-09-19'
+    url: https://3dprint.com/225348/endocupcut-3d-printed-blades/
+    license: copyrighted
+    used_for: material, machine, service bureau, blade size range, blades per build, hardness, load, cost, lead-time
+      and rejection-rate figures; size range 44-72 mm used for the blade diameter
+  S2:
+    title: additive cutting edge joint replacement surgery (GE Additive blog; title as shown in search results)
+    org: GE Additive blog
+    date: ''
+    url: https://www.ge.com/additive/blog/additive-cutting-edge-joint-replacement-surgery
+    license: copyrighted
+    used_for: search snippet only (page returned 404 when fetched)
+  S3:
+    title: Additively manufactured cutting blades enable improved medical implant extraction
+    org: Metal AM magazine
+    date: '2018-09-18'
+    url: https://www.metal-am.com/additively-manufactured-cutting-blades-enable-improved-medical-implant-extraction/
+    license: copyrighted
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2025-07-18: 17-4 PH blades on a Concept Laser Mlab Cusing
+      100R, up to fifteen blades of 44-72 mm'
+  S4:
+    title: endoCupcut - Acetabular cup cutter (product page) and endocon Product Catalog EN, pp. 18-20
+    org: endocon GmbH
+    date: read 2026-12-18
+    url: https://www.endocon.de/endocupcut.html
+    license: copyrighted, cited only
+    used_for: blade inserts by cup diameter 42 to 72 mm, short and long (art. nos.), ball heads 22 to 36 mm steel
+      and 38 to 60 mm; images of every insert (a block with a pin hole and a hook-shaped, doubly curved blade) and
+      a photo of the tool with a blade over a 38 mm ball head; the text says the double curvature lets the blade
+      cut along the cup profile
+dimensions:
+  cup_od:
+    value: 54.0
+    unit: mm
+    source: 'S4 (maker''s catalog): blade inserts are sold by cup diameter, 42 to 72 mm in 2 mm steps, each short
+      (pre-cutting) and long; S1 states 44 to 72 mm. The long 54 mm insert (art. 780942) is built'
+    uncertainty: exact (size label)
+  blade_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: thin curved blade, thick enough to take the 1.8 kN load S1 reports (S1 gives no thickness)'
+    uncertainty: +-0.7 mm
+  blade_w:
+    value: 8.0
+    unit: mm
+    source: 'est. from S4''s photo of the tool with a 38 mm ball head: the blade is about a fifth of the ball''s
+      width'
+    uncertainty: +-3 mm
+  arc_start:
+    value: 75.0
+    unit: deg
+    source: 'est.: the blade leaves the riser just on the tool side of the cup''s rim plane'
+    uncertainty: +-10 deg
+  arc_end:
+    value: 165.0
+    unit: deg
+    source: 'est. from S4''s catalog images: the long blade wraps most of the way from the rim to the pole (the
+      short pre-cutting blades stop sooner)'
+    uncertainty: +-15 deg
+  block:
+    value: 18 x 8 x 8
+    unit: mm
+    source: 'est.: the insert''s block that slides into the tool head, with a cross-pin hole (S4 images show the
+      block and the hole on every insert)'
+    uncertainty: +-4 mm
+  pin_hole:
+    value: 3.0
+    unit: mm
+    source: 'est.: cross-pin hole in the block'
+    uncertainty: +-1 mm
+plausible_features:
+- a 1.5 mm thick, 8 mm wide blade on the 27 mm radius of a 54 mm cup, wrapping from the rim to near the pole
+- an 18 x 8 x 8 mm block with a 3 mm cross-pin hole and a riser that thickens toward it
+pins_down:
+- blade sizes 42 to 72 mm following the cup diameter, short and long (S4; S1 states 44 to 72)
+- 'the form: block, riser and a doubly curved blade riding on the cup''s outer surface (S4 images)'
+- 17-4PH by LPBF (S1, S2)
+still_guessed:
+- the blade's thickness, width and wrap angle
+- the block and the pin
+- the cutting-edge form and any serration
+model:
+  bbox_mm:
+  - 57.529
+  - 8.0
+  - 23.5
+  volume_mm3: 1937.1
+  valid_solid: true
+  mass_g_in_original_material: 15.1
+  mass_g_in_AlSi10Mg: 5.2
+  stl_triangles: 1366
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.53
+      - 23.5
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6198
+      up_axis: y
+      footprint_dia_mm: 57.76
+      height_mm: 8.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3601
+      up_axis: y
+      footprint_dia_mm: 57.76
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade.step
+  stl: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade.stl
+  render: render.png
+section_suggestion: the whole insert, about 57.5 x 8 x 23.5 mm, lying on its side on the T3 plate
