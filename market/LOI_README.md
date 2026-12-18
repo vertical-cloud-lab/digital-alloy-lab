@@ -98,14 +98,12 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569's threads (#574 to #580) catalog printed parts for the Navy, land defense, fission,
-  fusion, power generation and medical devices, for a later wave of letters that can reuse this YAML, rubric and
-  e-mails. Three leads from this list: Solar Turbines (P3) for power generation (#578, which also lists its printed
-  injector); ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel Plant
-  Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576); and Norsk Titanium (P4), which
-  began deliveries on a submarine development contract in 2026, for the Navy. For implants, #579's catalog of 275
-  printed metal devices (PR #600) found printed titanium implants by searching FDA clearances for ASTM F2924, the
-  Ti-6Al-4V standard that P2, P4 and P5 cite, and F3001, so the titanium coupon data these letters ask for would
-  also serve a medical wave.
+  fusion, power generation and medical devices; a later wave of letters can reuse this YAML, rubric and e-mails. Leads
+  from this list: Solar Turbines (P3) for power generation (#578, which lists its printed injector); ATI (P2), which
+  runs a Sapphire XC for Bechtel Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576);
+  and Norsk Titanium (P4), which began deliveries on a submarine development contract in 2026, for the Navy. For
+  implants, #579's catalog (PR #600) found FDA clearances for printed titanium implants citing ASTM F2924, which P2,
+  P4 and P5 also cite, and F3001, so the same titanium coupon data would serve a medical wave.
 
 ## Alternates: keep the six anchors
 
