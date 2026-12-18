@@ -59,7 +59,7 @@ def cap_lines() -> list[str]:
         return [f"*The $35,000 hardware cap (issue 544) could not be computed here: {e}*", ""]
     r5 = lambda x: f"${round(x / 500) * 500:,.0f}"
     return [
-        f"**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, with the Ø40 and T3 beds (three sub-size E8 bars), buys about "
+        f"**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, with the shallow Ø40, tall Ø40 and T3 build modules (sub-size E8 bars in both orientations), buys about "
         f"{r5(t['now_total'])} of hardware with tax and shipping where known (${t['now_total']:,.0f}). About "
         f"{r5(t['later_hardware'])} more waits for a later budget: the monitoring, the chilled-water "
         f"loop, the Zaber upgrades and the safety items EHS hasn't asked for. BYU's own shop time stays outside the cap; bought services, such as an outside shop's EDM, count against it. "

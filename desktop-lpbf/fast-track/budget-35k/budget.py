@@ -214,12 +214,16 @@ def plan(rows, adds, live):
             raise SystemExit(f"unknown action {d['action']!r} for {d['key']}")
         out.append(row)
     for a in adds:
+        # an added line in group "later" (issue 544's build modules: the dead-leg valve set) is tracked, not bought now
+        later = a["group"] == "later"
         out.append(OrderedDict(
             kind="added line", bom_id=a["add_id"], order_list_id="", parts_csv_id=a["replaces"], section="added",
-            group="now", via=a["via"], subassembly="", description=a["item"], vendor=a["vendor"],
-            part_number=a["part_number"], qty=a["qty"], packs="", cost_listed=0.0, cost_base=MONEY(a["ext_usd"]),
-            phase="now", source=f"buy (in place of {a['replaces']})", cost_now=MONEY(a["ext_usd"]), cost_later=0.0,
-            cost_if_check_fails=0.0, decision=a["replaces"], category="substitute", when="",
+            group="later" if later else "now", via=a["via"], subassembly="", description=a["item"],
+            vendor=a["vendor"], part_number=a["part_number"], qty=a["qty"], packs="", cost_listed=0.0,
+            cost_base=MONEY(a["ext_usd"]), phase="later" if later else "now",
+            source="buy later" if later else f"buy (in place of {a['replaces']})",
+            cost_now=0.0 if later else MONEY(a["ext_usd"]), cost_later=MONEY(a["ext_usd"]) if later else 0.0,
+            cost_if_check_fails=0.0, decision=a["replaces"], category="defer" if later else "substitute", when="",
             price_status=a["price_basis"], cost_services=0.0))
     return out
 
@@ -435,7 +439,7 @@ def md_summary(t, prow):
         f"| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | "
         f"{usd(t['before_hardware_order_rows'])} | {usd(t['services_order_rows'])} |",
         f"| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | {usd(t['before_hardware_with_dec17_reads'])} | |",
-        f"| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **{usd(t['now_hardware'])}** | |",
+        f"| **Now:** bought for the first working FT-1 (the shallow Ø40, tall Ø40 and T3 modules) | **{usd(t['now_hardware'])}** | |",
         f"| + shipping known but not in the prices | {usd(t['now_shipping_known'])} | |",
         f"| + Utah sales tax, 7.45 %, on card and eBay buys ({usd(t['now_taxed_purchases'])}; ME Orders and POs are exempt) "
         f"| {usd(t['now_sales_tax'])} | |",
@@ -604,8 +608,9 @@ a little from the single prices in the sections below. Prose rounds to the neare
   - **Don't order now; these wait** (the table says until when): {later_now} from "now"; {later_soon} from
     "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** {lab}. Each has a check first (the Nilfisk's nameplate and Nilfisk's
-    written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In {part_lab}, buy
-    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+    written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests; for B1, the CB 154
+    bench and floor checks in [`../build-modules/README.md`](../build-modules/README.md#d-the-bench-and-the-60-hz-minimum)).
+    In {part_lab}, buy only what the lab doesn't have (S21: the steel cans, not the cabinet).
   - **Substituted:** {subs}: see the table.
   - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
     Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
@@ -617,10 +622,27 @@ a little from the single prices in the sections below. Prose rounds to the neare
       Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
       ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
       card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
-    - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
-      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
-      Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
-      (variant (c) in t3.md, about $33,500).
+    - **Later:** G2b (the two-cylinder header) and G2's second cylinder ($680), until the College industrial
+      hygienist clears a fourth cylinder on a header (issue 190, Oct 8: at most two cylinders in the booth, not
+      manifolded). FT-1 buys one cylinder now, its own, in the booth's third spot: ask the industrial hygienist about
+      the third cylinder now, with the Macurco OX-6 (S4) mounted before it comes in. Until the header, the T3 builds
+      one bar at a time (0.6-0.7 cylinder each).
+  - **The tall Ø40 module and the shared interface** ([`../build-modules/README.md`](../build-modules/README.md),
+    Sterling's follow-ups of Dec 17 08:31-08:35 UTC): vertical E8 sub-size bars, on the same machine as the T3's flat
+    ones. About $700 more now, paid for by the CB 154 bench in place of B1 ($769), one cylinder, the header and the
+    KMTS50E brackets (MK-15a/b) waiting:
+    - **Order soon** (ME Orders by Fri Dec 18, or the card by Jan 4): A41-A43 and A45-A53, the module plugs, port
+      seals, the drive's and ports' stock (as drawn in build-modules/cad), the tall module's stock, heaters
+      (four in its well top, as MK-03), two thermocouples, rod seals, the MK-41 hopper and a guard for its hot
+      tube (several are estimates, to be read before ordering), and the BYU piston's screw and rails at 250 and 200 mm
+      (A07, A08) in place of 200 and 150; mount the screw flipped, the BK10 and the motor at the bottom.
+    - **Later:** A40, the dead-leg valve set ($120): `ftctl` strokes the bare plate instead. A44, 162 mm risers
+      ($144), only if no bench top can take the drive's 141 x 117 mm opening. MK-15a/b and MK-15d wait with the
+      X-VSR20A and MON5.
+    - **MK-01, the deck (OSH Cut, Fri Dec 18): order it as drawn.** BYU's shop opens its Ø57 port, with the four M5
+      taps and two Ø6 dowel holes, when it makes the tall module in January, and cuts the same port in the box floor.
+    - **If the Nilfisk fails its check,** buying the vacuum puts the plan about $2,000 over, and even the Ø40 bed alone
+      about $1,000 over. So read its nameplate before ordering.
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
   - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
     stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
@@ -629,8 +651,8 @@ a little from the single prices in the sections below. Prose rounds to the neare
     another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
   - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
     in the first Digi-Key batch.
-  - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
-    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
+  - **BYU-built options** (Sterling's follow-up of 06:35 UTC): the beam dump and both boxes stay bought, and the
+    workbench is the one already in CB 154 if it passes its checks (else B1, $769). The glovebox, the cylinder stand and the lights get built later, and the copper
     cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
   - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
     buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
@@ -675,7 +697,7 @@ def compute():
     for o in on:
         on_groups[o["group_cap"]] += o["cost_now"]
     for a in adds:
-        if a["order_list_id"] not in {o["id"] for o in on}:
+        if a["order_list_id"] not in {o["id"] for o in on} and a["group"] != "later":
             on_groups[a["group"]] += MONEY(a["ext_usd"])
     t["order_list_under_cap_by_group"] = {k: round(v, 2) for k, v in on_groups.items()}
     t["order_now_total"] = round(on_groups.get("now", 0), 2)

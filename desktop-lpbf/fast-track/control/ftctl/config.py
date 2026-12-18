@@ -10,6 +10,8 @@ import math
 from dataclasses import asdict, dataclass, field, replace
 from typing import Optional, Tuple
 
+from .modules import DRIVES, MODULES, piston_window
+
 
 @dataclass
 class Gas:
@@ -35,10 +37,21 @@ class Gas:
     analyzer_t90_s: float = 30.0        # electrochemical trace cell, 90 % response (estimate; not in the Series 3000 sheet)
     analyzer_range_ppm: float = 10_000.0  # Alpha Omega Series 3000: ranges 0-1 ppm up to 0-10,000 ppm (datasheet)
     trace_open_below_pct: float = 1.5   # open the trace cell's sample valve only below this (keeps the cell out of air)
+    deadleg_below_pct: float = 1.5      # issue 544: the tall Ø40's flush strokes start once the box is below this, so
+                                        # the tube under its plate ends at the box's O2 then, not the air's
     trace_settle_s: float = 90.0        # the purge counts as done only once the cell has sampled this long (3 x
                                         # analyzer_t90_s): a cell left sealed in argon after the last vent reads low
                                         # until the box's gas reaches it (#426's second review)
     pct_t90_s: float = 15.0             # percent-range O2 transmitter on the exhaust, 0-25 % (estimate)
+    # Under the $35,000 cap (issue 544) that transmitter (G6, a second OX-6 on the exhaust) waits until after the first
+    # coupons (budget-35k/decisions.csv: "the lid opens after a timed air purge"). With pct_fitted False the
+    # supervisor opens the trace cell on time (timed_trace_open_s), strokes the tall module's tube and starts the
+    # heaters on the cell's settled reading, and vents on time (timed_vent_s), with the cell isolated.
+    pct_fitted: bool = True
+    trace_rise_ppm: float = 2000.0      # without it, a cell opened on time must read at least this before the purge
+                                        # can end: the fastest purge shows it about 5,500 ppm (test_no_pct.py), and a
+                                        # cell left sealed in argon reads tens of ppm (estimate)
+    vent_margin: float = 1.5            # the timed vent runs this many times the slow-mixing time (estimate)
     vent_flow_Lpm: float = 10.0         # slow air vent through the inlet filter after a build (estimate)
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)
     room_alarm_pct: float = 19.5        # Macurco OX-6 low alarm (OSHA oxygen-deficient atmosphere)
@@ -74,7 +87,24 @@ class Gas:
         (cad/out/checks.md with FT-1T3's parts)."""
         if bed == "t3":
             return replace(self, box_volume_L=23.6, build_flow_Lpm=86.0)
-        return replace(self)
+        return replace(self)            # 'd40', 'd25' and the tall Ø40 ('v40', issue 544): the Ø40's nozzle and flow
+
+    def timed_trace_open_s(self) -> float:
+        """No percent sensor (pct_fitted False): seconds into the purge when the trace cell opens. The fastest purge,
+        argon filling the box from the floor up through G9's diffuser (purge_mixing_factor; a stirred loop is taken
+        as perfectly mixed), has brought the box to the top of the cell's range by then, so a cell that is sampling
+        must read high before it falls. A perfectly mixed purge would leave about 5 % then, and study 3.4's slow one
+        (mixing_factor: 3x the perfect-mixing time) about 13 %: the cell saturates for a few minutes, which costs it a
+        little life, never a good reading. With the loop (#426) the simulated purge leaves it above 2 % for about 6 min,
+        so fit G6 with the loop."""
+        fastest = 1.0 if self.loop else self.purge_mixing_factor
+        return 60.0 * math.log(self.air_o2_ppm / self.analyzer_range_ppm) * fastest * self.box_volume_L / self.purge_flow_Lpm
+
+    def timed_vent_s(self) -> float:
+        """No percent sensor: the vent's length, vent_margin x the slow-mixing time (mixing_factor: study 3.4's 3x the
+        perfect-mixing time) for air coming in at vent_flow_Lpm to take the box from argon to open_o2_ppm."""
+        exchanges = math.log(self.air_o2_ppm / (self.air_o2_ppm - self.open_o2_ppm))
+        return 60.0 * self.vent_margin * exchanges * self.mixing_factor * self.box_volume_L / self.vent_flow_Lpm
 
     def with_loop(self, loop_L: float = 6.7) -> "Gas":
         """#426: the recirculating loop fitted: its tubes, trap, HEPA housings, cooler, blower and dryer add ~6.7 L
@@ -131,6 +161,12 @@ class Thermal:
         if bed == "t3":
             return replace(self, plate_JK=404.0, block_JK=616.0, plate_heater_W=200.0, block_heater_W=200.0,
                            plate_loss_WK=31.3 / 165.0, block_loss_WK=77.2 / 165.0, plate_block_WK=2.0)
+        if bed == "v40":
+            # issue 544, the tall Ø40 (build-modules/README.md; estimates until its thermal FE or a heat-up test): the
+            # Ø39.6 plate stack as the Ø40's; the "block" is the well top (2 x 50 W) and the 150 mm tube under it, which
+            # loses more down its length to the port plate; the plate's radial gap is 0.2 mm, twice the Ø40's, and the
+            # plate leaves the heated top as the build goes down, so the coupling is half the Ø40's at most
+            return replace(self, block_JK=750.0, block_loss_WK=0.45, plate_block_WK=0.45)
         return replace(self)
 
 
@@ -168,15 +204,26 @@ class Motion:
     # drags a sheet out of the slit. None: #355's moving pulse above (the T3).
     choke_s: Optional[float] = None
     move_timeout_margin_s: float = 5.0  # a move that takes this much longer than planned is a fault
+    # Issue 544: the piston drive (modules.DRIVES) and the build modules. for_bed() sets the piston's window for the
+    # bed's module (modules.piston_window) and moves to the BYU screw drive if the module needs more travel than the
+    # drive has (the tall Ø40's 120 mm). The defaults above are the X-VSR20A with the shallow Ø40.
+    drive: str = "x-vsr20a"
+    deadleg_speed: float = 20.0         # the tall Ø40's flush strokes in the purge (modules.py; bare plate, no load)
 
     def stage_x(self, x_machine: float) -> float:
         return x_machine + self.recoater_offset_mm
 
     def for_bed(self, bed: str) -> "Motion":
         """The same stage with the hopper parks and the dose of a bed FT-1 carries (PARKS, DOSE_S, CHOKE_S: 't3',
-        'd40', 'd25')."""
+        'd40', 'd25', 'v40'), and the piston's window for the bed's module (issue 544): the build start and the lowest
+        position the plate may reach, in the drive's frame. A module that needs more travel than the drive has (the
+        tall Ø40's 120 mm against the X-VSR20A's 20) takes the BYU screw drive, the only one that carries it."""
         left, right = PARKS[bed]
-        return replace(self, park_left_x=left, park_right_x=right, dose_s=DOSE_S[bed], choke_s=CHOKE_S[bed])
+        mod = MODULES[bed]
+        drive = self.drive if DRIVES[self.drive] >= mod.stroke_mm else "byu-screw"
+        start, low = piston_window(mod, DRIVES[drive])
+        return replace(self, park_left_x=left, park_right_x=right, dose_s=DOSE_S[bed], choke_s=CHOKE_S[bed],
+                       drive=drive, piston_travel_mm=DRIVES[drive], piston_build_start_mm=start, piston_min_mm=low)
 
     def x_lsm100b(self) -> "Motion":
         """FT-1V: the X-LSM100B-E03 (101.6 mm) in the 245 mm cassette, with the Ø40 bed. The CAD puts its mid-travel
@@ -190,7 +237,9 @@ class Motion:
 # Hopper parks (machine x of the hopper's center) for each bed FT-1 carries (cad/ft_model.py, CAD of 2026-12-09): the T3
 # plate's (T3["park"]: the outlet 8 mm left of the plate, the blade 1.5 mm into the overflow slot) and the Ø40's (CAD
 # v2), which the Ø25 sleeve shares: it sits in the Ø40 well and uses the Ø40's hopper with an insert in its outlet.
-PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5)}
+# Issue 544: the tall Ø40's MK-41 hopper is MK-08's outlet on a body 40 mm long in x (275 cm3: MK-08's 30 cm3 can't
+# feed a 323 g build), so each park is 10 mm further out (build-modules/README.md); stage 28.85 and 115.45 mm.
+PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5), "v40": (-41.1, 45.5)}
 
 # Vibrator on-time a spread stroke (s from switching on to the brake) for each bed, desktop-lpbf/powder-deposit.md
 # section 8 (#355's DEM, 12 V):
@@ -207,10 +256,11 @@ PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5)}
 #   plate (0.019 g a 30 um layer): 0.06 s gives the base lot «AL_D25_LAYERS» layers' worth (the same run, an estimate).
 # Set each bed's pulse per lot from the bench calibration (commission.dose_calibration: the doses weighed at several
 # pulse lengths with the lot to be used), then confirm it with bench check 3 (dose_spread_test).
-DOSE_S = {"t3": 0.15, "d40": 0.11, "d25": 0.06}
+# v40: MK-41 has MK-08's slit and lips, so it starts from the Ø40's pulse; calibrate it per lot like the others.
+DOSE_S = {"t3": 0.15, "d40": 0.11, "d25": 0.06, "v40": 0.11}
 # The heap's choke time after the brake, parked (#413): the DEM's stage started 0.24 s after the brake (0.35 s after
 # the vibrator went on), by when the arm's shaking is under 1 g and the slit has stopped. None: the moving pulse.
-CHOKE_S = {"t3": None, "d40": 0.24, "d25": 0.24}
+CHOKE_S = {"t3": None, "d40": 0.24, "d25": 0.24, "v40": 0.24}
 
 
 @dataclass
@@ -334,6 +384,9 @@ FIELDS = {
                               area=("rect",) + _T3_RECT),
     ("FT-1", "d40"): ScanField("FT-1", "d40", 106.0, "the cover-slide holder, Ø92", area=("circle", 39.8)),
     ("FT-1", "d25"): ScanField("FT-1", "d25", 106.0, "the cover-slide holder, Ø92", area=("circle", 24.8)),
+    # issue 544: the tall Ø40 has the Ø40's well top and field; its plate is Ø39.6 (0.2 mm under the Ø40's: the tube
+    # under the box runs cooler than the plate, build-modules/README.md)
+    ("FT-1", "v40"): ScanField("FT-1", "v40", 106.0, "the cover-slide holder, Ø92", area=("circle", 39.6)),
     ("FT-1V", "d40"): ScanField("FT-1V", "d40", 49.0, "the cover-slide holder, Ø44", area=("circle", 39.8)),
 }
 
@@ -367,6 +420,10 @@ class Config:
     argon_low_between_scans: bool = False
     scan_hold_s: float = 0.3            # estimate
     layer_settle_s: float = 0.5         # the nozzle's plenum refills in well under 0.1 s at 110 L/min (estimate)
+    # Issue 544 (build-modules/README.md, section D): the scan starts at least this long after the spread stroke ends,
+    # so the frame's head-to-bed mode, rung by the recoater's stop, has died down: at 33.7 Hz and 2 % damping 0.3 s
+    # leaves about a quarter of the ring (about 1 µm). Set it from the tap test's measured mode and damping.
+    scan_settle_s: float = 0.3
     camera: bool = True
     vent_after_build: bool = True
     # The lit door sign (parts.csv S7, S8; io-list S-16, S-17) is optional since 2026-12-13: the machine is Class 1
@@ -380,8 +437,8 @@ class Config:
         return json.dumps(asdict(self), indent=1, default=str)
 
     def for_bed(self, bed: str) -> "Config":
-        """FT-1 with one of its beds ('t3', 'd40', 'd25'): the gas, the heat, the hopper's parks and dose, and the
-        scan field."""
+        """FT-1 with one of its beds ('t3', 'd40', 'd25', 'v40'): the gas, the heat, the hopper's parks and dose, the
+        piston's window for the bed's module (modules.py), and the scan field."""
         return replace(self, gas=self.gas.for_bed(bed), thermal=self.thermal.for_bed(bed),
                        motion=self.motion.for_bed(bed), scan_field=scan_field("FT-1", bed))
 

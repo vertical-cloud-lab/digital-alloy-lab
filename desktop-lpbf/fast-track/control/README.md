@@ -46,7 +46,7 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   the two buttons, EMON and LASERON from every reachable state), never emits with a contact open, and none of 16
   single faults (a stuck contact, a welded output) leaves the beam on.
 - **The supervisor runs the whole build** (purge → heat → home → arm → layer loop → cool → vent → safe to open), with
-  26 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
+  27 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
   backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build (500 layers)
   in 13 s.
 - **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 3.6 min, ready at 17.2 min (the
@@ -95,7 +95,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop; the closed-loop release of each layer (§12) |
 | `envelope.py` | the closed-loop envelope (signed, hashed, narrowed never widened), the planner's proposals and their check (§12) |
 | `states.py` | the 18 states and the only transitions allowed between them |
-| `faults.py` | the 26 fault codes with how each is detected, what the supervisor does, and what acts without it |
+| `faults.py` | the 27 fault codes with how each is detected, what the supervisor does, and what acts without it |
 | `config.py` | every parameter with its source or "estimate" |
 | `scanprog.py` | reads the process worker's NPZ; RTC5 list timing (10 µs clock, delays) per layer |
 | `logger.py` | events as JSON lines while running; samples, layers, events, markers and the `/control` record in one HDF5 at the end |
@@ -141,6 +141,19 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 - **End of a build.** EMOFF, heaters off, argon at the hold flow until the plate is < 60 °C. Then argon off, trace cell
   isolated, air in through the inlet filter at ~10 L/min until the percent sensor reads ≥ 19.5 % (NIST AMMT's rule),
   then SAFE TO OPEN.
+- **Without the percent sensor** (`Gas.pct_fitted` False, `--no-pct`; issue 544). The $35,000 plan defers the
+  percent sensor (G6) until after the first coupons, so FT-1 as bought runs this way:
+  - its open 4-20 mA channel isn't a lost signal;
+  - the trace cell opens 103 s into the purge, when even the diffuser's displacement purge leaves the box at the top
+    of the cell's range, and it must then read at least 2,000 ppm or the run stops with O2_HIGH (a working cell
+    sealed in argon reads about 5,600 ppm);
+  - the heaters and the tall module's flush wait for the cell's settled, in-range reading;
+  - the vent runs a fixed 28 min (`Gas.timed_vent_s`) and then gives SAFE TO OPEN.
+
+  The cost: on a purge that mixes rather than displaces, the cell may see 5-13 % for a few minutes (about 6 min
+  above 2 % on the recirculating loop's simulated purge, so fit G6 with the loop)
+  ([`build-modules/README.md`](../build-modules/README.md#ftctl-changes-for-a-swap-done-tested)). Tests:
+  `tests/test_no_pct.py`.
 - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.
@@ -173,6 +186,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, or for 60 s in the purge (the blower feeds the trace O₂ sample, and it can't start until the argon has the box over +2 mbar), from 5 s after the blower starts; a warning otherwise | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
 | FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 | BR_RULE | a vector of the recipe (before the purge), or of a layer as released, breaking a back-reflection rule: within 15 mm of the lens axis, or marked slower than 100 mm/s (a parked beam); outward hatch too, if `BackReflection.direction` is `"enforce"` (with the default `"inward"` the supervisor turns the hatch first) (§1.5; tested in `tests/test_backref.py`) | the laser's back-reflection protection, if it has it |
+| MODULE_MISMATCH | before the purge (issue 544, `ftctl/modules.py`): the build module's ID resistor (MCC 128 channel 6) names another module than the recipe's bed, reads open or no known value, or reads nothing on the BYU screw drive; or the recipe is taller than the module builds (tested in `tests/test_modules.py`) | each plate's own stroke: driven past it, the plate lands on its port plate and the closed-loop driver's position alarm stops the motor |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at

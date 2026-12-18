@@ -36,7 +36,7 @@ def cap_check() -> int:
     bought = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] == "Services" and not byu(r))
     ok = t["now_total"] <= CAP_USD
     print("\nHardware cap (issue 544, budget-35k/):")
-    print(f"  now (first working FT-1, the Ø40 and T3 beds): ${t['now_hardware']:,.0f} hardware + ${t['now_shipping_known']:,.0f} "
+    print(f"  now (first working FT-1: the shallow Ø40, tall Ø40 and T3 modules): ${t['now_hardware']:,.0f} hardware + ${t['now_shipping_known']:,.0f} "
           f"known shipping + ${t['now_sales_tax']:,.0f} tax = ${t['now_total']:,.0f} against ${CAP_USD:,.0f}: "
           f"{'PASS' if ok else 'FAIL'} (headroom ${CAP_USD - t['now_total']:,.0f})")
     print(f"  later (deferred and upgrades): ${t['later_hardware']:,.0f}; full machine ${t['full_machine_hardware']:,.0f}; "

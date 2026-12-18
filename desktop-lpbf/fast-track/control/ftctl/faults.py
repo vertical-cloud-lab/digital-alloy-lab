@@ -37,6 +37,7 @@ class Code(str, Enum):
     FIELD_LIMIT = "FIELD_LIMIT"
     BR_RULE = "BR_RULE"                 # issue 451: a vector breaks a back-reflection rule (backref.py)
     GAS_FLOW_LOST = "GAS_FLOW_LOST"     # #426: the loop's flow over the bed, or the box pressure, lost
+    MODULE_MISMATCH = "MODULE_MISMATCH"  # issue 544: the build module in the machine doesn't suit the recipe
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -137,6 +138,13 @@ TABLE = {
                          "BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar (a hose off, "
                          "the lid open) or a room O2 alarm stops the blower, so it can't pull air in through the box; "
                          "the passive relief caps the box pressure"),
+    Code.MODULE_MISMATCH: ("issue 544 (modules.py), before the purge: the build module's plug (its ID resistor on MCC 128 "
+                           "channel 6) names another module than the recipe's bed, reads open (none plugged in) or no "
+                           "known value, or reads nothing on the BYU screw drive, whose piston window depends on the "
+                           "module; or the recipe is taller than the module builds",
+                           "nothing moves or heats: the run stops before the purge",
+                           "each plate's own stroke: driven past it, the plate lands on its port plate at the drive's "
+                           "thrust and the closed-loop driver's position alarm stops the motor"),
 }
 
 
