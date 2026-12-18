@@ -820,12 +820,15 @@ targets:
     - >-
       https://www.airandspaceforces.com/space-force-rideshare-launch-will-help-create-freight-train-to-space/
     - https://afresearchlab.com/wp-content/uploads/2019/01/Final-ESPA-Fact-Sheet-5142018.pdf
+    - https://aegisaero.com/stpsat-7/
     notes: >-
       Role only. SSC and Air & Space Forces pages were read through the lab's browser route (they refuse the runner),
-      Dec 2026. Confirmed: STPSat-7 launch, STP at Kirtland under SYD 89, Oct 2017 LDPE contract (AFRL ESPA fact sheet,
-      2018), LDPE launch on STP-3 scheduled Dec 5, 2021 (Air & Space Forces, Dec 2, 2021). Removed: 'now Northrop Grumman'
-      and 'AFRL Space Vehicles Directorate at Kirtland' (no page read states them). Open: whether STPSat-7 carries propulsion.
-      The Kirtland fact-sheet PDF returned a 403 and was not read, so nothing in the row rests on it.
+      Dec 2026. Confirmed: STPSat-7 launch, STP at Kirtland under SYD 89, Oct 2017 LDPE contract (AFRL ESPA fact
+      sheet, 2018), LDPE launch on STP-3 scheduled Dec 5, 2021 (Air & Space Forces, Dec 2, 2021). Removed: 'now
+      Northrop Grumman' and 'AFRL Space Vehicles Directorate at Kirtland' (no page read states them). Open: whether
+      STPSat-7 carries propulsion; neither SSC's launch release nor Aegis Aerospace's STPSat-7 fact sheet (Apr 2026),
+      which lists its five experiments, mentions any. The Kirtland fact-sheet PDF returned a 403 and was not read, so
+      nothing in the row rests on it.
   - part_id: P2-tank
     target: Lockheed Martin Space
     unit_or_program: Space additive manufacturing (printed titanium propellant-tank domes for the LM 2100 bus)
