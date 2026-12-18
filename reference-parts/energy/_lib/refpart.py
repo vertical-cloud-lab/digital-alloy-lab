@@ -57,7 +57,7 @@ DENSITY = {  # g/cm3, handbook values used only for mass estimates
     "Super duplex 2507": 7.80, "CP-Ti": 4.51, "Ti-6Al-4V ELI": 4.43, "NAB (C95800)": 7.64, "CuNi 90/10": 8.94,
     "Stellite 21": 8.33, "WC-Co": 14.5, "H13": 7.80, "420 stainless": 7.74, "Grade 91": 7.77, "304L": 7.93,
     "Nickel 200": 8.89, "AlSi7Mg": 2.68, "Copper": 8.94, "Haynes 214": 8.05, "IN740H": 8.07, "AISI 4140": 7.85,
-    "Ni-based (alloy not stated)": 8.2, "Steel (grade not stated)": 7.85,
+    "Ni-based (alloy not stated)": 8.2, "Steel (grade not stated)": 7.85, "Alloy 617": 8.36, "Alloy 800H": 7.94,
 }
 
 
