@@ -14,7 +14,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $34,124 of hardware, $35,074 with known shipping and the tax on card and
+- **All of it: $33,979 of hardware, $34,929 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $24,937, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
