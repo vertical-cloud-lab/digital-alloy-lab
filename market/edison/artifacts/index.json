@@ -1,0 +1,282 @@
+{
+ "p1_injectors": [
+  {
+   "id": "b0f43bc2-c5b2-40c7-bba4-2b812a8b5793",
+   "name": "pqa:docs:e4fe98ef-b97f-4db9-982b-fecb609b8e75",
+   "created_at": "2026-12-17T21:52:59.923064Z",
+   "artifact_type": null,
+   "size": 62243382,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "cae15346-5794-432c-84ea-74c6b9102c30",
+   "name": "NASA AM Qualification Framework",
+   "created_at": "2026-12-17T21:50:18.501042Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p1_injectors__nasa_am_qualification_framework.md"
+  },
+  {
+   "id": "9f51b86c-40db-4f4e-b261-60a0c464cef6",
+   "name": "Rocket Injector Alloy Landscape",
+   "created_at": "2026-12-17T21:49:40.630949Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p1_injectors__rocket_injector_alloy_landscape.md"
+  },
+  {
+   "id": "758ccbb7-8725-4129-994b-7d428378ba51",
+   "name": "NASA AM Manufacturing Comparisons",
+   "created_at": "2026-12-17T21:49:02.592197Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p1_injectors__nasa_am_manufacturing_comparisons.md"
+  },
+  {
+   "id": "e95222ba-247c-4a23-bd07-c3f74b6e07cd",
+   "name": "Engine and Injector Demand",
+   "created_at": "2026-12-17T21:48:25.129996Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p1_injectors__engine_and_injector_demand.md"
+  }
+ ],
+ "p2_tanks": [
+  {
+   "id": "c9f26018-a1b9-4dd9-ad7d-dec5c120f617",
+   "name": "pqa:docs:1fd6814e-3eef-494c-a3c5-f4bdf6429f65",
+   "created_at": "2026-12-17T21:52:58.340613Z",
+   "artifact_type": null,
+   "size": 102232489,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "2eb943b6-11c3-477d-badd-177d5d489d0e",
+   "name": "Spacecraft Propulsion Tank Demand",
+   "created_at": "2026-12-17T21:51:05.034911Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p2_tanks__spacecraft_propulsion_tank_demand.md"
+  },
+  {
+   "id": "7e602034-99f7-4275-93a6-4fbd98de23c6",
+   "name": "Conventional vs. Printed Titanium Tanks",
+   "created_at": "2026-12-17T21:50:21.328883Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p2_tanks__conventional_vs_printed_titanium_tanks.md"
+  }
+ ],
+ "p3_fuelnozzle": [
+  {
+   "id": "45dbd1ac-721a-401d-821d-02efaef312a5",
+   "name": "pqa:docs:2d79262d-4d94-4482-97dd-d2abe9ad8fd0",
+   "created_at": "2026-12-17T21:51:58.618595Z",
+   "artifact_type": null,
+   "size": 80828983,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "0d15b4ee-38eb-45ac-996f-a0a0dfbdfd6c",
+   "name": "MRO, Qualification, and Adjacent Programs",
+   "created_at": "2026-12-17T21:50:35.574223Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p3_fuelnozzle__mro_qualification_and_adjacent_programs.md"
+  },
+  {
+   "id": "b1c5237b-0dae-42d7-93a1-c45a04a3e261",
+   "name": "LEAP Production and Nozzle Demand",
+   "created_at": "2026-12-17T21:49:48.093745Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p3_fuelnozzle__leap_production_and_nozzle_demand.md"
+  },
+  {
+   "id": "1b85049c-21dd-4624-81c5-0552e2f05ace",
+   "name": "Conventional vs AM Fuel Nozzle",
+   "created_at": "2026-12-17T21:49:19.556863Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p3_fuelnozzle__conventional_vs_am_fuel_nozzle.md"
+  }
+ ],
+ "p4_airframebracket": [
+  {
+   "id": "cb9e0fde-0f86-44f9-82a4-eb6b31b01386",
+   "name": "pqa:docs:9f9c148a-1064-4f25-8555-6a2f610e36b5",
+   "created_at": "2026-12-17T21:50:31.753932Z",
+   "artifact_type": null,
+   "size": 81419793,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "33959bc1-73c3-4b76-96d6-0837b4ebe8f8",
+   "name": "AM Titanium Qualification Landscape",
+   "created_at": "2026-12-17T21:48:44.838379Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p4_airframebracket__am_titanium_qualification_landscape.md"
+  },
+  {
+   "id": "6e17fedc-e0f0-4b2b-8f59-64cbd8dba629",
+   "name": "Titanium Bracket Economics Comparison",
+   "created_at": "2026-12-17T21:48:09.383559Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p4_airframebracket__titanium_bracket_economics_comparison.md"
+  },
+  {
+   "id": "c571ecbf-2725-4558-9f25-1e059dc047e9",
+   "name": "Widebody AM Titanium Volumes",
+   "created_at": "2026-12-17T21:47:35.294976Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p4_airframebracket__widebody_am_titanium_volumes.md"
+  }
+ ],
+ "p5_sustainment": [
+  {
+   "id": "8180efc8-c4cf-41f4-90f3-dc8be19a0136",
+   "name": "pqa:docs:cb84401a-30fa-4196-8ede-1ccba110ffc2",
+   "created_at": "2026-12-17T21:53:15.111662Z",
+   "artifact_type": null,
+   "size": 109659322,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "62c29aa2-a44b-457e-9059-76448f8fd5c5",
+   "name": "AM Part Qualification Framework",
+   "created_at": "2026-12-17T21:51:34.381552Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p5_sustainment__am_part_qualification_framework.md"
+  },
+  {
+   "id": "44ea45e5-b913-4ed0-a807-2d8a54fbd184",
+   "name": "Military Aircraft Sustainment Metrics",
+   "created_at": "2026-12-17T21:51:05.395716Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p5_sustainment__military_aircraft_sustainment_metrics.md"
+  },
+  {
+   "id": "ea2b0243-eef8-4328-bbd2-49ad9e2697c4",
+   "name": "Documented AM Military Spare Parts",
+   "created_at": "2026-12-17T21:50:32.891322Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p5_sustainment__documented_am_military_spare_parts.md"
+  }
+ ],
+ "p6_rfhorns": [
+  {
+   "id": "834c705e-6112-4000-bf26-bad8eba51394",
+   "name": "pqa:docs:8af196b7-8518-4db6-bf4f-631f2764e74e",
+   "created_at": "2026-12-17T21:53:45.826651Z",
+   "artifact_type": null,
+   "size": 100946216,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "66f2628a-97fb-446d-90fc-5d6d4adb2244",
+   "name": "Space RF Qualification Matrix",
+   "created_at": "2026-12-17T21:51:24.290765Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p6_rfhorns__space_rf_qualification_matrix.md"
+  },
+  {
+   "id": "d44b503e-dc58-4de5-a919-f2a24c4bdeeb",
+   "name": "Satellite RF Manufacturing Comparison",
+   "created_at": "2026-12-17T21:50:50.367550Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p6_rfhorns__satellite_rf_manufacturing_comparison.md"
+  },
+  {
+   "id": "8a5ad4fe-9e01-40b0-899b-785bad17927e",
+   "name": "AM RF Alloy Comparison",
+   "created_at": "2026-12-17T21:50:19.404812Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p6_rfhorns__am_rf_alloy_comparison.md"
+  },
+  {
+   "id": "4a240232-da95-4539-8b0c-3e568a6e0e25",
+   "name": "Satellite Launches by Class",
+   "created_at": "2026-12-17T21:49:51.979167Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/p6_rfhorns__satellite_launches_by_class.md"
+  }
+ ],
+ "nonaero": [
+  {
+   "id": "8a59aad6-ff70-4dd4-90cc-58432e6f14df",
+   "name": "pqa:docs:bdecf9ac-8cc4-4df3-b687-d42aa8d62fad",
+   "created_at": "2026-12-17T21:53:36.542761Z",
+   "artifact_type": null,
+   "size": 83316774,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "4d6a84c1-ba7b-47d7-b363-e7a66ef3464b",
+   "name": "Metal AM Market Benchmarks",
+   "created_at": "2026-12-17T21:51:26.223076Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/nonaero__metal_am_market_benchmarks.md"
+  },
+  {
+   "id": "745428d6-bc46-4d43-ae29-af91596933a3",
+   "name": "Non-Aerospace Metal AM Comparison",
+   "created_at": "2026-12-17T21:50:59.861891Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/nonaero__non_aerospace_metal_am_comparison.md"
+  }
+ ],
+ "qual_value": [
+  {
+   "id": "26872c19-716c-48bf-ac20-309851d04878",
+   "name": "pqa:docs:698e8688-d095-44de-9cab-9b1f6e06c121",
+   "created_at": "2026-12-17T21:52:15.955795Z",
+   "artifact_type": null,
+   "size": 104899543,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "1c37dfa0-3b43-49cf-9717-df650a31bfda",
+   "name": "Qualification Acceleration and Schedule Value",
+   "created_at": "2026-12-17T21:50:34.967878Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/qual_value__qualification_acceleration_and_schedule_value.md"
+  },
+  {
+   "id": "03577493-6e6f-4499-9e80-a4b2b0c5025c",
+   "name": "AM Qualification Program Examples",
+   "created_at": "2026-12-17T21:50:01.003708Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/qual_value__am_qualification_program_examples.md"
+  },
+  {
+   "id": "5ee69598-cebd-44df-bfd0-c98d1292d957",
+   "name": "AM Qualification Cost and Duration",
+   "created_at": "2026-12-17T21:49:22.787860Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/qual_value__am_qualification_cost_and_duration.md"
+  }
+ ]
+}
