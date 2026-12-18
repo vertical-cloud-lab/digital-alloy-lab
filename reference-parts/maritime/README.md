@@ -25,6 +25,7 @@ method, tools and columns of
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` and `render.png` (isometric view and half section, with a scale bar) |
 | `_lib/` | `refpart.py` and `runbuild.py` from the aerospace repo, plus `marine_shapes.py` (propellers, impellers, flanged valve bodies, handwheels, drains); see [`_lib/SOURCE.md`](_lib/SOURCE.md) |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
+| `qa_noop_ops.py` | a check that runs every `build.py` and lists cuts that removed nothing and unions that added nothing (features that silently dropped out) |
 
 ## CAD files (STEP and STL)
 
@@ -322,6 +323,17 @@ and deck gear, and fixed two mesh problems:
   That row is updated, and the model is now a split taper bushing, from NPS's public-domain photo. Class-typical values
   for large two-stroke fuel nozzles (five holes of 0.75 to 1 mm on a tip about 15 mm across, from studies of other
   makers' nozzles) were not applied to the MAN nozzle, whose own sizes are still unpublished.
+- **Features that had dropped out** (fifth attempt). A check ran every `build.py` with CadQuery's `cut` and `union`
+  wrapped to log any step that left the volume unchanged, and a contact sheet of the 73 grade D renders was read by eye.
+  Three models had lost a feature without an error:
+  - the DDG hangar door switch bracket's M18 sensor hole, cut 6 to 13 mm behind its upright (an `XZ` workplane's normal
+    is -Y);
+  - the boiler wallbox's lens and light tube bores, blocked by the plenum's back wall;
+  - the DDG hangar door valve subplate's bolt holes (a point listed twice in one cut). It now has four M6 holes, the
+    bolt size of ISO 4401-05 (D05) valves.
+
+  All three are rebuilt and watertight. The other no-op steps are redundant channels or links buried inside larger
+  features, plus the 36 t hook's shank, kept as a second overlapping solid because OCC's fuse of the two fails.
 
 Still thin:
 
@@ -342,4 +354,5 @@ python build_catalog.py            # catalog.csv and catalog.md
 python build_gallery.py            # gallery.md
 python make_print_sections.py <slug>
 python rank_print_candidates.py
+python qa_noop_ops.py             # modeling steps that silently did nothing (a few are expected; see its docstring)
 ```

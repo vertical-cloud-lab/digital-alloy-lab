@@ -25,7 +25,7 @@ d = {
     "valve_port": Dim(10.5, "est.: D05 valve port on the mounting face", "+-1 mm"),
     "side_bore": Dim(14.0, "plausible: cross-drilled passage to the side port", "+-3 mm"),
     "side_port": Dim(21.0, "est.: counterbore for a 3/4 in side port fitting", "+-3 mm"),
-    "bolt": Dim(11.0, "est.: M10 clearance for the valve bolts", "+-1 mm"),
+    "bolt": Dim(5.0, "standard: M6 tap drill; ISO 4401-05 (D05) valves mount with four M6 bolts (tapped blind holes, 22 mm deep, est.)", "+-0.2 mm"),
     "mount": Dim(11.0, "est.: M10 clearance for plate mounting", "+-1 mm"),
 }
 v = lambda k: float(d[k].value)
@@ -53,8 +53,9 @@ for x, y, side in ports:
         cb = cq.Workplane("XZ").workplane(offset=-y_far - 8).center(x, zc).circle(v("side_port") / 2).extrude(9)
     body = body.cut(drill).cut(cb)
 # valve bolts (four, on the top face, D05-like) and two mounting holes through
-vb = [(-1.5 * px - 14, 0.0), (1.5 * px + 14, 0.0)]
-body = body.cut(cq.Workplane("XY").workplane(offset=H - 22).pushPoints(vb + [(-1.5 * px - 14, 0.0)]).circle(4.2).extrude(23))
+# (the ISO 4401-05 bolt rectangle would cross this model's side passages, so the four bolts sit just outside the port band)
+vb = [(sx * (1.5 * px + 14), sy * (py + 14)) for sx in (-1, 1) for sy in (-1, 1)]
+body = body.cut(cq.Workplane("XY").workplane(offset=H - 22).pushPoints(vb).circle(v("bolt") / 2).extrude(23))
 mh = [(-L / 2 + 8, -W / 2 + 8), (L / 2 - 8, W / 2 - 8)]
 body = body.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints(mh).circle(v("mount") / 2).extrude(H + 2))
 SHAPE = cq.Workplane("XY").add(body.val())
@@ -75,7 +76,7 @@ part = Part(
     section_axis="y", section_at=-10.0, view=(1, -1, 0.8),
     role="Mounting manifold for a hangar door operating valve on an Arleigh Burke-class destroyer (S1; ship equipment, not an aircraft part).",
     method="Nothing about the shape is published. A four-port subplate stands in: a 130 x 75 x 38 mm block with four 10.5 mm valve ports on its "
-           "top face, each cross-drilled to a 3/4 in side port, three bolt holes for the valve and two for mounting.",
+           "top face, each cross-drilled to a 3/4 in side port, four tapped M6 bolt holes for the valve and two for mounting.",
     section_suggestion="the whole subplate (130 x 75 x 38 mm) is too large for T3 in height and width; a full-size 75 x 45 x 11 mm slice through two ports and their cross-drilled passages fits T3",
     print_note="130 x 75 x 38 mm: too tall for FT-1 (11 mm on T3, 15 mm on D40). Print it at about 0.29x on T3 or a full-size slice at "
                "mid-height through the cross-drilled passages, to test clearing 14 mm internal channels of powder.",

@@ -18,7 +18,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Nothing about the shape is published. A four-port subplate stands in: a 130 x 75 x 38 mm block with four 10.5 mm valve ports on its top face, each cross-drilled to a 3/4 in side port, three bolt holes for the valve and two for mounting.
+Nothing about the shape is published. A four-port subplate stands in: a 130 x 75 x 38 mm block with four 10.5 mm valve ports on its top face, each cross-drilled to a 3/4 in side port, four tapped M6 bolt holes for the valve and two for mounting.
 
 ## Dimensions
 
@@ -32,7 +32,7 @@ Nothing about the shape is published. A four-port subplate stands in: a 130 x 75
 | `valve_port` | 10.5 mm | est.: D05 valve port on the mounting face | +-1 mm |
 | `side_bore` | 14 mm | plausible: cross-drilled passage to the side port | +-3 mm |
 | `side_port` | 21 mm | est.: counterbore for a 3/4 in side port fitting | +-3 mm |
-| `bolt` | 11 mm | est.: M10 clearance for the valve bolts | +-1 mm |
+| `bolt` | 5 mm | standard: M6 tap drill; ISO 4401-05 (D05) valves mount with four M6 bolts (tapped blind holes, 22 mm deep, est.) | +-0.2 mm |
 | `mount` | 11 mm | est.: M10 clearance for plate mounting | +-1 mm |
 
 ## What the evidence pins down
@@ -51,7 +51,7 @@ Nothing about the shape is published. A four-port subplate stands in: a 130 x 75
 
 ## Model and FT-1
 
-- Bounding box 130.0 × 75.0 × 38.0 mm, volume 334.3 cm³ (2657.9 g in 316L by handbook density; 892.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 130.0 × 75.0 × 38.0 mm, volume 332.6 cm³ (2644.1 g in 316L by handbook density; 888.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.289x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.289 (up axis z, height 38.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.246 (up axis z, height 38.0 mm)

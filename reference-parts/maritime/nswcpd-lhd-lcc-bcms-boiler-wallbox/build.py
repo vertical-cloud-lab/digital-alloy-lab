@@ -51,16 +51,14 @@ body = body.cut(cq.Workplane("XY").workplane(offset=pt + w).rect(bw - 2 * w, bh 
 body = body.cut(cq.Workplane("XY").workplane(offset=-L - 1).center(lx, 0).circle(v("lens_sleeve") / 2).extrude(L + pt + 1 + w + 1))
 body = body.cut(cq.Workplane("XY").workplane(offset=-L * 0.7 - 1).center(rx, 0).circle(v("light_sleeve") / 2).extrude(L * 0.7 + pt + 1 + w + 1))
 body = body.cut(cq.Workplane("XZ").workplane(offset=-bh / 2 - 1).center(0, pt + bd / 2).circle(v("air_port") / 2).extrude(-bh / 2 - 31 + 30))
-# lens tube and light tube (separate thin sleeves, fused to the back wall of the plenum), bores through the back wall
+# lens tube and light tube (thin sleeves fused to the back wall of the plenum): union them solid, then bore each along
+# its full length, which also opens the plenum's back wall (the hollowing cut above leaves that wall solid)
 tz0, tz1 = -L, pt + bd
-lt = cq.Workplane("XY").workplane(offset=tz0 - 0).center(lx, 0).circle(v("lens_bore") / 2 + w).extrude(tz1 - tz0)
-lt = lt.cut(cq.Workplane("XY").workplane(offset=tz0 - 1).center(lx, 0).circle(v("lens_bore") / 2).extrude(tz1 - tz0 + 2))
+lt = cq.Workplane("XY").workplane(offset=tz0).center(lx, 0).circle(v("lens_bore") / 2 + w).extrude(tz1 - tz0)
 gt = cq.Workplane("XY").workplane(offset=-L * 0.7).center(rx, 0).circle(v("light_bore") / 2 + w).extrude(pt + bd + L * 0.7)
-gt = gt.cut(cq.Workplane("XY").workplane(offset=-L * 0.7 - 1).center(rx, 0).circle(v("light_bore") / 2).extrude(pt + bd + L * 0.7 + 2))
-back = cq.Workplane("XY").workplane(offset=pt + bd - w).rect(bw, bh).extrude(w)  # back wall of the plenum
-back = back.cut(cq.Workplane("XY").center(lx, 0).circle(v("lens_bore") / 2).extrude(1000, both=True)).cut(
-    cq.Workplane("XY").center(rx, 0).circle(v("light_bore") / 2).extrude(1000, both=True))
-body = body.union(back).union(lt).union(gt)
+body = body.union(lt).union(gt)
+body = body.cut(cq.Workplane("XY").workplane(offset=tz0 - 1).center(lx, 0).circle(v("lens_bore") / 2).extrude(tz1 - tz0 + 2))
+body = body.cut(cq.Workplane("XY").workplane(offset=-L * 0.7 - 1).center(rx, 0).circle(v("light_bore") / 2).extrude(pt + bd + L * 0.7 + 2))
 bx, by = pw / 2 - 14, ph / 2 - 14
 body = body.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints([(sx * bx, sy * by) for sx in (-1, 1) for sy in (-1, 1)]).circle(v("bolt_d") / 2).extrude(pt + 2))
 SHAPE = cq.Workplane("XY").add(body.val())

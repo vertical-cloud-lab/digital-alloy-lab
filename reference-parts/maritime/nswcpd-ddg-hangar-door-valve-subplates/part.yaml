@@ -2,7 +2,7 @@ slug: nswcpd-ddg-hangar-door-valve-subplates
 part: 'Helicopter hangar door valve subplate (DDG 86, 91, 103): typical D05-size four-port hydraulic subplate (stand-in,
   316L)'
 catalog_id: nswcpd-ddg-hangar-door-valve-subplates
-generated_utc: '2026-12-18T09:24:22Z'
+generated_utc: '2026-12-18T13:53:20Z'
 fidelity:
   grade: D
   reason: S1 names the part and its cost savings only (no photo, size, alloy or process; 'metal' is not even confirmed);
@@ -62,10 +62,11 @@ dimensions:
     source: 'est.: counterbore for a 3/4 in side port fitting'
     uncertainty: +-3 mm
   bolt:
-    value: 11.0
+    value: 5.0
     unit: mm
-    source: 'est.: M10 clearance for the valve bolts'
-    uncertainty: +-1 mm
+    source: 'standard: M6 tap drill; ISO 4401-05 (D05) valves mount with four M6 bolts (tapped blind holes, 22 mm
+      deep, est.)'
+    uncertainty: +-0.2 mm
   mount:
     value: 11.0
     unit: mm
@@ -88,11 +89,11 @@ model:
   - 130.0
   - 75.0
   - 38.0
-  volume_mm3: 334323.8
+  volume_mm3: 332596.1
   valid_solid: true
-  mass_g_in_original_material: 2657.9
-  mass_g_in_AlSi10Mg: 892.6
-  stl_triangles: 3822
+  mass_g_in_original_material: 2644.1
+  mass_g_in_AlSi10Mg: 888.0
+  stl_triangles: 4830
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

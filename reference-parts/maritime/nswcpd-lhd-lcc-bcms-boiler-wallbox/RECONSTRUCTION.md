@@ -57,7 +57,7 @@ Only the function is published. A wallbox stands in: a mounting plate, a thin-wa
 
 ## Model and FT-1
 
-- Bounding box 220.0 × 185.0 × 248.0 mm, volume 821.9 cm³ (6937.0 g in IN625 by handbook density; 2194.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 220.0 × 185.0 × 248.0 mm, volume 814.4 cm³ (6873.8 g in IN625 by handbook density; 2174.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0811x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0595 (up axis y, height 185.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0811 (up axis y, height 185.0 mm)
