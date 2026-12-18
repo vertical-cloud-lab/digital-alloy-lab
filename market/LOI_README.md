@@ -116,10 +116,10 @@ then the higher value).
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Every row was read twice,** when written and again on 18 Dec against its own sources (pages that refuse the
-  runner through the lab's browser route). The second reading corrected most rows and changed five scores. All 60
-  rows are `verified`: every fact in the row was read on a source page, and open questions and the lab's own
-  proposals are marked in the notes. The SDL tank paper was read from the Internet Archive's copy, since the
-  original sits behind a bot check.
+  runner through the lab's browser route), except the two P6 rows added on 18 Dec (Tomorrow.io and MDA Space USA),
+  read once. The second reading corrected most rows and changed five scores. All 60 rows are `verified`: every fact
+  in the row was read on a source page, and open questions and the lab's own proposals are marked in the notes. The
+  SDL tank paper was read from the Internet Archive's copy, since the original sits behind a bot check.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
