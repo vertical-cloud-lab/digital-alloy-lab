@@ -1,6 +1,7 @@
 """restor3d Veritas Reverse Total Shoulder System: the standard monoblock central-post glenoid baseplate (additively
 manufactured Ti-6Al-4V with an integrally printed porous bone face, FDA 510(k) K243643; patient-specific version K253992).
-Reconstruction for issue 579 (grade D): GUDID lists "Monoblock Central Post Baseplate" in 15, 30 and 45 mm (S4), read
+Reconstruction for issue 579 (grade C: the modeled size's post length is stated in its GUDID record, S7, but not the
+baseplate's diameter): GUDID lists "Monoblock Central Post Baseplate" in 15, 30 and 45 mm (S4), read
 here as the length of the central post, and 4.75 mm peripheral screws (S4); the baseplate's diameter, thickness and
 screw pattern are not published, so the 30 mm version is modeled on a typical 28 mm reverse baseplate: a disc with a
 porous bone face (drawn solid), a printed central post with a bullet nose, four peripheral screw holes with spherical
@@ -14,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
-from refpart import Dim, Part  # noqa: E402
+from refpart import Dim, Part, Source  # noqa: E402
 import medlib  # noqa: E402
 import cadquery as cq  # noqa: E402
 
@@ -27,12 +28,16 @@ S = medlib.sources_from_catalog(SLUG, used_for={
           "screws; glenospheres 32-42 mm",
     "S5": "peripheral screw holes of the standard baseplates are machined after printing (recall notice)",
     "S6": "later line extension; nothing taken",
-})
+}, extra=(
+    Source("S7", "GUDID record 1500-1130: Veritas rTSA, Monoblock Central Post Baseplate, 30 mm", "US FDA (GUDID, via openFDA)",
+           "2026-12", "https://api.fda.gov/device/udi.json?search=version_or_model_number:%221500-1130%22",
+           "US-gov public record", "the modeled baseplate's stated 30 mm, read as its central post length; no diameter stated"),
+))
 d = {
     "plate_d": Dim(28.0, "est.: typical reverse-shoulder baseplate diameter; not published (S3, S4)", "+-3"),
     "plate_t": Dim(5.0, "est.: baseplate thickness", "+-1.5"),
-    "post_len": Dim(30.0, "S4 GUDID 1500-1130 'Monoblock Central Post Baseplate, 30 mm' (stated; read as the post "
-                          "length below the bone face)", "+-0 if the reading is right"),
+    "post_len": Dim(30.0, "S7 GUDID 1500-1130 (stated: Monoblock Central Post Baseplate, 30 mm; read as the post "
+                          "length below the bone face)", "exact"),
     "post_d": Dim(8.0, "est.: central post diameter at the plate", "+-1.5"),
     "post_tip_d": Dim(6.5, "est.: post diameter at the start of the bullet nose (slight taper)", "+-1"),
     "nose_len": Dim(4.0, "est.: bullet nose length", "+-1.5"),
@@ -86,15 +91,16 @@ part = Part(
     name="restor3d Veritas reverse shoulder, standard monoblock central-post glenoid baseplate with a 30 mm post, "
          "typical 28 mm diameter (AM Ti-6Al-4V, K243643)",
     catalog_id=SLUG, material="Ti-6Al-4V", process="additive manufacturing with an integrally printed porous surface "
-    "(S1, S2; process not named)", grade="D",
-    grade_reason="only the post length (S4) and the screw size (S4) are stated; the baseplate's diameter, thickness and "
-                 "screw pattern are typical values for the class",
+    "(S1, S2; process not named)", grade="C",
+    grade_reason="the modeled baseplate's post length is stated in its GUDID record (S7, 1500-1130: 30 mm) and the screw "
+                 "size in S4, but not the diameter; the baseplate's diameter, thickness and screw pattern are typical "
+                 "values for the class",
     sources=S, dims=d,
     plausible=["a 28 mm, 5 mm thick disc", "an 8 mm central post with a bullet nose", "four peripheral screw holes with "
                "spherical seats", "a lateral taper boss with a security-screw hole", "the porous bone face is drawn solid"],
     pins_down=["printed Ti-6Al-4V baseplate with an integrally built porous surface (S1, S2, S3)", "monoblock central "
-               "post in 15, 30 and 45 mm (S4)", "4.75 mm peripheral screws (S4)"],
-    still_guessed=["the diameter and thickness", "post diameter and nose", "screw count, positions and angles",
+               "post in 15, 30 and 45 mm (S4); the modeled 1500-1130 is the 30 mm one (S7)", "4.75 mm peripheral screws (S4)"],
+    still_guessed=["the diameter and thickness", "that the stated 30 mm is the post's length", "post diameter and nose", "screw count, positions and angles",
                    "the glenosphere taper's size", "the porous layer (not published)"],
     min_wall=1.5, min_hole=4.0, section_axis="x",
     method="Disc with a filleted lateral edge, a Morse-type taper boss on top with a central security-screw hole, a "

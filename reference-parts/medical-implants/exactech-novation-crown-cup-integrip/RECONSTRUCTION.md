@@ -1,8 +1,8 @@
-# Exactech Novation Crown Cup with InteGrip, 54 mm cluster-hole shell (additive titanium, K102975): reconstruction
+# Exactech Novation Crown Cup with InteGrip 186-01-54, 54 mm cluster-hole shell, size group 2 (additive titanium, K102975): reconstruction
 
 The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.
 
-Catalog row `exactech-novation-crown-cup-integrip` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; S2 implies EBM), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; typical shell of the class
+Catalog row `exactech-novation-crown-cup-integrip` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; S2 implies EBM), material Ti-6Al-4V. **Fidelity B**: the outer diameter of the modeled size (54 mm) is stated in its GUDID record (S4, 186-01-54); the wall, hole cluster, rim and liner taper are estimates for the class
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `exactech-novation-crown-cup-integrip.step`, `exactech-novation-crown-cup-integrip.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -15,18 +15,19 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [510(k) summary K102975, Novation Crown Cup with InteGrip Acetabular Shell, Cluster-Hole](https://www.accessdata.fda.gov/cdrh_docs/pdf10/K102975.pdf) (US FDA (510(k) summary), 2010-11-05) | US-gov public record | additive titanium alloy (ISO 5832-3), cluster-hole shell |
 | S2 | [510(k) summary K112898, Delta TT cups (cross-reference to Exactech EBM)](https://www.accessdata.fda.gov/cdrh_docs/pdf11/K112898.pdf) (US FDA (510(k) summary), 2012-12-21) | US-gov public record | Lima's summary says its EBM technique equals this device's |
 | S3 | [510(k) summary K140669 (cross-reference)](https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140669.pdf) (US FDA (510(k) summary), 2014-12-11) | US-gov public record | cross-reference |
+| S4 | [GUDID record 186-01-54: Novation, Group 2; Outer Diameter=54 Millimeter](https://api.fda.gov/device/udi.json?search=version_or_model_number:%22186-01-54%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | outer diameter of the modeled size (54 mm, size group 2); filed under K102975, the 510(k) of the Novation Crown Cup with InteGrip cluster-hole shell (the series 186-01-48 to 186-01-68 runs 48-68 mm) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-Typical hemispherical shell (estimates); porous exterior drawn solid. Five radial holes on one arc 45 deg from the pole, 36 deg apart; the build checks that neighbors keep at least 1.5 mm of metal between them at the inner surface.
+Hemispherical shell at the 54 mm OD stated for 186-01-54 (S4); wall, rim and holes are estimates for the class, and the porous exterior is drawn solid. Five radial holes on one arc 45 deg from the pole, 36 deg apart; the build checks that neighbors keep at least 1.5 mm of metal between them at the inner surface.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `od` | 54 mm | est.: typical mid size; no Novation Crown Cup dimensions are in S1-S3 | +-8 |
+| `od` | 54 mm | S4 GUDID 186-01-54 (stated: Outer Diameter=54 Millimeter, Group 2) | exact |
 | `wall` | 5 mm | est.: comparable additive shells measure 5-6.4 mm overall | +-1 |
 | `n_holes` | 5 count | est.: cluster-hole shell, five holes on the superior side | +-2 |
 | `hole_polar` | 45 deg | est.: the cluster sits on one arc 45 deg from the pole; layout not published | +-10 |
@@ -39,13 +40,15 @@ Typical hemispherical shell (estimates); porous exterior drawn solid. Five radia
 
 ## What the evidence pins down
 
+- OD 54 mm (S4 GUDID 186-01-54: Outer Diameter=54 Millimeter, Group 2)
 - additive titanium alloy, cluster-hole design (S1)
 
 ## Still guessed
 
-- every dimension
+- wall, rim band and liner taper
+- hole count and positions of the cluster
 - porous structure
-- **Plausible, not from evidence:** 54 mm OD, 5 mm wall
+- **Plausible, not from evidence:** 5 mm wall
 - **Plausible, not from evidence:** five cluster holes on one arc, 36 deg apart, with about 2.7 mm of metal between neighbors at the inner surface
 - **Plausible, not from evidence:** liner taper band and scallops
 
@@ -66,11 +69,3 @@ The shell does not fit FT-1 at full size. Print the polar cap as a full-size sec
 ## Regulatory route
 
 - Regulator: FDA 510(k) K102975 (2010-11-05)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 14 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

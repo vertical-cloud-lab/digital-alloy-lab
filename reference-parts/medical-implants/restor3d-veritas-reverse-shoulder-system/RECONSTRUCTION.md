@@ -2,7 +2,7 @@
 
 The scapular half of a reverse total shoulder: the post and peripheral screws fix it in the glenoid, bone grows into its porous back, and it carries the CoCr glenosphere that the humeral insert articulates on.
 
-Catalog row `restor3d-veritas-reverse-shoulder-system` in [`../catalog.md`](../catalog.md). Process additive manufacturing with an integrally printed porous surface (S1, S2; process not named), material Ti-6Al-4V. **Fidelity D**: only the post length (S4) and the screw size (S4) are stated; the baseplate's diameter, thickness and screw pattern are typical values for the class
+Catalog row `restor3d-veritas-reverse-shoulder-system` in [`../catalog.md`](../catalog.md). Process additive manufacturing with an integrally printed porous surface (S1, S2; process not named), material Ti-6Al-4V. **Fidelity C**: the modeled baseplate's post length is stated in its GUDID record (S7, 1500-1130: 30 mm) and the screw size in S4, but not the diameter; the baseplate's diameter, thickness and screw pattern are typical values for the class
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `restor3d-veritas-reverse-shoulder-system.step`, `restor3d-veritas-reverse-shoulder-system.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -18,6 +18,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S4 | [GUDID records for Veritas rTSA (openFDA UDI API)](https://api.fda.gov/device/udi.json?search=brand_name:"Veritas rTSA") (US FDA / NLM GUDID, 2026-12) | US-gov public record | GUDID 1500-1130 'Monoblock Central Post Baseplate, 30 mm' (post length); 4.75 mm locking and compression screws; glenospheres 32-42 mm |
 | S5 | [FDA medical device recall record, Veritas standard glenoid baseplates](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=221495) (US FDA, 2026) | US-gov public record | peripheral screw holes of the standard baseplates are machined after printing (recall notice) |
 | S6 | [510(k) summary K260556, Veritas Shoulder System (hemiarthroplasty line extension)](https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260556.pdf) (US FDA (510(k) summary), 2026-07-01) | US-gov public record | later line extension; nothing taken |
+| S7 | [GUDID record 1500-1130: Veritas rTSA, Monoblock Central Post Baseplate, 30 mm](https://api.fda.gov/device/udi.json?search=version_or_model_number:%221500-1130%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | the modeled baseplate's stated 30 mm, read as its central post length; no diameter stated |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -31,7 +32,7 @@ Disc with a filleted lateral edge, a Morse-type taper boss on top with a central
 |---|---|---|---|
 | `plate_d` | 28 mm | est.: typical reverse-shoulder baseplate diameter; not published (S3, S4) | +-3 |
 | `plate_t` | 5 mm | est.: baseplate thickness | +-1.5 |
-| `post_len` | 30 mm | S4 GUDID 1500-1130 'Monoblock Central Post Baseplate, 30 mm' (stated; read as the post length below the bone face) | +-0 if the reading is right |
+| `post_len` | 30 mm | S7 GUDID 1500-1130 (stated: Monoblock Central Post Baseplate, 30 mm; read as the post length below the bone face) | exact |
 | `post_d` | 8 mm | est.: central post diameter at the plate | +-1.5 |
 | `post_tip_d` | 6.5 mm | est.: post diameter at the start of the bullet nose (slight taper) | +-1 |
 | `nose_len` | 4 mm | est.: bullet nose length | +-1.5 |
@@ -49,12 +50,13 @@ Disc with a filleted lateral edge, a Morse-type taper boss on top with a central
 ## What the evidence pins down
 
 - printed Ti-6Al-4V baseplate with an integrally built porous surface (S1, S2, S3)
-- monoblock central post in 15, 30 and 45 mm (S4)
+- monoblock central post in 15, 30 and 45 mm (S4); the modeled 1500-1130 is the 30 mm one (S7)
 - 4.75 mm peripheral screws (S4)
 
 ## Still guessed
 
 - the diameter and thickness
+- that the stated 30 mm is the post's length
 - post diameter and nose
 - screw count, positions and angles
 - the glenosphere taper's size
@@ -82,11 +84,3 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K243643 (2025-05-19); K253992 (2026-05-07)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/plate-and-post-root-15mm.stl` ([preview](print/plate-and-post-root-15mm.png)) | 28 x 28 x 14.7 | D40 | the baseplate at full size with its central boss and the first 5.7 mm of the post, printed bone face down: the plate's screw seats and the post's root |

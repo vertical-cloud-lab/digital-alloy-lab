@@ -1,8 +1,8 @@
-# Zimmer Biomet G7 OsseoTi acetabular shell, 54 mm multi-hole (additive Ti-6Al-4V, K140669): reconstruction
+# Zimmer Biomet G7 OsseoTi acetabular shell 110010245, 54 mm (shell size F), drawn multi-hole (additive Ti-6Al-4V, K140669): reconstruction
 
 The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.
 
-Catalog row `zimmer-biomet-g7-osseoti-acetabular-shell` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; 2014 summary names no energy source), material Ti-6Al-4V. **Fidelity D**: no shell dimensions are published; the envelope is a typical shell of the class, the lattice numbers are marketing values
+Catalog row `zimmer-biomet-g7-osseoti-acetabular-shell` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; 2014 summary names no energy source), material Ti-6Al-4V. **Fidelity B**: the outer diameter of the modeled size (54 mm, shell size F) is stated in its GUDID record (S4, 110010245); the wall, porous layer and hole layout are estimates, and the lattice numbers are marketing values
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `zimmer-biomet-g7-osseoti-acetabular-shell.step`, `zimmer-biomet-g7-osseoti-acetabular-shell.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -15,18 +15,19 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [510(k) summary K140669, G7 OsseoTi Acetabular Shells](https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140669.pdf) (US FDA (510(k) summary), 2014-12-11) | US-gov public record | Ti-6Al-4V per ASTM F2924, limited-hole and multi-hole designs |
 | S2 | [OsseoTi Porous Metal Technology](https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html) (Zimmer Biomet, 2024) | copyrighted, cited only | OsseoTi pore 475 um, porosity 70 % (marketing) |
 | S3 | [510(k) summary K253515, OSS OsseoTi Sleeves and Augments](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253515.pdf) (US FDA (510(k) summary), 2026-08-24) | US-gov public record | later OsseoTi change: 1.5 mm layer (related device) |
+| S4 | [GUDID record 110010245: G7 OsseoTi Acetabular Shell, 54MM SHELL SIZE F LINER SIZE](https://api.fda.gov/device/udi.json?search=version_or_model_number:%22110010245%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | outer diameter of the modeled size (54 mm shell, liner size F), filed under K140669; the record does not say whether 110010245 is the limited-hole or the multi-hole design (G7 OsseoTi shells are listed in two parallel 42-80 mm series, 110010239-258 and 110010259-278) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-Typical hemispherical shell: 54 mm OD, 5.0 mm wall, six radial holes in two rings of three (28 and 55 deg from the pole, the rings offset 60 deg), all estimates for the class; the build checks that neighboring holes keep at least 1.5 mm of metal between them at the inner surface.
+Hemispherical shell at the 54 mm OD stated for 110010245 (S4), with a 5.0 mm wall and six radial holes in two rings of three (28 and 55 deg from the pole, the rings offset 60 deg), the wall and holes estimates for the class; the build checks that neighboring holes keep at least 1.5 mm of metal between them at the inner surface.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `od` | 54 mm | est.: typical mid size; no G7 dimensions are published (S1 lists only sizes by name) | +-8 |
+| `od` | 54 mm | S4 GUDID 110010245 (stated: 54MM SHELL SIZE F LINER SIZE) | exact |
 | `wall` | 5 mm | est.: comparable additive shells measure 5-6.4 mm overall (Trident II 4.96 mm, Delta TT 5.97 mm) | +-1 |
 | `porous_layer` | 1.5 mm | est.: S3 gives 1.5 mm for the related OsseoTi sleeve layer; not for this shell | +-0.7 |
 | `n_holes` | 6 count | est.: multi-hole variant; count not published | +-3 |
@@ -40,14 +41,15 @@ Typical hemispherical shell: 54 mm OD, 5.0 mm wall, six radial holes in two ring
 
 ## What the evidence pins down
 
+- OD 54 mm (S4 GUDID 110010245: 54MM SHELL SIZE F LINER SIZE)
 - Ti-6Al-4V (S1)
 - OsseoTi pore 475 um and porosity 70 % (S2, marketing)
 
 ## Still guessed
 
-- every dimension of the shell
-- hole count and positions
-- **Plausible, not from evidence:** 54 mm OD, 5 mm wall
+- wall, porous-layer thickness, rim band and liner taper
+- hole count and positions, and whether 110010245 is the limited-hole or the multi-hole design
+- **Plausible, not from evidence:** 5 mm wall
 - **Plausible, not from evidence:** six holes in two rings of three spread over the dome (the multi-hole layout is not published), at least 1.5 mm of metal between neighbors at the inner surface
 - **Plausible, not from evidence:** liner taper band and scallops
 - **Plausible, not from evidence:** porous layer drawn solid in the envelope
@@ -83,11 +85,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.85 x 1.85 x 1.85 mm, strut 0.283 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.1 %, pore size 476 um (mean local thickness), largest sphere 840 um, mean void intercept 809 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 6.5] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.283 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.476 mm full size: near FT-1's resolution (< 0.8 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 14 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

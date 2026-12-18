@@ -1,6 +1,7 @@
 """Paragon 28 TITAN 3-D Wedge System, Cotton 6 mm wedge (Ti-6Al-4V per ASTM F2924, powder bed fusion; FDA 510(k)
 K162241, K231496).
-Reconstruction for issue 579 (grade D): GUDID (S4) states only the correction height of each wedge (Cotton 5, 6, 7 and
+Reconstruction for issue 579 (grade C: the modeled size's thickness is stated in its GUDID record, S7, but not its
+footprint): GUDID (S4, S7) states only the correction height of each wedge (Cotton 5, 6, 7 and
 8 mm; Evans Small and Large 6-12 mm), so the 6 mm thick end is stated and the footprint is a typical medial-cuneiform
 size (est.). The brochure (S2 p. 2) shows the features drawn here: a taper from the thick dorsal end to the thin plantar
 end, spikes on both bone faces, a smooth back face and a central opening that passes a 3.5 or 4.0 mm Mini-Monster
@@ -18,7 +19,7 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
-from refpart import Dim, Part  # noqa: E402
+from refpart import Dim, Part, Source  # noqa: E402
 import medlib  # noqa: E402
 
 SLUG = HERE.name
@@ -29,9 +30,13 @@ S = medlib.sources_from_catalog(SLUG, used_for={
     "S3": "technique guide: Cotton 5-8 mm and Evans 6-12 mm corrections; smooth back, spikes, tapered nose and an "
           "alignment hole on the Cotton wedge; the Evans opening lies between two legs and passes the screw",
     "S4": "GUDID P03-COT-1006-S 'TITAN 3-D Wedge, Cotton, 6mm': the modeled size (thick-end height)",
-})
+}, extra=(
+    Source("S7", "GUDID record P03-COT-1006-S: TITAN 3-D Wedge, Cotton, 6mm, Sterile", "US FDA (GUDID, via openFDA)",
+           "2026-12", "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22P03-COT-1006-S%22",
+           "US-gov public record", "thickness (6 mm correction height) of the modeled Cotton wedge; no footprint stated"),
+))
 d = {
-    "t_big": Dim(6.0, "S4 GUDID P03-COT-1006-S (stated 6 mm; the correction height at the dorsal end)", "+-0.2"),
+    "t_big": Dim(6.0, "S7 GUDID P03-COT-1006-S (stated: Cotton, 6mm; the correction height at the dorsal end)", "exact"),
     "t_small": Dim(1.5, "est.: thin plantar edge of an opening wedge, about a quarter of the dorsal height", "+-1"),
     "L": Dim(18.0, "est.: dorsal-to-plantar depth, a typical medial-cuneiform osteotomy (research hints)", "+-3"),
     "W": Dim(14.0, "est.: width across the cuneiform (research hints)", "+-3"),
@@ -63,14 +68,15 @@ body = body.cut(cq.Workplane("YZ").circle(D["align_d"] / 2).extrude(-2.5).transl
 part = Part(
     slug=SLUG, name="Paragon 28 TITAN 3-D Wedge, Cotton 6 mm (P03-COT-1006-S; AM Ti-6Al-4V)",
     catalog_id=SLUG, material="Ti-6Al-4V", process="powder bed fusion (inferred from ASTM F2924; process not named)",
-    grade="D",
-    grade_reason="only the 6 mm correction height is stated (S4); the footprint is a typical medial-cuneiform size "
-                 "and the shape follows the brochure's description (S2)",
+    grade="C",
+    grade_reason="the thickness (6 mm correction height) is stated in the modeled size's GUDID record (S7, "
+                 "P03-COT-1006-S), but not the footprint, which is a typical medial-cuneiform size; the shape follows "
+                 "the brochure's description (S2)",
     sources=S, dims=d,
     plausible=["18 x 14 mm footprint", "thin-end height", "opening size and its open plantar end",
                "spike size and pitch", "inserter thread and alignment hole sizes",
                "the open scaffold is drawn solid in the envelope"],
-    pins_down=["Cotton wedge, 6 mm correction (S4)", "taper, spikes on both faces, smooth back face, tapered nose, "
+    pins_down=["Cotton wedge, 6 mm correction (S7 GUDID P03-COT-1006-S; S4)", "taper, spikes on both faces, smooth back face, tapered nose, "
                "central screw opening for a 3.5 or 4.0 mm screw, alignment hole, inserter threaded onto the back "
                "(S2, S3)", "Ti-6Al-4V per ASTM F2924 (S1)"],
     still_guessed=["footprint and thin-end height", "whether the Cotton's opening is open at the nose like the "

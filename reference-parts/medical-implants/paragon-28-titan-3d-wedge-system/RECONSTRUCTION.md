@@ -2,7 +2,7 @@
 
 Holds a Cotton (medial cuneiform, dorsal opening) osteotomy open for flatfoot correction in place of an allograft wedge, with bone growing into it; a screw can pass through its opening across the osteotomy.
 
-Catalog row `paragon-28-titan-3d-wedge-system` in [`../catalog.md`](../catalog.md). Process powder bed fusion (inferred from ASTM F2924; process not named), material Ti-6Al-4V. **Fidelity D**: only the 6 mm correction height is stated (S4); the footprint is a typical medial-cuneiform size and the shape follows the brochure's description (S2)
+Catalog row `paragon-28-titan-3d-wedge-system` in [`../catalog.md`](../catalog.md). Process powder bed fusion (inferred from ASTM F2924; process not named), material Ti-6Al-4V. **Fidelity C**: the thickness (6 mm correction height) is stated in the modeled size's GUDID record (S7, P03-COT-1006-S), but not the footprint, which is a typical medial-cuneiform size; the shape follows the brochure's description (S2)
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `paragon-28-titan-3d-wedge-system.step`, `paragon-28-titan-3d-wedge-system.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
@@ -18,6 +18,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S4 | [GUDID records for TITAN 3-D Wedge System (openFDA UDI API)](https://api.fda.gov/device/udi.json?search=brand_name:"TITAN 3-D Wedge System") (US FDA / NLM GUDID, 2026-12) | US-gov public record | GUDID P03-COT-1006-S 'TITAN 3-D Wedge, Cotton, 6mm': the modeled size (thick-end height) |
 | S5 | [510(k) summary K231496, TITAN 3-D Wedge System](https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231496.pdf) (US FDA (510(k) summary), 2023-08-22) | US-gov public record | MR safety testing for the same wedges |
 | S6 | [Paragon 28 launches 12 titanium wedges to address flatfoot deformities](https://www.odtmag.com/contents/view_breaking-news/2017-04-07/paragon-28-launches-12-titanium-wedges-to-address-flatfoot-deformities/) (ODT Magazine, 2017-04-07) | copyrighted, cited only | Launch news |
+| S7 | [GUDID record P03-COT-1006-S: TITAN 3-D Wedge, Cotton, 6mm, Sterile](https://api.fda.gov/device/udi.json?search=version_or_model_number:%22P03-COT-1006-S%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | thickness (6 mm correction height) of the modeled Cotton wedge; no footprint stated |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -29,7 +30,7 @@ medlib.wedge (thin plantar end at -x, thick dorsal end at +x) with a U-shaped op
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `t_big` | 6 mm | S4 GUDID P03-COT-1006-S (stated 6 mm; the correction height at the dorsal end) | +-0.2 |
+| `t_big` | 6 mm | S7 GUDID P03-COT-1006-S (stated: Cotton, 6mm; the correction height at the dorsal end) | exact |
 | `t_small` | 1.5 mm | est.: thin plantar edge of an opening wedge, about a quarter of the dorsal height | +-1 |
 | `L` | 18 mm | est.: dorsal-to-plantar depth, a typical medial-cuneiform osteotomy (research hints) | +-3 |
 | `W` | 14 mm | est.: width across the cuneiform (research hints) | +-3 |
@@ -46,7 +47,7 @@ medlib.wedge (thin plantar end at -x, thick dorsal end at +x) with a U-shaped op
 
 ## What the evidence pins down
 
-- Cotton wedge, 6 mm correction (S4)
+- Cotton wedge, 6 mm correction (S7 GUDID P03-COT-1006-S; S4)
 - taper, spikes on both faces, smooth back face, tapered nose, central screw opening for a 3.5 or 4.0 mm screw, alignment hole, inserter threaded onto the back (S2, S3)
 - Ti-6Al-4V per ASTM F2924 (S1)
 

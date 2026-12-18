@@ -1,5 +1,5 @@
-"""TxTi IBF System, AXTi Titanium Stand-Alone ALIF System, TxTiHA IBF and AxTiHA...: anterior lumbar interbody cage (Additive manufacturing (powder bed fusion type not stated); FDA 510(k), Class II: K182139 (2019-06-21, product code OVD, 21 CFR 888.3080, AXTi Titanium Stand-Alone ALIF System); K183064...).
-Reconstruction for issue 579, grade C: the modeled size's width, height and lordosis are stated in its GUDID record (S8, AxTiHA AXTi143614), but not its anterior-posterior depth; windows, teeth, holes and the integrated screw holes are plausible or not modeled.
+"""TxTi IBF System, AXTi Titanium Stand-Alone ALIF System, TxTiHA IBF and AxTiHA...: the TxTi/TxTiHA transforaminal lumbar interbody cage is modeled (Additive manufacturing (powder bed fusion type not stated); FDA 510(k), Class II: K182139 (2019-06-21, product code OVD, 21 CFR 888.3080, AXTi Titanium Stand-Alone ALIF System); K183064...).
+Reconstruction for issue 579, grade B: the modeled TxTiHA size's width, height, length and lordosis are stated in its GUDID record (S8, TXT10122810); windows, teeth, holes and the outline are plausible or not modeled.
 Written by _research/gen_wave3_builds.py from the research row's hints; edit freely (the generator keeps an existing build.py).
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py <slug>)
 """
@@ -13,33 +13,33 @@ import medlib  # noqa: E402
 
 SLUG = HERE.name
 S = medlib.sources_from_catalog(SLUG, extra=(
-    Source("S8", "GUDID record AXTi143614: AxTiHA, Ti 6Al 4V (ELI); Hydroxyapatite (sterile; sizes Height 14 mm, Width 36 mm, Angle 14 deg)", "US FDA (GUDID, via openFDA)", "2026-12",
-           "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22AXTi143614%22",
-           "US-gov public record", "width (36 mm, drawn as the medial-lateral footprint L), height (14 mm) and lordosis (14 deg) of the modeled size, from the record's structured device sizes; the record states no anterior-posterior depth"),
+    Source("S8", "GUDID record TXT10122810: TxTiHA, Ti 6Al 4V (ELI); Hydroxyapatite (sterile; sizes Width 10 mm, Height 12 mm, Length 28 mm, Angle 10 deg)", "US FDA (GUDID, via openFDA)", "2026-12",
+           "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22TXT10122810%22",
+           "US-gov public record", "width (10 mm), height (12 mm), length (28 mm) and lordosis (10 deg) of the modeled TxTiHA size, from the record's structured device sizes; TxTiHA is the HA-coated version of the TxTi printed titanium TLIF cage (S2, S3)"),
 ))
 d = {
-    "L": Dim(36, "S8 GUDID AXTi143614 (stated: Width 36 mm, the medial-lateral footprint)", "exact"),
-    "W": Dim(27, "est.: anterior-posterior depth, not in the GUDID record; a typical ALIF depth for a 36 mm wide cage", "+-20 %"),
-    "lordosis": Dim(14, "S8 GUDID AXTi143614 (stated: Angle 14 deg)", "exact", unit="deg"),
-    "H": Dim(14, "S8 GUDID AXTi143614 (stated: Height 14 mm; drawn as the tallest, anterior height)", "exact"),
+    "L": Dim(28, "S8 GUDID TXT10122810 (stated: Length 28 mm)", "exact"),
+    "W": Dim(10, "S8 GUDID TXT10122810 (stated: Width 10 mm)", "exact"),
+    "lordosis": Dim(10, "S8 GUDID TXT10122810 (stated: Angle 10 deg)", "exact", unit="deg"),
+    "H": Dim(12, "S8 GUDID TXT10122810 (stated: Height 12 mm; drawn as the tallest height)", "exact"),
     "tooth_pitch": Dim(1.5, "est.: endplate teeth", "+-0.4"),
     "tooth_depth": Dim(0.5, "est.", "+-0.2"),
 }
 D = {k: float(v.value) for k, v in d.items()}
-body, h_low = medlib.cage_from_dims("alif", D["L"], D["W"], D["H"], D["lordosis"],
+body, h_low = medlib.cage_from_dims("bullet", D["L"], D["W"], D["H"], D["lordosis"],
                                      tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"])
 part = Part(
-    slug=SLUG, name="AxTiHA Stand-Alone ALIF AXTi143614: anterior lumbar interbody cage, 36 x 27 mm (depth est.), 14 mm tall, 14 deg (3D-printed Ti-6Al-4V ELI, HA coated)",
+    slug=SLUG, name="TxTiHA IBF TXT10122810: TLIF interbody cage, 28 x 10 mm, 12 mm tall, 10 deg (3D-printed Ti-6Al-4V ELI, HA coated)",
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Additive manufacturing (powder bed fusion type not stated)",
-    grade="C", grade_reason="the modeled size's width, height and lordosis are stated in its GUDID record (S8, AxTiHA AXTi143614), but not its anterior-posterior depth; windows, teeth, holes and the integrated screw holes are plausible or not modeled",
+    grade="B", grade_reason="the modeled TxTiHA size's width, height, length and lordosis are stated in its GUDID record (S8, TXT10122810); windows, teeth, holes and the outline are plausible or not modeled",
     sources=S, dims=d,
     plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
-    pins_down=["L 36 (S8 GUDID AXTi143614: Width 36 mm)", "H 14 (S8: Height 14 mm)", "lordosis 14 deg (S8: Angle 14 deg)"],
-    still_guessed=["W (anterior-posterior depth)", "window sizes and positions", "tooth form", "inserter thread", "porous lattice", "integrated screw holes (not modeled)", "whether 14 mm is the anterior height"],
+    pins_down=["L 28 (S8 GUDID TXT10122810: Length 28 mm)", "W 10 (S8: Width 10 mm)", "H 12 (S8: Height 12 mm)", "lordosis 10 deg (S8: Angle 10 deg)", "the TxTi TLIF cage is the modeled variant; the AxTi/AxTiHA stand-alone ALIF cages are not modeled"],
+    still_guessed=["outline (drawn as a straight bullet-nosed TLIF cage)", "window sizes and positions", "tooth form", "inserter thread", "porous lattice", "the lordosis direction (drawn along the length) and whether 12 mm is the tallest height"],
     min_wall=0.6, min_hole=3.0, section_axis="x",
-    method="Generated by `_research/gen_wave3_builds.py`: a D-shaped (ALIF) outline extruded and cut by a lordosis wedge (`medlib.cage_from_dims`), with a graft window, endplate teeth and an inserter hole.",
+    method="Generated by `_research/gen_wave3_builds.py`, then switched to the TxTi TLIF cage: a straight bullet-nosed outline extruded and cut by a lordosis wedge (`medlib.cage_from_dims`), with a graft window, endplate teeth and an inserter hole.",
     print_note="{fit} Lay it on an endplate; the teeth, the graft window and any screw holes are the features to check.",
-    role="Placed from the front of the abdomen into a lumbar disc space (anterior lumbar interbody fusion) to restore disc height and lordosis and hold bone graft until the vertebrae fuse.",
+    role="Placed from the back through one side (transforaminal lumbar interbody fusion) into a lumbar disc space to restore disc height and lordosis and hold bone graft until the vertebrae fuse.",
     view=(1, -1.3, 0.9),
 )
 medlib.finish_implant(part, body, HERE, lattice=None, field_meta=medlib.field_meta(SLUG))

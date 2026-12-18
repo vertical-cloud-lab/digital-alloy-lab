@@ -1,10 +1,11 @@
 slug: sail-fusion-bowtie-si
-part: 'BowTie SI Joint Fusion System: typical SI joint fusion screw, 11 x 45 mm (3D-printed Ti-6Al-4V ELI)'
+part: 'BowTie Implant 90-JFA-100040: SI joint interarticular implant, 40 mm long (3D-printed Ti-6Al-4V ELI)'
 catalog_id: sail-fusion-bowtie-si
-generated_utc: '2026-12-18T00:11:12Z'
+generated_utc: '2026-12-18T01:13:27Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: C
+  reason: the modeled implant's length is stated in its GUDID record (S4, 90-JFA-100040); the bowtie cross-section,
+    height, widths, nose and windows are estimates, as no drawing or size table is published
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Additive manufacturing (powder bed fusion type not stated)
@@ -31,73 +32,100 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22BowTie%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record 90-JFA-100040: BowTie Implant, Left, 40mm'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2290-JFA-100040%22
+    license: US-gov public record
+    used_for: length (40 mm) of the modeled implant; the implant records run 30-50 mm in 5 mm steps, left and right
+      handed, all under K232149
 dimensions:
-  major_d:
-    value: 11
-    unit: mm
-    source: 'est.: a typical SI fusion screw diameter (10-12.5 mm across cleared systems)'
-    uncertainty: +-20 %
   length:
-    value: 45
+    value: 40
     unit: mm
-    source: 'est.: a typical SI screw length (30-110 mm across cleared systems)'
-    uncertainty: +-20 %
+    source: 'S4 GUDID 90-JFA-100040 (stated: 40mm)'
+    uncertainty: exact
+  height:
+    value: 14
+    unit: mm
+    source: 'est.: across the joint line, about 7 mm into the sacrum and 7 mm into the ilium'
+    uncertainty: +-30 %
+  wing_w:
+    value: 12
+    unit: mm
+    source: 'est.: width of each lobe of the bowtie, sized to an SI joint gap prepared with a box cutter'
+    uncertainty: +-30 %
+  waist_w:
+    value: 5
+    unit: mm
+    source: 'est.: the narrow waist that sits in the joint line'
+    uncertainty: +-40 %
+  tip_len:
+    value: 6
+    unit: mm
+    source: 'est.: tapered leading end for impaction'
+    uncertainty: +-50 %
+  window_d:
+    value: 3
+    unit: mm
+    source: 'est.: graft windows through the waist, leaving 1 mm walls each side'
+    uncertainty: +-30 %
 plausible_features:
-- ring teeth in place of a helical thread
-- tip taper
-- cannula
-- hex drive
-- cross fenestrations
-- the porous region is drawn solid in the envelope
+- a bowtie cross-section (two lobes meeting at a waist on the joint line), read from the product's name
+- tapered leading end
+- graft windows
+- the porous surface (S1 lists ASTM F1854 porous coating characterization) is drawn solid
+- the machined iliac and transfix screws are not modeled
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'length 40 mm (S4 GUDID 90-JFA-100040: BowTie Implant, Left, 40mm)'
+- the printed part is the interarticular component, Ti-6Al-4V ELI per ASTM F3001; the screws are machined (S1)
 still_guessed:
-- thread pitch and depth
-- tip, drive and fenestrations
-- porous region
-- major_d
-- length
+- cross-section shape and size (height, lobe and waist widths)
+- how the transfix screw engages the implant
+- nose and windows
+- handedness (left and right versions exist; the difference is not published)
+- porous surface
 model:
   bbox_mm:
-  - 11.0
-  - 11.0
-  - 45.0
-  volume_mm3: 2365.9
+  - 40.0
+  - 12.0
+  - 14.0
+  volume_mm3: 4107.9
   valid_solid: true
-  mass_g_in_original_material: 10.5
-  mass_g_in_AlSi10Mg: 6.3
-  stl_triangles: 11292
+  mass_g_in_original_material: 18.2
+  mass_g_in_AlSi10Mg: 11.0
+  stl_triangles: 796
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.0
-      up_axis: x
+      scale: 0.9167
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 11.0
-      - 45.0
-      height_mm: 11.0
-      fits_full_size: true
+      - 40.0
+      - 14.0
+      height_mm: 12.0
+      fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.7838
-      up_axis: y
-      footprint_dia_mm: 45.68
-      height_mm: 11.0
+      scale: 0.8706
+      up_axis: z
+      footprint_dia_mm: 41.12
+      height_mm: 14.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4554
-      up_axis: y
-      footprint_dia_mm: 45.68
-      height_mm: 11.0
+      scale: 0.5058
+      up_axis: z
+      footprint_dia_mm: 41.12
+      height_mm: 14.0
       fits_full_size: false
   margin_mm: 2.0
-  fits_full_size_on:
-  - T3 (112 x 51 mm, 11 mm tall)
+  fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 1.0
+  best_scale: 0.9167
   fine_features:
   - none flagged
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: sail-fusion-bowtie-si.step
   stl: sail-fusion-bowtie-si.stl
