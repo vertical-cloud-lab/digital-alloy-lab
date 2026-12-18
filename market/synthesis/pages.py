@@ -101,9 +101,10 @@ NOTES = {
                "process qualification, 2 witness coupons per build, no allowables and no NDE requirement; then the "
                "RF tests (return loss, gain and patterns at 118.75 GHz) and GEVS protoflight vibration and thermal "
                "vacuum."),
-        twin=("The only part FT-1 prints in its own alloy. The twin's design-value gate also checks fatigue (70 MPa) "
-              "and thermal conductivity (130 W/m-K), which thread 3's matrix does not test; this is where the "
-              "conventional lab's campaigns fail most often."),
+        twin=("The only part FT-1 prints in its own alloy. The twin's design-value gate (G3) also checks fatigue "
+              "(70 MPa) and thermal conductivity (130 W/m-K), which thread 3's matrix does not test. The conventional "
+              "lab fails that gate about twice per campaign (thread 5's README); thread 5 does not report which "
+              "property fails."),
         issues=[("c1", "small for P6: thread 1's value of a faster qualification moves 1%."),
                 ("c5", "the twin adds fatigue and thermal-conductivity checks that thread 3 does not test, and the "
                        "conventional lab fails the design values about twice per campaign. Whether the conventional "

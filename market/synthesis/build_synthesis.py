@@ -570,6 +570,86 @@ def md_summary(rows: list[dict], rank: list[dict]) -> str:
     return "\n".join(L) + "\n"
 
 
+def _per_dollar(v: float) -> str:
+    return f"${v:.0f}" if v >= 10 else f"${v:.1f}"
+
+
+def md_ranking(rank: list[dict], scen: list[dict], base: dict) -> str:
+    """The ranking table, with how often each part keeps its rank in the sensitivity scenarios."""
+    oat = [x for x in scen if x["group"] == "one at a time"]
+    both = [x for x in scen if x["group"] in ("one at a time", "all three inputs of one part")]
+    L = [f"**Rule.** {RULE}", "",
+         "| Rank | Part | Annual value, mid | Qualification cost, mid | Annual value per qualification dollar | "
+         "Regional letter targets (of all ranked) | Score | Same rank in the 36 one-at-a-time moves | "
+         "Rank range: one at a time; also moving all three inputs of a part |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for r in rank:
+        pid = r["part_id"]
+        k = f"rank_{pid.split('-')[0]}"
+        same = sum(x[k] == r["rank"] for x in oat)
+        r1 = (min(x[k] for x in oat), max(x[k] for x in oat))
+        r2 = (min(x[k] for x in both), max(x[k] for x in both))
+        L.append(f"| {r['rank']} | [`{pid}`]({pid}.md) {SHORT[pid]} | {money(num(r['annual_value_usd_mid']))} | "
+                 f"{money(num(r['qual_cost_usd_mid']))} | {_per_dollar(float(r['value_per_qual_dollar']))} | "
+                 f"{r['loi_targets_intermountain_west']} ({base[pid]['targets_high']}) | {r['score']} | "
+                 f"{same} of 36 | {r1[0]}-{r1[1]}; {r2[0]}-{r2[1]} |")
+    return "\n".join(L) + "\n"
+
+
+def _moved(x: dict, base: dict) -> str:
+    """Say what a scenario moved, with the amounts."""
+    p, key, lev = x["part_moved"], x["input"], x["level"]
+    if x["group"] == "one at a time":
+        v = base[p][f"{key}_{lev}"]
+        mid = base[p][key]
+        f = money if key in ("value", "cost") else (lambda n: f"{n:.0f}")
+        what = {"value": "annual value", "cost": "qualification cost", "targets": "regional targets"}[key]
+        extra = {"targets": {"low": " (only those scoring 12 or more)", "high": " (every target, any region)"}[lev]
+                 } .get(key, "")
+        return f"{p} {what} at its {lev} estimate, {f(v)}{extra} instead of {f(mid)}"
+    if x["group"] == "all three inputs of one part":
+        ends = (("value_low", "cost_high", "targets_low") if lev == "worst" else ("value_high", "cost_low", "targets_high"))
+        b = base[p]
+        return (f"{p} at its {lev}: annual value {money(b[ends[0]])}, qualification cost {money(b[ends[1]])}, "
+                f"{b[ends[2]]:.0f} targets")
+    return x["description"]
+
+
+def md_sensitivity(scen: list[dict], base: dict) -> str:
+    groups = [("one at a time", "One input of one part to its low or high estimate (6 parts x 3 inputs x 2 ends)"),
+              ("all three inputs of one part", "All three inputs of one part at once, at the ends worst and best for it"),
+              ("rule variant", "Other versions of the rule"),
+              ("consistency fix", "The two fixes in CONSISTENCY.md that move an input of the rule")]
+    b0 = [x for x in scen if x["group"] == "base"][0]
+    L = [f"Base order, every input at its mid estimate: **{b0['order']}**.", "",
+         "| Test | Scenarios | First place holds | Top three hold | Whole order holds |", "|---|---|---|---|---|"]
+    for g, label in groups:
+        xs = [x for x in scen if x["group"] == g]
+        L.append(f"| {label} | {len(xs)} | {sum(bool(x['top1_holds']) for x in xs)} | "
+                 f"{sum(bool(x['top3_holds']) for x in xs)} | {sum(bool(x['order_holds']) for x in xs)} |")
+    L += ["", "Every move that changes first place or the top three:", "",
+          "| Scenario | What moves | Order |", "|---|---|---|"]
+    for x in scen:
+        if x["group"] in ("one at a time", "all three inputs of one part") and not (x["top1_holds"] and x["top3_holds"]):
+            L.append(f"| `{x['scenario']}` | {_moved(x, base)} | {x['order']} |")
+    L += ["", "The rule variants and the consistency fixes:", "", "| Scenario | What changes | Order |", "|---|---|---|"]
+    for x in scen:
+        if x["group"] in ("rule variant", "consistency fix"):
+            L.append(f"| `{x['scenario']}` | {x['description']} | {x['order']} |")
+    return "\n".join(L) + "\n"
+
+
+def md_sources(D) -> str:
+    """One row per thread: the PR, the commit read and every file read (sha256 in inputs/sources.json)."""
+    L = ["| Thread | PR | Commit read | Files read |", "|---|---|---|---|"]
+    for key, src in D["sources"].items():
+        pin = PINS[key]
+        repo = "byu-vcl " if pin["repo"] == BYU else ""
+        files = ", ".join(f"[`{f}`]({v['url']})" for f, v in src["files"].items())
+        L.append(f"| {pin['title']} | [{repo}PR {pin['pr']}]({url_pr(key)}) | `{pin['commit'][:7]}` | {files} |")
+    return "\n".join(L) + "\n"
+
+
 def fill(path: Path, blocks: dict) -> None:
     text = path.read_text()
     for k, v in blocks.items():
@@ -592,7 +672,9 @@ def build() -> None:
     pages.write_all(D, rows, rank, scen)
     if (HERE / "CONSISTENCY.md").exists():
         consistency.write(D)
-    blocks = {"summary": md_summary(rows, rank)}
+    base = base_inputs(D)
+    blocks = {"summary": md_summary(rows, rank), "ranking": md_ranking(rank, scen, base),
+              "sensitivity": md_sensitivity(scen, base), "sources": md_sources(D)}
     fill(HERE / "README.md", blocks)
     print("built", len(rows), "rows;", len(scen), "scenarios")
 

@@ -119,7 +119,7 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $73.2K a month: pKGFN 43.4 months, at least $3.18M; BOFN 39.4 months, at least $2.88M; standard GP 41.0 months, at least $3.00M. The fastest arm to G4 here is pKGFN (vertical lab).
 
-**Caveat for this part.** The only part FT-1 prints in its own alloy. The twin's design-value gate also checks fatigue (70 MPa) and thermal conductivity (130 W/m-K), which thread 3's matrix does not test; this is where the conventional lab's campaigns fail most often.
+**Caveat for this part.** The only part FT-1 prints in its own alloy. The twin's design-value gate (G3) also checks fatigue (70 MPa) and thermal conductivity (130 W/m-K), which thread 3's matrix does not test. The conventional lab fails that gate about twice per campaign (thread 5's README); thread 5 does not report which property fails.
 
 Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_P6-horn.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_floor_P6-horn.png), with each station marked by the nodes it serves.
 
