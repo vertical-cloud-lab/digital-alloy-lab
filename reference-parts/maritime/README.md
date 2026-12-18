@@ -422,7 +422,12 @@ and deck gear, and fixed two mesh problems:
   DCS Group. Other searches covered MarineShaft's remaining Ship Technology notes, searches in Dutch, German, Chinese
   and Japanese, LinkedIn, printed heat exchangers, and Navy and class-society news from late 2026. They added the
   *Husky* shaft. Everything else they found is already cataloged or is now under *Screened out*: the DEME, DCS,
-  KARNO and Radian Forge rows, MarineShaft's remaining notes, and two Chinese papers.
+  KARNO and Radian Forge rows, MarineShaft's remaining notes, and two Chinese papers. A last round (18 December 2026)
+  searched for parts installed or approved in December 2026, and NAVSEA's regional maintenance center stories (SWRMC,
+  SERMC). Everything it found was already cataloged or screened out. NAVSEA's SWRMC story could not be read, since its
+  server refuses the runner and the lab's network alike, but reposts describe training and capability, not a part.
+  One search summary gave Mencast's propeller as 1.35 m and 400 kg; the article gives those figures for RAMLAB's
+  WAAMpeller, so the Mencast row is unchanged.
 - **The 80 t hook prototype redrawn** (retry of the fifth attempt). Offshore magazine's January 2018 photo of Huisman's
   first WAAM crane hook, the one that passed the 80 t load test, shows it upside down in the test rig: two horns on a
   T-shaped body, printed as a flat profile, with a round shank. 3D Printing Industry calls it "a smaller 10 ton
