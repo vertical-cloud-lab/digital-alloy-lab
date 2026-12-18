@@ -55,6 +55,11 @@ SECTIONS = {
          "a 30 x 32 x 8 mm piece of the front plate beside the pinhole, full size: three of the six 4 mm channels at "
          "8 mm pitch inside the 8 mm plate, open at both ends for flushing, and the edge of the pinhole cone; print it flat, in 316L like the original"),
     ],
+    "fzj-ipt-lmdw-tungsten-deposit-pfc-mockups": [
+        ("tile-with-crossed-beads", "box", dict(x0=81.5, x1=108.0, y0=-16, y1=16, z0=18.0, z1=29.0), 1.0,
+         "one W double tile with its two crossed LMD-w bead layers and the 0.5 mm monoblock slot, on the top 4 mm of the "
+         "copper bar, full size (26.5 x 32 mm, about 10 mm tall, T3); a fit and look model of a DED repair layer"),
+    ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
          "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "
