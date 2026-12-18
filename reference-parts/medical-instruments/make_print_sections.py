@@ -121,6 +121,13 @@ SECTIONS = {
          "by a 0.5 mm cross that turns half a turn over 18 mm, under 0.26 mm skins; powder removal from the 44 helical "
          "sub-channels is the test (the original is pure copper; FT-1 would use one of its alloys)"),
     ],
+    "scgh-perth-a357-slm-cyclotron-solid-target-holder": [
+        ("front-head-10.9mm", "box", dict(x0=-8.45, x1=2.45, y0=-20.0, y1=20.0, z0=-20.0, z1=20.0), 1.0,
+         "the front 10.9 mm of the A357 holder's head at full size, 33.6 mm round, standing on its cut face: the 16.6 mm "
+         "target pocket inside a 2.45 mm rim, the 3 mm slot 1.5 mm behind the target with eleven 0.3 mm fins and 0.55 mm "
+         "passages, the ends of both 45 deg water channels, an O-ring groove and the 1.6 mm thermocouple bore; clearing "
+         "powder from the fin passages is the test (the original is SLM A357, an aluminum alloy)"),
+    ],
     "marburg-thm-truprint1000-316l-2d-proton-range-modulator": [
         ("pin-field-34mm", "cyl", dict(r=17.0, z0=0.0, z1=10.0), 1.0,
          "a 34 mm disk of the 316L modulator's pin field at full size with its 1 mm plate: about 100 pyramid pins "

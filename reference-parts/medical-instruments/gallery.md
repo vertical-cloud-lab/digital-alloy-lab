@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real metal-AM medical instruments, dental and other devices
 
-108 reconstructions of the 108 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+109 reconstructions of the 109 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 18, C 16, D 74.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 18, C 17, D 74.
 
 **FT-1:** 49 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -657,7 +657,7 @@ Sources: [S1](https://hrcak.srce.hr/file/231957) Sintering the beaks of the elev
 
 ## imaging-radiotherapy
 
-15 parts.
+16 parts.
 
 ### HP binder-jet 316L brachytherapy shielding plates, 54.4 x 54.3 mm, 1-5 mm thick (McGrath et al.; five plates shown)
 
@@ -738,6 +738,16 @@ Sources: [S1](https://doi.org/10.1002/mp.16005) 3D-printed large-area focused gr
 Regulator: Research prototype. Gamma cameras: 21 CFR 892.1100, Class I [S3]
 
 Sources: [S1](https://doi.org/10.1186/s40658-018-0238-3) Characterisation of the attenuation properties of 3D-printed tungsten for use in gamma cam · [S2](https://www.ecfr.gov/current/title-21/section-892.1100) 21 CFR 892.1100 Scintillation (gamma) camera
+
+### SLM A357 aluminum solid target holder for an IBA Cyclone 18/18 cyclotron (Sir Charles Gairdner Hospital, Perth; 64Cu production)
+
+[<img src="scgh-perth-a357-slm-cyclotron-solid-target-holder/render.png" width="640" alt="render of scgh-perth-a357-slm-cyclotron-solid-target-holder">](scgh-perth-a357-slm-cyclotron-solid-target-holder/RECONSTRUCTION.md)
+
+**Grade C** · Selective laser melting [S1] · A357 cast aluminum alloy (Al-7Si-0.6Mg) · 83 × 53 × 53 mm · FT-1: 0.28x on D40 · status: Superseded by the sterling silver (SS925) copy in 2019 [S1] · [`scgh-perth-a357-slm-cyclotron-solid-target-holder/`](scgh-perth-a357-slm-cyclotron-solid-target-holder/RECONSTRUCTION.md)
+
+Regulator: None for the part: cyclotron targetry is radionuclide production equipment, not a medical device. The radiopharmaceuticals made with it are regulated as medicines, in Australia by the TGA and in the US, for PET drugs, un
+
+Sources: [S1](https://doi.org/10.3390/instruments3010012) Enhancement and Validation of a 3D-Printed Solid Target Holder at a Cyclotron Facility in 
 
 ### Dunlee (Philips) 3D-printed pure-tungsten 2D anti-scatter grid for CT detectors (module-size patch, 32 x 24 cells; real products up to 230 x 230 x 200 mm)
 

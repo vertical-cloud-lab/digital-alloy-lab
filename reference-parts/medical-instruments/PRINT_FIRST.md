@@ -89,6 +89,14 @@ A radionuclide-production part was cut on 2026-12-18 too: INFN Legnaro's
 44 helical sub-channels is the test. The original is pure copper for a cyclotron target that makes medical
 radionuclides; FT-1 would print the geometry in one of its alloys.
 
+A second cyclotron-target part was cut the same day: Sir Charles Gairdner Hospital's
+[SLM A357 solid target holder](scgh-perth-a357-slm-cyclotron-solid-target-holder/print/front-head-10.9mm.png)
+(grade C, scaled from the CC BY paper's section drawing against the 10 mm collimator and the 15 mm target foil it
+shows). The whole holder is 83 mm long, so the piece is the front 10.9 mm of its 33.6 mm head, standing on its cut face
+on D40 or T3: the target pocket, eleven 0.3 mm fins with 0.55 mm passages in a slot behind the target, and the ends of
+both 45 degree water channels. Where the fins sit is inferred from the paper's photo of them, but they are what the
+paper found rough and partly blocked in the SLM A357 original, and FT-1 prints aluminum.
+
 Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. Both slots are stated, and
 the first has a published as-printed benchmark, so either is a quick first test of FT-1's slot accuracy:
 
