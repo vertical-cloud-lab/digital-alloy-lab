@@ -25,6 +25,15 @@ SECTIONS = {
          "the castellated armor (4 mm tiles, 0.25 mm gaps) and the top 6 mm of the honeycomb, walls stepping from 1.0 "
          "to 0.48 mm; built armor-down, as Fraunhofer IGCV built the tungsten preform"),
     ],
+    "w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen": [
+        ("gyroid-field-30x30-11mm", "hook", dict(x0=35, x1=65, y0=-15, y1=15, z0=-1.5, z1=9.5, angtol=0.6), 1.0,
+         "a 30 x 30 mm field of the gyroid (3 x 3 cells of 10 x 10 x 5 mm, 1.2 mm walls) standing on the bottom shell, "
+         "cut 0.5 mm under the roof so it is 11 mm tall and the powder can leave from the top and all four sides; "
+         "print it shell-down"),
+        ("closed-channel-20x20", "hook", dict(x0=40, x1=60, y0=-10, y1=10, z0=-1.5, z1=11.5, angtol=0.6), 1.0,
+         "a 20 x 20 mm column through the whole channel, both shells included (13 mm tall, D40 plate): the roof "
+         "printed over the gyroid without supports, open at the four cut faces for powder removal"),
+    ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
          "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "
@@ -205,6 +214,13 @@ SECTIONS = {
 
 
 def cut_piece(slug, name, kind, p, scale):
+    if kind == "hook":  # fusion change: the part folder's pieces.py builds the piece itself (layered TPMS parts, whose
+        import importlib.util  # full-model booleans exceed the 3 GB cap)
+        spec = importlib.util.spec_from_file_location(f"pieces_{slug.replace('-', '_')}", HERE / slug / "pieces.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        solid = mod.piece(name, p).val()
+        return cq.Workplane("XY").add(solid.scale(scale) if abs(scale - 1.0) > 1e-9 else solid)
     shape = cq.importers.importStep(str(HERE / slug / f"{slug}.step"))
     if kind == "box":
         tool = cq.Workplane("XY").box(p["x1"] - p["x0"], p["y1"] - p["y0"], p["z1"] - p["z0"], centered=False) \
@@ -214,6 +230,12 @@ def cut_piece(slug, name, kind, p, scale):
         tool = cq.Workplane("XY").workplane(offset=p["z0"]).circle(p["r"]).extrude(p["z1"] - p["z0"])
         shape = shape.intersect(tool)
     solid = shape.val()
+    sols = solid.Solids()
+    if len(sols) > 1:  # fusion change: glue touching solids (layered TPMS models) into one, so the mesh is watertight
+        try:
+            solid = sols[0].fuse(*sols[1:], glue=True)
+        except Exception:
+            pass
     if abs(scale - 1.0) > 1e-9:
         solid = solid.scale(scale)
     return cq.Workplane("XY").add(solid)
@@ -237,7 +259,7 @@ def main(slugs):
             cq.exporters.export(piece, str(step))
             bb = piece.val().BoundingBox()
             tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
-            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
+            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=p.get("angtol", 0.15))
             m = trimesh.load(stl, force="mesh")
             if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
                 m.merge_vertices()
