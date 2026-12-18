@@ -147,6 +147,8 @@ Most public land-defense AM parts are field and depot spares:
   Mastiff differential carrier, Nurol Makina's field-trialed connection component, and ORNL's printed Willys Jeep
   bumper.
 - **Binder jetting** for the Marine Corps.
+- **Bound-metal filament extrusion** (Markforged Metal X) at unit level: a Fort Irwin regiment's 17-4PH driver's
+  hatch plug, and the 3rd Maintenance Battalion's weapon parts (cataloged only).
 - **Metal Paste Deposition** (Rapidia) at Rheinmetall BAE Systems Land in Telford: a Trojan deck hatch handle, two
   Challenger 3 prototype production parts, and a prototype Land Rover brake pedal printed in four sections and TIG
   welded, all in 17-4PH.
