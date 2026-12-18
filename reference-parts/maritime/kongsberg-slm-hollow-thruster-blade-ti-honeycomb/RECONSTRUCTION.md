@@ -61,7 +61,7 @@ blade_loft (Ka-type chord) from the shared library for the outer surface on a bo
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0534 (up axis x, height 280.81 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0355 (up axis y, height 422.82 mm)
 - Fine features: smallest wall 0.0641 mm at 0.0534 scale: BELOW FT-1's resolution (< 0.2 mm, est.)
-- Full-size section that fits: a full-size 11 mm slice across the blade (a 5 mm skin, honeycomb of 22 mm cells; about 100 x 40 mm) fits T3 and tests the 1 mm honeycomb walls
+- Full-size section that fits: a full-size 11 mm slice across the blade (a 5 mm skin, honeycomb of 22 mm cells; about 100 x 40 mm) fits T3 and tests the 1.2 mm honeycomb walls
 
 ## Printing it on FT-1
 

@@ -1,7 +1,7 @@
 slug: kongsberg-slm-hollow-thruster-blade-ti-honeycomb
 part: Hollow thruster blade with an internal titanium honeycomb, laser powder bed fusion (Kongsberg Maritime)
 catalog_id: kongsberg-slm-hollow-thruster-blade-ti-honeycomb
-generated_utc: '2026-12-17T23:16:26Z'
+generated_utc: '2026-12-18T03:28:44Z'
 fidelity:
   grade: D
   reason: S1 says a hollow thruster blade with an internal titanium honeycomb made by selective laser melting, lighter
@@ -145,4 +145,4 @@ files:
 notes: All geometry is an assumption of the stated features; the source says only that the blade is hollow with
   an internal titanium honeycomb. The cavity is drawn closed.
 section_suggestion: a full-size 11 mm slice across the blade (a 5 mm skin, honeycomb of 22 mm cells; about 100 x
-  40 mm) fits T3 and tests the 1 mm honeycomb walls
+  40 mm) fits T3 and tests the 1.2 mm honeycomb walls

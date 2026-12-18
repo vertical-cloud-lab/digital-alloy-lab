@@ -1,11 +1,13 @@
 slug: aidro-hd3-ames-316l-directional-valve
-part: Aidro HD3-AMES directional-control and counterbalance valve body, 316L (marine hydraulics)
+part: Aidro HD3-AMES printed 316L directional-control valve body (CETOP 03 / NG6 subplate, marine hydraulics)
 catalog_id: aidro-hd3-ames-316l-directional-valve
-generated_utc: '2026-12-17T23:02:49Z'
+generated_utc: '2026-12-18T03:26:17Z'
 fidelity:
-  grade: D
-  reason: S1 gives masses only (stackable valve 5 kg conventional, 1.3 kg printed); the valve is drawn as an NG6
-    subplate block at about the printed mass with the standard NG6 port and bolt pattern (S3).
+  grade: C
+  reason: Aidro's brochure (S4) has photos of this printed body; its form (spool housing with open end bosses, four
+    bolt tubes, S-shaped tank duct, nameplate frame) is scaled from the NG6 fixing-hole spacing (40.5 mm, tabulated
+    in S5 and S6) using the four bolt tubes visible in the photo (330 px = 40.5 mm); the interface is the standard
+    ISO 4401-03 pattern (S5, S6). Wall thickness and the interior are estimated.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (Aidro, now Danfoss)
@@ -31,118 +33,194 @@ sources:
     date: '2005'
     url: https://www.iso.org/standard/36118.html
     license: copyrighted, cited only
-    used_for: 'NG6 interface: four ports, mounting bolt pattern about 40.5 x 30.2 mm (M5)'
+    used_for: NG6 interface (the standard itself was not read; its dimensions are taken from S5 and S6)
+  S4:
+    title: Stainless steel AMES valves, metal 3D printed (brochure)
+    org: Aidro
+    date: '2021'
+    url: https://aidro.it/wp-content/uploads/2021/06/AIDRO_Brochure_AMES.pdf
+    license: copyrighted, cited only
+    used_for: 'page 1: HD3-AMES, 316L LPBF body with solenoid actuators, subplate interface per ISO 4401 / DIN 24340
+      (CETOP 03); photo of the printed valve with coils; photos of the conventional block (0.8 kg) and the printed
+      body (0.3 kg) side by side; the printed body shows four bolt tubes, a red nameplate on a frame, an S-shaped
+      tank duct, and open threaded end bosses'
+  S5:
+    title: 'Mounting surfaces for subplate valves, table P005-2/E (ISO 4401: 2005)'
+    org: Atos
+    date: undated
+    url: https://www.atos.com/tables/english/P005.PDF
+    license: copyrighted, cited only
+    used_for: 'size 03 (4401-03-02-0-05): ports A, B, P, T diameter 7.5 mm max, 4 OR 108 seals'
+  S6:
+    title: Interface ISO size 03 to ISO 4401-03-02, form A6 to DIN 24 340 (drawing 400-P-030501)
+    org: Bucher Hydraulics
+    date: '2015'
+    url: https://www.bucherhydraulics.com/ff/400-P-030501-en.pdf
+    license: copyrighted, cited only
+    used_for: 'dimensioned drawing: M5 fixing holes; x = 0, 12.7, 21.5, 30.2, 40.5 mm; y = 0.75, 5.1, 15.5, 25.9,
+      31, 31.75 mm; ports 7.0 mm max'
 dimensions:
-  mass:
-    value: 1.3
-    unit: kg
-    source: 'S1 text: stackable valve 5 kg conventional to 1.3 kg printed'
-    uncertainty: stated
-  L:
-    value: 100.0
-    unit: mm
-    source: 'est.: a stackable NG6 valve body about 100 mm long; volume fitted to S1''s 1.3 kg in 316L'
-    uncertainty: +-25 %
-  W:
-    value: 40.0
-    unit: mm
-    source: 'S3: NG6 interface width (40 mm class)'
-    uncertainty: +-10 %
-  H:
-    value: 46.0
-    unit: mm
-    source: 'est.: height to fit a cartridge and the passages'
-    uncertainty: +-25 %
-  port_d:
-    value: 7.5
-    unit: mm
-    source: 'S3: NG6 port diameter about 7.5 mm'
-    uncertainty: +-10 %
-  port_depth:
-    value: 18.0
-    unit: mm
-    source: 'est.: port depth before passages'
-    uncertainty: +-30 %
-  cart_d:
-    value: 20.0
-    unit: mm
-    source: 'est.: counterbalance cartridge bore on the top face'
-    uncertainty: +-30 %
-  cart_depth:
-    value: 30.0
-    unit: mm
-    source: 'est.: cartridge bore depth'
-    uncertainty: +-30 %
-  mount_d:
-    value: 5.5
-    unit: mm
-    source: 'S3: M5 clearance holes for the mounting bolts'
-    uncertainty: +-10 %
   bolt_x:
     value: 40.5
     unit: mm
-    source: 'S3: NG6 mounting hole spacing along the length'
-    uncertainty: +-5 %
+    source: 'S6 (dimensioned drawing): fixing holes 40.5 mm apart along the valve axis; S5 tabulates the same interface'
+    uncertainty: +-0.1 mm
   bolt_y:
+    value: 31.0
+    unit: mm
+    source: 'S6: fixing holes 31 mm apart across (31.75 and 0.75 mm from the datum, so 31.0 mm); replaces the 30.2
+      mm in the earlier D-grade build, which is the B-port x'
+    uncertainty: +-0.1 mm
+  port_d:
+    value: 7.5
+    unit: mm
+    source: 'S5: ports A, B, P, T 7.5 mm max (S6: 7.0 mm max)'
+    uncertainty: +-0.5 mm
+  A_x:
+    value: 12.7
+    unit: mm
+    source: 'S6: A port x from the F1 datum'
+    uncertainty: +-0.2 mm
+  B_x:
     value: 30.2
     unit: mm
-    source: 'S3: NG6 mounting hole spacing across'
-    uncertainty: +-5 %
+    source: 'S6: B port x'
+    uncertainty: +-0.2 mm
+  PT_x:
+    value: 21.5
+    unit: mm
+    source: 'S6: P and T port x'
+    uncertainty: +-0.2 mm
+  T_y:
+    value: 5.1
+    unit: mm
+    source: 'S6: T port y'
+    uncertainty: +-0.2 mm
+  AB_y:
+    value: 15.5
+    unit: mm
+    source: 'S6: A and B port y'
+    uncertainty: +-0.2 mm
+  P_y:
+    value: 25.9
+    unit: mm
+    source: 'S6: P port y'
+    uncertainty: +-0.2 mm
+  L:
+    value: 74.0
+    unit: mm
+    source: 'S4 photo (printed body, 344 x 382 px): body width 600 px at 2x enlargement; bolt tubes 330 px apart
+      = 40.5 mm so 8.15 px/mm gives 73.6 mm (the tubes are nearer the camera than the end bosses, so the true length
+      may be up to 10 % larger)'
+    uncertainty: +-8 mm
+  H:
+    value: 45.0
+    unit: mm
+    source: 'S4 photo: 470 px vertical extent at 8.15 px/mm = 57.7 mm, less about 15 mm for the 25 deg view of the
+      31 mm depth, gives about 47 mm; cross-check: the conventional 0.8 kg steel block beside it measures about
+      43 mm on the same photo (hole spacing 400 px = 40.5 mm)'
+    uncertainty: +-5 mm
+  spool_od:
+    value: 26.0
+    unit: mm
+    source: 'S4 photo: end boss height 215 px / 8.15'
+    uncertainty: +-3 mm
+  spool_id:
+    value: 18.0
+    unit: mm
+    source: 'S4 photo: end bore about 150 px / 8.15'
+    uncertainty: +-3 mm
+  spool_z:
+    value: 25.0
+    unit: mm
+    source: 'S4 photo: boss axis about 0.6 of the height above the interface plane'
+    uncertainty: +-4 mm
+  tube_od:
+    value: 13.0
+    unit: mm
+    source: 'S4 photo: bolt tube 105 px / 8.15'
+    uncertainty: +-2 mm
+  bolt_d:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 clearance hole through each bolt tube (S6 specifies M5 fixing holes)'
+    uncertainty: +-0.5 mm
+  port_tube_od:
+    value: 11.0
+    unit: mm
+    source: 'S4 photo: S-shaped tank duct about 90 px / 8.15'
+    uncertainty: +-2 mm
+  label_w:
+    value: 46.0
+    unit: mm
+    source: 'S4 photo: nameplate 380 px wide / 8.15'
+    uncertainty: +-4 mm
+  label_d:
+    value: 24.0
+    unit: mm
+    source: 'S4 photo: nameplate depth, foreshortened (est.)'
+    uncertainty: +-5 mm
+  wall:
+    value: 2.5
+    unit: mm
+    source: 'est.: LPBF 316L wall'
+    uncertainty: +-1 mm
 plausible_features:
-- a 100 x 40 x 46 mm block with a top cartridge bore
-- four interface ports with internal passages and two side ports
-- all passage routing
+- the interior (spool bore size, passages)
+- wall thicknesses
+- the base web between the bolt tubes
+- tube heights
 pins_down:
-- 316L LPBF stackable valve for corrosive, shock-prone marine service; 1.3 kg printed against 5 kg conventional
-  (S1)
+- 316L LPBF body, CETOP 03 / ISO 4401-03 subplate interface, solenoid-operated, body 0.3 kg against 0.8 kg conventional
+  (S4)
+- bolt pattern 40.5 x 31 mm (M5), ports P, T, A, B 7.5 mm at the S6 coordinates (S5, S6)
 still_guessed:
-- the geometry beyond the NG6 interface
-- internal routing
-- port sizes of the side ports
+- the geometry between the interface and the end bosses (lattice and ribs are not modeled)
+- internal routing and spool bore
 model:
   bbox_mm:
-  - 100.0
-  - 40.0
-  - 46.0
-  volume_mm3: 160931.4
+  - 74.0
+  - 47.998
+  - 45.0
+  volume_mm3: 46137.6
   valid_solid: true
-  mass_g_in_original_material: 1279.4
-  mass_g_in_AlSi10Mg: 429.7
-  stl_triangles: 11208
+  mass_g_in_original_material: 366.8
+  mass_g_in_AlSi10Mg: 123.2
+  stl_triangles: 39280
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.275
-      up_axis: y
+      scale: 0.2444
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 100.0
-      - 46.0
-      height_mm: 40.0
+      - 74.0
+      - 48.0
+      height_mm: 45.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3261
+      scale: 0.3333
       up_axis: z
-      footprint_dia_mm: 105.41
-      height_mm: 46.0
+      footprint_dia_mm: 78.43
+      height_mm: 45.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1973
-      up_axis: z
-      footprint_dia_mm: 105.41
-      height_mm: 46.0
+      scale: 0.2652
+      up_axis: y
+      footprint_dia_mm: 78.43
+      height_mm: 48.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.3261
+  best_scale: 0.3333
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.326x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: aidro-hd3-ames-316l-directional-valve.step
   stl: aidro-hd3-ames-316l-directional-valve.stl
   render: render.png
-notes: Aidro was acquired by Danfoss; no ship is named for this valve in S1.
-section_suggestion: a full-size 11 mm slice through the ports and cartridge bore (100 x 40 mm) fits T3 (112 x 51
-  mm)
+notes: S4 states 0.3 kg for the printed HD3-AMES body (0.8 kg conventional); the review's 5 kg to 1.3 kg is a different,
+  stackable valve and was the earlier basis of this model.
+section_suggestion: a full-size 11 mm slice through the ports (74 x 36 mm) fits T3 (112 x 51 mm)

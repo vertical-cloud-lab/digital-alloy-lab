@@ -83,6 +83,22 @@ SECTIONS = {
          "one wall of the NPS 4 x 3 reducer through its axis at full size: both straight bands and the S-shaped cone, "
          "the wall-thickness transition HII had to qualify for its 316L fittings"),
     ],
+    "wilhelmsen-servogear-differential-pressure-tool": [
+        ("axial-slab-29x51", "box", dict(x0=-5.5, x1=5.5, y0=-14.5, y1=14.5, z0=-25.5, z1=25.5), 1.0,
+         "an 11 mm slab through the turned body's axis at full size, printed flat: the foot, neck, cone, banded cylinder "
+         "and square flange of an AlSi LPBF tool, FT-1's own alloy family; the bore prints as an open channel"),
+    ],
+    "aidro-hd3-ames-316l-directional-valve": [
+        ("spool-ports-slab-75x46", "box", dict(x0=-37.5, x1=37.5, y0=-6.25, y1=4.75, z0=-23, z1=23), 1.0,
+         "an 11 mm slab along the spool axis through the A and B ports at full size: the 18 mm spool bore with its end "
+         "bosses, the two port tubes rising from the ISO 4401-03 interface and the nameplate post, in 316L (FT-1's "
+         "second powder and the real part's alloy)"),
+    ],
+    "wilhelmsen-kawasaki-diesel-engine-spring-base": [
+        ("axial-slab-36x66", "box", dict(x0=-18, x1=18, y0=-5.5, y1=5.5, z0=-33, z1=33), 1.0,
+         "an 11 mm slab through the axis at full size: the boss, the flange and the slotted tube of a Ti-6Al-4V part; "
+         "printed in AlSi10Mg or 316L it tests the slots and the thin tube wall, not titanium"),
+    ],
     "french-navy-frigate-shaft-bearing-oil-scraper": [
         ("profile-slab-108x47", "box", dict(x0=-56, x1=51.7, y0=-5.5, y1=5.5, z0=-62.5, z1=-15.3), 1.0,
          "an 11 mm slab of the side-view profile at full size, printed flat: the 2.5 mm end wall, the 3 mm central web "

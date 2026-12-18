@@ -2,7 +2,7 @@
 
 96 reconstructions of the 96 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 25, D 68.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 33, D 60.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -38,6 +38,14 @@ Sources: [S1](https://www.metal-am.com/worlds-first-metal-additively-manufacture
 
 Sources: [S1](https://addupsolutions.com/applications/french-navy-scraper) French Navy oil scraper case study · [S2](https://addupsolutions.com/wp-content/uploads/2023/10/Oil-Scraper-Case-Study_French.pdf) Racleur - Marine, case study (PDF, French)
 
+### Equinor Norne FPSO thruster installation flange, about 3 m and 3 t (printed in Larvik, steel and Inconel)
+
+[<img src="equinor-norne-fpso-thruster-installation-flange/render.png" width="640" alt="render of equinor-norne-fpso-thruster-installation-flange">](equinor-norne-fpso-thruster-installation-flange/RECONSTRUCTION.md)
+
+**Grade C** · metal AM (process not stated) [S1]; a large steel part, so a · HSLA steel · 3000 × 3152 × 443 mm · FT-1: 0.016x on T3 · status: printed and finished, reported 2023-02-22 [S3]; installation · regulator: none stated · [`equinor-norne-fpso-thruster-installation-flange/`](equinor-norne-fpso-thruster-installation-flange/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.equinor.com/energy/3d-printing) 3D printing and metal additive manufacturing (AM) · [S2](https://www.equinor.com/no/energi/3d-printing) 3D-printing (Norwegian version) · [S3](https://www.tu.no/artikler/printet-tre-tonn-stor-reservedel-ferdig-pa-ti-uker/526709) Printet tre tonn stor reservedel ferdig på ti uker
+
 ### Three-blade 316L replacement propeller, wire-arc printed from a 3D scan (JOME Engineering, Dubai, on a Caracol Vipra AM)
 
 [<img src="jome-caracol-316l-waam-propeller-dubai/render.png" width="640" alt="render of jome-caracol-316l-waam-propeller-dubai">](jome-caracol-316l-waam-propeller-dubai/RECONSTRUCTION.md)
@@ -53,6 +61,14 @@ Sources: [S1](https://3dprintingindustry.com/news/jome-engineering-3d-prints-mar
 **Grade C** · WAAM (wire-arc DED), described as 'the deposition process of · NAB (C95800) · 750 × 2563 × 2576 mm · FT-1: 0.015x on T3 · status: In operational service aboard Andromede since January 2021 [ · regulator: Bureau Veritas; French DGA and SSF authorization · [`naval-group-andromede-m643-waam-propeller/`](naval-group-andromede-m643-waam-propeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://naval-group.com/en/presse/naval-group-equips-french-navy-ship-3d-printed-propeller) Naval Group equips a French Navy ship with a 3D printed propeller · [S2](https://www.navalnews.com/naval-news/2021/01/naval-group-equips-a-french-navy-ship-with-a-3d-printed-propeller/) Naval Group Equips a French Navy Ship With a 3D Printed Propeller · [S3](https://www.defensenews.com/global/europe/2021/01/13/naval-group-prints-first-propeller-for-powering-french-warship/) Naval Group prints first propeller for powering French warship · [S4](https://www.maritime-executive.com/article/largest-metal-3d-printed-propeller-certified-by-bureau-veritas) Largest metal 3D printed propeller certified by Bureau Veritas · [S5](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+
+### Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
+
+[<img src="wilhelmsen-servogear-differential-pressure-tool/render.png" width="640" alt="render of wilhelmsen-servogear-differential-pressure-tool">](wilhelmsen-servogear-differential-pressure-tool/RECONSTRUCTION.md)
+
+**Grade C** · LPBF [S1] · AlSi10Mg · 52 × 28 × 50 mm · FT-1: 0.53x on D40 · status: real-life use case produced, presented 2023 [S1] · regulator: none stated · [`wilhelmsen-servogear-differential-pressure-tool/`](wilhelmsen-servogear-differential-pressure-tool/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
 
 ### Servogear electric motor flange (propulsion system), LPBF AlSi, Wilhelmsen AM use case
 
@@ -134,14 +150,6 @@ Sources: [S1](https://cmgtechnologies.co.uk/case_study/boat-impeller/) Boat impe
 
 Sources: [S1](https://3dprintingindustry.com/news/d-e-e-p-project-completes-waam-3d-printed-marine-propeller-blade-section-advancing-digitally-enabled-propulsion-systems-251088/) D.E.E.P. project completes WAAM 3D printed marine propeller blade section
 
-### Equinor Norne FPSO thruster installation flange, about 3 m and 3 t (printed in Larvik, steel and Inconel)
-
-[<img src="equinor-norne-fpso-thruster-installation-flange/render.png" width="640" alt="render of equinor-norne-fpso-thruster-installation-flange">](equinor-norne-fpso-thruster-installation-flange/RECONSTRUCTION.md)
-
-**Grade D** · metal AM (process not stated) [S1]; a large steel part, so a · HSLA steel · 2998 × 2999 × 425 mm · FT-1: 0.016x on T3 · status: printed and finished, reported 2023-02-22 [S3]; installation · regulator: none stated · [`equinor-norne-fpso-thruster-installation-flange/`](equinor-norne-fpso-thruster-installation-flange/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.equinor.com/energy/3d-printing) 3D printing and metal additive manufacturing (AM) · [S2](https://www.equinor.com/no/energi/3d-printing) 3D-printing (Norwegian version) · [S3](https://www.tu.no/artikler/printet-tre-tonn-stor-reservedel-ferdig-pa-ti-uker/526709) Printet tre tonn stor reservedel ferdig på ti uker
-
 ### Crank disk, LPBF Inconel 718 (ProGRAM JIP case study, Kongsberg, printed by Aidro)
 
 [<img src="kongsberg-program-jip-lpbf-crank-disk-inconel-718/render.png" width="640" alt="render of kongsberg-program-jip-lpbf-crank-disk-inconel-718">](kongsberg-program-jip-lpbf-crank-disk-inconel-718/RECONSTRUCTION.md)
@@ -212,7 +220,7 @@ Sources: [S1](https://www.asiae.co.kr/en/article/2023041014093163595) Navy ship 
 
 **Grade D** · laser powder DED repair of the damaged area [S1] · AISI 4340 · 1800 × 167 × 167 mm · FT-1: 0.063x on T3 · status: repaired January 2020; unit operational evaluation and QA re · regulator: ROK Navy · [`rokn-reduction-gear-main-shaft-ded-repair/`](rokn-reduction-gear-main-shaft-ded-repair/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.asiae.co.kr/en/article/2021081809525561798) KITECH and Navy successfully operate 'gearbox main shaft' repaired by 3D printing for 18 m
+Sources: [S1](https://www.asiae.co.kr/en/article/2021081809525561798) KITECH and Navy successfully operate 'gearbox main shaft' repaired by 3D printing for 18 m · [S2](https://www.kitech.re.kr/api/v1/attachment/448b5896-ee7e-4a1f-a763-b3cbaf9be602/download) KITECH press release on the 3D-printed repair of the Navy's reduction gear main shaft (Kor
 
 ### Two-meter wire-arc printed ship propeller with a DNV verification statement (SY Metal, South Korea)
 
@@ -229,14 +237,6 @@ Sources: [S1](https://www.dnv.com/expert-story/maritime-impact/Additive-Manufact
 **Grade D** · metal powder bed fusion (VELO3D) [S1] · CuNi 70/30 (C71500) · 70 × 254 × 256 mm · FT-1: 0.16x on T3 · status: demonstrator reported 2025 [S1] · regulator: none stated · [`velo3d-cuni30-low-noise-uuv-propeller/`](velo3d-cuni30-low-noise-uuv-propeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.3390/met16060596) Additive manufacturing in the maritime sector (review) · [S2](https://doi.org/10.3390/met16060596) Edison literature summary, propulsors, pumps and valves
-
-### Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
-
-[<img src="wilhelmsen-servogear-differential-pressure-tool/render.png" width="640" alt="render of wilhelmsen-servogear-differential-pressure-tool">](wilhelmsen-servogear-differential-pressure-tool/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · AlSi10Mg · 28 × 50 × 52 mm · FT-1: 0.5x on D40 · status: real-life use case produced, presented 2023 [S1] · regulator: none stated · [`wilhelmsen-servogear-differential-pressure-tool/`](wilhelmsen-servogear-differential-pressure-tool/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
 
 
 ## seawater-piping-valves
@@ -266,6 +266,14 @@ Sources: [S1](https://hii.com/news/hii-installs-first-additively-manufactured-va
 **Grade C** · Laser beam powder bed fusion (PBF-LB) [S1] · CuNi 70/30 (C71500) · 128 × 76 × 129 mm · FT-1: 0.2x on D40 · status: Installed (2026) [S1] · regulator: NAVSEA · [`sib-seawolf-pl30-flushing-water-prv-body/`](sib-seawolf-pl30-flushing-water-prv-body/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.metal-am.com/us-navy-cuts-seawolf-submarine-valve-replacement-lead-time-with-additive-manufacturing/) US Navy cuts Seawolf submarine valve replacement lead time with Additive Manufacturing
+
+### 50 mm Type C camlock hose fitting (RAN Armidale-class patrol boat), cold spray 6061 aluminum (SPEE3D)
+
+[<img src="ran-armidale-hmas-broome-camlock-fitting/render.png" width="640" alt="render of ran-armidale-hmas-broome-camlock-fitting">](ran-armidale-hmas-broome-camlock-fitting/RECONSTRUCTION.md)
+
+**Grade C** · cold spray (supersonic deposition) [S1] · Al 6061 · 151 × 76 × 95 mm · FT-1: 0.2x on D40 · status: validated and field tested (RAN pilot, about 2020-2021) [S1] · regulator: Royal Australian Navy · [`ran-armidale-hmas-broome-camlock-fitting/`](ran-armidale-hmas-broome-camlock-fitting/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.spee3d.com/case_study/camlock-fitting/) Camlock fitting (RAN Armidale-class patrol boat) · [S2](https://global-uploads.webflow.com/5e0625ffed2a278ec0661d3c/5e8f71b85d76ac5adc7ea4c1_Cam%20&%20Groove%20Couplings%20and%20Accessories.pdf) Cam & groove couplings and accessories, Dixon Type C couplers, 3576T6 aluminum dimensions  · [S3](https://www.spee3d.com/wp-content/uploads/2024/03/holding-camlock.jpg) Photo 'holding-camlock.jpg' on the SPEE3D case-study page (1280 x 947 px)
 
 ### 2-inch angled copper-nickel tailpiece with a square flange (Hunt Valve / Fairbanks Morse Defense, first AM SUBSAFE Level I part)
 
@@ -339,14 +347,6 @@ Sources: [S1](https://www.navsea.navy.mil/Portals/103/Images/Exhibits/SNA%202023
 
 Sources: [S1](https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/) Additive manufacturing enters the maritime mainstream
 
-### 50 mm Type C camlock hose fitting (RAN Armidale-class patrol boat), cold spray 6061 aluminum (SPEE3D)
-
-[<img src="ran-armidale-hmas-broome-camlock-fitting/render.png" width="640" alt="render of ran-armidale-hmas-broome-camlock-fitting">](ran-armidale-hmas-broome-camlock-fitting/RECONSTRUCTION.md)
-
-**Grade D** · cold spray (supersonic deposition) [S1] · Al 6061 · 114 × 85 × 115 mm · FT-1: 0.18x on D40 · status: validated and field tested (RAN pilot, about 2020-2021) [S1] · regulator: Royal Australian Navy · [`ran-armidale-hmas-broome-camlock-fitting/`](ran-armidale-hmas-broome-camlock-fitting/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.spee3d.com/case_study/camlock-fitting/) Camlock fitting (RAN Armidale-class patrol boat)
-
 ### Copper-nickel angle valve body (PL114), USS Pennsylvania (SSBN 735): LPBF on an EOS M400 at the Navy's AM Center of Excellence
 
 [<img src="amcoe-ssbn735-cuni-angle-valve-pl114/render.png" width="640" alt="render of amcoe-ssbn735-cuni-angle-valve-pl114">](amcoe-ssbn735-cuni-angle-valve-pl114/RECONSTRUCTION.md)
@@ -408,6 +408,14 @@ Sources: [S1](https://www.voestalpine.com/highperformancemetals/en/blogposts/an-
 
 Sources: [S1](https://www.navy.mil/Press-Office/News-Stories/display-news/Article/4215492/low-risk-am-process-improving-readiness-generation/) Low-Risk AM Process Improving Readiness Generation
 
+### Toray Precision Inconel 718 pump casing with integral guide vanes (LPBF)
+
+[<img src="toray-in718-pump-casing-integrated-guide-vanes/render.png" width="640" alt="render of toray-in718-pump-casing-integrated-guide-vanes">](toray-in718-pump-casing-integrated-guide-vanes/RECONSTRUCTION.md)
+
+**Grade C** · LPBF [S1] · IN718 · 148 × 154 × 50 mm · FT-1: 0.22x on T3 · status: development demonstrator; date not published [S1] · regulator: none stated · [`toray-in718-pump-casing-integrated-guide-vanes/`](toray-in718-pump-casing-integrated-guide-vanes/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/propulsors-pumps-valves/answer.md) Edison Scientific search summary (this repo) · [S3](https://www.tpc.toray/en/technology/additive-print/add_002_012.html) Trial case study: Pump casing (Metal 3D printers)
+
 ### Printed gear set (drive and idler gear-shafts) for the boiler fuel supply pump of the tanker Polar Endeavour (3D Metalforge, Sembcorp Marine, ABS)
 
 [<img src="abs-polar-endeavour-boiler-fuel-pump-gear-set/render.png" width="640" alt="render of abs-polar-endeavour-boiler-fuel-pump-gear-set">](abs-polar-endeavour-boiler-fuel-pump-gear-set/RECONSTRUCTION.md)
@@ -431,14 +439,6 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 **Grade D** · metal AM; the per-part process is not stated (3D Metalforge  · 17-4PH · 64 × 64 × 48 mm · FT-1: 0.31x on D40 · status: ABS-approved after a six-month shipboard trial, 2021-11-24 [ · regulator: ABS · [`abs-polar-endeavour-msd-pump-flexible-coupling/`](abs-polar-endeavour-msd-pump-flexible-coupling/RECONSTRUCTION.md)
 
 Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare-parts-after-successful-testing-on-an-oil-tanker) ABS Approves 3D Printed Spare Parts After Successful Testing on an Oil Tanker · [S2](https://3dprintingindustry.com/news/3d-printed-marine-parts-validated-after-successful-tests-on-board-endeavour-oil-tanker-200328/) 3D printed marine parts validated after successful tests on board Endeavour oil tanker · [S3](https://www.marinelink.com/news/3d-printed-parts-installed-on-oil-tanker-485345) 3D Printed Parts Installed on Oil Tanker · [S4](https://maritime-executive.com/article/polar-tankers-trials-3d-printed-pump-parts-on-tanker) Polar Tankers trials 3D-printed pump parts on tanker
-
-### Toray Precision Inconel 718 pump casing with integral guide vanes (LPBF)
-
-[<img src="toray-in718-pump-casing-integrated-guide-vanes/render.png" width="640" alt="render of toray-in718-pump-casing-integrated-guide-vanes">](toray-in718-pump-casing-integrated-guide-vanes/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · IN718 · 150 × 150 × 50 mm · FT-1: 0.24x on D40 · status: development demonstrator; date not published [S1] · regulator: none stated · [`toray-in718-pump-casing-integrated-guide-vanes/`](toray-in718-pump-casing-integrated-guide-vanes/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/propulsors-pumps-valves/answer.md) Edison Scientific search summary (this repo)
 
 ### Stainless-steel impeller by wire-arc DED for the Royal Netherlands Navy (RAMLAB)
 
@@ -469,6 +469,14 @@ Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/
 
 Sources: [S1](https://www.navy.mil/Press-Office/News-Stories/display-news/Article/3494213/navsea-improves-readiness-of-uss-bataan-with-new-3d-printing-capability/) NAVSEA Improves Readiness of USS Bataan with New 3D Printing Capability · [S2](https://www.jhuapl.edu/news/news-releases/231113-navy-3d-prints-critical-part-with-apl-installed-manufacturing-system) Navy 3D Prints Critical Part With APL-Installed Manufacturing System · [S3](https://doi.org/10.3390/jmmp10100428) Edison literature summary, part geometry details (part 14), citing Stavropoulos et al., J.
 
+### Aidro HD3-AMES printed 316L directional-control valve body (CETOP 03 / NG6 subplate, marine hydraulics)
+
+[<img src="aidro-hd3-ames-316l-directional-valve/render.png" width="640" alt="render of aidro-hd3-ames-316l-directional-valve">](aidro-hd3-ames-316l-directional-valve/RECONSTRUCTION.md)
+
+**Grade C** · LPBF [S1] · 316L · 74 × 48 × 45 mm · FT-1: 0.33x on D40 · status: commercial product / case study; marine installation not pub · regulator: none stated · [`aidro-hd3-ames-316l-directional-valve/`](aidro-hd3-ames-316l-directional-valve/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/marine-alloys-qualification/answer.md) Edison Scientific search summary (this repo) · [S3](https://www.iso.org/standard/36118.html) ISO 4401 / CETOP RP121H size 03 (NG6) mounting interface (standard) · [S4](https://aidro.it/wp-content/uploads/2021/06/AIDRO_Brochure_AMES.pdf) Stainless steel AMES valves, metal 3D printed (brochure) · [S5](https://www.atos.com/tables/english/P005.PDF) Mounting surfaces for subplate valves, table P005-2/E (ISO 4401: 2005) · [S6](https://www.bucherhydraulics.com/ff/400-P-030501-en.pdf) Interface ISO size 03 to ISO 4401-03-02, form A6 to DIN 24 340 (drawing 400-P-030501)
+
 ### Low-pressure air test fitting, USS San Diego (LPD 22): aluminum quick-connect plug printed on an ElemX (size from a photo)
 
 [<img src="lpd22-elemx-low-pressure-air-test-fitting/render.png" width="640" alt="render of lpd22-elemx-low-pressure-air-test-fitting">](lpd22-elemx-low-pressure-air-test-fitting/RECONSTRUCTION.md)
@@ -493,6 +501,14 @@ Sources: [S1](https://www.marinelink.com/news/d-printed-spare-part-cuts-downtime
 
 Sources: [S1](https://esut.de/2020/02/meldungen/industrie/19094/additive-fertigung-von-u-boot-komponenten/) Additive Fertigung von U-Boot-Komponenten
 
+### Spring base for Kawasaki diesel engines (Wilhelmsen printed spare, Ti-6Al-4V)
+
+[<img src="wilhelmsen-kawasaki-diesel-engine-spring-base/render.png" width="640" alt="render of wilhelmsen-kawasaki-diesel-engine-spring-base">](wilhelmsen-kawasaki-diesel-engine-spring-base/RECONSTRUCTION.md)
+
+**Grade C** · LPBF [S1] · Ti-6Al-4V · 35 × 35 × 65 mm · FT-1: 0.43x on D40 · status: real-life use case produced, presented 2023 [S1] · regulator: none stated · [`wilhelmsen-kawasaki-diesel-engine-spring-base/`](wilhelmsen-kawasaki-diesel-engine-spring-base/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
+
 ### Helicopter hangar door valve subplate (DDG 86, 91, 103): typical D05-size four-port hydraulic subplate (stand-in, 316L)
 
 [<img src="nswcpd-ddg-hangar-door-valve-subplates/render.png" width="640" alt="render of nswcpd-ddg-hangar-door-valve-subplates">](nswcpd-ddg-hangar-door-valve-subplates/RECONSTRUCTION.md)
@@ -500,14 +516,6 @@ Sources: [S1](https://esut.de/2020/02/meldungen/industrie/19094/additive-fertigu
 **Grade D** · Additive manufacturing (process not stated) [S1] · 316L · 130 × 75 × 38 mm · FT-1: 0.29x on T3 · status: Installed on three ships; 196 more planned for FY2027-FY2028 · regulator: NAVSEA · [`nswcpd-ddg-hangar-door-valve-subplates/`](nswcpd-ddg-hangar-door-valve-subplates/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award) NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award
-
-### Aidro HD3-AMES directional-control and counterbalance valve body, 316L (marine hydraulics)
-
-[<img src="aidro-hd3-ames-316l-directional-valve/render.png" width="640" alt="render of aidro-hd3-ames-316l-directional-valve">](aidro-hd3-ames-316l-directional-valve/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · 316L · 100 × 40 × 46 mm · FT-1: 0.33x on D40 · status: commercial product / case study; marine installation not pub · regulator: none stated · [`aidro-hd3-ames-316l-directional-valve/`](aidro-hd3-ames-316l-directional-valve/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/marine-alloys-qualification/answer.md) Edison Scientific search summary (this repo) · [S3](https://www.iso.org/standard/36118.html) ISO 4401 / CETOP RP121H size 03 (NG6) mounting interface (standard)
 
 ### Inert gas blower fan impeller, wire-arc printed in marine-grade stainless steel (AML3D for Wilhelmsen and thyssenkrupp)
 
@@ -564,14 +572,6 @@ Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufactur
 **Grade D** · LPBF (selective laser melting) [S1] · 316L · 42 × 40 × 86 mm · FT-1: 0.38x on D40 · status: in vessel testing, 2019 [S1] · regulator: none stated (DNV laboratory testing) · [`wartsila-moss-inert-gas-system-nozzle/`](wartsila-moss-inert-gas-system-nozzle/RECONSTRUCTION.md)
 
 Sources: [S1](https://dnv.com/expert-story/maritime-impact/testing-the-potential-of-additive-manufacturing) Testing the potential of additive manufacturing
-
-### Spring base for Kawasaki diesel engines (Wilhelmsen printed spare, Ti-6Al-4V)
-
-[<img src="wilhelmsen-kawasaki-diesel-engine-spring-base/render.png" width="640" alt="render of wilhelmsen-kawasaki-diesel-engine-spring-base">](wilhelmsen-kawasaki-diesel-engine-spring-base/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · Ti-6Al-4V · 65 × 65 × 35 mm · FT-1: 0.43x on D40 · status: real-life use case produced, presented 2023 [S1] · regulator: none stated · [`wilhelmsen-kawasaki-diesel-engine-spring-base/`](wilhelmsen-kawasaki-diesel-engine-spring-base/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
 
 ### Cooling water pipe connector, Kawasaki engine on an MMA Offshore vessel (Wilhelmsen printed spare)
 
@@ -631,6 +631,14 @@ Sources: [S1](https://www.dcms.uscg.mil/Gear-Grit-Blog-View/Article/4165725/cgc-
 
 Sources: [S1](https://www.dnv.com/news/2021/keppel-receives-dnv-verification-certificate-for-the-world-s-largest-3d-printed-shipboard-fitting-206884/) Keppel receives DNV verification certificate for the world's largest 3D printed shipboard  · [S2](https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/) Additive Manufacturing enters the maritime mainstream
 
+### WAAM aluminum bulb keel with internal stiffeners (KM Yachtbuilders, MX3D), 4 m, 180 kg
+
+[<img src="mx3d-km-yachtbuilders-waam-aluminum-keel/render.png" width="640" alt="render of mx3d-km-yachtbuilders-waam-aluminum-keel">](mx3d-km-yachtbuilders-waam-aluminum-keel/RECONSTRUCTION.md)
+
+**Grade C** · WAAM (wire-arc DED) [S1] · Al 5356 · 4000 × 472 × 649 mm · FT-1: 0.023x on T3 · status: fabricated and demonstrated [S1] · regulator: none stated · [`mx3d-km-yachtbuilders-waam-aluminum-keel/`](mx3d-km-yachtbuilders-waam-aluminum-keel/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/commercial-offshore-class/answer.md) Edison Scientific search summary (this repo) · [S4](https://www.3dnatives.com/en/a-3d-printed-aluminum-boat-keel-150920214/) MX3D Uses WAAM to Make a 3D Printed Aluminum Boat Keel · [S5](https://mx3d.com/keel/) Aluminium Bulb keel (MX3D case page)
+
 ### Helicopter hangar door proximity switch bracket (DDG 97, DDG 111): typical right-angle bracket for an M18 sensor
 
 [<img src="nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/render.png" width="640" alt="render of nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket">](nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/RECONSTRUCTION.md)
@@ -646,14 +654,6 @@ Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-
 **Grade D** · Liquid metal jetting (drop-on-demand ejection of molten alum · AlSi10Mg · 81 × 210 × 16 mm · FT-1: 0.51x on T3 · status: Printed aboard during RIMPAC 2022 [S1][S2]; installation not · regulator: none stated (shipboard fabrication) · [`lhd2-elemx-fire-hose-spanner-wrench/`](lhd2-elemx-fire-hose-spanner-wrench/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-printer-elemx-rimpac-6729038.html) Navy ship gets large metal printer (Stars and Stripes) · [S2](https://www.popsci.com/technology/navy-ship-gets-large-metal-printer/) Navy ship gets large metal printer (Popular Science)
-
-### WAAM aluminum keel fin with integral ribs and beams (KM Yachtbuilders, MX3D)
-
-[<img src="mx3d-km-yachtbuilders-waam-aluminum-keel/render.png" width="640" alt="render of mx3d-km-yachtbuilders-waam-aluminum-keel">](mx3d-km-yachtbuilders-waam-aluminum-keel/RECONSTRUCTION.md)
-
-**Grade D** · WAAM (wire-arc DED) [S1] · Al 5183 · 4000 × 108 × 900 mm · FT-1: 0.027x on T3 · status: fabricated and demonstrated [S1] · regulator: none stated · [`mx3d-km-yachtbuilders-waam-aluminum-keel/`](mx3d-km-yachtbuilders-waam-aluminum-keel/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/commercial-offshore-class/answer.md) Edison Scientific search summary (this repo) · [S3](https://ntrs.nasa.gov/citations/19930091108) Airfoil NACA 0012 section (open standard definition)
 
 ### Rudder stock of USS Essex (LHD 2): typical forged-steel stock with two cold-sprayed bearing journal bands (repair, not a new part)
 
@@ -742,6 +742,14 @@ Sources: [S1](https://doi.org/10.3390/ma19214631) Review of wire arc additive ma
 
 Sources: [S1](https://www.eos.info/industries/customer-success-stories/energy/compact-double-block-bleed-valve) Compact Double Block & Bleed Valve for Safe Depressurization in Oil & Gas Applications
 
+### WAAM waterbushing for the HPHT EIG well, Elgin-Franklin field (Vallourec, RAMLAB, TotalEnergies)
+
+[<img src="totalenergies-vallourec-ramlab-elgin-waam-waterbushing/render.png" width="640" alt="render of totalenergies-vallourec-ramlab-elgin-waam-waterbushing">](totalenergies-vallourec-ramlab-elgin-waam-waterbushing/RECONSTRUCTION.md)
+
+**Grade C** · WAAM (wire-arc DED) [S1] · HSLA steel · 270 × 270 × 1201 mm · FT-1: 0.041x on T3 · status: Installed (deployed February 2021) [S1] · regulator: none stated · [`totalenergies-vallourec-ramlab-elgin-waam-waterbushing/`](totalenergies-vallourec-ramlab-elgin-waam-waterbushing/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.3390/ma18143353) Wire arc additive manufacturing review (Materials 18:3353) · [S2](edison/more-parts-asia-offshore-repair/answer.md) Edison Scientific search summary (this repo) · [S3](https://www.vallourec.com/app/uploads/sites/2/2023/09/TotalEnergies_AdditiveManufacturing_success_story.pdf) World's first 3D-printed waterbushing deployed by TotalEnergies and Vallourec (success sto · [S4](https://3dprintingindustry.com/news/vallourec-3d-prints-the-energy-sectors-first-oil-rig-safety-component-189516/) Vallourec 3D prints the energy sector's first oil rig safety component (photo 'The 3D-prin
+
 ### Huisman 350 t SWL WAAM double crane hook, about 170 x 130 cm and 1,700 kg (four certified by Lloyd's Register)
 
 [<img src="huisman-350t-waam-crane-hooks-lloyds-register/render.png" width="640" alt="render of huisman-350t-waam-crane-hooks-lloyds-register">](huisman-350t-waam-crane-hooks-lloyds-register/RECONSTRUCTION.md)
@@ -781,14 +789,6 @@ Sources: [S1](https://offshore-mag.com/business-briefs/equipment-engineering/art
 **Grade D** · WAAM (wire-arc DED) [S1] · HSLA steel · 628 × 150 × 830 mm · FT-1: 0.073x on T3 · status: installed, 2019 [S1][S2] · regulator: ABS · [`huisman-oos-serooskerke-36t-waam-crane-hook/`](huisman-oos-serooskerke-36t-waam-crane-hook/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/) Huisman installs first 3D printed crane hook on offshore vessel · [S2](https://maritime-executive.com/article/video-world-s-first-installed-3d-printed-crane-hook) Video: World's First Installed 3D-Printed Crane Hook · [S3](https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2021/hooked-on-additive-manufacturing/) Hooked on additive manufacturing
-
-### WAAM waterbushing for the HPHT EIG well, Elgin-Franklin field (Vallourec, RAMLAB, TotalEnergies)
-
-[<img src="totalenergies-vallourec-ramlab-elgin-waam-waterbushing/render.png" width="640" alt="render of totalenergies-vallourec-ramlab-elgin-waam-waterbushing">](totalenergies-vallourec-ramlab-elgin-waam-waterbushing/RECONSTRUCTION.md)
-
-**Grade D** · WAAM (wire-arc DED) [S1] · HSLA steel · 330 × 330 × 1200 mm · FT-1: 0.033x on T3 · status: Installed (deployed February 2021) [S1] · regulator: none stated · [`totalenergies-vallourec-ramlab-elgin-waam-waterbushing/`](totalenergies-vallourec-ramlab-elgin-waam-waterbushing/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.3390/ma18143353) Wire arc additive manufacturing review (Materials 18:3353) · [S2](edison/more-parts-asia-offshore-repair/answer.md) Edison Scientific search summary (this repo)
 
 ### Duplex 2205 hex bolt made by coaxial wire-laser DED (offshore demonstrator)
 

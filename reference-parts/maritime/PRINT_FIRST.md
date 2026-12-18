@@ -45,7 +45,14 @@ channels and overhangs.
 Also cut and ready: the [Vår Energi compact DBB valve's hub and bosses](valland-var-energi-pvt-compact-dbb-valve/print/hub-bosses-slab.png) (in service offshore, super duplex; drilled channels between the block and bleed ports, 108 x 11 x 47 mm), the [Okha FPSO seawater lift pump inducer's vane tip](woodside-okha-fpso-seawater-lift-pump-inducer/print/vane-tip-slice.png) (in service since May 2022, super duplex; a thin helical vane section printed flat, 50 x 21 x 11 mm), the [DDG 51 eductor's neck and chamber wall](fdrmc-ddg51-vcht-eductor/print/neck-chamber-slab.png)
 (installed 2025, laser-wire DED stainless; 47 x 11 x 106 mm), the [tkMS submarine hydraulic block's gallery slab](tkms-submarine-hydraulic-block/print/gallery-slab.png)
 (a 2020 demonstrator; free-form hydraulic routing, 108 x 47 x 11 mm) and the [HII 316L reducer's cone wall](hii-nns-316l-am-pipefittings/print/cone-wall-slab.png)
-(vendor and part-type approval, 2023; a 6 mm wall through an S-shaped cone, 19 x 11 x 108 mm).
+(vendor and part-type approval, 2023; a 6 mm wall through an S-shaped cone, 19 x 11 x 108 mm). Three small parts that
+reached grade C in this run are cut too, though no source says they went aboard a ship: the
+[Servogear differential-pressure tool's axial slab](wilhelmsen-servogear-differential-pressure-tool/print/axial-slab-29x51.png)
+(a Wilhelmsen spare-parts use case in AlSi, FT-1's own alloy family; 11 x 28 x 50 mm), the
+[Aidro HD3-AMES valve body's spool and ports slab](aidro-hd3-ames-316l-directional-valve/print/spool-ports-slab-75x46.png)
+(316L, a commercial product; 74 x 11 x 45 mm, in two pieces because the cut crosses the spool bore) and the
+[Kawasaki spring base's axial slab](wilhelmsen-kawasaki-diesel-engine-spring-base/print/axial-slab-36x66.png)
+(Ti-6Al-4V; 35 x 11 x 65 mm).
 
 ## Why these ten
 
@@ -59,9 +66,12 @@ inducer and three other parts on the list; it was chosen over the inducer becaus
 submarine program's tightest tier and the flagship of anchor 1, and the inducer's vane-tip piece is still cut and listed
 above. The French Navy oil scraper (#8) rose to 7.0 when its reconstruction went from D to C (AddUp's French case study
 states its 127 x 110 mm size and 224 g mass), so it replaced the Vår Energi DBB valve, whose piece is also still cut.
-(The script counts "shipped" and "SUBSAFE" as qualified status words since this run.)
+(The script counts "shipped" and "SUBSAFE" as qualified status words since this run.) Two parts score above the
+6.0 group and are still not in the ten. The Servogear differential-pressure tool (7.0, grade C since this run) is a
+spare-parts use case with no ship or installation stated, so it fails the list's first test. The DDG 51 eductor
+(6.5) is installed, but the four 6.0 parts kept here (#4, #5, #6, #9) are the first prints of the anchor campaigns in
+[`ANCHORS.md`](ANCHORS.md). Both pieces are cut and listed above.
 
-**Not on the list, though small:** the grade D parts that would fit FT-1 at half scale or better (the Kawasaki
-spring base and the Servogear tool from Wilhelmsen's spare-parts program, the ElemX handwheel, brackets and hose
-wrench from USS *Essex*, the duplex bolt) are guessed shapes. They are useful for print behavior and mass, not as
-copies of the real part, so they wait for better geometry.
+**Not on the list, though small:** the grade D parts that would fit FT-1 at half scale or better (the ElemX
+handwheel, brackets and hose wrench from USS *Essex*, and the duplex bolt) are guessed shapes. They are useful for
+print behavior and mass, not as copies of the real part, so they wait for better geometry.

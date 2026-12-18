@@ -1,12 +1,13 @@
 slug: wilhelmsen-kawasaki-diesel-engine-spring-base
 part: Spring base for Kawasaki diesel engines (Wilhelmsen printed spare, Ti-6Al-4V)
 catalog_id: wilhelmsen-kawasaki-diesel-engine-spring-base
-generated_utc: '2026-12-17T23:10:52Z'
+generated_utc: '2026-12-18T03:16:21Z'
 fidelity:
-  grade: D
-  reason: 'only the envelope is stated (S1: 65 x 35 mm, Ti64, LPBF); the round form with a spring pocket, a tapered
-    body and a base flange is a typical part of its class, not read from a photo or drawing, so grade D under the
-    aerospace rules (a stated envelope and a plausible shape).'
+  grade: C
+  reason: 'size stated on the slide (S1: 65 x 35 mm, Ti64, LPBF); the form (flanged bushing with a slotted tube,
+    one piece) and the proportions of boss, flange, tube, bore and slots are scaled from the slide''s own render
+    using the stated 65 mm axial length and 35 mm flange diameter; the render''s proportions disagree with the stated
+    ratio by about 25 %, so the stated sizes win.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -20,86 +21,105 @@ sources:
     license: copyrighted, cited only
     used_for: 'slide 8: spring base for diesel engines, Kawasaki, LPBF, Ti64, 65 x 35 mm'
 dimensions:
-  D:
+  L:
     value: 65.0
     unit: mm
-    source: 'S1 slide 8 (stated): 65 x 35 mm; read as the diameter (a round seat is assumed)'
-    uncertainty: stated
-  H:
+    source: 'S1 slide 8 (stated): 65 x 35 mm; 65 mm taken as the axial length of the one-piece print (the render''s
+      long axis)'
+    uncertainty: +-5 mm
+  D:
     value: 35.0
     unit: mm
-    source: S1 slide 8 (stated)
-    uncertainty: stated
-  base_t:
+    source: 'S1 slide 8 (stated): 35 mm taken as the flange diameter. Render check (173 x 139 px yellow image, one-piece
+      print): flange ellipse 143 x 77 px (view angle 58 deg off the axis), axis projected 177 px /sin 58 = 208 px,
+      so flange/length = 0.69 vs 0.54 stated (the stated size is used, the render proportions are about 25 % off)'
+    uncertainty: +-20 %
+  flange_t:
     value: 8.0
     unit: mm
-    source: 'est.: base flange thickness'
-    uncertainty: +-30 %
-  pocket_d:
-    value: 46.0
+    source: 'S1 render, scaled along the axis from the stated 65 mm: flange about 0.12 of the axial length'
+    uncertainty: +-3 mm
+  boss_l:
+    value: 20.0
     unit: mm
-    source: 'est.: spring seat pocket, for a spring about 44 mm OD'
-    uncertainty: +-30 %
-  pocket_h:
-    value: 22.0
+    source: 'S1 render, scaled from the stated 65 mm: rear boss about 0.31 of the axial length'
+    uncertainty: +-4 mm
+  boss_d:
+    value: 24.0
     unit: mm
-    source: 'est.: pocket depth'
-    uncertainty: +-30 %
-  hole_d:
-    value: 18.0
+    source: 'S1 render, scaled from the stated 35 mm flange: boss diameter about 0.68 of the flange'
+    uncertainty: +-4 mm
+  tube_od:
+    value: 17.0
     unit: mm
-    source: 'est.: central through hole for the valve stem or rod'
-    uncertainty: +-30 %
-  stem_od:
-    value: 40.0
+    source: 'S1 render, scaled from the stated 35 mm flange: slotted tube about 0.48 of the flange'
+    uncertainty: +-3 mm
+  bore:
+    value: 13.0
     unit: mm
-    source: 'est.: waist (outer diameter of the tapered body above the base flange)'
-    uncertainty: +-30 %
+    source: 'S1 render (blue bushing, 325 px view): bore about 0.37 of the flange'
+    uncertainty: +-3 mm
+  slot_w:
+    value: 2.0
+    unit: mm
+    source: 'est. from the purple tube image: narrow axial slots between three tongues'
+    uncertainty: +-1 mm
+  slot_l:
+    value: 26.0
+    unit: mm
+    source: 'S1 render, scaled: slots run about 0.4 of the axial length from the tube tips'
+    uncertainty: +-5 mm
+  n_slots:
+    value: 3
+    unit: slots
+    source: 'S1 render: three tongues (purple tube image shows two slits and a wide tongue; yellow shows three tongues)'
+    uncertainty: +-1
 plausible_features:
-- 65 mm as the diameter and 35 mm as the height
-- a base flange, tapered body, 46 mm spring pocket and 18 mm center hole
+- 65 mm as the axial length and 35 mm as the flange diameter
+- three slots; the inner bore and wall thickness (inside is not visible)
 pins_down:
 - 65 x 35 mm, LPBF, Ti64, spring base for Kawasaki diesel engines (S1)
 still_guessed:
-- shape (round seat assumed)
-- pocket and hole sizes
+- slot count and widths
+- bore and wall
+- tongue tip hooks (the render shows a chamfered tip, simplified)
 model:
   bbox_mm:
-  - 65.0
-  - 64.98
   - 35.0
-  volume_mm3: 48987.4
+  - 34.989
+  - 65.0
+  volume_mm3: 15994.3
   valid_solid: true
-  mass_g_in_original_material: 217.0
-  mass_g_in_AlSi10Mg: 130.8
-  stl_triangles: 3150
+  mass_g_in_original_material: 70.9
+  mass_g_in_AlSi10Mg: 42.7
+  stl_triangles: 18922
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.3143
-      up_axis: z
+      scale: 0.3144
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
+      - 35.0
       - 65.0
-      - 64.98
-      height_mm: 35.0
+      height_mm: 34.99
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.4286
-      up_axis: z
-      footprint_dia_mm: 65.0
-      height_mm: 35.0
+      scale: 0.4287
+      up_axis: y
+      footprint_dia_mm: 67.52
+      height_mm: 34.99
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.32
-      up_axis: z
-      footprint_dia_mm: 65.0
+      scale: 0.3081
+      up_axis: x
+      footprint_dia_mm: 67.52
       height_mm: 35.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.4286
+  best_scale: 0.4287
   fine_features:
   - none flagged
   verdict: does not fit full size; best is 0.429x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
@@ -107,6 +127,7 @@ files:
   step: wilhelmsen-kawasaki-diesel-engine-spring-base.step
   stl: wilhelmsen-kawasaki-diesel-engine-spring-base.stl
   render: render.png
-notes: The 65 x 35 mm reading as diameter and height is the catalog row's estimate.
-section_suggestion: the whole part at 0.42x fits D40; a full-size 11 mm slice of the base flange and waist (65 mm
-  wide) fits T3
+notes: 65 mm is read as the axial length and 35 mm as the flange diameter (the earlier D-grade guess had them as
+  diameter and height).
+section_suggestion: the whole part at 0.43x fits D40 lying down; a full-size 11 mm slice through the flange (35
+  mm wide) fits T3
