@@ -2580,6 +2580,10 @@ targets:
       with measured RF performance, a printed Vitesse antenna flew on the Tomorrow-R1 satellite, and it sold an 80 GHz
       corrugated horn to NASA (ordered Jul 2021, completed Feb 2022).
     role_to_approach: Director of engineering or additive RF lead
+    public_speaker: >-
+      Clency Lee-Yow, chief technology officer of Vitesse Systems (about Apr 2024), who described its first printed
+      satellite antenna and co-authored Custom Microwave's 2023 paper on printed feeds
+    public_speaker_source: https://www.d2pmagazine.com/?p=20715
     email_hook: >-
       Custom Microwave builds space feed horns, including printed Ka-band feeds and an 80 GHz corrugated horn for
       NASA.
@@ -2608,7 +2612,9 @@ targets:
       Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and additive
       manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness grow above
       it), so 118.75 GHz is beyond what it shows. A May 2025 release says a 1,600-component printed satellite antenna
-      was built in Longmont. No 2026 news found.
+      was built in Longmont. No 2026 news found. The named speaker co-authored the 2023 paper with two Custom
+      Microwave colleagues and an outside consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr
+      2024); his title may have changed.
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager
