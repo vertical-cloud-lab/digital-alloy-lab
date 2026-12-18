@@ -28,8 +28,8 @@ scripts here, a sourced value (linked), or marked *estimate*.
     550 W at 10°; moving across the track, up to 210 W. So deposition is unidirectional, within 45° of the push
     direction.
   - **3-6° is not enough.** On a flat plate at 3°, 790 W lands on the head's wall under the focus lens. At 6°, the
-    nozzle bore turns 650 W back up onto the holder (840 W with the focus below the plate). The safety README's "3-6° tilt"
-    ([`../../safety/README.md`](../../safety/README.md), hazard 4) should read 10°.
+    nozzle bore turns 650 W back up onto the holder (840 W with the focus below the plate). The safety README's
+    "3-6° tilt" ([`../../safety/README.md`](../../safety/README.md), hazard 4) should read 10°.
 - **Copper never melts cold, so the start needs a pad.** A cold Cu plate (polished, oxidized or grit-blasted) never
   forms a pool at 1 kW with a 1.5 mm spot, so the mirror return would last as long as the laser stays on.
   - A grit-blasted 316 stainless start pad melts within 13 ms on a 50 ms ramp, and returns 15-20 W at any tilt.
@@ -823,7 +823,7 @@ Carried over, and confirmed here:
   end from 0.6 W to 35 W at the strongest ripple tried. It also blurs a cat's eye: the worst cap's 114-117 W into the
   core falls to 1-2 W. So in this head ripple raises the floor of normal work and lowers the peaks (§2). Frozen
   patterns and whole-pool tilts, as the LPBF did, give the spread around that mean: a sloshing pool sends brief
-  bursts over 10 %, which is why the 10 % level is filtered (§5).
+  bursts over both trip levels, which is why both are filtered (§5).
 - **No maker publishes a limit;** the trip has to be the machine's own.
 
 New for copper DED:
@@ -838,6 +838,10 @@ New for copper DED:
   ideal lenses. The ideal-lens scan finds the worst geometries; the real lenses set the loads.
 - **Most of the light ends in the chamber:** 850-900 W pushing at 10-15°. The enclosure, not the head, takes most
   of copper's reflection, and on the CAD child's head much of it lands on the seal plate.
+- **The pool's slosh sets the trip's filters.** Run in time through the filters (`run_slosh_trip.py`), a pool that
+  sloshes at 0.2 rad RMS would trip an unfiltered 50 % level 10,000-40,000 times an hour on Head B at 10°, at
+  25-100 Hz. The slower the slosh, the longer its bursts, so a 25 Hz slosh sets both filters: 5 ms and 500 ms
+  (§5).
 
 ## 10. Limits
 
