@@ -7,7 +7,22 @@ rocket, spacecraft, engine or aircraft (an exploded still and an assembly animat
 highlighted), and one animation of its tests in test order, with real photos, drawings and test footage beside the
 renders, narration and captions.
 
-<!-- RELEASE -->
+**Videos, meshes and data** are on the draft release **"Issue 571: where the parts sit and how they're tested (draft
+renders)"** on this repo's [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (a draft
+is visible to the repo's members until someone publishes it; it then moves to
+[`releases/tag/assemblies-571-draft-1`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/assemblies-571-draft-1)):
+
+- `six-parts-full-cut.mp4` (8:46, with `.srt` captions and chapters) and one video per part, `P1-injector.mp4` to
+  `P6-horn.mp4`, each with its `.srt`;
+- `assemblies-571-mesh-bundle.zip`: each assembled scene as glTF (`.glb`, one node per component with its label,
+  role and fidelity grade), the animated `.blend` scenes for every assembly and test shot, and the six anchor meshes;
+- `assemblies-571-stills.zip`: the labeled exploded stills and full-quality in-place frames at 1600 x 900, and the
+  evidence panels;
+- `assemblies-571-visibility-per-frame.zip`: the part's visible fraction for every frame of every shot;
+- `SHA256SUMS`.
+
+**Watch the full cut:** [YouTube, unlisted](https://www.youtube.com/watch?v=pXD0CqHUCnk) (preliminary: draft renders,
+so it went up unlisted).
 
 The anchor parts' meshes come from
 [aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts) at `561a5fa`
@@ -66,7 +81,7 @@ Component grades per scene (from each shot's `scene.json`; the mesh bundle's GLB
 The order comes from thread 3's draft matrix, `qualification/test_matrix.csv` at `0799ca6e` on
 [`claude/issue-572-20261217-2132`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-572-20261217-2132/qualification)
 ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572)), which landed before the test
-animations were rendered, so no provisional order was used. [`scripts/test_order.py`](scripts/test_order.py) reads
+animations were rendered, so no provisional order was used; re-polled about every 30 minutes until the cuts were made (last at 00:17 UTC on December 18), it had not changed. [`scripts/test_order.py`](scripts/test_order.py) reads
 the matrix's part-level rows with a sequence number and writes [`test_order.csv`](test_order.csv); if the matrix is
 missing it falls back to this thread's own order and labels every row "provisional". Each frame of a test animation
 names its source.
