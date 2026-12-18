@@ -3327,6 +3327,60 @@ targets:
       lab's proposal).
     originator: true
   - part_id: P6-horn
+    target: NASA Jet Propulsion Laboratory (JPL)
+    short_name: NASA JPL
+    unit_or_program: >-
+      Radar and radiometer instruments for smallsats: INCUS (three smallsats, each with a JPL-built Ka-band radar)
+    location: Pasadena, California
+    region: national
+    target_type: gov-lab
+    relation_to_part: >-
+      tests and buys: for NASA's INCUS mission it built each of three smallsats' Ka-band radars, fed by a seven-horn
+      feed at 35.755 GHz. It printed a single horn itself, then had three companies prototype the assembly: Custom
+      Microwave's printed AlSi10Mg horns (the anchor's alloy, with copper waveguides) and a German start-up's cast
+      aluminum both met its requirements, and it chose the one-piece cast feed for flight to drop interfaces,
+      fasteners and mass (paper, 2025). Launch is planned for 2027.
+    role_to_approach: >-
+      Antenna or RF hardware group supervisor for smallsat radar and radiometer instruments (role only)
+    email_hook: >-
+      JPL compared printed, cast and machined feed horns for INCUS's radars in 2025, so you know what a printed horn
+      still has to prove.
+    gain: >-
+      A one-piece printed horn and waveguide with finer surfaces, the two things its INCUS paper found printed horns
+      lacked: its own printed horn lost a little gain, and a one-piece cast feed won on mass and fasteners.
+    letter_part: >-
+      Printed one-piece aluminum feed horn with an integral waveguide transition (PolarCube 118.75 GHz horn as the
+      benchmark; the INCUS 35.755 GHz seven-horn feed as a reference)
+    letter_volume_hint: >-
+      INCUS needs three seven-horn feed assemblies (21 horns), one per smallsat, cast for flight (2025):
+      https://doi.org/10.1017/S1759078725000364 ; launch planned for 2027 (NASA, Jun 2026):
+      https://www.nasa.gov/blogs/smallsatellites/2026/06/05/nasas-incus-mission-on-road-to-launch-study-storms-from-space/
+    letter_qualification_route: >-
+      JPL's acceptance of instrument hardware, as for the INCUS feed: return loss, port coupling and patterns measured
+      at JPL, then structural analysis for launch loads
+    letter_they_provide: >-
+      RF requirements for a smallsat feed, range measurements, and a review of printed-horn results; an intent to
+      collaborate rather than an endorsement
+    likelihood: 2
+    likelihood_reason: >-
+      National, with no link to the lab; a NASA-funded lab that will state an intent to collaborate at most.
+    value: 4
+    value_reason: >-
+      Designs and buys smallsat feed horns, and has tested printed AlSi10Mg ones against cast and machined.
+    confidence: verified
+    sources:
+    - https://doi.org/10.1017/S1759078725000364
+    - >-
+      https://www.nasa.gov/blogs/smallsatellites/2026/06/05/nasas-incus-mission-on-road-to-launch-study-storms-from-space/
+    notes: >-
+      Read in the open-access paper (CC BY 4.0, 2025); its authors are JPL staff, so the row gives a role only, as for
+      national labs. Its own printed horn matched predictions except for a slight gain loss, which the paper traces to
+      surface accuracy. Custom Microwave's printed prototype weighed 372 g, the cast one 144 g and a machined one 167
+      g; the machined one missed the reflection requirement. The paper gives a 2026 launch; NASA's Jun 2026 post says
+      2027, with Blue Canyon in Lafayette, CO integrating the buses (see the MDA Space USA rows) and Tendeg in
+      Louisville, CO making the reflector. The middle satellite also carries a JPL radiometer, whose bands were not
+      checked. Custom Microwave's row has the same finding.
+  - part_id: P6-horn
     target: Custom Microwave Inc. (Vitesse Systems, now Lyntris)
     short_name: Custom Microwave
     unit_or_program: 'Space and ground antenna feeds: electroformed and additively made horns and feed networks'
@@ -3338,7 +3392,9 @@ targets:
       clusters with measured RF performance, its 2024 paper a 3-D manufactured monopulse feed assembly that meets its
       stringent requirements, very deep nulls included, a printed Vitesse antenna flew on the Tomorrow-R1 satellite,
       and it sold an 80 GHz corrugated horn to NASA (ordered Jul 2021, completed Feb 2022); Lyntris, its parent's new
-      name, still lists additive manufacturing at Longmont (Dec 2026).
+      name, still lists additive manufacturing at Longmont (Dec 2026). For NASA's INCUS radars it printed a seven-horn
+      Ka-band feed with AlSi10Mg horns, the anchor's alloy, that met JPL's requirements, but JPL chose a one-piece
+      cast feed for flight, which drops fasteners and mass (2025).
     role_to_approach: Director of engineering or additive RF lead
     public_speaker: >-
       Clency Lee-Yow, chief technology officer of Vitesse Systems (about Apr 2024), who described its first printed
@@ -3348,8 +3404,9 @@ targets:
       Custom Microwave builds space feed horns, including printed Ka-band feeds and an 80 GHz corrugated horn for
       NASA.
     gain: >-
-      New aluminum alloys and process windows for higher-frequency printed horns, and a printed-versus-electroformed
-      comparison at 118 GHz.
+      New aluminum alloys and process windows for higher-frequency printed horns, a printed-versus-electroformed
+      comparison at 118 GHz, and a one-piece printed horn and waveguide to answer the cast feed JPL chose over its
+      INCUS prototype.
     letter_part: 118.75 GHz corrugated feed horn
     letter_volume_hint: >-
       One satellite antenna of 1,600 printed RF components, designed, built and tested at Vitesse's Longmont antenna
@@ -3382,6 +3439,7 @@ targets:
     - https://vitessesys.com/news/lyntris-unveiled/
     - https://www.lyntris.com/capabilities/sense/space
     - https://www.lyntris.com/company/locations
+    - https://doi.org/10.1017/S1759078725000364
     notes: >-
       Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and
       additive manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness
@@ -3394,6 +3452,9 @@ targets:
       manufacturing there under Nadcap and AS9100D, and says its antennas cover 1 GHz to 1 THz, a claim not limited to
       printed parts. The named speaker co-authored the 2023 paper with two Custom Microwave colleagues and an outside
       consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr 2024); his title may have changed.
+      The INCUS paper (JPL, International Journal of Microwave and Wireless Technologies, 2025, open access) says its
+      printed horns were AlSi10Mg, with copper waveguides bent with tooling and soldered at the flanges, and that its
+      prototype weighed 372 g against 144 g for the cast one; NASA's JPL row has the rest.
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager

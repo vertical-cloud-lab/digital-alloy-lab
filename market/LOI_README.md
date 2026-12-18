@@ -40,7 +40,7 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-67 targets, 48 of them at 44 companies; 40 in Utah or the Intermountain West; 21 with a named public speaker; 55 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+68 targets, 48 of them at 44 companies; 40 in Utah or the Intermountain West; 21 with a named public speaker; 56 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ its more than 200 members.
 | `P3-fuelnozzle` (9) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
-| `P6-horn` (12) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
+| `P6-horn` (13) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 
 Companies only (the `sector` column), best three per part, with where they are:
 
@@ -83,7 +83,9 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and the horn's
   designers (CU) and testers (NIST) are nearby. The band flies in volume: Tomorrow.io has launched 15 of 18
   TROPICS-derived sounders, each with channels near 118.75 GHz and, in TROPICS' layout, two horns. In Denver,
-  Lockheed Martin qualified a printed aluminum antenna (2023) for every GPS IIIF satellite.
+  Lockheed Martin qualified a printed aluminum antenna (2023) for every GPS IIIF satellite. For NASA's INCUS radars,
+  Custom Microwave's printed AlSi10Mg horns met JPL's requirements, but JPL chose a one-piece cast feed for flight,
+  with less mass and no fasteners (2025): a one-piece print with fine surfaces is what to show.
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
 - **Checked and left out:** SpaceX (P1: prints Raptor 3 parts in-house and licensed Velo3D's technology for its own
@@ -127,7 +129,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 325 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 327 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
