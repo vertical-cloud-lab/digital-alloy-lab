@@ -194,7 +194,8 @@ aluminum alloys for space.
 links. The PolarCube 118.75 GHz horn, printed in AlSi10Mg and measured at NIST in 2017 (20.3 dB gain against 22.2 dB
 simulated, with patterns matching simulation within 30 degrees of the main beam), is the reference, and a horn from
 the same manufacturing batch flew in 2019. As a first article we would review the lab's print of its aperture end:
-0.28 mm corrugation teeth between 0.56 mm slots, built cone-up without supports.
+0.28 mm corrugation teeth between 0.56 mm slots, built cone-up without supports and bead-blasted, as the reference
+horn was (from Ra about 7.6 to 3.2 µm).
 
 **Why it matters to us.** [Machined or electroformed horns at these bands take N weeks.] [A one-piece horn with an
 integral transition removes a flange and its alignment.]

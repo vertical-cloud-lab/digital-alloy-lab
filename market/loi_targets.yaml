@@ -2722,7 +2722,8 @@ targets:
       one antenna design, a spinning offset reflector with a stationary 3D-printed corrugated feed horn for 110 to 127
       GHz (AlSi10Mg, laser powder bed on an EOSINT M 280), to both the PolarCube and GEMS-01A MiniRads. It says the
       GEMS-01A MiniRad was built for Orbital Micro Systems, with a printed horn from the same manufacturing batch as
-      PolarCube's. Open: who ran the printer (the dissertation names only the machine).
+      PolarCube's. Open: who ran the printer (the dissertation names only the machine, and NIST's 2017 paper thanks
+      CU's PolarCube team for providing the horn without naming a printer).
   - part_id: P6-horn
     target: University of Colorado Boulder
     unit_or_program: >-
@@ -2814,8 +2815,11 @@ targets:
       https://www.colorado.edu/center/spacegrant/sites/default/files/attached-files/11_PolarCube_A_Student_Led_CubeSat_Mission.pdf
     notes: >-
       Role only (federal lab). The 2015 PolarCube paper planned to calibrate MiniRad at NIST and keep a replica there;
-      no source shows that it happened. Open: whether NIST would measure a new print, and under what agreement (a
-      CRADA is the lab's proposal).
+      no source shows that it happened. NIST's 2017 paper (full text, the NIST PDF) says the horn was printed cone-up
+      with no supports and then glass-bead blasted, cutting its surface roughness from Ra 300 to 125 microinches
+      (about 7.6 to 3.2 µm); it thanks the PolarCube team at CU's Colorado Space Grant Consortium for providing the
+      horn and names no printer. Open: whether NIST would measure a new print, and under what agreement (a CRADA is the
+      lab's proposal).
     originator: true
   - part_id: P6-horn
     target: Custom Microwave Inc. (a Vitesse Systems company)
