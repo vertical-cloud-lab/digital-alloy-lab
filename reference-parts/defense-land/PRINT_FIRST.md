@@ -189,8 +189,8 @@ armor panel (a flat 7.3 mm plate), the Humvee lift baseplate (its floor, rim, ri
 
 The list starts from [`rank_print_candidates.py`](rank_print_candidates.py)'s scores (grade, status, FT-1 fit,
 material), then picks so the ten pieces test different things. Four parts that score in the top ten are left out:
-- **Babcock's Titan and Trojan periscope part:** the sources do not identify the part, and its model is a plain
-  stepped block, which would test nothing.
+- **Babcock's Titan and Trojan periscope clamp:** the sources name it but show it only in gloved hands, so its
+  model is a plain stepped block, which would test nothing.
 - **ARL's Stryker armor panel repair (grade B):** the AM content is a cold spray deposit on a flat armor plate, so
   it belongs with the depot repairs below.
 - **The BDR&F eye link rod:** it ties with its sibling, the bearing cover (#9), and its shank is cut too (above).

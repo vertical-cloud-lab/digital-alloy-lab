@@ -24,9 +24,11 @@ at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-referen
 already in that catalog are left out here.
 
 **Sources.** Every source is public, and copyrighted photos are linked, not copied. Many news and agency pages refuse
-the runner. Those were read from their Internet Archive copies where one exists, or from DVIDS, which carries many
-Army and Air Force stories in full, and the source's note says so. The
-few still marked as read through a search summary have no archived copy, or their copy holds only the page frame.
+the runner. Those were read from their Internet Archive copies where one exists, from DVIDS, which carries many
+Army and Air Force stories in full, or through a browser on a university network (the lab's Pi tunnel: marines.mil,
+dla.mil, aftc.af.mil, metal-am.com and SIG's pages), and the source's note says so. SAGE's journal site answered
+with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison's excerpts. The few still marked
+as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
 
 <!-- status:begin -->

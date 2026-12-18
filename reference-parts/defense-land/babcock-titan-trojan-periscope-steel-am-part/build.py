@@ -1,5 +1,5 @@
-"""Periscope-system part for the British Army's Titan and Trojan armored engineer vehicles, additively manufactured in
-steel by Babcock (fitted January 2023), the first metal-printed parts on in-service British Army armored fleets.
+"""Periscope clamp for the British Army's Titan and Trojan armored engineer vehicles, additively manufactured in steel
+by Babcock (fitted January 2023), the first metal-printed parts on in-service British Army armored fleets.
 Reconstruction for issue 575 from Babcock's photo of two engineers holding the printed parts in gloved hands (the
 gloves for scale). Run with the CadQuery env: python build.py
 """
@@ -19,11 +19,12 @@ S = [
            "vehicles' periscope system'; obsolete parts printable 'in just days'. Its photo, captioned 'The 3D metal "
            "part featured on the Titan armoured vehicle's periscope system', is a stock MOD image of a Titan "
            "carrying its bridge: the part itself is not visible in it"),
-    Source("S2", "Babcock installs first AM parts in active British Army vehicles", "Metal AM magazine", "2023-01",
+    Source("S2", "Babcock installs first AM parts in active British Army vehicles", "Metal AM magazine", "2023-01-17",
            "https://www.metal-am.com/babcock-installs-first-3d-printed-parts-in-active-british-army-vehicles/",
-           "copyrighted, cited only", "second account, read from its Internet Archive copy (the site blocks the "
-           "runner): steel components, the first AM parts supplied to the MOD, fitted to in-service Titan and Trojan "
-           "vehicles as part of a periscope system"),
+           "copyrighted, cited only", "second account, read through a browser on a university network on 2026-12-18 "
+           "(the site refuses the runner): steel components, the first AM parts supplied to the MOD, fitted to "
+           "in-service Titan and Trojan vehicles as part of a periscope system; it names the part: 'parts that are "
+           "obsolete or required in low quantity (such as the periscope clamp)'"),
     Source("S3", "Babcock produces first 3D metal parts for British Army Titan and Trojan vehicle fleets",
            "Military Leak", "2023-01-14",
            "https://militaryleak.com/2023/01/14/babcock-produces-first-3d-metal-parts-for-british-army-titan-and-trojan-vehicle-fleets",
@@ -64,7 +65,7 @@ except Exception:
 
 part = Part(
     slug="babcock-titan-trojan-periscope-steel-am-part",
-    name="Titan / Trojan periscope-system part, additively manufactured in steel (Babcock, 2023)",
+    name="Titan / Trojan periscope clamp, additively manufactured in steel (Babcock, 2023)",
     catalog_id="babcock-titan-trojan-periscope-steel-am-part", material="316L",
     process="Metal AM ('Additive Layer Manufacturing'; LPBF est.), steel",
     grade="D",
@@ -75,15 +76,16 @@ part = Part(
     sources=S, dims=d,
     plausible=["the through hole in the lower step", "the depth", "edge breaks"],
     pins_down=["a small stepped (L-profile) steel block, about 47 x 34 mm, marked with a part number (S3)",
-               "steel, fitted to the periscope system of in-service Titan and Trojan vehicles in January 2023 (S1)"],
-    still_guessed=["the depth and every hole, slot or thread", "what the part does in the periscope mount",
+               "steel, fitted to the periscope system of in-service Titan and Trojan vehicles in January 2023 (S1)",
+               "the part is the periscope clamp (S2)"],
+    still_guessed=["the depth and every hole, slot or thread", "how the clamp holds the periscope",
                    "the steel grade and the printing process"],
     min_wall=v("step_h"), min_hole=v("hole"), section_axis="y", view=(1.0, -1.3, 0.9),
-    role="Small steel component of the periscope system on the British Army's Titan bridge-layer and Trojan "
+    role="Small steel clamp (S2: 'the periscope clamp') in the periscope system on the British Army's Titan bridge-layer and Trojan "
          "armored engineer vehicles (both on the Challenger 2 hull), which gives the crews sight of their "
          "surroundings when closed down. The original was obsolete or needed only in small numbers; Babcock printed "
          "replacements at its additive manufacturing center with Plymouth Science Park and fitted them to "
-         "in-service vehicles in January 2023, the first metal-printed parts on the Army's armored fleets (S1, S3).",
+         "in-service vehicles in January 2023, the first metal-printed parts on the Army's armored fleets (S1, S2, S3).",
     method="""
 1. Babcock's photo (S3, also in S4) shows two printed parts in gloved hands: each a stepped L-shaped block, its tall
    end about 0.6 of the length and its lower step about 0.46 of the height, with a part number marked on the face.

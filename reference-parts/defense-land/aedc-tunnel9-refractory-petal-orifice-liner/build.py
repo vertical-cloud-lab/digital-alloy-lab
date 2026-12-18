@@ -15,16 +15,21 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 IN = 25.4
 S = [
     Source("S1", "Building upon success: Tunnel 9 team looks to take 3D printing program to next dimension",
-           "Air Force Test Center (aftc.af.mil)", "2022-08",
+           "Air Force Test Center (aftc.af.mil)", "2022-08-15",
            "https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/",
-           "US-gov public domain", "the same story as S5; this page refuses the runner (HTTP 403, also through a "
-           "university network tunnel), so it is read from its DVIDS copy (S5)"),
+           "US-gov public domain", "the same story as S5; this page refuses the runner (HTTP 403, also to curl through "
+           "a university network tunnel) and was read through a browser on that network on 2026-12-18; its photo "
+           "caption matches S4's ('an outside diameter of around 3 inches, an inside diameter of around 2 inches and "
+           "is nominally 3 inches in length')"),
     Source("S2", "US Air Force explores hypersonics 3D printing at Arnold's base", "3DPrint.com", "2022",
            "https://3dprint.com/293433/us-air-force-explores-hypersonics-3d-printing-at-arnolds-base/",
            "copyrighted, cited only", "second account of the size and material"),
-    Source("S3", "Tunnel 9 team adopts metal 3D printing for high Mach applications", "Metal AM magazine", "2022",
+    Source("S3", "Tunnel 9 team adopts metal 3D printing for high Mach applications", "Metal AM magazine", "2022-08-19",
            "https://www.metal-am.com/tunnel-9-teams-adopts-metal-3d-printing-for-high-mach-applications/",
-           "copyrighted, cited only", "laser powder bed fusion"),
+           "copyrighted, cited only", "read through a browser on a university network on 2026-12-18 (the site "
+           "refuses the runner): laser powder bed fusion (PBF-LB), in an R&D project begun in Feb. 2020; the liner "
+           "sits between the two burst diaphragms that Tunnel 9 uses as a high-speed valve; about 7.62 cm OD, "
+           "5.08 cm ID and 7.62 cm long, matching S4"),
     Source("S4", "DVIDS photo 7370509: close-up of an additively manufactured petal orifice liner (U.S. Air Force photo)",
            "DVIDS", "2022-08",
            "https://www.dvidshub.net/image/7370509/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension",

@@ -1,7 +1,7 @@
 slug: aedc-tunnel9-refractory-petal-orifice-liner
 part: AEDC Hypervelocity Wind Tunnel 9 petal orifice liner (refractory metal, laser powder bed fusion)
 catalog_id: aedc-tunnel9-refractory-petal-orifice-liner
-generated_utc: '2026-12-18T14:30:46Z'
+generated_utc: '2026-12-18T14:46:19Z'
 fidelity:
   grade: B
   reason: outside and inside diameters and length are stated by the Air Force (S4, 'around' 3 in, 2 in and nominally
@@ -15,11 +15,12 @@ sources:
   S1:
     title: 'Building upon success: Tunnel 9 team looks to take 3D printing program to next dimension'
     org: Air Force Test Center (aftc.af.mil)
-    date: 2022-08
+    date: '2022-08-15'
     url: https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/
     license: US-gov public domain
-    used_for: the same story as S5; this page refuses the runner (HTTP 403, also through a university network tunnel),
-      so it is read from its DVIDS copy (S5)
+    used_for: the same story as S5; this page refuses the runner (HTTP 403, also to curl through a university network
+      tunnel) and was read through a browser on that network on 2026-12-18; its photo caption matches S4's ('an
+      outside diameter of around 3 inches, an inside diameter of around 2 inches and is nominally 3 inches in length')
   S2:
     title: US Air Force explores hypersonics 3D printing at Arnold's base
     org: 3DPrint.com
@@ -30,10 +31,12 @@ sources:
   S3:
     title: Tunnel 9 team adopts metal 3D printing for high Mach applications
     org: Metal AM magazine
-    date: '2022'
+    date: '2022-08-19'
     url: https://www.metal-am.com/tunnel-9-teams-adopts-metal-3d-printing-for-high-mach-applications/
     license: copyrighted, cited only
-    used_for: laser powder bed fusion
+    used_for: 'read through a browser on a university network on 2026-12-18 (the site refuses the runner): laser
+      powder bed fusion (PBF-LB), in an R&D project begun in Feb. 2020; the liner sits between the two burst diaphragms
+      that Tunnel 9 uses as a high-speed valve; about 7.62 cm OD, 5.08 cm ID and 7.62 cm long, matching S4'
   S4:
     title: 'DVIDS photo 7370509: close-up of an additively manufactured petal orifice liner (U.S. Air Force photo)'
     org: DVIDS

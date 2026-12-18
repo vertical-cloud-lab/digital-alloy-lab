@@ -1,7 +1,7 @@
 slug: usmc-aav-steel-yoke-shifter-dmls
 part: AAV hydrostatic steer unit PTO yoke shifter, steel, printed by DMLS (MCSC and JHU APL, 2017)
 catalog_id: usmc-aav-steel-yoke-shifter-dmls
-generated_utc: '2026-12-17T22:16:45Z'
+generated_utc: '2026-12-18T14:46:22Z'
 fidelity:
   grade: D
   reason: 'no photo, drawing or dimension of the yoke is public; S1 gives only its job (it engages and disengages
@@ -30,7 +30,9 @@ sources:
     date: '2017-07-13'
     url: https://www.marcorsyscom.marines.mil/News/News-Article-Display/Article/1246732/marine-corps-acquisition-command-ensures-3-d-parts-are-safe-certified/
     license: US-gov public domain
-    used_for: the same release on MCSC's site
+    used_for: the same release on MCSC's site, read through a browser on a university network on 2026-12-18 (the
+      site refuses the runner); its two photos show a Marine calibrating a printer at a training course, not the
+      yoke
 dimensions:
   collar_d:
     value: 94.0

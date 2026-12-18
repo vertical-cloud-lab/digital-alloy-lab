@@ -25,7 +25,9 @@ S = [
     Source("S2", "Marine Corps acquisition command ensures 3-D parts are safe, certified (MCSC news)",
            "Marine Corps Systems Command", "2017-07-13",
            "https://www.marcorsyscom.marines.mil/News/News-Article-Display/Article/1246732/marine-corps-acquisition-command-ensures-3-d-parts-are-safe-certified/",
-           "US-gov public domain", "the same release on MCSC's site"),
+           "US-gov public domain", "the same release on MCSC's site, read through a browser on a university network on "
+           "2026-12-18 (the site refuses the runner); its two photos show a Marine calibrating a printer at a "
+           "training course, not the yoke"),
 ]
 d = {
     "collar_d": Dim(94.0, "est.: groove diameter of a sliding clutch collar on a PTO input shaft of this class", "+-35 %"),
