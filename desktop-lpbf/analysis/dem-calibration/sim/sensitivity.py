@@ -78,17 +78,40 @@ def sobol_indices(f, d, N=8192, seed=0):
     return S1, ST
 
 
+def collect_bulk(rows_file):
+    """Rows from calibrate.py collect (5-D design): one pseudo-group per (powder, E, test)."""
+    rows = [r for r in json.load(open(rows_file)) if not r.get("ladder")]
+    out = []
+    for r in rows:
+        rr = {"powder": f"{r['powder']}:{r['test']}", "E": r["E"], "seed": r.get("seed", 1), "design_id": r["design_id"],
+              "u": r["u"]}
+        for k in ("phi_poured", "phi_tapped", "hausner", "Z_poured", "heap_angle_deg", "heap_angle_hr_deg",
+                  "runout_ratio"):
+            if k in r:
+                rr[k] = r[k]
+        out.append(rr)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--bulk-rows", default=None, help="calibrate.py rows: Sobol indices of the bulk tests instead")
     ap.add_argument("--root", default="sims/spread")
     ap.add_argument("--names-from", default="sims/spread/design.json")
     ap.add_argument("--out", default="sens_spread.json")
     ap.add_argument("--boot", type=int, default=10)
     ap.add_argument("--N", type=int, default=8192)
     a = ap.parse_args()
-    des = json.load(open(a.names_from))
-    names, bounds = des["names"], {k: tuple(v) for k, v in des["bounds"].items()}
-    rows = collect_spread(a.root, names, bounds)
+    global SPREAD_RESP
+    if a.bulk_rows:
+        names = ["w", "mu_pp", "mu_pw", "mur", "e"]
+        rows = collect_bulk(a.bulk_rows)
+        SPREAD_RESP = ["phi_poured", "phi_tapped", "hausner", "Z_poured", "heap_angle_deg", "heap_angle_hr_deg",
+                       "runout_ratio"]
+    else:
+        des = json.load(open(a.names_from))
+        names, bounds = des["names"], {k: tuple(v) for k, v in des["bounds"].items()}
+        rows = collect_spread(a.root, names, bounds)
     out = {"names": names, "n_rows": len(rows), "groups": {}}
     groups = sorted({(r["powder"], r["E"]) for r in rows})
     for pw, E in groups:
