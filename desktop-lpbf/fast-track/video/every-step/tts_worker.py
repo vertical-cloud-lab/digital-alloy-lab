@@ -19,13 +19,14 @@ MAIN = HERE.parents[3]
 
 
 def roots():
-    rs = [MAIN] + sorted((MAIN / ".claude" / "worktrees").glob("agent-*"))
+    """The agents' worktrees first (v2's drafts), then the main checkout."""
+    rs = sorted((MAIN / ".claude" / "worktrees").glob("agent-*")) + [MAIN]
     return [r for r in rs if r.is_dir()]
 
 
 def pending():
     todo, seen = [], set()
-    for r in roots():
+    for rank, r in enumerate(roots()):
         for n in range(0, 9):
             p = r / es.REL / f"ch{n}" / "storyboard.json"
             if not p.exists():
@@ -41,10 +42,10 @@ def pending():
                         continue
                     seen.add(k)
                     if not es.tts_path(s).exists():
-                        todo.append((n, s))
-    # chapters in playing order, so the early ones finish first
-    todo.sort(key=lambda x: x[0])
-    return todo
+                        todo.append((r == MAIN, n, s))
+    # worktrees before the main checkout, then chapters in playing order, so the early ones finish first
+    todo.sort(key=lambda x: (x[0], x[1]))
+    return [(n, s) for _, n, s in todo]
 
 
 def main():
@@ -57,7 +58,7 @@ def main():
     t_start = time.time()
     while True:
         now = time.gmtime()
-        if (now.tm_hour, now.tm_min) >= (hh, mm) and now.tm_hour < 12:
+        if (now.tm_hour, now.tm_min) >= (hh, mm):
             print("time's up", flush=True)
             return
         todo = pending()

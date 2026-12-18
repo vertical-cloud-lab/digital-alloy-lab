@@ -22,27 +22,31 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUTD = HERE / "out"
 SCR = Path(os.environ.get("ES_SCRATCH", "/tmp/es")) / "out"
-REPO_TREE = "https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/every-step-video-20261216/desktop-lpbf/fast-track/video/every-step"
+REPO_TREE = "https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/every-step-v2-20261218/desktop-lpbf/fast-track/video/every-step"
 
-TITLE = "Desktop LPBF FT-1, every step: ordering to maintenance (review cut)"
+TITLE = "Desktop LPBF FT-1, every step, v2: ordering to running smoothly (review cut)"
 
-INTRO = """Every step of building and running FT-1, the fast-track desktop laser powder bed fusion machine: ordering, \
-making the parts, assembly, wiring and gas, installation in CB 154, testing and commissioning, one full build, and \
-maintenance and failure recovery. It is for in-depth reviews by the build team.
+INTRO = """Every step a person takes with FT-1's parts, from the first order to running smoothly, as the design stands \
+on Dec 18, 2026: ordering, receiving and incoming tests, making the parts, assembly, wiring and gas, installation in \
+CB 154, testing and commissioning, the first build, normal runs, swapping build modules, and maintenance and failure \
+recovery. It is for in-depth reviews by the build team. Version 2: it replaces https://youtu.be/fHOmK-BAYaE (Dec 16) \
+with the $35,000 hardware cap, the scan controller board in place of the Windows PC, the BYU-built screw piston and \
+three build modules, the once-through gas plan, the 208 V circuit and the chiller, and the return windows.
 
 How to review: work through one chapter at a time, and when something is missing, wrong or out of order, leave a \
 YouTube comment with the time stamp.
 
 Every number on screen is labeled: source (read from a file, datasheet, quote or manual), model (computed in the \
 repository), estimate (a judgment, allowance or mock value) or gap (not known or not designed yet). Gaps are shown \
-on screen with a red banner rather than skipped. Narration: Kokoro-82M (voice af_heart), a synthetic voice. Nothing \
-here has been built yet; the schedule and arrivals are mock.
+on screen with a red banner rather than skipped. A step marked "rests on open PR" uses work not merged yet. \
+Narration: Kokoro-82M (voice af_heart), a synthetic voice. Nothing here has been bought or built yet; the arrivals \
+are mock.
 
 Chapters:"""
 
 OUTRO = f"""
 Storyboards, render scripts and captions (SRT): {REPO_TREE}
-Issue: https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/476 · PR: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/477"""
+Issue: https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/476 · PR: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/620"""
 
 
 def stamp(t: float, long: bool) -> str:

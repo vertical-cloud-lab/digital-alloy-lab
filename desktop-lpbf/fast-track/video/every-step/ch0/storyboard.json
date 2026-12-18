@@ -5,12 +5,12 @@
   {
    "id": "0.0001",
    "section": "",
-   "heading": "FT-1, every step",
-   "say": "This is FT-1, the fast track's desktop laser powder bed fusion machine, shown one step at a time. Every order, every made part, every screw, cable, check and service task appears in the order a person or a robot would do it.",
+   "heading": "FT-1, every step, version 2",
+   "say": "This is FT-1, the fast track's desktop laser powder bed fusion machine, shown one step at a time, as the design stands on December 18. Every order, every made part, every screw, cable, check and service task appears in the order a person would do it.",
    "visual": {
     "type": "title",
-    "text": "FT-1, every step",
-    "sub": "From the first order to routine maintenance · a review cut for the build team"
+    "text": "FT-1, every step · v2",
+    "sub": "The design as it stands on Dec 18, 2026 · from the first order to running smoothly · a review cut"
    },
    "facts": [],
    "gap": "",
@@ -20,7 +20,7 @@
    "id": "0.0002",
    "section": "What FT-1 is",
    "heading": "What FT-1 is",
-   "say": "FT-1 melts aluminum alloy powder with a fiber laser, one thin layer at a time, on a 40 millimeter plate in a sealed box filled with argon. It is built from bought parts and parts made at BYU, on an aluminum extrusion frame.",
+   "say": "FT-1 melts aluminum alloy powder with a used fiber laser, one thin layer at a time, in a sealed box filled with argon. It is built from bought parts and parts made at BYU, on an aluminum extrusion frame. One BYU-built screw drive carries three swappable build modules: a shallow 40 millimeter plate for first tracks and coupons, a tall 40 millimeter well for three upright tensile bars, and the T3 block for flat bars.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
@@ -28,8 +28,8 @@
    },
    "facts": [
     {
-     "k": "Build plate",
-     "v": "Ø40 mm",
+     "k": "Build modules",
+     "v": "shallow Ø40, tall Ø40, T3",
      "tag": "source"
     },
     {
@@ -42,22 +42,30 @@
     },
     {
      "k": "Goal",
-     "v": "first multi-layer coupons"
+     "v": "coupons, then E8 bars both ways"
+    },
+    {
+     "k": "Hardware cap",
+     "v": "$35,000, labor excluded",
+     "tag": "source"
     }
    ],
    "gap": "",
-   "min_s": 0
+   "min_s": 0,
+   "prs": [
+    562
+   ]
   },
   {
    "id": "0.0003",
    "section": "What FT-1 is",
    "heading": "It is built in four states",
-   "say": "The build passes through four states. S one puts the laser and optics on the frame and checks them with the guide laser. S two closes the box around the beam, so the laser can run at full power into the dump. FT zero lays the first single tracks. FT-1 adds the piston and the recoater, and makes the first coupons.",
+   "say": "The build passes through four states. S one puts the laser and optics on the frame and checks them with the guide laser. S two closes the box around the beam, so the laser can run at full power into the dump. FT zero lays the first single tracks. FT-1 adds the piston drive and the recoater, and makes the first coupons.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-progression.png",
     "full": true,
-    "caption": "S1 → S2 → FT-0 → FT-1, then FT-1V (out of scope here); cad/ft_progression.py"
+    "caption": "S1 → S2 → FT-0 → FT-1 (cad/ft_progression.py; drawn before the build modules)"
    },
    "facts": [],
    "gap": "",
@@ -65,6 +73,349 @@
   },
   {
    "id": "0.0004",
+   "section": "What changed",
+   "heading": "What changed since the first cut",
+   "say": "The first cut of this video was made on December 16. Since then the design has changed in six ways, and every chapter was rebuilt for them.",
+   "visual": {
+    "type": "table",
+    "title": "Six changes since v1 (claude/desktop-lpbf-fast-track at 4582bad)",
+    "cols": [
+     "Change",
+     "Where it is",
+     "Merged?"
+    ],
+    "rows": [
+     [
+      "$35,000 hardware cap: what is bought now and what waits",
+      "budget-35k/, PRs 547, 557; 562",
+      "yes; 562 open"
+     ],
+     [
+      "Scan controller board in place of the RTC4's Windows PC",
+      "control/scan-controller/, PR 555; 556",
+      "yes; 556 open"
+     ],
+     [
+      "BYU-built screw piston, three build modules",
+      "build-modules/, PR 562",
+      "open"
+     ],
+     [
+      "Gas: cross-flow nozzle and collector, once-through argon",
+      "README §3.4, analysis/argon/, PR 509",
+      "yes"
+     ],
+     [
+      "Laser on a new 208 V circuit; a chiller, not building water",
+      "PRs 500, 506; cooling/",
+      "500, 506 open"
+     ],
+     [
+      "Returns and incoming tests; the assumptions audit",
+      "PRs 563, 561",
+      "open"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 14
+  },
+  {
+   "id": "0.0005",
+   "section": "What changed",
+   "heading": "The $35,000 hardware cap",
+   "say": "Sterling has 35 thousand dollars for hardware now, labor excluded. The merged plan buys the first working FT-1 for about 35,000 dollars. With the three build modules it comes to about 34,000. About 26,000 dollars more waits for a later budget: the monitoring, the chilled-water loop, new Zaber stages, a glovebox, and the safety items nobody has asked for yet.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch0/assets/budget.png"
+   },
+   "facts": [
+    {
+     "k": "Now, merged",
+     "v": "$34,951",
+     "tag": "source"
+    },
+    {
+     "k": "Now, with PR 562",
+     "v": "$34,029",
+     "tag": "source"
+    },
+    {
+     "k": "Headroom, PR 562",
+     "v": "$971",
+     "tag": "source"
+    },
+    {
+     "k": "Later, PR 562",
+     "v": "$26,069",
+     "tag": "source"
+    },
+    {
+     "k": "Chapter",
+     "v": "1, ordering"
+    }
+   ],
+   "gap": "",
+   "min_s": 0,
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "0.0006",
+   "section": "What changed",
+   "heading": "No Windows PC: a scan controller board",
+   "say": "The scan head is now driven by the lab's own board: a Pico 2 that speaks the head's XY2-100 protocol, assembled by J L C P C B, in a die-cast box. The Raspberry Pi drives it. The RTC4 card stays on the list as returnable insurance, and a bench gate on January 12 decides between them.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/hero-iso.png",
+    "caption": "The scan controller board, rev A (control/scan-controller/kicad)"
+   },
+   "facts": [
+    {
+     "k": "Board",
+     "v": "5 assembled by JLCPCB",
+     "tag": "source"
+    },
+    {
+     "k": "Firmware",
+     "v": "C with PIO frames (PR 556)",
+     "tag": "source"
+    },
+    {
+     "k": "Fallback",
+     "v": "RTC4 card, 30-day returns",
+     "tag": "source"
+    },
+    {
+     "k": "Decide",
+     "v": "Jan 12 bench gate",
+     "tag": "source"
+    },
+    {
+     "k": "Chapters",
+     "v": "2, 4, 6, 8"
+    }
+   ],
+   "gap": "",
+   "min_s": 0,
+   "prs": [
+    556
+   ]
+  },
+  {
+   "id": "0.0007",
+   "section": "What changed",
+   "heading": "A screw piston and three build modules",
+   "say": "The bought piston stage is gone. A screw drive built at BYU, with 120 millimeters of stroke, carries one of three heated build modules at a time. They swap by hand, and the controller reads each one's identity resistor before anything moves. The bench needs a cut-out for the drive.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch0/assets/iso-below.png",
+    "caption": "The tall Ø40 module and the BYU drive, from below (PR 562, build-modules/cad)"
+   },
+   "facts": [
+    {
+     "k": "Stroke",
+     "v": "120 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Modules",
+     "v": "shallow Ø40, tall Ø40, T3",
+     "tag": "source"
+    },
+    {
+     "k": "Bench opening",
+     "v": "141 × 117 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Swap check",
+     "v": "ID resistor, MODULE_MISMATCH",
+     "tag": "source"
+    },
+    {
+     "k": "Chapters",
+     "v": "2, 3, 5, 7"
+    }
+   ],
+   "gap": "",
+   "min_s": 0,
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "0.0008",
+   "section": "What changed",
+   "heading": "Gas: once through, across the bed",
+   "say": "Argon comes straight from the cylinder, across the bed through a slot nozzle, and out through a collector. The design was checked with computational fluid dynamics. A recirculation loop, which would save gas, waits for a later budget.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/analysis/out/cfd/ft1t3_speed_3mm.png",
+    "full": true,
+    "caption": "Gas speed 3 mm over the T3 bed, as drawn and with the fixes (analysis/out/cfd, OpenFOAM)"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "0.0009",
+   "section": "What changed",
+   "heading": "A 208 volt circuit, and a chiller",
+   "say": "Facilities walked the room on December 17 and is adding a 208 volt, 20 amp two-pole circuit for the laser. The laser is cooled by a stand-alone chiller on its own 120 volt circuit, in place of a loop on the building's chilled water, which waits.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch0/assets/power-a-c.png",
+    "caption": "Circuits A and C from the power single-line (PR 500, control/diagrams)"
+   },
+   "facts": [
+    {
+     "k": "Laser circuit",
+     "v": "208 V, 20 A 2-pole",
+     "tag": "source"
+    },
+    {
+     "k": "Chiller",
+     "v": "TEYU CW-6000DN",
+     "tag": "source"
+    },
+    {
+     "k": "Chiller circuit",
+     "v": "120 V 20 A, requested",
+     "tag": "source"
+    },
+    {
+     "k": "Chapters",
+     "v": "4, 5"
+    }
+   ],
+   "gap": "",
+   "min_s": 0,
+   "prs": [
+    500
+   ]
+  },
+  {
+   "id": "0.0010",
+   "section": "What changed",
+   "heading": "Returns, incoming tests, and an audit",
+   "say": "Two studies changed what happens when parts arrive and what reviewers should doubt. One reads every critical seller's return terms and schedules a test of each part inside its return window. The other audits every load-bearing number in the design and ranks the risks.",
+   "visual": {
+    "type": "list",
+    "title": "Where they show up",
+    "rows": [
+     {
+      "text": "Return windows and incoming tests: chapter 1",
+      "value": "PR 563"
+     },
+     {
+      "text": "The RTC4 card's test in a borrowed PC: chapters 1 and 6",
+      "value": "PR 563"
+     },
+     {
+      "text": "Top risks, at the step each one bites",
+      "value": "PR 561"
+     },
+     {
+      "text": "Cheap day-0 and day-1 measurements: chapter 6",
+      "value": "PR 561"
+     }
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9,
+   "prs": [
+    563,
+    561
+   ]
+  },
+  {
+   "id": "0.0011",
+   "section": "How to review",
+   "heading": "Some steps rest on work not merged yet",
+   "say": "Some of what you will see rests on pull requests that are still open. Those steps carry an amber marker at the top right that names the pull request. If that work changes before it merges, those steps change with it.",
+   "visual": {
+    "type": "table",
+    "title": "Beats that rest on open PRs, by chapter (count of beats per PR)",
+    "cols": [
+     "Chapter",
+     "Open PRs (beats)",
+     "Beats marked"
+    ],
+    "rows": [
+     [
+      "1  Ordering, receiving and incoming tests",
+      "none",
+      "0 of 123"
+     ],
+     [
+      "2  Making parts",
+      "none",
+      "0 of 134"
+     ],
+     [
+      "3  Assembly, step by step",
+      "none",
+      "0 of 193"
+     ],
+     [
+      "4  Wiring and gas",
+      "none",
+      "0 of 101"
+     ],
+     [
+      "5  Installation in CB 154",
+      "none",
+      "0 of 71"
+     ],
+     [
+      "6  Testing and commissioning",
+      "none",
+      "0 of 84"
+     ],
+     [
+      "7  Operation",
+      "none",
+      "0 of 83"
+     ],
+     [
+      "8  Maintenance and failure recovery",
+      "none",
+      "0 of 90"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "0.0012",
    "section": "How to review",
    "heading": "Leave a comment at the time you mean",
    "say": "Work through the video one chapter at a time. When a step is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp. That feedback is what this video is for.",
@@ -73,7 +424,7 @@
     "title": "Eight chapters",
     "rows": [
      {
-      "text": "1  Ordering",
+      "text": "1  Ordering, receiving and incoming tests",
       "value": ""
      },
      {
@@ -124,7 +475,7 @@
    "min_s": 10
   },
   {
-   "id": "0.0005",
+   "id": "0.0013",
    "section": "How to review",
    "heading": "Every number says where it comes from",
    "say": "Every number on screen carries a label. Source means it was read from a file, a datasheet, a quote or a manual. Model means a script or model in the repository computed it. Estimate means a judgment, an allowance or a mock value. Gap means nobody knows yet.",
@@ -166,7 +517,7 @@
    "min_s": 9
   },
   {
-   "id": "0.0006",
+   "id": "0.0014",
    "section": "How to review",
    "heading": "Gaps are shown, not skipped",
    "say": "Where the design is not finished, or an answer is still open with someone, the step still appears, with a red gap banner. Those are the places a review helps most.",
@@ -178,32 +529,36 @@
    "facts": [
     {
      "k": "Example",
-     "v": "the laser's own circuit",
+     "v": "a second argon cylinder",
      "tag": "gap"
     },
     {
      "k": "Who answers",
-     "v": "Physical Facilities"
+     "v": "the College's industrial hygienist"
     }
    ],
-   "gap": "Open with Facilities: the laser's own 208/240 V, 15 A two-pole circuit",
-   "min_s": 0
+   "gap": "Open with EHS: a cylinder for FT-1 in the booth, where the rule allows two",
+   "min_s": 0,
+   "prs": [
+    562,
+    561
+   ]
   },
   {
-   "id": "0.0007",
+   "id": "0.0015",
    "section": "How to review",
    "heading": "Nothing here has been built yet",
-   "say": "Nothing in this video has been bought or built yet. Arrival dates are mock, made parts are shown from their programs and drawings, and the motion comes from the assembly model. The narration is a synthetic voice.",
+   "say": "Nothing in this video has been bought or built yet. Arrival dates are mock, made parts are shown from their programs, drawings and models, and the motion comes from the assembly model. The narration is a synthetic voice.",
    "visual": {
     "type": "list",
     "title": "Read it as a plan",
     "rows": [
      {
-      "text": "Orders and arrivals: mock dates",
+      "text": "Orders and arrivals: mock dates, BYU's ordering lag applied",
       "tag": "estimate"
      },
      {
-      "text": "Machining: the posted G-code, not yet proven on a machine",
+      "text": "Machining: the posted programs, not yet proven on a machine",
       "tag": "model"
      },
      {
