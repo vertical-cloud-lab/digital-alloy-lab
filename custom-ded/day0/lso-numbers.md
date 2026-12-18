@@ -18,7 +18,7 @@ Inputs: 1000 W (and 1500 W, decision 3) CW at 1080 nm, 50 µm core, collimator f
 | NHZ, mirror return off flat polished copper | 70-175 m | 86-214 m | R = 0.973 (Johnson and Christy) |
 | NHZ, glints off the convex melt pool | 0.7-5.6 m | 0.9-6.8 m | 5-15 % of the beam into a 10-45° cone (estimate) |
 | NHZ, diffuse off powder and oxide | 2.1 m | 2.6 m | Lambertian, rho 0.7 (estimate) |
-| NHZ, a broken fiber or an open QBH outside the chamber | 16-35 m | 20-43 m | full angle 0.20-0.44 rad (estimate): the fiber runs outside the chamber |
+| NHZ, a broken fiber or an open QBH outside the chamber | 16-59 m | 20-72 m | full angle 0.12-0.44 rad (estimate): from the beam's own NA (a clean break) to the fiber's (a shattered end); the fiber runs outside the chamber |
 | Direct beam above 10 W/cm² (ignites paper, cloth, plastics) | 1.6-4.0 m | 2.0-4.9 m | LSO rule of thumb (estimate) |
 | Skin NHZ, direct beam (10 s) | 5.1-12.8 m | 6.2-15.6 m | anywhere in the 0.85 m chamber: no hands inside while it can emit |
 | Eyewear OD, the full beam in the pupil | ≥ 5.7 | ≥ 5.9 | OD = log10(H0 / MPE), 7 mm pupil |
@@ -28,6 +28,9 @@ Inputs: 1000 W (and 1500 W, decision 3) CW at 1080 nm, 50 µm core, collimator f
 | Window OD for Class 1 behind it, 0.3 m from the pool: diffuse / pool glints / flat mirror | 1.7 / 2.5 / 5.5 | 1.9 / 2.7 / 5.7 | 30,000 s basis; the flat-mirror case only if the return can reach the window |
 | Window OD for Class 1 behind it, 0.5 m from the pool: diffuse / pool glints / flat mirror | 1.3 / 2.1 / 5.1 | 1.4 / 2.3 / 5.3 | 30,000 s basis; the flat-mirror case only if the return can reach the window |
 | Irradiance on a window 0.3 m away that the mirror return reaches (narrowest cone) | 1,720 W/cm² | 2,580 W/cm² | no plastic filter holds this: keep the window out of every specular path, or use a camera |
-| Energy on a stationary spot before the beam stops: the laser's modulation input and wiring, 1 ms (estimate) | 1 J | 2 J | P x t |
-| Energy on a stationary spot before the beam stops: the safety relay (Omron G9SE-201, 15 ms maximum by its datasheet) into the laser's hardware interlock, 20 ms in all (estimate: the laser's own interlock-to-off time is not documented) | 20 J | 30 J | P x t |
+| Irradiance on a steel skin 0.3-0.5 m away (walls, roof) that the mirror return reaches (narrowest cone) | 619-1,720 W/cm² | 929-2,580 W/cm² | the roof's Ø250 mm opening around the head is closed by a fabric bellows (silicone-coated glass fabric, BOM E06), not steel, and a return off a slightly tilted part goes up toward it |
+| Time for that return to melt through a 2-3 mm steel skin 0.3 m away, if no heat is conducted away | 2.9-5.7 s | 1.9-3.8 s | absorptance 0.3-0.4, 9.8 kJ/cm³ to heat and melt steel (estimates). A lower bound: conduction and radiation lengthen it, and a 3 mm skin may hold, so only a guard test settles it. IEC 60825-4 4.3.1 asks an unattended machine's guard to hold for at least 8 h |
+| Energy on a stationary spot before the beam stops: the laser's modulation input and wiring, 1 ms (estimate) | 1 J | 1.5 J | P x t |
+| Energy on a stationary spot before the beam stops: the safety relay alone (Omron G9SE-201, 15 ms maximum by its datasheet) | 15 J | 22.5 J | P x t |
+| Energy on a stationary spot before the beam stops: the chain as it has to be built: the safety relay, then force-guided relays (EN 50205) into the laser's interlock, a passive 5 V 20 mA loop (user guide Table 8) that is below the G9SE's 24 VDC 4 mA minimum contact load, then the laser's own interlock-to-off time, which the guide doesn't give: 25-35 ms (estimate until measured) | 25-35 J | 37.5-52.5 J | P x t |
 | Energy on a stationary spot before the beam stops: a slow path, 100 ms (estimate) | 100 J | 150 J | P x t |

@@ -73,14 +73,14 @@ applies and drop the other from the request's table.
 
 | File | What it is |
 |---|---|
-| [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities, for both machines, following up the Dec 17 visit: the message to send |
+| [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities for CuDED-1's circuit, following up the Dec 17 walkthrough: the message to send |
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in two plans set by the answer to A7, after Facilities' walkthrough: new spaces in panel 1PA, load per phase, FT-1's work order and the DED's cost (the model, and scaled to Facilities' figure), a shared-conduit check, heat into the room |
 | [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, FT-1's work-order circuits, and what each plan adds for the DED |
-| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 55 numbers typed in the requests, this README and the questions against the models (a row in `../check_all.py`) |
+| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 71 numbers typed in the requests, this README and the questions against the models (a row in `../check_all.py`) |
 | [`check_answers.py`](check_answers.py) | Sets A7 and A9 in `FACILITY` to yes, no or open (9 combinations) in a scratch copy, and checks that the generators run, that the request's table keeps only the plans the answers allow, and that `circuits.py` names the plan; it also lists the hand-typed numbers each answer would make wrong (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
-| [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
+| [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request (reviewed against its sources on 2026-12-18) |
 | [`lso_numbers.py`](lso_numbers.py) → [`lso-numbers.md`](lso-numbers.md) | CuDED-1's hazard numbers at 1 and 1.5 kW, 1,080 nm |
 | [`cb154-doors.md`](cb154-doors.md) | What is recorded about CB 154's doors, and what the 850 mm frame needs |
 | [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv), [`digikey-2026-12-18.csv`](digikey-2026-12-18.csv) | Digi-Key API reads (fuses, breakers, switches, receptacles, the L6-20R and CS6369) behind `routes.py`'s prices |

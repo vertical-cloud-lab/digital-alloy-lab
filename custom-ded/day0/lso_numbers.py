@@ -34,10 +34,20 @@ NA_FIBER = 0.22            # estimate: a step-index multimode fiber's NA, the wi
 F_COL, F_FOC = 100.0, (200.0, 300.0)   # mm, architecture.md section 3
 SPOT_MM = (1.0, 2.0)       # working spot by defocus, architecture.md section 3
 WINDOW_M = (0.3, 0.5)      # estimate: door window distance from the melt pool in an 850 x 750 mm chamber
-T_STOP_S = ((0.001, "the laser's modulation input and wiring, 1 ms (estimate)"),
-            (0.020, "the safety relay (Omron G9SE-201, 15 ms maximum by its datasheet) into the laser's hardware "
-                    "interlock, 20 ms in all (estimate: the laser's own interlock-to-off time is not documented)"),
-            (0.100, "a slow path, 100 ms (estimate)"))
+T_STOP_S = ((0.001, 0.001, "the laser's modulation input and wiring, 1 ms (estimate)"),
+            (0.015, 0.015, "the safety relay alone (Omron G9SE-201, 15 ms maximum by its datasheet)"),
+            (0.025, 0.035, "the chain as it has to be built: the safety relay, then force-guided relays (EN 50205) "
+                           "into the laser's interlock, a passive 5 V 20 mA loop (user guide Table 8) that is below "
+                           "the G9SE's 24 VDC 4 mA minimum contact load, then the laser's own interlock-to-off time, "
+                           "which the guide doesn't give: 25-35 ms (estimate until measured)"),
+            (0.100, 0.100, "a slow path, 100 ms (estimate)"))
+# A steel skin under the mirror return (IEC 60825-4 4.3.1 asks an unattended machine's guard to hold its foreseeable
+# exposure for at least 8 h). Screening estimates, not a guard test:
+SKIN_MM = (2.0, 3.0)        # mm, the chamber's steel skins (architecture.md section 6)
+SKIN_M = (0.3, 0.5)         # estimate: the chamber's walls and roof from the melt pool (850 x 750 x 600 mm inside)
+STEEL_ABS = (0.30, 0.40)    # estimate: absorptance of clean mild steel near 1 um; oxide or paint raise it
+STEEL_J_CM3 = 7.85 * 1250   # estimate: 7.85 g/cm3 x about 1,250 J/g to heat steel from room temperature to its
+                            # melting point (about 1,000 J/g) and melt it (about 250 J/g)
 
 
 def nhz_cone_m(p_w: float, full_angle_rad: float) -> float:
@@ -97,10 +107,11 @@ def main() -> None:
     row("NHZ, glints off the convex melt pool", *v, "5-15 % of the beam into a 10-45° cone (estimate)")
     v = both(lambda p: LH.nhz_diffuse_m(p, mpe10, LH.RHO_DIFFUSE[1070]), lambda x: f"{x:.1f} m")
     row("NHZ, diffuse off powder and oxide", *v, f"Lambertian, rho {LH.RHO_DIFFUSE[1070]} (estimate)")
-    v = both(lambda p: (nhz_cone_m(p, 2 * NA_FIBER), nhz_cone_m(p, 2 * max(NA_BEAM))),
+    v = both(lambda p: (nhz_cone_m(p, 2 * NA_FIBER), nhz_cone_m(p, 2 * min(NA_BEAM))),
              lambda x: f"{x[0]:.0f}-{x[1]:.0f} m")
     row("NHZ, a broken fiber or an open QBH outside the chamber", *v,
-        f"full angle {2 * max(NA_BEAM):.2f}-{2 * NA_FIBER:.2f} rad (estimate): the fiber runs outside the chamber")
+        f"full angle {2 * min(NA_BEAM):.2f}-{2 * NA_FIBER:.2f} rad (estimate): from the beam's own NA (a clean break) "
+        "to the fiber's (a shattered end); the fiber runs outside the chamber")
     v = both(lambda p: (LH.fire_distance_m(p, cone[1], 10.0), LH.fire_distance_m(p, cone[0], 10.0)),
              lambda x: f"{x[0]:.1f}-{x[1]:.1f} m")
     row("Direct beam above 10 W/cm² (ignites paper, cloth, plastics)", *v, "LSO rule of thumb (estimate)")
@@ -126,8 +137,24 @@ def main() -> None:
     v = both(lambda p: LH.e_direct(p, WINDOW_M[0], cone[0], r_cu), lambda x: f"{x:,.0f} W/cm²")
     row(f"Irradiance on a window {WINDOW_M[0]:.1f} m away that the mirror return reaches (narrowest cone)", *v,
         "no plastic filter holds this: keep the window out of every specular path, or use a camera")
-    for t, lab in T_STOP_S:
-        v = both(lambda p: p * t, lambda x: f"{x:.0f} J")
+    v = both(lambda p: (LH.e_direct(p, SKIN_M[1], cone[0], r_cu), LH.e_direct(p, SKIN_M[0], cone[0], r_cu)),
+             lambda x: f"{x[0]:,.0f}-{x[1]:,.0f} W/cm²")
+    row(f"Irradiance on a steel skin {SKIN_M[0]:.1f}-{SKIN_M[1]:.1f} m away (walls, roof) that the mirror return "
+        "reaches (narrowest cone)", *v, "the roof's Ø250 mm opening around the head is closed by a fabric bellows "
+        "(silicone-coated glass fabric, BOM E06), not steel, and a return off a slightly tilted part goes up toward it")
+
+    def melt_s(p):
+        e = LH.e_direct(p, SKIN_M[0], cone[0], r_cu)
+        return (STEEL_J_CM3 * SKIN_MM[0] / 10 / (STEEL_ABS[1] * e), STEEL_J_CM3 * SKIN_MM[1] / 10 / (STEEL_ABS[0] * e))
+    v = both(melt_s, lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
+    row(f"Time for that return to melt through a {SKIN_MM[0]:.0f}-{SKIN_MM[1]:.0f} mm steel skin "
+        f"{SKIN_M[0]:.1f} m away, if no heat is conducted away", *v,
+        f"absorptance {STEEL_ABS[0]}-{STEEL_ABS[1]}, {STEEL_J_CM3 / 1000:.1f} kJ/cm³ to heat and melt steel "
+        "(estimates). A lower bound: conduction and radiation lengthen it, and a 3 mm skin may hold, so only a "
+        "guard test settles it. IEC 60825-4 4.3.1 asks an unattended machine's guard to hold for at least 8 h")
+    for t0, t1, lab in T_STOP_S:
+        v = both(lambda p: (p * t0, p * t1),
+                 lambda x: f"{x[0]:.3g} J" if x[0] == x[1] else f"{x[0]:.3g}-{x[1]:.3g} J")
         row(f"Energy on a stationary spot before the beam stops: {lab}", *v, "P x t")
 
     lines = ["# CuDED-1 laser-hazard numbers for the LSO (`lso_numbers.py`)", "",

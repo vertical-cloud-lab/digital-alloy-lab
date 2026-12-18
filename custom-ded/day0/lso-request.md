@@ -40,7 +40,7 @@ glovebox. Full design: [`../design/architecture.md`](../design/architecture.md).
 
 | Item | Value | Source |
 |---|---|---|
-| Laser | 1 kW CW multimode fiber laser, **1,080 ± 5 nm** (Raycus RFL-C1000 class, a new OEM module from China); 1.5 kW is an option (decision 3) | [`../design/architecture.md`](../design/architecture.md) §2; BOM line L01; the RFL-C1000's [user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf), Table 5 |
+| Laser | 1 kW CW multimode fiber laser, **1,080 ± 5 nm** (Raycus RFL-C1000 class, a new OEM module from China); 1.5 kW is an option (decision 3). If the DED runs on the sink's 30 A twist-lock (route b'' in [`facilities-request.md`](facilities-request.md)), only a JPT- or IPG-class laser fits, and its own wavelength, guide laser and cable replace this table's rows | [`../design/architecture.md`](../design/architecture.md) §2; BOM line L01; the RFL-C1000's [user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf), Table 5 |
 | Classification | Class 4 (embedded); the machine is meant to be Class 1 in operation | |
 | Guide laser | the laser's red guide laser, for alignment: 0.1–1 mW by the user guide, and the module is labeled both "Class 4 Laser Product" and "Class 2M Laser Product"; read the unit's own label | the user guide |
 | Beam delivery | armored fiber (50 µm core) to a QBH receiver, a 100 mm collimator, a 200–300 mm focusing lens, a protective window and a water-cooled 4-jet copper nozzle; 12–16 mm stand-off; a 1–2 mm spot by defocus | `../design/architecture.md` §3 |
@@ -58,14 +58,19 @@ From [`../design/architecture.md`](../design/architecture.md) §10:
   its input opening to its contacts opening, by Omron's
   [datasheet](https://files.omron.eu/downloads/latest/datasheet/en/j198_g9se_safety_relay_unit_datasheet_en.pdf)).
   In series: the E-stops, two door switches (one per channel), the laser's key switch, the cooling relay (flow,
-  level, temperature, leak) and the room O₂ monitor's relay. Its outputs open the laser's hardware interlock input
-  and the QBH interlock loop, and drop the laser's mains contactor. Reset is manual. The safety study asks for
-  **guard-locking** door switches that stay locked until the beam is off and the shutter closed
-  ([`../safety/README.md`](../safety/README.md) §1.4; budgeted in `../safety/controls-cost.csv` LZ-04).
+  level, temperature, leak) and the room O₂ monitor's relay. The chain opens the laser's hardware interlock and the
+  QBH interlock loop, and drops the laser's mains contactor. The G9SE-201 has only two normally open safety contacts,
+  whose minimum load is 24 VDC at 4 mA, and the laser's interlock is a passive 5 V 20 mA loop (SERVICE pins 6–7, the
+  user guide's Table 8). So two force-guided relays (EN 50205), checked in the G9SE's feedback loop, have to sit
+  between them. `../design/architecture.md` §10 doesn't draw them yet, and their release time adds to the 15 ms.
+  Reset is manual. The safety study asks for **guard-locking** door switches that stay locked until emission is off
+  ([`../safety/README.md`](../safety/README.md) §1.4, written for a laser with a shutter; CuDED-1's has none;
+  budgeted in `../safety/controls-cost.csv` LZ-04).
 - **Motion chain:** a second safety relay drops the drive supply; the Z brake holds the head.
 - **Software permissives (not safety-rated):** chamber O₂ under the alloy's limit, chamber overpressure, gas flows,
   feeders, heater at temperature, laser ready, dew point. Losing one is a controlled stop.
-- **With the door open:** the guide laser and hold-to-run jogging only.
+- **With the door open:** the guide laser and hold-to-run jogging only. The guide laser is labeled Class 2M, so
+  with the door open the machine's accessible emission is the guide laser's (R1).
 - **Emission indicator:** a stack light, and an output for a "laser in use" sign.
 - **Not designed yet:** the return photodiode that trips the laser on back reflection, the 3–6° head tilt, thermal
   switches on the chamber skin (the LPBF's 67L075 backstop), and interlocks on the glove ports. Thermal switches
@@ -77,16 +82,20 @@ From [`../design/architecture.md`](../design/architecture.md) §10:
 All in [`lso-numbers.md`](lso-numbers.md). The headlines, at 1 kW (1.5 kW in brackets):
 
 - **Direct beam past the focus:** above the eye MPE for 71–177 m (87–217 m).
-- **Mirror return off flat polished copper:** the same, 70–175 m.
-- **Glints off the melt pool:** 0.7–5.6 m.
-- **A broken fiber or an open QBH outside the chamber:** 16–35 m.
-- **Skin, direct beam:** 5–13 m, so no hands inside the chamber while the laser can emit.
+- **Mirror return off flat polished copper:** the same, 70–175 m (86–214 m).
+- **Glints off the melt pool:** 0.7–5.6 m (0.9–6.8 m).
+- **A broken fiber or an open QBH outside the chamber:** 16–59 m (20–72 m).
+- **Skin, direct beam:** 5–13 m (6–16 m), so no hands inside the chamber while the laser can emit.
 - **Eyewear:** OD ≥ 5.7 (5.9) for the full beam, damage scale D LB6 (D LB7), rated through 1,090 nm because the
   laser is 1,080 ± 5 nm.
-- **A window that the mirror return can reach:** about 1,700 W/cm² at 0.3 m, which no plastic filter holds.
-- **Energy on a spot before the beam stops:** 15 J through the safety relay alone (15 ms at most); about 20 J
-  (30 J) with the laser's own interlock-to-off time, which its documents don't give, so it is an estimate until
-  measured.
+- **A window that the mirror return can reach:** about 1,700 W/cm² (2,600 W/cm²) at 0.3 m, which no plastic filter
+  holds.
+- **A steel skin that the mirror return can reach:** about 600–1,700 W/cm² (900–2,600 W/cm²) at 0.3–0.5 m. With no
+  heat conducted away, the return at 0.3 m melts through a 2–3 mm skin in about 3–6 s (2–4 s). That is a lower
+  bound, and a 3 mm skin may hold, but nothing here shows a skin holding it for hours (R2).
+- **Energy on a spot before the beam stops:** 15 J (22.5 J) through the safety relay alone (15 ms at most). With the
+  force-guided relays (§1.3) and the laser's own interlock-to-off time, which its documents don't give, about
+  25–35 J (37.5–52.5 J) for 25–35 ms: an estimate until measured.
 
 ### 1.5 What differs from the LPBF's request
 
@@ -99,7 +108,7 @@ If RMS has the LPBF's request (PR 294), these are the changes:
 | What it melts | an aluminum powder bed | copper alloys: a 97 % mirror return off polished copper |
 | Beam steering | a galvo head behind a window in the lid | a fixed head moving in Z; the part moves |
 | Enclosure | a 1.9 mm stainless box with no viewing window; a camera | a 2–3 mm steel chamber whose door is opened every build; a window or a camera; optional glove ports |
-| Fiber | the collimator bolted to the scan head | an armored cable outside the chamber, from the laser in the frame's lower bay to the head on the roof: 1–2 m of route, but the cable is 10 m in the design (`../design/parts-for-cad.md`, P1) and 15 or 20 m as the RFL-C1000 ships, so the rest is coiled in the frame |
+| Fiber | the collimator bolted to the scan head | an armored cable outside the chamber, from the laser in the frame's lower bay to the head on the roof: 1–2 m of route, but the cable is 10 m in the design (`../design/parts-for-cad.md`, P1) and 15 or 20 m as the RFL-C1000 ships, so the rest is coiled in the frame's lower bay (on a rack shelf in the CAD's rack variant) |
 | Fume | aluminum | nickel-bearing (NIOSH REL 0.015 mg/m³) |
 
 ## 2. What the LSO must review
@@ -107,28 +116,28 @@ If RMS has the LPBF's request (PR 294), these are the changes:
 Each item: what is under review, the study's proposal, and the source that asks for it. The sources are public
 summaries; ANSI Z136.1 (the user standard), Z136.9 (manufacturing, which the Laser Institute now
 [lists as historical](https://www.lia.org/resources/laser-safety-information/laser-safety-standards/ansi-z136-standards/z136-9)),
-IEC 60825-4 (laser guards), ISO 11553-1:2020 (safety of laser processing machines, which IEC 60825-4 points to) and
-ISO 13849-1 (control-system performance levels) are paywalled.
+IEC 60825-4 (laser guards), ISO 11553-1 (safety of laser processing machines; IEC 60825-4:2022 cites its 2005
+edition, and the current one is from 2020) and ISO 13849-1 (control-system performance levels) are paywalled.
 
 | # | Review item | The study's proposal | Source |
 |---|---|---|---|
-| R1 | **Classification and the hazard evaluation.** Is the machine a Class 1 laser system with an embedded Class 4 laser in operation, and Class 4 whenever a guard is open? Is the lab its "manufacturer" under 21 CFR 1040? FDA's Laser Notice 14 says a laser product built for one-time use by the people who built it is not manufacturing, unless it is made on a continuing basis or used by others. Is it registered as a Class 4 laser? | Class 1 in operation; Class 4 in service; registered with RMS; not a manufactured product while only its builders use it | ANSI Z136.1 via university manuals; 21 CFR 1040.10(b); Laser Notice 14 as quoted in [FDA's 2012 letter to DOE](https://www.energy.gov/sites/default/files/2014/04/f15/FDA_Exemption_DOE_Made_Lasers.pdf) |
-| R2 | **The chamber as a guard.** Can the 2–3 mm steel skins, the door and the roof hold the worst foreseeable exposure: the mirror return off copper, a beam parked on a wall by a fault, and the time before someone notices? For a machine left running unattended, IEC 60825-4 sets the inspection interval at no less than 8 h | The head points down only; thermal switches on any skin the mirror return can reach, wired into the chain, with a warning and a manual reset (an active guard); a guard test to IEC 60825-4 if the LSO wants one | IEC 60825-4:2022 4.3 ([preview](https://cdn.standards.iteh.ai/samples/22956/8708e03156404cdbaa4802f6628708f9/IEC-60825-4-2022.pdf)); ISO 11553-1 |
-| R3 | **The head and the fiber.** Covers on the head held by tools and labeled; the QBH's interlock loop in the chain; the fiber routed in a covered tray from the laser (in its rack) to the roof | as proposed; the route and the coil of spare cable (8–18 m) are not drawn yet. The coil stays inside the frame, no tighter than the guide's 30 cm working bend radius ([user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf), pp. 13 and 19) | 21 CFR 1040.10(f)(1) and (g); the fiber NHZ in `lso-numbers.md` |
+| R1 | **Classification and the hazard evaluation.** Is the machine a Class 1 laser system with an embedded Class 4 laser in operation, and Class 4 whenever a guard is open? Is the lab its "manufacturer" under 21 CFR 1040? FDA's 2012 letter to DOE quotes Laser Notice 14: building a laser product "at the place where it will be used on a one-time basis by the employees who built the laser product is not considered manufacturing", but one "made on a continuing basis and used by employees other than those directly involved in the construction" is. Is it registered as a Class 4 laser? With the door open, the guide laser (labeled Class 2M) can run: is the machine then Class 2M in operation, or must the guide laser be interlocked to the door outside a written alignment procedure? | Class 1 in operation; Class 4 in service; registered with RMS; not a manufactured product while only its builders use it; the guide laser on with the door open only for alignment, under the SOP, unless RMS wants it interlocked | ANSI Z136.1 via university manuals; 21 CFR 1040.10(b); Laser Notice 14 as quoted in [FDA's 2012 letter to DOE](https://www.energy.gov/sites/default/files/2014/04/f15/FDA_Exemption_DOE_Made_Lasers.pdf) |
+| R2 | **The chamber as a guard.** Can the 2–3 mm steel skins, the door, the roof and the roof's fabric bellows hold the worst foreseeable exposure: the mirror return off copper, a beam parked on a wall by a fault, and the time before someone notices? The bellows closes the Ø250 mm opening around the head, right above the melt pool, and is silicone-coated glass fabric, not steel (BOM E06). IEC 60825-4 4.3.1 asks a guard to keep the radiation at its rear surface under the Class 1 limit "at any time over the period of the maintenance inspection interval", and sets that interval at no less than 8 h for machines "intended for unattended and/or unsupervised operation". With no heat conducted away, the mirror return melts through a 2–3 mm skin in about 3–6 s (`lso-numbers.md`), so no calculation here shows a passive skin holding it that long | The head points down only; thermal switches on any skin the mirror return can reach, wired into the chain, with a warning and a manual reset (an active guard); a steel shroud inside the bellows, or the bellows rated as a guard; a guard test to IEC 60825-4 if the LSO wants one | IEC 60825-4:2022 4.3 ([preview](https://cdn.standards.iteh.ai/samples/22956/8708e03156404cdbaa4802f6628708f9/IEC-60825-4-2022.pdf)); ISO 11553-1 |
+| R3 | **The head and the fiber.** Covers on the head held by tools and labeled; the QBH's interlock loop in the chain; the fiber routed in a covered tray from the laser (in its rack) to the roof | as proposed. The CAD routes the fiber with a 150 mm minimum bend and coils the spare cable on a Ø400 mm form in the lower bay; its rack variant bends it to 200 mm and coils 8.1 m on a rack shelf (`../cad/README.md`). Both are tighter than the user guide's 30 cm while the laser runs (20 cm idle; [user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf), pp. 13 and 19), so the route and the coil (8–18 m of spare cable, about Ø600 mm) are to be redrawn for 30 cm before the fiber is installed | 21 CFR 1040.10(f)(1) and (g); the fiber NHZ in `lso-numbers.md` |
 | R4 | **Seams, gaskets and feedthroughs.** No line of sight out through the door seal, the bellows, cable, gas, water and powder feedthroughs, or the exhaust duct and its HEPA housing, even with a flat mirror held at the opening | labyrinths or covers where needed; checked in the Class 1 measurement (R8) | Class 1 definition; 21 CFR 1040.10(b)(15), under which radiation reflected out by "any single introduced flat surface" counts as access |
 | R5 | **The window, or a camera.** The window offered ([Laservision P5P21](https://lasersafety.com/product/p5p21-window/)) is OD 7+ at 1,075–1,081 nm and OD 6+ at 1,081–1,090 nm: more than the OD 1.7–2.5 needed for diffuse light and pool glints (5.5 if the mirror return can reach it). But neither its maker nor Newport gives a damage threshold or an IEC 60825-4 protective exposure limit, and a window the mirror return can reach sees about 1,700 W/cm² | a camera behind a small rated window, or a window placed outside every specular path, with a steel shutter; ask Laservision for the window's protective exposure limit | `lso-numbers.md`; `../safety/README.md` §1.3 |
 | R6 | **Interlocks and controls.** Two door switches on separate channels, key, E-stop, emission indicator, manual reset, remote interlock. Does the door need guard locking (held shut until emission is off)? The usual test (ISO 14119) is whether the machine takes longer to stop than a person takes to reach the hazard; the laser's own stop time isn't documented. What performance level must the chain reach? | guard-locking door switches, as the safety study and its budget have; the relay is PL e / Category 4, and the chain's level to come from an ISO 13849-1 risk assessment (the study's earlier PL d was set for a robot cell, and CuDED-1 has no robot) | For a Class I product, 21 CFR 1040.10(f)(1), (f)(2) (multiple interlocks or a means to keep a guard in place) and (f)(8) bind; (f)(3)–(f)(7) and (f)(10) bind the Class 4 module and serve as a yardstick; ISO 14119; ISO 13849-1; `../safety/README.md` §1.4 |
 | R7 | **Glove ports.** A hand in a glove is inside the beam's skin hazard zone (5–13 m) | port covers with interlock switches in the chain, or no glove ports | Z136.1 skin MPE; `lso-numbers.md` |
-| R8 | **The Class 1 check.** Which meter, positions, aperture and power the LSO accepts, run once before the first build and again after any change to the chamber | a measurement at full power around every seam, window and feedthrough, with a worst-case target (a tilted copper coupon) and a flat mirror held at each opening (the door gap, the glove ports with covers off, the exhaust, the feedthroughs), against the 1.95 mW Class 1 limit | IEC 60825-1 measurement conditions; 21 CFR 1040.10(b)(15) |
+| R8 | **The Class 1 check.** Which meter, positions, aperture and power the LSO accepts, run once before the first build and again after any change to the chamber | a measurement at full power around every seam, window and feedthrough, with a worst-case target (a tilted copper coupon) and a flat mirror held at each opening (the door gap, the glove ports with their covers on, the exhaust, the feedthroughs), against the 1.95 mW Class 1 limit; the covers' interlocks tested on their own, with the laser off | IEC 60825-1 measurement conditions; 21 CFR 1040.10(b)(15) |
 | R9 | **Service, alignment and first light.** With the door open only the guide laser runs. The first power checks run in the closed chamber, into a beam dump, with eyewear worn until the Class 1 check passes | as the LPBF's `safety-equipment.md` §1–§2: no open-beam service, so no barrier | Z136.1 service and alignment rules via university manuals |
 | R10 | **Eyewear.** OD ≥ 5.7 at 1,080 nm (5.9 at 1.5 kW), damage scale D LB6 (D LB7 at 1.5 kW). The laser is 1,080 ± 5 nm, and the LPBF's Thorlabs LG1 is rated OD 7+ and D LB6 only over 950–1,080 nm, then OD 5+ and DIRM LB5 over 1,080–1,090 nm | eyewear rated OD ≥ 6 (D LB7 for 1.5 kW) through at least 1,090 nm; LG1 only if the unit's measured spectrum stays at or below 1,080 nm | `lso-numbers.md`; EN 207; the LG1 spec sheet (6352-S01 Rev K) |
 | R11 | **Signs, labels and posting.** A notice that a Class 4 laser is inside, DANGER labels on covers that expose the beam ("invisible" laser radiation), the sign at the strip doors, and a Class 1 product label if RMS wants one (21 CFR 1040.10 requires none; IEC 60825-1 has one) | the LPBF's NOTICE sign covers both machines if the wording names both | 21 CFR 1040.10(g)(6)–(g)(8); IEC 60825-1; LPBF `safety-equipment.md` §3.2 |
 | R12 | **The program.** Registration, the SOP (with its emergency section), training, the list of authorized users, eye examinations, and incident reporting | RMS's forms and templates | BYU RMS laser safety program |
-| R13 | **Non-beam hazards** (with EHS): nickel fume (laser-generated air contaminants), argon, the supply (208 V, as Facilities confirmed on Dec 17: the sink's 120/208 V twist-lock or a new circuit; or 400Y/231 V if Facilities allows the atomizer's transformer; [`facilities-request.md`](facilities-request.md)), fire, the 400 °C plate | sealed chamber with HEPA exhaust to the building exhaust; room O₂ monitor; a lockable disconnect at the DED and lockout; nothing combustible inside; Class D extinguisher | `../safety/README.md` §2–§4 |
+| R13 | **Non-beam hazards** (with EHS): nickel fume (laser-generated air contaminants), argon, the supply (208 V, as Facilities confirmed on Dec 17: the sink's 120/208 V twist-lock, which carries only a JPT- or IPG-class laser (§1.2), or a new circuit; or 400Y/231 V if Facilities allows the atomizer's transformer; [`facilities-request.md`](facilities-request.md)), fire, the 400 °C plate | sealed chamber with HEPA exhaust to the building exhaust; room O₂ monitor; a lockable disconnect at the DED and lockout; nothing combustible inside; Class D extinguisher | `../safety/README.md` §2–§4 |
 | R14 | **The laser as bought.** An OEM module imported new from China. Its user guide shows its own key switch, emission indicator, interlock input and labels. Its documents may not list a US certification: ask the seller for the module's FDA (CDRH) accession number and certification label, or its labeling as a component; if the lab is the importer, 21 CFR 1005 applies | the lab provides the key, remote interlock, emission indicator and manual reset in the chain; buy only with the accession number or component labeling in hand | 21 CFR 1040.10(a) and (f); 21 CFR 1005 |
 | R15 | **Back reflection.** Copper can return up to 0.97 of the beam into the head; a return photodiode would stop the laser on an abnormal return | 3–6° head tilt, rough start surface, power ramp, return photodiode (ping 3 designs these) | `../safety/README.md` §1.6 |
 | R16 | **Process light at the window or camera.** The melt pool and its plume glow white-hot and give off visible and UV light; OSHA's Technical Manual asks for UV from "laser welding plasmas" to be shielded. A window rated only for 1,080 nm may pass this light | a camera, or a window that also carries a welding-shade filter; no direct view of the pool | [OSHA Technical Manual, Section III, Chapter 6](https://www.osha.gov/otm/section-3-health-hazards/chapter-6), II.C |
-| R17 | **Unattended builds.** The study plans build days of about four hours of deposition ([`../design/out/gas-budget.md`](../design/out/gas-budget.md) §3). May a build run with nobody in the room, and on what conditions? For a machine "intended for unattended and/or unsupervised operation", IEC 60825-4 sets the guard's maintenance inspection interval at no less than 8 h (R2) | attended for now: an operator in the room or watching the camera, until the LSO sets conditions (for example remote video, the thermal switches and the O₂ monitor in the chain, a fire detector, a time limit) | IEC 60825-4:2022 4.3.1 ([preview](https://cdn.standards.iteh.ai/samples/22956/8708e03156404cdbaa4802f6628708f9/IEC-60825-4-2022.pdf)) |
+| R17 | **Unattended builds.** The study plans build days of about four hours of deposition ([`../design/out/gas-budget.md`](../design/out/gas-budget.md) §3). May a build run with nobody in the room, and on what conditions? For a machine "intended for unattended and/or unsupervised operation", IEC 60825-4 sets the guard's maintenance inspection interval at no less than 8 h (R2) | attended for now: an operator in the room or watching the camera, until the LSO sets conditions (for example remote video, the thermal switches and the O₂ monitor in the chain, a fire detector, a time limit). Unattended, the chamber would rely on the active guard (R2), since nothing here shows a passive skin holding the mirror return for 8 h | IEC 60825-4:2022 4.3.1 ([preview](https://cdn.standards.iteh.ai/samples/22956/8708e03156404cdbaa4802f6628708f9/IEC-60825-4-2022.pdf)) |
 
 ## 3. What to ask
 
@@ -138,8 +147,9 @@ ISO 13849-1 (control-system performance levels) are paywalled.
    accept (R8): meter, positions, aperture, power, and the target in the beam?
 3. **The window (R5).** Is a camera behind a small rated port preferred to a door window? If a window stays, what OD and
    damage rating at 1,080 nm, and must it sit outside every specular path?
-4. **The chamber as a guard (R2).** Is a screening calculation of the mirror return on the roof and walls enough, or
-   does RMS want an IEC 60825-4-style burn test? Are thermal switches on the skin an acceptable backstop?
+4. **The chamber as a guard (R2).** Is a screening calculation of the mirror return on the roof, walls and bellows
+   enough (`lso-numbers.md`: seconds through a 2–3 mm skin if no heat escapes), or does RMS want an IEC 60825-4-style
+   burn test? Are thermal switches on the skin an acceptable backstop, and must the bellows be shrouded in steel?
 5. **Door locking (R6).** Guard locking until emission is off, as the study proposes, or non-locking switches on two
    channels if the measured stop time allows it?
 6. **Glove ports (R7).** Interlocked port covers, or no glove ports on a laser chamber?

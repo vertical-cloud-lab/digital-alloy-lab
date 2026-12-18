@@ -36,11 +36,13 @@ Sources:
   [comment on the strip doorway](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7301998314)
   ("The doorway width is an estimate") and the [camera-pose fit](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7358754838).
 
-**What follows for the 850 mm frame.** The plan, the sketch and the 3.86 ft annotation all point to a **46–48 in. leaf at
-the main entrance**, whose clear width would be roughly 42–46 in. (1,070–1,170 mm; estimate: the leaf less 2–4 in.
-for the stop and the open leaf, as a 36 in. leaf clears 32–34 in.). That passes the 850 mm frame (871 mm with its
-door hardware) with about 200 mm or more to spare. If PR 441's
-36 in. leaf were right instead, the clear width would be about 32–34 in. (815–865 mm), and the frame might not pass.
+**What follows for the 850 mm frame.** The 3.86 ft annotation is the main entrance's opening, jamb to jamb: 46.3 in.
+(1,177 mm). Its leaf has to be narrower than that, so the sketch's "48"" is probably the frame's outside, which points to
+a 42–44 in. leaf, and the leaves scaled off the plan read high (at all four doors the scaled leaf is wider than its
+wall gap, which can't be). The clear width with the door open is then roughly **39.5–44 in. (1,000–1,120 mm)**
+(estimate: the 46.3 in. opening less 2.5–7 in. for the frame, the stop and the open leaf, as a 36 in. leaf clears
+32–34 in.). That passes the 850 mm frame (871 mm with its door hardware) with about 130–250 mm to spare. If PR 441's
+36 in. leaf were right instead, the clear width would be about 32–34 in. (813–864 mm), and the frame might not pass.
 The strip doorway (1.3–1.7 m wide, estimates) passes it either way, and the route in from the building's dock is not
 recorded anywhere public. So the frame stays at 850 mm, pending one tape measurement of the main entrance.
 
@@ -71,7 +73,7 @@ From [`../cad/README.md`](../cad/README.md) (section 2 and section 8) and
 
 ## What to do
 
-1. **Measure before the frame is welded** (question F1 in [`facilities-questions.md`](facilities-questions.md), item 7 of the request): the
+1. **Measure before the frame is welded** (question F1 in [`facilities-questions.md`](facilities-questions.md), item 6 of the request): the
    clear width with each door open to 90° and its stops in place, the clear height under the closer, and the same for
    the containment enclosure's strip-door opening, along the route from the loading dock to the DED's spot.
 2. **If the clear width is under about 900 mm,** don't weld the frame as one piece. Splitting it into the chamber and

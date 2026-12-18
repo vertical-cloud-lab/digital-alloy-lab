@@ -278,28 +278,35 @@ def prose_checks():
     lo_hi_int = lambda cell: "-".join(f"{round(float(x))}" for x in num(cell).split("-"))
     relay_ms = int(re.search(r"(\d+) ms maximum", next(k for k in hz if "safety relay" in k)).group(1))
     relay_row = row("Energy on a stationary spot before the beam stops: the safety relay")
+    chain_key = next(k for k in hz if k.startswith("Energy on a stationary spot before the beam stops: the chain"))
+    chain_row, chain_ms = hz[chain_key], re.search(r"(\d+-\d+) ms", chain_key).group(1)
+    hundred = lambda cell: f"{round(float(num(cell).replace(',', '')), -2):,.0f}"
     C += [
         ("lso-request.md", r"Direct beam past the focus:\*\* above the eye MPE for ([\d–]+) m \(([\d–]+) m\)",
          [num(x) for x in row("NHZ, direct beam past the focus")], "LSO: NHZ, direct beam"),
-        ("lso-request.md", r"Mirror return off flat polished copper:\*\* the same, ([\d–]+) m",
-         [num(row("NHZ, mirror return off flat polished copper")[0])], "LSO: NHZ, mirror return"),
-        ("lso-request.md", r"Glints off the melt pool:\*\* ([\d.–]+) m", [num(row("NHZ, glints off the convex")[0])],
-         "LSO: NHZ, glints"),
-        ("lso-request.md", r"open QBH outside the chamber:\*\* ([\d–]+) m", [num(row("NHZ, a broken fiber")[0])],
-         "LSO: NHZ, broken fiber"),
-        ("lso-request.md", r"Skin, direct beam:\*\* ([\d–]+) m", [lo_hi_int(row("Skin NHZ, direct beam")[0])],
-         "LSO: skin NHZ (whole meters)"),
+        ("lso-request.md", r"Mirror return off flat polished copper:\*\* the same, ([\d–]+) m \(([\d–]+) m\)",
+         [num(x) for x in row("NHZ, mirror return off flat polished copper")], "LSO: NHZ, mirror return"),
+        ("lso-request.md", r"Glints off the melt pool:\*\* ([\d.–]+) m \(([\d.–]+) m\)",
+         [num(x) for x in row("NHZ, glints off the convex")], "LSO: NHZ, glints"),
+        ("lso-request.md", r"open QBH outside the chamber:\*\* ([\d–]+) m \(([\d–]+) m\)",
+         [num(x) for x in row("NHZ, a broken fiber")], "LSO: NHZ, broken fiber"),
+        ("lso-request.md", r"Skin, direct beam:\*\* ([\d–]+) m \(([\d–]+) m\)",
+         [lo_hi_int(x) for x in row("Skin NHZ, direct beam")], "LSO: skin NHZ (whole meters)"),
         ("lso-request.md", r"OD ≥ ([\d.]+) \(([\d.]+)\) for the full beam",
          [num(x) for x in row("Eyewear OD, the full beam")], "LSO: eyewear OD"),
         ("lso-request.md", r"damage scale D (LB\d) \(D (LB\d)\)",
          [x.split()[-1] for x in row("EN 207 damage scale, the collimated beam")], "LSO: EN 207 scale"),
-        ("lso-request.md", r"about ([\d,]+) W/cm² at 0\.3 m",
-         [f"{round(float(num(row('Irradiance on a window 0.3 m away')[0]).replace(',', '')), -2):,.0f}"],
-         "LSO: window irradiance (to 100 W/cm²)"),
-        ("lso-request.md", r"(\d+) J through the safety relay alone \((\d+) ms at most\)",
-         [f"{round(1000 * relay_ms / 1000)}", f"{relay_ms}"], "LSO: energy through the relay alone, 1 kW (J = W x s)"),
-        ("lso-request.md", r"about (\d+) J\s+\((\d+) J\) with the laser's own interlock-to-off time",
-         [num(x) for x in relay_row], "LSO: energy with the laser's interlock"),
+        ("lso-request.md", r"about ([\d,]+) W/cm² \(([\d,]+) W/cm²\) at 0\.3 m",
+         [hundred(x) for x in row("Irradiance on a window 0.3 m away")], "LSO: window irradiance (to 100 W/cm²)"),
+        ("lso-request.md", r"about ([\d,]+)–([\d,]+) W/cm² \(([\d,]+)–([\d,]+) W/cm²\) at 0\.3–0\.5 m",
+         [hundred(v) for x in row("Irradiance on a steel skin") for v in num(x).split("-")],
+         "LSO: steel-skin irradiance (to 100 W/cm²)"),
+        ("lso-request.md", r"melts through a 2–3 mm skin in about ([\d–]+) s \(([\d–]+) s\)",
+         [lo_hi_int(x) for x in row("Time for that return to melt through")], "LSO: melt-through time (whole s)"),
+        ("lso-request.md", r"(\d+) J \(([\d.]+) J\) through the safety relay alone \((\d+) ms at most\)",
+         [num(x) for x in relay_row] + [f"{relay_ms}"], "LSO: energy through the relay alone (J = W x s)"),
+        ("lso-request.md", r"about ([\d.–]+) J \(([\d.–]+) J\) for ([\d–]+) ms",
+         [num(x) for x in chain_row] + [chain_ms], "LSO: energy through the chain as built"),
     ]
     out = []
     for fname, pat, want, what in C:
