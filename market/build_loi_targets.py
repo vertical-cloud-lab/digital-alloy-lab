@@ -415,10 +415,12 @@ def readme_table(rows, parts, vol_note):
     n_named = sum(bool(r["public_speaker"]) for r in rows)
     n_regional = sum(r["region"] != "national" for r in rows)
     n_commercial = sum(r["sector"] == "commercial" for r in rows)
+    n_own_volume = sum("Target-specific:" in r["letter_volume"] for r in rows)
     lines.insert(
         0,
         f"{len(rows)} targets ({n_commercial} companies); {n_regional} in Utah or the Intermountain West; "
-        f"{n_named} with a named public speaker; volumes {vol_note}. Score in brackets is likelihood x value; "
+        f"{n_named} with a named public speaker; {n_own_volume} with a volume figure of their own; "
+        f"volumes {vol_note}. Score in brackets is likelihood x value; "
         "the CSV has every row, with roles and reasons.\n",
     )
     lines += [
