@@ -187,7 +187,7 @@ TC3-1,TC3,stage-body TC extension,A2:MCC134 CH3,type K extension,green,,,stage b
 201-18,201,X2:7,X4:32,18 AWG,white/blue,1.0 mm2,590.0,0 V -> the scan controller's J1 and J4 0V_F,
 810-1,810,X4:24,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: beam-tube switch NO 33-34 (BEAM_TUBE_IN),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 811-1,811,X4:25,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: E-stop NO block (ESTOP_OK),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
-812-1,812,X4:26,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: key switch NO4 (KEY_ON),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
+812-1,812,X4:26,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: key switch KEY_ON (open: station core 17),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 813-1,813,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare: lid switch is already on LID_CLOSED,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 814-1,814,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 815-1,815,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)

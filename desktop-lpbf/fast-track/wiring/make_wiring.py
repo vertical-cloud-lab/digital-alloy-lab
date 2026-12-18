@@ -462,7 +462,7 @@ w(200, "X2:3", "X4:31", "18 AWG", DCP, "+24 V -> the scan controller's J1 (its o
 w(201, "X2:7", "X4:32", "18 AWG", DC0, "0 V -> the scan controller's J1 and J4 0V_F")
 # --- reserved for the supervisor run (an input per safety contact; README.md 2.4)
 for i, (term, what) in enumerate((("X4:24", "beam-tube switch NO 33-34 (BEAM_TUBE_IN)"),
-                                  ("X4:25", "E-stop NO block (ESTOP_OK)"), ("X4:26", "key switch NO4 (KEY_ON)"),
+                                  ("X4:25", "E-stop NO block (ESTOP_OK)"), ("X4:26", "key switch KEY_ON (open: station core 17)"),
                                   ("(none)", "spare: lid switch is already on LID_CLOSED"),
                                   ("(none)", "spare"), ("(none)", "spare"))):
     w(810 + i, term, "(input chosen by the supervisor run)", "18 AWG", DCP, f"reserved: {what}",
@@ -1006,7 +1006,32 @@ def write_tables(rows, terms, fr, bp, bh, cores, delta):
           "[`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack "
           "(estimate).", ""]
     L += md_table(rows, ["wire", "from", "to", "size", "color", "ferrule", "length_mm"]) + [""]
+    cuts = hookup_cuts(rows)
+    write_csv(OUT / "hookup-cuts.csv", cuts)
+    L += ["## 7. Hookup wire from PSC stock: cut lengths", "", "The panel's hookup wire (12-22 AWG) comes from PSC "
+          "stock at no cost (issue 488's Dec 17 follow-up), so this sizes cut lengths, not spools: the wire list's "
+          "lengths summed by size and color, plus 20% for routing and mistakes (estimate), rounded up to the meter. "
+          "The field cables' reels are in section 3. The 16 AWG pair is the Pi's 5 V feed: if the USB-C pigtail's own "
+          "lead reaches G4, it isn't cut from stock.", ""]
+    L += md_table(cuts, ["size", "color", "wires", "sum_m", "cut_m"]) + [""]
     (OUT / "tables.md").write_text("\n".join(L) + "\n")
+
+
+def hookup_cuts(rows):
+    """The wire list's plain hookup wire (12-22 AWG, not cables, pairs or resistors) by size and color."""
+    tot, n = {}, {}
+    for r in rows:
+        size = r["size"].split(" twisted")[0]
+        if not (size.endswith("AWG") and size.split()[0] in ("12", "14", "16", "18", "22")):
+            continue
+        k = (size, r["color"])
+        tot[k] = tot.get(k, 0.0) + float(r["length_mm"] or 0)
+        n[k] = n.get(k, 0) + 1
+    out = [dict(size=k[0], color=k[1], wires=n[k], sum_m=round(tot[k] / 1000, 1),
+                cut_m=math.ceil(tot[k] * 1.2 / 1000)) for k in sorted(tot, key=lambda k: (int(k[0].split()[0]), k[1]))]
+    out.append(dict(size="all", color="", wires=sum(n.values()), sum_m=round(sum(tot.values()) / 1000, 1),
+                    cut_m=sum(r["cut_m"] for r in out)))
+    return out
 
 
 def main():

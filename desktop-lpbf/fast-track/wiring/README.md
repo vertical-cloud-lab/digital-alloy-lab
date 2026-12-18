@@ -1,11 +1,345 @@
 # FT-1 wiring and gas details (issue 488)
 
-Work in progress for [issue 488](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/488): the wiring and
-gas details that chapter 4 of the every-step video ([`video/every-step/ch4/`](../video/every-step/ch4/README.md))
-shows as missing. This folder will hold the cabinet's point-to-point wire list, the station cable's core map, the
-field cables the BOM's cable list lacks (routes, lengths, glands), the gland and locknut part numbers, the back
-panel's hole table, the gas panel and bracket drawings, the stack-light plate, the lid and beam-tube switch mounts
-with their bench test, the box relief, flow cap, box gauge, purge diffuser and door-top vent, the box pressure-decay
-test, and the main valve's re-plumbing.
+This folder fills in the wiring and gas details that chapter 4 of the every-step video
+([`video/every-step/ch4/`](../video/every-step/ch4/README.md)) shows as missing, for
+[issue 488](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/488). Scripts generate every table and
+drawing here; edit the scripts, not their outputs. Every number carries a label:
+- **model:** read from the FT-1 model (`out/positions.json`), or computed by `fast_track.py` or `gas_calc.py`;
+- **source:** a maker's document or a seller's page, cited where it's used;
+- **estimate:** this design's judgment.
 
-Every number is labeled as from a source, a model or an estimate.
+```
+python desktop-lpbf/fast-track/wiring/make_wiring.py     # out/*.csv and out/tables.md (no CadQuery needed)
+python desktop-lpbf/fast-track/wiring/make_drawings.py   # drawings/*.dxf, *.png and drawings/README.md (ezdxf, matplotlib)
+python desktop-lpbf/fast-track/wiring/gas_calc.py        # out/gas-calc.md and .json
+python desktop-lpbf/fast-track/wiring/bom_rows.py        # out/bom-rows.csv and .md; --append adds them to budget-35k/
+python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about 2.5 min) refreshes out/positions.json
+```
+
+## The answer, item by item
+
+| Asked in issue 488 | Where | State |
+|---|---|---|
+| The cabinet's point-to-point wire list | [`out/wire-list.csv`](out/wire-list.csv): 192 wires, each with from, to, size, color, ferrule, length, function; [`out/tables.md`](out/tables.md) §6 | done |
+| Terminal strips X1-X5 | [`out/terminals.csv`](out/terminals.csv); tables.md §1 | done |
+| The station cable's core-by-core map | [`out/core-maps.csv`](out/core-maps.csv) (every multicore cable); tables.md §2 | done |
+| The cables missing from the BOM: the O₂ instruments' power and signal, four valve cables, the scope's six signal cables, laser status, remote key, START, serial; each with route, length and gland | [`out/field-cables.csv`](out/field-cables.csv) (through a gland) and [`out/off-cabinet-cables.csv`](out/off-cabinet-cables.csv) (no gland: the scope's six, the serial link); tables.md §3; §3 below | done. Remote key and START ride in the laser status cable (cores 5-8). |
+| Gland and locknut part numbers | §3.2 below | done; one backordered |
+| The back panel's hole table | [`out/holes-back-panel.csv`](out/holes-back-panel.csv); [`drawings/back-panel`](drawings/README.md); the cabinet's gland holes in [`out/holes-cabinet-body.csv`](out/holes-cabinet-body.csv) | done |
+| Drawings: the gas panel plate and its brackets, the stack-light plate, the door and lid switch mounts | [`drawings/README.md`](drawings/README.md): DXF and PNG, each with its hole table | done |
+| A bench test for the switch mounts | [`BENCH-TESTS.md`](BENCH-TESTS.md) | done |
+| A box relief valve and a flow-cap orifice; a box pressure gauge | [`GAS.md`](GAS.md) §2, §3, §6 | done: O'Keefe No. 81, a BYU-built pallet relief at 18.5 mbar, a Magnehelic 2010 |
+| The purge diffuser and the door-top vent; a box pressure-decay test | GAS.md §4, §5, §7 | done |
+| The main valve's re-plumbing between the regulator and the flowmeter | GAS.md §1 | settled: G-01 goes ahead of the meter |
+| Does the drawn opto board (RS-485) match `io-list.csv`? | §2.2 below | `io-list.csv` was right; the drawn board was wrong |
+| The 2015 laser's connector and interlock pins | §3.3 below | left open until it arrives |
+| Room for an input per safety contact (PR 510) | §2.4 below | reserved |
+| Room for the XY2-100 scan controller (issues 549, 551), the RTC4 as fallback | §3.8 below | done |
+| The parts to buy, inside the $35,000 cap | [`out/bom-rows.md`](out/bom-rows.md); §5 below | $1,459 now, $641 later; the cap check passes |
+
+## 1. Conventions
+
+- **Designations** follow `ft_electrical`'s names (Q1-Q4, K1-K4, SSR1-2) and add:
+
+  | Name | What |
+  |---|---|
+  | G1-G6 | the supplies |
+  | A1 | the G9SE-201 |
+  | A2 | the Pi node |
+  | A3-A5 | the door's controllers |
+  | KA1-KA8 | the Pi's output relays |
+  | U1-U8 | the MOS output modules |
+  | U10.1-U10.10 | the opto inputs |
+  | U11 | the USB-RS485 adapter (the SOLOs' bus) |
+  | F1 | the heater fuse |
+  | X1-X5 | the terminal strips |
+  | J1-J3 | the small junction boxes outside the cabinet |
+- **Wire numbers name the node.** Every conductor on one node carries the same number, with a suffix for each piece
+  (`200-3`). The groups are:
+
+  | Numbers | Group |
+  |---|---|
+  | 100s | mains |
+  | PE | the earth bonds |
+  | 200s | 24 V control, and the Pi's 5 V (205, 206) |
+  | 210s | the door's controllers, through the hinge loop |
+  | 300s | the safety chain (the G9SE) |
+  | 400s | the heater bus |
+  | 500s | the Pi's outputs |
+  | 600s | the inputs |
+  | 700s | analog and thermocouples |
+  | 810s | reserved for the supervisor run |
+  | 850s | the scan controller |
+  | 900s | ±15 V |
+- **Colors** follow NFPA 79 / UL 508A practice for US panels:
+
+  | Color | Use |
+  |---|---|
+  | black | AC line |
+  | white | AC neutral |
+  | green/yellow | PE |
+  | blue | +24 V DC |
+  | white/blue | 0 V DC |
+  | orange | the laser's own 24 V, live with the cabinet off |
+  | violet | Pi logic |
+  | red and black | the 5 V, ±15 V and heater pairs |
+- **The cabinet frame** is `ft_electrical`'s: cab(u, v, w) maps to world (437 + w, -180 + u, 140 + v). u runs from the
+  hinge side, v up from the bottom, w out from the back.
+- **Spare cores** are not landed: each is left full length, insulated and coiled in the duct.
+
+### 1.2 Wire sizes and the PSC stock
+
+| Use | Size | Ferrule |
+|---|---|---|
+| Mains (MTW, 15 A branches) | 14 AWG | 2.5 mm² |
+| The heater bus | 12 AWG | 4 mm² |
+| 24 V control | 18 AWG | 1.0 mm² |
+| Pi logic | 22 AWG | 0.34 mm² |
+| The Pi's 5 V feed | 16 AWG | 1.5 mm² |
+
+The hookup wire comes from PSC stock at no cost (Dec 17 follow-up), so [`out/tables.md`](out/tables.md) §7 and
+[`out/hookup-cuts.csv`](out/hookup-cuts.csv) give **cut lengths, not spools**: 117 m over 167 wires, 153 m with 20%
+for routing (model + estimate). The biggest is 18 AWG blue: 46 m.
+
+## 2. Devices in the cabinet
+
+### 2.1 Supplies
+
+The three Mean Well HDR supplies are Class II, with no FG terminal:
+- G2 and G3 (HDR-150-15), the head's ±15 V;
+- G4 (HDR-60-5), the Pi's 5 V.
+
+So only G1 (SDR-240-24, 24 V) and G5 (HRP-600-24, the heaters) take a PE wire. 0 V is bonded to PE at one point, X2:8 to
+X1:9 (EN 60204-1 9.4.3).
+
+### 2.2 The Pi's inputs: the opto board
+
+**What was wrong.** The drawn 16-channel opto board is an RS-485 Modbus module (eletechsup class). `io-list.csv` P-04
+puts each input on its own Pi pin, read by `ftctl` as a GPIO. The io-list is right: the safety-related inputs
+(SAFETY_OK, LID_CLOSED, LIMIT_OK) shouldn't depend on a polled bus. The board was the error.
+
+**What FT-1 gets:** a BYU-built 12-input board (budget row W28, $35, estimate), in place of the drawn board on rail B.
+- **Parts:** three Lite-On LTV-847 (4 channels each), a 4.7 kΩ 0.5 W input resistor, a 1N4148 and an LED per
+  channel.
+- **Wiring per channel:** IN+ and IN- take the field signal; the collector C goes to the GPIO and the emitter E to
+  Pi GND.
+- **Channel use:** ten channels are used (U10.1-U10.10); two are spare.
+
+**Pull-ups.** Each GPIO gets a 10 kΩ pull-up to 3.3 V on X5's pads (0.33 mA). The Pi's own ~50 kΩ is too weak
+against noise on a 0.3 m lead. GPIO 2 and 3 already have the Pi's 1.8 kΩ pull-ups, so they get none. The LTV-847
+sinks 2.4 mA at its 50% minimum CTR with 4.9 mA in (source: Lite-On data sheet; the input current is an estimate),
+far more than either pull-up needs.
+
+**X5** is a BYU-built GPIO breakout on a printed DIN carrier in the Winford BRKG2X20-L-DIN's 91.4 mm slot. The Winford
+itself is the `later` option (W33). [`BENCH-TESTS.md`](BENCH-TESTS.md) §3 checks each channel before it goes on the
+rail. The upgrade path is ten Phoenix PLC-OSC modules (W34, later) or issue 552's Pi I/O HAT.
+
+### 2.3 The MOS output modules
+
+U1-U8 are Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000). Each takes a GPIO on IN+, with Pi GND on IN- (bridged U1-U8),
+and drives relay KA1-KA8's coil. Their 5 V side draws 9 mA each (source) from X2:15. **The terminal names** in the
+wire list (IN+, IN-, 5V, OUT) are this design's: check them on the module before wiring.
+
+### 2.4 Reserved inputs: one per safety contact (PR 510)
+
+Wires 810-815 reserve the contacts that the supervisor run (PR 510) wants as separate inputs:
+- X4:24, the beam-tube switch's NO (BEAM_TUBE_IN);
+- X4:25, the E-stop's NO block (ESTOP_OK);
+- X4:26, the key switch's KEY_ON;
+- three spares.
+
+No GPIO is left, so these need an input module. tables.md §2's last table ("With PR 510") lists what moves: an
+8-input Modbus module on the door (U12), GPIO 2 and 3 freed for I2C, and the water flow switch moved into the cooling
+relay's string. **KEY_ON is open:** the Schneider XB5AG21 takes three contact blocks, and all three are used
+(station core 17).
+
+## 3. Field cables
+
+### 3.1 Reels and lengths
+
+Each field cable's length is need = (route + the run inside the cabinet) × 1.05 + 300 mm, which is
+`ft_electrical`'s rule. The routes are model way points (tables.md §3). The new multicores are cut from five reels,
+all from AutomationDirect:
+
+| Reel | Cables | Need, mm (model) | Bought, mm | Budget row |
+|---|---|---|---|---|
+| L602018-1, 18 × 20 AWG (Lapp OLFLEX 190) | station, lid, j1_trunk | 7,094 | 7,315 (24 ft) | W01 |
+| A3092012-1, 12 × 20 AWG, shielded | laser_status, o2_room, ao3000, scan_status | 8,474 | 9,144 (30 ft) | W02 |
+| H11131603-1, SJOOW 16/3 | valve_g01 to valve_g04 | 11,505 | 12,192 (40 ft) | W03 |
+| A3092004-1, 4 × 20 AWG, shielded | water, the laser interlock | 4,366 | 6,096 | B0423 |
+| H62023-1, 5 × 20 AWG | stack, scan_24v | 3,407 | 6,096 | B0424 |
+
+**Measure each route on the machine before cutting.** The 18-core reel has only 221 mm to spare.
+
+### 3.2 Glands and locknuts
+
+All glands are Bimed polyamide (IP68) from AutomationDirect. Counts are from
+[`out/holes-cabinet-body.csv`](out/holes-cabinet-body.csv):
+
+| Thread | Holes (drawn + new) | Part | Clamping | Bought |
+|---|---|---|---|---|
+| M16 | 5 + 13 | BMSPX-21-W | 5-10 mm | 15 (B0384's 2 packs + W05). 12 holes are `now`; the 6 `later`, fallback and option holes wait for their cables |
+| M20 | 5 + 6 | BMSPX-23-W | 10-14 mm | 10 (W04): the new multicores (11.4-12.4 mm OD) and the station's 18-core |
+| M20 | (drawn) | BM-ENX-22-W | 6-12 mm | 7 (B0382): pm15, eth, mains and the heater block. **Backordered** at AutomationDirect |
+| M25 | 1 | BM-ENX-23-W | 11-17 mm | 1 (B0383): the heater cable |
+| M32 | 0 + 1 | (none) | | the layer camera's HDMI, later (MON1) |
+
+- **Locknuts:** the BMSPX glands include their locknut (source: AutomationDirect's listing). For the BM-ENX glands,
+  check the listing on arrival; if no locknut comes with them, use a polyamide M20 or M25 locknut.
+- **Holes:** each hole is the thread's clearance: M16 16.5, M20 20.5, M25 25.5, M32 32.5 mm. Punch, deburr, and fit
+  the locknut inside.
+- **Switch entries:** each D4NS-4CF switch's M20 entry takes a BMSPX-23-W.
+
+### 3.3 The laser: status, remote key, START, serial (pins open)
+
+**`laser_status`** (12 cores, shielded) carries:
+- cores 1-4: READY, power supply active, EMISSION and their common, to X4:17-20 and on to the opto inputs, the stack
+  light and the station lamp;
+- cores 5-6: the remote key, from the station's key switch;
+- cores 7-8: the remote START, from the station's START button;
+- cores 9-12: spare, coiled.
+
+**The laser end stays open.** The core map gives the generic 24-pin YLR pin numbers as a guide only. The 2015 laser's
+connector, pins and interlock wiring are read from its own manual when it arrives.
+
+**The serial link** is an FTDI US232R USB-RS232 adapter (DB9 male) and a straight DB9 extension (W09). It runs from the
+PC to the laser's RS-232, 57,600 8N1 (YLR class; check on arrival). It's bought now because IPG's external control
+may need RS-232 commands.
+
+### 3.4 Shields
+
+Every shield lands at the cabinet end only, on the shield bar (bonded to X1:12 PE), through its gland. At the far end
+it is cut back and not connected (`desktop-lpbf/electrical.md` §7).
+
+### 3.5 Gas and O₂
+
+- **Four valve cords** (SJOOW 16/3) run to X3:19-22:
+  - G-01, the argon main, on its DIN plug;
+  - G-02 and G-03, through J2, a 4 × 4 × 2 in. box on the gas panel's back;
+  - G-04, the trace-cell isolation valve, through J3 at the valve.
+- **The room OX-6 (G-07):** 12 cores. They carry its power, its 4-20 mA signal to the MCC 128 (CH2) and its alarm
+  relay. Closed means O₂ OK, which permits the argon (K4).
+- **The AO3000 trace analyzer (G-05):** 12 cores. They carry its power, its 4-20 mA signal (CH0) and its alarm contact:
+  - core 5 is the contact's COM, from X3:36;
+  - core 6 is the contact, to X4:27, the scan controller's O2_OK.
+
+  The analyzer's alarm setting stays open until it arrives.
+- **The exhaust OX-6 (G-06)** and its 4-core cable are `later`, with G6.
+
+### 3.6 The LED drivers' trigger
+
+The LEDD1B's trigger input is TTL, so relay KA7 switches +5 V from X2:15, not 24 V. The cable is `later`, with MON2
+and MON3.
+
+### 3.7 The Pi's power and the layer camera
+
+- **The Pi's 5 V:** G4 (HDR-60-5) feeds the Pi through a USB-C power pigtail rated 5 A, on 16 AWG. A twin ferrule at
+  G4 also feeds X2:15.
+- **The layer camera (`later`, MON1):** its CSI-2 link runs over HDMI. The HDMI plug has to pass through the M32
+  gland's body before the seal goes on.
+
+### 3.8 The XY2-100 scan controller (issues 549, 551), the RTC4 as fallback
+
+The scan path is moving to the lab's own Pico 2-based XY2-100 controller, which sits in a Hammond 1590D at P3 on the
+bench. The cabinet leaves it room on X4:27-32, through two new glands on the cabinet's right side:
+
+| X4 | Signal | To the controller |
+|---|---|---|
+| 27 | O2_OK: the AO3000's alarm contact (ao3000 core 6) | J4 IN1 |
+| 28 | TRACE_SAMPLE: G-04's coil voltage (from X3:22) | J4 IN2 |
+| 29 | SAFETY_OK (from A1 X1, about 5 mA more on that output; estimate) | J4 IN3 |
+| 30 | the host's heartbeat, ≥ 20 Hz | J4 IN4 |
+| 31 | +24 V (from X2:3) | J1 +24 V |
+| 32 | 0 V (from X2:7) | J1 0 V and J4 0V_F |
+
+- **The cables:**
+  - `scan_status`: 12 cores, shielded, M20 gland;
+  - `scan_24v`: 5 cores from the stack light's reel, M16 gland.
+
+  Both holes are in [`drawings/cabinet-right-side`](drawings/README.md).
+- **The heartbeat's USB GPIO adapter** is issue 549's choice; it's open.
+- **The RTC4 fallback stays drawn.** The `k3_stop` cable runs from K3 to the RTC4's /STOP (W36, later), along with the
+  PC link (W31, later). They are needed only if the scan controller falls back to the RTC4.
+
+### 3.9 The chiller (circuit C)
+
+The TEYU CW-6000DN is `now`, on its own 120 V 20 A circuit (circuit C, on Facilities' work order with circuit A);
+the building-water loop is `later`.
+- **Power:** its own cord to circuit C's receptacle. It takes nothing from the cabinet.
+- **Alarm:**
+  - **Now:** the chiller's alarm output goes in series with the head's flow switch H-03, on the WATER_OK input
+    (`water` core 2, X3:17).
+  - **When the cooling run's relay string is built:** the alarm goes into that string
+    ([`../cooling/README.md`](../cooling/README.md) §2.5), which opens the laser's interlock in hardware.
+  - **To check on arrival:** the alarm output's contact type, rating and connector, from TEYU's manual. Until then
+    it stays open.
+  - **The lead:** 2 cores off the 5-core reel's 2.7 m spare reach a chiller standing within about 2 m of the
+    cabinet's gland (estimate).
+
+## 4. Layout
+
+### 4.1 The rails
+
+The rails' free length after this design's changes (model):
+
+| Rail | Free | What changed |
+|---|---|---|
+| A | 4.8 mm | U11 (the USB-RS485 adapter) moved from rail B to rail A's right end |
+| B | 8.2 mm | after the Pi node: X5 (the BYU-built breakout, 91.4 mm), then X4 (32 positions on 16 Phoenix UTTB 2,5 double-level blocks at 5.2 mm, plus a 2.2 mm end plate) |
+| C | 14.2 mm | F1 and X3 (§4.2) |
+| D | none | |
+
+Nothing more fits on the back panel. U12 (PR 510) goes on a short rail on the door, as tables.md §2 says.
+
+### 4.2 F1 and X3
+
+F1, the heater fuse, goes on rail C between SSR2 and X3. X3 moves 18.5 mm toward the free end of rail C to make room.
+
+### 4.3 The back panel and the cabinet's walls
+
+- **The back panel:** [`drawings/back-panel`](drawings/README.md) and
+  [`out/holes-back-panel.csv`](out/holes-back-panel.csv) give all 43 holes from the panel's lower-left corner: 22
+  rail screws, 16 duct screws, the heater supply's 4 side mounts and the PE stud.
+- **The gland holes** are in the bottom and right-side drawings and in
+  [`out/holes-cabinet-body.csv`](out/holes-cabinet-body.csv).
+
+## 5. What's bought, inside the cap
+
+[`out/bom-rows.md`](out/bom-rows.md) lists 39 rows:
+
+| Phase | Total | How it enters the budget |
+|---|---|---|
+| now | $1,458.74 | an added line (A40-A66) or a same-part price overlay in [`../budget-35k/`](../budget-35k/README.md) |
+| later | $640.80 | outside the cap |
+
+The station and door switches come from in-stock sellers. The BYU-built opto board and pallet relief, Phoenix DIN
+rails, and moving the PC link and the second plug lockout to `later` pay for most of the additions.
+
+`bom-full/check.py --cap` passes:
+- now: $34,996 against $35,000, $4 of headroom;
+- the main needle valve takes $46 of the $50 the first pass left.
+
+[`GAS.md`](GAS.md) §1 gives that valve's fallback: the regulator sets the T3's flow through the choked orifice.
+
+## 6. Open
+
+- **The 2015 laser:** its connector, pins, interlock wiring, serial settings and power entry are read from its manual
+  on arrival.
+- **CAD:** the FT-1 model still draws the RS-485 opto board, the FB3W-413Z box and two D4NS-2CF switches. This folder
+  uses the BYU-built board, the FB3W-512Z box (for START) and three D4NS-4CF.
+- **The S5 counts:** `bom-full`'s S5 line and `parts.csv` S5's counts still say two switches. The budget buys three.
+- **Contacts:** KEY_ON is open (§2.4). The AO3000's alarm setting and the chiller's alarm contact are checked on
+  arrival.
+- **B0382 is backordered:** the M20 6-12 mm glands. Order early, or use a second BMSPX-23-W pack where a cable is
+  10 mm or more.
+- **Owned by other threads:**
+  - the scan controller's heartbeat adapter (issue 549);
+  - F1's sizing and the performance-level calculation (PR 500, issue 494);
+  - the transmitters (PR 517);
+  - `ftctl` (PR 510).
+- **Gas:** see GAS.md §8. Open there:
+  - the O'Keefe part number;
+  - the 40 psig relief's make;
+  - the purge split, to be measured;
+  - the box tap's position;
+  - the panel's tube fittings.

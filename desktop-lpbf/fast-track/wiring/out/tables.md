@@ -436,7 +436,7 @@ Cabinet end: cabinet X3, M16 gland 'vibrator'. Far end: the hopper's motor, thro
 | station core 17 | X4:26 (reserved) | X4:26 -> U12 in 4 (KEY_ON) |  |
 | (cabinet) | - | K6 NC -> U12 in 6 (K6_RELEASED); K7 aux NO2 -> U12 in 7 (PUMP_ON); the UPS relay card -> U12 in 8 (ON_BATTERY) | the cooling run's and the UPS's wires |
 | (cabinet) | U10.7, U10.8 fitted | U10.7 and U10.8 not fitted (or kept as spares) |  |
-| (cabinet) | - | U12 (Waveshare Modbus RTU IO 8CH) on a 150 mm DIN rail on the door's inside, under the controllers: no rail on the back panel has room (rail A 4.8 mm free, B 13.6, C 14.2, D none; model); 24 V from X2:4 and its eight inputs cross the hinge in the door loop (a 12 x 0.5 mm2 flexible lead, estimate) | on the door it sits on the SOLOs' RS-485 bus: U11 -> A3 -> A4 -> U12, the 120 ohm moved to U12 (address 3) |
+| (cabinet) | - | U12 (Waveshare Modbus RTU IO 8CH) on a 150 mm DIN rail on the door's inside, under the controllers: no rail on the back panel has room (rail A 4.8 mm free, B 8.2, C 14.2, D none; model); 24 V from X2:4 and its eight inputs cross the hinge in the door loop (a 12 x 0.5 mm2 flexible lead, estimate) | on the door it sits on the SOLOs' RS-485 bus: U11 -> A3 -> A4 -> U12, the 120 ohm moved to U12 (address 3) |
 
 ## 3. Field cables: route, length, gland
 
@@ -776,4 +776,33 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 813-1 | (none) | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 814-1 | (none) | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 815-1 | (none) | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
+
+## 7. Hookup wire from PSC stock: cut lengths
+
+The panel's hookup wire (12-22 AWG) comes from PSC stock at no cost (issue 488's Dec 17 follow-up), so this sizes cut lengths, not spools: the wire list's lengths summed by size and color, plus 20% for routing and mistakes (estimate), rounded up to the meter. The field cables' reels are in section 3. The 16 AWG pair is the Pi's 5 V feed: if the USB-C pigtail's own lead reaches G4, it isn't cut from stock.
+
+| size | color | wires | sum_m | cut_m |
+|---|---|---|---|---|
+| 12 AWG | black | 2 | 2.1 | 3 |
+| 12 AWG | red | 7 | 5.3 | 7 |
+| 14 AWG | black | 14 | 12.7 | 16 |
+| 14 AWG | blue | 1 | 1.2 | 2 |
+| 14 AWG | green/yellow | 6 | 4.0 | 5 |
+| 14 AWG | red | 1 | 1.1 | 2 |
+| 14 AWG | violet | 1 | 1.0 | 2 |
+| 14 AWG | white | 9 | 7.6 | 10 |
+| 14 AWG | white/blue | 1 | 1.2 | 2 |
+| 16 AWG | black | 1 | 0.8 | 2 |
+| 16 AWG | red | 1 | 0.8 | 2 |
+| 18 AWG | black | 6 | 5.7 | 7 |
+| 18 AWG | blue | 63 | 38.1 | 46 |
+| 18 AWG | green/yellow | 1 | 0.3 | 1 |
+| 18 AWG | orange | 3 | 1.7 | 3 |
+| 18 AWG | red | 4 | 4.1 | 5 |
+| 18 AWG | white/blue | 17 | 12.5 | 16 |
+| 22 AWG | black | 4 | 2.5 | 4 |
+| 22 AWG | red | 3 | 3.0 | 4 |
+| 22 AWG | violet | 19 | 8.9 | 11 |
+| 22 AWG | white | 3 | 2.5 | 3 |
+| all |  | 167 | 117.4 | 153 |
 
