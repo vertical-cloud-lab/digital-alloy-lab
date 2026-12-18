@@ -13,9 +13,10 @@ It follows [vertical-cloud-lab/aerospace-am-reference-parts](https://github.com/
 SGT-700 IN939 guide vanes and SGT-750 burner swirler) are not repeated here.
 
 <!-- status:begin -->
-**Status (2026-12-18, in progress):** 56 cataloged parts (counts by system, process, material and status are at the
-top of [`catalog.md`](catalog.md)); reconstructions are being added in batches. [`ANCHORS.md`](ANCHORS.md) has the
-three candidate anchor parts and [`context/`](context/) the field's context view.
+**Status (2026-12-18 03:50 UTC, in progress):** 63 cataloged parts (counts by system, process, material and status
+are at the top of [`catalog.md`](catalog.md)); 44 reconstructions so far (1 grade C, 43 grade D), and the other 19
+are being built. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts, [`PRINT_FIRST.md`](PRINT_FIRST.md)
+the parts to print first on FT-1, and [`context/`](context/) the field's context view.
 <!-- status:end -->
 
 ## Layout
@@ -73,7 +74,7 @@ our own work.
    geothermal, hydro, wind, grid and plant spares; and qualification routes (API 20S, DNV-ST-B203, ASME, NACE, OEM).
    They gave 29 rows (`_from: edison`).
 2. A manual search of company pages, trade press, conference papers and patents for parts Edison missed (`_from:
-   manual search`), 27 rows. Pages that refused the runner (Metal AM magazine) were read through the CubXL Pi's network
+   manual search`), 34 rows in two passes. Pages that refused the runner (Metal AM magazine) were read through the CubXL Pi's network
    tunnel, as CLAUDE.md describes; one (a Weatherford paper) refused that route too and was skipped.
 3. Each row names its own sources (`S1`, `S2`...) with what each shows. Where a fact comes only from an Edison answer
    or a search summary, the row says so.
