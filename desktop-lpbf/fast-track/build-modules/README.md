@@ -562,3 +562,10 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
   A08. Read live on Dec 18: the plugs (A41, A52) through the Mouser and Digi-Key APIs, and the bar stock (A43, A44) on
   Speedy Metals' pages. McMaster blocked the rig on Dec 16, and Amazon told a run on Dec 17 that reads by an AI agent
   break its terms, so A07, A08, A42 and A50 are read by hand before ordering.
+- **Checks only people can do:**
+  - read the Nilfisk's nameplate, which decides whether any plan fits;
+  - ask the industrial hygienist about a third cylinder;
+  - do the bench and floor checks (section D);
+  - do the tap test once FT-1 is built.
+- **Issue 490's PR 510** adds `Config.now_set()` for the as-bought machine, and its own screw-piston driver. Whichever
+  merges second should set `gas.pct_fitted=False` in `now_set()` and reconcile the two screw-drive configs.
