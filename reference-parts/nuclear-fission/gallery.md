@@ -2,7 +2,7 @@
 
 64 reconstructions of the 64 parts in [`catalog.md`](catalog.md) (issue 576). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 20, D 37.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 21, D 36.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -184,6 +184,14 @@ Sources: [S1](https://www.energy.gov/sites/prod/files/2019/02/f59/ne-amm-gandy-i
 
 Sources: [S1](https://www.energy.gov/sites/prod/files/2019/02/f59/ne-amm-gandy-icme-in-situ-monitoring.pdf) Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (A · [S2](https://www.energy.gov/sites/default/files/2021/03/f83/ne-amm-marc-albert-030221.pdf) ASME Data Package and Code Case Development, 316L Laser Powder Bed Fusion (DOE AMM Technic · [S3](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC) · [S4](https://www.epri.com/research/products/000000003002018273) Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (D
 
+### 3-inch nuclear safety class 1 valve (body, bonnet and cage) made by laser DED, prototype
+
+[<img src="kaeri-ded-3in-safety-class-1-valve-prototype/render.png" width="640" alt="render of kaeri-ded-3in-safety-class-1-valve-prototype">](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md)
+
+**Grade C** · DED (powder), laser (L-DED) with five-axis operation, plus C · 316L · 300 × 155 × 218 mm · FT-1: 0.097x on D40 · status: development: prototype body, bonnet and cage printed and tes · [`kaeri-ded-3in-safety-class-1-valve-prototype/`](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1016/j.jnucmat.2021.152812) Additive manufacture of 3 inch nuclear safety class 1 valve by laser directed energy depos · [S2](https://3dprintingindustry.com/news/korean-researchers-3d-print-highly-resistant-large-format-nuclear-safety-valve-183362/) Korean researchers 3D print highly resistant large format nuclear safety valve · [S3](https://doi.org/10.3390/cryst12070918) A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for  · [S4](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Activities in Advanced Manufacturing Technologies (LWRS Spring Meeting)
+
 ### DN40 PN40 ball sector valve body (demonstrator for an ex-core classified valve)
 
 [<img src="nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body/render.png" width="640" alt="render of nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body">](nucobam-laborelec-ramen-lpbf-316l-dn40-ball-sector-valve-body/RECONSTRUCTION.md)
@@ -223,14 +231,6 @@ Sources: [S1](https://www.edf.fr/groupe-edf/inventer-l-avenir-de-l-energie/r-d-u
 **Grade D** · WAAM (wire-arc DED): gas metal arc additive manufacturing (G · ER316LSi (deposited 316LSi stainless steel; 316L density used) · 500 × 500 × 615 mm · FT-1: 0.03x on D40 · status: tested: valve body built and ASME IX qualification data repo · [`epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/`](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.nrc.gov/docs/ML2332/ML23324A268.pdf) ASME Additive Manufacturing Codification (Workshop on Advanced Manufacturing Technologies  · [S2](https://www.nrc.gov/docs/ML2332/ML23324A242.pdf) DED - Wire (aka Welding) Use Case Update (NRC Workshop) · [S3](https://restservice.epri.com/publicdownload/000000003002019764/0/Product) Quick Insight Brief: Directed Energy Deposition-Additive Manufacturing (3002019764) · [S4](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC)
-
-### 3-inch nuclear safety class 1 valve (body, bonnet and cage) made by laser DED, prototype
-
-[<img src="kaeri-ded-3in-safety-class-1-valve-prototype/render.png" width="640" alt="render of kaeri-ded-3in-safety-class-1-valve-prototype">](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md)
-
-**Grade D** · DED (powder), laser (L-DED) with five-axis operation, plus C · austenitic Cr-Ni stainless steel (grade not stated; 316L density used) · 300 × 210 × 295 mm · FT-1: 0.071x on D40 · status: development: prototype body, bonnet and cage printed and tes · [`kaeri-ded-3in-safety-class-1-valve-prototype/`](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1016/j.jnucmat.2021.152812) Additive manufacture of 3 inch nuclear safety class 1 valve by laser directed energy depos · [S2](https://3dprintingindustry.com/news/korean-researchers-3d-print-highly-resistant-large-format-nuclear-safety-valve-183362/) Korean researchers 3D print highly resistant large format nuclear safety valve · [S3](https://doi.org/10.3390/cryst12070918) A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for  · [S4](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf) NRC Activities in Advanced Manufacturing Technologies (LWRS Spring Meeting)
 
 ### 3D-printed pressure-retaining valve housing (body) for a T5-series ball valve
 

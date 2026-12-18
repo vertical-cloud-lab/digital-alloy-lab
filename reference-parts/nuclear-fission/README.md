@@ -8,7 +8,7 @@ one of seven fields under issue [569](https://github.com/vertical-cloud-lab/digi
 tools are those of [aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts).
 
 <!-- status:begin -->
-**Status (2026-12-17):** 64 cataloged parts, all reconstructed (grade B 7, C 20, D 37). Of the 64, 13 are in
+**Status (2026-12-18):** 64 cataloged parts, all reconstructed (grade B 7, C 21, D 36). Of the 64, 13 are in
 service, 2 are in serial production, 20 have been tested and 29 are in development. FT-1 print pieces are cut for 13
 parts ([`PRINT_FIRST.md`](PRINT_FIRST.md)), three candidate anchor parts are in [`ANCHORS.md`](ANCHORS.md), the
 context view is a still and a turntable GIF, and five Edison literature searches are in `edison/`. Counts by system,
