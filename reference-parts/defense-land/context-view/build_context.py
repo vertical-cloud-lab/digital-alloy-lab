@@ -15,7 +15,8 @@ this folder's own reconstructions (their part.yaml files give the grades and sou
 
 Parts from different vehicles are shown on one generic corner to show where each kind of printed spare sits; they
 are not drawn to one vehicle's scale (each is scaled to fit this corner, with its scale noted in the legend).
-Writes context-view/context.png (and context-view/scene.json with each placement).
+Writes context-view/context.png (and context-view/scene.json with each placement), then a turntable of the
+same scene, context-view/context-turntable.mp4 and a half-size context-turntable.gif (skip with --no-animation).
 """
 import json
 import math
@@ -141,14 +142,14 @@ def place(stl, scale=1.0, rot=((0, 0, 1), 0.0), at=(0, 0, 0), rot2=None, center=
     return m
 
 
-def render(actors, png, view=(1.0, 1.6, 0.75), size=(1600, 1100), labels=()):
+def _scene(actors, size):
+    """VTK renderer and off-screen window holding the actors; returns (renderer, window, all vertices)."""
     import vtkmodules.vtkRenderingOpenGL2  # noqa: F401
     from vtkmodules.vtkCommonCore import vtkPoints
     from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
-    from vtkmodules.vtkRenderingCore import (vtkActor, vtkPolyDataMapper, vtkRenderer, vtkRenderWindow,
-                                             vtkWindowToImageFilter, vtkLightKit, vtkCoordinate)
+    from vtkmodules.vtkRenderingCore import vtkActor, vtkPolyDataMapper, vtkRenderer, vtkRenderWindow, vtkLightKit
     from vtkmodules.vtkFiltersCore import vtkPolyDataNormals
-    from vtkmodules.util.numpy_support import vtk_to_numpy, numpy_to_vtk, numpy_to_vtkIdTypeArray
+    from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
     ren = vtkRenderer()
     ren.SetBackground(1, 1, 1)
     ren.SetUseDepthPeeling(1)
@@ -190,7 +191,25 @@ def render(actors, png, view=(1.0, 1.6, 0.75), size=(1600, 1100), labels=()):
     win.SetMultiSamples(0)
     win.AddRenderer(ren)
     win.SetSize(*size)
-    V = np.vstack(allv)
+    return ren, win, np.vstack(allv)
+
+
+def _grab(win, size):
+    from vtkmodules.vtkRenderingCore import vtkWindowToImageFilter
+    from vtkmodules.util.numpy_support import vtk_to_numpy
+    w2i = vtkWindowToImageFilter()
+    w2i.SetInput(win)
+    w2i.SetInputBufferTypeToRGB()
+    w2i.ReadFrontBufferOff()
+    w2i.Update()
+    img = w2i.GetOutput()
+    nx, ny, _ = img.GetDimensions()
+    return vtk_to_numpy(img.GetPointData().GetScalars()).reshape(ny, nx, 3)[::-1]
+
+
+def render(actors, png, view=(1.0, 1.6, 0.75), size=(1600, 1100), labels=()):
+    from vtkmodules.vtkRenderingCore import vtkCoordinate
+    ren, win, V = _scene(actors, size)
     c = (V.min(0) + V.max(0)) / 2
     vd = np.array(view, float)
     vd /= np.linalg.norm(vd)
@@ -212,17 +231,74 @@ def render(actors, png, view=(1.0, 1.6, 0.75), size=(1600, 1100), labels=()):
         co.SetValue(*xyz)
         x, y = co.GetComputedDoubleDisplayValue(ren)
         disp.append((text, x, size[1] - y))
-    w2i = vtkWindowToImageFilter()
-    w2i.SetInput(win)
-    w2i.SetInputBufferTypeToRGB()
-    w2i.ReadFrontBufferOff()
-    w2i.Update()
-    img = w2i.GetOutput()
-    nx, ny, _ = img.GetDimensions()
-    arr = vtk_to_numpy(img.GetPointData().GetScalars()).reshape(ny, nx, 3)[::-1]
+    arr = _grab(win, size)
     mmpp = 2 * cam.GetParallelScale() / size[1]
     win.Finalize()
     return arr, disp, mmpp
+
+
+def animate(actors, placed, mp4, gif, n=96, fps=12, size=(1120, 720), header=112, view=(-1.0, 1.5, 0.95)):
+    """Turntable of the same scene: the camera circles the vertical axis through the scene's center at the still's
+    elevation, with a fixed zoom, so the 500 mm scale bar holds in every frame. Writes an MP4 and a smaller GIF."""
+    import imageio_ffmpeg
+    import matplotlib
+    from PIL import Image, ImageDraw, ImageFont
+    fonts = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+    f_title = ImageFont.truetype(str(fonts / "DejaVuSans-Bold.ttf"), 17)
+    f_text = ImageFont.truetype(str(fonts / "DejaVuSans.ttf"), 13)
+    ren, win, V = _scene(actors, size)
+    c = (V.min(0) + V.max(0)) / 2
+    vd = np.array(view, float)
+    vd /= np.linalg.norm(vd)
+    diag = np.linalg.norm(V.max(0) - V.min(0))
+    cam = ren.GetActiveCamera()
+    cam.SetFocalPoint(*c)
+    cam.SetPosition(*(c + vd * diag * 3))
+    cam.SetViewUp(0, 0, 1)
+    cam.SetParallelProjection(1)
+    ren.ResetCamera()
+    cam.SetParallelScale(cam.GetParallelScale() * 0.80)
+    mmpp = 2 * cam.GetParallelScale() / size[1]
+    W, H = size[0], size[1] + header
+    frames = []
+    for i in range(n):
+        if i:
+            cam.Azimuth(360.0 / n)
+        ren.ResetCameraClippingRange()
+        win.Render()
+        img = Image.new("RGB", (W, H), "white")
+        img.paste(Image.fromarray(np.ascontiguousarray(_grab(win, size))), (0, header))
+        d = ImageDraw.Draw(img)
+        d.text((14, 8), "Printed spares on a schematic light tracked vehicle's front running-gear corner (turntable)",
+               font=f_title, fill="#111111")
+        d.text((14, 32), "Hull side, track, wheels and transmission ghosted. Generic M113-class geometry; the printed "
+               "parts are this folder's reconstructions from several vehicles, all at 1.0x.", font=f_text, fill="#333333")
+        x, y = 14, 56
+        for p in placed:  # legend: one swatch and one line per placed part
+            col = tuple(int(255 * v) for v in p["color"])
+            text = p["label"].replace("\n", " ")
+            w = d.textlength(text, font=f_text)
+            if x + 22 + w > W - 10:
+                x, y = 14, y + 19
+            d.rectangle([x, y + 2, x + 13, y + 15], fill=col)
+            d.text((x + 19, y), text, font=f_text, fill="#111111")
+            x += 19 + w + 22
+        px = 500.0 / mmpp
+        d.line([(24, H - 28), (24 + px, H - 28)], fill="#222222", width=4)
+        d.text((24 + px / 2 - 26, H - 48), "500 mm", font=f_text, fill="#222222")
+        frames.append(np.asarray(img))
+    win.Finalize()
+    wr = imageio_ffmpeg.write_frames(str(mp4), (W, H), fps=fps, codec="libx264", pix_fmt_out="yuv420p",
+                                     output_params=["-crf", "28", "-preset", "slow", "-movflags", "+faststart"],
+                                     macro_block_size=16)
+    wr.send(None)
+    for fr in frames:
+        wr.send(np.ascontiguousarray(fr))
+    wr.close()
+    small = [Image.fromarray(fr).resize((W // 2, H // 2), Image.LANCZOS) for fr in frames[::2]]
+    pal = [im.convert("P", palette=Image.ADAPTIVE, colors=96) for im in small]
+    pal[0].save(gif, save_all=True, append_images=pal[1:], duration=int(2000 / fps), loop=0, optimize=True)
+    print("wrote", mp4, gif, len(frames), "frames")
 
 
 def main():
@@ -277,6 +353,8 @@ def main():
     fig.savefig(OUT / "context.png", facecolor="white")
     (OUT / "scene.json").write_text(json.dumps(placed, indent=1))
     print("wrote", OUT / "context.png", len(placed), "parts placed")
+    if "--no-animation" not in sys.argv:
+        animate(actors, placed, OUT / "context-turntable.mp4", OUT / "context-turntable.gif")
 
 
 if __name__ == "__main__":

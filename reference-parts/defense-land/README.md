@@ -39,8 +39,11 @@ reported".
 - [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten parts to print first, with FT-1 pieces cut and ready.
 - [`ANCHORS.md`](ANCHORS.md) gives three candidate anchor parts.
 - [`context-view/context.png`](context-view/context.png) puts printed spares in place on a tracked vehicle's running
-  gear.
+  gear, and [`context-turntable.mp4`](context-view/context-turntable.mp4) circles the same scene (8 s; a half-size
+  GIF is below).
 <!-- status:end -->
+
+![Turntable of the context view: five printed spares on a schematic tracked vehicle's front running-gear corner, with the hull, track, wheels and transmission ghosted](context-view/context-turntable.gif)
 
 ## Scope
 
@@ -104,7 +107,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | [`gallery.md`](gallery.md) | every render, grouped by system, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
 | [`PRINT_FIRST.md`](PRINT_FIRST.md) | the ten parts to print first on FT-1, with the reasons and links to the cut pieces |
 | [`ANCHORS.md`](ANCHORS.md) | three candidate anchor parts: customers, rough volume and price, what a new alloy or faster qualification would change, and the lab's fit |
-| [`context-view/`](context-view/) | `context.png`: printed spares from several vehicles placed on a schematic M113-class front running-gear corner, with the hull, track, wheels and transmission ghosted. Also `build_context.py`, `placements.json` and `scene.json` |
+| [`context-view/`](context-view/) | `context.png`: printed spares from several vehicles placed on a schematic M113-class front running-gear corner, with the hull, track, wheels and transmission ghosted; `context-turntable.mp4` (and a half-size `.gif`) circles the same scene at a fixed zoom, with a 500 mm scale bar. Also `build_context.py`, `placements.json` and `scene.json` |
 | `<slug>/` | one folder per reconstructed part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, the model's extents and FT-1 fit), `RECONSTRUCTION.md` (what is known, what was assumed, the grade) and `render.png` (an isometric view and a half section, with a scale bar). `<slug>.step` and `<slug>.stl` are built locally and published in the release zip, not in git |
 | `<slug>/print/` | where present, FT-1-sized pieces cut from the model: a preview `.png` and a `.json` with the cut, size, bed and fine features. Their `.step` and `.stl` are in the release zip |
 | `make_print_sections.py` | cuts the `print/` pieces; its `SECTIONS` table says which box or whole part each piece keeps, and at what scale |
@@ -126,7 +129,8 @@ sha256. To rebuild locally instead, use CadQuery 2.8:
 python _lib/runbuild.py <slug>            # one part (or several slugs); writes STEP, STL, render, part.yaml
 python make_print_sections.py <slug>      # that part's FT-1 pieces, if it has any in SECTIONS
 python build_catalog.py && python build_gallery.py
-python context-view/build_context.py      # needs the five placed parts built first
+python context-view/build_context.py      # needs the five placed parts built first; also writes the turntable
+                                          # (pip install imageio-ffmpeg; --no-animation skips it)
 ```
 
 ## What is in the catalog, briefly
