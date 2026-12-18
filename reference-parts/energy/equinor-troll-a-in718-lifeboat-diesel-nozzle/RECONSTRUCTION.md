@@ -2,7 +2,7 @@
 
 Fuel-injection part of a lifeboat's diesel engine on an offshore platform: the original is out of production, so Equinor re-modeled and printed it in Inconel 718 and flew it out by drone (S1).
 
-Catalog row `equinor-troll-a-in718-lifeboat-diesel-nozzle` in [`../catalog.md`](../catalog.md). Process Metal AM (process not named; LPBF, est.), material IN718. **Fidelity D**: S1 gives the part's name, alloy and story with no dimension or drawing; S2's search summary calls it a nozzle holder. The holder's body, flange, ports and passages are a plausible small marine-diesel injector nozzle holder.
+Catalog row `equinor-troll-a-in718-lifeboat-diesel-nozzle` in [`../catalog.md`](../catalog.md). Process Metal AM (process not named; LPBF, est.), material IN718. **Fidelity D**: S1 gives the part's name, alloy and story with no dimension or drawing; S2 calls it a diesel nozzle holder, scanned and redesigned before printing. The holder's body, flange, ports and passages are a plausible small marine-diesel injector nozzle holder.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`equinor-troll-a-in718-lifeboat-diesel-nozzle.step`](equinor-troll-a-in718-lifeboat-diesel-nozzle.step), [`equinor-troll-a-in718-lifeboat-diesel-nozzle.stl`](equinor-troll-a-in718-lifeboat-diesel-nozzle.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Drone delivers replacement component to North Sea Troll platform](https://www.offshore-mag.com/regional-reports/north-sea-europe/article/14182548/drone-delivers-replacement-component-to-north-sea-troll-platform) (Offshore Magazine, 2020-08-28) | copyrighted, cited only | a diesel nozzle for a lifeboat on Troll A, no longer made and hard to get, redesigned, modeled in 3D and printed in Inconel 718; flown 80 km from Mongstad by a Camcopter S-100 (Nordic Unmanned) in about an hour |
-| S2 | [Equinor 3D prints obsolete parts to be delivered offshore by drone](https://3dprint.com/272565/equinor-3d-prints-obsolete-parts-to-be-delivered-offshore-drone/) (3DPrint.com, 2020) | copyrighted, cited only | diesel nozzle holder (via search summary; not read) |
+| S2 | [Equinor 3D prints obsolete parts to be delivered offshore by drone](https://3dprint.com/272565/equinor-3d-prints-obsolete-parts-to-be-delivered-offshore-drone/) (3DPrint.com, 2020) | copyrighted, cited only | read: the part flown out was a diesel nozzle holder, an obsolete part that was 3D scanned, redesigned and printed in Inconel 718; no dimension or photo of the part |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

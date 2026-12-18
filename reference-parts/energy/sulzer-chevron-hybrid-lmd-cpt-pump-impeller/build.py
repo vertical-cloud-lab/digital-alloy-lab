@@ -15,7 +15,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source('S1', 'Chevron: hybrid machining (case study)', 'Sulzer', 'n.d.', 'https://www.sulzer.com/en/shared/case-studies/chevron-hybrid-machining', 'copyrighted, cited only', 'Sulzer CPT pump in corrosive service; a forging machined to the impeller core, then laser metal deposition of 50-100 um powder alternating with 5-axis CNC milling in one cell; built in days (a casting takes 15-20 weeks); tested at Sulzer, installed on site in 2019; dimensional and metallurgical inspection after removal found it in excellent condition'),
-    Source('S2', 'Sulzer creates hybrid AM process for Chevron', 'Turbomachinery International', 'n.d.', 'https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/', 'copyrighted, cited only', 'same project (via search summary; not read)'),
+    Source('S2', 'Sulzer creates hybrid AM process for Chevron', 'Turbomachinery International', 'n.d.', 'https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/', 'copyrighted, cited only', 'read: same project; the eye and core are 5-axis machined from a forging, then material is added by laser metal deposition (50-100 um powder) and finish-machined in the same hybrid cell, repeated until the impeller is complete; days against 15-20 weeks for a casting; no dimensions'),
 ]
 d = {
     'od': Dim(250.0, 'est.: impeller of a CPT-class chemical process pump (S1 gives no size)', '+-80'),

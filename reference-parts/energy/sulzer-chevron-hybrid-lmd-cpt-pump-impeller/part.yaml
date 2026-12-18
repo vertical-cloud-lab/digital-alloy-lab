@@ -2,7 +2,7 @@ slug: sulzer-chevron-hybrid-lmd-cpt-pump-impeller
 part: Sulzer / Chevron CPT process-pump impeller built by laser metal deposition and 5-axis milling on a forged
   core
 catalog_id: sulzer-chevron-hybrid-lmd-cpt-pump-impeller
-generated_utc: '2026-12-18T07:42:00Z'
+generated_utc: '2026-12-18T11:14:57Z'
 fidelity:
   grade: D
   reason: S1 gives the pump, the process chain and the service history, with photos of trials but no dimensions,
@@ -29,7 +29,9 @@ sources:
     date: n.d.
     url: https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/
     license: copyrighted, cited only
-    used_for: same project (via search summary; not read)
+    used_for: 'read: same project; the eye and core are 5-axis machined from a forging, then material is added by
+      laser metal deposition (50-100 um powder) and finish-machined in the same hybrid cell, repeated until the
+      impeller is complete; days against 15-20 weeks for a casting; no dimensions'
 dimensions:
   od:
     value: 250.0

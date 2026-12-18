@@ -1,12 +1,12 @@
 slug: equinor-troll-a-in718-lifeboat-diesel-nozzle
 part: Equinor printed Inconel 718 diesel nozzle (holder) for a Troll A lifeboat engine, delivered by drone (2020)
 catalog_id: equinor-troll-a-in718-lifeboat-diesel-nozzle
-generated_utc: '2026-12-18T07:25:12Z'
+generated_utc: '2026-12-18T11:14:49Z'
 fidelity:
   grade: D
-  reason: S1 gives the part's name, alloy and story with no dimension or drawing; S2's search summary calls it a
-    nozzle holder. The holder's body, flange, ports and passages are a plausible small marine-diesel injector nozzle
-    holder.
+  reason: S1 gives the part's name, alloy and story with no dimension or drawing; S2 calls it a diesel nozzle holder,
+    scanned and redesigned before printing. The holder's body, flange, ports and passages are a plausible small
+    marine-diesel injector nozzle holder.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Metal AM (process not named; LPBF, est.)
@@ -27,7 +27,8 @@ sources:
     date: '2020'
     url: https://3dprint.com/272565/equinor-3d-prints-obsolete-parts-to-be-delivered-offshore-drone/
     license: copyrighted, cited only
-    used_for: diesel nozzle holder (via search summary; not read)
+    used_for: 'read: the part flown out was a diesel nozzle holder, an obsolete part that was 3D scanned, redesigned
+      and printed in Inconel 718; no dimension or photo of the part'
 dimensions:
   body_d:
     value: 21.0

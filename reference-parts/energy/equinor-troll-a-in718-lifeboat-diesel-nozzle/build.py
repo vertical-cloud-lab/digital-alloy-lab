@@ -1,7 +1,7 @@
 """Equinor printed diesel nozzle part for a lifeboat on the Troll A platform, redesigned and printed in Inconel 718 because
 the original is no longer made, and flown 80 km from Mongstad to Troll A by a Camcopter S-100 drone on 28 August 2020.
 Reconstruction for issue 578 (grade D): S1 gives the part's name ("diesel nozzle"), the alloy and the story, with no
-dimensions; S2 (via search summary) calls it a nozzle holder. The model is a plausible injector nozzle holder of a small
+dimensions; S2 (read) calls it a diesel nozzle holder that was 3D scanned, redesigned and printed. The model is a plausible injector nozzle holder of a small
 marine diesel: a body with a clamp flange, a nozzle-nut spigot, a side fuel inlet, an offset fuel passage, a spring
 chamber and a leak-off port. Run through the build wrapper only.
 """
@@ -21,7 +21,8 @@ S = [
            "flown 80 km from Mongstad by a Camcopter S-100 (Nordic Unmanned) in about an hour"),
     Source("S2", "Equinor 3D prints obsolete parts to be delivered offshore by drone", "3DPrint.com", "2020",
            "https://3dprint.com/272565/equinor-3d-prints-obsolete-parts-to-be-delivered-offshore-drone/", "copyrighted, cited only",
-           "diesel nozzle holder (via search summary; not read)"),
+           "read: the part flown out was a diesel nozzle holder, an obsolete part that was 3D scanned, redesigned and printed in "
+           "Inconel 718; no dimension or photo of the part"),
 ]
 d = {
     "body_d": Dim(21.0, "est.: nozzle holder body of a small marine diesel", "+-5"),
@@ -74,7 +75,7 @@ part = Part(
     material="IN718",
     process="Metal AM (process not named; LPBF, est.)",
     grade="D",
-    grade_reason="S1 gives the part's name, alloy and story with no dimension or drawing; S2's search summary calls it a nozzle holder. The "
+    grade_reason="S1 gives the part's name, alloy and story with no dimension or drawing; S2 calls it a diesel nozzle holder, scanned and redesigned before printing. The "
                  "holder's body, flange, ports and passages are a plausible small marine-diesel injector nozzle holder.",
     sources=S,
     dims=d,

@@ -577,7 +577,7 @@ Sources: [S1](https://bakerhughes.com/pt-br/node/114461) Process pump impeller c
 
 [<img src="equinor-troll-a-in718-lifeboat-diesel-nozzle/render.png" width="640" alt="render of equinor-troll-a-in718-lifeboat-diesel-nozzle">](equinor-troll-a-in718-lifeboat-diesel-nozzle/RECONSTRUCTION.md)
 
-**Grade D** · metal AM (process not named) after redesign and 3D modeling · IN718 · 46 × 32 × 85 mm · FT-1: 0.41x on D40 · status: delivered to the platform (August 2020); installation not... · [`equinor-troll-a-in718-lifeboat-diesel-nozzle/`](equinor-troll-a-in718-lifeboat-diesel-nozzle/RECONSTRUCTION.md)
+**Grade D** · metal AM (process not named) after 3D scanning and redesign · IN718 · 46 × 32 × 85 mm · FT-1: 0.41x on D40 · status: delivered to the platform (August 2020); installation not... · [`equinor-troll-a-in718-lifeboat-diesel-nozzle/`](equinor-troll-a-in718-lifeboat-diesel-nozzle/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.offshore-mag.com/regional-reports/north-sea-europe/article/14182548/drone-delivers-replacement-component-to-north-sea-troll-platform) Drone delivers replacement component to North Sea Troll platform · [S2](https://3dprint.com/272565/equinor-3d-prints-obsolete-parts-to-be-delivered-offshore-drone/) Equinor 3D prints obsolete parts to be delivered offshore by drone
 

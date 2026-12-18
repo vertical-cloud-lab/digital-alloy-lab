@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Chevron: hybrid machining (case study)](https://www.sulzer.com/en/shared/case-studies/chevron-hybrid-machining) (Sulzer, n.d.) | copyrighted, cited only | Sulzer CPT pump in corrosive service; a forging machined to the impeller core, then laser metal deposition of 50-100 um powder alternating with 5-axis CNC milling in one cell; built in days (a casting takes 15-20 weeks); tested at Sulzer, installed on site in 2019; dimensional and metallurgical inspection after removal found it in excellent condition |
-| S2 | [Sulzer creates hybrid AM process for Chevron](https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/) (Turbomachinery International, n.d.) | copyrighted, cited only | same project (via search summary; not read) |
+| S2 | [Sulzer creates hybrid AM process for Chevron](https://www.turbomachinerymag.com/sulzer-creates-hybrid-am-process-for-chevron/) (Turbomachinery International, n.d.) | copyrighted, cited only | read: same project; the eye and core are 5-axis machined from a forging, then material is added by laser metal deposition (50-100 um powder) and finish-machined in the same hybrid cell, repeated until the impeller is complete; days against 15-20 weeks for a casting; no dimensions |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
