@@ -59,7 +59,7 @@ S1's drawing image shows the original part drawing partly covered by a render. L
 
 ## Model and FT-1
 
-- Bounding box 100.0 × 95.5 × 49.0 mm, volume 74.5 cm³ (None g in CuSn10 bronze (m4p Brz10) by handbook density; 199.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 100.0 × 95.5 × 49.0 mm, volume 74.5 cm³ (654.4 g in CuSn10 bronze (m4p Brz10) by handbook density; 199.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.306x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.225 (up axis z, height 49.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.306 (up axis z, height 49.0 mm)

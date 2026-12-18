@@ -1,7 +1,7 @@
 slug: man-truck-bus-replique-bronze-cooling-water-manifold
 part: MAN marine engine cooling-water manifold (elbow distributor), LPBF bronze re-make by Replique
 catalog_id: man-truck-bus-replique-bronze-cooling-water-manifold
-generated_utc: '2026-12-18T09:23:07Z'
+generated_utc: '2026-12-18T13:59:51Z'
 fidelity:
   grade: B
   reason: main dimensions read off the part's engineering drawing shown in S1 (95, [72], R12/R11.5, Ø40, Ø25, 15
@@ -130,7 +130,7 @@ model:
   - 49.0
   volume_mm3: 74535.7
   valid_solid: true
-  mass_g_in_original_material: null
+  mass_g_in_original_material: 654.4
   mass_g_in_AlSi10Mg: 199.0
   stl_triangles: 3686
 ft1:

@@ -59,7 +59,7 @@ Both S1 images are maker's renders of the assembled valve. In the side render (d
 
 ## Model and FT-1
 
-- Bounding box 111.1 × 82.5 × 105.2 mm, volume 233.0 cm³ (None g in Super duplex F55 (S32760) by handbook density; 622.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 111.1 × 82.5 × 105.2 mm, volume 233.0 cm³ (1826.8 g in Super duplex F55 (S32760) by handbook density; 622.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.182x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.133 (up axis y, height 82.53 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.182 (up axis y, height 82.53 mm)

@@ -96,7 +96,7 @@ DENSITY = {  # g/cm3, handbook values used only for mass estimates
     "Duplex 2205": 7.80, "Super duplex 2507": 7.80, "Monel K-500": 8.44, "Monel 400": 8.80, "CP Ti": 4.51,
     "HSLA steel": 7.85, "Low-carbon steel": 7.85, "Al 5183": 2.66, "Al 5356": 2.64, "Bronze (C90300)": 8.80,
     "316L/IN625": 8.20, "Ti-6Al-4V ELI": 4.43, "AISI 4340": 7.85, "Al 6061": 2.70, "Al 7075": 2.81,
-    "CuAl8 (C61000)": 7.78,
+    "CuAl8 (C61000)": 7.78, "CuSn10 bronze (m4p Brz10)": 8.78, "Super duplex F55 (S32760)": 7.84,
 }
 # Where the STEP and STL files live when they are not in git (set by the field; None keeps the aerospace links).
 # Maritime: they go in one zip on the draft release `reference-parts-maritime`, linked from the field README.
