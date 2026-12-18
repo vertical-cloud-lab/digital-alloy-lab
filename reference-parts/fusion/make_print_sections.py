@@ -55,6 +55,11 @@ SECTIONS = {
          "a full-size 36 x 36 mm corner of the stand-in mesh with its 2 mm base: 1 mm struts bridging 2 mm pores, the "
          "open lattice a lithium flow plate needs (the strut and pitch are stand-ins, so it tests the form)"),
     ],
+    "asipp-am-la-ips-rafm-blanket-first-wall-mockup": [
+        ("fw-corner-slice-60x46-11mm", "box", dict(x0=0, x1=60.5, y0=-0.5, y1=45.5, z0=26, z1=37), 1.0,
+         "a full-size 11 mm slice of one first-wall corner: the 20 mm wall turning its 25 mm corner, with one 8 mm "
+         "square channel opened as a groove by the cut (316L on FT-1, not LA-IPS; the sizes are stand-ins)"),
+    ],
     "iter-icrf-slm-316l-antenna-strap-prototype": [
         ("plate-slice-99x40-10mm", "box", dict(x0=-110, x1=-11, y0=-16.5, y1=24, z0=5, z1=15), 1.0,
          "a full-size 10 mm slice across the stand-in strap plate: one 40 mm edge bar and five 9 mm channels with 2 mm "
