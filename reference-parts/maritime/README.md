@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 96 cataloged parts, each with a reconstruction (grade B 3, C 33, D 60; the aerospace catalog is 59 % grade D, this one 63 %), 18 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md), the context view, and the STEP and STL files on the draft release (below). Work continues in [PR 610](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/610).
+**Status (18 December 2026):** 99 cataloged parts, each with a reconstruction (grade B 3, C 34, D 62; the aerospace catalog is 59 % grade D, this one 63 %), 21 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, five Edison literature waves, and the STEP and STL files on the draft release (below). Work continues in [PR 614](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/614).
 <!-- status:end -->
 
 ## Layout
@@ -229,6 +229,30 @@ secnav.navy.mil, news.usni.org, metal-am.com and marinelink.com refused the runn
 [`ANCHORS.md`](ANCHORS.md) come from search excerpts and say so. Edison wave 5 asked for published data on printed
 copper-nickel and for parts described in NSRP, ASNE, SNAME and fleet maintenance symposium papers, Naval
 Postgraduate School theses and patents ([`edison/`](edison/)).
+
+The third attempt of the resume run (18 December 2026) fetched Edison wave 5 and followed its leads:
+
+- **Edison wave 5.** The copper-nickel property search
+  ([`edison/am-cuni-property-data/`](edison/am-cuni-property-data/answer.md)) feeds the section of
+  [`ANCHORS.md`](ANCHORS.md) on what has been published about printed copper-nickel; its DOIs were checked on Crossref
+  and the abstracts read on OpenAlex. The search of conference papers, theses and patents
+  ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) led to three new parts, each
+  confirmed in a primary source: Riptide's printed titanium tail section for a DARPA micro-UUV (grade C, scaled from
+  its stated 7.5 in diameter), ISE's EBAM titanium variable ballast tank (D) and Puget Sound's cold spray repair of a
+  Navy valve actuator's aluminum bore (D). Its other leads are screened out above.
+- **Pages read through the lab's network.** The CubXL Pi's tunnel reached pages that refuse the runner: the Navy's
+  MIB 2025 Year in Review (all 36 pages), the SIB program's AM page, Metal AM's article on Austal USA, and Marine Depot
+  Maintenance Command's slide on the *Kentucky* covers. They confirm figures that earlier runs took from search
+  excerpts (101 approved parts installed, DLA's stock buy of 30 diffusers, the first Level I/SUBSAFE contract for
+  printed components), date the SSN 774 dive plane rod repair and the USS *Pennsylvania* valve body, and name the
+  *Kentucky* part a bunkroom ventilation louver/diffuser.
+- **Searches for new parts that found none:** the Singapore and German navies and Hapag-Lloyd and Maersk (polymer
+  parts only), bp, Aker BP and ConocoPhillips, the Coast Guard's "critical submarine part" (a polymer bracket),
+  USS *Topeka*'s SUBSAFE part made afloat (no part named) and SINTEF's DAVAMS study (no part named). TKMS's pages now
+  redirect, so its hydraulic block row could not be checked again.
+- **Grade-ups of the anchor parts.** The sources for the Portsmouth flange, the AML3D tailpieces, the PL114 valve, the
+  *Kentucky* covers and the *Nevada* diffusers were searched again for a photo with something of known size. None has
+  one (the *Kentucky* slide repeats the desk-mat photo), so all stay at grade D.
 
 Still thin:
 

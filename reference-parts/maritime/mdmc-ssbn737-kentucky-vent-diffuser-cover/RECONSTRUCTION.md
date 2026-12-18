@@ -1,6 +1,6 @@
 # Louvered ventilation cover (diffuser), USS Kentucky (SSBN 737): aluminum LPBF, MDMC Production Plant Barstow: reconstruction
 
-Cover on a ventilation outlet in the living or working spaces of an Ohio-class ballistic missile submarine (S1, S2).
+Louvered diffuser cover on a bunkroom ventilation outlet of an Ohio-class ballistic missile submarine (S1, S2, S4).
 
 Catalog row `mdmc-ssbn737-kentucky-vent-diffuser-cover` in [`../catalog.md`](../catalog.md). Process LPBF (EOS, written '400-1'; likely an EOS M 400-1), material AlSi10Mg. **Fidelity D**: the layout follows the USMC photo 221024-M-ML346-001 (S3), which shows nothing of known size, so the size is the catalog's 5-6 in estimate; every dimension is an estimate.
 
@@ -15,6 +15,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [Depot tackles supply chain issues with advanced manufacturing](https://seapowermagazine.org/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) (Marine Corps Logistics Command (via Seapower Magazine), 2023-09-06) | copyrighted (reprint of a USMC release) | cover for a ventilation system on USS Kentucky; drawings re-engineered for printing; aluminum, EOS '400-1'; the catalog row describes USMC photo 221024-M-ML346-001 (about 13 covers on a table), which is no longer on this page |
 | S2 | [Depot tackles supply chain issues with advanced manufacturing](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) (US Marine Corps Logistics Command, 2023-10-24) | US-gov public domain | the same release (text only on this page) |
 | S3 | [Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS Kentucky](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) (US Marine Corps (media.defense.gov), 2023-10-24) | US-gov public domain | 13 covers on a desk mat, one standing face-up (read for layout; no object of known size) |
+| S4 | [Bunkroom ventilation louvre/diffusers (one-page slide)](https://www.logcom.marines.mil/Portals/184/Docs/Sites/mdmc/files/AM%20SITE/VENT.pdf) (Marine Depot Maintenance Command, 2024-12-05 (file date)) | US-gov public domain | names the part: 'Aluminum bunkroom ventilation louvre/diffusers printed by Marine Depot Maintenance Command's Production Plant Barstow using an EOS 400-1 machine for the USS Kentucky'; the same photo as S3, no dimensions |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -64,8 +65,8 @@ No dimension is published and the photo the catalog row describes was not on the
 
 ## Printing it on FT-1
 
-140 x 140 x 18 mm: wider than T3 and taller than its 11 mm. The whole cover fits at about 0.33x on D40 or 0.6x on T3 laid flat; a full-size segment of the louvered half tests 1.8 mm louvers at 45 deg, printable without supports if the louvers are oriented toward the build direction.
+140 x 140 x 18 mm: wider than T3 and taller than its 11 mm. The whole cover fits only at about 0.34x on T3 or 0.26x on D40 (the 51 mm plate width sets the scale); a full-size segment of the louvered half tests 1.8 mm louvers at 45 deg, printable without supports if the louvers are oriented toward the build direction.
 
 ## Notes
 
-Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrievable from a Wayback copy of the media.defense.gov file. It shows 13 covers fanned out on a desk mat, with one standing face-up: a round cover with a rim, three to four concentric stepped arc louvers, a solid sector, a radial rib and a central hub with a threaded hole, matching the model's layout. Nothing in it has a known size (the desk mat's printed seal is of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would fix the scale.
+Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrievable from a Wayback copy of the media.defense.gov file. It shows 13 covers fanned out on a desk mat, with one standing face-up: a round cover with a rim, three to four concentric stepped arc louvers, a solid sector, a radial rib and a central hub with a threaded hole, matching the model's layout. Nothing in it has a known size (the desk mat's printed seal is of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would fix the scale. MDMC's own one-page slide (S4, read through the lab's network) names the part a bunkroom ventilation louvre/diffuser and shows the same photo, again with no dimensions.

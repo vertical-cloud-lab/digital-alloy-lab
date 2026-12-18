@@ -1,7 +1,7 @@
 slug: mdmc-ssbn737-kentucky-vent-diffuser-cover
 part: 'Louvered ventilation cover (diffuser), USS Kentucky (SSBN 737): aluminum LPBF, MDMC Production Plant Barstow'
 catalog_id: mdmc-ssbn737-kentucky-vent-diffuser-cover
-generated_utc: '2026-12-18T03:07:54Z'
+generated_utc: '2026-12-18T07:16:39Z'
 fidelity:
   grade: D
   reason: the layout follows the USMC photo 221024-M-ML346-001 (S3), which shows nothing of known size, so the size
@@ -34,6 +34,15 @@ sources:
     url: https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/
     license: US-gov public domain
     used_for: 13 covers on a desk mat, one standing face-up (read for layout; no object of known size)
+  S4:
+    title: Bunkroom ventilation louvre/diffusers (one-page slide)
+    org: Marine Depot Maintenance Command
+    date: 2024-12-05 (file date)
+    url: https://www.logcom.marines.mil/Portals/184/Docs/Sites/mdmc/files/AM%20SITE/VENT.pdf
+    license: US-gov public domain
+    used_for: 'names the part: ''Aluminum bunkroom ventilation louvre/diffusers printed by Marine Depot Maintenance
+      Command''s Production Plant Barstow using an EOS 400-1 machine for the USS Kentucky''; the same photo as S3,
+      no dimensions'
 dimensions:
   od:
     value: 139.7
@@ -148,6 +157,7 @@ notes: 'Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrie
   with a rim, three to four concentric stepped arc louvers, a solid sector, a radial rib and a central hub with
   a threaded hole, matching the model''s layout. Nothing in it has a known size (the desk mat''s printed seal is
   of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would
-  fix the scale.'
+  fix the scale. MDMC''s own one-page slide (S4, read through the lab''s network) names the part a bunkroom ventilation
+  louvre/diffuser and shows the same photo, again with no dimensions.'
 section_suggestion: the whole cover (140 mm) is too wide for T3; a full-size 100 x 45 mm segment of the louvered
   half (11 mm of its 18 mm depth, or the full depth at 0.6x) fits T3

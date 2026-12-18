@@ -727,7 +727,7 @@ Sources: [S1](https://www.dvidshub.net/news/476635/3d-printer-solves-engineering
 
 **Grade D** · Laser powder bed fusion (EOS machine) [S1] · AlSi10Mg · 140 × 140 × 18 mm · FT-1: 0.34x on T3 · status: Delivered to TRF Bangor (2023) [S1]; installation not report · regulator: NAVSEA (TRF Bangor) · [`mdmc-ssbn737-kentucky-vent-diffuser-cover/`](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md)
 
-Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S2](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S3](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS
+Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S2](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S3](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS · [S4](https://www.logcom.marines.mil/Portals/184/Docs/Sites/mdmc/files/AM%20SITE/VENT.pdf) Bunkroom ventilation louvre/diffusers (one-page slide)
 
 
 ## offshore-topside

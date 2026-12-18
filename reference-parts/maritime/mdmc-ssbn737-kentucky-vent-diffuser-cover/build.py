@@ -1,7 +1,7 @@
 """Louvered ventilation cover (diffuser) for the Ohio-class submarine USS Kentucky (SSBN 737), aluminum LPBF at Marine
 Depot Maintenance Command's Production Plant Barstow (EOS), 2022-2023. Grade D: the layout (one solid half, one half
-of concentric arc louvers, a center hub with a tapped hole, a web across the middle) is from the catalog row's
-description of the USMC photo, which this run could not retrieve; the 5-6 in size is the row's estimate.
+of concentric arc louvers, a center hub with a tapped hole, a web across the middle) follows the USMC photo (S3, read
+from a Wayback copy); nothing in it has a known size, so the 5-6 in size is the catalog row's estimate.
 Issue 574. Run with the CadQuery env: python build.py"""
 import sys
 from pathlib import Path
@@ -24,6 +24,11 @@ S = [
     Source("S3", "Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS Kentucky", "US Marine Corps (media.defense.gov)",
            "2023-10-24", "https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/",
            "US-gov public domain", "13 covers on a desk mat, one standing face-up (read for layout; no object of known size)"),
+    Source("S4", "Bunkroom ventilation louvre/diffusers (one-page slide)", "Marine Depot Maintenance Command",
+           "2024-12-05 (file date)", "https://www.logcom.marines.mil/Portals/184/Docs/Sites/mdmc/files/AM%20SITE/VENT.pdf",
+           "US-gov public domain",
+           "names the part: 'Aluminum bunkroom ventilation louvre/diffusers printed by Marine Depot Maintenance Command's "
+           "Production Plant Barstow using an EOS 400-1 machine for the USS Kentucky'; the same photo as S3, no dimensions"),
 ]
 d = {
     "od": Dim(5.5 * IN, "est.: catalog row reads the photo as about 5-6 in across (not scaled here)", "+-15 mm"),
@@ -74,19 +79,21 @@ part = Part(
     still_guessed=["every dimension", "louver count, angle and thickness", "how the cover mounts (the hub screw is assumed)"],
     min_wall=1.8, min_hole=5.0,
     section_axis="x", section_at=0.0, view=(0.6, -1.0, 1.1),
-    role="Cover on a ventilation outlet in the living or working spaces of an Ohio-class ballistic missile submarine (S1, S2).",
+    role="Louvered diffuser cover on a bunkroom ventilation outlet of an Ohio-class ballistic missile submarine (S1, S2, S4).",
     method="No dimension is published and the photo the catalog row describes was not on the source pages when this was "
            "built (the Seapower reprint now shows a stock photo). The model follows the row's description: a round cover "
            "with a rim, a solid half-plate, concentric arc louvers on the other half, a center hub with a tapped hole and a "
            "web across the middle. The louvers are drawn at 45 deg and overlap in plan, as on a directional diffuser.",
     section_suggestion="the whole cover (140 mm) is too wide for T3; a full-size 100 x 45 mm segment of the louvered half (11 mm of its 18 mm depth, or the full depth at 0.6x) fits T3",
-    print_note="140 x 140 x 18 mm: wider than T3 and taller than its 11 mm. The whole cover fits at about 0.33x on D40 or "
-               "0.6x on T3 laid flat; a full-size segment of the louvered half tests 1.8 mm louvers at 45 deg, printable "
-               "without supports if the louvers are oriented toward the build direction.",
+    print_note="140 x 140 x 18 mm: wider than T3 and taller than its 11 mm. The whole cover fits only at about 0.34x on T3 "
+               "or 0.26x on D40 (the 51 mm plate width sets the scale); a full-size segment of the louvered half tests 1.8 mm "
+               "louvers at 45 deg, printable without supports if the louvers are oriented toward the build direction.",
     notes="Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrievable from a Wayback copy of the media.defense.gov file. It shows "
           "13 covers fanned out on a desk mat, with one standing face-up: a round cover with a rim, three to four concentric stepped arc louvers, "
           "a solid sector, a radial rib and a central hub with a threaded hole, matching the model's layout. Nothing in it has a known size (the "
-          "desk mat's printed seal is of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would fix the scale.",
+          "desk mat's printed seal is of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would fix the scale. "
+          "MDMC's own one-page slide (S4, read through the lab's network) names the part a bunkroom ventilation louvre/diffuser and "
+          "shows the same photo, again with no dimensions.",
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)
