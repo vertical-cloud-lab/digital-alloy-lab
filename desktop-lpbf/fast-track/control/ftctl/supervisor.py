@@ -150,6 +150,7 @@ class Supervisor:
         self.hold_request: Optional[str] = None
         self.resume_request = False
         self._chain_watch = False       # a resume's chain, closed by hand, must stay closed until armed (_check)
+        self._gating = False            # a take-up's gate (_await_gate): latched stage flags only warn
         self.held = False
         self.holds = []                 # one dict a hold: layer, code, message, t_start, t_end, s
         self._holds_on: Dict[int, int] = {}
@@ -433,6 +434,14 @@ class Supervisor:
         for ax in (self.m.piston, self.m.recoater):
             fl = ax.flags()
             bad = sorted(f for f in fl if f.startswith("F"))
+            if bad and (self.held or self._gating):
+                # the stages are stopped: a latched flag (the screw piston's ALM, say) waits for startup's clear with a
+                # person at the machine, instead of ending the hold or the take-up (issue 490 review)
+                latched = [f for f in bad if f in getattr(ax, "LATCHES", ())]
+                if latched:
+                    self._warn("STAGE_LATCHED", f"{ax.name}: {', '.join(latched)} latched; cleared when the resume "
+                                                "starts up")
+                bad = [f for f in bad if f not in latched]
             if bad:
                 what = ax.describe_flags(bad) if hasattr(ax, "describe_flags") else f"Zaber flags {bad}"
                 raise Fault(Code.STAGE_FAULT, f"{ax.name}: {what}", t, dict(flags=bad))
@@ -706,6 +715,8 @@ class Supervisor:
         goes to layer k's height instead of the build start (never above it: a part is on the plate)."""
         g, th, mo = self.cfg.gas, self.cfg.thermal, self.cfg.motion
         t0 = self.clock.now()
+        # before the first poll, whose stage check would fault on them (issue 490 review)
+        self._clear_latches("start-up" if resume_layer is None else f"the resume of layer {resume_layer}")
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.set_out("ARGON", True)
         if resume_layer is not None and not g.loop:     # a resume: the purge's flow replaces the hold's idle flow
@@ -776,7 +787,6 @@ class Supervisor:
                    f"home both stages hot, then the piston to layer {resume_layer}'s height, {z0:.3f} mm")
         if resume_layer is not None and self._drift_api() and self._recoater_homed:
             self._recoater_drift("before the resume's home", judge=False)
-        self._clear_latches("start-up" if resume_layer is None else f"the resume of layer {resume_layer}")
         for ax in (self.m.piston, self.m.recoater):
             try:
                 ax.home(wait=False)
@@ -1311,8 +1321,9 @@ class Supervisor:
 
     # ------------------------------------------------------------------ issue 490: hold and resume
     def request_hold(self, why: str = "a person asked for a hold") -> None:
-        """Hold the build at the next poll (OPERATOR_HOLD), as a fault in Hold.codes would. Ignored (with a warning)
-        when Config.hold is off: use request_stop."""
+        """Hold the build between layers (OPERATOR_HOLD, raised as the next layer starts, so a scan under way
+        finishes), as a fault in Hold.codes would. Ignored (with a warning) when Config.hold is off: use
+        request_stop."""
         if not self.cfg.hold.enabled:
             self.log.event("warning", "HOLD_OFF", "a hold was asked for, but Config.hold.enabled is False")
             return
@@ -1531,15 +1542,19 @@ class Supervisor:
         """A build taken up from its state file (run(resume_layer=k)): the same gate, before anything moves or heats."""
         h = self.cfg.hold
         gate = self._gate_start(k)
-        while True:
-            self.poll()
-            if self._gate_step(gate):
-                break
-            if self.clock.now() - gate["t"] > h.gate_timeout_s:
-                raise Fault(Code.INTERLOCK_OPEN, f"the take-up of layer {k} wasn't finished at the machine in "
-                                                 f"{h.gate_timeout_s:.0f} s (the key off and on, then SAFETY RESET)",
-                            self.clock.now())
-            self.clock.sleep(h.poll_s)
+        self._gating = True
+        try:
+            while True:
+                self.poll()
+                if self._gate_step(gate):
+                    break
+                if self.clock.now() - gate["t"] > h.gate_timeout_s:
+                    raise Fault(Code.INTERLOCK_OPEN, f"the take-up of layer {k} wasn't finished at the machine in "
+                                                     f"{h.gate_timeout_s:.0f} s (the key off and on, then SAFETY "
+                                                     "RESET)", self.clock.now())
+                self.clock.sleep(h.poll_s)
+        finally:
+            self._gating = False
         self._chain_watch = True
         self.log.event("hold", "RESUME", f"layer {k}: the chain closed by hand at the machine")
 
