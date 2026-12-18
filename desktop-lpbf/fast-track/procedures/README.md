@@ -226,11 +226,14 @@ Found while drafting; not changed here, because each belongs to another run.
     thread (issue 544) and PR 556.
 21. **The power ladder holds the gate past the board's dwell limit, and PR 556's grid crosses the keep-out.** PR 508's
     `power_ladder` circles the dump in 5 s lists with the gate on, and the board ends any single gate-on after about
-    100 ms (430 ms with JP2), latching the permit off. The lists need breaking into short gates, with the duty in the
-    calorimetric power (PR 508's burned grid already leaves out the crosses near the lens axis). PR 556's correXion
-    grid (`control/ftctl/fieldcal.py` on its branch: a 5 mm pitch over Ø60 about the plate's center, 113 crosses) puts
-    12 crosses within 15 mm of the lens axis at (0, −30), one of them on it, where [P-06d](06d-alignment.md) §2 rule 9
-    allows no vector. For the commissioning thread (PR 508) and the scan controller's software thread (PR 556).
+    100 ms (430 ms with JP2), latching the permit off. Its `dump_circle_layer` holds the gate too: it chains about 32
+    loops of the Ø10 mm circle into one gate of about 1 s. The lists need breaking into short gates (one 31 ms loop a
+    gate), with the duty in the calorimetric power (PR 508's burned grid already leaves out the crosses near the lens
+    axis). PR 556's correXion grid (`control/ftctl/fieldcal.py` on its branch: a 5 mm pitch over Ø60 about the plate's
+    center, 113 crosses) puts 12 crosses within 15 mm of the lens axis at (0, −30), one of them on it, where
+    [P-06d](06d-alignment.md) §2 rule 9 allows no vector. PR 508 also re-checks 300 W after any cover-slide change,
+    which is every build while the slides are changed every build; [P-06d](06d-alignment.md) A8 measures each used
+    slide instead. For the commissioning thread (PR 508) and the scan controller's software thread (PR 556).
 22. **The operator station is short of buttons.** The `now` box (B0426) has four holes: the E-stop, the key, SAFETY
     RESET and the EMISSION ON lamp. There is no LASER START (io-list S-14), the key bought (B0435) is 1 NO + 1 NC
     where io-list S-11 needs 3 NO, and the board's J9 PERMIT RESET is on no station, while its own SW2 is inside a box

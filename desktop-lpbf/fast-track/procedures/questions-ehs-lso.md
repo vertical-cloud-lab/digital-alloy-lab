@@ -166,8 +166,9 @@ These came up while drafting; they belong to other runs, so the drafts leave the
   P-06e §7 finding 3);
 - the plug lockouts: PR 506 drops B0522 to one, and P-06f needs three, one for each 120 V plug (P-06f §8; EHS-V1);
 - the room O₂ monitor's supply, now the cabinet's 24 V, so any cabinet lockout turns it off (PR 506; EHS-O8);
-- the power ladder circles the dump with the gate on for 5 s lists, past the board's 100 ms dwell limit (the
-  commissioning run, PR 508; P-06d §4 A8);
+- the power ladder circles the dump with the gate on for 5 s lists, and the dump circle for about 1 s, past the
+  board's 100 ms dwell limit; and the 300 W re-check follows every cover-slide change, which is every build for now
+  (the commissioning run, PR 508; P-06d §4 A7 and A8);
 - PR 556's plan of power into the dump "with the head parked" and a function generator on the gate: the firmware
   refuses marks near the lens axis, and P-06d asks for the board's gate (LSO-L4). Its correXion grid puts 12 of its
   113 crosses within 15 mm of the lens axis, one on it (P-06d §2 rule 9), and neither it nor `ftctl` sends the host
