@@ -2732,8 +2732,8 @@ targets:
       Your IOD-1 GEMS flew what you called the first 3D-printed feedhorn for millimeter-wave radiometry in space, made
       in the same batch as PolarCube's.
     gain: >-
-      Faster, cheaper 118 and 183 GHz feed horns and waveguide parts for a growing constellation, with data on printed
-      corrugation fidelity and surface finish.
+      Faster, cheaper US-made 118 and 183 GHz feed horns and waveguide parts for a growing constellation, with data on
+      printed corrugation fidelity and surface finish.
     letter_part: 118.75 GHz corrugated feed horn (PolarCube heritage), AlSi10Mg
     letter_volume_hint: >-
       NOAA TMATE: $7.5M to Weather Stream for 24 months from Aug 25, 2026: https://www.nesdis.noaa.gov/news/noaa-teams-three-companies-advance-satellite-technology-tracking-severe-weather
@@ -2763,6 +2763,9 @@ targets:
     - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
     - https://www.weatherstream.com/about-us
     - https://scholar.colorado.edu/downloads/kk91fk84m
+    - https://weatherstream.com/gems/
+    - https://spacenews.com/orbital-micro-systems-and-thomas-keating-forge-weather-data-pact/
+    - https://www.weatherstream.com/nasa-aos/
     notes: >-
       Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026), and its CEO announced
       GEMS2-Amethyst's first light on 29 Jun 2026 (Business Wire release, reprinted). The 2019 feedhorn claim is the
@@ -2772,8 +2775,13 @@ targets:
       one antenna design, a spinning offset reflector with a stationary 3D-printed corrugated feed horn for 110 to 127
       GHz (AlSi10Mg, laser powder bed on an EOSINT M 280), to both the PolarCube and GEMS-01A MiniRads. It says the
       GEMS-01A MiniRad was built for Orbital Micro Systems, with a printed horn from the same manufacturing batch as
-      PolarCube's. Open: who ran the printer (the dissertation names only the machine, and NIST's 2017 paper thanks
-      CU's PolarCube team for providing the horn without naming a printer).
+      PolarCube's. Its GEMS page (read 18 Dec 2026) still cites its Oct 2021 agreement with Thomas Keating Ltd (UK),
+      the maker of TROPICS' feed horns, to jointly fund the design, development and testing of millimeter-wave
+      instruments (SpaceNews), so some of its millimeter-wave hardware may come from the UK and a printed US horn
+      would be a domestic option. It also holds a NASA Phase A study contract (Feb 2025) for GEMS-CUBIC, a millimeter
+      and submillimeter radiometer for the Atmosphere Observing System, where finer horns would matter. Open: who ran
+      the printer (the dissertation names only the machine, and NIST's 2017 paper thanks CU's PolarCube team for
+      providing the horn without naming a printer).
   - part_id: P6-horn
     target: University of Colorado Boulder
     unit_or_program: >-
