@@ -1,12 +1,13 @@
 # Letter text, part by part
 
-*DAL issue 573. Drafts in the signer's voice, following [`loi_template.md`](loi_template.md). Nothing here has
-been sent or agreed: every bracket is for the signer to fill or strike, and no organization named below has seen
-these words. Part facts come from the catalog in
+*DAL issue 573. Drafts in the signer's voice, following [`loi_template.md`](loi_template.md). Nothing here has been
+sent or agreed: every bracket is for the signer to fill or strike, and no organization named below has seen these
+words. Part facts come from the catalog in
 [aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts); each letter's
-volume note is filled by `build_loi_targets.py` from thread 1's `market/part_volumes.csv`
-([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)) and is for the drafter, not the signer. Each letter opens and closes like the template (letterhead, date, "To", "Re", and the non-binding
-statement and signature); only the body is written out here.*
+volume note is filled by `build_loi_targets.py` from thread 1's `market/part_volumes.csv` ([issue
+570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)) and is for the drafter, not the signer.
+Each letter opens and closes like the template (letterhead, date, "To", "Re", and the non-binding statement and
+signature); only the body is written out here.*
 
 <!-- FITS lines name the top targets in loi_targets.csv; update them when the ranking changes. -->
 
@@ -63,10 +64,9 @@ titanium tank-wall coupons on a desktop laser powder-bed fusion machine, with sm
 
 **The part.** Our interest is printed Ti-6Al-4V conformal propellant tanks with integral vane propellant-management
 devices. The half-ESPA tank that Space Dynamics Laboratory and Velo3D qualified in 2024 (600 psi proof, burst to
-failure at 1,875 psi, 1,005 pressure cycles, 14.1 Grms random vibration), with ATI printing a full-ESPA version,
-is the reference. As a first
-article we would review the lab's coupon of the 3.2 mm wall with a 2 mm vane root: the fillet where that tank
-failed, as predicted, when it was burst to failure.
+failure at 1,875 psi, 1,005 pressure cycles, 14.1 Grms random vibration), with ATI printing a full-ESPA version, is
+the reference. As a first article we would review the lab's coupon of the 3.2 mm wall with a 2 mm vane root: the
+fillet where that tank failed, as predicted, when it was burst to failure.
 
 **Why it matters to us.** [A conformal tank in our envelope gives about N% more delta-V than spheres.] [Tank lead
 time sets our schedule.]
@@ -133,29 +133,29 @@ schedule.]
 **Volume.** <!-- VOL:P4-pylonbracket -->[Drafter's note, delete before sending: printed titanium brackets and fittings installed a year on the A350 and 787 (documented part types only): 291-1,356 (mid 530); airframers, A350 pylon brackets a year: 57-576 (mid 120) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed brackets meet the requirements below, we
 expect to need about [N] a year for [program], from about [year].
 
-**Qualification route.** [Our customer's process approval under 14 CFR Part 25 / an FAA Parts Manufacturer
-Approval (14 CFR Part 21 subpart K) for a replacement part]; SAE AMS7003 for the process and ASTM F2924 or SAE AMS7028
-(HIPed L-PBF Ti-6Al-4V) for the material, design values per 14 CFR 25.613, and EASA CM-S-008 Issue 04 where EASA
-certifies the aircraft; static and fatigue coupons, CT, and a part-level static test.
+**Qualification route.** [Our customer's process approval under 14 CFR Part 25 / an FAA Parts Manufacturer Approval
+(14 CFR Part 21 subpart K) for a replacement part]; SAE AMS7003 for the process and ASTM F2924 or SAE AMS7028 (HIPed
+L-PBF Ti-6Al-4V) for the material, design values per 14 CFR 25.613, and EASA CM-S-008 Issue 04 where EASA certifies
+the aircraft; static and fatigue coupons, CT, and a part-level static test.
 
 **What we would provide.** [A bracket drawing and load cases]; [allowables targets]; [static or fatigue test
 support]; [cost share, $ or hours].
 
 ## P5-kickbracket: printed titanium sustainment spares
 
-**Fits:** the depot and the offices that fund and approve its parts, and the prime that holds the design data.
-Top targets: Ogden ALC's 574th AMXS (the F-22 depot) and RAPID lab, the AFLCMC F-22 Division (its program director
-and product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT). For an AFWERX Phase II proposal, the signer's office
-fills in AFWERX's Government Engagement Memorandum (see `loi_template.md`) and this text is its content; a Phase I
-needs no memo.
+**Fits:** the depot and the offices that fund and approve its parts, and the prime that holds the design data. Top
+targets: Ogden ALC's 574th AMXS (the F-22 depot) and RAPID lab, the AFLCMC F-22 Division (its program director and
+product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT). For an AFWERX Phase II proposal, the
+signer's office fills in AFWERX's Government Engagement Memorandum (see `loi_template.md`) and this text is its
+content; a Phase I needs no memo.
 
 [Office] [maintains / funds parts for / engineers] the [F-22 / fleet] at [Hill AFB / base]. We have read the
 summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print, test and document small titanium and
 aluminum spares on a desktop laser powder-bed fusion machine in Utah.
 
-**The need.** Small aircraft parts with long lead times, obsolete sources or corrosion problems. The titanium
-F-22 cockpit kick-panel bracket that the 574th Aircraft Maintenance Squadron installed in December 2018, replacing
-an aluminum part that was being replaced 80 percent of the time during maintenance, is the model. As a first article we
+**The need.** Small aircraft parts with long lead times, obsolete sources or corrosion problems. The titanium F-22
+cockpit kick-panel bracket that the 574th Aircraft Maintenance Squadron installed in December 2018, replacing an
+aluminum part that was being replaced 80 percent of the time during maintenance, is the model. As a first article we
 would review the lab's print of that bracket at 0.6 scale, and then [parts we name].
 
 **Volume.** <!-- VOL:P5-kickbracket -->[Drafter's note, delete before sending: printed metal spare parts a year for US military aircraft (est.): 1,300-20,000 (mid 5,000); depots and MRO shops, F-22 kick-panel brackets a year: 10-60 (mid 24) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> The need covers [N] parts across [fleet], [N] of which
@@ -185,11 +185,11 @@ or products]. We have read the summary of "[proposal title]", in which BYU's Ver
 fine-featured aluminum RF parts on a desktop laser powder-bed fusion machine, in AlSi10Mg first and then new
 aluminum alloys for space.
 
-**The part.** Our interest is printed corrugated feed horns and waveguide parts for small-satellite radiometers
-and links. The PolarCube 118.75 GHz horn, printed in AlSi10Mg and measured at NIST in 2017 (20.3 dB gain against
-22.2 dB simulated, with patterns matching simulation within 30 degrees of the main beam), is the reference; a
-printed feedhorn first flew at this band in 2019. As a first article we would review the lab's print of its
-aperture end: 0.28 mm corrugation teeth between 0.56 mm slots, built cone-up without supports.
+**The part.** Our interest is printed corrugated feed horns and waveguide parts for small-satellite radiometers and
+links. The PolarCube 118.75 GHz horn, printed in AlSi10Mg and measured at NIST in 2017 (20.3 dB gain against 22.2 dB
+simulated, with patterns matching simulation within 30 degrees of the main beam), is the reference, and a printed
+feedhorn flew at this band in 2019. As a first article we would review the lab's print of its aperture end: 0.28 mm
+corrugation teeth between 0.56 mm slots, built cone-up without supports.
 
 **Why it matters to us.** [Machined or electroformed horns at these bands take N weeks.] [A one-piece horn with an
 integral transition removes a flange and its alignment.]
