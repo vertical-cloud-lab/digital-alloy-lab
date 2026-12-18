@@ -24,8 +24,9 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
     "stuttgart-am-micro-injector-porous-pilot": [
-        ("whole-part", "whole", {}, 1.0, "the whole insert at full size: 0.4 mm microchannels and 0.2 mm pores in the "
-         "pilot plate, at and below FT-1's limits; a direct resolution and powder-removal benchmark"),
+        ("tip-15mm", "box", dict(x0=-4, x1=4, y0=-4, y1=4, z0=72, z1=88), 1.0,
+         "the top 15 mm at full size: 19 micro-tubes (0.2 mm walls, 0.4 mm bores) with 342 holes of 250 um, below FT-1's "
+         "limits; a resolution and powder-removal benchmark"),
     ],
     "utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate": [
         ("flow-field-46mm", "box", dict(x0=-23, x1=23, y0=-23, y1=23, z0=-1, z1=6), 1.0,

@@ -30,7 +30,7 @@ practice, not FT-1 measurements: a wall under 0.4 mm is near the limit and under
 | # | Part | Grade | Status | Piece (full size) | Bed | What it tests |
 |---|---|---|---|---|---|---|
 | 1 | [UTK/ORNL LPBF 316L PEM electrolyzer bipolar plate](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/RECONSTRUCTION.md) | B | cell-tested prototype (2017-2018) | [flow field, 46 x 46 x 5.4 mm](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/print/flow-field-46mm.png) | T3 | the stated plate and 1 mm channels with the photographed 1.57 mm pitch and Z-type slots, in 316L, the original's alloy and FT-1's second powder; flatness of a thin plate |
-| 2 | [Stuttgart micro-injector with porous pilot](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md) | D | rig test (2025) | [whole part, 28 x 28 x 12 mm](stuttgart-am-micro-injector-porous-pilot/print/whole-part.png) | D40 | 0.4 mm microchannels and 0.2 mm pores with 0.14 mm webs, below FT-1's limits: a resolution and powder-removal benchmark |
+| 2 | [Stuttgart micro-tube fuel injector](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md) | B | rig test (2025) | [injector tip, 5.6 x 5 x 15 mm](stuttgart-am-micro-injector-porous-pilot/print/tip-15mm.png) | D40 | the paper's 19 micro-tubes (0.2 mm walls, 0.4 mm bores) with 342 holes of 250 um, printed upright as the original: below FT-1's limits, a resolution and powder-removal benchmark |
 | 3 | [Siemens SGT-600/700/800 DLE burner](siemens-sgt-600-700-800-am-dle-burner/RECONSTRUCTION.md) | D | serial production; field-validated from 2017 | [swirler sector, 44.9 x 44 x 11 mm](siemens-sgt-600-700-800-am-dle-burner/print/swirler-sector-11mm.png) | T3 | the back plate's fuel gallery and the roots of two hollow swirl vanes with fuel bores: closed internal passages |
 | 4 | [Siemens SGT-800 vane 1](siemens-sgt-800-am-vane-1/RECONSTRUCTION.md) | D | full-load engine validation (2023) | [airfoil slice, 66.4 x 57.8 x 11 mm](siemens-sgt-800-am-vane-1/print/airfoil-slice-11mm.png) | T3 | in-wall cooling channels just under the hot surface, the central cavity and a thin trailing edge |
 | 5 | [Baker Hughes NovaLT12 stage-1 nozzle sector](baker-hughes-novalt12-am-s1n-nozzle-sector/RECONSTRUCTION.md) | D | field trial in a commercial engine (over 20,000 h by 2023) | [mid-span slice, 46 x 54.6 x 11 mm](baker-hughes-novalt12-am-s1n-nozzle-sector/print/midspan-slice-11mm.png) | T3 | hollow airfoil walls, the cooling cavity and 0.6 mm film holes (near the limit) |
@@ -68,9 +68,11 @@ Cut on 2026-12-18 from parts raised to grade B that day:
 1. **UTK/ORNL bipolar plate.** The only part here printed in 316L, FT-1's second powder, so a print compares
    directly with the published plate (2.0 A/cm2 at 1.779 V and 83.4% efficiency in the UTK/ORNL cell tests). The
    flow field is a thin plate of parallel channels: flatness, channel depth and surface roughness are the measures.
-2. **Stuttgart micro-injector.** The whole part fits the D40 plate at full size, and its pilot plate carries 0.4 mm
-   microchannels and 0.2 mm pores, at and below FT-1's estimated limits. It is the cleanest resolution and
-   powder-removal test in the energy catalog.
+2. **Stuttgart micro-tube injector.** Its top 15 mm fits the D40 plate upright, as the original was printed: 19
+   tubes with 0.2 mm walls and 0.4 mm bores carrying 342 holes of 250 um, every size stated in an open (CC BY) paper.
+   It is the cleanest resolution and powder-removal test in the energy catalog. (Until 2026-12-18 this entry modeled
+   a 24 mm disc with a porous pilot; the paper's printed part is this injector, and the pilot plate's size isn't
+   published.)
 3. **Siemens DLE burner.** The most-flown printed energy part in the catalog: serial AM burners for the SGT-600,
    700 and 800, field-validated from 2017 (Philippsthal, more than 8,000 h on the first). The swirler sector holds a
    fuel gallery and hollow vane roots with fuel bores, which test closed internal passages and powder removal.

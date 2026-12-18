@@ -1,5 +1,5 @@
 """Safer Plug Ti-6Al-4V gateway manifold of a 6-inch pipeline isolation tool, LPBF, with internal channels down to 1 mm.
-Reconstruction for issue 578 (grade D): the review (S1, CC BY-NC) describes the CAD and section views and the 1 mm channels;
+Reconstruction for issue 578 (grade D): the open-access review (S1) describes the CAD and section views and the 1 mm channels;
 no dimension is published here, so size and channel layout are estimates for a tool that fits 6-inch pipe. Run through the
 build wrapper only.
 """
@@ -14,7 +14,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "A review on additive manufacturing and its way into the oil and gas industry", "RSC Advances", "2018",
-           "https://doi.org/10.1039/C8RA03194K", "CC BY-NC 3.0",
+           "https://doi.org/10.1039/C8RA03194K", "open access; CC BY per Europe PMC and OpenAlex (publisher page not checked); cited only",
            "Safer Plug titanium gateway manifold for a pipeline isolation tool: LPBF Ti-6Al-4V, internal hydraulic channels down to 1 mm, section views of the CAD; the tool fits 6 in pipe; read through the Edison literature answer"),
     Source("S2", "Edison literature search: oil and gas", "this repository, edison/oil-gas/answer.md", "2026-12-17",
            "edison/oil-gas/answer.md", "search summary (ours)", "summary"),

@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 4, C 5, D 54.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 5, C 5, D 53.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -367,6 +367,14 @@ Sources: [S1](https://doi.org/10.4043/32364-MS) Wire arc additive manufacturing 
 
 2 parts.
 
+### University of Stuttgart AM micro-tube fuel injector (19 tubes of 0.8 / 0.4 mm, 342 holes of 250 um), IN718 LPBF
+
+[<img src="stuttgart-am-micro-injector-porous-pilot/render.png" width="640" alt="render of stuttgart-am-micro-injector-porous-pilot">](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md)
+
+**Grade B** · LPBF (PBF-LB/M: 75 W, 1,000 mm/s, 20 um layers, 30 um spot) · IN718 · 11 × 10 × 87 mm · FT-1: full size on T3 · status: rig test (2025) · [`stuttgart-am-micro-injector-porous-pilot/`](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1051/e3sconf/202566301012) AM enabled injection systems for enhanced fuel flexibility · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+
 ### McGill five-injector premix/micromix hydrogen injector array (IN625, LPBF)
 
 [<img src="mcgill-nrc-premix-micromix-h2-injector-array/render.png" width="640" alt="render of mcgill-nrc-premix-micromix-h2-injector-array">](mcgill-nrc-premix-micromix-h2-injector-array/RECONSTRUCTION.md)
@@ -374,14 +382,6 @@ Sources: [S1](https://doi.org/10.4043/32364-MS) Wire arc additive manufacturing 
 **Grade D** · LPBF · IN625 · 132 × 34 × 14 mm · FT-1: 0.79x on T3 · status: rig test (2024) · [`mcgill-nrc-premix-micromix-h2-injector-array/`](mcgill-nrc-premix-micromix-h2-injector-array/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1016/j.jaecs.2024.100260) Characterization of a 5-nozzle array using premix/micromix injection · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
-
-### Stuttgart AM micro-injector with porous pilot plate (IN718 LPBF, 400 um channels, 200 um pores)
-
-[<img src="stuttgart-am-micro-injector-porous-pilot/render.png" width="640" alt="render of stuttgart-am-micro-injector-porous-pilot">](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (PBF-LB/M: 75 W, 1,000 mm/s, 20 um layers, 30 um spot) · IN718 · 28 × 28 × 12 mm · FT-1: full size on D40 · status: rig test (2025) · [`stuttgart-am-micro-injector-porous-pilot/`](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1051/e3sconf/202566301012) AM enabled injection systems for enhanced fuel flexibility · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Fuel cells and electrolyzers
@@ -417,13 +417,13 @@ Sources: [S1](https://escholarship.org/uc/item/9nm643px) Design of additively ma
 
 Sources: [S1](https://doi.org/10.2172/1431480) Fractal-like materials design with optimized radiative properties for high-efficiency sola · [S2](https://www.osti.gov/biblio/1263966) Coupled optical-thermal-fluid and structural analyses of novel light-trapping tubular pane · [S3](https://doi.org/10.1117/12.2186647) Testing and optical modeling of novel concentrating solar receiver geometries to increase  · [S4](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
-### UW-Madison 30 kW internally cooled sCO2 turbine wheel (Haynes 282, metal AM), plausible radial-inflow reconstruction
+### UW-Madison 30 kW internally cooled sCO2 turbine wheel (Haynes 282, metal AM), 53.6 mm, plausible radial-inflow shape
 
 [<img src="uw-madison-30kw-am-sco2-turbine/render.png" width="640" alt="render of uw-madison-30kw-am-sco2-turbine">](uw-madison-30kw-am-sco2-turbine/RECONSTRUCTION.md)
 
-**Grade D** · metal AM (process proprietary) · Haynes 282 · 72 × 72 × 42 mm · FT-1: 0.36x on D40 · status: development (turbine test pending, 2025) · [`uw-madison-30kw-am-sco2-turbine/`](uw-madison-30kw-am-sco2-turbine/RECONSTRUCTION.md)
+**Grade D** · metal AM (process proprietary) · Haynes 282 · 54 × 54 × 31 mm · FT-1: 0.48x on D40 · status: development (turbine test pending, 2025) · [`uw-madison-30kw-am-sco2-turbine/`](uw-madison-30kw-am-sco2-turbine/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.1115/1.4069021) Experimental validation of a high-temperature test facility for future additive manufactur · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+Sources: [S1](https://doi.org/10.1115/1.4069021) Experimental validation of a high-temperature test facility for future additive manufactur · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan · [S3](https://doi.org/10.1016/j.applthermaleng.2026.130646) Scaling considerations for supercritical carbon dioxide cycles including turbomachinery lo · [S4](https://sco2symposium.com/proceedings2024/104-paper.pdf) Design of a high-temperature test facility for an additive manufactured supercritical carb · [S5](https://patents.google.com/patent/US11680487B2) Additively manufactured radial turbine rotor with cooling manifolds (US 11,680,487 B2)
 
 
 ## Compact heat exchangers

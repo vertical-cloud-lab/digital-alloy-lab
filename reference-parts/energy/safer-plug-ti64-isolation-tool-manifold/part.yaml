@@ -1,7 +1,7 @@
 slug: safer-plug-ti64-isolation-tool-manifold
 part: Safer Plug Ti-6Al-4V gateway manifold for a 6-inch pipeline isolation tool (LPBF, 1 mm internal channels)
 catalog_id: safer-plug-ti64-isolation-tool-manifold
-generated_utc: '2026-12-18T03:27:33Z'
+generated_utc: '2026-12-18T09:13:38Z'
 fidelity:
   grade: D
   reason: S1 states the material, the process, that the manifold fits a tool for 6 in pipe and that internal channels
@@ -17,7 +17,7 @@ sources:
     org: RSC Advances
     date: '2018'
     url: https://doi.org/10.1039/C8RA03194K
-    license: CC BY-NC 3.0
+    license: open access; CC BY per Europe PMC and OpenAlex (publisher page not checked); cited only
     used_for: 'Safer Plug titanium gateway manifold for a pipeline isolation tool: LPBF Ti-6Al-4V, internal hydraulic
       channels down to 1 mm, section views of the CAD; the tool fits 6 in pipe; read through the Edison literature
       answer'

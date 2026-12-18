@@ -67,8 +67,8 @@ rig-tested 26 burner variants ([row](siemens-energy-hyflexpower-sgt-400-am-hydro
 
 **Fit with the lab.**
 - FT-1 prints full-size burner-tip sectors and injector arrays that fit the D40 plate.
-- The [Stuttgart micro-injector](stuttgart-am-micro-injector-porous-pilot/) (400 um channels, 200 um pores) is a
-  direct test of the 76 um spot, and the [McGill array](mcgill-nrc-premix-micromix-h2-injector-array/) is in IN625.
+- The [Stuttgart micro-tube injector](stuttgart-am-micro-injector-porous-pilot/) (0.8 mm tubes with 0.4 mm bores and
+  250 um holes) is a direct test of the 76 um spot, and the [McGill array](mcgill-nrc-premix-micromix-h2-injector-array/) is in IN625.
 - The atomizer can make small lots of a custom nickel alloy for a burner-rig trial.
 - The steel work (316L, 321 as in Doosan's nozzle) covers the colder premixer bodies first.
 
