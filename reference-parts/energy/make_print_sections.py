@@ -168,6 +168,11 @@ SECTIONS = {
          "an 11 mm axial slab at full size, lying on its side: the outer cone from the 83 mm neck up to the 190 mm body, "
          "the bore's step inside it and 51 mm of the 20 mm body wall (bore plausible)"),
     ],
+    "vallourec-waam-hydro-valve-sealing-ring": [
+        ("section-slice-0p65x", "box", dict(x0=390, x1=455, y0=-8.46, y1=8.46, z0=-1, z1=69), 0.65,
+         "a radial slice of the 55 x 68 mm ring section at 0.65x, 11 mm thick, lying on its side: the off-center outer "
+         "groove, the inner chamfer and the edge chamfers of the 900 mm ring"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

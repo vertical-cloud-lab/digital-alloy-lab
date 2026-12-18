@@ -61,7 +61,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0398 (up axis z, height 68.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0231 (up axis z, height 68.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on T3 (36 x 44 mm)
+- Full-size section that fits: print/section-slice-0p65x, an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on T3 (36 x 44 mm)
 
 ## Printing it on FT-1
 

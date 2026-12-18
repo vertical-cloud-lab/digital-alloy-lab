@@ -72,7 +72,7 @@ part = Part(
    t, (OD + ID) cos t and (OD - ID) cos t + 2 w sin t give t = 59 deg and w = 68 mm.
 3. A rectangular section with a 14 mm groove around the outer face, a 6 mm inner chamfer and 2 mm edge chamfers.
 """,
-    section_suggestion="an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on T3 (36 x 44 mm)",
+    section_suggestion="print/section-slice-0p65x, an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on T3 (36 x 44 mm)",
     print_note="""
 The ring is 900 mm across with a 55 x 68 mm section. FT-1 can print its section as a slice (0.65x on T3) or a scale
 model; it has no fine features, so it is not a useful FT-1 resolution piece. 13Cr-4Ni (CA6NM-type) is a hydro alloy

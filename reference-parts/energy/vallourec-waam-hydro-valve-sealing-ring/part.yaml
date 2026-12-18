@@ -1,7 +1,7 @@
 slug: vallourec-waam-hydro-valve-sealing-ring
 part: Vallourec WAAM sealing ring for a hydroelectric valve, 13Cr-4Ni, 900 mm
 catalog_id: vallourec-waam-hydro-valve-sealing-ring
-generated_utc: '2026-12-18T10:07:32Z'
+generated_utc: '2026-12-18T11:55:50Z'
 fidelity:
   grade: C
   reason: 'The 900 mm diameter and the alloy are stated (S1); the bore (791 mm) and the axial width (68 mm) are
@@ -129,4 +129,5 @@ files:
   step: vallourec-waam-hydro-valve-sealing-ring.step
   stl: vallourec-waam-hydro-valve-sealing-ring.stl
   render: render.png
-section_suggestion: an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on T3 (36 x 44 mm)
+section_suggestion: print/section-slice-0p65x, an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on
+  T3 (36 x 44 mm)
