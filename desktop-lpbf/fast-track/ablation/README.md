@@ -49,7 +49,7 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
 
    | Part | What happens without it | Label |
    |---|---|---|
-   | Door-top vent ($104) | The purge to 100 ppm goes from 4.9 to 42 min, and the argon a purge from 99 to 847 L | simulated |
+   | Door-top vent ($104) | The purge to 100 ppm goes from 4.9 to 42 min, and the argon a purge from 99 to 847 L. On the T3 box, 1000 ppm takes 27 min against 2.5 | simulated |
    | Hopper vibrator | The hopper arches and stops: 35 → 0 mg/mm/s | simulated |
    | Silicone cord blade | A steel blade gives 20 % holes against 9 %, and 41 % coverage against 50 %. On issue 501's calibrated powder its first layer covers 4 % against 34 % | simulated |
    | Cover slides | −4.4 points of availability, and 0.6 W more into the fiber core | model |
@@ -294,7 +294,7 @@ quarter-turn latch), which is both the Class 1 enclosure and the argon box (X2),
 
 | Stream | What ran | ORC jobs | Labels |
 |---|---|---|---|
-| Gas | OpenFOAM v2506 `rhoReactingBuoyantFoam` purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, a medium-mesh and Courant checks, the baseline within 1 % and 3 % of issue 503's LES (to 1000 and 100 ppm), results.md's wall vent reproduced (3.1 min to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511, 16500912 | simulated; the leak model is model |
+| Gas | OpenFOAM v2506 `rhoReactingBuoyantFoam` purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, a medium-mesh and Courant checks, the baseline within 1 % and 3 % of issue 503's LES (to 1000 and 100 ppm), results.md's wall vent reproduced (3.1 min to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511, 16500912, 16503209 | simulated; the leak model is model |
 | Structure | CalculiX 2.24 modal on the repo's fixture model (13 cases plus a mesh check), base-excitation modal superposition to head-to-bed spot error on VC-A and ISO office floors; the bed thermal for H2; issue 503's CalculiX for H1 | 16499270, 16499473, 16498582, 16498773–16498777 | modes simulated, spot error model |
 | Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, partial) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772 | simulated (DEM), model (`ftctl`) |
 | Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985, 16502369 | model; laserbeamFoam simulated |
