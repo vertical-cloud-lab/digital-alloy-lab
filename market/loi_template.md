@@ -58,7 +58,7 @@ Sincerely,
 
 - **Check the solicitation's letter rules first.** Programs differ: some want letters of support, some accept
   only letters of commitment, and some have a form of their own. Use their wording when there is one.
-- **AFWERX and SpaceWERX SBIR/STTR** (checked 2026-12-17): a Phase I open-topic proposal expects no particular
+- **AFWERX and SpaceWERX SBIR/STTR** (checked 2026-12-17 and 18): a Phase I open-topic proposal expects no particular
   customer, and letters are not required
   ([Phase I FAQ, July 2025](https://afwerx.com/wp-content/uploads/20250702_Ventures_Open_Topic_Phase_I_FAQs_update_CLEARED_AFRL-2025-3235.pdf));
   the May 2025 memorandum FAQ adds that support letters are not graded.
@@ -73,6 +73,13 @@ Sincerely,
   format changes to proposal packages after the 2026 reauthorization, and says current DAF topics come with
   program-office support built in
   ([Q&A](https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf)).
+  AFWERX's post-reauthorization slides (Apr 2026) list Manufacturing & Readiness and Contested Logistics among
+  the Air Force's FY2026 focus areas, ask companies for market-based evidence that their technology solves a
+  specific customer problem, and announce Strategic Breakthrough Awards: sequential Phase II awards of up to $30M
+  that need 1:1 matching funds (at least 20% from DoW funds outside SBIR/STTR), market research and a written
+  commitment of follow-on funding, with the full rules still to come
+  ([slides](https://afwerx.com/wp-content/uploads/Post-Reauth-Webinar_CLEARED_AFRL-2026-1966-2.pdf)). A letter
+  that states a customer's need, and any matching funds, serves both.
   For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
   the memo's content, and company letters count only as support.
 - **Government signers** can state a need and an intent to evaluate, but not a purchase or an endorsement:

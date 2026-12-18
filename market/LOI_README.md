@@ -155,6 +155,7 @@ then the higher value).
    (issue 571, PR #598) show where each part sits and how it is tested; thread 5 (byu-vcl PR 580) simulates each
    part's campaign from alloy discovery to qualification.
 3. Check the solicitation's rules on letters first (`loi_template.md`): AFWERX Phase I needs no letter, and Phase II
-   needs a Government Engagement Memorandum with one CAC signature from the Air Force customer.
+   needs a Government Engagement Memorandum with one CAC signature from the Air Force customer. Its new
+   Strategic Breakthrough Awards will also ask for 1:1 matching funds and a written commitment of follow-on funding.
 4. Track each ask in the .xlsx's tracker sheet. Signed letters, contact details and the filled-in tracker go in the
    proposal's private folder, never in this repo.
