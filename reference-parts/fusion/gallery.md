@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 19, D 18.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 20, D 17.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -78,6 +78,14 @@ Sources: [S1](https://webthesis.biblio.polito.it/41052/1/tesi.pdf) Design, manuf
 
 Sources: [S1](https://meetings-archive.aps.org/dpp/2025/ui04/5) Lithium transport and stability in capillary porous structures exposed to tokamak divertor · [S2](https://doi.org/10.1016/j.nme.2026.102064) Overview of advanced plasma-facing materials testing for Fusion Pilot Plants at DIII-D (Nu · [S3](https://doi.org/10.1088/1741-4326/ab0a76) Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal s
 
+### DIII-D lower-divertor tungsten tile pair printed by EB-PBF (JEOL JAM-5200EBM), NC State / ORNL (grade C)
+
+[<img src="diii-d-ebpbf-tungsten-divertor-tiles/render.png" width="640" alt="render of diii-d-ebpbf-tungsten-divertor-tiles">](diii-d-ebpbf-tungsten-divertor-tiles/RECONSTRUCTION.md)
+
+**Grade C** · EB-PBF (electron beam powder bed fusion), with the beam keep · W · 136 × 143 × 20 mm · FT-1: 0.35x on T3 · status: tested in device (DIII-D lower divertor, 2026) · [`diii-d-ebpbf-tungsten-divertor-tiles/`](diii-d-ebpbf-tungsten-divertor-tiles/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.ans.org/news/2026-11-05/article-8560/3dprinted-tungsten-tiles-tested-at-diiid/) 3D-printed tungsten tiles tested at DIII-D · [S3](https://www.metal-am.com/jeol-nc-state-and-ornl-test-pbf-eb-tungsten-tiles-in-fusion-device/) JEOL, NC State and ORNL test PBF-EB tungsten tiles in fusion device
+
 ### FZJ / Fraunhofer IPT W plasma-facing mock-up with LMD-w (wire laser DED) tungsten armor layers, JUDITH 2 tested
 
 [<img src="fzj-ipt-lmdw-tungsten-deposit-pfc-mockups/render.png" width="640" alt="render of fzj-ipt-lmdw-tungsten-deposit-pfc-mockups">](fzj-ipt-lmdw-tungsten-deposit-pfc-mockups/RECONSTRUCTION.md)
@@ -149,14 +157,6 @@ Sources: [S1](https://plan.events.mpg.de/event/187/contributions/2963/) Performa
 **Grade D** · LPBF [S1] · W-10Ta · 20 × 8 × 3 mm · FT-1: full size on T3, D40, D25 · status: tested in device (material samples) · [`diii-d-dimes-lpbf-w10ta-samples/`](diii-d-dimes-lpbf-w10ta-samples/RECONSTRUCTION.md)
 
 Sources: [S1](https://arxiv.org/abs/2607.23400) Comparative qualification of advanced plasma-facing materials for fusion pilot plants thro
-
-### DIII-D lower-divertor tungsten tile pair printed by EB-PBF (JEOL JAM-5200EBM), NC State / ORNL
-
-[<img src="diii-d-ebpbf-tungsten-divertor-tiles/render.png" width="640" alt="render of diii-d-ebpbf-tungsten-divertor-tiles">](diii-d-ebpbf-tungsten-divertor-tiles/RECONSTRUCTION.md)
-
-**Grade D** · EB-PBF (electron beam powder bed fusion), with the beam keep · W · 136 × 143 × 20 mm · FT-1: 0.35x on T3 · status: tested in device (DIII-D lower divertor, 2026) · [`diii-d-ebpbf-tungsten-divertor-tiles/`](diii-d-ebpbf-tungsten-divertor-tiles/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.ans.org/news/2026-11-05/article-8560/3dprinted-tungsten-tiles-tested-at-diiid/) 3D-printed tungsten tiles tested at DIII-D · [S3](https://www.metal-am.com/jeol-nc-state-and-ornl-test-pbf-eb-tungsten-tiles-in-fusion-device/) JEOL, NC State and ORNL test PBF-EB tungsten tiles in fusion device
 
 ### KAERI DED aluminum-bronze divertor cooling mock-up (enhanced: integral printed tubes), KoHLT-EB tested
 

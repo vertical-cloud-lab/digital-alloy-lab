@@ -192,9 +192,13 @@ SECTIONS = {
          "the split of the stand-in conductor with the top of the quarter-wave stub, flat; thin flat conductors only"),
     ],
     "diii-d-ebpbf-tungsten-divertor-tiles": [
-        ("corner-coupon-11mm", "box", dict(x0=27.7, x1=68.5, y0=31.3, y1=72.0, z0=9.2, z1=20.5), 1.0,
-         "a 40 x 40 x 11 mm corner of the plasma-facing side with its chamfered edges, full size: edge quality on a dense "
-         "block (tungsten itself needs a heated EB-PBF bed; FT-1 prints a steel or aluminum surrogate)"),
+        ("profile-slice-11mm", "box", dict(x0=0.2, x1=68.5, y0=-5.5, y1=5.5, z0=-0.1, z1=20.1), 1.0,
+         "an 11 mm slice across one half, full size, laid on its cut face: the 11 mm plate, the 34 mm rail and the "
+         "tunnel through it, which prints as a vertical through-hole (tungsten itself needs a heated EB-PBF bed; FT-1 "
+         "prints a steel or aluminum surrogate)"),
+        ("corner-coupon-11mm", "box", dict(x0=28.5, x1=68.5, y0=32.0, y1=72.0, z0=9.0, z1=20.1), 1.0,
+         "a 40 x 40 x 11 mm corner of the plate, plasma face up, with its chamfered edges, full size: edge quality on a "
+         "dense block"),
     ],
     "diii-d-dimes-ebpbf-tungsten-samples": [
         ("whole-part", "whole", {}, 1.0,

@@ -149,7 +149,7 @@ def render(files, out, tiles_c, dimes_c, size=(1500, 950)):
     tx, ty = to_px(*tiles_c, 20)
     dx, dy = to_px(*dimes_c, 0)
     kw = dict(fontsize=13, arrowprops=dict(arrowstyle="-", color="0.2", lw=1.0), color="0.1")
-    ax.annotate("printed tungsten tile pair (EB-PBF, JEOL)\nDIII-D Tile Testing Campaign, 2026\nreconstruction grade D",
+    ax.annotate("printed tungsten tile pair (EB-PBF, JEOL)\nDIII-D Tile Testing Campaign, 2026\nreconstruction grade C",
                 xy=(tx, ty), xytext=(tx + 330, ty - 210), **kw)
     ax.annotate("DiMES port: seven-button holder with 6 mm printed\nsamples (LPBF W, LPBF W-10Ta, EB-PBF W; grade D);\nthe printed W lithium CPS was exposed here too",
                 xy=(dx, dy), xytext=(dx + 160, dy + 170), **kw)
