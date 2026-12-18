@@ -3,7 +3,8 @@
 The Markdown files stay the source. This script only re-typesets them, so a drafter can hand a signer a Word file
 to edit and put on their letterhead. Page 1 of each .docx is the letter (Times New Roman 11 pt, 1-inch margins, US
 Letter, brackets highlighted for the signer to fill or strike). Page 2 holds the drafter's notes (who the letter fits,
-the volume estimate, any variant) and must be deleted before sending. The files go to a draft release, not to git.
+the volume estimate, any variant) and must be deleted before sending. The .xlsx adds each target's first e-mail: its
+draft from loi_outreach.md with the row's own opening sentence. The files go to a draft release, not to git.
 
     pip install python-docx openpyxl
     python market/export_loi_docs.py --out /tmp/loi_docs [--ref <commit>]
@@ -30,11 +31,13 @@ HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "loi_template.md"
 LETTERS = HERE / "loi_letters.md"
 TARGETS = HERE / "loi_targets.csv"
+OUTREACH = HERE / "loi_outreach.md"
 REPO_URL = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+|[^)\s]+\.md)\)")
 STYLE_RE = re.compile(r"(\*\*.+?\*\*|(?<![\w*])\*[^*\n]+?\*(?![\w*]))")
 BRACKET_RE = re.compile(r"(\[[^\[\]]*\])")
+HOOK_RE = re.compile(r"<!-- hook -->(.*?)<!-- /hook -->", re.DOTALL)
 SHORT_LINE = 85  # source lines are hard-wrapped near 118 characters; a shorter line inside a paragraph is a real break
 
 
@@ -196,14 +199,37 @@ def export_docx(out, ref):
     return written
 
 
+def outreach_drafts():
+    """The e-mail drafts in loi_outreach.md, keyed by title as in the CSV's outreach_email column."""
+    text = OUTREACH.read_text(encoding="utf-8")
+    body = text.split("<!-- BEGIN:emails -->", 1)[1].split("<!-- END:emails -->", 1)[0]
+    drafts = {}
+    for block in ("\n" + body).split("\n## ")[1:]:
+        title, _, mail = block.partition("\n")
+        drafts[title.strip()] = mail
+    return drafts
+
+
+def first_email(mail, hook):
+    """A draft as plain text, with the target's own opening sentence in place of the bracketed one."""
+    paras = [p.split("\n") for p in re.split(r"\n\s*\n", mail.strip()) if p.strip()]
+    text = "\n\n".join(join_lines(p, keep_breaks=True) for p in paras)
+    text = HOOK_RE.sub(lambda m: hook.strip() or m.group(1), text)
+    return re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL).replace("**", "").strip()
+
+
 def export_xlsx(out, ref):
     rows = list(csv.reader(TARGETS.open(encoding="utf-8")))
+    drafts, head = outreach_drafts(), rows[0]
+    i_mail, i_hook = head.index("outreach_email"), head.index("email_hook")
+    for k, r in enumerate(rows):
+        r.insert(i_hook + 1, "first_email" if k == 0 else first_email(drafts[r[i_mail]], r[i_hook]))
     wb = Workbook()
     wb.properties.creator, wb.properties.title = "", "Letter-of-intent targets (DAL issue 573)"
     ws = wb.active
     ws.title = "targets"
     widths = {"rank": 6, "score": 6, "part_id": 15, "part_rank": 6, "target": 28, "likelihood": 6, "value": 6,
-              "region": 12, "sector": 10, "confidence": 10, "outreach_email": 22, "location": 18}
+              "region": 12, "sector": 10, "confidence": 10, "outreach_email": 22, "location": 18, "first_email": 80}
     for r in rows:
         ws.append([int(c) if c.isdigit() else c for c in r])
     for j, name in enumerate(rows[0], start=1):
@@ -223,6 +249,7 @@ def export_xlsx(out, ref):
         "Ranked by likelihood x value (1-5 each); ties go to the regional target, then the higher value.",
         "Research only: nobody was contacted, and nothing was sent or signed. No contact details by design.",
         "outreach_email names the draft in loi_outreach.md; email_hook replaces its bracketed sentence about the reader.",
+        "first_email is that draft with the row's email_hook in place; fill or strike its remaining brackets.",
     ]:
         about.append([line])
     about.column_dimensions["A"].width = 120
