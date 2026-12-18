@@ -1,0 +1,122 @@
+slug: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis
+part: Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium, medium-dog size (Nicetto and Longo)
+catalog_id: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis
+generated_utc: '2026-12-18T03:30:08Z'
+fidelity:
+  grade: D
+  reason: 'S1 (abstract) gives the use (dogs with patellar luxation, 60 trochleae), Grade 5 titanium on a TRUMPF
+    TruPrint 2000 (search snippets), and a two-part shape (a ridge part and a rectangular press-fit part in the
+    bone; also a search snippet). No dimensions: the 20 mm length, 45 mm curvature, 8 x 5 mm section and the 0.8
+    mm plate are estimates for a medium dog: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Trochlear Ridge Prostheses for Reshaping Femoral Trochlear Ridges in Dogs with Patellar Luxation
+    org: Vet Comp Orthop Traumatol 37(02):98-106 (Nicetto T, Longo F), DOI 10.1055/s-0043-1776331
+    date: '2024'
+    url: https://doi.org/10.1055/s-0043-1776331
+    license: CC BY-NC-ND 4.0
+    used_for: 'abstract (read through NCBI E-utilities): workflow, case counts and outcomes; printer, alloy and
+      shape from search snippets of the full text (pages blocked by bot checks); the use, the counts and the two-part
+      idea'
+dimensions:
+  len:
+    value: 20.0
+    unit: mm
+    source: 'est.: ridge prosthesis length for a medium dog (S1 gives none; patient-specific)'
+    uncertainty: +-8 mm
+  curv_r:
+    value: 45.0
+    unit: mm
+    source: 'est.: radius of curvature of the ridge along its length'
+    uncertainty: +-15 mm
+  base_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: ridge wedge base width'
+    uncertainty: +-2 mm
+  top_w:
+    value: 2.2
+    unit: mm
+    source: 'est.: ridge crest width'
+    uncertainty: +-0.8 mm
+  height:
+    value: 5.0
+    unit: mm
+    source: 'est.: ridge wedge height above the bone surface'
+    uncertainty: +-2 mm
+  plate_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: press-fit plate thickness (research note: intraosseous plate thickness)'
+    uncertainty: +-0.3 mm
+  plate_l:
+    value: 14.0
+    unit: mm
+    source: 'est.: press-fit plate length along the ridge'
+    uncertainty: +-4 mm
+  plate_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: press-fit plate depth into the bone'
+    uncertainty: +-3 mm
+plausible_features:
+- a curved ridge wedge 20 mm long, 8 mm wide at the base and 5 mm high, with an asymmetric crest
+- a straight rectangular press-fit plate 14 x 10 mm and 0.8 mm thick, centered under the wedge
+- a medium-dog size (each real implant is patient-specific)
+pins_down:
+- 'a two-part implant: a ridge part and a rectangular press-fit part in the bone (S1, from a search snippet)'
+- Grade 5 titanium on a TruPrint 2000 (S1, from search snippets)
+still_guessed:
+- every dimension
+- the ridge's curvature and profile
+- whether the plate has holes, ribs or a porous surface
+model:
+  bbox_mm:
+  - 11.983
+  - 21.068
+  - 15.0
+  volume_mm3: 685.6
+  valid_solid: true
+  mass_g_in_original_material: 3.0
+  mass_g_in_AlSi10Mg: 1.8
+  stl_triangles: 68
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.918
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 21.07
+      - 15.0
+      height_mm: 11.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2518
+      up_axis: x
+      footprint_dia_mm: 23.11
+      height_mm: 11.98
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.9518
+      up_axis: z
+      footprint_dia_mm: 21.85
+      height_mm: 15.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis.step
+  stl: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis.stl
+  render: render.png
+section_suggestion: the whole implant, about 12 x 21 x 15 mm, at full size on the D25 sleeve

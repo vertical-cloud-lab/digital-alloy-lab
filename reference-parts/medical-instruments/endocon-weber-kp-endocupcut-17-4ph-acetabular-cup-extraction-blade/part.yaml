@@ -1,0 +1,142 @@
+slug: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade
+part: endoCupcut 17-4PH acetabular cup extraction blade (Endocon / Weber-KP), 54 mm size
+catalog_id: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade
+generated_utc: '2026-12-18T03:26:39Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the blades are 17-4PH, printed on a Concept Laser Mlab, and sized 44 to 72 mm to match the
+    cup diameter; it gives no drawing or thickness. Everything else is estimated: the 54 mm size is one representative
+    pick, the 1.5 mm thickness, the 50 deg arc, the band position and the shank and pivot eye are plausible guesses.
+    Envelope and class only: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLM)
+material: 17-4PH
+sources:
+  S1:
+    title: endoCupcut 3D printed blades (3DPrint.com article; title from URL)
+    org: 3DPrint.com
+    date: '2018-09-19'
+    url: https://3dprint.com/225348/endocupcut-3d-printed-blades/
+    license: copyrighted
+    used_for: material, machine, service bureau, blade size range, blades per build, hardness, load, cost, lead-time
+      and rejection-rate figures; size range 44-72 mm used for the blade diameter
+  S2:
+    title: additive cutting edge joint replacement surgery (GE Additive blog; title as shown in search results)
+    org: GE Additive blog
+    date: ''
+    url: https://www.ge.com/additive/blog/additive-cutting-edge-joint-replacement-surgery
+    license: copyrighted
+    used_for: search snippet only (page returned 404 when fetched)
+  S3:
+    title: Additively manufactured cutting blades enable improved medical implant extraction
+    org: Metal AM magazine
+    date: '2018'
+    url: https://www.metal-am.com/additively-manufactured-cutting-blades-enable-improved-medical-implant-extraction/
+    license: copyrighted
+    used_for: search snippet only (page returned 403); same case
+dimensions:
+  cup_od:
+    value: 54.0
+    unit: mm
+    source: 'S1 (stated): blades come in sizes 44 to 72 mm to match the cup diameter; 54 mm is one representative
+      size picked here (no drawing)'
+    uncertainty: exact (size label)
+  blade_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: thin curved blade, thick enough to take the 1.8 kN load S1 reports (S1 gives no thickness)'
+    uncertainty: +-0.7 mm
+  band_lo:
+    value: 62.0
+    unit: deg
+    source: 'est.: blade band starts 62 deg from the cup pole (the cup''s rim is at 90 deg)'
+    uncertainty: +-8 deg
+  band_hi:
+    value: 88.0
+    unit: deg
+    source: 'est.: cutting edge ends 2 deg short of the rim plane'
+    uncertainty: +-4 deg
+  blade_arc:
+    value: 50.0
+    unit: deg
+    source: 'est.: one blade spans 50 deg of the rim (several blades or a rotation cover the rest)'
+    uncertainty: +-20 deg
+  arm_w:
+    value: 7.0
+    unit: mm
+    source: 'est.: shank (arm) width'
+    uncertainty: +-2 mm
+  arm_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: shank thickness'
+    uncertainty: +-1 mm
+  hub_od:
+    value: 12.0
+    unit: mm
+    source: 'est.: pivot eye of the shank on the instrument''s central head (S1 gives the heads as fitting a 38
+      to 60 mm width, meaning unclear)'
+    uncertainty: +-3 mm
+  hub_id:
+    value: 6.0
+    unit: mm
+    source: 'est.: pivot pin bore'
+    uncertainty: +-1.5 mm
+plausible_features:
+- a thin spherical-shell segment following the inside of a 54 mm cup, with a bevel on the cutting edge
+- a flat shank to a pivot eye on the instrument's central head (the true mount is not shown in S1)
+- a single 50 deg blade segment
+pins_down:
+- blade size range 44 to 72 mm following the cup diameter (S1)
+- 17-4PH by LPBF (S1, S2)
+still_guessed:
+- the blade's thickness, arc, band height and cutting-edge form
+- how the blade mounts on the head
+- tooth or serration detail on the edge
+model:
+  bbox_mm:
+  - 25.484
+  - 22.385
+  - 14.165
+  volume_mm3: 853.7
+  valid_solid: true
+  mass_g_in_original_material: 6.7
+  mass_g_in_AlSi10Mg: 2.3
+  stl_triangles: 954
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7766
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.48
+      - 22.39
+      height_mm: 14.17
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0589
+      up_axis: z
+      footprint_dia_mm: 28.51
+      height_mm: 14.17
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7296
+      up_axis: z
+      footprint_dia_mm: 28.51
+      height_mm: 14.17
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade.step
+  stl: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade.stl
+  render: render.png
+section_suggestion: the whole blade, about 21 x 24 x 17 mm (actual size from the model), full size on the D40 plate
