@@ -647,33 +647,6 @@ def chart_ranked(ids, name, title_note):
     save(plt, f, name)
 
 
-def chart_events():
-    plt, f = fig()
-    ids = sorted(SHORT, key=lambda c: -ev(c))[:14]
-    n = len(ids)
-    ax = f.add_axes([0.37, 0.12, 0.55, 0.78], facecolor=BG)
-    xmax = max(ev(c) for c in ids)
-    for i, c in enumerate(ids):
-        y = n - 1 - i
-        e, ec = ev(c), ev(c, "ours_changed")
-        ax.barh(y, e, height=0.64, color=C_HANDS, edgecolor=BG, lw=2)
-        ax.plot([ec, ec], [y - 0.38, y + 0.38], color=FG, lw=3)
-        ax.text(max(e, ec) + xmax * 0.02, y, f"{e1(c)} → {e1(c, 'ours_changed')}", va="center", fontsize=18, color=FG)
-    ax.set_yticks(range(n))
-    ax.set_yticklabels([f"{SHORT[c]} ({c})" for c in ids][::-1], fontsize=18)
-    ax.set_xlim(0, xmax * 1.25)
-    ax.tick_params(axis="x", labelsize=16)
-    ax.set_xlabel("Events a year: bars as designed, white tick with the changes", fontsize=17)
-    for s_ in ("top", "right", "left"):
-        ax.spines[s_].set_visible(False)
-    ax.grid(axis="x", color=GRID, lw=1)
-    ax.set_axisbelow(True)
-    ax.tick_params(axis="y", length=0)
-    f.text(0.37, 0.93, "The 14 most frequent; planned checks follow the calendar", fontsize=16, color=DIM)
-    foot(f, "Model: desktop-lpbf/reliability/out/downtime_by_cause.csv (means; inputs are estimates)")
-    save(plt, f, "events.png")
-
-
 def chart_group(ids, name):
     """Each cause in the group: FT-1 as designed and with the changes, days a year by component."""
     plt, f = fig()
@@ -906,7 +879,6 @@ def charts():
     ranked = sorted(SHORT, key=lambda c: -days(c))
     chart_ranked(ranked[:14], "faults-ranked-1.png", "Ranks 1–14 of 27, by days down as designed")
     chart_ranked(ranked[14:], "faults-ranked-2.png", "Ranks 15–27 of 27, by days down as designed")
-    chart_events()
     chart_flow()
     chart_hold()
     chart_chiller()
@@ -1056,16 +1028,14 @@ def build_beats():
     sec("Chapter 8")
     beat("Maintenance and failure recovery",
          "Chapter eight: maintenance and failure recovery, for FT-1 as it stands under the 35,000 dollar cap. "
-         "First the scheduled service, task by task, and the service the new parts need. Then what the supervisor "
-         "does when something fails, and the likely faults, ranked by the downtime they cost, each with its "
-         "symptom, diagnosis, fix and a safe restart.",
+         "First the scheduled service, task by task, and what the new parts need. Then what the supervisor does "
+         "when something fails, and the likely faults, ranked, each with its diagnosis and fix.",
          title("8 · Maintenance and failure recovery",
                "Scheduled service, the new parts, the spares, what ftctl does on a fault, then the faults, ranked"))
     beat("Where this chapter's numbers come from",
          "The downtime figures come from the reliability study for issue 448. Nobody publishes how often these "
-         "machines are down, so most of its rates are estimates, tagged that way. The procedures, the fault "
-         "handling and the new parts come from seven open pull requests; the header names one wherever a step "
-         "rests on it.",
+         "machines are down, so most of its rates are estimates. The procedures, the fault handling and the new "
+         "parts come from seven open pull requests, named wherever a step rests on one.",
          lst("Sources",
              [("Reliability study: causes of downtime, 20,000 simulated years each", str(len(causes)), "source"),
               ("PR 562: build modules, the budget under the cap", "open", ""),
@@ -1081,10 +1051,9 @@ def build_beats():
           F("Design read at", "2026-12-18", "source")],
          prs=[562, 510, 505, 517, 556, 561, 500], min_s=9)
     beat(f"FT-1's first year: {mean:.0f} % available as designed",
-         f"As the study modeled it, FT-1 would be available about {mean:.0f} percent of its first year: {dn:.0f} "
-         f"working days down. With the study's changes, about {cmean:.0f} percent. A commercial machine in a "
-         f"university lab: {umean:.0f} percent. The study predates the cap, so read these as a guide, not a "
-         f"forecast.",
+         f"As the study modeled it, FT-1 would be available about {mean:.0f} percent of its first year, {dn:.0f} "
+         f"working days down; with its changes, {cmean:.0f} percent; a commercial machine in a university lab, "
+         f"{umean:.0f}. The study predates the cap: a guide, not a forecast.",
          img("availability.png"),
          [F("As designed", f"{mean:.0f} % ({p10:.0f}–{p90:.0f})", "model"),
           F("With the changes", f"{cmean:.0f} % ({c10:.0f}–{c90:.0f})", "model"),
@@ -1101,9 +1070,9 @@ def build_beats():
           F("Spares only", f"{ONLY['spares'][3]} %", "model"),
           F("Procedures and fixes only", f"{ONLY['procs'][3]} %", "model")])
     beat("What the cap changes for service",
-         f"Under the cap, FT-1 is bought without much that the study leaned on: no layer camera, no window "
-         f"thermocouples, no percent oxygen sensor, no bump-test kit, no input per interlock contact, no UPS, no "
-         f"Windows PC. Each waits on the later list, {say_money(LATER_HW)} of hardware in all.",
+         "Under the cap, FT-1 is bought without much the study leaned on: no layer camera, no window "
+         "thermocouples, no percent oxygen sensor, no input per interlock contact, no UPS, and few spares. Each "
+         f"waits on the later list, {say_money(LATER_HW)} of hardware in all.",
          lst("Waiting under the cap (PR 562's budget-35k/out/later.csv)",
              [("No layer camera: the spread is judged by eye", "MON1", "source"),
               ("No window-ring, beam-tube or box-air thermocouples", "MON6", "source"),
@@ -1117,23 +1086,8 @@ def build_beats():
          [F("Bought now (PR 562)", money(NOW_TOTAL), "source"), F("Under the cap by", money(HEADROOM), "source"),
           F("Merged base", f"{money(BASE_TOTAL)}, {money(CAP - BASE_TOTAL)} under", "source"),
           F("Later lines", f"{N_LATER}", "source"), F("Cap", money(CAP), "source")],
-         prs=[562, 510], min_s=9)
-    beat("The study's changes, under the cap",
-         "The service plan assumes the study's changes. Under the cap, the software ones are now written in open "
-         "pull requests, and the procedures are drafted, but most spares and every gauge wait. Where a step needs "
-         "one, a red banner says so.",
-         lst("The study's changes, and where they stand",
-             [("Spares on the shelf", f"{SLIDES_NOW} slides, {N_SC_BOARDS - 1} scan boards", "source"),
-              ("HEPA pressure-drop transmitter (G4b)", f"${G4B_PRICE}, later", "source"),
-              ("Box-pressure transmitter (G6b)", f"${G6B_PRICE}, later", "estimate"),
-              ("A pressure transducer on the cylinder (G2d)", f"${G2D_PRICE}, later", "source"),
-              ("Hold and resume, stroke and re-home checks in ftctl", "written (PR 510)", ""),
-              ("Filter change, incident and service procedures", "drafts (PR 505)", ""),
-              ("Three trained operators", "20–40 person-hours", "estimate")]),
-         [F("All the changes, study", "$9,500–24,000", "estimate"), F("Spares, study", "$6,000–12,000", "estimate"),
-          F("Left under the cap", money(HEADROOM), "source"), F("Status", "mostly later")],
          gap="Not bought under the cap: most of the study's spares and all of its gauges (budget-35k, PR 562)",
-         prs=[562, 510, 505, 517], min_s=8)
+         prs=[562, 510], min_s=9)
 
     # ---------------------------------------------------------------------------------------------- schedule
     sec("Scheduled service")
@@ -1163,9 +1117,9 @@ def build_beats():
          gap="Not in the budget's total: the box gauge the HEPA's drop is read on (PR 506; PR 517 §3.3)",
          prs=[506, 517], min_s=8)
     beat("Daily: shut down, and prove the chain",
-         "Before the day's work, with the laser off, the proof test opens the E-stop, the key, the lid and the beam "
-         "tube one at a time. A stuck contact in a series chain shows only when its own device is opened. At the "
-         "end of the day: laser keyed off, argon closed, powder in closed metal cans.",
+         "With the laser off, the daily proof test opens the E-stop, the key, the lid and the beam tube one at a "
+         "time: a stuck contact shows only when its own device opens. At day's end: laser keyed off, argon closed, "
+         "powder in closed cans.",
          v4(4, "Lid interlock: Omron D4NS-2CF", "Lid interlock key", caption="The lid switch and its key (v4)"),
          [F("Proof test", "commission.chain_proof_test"), F("Time", dm["L3"], "estimate"),
           F("Interval", "daily, laser off", "source"), F("End of day", dm["X2, G5"], "estimate"),
@@ -1173,9 +1127,9 @@ def build_beats():
 
     sec("Every build: before")
     beat("Before each build: a fresh cover slide",
-         f"Before every build, fit a clean cover slide under the window. Clean the old one with isopropanol, hold "
-         f"it to a light, and scrap it if it's pitted or burned. The cap buys {SLIDES_NOW} slides with the window, "
-         f"not the plan's twenty. The audit's rule: replace a slide that loses more than {SLIDE_LOSS} percent.",
+         "Before every build, fit a clean cover slide under the window. Clean the old one with isopropanol, hold "
+         f"it to a light, and scrap it if pitted or burned, or if it loses over {SLIDE_LOSS} percent. The cap buys "
+         f"{SLIDES_NOW} slides, not the plan's twenty.",
          v4(4, "Cover slide, Ø101.6", caption="The cover slide goes into its holder under the window (v4)", lead=0.5),
          [F("Part", "Ø100 × 1 mm fused-silica slide", "source"), F("Bought now", f"{SLIDES_NOW}, with the window (L8b)", "source"),
           F("The plan's stock", "20 slides, $24.50–30.00 each", "source"), F("Replace above", f"{SLIDE_LOSS} % loss", "estimate"),
@@ -1189,9 +1143,9 @@ def build_beats():
           F("Tool", "1.3 mm hex key", "source"), F("Time", "2 min", "estimate"),
           F("Stock", "$20–50 a length", "estimate"), F("Guards against", "R1, R2", "source")])
     beat("Before each build: clear the piston gap",
-         f"Vacuum the gap around the plate, then run the piston through a full stroke. The screw piston has a "
-         f"magnetic scale on its platen: if the platen lags the step pulses by more than {SP_WARN:g} micrometers, "
-         f"fines are dragging in the 0.1 millimeter gap.",
+         "Vacuum the gap around the plate, then run the piston through a full stroke. If the screw piston's "
+         f"magnetic scale lags the step pulses by over {SP_WARN:g} micrometers, fines are dragging in the 0.1 "
+         "millimeter gap.",
          v4(5, "Well block, Ø40.00 bore", "Fibreglass rope wiper", caption="The shallow Ø40: its plate, well block "
             "and rope wiper (v4)"),
          [F("Gap", "0.1 mm radial", "source"), F("Scale lag: warn", f"{SP_WARN:g} µm", SP_WARN_T),
@@ -1199,8 +1153,8 @@ def build_beats():
           F("Time", "5 min", "estimate"), F("Guards against", "P1", "source")], prs=[510])
     beat("Before each build: dried powder, dose set for the lot",
          "Load powder from a dried lot, sealed until now, and log its time in air: for aluminum, water matters "
-         "more than oxygen. Under the cap it's loaded in an argon-flushed glove bag, not a glovebox. The hopper's "
-         "dose is calibrated for each lot.",
+         "more than oxygen. Under the cap it's loaded in an argon-flushed glove bag, and the hopper's dose is "
+         "calibrated for each lot.",
          lst("Powder for this build",
              [("Dried in the vacuum oven, overnight, ahead of time", "", ""),
               ("Sealed until now; time in air logged", "", ""),
@@ -1210,9 +1164,9 @@ def build_beats():
          [F("Time", "5 min", "estimate"), F("Drying", "overnight, ahead of time"),
           F("Calibration", "commission.dose_calibration"), F("Guards against", "H1, H2", "source")])
     beat("Before each build: the one argon cylinder",
-         f"FT-1 has one cylinder of its own. Read the regulator's inlet gauge: a full one holds {CYL_FULL[0]} "
-         f"standard cubic meters, and a shallow build takes up to {B_D40['std_m3_full'][1]:g}. If what's left won't "
-         f"cover the build plus 30 percent, change the cylinder before the build, never during it.",
+         f"FT-1 has one cylinder of its own. A full one holds {CYL_FULL[0]} standard cubic meters; a shallow build "
+         f"takes up to {B_D40['std_m3_full'][1]:g}. If the inlet gauge says what's left won't cover the build plus "
+         "30 percent, change it before the build, never during.",
          v4(5, "Unpack: Local gas supplier", caption="Argon arrives from the local gas supplier (v4; FT-1 now has "
             "one cylinder)"),
          [F("Full", f"{CYL_FULL[0]} std m³", "source"), F("Usable to 200 psig", f"about {CYL_FULL[1]} std m³", "model"),
@@ -1222,10 +1176,10 @@ def build_beats():
          gap="Not bought under the cap: a transducer on the cylinder; the gauge is read by eye",
          prs=[505, 517, 561, 562])
     beat("Before each build: the chiller, under 3.5 bar",
-         f"Start the chiller and check it flows before the laser comes on. The used laser takes {IPG_BAR.replace('-', ' to ')} "
-         f"bar. The chiller's pump can push past that near shut-off, so pull request 500 puts a ball-valve bypass "
-         f"across the chiller, set to {BYPASS_SET} bar on its own gauge. The relief valve waits on the later list: "
-         f"before the laser is ever connected, dead-head the pump into a gauge.",
+         "Start the chiller and check it flows before the laser comes on. The used laser takes "
+         f"{IPG_BAR.replace('-', ' to ')} bar; the pump can push past that, so pull request 500 adds a bypass, set "
+         f"to {BYPASS_SET} bar. With no relief valve yet, dead-head the pump into a gauge before the laser is first "
+         "connected.",
          img("chiller-pressure.png"),
          [F("Chiller", f"TEYU CW-6000DN, bought now, {money(CHILLER_PRICE)}", "source"),
           F("Set point", f"{CHILLER_C:g} °C, constant mode", CHILLER_C_T),
@@ -1242,9 +1196,8 @@ def build_beats():
          [F("Bead-blasted", "about 0.04 W back", "model"), F("As-machined or ground", "0.2–2 W back", "model"),
           F("Time", "1 min", "estimate"), F("Guards against", "L2", "source")])
     beat("Before each build: the right module, plugged in",
-         "Three build modules share one screw drive. Each module's plug carries an ID resistor that the Pi reads: "
-         "if it doesn't name the recipe's module, the run stops with a module mismatch before anything moves or "
-         "heats. The tall module also refuses a well hotter than its seals allow.",
+         "Three build modules share one screw drive. Each module's plug carries an ID resistor the Pi reads: if it "
+         "doesn't match the recipe, the run stops with a module mismatch before anything moves or heats.",
          img("drive-below.png", caption="The tall Ø40 module and the BYU screw drive from below (PR 562's CAD)"),
          [F("Shallow Ø40", f"{ID['d40']}Ω", "source"), F("Its Ø25 sleeve", f"{ID['d25']}Ω", "source"),
           F("T3", f"{ID['t3']}Ω", "source"), F("Tall Ø40", f"{ID['v40']}Ω", "source"),
@@ -1252,8 +1205,8 @@ def build_beats():
           F("Tall module's limit", f"{SEAL_C} °C set point", "source")], prs=[562])
     beat("Arming: what the supervisor checks",
          "At arming, the supervisor checks the safety relay and the laser's status, and won't arm on a "
-         "back-reflection alarm. Open pull request 510 gives each contact its own input, so a trip names the open "
-         "one, but that input module is a later line: as bought, it says only that the chain is open.",
+         "back-reflection alarm. Pull request 510 can name which contact is open, but its input module waits: as "
+         "bought, it says only that the chain is open.",
          lst("At arming (automatic)",
              [("Safety relay closed: E-stop, lid, beam tube, key, 4 thermal switches", "SAFETY_OK", "source"),
               ("Laser supply on, no fault bits", "STA word", "source"),
@@ -1265,10 +1218,9 @@ def build_beats():
          gap="Later under the cap: the input module (io-list P-10), so ftctl can't yet name the open contact",
          prs=[510, 562])
     beat("The purge: a pressure-decay check, then O₂",
-         f"Close the vent at plus 10 millibar and watch the pressure for 60 seconds; a fast decay means a leak, "
-         f"likely the door gasket. With no percent oxygen sensor, the trace cell opens on time, {TRACE_OPEN} seconds "
-         f"in. The box must fall under {O2_START:,.0f} parts per million. On the tall module, three strokes flush "
-         f"the tube.",
+         "Close the vent at plus 10 millibar and watch the pressure for 60 seconds: a fast decay means a leak, "
+         f"likely the door gasket. The trace cell opens on time, {TRACE_OPEN} seconds in, and the box must fall "
+         f"under {O2_START:,.0f} parts per million.",
          lst("Purge, before every build",
              [("Vent closed at +10 mbar, watch 60 s", "decay check", "estimate"),
               ("Trace cell opens on time (no percent sensor)", f"{TRACE_OPEN} s", "source"),
@@ -1284,9 +1236,9 @@ def build_beats():
 
     sec("Every build: during and after")
     beat("During the build: what stops it",
-         f"While it builds, the supervisor stops on high oxygen, a stage fault, lost cooling, or a stroke that "
-         f"drags. Every {RH_EVERY} layers it sends the recoater to its home sensor to see if it lost steps. "
-         f"With no layer camera, nobody checks the spread but the operator's eye.",
+         "While it builds, the supervisor stops on high oxygen, a stage fault, lost cooling, or a stroke that "
+         f"drags, and every {RH_EVERY} layers it checks the recoater for lost steps. With no layer camera, only the "
+         "operator's eye checks the spread.",
          lst("Watched while it builds",
              [("Box O₂ while scanning: abort above", f"{O2_TRIP:,.0f} ppm", O2_TRIP_T),
               ("Piston: the scale's lag, stop at", f"{SP_STOP:g} µm", SP_STOP_T),
@@ -1300,9 +1252,9 @@ def build_beats():
          gap="Later under the cap: the layer camera (MON1) and the window-ring thermocouple (MON6)", prs=[500, 510])
     am = {r[1]: r[2] for r in P_AFTER}
     beat("After the build: cool, recover, wipe down",
-         "After the build, the plate cools under argon before air comes in. With no percent sensor, the lid opens "
-         "after a timed air purge. Sieve the powder in the glove bag or with a respirator, never blow it off with "
-         "compressed air, and wipe the box down wet.",
+         "After the build, the plate cools under argon, and the lid opens after a timed air purge. Sieve the "
+         "powder in the glove bag or with a respirator, never clear it with compressed air, and wipe the box down "
+         "wet.",
          lst("After every build (maintenance plan, under the cap)",
              [("Cool under argon; log the HEPA's drop", am["G1"], ""),
               ("Recover and sieve the powder: glove bag, or a respirator and gloves", am["H1, X2"], "estimate"),
@@ -1336,9 +1288,9 @@ def build_beats():
               ("Count the spares; reorder anything used", "5 min", "estimate"),
               ("If software changed: a fresh image of the Pi's card", "15 min", "source")]
     beat("Weekly, or every 10 builds",
-         "Weekly, or every ten builds: inspect the window's top face, the door gasket, the module's rod seals, the "
-         "fiber's route and the chiller's water level. Zero the analyzer, plot the filter's rise, count the "
-         "spares, and if any software changed, image the Pi's card.",
+         "Weekly, or every ten builds: inspect the window, the door gasket, the rod seals, the fiber's route and "
+         "the chiller's water. Zero the analyzer, plot the filter's rise, count the spares, and image the Pi's "
+         "card if software changed.",
          lst("Weekly, or every 10 builds", weekly),
          [F("Time", rng(*T_WEEKLY, "min"), "estimate"), F("Clean HEPA", "about 0.25 kPa", "source"),
           F("Card images", "to the lab's cloud storage, last two kept", "source"),
@@ -1375,8 +1327,7 @@ def build_beats():
          prs=[562])
     beat("Every six months: the analyzer and the chiller",
          "Every six months, span-check the trace analyzer against a certified gas, and change the chiller's "
-         "coolant and filter to its maker's schedule. Gas monitoring has now priced the span gas and a spare cell; "
-         "both wait. At a year, the downtime log replaces the model's estimates.",
+         "coolant and filter to its maker's schedule. The span gas and a spare cell are now priced; both wait.",
          lst("Every six months, and at a year",
              [("Trace analyzer: span check, 500 ppm O₂ in N₂ (G5b)", "6 months", "source"),
               ("Span gas and its regulator", f"{G5B[0]} + {G5B[1]}", "source"),
@@ -1387,10 +1338,9 @@ def build_beats():
          [F("Span gas", "before the first span check", "source"), F("Time", "not given", "gap"),
           F("Guards against", "G3, C1", "source")], prs=[500, 517])
     beat("The filter change: when",
-         f"The filter is changed by its pressure drop, not the calendar. No rated final drop is published, so gas "
-         f"monitoring sets it from the box's relief: change at a rise of {CHG_D40} millibar on the Ø40 bed, "
-         f"{CHG_T3} on the T3, or after {HEPA_BUILDS} builds the first time. It holds aluminum condensate that can "
-         f"ignite in air.",
+         "The filter is changed by its pressure drop, not the calendar. With no rated final drop published, gas "
+         f"monitoring sets one from the box's relief: a rise of {CHG_D40} millibar on the Ø40 bed, {CHG_T3} on the "
+         f"T3, or {HEPA_BUILDS} builds the first time.",
          v4(5, "Exhaust HEPA filter on its cradle: laid out", "Exhaust HEPA filter on its cradle: onto",
             caption="The exhaust HEPA filter on its cradle (v4)"),
          [F("Change, Ø40 bed", f"a rise of {CHG_D40} mbar", "model"), F("Warn, Ø40 bed", f"a rise of {WARN_D40} mbar", "model"),
@@ -1398,9 +1348,10 @@ def build_beats():
           F("Element's own limit", f"a {SOLBERG} rise", "estimate"), F("Element", f"${ELEMENT}", "source")],
          prs=[505, 517])
     beat("The filter change: the procedure",
-         f"The procedure is now drafted. Two trained people, the cylinder closed and tagged, the cabinet locked "
-         f"out. Full-face respirators. The housing is opened in the argon-flushed glove bag, and the element goes "
-         f"straight into about {OIL_L} liters of mineral oil, with everything bonded to ground. Never water.",
+         "The element's aluminum condensate can ignite in air. The drafted procedure: two trained people in "
+         "full-face respirators, the cylinder closed and tagged, the housing opened in the argon-flushed glove "
+         f"bag, and the element straight into about {OIL_L} liters of mineral oil, all bonded to ground. Never "
+         "water.",
          rimg(f"{FT}/img/gas-vacuum/exploded-exhaust-ft-1.png",
               caption="The exhaust train: the element leaves through the housing's lid"),
          [F("People", "2, trained to level D", "source"), F("Time", f"{HEPA_TIME} once practiced", "estimate"),
@@ -1411,9 +1362,9 @@ def build_beats():
     # ---------------------------------------------------------------------------------------------- the new parts
     sec("Servicing the new parts")
     beat("The screw drive: keep the plate level",
-         f"Under the bench, one BYU-built screw drive moves all three modules, {STROKE} millimeters of stroke on two "
-         f"rails. The audit flags the rails: ordinary class C rails could change the plate's tilt by {TILT_C} "
-         f"micrometers over a 15 millimeter build. Check it with a dial indicator at four heights.",
+         f"Under the bench, one BYU-built screw drive moves all three modules, {STROKE} millimeters on two rails. "
+         f"The audit flags them: class C rails could tilt the plate {TILT_C} micrometers over a 15 millimeter "
+         "build. Check with a dial indicator at four heights.",
          img("drive-section-top.png", caption="The tall Ø40 module and the screw drive, top of the stroke (PR 562)"),
          [F("Stroke", f"{STROKE} mm", "source"), F("Between hard stops", f"{HARD_STOPS} mm", "model"),
           F("Tilt change, class C rails", f"{TILT_C} µm over 15 mm", "source"),
@@ -1431,26 +1382,25 @@ def build_beats():
           F("Port plates", "2 Ø6 dowels, 4 × M5", "source"), F("Vacuum", "NFPA 484, for metal dust", "source"),
           F("Then", "ID check, home, purge, flush")], prs=[562])
     beat("The module's seals: FKM, good to 200 °C",
-         f"Where each module passes the box floor, FKM O-rings seal it. On the tall module the tube runs nearly as "
-         f"hot as the well, so its seals reach {SEAL_RANGE.replace('-', ' to ')} degrees at a {SEAL_C} degree well. "
-         f"ftctl refuses a hotter recipe for it. Inspect the seals at every swap.",
+         "FKM O-rings seal each module where it passes the box floor. The tall module's tube runs nearly as hot as "
+         f"its well, so its seals reach {SEAL_RANGE.replace('-', ' to ')} degrees, and ftctl refuses a hotter "
+         "recipe. Inspect the seals at every swap.",
          img("module-seals.png", caption="Port plate T, the tube and the gland cap (PR 562's section)"),
          [F("Seal rating", f"FKM, {SEAL_C} °C", "source"), F("Tall module's seals", f"{SEAL_RANGE} °C", "model"),
           F("Hotter recipe", "MODULE_MISMATCH", "source"), F("Higher, later", "FFKM, not priced", "gap"),
           F("Spare seals", "none bought; the sets in the module lines")], prs=[562])
     beat("The tall module's tube runs hot",
-         f"The tall module's tube is one piece with its 200 degree well top, so it sits at "
-         f"{TUBE_C.replace('-', ' to ')} degrees along its length and draws {TUBE_W.replace('-', ' to ')} watts. "
-         f"It gets four well-top heaters, a thermocouple for each zone and a guard under the box. Touch nothing "
-         f"there until it has cooled.",
+         f"That tube is one piece with the 200 degree well top: it sits at {TUBE_C.replace('-', ' to ')} degrees "
+         f"and draws {TUBE_W.replace('-', ' to ')} watts, with four well-top heaters and a guard under the box. "
+         "Touch nothing there until it has cooled.",
          rimg(f"{FT}/img/cad-ft-1-bed-d40.png", caption="FT-1's Ø40 bed in the box (CAD)"),
          [F("Tube", f"{TUBE_C} °C", "model"), F("Heat it draws", f"{TUBE_W} W", "model"),
           F("Well-top heaters", "4 × 50 W", "source"), F("Guard", "on the tube, under the box", "source"),
           F("Thermocouples", "one each zone", "source")], prs=[562])
     beat("The cross-flow nozzle and collector",
-         "Each width has its own slot nozzle and collector. The T3's nozzle spreads its argon through thirty small "
-         "holes and three fine screens, and the collector draws through a baffle, so condensate and fines can "
-         "clog them. Look at both at every swap, and before the T3 builds. No procedure says how to clean them yet.",
+         "Each bed width has its own slot nozzle and collector. The T3's nozzle feeds its argon through thirty "
+         "small holes and three fine screens, and condensate and fines can clog them. Look at both at every swap; "
+         "no procedure says how to clean them yet.",
          rimg(f"{FT}/analysis/out/cfd/cross_box_section.png",
               caption="The cross-flow over the Ø40 bed, nozzle to collector (CFD, analysis/out/cfd)"),
          [F("Ø40 nozzle", "27 L/min", "source"), F("T3 nozzle", "86 L/min, 120 × 4 mm slot", "source"),
@@ -1460,11 +1410,10 @@ def build_beats():
          gap="Not written yet: when and how to clean the nozzle's screens and the collector's baffle",
          prs=[561, 562])
     beat("The chiller: fill, set, and its alarm",
-         f"The chiller's own service is short. Keep its tank in the green band with distilled water. Set it to "
-         f"constant temperature at {CHILLER_C:g} degrees, never the mode that follows the room. Its alarm contact "
-         f"is wired in series with the head's flow switch, so any chiller alarm stops the laser. Until the laser "
-         f"branch gets its own flow switch, time a bucket fill after any change: at least {FLOW_PASS.split()[0]} "
-         f"liters a minute.",
+         "The chiller's own service is short: distilled water to the green band, constant temperature at "
+         f"{CHILLER_C:g} degrees, never the mode that follows the room. Its alarm is in series with the head's flow "
+         "switch, so any alarm stops the laser. After any plumbing change, time a bucket fill: at least "
+         f"{FLOW_PASS.split()[0]} liters a minute.",
          lst("The chiller (PR 500, install/chilled-water.md §0)",
              [("Fill: distilled water to the level gauge's green band", TANK_L + " tank", "source"),
               ("Mode: constant temperature, not intelligent", f"{CHILLER_C:g} °C", CHILLER_C_T),
@@ -1477,19 +1426,18 @@ def build_beats():
           F("Laser branch switch", "FS-150, later", "source"), F("Heat into the room", CH_HEAT, "source")],
          prs=[500, 510], min_s=9)
     beat("The laser's 208 V circuit and its breaker",
-         f"The laser runs on its own 208 volt circuit, on a {BREAKER.split()[0]} amp two-pole breaker that Facilities "
-         f"is adding, with a lockable disconnect by the machine. On 208 volts both of the laser's terminals are "
-         f"live, so switch it off at that disconnect before opening anything. If the breaker trips, the laser "
-         f"drops out and the supervisor stops on a laser fault: find out why before resetting it.",
+         f"The laser gets its own 208 volt circuit, on a {BREAKER.split()[0]} amp two-pole breaker Facilities is "
+         "adding, with a lockable disconnect by the machine. Lock it off there before opening anything. If the "
+         "breaker trips, the supervisor stops on a laser fault: find out why before resetting it.",
          img("power-single-line-pr500.png", caption="FT-1's power, one line (PR 500's control/diagrams)"),
          [F("Breaker", BREAKER, "source"), F("Laser's current", LASER_A, "estimate"),
           F("Voltage at the laser", V_LASER, "model"), F("Lockout point", "the two-pole disconnect", "source"),
           F("Measure", "at commissioning: 208 V is 4 % over 200 V", "source")],
          gap="Open with Facilities: the circuit is requested, not yet installed (work order of Dec 17)", prs=[500])
     beat("The scan controller board: what fails",
-         f"The scan controller board replaces the Windows PC's card. What can fail on it: the input fuse, a driver "
-         f"or connector, or the Pico 2 itself. Its gate drops within {GATE_STOP.replace('-', ' to ')} after the scan "
-         f"stream stops. The order buys {N_SC_BOARDS} boards, so {N_SC_BOARDS - 1} are spares, each a 10 minute swap.",
+         "The scan controller board replaces the Windows PC's card. What can fail: the input fuse, a driver or "
+         f"connector, or the Pico 2. The order buys {N_SC_BOARDS} boards, so {N_SC_BOARDS - 1} are spares, each a "
+         "10 minute swap.",
          rimg(f"{FT}/control/scan-controller/kicad/renders/hero-iso.png",
               caption="The scan controller board, rev A (KiCad render)"),
          [F("Boards bought", f"{N_SC_BOARDS} assembled (A30)", "source"), F("Swap", "10 min", "estimate"),
@@ -1506,26 +1454,26 @@ def build_beats():
           F("Chip watchdog", f"{WD_MS} ms", "source"), F("Host watchdog", f"{HOST_WD} ms", "source"),
           F("New board", "NAK LIMITS until the limits are written", "source")], prs=[556])
     beat("Falling back to the RTC4",
-         f"If the board misses its January 12 bench gate, the used RTC4 card goes in a Windows PC: a borrowed one, "
-         f"or a refurbished tower bought in {OPTIPLEX[1].replace('-', ' to ')} days. Test the card before its "
-         f"return window closes. Keep that PC off automatic updates: a forced reboot kills a long build.",
+         "If the board misses its January 12 bench gate, the used RTC4 card goes in a Windows PC, borrowed or a "
+         f"refurbished tower bought in {OPTIPLEX[1].replace('-', ' to ')} days. Test the card before its return "
+         "window closes, and keep that PC off automatic updates.",
          v4(3, "PC with the RTC4: SCANLAB RTC4 PCIe board", caption="The used RTC4 card (v4)"),
          [F("RTC4 card", f"bought now: $400 budgeted, {RTC4_ROW} listed", "source"), F("Return window closes", RTC4_WINDOW, "source"),
           F("PC", f"borrowed, or {OPTIPLEX[0]} in {OPTIPLEX[1]} days", "source"),
           F("Windows", "10: SCANLAB's RTC4 package lists 10, 8, 7", "source"),
           F("Forced reboot kills", f"a {REBOOT_KILLS} build", "source")], prs=[556, 561])
     beat("The piston's controller: the files disagree",
-         f"The survey of custom boards puts the screw piston on a new piston and hopper board, whose watchdog stops "
-         f"the pulses if the Pi goes quiet for {PHB_QUIET.replace(' s', ' seconds')}. The budget and ftctl's "
-         f"recovery notes still drive it from a Teensy, reflashed from the Pi. Either way, keep a flashed spare.",
+         "The custom-board survey puts the screw piston on a new piston and hopper board, whose watchdog stops the "
+         f"pulses if the Pi goes quiet for {PHB_QUIET.replace(' s', ' seconds')}. The budget and ftctl still drive "
+         "it from a Teensy. Either way, keep a flashed spare.",
          rimg(f"{FT}/control/custom-pcbs/img/phb-block.png", caption="The piston and hopper board, block diagram "
               "(custom-pcbs)", full=True),
          gap="Files disagree: custom-pcbs' board (5 PCBs, 2 assembled), or the Teensy 4.1 (A11) budget-35k and PR 510 keep",
          prs=[510])
     beat("The used recoater: no encoder",
-         f"The recoater is a used stage with no encoder, so a lost step isn't seen when it happens. Every "
-         f"{RH_EVERY} layers the supervisor drives it to its Hall sensor and measures the drift. Its current is "
-         f"capped, so a blade that meets a curled part slips instead of pushing.",
+         f"The recoater is a used stage with no encoder, so every {RH_EVERY} layers the supervisor drives it to its "
+         "Hall sensor and measures the drift. Its current is capped, so a blade that meets a curled part slips "
+         "instead of pushing.",
          v4(6, "Cord clamp (MK-08)", "Carriage bracket and arm", caption="The cord clamp and the carriage arm on the "
             "recoater stage (v4)"),
          [F("Stage", "used Zaber X-LSM150A, no encoder", "source"), F("Drift: warn", f"{RH_WARN:g} µm", RH_WARN_T),
@@ -1536,9 +1484,8 @@ def build_beats():
     # ---------------------------------------------------------------------------------------------- spares
     sec("Spares under the cap")
     beat("Spares bought now",
-         "Under the cap, few spares are bought. Two cover slides come with the window. The scan controller order "
-         "brings four spare boards, and the used RTC4 card is the scan path's fallback. The rest of the plan's "
-         "spares wait.",
+         f"Under the cap, few spares are bought: {SLIDES_NOW} cover slides with the window, {N_SC_BOARDS - 1} spare "
+         "scan boards, and the used RTC4 card as the fallback. The rest of the plan's spares wait.",
          lst("Spares in the now list",
              [("Cover slides, with the window (L8b)", f"{SLIDES_NOW}", "source"),
               ("Scan controller boards beyond the one fitted (A30)", f"{N_SC_BOARDS - 1}", "source"),
@@ -1567,14 +1514,13 @@ def build_beats():
     a_, at = sp_rows(sp[:10])
     b_, bt = sp_rows(sp[10:])
     beat("The plan's spares: what waits (1 of 2)",
-         "The plan's spares, and where each stands. The optics and the laser wait: a spare window, lens, scan head "
-         "and a second used laser. The card is the one exception, bought now as the fallback.",
+         "The optics and the laser wait: a spare window, lens, scan head and a second used laser. The RTC4 card is "
+         "the one exception, bought now as the fallback.",
          tbl("Spares (1 of 2): the maintenance plan, under the cap", ["Spare", "Qty", "Total", "Under the cap"], a_, at,
              full=True), min_s=11, prs=[510, 517, 562])
     beat("The plan's spares: what waits (2 of 2)",
-         f"Then filters, the fan, an analyzer cell, seals, cord, made parts, heaters, a spare Pi and its card. None "
-         f"is in the now list. The cheapest to bring forward is a second card for the Pi, at {SD_COST.strip('$')} "
-         f"dollars.",
+         "Then filters, the fan, an analyzer cell, seals, cord, made parts, heaters and a spare Pi: none is bought "
+         f"now. The cheapest to bring forward is a second card for the Pi, at {SD_COST.strip('$')} dollars.",
          tbl("Spares (2 of 2): the maintenance plan, under the cap", ["Spare", "Qty", "Total", "Under the cap"], b_, bt,
              full=True), min_s=11, prs=[510, 517, 562])
 
@@ -1589,9 +1535,9 @@ def build_beats():
           F("Laser diodes off", "within 500 ms", "source"), F("Scan board's gate", GATE_STOP, "model"),
           F("Piston controller's watchdog", f"{SP_WD:g} s", SP_WD_T)], prs=[510])
     beat("What the supervisor logs, and where",
-         f"Under the cap the Pi runs the supervisor itself. Events are written line by line, so they survive a "
-         f"crash, and a state file is written after every layer. The build's folder sits on a writable part of the "
-         f"Pi's card and goes to the cloud every {UPLOAD_MIN} minutes.",
+         "The Pi runs the supervisor. Events are written line by line, so they survive a crash, and a state file "
+         "after every layer. The build's folder sits on a writable part of the Pi's card and goes to the cloud "
+         f"every {UPLOAD_MIN} minutes.",
          lst("The build log (PR 510, recovery.md §3.1)",
              [("Events as JSON lines while it runs: survive a crash", "", ""),
               ("/samples: plate, block, O₂, stages ...", f"{len(SAMPLE_FIELDS)} fields", "source"),
@@ -1629,38 +1575,25 @@ def build_beats():
     # ---------------------------------------------------------------------------------------------- ranking
     sec("The faults, ranked")
     rk = sorted(SHORT, key=lambda c: -days(c))
+    unpl = sum(ev(c) for c in SHORT if c != "X3")
+    unpl_c = sum(float(r["events_per_year"]) for (c, s_), r in dbc.items() if s_ == "commercial" and c != "X3")
     beat("The faults, ranked by days down (1 of 2)",
          "FT-1's causes of downtime, ranked by working days down as the study modeled it; the white tick shows "
          "each with the changes. Design faults lead, then the window, operators, the laser and the scan head.",
          img("faults-ranked-1.png"),
-         [F(f"{SHORT[c]}", dd(c), "model") for c in rk[:5]] + [F("Source", "out/downtime_by_cause.csv")], min_s=12)
+         [F(f"{SHORT[c]}", dd(c), "model") for c in rk[:5]] +
+         [F("Unplanned stops, year one", f"{unpl:.0f} vs {unpl_c:.0f} commercial", "model")], min_s=12)
     beat("The faults, ranked (2 of 2)",
          "Further down: the piston, cooling, interlocks, powder, heat, the recoater and power. Small alone; "
          "together, many small faults and the waiting after each keep a machine down.",
          img("faults-ranked-2.png"), [F(f"{SHORT[c]}", dd(c), "model") for c in rk[14:19]], min_s=10)
-    unpl = sum(ev(c) for c in SHORT if c != "X3")
-    unpl_c = sum(float(r["events_per_year"]) for (c, s_), r in dbc.items() if s_ == "commercial" and c != "X3")
-    beat("How often each one happens",
-         f"Counted by events, the most frequent stops are the cover slide, software, planned checks, the blade "
-         f"and short feeds: about {unpl:.0f} unplanned stops in the first year, against {unpl_c:.0f} for a commercial "
-         f"machine.",
-         img("events.png"),
-         [F("Unplanned stops, year one", f"{unpl:.0f} vs {unpl_c:.0f} commercial", "model"),
-          F("Most frequent", f"{SHORT[max(SHORT, key=ev)]}")],
-         min_s=10)
-    beat("The study's own chart",
-         "The study's own chart. On the commercial machine, most of the days down are spent waiting for a visit "
-         "or for parts. FT-1 never waits for a maker's engineer, but as designed it waits longer for parts.",
-         rimg("desktop-lpbf/reliability/img/downtime-by-cause.png",
-              full=True), min_s=8)
 
     # ---------------------------------------------------------------------------------------------- the faults
     sec("1 · First-year design faults")
     beat("1 · First-year design faults",
-         f"The largest single cause is an unbuilt design meeting reality: parts that don't fit or wear too "
-         f"fast, wiring and software fixes. FT-1 now has more BYU-built parts than the study saw: the screw drive, "
-         f"three modules, two boards. The model expects 3 to 10 such faults in year one, about {days('X4'):.0f} "
-         f"working days.",
+         "The largest cause is an unbuilt design meeting reality: parts that don't fit or wear too fast. FT-1 now "
+         f"has more BYU-built parts than the study saw. Expect 3 to 10 such faults, about {days('X4'):.0f} working "
+         "days; after each fix, rerun that part's commissioning check.",
          img("fault-x4.png"),
          [F("How often", rate("X4"), "estimate"), F("Hands-on", f"{fixh('X4')} each", "estimate"),
           F("Remade parts", partsw("X4"), "estimate"), F("Days a year", dd("X4"), "model"),
@@ -1676,31 +1609,11 @@ def build_beats():
                 ["The recoater's speed", f"{RH_V:g} vs 40 mm/s", "spread not as studied", "PW-16"]]
     beat("Risks that would show up as faults",
          "The assumptions audit ranks every load-bearing number by what a wrong one would cost. Seven of its risks "
-         "would reach the operator as faults: argon running out mid-build, interlocks the laser safety officer may "
-         "not accept, the chiller over the laser's limit, the plate tilting on its rails, a sooted slide, the scan "
-         "board, and the slow recoater.",
+         "would reach the operator as faults: argon running out, interlocks the laser safety officer may not "
+         "accept, the chiller's pressure, the rails, soot, the scan board and the recoater's speed.",
          tbl(f"The assumptions audit (PR 561, {N_AUD} rows): risks that become faults",
              ["Assumption", "Value", "If wrong", "Rank or row"], aud_rows,
              ["model", "source", "source", "estimate", "estimate", "gap", "source"], full=True), prs=[561, 562], min_s=12)
-    beat("Design faults: find, fix, restart",
-         "There's no fault code for these: a part binds, cracks, leaks or wears. Keep spares of the made parts "
-         "and shop time booked. After a fix, rerun that part's commissioning check from chapter six.",
-         lst("A design fault",
-             [("Symptom: binds, cracks, leaks, wears, or doesn't work as drawn", "", ""),
-              ("Diagnose: against the CAD and the commissioning ladder", "", ""),
-              ("Fix: a spare made part, or a redraw and a remake", f"{fixh('X4')} hands-on", "estimate"),
-              ("Restart: rerun that part's commissioning check (chapter 6)", "", "")]),
-         [F("Change", f"made-part spares, stock, shop time: {cost('X4')}", "estimate"), F("Worth", gain("X4"), "model"),
-          F("Who", "the people who built it")])
-    beat("Lab-built machines get redesigned",
-         "Other lab-built machines show the pattern: NIST's mirror lost its coating, and Heriot-Watt's rigid "
-         "spreaders jammed. None says how long it was down, so this stays the least certain input.",
-         lst("Redesigned after commissioning (anecdotes.csv)",
-             [("NIST: folding mirror lost its coating", "about 275 °C", "source"),
-              ("Heriot-Watt: rigid spreaders jammed, became a silicone cord", "", ""),
-              ("TU Berlin: vibration motors added to a clogging funnel", "", ""),
-              ("New designs start at 0.15–0.47 of their mature MTBF", "MIL-HDBK-189C", "source")]),
-         [F("Time lost", "not reported", "gap"), F("X4's rate", rate("X4"), "estimate")])
 
     sec("2 · Window, cover slide and lens")
     beat("2 · A sooted cover slide",
@@ -1714,29 +1627,13 @@ def build_beats():
           F("Bimetal backstop", f"{STRAY_C:.0f} °C, bought now", STRAY_T), F("How often", rate("O1"), "estimate")],
          prs=[561])
     beat("Window fouling: diagnose and fix",
-         "Hold the slide to a light after each build. If the parts change, burn a focus ladder before the next "
-         "build. The fix is a fresh slide, in minutes; burned-in spots never clean off. With two slides on hand, "
-         "order more before the second is in.",
+         "Hold the slide to a light after each build; burned-in spots never clean off, so the fix is a fresh "
+         "slide, in minutes. Then purge and burn a focus ladder. A cracked window or a damaged lens has no spare "
+         "under the cap: days to weeks of waiting.",
          img("fault-window.png"),
          [F("Fix", f"{fixh('O1', 'ours_changed')}", "estimate"), F("Days a year", dd("O1"), "model"),
-          F("Worth", gain("O1"), "model"), F("Builds saved", f"{saved('O1'):.1f} per 250 running days", "model"),
-          F("Slides on hand", f"{SLIDES_NOW}", "source")])
-    beat("A cracked window or a damaged lens",
-         "A sooted slide under a parked beam can crack, and spatter can fuse to glass. There's no spare window or "
-         "lens under the cap, so damage means days to weeks of waiting.",
-         rimg(f"{FT}/img/lo-lens.png", caption="The f-theta lens (laser optics CAD)"),
-         [F("Window", "Ø100 × 5 mm, $905", "source"), F("Used lens", "up to $540", "source"),
-          F("Hands-on", fixh("O2"), "estimate"), F("Parts wait, as designed", partsw("O2"), "estimate"),
-          F("Days a year", dd("O2"), "model"), F("Worth", gain("O2"), "model")])
-    beat("Window: restart safely",
-         "To restart: seat the glass, close and purge with the decay check, then burn a 50 watt focus ladder on a "
-         "bead-blasted plate.",
-         lst("Restart after a window fault",
-             [("Seat the slide or window; retaining flange even", "", ""),
-              ("Lid closed; pressure-decay check; purge", f"< {O2_START:,.0f} ppm", O2_START_T),
-              ("Focus ladder on a bead-blasted plate", "50 W", "source"),
-              ("Log the stop: O1 or O2", "", "")]),
-         [F("Window swap", "0.5–2 h", "estimate"), F("Ladder", "50 W, 5 mm lines", "source")])
+          F("Worth", gain("O1"), "model"), F("Slides on hand", f"{SLIDES_NOW}", "source"),
+          F("Window or lens, no spare", f"waits {partsw('O2')}", "estimate")])
 
     sec("3 · The laser and its fiber")
     beat("3 · The laser loses power, or stops",
@@ -1747,9 +1644,9 @@ def build_beats():
           F("Fault", "LASER_FAULT: Error/Ready, STA bits", "source"), F("Days a year", dd("L1"), "model"),
           F("Lost build", kills("L1"), "estimate")])
     beat("The laser: diagnose",
-         "The supervisor logs the laser's status word and error code. Read its hours over the serial port, "
-         "then measure the power into the dump at three settings. Low power with clean optics means the "
-         "source. Check its 208 volt supply too: under 200 volts, ask the maker before running at full power.",
+         "The supervisor logs the laser's status and error code. Read its hours over the serial port, and measure "
+         "the power into the dump at three settings: low power with clean optics means the source. Under 200 volts "
+         "at the supply, ask the maker before running at full power.",
          lst("Diagnosing the laser",
              [("Status word and error code, logged with the fault", "STA, RMEC", "source"),
               ("Hours and firmware over RS-232", "RET, RFV", "source"),
@@ -1767,22 +1664,14 @@ def build_beats():
           F("Swap, with a spare", fixh("L1", "ours_changed"), "estimate"), F("Worth", gain("L1"), "model"),
           F("Under the cap", "no spare laser", "source")], prs=[562])
     beat("Back reflection into the fiber",
-         "Light reflected back up the fiber can burn the collimator. The head sits 30 millimeters off center, "
-         "so a level plate's reflection misses. The supervisor polls the laser's back-reflection bit five "
-         "times a second.",
+         "Light reflected back up the fiber can burn the collimator. The head sits 30 millimeters off center, so a "
+         "level plate's reflection misses; the supervisor polls the back-reflection bit five times a second. After "
+         "a stop, inspect the plate and the layer, then restart at 50 watts.",
          v4(3, "Collimator", None, caption="The collimator on the process fiber (v4)", lead=0.5),
          [F("Head offset", "30 mm", "source"), F("On axis it could return", "up to 342 W", "model"),
           F("Polled", "5 Hz while scanning", "source"), F("Fault", "BACK_REFLECTION: never held", "source"),
-          F("Days a year", dd("L2"), "model")], prs=[510])
-    beat("After a back-reflection stop",
-         "After a back-reflection stop, inspect the plate and the layer before anything else, then the fiber "
-         "and the collimator. Restart with 50 watt lines. Whether this laser trips on back reflection, and at what "
-         "level, is still a question for its maker.",
-         rimg(f"{FT}/img/lo-collimator.png", caption="The collimator (laser optics CAD)"),
-         [F("Plate", "bead-blasted, level or leaning away"), F("Fiber bend", "≥ 200 mm moving, 100 mm static", "source"),
-          F("First lines", "50 W, watching the bit", "source"), F("Worst non-flat return", "4.4–4.65 W into the core", "model"),
-          F("Ask IPG", "the trip level, by serial number")],
-         gap="Open with IPG: the back-reflection trip level of this unit (PR 561, LAS-18 and LAS-19)", prs=[561])
+          F("First lines after a stop", "50 W, watching the bit", "source"), F("Days a year", dd("L2"), "model")],
+         gap="Open with IPG: the back-reflection trip level of this unit (PR 561, LAS-18 and LAS-19)", prs=[510, 561])
 
     sec("4 · The scan head and its controller")
     beat("4 · The scan head and its controller",
@@ -1794,31 +1683,22 @@ def build_beats():
           F("How often", rate("O3"), "estimate"), F("Faults", "SCANNER_FAULT, RTC_ERROR", "source"),
           F("Drift seen elsewhere", "53–68 µm in a build", "source")], prs=[556])
     beat("Scan head: diagnose and fix",
-         "Read the head's status through the board, check its 15 volt supplies on a current-limited bench "
-         "supply, then try the spare cable. As designed, a failed head waits 5 to 30 days for a used one, and the "
-         "cap buys no spare head.",
+         "Read the head's status through the board, check its 15 volt supplies, then try the spare cable. A failed "
+         "head waits 5 to 30 days for a used one; the cap buys no spare. After a swap, load the correction and "
+         "burn a grid before any build.",
          img("fault-scanhead.png"),
          [F("Recalibration", "4–16 h", "estimate"), F("Wait, as designed", partsw("O3"), "estimate"),
           F("Spare head, card, cable", cost("O3"), "estimate"), F("Days a year", dd("O3"), "model"),
           F("Worth", gain("O3"), "model")])
     beat("The scan board's own faults",
          f"The board reports its own faults: the host went quiet for {HOST_WD} milliseconds, the interlock opened, "
-         f"the frame stream ran dry, or the chip's watchdog fired. Each drops the gate. A latched fault clears only "
-         f"once its cause is gone, and then the board must be armed again.",
+         "the frame stream ran dry, or its watchdog fired. Each drops the gate, and a latched fault clears only "
+         "once its cause is gone. None of this has run on hardware yet.",
          rimg(f"{FT}/control/scan-controller/kicad/renders/block-permit.png",
               caption="The board's permit block: the latch a person resets (KiCad render)"),
          [F("Fault codes", f"{len(SC_FAULTS)}", "source"), F("For example", ", ".join(SC_FAULTS[:3]), "source"),
           F("Host watchdog", f"{HOST_WD} ms", "source"), F("Chip watchdog", f"{WD_MS} ms", "source"),
           F("On a stop", "gate off, power 0, galvos hold", "source"), F("Latched", "RESET_FAULT, then ARM", "source")],
-         prs=[556])
-    beat("Scan head: restart",
-         "After a swap, load the correction, check the guide laser on the target, burn a grid on a witness "
-         "plate, and correct it before any build. The Pico 2 controller that the first cut lacked is now written, "
-         "but it hasn't run on hardware.",
-         rimg(f"{FT}/control/scan-controller/kicad/renders/block-head.png",
-              caption="The board's head block: RS-422 drivers to the XY2-100 port (KiCad render)"),
-         [F("Head status", "power OK, temperature OK"), F("Then", "correction, guide laser, grid"),
-          F("Monthly", "grid on a witness plate"), F("Firmware tests", "simulated only", "source")],
          gap="Not run on hardware yet: the Pico 2 XY2-100 controller (PR 556); the Jan 12 bench gate decides",
          prs=[556])
 
@@ -1856,74 +1736,37 @@ def build_beats():
           F("Mid-build change", "OPERATOR_HOLD", "source"), F("How often, as designed", rate("G5"), "estimate")],
          gap="Not bought under the cap: a cylinder transducer or a changeover; a second cylinder needs EHS's OK",
          prs=[505, 510, 561, 562])
-    beat("Gas: restart safely",
-         f"To restart after a gas fault: close the lid, run the decay check, and purge to under {O2_START:,.0f} "
-         f"parts per million. After a room alarm, nobody goes back in until every sensor has read at least "
-         f"{REENTRY_PCT} percent for {REENTRY_MIN} minutes.",
-         lst("Restart after a gas fault",
-             [("Room O₂: re-entry only at or above", f"{REENTRY_PCT} % for {REENTRY_MIN} min", "source"),
-              ("Room alarm below", f"{ROOM:.1f} %", ROOM_T),
-              ("Lid closed; pressure decay at +10 mbar for 60 s", "", ""),
-              ("Purge; the trace cell opens on time", f"{TRACE_OPEN} s", "source"),
-              ("Box O₂ under", f"{O2_START:,.0f} ppm", O2_START_T)]),
-         [F("Room alarm", "closes the argon in hardware", "source"), F("Re-entry", "EHS's call (EHS-O6)", "source")],
-         prs=[505, 562])
 
     sec("6 · The Pi, the boards and the software")
     beat("6 · The Pi, the boards and the software",
          "Under the cap there's no PC: the Raspberry Pi runs the supervisor, with the scan board and the piston's "
-         "controller on USB. A crash, a lost link or a worn SD card stops the build: 10 to 40 times in year one, in "
-         "the study's model.",
+         "controller on USB. A crash, a lost link or a worn SD card stops the build, 10 to 40 times a year in the "
+         "study.",
          rimg(f"{FT}/control/scan-controller/enclosure/img/enclosure-inside.png",
               caption="The scan controller board in its die-cast box (enclosure CAD)"),
          [F("How often", rate("S1"), "estimate"), F("Faults", "IO_LINK_LOST, RTC_ERROR, INTERNAL_ERROR", "source"),
           F("Pi link lost after", "2 s", "source"), F("Days a year", dd("S1"), "model"),
           F("Computers", "Pi 5, Pico 2, the piston's controller", "source")], prs=[510])
     beat("Software stops: diagnose and fix",
-         "Start from the event log, which survives a crash. If the node stopped, its service restarts. If the Pi "
-         "won't boot, swap in the spare card, then the spare Pi. The recovery procedure now exists: card images, "
-         "a read-only root, the spares. The spares themselves wait.",
+         "Start from the event log, which survives a crash. If the Pi won't boot, swap in the spare card, then the "
+         "spare Pi; both wait under the cap. Inside the hold limits, resume from the state file; if the card died, "
+         "end the build.",
          img("fault-software.png"),
          [F("Spare card", f"5 min swap, {SD_COST}, later", "source"), F("Spare Pi", f"{PI_SWAP}, {PI_COST}, later", "source"),
           F("Images", "after any software change", "source"), F("Hands-on", fixh("S1"), "estimate"),
           F("Worth", gain("S1"), "model")],
          gap="Later under the cap: the spare SD card and the spare Pi (recovery.md, PR 510)", prs=[510])
-    beat("Software: restart",
-         "After a software stop, restart the Pi and check its data partition is mounted. If the build was inside "
-         "the hold limits, the resume command takes it up from its state file. If the card died, end the build: "
-         "the spare card's state is older than the build.",
-         lst("Restart after a software stop (recovery.md §6)",
-             [("Read the fault and the last events in the build's log", "", ""),
-              ("Node down: its service restarts; else power-cycle the Pi", "", ""),
-              ("Won't boot: the spare card, then the spare Pi", "", ""),
-              ("Check the data partition is mounted", "", ""),
-              ("Inside the hold limits: resume from the state file", f"{hold_h:.0f} h", HOLD_TO_T),
-              ("Card died: end the build; don't resume from the cloud copy", "", ""),
-              ("The piston's controller: replug, else reflash from the Pi", "", "")]),
-         [F("Licenses, IT (S2)", dd("S2"), "model"), F("Builds saved, control changes", f"{saved('S1'):.1f} per 250 d", "model")],
-         prs=[510], min_s=8)
 
     sec("7 · The filter")
     beat("7 · The filter clogs",
-         f"As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises. Under the cap "
-         f"no gauge reads the filter alone, so read the box's own rise at the build's flow, and change at a rise of "
+         "As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises. With no gauge "
+         "on the filter alone, read the box's rise at the build's flow, and change it by the procedure at "
          f"{CHG_D40} millibar on the Ø40 bed.",
          img("fault-filter.png"),
          [F("Changes, as designed", rate("G1"), "estimate"), F("Days a year", dd("G1"), "model"),
           F("Gauge (G4b)", f"${G4B_PRICE}, later", "source"), F("Change at a rise of", f"{CHG_D40} mbar (Ø40)", "model"),
           F("Worth", gain("G1"), "model")],
          gap="Not bought under the cap: a pressure-drop gauge across the HEPA (G4b, PR 517)", prs=[505, 517])
-    beat("The filter: fix and restart",
-         "Change the element by the procedure, with the box idle and the line bled. Restart with a purge and the "
-         "decay check, and log the new element's reading to plan the next change.",
-         lst("Change and restart (PR 505, P-08a)",
-             [("Box idle; cylinder closed and tagged; line bled; cabinet locked out", "", ""),
-              ("Two people at level D; full-face respirators; bonded to ground", "2", "source"),
-              ("Opened in the glove bag; the element straight into mineral oil", f"{OIL_L} L", "source"),
-              ("New element; log its clean reading and the box's p₀", "", ""),
-              ("Purge from air, with the decay check", "", "")]),
-         [F("Change", HEPA_TIME, "estimate"), F("Element", f"${ELEMENT}", "source"),
-          F("Never", "water on the element")], prs=[505, 517])
 
     sec("8 · People and lockouts")
     beat("8 · No trained operator free",
@@ -1959,51 +1802,32 @@ def build_beats():
           F("Days a year", dd("P1"), "model"), F("Lost build", kills("P1"), "estimate")], prs=[510, 562])
     beat("The piston: diagnose and fix",
          "Read the scale's lag over the build, then cool the bed, vacuum the gap, and check the wiper and the "
-         "module's seals. Repeat the hot piston test: ten strokes at 200 degrees, then strokes at less and less "
-         "motor current until it stalls.",
+         "seals. Repeat the hot piston test, ten strokes at 200 degrees, then plug the module in, let the Pi read "
+         "its ID, and home the drive hot.",
          img("fault-piston.png"),
          [F("Cleaning", fixh("P1"), "estimate"), F("Hot test", "10 strokes at 200 °C", "source"),
           F("Drive's thrust", f"{SP_THRUST:g} N, usable", "model"), F("Margin in simulation", "4× on 100 N", "model"),
           F("Spare plate + well block", cost("P1"), "estimate")], prs=[510])
-    beat("The piston: restart",
-         "Plug the module back in and let the supervisor read its ID. The screw drive homes up to its top switch "
-         "after the recoater is clear; home it hot, so its zero is at working temperature. A stall usually scraps "
-         "the build.",
-         img("drive-below.png", caption=f"The drive from below: the motor hangs under the bench's {OPENING} opening (PR 562)"),
-         [F("ID check", "MODULE_MISMATCH", "source"), F("Homes", "up, after the recoater", "source"),
-          F("Hot test", "10 strokes", "source"), F("A stall scraps the build", kills("P1"), "estimate"),
-          F("Builds saved, change", f"{saved('P1'):.1f} per 250 d", "model")], prs=[510, 562])
 
     sec("10 · Cooling: the chiller")
     beat("10 · The chiller stops, or pushes too hard",
-         f"The laser and the scan head are water-cooled, now from a chiller beside the machine, not the building's "
-         f"water. If it stops, the laser stops: safe, but the build is lost or held. If its pump pushes past "
-         f"{IPG_BAR.split('-')[1]} bar, it can harm the used laser, which is why the bypass is there.",
+         "The laser and the scan head are cooled by a chiller beside the machine, not the building's water. If it "
+         "stops, the laser stops: safe, but the build is lost or held. If its pump pushes past "
+         f"{IPG_BAR.split('-')[1]} bar, it can harm the used laser; hence the bypass.",
          img("chiller-pressure.png"),
          [F("Chiller", "TEYU CW-6000DN", "source"), F("Heat into the room", CH_HEAT, "source"),
           F("Fault", "COOLING_FAULT: may hold", "source"), F("Ride-through", "not computed for the chiller", "gap"),
           F("Days a year, as studied", dd("C1"), "model")], prs=[500, 510, 561])
     beat("Cooling: diagnose and fix",
-         "The supervisor sees one input for the whole cooling string: the head's flow switch and the chiller's "
-         "alarm contact in series. So check each by hand: the chiller's display and its alarm, its water level and "
-         "filter, the head's flow. A failed chiller has no spare under the cap.",
+         "The supervisor sees one input for the whole cooling string, so check each part by hand: the chiller's "
+         "alarm, its water and filter, the head's flow. A failed chiller has no spare. Before restarting, read a "
+         "hygrometer: the dew-point sensor waits.",
          img("fault-cooling.png"),
          [F("Top-up or cleaning", "0.5–2 h", "estimate"), F("Chiller swap", "0.5–2 d", "estimate"),
           F("Laser's flow, bucket test", f"≥ {FLOW_PASS}", "source"), F("Chiller bought now", money(CHILLER_PRICE), "source"),
           F("Worth", gain("C1"), "model")],
          gap="Not studied yet: the chiller in place of building water; the study's cooling rates are for the loop",
          prs=[500])
-    beat("Cooling: restart",
-         "Restart with the chiller at its set point and flowing. The dew-point check at arming is now written, but "
-         "its room sensor came with the water loop, so under the cap it waits: read a hygrometer before arming.",
-         lst("Restart after a cooling fault",
-             [("Chiller at its set point and flowing", f"{CHILLER_C:g} °C", CHILLER_C_T),
-              ("Every contact in the string closed; safety relay reset", "", ""),
-              ("Dew point at least this far below the supply", f"{DEW:g} K", DEW_T),
-              ("A held build resumes; otherwise a new build", "", "")]),
-         [F("Builds saved, change", f"{saved('C1'):.1f} per 250 d", "model"), F("Fault", "DEW_POINT (PR 510)", "source"),
-          F("Hygrometer", "$15", "estimate")],
-         gap="Later under the cap: the room's dew-point sensor, so DEW_POINT can't trip yet", prs=[510, 561])
 
     sec("11 · Interlock trips")
     beat("11 · An interlock trips mid-build",
@@ -2015,21 +1839,14 @@ def build_beats():
          [F("How often", rate("L3"), "estimate"), F("Fault", "INTERLOCK_OPEN: may hold", "source"),
           F("Switch life", "B10d 2,000,000 cycles", "source"), F("Days a year", dd("L3"), "model")], prs=[510])
     beat("Interlocks: find the open contact",
-         "With the input module, the fault names the open contact: for example, the beam tube is off. Under the cap "
-         "that module waits, so check each contact by hand with the laser off. An opened temperature switch means "
-         "something got hot: look for a stray beam first.",
+         "Under the cap, the input module that names the open contact waits, so check each contact by hand with "
+         "the laser off. An opened temperature switch means something got hot: look for a stray beam first. Then "
+         "reset the safety relay and run the proof test.",
          img("fault-interlock.png"),
          [F("With the module", f"“{CONTACT_EX}”", "source"), F("Thermal switches", f"4, open at {STRAY_C:.0f} °C", STRAY_T),
           F("Diagnosis", fixh("L3"), "estimate"), F("Spare switch + relay", cost("L3"), "estimate"),
           F("Worth", gain("L3"), "model")],
          gap="Later under the cap: the input module (io-list P-10) that names the open contact", prs=[510])
-    beat("Interlocks: restart safely",
-         "Close the contact, reset the safety relay, and start the laser's supply. Then run the proof test: "
-         "open each device alone and check that the chain opens. It's the only way to find a stuck contact.",
-         v4(4, "Lid interlock key", None, caption="The lid's key on its bracket (v4)", lead=0.3),
-         [F("Then", "SAFETY RESET, LASER START"), F("Proof test", "each device opened alone"),
-          F("Outputs drop", "within 15 ms", "source"), F("Builds saved, change", f"{saved('L3'):.1f} per 250 d", "model")],
-         prs=[505])
 
     sec("12 · Powder and the feed")
     beat("12 · Short feeds and bridging",
@@ -2048,8 +1865,9 @@ def build_beats():
           F("Camera", "MON1, later", "source"), F("Spare hopper", cost("H2"), "source"), F("Worth", gain("H2"), "model")],
          gap="Later under the cap: the layer camera (MON1), so the spread is judged by eye", prs=[510, 562])
     beat("Powder handling",
-         "Sieves blind and tear, and damp powder brings hydrogen. Keep two or three dried, sealed lots ready, "
-         "log the humidity, and handle powder in the glove bag or with a respirator. A spill has its own procedure.",
+         "Sieves blind and tear, and damp powder brings hydrogen. Keep two or three dried, sealed lots ready, and "
+         "handle powder in the glove bag or with a respirator. A spill has its own procedure: wet wipes, never "
+         "sweeping.",
          lst("Powder handling (H1)",
              [("Two or three dried, sealed lots ready", "", ""),
               ("Room humidity and each lot's time in air logged", "", ""),
@@ -2087,32 +1905,20 @@ def build_beats():
           F("Drive damage (R3)", rate("R3"), "estimate"), F("Faults", "STROKE_LOAD, STAGE_FAULT", "source")],
          prs=[510])
     beat("The recoater: diagnose and fix",
-         f"Streaks show by eye through the door; swap the cord with a 1.3 millimeter hex key. After a crash or a "
-         f"drift over {RH_STOP:g} micrometers, find the curled part and check the clamp and arm. The used stage was "
-         f"the last unit; the new stage with an encoder is {say_money(XLSM_NEW)}.",
+         "Streaks show by eye through the door; swap the cord with a 1.3 millimeter hex key. After a crash or a "
+         f"drift over {RH_STOP:g} micrometers, find the curled part, check the clamp and arm, re-home, and spread "
+         "one layer while watching. A crash usually scraps the build.",
          img("fault-recoater.png"),
          [F("Cord swap", fixh("R1", "ours_changed"), "estimate"), F("Tool", "1.3 mm hex key", "source"),
           F("Drift: stop", f"{RH_STOP:g} µm", RH_STOP_T), F("New stage, with encoder", money(XLSM_NEW), "source"),
           F("Breakaway mount, cover", cost("R3"), "estimate")],
          gap="Not designed yet: the breakaway blade mount and the cover over the stage", prs=[510, 562])
-    beat("The recoater: restart",
-         "Re-home on the Hall sensor, run a dry stroke, and spread one layer while watching through the door. A "
-         "crash usually scraps the build: what curled once will curl again.",
-         lst("Restart after a recoater fault",
-             [("Debris cleared; cord, clamp and arm checked", "", ""),
-              ("Re-home on the Hall sensor; one dry stroke", "", ""),
-              ("Spread one layer and look through the door", "", ""),
-              ("A crash scraps the build", kills("R2"), "estimate")]),
-         [F("Builds saved, R2 change", f"{saved('R2'):.1f} per 250 d", "model"), F("Days a year, R1 + R2 + R3",
-          f"{d1('R1')} + {d1('R2')} + {d1('R3')} d", "model"),
-          F("With the changes", f"{d1('R1', 'ours_changed')} + {d1('R2', 'ours_changed')} + {d1('R3', 'ours_changed')} d",
-            "model")], prs=[510])
 
     sec("15 · The box fan and the room")
     beat("15 · The box fan, and the room",
-         f"The box fan keeps the stages cool. The study's box-air probe waits under the cap, so the hold at "
-         f"{AIR_HOLD:.0f} degrees and the stop at {AIR_FAULT:.0f} have no sensor yet. A spare fan swaps in under an "
-         f"hour. The chiller now puts about 2 kilowatts into the room; log its temperature and humidity.",
+         f"The box fan keeps the stages cool. The box-air probe waits under the cap, so the hold at {AIR_HOLD:.0f} "
+         f"degrees and the stop at {AIR_FAULT:.0f} have no sensor yet. The chiller puts about 2 kilowatts into the "
+         "room; log its temperature and humidity.",
          v4(6, "Box fan (E7): laid out", "Box fan (E7): onto", caption="The box fan (v4)"),
          [F("Hold / stop", f"{AIR_HOLD:.0f} / {AIR_FAULT:.0f} °C", AIR_FAULT_T), F("Box-air probe", "MON6, later", "source"),
           F("Spare fan", cost("G2"), "source"), F("Chiller's heat", CH_HEAT, "source"),
@@ -2120,17 +1926,16 @@ def build_beats():
 
     sec("16 · Power loss mid-build")
     beat("16 · The power goes out mid-build",
-         "On a power cut, everything fails safe: the argon valves close, the heaters drop, the laser loses "
-         "power. Under the cap the Pi has no UPS, so the supervisor goes down too, but its state file lets the "
-         "build be taken up if the hold limits allow.",
+         "On a power cut, everything fails safe: the argon valves close, the heaters drop, the laser loses power. "
+         "With no UPS, the Pi goes down too, but its state file lets the build resume if the hold limits allow.",
          img("fault-power.png"),
          [F("How often", rate("F1"), "estimate"), F("Lost build, as designed", kills("F1"), "estimate"),
           F("Unpowered", "valves closed, heaters off", "source"), F("Days a year", dd("F1"), "model"),
           F("UPS", "NUT set up in PR 510; the UPS later", "source")], prs=[510])
     beat("After a power cut",
-         "When power returns, nothing restarts on its own: the safety relay and the laser need resetting by "
-         "hand, and the chiller's circuit and the laser's 208 volt breaker should both be checked. Check the room "
-         "oxygen monitor, bring the Pi up, check its data partition, then purge again.",
+         "When power returns, nothing restarts on its own. Check the room oxygen monitor and both breakers, the "
+         "laser's and the chiller's. Bring the Pi up, purge again, and reset the safety relay and the laser by "
+         "hand.",
          lst("When the power comes back",
              [("Room O₂ monitor reads normal", "", ""),
               ("Breakers: the laser's 208 V two-pole, the chiller's 120 V", "", ""),
@@ -2146,18 +1951,6 @@ def build_beats():
     # ---------------------------------------------------------------------------------------------- not settled
     sec("What is not settled")
     sc = SENS["FT-1 with the changes"]
-    beat("What the study could not settle",
-         "What the study could not settle: nobody publishes measured downtime for these machines. Every rate "
-         "here is an estimate or a vendor figure, and the study predates the cap, so the order of the top ten is "
-         "uncertain. That waiting dominates is not.",
-         lst("What exists, and what doesn't",
-             [("Fleet MTBF or MTTR for LPBF", "none found", "gap"),
-              ("Makers' availability commitments", "EOS ≥ 95 %", "source"),
-              ("Equipment pages that show a status", "10 of 65", "source"),
-              ("Makers' service bulletins found", "none", "gap"),
-              ("Calibration: EOS's 95 % under premium terms", "reproduced", "model"),
-              ("The model rerun for FT-1 under the cap", "not yet", "gap")]),
-         [F("Edison reviews", "8", "source"), F("Rates in the model", "estimates", "estimate")])
     beat("How much the estimates matter",
          f"The answers move most with the rates. Halve or double every rate, and FT-1 with the changes lands "
          f"between {sc[2]} and {sc[1]} percent, still above a commercial machine in a university lab.",
@@ -2169,13 +1962,6 @@ def build_beats():
                                         "Hands-on times × 0.5", "Hands-on times × 2"])],
              ["model"] * 7, full=True), min_s=10)
     xc = X4S["FT-1 with the changes"]
-    beat("The biggest unknown: first-year design faults",
-         f"The least certain input is the largest: first-year design faults. Halved or doubled, FT-1 with the "
-         f"changes comes to {xc[0]} or {xc[4]} percent. If they fall in year two as in development programs: "
-         f"{Y2[0]} to {Y2[1]} percent.",
-         img("fault-x4.png"),
-         [F("X4 × 0.5", f"{xc[0]} % ({xc[1]} d down)", "model"), F("As estimated", f"{xc[2]} % ({xc[3]} d)", "model"),
-          F("X4 × 2", f"{xc[4]} % ({xc[5]} d)", "model"), F("Year two", f"{Y2[0]}–{Y2[1]} %", "model")])
     beat("What this chapter still lacks",
          "Several pieces still don't exist. Some are written but not bought under the cap: the camera, the contact "
          "inputs, the gauges, the spares. Some wait on people: EHS's review of the procedures, Facilities' circuit, "

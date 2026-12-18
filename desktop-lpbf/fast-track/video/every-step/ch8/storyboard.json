@@ -6,7 +6,7 @@
    "id": "8.0001",
    "section": "Chapter 8",
    "heading": "Maintenance and failure recovery",
-   "say": "Chapter eight: maintenance and failure recovery, for FT-1 as it stands under the 35,000 dollar cap. First the scheduled service, task by task, and the service the new parts need. Then what the supervisor does when something fails, and the likely faults, ranked by the downtime they cost, each with its symptom, diagnosis, fix and a safe restart.",
+   "say": "Chapter eight: maintenance and failure recovery, for FT-1 as it stands under the 35,000 dollar cap. First the scheduled service, task by task, and what the new parts need. Then what the supervisor does when something fails, and the likely faults, ranked, each with its diagnosis and fix.",
    "visual": {
     "type": "title",
     "text": "8 · Maintenance and failure recovery",
@@ -19,7 +19,7 @@
    "id": "8.0002",
    "section": "Chapter 8",
    "heading": "Where this chapter's numbers come from",
-   "say": "The downtime figures come from the reliability study for issue 448. Nobody publishes how often these machines are down, so most of its rates are estimates, tagged that way. The procedures, the fault handling and the new parts come from seven open pull requests; the header names one wherever a step rests on it.",
+   "say": "The downtime figures come from the reliability study for issue 448. Nobody publishes how often these machines are down, so most of its rates are estimates. The procedures, the fault handling and the new parts come from seven open pull requests, named wherever a step rests on one.",
    "visual": {
     "type": "list",
     "title": "Sources",
@@ -108,7 +108,7 @@
    "id": "8.0003",
    "section": "Chapter 8",
    "heading": "FT-1's first year: 59 % available as designed",
-   "say": "As the study modeled it, FT-1 would be available about 59 % of its first year: 103 working days down. With the study's changes, about 84 %. A commercial machine in a university lab: 69 %. The study predates the cap, so read these as a guide, not a forecast.",
+   "say": "As the study modeled it, FT-1 would be available about 59 % of its first year, 103 working days down; with its changes, 84 %; a commercial machine in a university lab, 69. The study predates the cap: a guide, not a forecast.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/availability.png"
@@ -183,7 +183,7 @@
    "id": "8.0005",
    "section": "Chapter 8",
    "heading": "What the cap changes for service",
-   "say": "Under the cap, FT-1 is bought without much that the study leaned on: no layer camera, no window thermocouples, no percent oxygen sensor, no bump-test kit, no input per interlock contact, no UPS, no Windows PC. Each waits on the later list, about 26,000 dollars of hardware in all.",
+   "say": "Under the cap, FT-1 is bought without much the study leaned on: no layer camera, no window thermocouples, no percent oxygen sensor, no input per interlock contact, no UPS, and few spares. Each waits on the later list, about 26,000 dollars of hardware in all.",
    "visual": {
     "type": "list",
     "title": "Waiting under the cap (PR 562's budget-35k/out/later.csv)",
@@ -262,7 +262,7 @@
      "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Not bought under the cap: most of the study's spares and all of its gauges (budget-35k, PR 562)",
    "prs": [
     510,
     562
@@ -271,80 +271,6 @@
   },
   {
    "id": "8.0006",
-   "section": "Chapter 8",
-   "heading": "The study's changes, under the cap",
-   "say": "The service plan assumes the study's changes. Under the cap, the software ones are now written in open pull requests, and the procedures are drafted, but most spares and every gauge wait. Where a step needs one, a red banner says so.",
-   "visual": {
-    "type": "list",
-    "title": "The study's changes, and where they stand",
-    "rows": [
-     {
-      "text": "Spares on the shelf",
-      "value": "2 slides, 4 scan boards",
-      "tag": "source"
-     },
-     {
-      "text": "HEPA pressure-drop transmitter (G4b)",
-      "value": "$254.80, later",
-      "tag": "source"
-     },
-     {
-      "text": "Box-pressure transmitter (G6b)",
-      "value": "$250-490, later",
-      "tag": "estimate"
-     },
-     {
-      "text": "A pressure transducer on the cylinder (G2d)",
-      "value": "$133.00, later",
-      "tag": "source"
-     },
-     {
-      "text": "Hold and resume, stroke and re-home checks in ftctl",
-      "value": "written (PR 510)"
-     },
-     {
-      "text": "Filter change, incident and service procedures",
-      "value": "drafts (PR 505)"
-     },
-     {
-      "text": "Three trained operators",
-      "value": "20–40 person-hours",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "All the changes, study",
-     "v": "$9,500–24,000",
-     "tag": "estimate"
-    },
-    {
-     "k": "Spares, study",
-     "v": "$6,000–12,000",
-     "tag": "estimate"
-    },
-    {
-     "k": "Left under the cap",
-     "v": "$971.18",
-     "tag": "source"
-    },
-    {
-     "k": "Status",
-     "v": "mostly later"
-    }
-   ],
-   "gap": "Not bought under the cap: most of the study's spares and all of its gauges (budget-35k, PR 562)",
-   "prs": [
-    505,
-    510,
-    517,
-    562
-   ],
-   "min_s": 8
-  },
-  {
-   "id": "8.0007",
    "section": "Scheduled service",
    "heading": "The schedule at a glance",
    "say": "The whole schedule: about 18 minutes a day, half an hour before each build, up to an hour after it, under an hour a week, and under two hours a month.",
@@ -386,7 +312,7 @@
    "gap": ""
   },
   {
-   "id": "8.0008",
+   "id": "8.0007",
    "section": "Scheduled service",
    "heading": "Daily: room O₂, the chiller, argon, the log",
    "say": "Once a day it runs: the room oxygen monitor reads about 20.9 % and self-tests, the chiller runs and flows before the laser comes on, the one argon cylinder covers the day's builds, and someone reads the filter's pressure drop and the log.",
@@ -460,10 +386,10 @@
    "min_s": 8
   },
   {
-   "id": "8.0009",
+   "id": "8.0008",
    "section": "Scheduled service",
    "heading": "Daily: shut down, and prove the chain",
-   "say": "Before the day's work, with the laser off, the proof test opens the E-stop, the key, the lid and the beam tube one at a time. A stuck contact in a series chain shows only when its own device is opened. At the end of the day: laser keyed off, argon closed, powder in closed metal cans.",
+   "say": "With the laser off, the daily proof test opens the E-stop, the key, the lid and the beam tube one at a time: a stuck contact shows only when its own device opens. At day's end: laser keyed off, argon closed, powder in closed cans.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -501,10 +427,10 @@
    "gap": ""
   },
   {
-   "id": "8.0010",
+   "id": "8.0009",
    "section": "Every build: before",
    "heading": "Before each build: a fresh cover slide",
-   "say": "Before every build, fit a clean cover slide under the window. Clean the old one with isopropanol, hold it to a light, and scrap it if it's pitted or burned. The cap buys 2 slides with the window, not the plan's twenty. The audit's rule: replace a slide that loses more than 1 %.",
+   "say": "Before every build, fit a clean cover slide under the window. Clean the old one with isopropanol, hold it to a light, and scrap it if pitted or burned, or if it loses over 1 %. The cap buys 2 slides, not the plan's twenty.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -551,7 +477,7 @@
    ]
   },
   {
-   "id": "8.0011",
+   "id": "8.0010",
    "section": "Every build: before",
    "heading": "Before each build: the blade's silicone cord",
    "say": "Look along the blade's silicone cord. At any nick, cut a new one from stock: a nick streaks every layer after it.",
@@ -598,10 +524,10 @@
    "gap": ""
   },
   {
-   "id": "8.0012",
+   "id": "8.0011",
    "section": "Every build: before",
    "heading": "Before each build: clear the piston gap",
-   "say": "Vacuum the gap around the plate, then run the piston through a full stroke. The screw piston has a magnetic scale on its platen: if the platen lags the step pulses by more than 4 micrometers, fines are dragging in the 0.1 mm gap.",
+   "say": "Vacuum the gap around the plate, then run the piston through a full stroke. If the screw piston's magnetic scale lags the step pulses by over 4 micrometers, fines are dragging in the 0.1 mm gap.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -647,10 +573,10 @@
    ]
   },
   {
-   "id": "8.0013",
+   "id": "8.0012",
    "section": "Every build: before",
    "heading": "Before each build: dried powder, dose set for the lot",
-   "say": "Load powder from a dried lot, sealed until now, and log its time in air: for aluminum, water matters more than oxygen. Under the cap it's loaded in an argon-flushed glove bag, not a glovebox. The hopper's dose is calibrated for each lot.",
+   "say": "Load powder from a dried lot, sealed until now, and log its time in air: for aluminum, water matters more than oxygen. Under the cap it's loaded in an argon-flushed glove bag, and the hopper's dose is calibrated for each lot.",
    "visual": {
     "type": "list",
     "title": "Powder for this build",
@@ -699,10 +625,10 @@
    "gap": ""
   },
   {
-   "id": "8.0014",
+   "id": "8.0013",
    "section": "Every build: before",
    "heading": "Before each build: the one argon cylinder",
-   "say": "FT-1 has one cylinder of its own. Read the regulator's inlet gauge: a full one holds 9.5 standard cubic meters, and a shallow build takes up to 1.7. If what's left won't cover the build plus 30 %, change the cylinder before the build, never during it.",
+   "say": "FT-1 has one cylinder of its own. A full one holds 9.5 standard cubic meters; a shallow build takes up to 1.7. If the inlet gauge says what's left won't cover the build plus 30 %, change it before the build, never during.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -752,10 +678,10 @@
    ]
   },
   {
-   "id": "8.0015",
+   "id": "8.0014",
    "section": "Every build: before",
    "heading": "Before each build: the chiller, under 3.5 bar",
-   "say": "Start the chiller and check it flows before the laser comes on. The used laser takes 1.5 to 3.5 bar. The chiller's pump can push past that near shut-off, so pull request 500 puts a ball-valve bypass across the chiller, set to 2.5 bar on its own gauge. The relief valve waits on the later list: before the laser is ever connected, dead-head the pump into a gauge.",
+   "say": "Start the chiller and check it flows before the laser comes on. The used laser takes 1.5 to 3.5 bar; the pump can push past that, so pull request 500 adds a bypass, set to 2.5 bar. With no relief valve yet, dead-head the pump into a gauge before the laser is first connected.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/chiller-pressure.png"
@@ -800,7 +726,7 @@
    ]
   },
   {
-   "id": "8.0016",
+   "id": "8.0015",
    "section": "Every build: before",
    "heading": "Before each build: a bead-blasted plate",
    "say": "The plate must be bead-blasted: matte, with no mirror image of a lamp. It sends about 0.04 W back toward the fiber; an as-machined plate, up to 2. The first layers go on powder.",
@@ -834,10 +760,10 @@
    "gap": ""
   },
   {
-   "id": "8.0017",
+   "id": "8.0016",
    "section": "Every build: before",
    "heading": "Before each build: the right module, plugged in",
-   "say": "Three build modules share one screw drive. Each module's plug carries an ID resistor that the Pi reads: if it doesn't name the recipe's module, the run stops with a module mismatch before anything moves or heats. The tall module also refuses a well hotter than its seals allow.",
+   "say": "Three build modules share one screw drive. Each module's plug carries an ID resistor the Pi reads: if it doesn't match the recipe, the run stops with a module mismatch before anything moves or heats.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/drive-below.png",
@@ -881,10 +807,10 @@
    ]
   },
   {
-   "id": "8.0018",
+   "id": "8.0017",
    "section": "Every build: before",
    "heading": "Arming: what the supervisor checks",
-   "say": "At arming, the supervisor checks the safety relay and the laser's status, and won't arm on a back-reflection alarm. Open pull request 510 gives each contact its own input, so a trip names the open one, but that input module is a later line: as bought, it says only that the chain is open.",
+   "say": "At arming, the supervisor checks the safety relay and the laser's status, and won't arm on a back-reflection alarm. Pull request 510 can name which contact is open, but its input module waits: as bought, it says only that the chain is open.",
    "visual": {
     "type": "list",
     "title": "At arming (automatic)",
@@ -943,10 +869,10 @@
    ]
   },
   {
-   "id": "8.0019",
+   "id": "8.0018",
    "section": "Every build: before",
    "heading": "The purge: a pressure-decay check, then O₂",
-   "say": "Close the vent at +10 mbar and watch the pressure for 60 seconds; a fast decay means a leak, likely the door gasket. With no percent oxygen sensor, the trace cell opens on time, 103 seconds in. The box must fall under 1,000 ppm. On the tall module, three strokes flush the tube.",
+   "say": "Close the vent at +10 mbar and watch the pressure for 60 seconds: a fast decay means a leak, likely the door gasket. The trace cell opens on time, 103 seconds in, and the box must fall under 1,000 ppm.",
    "visual": {
     "type": "list",
     "title": "Purge, before every build",
@@ -1013,10 +939,10 @@
    ]
   },
   {
-   "id": "8.0020",
+   "id": "8.0019",
    "section": "Every build: during and after",
    "heading": "During the build: what stops it",
-   "say": "While it builds, the supervisor stops on high oxygen, a stage fault, lost cooling, or a stroke that drags. Every 5 layers it sends the recoater to its home sensor to see if it lost steps. With no layer camera, nobody checks the spread but the operator's eye.",
+   "say": "While it builds, the supervisor stops on high oxygen, a stage fault, lost cooling, or a stroke that drags, and every 5 layers it checks the recoater for lost steps. With no layer camera, only the operator's eye checks the spread.",
    "visual": {
     "type": "list",
     "title": "Watched while it builds",
@@ -1082,10 +1008,10 @@
    ]
   },
   {
-   "id": "8.0021",
+   "id": "8.0020",
    "section": "Every build: during and after",
    "heading": "After the build: cool, recover, wipe down",
-   "say": "After the build, the plate cools under argon before air comes in. With no percent sensor, the lid opens after a timed air purge. Sieve the powder in the glove bag or with a respirator, never blow it off with compressed air, and wipe the box down wet.",
+   "say": "After the build, the plate cools under argon, and the lid opens after a timed air purge. Sieve the powder in the glove bag or with a respirator, never clear it with compressed air, and wipe the box down wet.",
    "visual": {
     "type": "list",
     "title": "After every build (maintenance plan, under the cap)",
@@ -1146,7 +1072,7 @@
    ]
   },
   {
-   "id": "8.0022",
+   "id": "8.0021",
    "section": "Every build: during and after",
    "heading": "Every stop gets a row in the downtime log",
    "say": "Every stop that takes FT-1 out of service gets a row in the downtime log. The columns are what the model needs, so after a year the log replaces the estimates.",
@@ -1217,10 +1143,10 @@
    "min_s": 10
   },
   {
-   "id": "8.0023",
+   "id": "8.0022",
    "section": "Weekly, monthly, six-monthly",
    "heading": "Weekly, or every 10 builds",
-   "say": "Weekly, or every ten builds: inspect the window's top face, the door gasket, the module's rod seals, the fiber's route and the chiller's water level. Zero the analyzer, plot the filter's rise, count the spares, and if any software changed, image the Pi's card.",
+   "say": "Weekly, or every ten builds: inspect the window, the door gasket, the rod seals, the fiber's route and the chiller's water. Zero the analyzer, plot the filter's rise, count the spares, and image the Pi's card if software changed.",
    "visual": {
     "type": "list",
     "title": "Weekly, or every 10 builds",
@@ -1286,7 +1212,7 @@
    "min_s": 7
   },
   {
-   "id": "8.0024",
+   "id": "8.0023",
    "section": "Weekly, monthly, six-monthly",
    "heading": "Monthly: laser power into the dump",
    "say": "Monthly, fire the laser into the water-cooled dump at three settings and compare with the log. Lasers fade quietly: one Swiss center's gave 150 W while showing 200. The audit now gives the pass mark: within 5 % of the set curve.",
@@ -1336,7 +1262,7 @@
    ]
   },
   {
-   "id": "8.0025",
+   "id": "8.0024",
    "section": "Weekly, monthly, six-monthly",
    "heading": "Monthly: focus ladder and scanner grid",
    "say": "Then a focus ladder and a scanner grid on a bead-blasted plate, level or leaning away from the lens axis. Never toward it: a polished plate tilted 10° can return over 200 W into the fiber.",
@@ -1380,7 +1306,7 @@
    "gap": ""
   },
   {
-   "id": "8.0026",
+   "id": "8.0025",
    "section": "Weekly, monthly, six-monthly",
    "heading": "Monthly: O₂, leaks, heater leads, module plugs",
    "say": "Also monthly: bump-test the room oxygen monitor, hold the closed box at +10 mbar for ten minutes, and check the heater leads, the thermocouples and each module's plug. The bump-test kit waits under the cap, so borrow EHS's test gas.",
@@ -1436,10 +1362,10 @@
    ]
   },
   {
-   "id": "8.0027",
+   "id": "8.0026",
    "section": "Weekly, monthly, six-monthly",
    "heading": "Every six months: the analyzer and the chiller",
-   "say": "Every six months, span-check the trace analyzer against a certified gas, and change the chiller's coolant and filter to its maker's schedule. Gas monitoring has now priced the span gas and a spare cell; both wait. At a year, the downtime log replaces the model's estimates.",
+   "say": "Every six months, span-check the trace analyzer against a certified gas, and change the chiller's coolant and filter to its maker's schedule. The span gas and a spare cell are now priced; both wait.",
    "visual": {
     "type": "list",
     "title": "Every six months, and at a year",
@@ -1500,10 +1426,10 @@
    ]
   },
   {
-   "id": "8.0028",
+   "id": "8.0027",
    "section": "Weekly, monthly, six-monthly",
    "heading": "The filter change: when",
-   "say": "The filter is changed by its pressure drop, not the calendar. No rated final drop is published, so gas monitoring sets it from the box's relief: change at a rise of 7.5 mbar on the Ø40 bed, 1.5 on the T3, or after 10 builds the first time. It holds aluminum condensate that can ignite in air.",
+   "say": "The filter is changed by its pressure drop, not the calendar. With no rated final drop published, gas monitoring sets one from the box's relief: a rise of 7.5 mbar on the Ø40 bed, 1.5 on the T3, or 10 builds the first time.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -1551,10 +1477,10 @@
    ]
   },
   {
-   "id": "8.0029",
+   "id": "8.0028",
    "section": "Weekly, monthly, six-monthly",
    "heading": "The filter change: the procedure",
-   "say": "The procedure is now drafted. Two trained people, the cylinder closed and tagged, the cabinet locked out. Full-face respirators. The housing is opened in the argon-flushed glove bag, and the element goes straight into about 1.9 L of mineral oil, with everything bonded to ground. Never water.",
+   "say": "The element's aluminum condensate can ignite in air. The drafted procedure: two trained people in full-face respirators, the cylinder closed and tagged, the housing opened in the argon-flushed glove bag, and the element straight into about 1.9 L of mineral oil, all bonded to ground. Never water.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/gas-vacuum/exploded-exhaust-ft-1.png",
@@ -1591,10 +1517,10 @@
    ]
   },
   {
-   "id": "8.0030",
+   "id": "8.0029",
    "section": "Servicing the new parts",
    "heading": "The screw drive: keep the plate level",
-   "say": "Under the bench, one BYU-built screw drive moves all three modules, 120 mm of stroke on two rails. The audit flags the rails: ordinary class C rails could change the plate's tilt by 20-25 micrometers over a 15 mm build. Check it with a dial indicator at four heights.",
+   "say": "Under the bench, one BYU-built screw drive moves all three modules, 120 mm on two rails. The audit flags them: class C rails could tilt the plate 20-25 micrometers over a 15 mm build. Check with a dial indicator at four heights.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/drive-section-top.png",
@@ -1639,7 +1565,7 @@
    ]
   },
   {
-   "id": "8.0031",
+   "id": "8.0030",
    "section": "Servicing the new parts",
    "heading": "Swapping a module, cold",
    "say": "Swaps happen cold, with the plate under 50 °C. Vacuum the bed, open the rod clamp, unplug the module and take out the four port-plate screws. The tall module lifts out upward, 129 mm. About 30 minutes, then the purge.",
@@ -1685,10 +1611,10 @@
    ]
   },
   {
-   "id": "8.0032",
+   "id": "8.0031",
    "section": "Servicing the new parts",
    "heading": "The module's seals: FKM, good to 200 °C",
-   "say": "Where each module passes the box floor, FKM O-rings seal it. On the tall module the tube runs nearly as hot as the well, so its seals reach 167 to 193 °C at a 200 °C well. ftctl refuses a hotter recipe for it. Inspect the seals at every swap.",
+   "say": "FKM O-rings seal each module where it passes the box floor. The tall module's tube runs nearly as hot as its well, so its seals reach 167 to 193 °C, and ftctl refuses a hotter recipe. Inspect the seals at every swap.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/module-seals.png",
@@ -1726,10 +1652,10 @@
    ]
   },
   {
-   "id": "8.0033",
+   "id": "8.0032",
    "section": "Servicing the new parts",
    "heading": "The tall module's tube runs hot",
-   "say": "The tall module's tube is one piece with its 200 °C well top, so it sits at 168 to 195 °C along its length and draws 37 to 105 W. It gets four well-top heaters, a thermocouple for each zone and a guard under the box. Touch nothing there until it has cooled.",
+   "say": "That tube is one piece with the 200 °C well top: it sits at 168 to 195 °C and draws 37 to 105 W, with four well-top heaters and a guard under the box. Touch nothing there until it has cooled.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
@@ -1768,10 +1694,10 @@
    ]
   },
   {
-   "id": "8.0034",
+   "id": "8.0033",
    "section": "Servicing the new parts",
    "heading": "The cross-flow nozzle and collector",
-   "say": "Each width has its own slot nozzle and collector. The T3's nozzle spreads its argon through thirty small holes and three fine screens, and the collector draws through a baffle, so condensate and fines can clog them. Look at both at every swap, and before the T3 builds. No procedure says how to clean them yet.",
+   "say": "Each bed width has its own slot nozzle and collector. The T3's nozzle feeds its argon through thirty small holes and three fine screens, and condensate and fines can clog them. Look at both at every swap; no procedure says how to clean them yet.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/analysis/out/cfd/cross_box_section.png",
@@ -1816,10 +1742,10 @@
    ]
   },
   {
-   "id": "8.0035",
+   "id": "8.0034",
    "section": "Servicing the new parts",
    "heading": "The chiller: fill, set, and its alarm",
-   "say": "The chiller's own service is short. Keep its tank in the green band with distilled water. Set it to constant temperature at 22 °C, never the mode that follows the room. Its alarm contact is wired in series with the head's flow switch, so any chiller alarm stops the laser. Until the laser branch gets its own flow switch, time a bucket fill after any change: at least 4.5 L a minute.",
+   "say": "The chiller's own service is short: distilled water to the green band, constant temperature at 22 °C, never the mode that follows the room. Its alarm is in series with the head's flow switch, so any alarm stops the laser. After any plumbing change, time a bucket fill: at least 4.5 L a minute.",
    "visual": {
     "type": "list",
     "title": "The chiller (PR 500, install/chilled-water.md §0)",
@@ -1891,10 +1817,10 @@
    "min_s": 9
   },
   {
-   "id": "8.0036",
+   "id": "8.0035",
    "section": "Servicing the new parts",
    "heading": "The laser's 208 V circuit and its breaker",
-   "say": "The laser runs on its own 208 V circuit, on a 20 amp two-pole breaker that Facilities is adding, with a lockable disconnect by the machine. On 208 V both of the laser's terminals are live, so switch it off at that disconnect before opening anything. If the breaker trips, the laser drops out and the supervisor stops on a laser fault: find out why before resetting it.",
+   "say": "The laser gets its own 208 V circuit, on a 20 amp two-pole breaker Facilities is adding, with a lockable disconnect by the machine. Lock it off there before opening anything. If the breaker trips, the supervisor stops on a laser fault: find out why before resetting it.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/power-single-line-pr500.png",
@@ -1933,10 +1859,10 @@
    ]
   },
   {
-   "id": "8.0037",
+   "id": "8.0036",
    "section": "Servicing the new parts",
    "heading": "The scan controller board: what fails",
-   "say": "The scan controller board replaces the Windows PC's card. What can fail on it: the input fuse, a driver or connector, or the Pico 2 itself. Its gate drops within 27 to 38 µs after the scan stream stops. The order buys 5 boards, so 4 are spares, each a 10 minute swap.",
+   "say": "The scan controller board replaces the Windows PC's card. What can fail: the input fuse, a driver or connector, or the Pico 2. The order buys 5 boards, so 4 are spares, each a 10 minute swap.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/hero-iso.png",
@@ -1980,7 +1906,7 @@
    ]
   },
   {
-   "id": "8.0038",
+   "id": "8.0037",
    "section": "Servicing the new parts",
    "heading": "Reflashing the Pico 2",
    "say": "A new or corrupted board gets its firmware by hand: hold the BOOTSEL button, plug in the USB cable, and copy the image over. A spare flashes in two minutes. A fresh Pico refuses to arm until its limits are written with the service jumper fitted.",
@@ -2022,10 +1948,10 @@
    ]
   },
   {
-   "id": "8.0039",
+   "id": "8.0038",
    "section": "Servicing the new parts",
    "heading": "Falling back to the RTC4",
-   "say": "If the board misses its January 12 bench gate, the used RTC4 card goes in a Windows PC: a borrowed one, or a refurbished tower bought in 3 to 7 days. Test the card before its return window closes. Keep that PC off automatic updates: a forced reboot kills a long build.",
+   "say": "If the board misses its January 12 bench gate, the used RTC4 card goes in a Windows PC, borrowed or a refurbished tower bought in 3 to 7 days. Test the card before its return window closes, and keep that PC off automatic updates.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -2068,10 +1994,10 @@
    ]
   },
   {
-   "id": "8.0040",
+   "id": "8.0039",
    "section": "Servicing the new parts",
    "heading": "The piston's controller: the files disagree",
-   "say": "The survey of custom boards puts the screw piston on a new piston and hopper board, whose watchdog stops the pulses if the Pi goes quiet for 0.5 seconds. The budget and ftctl's recovery notes still drive it from a Teensy, reflashed from the Pi. Either way, keep a flashed spare.",
+   "say": "The custom-board survey puts the screw piston on a new piston and hopper board, whose watchdog stops the pulses if the Pi goes quiet for 0.5 seconds. The budget and ftctl still drive it from a Teensy. Either way, keep a flashed spare.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/custom-pcbs/img/phb-block.png",
@@ -2085,10 +2011,10 @@
    ]
   },
   {
-   "id": "8.0041",
+   "id": "8.0040",
    "section": "Servicing the new parts",
    "heading": "The used recoater: no encoder",
-   "say": "The recoater is a used stage with no encoder, so a lost step isn't seen when it happens. Every 5 layers the supervisor drives it to its Hall sensor and measures the drift. Its current is capped, so a blade that meets a curled part slips instead of pushing.",
+   "say": "The recoater is a used stage with no encoder, so every 5 layers the supervisor drives it to its Hall sensor and measures the drift. Its current is capped, so a blade that meets a curled part slips instead of pushing.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2135,10 +2061,10 @@
    ]
   },
   {
-   "id": "8.0042",
+   "id": "8.0041",
    "section": "Spares under the cap",
    "heading": "Spares bought now",
-   "say": "Under the cap, few spares are bought. Two cover slides come with the window. The scan controller order brings four spare boards, and the used RTC4 card is the scan path's fallback. The rest of the plan's spares wait.",
+   "say": "Under the cap, few spares are bought: 2 cover slides with the window, 4 spare scan boards, and the used RTC4 card as the fallback. The rest of the plan's spares wait.",
    "visual": {
     "type": "list",
     "title": "Spares in the now list",
@@ -2198,10 +2124,10 @@
    ]
   },
   {
-   "id": "8.0043",
+   "id": "8.0042",
    "section": "Spares under the cap",
    "heading": "The plan's spares: what waits (1 of 2)",
-   "say": "The plan's spares, and where each stands. The optics and the laser wait: a spare window, lens, scan head and a second used laser. The card is the one exception, bought now as the fallback.",
+   "say": "The optics and the laser wait: a spare window, lens, scan head and a second used laser. The RTC4 card is the one exception, bought now as the fallback.",
    "visual": {
     "type": "table",
     "title": "Spares (1 of 2): the maintenance plan, under the cap",
@@ -2297,10 +2223,10 @@
    "min_s": 11
   },
   {
-   "id": "8.0044",
+   "id": "8.0043",
    "section": "Spares under the cap",
    "heading": "The plan's spares: what waits (2 of 2)",
-   "say": "Then filters, the fan, an analyzer cell, seals, cord, made parts, heaters, a spare Pi and its card. None is in the now list. The cheapest to bring forward is a second card for the Pi, at 22 dollars.",
+   "say": "Then filters, the fan, an analyzer cell, seals, cord, made parts, heaters and a spare Pi: none is bought now. The cheapest to bring forward is a second card for the Pi, at 22 dollars.",
    "visual": {
     "type": "table",
     "title": "Spares (2 of 2): the maintenance plan, under the cap",
@@ -2396,7 +2322,7 @@
    "min_s": 11
   },
   {
-   "id": "8.0045",
+   "id": "8.0044",
    "section": "When something fails",
    "heading": "When something fails: hardware first",
    "say": "When something fails, the hard-wired chain acts first: the safety relay cuts the laser, the scan board drops its gate, the limit controller cuts the heaters, the room monitor shuts the argon. Then the supervisor either holds the build or ends it.",
@@ -2437,10 +2363,10 @@
    ]
   },
   {
-   "id": "8.0046",
+   "id": "8.0045",
    "section": "When something fails",
    "heading": "What the supervisor logs, and where",
-   "say": "Under the cap the Pi runs the supervisor itself. Events are written line by line, so they survive a crash, and a state file is written after every layer. The build's folder sits on a writable part of the Pi's card and goes to the cloud every 5 minutes.",
+   "say": "The Pi runs the supervisor. Events are written line by line, so they survive a crash, and a state file after every layer. The build's folder sits on a writable part of the Pi's card and goes to the cloud every 5 minutes.",
    "visual": {
     "type": "list",
     "title": "The build log (PR 510, recovery.md §3.1)",
@@ -2492,7 +2418,7 @@
    ]
   },
   {
-   "id": "8.0047",
+   "id": "8.0046",
    "section": "When something fails",
    "heading": "Hold and resume, now written",
    "say": "v1 had every fault end the build. Open pull request 510 adds a hold: the beam off, the argon on, the heaters on while the box stays under 1 % oxygen, for up to 10 hours. It ships turned off until the first builds and a safety review.",
@@ -2538,7 +2464,7 @@
    ]
   },
   {
-   "id": "8.0048",
+   "id": "8.0047",
    "section": "When something fails",
    "heading": "Resuming a held build",
    "say": "To resume: fix the cause, run the resume command, then at the machine turn the key off and on and press safety reset. The supervisor purges, heats, re-homes hot, and asks for laser start by hand. It redoes the interrupted layer. Keep held builds out of fatigue tests.",
@@ -2590,7 +2516,7 @@
    "min_s": 8
   },
   {
-   "id": "8.0049",
+   "id": "8.0048",
    "section": "The faults, ranked",
    "heading": "The faults, ranked by days down (1 of 2)",
    "say": "FT-1's causes of downtime, ranked by working days down as the study modeled it; the white tick shows each with the changes. Design faults lead, then the window, operators, the laser and the scan head.",
@@ -2625,15 +2551,16 @@
      "tag": "model"
     },
     {
-     "k": "Source",
-     "v": "out/downtime_by_cause.csv"
+     "k": "Unplanned stops, year one",
+     "v": "86 vs 36 commercial",
+     "tag": "model"
     }
    ],
    "gap": "",
    "min_s": 12
   },
   {
-   "id": "8.0050",
+   "id": "8.0049",
    "section": "The faults, ranked",
    "heading": "The faults, ranked (2 of 2)",
    "say": "Further down: the piston, cooling, interlocks, powder, heat, the recoater and power. Small alone; together, many small faults and the waiting after each keep a machine down.",
@@ -2672,47 +2599,10 @@
    "min_s": 10
   },
   {
-   "id": "8.0051",
-   "section": "The faults, ranked",
-   "heading": "How often each one happens",
-   "say": "Counted by events, the most frequent stops are the cover slide, software, planned checks, the blade and short feeds: about 86 unplanned stops in the first year, against 36 for a commercial machine.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/events.png"
-   },
-   "facts": [
-    {
-     "k": "Unplanned stops, year one",
-     "v": "86 vs 36 commercial",
-     "tag": "model"
-    },
-    {
-     "k": "Most frequent",
-     "v": "Window and cover-slide fouling"
-    }
-   ],
-   "gap": "",
-   "min_s": 10
-  },
-  {
-   "id": "8.0052",
-   "section": "The faults, ranked",
-   "heading": "The study's own chart",
-   "say": "The study's own chart. On the commercial machine, most of the days down are spent waiting for a visit or for parts. FT-1 never waits for a maker's engineer, but as designed it waits longer for parts.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/reliability/img/downtime-by-cause.png",
-    "full": true
-   },
-   "facts": [],
-   "gap": "",
-   "min_s": 8
-  },
-  {
-   "id": "8.0053",
+   "id": "8.0050",
    "section": "1 · First-year design faults",
    "heading": "1 · First-year design faults",
-   "say": "The largest single cause is an unbuilt design meeting reality: parts that don't fit or wear too fast, wiring and software fixes. FT-1 now has more BYU-built parts than the study saw: the screw drive, three modules, two boards. The model expects 3 to 10 such faults in year one, about 15 working days.",
+   "say": "The largest cause is an unbuilt design meeting reality: parts that don't fit or wear too fast. FT-1 now has more BYU-built parts than the study saw. Expect 3 to 10 such faults, about 15 working days; after each fix, rerun that part's commissioning check.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-x4.png"
@@ -2747,10 +2637,10 @@
    "gap": ""
   },
   {
-   "id": "8.0054",
+   "id": "8.0051",
    "section": "1 · First-year design faults",
    "heading": "Risks that would show up as faults",
-   "say": "The assumptions audit ranks every load-bearing number by what a wrong one would cost. Seven of its risks would reach the operator as faults: argon running out mid-build, interlocks the laser safety officer may not accept, the chiller over the laser's limit, the plate tilting on its rails, a sooted slide, the scan board, and the slow recoater.",
+   "say": "The assumptions audit ranks every load-bearing number by what a wrong one would cost. Seven of its risks would reach the operator as faults: argon running out, interlocks the laser safety officer may not accept, the chiller's pressure, the rails, soot, the scan board and the recoater's speed.",
    "visual": {
     "type": "table",
     "title": "The assumptions audit (PR 561, 271 rows): risks that become faults",
@@ -2824,91 +2714,7 @@
    "min_s": 12
   },
   {
-   "id": "8.0055",
-   "section": "1 · First-year design faults",
-   "heading": "Design faults: find, fix, restart",
-   "say": "There's no fault code for these: a part binds, cracks, leaks or wears. Keep spares of the made parts and shop time booked. After a fix, rerun that part's commissioning check from chapter six.",
-   "visual": {
-    "type": "list",
-    "title": "A design fault",
-    "rows": [
-     {
-      "text": "Symptom: binds, cracks, leaks, wears, or doesn't work as drawn"
-     },
-     {
-      "text": "Diagnose: against the CAD and the commissioning ladder"
-     },
-     {
-      "text": "Fix: a spare made part, or a redraw and a remake",
-      "value": "4–16 h hands-on",
-      "tag": "estimate"
-     },
-     {
-      "text": "Restart: rerun that part's commissioning check (chapter 6)"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Change",
-     "v": "made-part spares, stock, shop time: $500–1,500",
-     "tag": "estimate"
-    },
-    {
-     "k": "Worth",
-     "v": "+1.3 points",
-     "tag": "model"
-    },
-    {
-     "k": "Who",
-     "v": "the people who built it"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "8.0056",
-   "section": "1 · First-year design faults",
-   "heading": "Lab-built machines get redesigned",
-   "say": "Other lab-built machines show the pattern: NIST's mirror lost its coating, and Heriot-Watt's rigid spreaders jammed. None says how long it was down, so this stays the least certain input.",
-   "visual": {
-    "type": "list",
-    "title": "Redesigned after commissioning (anecdotes.csv)",
-    "rows": [
-     {
-      "text": "NIST: folding mirror lost its coating",
-      "value": "about 275 °C",
-      "tag": "source"
-     },
-     {
-      "text": "Heriot-Watt: rigid spreaders jammed, became a silicone cord"
-     },
-     {
-      "text": "TU Berlin: vibration motors added to a clogging funnel"
-     },
-     {
-      "text": "New designs start at 0.15–0.47 of their mature MTBF",
-      "value": "MIL-HDBK-189C",
-      "tag": "source"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Time lost",
-     "v": "not reported",
-     "tag": "gap"
-    },
-    {
-     "k": "X4's rate",
-     "v": "3–10 a year",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "8.0057",
+   "id": "8.0052",
    "section": "2 · Window, cover slide and lens",
    "heading": "2 · A sooted cover slide",
    "say": "Soot on the cover slide absorbs a little of the beam and makes a thermal lens, moving FT-1's focus 1.2 to 2.3 mm. The study watched the window ring's temperature; under the cap that thermocouple waits, so the slide is inspected every build instead.",
@@ -2958,10 +2764,10 @@
    ]
   },
   {
-   "id": "8.0058",
+   "id": "8.0053",
    "section": "2 · Window, cover slide and lens",
    "heading": "Window fouling: diagnose and fix",
-   "say": "Hold the slide to a light after each build. If the parts change, burn a focus ladder before the next build. The fix is a fresh slide, in minutes; burned-in spots never clean off. With two slides on hand, order more before the second is in.",
+   "say": "Hold the slide to a light after each build; burned-in spots never clean off, so the fix is a fresh slide, in minutes. Then purge and burn a focus ladder. A cracked window or a damaged lens has no spare under the cap: days to weeks of waiting.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-window.png"
@@ -2983,105 +2789,20 @@
      "tag": "model"
     },
     {
-     "k": "Builds saved",
-     "v": "7.8 per 250 running days",
-     "tag": "model"
-    },
-    {
      "k": "Slides on hand",
      "v": "2",
      "tag": "source"
+    },
+    {
+     "k": "Window or lens, no spare",
+     "v": "waits 90 % of stops, 3–15 d",
+     "tag": "estimate"
     }
    ],
    "gap": ""
   },
   {
-   "id": "8.0059",
-   "section": "2 · Window, cover slide and lens",
-   "heading": "A cracked window or a damaged lens",
-   "say": "A sooted slide under a parked beam can crack, and spatter can fuse to glass. There's no spare window or lens under the cap, so damage means days to weeks of waiting.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/lo-lens.png",
-    "caption": "The f-theta lens (laser optics CAD)"
-   },
-   "facts": [
-    {
-     "k": "Window",
-     "v": "Ø100 × 5 mm, $905",
-     "tag": "source"
-    },
-    {
-     "k": "Used lens",
-     "v": "up to $540",
-     "tag": "source"
-    },
-    {
-     "k": "Hands-on",
-     "v": "2–6 h",
-     "tag": "estimate"
-    },
-    {
-     "k": "Parts wait, as designed",
-     "v": "90 % of stops, 3–15 d",
-     "tag": "estimate"
-    },
-    {
-     "k": "Days a year",
-     "v": "3.6 → 0.5 d",
-     "tag": "model"
-    },
-    {
-     "k": "Worth",
-     "v": "+0.8 points",
-     "tag": "model"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "8.0060",
-   "section": "2 · Window, cover slide and lens",
-   "heading": "Window: restart safely",
-   "say": "To restart: seat the glass, close and purge with the decay check, then burn a 50 W focus ladder on a bead-blasted plate.",
-   "visual": {
-    "type": "list",
-    "title": "Restart after a window fault",
-    "rows": [
-     {
-      "text": "Seat the slide or window; retaining flange even"
-     },
-     {
-      "text": "Lid closed; pressure-decay check; purge",
-      "value": "< 1,000 ppm",
-      "tag": "source"
-     },
-     {
-      "text": "Focus ladder on a bead-blasted plate",
-      "value": "50 W",
-      "tag": "source"
-     },
-     {
-      "text": "Log the stop: O1 or O2"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Window swap",
-     "v": "0.5–2 h",
-     "tag": "estimate"
-    },
-    {
-     "k": "Ladder",
-     "v": "50 W, 5 mm lines",
-     "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "8.0061",
+   "id": "8.0054",
    "section": "3 · The laser and its fiber",
    "heading": "3 · The laser loses power, or stops",
    "say": "The laser is a used 400 W fiber laser of unknown hours. A slow fade trips nothing; it shows as worse surfaces and porosity. A hard failure shows as a laser fault.",
@@ -3123,10 +2844,10 @@
    "gap": ""
   },
   {
-   "id": "8.0062",
+   "id": "8.0055",
    "section": "3 · The laser and its fiber",
    "heading": "The laser: diagnose",
-   "say": "The supervisor logs the laser's status word and error code. Read its hours over the serial port, then measure the power into the dump at three settings. Low power with clean optics means the source. Check its 208 V supply too: under 200 V, ask the maker before running at full power.",
+   "say": "The supervisor logs the laser's status and error code. Read its hours over the serial port, and measure the power into the dump at three settings: low power with clean optics means the source. Under 200 V at the supply, ask the maker before running at full power.",
    "visual": {
     "type": "list",
     "title": "Diagnosing the laser",
@@ -3184,7 +2905,7 @@
    ]
   },
   {
-   "id": "8.0063",
+   "id": "8.0056",
    "section": "3 · The laser and its fiber",
    "heading": "The laser: fix, and what it costs",
    "say": "There's no repair in the lab. As designed, a replacement takes 10 to 60 working days to find, ship and test. With a tested second laser on the shelf, it's a swap, but under the cap there's none.",
@@ -3225,10 +2946,10 @@
    ]
   },
   {
-   "id": "8.0064",
+   "id": "8.0057",
    "section": "3 · The laser and its fiber",
    "heading": "Back reflection into the fiber",
-   "say": "Light reflected back up the fiber can burn the collimator. The head sits 30 mm off center, so a level plate's reflection misses. The supervisor polls the laser's back-reflection bit five times a second.",
+   "say": "Light reflected back up the fiber can burn the collimator. The head sits 30 mm off center, so a level plate's reflection misses; the supervisor polls the back-reflection bit five times a second. After a stop, inspect the plate and the layer, then restart at 50 W.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -3259,58 +2980,24 @@
      "tag": "source"
     },
     {
+     "k": "First lines after a stop",
+     "v": "50 W, watching the bit",
+     "tag": "source"
+    },
+    {
      "k": "Days a year",
      "v": "3.3 → 0.5 d",
      "tag": "model"
     }
    ],
-   "gap": "",
-   "prs": [
-    510
-   ]
-  },
-  {
-   "id": "8.0065",
-   "section": "3 · The laser and its fiber",
-   "heading": "After a back-reflection stop",
-   "say": "After a back-reflection stop, inspect the plate and the layer before anything else, then the fiber and the collimator. Restart with 50 W lines. Whether this laser trips on back reflection, and at what level, is still a question for its maker.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/lo-collimator.png",
-    "caption": "The collimator (laser optics CAD)"
-   },
-   "facts": [
-    {
-     "k": "Plate",
-     "v": "bead-blasted, level or leaning away"
-    },
-    {
-     "k": "Fiber bend",
-     "v": "≥ 200 mm moving, 100 mm static",
-     "tag": "source"
-    },
-    {
-     "k": "First lines",
-     "v": "50 W, watching the bit",
-     "tag": "source"
-    },
-    {
-     "k": "Worst non-flat return",
-     "v": "4.4–4.65 W into the core",
-     "tag": "model"
-    },
-    {
-     "k": "Ask IPG",
-     "v": "the trip level, by serial number"
-    }
-   ],
    "gap": "Open with IPG: the back-reflection trip level of this unit (PR 561, LAS-18 and LAS-19)",
    "prs": [
+    510,
     561
    ]
   },
   {
-   "id": "8.0066",
+   "id": "8.0058",
    "section": "4 · The scan head and its controller",
    "heading": "4 · The scan head and its controller",
    "say": "The scan head is a used 2003 unit. It's driven now by the scan controller board, not a card in a PC. Galvos drift as they warm; hard failures are a galvo, its board, the supplies, the controller or the cable.",
@@ -3355,10 +3042,10 @@
    ]
   },
   {
-   "id": "8.0067",
+   "id": "8.0059",
    "section": "4 · The scan head and its controller",
    "heading": "Scan head: diagnose and fix",
-   "say": "Read the head's status through the board, check its 15 V supplies on a current-limited bench supply, then try the spare cable. As designed, a failed head waits 5 to 30 days for a used one, and the cap buys no spare head.",
+   "say": "Read the head's status through the board, check its 15 V supplies, then try the spare cable. A failed head waits 5 to 30 days for a used one; the cap buys no spare. After a swap, load the correction and burn a grid before any build.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-scanhead.png"
@@ -3393,10 +3080,10 @@
    "gap": ""
   },
   {
-   "id": "8.0068",
+   "id": "8.0060",
    "section": "4 · The scan head and its controller",
    "heading": "The scan board's own faults",
-   "say": "The board reports its own faults: the host went quiet for 250 milliseconds, the interlock opened, the frame stream ran dry, or the chip's watchdog fired. Each drops the gate. A latched fault clears only once its cause is gone, and then the board must be armed again.",
+   "say": "The board reports its own faults: the host went quiet for 250 milliseconds, the interlock opened, the frame stream ran dry, or its watchdog fired. Each drops the gate, and a latched fault clears only once its cause is gone. None of this has run on hardware yet.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/block-permit.png",
@@ -3434,47 +3121,13 @@
      "tag": "source"
     }
    ],
-   "gap": "",
-   "prs": [
-    556
-   ]
-  },
-  {
-   "id": "8.0069",
-   "section": "4 · The scan head and its controller",
-   "heading": "Scan head: restart",
-   "say": "After a swap, load the correction, check the guide laser on the target, burn a grid on a witness plate, and correct it before any build. The Pico 2 controller that the first cut lacked is now written, but it hasn't run on hardware.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/block-head.png",
-    "caption": "The board's head block: RS-422 drivers to the XY2-100 port (KiCad render)"
-   },
-   "facts": [
-    {
-     "k": "Head status",
-     "v": "power OK, temperature OK"
-    },
-    {
-     "k": "Then",
-     "v": "correction, guide laser, grid"
-    },
-    {
-     "k": "Monthly",
-     "v": "grid on a witness plate"
-    },
-    {
-     "k": "Firmware tests",
-     "v": "simulated only",
-     "tag": "source"
-    }
-   ],
    "gap": "Not run on hardware yet: the Pico 2 XY2-100 controller (PR 556); the Jan 12 bench gate decides",
    "prs": [
     556
    ]
   },
   {
-   "id": "8.0070",
+   "id": "8.0061",
    "section": "5 · Gas: leaks, sensors, argon",
    "heading": "5 · Gas: O₂ climbs during a build",
    "say": "Rising oxygen means a leak, a sensor reading wrong, or argon running out. Over 1,500 ppm while scanning, the supervisor aborts the layer, with the argon still flowing; with the hold turned on, it holds instead.",
@@ -3520,7 +3173,7 @@
    ]
   },
   {
-   "id": "8.0071",
+   "id": "8.0062",
    "section": "5 · Gas: leaks, sensors, argon",
    "heading": "Leaks: find them with the pressure decay",
    "say": "The box runs slightly above the room, so gaps leak outward. Watch the pressure decay, swap the door gasket first, then check the module's port seals and the fittings. The door lifts above 22 mbar.",
@@ -3565,7 +3218,7 @@
    ]
   },
   {
-   "id": "8.0072",
+   "id": "8.0063",
    "section": "5 · Gas: leaks, sensors, argon",
    "heading": "O₂ sensing: one trace cell",
    "say": "The used trace analyzer's cell is of unknown age, and cells drift. Under the cap there's no percent sensor to cross-check it, so zero it on dry argon weekly. A cell that never reads 2,000 ppm in the purge isn't seeing the box.",
@@ -3616,7 +3269,7 @@
    ]
   },
   {
-   "id": "8.0073",
+   "id": "8.0064",
    "section": "5 · Gas: leaks, sensors, argon",
    "heading": "Argon runs out mid-build",
    "say": "FT-1's one cylinder holds about 8.7 usable cubic meters. A shallow build fits easily. A three-bar T3 build doesn't, even at low flow, so the T3 builds one bar at a time. If a cylinder must change mid-build, the operator holds the build between layers.",
@@ -3665,62 +3318,10 @@
    ]
   },
   {
-   "id": "8.0074",
-   "section": "5 · Gas: leaks, sensors, argon",
-   "heading": "Gas: restart safely",
-   "say": "To restart after a gas fault: close the lid, run the decay check, and purge to under 1,000 ppm. After a room alarm, nobody goes back in until every sensor has read at least 20.5 % for 5 minutes.",
-   "visual": {
-    "type": "list",
-    "title": "Restart after a gas fault",
-    "rows": [
-     {
-      "text": "Room O₂: re-entry only at or above",
-      "value": "20.5 % for 5 min",
-      "tag": "source"
-     },
-     {
-      "text": "Room alarm below",
-      "value": "19.5 %",
-      "tag": "source"
-     },
-     {
-      "text": "Lid closed; pressure decay at +10 mbar for 60 s"
-     },
-     {
-      "text": "Purge; the trace cell opens on time",
-      "value": "103 s",
-      "tag": "source"
-     },
-     {
-      "text": "Box O₂ under",
-      "value": "1,000 ppm",
-      "tag": "source"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Room alarm",
-     "v": "closes the argon in hardware",
-     "tag": "source"
-    },
-    {
-     "k": "Re-entry",
-     "v": "EHS's call (EHS-O6)",
-     "tag": "source"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    505,
-    562
-   ]
-  },
-  {
-   "id": "8.0075",
+   "id": "8.0065",
    "section": "6 · The Pi, the boards and the software",
    "heading": "6 · The Pi, the boards and the software",
-   "say": "Under the cap there's no PC: the Raspberry Pi runs the supervisor, with the scan board and the piston's controller on USB. A crash, a lost link or a worn SD card stops the build: 10 to 40 times in year one, in the study's model.",
+   "say": "Under the cap there's no PC: the Raspberry Pi runs the supervisor, with the scan board and the piston's controller on USB. A crash, a lost link or a worn SD card stops the build, 10 to 40 times a year in the study.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/enclosure/img/enclosure-inside.png",
@@ -3759,10 +3360,10 @@
    ]
   },
   {
-   "id": "8.0076",
+   "id": "8.0066",
    "section": "6 · The Pi, the boards and the software",
    "heading": "Software stops: diagnose and fix",
-   "say": "Start from the event log, which survives a crash. If the node stopped, its service restarts. If the Pi won't boot, swap in the spare card, then the spare Pi. The recovery procedure now exists: card images, a read-only root, the spares. The spares themselves wait.",
+   "say": "Start from the event log, which survives a crash. If the Pi won't boot, swap in the spare card, then the spare Pi; both wait under the cap. Inside the hold limits, resume from the state file; if the card died, end the build.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-software.png"
@@ -3800,62 +3401,10 @@
    ]
   },
   {
-   "id": "8.0077",
-   "section": "6 · The Pi, the boards and the software",
-   "heading": "Software: restart",
-   "say": "After a software stop, restart the Pi and check its data partition is mounted. If the build was inside the hold limits, the resume command takes it up from its state file. If the card died, end the build: the spare card's state is older than the build.",
-   "visual": {
-    "type": "list",
-    "title": "Restart after a software stop (recovery.md §6)",
-    "rows": [
-     {
-      "text": "Read the fault and the last events in the build's log"
-     },
-     {
-      "text": "Node down: its service restarts; else power-cycle the Pi"
-     },
-     {
-      "text": "Won't boot: the spare card, then the spare Pi"
-     },
-     {
-      "text": "Check the data partition is mounted"
-     },
-     {
-      "text": "Inside the hold limits: resume from the state file",
-      "value": "10 h",
-      "tag": "source"
-     },
-     {
-      "text": "Card died: end the build; don't resume from the cloud copy"
-     },
-     {
-      "text": "The piston's controller: replug, else reflash from the Pi"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Licenses, IT (S2)",
-     "v": "0.3 → 0.1 d",
-     "tag": "model"
-    },
-    {
-     "k": "Builds saved, control changes",
-     "v": "8.7 per 250 d",
-     "tag": "model"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    510
-   ],
-   "min_s": 8
-  },
-  {
-   "id": "8.0078",
+   "id": "8.0067",
    "section": "7 · The filter",
    "heading": "7 · The filter clogs",
-   "say": "As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises. Under the cap no gauge reads the filter alone, so read the box's own rise at the build's flow, and change at a rise of 7.5 mbar on the Ø40 bed.",
+   "say": "As the filter loads, the flow over the bed falls, the plume lingers, and porosity rises. With no gauge on the filter alone, read the box's rise at the build's flow, and change it by the procedure at 7.5 mbar on the Ø40 bed.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-filter.png"
@@ -3894,59 +3443,7 @@
    ]
   },
   {
-   "id": "8.0079",
-   "section": "7 · The filter",
-   "heading": "The filter: fix and restart",
-   "say": "Change the element by the procedure, with the box idle and the line bled. Restart with a purge and the decay check, and log the new element's reading to plan the next change.",
-   "visual": {
-    "type": "list",
-    "title": "Change and restart (PR 505, P-08a)",
-    "rows": [
-     {
-      "text": "Box idle; cylinder closed and tagged; line bled; cabinet locked out"
-     },
-     {
-      "text": "Two people at level D; full-face respirators; bonded to ground",
-      "value": "2",
-      "tag": "source"
-     },
-     {
-      "text": "Opened in the glove bag; the element straight into mineral oil",
-      "value": "1.9 L",
-      "tag": "source"
-     },
-     {
-      "text": "New element; log its clean reading and the box's p₀"
-     },
-     {
-      "text": "Purge from air, with the decay check"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Change",
-     "v": "0.5–2 h",
-     "tag": "estimate"
-    },
-    {
-     "k": "Element",
-     "v": "$48.73",
-     "tag": "source"
-    },
-    {
-     "k": "Never",
-     "v": "water on the element"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    505,
-    517
-   ]
-  },
-  {
-   "id": "8.0080",
+   "id": "8.0068",
    "section": "8 · People and lockouts",
    "heading": "8 · No trained operator free",
    "say": "When the one or two people who know the machine are away, it waits: about 7 days in year one. The fix costs no cash: train three operators, and keep the written procedures where they work.",
@@ -3982,7 +3479,7 @@
    ]
   },
   {
-   "id": "8.0081",
+   "id": "8.0069",
    "section": "8 · People and lockouts",
    "heading": "After an incident: the plan",
    "say": "A fire, an oxygen alarm or a laser incident shuts the machine for weeks while EHS investigates. The incident plan is now drafted: what to do first for each, whom to call by role, and a restart only with EHS's written OK.",
@@ -4039,7 +3536,7 @@
    ]
   },
   {
-   "id": "8.0082",
+   "id": "8.0070",
    "section": "9 · The piston and the modules",
    "heading": "9 · The piston binds",
    "say": "Each plate rides in a heated well with a 0.1 mm gap and a rope wiper. Fines get past the wiper until the drive stalls. The screw piston's scale sees the drag first: a lag over 10 micrometers stops the build, or holds it.",
@@ -4087,10 +3584,10 @@
    ]
   },
   {
-   "id": "8.0083",
+   "id": "8.0071",
    "section": "9 · The piston and the modules",
    "heading": "The piston: diagnose and fix",
-   "say": "Read the scale's lag over the build, then cool the bed, vacuum the gap, and check the wiper and the module's seals. Repeat the hot piston test: ten strokes at 200 °C, then strokes at less and less motor current until it stalls.",
+   "say": "Read the scale's lag over the build, then cool the bed, vacuum the gap, and check the wiper and the seals. Repeat the hot piston test, ten strokes at 200 °C, then plug the module in, let the Pi read its ID, and home the drive hot.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-piston.png"
@@ -4128,53 +3625,10 @@
    ]
   },
   {
-   "id": "8.0084",
-   "section": "9 · The piston and the modules",
-   "heading": "The piston: restart",
-   "say": "Plug the module back in and let the supervisor read its ID. The screw drive homes up to its top switch after the recoater is clear; home it hot, so its zero is at working temperature. A stall usually scraps the build.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/drive-below.png",
-    "caption": "The drive from below: the motor hangs under the bench's 141 × 117 mm opening (PR 562)"
-   },
-   "facts": [
-    {
-     "k": "ID check",
-     "v": "MODULE_MISMATCH",
-     "tag": "source"
-    },
-    {
-     "k": "Homes",
-     "v": "up, after the recoater",
-     "tag": "source"
-    },
-    {
-     "k": "Hot test",
-     "v": "10 strokes",
-     "tag": "source"
-    },
-    {
-     "k": "A stall scraps the build",
-     "v": "60 % of stops",
-     "tag": "estimate"
-    },
-    {
-     "k": "Builds saved, change",
-     "v": "1.4 per 250 d",
-     "tag": "model"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    510,
-    562
-   ]
-  },
-  {
-   "id": "8.0085",
+   "id": "8.0072",
    "section": "10 · Cooling: the chiller",
    "heading": "10 · The chiller stops, or pushes too hard",
-   "say": "The laser and the scan head are water-cooled, now from a chiller beside the machine, not the building's water. If it stops, the laser stops: safe, but the build is lost or held. If its pump pushes past 3.5 bar, it can harm the used laser, which is why the bypass is there.",
+   "say": "The laser and the scan head are cooled by a chiller beside the machine, not the building's water. If it stops, the laser stops: safe, but the build is lost or held. If its pump pushes past 3.5 bar, it can harm the used laser; hence the bypass.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/chiller-pressure.png"
@@ -4214,10 +3668,10 @@
    ]
   },
   {
-   "id": "8.0086",
+   "id": "8.0073",
    "section": "10 · Cooling: the chiller",
    "heading": "Cooling: diagnose and fix",
-   "say": "The supervisor sees one input for the whole cooling string: the head's flow switch and the chiller's alarm contact in series. So check each by hand: the chiller's display and its alarm, its water level and filter, the head's flow. A failed chiller has no spare under the cap.",
+   "say": "The supervisor sees one input for the whole cooling string, so check each part by hand: the chiller's alarm, its water and filter, the head's flow. A failed chiller has no spare. Before restarting, read a hygrometer: the dew-point sensor waits.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-cooling.png"
@@ -4255,57 +3709,7 @@
    ]
   },
   {
-   "id": "8.0087",
-   "section": "10 · Cooling: the chiller",
-   "heading": "Cooling: restart",
-   "say": "Restart with the chiller at its set point and flowing. The dew-point check at arming is now written, but its room sensor came with the water loop, so under the cap it waits: read a hygrometer before arming.",
-   "visual": {
-    "type": "list",
-    "title": "Restart after a cooling fault",
-    "rows": [
-     {
-      "text": "Chiller at its set point and flowing",
-      "value": "22 °C",
-      "tag": "estimate"
-     },
-     {
-      "text": "Every contact in the string closed; safety relay reset"
-     },
-     {
-      "text": "Dew point at least this far below the supply",
-      "value": "2 K",
-      "tag": "source"
-     },
-     {
-      "text": "A held build resumes; otherwise a new build"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Builds saved, change",
-     "v": "0.8 per 250 d",
-     "tag": "model"
-    },
-    {
-     "k": "Fault",
-     "v": "DEW_POINT (PR 510)",
-     "tag": "source"
-    },
-    {
-     "k": "Hygrometer",
-     "v": "$15",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "Later under the cap: the room's dew-point sensor, so DEW_POINT can't trip yet",
-   "prs": [
-    510,
-    561
-   ]
-  },
-  {
-   "id": "8.0088",
+   "id": "8.0074",
    "section": "11 · Interlock trips",
    "heading": "11 · An interlock trips mid-build",
    "say": "Any open contact, the E-stop, the lid, the beam tube, the key or a temperature switch, cuts the laser in hardware, and the supervisor stops or holds. With new wiring and a sprung lid, expect 3 to 15 trips in year one.",
@@ -4345,10 +3749,10 @@
    ]
   },
   {
-   "id": "8.0089",
+   "id": "8.0075",
    "section": "11 · Interlock trips",
    "heading": "Interlocks: find the open contact",
-   "say": "With the input module, the fault names the open contact: for example, the beam tube is off. Under the cap that module waits, so check each contact by hand with the laser off. An opened temperature switch means something got hot: look for a stray beam first.",
+   "say": "Under the cap, the input module that names the open contact waits, so check each contact by hand with the laser off. An opened temperature switch means something got hot: look for a stray beam first. Then reset the safety relay and run the proof test.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-interlock.png"
@@ -4386,45 +3790,7 @@
    ]
   },
   {
-   "id": "8.0090",
-   "section": "11 · Interlock trips",
-   "heading": "Interlocks: restart safely",
-   "say": "Close the contact, reset the safety relay, and start the laser's supply. Then run the proof test: open each device alone and check that the chain opens. It's the only way to find a stuck contact.",
-   "visual": {
-    "type": "clip",
-    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
-    "t0": 188.56,
-    "t1": 192.21,
-    "crop": "v4",
-    "caption": "The lid's key on its bracket (v4)"
-   },
-   "facts": [
-    {
-     "k": "Then",
-     "v": "SAFETY RESET, LASER START"
-    },
-    {
-     "k": "Proof test",
-     "v": "each device opened alone"
-    },
-    {
-     "k": "Outputs drop",
-     "v": "within 15 ms",
-     "tag": "source"
-    },
-    {
-     "k": "Builds saved, change",
-     "v": "2.0 per 250 d",
-     "tag": "model"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    505
-   ]
-  },
-  {
-   "id": "8.0091",
+   "id": "8.0076",
    "section": "12 · Powder and the feed",
    "heading": "12 · Short feeds and bridging",
    "say": "The hopper feeds through a 1.5 mm slit. Too little powder leaves bare patches; a damp lot bridges and stops feeding. Expect 5 to 25 short feeds in year one, half of them losing the build.",
@@ -4466,7 +3832,7 @@
    "gap": ""
   },
   {
-   "id": "8.0092",
+   "id": "8.0077",
    "section": "12 · Powder and the feed",
    "heading": "The feed: diagnose and fix",
    "say": "With no layer camera, look at each test layer through the door. Weigh a few doses against the lot's calibration, re-dry a damp lot, and fit the backup shutter if a lot runs free. The spread check is written, waiting for the camera.",
@@ -4508,10 +3874,10 @@
    ]
   },
   {
-   "id": "8.0093",
+   "id": "8.0078",
    "section": "12 · Powder and the feed",
    "heading": "Powder handling",
-   "say": "Sieves blind and tear, and damp powder brings hydrogen. Keep two or three dried, sealed lots ready, log the humidity, and handle powder in the glove bag or with a respirator. A spill has its own procedure.",
+   "say": "Sieves blind and tear, and damp powder brings hydrogen. Keep two or three dried, sealed lots ready, and handle powder in the glove bag or with a respirator. A spill has its own procedure: wet wipes, never sweeping.",
    "visual": {
     "type": "list",
     "title": "Powder handling (H1)",
@@ -4563,7 +3929,7 @@
    ]
   },
   {
-   "id": "8.0094",
+   "id": "8.0079",
    "section": "13 · Heat",
    "heading": "13 · A heater or thermocouple fails",
    "say": "The heaters run at 200 °C, and their leads run down a moving rod to each module's plug. A broken thermocouple reads open and the heaters drop; a dead heater shows as a plate that never gets hot.",
@@ -4608,7 +3974,7 @@
    ]
   },
   {
-   "id": "8.0095",
+   "id": "8.0080",
    "section": "13 · Heat",
    "heading": "Heat: diagnose, fix, restart",
    "say": "Check each cartridge and thermocouple for continuity, power off, and check the module's plug. If the 240 °C limit tripped, it latches: find out why before resetting it. Then heat and hold 200 for a minute.",
@@ -4649,7 +4015,7 @@
    ]
   },
   {
-   "id": "8.0096",
+   "id": "8.0081",
    "section": "14 · The recoater and its blade",
    "heading": "14 · Streaks, a crash, lost steps",
    "say": "A nicked cord streaks every later layer. A part that curls up gets hit by the blade: a crash. On the used stage, a hit slips steps instead of bending the carriage, and the next re-home finds them.",
@@ -4689,10 +4055,10 @@
    ]
   },
   {
-   "id": "8.0097",
+   "id": "8.0082",
    "section": "14 · The recoater and its blade",
    "heading": "The recoater: diagnose and fix",
-   "say": "Streaks show by eye through the door; swap the cord with a 1.3 mm hex key. After a crash or a drift over 50 micrometers, find the curled part and check the clamp and arm. The used stage was the last unit; the new stage with an encoder is about 3,000 dollars.",
+   "say": "Streaks show by eye through the door; swap the cord with a 1.3 mm hex key. After a crash or a drift over 50 micrometers, find the curled part, check the clamp and arm, re-home, and spread one layer while watching. A crash usually scraps the build.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-recoater.png"
@@ -4731,57 +4097,10 @@
    ]
   },
   {
-   "id": "8.0098",
-   "section": "14 · The recoater and its blade",
-   "heading": "The recoater: restart",
-   "say": "Re-home on the Hall sensor, run a dry stroke, and spread one layer while watching through the door. A crash usually scraps the build: what curled once will curl again.",
-   "visual": {
-    "type": "list",
-    "title": "Restart after a recoater fault",
-    "rows": [
-     {
-      "text": "Debris cleared; cord, clamp and arm checked"
-     },
-     {
-      "text": "Re-home on the Hall sensor; one dry stroke"
-     },
-     {
-      "text": "Spread one layer and look through the door"
-     },
-     {
-      "text": "A crash scraps the build",
-      "value": "80 % of stops",
-      "tag": "estimate"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Builds saved, R2 change",
-     "v": "2.7 per 250 d",
-     "tag": "model"
-    },
-    {
-     "k": "Days a year, R1 + R2 + R3",
-     "v": "1.5 + 0.9 + 0.7 d",
-     "tag": "model"
-    },
-    {
-     "k": "With the changes",
-     "v": "0.7 + 0.3 + 0.3 d",
-     "tag": "model"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    510
-   ]
-  },
-  {
-   "id": "8.0099",
+   "id": "8.0083",
    "section": "15 · The box fan and the room",
    "heading": "15 · The box fan, and the room",
-   "say": "The box fan keeps the stages cool. The study's box-air probe waits under the cap, so the hold at 45 °C and the stop at 50 have no sensor yet. A spare fan swaps in under an hour. The chiller now puts about 2 kilowatts into the room; log its temperature and humidity.",
+   "say": "The box fan keeps the stages cool. The box-air probe waits under the cap, so the hold at 45 °C and the stop at 50 have no sensor yet. The chiller puts about 2 kilowatts into the room; log its temperature and humidity.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -4828,10 +4147,10 @@
    ]
   },
   {
-   "id": "8.0100",
+   "id": "8.0084",
    "section": "16 · Power loss mid-build",
    "heading": "16 · The power goes out mid-build",
-   "say": "On a power cut, everything fails safe: the argon valves close, the heaters drop, the laser loses power. Under the cap the Pi has no UPS, so the supervisor goes down too, but its state file lets the build be taken up if the hold limits allow.",
+   "say": "On a power cut, everything fails safe: the argon valves close, the heaters drop, the laser loses power. With no UPS, the Pi goes down too, but its state file lets the build resume if the hold limits allow.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-power.png"
@@ -4869,10 +4188,10 @@
    ]
   },
   {
-   "id": "8.0101",
+   "id": "8.0085",
    "section": "16 · Power loss mid-build",
    "heading": "After a power cut",
-   "say": "When power returns, nothing restarts on its own: the safety relay and the laser need resetting by hand, and the chiller's circuit and the laser's 208 V breaker should both be checked. Check the room oxygen monitor, bring the Pi up, check its data partition, then purge again.",
+   "say": "When power returns, nothing restarts on its own. Check the room oxygen monitor and both breakers, the laser's and the chiller's. Bring the Pi up, purge again, and reset the safety relay and the laser by hand.",
    "visual": {
     "type": "list",
     "title": "When the power comes back",
@@ -4928,62 +4247,7 @@
    ]
   },
   {
-   "id": "8.0102",
-   "section": "What is not settled",
-   "heading": "What the study could not settle",
-   "say": "What the study could not settle: nobody publishes measured downtime for these machines. Every rate here is an estimate or a vendor figure, and the study predates the cap, so the order of the top ten is uncertain. That waiting dominates is not.",
-   "visual": {
-    "type": "list",
-    "title": "What exists, and what doesn't",
-    "rows": [
-     {
-      "text": "Fleet MTBF or MTTR for LPBF",
-      "value": "none found",
-      "tag": "gap"
-     },
-     {
-      "text": "Makers' availability commitments",
-      "value": "EOS ≥ 95 %",
-      "tag": "source"
-     },
-     {
-      "text": "Equipment pages that show a status",
-      "value": "10 of 65",
-      "tag": "source"
-     },
-     {
-      "text": "Makers' service bulletins found",
-      "value": "none",
-      "tag": "gap"
-     },
-     {
-      "text": "Calibration: EOS's 95 % under premium terms",
-      "value": "reproduced",
-      "tag": "model"
-     },
-     {
-      "text": "The model rerun for FT-1 under the cap",
-      "value": "not yet",
-      "tag": "gap"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Edison reviews",
-     "v": "8",
-     "tag": "source"
-    },
-    {
-     "k": "Rates in the model",
-     "v": "estimates",
-     "tag": "estimate"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "8.0103",
+   "id": "8.0086",
    "section": "What is not settled",
    "heading": "How much the estimates matter",
    "say": "The answers move most with the rates. Halve or double every rate, and FT-1 with the changes lands between 73 and 92 %, still above a commercial machine in a university lab.",
@@ -5056,40 +4320,7 @@
    "min_s": 10
   },
   {
-   "id": "8.0104",
-   "section": "What is not settled",
-   "heading": "The biggest unknown: first-year design faults",
-   "say": "The least certain input is the largest: first-year design faults. Halved or doubled, FT-1 with the changes comes to 87 or 80 %. If they fall in year two as in development programs: 86 to 87 %.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-x4.png"
-   },
-   "facts": [
-    {
-     "k": "X4 × 0.5",
-     "v": "87 % (33 d down)",
-     "tag": "model"
-    },
-    {
-     "k": "As estimated",
-     "v": "84 % (39 d)",
-     "tag": "model"
-    },
-    {
-     "k": "X4 × 2",
-     "v": "80 % (50 d)",
-     "tag": "model"
-    },
-    {
-     "k": "Year two",
-     "v": "86–87 %",
-     "tag": "model"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "8.0105",
+   "id": "8.0087",
    "section": "What is not settled",
    "heading": "What this chapter still lacks",
    "say": "Several pieces still don't exist. Some are written but not bought under the cap: the camera, the contact inputs, the gauges, the spares. Some wait on people: EHS's review of the procedures, Facilities' circuit, and the laser maker's answer on back reflection.",
@@ -5159,7 +4390,7 @@
    "min_s": 10
   },
   {
-   "id": "8.0106",
+   "id": "8.0088",
    "section": "What is not settled",
    "heading": "Where the files disagree",
    "say": "Several files still disagree. The reviewers should settle each one.",
@@ -5217,7 +4448,7 @@
    "min_s": 10
   },
   {
-   "id": "8.0107",
+   "id": "8.0089",
    "section": "What is not settled",
    "heading": "How this chapter gets better",
    "say": "The fix is the downtime log. Log every stop; after a year the counts replace the estimates, and this chapter can be redrawn from FT-1's own record. That ends the walk-through, from the first order to routine maintenance.",
