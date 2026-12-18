@@ -1,0 +1,152 @@
+slug: siemens-sgt-1000f-am-pilot-burner-head
+part: Siemens SGT-1000F pilot-burner head (fuel-air mixer), SLM
+catalog_id: siemens-sgt-1000f-am-pilot-burner-head
+generated_utc: '2026-12-18T02:59:22Z'
+fidelity:
+  grade: D
+  reason: the sources give the role, process, the 0.2 mm maximum deviation and the field hours, not a dimension
+    or a drawing; the size and the swirler shape are a typical pilot head of the class.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Industrialization and current field experience of additively manufactured gas turbine components (Navrotsky,
+      Piegert, Andersson)
+    org: Siemens, ASME Turbo Expo paper (as cited in the Edison answer; pp. 4-5)
+    date: '2018'
+    url: ''
+    license: copyrighted, cited only
+    used_for: 'SGT-1000F pilot-burner head made by SLM (Materials Solutions): maximum geometric deviation 0.2 mm
+      against the design, better than the investment casting it replaced; 24 burners in the annular combustor; more
+      than 8,000 equivalent operating hours at a Czech district-heating plant by 2017; size and mass not published'
+  S2:
+    title: Improving the efficiency of gas turbines by additive manufacturing (Sheykhpoor et al.)
+    org: Int. J. Adv. Manuf. Technol., Fig. 7
+    date: '2023'
+    url: https://doi.org/10.1007/s00170-023-11396-z
+    license: copyrighted, cited only
+    used_for: Fig. 7 shows the SGT-1000F AM burner head (cited by the Edison answer; not scaled here)
+dimensions:
+  head_od:
+    value: 84.0
+    unit: mm
+    source: 'est.: pilot head of a 24-burner annular combustor of a ~70 MW engine'
+    uncertainty: +-30 %
+  length:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  shell_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: thick enough for the fuel gallery'
+    uncertainty: +-40 %
+  hub_od:
+    value: 28.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  vanes:
+    value: 8
+    unit: count
+    source: 'plausible: axial swirler vane count not published'
+    uncertainty: +-3
+  vane_t:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  vane_angle:
+    value: 40.0
+    unit: deg
+    source: plausible
+    uncertainty: +-10
+  gallery_w:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  inj_hole:
+    value: 0.8
+    unit: mm
+    source: 'plausible: gas injection hole'
+    uncertainty: unknown
+  inj_count:
+    value: 16
+    unit: count
+    source: plausible
+    uncertainty: +-8
+  feed_bore:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  tolerance:
+    value: 0.2
+    unit: mm
+    source: 'S1: maximum geometric deviation of the printed part'
+    uncertainty: stated
+    note: not drawn
+plausible_features:
+- 84 mm OD and 70 mm length
+- 8-vane axial swirler between a hub tube and a shell
+- annular fuel gallery in the shell with 16 radial 0.8 mm injection holes, fed by one 4 mm bore
+- the alloy (proprietary Ni alloy of Materials Solutions)
+pins_down:
+- pilot-burner head = fuel-air mixer for the pilot flame; 24 burners in the annular combustor (S1)
+- SLM by Materials Solutions; maximum geometric deviation 0.2 mm; replaced an investment casting (S1)
+- more than 8,000 equivalent operating hours at a Czech district-heating plant by 2017 (S1)
+still_guessed:
+- all dimensions
+- the swirler type and vane count
+- the fuel passages
+- the alloy grade
+model:
+  bbox_mm:
+  - 83.948
+  - 83.974
+  - 70.0
+  volume_mm3: 150202.1
+  valid_solid: true
+  mass_g_in_original_material: 1231.7
+  mass_g_in_AlSi10Mg: 401.0
+  stl_triangles: 6592
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 83.95
+      - 83.97
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: z
+      footprint_dia_mm: 84.0
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: z
+      footprint_dia_mm: 84.0
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2143
+  fine_features:
+  - 'smallest channel/hole 0.171 mm at 0.214 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.214x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-1000f-am-pilot-burner-head.step
+  stl: siemens-sgt-1000f-am-pilot-burner-head.stl
+  render: render.png
+section_suggestion: the whole head at about 0.4 scale on D40, or a full-size 11 mm slice through the swirler vanes
+  (z 12 to 23) on the T3 plate

@@ -1,0 +1,166 @@
+slug: siemens-sgt-800-am-vane-1
+part: Siemens SGT-800 AM Vane 1 (first-stage nozzle vane, LPBF, in-wall cooling channels)
+catalog_id: siemens-sgt-800-am-vane-1
+generated_utc: '2026-12-18T03:00:25Z'
+fidelity:
+  grade: D
+  reason: Lindbaeck et al. (S1) publish the concept (in-wall channels near the hot surface), the process and the
+    results (more than 20% cooling air saved, 56 C lower metal temperature) but no dimension or drawing read for
+    this model; the size, the section, the channel layout and the platforms are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M400-4)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Development and validation under engine operation environment of additively manufactured hot turbine
+      parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)
+    org: Siemens Energy, ASME Turbo Expo GT2023-103771
+    date: '2023'
+    url: https://doi.org/10.1115/gt2023-103771
+    license: copyrighted, cited only
+    used_for: Vane 1 AM redesign with in-wall channels close to the hot-gas surface; LPBF on EOS M400-4; full-load
+      engine validation with thermocouples and thermo-crystals, hot-air thermography, water test and cut-up; more
+      than 20% cooling-air saving and 56 C lower average metal temperature; alloy, dimensions and mass not published;
+      read through the Edison literature answer, not the full text
+  S2:
+    title: Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)
+    org: Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025)
+    date: '2025'
+    url: https://doi.org/10.1051/e3sconf/202566301011
+    license: CC BY 4.0
+    used_for: 'context: Siemens AM vanes with in-wall channels (SGT-700 GV1/GV2)'
+dimensions:
+  span:
+    value: 74.0
+    unit: mm
+    source: 'est.: first vane of a ~50 MW engine (S1 gives no size)'
+    uncertainty: +-30 %
+  chord:
+    value: 82.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  turning:
+    value: 74.0
+    unit: deg
+    source: 'est.: typical turbine nozzle, axial inflow'
+    uncertainty: +-10 deg
+  tmax:
+    value: 0.26
+    unit: '-'
+    source: est.
+    uncertainty: +-0.05
+  te_thk:
+    value: 1.5
+    unit: mm
+    source: 'est.: cooled trailing edge'
+    uncertainty: +-0.5
+  vane_count:
+    value: 30
+    unit: count
+    source: 'est.: not published'
+    uncertainty: +-6
+  mean_radius:
+    value: 330.0
+    unit: mm
+    source: est.
+    uncertainty: +-60
+  platform_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  hook_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  channel_count:
+    value: 40
+    unit: count
+    source: 'plausible: in-wall channels near the hot surface (S1, concept only)'
+    uncertainty: +-10
+  channel_dia:
+    value: 0.9
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  channel_depth:
+    value: 1.5
+    unit: mm
+    source: 'plausible: channels close to the hot-gas surface (S1)'
+    uncertainty: unknown
+  cavity_wall:
+    value: 3.2
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  te_exits:
+    value: 10
+    unit: count
+    source: plausible
+    uncertainty: +-4
+plausible_features:
+- all sizes (74 mm span, 82 mm chord, 30 vanes at 330 mm radius)
+- 40 channels of 0.9 mm, 1.5 mm under the surface, fed through both platforms into a cavity with trailing-edge slots
+- flat rectangular platforms with hooks (the real ones are conical and shaped to the neighbors)
+- alloy (not published)
+pins_down:
+- AM redesign of the SGT-800 first-stage vane by LPBF on an EOS M400-4 with in-wall cooling channels near the hot-gas
+  path (S1)
+- more than 20% cooling-air saving and 56 C lower average metal temperature against the cast vane (S1)
+- validated at full load in an engine, instrumented with thermocouples and thermo-crystals; customer-engine implementation
+  planned (S1)
+still_guessed:
+- every dimension
+- the channel count, diameter and routing
+- the alloy
+- platform and hook shapes
+model:
+  bbox_mm:
+  - 76.424
+  - 69.115
+  - 99.0
+  volume_mm3: 107893.1
+  valid_solid: true
+  mass_g_in_original_material: 884.7
+  mass_g_in_AlSi10Mg: 288.1
+  stl_triangles: 11392
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1592
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 76.42
+      - 99.0
+      height_mm: 69.12
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.217
+      up_axis: y
+      footprint_dia_mm: 125.07
+      height_mm: 69.12
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1723
+      up_axis: x
+      footprint_dia_mm: 120.74
+      height_mm: 76.42
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.217
+  fine_features:
+  - 'smallest wall 0.228 mm at 0.217 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.195 mm at 0.217 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.217x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-800-am-vane-1.step
+  stl: siemens-sgt-800-am-vane-1.stl
+  render: render.png
+section_suggestion: an 11 mm span slice of the airfoil (82 mm chord, cooling channels, cavity, TE slots) full size
+  on the T3 plate
