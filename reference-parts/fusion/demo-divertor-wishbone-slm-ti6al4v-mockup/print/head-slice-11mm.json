@@ -1,0 +1,30 @@
+{
+ "slug": "demo-divertor-wishbone-slm-ti6al4v-mockup",
+ "piece": "head-slice-11mm",
+ "scale": 1.0,
+ "tests": "the head with both 30 mm pin bores, full size, trimmed to the middle 47 mm of its depth",
+ "extent_mm": [
+  108.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 39164.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -54,
+  "x1": 54,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": 109,
+  "z1": 120.5
+ }
+}

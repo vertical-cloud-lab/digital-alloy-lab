@@ -1,0 +1,30 @@
+{
+ "slug": "w7x-lpbf-316l-endoscope-pinhole-head",
+ "piece": "six-channel-band-26x80",
+ "scale": 1.0,
+ "tests": "a 26.5 x 80 x 8 mm band of the front plate, full size: all six 3.45 mm channels at 5.5 mm pitch inside the 8 mm plate (S1's wall and channel sizes), open at both ends for flushing; print it flat, in 316L like the original",
+ "extent_mm": [
+  26.5,
+  80.0,
+  8.0
+ ],
+ "volume_mm3": 15473.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 31,
+  "x1": 57.5,
+  "y0": -40,
+  "y1": 40,
+  "z0": 0,
+  "z1": 8
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "kaeri-ded-al-bronze-divertor-cooling-mockups",
+ "piece": "heated-side-11mm",
+ "scale": 1.0,
+ "tests": "the top 11 mm of the 100 x 36 mm block at full size, face up: the heated face over both 6 mm bores, which the cut opens along their lower edge and at both ends",
+ "extent_mm": [
+  100.0,
+  36.0,
+  11.0
+ ],
+ "volume_mm3": 34564.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -50,
+  "x1": 50,
+  "y0": -18.5,
+  "y1": 18.5,
+  "z0": 7.0,
+  "z1": 18.5
+ }
+}

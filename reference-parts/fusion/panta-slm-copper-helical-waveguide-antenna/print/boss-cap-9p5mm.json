@@ -1,0 +1,30 @@
+{
+ "slug": "panta-slm-copper-helical-waveguide-antenna",
+ "piece": "boss-cap-9p5mm",
+ "scale": 1.0,
+ "tests": "the outer cap of the three-turn coil with the three 18 mm aperture bosses and their radiating slots; print it cap-down",
+ "extent_mm": [
+  42.7,
+  9.0,
+  36.1
+ ],
+ "volume_mm3": 3231.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23.0,
+  "x1": 23.0,
+  "y0": 55.0,
+  "y1": 64.5,
+  "z0": -18.5,
+  "z1": 55.5
+ }
+}

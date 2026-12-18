@@ -1,0 +1,169 @@
+slug: w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen
+part: 'W7-X divertor tile cooling specimen: LPBF CuCrZr channel with a gyroid (TPMS) turbulence promoter (100 x
+  50 x 10 mm gyroid section, hydraulically tested)'
+catalog_id: w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen
+generated_utc: '2026-12-18T07:28:08Z'
+fidelity:
+  grade: B
+  reason: the gyroid section (100 x 50 x 10 mm), the 25 mm inlet and outlet transitions, the 10 x 10 x 5 mm cell
+    and the 1.2 mm wall are stated in S1's text and fig. 6-7; the shell wall, port size and the gyroid's phase are
+    estimated, and the gyroid is a stair-stepped stand-in.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: CuCrZr
+sources:
+  S1:
+    title: Design, manufacture, test and simulations of W7-X divertor tiles realized in Additive Manufacturing (MSc
+      thesis, Energy and Nuclear Engineering)
+    org: Politecnico di Torino, with IPP Greifswald
+    date: '2026'
+    url: https://webthesis.biblio.polito.it/41052/1/tesi.pdf
+    license: thesis, cited only
+    used_for: 'sec. 2.1 and fig. 6: sample 100 mm along the flow, 25 mm empty inlet and outlet sections, 10 mm high,
+      50 mm wide; fig. 7-8: gyroid from nTop, unit cell 10 x 10 x 5 mm, wall 1.2 mm, shifted so the first channel
+      meets the inlet; fig. 9: the printed CuCrZr sample on its build plate (printed by Fraunhofer IGCV, ref. 29),
+      roughness 30 um, heat treated; sec. 2.2: water at 30 C, 10 bar, nominal 0.5 kg/s (Re about 7000); sec. 2.5.3:
+      JUDITH HHF test at FZJ planned for end 2026, 10-20 MW/m2 in 1 MW/m2 steps, predicted 2.67 bar pressure drop
+      at 0.5 kg/s; sec. 2.5.4 and fig. 23: pressure drop measured at Politecnico di Milano agrees with CFD without
+      a roughness model'
+  S2:
+    title: Design of a 10 MW/m2-heat-flux removal system for a W7-X divertor tile using triply periodic minimal
+      surfaces (Case Studies in Thermal Engineering 63, 105405)
+    org: Politecnico di Torino, Politecnico di Milano
+    date: '2024'
+    url: https://doi.org/10.1016/j.csite.2024.105405
+    license: CC BY 4.0 (cited only)
+    used_for: the gyroid tile design the specimen follows (10 x 10 x 5 mm cell), as summarized in S1 sec. 1 and
+      2.1
+  S3:
+    title: Tungsten based divertor development for Wendelstein 7-X (Nucl. Mater. Energy 37, 101506)
+    org: IPP and partners
+    date: '2023'
+    url: https://doi.org/10.1016/j.nme.2023.101506
+    license: CC BY 4.0 (cited only)
+    used_for: 'context: the W7-X tungsten divertor''s CuCrZr heat sink, made by LPBF or by diffusion welding of
+      machined plates; 10 MW/m2 steady state design load'
+dimensions:
+  gy_len:
+    value: 100.0
+    unit: mm
+    source: 'S1 sec. 2.1, fig. 6: 100 mm along the main flow direction (the gyroid section)'
+    uncertainty: +-0
+  tr_len:
+    value: 25.0
+    unit: mm
+    source: 'S1 sec. 2.1, fig. 6: 25 mm empty sections at the inlet and at the outlet'
+    uncertainty: +-0
+  ch_h:
+    value: 10.0
+    unit: mm
+    source: 'S1 sec. 2.1, fig. 6: height 10 mm, read as the gyroid channel (two 5 mm cells)'
+    uncertainty: +-2
+    note: the drawing does not say whether 10 and 50 mm are inside or outside the shell; inside fits a whole number
+      of cells (10 x 5 x 2)
+  ch_w:
+    value: 50.0
+    unit: mm
+    source: 'S1 sec. 2.1, fig. 6: width 50 mm, read as the gyroid channel (five 10 mm cells)'
+    uncertainty: +-3
+  cell_x:
+    value: 10.0
+    unit: mm
+    source: 'S1 sec. 2.1: unit cell 10 x 10 x 5 mm (10 mm along the flow)'
+    uncertainty: +-0
+  cell_y:
+    value: 10.0
+    unit: mm
+    source: 'S1 sec. 2.1: unit cell 10 x 10 x 5 mm (10 mm across)'
+    uncertainty: +-0
+  cell_z:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 2.1: unit cell 10 x 10 x 5 mm (5 mm in height)'
+    uncertainty: +-0
+  gy_wall:
+    value: 1.2
+    unit: mm
+    source: 'S1 sec. 2.1: gyroid wall thickness 1.2 mm (sheet gyroid; level set chosen for a 1.2 mm mean wall)'
+    uncertainty: +-0
+  shell:
+    value: 1.5
+    unit: mm
+    source: 'est.: shell wall around the channel (not given; S1 fig. 8 shows a thin shell)'
+    uncertainty: +-0.7
+  port_id:
+    value: 10.0
+    unit: mm
+    source: 'est.: round inlet and outlet bore at the end of each transition (S1 fig. 6, scaled by eye)'
+    uncertainty: +-3
+  stub_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: straight tube stub beyond each transition (S1 fig. 6)'
+    uncertainty: +-4
+  layer:
+    value: 0.5
+    unit: mm
+    source: modeling step of the stair-stepped gyroid stand-in (not a property of the part)
+    uncertainty: +-0
+plausible_features:
+- 1.5 mm shell around the channel
+- lofted rectangle-to-round transitions ending in 10 mm bores
+- gyroid phase (S1 shifts it so the first channel meets the inlet; not reproduced)
+- the gyroid drawn in 0.5 mm layers
+pins_down:
+- gyroid section 100 mm long, 25 mm inlet and outlet sections, 10 mm high, 50 mm wide (S1 fig. 6)
+- gyroid unit cell 10 x 10 x 5 mm with 1.2 mm walls, from nTop (S1 sec. 2.1)
+- LPBF CuCrZr printed by Fraunhofer IGCV, roughness 30 um, heat treated for conductivity (S1)
+- pressure drop measured at Politecnico di Milano matches CFD without a roughness model (S1 fig. 23)
+still_guessed:
+- shell thickness and whether 10 and 50 mm are inside or outside the shell
+- port diameter
+- which cell axis is the 5 mm one (taken as the height, giving two cells through the 10 mm channel)
+- how the heated face is closed (S1 fig. 9 shows one large face with the gyroid exposed)
+model:
+  bbox_mm:
+  - 166.0
+  - 53.0
+  - 13.0
+  volume_mm3: 51728.1
+  valid_solid: true
+  mass_g_in_original_material: 459.9
+  mass_g_in_AlSi10Mg: 138.1
+  stl_triangles: 905282
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6528
+      up_axis: z
+      turn_deg: 11.0
+      footprint_mm:
+      - 165.43
+      - 71.11
+      height_mm: 13.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.215
+      up_axis: y
+      footprint_dia_mm: 166.5
+      height_mm: 53.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1249
+      up_axis: y
+      footprint_dia_mm: 166.5
+      height_mm: 53.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6528
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.653x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen.step
+  stl: w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen.stl
+  render: render.png
+section_suggestion: a 30 x 30 x 11 mm field of the gyroid on its bottom shell; a 20 x 20 x 13 mm closed column

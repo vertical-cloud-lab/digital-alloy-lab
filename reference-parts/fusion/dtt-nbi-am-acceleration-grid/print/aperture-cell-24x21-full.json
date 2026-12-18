@@ -1,0 +1,30 @@
+{
+ "slug": "dtt-nbi-am-acceleration-grid",
+ "piece": "aperture-cell-24x21-full",
+ "scale": 1.0,
+ "tests": "one aperture cell at the full 15 mm thickness on the 40 mm plate: the 13 mm bore, its flared back half and the ring channel round it, open at both cut faces",
+ "extent_mm": [
+  24.0,
+  21.0,
+  15.0
+ ],
+ "volume_mm3": 4920.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 7,
+  "x1": 31,
+  "y0": -10.5,
+  "y1": 10.5,
+  "z0": 0,
+  "z1": 15
+ }
+}

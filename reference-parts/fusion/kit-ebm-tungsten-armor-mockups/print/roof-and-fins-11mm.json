@@ -1,0 +1,30 @@
+{
+ "slug": "kit-ebm-tungsten-armor-mockups",
+ "piece": "roof-and-fins-11mm",
+ "scale": 1.0,
+ "tests": "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it roof-down so the fins grow up from the plate",
+ "extent_mm": [
+  57.0,
+  26.0,
+  11.0
+ ],
+ "volume_mm3": 10032.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -29,
+  "x1": 29,
+  "y0": -14,
+  "y1": 14,
+  "z0": 4.0,
+  "z1": 15.0
+ }
+}

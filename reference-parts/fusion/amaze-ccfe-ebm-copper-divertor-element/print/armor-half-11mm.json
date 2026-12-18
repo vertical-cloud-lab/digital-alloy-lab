@@ -1,0 +1,30 @@
+{
+ "slug": "amaze-ccfe-ebm-copper-divertor-element",
+ "piece": "armor-half-11mm",
+ "scale": 1.0,
+ "tests": "the armor-side half of the block: the ligament over the 12 mm bore (opened as a half channel at the cut) and the braze seat; print it armor-face down",
+ "extent_mm": [
+  50.0,
+  30.0,
+  11.0
+ ],
+ "volume_mm3": 13489.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -26,
+  "x1": 26,
+  "y0": -16,
+  "y1": 16,
+  "z0": 9.0,
+  "z1": 20.5
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "uiuc-limit-dmls-316l-ordered-foam-lithium-plate",
+ "piece": "af-lattice-36mm-11mm",
+ "scale": 1.0,
+ "tests": "a 36 x 36 mm piece of the Af zone, full size: 0.5 mm square struts at 3 mm pitch, three cells tall, on the top 1.5 mm of the base plate (11 mm in all, T3); print it base down, same alloy as FT-1's 316L",
+ "extent_mm": [
+  36.0,
+  36.0,
+  11.0
+ ],
+ "volume_mm3": 3456.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 20.5,
+  "x1": 56.5,
+  "y0": -18,
+  "y1": 18,
+  "z0": 1.5,
+  "z1": 12.5
+ }
+}
