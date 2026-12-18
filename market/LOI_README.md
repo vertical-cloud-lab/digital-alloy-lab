@@ -145,6 +145,7 @@ then the higher value).
 1. Pick a target from the CSV; its `outreach_email` column names the draft in `loi_outreach.md`, and its
    `email_hook` replaces the draft's bracketed sentence about the reader.
 2. Ask for 20 minutes first (the questions are at the end of `loi_outreach.md`), then send the part's letter from
-   `loi_letters.md` as a draft for them to edit.
+   `loi_letters.md` as a draft for them to edit. For the call, thread 2's animations (issue 571, PR #598, drafts)
+   show where each part sits in its system and how it is tested.
 3. Check the solicitation's rules on letters before drafting (`loi_template.md`).
 4. Signed letters and any contact details go in the proposal's private folder, never in this repo.
