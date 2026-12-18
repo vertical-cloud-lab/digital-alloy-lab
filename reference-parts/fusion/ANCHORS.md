@@ -95,11 +95,15 @@ $5,000-15,000. ORNL's 150 lb (68 kg) WAAM shield demonstrator at $50-150/kg for 
 
 **What a new alloy or faster qualification would change.** This is where material data limit adoption most. The
 blanket steels are reduced-activation ferritic-martensitic grades (Eurofer97, F82H), and the design codes have no AM
-rules: RCC-MRx 2018 still lists Eurofer97 as probationary, and ASME Section III Division 4 for fusion has no AM code
-case. Irradiation data for printed steels are thin: LPBF 316L has been irradiated in HFIR to 0.2 and 2 dpa, and LPBF
-Eurofer97 in BR2 to 1 dpa, still in progress. (The code and irradiation points are from the Edison answer
-[`edison/qualification-irradiation-codes`](edison/qualification-irradiation-codes/answer.md) and its references; not
-read here.) UKAEA
+rules. RCC-MRx 2018 still carries Eurofer97 as a probationary phase rule (RPP4, introduced 2012, modified 2018), and
+the code's summary paper names no AM rule ([Mech. Eng. J. 2020, table 1](https://doi.org/10.1299/mej.20-00052)).
+ASME Section III Division 4 for fusion has no AM code case (the Edison answer
+[`edison/qualification-irradiation-codes`](edison/qualification-irradiation-codes/answer.md); a negative we did not
+check against the code). Irradiation data for printed steels are thin. ORNL irradiated LPBF 316L from its
+Transformational Challenge Reactor program in HFIR to 0.2, 2, 8 and 10 dpa at 300 and 600 C, and has published the
+0.2 and 2 dpa results ([OSTI 1828253](https://www.osti.gov/biblio/1828253)). LPBF Eurofer97 was being irradiated
+in BR2 to 1 dpa at 250 and 400 C, with results still to come
+([ASM 2024](https://doi.org/10.31399/asm.cp.am-epri-2024p1087); cited from the Edison answer, not read). UKAEA
 built its cassette section in grade 91 partly because Eurofer97 was hard to get in quantity and in the right form. A
 printable RAFM or ODS steel with a powder supply, or a qualification route that needs fewer irradiation capsules
 because a process-to-property model ties each build to its tested coupons, would change what designers can draw.
