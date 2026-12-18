@@ -3093,6 +3093,63 @@ targets:
       which antenna products are built there, or what its additive cells print. Employee figures in the volume hint
       are from the same sheet.
   - part_id: P6-horn
+    target: Lockheed Martin Space
+    unit_or_program: GPS III and GPS IIIF satellites, and its engineering technology and advanced manufacturing group
+    location: Denver, CO (GPS IIIF production)
+    region: intermountain-west
+    target_type: rf-component-maker
+    relation_to_part: >-
+      makes: qualified its first complex printed spaceflight part, a one-piece omnidirectional antenna for telemetry,
+      tracking and command, printed in a 6061-based aluminum alloy shown to print with repeatable RF properties; it
+      was integrated on GPS III SV10, and the process and design are to be used on all future GPS IIIF satellites (Feb
+      2023). It builds GPS IIIF in Denver, under contract through SV24 (Dec 2026).
+    role_to_approach: >-
+      Director of engineering technology and advanced manufacturing, Lockheed Martin Space, or the GPS IIIF antenna
+      lead
+    public_speaker: >-
+      Larry Loh, director of engineering technology and advanced manufacturing, Lockheed Martin Space (2023)
+    public_speaker_source: >-
+      https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html
+    email_hook: >-
+      Lockheed qualified a one-piece printed antenna in a 6061-based aluminum for GPS satellites, so you know what a
+      printed RF part has to prove.
+    gain: >-
+      Data on new printable aluminum alloys and fine RF features (corrugations, thin walls) from small monitored
+      builds, beyond the 6061-based alloy it qualified.
+    letter_part: >-
+      Printed aluminum feed horns and other RF parts (PolarCube 118.75 GHz horn as the benchmark), in AlSi10Mg and new
+      aluminum alloys
+    letter_volume_hint: >-
+      The printed antenna is to fly on all future GPS IIIF satellites (Feb 2023):
+      https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html
+      ; Lockheed is under contract through GPS IIIF SV24 (Dec 2026):
+      https://news.lockheedmartin.com/2026-12-08-Lockheed-Martin-Marks-Significant-Progress-With-Nations-Global-Positioning-System-Preps-For-Critical-Testing
+    letter_qualification_route: >-
+      Lockheed Martin Space's own process and material qualification, as for the GPS antenna: thermal and vibration
+      testing, and repeatable RF properties
+    letter_they_provide: >-
+      RF and environmental requirements, alloy targets, and comparison data from its own qualified process; drawings
+      unlikely
+    likelihood: 2
+    likelihood_reason: Large prime that qualified its own printed RF process; rarely signs outside letters.
+    value: 4
+    value_reason: >-
+      Makes and flies printed aluminum RF hardware, to be used on every GPS IIIF satellite; a telemetry antenna, not a
+      feed horn.
+    confidence: verified
+    sources:
+    - >-
+      https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html
+    - >-
+      https://news.lockheedmartin.com/2026-12-08-Lockheed-Martin-Marks-Significant-Progress-With-Nations-Global-Positioning-System-Preps-For-Critical-Testing
+    notes: >-
+      Lockheed's feature (2 Feb 2023) was read through an Internet Archive copy of Jun 2026 because its site refuses
+      the runner; the Dec 2026 release was read directly. In the feature Loh calls the process easily repeatable, and
+      the vice president of navigation systems says the antenna could be printed for the next 10 to 20 vehicles and
+      that it is a pathfinder for printed brackets and complex hardware. The release says Lockheed had completed all
+      GPS III launches, so SV10 has flown, but it does not mention the antenna. Titles are from 2023. The P2 row
+      covers the same company's spacecraft propulsion work; one conversation could cover both.
+  - part_id: P6-horn
     target: Orbital Micro Systems (doing business as Weather Stream)
     short_name: Weather Stream (Orbital Micro Systems)
     unit_or_program: >-
