@@ -183,6 +183,11 @@ SECTIONS = {
          "a 35.8 mm disc cut radially from the body wall at full size, 15 mm tall: the curved bore surface and the inner "
          "15 mm of the 37 mm wall (bore estimated), for D40"),
     ],
+    "ornl-siemens-waam-steam-turbine-blade": [
+        ("midspan-slab-0p75x", "box", dict(x0=-300, x1=300, y0=-300, y1=300, z0=287.7, z1=302.3), 0.75,
+         "an airfoil slab at mid-span at 0.75x, 11 mm thick, lying flat: the 138 mm chord section with its thin leading "
+         "and trailing edges, in 17-4PH as the original"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

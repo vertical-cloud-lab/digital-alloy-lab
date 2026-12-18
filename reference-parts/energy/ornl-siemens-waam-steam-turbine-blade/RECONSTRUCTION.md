@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Metal steam turbine blade shows cutting-edge potential for critical, large 3D-printed parts](https://www.ornl.gov/news/metal-steam-turbine-blade-shows-cutting-edge-potential-critical-large-3d-printed-parts) (ORNL news release, 2023-12-12) | copyrighted, cited only | a large rotating steam turbine blade printed with Siemens Technology by wire-arc AM in a steel alloy, then machined; 12 h print, about two weeks to finish; more than 25 lb; photos |
 | S2 | [Ensemble Manufacturing Techniques for Steam Turbine Components Across Length Scales (final technical report, DOE FECM)](https://www.osti.gov/biblio/2328579) (Siemens Corporation with ORNL and EPRI (OSTI 2328579, doi 10.2172/2328579), 2024-03-31) | contractor report; copyrighted, cited only | p. 30-31: two full L-1R turbine blades built in WAAM cells at ORNL from CAD modified for machining, printed -1 to +3 mm against it and at least 5 mm oversize against the final blade (Figs. 36-38); p. 45: about 425 mm long, root about 82.5 mm high along the blade axis, root curvature subtending 34.1 deg; 17-4PH for large-area AM of last-stage blades (p. 7, Figs. 21-27); Fig. 37: final-blade section along the span with the fir-tree root (75 mm scale bar) and an airfoil section (15 mm scale bar), measured by us |
-| S3 | [Edison literature search: geothermal, hydro and plant spares]() (this repository, edison/geothermal-hydro-plant-spares/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S3 | [Edison literature search: geothermal, hydro and plant spares](../) (this repository, edison/geothermal-hydro-plant-spares/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -75,7 +75,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0702 (up axis y, height 192.37 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0408 (up axis y, height 192.37 mm)
 - Fine features: none flagged
-- Full-size section that fits: an 11 mm slab of the airfoil at mid-span (about 140 x 30 mm), full size on the T3 plate
+- Full-size section that fits: print/midspan-slab-0p75x, an 11 mm slab of the airfoil at mid-span (about 139 x 32 mm in full, longer than T3's 108 mm), at 0.75x on T3
 
 ## Printing it on FT-1
 

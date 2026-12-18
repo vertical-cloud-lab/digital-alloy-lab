@@ -153,7 +153,8 @@ part = Part(
 3. The airfoil is lofted through root, mid and tip sections of 138 mm chord with those thicknesses; the twist (40 deg)
    and the camber change are estimates. The root profile is swept along a 175 mm arc subtending 34.1 deg.
 """,
-    section_suggestion="an 11 mm slab of the airfoil at mid-span (about 140 x 30 mm), full size on the T3 plate",
+    section_suggestion="print/midspan-slab-0p75x, an 11 mm slab of the airfoil at mid-span (about 139 x 32 mm in full, "
+                       "longer than T3's 108 mm), at 0.75x on T3",
     print_note="""
 At about 500 mm the blade is far beyond FT-1. An 11 mm slab of the airfoil fits the T3 plate at full size, and so does
 an 11 mm slice of the fir-tree root (about 68 x 83 mm). The blade is a wire-arc part machined from 5 mm of stock: LPBF

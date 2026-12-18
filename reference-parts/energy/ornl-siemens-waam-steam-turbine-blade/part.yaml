@@ -1,7 +1,7 @@
 slug: ornl-siemens-waam-steam-turbine-blade
 part: ORNL/Siemens wire-arc AM L-1R low-pressure steam turbine blade (17-4PH), finished shape
 catalog_id: ornl-siemens-waam-steam-turbine-blade
-generated_utc: '2026-12-18T09:40:48Z'
+generated_utc: '2026-12-18T11:59:11Z'
 fidelity:
   grade: C
   reason: Siemens' DOE report (S2) states the blade's length, the root height and the root's 34.1 deg arc, and its
@@ -178,4 +178,5 @@ files:
   step: ornl-siemens-waam-steam-turbine-blade.step
   stl: ornl-siemens-waam-steam-turbine-blade.stl
   render: render.png
-section_suggestion: an 11 mm slab of the airfoil at mid-span (about 140 x 30 mm), full size on the T3 plate
+section_suggestion: print/midspan-slab-0p75x, an 11 mm slab of the airfoil at mid-span (about 139 x 32 mm in full,
+  longer than T3's 108 mm), at 0.75x on T3
