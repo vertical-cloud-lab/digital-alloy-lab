@@ -52,7 +52,7 @@ GAP_H = 70
 
 # v2 (2026-12-18): the open PRs a beat may rest on, pinned to the head each was read at. A beat lists them in
 # "prs": [562, ...]; the header shows "rests on open PR 562" and STORYBOARD.md and the README list them per chapter.
-BASE = "169c14bcd8fbd4e94cf1a5b6ea00e37b8ec0ea8e"   # claude/desktop-lpbf-fast-track when v2 was made
+BASE = "169c14bc54b16bf8a68ba0354a8177acb565578c"   # claude/desktop-lpbf-fast-track when v2 was made
 OPEN_PRS = {
     562: "85ab45593b01e49cfca1073aeed597a49a20014c",   # build modules: three on one screw drive (issue 544)
     556: "efac29e0a56b640f63913bda971e4225a9bccd3d",   # Pico 2 XY2-100 controller and firmware (issue 549)

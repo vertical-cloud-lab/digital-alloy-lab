@@ -7,6 +7,7 @@ chN/storyboard.json, and speaks each sentence that has no cached WAV yet, a batc
 """
 import argparse
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -24,12 +25,27 @@ def roots():
     return [r for r in rs if r.is_dir()]
 
 
+_V1 = {}
+
+
+def still_v1(n: int, p: Path) -> bool:
+    """True while the main checkout's chapter n is still v1's storyboard (unchanged since es.BASE): its text is
+    about to be replaced by a chapter agent's draft, so narrating it would waste the slot."""
+    if n not in _V1:
+        r = subprocess.run(["git", "-C", str(MAIN), "show", f"{es.BASE}:{es.REL}/ch{n}/storyboard.json"],
+                           capture_output=True)
+        _V1[n] = r.stdout if r.returncode == 0 else b""
+    return bool(_V1[n]) and p.read_bytes() == _V1[n]
+
+
 def pending():
     todo, seen = [], set()
     for rank, r in enumerate(roots()):
         for n in range(0, 9):
             p = r / es.REL / f"ch{n}" / "storyboard.json"
             if not p.exists():
+                continue
+            if still_v1(n, p):
                 continue
             try:
                 story = json.loads(p.read_text())
