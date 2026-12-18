@@ -1,11 +1,13 @@
 slug: equinor-norne-fpso-thruster-installation-flange
 part: Equinor Norne FPSO thruster installation flange, about 3 m and 3 t (printed in Larvik, steel and Inconel)
 catalog_id: equinor-norne-fpso-thruster-installation-flange
-generated_utc: '2026-12-17T22:25:55Z'
+generated_utc: '2026-12-18T03:16:14Z'
 fidelity:
-  grade: D
-  reason: the diameter (about 3 m) and mass (about 3 t) are stated (S1); the section, bolt pattern and neck are
-    plausible, with the flange thickness solved from the mass.
+  grade: C
+  reason: the ring, drum, hole row and two eyed ears are scaled from the press photo (S3) at about 4.8 mm/px, taken
+    from the stated 3 m diameter (S1) against the ring's 624 px height (+-15 % overall; the top of the ring is out
+    of frame, so it is extrapolated); the hole count, the drum's depth (view angle) and the flange thickness (solved
+    from the stated 3 t) are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: large-scale arc DED (process not stated; S3 mentions a converted concrete printer), machined
@@ -33,12 +35,15 @@ sources:
     url: https://www.tu.no/artikler/printet-tre-tonn-stor-reservedel-ferdig-pa-ti-uker/526709
     license: copyrighted, cited only
     used_for: 'teaser: a converted concrete printer saved Equinor 30 weeks on a new mounting flange (''monteringsflens'')
-      for a thruster on Norne; photo (credit Kongsberg Maritime) not retrievable from the runner'
+      for a thruster on Norne; its lead photo (credit Kongsberg Maritime, 1200 x 683 px) shows the unpainted flange
+      on the red thruster housing, a man in a hi-vis jacket beside it: the ring with a row of small holes, a deep
+      drum, two pivot ears'
 dimensions:
   od:
     value: 3000.0
     unit: mm
-    source: 'S1 (stated: approximately three meters in diameter)'
+    source: 'S1 (stated: approximately three meters in diameter); scale reference of the photo: the ring''s outer
+      edge is 624 px tall = 3,000 mm, so 4.8 mm/px (+-15 %)'
     uncertainty: +-150 mm
   mass:
     value: 3000.0
@@ -46,104 +51,135 @@ dimensions:
     source: 'S1 (stated: weighing three tonnes)'
     uncertainty: +-10 %
     note: the flange thickness is solved so the steel solid weighs this
-  id:
-    value: 2500.0
+  rim_w:
+    value: 160.0
     unit: mm
-    source: 'est.: thruster tunnel/can opening inside the bolt ring'
-    uncertainty: +-200 mm
-  bc:
-    value: 2780.0
+    source: 'S3 photo: the flat face between the drum and the outer edge at the bottom is about 33 px wide (vertical,
+      little foreshortening) at 4.8 mm/px'
+    uncertainty: +-45 mm
+  drum_wall:
+    value: 45.0
     unit: mm
-    source: 'est.: bolt circle midway in the flange land'
-    uncertainty: +-100 mm
-  n_bolts:
-    value: 48
-    unit: bolts
-    source: 'est.: about 180 mm bolt pitch for a heavy foundation flange'
-    uncertainty: +-16
-  hole_d:
-    value: 42.0
-    unit: mm
-    source: 'est.: M39 clearance holes'
-    uncertainty: +-8 mm
-  neck_od:
-    value: 2600.0
-    unit: mm
-    source: 'est.: spigot/neck that locates in the hull or thruster seat'
-    uncertainty: +-150 mm
-  neck_wall:
-    value: 50.0
-    unit: mm
-    source: est.
+    source: 'est.: the drum''s edge is thin in the photo (about 9 px at 4.8 mm/px, about 45 mm)'
     uncertainty: +-20 mm
   neck_len:
     value: 300.0
     unit: mm
-    source: est.
-    uncertainty: +-150 mm
-  t:
-    value: 125.2
+    source: 'S3 photo: the drum''s visible depth is about 45 px along the horizontal at 4.8 mm/px, divided by sin
+      45 deg for the view angle'
+    uncertainty: +-100 mm
+  bc_off:
+    value: 80.0
     unit: mm
-    source: 'S1 mass: flange thickness solved so the solid weighs 3 t with the estimated neck'
+    source: 'S3 photo: the hole row sits at about the middle of the flat face (80 mm in from the outer edge)'
+    uncertainty: +-25 mm
+  n_bolts:
+    value: 64
+    unit: holes
+    source: 'S3 photo: 5 holes at about 20 px spacing along the bottom, 100 mm foreshortened by about 0.7 gives
+      about 140 mm pitch on a 2,840 mm circle; the full circle is not in frame'
+    uncertainty: +-16
+  hole_d:
+    value: 26.0
+    unit: mm
+    source: 'S3 photo: the holes are about 5 px across at 4.8 mm/px (M24 clearance)'
+    uncertainty: +-8 mm
+  ear_ang:
+    value: 20.0
+    unit: deg
+    source: 'S3 photo: two ears at the bottom, one each side of the vertical, about 20 deg off it (the two eyes
+      are 171 px apart horizontally on a ring 624 px tall)'
+    uncertainty: +-8 deg
+  ear_r:
+    value: 1620.0
+    unit: mm
+    source: 'S3 photo: the right eye''s center is about 350 px from the ring''s center, 4.8 mm/px (the left eye
+      reads about 300 px; perspective)'
+    uncertainty: +-120 mm
+  eye_d:
+    value: 260.0
+    unit: mm
+    source: 'S3 photo: the right ear''s boss is about 55 px across at 4.8 mm/px'
+    uncertainty: +-50 mm
+  eye_bore:
+    value: 70.0
+    unit: mm
+    source: 'S3 photo: the bore is about 14 px across at 4.8 mm/px'
+    uncertainty: +-20 mm
+  ear_w:
+    value: 440.0
+    unit: mm
+    source: 'S3 photo: the ear''s neck where it leaves the ring is about 90 px wide'
+    uncertainty: +-100 mm
+  t:
+    value: 143.3
+    unit: mm
+    source: 'S1 mass: flange thickness solved so the solid weighs 3 t with the drum and ears'
     uncertainty: +-30 %
     note: filled in at build time
 plausible_features:
-- flat ring flange with a short cylindrical neck (spigot)
-- 48 M39 bolt holes on a 2,780 mm circle
+- a ring flange with a thin cylindrical drum on one face (S3 photo), 64 M24 holes on a circle 80 mm in from the
+  edge
+- the flange thickness (solved from the stated 3 t; the photo shows only its face)
 - 'Inconel drawn nowhere: it is probably a corrosion-resistant overlay on the sealing faces (not stated)'
 pins_down:
 - about 3 m in diameter and 3 t, steel and Inconel, printed in Larvik in 10 weeks instead of a 40-week conventional
   lead time (S1, S2)
 - mounting flange for a side thruster on the Norne FPSO, changed together with the thruster (S1, S3)
+- a flat ring face about 160 mm wide with a row of small holes, a drum about 300 mm deep, and two eyed ears at the
+  bottom, unpainted and mounted on the thruster housing (S3 photo)
 still_guessed:
-- cross-section, inner diameter and neck
-- bolt count and size
+- flange thickness (from the mass)
+- hole count (the full circle is not in frame)
+- the drum's wall and depth (oblique view)
 - where the Inconel is
+- that the unpainted ring is the printed part (the caption names the spare part, not the ring)
 model:
   bbox_mm:
-  - 2998.135
-  - 2999.068
-  - 425.2
-  volume_mm3: 382252552.2
+  - 2999.741
+  - 3152.178
+  - 443.3
+  volume_mm3: 382181435.1
   valid_solid: true
-  mass_g_in_original_material: 3000682.5
-  mass_g_in_AlSi10Mg: 1020614.3
-  stl_triangles: 13044
+  mass_g_in_original_material: 3000124.3
+  mass_g_in_AlSi10Mg: 1020424.4
+  stl_triangles: 17908
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.0157
       up_axis: z
-      turn_deg: 50.0
+      turn_deg: 58.0
       footprint_mm:
-      - 2999.07
-      - 2998.14
-      height_mm: 425.2
+      - 3213.64
+      - 2997.85
+      height_mm: 443.3
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0119
+      scale: 0.011
       up_axis: z
-      footprint_dia_mm: 3000.0
-      height_mm: 425.2
+      footprint_dia_mm: 3258.39
+      height_mm: 443.3
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0069
+      scale: 0.0064
       up_axis: z
-      footprint_dia_mm: 3000.0
-      height_mm: 425.2
+      footprint_dia_mm: 3258.39
+      height_mm: 443.3
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
   best_scale: 0.0157
   fine_features:
-  - 'smallest channel/hole 0.659 mm at 0.0157 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.408 mm at 0.0157 scale: near FT-1''s resolution (< 0.8 mm, est.)'
   verdict: does not fit full size; best is 0.0157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: equinor-norne-fpso-thruster-installation-flange.step
   stl: equinor-norne-fpso-thruster-installation-flange.stl
   render: render.png
-notes: S3's teaser says a converted concrete printer was used (body text paywalled); Welmax as the printing partner
-  is inferred from S1's list of collaborators.
+notes: The scale rests on the stated 3 m and an extrapolated ring height; a man beside it agrees to about 15 % (only
+  a check). S3's teaser says a converted concrete printer was used (body text paywalled); Welmax as the printing
+  partner is inferred from S1's list of collaborators.
 section_suggestion: a full-size 11 mm slice across the flange land with two bolt holes (about 108 x 47 mm) fits
   T3; the whole ring only at 0.015x

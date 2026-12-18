@@ -13,6 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [KITECH and Navy successfully operate 'gearbox main shaft' repaired by 3D printing for 18 months](https://www.asiae.co.kr/en/article/2021081809525561798) (The Asia Business Daily (Asia Economy), 2021-08-18) | copyrighted, cited only | reduction gear main shaft of the Navy's main ships, about 1.8 m long; DED repair of the defective area in January 2020; repair in one month at 1/20 of the cost of a new shaft; photo 1 (745 x 419 px): deposition on a stepped section of the shaft; photo 2: an InssTek MX-3 DMT (laser powder DED) machine |
+| S2 | [KITECH press release on the 3D-printed repair of the Navy's reduction gear main shaft (Korean, HWP file)](https://www.kitech.re.kr/api/v1/attachment/448b5896-ee7e-4a1f-a763-b3cbaf9be602/download) (Korea Institute of Industrial Technology (KITECH), 2021-08) | copyrighted, cited only | the original release behind S1: 1.8 m, a new shaft takes over six months, the repair a sixth of the time at a twentieth of the cost, 1.5 years at sea; its photos are the same two as S1's (no whole-shaft photo) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
