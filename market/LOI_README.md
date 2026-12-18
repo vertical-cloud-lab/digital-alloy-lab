@@ -149,6 +149,7 @@ then the higher value).
    `email_hook` replaces the draft's bracketed sentence about the reader.
 2. Ask for 20 minutes first (the questions are at the end of `loi_outreach.md`), then send the part's letter from
    `loi_letters.md` as a draft for them to edit. For the call, thread 2's animations (issue 571, PR #598, drafts)
-   show where each part sits in its system and how it is tested.
+   show where each part sits in its system and how it is tested, and thread 5 (byu-vcl PR 580) simulates the lab's
+   campaign for each part, from alloy discovery to qualification.
 3. Check the solicitation's rules on letters before drafting (`loi_template.md`).
 4. Signed letters and any contact details go in the proposal's private folder, never in this repo.
