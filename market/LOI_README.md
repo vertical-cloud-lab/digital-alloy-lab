@@ -99,7 +99,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   e-mails. Three leads from this list: Solar Turbines (P3) for power generation (#578, which also lists its printed
   injector); ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel Plant
   Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576); and Norsk Titanium (P4), which
-  began deliveries on a submarine development contract in 2026, for the Navy.
+  began deliveries on a submarine development contract in 2026, for the Navy. For implants, #579's catalog of 275
+  printed metal devices (PR #600) found printed titanium implants by searching FDA clearances for ASTM F2924, the
+  Ti-6Al-4V standard that P2, P4 and P5 cite, and F3001, so the titanium coupon data these letters ask for would
+  also serve a medical wave.
 
 ## Alternates: keep the six anchors
 
