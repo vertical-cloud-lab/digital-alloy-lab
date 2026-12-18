@@ -414,3 +414,32 @@ They are too few and too varied to anchor a campaign, but they show how a new al
 - **Lab fit.** The fittings are small (the sheave end is about 1.9 kg; they fit FT-1's beds whole at 0.15x to 0.6x, or as
   full-size slabs). Two routes fit the lab's work: an atomizer Al-Mg-Sc/Zr alloy in the Scalmalloy class (anchor 3's
   aluminum work), or a titanium alloy for the titanium work.
+
+## Also worth watching: powder for class-approved cladding repairs (not an anchor)
+
+Twenty of the catalog's parts are worn ship parts rebuilt by laser cladding (DED), not new parts: propeller,
+intermediate and thruster shafts, rudder stocks, a crankshaft end, a controllable-pitch hub, stabilizer parts, an
+anchor-handling frame, an engine frame's liner seats, exhaust valve cages and faces, and piston ring grooves
+(MarineShaft's sixteen notes, the Roussakis ferry shaft, Wärtsilä QuantiServ, DES Marine Engineering and the *Dar
+Młodzieży* trial). Thirteen name a class society or navy that approved the repair plan or witnessed the result
+(Lloyd's Register, Bureau Veritas, RINA, DNV, ABS, the Royal Danish Navy), and twelve name Inconel 625 as the
+cladding. This is a market for powder rather than for printed parts:
+
+- **Approval is per procedure and base material, not per part.** MarineShaft's class approvals cover laser cladding
+  by base material (stainless steel, carbon steel, bronze, cast iron), and DES Marine Engineering's valve-seat
+  procedure was qualified to DIN EN ISO 15614-7 for Inconel 625 on GGG40 cast iron (both cited in their rows). A new
+  cladding powder therefore enters through one procedure qualification per base material, far faster than a printed
+  part's route.
+- **Alloy choice decides the life.** On the *Dar Młodzieży*, the Stellite 12 type face ran 3,000 hours while the
+  other cobalt alloy failed at 2,000; Wärtsilä sells its ring-groove coating on a claimed 50,000 hours against about
+  24,000 for chromium plating. A cheaper or more seawater-resistant alternative to Inconel 625 for shaft journals, or
+  a cobalt-free valve-face alloy, would be the new-alloy case here.
+- **Volume** (estimate): a few kilograms for a valve seat or a set of ring grooves, up to hundreds of kilograms for a
+  large shaft (the Roussakis ferry shaft took about 300 kg in its row). Buyers are repair shops (MarineShaft,
+  Metalock, DES Marine Engineering), engine makers' service networks (Wärtsilä QuantiServ) and yards. DES's case
+  study puts the cladding process at EUR 250 to 383 per kg deposited and the yearly saving at EUR 125,000 to 200,000
+  for a fleet refurbishing 50 to 80 valves ([doi:10.17402/677](https://doi.org/10.17402/677); the paper's estimates).
+- **Lab fit.** The atomizer and the nickel work: laser cladding feeds coarser powder than LPBF (typically about 45 to
+  150 µm against about 15 to 45 µm; estimate), so the coarse cut of an atomizer run that FT-1 cannot use is cladding
+  feedstock. FT-1 cannot clad a part, but it can print coupons of the same alloy (Inconel 625 is in the nickel work)
+  for a twin campaign that compares the powder's chemistry and melt behavior with a cladding trial.
