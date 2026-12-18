@@ -103,7 +103,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys only |
-| `edison/` | the seven Edison Scientific literature searches behind the catalog (five topic searches, a gap check and the allied land forces search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
+| `edison/` | the eight Edison Scientific literature searches behind the catalog (five topic searches, two gap checks and the allied land forces search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
 ## STEP and STL files
 
@@ -155,4 +155,26 @@ Republic, the Baltic states, Denmark, Norway, Israel, Japan, South Korea, Singap
 - a Hägglunds hydraulic manifold redesigned for LPBF, whose printing was still pending in June 2025;
 - the Royal Netherlands Army's screening of Fennek, Boxer and jeep parts for its Mali base, whose 14 suitable parts
   were assessed for a polymer printer.
+
+**Vehicle programs and depots with no public part.** A last gap search on 2026-12-18 (`edison/vehicle-programs-gap/`,
+plus searches by hand) found no named metal AM part for any of these:
+- **US vehicles:** JLTV, AMPV, M109A7 Paladin, Stryker (beyond ARL's armor repair), FMTV, PLS, ACV, XM30, M10 Booker,
+  LAV-25;
+- **Allied vehicles:** Leopard 2, PzH 2000, Boxer, Puma, Lynx, Fuchs, Leclerc, VBCI, CAESAR, Griffon, Ajax, Patria
+  AMV, K9, K2, Bushmaster, Hawkei, Piranha, Merkava;
+- **Depots, arsenals and plants:** Red River, Tobyhanna, Sierra, Pine Bluff, Watervliet, Blue Grass, McAlester,
+  Crane, and the Marine Corps' Albany and Barstow plants.
+
+Its only part-level finds were the two BAE Systems Hägglunds thesis builds already in the catalog. Three finds are
+left out:
+- the Hawkei's prototype steering pump bracket, which CSIRO cast in a 3D-printed sand mold
+  ([archived page](http://web.archive.org/web/20260607140236/https://www.csiro.au/en/research/technology-space/it/Lab22/Rapid-Prototyping-for-the-Hawkei));
+- the LVSR step ladders printed through the Marine Corps' Digital Manufacturing Exchange in Japan during Valiant
+  Shield 2026, whose material and process are not public;
+- unnamed tools and vehicle parts that a SPEE3D container printer made below freezing at CRREL, in the DoD's Point of
+  Need challenge.
+
+Edison's answer also doubts that the Finnish MT-LB spares were printed at all, because it read only a review of the
+paper. The paper itself (doi:10.2478/jms-2022-0003) says they were printed on an SLM280 Twin and an EOS M290,
+examined, and installed.
 
