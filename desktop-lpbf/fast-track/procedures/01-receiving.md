@@ -61,7 +61,7 @@ Not in this procedure (other threads own them):
    - the laser: in its crate until S1's bench is up, unpowered until the LSO's registration (§5.1);
    - powder: not ordered yet; when it comes, sealed, in the atomizer's powder storage in CB 154 (§6.2);
    - optics (the window, the cover slides, the lens) and the boards: in CB 154 in a closed cabinet or a sealed tub with
-     desiccant, away from the powder (PR 517, open, §9.3).
+     desiccant, on a shelf away from the powder and the bench where it is handled (PR 517, open, §9.3).
 5. Pick-up points, as the break plan has them (*source*, 2026-12-16): packages at 350 EB; freight over 70 lb (the
    laser, the bench, and the chiller: 43-62 kg in a 66 × 48 × 92 cm box, *source*: PR 563, open; `budget-35k/adds.csv`
    A21 had assumed 30-40 kg) at the ELLB freight dock. Whether 350 EB takes packages on Dec 21-23 and Dec 28-30 is still an

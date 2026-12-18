@@ -243,9 +243,12 @@ Found while drafting; not changed here, because each belongs to another run.
     hand (finding 2). For the supervisor thread (PR 510).
 24. **PR 506 cuts a plug lockout that P-06f needs.** Its branch drops B0522 from two to one, since "the laser is
     locked out at Facilities' lockable disconnect" (W32). The laser's disconnect never used one; P-06f needs one for
-    each of the three 120 V plugs: the cabinet's, the stages' supply's and the chiller's (this branch has three, +$20).
-    Without them, each plug stays in the authorized person's sight and reach under the cord-and-plug exception
-    ([P-06f](06f-lockout-tagout.md) §8; EHS-V1). For the wiring thread (PR 506) and the budget thread (issue 544).
+    each of the three 120 V plugs: the cabinet's, the stages' supply's and the chiller's (this branch has three,
+    +$20). Without them, each plug stays in the authorized person's sight and reach under the cord-and-plug exception
+    ([P-06f](06f-lockout-tagout.md) §8; EHS-V1). On its branch the cap's headroom is now $4 (read 02:56 UTC
+    2026-12-18, after a $46 needle valve), so the two lockouts between its one and P-06f's three (about $40, *source*:
+    B0522 at $20) need a cut the budget thread picks. For the wiring thread (PR 506) and the budget thread (issue
+    544).
 25. **The laser's circuit is now 208 V on 20 A** (PR 500, open: Facilities' walkthrough of Dec 17), with a lockable
     two-pole disconnect requested and an L6-20 plug booked. On 208 V both supply terminals are live, so the laser is
     isolated at the two-pole disconnect, never at its own switch ([P-06f](06f-lockout-tagout.md) §3 E1).
