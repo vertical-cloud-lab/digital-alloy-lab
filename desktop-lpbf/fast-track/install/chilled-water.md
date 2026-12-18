@@ -5,9 +5,10 @@ the scan head and the beam dump with a TEYU CW-6000DN chiller** (budget-35k `add
 #411's design in [`../cooling/README.md`](../cooling/README.md) and [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv))
 waits until Facilities approves the tie-in and a later budget pays for it. So this note has two parts:
 
-- **§0, now:** the chiller's hookup: its bypass, the laser branch's flow switch, the fill and the air, and
-  commissioning. The budget had the chiller but none of this (it had stayed with the loop's later rows). It is now
-  booked within the cap: about $231 on top of the chiller.
+- **§0, now:** the chiller's hookup: its bypass, the fill and the air, the trip string, and commissioning. The
+  budget had the chiller but none of this (it had stayed with the loop's later rows). It is now booked within the
+  cap: about $84 on top of the chiller. The laser branch's flow switch (the FS-150) waits with the loop's switches,
+  so commissioning measures the laser's flow by hand.
 - **§1–4, later:** the three checks that chapter 5 of the every-step video leaves open on the loop.
 
 | Beat | The open check |
@@ -32,10 +33,17 @@ pressure test's criterion, and the relay and `ftctl` code for the trip string (P
   (B0345, one of ten bought now) passes about 36 L/min back to the chiller and holds its front-panel gauge at 2.5 bar
   (model). With the smaller 0.37 kW pump the branches alone give 2.6 bar, and the valve passes only about
   11 L/min (model).
-- **One FS-150 flow switch on the laser branch** (B0338, one of two bought now), in series with the head's switch
-  (H-03) and the chiller's alarm contact, on the Pi's existing WATER_OK input. That needs no new input and no new
-  `ftctl` code. The chiller's own flow alarm can't stand in for it: with the bypass open, the chiller sees about
-  46 L/min (model) whether or not the laser branch is blocked.
+- **The trip string: the head's flow switch (H-03) and the chiller's alarm contact in series** on the Pi's existing
+  WATER_OK input. That needs no new input and no new `ftctl` code.
+- **The laser branch's FS-150 waits** (B0338, later with the loop's two switches, to fit the $35,000 cap). The
+  chiller's own flow alarm can't stand in for it: with the bypass open, the chiller sees about 46 L/min (model)
+  whether or not the laser branch is blocked. Until it is bought:
+  - commissioning measures the laser's flow with a timed bucket fill (§0.3), and repeats it after any change to the
+    hoses or the bypass;
+  - a blocked laser branch is caught by the laser's own overheat status (STA bit 1) and its Error/Ready output, on
+    which the supervisor already stops (`../control/ftctl/supervisor.py`, `LASER_FAULT`).
+
+  When the FS-150 is bought, it goes in the same string as a third contact (§0.2).
 - **The laser branch has no valve.** The bypass sets its pressure, so nothing on the branch can be shut by mistake.
   The needle valves (B0342) wait with the loop. Fit them only if commissioning finds the laser under 4.5 L/min.
 - **No separate gauge and no bleed valves.** The CW-6000 has its own water-pressure gauge on its front panel (source:
@@ -45,9 +53,9 @@ pressure test's criterion, and the relay and `ftctl` code for the trip string (P
 - **Keep the head's 6 mm tube short: 2 m or less, in and out together.** Its 4 mm bore loses about 1.4 bar a meter at
   5 L/min (model). With 2 m the head gets about 4.5 L/min; with 4 m, 3.0 L/min (model, against SCANLAB's "typical"
   5 L/min). Run the 3/8 in. Push-Lok to within a meter of the head.
-- **The FS-150 has to be checked in place.** It can open anywhere from 2.6 to 4.35 L/min on falling flow (§2), below
-  IPG's 3.5 L/min minimum at the low end. Commissioning measures where the bought unit opens (§0.3). Keep it if
-  it opens at 3.6 L/min or more. If not, run the laser at 4.5 L/min or more, log it, and buy the adjustable FS-200
+- **When the FS-150 is bought, check it in place.** It can open anywhere from 2.6 to 4.35 L/min on falling flow (§2),
+  below IPG's 3.5 L/min minimum at the low end. Measure where the bought unit opens (§0.3, step 6). Keep it if it
+  opens at 3.6 L/min or more. If not, run the laser at 4.5 L/min or more, log it, and buy the adjustable FS-200
   (W22b) when the budget allows.
 
 **Later, on the building loop (§1–4):**
@@ -93,11 +101,11 @@ pressure test's criterion, and the relay and `ftctl` code for the trip string (P
 ### 0.1 What goes where
 
 ```
-chiller OUT (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┬─ 3/8 in. Push-Lok, 2 m ─ branch tees ─┬─ laser:  FS-150 ─ laser ──────────┐
+chiller OUT (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┬─ 3/8 in. Push-Lok, 2 m ─ branch tees ─┬─ laser:  laser (FS-150 later) ────────┐
                                                  │                                       ├─ head:   3/8 in. to ≤ 1 m, then 6 mm ┤
                                      bypass ball valve (B0345)                           └─ dump:   FT-110 (power checks) ──────┤
                                                  │                                                                              │
-chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2 m ─ branch tees ────────────────────────────────────────┘
+chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2 m ─ branch tees ─────────────────────────────────────────┘
 ```
 
 - **At the chiller:** BSPP-to-NPT adapters in its Rp1/2 ports (don't screw NPT straight into BSPP threads), a tee on
@@ -105,13 +113,15 @@ chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2
   only the branch flow.
 - **To the machine:** the 2 m pair of 3/8 in. Push-Lok already in B0313, and branch tees at the machine. At 11.5 L/min
   the pair loses about 0.38 bar (model).
-- **The laser branch:** the FS-150 (1/2 in. MNPT, with 1/2 in. × 3/8 in. barb adapters) in the laser's supply line,
-  mounted with its terminals up as Gems calibrates it. There is no valve on this branch.
+- **The laser branch:** straight to the laser, with no valve and, for now, no flow switch. When the FS-150 (B0338)
+  is bought, it goes in the laser's supply line (1/2 in. MNPT, with 1/2 in. × 3/8 in. barb adapters), mounted with
+  its terminals up as Gems calibrates it.
 - **The head:** 3/8 in. hose to within a meter of the head, then the 6 mm PU tube (B0084) on reducers. Its switch,
   H-03, stays in the return as the I/O list has it.
 - **The dump:** as L9 has it, with its FT-110 turbine meter. It flows only during power checks.
-- **Parts:** `adds.csv` A494-5 lists the fittings (the adapters, tees, nipples, clamps and tape; $75, estimate) and A494-6
-  the first fill (distilled water, 5 gal, $10). The chiller's 12 L tank and the lines take about 14 L (estimate).
+- **Parts:** `adds.csv` A494-5 lists the fittings (the adapters, tees, nipples, clamps and tape; $65, estimate; the
+  FS-150's barb adapters wait with it) and A494-6 the first fill (distilled water, 5 gal, $10). The chiller's 12 L
+  tank and the lines take about 14 L (estimate).
 
 ### 0.2 Wiring the cooling string
 
@@ -119,13 +129,13 @@ On the Pi's WATER_OK input (GPIO 2, through the opto board; `../control/io-list.
 closed when healthy:
 
 1. **H-03,** the head's flow switch (normally open, closed at flow), as now;
-2. **the laser branch's FS-150** (SPST normally open, closed at flow);
-3. **the chiller's alarm contact:** whichever of its NO and NC contacts is closed while the chiller runs without an
+2. **the chiller's alarm contact:** whichever of its NO and NC contacts is closed while the chiller runs without an
    alarm. The manual rates them under 5 A and under 300 V (source, its section 5). Pick the contact with a meter at
-   commissioning (§0.3, step 2).
+   commissioning (§0.3, step 2);
+3. later, **the laser branch's FS-150** (SPST normally open, closed at flow), when it is bought.
 
-Any open contact raises `COOLING_FAULT`, the fault the control README already has. With the chiller off, both flow
-switches open, so a powered-down chiller can't read as healthy even if its alarm relay drops out to "no alarm".
+Any open contact raises `COOLING_FAULT`, the fault the control README already has. With the chiller off, H-03 opens,
+so a powered-down chiller can't read as healthy even if its alarm relay drops out to "no alarm".
 This adds no Pi input and no `ftctl` code (PR 510 owns the supervisor). The loop's K5, which also takes the string
 into the G9SE's channels in hardware (`../cooling/README.md` §2.5), waits with the loop (bom-full B0327). On the
 chiller, the laser's own temperature protection is the hardware backstop. This is machine protection, not a
@@ -150,10 +160,13 @@ safety function in [`safety-pl.md`](safety-pl.md).
    bypass fully with the machine connected: about 3.9 bar with the 0.6 kW pump (model).
 5. **Measure the laser's flow.** With the chiller stopped, put the laser's return hose into a graduated bucket. Run
    30 seconds and read the volume: 2.25 L is 4.5 L/min. Put the hose back and top up. Pass: 4.5 L/min or more (IPG's
-   minimum is 3.5). If it's under, close the bypass toward 3.0 bar and measure again.
-6. **Find where the FS-150 opens.** Open the bypass in steps. At each step, time a fill as in step 5 and note when
-   WATER_OK drops. Keep the switch if it opens at 3.6 L/min or more. If it opens lower, run the laser at 4.5 L/min or
-   more, note it in the build log, and put the FS-200 (W22b) on the next budget. Then reset the bypass as in step 4.
+   minimum is 3.5). If it's under, close the bypass toward 3.0 bar and measure again. Write the flow and the
+   gauge reading in the build log, and measure again after any change to the hoses or the bypass: until the FS-150
+   is fitted, this is the laser branch's only flow check.
+6. **Later, when the FS-150 is fitted: find where it opens.** Open the bypass in steps. At each step, time a fill as
+   in step 5 and note when WATER_OK drops. Keep the switch if it opens at 3.6 L/min or more. If it opens lower, run
+   the laser at 4.5 L/min or more, note it in the build log, and put the FS-200 (W22b) on the next budget. Then
+   reset the bypass as in step 4.
 7. **Check the string.** With everything flowing, WATER_OK reads high. Stop the chiller: WATER_OK drops. Unplug the
    chiller's alarm lead: WATER_OK drops.
 8. **Temperature.** Set the chiller to constant-temperature mode at 22 °C, inside IPG's 21–25 °C plan window and
@@ -163,8 +176,10 @@ safety function in [`safety-pl.md`](safety-pl.md).
 ### 0.4 Power
 
 The chiller needs its own 120 V 20 A circuit: up to 17.4 A at 110 V (source: TEYU). That is room circuit C in
-[`power.md`](power.md), Facilities' work, and is listed there as now. The building loop's pump circuit F waits with
-the loop.
+[`power.md`](power.md), Facilities' work, and is listed there as now. Sterling asked Facilities for it on 2026-12-17,
+on the same work order as the laser's 208 V circuit (issue 455). At 87 % of 20 A it is over the 80 % rule for a
+general continuous load, so the chiller's nameplate MCA and MOP decide whether 20 A is enough ([`power.md`](power.md)
+§2a). The building loop's pump circuit F waits with the loop.
 
 ## 1. The bypass valve (beat 5.0048)
 
@@ -299,10 +314,10 @@ loop.
 
 | Row | Change | Price |
 |---|---|---|
-| bom-full B0338 | one of the two FS-150s, on the laser branch (`decisions.csv`, qty 1) | $136.99 |
 | bom-full B0345 | one of the ten ball valves, for the bypass (qty 1) | $8.75 |
-| `adds.csv` A494-5 | the hookup's fittings: BSPP-to-NPT adapters, tees and nipples for the bypass, branch tees, barb adapters for the FS-150, clamps, tape | $75 (estimate) |
+| `adds.csv` A494-5 | the hookup's fittings: BSPP-to-NPT adapters, tees and nipples for the bypass, branch tees, clamps, tape | $65 (estimate) |
 | `adds.csv` A494-6 | distilled water, 5 gal: the first fill | $10 (estimate) |
+| bom-full B0338 | the two FS-150s stay later with the loop; the laser branch's would be the first to buy back ($136.99, and about $10 of barb adapters) | $0 now |
 
 **Later, with the loop:**
 
