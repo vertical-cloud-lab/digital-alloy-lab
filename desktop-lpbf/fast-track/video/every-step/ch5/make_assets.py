@@ -815,19 +815,19 @@ def circuit_b():
 
 def volts():
     v = PJ["circuit_a"]["voltage"]
-    fig = cfig("208 V leaves the laser 4 % over its minimum", "Volts at the laser against the branch's length "
-               "(PR 500, power_calc.py; model). The ±5 % service band is an estimate")
+    lo = PJ["circuit_a"]["laser"]["label_v"][0]
+    fig = cfig(f"{v['nominal']:.0f} V leaves the laser {(v['nominal'] - lo) / lo * 100:.0f} % over its minimum",
+               "Volts at the laser against branch length (PR 500, power_calc.py; model)")
     ax = cax(fig)
     for awg, ls in ((12, "-"), (10, "--")):
         d = [r for r in v["drops"] if r["branch_awg"] == awg]
         x = [r["branch_ft"] for r in d]
         ax.plot(x, [r["at_laser_nominal_v"] for r in d], ls, color=ACC, lw=3, marker="o", ms=9)
         ax.plot(x, [r["at_laser_low_service_v"] for r in d], ls, color=GAP, lw=3, marker="o", ms=9)
-    lo = PJ["circuit_a"]["laser"]["label_v"][0]
     ax.axhline(lo, color=EST, lw=3)
     ax.text(100, lo + 0.5, f"the label's minimum: {lo:.0f} V", color=EST, ha="right", fontsize=FS)
     ax.text(25, 207.6, f"service at {v['nominal']:.0f} V", color=ACC, fontsize=FS)
-    ax.text(25, 197.4, f"service at {v['service_band'][0]} V, the band's bottom", color=GAP, fontsize=FS)
+    ax.text(25, 197.4, f"service at {v['service_band'][0]} V, the band's bottom (estimate)", color=GAP, fontsize=FS)
     ax.text(100, 191, "solid: 12 AWG branch · dashed: 10 AWG", color=DIM, ha="right", fontsize=FS)
     ax.set_xlabel("branch length, one way (ft)", fontsize=FS)
     ax.set_ylabel("volts at the laser", fontsize=FS)
@@ -853,7 +853,7 @@ def cord():
         if i < len(cells) - 1:
             ax.annotate("", xy=(650, y - 120), xytext=(650, y - 95), arrowprops=dict(arrowstyle="-|>", color=FG, lw=2))
         y -= 125
-    ax.text(60, 25, "Switch the laser off at the disconnect, never at its own switch alone (PR 500, power.md §2a)",
+    ax.text(60, 25, "Off at the disconnect, never at the laser's own switch alone (PR 500)",
             color=GAP, fontsize=FS, va="bottom")
     save(fig, "cord.png")
 
@@ -934,7 +934,7 @@ def hookup():
 
 def bypass():
     fig = cfig("Why the chiller needs its bypass", "PR 500, chiller_calc.py (model): TEYU doesn't say which pump "
-               "the DN has, so both are drawn")
+               "the DN has")
     ax = cax(fig)
     q = np.linspace(0, 75, 100)
     for (k, p), c in zip(CHJ["inputs"]["pumps"].items(), (GAP, ACC)):
@@ -951,7 +951,7 @@ def bypass():
     g = CHJ["inputs"]["gauge_set_bar"]
     ax.plot(p6["pump_lpm_at_gauge_set"], g, "o", color=SRC, ms=15)
     ax.annotate(f"bypass open: {p6['pump_lpm_at_gauge_set']:.0f} L/min at {g:g} bar", (p6["pump_lpm_at_gauge_set"], g),
-                (32, 1.0), color=SRC, fontsize=FS, arrowprops=dict(arrowstyle="-", color=SRC))
+                (24, 0.35), color=SRC, fontsize=FS, arrowprops=dict(arrowstyle="-", color=SRC))
     ax.set_xlim(0, 76)
     ax.set_ylim(0, 4.8)
     ax.set_xlabel("flow through the pump (L/min)", fontsize=FS)
