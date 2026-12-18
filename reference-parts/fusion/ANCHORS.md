@@ -25,8 +25,8 @@ a year (est.).
 
 | | A. Divertor and limiter targets: tungsten armor on copper-alloy heat sinks | B. Blanket and in-vessel steel structures | C. Structures for HTS magnet coils |
 |---|---|---|---|
-| Printed parts in the catalog | Freemelt E-PBF W for JT-60SA (33,000 parts on order), DIII-D E-PBF W tiles, KIT EBM W mock-ups, IPP/IGCV W-Cu lattice, AMAZE EBM Cu element, W7-X and JT-60SA LPBF CuCrZr heat sinks, TU/e and DIII-D printed W capillary structures, DTT CuCrZr grid | KIT Eurofer97 flow-channel insert, KIT HCPB first-wall ribs, ITER first-wall beam mock-ups (316L(N), SLM and EBM), STEP cassette section (grade 91), ORNL-CFS WAAM 316LMn shield half ring and support leg | EPOS AlSi10Mg, 316L and Ti-6Al-4V winding frames, Type One DED stainless coil plates, EU-DEMO Ti-6Al-4V wishbone (a cassette support) |
-| Material now | W (E-PBF, LPBF), CuCrZr (LPBF), Cu (EBM), W-Cu | Eurofer97, 316L(N), P91, 316LMn | AlSi10Mg, 316L, Ti-6Al-4V, stainless (grade not stated) |
+| Printed parts in the catalog | Freemelt E-PBF W for JT-60SA (33,000 parts on order), DIII-D E-PBF W tiles, KIT EBM W mock-ups, IPP/IGCV W-Cu lattice, AMAZE EBM Cu element, W7-X and JT-60SA LPBF CuCrZr heat sinks, TU/e and DIII-D printed W capillary structures, DTT CuCrZr grid; since the first draft: the W7-X LPBF CuCrZr gyroid specimen, the UKAEA / Nottingham LPBF IN718 gyroid structures, the FZJ / Fraunhofer IPT LMD-w tungsten armor layers, the EU-DEMO LPBF W lattice limiter targets and the liquid-metal targets (ASDEX Upgrade SLM W tin module, SCU-PSI printed W, UIUC DMLS 316L lattice plate) | KIT Eurofer97 flow-channel insert, KIT HCPB first-wall ribs, ITER first-wall beam mock-ups (316L(N), SLM and EBM), STEP cassette section (grade 91), ORNL-CFS WAAM 316LMn shield half ring and support leg | EPOS AlSi10Mg, 316L and Ti-6Al-4V winding frames, Columbia CSX AlSi10Mg coil bobbins, Type One DED stainless coil plates, EU-DEMO Ti-6Al-4V wishbone (a cassette support) |
+| Material now | W (E-PBF, LPBF, LMD-w), CuCrZr (LPBF), Cu (EBM), W-Cu, IN718 and 316L (LPBF) | Eurofer97, 316L(N), P91, 316LMn | AlSi10Mg, 316L, Ti-6Al-4V, stainless (grade not stated) |
 | Buyers | ITER and its domestic agencies (F4E, QST), device labs (IPP, CEA, KIT, ENEA, UKAEA, General Atomics, ORNL), private tokamak builders | ITER and its domestic agencies, EUROfusion blanket teams, UKAEA (STEP), private developers (CFS with ORNL) | stellarator developers (Type One Energy, Proxima Fusion, Thea Energy and others), university and lab stellarators (IPP, UW-Madison), HTS tokamak builders |
 | Volume | JT-60SA: 33,000 printed W parts through 2028; ITER: about 300,000 machined W monoblocks on its divertor targets, with three full divertor replacements planned over 20 years (2010 plan) | ITER: 440 blanket modules and 440 shield blocks of about 3 t, each machined from a 9 t forging; 212 European first-wall panels plus spares; DEMO first walls of 4 to over 20 m2 per segment | ITER: 70 TF radial plates of about 10 t; SPARC: 18 TF magnets of 16 grooved steel plates each; W7-X: 70 coils; test-coil programs need a handful of frames a year each (est.) |
 | Price or value | about SEK 1,700 (about $160) per printed part, averaged over the JT-60SA order (est.); ITER credited about EUR 490 per fitted inner-target monoblock (est., 2010); a small printed CuCrZr heat sink about $1,000-3,000 (est.) | an ITER first-wall panel about EUR 3.3 million (est. from EUR 100 million per 30 panels); a printed first-wall beam about $5,000-15,000 (est.); a WAAM shield segment about $3,000-10,000 (est.) | ITER's radial plates about EUR 214,000 a metric ton (est. from EUR 150 million for 70 plates); a 10-cm AlSi10Mg frame about $300-1,500; a meter-class printed and machined steel coil plate about $20,000-100,000 (est.) |
@@ -45,6 +45,13 @@ W7-X's 146 x 57 x 26 mm heat sink took 24 MW/m2 in JUDITH-2 without critical hea
 JT-60SA took 100 cycles each at 10 and 15 MW/m2 in HADES, then 25 MW/m2
 ([row](jt60sa-lpbf-cucrzr-flat-tile-heat-sink/RECONSTRUCTION.md)). On the armor side, DIII-D ran full-size E-PBF
 tungsten tiles through 74 H-mode discharges in 2026 ([tiles](diii-d-ebpbf-tungsten-divertor-tiles/RECONSTRUCTION.md)).
+Gyroid heat sinks are the newest step: a W7-X CuCrZr gyroid channel matched its CFD pressure drop and awaits JUDITH
+([row](w7x-lpbf-cucrzr-gyroid-tpms-heat-sink-specimen/RECONSTRUCTION.md)), and UKAEA ran one-piece LPBF IN718 gyroid
+structures through hydraulic and induction-heating tests in HIVE
+([row](ukaea-nottingham-lpbf-in718-gyroid-hive-test-structures/RECONSTRUCTION.md)). Liquid-metal targets use printed
+porous or lattice structures to hold tin or lithium: ASDEX Upgrade's SLM tungsten tin module
+([row](aug-slm-tungsten-liquid-tin-module/RECONSTRUCTION.md)) and UIUC's DMLS 316L lattice plate, which took
+6.8 MW/m2 under flowing lithium ([row](uiuc-limit-dmls-316l-ordered-foam-lithium-plate/RECONSTRUCTION.md)).
 
 **Customers.** Device builders buy targets through their procurement agencies, and private developers buy them
 directly. F4E supplies ITER's 54 inner vertical targets plus 4 spares, each armored with 1,104 tungsten monoblocks. It
@@ -95,11 +102,17 @@ forged CuCrZr on the same route, below the line the paper draws for ITER's 150 M
 water-quenched LPBF material met it ([Nucl. Mater. Energy 2025, fig. 6](https://doi.org/10.1016/j.nme.2025.102030),
 CC BY). A printable copper
 alloy that meets ITER's CuCrZr criteria as built would let printed heat sinks into ITER-type acceptance. Every target
-design is qualified by high-heat-flux tests on mock-ups, which take facility time per article. A process-to-property
+design is qualified by high-heat-flux tests on mock-ups, which take facility time per article. Printing could also
+repair targets: FZJ and Fraunhofer IPT rebuilt tungsten armor in place by wire-fed laser deposition and cycled the
+mock-ups in JUDITH 2 at 10 and 15 MW/m2 equivalents
+([row](fzj-ipt-lmdw-tungsten-deposit-pfc-mockups/RECONSTRUCTION.md)), which would turn some of the replacement volume
+into repair work if a deposit qualifies (est.). A process-to-property
 model that predicts which builds will pass would cut the number of mock-ups.
 
-**Fit with the lab.** FT-1 can print the geometry now in AlSi10Mg or 316L: pieces #1-2 and #5-8 in
-[`PRINT_FIRST.md`](PRINT_FIRST.md) are from this family. Printing copper alloys depends on laser power and
+**Fit with the lab.** FT-1 can print the geometry now in AlSi10Mg or 316L: pieces #1-4, #6 and #8-9 in
+[`PRINT_FIRST.md`](PRINT_FIRST.md) are from this family. Two of them match the lab's alloys outright: the LiMIT
+plate (#6) was printed by laser powder-bed fusion in 316L, FT-1's second powder, and the UKAEA gyroid (#4) in
+Inconel 718, a nickel alloy the lab works with. Printing copper alloys depends on laser power and
 wavelength (not checked for FT-1). Copper alloys melt near 1,080 C, so the atomizer could likely make CuCrZr or
 Cu-Cr-Nb powders (est.; not checked). Tungsten is beyond both. The lab's Al, steel, Ni and Ti work transfers here as
 method (twins, process maps), not as alloy.
@@ -159,9 +172,9 @@ built its cassette section in grade 91 partly because Eurofer97 was hard to get 
 printable RAFM or ODS steel with a powder supply, or a qualification route that needs fewer irradiation capsules
 because a process-to-property model ties each build to its tested coupons, would change what designers can draw.
 
-**Fit with the lab.** The best fit of the three for FT-1's second powder: 316L prints ORNL's ribbed helium tube (#3 in
-[`PRINT_FIRST.md`](PRINT_FIRST.md), made by ORNL in LPBF 316L), the flow-channel insert piece (#9) and the ORNL
-half-ring slab now. Eurofer97-type compositions (9Cr-1W-V-Ta
+**Fit with the lab.** The best fit of the three for FT-1's second powder: 316L prints ORNL's ribbed helium tube (#5 in
+[`PRINT_FIRST.md`](PRINT_FIRST.md), made by ORNL in LPBF 316L), the flow-channel insert piece and the ORNL
+half-ring slab (both in its second table) now. Eurofer97-type compositions (9Cr-1W-V-Ta
 steel) are within the lab's steel work and its atomizer's reach (est.), which would make small-batch RAFM and ODS
 powders possible without a powder supplier.
 
@@ -174,7 +187,10 @@ AlSi10Mg winding frame and energized: 21 mT at 120 A, matching prediction, with 
 Its team also printed frames in 316L and Ti-6Al-4V ([row](epos-lpbf-steel-titanium-coil-frames/RECONSTRUCTION.md)).
 Type One Energy's [coil plates](type-one-hts-stellarator-coil-printed-radial-plates/RECONSTRUCTION.md) were printed
 by wire-based DED in two pieces each, welded and machined to within 0.25 mm. Their 1.5-turn coil reached 2,150 A at
-77 K, against 2,520 A simulated ([OSTI 2565718](https://www.osti.gov/biblio/2565718)).
+77 K, against 2,520 A simulated ([OSTI 2565718](https://www.osti.gov/biblio/2565718)). Columbia's CSX team printed
+AlSi10Mg bobbins in sections for its non-planar no-insulation HTS prototype coils; prototype P2 carried 110 A at
+about 20 K before quenching at 120 A ([row](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)). Three teams
+have now wound HTS into printed aluminum or steel structures, which strengthens this family as an early market.
 
 **Customers.** Stellarator developers building model coils now (Type One Energy, Proxima Fusion, Thea Energy and
 others); university and lab stellarators (IPP's EPOS, UW-Madison's HSX, whose coil the Type One demonstrator mirrors);
@@ -207,17 +223,23 @@ non-magnetic steels such as 316LN and Nitronic 50 with printed-material data at 
 printed cases for loaded coils, not only test frames. The tolerance target is set: Type One worked to +0.25 mm on the
 plates and +1 mm on the coil's position.
 
-**Fit with the lab.** The best direct fit: AlSi10Mg is FT-1's first powder, and the EPOS frame arc is #10 in
-[`PRINT_FIRST.md`](PRINT_FIRST.md). Ti-6Al-4V and 316L follow from the lab's titanium and steel work, and the
+**Fit with the lab.** The best direct fit: AlSi10Mg is FT-1's first powder, the EPOS frame arc is #10 in
+[`PRINT_FIRST.md`](PRINT_FIRST.md), and the CSX bobbin's arc piece is in its second table. Ti-6Al-4V and 316L follow from the lab's titanium and steel work, and the
 atomizer could make small batches of aluminum alloys designed for cryogenic service (est.).
 
 ## Not chosen
 
 - **Heating and diagnostic parts** (the DTT grid and ECRH mirror, KSTAR's printed 316 ECH mirror, DIII-D's GRCop-84
   reflectometer horns and LHCD launcher, its printed Inconel LLAMA camera septum and helicon stripline, Woodruff
-  Scientific's tungsten probe heads). They are real, and several have run in devices for years, but each is a one-off
+  Scientific's tungsten probe heads, JET's Inconel 718 mirror aperture cones, the WEST probe head, the PANTA and DTT
+  antennas, and W7-X's printed 316L endoscope heads and manometer tubes; IPP reports 13 printed water-cooled 316L
+  parts of four types in the W7-X vessel). They are real, and several have run in devices for years, but each is a one-off
   for one machine. The exception to watch is ECRH mirrors: each DTT cluster needs at least 80 to carry its 8 beams to the
   plasma, and the baseline mirror is printed CuCrZr with a spiral channel ([row](dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror/RECONSTRUCTION.md)).
 - **Inertial-fusion target parts** (First Light Fusion's printed tantalum amplifier). Volume could be very large if a
   power plant fires targets continuously (est.), but no plant design with printed targets is public, and the material
   is tantalum.
+- **Pulsed-power load hardware** (Sandia's printed 316L power-flow cathode, about 800 kA on Mykonos). Every Z shot
+  leaves debris from the load hardware, and drivers with twice Z's current would leave more, so Sandia prints the
+  hardware thin-walled to cut its mass. It is a single-lab market so far, and the next step named is a full-scale Z
+  convolute.

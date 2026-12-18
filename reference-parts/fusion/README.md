@@ -18,8 +18,8 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 42 cataloged parts, each with a reconstruction (10 grade B, 13 C, 19 D); 13 of them
-were installed or exposed in a fusion device, and 20 more were tested as components. FT-1 pieces are cut for 38 of
+**Status (2026-12-18, draft):** 49 cataloged parts, each with a reconstruction (12 grade B, 15 C, 22 D); 14 of them
+were installed or exposed in a fusion device, and 26 more were tested as components. FT-1 pieces are cut for 45 of
 them, and [`PRINT_FIRST.md`](PRINT_FIRST.md) picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three
 anchor part families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md);
 candidates that were searched but left out are listed [below](#searched-not-cataloged).
@@ -44,6 +44,8 @@ radii, tile pitch, DiMES position and head size are estimates.*
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` (what is known, what was assumed, grade) and `render.png` (an isometric view and a half section, with a scale bar) |
 | `<slug>/print/` | where present: FT-1-sized pieces cut from the reconstruction (preview `.png` and a `.json` with size, bed and fine features) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code and the build runner, copied from the aerospace repo |
+| `_lib/tpms.py` | layered gyroid (TPMS) generator written for this field: slices the sheet gyroid into layers, traces each layer with contourpy and extrudes it (polygons, or B-splines with straight box edges for far fewer faces); takes a wall thickness or volume fraction and keep-out circles |
+| `<slug>/pieces.py` | where present (the two gyroid parts): builds that part's FT-1 pieces directly, because cutting them out of a full layered model runs out of memory |
 | `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | the aerospace repo's tools, adapted for fusion |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 
@@ -63,7 +65,11 @@ The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.s
 [aerospace-am-reference-parts at `561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/561a5fa56a93718f6a9e7147e54f46e1080f60ee)
 (2026-12-14). The changes are small and keep the formats compatible: fusion system categories and material keywords,
 fusion alloy densities, two catalog columns appended at the end, `RECONSTRUCTION.md` pointing to the release zip for
-STEP and STL, and the ranking's status and material scores adapted to fusion. They live in this field's folder
+STEP and STL, and the ranking's status and material scores adapted to fusion. Three changes came with the gyroid parts:
+`refpart._section` drops the STL triangulation before its boolean cut (which kept large lofted parts under the 3 GB
+build cap), and `make_print_sections.py` takes a `hook` piece kind that calls the part's `pieces.py`, glues pieces
+made of touching solids into one watertight solid, and reads an `angtol` per piece for coarser STL meshes.
+`_lib/tpms.py` is new here, not from the aerospace repo. They live in this field's folder
 (not a shared `reference-parts/_lib/`) so the seven field threads can't collide.
 
 ## Catalog columns
