@@ -25,6 +25,15 @@ anchor part families. Counts by system, process, material and status are at the 
 candidates that were searched but left out are listed [below](#searched-not-cataloged).
 <!-- status:end -->
 
+**The brief's materials.** Tungsten is the printed material in 14 parts, from the DiMES buttons and the DIII-D tiles to
+the JT-60SA production order; in three more (the W7-X target heat sink, the AMAZE element and the WEST probe) it is armor
+or a coating on printed copper or a copper alloy. CuCrZr is printed in five: the W7-X and JT-60SA heat sinks, the W7-X gyroid
+specimen, the DTT mirror and the DTT grid. RAFM steel is in four: KIT's flow-channel insert and stiffening plate in
+Eurofer97 composition, plus two parts in conventional 9Cr steels standing in for Eurofer97 (KIT's cold-sprayed first
+wall in P92, STEP's cassette section in grade 91). No printed ODS steel or vanadium-alloy part has a published component
+test: ODS work is still at feedstock and coupons, and UKAEA's LPBF vanadium channel element was printed but not tested
+(both are listed [below](#searched-not-cataloged)).
+
 ![Printed parts in a sector of DIII-D's lower divertor: the printed tungsten tile pair in a row of ghosted conventional tiles, and the DiMES port with its seven 6 mm sample buttons](context/context.png)
 
 *Context view ([`context/build_context.py`](context/build_context.py)): DIII-D's lower divertor, schematic, with the
