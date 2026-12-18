@@ -1457,7 +1457,8 @@ targets:
     letter_they_provide: nozzle requirements, flow and spray test support, repair findings
     likelihood: 3
     likelihood_reason: >-
-      Needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles; JV work is GE-controlled
+      Needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles, and GE shares
+      control of the 50-50 nozzle venture.
     value: 5
     value_reason: >-
       Its venture with GE, AA TECH, builds the printed LEAP tips into nozzles (2014); Parker also patented a one-piece
