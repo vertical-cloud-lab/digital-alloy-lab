@@ -1,0 +1,35 @@
+1. (tang2026applicationofadditive pages 13-15): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+2. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+3. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+4. (stavropoulos2026additivemanufacturingin pages 6-7): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+5. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+6. (tang2026applicationofadditive pages 24-25): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+7. (tang2026applicationofadditive pages 12-13): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+8. (godec2022applicationsofam pages 227-235): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+9. (dyl2026theanalysisof pages 6-9): Tomasz Cyryl Dyl. The analysis of additive manufacturing parameters to evaluate the feasibility of using spare parts in the shipbuilding industry. Materials, 19:4631, Oct 2026. URL: https://doi.org/10.3390/ma19214631, doi:10.3390/ma19214631. This article has 0 citations.
+
+10. (tang2026applicationofadditive pages 11-12): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+11. (baldasano2026repairandremetalization pages 7-10): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+12. (baldasano2026repairandremetalization pages 1-4): Maria del Carmen Diaz de Baldasano, Arnold Biehler, David Palomo, Irene del Sol, Jesús Zazo, Diego Lobón, Francisco González, and Fernando Lasagni. Repair and remetalization of naval journal bearings using ded-lw. Progress in Additive Manufacturing, 11:11707-11722, Oct 2026. URL: https://doi.org/10.1007/s40964-026-01952-w, doi:10.1007/s40964-026-01952-w. This article has 0 citations and is from a peer-reviewed journal.
+
+13. (ziołkowski2020possibleapplicationsof pages 19-21): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+14. (godec2022applicationsofam pages 224-227): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+15. (nicholls2019additivemanufacturinglaboratories pages 48-52): E Nicholls, W Han, and J Davis. Additive manufacturing laboratories at sea and their value to the navy's seagoing warfighter. Unknown journal, 2019.
+
+16. (nicholls2019additivemanufacturinglaboratories pages 52-58): E Nicholls, W Han, and J Davis. Additive manufacturing laboratories at sea and their value to the navy's seagoing warfighter. Unknown journal, 2019.
+
+17. (connell2023posturingsparesfor pages 36-40): D Connell, K Loedeman, and K Myles. Posturing spares for strategic power competition. Unknown journal, 2023.
+
+18. (connell2023posturingsparesfor pages 40-44): D Connell, K Loedeman, and K Myles. Posturing spares for strategic power competition. Unknown journal, 2023.
