@@ -67,9 +67,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 ## What the research found
 
 - **P1:** no Utah injector maker; the nearest are Ursa Major, Sierra Space (which sells hot-fire time on cells set up
-  for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale
-  injectors in Utah. The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Stoke, Blue Origin)
-  print in-house, so they rank low.
+  for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale injectors
+  in Utah. The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Stoke, Blue Origin) print
+  in-house, so they rank low. NASA's own tests make the case for new injector alloys: an Inconel 625 injector eroded
+  heavily after 10 starts, while printed GRX-810 ones ran up to 84 (Jun 2026).
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about. Nationally, Moog has printed and
@@ -138,7 +139,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 350 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 351 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.

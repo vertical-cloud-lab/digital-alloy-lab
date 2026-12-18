@@ -434,8 +434,8 @@ targets:
     email_hook: >-
       Your team printed it in 2012, and its printed versions have run more than 7,000 seconds of hot fire.
     gain: >-
-      Small-lot atomization and Bayesian process screening of its alloys (GRCop-42, NASA HR-1) on fine injector features
-      before scale-up, and an outside data set on its own anchor part.
+      Small-lot atomization and Bayesian process screening of its alloys (GRCop-42, NASA HR-1, GRX-810) on fine
+      injector features before scale-up, and an outside data set on its own anchor part.
     letter_part: >-
       1.2K lbf LOX/GH2 shear-coax injector PC020 (32 elements, 2.25 in face); the test article is a 36 mm face core
       with 12 coax elements (0.35 mm annular gaps) modeled on it
@@ -465,6 +465,7 @@ targets:
     - https://doi.org/10.2514/6.2024-1828
     - https://ntrs.nasa.gov/citations/20260004319
     - https://www.nasa.gov/saa/domestic/37043_37043_SAA8-2237043_Final_9.15.2022.pdf
+    - https://ntrs.nasa.gov/api/citations/20260005133/downloads/GRX-810%20Webinar_6-9-2026_R2.pdf
     notes: >-
       Role only (NASA center). RAMPT's next step is a full-scale RS-25 version; Auburn University is a named academic
       partner, and Marshall co-authored two Auburn papers on printed injector elements: a high-pressure cold-flow
@@ -478,7 +479,10 @@ targets:
       qualification framework and GRCop-42 and HR-1 among the alloys NASA has supported. NASA's Jul 2013 article
       credits Marshall's own materials engineers with printing the subscale injectors, and Directed Manufacturing with
       a different injector and liner assembly; thread 1's CSV names Directed Manufacturing as the anchor's maker.
-      Open: whether its HR-1 and GRCop-42 work covers injector features.
+      NASA's GRX-810 webinar (Glenn and Marshall authors, 9 Jun 2026; NTRS 20260005133) reports printed GRX-810
+      injectors hot-fired for up to 84 starts and 2,228 s on LOX/methane, with greater life than Inconel 625 or 718
+      equivalents, and an Inconel 625 injector heavily eroded after 10 starts: NASA's own case for injector alloys
+      beyond the anchor's. Open: whether its HR-1 and GRCop-42 work covers injector features.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory

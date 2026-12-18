@@ -20,9 +20,10 @@ per its site and a 2024 patent application, but its stands burn hypergolic prope
 checks rather than a hot-fire). Whether Ursa Major and Sierra Space print their injectors is not public; ask on the
 call. For Ursa Major, mention its 2022 finding that identical printed fluid holes flow differently from machine to
 machine, which is what the lab's monitoring addresses. Sierra Space also sells hot-fire time on LOX and hydrogen test
-cells. For NASA Marshall, which made the PC020, use the variant at the end. No Utah maker of liquid-engine injectors
-was found; in Utah, USU's Propulsion Research Laboratory (Logan) could sign as a test partner for cold flow and
-subscale hot fire.
+cells. For NASA Marshall, which made the PC020, use the variant at the end. If a signer asks why alloys beyond IN625
+matter, NASA's GRX-810 slides (Jun 2026) report an Inconel 625 injector heavily eroded after 10 starts, while printed
+GRX-810 injectors ran up to 84 starts on LOX/methane. No Utah maker of liquid-engine injectors was found; in Utah,
+USU's Propulsion Research Laboratory (Logan) could sign as a test partner for cold flow and subscale hot fire.
 
 [Organization] [designs and builds / buys] [liquid rocket engines / thrusters] whose injectors are [printed in
 nickel alloys / candidates for printing]. We have read the summary of "[proposal title]", in which BYU's Vertical
