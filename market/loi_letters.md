@@ -52,8 +52,10 @@ technical review or test time, if the center can offer either. No purchase langu
 
 **Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it co-designed and
 qualified the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank
-with Velo3D" and drop the "Volume" paragraph unless SDL builds tanks for others), Agile Space Industries (Durango,
-CO; its tanks are piston types, not vane PMDs), Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO).
+with Velo3D", name the two items its paper left for later (vane expulsion, and a hydrazine compatibility test, for
+which printed coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for
+others), Agile Space Industries (Durango, CO; its tanks are piston types, not vane PMDs), Orbit Fab (Lafayette, CO),
+True Anomaly (Centennial, CO).
 
 [Organization] builds [ESPA-class spacecraft / propulsion systems] that carry hydrazine or green-propellant
 tanks. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test
