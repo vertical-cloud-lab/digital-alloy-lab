@@ -397,12 +397,16 @@ targets:
       https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/hot-fire-tests-show-3-d-printed-rocket-parts-rival-traditionally-manufactured-parts/
     - >-
       https://www.nasa.gov/centers-and-facilities/marshall/nasa-additive-manufacturing-project-shapes-future-for-agency-industry-rocket-makers
+    - https://doi.org/10.2514/6.2023-0357
+    - https://doi.org/10.2514/6.2024-1828
     notes: >-
       Role only (NASA center). RAMPT's next step is a full-scale RS-25 version; Auburn University is a named academic
-      partner. Corrected: the printed PC020 was built in 2012 and hot-fired in 2013 (not printed in 2013), and the 7,000
-      s is for the printed injectors as a group (AIAA 2018-4625); PC020 has 32 elements, the 12-element core is the
-      lab's test article. Open (proposals, not facts): the Space Act Agreement route, and whether its HR-1 and GRCop-42
-      work covers injector features.
+      partner, and Marshall co-authored two Auburn papers on printed injector elements: a high-pressure cold-flow
+      facility to characterize them (AIAA SciTech, Jan 2023) and 3-D spray measurements of printed injector schemes
+      (Jan 2024); titles and affiliations read through Crossref. Corrected: the printed PC020 was built in 2012 and
+      hot-fired in 2013 (not printed in 2013), and the 7,000 s is for the printed injectors as a group (AIAA
+      2018-4625); PC020 has 32 elements, the 12-element core is the lab's test article. Open (proposals, not facts):
+      the Space Act Agreement route, and whether its HR-1 and GRCop-42 work covers injector features.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory
