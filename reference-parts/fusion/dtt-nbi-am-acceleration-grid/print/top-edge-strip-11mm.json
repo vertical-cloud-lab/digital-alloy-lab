@@ -1,0 +1,30 @@
+{
+ "slug": "dtt-nbi-am-acceleration-grid",
+ "piece": "top-edge-strip-11mm",
+ "scale": 1.0,
+ "tests": "the top 11 mm of the stand-in grid, upright as the original was printed: the tube stubs and the starts of the channels through the 8 mm plate",
+ "extent_mm": [
+  105.0,
+  8.0,
+  11.0
+ ],
+ "volume_mm3": 4950.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -50,
+  "x1": 55,
+  "y0": -4.5,
+  "y1": 4.5,
+  "z0": 30.0,
+  "z1": 41.5
+ }
+}

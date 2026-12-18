@@ -143,6 +143,38 @@ SECTIONS = {
         ("split-11mm", "box", dict(x0=-55, x1=50, y0=-23.5, y1=23.5, z0=-7.0, z1=4.5), 1.0,
          "the split of the stand-in conductor with the top of the quarter-wave stub, flat; thin flat conductors only"),
     ],
+    "diii-d-ebpbf-tungsten-divertor-tiles": [
+        ("corner-coupon-11mm", "box", dict(x0=27.7, x1=68.5, y0=31.3, y1=72.0, z0=9.2, z1=20.5), 1.0,
+         "a 40 x 40 x 11 mm corner of the plasma-facing side with its chamfered edges, full size: edge quality on a dense "
+         "block (tungsten itself needs a heated EB-PBF bed; FT-1 prints a steel or aluminum surrogate)"),
+    ],
+    "diii-d-dimes-ebpbf-tungsten-samples": [
+        ("whole-part", "whole", {}, 1.0,
+         "both 6 mm sample buttons (flush and 10-degree angled) at full size: small-feature accuracy only"),
+    ],
+    "diii-d-dimes-lpbf-w10ta-samples": [
+        ("whole-part", "whole", {}, 1.0,
+         "both 6 mm W-10Ta sample buttons (flush and 10-degree angled) at full size: small-feature accuracy only"),
+    ],
+    "dtt-nbi-am-acceleration-grid": [
+        ("top-edge-strip-11mm", "box", dict(x0=-50, x1=55, y0=-4.5, y1=4.5, z0=30.0, z1=41.5), 1.0,
+         "the top 11 mm of the stand-in grid, upright as the original was printed: the tube stubs and the starts of the "
+         "channels through the 8 mm plate"),
+    ],
+    "iter-first-wall-beam-slm-ebm-316ln-mockups": [
+        ("seat-and-branch-slice", "box", dict(x0=-30.5, x1=-19.5, y0=25, y1=75, z0=270, z1=315.5), 1.0,
+         "an 11 mm slice through one finger seat, its 10 mm branch and the top of the 30 mm manifold, full size, laid on "
+         "its cut face: vertical channel quality in 316L, FT-1's second powder"),
+    ],
+    "kit-hcpb-first-wall-cold-spray-slm-ribs": [
+        ("rib-and-pin-cell", "box", dict(x0=-25, x1=0, y0=-10, y1=10, z0=-0.5, z1=8.0), 1.0,
+         "one channel's rib-and-pin cell at full size: the V rib on its 2 mm pin with a 0.1 mm clearance to the heated "
+         "wall, far below FT-1's resolution, so it shows where the gap fuses"),
+    ],
+    "epos-lpbf-steel-titanium-coil-frames": [
+        ("frame-arc-11mm", "box", dict(x0=35, x1=58.5, y0=-25, y1=25, z0=4.6, z1=15.6), 1.0,
+         "a 50 mm arc of the steel/titanium frame with its trench, full size, in 316L (one of the original alloys)"),
+    ],
 }
 
 
