@@ -11,6 +11,9 @@ Inputs (all in the repo):
   digikey-2026-12-17.csv       order rows' prices
   reads-2026-12-17.csv         this run's second pass through the lab Pi rig; rows with a bom_id and use_price=yes
                                (in-stock distributors for parts Digi-Key quotes months out) are laid over last
+  bom-guard.csv                the part number (or the start of the description) each bom-keyed decision expects on
+                               its row: bom_full.py numbers rows by sort order, so a line added to an earlier
+                               sub-assembly shifts every later bom_id (issue 495)
 
 Outputs:
   out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
@@ -21,7 +24,8 @@ Outputs:
   README.md            the tables between the BEGIN/END markers
 
   python3 budget.py          write everything
-  python3 budget.py --check  also exit 1 if the now total (hardware, plus tax and shipping where known) is over the cap
+  python3 budget.py --check  also exit 1 if the now total (hardware, plus tax and shipping where known) is over the cap,
+                             or if a bom-keyed decision's row no longer matches bom-guard.csv
   python3 budget.py --mark   also write the phase columns (phase, phase_when, phase_note, price_status) into
                              ../parts.csv and ../bom-full/bom-full.csv
 """
@@ -46,6 +50,7 @@ ADDS = HERE / "adds.csv"
 MCMASTER = HERE / "mcmaster-2026-12-17.csv"
 DIGIKEY = HERE / "digikey-2026-12-17.csv"
 READS = HERE / "reads-2026-12-17.csv"
+GUARD = HERE / "bom-guard.csv"
 BYU = HERE / "byu-built.csv"  # Sterling's follow-up of Dec 17 06:35 UTC: BYU-built options, like the screw piston
 
 # Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
@@ -80,6 +85,26 @@ def usd500(x):
 def read(path):
     with open(path, newline="") as fh:
         return list(csv.DictReader(fh))
+
+
+def check_bom_keys(rows, decisions):
+    """The bom-keyed decisions whose order row no longer carries the part bom-guard.csv expects (bom_ids follow
+    bom_full.py's sort order, so a line added earlier in the BOM moves them onto other rows)."""
+    guard = {g["bom_id"]: g for g in read(GUARD)} if GUARD.exists() else {}
+    by = {r["bom_id"]: r for r in rows}
+    bad = []
+    for d in decisions:
+        if d["match"] != "bom":
+            continue
+        g, r, what = guard.get(d["key"]), by.get(d["key"]), f"{d['key']} ({d['cut'][:50]})"
+        if not g:
+            bad.append(f"{what}: no row in bom-guard.csv")
+        elif not r:
+            bad.append(f"{what}: not in the order rows")
+        elif r["part_number"] != g["part_number"] or not r["description"].startswith(g["description_start"]):
+            bad.append(f"{what}: bom-guard.csv expects {g['part_number'] or '-'} / {g['description_start']!r}, "
+                       f"the row is {r['part_number'] or '-'} / {r['description'][:40]!r}")
+    return bad
 
 
 def is_byu_shop(r):
@@ -820,8 +845,16 @@ def main(argv):
     print(f"later: {usd(t['later_hardware'])} (+{usd(t['later_if_owned_items_fail_checks'])} if owned items fail); "
           f"full machine {usd(t['full_machine_hardware'])}; shop time and services apart: {usd(t['services_order_rows'])}")
     print(f"before: {usd(t['before_hardware_order_rows'])} hardware (order rows)")
+    bad = check_bom_keys(read(ORDER_ROWS), decisions)
+    n = sum(d["match"] == "bom" for d in decisions)
+    print(f"bom-keyed decisions: {n - len(bad)} of {n} on the rows bom-guard.csv expects")
+    for b in bad:
+        print(f"  moved? {b}", file=sys.stderr)
     if "--check" in argv and not t["passes"]:
         print(f"FAIL: the now total {usd(t['now_total'])} is over the {usd(CAP)} hardware cap", file=sys.stderr)
+        return 1
+    if "--check" in argv and bad:
+        print("FAIL: a bom-keyed decision no longer matches its row (bom-guard.csv)", file=sys.stderr)
         return 1
     return 0
 

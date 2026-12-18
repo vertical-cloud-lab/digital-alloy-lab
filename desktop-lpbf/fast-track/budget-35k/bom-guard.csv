@@ -1,0 +1,20 @@
+bom_id,part_number,description_start,decision
+B0501,H-2569M,"Flammable storage cabinet, countertop, m",Powder cabinet (S21): the atomizer's storage
+B0176,X-VSR20A-E01,"Zaber X-VSR20A-E01 vertical lift stage, ",Zaber X-VSR20A piston (M2): the BYU-built screw piston
+B0227,X-LSM150B-E03,"Zaber X-LSM150B-E03 linear stage, 152.4 ",Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay
+B0207,MTW16BK,"Hook-up wire 16 AWG (1.3 mm2), stranded,","Bulk hookup wire (C6, H2b): PSC stock"
+B0208,MTW16RD,"Hook-up wire 16 AWG (1.3 mm2), stranded,","Bulk hookup wire (C6, H2b): PSC stock"
+B0415,,"Hook-up wire 22 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0416,MTW12BK,"Hook-up wire 12 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0417,MTW12RD,"Hook-up wire 12 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0418,MTW14BK,"Hook-up wire 14 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0419,MTW14GYL,"Hook-up wire 14 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0420,MTW14WH,"Hook-up wire 14 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0421,MTW18BL,"Hook-up wire 18 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0422,MTW18WB,"Hook-up wire 18 AWG, stranded, 600 V, 10","Bulk hookup wire (C6, H2b): PSC stock"
+B0552,p-2366,"6061-T6511 aluminum flat bar, extruded, ","Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included"
+B0247,,"Argon cylinder, size 300 (about 336 cu f",The powder's matching cut: G2b's second cylinder and header wait for EHS
+B0555,p-2464,"6061-T6511 aluminum round bar, extruded,","Layer camera and its port windows (MON1, MK-19, MK-20)"
+B0556,p-2467,"6061-T6511 aluminum round bar, extruded,","Raking lights (MON2, MK-21)"
+B0500,S-7342,"Unlined metal paint cans with lids, 1 ga",Powder cans (S21's B0500): six McMaster cans in place of Uline's carton of 34
+B0577,92513779,"Isopropyl alcohol 99%, 16 oz bottle (Fir",Isopropyl alcohol (B0577): one McMaster pint in place of MSC's carton of 12
