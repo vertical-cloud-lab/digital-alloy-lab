@@ -2,7 +2,7 @@
 
 107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 14, D 77.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 15, D 76.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -83,6 +83,16 @@ Sources: [S1](https://doi.org/10.2186/jpr.JPR_D_21_00017) Retentive force and fi
 Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical post-and-core: FDA's root canal post regulation (Class I, 21 CFR 872.3810)
 
 Sources: [S1](https://doi.org/10.1016/j.jpor.2015.08.001) Comparison of fracture resistance between cast, CAD/CAM milling, and direct metal laser si · [S2](https://www.eos.info/en-us/metal-solutions/metal-materials) EOS CobaltChrome SP2 material data sheet (dental crown and bridge alloy)
+
+### LPBF CoCrW endodontic post (remanium star CL, Concept Laser Mlab cusing R; a CAD copy of an X-Post size 4, in-vitro fracture study)
+
+[<img src="dentaurum-remanium-slm-endodontic-post/render.png" width="640" alt="render of dentaurum-remanium-slm-endodontic-post">](dentaurum-remanium-slm-endodontic-post/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · CoCr · 19 × 2 × 2 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro) [S1] · [`dentaurum-remanium-slm-endodontic-post/`](dentaurum-remanium-slm-endodontic-post/RECONSTRUCTION.md)
+
+Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S3]. As a clinical post: FDA's root canal post regulation (Class I, 21 CFR 872.3810) names au
+
+Sources: [S1](https://doi.org/10.3390/ma17225611) Zirconium Oxide as a Novel Material for Post-Endodontically Treated Teeth: Comparative Fra · [S2](https://www.med-dent24.com/Anleitungen/X_POST_Glasfaserstifte_20220210_INT.pdf) Directions for use: X-Post / Radix Fiber Post (END-IFU-X-POST-RADIX-FIBER-POST-V01, 2021-0
 
 ### SLM CoCr custom bar over two parallel implants 14 mm apart (Scheftner Co-Cr powder, Hanbang HBD 100D; in-vitro fit study)
 
@@ -183,16 +193,6 @@ Sources: [S1](https://www.dental-tribune.com/news/3d-fabrication-workflow-solid-
 Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical framework: if marketed in the US, the alloy is a base metal alloy, FDA Cla
 
 Sources: [S1](https://doi.org/10.3390/prosthesis7060155) Effect of Framework Orientation at a Selective Laser Melting Building Platform on Removabl · [S2](https://www.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-1-4557-2848-1) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (mean tooth sizes, via _lib/d
-
-### LPBF CoCrW endodontic post and core stub (remanium star CL, Concept Laser Mlab cusing R; in-vitro fracture study)
-
-[<img src="dentaurum-remanium-slm-endodontic-post/render.png" width="640" alt="render of dentaurum-remanium-slm-endodontic-post">](dentaurum-remanium-slm-endodontic-post/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · CoCr · 4 × 3 × 13 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro) [S1] · [`dentaurum-remanium-slm-endodontic-post/`](dentaurum-remanium-slm-endodontic-post/RECONSTRUCTION.md)
-
-Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S3]. As a clinical post: FDA's root canal post regulation (Class I, 21 CFR 872.3810) names au
-
-Sources: [S1](https://doi.org/10.3390/ma17225611) Zirconium Oxide as a Novel Material for Post-Endodontically Treated Teeth: Comparative Fra · [S2](https://doi.org/10.1016/j.jpor.2015.08.001) Comparison of fracture resistance between cast, CAD/CAM milling, and direct metal laser si
 
 ### Binder-jetted Ti-6Al-4V maxillary removable partial denture framework (Digital Metal P2500; proof-of-concept study)
 

@@ -1,8 +1,8 @@
-# LPBF CoCrW endodontic post and core stub (remanium star CL, Concept Laser Mlab cusing R; in-vitro fracture study): reconstruction
+# LPBF CoCrW endodontic post (remanium star CL, Concept Laser Mlab cusing R; a CAD copy of an X-Post size 4, in-vitro fracture study): reconstruction
 
-A printed CoCrW post for an endodontically treated tooth: the shaft is cemented in the root canal and the head carries the core and crown. S1 loaded ten of them at 45 deg; they bent at 323 N.
+A printed CoCrW post for an endodontically treated tooth: the shaft is cemented in the root canal and the head carries the core and crown. S1 copied a size-4 fiber post in CoCr and zirconia, stood each 5 mm out of a fixture and loaded it at 45 deg; the CoCr posts bent instead of breaking.
 
-Catalog row `dentaurum-remanium-slm-endodontic-post` in [`../catalog.md`](../catalog.md). Process LPBF, material CoCr. **Fidelity D**: S1 states only the 5 mm projection from the fixture and the build parameters. The post length (8 mm), tip and shaft widths, head width and flare are estimated from a typical custom post (S2). Nothing else is measured.
+Catalog row `dentaurum-remanium-slm-endodontic-post` in [`../catalog.md`](../catalog.md). Process LPBF, material CoCr. **Fidelity C**: S1 states that its printed posts copy a commercial fiber post (X-Post, ISO size four, green), and the maker's size table (S2) gives that size's head (1.83 mm) and tip (1.0 mm). The length (18.7 mm) and the taper are scaled from S1's fig. 2c against the head; the tip then reads 0.98 mm, and fig. 2b's fiber post gives the same length. Photos scaled from a stated dimension: grade C.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`dentaurum-remanium-slm-endodontic-post.step`](dentaurum-remanium-slm-endodontic-post.step), [`dentaurum-remanium-slm-endodontic-post.stl`](dentaurum-remanium-slm-endodontic-post.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,55 +12,59 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Zirconium Oxide as a Novel Material for Post-Endodontically Treated Teeth: Comparative Fracture Behavior of 3D-Printed Cobalt-Chromium, Milled Zirconium Oxide, and Quartz Fiber Posts (Materials 17(22):5611)](https://doi.org/10.3390/ma17225611) (Sokolowski A, Warchomicka FG, Seebacher L, Remschmidt B, Rieder M, Kqiku-Biblekaj L, Sokolowski A, 2024) | CC BY 4.0 | Methods: remanium star CL CoCrW powder, Concept Laser Mlab cusing R, 56 W, 500 mm/s, 30 um layers; posts project 5 mm from a custom metal fixture and are loaded at 45 deg to the post axis; n = 10; the CoCr posts bent instead of fracturing (323 N). Post length and diameter are not stated |
-| S2 | [Comparison of fracture resistance between cast, CAD/CAM milling, and direct metal laser sintering metal post systems (J Prosthodont Res 60(1):23-28)](https://doi.org/10.1016/j.jpor.2015.08.001) (Bilgin MS, Erdem A, Dilber E, Ersoy I, 2016) | copyrighted, cited only | typical custom DMLS premolar post: 8 mm long, about 1 mm at the tip (used as the class typical) |
+| S1 | [Zirconium Oxide as a Novel Material for Post-Endodontically Treated Teeth: Comparative Fracture Behavior of 3D-Printed Cobalt-Chromium, Milled Zirconium Oxide, and Quartz Fiber Posts (Materials 17(22):5611)](https://doi.org/10.3390/ma17225611) (Sokolowski A, Warchomicka FG, Seebacher L, Remschmidt B, Rieder M, Kqiku-Biblekaj L, Sokolowski A, 2024) | CC BY 4.0 (text read through PMC11595948; fig. 2 measured from the publisher's image file, not reproduced) | Methods: ten quartz fiber posts of ISO size four in green (X-Post, Dentsply Sirona) were reconstructed in Fusion 360 and the CoCr and zirconia posts made to identical post geometries; remanium star CL CoCrW powder, Concept Laser Mlab cusing R, 56 W, 500 mm/s, 30 um layers, sandblasted; posts project 5 mm from a custom metal fixture and are loaded at 45 deg to the post axis; n = 10; the CoCr posts bent instead of fracturing. Fig. 2: the three kinds of post after the test (a: CoCr, bent 5 mm from its head; b: fiber, with the green size band; c: zirconia, broken in two) |
+| S2 | [Directions for use: X-Post / Radix Fiber Post (END-IFU-X-POST-RADIX-FIBER-POST-V01, 2021-01)](https://www.med-dent24.com/Anleitungen/X_POST_Glasfaserstifte_20220210_INT.pdf) (Dentsply Sirona, 2021) | maker's instructions, cited only | post size table: Nr. 4 has a 1.0 mm tip and a 1.83 mm head (Nr. 1 to 6: tips 0.8 to 1.3 mm, heads 1.35 to 2.22 mm); 60 % glass fiber, 40 % epoxy; the post is shortened to length outside the mouth |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-1. S1 says the printed posts stand 5 mm out of a custom fixture and gives no post size, so the head is a 5 mm
-   cylinder on that stated projection.
-2. The post below it is drawn as a typical custom post (S2's class: 8 mm long, 1 mm tip, 1.8 mm shaft) with a
-   short flare into a 3.5 mm head (all est.).
+1. S1 says its CoCr and zirconia posts copy an X-Post of ISO size four (green) in CAD. The maker's directions for
+   use (S2) give that size: a 1.83 mm head and a 1.0 mm tip.
+2. S1's fig. 2c shows the opaque zirconia post broken in two. Its head piece is a cylinder 99 px across, which sets
+   the scale at 54 px/mm; the far end then measures 0.98 mm, against the 1.0 mm stated. The two pieces add to
+   18.7 mm, and fig. 2b's fiber post reads the same length.
+3. The profile from the photo: parallel at 1.83 mm for 7 mm from the head, tapering gently to 1.65 mm at 11 mm,
+   then more steeply to the 1.0 mm tip, with both ends square (0.1 mm edge breaks).
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `head_proj` | 5 mm | S1 Methods (stated): the sample extends 5 mm from the fixture; taken as the post's coronal head standing above the fixture face | +-0.3 mm |
-| `post_len` | 8 mm | est.: typical post length in a premolar root, as in S2 (8 mm); S1 gives none | +-2 mm |
-| `post_tip_dia` | 1 mm | est.: tip width of a tapered post, as S2's 1 mm drill | +-0.3 mm |
-| `post_top_dia` | 1.8 mm | est.: post width below the head, about 1.8 times the tip as in S2 | +-0.4 mm |
-| `head_dia` | 3.5 mm | est.: a round core stub of a fixture-mounted sample, wider than the post so the load arm is stiff | +-1 mm |
-| `collar_h` | 1 mm | est.: short flared transition between post and head | +-0.5 mm |
+| `head_dia` | 1.83 mm | S2 size table (stated): X-Post Nr. 4 head diameter, the size S1 copied | exact (design) |
+| `tip_dia` | 1 mm | S2 size table (stated): Nr. 4 tip diameter; S1 fig. 2c reads 0.98 mm at the scale above | exact (design) |
+| `post_len` | 18.7 mm | S1 fig. 2c, scaled from the head: 375 px head piece plus 635 px tip piece (the break fitted together); fig. 2b's fiber post reads the same, 10.2 x 1.83 mm | +-0.8 mm |
+| `cyl_len` | 7 mm | S1 fig. 2c, scaled: the head piece is parallel-sided for its whole 6.9 mm and the tip piece starts at full width | +-0.6 mm |
+| `knee_z` | 11 mm | S1 fig. 2c, scaled: the taper steepens 11 mm from the head end (89 px wide there) | +-0.8 mm |
+| `knee_dia` | 1.65 mm | S1 fig. 2c, scaled: 89 px across at the knee | +-0.08 mm |
+| `proj` | 5 mm | S1 Methods (stated): the post projects 5 mm from the fixture (head end; fig. 2a shows the CoCr post bent there) | +-0.3 mm |
 
 ## What the evidence pins down
 
-- the 5 mm projection above the fixture and the 45 deg load (S1)
+- the head and tip diameters, 1.83 and 1.0 mm (S2, for the size S1 copied)
+- the 18.7 mm length, the 7 mm parallel head and the two-stage taper (S1 fig. 2c, scaled)
+- the 5 mm projection from the fixture and the 45 deg load (S1)
 - powder, machine and layer thickness (S1)
 
 ## Still guessed
 
-- post length and diameter
-- the cross-section (round or oval) and any serrations
-- build orientation
-- **Plausible, not from evidence:** a round tapered post with a hemispherical tip
-- **Plausible, not from evidence:** a round head 5 mm tall standing in for the test core
-- **Plausible, not from evidence:** the flare between post and head
+- the exact knee of the taper (+-0.8 mm)
+- the build orientation (not stated)
+- **Plausible, not from evidence:** round in section, with no serrations or flats (the photos show none)
+- **Plausible, not from evidence:** the 0.1 mm edge breaks at both ends
 
 ## Model and FT-1
 
-- Bounding box 3.5 × 3.5 × 13.0 mm, volume 0.1 cm³ (0.5 g in CoCr by handbook density; 0.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 18.7 × 1.8 × 1.8 mm, volume 0.0 cm³ (0.3 g in CoCr by handbook density; 0.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 3.14 (up axis y, height 3.5 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 2.72 (up axis x, height 3.5 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 1.58 (up axis x, height 3.5 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 6 (up axis z, height 1.83 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.91 (up axis z, height 1.83 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 1.11 (up axis z, height 1.83 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole post at full size, about 3.5 x 3.5 x 13 mm
+- Full-size section that fits: the whole post at full size, 1.83 x 1.83 x 18.7 mm
 
 ## Printing it on FT-1
 
-At about 3.5 x 3.5 x 13 mm the whole post fits FT-1 at full size, upright on the D25 sleeve (head down, tip up, so
-the 1 mm tip is built last and needs no support) or lying on the T3 plate with supports under the shaft. The 1 mm
-tip is well above the 0.40 mm wall line. CoCr is the real alloy; 316L or 17-4PH are FT-1 stand-ins.
+At 1.83 mm across and 18.7 mm long the whole post fits every FT-1 bed at full size lying down (with supports under
+it); standing up it is taller than the beds' 15 mm. The 1.0 mm tip is well above the 0.40 mm wall line.
+CoCr is the real alloy; 316L or 17-4PH are FT-1 stand-ins.

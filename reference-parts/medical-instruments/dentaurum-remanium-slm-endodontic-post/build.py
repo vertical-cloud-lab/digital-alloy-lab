@@ -1,7 +1,7 @@
 """LPBF CoCrW endodontic post (remanium star CL on a Concept Laser Mlab cusing R) from the fracture-behavior study of
-Sokolowski et al. 2024. Reconstruction for digital-alloy-lab issue 580. The study states only that the sample extended
-5 mm from the test fixture and was loaded at 45 deg; the post is drawn as a typical tapered post with a short core
-head, so this is a grade D model.
+Sokolowski et al. 2024. Reconstruction for digital-alloy-lab issue 580. The study's posts are CAD copies of a
+commercial fiber post (X-Post, size 4); the maker's directions for use give that size's head and tip diameters, and
+the study's photos of the tested posts give the length and the taper, scaled from the head: grade C.
 Run with the CadQuery env: python build.py
 """
 import sys
@@ -16,69 +16,84 @@ S = [
     Source("S1", "Zirconium Oxide as a Novel Material for Post-Endodontically Treated Teeth: Comparative Fracture "
            "Behavior of 3D-Printed Cobalt-Chromium, Milled Zirconium Oxide, and Quartz Fiber Posts "
            "(Materials 17(22):5611)", "Sokolowski A, Warchomicka FG, Seebacher L, Remschmidt B, Rieder M, "
-           "Kqiku-Biblekaj L, Sokolowski A", "2024", "https://doi.org/10.3390/ma17225611", "CC BY 4.0",
-           "Methods: remanium star CL CoCrW powder, Concept Laser Mlab cusing R, 56 W, 500 mm/s, 30 um layers; "
-           "posts project 5 mm from a custom metal fixture and are loaded at 45 deg to the post axis; n = 10; the "
-           "CoCr posts bent instead of fracturing (323 N). Post length and diameter are not stated"),
-    Source("S2", "Comparison of fracture resistance between cast, CAD/CAM milling, and direct metal laser sintering "
-           "metal post systems (J Prosthodont Res 60(1):23-28)", "Bilgin MS, Erdem A, Dilber E, Ersoy I", "2016",
-           "https://doi.org/10.1016/j.jpor.2015.08.001", "copyrighted, cited only",
-           "typical custom DMLS premolar post: 8 mm long, about 1 mm at the tip (used as the class typical)"),
+           "Kqiku-Biblekaj L, Sokolowski A", "2024", "https://doi.org/10.3390/ma17225611",
+           "CC BY 4.0 (text read through PMC11595948; fig. 2 measured from the publisher's image file, not "
+           "reproduced)",
+           "Methods: ten quartz fiber posts of ISO size four in green (X-Post, Dentsply Sirona) were reconstructed in "
+           "Fusion 360 and the CoCr and zirconia posts made to identical post geometries; remanium star CL CoCrW "
+           "powder, Concept Laser Mlab cusing R, 56 W, 500 mm/s, 30 um layers, sandblasted; posts project 5 mm "
+           "from a custom metal fixture and are loaded at 45 deg to the post axis; n = 10; the CoCr posts bent "
+           "instead of fracturing. Fig. 2: the three kinds of post after the test (a: CoCr, bent 5 mm from its "
+           "head; b: fiber, with the green size band; c: zirconia, broken in two)"),
+    Source("S2", "Directions for use: X-Post / Radix Fiber Post (END-IFU-X-POST-RADIX-FIBER-POST-V01, 2021-01)",
+           "Dentsply Sirona", "2021", "https://www.med-dent24.com/Anleitungen/X_POST_Glasfaserstifte_20220210_INT.pdf",
+           "maker's instructions, cited only",
+           "post size table: Nr. 4 has a 1.0 mm tip and a 1.83 mm head (Nr. 1 to 6: tips 0.8 to 1.3 mm, heads 1.35 "
+           "to 2.22 mm); 60 % glass fiber, 40 % epoxy; the post is shortened to length outside the mouth"),
 ]
+# S1 fig. 2c (the milled zirconia post, opaque, in two pieces) measured in its own pixels: the head piece is a
+# cylinder 99 px across, the size-4 head of S2 (1.83 mm), so 54 px/mm; the far end then measures 53 px, 0.98 mm,
+# against S2's 1.0 mm tip. Fig. 2b (the fiber post) gives the same length from its head (10.2 head diameters).
+PX = 54.1
 d = {
-    "head_proj": Dim(5.0, "S1 Methods (stated): the sample extends 5 mm from the fixture; taken as the post's "
-                          "coronal head standing above the fixture face", "+-0.3 mm"),
-    "post_len": Dim(8.0, "est.: typical post length in a premolar root, as in S2 (8 mm); S1 gives none", "+-2 mm"),
-    "post_tip_dia": Dim(1.0, "est.: tip width of a tapered post, as S2's 1 mm drill", "+-0.3 mm"),
-    "post_top_dia": Dim(1.8, "est.: post width below the head, about 1.8 times the tip as in S2", "+-0.4 mm"),
-    "head_dia": Dim(3.5, "est.: a round core stub of a fixture-mounted sample, wider than the post so the load "
-                         "arm is stiff", "+-1 mm"),
-    "collar_h": Dim(1.0, "est.: short flared transition between post and head", "+-0.5 mm"),
+    "head_dia": Dim(1.83, "S2 size table (stated): X-Post Nr. 4 head diameter, the size S1 copied", "exact (design)"),
+    "tip_dia": Dim(1.0, "S2 size table (stated): Nr. 4 tip diameter; S1 fig. 2c reads 0.98 mm at the scale above",
+                   "exact (design)"),
+    "post_len": Dim(18.7, "S1 fig. 2c, scaled from the head: 375 px head piece plus 635 px tip piece (the break "
+                          "fitted together); fig. 2b's fiber post reads the same, 10.2 x 1.83 mm", "+-0.8 mm"),
+    "cyl_len": Dim(7.0, "S1 fig. 2c, scaled: the head piece is parallel-sided for its whole 6.9 mm and the tip "
+                        "piece starts at full width", "+-0.6 mm"),
+    "knee_z": Dim(11.0, "S1 fig. 2c, scaled: the taper steepens 11 mm from the head end (89 px wide there)",
+                  "+-0.8 mm"),
+    "knee_dia": Dim(1.65, "S1 fig. 2c, scaled: 89 px across at the knee", "+-0.08 mm"),
+    "proj": Dim(5.0, "S1 Methods (stated): the post projects 5 mm from the fixture (head end; fig. 2a shows the CoCr "
+                     "post bent there)", "+-0.3 mm"),
 }
 v = lambda k: float(d[k].value)
-L, H = v("post_len"), v("head_proj")
-r0, r1, rh = v("post_tip_dia") / 2, v("post_top_dia") / 2, v("head_dia") / 2
-rt = r0
-shaft = cq.Workplane("XY").add(cq.Solid.makeCone(r0, r1, L - rt - v("collar_h"), cq.Vector(0, 0, -(L - rt)),
-                                                 cq.Vector(0, 0, 1)))
-tip = cq.Workplane("XY").add(cq.Solid.makeSphere(rt * 1.001, angleDegrees1=-90, angleDegrees2=90)) \
-    .translate((0, 0, -(L - rt)))
-collar = cq.Workplane("XY").add(cq.Solid.makeCone(r1, rh, v("collar_h") + 0.05, cq.Vector(0, 0, -v("collar_h")),
-                                                  cq.Vector(0, 0, 1)))
-head = cq.Workplane("XY").circle(rh).extrude(H).faces(">Z").edges().chamfer(0.4)
-shape = shaft.union(tip).union(collar).union(head)
-shape = cq.Workplane("XY").add(shape.val())
+L, rh, rt = v("post_len"), v("head_dia") / 2, v("tip_dia") / 2
+zc, zk, rk = v("cyl_len"), v("knee_z"), v("knee_dia") / 2
+ch = 0.1  # edge breaks at both ends
+# revolved profile in the x-z plane: z = 0 at the head end, the tip at z = -L (head up, as it stands in the fixture)
+prof = [(0, 0), (rh - ch, 0), (rh, -ch), (rh, -zc), (rk, -zk), (rt, -(L - ch)), (rt - ch, -L), (0, -L)]
+shape = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
+shape = cq.Workplane("XY").add(shape.val()).rotate((0, 0, 0), (0, 1, 0), 90)  # laid along +x for the render
 
 part = Part(
     slug="dentaurum-remanium-slm-endodontic-post",
-    name="LPBF CoCrW endodontic post and core stub (remanium star CL, Concept Laser Mlab cusing R; in-vitro "
-         "fracture study)",
+    name="LPBF CoCrW endodontic post (remanium star CL, Concept Laser Mlab cusing R; a CAD copy of an X-Post size 4, "
+         "in-vitro fracture study)",
     catalog_id="dentaurum-remanium-slm-endodontic-post", material="CoCr", process="LPBF",
-    grade="D",
-    grade_reason="S1 states only the 5 mm projection from the fixture and the build parameters. The post length "
-                 "(8 mm), tip and shaft widths, head width and flare are estimated from a typical custom post "
-                 "(S2). Nothing else is measured.",
+    grade="C",
+    grade_reason="S1 states that its printed posts copy a commercial fiber post (X-Post, ISO size four, green), and the "
+                 "maker's size table (S2) gives that size's head (1.83 mm) and tip (1.0 mm). The length (18.7 mm) and "
+                 "the taper are scaled from S1's fig. 2c against the head; the tip then reads 0.98 mm, and fig. 2b's "
+                 "fiber post gives the same length. Photos scaled from a stated dimension: grade C.",
     sources=S, dims=d,
-    plausible=["a round tapered post with a hemispherical tip", "a round head 5 mm tall standing in for the test "
-               "core", "the flare between post and head"],
-    pins_down=["the 5 mm projection above the fixture and the 45 deg load (S1)", "powder, machine and layer "
-               "thickness (S1)"],
-    still_guessed=["post length and diameter", "the cross-section (round or oval) and any serrations",
-                   "build orientation"],
-    min_wall=v("post_tip_dia"), min_hole=None, section_axis="y", view=(1, -1.2, 0.5),
+    plausible=["round in section, with no serrations or flats (the photos show none)",
+               "the 0.1 mm edge breaks at both ends"],
+    pins_down=["the head and tip diameters, 1.83 and 1.0 mm (S2, for the size S1 copied)",
+               "the 18.7 mm length, the 7 mm parallel head and the two-stage taper (S1 fig. 2c, scaled)",
+               "the 5 mm projection from the fixture and the 45 deg load (S1)",
+               "powder, machine and layer thickness (S1)"],
+    still_guessed=["the exact knee of the taper (+-0.8 mm)", "the build orientation (not stated)"],
+    min_wall=v("tip_dia"), min_hole=None, section_axis="y", section_at=0.0, view=(0.5, -1.0, 0.45),
     role="A printed CoCrW post for an endodontically treated tooth: the shaft is cemented in the root canal and "
-         "the head carries the core and crown. S1 loaded ten of them at 45 deg; they bent at 323 N.",
+         "the head carries the core and crown. S1 copied a size-4 fiber post in CoCr and zirconia, stood each "
+         "5 mm out of a fixture and loaded it at 45 deg; the CoCr posts bent instead of breaking.",
     method="""
-1. S1 says the printed posts stand 5 mm out of a custom fixture and gives no post size, so the head is a 5 mm
-   cylinder on that stated projection.
-2. The post below it is drawn as a typical custom post (S2's class: 8 mm long, 1 mm tip, 1.8 mm shaft) with a
-   short flare into a 3.5 mm head (all est.).
+1. S1 says its CoCr and zirconia posts copy an X-Post of ISO size four (green) in CAD. The maker's directions for
+   use (S2) give that size: a 1.83 mm head and a 1.0 mm tip.
+2. S1's fig. 2c shows the opaque zirconia post broken in two. Its head piece is a cylinder 99 px across, which sets
+   the scale at 54 px/mm; the far end then measures 0.98 mm, against the 1.0 mm stated. The two pieces add to
+   18.7 mm, and fig. 2b's fiber post reads the same length.
+3. The profile from the photo: parallel at 1.83 mm for 7 mm from the head, tapering gently to 1.65 mm at 11 mm,
+   then more steeply to the 1.0 mm tip, with both ends square (0.1 mm edge breaks).
 """,
-    section_suggestion="the whole post at full size, about 3.5 x 3.5 x 13 mm",
+    section_suggestion="the whole post at full size, 1.83 x 1.83 x 18.7 mm",
     print_note="""
-At about 3.5 x 3.5 x 13 mm the whole post fits FT-1 at full size, upright on the D25 sleeve (head down, tip up, so
-the 1 mm tip is built last and needs no support) or lying on the T3 plate with supports under the shaft. The 1 mm
-tip is well above the 0.40 mm wall line. CoCr is the real alloy; 316L or 17-4PH are FT-1 stand-ins.
+At 1.83 mm across and 18.7 mm long the whole post fits every FT-1 bed at full size lying down (with supports under
+it); standing up it is taller than the beds' 15 mm. The 1.0 mm tip is well above the 0.40 mm wall line.
+CoCr is the real alloy; 316L or 17-4PH are FT-1 stand-ins.
 """,
 )
 if __name__ == "__main__":

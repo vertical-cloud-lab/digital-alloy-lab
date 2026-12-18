@@ -1,12 +1,14 @@
 slug: dentaurum-remanium-slm-endodontic-post
-part: LPBF CoCrW endodontic post and core stub (remanium star CL, Concept Laser Mlab cusing R; in-vitro fracture
-  study)
+part: LPBF CoCrW endodontic post (remanium star CL, Concept Laser Mlab cusing R; a CAD copy of an X-Post size 4,
+  in-vitro fracture study)
 catalog_id: dentaurum-remanium-slm-endodontic-post
-generated_utc: '2026-12-17T22:48:23Z'
+generated_utc: '2026-12-18T08:50:26Z'
 fidelity:
-  grade: D
-  reason: S1 states only the 5 mm projection from the fixture and the build parameters. The post length (8 mm),
-    tip and shaft widths, head width and flare are estimated from a typical custom post (S2). Nothing else is measured.
+  grade: C
+  reason: 'S1 states that its printed posts copy a commercial fiber post (X-Post, ISO size four, green), and the
+    maker''s size table (S2) gives that size''s head (1.83 mm) and tip (1.0 mm). The length (18.7 mm) and the taper
+    are scaled from S1''s fig. 2c against the head; the tip then reads 0.98 mm, and fig. 2b''s fiber post gives
+    the same length. Photos scaled from a stated dimension: grade C.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -18,93 +20,103 @@ sources:
     org: Sokolowski A, Warchomicka FG, Seebacher L, Remschmidt B, Rieder M, Kqiku-Biblekaj L, Sokolowski A
     date: '2024'
     url: https://doi.org/10.3390/ma17225611
-    license: CC BY 4.0
-    used_for: 'Methods: remanium star CL CoCrW powder, Concept Laser Mlab cusing R, 56 W, 500 mm/s, 30 um layers;
-      posts project 5 mm from a custom metal fixture and are loaded at 45 deg to the post axis; n = 10; the CoCr
-      posts bent instead of fracturing (323 N). Post length and diameter are not stated'
+    license: CC BY 4.0 (text read through PMC11595948; fig. 2 measured from the publisher's image file, not reproduced)
+    used_for: 'Methods: ten quartz fiber posts of ISO size four in green (X-Post, Dentsply Sirona) were reconstructed
+      in Fusion 360 and the CoCr and zirconia posts made to identical post geometries; remanium star CL CoCrW powder,
+      Concept Laser Mlab cusing R, 56 W, 500 mm/s, 30 um layers, sandblasted; posts project 5 mm from a custom metal
+      fixture and are loaded at 45 deg to the post axis; n = 10; the CoCr posts bent instead of fracturing. Fig.
+      2: the three kinds of post after the test (a: CoCr, bent 5 mm from its head; b: fiber, with the green size
+      band; c: zirconia, broken in two)'
   S2:
-    title: Comparison of fracture resistance between cast, CAD/CAM milling, and direct metal laser sintering metal
-      post systems (J Prosthodont Res 60(1):23-28)
-    org: Bilgin MS, Erdem A, Dilber E, Ersoy I
-    date: '2016'
-    url: https://doi.org/10.1016/j.jpor.2015.08.001
-    license: copyrighted, cited only
-    used_for: 'typical custom DMLS premolar post: 8 mm long, about 1 mm at the tip (used as the class typical)'
+    title: 'Directions for use: X-Post / Radix Fiber Post (END-IFU-X-POST-RADIX-FIBER-POST-V01, 2021-01)'
+    org: Dentsply Sirona
+    date: '2021'
+    url: https://www.med-dent24.com/Anleitungen/X_POST_Glasfaserstifte_20220210_INT.pdf
+    license: maker's instructions, cited only
+    used_for: 'post size table: Nr. 4 has a 1.0 mm tip and a 1.83 mm head (Nr. 1 to 6: tips 0.8 to 1.3 mm, heads
+      1.35 to 2.22 mm); 60 % glass fiber, 40 % epoxy; the post is shortened to length outside the mouth'
 dimensions:
-  head_proj:
+  head_dia:
+    value: 1.83
+    unit: mm
+    source: 'S2 size table (stated): X-Post Nr. 4 head diameter, the size S1 copied'
+    uncertainty: exact (design)
+  tip_dia:
+    value: 1.0
+    unit: mm
+    source: 'S2 size table (stated): Nr. 4 tip diameter; S1 fig. 2c reads 0.98 mm at the scale above'
+    uncertainty: exact (design)
+  post_len:
+    value: 18.7
+    unit: mm
+    source: 'S1 fig. 2c, scaled from the head: 375 px head piece plus 635 px tip piece (the break fitted together);
+      fig. 2b''s fiber post reads the same, 10.2 x 1.83 mm'
+    uncertainty: +-0.8 mm
+  cyl_len:
+    value: 7.0
+    unit: mm
+    source: 'S1 fig. 2c, scaled: the head piece is parallel-sided for its whole 6.9 mm and the tip piece starts
+      at full width'
+    uncertainty: +-0.6 mm
+  knee_z:
+    value: 11.0
+    unit: mm
+    source: 'S1 fig. 2c, scaled: the taper steepens 11 mm from the head end (89 px wide there)'
+    uncertainty: +-0.8 mm
+  knee_dia:
+    value: 1.65
+    unit: mm
+    source: 'S1 fig. 2c, scaled: 89 px across at the knee'
+    uncertainty: +-0.08 mm
+  proj:
     value: 5.0
     unit: mm
-    source: 'S1 Methods (stated): the sample extends 5 mm from the fixture; taken as the post''s coronal head standing
-      above the fixture face'
+    source: 'S1 Methods (stated): the post projects 5 mm from the fixture (head end; fig. 2a shows the CoCr post
+      bent there)'
     uncertainty: +-0.3 mm
-  post_len:
-    value: 8.0
-    unit: mm
-    source: 'est.: typical post length in a premolar root, as in S2 (8 mm); S1 gives none'
-    uncertainty: +-2 mm
-  post_tip_dia:
-    value: 1.0
-    unit: mm
-    source: 'est.: tip width of a tapered post, as S2''s 1 mm drill'
-    uncertainty: +-0.3 mm
-  post_top_dia:
-    value: 1.8
-    unit: mm
-    source: 'est.: post width below the head, about 1.8 times the tip as in S2'
-    uncertainty: +-0.4 mm
-  head_dia:
-    value: 3.5
-    unit: mm
-    source: 'est.: a round core stub of a fixture-mounted sample, wider than the post so the load arm is stiff'
-    uncertainty: +-1 mm
-  collar_h:
-    value: 1.0
-    unit: mm
-    source: 'est.: short flared transition between post and head'
-    uncertainty: +-0.5 mm
 plausible_features:
-- a round tapered post with a hemispherical tip
-- a round head 5 mm tall standing in for the test core
-- the flare between post and head
+- round in section, with no serrations or flats (the photos show none)
+- the 0.1 mm edge breaks at both ends
 pins_down:
-- the 5 mm projection above the fixture and the 45 deg load (S1)
+- the head and tip diameters, 1.83 and 1.0 mm (S2, for the size S1 copied)
+- the 18.7 mm length, the 7 mm parallel head and the two-stage taper (S1 fig. 2c, scaled)
+- the 5 mm projection from the fixture and the 45 deg load (S1)
 - powder, machine and layer thickness (S1)
 still_guessed:
-- post length and diameter
-- the cross-section (round or oval) and any serrations
-- build orientation
+- the exact knee of the taper (+-0.8 mm)
+- the build orientation (not stated)
 model:
   bbox_mm:
-  - 3.5
-  - 3.499
-  - 13.0
-  volume_mm3: 63.4
+  - 18.7
+  - 1.829
+  - 1.83
+  volume_mm3: 38.7
   valid_solid: true
-  mass_g_in_original_material: 0.5
-  mass_g_in_AlSi10Mg: 0.2
-  stl_triangles: 8661
+  mass_g_in_original_material: 0.3
+  mass_g_in_AlSi10Mg: 0.1
+  stl_triangles: 6422
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 3.1438
-      up_axis: y
-      turn_deg: 0.0
+      scale: 6.0041
+      up_axis: z
+      turn_deg: 160.0
       footprint_mm:
-      - 3.5
-      - 13.0
-      height_mm: 3.5
+      - 17.99
+      - 7.66
+      height_mm: 1.83
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 2.7244
-      up_axis: x
-      footprint_dia_mm: 13.14
-      height_mm: 3.5
+      scale: 1.9099
+      up_axis: z
+      footprint_dia_mm: 18.74
+      height_mm: 1.83
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 1.5829
-      up_axis: x
-      footprint_dia_mm: 13.14
-      height_mm: 3.5
+      scale: 1.1097
+      up_axis: z
+      footprint_dia_mm: 18.74
+      height_mm: 1.83
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:
@@ -120,4 +132,4 @@ files:
   step: dentaurum-remanium-slm-endodontic-post.step
   stl: dentaurum-remanium-slm-endodontic-post.stl
   render: render.png
-section_suggestion: the whole post at full size, about 3.5 x 3.5 x 13 mm
+section_suggestion: the whole post at full size, 1.83 x 1.83 x 18.7 mm
