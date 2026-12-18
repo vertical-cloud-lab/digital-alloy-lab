@@ -2,7 +2,7 @@ slug: nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket
 part: 'Helicopter hangar door proximity switch bracket (DDG 97, DDG 111): typical right-angle bracket for an M18
   sensor'
 catalog_id: nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket
-generated_utc: '2026-12-18T09:28:08Z'
+generated_utc: '2026-12-18T13:47:25Z'
 fidelity:
   grade: D
   reason: S1-S4 name the part, its job and its lead times and the alloy family and process (S4) but publish no photo
@@ -84,9 +84,14 @@ dimensions:
     source: est.
     uncertainty: +-4 mm
   gusset:
-    value: 25.0
+    value: 15.0
     unit: mm
-    source: 'est.: gusset leg length'
+    source: 'est.: gusset leg length, kept below the M18 sensor''s lock nut (24 mm across flats) under the hole'
+    uncertainty: +-5 mm
+  hole_z:
+    value: 35.0
+    unit: mm
+    source: 'est.: sensor hole center 20 mm below the top of the upright'
     uncertainty: +-8 mm
 plausible_features:
 - 70 x 45 mm foot with two slotted holes, a 40 x 55 mm upright with the M18 hole, a gusset
@@ -105,11 +110,11 @@ model:
   - 70.0
   - 45.0
   - 55.0
-  volume_mm3: 25535.2
+  volume_mm3: 23215.9
   valid_solid: true
-  mass_g_in_original_material: 203.0
-  mass_g_in_AlSi10Mg: 68.2
-  stl_triangles: 998
+  mass_g_in_original_material: 184.6
+  mass_g_in_AlSi10Mg: 62.0
+  stl_triangles: 1216
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

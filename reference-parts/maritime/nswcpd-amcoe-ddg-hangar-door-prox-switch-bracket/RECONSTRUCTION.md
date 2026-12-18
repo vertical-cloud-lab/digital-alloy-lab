@@ -35,7 +35,8 @@ Nothing about the shape is published. A right-angle bracket stands in: a slotted
 | `switch_hole` | 18.5 mm | est.: M18 inductive proximity switch clearance (standard M18 x 1 sensor) | +-0.5 mm |
 | `slot_w` | 8.5 mm | est.: M8 mounting slots in the foot | +-1 mm |
 | `slot_l` | 18 mm | est. | +-4 mm |
-| `gusset` | 25 mm | est.: gusset leg length | +-8 mm |
+| `gusset` | 15 mm | est.: gusset leg length, kept below the M18 sensor's lock nut (24 mm across flats) under the hole | +-5 mm |
+| `hole_z` | 35 mm | est.: sensor hole center 20 mm below the top of the upright | +-8 mm |
 
 ## What the evidence pins down
 
@@ -53,7 +54,7 @@ Nothing about the shape is published. A right-angle bracket stands in: a slotted
 
 ## Model and FT-1
 
-- Bounding box 70.0 × 45.0 × 55.0 mm, volume 25.5 cm³ (203.0 g in 316L by handbook density; 68.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 70.0 × 45.0 × 55.0 mm, volume 23.2 cm³ (184.6 g in 316L by handbook density; 62.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.244 (up axis y, height 45.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.333 (up axis y, height 45.0 mm)

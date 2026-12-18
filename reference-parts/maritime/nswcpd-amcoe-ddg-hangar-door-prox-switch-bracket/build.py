@@ -34,7 +34,8 @@ d = {
     "switch_hole": Dim(18.5, "est.: M18 inductive proximity switch clearance (standard M18 x 1 sensor)", "+-0.5 mm"),
     "slot_w": Dim(8.5, "est.: M8 mounting slots in the foot", "+-1 mm"),
     "slot_l": Dim(18.0, "est.", "+-4 mm"),
-    "gusset": Dim(25.0, "est.: gusset leg length", "+-8 mm"),
+    "gusset": Dim(15.0, "est.: gusset leg length, kept below the M18 sensor's lock nut (24 mm across flats) under the hole", "+-5 mm"),
+    "hole_z": Dim(35.0, "est.: sensor hole center 20 mm below the top of the upright", "+-8 mm"),
 }
 v = lambda k: float(d[k].value)
 bw, bd, ah, aw, t = v("base_w"), v("base_d"), v("arm_h"), v("arm_w"), v("t")
@@ -45,7 +46,9 @@ body = foot.union(arm)
 g = v("gusset")
 gus = cq.Workplane("YZ").polyline([(t, t), (t + g, t), (t, t + g)]).close().extrude(t / 2, both=True)
 body = body.union(gus)
-body = body.cut(cq.Workplane("XZ").workplane(offset=-t - 1).center(0, ah - 20.0).circle(v("switch_hole") / 2).extrude(-t - 2))
+# the sensor hole runs along Y through the upright (y = 0 to t); a cylinder from y = -2 to t + 2 cuts it cleanly
+hole = cq.Solid.makeCylinder(v("switch_hole") / 2, t + 4.0, cq.Vector(0, -2.0, v("hole_z")), cq.Vector(0, 1, 0))
+body = body.cut(cq.Workplane("XY").add(hole))
 body = body.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints([(-bw / 2 + 14, bd / 2 + 8), (bw / 2 - 14, bd / 2 + 8)])
                 .slot2D(v("slot_l"), v("slot_w"), 90).extrude(t + 2))
 SHAPE = cq.Workplane("XY").add(body.val())
