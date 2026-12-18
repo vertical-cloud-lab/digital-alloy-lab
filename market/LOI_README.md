@@ -12,7 +12,7 @@ Intermountain West (AZ, CO, ID, MT, NV, NM, WY), then nationally.
 | [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value: sector (company, government, university or consortium), role to approach, gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with reasons, sources and a confidence flag |
 | [`loi_letters.md`](loi_letters.md) | the letter text for each part, in the signer's voice, with brackets for what only they can fill |
 | [`loi_template.md`](loi_template.md) | the one-page template the part letters follow |
-| [`loi_outreach.md`](loi_outreach.md) | a short first e-mail per target type, each under 170 words |
+| [`loi_outreach.md`](loi_outreach.md) | a short first e-mail per target type, each under 170 words, and the questions for the first call, per part |
 | [`loi_targets.yaml`](loi_targets.yaml) | the source of the CSV; edit it, then run `python market/build_loi_targets.py` |
 | [`build_loi_targets.py`](build_loi_targets.py) | ranks, fills volumes, picks each row's e-mail, updates the table below and the letters, and fails on e-mail addresses, phone numbers, names at government labs, or an e-mail over 170 words |
 
@@ -129,6 +129,7 @@ then the higher value.
 ## Using it
 
 1. Pick a target from the CSV; its `outreach_email` column names the draft in `loi_outreach.md`.
-2. Ask for 20 minutes first, then send the part's letter from `loi_letters.md` as a draft for them to edit.
+2. Ask for 20 minutes first (the questions are at the end of `loi_outreach.md`), then send the part's letter from
+   `loi_letters.md` as a draft for them to edit.
 3. Check the solicitation's rules on letters before drafting (see `loi_template.md`).
 4. A signed letter, and any contact details, go in the proposal's private folder, never in this repo.

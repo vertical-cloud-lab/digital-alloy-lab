@@ -194,3 +194,29 @@ Could we talk for 20 minutes before [date]?
 Thanks,
 [name]
 <!-- END:emails -->
+
+## In the 20-minute call
+
+The call collects what the letter needs: the signer's own reason, their volume, their acceptance route and what
+they could offer. Ask, listen, and leave out any question they have already answered. Write nothing in the letter
+they did not say.
+
+- **P1, injectors.** Which injector features (element type, gap size, face cooling) cost you the most redesign
+  loops? Which alloys do you print injectors in, and which would you use with better data? How many injectors a
+  year do you build, and how many are printed? What would you accept as first-article evidence: CT flaw size, flow
+  coefficient, cold flow or hot fire? Could you offer stand time or a releasable element geometry?
+- **P2, tanks.** What MEOP, propellant and envelope do your tanks have, and what do tank cost and lead time do to
+  your schedule? Would a conformal printed tank with a vane PMD change a design? Which proof, burst, cycle and
+  vibration results would you need to see? Could you share load cases or test time?
+- **P3, nozzle tips.** Which tip features (swirl vanes, small ports, prefilmers) and which failures (coking,
+  cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What flow-number
+  tolerance and spray checks would a printed tip have to pass? Could you offer flow-bench or spray-rig time?
+- **P4, titanium brackets.** Which brackets are machined from billet or forged today, and with what lead time and
+  buy-to-fly? Which allowables path would you accept (your own specification, NCAMP or JMADD data, MMPDS)? Could
+  you offer drawings, load cases or static and fatigue tests?
+- **P5, sustainment spares.** Which small parts have long lead times, no source or corrosion problems? Who is the
+  engineering authority for a substitution, and under which bulletin? Would your office sign a Government
+  Engagement Memorandum if the solicitation asks for one? Could you offer fit checks at the next depot visit?
+- **P6, feed horns and waveguides.** Which bands and horn types do you build, and what surface roughness and
+  dimensional limits matter at those bands? What do machined or electroformed horns cost you in lead time? Could
+  you offer antenna-range time or a horn design to print?
