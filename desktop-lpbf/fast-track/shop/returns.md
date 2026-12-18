@@ -153,8 +153,8 @@ What to look at while ordering, so the terms above still hold:
 
 - **Every eBay buy (L1, L3, L4, L5b, G5, M1d):** the item page still shows its returns line and the eBay Money Back
   Guarantee box, and its category isn't a heavy-equipment one. Then send the 45-day message above. Read again through
-  the Pi at 23:42-00:02 UTC: all six were unchanged except the delivery estimates (M1d's is a day later, L5b's runs
-  to Dec 30).
+  the Pi at 23:42-00:02 UTC, all six still showed the same returns line and the guarantee box (categories weren't
+  re-read); only the delivery estimates changed (M1d's is a day later, L5b's runs to Dec 30).
 - **L1:** buy M6860 on eBay, where the seller pays the return; ship freight to the ELLB dock. Send OCO the message
   first. Not M6861, the cheaper unit with the cut cable.
 - **M1d:** the import fee is collected by the carrier before delivery, so whoever receives over the break needs the
