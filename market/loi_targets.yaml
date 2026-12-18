@@ -2292,13 +2292,15 @@ targets:
       https://www.hill.af.mil/News/Article-Display/Article/2483080/f-22-raptor-gets-major-upgrades-courtesy-of-hill-afbs-574th-aircraft-maintenanc/
     - >-
       https://news.byu.edu/byu-and-air-force-enter-new-educational-partnership-to-foster-ongoing-collaboration
+    - https://www.hill.af.mil/Home/Ogden-ALC/AMXG/
     notes: >-
-      Role only. Same office as P5's top target: one conversation can cover both parts. The F-22 bracket is also a catalog
-      part (f22-cockpit-kick-panel-bracket). BYU signed a five-year Educational Partnership Agreement with the Air Force
-      in Sept 2022 that lets faculty and students work with Hill personnel (the Air Force speaker at the signing was
-      the Nuclear Weapons Center's engineering director, not the Ogden ALC). The May 2026 RAPID frames were plastic;
-      metal powder-bed printing is from the Dec 2022 article. The newest page read that names the 574th AMXS under the
-      309th AMXG is Nov 2020; squadron and group names were not confirmed on a 2026 page.
+      Role only. Same office as P5's top target: one conversation can cover both parts. The F-22 bracket is also a
+      catalog part (f22-cockpit-kick-panel-bracket). BYU signed a five-year Educational Partnership Agreement with the
+      Air Force in Sept 2022 that lets faculty and students work with Hill personnel (the Air Force speaker at the
+      signing was the Nuclear Weapons Center's engineering director, not the Ogden ALC). The May 2026 RAPID frames
+      were plastic; metal powder-bed printing is from the Dec 2022 article. The newest page read that names the 574th
+      AMXS under the 309th AMXG is Nov 2020. The group's own page (Internet Archive copy, 15 Aug 2026) still lists
+      F-22 programmed depot maintenance but does not name its squadrons, so the squadron's 2026 name is unconfirmed.
   - part_id: P4-pylonbracket
     target: Barnes Aerospace
     unit_or_program: Ogden site (complex fabrication and new product introduction)
@@ -2727,16 +2729,19 @@ targets:
     - https://engineering.usu.edu/news/main-feed/2023/hill-air-force-base-and-usu-sign-historic-agreement
     - https://www.airandspaceforces.com/air-force-consolidating-f-22-depot-work-at-hill/
     - https://www.dvidshub.net/news/printable/556309
+    - https://www.hill.af.mil/Home/Ogden-ALC/AMXG/
     notes: >-
       Lewin's title (574th AMXS director) is from Jan 2019 and may be out of date. In the DVIDS story on the bracket,
       Lewin spoke on F-22 parts availability and said more complicated printed parts could cut 60-70 days of depot
       flow time; Lewin did not describe the bracket itself. The 2013 article announced consolidation of F-22 depot
       work at Ogden over 31 months, and the work is current: reservists worked on F-22s in the Ogden center's flight
-      test section in 2025, when it was short of staff (DVIDS, Jan 2026). BYU's agreement (Sept 2022) lets faculty and
-      students work with Hill personnel; USU's (May 2023) is with the Air Force Sustainment Center's engineering
-      directorate in Ogden. For AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22 Division
-      row); this squadron would be the end user, not the customer. The AFWERX 'end-user point of contact' role is from
-      the F-22 Division row's FAQ reading.
+      test section in 2025, when it was short of staff (DVIDS, Jan 2026). Hill's 309th Aircraft Maintenance Group page
+      (Internet Archive copy, 15 Aug 2026) still lists F-22 programmed depot maintenance; it does not name its
+      squadrons, so the 574th's name is unconfirmed for 2026. BYU's agreement (Sept 2022) lets faculty and students
+      work with Hill personnel; USU's (May 2023) is with the Air Force Sustainment Center's engineering directorate in
+      Ogden. For AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22 Division row); this
+      squadron would be the end user, not the customer. The AFWERX 'end-user point of contact' role is from the F-22
+      Division row's FAQ reading.
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
     short_name: Ogden ALC, RAPID lab
