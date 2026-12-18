@@ -4,7 +4,11 @@ The kernel drops the lock when the process ends for any reason: a crash, a kill,
 down. So `python -m ftctl resume` can tell a supervisor that is still running, and reads its request file, from a
 state file left behind by one that died: "running" or "held" with nobody holding the lock is a build to take up again
 from its state file. fcntl.flock on Linux and macOS, msvcrt.locking on Windows (the machine's PC, for the RTC DLL).
-A lock file on a network share may not lock: keep the log directory on the PC's own disk."""
+A lock file on a network share may not lock: keep the log directory on a local drive that keeps its writes (under the
+$35,000 cap, the Pi's data drive: control/recovery.md §3.1).
+
+write_durably() writes the state and request files so that a power cut leaves the old file or the new one, never a
+torn or empty one."""
 from __future__ import annotations
 
 import os
@@ -74,3 +78,21 @@ def held_elsewhere(path) -> bool:
         lk.release()
         return False
     return True
+
+
+def write_durably(path, text: str) -> None:
+    """Write text to path through a temporary file beside it: flushed and fsync'd, renamed over path, then the folder
+    fsync'd (POSIX), so the rename itself survives a power cut. On Windows the rename alone is atomic."""
+    path = pathlib.Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w") as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+    if os.name == "posix":
+        fd = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
