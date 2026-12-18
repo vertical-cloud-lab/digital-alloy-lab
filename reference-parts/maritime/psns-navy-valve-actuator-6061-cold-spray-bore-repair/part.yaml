@@ -1,0 +1,144 @@
+slug: psns-navy-valve-actuator-6061-cold-spray-bore-repair
+part: 'Navy valve actuator: aluminum 6061 hydraulic valve body with its internal sealing bore rebuilt by cold spray
+  (repair, not a new part)'
+catalog_id: psns-navy-valve-actuator-6061-cold-spray-bore-repair
+generated_utc: '2026-12-18T06:56:59Z'
+fidelity:
+  grade: D
+  reason: Only the bore (about 100 mm across, nearly 200 mm deep) and the alloy are stated (S1, S2); the body's
+    outer form, ports and the length of the repaired surface are not published.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: High-pressure cold spray of gas-atomized 6061 powder (VRC Gen III) inside the bore, then machined (S1,
+  S2)
+material: Al 6061
+sources:
+  S1:
+    title: Navy valve actuator repair using cold spray (Widener, Hrabe, Stamey, Hoiland, Carter, Champagne)
+    org: ASM International Thermal Spray Conference (ITSC 2015), abstract
+    date: '2015'
+    url: https://asm.confex.com/asm/itsc15/webprogram/Paper39053.html
+    license: copyrighted, cited only
+    used_for: aluminum 6061 hydraulic valve body; internal sealing bores about 100 mm across and nearly 200 mm deep;
+      gas-atomized 6061 powder, VRC Gen III high-pressure cold spray; adhesion 75.7 MPa average against a 69 MPa
+      minimum (ASTM C633, glue failures); returned to service. Authors from SDSMT, VRC Metal Systems, Puget Sound
+      Naval Shipyard, Mid-America Aviation and ARL
+  S2:
+    title: Application of high-pressure cold spray for an internal bore repair of a Navy valve actuator (Widener,
+      Carter, Ozdemir, Hrabe, Hoiland, Stamey, Champagne, Eden)
+    org: Journal of Thermal Spray Technology 25(1-2):193-201
+    date: '2016'
+    url: https://doi.org/10.1007/s11666-015-0366-4
+    license: copyrighted, cited only (abstract as indexed by a web search; paper not read)
+    used_for: sprayed with a 45 degree nozzle 65 mm long; average adhesion 71.4 MPa; passed all bench-top service
+      tests, qualified as an approved repair, now in service
+dimensions:
+  bore_d:
+    value: 100.0
+    unit: mm
+    source: 'S1, S2: internal bore about 100 mm in diameter (stated)'
+    uncertainty: +-5 mm
+  bore_depth:
+    value: 195.0
+    unit: mm
+    source: 'S1, S2: nearly 200 mm deep (stated)'
+    uncertainty: +-10 mm
+  L:
+    value: 250.0
+    unit: mm
+    source: 'est.: body length along the bore (the bore is nearly 200 mm deep)'
+    uncertainty: +-50 mm
+  W:
+    value: 170.0
+    unit: mm
+    source: 'est.: body width around a 100 mm bore'
+    uncertainty: +-40 mm
+  H:
+    value: 170.0
+    unit: mm
+    source: 'est.: body height'
+    uncertainty: +-40 mm
+  repair_l:
+    value: 90.0
+    unit: mm
+    source: 'est.: length of the sealing surface that was rebuilt (S1, S2 do not say)'
+    uncertainty: +-50 mm
+  repair_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: cold-spray build-up on the bore wall before machining back'
+    uncertainty: +-0.5 mm
+  port_d:
+    value: 20.0
+    unit: mm
+    source: 'est.: hydraulic ports into the bore'
+    uncertainty: +-8 mm
+  flange_t:
+    value: 20.0
+    unit: mm
+    source: 'est.: mounting flange at the bore''s mouth'
+    uncertainty: +-8 mm
+plausible_features:
+- a 250 x 170 x 170 mm block with a mounting flange at the bore's mouth (est.)
+- two 20 mm ports (est.)
+- a 90 mm repaired band, shown 1 mm proud as sprayed (the real repair is machined to size)
+pins_down:
+- aluminum 6061 hydraulic valve body; bore about 100 mm across and nearly 200 mm deep (S1, S2)
+- 6061 powder by high-pressure cold spray through a 45 degree nozzle (S1, S2)
+- adhesion 75.7 MPa average against a 69 MPa minimum (S1); passed bench-top service tests, qualified as an approved
+  repair, in service (S2)
+still_guessed:
+- the body's outer form and size
+- ports
+- where in the bore the repair is and how long
+- the ship and system (treated as non-nuclear, est.)
+model:
+  bbox_mm:
+  - 220.0
+  - 220.0
+  - 250.0
+  volume_mm3: 6046088.0
+  valid_solid: true
+  mass_g_in_original_material: 16324.4
+  mass_g_in_AlSi10Mg: 16143.1
+  stl_triangles: 1980
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.05
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 220.0
+      - 250.0
+      height_mm: 220.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0682
+      up_axis: x
+      footprint_dia_mm: 318.64
+      height_mm: 220.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0653
+      up_axis: y
+      footprint_dia_mm: 318.64
+      height_mm: 220.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0682
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0682x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: psns-navy-valve-actuator-6061-cold-spray-bore-repair.step
+  stl: psns-navy-valve-actuator-6061-cold-spray-bore-repair.stl
+  render: render.png
+notes: 'One of the first cold spray repairs qualified for a Navy ship part, a few years before Norfolk Naval Shipyard''s
+  own repairs (the USS Wyoming and USS Seawolf actuators in this catalog). Puget Sound Naval Shipyard co-authored
+  it. Kept on the same basis as those: the sources say a hydraulic valve actuator and nothing that places it in
+  a reactor or propulsion plant; drop it if it turns out to be.'
+section_suggestion: a 39 mm disk of body wall with a 1 mm sprayed layer on the curved bore face fits D40; it is
+  a cold spray coupon, not an LPBF part

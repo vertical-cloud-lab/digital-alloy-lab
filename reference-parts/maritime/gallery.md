@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-96 reconstructions of the 96 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+99 reconstructions of the 99 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 33, D 60.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 62.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -451,7 +451,7 @@ Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/
 
 ## machinery
 
-16 parts.
+17 parts.
 
 ### MAN marine engine cooling-water manifold (elbow distributor), LPBF bronze re-make by Replique
 
@@ -508,6 +508,14 @@ Sources: [S1](https://esut.de/2020/02/meldungen/industrie/19094/additive-fertigu
 **Grade C** · LPBF [S1] · Ti-6Al-4V · 35 × 35 × 65 mm · FT-1: 0.43x on D40 · status: real-life use case produced, presented 2023 [S1] · regulator: none stated · [`wilhelmsen-kawasaki-diesel-engine-spring-base/`](wilhelmsen-kawasaki-diesel-engine-spring-base/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
+
+### Navy valve actuator: aluminum 6061 hydraulic valve body with its internal sealing bore rebuilt by cold spray (repair, not a new part)
+
+[<img src="psns-navy-valve-actuator-6061-cold-spray-bore-repair/render.png" width="640" alt="render of psns-navy-valve-actuator-6061-cold-spray-bore-repair">](psns-navy-valve-actuator-6061-cold-spray-bore-repair/RECONSTRUCTION.md)
+
+**Grade D** · High-pressure cold spray repair (VRC Gen III, 45 degree nozz · Al 6061 · 220 × 220 × 250 mm · FT-1: 0.068x on D40 · status: Qualified as an approved repair and in service (2015-2016) [ · regulator: NAVSEA · [`psns-navy-valve-actuator-6061-cold-spray-bore-repair/`](psns-navy-valve-actuator-6061-cold-spray-bore-repair/RECONSTRUCTION.md)
+
+Sources: [S1](https://asm.confex.com/asm/itsc15/webprogram/Paper39053.html) Navy valve actuator repair using cold spray (Widener, Hrabe, Stamey, Hoiland, Carter, Cham · [S2](https://doi.org/10.1007/s11666-015-0366-4) Application of high-pressure cold spray for an internal bore repair of a Navy valve actuat
 
 ### Helicopter hangar door valve subplate (DDG 86, 91, 103): typical D05-size four-port hydraulic subplate (stand-in, 316L)
 
@@ -817,7 +825,23 @@ Sources: [S1](https://equinor.com/news/archive/20200828-drone-transport-troll) E
 
 ## subsea
 
-1 parts.
+3 parts.
+
+### Printed titanium tail section of Riptide's deep-rated 7.5 in micro-UUV (DARPA Phase II SBIR, 1,500 m design depth)
+
+[<img src="riptide-darpa-deep-uuv-printed-titanium-tail-section/render.png" width="640" alt="render of riptide-darpa-deep-uuv-printed-titanium-tail-section">](riptide-darpa-deep-uuv-printed-titanium-tail-section/RECONSTRUCTION.md)
+
+**Grade C** · Metal 3D printing, titanium; process not stated [S1][S2] · Ti-6Al-4V · 190 × 190 × 168 mm · FT-1: 0.089x on D40 · status: In first-article testing (June 2018); one vehicle built and  · regulator: none stated · [`riptide-darpa-deep-uuv-printed-titanium-tail-section/`](riptide-darpa-deep-uuv-printed-titanium-tail-section/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.shephardmedia.com/news/uv-online/sea-air-space-2018-riptide-test-compact-uuv-darpa/) Sea-Air-Space 2018: Riptide to test compact UUV for DARPA · [S2](https://www.marinetechnologynews.com/news/taking-faster-further-deeper-561623) Taking UUVs faster, further and deeper (Riptide Autonomous Solutions)
+
+### Titanium variable ballast tank for ISE's Arctic Explorer AUV, made by EBAM (Sciaky)
+
+[<img src="ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam/render.png" width="640" alt="render of ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam">](ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam/RECONSTRUCTION.md)
+
+**Grade D** · EBAM (electron beam wire-fed DED) by Sciaky, then machined [ · Ti-6Al-4V · 406 × 405 × 380 mm · FT-1: 0.04x on D40 · status: Qualified; to be installed in a new Arctic Explorer AUV for  · regulator: none stated · [`ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam/`](ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sciaky.com/news/press-releases/sciaky-3d-prints-a-titanium-variable-ballast-tank-for-submarine-manufacturer) Sciaky 3D prints a titanium variable ballast tank for submarine manufacturer · [S2](https://ise.bc.ca/wp-content/uploads/2017/12/Explorer_AUV_DataSheet_2024.pdf) Explorer AUV data sheet 2024
 
 ### Tubing hanger protector for a subsea well (Aker Solutions for Aker BP, LPBF)
 

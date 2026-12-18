@@ -1,0 +1,144 @@
+slug: ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam
+part: Titanium variable ballast tank for ISE's Arctic Explorer AUV, made by EBAM (Sciaky)
+catalog_id: ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam
+generated_utc: '2026-12-18T06:56:22Z'
+fidelity:
+  grade: D
+  reason: Sciaky's photo (S1) shows the form, but no dimension of the tank is published; the size is set from the
+    vehicle's 0.74 m hull (S2) and is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBAM (electron beam wire-fed DED, Sciaky), then machined (S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Sciaky 3D prints a titanium variable ballast tank for submarine manufacturer
+    org: Sciaky, Inc. (press release)
+    date: '2017-01-31'
+    url: https://www.sciaky.com/news/press-releases/sciaky-3d-prints-a-titanium-variable-ballast-tank-for-submarine-manufacturer
+    license: copyrighted, cited only
+    used_for: titanium VB tank made by EBAM for ISE's Arctic Explorer AUV class; 16 weeks cut to 8; passed the same
+      qualification testing as the forged tank; to be installed on a new Arctic Explorer for the University of Tasmania
+      (spring 2017); vehicle over 7 m long and over 2,000 kg; photo of the tank (no scale)
+  S2:
+    title: Explorer AUV data sheet 2024
+    org: International Submarine Engineering
+    date: '2024'
+    url: https://ise.bc.ca/wp-content/uploads/2017/12/Explorer_AUV_DataSheet_2024.pdf
+    license: copyrighted, cited only
+    used_for: hull diameter 0.74 m; variable ballast listed for under-ice operation
+dimensions:
+  D:
+    value: 400.0
+    unit: mm
+    source: 'est.: overall diameter; the tank sits inside a 0.74 m hull (S2) with the frame and other gear; the
+      photo (S1) gives no scale'
+    uncertainty: +-100 mm
+  H:
+    value: 380.0
+    unit: mm
+    source: 'est.: overall height, 0.95 x the diameter from the photo''s proportions (S1)'
+    uncertainty: +-120 mm
+  boss_d:
+    value: 108.0
+    unit: mm
+    source: 'S1 photo proportion: top boss 0.27 x the diameter (scale est.)'
+    uncertainty: +-40 mm
+  boss_h:
+    value: 45.0
+    unit: mm
+    source: 'S1 photo proportion: boss height 0.11 x the diameter (scale est.)'
+    uncertainty: +-20 mm
+  cone_top_d:
+    value: 180.0
+    unit: mm
+    source: 'S1 photo proportion: cone top 0.45 x the diameter (scale est.)'
+    uncertainty: +-60 mm
+  cone_h:
+    value: 100.0
+    unit: mm
+    source: 'S1 photo proportion: machined cone 0.25 x the diameter (scale est.)'
+    uncertainty: +-40 mm
+  band_h:
+    value: 88.0
+    unit: mm
+    source: 'S1 photo proportion: as-deposited band at the equator, 0.22 x the diameter (scale est.)'
+    uncertainty: +-35 mm
+  band_proud:
+    value: 3.0
+    unit: mm
+    source: 'est.: as-deposited EBAM surface left proud of the machined surfaces'
+    uncertainty: +-2 mm
+  wall:
+    value: 12.0
+    unit: mm
+    source: 'est.: titanium wall for external pressure at the vehicle''s depth rating (S2 lists 3,000 and 6,000
+      m versions)'
+    uncertainty: +-6 mm
+  port_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: port through the top boss (a blue cap covers it in S1)'
+    uncertainty: +-15 mm
+plausible_features:
+- 400 mm across and 380 mm tall (est.)
+- 12 mm wall (est.)
+- a 40 mm port in the top boss and two 16 mm ports below (est.)
+- Ti-6Al-4V as a stand-in (S1 says titanium)
+pins_down:
+- 'the form: machined cone and top boss, an as-deposited band at the equator, machined lower body (S1 photo)'
+- made by EBAM in 8 weeks instead of 16 (S1)
+- passed the same qualification testing as the forged tank (S1)
+- it fits inside an Explorer AUV's 0.74 m hull (S2)
+still_guessed:
+- every dimension (only the proportions come from the photo)
+- wall thickness and depth rating
+- the alloy
+- the ports
+model:
+  bbox_mm:
+  - 406.0
+  - 404.865
+  - 380.0
+  volume_mm3: 7084086.2
+  valid_solid: true
+  mass_g_in_original_material: 31382.5
+  mass_g_in_AlSi10Mg: 18914.5
+  stl_triangles: 1936
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0289
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 406.0
+      - 404.86
+      height_mm: 380.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0395
+      up_axis: z
+      footprint_dia_mm: 406.0
+      height_mm: 380.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0395
+      up_axis: z
+      footprint_dia_mm: 406.0
+      height_mm: 380.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0395
+  fine_features:
+  - 'smallest channel/hole 0.632 mm at 0.0395 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0395x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam.step
+  stl: ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam.stl
+  render: render.png
+notes: Replaced a forging whose overseas supplier had closed. ISE said it planned to print other critical titanium
+  parts with EBAM (S1). The vehicle was for the University of Tasmania (S1).
+section_suggestion: an 11 mm slab through the wall at the as-deposited band and the cone joint fits T3 at full size
