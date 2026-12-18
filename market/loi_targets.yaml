@@ -2899,11 +2899,12 @@ targets:
     region: national
     target_type: spacecraft-instrument
     relation_to_part: >-
-      buys: flies TROPICS-derived microwave sounders on 6U CubeSats, with its 10th and 11th sounder satellites launched
-      in Jan 2026 (the first two in Aug 2024); the sounder has seven channels around 118.75 GHz (WMO OSCAR). MIT
-      Lincoln Laboratory transferred the design through a CRADA begun in 2022, and Tomorrow.io ordered 18 sounder
-      CubeSats from Blue Canyon in Boulder (Aug 2022). It has flown printed RF hardware: a passive antenna printed by
-      Vitesse Systems, Custom Microwave's parent, on its Tomorrow-R1 radar satellite (launched May 2023).
+      buys: flies TROPICS-derived microwave sounders on 6U CubeSats, with its 10th and 11th sounder satellites
+      launched in Jan 2026 (the first two in Aug 2024); the sounder has seven channels around 118.75 GHz (WMO OSCAR).
+      MIT Lincoln Laboratory transferred the design through a CRADA begun in 2022, and Tomorrow.io ordered 18 sounder
+      CubeSats from Blue Canyon (now MDA Space USA) in Boulder (Aug 2022). It has flown printed RF hardware: a passive
+      antenna printed by Vitesse Systems, Custom Microwave's parent, on its Tomorrow-R1 radar satellite (launched May
+      2023).
     role_to_approach: Head of space hardware, or the microwave sounder payload lead
     email_hook: >-
       Your Tomorrow-R1 flew a printed antenna in 2023, and your sounders carry seven channels around 118.75 GHz.
