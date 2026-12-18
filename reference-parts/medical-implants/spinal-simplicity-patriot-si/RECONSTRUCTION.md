@@ -73,7 +73,7 @@ Built as a true three-start thread: the transverse section (6 mm root circle wit
 
 ## Printing it on FT-1
 
-The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Lay it on its side so the thread flanks print as shallow overhangs; the thread crests, cannula and fenestrations are the features to check.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Lay it on its side, since standing up it is taller than either build height; the downward thread crests then need light supports, and the crests, cannula and fenestrations are the features to check.
 
 ## Regulatory route
 

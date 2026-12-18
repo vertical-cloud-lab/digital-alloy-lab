@@ -1,10 +1,11 @@
 slug: restor3d-pin-implants
-part: restor3d pin implant (typical 3.0 x 20 mm; AM titanium alloy, porous surface)
+part: restor3d pin implant, OsseoREBAR nail 1140-0370TR, 3.0 x 70 mm, trocar tip (AM Ti-6Al-4V, porous surface)
 catalog_id: restor3d-pin-implants
-generated_utc: '2026-12-18T00:01:41Z'
+generated_utc: '2026-12-18T01:13:45Z'
 fidelity:
-  grade: D
-  reason: S1 gives no dimensions; the envelope is a typical small-bone pin and the shape a plausible one
+  grade: B
+  reason: 'the modeled pin''s diameter and length are stated in its GUDID record (S2, 1140-0370TR: 3.0 x 70 mm,
+    trocar tip); the tip''s size, the chamfer and the porous surface are estimates'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: additive manufacturing (process not named)
@@ -17,85 +18,88 @@ sources:
     url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211789.pdf
     license: US-gov public record
     used_for: '510(k) summary: printed titanium alloy pins with a porous surface, a range of diameters, no dimensions'
+  S2:
+    title: 'GUDID record 1140-0370TR: restor3d OsseoREBAR Nail, Ti-6Al-4V Nail, 3.0 x 70mm, Trocar Tip (sterile;
+      filed under K211789)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%221140-0370TR%22
+    license: US-gov public record
+    used_for: diameter (3.0 mm), length (70 mm), trocar tip and Ti-6Al-4V of the modeled pin; the record is filed
+      under K211789, the restor3d Pin Implants 510(k) (S1)
 dimensions:
   dia:
     value: 3.0
     unit: mm
-    source: 'est.: typical small-bone fixation pin (research hints)'
-    uncertainty: +-1
+    source: 'S2 GUDID 1140-0370TR (stated: 3.0 x 70mm)'
+    uncertainty: exact
   L:
-    value: 20.0
+    value: 70.0
     unit: mm
-    source: 'est.: typical length (research hints)'
-    uncertainty: +-8
+    source: 'S2 GUDID 1140-0370TR (stated: 3.0 x 70mm)'
+    uncertainty: exact
   tip_len:
-    value: 3.0
+    value: 4.0
     unit: mm
-    source: 'est.: conical tip'
-    uncertainty: +-1
-  tip_d:
-    value: 0.6
-    unit: mm
-    source: 'est.: blunted point'
-    uncertainty: +-0.3
+    source: 'est.: trocar tip length, where the three facets'' centers meet the shaft (S2 states a trocar tip, not
+      its size)'
+    uncertainty: +-1.5
   chamfer:
     value: 0.4
     unit: mm
     source: 'est.: trailing-end chamfer'
     uncertainty: +-0.2
 plausible_features:
-- 3.0 mm diameter and 20 mm length
-- conical tip and chamfer
+- trocar tip length and chamfer
 - the porous surface layer is drawn solid in the envelope
 pins_down:
 - straight printed titanium alloy pins with a porous surface in a range of diameters (S1)
+- 3.0 mm diameter, 70 mm length, trocar tip, Ti-6Al-4V (S2 GUDID 1140-0370TR)
 still_guessed:
-- every dimension
+- the trocar tip's length and facet angle
+- the trailing end's shape
 - the porous surface's depth, cell and pore size
-- titanium alloy grade (Ti-6Al-4V assumed from restor3d's other filings)
 model:
   bbox_mm:
-  - 2.998
-  - 2.999
-  - 20.0
-  volume_mm3: 128.2
+  - 3.0
+  - 3.0
+  - 70.0
+  volume_mm3: 478.5
   valid_solid: true
-  mass_g_in_original_material: 0.6
-  mass_g_in_AlSi10Mg: 0.3
-  stl_triangles: 884
+  mass_g_in_original_material: 2.1
+  mass_g_in_AlSi10Mg: 1.3
+  stl_triangles: 520
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 3.6689
-      up_axis: x
-      turn_deg: 55.0
+      scale: 1.6535
+      up_axis: y
+      turn_deg: 68.0
       footprint_mm:
-      - 17.19
-      - 12.72
+      - 65.31
+      - 28.1
       height_mm: 3.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.7842
+      scale: 0.5113
       up_axis: y
-      footprint_dia_mm: 20.06
+      footprint_dia_mm: 70.02
       height_mm: 3.0
-      fits_full_size: true
+      fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 1.0366
+      scale: 0.2971
       up_axis: y
-      footprint_dia_mm: 20.06
+      footprint_dia_mm: 70.02
       height_mm: 3.0
-      fits_full_size: true
+      fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:
   - T3 (112 x 51 mm, 11 mm tall)
-  - D40 (39.8 mm, 15 mm tall)
-  - D25 (24.8 mm, 15 mm tall)
   best_bed: T3 (112 x 51 mm, 11 mm tall)
   best_scale: 1.0
   fine_features:
   - none flagged
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
 files:
   step: restor3d-pin-implants.step
   stl: restor3d-pin-implants.stl

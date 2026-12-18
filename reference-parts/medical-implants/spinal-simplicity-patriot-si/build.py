@@ -114,7 +114,7 @@ part = Part(
     still_guessed=["length (scaled from photos)", "thread lead, depth and crest width", "drive type", "the lattice core and fenestration layout"],
     min_wall=0.7, min_hole=2.2, section_axis="x",
     method="Built as " + method + "; a cannula, a hex recess and alternating cross fenestrations are cut.",
-    print_note="{fit} Lay it on its side so the thread flanks print as shallow overhangs; the thread crests, cannula and fenestrations are the features to check.",
+    print_note="{fit} Lay it on its side, since standing up it is taller than either build height; the downward thread crests then need light supports, and the crests, cannula and fenestrations are the features to check.",
     section_suggestion="the whole implant fits FT-1; print it whole",
     role="Driven from the back of the pelvis into the sacroiliac joint along the joint line, over a guidewire, so its threads grip both the sacrum and the ilium and hold the joint still while bone grows into its lattice and the joint fuses.",
     view=(1, -1.3, 0.8),

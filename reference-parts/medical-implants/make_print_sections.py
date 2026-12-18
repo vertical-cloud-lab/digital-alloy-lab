@@ -321,7 +321,7 @@ SECTIONS = {
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
     "paradigm-spine-fortilink-tiplus": [
-        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-10.6, z1=0.4), 1.0,
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-7.1, z1=3.9), 1.0,
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
     "promethean-dynamis-si": [
@@ -329,7 +329,7 @@ SECTIONS = {
          'the leading 14.9 mm of the screw at full size, printed standing on its cut face: the tapered tip, the ring teeth and the cannula'),
     ],
     "renovis-kyocera-s-series-cages": [
-        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+        ("lower-slab-11mm", "box", dict(x0=-21.5, x1=21.5, y0=-16.5, y1=16.5, z0=-7.6, z1=3.4), 1.0,
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
     "shanghai-iatrical-interbody-lumbar": [
@@ -471,6 +471,10 @@ SECTIONS = {
     "foundation-surgical-interwedge-vertiwedge": [
         ("lower-slab-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-11.5, y1=11.5, z0=-6.1, z1=4.9), 1.0,
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "sail-fusion-bowtie-si": [
+        ("lower-slab-11mm", "box", dict(x0=-0.5, x1=40.5, y0=-6.5, y1=6.5, z0=-7.1, z1=3.8), 1.0,
+         'the lower 10.9 mm of the implant at full size, cut flat: one lobe, the waist, the tapered nose and the graft windows'),
     ],
 }
 
