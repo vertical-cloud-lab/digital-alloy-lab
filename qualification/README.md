@@ -18,7 +18,7 @@ notes say so.
 |---|---|---|---|---|---|
 | `P1-injector` | 29 (3 / 8 / 18) | 293 / 552 / 811 | $354k / $1.1M / $1.8M | 14% | P1-P01 > P1-P02 > P1-P03 > P1-M05 > P1-P04 > P1-T01 > P1-T02 > P1-T03 > P1-T05 > P1-T06 > P1-T07 > P1-T08 > P1-T09 |
 | `P2-tank` | 28 (2 / 7 / 19) | 178 / 360 / 542 | $258k / $725k / $1.2M | 13% | P2-P01 > P2-P02 > P2-P04 > P2-T03 > P2-T04 > P2-T08 > P2-T07 > P2-T06 > P2-T11 > P2-T05 > P2-T09 > P2-T10 |
-| `P3-fuelnozzle` | 25 (0 / 6 / 19) | 395 / 768 / 1,140 | $2.9M / $13.6M / $24.3M | 1% | P3-P01 > P3-P02 > P3-P05 > P3-T03 > P3-T04 > P3-T05 > P3-T07 > P3-T09 > P3-T10 |
+| `P3-fuelnozzle` | 24 (0 / 6 / 18) | 275 / 525 / 775 | $870k / $2.6M / $4.3M | 8% | P3-P01 > P3-P02 > P3-P05 > P3-T03 > P3-T04 > P3-T05 > P3-T07 > P3-T10 |
 | `P4-pylonbracket` | 17 (0 / 8 / 9) | 157 / 319 / 481 | $120k / $482k / $843k | 35% | P4-P01 > P4-P02 > P4-P03 > P4-T01 > P4-T02 > P4-T03 > P4-T05 > P4-T07 |
 | `P5-kickbracket` | 15 (0 / 7 / 8) | 510 / 1,595 / 2,680 | $83k / $290k / $497k | 35% | P5-P04 > P5-P02 > P5-P03 > P5-M03 > P5-T04 > P5-T05 > P5-T06 |
 | `P6-horn` | 17 (7 / 4 / 6) | 75 / 184 / 292 | $51k / $120k / $188k | 32% | P6-P01 > P6-P02 > P6-P03 > P6-T01 > P6-T02 > P6-T03 > P6-T04 > P6-T05 > P6-T06 > P6-T07 > P6-T08 > P6-T09 |
@@ -302,7 +302,7 @@ program, because the nozzle's share cannot be separated out, so it is the least 
 <!-- END generated: specimens P3-fuelnozzle -->
 
 <!-- BEGIN generated: drivers P3-fuelnozzle -->
-**Mid case: 768 days and $13.6M** (low 395 days and $2.9M; high 1,140 days and $24.3M). Gates in the mid case: G1 day 28, G2 day 235, G3 day 275, G4 day 648, G5 day 768. Largest costs: P3-T09 engine tests ($11.0M, 81%); P3-T07 combustor rig ($850k, 6%); P3-T08 fuel coking and thermal cycling durability rig ($350k, 3%).
+**Mid case: 525 days and $2.6M** (low 275 days and $870k; high 775 days and $4.3M). Gates in the mid case: G1 day 28, G2 day 235, G3 day 275, G4 day 405, G5 day 525. Largest costs: P3-T07 combustor rig ($850k, 33%); P3-T08 fuel coking and thermal cycling durability rig ($350k, 14%); P3-P01 machine qualification and a separate process... ($188k, 7%).
 
 ![Gantt chart of P3-fuelnozzle](figures/gantt_P3-fuelnozzle.png)
 <!-- END generated: drivers P3-fuelnozzle -->
@@ -462,7 +462,7 @@ a few tensile bars and builds, not a database.
 <!-- BEGIN generated: specimens P6-horn -->
 | Row | Test | Route | Planned | A-basis program | B-basis program | Reduced route | Who |
 |---|---|---|---|---|---|---|---|
-| P6-M01 | Powder lot acceptance (AlSi10Mg; or DAL's 319-type alloy, issue 279) | spec acceptance | 1 powder lot | n/a | n/a | n/a | BYU + outside |
+| P6-M01 | Powder lot acceptance (AlSi10Mg; or 319-type Al-Si-Cu, issue 480) | spec acceptance | 1 powder lot | n/a | n/a | n/a | BYU + outside |
 | P6-M02 | Room-temperature tensile (sub-size E8), XY and Z, against ASTM F3318 minimums | typical properties (Class C) | 12 specimens | 200 | 60 | 6 | BYU + outside |
 | P6-M03 | Density, porosity and microstructure | process control | 6 specimens | n/a | n/a | n/a | BYU |
 | P6-M04 | Chemistry (Si, Mg, Fe) of printed material | spec acceptance | 3 samples | n/a | n/a | n/a | BYU |

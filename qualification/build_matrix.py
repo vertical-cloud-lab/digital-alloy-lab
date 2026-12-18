@@ -145,7 +145,7 @@ RATES = {
                    what="fuel coking and thermal cycling durability rig",
                    basis="estimate: no public price; a NASA Glenn burner-rig durability agreement was $96,943 (2023), the low-end anchor"),
     "R-ENGINE": dict(unit="campaign", out=(2000000, 20000000), byu=None,
-                     what="engine certification tests that cover the nozzle (14 CFR 33.87 150-h endurance, 33.90 initial maintenance inspection, teardown); the nozzle's share of an engine program is not separable",
+                     what="engine certification tests that cover the nozzle (14 CFR 33.87 150-h endurance, 33.90 initial maintenance inspection, teardown); the nozzle's share of an engine program is not separable. Used in no row: the engine program runs these tests, as for P1 (README, Engine-level tests)",
                      basis="estimate of the nozzle's notional share: an engine type certificate ran on 34 engines, 6,500 h and 13,450 cycles (LEAP-1A, CFM 2015) or 9 engines, about 5,000 h and 8,000 cycles (GE9X, 2020); no public dollar total exists"),
     "R-FAI": dict(unit="part number", out=(1500, 6000), byu=(300, 1500),
                   what="first article inspection (AS9102) with CMM or CT metrology",
@@ -221,6 +221,7 @@ SOURCES = {
     "IEEE-HORN": ("An All-Metal, 3-D-Printed CubeSat Feed Horn, IEEE Antennas and Propagation Magazine 59(2), 2017", "https://doi.org/10.1109/MAP.2017.2655574"),
     "CATALOG": ("aerospace-am-reference-parts catalog.csv and the part's RECONSTRUCTION.md (requirements, certification and test history)", "https://github.com/vertical-cloud-lab/aerospace-am-reference-parts"),
     "BYU-EQUIP": ("DAL characterization equipment: genesis-mission-proposal/flaime-genesis-proposal.tex, Appendices 2 and 3 (BYU 100 kip Landmark and 20 kip 809 axial-torsional frames, Instron SI-1D3 impact, microhardness, Microscopy Center SEM/EDS/EBSD, XRD, ICP-MS, metallography lab, Keyence VHX-7000; U of U Versa 620 CT)", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/genesis-mission-proposal/flaime-genesis-proposal.tex"),
+    "DAL-480": ("DAL issue 480 and PR 481: a 319-type Al-Si-Cu casting alloy, sent as bar by an outside academic group for the lab to atomize to 15-63 um powder", "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/480"),
     "FT1-MODULES": ("FT-1 build modules for sub-size E8 bars in both orientations (DAL PR 562)", "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/562"),
     "SSCMAN-91-710": ("SSCMAN 91-710 Vol. 3, Range Safety User Requirements Manual (27 Dec 2022; supersedes AFSPCMAN 91-710): burst factor at least 1.5, proof (1+BF)/2 x MEOP or 1.5 x MEOP when BF is 2 or more, qualification burst and cycling", "https://static.e-publishing.af.mil/production/1/ssc/publication/sscman91-710v3/sscman91-710v3.pdf"),
     "14CFR25": ("14 CFR 25.303, 25.305, 25.307, 25.571, 25.603, 25.605, 25.613, 25.619, 25.621 (eCFR, current 2026-12-15)", "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25"),
@@ -574,6 +575,11 @@ add(P, "P2-T10", "part", "review", "G5", "", "Range-safety and qualification dat
 # machine. Planned: the OEM type-design route at MMPDS Volume II C-basis scale (T99). Reduced: a change
 # to an existing type design carried by component tests with an S-basis-size coupon set (the GE90 T25
 # housing went from final design to FAA certification in about four months).
+# Scope, as for P1: the program ends with the part's own tests (pressure, flow, vibration, the combustor
+# and coking rigs) and the compliance findings on them. The engine-level tests (33.87 endurance, 33.90
+# initial maintenance inspection, teardown) belong to the engine program and are not counted here, as
+# P1's engine-level hot fire is not (DAL PR 629, consistency check C9). Until commit a92010e, row P3-T09
+# carried a notional engine share ($2M-$20M, rate R-ENGINE); README, "Engine-level tests".
 # =============================================================================================
 P = "P3-fuelnozzle"
 add(P, "P3-M01", "material", "test", "G1", "", "Powder lot acceptance (Co-28Cr-6Mo), 10 powder heats",
@@ -657,18 +663,16 @@ add(P, "P3-T06", "part", "test", "G4", 5, "Component vibration endurance on a sh
 add(P, "P3-T07", "part", "test", "G4", 6, "Combustor rig: ignition, lean blowout, emissions, pattern factor",
     "14 CFR 33 (operability); OEM rig plan", 1, "campaign", route="qualification", rate="R-RIG", days=(60, 180), where="outside",
     lab="engine OEM or NASA Glenn combustion rig", deps="P3-T05", source="14CFR33; NASA-SAA-ASCR; RATES",
-    notes="A full-annular combustor campaign in NASA Glenn's Advanced Subsonic Combustion Rig cost $900,336, later amended to $1,370,473.")
+    notes="A full-annular combustor campaign in NASA Glenn's Advanced Subsonic Combustion Rig cost $900,336, later amended to $1,370,473. The engine-level tests (33.87 endurance, 33.90 initial maintenance inspection, teardown) belong to the engine program and are not counted here, as for P1-T07.")
 add(P, "P3-T08", "part", "test", "G4", 7, "Fuel coking and thermal cycling durability rig", "14 CFR 33.19 (durability); OEM rig plan",
     1, "campaign", route="qualification", rate="R-COKE", days=(60, 180), where="outside", lab="engine OEM rig",
     deps="P3-T05", source="14CFR33; RATES")
-add(P, "P3-T09", "part", "test", "G4", 8, "Engine tests: 150-h endurance (25 x 6-h sequence), initial maintenance inspection test, teardown",
-    "14 CFR 33.87, 33.90, 33.93", 1, "campaign", route="type certification", rate="R-ENGINE", days=(120, 365), where="outside",
-    lab="engine OEM test cell", deps="P3-T06; P3-T07; P3-T08; P3-T11; P3-M02; P3-M04; P3-M09", source="14CFR33; CFM-LEAP-1A; GE9X-CERT; GE-T25",
-    notes="The LEAP-1A type certificate (joint EASA and FAA, 20 Nov 2015) rested on 34 engines, over 6,500 h and 13,450 cycles. A new nozzle in an existing engine can go through as a change to the type design, as the GE90 T25 housing did in about four months.")
-add(P, "P3-T10", "part", "review", "G5", "", "FAA compliance findings and production approval of the AM process",
-    "14 CFR 33.15; FAA AC 33.15-3; 14 CFR Part 21", 1, "package", route="certification", rate="R-REVIEW", days=(60, 180),
-    where="outside", lab="FAA (with the engine OEM)", deps="P3-T09; P3-M03; P3-M05; P3-M06; P3-M07; P3-M08",
-    source="14CFR33; AC-33.15-3")
+add(P, "P3-T10", "part", "review", "G5", "", "FAA compliance findings on the part's material, process and component tests, and production approval of the AM process",
+    "14 CFR 33.15, 33.64; FAA AC 33.15-3; 14 CFR Part 21", 1, "package", route="certification", rate="R-REVIEW", days=(60, 180),
+    where="outside", lab="FAA (with the engine OEM)",
+    deps="P3-T06; P3-T07; P3-T08; P3-T11; P3-M02; P3-M03; P3-M04; P3-M05; P3-M06; P3-M07; P3-M08; P3-M09",
+    source="14CFR33; AC-33.15-3; CFM-LEAP-1A; GE9X-CERT; GE-T25",
+    notes="The engine-level tests that follow (33.87 endurance, 33.90 initial maintenance inspection, teardown) are the engine program's and are not counted, as for P1. The LEAP-1A type certificate (joint EASA and FAA, 20 Nov 2015) rested on 34 engines, over 6,500 h and 13,450 cycles, and the GE9X's on 9 engines and about 5,000 h; no public figure separates a nozzle's share. A new nozzle in an existing engine can go through as a change to the type design, as the GE90 T25 housing did in about four months.")
 
 # =============================================================================================
 # P4-pylonbracket: Arconic A350 XWB pylon bracket, Ti-6Al-4V LPBF (airframe, series production)
@@ -823,10 +827,11 @@ add(P, "P5-T06", "part", "review", "G5", "", "Fleet release: technical order cha
 # Environments: GEVS protoflight. FT-1 can print this part (AlSi10Mg is its first powder).
 # =============================================================================================
 P = "P6-horn"
-add(P, "P6-M01", "material", "test", "G1", "", "Powder lot acceptance (AlSi10Mg; or DAL's 319-type alloy, issue 279)",
+add(P, "P6-M01", "material", "test", "G1", "", "Powder lot acceptance (AlSi10Mg; or 319-type Al-Si-Cu, issue 480)",
     "ASTM F3318 chemistry; ISO/ASTM 52907; AMS 7002", 1, "powder lot", route="spec acceptance", rate="R-POWDER", days=(5, 20),
     where="BYU+outside", lab="BYU: SEM, ICP-MS, SEM image PSD (and the BYU atomizer makes the powder); outside: O, laser PSD, flow",
-    source="ASTM-F42; BYU-EQUIP")
+    source="ASTM-F42; BYU-EQUIP; DAL-480",
+    notes="The 319-type alloy is the Al-Si-Cu bar an outside academic group sends the lab to atomize (DAL issue 480, PR 481).")
 add(P, "P6-P01", "process", "process", "G2", "", "FT-1 machine qualification: laser power, spot, scanner calibration, artifacts",
     "NASA-STD-6033 (scaled to class); ISO/ASTM 52941; ISO/ASTM 52902", 1, "machine", route="machine qualification", cost=(3000, 15000),
     method="estimate: BYU labor and instruments, two artifact builds (judgment)", days=(10, 30), where="BYU", lab="FT-1 desktop LPBF (DAL PR 294)",

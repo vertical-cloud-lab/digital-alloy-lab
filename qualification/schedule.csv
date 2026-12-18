@@ -79,8 +79,7 @@ P3-fuelnozzle,P3-T11,part,G4,"Burst test of three tips (the greatest of 1.15x ma
 P3-fuelnozzle,P3-T06,part,G4,Component vibration endurance on a shaker,155,170,285,312,415,455,False,False,False
 P3-fuelnozzle,P3-T07,part,G4,"Combustor rig: ignition, lean blowout, emissions, pattern factor",155,215,285,405,415,595,True,True,True
 P3-fuelnozzle,P3-T08,part,G4,Fuel coking and thermal cycling durability rig,155,215,285,405,415,595,False,False,False
-P3-fuelnozzle,P3-T09,part,G4,"Engine tests: 150-h endurance (25 x 6-h sequence), initial maintenance inspection test, teardown",215,335,405,648,595,960,True,True,True
-P3-fuelnozzle,P3-T10,part,G5,FAA compliance findings and production approval of the AM process,335,395,648,768,960,1140,True,True,True
+P3-fuelnozzle,P3-T10,part,G5,"FAA compliance findings on the part's material, process and component tests, and production approval of the AM process",215,275,405,525,595,775,True,True,True
 P4-pylonbracket,P4-M01,material,G1,Powder lot acceptance,0,10,0,18,0,25,False,False,False
 P4-pylonbracket,P4-P01,process,G2,Machine qualification and supplier approval (Nadcap and airframer audit),0,30,0,60,0,90,True,True,True
 P4-pylonbracket,P4-P02,process,G2,"Process qualification builds (frozen parameters, key process parameters identified)",30,50,60,95,90,140,True,True,True
@@ -113,7 +112,7 @@ P5-kickbracket,P5-T03,part,G4,Durability test of the bracket (only if the part c
 P5-kickbracket,P5-T04,part,G5,"Engineering authority approval of the AM spare (part category, CSI screening, disposition)",85,115,182,258,280,400,True,True,True
 P5-kickbracket,P5-T05,part,G5,Trial installation on one aircraft and in-service monitoring until it returns to depot,115,480,258,1535,400,2590,True,True,True
 P5-kickbracket,P5-T06,part,G5,"Fleet release: technical order change, installed on every F-22 at its depot visit",480,510,1535,1595,2590,2680,True,True,True
-P6-horn,P6-M01,material,G1,"Powder lot acceptance (AlSi10Mg; or DAL's 319-type alloy, issue 279)",0,5,0,12,0,20,False,False,False
+P6-horn,P6-M01,material,G1,"Powder lot acceptance (AlSi10Mg; or 319-type Al-Si-Cu, issue 480)",0,5,0,12,0,20,False,False,False
 P6-horn,P6-P01,process,G2,"FT-1 machine qualification: laser power, spot, scanner calibration, artifacts",0,10,0,20,0,30,True,True,True
 P6-horn,P6-P02,process,G2,"QMP-C and parameter lock for thin features (0.28 mm teeth, 0.56 mm slots), 2 tensile witnesses per build",10,15,20,32,30,50,True,True,True
 P6-horn,P6-P03,process,G2,Stress relief (ASTM F3318 condition) of builds,15,17,32,38,50,60,True,True,True
