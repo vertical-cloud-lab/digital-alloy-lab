@@ -59,6 +59,9 @@ aluminum lines: the [Riptide UUV tail section's end plate, hub and wall](riptide
 (a development part; 108 x 11 x 47 mm, in several pieces because the cut crosses the hollow volute) and the
 [HMAS *Broome* camlock's coupler wall](ran-armidale-hmas-broome-camlock-fitting/print/coupler-half-profile-108x47.png)
 (cold-sprayed 6061, pressure-tested and used by the crew on a fire pump; 108 x 11 x 26 mm, to print in AlSi10Mg).
+A later cut in the same run adds the [Wärtsilä engine-pump impeller's lattice zone](slm-wartsila-in718-lattice-engine-pump-impeller/print/lattice-zone-slab-70x40.png)
+(IN718, run more than 500 h in a laboratory engine; 70 x 40 x 11 mm, axial struts between 1.5 mm skins, open at the
+cut sides so the powder can get out). The impeller is grade D, so the slab tests the feature, not the part's size.
 
 ## Why these ten
 

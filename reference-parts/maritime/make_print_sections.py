@@ -128,6 +128,12 @@ SECTIONS = {
          "of the hose shank of the 50 mm Type C camlock sprayed in 6061 aboard an Armidale-class boat; printed in "
          "AlSi10Mg it compares FT-1's aluminum with the cold-sprayed part"),
     ],
+    "slm-wartsila-in718-lattice-engine-pump-impeller": [
+        ("lattice-zone-slab-70x40", "box", dict(x0=30, x1=100, y0=-20, y1=20, z0=1.5, z1=12.5), 1.0,
+         "an 11 mm slab of the back disc at full size: the lattice cavity spanned by 3 mm axial struts on three rings, "
+         "between skins trimmed to 1.5 mm to fit T3's 11 mm, and opened at the two cut sides so the powder can get out; "
+         "tests IN718 struts and thin skins over a cavity, as in the Wärtsilä impeller"),
+    ],
     "lpd22-elemx-low-pressure-air-test-fitting": [
         ("whole-part-0.75x", "whole", {}, 0.75,
          "the whole fitting at 0.75x, laid on its side: nose, groove, collar and hex of a part printed aboard USS San Diego"),

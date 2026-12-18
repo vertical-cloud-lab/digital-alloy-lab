@@ -1,0 +1,30 @@
+{
+ "slug": "slm-wartsila-in718-lattice-engine-pump-impeller",
+ "piece": "lattice-zone-slab-70x40",
+ "scale": 1.0,
+ "tests": "an 11 mm slab of the back disc at full size: the lattice cavity spanned by 3 mm axial struts on three rings, between skins trimmed to 1.5 mm to fit T3's 11 mm, and opened at the two cut sides so the powder can get out; tests IN718 struts and thin skins over a cavity, as in the W\u00e4rtsil\u00e4 impeller",
+ "extent_mm": [
+  70.0,
+  40.0,
+  11.0
+ ],
+ "volume_mm3": 14672.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 30,
+  "x1": 100,
+  "y0": -20,
+  "y1": 20,
+  "z0": 1.5,
+  "z1": 12.5
+ }
+}
