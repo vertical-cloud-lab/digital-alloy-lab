@@ -20,10 +20,10 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 **Status (2026-12-18):**
 
 - **Catalog:** 240 products: 116 spine, 26 knee, 25 foot and ankle, 22 hip, 19 sacroiliac joint, 11 shoulder, 10 cranio-maxillofacial, 5 pelvic reconstruction, and 6 others (cranial, limb salvage, thorax, trauma).
-- **Reconstructions:** all 240, graded 101 B, 16 C, 123 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
+- **Reconstructions:** all 240, graded 104 B, 18 C, 118 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
   publishes CAD for these implants, so there are no A grades.
 - **Lattices:** 36 products have a solved lattice and a full-scale FT-1 lattice coupon.
-- **FT-1:** 133 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
+- **FT-1:** 131 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
   are 117 pieces from 115 parts in all.
 - **Write-ups:** [`PRINT_FIRST.md`](PRINT_FIRST.md) and [`ANCHORS.md`](ANCHORS.md).
 - **STEP and STL files:** in the zip on the draft release [`reference-parts-medical-implants`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-92e0eee20072f379b02e).
