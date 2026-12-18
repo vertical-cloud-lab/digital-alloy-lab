@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 3, D 60.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 5, D 58.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -401,6 +401,14 @@ Sources: [S1](https://doi.org/10.1016/j.ijhydene.2017.04.100) Additive manufactu
 
 3 parts.
 
+### Sandia fractal-like CSP receiver prototype, 45 degree offset tubes (IN718, LPBF, 5 cm tall)
+
+[<img src="sandia-fractal-csp-receiver-prototypes/render.png" width="640" alt="render of sandia-fractal-csp-receiver-prototypes">](sandia-fractal-csp-receiver-prototypes/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · IN718 · 44 × 20 × 50 mm · FT-1: 0.55x on T3 · status: rig test (on-sun tests by 2015) · [`sandia-fractal-csp-receiver-prototypes/`](sandia-fractal-csp-receiver-prototypes/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.2172/1431480) Fractal-like materials design with optimized radiative properties for high-efficiency sola · [S2](https://www.osti.gov/biblio/1263966) Coupled optical-thermal-fluid and structural analyses of novel light-trapping tubular pane · [S3](https://doi.org/10.1117/12.2186647) Testing and optical modeling of novel concentrating solar receiver geometries to increase  · [S4](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+
 ### CMU/UC Davis micro-pin-array sCO2 solar receiver panel (Haynes 282, LPBF)
 
 [<img src="cmu-ucdavis-micro-pin-sco2-receiver-panel/render.png" width="640" alt="render of cmu-ucdavis-micro-pin-sco2-receiver-panel">](cmu-ucdavis-micro-pin-sco2-receiver-panel/RECONSTRUCTION.md)
@@ -416,14 +424,6 @@ Sources: [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature sear
 **Grade D** · metal AM (process proprietary) · Haynes 282 · 72 × 72 × 42 mm · FT-1: 0.36x on D40 · status: development (turbine test pending, 2025) · [`uw-madison-30kw-am-sco2-turbine/`](uw-madison-30kw-am-sco2-turbine/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1115/1.4069021) Experimental validation of a high-temperature test facility for future additive manufactur · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
-
-### Sandia fractal-like CSP receiver prototype, offset-tubes variant (IN718, LPBF, 5 cm tall)
-
-[<img src="sandia-fractal-csp-receiver-prototypes/render.png" width="640" alt="render of sandia-fractal-csp-receiver-prototypes">](sandia-fractal-csp-receiver-prototypes/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · IN718 · 56 × 22 × 50 mm · FT-1: 0.5x on T3 · status: rig test (on-sun tests by 2015) · [`sandia-fractal-csp-receiver-prototypes/`](sandia-fractal-csp-receiver-prototypes/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1117/12.2186647) Testing and optical modeling of novel concentrating solar receiver geometries to increase  · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Compact heat exchangers
@@ -488,6 +488,14 @@ Sources: [S1](https://doi.org/10.2172/1888139) Geothermal additive manufacturing
 
 3 parts.
 
+### EPRI/SRP wicket gate: wire-arc DED leaf printed onto a forged 316L bar (replaces a CF3M casting)
+
+[<img src="epri-srp-convergent-ded-wicket-gate/render.png" width="640" alt="render of epri-srp-convergent-ded-wicket-gate">](epri-srp-convergent-ded-wicket-gate/RECONSTRUCTION.md)
+
+**Grade C** · Wire arc DED, convergent with forged bar · 316L · 1309 × 122 × 457 mm · FT-1: 0.084x on T3 · status: installed (2025 outage; article February 2026) · [`epri-srp-convergent-ded-wicket-gate/`](epri-srp-convergent-ded-wicket-gate/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-the-potential-of-large-area-ded-3d-printing/) How EPRI's convergent approach proves the potential of large-area DED 3D printing
+
 ### Andritz MicroGuss Pelton runner for Sy-Sima, 5,020 mm (WAAM buckets on a forged disc)
 
 [<img src="andritz-microguss-waam-pelton-runner-sy-sima/render.png" width="640" alt="render of andritz-microguss-waam-pelton-runner-sy-sima">](andritz-microguss-waam-pelton-runner-sy-sima/RECONSTRUCTION.md)
@@ -503,14 +511,6 @@ Sources: [S1](https://www.andritz.com/hydro-en/hydronews/hn33/sy-sima-norway) Sy
 **Grade D** · Robotic wire arc AM, then machining · 420 stainless · 4577 × 4574 × 2440 mm · FT-1: 0.0061x on D40 · status: development (September 2024 announcement) · [`ornl-tva-rapid-runners-francis-runners/`](ornl-tva-rapid-runners-francis-runners/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.ornl.gov/news/novel-ornl-led-manufacturing-effort-focuses-large-parts-hydropower) Novel ORNL-led manufacturing effort focuses on large parts for clean energy in hydropower
-
-### EPRI/SRP wicket gate: wire-arc DED leaf printed onto a forged bar (CF3M stainless)
-
-[<img src="epri-srp-convergent-ded-wicket-gate/render.png" width="640" alt="render of epri-srp-convergent-ded-wicket-gate">](epri-srp-convergent-ded-wicket-gate/RECONSTRUCTION.md)
-
-**Grade D** · Wire arc DED, convergent with forged bar · 316L · 429 × 150 × 1000 mm · FT-1: 0.073x on T3 · status: installed (2025 outage; article February 2026) · [`epri-srp-convergent-ded-wicket-gate/`](epri-srp-convergent-ded-wicket-gate/RECONSTRUCTION.md)
-
-Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-the-potential-of-large-area-ded-3d-printing/) How EPRI's convergent approach proves the potential of large-area DED 3D printing
 
 
 ## Power-plant spares and repairs

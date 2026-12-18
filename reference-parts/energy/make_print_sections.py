@@ -50,8 +50,8 @@ SECTIONS = {
          "an 11 mm slab through the manifold and microchannel field at full size, open at both cut faces"),
     ],
     "sandia-fractal-csp-receiver-prototypes": [
-        ("tube-slice-11mm", "box", dict(x0=-29, x1=29, y0=-8, y1=15, z0=20, z1=31), 1.0,
-         "an 11 mm slice of the light-trapping tube rows at full size"),
+        ("tube-slice-11mm", "box", dict(x0=-23, x1=23, y0=-7, y1=15, z0=20, z1=31), 1.0,
+         "an 11 mm slice of the five light-trapping tubes at full size"),
     ],
     "mcgill-nrc-premix-micromix-h2-injector-array": [
         ("one-injector-24mm", "box", dict(x0=-12, x1=12, y0=-12, y1=12, z0=-0.5, z1=14.5), 1.0,
