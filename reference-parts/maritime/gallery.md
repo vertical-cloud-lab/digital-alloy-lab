@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-106 reconstructions of the 106 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+108 reconstructions of the 108 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 4, C 34, D 68.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 4, C 34, D 70.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -613,7 +613,7 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 ## hull-deck
 
-15 parts.
+17 parts.
 
 ### Copper-nickel deck drain assembly, Virginia-class submarine Oklahoma (SSN 802), Newport News Shipbuilding
 
@@ -670,6 +670,14 @@ Sources: [S1](https://nmis.scot/what-we-do/case-studies/marilight2advancingsusta
 **Grade D** · Laser powder bed fusion [S4] · 316L · 70 × 45 × 55 mm · FT-1: 0.33x on D40 · status: Installed on two ships; provisioned [S1] · regulator: NAVSEA · [`nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/`](nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award) NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award · [S2](https://3dprintingindustry.com/news/interview-why-3d-printing-is-poised-to-accelerate-u-s-navy-shipbuilding-240965/) Interview: why 3D printing is poised to accelerate US Navy shipbuilding · [S3](https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/) NSWCPD honors employees at third quarter awards ceremony · [S4](https://news.usni.org/?p=123296) The Navy's Big 3-D Printing Bet
+
+### Forward organiser of the wing sail's control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave organiser, size est.)
+
+[<img src="apworks-oracle-team-usa-scalmalloy-forward-organiser/render.png" width="640" alt="render of apworks-oracle-team-usa-scalmalloy-forward-organiser">](apworks-oracle-team-usa-scalmalloy-forward-organiser/RECONSTRUCTION.md)
+
+**Grade D** · LPBF (est.; S1 says metal AM) [S1] · Scalmalloy · 110 × 60 × 55 mm · FT-1: 0.27x on D40 · status: Made for the team's 2017 campaign; shown at the Mariners' Mu · regulator: none stated (America's Cup Class rule) · [`apworks-oracle-team-usa-scalmalloy-forward-organiser/`](apworks-oracle-team-usa-scalmalloy-forward-organiser/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.metal-am.com/additively-manufactured-apworks-part-goes-display-americas-cup-exhibition/) Additively manufactured APWorks part goes on display at America's Cup exhibition
 
 ### Foil flap fairing, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical thin curved fairing strip, size est.)
 
@@ -734,6 +742,14 @@ Sources: [S1](https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-p
 **Grade D** · Cold spray repair [S1] · AISI 4340 · 6000 × 800 × 800 mm · FT-1: 0.014x on T3 · status: Repair completed in April 2023 [S1][S2] · regulator: NAVSEA · [`swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray/`](swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.navsea.navy.mil/Media/News/Article-View/Article/3496074/cold-spray-repair-process/) Cold Spray Repair Process · [S2](https://ncms.org/?p=48845) NCMS for NAVSEA 05T, cold spray repair of both Essex rudder stocks
+
+### Mainsail pulley (mainsheet block), Italy's Nacra 17 at Paris 2024: grade 23 titanium by PBF (typical dinghy block, size est.)
+
+[<img src="trentino-sviluppo-nacra17-ti64-mainsheet-pulley/render.png" width="640" alt="render of trentino-sviluppo-nacra17-ti64-mainsheet-pulley">](trentino-sviluppo-nacra17-ti64-mainsheet-pulley/RECONSTRUCTION.md)
+
+**Grade D** · Metal powder bed fusion; supports generated automatically (M · Ti-6Al-4V · 55 × 18 × 85 mm · FT-1: 0.61x on T3 · status: Raced at Paris 2024, where the crew won gold [S1] · regulator: none stated (Nacra 17 class rules, World Sailing) · [`trentino-sviluppo-nacra17-ti64-mainsheet-pulley/`](trentino-sviluppo-nacra17-ti64-mainsheet-pulley/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.materialise.com/en/inspiration/cases/am-automation-software-paris-olympics-sailing-gold-medal) AM automation software helps sailing team win gold at the Paris Olympics (case study)
 
 
 ## electrical-sensors
