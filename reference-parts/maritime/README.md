@@ -414,8 +414,9 @@ and deck gear, and fixed two mesh problems:
   Ramén Valves' titanium control valves (now under *Screened out*), Aidro's valves (the HD3-AMES valve is cataloged),
   and two polymer items (the Green Ship of the Future pilot's printed knobs and caps, and Wärtsilä's carbon-fiber
   cylinder-liner assembly tool). The Ramén passage was checked in the review it came from (Tang et al. 2026,
-  [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596)) and on Ramén's own page; the polymer items are as the
-  answer reports them.
+  [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596)) and on Ramén's own page, and the two polymer items in
+  the 2020 review behind them ([doi:10.3390/machines8040084](https://doi.org/10.3390/machines8040084)): nine FDM printers
+  on six ships and two rigs (2016 to 2018), and a Markforged tool reinforced with continuous carbon fiber (2019).
 - **Web searches** (retry of the fifth attempt). Repair shops were searched by name: LaserBond, Hardchrome, Goltens,
   Damen, Wilhelmsen, KIMI, Gall & Seitz, WWG Engineering, Laser Cladding Singapore, Laser Cladding Venture, Stork and
   DCS Group. Other searches covered MarineShaft's remaining Ship Technology notes, searches in Dutch, German, Chinese
