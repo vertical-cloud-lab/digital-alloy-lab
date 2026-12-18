@@ -274,6 +274,13 @@ found:
 
 It found no printed part for any arc heater or arc jet facility.
 
+**Two hypersonic rows found by web search instead** (2026-12-18), both catalog-only under the weapons rule:
+- Orbital ATK's scramjet combustor, made by powder bed fusion and run for 20 days at NASA Langley (announced
+  January 2016). Northrop Grumman, which bought Orbital ATK, lists it as its first printed scramjet combustor;
+- the payload test vehicle that KCNSC's New Mexico Operations printed for Los Alamos's ReDX suborbital flight test
+  (flown June 13, 2025). The story says only that the bodies it stands in for are usually forged, so its metal is
+  inferred.
+
 **University, laboratory and consortium reports.** The `edison/research-built-parts/` search (2026-12-18) read
 theses, dissertations and DTIC, ORNL, ARL, GVSC, NCMS and America Makes reports for land-system parts that were
 built and then tested or installed, with this catalog's 94 parts as a skip list. It found no new part: every part
