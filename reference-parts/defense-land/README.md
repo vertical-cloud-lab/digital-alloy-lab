@@ -129,10 +129,11 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 
 Every model's STEP and STL, and every print piece's STEP and STL, are in one zip on this repository's draft release
 **`reference-parts-defense-land`**: [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases).
-The release is a draft, so it is visible to repository members until it is published. Inside the zip, everything
+The release is a draft, so only repository members can see it until it is published. Inside the zip, everything
 sits under `reference-parts-defense-land/`, with paths matching this folder (`<slug>/<slug>.step`,
 `<slug>/print/<piece>.stl`). [`RELEASE_MANIFEST.csv`](RELEASE_MANIFEST.csv) lists every file with its size and
-sha256. To rebuild locally instead, use CadQuery 2.8:
+sha256. Every STL is closed (each edge is shared by exactly two triangles), as slicers expect; `_lib/refpart.py`
+checks this when it exports. To rebuild locally instead, use CadQuery 2.8:
 
 ```bash
 python _lib/runbuild.py <slug>            # one part (or several slugs); writes STEP, STL, render, part.yaml
@@ -277,7 +278,9 @@ ElemX parts, printed aboard USS Essex, belong to the maritime field (574).
 
 **Other finds left out.** The topic searches in `edison/` also turned up these, each left out for the reason given:
 - **Polymer prints:** a light tactical vehicle's brake-fluid reservoir (a 2026 University of Defence case study),
-  and the 101st Airborne Division's swing-arm machine-gun mount for the Infantry Squad Vehicle (an ABS fit check);
+  the 101st Airborne Division's swing-arm machine-gun mount for the Infantry Squad Vehicle (an ABS fit check), and
+  ground-vehicle replacement parts that GVSC tested and approved in ARL's dual-polymer filament, none of them named
+  ([army.mil, November 2026](https://www.army.mil/article/297046));
 - **Not printed:** the 101st Airborne's M252 baseplate locking mechanism, reverse engineered and machined from
   billet aluminum;
 - **No individual part named:**
