@@ -57,6 +57,8 @@ STEP and STL files are not committed (they would push this folder past its size 
 of this repository. A draft is visible only to the repository's maintainers; once published, the release moves to
 [`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
 The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
+The current zip (2026-12-18) holds all 49 parts and the pieces of 45: 190 files, 134 MB zipped, sha256
+`142f091d46b0d8c97fd0e719bf12a03d96c72187ebe6097a28c189079705c761`.
 
 ## Where the tools came from
 
@@ -65,7 +67,8 @@ The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.s
 [aerospace-am-reference-parts at `561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/561a5fa56a93718f6a9e7147e54f46e1080f60ee)
 (2026-12-14). The changes are small and keep the formats compatible: fusion system categories and material keywords,
 fusion alloy densities, two catalog columns appended at the end, `RECONSTRUCTION.md` pointing to the release zip for
-STEP and STL, and the ranking's status and material scores adapted to fusion. Three changes came with the gyroid parts:
+STEP and STL, the ranking's status and material scores adapted to fusion, and the `certification` column shown as
+the qualification route. Three changes came with the gyroid parts:
 `refpart._section` drops the STL triangulation before its boolean cut (which kept large lofted parts under the 3 GB
 build cap), and `make_print_sections.py` takes a `hook` piece kind that calls the part's `pieces.py`, glues pieces
 made of touching solids into one watertight solid, and reads an `angtol` per piece for coarser STL meshes.
@@ -89,6 +92,7 @@ Fusion requirements go in the aerospace columns as follows (the markdown relabel
 | coolant pressure | `req_pressure` |
 | coolant type, temperature, pressure and velocity; vacuum, plasma, tritium, liquid metal | `fluids` |
 | exposure or service in a fusion device | `flight_history` (shown as "In-device history") |
+| qualification route: a formal certification where one exists, otherwise the tests that accepted the part | `certification` (shown as "Certification / qualification route") |
 | system | `system_category`: `divertor`, `first-wall`, `blanket`, `vacuum-vessel`, `magnet`, `heating`, `diagnostics`, `fueling`, `inertial` |
 
 ## Regulators

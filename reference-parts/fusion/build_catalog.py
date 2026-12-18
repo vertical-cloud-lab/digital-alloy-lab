@@ -28,7 +28,7 @@ FIELDS = [
     ("build_orientation", "Build orientation"), ("parts_replaced", "Parts replaced"), ("savings", "Savings"),
     ("req_temperature", "Temperature"), ("req_pressure", "Pressure"), ("req_loads", "Loads (heat flux, EM, neutron dose)"),
     ("req_fatigue_life", "Fatigue / life"), ("req_vibration", "Vibration / transients"), ("fluids", "Coolant and environment"),
-    ("certification", "Certification"), ("standards", "Standards / specs"), ("test_history", "Test history"),
+    ("certification", "Certification / qualification route"), ("standards", "Standards / specs"), ("test_history", "Test history"),
     ("flight_history", "In-device history"), ("qual_data", "Qualification data (allowables, NDE, tensile, fatigue)"),
     ("status", "Status"), ("geometry_evidence", "Geometry evidence"), ("notes", "Notes"),
 ]
