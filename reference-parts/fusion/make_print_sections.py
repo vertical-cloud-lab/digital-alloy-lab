@@ -175,6 +175,11 @@ SECTIONS = {
         ("frame-arc-11mm", "box", dict(x0=35, x1=58.5, y0=-25, y1=25, z0=4.6, z1=15.6), 1.0,
          "a 50 mm arc of the steel/titanium frame with its trench, full size, in 316L (one of the original alloys)"),
     ],
+    "west-ornl-am-grcop42-actively-cooled-probe-head": [
+        ("axial-slab-11mm", "box", dict(x0=-5.5, x1=5.5, y0=-21, y1=21, z0=-1, z1=101), 1.0,
+         "an 11 mm slab through the axis, laid on its cut face: both 1.5 mm walls, the 11.5 mm edge radius and end "
+         "face, and the central tube with its 4 mm impingement gap and two webs, full size; GRCop-42 in the original"),
+    ],
     "type-one-hts-stellarator-coil-printed-radial-plates": [
         ("ring-slab-11mm", "box", dict(x0=-41, x1=41, y0=-5.5, y1=5.5, z0=13, z1=40.25), 1.0,
          "an 11 mm slab across the lower plate's ring at the middle of the straight side: both cable grooves, the "

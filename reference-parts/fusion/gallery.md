@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real fusion metal-AM parts
 
-38 reconstructions of the 38 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+39 reconstructions of the 39 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 9, C 11, D 18.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 9, C 12, D 18.
 
 **FT-1:** 5 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -290,7 +290,7 @@ Sources: [S1](https://doi.org/10.18429/jacow-ipac2023-thpm024) Laser powder bed 
 
 ## diagnostics
 
-5 parts.
+6 parts.
 
 ### DIII-D high-field-side reflectometer: LPBF GRCop-84 double-ridged horn antenna (41.5 mm version)
 
@@ -315,6 +315,14 @@ Sources: [S1](https://nifs-repository.repo.nii.ac.jp/record/11604/files/13439_Re
 **Grade C** · Metal 3D printing, process not stated (likely LPBF, est.) [S · Inconel (grade not stated) · 166 × 48 × 50 mm · FT-1: 0.23x on T3 · status: installed (LLAMA in operation since 2019; ALPACA installed 2 · [`diii-d-llama-am-inconel-septum-and-shutter/`](diii-d-llama-am-inconel-septum-and-shutter/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1063/5.0024115) A 1D Lyman-alpha profile camera for plasma edge neutral studies on the DIII-D tokamak (Rev · [S2](https://doi.org/10.1063/5.0219488) Upgrade of the Lyman-alpha diagnostic system on DIII-D for main chamber edge neutral studi
+
+### WEST long-pulse reciprocating collector probe: water-cooled AM head (2023 design dimensions; printed in GRCop-42 with a W coating by 2025)
+
+[<img src="west-ornl-am-grcop42-actively-cooled-probe-head/render.png" width="640" alt="render of west-ornl-am-grcop42-actively-cooled-probe-head">](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
+
+**Grade C** · Additive manufacturing [S1][S2]; specific process not stated · GRCop-42 · 40 × 40 × 100 mm · FT-1: 0.34x on D40 · status: Manufactured (probe end in AM GRCop-42 with W coating) and i · [`west-ornl-am-grcop42-actively-cooled-probe-head/`](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.osti.gov/biblio/2438961) Design and analysis of actively-cooled, edge-transport diagnostic for long-pulsed operatio · [S2](https://meetings-archive.aps.org/dpp/2025/bo05/10) Tungsten coatings on an actively-cooled, additively-manufactured, reciprocating probe in t
 
 ### Wendelstein 7-X manometer support tube ('plugin') made by SLM with integral cooling pipes (envelope)
 
