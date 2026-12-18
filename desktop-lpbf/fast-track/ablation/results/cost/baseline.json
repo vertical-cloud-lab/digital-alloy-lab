@@ -1,0 +1,11 @@
+{
+ "unique_parts": 446,
+ "pieces": 1943,
+ "pieces_with_spares": 2236,
+ "plan_rows_now_usd": 34000.97,
+ "plan_rows_later_usd": 24946.23,
+ "budget_now_total_usd": 34950.98,
+ "budget_now_hardware_usd": 34000.97,
+ "budget_later_hardware_usd": 24946.23,
+ "assembly_h_estimate": 134.0
+}

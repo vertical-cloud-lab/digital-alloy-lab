@@ -1,0 +1,84 @@
+{
+ "t3|one_sided": {
+  "recoat_s": 5.68195643588937,
+  "stroke_mm": 140.5,
+  "segments": {
+   "return": 1.455,
+   "plate down": 0.0245,
+   "settle": 0.1,
+   "vibrator lead": 0.05,
+   "spread": 3.5525,
+   "host": 0.5
+  }
+ },
+ "t3|two_sided_layer0": {
+  "recoat_s": 4.226994897427832,
+  "stroke_mm": 140.5,
+  "segments": {
+   "plate down": 0.0245,
+   "settle": 0.1,
+   "vibrator lead": 0.05,
+   "spread": 3.5525,
+   "host": 0.5
+  }
+ },
+ "t3|two_sided_layer1": {
+  "recoat_s": 4.226994897427832,
+  "stroke_mm": 140.5,
+  "segments": {
+   "plate down": 0.0245,
+   "settle": 0.1,
+   "vibrator lead": 0.05,
+   "spread": 3.5525,
+   "host": 0.5
+  }
+ },
+ "t3|summary": {
+  "one_s": 5.68195643588937,
+  "two_s": 4.226994897427832,
+  "saved_s": 1.4549615384615384,
+  "return_s": 1.455,
+  "return_share": 0.25607376902956763
+ },
+ "d40|one_sided": {
+  "recoat_s": 3.423879512812447,
+  "stroke_mm": 66.6,
+  "segments": {
+   "return": 0.7444,
+   "plate down": 0.0245,
+   "settle": 0.1,
+   "vibrator pulse + choke": 0.35,
+   "spread": 1.705,
+   "host": 0.5
+  }
+ },
+ "d40|two_sided_layer0": {
+  "recoat_s": 2.6794948974278316,
+  "stroke_mm": 66.6,
+  "segments": {
+   "plate down": 0.0245,
+   "settle": 0.1,
+   "vibrator pulse + choke": 0.35,
+   "spread": 1.705,
+   "host": 0.5
+  }
+ },
+ "d40|two_sided_layer1": {
+  "recoat_s": 2.6794948974278316,
+  "stroke_mm": 66.6,
+  "segments": {
+   "plate down": 0.0245,
+   "settle": 0.1,
+   "vibrator pulse + choke": 0.35,
+   "spread": 1.705,
+   "host": 0.5
+  }
+ },
+ "d40|summary": {
+  "one_s": 3.423879512812447,
+  "two_s": 2.6794948974278316,
+  "saved_s": 0.7443846153846154,
+  "return_s": 0.7444,
+  "return_share": 0.21741419264737327
+ }
+}

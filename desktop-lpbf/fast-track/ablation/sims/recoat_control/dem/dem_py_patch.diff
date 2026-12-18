@@ -1,0 +1,8 @@
+--- repo/desktop-lpbf/analysis/powder/deposit/dem.py (issue 502 branch 0017b399)
++++ same file, run copy on ORC ($ABL_RUN/dem/repo)
+-MU_PP = 0.50
+-MU_PW = 0.40
++MU_PP = float(os.environ.get('DEM_MU_PP', 0.50))
++MU_PW = float(os.environ.get('DEM_MU_PW', 0.40))
+-    return 5.0e10 * math.sqrt(E / 1.0e6) / l ** 2
++    return float(os.environ.get('DEM_ETA_SCALE', 1.0)) * 5.0e10 * math.sqrt(E / 1.0e6) / l ** 2

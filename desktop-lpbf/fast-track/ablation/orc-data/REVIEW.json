@@ -1,0 +1,7 @@
+{
+ "publish": true,
+ "manifest_sha256": "49a50f17f3656735b443ba5401f2ab4dacbb68e5bb7d4b8393723a8a02184452",
+ "summary": "Issue 558 (FT-1 ablation study on BYU ORC), the committed folders results, sims, model, orc, figures, data of desktop-lpbf/fast-track/ablation (6 tars, 199 files, 28,446,720 bytes). Checked on the runner over a git-archive export of HEAD, every file and every member of the committed tar.gz files: the ORC username, the login hostname and its short name, the numeric uid in uid and /run/user forms, /run/user paths, absolute home and nobackup paths, and e-mail addresses: no hits. Content is simulation output, summary tables, figures, scripts and job records (PROVENANCE.json with job ids, node partitions, commits and sha256): no credentials, personal information, partner prices or private-source text. Paths appear only as ~/... . Prices are plan-row estimates already public in this repo. Cluster partition names (m12, m9g, physics2) remain.",
+ "reviewed_utc": "2026-12-18T06:23:48Z",
+ "reviewer": "Claude Code session, run 50184435306 (issue 558)"
+}
