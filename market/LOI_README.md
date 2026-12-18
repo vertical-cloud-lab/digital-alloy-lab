@@ -66,53 +66,51 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 ## What the research found
 
-- **P1:** no Utah injector maker; the nearest are Ursa Major, Sierra Space (which sells hot-fire time on cells set up
-  for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale injectors
-  in Utah. The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Stoke, Blue Origin) print
-  in-house, so they rank low. NASA's own tests make the case for new injector alloys: an Inconel 625 injector eroded
-  heavily after 10 starts, while printed GRX-810 ones ran up to 84 (Jun 2026).
+- **P1:** no Utah injector maker was found. The nearest are Ursa Major, Sierra Space (which sells LOX and hydrogen
+  hot-fire time) and Agile in Colorado; USU's Propulsion Research Laboratory could test subscale injectors in Utah.
+  The national engine makers (Rocket Lab, Rocketdyne, Firefly, Relativity, Stoke, Blue Origin) print in-house, so
+  they rank low. NASA's own tests make the case for new injector alloys: an Inconel 625 injector eroded heavily after
+  10 starts, while printed GRX-810 ones ran up to 84 (Jun 2026).
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about. Nationally, Moog has printed and
   tested a titanium tank with its diaphragm built in (no flight announced).
-- **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, Woodward
-  builds nozzles in Michigan, and Boom (Denver) rig-tests its own prototype nozzle for an engine whose technology
-  also drives its 42 MW Superpower turbine. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's
-  printed tips, and Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
+- **P3:** Beehive prints fuel nozzles into its turbojets' center frame, and Boom (Denver) rig-tests its own prototype
+  nozzle; Williams uses a slinger nozzle, and Woodward builds nozzles in Michigan. Nationally, AA TECH (Parker and
+  GE) builds LEAP nozzles around GE's printed tips, and Solar Turbines engine-tested an interchangeable printed
+  injector (2024).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still does. Utah's titanium
   shops form and machine; Wichita State's NIAR leads the L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is at Hill: the F-22 depot, the program office's leads and RAPID. KIHOMAC (Layton) and Kitco
   Defense (Provo) make parts for aging aircraft without printing; Kitco works the Air Force's source-approval route.
   The other two Air Force depots, Oklahoma City and Warner Robins, print parts too, but for other fleets.
-- **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and the horn's
-  designers (CU) and testers (NIST) are nearby. The band flies in volume: Tomorrow.io has launched 15 of 18
-  TROPICS-derived sounders with channels near 118.75 GHz. For NASA's INCUS radars, JPL chose a one-piece cast feed
-  over Custom Microwave's printed AlSi10Mg horns (2025), for less mass and no fasteners: a one-piece print with fine
-  surfaces is what to show.
+- **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and its designers (CU)
+  and testers (NIST) are nearby. Tomorrow.io has launched 15 of 18 TROPICS-derived sounders with channels near 118.75
+  GHz. For NASA's INCUS radars, JPL chose a one-piece cast feed over Custom Microwave's printed AlSi10Mg horns
+  (2025), for less mass and no fasteners: a one-piece print with fine surfaces is what to show.
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
 - **Left out, with reasons:** SpaceX (prints Raptor 3 parts in-house on licensed Velo3D technology,
   [2024](https://www.metal-am.com/spacex-debuts-raptor-3-engine-further-enhanced-with-metal-additive-manufacturing/));
   York (electric propulsion), Impulse Space and Benchmark (no public printed tank); Sierra Turbines (nothing recent);
-  StandardAero and Delta TechOps (licensed LEAP shops outside the region; StandardAero's LEAP work is
+  StandardAero and Delta TechOps (LEAP shops outside the region; StandardAero's is
   [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network));
   Moog for P5 (its Utah site
   [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html)); Spire (no
-  channel near 118 GHz); and buyers and makers outside the US (Thomas Keating; Golden Devices, whose cast feed won
-  INCUS; Safran, CFM's other parent, and the foreign LEAP shops; ESA; and thread 1's other makers abroad).
-- **Thread 1's other buyers, without a row** (they would get their part's e-mail): bus and satellite makers (Apex,
-  Millennium, Terran Orbital and Starfish Space for P2; Northrop Grumman, Lanteris, formerly Maxar, Boeing, and radar
+  channel near 118 GHz); and makers and buyers outside the US (Thomas Keating; Golden Devices, whose cast feed won
+  INCUS; Safran and the foreign LEAP shops; ESA; thread 1's other makers abroad).
+- **Thread 1's other buyers, without a row** (they get their part's e-mail): bus and satellite makers (Apex,
+  Millennium, Terran Orbital and Starfish Space for P2; Northrop Grumman, Lanteris (formerly Maxar), Boeing and radar
   and Earth-observation startups for P6), through which operators such as Viasat, Intelsat and SES buy; for P1,
-  L3Harris, which kept the RS-25 (Marshall's row covers NASA's test programs and RAMPT's RS-25 work), Northrop
-  Grumman (no printed injector work found), and Vaya Space, Vast and X-Bow (no link to the lab); the P5 primes and
-  the Navy and Army depots (other fleets or engines); and the bureaus Directed Manufacturing, Sintavia and
-  Carpenter Additive.
-- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines, GE Vernova, which sells a printed fuel
-  nozzle for 7E and 9E turbines, and Boom, whose 42 MW Superpower turbine shares its engine's technology, for power
+  L3Harris, which kept the RS-25 (Marshall's row covers RAMPT's RS-25 work), Northrop Grumman (no printed injector
+  work found), and Vaya Space, Vast and X-Bow (no link to the lab); the P5 primes and the Navy and Army depots (other
+  fleets or engines); and the bureaus Directed Manufacturing, Sintavia and Carpenter Additive.
+- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines, GE Vernova (which sells a printed nozzle
+  for 7E and 9E turbines) and Boom (its 42 MW Superpower turbine, built on its engine's technology) for power
   generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant Machinery (2024), for the Navy (#574)
   and fission (#576); Norsk Titanium, on a submarine contract (2026), for the Navy. Printed titanium implants cite
-  ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data would serve a medical wave too. The template fits
-  any part, so those threads can reuse it for their own letters.
+  ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data would serve a medical wave too. Those threads
+  can reuse the template.
 
 ## Alternates: keep the six anchors
 
