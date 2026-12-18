@@ -18,8 +18,10 @@ Each anchor is scored on five criteria (see score_anchors.py for the rule):
   engineering approval; 3 = an established route with predicates or a printed-part standard; 4 = a
   safety-critical route with part-by-part evidence; 5 = in-core, in-vessel or hot-section life evidence that
   takes years.
-- imw: organizations in the Intermountain West (UT, ID, CO, NV, AZ, NM, WY, MT) that a public source ties to
-  the part family. Plausible buyers without such a tie are listed under `imw_watch` and not counted.
+- imw: organizations in the Intermountain West (UT, ID, CO, NV, AZ, NM, WY, MT) that a public source ties to the
+  part family as a maker of the part, the plant, reactor or lab that installs it, or a research partner the field
+  file names. Hospitals and clinics that only use a finished device are not counted: every region has them, so they
+  don't separate the anchors. Plausible buyers without such a tie are listed under `imw_watch` and not counted.
 
 The representative part is the lead part the field names for the anchor; where it names several, the best-graded
 one in the anchor's own alloy; ties go to the first-named.
@@ -347,7 +349,10 @@ ANCHORS = [
         leverage=3, leverage_why="lighter or patient-matched instruments; low volume, high mix",
         lab_note="316L and 17-4PH; the gripper prints whole at full size on FT-1",
         qual_difficulty=1, qual_why="manual surgical instruments are class I and 510(k)-exempt",
-        imw=0, imw_names="", imw_sources="", imw_watch="none found",
+        imw=0, imw_names="", imw_sources="",
+        imw_watch="JawsTec, an Idaho service bureau whose marketing lists 17-4PH and medical device clients in "
+                  "Colorado, and Precision Additive (Englewood, Colorado), adding laser powder bed fusion; neither "
+                  "is tied to surgical instruments",
     ),
     dict(
         id="T3-vet-tta-cage", field="medical-instruments",

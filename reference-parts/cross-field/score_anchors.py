@@ -10,6 +10,7 @@ sources.json (the commit each field was read at). Outputs in anchors/:
 - sensitivity.csv     the six picks under each of the 10 weight changes
 - judgment_check.csv  the six picks when one anchor's leverage or qualification difficulty moves one step
 - value_check.csv     the six picks when one anchor's annual value moves to the low or high end of its range
+- buyer_check.csv     the six picks when one anchor gains one Intermountain West buyer
 - anchor_scores.png   weighted contributions per anchor, picks marked
 
 Rule. Each criterion becomes a sub-score from 0 to 1:
@@ -250,6 +251,25 @@ def main():
     print(f"value-end cases: {len(vcases)}, {len(vchanged)} change the picks")
     for v in vchanged:
         print("   ", v[0], v[1], "| dropped:", v[4], "| added:", v[5])
+
+    # buyers: give one anchor one more Intermountain West buyer, at base weights
+    bcases = []
+    for r in rows:
+        keep = r["s_buyers"]
+        r["s_buyers"] = min(r["imw"] + 1, 3) / 3
+        p = pick(ranking(score(rows, WEIGHTS)), field_of)
+        r["s_buyers"] = keep
+        bcases.append([r["id"], f"{r['imw']} -> {r['imw'] + 1}", " ".join(p),
+                       " ".join(sorted(set(base["picks"]) - set(p))),
+                       " ".join(sorted(set(p) - set(base["picks"])))])
+    with open(OUT / "buyer_check.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["anchor", "imw_buyers", "picks", "dropped", "added"])
+        w.writerows(bcases)
+    bchanged = [b for b in bcases if b[3]]
+    print(f"buyer cases: {len(bcases)}, {len(bchanged)} change the picks")
+    for b in bchanged:
+        print("   ", b[0], b[1], "| dropped:", b[3], "| added:", b[4])
 
     plot(order, base, in_picks)
     print("base picks:", base["picks"])

@@ -16,8 +16,8 @@ reconstruction reached grade A. 193 are grade B, 243 grade C and 494 grade D, an
 weapon parts and programs) were cataloged without a model. Of the 21 candidate anchors the field threads proposed,
 one stated rule picks six for the next wave: `E1-h2-burner`, `I1-interbody-cage`, `E2-cooled-vane`,
 `N2-irradiation-capsule`, `I3-patient-specific` and `N1-debris-filter`. The first five hold when any weight is
-halved or raised by half, when any judged input moves one step, and when any value moves to either end of its
-range. The sixth is a close call against
+halved or raised by half, when any judged input moves one step, when any value moves to either end of its range,
+and when any anchor gains a regional buyer. The sixth is a close call against
 `T3-vet-tta-cage`. [`ANCHORS_NEXT.md`](ANCHORS_NEXT.md) gives the reasons, what each next-wave thread needs, and a
 five-thread hand-off plan ready to post. It has not been posted.
 
@@ -30,7 +30,7 @@ five-thread hand-off plan ready to post. It has not been posted.
 | [`duplicates_reviewed.csv`](duplicates_reviewed.csv), [`duplicate_candidates.csv`](duplicate_candidates.csv) | parts that might be cataloged in two fields, and the decision on each |
 | [`views/`](views/) | four summary views, each a CSV and a PNG |
 | [`gallery/anchors_gallery.png`](gallery/anchors_gallery.png) | one isometric render for each of the 21 candidate anchors, one scale bar per size class |
-| [`anchors/`](anchors/) | the scoring of the 21: inputs with sources, scores, and the weight, judged-input and value checks, with a chart |
+| [`anchors/`](anchors/) | the scoring of the 21: inputs with sources, scores, and the weight, judged-input, value and buyer checks, with a chart |
 | [`ANCHORS_NEXT.md`](ANCHORS_NEXT.md) | the six picks, the rule and its checks, the gaps for the next wave, and the hand-off plan |
 | [`sources.json`](sources.json) | the branch and commit each catalog was read at |
 | `normalize.py`, `build_cross_field.py`, `views.py`, `anchor_inputs.py`, `score_anchors.py`, `gallery.py` | the scripts that make all of the above |

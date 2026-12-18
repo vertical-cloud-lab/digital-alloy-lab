@@ -43,7 +43,7 @@ How the six differ from #568's aerospace anchors:
 | Leverage | 0.20 | how much a new alloy or faster qualification would change the market, judged 1 to 5 from each field's "what a new alloy or faster qualification would change" section, then (score - 1) / 4 |
 | Lab fit | 0.25 | the mean of three parts, each 0 to 1: the alloy is in the lab's aluminum, steel, nickel or titanium work (1 or 0); FT-1 prints the representative part whole at full size (1), a full-size piece of it (0.5) or only a scaled copy (0), from the catalog's `ft1_class`; the field file says the atomizer can make the powder (1), hedges (0.5) or calls it the hard case (0), with the line linked |
 | Qualification ease | 0.15 | (5 - difficulty) / 4, where difficulty is judged 1 (no premarket review) to 5 (in-core, in-vessel or hot-section life evidence that takes years) |
-| Intermountain West buyers | 0.15 | min(n, 3) / 3, where n counts organizations in UT, ID, CO, NV, AZ, NM, WY or MT that a public source ties to the part family. Plausible buyers without such a tie are listed as `imw_watch` and not counted |
+| Intermountain West buyers | 0.15 | min(n, 3) / 3, where n counts organizations in UT, ID, CO, NV, AZ, NM, WY or MT that a public source ties to the part family as a maker of the part, the plant, reactor or lab that installs it, or a research partner the field file names. Hospitals and clinics that only use a finished device are not counted, since every region has them. Plausible buyers without such a tie are listed as `imw_watch` and not counted |
 
 **The picks.** Walk down the ranking and take each anchor unless its field already has two picks, until six are
 chosen. `E3-sour-valve-trim` ranks sixth but is energy's third, so `N1-debris-filter` (seventh) takes the slot.
@@ -116,6 +116,13 @@ then to the high end, one anchor at a time, at the base weights: 42 cases
 `D1-steel-tools` or `T2-steel-instrument` at the high end of its range replaces `N1`. `E2-cooled-vane` stays in even
 at the low end of its range ($100 million a year).
 
+### Do they hold when an anchor gains a buyer?
+
+The buyer counts are the least complete input, so each anchor in turn was given one more Intermountain West buyer
+([`anchors/buyer_check.csv`](anchors/buyer_check.csv)). Three of the 21 cases change the picks, again only the sixth
+slot: one more documented regional buyer for `D1-steel-tools` or `T2-steel-instrument` (both have none now), or a
+second one for `T3-vet-tta-cage`, would move it past `N1`. The letter-of-intent thread is the place to settle this.
+
 An earlier version of this rule judged lab fit on a 1 to 5 scale instead of computing it from the catalog and the
 field files. It gave the same top five, with `T3-vet-tta-cage` sixth instead of `N1`.
 
@@ -138,7 +145,7 @@ field files. It gave the same top five, with `T3-vet-tta-cage` sixth instead of 
 - **Titanium powder.** The implants file says the atomizer making titanium is "to be confirmed", so `I1` and `I3`
   start on commercial Ti-6Al-4V ELI powder.
 - **The buyer counts are thin.** No anchor has more than one organization in the region with a public tie to its part
-  family. The criterion separates 0 from 1, not 1 from 5.
+  family. The criterion separates 0 from 1, not 1 from 5, and it decides the sixth slot (see the buyer check above).
 
 ## What the next wave needs that the field threads didn't record
 
