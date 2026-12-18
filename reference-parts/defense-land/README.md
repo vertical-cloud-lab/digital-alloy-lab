@@ -149,10 +149,13 @@ say so explicitly, and the catalog records what is published and labels the rest
 
 **Allied land forces.** The `edison/allied-land-forces/` search covered 26 countries and NATO programs. Beyond
 the parts already cataloged (from Finland, Sweden, the UK, Australia, Germany, the Netherlands, Turkey and Ukraine,
-and GDELS's ASCOD), it found only WIWeB's legacy spares and two BAE Systems Hägglunds thesis builds. It found no
+and GDELS's ASCOD), it found only WIWeB's legacy spares and two BAE Systems Hägglunds theses. It found no
 public metal AM land-vehicle part for Canada, New Zealand, France, Italy, Spain, Belgium, Poland, the Czech
-Republic, the Baltic states, Denmark, Norway, Israel, Japan, South Korea, Singapore or India. Two things it found are left out:
+Republic, the Baltic states, Denmark, Norway, Israel, Japan, South Korea, Singapore or India. Three things it found are left out:
 - a Hägglunds hydraulic manifold redesigned for LPBF, whose printing was still pending in June 2025;
+- a topology-optimized Hägglunds vehicle component from a 2022 thesis, which was never built. The thesis's own
+  conclusion says "The goal of this master thesis is to manufacture a specific vehicle component. This has not been
+  achieved"; only overhang and bridging test pieces were welded. It was a catalog row until 2026-12-18;
 - the Royal Netherlands Army's screening of Fennek, Boxer and jeep parts for its Mali base, whose 14 suitable parts
   were assessed for a polymer printer.
 
@@ -165,8 +168,9 @@ plus searches by hand) found no named metal AM part for any of these:
 - **Depots, arsenals and plants:** Red River, Tobyhanna, Sierra, Pine Bluff, Watervliet, Blue Grass, McAlester,
   Crane, and the Marine Corps' Albany and Barstow plants.
 
-Its only part-level finds were the two BAE Systems Hägglunds thesis builds already in the catalog. Three finds are
-left out:
+Its only part-level finds were the two BAE Systems Hägglunds theses. The thesis text it retrieved showed that the 2022
+component was never built, so that row was dropped (see above). The 2026 spare was built, and its row now carries the
+thesis's details: its features, build, checks and the LPBF and casting comparison. Three finds are left out:
 - the Hawkei's prototype steering pump bracket, which CSIRO cast in a 3D-printed sand mold
   ([archived page](http://web.archive.org/web/20260607140236/https://www.csiro.au/en/research/technology-space/it/Lab22/Rapid-Prototyping-for-the-Hawkei));
 - the LVSR step ladders printed through the Marine Corps' Digital Manufacturing Exchange in Japan during Valiant
