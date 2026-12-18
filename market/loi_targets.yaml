@@ -597,29 +597,39 @@ targets:
       and is about printing injectors, which fits the part.
   - part_id: P1-injector
     target: Blue Origin
-    unit_or_program: BE-7 LOX/LH2 lunar lander engine (Blue Moon)
-    location: Kent, WA (headquarters); BE-7 build site not confirmed
+    unit_or_program: >-
+      BE-7 LOX/LH2 lunar lander engine (Blue Moon) and BE-3U, the LOX/LH2 engine of New Glenn's upper stage
+    location: >-
+      Kent, WA (headquarters); BE-3U assembled in Huntsville, AL; BE-7 build site not confirmed
     region: national
     target_type: launch-propulsion
     relation_to_part: >-
-      makes: BE-7, a 10,000 lbf (throttling to 2,000 lbf) LOX/LH2 engine that Blue Origin itself calls additively manufactured
-      (Dec 2020 release); it is slated to fly first on the Blue Moon Mark 1 lander. BE-7 is named in this part's market
-      family. A printed BE-7 injector specifically was not confirmed.
+      makes: BE-7, a 10,000 lbf (throttling to 2,000 lbf) LOX/LH2 engine that Blue Origin itself calls additively
+      manufactured (Dec 2020 release); it is slated to fly first on the Blue Moon Mark 1 lander. It also builds the
+      BE-3U, a 200,000 lbf LOX/LH2 engine: two power each New Glenn upper stage, and four will power the larger 9x4's.
+      Both are named in this part's market family. A printed injector in either was not confirmed.
     role_to_approach: BE-7 combustion devices lead or additive manufacturing lead
     email_hook: >-
-      Blue Origin calls its BE-7 LOX/hydrogen lander engine additively manufactured, so you know which of these
-      features matter.
+      Blue Origin calls its BE-7 lander engine additively manufactured and flies two BE-3U hydrogen engines on every
+      New Glenn, so you know which of these features matter.
     gain: Fine-feature and alloy data for printed LOX/H2 injector faces from small, monitored builds.
     letter_part: >-
       printed LOX/H2 main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35
       mm annular gaps, modeled on NASA MSFC's PC020)
+    letter_volume_hint: >-
+      Two BE-3U per New Glenn 7x2 upper stage and four per 9x4: https://www.blueorigin.com/new-glenn/9x4 ; Amazon
+      ordered 50 New Glenn 7x2 and 70 9x4 launches from 2029, on top of 24 already booked (Dec 2026), so about 380
+      BE-3U for the new order alone, as only the first stage is reused:
+      https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal
     letter_qualification_route: Blue Origin's engine acceptance under its NASA Human Landing System contract; NASA-STD-6030
     letter_they_provide: element requirements; drawings unlikely
     likelihood: 2
     likelihood_reason: Large company that prints in-house and rarely signs outside letters; no regional or BYU link
       found.
     value: 4
-    value_reason: Makes a LOX/H2 engine in the anchor's family for NASA's lunar program.
+    value_reason: >-
+      Makes LOX/H2 engines in the anchor's family: BE-7 for NASA's lunar program, and BE-3U for every New Glenn, with
+      120 more launches booked in Dec 2026.
     sources:
     - https://www.blueorigin.com/news/be7-engine-testing
     - https://www.blueorigin.com/engines
@@ -628,15 +638,25 @@ targets:
     - >-
       https://www.nasa.gov/missions/artemis/blue-origin-moon-lander-completes-testing-at-nasa-vacuum-chamber/
     - https://en.wikipedia.org/wiki/BE-7
+    - https://www.blueorigin.com/new-glenn
+    - https://www.blueorigin.com/new-glenn/9x4
+    - https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal
+    - >-
+      https://www.space.com/space-exploration/launches-spacecraft/jeff-bezos-blue-origin-will-build-a-super-heavy-version-of-its-powerful-new-glenn-rocket
     confidence: verified
     notes: >-
       Confirmed on Blue Origin's own pages: BE-7 is LOX/LH2, 10,000 lbf, 'additively manufactured' (Dec 2020 release,
       thrust chamber tests at NASA Marshall). Wikipedia (read Dec 2026) lists a 2,500 s continuous firing on Jun 17,
-      2026 and a 72 minute firing announced by the CEO on Dec 6, 2026; both rest on social-media posts and an aggregator,
-      not on a page read from Blue Origin or the press, so they are not confirmed and were left out of the row. NASA
-      reported (May 2026) that Blue Moon Mark 1 finished thermal-vacuum testing; launch date unconfirmed (one listing
-      says early 2027). Not confirmed: where BE-7 is built (Kent is the headquarters), that the injector is printed,
-      and any Blue Origin statement on printed BE-7 parts beyond 'additively manufactured'.
+      2026 and a 72 minute firing announced by the CEO on Dec 6, 2026; both rest on social-media posts and an
+      aggregator, not on a page read from Blue Origin or the press, so they are not confirmed and were left out of the
+      row. NASA reported (May 2026) that Blue Moon Mark 1 finished thermal-vacuum testing; launch date unconfirmed
+      (one listing says early 2027). Not confirmed: where BE-7 is built (Kent is the headquarters), that the injector
+      is printed, and any Blue Origin statement on printed BE-7 parts beyond 'additively manufactured'. BE-3U: two per
+      New Glenn upper stage, 200,000 lbf each, assembled in Huntsville (Blue Origin's New Glenn page, read through an
+      Internet Archive copy of Aug 2026 because the live page refused the runner), and four on the 9x4 (Blue Origin,
+      Nov 2025). Space.com calls New Glenn partially reusable, and Blue Origin calls only the first stage reusable, so
+      the 380 figure assumes a new upper stage each launch. Amazon's order is 50 launches on the current 7x2 and 70 on
+      the 9x4 (Amazon, 3 Dec 2026). Read 18 Dec 2026.
   - part_id: P1-injector
     target: Relativity Space
     unit_or_program: Aeon R engines for Terran R (13 on the first stage, one vacuum version on the second)
