@@ -67,10 +67,11 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.213 (up axis z, height 20.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.133 (up axis y, height 81.75 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole handle at about 0.6x on the T3 plate, or a full-size 47 x 104 x 11 mm piece of the long arm with its grip pin cut at 11 mm
+- Full-size section that fits: the whole handle at about 0.55x on the T3 plate, or a full-size 72 x 47 x 11 mm piece with the hub (cut at 11 mm), its keyed bore and both arm roots
 
 ## Printing it on FT-1
 
-At about 150 x 75 x 20 mm (an estimated size) the handle fits FT-1 whole only at reduced scale: about 0.6x on the T3
-plate, lying flat. At full size, the long arm with its end pin, cut to 11 mm tall, fits the T3 plate. The real part
+At about 156 x 82 x 20 mm (an estimated size) the handle fits FT-1 whole only at reduced scale: about 0.55x on the
+T3 plate, lying flat. At full size, a 72 x 47 mm piece with the hub cut at 11 mm, its keyed bore and both arm roots
+fits the T3 plate. The real part
 was printed by LPBF in maraging steel or 316L, so a 316L print on FT-1 matches the process.

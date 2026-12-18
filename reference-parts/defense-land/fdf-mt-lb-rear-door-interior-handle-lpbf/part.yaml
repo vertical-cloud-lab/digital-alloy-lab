@@ -2,7 +2,7 @@ slug: fdf-mt-lb-rear-door-interior-handle-lpbf
 part: MT-LB armored personnel carrier rear door interior handle (bell-crank lever), LPBF printed by the Finnish
   Defence Forces
 catalog_id: fdf-mt-lb-rear-door-interior-handle-lpbf
-generated_utc: '2026-12-18T03:19:42Z'
+generated_utc: '2026-12-18T07:21:47Z'
 fidelity:
   grade: D
   reason: 'the shape is read from S1''s Picture 3(a), a render of the scanned handle: a hub on a keyed shaft, a
@@ -159,5 +159,5 @@ files:
   step: fdf-mt-lb-rear-door-interior-handle-lpbf.step
   stl: fdf-mt-lb-rear-door-interior-handle-lpbf.stl
   render: render.png
-section_suggestion: the whole handle at about 0.6x on the T3 plate, or a full-size 47 x 104 x 11 mm piece of the
-  long arm with its grip pin cut at 11 mm
+section_suggestion: the whole handle at about 0.55x on the T3 plate, or a full-size 72 x 47 x 11 mm piece with the
+  hub (cut at 11 mm), its keyed bore and both arm roots

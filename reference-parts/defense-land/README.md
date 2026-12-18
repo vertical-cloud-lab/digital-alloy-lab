@@ -24,8 +24,10 @@ at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-referen
 already in that catalog are left out here.
 
 <!-- status:begin -->
-**Status (2026-12-17):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
-counted at the top of [`catalog.md`](catalog.md) and [`gallery.md`](gallery.md).
+**Status (2026-12-18):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
+counted at the top of [`catalog.md`](catalog.md) and [`gallery.md`](gallery.md). Every row now fills the
+requirement columns, `certification` and `test_history`, each from its own sources or labeled `(est.)` or "none
+reported".
 - [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten parts to print first, with FT-1 pieces cut and ready.
 - [`ANCHORS.md`](ANCHORS.md) gives three candidate anchor parts.
 - [`context-view/context.png`](context-view/context.png) puts printed spares in place on a tracked vehicle's running
@@ -122,12 +124,16 @@ python context-view/build_context.py      # needs the five placed parts built fi
 ## What is in the catalog, briefly
 
 Most public land-defense AM parts are field and depot spares:
-- **Cold spray** (SPEE3D's trailer and container printers): Project Convergence 2022, the Australian Army's M113
-  trials, the Tennessee Army National Guard and the British Army's REME.
+- **Cold spray** (SPEE3D's trailer and container printers): Project Convergence 2022, the Australian Army's 2020
+  and 2021 field trials (M113 parts, a bulk fuel module hinge and an ASLAV gunner's ratchet), the Tennessee Army
+  National Guard and the British Army's REME.
 - **Laser DED and cold spray repairs** at Anniston and Letterkenny Army Depots.
 - **Wire-arc and wire-laser DED:** BAE Systems Hägglunds' Microfactory, the GDELS ASCOD door axis, NP Aerospace's
   Mastiff differential carrier, and ORNL's printed Willys Jeep bumper.
 - **Binder jetting** for the Marine Corps.
+- **Metal Paste Deposition** (Rapidia) at Rheinmetall BAE Systems Land in Telford: a Trojan deck hatch handle, two
+  Challenger 3 prototype production parts, and a prototype Land Rover brake pedal printed in four sections and TIG
+  welded, all in 17-4PH.
 - **Cold spray structural repair of armor:** ARL's repair of Stryker high-hard steel panels, the one grade B
   repair, with ballistic V50 results.
 - **A few LPBF parts:**
