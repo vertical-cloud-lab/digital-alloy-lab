@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-62 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 61.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 62.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -515,7 +515,7 @@ Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-th
 
 ## Power-plant spares and repairs
 
-6 parts.
+7 parts.
 
 ### Shell / B.F.E. Bonney Forge floating ball valve: printed Inconel 718 body, closure, ball and stem (PEKK seats not modeled)
 
@@ -532,6 +532,14 @@ Sources: [S1](https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-fro
 **Grade D** · 3D printed metal (type not stated), then machining and... · Steel (grade not stated) · 230 × 230 × 62 mm · FT-1: 0.18x on T3 · status: installed (undated; page copyright 2026) · [`baker-hughes-france-refinery-process-pump-impeller/`](baker-hughes-france-refinery-process-pump-impeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://bakerhughes.com/pt-br/node/114461) Process pump impeller case (Baker Hughes additive manufacturing) · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-610-12th-edition) API Standard 610, Centrifugal Pumps for Petroleum, Petrochemical and Natural Gas Industrie
+
+### Equinor printed Inconel 718 diesel nozzle (holder) for a Troll A lifeboat engine, delivered by drone (2020)
+
+[<img src="equinor-troll-a-in718-lifeboat-diesel-nozzle/render.png" width="640" alt="render of equinor-troll-a-in718-lifeboat-diesel-nozzle">](equinor-troll-a-in718-lifeboat-diesel-nozzle/RECONSTRUCTION.md)
+
+**Grade D** · metal AM (process not named) after redesign and 3D modeling · IN718 · 46 × 32 × 85 mm · FT-1: 0.41x on D40 · status: delivered to the platform (August 2020); installation not... · [`equinor-troll-a-in718-lifeboat-diesel-nozzle/`](equinor-troll-a-in718-lifeboat-diesel-nozzle/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.offshore-mag.com/regional-reports/north-sea-europe/article/14182548/drone-delivers-replacement-component-to-north-sea-troll-platform) Drone delivers replacement component to North Sea Troll platform · [S2](https://3dprint.com/272565/equinor-3d-prints-obsolete-parts-to-be-delivered-offshore-drone/) Equinor 3D prints obsolete parts to be delivered offshore by drone
 
 ### KSB printed condensate pump impeller for EAM's Göttingen CHP plant (reverse-engineered from fragments, 2020)
 
