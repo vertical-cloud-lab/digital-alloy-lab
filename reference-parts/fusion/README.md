@@ -164,10 +164,11 @@ python context/build_diiid_map.py       # context/diii-d-map.png (matplotlib onl
 The catalog lists parts that were installed in a fusion device, qualified, or tested as components. The candidates
 below came up in the Edison searches ([`edison/`](edison/)) and the manual sweeps but were left out after reading the
 sources. Each line says why, so a later wave can pick them up if a test is published. The manual sweeps on
-2026-12-18 searched every abstract of the 27th PSI conference (2026) and the synopses and slides of the IAEA Fusion
-Energy Conferences of 2020 (held 2021), 2023 and 2025 for printed metal parts. They also covered eight IAEA technical
-meetings from 2022 to 2025 (Divertor Concepts 2022 and 2025, fission-fusion synergies, the 8th and 9th DEMO workshops,
-coolants and materials, breeding blankets, and codes and standards).
+2026-12-18 searched every abstract of the 27th PSI conference (2026) for printed metal parts. They also searched
+the synopses and slides of the hardware and materials contributions (picked by title) at the IAEA Fusion Energy
+Conferences of 2020 (held 2021), 2023 and 2025 and at eight IAEA technical meetings from 2022 to 2025 (Divertor
+Concepts 2022 and 2025, fission-fusion synergies, the 8th and 9th DEMO workshops, coolants and materials, breeding
+blankets, and codes and standards).
 
 **Built, but no component test is published** (fabrication or geometry demonstrators)
 
