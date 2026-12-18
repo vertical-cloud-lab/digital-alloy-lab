@@ -124,7 +124,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | Path | What |
 |---|---|
 | [`catalog.md`](catalog.md), `catalog.csv` | one row per part. The columns are the aerospace catalog's, unchanged, plus `field` (always `defense-land`) and `regulator` (the program, depot or command that approves the part, and the route) |
-| `catalog_source.jsonl` | the catalog's source data, one JSON object per part; `build_catalog.py` writes both catalog files from it and from each part's `part.yaml` |
+| `catalog_source.jsonl` | the catalog's source data, one JSON object per part; `build_catalog.py` writes both catalog files from it and from each part's `part.yaml`, and warns if a model's source ids point at different pages than its catalog row's |
 | [`gallery.md`](gallery.md) | every render, grouped by system, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
 | [`PRINT_FIRST.md`](PRINT_FIRST.md) | the ten parts to print first on FT-1, with the reasons and links to the cut pieces |
 | [`ANCHORS.md`](ANCHORS.md) | three candidate anchor parts: customers, rough volume and price, what a new alloy or faster qualification would change, and the lab's fit |

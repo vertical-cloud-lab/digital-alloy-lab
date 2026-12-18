@@ -5,7 +5,8 @@
 (Copied from vertical-cloud-lab/aerospace-am-reference-parts at commit 561a5fa for the defense-land field,
 digital-alloy-lab issue 575. Changes: the CSV keeps every aerospace column in the same order and appends two,
 `field` and `regulator`; this field's system categories; status, material and process rules extended
-for ground-vehicle wording (same output classes, plus 'bound-metal extrusion', which also covers metal paste extrusion); catalog.md text.)
+for ground-vehicle wording (same output classes, plus 'bound-metal extrusion', which also covers metal paste extrusion); catalog.md text;
+a warning when a reconstruction's source ids don't match its catalog row's.)
 
 catalog_source.jsonl holds one JSON object per part (fields below). Numbers in its text fields carry source tags
 like [S1] that point at the row's own `sources` list, or "(est.)". Each reconstruction folder's part.yaml (written
@@ -153,9 +154,26 @@ def size_note(r):
     return (r.get("size") or "").strip()
 
 
+def check_source_ids(rows, recons):
+    """Warn when a reconstruction's source id points at a different page than the same id in its catalog row
+    (added for this field, 2026-12-18: two models had numbered their sources differently from their rows)."""
+    def norm_url(u):
+        u = (u or "").strip().replace("../", "")
+        return u.rsplit("/", 1)[0] if u.startswith("edison/") else u  # an Edison search's files count as one source
+    for r in rows:
+        cat = {s.get("id"): norm_url(s.get("url")) for s in r.get("sources") or []}
+        for folder, d in recons.get(r["slug"], []):
+            for sid, s in (d.get("sources") or {}).items():
+                if sid not in cat:
+                    print(f"warning: {folder}: {sid} is not in its catalog row's sources")
+                elif norm_url(s.get("url")) != cat[sid]:
+                    print(f"warning: {folder}: {sid} is {s.get('url')} in part.yaml but another page in the catalog row")
+
+
 def main():
     rows = [json.loads(l) for l in (HERE / "catalog_source.jsonl").read_text().splitlines() if l.strip()]
     recons = load_recons()
+    check_source_ids(rows, recons)
     order = {k: i for i, k in enumerate(SYSTEM_ORDER)}
     # within each system: best geometry first (grade A..D), then strongest qualification (flown, production,
     # tested, development, not stated), then maker
