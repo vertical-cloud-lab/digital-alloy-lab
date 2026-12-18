@@ -2637,9 +2637,9 @@ targets:
     relation_to_part: >-
       designs: its PolarCube team (the Colorado Space Grant Consortium, with the Center for Environmental Technology)
       designed the MiniRad 118.75 GHz radiometer and its printed aluminum feedhorn (2015), supplied the horn for
-      NIST's 2017 range measurement and co-authored it, and built a second MiniRad with the same antenna for Orbital
-      Micro Systems' GEMS-01A, which flew in 2019 (CU dissertation, 2019). PolarCube launched on LauncherOne on 17 Jan
-      2021 (ELaNa-20).
+      NIST's 2017 range measurement and co-authored it, and built an evolved MiniRad with the same antenna design for
+      Orbital Micro Systems' GEMS-01A, which flew in 2019 (CU dissertation, 2019). PolarCube launched on LauncherOne
+      on 17 Jan 2021 (ELaNa-20).
     role_to_approach: PolarCube radiometer faculty lead (Center for Environmental Technology)
     public_speaker: >-
       Albin Gasiewski, professor of electrical and computer engineering and director of the NOAA-CU Center for
