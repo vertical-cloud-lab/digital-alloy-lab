@@ -217,6 +217,8 @@ different ships. The close-up on the right has its own scale bar.
 | ABS and Radian Forge's joint development project (November 2026) on qualifying WAAM components from process, sensor, inspection and test data | a qualification program; no part named | [3D Printing Industry, 2026-11-19](https://3dprintingindustry.com/news/abs-and-radian-forge-test-whether-sensor-data-can-qualify-3d-printed-ship-parts-256788/) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
+| Pelagus 3D's steering gear hydraulic valve block with an integrated heat exchanger: an assembly of about 45 kg redesigned as one 6.3 kg part in 316L by laser powder bed fusion, made in three weeks (described at ONS 2026) | no vessel, operator, date or approval named, and the article does not say it was installed | [Offshore magazine, 2026-08-19](https://www.offshore-mag.com/production/article/55399071/ons-2026-aging-offshore-assets-heighten-concerns-over-spare-parts-availability) |
+| Aker Solutions' parts printed for Equinor's *Johan Castberg* FPSO: more than 7,000, 60 % plastic and 40 % steel | no part, size or function named | [Aker Solutions, 2025](https://www.akersolutions.com/news/news-archive/2025/aker-solutions-opens-new-3d-printing-center/) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
 | Ramén Valves' titanium Grade 5 ball sector control valves, made by additive manufacturing (EBM among other processes, the review says) with a four-week lead time | industrial valves sold to many industries; no vessel, installation or marine test named | Edison wave 12; [Ramén Valves](https://www.ramenvalves.com/about-us/innovation/3d-additive-manufacturing/), [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596) |
 | Phalanx CIWS spares and a shipboard fan impeller studied in Naval Postgraduate School theses (2019, 2023) | candidates for printing at sea, not printed parts | Edison wave 5 |
@@ -423,14 +425,14 @@ and deck gear, and fixed two mesh problems:
   and Japanese, LinkedIn, printed heat exchangers, and Navy and class-society news from late 2026. They added the
   *Husky* shaft. Everything else they found is already cataloged or is now under *Screened out*: the DEME, DCS,
   KARNO and Radian Forge rows, MarineShaft's remaining notes, and two Chinese papers. A last round (18 December 2026)
-  searched for parts installed or approved in December 2026, and NAVSEA's regional maintenance center stories (SWRMC,
-  SERMC). Everything it found was already cataloged or screened out. NAVSEA's SWRMC story could not be read, since its
-  server refuses the runner and the lab's network alike, but
+  searched for parts installed or approved in December 2026, NAVSEA's regional maintenance center stories (SWRMC,
+  SERMC) and offshore operators' news. It found no new part; two more rows went under *Screened out* (Pelagus 3D's
+  steering gear valve block and Aker Solutions' *Johan Castberg* count). NAVSEA's SWRMC story could not be read,
+  since its server refuses the runner and the lab's network alike, but
   [AM Chronicle's repost](https://amchronicle.com/news/swrmc-s-additive-printing-provides-innovative-solutions-to-meet-fleet-needs)
   gives only capability (metal parts over a ton, a pump fan that costs about $20 to print) and training, with no part
-  named on a ship.
-  One search summary gave Mencast's propeller as 1.35 m and 400 kg; the article gives those figures for RAMLAB's
-  WAAMpeller, so the Mencast row is unchanged.
+  named on a ship. One search summary gave Mencast's propeller as 1.35 m and 400 kg; the article gives those figures
+  for RAMLAB's WAAMpeller, so the Mencast row is unchanged.
 - **The 80 t hook prototype redrawn** (retry of the fifth attempt). Offshore magazine's January 2018 photo of Huisman's
   first WAAM crane hook, the one that passed the 80 t load test, shows it upside down in the test rig: two horns on a
   T-shaped body, printed as a flat profile, with a round shank. 3D Printing Industry calls it "a smaller 10 ton
@@ -532,8 +534,9 @@ Still thin:
   notes cannot be found this way;
 - heat exchangers and coolers, which the brief names: one part (the *Polar Endeavour* ejector nozzle), because
   Edison wave 10 and the web searches found no printed heat-transfer part in service or in qualification on a ship
-  or offshore unit, only laboratory and process work. The nearest to watch is Hyliion's printed KARNO generator
-  cores (keel cooled), due for sea trials on the uncrewed USX-1 *Defiant* in 2027 (under *Screened out*).
+  or offshore unit, only laboratory and process work. The nearest to watch are Hyliion's printed KARNO generator
+  cores (keel cooled), due for sea trials on the uncrewed USX-1 *Defiant* in 2027, and Pelagus 3D's printed steering
+  gear valve block with an integrated heat exchanger, which names no vessel (both under *Screened out*).
 
 ## Rebuilding
 
