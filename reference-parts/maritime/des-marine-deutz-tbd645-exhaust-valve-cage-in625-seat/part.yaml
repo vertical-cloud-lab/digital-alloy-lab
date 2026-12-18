@@ -1,0 +1,167 @@
+slug: des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat
+part: Exhaust valve cage of a Deutz TBD645 marine engine, seat rebuilt by robotic laser cladding with Inconel 625
+  on GGG40 cast iron (DES Marine Engineering, 20 of 96 overhauls)
+catalog_id: des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat
+generated_utc: '2026-12-18T15:53:52Z'
+fidelity:
+  grade: D
+  reason: S1 states the seat's nominal diameter (109 mm) and its replacement limit, but no other size, and its photos
+    are about 275 px wide with no scale, so a typical cage of that seat is drawn (a stated feature and a plausible
+    shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Robotic laser powder cladding (DED) of Inconel 625 on the valve seat; machined to the nominal 109 mm
+material: Low-carbon steel
+sources:
+  S1:
+    title: Impact of laser cladding technology on the reduction of marine engine component repair cost (Pusty, Kojro
+      and Kosiuczenko)
+    org: Scientific Journals of the Maritime University of Szczecin 85 (157), 16-23
+    date: '2026-03-31'
+    url: https://doi.org/10.17402/677
+    license: open access; cited only
+    used_for: 'case study of refurbishing exhaust valve cages for the Deutz TBD645 engine: the cages ''integrate
+      the valve guide, the sealing seat of the exhaust valve face, and cooling channels''; ''DES Marine Engineering
+      carried out 96 overhauls, 20 of which applied laser cladding (using Inconel 625 powder)''; procedure qualified
+      to DIN EN ISO 15614-7 for laser powder cladding on a spheroidal graphite cast iron (GGG40) substrate; 2 kW
+      YAG and mobile IPG fiber lasers, KUKA KR6 and KR5 robots; seat ''restored to the nominal dimensions (ϕ = 109
+      (+0.1/−0.2) mm)''; dye penetrant crack inspection, hydraulic pressure test, blue-ink contact check; the cage
+      is replaced when the seat exceeds ϕ 111.5 mm; unit repair cost 70-80 % lower and total overhaul cost 40-60
+      % lower; Figures 1-8 photograph the cages'
+dimensions:
+  seat_d:
+    value: 109.0
+    unit: mm
+    source: 'S1 stated: seat restored to nominal ϕ 109 (+0.1/−0.2) mm'
+    uncertainty: +0.1/-0.2 mm
+  seat_limit:
+    value: 111.5
+    unit: mm
+    source: 'S1 stated: cage replaced when the seat exceeds ϕ 111.5 mm (not drawn)'
+    uncertainty: stated
+  od:
+    value: 160.0
+    unit: mm
+    source: 'est.: cage body, from S1''s photos (no scale given)'
+    uncertainty: +-20 %
+  H:
+    value: 330.0
+    unit: mm
+    source: 'est.: cage length, about twice its diameter in S1''s photos'
+    uncertainty: +-25 %
+  throat_d:
+    value: 95.0
+    unit: mm
+    source: 'est.: gas passage above the seat'
+    uncertainty: +-15 %
+  seat_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: axial height of the conical seat face'
+    uncertainty: +-50 %
+  port_d:
+    value: 100.0
+    unit: mm
+    source: 'est.: side exhaust outlet; drawn 5 mm larger than the throat so the two bores do not meet as equal
+      cylinders'
+    uncertainty: +-20 %
+  port_z:
+    value: 150.0
+    unit: mm
+    source: 'est.: outlet center above the seat face'
+    uncertainty: +-25 %
+  guide_d:
+    value: 22.0
+    unit: mm
+    source: 'est.: valve guide bore'
+    uncertainty: +-25 %
+  flange_w:
+    value: 240.0
+    unit: mm
+    source: 'est.: top lug plate across its two bolt holes, from S1''s photo of the assembled cage'
+    uncertainty: +-25 %
+  flange_b:
+    value: 100.0
+    unit: mm
+    source: 'est.: lug plate width'
+    uncertainty: +-25 %
+  flange_t:
+    value: 30.0
+    unit: mm
+    source: 'est.: lug plate thickness'
+    uncertainty: +-40 %
+  bolt_d:
+    value: 22.0
+    unit: mm
+    source: 'est.: lug bolt holes'
+    uncertainty: +-25 %
+  bolt_pitch:
+    value: 180.0
+    unit: mm
+    source: 'est.: bolt hole spacing'
+    uncertainty: +-20 %
+plausible_features:
+- a 160 mm cage body 330 mm long with a side exhaust outlet, a 95 mm gas passage and a 22 mm valve guide bore (not
+  stated)
+- a two-bolt lug plate on top, as in S1's photo of the assembled cage
+- cooling channels not drawn
+- GGG40 cast iron drawn at steel density (7.85 g/cm3; GGG40 is about 7.1)
+pins_down:
+- exhaust valve cages of the Deutz TBD645 engine, with integral guide, seat and cooling channels (S1)
+- the seat rebuilt with Inconel 625 by robotic laser powder cladding on GGG40 cast iron and machined to ϕ 109 (+0.1/−0.2)
+  mm; replaced beyond ϕ 111.5 mm (S1)
+- 20 of 96 overhauls by DES Marine Engineering used laser cladding; procedure qualified to DIN EN ISO 15614-7; dye
+  penetrant, pressure and blue-ink checks (S1)
+still_guessed:
+- every size but the seat
+- the seat angle
+- the clad thickness
+- which vessels' engines the cages came from
+model:
+  bbox_mm:
+  - 240.0
+  - 160.0
+  - 330.0
+  volume_mm3: 5031536.8
+  valid_solid: true
+  mass_g_in_original_material: 39497.6
+  mass_g_in_AlSi10Mg: 13434.2
+  stl_triangles: 2150
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0688
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 240.0
+      - 330.0
+      height_mm: 160.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0921
+      up_axis: y
+      footprint_dia_mm: 388.7
+      height_mm: 160.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0584
+      up_axis: x
+      footprint_dia_mm: 356.13
+      height_mm: 240.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0921
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0921x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat.step
+  stl: des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat.stl
+  render: render.png
+notes: 'S1 names no vessel. Its cost figures: process cost EUR 250-383 per kg of deposit, and EUR 125,000-200,000
+  a year saved by a fleet refurbishing 50 to 80 valves (S1''s estimate).'
+section_suggestion: a full-size 11 mm slab through the clad seat lip (Inconel 625 on cast iron, about 30 x 25 x
+  11 mm) fits T3

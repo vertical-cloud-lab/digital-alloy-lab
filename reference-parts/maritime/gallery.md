@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-130 reconstructions of the 130 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+132 reconstructions of the 132 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 89.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 91.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -539,7 +539,7 @@ Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/
 
 ## machinery
 
-20 parts.
+22 parts.
 
 ### MAN marine engine cooling-water manifold (elbow distributor), LPBF bronze re-make by Replique
 
@@ -597,6 +597,14 @@ Sources: [S1](https://esut.de/2020/02/meldungen/industrie/19094/additive-fertigu
 
 Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
 
+### Exhaust valves with laser-clad cobalt-base faces in the AL 20/24 engine of the sail training ship Dar Młodzieży (L12 sound after 3,000 h; N failed after 2,000 h; 2007-2009)
+
+[<img src="gdynia-dar-mlodziezy-laser-clad-exhaust-valve-faces/render.png" width="640" alt="render of gdynia-dar-mlodziezy-laser-clad-exhaust-valve-faces">](gdynia-dar-mlodziezy-laser-clad-exhaust-valve-faces/RECONSTRUCTION.md)
+
+**Grade D** · DED (laser cladding of cobalt-base powder with an HPDL ROFIN · HSLA steel · 66 × 66 × 300 mm · FT-1: 0.17x on T3 · status: Tested in service: L12 ran 3,000 h without damage; N failed  · regulator: none stated · [`gdynia-dar-mlodziezy-laser-clad-exhaust-valve-faces/`](gdynia-dar-mlodziezy-laser-clad-exhaust-valve-faces/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.12913/22998624/124074) The Impact of Material Selection on Durability of Exhaust Valve Faces of a Ship Engine – A · [S2](https://doi.org/10.2478/v10077-010-0006-0) Failure analysis of the exhaust valve face in diesel marine engine (Smoleńska and Kończewi
+
 ### Navy valve actuator: aluminum 6061 hydraulic valve body with its internal sealing bore rebuilt by cold spray (repair, not a new part)
 
 [<img src="psns-navy-valve-actuator-6061-cold-spray-bore-repair/render.png" width="640" alt="render of psns-navy-valve-actuator-6061-cold-spray-bore-repair">](psns-navy-valve-actuator-6061-cold-spray-bore-repair/RECONSTRUCTION.md)
@@ -628,6 +636,14 @@ Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-
 **Grade D** · WAAM (AML3D WAM) [S2] · 316L · 560 × 560 × 52 mm · FT-1: 0.084x on T3 · status: ordered January 2021 [S2]; manufactured per Wilhelmsen photo · regulator: none stated · [`aml3d-wilhelmsen-inert-gas-fan-impeller/`](aml3d-wilhelmsen-inert-gas-fan-impeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/) 3D Printing: Offering A Stronger and More Resilient Supply Chain for Spare Parts · [S2](https://www.metal-am.com/aml3d-to-additively-manufacture-marine-grade-steel-impeller-for-thyssenkrupp-and-wilhelmsen/) AML3D to additively manufacture marine-grade steel impeller for thyssenkrupp and Wilhelmse · [S3](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) On-demand manufacturing of spare parts (NAMC 2023)
+
+### Exhaust valve cage of a Deutz TBD645 marine engine, seat rebuilt by robotic laser cladding with Inconel 625 on GGG40 cast iron (DES Marine Engineering, 20 of 96 overhauls)
+
+[<img src="des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat/render.png" width="640" alt="render of des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat">](des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat/RECONSTRUCTION.md)
+
+**Grade D** · DED (robotic laser powder cladding of Inconel 625 on the val · Low-carbon steel · 240 × 160 × 330 mm · FT-1: 0.092x on D40 · status: Repair completed on 20 of 96 overhauled cages, returned to t · regulator: none stated · [`des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat/`](des-marine-deutz-tbd645-exhaust-valve-cage-in625-seat/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.17402/677) Impact of laser cladding technology on the reduction of marine engine component repair cos
 
 ### Small valve handwheel, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical 100 mm four-spoke handwheel)
 

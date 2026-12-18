@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 130 cataloged parts, each with a reconstruction (grade B 6, C 35, D 89; the aerospace catalog is 59 % grade D, this one 68 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
+**Status (18 December 2026):** 132 cataloged parts, each with a reconstruction (grade B 6, C 35, D 91; the aerospace catalog is 59 % grade D, this one 69 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
 <!-- status:end -->
 
 ## Layout
@@ -411,10 +411,22 @@ and deck gear, and fixed two mesh problems:
   were rebuilt in situ with Inconel 625 (2020; no class named). All but the seal liners are grade D: their notes give at
   most a diameter, a length or a mass. Metalock Engineering's two marine laser-cladding cases (a cargo ship's rudder
   bearing seats and an engine's bearing caps) name no ship, size or approval, so they are under *Screened out*, as is
-  HMS *Protector*'s propeller shaft coupling end (micro welding). Engine makers' own cladding was searched too:
-  Wärtsilä's QuantiServ centers rebuild the ring grooves of large-bore two-stroke piston heads by robotized laser
-  cladding in place of chromium plating (QS 50K, 2018; field-tested for 15,000 running hours on a container ship), now
-  cataloged at grade D from the stated 1 m and 1,400 kg. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
+  HMS *Protector*'s propeller shaft coupling end (micro welding).
+- **Engine parts rebuilt by laser cladding** (retry of the fifth attempt). Engine makers' service shops and the marine
+  engineering literature added three, all grade D:
+  - Wärtsilä QuantiServ's QS 50K: the ring grooves of large-bore two-stroke piston heads, rebuilt by robotized laser
+    cladding in place of chromium plating (2018; field-tested for 15,000 running hours on a container ship). Drawn from
+    the stated 1 m and 1,400 kg;
+  - DES Marine Engineering's exhaust valve cages for Deutz TBD645 engines: 20 of 96 overhauls rebuilt the seat with
+    Inconel 625 on GGG40 cast iron and machined it to the nominal 109 mm, under a procedure qualified to DIN EN ISO
+    15614-7 (a 2026 open-access case study, [doi:10.17402/677](https://doi.org/10.17402/677));
+  - two exhaust valves with laser-clad cobalt-base faces in the AL 20/24 engine of the sail training ship *Dar
+    Młodzieży*, a university field trial from October 2007: the Stellite 12 type face was sound after 3,000 hours and the
+    other failed after 2,000 ([doi:10.12913/22998624/124074](https://doi.org/10.12913/22998624/124074),
+    [doi:10.2478/v10077-010-0006-0](https://doi.org/10.2478/v10077-010-0006-0)).
+
+  MAN PrimeServ's (now Everllence's) workshops list piston crown, cylinder cover and exhaust valve reconditioning but say
+  nothing about how, so nothing of theirs is cataloged. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
   copies load. The nine thruster seal flanges and a rudder's micro-welded scratches are under *Screened out*.
 
 Still thin:
