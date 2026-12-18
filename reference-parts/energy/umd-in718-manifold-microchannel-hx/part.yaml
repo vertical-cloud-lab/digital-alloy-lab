@@ -1,7 +1,7 @@
 slug: umd-in718-manifold-microchannel-hx
 part: UMD IN718 manifold-microchannel gas-to-gas heat exchanger core (DMLS), 67 x 74 x 27 mm
 catalog_id: umd-in718-manifold-microchannel-hx
-generated_utc: '2026-12-18T03:09:24Z'
+generated_utc: '2026-12-18T03:11:07Z'
 fidelity:
   grade: D
   reason: The core size (67 x 74 x 27 mm), the alloy and process, and the test fluids (nitrogen at 600 C, air at
@@ -98,11 +98,11 @@ model:
   - 67.0
   - 74.0
   - 27.0
-  volume_mm3: 109544.4
+  volume_mm3: 104198.4
   valid_solid: true
-  mass_g_in_original_material: 897.2
-  mass_g_in_AlSi10Mg: 292.5
-  stl_triangles: 6656
+  mass_g_in_original_material: 853.4
+  mass_g_in_AlSi10Mg: 278.2
+  stl_triangles: 8444
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

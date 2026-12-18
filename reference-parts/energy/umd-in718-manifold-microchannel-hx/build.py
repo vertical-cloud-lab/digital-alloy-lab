@@ -57,9 +57,10 @@ for k in range(nl):
             x = bd + j * cpitch + (cpitch - cw) / 2
             cut.append(box(x, -1.0, z, cw, Y + 2.0, ch))
 # hot manifolds: a vertical slot at each x end joins every hot layer; the left one opens on the top face (inlet), the right one on the bottom face (outlet)
-cut.append(box(xl, bd, 1.5, mw, Y - 2 * bd, Z))
-cut.append(box(X - xl - mw, bd, -1.0, mw, Y - 2 * bd, Z - 0.5))
 core = core.cut(cq.Workplane().add(cq.Compound.makeCompound(cut)))
+# slots are cut separately: overlapping tools in one compound left a skin over the top slot
+core = core.cut(cq.Workplane().add(box(xl, bd, 1.5, mw, Y - 2 * bd, Z)))
+core = core.cut(cq.Workplane().add(box(X - xl - mw, bd, -1.0, mw, Y - 2 * bd, Z - 0.5)))
 
 part = Part(
     slug="umd-in718-manifold-microchannel-hx",
