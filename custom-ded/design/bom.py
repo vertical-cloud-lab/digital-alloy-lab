@@ -150,7 +150,7 @@ R = [
      "Thorlabs", "FELH1000", 1, 169.26, "list", "https://www.thorlabs.com/item/FELH1000", "2026-12-17T09:21Z",
      "available", "read through the lab Pi's tunnel", 169.26, 169.26),
     ("Return monitor", "Absorptive ND filter OD 2.0, 25 mm, NIR-coated: fitted only if the head's splitter leaks "
-     "more than about 2 % at 1,080 nm. Now", "Thorlabs", "NE20B", 1, 43.55, "list", "https://www.thorlabs.com/item/NE20B",
+     "more than about 1 % at 1,080 nm. Now", "Thorlabs", "NE20B", 1, 43.55, "list", "https://www.thorlabs.com/item/NE20B",
      "2026-12-17T09:21Z", "available", "read through the lab Pi's tunnel; the OD is set from the head's real "
      "splitter leak at commissioning", 0.00, 87.10),
     ("Return monitor", "Ground-glass diffuser, 25 mm, 600 grit (makes the reading independent of where the return "

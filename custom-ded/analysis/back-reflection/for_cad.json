@@ -16,7 +16,7 @@
  },
  "photodiode": {
   "location": "the beam splitter's side port, s = 368 mm, -x face (the CAD's port_s), as drawn",
-  "stack_from_the_port": ["Thorlabs NE20B, only if the splitter leaks more than about 2 % (estimate)", "Thorlabs FELH1000 longpass", "Thorlabs DG10-600 diffuser", "Hamamatsu G12180-010A, on the port's axis behind the diffuser"],
+  "stack_from_the_port": ["Thorlabs NE20B, only if the splitter leaks more than about 1 % (estimate)", "Thorlabs FELH1000 longpass", "Thorlabs DG10-600 diffuser", "Hamamatsu G12180-010A, on the port's axis behind the diffuser"],
   "source": "out/monitor.md, out/monitor_headC.md; BOM rows R01-R05"
  },
  "seal_plate_underside": {
@@ -35,15 +35,18 @@
   "polar_deg_from_vertical": [15, 90],
   "azimuth_deg_from_push": [-110, 110],
   "escaping_light_push_sector_p1_p99": {"10deg": {"polar_deg": [24, 88], "azimuth_deg": [-88, 105]}, "15deg": {"polar_deg": [18, 89], "azimuth_deg": [-86, 101]}},
-  "near_horizontal": {"over_60deg_from_vertical_most_W_one_bead": 694, "peak_W_per_cm2_at_300mm": 91, "from": "tall beads (1.8 x 0.8 mm), the kind a thin wall needs"},
+  "near_horizontal": {"over_60deg_from_vertical_most_W_one_bead": {"10deg": 694, "15deg": 653}, "its_peak_W_per_cm2_at_300mm": {"10deg": 10.3, "15deg": 12.0}, "from": "tall beads (1.8 x 0.8 mm), the kind a thin wall needs (plate, tall, 270 deg at 10 deg; pad, tall, 300 deg at 15 deg)"},
+  "peak_W_per_cm2_at_300mm_any_push_bead": {"10deg": 90.8, "15deg": 88.5, "from": "low beads on a pad 30 deg off the push (pad, low, 270 deg; pad, low, 300 deg), up into the seal plate's band"},
+  "downward": {"share_of_escaping_light_pooled": {"10deg": 0.078, "15deg": 0.108}, "most_W_one_bead": {"10deg": 498, "15deg": 596}, "from": "a tall bead on a thin wall (wall, tall, 270 deg)", "note": "below the horizontal, down past the wall's flank toward the build plate; not traced further, so on the push side the zone runs down to the build plate"},
+  "outside_zone": {"share_of_light_going_up_pooled": {"10deg": 0.0066, "15deg": 0.0002}, "most_W_one_bead": {"10deg": 34, "15deg": 1}},
   "bare_polished_plate_at_10deg": {"W": 811, "polar_deg": [28.0, 32.7], "azimuth_deg": [-5.4, 5.4], "peak_W_per_cm2_at_300mm": 217},
-  "rule": "no polymer (hoses, cables, boot, bellows) in the zone below the seal plate; route the -X side's hoses up along the head body; the chamber wall the zone reaches, at and above the work's height on the push side, needs a dump; a viewing window there must be rated for the irradiance",
+  "rule": "no polymer (hoses, cables, boot, bellows) in the zone below the seal plate; route the -X side's hoses up along the head body; the chamber wall the zone reaches, above, at and below the work's height on the push side (the zone runs down to the build plate), needs a dump; a viewing window there must be rated for the irradiance",
   "replaces": "the 15-45 deg, +-60 deg keep-out cone given earlier, which covered only the low bead on a plate",
   "source": "out/cad_clearance_headC.json, push_sector; the zone's margins are an estimate"
  },
  "thermostats": {
-  "where": ["QBH receiver", "nozzle holder (its 34 mm bore can take 850 W from a smooth pool dish at 10 deg, 696 W at 15 deg, and 170-550 W from the same dishes rippled, none of which the photodiode sees)"],
+  "where": ["QBH receiver", "nozzle holder (its 34 mm bore can take 850 W from a smooth pool dish at 10 deg, 696 W at 15 deg, 170-550 W from the same dishes rippled, and up to 685 W from beads laid the wrong way: dragging, across the track, or with a level head; none of it reaches the photodiode)"],
   "part": "Sensata (Airpax) 67L060, TO-220, one M3 screw each (BOM R07)",
-  "source": "out/design_headC.md (smooth caps); out/monitor_headC.md, the loads left on the walls with the tap under the trip (rippled caps); BOM row R07"
+  "source": "out/design_headC.md (smooth caps); out/monitor_headC.md, the loads left on the walls with the tap under the trip (rippled caps); out/bead_headC.json (wrong-way beads); BOM row R07"
  }
 }
