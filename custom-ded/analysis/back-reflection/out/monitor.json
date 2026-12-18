@@ -803,13 +803,13 @@
     "Raycus: 'immediately interrupt the light' (R2); estimate"
    ]
   ],
-  "tau_fast_s": 0.005,
+  "tau_fast_s": 0.01,
   "tau_slow_s": 0.5
  },
  "two_level": {
   "fast_fraction": 0.5,
   "slow_fraction": 0.1,
-  "tau_fast_s": 0.005,
+  "tau_fast_s": 0.01,
   "tau_slow_s": 0.5,
   "core_hazards": 6,
   "core_hazard_tap_min_W": 852.1,
@@ -818,12 +818,12 @@
   "normal_tap_max_W": 44.4,
   "fast_margin_above_normal": 11.26,
   "fast_margin_below_core_hazards": 1.7,
-  "fast_trip_time_ms_smallest_core_hazard": 4.56,
+  "fast_trip_time_ms_smallest_core_hazard": 8.98,
   "fast_trip_worst_core_energy_J": {
    "case": "smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0)",
    "tilt": 0,
    "core_W": 114.2,
-   "J": 0.498
+   "J": 0.98
   },
   "slow_trip_time_ms_smallest_hazard": 235.8,
   "slow_trip_worst_energy_J": {
@@ -857,11 +857,11 @@
   }
  },
  "energy_before_trip_J": {
-  "fiber_end_fast": 4.248,
-  "core_fast": 0.5213,
-  "backup_s_after_step": 0.01546,
-  "fiber_end_backup": 14.39,
-  "core_backup": 1.766
+  "fiber_end_fast": 8.362,
+  "core_fast": 1.0261,
+  "backup_s_after_step": 0.01988,
+  "fiber_end_backup": 18.51,
+  "core_backup": 2.271
  },
  "volts": {
   "floor": 0.0339,

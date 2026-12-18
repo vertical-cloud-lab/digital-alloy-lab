@@ -55,13 +55,15 @@ TRIP_DESIGN = 0.10
 #      first-order RC. The 50 % level (TRIP_FAST, through TAU_FAST) catches the cat's eyes, the only cases that load
 #      the core; the 10 % level (through TAU_SLOW) guards the fiber end, whose limit is thermal. A 2.5-4 mm pool's
 #      capillary fundamental is about 20-85 Hz (estimate). In run_slosh_trip.py (the map alone), a 0.2 rad slosh at
-#      25 Hz trips a 3 ms fast filter 17 times an hour and a 200 ms slow one 4 times on Head B at 10°; 5 ms and 500 ms
-#      trip none in any case run. So both are set there (fix of 2026-12-18: the fast level was unfiltered and the slow
-#      one 50 ms, which a 50 Hz slosh trips 800 times an hour).
+#      20-25 Hz trips a 5 ms fast filter up to 2 times an hour with the map interpolated and 25-122 times read at its
+#      nearest point, and a 200 ms slow one up to 17 times; 10 ms trips none but 3 an hour at 20 Hz read at the nearest
+#      point, and 500 ms none in any case run. So the levels go through 10 ms and 500 ms (fixes of 2026-12-18: the fast
+#      level was unfiltered, then 5 ms, and the slow one 50 ms, which a 50 Hz slosh trips 800 times an hour). The
+#      laser's power signal goes through a matched RC at each level, so the ratio holds through a ramp or a laser-off.
 TRIP_FAST = 0.50
-TAU_FAST = 5e-3          # s (RC 10.7 kOhm x 0.47 uF film on the trip board)
-TAU_SLOW = 0.5           # s (RC 49.9 kOhm x 10 uF film on the trip board: a small resistor, so the comparator's input
-                         # bias current shifts the level little)
+TAU_FAST = 10e-3         # s (RC 10.0 kOhm x 1.0 uF film on the trip board)
+TAU_SLOW = 0.5           # s (RC 49.9 kOhm x 10 uF film on the trip board, held between tracks and read through a
+                         # buffer)
 
 # ---- the detector chain (each an estimate unless a source is given)
 CHAIN = dict(

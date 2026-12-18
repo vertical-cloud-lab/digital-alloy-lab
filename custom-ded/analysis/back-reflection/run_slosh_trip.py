@@ -7,7 +7,7 @@ trip compares a filtered reading in time, so a share doesn't say how often it tr
 passes. README §5 used Rice's level-crossing rate for that. This script drives each map with a sloshing tilt in time
 and runs the reading through the board's levels, so the false trips per hour come out directly:
 
-- fast level: 50 % of output, unfiltered, or through a first-order RC of tau_f = 1, 2, 3, 5, 7 or 10 ms (the design: 5);
+- fast level: 50 % of output, unfiltered, or through a first-order RC of tau_f = 1, 2, 3, 5, 7 or 10 ms (the design: 10);
 - slow level: 10 % of output through an RC of 50 ms (the board's first value), 100, 200 or 500 ms (the design: 500).
 
 The slosh (estimates; no measurement of a copper DED pool's slosh was found): each tilt component is a damped
@@ -245,7 +245,7 @@ def run_map(i, f0=F0, sigmas=None):
             r = simulate(G, sig, T_ALL, base, f0=f0)
             cases.append(dict(case=label(c), **r, share_over_50_map=c["by_sigma"][str(sig)]["share_over_50pct"]))
 
-        def badness(r):   # the map alone, at the design's filters first, then at shorter ones
+        def badness(r):   # the map alone, through 5 ms and 500 ms first, then through shorter filters
             e = r["edge"]
             return (e["events_fast"]["5 ms"], e["events_slow_by_tau"]["500 ms"], e["events_fast"]["3 ms"],
                     e["events_slow_by_tau"]["200 ms"], e["events_fast"]["1 ms"], e["events_slow_by_tau"]["50 ms"],
@@ -315,10 +315,10 @@ def report(res):
          f"ratio {res['zeta']:g} (estimates), total RMS slope sigma. The reading is the tilt map of "
          "run_ripple_frozen.py (floor included), interpolated bilinearly. Levels at 1 kW: fast "
          f"{res['levels_W']['fast']:.0f} W, unfiltered or through a first-order RC of tau_f; slow "
-         f"{res['levels_W']['slow']:.0f} W through 50-500 ms (the design: 5 ms and 500 ms). Trips per hour of "
+         f"{res['levels_W']['slow']:.0f} W through 50-500 ms (the design: 10 ms and 500 ms). Trips per hour of "
          "deposition: upcrossings of the filtered reading over the level (with the latch, the first one stops the "
          f"build). Each case ran {res['t_all_s']:.0f} s, every case on the same tilt series; at 0.1 and 0.2 rad the "
-         "three worst of each row (by the map alone, at the design's filters first) were rerun for "
+         "three worst of each row (by the map alone, through 5 ms and 500 ms first) were rerun for "
          f"{res['t_long_s']:.0f} s on a fresh series, and those rates replace theirs. '0 (<N)': none seen in any "
          "case, with N the one-sided 95 % bound for the shortest run. Each row gives the most trips of any of its "
          "27 cases, column by column.", ""]

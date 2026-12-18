@@ -161,7 +161,7 @@ R = [
      "SM1A9 $22.88 + SM1L10 $16.49 (https://www.thorlabs.com/item/SM1L10, 09:21Z), read through the lab Pi's "
      "tunnel", 39.37, 60.00),
     ("Return monitor", "Trip board: photodiode amplifier, two comparator levels against set fractions of the "
-     "laser's own 0-8 V output-power signal (50 % through a 5 ms filter for the core, 10 % through a 500 ms filter for the "
+     "laser's own 0-8 V output-power signal (50 % through a 10 ms filter for the core, 10 % through a 500 ms filter for the "
      "fiber end, the power signal filtered the same way; a probe check), latch, outputs to the laser's MOD and EN inputs, a relay contact in safety relay 1's chain. Now", "BYU-built (parts from Mouser)", "see analysis/back-reflection/trip_board.csv", 1, 163.64,
      "listing", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/custom-ded/analysis/"
      "back-reflection/trip_board.csv", "2026-12-18T05:28Z", "days",

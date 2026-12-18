@@ -50,15 +50,17 @@ scripts here, a sourced value (linked), or marked *estimate*.
     work (a rippled pool pushing at 10°: 44 W in the facet model, 53 W averaged over frozen ripple patterns) and
     2.66× below the lowest hazard; any fiber-end hazard reads at least 2.55× it. The smallest hazard trips it in
     0.24 s, with 60 J onto the fiber end; a water-cooled plug is rated for 20 kJ.
-  - **50 %, through a 5 ms filter,** for the core. Only a smooth cat's eye loads the core, and each reads at least
-    1.7× this level (1.5× on Head C). It trips in 4.6 ms (5.6 ms on Head C), cutting the laser's modulation and
-    enable inputs, with about 0.5 J into the core.
+  - **50 %, through a 10 ms filter,** for the core. Only a smooth cat's eye loads the core, and each reads at least
+    1.7× this level (1.5× on Head C). It trips in 9.0 ms (11.0 ms on Head C), cutting the laser's modulation and
+    enable inputs, with about 1 J into the core.
   - **The pool's slosh sets both filters** (§5, `run_slosh_trip.py`). No 10° raster, smooth or rippled, and no start
     pad reaches either level on average, but a sloshing pool sends bursts over both. Simulated in time on §2's tilt
-    maps at 0.1-0.2 rad RMS (*estimate*; no measurement exists), an unfiltered 50 % level would trip about 700-40,000
-    times an hour, and a 50 ms filter on the 10 % level 800 times an hour if the pool sloshes at 50 Hz (4,900 at
-    25 Hz). A 2.5-4 mm pool sloshes at about 20-85 Hz (*estimate*). Through 5 ms and 500 ms, no case trips at
-    25-100 Hz, as long as the pool never tilts as a whole past 29°.
+    maps at 0.1-0.2 rad RMS (*estimate*; no measurement exists), an unfiltered 50 % level would trip about 650-40,000
+    times an hour, and a 50 ms filter on the 10 % level 860 times an hour if the pool sloshes at 50 Hz (6,400 at
+    20 Hz). A 2.5-4 mm pool sloshes at about 20-85 Hz (*estimate*). Through 10 ms and 500 ms, no case trips at
+    20-100 Hz with the map interpolated (at most 3 an hour read at its nearest point), as long as the pool never
+    tilts as a whole past 29°. A 5 ms filter, the first choice, lets up to 2 an hour through at 20-25 Hz, and up to
+    122 read at the nearest point.
   - A relay in the safety chain backs both up, 11 ms after either level trips. The laser's power signal goes
     through the same filters as the reading, so a ramp or a laser-off doesn't move the ratio. The board's parts
     come to about $165 (`trip_board.csv`).
@@ -595,14 +597,15 @@ its own first-order filter, set from a simulated slosh (below). Both compare the
 
 | Level | Filter | What it guards | Trips |
 |---|---|---|---|
-| **Fast: 50 %** of output | RC, τ 5 ms (10.7 kΩ × 0.47 µF film on the trip board), and a matched RC on the power signal | the core. The only cases over 10 W into the core are smooth cat's eyes: 6 on Head B, the smallest reading 852 W (1.7× the level); 3 on Head C, from 756 W (1.5×) | 4.6 ms after a step to the smallest on Head B (5.6 ms on Head C), sooner for larger ones |
+| **Fast: 50 %** of output | RC, τ 10 ms (10.0 kΩ × 1.0 µF film on the trip board), and a matched RC on the power signal | the core. The only cases over 10 W into the core are smooth cat's eyes: 6 on Head B, the smallest reading 852 W (1.7× the level); 3 on Head C, from 756 W (1.5×) | 9.0 ms after a step to the smallest on Head B (11.0 ms on Head C), sooner for larger ones |
 | **Slow: 10 %** of output | RC, τ 500 ms (49.9 kΩ × 10 µF film), and a matched RC on the power signal; both held while the laser is off and read through a buffer | the fiber end, whose limit is thermal: every case over a limit, and alone for those that read under 50 % (146 on Head B, 74 on Head C) | 0.24 s after a step to the smallest hazard on Head B (0.22 s on Head C), sooner for larger ones |
 
 - The slow level sees the mean: at most 33 W from a sloshing pool pushing at 10° on Head B (`out/ripple_frozen.json`, `tap_mean_on_map`), and
   53 W from short waves (§2), floor included. The fast level sits 9× above the highest mean reading in normal work (28× on Head C),
   and 4.4× above the highest single short-wave pattern (114 W).
-- Before the fast level trips, a cat's eye puts about 0.5 J into the core (0.50 J on Head B, 0.52 J on Head C;
-  0.02 J with no filter). Before the slow level trips, a hazard puts at most 60 J onto the fiber end and under
+- Before the fast level trips, a cat's eye puts about 1 J into the core (0.98 J on Head B, 1.02 J on Head C;
+  0.02 J with no filter, about 0.5 J through 5 ms). The relay backup alone, if the fast path failed, would let
+  2.3-2.6 J through. Before the slow level trips, a hazard puts at most 60 J onto the fiber end and under
   0.1 J into the core. A water-cooled QBH plug is rated for 2 kW for 10 s, 20 kJ (§4).
 - **The power signal is filtered too.** Each level runs the laser's power signal through an RC matched to the
   reading's, so both carry the same power history and their ratio stays the surface's through a ramp, the probe
@@ -614,7 +617,7 @@ its own first-order filter, set from a simulated slosh (below). Both compare the
   and a buffer (U6) reads the held capacitors, so each track starts from the last track's filtered ratio. Without
   the hold, the filter would average only over the time since the laser came on, for the first half second of
   every track, and pass a slosh more easily. The simulation below runs the laser continuously, which is what the
-  hold reproduces. The fast level needs no hold: its window is a few milliseconds.
+  hold reproduces. The fast level needs no hold: its window is about 10 ms.
 - **The probe check.** A 20 ms probe shows the slow level only 4 % of a step (1 − e^(−20/500)), so the slow level
   can't judge the probe. A separate comparator (U7) compares the unfiltered reading with 10 % of the unfiltered
   power signal, enabled by the controller only during the probe, and sets the same latch (§6).
@@ -625,30 +628,39 @@ noise (damping ratio 0.2, *estimate*), and the reading runs through each filter.
 pool's fundamental, f = (1/2π)·√((g·k + (γ/ρ)·k³)·tanh(kh)) with k = π/L, where surface tension dominates:
 46-85 Hz for a 2.5 mm pool 0.2-1 mm deep, and 19-38 Hz for a 4 mm pool (γ 1.3 N/m, the melt-pool model's input in
 [`../../sim/cluster/meltpool_lbf/make_case.py`](../../sim/cluster/meltpool_lbf/make_case.py), and ρ 7,900 kg/m³;
-both *estimates*). So the runs cover 25, 50 and 100 Hz. Trips per hour of deposition, the most of any of the 27
+both *estimates*). So the runs cover 20, 25, 50 and 100 Hz. Trips per hour of deposition, the most of any of the 27
 push beads, at an RMS whole-pool tilt of 0.2 rad (at 0.1 rad in brackets, where any), from the map alone:
 
-| Head, tilt | Slosh | Fast level, no filter | 3 ms | 5 ms | Slow level, 50 ms | 200 ms | 500 ms |
-|---|---|---:|---:|---:|---:|---:|---:|
-| B, 10° | 100 Hz | 39,891 (689) | 0 | 0 | 10 | 0 | 0 |
-| B, 10° | 50 Hz | 20,481 (349) | 0 | 0 | 811 | 0 | 0 |
-| B, 10° | 25 Hz | 10,224 (167) | 17 (1) | 0 | 4,907 (14) | 4 | 0 |
-| C, 10° | 25-100 Hz | 1,728-6,300 | 0 | 0 | 0-18 | 0 | 0 |
-| B, 15° | 25-100 Hz | 3,259-13,188 | 0-4 | 0 | 0-244 | 0 | 0 |
-| C, 15° | 25-100 Hz | 384-1,428 | 0 | 0 | 0 | 0 | 0 |
+| Head, tilt | Slosh | Fast level, no filter | 3 ms | 5 ms | 7 ms | 10 ms | Slow level, 50 ms | 200 ms | 500 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B, 10° | 100 Hz | 39,154 (656) | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
+| B, 10° | 50 Hz | 20,565 (374) | 0 | 0 | 0 | 0 | 864 | 0 | 0 |
+| B, 10° | 25 Hz | 10,249 (148) | 26 | 2 | 0 | 0 | 4,828 (17) | 6 | 0 |
+| B, 10° | 20 Hz | 8,433 (129) | 71 (5) | 0 | 0 | 0 | 6,358 (82) | 17 | 0 |
+| C, 10° | 20-100 Hz | 1,393-6,319 (2-8) | 0 | 0 | 0 | 0 | 0-79 | 0 | 0 |
+| B, 15° | 20-100 Hz | 2,687-12,959 (2-13) | 0-22 | 0-2 | 0 | 0 | 0-675 | 0 | 0 |
+| C, 15° | 20-100 Hz | 320-1,428 | 0 | 0 | 0 | 0 | 0-3 | 0 | 0 |
 
-A 0 means none in 600-3,600 s of each case (under 3-18 an hour at 95 % confidence). At 0.05 rad (run at 100 Hz)
+A 0 means none in any of the 27 cases, each run for 600 s, and 3,600 s for the three worst of each row (one case
+seen with none in 600 s is under 18 an hour at 95 % confidence, in 3,600 s under 3). At 0.05 rad (run at 100 Hz)
 nothing trips.
 
 - **The bursts are short.** The slosh sweeps the pool through the tilts that aim the return back up the beam in a
-  fraction of its period: at 100 Hz a 1 ms filter already removes all but 8 an hour. A slower slosh stays over the
-  levels longer, so 25 Hz sets both filters: 5 ms on the fast level and 500 ms on the slow one.
-- **The choice holds** in one case rerun with damping ratios of 0.1 and 0.4, at 200 Hz, and with the map read at
-  its nearest point instead of interpolated: 5 ms and 500 ms trip none (§3 of the output). Read that way, the
-  simulated slosh is over 50 % for 0.98 % of the time against the map's own 0.97 %, so its statistics are the
-  map's; interpolating cuts that to 0.32 %, as the peaks are narrower than the map's 0.05 rad spacing.
+  fraction of its period: at 100 Hz a 1 ms filter already removes all but 11 an hour. A slower slosh stays over the
+  levels longer, so the slowest, 20-25 Hz, sets both filters: 10 ms on the fast level and 500 ms on the slow one.
+- **Other assumptions** (§3 of the output: the case with the most trips through 5 ms, Head B at 10° over a low bead
+  on a plate, 270°, at 0.2 rad, an hour each). Damping ratios of 0.1 and 0.4 change little (0-1 an hour through
+  5 ms). Read at its nearest map point instead of interpolated, the map lets more through: 25 an hour through 5 ms
+  at 25 Hz and 122 at 20 Hz, against 0 and 3 through 10 ms. 500 ms trips none in any of these runs. So 10 ms, not
+  the first choice of 5 ms.
+- **Which reading is right.** Read at the nearest point, with tilts past the map counted as over, the simulated
+  slosh spends the map's own share of time over 50 % (1.01 % against 1.00 %), and its share past the map matches
+  the Gaussian tail (0.197 % against 0.193 %). Interpolated, it spends 0.44 % over 50 %, which suggests the peaks
+  over 50 % are narrower than the map's 0.05 rad spacing (inferred; a finer map would settle it). That checks the
+  tilt's distribution, not how long the bursts last, so the true rate likely lies between the two readings.
 - **Tilts past 29°.** The map stops at 0.5 rad. Counting every tilt past it as a full return, as §2 does, leaves up
-  to 1,200 trips an hour on the fast level through 5 ms at 25 Hz (48 at 100 Hz), and none through 500 ms. A 29°
+  to 1,100 trips an hour on the fast level through 5 ms at 20-25 Hz and 490 through 10 ms (none at 100 Hz), and up
+  to 2 through 500 ms. A 29°
   tilt across a 2.5 mm pool is a 1.4 mm rise from one side to the other, 1.4-7× the pool's depth of 0.2-1 mm
   (*estimate*), so the map alone is the design case. The scope at commissioning checks it (step 5 below).
 
@@ -674,21 +686,22 @@ amplifier's 5 V rail.
 2. Set the gain so that this step is 1.86× the fast level and 9.3× the slow one.
 3. Check that the reading on the grit-blasted pad, pushing at 10°, is under a third of the slow level. Check the
    filters' delays with steps from a signal generator into the reading's input, with a fixed voltage in place of
-   the laser's power signal (which also asserts emission present): 3.9 ms for a step to 1.86× the fast level, and 0.24 s for a
+   the laser's power signal (which also asserts emission present): 7.7 ms for a step to 1.86× the fast level, and 0.24 s for a
    step to 2.6× the slow one.
 4. Repeat step 1 with the head at 3°, 6° and 10°, and compare the readings with §11's table: the model's tilt
    dependence, checked on the real head.
 5. On the first beads, record the reading on the scope: the slosh's frequency and the length of its bursts over each
-   level. If the pool sloshes at 50 Hz or faster, 3 ms and 200 ms trip none in the model, and the filters can be
-   shortened; if slower than 25 Hz, they need rechecking with `run_slosh_trip.py`.
+   level. If the pool sloshes at 50 Hz or faster, 5 ms and 200 ms trip at most once an hour in the model, read
+   either way, so the filters can be shortened; if slower than 20 Hz, or by more than 0.2 rad RMS, they need
+   rechecking with `run_slosh_trip.py`.
 
 **Timing:**
 
 | Path | Steps (each an *estimate*) | Total | Worst case before emission stops |
 |---|---|---|---|
-| Fast | the 5 ms filter reaching 50 % (4.4 ms after a step to the smallest cat's eye on Head B, 5.4 ms on Head C), then photodiode and amplifier (35 µs), comparator and latch (10 µs), laser off after MOD/EN go low (about 100 µs) | 4.6 ms (5.6 ms on Head C) | 4-5 J onto the fiber end, 0.5-0.7 J into the core (the largest loads of any case for that long) |
+| Fast | the 10 ms filter reaching 50 % (8.8 ms after a step to the smallest cat's eye on Head B, 10.8 ms on Head C), then photodiode and amplifier (35 µs), comparator and latch (10 µs), laser off after MOD/EN go low (about 100 µs) | 9.0 ms (11.0 ms on Head C) | 8-10 J onto the fiber end, 1.0-1.3 J into the core (the largest loads of any case for that long) |
 | Slow level | the 500 ms filter reaching 10 % (0.24 s after a step to the smallest hazard on Head B, 0.22 s on Head C), then the fast path | 0.24 s | 60 J onto the fiber end, under 0.1 J into the core |
-| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level trips: 15.5 ms after a step to the smallest cat's eye on Head B (16.5 ms on Head C) | 14-15 J onto the fiber end, 1.8-2.0 J into the core |
+| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level trips: 19.9 ms after a step to the smallest cat's eye on Head B (21.9 ms on Head C) | 18-20 J onto the fiber end, 2.3-2.6 J into the core |
 
 - The laser-off time is an *estimate*: Raycus modulates to 5 kHz (R2); IPG's YLR-1000-K switches in 30 µs typical
   and 50 µs max (I2). The 35 µs, 10 µs, 10 ms and 1 ms are *estimates* too (`run_monitor.py`).
@@ -698,7 +711,8 @@ amplifier's 5 V rail.
 **Wiring** (Raycus RFL-C1000 global version, DB25 [R2]; check the pin numbers in the unit's own guide before
 wiring):
 
-- the reference comes from the analog power monitor, pin 13;
+- the reference comes from the analog power monitor, pin 13, buffered, then through each level's matched RC;
+- the controller's probe window (a digital output, high for the 20 ms probe) enables the probe check;
 - either level sets the latch, whose output pulls the modulation and laser-enable inputs low;
 - the relay contact sits in series with safety relay 1 (`../../design/bom.csv`, the G9SE-201), which opens the
   laser's two-channel interlock;
@@ -746,7 +760,7 @@ The start is when the head sees bare metal: no pool yet, so the full mirror retu
   probe alone would take 0.86 s to melt the pad, so it doesn't in its 20 ms, and its 2 J leave the pad a little
   warm; with the ramp starting from the probe's 10 %, the pool forms sooner than 13 ms. If the fast path ever
   failed, the ramp would keep the power low while the relay backup acts: it opens 11 ms after a level trips, about
-  16 ms after the return steps up, when a ramp that started at the same moment is at about 40 % power.
+  20 ms after the return steps up, when a ramp that started at the same moment is at about 45-50 % power.
 - **No dwell.** Start the traverse with the probe, and have the controller refuse a dwell with the laser on. A pool
   parked under the beam is free to take the smooth, centered cap shapes of §2, the cat's eye; the LPBF study found its
   parked keyhole returned 150 W, and its controller now refuses slow marks. At the 3-20 mm/s that the melt-pool model
@@ -781,7 +795,7 @@ architecture.md §11's table is regenerated from it):
 | R03 | ND filter OD 2, 25 mm (Thorlabs NE20B), only if the splitter leaks more than ~1 % | $43.55 (list) | now |
 | R04 | 600-grit ground-glass diffuser, 25 mm (Thorlabs DG10-600) | $18.95 (list) | now |
 | R05 | C-mount to SM1 adapter and SM1 tube (Thorlabs SM1A9 + SM1L10) | $39.37 (list) | now |
-| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % through 5 ms, 10 % through 500 ms, the signal filtered the same way), a probe check, latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $163.64 ($109.64 of parts from Mouser's API, $54 *estimate* for the PCB and passives) | now |
+| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % through 10 ms, 10 % through 500 ms, the signal filtered the same way), a probe check, latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $163.64 ($109.64 of parts from Mouser's API, $54 *estimate* for the PCB and passives) | now |
 | R07 | Two NC bimetal thermostats that open at 60 °C, TO-220 (Sensata 67L060), on the QBH receiver and the nozzle holder | $17.36 (Mouser's API, 2 × $8.68) | now |
 | R08 | Monitor cube, for a head without a camera port | $0 in the total ($300-800, *estimate*) | later |
 
@@ -863,8 +877,8 @@ New for copper DED:
 - **Most of the light ends in the chamber:** 850-900 W pushing at 10-15°. The enclosure, not the head, takes most
   of copper's reflection, and on the CAD child's head much of it lands on the seal plate.
 - **The pool's slosh sets the trip's filters.** Run in time through the filters (`run_slosh_trip.py`), a pool that
-  sloshes at 0.2 rad RMS would trip an unfiltered 50 % level 10,000-40,000 times an hour on Head B at 10°, at
-  25-100 Hz. The slower the slosh, the longer its bursts, so a 25 Hz slosh sets both filters: 5 ms and 500 ms
+  sloshes at 0.2 rad RMS would trip an unfiltered 50 % level 8,000-40,000 times an hour on Head B at 10°, at
+  20-100 Hz. The slower the slosh, the longer its bursts, so a 20-25 Hz slosh sets both filters: 10 ms and 500 ms
   (§5).
 
 ## 10. Limits
@@ -955,7 +969,7 @@ included; from [`out/flat.json`](out/flat.json) and [`out/flat_headC.json`](out/
 | `run_ripple_frozen.py` | frozen ripple patterns (12 a case) and maps of whole-pool tilts (317 a case) for the 27 push beads at 10° (`--tilt=15`: at 15°) | 15-25 min |
 | `run_sensitivity.py` | the design cases with the nozzle's and pool's reflectance, the bore and the stand-off varied (Head B) | 1 min |
 | `run_monitor.py` | the return monitor: ghost floor, tap readings, trip levels and filters, timing (reads the scans' `out/*.json`, rippled and powder included) | 30 s |
-| `run_slosh_trip.py` | a sloshing pool in time (25, 50 and 100 Hz) on `run_ripple_frozen.py`'s tilt maps, through fast filters of 0-10 ms and slow ones of 50-500 ms: trips per hour; a cat's eye's and the smallest hazard's trip times | 20 min |
+| `run_slosh_trip.py` | a sloshing pool in time (20, 25, 50 and 100 Hz) on `run_ripple_frozen.py`'s tilt maps, through fast filters of 0-10 ms and slow ones of 50-500 ms: trips per hour; a cat's eye's and the smallest hazard's trip times | 30 min |
 | `trip_board.csv` | the trip board's (R06) parts, priced from Mouser's API | |
 | `cad_clearance.py` | the escaping light against the CAD child's head body, boot and seal plate (Head C), every push bead, and the light going down | 3 min |
 | `for_cad.json` | §7's numbers for the coaxial-head CAD child, machine-readable | |
