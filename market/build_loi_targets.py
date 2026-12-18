@@ -476,7 +476,8 @@ def update_letters(volumes):
         if pid in volumes:
             note = (
                 f"[Drafter's note, delete before sending: {volumes[pid]}. "
-                "Size the signer's own need against this.]"
+                "Size the signer's own need against this and the target's own figure, if any, in the CSV's "
+                "`letter_volume` column.]"
             )
         else:
             note = "[" + VOLUME_PLACEHOLDER.format(part=pid).strip("[]") + "]"

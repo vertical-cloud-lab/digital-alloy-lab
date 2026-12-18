@@ -34,7 +34,7 @@ powder becomes hard to clear from printed passages.
 **Why it matters to us.** [Injector faces drive many of our redesign loops, and each loop on a production
 printer costs us about N weeks.] [We would use more alloys than IN625 and IN718 if the data existed.]
 
-**Volume.** <!-- VOL:P1-injector -->[Drafter's note, delete before sending: main injectors built a year (one per engine), Western launch industry, any route; 40-70% printed today (est.): 500-1,300 (mid 900); government and university test programs, subscale LOX/H2 or LOX/CH4 workhorse injectors a year: 1-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed cores meet the requirements below, we expect
+**Volume.** <!-- VOL:P1-injector -->[Drafter's note, delete before sending: main injectors built a year (one per engine), Western launch industry, any route; 40-70% printed today (est.): 500-1,300 (mid 900); government and university test programs, subscale LOX/H2 or LOX/CH4 workhorse injectors a year: 1-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> If printed cores meet the requirements below, we expect
 to need about [N] a year for [engine], from about [year].
 
 **Qualification route.** For flight hardware, NASA-STD-6030 Class A1 (fracture critical under NASA-STD-5019A) with
@@ -71,7 +71,7 @@ fillet where that tank failed, as predicted, when it was burst to failure.
 **Why it matters to us.** [A conformal tank in our envelope gives about N% more delta-V than spheres.] [Tank lead
 time sets our schedule.]
 
-**Volume.** <!-- VOL:P2-tank -->[Drafter's note, delete before sending: liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route: 46-136 (mid 85); satellite makers, half-ESPA-class printed tanks a year (exact design and close variants): 2-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If tanks of this kind meet the requirements below, we expect
+**Volume.** <!-- VOL:P2-tank -->[Drafter's note, delete before sending: liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route: 46-136 (mid 85); satellite makers, half-ESPA-class printed tanks a year (exact design and close variants): 2-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> If tanks of this kind meet the requirements below, we expect
 to need about [N] a year for [bus or program], from about [year].
 
 **Qualification route.** AIAA S-080 for metallic pressure vessels, NASA-STD-5019 fracture control and NASA-STD-6030,
@@ -101,7 +101,7 @@ review.
 **Why it matters to us.** [Braze joints and machined passages set our cost and scrap rate.] [Coking or cracking
 at the tip sets our overhaul interval.]
 
-**Volume.** <!-- VOL:P3-fuelnozzle -->[Drafter's note, delete before sending: LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed: 27,300-57,800 (mid 42,000) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> A LEAP engine carries 19 nozzles. If printed
+**Volume.** <!-- VOL:P3-fuelnozzle -->[Drafter's note, delete before sending: LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed: 27,300-57,800 (mid 42,000) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> A LEAP engine carries 19 nozzles. If printed
 tips meet the requirements below, we expect to need about [N] a year for [engine], from about [year].
 
 **Qualification route.** Our process specification under the engine's type certificate (14 CFR Part 33), following
@@ -130,7 +130,7 @@ would review the lab's full-size section of that bracket (or the whole bracket a
 **Why it matters to us.** [A machined bracket wastes most of its titanium billet.] [Forging lead times set our
 schedule.]
 
-**Volume.** <!-- VOL:P4-pylonbracket -->[Drafter's note, delete before sending: printed titanium brackets and fittings installed a year on the A350 and 787 (documented part types only): 291-1,356 (mid 530); airframers, A350 pylon brackets a year: 57-576 (mid 120) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed brackets meet the requirements below, we
+**Volume.** <!-- VOL:P4-pylonbracket -->[Drafter's note, delete before sending: printed titanium brackets and fittings installed a year on the A350 and 787 (documented part types only): 291-1,356 (mid 530); airframers, A350 pylon brackets a year: 57-576 (mid 120) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> If printed brackets meet the requirements below, we
 expect to need about [N] a year for [program], from about [year].
 
 **Qualification route.** [Our customer's process approval under 14 CFR Part 25 / an FAA Parts Manufacturer Approval
@@ -158,7 +158,7 @@ cockpit kick-panel bracket that the 574th Aircraft Maintenance Squadron installe
 aluminum part that was being replaced 80 percent of the time during maintenance, is the model. As a first article we
 would review the lab's print of that bracket at 0.6 scale, and then [parts we name].
 
-**Volume.** <!-- VOL:P5-kickbracket -->[Drafter's note, delete before sending: printed metal spare parts a year for US military aircraft (est.): 1,300-20,000 (mid 5,000); depots and MRO shops, F-22 kick-panel brackets a year: 10-60 (mid 24) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> The need covers [N] parts across [fleet], [N] of which
+**Volume.** <!-- VOL:P5-kickbracket -->[Drafter's note, delete before sending: printed metal spare parts a year for US military aircraft (est.): 1,300-20,000 (mid 5,000); depots and MRO shops, F-22 kick-panel brackets a year: 10-60 (mid 24) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> The need covers [N] parts across [fleet], [N] of which
 are titanium or aluminum brackets and fittings of this size. This states a need, not an order.
 
 **Acceptance.** The substitution path in Airworthiness Bulletin AWB-1015, with [engineering authority] classing
@@ -194,7 +194,7 @@ corrugation teeth between 0.56 mm slots, built cone-up without supports.
 **Why it matters to us.** [Machined or electroformed horns at these bands take N weeks.] [A one-piece horn with an
 integral transition removes a flange and its alignment.]
 
-**Volume.** <!-- VOL:P6-horn -->[Drafter's note, delete before sending: feed horns built a year for satellites, any route (Starlink-type phased arrays excluded): 1,170-4,880 (mid 2,440); government and university test programs, mm-wave horns for cubesat radiometers a year: 1-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed horns meet the requirements below, we expect to
+**Volume.** <!-- VOL:P6-horn -->[Drafter's note, delete before sending: feed horns built a year for satellites, any route (Starlink-type phased arrays excluded): 1,170-4,880 (mid 2,440); government and university test programs, mm-wave horns for cubesat radiometers a year: 1-20 (mid 5) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> If printed horns meet the requirements below, we expect to
 need about [N] a year for [missions or product line], from about [year].
 
 **Qualification route.** RF acceptance on an antenna range (gain, pattern, return loss), dimensional and
