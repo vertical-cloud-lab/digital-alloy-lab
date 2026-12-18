@@ -37,15 +37,20 @@ WINDOW_M = (0.3, 0.5)      # estimate: door window distance from the melt pool i
 T_STOP_S = ((0.001, 0.001, "the laser's modulation input and wiring, 1 ms (estimate)"),
             (0.015, 0.015, "the safety relay alone (Omron G9SE-201, 15 ms maximum by its datasheet)"),
             (0.025, 0.035, "the chain as it has to be built: the safety relay, then force-guided relays (EN 50205) "
-                           "into the laser's interlock, a passive 5 V 20 mA loop (user guide Table 8) that is below "
-                           "the G9SE's 24 VDC 4 mA minimum contact load, then the laser's own interlock-to-off time, "
-                           "which the guide doesn't give: 25-35 ms (estimate until measured)"),
+                           "with low-level contacts into the laser's interlock, a passive 5 V 20 mA loop (user guide "
+                           "Table 8) whose 5 V is below the G9SE's 24 VDC minimum contact load, then the laser's own "
+                           "interlock-to-off time, which the guide doesn't give: 25-35 ms, taking about 10 ms for the "
+                           "relays to release and up to 10 ms for the laser (estimates until measured)"),
             (0.100, 0.100, "a slow path, 100 ms (estimate)"))
 # A steel skin under the mirror return (IEC 60825-4 4.3.1 asks an unattended machine's guard to hold its foreseeable
 # exposure for at least 8 h). Screening estimates, not a guard test:
-SKIN_MM = (2.0, 3.0)        # mm, the chamber's steel skins (architecture.md section 6)
+SKIN_MM = (2.0, 3.0)        # mm, the chamber's steel walls and door (architecture.md section 6)
+ROOF_MM = 6.0               # mm, the roof plate (cad/README.md section 2; parts-for-cad.md)
 SKIN_M = (0.3, 0.5)         # estimate: the chamber's walls and roof from the melt pool (850 x 750 x 600 mm inside)
-STEEL_ABS = (0.30, 0.40)    # estimate: absorptance of clean mild steel near 1 um; oxide or paint raise it
+STEEL_ABS = (0.30, 0.80)    # estimate: absorptance of mild steel near 1 um, from clean (0.3-0.4) to oxidized,
+                            # painted or fume-coated (0.6-0.8), as a chamber's inner walls become
+STEEL_ALPHA = (4e-6, 1.3e-5)  # m2/s, estimate: thermal diffusivity of stainless (4e-6) to mild steel (1.3e-5),
+                              # handbook values
 STEEL_J_CM3 = 7.85 * 1250   # estimate: 7.85 g/cm3 x about 1,250 J/g to heat steel from room temperature to its
                             # melting point (about 1,000 J/g) and melt it (about 250 J/g)
 
@@ -137,21 +142,34 @@ def main() -> None:
     v = both(lambda p: LH.e_direct(p, WINDOW_M[0], cone[0], r_cu), lambda x: f"{x:,.0f} W/cm²")
     row(f"Irradiance on a window {WINDOW_M[0]:.1f} m away that the mirror return reaches (narrowest cone)", *v,
         "no plastic filter holds this: keep the window out of every specular path, or use a camera")
+    spot_mm = cone[0] * SKIN_M[0] * 1000
+    row(f"The mirror return's spot {SKIN_M[0]:.1f} m from the pool (1/e² diameter, narrowest cone)",
+        f"{spot_mm:.0f} mm", "same", f"{cone[0]:.2f} rad x {SKIN_M[0]:.1f} m: what a sensor on the skin has to see")
     v = both(lambda p: (LH.e_direct(p, SKIN_M[1], cone[0], r_cu), LH.e_direct(p, SKIN_M[0], cone[0], r_cu)),
              lambda x: f"{x[0]:,.0f}-{x[1]:,.0f} W/cm²")
     row(f"Irradiance on a steel skin {SKIN_M[0]:.1f}-{SKIN_M[1]:.1f} m away (walls, roof) that the mirror return "
         "reaches (narrowest cone)", *v, "the roof's Ø250 mm opening around the head is closed by a fabric bellows "
         "(silicone-coated glass fabric, BOM E06), not steel, and a return off a slightly tilted part goes up toward it")
 
-    def melt_s(p):
+    def melt_s(p, t_lo, t_hi):
         e = LH.e_direct(p, SKIN_M[0], cone[0], r_cu)
-        return (STEEL_J_CM3 * SKIN_MM[0] / 10 / (STEEL_ABS[1] * e), STEEL_J_CM3 * SKIN_MM[1] / 10 / (STEEL_ABS[0] * e))
-    v = both(melt_s, lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
-    row(f"Time for that return to melt through a {SKIN_MM[0]:.0f}-{SKIN_MM[1]:.0f} mm steel skin "
+        return (STEEL_J_CM3 * t_lo / 10 / (STEEL_ABS[1] * e), STEEL_J_CM3 * t_hi / 10 / (STEEL_ABS[0] * e))
+    v = both(lambda p: melt_s(p, *SKIN_MM), lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
+    row(f"Time for that return to melt through a {SKIN_MM[0]:.0f}-{SKIN_MM[1]:.0f} mm steel wall or door "
         f"{SKIN_M[0]:.1f} m away, if no heat is conducted away", *v,
-        f"absorptance {STEEL_ABS[0]}-{STEEL_ABS[1]}, {STEEL_J_CM3 / 1000:.1f} kJ/cm³ to heat and melt steel "
-        "(estimates). A lower bound: conduction and radiation lengthen it, and a 3 mm skin may hold, so only a "
-        "guard test settles it. IEC 60825-4 4.3.1 asks an unattended machine's guard to hold for at least 8 h")
+        f"absorptance {STEEL_ABS[0]}-{STEEL_ABS[1]}, oxidized or coated steel the fast end; "
+        f"{STEEL_J_CM3 / 1000:.1f} kJ/cm³ to heat and melt steel (estimates). Conduction and radiation lengthen it, "
+        "and a clean 3 mm wall may hold, so only a guard test settles it. IEC 60825-4 4.3.1 asks an unattended "
+        "machine's guard to hold for at least 8 h")
+    v = both(lambda p: tuple(1000 * math.sqrt(4 * a * t) for a, t in zip(STEEL_ALPHA, melt_s(p, *SKIN_MM))),
+             lambda x: f"{x[0]:.0f}-{x[1]:.0f} mm")
+    row("How far heat spreads along that wall in its melt-through time, sqrt(4αt)", *v,
+        f"α = {STEEL_ALPHA[0] * 1e6:.0f} (stainless) to {STEEL_ALPHA[1] * 1e6:.0f} mm²/s (mild steel), handbook values "
+        "(estimate). A thermal switch farther than this from the spot barely warms before the wall is through, "
+        "so switches would need a pitch of a few cm over every surface the return can reach")
+    v = both(lambda p: melt_s(p, ROOF_MM, ROOF_MM), lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
+    row(f"The same for the {ROOF_MM:.0f} mm roof plate {SKIN_M[0]:.1f} m away", *v,
+        "as above; the fabric bellows in the roof's opening would go much faster")
     for t0, t1, lab in T_STOP_S:
         v = both(lambda p: (p * t0, p * t1),
                  lambda x: f"{x[0]:.3g} J" if x[0] == x[1] else f"{x[0]:.3g}-{x[1]:.3g} J")

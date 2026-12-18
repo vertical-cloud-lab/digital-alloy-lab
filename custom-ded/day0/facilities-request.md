@@ -36,9 +36,11 @@ read on 2026-12-17 through the lab's BYU network link (read-only):
   gets one.
 - **Over $5,000, the work needs approval** as a priority project of the college's dean or director and a vice
   president. Every 208 V route for CuDED-1 is under that line scaled to Facilities' figure (about $2,500 for the
-  largest), and by the public-data model too, except the 60 A circuit for a 1.5 kW laser, at about $5,000. The
-  transformer route that lets both machines run at once (c'') is well over it (about $16,000). A request canceled
-  after the estimate is charged 1 %.
+  largest), and by the public-data model too, except the 60 A circuit for a 1.5 kW laser, at about $5,000. Of the
+  transformer routes, the double-throw switch (c'2) is under it scaled (about $3,500) but over it by the model (about
+  $7,500). The interlocked panel (c'3) and the route that lets both machines run at once (c'') are over it either
+  way: about $8,000 scaled, and $15,500 or $16,000 by the model. A request canceled after the estimate is charged
+  1 %.
 
 **Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there, FT-1's new
 circuits and what each plan adds for CuDED-1; byu-vcl PR 441's floor plan
@@ -59,12 +61,12 @@ the year. Three checks on that visit would settle the DED's plan without a secon
 to it:
 
 > While you're in CB 154 for FT-1's circuits, could you also check three things for a second laser machine planned for
-> the room (CuDED-1, a copper directed-energy-deposition cell with a 1 kW fiber laser, up to about 6.5 kVA at 208 V)?
+> the room (CuDED-1, a copper directed-energy-deposition cell with a 1 kW fiber laser, up to about 7.5 kVA at 208 V)?
 >
 > 1. The 30 A twist-lock at the sink: which panel and breaker feed it, is it in use, and is it on a GFCI breaker?
 > 2. Which panel FT-1's new laser circuit comes from, and whether it uses the twist-lock's circuit or conduit.
-> 3. The conduit FT-1's laser circuit runs in: its size and fill, and whether it could later carry a 208 V 40 A
->    two-pole circuit for CuDED-1 as well.
+> 3. The conduit FT-1's laser circuit runs in: its size and fill, and whether it could later carry a 208 V two-pole
+>    circuit of 40–50 A (60 A for a 1.5 kW laser) for CuDED-1 as well.
 >
 > No work on CuDED-1's circuit yet; a rough estimate would help us plan. Thank you.
 
@@ -93,7 +95,7 @@ to it:
 >    nameplate data once the laser is chosen. Which panel and conduit are you using for FT-1's laser, and could this
 >    circuit go through that conduit too?
 > 3. **Panel 1PA:** its spare spaces and present load. FT-1's new circuits and CuDED-1 would add up to about 41 A
->    to its busiest phase.
+>    (44 A with the laser in our parts list) to its busiest phase.
 > 4. **If no 208 V circuit can be had, the transformer:** could CuDED-1 share the atomizer's supply, interlocked so
 >    only one runs (a shared receptacle, a double-throw switch, or key-interlocked breakers)? Or could the fuses and
 >    the primary breaker go from 40 to 60 A, with a small panel on the secondary, so both run at once?

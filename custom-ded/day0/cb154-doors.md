@@ -36,12 +36,14 @@ Sources:
   [comment on the strip doorway](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7301998314)
   ("The doorway width is an estimate") and the [camera-pose fit](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7358754838).
 
-**What follows for the 850 mm frame.** The 3.86 ft annotation is the main entrance's opening, jamb to jamb: 46.3 in.
-(1,177 mm). Its leaf has to be narrower than that, so the sketch's "48"" is probably the frame's outside, which points to
-a 42–44 in. leaf, and the leaves scaled off the plan read high (at all four doors the scaled leaf is wider than its
-wall gap, which can't be). The clear width with the door open is then roughly **39.5–44 in. (1,000–1,120 mm)**
-(estimate: the 46.3 in. opening less 2.5–7 in. for the frame, the stop and the open leaf, as a 36 in. leaf clears
-32–34 in.). That passes the 850 mm frame (871 mm with its door hardware) with about 130–250 mm to spare. If PR 441's
+**What follows for the 850 mm frame.** The 3.86 ft annotation is the main entrance's width jamb to jamb: 46.3 in.
+(1,177 mm). Read as the inside of the door frame, it fits a leaf of about 46 in.; read as the wall opening the frame
+sits in, a 42–44 in. leaf, and the sketch's "48"" would then be the frame's outside. Either way the leaves scaled off
+the plan read high (at all four doors the scaled leaf is wider than its wall gap, which can't be). The clear width with
+the door open is then roughly **39.5–44 in. (1,000–1,120 mm)**, which covers both readings (estimate: the 46.3 in.
+less about 2.5 in. for the stop and the open leaf if it is the frame's inside, or up to 7 in. with the frame too if
+it is the wall opening, as a 36 in. leaf clears 32–34 in.). That passes the 850 mm frame (871 mm with its door
+hardware) with about 130–250 mm to spare. If PR 441's
 36 in. leaf were right instead, the clear width would be about 32–34 in. (813–864 mm), and the frame might not pass.
 The strip doorway (1.3–1.7 m wide, estimates) passes it either way, and the route in from the building's dock is not
 recorded anywhere public. So the frame stays at 850 mm, pending one tape measurement of the main entrance.

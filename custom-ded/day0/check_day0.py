@@ -111,6 +111,7 @@ def prose_checks():
     ch_lo, ch_hi = CI.HEAT_DED_CHILLER[1], CI.HEAT_DED_CHILLER[2]
     both_ch = (heat_lo - tie_lo + ch_lo, heat_hi - tie_hi + ch_hi)
     bpp, cpp = route_total("b''"), route_total("c''")
+    c2, c3 = route_total("c'2"), route_total("c'3")
     cpp_lead = route("c''")["lead_wk"]
     spaces = [r["spaces"] for r in rows]
     spaces_ft1 = [r["spaces_ft1"] for r in rows]
@@ -160,7 +161,7 @@ def prose_checks():
          "the DED on its own visit, scaled (b'', b')"),
         ("facilities-request.md", r"brings a new 40 A circuit to about (\$[\d,]+)", [money(ded["b'"]["conduit_k"])],
          "b' through FT-1's conduit, scaled"),
-        ("facilities-request.md", r"a 1 kW fiber laser, up to about ([\d.]+) kVA at 208 V", [half(kva["ded_jpt"])],
+        ("facilities-request.md", r"a 1 kW fiber laser, up to about ([\d.]+) kVA at 208 V", [half(kva["ded_raycus"])],
          "the note for FT-1's work order: CuDED-1 at most, kVA"),
         ("facilities-request.md", r"unscaled, the model gives about (\$[\d,]+) and (\$[\d,]+)\.",
          [money(ded["b''"]["alone"][1]), money(ded["b'"]["alone"][1])], "the DED by the model (b'', b')"),
@@ -168,7 +169,14 @@ def prose_checks():
          "the largest 208 V route, scaled (PF's $5,000 line)"),
         ("facilities-request.md", r"by the public-data model too, except the (\d+) A circuit for a 1\.5 kW laser, at about "
          r"(\$[\d,]+)\.", [over_5k, money(route_total("b'60")[1])], "208 V routes over PF's $5,000 line by the model"),
-        ("facilities-request.md", r"well over it \(about (\$[\d,]+)\)", [money(cpp[1])], "route c'' (PF's $5,000 line)"),
+        ("facilities-request.md", r"the double-throw switch \(c'2\) is under it scaled \(about (\$[\d,]+)\) but over it "
+         r"by the model \(about (\$[\d,]+)\)",
+         [money(CI.scaled(c2[1])), money(c2[1])] if CI.scaled(c2[1]) < 5000 < c2[1] else ["?", "?"],
+         "route c'2 against PF's $5,000 line"),
+        ("facilities-request.md", r"are over it either way: about (\$[\d,]+) scaled, and (\$[\d,]+) or (\$[\d,]+) by "
+         r"the model", [money(CI.scaled(c3[1])), money(c3[1]), money(cpp[1])]
+         if money(CI.scaled(c3[1])) == money(CI.scaled(cpp[1])) and 5000 < CI.scaled(c3[1]) else ["?", "?", "?"],
+         "routes c'3 and c'' against PF's $5,000 line"),
         ("facilities-request.md", r"up to about ([\d.]+) kVA \(([\d.]+) kVA",
          [half(kva["ded_jpt"]), half(kva["ded_raycus"])], "CuDED-1 at most, kVA (JPT-class, Raycus)"),
         ("facilities-request.md", r"extended about (\d+) m", [f"{RT.RUN_TL_M['expected']:g}"],
@@ -176,8 +184,11 @@ def prose_checks():
         ("facilities-request.md", r"40 A circuit with a neutral\*\* from panel 1PA \((\d+) A for the laser in our parts "
          r"list, (\d+) A for a 1\.5 kW one\)", [f"{two_pole_for(ray)}", f"{two_pole_for(ray15)}"],
          "two-pole circuit for the Raycus and a 1.5 kW laser"),
-        ("facilities-request.md", r"would add up to about (\d+) A to its busiest phase",
-         [f"{round(max(max(r['phases_all']) for r in rows))}"], "busiest phase on 1PA, A"),
+        ("facilities-request.md", r"would add up to about (\d+) A \((\d+) A with the laser in our parts list\) to its "
+         r"busiest phase", [f"{round(max(max(r['phases_all']) for r in rows))}", f"{round(CI.busiest_raycus())}"],
+         "busiest phase on 1PA, A (JPT-class; Raycus on 50 A)"),
+        ("facilities-request.md", r"a 208 V two-pole circuit of (\d+)–(\d+) A \((\d+) A for a 1\.5 kW laser\)",
+         [f"{CI.DED_OCPD[k]}" for k in ("b'", "b'50", "b'60")], "the note: the DED's breaker sizes"),
         ("facilities-request.md", r"take about ([\d.]+)–([\d.]+) kW more", [half(heat_lo / 1e3), half(heat_hi / 1e3)],
          "heat from both machines, kW"),
         ("facilities-request.md", r"\((\d+)–(\d+) kW if CuDED-1 needs", [f"{round(both_ch[0] / 1e3):d}",
@@ -201,10 +212,15 @@ def prose_checks():
         ("README.md", r"leave only ([\d.]+) A for the DED", [one(PB.LIM["c40"][0])], "c40 per-phase limit, A"),
         ("README.md", r"an existing conduit, about (\$[\d,]+) and a day of work", [fac],
          "Facilities' figure for FT-1's laser circuit"),
-        ("README.md", r"the model gives (\$[\d,]+)–([\d,]+), about (\$[\d,]+) expected\. Facilities' (\$[\d,]+) sits",
+        ("README.md", r"the model gives (\$[\d,]+)–([\d,]+), about (\$[\d,]+) expected\. Facilities' \"day of work\" "
+         r"matches the model's expected hours \(about \d+\), so the difference is the rest: (\$[\d,]+) less",
          [money(cal["model"][0]), money(cal["model"][2])[1:], money(cal["model"][1]), fac],
          "the model for Facilities' job, and Facilities' figure"),
-        ("README.md", r"an in-house rate of about \$(\d+)/h", [f"{RT.RATE[0]:.0f}"], "the model's low rate, $/h"),
+        ("README.md", r"matches the model's expected hours \(about (\d+)\)", [f"{cal['hours']:.0f}"],
+         "the model's expected hours for Facilities' job"),
+        ("README.md", r"leaves about \$(\d+)–(\d+)/h for labor, where the model assumes \$(\d+)/h",
+         [f"{CI.round5(x)}" for x in cal["implied_rate"]] + [f"{cal['rate']:.0f}"],
+         "the labor rate Facilities' figure implies, and the model's"),
         ("README.md", r"at ([\d.]+) of the model's expected value \(([\d.]+) if the \$1,000 included the disconnect\)",
          [f"{cal['ratio']:.2f}", f"{cal['ratio_with_disc']:.2f}"], "the scale, without and with the disconnect"),
         ("README.md", r"draws up to about ([\d.]+) kW from the wall", [b3ph_kw], "route b'' largest laser draw, kW"),
@@ -269,7 +285,6 @@ def prose_checks():
          r"carries (\d+) A, enough for 40 A but not for 50 A",
          [words.get(sc["ccc"], str(sc["ccc"])), f"{sc['factor'] * 100:.0f}", f"{sc['ampacity']:.0f}"]
          if sc["ok"] and not sc50["ok"] else ["?", "?", "?"], "A11: derating"),
-        ("facilities-questions.md", r"low case, about \$(\d+)/h", [f"{RT.RATE[0]:.0f}"], "E3: the model's low rate, $/h"),
         ("facilities-questions.md", r"draws ([\d.]+) A at 480 V", [one(fla_p)], "B1: transformer primary FLA"),
         ("facilities-questions.md", r"holds the secondary to about (\d+) A in all", [f"{pri_on_sec:.0f}"],
          "B1: 40 A primary breaker on the secondary"),
@@ -284,8 +299,9 @@ def prose_checks():
         ("facilities-questions.md", r"need (\d+) to (\d+) new spaces \(FT-1's (\d+) or (\d+) of them: its work order's "
          r"(\d+),", [f"{min(spaces)}", f"{max(spaces)}", f"{min(spaces_ft1)}", f"{max(spaces_ft1)}",
                      f"{CI.NEW_SPACES['lpbf_a_wo'] + CI.NEW_SPACES['lpbf_c_new']}"], "new spaces in 1PA"),
-        ("facilities-questions.md", r"up to about (\d+) A on 1PA's busiest phase",
-         [f"{round(max(max(r['phases_all']) for r in rows))}"], "busiest phase on 1PA, A"),
+        ("facilities-questions.md", r"up to about (\d+) A on 1PA's busiest phase \((\d+) A with the BOM's Raycus",
+         [f"{round(max(max(r['phases_all']) for r in rows))}", f"{round(CI.busiest_raycus())}"],
+         "busiest phase on 1PA, A (JPT-class; Raycus on 50 A)"),
         ("facilities-questions.md", r"Saves one new circuit on FT-1's visit, about (\$[\d,]+) scaled", [saves_1pa12],
          "1PA-12 saves, on FT-1's visit"),
         ("facilities-questions.md", r"While both run: ([\d.]+)–([\d.]+) kW with the DED on the tie-in",
@@ -308,6 +324,9 @@ def prose_checks():
     chain_key = next(k for k in hz if k.startswith("Energy on a stationary spot before the beam stops: the chain"))
     chain_row, chain_ms = hz[chain_key], re.search(r"(\d+-\d+) ms", chain_key).group(1)
     hundred = lambda cell: f"{round(float(num(cell).replace(',', '')), -2):,.0f}"
+    # seconds as the request rounds them: to 0.5 s below 2 s, to whole seconds above
+    secs = lambda cell: "-".join(f"{round(float(x) * 2) / 2:g}" if float(x) < 2 else f"{round(float(x))}"
+                                 for x in num(cell).split("-"))
     C += [
         ("lso-request.md", r"Direct beam past the focus:\*\* above the eye MPE for ([\d–]+) m \(([\d–]+) m\)",
          [num(x) for x in row("NHZ, direct beam past the focus")], "LSO: NHZ, direct beam"),
@@ -328,8 +347,14 @@ def prose_checks():
         ("lso-request.md", r"about ([\d,]+)–([\d,]+) W/cm² \(([\d,]+)–([\d,]+) W/cm²\) at 0\.3–0\.5 m",
          [hundred(v) for x in row("Irradiance on a steel skin") for v in num(x).split("-")],
          "LSO: steel-skin irradiance (to 100 W/cm²)"),
-        ("lso-request.md", r"melts through a 2–3 mm skin in about ([\d–]+) s \(([\d–]+) s\)",
-         [lo_hi_int(x) for x in row("Time for that return to melt through")], "LSO: melt-through time (whole s)"),
+        ("lso-request.md", r"on a spot about (\d+) mm across", [num(row("The mirror return's spot")[0])],
+         "LSO: the mirror return's spot on the skin"),
+        ("lso-request.md", r"melts through a 2–3 mm wall in about ([\d.–]+) s \(([\d.–]+) s\)",
+         [secs(x) for x in row("Time for that return to melt through")], "LSO: melt-through time, walls"),
+        ("lso-request.md", r"through the 6 mm roof in about ([\d.–]+) s \(([\d.–]+) s\)",
+         [secs(x) for x in row("The same for the 6 mm roof")], "LSO: melt-through time, roof"),
+        ("lso-request.md", r"Heat spreads only ([\d–]+) mm along the wall",
+         [num(row("How far heat spreads")[0])], "LSO: heat spread along the wall"),
         ("lso-request.md", r"(\d+) J \(([\d.]+) J\) through the safety relay alone \((\d+) ms at most\)",
          [num(x) for x in relay_row] + [f"{relay_ms}"], "LSO: energy through the relay alone (J = W x s)"),
         ("lso-request.md", r"about ([\d.–]+) J \(([\d.–]+) J\) for ([\d–]+) ms",

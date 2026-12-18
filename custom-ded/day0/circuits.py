@@ -240,13 +240,22 @@ def calibration() -> dict:
     model = cost3(lambda c: without_disconnect(job("lpbf_a_wo", c)))
     with_disc = cost3(lambda c: job("lpbf_a_wo", c))
     fac = PB.fact("new_208_circuit_usd")
-    low = RT.route_cost(without_disconnect(job("lpbf_a_wo", "low")))
+    exp = RT.route_cost(without_disconnect(job("lpbf_a_wo", "expected")))
+    hours, mat = exp["hours"][1], exp["material"]
+    # Facilities' "day of work" taken as the model's expected hours: what the figure leaves per hour for labor once
+    # the materials (the model's low to high, no markup) are paid
+    implied = ((fac - mat[2]) / hours, (fac - mat[0]) / hours)
     return dict(model=model, facilities=fac, ratio=fac / model[1], model_with_disc=with_disc,
-                ratio_with_disc=fac / with_disc[1], low_hours=low["hours"][0], low_rate=RT.RATE[0],
-                low_design=low["design"][0], low_permit=low["permit"][0])
+                ratio_with_disc=fac / with_disc[1], hours=hours, material=mat, implied_rate=implied,
+                rate=RT.RATE[1], design=exp["design"][1], permit=exp["permit"][1])
 
 
 K = calibration()["ratio"]
+
+
+def round5(x: float) -> int:
+    """Dollars per hour to the nearest $5."""
+    return int(5 * round(x / 5))
 
 
 def scaled(x: float) -> float:
@@ -370,6 +379,16 @@ def ded_costs(route: str) -> dict:
     return out
 
 
+def ft1_items() -> list[tuple[str, tuple[float, ...]]]:
+    """FT-1's line currents on 1PA: its laser's two-pole circuit, its chiller and the rest of FT-1."""
+    return [("L-A", (NEED["L-A"]["amps"],) * 2), ("L-C", (NEED["L-C"]["amps"],)), ("L-B", (NEED["L-B"]["amps"],))]
+
+
+def busiest_raycus() -> float:
+    """1PA's busiest phase with the BOM's Raycus on a new 50 A circuit (b'50), for the request's question 3."""
+    return max(phase_loads(ft1_items() + [("D-1", PB.line_currents(SCEN["b50"], _RAY, "strict"))]))
+
+
 def plan_rows() -> list[dict]:
     rows = []
     for p in PLANS:
@@ -377,8 +396,7 @@ def plan_rows() -> list[dict]:
             b = "1PA-12" if b_key == "lpbf_b_1pa12" else "new"
             keys = [j for _, _, j in p["assign"]] + [b_key]
             ded_route = next(j for n, _, j in p["assign"] if n == "D-1")
-            items = [("L-A", (NEED["L-A"]["amps"],) * 2), ("L-C", (NEED["L-C"]["amps"],)),
-                     ("L-B", (NEED["L-B"]["amps"],))]
+            items = ft1_items()
             ded_amps = DED_LINE[ded_route]()
             ph_all = phase_loads(items + [("D-1", ded_amps)])
             ph_no_tl = phase_loads(items) if ded_route == "b''" else ph_all
@@ -536,11 +554,14 @@ def write_md(rows: list[dict]) -> str:
           "disconnect was asked for afterward, so the figure is taken not to include it. `routes.py`'s model, given "
           "the same job (a 2-pole breaker, #10 copper pulled through 15-40 m of existing conduit and an L6-20R, no "
           f"new conduit and no disconnect), gives **{RT.money_range(cal['model'][0], cal['model'][2])}, "
-          f"{money(cal['model'][1])} expected**. Facilities' figure sits between that and the model's low case, "
-          f"{money(cal['model'][0])}: {cal['low_hours']:.1f} h at ${cal['low_rate']:.0f}/h (Utah public "
-          "universities' shop rates) on the shortest run, low prices, no design hours and no permit. The expected "
-          "case assumes $100/h (the GSA median and an estimating service's rate), a few design hours and a permit, "
-          "which an in-house job this size evidently doesn't carry.", "",
+          f"{money(cal['model'][1])} expected**. Facilities' \"day of work\" is about the model's expected "
+          f"{cal['hours']:.1f} h, so the hours aren't the difference. What is: ${cal['facilities']:,.0f} less the "
+          f"materials (${round(cal['material'][0], -1):,.0f}-{round(cal['material'][2], -1):,.0f} by the model) "
+          f"leaves about ${round5(cal['implied_rate'][0])}-{round5(cal['implied_rate'][1])}/h for labor, where the "
+          f"model's expected case assumes ${cal['rate']:.0f}/h (the GSA median and an estimating service's rate); "
+          f"and the model adds design hours (${cal['design']:,.0f}), a permit (${cal['permit']:,.0f}), a "
+          f"{RT.MARKUP * 100:.0f} % markup on materials and a {RT.CONTINGENCY * 100:.0f} % contingency, which an "
+          "in-house job this size evidently doesn't carry (question E3).", "",
           f"So this page also gives each cost **scaled to Facilities' basis**: the model's expected cost times "
           f"{cal['ratio']:.2f} (Facilities' figure over the model's expected for the same job). If the figure did "
           f"include the disconnect, the factor is {cal['ratio_with_disc']:.2f} (the model gives "
@@ -603,8 +624,9 @@ def write_md(rows: list[dict]) -> str:
         t = cost3(lambda c, k=k: ded_jobs(c)[k])
         L.append(f"| the DED, route ({k}): {r['name'][0].lower() + r['name'][1:]} | {RT.money_range(t[0], t[2])} "
                  f"({money(t[1])}) | {money(scaled(t[1]))} | {r['lead_wk'][0]:g}-{r['lead_wk'][1]:g} weeks |")
-    L += ["", f"FT-1's laser circuit is the job Facilities priced: about ${cal['facilities']:,.0f} and a day of work, "
-          "feasible before the end of the year, so its lead time here is 0.5-2 weeks (estimate). The chiller's "
+    L += ["", f"FT-1's laser circuit is the job Facilities priced, plus the lockable disconnect asked for afterward. "
+          f"Facilities' figure, about ${cal['facilities']:,.0f} and a day of work, is for the circuit alone, and the "
+          "job is feasible before the end of the year, so its lead time here is 0.5-2 weeks (estimate). The chiller's "
           "circuit is in the same work order, so it should come at the same time, not after the model's 2-8 weeks.",
           ""]
     return "\n".join(L) + "\n"
