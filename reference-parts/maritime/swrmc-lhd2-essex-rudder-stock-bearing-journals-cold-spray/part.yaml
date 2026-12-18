@@ -2,7 +2,7 @@ slug: swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray
 part: 'Rudder stock of USS Essex (LHD 2): typical forged-steel stock with two cold-sprayed bearing journal bands
   (repair, not a new part)'
 catalog_id: swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray
-generated_utc: '2026-12-18T09:28:46Z'
+generated_utc: '2026-12-18T17:26:25Z'
 fidelity:
   grade: D
   reason: S1 and S2 give only job totals (23 h, about 220 lb of powder) and no image or dimension; the stock is
@@ -23,7 +23,7 @@ sources:
   S2:
     title: NCMS for NAVSEA 05T, cold spray repair of both Essex rudder stocks
     org: National Center for Manufacturing Sciences
-    date: 2023-04
+    date: '2025-10-09'
     url: https://ncms.org/?p=48845
     license: copyrighted, cited only
     used_for: port and starboard rudder stocks restored; 24 dry-dock days avoided; text only

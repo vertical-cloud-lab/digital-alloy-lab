@@ -2,7 +2,7 @@ slug: marineshaft-stena-saga-pielstick-engine-frame-liner-seats
 part: Welded frame of a Wärtsilä-Pielstick 12PC2.5V main engine of the ferry Stena Saga, 12 cylinder-hole sealing
   surfaces rebuilt in situ by laser cladding with Inconel 625 (2020)
 catalog_id: marineshaft-stena-saga-pielstick-engine-frame-liner-seats
-generated_utc: '2026-12-18T15:44:52Z'
+generated_utc: '2026-12-18T17:25:04Z'
 fidelity:
   grade: D
   reason: The sources name the engine (a 12PC2.5V, so 12 cylinders of 400 mm bore) and the worn depth but give no
@@ -27,7 +27,7 @@ sources:
   S2:
     title: Laser cladding repair M/F Stena Saga
     org: Ship Technology (MarineShaft's press release)
-    date: ''
+    date: n.d.
     url: https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/laser-cladding-repair-m-f-stena-saga
     license: copyrighted, cited only
     used_for: 'the same repair: M/F Stena Saga at Öresund Dry Docks in Landskrona; ''There was wear at sealing surfaces
@@ -36,7 +36,7 @@ sources:
   S3:
     title: MS Stena Saga
     org: Wikipedia
-    date: ''
+    date: accessed 2026-12-18
     url: https://en.wikipedia.org/wiki/MS_Stena_Saga
     license: CC BY-SA 4.0
     used_for: installed power '4 × Wärtsilä-Pielstick 12PC2.5V', 22,948 kW combined; built 1981 as Silvia Regina;
@@ -44,7 +44,7 @@ sources:
   S4:
     title: SEMT Pielstick
     org: Wikipedia
-    date: ''
+    date: accessed 2026-12-18
     url: https://en.wikipedia.org/wiki/SEMT_Pielstick
     license: CC BY-SA 4.0
     used_for: the PC2 'kept the same 400 mm bore' as the PC1; the PC2.3, PC2.5 and PC2.6 are its later versions

@@ -20,7 +20,7 @@ S = [
            "NAB, WAAM, delivered in six weeks, 'WAAM propeller blade and sleeve of the bow thruster'; photo (Pelagus 3D/KHI): "
            "top, the machined blade on its palm with three bolt pockets; bottom, the four-blade thruster propeller in its "
            "tunnel with the printed blade fitted (used for every proportion)"),
-    Source("S2", "Additive Manufacturing for the Maritime Industry", "To Vima", "",
+    Source("S2", "Additive Manufacturing for the Maritime Industry", "To Vima", "2026-05-31",
            "https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/", "copyrighted, cited only",
            "thruster blade; DNV-ST-B203 AMC 2 with an EN 10204 3.2 certificate witnessed by DNV; in service as of 2025"),
     Source("S3", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992",

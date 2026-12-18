@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Kawasaki Heavy Industries installs 3D printed propeller blade from Pelagus 3D](https://www.tctmagazine.com/kawasaki-heavy-industries-installs-3d-printed-propeller-blade-pelagus-3d/) (TCT Magazine, 2024-11-06) | copyrighted, cited only | NAB, WAAM, delivered in six weeks, 'WAAM propeller blade and sleeve of the bow thruster'; photo (Pelagus 3D/KHI): top, the machined blade on its palm with three bolt pockets; bottom, the four-blade thruster propeller in its tunnel with the printed blade fitted (used for every proportion) |
-| S2 | [Additive Manufacturing for the Maritime Industry](https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/) (To Vima, ) | copyrighted, cited only | thruster blade; DNV-ST-B203 AMC 2 with an EN 10204 3.2 certificate witnessed by DNV; in service as of 2025 |
+| S2 | [Additive Manufacturing for the Maritime Industry](https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/) (To Vima, 2026-05-31) | copyrighted, cited only | thruster blade; DNV-ST-B203 AMC 2 with an EN 10204 3.2 certificate witnessed by DNV; in service as of 2025 |
 | S3 | [The Wageningen Propeller Series (G. Kuiper)](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions used for the blade (shape of its class) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

@@ -13,7 +13,7 @@ import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source("S1", "3D Printing: Offering A Stronger and More Resilient Supply Chain for Spare Parts", "Wilhelmsen", "",
+    Source("S1", "3D Printing: Offering A Stronger and More Resilient Supply Chain for Spare Parts", "Wilhelmsen", "2021-04-22",
            "https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/",
            "copyrighted, cited only",
            "photo captioned 'Inert Gas Fan Impeller Manufactured by AML3D': the as-printed impeller on a positioner (vane count, "

@@ -17,7 +17,7 @@ S = [
            "photo 'The 3D printed cooling water pipe connector' (credit Wilhelmsen, 1000 x 750 px): an oval two-bolt flange, a round "
            "spigot with two O-ring grooves near its machined end and a small hole in the end face, on a white surface; no dimensions "
            "and no object of known size"),
-    Source("S2", "Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts", "Wilhelmsen", "n.d.",
+    Source("S2", "Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts", "Wilhelmsen", "2021-04-22",
            "https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/",
            "copyrighted, cited only", "photo captioned '3D Printed Cooling Water Pipe Connector'"),
     Source("S3", "Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)", "Wilhelmsen / SINTEF", "2023",

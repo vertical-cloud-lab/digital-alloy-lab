@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Kawasaki's 3D printed spare part flown to ship via drone](https://3dprint.com/281008/kawasakis-3d-printed-spare-part-flown-to-ship-via-drone/) (3DPrint.com, 2021-04-27) | copyrighted, cited only | photo 'The 3D printed cooling water pipe connector' (credit Wilhelmsen, 1000 x 750 px): an oval two-bolt flange, a round spigot with two O-ring grooves near its machined end and a small hole in the end face, on a white surface; no dimensions and no object of known size |
-| S2 | [Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts](https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/) (Wilhelmsen, n.d.) | copyrighted, cited only | photo captioned '3D Printed Cooling Water Pipe Connector' |
+| S2 | [Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts](https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/) (Wilhelmsen, 2021-04-22) | copyrighted, cited only | photo captioned '3D Printed Cooling Water Pipe Connector' |
 | S3 | [Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) (Wilhelmsen / SINTEF, 2023) | copyrighted, cited only | slide 3: obsolete legacy part with a 135-day lead time |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

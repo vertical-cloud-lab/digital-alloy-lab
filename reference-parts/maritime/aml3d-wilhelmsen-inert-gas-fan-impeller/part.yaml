@@ -2,7 +2,7 @@ slug: aml3d-wilhelmsen-inert-gas-fan-impeller
 part: Inert gas blower fan impeller, wire-arc printed in marine-grade stainless steel (AML3D for Wilhelmsen and
   thyssenkrupp)
 catalog_id: aml3d-wilhelmsen-inert-gas-fan-impeller
-generated_utc: '2026-12-18T09:20:13Z'
+generated_utc: '2026-12-18T17:24:59Z'
 fidelity:
   grade: D
   reason: no dimension is published; vane count, curvature, boss and proportions come from S1's photo, and the 560
@@ -15,7 +15,7 @@ sources:
   S1:
     title: '3D Printing: Offering A Stronger and More Resilient Supply Chain for Spare Parts'
     org: Wilhelmsen
-    date: ''
+    date: '2021-04-22'
     url: https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/
     license: copyrighted, cited only
     used_for: 'photo captioned ''Inert Gas Fan Impeller Manufactured by AML3D'': the as-printed impeller on a positioner

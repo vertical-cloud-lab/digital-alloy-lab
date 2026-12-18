@@ -1,7 +1,7 @@
 slug: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
 part: Cooling water pipe connector, Kawasaki engine on an MMA Offshore vessel (Wilhelmsen printed spare)
 catalog_id: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
-generated_utc: '2026-12-18T09:24:48Z'
+generated_utc: '2026-12-18T17:26:28Z'
 fidelity:
   grade: D
   reason: the photo (S1) gives the form and its proportions as ratios, but nothing in it has a known size and no
@@ -23,7 +23,7 @@ sources:
   S2:
     title: 'Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts'
     org: Wilhelmsen
-    date: n.d.
+    date: '2021-04-22'
     url: https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/
     license: copyrighted, cited only
     used_for: photo captioned '3D Printed Cooling Water Pipe Connector'

@@ -16,7 +16,7 @@ S = [
     Source("S1", "Cold Spray Repair Process", "Southwest Regional Maintenance Center / NAVSEA", "2023-04-18",
            "https://www.navsea.navy.mil/Media/News/Article-View/Article/3496074/cold-spray-repair-process/",
            "US-gov public domain", "two rudder stock bearing journals of USS Essex repaired by cold spray; 23 h of spraying, close to 220 lb of powder, 80,000 cu ft nitrogen; text only"),
-    Source("S2", "NCMS for NAVSEA 05T, cold spray repair of both Essex rudder stocks", "National Center for Manufacturing Sciences", "2023-04",
+    Source("S2", "NCMS for NAVSEA 05T, cold spray repair of both Essex rudder stocks", "National Center for Manufacturing Sciences", "2025-10-09",
            "https://ncms.org/?p=48845", "copyrighted, cited only", "port and starboard rudder stocks restored; 24 dry-dock days avoided; text only"),
 ]
 d = {

@@ -1,7 +1,7 @@
 slug: sy-metal-2m-waam-ship-propeller
 part: Two-meter wire-arc printed ship propeller with a DNV verification statement (SY Metal, South Korea)
 catalog_id: sy-metal-2m-waam-ship-propeller
-generated_utc: '2026-12-18T13:04:02Z'
+generated_utc: '2026-12-18T17:25:23Z'
 fidelity:
   grade: D
   reason: the 2 m diameter is stated (S1) and the photo gives the blade count, hub-to-bore ratio and blade outline,
@@ -14,7 +14,7 @@ sources:
   S1:
     title: Additive Manufacturing enters the maritime mainstream
     org: DNV
-    date: ''
+    date: '2022-03-24'
     url: https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/
     license: copyrighted, cited only
     used_for: 'DNV verification statement for ''a ship propeller with a two-metre diameter'' made by WAAM at SY

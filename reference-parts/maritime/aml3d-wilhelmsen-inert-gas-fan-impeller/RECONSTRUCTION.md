@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [3D Printing: Offering A Stronger and More Resilient Supply Chain for Spare Parts](https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/) (Wilhelmsen, ) | copyrighted, cited only | photo captioned 'Inert Gas Fan Impeller Manufactured by AML3D': the as-printed impeller on a positioner (vane count, curvature, boss, disc and vane proportions) |
+| S1 | [3D Printing: Offering A Stronger and More Resilient Supply Chain for Spare Parts](https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/) (Wilhelmsen, 2021-04-22) | copyrighted, cited only | photo captioned 'Inert Gas Fan Impeller Manufactured by AML3D': the as-printed impeller on a positioner (vane count, curvature, boss, disc and vane proportions) |
 | S2 | [AML3D to additively manufacture marine-grade steel impeller for thyssenkrupp and Wilhelmsen](https://www.metal-am.com/aml3d-to-additively-manufacture-marine-grade-steel-impeller-for-thyssenkrupp-and-wilhelmsen/) (Metal AM magazine, 2021-01-13) | copyrighted, cited only | the order: a marine-grade stainless steel impeller made with AML3D's WAM process |
 | S3 | [On-demand manufacturing of spare parts (NAMC 2023)](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) (Wilhelmsen (slides hosted by SINTEF), 2023) | copyrighted, cited only | IG fan impeller as a made-to-order part with a 6-8 week lead time |
 

@@ -22,15 +22,15 @@ S = [
            "much for planing; filler material Inconel 625, 0.8 mm per layer; 'the 12 surfaces at the cylinder holes' machined back "
            "to the original dimensions in situ; the ship 'went out of dock as planned'; Stena Line to decide on the other three "
            "engines at later dockings. No class society is named"),
-    Source("S2", "Laser cladding repair M/F Stena Saga", "Ship Technology (MarineShaft's press release)", "",
+    Source("S2", "Laser cladding repair M/F Stena Saga", "Ship Technology (MarineShaft's press release)", "n.d.",
            "https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/laser-cladding-repair-m-f-stena-saga",
            "copyrighted, cited only",
            "the same repair: M/F Stena Saga at Öresund Dry Docks in Landskrona; 'There was wear at sealing surfaces at cylinder holes "
            "on welded frames of a Wärtsilä Pielstick engine'; about 6 mm under the original dimension; Inconel 625; 'Each layer "
            "thickness is 0.8mm'; 12 surfaces re-machined"),
-    Source("S3", "MS Stena Saga", "Wikipedia", "", "https://en.wikipedia.org/wiki/MS_Stena_Saga", "CC BY-SA 4.0",
+    Source("S3", "MS Stena Saga", "Wikipedia", "accessed 2026-12-18", "https://en.wikipedia.org/wiki/MS_Stena_Saga", "CC BY-SA 4.0",
            "installed power '4 × Wärtsilä-Pielstick 12PC2.5V', 22,948 kW combined; built 1981 as Silvia Regina; 166.10 m"),
-    Source("S4", "SEMT Pielstick", "Wikipedia", "", "https://en.wikipedia.org/wiki/SEMT_Pielstick", "CC BY-SA 4.0",
+    Source("S4", "SEMT Pielstick", "Wikipedia", "accessed 2026-12-18", "https://en.wikipedia.org/wiki/SEMT_Pielstick", "CC BY-SA 4.0",
            "the PC2 'kept the same 400 mm bore' as the PC1; the PC2.3, PC2.5 and PC2.6 are its later versions"),
 ]
 d = {

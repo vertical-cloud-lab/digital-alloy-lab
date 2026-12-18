@@ -12,7 +12,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 from marine_shapes import propeller  # noqa: E402
 
 S = [
-    Source("S1", "Additive Manufacturing enters the maritime mainstream", "DNV", "",
+    Source("S1", "Additive Manufacturing enters the maritime mainstream", "DNV", "2022-03-24",
            "https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/",
            "copyrighted, cited only",
            "DNV verification statement for 'a ship propeller with a two-metre diameter' made by WAAM at SY Metal; fatigue test not yet "

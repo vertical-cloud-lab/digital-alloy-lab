@@ -2,7 +2,7 @@ slug: pelagus-khi-epic-salina-waam-nab-blade
 part: Replacement bow-thruster propeller blade in NAB, wire-arc printed for the gas carrier Epic Salina (Pelagus
   3D, Kawasaki Heavy Industries)
 catalog_id: pelagus-khi-epic-salina-waam-nab-blade
-generated_utc: '2026-12-18T13:03:49Z'
+generated_utc: '2026-12-18T17:25:12Z'
 fidelity:
   grade: D
   reason: no dimension is published; outline, palm, bolt pockets, hub ratio and blade width are proportioned from
@@ -24,7 +24,7 @@ sources:
   S2:
     title: Additive Manufacturing for the Maritime Industry
     org: To Vima
-    date: ''
+    date: '2026-05-31'
     url: https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/
     license: copyrighted, cited only
     used_for: thruster blade; DNV-ST-B203 AMC 2 with an EN 10204 3.2 certificate witnessed by DNV; in service as

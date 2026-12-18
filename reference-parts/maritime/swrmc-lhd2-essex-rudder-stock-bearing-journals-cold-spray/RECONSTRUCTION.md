@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Cold Spray Repair Process](https://www.navsea.navy.mil/Media/News/Article-View/Article/3496074/cold-spray-repair-process/) (Southwest Regional Maintenance Center / NAVSEA, 2023-04-18) | US-gov public domain | two rudder stock bearing journals of USS Essex repaired by cold spray; 23 h of spraying, close to 220 lb of powder, 80,000 cu ft nitrogen; text only |
-| S2 | [NCMS for NAVSEA 05T, cold spray repair of both Essex rudder stocks](https://ncms.org/?p=48845) (National Center for Manufacturing Sciences, 2023-04) | copyrighted, cited only | port and starboard rudder stocks restored; 24 dry-dock days avoided; text only |
+| S2 | [NCMS for NAVSEA 05T, cold spray repair of both Essex rudder stocks](https://ncms.org/?p=48845) (National Center for Manufacturing Sciences, 2025-10-09) | copyrighted, cited only | port and starboard rudder stocks restored; 24 dry-dock days avoided; text only |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
