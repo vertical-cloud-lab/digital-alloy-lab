@@ -3,7 +3,7 @@
 Sterling's four follow-ups of Dec 17, 08:31-08:35 UTC, worked from PR 557's [`../budget-35k/t3.md`](../budget-35k/t3.md)
 and resumed on Dec 17-18 after the merge of PRs 554 and 555. The numbers come from [`modules.py`](modules.py)
 (`python3 modules.py` rewrites the tables below and [`out/modules.json`](out/modules.json)). The budget lines are in
-[`../budget-35k/adds.csv`](../budget-35k/adds.csv) (A40-A52, with A07 and A08 lengthened) and
+[`../budget-35k/adds.csv`](../budget-35k/adds.csv) (A40-A53, with A07 and A08 lengthened) and
 [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). The fast-track branch's inputs as merged before this plan
 (PR 557's T3 plan with issue 551's scan controller) are copied in [`base/`](base/) for comparison. Prose rounds prices
 over $1,000 to the nearest $500, and the tables give exact amounts.

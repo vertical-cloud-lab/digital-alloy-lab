@@ -9,7 +9,7 @@ Sterling's follow-ups of Dec 17 08:31-08:35 UTC, from PR 557's T3 plan (../budge
   D. the existing bench, and whether the 60 Hz head-to-bed minimum is needed.
 
 Everything here is arithmetic on numbers already in the repo (fast_track.py, cad/ft_model.py, control/ftctl,
-analysis/out/fea/fixturing.md) plus the few new prices in ../budget-35k/adds.csv (A40-A52). The budget totals come
+analysis/out/fea/fixturing.md) plus the few new prices in ../budget-35k/adds.csv (A40-A53). The budget totals come
 from ../budget-35k/budget.py (the plan as re-marked here) and, for the fast-track branch as merged before this plan
 (PR 557's T3 plan with issue 551's scan controller), from the copies in base/.
 
