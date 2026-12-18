@@ -20,7 +20,7 @@ tools and catalog columns of the aerospace catalog,
 devices ([579](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/579)).
 
 <!-- status:begin -->
-**Status:** being built (see issue 580).
+**Status (2026-12-18):** 107 parts cataloged, each with a reconstruction (grade B 16, C 11, D 80), a render, a `part.yaml` and a `RECONSTRUCTION.md`; 21 FT-1 print pieces, the first twelve ranked in [`PRINT_FIRST.md`](PRINT_FIRST.md); three candidate anchors in [`ANCHORS.md`](ANCHORS.md); STEP and STL on the draft release. Seven Edison searches (in `edison/`) plus manual search. Issue 580, PR 619.
 <!-- status:end -->
 
 ![Context view: printed CoCr dental frameworks in the mouth](context/context.png)

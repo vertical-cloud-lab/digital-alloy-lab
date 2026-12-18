@@ -63,7 +63,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 1.06 (up axis z, height 14.17 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.73 (up axis z, height 14.17 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole blade, about 21 x 24 x 17 mm (actual size from the model), full size on the D40 plate
+- Full-size section that fits: the whole blade, about 25 x 22 x 14 mm, full size on the D40 plate
 
 ## Printing it on FT-1
 
