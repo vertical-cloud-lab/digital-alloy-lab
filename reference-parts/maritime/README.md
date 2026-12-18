@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, nine Edison literature waves (20 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
+**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
 <!-- status:end -->
 
 ## Layout
@@ -170,6 +170,8 @@ around the vertical axis so the parts behind the manifold and pump show; every f
 | Pressure-regulating valve body for VACCO (Penn United, July 2026) | same maker, copper-nickel and program as the cataloged Seawolf PL-30 PRV body; no hull or part number to tell them apart | trade press |
 | Parts not named: Babcock's Project Tampa parts, Wärtsilä's "critical engine component", the POSH *Teal* trial (planned), Navantia's ventilation grilles on *Monte Udala* (material not stated), the Spanish Navy's Rota center, ABB Turbocharging's printed spares, the cold spray repairs on USS *Hyman G. Rickover*, USS *North Dakota*, USS *Virginia* (a "deck plate") and USS *San Francisco* (a "seawater component"), the "30+ parts installed" by the Navy's AM Center of Excellence, APL's wire-laser DED part for an amphibious ship, and a sanitation-system valve at Bangor that was only scheduled for installation, and the parts ADNOC Gas has printed for its Das Island operations (none named; the island plant is not an offshore unit), and from RIMPAC 2026 the other 30 SPEE3D parts, the room thermostat covers and oxygen storage parts made aboard USS *Essex* (material not stated), Snowbird Technologies' 316L parts aboard *Essex*, the ADDiTEC HYBRiD-X parts on USS *Theodore Roosevelt* and Fieldmade's metal parts (none named), and a strainer printed for a Coast Guard RHIB during CJLOTS 26 in South Korea (July 2026; material not stated) | no part, ship or status named well enough to catalog or reconstruct | the retry's search notes (issue 574); for RIMPAC 2026, [USNI News, 2026-07-14](https://news.usni.org/2026/07/14/uss-essex-at-the-center-of-additive-manufacturing-trials-during-rimpac-26), [DVIDS 569327](https://www.dvidshub.net/news/569327/layer-layer-uss-essex-incorporates-3d-printing) and [3D Printing Industry, 2026-08-11](https://3dprintingindustry.com/news/snowbird-technologies-manufactures-316l-parts-aboard-uss-essex-during-rimpac-2026-253695/) |
 | Shore-side or onshore parts: 3D Metalforge heat-exchanger tubes at Shell's Jurong Island site, an Equinor/Fieldmade fan, a Shell clamp | not on a ship or offshore installation (or the site is not stated). A 2022 trade article says the Shell heat-exchanger parts went to "one of its offshore facilities" without naming it, so they stay out until a source names an offshore unit | the retry's search notes; [3D Printing Industry, 2022](https://3dprintingindustry.com/news/shell-reaps-cost-and-lead-time-benefits-of-3d-printing-obsolete-parts-207955/) |
+| Printed heat exchangers still in development: Rosswag's LPBF AISI 309 tube-bundle and plate recuperators for the MultiSchIBZ shipboard solid oxide fuel cell (2021), the NSRP project on bound-pellet-extruded 70/30 CuNi heat exchangers for submarines (2019-479-002, with Electric Boat and Austal USA), and ElectraWatch's ONR contract on process routes for printed CuNi heat exchangers | a laboratory test stand, or feedstock and process work; no part is reported on a ship or offshore unit. thyssenkrupp Marine Systems' final report on MultiSchIBZ (June 2021) says the test stand was not finished when it left the project, and that it had worked with DNV on approving AM for shipping | [Metal AM](https://www.metal-am.com/metal-3d-printed-heat-exchangers-enable-sofc-operation-in-ships/), [tkMS report (TIB)](https://edocs.tib.eu/files/e01fb23/1831125587.pdf), [NSRP](https://www.nsrp.org/project/development-of-an-additive-manufacturing-capability-for-cuni-seawater-heat-exchangers-2019-479-002/), [Sea Power](https://seapowermagazine.org/austals-electrowatch-awarded-onr-contract-for-additive-manufacturing-process/) |
+| BAE Systems' low-pressure cold spray repair of a bronze seawater valve disc (CuZn deposit; dye penetrant and a 1.5x operating-pressure test passed) | only "planned" for a trial on a harbor ship; no installation reported | [INEC 2018, doi:10.24868/issn.2515-818x.2018.043](https://doi.org/10.24868/issn.2515-818x.2018.043) (via Edison wave 10) |
 | Five hydraulic valve blocks for Equinor's Oseberg Field Centre (2023: about 40 weeks conventionally, 10 printed) | maker, process, material and installation not stated; the page shows only a polymer replica used to check the model | [Equinor, May 2023](https://equinor.com/magazine/3d-printing) |
 | Guide bar, Wilhelmsen Ships Service with Ivaldi (2018) | cast from a 3D printed pattern, not printed in metal (Wilhelmsen's flyer compares a printed pattern with a wooden one); a 2020 review describes it as printed low-alloy steel | [Wilhelmsen/Ivaldi flyer, 2018](https://wilhelmsen.com/contentassets/e377d35e1a7b41f8a7648b2833c644bd/wss_ivaldi_3d-printing-flyer_apr-2018.pdf); [Ziółkowski and Dyl, 2020](https://doi.org/10.3390/machines8040084) |
 | Hatch grates printed by Navantia | no ship, material or status stated; DNV says only that Navantia prints them because iron casting costs too much | [DNV](https://www.dnv.com/expert-story/maritime-impact/Additive-manufacturing-makes-spare-parts-easily-available-for-yachts/) |
@@ -329,6 +331,15 @@ and deck gear, and fixed two mesh problems:
   That row is updated, and the model is now a split taper bushing, from NPS's public-domain photo. Class-typical values
   for large two-stroke fuel nozzles (five holes of 0.75 to 1 mm on a tip about 15 mm across, from studies of other
   makers' nozzles) were not applied to the MAN nozzle, whose own sizes are still unpublished.
+- **Edison wave 10** ([`edison/heat-exchangers-thermal/`](edison/heat-exchangers-thermal/answer.md), fifth attempt)
+  asked for printed heat exchangers, coolers, condensers, cold plates and their repairs on ships and offshore units,
+  because the brief names heat exchangers and the catalog has one heat-exchange part (the *Polar Endeavour* ejector
+  nozzle). It found none installed, in service or in qualification, in any of the four areas it searched. Its nearest
+  results are the cataloged Marotta chilled-water valve, BAE Systems' cold spray repair of a seawater valve disc (now
+  under *Screened out*), and a 2026 review of AM in defense
+  ([doi:10.3390/jmmp10100428](https://doi.org/10.3390/jmmp10100428)) whose naval metal parts are all cataloged
+  already. Web searches found only development work, now listed under *Screened out*: Rosswag's printed recuperators
+  for the MultiSchIBZ shipboard fuel cell, and two Navy-funded copper-nickel heat-exchanger process programs.
 - **Features that had dropped out** (fifth attempt). A check ran every `build.py` with CadQuery's `cut` and `union`
   wrapped to log any step that left the volume unchanged, and a contact sheet of the 73 grade D renders was read by eye.
   Three models had lost a feature without an error:
@@ -355,7 +366,10 @@ Still thin:
   regional trade press and LinkedIn-only announcements in those languages were not read page by page;
 - LinkedIn posts, which were not fetched;
 - paywalled trade press;
-- the unnamed parts above, which may become catalogable when their makers publish more.
+- the unnamed parts above, which may become catalogable when their makers publish more;
+- heat exchangers and coolers, which the brief names: one part (the *Polar Endeavour* ejector nozzle), because
+  Edison wave 10 and the web searches found no printed heat-transfer part in service or in qualification on a ship
+  or offshore unit, only laboratory and process work.
 
 ## Rebuilding
 
