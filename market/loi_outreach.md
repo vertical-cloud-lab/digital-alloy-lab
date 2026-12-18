@@ -212,9 +212,9 @@ they did not say.
   coefficient, cold flow or hot fire? Could you offer stand time or a releasable element geometry?
 - **P2, tanks.** What MEOP, propellant, alloy and envelope do your tanks have, and what do tank cost and lead time
   do to your schedule? Would a conformal printed tank with a vane PMD change a design, or would printed domes or
-  walls for your current tanks come first? Do you weld a PMD or diaphragm into your tanks today (Moog now prints a
-  diaphragm tank in one piece)? Which proof, burst, cycle and vibration results would you need to see? Could you
-  share load cases or test time?
+  walls for your current tanks come first? Do you weld a PMD or diaphragm into your tanks today (Moog has printed
+  and tested a titanium tank with its diaphragm built in)? Which proof, burst, cycle and vibration results would you
+  need to see? Could you share load cases or test time?
 - **P3, nozzle tips.** Which tip features (swirl vanes, small ports, prefilmers) and which failures (coking,
   cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What is the smallest port
   or metering hole you need printed (Beehive's 2026 patent application says direct printing stops at about 0.33
