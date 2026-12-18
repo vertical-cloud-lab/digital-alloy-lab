@@ -2,7 +2,7 @@
 
 107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 12, D 79.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 13, D 78.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -83,6 +83,16 @@ Sources: [S1](https://doi.org/10.2186/jpr.JPR_D_21_00017) Retentive force and fi
 Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical post-and-core: FDA's root canal post regulation (Class I, 21 CFR 872.3810)
 
 Sources: [S1](https://doi.org/10.1016/j.jpor.2015.08.001) Comparison of fracture resistance between cast, CAD/CAM milling, and direct metal laser si · [S2](https://www.eos.info/en-us/metal-solutions/metal-materials) EOS CobaltChrome SP2 material data sheet (dental crown and bridge alloy)
+
+### SLM CoCr custom bar over two parallel implants 14 mm apart (Scheftner Co-Cr powder, Hanbang HBD 100D; in-vitro fit study)
+
+[<img src="scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/render.png" width="640" alt="render of scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023">](scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/RECONSTRUCTION.md)
+
+**Grade C** · SLM / LPBF · CoCr · 18 × 4 × 8 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro) [S1] · [`scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/`](scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/RECONSTRUCTION.md)
+
+Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical part: an implant-supported bar is regulated with endosseous implant abutme
+
+Sources: [S1](https://doi.org/10.1186/s12903-023-03700-w) Accuracy of fit for cobalt-chromium bar over two implants fabricated with different manufa
 
 ### SLM CoCr one-piece implant abutment-crown, mandibular second premolar (Vohra et al. 2024)
 
@@ -233,16 +243,6 @@ Sources: [S1](https://doi.org/10.3390/ma15175835) The Impact of Sintering Techno
 Regulator: research prototype, no submission
 
 Sources: [S1](https://doi.org/10.1016/j.prosdent.2018.02.010) Discrepancy of complete-arch titanium frameworks manufactured using selective laser meltin · [S2](https://www.elsevier.com/books/T/A/9780323263238) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
-
-### SLM CoCr custom bar over two parallel implants 14 mm apart (Scheftner Co-Cr powder, Hanbang HBD 100D; in-vitro fit study)
-
-[<img src="scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/render.png" width="640" alt="render of scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023">](scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/RECONSTRUCTION.md)
-
-**Grade D** · SLM / LPBF · CoCr · 19 × 5 × 6 mm · FT-1: full size on T3, D40, D25 · status: research prototype (in vitro) [S1] · [`scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/`](scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023/RECONSTRUCTION.md)
-
-Regulator: none: in-vitro research specimen, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. As a clinical part: an implant-supported bar is regulated with endosseous implant abutme
-
-Sources: [S1](https://doi.org/10.1186/s12903-023-03700-w) Accuracy of fit for cobalt-chromium bar over two implants fabricated with different manufa
 
 ### SLM Ti-6Al-4V pin-retained implant abutment (novel AM abutment, in-vitro test on Straumann analogs)
 
