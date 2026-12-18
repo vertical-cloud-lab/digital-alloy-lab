@@ -522,6 +522,7 @@ targets:
     location: North Logan, UT
     region: utah
     target_type: in-space-propulsion
+    sector: university
     relation_to_part: >-
       designs and tests: designed, analyzed and qualification-tested the anchor tank with Velo3D (400 psi MEOP, 600 psi
       proof, burst-to-failure at 1,875 psi with leak before burst, 14.1 Grms); with ATI it printed a full-ESPA version
@@ -1962,6 +1963,7 @@ targets:
     location: North Logan, Utah
     region: utah
     target_type: spacecraft-instrument
+    sector: university
     relation_to_part: >-
       integrates: ran ground operations for MIT-led microwave-sounder CubeSats (MicroMAS in 2015, MiRaTA) and tested
       the USU-side radio work (MicroMAS's transceiver was built by L-3); led the printed titanium propellant tank qualification

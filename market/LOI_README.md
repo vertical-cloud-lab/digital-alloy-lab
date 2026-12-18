@@ -1,7 +1,7 @@
 # Letters of intent, part by part
 
 *DAL issue 573, thread 4 of 5 under [issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568).
-Research only: nobody was contacted, and nothing was sent or signed. Facts checked 2026-12-17.*
+Research only: nobody was contacted, and nothing was sent or signed. Facts checked 2026-12-17 and 18.*
 
 Who could write a part-specific letter of intent (LOI) for each of the six anchor parts, and what each letter would
 ask for: organizations that buy, make, sustain or test the part or its family, in Utah first, then the rest of the
@@ -9,7 +9,7 @@ Intermountain West (AZ, CO, ID, MT, NV, NM, WY), then nationally.
 
 | File | What it is |
 |---|---|
-| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value: role to approach, gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with reasons, sources |
+| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value: sector (company, government, university or consortium), role to approach, gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with reasons, sources and a confidence flag |
 | [`loi_letters.md`](loi_letters.md) | the letter text for each part, in the signer's voice, with brackets for what only they can fill |
 | [`loi_template.md`](loi_template.md) | the one-page template the part letters follow |
 | [`loi_outreach.md`](loi_outreach.md) | a short first e-mail per target type, each under 170 words |
@@ -40,7 +40,7 @@ because its letter would be general, but it is an easy ask and can introduce the
 ## Top targets per part
 
 <!-- BEGIN:top -->
-58 targets; 36 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+58 targets (41 companies); 36 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -50,6 +50,17 @@ because its letter would be general, but it is an easy ask and can introduce the
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
 | `P6-horn` (9) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
+
+Companies only (the `sector` column), best three per part, with where they are:
+
+| Part | 1 | 2 | 3 |
+|---|---|---|---|
+| `P1-injector` | Agile Space Industries, CO (16) | Ursa Major, CO (16) | Sierra Space, CO (12) |
+| `P2-tank` | Agile Space Industries, CO (16) | Orbit Fab, CO (12) | True Anomaly, CO (12) |
+| `P3-fuelnozzle` | Williams International, UT (12) | Woodward, CO (12) | Beehive Industries, CO (12) |
+| `P4-pylonbracket` | Barnes Aerospace, UT (12) | Norsk Titanium, NY (12) | Airbus, NC (10) |
+| `P5-kickbracket` | KIHOMAC, UT (12) | Lockheed Martin F-22 Sustainment, UT (10) |  |
+| `P6-horn` | Weather Stream (Orbital Micro Systems), CO (20) | Optisys, UT (16) | Custom Microwave, CO (12) |
 <!-- END:top -->
 
 ## What the research found
@@ -71,6 +82,10 @@ because its letter would be general, but it is an easy ask and can introduce the
   designers (CU Boulder) and testers (NIST) are nearby.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC-enabled
   signature from the Air Force customer (see `loi_template.md`).
+- **Beyond aerospace:** DAL #569 and its seven threads (#574 to #580) catalog printed parts for the Navy, land
+  defense, fission, fusion, power generation and medical devices, and name three candidate anchors per field for a
+  later wave of market and letter-of-intent work. This list stops at the six aerospace anchors (Solar Turbines,
+  under P3, is its one energy target); the later wave can reuse its YAML, rubric and e-mails.
 
 ## Alternates: keep the six anchors
 
@@ -84,8 +99,8 @@ because its letter would be general, but it is an easy ask and can introduce the
 
 ## How the scores work
 
-Both scores run 1 to 5, each with a one-line reason in the CSV; the rank is their product, and ties go to the
-regional target, then the higher value.
+Both run 1 to 5, each with a one-line reason in the CSV. The rank is their product; ties go to the regional target,
+then the higher value.
 
 - **Likelihood** of a signed, non-binding letter within about three months of a good ask. 5: regional with a BYU or
   Utah AM link, or publicly invites partners on this part; 4: regional, or keen on outside AM partners; 3: needs a
@@ -98,19 +113,18 @@ regional target, then the higher value.
 
 - **Names** only where a linked public source (talk, paper, company page, official article) shows the person
   speaking on the part or its family; otherwise a role. Staff at government labs, agency research centers and the
-  lab's existing partners are never named (CLAUDE.md). Titles from 2016-2019 sources may be out of date.
+  lab's partners are never named (CLAUDE.md). Titles from 2016-2019 sources may be out of date.
 - **No contact details**: no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Sources**: public pages read on 2026-12-17. `verified` means every fact was read on a source page; `partly
-  verified` means some rest on search summaries or a page that could not be opened. Pages that refuse the runner
-  (af.mil, dla.mil, lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
+- **Sources** are public pages read on 2026-12-17 and 18. `verified`: every fact left in the row was read on a
+  source page. `partly verified`: the row's notes name the claim that was not. Pages that refuse the runner (af.mil,
+  dla.mil, lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
 - **Volumes** are thread 1's estimates ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570),
-  PR #591): each part's total and exact-part rows from its `market/part_volumes.csv` at commit `d9b69bc6`, plus any
-  figure specific to the target. The file stays on thread 1's branch so the two PRs share no file; if it changes,
-  rebuild with `python market/build_loi_targets.py --volumes <their file> --volumes-ref <commit>`. In the letters
-  the volume is a note for the drafter; the signer states their own need.
+  PR #591): each part's total and exact-part rows of its `market/part_volumes.csv` at `d9b69bc6`, plus any figure
+  specific to the target. The file stays on thread 1's branch; to rebuild, pass it with `--volumes <file>
+  --volumes-ref <commit>`. In the letters the volume is a note for the drafter; the signer states their own need.
 - **Qualification routes** name the main standards only, the same ones as thread 3's
   `qualification/test_matrix.csv` ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572)),
-  which has the full tests, specimen counts, cost and time.
+  which has the tests, specimen counts, cost and time.
 
 ## Using it
 

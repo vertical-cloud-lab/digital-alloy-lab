@@ -63,6 +63,16 @@ TARGET_TYPES = {
 # Government labs and agency research centers: role only, never a person's name (CLAUDE.md).
 ROLE_ONLY_TYPES = {"gov-lab"}
 CONFIDENCE = {"verified", "partly verified", "unverified", "draft"}
+# Who would sign: a company, a government office or lab, a university (UARCs included) or a consortium.
+# Rows set `sector` only where their type would give the wrong answer (SDL is a UARC, not a company).
+SECTOR_BY_TYPE = {
+    "defense-depot": "government",
+    "defense-program-office": "government",
+    "gov-lab": "government",
+    "university": "university",
+    "industry-consortium": "consortium",
+}
+SECTORS = {"commercial", "government", "university", "consortium"}
 
 COLUMNS = [
     "rank",
@@ -74,6 +84,7 @@ COLUMNS = [
     "location",
     "region",
     "target_type",
+    "sector",
     "relation_to_part",
     "role_to_approach",
     "outreach_email",
@@ -213,6 +224,7 @@ def row_for(target, parts, volumes):
         "location": target.get("location", ""),
         "region": target["region"],
         "target_type": target["target_type"],
+        "sector": target.get("sector") or SECTOR_BY_TYPE.get(target["target_type"], "commercial"),
         "relation_to_part": target["relation_to_part"],
         "role_to_approach": target["role_to_approach"],
         "outreach_email": outreach_for(target),
@@ -277,6 +289,8 @@ def validate(rows, parts):
             errors.append(f"{tag}: bad region {r['region']!r}")
         if r["target_type"] not in TARGET_TYPES:
             errors.append(f"{tag}: bad target_type {r['target_type']!r}")
+        if r["sector"] not in SECTORS:
+            errors.append(f"{tag}: bad sector {r['sector']!r}")
         if r["confidence"] not in CONFIDENCE:
             errors.append(f"{tag}: bad confidence {r['confidence']!r}")
         for k in ("likelihood", "value"):
@@ -339,13 +353,42 @@ def readme_table(rows, parts, vol_note):
         lines.append(f"| `{pid}` ({len(sub)}) | " + " | ".join(cells) + " |")
     n_named = sum(bool(r["public_speaker"]) for r in rows)
     n_regional = sum(r["region"] != "national" for r in rows)
+    n_commercial = sum(r["sector"] == "commercial" for r in rows)
     lines.insert(
         0,
-        f"{len(rows)} targets; {n_regional} in Utah or the Intermountain West; {n_named} with a named public "
-        f"speaker; volumes {vol_note}. Score in brackets is likelihood x value; the CSV has every row, "
-        "with roles and reasons.\n",
+        f"{len(rows)} targets ({n_commercial} companies); {n_regional} in Utah or the Intermountain West; "
+        f"{n_named} with a named public speaker; volumes {vol_note}. Score in brackets is likelihood x value; "
+        "the CSV has every row, with roles and reasons.\n",
     )
+    lines += [
+        "",
+        "Companies only (the `sector` column), best three per part, with where they are:",
+        "",
+        "| Part | 1 | 2 | 3 |",
+        "|---|---|---|---|",
+    ]
+    for pid in PART_IDS:
+        sub = [r for r in rows if r["part_id"] == pid and r["sector"] == "commercial"]
+        cells = [f"{r['_short']}, {_place(r)} ({r['score']})" for r in sub[:3]]
+        cells += [""] * (3 - len(cells))
+        lines.append(f"| `{pid}` | " + " | ".join(cells) + " |")
     return "\n".join(lines).rstrip() + "\n"
+
+
+STATES = {"utah": "UT", "colorado": "CO", "arizona": "AZ", "new mexico": "NM", "idaho": "ID", "nevada": "NV",
+          "montana": "MT", "wyoming": "WY", "california": "CA", "washington": "WA", "texas": "TX", "kansas": "KS",
+          "florida": "FL", "ohio": "OH", "new york": "NY", "pennsylvania": "PA", "virginia": "VA",
+          "tennessee": "TN", "alabama": "AL", "oklahoma": "OK", "georgia": "GA", "north carolina": "NC"}
+
+
+def _place(row):
+    """Short place for the README: the first location's state, or 'national' when there is none."""
+    loc = row["location"].split(";")[0].split("(")[0].strip()
+    for name, code in STATES.items():
+        if loc.lower().endswith(name) or loc.lower().endswith(", " + code.lower()):
+            return code
+    m = re.search(r",\s*([A-Z]{2})\b", loc)
+    return m.group(1) if m else loc
 
 
 def update_readme(table):
