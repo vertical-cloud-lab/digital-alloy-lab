@@ -129,7 +129,8 @@ Most public land-defense AM parts are field and depot spares:
   National Guard and the British Army's REME.
 - **Laser DED and cold spray repairs** at Anniston and Letterkenny Army Depots.
 - **Wire-arc and wire-laser DED:** BAE Systems Hägglunds' Microfactory, the GDELS ASCOD door axis, NP Aerospace's
-  Mastiff differential carrier, and ORNL's printed Willys Jeep bumper.
+  Mastiff differential carrier, Nurol Makina's field-trialed connection component, and ORNL's printed Willys Jeep
+  bumper.
 - **Binder jetting** for the Marine Corps.
 - **Metal Paste Deposition** (Rapidia) at Rheinmetall BAE Systems Land in Telford: a Trojan deck hatch handle, two
   Challenger 3 prototype production parts, and a prototype Land Rover brake pedal printed in four sections and TIG

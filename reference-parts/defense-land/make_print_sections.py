@@ -141,6 +141,12 @@ SECTIONS = {
          "ring, built up under the face plate's overhang, with arcs of the body wall at the corners (a Hastelloy X "
          "part; FT-1 prints it as a 316L proxy)"),
     ],
+    "nurol-makina-metalworm-waam-armored-vehicle-connection-component": [
+        ("ear-strip-11x47x107", "box", dict(x0=-1, x1=11, y0=-23.5, y1=23.5, z0=34, z1=142), 1.0,
+         "a full-size 47 mm strip of the ear, 11 mm thick from its outer face: the rounded top, the stepped hole "
+         "(spot face, bushing counterbore and bore) and the ear's root on the base, laid flat on T3 (the real part is "
+         "WAAM steel; FT-1 prints a 316L or 17-4PH stand-in)"),
+    ],
 }
 
 def cut_piece(slug, name, kind, p, scale):

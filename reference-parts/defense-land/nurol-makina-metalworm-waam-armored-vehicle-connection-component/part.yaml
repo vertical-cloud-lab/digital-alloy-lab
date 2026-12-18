@@ -1,0 +1,180 @@
+slug: nurol-makina-metalworm-waam-armored-vehicle-connection-component
+part: Connection component of a Nurol Makina 4x4 armored vehicle, WAAM printed in steel with MetalWorm and machined
+catalog_id: nurol-makina-metalworm-waam-armored-vehicle-connection-component
+generated_utc: '2026-12-18T13:20:40Z'
+fidelity:
+  grade: D
+  reason: 'the layout is read from the small insets of the Nurol Makina / MetalWorm graphic (S3: the as-built and
+    the machined part, about 120 px across, no scale object) and no dimension is published, so the size is set by
+    the stated 8.5 kg (+-20 %) and every proportion is a reading of S3 (+-30 %). The steel grade is not published:
+    a WAAM structural steel (HSLA) is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc DED (WAAM, robotic cell) with steel wire, then machined
+material: HSLA steel
+sources:
+  S1:
+    title: Nurol Makina and MetalWorm Validate WAAM for High-Performance Armored Vehicle Part
+    org: 3D Printing Industry
+    date: '2025-07-16'
+    url: https://3dprintingindustry.com/news/nurol-makina-and-metalworm-validate-waam-for-high-performance-armored-vehicle-part-241890/
+    license: copyrighted, cited only
+    used_for: '''The component - approximately 8.5 kg - was manufactured using WAAM with steel wire feedstock and
+      then machined to its final geometry using conventional subtractive techniques. It underwent both destructive
+      and non-destructive testing and was installed on an armored vehicle for eight months of operational field
+      trials. Post-test inspections showed no failures or damage''; results presented at the AMC Additive Manufacturing
+      Conference Turkiye; carries the graphic S3 (''Image via MetalWorm'')'
+  S2:
+    title: MetalWorm, Nurol make armored vehicle component with WAAM
+    org: 3DPrint.com
+    date: 2025-07
+    url: https://3dprint.com/319455/metalworm-nurol-make-armored-vehicle-component-with-waam/
+    license: copyrighted, cited only
+    used_for: the 8.5 kg mass, the steel filler, the destructive and non-destructive tests and the eight-month field
+      trial on an armored vehicle; lists Nurol Makina's 4x4s (Ejder Yalcin, NMS, NMS Light). It also says the part
+      'was post-processed through lasers, not machining', which S1 and the machined part in S3 contradict; S1 is
+      followed here
+  S3:
+    title: 'Nurol Makina / MetalWorm graphic ''Next-generation manufacturing in the defense industry: WAAM'''
+    org: Nurol Makina and MetalWorm (published with S1 and S2)
+    date: 2025-07
+    url: https://3dprintingindustry.com/app/uploads/2025/07/Screenshot-2025-07-15-at-10.40.14.png
+    license: copyrighted, cited only (not copied into the repo)
+    used_for: 'two insets: the as-built WAAM part clamped on its substrate (an upright block with a rounded top
+      at one end of a long, low deposit) and the machined part (a stepped base plate with small holes in its top
+      face and, at one end, an upright ear with a rounded top, a large spot face and a central bore); an arrow runs
+      from the part to a photo of a 4x4 labeled ''Ejder Yalcin''. About 120 px across the machined part, with no
+      scale object'
+dimensions:
+  L:
+    value: 216.6
+    unit: mm
+    source: sized so the part in steel weighs the stated 8.5 kg (S1, S2); S3 has no scale object
+    uncertainty: +-20 %
+    note: sets the scale; every other length is a ratio read from S3 times the same factor
+  W:
+    value: 93.86
+    unit: mm
+    source: 'S3 machined inset: the base and the ear are about 0.43 of the base length wide'
+    uncertainty: +-30 %
+  base_h:
+    value: 39.71
+    unit: mm
+    source: 'S3: the base''s side face is about 0.42 of its width deep'
+    uncertainty: +-30 %
+  ear_t:
+    value: 43.32
+    unit: mm
+    source: 'S3: the ear is about 0.2 of the base length thick along it'
+    uncertainty: +-30 %
+  ear_hc:
+    value: 54.15
+    unit: mm
+    source: 'S3: the bore center sits about 0.58 of the width above the base''s top face; the ear''s top is a half
+      circle around the bore, as wide as the ear'
+    uncertainty: +-30 %
+  ledge_w:
+    value: 4.332
+    unit: mm
+    source: 'S3: a step runs along the base''s long side face (est. width)'
+    uncertainty: +-50 %
+  ledge_h:
+    value: 12.995999999999999
+    unit: mm
+    source: 'S3: the step is about a third of the base depth below its top face'
+    uncertainty: +-40 %
+  bore_d:
+    value: 32.49
+    unit: mm
+    source: 'S3: the central bore is about 0.35 of the ear''s width across'
+    uncertainty: +-30 %
+  cbore_d:
+    value: 43.32
+    unit: mm
+    source: 'S3: a stepped ring inside the spot face (read as a bushing counterbore)'
+    uncertainty: +-35 %
+  cbore_t:
+    value: 8.664
+    unit: mm
+    source: plausible counterbore depth (est.); S3 shows only the ring
+    uncertainty: +-50 %
+  spot_d:
+    value: 79.42
+    unit: mm
+    source: 'S3: the machined spot face on the ear''s outer face is about 0.85 of its width'
+    uncertainty: +-25 %
+  spot_t:
+    value: 2.166
+    unit: mm
+    source: plausible spot-face depth (est.)
+    uncertainty: +-60 %
+  hole_d:
+    value: 11.0
+    unit: mm
+    source: 'S3: small holes in the base''s top face (six assumed, M10 clearance, est.); S3 shows about five at
+      low resolution'
+    uncertainty: +-3 mm
+  fillet:
+    value: 7.22
+    unit: mm
+    source: plausible fillet where the ear meets the base (est.)
+    uncertainty: +-50 %
+plausible_features:
+- the exact proportions (S3's insets are small and oblique)
+- the counterbore and spot-face depths, and the number and size of the bolt holes
+- the step along the base's sides (S3 shows one or two horizontal steps on the side face)
+- the ear's underside and the base's far end, which S3 does not show
+pins_down:
+- 'the topology: a stepped base plate with bolt holes in its top face and, at one end, an upright ear with a rounded
+  top and a spot-faced bore (S3)'
+- about 8.5 kg, WAAM in steel, machined (S1, S2)
+- destructive and non-destructive tests, then eight months on an armored vehicle with no failures (S1)
+still_guessed:
+- absolute size (from the mass)
+- the steel grade
+- the part's function and where it sits on the vehicle (S3's arrow points to an Ejder Yalcin)
+model:
+  bbox_mm:
+  - 216.6
+  - 93.86
+  - 140.79
+  volume_mm3: 1087110.1
+  valid_solid: true
+  mass_g_in_original_material: 8533.8
+  mass_g_in_AlSi10Mg: 2902.6
+  stl_triangles: 2520
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1172
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 216.6
+      - 140.79
+      height_mm: 93.86
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1386
+      up_axis: y
+      footprint_dia_mm: 258.34
+      height_mm: 93.86
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0881
+      up_axis: z
+      footprint_dia_mm: 236.06
+      height_mm: 140.79
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1386
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.139x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nurol-makina-metalworm-waam-armored-vehicle-connection-component.step
+  stl: nurol-makina-metalworm-waam-armored-vehicle-connection-component.stl
+  render: render.png
+section_suggestion: 'the ear: an 11 mm slab cut parallel to its outer face, through the spot face and the bore'

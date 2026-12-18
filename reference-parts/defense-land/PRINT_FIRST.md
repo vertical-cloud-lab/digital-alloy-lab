@@ -101,6 +101,10 @@ Also cut and ready:
   (grade D): ten 1.6 mm vanes inclined 35 degrees between a center tube and a thin shroud ring, a test of fine
   inclined features without supports. Purdue printed the real injector in Hastelloy X with Velo3D and tested five
   flow-passage variants in 2022. Its size is estimated from a photo with no scale.
+- Nurol Makina's WAAM connection component: an [ear strip, 11 x 47 x 107 mm](nurol-makina-metalworm-waam-armored-vehicle-connection-component/print/ear-strip-11x47x107.png)
+  (grade D), with the rounded top and the stepped hole of the part's bored ear. The real 8.5 kg steel part was tested
+  and then ran eight months on an armored vehicle without damage. Its size comes from that mass, and its layout from
+  a small company graphic.
 
 ## Why these ten
 
