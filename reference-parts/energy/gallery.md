@@ -106,9 +106,9 @@ Sources: [S1](https://doi.org/10.1007/s00170-023-11396-z) Improving efficiency o
 
 [<img src="solar-turbines-am-fuel-injector/render.png" width="640" alt="render of solar-turbines-am-fuel-injector">](solar-turbines-am-fuel-injector/RECONSTRUCTION.md)
 
-**Grade D** · metal AM (LPBF, est.) · Hastelloy X · 60 × 60 × 170 mm · FT-1: 0.2x on D40 · status: production (described as an AM production injector) · [`solar-turbines-am-fuel-injector/`](solar-turbines-am-fuel-injector/RECONSTRUCTION.md)
+**Grade D** · PBF-LB (laser powder bed fusion), with in-house methods not... · Hastelloy X · 60 × 60 × 170 mm · FT-1: 0.2x on D40 · status: production (an AM production injector, interchangeable with... · [`solar-turbines-am-fuel-injector/`](solar-turbines-am-fuel-injector/RECONSTRUCTION.md)
 
-Sources: [S2](edison/gas-turbines-power/answer.md) Edison literature search: industrial and power-generation gas turbines
+Sources: [S2](edison/gas-turbines-power/answer.md) Edison literature search: industrial and power-generation gas turbines · [S3](https://doi.org/10.1115/GT2024-122064) Design and verification of a fully interchangeable additively manufactured production inje
 
 ### Baker Hughes NovaLT12/16 four-channel premix burner printed in one piece (hydrogen and ammonia blends)
 

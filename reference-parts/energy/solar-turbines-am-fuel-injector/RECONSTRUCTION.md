@@ -2,7 +2,7 @@
 
 Fuel injector of a Solar Turbines gas turbine combustor, printed in Alloy X (S1). The drawing is a lean-premix injector with a feed stem, a swirler and a premix cup; the real design is not public.
 
-Catalog row `solar-turbines-am-fuel-injector` in [`../catalog.md`](../catalog.md). Process LPBF (est.), material Hastelloy X. **Fidelity D**: The sources name the part and the alloy only (Alloy X is Hastelloy X); no dimension, drawing or photo scale is public. Shape is a typical lean-premix injector of its class.
+Catalog row `solar-turbines-am-fuel-injector` in [`../catalog.md`](../catalog.md). Process LPBF (est.), material Hastelloy X. **Fidelity D**: The sources name the part and the alloy (Alloy X is Hastelloy X), and S3's abstract says it is a PBF-LB copy of the DLE production injector, interchangeable with it; no dimension, drawing or photo scale is public. Shape is a typical lean-premix injector of its class.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`solar-turbines-am-fuel-injector.step`](solar-turbines-am-fuel-injector.step), [`solar-turbines-am-fuel-injector.stl`](solar-turbines-am-fuel-injector.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,8 +12,9 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility]() (Cardiff University review (as cited by the Edison answer; not read for this reconstruction), 2021) | copyrighted, cited only | Solar Turbines AM fuel nozzle in Alloy X (catalog row) |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary; names ASME GT2024-122064 (not read) |
+| S1 | [Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility](../) (Cardiff University review (as cited by the Edison answer; not read for this reconstruction), 2021) | copyrighted, cited only | Solar Turbines AM fuel nozzle in Alloy X (catalog row) |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary; names ASME GT2024-122064 |
+| S3 | [Design and verification of a fully interchangeable additively manufactured production injector](https://doi.org/10.1115/GT2024-122064) (Solar Turbines, ASME Turbo Expo GT2024-122064, 2024) | copyrighted, cited only | abstract, read from Crossref's public metadata: an injector printed by laser powder bed fusion (PBF-LB) to match the legacy DLE production injector, fully interchangeable with it; in-house AM technology not bound by the 45 deg build-angle rule, used to print matching flow features; fuel-air mixing, velocity and exit profiles matched; rig and full-scale engine tests verified interchangeability and equivalent performance and emissions; no dimensions in the abstract |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -43,13 +44,14 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 - Solar Turbines makes a fuel nozzle/injector by AM in Alloy X (S1)
 - Alloy X is Hastelloy X
+- PBF-LB, matching and interchangeable with the DLE production injector, verified in rig and full-scale engine tests (S3)
 
 ## Still guessed
 
 - everything but the alloy
 - **Plausible, not from evidence:** 52 mm head, 22 mm stem, 170 mm long overall
 - **Plausible, not from evidence:** 10 swirler vanes at 45 deg on a hollow hub, 0.9 mm fuel holes
-- **Plausible, not from evidence:** the process (LPBF) and geometry
+- **Plausible, not from evidence:** the geometry
 
 ## Model and FT-1
 

@@ -1,11 +1,12 @@
 slug: solar-turbines-am-fuel-injector
 part: Solar Turbines fuel injector made by AM in Alloy X
 catalog_id: solar-turbines-am-fuel-injector
-generated_utc: '2026-12-18T03:13:13Z'
+generated_utc: '2026-12-18T11:25:07Z'
 fidelity:
   grade: D
-  reason: The sources name the part and the alloy only (Alloy X is Hastelloy X); no dimension, drawing or photo
-    scale is public. Shape is a typical lean-premix injector of its class.
+  reason: The sources name the part and the alloy (Alloy X is Hastelloy X), and S3's abstract says it is a PBF-LB
+    copy of the DLE production injector, interchangeable with it; no dimension, drawing or photo scale is public.
+    Shape is a typical lean-premix injector of its class.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (est.)
@@ -25,7 +26,18 @@ sources:
     date: '2026-12-17'
     url: edison/gas-turbines-power/answer.md
     license: search summary (ours)
-    used_for: summary; names ASME GT2024-122064 (not read)
+    used_for: summary; names ASME GT2024-122064
+  S3:
+    title: Design and verification of a fully interchangeable additively manufactured production injector
+    org: Solar Turbines, ASME Turbo Expo GT2024-122064
+    date: '2024'
+    url: https://doi.org/10.1115/GT2024-122064
+    license: copyrighted, cited only
+    used_for: 'abstract, read from Crossref''s public metadata: an injector printed by laser powder bed fusion (PBF-LB)
+      to match the legacy DLE production injector, fully interchangeable with it; in-house AM technology not bound
+      by the 45 deg build-angle rule, used to print matching flow features; fuel-air mixing, velocity and exit profiles
+      matched; rig and full-scale engine tests verified interchangeability and equivalent performance and emissions;
+      no dimensions in the abstract'
 dimensions:
   head_od:
     value: 52.0
@@ -80,10 +92,12 @@ dimensions:
 plausible_features:
 - 52 mm head, 22 mm stem, 170 mm long overall
 - 10 swirler vanes at 45 deg on a hollow hub, 0.9 mm fuel holes
-- the process (LPBF) and geometry
+- the geometry
 pins_down:
 - Solar Turbines makes a fuel nozzle/injector by AM in Alloy X (S1)
 - Alloy X is Hastelloy X
+- PBF-LB, matching and interchangeable with the DLE production injector, verified in rig and full-scale engine tests
+  (S3)
 still_guessed:
 - everything but the alloy
 model:

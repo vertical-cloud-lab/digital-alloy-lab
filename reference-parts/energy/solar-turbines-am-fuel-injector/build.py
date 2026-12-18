@@ -18,7 +18,13 @@ S = [
            "Solar Turbines AM fuel nozzle in Alloy X (catalog row)"),
     Source("S2", "Edison literature search: industrial and power-generation gas turbines", "this repository, "
            "edison/gas-turbines-power/answer.md", "2026-12-17", "edison/gas-turbines-power/answer.md",
-           "search summary (ours)", "summary; names ASME GT2024-122064 (not read)"),
+           "search summary (ours)", "summary; names ASME GT2024-122064"),
+    Source("S3", "Design and verification of a fully interchangeable additively manufactured production injector",
+           "Solar Turbines, ASME Turbo Expo GT2024-122064", "2024", "https://doi.org/10.1115/GT2024-122064", "copyrighted, cited only",
+           "abstract, read from Crossref's public metadata: an injector printed by laser powder bed fusion (PBF-LB) to match the "
+           "legacy DLE production injector, fully interchangeable with it; in-house AM technology not bound by the 45 deg build-angle "
+           "rule, used to print matching flow features; fuel-air mixing, velocity and exit profiles matched; rig and full-scale "
+           "engine tests verified interchangeability and equivalent performance and emissions; no dimensions in the abstract"),
 ]
 d = {
     "head_od": Dim(52.0, "est.: injector head of a ~5-15 MW Solar machine (SoLoNOx annular combustor)", "+-35 %"),
@@ -81,13 +87,16 @@ part = Part(
     material="Hastelloy X",
     process="LPBF (est.)",
     grade="D",
-    grade_reason="The sources name the part and the alloy only (Alloy X is Hastelloy X); no dimension, drawing or "
-                 "photo scale is public. Shape is a typical lean-premix injector of its class.",
+    grade_reason="The sources name the part and the alloy (Alloy X is Hastelloy X), and S3's abstract says it is a "
+                 "PBF-LB copy of the DLE production injector, interchangeable with it; no dimension, drawing or photo scale is "
+                 "public. Shape is a typical lean-premix injector of its class.",
     sources=S,
     dims=d,
     plausible=["52 mm head, 22 mm stem, 170 mm long overall", "10 swirler vanes at 45 deg on a hollow hub, 0.9 mm fuel "
-               "holes", "the process (LPBF) and geometry"],
-    pins_down=["Solar Turbines makes a fuel nozzle/injector by AM in Alloy X (S1)", "Alloy X is Hastelloy X"],
+               "holes", "the geometry"],
+    pins_down=["Solar Turbines makes a fuel nozzle/injector by AM in Alloy X (S1)", "Alloy X is Hastelloy X",
+               "PBF-LB, matching and interchangeable with the DLE production injector, verified in rig and full-scale engine "
+               "tests (S3)"],
     still_guessed=["everything but the alloy"],
     min_wall=d["wall"].value, min_hole=fh, section_axis="y", section_at=0.0, view=(1.0, -1.2, 0.5),
     role="Fuel injector of a Solar Turbines gas turbine combustor, printed in Alloy X (S1). The drawing is a "
