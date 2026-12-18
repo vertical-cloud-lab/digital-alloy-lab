@@ -51,14 +51,52 @@ at 0.2 % offset.
 These floors are a starting line, not the bar a printed part will be held to: NAVSEA's AM publications and the class
 rules add NDE and part-specific tests, and the Navy may ask a printed part to match the wrought grade rather than
 the casting it replaces. For anchors 2 and 3 the question is consistency, defects and corrosion as much as strength,
-because IN625 and AlSi10Mg are well-established LPBF alloys. CuNi is the open question: we found little published
-property data for printed CuNi, and copper-rich alloys are the hardest of the three to print dense on a 1 µm laser.
+because IN625 and AlSi10Mg are well-established LPBF alloys. CuNi is the open question, because copper-rich alloys
+are the hardest of the three to print dense on a 1 µm laser. The next section gathers what has been published.
+
+### What has been published on printed copper-nickel
+
+Edison wave 5 ([`edison/am-cuni-property-data/`](edison/am-cuni-property-data/answer.md)) found about a dozen
+studies, all from 2019 to 2026. The numbers below come from each paper's public abstract, read on OpenAlex, or from
+Edison's reading of the full text, as the last column says. Every DOI was checked against Crossref except Gao's,
+which is registered in China (CNKI). We did not read the papers themselves (publisher PDFs).
+
+| Study | Process and alloy | Density | Tensile: UTS / yield / elongation | Corrosion, wear or fatigue | Read from |
+|---|---|---|---|---|---|
+| Anjum et al. 2025, [doi:10.1016/j.jmrt.2025.10.247](https://doi.org/10.1016/j.jmrt.2025.10.247) | LPBF CuNi30 (and LPBF 316L for comparison) | 99.8 % | UTS 503 MPa as built, 638 MPa after 550 °C for 2 h (Nb-rich NbNi3 precipitates) | in artificial seawater (ASTM D1141), heat-treated CuNi30's sliding wear rate (tribocorrosion) was about a quarter of LPBF 316L's | abstract |
+| Sparrow, Smith and Ansell 2025, [doi:10.3390/met16010010](https://doi.org/10.3390/met16010010) | LPBF C71500 from mechanically made (not atomized) powder, EOS M290; best 350 W, 750 mm/s, 50 µm layers | "relatively dense" (no number) | built flat 404-419 / 372-379 MPa / 25.5-27.5 %; built upright 352-354 / 260-264 MPa / 28.5-37 % | none | abstract; values from Edison |
+| Roshan et al. 2025 and 2026, [doi:10.1016/j.jallcom.2025.183312](https://doi.org/10.1016/j.jallcom.2025.183312), [doi:10.1016/j.ijfatigue.2026.109574](https://doi.org/10.1016/j.ijfatigue.2026.109574) | LPBF on an EOS M400 from EOS powder sold as C96400 (15-65 µm) | surface porosity under 1 % (earlier work) | built flat: stronger; built upright: more ductile; 600 °C for 2 h raises strength | fully reversed fatigue strength at long lives about 204 to 241 MPa; cracks start at facets from local embrittlement | abstracts; values from Edison |
+| Nadimi et al. 2025, [doi:10.1016/j.jalmes.2025.100155](https://doi.org/10.1016/j.jalmes.2025.100155) | LPBF 70/30 over a grid of power, speed and hatch | surface porosity under 1 % | not tested | in 3.5 % NaCl, slightly more corrosion resistant than wrought (58-73 kΩ·cm² at 125-200 µm hatch and 1.7-2 J/mm), less outside that window | abstract |
+| Gao et al. 2025, doi:10.19591/j.cnki.cn11-1974/tf.2025030025 (CNKI) | LPBF CuNi30 with 0-3 % Cr; best 400 W, 900 mm/s, 70 µm hatch | 98.44 % | not tested (hardness 126 to 157 HV0.2 with Cr) | 3 % Cr about halves the corrosion current in 3.5 % NaCl | Edison |
+| Liu et al. 2024, [doi:10.1016/j.corsci.2024.112040](https://doi.org/10.1016/j.corsci.2024.112040) | LPBF 70/30 | not retrieved | not retrieved | mechanical and corrosion study; numbers not retrieved | title only |
+| Maleta et al. 2023, [doi:10.3390/ma17010050](https://doi.org/10.3390/ma17010050) | wire-arc (CMT) 90/10 | not stated | 495-520 / 342-358 MPa / 16.6-17.9 % | 7.4 × 10⁻⁵ mm a year in 1 M NaCl (static) | Edison |
+| Song et al. 2024, [doi:10.3390/ma17040876](https://doi.org/10.3390/ma17040876) | wire-arc (CMT) 70/30 | not stated | not tested | in 3.5 % NaCl, better film resistance and breakdown potential than conventional 70/30 | Edison |
+| Adeeko 2026 (thesis; no stable link found) | wire-arc 70/30 from Techalloy 413 wire | not stated | 442-444 / 295-303 MPa as deposited; 605-606 / 436-437 MPa heat treated | slow-strain-rate tests in artificial seawater (numbers not retrieved) | Edison |
+
+What this means for anchor 1:
+
+- **Printed CuNi30 can clear the casting floor.** One LPBF study reached 99.8 % density and 503 MPa as built,
+  above C96400's 415 MPa (B369) and 448 MPa (B505), and 638 MPa after a short heat treatment. In another, bars built
+  flat came close to B369's floor (404 to 419 MPa against 415, with yield and elongation well above it), but bars
+  built upright fell well short (about 353 MPa). So orientation matters, and the twin campaign should test both.
+- **The niobium in C96400 is a lever.** C96400 carries 0.50 to 1.50 % niobium
+  ([Concast, C96400](https://www.concast.com/c96400.php)), and printed C96400 forms Nb-rich precipitates when heat
+  treated, which raise strength (Anjum; Roshan). Gao's chromium additions improved static corrosion. This is the
+  "variant within the specification" idea under *What a new alloy would change* below, and the atomizer can make
+  such variants.
+- **400 W is enough in principle.** Gao reached 98.44 % density at 400 W and 900 mm/s, which is FT-1's power, but
+  at the top of its range. No study measured CuNi's absorptivity at 1070 nm (pure copper absorbs about 2 to 5 %
+  solid and about 33 % as a powder bed, by Edison's summary), so the first FT-1 grid should bracket that window.
+- **The gap is flowing seawater.** Every corrosion result above is static (salt solution, potentiodynamic or
+  impedance tests) or sliding wear. We found no published erosion-corrosion, jet-impingement, cavitation or
+  biofouling data for printed CuNi, which are the tests a seawater fitting needs. The first twin campaign's
+  erosion-corrosion test would therefore be new data, not a repeat.
 
 ### A first twin campaign for each anchor
 
 | | Pieces already cut for FT-1 ([`PRINT_FIRST.md`](PRINT_FIRST.md)) | Coupons | Tests, against the floors above | What the twin predicts |
 |---|---|---|---|---|
-| **1. CuNi fittings** | SUBSAFE tailpiece flange, land and spigot (#9); SSN 802 deck drain mouth (#6); Seawolf PRV port axes (#5) | density cubes over a laser power and speed grid; tensile bars built flat and upright, from atomizer CuNi 70/30 | Archimedes density and CT; tensile (ASTM E8/E8M) against C96400; erosion-corrosion in flowing seawater against wrought C71500; a weld bead on the flange slab | porosity and lack of fusion against power, speed and hatch for a copper-rich melt pool at FT-1's spot size; distortion of the 24 mm flange |
+| **1. CuNi fittings** | SUBSAFE tailpiece flange, land and spigot (#9); SSN 802 deck drain mouth (#6); Seawolf PRV port axes (#5) | density cubes over a laser power and speed grid bracketing 400 W and 900 mm/s; tensile bars built flat and upright, from atomizer CuNi 70/30 (C96400 chemistry, with its niobium) | Archimedes density and CT; tensile (ASTM E8/E8M) against C96400; erosion-corrosion in flowing seawater against wrought C71500 (no published data for printed CuNi); a weld bead on the flange slab | porosity and lack of fusion against power, speed and hatch for a copper-rich melt pool at FT-1's spot size; distortion of the 24 mm flange |
 | **2. Valve bodies** | MV286A flow-axis slab (#4); Seawolf PRV slab (#5); Vår Energi DBB hub (also cut) | the same tensile and density set in 316L (FT-1's second powder) and IN625 where powder allows; flat plates at the 5 mm wall thickness | tensile against B446 Grade 1 and the cast-brass floor; CT of the seat partition and bores; hydrostatic proof of a printed wall section | porosity and roughness against wall thickness and bore orientation; residual stress at the seat partition |
 | **3. Aluminum parts** | oil scraper profile (#8); San Diego phone cap (#3) and air test fitting (#10) | tensile bars in AlSi10Mg and in an atomizer Al-Mg-Sc/Zr candidate | tensile against B26 356.0-T6 and A356.0-T6; salt fog (ASTM B117); galvanic coupling to steel | hot cracking of the Al-Mg candidate against scan strategy; accuracy of the 2.5 mm walls |
 
@@ -150,9 +188,12 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
   grade, so the near-term need is not a new composition but powder and a process that meet the existing
   specification with wrought-like properties and soundness. Copper-rich alloys absorb little of a 1 µm laser and
   conduct heat away fast, so the process window is narrow; a CuNi variant within the specification limits (iron,
-  manganese and trace additions tuned for melt-pool stability and grain refinement) that prints dense on modest
-  laser power would widen the supplier base. Printed CuNi with higher strength than cast C96400 would also let a
-  part be thinner and lighter.
+  manganese, niobium and trace additions tuned for melt-pool stability and grain refinement) that prints dense on
+  modest laser power would widen the supplier base. Printed CuNi with higher strength than cast C96400 would also
+  let a part be thinner and lighter, and the published data say it can be: printed CuNi30 has reached 503 MPa as
+  built and 638 MPa heat treated, against C96400's 415 MPa floor (see *What has been published on printed
+  copper-nickel* above). Niobium-rich precipitates did that strengthening, and C96400 already allows 0.5 to 1.5 %
+  niobium.
 - *Qualification.* Today each part number is qualified on its own (first article, NDE, a weld qualification for
   welded parts, as Portsmouth did for the flange). A twin campaign that ties in-process monitoring and a calibrated
   process model to a family of similar fittings (one alloy, one wall-thickness range) could qualify the family
