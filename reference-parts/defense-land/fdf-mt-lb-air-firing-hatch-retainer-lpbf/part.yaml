@@ -1,0 +1,156 @@
+slug: fdf-mt-lb-air-firing-hatch-retainer-lpbf
+part: MT-LB armored personnel carrier air-firing hatch retainer (latch arm), LPBF printed by the Finnish Defence
+  Forces
+catalog_id: fdf-mt-lb-air-firing-hatch-retainer-lpbf
+generated_utc: '2026-12-18T03:20:48Z'
+fidelity:
+  grade: D
+  reason: 'the shape is read from S1''s Picture 3(c), a render of the scanned retainer: a flat latch arm with a
+    pivot eye, a second hole, a bent end with a small hole and a catch tooth. No dimension is published and the
+    picture has no scale, so the size is a typical hatch latch''s (180 mm long, +-35 %). S1 names two alloys for
+    the five parts without saying which part used which; maraging steel is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM280 Twin or EOS M290)
+material: Maraging 300
+sources:
+  S1:
+    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36,
+      Rautio and Valtonen)'
+    org: National Defence University (Finland) and Aalto University, in the Journal of Military Studies
+    date: '2022'
+    url: https://doi.org/10.2478/jms-2022-0003
+    license: CC BY-NC-ND 4.0 (not committed)
+    used_for: 'Picture 3(c) ''Air Firing Hatch Retainer'' (a render of the scanned part: shape and proportions);
+      the five parts printed on an SLM280 Twin and an EOS M290 in maraging steel 18Ni(300) or stainless steel (''361L'',
+      read as 316L), examined and installed'
+  S2:
+    title: Simulation analysis of additive manufacturing support for military maintenance during operations (J.
+      Defense Modeling and Simulation, Rautio, Vehvilainen and Lehtonen)
+    org: National Defence University (Finland), in SAGE's JDMS
+    date: '2026-08-27'
+    url: https://doi.org/10.1177/15485129261473305
+    license: CC BY (publisher refused the runner, HTTP 403; read through the Edison excerpts in S3)
+    used_for: the MT-LB fleet and its printable spares
+  S3:
+    title: 'Edison literature search: gap check for missing parts (edison/gap-check-missing-parts/)'
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: ../edison/gap-check-missing-parts/answer.md
+    license: search summary
+    used_for: pointer to S1 and S2
+dimensions:
+  length:
+    value: 180.0
+    unit: mm
+    source: 'est.: overall length of a latch arm for a roof hatch; S1 gives no size'
+    uncertainty: +-35 %
+    note: sets the scale; the rest are fractions of it read from S1 Picture 3(c)
+  eye_od:
+    value: 29.0
+    unit: mm
+    source: 'S1 Picture 3(c): pivot eye about 0.16 of the length across'
+    uncertainty: +-20 %
+  eye_hole:
+    value: 13.6
+    unit: mm
+    source: 'S1 Picture 3(c): pivot hole about 0.47 of the eye'
+    uncertainty: +-20 %
+  arm_w0:
+    value: 24.0
+    unit: mm
+    source: 'S1 Picture 3(c): arm width next to the eye'
+    uncertainty: +-25 %
+  arm_w1:
+    value: 17.0
+    unit: mm
+    source: 'S1 Picture 3(c): arm width at the bend'
+    uncertainty: +-25 %
+  bend_x:
+    value: 110.0
+    unit: mm
+    source: 'S1 Picture 3(c): the arm runs straight for about 0.61 of the length, then bends down'
+    uncertainty: +-10 %
+  bend_ang:
+    value: 27.0
+    unit: deg
+    source: 'S1 Picture 3(c): the end bends down about 25-30 deg'
+    uncertainty: +-8 deg
+  thick:
+    value: 12.0
+    unit: mm
+    source: 'est.: plate thickness (the oblique render shows the side face at about half the arm''s width)'
+    uncertainty: +-30 %
+  mid_hole:
+    value: 8.8
+    unit: mm
+    source: 'S1 Picture 3(c): a hole in the straight arm at about 0.32 of the length'
+    uncertainty: +-25 %
+  bend_hole:
+    value: 6.8
+    unit: mm
+    source: 'S1 Picture 3(c): a smaller hole just past the bend'
+    uncertainty: +-25 %
+  tooth:
+    value: 14.0
+    unit: mm
+    source: 'S1 Picture 3(c): a catch tooth hanging from the bent end''s lower edge, about 0.08 of the length'
+    uncertainty: +-30 %
+plausible_features:
+- the absolute size and thickness
+- the tooth's exact shape and the chisel tip
+- a plain flat plate (the scan shows small surface undulations)
+pins_down:
+- 'a flat latch arm: pivot eye, a hole at about a third of its length, a bend of about 27 deg, a small hole past
+  the bend and a catch tooth under the bent end (S1 Picture 3(c))'
+- printed in metal by LPBF, examined and installed in an MT-LB (S1)
+still_guessed:
+- every dimension
+- which alloy
+- how it engages the hatch
+model:
+  bbox_mm:
+  - 179.135
+  - 55.75
+  - 12.0
+  volume_mm3: 35312.1
+  valid_solid: true
+  mass_g_in_original_material: 282.5
+  mass_g_in_AlSi10Mg: 94.3
+  stl_triangles: 35282
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6245
+      up_axis: z
+      turn_deg: 33.0
+      footprint_mm:
+      - 172.94
+      - 73.6
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1995
+      up_axis: y
+      footprint_dia_mm: 179.42
+      height_mm: 55.75
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1159
+      up_axis: y
+      footprint_dia_mm: 179.42
+      height_mm: 55.75
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6245
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.625x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: fdf-mt-lb-air-firing-hatch-retainer-lpbf.step
+  stl: fdf-mt-lb-air-firing-hatch-retainer-lpbf.stl
+  render: render.png
+section_suggestion: the whole retainer at about 0.6x on the T3 plate, or the bent end with its tooth and hole (about
+  75 x 47 x 11 mm) at full size

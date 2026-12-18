@@ -1,0 +1,210 @@
+slug: ria-jmtc-bdrf-three-lug-bearing-cover
+part: BDR&F bearing cover (cataloged as three-lug; the photo shows four lugs), a lugged flange with a machined stepped
+  spigot, 3D printed in metal and machined at the RIA-JMTC Advanced Manufacturing Center of Excellence
+catalog_id: ria-jmtc-bdrf-three-lug-bearing-cover
+generated_utc: '2026-12-18T03:16:56Z'
+fidelity:
+  grade: C
+  reason: 'shape read from DVIDS''s photo of the part in a soldier''s hands (S2) and scaled from the thumb on its
+    near edge (thumbnail and thumb width, +-20 %). Diameters are horizontal image widths; heights are silhouette
+    extents corrected for the 29 deg view, measured from the lug holes'' ellipses. The alloy is not published: 17-4PH
+    is assumed for the mass (gray as-printed steel look).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal powder bed fusion (est. from S4), spigot, bore and faces machined
+material: 17-4PH
+sources:
+  S1:
+    title: RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success with BDR&F program
+    org: US Army (army.mil), RIA-JMTC
+    date: '2024-05-15'
+    url: https://www.army.mil/article/276347/ria_jmtc_advanced_manufacturing_center_of_excellence_celebrates_five_years_of_success_with_bdrf_program
+    license: US-gov public domain
+    used_for: names bearing covers and battery tray mounting brackets among BDR&F parts; parts printed and made
+      in hours or days, typically shipped within a week
+  S2:
+    title: RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as it transforms
+      Army sustainment with BDR&F (image series; DVIDS image 8406695)
+    org: RIA-JMTC (via DVIDS)
+    date: '2024-02-27'
+    url: https://www.dvidshub.net/image/8406695
+    license: US-gov public domain
+    used_for: 'photo of the part held in two hands (1000 x 667 px thumbnail), looking down about 29 deg onto the
+      spigot side: as-printed flange and lugs, machined stepped spigot and bore, ''#3'' in marker; every dimension
+      is read from it, scaled from the thumb on its near edge'
+  S3:
+    title: Additive manufacturing advances support Army ground vehicle readiness, extend fight
+    org: US Army DEVCOM Ground Vehicle Systems Center (army.mil)
+    date: '2025-03-06'
+    url: https://www.army.mil/article/283566
+    license: US-gov public domain
+    used_for: BDR&F temporary-use approvals; some BDR&F parts outperformed the originals in tests (no geometry)
+  S4:
+    title: RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as it transforms
+      Army sustainment with BDR&F (image series; DVIDS image 8406629)
+    org: RIA-JMTC (via DVIDS)
+    date: '2024-02-27'
+    url: https://www.dvidshub.net/image/8406629
+    license: US-gov public domain
+    used_for: 'another BDR&F part still on a powder-bed build plate beside witness rods: the AM CoE prints these
+      parts by powder bed fusion (process context only)'
+dimensions:
+  scale:
+    value: 0.27
+    unit: mm/px
+    source: 'S2: thumbnail about 60 px wide (15.5 mm, est.) and thumb about 83 px (21 mm, est.) at the near edge,
+      about 0.255 mm/px, a little more at the spigot''s center'
+    uncertainty: +-20 %
+    note: sets every length below
+  bore:
+    value: 90.0
+    unit: mm
+    source: 'S2: the bore at the top of the spigot is 332 px across'
+    uncertainty: +-20 %
+  ring_od:
+    value: 99.0
+    unit: mm
+    source: 'S2: the top ring is 368 px across'
+    uncertainty: +-20 %
+  step2_od:
+    value: 115.0
+    unit: mm
+    source: 'S2: the second machined step is 425 px across'
+    uncertainty: +-20 %
+  groove_d:
+    value: 111.0
+    unit: mm
+    source: 'S2: a dark, as-printed band between the two machined steps, drawn as a groove 2 mm deeper than the
+      second step (est.)'
+    uncertainty: +-20 %
+  step1_od:
+    value: 123.0
+    unit: mm
+    source: 'S2: the first machined step, on the flange, is 454 px across'
+    uncertainty: +-20 %
+  flange_od:
+    value: 143.0
+    unit: mm
+    source: 'S2: the flange''s rim between the lugs is 529 px across'
+    uncertainty: +-20 %
+  bolt_circle:
+    value: 165.0
+    unit: mm
+    source: 'S2: the left and right holes are 529 px apart horizontally at about 148 and -28 deg in plan, a 612
+      px circle'
+    uncertainty: +-22 %
+  lug_end_r:
+    value: 13.0
+    unit: mm
+    source: 'S2: the lugs'' round ends are about twice as wide as their holes'
+    uncertainty: +-25 %
+  lug_hole:
+    value: 12.5
+    unit: mm
+    source: 'S2: the lug holes are 43-50 px across (clearance for a 1/2 in or M12 bolt, est.)'
+    uncertainty: +-25 %
+  lug_fillet:
+    value: 10.0
+    unit: mm
+    source: 'S2: the lugs blend into the rim with generous concave curves'
+    uncertainty: +-40 %
+  flange_t:
+    value: 8.0
+    unit: mm
+    source: 'S2: the near edge''s as-printed side face is 27 px tall at the thumb, over cos 29 deg'
+    uncertainty: +-25 %
+  step1_h:
+    value: 9.0
+    unit: mm
+    source: 'S2: the first step reads about 29 px tall at the silhouettes, over cos 29 deg'
+    uncertainty: +-30 %
+  groove_h:
+    value: 3.0
+    unit: mm
+    source: 'S2: the dark band reads about 9 px tall'
+    uncertainty: +-40 %
+  step2_h:
+    value: 9.0
+    unit: mm
+    source: 'S2: the second step reads about 30 px tall'
+    uncertainty: +-30 %
+  ring_h:
+    value: 10.0
+    unit: mm
+    source: 'S2: the top ring reads about 32 px tall (the spigot stands about 31 mm above the flange)'
+    uncertainty: +-30 %
+  chamfer:
+    value: 1.0
+    unit: mm
+    source: 'S2: bright chamfers on the machined steps'' top edges and the bore'
+    uncertainty: +-0.5 mm
+  lug_angle0:
+    value: 0.0
+    unit: deg
+    source: 'S2: four lugs 90 deg apart (the visible holes sit at about -28, 55 and 148 deg in plan, within 4 deg
+      of a 90 deg pattern; the fourth lug is under the thumb); the pattern''s rotation is arbitrary in the model'
+    uncertainty: +-5 deg
+plausible_features:
+- the fourth lug's exact place (hidden under the thumb; drawn on the 90 deg pattern)
+- the dark band between the machined steps drawn as a 2 mm groove (it may be an unmachined band at the same diameter)
+- a plain through bore (the bore's lower part and any seat for a bearing or seal are not visible)
+- the flange's hidden outer face, drawn flat
+- the chamfers
+pins_down:
+- a flat, as-printed flange with ear lugs, each with one bolt hole, blended into the rim by concave curves (S2)
+- a machined spigot rising from the flange in steps (a wide first step, a dark band, a second step, a thin top ring)
+  around a large through bore (S2)
+- the visible bolt holes sit about 90 deg apart in plan and the flange's outline turns out into a lug under the
+  thumb, so four lugs (S2)
+- made and machined at Rock Island Arsenal for BDR&F (S1, S2)
+still_guessed:
+- absolute size (thumb scale, +-20 %)
+- the step heights and the groove
+- the alloy
+- the vehicle and the bearing it covers
+model:
+  bbox_mm:
+  - 191.0
+  - 191.0
+  - 39.0
+  volume_mm3: 200927.0
+  valid_solid: true
+  mass_g_in_original_material: 1567.2
+  mass_g_in_AlSi10Mg: 536.5
+  stl_triangles: 3908
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2821
+      up_axis: z
+      turn_deg: 32.0
+      footprint_mm:
+      - 165.92
+      - 165.92
+      height_mm: 39.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1874
+      up_axis: z
+      footprint_dia_mm: 191.0
+      height_mm: 39.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1089
+      up_axis: z
+      footprint_dia_mm: 191.0
+      height_mm: 39.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2821
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.282x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ria-jmtc-bdrf-three-lug-bearing-cover.step
+  stl: ria-jmtc-bdrf-three-lug-bearing-cover.stl
+  render: render.png
+section_suggestion: 'a radial strip through one lug, 47 x 57 x 11 mm (x -23.5 to 23.5, y 36 to 97, z up to 11 mm:
+  bore edge, foot of the spigot, flange, lug and bolt hole), full size, flat on T3'
