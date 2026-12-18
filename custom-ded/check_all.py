@@ -35,7 +35,7 @@ PRICE_RE = re.compile(r"\$\s?(\d{1,3}(?:,\d{3})+|\d{4,})(?:\.\d+)?(?!\s?[kKM])")
 CHECKS = [
     ("power budget", ["design/power_budget.py"], False),
     ("CB 154 day0: outputs current, numbers in prose match the models", ["day0/check_day0.py"], False),
-    ("CB 154 day0: every combination of Facilities' answers A2, A7, A9", ["day0/check_answers.py"], False),
+    ("CB 154 day0: every combination of Facilities' answers A7, A9", ["day0/check_answers.py"], False),
     ("fast-track Pareto", ["fast-track/pareto.py"], False),
     ("laser hazard (ANSI Z136.1)", ["safety/laser_hazard.py"], False),
     ("library throughput", ["lab-fit/library_throughput.py"], False),

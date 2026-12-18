@@ -7,8 +7,8 @@
    rendered the PNG (out/one-line.png.svg-sha256).
 2. **Numbers in prose.** Each figure typed by hand in the Facilities request, the README and the questions is found by
    a pattern and compared with the model, rounded the way the prose rounds it (prices with routes.py's `money`); the
-   LSO request's headline hazard numbers are compared with lso-numbers.md. Plan costs follow FACILITY's answers:
-   once A9 says 1PA-12 isn't free, the prose must quote the new-circuit costs.
+   LSO request's headline hazard numbers are compared with lso-numbers.md. Costs are checked both ways: the model's
+   expected value and the same scaled to Facilities' figure for FT-1's laser circuit (circuits.py's calibration).
 
 Writes nothing in the repo. Exit 0 if everything matches, 1 if not.
 
@@ -104,21 +104,18 @@ def prose_checks():
     kva = CI.kva_at_most()
     rows = CI.plan_rows()
     by = {(r["plan"], r["b"]): r for r in rows}
-    B0 = CI.applicable()["b"][0]     # where the rest of FT-1 goes: 1PA-12 unless A9 says it isn't free
     heat_lo = sum(h[1] for h in CI.HEAT)
     heat_hi = sum(h[2] for h in CI.HEAT)
     tie_lo, tie_hi = CI.HEAT[-1][1], CI.HEAT[-1][2]
     ch_lo, ch_hi = CI.HEAT_DED_CHILLER[1], CI.HEAT_DED_CHILLER[2]
     both_ch = (heat_lo - tie_lo + ch_lo, heat_hi - tie_hi + ch_hi)
-    ray = next(la for la in PB.LASERS if la["key"] == "L1000r")
     bpp, cpp = route_total("b''"), route_total("c''")
     cpp_lead = route("c''")["lead_wk"]
-    shares_1pa12 = [r["lpbf_share"][1] for r in rows if r["b"] == B0]
-    shares_all = [r["lpbf_share"][1] for r in rows]
     spaces = [r["spaces"] for r in rows]
+    spaces_ft1 = [r["spaces_ft1"] for r in rows]
     need = CI.NEED
     b3ph_kw = f"{PB.largest_draw(CI.SCEN['b3ph'], 'strict') / 1e3:.1f}"
-    saves = {money(by[(p, "new")]["together"][1] - by[(p, "1PA-12")]["together"][1]) for p in ("I", "II", "III", "IV")}
+    saves = {money(by[(p, "new")]["ft1"]["expected"] - by[(p, "1PA-12")]["ft1"]["expected"]) for p in ("I", "II")}
     saves_1pa12 = saves.pop() if len(saves) == 1 else "varies by plan"
     S = CI.SCEN
     lasers = {la["key"]: la for la in PB.LASERS}
@@ -133,59 +130,98 @@ def prose_checks():
     v_both = next(v for v in RT.voltage_rows() if "both running" in v["supply"])   # rounded to 0.1 V
     v_lo, v_hi = RT.sec_231(PB.fact("atomizer_amps") + RT.load("c60p60", RT.LASER_1KW))   # unrounded, for the tap
     tap = 0.975                                    # a tap that lowers the secondary 2.5 %
+    # Facilities' figure (the walkthrough), the model's for the same job, and the DED's costs both ways
+    cal = CI.calibration()
+    fac = money(PB.fact("new_208_circuit_usd"))
+    ded = {k: CI.ded_costs(k) for k in ("b''", "b'", "b'50", "b'60")}
+    new_2p_k = {money(ded[k]["alone_k"]) for k in ("b'", "b'50", "b'60")}
+    new_2p_k = new_2p_k.pop() if len(new_2p_k) == 1 else "varies by route"
+    largest_k = money(max(ded[k]["alone_k"] for k in ded))
+    over_5k = "/".join(str(S[r["scen"]]["breaker"]) for r in RT._route_defs()
+                       if r["key"] in ("b''", "b'", "b'50", "b'60") and RT.route_cost(r)["total"][1] >= 5000)
+    sc = CI.shared_conduit(40, "8")["laser"]
+    sc50 = CI.shared_conduit(50, "8")["laser"]
+    words = {4: "four", 5: "five", 6: "six", 7: "seven"}
+    c1pa35 = PB.fact("circuit_1pa35_amps") * 0.8
 
     # (file, pattern with groups, expected strings for the groups, what it is)
     C = [
-        ("facilities-request.md", r"About (\d+) kVA\.", [f"{round(kva['ft1']):d}"], "FT-1 at most, kVA"),
+        ("facilities-request.md", r"through an existing conduit: about (\$[\d,]+) and a day of work\*\*", [fac],
+         "Facilities' figure for FT-1's laser circuit"),
+        ("facilities-request.md", r"\(about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new 40 A circuit, added to "
+         r"that visit\)", [money(ded["b''"]["added_k"]), money(ded["b'"]["added_k"])],
+         "the DED on FT-1's visit, scaled (b'', b')"),
+        ("facilities-request.md", r"when CuDED-1 is funded \(about (\$[\d,]+) or (\$[\d,]+)\)",
+         [money(ded["b''"]["alone_k"]), money(ded["b'"]["alone_k"])], "the DED on its own visit, scaled (b'', b')"),
+        ("facilities-request.md", r"unscaled, the model gives about (\$[\d,]+) and (\$[\d,]+)\.",
+         [money(ded["b''"]["alone"][1]), money(ded["b'"]["alone"][1])], "the DED by the model (b'', b')"),
+        ("facilities-request.md", r"\(about (\$[\d,]+) for the largest\)", [largest_k],
+         "the largest 208 V route, scaled (PF's $5,000 line)"),
+        ("facilities-request.md", r"by the public-data model too, except the (\d+) A circuit for a 1\.5 kW laser, at about "
+         r"(\$[\d,]+)\.", [over_5k, money(route_total("b'60")[1])], "208 V routes over PF's $5,000 line by the model"),
+        ("facilities-request.md", r"well over it \(about (\$[\d,]+)\)", [money(cpp[1])], "route c'' (PF's $5,000 line)"),
         ("facilities-request.md", r"up to about ([\d.]+) kVA \(([\d.]+) kVA",
          [half(kva["ded_jpt"]), half(kva["ded_raycus"])], "CuDED-1 at most, kVA (JPT-class, Raycus)"),
-        ("facilities-request.md", r"label 200–240 V, (\d+) A", [f"{need['L-A']['amps']:g}"], "FT-1's laser, A"),
-        ("facilities-request.md", r"up to ([\d.]+) A at 110 V", [f"{need['L-C']['amps']:g}"], "FT-1's chiller, A"),
-        ("facilities-request.md", r"for the rest \(up to ([\d.]+) A\)", [f"{need['L-B']['amps']:g}"],
-         "the rest of FT-1, A"),
         ("facilities-request.md", r"extended about (\d+) m", [f"{RT.RUN_TL_M['expected']:g}"],
          "twist-lock to the DED, m"),
+        ("facilities-request.md", r"40 A circuit with a neutral\*\* from panel 1PA \((\d+) A for the laser in our parts "
+         r"list, (\d+) A for a 1\.5 kW one\)", [f"{two_pole_for(ray)}", f"{two_pole_for(ray15)}"],
+         "two-pole circuit for the Raycus and a 1.5 kW laser"),
+        ("facilities-request.md", r"busiest phase would carry up to about (\d+) A",
+         [f"{round(max(max(r['phases_all']) for r in rows))}"], "busiest phase on 1PA, A"),
         ("facilities-request.md", r"take about ([\d.]+)–([\d.]+) kW more", [half(heat_lo / 1e3), half(heat_hi / 1e3)],
          "heat from both machines, kW"),
         ("facilities-request.md", r"\((\d+)–(\d+) kW if CuDED-1 needs", [f"{round(both_ch[0] / 1e3):d}",
                                                                           f"{round(both_ch[1] / 1e3):d}"],
          "heat with the DED's own chiller, kW"),
-        ("facilities-request.md", r"Plans II–IV \(about (\$[\d,]+)–([\d,]+) for both machines",
-         [money(min(by[(p, B0)]["together"][1] for p in ("II", "III", "IV"))),
-          money(max(by[(p, B0)]["together"][1] for p in ("II", "III", "IV")))[1:]],
-         "plans II-IV, both machines (PF's $5,000 approval line)"),
-        ("facilities-request.md", r"plan I \(about (\$[\d,]+)\) is at the line", [money(by[("I", B0)]["together"][1])],
-         "plan I, both machines (PF's $5,000 approval line)"),
+        ("facilities-request.md", r"Facilities' (\$[\d,]+) for FT-1's laser circuit is ([\d.]+) of the model's",
+         [fac, f"{cal['ratio']:.2f}"], "the scale: Facilities' figure over the model's"),
+        ("facilities-request.md", r"come to about (\$[\d,]+) for the twist-lock \(b''\) and (\$[\d,]+) for each new "
+         r"two-pole circuit", [money(ded["b''"]["alone_k"]), new_2p_k], "the DED's routes, scaled"),
         ("README.md", r"leave only ([\d.]+) A for the DED", [one(PB.LIM["c40"][0])], "c40 per-phase limit, A"),
-        ("README.md", r"about (\$[\d,]+) with one new breaker space", [money(by[("I", B0)]["together"][1])],
-         "plan I, both machines"),
-        ("README.md", r"up to about (\$[\d,]+)\s+and five spaces", [money(by[("IV", B0)]["together"][1])],
-         "plan IV, both machines"),
-        ("README.md", r"and (\w+) spaces if both are no", ["five" if by[("IV", B0)]["spaces"] == 5 else "?"],
-         "plan IV new spaces"),
-        ("README.md", r"FT-1's share is about (\$[\d,]+)–([\d,]+), or up to (\$[\d,]+) if 1PA-12",
-         [money(min(shares_1pa12)), money(max(shares_1pa12))[1:], money(max(shares_all))], "FT-1's share"),
+        ("README.md", r"an existing conduit, about (\$[\d,]+) and a day of work", [fac],
+         "Facilities' figure for FT-1's laser circuit"),
+        ("README.md", r"the model gives (\$[\d,]+)–([\d,]+), about (\$[\d,]+) expected\. Facilities' (\$[\d,]+) sits",
+         [money(cal["model"][0]), money(cal["model"][2])[1:], money(cal["model"][1]), fac],
+         "the model for Facilities' job, and Facilities' figure"),
+        ("README.md", r"an in-house rate of about \$(\d+)/h", [f"{RT.RATE[0]:.0f}"], "the model's low rate, $/h"),
+        ("README.md", r"at ([\d.]+) of the model's expected value", [f"{cal['ratio']:.2f}"], "the scale"),
         ("README.md", r"draws up to about ([\d.]+) kW from the wall", [b3ph_kw], "route b'' largest laser draw, kW"),
         ("README.md", r"carries a laser drawing up to about ([\d.]+) kW", [b3ph_kw], "route b'' largest draw, again"),
         ("README.md", r"a JPT or IPG laser \(([\d.]+) or ([\d.]+) kW\) fits",
-         [one(next(la["wall"] for la in PB.LASERS if la["key"] == "L1000w") / 1e3),
-          one(next(la["wall"] for la in PB.LASERS if la["key"] == "L1000ipg") / 1e3)], "JPT and IPG 1 kW draws, kW"),
-        ("README.md", r"It costs about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\)",
-         [money(bpp[1]), money(bpp[0]), money(bpp[2])[1:]], "route b'' cost"),
+         [one(lasers["L1000w"]["wall"] / 1e3), one(lasers["L1000ipg"]["wall"] / 1e3)], "JPT and IPG 1 kW draws, kW"),
+        ("README.md", r"It costs about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) by the model, about (\$[\d,]+) scaled",
+         [money(bpp[1]), money(bpp[0]), money(bpp[2])[1:], money(ded["b''"]["alone_k"])], "route b'' cost"),
         ("README.md", r"which draws ([\d.]+) kW\.", [f"{ray['wall'] / 1e3:.1f}"], "Raycus RFL-C1000 wall draw, kW"),
         ("README.md", r"40 A \(b'\) for a JPT- or IPG-class laser, about (\$[\d,]+); 50 A \(b'50\) for the BOM's "
          r"RFL-C1000, about (\$[\d,]+); or 60 A \(b'60\) for a 1\.5 kW laser, about (\$[\d,]+)\.",
          [money(route_total("b'")[1]), money(route_total("b'50")[1]), money(route_total("b'60")[1])],
          "routes b', b'50 and b'60"),
+        ("README.md", r"Scaled, each is about (\$[\d,]+), and about (\$[\d,]+) if it can share the conduit",
+         [new_2p_k, money(ded["b'"]["conduit_k"])], "the new two-pole routes scaled, and b' in a shared conduit"),
+        ("README.md", r"about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new 40 A circuit, scaled",
+         [money(ded["b''"]["added_k"]), money(ded["b'"]["added_k"])], "the DED on FT-1's visit, scaled"),
+        ("README.md", r"by the model too except the (\d+) A circuit, at about (\$[\d,]+)\.",
+         [over_5k, money(route_total("b'60")[1])], "208 V routes over PF's $5,000 line by the model"),
+        ("README.md", r"the walkthrough put FT-1's circuit at about (\$[\d,]*\d)", [fac], "Facilities' figure, again"),
         ("README.md", r"of (\d+) A with a JPT- or IPG-class laser \((\d+) A with the BOM's Raycus\)",
          [f"{max(ch['L1000w'], ch['L1000ipg'])}", f"{ch['L1000r']}"], "the DED's circuit with its own chiller"),
+        ("README.md", r"\(c'1\), about (\$[\d,]+) plus", [money(route_total("c'1")[1])], "route c'1"),
+        ("README.md", r"\(c''\), about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) and (\d+)–(\d+) weeks",
+         [money(cpp[1]), money(cpp[0]), money(cpp[2])[1:], f"{cpp_lead[0]:g}", f"{cpp_lead[1]:g}"], "route c''"),
+        ("README.md", r"CWFL-1000BNP \(([\d.]+) kW and ([\d.]+) A at most",
+         [f"{PB.OWN_CHILLER['max_w'] / 1e3:g}", f"{need['D-C']['amps']:g}"], "the DED's own chiller"),
+        ("README.md", r"two-pole 20 A circuit of its own \(about (\$[\d,]+)\)", [money(job_total("ded_chiller")[1])],
+         "the DED's chiller circuit"),
+        ("README.md", r"([\d.]+)–([\d.]+) kW from the DED instead of ([\d.]+)–([\d.]+) kW",
+         [one(ch_lo / 1e3), one(ch_hi / 1e3), one(tie_lo / 1e3), one(tie_hi / 1e3)], "room heat, own chiller vs tie-in"),
+        ("README.md", r"about ([\d.]+) kW at 208 V, (\d+) A continuous", [f"{208 * c1pa35 / 1e3:.1f}", f"{c1pa35:.0f}"],
+         "1PA-3,5's continuous capacity"),
         ("facilities-questions.md", r"(\d+) A with a JPT- or IPG-class laser, (\d+) A with the BOM's Raycus",
          [f"{max(ch['L1000w'], ch['L1000ipg'])}", f"{ch['L1000r']}"], "the DED's circuit with its own chiller"),
-        ("facilities-request.md", r"two-pole 40 A with a neutral for CuDED-1 \((\d+) A for the laser in our parts list, "
-         r"(\d+) A for a 1\.5 kW one\)", [f"{two_pole_for(ray)}", f"{two_pole_for(ray15)}"],
-         "two-pole circuit for the Raycus and a 1.5 kW laser"),
-        ("facilities-questions.md", r"for about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) with the run into the enclosure",
-         [money(bpp[1]), money(bpp[0]), money(bpp[2])[1:]], "A7: route b'' cost"),
+        ("facilities-questions.md", r"for about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) with the run into the enclosure, or "
+         r"about (\$[\d,]+) scaled", [money(bpp[1]), money(bpp[0]), money(bpp[2])[1:], money(ded["b''"]["alone_k"])],
+         "A7: route b'' cost"),
         ("facilities-questions.md", r"doesn't \(([\d.]+) of (\d+) A on its worst line\)",
          [one(worst("b3ph", "L1000r")["worst_a"]), f"{worst('b3ph', 'L1000r')['limit_a']:g}"], "A7: Raycus on b''"),
         ("facilities-questions.md", r"\(([\d.]+) A strict, ([\d.]+) A capped, against (\d+) A\)",
@@ -193,6 +229,16 @@ def prose_checks():
           f"{worst('b40', 'L1000r')['limit_a']:g}"], "A10: Raycus on b', strict and capped"),
         ("facilities-questions.md", r"hold power, about (\d+) W of its", [f"{round(PB.HOLD_W * 1.15, -1):.0f}"],
          "A10: capped heater, W"),
+        ("facilities-questions.md", r"drops from about (\$[\d,]+) to about (\$[\d,]+) by the model, or from about "
+         r"(\$[\d,]+) to about (\$[\d,]+) scaled", [money(ded["b'"]["alone"][1]), money(ded["b'"]["conduit"][1]),
+                                                     money(ded["b'"]["alone_k"]), money(ded["b'"]["conduit_k"])],
+         "A11: b' in a shared conduit"),
+        ("facilities-questions.md", r"need a ([\d/]+) in\. EMT or larger", [sc["emt"]], "A11: EMT size"),
+        ("facilities-questions.md", r"(\w+) current-carrying conductors take (\d+) % \(NEC 310\.15\(C\)\(1\)\): #8 still "
+         r"carries (\d+) A, enough for 40 A but not for 50 A",
+         [words.get(sc["ccc"], str(sc["ccc"])), f"{sc['factor'] * 100:.0f}", f"{sc['ampacity']:.0f}"]
+         if sc["ok"] and not sc50["ok"] else ["?", "?", "?"], "A11: derating"),
+        ("facilities-questions.md", r"low case, about \$(\d+)/h", [f"{RT.RATE[0]:.0f}"], "E3: the model's low rate, $/h"),
         ("facilities-questions.md", r"draws ([\d.]+) A at 480 V", [one(fla_p)], "B1: transformer primary FLA"),
         ("facilities-questions.md", r"holds the secondary to about (\d+) A in all", [f"{pri_on_sec:.0f}"],
          "B1: 40 A primary breaker on the secondary"),
@@ -204,21 +250,12 @@ def prose_checks():
          "231 V secondary, both running"),
         ("facilities-questions.md", r"bring the top to about (\d+) V but the floor with both running to\s+about (\d+) V",
          [f"{v_hi * tap:.0f}", f"{v_lo * tap:.0f}"], "231 V secondary on a tap 2.5 % lower"),
-        ("README.md", r"\(c'1\), about (\$[\d,]+) plus", [money(route_total("c'1")[1])], "route c'1"),
-        ("README.md", r"\(c''\), about (\$[\d,]+) \((\$[\d,]+)–([\d,]+)\) and (\d+)–(\d+) weeks",
-         [money(cpp[1]), money(cpp[0]), money(cpp[2])[1:], f"{cpp_lead[0]:g}", f"{cpp_lead[1]:g}"], "route c''"),
-        ("README.md", r"CWFL-1000BNP \(([\d.]+) kW and ([\d.]+) A at most",
-         [f"{PB.OWN_CHILLER['max_w'] / 1e3:g}", f"{need['D-C']['amps']:g}"], "the DED's own chiller"),
-        ("README.md", r"two-pole 20 A circuit of its own \(about (\$[\d,]+)\)", [money(job_total("ded_chiller")[1])],
-         "the DED's chiller circuit"),
-        ("README.md", r"([\d.]+)–([\d.]+) kW from the DED instead of ([\d.]+)–([\d.]+) kW",
-         [one(ch_lo / 1e3), one(ch_hi / 1e3), one(tie_lo / 1e3), one(tie_hi / 1e3)], "room heat, own chiller vs tie-in"),
-        ("facilities-questions.md", r"need (\d+) to (\d+) new spaces", [f"{min(spaces)}", f"{max(spaces)}"],
-         "new spaces in 1PA"),
+        ("facilities-questions.md", r"need (\d+) to (\d+) new spaces \(FT-1's work order (\d+) or (\d+) of them\)",
+         [f"{min(spaces)}", f"{max(spaces)}", f"{min(spaces_ft1)}", f"{max(spaces_ft1)}"], "new spaces in 1PA"),
         ("facilities-questions.md", r"up to about (\d+) A on 1PA's busiest phase",
          [f"{round(max(max(r['phases_all']) for r in rows))}"], "busiest phase on 1PA, A"),
-        ("facilities-questions.md", r"Saves one new circuit, about (\$[\d,]+)", [saves_1pa12],
-         "1PA-12 saves, in one visit"),
+        ("facilities-questions.md", r"Saves one new circuit on FT-1's visit, about (\$[\d,]+) scaled", [saves_1pa12],
+         "1PA-12 saves, on FT-1's visit"),
         ("facilities-questions.md", r"While both run: ([\d.]+)–([\d.]+) kW with the DED on the tie-in",
          [one(heat_lo / 1e3), one(heat_hi / 1e3)], "heat, both machines"),
         ("facilities-questions.md", r"FT-1's chiller puts ([\d.]+)–([\d.]+) kW",
