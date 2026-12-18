@@ -1,17 +1,19 @@
 slug: grosbois-3d-medical-racehorse-cervical-plate-and-cage
-part: 3D Medical equine cervical plate and cage (Clinique equine de Grosbois; 100 mm adult spine plate, porous-window
-  titanium cage)
+part: 3D Medical equine cervical plate and cage (Clinique equine de Grosbois; 100 mm six-hole adult spine plate
+  arched over a porous titanium cage)
 catalog_id: grosbois-3d-medical-racehorse-cervical-plate-and-cage
-generated_utc: '2026-12-17T22:44:09Z'
+generated_utc: '2026-12-18T10:24:54Z'
 fidelity:
-  grade: D
-  reason: S1 states the plate's length (100 mm), the six 6.5 mm screws in a three-per-end triangular pattern and
-    an 11 mm drill diameter; no drawing is published. The plate's width and thickness, the hole positions, the cage
-    size and its window pattern are estimated, so grade D. The implants fit the horse's vertebrae by 3D modeling
-    (S1); this is a flat mean-size plate, not a contoured one.
+  grade: C
+  reason: 'The side profile is scaled from S1''s Fig. 1A, a lateral fluoroscopy of the plate and cage on C4-C5,
+    set at 2.82 px/mm by the 100 mm plate length S1 states; the stated 6.5 mm screws read 15-20 px there (18.3 expected),
+    which checks the scale. That gives the bar, the arch, the 11 mm end blocks, the screw positions along the plate
+    and the cage''s size and tilt. The widths (bar, ends, cage) and the pair''s spacing across the plate are estimated:
+    the only plan view is S4''s unscaled product render. Each plate is bent to the neck in surgery (S1), so the
+    arch is one specimen''s.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: LPBF (GE Additive Mlab)
+process: LPBF (GE Additive Mlab), HIP
 material: Ti-6Al-4V
 sources:
   S1:
@@ -20,11 +22,13 @@ sources:
     org: Zedler S, Jukic C, van Eps A, Stefanovski D, Genton M, Rossignol F
     date: '2025'
     url: https://doi.org/10.1111/vsu.70014
-    license: open access (PMC12528816); cited only, no figure reproduced
-    used_for: 'Methods: 100 mm adult spine plate; three 45 mm partially self-drilling cancellous screws (6.5 mm,
-      4.0 mm core) at each end in a triangular pattern, held by a locking cap; cage secured by two 35 mm screws;
-      disc space cleared with three parallel overlapping 11 mm drill holes through the drill guide; HIP-treated
-      titanium'
+    license: CC BY-NC-ND 4.0 (PMC12528816); cited only, no figure reproduced
+    used_for: 'full text and figures read in PMC''s open-data copy: 100 mm Adult Spine Plate and Adult Spine Cage
+      (3D Medical); three 45 mm partially self-drilling 6.5 mm cancellous screws (4.0 mm core) at each end in a
+      triangular pattern, held by a locking cap; cage secured by two 35 mm screws; disc space cleared by three parallel
+      overlapping 11 mm drill holes; HIP-treated titanium; plate contoured with a bending press. Fig. 1A, a lateral
+      fluoroscopy of the plate and cage on C4-C5, is scaled here: the plate spans 282 px, so 2.82 px/mm, and the
+      6.5 mm screw threads read 15-20 px (18.3 expected), which checks it'
   S2:
     title: Metal 3D-printed implants are helping injured racehorses (GE Additive / Colibrium release)
     org: GE Additive
@@ -40,22 +44,59 @@ sources:
     url: https://doi.org/10.1111/vsu.14284
     license: copyrighted, cited only
     used_for: the family includes a plate-and-spacer set (C2-C6) and a zero-profile anchored spacer (C6-T1)
+  S4:
+    title: DARKANN MAX for Cervical Arthrodesis from C2 to C6 in Horses (3D Horse product page)
+    org: 3D Horse (3D Medical's equine range)
+    date: '2026'
+    url: https://www.3dhorse.fr/darkann-max-for-cervical-arthrodesis-from-c2-to-c6-in-horses/
+    license: copyrighted, cited only (render not reproduced)
+    used_for: 'public part of the page: ''a modified DARKANN interbody cage with a separate six-hole Butterfly locking
+      plate'', for C2-C3 to C5-C6, which matches S1''s tested set (a cage plus a plate with three screws at each
+      end); its unscaled product render shows the plate arched over the cage, thick ends that each hold three screws
+      and a locking cap, a small hole at mid-span, and a spiked porous surface on the cage. The sizes and technique
+      guide are behind a login and were not read'
 dimensions:
   plate_len:
     value: 100.0
     unit: mm
-    source: 'S1 Methods (stated): 100 mm adult spine plate'
+    source: 'S1 Methods (stated): 100 mm adult spine plate; sets Fig. 1A''s scale (282 px)'
     uncertainty: exact
-  plate_w:
-    value: 22.0
+  arch_rise:
+    value: 4.0
     unit: mm
-    source: 'est.: wide enough for a triangular three-screw pattern with 6.5 mm screws'
-    uncertainty: +-30 %
-  plate_t:
-    value: 3.0
+    source: 'S1 Fig. 1A (scaled): the bar''s top at mid-span is 3.3 mm above the end blocks'' tops at 45 mm; the
+      plate is also bent to each neck (S1)'
+    uncertainty: +-1.5 mm
+  bar_t:
+    value: 3.4
     unit: mm
-    source: 'est.: contoured with a bending press (S1), so a few mm thick'
-    uncertainty: +-40 %
+    source: 'S1 Fig. 1A (scaled): 9-10 px at mid-span'
+    uncertainty: +-0.4 mm
+  end_h:
+    value: 11.0
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): end block 31 px from its top to its foot, at both ends'
+    uncertainty: +-0.7 mm
+  end_len:
+    value: 21.0
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): 55-56 px along the top, out to the inner screw'
+    uncertainty: +-1 mm
+  foot_len:
+    value: 8.8
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): the block narrows to 25 px at its foot'
+    uncertainty: +-1 mm
+  screw_out_x:
+    value: 41.5
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): outer screws at -41.8 and +41.1 mm from mid-span'
+    uncertainty: +-1.5 mm
+  screw_in_x:
+    value: 28.1
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): inner screws at -28.4 and +27.9 mm, where the bar meets the block'
+    uncertainty: +-1.5 mm
   screw_dia:
     value: 6.5
     unit: mm
@@ -64,99 +105,109 @@ dimensions:
   hole_dia:
     value: 7.0
     unit: mm
-    source: 'est.: screw head clearance, 6.5 mm screw'
+    source: 'est.: clearance for the 6.5 mm screw'
     uncertainty: +-0.5 mm
-  screw_end_x:
-    value: 42.0
-    unit: mm
-    source: 'est.: end screw pair about 8 mm from the plate end'
-    uncertainty: +-4 mm
-  screw_in_x:
-    value: 30.0
-    unit: mm
-    source: 'est.: third screw of each triangle, 12 mm inboard'
-    uncertainty: +-5 mm
   screw_y:
-    value: 5.5
+    value: 6.5
     unit: mm
-    source: 'est.: pair offset from the center line'
-    uncertainty: +-1.5 mm
-  cage_len:
-    value: 28.0
+    source: 'est.: the outer pair''s offset from the center line (S1''s triangle; S4''s render)'
+    uncertainty: +-2 mm
+  bar_w:
+    value: 16.0
     unit: mm
-    source: 'est.: three overlapping 11 mm drill holes (S1) cleared an 11 mm x ~28 mm slot'
-    uncertainty: +-5 mm
-  cage_w:
-    value: 11.0
-    unit: mm
-    source: 'S1 Methods (stated, by inference): 11 mm drill bit diameter sets the cage width'
-    uncertainty: +-1 mm
-  cage_h:
-    value: 14.0
-    unit: mm
-    source: 'est.: equine C4-C5 disc space depth taken as about the cage''s depth, not stated'
+    source: 'est.: from S4''s render proportions (no scale)'
     uncertainty: +-30 %
-  pore_dia:
+  end_w:
+    value: 26.0
+    unit: mm
+    source: 'est.: room for two 7 mm holes side by side with 3 mm walls (S4''s render shows wider ends)'
+    uncertainty: +-25 %
+  mid_hole:
     value: 4.0
     unit: mm
-    source: 'est.: three vertical fusion windows in the cage'
+    source: 'est.: the small hole at mid-span in S4''s render'
     uncertainty: +-1.5 mm
+  cage_t:
+    value: 10.0
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): 28 px across the cage, square to its axis; S1''s 11 mm drill holes bound it'
+    uncertainty: +-1 mm
+  cage_len:
+    value: 27.6
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): 78 px tip to tip along its axis'
+    uncertainty: +-1.5 mm
+  cage_tilt:
+    value: 29.0
+    unit: deg
+    source: 'S1 Fig. 1A (scaled): the cage''s axis is 29 deg from the plate''s normal'
+    uncertainty: +-4 deg
+  cage_w:
+    value: 24.0
+    unit: mm
+    source: 'est.: the slot left by three overlapping 11 mm drill holes (S1) at about 6.5 mm spacing'
+    uncertainty: +-4 mm
 plausible_features:
-- a 22 x 3 mm flat plate; the real plate is contoured and pressed to each neck (S1)
-- triangular hole pattern positions
-- a 28 x 11 x 14 mm cage with three round fusion windows; the real cage is porous and has two 35 mm screw holes
-  (not drawn)
-- alloy Ti-6Al-4V (S1 says 'titanium', HIP-treated)
+- a 16 mm bar widening to 26 mm ends (S4's render shows wider ends; no plan size is published)
+- the outer pair 13 mm apart across the plate, the single inner screw on the center line (S1 says triangular; which
+  corner holds the single screw is not stated)
+- a 24 mm wide cage
+- a 4 mm hole at mid-span (S4's render)
+- alloy Ti-6Al-4V (S1 says 'titanium')
 pins_down:
-- 100 mm plate, six 6.5 mm screws in two triangular patterns, a cage on 11 mm drilled disc space (S1)
+- 100 mm plate, six 6.5 mm screws, three per end (S1)
+- 'side profile scaled from S1 Fig. 1A: 3.4 mm bar arched about 4 mm, end blocks 11 mm deep tapering to a 9 mm foot,
+  screws at 28 and 41.5 mm from mid-span'
+- cage about 10 mm thick and 27.6 mm long, tilted 29 deg, its tip against the bar near mid-span (S1 Fig. 1A); S1's
+  three 11 mm drill holes bound its thickness
 still_guessed:
-- plate width and thickness
-- cage size and porosity
-- the cage screws and the locking cap
-- the plate's contour
+- all widths (bar, ends, cage) and the pair's spacing
+- the screw angles (all holes drawn square to the plate)
+- the locking caps, the cage's two screw holes and its spiked porous surface (not drawn)
+- the plate's bend, which is set in surgery
 model:
   bbox_mm:
   - 100.0
-  - 22.0
-  - 17.0
-  volume_mm3: 9598.8
+  - 26.0
+  - 28.385
+  volume_mm3: 17034.1
   valid_solid: true
-  mass_g_in_original_material: 42.5
-  mass_g_in_AlSi10Mg: 25.6
-  stl_triangles: 5100
+  mass_g_in_original_material: 75.5
+  mass_g_in_AlSi10Mg: 45.5
+  stl_triangles: 6674
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.6471
-      up_axis: z
+      scale: 0.4231
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 100.0
-      - 22.0
-      height_mm: 17.0
+      - 28.39
+      height_mm: 26.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.3578
       up_axis: y
-      footprint_dia_mm: 100.04
-      height_mm: 22.0
+      footprint_dia_mm: 100.07
+      height_mm: 26.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.2079
       up_axis: y
-      footprint_dia_mm: 100.04
-      height_mm: 22.0
+      footprint_dia_mm: 100.07
+      height_mm: 26.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.6471
+  best_scale: 0.4231
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.647x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.423x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: grosbois-3d-medical-racehorse-cervical-plate-and-cage.step
   stl: grosbois-3d-medical-racehorse-cervical-plate-and-cage.stl
   render: render.png
-section_suggestion: the plate alone at full size (100 x 22 x 3 mm) on the T3 plate, and the 28 x 11 x 14 mm cage
-  printed separately; the joined part is 17 mm tall, over T3's 11 mm
+section_suggestion: one end block with its three screw holes (21 x 26 x about 13 mm) on the D40 bed; the whole plate
+  is 100 mm long and 14.5 mm tall with its feet, over T3's 11 mm height

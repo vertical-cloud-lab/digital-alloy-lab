@@ -2,7 +2,7 @@
 
 109 reconstructions of the 109 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 18, C 18, D 73.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 18, C 19, D 72.
 
 **FT-1:** 49 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -954,6 +954,16 @@ Regulator: veterinary: no FDA premarket review: FDA 'does not require submission
 
 Sources: [S1](https://leibinger.vet/tta-rapid/tta-rapid-implants) TTA RAPID implants (size tables, cage description and the 'Cage width and depth (Standard) · [S2](https://leibinger.vet/tta-rapid/surgery-instructions/) TTA RAPID surgery instructions · [S3](https://northamerica.covetrus.com/Product?sku=078863) TTA Rapid Cage listings (9/16 and 12/19, Titanium) · [S4](https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources) 3D printed titanium implants for man's best friend (reprint of a 3D Systems release)
 
+### 3D Medical equine cervical plate and cage (Clinique equine de Grosbois; 100 mm six-hole adult spine plate arched over a porous titanium cage)
+
+[<img src="grosbois-3d-medical-racehorse-cervical-plate-and-cage/render.png" width="640" alt="render of grosbois-3d-medical-racehorse-cervical-plate-and-cage">](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (GE Additive Mlab) [S1] · Ti-6Al-4V · 100 × 26 × 28 mm · FT-1: 0.42x on T3 · status: clinical use, reported 2021 [S1]; ex vivo biomechanical comp · [`grosbois-3d-medical-racehorse-cervical-plate-and-cage/`](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
+
+Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
+
+Sources: [S1](https://doi.org/10.1111/vsu.70014) Ex vivo biomechanical testing of a three-dimensional printed titanium plate and spacer con · [S2](https://www.pressreleasefinder.com/Colibrium_Additive/GEADPR059/en/) Metal 3D-printed implants are helping injured racehorses (GE Additive / Colibrium release) · [S3](https://doi.org/10.1111/vsu.14284) 3D-printed titanium cervical integrated spacer for C6-C7 fusion in a horse with discospond · [S4](https://www.3dhorse.fr/darkann-max-for-cervical-arthrodesis-from-c2-to-c6-in-horses/) DARKANN MAX for Cervical Arthrodesis from C2 to C6 in Horses (3D Horse product page)
+
 ### Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium on a TruPrint 2000 (Nicetto and Longo)
 
 [<img src="nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/render.png" width="640" alt="render of nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis">](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md)
@@ -1033,16 +1043,6 @@ Sources: [S1](https://espace.etsmtl.ca/id/eprint/2182/1/TIMERCAN_Anatolie.pdf) E
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
 Sources: [S1](https://doi.org/10.1055/s-0043-1775624) 3D-printed 3.5 mm LCP titanium plate for accessory carpal bone fracture repair in horses ( · [S2](https://www.ge.com/additive/ja/node/1171) Neck generation innovation: how metal 3D-printed implants are helping injured racehorses (
-
-### 3D Medical equine cervical plate and cage (Clinique equine de Grosbois; 100 mm adult spine plate, porous-window titanium cage)
-
-[<img src="grosbois-3d-medical-racehorse-cervical-plate-and-cage/render.png" width="640" alt="render of grosbois-3d-medical-racehorse-cervical-plate-and-cage">](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (GE Additive Mlab) [S1] · Ti-6Al-4V · 100 × 22 × 17 mm · FT-1: 0.65x on T3 · status: clinical use, reported 2021; no case counts published [S1] · [`grosbois-3d-medical-racehorse-cervical-plate-and-cage/`](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
-
-Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
-
-Sources: [S1](https://doi.org/10.1111/vsu.70014) Ex vivo biomechanical testing of a three-dimensional printed titanium plate and spacer con · [S2](https://www.pressreleasefinder.com/Colibrium_Additive/GEADPR059/en/) Metal 3D-printed implants are helping injured racehorses (GE Additive / Colibrium release) · [S3](https://doi.org/10.1111/vsu.14284) 3D-printed titanium cervical integrated spacer for C6-C7 fusion in a horse with discospond
 
 ### Custom Ti-6Al-4V spinal covers for T6-T7 stabilization in a 2.78 kg Maltese (two pairs of hooked, porous lamina covers with rod blocks; rods and nuts not printed)
 
