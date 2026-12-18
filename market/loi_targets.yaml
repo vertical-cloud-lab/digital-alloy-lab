@@ -508,14 +508,19 @@ targets:
     target: Rocketdyne (formerly L3Harris Aerojet Rocketdyne)
     short_name: Rocketdyne (RL10)
     unit_or_program: >-
-      RL10 program; AE Industrial bought 60% of L3Harris's space propulsion business in Aug 2026 and renamed it Rocketdyne
-      (L3Harris keeps 40% and the RS-25)
-    location: Melbourne, FL (headquarters); West Palm Beach, FL (RL10 work in 2023-2024 sources)
+      RL10 program and the Bantam engine family; AE Industrial bought 60% of L3Harris's space propulsion business in
+      Aug 2026 and renamed it Rocketdyne (L3Harris keeps 40% and the RS-25)
+    location: >-
+      Melbourne, FL (headquarters); Jupiter, FL (cryogenic propulsion) and Daytona Beach, FL (additive manufacturing),
+      per its site (Dec 2026)
     region: national
     target_type: engine-oem
     relation_to_part: >-
-      makes: the RL10 LOX/LH2 engine has flown with an additively manufactured injector (RL10C-1-1, 2021) and the RL10E-1
-      adds a printed copper thrust chamber; the new Rocketdyne will focus on the RL10 and in-space propulsion.
+      makes: the RL10 LOX/LH2 engine has flown with an additively manufactured injector (RL10C-1-1, 2021) and the
+      RL10E-1 adds a printed copper thrust chamber; the new Rocketdyne will focus on the RL10 and in-space propulsion.
+      Its site (Dec 2026) names an additive manufacturing center in Daytona Beach and offers Bantam, a 5,000 to 30,000
+      lbf engine family for kerosene, hydrogen, methane and other propellants with just three printed major
+      components, which it says cost 65% less than traditional engines.
     role_to_approach: RL10 program lead or additive manufacturing engineering lead
     public_speaker: Jim Maus, vice president of program execution and integration, Aerojet Rocketdyne (2023)
     public_speaker_source: >-
@@ -525,7 +530,7 @@ targets:
       know which of these features matter.
     gain: >-
       Fine-feature process windows and in-situ defect data from small coupons could cut iteration on printed injector
-      faces as RL10 output rises.
+      faces as RL10 output rises, and for the printed Bantam engines.
     letter_part: >-
       Printed LOX/H2 main-injector face (test article: LPBF shear-coax injector face core (36 mm, 12 coax elements,
       0.35 mm annular gaps), modeled on NASA MSFC's 1.2K lbf LOX/GH2 PC020 injector)
@@ -554,13 +559,17 @@ targets:
       https://3dprintingindustry.com/news/ula-purchases-116-3d-printed-rl10c-x-rocket-engines-aerojet-rocketdynes-largest-order-yet-207964/
     - https://en.wikipedia.org/wiki/RL10
     - https://www.airandspaceforces.com/private-investors-buy-l3harris-space-propulsion-business/
+    - https://www.rocketdyne.com/about
+    - https://www.rocketdyne.com/capabilities
     notes: >-
       Maus spoke for Aerojet Rocketdyne in 2023 on the RL10's additively manufactured injector and chamber; Maus's
       role after the 2026 sale was not checked. AE Industrial bought a majority stake (L3Harris keeps 40% and the
-      RS-25; closed Aug 4, 2026; headquarters Melbourne, FL, per Air & Space Forces, Aug 2026). Where RL10 work sits
-      after the sale was not confirmed; West Palm Beach is from the 2023-2024 sources. The 60% figure is implied by
-      L3Harris's 40% stake. Open: whether the injectors are printed in-house (Aerojet printed chambers at its Daytona
-      Beach unit).
+      RS-25; closed Aug 4, 2026; headquarters Melbourne, FL, per Air & Space Forces, Aug 2026). Its site (read 18 Dec
+      2026 through its script bundle, since the pages are drawn by JavaScript) lists five centers: cryogenic
+      propulsion (the upper-stage engine) in Jupiter, FL, additive manufacturing in Daytona Beach, FL, in-space
+      propulsion in Redmond, WA, electronics in Mason, OH and power in Los Angeles; West Palm Beach is from the
+      2023-2024 sources. The 60% figure is implied by L3Harris's 40% stake. Open: whether the RL10's injectors are
+      printed in-house at Daytona Beach (Aerojet printed chambers there).
   - part_id: P1-injector
     target: Rocket Lab
     unit_or_program: Rutherford (Electron) and Archimedes (Neutron) engine production
@@ -1391,8 +1400,8 @@ targets:
       test time
     likelihood: 2
     likelihood_reason: >-
-      Long-established supplier inside a large prime, whose owner after L3Harris's 2026 propulsion sale was not
-      confirmed; no link to the lab.
+      Long-established supplier inside a large prime (still on L3Harris's site; the propulsion business L3Harris sold
+      in 2026 lists no New Jersey site); no link to the lab.
     value: 4
     value_reason: >-
       Makes the part family in volume (titanium surface-tension and diaphragm tanks), by welding, not printing.
@@ -1401,12 +1410,14 @@ targets:
     - https://www.l3harris.com/all-capabilities/arde-pressure-vessels-and-propellant-tanks
     - >-
       https://www.l3harris.com/newsroom/press-release/2023/05/aerojet-rocketdyne-delivers-propulsion-artemis-iii-mission
+    - https://www.rocketdyne.com/about
     notes: >-
       The capability page (read 18 Dec 2026) calls ARDE a wholly owned subsidiary of Aerojet Rocketdyne of DE, which
-      L3Harris acquired with Aerojet Rocketdyne in 2023; whether ARDE went with the space propulsion business AE
-      Industrial bought in Aug 2026 (now Rocketdyne, a P1 row) was not checked. The page lists a ring-stabilized
-      rolling metal diaphragm PMD among its products and names no printed tank. The Carlstadt site is from L3Harris's
-      May 2023 release. Thread 1 names L3Harris (ARDE) among the makers of today's titanium tanks with welded-in PMDs.
+      L3Harris acquired with Aerojet Rocketdyne in 2023; Rocketdyne, the space propulsion business AE Industrial
+      bought in Aug 2026 (a P1 row), lists five locations on its website (read 18 Dec 2026), none in New Jersey, so
+      ARDE appears to have stayed with L3Harris. The page lists a ring-stabilized rolling metal diaphragm PMD among
+      its products and names no printed tank. The Carlstadt site is from L3Harris's May 2023 release. Thread 1 names
+      L3Harris (ARDE) among the makers of today's titanium tanks with welded-in PMDs.
   - part_id: P2-tank
     target: MDA Space USA (formerly Blue Canyon Technologies)
     short_name: MDA Space USA (Blue Canyon)
