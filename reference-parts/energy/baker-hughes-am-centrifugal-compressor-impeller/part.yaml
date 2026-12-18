@@ -1,0 +1,148 @@
+slug: baker-hughes-am-centrifugal-compressor-impeller
+part: Baker Hughes topology-optimized closed centrifugal-compressor impeller (IN718, LPBF, EOS M400)
+catalog_id: baker-hughes-am-centrifugal-compressor-impeller
+generated_utc: '2026-12-18T03:25:37Z'
+fidelity:
+  grade: D
+  reason: S1 (Meli et al., open access) gives the method, the alloy, the machine, the 30% mass saving and the 45
+    deg build orientation, but no overall size, blade data or dimension was read from it; the closed-impeller form
+    (250 mm, 10 backward-swept blades, hub pockets for the topology-optimized hub) is a typical shape for the class.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS, EOS M400)
+material: IN718
+sources:
+  S1:
+    title: A general framework for designing 3D impellers using topology optimization and additive manufacturing
+      (Meli, Furferi, Rindi, Ridolfi, Volpe, Buonamici)
+    org: IEEE Access 8:60259-60269
+    date: '2020'
+    url: https://doi.org/10.1109/ACCESS.2020.2982841
+    license: CC BY 4.0
+    used_for: static and modal topology optimization of a closed centrifugal-compressor impeller, printed in IN718
+      on an EOS M400 (DMLS); about 30% lighter than the reference impeller; recommended build orientation about
+      45 deg to horizontal; optimized geometry in Fig. 10, printed prototype in Fig. 11, results in Tables 6-7;
+      read through search summaries and the Edison answer, not the full text
+  S2:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  od:
+    value: 250.0
+    unit: mm
+    source: 'est.: typical process-gas compressor stage (S1''s size not read)'
+    uncertainty: +-40 %
+  blades:
+    value: 10
+    unit: count
+    source: 'est.: not read from S1'
+    uncertainty: +-4
+  b2:
+    value: 14.0
+    unit: mm
+    source: 'est.: exit passage width'
+    uncertainty: +-5
+  eye_dia:
+    value: 132.0
+    unit: mm
+    source: est.
+    uncertainty: +-25
+  height:
+    value: 95.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  bore:
+    value: 44.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  blade_t:
+    value: 3.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  shroud_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  hub_pockets:
+    value: 8
+    unit: count
+    source: 'plausible: stands in for the topology-optimized hub lightening (S1 Fig. 10 is organic)'
+    uncertainty: +-4
+  pocket_depth:
+    value: 10.0
+    unit: mm
+    source: 'plausible: leaves a 10 mm hub skin under the gas path'
+    uncertainty: +-4
+  mass_saving:
+    value: 30.0
+    unit: '%'
+    source: S1 (stated, vs the reference impeller)
+    uncertainty: +-5
+plausible_features:
+- 250 mm outside diameter, 95 mm tall, 44 mm plain bore
+- ten constant-thickness backward-swept blades between hub and shroud (the real blade is 3D-twisted)
+- eight sector pockets in the hub back face standing in for the organic topology-optimized hub of S1 Fig. 10
+- 4 mm shroud, 14 mm exit passage
+pins_down:
+- closed 3D centrifugal-compressor impeller with a topology-optimized hub, printed in IN718 on an EOS M400 (S1)
+- about 30% lighter than the reference impeller (S1)
+- recommended build orientation about 45 deg to horizontal (S1)
+still_guessed:
+- every dimension
+- blade count, shape and twist
+- the topology-optimized hub's shape
+- heat-treatment and finishing route (HIP and annealing only discussed as typical)
+model:
+  bbox_mm:
+  - 249.99
+  - 249.922
+  - 95.0
+  volume_mm3: 1647393.1
+  valid_solid: true
+  mass_g_in_original_material: 13492.1
+  mass_g_in_AlSi10Mg: 4398.5
+  stl_triangles: 7024
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1158
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 249.99
+      - 249.92
+      height_mm: 95.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1432
+      up_axis: z
+      footprint_dia_mm: 250.0
+      height_mm: 95.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0832
+      up_axis: z
+      footprint_dia_mm: 250.0
+      height_mm: 95.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1432
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.143x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: baker-hughes-am-centrifugal-compressor-impeller.step
+  stl: baker-hughes-am-centrifugal-compressor-impeller.stl
+  render: render.png
+section_suggestion: a 35.8 mm circle, 15 mm tall, cut from the rim through hub, two blades and the shroud, full
+  size on D40
