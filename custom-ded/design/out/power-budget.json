@@ -2121,8 +2121,8 @@
  "facility": {
   "panel_1pa_volts": {
    "value": 208,
-   "status": "confirmed by Facilities (2026-12-17)",
-   "source": "208 V at the sink's twist-lock, and no 220/240 V without a transformer, so 208 V single-phase is the design voltage (Facilities' walkthrough of 2026-12-17, as recorded in issue 455, https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166). Panel 1PA's bus rating, load and spare spaces are still not known",
+   "status": "inferred from Facilities' walkthrough (2026-12-17)",
+   "source": "Facilities confirmed 208 V at the sink's twist-lock and said 220/240 V would need a transformer, so 208 V single-phase is the design voltage (Facilities' walkthrough of 2026-12-17, as recorded in issue 455, https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166). That makes panel 1PA 208Y/120 V all but certain, but the walkthrough didn't name a panel; its bus rating, load and spare spaces are still not known",
    "question": "A1"
   },
   "circuit_1pa35_amps": {
@@ -2227,10 +2227,10 @@
    "source": "about $1,000 and about a day of work for a new 208 V circuit of about 30 A to FT-1's laser, inside the enclosure, run through an existing conduit, once the work order is in; under PF's $5,000 line, so it skips most of the approval and estimate steps (Facilities' walkthrough of 2026-12-17, as recorded in issue 455, https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166). custom-ded/day0/circuits.py checks routes.py's cost model against it",
    "question": "E1"
   },
-  "ft1_work_order": {
+  "ft1_work_order_filed": {
    "value": "requested",
    "status": "work order, 2026-12-17/18",
-   "source": "Sterling's work order for FT-1 asks for a 20 A two-pole breaker for its laser (IPG asks for 20 A or less) on that new 208 V circuit, a lockable disconnect near the machine, and a dedicated 120 V 20 A circuit for its TEYU CW-6000DN chiller. Facilities picks the laser's receptacle from its cut sheet; NEMA L6-20R was suggested (Facilities' walkthrough of 2026-12-17, as recorded in issue 455)",
+   "source": "Sterling's work order for FT-1 asks for a 20 A two-pole breaker for its laser (IPG asks for 20 A or less) on that new 208 V circuit, a lockable disconnect near the machine, and a dedicated 120 V 20 A circuit for its TEYU CW-6000DN chiller (Facilities' walkthrough of 2026-12-17, as recorded in issue 455). Facilities picks the laser's receptacle from its cut sheet; NEMA L6-20R was suggested (Sterling's follow-up in issue 512, https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512#issuecomment-7810837835)",
    "question": "A8"
   }
  },

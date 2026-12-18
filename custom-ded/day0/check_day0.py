@@ -28,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DED = HERE.parent
-GENERATORS = ["design/power_budget.py", "day0/routes.py", "day0/circuits.py", "day0/lso_numbers.py",
+GENERATORS = ["design/power_budget.py", "design/bom.py", "day0/routes.py", "day0/circuits.py", "day0/lso_numbers.py",
               "day0/one_line.py"]
 COPY = ["day0", "design", "safety"]
 
@@ -135,8 +135,10 @@ def prose_checks():
     cal = CI.calibration()
     fac = money(PB.fact("new_208_circuit_usd"))
     ded = {k: CI.ded_costs(k) for k in ("b''", "b'", "b'50", "b'60")}
-    new_2p_k = {money(ded[k]["alone_k"]) for k in ("b'", "b'50", "b'60")}
-    new_2p_k = new_2p_k.pop() if len(new_2p_k) == 1 else "varies by route"
+    new_2p_k = [money(ded[k]["alone_k"]) for k in ("b'", "b'50", "b'60")]
+    k4050 = new_2p_k[0] if new_2p_k[0] == new_2p_k[1] else "b' and b'50 differ"
+    new_2p_range = sorted(set(new_2p_k), key=lambda x: float(x[1:].replace(",", "")))
+    sc6 = CI.shared_conduit(50, "6")["laser"]
     largest_k = money(max(ded[k]["alone_k"] for k in ded))
     over_5k = "/".join(str(S[r["scen"]]["breaker"]) for r in RT._route_defs()
                        if r["key"] in ("b''", "b'", "b'50", "b'60") and RT.route_cost(r)["total"][1] >= 5000)
@@ -151,11 +153,15 @@ def prose_checks():
     C = [
         ("facilities-request.md", r"through an existing conduit: about (\$[\d,]+) and a day of work\*\*", [fac],
          "Facilities' figure for FT-1's laser circuit"),
-        ("facilities-request.md", r"\(about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new 40 A circuit, added to "
-         r"that visit\)", [money(ded["b''"]["added_k"]), money(ded["b'"]["added_k"])],
-         "the DED on FT-1's visit, scaled (b'', b')"),
-        ("facilities-request.md", r"when CuDED-1 is funded \(about (\$[\d,]+) or (\$[\d,]+)\)",
-         [money(ded["b''"]["alone_k"]), money(ded["b'"]["alone_k"])], "the DED on its own visit, scaled (b'', b')"),
+        ("facilities-request.md", r"saves only the DED's trip, about (\$[\d,]+) or (\$[\d,]+);",
+         [money(ded["b''"]["saved_k"]), money(ded["b'"]["saved_k"])], "riding on FT-1's visit saves, scaled (b'', b')"),
+        ("facilities-request.md", r"when CuDED-1 is funded: about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new "
+         r"40 A circuit", [money(ded["b''"]["alone_k"]), money(ded["b'"]["alone_k"])],
+         "the DED on its own visit, scaled (b'', b')"),
+        ("facilities-request.md", r"brings a new 40 A circuit to about (\$[\d,]+)", [money(ded["b'"]["conduit_k"])],
+         "b' through FT-1's conduit, scaled"),
+        ("facilities-request.md", r"a 1 kW fiber laser, up to about ([\d.]+) kVA at 208 V", [half(kva["ded_jpt"])],
+         "the note for FT-1's work order: CuDED-1 at most, kVA"),
         ("facilities-request.md", r"unscaled, the model gives about (\$[\d,]+) and (\$[\d,]+)\.",
          [money(ded["b''"]["alone"][1]), money(ded["b'"]["alone"][1])], "the DED by the model (b'', b')"),
         ("facilities-request.md", r"\(about (\$[\d,]+) for the largest\)", [largest_k],
@@ -170,7 +176,7 @@ def prose_checks():
         ("facilities-request.md", r"40 A circuit with a neutral\*\* from panel 1PA \((\d+) A for the laser in our parts "
          r"list, (\d+) A for a 1\.5 kW one\)", [f"{two_pole_for(ray)}", f"{two_pole_for(ray15)}"],
          "two-pole circuit for the Raycus and a 1.5 kW laser"),
-        ("facilities-request.md", r"busiest phase would carry up to about (\d+) A",
+        ("facilities-request.md", r"would add up to about (\d+) A to its busiest phase",
          [f"{round(max(max(r['phases_all']) for r in rows))}"], "busiest phase on 1PA, A"),
         ("facilities-request.md", r"take about ([\d.]+)–([\d.]+) kW more", [half(heat_lo / 1e3), half(heat_hi / 1e3)],
          "heat from both machines, kW"),
@@ -179,8 +185,19 @@ def prose_checks():
          "heat with the DED's own chiller, kW"),
         ("facilities-request.md", r"Facilities' (\$[\d,]+) for FT-1's laser circuit is ([\d.]+) of the model's",
          [fac, f"{cal['ratio']:.2f}"], "the scale: Facilities' figure over the model's"),
-        ("facilities-request.md", r"come to about (\$[\d,]+) for the twist-lock \(b''\) and (\$[\d,]+) for each new "
-         r"two-pole circuit", [money(ded["b''"]["alone_k"]), new_2p_k], "the DED's routes, scaled"),
+        ("facilities-request.md", r"without the disconnect asked for later; ([\d.]+) if it included it",
+         [f"{cal['ratio_with_disc']:.2f}"], "the scale if the figure included the disconnect"),
+        ("facilities-request.md", r"come to about (\$[\d,]+) for the twist-lock \(b''\), (\$[\d,]+) for a new 40 or 50 A "
+         r"circuit \(b', b'50\) and (\$[\d,]+) for 60 A \(b'60\)",
+         [money(ded["b''"]["alone_k"]), k4050, new_2p_k[2]], "the DED's routes, scaled"),
+        ("../design/bom.csv", r"\(expected\): b'' (\$[\d,]+), b' and b'50 (\$[\d,]+), b'60 (\$[\d,]+), c'1 (\$[\d,]+), "
+         r"c'2 (\$[\d,]+), c'3 (\$[\d,]+); both at once on the 45 kVA transformer \(c''\) (\$[\d,]+)\.",
+         [money(route_total(k)[1]) for k in ("b''", "b'")] + [money(route_total(k)[1]) for k in ("b'60", "c'1", "c'2",
+                                                                                                "c'3", "c''")]
+         if money(route_total("b'")[1]) == money(route_total("b'50")[1]) else ["b' and b'50 differ"],
+         "BOM F02 note: the routes by the model"),
+        ("../design/bom.csv", r"b'' about (\$[\d,]+), b' and b'50 about (\$[\d,]+), b'60 about (\$[\d,]+)\.",
+         [money(ded["b''"]["alone_k"]), k4050, new_2p_k[2]], "BOM F02 note: the routes scaled"),
         ("README.md", r"leave only ([\d.]+) A for the DED", [one(PB.LIM["c40"][0])], "c40 per-phase limit, A"),
         ("README.md", r"an existing conduit, about (\$[\d,]+) and a day of work", [fac],
          "Facilities' figure for FT-1's laser circuit"),
@@ -188,7 +205,8 @@ def prose_checks():
          [money(cal["model"][0]), money(cal["model"][2])[1:], money(cal["model"][1]), fac],
          "the model for Facilities' job, and Facilities' figure"),
         ("README.md", r"an in-house rate of about \$(\d+)/h", [f"{RT.RATE[0]:.0f}"], "the model's low rate, $/h"),
-        ("README.md", r"at ([\d.]+) of the model's expected value", [f"{cal['ratio']:.2f}"], "the scale"),
+        ("README.md", r"at ([\d.]+) of the model's expected value \(([\d.]+) if the \$1,000 included the disconnect\)",
+         [f"{cal['ratio']:.2f}", f"{cal['ratio_with_disc']:.2f}"], "the scale, without and with the disconnect"),
         ("README.md", r"draws up to about ([\d.]+) kW from the wall", [b3ph_kw], "route b'' largest laser draw, kW"),
         ("README.md", r"carries a laser drawing up to about ([\d.]+) kW", [b3ph_kw], "route b'' largest draw, again"),
         ("README.md", r"a JPT or IPG laser \(([\d.]+) or ([\d.]+) kW\) fits",
@@ -200,12 +218,18 @@ def prose_checks():
          r"RFL-C1000, about (\$[\d,]+); or 60 A \(b'60\) for a 1\.5 kW laser, about (\$[\d,]+)\.",
          [money(route_total("b'")[1]), money(route_total("b'50")[1]), money(route_total("b'60")[1])],
          "routes b', b'50 and b'60"),
-        ("README.md", r"Scaled, each is about (\$[\d,]+), and about (\$[\d,]+) if it can share the conduit",
-         [new_2p_k, money(ded["b'"]["conduit_k"])], "the new two-pole routes scaled, and b' in a shared conduit"),
-        ("README.md", r"Scaled to Facilities' figure, each is about (\$[\d,]*\d), inside the (\$[\d,]*\d) kept",
-         [new_2p_k, money(f02)], "BOM F02 note: the new two-pole routes scaled, against F02's value"),
-        ("README.md", r"about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new 40 A circuit, scaled",
-         [money(ded["b''"]["added_k"]), money(ded["b'"]["added_k"])], "the DED on FT-1's visit, scaled"),
+        ("README.md", r"Scaled, they are about (\$[\d,]+), (\$[\d,]+) and (\$[\d,]+)\. The 40 A circuit comes to about "
+         r"(\$[\d,]+) if it can go through the conduit", new_2p_k + [money(ded["b'"]["conduit_k"])],
+         "the new two-pole routes scaled, and b' through FT-1's conduit"),
+        ("README.md", r"50 or 60 A that way needs #(\d+) copper and a ([\d/]+) in\. conduit", [CI.shared_size("b'50"),
+                                                                                         sc6["emt"]],
+         "b'50 and b'60 through FT-1's conduit: wire and conduit"),
+        ("README.md", r"Scaled to Facilities' figure, they are about (\$[\d,]+)–([\d,]+), inside the (\$[\d,]*\d) kept",
+         [new_2p_range[0], new_2p_range[-1][1:], money(f02)],
+         "BOM F02 note: the new two-pole routes scaled, against F02's value"),
+        ("README.md", r"saves only the DED's trip: about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new 40 A "
+         r"circuit, scaled", [money(ded["b''"]["saved_k"]), money(ded["b'"]["saved_k"])],
+         "riding on FT-1's visit saves, scaled"),
         ("README.md", r"by the model too except the (\d+) A circuit, at about (\$[\d,]+)\.",
          [over_5k, money(route_total("b'60")[1])], "208 V routes over PF's $5,000 line by the model"),
         ("README.md", r"the walkthrough put FT-1's circuit at about (\$[\d,]*\d)", [fac], "Facilities' figure, again"),
@@ -239,6 +263,8 @@ def prose_checks():
                                                      money(ded["b'"]["alone_k"]), money(ded["b'"]["conduit_k"])],
          "A11: b' in a shared conduit"),
         ("facilities-questions.md", r"need a ([\d/]+) in\. EMT or larger", [sc["emt"]], "A11: EMT size"),
+        ("facilities-questions.md", r"which needs #(\d+) and a ([\d/]+) in\. conduit", [CI.shared_size("b'50"), sc6["emt"]],
+         "A11: 50 A through FT-1's conduit"),
         ("facilities-questions.md", r"(\w+) current-carrying conductors take (\d+) % \(NEC 310\.15\(C\)\(1\)\): #8 still "
          r"carries (\d+) A, enough for 40 A but not for 50 A",
          [words.get(sc["ccc"], str(sc["ccc"])), f"{sc['factor'] * 100:.0f}", f"{sc['ampacity']:.0f}"]
@@ -255,8 +281,9 @@ def prose_checks():
          "231 V secondary, both running"),
         ("facilities-questions.md", r"bring the top to about (\d+) V but the floor with both running to\s+about (\d+) V",
          [f"{v_hi * tap:.0f}", f"{v_lo * tap:.0f}"], "231 V secondary on a tap 2.5 % lower"),
-        ("facilities-questions.md", r"need (\d+) to (\d+) new spaces \(FT-1's work order (\d+) or (\d+) of them\)",
-         [f"{min(spaces)}", f"{max(spaces)}", f"{min(spaces_ft1)}", f"{max(spaces_ft1)}"], "new spaces in 1PA"),
+        ("facilities-questions.md", r"need (\d+) to (\d+) new spaces \(FT-1's (\d+) or (\d+) of them: its work order's "
+         r"(\d+),", [f"{min(spaces)}", f"{max(spaces)}", f"{min(spaces_ft1)}", f"{max(spaces_ft1)}",
+                     f"{CI.NEW_SPACES['lpbf_a_wo'] + CI.NEW_SPACES['lpbf_c_new']}"], "new spaces in 1PA"),
         ("facilities-questions.md", r"up to about (\d+) A on 1PA's busiest phase",
          [f"{round(max(max(r['phases_all']) for r in rows))}"], "busiest phase on 1PA, A"),
         ("facilities-questions.md", r"Saves one new circuit on FT-1's visit, about (\$[\d,]+) scaled", [saves_1pa12],

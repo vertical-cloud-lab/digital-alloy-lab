@@ -411,7 +411,9 @@ SOURCES: dict[str, tuple[str, str]] = {
     "walk": (PB.WALK, "Facilities' walkthrough of CB 154, 2026-12-17, as recorded in issue 455: 208 V confirmed at the "
                       "sink's twist-lock; no 220/240 V without a transformer; a new 208 V circuit of about 30 A for "
                       "FT-1's laser through an existing conduit, about $1,000 and about a day of work; the receptacle "
-                      "picked from the laser's cut sheet (NEMA L6-20R suggested)"),
+                      "picked from the laser's cut sheet"),
+    "suggest": (PB.SUGGEST.split(", ")[1], "Sterling's follow-up in issue 512, 2026-12-17: Facilities picks the "
+                                           "receptacle; NEMA L6-20R was suggested"),
     "estimate": ("", "estimate"),
 }
 
@@ -473,9 +475,9 @@ PRICES: dict[str, tuple[float, float, str, str, str]] = {
                  "each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"),
     "rcpt_620": (15.0, 45.0, "each", "dk estimate", "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 "
                  "each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"),
-    "rcpt_l620": (40.0, 100.0, "each", "dk18 estimate", "NEMA L6-20R locking receptacle, box and cover, the one "
-                  "suggested at the walkthrough (Eaton AHCL620R $28.74 to Molex 1301470048 $72.71 at Digi-Key, "
-                  "2026-12-18; the box and cover $10-30, estimate)"),
+    "rcpt_l620": (26.0, 100.0, "each", "dk18 suggest estimate", "NEMA L6-20R locking receptacle, box and cover, the "
+                  "one suggested for FT-1's laser (ELEGRP L0620RL $15.99, Eaton AHCL620R $28.74 to Molex 1301470048 "
+                  "$72.71 at Digi-Key, 2026-12-18; the box and cover $10-30, estimate)"),
     "thhn12": (0.26, 0.40, "ft", "thhn12 estimate", "#12 THHN copper (Elliott $0.26; high +50 %, estimate)"),
     "emt12": (0.63, 1.20, "ft", "emt12 estimate", "1/2 in. EMT (Elliott $0.63/ft; high with fittings, estimate)"),
 }

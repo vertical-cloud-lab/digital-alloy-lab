@@ -11,19 +11,21 @@ morning of 2026-12-17 ([issue 455](https://github.com/vertical-cloud-lab/digital
 - the sink's 30 A twist-lock is 208 V, and 220/240 V would need a transformer, so **208 V single-phase is the design
   voltage** for both machines;
 - FT-1's laser (the aluminum LPBF, PR 294) gets **a new 208 V circuit inside the enclosure, through an existing
-  conduit: about $1,000 and a day of work**, before the end of the year;
+  conduit: about $1,000 and a day of work**, feasible before the end of the year. The record names neither the panel
+  nor the conduit;
 - Sterling's work order for FT-1 (Dec 17–18) asks for a 20 A two-pole breaker on it, a lockable disconnect near the
   machine and a dedicated 120 V 20 A circuit for FT-1's chiller. Facilities picks the laser's receptacle from its cut
-  sheet; NEMA L6-20R was suggested.
+  sheet; NEMA L6-20R was suggested ([Sterling's follow-up](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512#issuecomment-7810837835)).
 
 So **this request is CuDED-1's alone.** FT-1 no longer needs 1PA-3,5, and one answer picks the DED's plan: whether the
 twist-lock is free (question 1).
 
-**When to send it.** Now, if CuDED-1's circuit should ride on FT-1's visit (about $600 for the twist-lock, or $1,500
-for a new 40 A circuit, added to that visit), or later as its own work order when CuDED-1 is funded (about $700 or
-$2,000). Those are the public-data model scaled to Facilities' $1,000 for FT-1's circuit, which sits at the model's low
-case ([`out/circuits.md`](out/circuits.md) §5); unscaled, the model gives about $1,500 and $4,500. Question 1 alone
-costs Facilities a look at a panel directory, so it is worth asking now either way.
+**When to send it.** Question 1 costs Facilities a look at a panel directory, and its answer picks the DED's plan,
+so it is worth asking now, on FT-1's visit (the note below). The circuit itself can wait for its own work order when
+CuDED-1 is funded: about $850 for the twist-lock, or $2,000 for a new 40 A circuit. Riding on FT-1's visit saves
+only the DED's trip, about $100 or $150; going through FT-1's conduit as well, if it has room, brings a new 40 A
+circuit to about $1,500. Those are the public-data model scaled to Facilities' $1,000 for FT-1's circuit
+([`out/circuits.md`](out/circuits.md) §5); unscaled, the model gives about $1,500 and $4,500.
 
 **To:** BYU Physical Facilities, as a follow-up to the walkthrough, through the college's representative (below).
 Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. PF's pages refuse the runner, so they were
@@ -33,9 +35,9 @@ read on 2026-12-17 through the lab's BYU network link (read-only):
   engineers prepare a preliminary design and a cost estimate. **Estimates are free**, and work over $800 typically
   gets one.
 - **Over $5,000, the work needs approval** as a priority project of the college's dean or director and a vice
-  president. Every 208 V route for CuDED-1 is under that line scaled to Facilities' figure (about $2,000 for the
+  president. Every 208 V route for CuDED-1 is under that line scaled to Facilities' figure (about $2,500 for the
   largest), and by the public-data model too, except the 60 A circuit for a 1.5 kW laser, at about $5,000. The
-  transformer routes that let both machines run at once are well over it (about $16,000). A request canceled after the
+  transformer route that lets both machines run at once (c'') is well over it (about $16,000). A request canceled after the
   estimate is charged 1 %.
 
 **Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there, FT-1's new
@@ -50,6 +52,21 @@ alone. Facilities picks a receptacle from the laser's cut sheet, so send that to
 **For FT-1's work order, not this request:** read FT-1's chiller nameplate (or TEYU's manual) for its minimum circuit
 ampacity. If it's over 20 A, the chiller needs a 25 or 30 A circuit, not the 20 A in the work order
 ([`out/circuits.md`](out/circuits.md) §8).
+
+**A note for FT-1's work order (optional, now).** Facilities may be in CB 154 for FT-1's circuits before the end of
+the year. Three checks on that visit would settle the DED's plan without a second trip (questions A7 and A11 in
+[`facilities-questions.md`](facilities-questions.md)). If the work order is already filed, the note can go as a reply
+to it:
+
+> While you're in CB 154 for FT-1's circuits, could you also check three things for a second laser machine planned for
+> the room (CuDED-1, a copper directed-energy-deposition cell with a 1 kW fiber laser, up to about 6.5 kVA at 208 V)?
+>
+> 1. The 30 A twist-lock at the sink: which panel and breaker feed it, is it in use, and is it on a GFCI breaker?
+> 2. Which panel FT-1's new laser circuit comes from, and whether it uses the twist-lock's circuit or conduit.
+> 3. The conduit FT-1's laser circuit runs in: its size and fill, and whether it could later carry a 208 V 40 A
+>    two-pole circuit for CuDED-1 as well.
+>
+> No work on CuDED-1's circuit yet; a rough estimate would help us plan. Thank you.
 
 ## The message
 
@@ -67,15 +84,16 @@ ampacity. If it's over 20 A, the chiller needs a 25 or 30 A circuit, not the 20 
 > with FT-1's new circuits. Please correct anything we have wrong. Could you tell us:
 >
 > 1. **The 30 A twist-lock at the sink** ("120/208V 3Ø 5W"): which panel and breaker feed it, what was it installed
->    for, is it free, and is it on a GFCI breaker? If it's free, could it be extended about 9 m into the enclosure to
+>    for, is it free (and not the circuit you plan for FT-1's laser), and is it on a GFCI breaker? If it's free, could it be extended about 9 m into the enclosure to
 >    an L21-30R at CuDED-1, on a standard breaker, with the sink's receptacle blanked off? It carries a JPT- or
 >    IPG-class 1 kW laser, but not the one in our parts list.
 > 2. **If it isn't free, a new 208 V two-pole 40 A circuit with a neutral** from panel 1PA (50 A for the laser in our
->    parts list, 60 A for a 1.5 kW one), to a lockable disconnect and a 50 A receptacle or a hardwired feed, as you
->    choose from the laser's cut sheet. Could it share the conduit you're using for FT-1's laser, or ride on that
->    visit?
-> 3. **Panel 1PA:** its spare spaces and present load. With FT-1's new circuits and CuDED-1, its busiest phase
->    would carry up to about 41 A.
+>    parts list, 60 A for a 1.5 kW one), to a lockable disconnect, then a 50 A receptacle or a hardwired feed
+>    (hardwired at 60 A). It feeds the whole machine (laser, heater, motion, 120 V feeders), so we'll send its
+>    nameplate data once the laser is chosen. Which panel and conduit are you using for FT-1's laser, and could this
+>    circuit go through that conduit too?
+> 3. **Panel 1PA:** its spare spaces and present load. FT-1's new circuits and CuDED-1 would add up to about 41 A
+>    to its busiest phase.
 > 4. **If no 208 V circuit can be had, the transformer:** could CuDED-1 share the atomizer's supply, interlocked so
 >    only one runs (a shared receptacle, a double-throw switch, or key-interlocked breakers)? Or could the fuses and
 >    the primary breaker go from 40 to 60 A, with a small panel on the secondary, so both run at once?
@@ -90,17 +108,17 @@ ampacity. If it's over 20 A, the chiller needs a 25 or 30 A circuit, not the 20 
 
 ## The plans in one table
 
-What the twist-lock decides for CuDED-1. FT-1's laser and chiller circuits are in its work order in both rows; its
+What the twist-lock decides for CuDED-1. FT-1's laser and chiller circuits are in its work order in every row; its
 laser wants a breaker of 20 A or less (IPG), so the twist-lock's 30 A suits only CuDED-1, the one machine that can use
 a 30 A three-phase circuit. Written by [`circuits.py`](circuits.py):
 
 <!-- allocation-table:start -->
-| If Facilities finds | The DED | New spaces in 1PA, with FT-1's | The DED's circuit, estimate: model (expected); scaled to your Dec 17 figure | Added to FT-1's visit, scaled |
+| If Facilities finds | The DED | New spaces in 1PA, with FT-1's | The DED's circuit, estimate: model (expected); scaled to Facilities' Dec 17 figure | Added to FT-1's visit, scaled |
 |---|---|---|---|---|
-| the twist-lock is free | the twist-lock, route (b''): a JPT- or IPG-class laser | 3 (4) | $600-3,000 ($1,500); $700 | $600 |
-| the twist-lock is taken | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 5 (6) | $1,500-9,000 ($4,500); $2,000 | $1,500 |
+| the twist-lock is free | the twist-lock, route (b''): a JPT- or IPG-class laser | 3 (4) | $600-3,000 ($1,500); $850 | $750 |
+| the twist-lock is taken | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 5 (6) | $1,500-9,000 ($4,500); $2,000 | $2,000 |
 
-In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free (A9). FT-1's work order (laser and chiller) is in every row. Estimates from public data (`circuits.py`), scaled by the ratio of your figure for FT-1's laser circuit to the model's for the same job; not quotes.
+In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free (A9). FT-1's work order (laser and chiller) is in every row. Estimates from public data (`circuits.py`), scaled by the ratio of Facilities' figure for FT-1's laser circuit to the model's for the same job; not quotes.
 <!-- allocation-table:end -->
 
 ## The DED's routes in one table
@@ -123,9 +141,10 @@ RFL-C1000 does. Written by [`routes.py`](routes.py):
 <!-- routes-table:end -->
 
 These are estimates from public electrical-contractor, wage and distributor data (`routes.py`, sources in
-[`out/routes.md`](out/routes.md) §6), not quotes. Facilities' $1,000 for FT-1's laser circuit is 0.41 of the model's
-expected cost for the same job, so scaled the same way the 208 V routes come to about $700 for the twist-lock (b'')
-and $2,000 for each new two-pole circuit (b', b'50, b'60) ([`out/circuits.md`](out/circuits.md) §5 and §9).
+[`out/routes.md`](out/routes.md) §6), not quotes. Facilities' $1,000 for FT-1's laser circuit is 0.50 of the model's
+expected cost for the same job (without the disconnect asked for later; 0.41 if it included it), so scaled the same
+way the 208 V routes come to about $850 for the twist-lock (b''), $2,000 for a new 40 or 50 A circuit (b', b'50) and
+$2,500 for 60 A (b'60) ([`out/circuits.md`](out/circuits.md) §4 and §5).
 Facilities' answer to question 5 replaces them.
 
 **What the answers change:** each answer has a key in `power_budget.py`'s `FACILITY` table (listed in

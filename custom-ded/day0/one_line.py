@@ -116,8 +116,8 @@ def spaces_range() -> tuple[int, int]:
 def draw() -> str:
     s = Svg()
     s.add('<title id="t">CB 154 one-line: the circuits for FT-1 and CuDED-1</title>')
-    s.add('<desc id="d">Panel 1LH feeds the 45 kVA transformer and the atomizer. Panel 1PA (208Y/120 V, as '
-          'Facilities confirmed) has 1PA-3,5 (to a blank box, maybe live, no longer needed by FT-1), 1PA-12 and '
+    s.add('<desc id="d">Panel 1LH feeds the 45 kVA transformer and the atomizer. Panel 1PA (208Y/120 V, inferred from '
+          'Facilities\' walkthrough) has 1PA-3,5 (to a blank box, maybe live, no longer needed by FT-1), 1PA-12 and '
           'in-use receptacle circuits. FT-1\'s work order adds a 2-pole 20 A circuit for its laser and a 1-pole 20 A '
           'circuit for its chiller; the rest of FT-1 and CuDED-1\'s circuits are dashed too. The sink\'s 30 A '
           '208 V twist-lock, on an unknown panel, can be extended to the DED.</desc>')
@@ -167,11 +167,11 @@ def draw() -> str:
     # ---- Panel 1PA and its branches ------------------------------------------------------------------------
     lo, hi = spaces_range()
     p_top, p_bot = ROWS[0] - 24, ROWS[-1] + 24
-    s.add(f'<g><title>Panel 1PA, 208Y/120 V (Facilities, 2026-12-17): on E1.0, not seen in the videos. Its '
+    s.add(f'<g><title>Panel 1PA, 208Y/120 V (inferred from Facilities\' walkthrough, 2026-12-17): on E1.0, not seen in the videos. Its '
           f'rating, load and free spaces are question A3</title><rect x="{PANEL_X0}" y="{p_top}" width="{PANEL_X1 - PANEL_X0}" '
           f'height="{p_bot - p_top}" rx="4" fill="#ffffff" stroke="{V208}" stroke-width="2"/></g>')
     for i, (t, sz, c, wgt) in enumerate([("Panel 1PA", 12.5, INK, "bold"), ("208Y/120 V", 11, INK, "normal"),
-                                         ("(Facilities, Dec 17);", 10.5, INK2, "normal"),
+                                         ("(inferred, Dec 17);", 10.5, INK2, "normal"),
                                          ("on E1.0, not seen", 10.5, INK2, "normal"),
                                          ("rating, load and", 10.5, INK2, "normal"),
                                          ("free spaces: A3", 10.5, INK2, "normal"),
@@ -186,7 +186,7 @@ def draw() -> str:
     branches = [
         # (row, breaker main, breaker sub, new?, device main, device sub, plan tag, note, to)
         (0, "new 2P 20 A", "IPG asks for 20 A or less", True, "lockable disconnect", "L6-20R suggested; Facilities' pick",
-         "work order, Dec 17-18", "existing conduit; about $1,000, a day (Facilities)", "ft_laser"),
+         "work order, Dec 17-18", "existing conduit, panel not named (A11); about $1,000, a day", "ft_laser"),
         (1, "1PA-3,5", "2P, 20 A assumed (E1.0)", False, "blank-covered box C3", "beside the heat exchanger",
          "FT-1 no longer needs it", "pulled to the box, and live? (A2)", "stub"),
         (2, "new 1P 20 A", "25-30 A by the nameplate (A8)", True, "dedicated receptacle", "per the chiller's MCA",

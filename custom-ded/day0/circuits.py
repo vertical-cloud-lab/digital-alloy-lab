@@ -46,6 +46,8 @@ PB = RT.PB
 READ = RT.READ
 WALK = PB.WALK
 WALK_MD = f"[issue 455]({WALK}) (Facilities' walkthrough, 2026-12-17)"
+SUGGEST_URL = PB.SUGGEST.split(", ")[1]
+SUGGEST_MD = f"[Sterling's follow-up in issue 512]({SUGGEST_URL})"
 
 # ----------------------------------------------------------------------------------------------------------------
 # 1. What each machine needs
@@ -57,7 +59,7 @@ NEEDS = [
          circuit="a new 208 V two-pole circuit through an existing conduit with a 20 A breaker (IPG: 20 A or less), a "
                  "lockable disconnect near the machine, and the receptacle Facilities picks from the laser's cut sheet "
                  "(NEMA L6-20R suggested): in Sterling's work order of Dec 17-18",
-         src=f"[control/power-budget.csv]({LPBF_SRC}/control/power-budget.csv) row A; {WALK_MD}"),
+         src=f"[control/power-budget.csv]({LPBF_SRC}/control/power-budget.csv) row A; {WALK_MD}; {SUGGEST_MD}"),
     dict(key="L-C", machine="LPBF", what="FT-1's chiller, TEYU CW-6000DN (110 V 60 Hz, 7.5-17.4 A at 110 V)",
          volts=120, poles=1, amps=17.4,
          circuit="120 V 20 A, dedicated, in the same work order (or larger, by the chiller's nameplate: 17.4 A is over "
@@ -170,6 +172,46 @@ def no_trip(j: dict) -> dict:
     return dict(j, labor=[x for x in j["labor"] if x[0] != "mobilize"])
 
 
+def without_disconnect(j: dict) -> dict:
+    """The same job without its lockable switch (material and labor)."""
+    return dict(j, material=[m for m in j["material"] if not m[0].startswith("disc")],
+                labor=[x for x in j["labor"] if x[0] != "disc"])
+
+
+def second_in_conduit(j: dict) -> dict:
+    """A second circuit pulled into the conduit run for the first, on the same visit: no conduit, half the fittings,
+    and no design hours or permit of its own. Two 120 V 20 A circuits (four current-carrying #12 and a shared
+    ground) fit a 1/2 in. EMT and keep 24 A after derating (NEC 310.15(C)(1)), enough for 20 A."""
+    return dict(in_existing_conduit(j), design_h=(0, 0), permit=(0, 0))
+
+
+SPUR_M = dict(low=3.0, expected=5.0, high=10.0)   # estimate: from the end of FT-1's conduit to the DED's spot (A11)
+DED_OCPD = {"b'": 40, "b'50": 50, "b'60": 60}
+
+
+def own_size(route: str) -> str:
+    return next(k[4:] for k, _ in job(route)["material"] if k.startswith("thhn") and k != "thhn10")
+
+
+def shared_size(route: str) -> str | None:
+    """The DED's conductor size if it shares FT-1's conduit: the route's own, or #6 if derating needs it; None if
+    even #6 isn't enough."""
+    for size in dict.fromkeys((own_size(route), "6")):
+        if shared_conduit(DED_OCPD[route], size)["laser"]["ok"]:
+            return size
+    return None
+
+
+def via_ft1_conduit(route: str, case: str = "expected") -> dict:
+    """The DED's two-pole circuit pulled through FT-1's conduit (if it has room, A11) and on in a short new spur from
+    its end to the DED (SPUR_M, estimate): new EMT only for the spur, and #6 if derating needs it."""
+    j, own, size = job(route, case), own_size(route), shared_size(route)
+    spur = RT.ft(SPUR_M[case]) * 1.1
+    swap = lambda k: (k[:4] + size) if k == f"thhn{own}" else (k[:4] + size) if k == f"wire{own}" else k
+    return dict(j, material=[(swap(k), (spur if k.startswith("emt") else q)) for k, q in j["material"]],
+                labor=[(swap(k), (spur if k.startswith("emt") else q)) for k, q in j["labor"]])
+
+
 def merged(jobs: list[dict]) -> dict:
     """One visit: the jobs' material and labor together, one mobilization (the largest), the design hours summed, one
     permit (the largest) and the longest lead time."""
@@ -192,12 +234,16 @@ def cost3(build) -> tuple[float, float, float]:
 # ----------------------------------------------------------------------------------------------------------------
 def calibration() -> dict:
     """routes.py's model priced for the one job Facilities has priced, FT-1's laser on a new 208 V circuit through an
-    existing conduit, against Facilities' figure. `ratio` scales the model's expected costs to Facilities' basis."""
-    model = cost3(lambda c: job("lpbf_a_wo", c))
+    existing conduit, against Facilities' figure. Facilities' figure came before the lockable disconnect was asked
+    for, so the job is priced without it; `ratio_with_disc` is the ratio if the figure included it. `ratio` scales the
+    model's expected costs to Facilities' basis."""
+    model = cost3(lambda c: without_disconnect(job("lpbf_a_wo", c)))
+    with_disc = cost3(lambda c: job("lpbf_a_wo", c))
     fac = PB.fact("new_208_circuit_usd")
-    low = RT.route_cost(job("lpbf_a_wo", "low"))
-    return dict(model=model, facilities=fac, ratio=fac / model[1], low_hours=low["hours"][0],
-                low_rate=RT.RATE[0], low_design=low["design"][0], low_permit=low["permit"][0])
+    low = RT.route_cost(without_disconnect(job("lpbf_a_wo", "low")))
+    return dict(model=model, facilities=fac, ratio=fac / model[1], model_with_disc=with_disc,
+                ratio_with_disc=fac / with_disc[1], low_hours=low["hours"][0], low_rate=RT.RATE[0],
+                low_design=low["design"][0], low_permit=low["permit"][0])
 
 
 K = calibration()["ratio"]
@@ -209,15 +255,22 @@ def scaled(x: float) -> float:
     return x * K
 
 
-def ft1_work_order(b: str) -> dict:
-    """FT-1's work order: Facilities' figure for the laser's circuit, plus what the chiller's circuit (and the rest of
-    FT-1's, if 1PA-12 isn't free) add on that visit, from the model and scaled."""
-    keys = ["lpbf_c_new"] + (["lpbf_b_new"] if b == "new" else [])
-    add = cost3(lambda c: merged([no_trip(job(k, c)) for k in keys]))
-    if b == "1PA-12":
-        add = tuple(a + x for a, x in zip(add, cost3(lambda c: no_trip(job("lpbf_b_1pa12", c)))))
+def ft1_visit(b: str) -> dict:
+    """FT-1's circuits on Facilities' visit: Facilities' figure for the laser's circuit, plus what the disconnect, the
+    chiller's circuit (the work order) and the rest of FT-1's circuit (1PA-12, or a new one in the chiller's conduit)
+    add on that visit, from the model and scaled."""
+    disc = tuple(a - x for a, x in zip(cost3(lambda c: job("lpbf_a_wo", c)),
+                                       cost3(lambda c: without_disconnect(job("lpbf_a_wo", c)))))
+    wo = tuple(d + x for d, x in zip(disc, cost3(lambda c: no_trip(job("lpbf_c_new", c)))))
+    if b == "new":
+        rest = tuple(a - x for a, x in zip(
+            cost3(lambda c: merged([no_trip(job("lpbf_c_new", c)), no_trip(second_in_conduit(job("lpbf_b_new", c)))])),
+            cost3(lambda c: no_trip(job("lpbf_c_new", c)))))
+    else:
+        rest = cost3(lambda c: no_trip(job("lpbf_b_1pa12", c)))
     fac = PB.fact("new_208_circuit_usd")
-    return dict(laser=fac, added=add, expected=fac + scaled(add[1]), model_expected=fac + add[1])
+    return dict(laser=fac, work_order=fac + scaled(wo[1]), rest=rest, rest_k=scaled(rest[1]),
+                expected=fac + scaled(wo[1]) + scaled(rest[1]))
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -309,10 +362,11 @@ def ded_costs(route: str) -> dict:
     Facilities' figure; the 208 V routes also in an existing conduit, if one with room reaches the DED (A11)."""
     alone = cost3(lambda c: job(route, c))
     added = cost3(lambda c: no_trip(job(route, c)))
-    out = dict(alone=alone, added=added, alone_k=scaled(alone[1]), added_k=scaled(added[1]))
-    if any(k.startswith("emt") for k, _ in job(route)["material"]):
-        conduit = cost3(lambda c: in_existing_conduit(job(route, c)))
-        out.update(conduit=conduit, conduit_k=scaled(conduit[1]))
+    out = dict(alone=alone, added=added, alone_k=scaled(alone[1]), added_k=scaled(added[1]),
+               saved_k=scaled(alone[1]) - scaled(added[1]))
+    if route in DED_OCPD and shared_size(route):
+        conduit = cost3(lambda c: no_trip(via_ft1_conduit(route, c)))
+        out.update(conduit=conduit, conduit_k=scaled(conduit[1]), conduit_size=shared_size(route))
     return out
 
 
@@ -328,7 +382,7 @@ def plan_rows() -> list[dict]:
             ded_amps = DED_LINE[ded_route]()
             ph_all = phase_loads(items + [("D-1", ded_amps)])
             ph_no_tl = phase_loads(items) if ded_route == "b''" else ph_all
-            wo = ft1_work_order(b)
+            wo = ft1_visit(b)
             ded = ded_costs(ded_route)
             rows.append(dict(plan=p["key"], when=p["when"], b=b, assign=p["assign"], alt=p.get("alt", ""), keys=keys,
                              spaces=sum(NEW_SPACES[k] for k in keys),
@@ -368,7 +422,7 @@ def write_md(rows: list[dict]) -> str:
     cal = calibration()
     L = ["# CB 154's circuits for both machines (generated by `circuits.py`; do not edit by hand)", "",
          f"For [issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512), {READ}; Facilities' "
-         f"walkthrough of 2026-12-17 ({WALK_MD}) folded in on 2026-12-18. Two machines want circuits in CB 154: the "
+         f"walkthrough of 2026-12-17 ([issue 455]({WALK})) folded in on 2026-12-18. Two machines want circuits in CB 154: the "
          "aluminum LPBF (FT-1, PR 294) and the copper DED (CuDED-1). **Costs are estimates, not quotes:** "
          f"[`routes.py`](../routes.py)'s public-data model, and that model scaled to the figure Facilities gave for "
          "FT-1's laser circuit (section 5). Facilities' work sits outside FT-1's $35,000 hardware cap (PR 294's "
@@ -391,19 +445,26 @@ def write_md(rows: list[dict]) -> str:
           "electrician:", "",
           "- **208 V is the design voltage.** The sink's 30 A twist-lock is 208 V, and 220/240 V would need a "
           "transformer, which would cost more. Every laser here takes 208 V at its nominal value (FT-1's IPG "
-          "200-240 V; the DED's candidates 200-240 V or 220 V +/-10 %), with the buck-boost question (A6) as before.",
+          "200-240 V; the DED's candidates 200-240 V or 220 V +/-10 %), with the buck-boost question (A6) as before. "
+          "The walkthrough didn't name a panel, so panel 1PA's 208Y/120 V is an inference (A1). On a 208 V two-pole "
+          "circuit, a laser labeled 1/N/PE (FT-1's IPG) has 120 V to ground on its \"N\" terminal, which is safe only "
+          "if the laser fuses and switches both lines: read that in IPG's manual (and the DED's laser's) before the "
+          "plug goes on.",
           f"- **FT-1's laser gets a new 208 V circuit** inside the enclosure, run through an existing conduit: about "
           f"30 A, **about ${cal['facilities']:,.0f} and about a day of work**, feasible before the end of the year. "
           "Under PF's $5,000 line, so it skips most of the approval and estimate steps.",
           "- **Sterling's work order (Dec 17-18)** asks for a 20 A two-pole breaker for that circuit (IPG asks for "
           "20 A or less), a lockable disconnect near the machine, and a dedicated 120 V 20 A circuit for FT-1's TEYU "
           "CW-6000DN chiller. Facilities wanted the laser's cut sheet to pick the receptacle; **NEMA L6-20R** "
-          "(250 V 20 A, locking) was suggested.",
+          f"(250 V 20 A, locking) was suggested ({SUGGEST_MD}). It goes with the 20 A breaker Sterling asked for: at "
+          "the \"about 30 A\" first mentioned, it would be an L6-30R, and the breaker would be over IPG's 20 A.",
           "- **Not settled by the walkthrough:** whether the twist-lock is free, what feeds it and whether it is on a "
           "GFCI breaker (A7); whether 1PA-12 is free (A9); panel 1PA's rating, load and spare spaces (A3); which "
-          "conduit FT-1's circuit uses and whether it has room for another (A11).", "",
-          "So **1PA-3,5 no longer goes to FT-1's laser**, and the plans of 2026-12-17 (I-IV, set by whether 1PA-3,5 "
-          "was live) reduce to two, set by the twist-lock.", ""]
+          "panel feeds FT-1's new circuit, which conduit it uses and whether that conduit has room for another (A11). "
+          "\"About 30 A at 208 V through an existing conduit\" also fits the twist-lock's own circuit: if Facilities "
+          "feeds FT-1's laser from it, the twist-lock isn't free for the DED (plan II).", "",
+          "So **1PA-3,5 no longer goes to FT-1's laser**, and the plans of 2026-12-17 (I-IV, set by A2, whether "
+          "1PA-3,5 is live, and A7) reduce to two, set by the twist-lock alone.", ""]
     L += ["## 3. What CB 154 has that could serve them", "",
           f"From byu-vcl PR 441's inventory of the room as built ([`inventory.csv`]({INV}), positions in plan meters "
           "from the Facilities plan's page-left and page-top walls), sheet E1.0 as the LPBF summarized it, and the "
@@ -418,12 +479,12 @@ def write_md(rows: list[dict]) -> str:
           "nobody's: it could take the DED's own chiller (two-pole 20 A) if the chilled-water tie-in is refused.", ""]
     L += ["## 4. The two plans", "",
           "One answer decides which applies: whether the twist-lock is free (question A7). Each plan is shown with the "
-          "rest of FT-1 on 1PA-12 (if free, A9) and on a new circuit. **FT-1's work order** is Facilities' figure for "
-          "the laser's circuit plus what the chiller's circuit (and the rest of FT-1's, if new) add on that visit, "
-          "scaled. **The DED's circuit** is priced on a visit of its own and added to FT-1's visit (no trip of its "
+          "rest of FT-1 on 1PA-12 (if free, A9) and on a new circuit. **FT-1's circuits on that visit** are "
+          "Facilities' figure for the laser's circuit, plus what the work order's disconnect and chiller circuit and "
+          "the rest of FT-1's circuit add, scaled (the rest of FT-1 on a new circuit shares the chiller's conduit). **The DED's circuit** is priced on a visit of its own and added to FT-1's visit (no trip of its "
           "own), by the public-data model and scaled to Facilities' figure (section 5).", "",
           "| Plan | When | FT-1's laser | FT-1's chiller | The DED | The rest of FT-1 | New spaces in 1PA: all / FT-1's | "
-          "FT-1's work order, scaled | The DED alone: model, low-high (expected); scaled | The DED added to FT-1's "
+          "FT-1's circuits on that visit, scaled | The DED alone: model, low-high (expected); scaled | The DED added to FT-1's "
           "visit, scaled | The DED's lead time | DED's largest laser, strict (JPT-class / Raycus-class) |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -446,19 +507,22 @@ def write_md(rows: list[dict]) -> str:
                  f"{money(c1['alone'][1])} by the model.")
         if "conduit" in r["ded"]:
             c = r["ded"]["conduit"]
-            s40, s50 = shared_conduit(40, "8"), shared_conduit(50, "8")
+            s40, s6 = shared_conduit(40, "8"), shared_conduit(50, "6")
             a, b = s40["laser"], s40["with_chiller"]
-            not50 = "" if s50["laser"]["ok"] else " but not for 50 A, so (b'50) would need #6"
             short = "" if b["ok"] else ", short of 40 A, so #6"
-            L.append(f"- Plan {p['key']}: if the DED's 40 A circuit can share an existing conduit (A11), as FT-1's "
-                     f"does, about {money(c[1])} by the model ({RT.money_range(c[0], c[2])}), "
-                     f"{money(r['ded']['conduit_k'])} scaled. With FT-1's laser circuit (three #10), the DED's three "
-                     f"#8 and a #10 ground fill {a['area']:.3f} in2: a {a['emt']} in. EMT or larger at 40 % (NEC "
-                     f"Chapter 9, Tables 4 and 5); {b['emt']} in. with the chiller's circuit too. {a['ccc']} "
-                     f"current-carrying conductors take {a['factor'] * 100:.0f} % (NEC 310.15(C)(1)): #8 THHN carries "
-                     f"{a['ampacity']:.0f} A, enough for 40 A{not50}; with the chiller's two as well, {b['ccc']} take "
+            c50, c60 = ded_costs("b'50"), ded_costs("b'60")
+            L.append(f"- Plan {p['key']}: if the DED's 40 A circuit can go through FT-1's conduit (A11) and on in a "
+                     f"new spur of {SPUR_M['low']:g}-{SPUR_M['high']:g} m from its end to the DED (estimate), about "
+                     f"{money(c[1])} by the model ({RT.money_range(c[0], c[2])}), {money(r['ded']['conduit_k'])} "
+                     f"scaled, on FT-1's visit. With FT-1's laser circuit (three #10), the DED's three #8 and a #10 "
+                     f"ground fill {a['area']:.3f} in2: a {a['emt']} in. EMT or larger at 40 % (NEC Chapter 9, Tables "
+                     f"4 and 5); {b['emt']} in. with the chiller's circuit too. {a['ccc']} current-carrying conductors "
+                     f"take {a['factor'] * 100:.0f} % (NEC 310.15(C)(1)): #8 THHN carries {a['ampacity']:.0f} A, "
+                     f"enough for 40 A but not for 50 A; with the chiller's two as well, {b['ccc']} take "
                      f"{b['factor'] * 100:.0f} %, so {b['ampacity']:.1f} A{short} (no next-size-up, as in routes.py). "
-                     "Facilities' call.")
+                     f"50 or 60 A (b'50, b'60) shared needs #6 ({s6['laser']['ampacity']:.0f} A derated) and a "
+                     f"{s6['laser']['emt']} in. conduit: about {money(c50['conduit_k'])} and "
+                     f"{money(c60['conduit_k'])} scaled. Facilities' call.")
     L += ["- In every plan, a new run from 1PA could carry the new circuits for both machines in one conduit; that "
           "saves labor but derates the conductors (NEC 310.15(C)(1)), so it is Facilities' call.",
           "- **If Facilities refuses the DED's chilled-water tie-in**, the DED's own chiller needs two more spaces "
@@ -468,17 +532,21 @@ def write_md(rows: list[dict]) -> str:
           "208 V route ([`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7).", ""]
     L += ["## 5. The cost model against Facilities' figure", "",
           f"Facilities priced one job on 2026-12-17: a new 208 V circuit of about 30 A to FT-1's laser through an "
-          f"existing conduit, **about ${cal['facilities']:,.0f} and a day of work** ({WALK_MD}). `routes.py`'s model, "
-          "given the same job (a 2-pole 20 A breaker, #10 copper pulled through 15-40 m of existing conduit, a "
-          "lockable 30 A switch and an L6-20R, no new conduit), gives "
-          f"**{RT.money_range(cal['model'][0], cal['model'][2])}, {money(cal['model'][1])} expected**. Facilities' "
-          f"figure is close to the model's low case, {money(cal['model'][0])}: {cal['low_hours']:.1f} h at "
-          f"${cal['low_rate']:.0f}/h (Utah public universities' shop rates) on the shortest run, low prices, no "
-          "design hours and no permit. The expected case assumes $100/h (the GSA median and an estimating service's "
-          "rate), a few design hours and a permit, which an in-house job this size evidently doesn't carry.", "",
+          f"existing conduit, **about ${cal['facilities']:,.0f} and a day of work** ({WALK_MD}). The lockable "
+          "disconnect was asked for afterward, so the figure is taken not to include it. `routes.py`'s model, given "
+          "the same job (a 2-pole breaker, #10 copper pulled through 15-40 m of existing conduit and an L6-20R, no "
+          f"new conduit and no disconnect), gives **{RT.money_range(cal['model'][0], cal['model'][2])}, "
+          f"{money(cal['model'][1])} expected**. Facilities' figure sits between that and the model's low case, "
+          f"{money(cal['model'][0])}: {cal['low_hours']:.1f} h at ${cal['low_rate']:.0f}/h (Utah public "
+          "universities' shop rates) on the shortest run, low prices, no design hours and no permit. The expected "
+          "case assumes $100/h (the GSA median and an estimating service's rate), a few design hours and a permit, "
+          "which an in-house job this size evidently doesn't carry.", "",
           f"So this page also gives each cost **scaled to Facilities' basis**: the model's expected cost times "
-          f"{cal['ratio']:.2f} (Facilities' figure over the model's expected for the same job). One data point, so "
-          "these are estimates too; Facilities' own estimate for each job replaces them (question E1).", ""]
+          f"{cal['ratio']:.2f} (Facilities' figure over the model's expected for the same job). If the figure did "
+          f"include the disconnect, the factor is {cal['ratio_with_disc']:.2f} (the model gives "
+          f"{money(cal['model_with_disc'][1])} with it), and every scaled cost here is about "
+          f"{(1 - cal['ratio_with_disc'] / cal['ratio']) * 100:.0f} % lower. One data point, so these are estimates "
+          "too; Facilities' own estimate for each job replaces them (question E1).", ""]
     L += ["## 6. Load on panel 1PA", "",
           "Both machines' loads on panel 1PA, spread over its three phases, largest first, each on the least-loaded "
           "phase (Facilities balances the real panel). Currents at most: FT-1's laser 10 A at 208 V (its label), its "
@@ -496,8 +564,8 @@ def write_md(rows: list[dict]) -> str:
         ded = next(sup for n, sup, _ in r["assign"] if n == "D-1")
         L.append(f"| {r['plan']} | {ded} | {pa[0]:.1f} / {pa[1]:.1f} / {pa[2]:.1f} | {max(pa):.1f} | {alt} |")
     L += ["", "1PA-12 is in E1.0's design already (the printer), so with 1PA-12 the loads E1.0 didn't plan for are "
-          "FT-1's laser and chiller and the DED (FT-1's laser stands in for the heat exchanger's 10 A that E1.0 put "
-          "on 1PA-3,5); the twist-lock's panel is not known.", ""]
+          "FT-1's laser and chiller and the DED. E1.0 also put the heat exchanger's 10 A on 1PA-3,5, a receptacle "
+          "never installed; if it stays unused, that load is not on 1PA. The twist-lock's panel is not known.", ""]
     L += ["## 7. Heat into CB 154 from both machines (question F5)", "",
           "| Source | Low, W | High, W | Source |", "|---|---|---|---|"]
     lo = hi = 0
@@ -562,7 +630,7 @@ def chiller_on_ded_text() -> str:
 
 def request_table(rows: list[dict]) -> str:
     L = ["| If Facilities finds | The DED | New spaces in 1PA, with FT-1's | The DED's circuit, estimate: model "
-         "(expected); scaled to your Dec 17 figure | Added to FT-1's visit, scaled |", "|---|---|---|---|---|"]
+         "(expected); scaled to Facilities' Dec 17 figure | Added to FT-1's visit, scaled |", "|---|---|---|---|---|"]
     ap = applicable()
     verb = "applies" if len(ap["plans"]) == 1 else "apply"
     both_b = len(ap["b"]) == 2          # A9 not answered: 1PA-12's rows, the new circuit's in brackets
@@ -582,8 +650,8 @@ def request_table(rows: list[dict]) -> str:
              False: ("With the rest of FT-1 on 1PA-12 (A9)." if ap["b"] == ["1PA-12"]
                      else "With the rest of FT-1 on a new 120 V circuit, since 1PA-12 isn't free (A9).")}[both_b]
     L.append(where + " FT-1's work order (laser and chiller) is in every row. Estimates from public data "
-             "(`circuits.py`), scaled by the ratio of your figure for FT-1's laser circuit to the model's for the same "
-             "job; not quotes."
+             "(`circuits.py`), scaled by the ratio of Facilities' figure for FT-1's laser circuit to the model's for "
+             "the same job; not quotes."
              + ("" if len(ap["plans"]) == len(PLANS) else f" Only {ap['plans_text']} still {verb} (`FACILITY`); the "
                                                           "other is left out."))
     return "\n".join(L)
@@ -613,7 +681,7 @@ def main() -> None:
     print("applies now:", applicable()["note"])
     for r in rows:
         d = r["ded"]
-        print(f"plan {r['plan']:3s} B on {r['b']:6s} spaces {r['spaces']} (FT-1 {r['spaces_ft1']})  FT-1 work order "
+        print(f"plan {r['plan']:3s} B on {r['b']:6s} spaces {r['spaces']} (FT-1 {r['spaces_ft1']})  FT-1's visit "
               f"{money(r['ft1']['expected']):>7s}  DED alone {money(d['alone'][1]):>7s} (scaled {money(d['alone_k'])})"
               f"  added {money(d['added_k'])}  busiest phase {max(r['phases_all']):.1f} A")
 

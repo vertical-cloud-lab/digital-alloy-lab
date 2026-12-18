@@ -15,14 +15,14 @@ Facilities (their electrical designer and an electrician) walked CB 154 on the m
 208 V is the design voltage, since 220/240 V would need a transformer, and FT-1's laser gets a new 208 V circuit through
 an existing conduit, about $1,000 and a day of work. Sterling's work order for FT-1 (Dec 17–18) asks for a 20 A two-pole
 breaker on it, a lockable disconnect near the machine and a dedicated 120 V 20 A circuit for FT-1's chiller; Facilities
-picks the laser's receptacle from its cut sheet (NEMA L6-20R was suggested). Every cost below is an estimate from public
+picks the laser's receptacle from its cut sheet (NEMA L6-20R was suggested, in [Sterling's follow-up](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512#issuecomment-7810837835)). Every cost below is an estimate from public
 contractor, wage and distributor data ([`out/routes.md`](out/routes.md), [`out/circuits.md`](out/circuits.md)), not a
 quote, given both as the model's expected value and scaled to Facilities' figure.
 
 - **What's there:** the PI's videos of 2026-12-16 (byu-vcl PR 441) show the atomizer's transformer at **45 kVA by
   its nameplate** (E1.0 drew 30 kVA), fed from panel 1LH. They show a blank cover on the box where E1.0 puts 1PA-3,5's
   receptacle, and a 30 A 120/208 V three-phase twist-lock at the sink that isn't on E1.0, 208 V as Facilities
-  confirmed. The transformer's 40 A secondary fuses leave only 6.4 A for the DED while the atomizer runs.
+  confirmed. The walkthrough didn't name the panel for FT-1's new circuit; panel 1PA's 208Y/120 V is an inference. The transformer's 40 A secondary fuses leave only 6.4 A for the DED while the atomizer runs.
 - **Who gets what** ([`out/circuits.md`](out/circuits.md)):
   - FT-1's laser and chiller get the work order's two new circuits, so FT-1 no longer needs 1PA-3,5. Its laser wants a
     breaker of 20 A or less (IPG), which the twist-lock's 30 A isn't.
@@ -31,26 +31,31 @@ quote, given both as the model's expected value and scaled to Facilities' figure
   - 1PA-12, if it is free (A9), takes the rest of FT-1. 1PA-3,5, if it is live, is nobody's: it could take the DED's
     own chiller if the chilled-water tie-in is refused.
 - **The cost model against Facilities' figure** ([`out/circuits.md`](out/circuits.md) §5): for the job Facilities
-  priced, the model gives $900–4,500, about $2,500 expected. Facilities' $1,000 sits at its low case: an in-house rate
-  of about $55/h, no design hours and no permit. So each cost here is also given scaled to that figure, at 0.41 of the
-  model's expected value. One data point, so these are estimates too.
+  priced (the circuit, without the disconnect asked for afterward), the model gives $600–4,000, about $2,000 expected.
+  Facilities' $1,000 sits between that and the low case: an in-house rate of about $55/h, no design hours and no
+  permit. So each cost here is also given scaled to that figure, at 0.50 of the model's expected value (0.41 if the
+  $1,000 included the disconnect). One data point, so these are estimates too.
 - **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.7 kW from the wall with
   every load at its maximum: a JPT or IPG laser (3.0 or 2.5 kW) fits. It costs about $1,500 ($600–3,000) by the
-  model, about $700 scaled, and takes a few weeks, including a run of about 9 m into the enclosure. It doesn't carry
+  model, about $850 scaled, and takes a few weeks, including a run of about 9 m into the enclosure. It doesn't carry
   the BOM's Raycus RFL-C1000, which draws 4.0 kW. Being at a sink, the twist-lock may be on a GFCI breaker, which can
   trip on a laser's leakage; moved into the enclosure, it needs none (question A7).
 - **If the twist-lock is taken,** the DED needs one of these:
   - a new 208 V two-pole circuit: 40 A (b') for a JPT- or IPG-class laser, about $4,500; 50 A (b'50) for the BOM's
-    RFL-C1000, about $4,500; or 60 A (b'60) for a 1.5 kW laser, about $5,000. Scaled, each is about $2,000, and about
-    $1,500 if it can share the conduit FT-1's circuit uses (A11). Its receptacle is Facilities' pick from the laser's
-    cut sheet: a 50 A one (NEMA 14-50R, or the locking CS6369) or a hardwired feed through the lockable disconnect.
+    RFL-C1000, about $4,500; or 60 A (b'60) for a 1.5 kW laser, about $5,000. Scaled, they are about $2,000, $2,000
+    and $2,500. The 40 A circuit comes to about $1,500 if it can go through the conduit FT-1's circuit uses and on in
+    a short spur (A11); 50 or 60 A that way needs #6 copper and a 1 in. conduit. The circuit feeds the whole machine,
+    so its receptacle follows the DED's nameplate: a 50 A one (NEMA 14-50R, or the locking CS6369) or a hardwired
+    feed through the lockable disconnect, and hardwired (or a 60 A pin-and-sleeve) at 60 A.
   - a share of the atomizer's receptacle, never running at the same time (c'1), about $600 plus the DED's plug, if
     question B3 allows it. At the receptacle's likely 30 A listing it carries a 1 kW laser but not a 1.5 kW Raycus.
   - both machines at once on the 45 kVA transformer (c''), about $16,000 ($9,500–24,500) and 4–12 weeks. The
     atomizer's transformer is the room's one 231 V supply; everything else is 208 V, as Facilities said.
-- **Riding on FT-1's visit** saves the DED's trip: about $600 for the twist-lock, or $1,500 for a new 40 A circuit,
-  scaled. Or the DED's circuit can wait for its own work order; every 208 V route is under PF's $5,000 approval line
-  scaled, and by the model too except the 60 A circuit, at about $5,000.
+- **Riding on FT-1's visit** saves only the DED's trip: about $100 for the twist-lock, or $150 for a new 40 A
+  circuit, scaled. The cheap thing to do now is to ask Facilities, on that visit, whether the twist-lock is free and
+  what conduit FT-1's circuit uses ([`facilities-request.md`](facilities-request.md) has a note for the work order).
+  The DED's circuit can wait for its own work order; every 208 V route is under PF's $5,000 approval line scaled, and
+  by the model too except the 60 A circuit, at about $5,000.
 - **Cooling now bears on power.** FT-1 has moved to a chiller of its own, so the chilled-water tie-in is the DED's
   request alone. If Facilities refuses it, TEYU's CWFL-1000BNP (3.25 kW and 15.6 A at most, 220–240 V) needs a
   two-pole 20 A circuit of its own (about $2,500), or a circuit for the whole DED of 60 A with a JPT- or IPG-class
@@ -76,7 +81,7 @@ applies and drop the other from the request's table.
 | [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities for CuDED-1's circuit, following up the Dec 17 walkthrough: the message to send |
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in two plans set by the answer to A7, after Facilities' walkthrough: new spaces in panel 1PA, load per phase, FT-1's work order and the DED's cost (the model, and scaled to Facilities' figure), a shared-conduit check, heat into the room |
 | [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, FT-1's work-order circuits, and what each plan adds for the DED |
-| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 71 numbers typed in the requests, this README and the questions against the models (a row in `../check_all.py`) |
+| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 78 numbers typed in the requests, this README, the questions and BOM line F02's note against the models (a row in `../check_all.py`) |
 | [`check_answers.py`](check_answers.py) | Sets A7 and A9 in `FACILITY` to yes, no or open (9 combinations) in a scratch copy, and checks that the generators run, that the request's table keeps only the plans the answers allow, and that `circuits.py` names the plan; it also lists the hand-typed numbers each answer would make wrong (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
@@ -111,7 +116,12 @@ Found here, but in files this ping doesn't own:
   continuous), not a 1 kW laser with the rest of the machine.
 - **PR 294's `control/power-budget.csv` row A** still reads "208/240 V 1-phase, 15 A 2-pole". The walkthrough and the
   work order make it a 208 V circuit with a 20 A two-pole breaker, a lockable disconnect and the receptacle Facilities
-  picks (L6-20R suggested), as issue 455 notes. That file is the LPBF's.
+  picks (L6-20R suggested in Sterling's follow-up), as issue 455 notes. That file is the LPBF's.
+- **FT-1's laser on a 208 V two-pole circuit (PR 294):** the IPG's label reads 1/N/PE 200–240 VAC. On 208 V
+  line-to-line, its "N" terminal is 120 V to ground, which is safe only if the laser fuses and switches both lines.
+  Read that in IPG's manual before the plug goes on; the same holds for the DED's 220 V ±10 % lasers. An L6-20R also
+  needs the 20 A breaker Sterling asked for: on the "about 30 A" first mentioned it would be an L6-30R, over IPG's
+  20 A.
 
 - **The Digi-Key secrets start with a byte-order mark.** `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET` each begin
   with U+FEFF, so `scripts/vendor_api.py` gets "Invalid clientId" (HTTP 401). With the mark stripped (a wrapper in
@@ -128,22 +138,32 @@ Found here, but in files this ping doesn't own:
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §6).
 - **BOM line F02** keeps $2,500 ($1,000–8,000), since several documents quote the BOM's totals. If the route is
   (b') or (b'50), it becomes about $4,500 by the model, or about $5,000 for (b'60), and the with-facility totals rise
-  by about $2,000–2,500. Scaled to Facilities' figure, each is about $2,000, inside the $2,500 kept.
+  by about $2,000–2,500. Scaled to Facilities' figure, they are about $2,000–2,500, inside the $2,500 kept.
 - **The laser and the twist-lock:** route (b'') carries a laser drawing up to about 3.7 kW from the wall, so a JPT or
   an IPG laser (3.0 or 2.5 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't: it needs a new 50 A
-  circuit (b'50). The PI's decision 3 (1 vs 1.5 kW, and which maker) should weigh this.
+  circuit (b'50). The PI's decision 3 (1 vs 1.5 kW, and which maker) should weigh this. (An earlier README said
+  3.2 kW here, the draw it gave MAX's MFSC-1000X without a source, not the route's limit.)
 - **The fiber's bend radius (`../cad/`, `../design/parts-for-cad.md` P1):** the parts list estimates 200 mm, and the
   CAD's laser fit leaves room for 150 mm and coils the spare cable on a Ø400 mm coil in the lower bay
   (`../cad/out/checks.md`). The RFL-C1000's
   [user guide](https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf) (p. 19) allows
   20 cm idle but 30 cm while the laser runs, so the bend sweep should use 300 mm and the coil grow to Ø600 mm. Its
-  delivery cable is 15 or 20 m (p. 13), not the 10 m the parts list assumes, unless a custom length is ordered. (The last run's README said 3.2 kW here, the draw it gave MAX's MFSC-1000X without a source, not the
-  route's limit.)
-- **BOM line C08's note** says the Raycus asks for 230 V ±10 %. The RFL-C1000's own user guide (Table 5) says
-  220 V ±10 % (198–242 V).
-- **`../design/architecture.md` §6** asks for a window "rated OD 8+ at 1,080 nm". The study's own numbers need at most
-  OD 5.5–5.7, and only if the mirror return can reach the window ([`lso-numbers.md`](lso-numbers.md)). What's
-  missing is the window's damage rating.
+  delivery cable is 15 or 20 m (p. 13), not the 10 m the parts list assumes, unless a custom length is ordered.
+  [`lso-request.md`](lso-request.md) R3 tells the LSO the route is to be redrawn for 30 cm.
+- **BOM line C08's note**, `../design/architecture.md` §2 (the laser table and "Voltage") and `../decisions.md`
+  decision 2 say the Raycus asks for 230 V ±10 % and that the RFL-C1000's wall draw is unread. The RFL-C1000's own
+  user guide (Table 5) gives 220 V ±10 % (198–242 V) and 4,000 W, as `../design/power_budget.py` has.
+- **`../design/architecture.md` §6** asks for a window "rated OD 8+ at 1,080 nm", and `../design/parts-for-cad.md`
+  P9 says "1070 nm, OD 7+". The study's own numbers need at most OD 5.5–5.7, and only if the mirror return can reach
+  the window ([`lso-numbers.md`](lso-numbers.md)). What's missing is the window's damage rating.
+- **`../design/architecture.md` §10's laser chain** runs the Omron G9SE-201's outputs straight to the laser's
+  hardware interlock. The G9SE-201 has two NO safety contacts with a 24 VDC 4 mA minimum load, and the RFL-C1000's
+  interlock is a passive 5 V 20 mA loop (user guide Table 8), so the chain needs force-guided relays (EN 50205) in
+  between, checked in the G9SE's feedback loop ([`lso-request.md`](lso-request.md) §1.3). Their release time goes
+  into the stop energy (25–35 ms, estimate).
+- **The roof's fabric bellows (BOM E06)** closes the Ø250 mm opening right above the melt pool. It is silicone-coated
+  glass fabric, so it is a guard surface for IEC 60825-4 like the steel skins: a steel shroud inside it, or a rating
+  for it (LSO request R2).
 - **`../safety/README.md` §1.4** sets the interlock chain at PL d from "the robot's own level". CuDED-1 has no robot,
   so the level should come from an ISO 13849-1 risk assessment.
 - **`../safety/laser_hazard.py`** cites "Z136.1 Table 5a" and "Table 7" through the NIU manual. NIU reproduces

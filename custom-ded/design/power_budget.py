@@ -138,8 +138,9 @@ LOADS = [
 # - "photo": the room as built, from the PI's seven videos of 2026-12-16, read frame by frame in byu-vcl PR 441
 #   (PHOTO below, public). Where the two differ, the photo wins;
 # - "Facilities": the walkthrough of 2026-12-17 (morning) with Facilities' electrical designer and an electrician, as
-#   Sterling recorded it in issue 455 (WALK below, public). It confirmed 208 V, offered FT-1's laser a new circuit, and
-#   Sterling's work order for FT-1 followed (Dec 17-18). It didn't settle the twist-lock's or 1PA-12's use.
+#   Sterling recorded it in issue 455 (WALK below, public). It confirmed 208 V at the sink's twist-lock, ruled out
+#   220/240 V without a transformer, offered FT-1's laser a new circuit, and Sterling's work order for FT-1 followed
+#   (Dec 17-18). It didn't name the panels, or settle the twist-lock's or 1PA-12's use.
 # When Facilities answers custom-ded/day0/facilities-questions.md, change the value here, set status to "confirmed by
 # Facilities (date)", and rerun: every scenario below is derived from this table.
 E10 = "sheet E1.0"
@@ -149,11 +150,14 @@ PHOTO = "https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tou
 PH = "byu-vcl PR 441's read of the PI's videos of 2026-12-16"
 WALK = "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166"
 WK = "Facilities' walkthrough of 2026-12-17, as recorded in issue 455"
+SUGGEST = ("Sterling's follow-up in issue 512, "
+           "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512#issuecomment-7810837835")
 FACILITY = {
-    "panel_1pa_volts": dict(value=208, status="confirmed by Facilities (2026-12-17)",
-                            source="208 V at the sink's twist-lock, and no 220/240 V without a transformer, so 208 V "
-                            "single-phase is the design voltage (" + WK + ", " + WALK + "). Panel 1PA's bus rating, "
-                            "load and spare spaces are still not known", question="A1"),
+    "panel_1pa_volts": dict(value=208, status="inferred from Facilities' walkthrough (2026-12-17)",
+                            source="Facilities confirmed 208 V at the sink's twist-lock and said 220/240 V would need a "
+                            "transformer, so 208 V single-phase is the design voltage (" + WK + ", " + WALK + "). That "
+                            "makes panel 1PA 208Y/120 V all but certain, but the walkthrough didn't name a panel; its "
+                            "bus rating, load and spare spaces are still not known", question="A1"),
     "circuit_1pa35_amps": dict(value=20, status="assumed", source="two-pole circuit 1PA-3,5; breaker size not on "
                                + E10 + ". Its Type F receptacle was never installed: the box beside the heat exchanger "
                                "has a blank cover (" + PH + "). FT-1's laser no longer needs it: Facilities offered a "
@@ -211,11 +215,12 @@ FACILITY = {
                                 "enclosure, run through an existing conduit, once the work order is in; under PF's "
                                 "$5,000 line, so it skips most of the approval and estimate steps (" + WK + ", " + WALK +
                                 "). custom-ded/day0/circuits.py checks routes.py's cost model against it", question="E1"),
-    "ft1_work_order": dict(value="requested", status="work order, 2026-12-17/18", source="Sterling's work order for "
-                           "FT-1 asks for a 20 A two-pole breaker for its laser (IPG asks for 20 A or less) on that "
-                           "new 208 V circuit, a lockable disconnect near the machine, and a dedicated 120 V 20 A "
-                           "circuit for its TEYU CW-6000DN chiller. Facilities picks the laser's receptacle from its "
-                           "cut sheet; NEMA L6-20R was suggested (" + WK + ")", question="A8"),
+    "ft1_work_order_filed": dict(value="requested", status="work order, 2026-12-17/18", source="Sterling's work order "
+                                 "for FT-1 asks for a 20 A two-pole breaker for its laser (IPG asks for 20 A or less) on "
+                                 "that new 208 V circuit, a lockable disconnect near the machine, and a dedicated 120 V "
+                                 "20 A circuit for its TEYU CW-6000DN chiller (" + WK + "). Facilities picks the laser's "
+                                 "receptacle from its cut sheet; NEMA L6-20R was suggested (" + SUGGEST + ")",
+                                 question="A8"),
 }
 
 
@@ -282,7 +287,7 @@ def _lim_note(key):
 SCEN = [
     dict(key="a208", label=f"(a) one existing two-pole {fact('circuit_1pa35_amps')} A circuit at {V1PA} V "
                            "(1PA-3,5 if free)", v=V1PA, breaker=fact("circuit_1pa35_amps"),
-         kind="1ph", note="panel 1PA is 208Y/120 V (Facilities, 2026-12-17); 1PA-3,5 breaker size is not on sheet "
+         kind="1ph", note="panel 1PA is 208Y/120 V (inferred from Facilities' walkthrough); 1PA-3,5 breaker size is not on sheet "
                           "E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V. FT-1's "
                           "laser gets a new circuit instead (Facilities' walkthrough)"),
     dict(key="a230", label="(a') the same circuit if it were 230-240 V", v=230, breaker=fact("circuit_1pa35_amps"),
@@ -569,7 +574,7 @@ def run():
     L.append("")
     L.append("## 5. The CB 154 facts behind the scenarios, and their status\n")
     L.append("Every scenario above is derived from this table (`FACILITY` in `power_budget.py`). **Facilities' "
-             "walkthrough of 2026-12-17 confirmed the 208 V system and gave a figure for a new 208 V circuit; the "
+             "walkthrough of 2026-12-17 confirmed 208 V at the sink, ruled out 220/240 V without a transformer and gave a figure for a new 208 V circuit; the "
              "rest is still open** ([issue 455](" + WALK + ")). The questions are in "
              "`custom-ded/day0/facilities-questions.md`; when an answer comes, change the value and its status in "
              "`FACILITY` and rerun. \"Drawing\" means " + E10_LONG + "; \"maker\" means the atomizer's nameplate as "
@@ -623,7 +628,7 @@ def run():
              "that merges the children should update them.\n")
     L.append("Later the same day: the LPBF moved to a chiller of its own on a new 120 V 20 A circuit (PR 294, "
              "budget-35k), and Facilities walked CB 154 that morning ([issue 455](" + WALK + ")). They confirmed "
-             "208 V (220/240 V would need a transformer) and offered FT-1's laser a new 208 V circuit through an "
+             "208 V at the sink (220/240 V would need a transformer) and offered FT-1's laser a new 208 V circuit through an "
              "existing conduit, about $1,000 and a day of work; Sterling's work order asks for it with a 20 A two-pole "
              "breaker and a lockable disconnect, plus FT-1's chiller circuit. So FT-1 no longer needs 1PA-3,5, and "
              "row (a) is no one's plan. custom-ded/day0/circuits.py allocates the room's circuits to both machines; "
@@ -686,7 +691,7 @@ def run():
              f"{rh_lo / 1000:.1f}-{rh_hi / 1000:.1f} kW into the room (IPG to Raycus class), against "
              f"{t_lo / 1000:.1f}-{t_hi / 1000:.1f} kW on the tie-in** (section 4). "
              "The LPBF's chiller adds 1.9-2.5 kW (PR 294's budget-35k): a question for Facilities' HVAC "
-             "(custom-ded/day0/out/circuits.md section 5, facilities-questions.md F5).\n")
+             "(custom-ded/day0/out/circuits.md section 7, facilities-questions.md F5).\n")
     (OUT / "power-budget.md").write_text("\n".join(L) + "\n")
     (OUT / "power-budget.json").write_text(json.dumps(dict(
         heater=dict(hold_w=HOLD_W, parts=HOLD_PARTS, warmup_min=WARMUP_MIN), largest=big, rows=rows,

@@ -259,10 +259,12 @@ R = [
      "new 208 V 40-60 A two-pole circuit with lockable disconnect (b', b'50, b'60), or the atomizer transformer's "
      "secondary never at the same time as the atomizer (c'1-c'3)", "BYU Facilities", "", 1, 2500.00, "estimate", "", "",
      "0.5-8 weeks (estimate)",
-     "custom-ded/day0/out/routes.md, estimates from public data (expected): b'' $1,500, b' and b'50 $4,500, b'60 "
-     "$5,000, c'1 $600, c'2 $7,000, c'3 $15,500; both at once on the 45 kVA transformer (c'') $16,000. Kept at $2,500 "
-     "($1,000-8,000) until a route is chosen, since several documents quote the totals; b' or b'50 would make it "
-     "$4,500", 1000.00, 8000.00),
+     "custom-ded/day0/out/routes.md and out/circuits.md, estimates from public data (expected): b'' $1,500, b' and "
+     "b'50 $4,500, b'60 $5,000, c'1 $600, c'2 $7,500, c'3 $15,500; both at once on the 45 kVA transformer (c'') "
+     "$16,000. Scaled to Facilities' figure for FT-1's laser circuit (about $1,000 for a new 208 V circuit through an "
+     "existing conduit, walkthrough of 2026-12-17, issue 455): b'' about $850, b' and b'50 about $2,000, b'60 about "
+     "$2,500. Kept at $2,500 ($1,000-8,000) until a route is chosen, since several documents quote the totals",
+     1000.00, 8000.00),
     ("Facility (apart)", "Duct from the machine's HEPA exhaust to the building exhaust", "BYU Facilities", "", 1,
      1500.00, "estimate", "", "", "unknown", "the LPBF Pareto study lists 'the exhaust run' as an estimated facility "
      "line", 500.00, 3000.00),

@@ -19,13 +19,19 @@
  },
  "calibration": {
   "model": [
-   905.304494094488,
-   2434.3378023622045,
-   4543.114453149606
+   598.9444940944882,
+   2000.9890523622046,
+   3940.5144531496057
   ],
   "facilities": 1000,
-  "ratio": 0.4107893321254066,
-  "low_hours": 5.937212598425196,
+  "ratio": 0.49975285912708095,
+  "model_with_disc": [
+   886.7894940944881,
+   2425.0803023622047,
+   4543.114453149606
+  ],
+  "ratio_with_disc": 0.41235747905994175,
+  "low_hours": 5.087212598425197,
   "low_rate": 55.0,
   "low_design": 0.0,
   "low_permit": 0
@@ -39,7 +45,7 @@
    "poles": 2,
    "amps": 10.0,
    "circuit": "a new 208 V two-pole circuit through an existing conduit with a 20 A breaker (IPG: 20 A or less), a lockable disconnect near the machine, and the receptacle Facilities picks from the laser's cut sheet (NEMA L6-20R suggested): in Sterling's work order of Dec 17-18",
-   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row A; [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166) (Facilities' walkthrough, 2026-12-17)"
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row A; [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166) (Facilities' walkthrough, 2026-12-17); [Sterling's follow-up in issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512#issuecomment-7810837835)"
   },
   {
    "key": "L-C",
@@ -162,13 +168,14 @@
    "spaces_ft1": 3,
    "ft1": {
     "laser": 1000,
-    "added": [
-     629.2398179133858,
-     2080.6081350065615,
-     4540.125385826772
+    "work_order": 2152.9514028490335,
+    "rest": [
+     64.6875,
+     197.65624999999997,
+     390.99999999999994
     ],
-    "expected": 1854.6916261940332,
-    "model_expected": 3080.6081350065615
+    "rest_k": 98.77927606183708,
+    "expected": 2251.7306789108707
    },
    "ded": {
     "alone": [
@@ -181,16 +188,11 @@
      1505.5366259842517,
      2903.2962178477687
     ],
-    "alone_k": 689.3195448700415,
-    "added_k": 618.4583850784088,
-    "conduit": [
-     434.10028707349073,
-     1313.9390989173226,
-     2474.594101706037
-    ],
-    "conduit_k": 539.7521648977055
+    "alone_k": 838.60360155559,
+    "added_k": 752.3962333561685,
+    "saved_k": 86.20736819942147
    },
-   "both_k": 2473.150011272442,
+   "both_k": 3004.126912267039,
    "ded_lead": [
     0.5,
     3
@@ -248,13 +250,14 @@
    "spaces_ft1": 4,
    "ft1": {
     "laser": 1000,
-    "added": [
-     1129.1046358267715,
-     3622.1537700131234,
-     8010.750771653544
+    "work_order": 2152.9514028490335,
+    "rest": [
+     342.8156791338581,
+     895.1858749999999,
+     1818.6302834645667
     ],
-    "expected": 2487.9421280392144,
-    "model_expected": 4622.153770013123
+    "rest_k": 447.37170048142764,
+    "expected": 2600.323103330461
    },
    "ded": {
     "alone": [
@@ -267,16 +270,11 @@
      1505.5366259842517,
      2903.2962178477687
     ],
-    "alone_k": 689.3195448700415,
-    "added_k": 618.4583850784088,
-    "conduit": [
-     434.10028707349073,
-     1313.9390989173226,
-     2474.594101706037
-    ],
-    "conduit_k": 539.7521648977055
+    "alone_k": 838.60360155559,
+    "added_k": 752.3962333561685,
+    "saved_k": 86.20736819942147
    },
-   "both_k": 3106.400513117623,
+   "both_k": 3352.7193366866295,
    "ded_lead": [
     0.5,
     3
@@ -334,13 +332,14 @@
    "spaces_ft1": 3,
    "ft1": {
     "laser": 1000,
-    "added": [
-     629.2398179133858,
-     2080.6081350065615,
-     4540.125385826772
+    "work_order": 2152.9514028490335,
+    "rest": [
+     64.6875,
+     197.65624999999997,
+     390.99999999999994
     ],
-    "expected": 1854.6916261940332,
-    "model_expected": 3080.6081350065615
+    "rest_k": 98.77927606183708,
+    "expected": 2251.7306789108707
    },
    "ded": {
     "alone": [
@@ -353,16 +352,18 @@
      3963.4135829068236,
      8369.14758195538
     ],
-    "alone_k": 1769.8503382423241,
-    "added_k": 1628.1280186590589,
+    "alone_k": 2153.142006359636,
+    "added_k": 1980.727269960793,
+    "saved_k": 172.41473639884316,
     "conduit": [
-     1270.3008299212597,
-     3449.853785498687,
-     6953.198763057741
+     1233.3225572834647,
+     3345.3357449803148,
+     6888.873467782151
     ],
-    "conduit_k": 1417.1631324753114
+    "conduit_k": 1671.8411032939357,
+    "conduit_size": "8"
    },
-   "both_k": 3482.819644853092,
+   "both_k": 4232.457948871664,
    "ded_lead": [
     2,
     8
@@ -420,13 +421,14 @@
    "spaces_ft1": 4,
    "ft1": {
     "laser": 1000,
-    "added": [
-     1129.1046358267715,
-     3622.1537700131234,
-     8010.750771653544
+    "work_order": 2152.9514028490335,
+    "rest": [
+     342.8156791338581,
+     895.1858749999999,
+     1818.6302834645667
     ],
-    "expected": 2487.9421280392144,
-    "model_expected": 4622.153770013123
+    "rest_k": 447.37170048142764,
+    "expected": 2600.323103330461
    },
    "ded": {
     "alone": [
@@ -439,16 +441,18 @@
      3963.4135829068236,
      8369.14758195538
     ],
-    "alone_k": 1769.8503382423241,
-    "added_k": 1628.1280186590589,
+    "alone_k": 2153.142006359636,
+    "added_k": 1980.727269960793,
+    "saved_k": 172.41473639884316,
     "conduit": [
-     1270.3008299212597,
-     3449.853785498687,
-     6953.198763057741
+     1233.3225572834647,
+     3345.3357449803148,
+     6888.873467782151
     ],
-    "conduit_k": 1417.1631324753114
+    "conduit_k": 1671.8411032939357,
+    "conduit_size": "8"
    },
-   "both_k": 4116.070146698274,
+   "both_k": 4581.050373291254,
    "ded_lead": [
     2,
     8
