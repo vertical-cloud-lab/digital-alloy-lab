@@ -1,5 +1,5 @@
 file,bytes,sha256
-aedc-tunnel9-refractory-petal-orifice-liner/aedc-tunnel9-refractory-petal-orifice-liner.step,119111,e1ff44996cb8cc90cb7f7aa7bd72616ae7ec9911257df48173774f8c2024681e
+aedc-tunnel9-refractory-petal-orifice-liner/aedc-tunnel9-refractory-petal-orifice-liner.step,119111,ea12708566a3b2f890b99cc4b73bde377aa2ff037e7e279b3be0660cfda829dc
 aedc-tunnel9-refractory-petal-orifice-liner/aedc-tunnel9-refractory-petal-orifice-liner.stl,105684,66f631108484b86254afe8eece91ed2756fdf0c07ffc9096b55b97716be14a1f
 aedc-tunnel9-refractory-petal-orifice-liner/print/petal-flare-wall-29x47x11.step,66987,195326f37bda413e600f0edf827dd64c759fbb08823267b741e4d431a78b3938
 aedc-tunnel9-refractory-petal-orifice-liner/print/petal-flare-wall-29x47x11.stl,11984,55b3d18a8dde9b745561ab67ed47414bd8cab813001c4ebe0543a86530477c05
@@ -27,6 +27,8 @@ bae-hagglunds-bvs10-beowulf-two-material-waam-part/bae-hagglunds-bvs10-beowulf-t
 bae-hagglunds-bvs10-beowulf-two-material-waam-part/bae-hagglunds-bvs10-beowulf-two-material-waam-part.stl,43884,574a5f7542429759a0abe45dd36efd86a5fe44993194cd71bd5f9fcecab6777e
 bae-hagglunds-cv90-final-gear-hub-am/bae-hagglunds-cv90-final-gear-hub-am.step,968131,07ad9c64a9158b124a975cdfb682c2ea69f75f42c6a0ae581aa3cbcc717fcfa8
 bae-hagglunds-cv90-final-gear-hub-am/bae-hagglunds-cv90-final-gear-hub-am.stl,423684,e0a45ffdff3368cfaba0483551bf5062b8316ac7b7a431a82d9e22f75190c8be
+bae-hagglunds-cv90-final-gear-hub-am/print/radial-slice-108x47x11.step,105284,6a6ca8f4f109425e3bafe4a6bf8a35765dd7a8cce83bf70798960149f3a53f3d
+bae-hagglunds-cv90-final-gear-hub-am/print/radial-slice-108x47x11.stl,23084,b9d1ac10fd8902c826cf920a016e920d8312489399b62d7f9e0fdfc2827fad25
 bae-hagglunds-microfactory-waam-hinge-arm/bae-hagglunds-microfactory-waam-hinge-arm.step,74698,191dc381589cdf57409689badb8bfaa6c56fd3fa05f656104537816ececcbe03
 bae-hagglunds-microfactory-waam-hinge-arm/bae-hagglunds-microfactory-waam-hinge-arm.stl,80684,7bb957731d532d78e5ba18a3bca02af586673fa5d2c19d7e719fd4e06da1670d
 bae-hagglunds-microfactory-waam-hinge-bracket/bae-hagglunds-microfactory-waam-hinge-bracket.step,119659,9411d06c09f4a3bfbafe7c2325d81aefc77ca90145d85edbe7e5d04d7f4abbc8
@@ -87,6 +89,8 @@ medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026/medevac-generator-exhaust
 medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026/medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.stl,719684,4d2430564594851c9065b3010ed10d54d60b830deb05ebf4ec57414b38fba764
 meltio-eda-am-village-tank-track-wrench-17-4ph/meltio-eda-am-village-tank-track-wrench-17-4ph.step,147882,849b7045d98af3976a2e03f6fdb39ee5102ede9d92b3fceb1c72fce6c675bd25
 meltio-eda-am-village-tank-track-wrench-17-4ph/meltio-eda-am-village-tank-track-wrench-17-4ph.stl,56684,563e642b311a2f7322afa9851334c2c45f2e4a88f7946d9efd97d48adb27b1f2
+meltio-eda-am-village-tank-track-wrench-17-4ph/print/head-face-47x70x11.step,52886,873388af0689cb545afa85081370e3c1ed810f7c801acac4b7c495dda5b9d736
+meltio-eda-am-village-tank-track-wrench-17-4ph/print/head-face-47x70x11.stl,21384,c8a7bc994d90a1c4708fd9c82ff17502ece9152ce2be5aa8a0ba97aa6da6540b
 np-aerospace-mastiff-suspension-differential-carrier-waam-tampa/np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.step,605700,5dcd6f8c9a1186a8b38b4e5d859fa2ee152f924cc4b7d459362dd144df2be676
 np-aerospace-mastiff-suspension-differential-carrier-waam-tampa/np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.stl,354584,2d882e9331fddba76aab5050e3344138ab718de653becdd4c907fa27c990b77e
 nurol-makina-metalworm-waam-armored-vehicle-connection-component/nurol-makina-metalworm-waam-armored-vehicle-connection-component.step,85901,3f211cbe77008e941bcfdbe84fae09b4ce0c368bf7d1571194af284d2a0e2362
@@ -125,9 +129,11 @@ ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/print/shank-108x14x11.step,2380
 ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/print/shank-108x14x11.stl,899784,cbc0edf14e8054552842575d295ad46863cb92885ed5baeb2bef4abe13829a9d
 ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.step,2819975,24d7d45fe1075cc495b71d21597505cd5ad32c2fec4f24420b1d492c5690a098
 ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.stl,945184,56dda7d9f99efc2724cca47b23c06977af6d244e9aff078a524ae5740bd3f6da
+ria-jmtc-boiler-water-pump-valve-cover/print/face-strip-19204-108x47x10.step,395006,697eea6395ee1c78df1571f125c506fe6d97e8e41c61902a07ffbd54f8d96290
+ria-jmtc-boiler-water-pump-valve-cover/print/face-strip-19204-108x47x10.stl,134284,8b20fb5a5b97a9385f7ae40de4153d519ed0e6ab063a64cbd54a558934abb435
 ria-jmtc-boiler-water-pump-valve-cover/ria-jmtc-boiler-water-pump-valve-cover.step,1395465,116e9622fcd5d48de45e0fdc28c6bef1c8618c195d07b84bfd6f8221492d0565
 ria-jmtc-boiler-water-pump-valve-cover/ria-jmtc-boiler-water-pump-valve-cover.stl,469484,15d6ad182ff87e307b23d92b24a516ea1308c5d6d99f46481ab4b556338e5422
-ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.step,163898,dcd652582e8cfad44f5079bc35909358fb85ce44ea46c758e1b5e2fb46fa7f21
+ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.step,163898,7cf7998f0bcc7cc9edf12d5add2b2393a54541e39fb873070fa1bd3a659eb067
 ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.stl,558984,4eaf559fc0f4a01fb1485a5ba2c0dd249f5c5ca9e5bb894f7dc446d6500db135
 ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.step,159800,8c5bec573520217220c0df3775e3ab71eb3a16d8845cf10f63c26fde47971c1f
 ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.stl,548084,e35c3cd31d2eb975a87663e47fbbc1a9374d4a5cb08586ab381432e636d3e463
@@ -139,8 +145,12 @@ ria-jmtc-one-piece-burner-cone/ria-jmtc-one-piece-burner-cone.step,778024,1c6fe3
 ria-jmtc-one-piece-burner-cone/ria-jmtc-one-piece-burner-cone.stl,464684,e621dc18c08c43fcfe9157dc3b0005bab9a79bd517cc7d56c91d42cc5a4692c7
 rnla-am-demonstration-2023-printed-flanged-bearing-housing/rnla-am-demonstration-2023-printed-flanged-bearing-housing.step,220387,6f042ed2ca1280df97499324e8e0289104802f59464b33c7eddc2c902f31ac75
 rnla-am-demonstration-2023-printed-flanged-bearing-housing/rnla-am-demonstration-2023-printed-flanged-bearing-housing.stl,218284,260c4b2e4e1f59895b53081e95312aafed69d573e8765825ef7bc107198628a2
+spee3d-pc22-cvrt-main-drive-sprocket/print/tooth-90x47x11.step,55906,5741da1ed8f117516255a87404c5281f69ac4b5410bfd07948c60908176bebe5
+spee3d-pc22-cvrt-main-drive-sprocket/print/tooth-90x47x11.stl,2684,e98d52af3b103f4d5d7ec8e2ef1b0b8a99e217bba873668312fe82daf76ed779
 spee3d-pc22-cvrt-main-drive-sprocket/spee3d-pc22-cvrt-main-drive-sprocket.step,675451,d7400c81e0864e2756dba27e241f3d2430248a4f90019a2ca4bf45a4d826f5fb
 spee3d-pc22-cvrt-main-drive-sprocket/spee3d-pc22-cvrt-main-drive-sprocket.stl,197484,0faed350717ce4e336be4b142e91b4cf12c948d6e898f00f890871f575599dbf
+spee3d-pc22-hemtt-tie-down-bow-shackle/print/eye-leg-top-108x47x11.step,84861,636d0f0c97df160e956f6eea326fc3264faaf3ae17d7316774a2430f6dfc260d
+spee3d-pc22-hemtt-tie-down-bow-shackle/print/eye-leg-top-108x47x11.stl,38684,0199a602dd37ed5021157e19c4f2d5161ac7684a552d32b4e00dda965383f26a
 spee3d-pc22-hemtt-tie-down-bow-shackle/spee3d-pc22-hemtt-tie-down-bow-shackle.step,196300,73cb05d137ee29c38a9b60dc6950da14bb56617d3bda9393b060b4b3c11b9722
 spee3d-pc22-hemtt-tie-down-bow-shackle/spee3d-pc22-hemtt-tie-down-bow-shackle.stl,245884,472840d3428992ef3e14b649605bbd3b68b46beb72b684005e05cbe38e6fc3f8
 spee3d-pc22-m109-specialist-bolt-tool/print/ring-segment-55x47x11.step,21730,aeafc721d3968f3c9d3004a9acec90f120a7d0b930d1a4d9d6b4ccdf99bc22a2
@@ -165,7 +175,7 @@ usmc-m1a1-abv-air-cleaner-impeller/usmc-m1a1-abv-air-cleaner-impeller.step,50996
 usmc-m1a1-abv-air-cleaner-impeller/usmc-m1a1-abv-air-cleaner-impeller.stl,164384,0f80b8d09b3ff0fbda697066362301ece5c8e34ee949782922684647cc53a8d4
 usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/print/center-strip-88x47x11.step,49136,2fefbf47305e1773f4398a66d476482aa99c6d8a2cc436044614e64396ea42b7
 usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/print/center-strip-88x47x11.stl,67284,ea9be8ea3f4a79d55293a21cf581b79309dad566071f5372d148b56daad08853
-usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step,42372,f265b89164f272e107b907a3b8c3e383bbdf4d026277a172bfc4bb41f71897b7
+usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step,42372,3b0de86f051e6061cba3be2c5c96b22394c71749af04a00ba6cc97dd742a20da
 usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl,160084,4b9af95712e9e594c0d2344fac3418d683729543e5fd5c5c50a801dbeb37f551
 uva-scramjet-am-inconel718-cavity-flameholder-insert/print/cavity-plate-60x38x10.step,540645,4084fae2ed2153173683493f1e02cfa165b04521ca144adf482f99175ba119b6
 uva-scramjet-am-inconel718-cavity-flameholder-insert/print/cavity-plate-60x38x10.stl,493784,3772502196d1509b896c49754dc312a695eda5510645dbe81f8adbf253851a45
