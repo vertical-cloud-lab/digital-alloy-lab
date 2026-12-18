@@ -396,7 +396,7 @@ Sources: [S1](https://www.spee3d.com/case_study/tennessee-army-national-guard/) 
 
 [<img src="m113-exhaust-pipe-spee3d-australian-army-2021/render.png" width="640" alt="render of m113-exhaust-pipe-spee3d-australian-army-2021">](m113-exhaust-pipe-spee3d-australian-army-2021/RECONSTRUCTION.md)
 
-**Grade D** · Cold spray additive manufacturing (SPEE3D) [S1][S2] · CP copper · 79 × 79 × 120 mm · FT-1: 0.19x on D40 · status: field trial; printed during Exercise Koolendong 2021 [S2][S3 · [`m113-exhaust-pipe-spee3d-australian-army-2021/`](m113-exhaust-pipe-spee3d-australian-army-2021/RECONSTRUCTION.md)
+**Grade D** · Cold spray additive manufacturing (SPEE3D) [S1][S2] · CP copper · 79 × 79 × 120 mm · FT-1: 0.19x on D40 · status: field trial; printed during Exercise Koolendong 2021 [S2] · [`m113-exhaust-pipe-spee3d-australian-army-2021/`](m113-exhaust-pipe-spee3d-australian-army-2021/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/286608/australian-military-3d-prints-over-a-dozen-armoured-vehicle-parts-in-the-field/) Australian military 3D prints over a dozen armoured vehicle parts in the field · [S2](https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/) Australian Army pushes SPEE3D 3D printer to the limit with latest field test · [S3](https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/) Australian Army succeeds in producing AM armoured vehicle parts in the field
 
