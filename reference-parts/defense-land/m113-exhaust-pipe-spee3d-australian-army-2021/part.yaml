@@ -2,7 +2,7 @@ slug: m113-exhaust-pipe-spee3d-australian-army-2021
 part: M113 exhaust pipe (elbow on a square base flange), cold-spray printed in the field at Exercise Koolendong
   2021
 catalog_id: m113-exhaust-pipe-spee3d-australian-army-2021
-generated_utc: '2026-12-17T22:15:19Z'
+generated_utc: '2026-12-18T13:28:43Z'
 fidelity:
   grade: D
   reason: 'shape and proportions read from SPEE3D''s photo of the as-sprayed part (S2): a square base plate, a collar,
@@ -35,10 +35,12 @@ sources:
   S3:
     title: Australian Army succeeds in producing AM armoured vehicle parts in the field
     org: Metal AM
-    date: 2021-11
+    date: '2021-11-01'
     url: https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/
     license: copyrighted, cited only
-    used_for: second account (exhaust pipe and wheel bearing cover)
+    used_for: 'second account of the exercise, read from the Internet Archive copy of 2025-10-17 (the site blocks
+      the runner): M113 parts printed, heat treated, machined, tested, certified and installed in the field, and
+      the 2 kg wheel bearing cover; it does not mention the exhaust pipe'
 dimensions:
   pipe_od:
     value: 63.5

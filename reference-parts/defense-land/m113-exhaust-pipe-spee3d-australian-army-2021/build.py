@@ -25,9 +25,12 @@ S = [
            "px): the as-sprayed part standing on a wooden table, seen from above at about 45 deg: a square base "
            "plate, a collar, an elbow rising and turning, and an obliquely cut outlet with a machined chamfer on its "
            "rim; dark oxidized surface speckled pink (as-sprayed copper); shape and proportions are read from it"),
-    Source("S3", "Australian Army succeeds in producing AM armoured vehicle parts in the field", "Metal AM", "2021-11",
+    Source("S3", "Australian Army succeeds in producing AM armoured vehicle parts in the field", "Metal AM", "2021-11-01",
            "https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/",
-           "copyrighted, cited only", "second account (exhaust pipe and wheel bearing cover)"),
+           "copyrighted, cited only",
+           "second account of the exercise, read from the Internet Archive copy of 2025-10-17 (the site blocks the "
+           "runner): M113 parts printed, heat treated, machined, tested, certified and installed in the field, and the "
+           "2 kg wheel bearing cover; it does not mention the exhaust pipe"),
 ]
 # Every length is a multiple of the pipe's outside diameter, read from S2; the diameter itself is assumed.
 D = 63.5
