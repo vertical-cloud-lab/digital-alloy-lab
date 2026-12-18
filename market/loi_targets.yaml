@@ -162,7 +162,8 @@ targets:
       in Aug 2024, so no name is given; the next CEO left to lead Sierra Space on 2 Mar 2026. Hadley is LOX/kerosene,
       not LOX/H2 or LOX/CH4. Draper (about 4,000 lbf, hydrogen peroxide/kerosene) is described on Ursa Major's blog
       only as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL contract.
-      Printed injectors specifically were not confirmed.
+      Printed injectors specifically were not confirmed. USPTO's Patent Public Search (18 Dec) lists no US patent or
+      application assigned to Ursa Major, so it has not published its engine designs that way either.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
@@ -272,8 +273,9 @@ targets:
     - >-
       https://aviationweek.com/space/launch-vehicles-propulsion/sierra-space-names-ex-ursa-major-leader-new-ceo
     notes: >-
-      Whether the VORTEX injector itself is printed was not confirmed. Its CEO since March 2026 previously ran Ursa
-      Major, a possible warm path. A Madison, WI propulsion office appears only in older coverage and was dropped. No
+      Whether the VORTEX injector itself is printed was not confirmed; its US patents (USPTO search, 18 Dec) cover
+      vortex hybrid motors, a hybrid's liquid injector and vortex reaction-control thrusters, and none describes a
+      printed injector. Its CEO since March 2026 previously ran Ursa Major, a possible warm path. A Madison, WI propulsion office appears only in older coverage and was dropped. No
       2026 VORTEX news found.
   - part_id: P1-injector
     target: Phantom Space
@@ -1184,6 +1186,7 @@ targets:
     - https://en.wikipedia.org/wiki/Williams_FJ44
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     - https://gama.aero/wp-content/uploads/2025ShipmentReport_03-02-2026.pdf
+    - https://patents.google.com/patent/US10493523B1/en
     notes: >-
       Confirmed: Ogden since 1978, about 900 employees and a 400,000 sq ft plant, expansion of about 100,000 sq ft and
       316 jobs (Standard-Examiner, Mar 2025; state release); the 2020 expansion was up to 300 jobs (Area Development,
@@ -1192,7 +1195,10 @@ targets:
       (read with the browser route, Mar 2025; a contributor column) says Williams adopted 3D printing, citing a
       printed airbrake (its image source is a YouTube video), and that it 'tapped into the University of Utah's' metal
       printing resources, with no project, date or source named. A search found no Williams or University of Utah page
-      that confirms either, and no Williams page on printed metal parts, so neither claim is confirmed; the piece also
+      that confirms either, and no Williams page on printed metal parts, so neither claim is confirmed. Its US patents
+      (USPTO search, 18 Dec) name additive manufacturing as one way to make a fuel-cooled bladed rotor (2016), an
+      exhaust manifold (2019) and duct vanes (2022), and a 2019 patent (US 10,493,523 B1) forms metal-casting molds
+      directly by additive manufacturing, for example from a ceramic-filled photopolymer. The Fabbaloo piece also
       credits a printed heat exchanger and suspension brackets to Williams' Formula 1 'racing division', which is the
       separate Williams Racing team, not Williams International, so that claim was removed (the piece appears to
       conflate the two). The BYU hiring-pipeline gain is a proposal idea, not a fact. The 2025 engine count multiplies
