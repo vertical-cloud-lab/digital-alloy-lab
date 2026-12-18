@@ -225,7 +225,7 @@ static void pins_init(void) {
         gpio_set_dir(ins[i], GPIO_IN);
         gpio_disable_pulls(ins[i]); /* the board has its own pull-ups and series resistors */
     }
-    /* GATE_REQ: forced low at the pad before the PIO ever owns it (the board's 100 k pull-down holds it through reset) */
+    /* GATE_REQ: forced low at the pad before the PIO owns it (the board's 100 k pull-down holds it through reset) */
     gpio_init(PIN_GATE);
     gpio_set_outover(PIN_GATE, GPIO_OVERRIDE_LOW);
     gpio_init(PIN_HB);
@@ -271,7 +271,7 @@ int main(void) {
             } else if (n) {
                 xy2_inputs_t in = read_inputs();
                 size_t m = xy2_handle_frame(&ctl, rx, n, tx, sizeof tx, to_ms_since_boot(get_absolute_time()), &in);
-                if (m) stdio_usb.out_chars((const char *)tx, (int)m); /* gives up after 2 ms if the host isn't reading */
+                if (m) stdio_usb.out_chars((const char *)tx, (int)m); /* drops it after 2 ms if not read */
                 tick();
             }
             n = 0;

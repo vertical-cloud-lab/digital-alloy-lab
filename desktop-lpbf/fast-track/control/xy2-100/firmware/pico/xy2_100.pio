@@ -12,30 +12,37 @@
 ; the cells, and after the 20th the 20-bit status frame (first bit in bit 19) is pushed without blocking, so a full RX
 ; FIFO drops status frames instead of stalling the clock. X must be 19 at the first cell of a frame (main.c sets it).
 ;
-; If the TX FIFO runs dry the `out` stalls with CLK high and SYNC low (the last cell of a frame), so the board's SYNC
-; one-shot (U10, 30 us) drops SYNC_OK and the gate (spec.md §3).
+; At the end of every cell the OSR must hold the next cell (autopull refills it in the background from the FIFO). If
+; it doesn't, the DMA has run dry: the program drops GATE_REQ itself (`set` on GP8) and stalls at the next `out` with
+; CLK high and SYNC low (blocks hold whole frames, so the stall comes after a frame's last cell). The laser request
+; goes low within a cell of the gap, and the board's SYNC one-shot (U10, 30 us) drops SYNC_OK and the gate too
+; (spec.md §3). The next `out` restores GATE from the data.
 
 .program xy2_100
 .side_set 1
 
 cell:
-.wrap_target
     out pins, 8     side 1 [2]   ; 3 cycles: CLK rises with the cell's SYNC, X, Y, Z and GATE
     in pins, 1      side 1 [3]   ; 4 cycles: sample STATUS
-    jmp x-- more    side 0 [5]   ; 6 cycles: CLK falls; the head samples on the falling edge
-    set x, 19       side 0       ; the frame's last cell: 1 + 1 more cycles, so 15 either way
+    jmp x-- more    side 0 [4]   ; 5 cycles: CLK falls; the head samples on the falling edge
+    set x, 19       side 0       ; the frame's last cell: 1 + 1 + 1 more cycles, so 15 either way
     push noblock    side 0
-.wrap
+    jmp !osre cell  side 0
+    jmp dry         side 0
 more:
-    jmp cell        side 0 [1]   ; 2 cycles
+    jmp !osre cell  side 0 [2]   ; 3 cycles
+dry:
+    set pins, 0     side 0       ; no next cell: GATE_REQ low, then stall at `out`
+    jmp cell        side 0
 
 ; ---------------------------------------------------------------------------------------------------------- dac8551
 ; The DAC8551 (16 bits, 0-10 V for the laser's power input) on GP10 SCLK (side-set), GP11 DIN (out) and GP13 /SYNC
 ; (set), and the layer marker on GP15 AUX1 (set, with GP13; GP14 is the ARM read-back, an input this SM doesn't own).
 ; At each frame's first cell (SYNC's rising edge on GP3) it pulls that frame's word: bits 31..8 the DAC's 24-bit word
 ; (6 don't-care bits, PD1 PD0 = 00, D15..D0), bit 7 the marker. 24 bits MSB first at 7.5 MHz; the DAC takes each on
-; SCLK's falling edge and updates its output on the 24th, 3.4 us after the frame's first cell. /SYNC then goes high and
-; AUX1 takes the frame's marker. Y holds the marker between frames, so /SYNC's falling edge doesn't change it.
+; SCLK's falling edge and updates its output on the 24th, 3.33 us after the frame's first cell (simulated: the same in
+; every frame). /SYNC then goes high and AUX1 takes the frame's marker. Y holds the marker between frames, so /SYNC's
+; falling edge doesn't change it.
 ;
 ; The word for frame k is always in the FIFO before frame k's first XY2 word (main.c queues it first), so the pull
 ; never waits; if the XY2 stream stalls, this SM waits at SYNC and the DAC holds its value.
@@ -74,6 +81,7 @@ static inline void xy2_100_program_init(PIO pio, uint sm, uint offset, uint clk_
     pio_sm_config c = xy2_100_program_get_default_config(offset);
     sm_config_set_sideset_pins(&c, clk_pin);
     sm_config_set_out_pins(&c, base_out, 6);
+    sm_config_set_set_pins(&c, base_out + 5, 1);    // GATE_REQ, for the drop when the FIFO runs dry
     sm_config_set_in_pins(&c, status_pin);
     sm_config_set_out_shift(&c, true, true, 32);   // shift right: cell 0 is the low byte; autopull every 4 cells
     sm_config_set_in_shift(&c, false, false, 32);  // shift left: the first STATUS bit ends in bit 19; pushed by hand

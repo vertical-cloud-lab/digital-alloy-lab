@@ -690,3 +690,14 @@ def test_report_says_what_ran(program):
         assert rep[k] == want[k], k
     assert rep["ticks"] == card.last_run["ticks"]
     assert rep["gate_cells"] * 0.5e-6 == pytest.approx(card.last_run["t_laser_on"], abs=1e-9)
+
+
+def test_firmware_built_in_limits_are_the_drivers():
+    """xy2-100/firmware/pico/limits_default.h (gen_limits_default.py) is default_limits() byte for byte: the limits
+    the firmware runs on with no valid block in flash (it refuses ARM until one is written)."""
+    import pathlib
+    import re
+
+    h = pathlib.Path(__file__).resolve().parents[1] / "xy2-100" / "firmware" / "pico" / "limits_default.h"
+    body = h.read_text().split("{", 1)[1]
+    assert bytes(int(b, 16) for b in re.findall(r"0x([0-9a-f]{2})", body)) == xy2.default_limits().pack()

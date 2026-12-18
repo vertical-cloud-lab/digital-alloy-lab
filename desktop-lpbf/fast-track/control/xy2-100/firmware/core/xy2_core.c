@@ -15,7 +15,7 @@
 #define XY2_HOT /* the platform puts core 1's frame path in SRAM */
 #endif
 
-void (*xy2_yield_fn)(void); /* the platform's 1 ms poll: run every 256 records of a LIST_END walk and every 4 KiB of a CRC */
+void (*xy2_yield_fn)(void); /* the platform's 1 ms poll: every 256 records of a LIST_END walk, 4 KiB of a CRC */
 
 /* ---------------------------------------------------------------------------------------------------- bytes */
 static inline uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }

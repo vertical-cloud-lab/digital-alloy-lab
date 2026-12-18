@@ -6,6 +6,7 @@ pyserial          # IPG laser RS-232
 zaber-motion      # Zaber stages (tested with 10.3.1)
 schemdraw         # diagrams/draw.py (tested with 0.23)
 pytest
+rp2040-pio-emulator  # tests/test_xy2_pio.py: the firmware's PIO programs cycle by cycle (tested with 0.88.0)
 # Raspberry Pi 5 I/O node (ftctl.hw.pinode)
 gpiozero          # with the lgpio pin factory on a Pi 5 (tested here with gpiozero's MockFactory)
 minimalmodbus     # SOLO PID controllers over RS-485
