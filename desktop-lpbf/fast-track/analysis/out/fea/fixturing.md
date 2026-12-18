@@ -260,6 +260,11 @@ by 0.2 Hz at most.
 | Global bench | anchored, welded aluminum, 1 in. steel plate in the top | 8.5, 9.5, 18.2, 28.6 | **51.7** (0.64) | 28.6 (0.37), 34.9 (0.17) | 51.7 (0.64), 54.9 (0.60) |
 | Global bench | anchored, welded steel, 1 in. steel plate in the top | 8.1, 9.1, 18.0, 27.2 | **53.2** (0.55) | 27.2 (0.31), 34.6 (0.09), 39.0 (0.30) | 53.2 (0.55), 57.7 (0.25) |
 | Global bench | anchored, welded steel, 2 in. steel plate in the top | 7.5, 8.4, 17.8, 27.0 | **56.5** (0.61) | 27.0 (0.33), 37.6 (0.16) | 56.5 (0.61), 64.5 (0.15) |
+| pedestal (#494) | T-slot as drawn (B10) | 25.4, 27.6, 36.8, 41.6 | **41.6** (0.61) | 25.4 (0.11), 27.6 (0.14), 36.8 (0.23) | 51.0 (0.75), 59.1 (1.67), 64.7 (1.71) |
+| pedestal (#494) | the same, MK-09 at 10.37 kg | 24.5, 27.4, 35.9, 39.0 | **39.0** (0.66) | 24.5 (0.17), 27.4 (0.25), 35.9 (0.41), 39.0 (0.66) | 50.9 (1.05), 56.9 (1.56), 63.4 (1.90), 72.0 (1.38) |
+| pedestal (#494) | welded or doweled aluminum | 26.7, 28.8, 45.4, 48.5 | **48.5** (0.54) | 26.7 (0.06), 28.8 (0.04) | 48.5 (0.54), 56.3 (0.29) |
+| pedestal (#494) | **welded steel** | 26.1, 28.1, 45.2, 47.9 | **81.9** (0.68) | 26.1 (0.04), 28.1 (0.03) | 47.9 (0.35), 59.4 (0.17) |
+| pedestal (#494) | **the same, MK-09 at 10.37 kg** | 25.9, 27.9, 44.6, 46.8 | **80.9** (0.98) | 25.9 (0.04), 28.0 (0.05) | 46.8 (0.38), 58.7 (0.24) |
 
 (`ft_fixture.py tables`; the share in brackets. MK-09 at 7.14 kg unless a row says 10.37.)
 <!-- /gantry-table -->
@@ -390,6 +395,8 @@ in the boom's slot: 2 × 20 kN/mm × (18 mm)².
 | **as drawn after #409: plate, the boom's end tied to the wall (two M6: yaw held), drop tie, 1/4 in. disc** | 5 / 4 | 33.5, 42.1, 46.9, 66.3 | reel |
 | as drawn before #409: two brackets, one #10 wood screw each, the reel on a 3 mm disc | 5 / 4 | 2.3, 2.4, 12.3, 18.5 | boom |
 | the same, the tie without yaw (one M6) | 8 / 6 | 16.1, 41.8, 46.0, 60.8 | boom |
+| **the reel moved to the wall (#494): the mast as drawn after #409 without it** | 8 / 6 | 53.8, 68.2, 78.0, 117.1 | drop |
+| **the reel on its own on the wall (#494): the 1/4 in. disc on four 1/4-20 at a 200 mm square, the wall rigid** | 8 / 6 | 293.7, 454.0, 454.1, 513.7 | reel |
 
 (`ft_mast.py tables`.)
 <!-- /mast-table -->
@@ -416,8 +423,13 @@ in the boom's slot: 2 × 20 kN/mm × (18 mm)².
 - Modes 3 and 4 (47.1 and 67.2 Hz) are in the 46–72 Hz band.
 
 The consequence is small. The mast carries the process fiber to the collimator, not the beam, and the fiber from the
-reel to the head is slack and compliant. A reel ringing at 34 Hz shakes the fiber's jacket, not the spot. Not done:
-damping the reel (a sorbothane pad under the disc) or moving the reel to the wall.
+reel to the head is slack and compliant. A reel ringing at 34 Hz shakes the fiber's jacket, not the spot.
+
+**The reel moved to the wall (#494, [`../../install/bench-stiffness.md`](../../install/bench-stiffness.md) §3).** Without
+the reel the mast's first mode is the drop at 53.8 Hz, out of the fans' and pump's band. Its first two modes (53.8 and
+68.2 Hz) sit in the 46–72 Hz band, as 47.1 and 67.2 Hz did with the reel. The reel on its own on the wall (two
+Unistrut channels, four 1/4-20 at a 200 mm square) is at 294 Hz. Damping the reel in place (a sorbothane pad) wasn't
+modeled: a modal model has no damping.
 
 ## 5. Stability: tip, push, sliding, earthquake and the cylinder rules
 
@@ -519,6 +531,12 @@ gives 66.9 Hz.)
 frame reaches 60 Hz on it, and a welded steel frame gets 53–57 Hz on a steel plate in the top. 60 Hz needs both a welded
 steel frame and a rigid stand: a welded steel machine stand with a thick steel top, or a pedestal, in place of the
 bench. That route wasn't priced here.
+
+**Priced and modeled in #494** ([`../../install/bench-stiffness.md`](../../install/bench-stiffness.md)): a welded
+steel pedestal from the slab up under the bench top, under the machine's footprint (case `pedestal` in §3's table).
+On it the welded steel frame reaches **81.9 Hz** (80.9 Hz with MK-09 at 10.37 kg), welded or doweled aluminum
+48.5 Hz, and the T-slot frame as drawn 41.6 Hz. So the pedestal is the rigid stand, and the frame must still be
+welded steel.
 
 **Recommendation.** Build the T-slot frame as drawn, with B10's braces, on the anchored bench for the first coupons.
 That is what the schedule supports, and nothing cheaper reaches 60 Hz. On arrival:

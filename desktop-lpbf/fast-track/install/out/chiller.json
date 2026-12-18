@@ -1,0 +1,91 @@
+{
+  "inputs": {
+    "pumps": {
+      "0.6 kW, 4 bar, 75 L/min": {
+        "shutoff_bar": 4.0,
+        "max_lpm": 75.0
+      },
+      "0.37 kW, 2.7 bar, 75 L/min": {
+        "shutoff_bar": 2.7,
+        "max_lpm": 75.0
+      }
+    },
+    "branches_lpm": {
+      "laser": 4.5,
+      "head": 5.0,
+      "dump": 2.0
+    },
+    "ipg_bar": [
+      1.5,
+      3.5
+    ],
+    "scanlab_max_bar": 4.0,
+    "gauge_set_bar": 2.5
+  },
+  "pumps": {
+    "0.6 kW, 4 bar, 75 L/min": {
+      "no_bypass_bar_all_branches": 3.91,
+      "no_bypass_bar_dump_out": 3.94,
+      "over_ipg_without_bypass": true,
+      "pump_lpm_at_gauge_set": 45.9,
+      "bypass_lpm_at_gauge_set_dump_out": 36.4,
+      "bypass_cv_needed": 1.6
+    },
+    "0.37 kW, 2.7 bar, 75 L/min": {
+      "no_bypass_bar_all_branches": 2.64,
+      "no_bypass_bar_dump_out": 2.66,
+      "over_ipg_without_bypass": false,
+      "pump_lpm_at_gauge_set": 20.4,
+      "bypass_lpm_at_gauge_set_dump_out": 10.9,
+      "bypass_cv_needed": 0.48
+    }
+  },
+  "lines": {
+    "3/8 in. Push-Lok, 2 m to the machine and 2 m back, all branches": {
+      "lpm": 11.5,
+      "bar": 0.384,
+      "m_per_s": 2.7,
+      "Re": 25637
+    },
+    "3/8 in. Push-Lok, laser branch, 1 m": {
+      "lpm": 4.5,
+      "bar": 0.019,
+      "m_per_s": 1.06,
+      "Re": 10032
+    },
+    "6 mm PU tube (4 mm bore), head, per meter at 5 L/min": {
+      "lpm": 5.0,
+      "bar": 1.359,
+      "m_per_s": 6.63,
+      "Re": 26473
+    },
+    "6 mm PU tube (4 mm bore), head, per meter at 3 L/min": {
+      "lpm": 3.0,
+      "bar": 0.556,
+      "m_per_s": 3.98,
+      "Re": 15884
+    }
+  },
+  "head_lpm_at_2.3_bar": {
+    "1 m of 6 mm tube in and out together": 6.5,
+    "2 m of 6 mm tube in and out together": 4.5,
+    "4 m of 6 mm tube in and out together": 3.0
+  },
+  "fs150": {
+    "closes_rising_lpm": [
+      3.22,
+      4.35
+    ],
+    "opens_falling_lpm": [
+      2.57,
+      4.35
+    ],
+    "can_open_below_ipg_min": true
+  },
+  "timed_fill": {
+    "seconds": 30,
+    "liters_at_4.5_lpm": 2.25,
+    "tank_liters": 12,
+    "note": "the CW-6000's 12 L tank (source: TEYU) covers a 30 s fill; top it up after"
+  }
+}

@@ -10,8 +10,10 @@ person, or reviewed by BYU's Laser Safety Officer (LSO) or EHS.
 in an Al alloy: the smallest result that shows a working LPBF machine.
 
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1, with the Ø40 bed
-for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $34,500 of hardware with tax and
-shipping where known ($34,746, $254 under; [`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from
+for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $35,000 of hardware with tax and
+shipping where known ($34,929, $71 under, with the chiller's hookup, F1 and the laser's 208 V cord booked by
+issue 494's run, which moved the laser branch's FS-150 to later and took A30's two-assembled-boards option;
+[`budget-35k/t3.md`](budget-35k/t3.md), [`install/README.md`](install/README.md#under-the-35000-cap)). That needs the T3 block from
 Xometry with its bore, and the Nilfisk vacuum and EHS's OK on a second cylinder to pass. About $24,500 more waits for a
 later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
 BYU's own shop time (about $9,500) is labor and sits outside the cap; bought services count. The cut plan is in
@@ -40,6 +42,7 @@ BYU's own shop time (about $9,500) is labor and sits outside the cap; bought ser
 | [`video/v3/`](video/v3/README.md) | 2026-12-12: the progression video, version 3, on #364's merged model ([YouTube](https://youtu.be/FVzxie8CCY8)): lids and doors swung on their hinges, every step checked against the assembly-animation skill's visibility rule, its QA, frame audit and a 720p copy |
 | [`day0/`](day0/README.md) | round 3: every request a person has to send on day 0 (LSO, EHS and the Fire Marshal, Physical Facilities, sellers and makers, BYU Purchasing), and FT-1's laser-hazard numbers for the LSO |
 | [`cooling/`](cooling/README.md) | #411 (2026-12-12): building chilled water (the atomizer's supply) instead of a chiller: heat loads by configuration, a closed secondary loop sized and drawn (`cad/ft_cooling.py`), the comparison with chillers and a recommendation per configuration; questions for Facilities in [`day0/chilled-water-questions.md`](day0/chilled-water-questions.md) |
+| [`install/`](install/README.md) | #494 (2026-12-17): installation, power and safety engineering for the every-step video's gaps: F1 split into two fused heater zones and Q1 at 15 A; inrush, earth leakage and fault current; the interlock chain's ISO 13849-1 PL (d); decision 9's stiffness fix priced (81.9 Hz) and the fiber reel moved to the wall; the bench's assembly, torques, level and anchors; the laser's lift; the loop's bypass spring, flow switch, bleeds and tank vent; the recoater's breakaway flap and brush seal; the controls' UPS; BOM rows for PR 473 |
 | [`live-reads-2026-11-28.csv`](live-reads-2026-11-28.csv), [`…-notes.md`](live-reads-2026-11-28-notes.md) | round 3's reads through the lab Pi: SCANLAB's RTC4 package, PicoScope, the Pi HQ camera, the AE chain, Digi-Key, the cube's face opening, BYU's card rules and laser-safety pages |
 | [`fab/review-r3.md`](fab/review-r3.md) | round 3: a separate review of the fabrication programs and the shop-hour allowances |
 | [§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), [`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), [`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md) | FT-1T3 (2026-12-09): three tensile bars a build on FT-1, with its gas CFD, thermal FE and optics checks |
@@ -528,7 +531,7 @@ in headed Chrome with real mouse clicks. Each finding below links the folder wit
 | **The RTC5 can't drive the 2003 hurrySCAN 25**: its head connector speaks only SL2-100, the head XY2-100 | [`control/`](control/README.md) §6 | a used **RTC4 PCIe ($400)**, which drives XY2-100 natively, replaces the RTC5 ($1,499.99); the supervisor has backends for both. Unconfirmed: a 64-bit DLL for the RTC4 |
 | **Zaber's own STEP shows the X-LSQ075B is 285.9 mm long**, not the ~241 mm estimated last round, so it doesn't fit the deck or the cube | [`cad/`](cad/README.md) | the recoater is the **X-LSM100B-E03** (239.2 mm, 101.6 mm travel, $2,871, 1–5 days); the deck is 245 mm |
 | The other bought parts measured from the makers' files: X-VSR20A 88 × 101 mm; hurrySCAN 20/30 housing 206.9 × 140 × 180 mm, 5.8 kg; LINOS working distance 296.2 mm; the box is a real part (Saginaw SCE-16EL1208SSLP, $694.24) | [`cad/`](cad/README.md), [`live-reads-2026-11-27.csv`](live-reads-2026-11-27.csv) | the model is redrawn on them (CAD v2) |
-| **The laser's rating label** (listing photos): made Feb 2015, 1/N/PE 200–240 VAC, 10 A | [`control/`](control/README.md) §3 | the laser needs its **own 208/240 V, 15 A two-pole circuit**: a Physical Facilities request on day 0. Everything else is ~440 W on one 120 V 20 A circuit |
+| **The laser's rating label** (listing photos): made Feb 2015, 1/N/PE 200–240 VAC, 10 A | [`control/`](control/README.md) §3 | the laser needs its **own 208 V, 20 A two-pole circuit**: a Physical Facilities request on day 0 (requested 2026-12-17 after Facilities' walkthrough, issue 455; [`install/power.md`](install/power.md) §2a). Everything else is ~440 W on one 120 V 20 A circuit |
 | **Safety chain:** Omron documents the G9SE-201 only with direct-opening switches and Type 4 OSSD sensors, and two lid switches in series mask each other's stuck contacts | [`control/`](control/README.md) §2 | **one Omron D4NS-2CF tongue switch per guard** (lid, beam tube), $96.91 each today; a contact-level check of the whole chain (1,048,576 transitions) never emits with a contact open |
 | **The trace O₂ analyzer reads only to 10,000 ppm**, so it can't show the box is safe to open | [`control/`](control/README.md) §1 | a percent-range O₂ transmitter on the exhaust, a valve that keeps the trace cell out of air, possibly a sample pump |
 | **The plate's heat sets the build time.** The thermal FEA (CalculiX, CAD v2) gives 0.67 W/K from the substrate top to the block (0.83 W/K across the 0.1 mm argon gap); without a dwell the substrate runs 41–106 K over 200 °C | [`analysis/out/fea/`](analysis/out/fea/), [`control/`](control/README.md) §7 | a dwell takes most of each layer: at the FE conductance a 10 mm build takes 2.1–4.2 h with the block at setpoint, **0.8–1.8 h with the block 20 K below the plate** (round 1 assumed 1.2–1.8 h with no dwell) |
@@ -1205,7 +1208,7 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
     [`export-control-closed-loop.md`](../drafts/export-control-closed-loop.md) (and its
     [`closed-loop.md`](../monitoring/closed-loop.md) §6) to BYU's export control office before FT-1's closed-loop
     hardware (parts.csv MON10) is ordered. Nobody has been contacted;
-  - check the room's power for the laser: it needs its own 208/240 V, 15 A two-pole circuit (rating label 200–240 V,
+  - check the room's power for the laser: it needs its own 208 V, 20 A two-pole circuit (rating label 200–240 V,
     10 A); if there is none, file the Physical Facilities request the same day;
   - book the shop: 81–165 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
     the date matters, and 42–86 more for FT-1T3's pieces, made while FT-1 is commissioned on the Ø40;
@@ -1487,7 +1490,8 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
    full time for the first 11 working days keep FT-1's first coupons at 3.5 weeks (4.6 at the high hours); one person
    full time gives 5.5 weeks, and 5 shop hours a day up to 11 weeks. Sending the plates and sheet parts out is the
    alternative.
-5. **Ask Physical Facilities for the laser's 208/240 V, 15 A two-pole circuit on day 0** if the room has none.
+5. **Ask Physical Facilities for the laser's 208 V, 20 A two-pole circuit on day 0** if the room has none (CB 154's
+   was requested on 2026-12-17, issue 455).
 6. **Monitoring from FT-0** (camera, raking lights, coaxial photodiode, digitizer, $4.7k–6.4k) or later? The
    photodiode's dichroic sits in the beam path, so it is cheapest to fit at S1 when the head is first aligned.
 7. Who asks BYU's metal-AM lab about a reduced-build-volume insert for its Concept Laser M2?

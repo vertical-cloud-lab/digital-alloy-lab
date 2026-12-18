@@ -88,12 +88,13 @@ def ladder():
     y -= dy
     rung(y, [(elm.Switch(action=None), "CN708 relay (opens in alarm, latching)")], "K2 coil (5.8 W)", "K2", BLUE)
     y -= dy
-    rung(y, [(elm.Fuse(), "F1 15 A"), (elm.Switch(action=None), "K1"), (elm.Switch(action=None), "K2"),
-             (elm.Switch(action=None), "SSR1 D1D20 <- SOLO plate")],
-         "plate heaters 2 x 50 W", "24 V HEAT", BLUE)
+    rung(y, [(elm.Fuse(), "F1 20 A"), (elm.Switch(action=None), "K1 pole 1"),
+             (elm.Switch(action=None), "K2 pole 1"), (elm.Switch(action=None), "SSR1 D1D20 <- SOLO plate")],
+         "plate heaters (T3: 4 x 50 W)", "24 V HEAT", BLUE)
     y -= dy
-    rung(y, [(elm.Line().length(9.6), "(after K2)"), (elm.Switch(action=None), "SSR2 D1D20 <- SOLO block")],
-         "block heaters 2 x 50 W", "", BLUE)
+    rung(y, [(elm.Line().length(3.0), "(after F1)"), (elm.Switch(action=None), "K1 pole 2"),
+             (elm.Switch(action=None), "K2 pole 2"), (elm.Switch(action=None), "SSR2 D1D20 <- SOLO block")],
+         "block heaters (T3: 4 x 50 W)", "", BLUE)
 
     y -= 1.6 * dy
     rail_label(y + 0.6, "GAS: the room-O2 monitor closes the argon in hardware; the Pi only requests", GREEN)
@@ -132,7 +133,9 @@ def ladder():
     d.add(elm.Label().at((W, top + 0.5)).label("0 V", fontsize=10))
     d.add(elm.Label().at((W / 2, bot - 1.0)).label(
         "Rungs 'ch 1' and 'ch 2' run from the G9SE's own T11/T21 test outputs, not from the rail. Laser loops: the laser's "
-        "own 24 V through the G9SE's dry contacts.\n24 V HEAT rungs: the LRS-350-24 output, not the control rail. 120 VAC "
+        "own 24 V through the G9SE's dry contacts.\n24 V HEAT rungs: the HRP-600-24's output, not the control rail; F1 20 A, "
+        "a pole of K1 and K2 a zone, per install/power.md\n(later upgrade: a 25 A F1 with F1a, F1b 13 A; FT-0: the "
+        "LRS-350-24, one 15 A F1). 120 VAC "
         "rung: the receptacle by the strip doors through the door-sign box (F2, K5), not the control rail.\nPin "
         "numbers: io-list.csv (laser pins from IPG's 24-pin YLR guide; map the 2015 EOS unit on arrival).",
         fontsize=8, halign="center", color=GREY))
@@ -160,24 +163,29 @@ def single_line():
     ax.axis("off")
     ax.set_title("FT-1 power: the room's circuits to every load (power-budget.csv). The E-stop acts through the G9SE "
                  "(laser) and K1 (heaters); mains stay on so the PC, Pi, O2 monitors and argon keep working.", fontsize=10)
-    box(ax, 0.3, 14.2, 5.2, 2.6, "Circuit A\n208 or 240 V, 1-phase, L1-L2-PE\n2-pole 15 A breaker (IPG: <= 20 A)\n"
-        "lockable disconnect within reach", fc="#fde0dd", fs=8)
+    # Facilities' walkthrough, 2026-12-17 (#455): 208 V single-phase is the design voltage (220/240 V needs a
+    # transformer); install/power.md section 2a
+    box(ax, 0.3, 14.2, 5.2, 2.6, "Circuit A (Facilities)\n208 V, 1-phase, L1-L2-PE\n20 A 2-pole (IPG: <= 20 A)\n"
+        "lockable disconnect in reach\nL6-20R suggested; 12/3 cord", fc="#fde0dd", fs=8)
     box(ax, 7.0, 14.6, 6.0, 1.8, "IPG YLR-400-SM-EOS\nlabel: 200-240 VAC 10 A max\n~1.4 kW at 400 W out (estimate)",
         fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 15.5), (7.0, 15.5), RED, "", lw=2.2)
     box(ax, 14.5, 14.6, 6.0, 1.8, "interlock loops <- G9SE-201\nmodulation, analog <- RTC5\nRS-232 <- PC", fs=7.5,
         fc="#f7f7f7")
     arrow(ax, (13.0, 15.5), (14.5, 15.5), GREY, "", ls="--")
-    box(ax, 0.3, 6.0, 5.2, 7.2, "Circuit B\n120 V, 20 A\n(16 A continuous)\n\ntypical ~440 W (3.7 A)\nmax ~1.1 kW, 14.4 A\n"
-        "(sum of rated inputs)\n\npower strip with\nper-load fuses", fc="#fde0dd", fs=8)
+    box(ax, 0.3, 6.0, 5.2, 7.2, "Circuit B\n120 V: a 15 A receptacle\n(or a 20 A circuit)\n\ntypical ~560 W\n"
+        "max ~1.3 kW, 15.2 A\n(sum of rated inputs)\nmodel: 14.0 A warm-up,\n10.8 A held\n\npower strip with\n"
+        "per-load fuses", fc="#fde0dd", fs=8)
     loads = [
-        ("PC + monitor (RTC5 or RTC4 in a PCIe slot)", "200 / 400 W"),
+        ("PC + monitor (RTC5 or RTC4 in a PCIe slot) [UPS]", "200 / 400 W"),
         ("2 x 15 V 7 A supplies -> hurrySCAN POWER IN (+/-15 V, DB-9)", "60 / 200 W"),
-        ("Mean Well LRS-350-24 -> F1 -> K1 -> K2 -> SSR1/SSR2 -> 4 x 50 W heaters", "70 / 230 W"),
-        ("24 V 10 A CTRL supply -> G9SE, SOLO x2, CN708, K1-K4, valves, AO3000, OX-6 x2, lamps, fan, LEDs", "70 / 140 W"),
-        ("Zaber PS14S-48V37 48 V -> X-VSR20A -> X-LSM100B (power on the M8 chain)", "20 / 70 W"),
-        ("Pi 5 27 W supply (MCC 134, MCC 128, camera, RS-485)", "10 / 27 W"),
-        ("LDS12B (photodiode), DCPL2 28 V (AE), PicoScope on USB", "10 / 15 W"),
+        ("Mean Well HRP-600-24 -> F1 20 A -> K1, K2 (a pole a zone) -> SSR1/SSR2 -> 8 x 50 W (T3)",
+         "188 / 455 W"),
+        ("24 V 10 A CTRL supply -> G9SE, SOLO x2, CN708, K1-K4, valves, AO3000, OX-6 x2, lamps, fan, LEDs [UPS]",
+         "70 / 140 W"),
+        ("Zaber PS14S-48V37 48 V -> X-VSR20A -> X-LSM100B (power on the M8 chain) [UPS]", "20 / 70 W"),
+        ("Pi 5 27 W supply (MCC 134, MCC 128, camera, RS-485) [UPS]", "10 / 27 W"),
+        ("LDS12B (photodiode), DCPL2 28 V (AE), PicoScope on USB [UPS, shed at a cut]", "10 / 15 W"),
     ]
     for i, (t, p) in enumerate(loads):
         yy = 12.4 - i * 1.05
@@ -185,23 +193,28 @@ def single_line():
         ax.text(22.8, yy + 0.42, p, fontsize=7.5, va="center")
         arrow(ax, (5.5, 9.6), (7.0, yy + 0.42), RED, "", lw=1.0)
     ax.text(22.8, 13.45, "typical / max", fontsize=7.5, color=GREY)
-    # #493: the building-water loop L10w is counted, so its pump takes a receptacle (F); the chiller (C) is the fallback
-    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (only if Facilities\nrefuses the building-water loop)\n120 V, 20 A, dedicated",
+    # Under the $35,000 cap (budget-35k) the chiller (C) is in the now build; the building-water loop L10w and its
+    # pump (F) wait for Facilities and a later budget
+    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (now: the chiller)\n120 V, 20 A, dedicated\n(requested 2026-12-17)",
         fc="#fde0dd", fs=8)
-    box(ax, 7.0, 3.85, 9.5, 1.2, "chiller TEYU CW-6000DN, 3.14 kW cooling (L10, at 0):\n~0.8 kW typical (estimate), "
-        "up to 17.4 A at 110 V", fc="#fff5eb", fs=8)
+    box(ax, 7.0, 3.85, 9.5, 1.2, "chiller TEYU CW-6000DN, 3.14 kW cooling (now):\n~0.8 kW typical "
+        "(estimate), up to 17.4 A at 110 V", fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 4.45), (7.0, 4.45), RED, "", lw=1.6)
-    box(ax, 0.3, 1.3, 5.2, 1.9, "Circuit F\nany 120 V receptacle with\n5 A to spare, not B", fc="#fde0dd", fs=8)
-    box(ax, 7.0, 1.65, 9.5, 1.2, "building-water loop's pump (L10w; Procon 803, 1/4 hp):\n~325 W typical (estimate), "
-        "5.0 A at 115 V", fc="#fff5eb", fs=8)
+    box(ax, 0.3, 1.3, 5.2, 1.9, "Circuit F (later, with the loop)\nany 120 V receptacle with\n5 A to spare, not B",
+        fc="#f0f0f0", fs=8)
+    box(ax, 7.0, 1.65, 9.5, 1.2, "building-water loop's pump (L10w, later; Procon 803, 1/4 hp):\n~325 W typical "
+        "(estimate), 5.0 A at 115 V", fc="#f0f0f0", fs=8)
     arrow(ax, (5.5, 2.25), (7.0, 2.25), RED, "", lw=1.6)
     box(ax, 17.5, 2.6, 12.2, 2.4, "Door sign (#412): any 120 V receptacle by the strip doors -> door-sign box\n(F2 1 A, K5 NO; "
         "K5's coil on the G9SE's X1) -> Thorlabs LSS10 lit sign, 8-15 W\nlit only while the safety outputs are closed; "
         "its interlock relay -> Pi SIGN_LIT", fc="#fde0dd", fs=7.5)
-    ax.text(0.3, 0.1, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V 20 A), "
-            "F (5 A, not B); C only if Facilities refuses the loop; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
-            "inrush coordination (LRS-350-24 cold start 60 A; the laser's inrush is not published), earth leakage, "
-            "available fault current.", fontsize=7.5, color=GREY, va="bottom")
+    ax.text(0.3, 0.1, "Room must provide: A (208 V 1-phase, 20 A 2-pole, dedicated, lockable disconnect within reach; "
+            "Facilities, 2026-12-17), B (120 V: a 15 A "
+            "receptacle or a 20 A circuit; Q1 15 A), C (120 V 20 A, dedicated: the chiller, now); F (5 A, not B) only with "
+            "the loop, later; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\n[UPS]: on the controls' "
+            "UPS once it is bought (later; install/ups.md). Inrush coordination, "
+            "earth leakage (about 2.4 mA on B, 2.9 mA with the UPS) and available fault current (2.2 kA at most, estimate): "
+            "install/power.md; the laser's inrush is not published.", fontsize=7.5, color=GREY, va="bottom")
     return fig
 
 

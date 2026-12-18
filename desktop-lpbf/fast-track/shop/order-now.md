@@ -14,8 +14,8 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $34,001 of hardware, $34,951 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,946, waits for a later budget.
+- **All of it: $33,979 of hardware, $34,929 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,937, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
@@ -59,11 +59,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,766 | $14,987 |
-| soon | 59 | $18,925 | $12,564 |
-| wait | 17 | $17,225 | $2,513 |
+| now | 23 | $22,766 | $15,031 |
+| soon | 59 | $18,925 | $12,559 |
+| wait | 17 | $17,225 | $2,597 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,916** | **$30,064** |
+| **total** | **100** | **$58,916** | **$30,188** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -73,7 +73,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | G1b | Argon regulator and flowmeter for 86 L/min | now | buy now | $362 | $0 |  |
 | G5 | Trace O2 analyzer | now | buy now | $650 | $0 |  |
 | H2 | Heater control | now | not ordered for FT-1: FT-0's heater supply; FT-1 uses H2b | $0 | $0 |  |
-| H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) | $1,297 | $0 |  |
+| H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) + 10 AWG lead, HRP-600-24 to F1; F1 heater-bus breaker, Eaton FAZ-B20-1-NA-L-SP | $1,341 | $0 |  |
 | H5 | Second heater zone (plate and well block controlled apart) | now | not ordered for FT-1: counted in H2b's rows (the second zone's controller, SSR and heat sink) | $0 | $0 |  |
 | L1 | 400 W single-mode CW fiber laser, 1070 nm | now | buy now | $2,400 | $0 |  |
 | L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W,  | now | buy now | $1,286 | $0 |  |
@@ -103,7 +103,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V sup | soon | buy now | $192 | $0 |  |
 | C3 | Pi I/O node | soon | buy now | $691 | $0 |  |
 | C4 | K3, K4 | soon | buy now | $200 | $0 |  |
-| C6 | Control cabinet | soon | buy now (bulk wire from PSC stock) | $2,351 | $0 |  |
+| C6 | Control cabinet | soon | buy now (bulk wire from PSC stock) + Laser supply plug, NEMA L6-20P locking, 20 A 250; Portable cord SJOOW 12/3 (Helukabel, 300 V), 20 ; Q1 main breaker, Eaton FAZ-C15-2-NA-L (240 VAC); Q2 and Q3 breakers, Eaton FAZ-C6-1-NA-L-SP (240  | $2,347 | $0 |  |
 | C6b | Cabinet fixes (#408) | soon | buy now | $3 | $0 |  |
 | C7 | Thermocouple extensions | soon | later | $0 | $53 | after first coupons |
 | E4 | Scan-head frame, 80/20 | soon | buy now | $448 | $0 |  |
@@ -156,7 +156,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | G3b | FT-1T3's gas plumbing | wait | buy now | $1,289 | $0 |  |
 | G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar  | wait | later | $0 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
 | H4b | Four more ceramic standoffs under the T3 block | wait | not ordered for FT-1: covered by H4's rod: one 5/16 x 6 in. Macor rod makes both blocks' standoffs (bom-full B0181) | $0 | $0 |  |
-| L10w | Building chilled-water loop in place of L10 for a water-cool | wait | substitute now (see the added lines); this row later | $0 | $3,472 | if Facilities approves the tie-in and a later budget pays for it |
+| L10w | Building chilled-water loop in place of L10 for a water-cool | wait | substitute now (see the added lines); this row later | $9 | $3,463 | if Facilities approves the tie-in and a later budget pays for it |
 | M3 | Moving hopper and blade | wait | buy now | $151 | $0 |  |
 | MON1b | 8 mm C-mount lens for the layer camera on FT-1's 112 x 51 pl | wait | later | $0 | $176 | after first coupons |
 | MON5 | Acoustic emission | wait | later | $0 | $1,015 | after first coupons |
@@ -166,7 +166,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S28 | Eyewash | wait | later | $0 | $250 | if EHS asks |
 | S3 | Class D extinguisher | wait | already in the lab | $0 | $0 | never (unless EHS wants a second unit at the bench) |
 | S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  |
-| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,199 | $0 |  |
+| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,274 | $0 |  |
 <!-- END budget-35k -->
 
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own
