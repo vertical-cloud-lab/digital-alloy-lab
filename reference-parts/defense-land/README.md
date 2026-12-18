@@ -196,6 +196,23 @@ Three things the search found are left out:
 - the Royal Netherlands Army's screening of Fennek, Boxer and jeep parts for its Mali base, whose 14 suitable parts
   were assessed for a polymer printer.
 
+**Other countries, searched by hand (2026-12-18).** Web searches in Spanish, French, Italian and English found no
+named metal part for Spain, Japan, France, Italy, Poland or the Canadian Army:
+- **Spain:** General Dynamics' Santa Bárbara Sistemas opened a center for printing armored-vehicle spares at Alcalá
+  de Guadaíra (Seville) on November 5, 2026. A press column relays Infodefensa's figure of "más de 50 piezas
+  validadas" for the Leopardo 2E, Pizarro and Piranha, and a trade association note's metal and polymer components
+  from four printing techniques. It names no part and says it found no list of them
+  ([Autonocion, November 2026](https://www.autonocion.com/santa-barbara-impresion-3d-sevilla-repuestos-leopard-pizarro-piranha/)).
+  The Army's artillery maintenance depot in Valladolid (PCMAYMA) runs a Triditive AMCELL 1400 hybrid cell, which
+  has printed "varias piezas de repuesto, tanto en metal como en polímeros" for weapons, none of them named
+  ([3Dnatives, February 2022](https://www.3dnatives.com/es/ejercito-espanol-maquina-fabricacion-aditiva-010220222/));
+- **Japan:** the Ground Self-Defense Force bought SPEE3D's WarpSPEE3D and XSPEE3D cold spray printers in September
+  2023, for parts at the point of need; no part has been named
+  ([3DPrint.com, September 2023](https://3dprint.com/303335/japan-ground-self-defense-force-buys-spee3d-metal-3d-printers/));
+- **France:** the Army's printed VAB part is a washer-fluid reservoir from a farm of 60 FDM printers, all polymer
+  ([3Dnatives, December 2020](https://www.3dnatives.com/armee-terre-ferme-imprimantes-3d-141220203/));
+- **Italy, Poland and the Canadian Army:** only reviews and policy papers, with no part.
+
 **Vehicle programs and depots with no public part.** A last gap search on 2026-12-18 (`edison/vehicle-programs-gap/`,
 plus searches by hand) found no named metal AM part for any of these:
 - **US vehicles:** JLTV, AMPV, M109A7 Paladin, Stryker (beyond ARL's armor repair), FMTV, PLS, ACV, XM30, M10 Booker,
@@ -225,7 +242,13 @@ plus searches by hand) found no named metal AM part for any of these:
     stated ([Metal AM, April 2026](https://www.metal-am.com/2nd-marine-logistics-group-earns-am-education-award/));
   - container vent replacements printed by the 10th Mountain Division's 10th Brigade Support Battalion, with no
     material stated
-    ([3DPrint.com, October 2024](https://3dprint.com/313711/us-army-sends-digital-spares-to-soldiers-in-combat-sets-sights-on-expanding-tactical-edge-3d-printing-capabilities/)).
+    ([3DPrint.com, October 2024](https://3dprint.com/313711/us-army-sends-digital-spares-to-soldiers-in-combat-sets-sights-on-expanding-tactical-edge-3d-printing-capabilities/));
+  - DEVCOM Armaments Center's printing with 3rd Maintenance Battalion at Valiant Shield 2026: conductive-ink
+    circuits, flexible antennas, and a scanned "functional structural replacement" whose material is not stated
+    ([army.mil, July 2026](https://www.army.mil/article/294289));
+  - an AUSA panel of AMC, TACOM, GVSC, the 1st Armored Division's Iron Foundry and RIA-JMTC (October 2026). Its one
+    part, RIA-JMTC's 242 rear-axle bushing sleeves that returned 52 trucks to service, is not said to be printed
+    ([army.mil, October 2026](https://www.army.mil/article/296329)).
 
 Its only part-level finds were the two BAE Systems Hägglunds theses. The thesis text it retrieved showed that the 2022
 component was never built, so that row was dropped (see above). The 2026 spare was built, and its row now carries the
