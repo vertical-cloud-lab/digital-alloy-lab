@@ -501,7 +501,7 @@ def done_lists(summ, st, os_, gs, rec) -> list[str]:
     ]
     if os_:
         out.append(f"- **The order rows:** [`order-rows.md`](order-rows.md), {os_['rows']} rows following PR 466's shop plan "
-                   "and order list, checked against the order list's 100 rows.")
+                   f"and order list, checked against the order list's {os_.get('order_list_rows', 100)} rows.")
     if gs:
         out.append(f"- **The every-step video's gaps (PR 477, chapter 3):** all {gs['empty_made_part_holes']} empty holes "
                    f"resolved one by one, and its {gs['ch3_banners']} gaps answered ([`gaps.md`](gaps.md)). 4 screws were "

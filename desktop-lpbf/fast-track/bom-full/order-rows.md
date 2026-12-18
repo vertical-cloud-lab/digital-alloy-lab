@@ -23,7 +23,7 @@ Notes:
 
 - Shop time follows the plan's hours: 116.1 h for the pieces made here and 33.1 h of bench work on the pieces bought outside, at $65/h. The BOM's shop route carries parts.csv's F2b + F2d instead ($12,379), which assume every piece is made here.
 - The plan's prices for the 38 pieces bought outside total $2,875; the BOM's outside route prices the same pieces at $3,420.
-- "not on the order list" means the row's parts.csv id isn't one of the order list's 100 rows: mostly the hardware the model adds beyond parts.csv's kits (`reconcile.md`), and shop time.
+- "not on the order list" means the row's parts.csv id isn't one of the order list's 112 rows: mostly the hardware the model adds beyond parts.csv's kits (`reconcile.md`), and shop time.
 - stock-services.csv:5 p-2254: only for pieces bought outside or not in FT-1 (MK-02c, MK-02d, MK-02i, MK-08c, MK-28c)
 - stock-services.csv:7 p-2320: only for pieces bought outside or not in FT-1 (MK-02e, MK-02j)
 - stock-services.csv:11 p-2299: only for pieces bought outside (MK-11a, MK-11b)
@@ -32,7 +32,7 @@ Notes:
 
 ## By the order list's rows
 
-Each of the order list's 100 rows, with the BOM rows that now fill it. The order list prices a kit row as one line; the BOM's rows give its contents (a BOM row that fills several order-list rows splits its cost evenly between them, and is listed above under the most urgent). The order list carries FT-0's own rows too (H2, G1, G10d, H2c, M4), which FT-1 doesn't order, and H4b, whose second Macor rod FT-1 doesn't need (one rod makes all 8 standoffs).
+Each of the order list's 112 rows, with the BOM rows that now fill it. The order list prices a kit row as one line; the BOM's rows give its contents (a BOM row that fills several order-list rows splits its cost evenly between them, and is listed above under the most urgent). The order list carries FT-0's own rows too (H2, G1, G10d, H2c, M4), which FT-1 doesn't order, and H4b, whose second Macor rod FT-1 doesn't need (one rod makes all 8 standoffs).
 
 | id | item | group | via | order list | BOM rows | BOM |
 |---|---|---|---|---:|---:|---:|
