@@ -15,6 +15,21 @@ nickel alloy and stainless steel (the nickel and steel work), and aluminum (FT-1
 alloy work). Large propellers and crane hooks are the field's most visible printed parts, but they are wire-arc
 builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they stay in the catalog as context.
 
+## At a glance
+
+| | 1. CuNi seawater fittings for submarines | 2. Valve bodies that replace sand castings | 3. Aluminum sustainment parts |
+|---|---|---|---|
+| **Lead parts** | 2-inch CuNi tailpiece, the first printed SUBSAFE Level I part (shipped Oct 2026); SSN 802 deck drain; Seawolf flushing-water PRV body | Marotta MV286A chilled-water valve body (IN625, USS *Sampson*, the first printed parts with NSNs); Valland compact DBB valve (super duplex, offshore) | ventilation diffusers (USS *Nevada*, USS *Kentucky*); phone cap and air test fitting printed aboard USS *San Diego* |
+| **Buyers** | the Navy's submarine and maritime industrial base offices and its AM center in Danville; Electric Boat, Newport News and the four public yards; module builders; valve makers that print for the Navy | Navy program offices and fleet maintenance, DLA once a body has an NSN; Navy and offshore valve makers; offshore operators with obsolete valves | submarine and surface maintenance activities, ships with printers aboard, Marine Corps depots, allied navies |
+| **Volume a year** (estimate) | about 100 to 300 parts for new boats, plus a similar number of repair spares | tens to low hundreds of bodies in the surface fleet, plus a similar number offshore | a few hundred to a few thousand small parts |
+| **Price each** (estimate) | $2,000 to $20,000 (more for valve bodies) | $3,000 to $15,000 | $300 to $3,000 |
+| **Cited demand signal** | castings take about 17 months, printed tailpieces under five weeks; PPD 802-8436658 (Aug 2026) opens cast-to-printed substitution | the printed body cut a 29-week lead time by 70 % and passed shock and vibration tests | a 40-week quote replaced by a part delivered in 19 days; ten diffusers were "the first significant Navy procurement of metal additive parts" |
+| **New alloy would** | widen the supplier base: a CuNi 70/30 or 90/10 powder and process that meet the existing specification and print dense at modest laser power | cut cost against IN625: super duplex, Ni-Cu or titanium bodies for seawater; NACE-compliant nickel alloys for sour gas | let printed aluminum go where AlSi10Mg is not accepted: an Al-Mg(-Sc/Zr) alloy with 5xxx seawater resistance |
+| **Faster qualification would** | qualify a family of fittings once (one alloy, one wall range) instead of part by part | qualify a body family on one twin-campaign data package | keep printers aboard and ashore consistent; approval is already local |
+| **Lab fit** | atomizer CuNi powder; full-size FT-1 slabs of the tailpiece, deck drain and PRV body (T3) | the nickel work (IN625, IN718) and 316L, FT-1's second powder; full-size slabs of the MV286A, Valland and PRV bodies (T3) | AlSi10Mg is FT-1's first powder; whole parts at 0.75x to 0.93x; atomizer for Al-Mg-Sc/Zr |
+
+Volumes and prices marked estimate are ours, with the reasoning in each section; the rest are cited there.
+
 ---
 
 ## 1. Copper-nickel seawater fittings for submarines (deck drains, flanges, tailpieces, valve bodies)
