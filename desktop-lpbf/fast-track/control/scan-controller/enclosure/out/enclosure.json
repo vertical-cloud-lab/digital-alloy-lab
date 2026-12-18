@@ -1,0 +1,496 @@
+{
+ "what": "FT-1 scan controller enclosure (issue 551). Box frame: origin at the box's outside bottom center, +x along its length, connector wall at y = -59.75, +z up. Labels: drawing (Hammond data sheet), KiCad model, plan (kicad/design.py), est.",
+ "chosen": {
+  "model": "Hammond 1590D, natural finish",
+  "hood": "bent 1.5 mm 5052 hood with M16 glands over the pluggable terminals",
+  "why": "see README.md"
+ },
+ "outside_mm": {
+  "L": 187.75,
+  "W": 119.5,
+  "H": 56.0,
+  "basis": "drawing",
+  "front_projection_hood_and_glands": 55.5,
+  "front_projection_basis": "hood 32 (est.) + M16 gland 23.5 (gland drawing)",
+  "envelope_x": [
+   -101.875,
+   93.875
+  ],
+  "envelope_y": [
+   -115.25,
+   59.75
+  ],
+  "envelope_z": [
+   0.0,
+   58.4
+  ]
+ },
+ "inside_mm": {
+  "L_floor": 178.86,
+  "W_floor": 111.61,
+  "L_rim": 183.25,
+  "W_rim": 115.0,
+  "H": 51.0,
+  "clear_between_mid_bosses": 100.11,
+  "basis": "drawing"
+ },
+ "wall_mm": {
+  "floor": 2.5,
+  "lid_plate": 1.9,
+  "long_wall_at_floor": 3.95,
+  "long_wall_at_rim": 2.25,
+  "end_wall_at_floor": 4.44,
+  "end_wall_at_rim": 2.25,
+  "basis": "drawing (outside taken straight: est.)"
+ },
+ "material": "die-cast aluminum, natural finish (Hammond: diecast aluminum alloy; A380 class, est.)",
+ "conductivity_S_per_m": {
+  "value": 14000000.0,
+  "range": [
+   12000000.0,
+   16000000.0
+  ],
+  "basis": "21-27 % IACS for A380/ADC12 (published); the fields model uses 1.4e7"
+ },
+ "thermal": {
+  "board_power_W": {
+   "typ": 1.5,
+   "max": 2.2,
+   "basis": "design/spec.md (estimate)"
+  },
+  "outside_area_cm2": 793.0,
+  "emissivity_natural_diecast": {
+   "value": 0.1,
+   "basis": "est."
+  },
+  "standoffs": "4 x M3 x 8 brass hex (5.5 AF) to the 2.5 mm floor",
+  "floor_contact": "the box sits on its floor (bench) or is screwed by it to the cabinet's back panel (4 x M4)",
+  "board_top_z": 12.1,
+  "board_bottom_z": 10.5,
+  "lid_underside_z": 52.0
+ },
+ "mass_g": {
+  "model": {
+   "body": 443.4,
+   "lid": 121.6,
+   "hood": 37.9
+  },
+  "total_est": 723.0,
+  "basis": "model volumes x 2.74 g/cm3 (A380) or 2.68 (5052); total adds glands, screws and standoffs (est. 120 g), not the board"
+ },
+ "board": {
+  "w": 166.0,
+  "h": 100.0,
+  "standoff": 8.0,
+  "bottom_z": 10.5,
+  "top_z": 12.1,
+  "gap_to_front_wall": 1.0,
+  "kicad_to_box": "box_x = x - 83.0;  box_y = -55.12 + (100.0 - y)",
+  "source": "KiCad STEP of the routed board, kicad/out/scan-controller.step.zip; PS1 and PS2 as 11.6 x 6.0 x 10.16 boxes (no solid in the STEP; est.)",
+  "placed_per": "kicad/design.py + kicad/out/placement.json + design/board_spec.json"
+ },
+ "openings": {
+  "J2": {
+   "kind": "dsub",
+   "x": -46.0,
+   "z": 18.35,
+   "top": 41.0,
+   "h": 11.0,
+   "holes_cc": 47.04,
+   "hole_d": 3.2,
+   "what": "DB-25 female, right angle (CONNFLY DS1037-25FNAKT74-0CC)",
+   "label": "XY2-100 HEAD"
+  },
+  "J3": {
+   "kind": "term",
+   "x": 16.0,
+   "z": 16.27,
+   "w": 18.6,
+   "h": 11.0,
+   "what": "4-pin 3.81 mm pluggable header, right angle (KF2EDGR-3.81-4P)",
+   "label": "LASER",
+   "gland": "EMC"
+  },
+  "J4": {
+   "kind": "term",
+   "x": 45.5,
+   "z": 16.27,
+   "w": 22.4,
+   "h": 11.0,
+   "what": "5-pin 3.81 mm pluggable header, right angle (KF2EDGR-3.81-5P)",
+   "label": "STATUS IN",
+   "gland": "EMC"
+  },
+  "J1": {
+   "kind": "term",
+   "x": 67.5,
+   "z": 16.8,
+   "w": 14.2,
+   "h": 11.0,
+   "what": "2-pin 5.08 mm pluggable header, right angle (KF2EDGR-5.08-2P)",
+   "label": "24 V",
+   "gland": "nylon"
+  },
+  "USB": {
+   "kind": "usb",
+   "wall": "right end (+x)",
+   "y": 29.38,
+   "z": 14.3,
+   "w": 12.0,
+   "h": 9.0,
+   "what": "Pico 2 micro-USB: a cable with a slim micro-B overmold (11 x 8 or less, straight for 10 mm or more) reaches the receptacle 10.9 mm in. A panel-mount extension's straight male plug does not fit the 6.9 mm inside"
+  }
+ },
+ "spot_face_dsub": {
+  "w": 62.0,
+  "h": 18.0,
+  "depth": 2.0,
+  "r": 2.0,
+  "note": "outside, so the jack posts and the mating plug's shell see a ~1.4 mm wall"
+ },
+ "hood": {
+  "t": 1.5,
+  "depth": 32.0,
+  "z0": 4.0,
+  "z1": 36.0,
+  "tab": 10.0,
+  "gland_z": 20.0,
+  "gland_hole": 16.3,
+  "x": [
+   1.3,
+   82.2
+  ],
+  "screws_x": [
+   7.3,
+   41.75,
+   76.2
+  ],
+  "glands": "M16 x 1.5: EMC brass for LASER and STATUS IN (cable 4-9 mm), nylon for 24 V (5-10 mm)",
+  "gasket": "conductive fabric-over-foam on the rear edges (est.)"
+ },
+ "ground_stud": {
+  "x": -78.0,
+  "z": 40.0,
+  "d": 5.0,
+  "L": 20.0,
+  "wall": "front",
+  "note": "M5, star washers both sides, 4 mm2 green/yellow to PE"
+ },
+ "floor_mounting_holes": {
+  "xy": [
+   [
+    -60.0,
+    -25.0
+   ],
+   [
+    -60.0,
+    25.0
+   ],
+   [
+    60.0,
+    -25.0
+   ],
+   [
+    60.0,
+    25.0
+   ]
+  ],
+  "d": 4.5,
+  "screws": "M4 x 12 pan head from inside, before the board"
+ },
+ "ethernet_knockout": {
+  "y": 25.0,
+  "z": 30.0,
+  "w": 16.5,
+  "h": 14.0,
+  "wall": "left end (-x)",
+  "note": "engraved outline; drilled only with the W5500 module"
+ },
+ "board_requests": {
+  "status": "all adopted in kicad/design.py and the routed board (2026-12-17)",
+  "dsub": "flange front face on the wall's inside: pin row 1 at board y = 87.9 (KiCad model: flange front 13.1 mm in front of pin row 1)",
+  "headers": "mating faces at the board edge: J3, J4 pins at y 92.0, J1 at y 90.0 (KiCad models: 8.0 and 10.0)",
+  "notch": "R6.0: clears the drawing's boss by 0.73 mm (R5.5 left 0.24)"
+ },
+ "fit_checks": {
+  "clash_mm3": [],
+  "touching": [],
+  "checked_by_boolean": 3,
+  "notch_to_front_middle_boss_mm": 0.73,
+  "board_side_to_corner_bosses_mm": 1.06,
+  "board_side_to_end_walls_mm": 6.77,
+  "board_back_to_back_middle_boss_mm": 5.18,
+  "tallest_part_top_z": 24.6,
+  "clearance_tallest_part_to_lid_lip_mm": 27.4,
+  "usb_receptacle_to_outer_face_mm": 10.88,
+  "dsub_wall_at_spot_face_mm": 1.42,
+  "front_wall_at_hood_screws_mm": 2.68,
+  "front_wall_at_ground_stud_mm": 2.71,
+  "connectors": {
+   "J2": {
+    "part": "J2",
+    "distance_to_box_body_mm": 0.0,
+    "overlap_with_box_body_mm3": 0.0,
+    "wall_inside_y_at_center": -56.33,
+    "shell_front_y": -62.16,
+    "wall_outside_y": -59.75,
+    "shell_out_of_spot_face_mm": 4.41,
+    "shell_x": [
+     -65.06,
+     -26.94
+    ],
+    "shell_z": [
+     14.29,
+     22.4
+    ],
+    "cutout_top_w": 41.0,
+    "cutout_bottom_w": 37.12,
+    "cutout_z": [
+     12.85,
+     23.85
+    ],
+    "center_offset_x_mm": 0.0,
+    "center_offset_z_mm": -0.01,
+    "margin_side_at_top_mm": 1.44,
+    "margin_top_bottom_mm": [
+     1.45,
+     1.44
+    ]
+   },
+   "J3": {
+    "part": "J3",
+    "distance_to_box_body_mm": 1.4,
+    "overlap_with_box_body_mm3": 0.0,
+    "mating_face_y": -55.12,
+    "board_edge_y": -55.12,
+    "face_to_wall_inside_mm": 1.14,
+    "part_x": [
+     7.68,
+     24.32
+    ],
+    "part_z_above_board": [
+     12.1,
+     19.64
+    ],
+    "cutout_x": [
+     6.7,
+     25.3
+    ],
+    "cutout_z": [
+     10.77,
+     21.77
+    ],
+    "center_offset_x_mm": 0.0,
+    "margin_left_right_mm": [
+     0.98,
+     0.98
+    ],
+    "margin_top_mm": 2.13
+   },
+   "J4": {
+    "part": "J4",
+    "distance_to_box_body_mm": 1.4,
+    "overlap_with_box_body_mm3": 0.0,
+    "mating_face_y": -55.12,
+    "board_edge_y": -55.12,
+    "face_to_wall_inside_mm": 1.14,
+    "part_x": [
+     35.28,
+     55.72
+    ],
+    "part_z_above_board": [
+     12.1,
+     19.64
+    ],
+    "cutout_x": [
+     34.3,
+     56.7
+    ],
+    "cutout_z": [
+     10.77,
+     21.77
+    ],
+    "center_offset_x_mm": 0.0,
+    "margin_left_right_mm": [
+     0.98,
+     0.98
+    ],
+    "margin_top_mm": 2.13
+   },
+   "J1": {
+    "part": "J1",
+    "distance_to_box_body_mm": 1.26,
+    "overlap_with_box_body_mm3": 0.0,
+    "mating_face_y": -55.12,
+    "board_edge_y": -55.12,
+    "face_to_wall_inside_mm": 1.15,
+    "part_x": [
+     61.42,
+     73.58
+    ],
+    "part_z_above_board": [
+     12.1,
+     20.7
+    ],
+    "cutout_x": [
+     60.4,
+     74.6
+    ],
+    "cutout_z": [
+     11.3,
+     22.3
+    ],
+    "center_offset_x_mm": 0.0,
+    "margin_left_right_mm": [
+     1.02,
+     1.02
+    ],
+    "margin_top_mm": 1.6
+   },
+   "USB": {
+    "part": "RaspberryPi_Pico",
+    "distance_to_box_body_mm": 7.29,
+    "overlap_with_box_body_mm3": 0.0,
+    "receptacle_face_x": 83.0,
+    "wall_outside_x": 93.875,
+    "receptacle_to_outside_face_mm": 10.88,
+    "receptacle_to_wall_inside_mm": 6.89,
+    "receptacle_y": [
+     25.38,
+     33.38
+    ],
+    "receptacle_z": [
+     13.2,
+     15.8
+    ],
+    "cutout_y": [
+     23.38,
+     35.38
+    ],
+    "cutout_z": [
+     9.8,
+     18.8
+    ],
+    "center_offset_y_mm": -0.0,
+    "center_offset_z_mm": 0.2
+   }
+  }
+ },
+ "placement": {
+  "recommended": "P3",
+  "positions": {
+   "P1": {
+    "label": "P1: in the cabinet, rail B's free right end (beside the Pi node)",
+    "placed": true,
+    "origin": [
+     448.0,
+     270.0,
+     445.0
+    ],
+    "box_x_in_world": [
+     0,
+     1,
+     0
+    ],
+    "box_z_in_world": [
+     1,
+     0,
+     0
+    ],
+    "clashes": 28,
+    "nearest": [
+     {
+      "part": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Wiring duct, between rails B and C",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Wiring duct, vertical (field cables)",
+      "clearance_mm": 0.0
+     }
+    ]
+   },
+   "P2": {
+    "label": "P2: in the cabinet, back panel low right (by the mains terminals, rail D)",
+    "placed": false,
+    "origin": null,
+    "box_x_in_world": null,
+    "box_z_in_world": null,
+    "clashes": 0,
+    "nearest": []
+   },
+   "P3": {
+    "label": "P3: on the bench where the PC tower stood (under the cabinet, outside it)",
+    "placed": true,
+    "origin": [
+     547.0,
+     154.0,
+     -272.6
+    ],
+    "box_x_in_world": [
+     -1,
+     0,
+     0
+    ],
+    "box_z_in_world": [
+     0,
+     0,
+     1
+    ],
+    "clashes": 0,
+    "nearest": [
+     {
+      "part": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+      "clearance_mm": 49.4
+     },
+     {
+      "part": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+      "clearance_mm": 55.0
+     }
+    ]
+   },
+   "P4": {
+    "label": "P4: on the gantry's back cross-beam, by the scan head (shortest DB-25)",
+    "placed": true,
+    "origin": [
+     -60.0,
+     193.0,
+     470.0
+    ],
+    "box_x_in_world": [
+     -1,
+     0,
+     0
+    ],
+    "box_z_in_world": [
+     0,
+     1,
+     0
+    ],
+    "clashes": 2,
+    "nearest": [
+     {
+      "part": "Gantry cross-beam (clamped at the head height)",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+      "clearance_mm": 0.0
+     },
+     {
+      "part": "Head-plate top flange on both cross-beams (MK-09)",
+      "clearance_mm": 0.0
+     }
+    ]
+   }
+  },
+  "detail": "out/placement.json"
+ }
+}
