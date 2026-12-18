@@ -167,7 +167,8 @@ part = Part(
 4. Two rings of fifteen blind holes in the back face stand in for the optimized hub; they remove {100 * saving:.0f}% of the solid model's mass (S1 reports
    almost 30% for the real optimization, which also reshaped the shroud and vane roots).
 """,
-    section_suggestion="an 11 mm slab of the rim at full size on T3: hub disc, shroud and two vane passages at the 31 mm exit",
+    section_suggestion="print/rim-window-11mm, an 11 x 108 x 47 mm slab just inside the rim at full size on T3: hub disc, two "
+                       "vanes and the shroud over the 31 mm exit",
     print_note="""
 The impeller (390 mm) is far beyond FT-1, which S1's own build (an EOS M400, 400 mm cube, disk at about 45 deg) shows is a
 big-machine part. A full-size slab of the rim with the hub disc, two vanes and the shroud over the 31 mm exit fits T3 lying

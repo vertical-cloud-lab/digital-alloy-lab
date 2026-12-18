@@ -1,7 +1,7 @@
 slug: baker-hughes-am-centrifugal-compressor-impeller
 part: Baker Hughes topology-optimized closed 3D centrifugal-compressor impeller (IN718, LPBF, EOS M400)
 catalog_id: baker-hughes-am-centrifugal-compressor-impeller
-generated_utc: '2026-12-18T10:57:27Z'
+generated_utc: '2026-12-18T11:50:32Z'
 fidelity:
   grade: C
   reason: S1 (Meli et al., CC BY 4.0, read in full) states the 390 mm diameter, 15 vanes, 15,120 rpm and the 0.16
@@ -175,5 +175,5 @@ files:
   step: baker-hughes-am-centrifugal-compressor-impeller.step
   stl: baker-hughes-am-centrifugal-compressor-impeller.stl
   render: render.png
-section_suggestion: 'an 11 mm slab of the rim at full size on T3: hub disc, shroud and two vane passages at the
-  31 mm exit'
+section_suggestion: 'print/rim-window-11mm, an 11 x 108 x 47 mm slab just inside the rim at full size on T3: hub
+  disc, two vanes and the shroud over the 31 mm exit'

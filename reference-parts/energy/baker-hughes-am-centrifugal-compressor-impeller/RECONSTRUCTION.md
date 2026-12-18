@@ -75,7 +75,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0918 (up axis z, height 126.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0533 (up axis z, height 126.0 mm)
 - Fine features: smallest wall 0.367 mm at 0.0918 scale: near FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: an 11 mm slab of the rim at full size on T3: hub disc, shroud and two vane passages at the 31 mm exit
+- Full-size section that fits: print/rim-window-11mm, an 11 x 108 x 47 mm slab just inside the rim at full size on T3: hub disc, two vanes and the shroud over the 31 mm exit
 
 ## Printing it on FT-1
 
