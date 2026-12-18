@@ -106,6 +106,16 @@ SECTIONS = {
          "the outer cap of the three-turn coil with the three 18 mm aperture bosses and their radiating slots; print "
          "it cap-down"),
     ],
+    "w7x-lpbf-cucrzr-target-module-heat-sink": [
+        ("skin-and-channels-11mm", "box", dict(x0=-50, x1=50, y0=-23.5, y1=23.5, z0=15.5, z1=26.5), 1.0,
+         "the top 11 mm of the 146 x 57 x 26 mm heat sink, full size: eleven 3 mm channels at 5 mm pitch under a 2 mm "
+         "skin, opened at both cut ends so the powder can come out; print it face up, channels horizontal"),
+    ],
+    "dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror": [
+        ("center-slab", "box", dict(x0=-50, x1=50, y0=-22.5, y1=22.5, z0=-0.5, z1=7.5), 1.0,
+         "a 100 x 45 mm slab of the 7.5 mm mirror plate across the center, full size: the spiral's half-circular 7 mm "
+         "channel crossings 1.5 mm under the face and the central inlet; print it face down"),
+    ],
 }
 
 

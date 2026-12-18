@@ -1,12 +1,13 @@
 slug: w7x-lpbf-cucrzr-target-module-heat-sink
-part: 'W7-X tungsten divertor: single-piece LPBF CuCrZr target-module heat sink with integrated manifold (280 mm
-  mock-up)'
+part: 'W7-X tungsten divertor: small-scale LPBF CuCrZr heat sink with the target module''s cooling design (146 x
+  57 x 26 mm, JUDITH-2 tested)'
 catalog_id: w7x-lpbf-cucrzr-target-module-heat-sink
-generated_utc: '2026-12-17T22:33:12Z'
+generated_utc: '2026-12-18T02:57:30Z'
 fidelity:
-  grade: D
-  reason: the 280 x 280 mm mock-up size, the ~50 mm module thickness and the one-inlet/one-outlet integrated manifold
-    are stated (S1, S2); channel layout, thickness split and ports are plausible.
+  grade: C
+  reason: the 146 x 57 x 26 mm envelope, the 2.6-4 mm channel diameter and the 5 mm channel pitch are stated in
+    S1's text; the channel direction and integrated manifold follow S1 fig. 1's sketch of the full module; header,
+    skin and port sizes are estimated.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -14,135 +15,141 @@ material: CuCrZr
 sources:
   S1:
     title: Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor
-      (IAEA FEC 2025 synopsis)
-    org: CEA IRFM, IPP, FZJ, F4E and partners
+      (IAEA FEC 2025 pre-print, IAEA-CN-316/3023)
+    org: CEA IRFM, CEA LITEN, IPP, FZJ, F4E and partners
     date: '2025'
     url: https://conferences.iaea.org/event/392/contributions/35734/
     license: copyrighted, cited only
-    used_for: single CuCrZr heat sink with integrated manifold, one inlet and one outlet; ~1 mm Cu interlayer; 10
-      MW/m2; fig. 2 AM mock-up
+    used_for: 'sec. 2.1: single CuCrZr heat sink with integrated manifold, one inlet and one outlet; parallel circular
+      channels, one every 5 mm toroidally, 2.6 to 4 mm diameter; 1 l/s per 100 mm toroidal length, 10 bar static,
+      pressure drop under 15 bar; fig. 1 sketch of the module (about 0.4 x 0.6 m x 50 mm); sec. 2.3: small-scale
+      LPBF CuCrZr heat sinks 146 x 57 x 26 mm tested in JUDITH-2 (below 370 C at 10 MW/m2 and 0.5 l/s; 24 MW/m2
+      without CHF; 1.6 bar measured vs 1.7 bar modeled at 0.5 l/s); fig. 2 printed samples and heat sinks'
   S2:
     title: Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (slides)
     org: CEA IRFM for EUROfusion WPDIV
     date: '2024-10-15'
     url: https://conferences.iaea.org/event/381/contributions/32162/attachments/18250/30759/2024_10_IAEA%20LONG%20pulse_WPDIV_final_share.pdf
     license: copyrighted, cited only
-    used_for: module about 0.4 x 0.6 m x 50 mm; mock-up CuCrZr part 280 x 280 mm; 99.8 % dense
+    used_for: LPBF CuCrZr mock-up 280 x 280 mm; 99.8 % dense
 dimensions:
   len:
-    value: 280.0
+    value: 146.0
     unit: mm
-    source: 'S2: mock-up CuCrZr part 280 mm x 280 mm'
+    source: 'S1 sec. 2.3: small-scale heat sink 146 x 57 x 26 mm (length taken along the channels)'
     uncertainty: +-0
   wid:
-    value: 280.0
+    value: 57.0
     unit: mm
-    source: 'S2: mock-up CuCrZr part 280 mm x 280 mm'
+    source: 'S1 sec. 2.3: 57 mm (taken as the toroidal width: 0.5 l/s matches S1''s 1 l/s per 100 mm)'
     uncertainty: +-0
-  thk:
-    value: 40.0
+  hgt:
+    value: 26.0
     unit: mm
-    source: 'S2: full module about 50 mm thick including W armor and interlayer; heat sink taken as 40 mm (est.)'
-    uncertainty: +-10
-  ch_w:
-    value: 8.0
+    source: 'S1 sec. 2.3: 26 mm'
+    uncertainty: +-0
+  ch_d:
+    value: 3.0
     unit: mm
-    source: 'est.: rectangular channels under the plasma face'
-    uncertainty: +-3
-  ch_h:
-    value: 6.0
-    unit: mm
-    source: est.
-    uncertainty: +-3
+    source: 'S1 sec. 2.1: circular channels of 2.6 to 4 mm diameter (3.0 taken)'
+    uncertainty: +-0.7
   ch_pitch:
-    value: 14.0
-    unit: mm
-    source: 'est.: 19 channels across the 280 mm width'
-    uncertainty: +-4
-  ch_depth:
     value: 5.0
     unit: mm
-    source: 'est.: CuCrZr between channel roof and the plasma face (a 1 mm Cu interlayer and W cover go on top)'
+    source: 'S1 sec. 2.1: one channel every 5 mm in the toroidal direction'
+    uncertainty: +-0
+  ch_n:
+    value: 11.0
+    unit: count
+    source: 'est.: as many 5 mm pitches as fit the 57 mm width with 3.5 mm side walls'
+    uncertainty: +-1
+  skin:
+    value: 2.0
+    unit: mm
+    source: 'est.: CuCrZr between the heated face and the channel crowns (a W armor up to 4 mm and a ~1 mm Cu interlayer
+      go on top in the module, S1)'
+    uncertainty: +-1
+  hdr_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: transverse header at each end of the channel field (S1 fig. 1 shows the manifold inside the part)'
+    uncertainty: +-3
+  hdr_in:
+    value: 10.0
+    unit: mm
+    source: 'est.: header center inset from each end face'
+    uncertainty: +-3
+  port_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: inlet and outlet bores from the back face into the headers'
     uncertainty: +-2
-  man_w:
-    value: 24.0
+  stub_od:
+    value: 12.0
     unit: mm
-    source: 'est.: integrated inlet and outlet manifolds along two edges'
-    uncertainty: +-8
-  man_h:
-    value: 16.0
-    unit: mm
-    source: est.
-    uncertainty: +-6
-  port_od:
-    value: 28.0
-    unit: mm
-    source: 'est.: one inlet and one outlet connection on the back (S1)'
-    uncertainty: +-8
-  port_id:
+    source: 'est.: printed tube stubs, as on the samples in S1 fig. 2'
+    uncertainty: +-3
+  stub_len:
     value: 20.0
-    unit: mm
-    source: est.
-    uncertainty: +-6
-  port_len:
-    value: 30.0
     unit: mm
     source: est.
     uncertainty: +-10
 plausible_features:
-- 19 parallel rectangular channels between two edge manifolds
-- 40 mm heat-sink thickness
-- ports on the back face
+- 11 straight channels along the 146 mm length
+- one transverse header at each end, fed from the back
+- printed tube stubs on the back face
+- flat heated face (the module's face is curved toward the pumping gap, S1 fig. 1)
 pins_down:
-- one CuCrZr LPBF part per target module with the manifold inside, one inlet and one outlet (S1)
-- LPBF mock-up 280 x 280 mm, 99.8 % dense, helium-leak tight without HIP (S1, S2)
-- 10 MW/m2 steady-state design load; W or W95NiFe cover on a ~1 mm Cu interlayer (S1)
+- small-scale LPBF CuCrZr heat sinks 146 x 57 x 26 mm with the module's cooling design (S1)
+- parallel circular channels, one every 5 mm toroidally, 2.6-4 mm diameter (S1)
+- 'JUDITH-2: no damage, below 370 C at 10 MW/m2 and 0.5 l/s, 24 MW/m2 without critical heat flux; pressure drop
+  1.6 bar measured vs 1.7 bar modeled at 0.5 l/s (S1)'
 still_guessed:
-- the channel shape and count
-- the plasma-face shaping (the real target follows W7-X's 3D divertor surface)
-- the port positions
+- which way the channels run in the small sink
+- header and port layout
+- the channel depth under the face
 model:
   bbox_mm:
-  - 280.0
-  - 280.0
-  - 70.0
-  volume_mm3: 2790425.4
+  - 146.0
+  - 57.0
+  - 46.0
+  volume_mm3: 200939.3
   valid_solid: true
-  mass_g_in_original_material: 24806.9
-  mass_g_in_AlSi10Mg: 7450.4
-  stl_triangles: 1684
+  mass_g_in_original_material: 1786.4
+  mass_g_in_AlSi10Mg: 536.5
+  stl_triangles: 5892
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1571
+      scale: 0.2391
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 280.0
-      - 280.0
-      height_mm: 70.0
+      - 146.0
+      - 57.0
+      height_mm: 46.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0916
-      up_axis: z
-      footprint_dia_mm: 391.01
-      height_mm: 70.0
+      scale: 0.2389
+      up_axis: y
+      footprint_dia_mm: 149.83
+      height_mm: 57.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0536
-      up_axis: x
-      footprint_dia_mm: 282.84
-      height_mm: 280.0
+      scale: 0.1388
+      up_axis: y
+      footprint_dia_mm: 149.83
+      height_mm: 57.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.1571
+  best_scale: 0.2391
   fine_features:
-  - none flagged
-  verdict: does not fit full size; best is 0.157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest channel/hole 0.717 mm at 0.239 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.239x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: w7x-lpbf-cucrzr-target-module-heat-sink.step
   stl: w7x-lpbf-cucrzr-target-module-heat-sink.stl
   render: render.png
-section_suggestion: a 60 x 40 x 11 mm corner through the manifold and three channel inlets
+section_suggestion: a 100 x 45 x 11 mm slab of the top layer with the channel row

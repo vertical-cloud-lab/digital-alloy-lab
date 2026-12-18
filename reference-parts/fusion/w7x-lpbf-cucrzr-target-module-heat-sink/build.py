@@ -1,7 +1,10 @@
-"""Wendelstein 7-X next-generation divertor: single-piece LPBF CuCrZr heat sink of a tungsten-armored target module,
-with the manifold integrated so the module has one water inlet and one outlet. Modeled at the size of the 280 x 280 mm
-LPBF qualification mock-up (S2). Grade D: the envelope and the integrated-manifold layout are stated, the channel
-pattern, thicknesses and ports are plausible. Run with the CadQuery env: python build.py
+"""Wendelstein 7-X next-generation tungsten divertor: the small-scale LPBF CuCrZr heat sink (146 x 57 x 26 mm) that
+carries the target module's cooling design and was high-heat-flux tested in JUDITH-2: no damage, below 370 C at
+10 MW/m2 and 0.5 l/s, and taken to 24 MW/m2 without critical heat flux (S1). The full target module (about
+0.4 x 0.6 m x 50 mm) is one printed CuCrZr heat sink with the manifold inside and one inlet and one outlet (S1).
+Grade C: the envelope, the channel diameter (2.6-4 mm) and the 5 mm channel pitch are stated in S1's text; the channel
+direction and the integrated manifold follow S1 fig. 1's sketch of the full module; header and port sizes are estimated.
+Run with the CadQuery env: python build.py
 """
 import sys
 from pathlib import Path
@@ -13,73 +16,89 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Actively cooled plasma facing components design for W7-X and JT-60SA in support of the ITER divertor "
-           "(IAEA FEC 2025 synopsis)", "CEA IRFM, IPP, FZJ, F4E and partners", "2025",
+           "(IAEA FEC 2025 pre-print, IAEA-CN-316/3023)", "CEA IRFM, CEA LITEN, IPP, FZJ, F4E and partners", "2025",
            "https://conferences.iaea.org/event/392/contributions/35734/",
-           "copyrighted, cited only", "single CuCrZr heat sink with integrated manifold, one inlet and one outlet; ~1 mm Cu "
-           "interlayer; 10 MW/m2; fig. 2 AM mock-up"),
+           "copyrighted, cited only",
+           "sec. 2.1: single CuCrZr heat sink with integrated manifold, one inlet and one outlet; parallel circular "
+           "channels, one every 5 mm toroidally, 2.6 to 4 mm diameter; 1 l/s per 100 mm toroidal length, 10 bar static, "
+           "pressure drop under 15 bar; fig. 1 sketch of the module (about 0.4 x 0.6 m x 50 mm); sec. 2.3: small-scale "
+           "LPBF CuCrZr heat sinks 146 x 57 x 26 mm tested in JUDITH-2 (below 370 C at 10 MW/m2 and 0.5 l/s; 24 MW/m2 "
+           "without CHF; 1.6 bar measured vs 1.7 bar modeled at 0.5 l/s); fig. 2 printed samples and heat sinks"),
     Source("S2", "Technological developments for the W7-X and JT-60SA metallic actively cooled divertors (slides)",
            "CEA IRFM for EUROfusion WPDIV", "2024-10-15",
            "https://conferences.iaea.org/event/381/contributions/32162/attachments/18250/30759/2024_10_IAEA%20LONG%20pulse_WPDIV_final_share.pdf",
-           "copyrighted, cited only", "module about 0.4 x 0.6 m x 50 mm; mock-up CuCrZr part 280 x 280 mm; 99.8 % dense"),
+           "copyrighted, cited only", "LPBF CuCrZr mock-up 280 x 280 mm; 99.8 % dense"),
 ]
 d = {
-    "len": Dim(280.0, "S2: mock-up CuCrZr part 280 mm x 280 mm", "+-0"),
-    "wid": Dim(280.0, "S2: mock-up CuCrZr part 280 mm x 280 mm", "+-0"),
-    "thk": Dim(40.0, "S2: full module about 50 mm thick including W armor and interlayer; heat sink taken as 40 mm (est.)", "+-10"),
-    "ch_w": Dim(8.0, "est.: rectangular channels under the plasma face", "+-3"),
-    "ch_h": Dim(6.0, "est.", "+-3"),
-    "ch_pitch": Dim(14.0, "est.: 19 channels across the 280 mm width", "+-4"),
-    "ch_depth": Dim(5.0, "est.: CuCrZr between channel roof and the plasma face (a 1 mm Cu interlayer and W cover go on top)", "+-2"),
-    "man_w": Dim(24.0, "est.: integrated inlet and outlet manifolds along two edges", "+-8"),
-    "man_h": Dim(16.0, "est.", "+-6"),
-    "port_od": Dim(28.0, "est.: one inlet and one outlet connection on the back (S1)", "+-8"),
-    "port_id": Dim(20.0, "est.", "+-6"),
-    "port_len": Dim(30.0, "est.", "+-10"),
+    "len": Dim(146.0, "S1 sec. 2.3: small-scale heat sink 146 x 57 x 26 mm (length taken along the channels)", "+-0"),
+    "wid": Dim(57.0, "S1 sec. 2.3: 57 mm (taken as the toroidal width: 0.5 l/s matches S1's 1 l/s per 100 mm)", "+-0"),
+    "hgt": Dim(26.0, "S1 sec. 2.3: 26 mm", "+-0"),
+    "ch_d": Dim(3.0, "S1 sec. 2.1: circular channels of 2.6 to 4 mm diameter (3.0 taken)", "+-0.7"),
+    "ch_pitch": Dim(5.0, "S1 sec. 2.1: one channel every 5 mm in the toroidal direction", "+-0"),
+    "ch_n": Dim(11.0, "est.: as many 5 mm pitches as fit the 57 mm width with 3.5 mm side walls", "+-1", unit="count"),
+    "skin": Dim(2.0, "est.: CuCrZr between the heated face and the channel crowns (a W armor up to 4 mm and a ~1 mm Cu "
+                     "interlayer go on top in the module, S1)", "+-1"),
+    "hdr_d": Dim(9.0, "est.: transverse header at each end of the channel field (S1 fig. 1 shows the manifold inside "
+                      "the part)", "+-3"),
+    "hdr_in": Dim(10.0, "est.: header center inset from each end face", "+-3"),
+    "port_d": Dim(8.0, "est.: inlet and outlet bores from the back face into the headers", "+-2"),
+    "stub_od": Dim(12.0, "est.: printed tube stubs, as on the samples in S1 fig. 2", "+-3"),
+    "stub_len": Dim(20.0, "est.", "+-10"),
 }
-L, W, T = d["len"].value, d["wid"].value, d["thk"].value
-body = cq.Workplane("XY").box(L, W, T, centered=(True, True, False)).edges("|Z").fillet(6)
-mw, mh = d["man_w"].value, d["man_h"].value
-cw, chh, cp, cd = d["ch_w"].value, d["ch_h"].value, d["ch_pitch"].value, d["ch_depth"].value
-zc = T - cd - chh  # channel floor
-n = int((W - 2 * 20) / cp) + 1
-ys = [(-(n - 1) / 2 + i) * cp for i in range(n)]
-chan = None
-for y in ys:  # channels along x between the two manifolds
-    c = cq.Workplane("XY").box(L - 2 * 20 - 2 * mw + 8, cw, chh, centered=(True, True, False)).translate((0, y, zc))
-    chan = c if chan is None else chan.union(c)
-man_z = zc + chh - mh  # manifolds overlap the channel ends
-for sgn in (-1, 1):
-    m = cq.Workplane("XY").box(mw, W - 2 * 20, mh, centered=(True, True, False)).translate((sgn * (L / 2 - 20 - mw / 2), 0, man_z))
-    chan = chan.union(m)
-body = body.cut(chan)
-po, pi, pl = d["port_od"].value, d["port_id"].value, d["port_len"].value
-for sgn in (-1, 1):  # one inlet, one outlet on the back face, at opposite corners of the manifolds
-    x, y = sgn * (L / 2 - 20 - mw / 2), sgn * (W / 2 - 50)
-    body = body.union(cq.Workplane("XY").center(x, y).circle(po / 2).extrude(-pl))
-    body = body.cut(cq.Workplane("XY").workplane(offset=-pl - 1).center(x, y).circle(pi / 2).extrude(pl + 1 + man_z + 2))
+v = {k: x.value for k, x in d.items()}
+L, W, H = v["len"], v["wid"], v["hgt"]
+r = v["ch_d"] / 2
+z_ch = H - v["skin"] - r                       # channel axis height
+n = int(v["ch_n"])
+ys = [(-(n - 1) / 2 + i) * v["ch_pitch"] for i in range(n)]
+x_hdr = L / 2 - v["hdr_in"]
+z_hdr = z_ch - 1.5                             # headers sit a little lower so every channel opens into them
+
+body = cq.Workplane("XY").box(L, W, H, centered=(True, True, False)).edges("|Z").fillet(2.0)
+voids = None
+for y in ys:  # parallel channels along x, header to header
+    c = cq.Workplane("YZ").workplane(offset=-x_hdr).center(y, z_ch).circle(r).extrude(2 * x_hdr)
+    voids = c if voids is None else voids.union(c)
+span = ys[-1] - ys[0] + v["ch_d"] + 2.0
+for sx in (-1, 1):  # transverse headers (closed at both ends) and the ports from the back face
+    hdr = cq.Workplane("XY").add(cq.Solid.makeCylinder(v["hdr_d"] / 2, span, cq.Vector(sx * x_hdr, -span / 2, z_hdr),
+                                                       cq.Vector(0, 1, 0)))
+    voids = voids.union(hdr)
+    port = cq.Workplane("XY").workplane(offset=-v["stub_len"] - 1).center(sx * x_hdr, 0) \
+        .circle(v["port_d"] / 2).extrude(v["stub_len"] + 1 + z_hdr)
+    voids = voids.union(port)
+    stub = cq.Workplane("XY").center(sx * x_hdr, 0).circle(v["stub_od"] / 2).extrude(-v["stub_len"])
+    body = body.union(stub)
+body = body.cut(voids)
 
 part = Part(
     slug="w7x-lpbf-cucrzr-target-module-heat-sink",
-    name="W7-X tungsten divertor: single-piece LPBF CuCrZr target-module heat sink with integrated manifold (280 mm mock-up)",
-    catalog_id="w7x-lpbf-cucrzr-target-module-heat-sink", material="CuCrZr", process="LPBF", grade="D",
-    grade_reason="the 280 x 280 mm mock-up size, the ~50 mm module thickness and the one-inlet/one-outlet integrated "
-                 "manifold are stated (S1, S2); channel layout, thickness split and ports are plausible.",
+    name="W7-X tungsten divertor: small-scale LPBF CuCrZr heat sink with the target module's cooling design "
+         "(146 x 57 x 26 mm, JUDITH-2 tested)",
+    catalog_id="w7x-lpbf-cucrzr-target-module-heat-sink", material="CuCrZr", process="LPBF", grade="C",
+    grade_reason="the 146 x 57 x 26 mm envelope, the 2.6-4 mm channel diameter and the 5 mm channel pitch are stated in "
+                 "S1's text; the channel direction and integrated manifold follow S1 fig. 1's sketch of the full module; "
+                 "header, skin and port sizes are estimated.",
     sources=S, dims=d,
-    plausible=["19 parallel rectangular channels between two edge manifolds", "40 mm heat-sink thickness",
-               "ports on the back face"],
-    pins_down=["one CuCrZr LPBF part per target module with the manifold inside, one inlet and one outlet (S1)",
-               "LPBF mock-up 280 x 280 mm, 99.8 % dense, helium-leak tight without HIP (S1, S2)",
-               "10 MW/m2 steady-state design load; W or W95NiFe cover on a ~1 mm Cu interlayer (S1)"],
-    still_guessed=["the channel shape and count", "the plasma-face shaping (the real target follows W7-X's 3D divertor "
-                   "surface)", "the port positions"],
-    min_wall=d["ch_depth"].value, min_hole=chh, section_axis="y", section_at=91.0,
-    method="Flat 280 x 280 mm CuCrZr plate with parallel channels fed from two integrated edge manifolds and one inlet and "
-           "one outlet port on the back, following S1's description (single heat sink, integrated manifold, two "
-           "connections). The W cover and the Cu interlayer go on the top face and are not modeled.",
-    print_note="Far larger than FT-1. Print a full-size corner coupon (about 60 x 40 x 11 mm) that cuts through the edge "
-               "manifold and three channel ends: it tests closed channels and the manifold roof without supports.",
-    section_suggestion="a 60 x 40 x 11 mm corner through the manifold and three channel inlets",
-    role="Water-cooled CuCrZr heat sink of a W7-X divertor target module, one printed part instead of many welded elements.",
+    plausible=["11 straight channels along the 146 mm length", "one transverse header at each end, fed from the back",
+               "printed tube stubs on the back face", "flat heated face (the module's face is curved toward the "
+               "pumping gap, S1 fig. 1)"],
+    pins_down=["small-scale LPBF CuCrZr heat sinks 146 x 57 x 26 mm with the module's cooling design (S1)",
+               "parallel circular channels, one every 5 mm toroidally, 2.6-4 mm diameter (S1)",
+               "JUDITH-2: no damage, below 370 C at 10 MW/m2 and 0.5 l/s, 24 MW/m2 without critical heat flux; "
+               "pressure drop 1.6 bar measured vs 1.7 bar modeled at 0.5 l/s (S1)"],
+    still_guessed=["which way the channels run in the small sink", "header and port layout",
+                   "the channel depth under the face"],
+    min_wall=min(v["skin"], v["ch_pitch"] - v["ch_d"]), min_hole=v["ch_d"], section_axis="y", section_at=0.0,
+    method="CuCrZr block 146 x 57 x 26 mm. Eleven 3 mm circular channels at 5 mm pitch run along the block, 2 mm under "
+           "the heated face, between two transverse 9 mm headers near the ends. The inlet and the outlet are 8 mm bores "
+           "from the back face into the headers, through printed tube stubs.",
+    print_note="Fits FT-1's T3 plate only scaled (146 mm long). Print a full-size 11 mm slab of the top layer (the 2 mm "
+               "skin over the 3 mm channels at 5 mm pitch), channels horizontal: it tests closed 3 mm channels and the "
+               "thin skin over them without supports.",
+    section_suggestion="a 100 x 45 x 11 mm slab of the top layer with the channel row",
+    role="Test article for the water-cooled CuCrZr heat sink of W7-X's next tungsten divertor target, one printed part "
+         "instead of many welded elements.",
     view=(1, -1, 0.8),
 )
 finish(part, body, HERE)
