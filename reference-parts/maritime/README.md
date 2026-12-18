@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 120 cataloged parts, each with a reconstruction (grade B 6, C 35, D 79; the aerospace catalog is 59 % grade D, this one 66 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
+**Status (18 December 2026):** 126 cataloged parts, each with a reconstruction (grade B 6, C 35, D 85; the aerospace catalog is 59 % grade D, this one 67 %), 33 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), two context views (a pump room and a propeller shaft line), ten Edison literature waves (21 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 628](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/628).
 <!-- status:end -->
 
 ## Layout
@@ -389,13 +389,18 @@ and deck gear, and fixed two mesh problems:
   `part.yaml` files has a value, a source and an uncertainty, and all 1,284 relative links in the folder's Markdown
   files resolve.
 - **Class-approved laser-cladding repairs** (fifth attempt). MarineShaft, a Danish shaft-line repair shop, publishes
-  case notes on repairs by powder laser cladding (DED), most done under a class society's approval or survey. Seven are
-  cataloged: the duplex seal liners of a tunnel thruster's shaft (all three sizes stated, grade B); propeller shafts
+  case notes on repairs by powder laser cladding (DED), most done under a class society's approval or survey. Thirteen
+  are cataloged. The first seven: the duplex seal liners of a tunnel thruster's shaft (all three sizes stated, grade B); propeller shafts
   rebuilt with two layers of Inconel 625 under Lloyd's Register, Bureau Veritas and RINA approval; a crankshaft's
   coupling end rebuilt with 16 layers of Inconel 625 and approved by DNV; a chemical tanker's ZF controllable-pitch
   propeller hub and blade carriers, clad with bronze and Inconel 625 (ABS surveyor); and a ferry's 25 t stabilizer fin,
-  whose sealing surfaces got four layers (RINA). The other six are grade D: their notes give at most a diameter or a
-  mass. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
+  whose sealing surfaces got four layers (RINA). Six more followed: MT *Keilir*'s two stainless propeller shafts
+  (Ø120 × 3,190 mm stated), M/F *Hardingen*'s intermediate shaft (two 0.8 mm layers), the Danish frigate HDMS *Peter
+  Willemoes*'s two propeller shafts (over 20 m; worn aft journals clad and one shaft straightened, 2020), M/V *Rolldock
+  Sea*'s rudder stock cone (three layers of Inconel 625 under a DNV-approved procedure, 2026), M/S *Finlandia*'s new
+  stabilizer gland ring clad with Inconel 625 (returned with Bureau Veritas approval, 2026), and the anchor-handling
+  vessel *Skandi Vega*'s 55 t anchor-handling frame, its arms and bearing boss clad before DNV class-approved it (2025).
+  All but the seal liners are grade D: their notes give at most a diameter, a length or a mass. The notes on Ship Technology refuse the runner and were read with a fetch tool; the Cyprus Shipping News
   copies load. The nine thruster seal flanges and a rudder's micro-welded scratches are under *Screened out*.
 
 Still thin:
