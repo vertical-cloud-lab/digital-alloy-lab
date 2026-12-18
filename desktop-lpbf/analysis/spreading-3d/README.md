@@ -86,6 +86,8 @@ where the longer plate gives the heap more travel to fill the pocket. The cord a
 on the section, runs on the full plate and confirms the thin-layer penalty. The full plates continue to 10 layers
 (the T3 to 4) over the next one to two days.
 
+![Full plates against the 12 mm section](out/fullplate.png)
+
 ### Feed
 
 For each tool, the hopper's sheet, a pile and the doser line give the same late layer within 0.01 in solid ÷ step

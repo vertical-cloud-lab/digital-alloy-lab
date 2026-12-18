@@ -174,7 +174,43 @@ SWEEPS = [
                      ("m1_cord_sheet_g1lo", "μ 0.3, μr 0.05"), ("m1_cord_sheet_g1hi", "μ 0.7, μr 0.3"),
                      ("m1_steel_sheet_g05", "steel Γ 0.5"), ("m1_steel_sheet_g2", "steel Γ 2"),
                      ("m1_cord_chamber_g05", "chamber Γ 0.5"), ("m1_cord_chamber_g2", "chamber Γ 2")]),
+    ("issue 501's calibrated powder", [("x_cord_sheet_ref501", "v0 point, cord"), ("p1_cord_sheet", "v1, cord"),
+                                       ("p1_steel_sheet", "v1, steel"), ("p1_cord_sheet_v26", "v1, cord 26 mm/s"),
+                                       ("p1_cord_sheet_dz20", "v1, cord 20 µm"), ("p1_cord_chamber", "v1, cord, chamber"),
+                                       ("p1_cord_sheet_wlo", "v1, w at 5 %"), ("p1_cord_sheet_whi", "v1, w at 95 %"),
+                                       ("p1_cord_sheet_murhi", "v1, μr at 95 %")]),
 ]
+
+# the full-length plates against the 12 mm section: (case, label, tool color index, line style, marker)
+FULL = [("m1_cord_sheet", "cord, 12 mm section", 0, "-", "o"),
+        ("fl_d40_cord_sheet", "cord, Ø40 plate", 0, "--", "s"),
+        ("fl_t3_cord_sheet", "cord, T3 plate", 0, ":", "^"),
+        ("m1_steel_sheet", "steel blade, 12 mm section", 1, "-", "o"),
+        ("fl_d40_steel_sheet", "steel blade, Ø40 plate", 1, "--", "s"),
+        ("fl_d40_cord_sheet_dz20", "cord at 20 µm, Ø40 plate", 2, "--", "D")]
+
+
+def fullplate_fig(cases, out):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+    for ax, (key, title) in zip(axes, (("coverage", "coverage by fresh powder"),
+                                       ("holes_D50", "area in holes wider than D50"))):
+        style(ax)
+        for nm, lab, ci, ls, mk in FULL:
+            r = cases.get(nm)
+            if not r:
+                continue
+            L = r.get("layers") or []
+            ax.plot([d["layer"] + 1 for d in L], [d.get(key) for d in L], color=SERIES[ci], lw=2, ls=ls,
+                    marker=mk, ms=5, label=lab)
+        ax.set_title(title, fontsize=9.5, color=INK, loc="left")
+        ax.set_xlabel("layer", fontsize=8.5, color=INK2)
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    axes[1].legend(fontsize=7.5, frameon=False, loc="upper right")
+    fig.suptitle("Full-length plates against the 12 mm section (simulated, hopper's sheet, 40 mm/s, 30 µm unless "
+                 "marked; the full plates are still running)", fontsize=9.5, color=INK2, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(os.path.join(out, "fullplate.png"), dpi=140)
+    plt.close(fig)
 
 
 def sweeps_fig(cases, out):
@@ -293,6 +329,7 @@ if __name__ == "__main__":
     cases = load_cases(out)
     tool_feed(cases, out)
     layers_fig(cases, out)
+    fullplate_fig(cases, out)
     sweeps_fig(cases, out)
     hop = hopper_fig(out)
     tables(cases, hop, out)
