@@ -133,9 +133,11 @@ internal passages, then rig and engine test.
 ## P4-pylonbracket: printed titanium airframe brackets
 
 **Fits:** titanium aerostructure suppliers, replacement-part makers and the institute that sets L-PBF titanium
-allowables. Top targets: Barnes Aerospace (Ogden, UT; titanium pylon fairing assemblies), Wichita State's NIAR
-(use the "What we would provide" paragraph for specs and equivalency testing), Norsk Titanium, PCC Aerostructures
-(Spanish Fork, UT). Hill's Ogden ALC also ranks first here; ask it once, with the P5 letter.
+allowables. Top targets: Barnes Aerospace (Ogden, UT; titanium pylon fairing assemblies, and formed titanium 737 MAX
+nacelle parts under a 2018 agreement with Boeing, so the 737 MAX rate in its row is a starting point for the volume
+talk), Wichita State's NIAR (use the "What we would provide" paragraph for specs and equivalency testing), Norsk
+Titanium, PCC Aerostructures (Spanish Fork, UT). Hill's Ogden ALC also ranks first here; ask it once, with the P5
+letter.
 
 [Organization] [machines / supplies / makes replacement] titanium brackets and fittings for [aircraft programs].
 We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test titanium
