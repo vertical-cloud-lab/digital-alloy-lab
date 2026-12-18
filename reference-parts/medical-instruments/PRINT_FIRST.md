@@ -45,8 +45,13 @@ under 0.4 mm is below it.
 | 11 | [Dresden laser-sintered aluminum proton ridge filter](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/RECONSTRUCTION.md) | B | in use on UPTD's experimental proton beamline since 2016 | [two-ridge strip, 10 x 60 x 16.4 mm](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/print/two-ridge-strip.png) | T3, lying on its side | two ridges of 50 steps each (0.27 mm tall, 4.2 mm down to 0.1 mm wide) in the build plane, in aluminum as the original |
 | 12 | [Marburg 316L 2D proton range modulator](marburg-thm-truprint1000-316l-2d-proton-range-modulator/RECONSTRUCTION.md) | B | prototype measured in a proton beam (2020-2021): within 4 % of Monte Carlo | [pin-field disk, 34 mm across, 9.9 mm tall](marburg-thm-truprint1000-316l-2d-proton-range-modulator/print/pin-field-34mm.png) | D40 or T3 | about 100 pyramid pins 8.9 mm tall on a 3 mm pitch, 0.49 mm flat tips and 0.54 mm grooves at the foot, in 316L as the original |
 
-Also cut and ready: the [Toolcraft/IFW internally cooled bone drill](toolcraft-ifw-bone-drill-internal-cooling/print/whole-drill.png)
-(6 x 6 x 70 mm lying flat on T3; 1.2 mm coolant channels, grade D, 316L as the original), the
+Also cut and ready: the distal 100 mm of the [Toolcraft/IFW internally cooled bone drill](toolcraft-ifw-bone-drill-internal-cooling/print/distal-100mm.png)
+(100 x 6 x 6 mm lying flat on T3, 316L as the original; grade C since 2026-12-18, with its 6 mm bit stated and its
+length scaled from the maker's photo). Its two 1.2 mm channels follow the helix and join behind the point in a closed
+loop with no outlet near the tip, so whether the powder can be cleared out through the cut end is the test. Also the
+[PoliMi lightweight trial femoral stem's distal 14 mm](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/print/distal-14mm.png)
+(14 x 18 x 18 mm on D40 or D25; grade C): the ogive tip, its three 11.5 x 4 mm powder openings and the 2 mm wall with
+three 1.6 mm ribs, a binder-jet 17-4PH design that FT-1 can make in 17-4PH. Then the
 [Sonova Phonak Virto B-Titanium shell](sonova-phonak-virto-b-titanium-shell/print/whole-shell.png) (9.7 x 7.0 x 18 mm on
 D25; a 0.2 mm wall on a serial product, grade D because the outline is a mean ear canal) and a
 [Philips tungsten CBCT grid piece](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) (24 x 25 x 10 mm;
@@ -132,6 +137,6 @@ FT-1's slot accuracy:
 
 - **Full-arch frameworks and expanders** (the RPD frameworks, palatal expanders, Herbst appliances, implant
   suprastructures) are mostly grade D and wider than the D40 plate; print a full-size half or a reduced copy.
-- **Long instruments** (forceps, clamps, the femoral trial stem and the microforceps) are longer than T3 or grade
-  D; their tips and jaws are the pieces worth printing.
+- **Long instruments** (forceps, clamps and the microforceps) are longer than T3 or grade D; their tips and jaws are
+  the pieces worth printing (the femoral trial stem's tip and the bone drill's fluted end are cut above).
 - **Veterinary plates and endoprostheses** are patient-specific and grade D.

@@ -472,6 +472,25 @@ reach for the atomizer and for FT-1's laser class, and the part count is small (
 thousand grids). Other candidates: patient-specific orthopedic implants (Ti-6Al-4V, FDA 510(k) route, crowded),
 the hybrid printed-and-milled telescopic crowns (a variant of anchor 1), and the canine endoprosthesis row.
 
+Printed proton-therapy beam modulators are the newest runner-up (added 2026-12-18 from the seventh Edison search):
+the Dresden aluminum ridge filter
+([uptd-dresden-laser-sintered-aluminum-proton-ridge-filter](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/)),
+in use on University Proton Therapy Dresden's experimental beamline since 2016, and the Marburg 316L 2D and aluminum
+patient-specific 3D modulators
+([marburg-thm-truprint1000-316l-2d-proton-range-modulator](marburg-thm-truprint1000-316l-2d-proton-range-modulator/),
+[marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator](marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator/)).
+They are the only parts in this field made in FT-1's own powders, and they work by shape and density alone, so an
+FT-1 copy is a working copy, and the twin is the beam-transport code the papers already run (FLUKA, SHIELD-HIT12A) [S].
+A 3D modulator is made for one patient and one field, which is where printing beats machining; the Marburg group's
+aluminum one was printed by a small German firm, PORTEC GmbH, under the federal ZIM program for small and
+medium-sized firms [S]. They are set aside because the market is small and early: over 120 proton centers operated
+worldwide at the end of 2024, 45 or more of them in the US
+([Zhang et al. 2026, doi:10.3389/fonc.2026.1718677](https://doi.org/10.3389/fonc.2026.1718677)) [S], and
+patient-specific modulators are still research devices. A clinical one would be a component of a class II
+charged-particle therapy system (21 CFR 892.5050) [S]. If single-energy (FLASH-rate) proton treatment with such
+modulators reaches the clinic, each treated field would need its own modulator [E], which would make this the most
+direct production use of FT-1 in the field.
+
 ## Not sourced yet
 
 - A US count of metal dental restorations per year and the CoCr share (single crowns in all materials are now

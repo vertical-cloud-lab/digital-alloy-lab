@@ -73,9 +73,10 @@ SECTIONS = {
          "lattice is representative); the whole cage is 24 mm tall, too tall for FT-1 at full size"),
     ],
     "toolcraft-ifw-bone-drill-internal-cooling": [
-        ("whole-drill", "whole", {}, 1.0,
-         "the whole 6 mm drill at full size lying flat on T3: the internal coolant channels and their exits "
-         "at the tip (flutes simplified)"),
+        ("distal-100mm", "box", dict(x0=36.0, x1=136.0, y0=-4.0, y1=4.0, z0=-4.0, z1=4.0), 1.0,
+         "the distal 100 mm of the 6 mm drill at full size lying flat on T3: the fluted part with the closed 1.2 mm "
+         "coolant loop and its turn-back behind the point (flutes simplified); the loop has no outlet near the tip, "
+         "so clearing its powder through the cut end is the test"),
     ],
     "sonova-phonak-virto-b-titanium-shell": [
         ("whole-shell", "whole", {}, 1.0,
@@ -114,6 +115,12 @@ SECTIONS = {
          "a 34 mm disk of the 316L modulator's pin field at full size with its 1 mm plate: about 100 pyramid pins "
          "8.9 mm tall on a 3 mm pitch, 0.49 mm flat tips and 0.54 mm grooves at the foot; pin profile and groove "
          "clearing are the tests, and a proton depth-dose scan shows any profile error"),
+    ],
+    "polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem": [
+        ("distal-14mm", "box", dict(x0=0.0, x1=14.0, y0=-10.0, y1=10.0, z0=-1.0, z1=19.0), 1.0,
+         "the distal 14 mm of the 18 mm hollow trial stem standing on its cut face: the ogive tip, its three "
+         "11.5 x 4 mm powder openings, the 2 mm wall and the start of the three ribs; the study's 17-4PH stem "
+         "showed a staircase on this curved surface and needed sintering supports"),
     ],
     "uptd-dresden-laser-sintered-aluminum-proton-ridge-filter": [
         ("two-ridge-strip", "box", dict(x0=-5.0, x1=5.0, y0=-30.0, y1=30.0, z0=0.0, z1=16.4), 1.0,

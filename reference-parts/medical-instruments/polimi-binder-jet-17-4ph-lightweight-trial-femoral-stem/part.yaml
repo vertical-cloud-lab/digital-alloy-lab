@@ -1,13 +1,14 @@
 slug: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem
-part: Lightweight hollow trial femoral stem, 18 mm size (binder-jet 17-4PH, Politecnico di Milano study)
+part: Lightweight hollow trial femoral stem, 18 mm size, shorter of the two printed (binder-jet 17-4PH, Politecnico
+  di Milano study)
 catalog_id: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem
-generated_utc: '2026-12-17T22:34:36Z'
+generated_utc: '2026-12-18T07:55:00Z'
 fidelity:
-  grade: D
-  reason: S1 states the 18 mm diameter, the 2 mm hollow wall, three internal ribs, a rounded tip with three openings
-    and a proximal manipulator interface, but gives no length, rib thickness, opening size or interface shape (Fig.
-    5a is a photo and a rendering, not read here). Those, which set most of the part's volume and shape, are estimates,
-    so the grade is D. Not patient specific.
+  grade: C
+  reason: S1 states the 18 mm diameter, the 2 mm wall, the three ribs and the three tip openings; the length (52.5
+    mm for the shorter stem), the ogive tip, the openings and the forked proximal block are scaled from S1's close-up
+    photo (fig. 15a) using that 18 mm diameter, and the rib layout comes from the fig. 5a cross-section. The fork's
+    depth and the window's exact shape are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: binder jet
@@ -16,118 +17,141 @@ sources:
   S1:
     title: 'Manufacturing of surgical instruments by Binder Jetting 3D printing: a feasibility study (Prog Addit
       Manuf)'
-    org: Candidori S, Cocchi L, Mariani M, Bestetti M, Vigano R, Graziosi S, Lecis N (Politecnico di Milano)
+    org: Candidori S, Cocchi L, Mariani M, Bestetti M, Vigano R, Graziosi S, Lecis N (Politecnico di Milano; parts
+      printed by Aidro on a Desktop Metal Shop System)
     date: '2025'
     url: https://doi.org/10.1007/s40964-025-01259-2
-    license: copyrighted, cited only
-    used_for: 'Table 1 and the Trial femoral stem section: 18 mm diameter of a 13-24 mm range, body hollowed to
-      2 mm (Table 1 says 3 mm), three internal ribs, rounded distal tip with three openings, proximal interface
-      for the manipulator, about 43 % lighter than the original (longest sample), printed horizontally'
+    license: copyrighted, cited only (read through the lab's browser rig)
+    used_for: 'sec. 3.3.2: 18 mm diameter of a 13-24 mm range, body hollowed to 2 mm, three internal ribs, three
+      openings in the distal tip, about 43 % lighter (longest sample), printed horizontally; fig. 5a: original and
+      lightweight design renders with the cross-section (three ribs meeting on the axis); fig. 15a: photos of the
+      two printed stems and a close-up of the shorter one from above'
 dimensions:
   od:
     value: 18.0
     unit: mm
-    source: S1 Table 1 and text (stated)
+    source: 'S1 sec. 3.3.2 (stated): size 18 mm, one of 13-24 mm'
     uncertainty: +-0.1 mm
   wall:
     value: 2.0
     unit: mm
-    source: 'S1 text (stated: hollowed to 2 mm; Table 1 says 3 mm, the text is used)'
-    uncertainty: +-0.5 mm
-  rib_t:
-    value: 1.5
-    unit: mm
-    source: 'est.: internal rib thickness (not stated; ribs only support the sinter)'
-    uncertainty: +-0.5 mm
+    source: 'S1 sec. 3.3.2 (stated): body hollowed to a thickness of 2 mm'
+    uncertainty: design
   rib_n:
     value: 3
     unit: count
-    source: 'S1 (stated): three internal ribs'
-    uncertainty: ''
-  tip_open_dia:
+    source: 'S1 sec. 3.3.2 (stated): three internal ribs; fig. 5a cross-section: they meet on the axis'
+    uncertainty: exact
+  rib_t:
+    value: 1.6
+    unit: mm
+    source: S1 fig. 5a cross-section, scaled from the 18 mm ring
+    uncertainty: +-0.4 mm
+  length:
+    value: 52.5
+    unit: mm
+    source: 'S1 fig. 15a close-up, scaled: 1050 px apex to proximal end at 20.0 px/mm (shorter sample)'
+    uncertainty: +-2 mm
+  long_length:
+    value: 74.0
+    unit: mm
+    source: 'S1 fig. 15a photo of both stems: the longer is about 1.41 times the shorter (est.)'
+    uncertainty: +-7 mm
+  tip_len:
+    value: 12.7
+    unit: mm
+    source: 'S1 fig. 15a, scaled: ogive tip 255 px from the apex to the cylinder'
+    uncertainty: +-1 mm
+  tip_flat:
     value: 4.0
     unit: mm
-    source: 'est.: three powder-escape openings in the distal dome (not dimensioned)'
+    source: 'S1 fig. 5a and 15a: small flat at the apex, about 4 mm across'
     uncertainty: +-1 mm
-  body_len:
-    value: 105.0
+  open_len:
+    value: 11.5
     unit: mm
-    source: 'est.: distal body length; a size-18 trial stem is about 130 mm overall (two lengths printed, neither
-      given)'
-    uncertainty: +-20 mm
-  neck_dia:
-    value: 14.0
+    source: 'S1 fig. 15a, scaled: each opening about 230 px long along the tip'
+    uncertainty: +-1.5 mm
+  open_w:
+    value: 4.0
     unit: mm
-    source: 'est.: proximal manipulator boss diameter'
-    uncertainty: +-3 mm
-  neck_len:
-    value: 20.0
+    source: 'S1 fig. 15a, scaled: openings about 80 px wide'
+    uncertainty: +-1 mm
+  prox_start:
+    value: 37.8
     unit: mm
-    source: 'est.: proximal interface length'
-    uncertainty: +-5 mm
-  slot_w:
-    value: 6.0
+    source: 'S1 fig. 15a, scaled: the proximal interface begins 755 px from the apex'
+    uncertainty: +-1 mm
+  prox_w:
+    value: 13.0
     unit: mm
-    source: 'est.: manipulator slot width in the proximal interface'
-    uncertainty: +-2 mm
+    source: 'S1 fig. 15a, scaled: proximal block 260 px across (narrower than the body)'
+    uncertainty: +-1 mm
+  window:
+    value: 3.2
+    unit: mm
+    source: 'S1 fig. 15a, scaled: transverse window 64 px long (and 8 mm across, 160 px)'
+    uncertainty: +-0.5 mm
+  channel_w:
+    value: 4.5
+    unit: mm
+    source: 'S1 fig. 15a, scaled: the fork''s channel 90 px wide between two prongs'
+    uncertainty: +-0.7 mm
 plausible_features:
-- the 105 mm body length plus a 20 mm neck (134 mm overall with the dome)
-- rib thickness and the three-wing web layout
-- the 4 mm powder-escape openings
-- the proximal boss with a transverse slot
-- a straight cylindrical body (real stems taper along their length)
+- the fork and window depth through the block
+- a 13 mm square proximal block with 1.5 mm rounded edges
+- slot-shaped openings 60 deg off each rib
+- the tip wall as thick as the body wall
 pins_down:
-- 18 mm OD, 2 mm wall, three internal ribs, rounded tip, three openings (S1)
-- 'about 43 % lighter than a solid stem (S1): this model is about 40 % of a solid cylinder''s mass'
+- 18 mm OD, 2 mm wall, three ribs meeting on the axis, three tip openings (S1)
+- the shorter printed stem is about 52.5 mm long with a 12.7 mm ogive tip (S1 fig. 15a, scaled)
+- the longer printed stem is about 74 mm (fig. 15a, ratio of the two)
 still_guessed:
-- overall length (two printed, neither given)
-- the proximal interface
-- the rib layout
-- taper and any anatomic curvature of the real stem
+- the longer stem (not drawn)
+- fork depth and window shape
 - the separate Live Sinter supports
 model:
   bbox_mm:
-  - 133.995
+  - 52.5
   - 18.0
-  - 18.0
-  volume_mm3: 16695.6
+  - 17.996
+  volume_mm3: 5635.4
   valid_solid: true
-  mass_g_in_original_material: 130.2
-  mass_g_in_AlSi10Mg: 44.6
-  stl_triangles: 10294
+  mass_g_in_original_material: 44.0
+  mass_g_in_AlSi10Mg: 15.0
+  stl_triangles: 15756
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.6111
-      up_axis: y
+      scale: 0.6113
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 133.99
+      - 52.5
       - 18.0
       height_mm: 18.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2666
-      up_axis: y
-      footprint_dia_mm: 134.29
+      scale: 0.6707
+      up_axis: z
+      footprint_dia_mm: 53.38
       height_mm: 18.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1549
-      up_axis: y
-      footprint_dia_mm: 134.29
+      scale: 0.3897
+      up_axis: z
+      footprint_dia_mm: 53.38
       height_mm: 18.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.6111
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6707
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.611x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.671x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem.step
   stl: polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem.stl
   render: render.png
-section_suggestion: the distal 100 mm of the stem lying flat on the T3 plate (18 mm diameter), or a 40 mm hollow
-  slice
+section_suggestion: the distal 14 mm (tip, openings and ribs) standing on its cut face on the D25 sleeve
