@@ -83,11 +83,14 @@ inducer and three other parts on the list; it was chosen over the inducer becaus
 submarine program's tightest tier and the flagship of anchor 1, and the inducer's vane-tip piece is still cut and listed
 above. The French Navy oil scraper (#8) rose to 7.0 when its reconstruction went from D to C (AddUp's French case study
 states its 127 x 110 mm size and 224 g mass), so it replaced the Vår Energi DBB valve, whose piece is also still cut.
-(The script counts "shipped" and "SUBSAFE" as qualified status words since this run.) Two parts score above the
-6.0 group and are still not in the ten. The Servogear differential-pressure tool (7.0, grade C since this run) is a
-spare-parts use case with no ship or installation stated, so it fails the list's first test. The DDG 51 eductor
-(6.5) is installed, but the four 6.0 parts kept here (#4, #5, #6, #9) are the first prints of the anchor campaigns in
-[`ANCHORS.md`](ANCHORS.md). Both pieces are cut and listed above.
+(The script counts "shipped" and "SUBSAFE" as qualified status words since this run.) Besides the parts too large
+for a useful piece, five score above the 6.0 group and are still not in the ten. The Servogear differential-pressure
+tool (7.0, grade C since this run) is a spare-parts use case with no ship or installation stated, so it fails the
+list's first test. The other four were added or re-ranked later and are installed or in qualification: the Spanish
+Navy F86 bearing (8.0, grade B), the *Asterix* junction box cover (7.0), the DDG 51 eductor (6.5) and the Saipem
+flange (6.5, a qualification article). They were not swapped in, because the four 6.0 parts kept here (#4, #5, #6,
+#9) are the first prints of the anchor campaigns in [`ANCHORS.md`](ANCHORS.md); and the bearing's printed part is its
+2 mm Babbitt lining, which a one-alloy FT-1 piece can only stand in for. All five pieces are cut and listed above.
 
 **Not on the list, though small:** the grade D parts that would fit FT-1 at half scale or better (the ElemX
 handwheel, brackets and hose wrench from USS *Essex*) are guessed shapes. They are useful for
