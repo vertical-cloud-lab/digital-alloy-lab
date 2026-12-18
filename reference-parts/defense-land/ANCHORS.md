@@ -137,8 +137,8 @@ FT-1's own alloy and process.
   steel tuned for LPBF, would lengthen erosion life. So would a graded or hard-faced surface.
 - **Qualification:** these are rotating parts, so it needs fatigue, balance and erosion data. An alloy that arrives
   with a qualified erosion and fatigue database shortens every later part's path.
-- **The AGT1500's hot section:** the catalog lists a DED repair of its turbine components, which is nickel
-  superalloy territory.
+- **The AGT1500's hot section:** the catalog lists the Army's DED repairs of its turbine rotors and nozzle, which
+  are Inconel 713 [A26]: nickel superalloy territory.
 
 **Lab fit.**
 - **Steel alloy work:** strong. It is a natural extension of the atomizer and Bayesian-optimization alloy work:
@@ -161,7 +161,11 @@ with powder fed through a nozzle and fused by a laser, then machine and measure 
 which must approve the change before the repair is used [A22] (stated in 2010 for the depot's new POM laser powder
 machine). The depot's Turbine Engine Value Stream was already reclaiming engine parts with a LENS laser powder
 machine by 2010 [A22]. Those repairs, on turbine parts that could not be repaired before, saved about $6 million in
-their first year [A23].
+their first year [A23]. A 2023 review shows four AGT1500 parts the Army has repaired this way, with each part's
+alloy and cost [A26]:
+- the 3rd- and 4th-stage turbine rotors, in Inconel 713: under $2,000 to repair, against $8,297 and $5,485 new;
+- the 2nd-stage nozzle, in Inconel 713: under $2,250, against $6,032 new;
+- a compressor stator, in 321 stainless steel: under $300, against $910 new.
 
 Its siblings are cold spray repairs at Letterkenny and Red River:
 - **HIMARS cab roof:** repaired in about a week for under $2,000, against $750,000 and more than a year out of
@@ -291,3 +295,9 @@ demand and the approval. They are named as organizations only, and none has been
   https://www-objects.markforged.com/craft/common/Fort-Irwin-National-Training-Center-MF-Customer-Story.pdf ("the
   regiment printed the hatch plug in Markforged Onyx material for $230, and then another using 17-4PH Stainless Steel
   on the Metal X for $800"; "would cost roughly $10,000 to reproduce, not to mention the 3-month lead time")
+- [A26] Systemy Logistyczne Wojsk 58, "Additive manufacturing in military using" (2023-09-30; CC BY-NC-SA 4.0):
+  https://doi.org/10.37055/slw/175936 (open full text:
+  [PDF](https://slw.wat.edu.pl/pdf-175936-97382?filename=Additive-manufacturing-in.pdf)). Its Fig. 4, "Example:
+  US Army repair of components from Honeywell AGT 1500 gas turbine engine", credited to an Optomec presentation
+  (Prague, April 2023), tables each part's material, new cost, repair cost and saving per part (over 75 % for
+  the 3rd-stage rotor, over 60 % for the others); the figures above are read from it
