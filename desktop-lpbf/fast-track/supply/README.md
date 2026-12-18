@@ -118,7 +118,7 @@ two sealed 5 kg containers (source: Additive Plus, read 2026-12-17T04:10Z).
 
 ## 2. The vacuum oven (P3)
 
-**MTI DZF-6020, 25 L, to 200 °C, $1,798.00 (110 V, ETL), with a two-stage rotary-vane pump. Buy them only if the lab has
+**MTI DZF-6020, 25 L, to 200 °C, about $2,000 (110 V, ETL), with a two-stage rotary-vane pump. Buy them only if the lab has
 no vacuum oven that reaches 200 °C.** Reads are from MTI, 2026-12-17T04:47Z.
 
 - **The drying it has to do:** under vacuum, about 200 °C, for 2 h, the night before (source: video beat 7.0006, from
@@ -134,22 +134,22 @@ no vacuum oven that reaches 200 °C.** Reads are from MTI, 2026-12-17T04:47Z.
   oil-mist filter add about $600-1,000 (estimate). The lab's own roughing pump will do if it pulls under 1 Torr.
 - **Use** (estimate; the written-procedures run writes the steps):
   - spread the powder thin in a stainless tray, so it dries through;
-  - vent with argon through the leak valve;
-  - let it cool under vacuum before the door opens, so hot aluminum powder never meets air;
+  - let it cool under vacuum;
+  - vent with argon through the leak valve, then open the door, so hot aluminum powder never meets air;
   - log the drying (temperature, time, gas) in the lot's record (§8's moisture row).
 - **Not read:** Across International's AccuTemp AT09 (to 250 °C) showed a Cloudflare check through the lab Pi. The run
   stopped there, as CLAUDE.md asks.
 
 ## 3. The balance (P4)
 
-**Ohaus Scout STX223: 220 g × 0.001 g, $890-1,340.** Zoro listed it at $889.99, Transcat at $1,104.00 "ships in
-3-4 weeks", Ward's at $1,242.00 and Fisher at $1,337.00 (source, weak: search results, not opened). Transcat's own page
+**Ohaus Scout STX223: 220 g × 0.001 g, about $900-1,500.** Zoro listed it at $889.99; Transcat ("ships in 3-4
+weeks"), Ward's and Fisher at about $1,000-1,500 (source, weak: search results, not opened; each figure is under Sources). Transcat's own page
 showed no price ("Please contact Transcat Customer Service for availability"; read 2026-12-17T04:25Z).
 
 - **Why milligrams:** one 30 µm layer on the Ø40 is about 50 mg (source: video beat 7.0012). Weighed ten strokes at a
   time, a dose reads to about 0.2 % (estimate). 220 g takes a transfer can plus a build's 45-50 g (video beat 7.0014).
 - **Why this one:** it runs on 4 AA cells as well as its adapter (source: Transcat's page), so it works inside the
-  glovebox without a power feedthrough. It also does powder-spec.md §8's 0.01 g weighings of the sieve fractions.
+  glove bag (A01), or a glovebox later, without a power feedthrough. It also does powder-spec.md §8's 0.01 g weighings of the sieve fractions.
 - **Check it** with a 200 g class F1 weight each month (estimate; the weight isn't chosen).
 
 ## 4. The sieve (P5)
@@ -160,8 +160,8 @@ read 2026-12-17T04:25Z).
 
 - **Why 63 µm:** reused powder is sieved after every build at the top cut only, 63 µm (No. 230). The same sieve does the
   lot record's oversize check, by ASTM B214 (source: powder-spec.md §2.1 and §8).
-- **Where:** dry, in the glovebox. Its frame is 2-5/8 in. tall (2-1/8 in. stacked) and 8 in. across (source). Check
-  that it passes the glovebox's antechamber (P1, not chosen).
+- **Where:** dry, under argon in the glove bag (A01; the glovebox P1 is `later`). Its frame is 2-5/8 in. tall
+  (2-1/8 in. stacked) and 8 in. across (source), so it goes in before the bag is sealed.
 - The V8SF #230 BU adds a No. 35 backing cloth, if the fine mesh dents (source).
 - The reuse limit, and the steps, are the written-procedures run's.
 
@@ -169,7 +169,7 @@ read 2026-12-17T04:25Z).
 
 **Ask 117 EB first.** Issue 455's list of the shop's machines ([`../shop/machines.csv`](../shop/machines.csv)) names no
 blast cabinet, so the shop's isn't confirmed. If it has none, buy **McMaster 3464K11**: a bench-top cabinet on a steel
-stand, $1,228.45, "Delivers Monday via freight" (source: McMaster, read 2026-12-17T04:25Z).
+stand, about $1,000, "Delivers Monday via freight" (source: McMaster, read 2026-12-17T04:25Z).
 
 - **Why a cabinet:** the substrates (MK-05, MK-29b, MK-26) are glass-bead blasted evenly matte after facing. As faced,
   their tool marks return 4 W into the fiber's core at 400 W; blasted, 0.05 W (source: the fast-track README, from issue
@@ -182,16 +182,16 @@ stand, $1,228.45, "Delivers Monday via freight" (source: McMaster, read 2026-12-
 - **Its dust is aluminum.** Blasting aluminum leaves aluminum fines in the dust collector, so:
   - ask EHS before using a shared cabinet (the dust hazard analysis is the written-procedures run's);
   - keep its media for aluminum only, so no steel grit embeds in a substrate (estimate).
-- The freestanding 3283K4 ($1,875.00, "Delivers Tuesday via freight") if a bigger one is wanted (source).
+- The freestanding 3283K4 (about $2,000, "Delivers Tuesday via freight") if a bigger one is wanted (source).
 - It is over 70 lb by freight (estimate), so it goes to the ELLB dock (§8).
 
 ## 6. Stock for the shop's pieces: part numbers
 
 The order list (`shop/order-now.md` §6) buys the stock for the pieces the shop keeps for January. When the video was
 made, 15 of its 20 rows had no part number (video beat 1.0087). Since the Dec 17 re-quote, Xometry and SendCutSend cut
-most of those pieces, so the table has 8 rows. **Buy them from Speedy Metals, as `bom-full`'s rows have them:** the cap
+most of those pieces, so the table has 9 rows (MK-31's, from issue 495, included). **Buy them from Speedy Metals, as `bom-full`'s rows have them:** the cap
 counts those prices, and McMaster's cost about $130 more for the seven bars (model: the two columns' sums; not like
-for like, since two Speedy rows also cover other blanks), more than the cap's $13 of headroom. McMaster's part numbers, read 2026-12-17T04:04-04:48Z (the cube on its own product page, the
+for like, since two Speedy rows also cover other blanks), more than the cap's $43 of headroom. McMaster's part numbers, read 2026-12-17T04:04-04:48Z (the cube on its own product page, the
 rest from McMaster's tables), are the fallback for a size that can't arrive in time:
 
 | piece | stock (fab/parts.py) | Speedy Metals, cut to length (bom-full row, FT-1) | McMaster fallback | McMaster price (source) |
@@ -202,10 +202,11 @@ rest from McMaster's tables), are the fallback for a size that can't arrive in t
 | MK-15c | 6061 bar for a 44.45 × 69.85 × 43 blank | **p-2501**, 1-3/4 in. square, 13 in. with the other blanks, $36.79 (B0558) | 9008K51, 1-3/4 × 1-3/4 in., sawn 70 long, 1/2 ft | $31.68 |
 | MK-06a | seamless 304 tube 1/2 in. OD × 0.035 in. wall, 89 long | **pc-4469**, 11 in., $6.71 (B0565); measure the OD on arrival | 89895K744, seamless 304, 1/2 in. ±0.005 in. OD | $11.88 a foot |
 | MK-19b | 6061 round bar 2 in., 50 long each (2) | **p-2464**, 3 in., $9.24 (B0555): `later`, with the camera (MON1) | 8974K71, rod 2 in., 1/2 ft | $28.13 |
-| MK-21a | 6061 round bar 2-1/2 in., 50 long each (2) | **p-2467**, 7 in. with MK-29a's sleeve, $33.67 (B0556) | 8974K77, rod 2-1/2 in., 1/2 ft | $46.75 |
+| MK-21a | 6061 round bar 2-1/2 in., 50 long each (2) | **p-2467**, 3 in. now for MK-29a's sleeve, $14.43 (B0556); the blocks' 4 in. ($19.24) is `later`, with the lights (MON2) | 8974K77, rod 2-1/2 in., 1/2 ft | $46.75 |
 | MK-03s | Macor rod 5/16 in. × 6 in. | - | **8489K75** (unchanged, parts.csv H4) | $68.59 |
+| MK-31 | 6061 round bar 3-1/2 in., sawn 31 long | **p-2472**, 2 in., $18.86 (B0557, with MK-02f's 4 in. on FT-1V) | not read | - |
 
-From McMaster, all 8 would come to $394.52 (model: the sum of the column). Notes:
+From McMaster, the 8 read would come to $394.52 (model: the sum of the column). Notes:
 
 - **MK-10a:** McMaster sells no 3-3/4 in. 6061 tube with a 1/8 in. wall; the only 3-3/4 in. one has a 3/4 in. wall
   (9056K47; source). The 4 in. × 1/4 in. tube has the bore already. Turning 3.2 mm off each side leaves the drawn
@@ -217,9 +218,12 @@ From McMaster, all 8 would come to $394.52 (model: the sum of the column). Notes
   If it does, use McMaster's seamless 89895K744 (±0.005 in.) or its tight-tolerance 9773T18 (1/8 hard, ±0.003 in.,
   $29.44 a foot; source).
 - **MK-21a:** Speedy's 7 in. covers the two light-port blocks and MK-29a (the Ø25 set's sleeve), as the BOM counts it.
-  From McMaster, 1/2 ft covers the blocks; with MK-29a, buy 1 ft ($68.57; source).
+  Under the cap only MK-29a's 3 in. is bought now (decision B0556). From McMaster, 1/2 ft covers MK-29a now, or the
+  blocks later; both at once, 1 ft ($68.57; source).
 - **MK-19b and MK-21a are made later,** with the camera and the lights (MON1, MON2; `../lean/README.md`: "Their blocks
-  (MK-19b, MK-21a) and rings (MK-19) come later"). MK-19b's bar is `later` too; MK-21a's stays, for MK-29a.
+  (MK-19b, MK-21a) and rings (MK-19) come later"). MK-19b's bar is `later` too, and so is MK-21a's 4 in. of p-2467;
+  its other 3 in., for MK-29a, is bought now (decision B0556). In the January queue both pieces wait
+  (`shop/break_plan.py` `WAIT_PIECES`), so MK-15c keeps its shop time.
 - The part numbers are written into `fab/parts.py` (`stock_pn`: Speedy's, then McMaster's), so the shop's drawings,
   `fab/out/hours.csv` and the order list's §6 carry them.
 
@@ -273,7 +277,7 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
   decision: S21's own steel cabinet, Uline H-2569M, is bought only if EHS asks for one of the machine's own). EHS names
   the place: whether the atomizer's storage has room for two 5 kg containers is unknown (source: S21's note).
 - **How:**
-  - in the supplier's sealed containers until the first use; then opened only in the glovebox, under argon;
+  - in the supplier's sealed containers until the first use; then opened only in the glove bag (A01), under argon;
   - each container bonded to ground when it is opened (S17);
   - labeled with the lot id, the date received, the date opened, and its time in air;
   - reused powder goes in 1 gal steel cans, one lot to a can, with the lot's suffix (`-R1`, `-R2`; powder-spec.md §8).
@@ -326,7 +330,7 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
 | electronics (C2, C3, the scan card L5b, the PC C1) | CB 154 | in their antistatic bags until wired, on the cabinet's shelf (estimate) |
 | used one-offs (L1, L3, L4, L5b, G5) | CB 154 | tested inside their 30-day return windows (source: the order list), boxes kept until then |
 | fasteners | CB 154 | in their bags, labeled by size, until used (source: video beat 1.0101) |
-| the blast media, the oven, the balance, the sieve | CB 154 (the oven, the balance, the sieve), wherever P6 stands (the media) | the balance and the sieve in the glovebox or beside it; the oven on its own 20 A circuit if the lab's outlets are busy (estimate: 700 W, MTI) |
+| the blast media, the oven, the balance, the sieve | CB 154 (the oven, the balance, the sieve), wherever P6 stands (the media) | the balance and the sieve in the glove bag or beside it; the oven on its own 20 A circuit if the lab's outlets are busy (estimate: 700 W, MTI) |
 
 ## Sources
 
