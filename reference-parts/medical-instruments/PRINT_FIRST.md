@@ -46,6 +46,19 @@ D25; a 0.2 mm wall on a serial product, grade D because the outline is a mean ea
 [Philips tungsten CBCT grid piece](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) (24 x 25 x 10 mm;
 0.1 mm focused septa on a 2 mm pitch, grade B).
 
+Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. They are grade D overall,
+but their slots are stated, and the first has a published as-printed benchmark, so either is a quick first test of
+FT-1's slot accuracy:
+
+- the [FastForm DeskFab X1 premolar bracket](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/print/whole-bracket.png)
+  (3.2 x 2.4 x 3.8 mm on any bed). Its slot is 0.48 x 0.66 mm and 2.00 mm long. The study printed 36 of them in CoCr
+  at 50 um layers, standing at 90 degrees with the lateral surface down, and measured the slots at 0.421 +- 0.032 mm
+  high, 12 % under the design. A plate of these brackets printed the same way and measured the same way gives a direct
+  comparison with that result.
+- the [double-slotted lingual bracket](nguyen-slm-cocr-customized-double-slot-lingual-bracket/print/whole-bracket.png)
+  (6.0 x 3.5 x 5.0 mm on any bed). It has two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved base,
+  printed near 90 degrees with no supports on the base, as the case report did.
+
 ## Why these ten
 
 1. **EOS CobaltChrome SP2 molar coping.** The simplest real dental part and the best documented: the study

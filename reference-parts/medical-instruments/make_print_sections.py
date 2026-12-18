@@ -80,6 +80,17 @@ SECTIONS = {
         ("whole-shell", "whole", {}, 1.0,
          "the whole hearing-aid shell at full size on its side: a 0.2 mm wall, at FT-1's resolution limit"),
     ],
+    "fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro": [
+        ("whole-bracket", "whole", {}, 1.0,
+         "the whole premolar bracket at full size: a 0.48 x 0.66 mm slot, 2.00 mm long; S1 measured its SLM slots "
+         "at 0.421 +- 0.032 mm high (36 brackets, DeskFab X1, 50 um layers), so slot height and wall angle compare "
+         "directly with a published as-printed benchmark"),
+    ],
+    "nguyen-slm-cocr-customized-double-slot-lingual-bracket": [
+        ("whole-bracket", "whole", {}, 1.0,
+         "the whole lingual bracket at full size: two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved "
+         "base; tests how small an open slot FT-1 holds in two orientations at once"),
+    ],
     "philips-tungsten-2d-antiscatter-grid-cbct": [
         ("lateral-end-25mm", "box", dict(x0=118.13, x1=143.13, y0=-12.5, y1=12.5, z0=0.0, z1=10.0), 1.0,
          "the lower 10 mm of a 25 x 25 mm piece of the focused tungsten grid at full size: 0.1 mm septa on a "

@@ -74,9 +74,16 @@ studies (see each row's `qual_data`).
   material about $207 million in 2024 (Bosson Research,
   https://www.marketresearch.com/Bosson-Research-v4252/Global-Cobalt-Chromium-CoCr-Dental-41616200). The
   order-of-magnitude gap shows that scope differs between reports.
-- **Unit volume [E]**: We found no sourced US count of metal-based units. Rough arithmetic: if the US has about
-  4,400 labs and a typical lab running laser-melted CoCr produces 20 to 100 metal frameworks a day on 250 days, then
-  a few hundred printing labs make about 1 to 5 million frameworks a year. Verify with NADL or a vendor before use.
+- **Unit volume [E]**: We found no sourced US count of metal-based units. Two sourced anchors for scale: Sikka
+  Software data from more than 12,500 US practices put single crowns at 13.0 per practice per month in 2016 (12.8 in
+  2010) [S] https://www.dentistryiq.com/practice-management/industry/article/16366837/heres-the-average-number-of-single-crowns-dentists-are-placing-and-where-the-trend-is-headed,
+  and the ADA Health Policy Institute counts 202,485 US dentists in 2024 [S]
+  https://www.ada.org/resources/research/health-policy-institute/dentist-workforce (search summary). If a practice
+  averages 1 to 1.5 dentists, that is about 21 to 32 million single crowns a year in all materials [E]; the metal
+  (cast or printed, mostly porcelain-fused-to-metal) share is not sourced. Rough arithmetic from the lab side: if the
+  US has about 4,400 labs and a typical lab running laser-melted CoCr produces 20 to 100 metal frameworks a day on 250
+  days, then a few hundred printing labs make about 1 to 5 million frameworks a year. Verify with NADL or a vendor
+  before use.
 - **Material price [E]**: a single crown coping uses roughly 1 to 3 g of CoCr (0.5 mm shell, about 1 cm^2 area x 0.5
   mm x 8.3 g/cm^3 is 0.4 g before supports; a 3-unit bridge about 2 to 4 g). Powder is a few tens of dollars a
   kilogram, so metal cost per unit is cents to a dollar; value is in labor, machine time and qualification. A new
@@ -226,8 +233,11 @@ handles, drills and trial or broach parts for joint replacement. Rows:
 - **FDA**: manual general surgical instruments are class I, exempt from 510(k) subject to the limitations in
   878.9, 21 CFR 878.4800 [S] https://codes.findlaw.com/cfr/title-21-food-and-drugs/cfr-sect-21-878-4800/.
   Orthopedic manual instruments (broach, burr, reamer, tap, impactor, rongeur, drill brace and many more) are
-  class I exempt under 21 CFR 888.4540 [S] https://www.law.cornell.edu/cfr/text/21/888.4540. Surgical motors and
-  powered drill accessories are in 878.4820 (class I exempt, verify the exact product code; text not fetched). Exempt does not mean unregulated: establishment registration, device listing, quality system regulation
+  class I exempt under 21 CFR 888.4540 [S] https://www.law.cornell.edu/cfr/text/21/888.4540. Surgical instrument motors
+  and their accessories and attachments (bur, chisel, drill bit, pin driver, saw blade) are class I, exempt from
+  510(k) subject to 878.9, under 21 CFR 878.4820 [S] https://www.ecfr.gov/current/title-21/section-878.4820 (text
+  fetched 2026-12-18). Bone cutting instruments for reconstructive oral surgery (manual or powered bone drills,
+  rotary handpieces) are class II under 21 CFR 872.4120 [S] https://www.ecfr.gov/current/title-21/section-872.4120. Exempt does not mean unregulated: establishment registration, device listing, quality system regulation
   (now aligned with ISO 13485 through the QMSR rule) and complaint handling still apply.
 - **What qualification really is**: (1) material and process: composition and mechanical properties against ASTM
   F899 (stainless for surgical instruments) and ISO 7153-1 [V]; (2) biocompatibility for patient contact:
@@ -338,8 +348,11 @@ the gap open with a cage (wedge spacer) and a plate or screws. The cage is porou
   differ), that gives about 45,000 to 75,000 TTAs a year. Treat as a factor-of-two estimate. The market
   grew since 2003 (dog population and owner spending rose), so today may be higher. No sourced national count
   of TTA procedures exists (we searched).
-- **Cage price [E]**: unsourced; we assume a vendor price of a few hundred dollars per cage, i.e. a US cage
-  market of order $10 to 50 million a year. Compare the headline: global veterinary orthopedic implants
+- **Cage price [E]**: no maker's list price found. Public retail points (2026-12-18, search results, pages not
+  opened): a Jorgensen Laboratories 12 x 22 mm titanium TTA cage listed at $128.99 on Zoro, and a porous titanium
+  TTA cage from a third-party seller at about $718 on eBay. Covetrus lists the TTA RAPID cages by size without a public
+  price. We assume a few hundred dollars per printed porous cage, i.e. a US cage market of order $10 to 50 million a
+  year. Compare the headline: global veterinary orthopedic implants
   about $0.6 billion in 2024 (Global Market Insights, USD 617 million, Credence Research USD 582 million;
   https://gminsights.com/industry-analysis/veterinary-orthopedic-implants-market), canine-only implants USD
   275.8 million in 2024 (same publisher, TPLO the largest segment at 29.4 %).
@@ -454,10 +467,11 @@ the hybrid printed-and-milled telescopic crowns (a variant of anchor 1), and the
 
 ## Not sourced yet
 
-- A US count of metal dental restorations per year, and the CoCr share; a US count of TTA procedures; the alloy
-  grade of the Fusion TTA cage; a published price for TTA cages and for printed instrument parts.
+- A US count of metal dental restorations per year and the CoCr share (single crowns in all materials are now
+  bracketed from practice-level data, above); a US count of TTA procedures; the alloy grade of the Fusion TTA cage; a
+  maker's price for TTA cages (two retail points are above) and for printed instrument parts.
 - The exact numeric thresholds in ISO 22674 Type 5, ISO 9693 and the instrument-reprocessing standards (paywalled);
-  marked [V]. Also the text of 21 CFR 878.4820 was not fetched.
+  marked [V]. (The text of 21 CFR 878.4820 is now fetched and quoted above.)
 - US surgical-procedure counts for instrument demand (the million-joint-replacement figure is a recalled order of
   magnitude, flagged to verify).
 - Market-report headline figures are from aggregator pages; their scope differs widely and they are not
