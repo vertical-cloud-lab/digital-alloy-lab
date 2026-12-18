@@ -117,8 +117,10 @@ FT-1's own alloy and process.
   Army.
 
 **Volume and price.**
-- **Volume:** one impeller per tank; about a few thousand Abrams in US service, with dusty deployments wearing
-  impellers fastest **(est.)**. That gives hundreds of pieces a year fleet-wide as a wear part **(est.)**.
+- **Volume:** one impeller per tank. The Army has 16 armored brigade combat teams (11 active, 5 National Guard),
+  each with 87 Abrams [A21]: about 1,400 tanks in brigades, before training, depot and prepositioned stocks and
+  allied fleets. Dusty deployments wear impellers fastest, so hundreds of pieces a year fleet-wide is plausible
+  for a wear part **(est.)**.
 - **Price:** the sourced figure is above $1,500 per conventionally supplied impeller [A7]. The printed part cost
   about a third as much, in a third of the time [A7], though a later account calls the printed impeller "a more
   expensive alternative" [A6].
@@ -196,6 +198,13 @@ ARL's specified powders (its WIP bond and wear coats) cover some of these. A mat
 What each anchor gives the later wave to start from. The organizations are where the catalog's sources place the
 demand and the approval. They are named as organizations only, and none has been contacted.
 
+**If only one goes first, we'd start with anchor 1.**
+- The real part fits FT-1's bed whole and at full size, and FT-1's second powder (316L) is the tool's own alloy
+  family.
+- Its approval route is moving now: TACOM's qualification push set a goal of 425 parts in 12 months [A18].
+- Anchor 3 fits the atomizer best, but it needs a depot partner and its materials laboratory.
+- Anchor 2 needs an alloy campaign before there is a part to offer.
+
 | | 1. Small steel spares (M249 tool) | 2. Powertrain parts where the alloy matters (impeller) | 3. Depot repair powders (final drive saddle) |
 |---|---|---|---|
 | **Market questions** | How many AM part lines TACOM and the Marine Corps have approved, and each line's yearly demand (DLA's demand history) | Yearly demand for Abrams-family impellers and fans across the Army and allied fleets, and what an hour of erosion life is worth | Repairs per year at each depot, and the powder each repair uses |
@@ -245,3 +254,6 @@ demand and the approval. They are named as organizations only, and none has been
   lifecycle manager" (2026-05-18): https://www.army.mil/article/292565
 - [A20] 1st Armored Division via DVIDS, image 9588059 (2026-03-26):
   https://www.dvidshub.net/image/9588059/1ad-dsb-hold-tour-smart-motor-pool-and-iron-foundry
+- [A21] Congressional Research Service, "The Army's M-1E3 Abrams Tank Modernization Program", In Focus IF12495
+  (updated 2025-12-15): https://www.congress.gov/crs-product/IF12495 ("the Active Component (AC) has 11 ABCTs, and
+  the Army National Guard (ARNG) has 5 ABCTs"; "Each ABCT has 87 M-1 Abrams tanks")
