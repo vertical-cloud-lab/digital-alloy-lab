@@ -217,7 +217,6 @@ different ships. The close-up on the right has its own scale bar.
 | ABS and Radian Forge's joint development project (November 2026) on qualifying WAAM components from process, sensor, inspection and test data | a qualification program; no part named | [3D Printing Industry, 2026-11-19](https://3dprintingindustry.com/news/abs-and-radian-forge-test-whether-sensor-data-can-qualify-3d-printed-ship-parts-256788/) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
-| Huisman's "large four-prong hook, with a printed weight close to 1,000 kg" (2018), given in a 2020 review as four arms spanning 1 m, 1 t and hollow inside | printed, but no test, approval or installation named; the hook that passed the 80 t load test is the cataloged two-horn prototype, and the consortium's hollow hook is cataloged separately | [Offshore magazine, 2018-01-16](https://offshore-mag.com/articles/2018/01/huisman-applies-3d-printing-technique-to-crane-hook.html), [doi:10.3390/machines8040084](https://doi.org/10.3390/machines8040084) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
 | Ramén Valves' titanium Grade 5 ball sector control valves, made by additive manufacturing (EBM among other processes, the review says) with a four-week lead time | industrial valves sold to many industries; no vessel, installation or marine test named | Edison wave 12; [Ramén Valves](https://www.ramenvalves.com/about-us/innovation/3d-additive-manufacturing/), [doi:10.3390/met16060596](https://doi.org/10.3390/met16060596) |
 | Phalanx CIWS spares and a shipboard fan impeller studied in Naval Postgraduate School theses (2019, 2023) | candidates for printing at sea, not printed parts | Edison wave 5 |
@@ -362,8 +361,8 @@ and deck gear, and fixed two mesh problems:
   [`edison/dimensions-valves-piping-repairs/`](edison/dimensions-valves-piping-repairs/answer.md)). Almost none are
   published. The one number for a part is the four-prong Huisman hook's span: 1 m, with a weight of 1 t and a hollow
   interior, from an open-access 2020 review ([doi:10.3390/machines8040084](https://doi.org/10.3390/machines8040084)).
-  The 80 t prototype's model was redrawn to span 1 m, but that span belongs to a different hook (see the hook bullet
-  below). The valves search led to the Naval Postgraduate School's article that
+  The 80 t prototype's model was redrawn to span 1 m, but that span belongs to the consortium's hollow hook (see the
+  hook bullet below). The valves search led to the Naval Postgraduate School's article that
   names the LPD 25 part a stainless steel sprocket bushing, made on Snowbird Technologies' hybrid wire-laser machine.
   That row is updated, and the model is now a split taper bushing, from NPS's public-domain photo. Class-typical values
   for large two-stroke fuel nozzles (five holes of 0.75 to 1 mm on a tip about 15 mm across, from studies of other
@@ -428,7 +427,8 @@ and deck gear, and fixed two mesh problems:
   T-shaped body, printed as a flat profile, with a round shank. 3D Printing Industry calls it "a smaller 10 ton
   prototype". The catalog had merged it with the "large four-prong hook" of about 1,000 kg named in the same article
   (four arms spanning 1 m in a 2020 review) and drawn that hook. The model is now the two-horn hook, traced from the
-  photo and scaled from the nut on its shank (still grade D); the four-prong hook is under *Screened out*.
+  photo and scaled from the nut on its shank (still grade D). The four-prong hook matches the consortium's hollow hook
+  (SWL 325 t, four prongs, over 1 x 1 m, almost 1,000 kg), which was already cataloged.
 - **Features that had dropped out** (fifth attempt). A check ran every `build.py` with CadQuery's `cut` and `union`
   wrapped to log any step that left the volume unchanged, and a contact sheet of the 73 grade D renders was read by eye.
   Three models had lost a feature without an error:

@@ -1,7 +1,7 @@
 slug: huisman-waam-offshore-crane-hook-80t-prototype
 part: 'Huisman''s first WAAM offshore crane hook: a two-horn prototype that passed an 80 t load test (2018)'
 catalog_id: huisman-waam-offshore-crane-hook-80t-prototype
-generated_utc: '2026-12-18T16:55:56Z'
+generated_utc: '2026-12-18T17:00:14Z'
 fidelity:
   grade: D
   reason: the outline (two horns, T-shaped body, round shank) is traced from S1's photo of the hook in its load-test
@@ -23,7 +23,7 @@ sources:
       a load-test rig, pulled by two round-bar slings through its horns, with the shank held by a yoke and a nut:
       a two-horn hook with a T-shaped body, printed as a flat profile (its front face shows contour-parallel weld
       beads). Every proportion is traced from this photo; the text''s ''large four-prong hook, with a printed weight
-      close to 1,000 kg'' is a different hook'
+      close to 1,000 kg'' is a different hook, the consortium''s hollow hook (cataloged separately)'
   S2:
     title: Huisman installs first 3D printed crane hook on offshore vessel
     org: 3D Printing Industry
@@ -49,7 +49,7 @@ sources:
     url: https://doi.org/10.3390/machines8040084
     license: CC BY 4.0
     used_for: 'section 4.1: a RAMLAB hook for Huisman with ''four arms with a span of 1 m'' and a weight of 1 t,
-      hollow inside: the four-prong hook, not this one (used only to tell the two apart)'
+      hollow inside: the four-prong consortium hook, not this one (used only to tell the two apart)'
 dimensions:
   px:
     value: 2.0
@@ -165,7 +165,8 @@ files:
   render: render.png
 notes: 'S1 names the load-tested device ''the world''s first 3D printed offshore crane hook'' and shows it in the
   rig; in the same text Huisman says it also prints ''a large four-prong hook, with a printed weight close to 1,000
-  kg'', which a 2020 review gives as four arms spanning 1 m and 1 t (S4). Earlier versions of this model merged
-  the two and drew the four-prong hook. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The
-  later 36 t hook and the consortium''s hollow hook are separate rows.'
+  kg'', which a 2020 review gives as four arms spanning 1 m and 1 t (S4). It matches the consortium''s hollow hook
+  (SWL 325 t, over 1 x 1 m, almost 1,000 kg), a separate row; earlier versions of this model merged the two and
+  drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The later 36 t hook is a separate
+  row too.'
 section_suggestion: a slab through the saddle and one horn shows the horn's taper from about 90 mm to its tip

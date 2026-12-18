@@ -1,8 +1,8 @@
 """Huisman's first WAAM offshore crane hook: the prototype that passed its 80 t load test (announced January 2018; made
 with RAMLAB). Grade D: no dimension is published. S1's photo shows the hook in its load-test rig: a two-horn (ramshorn)
 hook printed as a flat profile, with a round shank. The outline is traced from that photo, and the scale comes from
-taking the nut on the shank as M64. Earlier versions of this model drew a four-prong hook of 1 m span, which is a
-different hook (see the notes). Issue 574.
+taking the nut on the shank as M64. Earlier versions of this model drew a four-prong hook of 1 m span, which is the
+consortium's hollow hook, a separate row (see the notes). Issue 574.
 Run with the CadQuery env: python build.py"""
 import sys
 from pathlib import Path
@@ -19,7 +19,8 @@ S = [
            "('Huisman 3D printed offshore crane hook', 600 x 800 px) shows the hook upside down in a load-test rig, pulled by two "
            "round-bar slings through its horns, with the shank held by a yoke and a nut: a two-horn hook with a T-shaped body, "
            "printed as a flat profile (its front face shows contour-parallel weld beads). Every proportion is traced from this "
-           "photo; the text's 'large four-prong hook, with a printed weight close to 1,000 kg' is a different hook"),
+           "photo; the text's 'large four-prong hook, with a printed weight close to 1,000 kg' is a different hook, the consortium's "
+           "hollow hook (cataloged separately)"),
     Source("S2", "Huisman installs first 3D printed crane hook on offshore vessel", "3D Printing Industry", "2019-05-09",
            "https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/", "copyrighted, cited only",
            "'a smaller 10 ton prototype version of its WAAM 3D printed hook, managing to take a load of 80 tons' (January 2018); "
@@ -31,7 +32,7 @@ S = [
     Source("S4", "Possible applications of additive manufacturing technologies in shipbuilding: a review (Ziolkowski and Dyl), Machines 8(4):84",
            "MDPI", "2020-11-27", "https://doi.org/10.3390/machines8040084", "CC BY 4.0",
            "section 4.1: a RAMLAB hook for Huisman with 'four arms with a span of 1 m' and a weight of 1 t, hollow inside: the "
-           "four-prong hook, not this one (used only to tell the two apart)"),
+           "four-prong consortium hook, not this one (used only to tell the two apart)"),
 ]
 # Photo coordinates: u across the hook from its center line, w from the body's flat edge toward the horn tips (in the
 # photo the hook hangs upside down, so w runs down the image; in service it runs up). Read on a 10 px grid at 4x zoom;
@@ -105,9 +106,9 @@ part = Part(
                "whole hook scaled to fit T3 as a shape demonstrator.",
     notes="S1 names the load-tested device 'the world's first 3D printed offshore crane hook' and shows it in the rig; in the "
           "same text Huisman says it also prints 'a large four-prong hook, with a printed weight close to 1,000 kg', which a "
-          "2020 review gives as four arms spanning 1 m and 1 t (S4). Earlier versions of this model merged the two and drew "
-          "the four-prong hook. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The later 36 t hook "
-          "and the consortium's hollow hook are separate rows.",
+          "2020 review gives as four arms spanning 1 m and 1 t (S4). It matches the consortium's hollow hook (SWL 325 t, over "
+          "1 x 1 m, almost 1,000 kg), a separate row; earlier versions of this model merged the two and drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The later 36 t hook "
+          "is a separate row too.",
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.5, angtol=0.3)
