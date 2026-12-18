@@ -2,18 +2,18 @@
  "slug": "endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade",
  "piece": "whole-blade",
  "scale": 1.0,
- "tests": "the whole curved extraction blade at full size in 17-4PH, one of FT-1's steels: a 1.5 mm blade on a 50 deg arc with its shank and pivot eye (shape estimated, grade D); blade curvature and distortion after removal from the plate",
+ "tests": "the whole long 54 mm blade insert at full size in 17-4PH, one of FT-1's steels, lying on its side: a 1.5 x 8 mm blade curved in two directions on a 27 mm radius, a riser and a pinned block (form from the maker's catalog, sizes estimated, grade D); how far the curved strip springs after removal from the plate",
  "extent_mm": [
-  25.5,
-  22.4,
-  14.2
+  57.5,
+  8.0,
+  23.5
  ],
- "volume_mm3": 853.7,
+ "volume_mm3": 1937.1,
  "watertight": true,
- "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
- "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
  "fits_full_size_on": [
-  "D40 (39.8 mm, 15 mm tall)"
+  "T3 (112 x 51 mm, 11 mm tall)"
  ],
  "fine_features": [
   "none flagged"

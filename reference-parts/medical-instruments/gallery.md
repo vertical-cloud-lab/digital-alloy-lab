@@ -544,15 +544,15 @@ Regulator: none (research); powered-drill bits are accessories under 21 CFR 878.
 
 Sources: [S1](https://www.metal-am.com/metal-additively-manufactured-bone-drill-integrated-cooling-channels-improves-surgical-processes/) Metal additively manufactured bone drill with integrated cooling channels improves surgica · [S2](https://additivemanufacturing.media/articles/3d-printed-medical-drills-keep-bone-cool-during-surgery) 3D printed medical drills keep bone cool during surgery
 
-### endoCupcut 17-4PH acetabular cup extraction blade (Endocon / Weber-KP), 54 mm size
+### endoCupcut 17-4PH acetabular cup extraction blade insert (Endocon / Weber-KP), 54 mm long blade
 
 [<img src="endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/render.png" width="640" alt="render of endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade">](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (DMLM) [S1][S2] · 17-4PH · 25 × 22 × 14 mm · FT-1: full size on D40 · status: serial production, in clinical use (2018 reports) [S1][S2] · [`endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/`](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/RECONSTRUCTION.md)
+**Grade D** · LPBF (DMLM) [S1][S2] · 17-4PH · 58 × 8 × 24 mm · FT-1: full size on T3 · status: serial production, in clinical use (2018 reports) [S1][S2] · [`endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/`](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/RECONSTRUCTION.md)
 
 Regulator: EU: reusable surgical instrument, MDR class not stated in sources (est. Class Ir); no FDA filing found
 
-Sources: [S1](https://3dprint.com/225348/endocupcut-3d-printed-blades/) endoCupcut 3D printed blades (3DPrint.com article; title from URL) · [S2](https://www.ge.com/additive/blog/additive-cutting-edge-joint-replacement-surgery) additive cutting edge joint replacement surgery (GE Additive blog; title as shown in searc · [S3](https://www.metal-am.com/additively-manufactured-cutting-blades-enable-improved-medical-implant-extraction/) Additively manufactured cutting blades enable improved medical implant extraction
+Sources: [S1](https://3dprint.com/225348/endocupcut-3d-printed-blades/) endoCupcut 3D printed blades (3DPrint.com article; title from URL) · [S2](https://www.ge.com/additive/blog/additive-cutting-edge-joint-replacement-surgery) additive cutting edge joint replacement surgery (GE Additive blog; title as shown in searc · [S3](https://www.metal-am.com/additively-manufactured-cutting-blades-enable-improved-medical-implant-extraction/) Additively manufactured cutting blades enable improved medical implant extraction · [S4](https://www.endocon.de/endocupcut.html) endoCupcut - Acetabular cup cutter (product page) and endocon Product Catalog EN, pp. 18-2
 
 ### 316L acetabular shell trial, 50 mm OD (EOS M290, Carnegie Mellon feasibility study)
 

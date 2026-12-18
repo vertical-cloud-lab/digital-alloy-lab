@@ -106,9 +106,9 @@ SECTIONS = {
     ],
     "endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade": [
         ("whole-blade", "whole", {}, 1.0,
-         "the whole curved extraction blade at full size in 17-4PH, one of FT-1's steels: a 1.5 mm blade on a "
-         "50 deg arc with its shank and pivot eye (shape estimated, grade D); blade curvature and distortion after "
-         "removal from the plate"),
+         "the whole long 54 mm blade insert at full size in 17-4PH, one of FT-1's steels, lying on its side: a "
+         "1.5 x 8 mm blade curved in two directions on a 27 mm radius, a riser and a pinned block (form from the "
+         "maker's catalog, sizes estimated, grade D); how far the curved strip springs after removal from the plate"),
     ],
     "philips-tungsten-2d-antiscatter-grid-cbct": [
         ("lateral-end-25mm", "box", dict(x0=118.13, x1=143.13, y0=-12.5, y1=12.5, z0=0.0, z1=10.0), 1.0,

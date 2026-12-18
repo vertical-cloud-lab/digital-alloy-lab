@@ -70,9 +70,10 @@ Two parts from the second gap-fill search were cut on 2026-12-18 as well:
   gaps, at FT-1's limit for open channels, and the paper reports that the DMLS original cracked at the gaps' curved
   surfaces, so the as-built gap surface is the thing to inspect.
 - the [Endocon endoCupcut 17-4PH cup-extraction blade](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/print/whole-blade.png)
-  (25.5 x 22.4 x 14.2 mm on D40). It is grade D (only the alloy, the printer and the 44-72 mm size range are
-  stated), but it is a serial product printed in 17-4PH, one of FT-1's steels, so it is a quick check of curved thin
-  steel against distortion.
+  (57.5 x 8 x 23.5 mm lying on its side on T3; the long 54 mm insert). It is grade D: the alloy, the printer and the
+  sizes are stated, and the maker's catalog shows its form (a pinned block carrying a hook-shaped blade curved in two
+  directions), but not its section. It is a serial product printed in 17-4PH, one of FT-1's steels, so it is a quick
+  check of curved thin steel against distortion.
 
 One more 5 mm instrument part was cut on 2026-12-18: the jaw of the
 [TU Delft 2-DOF laparoscopic gripper](tudelft-bite-printed-2dof-laparoscopic-gripper/print/whole-jaw.png)
