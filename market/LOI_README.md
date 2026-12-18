@@ -43,12 +43,12 @@ members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-75 targets, 55 of them at 51 companies; 43 in Utah or the Intermountain West; 22 with a named public speaker; 61 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+76 targets, 56 of them at 52 companies; 44 in Utah or the Intermountain West; 22 with a named public speaker; 62 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `P1-injector` (15) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
-| `P2-tank` (13) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
+| `P2-tank` (14) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Astroscale U.S. (12) | Orbit Fab (12) | True Anomaly (12) |
 | `P3-fuelnozzle` (11) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Boom Supersonic (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
@@ -59,7 +59,7 @@ Companies only (the `sector` column; issue 568 asks for letters "more on the com
 | Part | 1 | 2 | 3 |
 |---|---|---|---|
 | `P1-injector` | Ursa Major, CO (16) | Sierra Space, CO (12) | Agile Space Industries, CO (12) |
-| `P2-tank` | Agile Space Industries, CO (12) | Orbit Fab, CO (12) | True Anomaly, CO (12) |
+| `P2-tank` | Agile Space Industries, CO (12) | Astroscale U.S., CO (12) | Orbit Fab, CO (12) |
 | `P3-fuelnozzle` | Beehive Industries, CO (16) | Parker Aerospace, OH (15) | Williams International, UT (12) |
 | `P4-pylonbracket` | Barnes Aerospace, UT (12) | Norsk Titanium, NY (12) | Airbus, NC (10) |
 | `P5-kickbracket` | KIHOMAC, UT (12) | Kitco Defense, UT (12) | Lockheed Martin F-22 Sustainment, UT (10) |
@@ -126,7 +126,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources twice, the second time on 18 Dec (eleven scores changed),
   through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open questions and the
-  lab's own proposals are marked in the notes. All 366 source links were checked on 18 Dec.
+  lab's own proposals are marked in the notes. All 369 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
 - **Qualification routes** use the standards in thread 3's `qualification/test_matrix.csv` (issue 572, at

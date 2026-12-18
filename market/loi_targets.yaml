@@ -1176,6 +1176,57 @@ targets:
       Its tank supplier and PMD type are not public. The first RAVEN and NEST vehicles are planned for launch in 2030
       (release of 13 Apr 2026). It named a new CEO and opened a Series B in Jul 2026, so the contact may have changed.
   - part_id: P2-tank
+    target: Astroscale U.S.
+    unit_or_program: >-
+      APS-R refueler for the U.S. Space Force (Space Systems Command), Denver
+    location: Denver, CO
+    region: intermountain-west
+    target_type: in-space-propulsion
+    relation_to_part: >-
+      buys: its APS-R refueler, a 300 kg spacecraft, carries a refillable hydrazine tank to refuel a Space Force
+      satellite in geostationary orbit, refill at Orbit Fab's depot and refuel a second one (announced Apr 2025). Space
+      Systems Command now plans the mission for 2027. Southwest Research Institute builds the bus; the tank's maker is
+      not named.
+    role_to_approach: Refueler program manager or propulsion lead, Denver
+    email_hook: >-
+      Astroscale U.S.'s refueler carries a refillable hydrazine tank for Space Force satellites, so you know what a tank
+      that is filled again in orbit must survive.
+    gain: >-
+      Coupon data on printed titanium tank walls and vane joints, fatigue included, for refuelers whose tanks are filled
+      and emptied many times in orbit.
+    letter_part: >-
+      Printed Ti-6Al-4V propellant tank with an integral vane propellant-management device for a refueling spacecraft
+      (the SDL/Velo3D half-ESPA tank as the reference; first article the 3.2 mm wall-and-vane coupon)
+    letter_volume_hint: >-
+      One refillable hydrazine tank per refueler; the first flies on a Space Force mission planned for 2027:
+      https://satnews.com/2026/09/26/u-s-space-force-schedules-2027-on-orbit-servicing-missions-with-astroscale-u-s-and-starfish-space/
+    letter_qualification_route: >-
+      AIAA S-080 metallic pressure vessels and range safety (SSCMAN 91-710 Vol. 3); coupon tensile, fatigue and crack
+      growth, then proof, pressure cycling and random vibration (full test list: qualification/test_matrix.csv, DAL
+      issue 572)
+    letter_they_provide: Tank requirements (propellant, MEOP, fill cycles) and test support if it offers any
+    likelihood: 4
+    likelihood_reason: >-
+      Regional company whose business is moving propellant between spacecraft; no BYU or Utah link found.
+    value: 3
+    value_reason: >-
+      Buys a refillable tank for each refueler, but another firm builds the bus and the tank's maker is not public.
+    confidence: verified
+    sources:
+    - https://www.astroscale.com/en/news/astroscale-u-s-to-lead-the-first-ever-refueling-of-a-united-states-space
+    - >-
+      https://satnews.com/2026/09/26/u-s-space-force-schedules-2027-on-orbit-servicing-missions-with-astroscale-u-s-and-starfish-space/
+    - https://www.airandspaceforces.com/space-force-satellite-refueling-demos/
+    notes: >-
+      Astroscale's release (Denver, 7 Apr 2025) describes the APS-R as a 300 kg refueler with a refillable hydrazine
+      tank, built under a Space Systems Command change to the Space Enterprise Consortium's space mobility and logistics
+      prototype project (23-05), with the bus from Southwest Research Institute and refueling interfaces from Orbit Fab,
+      and then manifested for summer 2026. Air & Space Forces (Apr 2025) says the refueler would refuel a Space Force
+      satellite, refill from Orbit Fab's depot on the same rocket and refuel a second. SatNews (26 Sep 2026) reports
+      Space Systems Command's plan to fly it in 2027, moving hydrazine or a green propellant and refilling its own
+      internal tanks at a commercial depot. Ask once with Orbit Fab, its depot partner. Not confirmed: who makes the
+      tank, its alloy, and how many refuelers would follow the demonstration.
+  - part_id: P2-tank
     target: U.S. Space Force, Space Systems Command
     unit_or_program: >-
       Space Test Program (STP), managed by SSC's System Delta 89 (named the Innovation and Prototyping Acquisition Delta
