@@ -3,7 +3,7 @@
 *One of six part pages in the [synthesis of DAL issue 568](README.md). Every number is an estimate or a simulation, and each section ends with the thread file it comes from. Built by [`build_synthesis.py`](build_synthesis.py); edit the prose in [`pages.py`](pages.py).*
 
 <!-- BEGIN generated: takeaway -->
-**Rank 6.** The pylon bracket ranks last. It has the smallest market of the six: about 530 printed titanium brackets a year on the A350 and 787, worth $1.31M. Printing it also costs about twice what machining does ($2,480 against $1,250, both estimates), so its case rests on weight and titanium lead times (thread 1). Qualification is moderate: $482K and 319 days at the mid case, with 35% of the cost in rows BYU runs (thread 3). On the twin the three vertical-lab arms reach G5 between day 541 and day 614, against day 634 for the conventional lab, so the network gains one to three months here (thread 5). The best regional letter targets are Hill's depot and Utah aerostructures shops. They would sign for military or general titanium brackets, not for the A350 part, which only Airbus and its suppliers buy (thread 4; see [C8](CONSISTENCY.md#c8-p4s-top-letter-targets-sign-for-military-or-general-brackets-not-the-a350-part)).
+**Rank 6.** The pylon bracket ranks last. It has the smallest market of the six: about 530 printed titanium brackets a year on the A350 and 787, worth $1.31M. Printing it also costs about twice what machining does ($2,480 against $1,250, both estimates), so its case rests on weight and titanium lead times (thread 1). Qualification is moderate: $482K and 319 days at the mid case, with 35% of the cost in rows BYU runs (thread 3). On the twin the three vertical-lab arms reach G5 between day 541 and day 614, against day 634 for the conventional lab, so the network gains one to three months here. The rerun did not touch P4 (thread 5). The best regional letter targets are Hill's depot and Utah aerostructures shops. They would sign for military or general titanium brackets, not for the A350 part, which only Airbus and its suppliers buy (thread 4; see [C8](CONSISTENCY.md#c8-p4s-top-letter-targets-sign-for-military-or-general-brackets-not-the-a350-part)).
 <!-- END generated: takeaway -->
 
 | | |
@@ -17,7 +17,7 @@
 | Twin, days to G4 part qualified (median seed) | pKGFN 520; conventional lab 582 |
 | Twin, days to G5 approved (median seed) | pKGFN 563; conventional lab 634 |
 | Letter-of-intent targets | 10 ranked, 5 in Utah or the Intermountain West (5 in Utah); first: Ogden Air Logistics Complex (USAF) |
-| Rank in this synthesis | **6 of 6** (score 13.6); the same rank in 32 of 36 one-at-a-time moves, between 4 and 6 in all of them ([ranking](README.md#ranking)) |
+| Rank in this synthesis | **6 of 6** (score 13.6); the same rank in 35 of 36 one-at-a-time moves, between 5 and 6 in all of them ([ranking](README.md#ranking)) |
 
 ## 1. Who buys it and how many a year (thread 1)
 
@@ -37,21 +37,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $828K, so one month sooner is worth $69.0K (thread 1's value of time, which thread 5 also uses).
 - **Status:** estimate.
 
-Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `8d87766`).
+Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `1fa0c42`).
 
 ## 2. Where it sits (thread 2)
 
-![P4-pylonbracket in place: the bracket on a pylon rib, holding a harness clamp](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills/P4-pylonbracket-in-place.jpg)
+![P4-pylonbracket in place: the bracket on a pylon rib, holding a harness clamp](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P4-pylonbracket-in-place.jpg)
 
-*The bracket on a pylon rib, holding a harness clamp: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills)).*
+*The bracket on a pylon rib, holding a harness clamp: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills)).*
 
-- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 4:53](https://www.youtube.com/watch?v=pXD0CqHUCnk&t=293s) (unlisted, a preliminary draft render). The part's own cut, `P4-pylonbracket.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
-- **Exploded view:** [`P4-pylonbracket-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills/P4-pylonbracket-exploded.jpg).
+- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 6:11](https://www.youtube.com/watch?v=6qb_C5pOjGg&t=371s) (unlisted, a preliminary draft render). The part's own cut, `P4-pylonbracket.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
+- **Exploded view:** [`P4-pylonbracket-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P4-pylonbracket-exploded.jpg).
 - **Visibility:** in the assembly shot the part is never less than 35% visible (mean 96%, last frame 96%).
 
-**Test order** as thread 2 animated it, against thread 3's final matrix:
+**Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, from thread 3's draft `0799ca6`) | Final matrix (thread 3, `a92010e`) |
+| # | Animated (thread 2, `65be096`, from thread 3's `a92010e`) | Matrix (thread 3, `0270678`) |
 |---|---|---|
 | 1 | P4-T03 ct | P4-T03 CT and first article inspection |
 | 2 | P4-T04 static | P4-T04 Static test |
@@ -60,7 +60,7 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `356a47e`).
+Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `65be096`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -95,7 +95,7 @@ Part-level tests on the qualification article, in order:
 
 - BYU + outside: P4-M01 Powder lot acceptance; P4-M02 Room-temperature tensile; P4-M03 Compression; P4-M04 High-cycle fatigue S-N; P4-M06 Chemistry; P4-P04 Witness coupons on each qualification build; P4-T04 Static test: limit load; P4-T05 Part fatigue test to 2-3 design lives.
 
-Source: thread 3, [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/figures/gantt_P4-pylonbracket.png) ([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), `a92010e`).
+Source: thread 3, [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/figures/gantt_P4-pylonbracket.png) ([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), `0270678`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -110,11 +110,11 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $69.0K a month: pKGFN 2.1 months, $142K; BOFN 2.8 months, $195K; standard GP 0.8 months, $51.7K. The fastest arm to G4 here is BOFN (vertical lab).
 
-**Caveat for this part.** FT-1 prints the bracket at 0.292x as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V truth and one set of property minima on the twin, so their discovery milestones D1 and D2 are identical. Arconic calls the part non-load-bearing; no tests of the real bracket are on record.
+**Caveat for this part.** FT-1 prints the bracket at 0.292x as a stand-in for Ti-6Al-4V. P2 and P4 share one Ti-6Al-4V truth and the same seeds, so their discovery milestones D1 and D2 are identical. The rerun did not touch P4, and its campaigns repeat the earlier run bit for bit. Arconic calls the part non-load-bearing; no tests of the real bracket are on record.
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_P4-pylonbracket.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_floor_P4-pylonbracket.png), with each station marked by the nodes it serves.
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_P4-pylonbracket.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_floor_P4-pylonbracket.png), with each station marked by the nodes it serves.
 
-Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `4cd5c94`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `394e5fa`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -131,8 +131,8 @@ Source: thread 4, [`market/loi_targets.csv`](https://github.com/vertical-cloud-l
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, thread 5 read the final files of threads 1 and 3 ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), and the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). For this part:
+For all six parts, the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). Thread 5's rerun read threads 1 and 3 one commit before their latest fixes ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), which matters for P3's engine row ([C10](CONSISTENCY.md#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)) and P2's value of time ([C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)). For this part:
 
-- **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** small for P4: thread 1's value of a faster qualification moves 1%.
-- **[C2. Thread 2's test animations follow thread 3's draft order](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order):** same order; the narration's "no yield" is thread 3's "no detrimental deformation" at limit load.
-- **[C8. P4's top letter targets sign for military or general brackets, not the A350 part](CONSISTENCY.md#c8-p4s-top-letter-targets-sign-for-military-or-general-brackets-not-the-a350-part):** the top regional targets would sign for military or general titanium brackets, not for Part 25 certification of the A350 part.
+- **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** resolved in thread 1 (`1fa0c42`); small for P4.
+- **[C2. Thread 2's test animations follow thread 3's draft order](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order):** same order before and after; the narration's "no yield" is thread 3's "no detrimental deformation" at limit load.
+- **[C8. P4's top letter targets sign for military or general brackets, not the A350 part](CONSISTENCY.md#c8-p4s-top-letter-targets-sign-for-military-or-general-brackets-not-the-a350-part):** still open, and no number moves: the top regional targets would sign for military or general titanium brackets, not for Part 25 certification of the A350 part.

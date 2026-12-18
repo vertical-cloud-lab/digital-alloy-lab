@@ -1,7 +1,0 @@
-part_id,rows,cost_low,cost_high,days_low,days_high
-P1-injector,26,760870,4212400,227,641
-P2-tank,23,259470,1207500,181,550
-P3-fuelnozzle,23,2724970,24216300,365,1060
-P4-pylonbracket,17,130670,845300,157,481
-P5-kickbracket,13,57910,366800,492,2601
-P6-horn,17,47910,228500,75,292

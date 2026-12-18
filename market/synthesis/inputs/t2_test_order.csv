@@ -1,36 +1,41 @@
 part_id,seq,row_id,station,test,standard,source
-P1-injector,1,P1-T03,ct,"CT and first article inspection of each article (passages, trapped powder, dimensions)",ASTM E1570; AS9102; NASA-STD-5009B,thread 3 test_matrix.csv @ 0799ca6e
-P1-injector,2,P1-T05,proof,Proof pressure and helium leak test of each circuit,NASA-STD-5012 proof factors; ASTM E499,thread 3 test_matrix.csv @ 0799ca6e
-P1-injector,3,P1-T06,flow,"Water cold-flow calibration: flow coefficient per circuit, element uniformity",program-specific (NASA practice),thread 3 test_matrix.csv @ 0799ca6e
-P1-injector,4,P1-T07,hotfire,Hot-fire qualification campaign (starts and seconds to 2x or more the duty cycle),NASA-STD-5012; program qualification plan,thread 3 test_matrix.csv @ 0799ca6e
-P1-injector,5,P1-T08,ct_post,"Post-fire CT, flow re-check and sectioning of one unit",NASA-STD-6030; NASA-STD-5012,thread 3 test_matrix.csv @ 0799ca6e
-P1-injector,6,P1-T04,cutup,"Pre-production article cut-up: metallography of posts, manifolds and face",NASA-STD-6030 pre-production article evaluation,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,1,P2-T03,ct,"CT, dimensions and internal volume of each tank",NASA-STD-5009B; ASTM E1570; AS9102,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,2,P2-T04,proof,"Proof test at 1.5x MEOP (600 psi), each tank",AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080; NASA-STD-5001,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,3,P2-T05,leak,"Helium leak test, each tank",ASTM E499 / E1603; AIAA S-080,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,4,P2-T06,vibe,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, 70% water fill at 400 psi",GSFC-STD-7000 (GEVS); launch-vehicle environment,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,5,P2-T07,cycle,"Pressure cycling 40-400 psi (SDL: 1,005 cycles on SN2)",AIAA S-080 qualification cycling; AFSPCMAN 91-710,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,6,P2-T08,burst,"Burst: hold 2x MEOP (800 psi), then to failure (SDL: 1,875 psi, leak before burst)",AFSPCMAN 91-710 Vol. 3 ch. 12; AIAA S-080,thread 3 test_matrix.csv @ 0799ca6e
-P2-tank,7,P2-T09,cutup,Post-test CT and fractography of the burst origin against the predicted fillet,NASA-STD-5019A; ASTM E1570,thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,1,P3-T03,ct,CT and first article inspection,ASTM E1570; AS9102,thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,2,P3-T04,proof,Proof pressure and leak test of each nozzle,14 CFR 33.64,thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,3,P3-T05,flow,Flow number and spray pattern (patternation) of each nozzle,OEM acceptance spec,thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,4,P3-T06,vibe,Component vibration endurance on a shaker,14 CFR 33.63 (engine vibration survey covers the installed part),thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,5,P3-T07,rig,"Combustor sector rig: ignition, lean blowout, emissions, pattern factor",14 CFR 33 (operability); OEM rig plan,thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,6,P3-T08,coking,Fuel coking and thermal cycling durability rig,14 CFR 33.19 (durability); OEM rig plan,thread 3 test_matrix.csv @ 0799ca6e
-P3-fuelnozzle,7,P3-T09,engine,"Engine tests: 150-h endurance, initial maintenance inspection test, teardown","14 CFR 33.87, 33.90, 33.93",thread 3 test_matrix.csv @ 0799ca6e
-P4-pylonbracket,1,P4-T03,ct,CT and first article inspection,ASTM E1570; AS9102,thread 3 test_matrix.csv @ 0799ca6e
-P4-pylonbracket,2,P4-T04,static,"Static test: limit load (no yield) and ultimate load (1.5x limit, no failure)","14 CFR 25.305, 25.307",thread 3 test_matrix.csv @ 0799ca6e
-P4-pylonbracket,3,P4-T05,fatigue,Part fatigue test to 2-3 design lives,14 CFR 25.571 (if applicable); airframer fatigue spec,thread 3 test_matrix.csv @ 0799ca6e
-P4-pylonbracket,4,P4-T06,fit,Installation and fit check on the pylon,airframer installation drawing,thread 3 test_matrix.csv @ 0799ca6e
-P5-kickbracket,1,P5-T01,ct,"First article inspection, CT and fit check against the kick panel",AS9102; ASTM E1570,thread 3 test_matrix.csv @ 0799ca6e
-P5-kickbracket,2,P5-T02,static,"Static (""stress"") test of the bracket to limit and ultimate load",MIL-STD-1530D; MIL-HDBK-516C,thread 3 test_matrix.csv @ 0799ca6e
-P5-kickbracket,3,P5-T03,fatigue,Durability test of the bracket (only if the part category calls for it),EZ-SB-19-01; MIL-STD-1530D,thread 3 test_matrix.csv @ 0799ca6e
-P5-kickbracket,4,P5-T05,fit,Trial installation on one aircraft and in-service monitoring until it returns to depot,depot engineering disposition,thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,1,P6-T02,ct,CT and dimensional check of corrugations and aperture,ASTM E1570,thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,2,P6-T03,rough,Surface roughness of the bore and corrugations,ISO 21920,thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,3,P6-T04,s11,"Return loss (S11), WR-08 band",program RF spec,thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,4,P6-T05,pattern,Gain and far-field patterns at 118.75 GHz,program RF spec,thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,5,P6-T06,vibe,Random vibration at protoflight level (component or CubeSat level),GSFC-STD-7000 (GEVS); CubeSat dispenser requirements,thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,6,P6-T07,tvac,Thermal vacuum cycling,GSFC-STD-7000 (GEVS),thread 3 test_matrix.csv @ 0799ca6e
-P6-horn,7,P6-T08,s11_post,Post-environment RF re-check (S11 and pattern cut),program RF spec,thread 3 test_matrix.csv @ 0799ca6e
+P1-injector,1,P1-T03,ct,"CT and first article inspection of each article (passages, trapped powder, dimensions)","NASA-STD-6030 (full-coverage special NDE, Class A); NASA-STD-5009C; ASTM E1570; AS9102",thread 3 test_matrix.csv @ a92010e1
+P1-injector,2,P1-T05,proof,Proof pressure (1.2x) and helium leak test of each circuit of each unit,NASA-STD-5012C (proof factor 1.2); NASA-STD-6030 (every Class A and B part is proof tested); ASTM E499,thread 3 test_matrix.csv @ a92010e1
+P1-injector,3,P1-T06,flow,"Water cold-flow calibration: flow coefficient per circuit, element uniformity",program-specific (NASA practice),thread 3 test_matrix.csv @ a92010e1
+P1-injector,4,P1-T07,hotfire,"Hot-fire qualification of two units, to at least 2x the service life in starts and seconds","NASA-STD-5012C (qualification hot fire to 2x service life; 6 units for a pump-fed engine, at least 1 for a pressure-fed one); program qualification plan",thread 3 test_matrix.csv @ a92010e1
+P1-injector,5,P1-T08,ct_post,"Post-fire CT, flow re-check and sectioning of one unit",NASA-STD-6030; NASA-STD-5012C,thread 3 test_matrix.csv @ a92010e1
+P1-injector,6,P1-T04,cutup,"Pre-production article cut-up: metallography of posts, manifolds and face",NASA-STD-6030 pre-production article evaluation,thread 3 test_matrix.csv @ a92010e1
+P1-injector,7,P1-T11,burst,"Qualification pressure test of the third unit at 1.5x MEOP, then taken to failure",NASA-STD-5012C (qualification pressure factor 1.5); NASA-STD-5019A,thread 3 test_matrix.csv @ a92010e1
+P2-tank,1,P2-T03,ct,"CT before testing: wall thickness, vanes, voids, inclusions, internal volume",NASA-STD-5009C; ASTM E1570; AS9102,thread 3 test_matrix.csv @ a92010e1
+P2-tank,2,P2-T04,proof,Proof test at 1.5x MEOP (600 psi),SSCMAN 91-710 Vol. 3 (AFSPCMAN 91-710 until 2022); AIAA S-080; NASA-STD-5001,thread 3 test_matrix.csv @ a92010e1
+P2-tank,3,P2-T08,hold,"Burst pressure hold at 2x MEOP (800 psi) on SN1, no deformation or leak",SSCMAN 91-710 Vol. 3 (AFSPCMAN 91-710 until 2022); AIAA S-080,thread 3 test_matrix.csv @ a92010e1
+P2-tank,4,P2-T07,cycle,"Pressure cycling 50-400 psi, 80 cycles (4x mission safe life) on SN1",AIAA S-080 qualification cycling; NASA-STD-5019A safe life,thread 3 test_matrix.csv @ a92010e1
+P2-tank,5,P2-T06,vibe,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, at MEOP with nitrogen, 70% water fill",GSFC-STD-7000 (GEVS); launch-vehicle environment,thread 3 test_matrix.csv @ a92010e1
+P2-tank,6,P2-T11,thermal,"Thermal cycling, 12 cycles from -20 C to 80 C, at MEOP with nitrogen, 13 thermocouples",GSFC-STD-7000 (GEVS) thermal; program-specific,thread 3 test_matrix.csv @ a92010e1
+P2-tank,7,P2-T05,leak,"Leak tests at MEOP: helium sniffer, helium vacuum leak, nitrogen pressure decay",ASTM E499 / E1603; AIAA S-080,thread 3 test_matrix.csv @ a92010e1
+P2-tank,8,P2-T09,ct_post,CT after testing: no deformation or damage against the pre-test scan,NASA-STD-5009B; ASTM E1570,thread 3 test_matrix.csv @ a92010e1
+P2-tank,9,P2-T12,cycle_fail,"Pressure cycling to failure on SN2 (more than 1,000 cycles against the 80 required)",AIAA S-080 (margin demonstration); NASA-STD-5019A,thread 3 test_matrix.csv @ a92010e1
+P2-tank,10,P2-T13,burst,"Burst to failure on SN6 (1,875 psi = 4.7x MEOP; crack through the 0.125 in wall, leak before burst) and fractography",SSCMAN 91-710 Vol. 3 (AFSPCMAN 91-710 until 2022); AIAA S-080; NASA-STD-5019A,thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,1,P3-T03,ct,CT and first article inspection,ASTM E1570; AS9102,thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,2,P3-T04,proof,"Proof pressure (the greatest of 1.1x max working, 1.33x normal working, or normal + 5 psi; 1-min hold) and leak test of each nozzle",14 CFR 33.64(a)(1),thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,3,P3-T05,flow,Flow number and spray pattern (patternation) of each nozzle,OEM acceptance spec,thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,4,P3-T11,burst,"Burst test of three tips (the greatest of 1.15x max possible, 1.5x max working, or max possible + 5 psi)",14 CFR 33.64(a)(2) and (b),thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,5,P3-T06,vibe,Component vibration endurance on a shaker,14 CFR 33.63 (the engine vibration survey covers the installed part),thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,6,P3-T07,rig,"Combustor rig: ignition, lean blowout, emissions, pattern factor",14 CFR 33 (operability); OEM rig plan,thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,7,P3-T08,coking,Fuel coking and thermal cycling durability rig,14 CFR 33.19 (durability); OEM rig plan,thread 3 test_matrix.csv @ a92010e1
+P3-fuelnozzle,8,P3-T09,engine,"Engine tests: 150-h endurance (25 x 6-h sequence), initial maintenance inspection test, teardown","14 CFR 33.87, 33.90, 33.93",thread 3 test_matrix.csv @ a92010e1
+P4-pylonbracket,1,P4-T03,ct,CT and first article inspection,ASTM E1570; AS9102,thread 3 test_matrix.csv @ a92010e1
+P4-pylonbracket,2,P4-T04,static,"Static test: limit load (no detrimental deformation) and ultimate load (1.5x limit, held 3 s)","14 CFR 25.303, 25.305, 25.307; 25.621 casting factors as the analog for AM special factors",thread 3 test_matrix.csv @ a92010e1
+P4-pylonbracket,3,P4-T05,fatigue,Part fatigue test to 2-3 design lives,14 CFR 25.571 (if applicable); airframer fatigue spec,thread 3 test_matrix.csv @ a92010e1
+P4-pylonbracket,4,P4-T06,fit,Installation and fit check on the pylon,airframer installation drawing,thread 3 test_matrix.csv @ a92010e1
+P5-kickbracket,1,P5-T01,ct,"First article inspection, CT and fit check against the kick panel",AS9102; ASTM E1570,thread 3 test_matrix.csv @ a92010e1
+P5-kickbracket,2,P5-T02,static,"Static (""stress"") test of the bracket to limit and ultimate load",MIL-STD-1530D; MIL-HDBK-516C,thread 3 test_matrix.csv @ a92010e1
+P5-kickbracket,3,P5-T03,fatigue,Durability test of the bracket (only if the part category calls for it),EZ-SB-19-01; MIL-STD-1530D,thread 3 test_matrix.csv @ a92010e1
+P5-kickbracket,4,P5-T05,fit,Trial installation on one aircraft and in-service monitoring until it returns to depot,depot engineering disposition,thread 3 test_matrix.csv @ a92010e1
+P6-horn,1,P6-T02,ct,CT and dimensional check of corrugations and aperture,ASTM E1570,thread 3 test_matrix.csv @ a92010e1
+P6-horn,2,P6-T03,rough,Surface roughness of the bore and corrugations,ISO 21920,thread 3 test_matrix.csv @ a92010e1
+P6-horn,3,P6-T04,s11,Return loss (S11) near 118.75 GHz,program RF spec,thread 3 test_matrix.csv @ a92010e1
+P6-horn,4,P6-T05,pattern,Gain and far-field patterns at 118.75 GHz,program RF spec,thread 3 test_matrix.csv @ a92010e1
+P6-horn,5,P6-T06,vibe,"Random vibration at protoflight level, 14.1 Grms for 1 min per axis (component) or CubeSat level",GSFC-STD-7000B (GEVS); CubeSat dispenser requirements,thread 3 test_matrix.csv @ a92010e1
+P6-horn,6,P6-T07,tvac,Thermal vacuum cycling at protoflight margins,GSFC-STD-7000B (GEVS),thread 3 test_matrix.csv @ a92010e1
+P6-horn,7,P6-T08,s11_post,Post-environment RF re-check (S11 and a pattern cut),program RF spec,thread 3 test_matrix.csv @ a92010e1

@@ -35,23 +35,28 @@ INP = HERE / "inputs"
 DAL = "vertical-cloud-lab/digital-alloy-lab"
 BYU = "vertical-cloud-lab/byu-vcl"
 
-# The final PR of each thread and the commit read (issue 568's synthesis comment names the PRs).
+# The final PR of each thread and the commit read (issue 568's synthesis comment names the PRs; the heads after the
+# fixes from CONSISTENCY.md, as listed in PR 629's refresh request of 18 December).
 PINS = {
     "t1": dict(repo=DAL, pr=591, issue=570, branch="claude/issue-570-20261217-2131",
-               commit="8d8776629c996e4cd09d6052139b1fd93646607f", title="Thread 1: customers and market volumes"),
+               commit="1fa0c42aabb7791353d774131aeba5d6abdef9a5", title="Thread 1: customers and market volumes"),
     "t2": dict(repo=DAL, pr=598, issue=571, branch="claude/issue-571-20261217-2131",
-               commit="356a47e207f240fe9fe938a4171881def130000a", title="Thread 2: assemblies and test renders"),
+               commit="65be096d4c336de8e82163f707dda86a0f8b7106", title="Thread 2: assemblies and test renders"),
     "t3": dict(repo=DAL, pr=590, issue=572, branch="claude/retry-issue-572-20261217-2207",
-               commit="a92010e16296af06452385784465d8bce1ec8ca3", title="Thread 3: qualification"),
+               commit="0270678da69721d73c7b0a1a928796b9d20801d1", title="Thread 3: qualification"),
     "t4": dict(repo=DAL, pr=626, issue=573, branch="claude/retry-issue-573-20261218-1534",
                commit="465716691d3c7fe0cf6e3973bb0cb98e2ec57d38", title="Thread 4: letters of intent"),
     "t5": dict(repo=BYU, pr=580, issue=579, branch="claude/issue-579-20261217-2131",
-               commit="4cd5c94de294a4aee0a33070e93f898ed97f9fda", title="Thread 5: twin campaigns"),
-    # thread 3's superseded drafts (PR 585), which threads 1 and 2 read; used only by CONSISTENCY.md
-    "t3_draft_t2": dict(repo=DAL, pr=585, issue=572, branch="claude/issue-572-20261217-2132",
-                        commit="0799ca6ee1e3bb89a875200dcd493e978cae2cb5", title="Thread 3 draft read by thread 2"),
-    "t3_draft_t1": dict(repo=DAL, pr=585, issue=572, branch="claude/issue-572-20261217-2132",
-                        commit="32523ee832f99345ec76e4968584c8ab4a9e1d68", title="Thread 3 draft read by thread 1"),
+               commit="394e5fabe8fa122b5888bdd20bdf01774bff3c95", title="Thread 5: twin campaigns"),
+    # the commits the other threads read, one before the latest fixes; used only by CONSISTENCY.md and the
+    # "before the fixes" scenarios. Thread 3 before its P3 fix: read by thread 1 (summary.csv), thread 2 (the test
+    # order) and thread 5 (test_matrix.csv). Thread 1 before its C1 and C4 fixes: read by thread 5.
+    "t3_prev": dict(repo=DAL, pr=590, issue=572, branch="claude/retry-issue-572-20261217-2207",
+                    commit="a92010e16296af06452385784465d8bce1ec8ca3",
+                    title="Thread 3 before the P3 fix, read by threads 1, 2 and 5"),
+    "t1_prev": dict(repo=DAL, pr=591, issue=570, branch="claude/issue-570-20261217-2131",
+                    commit="8d8776629c996e4cd09d6052139b1fd93646607f",
+                    title="Thread 1 before the C1 and C4 fixes, read by thread 5"),
 }
 
 PARTS = ["P1-injector", "P2-tank", "P3-fuelnozzle", "P4-pylonbracket", "P5-kickbracket", "P6-horn"]
@@ -79,15 +84,16 @@ REGIONAL = ("utah", "intermountain-west")
 STRONG = 12                     # thread 4's likelihood x value; 12 and up is its upper tier
 
 # Thread 2's media. The per-part cuts are assets of a draft release (visible to repository members only); the full
-# cut is on YouTube, unlisted, with these chapter times (six-parts-full-cut.chapters.txt on that draft release).
-YOUTUBE = "https://www.youtube.com/watch?v=pXD0CqHUCnk"
+# cut is on YouTube, unlisted, with these chapter times (six-parts-full-cut.chapters.txt on that draft release, sha256
+# af0c200d2f7b3e12..., as listed in the release's SHA256SUMS; the full cut re-cut on 18 December, 10:03).
+YOUTUBE = "https://www.youtube.com/watch?v=6qb_C5pOjGg"
 T2_MEDIA = {
     "P1-injector": (27, "0:27", "the injector at the head of the chamber"),
-    "P2-tank": (120, "2:00", "the tank on the propulsion deck"),
-    "P3-fuelnozzle": (225, "3:45", "the tip in its swirler cup"),
-    "P4-pylonbracket": (293, "4:53", "the bracket on a pylon rib, holding a harness clamp"),
-    "P5-kickbracket": (364, "6:04", "the bracket on the floor against the left kick panel"),
-    "P6-horn": (432, "7:12", "the horn on the receiver, facing the reflector"),
+    "P2-tank": (138, "2:18", "the tank on the propulsion deck"),
+    "P3-fuelnozzle": (284, "4:44", "the tip in its swirler cup"),
+    "P4-pylonbracket": (371, "6:11", "the bracket on a pylon rib, holding a harness clamp"),
+    "P5-kickbracket": (442, "7:22", "the bracket on the floor against the left kick panel"),
+    "P6-horn": (510, "8:30", "the horn on the receiver, facing the reflector"),
 }
 T2_RELEASE = f"https://github.com/{DAL}/releases"
 
@@ -220,12 +226,20 @@ def fetch() -> None:
                "lab", "depends_on"]
     write_csv(INP / "t3_tests.csv", rows_of(take("t3", "qualification/test_matrix.csv")), tm_cols)
     take("t3", "qualification/README.md")
-    # the drafts threads 1 and 2 read
-    d2 = rows_of(take("t3_draft_t2", "qualification/test_matrix.csv"))
-    write_csv(INP / "t3_draft_sequence.csv", [r for r in d2 if r["sequence"]],
-              ["part_id", "row_id", "gate", "sequence", "test"])
-    d1 = rows_of(take("t3_draft_t1", "qualification/summary.csv"))
-    write_csv(INP / "t3_draft_summary.csv", d1, ["part_id", "rows", "cost_low", "cost_high", "days_low", "days_high"])
+    # thread 3 before its P3 fix (a92010e), which threads 1, 2 and 5 read: the summary, and the part-level tests in
+    # order with their days and dollars (P3-T09, the engine row, is among them)
+    p3 = rows_of(take("t3_prev", "qualification/test_matrix.csv"))
+    write_csv(INP / "t3_prev_sequence.csv", [r for r in p3 if r["sequence"]],
+              ["part_id", "row_id", "gate", "sequence", "test", "cost_low_usd", "cost_high_usd", "days_low",
+               "days_high", "depends_on"])
+    write_csv(INP / "t3_prev_summary.csv", rows_of(take("t3_prev", "qualification/summary.csv")),
+              ["part_id", "rows", "cost_low", "cost_mid", "cost_high", "days_low", "days_mid", "days_high"])
+    # thread 1 before its C1 and C4 fixes (8d87766), which thread 5 read: the six total rows
+    write_csv(INP / "t1_prev_totals.csv",
+              [r for r in rows_of(take("t1_prev", "market/part_volumes.csv")) if r["customer_type"] == "all (total)"],
+              ["part_id", "price_am_usd_mid", "annual_spend_usd_mid", "benefit_usd_per_yr_mid",
+               "value_per_month_earlier_usd_mid", "lead_am_weeks_low", "lead_am_weeks_high", "qual_cost_usd_low",
+               "qual_cost_usd_high", "qual_time_months_low", "qual_time_months_high"])
 
     # thread 4: the ranked targets, without named people or e-mail drafts
     t4 = rows_of(take("t4", "market/loi_targets.csv"))
@@ -236,21 +250,37 @@ def fetch() -> None:
     take("t4", "market/LOI_README.md")
     take("t4", "market/loi_letters.md")
 
-    # thread 5: summary.json flattened, the inputs it copied, its network definitions
-    s5 = json.loads(take("t5", "vertical-lab/out/parts6/summary.json"))
-    gates, parts = [], []
-    for pid, arms in s5["parts"].items():
-        for arm, a in arms.items():
-            for g, d in a["gates"].items():
-                gates.append(dict(part_id=pid, arm=arm, gate=g, n=d["n"], reached=d["reached"], median=d["median"],
-                                  p25=d["p25"], p75=d["p75"], min=d["min"], max=d["max"], usd_median=d["usd_median"]))
-            parts.append(dict(part_id=pid, arm=arm, **{k: v for k, v in a.items() if k not in ("gates", "value_source")}))
-    write_csv(INP / "t5_gates.csv", gates)
-    write_csv(INP / "t5_arms.csv", parts)
+    # thread 5: summary.json flattened (the rerun, and the run before it that thread 5 keeps in before-4cd5c94/), the
+    # inputs it copied, its network definitions, and the P3 campaigns' pace and gate days (for C10)
+    def flatten(s5, tag):
+        gates, parts = [], []
+        for pid, arms in s5["parts"].items():
+            for arm, a in arms.items():
+                for g, d in a["gates"].items():
+                    gates.append(dict(part_id=pid, arm=arm, gate=g, n=d["n"], reached=d["reached"],
+                                      median=d["median"], p25=d["p25"], p75=d["p75"], min=d["min"], max=d["max"],
+                                      usd_median=d["usd_median"]))
+                parts.append(dict(part_id=pid, arm=arm,
+                                  **{k: v for k, v in a.items() if k not in ("gates", "value_source")}))
+        write_csv(INP / f"t5{tag}_gates.csv", gates)
+        write_csv(INP / f"t5{tag}_arms.csv", parts)
+    flatten(json.loads(take("t5", "vertical-lab/out/parts6/summary.json")), "")
+    flatten(json.loads(take("t5", "vertical-lab/out/parts6/before-4cd5c94/summary.json")), "_before")
+    p3runs = []
+    for line in take("t5", "vertical-lab/out/parts6/runs/runs.jsonl").decode().splitlines():
+        r = json.loads(line) if line.strip() else None
+        if r and r["part"] == "P3-fuelnozzle":
+            p3runs.append(dict(arm=r["arm"], seed=r["seed"], q_theta=r["q_theta"], G3=r["gates_d"].get("G3"),
+                               G4=r["gates_d"].get("G4"), G5=r["gates_d"].get("G5"),
+                               programs=r["counts"]["programs"], qual_fail=r["counts"]["qual_fail"],
+                               spend_qual_usd=r["spend_usd"].get("qual")))
+    write_csv(INP / "t5_p3_runs.csv", sorted(p3runs, key=lambda r: (r["arm"], r["seed"])))
     for p in ("vertical-lab/out/parts6/sources/sources.json", "vertical-lab/out/parts6/sources/part_volumes.csv",
               "vertical-lab/out/parts6/sources/test_matrix.csv", "vertical-lab/out/parts6/tables.md",
-              "vertical-lab/out/parts6/README.md", "vertical-lab/twin/parts6/network.py",
-              "vertical-lab/twin/parts6/sources_map.py"):
+              "vertical-lab/out/parts6/compare.md", "vertical-lab/out/parts6/README.md",
+              "vertical-lab/out/parts6/why_conventional_p6.md", "vertical-lab/out/parts6/why_conventional_p3.md",
+              "vertical-lab/twin/parts6/network.py", "vertical-lab/twin/parts6/sources_map.py",
+              "vertical-lab/twin/parts6/engine.py"):
         take("t5", p)
     (INP / "sources.json").write_text(json.dumps(srcs, indent=1) + "\n")
     print("fetched", sum(len(v["files"]) for v in srcs.values()), "files")
@@ -267,19 +297,25 @@ def load() -> dict:
         t3_sum={r["part_id"]: r for r in read_csv(INP / "t3_summary.csv")},
         t3_gates=read_csv(INP / "t3_gates.csv"),
         t3_tests=read_csv(INP / "t3_tests.csv"),
-        t3_draft_seq=read_csv(INP / "t3_draft_sequence.csv"),
-        t3_draft_sum={r["part_id"]: r for r in read_csv(INP / "t3_draft_summary.csv")},
+        t3_prev_seq=read_csv(INP / "t3_prev_sequence.csv"),
+        t3_prev_sum={r["part_id"]: r for r in read_csv(INP / "t3_prev_summary.csv")},
+        t1_prev={r["part_id"]: r for r in read_csv(INP / "t1_prev_totals.csv")},
         t4=read_csv(INP / "t4_targets.csv"),
         t5_gates=read_csv(INP / "t5_gates.csv"),
         t5_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_arms.csv")},
+        t5_before_gates=read_csv(INP / "t5_before_gates.csv"),
+        t5_before_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_before_arms.csv")},
+        t5_p3_runs=read_csv(INP / "t5_p3_runs.csv"),
         sources=json.loads((INP / "sources.json").read_text()),
     )
     D["t5"] = {(r["part_id"], r["arm"], r["gate"]): r for r in D["t5_gates"]}
+    D["t5_before"] = {(r["part_id"], r["arm"], r["gate"]): r for r in D["t5_before_gates"]}
     return D
 
 
-def t5_cell(D, pid, arm, gate) -> dict:
-    r = D["t5"][(pid, arm, gate)]
+def t5_cell(D, pid, arm, gate, which="t5") -> dict:
+    """One gate of one arm on one part: thread 5's rerun ("t5") or the run before it ("t5_before")."""
+    r = D[which][(pid, arm, gate)]
     n, reached = int(r["n"]), int(r["reached"])
     med = num(r["median"])
     return dict(n=n, reached=reached, median=med, p25=num(r["p25"]), p75=num(r["p75"]),
@@ -427,17 +463,24 @@ def ranking(D) -> tuple[list[dict], list[dict]]:
     add("rule-strong", "rule variant", "weight = regional targets scoring 12 or more only (every part at once)", inp)
     inp = {q: dict(base[q], cost=base[q]["cost"] * base[q]["g5_years"]) for q in PARTS}
     add("rule-time", "rule variant", "also divide by the twin's years to G5 (pKGFN median seed)", inp)
-    # the consistency fixes (CONSISTENCY.md), each on its own
+    # the inputs as they were before the fixes of CONSISTENCY.md landed, each on its own and then both: what moved
+    prev2 = num(D["t1_prev"]["P2-tank"]["annual_spend_usd_mid"])
     inp = {q: dict(base[q]) for q in PARTS}
-    inp["P2-tank"]["value"] = base["P2-tank"]["units"] * 60000.0
-    add("fix-P2-price", "consistency fix", "P2 at SDL's 2025 price of under $60,000 a tank (thread 3's source) "
-        "instead of $40,000", inp, "P2-tank", "value", "fix")
-    eng = [r for r in D["t3_tests"] if r["part_id"] == "P3-fuelnozzle" and r["row_id"] == "P3-T09"][0]
-    eng_mid = (num(eng["cost_low_usd"]) + num(eng["cost_high_usd"])) / 2
+    inp["P2-tank"]["value"] = prev2
+    add("prefix-P2-price", "before the fixes", f"P2 at thread 1's earlier mid price of $40,000 a tank (annual value "
+        f"{money(prev2)}, as at {PINS['t1_prev']['commit'][:7]}), instead of SDL's 2025 $60,000 (C4)", inp, "P2-tank",
+        "value", "before")
+    prev3 = num(D["t3_prev_sum"]["P3-fuelnozzle"]["cost_mid"])
     inp = {q: dict(base[q]) for q in PARTS}
-    inp["P3-fuelnozzle"]["cost"] = base["P3-fuelnozzle"]["cost"] - eng_mid
-    add("fix-P3-engine", "consistency fix", f"P3 without the engine tests (P3-T09, {money(eng_mid)} mid), which "
-        "P1's matrix leaves to the engine program", inp, "P3-fuelnozzle", "cost", "fix")
+    inp["P3-fuelnozzle"]["cost"] = prev3
+    add("prefix-P3-engine", "before the fixes", f"P3 with the engine tests (P3-T09) still in its qualification cost, "
+        f"{money(prev3)} mid as at {PINS['t3_prev']['commit'][:7]}, instead of {money(base['P3-fuelnozzle']['cost'])} (C9)",
+        inp, "P3-fuelnozzle", "cost", "before")
+    inp = {q: dict(base[q]) for q in PARTS}
+    inp["P2-tank"]["value"] = prev2
+    inp["P3-fuelnozzle"]["cost"] = prev3
+    add("prefix-both", "before the fixes", "both: the order this synthesis reported before the fixes", inp, "",
+        "value, cost", "before")
     return rows, scen
 
 
@@ -501,7 +544,8 @@ def fig_summary(rows: list[dict], rank: list[dict], path: Path) -> None:
             "\nRegional = Utah plus the rest of the Intermountain West (thread 4's region column). Qualification: "
             "thread 3's mid case; twin: median seed of 24, five-year horizon (1,826 days). Every number is an estimate "
             "or a simulation.\n\"> 1,826\": the median seed did not reach G5 within the five years; P5's G5 includes thread 3's "
-            "in-service evaluation (365-2,190 days).", fontsize=8.3, color=TXT2, va="top", linespacing=1.35)
+            "in-service evaluation (365-2,190 days).\nP3's twin days still include the engine tests that thread 3 has since "
+            "left to the engine program (CONSISTENCY.md, C10).", fontsize=8.3, color=TXT2, va="top", linespacing=1.35)
     fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)
 
@@ -619,7 +663,7 @@ def md_sensitivity(scen: list[dict], base: dict) -> str:
     groups = [("one at a time", "One input of one part to its low or high estimate (6 parts x 3 inputs x 2 ends)"),
               ("all three inputs of one part", "All three inputs of one part at once, at the ends worst and best for it"),
               ("rule variant", "Other versions of the rule"),
-              ("consistency fix", "The two fixes in CONSISTENCY.md that move an input of the rule")]
+              ("before the fixes", "The two inputs the fixes moved, set back to their values before the fixes")]
     b0 = [x for x in scen if x["group"] == "base"][0]
     L = [f"Base order, every input at its mid estimate: **{b0['order']}**.", "",
          "| Test | Scenarios | First place holds | Top three hold | Whole order holds |", "|---|---|---|---|---|"]
@@ -632,9 +676,10 @@ def md_sensitivity(scen: list[dict], base: dict) -> str:
     for x in scen:
         if x["group"] in ("one at a time", "all three inputs of one part") and not (x["top1_holds"] and x["top3_holds"]):
             L.append(f"| `{x['scenario']}` | {_moved(x, base)} | {x['order']} |")
-    L += ["", "The rule variants and the consistency fixes:", "", "| Scenario | What changes | Order |", "|---|---|---|"]
+    L += ["", "The rule variants, and the inputs before the fixes:", "", "| Scenario | What changes | Order |",
+          "|---|---|---|"]
     for x in scen:
-        if x["group"] in ("rule variant", "consistency fix"):
+        if x["group"] in ("rule variant", "before the fixes"):
             L.append(f"| `{x['scenario']}` | {x['description']} | {x['order']} |")
     return "\n".join(L) + "\n"
 

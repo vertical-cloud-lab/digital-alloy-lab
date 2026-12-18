@@ -1,0 +1,7 @@
+part_id,price_am_usd_mid,annual_spend_usd_mid,benefit_usd_per_yr_mid,value_per_month_earlier_usd_mid,lead_am_weeks_low,lead_am_weeks_high,qual_cost_usd_low,qual_cost_usd_high,qual_time_months_low,qual_time_months_high
+P1-injector,52500,47250000,7087500,590625,3,12,760870,4212400,7.5,21.1
+P2-tank,40000,3400000,1950070,162506,8,13,259470,1207500,5.9,18.1
+P3-fuelnozzle,2000,84000000,5138250,428188,2,6,2724970,24216300,12.0,34.8
+P4-pylonbracket,2480,1314400,828400,69033,2,8,130670,845300,5.2,15.8
+P5-kickbracket,1500,7500000,6562500,546875,0.4,3,57910,366800,16.2,85.4
+P6-horn,4000,9760000,878400,73200,2,9,47910,228500,2.5,9.6

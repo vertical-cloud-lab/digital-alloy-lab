@@ -3,7 +3,7 @@
 *One of six part pages in the [synthesis of DAL issue 568](README.md). Every number is an estimate or a simulation, and each section ends with the thread file it comes from. Built by [`build_synthesis.py`](build_synthesis.py); edit the prose in [`pages.py`](pages.py).*
 
 <!-- BEGIN generated: takeaway -->
-**Rank 2.** The injector has the second-largest market of the six. About 900 main injectors are built a year, worth $47.2M at printed prices, but most of that is captive: launch companies print their own, so a new alloy reaches them as a qualified material and its data, not as part orders (thread 1). Qualifying a printed flight injector is a NASA-STD-6030 Class A1 program of $1.10M and 552 days at the mid case. The rows BYU runs, alone or with an outside lab, are 14% of that cost; most of the rest is hot fire, special NDE and the review (thread 3). On the twin it is the vertical lab's clearest win. pKGFN reaches G5 on day 866 at the median seed, 677 days before the conventional lab (day 1,543, which only 14 of 24 seeds reach), and at thread 1's $591K a month those 22 months are worth about $13M (thread 5). Ursa Major in Berthoud, Colorado, leads the 15 letter targets. No Utah injector maker was found, and 6 of the 15 targets are regional (thread 4).
+**Rank 2.** The injector has the second-largest market of the six. About 900 main injectors are built a year, worth $47.2M at printed prices, but most of that is captive: launch companies print their own, so a new alloy reaches them as a qualified material and its data, not as part orders (thread 1). Qualifying a printed flight injector is a NASA-STD-6030 Class A1 program of $1.10M and 552 days at the mid case. The rows BYU runs, alone or with an outside lab, are 14% of that cost; most of the rest is hot fire, special NDE and the review (thread 3). On the twin it is still the vertical lab's clearest win. pKGFN reaches G5 on day 866 at the median seed, 677 days before the conventional lab (day 1,543, which only 14 of 24 seeds reach), and at thread 1's $591K a month those 22 months are worth about $13M. Thread 5's rerun checks hot yield at thread 3's 538 C, and the medians did not move (thread 5). Ursa Major in Berthoud, Colorado, leads the 15 letter targets. No Utah injector maker was found, and 6 of the 15 targets are regional (thread 4).
 <!-- END generated: takeaway -->
 
 | | |
@@ -17,7 +17,7 @@
 | Twin, days to G4 part qualified (median seed) | pKGFN 797; conventional lab 1,502 |
 | Twin, days to G5 approved (median seed) | pKGFN 866; conventional lab 1,543 |
 | Letter-of-intent targets | 15 ranked, 6 in Utah or the Intermountain West (1 in Utah); first: Ursa Major |
-| Rank in this synthesis | **2 of 6** (score 257.5); the same rank in 28 of 36 one-at-a-time moves, between 1 and 3 in all of them ([ranking](README.md#ranking)) |
+| Rank in this synthesis | **2 of 6** (score 257.5); the same rank in 25 of 36 one-at-a-time moves, between 1 and 5 in all of them ([ranking](README.md#ranking)) |
 
 ## 1. Who buys it and how many a year (thread 1)
 
@@ -39,21 +39,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $7.09M, so one month sooner is worth $591K (thread 1's value of time, which thread 5 also uses).
 - **Status:** estimate.
 
-Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `8d87766`).
+Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `1fa0c42`).
 
 ## 2. Where it sits (thread 2)
 
-![P1-injector in place: the injector at the head of the chamber](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills/P1-injector-in-place.jpg)
+![P1-injector in place: the injector at the head of the chamber](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P1-injector-in-place.jpg)
 
-*The injector at the head of the chamber: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills)).*
+*The injector at the head of the chamber: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills)).*
 
-- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 0:27](https://www.youtube.com/watch?v=pXD0CqHUCnk&t=27s) (unlisted, a preliminary draft render). The part's own cut, `P1-injector.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
-- **Exploded view:** [`P1-injector-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills/P1-injector-exploded.jpg).
+- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 0:27](https://www.youtube.com/watch?v=6qb_C5pOjGg&t=27s) (unlisted, a preliminary draft render). The part's own cut, `P1-injector.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
+- **Exploded view:** [`P1-injector-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P1-injector-exploded.jpg).
 - **Visibility:** in the assembly shot the part is never less than 76% visible (mean 95%, last frame 100%).
 
-**Test order** as thread 2 animated it, against thread 3's final matrix:
+**Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, from thread 3's draft `0799ca6`) | Final matrix (thread 3, `a92010e`) |
+| # | Animated (thread 2, `65be096`, from thread 3's `a92010e`) | Matrix (thread 3, `0270678`) |
 |---|---|---|
 | 1 | P1-T03 ct | P1-T03 CT and first article inspection of each article |
 | 2 | P1-T05 proof | P1-T05 Proof pressure |
@@ -61,11 +61,11 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 | 4 | P1-T07 hotfire | P1-T07 Hot-fire qualification of two units, to at least 2x the service life... |
 | 5 | P1-T08 ct_post | P1-T08 Post-fire CT, flow re-check and sectioning of one unit |
 | 6 | P1-T04 cutup | P1-T04 Pre-production article cut-up |
-| 7 | - | P1-T11 Qualification pressure test of the third unit at 1.5x MEOP, then... |
+| 7 | P1-T11 burst | P1-T11 Qualification pressure test of the third unit at 1.5x MEOP, then... |
 
-**The two differ**; see [CONSISTENCY.md](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order).
+The order and the tests match.
 
-Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `356a47e`).
+Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `65be096`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -104,7 +104,7 @@ Part-level tests on the qualification article, in order:
 - BYU alone: P1-M11 Density, porosity and microstructure; P1-P04 Process control reference distributions; P1-T04 Pre-production article cut-up: metallography of posts, manifolds and face.
 - BYU + outside: P1-M01 Powder lot acceptance; P1-M02 Room-temperature tensile for T99/95 allowables; P1-M05 High-cycle fatigue S-N; P1-M10 Chemistry of printed material; P1-P05 Internal-passage finishing qualification; P1-T10 Witness specimens from each article build; P1-T06 Water cold-flow calibration: flow coefficient per circuit; P1-T08 Post-fire CT.
 
-Source: thread 3, [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/figures/gantt_P1-injector.png) ([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), `a92010e`).
+Source: thread 3, [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/figures/gantt_P1-injector.png) ([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), `0270678`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -112,18 +112,18 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 | Arm | D1 print window | D2 coupon screen | D3 first article (FT-1) | G1 feedstock accepted | G2 process locked | G3 design values in hand | G4 part qualified | G5 approved for flight or service |
 |---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | **132** (86-224; 24/24) | **256** (220-284; 24/24) | **428** (340-756; 24/24) | **444** (363-776; 24/24) | **585** (501-916; 24/24) | **609** (525-938; 24/24) | **797** (696-1,104; 24/24) | **866** (734-1,145; 24/24) |
-| BOFN (vertical lab) | **186** (92-225; 24/24) | **257** (237-287; 24/24) | **404** (339-627; 24/24) | **426** (364-654; 24/24) | **583** (537-827; 24/24) | **620** (559-854; 24/24) | **833** (713-1,185; 22/24) | **894** (751-1,231; 22/24) |
+| pKGFN (vertical lab) | **132** (86-224; 24/24) | **256** (220-284; 24/24) | **408** (349-665; 24/24) | **430** (368-685; 24/24) | **589** (530-806; 24/24) | **607** (559-826; 24/24) | **797** (732-1,049; 23/24) | **866** (774-1,089; 23/24) |
+| BOFN (vertical lab) | **186** (92-225; 24/24) | **257** (237-287; 24/24) | **380** (317-552; 24/24) | **399** (345-580; 24/24) | **560** (521-759; 24/24) | **597** (547-803; 24/24) | **832** (713-1,135; 21/24) | **894** (751-1,171; 21/24) |
 | standard GP (vertical lab) | **202** (106-227; 24/24) | **256** (212-306; 24/24) | **475** (369-612; 24/24) | **492** (390-649; 24/24) | **617** (521-817; 24/24) | **636** (551-846; 24/24) | **870** (717-1,223; 21/24) | **915** (757-1,272; 21/24) |
 | conventional lab | **203** (192-211; 24/24) | **562** (532-609; 24/24) | **690** (624-990; 23/24) | **855** (734-1,100; 23/24) | **1,022** (869-1,243; 23/24) | **1,065** (888-1,268; 23/24) | **1,502** (1,148-not reached; 14/24) | **1,543** (1,190-not reached; 14/24) |
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $591K a month: pKGFN 23.2 months, $13.7M; BOFN 22.0 months, $13.0M; standard GP 20.8 months, $12.3M. The fastest arm to G4 here is pKGFN (vertical lab).
 
-**Caveat for this part.** FT-1 prints the 36 mm face core as a stand-in; its powders are AlSi10Mg, then 316L, so the IN625 process window and properties come from the twin's truth model. The twin's hot property is yield at 650 C, where thread 3 tests at 538 C.
+**Caveat for this part.** FT-1 prints the 36 mm face core as a stand-in; its powders are AlSi10Mg, then 316L, so the IN625 process window and properties come from the twin's truth model. Since thread 5's rerun the twin checks hot yield at 538 C, as thread 3 does (it was 650 C). The medians did not move: 53 of the part's 96 campaigns are identical, and a few BOFN and pKGFN seeds move either way.
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_P1-injector.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_floor_P1-injector.png), with each station marked by the nodes it serves.
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_P1-injector.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_floor_P1-injector.png), with each station marked by the nodes it serves.
 
-Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `4cd5c94`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `394e5fa`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -140,8 +140,8 @@ Source: thread 4, [`market/loi_targets.csv`](https://github.com/vertical-cloud-l
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, thread 5 read the final files of threads 1 and 3 ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), and the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). For this part:
+For all six parts, the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). Thread 5's rerun read threads 1 and 3 one commit before their latest fixes ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), which matters for P3's engine row ([C10](CONSISTENCY.md#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)) and P2's value of time ([C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)). For this part:
 
-- **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** thread 1 costed P1 on the draft ($761K-$4.21M); the final is $354K-$1.85M over a longer 293-811 days, and thread 1's value of a faster qualification rises 18%.
-- **[C2. Thread 2's test animations follow thread 3's draft order](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order):** the final matrix adds P1-T11, a pressure test of a third unit to failure after the cut-up; the animation ends at P1-T04.
-- **[C5. The twin's property checks differ from thread 3's tests (P1, P3, P5, P6)](CONSISTENCY.md#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6):** the twin checks yield at 650 C; thread 3 tests at 538 C, where IN625 is stronger, so the twin is slightly harsh on P1.
+- **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** resolved in thread 1 (`1fa0c42`): its qualification columns now match thread 3's final $354K-$1.85M and 293-811 days.
+- **[C2. Thread 2's test animations follow thread 3's draft order](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order):** resolved in thread 2 (`7b0f06c`): the animation now ends with P1-T11, the third unit taken to failure after the cut-up.
+- **[C5. The twin's property checks differ from thread 3's tests (P1, P3, P5, P6)](CONSISTENCY.md#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6):** resolved in thread 5 (`394e5fa`): the twin checks yield at 538 C; P1's medians did not move.

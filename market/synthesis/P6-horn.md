@@ -3,7 +3,7 @@
 *One of six part pages in the [synthesis of DAL issue 568](README.md). Every number is an estimate or a simulation, and each section ends with the thread file it comes from. Built by [`build_synthesis.py`](build_synthesis.py); edit the prose in [`pages.py`](pages.py).*
 
 <!-- BEGIN generated: takeaway -->
-**Rank 1, in 33 of the 36 one-at-a-time moves.** The feed horn is the only anchor FT-1 can print in its own alloy, AlSi10Mg. It is also the cheapest and quickest to qualify: $120K and 184 days at the mid case. BYU can run 7 of its 17 rows alone and 4 more with an outside lab, together 32% of the cost (thread 3). Its market is mid-sized, about 2,440 satellite feed horns a year worth $9.76M at printed prices (thread 1). It has the most regional letter targets, 12 of 15, led by Weather Stream, Optisys and CU Boulder (thread 4). On the twin pKGFN reaches G5 on day 527, while the conventional lab's median seed misses the five-year horizon (thread 5). The twin also checks two properties that thread 3 does not test. A quick local run with thread 3's check alone keeps the gap: the conventional lab reaches approval in 6 of 24 seeds instead of 10 (see [C5](CONSISTENCY.md#a-quick-local-check-for-p6)).
+**Rank 1, in 33 of the 36 one-at-a-time moves.** The feed horn is the only anchor FT-1 can print in its own alloy, AlSi10Mg. It is also the cheapest and quickest to qualify: $120K and 184 days at the mid case. BYU can run 7 of its 17 rows alone and 4 more with an outside lab, together 32% of the cost (thread 3). Its market is mid-sized, about 2,440 satellite feed horns a year worth $9.76M at printed prices (thread 1). It has the most regional letter targets, 12 of 15, led by Weather Stream, Optisys and CU Boulder (thread 4). Thread 5's rerun checks the horn's tensile properties only, as thread 3 does. The vertical lab's three arms now reach G5 within 17 days of each other (pKGFN day 510, BOFN 522, the standard GP 527), so pKGFN's lead on the horn is gone. The conventional lab gets it approved in 6 of 24 seeds instead of 10, so its median seed still misses the five-year horizon (thread 5). The full grid confirms the quick local check this synthesis ran ([C5](CONSISTENCY.md#p6-the-rerun-against-the-quick-local-check)).
 <!-- END generated: takeaway -->
 
 | | |
@@ -14,10 +14,10 @@
 | Printed price vs conventional, mid | $4,000 vs $6,000 |
 | Annual value (units x printed price), mid | $9.76M (low $1.17M, high $48.8M) |
 | Qualification, mid (thread 3) | $120K and 184 days (6 months) |
-| Twin, days to G4 part qualified (median seed) | pKGFN 505; conventional lab not reached by day 1,826 |
-| Twin, days to G5 approved (median seed) | pKGFN 527; conventional lab not reached by day 1,826 |
+| Twin, days to G4 part qualified (median seed) | pKGFN 492; conventional lab not reached by day 1,826 |
+| Twin, days to G5 approved (median seed) | pKGFN 510; conventional lab not reached by day 1,826 |
 | Letter-of-intent targets | 15 ranked, 12 in Utah or the Intermountain West (3 in Utah); first: Orbital Micro Systems (doing business as Weather Stream) |
-| Rank in this synthesis | **1 of 6** (score 977.8); the same rank in 33 of 36 one-at-a-time moves, between 1 and 3 in all of them ([ranking](README.md#ranking)) |
+| Rank in this synthesis | **1 of 6** (score 977.8); the same rank in 33 of 36 one-at-a-time moves, between 1 and 4 in all of them ([ranking](README.md#ranking)) |
 
 ## 1. Who buys it and how many a year (thread 1)
 
@@ -39,21 +39,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $878K, so one month sooner is worth $73.2K (thread 1's value of time, which thread 5 also uses).
 - **Status:** estimate.
 
-Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `8d87766`).
+Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `1fa0c42`).
 
 ## 2. Where it sits (thread 2)
 
-![P6-horn in place: the horn on the receiver, facing the reflector](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills/P6-horn-in-place.jpg)
+![P6-horn in place: the horn on the receiver, facing the reflector](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P6-horn-in-place.jpg)
 
-*The horn on the receiver, facing the reflector: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills)).*
+*The horn on the receiver, facing the reflector: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills)).*
 
-- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 7:12](https://www.youtube.com/watch?v=pXD0CqHUCnk&t=432s) (unlisted, a preliminary draft render). The part's own cut, `P6-horn.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
-- **Exploded view:** [`P6-horn-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/stills/P6-horn-exploded.jpg).
+- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 8:30](https://www.youtube.com/watch?v=6qb_C5pOjGg&t=510s) (unlisted, a preliminary draft render). The part's own cut, `P6-horn.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
+- **Exploded view:** [`P6-horn-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P6-horn-exploded.jpg).
 - **Visibility:** in the assembly shot the part is never less than 86% visible (mean 100%, last frame 100%).
 
-**Test order** as thread 2 animated it, against thread 3's final matrix:
+**Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, from thread 3's draft `0799ca6`) | Final matrix (thread 3, `a92010e`) |
+| # | Animated (thread 2, `65be096`, from thread 3's `a92010e`) | Matrix (thread 3, `0270678`) |
 |---|---|---|
 | 1 | P6-T02 ct | P6-T02 CT and dimensional check of corrugations and aperture |
 | 2 | P6-T03 rough | P6-T03 Surface roughness of the bore and corrugations |
@@ -65,7 +65,7 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/356a47e207f240fe9fe938a4171881def130000a/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `356a47e`).
+Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `65be096`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -104,7 +104,7 @@ Part-level tests on the qualification article, in order:
 - BYU alone: P6-P01 FT-1 machine qualification: laser power, spot, scanner calibration, artifacts; P6-P02 QMP-C and parameter lock for thin features; P6-P03 Stress relief; P6-M03 Density, porosity and microstructure; P6-M04 Chemistry; P6-T01 Build protoflight and spare horns; P6-T03 Surface roughness of the bore and corrugations.
 - BYU + outside: P6-M01 Powder lot acceptance; P6-M02 Room-temperature tensile; P6-P04 Surface finishing; P6-T09 Mission M&P and AM control plan sign-off; launch-provider compliance.
 
-Source: thread 3, [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/figures/gantt_P6-horn.png) ([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), `a92010e`).
+Source: thread 3, [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/figures/gantt_P6-horn.png) ([PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590), `0270678`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -112,18 +112,18 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 | Arm | D1 print window | D2 coupon screen | D3 first article (FT-1) | G1 feedstock accepted | G2 process locked | G3 design values in hand | G4 part qualified | G5 approved for flight or service |
 |---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | **171** (81-212; 24/24) | **277** (260-318; 24/24) | **370** (346-438; 24/24) | **384** (362-450; 24/24) | **411** (389-483; 24/24) | **422** (394-493; 24/24) | **505** (474-571; 24/24) | **527** (491-603; 24/24) |
-| BOFN (vertical lab) | **171** (113-220; 24/24) | **307** (287-332; 24/24) | **486** (399-624; 24/24) | **501** (411-635; 24/24) | **530** (439-655; 24/24) | **535** (447-660; 24/24) | **627** (517-725; 24/24) | **656** (535-741; 24/24) |
-| standard GP (vertical lab) | **195** (85-257; 24/24) | **339** (252-386; 24/24) | **461** (415-614; 24/24) | **471** (426-625; 24/24) | **495** (446-642; 24/24) | **503** (451-645; 24/24) | **579** (511-702; 24/24) | **594** (524-717; 24/24) |
-| conventional lab | **658** (496-825; 23/24) | **1,073** (858-1,376; 23/24) | **1,349** (1,145-1,544; 23/24) | **1,370** (1,162-1,561; 23/24) | **1,398** (1,188-1,576; 23/24) | **not reached** (1,444-not reached; 12/24) | **not reached** (1,522-not reached; 11/24) | **not reached** (1,542-not reached; 10/24) |
+| pKGFN (vertical lab) | **171** (81-212; 24/24) | **247** (234-268; 24/24) | **380** (328-452; 24/24) | **394** (337-463; 24/24) | **421** (352-483; 24/24) | **425** (356-492; 24/24) | **492** (418-590; 24/24) | **510** (435-620; 24/24) |
+| BOFN (vertical lab) | **175** (112-212; 24/24) | **254** (238-280; 24/24) | **382** (321-441; 24/24) | **400** (339-460; 24/24) | **417** (365-490; 24/24) | **424** (368-500; 24/24) | **508** (423-587; 23/24) | **522** (437-608; 23/24) |
+| standard GP (vertical lab) | **175** (81-262; 24/24) | **248** (204-285; 24/24) | **374** (316-538; 24/24) | **389** (333-551; 24/24) | **403** (353-573; 24/24) | **410** (358-577; 24/24) | **508** (423-641; 24/24) | **527** (437-657; 24/24) |
+| conventional lab | **441** (365-553; 24/24) | **620** (509-777; 21/24) | **807** (632-1,094; 21/24) | **835** (652-1,109; 21/24) | **872** (675-1,125; 21/24) | **not reached** (1,502-not reached; 7/24) | **not reached** (not reached-not reached; 6/24) | **not reached** (not reached-not reached; 6/24) |
 
-**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $73.2K a month: pKGFN 43.4 months, at least $3.18M; BOFN 39.4 months, at least $2.88M; standard GP 41.0 months, at least $3.00M. The fastest arm to G4 here is pKGFN (vertical lab).
+**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $73.2K a month: pKGFN 43.8 months, at least $3.21M; BOFN 43.3 months, at least $3.17M; standard GP 43.3 months, at least $3.17M. The fastest arm to G4 here is pKGFN (vertical lab).
 
-**Caveat for this part.** The only part FT-1 prints in its own alloy. The twin's design-value gate (G3) also checks fatigue (70 MPa) and thermal conductivity (130 W/m-K), which thread 3's matrix does not test. The conventional lab fails that gate about twice per campaign (thread 5's README). In a quick local run with tensile only (CONSISTENCY.md), every arm reaches its coupon screen sooner. The vertical lab's three arms reach G5 between day 507 and day 540 (pKGFN unchanged, BOFN and the standard GP sooner), and the conventional lab reaches G5 in 6 of 24 seeds instead of 10.
+**Caveat for this part.** The only part FT-1 prints in its own alloy. Since thread 5's rerun the twin checks tensile only, as thread 3's P6-M02 does. Nothing checks the horn's fatigue strength, which thread 3 leaves to the part-level vibration test (P6-T06). The conventional lab finds the print window late because it starts at 1.75 wt% copper, where no laser setting prints, and its rules cut copper only after an elongation verdict (thread 5's trace, `why_conventional_p6.md`).
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_P6-horn.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/fig/dag_floor_P6-horn.png), with each station marked by the nodes it serves.
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_P6-horn.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_floor_P6-horn.png), with each station marked by the nodes it serves.
 
-Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/4cd5c94de294a4aee0a33070e93f898ed97f9fda/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `4cd5c94`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `394e5fa`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -140,8 +140,8 @@ Source: thread 4, [`market/loi_targets.csv`](https://github.com/vertical-cloud-l
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, thread 5 read the final files of threads 1 and 3 ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), and the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). For this part:
+For all six parts, the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). Thread 5's rerun read threads 1 and 3 one commit before their latest fixes ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), which matters for P3's engine row ([C10](CONSISTENCY.md#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)) and P2's value of time ([C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)). For this part:
 
-- **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** small for P6: thread 1's value of a faster qualification moves 1%.
-- **[C5. The twin's property checks differ from thread 3's tests (P1, P3, P5, P6)](CONSISTENCY.md#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6):** the twin adds fatigue and thermal-conductivity checks that thread 3 does not test, and the conventional lab fails the design values about twice per campaign. A quick local run with thread 3's check alone keeps the gap: the vertical lab's arms reach G5 as soon or sooner, and the conventional lab reaches it in 6 of 24 seeds instead of 10.
-- **[C7. Small differences with no downstream effect](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect):** thread 3's P6-M01 row cites issue 279 for the 319-type alloy, which is issue 480; Optisys is in Salt Lake City (thread 4) or West Jordan (thread 1).
+- **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** resolved in thread 1 (`1fa0c42`); small for P6.
+- **[C5. The twin's property checks differ from thread 3's tests (P1, P3, P5, P6)](CONSISTENCY.md#c5-the-twins-property-checks-differ-from-thread-3s-tests-p1-p3-p5-p6):** resolved in thread 5 (`394e5fa`): tensile only. The full grid confirms the quick local check: the three vertical-lab arms finish within 17 days of each other, and the conventional lab gets the horn approved in 6 of 24 seeds instead of 10.
+- **[C7. Small differences with no downstream effect](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect):** resolved in thread 3 (`155a475`): P6-M01 cites issue 480 for the 319-type alloy. Optisys is still in West Jordan in thread 1 and Salt Lake City in thread 4.
