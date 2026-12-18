@@ -9,7 +9,7 @@ same centre. G1 exits through the collector's 60 mm2 port only. Full 2^3 factori
 (`ref`), results.md's own CAD (git 555a01d), a medium mesh, time-step checks, T3 (CAD 99c41ed5; older box, 23.1 L).
 Box time = volume-averaged mass fractions; bed = probe 3 mm over the plate centre (the 0-6 mm slab agrees).
 
-## Headline (box average, minutes; `*` = tail-extrapolated, an estimate)
+## Headline (box average, minutes)
 | variant | 1000 ppm raw | 100 ppm raw | 1000 / 100 ppm `model` (x503) | bed 3 mm 1000 / 100 | argon to 100 ppm |
 |---|---|---|---|---|---|
 | baseline (door vent, diffuser, 20 L/min) | 2.4 | 4.9 | 2.4 / 5.1 | 1.5 / 2.5 | 99 L |
@@ -21,7 +21,7 @@ Box time = volume-averaged mass fractions; bed = probe 3 mm over the plate centr
 | G1 + G2 | 6.9 | 9.8 | 6.8 / 10.1 | 6.9 / 9.8 | 196 L |
 | G1 + G2 + half flow | 14.3 | 20.3 | 14.2 / 20.9 | 14.3 / 20.3 | 203 L |
 | T3 bed baseline | 2.5 | 4.5 | n/a | 1.8 / 3.7 | 90 L |
-| T3 bed, G1 | 26.7 | ~35* | n/a | 13.6 / 27.9 | ~700 L* |
+| T3 bed, G1 | 26.7 | 32.3 | n/a | 13.6 / 27.9 | 647 L |
 issue 503 LES (rows `source="issue 503 LES"`): door vent 20 L/min 2.4 / 5.1 min (145 / 304 s), wall vent 4.7 / 7.8 min, 27 L/min 1.9 min.
 My baseline matches it to 1 % and 3 %, so scale factors are 0.989 (1000 ppm) and 1.028 (100 ppm); `model` rows apply them.
 
@@ -49,12 +49,12 @@ My baseline matches it to 1 % and 3 %, so scale factors are 0.989 (1000 ppm) and
 - Mesh: medium (1.0, 32 ranks) baseline 2.5 / 4.9 min vs coarse 2.4 / 4.9 (box); bed t1000 equal (90 s), bed t100 209 vs 147 s (a
   shoulder at ~35 ppm makes that crossing soft: bed 100 ppm +-40 %). Medium wall vent 272 / 447 s vs coarse 257 / 437 s.
 - Time step (max Courant): baseline 30 vs 150 identical; G1 50 / 150 / 400 agree to 1.2 % / 0.1 %; G2 50 vs 150 differ 5 % in O2 at
-  400 s (t100 about 1.5 %). G1 runs: 0-600 s (20 L/min) and 0-900 s (10) at 150, then restarted at 400. T3 G1 at 800: stopped by its 90 min limit at 1,718 s of 2,500 s (job 16500912); the main session posted it at that point (16503209): box 1000 ppm reached at 1,604 s, bed (3 mm) 1000 / 100 ppm at 815 / 1,672 s; box 100 ppm and the argon are tail extrapolations.
+  400 s (t100 about 1.5 %). G1 runs: 0-600 s (20 L/min) and 0-900 s (10) at 150, then restarted at 400. T3 G1 at 800: stopped by its 90 min limit at 1,718 s of 2,500 s (job 16500912); the main session posted it at that point (16503209): box 1000 ppm reached at 1,604 s, bed (3 mm) 1000 / 100 ppm at 815 / 1,672 s. It was then continued from 1,710 s with the same decomposition (16504853, `gas/restart_proc.sh`; posted at 2,150 s): box 100 ppm at 1,940 s and 647 L of argon (simulated). The tail extrapolation had given 2,092 s and 697 L, 8 % long.
 - Reproduction: results.md's CAD (555a01d), repo wall vent: 3.1 / 6.0 min (results.md: 3.1 / ~4.9, its 100 ppm extrapolated from 3.5 min).
   Today's CAD (taller dished door, 25.7 L): wall vent 4.3 / 7.3 min, door vent 2.4 / 4.9, as 503's LES found (4.7 / 7.8 vs 2.4 / 5.1).
 
 ## Caveats
 Laminar, Sc = 1 (D 30 % low), isothermal, nozzle off, no leaks or powder; vent and port sizes are the repo's assumptions.
-T3's older geometry; the T3 G1 box time to 100 ppm and its argon are tail extrapolations (the d40 ones overshot by 14 % / 36 %).
+T3's older geometry. The T3 G1 box time to 100 ppm and its argon are simulated (continued run); the tail extrapolations overshot every time they were checked (d40: 14 % / 36 %; T3: 8 %).
 Runs stopped by the 2 h limit (`G2_door_bare_20_co50`, `T3_G1_none_dif_20_co150`) have no PROVENANCE.json; used only as checks.
 Files: `gas_results.csv`, `g3_floor.csv`, three PNGs; scripts in `sims/gas/`; ORC `$ABL_RUN/out/gas-purge/*`, `gas/metrics/*.json`.

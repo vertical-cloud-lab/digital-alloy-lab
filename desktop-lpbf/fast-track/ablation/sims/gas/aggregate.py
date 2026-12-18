@@ -25,7 +25,8 @@ V = {  # task -> (ablation_id, variant, notes)
  "G2_door_bare_20_co50": ("mesh", "bare_inlet_maxCo50", "time step check"),
  "G1_none_dif_20_co50": ("mesh", "no_door_vent_maxCo50", "time step check"),
  "T3_base_door_dif_20_co150": ("T3", "baseline", "T3 bed (CAD fe33e78..99c41ed5), door vent, diffuser, 20 L/min"),
- "T3_G1_none_dif_20_co800": ("T3", "no_door_vent", "T3 bed; exits = collector's two end ports; maxCo 800"),
+ "T3_G1_none_dif_20_co800": ("mesh", "T3_no_door_vent_to_1718s", "T3, maxCo 800, stopped by its 90 min limit at 1,718 s (16500912); continued as T3_G1_none_dif_20_co800_long"),
+ "T3_G1_none_dif_20_co800_long": ("T3", "no_door_vent", "T3 bed; exits = collector's two end ports; maxCo 800; 0-1,710 s in 16500912, continued from 1,710 s with the same decomposition to 2,500 s in 16504853 (gas/restart_proc.sh)"),
  "T3_G1_none_dif_20_co150": ("mesh", "T3_no_door_vent_900s_maxCo150", "T3, 900 s run"),
 }
 D = {}
