@@ -88,7 +88,7 @@ def case_row(c):
     if not pdir.exists():
         return row
     times = sorted((float(d.name), d) for d in pdir.iterdir() if d.is_dir())
-    ever, coords, Lmax, kh, cdep = {}, {}, 0.0, 0.0, []
+    ever, coords, Lmax, kh, cdep, ever_mid = {}, {}, 0.0, 0.0, [], None
     for t, d in times:
         for pl in ("xsec1", "xsec", "xsec2"):
             if (d / f"{pl}.vtp").exists():
@@ -98,6 +98,10 @@ def case_row(c):
                     ever[pl] |= liq
                 else:
                     ever[pl], coords[pl] = liq.copy(), cx
+        if (d / "mid.vtp").exists():
+            cm_e, g_e = vtp(d / "mid.vtp")
+            liq_e = (g_e.get("epsilon1", np.zeros(len(cm_e))) > 0.5) & (g_e["alpha.metal"] > 0.5)
+            ever_mid = liq_e.copy() if ever_mid is None or len(ever_mid) != len(liq_e) else (ever_mid | liq_e)
         if (d / "mid.vtp").exists() and t <= t_scan:
             cm, g = vtp(d / "mid.vtp")
             liq = (g.get("epsilon1", np.zeros(len(cm))) > 0.5) & (g["alpha.metal"] > 0.5)
@@ -145,22 +149,52 @@ def case_row(c):
         cols = np.unique(ix[sel])
         metal = g["alpha.metal"] > 0.5
         liq_end = (g.get("epsilon1", np.zeros(len(cm))) > 0.5) & metal
-        metal_top, por = [], 0
+        # fused metal: metal at the end that was liquid at some plane write. Loose powder that never melted is metal
+        # but not track, so it does not count toward continuity (the first version counted it, which gave a 1100
+        # track with no fused metal above the substrate a continuity of 0.47)
+        fused = metal & (ever_mid if ever_mid is not None and len(ever_mid) == len(metal) else metal)
+        metal_top, fused_top, por = [], [], 0
         for k in cols:
             col = sel & (ix == k)
             mc = col & metal
             top = ysub - cm[mc, 1].min() if mc.any() else 0.0
             metal_top.append(top)
+            fc = col & fused & (cm[:, 1] < ysub)
+            fused_top.append(ysub - cm[fc, 1].min() if fc.any() else 0.0)
             # pores: gas cells below the local metal top and above the fused depth, inside the track
             yy, al_ = cm[col, 1], g["alpha.metal"][col]
             inside = (yy > ysub - top + 5e-6) & (yy < ysub + (row["depth_below_sub_um"] or 0.0) * 1e-6)
             por += int(((al_ < 0.5) & inside).sum())
-        metal_top = np.array(metal_top)
+        metal_top, fused_top = np.array(metal_top), np.array(fused_top)
         if len(metal_top):
-            row["continuity"] = float((metal_top > 10e-6).mean())
-            row["track_height_mean_um"] = float(metal_top.mean() * 1e6)
-            row["track_height_sd_um"] = float(metal_top.std() * 1e6)
-            row["track_height_max_um"] = float(metal_top.max() * 1e6)
+            # a column is on the track when it holds fused metal at least 5 um (one 5 um cell) above the substrate's top;
+            # a 10 um threshold broke visibly continuous 5 um tracks at single thin columns
+            on = fused_top >= 5e-6 - 1e-9
+            row["continuity"] = float(on.mean())        # share of the scanned length with fused metal on top
+            row["continuity_10um"] = float((fused_top > 10e-6).mean())
+            # balled droplets also count as fused metal, so also report how the fused columns are connected: the
+            # longest unbroken run as a share of the scanned length, and the number of separate runs (1 = one track)
+            # bridge gaps of up to 3 columns (15 um at 5 um cells): at 5 um the mid plane lies on cell faces, and the cut
+            # leaves single empty columns inside visibly continuous tracks; a real break (balling) is a wider gap
+            br = on.copy()
+            idx = np.flatnonzero(on)
+            for a_, b_ in zip(idx[:-1], idx[1:]):
+                if 1 < b_ - a_ <= 4:
+                    br[a_:b_] = True
+            runs, cur = [], 0
+            for o in br:
+                if o:
+                    cur += 1
+                elif cur:
+                    runs.append(cur); cur = 0
+            if cur:
+                runs.append(cur)
+            row["longest_run_frac"] = float(max(runs) / len(on)) if runs else 0.0
+            row["segments"] = int(sum(1 for r in runs if r >= 2))
+            row["track_height_mean_um"] = float(fused_top.mean() * 1e6)
+            row["track_height_sd_um"] = float(fused_top.std() * 1e6)
+            row["track_height_max_um"] = float(fused_top.max() * 1e6)
+            row["metal_top_mean_um"] = float(metal_top.mean() * 1e6)       # fused track or loose powder
         row["pore_cells_mid"] = por
         row["liquid_at_end"] = bool((liq_end & sel).any())
         row["t_last_plane_ms"] = t_last * 1e3
