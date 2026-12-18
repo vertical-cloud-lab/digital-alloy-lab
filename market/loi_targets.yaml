@@ -619,6 +619,50 @@ targets:
       says early 2027). Not confirmed: where BE-7 is built (Kent is the headquarters), that the injector is printed,
       and any Blue Origin statement on printed BE-7 parts beyond 'additively manufactured'.
   # ---------------------------------------------------------------- P2-tank
+  - part_id: P1-injector
+    target: Utah State University, Propulsion Research Laboratory
+    short_name: USU's Propulsion Research Laboratory
+    unit_or_program: Mechanical and Aerospace Engineering; the on-campus BLAST hot-fire facility
+    location: Logan, Utah
+    region: utah
+    target_type: university
+    relation_to_part: >-
+      tests: its on-campus BLAST facility has run more than 1,200 hot-fire tests of hybrid, solid, bipropellant and
+      jet engines, and NASA Marshall tested its 3D-printed hybrid motor (printed plastic fuel grains) in 2025 for
+      lunar-lander plume studies.
+    role_to_approach: Mechanical and Aerospace Engineering department head, or the lab's faculty lead
+    email_hook: >-
+      Your BLAST cells have run more than 1,200 hot-fire tests of hybrid, solid and bipropellant motors, so you know
+      what a printed injector must survive.
+    gain: >-
+      Printed Inconel injector cores for its own test motors, made in Utah, and student projects on printed propulsion
+      parts.
+    letter_part: >-
+      LPBF Inconel 625 shear-coax injector face core (36 mm, 12 coax elements, 0.35 mm annular gaps), modeled on NASA
+      MSFC's 1.2K lbf PC020 injector, and subscale injectors for its own test motors
+    letter_qualification_route: >-
+      Cold flow, then subscale hot fire in USU's BLAST facility (Logan), before full-scale tests on a customer's stand
+    letter_they_provide: cold-flow and subscale hot-fire test time, test data, student collaboration
+    likelihood: 4
+    likelihood_reason: >-
+      Utah university lab with long NASA ties and on-campus hot-fire cells; its long-time lead is now emeritus, so ask
+      the department.
+    value: 2
+    value_reason: >-
+      Indirect: could cold-flow and hot-fire subscale printed injectors, but no LOX or hydrogen stand is documented
+      and its own motors are hybrids.
+    confidence: verified
+    sources:
+    - https://engineering.usu.edu/mae/research/labs/propulsion-research-laboratory
+    - https://www.usu.edu/today/story/nasa-testing-usus-3d-printed-hybrid-rocket-motor-for-safer-moon-landings
+    - >-
+      https://engineering.usu.edu/news/main-feed/2025/legos-laughing-gas-and-lunar-landings-innovative-hybrid-rocket-to-support-future-nasa-missions
+    notes: >-
+      Role only: the lab's long-time lead, a professor emeritus by Dec 2025 (USU), speaks on hybrid motors, not
+      injectors. USU's patented green hybrid propulsion uses printed ABS and polyamide grains; the motor NASA Marshall
+      tested supports the Human Landing System and the Plume Surface Interaction project (USU, Jun 2025). The only
+      Utah row for P1; the Space Dynamics Laboratory (P2) is also part of USU. Open: who runs BLAST now, whether it
+      can burn LOX or hydrogen, and its largest thrust.
   - part_id: P2-tank
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory

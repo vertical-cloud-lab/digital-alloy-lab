@@ -38,11 +38,11 @@ and can introduce the lab to its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-60 targets (43 companies); 37 in Utah or the Intermountain West; 17 with a named public speaker; 49 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+61 targets (43 companies); 38 in Utah or the Intermountain West; 17 with a named public speaker; 49 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| `P1-injector` (10) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
+| `P1-injector` (11) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
@@ -64,8 +64,9 @@ Companies only (the `sector` column), best three per part, with where they are:
 ## What the research found
 
 - **P1:** no Utah maker of liquid-engine injectors (Northrop Grumman's Utah sites build solid motors); the nearest
-  are Ursa Major, Sierra Space and Agile in Colorado. Rocket Lab and Rocketdyne print injectors themselves and
-  score low on likelihood.
+  are Ursa Major, Sierra Space and Agile in Colorado. In Utah, USU's Propulsion Research Laboratory could cold-flow
+  and hot-fire subscale injectors on campus (8). Rocket Lab and Rocketdyne print injectors themselves and score
+  low on likelihood.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's cluster:
   Agile's piston tanks, Lockheed Martin's printed titanium tank domes, Orbit Fab's shuttles and depots, and True
   Anomaly and MDA Space USA (formerly Blue Canyon), which buy tanks or propulsion. Momentus (California) flew its
@@ -130,11 +131,12 @@ then the higher value).
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
-  changed nine scores (each is in the commit history). The top companies' own sites were also read that day, which
-  corrected Agile's tank alloy and updated Ursa Major, Optisys and Weather Stream. All 60 rows are `verified`: every
-  fact was read on a source page (through the lab's browser route, an Internet Archive copy or USPTO's patent search
-  where a page refuses the runner), and open questions and the lab's own proposals are marked in the notes. All 284
-  source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
+  changed nine scores (each is in the commit history); USU's Propulsion Research Laboratory (P1) was added that day.
+  The top companies' own sites were also read that day, which corrected Agile's tank alloy and updated Ursa Major,
+  Optisys and Weather Stream. All 61 rows are `verified`: every fact was read on a source page (through the lab's
+  browser route, an Internet Archive copy or USPTO's patent search where a page refuses the runner), and open
+  questions and the lab's own proposals are marked in the notes. All 287 source links were checked on 18 Dec; only
+  BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
   CSV, README table, letters and this file's link count are current. In the letters the volume is a note for the
