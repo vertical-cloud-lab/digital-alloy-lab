@@ -75,7 +75,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0292 (up axis z, height 330.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.017 (up axis z, height 330.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: a 35.8 mm circle, 15 mm tall, cut from the wall (a ring segment with the bore surface), full size on D40; or an 11 mm axial slice of a 47 mm wall strip on T3
+- Full-size section that fits: print/wall-disc-d40, a 35.8 mm circle, 15 mm tall, cut from the wall (a ring segment with the bore surface), full size on D40; or an 11 mm axial slice of a 47 mm wall strip on T3
 
 ## Printing it on FT-1
 

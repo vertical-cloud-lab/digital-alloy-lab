@@ -94,7 +94,7 @@ part = Part(
 3. The bores are not visible: 266 mm in the box end, 236 mm in the body and 90 mm in the neck put the model's mass in
    steel (7.85 g/cm3) at about the stated 220 kg. Internal thread reliefs at both ends stand in for the connections.
 """,
-    section_suggestion="a 35.8 mm circle, 15 mm tall, cut from the wall (a ring segment with the bore surface), full size on D40; or an 11 mm axial slice of a 47 mm wall strip on T3",
+    section_suggestion="print/wall-disc-d40, a 35.8 mm circle, 15 mm tall, cut from the wall (a ring segment with the bore surface), full size on D40; or an 11 mm axial slice of a 47 mm wall strip on T3",
     print_note="""
 The waterbushing is 1.2 m tall and 330 mm across: only a small wall coupon fits FT-1 (a segment of the 26-37 mm wall,
 11 mm tall). It is a WAAM part, so there are no fine features; the use of printing a coupon is to compare LPBF steel

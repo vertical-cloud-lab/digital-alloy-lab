@@ -178,6 +178,11 @@ SECTIONS = {
          "an axial slab through the collar and hub at 0.35x, 11 mm thick, lying on its side: the 470 mm collar with its "
          "chamfers stepping down through the conical hub to the 9.3 mm pipe wall"),
     ],
+    "vallourec-totalenergies-waam-waterbushing": [
+        ("wall-disc-d40", "cyl", dict(cx=420, cy=0, r=17.9, z0=116.5, z1=131.6), 1.0,
+         "a 35.8 mm disc cut radially from the body wall at full size, 15 mm tall: the curved bore surface and the inner "
+         "15 mm of the 37 mm wall (bore estimated), for D40"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

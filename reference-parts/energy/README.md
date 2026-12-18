@@ -13,8 +13,8 @@ It follows [vertical-cloud-lab/aerospace-am-reference-parts](https://github.com/
 SGT-700 IN939 guide vanes and SGT-750 burner swirler) are not repeated here.
 
 <!-- status:begin -->
-**Status (2026-12-18 11:57 UTC, in progress):** 68 cataloged parts (counts by system, process, material and status
-are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 7, C 19, D 42. Thirty-three parts
+**Status (2026-12-18 11:58 UTC, in progress):** 68 cataloged parts (counts by system, process, material and status
+are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 7, C 19, D 42. Thirty-four parts
 have FT-1 print pieces in their `print/` folders; [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten to print first and
 the others that are cut and ready. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts and
 [`context/`](context/) the field's context view. The STEP and STL files (202 files, a 130 MB zip, sha256 `843667db...`, refreshed 11:57 UTC)
