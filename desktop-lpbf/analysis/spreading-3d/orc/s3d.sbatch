@@ -1,6 +1,9 @@
 #!/bin/bash
 # s3d.py cases on one GPU. CASES_FILE lists one case per line ("name --key value ..."); array task i runs lines
-# i*PER_GPU+1 .. (i+1)*PER_GPU at once (MPS=1 shares the GPU through CUDA MPS). A case with wall.json is skipped.
+# i*PER_GPU+1 .. (i+1)*PER_GPU at once (MPS=1 shares the GPU through CUDA MPS). A case with wall.json is skipped; a
+# case folder with a run.log but no wall.json (a run that stopped, e.g. a gstandby job preempted and requeued) is moved
+# to <case>.partial<k> first, so a restart never overwrites it. The gpu QOS caps a user at 20 nodes; the preemptible
+# gstandby QOS has no cap: add --qos=gstandby --requeue to sbatch to use it.
 #   RUN_DIR=... CASES_FILE=... sbatch -p m13l,m9g --gpus=1 --array=0-N --time=... --output=$RUN_DIR/logs/%x_%A_%a.out s3d.sbatch
 #SBATCH --job-name=s3d
 #SBATCH --nodes=1
@@ -28,8 +31,12 @@ for j in $(seq 0 $((PER_GPU - 1))); do
     [ -z "$line" ] && continue
     name=${line%% *}; args=${line#"$name"}
     [ "$args" = "$line" ] && args=""
-    mkdir -p "$S3D_WORK/$name"
     if [ -f "$S3D_WORK/$name/wall.json" ]; then echo "skip $name (done)"; continue; fi
+    if [ -f "$S3D_WORK/$name/run.log" ]; then      # a run that stopped (preempted and requeued, or relaunched): keep it
+        k=1; while [ -e "$S3D_WORK/$name.partial$k" ]; do k=$((k + 1)); done
+        mv "$S3D_WORK/$name" "$S3D_WORK/$name.partial$k" && echo "kept the stopped run of $name as $name.partial$k"
+    fi
+    mkdir -p "$S3D_WORK/$name"
     ( /usr/bin/time -f "$name: %e s wall, %M kB max RSS" python s3d.py run --case "$name" $args > "$S3D_WORK/$name/run.log" 2>&1; rc=$?; echo "$name exit $rc"; tail -2 "$S3D_WORK/$name/run.log" ) &
     pids+=($!)
     sleep 1

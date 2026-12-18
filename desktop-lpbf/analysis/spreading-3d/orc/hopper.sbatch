@@ -15,6 +15,11 @@ echo "job $SLURM_JOB_ID task ${SLURM_ARRAY_TASK_ID:-0} case $CASE on $(hostname 
 [ -z "$CASE" ] && exit 0
 ulimit -c 0
 cd "$GPU_DIR"
+D="$DEME_WORK/hopper/$CASE"
+if [ "${SLURM_RESTART_COUNT:-0}" -gt 0 ] && [ -e "$D" ]; then    # requeued after a preemption (gstandby): keep the stopped run
+    k=1; while [ -e "$D.partial$k" ]; do k=$((k + 1)); done
+    mv "$D" "$D.partial$k" && echo "requeued (restart ${SLURM_RESTART_COUNT}): kept the stopped run as $CASE.partial$k"
+fi
 /usr/bin/time -f "%e s wall, %M kB max RSS" python hopper_deme.py run --case "$CASE" --no-refill
 rc=$?
 python hopper_deme.py post --case "$CASE"

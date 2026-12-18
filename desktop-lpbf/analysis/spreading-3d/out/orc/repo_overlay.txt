@@ -14,3 +14,5 @@
 2026-12-18T00:01:37Z orc/archive.py and orc/archive.sbatch copied from the runner (provenance records and bundles)
 2026-12-18T00:02:22Z orc/archive.py (tar: tolerate growing logs) copied from the runner; job 16496237 cancelled for it
 2026-12-18T00:12:37Z archive.py archive.sbatch (scrubbed bundles, tags)
+2026-12-18T00:48:09Z s3d.py (psd ref501), matrix.py (p1), orc/cases_p1.txt, orc/hopper_cases_p1.txt, orc/web_upload.py
+2026-12-18T01:14:25Z orc/s3d.sbatch and orc/hopper.sbatch (keep a stopped run on requeue) copied from the runner

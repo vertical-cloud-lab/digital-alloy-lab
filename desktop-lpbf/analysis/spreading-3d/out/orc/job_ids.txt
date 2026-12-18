@@ -8,3 +8,8 @@ r3=16495819 (dt 0.1 reruns) m2=16495820 (26 mm/s) cn3=16495821 (dt 0.1 canaries)
 hop2=16496092 (the Ø40 parked pulses at real size: 0.06 and 0.1 s, and 0.1 s at Γ 0.5)
 archive=16496237 (PROVENANCE.json per stopped case, env lock, bundles)
 archive=16496257 (replaces 16496237)
+2026-12-18T00:22:10Z cn4 roller canaries at lift 20 um, dt 0.1 and 0.2 (cases_cn4.txt lines 1-2) as overlap steps in 16478497_3 and 16478497_4; logs/s3d-cn4-step_{0,1}.out
+2026-12-18T00:22:49Z cancelled cn3=16495821: the gpu QOS released it while its cases already ran as overlap steps (task 0 restarted cn3_cord_chamber in the same folder at start; task 1 see sacct)
+2026-12-18T00:24:20Z cancelled the overlap steps 16478497_3.0 and _4.0 (cn3): job 16495821 had started the same two cases in the same folders at 23:59; folders renamed cn3_*.dup1 (two runs wrote each). cn3_roller_sheet diverged in 16495821_1 (exit 134 at 1051 s, tool past the plate end, as before); cn3_cord_chamber passed the layer-1 floor rise and wrote layer_01.npz before the cancel
+2026-12-18T00:48:10Z p1=16497788 (issue 501 posterior_v1 rev 1, alsi10mg_ref at 1 MPa: 8 key cases, cases_p1.txt) hop_p1=16497789 (the Ø40 off and 12 V at the posterior's w and mu_r, E 1 MPa)
+2026-12-18T01:14:57Z cancelled p1=16497788 and hop_p1=16497789 (pending on the gpu QOS's 20-node cap, never started); resubmitted with --qos=standby (ORC runs GPU standby jobs as gstandby: preemptible, no node cap; --requeue, and s3d.sbatch and hopper.sbatch keep a requeued case's stopped run as <case>.partial<k>): p1g=16498520 hop_p1g=16498521
