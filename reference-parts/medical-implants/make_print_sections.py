@@ -464,6 +464,14 @@ SECTIONS = {
         ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-25.1, z1=-10.15), 1.0,
          POLE),
     ],
+    "integrity-implants-toro-l": [
+        ("lower-slab-11mm", "box", dict(x0=-28.0, x1=28.0, y0=-12.5, y1=12.5, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "foundation-surgical-interwedge-vertiwedge": [
+        ("lower-slab-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-11.5, y1=11.5, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
 }
 
 
