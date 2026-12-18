@@ -3,26 +3,26 @@
   "before_hardware_order_rows": 72021.02,
   "before_hardware_with_dec17_reads": 72179.04,
   "services_order_rows": 9691.28,
-  "now_hardware": 34005.72,
+  "now_hardware": 34241.35,
   "now_shipping_known": 410.16,
-  "now_taxed_purchases": 7661.33,
-  "now_sales_tax": 570.77,
-  "now_total": 34986.65,
-  "headroom": 13.35,
-  "now_total_if_tax_on_everything": 36949.31,
-  "later_hardware": 31952.25,
+  "now_taxed_purchases": 7246.34,
+  "now_sales_tax": 539.85,
+  "now_total": 35191.36,
+  "headroom": -191.36,
+  "now_total_if_tax_on_everything": 37202.49,
+  "later_hardware": 32367.24,
   "later_if_owned_items_fail_checks": 7211.14,
-  "full_machine_hardware": 65957.97,
-  "passes": true,
+  "full_machine_hardware": 66608.59,
+  "passes": false,
   "order_list_under_cap_by_group": {
     "soon": 12354.27,
-    "wait": 3378.31,
-    "now": 14987.1
+    "wait": 2963.32,
+    "now": 15637.72
   },
-  "order_now_total": 14987.1,
+  "order_now_total": 15637.72,
   "order_soon_total": 12354.27,
-  "order_wait_total": 3378.31,
-  "order_list_total_now": 30719.68,
+  "order_wait_total": 2963.32,
+  "order_list_total_now": 30955.31,
   "not_on_order_list_now": 3286.04,
   "byu_later_saves": [
     3601.0,
@@ -33,8 +33,8 @@
     34.0
   ],
   "later_hardware_if_byu_built": [
-    27861.25,
-    28351.25
+    28276.24,
+    28766.24
   ],
   "by_area": {
     "Lab safety equipment": {
@@ -50,7 +50,7 @@
     "Control cabinet and wiring": {
       "before": 6075.83,
       "now": 4314.83,
-      "later": 0.0
+      "later": 414.99
     },
     "Powder and lab tools": {
       "before": 5833.14,
@@ -129,7 +129,7 @@
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 3745.33,
+      "now": 3980.96,
       "later": 0.0
     }
   },
@@ -281,14 +281,6 @@
       ]
     },
     {
-      "cut": "New Dell PC (C1): a refurbished OptiPlex 7060",
-      "saved_now": 595.01,
-      "risk": 1,
-      "categories": [
-        "substitute"
-      ]
-    },
-    {
       "cut": "Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay",
       "saved_now": 1686.0,
       "risk": 3,
@@ -414,6 +406,14 @@
       "risk": 1,
       "categories": [
         "already in the lab (issue 495, new row)"
+      ]
+    },
+    {
+      "cut": "Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)",
+      "saved_now": 359.38,
+      "risk": 2,
+      "categories": [
+        "defer"
       ]
     },
     {

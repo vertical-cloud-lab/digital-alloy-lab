@@ -1,0 +1,15 @@
+piston and hopper board netlist: 112 parts, 398 pins, 94 nets (18 pins left unconnected on purpose)
+
+L: 52 nets
+F24: 18 nets
+F12: 17 nets
+F48: 7 nets
+
+checks:
+  ok: OUT_EN pull-down: R7 4.7 kΩ (8.2 kOhm or less, for the RP2350's erratum E9)
+  ok: VIB_IN1_L pull-up: R25
+  ok: VIB_IN2_L pull-up: R26
+  ok: VIB_NSLEEP_L pull-up: R27
+  ok: WDI pull-down: R33 1 kΩ (1 kOhm or less, so a floating GP22 doesn't disable the watchdog)
+
+result: PASS: no net crosses the isolation barrier, every net has two or more pins

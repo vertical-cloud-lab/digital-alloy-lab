@@ -184,7 +184,9 @@ def plan(rows, adds, live):
         if d is None:
             row.update(phase="now", source="buy", cost_now=round(base, 2))
         elif d["action"] == "later":
-            row.update(phase="later", source="buy later", cost_later=round(base, 2))
+            # later_usd: what the later buy costs when it isn't this row's own item (issue 549: C1's new Dell
+            # becomes the refurbished tower, bought only if the XY2-100 controller's fallback is used)
+            row.update(phase="later", source="buy later", cost_later=round(MONEY(d.get("later_usd")) or base, 2))
         elif d["action"] == "lab":
             row.update(phase="now", source="already in the lab", cost_if_check_fails=round(base, 2))
         elif d["action"] == "psc":
