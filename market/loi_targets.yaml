@@ -1166,10 +1166,11 @@ targets:
     - >-
       https://news.lockheedmartin.com/2018-07-11-Giant-Satellite-Fuel-Tank-Sets-New-Record-for-3-D-Printed-Space-Parts
     notes: >-
-      Read through the lab's browser route (the page refuses the runner). The release is from Jul 2018; current use
-      was not checked. The domes were made by Electron Beam Additive Manufacturing (wire-fed electron-beam deposition),
-      not powder bed, so the lab's coupon data would be for smaller, thinner-walled tanks. The 'performance and reliability
-      required by NASA' wording is from the release; the AIAA S-080 and NASA-STD-6030 route is a proposal.
+      Read through the lab's browser route (the page refuses the runner). The release is from Jul 2018; a search on 18
+      Dec 2026 found no newer report on the domes' use or flights. The domes were made by Electron Beam Additive
+      Manufacturing (wire-fed electron-beam deposition), not powder bed, so the lab's coupon data would be for
+      smaller, thinner-walled tanks. The 'performance and reliability required by NASA' wording is from the release;
+      the AIAA S-080 and NASA-STD-6030 route is a proposal.
   - part_id: P2-tank
     target: Northrop Grumman
     unit_or_program: 'Tactical Space Systems: ESPAStar platforms (propulsive LDPE missions); Gilbert satellite factory'
