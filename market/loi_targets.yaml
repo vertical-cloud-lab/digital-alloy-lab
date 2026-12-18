@@ -28,7 +28,7 @@ parts:
       Printed Ti-6Al-4V conformal propellant tanks with integral vane propellant-management devices for
       ESPA-class spacecraft, with the SDL/Velo3D/ATI half-ESPA tank (qualified 2024: 600 psi proof, 1,875 psi
       burst, 1,005 cycles, 14.1 Grms) as the reference; first article the 3.2 mm wall-and-vane coupon at the
-      fillet where the qualified tank yielded first.
+      fillet where the qualified tank failed, as predicted, in its burst-to-failure test.
     qualification_route: >-
       AIAA S-080 metallic pressure vessels, NASA-STD-6030 and NASA-STD-5019 fracture control, range safety
       (SSCMAN 91-710 Vol. 3, 2022, which replaced the AFSPCMAN 91-710 that SDL followed); Ti-6Al-4V powder-bed

@@ -63,7 +63,7 @@ titanium tank-wall coupons on a desktop laser powder-bed fusion machine, with sm
 devices. The half-ESPA tank that Space Dynamics Laboratory, Velo3D and ATI qualified in 2024 (600 psi proof,
 burst to failure at 1,875 psi, 1,005 pressure cycles, 14.1 Grms random vibration) is the reference. As a first
 article we would review the lab's coupon of the 3.2 mm wall with a 2 mm vane root: the fillet where that tank
-yielded first in burst.
+failed, as predicted, when it was burst to failure.
 
 **Why it matters to us.** [A conformal tank in our envelope gives about N% more delta-V than spheres.] [Tank lead
 time sets our schedule.]

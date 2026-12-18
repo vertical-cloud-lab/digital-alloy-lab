@@ -49,8 +49,8 @@ Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
 and process studies. One of our first test pieces reconstructs the wall-and-vane joint of the half-ESPA titanium
-tank that Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank yielded first in
-burst.
+tank that Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank failed, as
+predicted, in its burst test.
 
 [Organization] [builds spacecraft that carry / makes] propellant tanks. We're applying to [program] and would like
 a short, non-binding letter: the tank you'd want, roughly how many a year, how you'd qualify it, and anything you
