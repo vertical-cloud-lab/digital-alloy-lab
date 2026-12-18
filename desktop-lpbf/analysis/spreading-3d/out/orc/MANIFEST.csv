@@ -1,0 +1,9 @@
+file,bytes,sha256,copies
+502_b1_s3d.tar.zst,2168444664,6c9b1462ed2646d97e307f5d53fe471355b283e557afe8e6f8a4d788f312e304,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive; Actions artifact orc-data-50179127637 (age-encrypted)
+502_b1_records.tar.zst,1191949,c0d0c9486fe34b382410b078e28f4f3e814b381f0d08838ee4ad296e7274df75,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive; Actions artifact orc-data-50179127637 (age-encrypted)
+502_b1_hopper_1.tar.zst,3844446773,d5930e85d0cd1c936fcb99860777e6066d067b1c428075074536868b8b360f41,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive; Actions artifact orc-data-50179127637 (age-encrypted)
+502_b1_hopper_2.tar.zst,3673277516,7276d7fde9c8933d9d9a55c8b0bd2dafd8842e9d591d821648807627f6bf9b25,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive
+502_b1_hopper_3.tar.zst,3805454137,02de775314359ad1ad5392e3376d580db20857e94836eb4416525447a175e2af,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive
+502_b1_members.csv,960694,1fae8d5e4cc877c7ab0dcbff55ff5ede02cbebc2b53cad32259e569653e24304,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive; Actions artifact orc-data-50179127637 (age-encrypted)
+502_b1_SHA256SUMS.txt,444,b751019f2409b19afdb1e3026e18defdaa4304ecaf3cc1f497838d1ab1a261a6,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive; Actions artifact orc-data-50179127637 (age-encrypted)
+502_b1_NOT_BUNDLED.txt,560,78d846c4560b4d2113f2c31c7a04de2c8bd6131274fb2e30d229a012e882a86e,ORC scratch (runs/502-49981033648/bundles); Box; OneDrive; Actions artifact orc-data-50179127637 (age-encrypted)

@@ -1,9 +1,9 @@
 # FT-1 powder spreading in 3D, at real particle size (issue 502)
 
-**Status (18 December 2026, 00:00 UTC): a first answer from 36 finished cases and the 24-case hopper sweep.** About
-50 more cases are running or queued on ORC (job IDs [at the end](#jobs-on-orc)). They cover the dose chamber, the
-roller with one-sided feeds, the cord at 20 µm, 26 mm/s, the lab lots and the contact-set spread, so some answers below
-are marked *pending*. Every number is labeled: *simulated* (this DEM, at real particle size), *model* (a calculation
+**Status (18 December 2026, 01:00 UTC): a first answer from 36 finished cases, the 24-case hopper sweep and the first
+5-6 layers of the full Ø40 plates.** About 60 more cases are running or queued on ORC (job IDs
+[at the end](#jobs-on-orc)). They cover the dose chamber, 26 mm/s, the lab lots, the contact-set spread and issue 501's
+calibrated commercial powder (`posterior_v1.json`, queued), so some answers below are marked *pending*. Every number is labeled: *simulated* (this DEM, at real particle size), *model* (a calculation
 from simulated or drawn numbers), *measured*, or *estimate*. Unless a line says otherwise, a number below is simulated
 on the 12 mm plate section, 1 mm wide, with 30 µm layers at 40 mm/s, #346's spec powder (D50 37 µm, 20-75 µm) and
 contact set (Γ 1 mJ/m², μ 0.5, μr 0.2), a 2× dose, and is the mean of layers 7-10 of 10 ("late").
@@ -13,7 +13,7 @@ contact set (Γ 1 mJ/m², μ 0.5, μr 0.2), a 2× dose, and is the mean of layer
 | Question | Answer |
 |---|---|
 | Which recoater? | **Keep the silicone cord.** It lays the best layer of the five tools with every feed, and it is the only one with a usable first layer on the bare plate. |
-| Which layer thickness? | **30 µm with these powders.** At 20 µm the new layer covers 30 % instead of 41 %, and 35-38 % of the area is in holes. |
+| Which layer thickness? | **30 µm with these powders.** At 20 µm the new layer covers 30 % instead of 41 %, and 35-38 % of the area is in holes. The cord at 20 µm on the full Ø40 plate agrees: 25 % coverage and 32 % holes in layers 3-6, against 31-34 % and 22-25 % at 30 µm. |
 | Which feed? | **It hardly matters at a 2× dose:** the hopper's sheet, a pile and the doser line give the same layer. Two-sided is a little worse. The dose chamber is pending. |
 | Which vibration setting? | **Keep 12 V and set the dose by the pulse.** 9-12 V give the most flow. From 100 to 250 Hz the frequency hardly matters. Amplitude matters at 100 Hz but not at 250 Hz. Off, the base powder arches and stops. |
 | Is the Ø40 hopper's 42 g enough? | **Only if all 42 g is usable.** The steady layer needs the design's 0.1 g a stroke, so 42 g is about 420 strokes, or 12.6 mm of build (model). PR 511's 27.5 g usable is about 275 strokes, 8 mm, short of a 10 mm build. |
@@ -37,9 +37,11 @@ contact set (Γ 1 mJ/m², μ 0.5, μr 0.2), a 2× dose, and is the mean of layer
   pocket and covers 40 % of it. The flat blades and the brush shear the heap past it and leave 2-4 % (fines only;
   [layer 1 from above](out/tops_layer1.png)). By layers 7-10 the blades have caught up to within 9-10 points of
   coverage, but they still leave twice the holes and a rougher bed.
-- **The roller is not out.** It lays the densest layer of any tool (0.52) and covers 44 % of the bare plate. But its
-  only finished case is the two-sided feed: four of its five one-sided cases diverged numerically and rerun at half
-  the time step (pending).
+- **The roller is not out, but it is not settled either.** It lays the densest layer of any tool (0.52) and covers 44 %
+  of the bare plate. But its only finished case is the two-sided feed. Its four one-sided cases diverged numerically
+  at both time steps (0.2 and 0.1 of the Rayleigh time), each as the roller reached the plate's end, the piston gap and
+  the land: a grain wedged between the rigid roller, at zero clearance, and the rigid land spins up to 10⁸ rad/s.
+  Canaries with the roller 20 µm above the land are running (`cn4`).
 - **Solid per layer:** in steady state the cord lays 14.7 µm of solid per 30 µm layer. That is 98 % of a half-packed
   layer (15 µm), the basis of the design's dose (simulated).
 - **The tool's drag is small:** the cord pulls 0.04 N per meter of width in late layers. On the bare plate it pulls
@@ -65,6 +67,25 @@ than most of a D50 37 µm, 20-75 µm powder. The new layer then covers less of t
 holes. The cord at 20 µm diverged numerically and reruns (pending). Thinner layers need a finer powder, such as a
 15-45 µm cut; that has not been simulated yet.
 
+### Full plates against the 12 mm section
+
+The matrix runs on a 12 mm section of the plate. The full Ø40 plate (39.8 mm) and the T3 plate (112 mm) run the same
+strokes, and their first 5-6 layers (2 on the T3) are in (simulated, 30 µm unless marked):
+
+| Layer | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| cord, section: coverage / holes | 40 % / 18 % | 27 % / 31 % | 31 % / 26 % | 34 % / 23 % | 38 % / 20 % |
+| cord, Ø40 plate | 50 % / 10 % | 28 % / 29 % | 31 % / 25 % | 32 % / 23 % | 34 % / 22 % |
+| cord, T3 plate | 56 % / 6 % | 35 % / 19 % | | | |
+| steel blade, section | 3 % / 84 % | 9 % / 68 % | 17 % / 54 % | 25 % / 42 % | 29 % / 37 % |
+| steel blade, Ø40 plate | 6 % / 75 % | 16 % / 52 % | 25 % / 39 % | 31 % / 30 % | 31 % / 29 % |
+| cord at 20 µm, Ø40 plate | 23 % / 46 % | 35 % / 21 % | 25 % / 32 % | 25 % / 33 % | 26 % / 32 % |
+
+The section reproduces the full plate within a few points from layer 2 on, and is a little pessimistic on layer 1,
+where the longer plate gives the heap more travel to fill the pocket. The cord at 20 µm, the case that diverged twice
+on the section, runs on the full plate and confirms the thin-layer penalty. The full plates continue to 10 layers
+(the T3 to 4) over the next one to two days.
+
 ### Feed
 
 For each tool, the hopper's sheet, a pile and the doser line give the same late layer within 0.01 in solid ÷ step
@@ -79,6 +100,15 @@ cord, it gives solid ÷ step 0.57, 59 % coverage, 3 % holes and Sa 20 µm. That 
 prior ensemble (Γ 0.5-3 mJ/m², low and high friction), the commercial cut at the base contact set, and the seven lab
 lots are running (pending). Softening the contacts to E = 1 MPa doesn't change the first four layers: at 5 MPa they
 cover 31-33 %, against 27-40 % at 1 MPa (simulated). The 25 MPa check diverged and reruns.
+
+**Issue 501's calibration (`posterior_v1.json`, rev 1, 18 Dec 00:35 UTC)** fits the commercial reference powder at E =
+1 MPa, this campaign's stiffness, to its poured and tapped packing: work of adhesion 0.565 mJ/m² (5-95 %: 0.19-1.07),
+μ 0.38 and μr 0.085, on a 15-75 µm PSD with a D50 of 42 µm by volume (simulated calibration). That is more cohesive
+than its v0 point above (0.2 mJ/m²) and less than this campaign's base set (1 mJ/m², μr 0.2), so its layer should fall
+between the two (estimate). Job 16497788 runs it on the key cases: the cord and the steel blade on the sheet, the cord
+at 26 mm/s, at 20 µm and on the dose chamber, and the cord with w and μr at their 5 and 95 % bounds (`--psd ref501`;
+pending). Rev 2 adds the heap angle, which constrains friction and rolling resistance; friction and μr are still near
+their priors in rev 1.
 
 ### Segregation, overflow and powder thrown into the box
 
@@ -141,7 +171,9 @@ cover 31-33 %, against 27-40 % at 1 MPa (simulated). The 25 MPa check diverged a
 
 - **Not settled at real size yet.** The 10-layer chamber cases from 17 December ran before the chamber fix. Steel,
   rubber and brush on the fixed chamber are running now. The cord and roller on the chamber rerun at half the time
-  step, because the cord's chamber canary diverged as the floor rose for layer 2.
+  step, because the cord's chamber canary diverged as the floor rose for layer 2. At half the time step the canary got
+  through that rise and laid layer 2 (simulated), so the cord's 10-layer chamber cases, on the section, the full Ø40
+  plate and with issue 501's powder, are running or queued.
 - **The one finished 10-layer chamber case can't be compared yet.** It is the cord at Γ 0.5 on the old code: no dose
   reached layers 1-4, and its later layers are still working off a catch-up surplus (36, 28, 19, 18, then 16 µm of
   solid).
@@ -277,18 +309,49 @@ post.py, collect.py and figures.py ran there, and the text outputs went into [`o
 
 ## Jobs on ORC
 
-As of 18 December 2026, 00:00 UTC. The run folder is `~/nobackup/archive/dal_hpc/runs/502-49981033648` (scratch);
-its `jobs/job_ids.txt` lists every job.
+As of 18 December 2026, 01:00 UTC. The run folder is `~/nobackup/archive/dal_hpc/runs/502-49981033648` (scratch);
+its `jobs/job_ids.txt` lists every job, and a copy is in [`out/orc/job_ids.txt`](out/orc/job_ids.txt).
 
 | Job | What | State |
 |---|---|---|
 | 16478292 | hopper sweep, 24 cases | done, in `out/hopper/` |
-| 16478496 | m1 matrix, 62 cases | 25 done 10 layers (in `out/`); 6 diverged (rerun in r3); tasks 31-53, 55, 57-60 running since 23:40 UTC (4-13 h each); 56 (cord, chamber, Γ 2) and 61 held or pending |
-| 16478805, 16479012 | m1 chamber cases (fixed chamber) | steel, rubber, brush released (pending, behind the node limit); cord and roller still held, superseded by r3 |
-| 16478497 | fl: full Ø40 and T3 plates | 4 running since 09:35 UTC 17 Dec (Ø40 at layers 4-5 of 10, T3 at 2 of 4; 1-2 more days); the Ø40 chamber held, superseded by r3 |
-| 16479056 | x: 501's point, E 5 and 25 MPa | done (E 25 diverged, rerun in r3) |
-| 16495819 | r3: half-time-step reruns, 10 cases | pending (node limit), up to 3 days each |
-| 16495820 | m2: 26 mm/s, 7 cases | pending (node limit) |
-| 16495821 | cn3 canaries | pending; the same two cases run now as steps 16478497_3.0 and 16478497_4.0 |
-| 16496092 | hopper v2: the Ø40's parked pulses | pending (node limit) |
+| 16478496 | m1 matrix, 62 cases | 32 done (25 with 10 layers, in `out/`; 6 diverged, rerun in r3); 28 running since 23:40 UTC 17 Dec (4-13 h each); 56 (cord, chamber, Γ 2) held |
+| 16478805, 16479012 | m1 chamber cases (fixed chamber) | steel, rubber, brush running; cord and roller held, superseded by r3 |
+| 16478497 | fl: full Ø40 and T3 plates | 4 running since 09:35 UTC 17 Dec (Ø40 at layers 5-6 of 10, T3 at 2 of 4; 1-2 more days); the Ø40 chamber held, superseded by r3 |
+| 16479056 | x: 501's v0 point, E 5 and 25 MPa | done (E 25 diverged, rerun in r3) |
+| 16495819 | r3: half-time-step reruns, 10 cases | the cord at 20 µm and the 4 one-sided roller cases diverged again (00:30-00:50 UTC 18 Dec); the chamber cases, the Ø40 chamber and E 25 running |
+| 16495820 | m2: 26 mm/s, 7 cases | running since 00:00 UTC 18 Dec |
+| 16495821 | cn3 canaries | cancelled: the same two cases already ran as steps 16478497_3.0 and _4.0, and both wrote the same folders (now `cn3_*.dup1`) |
+| 16496092 | hopper v2: the Ø40's parked pulses | running since 00:00 UTC 18 Dec |
+| steps 16478497_3.1, _4.1 | cn4: the roller 20 µm above the land, dt 0.1 and 0.2 | running |
+| 16497788 | p1: issue 501's posterior_v1, 8 cases | pending (node limit), up to 3 days each |
+| 16497789 | hopper at the posterior's w and μr, E 1 MPa | pending (node limit) |
+| 16496257, 16496865 | provenance and bundles | done; 16496257's GNU-tar bundles are set aside as `bundles.v0-gnutar` (they carried the owner in the tar headers); 16496865 wrote batch b1 |
 
+## Data and provenance
+
+Every stopped case has a `PROVENANCE.json` (job, node, GPU, UTC start and end, command line, code version, env-lock
+hash, and every file's size and sha256), copied to [`out/orc/provenance/`](out/orc/provenance/). The conda and pip lock
+and `module list` are in [`out/orc/env/`](out/orc/env/). [`orc/archive.py`](orc/archive.py) writes them and packs the
+run folder into batches of `tar.zst` bundles of at most ~5 GB. It writes the tar itself, with the owner's name and ids
+blanked, and scrubs text files of home paths, the username, uid forms and full hostnames on the way in.
+[`out/orc/bundle_members_b1.csv`](out/orc/bundle_members_b1.csv) lists every file in every bundle, with its sha256.
+
+Batch b1 (18 Dec 00:17 UTC: the 78 stopped cases, the records, and the hopper sweep's dumps) passed the Zenodo
+redaction gate's pattern scan and gitleaks when run on the runner (no hits in 1.05 GB of text; no npz holds a string).
+Where each copy is:
+
+| Bundle | Size | sha256 | ORC scratch | Box | OneDrive | Run 50179127637's artifact (encrypted) |
+|---|---:|---|:-:|:-:|:-:|:-:|
+| `502_b1_s3d.tar.zst` (78 stopped cases) | 2.17 GB | `6c9b1462…` | yes | yes | yes | yes |
+| `502_b1_records.tar.zst` (logs, jobs, env, snapshots) | 1.2 MB | `c0d0c948…` | yes | yes | yes | yes |
+| `502_b1_hopper_1.tar.zst` | 3.84 GB | `d5930e85…` | yes | yes | UPLOAD_H1 | yes |
+| `502_b1_hopper_2.tar.zst` | 3.67 GB | `7276d7fd…` | yes | yes | UPLOAD_H2 | next batch |
+| `502_b1_hopper_3.tar.zst` | 3.81 GB | `02de7753…` | yes | yes | UPLOAD_H3 | next batch |
+
+Full hashes are in [`out/orc/SHA256SUMS_b1.txt`](out/orc/SHA256SUMS_b1.txt). The artifact, `orc-data-50179127637`, is
+age-encrypted to the ORC data key and the transcript key. It holds the three bundles marked, with their member list,
+`REVIEW.json` and `MANIFEST.csv`, and stays under the Zenodo workflow's ~14 GB disk: dispatch `orc-data.yml` with that
+run and artifact to publish it. Hopper 2 and 3 go in the next session's artifact. Not bundled, by design
+([`out/orc/NOT_BUNDLED.txt`](out/orc/NOT_BUNDLED.txt)): the hopper's LAMMPS text dumps (~58 GB, rebuilt from the npz
+dumps), DEME's JIT caches, and the code (on this branch). Cases still running go in batch b2.
