@@ -363,6 +363,18 @@ and deck gear, and fixed two mesh problems:
   the flange's outline.
 - **Two print pieces from grade B parts** (fifth attempt): a slab through the Saipem flange's BX-158 ring groove and
   one through the Spanish Navy F86 bearing's shell and rib, both full size on T3; see [`PRINT_FIRST.md`](PRINT_FIRST.md).
+- **Every cited link checked** (fifth attempt). Of the 181 URLs cited in the catalog and the `part.yaml` files, 150
+  loaded from the runner. Two were dead and are replaced (MARIN's page on the Wageningen series, SLM's SLM 280 page).
+  The other 29 were retried through the CubXL Pi's tunnel, and 25 loaded: the Metal AM, navy.mil, navsea.navy.mil,
+  USNI, Coast Guard, Marine Corps, ABB and 3dprinting.com pages, plus NAVSEA's SNA 2023 slides and the Marine Depot
+  Maintenance Command's slide on the *Kentucky* covers. Their text agrees with the rows that cite them (for example the
+  CVN 80 manifold's 1.5 m and 450 kg, the 32 kg Hunt Valve assembly, the 2 in angled SUBSAFE tailpiece and the 15 in
+  seal housing). Four still refuse: OnePetro's two OTC papers and ISO's page for ISO 4401 show a bot check (the OTC
+  abstracts were read on OpenAlex instead), and ResearchGate refuses the MAN nozzle's DOI. No grade changes: the boiler
+  wallbox article's only photo is a portrait, and the full SNA 2023 slides hold the bilge strainer's photo at only
+  177 × 135 px, with no readable scale, so both stay at grade D. Every one of the 1,293 dimensions in the 113
+  `part.yaml` files has a value, a source and an uncertainty, and all 1,284 relative links in the folder's Markdown
+  files resolve.
 
 Still thin:
 
