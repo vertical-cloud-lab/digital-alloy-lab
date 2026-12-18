@@ -29,7 +29,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream |
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines, and found in 2022 that printed fluid holes flow differently from machine to machine; ask for requirements and test data |
 | 7 | Beehive Industries, Centennial | P3 (16) | prints its turbojets' fuel nozzles and manifold into one part, in full-rate production (2026), and expects 3,000 to 5,000 engines in 2027 |
-| 8 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
+| 8 | AFLCMC F-22 Division (its program director and product support manager moved to Hill in 2020) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
 | 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and, it says, titanium tanks developed with NASA; its stands are hypergolic, so ask for coupon tests |
 | 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies, with no printing yet |
 
