@@ -83,24 +83,21 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P6:** a printed feedhorn from the anchor's own manufacturing batch flew in 2019, in CU's MiniRad radiometer on
   Weather Stream's first satellite, and the horn's designers (CU Boulder) and testers (NIST) are nearby. The band
   also flies in volume: Tomorrow.io has launched 15 of the 18 TROPICS-derived sounder CubeSats it ordered from Blue
-  Canyon's Boulder factory (now MDA Space USA), each with seven channels near 118.75 GHz. TROPICS uses two feed
-  horns per satellite, and the ones St Andrews describes were made in the UK. Custom Microwave's printed feeds stop
-  at about Ka band, and Spire's new sounder skips 118 GHz.
-- **Checked and left out:** York Space Systems (P2: its buses use Hall-effect electric propulsion), Spire (P6: its
-  sounder has no channel near 118 GHz) and Thomas Keating (P6: it made the TROPICS feedhorns, but it is in the UK),
-  each explained in a row's notes; and Moog (P5), whose Salt Lake County site assembles a turreted weapon system
+  Canyon's Boulder factory (now MDA Space USA), each with seven channels near 118.75 GHz and, in TROPICS' layout,
+  two feed horns. Custom Microwave's printed feeds stop at about Ka band.
+- **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz) and
+  Thomas Keating (P6: it made the TROPICS feedhorns, but in the UK), each explained in a row's notes; and Moog (P5),
+  whose Salt Lake County site assembles a turreted weapon system
   ([2018](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html)) and whose [sustainment
-  page](https://www.moog.com/markets/defense/sustainment.html) lists additive manufacturing only as a service, with
-  depot support at Hill.
+  page](https://www.moog.com/markets/defense/sustainment.html) lists additive manufacturing only as a service.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
-- **Beyond aerospace:** DAL #569 and its threads (#574 to #580) catalog printed parts for the Navy, land defense,
-  fission, fusion, power generation and medical devices, and plan a later wave of letters that can reuse this YAML,
-  rubric and e-mails. This list has three leads for them: Solar Turbines (P3), its one energy target, for power
-  generation (#578, which also lists its printed injector); ATI (P2), which runs a Sapphire XC, the model that
-  printed the full-ESPA tank, for Bechtel Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and
-  fission (#576) threads; and Norsk Titanium (P4), which began deliveries on a development contract for submarine
-  applications in 2026, for the Navy thread.
+- **Beyond aerospace:** DAL #569's threads (#574 to #580) catalog printed parts for the Navy, land defense, fission,
+  fusion, power generation and medical devices, for a later wave of letters that can reuse this YAML, rubric and
+  e-mails. Three leads from this list: Solar Turbines (P3) for power generation (#578, which also lists its printed
+  injector); ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel Plant
+  Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576); and Norsk Titanium (P4), which
+  began deliveries on a submarine development contract in 2026, for the Navy.
 
 ## Alternates: keep the six anchors
 
@@ -126,16 +123,13 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Every row was read twice** against its own sources: when written, and again on 18 Dec (pages that refuse the
-  runner through the lab's browser route, and the SDL tank paper from the Internet Archive's copy). The two P6 rows
-  added on 18 Dec (Tomorrow.io and MDA Space USA) had their second reading the same day. The second reading
-  corrected most rows and changed five scores. Later on 18 Dec two values fell by one (BAE's WSF-M row, once WMO
-  OSCAR showed its bands, and MDA Space USA's P6 row, by the rubric) and one rose (Solar Turbines', once its own
-  2024 paper showed rig and engine tests of a printed injector). All 60 are `verified`: every fact in a row was read
-  on a source page, and open questions and the lab's own proposals are marked in the notes. All 261 source links
-  were checked on 18 Dec: 214 open from a script, 30 of the rest through an Internet Archive copy and 15 by fetch or
-  search (DOIs through Crossref or Semantic Scholar); only BAE's two WSF-M pages (product page and fact sheet) could
-  not be reached from the runner.
+- **Every row was read twice** against its own sources, the second time on 18 Dec (pages that refuse the runner
+  through the lab's browser route or an Internet Archive copy). That reading corrected most rows and changed five
+  scores, and three more changed later that day as sources turned up: BAE's and MDA Space USA's P6 values fell by
+  one, and Solar Turbines' rose by one. All 60 rows are `verified`: every fact was read on a source page, and open
+  questions and the lab's own proposals are marked in the notes. All 261 source links were checked on 18 Dec (214
+  from a script, the rest through an archive copy, a fetch or the DOI's metadata); only BAE's two WSF-M pages could
+  not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
