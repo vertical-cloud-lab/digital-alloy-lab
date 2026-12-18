@@ -61,9 +61,9 @@ Velo3D", name the two items its paper left for later (vane expulsion, and a hydr
 printed coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for others),
 Agile Space Industries (Durango, CO; it sells piston tanks, aluminum on its products page, and said in 2024 that it
 had developed printed titanium tanks with NASA, so ask which it still builds and offer wall-and-vane coupon data),
-Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO). Nationally, Moog (which now prints a titanium diaphragm tank
-in one piece) and L3Harris's ARDE (which welds its PMDs) can state how many tanks a year they build; offer them data on
-where a printed feature joins the shell.
+Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO). Nationally, Moog (which has printed and tested a one-piece
+titanium diaphragm tank) and L3Harris's ARDE (which welds its PMDs) can state how many tanks a year they build; offer
+them data on where a printed feature joins the shell.
 
 [Organization] builds [ESPA-class spacecraft / propulsion systems] that carry hydrazine or green-propellant
 tanks. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test

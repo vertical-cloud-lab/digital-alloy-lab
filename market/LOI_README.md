@@ -72,7 +72,7 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
   leaves vane expulsion and real propellant for later, which a letter can ask about. Nationally, Moog has printed and
-  tested a titanium tank with its diaphragm built in (not yet flown).
+  tested a titanium tank with its diaphragm built in (no flight announced).
 - **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, and Woodward
   builds nozzles in Michigan. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's printed tips, and
   Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
