@@ -12,7 +12,7 @@ grow as overhangs.
 The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py): each part's
 `print/` folder has a preview and a JSON record of the fit, and the STEP and STL files are in the release zip (see
 the [README](README.md)). The cut faces are flat and open any channels they cross, which also lets the powder out.
-Pieces are cut for 45 of the 49 parts; the other 35 are in the second table below.
+Pieces are cut for 45 of the 49 parts; the 35 not in the top ten are in the second table below. The other four get no pieces: First Light's tantalum amplifier is a stand-in with no published geometry, the ORNL/CFS magnet support leg (WAAM) and STEP's cassette section (metal deposition, about 1.1 m across) are deposition-scale parts with no powder-bed detail to test, and the W7-X manometer tube is only an envelope.
 
 **Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only #10 was made in AlSi10Mg. #5 and #6 were
 made the way FT-1 would make them, in 316L by laser powder-bed fusion, and #4 in Inconel 718, a nickel alloy the lab
