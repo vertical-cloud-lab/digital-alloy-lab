@@ -116,7 +116,9 @@ support leg, whose print notes say a piece would not test anything useful.
    size (0.5 mm), and the 0.4 mm pores sit at FT-1's estimated limit.
 10. **EPOS winding frame.** Printed in AlSi10Mg, FT-1's own first powder, and wound with ReBCO tape that carried
    120 A. The trench size is stated and the 3D scan found 0.3 mm peak deviation, so the piece has a material match
-   and a published accuracy to compare with. The coil path itself is drawn, not read off a drawing (grade D).
+   and a published accuracy to compare with. The loop is traced from a photo of a printed frame of the same design
+   above a 10 cm scale bar (grade C); its lift out of plane and the band's twist are estimated. The piece is the
+   twisting arc of the upper flank, the most non-planar stretch, where the scan found its largest deviation.
 
 ## How the list was chosen
 
