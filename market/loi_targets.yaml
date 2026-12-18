@@ -1764,8 +1764,8 @@ targets:
   - part_id: P3-fuelnozzle
     target: Boom Supersonic
     unit_or_program: >-
-      Symphony engine for the Overture airliner, and Superpower, a 42 MW natural gas turbine that the same technology
-      drives
+      Symphony engine for the Overture airliner, and Superpower, a 42 MW natural gas turbine built on the same
+      technology
     location: Denver, Colorado (headquarters)
     region: intermountain-west
     target_type: engine-oem
