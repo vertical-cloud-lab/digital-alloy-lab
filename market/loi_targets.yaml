@@ -151,8 +151,8 @@ targets:
       slot
     likelihood: 4
     likelihood_reason: >-
-      Regional (Colorado) and AM-centric, but likely to keep injector designs in-house, has changed CEOs twice since
-      2024, and now focuses on defense while going public.
+      Regional and AM-centric, but likely keeps injector designs in-house; two CEO changes since 2024; now
+      defense-focused and going public.
     value: 4
     value_reason: >-
       Makes printed engine hardware (about 2,500 printed parts hot-fire tested by 2024) and is building its own engine
@@ -231,8 +231,8 @@ targets:
       Regional (Colorado), prints its own combustion parts, sells test services to outsiders; no BYU link found.
     value: 3
     value_reason: >-
-      Prints combustion devices (a hydrazine preburner; a 2024 patent application on printed thruster injectors) and
-      owns vacuum hot-fire stands, but for hypergolic propellants, not LOX/H2; no source shows volume.
+      Prints combustion devices, injectors among them, and owns vacuum hot-fire stands, but for hypergolic propellants,
+      not LOX/H2.
     confidence: verified
     sources:
     - >-
@@ -389,8 +389,8 @@ targets:
     letter_they_provide: Statement of need and volume; requirements flow down through Rocketdyne
     likelihood: 2
     likelihood_reason: >-
-      Large buyer that does not make injectors; a letter would likely route through Rocketdyne, the RL10's maker since
-      Aug 2026 (formerly part of L3Harris); Vulcan has been grounded since a failed launch in Nov 2026.
+      Large buyer that doesn't make injectors, so a letter would route through Rocketdyne; Vulcan grounded since its Nov
+      2026 failure.
     value: 3
     value_reason: >-
       Credible end user with RL10 demand; it buys the engines from their maker rather than making injectors.
@@ -671,8 +671,8 @@ targets:
       found.
     value: 4
     value_reason: >-
-      Makes LOX/H2 engines in the anchor's family: BE-7 for NASA's lunar program, and BE-3U for every New Glenn, with
-      120 more launches booked in Dec 2026.
+      Makes LOX/H2 engines in the anchor's family: BE-7 for NASA's lunar program and BE-3U for every New Glenn upper
+      stage.
     sources:
     - https://www.blueorigin.com/news/be7-engine-testing
     - https://www.blueorigin.com/engines
@@ -1439,8 +1439,7 @@ targets:
       test time
     likelihood: 2
     likelihood_reason: >-
-      Long-established supplier inside a large prime (still on L3Harris's site; the propulsion business L3Harris sold
-      in 2026 lists no New Jersey site); no link to the lab.
+      Long-established supplier inside a large prime (still listed on L3Harris's site); no link to the lab.
     value: 4
     value_reason: >-
       Makes the part family in volume (titanium surface-tension and diaphragm tanks), by welding, not printing.
@@ -1588,8 +1587,8 @@ targets:
     likelihood_reason: Utah engine OEM; regional, but no BYU or University of Utah link confirmed.
     value: 3
     value_reason: >-
-      Makes combustor fuel-injection parts in-house, but its FJ44 uses a rotating (slinger-type) fuel nozzle rather
-      than LEAP-style tips, so the fit with the anchor part is weak.
+      Makes its own fuel-injection parts, but the FJ44's rotating slinger nozzle is unlike LEAP-style tips, so the fit
+      is weak.
     confidence: verified
     sources:
     - https://business.utah.gov/tax-credits/williams-international-expands-operations-in-weber-county
@@ -1636,8 +1635,8 @@ targets:
       made PW1000G geared-turbofan nozzles at Zeeland (2014 release) where it set up an AM area (2021), and holds a
       pre-swirl pressure atomizing tip patent (granted 2021) that says the swirler may be additively manufactured.
     role_to_approach: >-
-      Fuel nozzle engineering manager or additive manufacturing lead, Zeeland, or the Zeeland vice president and
-      general manager, who announced the site's AM area in 2021; aerospace technology office at the Fort Collins HQ
+      Fuel nozzle engineering manager or additive manufacturing lead at Zeeland, or the site's vice president and
+      general manager; aerospace technology office at the Fort Collins HQ
     email_hook: >-
       Woodward builds aero fuel nozzles and patented a pressure-atomizing tip whose swirler may be printed, so you
       know which features limit a printed tip.
@@ -1806,8 +1805,8 @@ targets:
     letter_they_provide: Nozzle requirements, combustion rig tests, design review
     likelihood: 4
     likelihood_reason: >-
-      Regional (Denver) startup that designs and rig-tests its own fuel nozzle and prints test parts in-house; it lost
-      its turbine launch customer in Sep 2026.
+      Regional startup that rig-tests its own fuel nozzle and prints test parts in-house; lost its turbine launch
+      customer in Sep 2026.
     value: 3
     value_reason: >-
       Designs and rig-tests a fuel nozzle for a new engine whose technology also drives a 42 MW turbine, but has no
@@ -1866,8 +1865,8 @@ targets:
       with no BYU link found.
     value: 3
     value_reason: >-
-      Designs combustors and fuel injectors for its engines and APUs and co-designed a single-piece printed combustor,
-      but no printed fuel nozzle in production was found.
+      Designs combustors and fuel injectors for its engines and APUs, and co-designed a one-piece printed combustor; no
+      printed nozzle in production found.
     confidence: verified
     sources:
     - >-
@@ -3012,8 +3011,8 @@ targets:
       Hill could help.
     value: 5
     value_reason: >-
-      OEM and support integrator for the aircraft; its modifications manager described the print changes and stress
-      tests for the anchor part (2019). Ownership of the drawings was not confirmed.
+      The F-22's OEM and support integrator; its modifications manager described the anchor part's print changes and
+      stress tests (2019).
     confidence: verified
     sources:
     - >-
@@ -3042,8 +3041,7 @@ targets:
       and by Nov 2026 it reports more than 200 member companies, universities and public partners. The 2024 release
       says the merged institute would pursue federal investment for workforce training, industry development and research.
     role_to_approach: >-
-      President of 47G (the president and CEO stepped down on Dec 15, 2026, and an interim president took over on Dec
-      16: ask the interim, or wait for the successor)
+      President of 47G: the interim president in office since 16 Dec 2026, or the successor
     email_hook: >-
       47G's more than 200 members include Utah's aerospace and defense makers, so you'd know who has the right parts.
     gain: >-
@@ -3056,8 +3054,8 @@ targets:
       Introductions to Hill suppliers and Utah AM firms, workforce partners, support to state and federal funders.
     likelihood: 5
     likelihood_reason: >-
-      Utah association that absorbed the state's advanced-materials and manufacturing initiative (UAMMI) in 2024; a
-      letter costs it little, but it is between presidents until a successor is named.
+      Utah association that absorbed UAMMI, the state's advanced-materials initiative (2024); a letter costs it little,
+      but it is between presidents.
     value: 2
     value_reason: Indirect (association).
     confidence: verified
@@ -3276,8 +3274,8 @@ targets:
     letter_they_provide: Comparison prints, RF measurement in its own anechoic chamber, industry cost share.
     likelihood: 4
     likelihood_reason: >-
-      Regional small firm built on printed metal RF, backed by a Nikon investment (Nikon also owns SLM Solutions) since
-      Sep 2022; may see the lab partly as a competitor.
+      Regional printed-RF firm, backed since 2022 by Nikon, which owns SLM Solutions; may see the lab partly as a
+      competitor.
     value: 4
     value_reason: >-
       Makes the part family for space customers and holds a 2025 patent on one-piece printed dual-band feeds.
@@ -3475,12 +3473,12 @@ targets:
     letter_they_provide: Horn requirements and drawings, RF test, flight data, possible cost share.
     likelihood: 4
     likelihood_reason: >-
-      Regional small company co-founded by the horn paper's CU co-author, which has flown a printed feedhorn and has
-      new NOAA funding; no BYU or Utah link found.
+      Regional small company co-founded by a CU co-author of the horn paper, with new NOAA funding; no BYU or Utah link
+      found.
     value: 5
     value_reason: >-
-      Flew a printed feedhorn made in the same batch as the anchor (2019) and builds its flight radiometers in-house,
-      so it makes or buys horns of this kind.
+      Flew a feedhorn from the anchor's own print batch (2019) and builds its radiometers in-house, so it buys or makes
+      such horns.
     confidence: verified
     sources:
     - >-
@@ -3593,8 +3591,8 @@ targets:
     letter_they_provide: Range measurement under a collaboration or CRADA, and the 2017 reference data.
     likelihood: 3
     likelihood_reason: >-
-      Regional federal lab with history on this part; its staff may not endorse (5 CFR 2635.702(c)), so its letter can
-      state only an intent to collaborate.
+      Regional federal lab that measured the anchor horn; may not endorse (5 CFR 2635.702(c)), so its letter can state
+      only an intent to collaborate.
     value: 4
     value_reason: Owns the test capability that measured the anchor part.
     confidence: verified
@@ -3861,8 +3859,8 @@ targets:
     likelihood_reason: Large prime whose letters go through corporate review.
     value: 2
     value_reason: >-
-      Builds feed horns for a microwave imager, but its channels run from 10.85 to 89 GHz (WMO OSCAR), well below the
-      anchor's band, and only two satellites are planned.
+      Builds feed horns for a microwave imager, but at 10.85 to 89 GHz, below the anchor's band, and for only two
+      satellites.
     confidence: verified
     sources:
     - https://www.baesystems.com/en/product/wsf-m
@@ -3955,8 +3953,8 @@ targets:
       Horn envelope and interface requirements, environmental-test data, and introductions to its payload suppliers.
     likelihood: 2
     likelihood_reason: >-
-      Changed owners in Nov 2026, and the sounder design is its customer's (licensed from MIT Lincoln Laboratory), so
-      a letter goes through corporate review and may need Tomorrow.io's consent.
+      New owner since Nov 2026, and the sounder design is Tomorrow.io's, so a letter needs corporate review and maybe
+      Tomorrow.io's consent.
     value: 3
     value_reason: >-
       Integrates sounder CubeSats with 118.75 GHz channels in Boulder at constellation volume, but whether it buys the
@@ -4021,8 +4019,8 @@ targets:
     letter_they_provide: Horn requirements, one of its current horns to measure against, and RF test data.
     likelihood: 3
     likelihood_reason: >-
-      Commercial and buying sounders in volume, but no regional or BYU link, and its horns come with a design it
-      licensed from MIT Lincoln Laboratory.
+      Buys sounders in volume, but has no regional or BYU link, and its horns come with a design licensed from MIT
+      Lincoln Laboratory.
     value: 4
     value_reason: >-
       Flies sounders in the anchor's band at constellation scale (15 launched, 18 ordered) and has flown a printed
