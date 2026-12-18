@@ -1353,17 +1353,21 @@ targets:
     target_type: engine-oem
     relation_to_part: >-
       makes: designs and builds small turbojets (Frenzy) for drones and missiles under USAF contracts, with engines
-      made largely by metal additive manufacturing (a Jul 2026 report says Frenzy has entered full-rate manufacturing);
-      a specimen-fabrication partner in AFRL's L-PBF material database program (JMADD). Its 2026 patent applications
-      cover a combustor printed in one piece and fuel-metering holes finer than direct printing can make; no printed
-      fuel injector is named publicly.
+      made largely by metal additive manufacturing (a Jul 2026 report says Frenzy has entered full-rate manufacturing).
+      Its chief product officer said in Aug 2026 that Frenzy's center frame, holding the combustor case and liner,
+      bearing housings, first-stage turbine nozzle, fuel nozzles and fuel manifold, is printed as one part, and that
+      Beehive also casts fuel nozzles in ceramic molds it prints. A specimen-fabrication partner in AFRL's L-PBF
+      material database program (JMADD). Its 2026 patent applications cover a combustor printed in one piece and
+      fuel-metering holes finer than direct printing can make.
     role_to_approach: head of additive manufacturing or combustor and fuel-system design lead
     email_hook: >-
-      Beehive's Frenzy turbojets are largely printed, and it has applied for patents on one-piece printed combustors
-      and fuel-metering holes below 0.33 mm, so you know what limits printed combustor parts.
+      Beehive prints Frenzy's fuel nozzles and manifold into one center-frame part, and has applied for patents on
+      fuel-metering holes below 0.33 mm, so you know what limits printed fuel passages.
+    public_speaker: Gordie Follin, chief product officer, Beehive Industries (Aug 2026)
+    public_speaker_source: https://www.engineering.com/this-is-how-you-do-am-for-defense/
     gain: >-
-      Rapid alloy and parameter screening for printed injector and combustor parts, data on the finest fuel passages
-      that print true (its 2026 application puts the limit at about 0.33 mm), and in-situ monitoring data for
+      Rapid alloy and parameter screening for printed fuel nozzles and combustor parts, data on the finest fuel
+      passages that print true (its 2026 application puts the limit at about 0.33 mm), and in-situ monitoring data for
       qualifying expendable engines.
     letter_part: >-
       printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
@@ -1377,10 +1381,10 @@ targets:
       topic
     likelihood: 4
     likelihood_reason: Colorado-based startup that publicly partners with research labs (ORNL) and the Air Force.
-    value: 3
+    value: 4
     value_reason: >-
-      Prints engine parts in volume and has filed on a printed combustor and fine fuel-metering holes (2026), but names
-      no printed fuel injector.
+      Makes the family in volume: Frenzy's fuel nozzles and manifold are printed into one part, in full-rate production
+      (2026).
     confidence: verified
     sources:
     - https://ornl.gov/news/how-beehive-industries-ornl-are-advancing-aerospace-additive-manufacturing
@@ -1396,8 +1400,13 @@ targets:
     - https://www.wichita.edu/industry_and_defense/NIAR/Documents/JMADD_and_JMADX-SAMPE_2025_v2.pdf
     - https://patents.google.com/patent/WO2026143109A1/en
     - https://patents.google.com/patent/WO2026147947A1/en
+    - https://www.engineering.com/this-is-how-you-do-am-for-defense/
     notes: >-
-      HQ: Metal AM (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000
+      Score change 18 Dec: value 3 to 4, after engineering.com's Aug 2026 interview (read through an Internet Archive
+      copy of Oct 2026, since the page refuses the runner) with its chief product officer, who spent more than twenty
+      years at GE Aerospace and Pratt & Whitney, including work on GE's Catalyst; he described the printed center frame
+      with its fuel nozzles and manifold, said Frenzy is about 40 parts where a conventional engine would be about 400,
+      and said printed and cast units perform the same, so unit cost decides between them. HQ: Metal AM (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000
       sq ft, two engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name
       for the area), so Centennial is used. Sites: Knoxville is the additive center and the Cincinnati-area machine
       shops (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post, Jul 2026); a $70M Ohio
@@ -1409,8 +1418,9 @@ targets:
       cooling holes that 'may number in the thousands'; its fuel injector may be of any type (pressure-atomizing, air
       blast, vaporizing or premix). WO 2026/147947 A1 (filed Dec 2025, published Jul 2026) says metal AM cannot print a
       hole under 0.013 in directly, though fuel and oil metering orifices often need one, and claims stacking offset
-      hexagonal grids to form smaller effective holes. Not found: a public Beehive fuel injector. The 2026 Businesswire
-      releases returned 403 and were not read; the Cincinnati facts are from the Defense Post.
+      hexagonal grids to form smaller effective holes. Open: the fuel nozzles' alloy, feature sizes and flow tests,
+      which the articles don't give. The 2026 Businesswire releases returned 403 and were not read; the Cincinnati facts
+      are from the Defense Post.
   - part_id: P3-fuelnozzle
     target: Honeywell Aerospace
     unit_or_program: Engines and APUs, Phoenix complex; metal additive manufacturing program
