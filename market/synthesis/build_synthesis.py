@@ -145,6 +145,8 @@ def money(x, digits=3) -> str:
         return f"{sign}${v:.{max(0, digits - 1 - int(math.log10(v)))}f}M"
     if x >= 1e4:
         v = x / 1e3
+        if abs(v - round(v)) < 1e-9:
+            return f"{sign}${v:,.0f}K"
         return f"{sign}${v:.{max(0, digits - 1 - int(math.log10(v)))}f}K"
     return f"{sign}${x:,.0f}"
 
@@ -229,8 +231,8 @@ def fetch() -> None:
     t4 = rows_of(take("t4", "market/loi_targets.csv"))
     write_csv(INP / "t4_targets.csv", t4,
               ["rank", "score", "part_id", "part_rank", "target", "unit_or_program", "location", "region",
-               "target_type", "sector", "relation_to_part", "role_to_approach", "gain", "letter_qualification_route",
-               "letter_they_provide", "likelihood", "value", "confidence"])
+               "target_type", "sector", "relation_to_part", "role_to_approach", "gain", "letter_volume",
+               "letter_qualification_route", "letter_they_provide", "likelihood", "value", "confidence"])
     take("t4", "market/LOI_README.md")
     take("t4", "market/loi_letters.md")
 
@@ -585,6 +587,11 @@ def build() -> None:
     write_csv(HERE / "sensitivity.csv", scen)
     fig_summary(rows, rank, HERE / "summary.png")
     fig_sensitivity(scen, rank, HERE / "sensitivity.png")
+    import consistency
+    import pages
+    pages.write_all(D, rows, rank, scen)
+    if (HERE / "CONSISTENCY.md").exists():
+        consistency.write(D)
     blocks = {"summary": md_summary(rows, rank)}
     fill(HERE / "README.md", blocks)
     print("built", len(rows), "rows;", len(scen), "scenarios")
