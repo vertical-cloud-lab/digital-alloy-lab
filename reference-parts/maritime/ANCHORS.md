@@ -388,3 +388,26 @@ NAB production orders for the submarine industrial base. A print-native NAB (com
 the fast-cooled microstructure of LPBF and DED) would serve pump impellers and small propellers as well. It is left
 as a runner-up because the parts are large wire-arc builds and NAB powder is harder to atomize cleanly (aluminum
 oxide); coupons and small impellers on FT-1 are the bridge if the next wave wants it.
+
+## Also worth watching: racing-yacht fittings (a fast first customer, not an anchor)
+
+The catalog holds eight printed racing-yacht parts:
+
+- Renishaw's Ti-6Al-4V ELI fittings for the British America's Cup team (2024): the runner beam end-fitting, the outhaul
+  sheave box, the foil flap fairings, the prototype RB1's bowsprit end and the T6 test boat's mainsheet sheave end, plus
+  the 2021 T5 test boat's mast ball;
+- APWorks' Scalmalloy forward organiser for ORACLE TEAM USA (2017);
+- the grade 23 titanium mainsail pulley on Italy's gold-medal Nacra 17 (Paris 2024).
+
+They are too few and too varied to anchor a campaign, but they show how a new alloy could reach the water quickly:
+
+- **No class society or NAVSEA approval stands in the way.** Each part only has to satisfy its team and the class
+  rule, so a team can sail a part as soon as its own tests pass.
+- **Teams buy lightness at almost any price.** The Scalmalloy organiser was 57 % lighter than the conventional part
+  and the Nacra 17 pulley almost 50 % lighter. The sheave end used 2.5 kg of powder where machining needed a
+  21.5 kg billet (all from the cited sources).
+- **The volumes are tiny** (estimate: tens of parts per team per campaign, a handful of teams per cycle), so this is a
+  route to a first flight-proven part and a reference customer, not a market.
+- **Lab fit.** The fittings are small (the sheave end is about 1.9 kg; most fit FT-1's beds at 0.2x to 0.6x, or as
+  full-size slabs). Two routes fit the lab's work: an atomizer Al-Mg-Sc/Zr alloy in the Scalmalloy class (anchor 3's
+  aluminum work), or a titanium alloy for the titanium work.
