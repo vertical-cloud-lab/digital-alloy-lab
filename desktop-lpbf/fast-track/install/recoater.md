@@ -11,7 +11,7 @@ limit". It estimates $150–450 for them. This note designs all three for FT-1's
 
 ## Under the cap
 
-FT-1's hardware has a $35,000 cap with $21 left ([`../budget-35k/`](../budget-35k/README.md)). So the flap and the
+FT-1's hardware has a $35,000 cap with $71 left ([`../budget-35k/`](../budget-35k/README.md)). So the flap and the
 brush wait for a later budget: about $103 in parts with spares (the midpoints of the rows below, estimate), plus
 2–3 h of shop time for MK-28g. Until then:
 

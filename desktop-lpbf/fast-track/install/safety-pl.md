@@ -58,11 +58,11 @@ An independent check of this note (Dec 17) reproduced its arithmetic, but not th
   for 6–19 % of the day (estimate), which is F2. S2 F2 P2 gives **PLr e** for the guard functions.
 - **PL e is out of reach while the laser's loops are PL d** (IPG's guide), whichever route is taken. It would take
   a second, independent way to stop emission, rated for PL e: for example, two contactors with mirror contacts in the
-  laser's 240 V supply on a third safety output (the safety run's LG5925 option in
+  laser's 208 V supply on a third safety output (the safety run's LG5925 option in
   [`../../pareto/controls/README.md`](../../pareto/controls/README.md)). It would also take Category 4 inputs, with
   an input pair per device so that nothing masks. ISO 11553-1, the type-C standard for laser processing machines, may
   set the level directly. We haven't read it (it is paywalled). That is the LSO's and EHS's decision.
-- **None of this is in the now list.** The cap has $21 left. The one offset the budget lists that covers the $143
+- **None of this is in the now list.** The cap has $71 left. The one offset the budget lists that covers the $143
   route is the control cabinet's enclosure, built at BYU ($172–292 saved now, 6–10 h; `../budget-35k/byu-built.csv`).
   That is PR 506's cabinet, so it isn't taken here: the route and the offset are Sterling's call, and the LSO's.
 - **Until then,** the daily proof test (`commission.chain_proof_test` opens each device on its own) is the
@@ -299,7 +299,7 @@ fixes:
 | Item | Status | Who closes it |
 |---|---|---|
 | IPG: Category 3, PL d, and PFHd of the loops on the 2015 unit (CTL-OUT-IPG) | stated in the guide (generic; B10d about 10⁷); PFHd not given | IPG, on the arrival questions |
-| The guards masking each other (DC none) | as drawn; a relay for each tube switch ($286), or one captured tube switch on one relay ($143), fixes it; not in the now list ($21 headroom) | Sterling (the budget, and whether the cabinet enclosure is built at BYU to pay for it), the LSO |
+| The guards masking each other (DC none) | as drawn; a relay for each tube switch ($286), or one captured tube switch on one relay ($143), fixes it; not in the now list ($71 headroom) | Sterling (the budget, and whether the cabinet enclosure is built at BYU to pay for it), the LSO |
 | PLr d or e: the lid's open time against 1/20 of the day | 6–19 % on the video's estimates (F2); not measured | the LSO and EHS; time it at the first builds |
 | PL e, if the PLr is e | not reachable as designed: needs an independent, PL e-rated stop besides the laser's loops, and Category 4 inputs | the safety run (pareto/controls) and the LSO |
 | ISO 11553-1, the type-C standard for laser processing machines | not read (paywalled); it may set the level directly | whoever validates the chain |

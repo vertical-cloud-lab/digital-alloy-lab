@@ -16,12 +16,12 @@ The laser and its crate (labels per number):
 
 ## Under the cap
 
-FT-1's hardware has a $35,000 cap with $21 left ([`../budget-35k/`](../budget-35k/README.md)), so nothing for the lift
+FT-1's hardware has a $35,000 cap with $71 left ([`../budget-35k/`](../budget-35k/README.md)), so nothing for the lift
 is bought now:
 
 - **The cart: borrow one** from a BYU shop or Facilities: a double-scissor cart that rises past 36 in. and takes
   500 lb or more. Buying one (about $313) waits for a later budget (`option` in [`bom-rows.csv`](bom-rows.csv)).
-- **The foam, straps and shims: lab stock.** If they have to be bought, their $15–30 (estimate) fits in the $21 left.
+- **The foam, straps and shims: lab stock.** If they have to be bought, their $15–30 (estimate) fits in the $71 left.
 - **If no cart can be had,** the two-stage lift (§1, "Without a cart") needs EHS's agreement first.
 
 ## Short answer

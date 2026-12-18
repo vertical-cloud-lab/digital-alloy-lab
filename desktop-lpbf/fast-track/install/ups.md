@@ -9,7 +9,7 @@ numbers come from [`ups_calc.py`](ups_calc.py) → [`out/ups.json`](out/ups.json
 
 ## Under the cap
 
-The UPS waits for a later budget. FT-1's hardware has a $35,000 cap with $21 left
+The UPS waits for a later budget. FT-1's hardware has a $35,000 cap with $71 left
 ([`../budget-35k/`](../budget-35k/README.md)), and the UPS with its cord, gland and relay cable comes to $1,193
 (§11; [`bom-rows.csv`](bom-rows.csv), phase `later`). FT-1 runs without it:
 
