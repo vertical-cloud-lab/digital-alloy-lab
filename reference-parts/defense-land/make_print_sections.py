@@ -74,6 +74,26 @@ SECTIONS = {
     "usmc-aav-steel-yoke-shifter-dmls": [
         ("whole-part-0.27x", "whole", {}, 0.27, "the whole shift fork at 0.27x"),
     ],
+    "ria-jmtc-bdrf-four-lug-bearing-cover": [
+        ("lug-strip-47x57x11", "box", dict(x0=-23.5, x1=23.5, y0=36, y1=97, z0=-1, z1=11), 1.0,
+         "a full-size radial strip through one lug: the bore's edge, the 8 mm flange with the foot of the machined "
+         "spigot, and the lug with its bolt hole (a BDR&F temporary-use part, approved through TACOM)"),
+    ],
+    "fdf-mt-lb-fastener-lpbf": [
+        ("back-wall-42x11x40", "box", dict(x0=-22, x1=22, y0=-11, y1=1, z0=-1, z1=41), 1.0,
+         "the back 11 mm of the bracket at full size, lying on its back: the upright wall with its two small holes, "
+         "its rounded top corners and the root of the rib (the real part was LPBF, in maraging or stainless steel)"),
+    ],
+    "eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339": [
+        ("pressure-face-strip-47x105x11", "box", dict(x0=-23.5, x1=23.5, y0=-91, y1=15, z0=-1, z1=11), 1.0,
+         "a full-size strip of the pressure face from across the bore to the rim: both slot rings and the spot face, "
+         "in AlSi10Mg, the alloy and process (LPBF) of the real plate"),
+    ],
+    "ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod": [
+        ("shank-108x14x11", "box", dict(x0=86, x1=194, y0=-17, y1=18, z0=-6, z1=14), 1.0,
+         "the flat shank at full size with its raised lettering, the pointed end and the start of the neck, lying "
+         "flat (a BDR&F temporary-use part with a TACOM part number)"),
+    ],
 }
 
 
