@@ -32,7 +32,7 @@ to find where printed injector faces stop working. Our test piece reconstructs t
 lbf shear-coax injector (PC020): 12 coax elements with 0.35 mm fuel gaps, in Inconel 625.
 
 <!-- hook -->[Organization] [prints / buys] [engine or thruster], so you know which of these features matter.<!-- /hook --> We're applying to
-[program] and would like a short, non-binding letter naming the part, about how many you build a year, how you'd
+[program] and would like a short, non-binding letter naming the part, about how many you'd need a year, how you'd
 qualify it, and anything you could offer: requirements, test time or a releasable geometry. We'd draft it for you
 to edit.
 
