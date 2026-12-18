@@ -76,10 +76,12 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   6. **Back reflection** (Edison round 2's top risk) is STA bit 3 of the YLR status word and also pulls the laser's
      Error/Ready output low; the supervisor polls the first at 5 Hz while scanning and watches the second, and stops
      on either. Whether this unit has back-reflection protection is a question for IPG with the serial number.
-- **Power:** the laser on its own 208/240 V, 15 A 2-pole circuit (label: 200-240 V, 10 A); everything else ~560 W
+- **Power:** the laser on its own 208 V single-phase circuit, 20 A 2-pole, from Facilities (label: 200-240 V, 10 A;
+  walkthrough 2026-12-17, #455); everything else ~560 W
   typical and 15.2 A at most (peak load; only the heater supply is counted at its rated input, and the rated inputs
   sum to 24.6 A with the PC and monitor, see `pareto/controls/` and §13) on one 120 V 20 A circuit; the building-water loop's
-  pump on any other receptacle with 5 A to spare, and a third circuit (C) only if Facilities refuses the loop (§3; #493). FT-1T3 (2026-12-09) put the heaters on a Mean Well HRP-600-24: the T3 bed's eight
+  pump on any other receptacle with 5 A to spare once the loop is fitted (it waits under the $35,000 cap), and circuit C
+  for the chiller, which is bought now (§3; #493). FT-1T3 (2026-12-09) put the heaters on a Mean Well HRP-600-24: the T3 bed's eight
   cartridges draw 16.7 A at 24 V, over the LRS-350-24's 14.6 A (`../analysis/out/fea/thermal_t3.md`).
 
 ![Simulated 2 mm build](img/sim-build-2mm.png)
@@ -431,23 +433,26 @@ What that means:
 
 | Circuit | Loads | Typical | Max |
 |---|---|---:|---:|
-| A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
+| A: 208 V 1-phase, 20 A 2-pole, with a lockable disconnect (Facilities, requested 2026-12-17; #455) | IPG YLR-400-SM-EOS (label 200-240 V 10 A), on a 12/3 SJOOW cord and an L6-20P (Facilities picks the receptacle; L6-20R suggested) | ~1.4 kW (estimate) | 10 A |
 | B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (peak load, with the heater supply at its rated 7.6 A; 16 A continuous allowed). The rated inputs sum to 24.6 A with the PC and monitor (the cabinet alone 20.1 A), over 16 A; right-sized supplies bring the cabinet alone to 12.9 A (§13) |
-| C: 120 V 20 A, dedicated (only if Facilities refuses the building-water loop; #493) | chiller TEYU CW-6000DN, 3.14 kW cooling (L10, at 0) | ~0.8 kW (estimate) | 17.4 A |
+| C: 120 V 20 A, dedicated (requested 2026-12-17; #455, #493) | chiller TEYU CW-6000DN, 3.14 kW cooling (L10, now) | ~0.8 kW (estimate) | 17.4 A (87 % of 20 A: its nameplate's MCA and MOP decide) |
 | D: any 120 V receptacle by the strip doors (#412; only with the optional lit sign) | the lit door sign, through K5 | 12 W | 0.13 A |
-| F: any 120 V receptacle with 5 A to spare, not B (#493) | the building-water loop's pump (L10w; Procon 803, 1/4 hp) | ~325 W (estimate) | 5.0 A |
+| F: any 120 V receptacle with 5 A to spare, not B (#493; later, with the loop) | the building-water loop's pump (L10w; Procon 803, 1/4 hp) | ~325 W (estimate) | 5.0 A |
 | Loop option (§1.6), not fitted | the Becker VASF 2.50/2-1.AC115 on its own 120 V 15 A receptacle (at its 600 W inverter rating it would take circuit B to 20 A); or the canned 24 V blower on circuit B through its own 150 W supply | ~150 W; ~40 W | 10 A (Becker's input rating); 1.4 A |
 
 **What the room must provide:**
-- circuit A, dedicated, with a lockable disconnect within reach of the laser: IPG's guide asks for a breaker of no
-  more than 20 A, marked as the laser's disconnect;
+- circuit A, a new 208 V single-phase circuit inside the enclosure, dedicated, on a 20 A 2-pole breaker, with a
+  lockable disconnect within reach of the laser, marked as its disconnect (IPG's guide asks for a breaker of no more
+  than 20 A). Facilities found it feasible on 2026-12-17 (#455): 220/240 V would need a transformer. Facilities picks
+  the receptacle from the laser's cut sheet (L6-20R suggested; NEC 210.21(B)(1) rules out an L6-15R on 20 A);
 - circuit B;
-- a receptacle with 5 A to spare for the loop's pump, not on circuit B (F);
-- circuit C, a dedicated 120 V 20 A circuit, only if Facilities refuses the building-water loop (#493).
+- circuit C, a dedicated 120 V 20 A circuit for the chiller, requested on the same work order;
+- later, with the building-water loop: a receptacle with 5 A to spare for its pump, not on circuit B (F).
 
-The E-stop does not cut mains, so the PC, the Pi, the O₂ monitors and the argon keep running. Not computed: inrush
-coordination (the HRP-600-24 draws 35 A on a cold start at 115 V; the laser's inrush is not published), earth leakage, and the
-available fault current.
+The E-stop does not cut mains, so the PC, the Pi, the O₂ monitors and the argon keep running. Inrush coordination
+(the HRP-600-24 draws 35 A on a cold start at 115 V; the laser's inrush is not published), earth leakage, the
+available fault current and circuit A's voltage margin (208 V is 4 % over the label's 200 V minimum) are in
+[`../install/power.md`](../install/power.md) (#494).
 
 ## 4. The I/O list in short
 
