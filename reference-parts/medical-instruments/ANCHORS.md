@@ -339,10 +339,11 @@ the gap open with a cage (wedge spacer) and a plate or screws. The cage is porou
 
 - [rita-leibinger-tta-rapid-cpti-porous-cage](rita-leibinger-tta-rapid-cpti-porous-cage/): laser-melted porous
   **commercially pure titanium** cage (the distributors' wording: "commercially pure titanium powder" in a search
-  snippet of Covetrus's listing, which no longer loads, and "the purest medical grade titanium" in KRUUSE's,
+  snippet of a Covetrus listing; the 9/16 listing no longer loads and the 4.5/9 one that does lacks the phrase; and
+  "the purest medical grade titanium" in KRUUSE's,
   https://kruuse.com/sv-se/products/tta-rapid-cage-9-19-titanium-ttar919); 59 sizes from 2/06 to 15/28 (width and
   depth in mm, the maker's size table),
-  of which Covetrus lists 6/13, 7.5/13, 9/16 and 12/19. The reconstruction of the 9/16 is grade C, scaled from the
+  of which Covetrus lists several, among them 4.5/9. The reconstruction of the 9/16 is grade C, scaled from the
   maker's own width-and-depth diagram: 23.9 mm tall, three pairs of slotted ears.
   Distributed in North America through Veterinary Instrumentation / Covetrus. A trade article credits the series
   with over 10,000 dogs treated (https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources).

@@ -2,7 +2,7 @@ slug: rita-leibinger-tta-rapid-cpti-porous-cage
 part: TTA RAPID cage, size 9/16 (Rita Leibinger Medical; laser-melted porous CP titanium tibial tuberosity advancement
   cage)
 catalog_id: rita-leibinger-tta-rapid-cpti-porous-cage
-generated_utc: '2026-12-18T11:22:47Z'
+generated_utc: '2026-12-18T11:57:16Z'
 fidelity:
   grade: C
   reason: 'stated (S1): the 9 mm width and 16 mm depth of size 9/16, the 2.4 mm screws, and a lattice bound on four
@@ -38,14 +38,15 @@ sources:
       2.4 mm screws, inserted from the most cranial, most proximal one, then the caudo-proximal one; cage top about
       3 mm below the proximal tibia
   S3:
-    title: TTA Rapid Cage listings (9/16 and 12/19, Titanium)
+    title: TTA Rapid Cage 4.5/9, Titanium (Covetrus listing, print view)
     org: Covetrus North America (supplied by Veterinary Instrumentation)
-    date: '2025'
-    url: https://northamerica.covetrus.com/Product?sku=078863
+    date: ''
+    url: https://northamerica.covetrus.com/Product/printdetails?sku=078859
     license: copyrighted, cited only
-    used_for: 'commercially pure titanium powder, ''selective laser sintering'' (retailer wording for the laser
-      powder-bed process); sizes 6/13, 7.5/13, 9/16, 12/19 sold. Read as search snippets: the listing renders in
-      JavaScript and its print view returned ''Product Not Found'' on 2026-12-18'
+    used_for: 'read on 2026-12-18: made by selective laser sintering (retailer wording for the laser powder-bed
+      process), lattice, cage and screw lugs in one piece, all components titanium. The 9/16 listing (SKU 078863)
+      returned ''Product Not Found''; ''commercially pure titanium powder'' comes only from search snippets of the
+      listings'
   S4:
     title: 3D printed titanium implants for man's best friend (reprint of a 3D Systems release)
     org: Digital Engineering 24/7
@@ -69,7 +70,7 @@ dimensions:
     source: 'S1 size table (stated): width 9 mm (the advancement, cranio-caudal) for size 9/16; the diagram''s width
       arrow (48.5 px = 9.1 mm at the depth''s scale) spans the proximal cap'
     uncertainty: exact
-    note: size 9/16, product 132-0009-16, the middle of the four sizes Covetrus sells
+    note: size 9/16, product 132-0009-16, a mid-range size; Covetrus sells it among others
   depth:
     value: 16.0
     unit: mm

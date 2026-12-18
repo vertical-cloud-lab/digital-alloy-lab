@@ -30,11 +30,12 @@ S = [
            "ears on the caudal (tibia) and cranial (crista tibiae) sides, bent to the bone with a bending iron; 2.4 mm "
            "screws, inserted from the most cranial, most proximal one, then the caudo-proximal one; cage top about "
            "3 mm below the proximal tibia"),
-    Source("S3", "TTA Rapid Cage listings (9/16 and 12/19, Titanium)", "Covetrus North America (supplied by "
-           "Veterinary Instrumentation)", "2025", "https://northamerica.covetrus.com/Product?sku=078863",
-           "copyrighted, cited only", "commercially pure titanium powder, 'selective laser sintering' (retailer "
-           "wording for the laser powder-bed process); sizes 6/13, 7.5/13, 9/16, 12/19 sold. Read as search snippets: the "
-           "listing renders in JavaScript and its print view returned 'Product Not Found' on 2026-12-18"),
+    Source("S3", "TTA Rapid Cage 4.5/9, Titanium (Covetrus listing, print view)", "Covetrus North America (supplied "
+           "by Veterinary Instrumentation)", "", "https://northamerica.covetrus.com/Product/printdetails?sku=078859",
+           "copyrighted, cited only", "read on 2026-12-18: made by selective laser sintering (retailer wording for the "
+           "laser powder-bed process), lattice, cage and screw lugs in one piece, all components titanium. The 9/16 "
+           "listing (SKU 078863) returned 'Product Not Found'; 'commercially pure titanium powder' comes only from "
+           "search snippets of the listings"),
     Source("S4", "3D printed titanium implants for man's best friend (reprint of a 3D Systems release)",
            "Digital Engineering 24/7", "2015-03-11",
            "https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources",
@@ -52,7 +53,7 @@ fig = "S1 diagram, scaled from the stated 16 mm depth ({:.0f} px x 0.187 mm/px)"
 d = {
     "width": Dim(9.0, "S1 size table (stated): width 9 mm (the advancement, cranio-caudal) for size 9/16; the "
                       "diagram's width arrow (48.5 px = 9.1 mm at the depth's scale) spans the proximal cap", "exact",
-                 note="size 9/16, product 132-0009-16, the middle of the four sizes Covetrus sells"),
+                 note="size 9/16, product 132-0009-16, a mid-range size; Covetrus sells it among others"),
     "depth": Dim(16.0, "S1 size table (stated): depth 16 mm (medio-lateral) across the proximal face", "exact"),
     "height": Dim(round(127.5 * PX, 1), fig.format(127.5) + ": proximal to distal", "+-1.5 mm"),
     "cap_h": Dim(round(15 * PX, 1), fig.format(15) + ": the full-width proximal cap", "+-0.5 mm"),
