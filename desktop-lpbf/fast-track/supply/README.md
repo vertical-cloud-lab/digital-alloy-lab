@@ -55,7 +55,7 @@ $34,957, $43 under, with issue 551's scan controller board merged in (model: `bu
 | 1.0091 | the build powder isn't on any order list | P2: 10 kg of Carpenter PowderRange AlSi10Mg, 20-63 µm, from Additive Plus | §1, order list |
 | 1.0119 | no receiving address or storage plan | the address, by kind of shipment, and a storage plan for powder, cylinders and optics | §8, §9 |
 | 2.0096 | no blast cabinet for the substrate discs | P6, if 117 EB has none | §5 |
-| 2.0132 | the dump stand MK-31 isn't designed | MK-31 in `fab/parts.py`: its pieces, fasteners, route and hours | [`../fab/parts.py`](../fab/parts.py) `mk31()` |
+| 2.0132 | the dump stand MK-31 isn't designed | MK-31 in `fab/parts.py`: its pieces, fasteners, route, hours and CAM programs (voxel-checked) | [`../fab/parts.py`](../fab/parts.py) `mk31()`, [`../fab/gcode/MK-31_B.ngc`](../fab/gcode/MK-31_B.ngc) |
 | 6.0074, 7.0014, 7.0020 | no balance that reads milligrams | P4 | §3 |
 | 7.0006 | the vacuum oven isn't in parts.csv | P3, unless the lab has one | §2 |
 | 7.0007 | powder-spec.md isn't on this branch | restored from PR 266, word for word, at [`../../powder-spec.md`](../../powder-spec.md); FT-1's first lot record filled in | [`powder-lot-record.md`](powder-lot-record.md) |
