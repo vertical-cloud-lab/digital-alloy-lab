@@ -68,6 +68,7 @@
     "seal plate": 542.2,
     "clear": 326.8
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 869.0,
    "fiber_end_W": 0.0,
    "escaping_polar_deg_p1_p50_p99": [
@@ -113,6 +114,7 @@
     "seal plate": 111.0,
     "clear": 768.5
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 879.5,
    "fiber_end_W": 0.0,
    "escaping_polar_deg_p1_p50_p99": [
@@ -158,6 +160,7 @@
     "seal plate": 202.9,
     "clear": 497.4
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 700.4,
    "fiber_end_W": 1.7,
    "escaping_polar_deg_p1_p50_p99": [
@@ -203,6 +206,7 @@
     "seal plate": 42.6,
     "clear": 40.0
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 82.6,
    "fiber_end_W": 508.5,
    "escaping_polar_deg_p1_p50_p99": [
@@ -248,6 +252,7 @@
     "seal plate": 8.1,
     "clear": 580.0
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 588.1,
    "fiber_end_W": 24.5,
    "escaping_polar_deg_p1_p50_p99": [
@@ -293,6 +298,7 @@
     "seal plate": 22.0,
     "clear": 231.5
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 253.6,
    "fiber_end_W": 5.4,
    "escaping_polar_deg_p1_p50_p99": [
@@ -338,6 +344,7 @@
     "seal plate": 3.3,
     "clear": 808.0
    },
+   "down_W": 0.0,
    "chamber_in_tracer_W": 811.3,
    "fiber_end_W": 0.0,
    "escaping_polar_deg_p1_p50_p99": [
@@ -396,6 +403,22 @@
     105.3
    ],
    "outside_cone_share_pooled": 0.5883,
+   "outside_zone_share_pooled": 0.0066,
+   "outside_zone_most_W": 33.9,
+   "down_share_pooled": 0.0779,
+   "down_most": {
+    "bead": "wall, tall, 270\u00b0",
+    "W": 497.7
+   },
+   "peak_most_bead": {
+    "bead": "pad, low, 270\u00b0",
+    "W_per_cm2": 90.8
+   },
+   "over_60deg_most_bead": {
+    "bead": "plate, tall, 270\u00b0",
+    "W": 694.0,
+    "peak_W_per_cm2": 10.3
+   },
    "outside_cone_worst": {
     "bead": "plate, tall, 300\u00b0",
     "W": 763.3,
@@ -481,6 +504,8 @@
     {
      "bead": "plate, low, 240\u00b0",
      "escaping_W": 860.8,
+     "down_W": 0.0,
+     "outside_zone_W": 0.1,
      "outside_W": 10.0,
      "outside_share": 0.0116,
      "over_60deg_W": 0.0,
@@ -496,6 +521,8 @@
     {
      "bead": "plate, low, 270\u00b0",
      "escaping_W": 869.4,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 8.7,
      "outside_share": 0.01,
      "over_60deg_W": 0.0,
@@ -511,6 +538,8 @@
     {
      "bead": "plate, low, 300\u00b0",
      "escaping_W": 860.6,
+     "down_W": 0.0,
+     "outside_zone_W": 0.1,
      "outside_W": 10.1,
      "outside_share": 0.0117,
      "over_60deg_W": 0.0,
@@ -526,6 +555,8 @@
     {
      "bead": "plate, nominal, 240\u00b0",
      "escaping_W": 866.3,
+     "down_W": 0.2,
+     "outside_zone_W": 4.2,
      "outside_W": 614.6,
      "outside_share": 0.7094,
      "over_60deg_W": 20.0,
@@ -541,6 +572,8 @@
     {
      "bead": "plate, nominal, 270\u00b0",
      "escaping_W": 869.8,
+     "down_W": 0.1,
+     "outside_zone_W": 0.0,
      "outside_W": 640.1,
      "outside_share": 0.736,
      "over_60deg_W": 19.7,
@@ -556,6 +589,8 @@
     {
      "bead": "plate, nominal, 300\u00b0",
      "escaping_W": 866.9,
+     "down_W": 0.0,
+     "outside_zone_W": 2.9,
      "outside_W": 614.0,
      "outside_share": 0.7083,
      "over_60deg_W": 18.6,
@@ -571,6 +606,8 @@
     {
      "bead": "plate, tall, 240\u00b0",
      "escaping_W": 842.8,
+     "down_W": 10.5,
+     "outside_zone_W": 16.8,
      "outside_W": 761.8,
      "outside_share": 0.904,
      "over_60deg_W": 691.5,
@@ -586,6 +623,8 @@
     {
      "bead": "plate, tall, 270\u00b0",
      "escaping_W": 844.7,
+     "down_W": 11.4,
+     "outside_zone_W": 0.0,
      "outside_W": 760.4,
      "outside_share": 0.9002,
      "over_60deg_W": 694.0,
@@ -601,6 +640,8 @@
     {
      "bead": "plate, tall, 300\u00b0",
      "escaping_W": 843.6,
+     "down_W": 9.7,
+     "outside_zone_W": 16.4,
      "outside_W": 763.3,
      "outside_share": 0.9048,
      "over_60deg_W": 693.3,
@@ -616,6 +657,8 @@
     {
      "bead": "wall, low, 240\u00b0",
      "escaping_W": 853.1,
+     "down_W": 24.2,
+     "outside_zone_W": 1.5,
      "outside_W": 189.0,
      "outside_share": 0.2215,
      "over_60deg_W": 15.3,
@@ -631,6 +674,8 @@
     {
      "bead": "wall, low, 270\u00b0",
      "escaping_W": 862.5,
+     "down_W": 17.2,
+     "outside_zone_W": 0.0,
      "outside_W": 83.2,
      "outside_share": 0.0965,
      "over_60deg_W": 12.5,
@@ -646,6 +691,8 @@
     {
      "bead": "wall, low, 300\u00b0",
      "escaping_W": 854.1,
+     "down_W": 23.2,
+     "outside_zone_W": 1.8,
      "outside_W": 187.2,
      "outside_share": 0.2191,
      "over_60deg_W": 15.3,
@@ -661,6 +708,8 @@
     {
      "bead": "wall, nominal, 240\u00b0",
      "escaping_W": 790.7,
+     "down_W": 90.3,
+     "outside_zone_W": 2.7,
      "outside_W": 718.1,
      "outside_share": 0.9082,
      "over_60deg_W": 252.6,
@@ -676,6 +725,8 @@
     {
      "bead": "wall, nominal, 270\u00b0",
      "escaping_W": 793.9,
+     "down_W": 87.1,
+     "outside_zone_W": 0.0,
      "outside_W": 730.5,
      "outside_share": 0.9201,
      "over_60deg_W": 269.5,
@@ -691,6 +742,8 @@
     {
      "bead": "wall, nominal, 300\u00b0",
      "escaping_W": 792.9,
+     "down_W": 88.1,
+     "outside_zone_W": 1.8,
      "outside_W": 725.3,
      "outside_share": 0.9147,
      "over_60deg_W": 253.5,
@@ -706,6 +759,8 @@
     {
      "bead": "wall, tall, 240\u00b0",
      "escaping_W": 401.2,
+     "down_W": 472.9,
+     "outside_zone_W": 6.8,
      "outside_W": 389.2,
      "outside_share": 0.9701,
      "over_60deg_W": 356.4,
@@ -721,6 +776,8 @@
     {
      "bead": "wall, tall, 270\u00b0",
      "escaping_W": 375.9,
+     "down_W": 497.7,
+     "outside_zone_W": 0.0,
      "outside_W": 364.2,
      "outside_share": 0.9688,
      "over_60deg_W": 327.8,
@@ -736,6 +793,8 @@
     {
      "bead": "wall, tall, 300\u00b0",
      "escaping_W": 407.8,
+     "down_W": 467.6,
+     "outside_zone_W": 7.6,
      "outside_W": 395.1,
      "outside_share": 0.9691,
      "over_60deg_W": 359.8,
@@ -751,6 +810,8 @@
     {
      "bead": "pad, low, 240\u00b0",
      "escaping_W": 882.3,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 74.4,
      "outside_share": 0.0843,
      "over_60deg_W": 0.1,
@@ -766,6 +827,8 @@
     {
      "bead": "pad, low, 270\u00b0",
      "escaping_W": 880.1,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 206.3,
      "outside_share": 0.2344,
      "over_60deg_W": 0.0,
@@ -781,6 +844,8 @@
     {
      "bead": "pad, low, 300\u00b0",
      "escaping_W": 855.8,
+     "down_W": 0.0,
+     "outside_zone_W": 0.2,
      "outside_W": 177.6,
      "outside_share": 0.2075,
      "over_60deg_W": 1.2,
@@ -796,6 +861,8 @@
     {
      "bead": "pad, nominal, 240\u00b0",
      "escaping_W": 877.6,
+     "down_W": 1.7,
+     "outside_zone_W": 1.7,
      "outside_W": 667.5,
      "outside_share": 0.7605,
      "over_60deg_W": 89.5,
@@ -811,6 +878,8 @@
     {
      "bead": "pad, nominal, 270\u00b0",
      "escaping_W": 879.8,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 699.1,
      "outside_share": 0.7946,
      "over_60deg_W": 80.3,
@@ -826,6 +895,8 @@
     {
      "bead": "pad, nominal, 300\u00b0",
      "escaping_W": 876.1,
+     "down_W": 0.1,
+     "outside_zone_W": 33.5,
      "outside_W": 667.6,
      "outside_share": 0.762,
      "over_60deg_W": 66.6,
@@ -841,6 +912,8 @@
     {
      "bead": "pad, tall, 240\u00b0",
      "escaping_W": 847.3,
+     "down_W": 8.5,
+     "outside_zone_W": 10.2,
      "outside_W": 753.6,
      "outside_share": 0.8895,
      "over_60deg_W": 662.1,
@@ -856,6 +929,8 @@
     {
      "bead": "pad, tall, 270\u00b0",
      "escaping_W": 847.3,
+     "down_W": 7.8,
+     "outside_zone_W": 0.0,
      "outside_W": 761.7,
      "outside_share": 0.899,
      "over_60deg_W": 668.1,
@@ -871,6 +946,8 @@
     {
      "bead": "pad, tall, 300\u00b0",
      "escaping_W": 840.3,
+     "down_W": 8.9,
+     "outside_zone_W": 33.9,
      "outside_W": 760.6,
      "outside_share": 0.9052,
      "over_60deg_W": 663.3,
@@ -900,6 +977,22 @@
     101.2
    ],
    "outside_cone_share_pooled": 0.5931,
+   "outside_zone_share_pooled": 0.0002,
+   "outside_zone_most_W": 0.7,
+   "down_share_pooled": 0.1083,
+   "down_most": {
+    "bead": "wall, tall, 270\u00b0",
+    "W": 596.4
+   },
+   "peak_most_bead": {
+    "bead": "pad, low, 300\u00b0",
+    "W_per_cm2": 88.5
+   },
+   "over_60deg_most_bead": {
+    "bead": "pad, tall, 300\u00b0",
+    "W": 653.2,
+    "peak_W_per_cm2": 12.0
+   },
    "outside_cone_worst": {
     "bead": "pad, nominal, 270\u00b0",
     "W": 766.3,
@@ -985,6 +1078,8 @@
     {
      "bead": "plate, low, 240\u00b0",
      "escaping_W": 878.4,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 14.7,
      "outside_share": 0.0167,
      "over_60deg_W": 0.0,
@@ -1000,6 +1095,8 @@
     {
      "bead": "plate, low, 270\u00b0",
      "escaping_W": 879.6,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 6.4,
      "outside_share": 0.0073,
      "over_60deg_W": 0.0,
@@ -1015,6 +1112,8 @@
     {
      "bead": "plate, low, 300\u00b0",
      "escaping_W": 878.3,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 13.5,
      "outside_share": 0.0154,
      "over_60deg_W": 0.0,
@@ -1030,6 +1129,8 @@
     {
      "bead": "plate, nominal, 240\u00b0",
      "escaping_W": 876.4,
+     "down_W": 0.2,
+     "outside_zone_W": 0.1,
      "outside_W": 703.8,
      "outside_share": 0.803,
      "over_60deg_W": 28.3,
@@ -1045,6 +1146,8 @@
     {
      "bead": "plate, nominal, 270\u00b0",
      "escaping_W": 876.7,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 722.3,
      "outside_share": 0.8239,
      "over_60deg_W": 26.0,
@@ -1060,6 +1163,8 @@
     {
      "bead": "plate, nominal, 300\u00b0",
      "escaping_W": 876.4,
+     "down_W": 0.1,
+     "outside_zone_W": 0.1,
      "outside_W": 700.2,
      "outside_share": 0.799,
      "over_60deg_W": 27.1,
@@ -1075,6 +1180,8 @@
     {
      "bead": "plate, tall, 240\u00b0",
      "escaping_W": 766.9,
+     "down_W": 95.6,
+     "outside_zone_W": 0.7,
      "outside_W": 670.6,
      "outside_share": 0.8744,
      "over_60deg_W": 601.8,
@@ -1090,6 +1197,8 @@
     {
      "bead": "plate, tall, 270\u00b0",
      "escaping_W": 694.0,
+     "down_W": 166.7,
+     "outside_zone_W": 0.0,
      "outside_W": 598.5,
      "outside_share": 0.8624,
      "over_60deg_W": 528.6,
@@ -1105,6 +1214,8 @@
     {
      "bead": "plate, tall, 300\u00b0",
      "escaping_W": 766.2,
+     "down_W": 96.6,
+     "outside_zone_W": 0.4,
      "outside_W": 672.9,
      "outside_share": 0.8783,
      "over_60deg_W": 605.6,
@@ -1120,6 +1231,8 @@
     {
      "bead": "wall, low, 240\u00b0",
      "escaping_W": 869.7,
+     "down_W": 11.9,
+     "outside_zone_W": 0.0,
      "outside_W": 180.2,
      "outside_share": 0.2072,
      "over_60deg_W": 20.2,
@@ -1135,6 +1248,8 @@
     {
      "bead": "wall, low, 270\u00b0",
      "escaping_W": 870.4,
+     "down_W": 12.0,
+     "outside_zone_W": 0.0,
      "outside_W": 103.1,
      "outside_share": 0.1184,
      "over_60deg_W": 16.8,
@@ -1150,6 +1265,8 @@
     {
      "bead": "wall, low, 300\u00b0",
      "escaping_W": 868.6,
+     "down_W": 13.2,
+     "outside_zone_W": 0.0,
      "outside_W": 181.0,
      "outside_share": 0.2084,
      "over_60deg_W": 19.1,
@@ -1165,6 +1282,8 @@
     {
      "bead": "wall, nominal, 240\u00b0",
      "escaping_W": 793.5,
+     "down_W": 88.4,
+     "outside_zone_W": 0.4,
      "outside_W": 747.4,
      "outside_share": 0.9418,
      "over_60deg_W": 301.0,
@@ -1180,6 +1299,8 @@
     {
      "bead": "wall, nominal, 270\u00b0",
      "escaping_W": 794.3,
+     "down_W": 87.4,
+     "outside_zone_W": 0.0,
      "outside_W": 749.7,
      "outside_share": 0.9438,
      "over_60deg_W": 356.0,
@@ -1195,6 +1316,8 @@
     {
      "bead": "wall, nominal, 300\u00b0",
      "escaping_W": 790.9,
+     "down_W": 91.0,
+     "outside_zone_W": 0.4,
      "outside_W": 745.1,
      "outside_share": 0.9421,
      "over_60deg_W": 312.4,
@@ -1210,6 +1333,8 @@
     {
      "bead": "wall, tall, 240\u00b0",
      "escaping_W": 320.3,
+     "down_W": 555.8,
+     "outside_zone_W": 0.1,
      "outside_W": 302.4,
      "outside_share": 0.9442,
      "over_60deg_W": 265.4,
@@ -1225,6 +1350,8 @@
     {
      "bead": "wall, tall, 270\u00b0",
      "escaping_W": 277.4,
+     "down_W": 596.4,
+     "outside_zone_W": 0.0,
      "outside_W": 256.2,
      "outside_share": 0.9233,
      "over_60deg_W": 214.7,
@@ -1240,6 +1367,8 @@
     {
      "bead": "wall, tall, 300\u00b0",
      "escaping_W": 324.4,
+     "down_W": 551.5,
+     "outside_zone_W": 0.2,
      "outside_W": 307.5,
      "outside_share": 0.9477,
      "over_60deg_W": 270.4,
@@ -1255,6 +1384,8 @@
     {
      "bead": "pad, low, 240\u00b0",
      "escaping_W": 892.9,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 119.5,
      "outside_share": 0.1339,
      "over_60deg_W": 0.1,
@@ -1270,6 +1401,8 @@
     {
      "bead": "pad, low, 270\u00b0",
      "escaping_W": 892.0,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 187.7,
      "outside_share": 0.2105,
      "over_60deg_W": 0.2,
@@ -1285,6 +1418,8 @@
     {
      "bead": "pad, low, 300\u00b0",
      "escaping_W": 877.8,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 171.3,
      "outside_share": 0.1951,
      "over_60deg_W": 0.6,
@@ -1300,6 +1435,8 @@
     {
      "bead": "pad, nominal, 240\u00b0",
      "escaping_W": 883.1,
+     "down_W": 1.9,
+     "outside_zone_W": 0.0,
      "outside_W": 750.5,
      "outside_share": 0.8499,
      "over_60deg_W": 105.0,
@@ -1315,6 +1452,8 @@
     {
      "bead": "pad, nominal, 270\u00b0",
      "escaping_W": 885.0,
+     "down_W": 0.0,
+     "outside_zone_W": 0.0,
      "outside_W": 766.3,
      "outside_share": 0.8659,
      "over_60deg_W": 81.8,
@@ -1330,6 +1469,8 @@
     {
      "bead": "pad, nominal, 300\u00b0",
      "escaping_W": 883.0,
+     "down_W": 0.0,
+     "outside_zone_W": 0.1,
      "outside_W": 748.2,
      "outside_share": 0.8473,
      "over_60deg_W": 64.2,
@@ -1345,6 +1486,8 @@
     {
      "bead": "pad, tall, 240\u00b0",
      "escaping_W": 769.6,
+     "down_W": 92.9,
+     "outside_zone_W": 0.0,
      "outside_W": 668.3,
      "outside_share": 0.8683,
      "over_60deg_W": 574.4,
@@ -1360,6 +1503,8 @@
     {
      "bead": "pad, tall, 270\u00b0",
      "escaping_W": 763.9,
+     "down_W": 92.1,
+     "outside_zone_W": 0.0,
      "outside_W": 669.1,
      "outside_share": 0.8758,
      "over_60deg_W": 569.0,
@@ -1375,6 +1520,8 @@
     {
      "bead": "pad, tall, 300\u00b0",
      "escaping_W": 845.8,
+     "down_W": 9.6,
+     "outside_zone_W": 0.6,
      "outside_W": 755.7,
      "outside_share": 0.8934,
      "over_60deg_W": 653.2,

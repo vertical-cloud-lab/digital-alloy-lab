@@ -12,28 +12,30 @@ scripts here, a sourced value (linked), or marked *estimate*.
 
 - **What comes back.** A level head over bare polished copper sends 916 W of the 1 kW back to the fiber end. Of
   that, 4 W goes into the core, 157 W into the cladding, and about 755 W onto the end cap's holder. NAB and
-  CuNi 90/10 are within 3 % of Cu.
-  - A level head over a real pool and bead returns up to 120 W, nearly all onto the holder (core under 1 W).
+  CuNi 90/10 return 2-3.5 % less.
+  - A level head over a real pool and bead returns up to 120 W (135 W rippled), nearly all onto the holder (core
+    under 1 W).
   - The worst pool shapes are smooth caps centered on the beam, which act as a cat's eye. Through the head's real
     lenses they send up to 114 W into the core and 740 W into the cladding (§2). The CAD child's head (Head C) gives
     the same from its own scan: 119 W and 736 W. Any ripple on the cap blurs the cat's eye: 1-2 W into the core.
 - **A 10° tilt with the beam pointing along the travel stops it in normal work.** Pushing at 10°, no bead (on a
   plate, on a wall or beside a pad) sends more than 1 W to the fiber end, and a polished plate sends none. Rough cold
-  plates still scatter 18-98 W back.
+  plates still scatter 18-100 W back.
   - A rippled pool adds a little: up to 35 W at the strongest ripple tried (an RMS slope of 0.2 rad, *estimate*),
-    10 W on Head C. The photodiode still reads under half its trip (§2).
+    10 W on Head C. The photodiode's mean reading stays at about half its trip or less (44-54 W against 100 W;
+    §2, §5).
   - The scan direction matters as much as the tilt. Dragging (the beam pointing back at the bead) returns up to
     550 W at 10°; moving across the track, up to 210 W. So deposition is unidirectional, within 45° of the push
     direction.
   - **3-6° is not enough.** On a flat plate at 3°, 790 W lands on the head's wall under the focus lens. At 6°, the
-    nozzle bore turns 650 W back up onto the holder. The safety README's "3-6° tilt"
+    nozzle bore turns 650 W back up onto the holder (840 W with the focus below the plate). The safety README's "3-6° tilt"
     ([`../../safety/README.md`](../../safety/README.md), hazard 4) should read 10°.
 - **Copper never melts cold, so the start needs a pad.** A cold Cu plate (polished, oxidized or grit-blasted) never
   forms a pool at 1 kW with a 1.5 mm spot, so the mirror return would last as long as the laser stays on.
   - A grit-blasted 316 stainless start pad melts within 13 ms on a 50 ms ramp, and returns 15-20 W at any tilt.
   - NAB and CuNi 90/10 melt only when oxidized or grit-blasted and preheated to 400 °C, in 57-61 ms on the ramp.
     Cold, they come within 7-12 % of melting, so that is close. Laying powder first melts them on a cold plate in
-    36-114 ms (§6).
+    36-114 ms on the 50 ms ramp (§6, [`out/coldstart.md`](out/coldstart.md)).
 - **No laser maker publishes what returned power its laser tolerates**, so the trip has to be the machine's own
   (§4):
   - Raycus's and MAX's 1 kW manuals describe no return sensor at all;
@@ -44,13 +46,16 @@ scripts here, a sourced value (linked), or marked *estimate*.
   reads the return through the camera splitter's small leak at 1,080 nm, and compares it with **the laser's own
   output-power signal** at two levels (§5):
   - **10 %, through a 50 ms filter,** for the fiber end, whose limit is thermal. Every one of the 247 over-limit
-    cases passes it, rippled pools and powder included. It sits 2.25× above the highest reading in normal work (a
-    rippled pool, pushing at 10°) and 2.66× below the lowest hazard; any fiber-end hazard reads at least 2.55× it.
-    The filter keeps a sloshing pool's brief bursts (§2) from stopping a build. The smallest hazard trips it in
-    24 ms.
+    cases passes it, rippled pools and powder included. It sits 1.9-2.25× above the highest mean reading in normal
+    work (a rippled pool pushing at 10°: 44 W in the facet model, 54 W averaged over frozen ripple patterns) and
+    2.66× below the lowest hazard; any fiber-end hazard reads at least 2.55× it. The filter keeps a sloshing pool's
+    brief bursts over 10 % (§2) from stopping a build. The smallest hazard trips it in 24 ms.
   - **50 %, unfiltered,** for the core. Only a smooth cat's eye loads the core, and each reads at least 1.7× this
     level (1.5× on Head C). It cuts the laser's modulation and enable inputs in about 0.15 ms.
-  - No 10° raster, smooth or rippled, and no start pad reaches either level.
+  - No 10° raster, smooth or rippled, and no start pad reaches either level on average. A pool that sloshes by
+    0.1 rad RMS or more (*estimate*; no measurement exists) would cross the 50 % level in millisecond bursts and
+    stop the build, though the core takes under 7 W from them. Commissioning watches for it, and a 2-5 ms filter on
+    that level is the remedy (§5).
   - A relay in the safety chain backs both up in about 11 ms. The board's parts come to about $160
     (`trip_board.csv`).
   - The same levels work for the CAD child's head (Head C), with margins of 5.7× and 2.8× on the 10 % level.
@@ -59,31 +64,35 @@ scripts here, a sourced value (linked), or marked *estimate*.
 - **Inside the CAD child's head, the photodiode has a blind spot.** Its nozzle holder has a 34 mm bore, with the
   window 133 mm above the tip. In Head C's own pool-cap scan, a smooth, shallow pool dish 1 mm off the beam at 10°
   sends 850 W into that bore, and none of it reaches the window; at 15°, a dish 1.5 mm off sends 700 W. Rippled,
-  the same dishes still leave 170-550 W there with the photodiode under its trip. One of the two thermostats (R07)
-  belongs on the nozzle holder (§3, §7).
+  the same dishes still leave 170-550 W there with the photodiode under its trip, and beads laid the wrong way
+  (dragging, across the track, or with a level head) up to 685 W. One of the two thermostats (R07) belongs on the
+  nozzle holder (§3, §7).
 - **Heat.** A clean window warms 15 K from the forward beam alone. A fumed one (0.3 % absorbed a pass, *estimate*)
   warms about 440 K, conduction only.
-  - The return at most doubles that, and pushing at 10° adds nothing.
-  - The copper nozzle absorbs at most 95 W on Head B and 144 W on Head C (a level head), under 1.5 K on its cooling
-    water.
-  - 600-900 W leaves the head region into the chamber in every deposition case. Where it goes depends on the
-    bead. On the CAD child's head, pushing at 10°, a low, wide bead sends up to 700 W onto the seal plate's
-    underside, in a band 118-155 mm from the axis; that calls for a dump there, or a 15° tilt (at most 180 W). A
-    tall bead, the kind a wall needs, sends most of it out within 30° of the horizontal instead: up to 690 W, at
-    up to 90 W/cm² 300 mm away. So everything ahead of and beside the pool, below the plate, must be metal (§3, §7).
+  - The return adds up to 1.1× that, and pushing at 10° adds nothing.
+  - The copper nozzle absorbs at most 107 W on Head B (dragging at 10°) and 144 W on Head C (a level head), under
+    1.5 K on its cooling water.
+  - Pushing at 10-15°, 850-900 W leaves the head region into the chamber in every bead case. Where it goes depends
+    on the bead. On the CAD child's head, pushing at 10°, a low, wide bead sends up to 700 W onto the seal plate's
+    underside, in a band 118-155 mm from the axis, at up to 91 W/cm² 300 mm from the pool; that calls for a dump
+    there, or a 15° tilt (at most 180 W). A tall bead, the kind a wall needs, sends most of it out within 30° of the
+    horizontal instead (up to 690 W, at about 10-12 W/cm² 300 mm away), and on top of a thin wall up to 500 W of it
+    goes down past the wall's flank. So everything ahead of and beside the pool, below the plate, must be metal,
+    down to the build plate (§3, §7).
 - **For the coaxial-head CAD (PR 531):** a 10° working tilt, on a mount that reaches 0-15°. With the CAD's positive
   tilt (head top toward +X), deposit toward −X. Keep the photodiode in the splitter's side port at 368 mm, as
   drawn (§7).
 
 ## 1. The model
 
-`head.py` traces the beam in 3D, ray by ray (Monte Carlo, 40,000-400,000 rays a case). It follows the beam from the
+`head.py` traces the beam in 3D, ray by ray (Monte Carlo, 10,000-400,000 rays a case). It follows the beam from the
 fiber through the head to the work, and reflects it there with Fresnel's equations for the local angle. It then
 follows the return back up until it is absorbed, leaves the nozzle region, or lands on the fiber end.
 
 - Above the window, the train is sequential: each glass face in turn, with its anti-reflection loss.
-- Below the window, it is not: the return can bounce any number of times between the work, the copper nozzle's
-  bore, its tip face and outer cone, and the window drawer.
+- Below the window, it is not: the return can bounce up to 60 times between the work and the copper nozzle's bore,
+  tip face and outer cone. The drawer's wall and the nozzle's top face inside it absorb whatever reaches them
+  (*estimate*: a dark, rough wall); a shiny one would pass some of it on, up toward the window or back down.
 
 Where the light ends:
 
@@ -97,7 +106,7 @@ Where the light ends:
 | chamber | left the head and nozzle region: lands on the chamber's walls and ceiling (§3 follows it further) |
 | tap | a monitor, not a bin: the return leaving the focus lens upward, which a photodiode at the camera beam splitter sees (§5) |
 
-"Fiber end" below means core + cladding + holder. Energy closes to 10⁻¹³ W in every case.
+"Fiber end" below means core + cladding + holder. Energy closes to 10⁻¹³ W in `check.py`'s 12 cases.
 
 **The head.** The BOM's head (H01) is a generic Chinese coaxial cladding head, so three versions are traced:
 
@@ -107,19 +116,23 @@ Where the light ends:
 | Lenses | equi-biconvex fused silica, D30, f 100 and f 200, 4.5 and 4.8 mm thick, clear aperture 28 | plano-convex, the same focal lengths | biconvex, 2 inch: clear aperture 46 (*estimate*), 9.3 and 5.6 mm thick (*estimate*) |
 | Cover glass and window | D30 × 1.5 cover glass above the collimator; D38 × 2 window (clear aperture 34) | no cover glass; 5 mm window | cover glass; D37 × 7 window (the CAD child's *estimate*), 133 mm above the tip |
 | Nozzle | 7.5 mm bore at the tip opening to 18 mm over 60 mm (*estimate*), 15 mm stand-off | 5 mm bore, 12 mm stand-off | as drawn by the CAD child: D16 tip, cone and flange to D80 at 48.5 mm, bore 7.5 opening to 30; 14 mm stand-off |
-| Fiber | 50/360 µm, NA 0.22 / 0.46, BPP 2 mm·mrad; 7 mm end cap in a 22.5 mm QBH receiver bore | 50/400 µm, 4 mm end cap | as B |
+| Fiber | 50/360 µm, NA 0.22 / 0.46, BPP 2 mm·mrad; 7 mm end cap (*estimate*: no source gives it) in a 22.5 mm QBH receiver bore | 50/400 µm, 4 mm end cap | as B |
 | Collimator to focus lens | 60 mm (*estimate*) | 60 mm | 225 mm (scaled from the CL100 drawing) |
 
-The beam is focused 19 mm above the work for a 1.5 mm spot. Focusing 19 mm below the work gives the same results
-within a few percent; the tables say where it doesn't. Real singlets focus about 5 mm above their paraxial focus,
+The beam is focused 19 mm above the work for a 1.5 mm spot. Focusing 19 mm below the work instead changes some
+cases a lot: on a flat polished plate, 191 W instead of 122 W at 3° and 837 W instead of 650 W at 6°; a level head
+over a bead, 120 W instead of 43 W. The bead and cap tables take the larger of the two, the flat table gives both
+for polished Cu, and the ripple and frozen-pattern runs use the focus above. Real singlets focus about 5 mm above their paraxial focus,
 so the lens stack is shifted until the smallest rms waist sits where it should.
 
 **Surfaces** (`surfaces.py`, `powder.py`; every shape and roughness value is an *estimate*, run over a range):
 
 - flat plates, polished or rough. Roughness uses a facet model, with an RMS slope of 0.08 for machined and 0.4 for
-  grit-blasted;
-- smooth pool caps: convex domes and concave dishes of radius 5-150 mm, 2.5 or 4 mm wide, centered up to 2.5 mm
-  off the beam;
+  grit-blasted. Grit-blasted plates take the oxidized state's reflectance (R 0.90 for Cu, against 0.97 polished).
+  The 316 rows use iron's optical constants when polished (R 0.63) and an absorptance of 0.65 when grit-blasted
+  (R 0.35, *estimate*);
+- smooth pool caps: convex domes and concave dishes of radius 5-150 mm, 2.5 or 4 mm wide, centered up to 1.5 mm
+  off the beam (the beam's axis stays on the pool);
 - realistic beads. The pool rises from the plate at its front edge to the bead's height at its tail, with a
   parabolic cross-section. Three shapes (2.5 × 0.3, 2.0 × 0.5 and 1.8 × 0.8 mm) are laid in three settings (on a
   plate, on top of a thin wall, beside the last track of a pad), in 12 scan directions;
@@ -128,8 +141,9 @@ so the lens stack is shifted until the smallest rms waist sits where it should.
 
 **Materials** (`materials.py`): Fresnel reflectance from complex indices along the Cu-Ni-Fe line (Johnson and
 Christy), scaled to the melt-pool model's absorptances (`../../sim/meltpool/`). Each alloy has four states:
-polished, oxidized, hot solid and liquid. The liquid pool uses the high end, R 0.90 for Cu (*estimate*); NAB and
-CuNi 90/10 come within 3 % of Cu in every rerun.
+polished, oxidized, hot solid and liquid. The liquid pool uses the high end, R 0.90 for Cu (*estimate*). NAB and
+CuNi 90/10 always return less than Cu: 2-9 % less on flat plates, up to 7 % in the bead reruns and 2-18 % on
+powder. So Cu bounds them.
 
 **Checks** (`python check.py`, all pass, about 20 s):
 
@@ -144,32 +158,34 @@ CuNi 90/10 come within 3 % of Cu in every rerun.
 - tilt sign and azimuth don't matter on a flat plate;
 - bead hits lie on the surface, with no self-hits;
 - the rough-surface sampler: its facets' RMS slope is the σ asked for, and at 75° incidence the area-weighted
-  mean slope matches its closed form within one standard error, with no draw falling back to the mean normal
+  mean slope matches its closed form within 1.4 standard errors (the check allows 4), with no draw falling back to
+  the mean normal
   (the sampler before the second review's fix missed it by 130 standard errors at σ 0.5).
 
 An independent review of the tracer (a separate agent with the code and no conclusions) checked the biconvex
 geometry, the cover glass, the forward-ghost floor, the frame rotations and the window model. Its fixes are in.
-None of them moved a result in 24 representative cases.
+None of them moved a result in the 24 representative cases it reran (the review's figure; those runs aren't kept).
 
 A second independent review (2026-12-18), of the surfaces, the scan scripts and the monitor, found seven problems.
 All are fixed, and every scan they touch was rerun for the numbers below:
 
 - **The rough-surface sampler leaned toward grazing facets.** It weighted each facet by the wrong projected area and
-  fell back to a mirror when a draw failed. Grit-blasted Cu under a level head now returns 52.3 W to the fiber end
-  (58.5 W before), against 51.5 W from the reviewer's exact integral. The sampler's slopes now match the asked RMS
-  slope (0.0501 for 0.05 at normal incidence).
+  fell back to a mirror when a draw failed. Grit-blasted Cu under a level head now returns 52.1 W to the fiber end
+  (51.1 W with 200,000 rays, `out/design.md`), against 58.5 W before and 51.5 W from the reviewer's exact integral
+  (the review's figures). `check.py` now holds the sampler to its closed forms (above).
 - **The design cases took one scan direction for each sector,** instead of the worst in it. Moving across at 6° on
   Head B now reaches 331 W.
 - **The monitor's worst core energy left out the pool caps;** it now takes every case.
-- **In the wall setting, part of the pool was labeled hot solid,** which reflects 0.7-0.9 % more.
+- **In the wall setting, part of the pool was labeled hot solid,** which reflects more (R 0.95 against the
+  liquid's 0.90).
 - **Powder runs stopped after 40 passes,** which side wraps could use up (at most 0.9 % of the light was left
-  unresolved). They now run to 400.
+  unresolved, the review's figure). They now run to 400.
 - **The monitor didn't count the powder cases,** so a level head over powder wasn't among its hazards.
 - **The smallest hazard's reading depends on ray noise,** since it is a case just over the limit. §5 now also gives
   a bound that doesn't.
 
 The reviewer confirmed the rest, including the window's heating against a finite-difference solution (437 K
-against 442 K from the formula; 577 K against 621 K at 3°, so the formula is an upper bound), Fresnel and the index
+against 442 K from the formula; 577 K against 619 K at 3°, so the formula is an upper bound), Fresnel and the index
 mapping, the cold-start sums, the bead geometry and the fiber-end and wall bins.
 
 ## 2. What comes back
@@ -177,11 +193,13 @@ mapping, the cold-start sums, the bead geometry and the fiber-end and wall bins.
 Full tables: [`out/summary.md`](out/summary.md) (all three heads), from `run_flat.py`, `run_bead.py`,
 `run_pool_scan.py` and `run_powder.py`.
 
-**Flat cold plates, Head B**: fiber end, W at 1 kW, by head tilt; [core / cladding] for the level head.
+**Flat cold plates, Head B**: fiber end, W at 1 kW, by head tilt; [core / cladding] for the level head. Focus 19 mm
+above the plate unless marked.
 
 | Plate | 0° | 3° | 6° | 10° | 15° | Nozzle at 10° (absorbed) | Chamber at 10° | Head walls at 3° |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Cu polished | 916 [3.7 / 157] | 122 | 650 | 0 | 0 | 95 | 822 | 788 |
+| Cu polished, focus 19 mm below | 931 [1.2 / 62] | 191 | 837 | 0 | 0 | 95 | 832 | 736 |
 | Cu machined | 463 [0.2 / 12] | 432 | 319 | 98 | 4 | 80 | 731 | 249 |
 | Cu grit-blasted | 52 [0.0 / 0] | 51 | 49 | 46 | 39 | 26 | 768 | 25 |
 | NAB polished | 894 [3.5 / 154] | 120 | 634 | 0 | 0 | 93 | 783 | 769 |
@@ -190,8 +208,8 @@ Full tables: [`out/summary.md`](out/summary.md) (all three heads), from `run_fla
 | 316 grit-blasted | 20 [0.0 / 0] | 20 | 20 | 18 | 15 | 9 | 264 | 11 |
 
 - At 3°, the return misses the fiber but lands on the tube between the focus lens and the window (726 W).
-- At 6°, it misses the window's clear aperture on the way down to the nozzle. The nozzle bore then relays it back up
-  the axis onto the holder: 650 W, all of it on the holder.
+- At 6°, it comes back up into the nozzle's bore, which relays it back up the axis, through the window, onto the
+  holder: 650 W, all of it on the holder (837 W with the focus below the plate). The bore and tip absorb 95 W.
 - From 10°, the nozzle's tip face takes the return and relays it out at 30° from vertical. The nozzle absorbs 95 W,
   and the rest leaves into the chamber.
 - Head A, with plano-convex lenses, a 5 mm bore and a narrower head: 925 W at 0°, 326 W at 6°, 1 W at 10°.
@@ -220,7 +238,7 @@ head leans across the track. W at 1 kW.
   (drag): 549, 120°: 469, 150°: 212, 180°: 32, 210°: 7, 240°: 1, 270° (push): 0, 300°: 1, 330°: 57.
 - Pushing at 10°, the largest fiber-end load in each setting is 0.5 W on a plate, 0.25 W on a wall, and 0.6 W
   beside the last track of a pad.
-- The worst cases, rerun with 4× the rays in NAB and CuNi 90/10, come within 3 % of Cu.
+- The worst cases, rerun with 4× the rays in NAB and CuNi 90/10, return up to 4 % less than Cu (7 % on Head C).
 - Head A's beads give the same pattern at lower values: drag 387 W at 10°, push 3 W.
 - Head C: pushing from 6° on, 0 W; dragging at 10°, 508 W; a level head, 50 W.
 
@@ -244,15 +262,15 @@ onto itself.
   | Tilt | Core | Cladding | Fiber end |
   |---:|---:|---:|---:|
   | 0° | 114 W | 740 W | 861 W |
-  | 6° | 16 W | 553 W | 852 W |
+  | 6° | 15 W | 553 W | 852 W |
 
 - At 10° and 15°, the worst caps put no light in the core. But a shallow concave dish (radius 15 mm, 4 mm wide,
-  0.13 mm deep) 1 mm off the beam still relays 692 W onto the holder at 10°, and a dish 1.5 mm off gives 509 W at 15°.
+  0.13 mm deep) 1 mm off the beam still relays 691 W onto the holder at 10°, and a dish 1.5 mm off gives 507 W at 15°.
 - **Head C**, from its own scan over the same caps (`out/pool_scan_headC.json`). With ideal lenses the worst core is
   837 W at 0°, 637 W at 3°, 18 W at 6°, 1 W at 10° and 0.2 W at 15°. Rerun through its real lenses
   (`out/design_headC.md`, W):
 
-  | Tilt | Worst cap for the core | Core | Cladding | Fiber end | Tap (the photodiode's view) |
+  | Tilt | Worst cap for the core (ideal-lens scan) | Core | Cladding | Fiber end | Tap (the photodiode's view, without the 7.9 W floor) |
   |---:|---|---:|---:|---:|---:|
   | 0° | radius 19 mm, 2.5 mm wide, centered | 119 | 736 | 863 | 872 |
   | 3° | dish, radius 19 mm, 4 mm wide, 1 mm off | 81 | 723 | 845 | 854 |
@@ -260,8 +278,12 @@ onto itself.
   | 10° | dish, radius 10 mm, 4 mm wide, 1.5 mm off | 0 | 32 | 638 | 644 |
   | 15° | radius 5 mm, 4 mm wide, 1 mm off | 0.5 | 32 | 141 | 143 |
 
-  The 10° cap's 638 W on the holder is the worst fiber-end load at 10°, and the photodiode sees it. The dish that
-  relays 692 W onto Head B's holder at 10° sends 850 W into Head C's nozzle-holder bore instead, where the photodiode
+  Through the real lenses, other caps load the core a little more at 3° (112 W: a dome of radius 19 mm, 4 mm wide,
+  1 mm off, with the focus below the plate) and at 10° (1.7 W) (`out/pool_scan_headC.json`, `worst_rerun`).
+
+  The 10° cap's 638 W on the fiber end (605 W of it on the holder) is the worst fiber-end load at 10°, and the
+  photodiode sees it. The dish that relays 691 W onto Head B's holder at 10° sends 850 W into Head C's nozzle-holder
+  bore instead, where the photodiode
   can't see it. It is also the worst in Head C's own scan for that bore, and at 15° a dish 1.5 mm off puts 696 W
   there (§3).
 - These are the cases the trip is for (§5): no realistic bead in the push sector comes near them. They need a pool
@@ -277,11 +299,11 @@ onto itself.
 | 2 layers (86 %) | 132 | 41 | 66 | 31 | 30 |
 
 Powder cuts a level head's return in proportion to how much plate it covers. Tilted, it adds a little diffuse return
-(10-31 W at 10°). NAB and CuNi 90/10 powders are within 5 % of Cu. Head C gives the same at 0° (644, 355 and
+(10-31 W at 10°). NAB and CuNi 90/10 powders return 2-18 % less than Cu (the most over two layers, where little comes back). Head C gives the same at 0° (644, 355 and
 114 W), and 3-10 W from 6° on (`out/summary.md`). The trace is geometric, so it leaves out powder's coherent
 backscatter peak, a wave effect of up to 2× on the multiply scattered light within a few mrad of the reversed beam
-(`powder.py`). Doubling the core figure covers it: at most 3.7 W for 2 layers with a level head, and under 0.1 W at
-10°.
+(`powder.py`). Doubling the core figure covers it: at most 3.6 W for 2 layers with a level head (3.7 W on Head C), and under
+0.1 W at 10°.
 
 **A rippled pool** (`run_ripple.py`, [`out/ripple.md`](out/ripple.md), [`out/ripple_headC.md`](out/ripple_headC.md)).
 The LPBF study found that a rippled pool can return more than a smooth one (its §10.4). A DED pool oscillates, and
@@ -306,9 +328,11 @@ W at 1 kW, the largest in each sector:
 
 - **Pushing, the ripple adds a little and the core stays under 0.03 W.** It tilts some facets back toward the beam,
   which the smooth pool's slope had turned away. At σ 0.2, the photodiode reads 44 W on Head B, floor included,
-  under half the 10 % trip (§5).
-- **Dragging or moving across, ripple lowers the return,** because it spreads the smooth front's mirror over a wider
-  cone. Those directions aren't used anyway.
+  under half the 10 % trip (§5); averaged over frozen ripple patterns instead (below), 54 W.
+- **Dragging or moving across, ripple mostly lowers the return** (on Head B at 10°, dragging, from 451 W to 163 W),
+  because it spreads the smooth front's mirror over a wider cone. Not everywhere: on Head C, dragging at 6° rises
+  from 154 W to 211 W at σ 0.05, and on Head B, moving across at 3°, from 86 W to 175 W. Those directions aren't
+  used anyway.
 
 The worst smooth caps from the pool-cap scan, rippled, through the real lenses (fiber end, with the core in brackets,
 W):
@@ -320,7 +344,8 @@ W):
 | C | cat's eye: dome Rc 19 mm, centered | 0° | 863 [120] | 560 [2.2] | 211 [0.8] | 61 [0.2] |
 | C | dish Rc −10 mm, 1.5 mm off | 10° | 636 [0] | 383 [0.4] | 167 [0.1] | 52 [0.1] |
 
-- **Ripple blurs the cat's eye.** The worst cap's 117 W into the core falls to 1.1 W at σ 0.05. The core's image
+- **Ripple blurs the cat's eye.** The worst cap's 117 W into the core (114 W in the 200,000-ray rerun above) falls
+  to 1.1 W at σ 0.05. The core's image
   at the focus is 100 µm across (the 50 µm core magnified 2×), 19 mm from the dome, so a facet tilted by more than
   about 1 mrad sends its ray past it, and σ 0.05 is 50 mrad. What the ripple takes from the core it spreads over the
   cladding, the holder and the head's walls.
@@ -338,9 +363,10 @@ waves pattern by pattern, long waves as tilts of the whole pool. The cases are t
 3 settings × 3 directions in the push sector), Cu, at RMS slopes of 0.05, 0.1 and 0.2 rad (*estimates*).
 
 - **Short waves** (frozen random surfaces with a 0.25 mm correlation length, 12 patterns a case): one pattern can
-  focus more than the mean. At σ 0.2 on Head B, the worst case averages 44 W over its patterns (35 W in the facet
-  model), and its largest pattern gives 103 W. The photodiode reads up to 114 W, so 1 run of 324 passes 10 %
-  unfiltered. On Head C it reads at most 38 W.
+  focus more than the mean. At σ 0.2 on Head B, the worst case averages 44 W on the fiber end over its patterns
+  (35 W in the facet model), and its largest pattern gives 103 W. The photodiode reads 54 W on average over those
+  patterns, floor included, and up to 114 W, so 1 run of 324 passes 10 % unfiltered. On Head C it reads at most
+  38 W, and at 15° on Head B at most 51 W.
 - **Long waves** (the pool sloshing). The waves are as long as the pool, so it tilts as a whole; the solid bead
   behind it doesn't. The return was mapped over every whole-pool tilt out to 0.5 rad (317 a case), then weighted by
   a Gaussian tilt of each RMS slope. On Head B, a tilt of 0.20 rad (11°) leaning back toward the beam undoes the
@@ -370,32 +396,38 @@ From `run_design.py` ([`out/design.md`](out/design.md)), which reruns the cases 
   - The forward beam alone heats Head B's 2 mm window 15 K center to edge when clean (0.01 % a pass, *estimate*),
     and about 440 K when fumed (0.3 %, *estimate*). Head C's 7 mm window, where the beam is wider: 3 K and 93 K.
   - The return adds to that in proportion to the light coming back through the window. That ranges from nothing
-    (pushing at 10°) to about 1.1× the forward heating (a level head on polished Cu, or the worst cap).
-  - So the window's state matters far more than the return. A fumed or dirty window fails on the forward beam
-    alone, and needs replacing before it gets there. The return can double its load in a bad case.
-- **Nozzle.** It absorbs at most 95 W (a flat polished plate at 6-10°), which raises its 1.5 L/min cooling water by
-  0.9 K. In deposition, it absorbs at most 17 W pushing at 10°, and up to 107 W dragging. On Head C it takes up to
-  144 W (a level head over a bead), 1.4 K on its water.
-- **Head walls (Head B).** The worst is 789 W on the lower tube, from a polished plate at 3°; dragging at 6-10° puts
-  280-310 W there. Nothing in the push sector at 10° puts more than 9 W on a wall.
+    (pushing at 10°) to 0.8× the forward heating (a level head on polished Cu) and 1.1× (the worst cap).
+  - So the window's state matters far more than the return. A fumed or dirty window heats that much on the
+    forward beam alone, so it needs replacing before it fumes that far. The return can double its load in a bad case.
+- **Nozzle.** It absorbs at most 107 W on Head B (a bead, dragging at 10°; a flat polished plate at 6-10° gives
+  95 W), which raises its 1.5 L/min cooling water ([`../../design/cooling.md`](../../design/cooling.md)) by 1.0 K.
+  Pushing at 10°, it absorbs at most 17 W (26 W at the strongest ripple). On Head C it takes up to 144 W (a level
+  head over a bead), 1.4 K on its water.
+- **Head walls (Head B).** The worst are smooth caps at 0-6°, 790-870 W, and a polished plate at 3°, 789 W (726 W
+  of it on the tube between the focus lens and the window). Dragging at 6-10° puts 280-310 W there. Pushing at 10°,
+  no bead puts more than 9 W on a wall (17 W at the strongest ripple).
 - **Head C's drawer.** Head C is the CAD child's head: a 34 mm bore in the nozzle holder runs 85 mm up to the
   window. In Head C's own pool-cap scan, the worst dish for that bore at 10° (radius 15 mm, 4 mm wide, 1 mm off the
   beam) sends 850 W into it, and 0.1 W reaches the window, so the photodiode can't see it.
   - At 15°, a dish 1.5 mm off sends 696 W there. A flat polished plate at 6°, not a working tilt, sends 822 W.
-  - Dragging or moving across the track, beads leave 210-360 W on the walls below the focus lens with the
-    photodiode under its trip. Those directions aren't used.
+  - Beads laid the wrong way (dragging, across the track, or with a level head) leave up to 685 W in that bore with
+    the photodiode under its trip: 377 W dragging and 303 W across at 10° (`out/bead_headC.json`, 110 cases over
+    100 W, none of them pushing). Those directions and the level head aren't used.
   - A thermostat on the nozzle holder catches it in tens of seconds (*estimate*: 850 W into a few hundred grams of
     metal heats it about 3 K/s). Another option is a 6-8 K rise on the nozzle's 1.5 L/min water outlet.
   - The dish has to hold a smooth 15 mm radius 1 mm off the beam; no realistic bead does that. Rippled, the same
     dishes still leave 170-550 W in the bore with the photodiode under its trip (§2). At that load the same
     thermostat takes under a minute (*estimate*). Of R07's two thermostats, put one on the QBH receiver and one on
     the nozzle holder.
-  - `out/monitor_headC.md` lists every case that leaves over 100 W on the head's walls with the photodiode under its
-    trip. On Head B, those come only at 0-6° (caps sending 790-870 W onto the tube below the focus lens), and the
-    design doesn't deposit at those tilts.
-- **Where the rest goes.** In every deposition case, 600-900 W leaves the nozzle region into the chamber. Pushing at
-  10°, it leaves toward the travel direction, at an angle set by the bead: from the low bead on a plate, 873 W at
-  22-30° from vertical (5th to 95th percentile); from a tall bead, mostly within 30° of the horizontal (below).
+  - `out/monitor_headC.md` lists the design cases and rippled caps that leave over 100 W on the head's walls with
+    the photodiode under its trip; the bead cases above are in `out/bead_headC.json`. On Head B, those come only
+    from caps at 0-6° (790-870 W onto the tube below the focus lens), and from no bead; the design doesn't deposit
+    at those tilts.
+- **Where the rest goes.** Pushing at 10-15°, 850-900 W leaves the nozzle region into the chamber in every bead
+  case; the other directions keep more of it in the head (dragging lets as little as 43 W out). Pushing, it leaves
+  toward the travel direction, at an angle set by the bead: from the low bead on a plate, 869 W at 23-37° from
+  vertical (p1-p99, Head C); from a tall bead, mostly within 30° of the horizontal; and off a tall bead on a thin
+  wall, up to 500 W goes down past the wall's flank (below).
 
 `cad_clearance.py` follows that light into the parts the coaxial-head CAD child draws around Head C
 ([`out/cad_clearance_headC.md`](out/cad_clearance_headC.md); its parts simplified to solids of revolution,
@@ -408,7 +440,7 @@ direction, which with the CAD's positive tilt is world −X.
 | depositing, pushing | 15° | 880 | 111 | 768 | 30 / 34 / 39 | −44 / 44 | 88 / 134 / 155 | −43 / 43 |
 | depositing, head leaning across the track | 10° | 700 | 203 | 497 | 28 / 33 / 39 | 1 / 52 | 123 / 143 / 155 | 11 / 51 |
 | depositing, dragging | 10° | 83 | 43 | 40 | 28 / 31 / 48 | −82 / 82 | 107 / 126 / 155 | −52 / 52 |
-| depositing with a level head | 0° | 588 | 8 | 580 | 37 / 48 / 54 | −74 / 74 | 133 / 142 / 154 | (all round) |
+| depositing with a level head | 0° | 588 | 8 | 580 | 37 / 48 / 54 | −74 / 74 | 133 / 142 / 154 | −90 / 87 |
 | start pad, grit-blasted 316 | 10° | 254 | 22 | 232 | 30 / 48 / 84 | −171 / 171 | 105 / 139 / 155 | −71 / 71 |
 | bare polished Cu plate, no pad | 10° | 811 | 3 | 808 | 28 / 30 / 33 | −5 / 5 | 152 / 155 / 155 | −8 / 8 |
 
@@ -426,13 +458,19 @@ lies 23-37° from vertical and within ±50° of the push direction (p1-p99); at 
 - **The bead's shape sets the direction.** At 10°, the low bead (2.5 × 0.3 mm) sends its light up at 24-55° from
   vertical, into the seal plate: 700 W when its scan direction is 30° off the push. The tall bead (1.8 × 0.8 mm),
   which a thin wall needs, sends 82 % of it beyond 60° from vertical, under the plate's rim and out toward the
-  chamber's walls at the work's height.
+  chamber's walls at the work's height. The peak irradiance, 91 W/cm² 300 mm away, is a low bead's (beside a pad,
+  aimed up into the plate); the tall beads' light near the horizontal peaks at 10-12 W/cm².
+- **Some of it goes down, and isn't followed.** Light that leaves below the horizontal is counted but not traced
+  further: 7.8 % of the escaping light pooled over the push beads at 10° (10.8 % at 15°), almost all of it from
+  tall beads on a thin wall, up to 500 W from one (600 W at 15°). It goes down past the wall's flank toward the
+  build plate, and what reflects from there can go anywhere in the chamber below the seal plate.
 - 59 % of the escaping light, pooled over the beads, falls outside the keep-out cone that this README first gave
-  the CAD child (15-45° from vertical, ±60°). §7 now gives a keep-out zone that covers it.
+  the CAD child (15-45° from vertical, ±60°). §7 now gives a keep-out zone that covers it: 0.7 % of the upward
+  light falls outside it at 10° (34 W at most from one bead), and none at 15°.
 - The head body, the boot and its collar still take nothing from any push bead.
 
-The silicone boot, its collar and the head's own body take nothing in any case, because the plate and the head's
-lower modules shadow them. The bellows sits above the plate and is shielded by it. The light that misses the plate
+The silicone boot, its collar and the head's own body take nothing of the light going up in any case, because the
+plate and the head's lower modules shadow them. The bellows sits above the plate and is shielded by it. The light that misses the plate
 goes on to the chamber's walls and roof at up to 217 W/cm² (300 mm from the pool, bare polished plate), so anything
 it can reach must be metal.
 

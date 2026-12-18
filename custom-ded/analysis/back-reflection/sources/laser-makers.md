@@ -137,6 +137,8 @@ Read times are UTC, 2026-12-17. *Copy* means hosted by a distributor or a portal
   <https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf> (08:46).
 - **R2** Raycus Global Version 1000–1500 W guide (C1000S-CE, C1000H-CE), *copy*:
   <https://rustan.ru/sites/default/files/instructions/raycus-rfl-c1500s-ce.pdf> (08:47).
+  Its specification table, re-read 2026-12-18 (03:58Z) for README §5-6: "Output Power Tunability (%) 10~100" and
+  "Modulation Frequency (Hz) 0~5,000".
 - **R3** Raycus RFL-C3300 and RFL-C8000S-CE guides, *copies*:
   <https://cdn.shopify.com/s/files/1/0651/8158/1563/files/RFL-C3300.pdf>,
   <https://cdn.shopify.com/s/files/1/0651/8158/1563/files/User_Guide_of_RFL-C8000S-CE.pdf> (08:49).
@@ -170,6 +172,8 @@ Read times are UTC, 2026-12-17. *Copy* means hosted by a distributor or a portal
 - **I2** IPG YLR-1000-K specification G22-29704 rev. 01, *copy*:
   <https://chelyabinsk.rustan.ru/sites/default/files/instructions/ylr-1000-k-specification-g22-29704-rev01.pdf>
   (08:50).
+  Re-read 2026-12-18 (03:58Z) for README §5: "Switching ON/OFF Time, Output power: 1000 W", 30 µs typical and 50 µs
+  maximum; "Power Modulation Rate" 50 kHz.
 - **I3** IPG YLR Series user guide (mid-power), *copy*; viewer pages 44 and 84–85:
   <https://www.manualslib.com/manual/1315720/Ipg-Ylr-Series.html> (08:52–09:10).
 - **I4** IPG's high-power page ("Improved optical reliability and back reflection protection"):
