@@ -249,7 +249,7 @@ Sources: [S1](https://www.army.mil/article/226714) ANAD using additive remanufac
 
 **Grade D** · Hand-held cold spray corrosion repair [S1][S2] · Al 5083 · 2200 × 1500 × 60 mm · FT-1: 0.031x on T3 · status: production (depot repair; returned to service); repaired 202 · [`himars-cab-roof-floor-cold-spray-corrosion-repair-lead/`](himars-cab-roof-floor-cold-spray-corrosion-repair-lead/RECONSTRUCTION.md)
 
-Sources: [S1](https://breakingdefense.com/?p=18038) (Breaking Defense report on Letterkenny Army Depot modernization and cold spray) · [S2](https://www.army.mil/article/264105) Army depot demos additive manufacturing advancements · [S3](https://www.army.mil/article/291282/oib_modernization_in_action_the_impact_of_cold_spray) OIB Modernization in Action: The Impact of Cold Spray · [S4](https://www.mindef.gov.sg/news-and-events/latest-releases/2011sep05-news-releases-00222/) Fact Sheet: High Mobility Artillery Rocket System
+Sources: [S1](https://breakingdefense.com/?p=18038) With new systems on the horizon, one Army depot plans its own modernization · [S2](https://www.army.mil/article/264105) Army depot demos additive manufacturing advancements · [S3](https://www.army.mil/article/291282/oib_modernization_in_action_the_impact_of_cold_spray) OIB Modernization in Action: The Impact of Cold Spray · [S4](https://www.mindef.gov.sg/news-and-events/latest-releases/2011sep05-news-releases-00222/) Fact Sheet: High Mobility Artillery Rocket System
 
 ### ASCOD rear access door axis (hinge shaft), thread rebuilt by wire-laser DED in 316LSi at the EDA AM Village
 

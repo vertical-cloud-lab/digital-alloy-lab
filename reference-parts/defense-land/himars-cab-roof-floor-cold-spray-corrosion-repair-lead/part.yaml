@@ -1,7 +1,7 @@
 slug: himars-cab-roof-floor-cold-spray-corrosion-repair-lead
 part: M142 HIMARS crew cab roof (corrosion repaired by cold spray at Letterkenny Army Depot), typical panel
 catalog_id: himars-cab-roof-floor-cold-spray-corrosion-repair-lead
-generated_utc: '2026-12-17T22:12:29Z'
+generated_utc: '2026-12-18T15:59:49Z'
 fidelity:
   grade: D
   reason: 'no photo or dimension of the roof or the repair is published; the panel is a typical cab roof sized inside
@@ -14,7 +14,7 @@ process: Hand-held cold spray corrosion repair on the existing cab (commercial s
 material: Al 5083
 sources:
   S1:
-    title: (Breaking Defense report on Letterkenny Army Depot modernization and cold spray)
+    title: With new systems on the horizon, one Army depot plans its own modernization
     org: Breaking Defense
     date: '2022-09-06'
     url: https://breakingdefense.com/?p=18038

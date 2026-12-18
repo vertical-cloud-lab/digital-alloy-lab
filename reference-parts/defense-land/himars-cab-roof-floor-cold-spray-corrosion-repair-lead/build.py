@@ -11,7 +11,7 @@ import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source("S1", "(Breaking Defense report on Letterkenny Army Depot modernization and cold spray)",
+    Source("S1", "With new systems on the horizon, one Army depot plans its own modernization",
            "Breaking Defense", "2022-09-06", "https://breakingdefense.com/?p=18038", "copyrighted",
            "text: replacing the HIMARS roof 'would've cost $750,000 and knocked the vehicle out of service for over a "
            "year'; 'The cold spray completed the roof in about a week for less than $2,000'; the deposit is harder "
