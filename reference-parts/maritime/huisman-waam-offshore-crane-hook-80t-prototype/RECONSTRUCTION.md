@@ -31,9 +31,9 @@ The outline was read from S1's photo on a 10 px grid at 4x zoom and drawn as spl
 | `span` | 426 mm | S1 photo: 213 px across the horns, times px | +-30 % |
 | `tip_rise` | 246 mm | S1 photo: 123 px from the body's flat edge to the horn tips, times px | +-30 % |
 | `saddle` | 114 mm | S1 photo: 57 px from the body's flat edge to the saddle (the inner contour's nearest point), times px | +-30 % |
-| `mouth` | 90 mm | S1 photo: about 45 px from a horn's inner edge to the shank, times px | +-30 % |
+| `mouth` | 84 mm | S1 photo: about 42 px from a horn's inner edge to the shank, times px (drawn, not set) | +-30 % |
 | `shank_d` | 82 mm | S1 photo: 41 px, times px | +-30 % |
-| `shank_top` | 464 mm | est.: the shank runs 179 px into the rig's yoke in the photo; it is drawn to 232 px, under the washer | +-30 % |
+| `shank_top` | 464 mm | est.: the shank is visible to 179 px from the body's flat edge, where it enters the rig's yoke; it is drawn to 232 px, where the washer and nut begin | +-30 % |
 | `thread_d` | 64 mm | est.: M64, the nut assumed for the scale | +-30 % |
 | `thread_top` | 556 mm | S1 photo: the nut's far face, 278 px from the body's flat edge, times px | +-30 % |
 | `depth` | 90 mm | est.: thickness of the flat profile (the photo shows only its front face); a little more than the shank | +-30 % |

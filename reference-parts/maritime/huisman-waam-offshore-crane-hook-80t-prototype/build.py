@@ -43,9 +43,10 @@ d = {
     "span": Dim(426.0, "S1 photo: 213 px across the horns, times px", "+-30 %"),
     "tip_rise": Dim(246.0, "S1 photo: 123 px from the body's flat edge to the horn tips, times px", "+-30 %"),
     "saddle": Dim(114.0, "S1 photo: 57 px from the body's flat edge to the saddle (the inner contour's nearest point), times px", "+-30 %"),
-    "mouth": Dim(90.0, "S1 photo: about 45 px from a horn's inner edge to the shank, times px", "+-30 %"),
+    "mouth": Dim(84.0, "S1 photo: about 42 px from a horn's inner edge to the shank, times px (drawn, not set)", "+-30 %"),
     "shank_d": Dim(82.0, "S1 photo: 41 px, times px", "+-30 %"),
-    "shank_top": Dim(464.0, "est.: the shank runs 179 px into the rig's yoke in the photo; it is drawn to 232 px, under the washer", "+-30 %"),
+    "shank_top": Dim(464.0, "est.: the shank is visible to 179 px from the body's flat edge, where it enters the rig's yoke; it is "
+                              "drawn to 232 px, where the washer and nut begin", "+-30 %"),
     "thread_d": Dim(64.0, "est.: M64, the nut assumed for the scale", "+-30 %"),
     "thread_top": Dim(556.0, "S1 photo: the nut's far face, 278 px from the body's flat edge, times px", "+-30 %"),
     "depth": Dim(90.0, "est.: thickness of the flat profile (the photo shows only its front face); a little more than the shank", "+-30 %"),

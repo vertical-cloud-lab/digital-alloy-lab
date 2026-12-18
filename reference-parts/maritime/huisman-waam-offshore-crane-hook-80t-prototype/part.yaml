@@ -1,7 +1,7 @@
 slug: huisman-waam-offshore-crane-hook-80t-prototype
 part: 'Huisman''s first WAAM offshore crane hook: a two-horn prototype that passed an 80 t load test (2018)'
 catalog_id: huisman-waam-offshore-crane-hook-80t-prototype
-generated_utc: '2026-12-18T17:00:14Z'
+generated_utc: '2026-12-18T17:04:28Z'
 fidelity:
   grade: D
   reason: the outline (two horns, T-shaped body, round shank) is traced from S1's photo of the hook in its load-test
@@ -74,9 +74,9 @@ dimensions:
       px'
     uncertainty: +-30 %
   mouth:
-    value: 90.0
+    value: 84.0
     unit: mm
-    source: 'S1 photo: about 45 px from a horn''s inner edge to the shank, times px'
+    source: 'S1 photo: about 42 px from a horn''s inner edge to the shank, times px (drawn, not set)'
     uncertainty: +-30 %
   shank_d:
     value: 82.0
@@ -86,7 +86,8 @@ dimensions:
   shank_top:
     value: 464.0
     unit: mm
-    source: 'est.: the shank runs 179 px into the rig''s yoke in the photo; it is drawn to 232 px, under the washer'
+    source: 'est.: the shank is visible to 179 px from the body''s flat edge, where it enters the rig''s yoke; it
+      is drawn to 232 px, where the washer and nut begin'
     uncertainty: +-30 %
   thread_d:
     value: 64.0
