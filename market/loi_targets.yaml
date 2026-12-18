@@ -2702,17 +2702,20 @@ targets:
       buys: awarded its first competitive contract for a printed spare in Nov 2024 (almost 1,300 F-15 pylon bumpers,
       built to an Air Force technical data package; Tinker's REACT lab had printed the part before); JAMA IV, a DLA
       ManTech pilot that took vendor applications in mid-2025, gives approved AM vendors IDIQ contracts and task
-      orders against DLA technical data packages.
+      orders against DLA technical data packages. Its first JAM-A IV awards, a collective $9.8 million to 24
+      companies, were reported in Mar 2026.
     role_to_approach: DLA's additive manufacturing program manager, or the DLA Aviation AM procurement lead
     email_hook: >-
-      DLA awarded its first competitive contract for a printed spare in November 2024, almost 1,300 F-15 pylon
-      bumpers.
+      DLA bought almost 1,300 printed F-15 pylon bumpers in 2024 and picked 24 vendors for its JAM-A IV pilot parts
+      program in 2026.
     gain: >-
       More qualified small-lot metal sources and process data for spares it buys from technical data packages.
     letter_part: F-22 cockpit kick-panel bracket, as a printed spare bought from a technical data package
     letter_volume_hint: >-
       Almost 1,300 printed F-15 pylon bumpers on its first competitive AM contract (Nov 2024):
       https://www.dla.mil/About-DLA/News/News-Article-View/Article/3967178/dla-awards-first-competitive-contract-for-additive-manufacturing/
+      ; $9.8 million to 24 JAM-A IV pilot-parts vendors (Mar 2026):
+      https://www.militaryaerospace.com/computers/article/55362414/pentagon-picks-24-companies-for-3d-printing-and-additive-manufacturing-of-military-replacement-parts
     letter_qualification_route: >-
       Technical data package from the Air Force engineering authority, then competitive buy from qualified AM vendors.
     letter_they_provide: Demand data, procurement path for qualified printed spares.
@@ -2732,11 +2735,16 @@ targets:
       https://www.lockheedmartin.com/en-us/who-we-are/business-areas/aeronautics/sustainment/f-22-sustainment.html
     - >-
       https://www.highergov.com/contract-opportunity/sources-sought-for-navair-additive-manufacturing-c-spe4ax26ramp1-r-e2720/
+    - >-
+      https://www.militaryaerospace.com/computers/article/55362414/pentagon-picks-24-companies-for-3d-printing-and-additive-manufacturing-of-military-replacement-parts
     notes: >-
-      dla.mil was read through the lab's browser route (it refuses the runner). The earlier draft's "Accelerator" and
-      "work orders since Feb 2026" were wrong: JAMA stands for Joint Additive Manufacturing Acceptability, and the July
-      2025 article gives the application window, not a start of task orders. DLA Aviation (Richmond) also posted a
-      sources-sought for laser powder-bed capability for NAVAIR in Dec 2025.
+      dla.mil was read through the lab's browser route (it refuses the runner). The earlier draft's "Accelerator" was
+      wrong: JAMA stands for Joint Additive Manufacturing Acceptability (written JAM-A IV in the 2026 report). The
+      July 2025 article gives the application window; awards followed: Military & Aerospace Electronics (9 Mar 2026;
+      read 18 Dec 2026) reports a collective $9.8 million to 24 companies, among them Velo3D (a P2 target), Sintavia,
+      Relativity Space, Stratasys Direct and Nikon AM Synergy, each a one-year base with four one-year options, to
+      reverse-engineer, print, test and certify legacy parts such as hangar-door proximity-switch brackets. DLA
+      Aviation (Richmond) also posted a sources-sought for laser powder-bed capability for NAVAIR in Dec 2025.
   # ---------------------------------------------------------------- P6-horn
   - part_id: P6-horn
     target: Optisys
@@ -2842,13 +2850,16 @@ targets:
     target_type: rf-component-maker
     relation_to_part: >-
       makes: in Salt Lake City, develops, designs, manufactures and integrates secure networked communications, with
-      RF technology and antenna solutions (June 2026 fact sheet). Named programs there: Link 16 data links, NGJ-LB jamming
-      pod, piezoelectric ceramics, RASOR and P25 radio systems; no feed horns or waveguides named, and no printed horn
-      work found.
+      RF technology and antenna solutions (June 2026 fact sheet). Named programs there: Link 16 data links, NGJ-LB
+      jamming pod, piezoelectric ceramics, RASOR and P25 radio systems; its 380,000 sq ft rapid-prototyping facility
+      there (opened 2022) includes advanced additive manufacturing cells. No feed horns or waveguides named, and no
+      printed horn work found.
     role_to_approach: Antenna engineering manager or manufacturing engineering manager
     email_hook: >-
       L3Harris designs RF and antenna systems in Salt Lake City, so you know how fine a printed RF part has to be.
-    gain: Local small-lot printing of aluminum RF parts (horns, waveguide runs) for prototypes.
+    gain: >-
+      Alloy and process data for aluminum RF parts (horns, waveguide runs) that its own additive cells could print,
+      and a local partner for small-lot trials.
     letter_part: Printed aluminum feed horn and waveguide section (PolarCube horn as the benchmark)
     letter_volume_hint: >-
       2,800 Utah employees, 1,160 engineers and scientists (June 2026): https://www.l3harris.com/sites/default/files/2026-09/L3Harris-Utah-Fact-Sheet.pdf
@@ -2863,8 +2874,9 @@ targets:
     sources:
     - https://www.l3harris.com/sites/default/files/2026-09/L3Harris-Utah-Fact-Sheet.pdf
     notes: >-
-      The fact sheet (dated 06/2026) confirms antenna and RF work in Salt Lake City but does not say which antenna products
-      are built there. Employee figures in the volume hint are from the same sheet.
+      The fact sheet (dated 06/2026; read 18 Dec 2026) confirms antenna and RF work in Salt Lake City but does not say
+      which antenna products are built there, or what its additive cells print. Employee figures in the volume hint
+      are from the same sheet.
   - part_id: P6-horn
     target: Orbital Micro Systems (doing business as Weather Stream)
     short_name: Weather Stream (Orbital Micro Systems)
