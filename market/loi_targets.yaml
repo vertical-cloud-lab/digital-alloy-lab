@@ -1224,9 +1224,14 @@ targets:
     - https://patents.google.com/patent/US11149950B2/en
     - https://stockanalysis.com/stocks/wwd/company
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
+    - https://doi.org/10.2514/6.2025-0744
+    - https://doi.org/10.1115/GT2025-154263
     notes: >-
-      The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Open: whether Woodward runs its
-      own combustion rig tests, and whether Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014 release).
+      The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Woodward co-authored X-ray
+      studies of fuel sprays from a non-proprietary pressure-swirl atomizer with Argonne National Laboratory (AIAA
+      SciTech, Jan 2025; ASME Turbo Expo, Jun 2025; titles, authors' affiliations and the Turbo Expo abstract read
+      through Crossref), so it does atomizer research with outside labs. Open: whether Woodward runs its own
+      combustion rig tests, and whether Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014 release).
       Region set by the Fort Collins HQ; the nozzle plant itself is national.
   - part_id: P3-fuelnozzle
     target: Beehive Industries
@@ -2761,9 +2766,10 @@ targets:
     region: intermountain-west
     target_type: rf-component-maker
     relation_to_part: >-
-      makes: builds feed horns and feed networks for space; its 2023 paper shows printed K/Ka and Ku/K/Ka feed clusters
-      with measured RF performance, a printed Vitesse antenna flew on the Tomorrow-R1 satellite, and it sold an 80 GHz
-      corrugated horn to NASA (ordered Jul 2021, completed Feb 2022).
+      makes: builds feed horns and feed networks for space; its 2023 paper shows printed K/Ka and Ku/K/Ka feed
+      clusters with measured RF performance, its 2024 paper a 3-D manufactured monopulse feed assembly that meets its
+      stringent requirements, very deep nulls included, a printed Vitesse antenna flew on the Tomorrow-R1 satellite,
+      and it sold an 80 GHz corrugated horn to NASA (ordered Jul 2021, completed Feb 2022).
     role_to_approach: Director of engineering or additive RF lead
     public_speaker: >-
       Clency Lee-Yow, chief technology officer of Vitesse Systems (about Apr 2024), who described its first printed
@@ -2799,13 +2805,16 @@ targets:
     - >-
       https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
     - https://space.oscar.wmo.int/satellites/view/tomorrow_r1
+    - https://doi.org/10.1109/WAMS59642.2024.10527831
     notes: >-
-      Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and additive
-      manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness grow above
-      it), so 118.75 GHz is beyond what it shows. A May 2025 release says a 1,600-component printed satellite antenna
-      was built in Longmont. No 2026 news found. The named speaker co-authored the 2023 paper with two Custom
-      Microwave colleagues and an outside consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr
-      2024); his title may have changed.
+      Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and
+      additive manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness
+      grow above it), so 118.75 GHz is beyond what it shows. A May 2025 release says a 1,600-component printed
+      satellite antenna was built in Longmont. The 2024 paper (IEEE WAMS, Feb 2024, by Custom Microwave authors and
+      the same outside consultant; abstract read on Semantic Scholar) offers 3-D manufacturing as a low-cost route for
+      a monopulse feed; its abstract names no band. No 2026 news found. The named speaker co-authored the 2023 paper
+      with two Custom Microwave colleagues and an outside consultant, and spoke on the Tomorrow-R1 antenna in D2P
+      (undated, about Apr 2024); his title may have changed.
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager

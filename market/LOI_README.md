@@ -132,9 +132,10 @@ then the higher value).
   corrected most rows and changed five scores. Later on 18 Dec two values fell by one (BAE's WSF-M row, once WMO
   OSCAR showed its bands, and MDA Space USA's P6 row, by the rubric) and one rose (Solar Turbines', once its own
   2024 paper showed rig and engine tests of a printed injector). All 60 are `verified`: every fact in a row was read
-  on a source page, and open questions and the lab's own proposals are marked in the notes. All 256 source links
-  were checked on 18 Dec: 214 open from a script, 30 of the rest through an Internet Archive copy and 10 by fetch or
-  search; only BAE's two WSF-M pages (product page and fact sheet) could not be reached from the runner.
+  on a source page, and open questions and the lab's own proposals are marked in the notes. All 259 source links
+  were checked on 18 Dec: 214 open from a script, 30 of the rest through an Internet Archive copy and 13 by fetch or
+  search (DOIs through Crossref or Semantic Scholar); only BAE's two WSF-M pages (product page and fact sheet) could
+  not be reached from the runner.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
