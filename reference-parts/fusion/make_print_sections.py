@@ -99,8 +99,9 @@ SECTIONS = {
          "the head with both 30 mm pin bores, full size, trimmed to the middle 47 mm of its depth"),
     ],
     "epos-alsi10mg-nonplanar-coil-winding-frame": [
-        ("frame-arc-11mm", "box", dict(x0=40, x1=63, y0=-22, y1=22, z0=4.5, z1=15.5), 1.0,
-         "a 44 mm arc of the non-planar frame with its 3.2 x 5 mm trench, full size, in AlSi10Mg like the original"),
+        ("twisting-arc-11mm", "box", dict(x0=-50, x1=-8, y0=22, y1=62, z0=3.0, z1=14.0), 1.0,
+         "the upper flank's arc where the band twists and lifts, with its 3.2 x 5 mm trench, full size, in AlSi10Mg like "
+         "the original"),
     ],
     "diii-d-am-tungsten-lithium-capillary-porous-structure": [
         ("top-10mm-half-disk", "box", dict(x0=-25.5, x1=25.5, y0=0, y1=25.5, z0=15.2, z1=25.2), 1.0,
@@ -231,8 +232,9 @@ SECTIONS = {
          "wall, far below FT-1's resolution, so it shows where the gap fuses"),
     ],
     "epos-lpbf-steel-titanium-coil-frames": [
-        ("frame-arc-11mm", "box", dict(x0=35, x1=58.5, y0=-25, y1=25, z0=4.6, z1=15.6), 1.0,
-         "a 50 mm arc of the steel/titanium frame with its trench, full size, in 316L (one of the original alloys)"),
+        ("twisting-arc-11mm", "box", dict(x0=-50, x1=-8, y0=22, y1=62, z0=3.0, z1=14.0), 1.0,
+         "the upper flank's arc where the band twists and lifts, with its trench, full size, in 316L (one of the "
+         "original alloys)"),
     ],
     "west-ornl-am-grcop42-actively-cooled-probe-head": [
         ("axial-slab-11mm", "box", dict(x0=-5.5, x1=5.5, y0=-21, y1=21, z0=-1, z1=101), 1.0,

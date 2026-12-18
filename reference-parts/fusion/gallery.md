@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 21, D 15.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 23, D 13.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -250,19 +250,11 @@ Sources: [S1](https://info.ornl.gov/sites/publications/Files/Pub205707.pdf) Adva
 
 5 parts.
 
-### Columbia Stellarator eXperiment (CSX) prototype P2: printed AlSi10Mg bobbin of a non-planar no-insulation HTS coil (four sections, double-pancake channels; tested at 77 K and 20 K)
-
-[<img src="csx-printed-alsi10mg-hts-coil-bobbin/render.png" width="640" alt="render of csx-printed-alsi10mg-hts-coil-bobbin">](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)
-
-**Grade D** · Metal 3D printing, process not named (AlSi10Mg implies LPBF) · AlSi10Mg · 365 × 225 × 87 mm · FT-1: 0.13x on T3 · status: tested (77 K and 20 K coil tests of P1 and P2) · [`csx-printed-alsi10mg-hts-coil-bobbin/`](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)
-
-Sources: [S1](https://arxiv.org/abs/2510.07042) Experimental Results from Early Non-Planar NI-HTS Magnet Prototypes for the Columbia Stell
-
 ### EPOS non-planar ReBCO test coil: SLM AlSi10Mg winding frame (strain-optimized, 10-cm scale)
 
 [<img src="epos-alsi10mg-nonplanar-coil-winding-frame/render.png" width="640" alt="render of epos-alsi10mg-nonplanar-coil-winding-frame">](epos-alsi10mg-nonplanar-coil-winding-frame/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (selective laser melting) [S1] · AlSi10Mg · 116 × 84 × 33 mm · FT-1: 0.34x on T3 · status: tested (cryogenic test coil) · [`epos-alsi10mg-nonplanar-coil-winding-frame/`](epos-alsi10mg-nonplanar-coil-winding-frame/RECONSTRUCTION.md)
+**Grade C** · LPBF (selective laser melting) [S1] · AlSi10Mg · 107 × 128 × 19 mm · FT-1: 0.44x on T3 · status: tested (cryogenic test coil) · [`epos-alsi10mg-nonplanar-coil-winding-frame/`](epos-alsi10mg-nonplanar-coil-winding-frame/RECONSTRUCTION.md)
 
 Sources: [S1](https://arxiv.org/abs/2505.08488) A non-planar ReBCO test coil with 3D-printed aluminum support structure for the EPOS stell · [S2](https://arxiv.org/abs/2507.22516) Manufacturing tolerances of non-planar coils for an optimized tabletop stellarator (arXiv:
 
@@ -270,9 +262,17 @@ Sources: [S1](https://arxiv.org/abs/2505.08488) A non-planar ReBCO test coil wit
 
 [<img src="epos-lpbf-steel-titanium-coil-frames/render.png" width="640" alt="render of epos-lpbf-steel-titanium-coil-frames">](epos-lpbf-steel-titanium-coil-frames/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (selective laser melting) [S1] · 316L · 116 × 84 × 33 mm · FT-1: 0.34x on T3 · status: tested (wound test coil, steel frame) · [`epos-lpbf-steel-titanium-coil-frames/`](epos-lpbf-steel-titanium-coil-frames/RECONSTRUCTION.md)
+**Grade C** · LPBF (selective laser melting) [S1] · 316L · 107 × 128 × 19 mm · FT-1: 0.44x on T3 · status: tested (wound test coil, steel frame) · [`epos-lpbf-steel-titanium-coil-frames/`](epos-lpbf-steel-titanium-coil-frames/RECONSTRUCTION.md)
 
-Sources: [S2](https://arxiv.org/abs/2505.08488) A non-planar ReBCO test coil with 3D-printed aluminum support structure for the EPOS stell · [S1](https://arxiv.org/abs/2507.22516) Manufacturing tolerances of non-planar coils for an optimized tabletop stellarator (arXiv:
+Sources: [S1](https://arxiv.org/abs/2507.22516) Manufacturing tolerances of non-planar coils for an optimized tabletop stellarator (arXiv: · [S2](https://arxiv.org/abs/2505.08488) A non-planar ReBCO test coil with 3D-printed aluminum support structure for the EPOS stell
+
+### Columbia Stellarator eXperiment (CSX) prototype P2: printed AlSi10Mg bobbin of a non-planar no-insulation HTS coil (four sections, double-pancake channels; tested at 77 K and 20 K)
+
+[<img src="csx-printed-alsi10mg-hts-coil-bobbin/render.png" width="640" alt="render of csx-printed-alsi10mg-hts-coil-bobbin">](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)
+
+**Grade D** · Metal 3D printing, process not named (AlSi10Mg implies LPBF) · AlSi10Mg · 365 × 225 × 87 mm · FT-1: 0.13x on T3 · status: tested (77 K and 20 K coil tests of P1 and P2) · [`csx-printed-alsi10mg-hts-coil-bobbin/`](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md)
+
+Sources: [S1](https://arxiv.org/abs/2510.07042) Experimental Results from Early Non-Planar NI-HTS Magnet Prototypes for the Columbia Stell
 
 ### Type One Energy printed stainless support plates (top and bottom) for a non-planar HTS stellarator coil
 
